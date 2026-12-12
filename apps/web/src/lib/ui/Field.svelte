@@ -59,7 +59,8 @@
 	const errorId = $derived(`${id}-error`);
 	// The hint and error, then any description the caller passes.
 	const describedby = $derived(
-		[hint ? hintId : '', error ? errorId : '', rest['aria-describedby'] ?? ''].filter(Boolean).join(' ') || undefined
+		[hint ? hintId : '', error ? errorId : '', rest['aria-describedby'] ?? ''].filter(Boolean).join(' ') ||
+			undefined
 	);
 </script>
 
@@ -74,8 +75,7 @@
 				{id}
 				bind:value
 				aria-invalid={error ? 'true' : undefined}
-				aria-describedby={describedby}
-			></textarea>
+				aria-describedby={describedby}></textarea>
 		{:else}
 			<input
 				{...rest}

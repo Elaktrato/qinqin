@@ -90,7 +90,9 @@
 			live = false;
 		};
 	});
-	const stages = $derived(stagesOf ? stagesOf(result.groups.flatMap((g) => g.cells.map((c) => c.c))) : new Map<string, Stage>());
+	const stages = $derived(
+		stagesOf ? stagesOf(result.groups.flatMap((g) => g.cells.map((c) => c.c))) : new Map<string, Stage>()
+	);
 	const picker = $derived(pickerParts(comps.parts, result.availableParts, showAllParts));
 	const strokeChips = $derived(
 		sel.s !== undefined && !result.availableStrokes.includes(sel.s)
@@ -170,7 +172,13 @@
 							<ul class="cells">
 								{#each group.cells as cell (cell.i)}
 									<li class="cell">
-										<StageMark glyph={cell.c} stage={stages.get(cell.c) ?? 'none'} lang={studyLang(lang ?? undefined)} href={`/entry/${cell.i}`} size={22} />
+										<StageMark
+											glyph={cell.c}
+											stage={stages.get(cell.c) ?? 'none'}
+											lang={studyLang(lang ?? undefined)}
+											href={`/entry/${cell.i}`}
+											size={22}
+										/>
 									</li>
 								{/each}
 							</ul>
@@ -179,7 +187,9 @@
 				{/each}
 			</ul>
 			{#if result.total > result.results.length}
-				<Button variant="plain" onclick={() => (showAllResults = true)}>{t('search.parts.showAllResults', { count: result.total })}</Button>
+				<Button variant="plain" onclick={() => (showAllResults = true)}>
+					{t('search.parts.showAllResults', { count: result.total })}
+				</Button>
 			{/if}
 		{/if}
 		<form class="typed" onsubmit={submitTyped}>
@@ -192,7 +202,9 @@
 				/>
 			</div>
 			<Button type="submit">{t('search.parts.add')}</Button>
-			<Button variant="plain" tone="muted" disabled={isEmpty(sel)} onclick={() => go({ p: [] })}>{t('search.parts.clear')}</Button>
+			<Button variant="plain" tone="muted" disabled={isEmpty(sel)} onclick={() => go({ p: [] })}>
+				{t('search.parts.clear')}
+			</Button>
 		</form>
 
 		{#if typedChoices.length > 0}
@@ -272,14 +284,18 @@
 			<Section title={t('search.parts.totalStrokes')}>
 				<div class="chips" role="group" aria-label={t('search.parts.totalStrokes')}>
 					{#each strokeChips as s (s)}
-						<Button variant="plain" class="chip" aria-pressed={sel.s === s} onclick={() => go(toggleStrokes(sel, s))}>
+						<Button
+							variant="plain"
+							class="chip"
+							aria-pressed={sel.s === s}
+							onclick={() => go(toggleStrokes(sel, s))}
+						>
 							{s}
 						</Button>
 					{/each}
 				</div>
 			</Section>
 		{/if}
-
 	{/if}
 </div>
 

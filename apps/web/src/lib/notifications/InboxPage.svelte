@@ -37,7 +37,10 @@
 	function setRead(ids: number[] | 'all'): void {
 		inbox.update((v) => {
 			const items = v.items.map((it) => (ids === 'all' || ids.includes(it.id) ? { ...it, read: true } : it));
-			const unread = ids === 'all' ? 0 : Math.max(0, v.unread - v.items.filter((it) => !it.read && ids.includes(it.id)).length);
+			const unread =
+				ids === 'all'
+					? 0
+					: Math.max(0, v.unread - v.items.filter((it) => !it.read && ids.includes(it.id)).length);
 			session.inbox.set(unread);
 			return { items, unread };
 		});
@@ -72,7 +75,10 @@
 		try {
 			await (accept ? acceptRequest(id) : deleteRequest(id));
 			notice = accept ? t('friends.requests.accepted', { name }) : t('friends.requests.declined');
-			inbox.update((v) => ({ ...v, items: v.items.map((x) => (x.id === it.id ? { ...x, request: null, read: true } : x)) }));
+			inbox.update((v) => ({
+				...v,
+				items: v.items.map((x) => (x.id === it.id ? { ...x, request: null, read: true } : x))
+			}));
 			void markRead([it.id]).catch(() => undefined);
 		} catch (err) {
 			error = errorText(err, t('friends.error.action'));
@@ -93,14 +99,24 @@
 	<p class="status" role="status">{notice}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 
-	<LoadState resource={inbox} errorText={loadErrorText} empty={{ title: t('inbox.empty.title'), text: t('inbox.empty.text') }}>
+	<LoadState
+		resource={inbox}
+		errorText={loadErrorText}
+		empty={{ title: t('inbox.empty.title'), text: t('inbox.empty.text') }}
+	>
 		{#snippet children(v)}
 			{#each groupItems(v.items) as group (group.id)}
 				<section aria-labelledby="inbox-{group.id}">
 					<SectionHeading id="inbox-{group.id}" text={group.label} />
 					{#each group.items as it (it.id)}
 						<div class="item">
-							<Row label={itemText(it)} sub={formatRelativeFrom(it.at)} href={itemHref(it)} chevron={false} onclick={() => open(it)}>
+							<Row
+								label={itemText(it)}
+								sub={formatRelativeFrom(it.at)}
+								href={itemHref(it)}
+								chevron={false}
+								onclick={() => open(it)}
+							>
 								{#snippet lead()}
 									{#if it.actor}
 										<Avatar name={it.actor.username} />
@@ -109,18 +125,30 @@
 									{/if}
 								{/snippet}
 								{#snippet trail()}
-									{#if !it.read}<span class="dot" role="img" aria-label={t('inbox.unread')}></span>{/if}
+									{#if !it.read}<span class="dot" role="img" aria-label={t('inbox.unread')}
+										></span>{/if}
 								{/snippet}
 							</Row>
 							{#if it.kind === 'friendRequest' && it.request}
 								{@const name = it.actor?.username ?? ''}
 								<div class="answer">
-									<Button variant="plain" tone="muted" disabled={busy} aria-label={t('friends.requests.declineNamed', { name })}
-										onclick={() => answer(it, false)}>{t('friends.requests.notNow')}</Button
+									<Button
+										variant="plain"
+										tone="muted"
+										disabled={busy}
+										aria-label={t('friends.requests.declineNamed', { name })}
+										onclick={() => answer(it, false)}
 									>
-									<Button variant="filled" disabled={busy} aria-label={t('friends.requests.acceptNamed', { name })} onclick={() => answer(it, true)}
-										>{t('friends.requests.accept')}</Button
+										{t('friends.requests.notNow')}
+									</Button>
+									<Button
+										variant="filled"
+										disabled={busy}
+										aria-label={t('friends.requests.acceptNamed', { name })}
+										onclick={() => answer(it, true)}
 									>
+										{t('friends.requests.accept')}
+									</Button>
 								</div>
 							{/if}
 						</div>

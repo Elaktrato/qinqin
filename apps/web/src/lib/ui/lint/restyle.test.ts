@@ -30,7 +30,9 @@ describe('restyle rules (#106)', () => {
 
 	it('border allows the outline token and checked or pressed states (v0.11.0, design §5)', () => {
 		expect(restyleFindings(css('.a{border:var(--outline-width) solid var(--line)}'), 'svelte')).toEqual([]);
-		expect(restyleFindings(css(".a[aria-checked='true']{border-bottom:2.5px solid var(--accent)}"), 'svelte')).toEqual([]);
+		expect(
+			restyleFindings(css(".a[aria-checked='true']{border-bottom:2.5px solid var(--accent)}"), 'svelte')
+		).toEqual([]);
 		expect(restyleFindings(css(".a[aria-pressed='true']{border:2px solid var(--accent)}"), 'svelte')).toEqual([]);
 		expect(restyleFindings(css('.a{border:1.5px solid var(--line)}'), 'svelte')).toHaveLength(1);
 	});

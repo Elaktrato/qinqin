@@ -61,7 +61,10 @@
 	};
 
 	const ready = $derived(session.features.status === 'ready');
-	const sections = $derived<FrameSection[]>([homeSection(), ...frameSections(session.features, session.workspaces.current?.language ?? null)]);
+	const sections = $derived<FrameSection[]>([
+		homeSection(),
+		...frameSections(session.features, session.workspaces.current?.language ?? null)
+	]);
 	const visibleIds = $derived(sections.map((s) => s.id));
 	const phone = $derived(store.phone);
 	const bar = $derived(store.bar);
@@ -161,12 +164,6 @@
 		apply({ phone: mode }, t('settings.navLayout.modeSaved', { mode: t(MODE_TEXT[mode].label) }));
 	}
 
-	function positionOf(id: string, list: readonly string[]): { position: number; count: number } {
-		const shown = new Set(visibleIds);
-		const order = list.filter((other) => shown.has(other));
-		return { position: order.indexOf(id) + 1, count: order.length };
-	}
-
 	async function toggle(section: FrameSection, on: boolean): Promise<void> {
 		apply(
 			{ bar: toggleInBar(bar, section.id, on) },
@@ -198,7 +195,9 @@
 	<p class="hint">{t(MODE_TEXT[phone].description)}</p>
 	<p class="hint">{t('settings.navLayout.hint')}</p>
 	<p class="save-status">
-		{#if saveStatus === 'saving'}{t('common.state.saving')}{:else if saveStatus === 'saved'}{t('settings.navLayout.saved')}{/if}
+		{#if saveStatus === 'saving'}{t('common.state.saving')}{:else if saveStatus === 'saved'}{t(
+				'settings.navLayout.saved'
+			)}{/if}
 	</p>
 	{#if saveStatus === 'error'}
 		<div class="save-error" role="alert">

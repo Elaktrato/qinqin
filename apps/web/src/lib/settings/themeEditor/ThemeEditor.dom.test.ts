@@ -12,15 +12,39 @@ const api = vi.hoisted(() => ({
 	importThemeFile: vi.fn(),
 	exportOwnTheme: vi.fn(async () => new Blob(['[]']))
 }));
-vi.mock('#lib/api/ownThemes.ts', async (orig) => ({ ...(await orig<typeof import('#lib/api/ownThemes.ts')>()), ...api }));
+vi.mock('#lib/api/ownThemes.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/ownThemes.ts')>()),
+	...api
+}));
 const files = vi.hoisted(() => ({ saveFile: vi.fn(async () => 'saved' as const) }));
-vi.mock('#lib/native/files.ts', async (orig) => ({ ...(await orig<typeof import('#lib/native/files.ts')>()), ...files }));
+vi.mock('#lib/native/files.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/native/files.ts')>()),
+	...files
+}));
 
 import ThemeEditor from './ThemeEditor.svelte';
 
-const day: ListedTheme = { ...FALLBACK_THEMES[0], family: FALLBACK_THEMES[0].family ?? '', packId: 'qinqin', builtin: true };
-const night: ListedTheme = { ...FALLBACK_THEMES[1], family: FALLBACK_THEMES[1].family ?? '', packId: 'qinqin', builtin: true };
-const sunset: ListedTheme = { ...night, id: 'own-sunset', name: 'Sunset', family: '', packId: '', builtin: false, own: true };
+const day: ListedTheme = {
+	...FALLBACK_THEMES[0],
+	family: FALLBACK_THEMES[0].family ?? '',
+	packId: 'qinqin',
+	builtin: true
+};
+const night: ListedTheme = {
+	...FALLBACK_THEMES[1],
+	family: FALLBACK_THEMES[1].family ?? '',
+	packId: 'qinqin',
+	builtin: true
+};
+const sunset: ListedTheme = {
+	...night,
+	id: 'own-sunset',
+	name: 'Sunset',
+	family: '',
+	packId: '',
+	builtin: false,
+	own: true
+};
 
 let store: ThemeStore;
 let own: ListedTheme[];
@@ -113,7 +137,9 @@ describe('the theme editor (#311)', () => {
 		await setup({ version: 1, mode: 'dark', dark: { theme: 'own-sunset', accent: null } });
 		expect(screen.getByRole('textbox', { name: 'Name' })).toHaveProperty('value', 'Sunset');
 		await fireEvent.click(screen.getByRole('button', { name: 'Download theme file' }));
-		await waitFor(() => expect(files.saveFile).toHaveBeenCalledWith('sunset.json', 'application/json', expect.any(Blob)));
+		await waitFor(() =>
+			expect(files.saveFile).toHaveBeenCalledWith('sunset.json', 'application/json', expect.any(Blob))
+		);
 		expect(api.exportOwnTheme).toHaveBeenCalledWith('own-sunset', 'file');
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete theme' }));
 		const dialog = await screen.findByRole('dialog');
@@ -123,7 +149,9 @@ describe('the theme editor (#311)', () => {
 
 	it('opens an imported theme as a new draft', async () => {
 		await setup();
-		api.importThemeFile.mockResolvedValueOnce([{ theme: { ...sunset, id: 'own-dusk', name: 'Dusk' }, checks: [], blocking: [] }]);
+		api.importThemeFile.mockResolvedValueOnce([
+			{ theme: { ...sunset, id: 'own-dusk', name: 'Dusk' }, checks: [], blocking: [] }
+		]);
 		const input = screen.getByLabelText('Import a theme file (.json)') as HTMLInputElement;
 		const file = new File(['[]'], 'themes.json', { type: 'application/json' });
 		Object.defineProperty(input, 'files', { value: [file], configurable: true });

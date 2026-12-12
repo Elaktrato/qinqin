@@ -54,7 +54,6 @@ const MAX_ACCENTS = 16;
 const MAX_TAG = 16;
 
 function validTag(t: string): boolean {
-	// eslint-disable-next-line no-control-regex
 	return t !== '' && [...t].length <= MAX_TAG && !/[(),\t\u0000-\u001f\u007f-\u009f]/.test(t);
 }
 

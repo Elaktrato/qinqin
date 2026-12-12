@@ -27,15 +27,23 @@ describe('lesson data (#222)', () => {
 
 	it('loadWordInfo reports a failed load (offline, server error), but not an entry that is gone (404)', async () => {
 		const offline = { failed: false };
-		await loadWordInfo([word('a', 1), word('b', 2)], async (id) => {
-			if (id === 2) throw new TypeError('offline');
-			return entry(id, 'hi');
-		}, offline);
+		await loadWordInfo(
+			[word('a', 1), word('b', 2)],
+			async (id) => {
+				if (id === 2) throw new TypeError('offline');
+				return entry(id, 'hi');
+			},
+			offline
+		);
 		expect(offline.failed).toBe(true);
 		const gone = { failed: false };
-		const info = await loadWordInfo([word('a', 1)], async () => {
-			throw new ApiError(404, '{"error":"not_found","message":"no entry"}');
-		}, gone);
+		const info = await loadWordInfo(
+			[word('a', 1)],
+			async () => {
+				throw new ApiError(404, '{"error":"not_found","message":"no entry"}');
+			},
+			gone
+		);
 		expect(gone.failed).toBe(false);
 		expect(info.get('a')?.gloss).toBeNull();
 	});
@@ -49,10 +57,18 @@ describe('lesson data (#222)', () => {
 		});
 		await loadWordInfo([word('a', 1), word('b', 2), word('d', 4)], fetchEntry, undefined, held);
 		expect(fetchEntry).toHaveBeenCalledTimes(3);
-		expect([...held.entries()]).toEqual([[1, 'hello'], [4, null]]);
+		expect([...held.entries()]).toEqual([
+			[1, 'hello'],
+			[4, null]
+		]);
 		fetchEntry.mockClear();
 		const report = { failed: false };
-		const info = await loadWordInfo([word('a', 1), word('b', 2), word('c', 3), word('d', 4)], fetchEntry, report, held);
+		const info = await loadWordInfo(
+			[word('a', 1), word('b', 2), word('c', 3), word('d', 4)],
+			fetchEntry,
+			report,
+			held
+		);
 		expect(fetchEntry.mock.calls.map(([id]) => id)).toEqual([2, 3]);
 		expect(report.failed).toBe(true);
 		expect([...info.values()].map((w) => w.gloss)).toEqual(['hello', null, 'hello', null]);
@@ -65,11 +81,15 @@ describe('lesson data (#222)', () => {
 		await loadWordInfo([word('a', 1)], async (id) => entry(id, 'from A'), undefined, courseGlosses(cache, a));
 		// Workspace B (same language, another dictionary order) does not see A's gloss: it asks the server.
 		const fetchB = vi.fn(async (id: number) => entry(id, 'from B'));
-		expect((await loadWordInfo([word('a', 1)], fetchB, undefined, courseGlosses(cache, b))).get('a')?.gloss).toBe('from B');
+		expect((await loadWordInfo([word('a', 1)], fetchB, undefined, courseGlosses(cache, b))).get('a')?.gloss).toBe(
+			'from B'
+		);
 		expect(fetchB).toHaveBeenCalledTimes(1);
 		expect(courseGlosses(cache, a).get(1)).toBe('from A');
 		// A's settings as they were keep its glosses; a new order, a hidden dictionary or a lookup-hidden one drops them.
-		expect(courseGlosses(cache, { id: 1, settings: { dictionaryOrder: [3, 2], theme: 'night' } }).get(1)).toBe('from A');
+		expect(courseGlosses(cache, { id: 1, settings: { dictionaryOrder: [3, 2], theme: 'night' } }).get(1)).toBe(
+			'from A'
+		);
 		expect(courseGlosses(cache, { id: 1, settings: { dictionaryOrder: [2, 3] } }).size).toBe(0);
 		courseGlosses(cache, b).set(5, 'kept');
 		expect(courseGlosses(cache, { id: 2, settings: { ...b.settings, hiddenDictionaries: [3] } }).size).toBe(0);
@@ -88,10 +108,20 @@ describe('lesson data (#222)', () => {
 	});
 
 	it('loadCharacterInfo: the character entry a search finds, with its first reading and gloss; none when absent', async () => {
-		const hit = { id: 9, kind: 'character', written: '好', readings: [{ type: 'pinyin', value: 'hǎo', plain: 'hao', ord: 0 }], glosses: [{ dictionaryId: 1, gloss: 'good; well' }] } as unknown as SearchHit;
-		const searchFn = vi.fn(async (_lang: string, q: string) => (q === '好' ? [{ ...hit, written: '好好', kind: 'word' } as SearchHit, hit] : []));
+		const hit = {
+			id: 9,
+			kind: 'character',
+			written: '好',
+			readings: [{ type: 'pinyin', value: 'hǎo', plain: 'hao', ord: 0 }],
+			glosses: [{ dictionaryId: 1, gloss: 'good; well' }]
+		} as unknown as SearchHit;
+		const searchFn = vi.fn(async (_lang: string, q: string) =>
+			q === '好' ? [{ ...hit, written: '好好', kind: 'word' } as SearchHit, hit] : []
+		);
 		const info = await loadCharacterInfo('zh', ['好', '谢'], searchFn);
-		expect([...info.entries()]).toEqual([['好', { key: '好', form: '好', reading: 'hǎo', entryId: 9, gloss: 'good' }]]);
+		expect([...info.entries()]).toEqual([
+			['好', { key: '好', form: '好', reading: 'hǎo', entryId: 9, gloss: 'good' }]
+		]);
 		expect(searchFn).toHaveBeenCalledWith('zh', '好', { kind: 'character' });
 	});
 
@@ -99,7 +129,14 @@ describe('lesson data (#222)', () => {
 		const lesson = {
 			id: 'shi',
 			examples: [
-				{ id: 'e1', text: '我是学生。', reading: '', translation: 'I am a student.', focus: '是', distractors: ['有', '在'] },
+				{
+					id: 'e1',
+					text: '我是学生。',
+					reading: '',
+					translation: 'I am a student.',
+					focus: '是',
+					distractors: ['有', '在']
+				},
 				{ id: 'e2', text: '他很好。', reading: '', translation: 'He is well.', focus: '', distractors: [] }
 			]
 		};
@@ -111,7 +148,13 @@ describe('lesson data (#222)', () => {
 		const items = await loadGrammarItems(['g:shi', 'g:gone', 'g:boom', 'bad'], load);
 		expect([...items.keys()]).toEqual(['g:shi']);
 		const [item] = items.get('g:shi')!;
-		expect(item).toMatchObject({ id: 'e1', before: '我', after: '学生。', answer: '是', translation: 'I am a student.' });
+		expect(item).toMatchObject({
+			id: 'e1',
+			before: '我',
+			after: '学生。',
+			answer: '是',
+			translation: 'I am a student.'
+		});
 		expect([...item.choices].sort()).toEqual(['在', '是', '有']);
 		expect(load).toHaveBeenCalledTimes(3);
 		const report = { failed: false };
@@ -122,7 +165,13 @@ describe('lesson data (#222)', () => {
 	});
 
 	it('courseKnownIndex: the shared predicate index over the history (marks, carded words)', () => {
-		const index = courseKnownIndex(history({ known: [5], cards: [{ id: 'c1', kind: 'vocab', entryId: 6, deckIds: [], createdAt: '' }] as never }), IDENTITY_CLOCK);
+		const index = courseKnownIndex(
+			history({
+				known: [5],
+				cards: [{ id: 'c1', kind: 'vocab', entryId: 6, deckIds: [], createdAt: '' }] as never
+			}),
+			IDENTITY_CLOCK
+		);
 		expect(index.marks.has(5)).toBe(true);
 		expect(index.carded.has(6)).toBe(true);
 	});

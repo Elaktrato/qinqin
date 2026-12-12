@@ -26,7 +26,9 @@ describe('knownEntries (frequency/known.json)', () => {
 		const c = fixture.cases[0];
 		const schedules = c.schedules as Record<string, Schedule>;
 		const scheduleOf = (id: string) => schedules[id] ?? null;
-		expect(knownEntries(c.cards as StudyCard[], scheduleOf, [])).toEqual(knownEntries(c.cards as StudyCard[], scheduleOf));
+		expect(knownEntries(c.cards as StudyCard[], scheduleOf, [])).toEqual(
+			knownEntries(c.cards as StudyCard[], scheduleOf)
+		);
 	});
 });
 

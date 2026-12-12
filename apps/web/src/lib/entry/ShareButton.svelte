@@ -36,9 +36,15 @@
 
 {#if available}
 	{#if icon}
-		<IconButton icon={copied ? 'check' : 'share'} label={copied ? t('common.action.copied') : label} onclick={share} />
+		<IconButton
+			icon={copied ? 'check' : 'share'}
+			label={copied ? t('common.action.copied') : label}
+			onclick={share}
+		/>
 	{:else}
-		<Button variant="plain" aria-label={label} onclick={share}>{copied ? t('common.action.copied') : t('common.action.share')}</Button>
+		<Button variant="plain" aria-label={label} onclick={share}>
+			{copied ? t('common.action.copied') : t('common.action.share')}
+		</Button>
 	{/if}
 	<span class="visually-hidden" role="status">{copied ? t('common.action.copied') : ''}</span>
 {/if}

@@ -25,8 +25,11 @@
 	const whole = $derived(Math.max(total ?? sum, sum, 1));
 	const parts = $derived(studied.map((s) => ({ stage: s, pct: ((counts[s] ?? 0) / whole) * 100 })));
 	const words = $derived(
-		formatList([...studied, ...((counts.none ?? 0) > 0 ? (['none'] as Stage[]) : [])]
-			.map((s) => t('common.stage.count', { stage: stageLabel(s), count: counts[s] ?? 0 })))
+		formatList(
+			[...studied, ...((counts.none ?? 0) > 0 ? (['none'] as Stage[]) : [])].map((s) =>
+				t('common.stage.count', { stage: stageLabel(s), count: counts[s] ?? 0 })
+			)
+		)
 	);
 	const name = $derived(
 		sum === 0 ? t('common.stage.barEmpty') : label ? t('common.stage.barLabel', { label, counts: words }) : words

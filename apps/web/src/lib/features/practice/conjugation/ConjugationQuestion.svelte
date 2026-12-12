@@ -23,7 +23,9 @@
 	const word = $derived(data.word);
 	const answers = $derived(word.forms[data.form] ?? []);
 	const shown = $derived(shownAnswer(answers));
-	const wordRomaji = $derived(roman.shows('romaji') ? (word.readings.find((r) => r.type === 'romaji')?.value ?? '') : '');
+	const wordRomaji = $derived(
+		roman.shows('romaji') ? (word.readings.find((r) => r.type === 'romaji')?.value ?? '') : ''
+	);
 
 	let typed = $state('');
 	let composing = $state(false);
@@ -98,7 +100,7 @@
 <div class="word" lang={JA}>
 	<p class="prompt" aria-label={t('practice.conjugation.dictionaryForm')}>{word.written}</p>
 	{#if word.reading !== word.written}<p class="kana">{word.reading}</p>{/if}
-	{#if wordRomaji}<p class="romaji" >{wordRomaji}</p>{/if}
+	{#if wordRomaji}<p class="romaji">{wordRomaji}</p>{/if}
 </div>
 
 {#if data.mode === 'produce'}
@@ -133,10 +135,14 @@
 			/>
 			{#if !answered}
 				<div class="actions">
-					<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>{t('practice.conjugation.check')}</Button>
+					<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>
+						{t('practice.conjugation.check')}
+					</Button>
 					<Button onclick={() => (choosing = true)}>{t('practice.conjugation.showChoices')}</Button>
 				</div>
-				<p class="problem">{#if problem}<span role="alert">{problem}</span>{/if}</p>
+				<p class="problem">
+					{#if problem}<span role="alert">{problem}</span>{/if}
+				</p>
 			{/if}
 		</div>
 	{/if}
@@ -166,7 +172,9 @@
 		{:else}
 			{t('practice.conjugation.right')}
 		{/if}
-		{#if data.mode === 'produce' && roman.shows('romaji') && shown.romaji}<span class="romaji">{shown.romaji}</span>{/if}
+		{#if data.mode === 'produce' && roman.shows('romaji') && shown.romaji}<span class="romaji">
+				{shown.romaji}
+			</span>{/if}
 	</p>
 {/if}
 

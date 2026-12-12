@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../api/client';
 import { sendReminderTest } from './test';
 
-const fail = (status: number, error: string) => vi.fn(async () => { throw new ApiError(status, JSON.stringify({ error, message: 'x' })); }) as never;
+const fail = (status: number, error: string) =>
+	vi.fn(async () => {
+		throw new ApiError(status, JSON.stringify({ error, message: 'x' }));
+	}) as never;
 
 describe('sendReminderTest', () => {
 	it('POSTs the channel and is ok on 204', async () => {
@@ -22,7 +25,14 @@ describe('sendReminderTest', () => {
 		expect(await sendReminderTest('push', fail(status, code))).toEqual({ ok: false, messageKey: key });
 	});
 	it('an unreachable server is the generic message', async () => {
-		expect(await sendReminderTest('push', vi.fn(async () => { throw new TypeError('offline'); }) as never)).toEqual({
+		expect(
+			await sendReminderTest(
+				'push',
+				vi.fn(async () => {
+					throw new TypeError('offline');
+				}) as never
+			)
+		).toEqual({
 			ok: false,
 			messageKey: 'settings.reminders.test.error.other'
 		});

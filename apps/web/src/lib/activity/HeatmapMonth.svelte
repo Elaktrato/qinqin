@@ -33,7 +33,13 @@
 </script>
 
 <div class="month-head">
-	<IconButton icon="back" size="s" label={t('widgets.activity.month.previous')} disabled={!canPrev} onclick={onprev} />
+	<IconButton
+		icon="back"
+		size="s"
+		label={t('widgets.activity.month.previous')}
+		disabled={!canPrev}
+		onclick={onprev}
+	/>
 	<h3 class="month-name" aria-live="polite">{title}</h3>
 	<IconButton icon="forward" size="s" label={t('widgets.activity.month.next')} disabled={!canNext} onclick={onnext} />
 	{#if summary !== null}
@@ -49,7 +55,9 @@
 		{#if slot.day === null}
 			<span class="blank"></span>
 		{:else if slot.future}
-			<span class="tile future" data-day={slot.day}><span class="dn">{formatNumber(Number(slot.day.slice(8)))}</span></span>
+			<span class="tile future" data-day={slot.day}>
+				<span class="dn">{formatNumber(Number(slot.day.slice(8)))}</span>
+			</span>
 		{:else}
 			{@const cell = byDay.get(slot.day)}
 			<span
@@ -58,7 +66,9 @@
 				class:today={slot.day === today}
 				data-day={slot.day}
 				title={cell?.label}
-			><span class="dn">{formatNumber(Number(slot.day.slice(8)))}</span></span>
+			>
+				<span class="dn">{formatNumber(Number(slot.day.slice(8)))}</span>
+			</span>
 		{/if}
 	{/each}
 </div>

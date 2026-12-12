@@ -15,7 +15,12 @@ export function rippleDayKey(user: number | null): string {
  * this device — the caller plays the ripples — and records it; false when they already played that day. Without
  * storage, `memory` (when given) keeps the record; with neither, the ripples stay still (the calmer guess).
  */
-export function claimRipples(storage: Storage | null, user: number | null, today: string, memory?: Map<string, string>): boolean {
+export function claimRipples(
+	storage: Storage | null,
+	user: number | null,
+	today: string,
+	memory?: Map<string, string>
+): boolean {
 	const key = rippleDayKey(user);
 	if (storage !== null) {
 		try {

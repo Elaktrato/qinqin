@@ -12,11 +12,53 @@ const SHAPES: Record<string, readonly string[]> = {
 	workspaces: ['id', 'language', 'name', 'settings', 'updatedAt'],
 	features: ['id', 'enabled', 'updatedAt'],
 	rows: ['key', 'userId', 'workspaceId', 'data', 'version', 'updatedAt', 'deletedAt'],
-	books: ['id', 'workspaceId', 'language', 'title', 'author', 'source', 'sourceId', 'sourceUrl', 'attribution', 'licenseNote', 'chapterCount', 'position', 'createdAt', 'updatedAt', 'deletedAt'],
+	books: [
+		'id',
+		'workspaceId',
+		'language',
+		'title',
+		'author',
+		'source',
+		'sourceId',
+		'sourceUrl',
+		'attribution',
+		'licenseNote',
+		'chapterCount',
+		'position',
+		'createdAt',
+		'updatedAt',
+		'deletedAt'
+	],
 	bookmarks: ['id', 'bookId', 'position', 'label', 'createdAt', 'updatedAt', 'deletedAt'],
-	highlights: ['id', 'bookId', 'chapter', 'paragraph', 'start', 'end', 'text', 'color', 'note', 'createdAt', 'updatedAt', 'deletedAt'],
+	highlights: [
+		'id',
+		'bookId',
+		'chapter',
+		'paragraph',
+		'start',
+		'end',
+		'text',
+		'color',
+		'note',
+		'createdAt',
+		'updatedAt',
+		'deletedAt'
+	],
 	overlays: ['entryId', 'written', 'readings', 'updatedAt'],
-	sentences: ['id', 'entryId', 'sourcePack', 'userId', 'hanzi', 'pinyin', 'translation', 'updatedAt', 'deletedAt', 'ai', 'source', 'translationAi'],
+	sentences: [
+		'id',
+		'entryId',
+		'sourcePack',
+		'userId',
+		'hanzi',
+		'pinyin',
+		'translation',
+		'updatedAt',
+		'deletedAt',
+		'ai',
+		'source',
+		'translationAi'
+	],
 	events: ['id', 'workspaceId', 'device', 'ts', 'type', 'payload', 'updatedAt']
 };
 const LIBRARY = new Set(['books', 'bookmarks', 'highlights']);
@@ -35,7 +77,8 @@ export function readableRow(collection: string, raw: unknown): boolean {
 	if (TYPED.has(collection)) return parseRow(collection as StudyCollection, raw) !== null;
 	const shape = SHAPES[collection];
 	if (shape === undefined || !isRecord(raw)) return false;
-	if (LIBRARY.has(collection) && sameKeys(raw, LIBRARY_TOMBSTONE)) return isTime(raw.updatedAt) && isTime(raw.deletedAt);
+	if (LIBRARY.has(collection) && sameKeys(raw, LIBRARY_TOMBSTONE))
+		return isTime(raw.updatedAt) && isTime(raw.deletedAt);
 	if (!sameKeys(raw, shape)) return false;
 	if ('updatedAt' in raw && !isTime(raw.updatedAt)) return false;
 	if ('deletedAt' in raw && raw.deletedAt !== null && !isTime(raw.deletedAt)) return false;

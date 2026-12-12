@@ -57,7 +57,9 @@ describe('StarterDecks', () => {
 
 	it('a section per pack with its licence line, a row per size loaded once (#360 LevelDecks)', async () => {
 		render(StarterDecks, { props: { language: 'ja', ownedEntryIds: new Set([2]) }, context: ctx.context });
-		expect(await screen.findByRole('heading', { level: 2, name: 'Starter decks · Jiten frequency list' })).toBeTruthy();
+		expect(
+			await screen.findByRole('heading', { level: 2, name: 'Starter decks · Jiten frequency list' })
+		).toBeTruthy();
 		expect(screen.getByText('From Jiten frequency list · CC BY-SA 4.0')).toBeTruthy();
 		const links = screen.getAllByRole('link', { name: /^Top / });
 		expect(links.map((a) => a.querySelector('.label')?.textContent)).toEqual(['Top 500', 'Top 1000', 'Top 2000']);

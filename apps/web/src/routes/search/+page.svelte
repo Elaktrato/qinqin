@@ -7,7 +7,7 @@
 	// in place and Back returns to the list.
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
-	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { searchOrOffline } from '#lib/offline/fallback.ts';
@@ -15,8 +15,6 @@
 	import { recordLookup } from '#lib/lookups/sink.ts';
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import { getEntryRanks } from '#lib/api/frequency.ts';
-	import { fetchComponents } from '#lib/api/components.ts';
-	import { fetchCharacters } from '#lib/api/characters.ts';
 	import {
 		clearFilters,
 		filtersFromParams,
@@ -34,27 +32,26 @@
 		toneFromParams,
 		type SearchFilters
 	} from '#lib/search/searchFilters.ts';
-	import { builtWith, dictionaryView, hitTags, queryShape, type BuiltWithChar, type DictionaryTab } from '#lib/search/dictionaryView.ts';
+	import { builtWithStages, type BuiltWithView } from '#lib/search/builtWithStages.ts';
+	import { resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
+	import { dictionaryView, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { firstGloss } from '#lib/search/rowText.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { languageLabel, usesHan } from '#lib/languages/index.ts';
-	import { FRAME_PHONE_BREAKPOINT, PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { PHONE_MEDIA_QUERY, followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
-	import { markedSyllable, type Tone } from '#lib/exercises/tones.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { partsHref } from '#lib/radicals/url.ts';
 	import { loadStudyHistory } from '#lib/studycore/data.ts';
 	import { activeWeights } from '#lib/studycore/readModel.ts';
 	import { contextForData } from '#lib/studycore/currentContext.ts';
-	import { masteryForChars } from '#lib/studycore/mastery.ts';
 	import { decksContaining } from '#lib/entry/decks.ts';
 	import { masteryIndex, NOT_STUDIED, type RingValue } from '#lib/entry/entryMastery.ts';
 	import { loadNotes } from '#lib/notes/store.ts';
-	import { charStage } from '#lib/stages/stages.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import CharTile from '#lib/ui/CharTile.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
@@ -80,15 +77,8 @@
 	const RESULT_CAP = 50;
 	// The character strip and the built-with marks show at most this many.
 	const STRIP_MAX = 8;
-	const TAB_LABEL: Record<DictionaryTab, MessageKey> = {
-		all: 'search.tabs.all',
-		words: 'search.tabs.words',
-		characters: 'search.tabs.characters',
-		notes: 'search.tabs.notes'
-	};
 	const BUILT_MAX = 24;
 
-	let query = $state('');
 	let hits = $state<SearchHit[]>([]);
 	let loading = $state(false);
 	let error = $state('');
@@ -102,6 +92,8 @@
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
 	const hidden = $derived(hiddenDictionaries(session.workspaces.current));
 	const urlQuery = $derived(page.url.searchParams.get('q') ?? '');
+	// The URL is the source of truth for the query: the input mirrors it (and is typed into until the next search).
+	let query = $derived(urlQuery);
 	const selected = $derived(selectedFromParams(page.url.searchParams));
 	const filters = $derived(filtersFromParams(page.url.searchParams));
 	const tab = $derived(tabOf(filters));
@@ -121,7 +113,7 @@
 	let ranks = $state.raw<Map<number, number>>(new Map());
 	let decks = $state.raw<Map<number, number>>(new Map());
 	let notes = $state.raw<Set<number>>(new Set());
-	let built = $state.raw<{ part: string; chars: (BuiltWithChar & { stage: ReturnType<typeof charStage> })[]; total: number } | null>(null);
+	let built = $state.raw<BuiltWithView | null>(null);
 
 	const shape = $derived(queryShape(activeQuery, lang ?? ''));
 	const view = $derived(
@@ -174,22 +166,13 @@
 	});
 
 	function rowKeys(event: KeyboardEvent): void {
-		const key = event.key;
-		if (key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'Home' && key !== 'End') return;
+		if (rowStep(event.key, 0, rows.length) === null) return;
 		const target = event.target instanceof Element ? event.target.closest('[data-row-id]') : null;
 		const current = Number(target?.getAttribute('data-row-id') ?? activeId);
 		const index = rows.findIndex((h) => h.id === current);
 		if (index < 0) return;
 		event.preventDefault();
-		const next =
-			key === 'Home'
-				? 0
-				: key === 'End'
-					? rows.length - 1
-					: key === 'ArrowDown'
-						? Math.min(index + 1, rows.length - 1)
-						: Math.max(index - 1, 0);
-		const id = rows[next]?.id;
+		const id = rows[rowStep(event.key, index, rows.length) ?? index]?.id;
 		if (id === undefined) return;
 		activeId = id;
 		document.getElementById(`hit-row-${id}`)?.focus();
@@ -206,15 +189,7 @@
 	const noDictionary = $derived(lang !== null && installedCodes !== null && !installedCodes.has(lang.toLowerCase()));
 
 	onMount(() => {
-		let media: MediaQueryList | null = null;
-		const change = (e: MediaQueryListEvent): void => {
-			wide = e.matches;
-		};
-		if (typeof window.matchMedia === 'function') {
-			media = window.matchMedia(`(min-width: ${FRAME_PHONE_BREAKPOINT}px)`);
-			wide = media.matches;
-			media.addEventListener('change', change);
-		}
+		const stopFrame = followPhoneFrame((phone) => (wide = !phone));
 		listLanguages().then(
 			(list) => (installedCodes = new Set(list.filter((l) => l.installed).map((l) => l.code.toLowerCase()))),
 			() => {}
@@ -226,7 +201,7 @@
 			},
 			() => (schemesFailed = true)
 		);
-		return () => media?.removeEventListener('change', change);
+		return stopFrame;
 	});
 
 	// Tabs and the level act on the committed search (the URL query), never on text still being typed.
@@ -240,27 +215,13 @@
 	const tabs = $derived(
 		(['all', 'words', 'characters', 'notes'] as DictionaryTab[]).map((id) => ({
 			id,
-			label: t(TAB_LABEL[id]),
+			label: tabLabel(id),
 			href: filterHrefOf({ ...filters, kind: kindOfTab(id) }, id === 'all' || id === 'words' ? urlTone : null)
 		}))
 	);
 
-	// The tone choice of a syllable: All, then each tone the results have, written with its mark (gū, gú, …).
-	const toneOptions = $derived(
-		view.mode === 'syllable'
-			? [
-					{ value: '0', label: t('search.tone.all') },
-					...view.tones.map((tone) => ({
-						value: String(tone),
-						label: tone === 5 ? t('search.tone.neutral') : markedSyllable(shape.kind === 'syllable' ? shape.syllables[0].plain : '', tone)
-					}))
-				]
-			: []
-	);
-	let toneValue = $state('0');
-	$effect(() => {
-		toneValue = String(view.tone ?? 0);
-	});
+	const toneOptions = $derived(toneChoices(view, shape));
+	let toneValue = $derived(String(view.tone ?? 0));
 	function chooseTone(value: string): void {
 		goto(searchHref(urlQuery.trim(), filters, selected, Number(value)), { reset: false }).catch(() => {});
 	}
@@ -293,11 +254,9 @@
 		void goto(searchHref(activeQuery, filters, entryId, urlTone), { replace: isWide, reset: !isWide });
 	}
 
-	const announcement = $derived.by(() => {
-		if (loading || error || !searched || tab === 'notes') return '';
-		if (hits.length === 0) return t('search.noResults', { query: activeQuery });
-		return t('search.resultsAnnounce', { count: hits.length, query: activeQuery });
-	});
+	const announcement = $derived(
+		resultsAnnouncement({ loading, error, searched, tab, count: hits.length, query: activeQuery })
+	);
 
 	async function runSearch(q: string, language: string, f: SearchFilters): Promise<void> {
 		const seq = ++requestSeq;
@@ -346,13 +305,10 @@
 		if (lang && activeQuery) void runSearch(activeQuery, lang, filters);
 	}
 
-	// The URL is the source of truth for the query: the input mirrors it.
-	$effect(() => {
-		query = urlQuery;
-	});
-
 	// Search whenever the URL query, the server filters or the workspace language change (not the tone or My notes).
-	const searchKey = $derived(`${urlQuery.trim()}\n${serverKind(filters)}\n${filters.scheme}\n${filters.level}\n${lang ?? ''}`);
+	const searchKey = $derived(
+		`${urlQuery.trim()}\n${serverKind(filters)}\n${filters.scheme}\n${filters.level}\n${lang ?? ''}`
+	);
 	$effect(() => {
 		void searchKey;
 		const q = urlQuery.trim();
@@ -392,9 +348,13 @@
 			() => {}
 		);
 		if (language) {
-			void getEntryRanks(language, list.map((h) => h.id)).then(
+			void getEntryRanks(
+				language,
+				list.map((h) => h.id)
+			).then(
 				(r) => {
-					if (live) ranks = new Map(r.ranks.filter((x) => x.rank !== null).map((x) => [x.id, x.rank as number]));
+					if (live)
+						ranks = new Map(r.ranks.filter((x) => x.rank !== null).map((x) => [x.id, x.rank as number]));
 				},
 				() => {}
 			);
@@ -423,34 +383,13 @@
 	$effect(() => {
 		const part = view.showCharacters ? view.partOf : null;
 		const language = lang;
-		const ws = workspaceId;
+		const ws = workspaceId !== null && app.auth.token ? workspaceId : null;
 		built = null;
 		if (part === null || !language) return;
 		let live = true;
-		void Promise.all([
-			fetchComponents(session.caches.components, language),
-			fetchCharacters(session.caches.characters, language),
-			ws !== null && app.auth.token ? loadStudyHistory(session.study, ws).catch(() => null) : Promise.resolve(null)
-		]).then(
-			([components, universe, history]) => {
-				if (!live) return;
-				const found = builtWith(part, components.chars, universe.chars, BUILT_MAX);
-				const scores =
-					history === null || ws === null
-						? new Map()
-						: masteryForChars(
-								found.chars.map((c) => c.glyph),
-								history.cards,
-								history.reviews,
-								new Date(),
-								activeWeights(history),
-								contextForData(session.zone, history, ws).clock
-							);
-				built = {
-					part,
-					total: found.total,
-					chars: found.chars.map((c) => ({ ...c, stage: scores.get(c.glyph)?.stage ?? 'none' }))
-				};
+		void builtWithStages(session, part, language, ws, BUILT_MAX).then(
+			(found) => {
+				if (live) built = found;
 			},
 			() => {}
 		);
@@ -464,7 +403,11 @@
 		return r ? { value: r.value, lang: readingLang(r.type, hit.language) } : null;
 	}
 	function tagsOf(hit: SearchHit) {
-		return hitTags(hit, { rank: ranks.get(hit.id) ?? null, decks: decks.get(hit.id) ?? 0, note: notes.has(hit.id) });
+		return hitTags(hit, {
+			rank: ranks.get(hit.id) ?? null,
+			decks: decks.get(hit.id) ?? 0,
+			note: notes.has(hit.id)
+		});
 	}
 	function ringOf(hit: SearchHit): RingValue | undefined {
 		if (!app.auth.token || workspaceId === null) return undefined;
@@ -530,15 +473,24 @@
 				<Tabs label={t('search.tabs.label')} {tabs} selected={tab} fill />
 				{#if showList && schemes.length > 0}
 					<div class="filters">
-						<Menu label={t('search.filters.level')} text={levelText} menuLabel={t('search.filters.level')} align="start">
-							<MenuItem checked={filters.scheme === '' && filters.level === ''} onselect={() => applyFilters({ ...filters, scheme: '', level: '' })}>
+						<Menu
+							label={t('search.filters.level')}
+							text={levelText}
+							menuLabel={t('search.filters.level')}
+							align="start"
+						>
+							<MenuItem
+								checked={filters.scheme === '' && filters.level === ''}
+								onselect={() => applyFilters({ ...filters, scheme: '', level: '' })}
+							>
 								{t('search.filters.anyLevelItem')}
 							</MenuItem>
 							{#each schemes as scheme (scheme.id)}
 								{#each scheme.levels as level (`${scheme.id}:${level.id}`)}
 									<MenuItem
 										checked={filters.scheme === scheme.packId && filters.level === level.name}
-										onselect={() => applyFilters(setLevel(setScheme(filters, scheme.packId ?? ''), level.name))}
+										onselect={() =>
+											applyFilters(setLevel(setScheme(filters, scheme.packId ?? ''), level.name))}
 									>
 										{t('search.filters.schemeLevel', { scheme: scheme.name, level: level.name })}
 									</MenuItem>
@@ -546,7 +498,12 @@
 							{/each}
 						</Menu>
 						{#if hasFilters({ ...filters, kind: '' })}
-							<Button variant="plain" onclick={() => applyFilters({ ...clearFilters(), kind: filters.kind })}>{t('search.filters.clear')}</Button>
+							<Button
+								variant="plain"
+								onclick={() => applyFilters({ ...clearFilters(), kind: filters.kind })}
+							>
+								{t('search.filters.clear')}
+							</Button>
 						{/if}
 					</div>
 				{:else if showList && schemesFailed}
@@ -566,28 +523,48 @@
 			{/if}
 
 			{#if lang === null && session.workspaces.loaded}
-				<StateNote kind="no-workspace" layout="inline" text={t('search.noWorkspace')} action={{ label: t('search.openSettings'), href: '/settings' }} />
+				<StateNote
+					kind="no-workspace"
+					layout="inline"
+					text={t('search.noWorkspace')}
+					action={{ label: t('search.openSettings'), href: '/settings' }}
+				/>
 			{:else if !showList}
-				<OwnResults query={searched ? activeQuery : ''} workspaceId={workspaceId} language={lang} />
+				<OwnResults query={searched ? activeQuery : ''} {workspaceId} language={lang} />
 				{#if !searched}<p class="hint">{t('search.own.enterQuery')}</p>{/if}
 			{:else if loading}
 				<Skeleton count={4} label={t('search.searching')} />
 			{:else if error}
-				<StateNote kind="error" layout="inline" text={error} action={{ label: t('common.action.retry'), onclick: retry }} />
+				<StateNote
+					kind="error"
+					layout="inline"
+					text={error}
+					action={{ label: t('common.action.retry'), onclick: retry }}
+				/>
 			{:else if searched && hits.length === 0}
 				<StateNote
 					kind="empty"
 					layout="inline"
 					title={t('search.empty.title')}
-					text={hasFilters(filters) ? t('search.noResultsFiltered', { query: activeQuery }) : t('search.noResults', { query: activeQuery })}
+					text={hasFilters(filters)
+						? t('search.noResultsFiltered', { query: activeQuery })
+						: t('search.noResults', { query: activeQuery })}
 				/>
 			{:else if hits.length > 0}
 				{#if view.mode === 'syllable' && toneOptions.length > 2}
-					<InlineChoice label={t('search.tone.label')} options={toneOptions} bind:value={toneValue} onchange={chooseTone} />
+					<InlineChoice
+						label={t('search.tone.label')}
+						options={toneOptions}
+						bind:value={toneValue}
+						onchange={chooseTone}
+					/>
 				{/if}
 				{#if view.mode === 'syllable' && view.showCharacters && view.strip.length > 0}
 					<section class="section" aria-labelledby="strip-heading">
-						<SectionHeading id="strip-heading" text={t('search.section.characters', { count: view.strip.length })}>
+						<SectionHeading
+							id="strip-heading"
+							text={t('search.section.characters', { count: view.strip.length })}
+						>
 							{#snippet actions()}<span class="aside">{t('search.strip.yoursFirst')}</span>{/snippet}
 						</SectionHeading>
 						<div class="strip">
@@ -603,16 +580,19 @@
 								/>
 							{/each}
 							{#if view.strip.length > STRIP_MAX && tab === 'all'}
-								<a class="more-tile" href={filterHrefOf({ ...filters, kind: 'character' }, urlTone)}
-									>{t('search.strip.more', { count: view.strip.length - STRIP_MAX })}</a
-								>
+								<a class="more-tile" href={filterHrefOf({ ...filters, kind: 'character' }, urlTone)}>
+									{t('search.strip.more', { count: view.strip.length - STRIP_MAX })}
+								</a>
 							{/if}
 						</div>
 					</section>
 				{/if}
 				{#if view.showWords && view.words.length > 0}
 					<section class="section" aria-labelledby="words-heading">
-						<SectionHeading id="words-heading" text={t('search.section.words', { count: view.words.length })} />
+						<SectionHeading
+							id="words-heading"
+							text={t('search.section.words', { count: view.words.length })}
+						/>
 						<ul class="results" aria-label={t('search.section.wordsList')}>
 							{#each view.words as hit (hit.id)}{@render row(hit)}{/each}
 						</ul>
@@ -620,7 +600,12 @@
 				{/if}
 				{#if view.showCharacters && view.mode !== 'syllable' && (view.characters.length > 0 || (built && built.chars.length > 0))}
 					<section class="section" aria-labelledby="chars-heading">
-						<SectionHeading id="chars-heading" text={t('search.section.characters', { count: view.characters.length + (built?.total ?? 0) })} />
+						<SectionHeading
+							id="chars-heading"
+							text={t('search.section.characters', {
+								count: view.characters.length + (built?.total ?? 0)
+							})}
+						/>
 						{#if view.characters.length > 0}
 							<ul class="results" aria-label={t('search.section.charactersList')}>
 								{#each view.characters as hit (hit.id)}{@render row(hit)}{/each}
@@ -630,10 +615,18 @@
 							<p class="aside built-title">{t('search.builtWith', { part: built.part })}</p>
 							<div class="marks">
 								{#each built.chars as c (c.id)}
-									<StageMark glyph={c.glyph} stage={c.stage} lang={studyLang(lang ?? undefined)} href={`/entry/${c.id}`} size={24} />
+									<StageMark
+										glyph={c.glyph}
+										stage={c.stage}
+										lang={studyLang(lang ?? undefined)}
+										href={`/entry/${c.id}`}
+										size={24}
+									/>
 								{/each}
 								{#if built.total > built.chars.length}
-									<a class="more-link" href={partsHref({ p: [built.part] })}>{t('search.builtWithAll', { count: formatNumber(built.total) })}</a>
+									<a class="more-link" href={partsHref({ p: [built.part] })}>
+										{t('search.builtWithAll', { count: formatNumber(built.total) })}
+									</a>
 								{/if}
 							</div>
 						{/if}
@@ -658,7 +651,9 @@
 		<div class="detail-pane">
 			{#if selected !== null}
 				<div class="back-to-results">
-					<Button variant="secondary" href={searchHref(activeQuery, filters, null, urlTone)}>{t('search.backToResults')}</Button>
+					<Button variant="secondary" href={searchHref(activeQuery, filters, null, urlTone)}>
+						{t('search.backToResults')}
+					</Button>
 				</div>
 			{/if}
 			{#if detailId !== null && (wide || selected !== null)}

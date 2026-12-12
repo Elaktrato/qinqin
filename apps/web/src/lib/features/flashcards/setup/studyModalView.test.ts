@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { defaultSetup, type StudySetup } from './setup';
 import type { OptInKind } from '#lib/studycore/types.ts';
-import { chipPatch, hiddenTypesText, noteText, startLength, toggleChip, visibleChips, whatLine } from './studyModalView';
+import {
+	chipPatch,
+	hiddenTypesText,
+	noteText,
+	startLength,
+	toggleChip,
+	visibleChips,
+	whatLine
+} from './studyModalView';
 
 const none = new Set<OptInKind>();
 const reverseOn = new Set<OptInKind>(['reverse']);
@@ -9,7 +17,12 @@ const reverseOn = new Set<OptInKind>(['reverse']);
 describe('visibleChips', () => {
 	it('shows only the kinds the language offers', () => {
 		expect(visibleChips(defaultSetup(), none, 'es').map((c) => c.id)).toEqual(['vocab', 'sentence']);
-		expect(visibleChips(defaultSetup(), none, 'zh').map((c) => c.id)).toEqual(['vocab', 'sentence', 'writing', 'tone']);
+		expect(visibleChips(defaultSetup(), none, 'zh').map((c) => c.id)).toEqual([
+			'vocab',
+			'sentence',
+			'writing',
+			'tone'
+		]);
 	});
 	it('shows Reverse and Cloze only when a selected deck switches them on, checked unless unchecked', () => {
 		const chips = visibleChips(defaultSetup(), reverseOn, 'ja');
@@ -32,7 +45,9 @@ describe('visibleChips', () => {
 		expect(off.unchecked).toEqual(['read']);
 		expect(off.cardTypes).toEqual(['vocab']);
 		expect(chipPatch(defaultSetup(), 'read', none, 'ja', ['vocab', 'read'])).toEqual({ unchecked: ['read'] });
-		expect(visibleChips({ ...defaultSetup(), mode: 'levels' }, none, 'ja', ['vocab', 'read']).map((c) => c.id)).not.toContain('read');
+		expect(
+			visibleChips({ ...defaultSetup(), mode: 'levels' }, none, 'ja', ['vocab', 'read']).map((c) => c.id)
+		).not.toContain('read');
 	});
 	it('locks the last selected chip, an opt-in one included', () => {
 		expect(visibleChips(defaultSetup(), none, 'ja').find((c) => c.id === 'vocab')?.locked).toBe(true);
@@ -45,7 +60,9 @@ describe('visibleChips', () => {
 describe('toggleChip', () => {
 	it('toggles a kind in the setup', () => {
 		expect(toggleChip(defaultSetup(), 'writing', none, 'ja').cardTypes).toEqual(['vocab', 'writing']);
-		expect(toggleChip({ ...defaultSetup(), cardTypes: ['vocab', 'writing'] }, 'vocab', none, 'ja').cardTypes).toEqual(['writing']);
+		expect(
+			toggleChip({ ...defaultSetup(), cardTypes: ['vocab', 'writing'] }, 'vocab', none, 'ja').cardTypes
+		).toEqual(['writing']);
 	});
 	it('an opt-in chip only changes unchecked', () => {
 		const off = toggleChip(defaultSetup(), 'reverse', reverseOn, 'ja');
@@ -94,14 +111,18 @@ describe('the card types without cards (#289)', () => {
 		expect(chips.find((c) => c.id === 'vocab')?.locked).toBe(true);
 		expect(toggleChip(setup, 'vocab', none, 'ja', ['vocab', 'writing'])).toBe(setup);
 		// The type comes back, still checked, when it has cards again.
-		expect(visibleChips(setup, none, 'ja', ['vocab', 'sentence', 'writing']).find((c) => c.id === 'sentence')?.checked).toBe(true);
+		expect(
+			visibleChips(setup, none, 'ja', ['vocab', 'sentence', 'writing']).find((c) => c.id === 'sentence')?.checked
+		).toBe(true);
 		// Unknown availability (null): every offered type.
 		expect(visibleChips(setup, none, 'ja', null).map((c) => c.id)).toEqual(['vocab', 'sentence', 'writing']);
 	});
 
 	it('chipPatch keeps hidden kinds in the stored list', () => {
 		const setup: StudySetup = { ...defaultSetup(), cardTypes: ['vocab', 'sentence'] };
-		expect(chipPatch(setup, 'writing', none, 'ja', ['vocab', 'writing'])).toEqual({ cardTypes: ['vocab', 'sentence', 'writing'] });
+		expect(chipPatch(setup, 'writing', none, 'ja', ['vocab', 'writing'])).toEqual({
+			cardTypes: ['vocab', 'sentence', 'writing']
+		});
 	});
 
 	it('hiddenTypesText groups the hidden types by reason; the seed hint for an administrator', () => {

@@ -22,7 +22,7 @@
 	import { addEntries, loadPage, type PageData } from '#lib/lookups/pageData.ts';
 	import { clearHistory, removeFromHistory, saveLookupCfg } from '#lib/lookups/store.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
-	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import {
 		ActionPair,
 		Button,
@@ -93,14 +93,22 @@
 	const today = day.today();
 	const dayOf = (iso: string) => day.dayOf(Date.parse(iso));
 	const lang = $derived(studyLang(ws?.language));
-	const rows = $derived(data ? historyRows(data.history, data.bases, data.books, data.stateOf, dayOf, filter, when, today) : []);
+	const rows = $derived(
+		data ? historyRows(data.history, data.bases, data.books, data.stateOf, dayOf, filter, when, today) : []
+	);
 	/** The words of the "when" tab before the no-card filter: what the count line counts against. */
-	const inTab = $derived(data ? historyRows(data.history, data.bases, data.books, data.stateOf, dayOf, 'all', when, today).length : 0);
+	const inTab = $derived(
+		data ? historyRows(data.history, data.bases, data.books, data.stateOf, dayOf, 'all', when, today).length : 0
+	);
 	const visible = $derived(rows.slice(0, shown));
 	const decks = $derived(deckOptions(data?.decks ?? []));
 	const deck = $derived(decks.find((d) => d.id === deckId) ?? decks[0]);
 	const often = $derived(
-		data ? promptItems(data.history, data.stateOf).filter((i) => data?.bases.has(i.entryId)).map((i) => i.entryId) : []
+		data
+			? promptItems(data.history, data.stateOf)
+					.filter((i) => data?.bases.has(i.entryId))
+					.map((i) => i.entryId)
+			: []
 	);
 	const oftenUnpicked = $derived(often.some((id) => !selected.includes(id)));
 
@@ -227,7 +235,11 @@
 	{#if wsId === null}
 		<StateNote kind="no-workspace" text={t('lookups.noWorkspace')} />
 	{:else if loadError}
-		<StateNote kind="error" text={loadError} action={{ label: t('common.action.retry'), onclick: () => wsId !== null && void load(wsId) }} />
+		<StateNote
+			kind="error"
+			text={loadError}
+			action={{ label: t('common.action.retry'), onclick: () => wsId !== null && void load(wsId) }}
+		/>
 	{:else if data === null}
 		<Skeleton shape="rows" count={5} label={t('common.loading')} />
 	{:else if data.history.items.length === 0}
@@ -237,14 +249,16 @@
 
 		<div class="count-line">
 			<p class="history-count">{historyCountText(rows.length, inTab, filter)}</p>
-			<Button variant="plain" aria-pressed={filter === 'nocard'} onclick={toggleFilter}>{t('lookups.filter.noCard')}</Button>
+			<Button variant="plain" aria-pressed={filter === 'nocard'} onclick={toggleFilter}>
+				{t('lookups.filter.noCard')}
+			</Button>
 		</div>
 		<!-- Read out only when the filter changes: Add and Forget have their own status. -->
 		<p class="filter-live visually-hidden" aria-live="polite">{filterAnnouncement}</p>
 		{#if often.length > 0 && oftenUnpicked}
-			<Button variant="plain" onclick={() => (selected = [...new Set([...selected, ...often])])}
-				>{t('lookups.selectOften', { count: often.length })}</Button
-			>
+			<Button variant="plain" onclick={() => (selected = [...new Set([...selected, ...often])])}>
+				{t('lookups.selectOften', { count: often.length })}
+			</Button>
 		{/if}
 
 		<p role="status" class="status">{status}</p>
@@ -270,7 +284,11 @@
 						>
 							{#snippet trail()}
 								{#if !row.missing}
-									<IconButton label={t('lookups.open', { word: row.written ?? '' })} icon="entry" href={`/entry/${row.entryId}`} />
+									<IconButton
+										label={t('lookups.open', { word: row.written ?? '' })}
+										icon="entry"
+										href={`/entry/${row.entryId}`}
+									/>
 								{/if}
 							{/snippet}
 						</CheckRow>
@@ -284,10 +302,12 @@
 
 		{#if selected.length > 0}
 			<div class="selection" role="group" aria-label={t('lookups.selection', { count: selected.length })}>
-				<Button variant="primary" disabled={busy} onclick={() => (deckSheet = true)} aria-haspopup="dialog"
-					>{t('lookups.addTo', { count: selected.length })}</Button
-				>
-				<Button disabled={busy} onclick={() => forget([...selected])}>{t('lookups.forget', { count: selected.length })}</Button>
+				<Button variant="primary" disabled={busy} onclick={() => (deckSheet = true)} aria-haspopup="dialog">
+					{t('lookups.addTo', { count: selected.length })}
+				</Button>
+				<Button disabled={busy} onclick={() => forget([...selected])}>
+					{t('lookups.forget', { count: selected.length })}
+				</Button>
 			</div>
 		{/if}
 	{/if}
@@ -304,24 +324,30 @@
 			{#if offerClear}
 				<p class="offer">
 					{t('lookups.recordingOff')}
-					<Button variant="plain" tone="danger" onclick={() => ((confirming = true), (offerClear = false))}
-						>{t('lookups.clearToo')}</Button
-					>
+					<Button variant="plain" tone="danger" onclick={() => ((confirming = true), (offerClear = false))}>
+						{t('lookups.clearToo')}
+					</Button>
 				</p>
 			{/if}
 			{#if data !== null && data.history.items.length > 0}
-				<ActionPair danger={{ label: t('lookups.clear'), onclick: () => (confirming = true), disabled: busy }} />
+				<ActionPair
+					danger={{ label: t('lookups.clear'), onclick: () => (confirming = true), disabled: busy }}
+				/>
 			{/if}
 		</div>
 	{/if}
 </div>
 
 <Sheet bind:open={deckSheet} label={t('lookups.deckSheet.title')} title={t('lookups.deckSheet.title')}>
-	<RadioList label={t('lookups.deck')} bind:value={deckId} options={decks.map((d) => ({ value: d.id, label: d.name }))} />
+	<RadioList
+		label={t('lookups.deck')}
+		bind:value={deckId}
+		options={decks.map((d) => ({ value: d.id, label: d.name }))}
+	/>
 	<div class="sheet-action">
-		<Button variant="primary" wide disabled={busy} onclick={() => add([...selected])}
-			>{t('lookups.deckSheet.add', { deck: deck.name })}</Button
-		>
+		<Button variant="primary" wide disabled={busy} onclick={() => add([...selected])}>
+			{t('lookups.deckSheet.add', { deck: deck.name })}
+		</Button>
 	</div>
 </Sheet>
 

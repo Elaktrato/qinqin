@@ -42,12 +42,29 @@ describe('admin sections (#367)', () => {
 		const ids = ADMIN_GROUPS.flatMap((g) => g.tiles);
 		expect(new Set(ids).size).toBe(ids.length);
 		expect(ADMIN_GROUPS[0].tiles).toEqual(['users', 'overview', 'roles', 'groups', 'signups']);
-		expect(ADMIN_GROUPS[1].tiles).toEqual(['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health']);
+		expect(ADMIN_GROUPS[1].tiles).toEqual([
+			'security',
+			'signin',
+			'packs',
+			'languages',
+			'ai',
+			'speech',
+			'email',
+			'backup',
+			'updates',
+			'health'
+		]);
 		expect(ADMIN_GROUPS[2].tiles).toEqual(['defaults', 'storage', 'reports', 'announcements', 'inactivity']);
 	});
 
 	it('gives tiles their badges from the server totals only', () => {
-		const groups = adminTiles({ people: 14, waitingSignUps: 2, openReports: 0, healthToCheck: 1, storageBytes: 2048 });
+		const groups = adminTiles({
+			people: 14,
+			waitingSignUps: 2,
+			openReports: 0,
+			healthToCheck: 1,
+			storageBytes: 2048
+		});
 		const tile = (id: string) => groups.flatMap((g) => g.tiles).find((t) => t.id === id)!;
 		expect(tile('users').badge).toBe('14');
 		expect(tile('signups').badge).toBe('2');

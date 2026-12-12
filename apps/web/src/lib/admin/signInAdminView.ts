@@ -20,11 +20,33 @@ export interface ProviderDraft {
 }
 
 export function blankDraft(): ProviderDraft {
-	return { slug: '', name: '', issuer: '', clientId: '', clientSecret: '', removeSecret: false, scopes: '', enabled: true, allowSignup: false, trustMfa: false };
+	return {
+		slug: '',
+		name: '',
+		issuer: '',
+		clientId: '',
+		clientSecret: '',
+		removeSecret: false,
+		scopes: '',
+		enabled: true,
+		allowSignup: false,
+		trustMfa: false
+	};
 }
 
 export function draftOf(p: AdminProvider): ProviderDraft {
-	return { slug: p.slug, name: p.name, issuer: p.issuer, clientId: p.clientId, clientSecret: '', removeSecret: false, scopes: p.scopes, enabled: p.enabled, allowSignup: p.allowSignup, trustMfa: p.trustMfa };
+	return {
+		slug: p.slug,
+		name: p.name,
+		issuer: p.issuer,
+		clientId: p.clientId,
+		clientSecret: '',
+		removeSecret: false,
+		scopes: p.scopes,
+		enabled: p.enabled,
+		allowSignup: p.allowSignup,
+		trustMfa: p.trustMfa
+	};
 }
 
 export function providerCreate(d: ProviderDraft): ProviderInput {

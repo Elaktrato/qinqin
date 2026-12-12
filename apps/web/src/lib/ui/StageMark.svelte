@@ -20,8 +20,14 @@
 		href,
 		onclick,
 		size = 19
-	}: { glyph: string; stage: Stage; lang?: string; href?: string; onclick?: (e: MouseEvent) => void; size?: number } =
-		$props();
+	}: {
+		glyph: string;
+		stage: Stage;
+		lang?: string;
+		href?: string;
+		onclick?: (e: MouseEvent) => void;
+		size?: number;
+	} = $props();
 
 	const name = $derived(t('common.stage.mark', { glyph, stage: stageLabel(stage) }));
 	// New and Learning share the lighter bar (design §6): a 14 % tint under a glyph is too faint to see.
@@ -30,17 +36,29 @@
 
 {#snippet inner()}
 	<span class="glyph" {lang} aria-hidden="true" style:font-size="{size}px">{glyph}</span>
-	{#if bar}<span class="bar st-{bar}" aria-hidden="true"></span>{:else}<span class="bar none" aria-hidden="true"></span>{/if}
+	{#if bar}<span class="bar st-{bar}" aria-hidden="true"></span>{:else}<span class="bar none" aria-hidden="true"
+		></span>{/if}
 {/snippet}
 
 {#if href}
-	<a class="stage-mark" class:unstudied={stage === 'none'} {href} aria-label={name} data-stage={stage}>{@render inner()}</a>
+	<a class="stage-mark" class:unstudied={stage === 'none'} {href} aria-label={name} data-stage={stage}>
+		{@render inner()}
+	</a>
 {:else if onclick}
-	<button type="button" class="stage-mark" class:unstudied={stage === 'none'} aria-label={name} data-stage={stage} {onclick}
-		>{@render inner()}</button
+	<button
+		type="button"
+		class="stage-mark"
+		class:unstudied={stage === 'none'}
+		aria-label={name}
+		data-stage={stage}
+		{onclick}
 	>
+		{@render inner()}
+	</button>
 {:else}
-	<span class="stage-mark" class:unstudied={stage === 'none'} role="img" aria-label={name} data-stage={stage}>{@render inner()}</span>
+	<span class="stage-mark" class:unstudied={stage === 'none'} role="img" aria-label={name} data-stage={stage}>
+		{@render inner()}
+	</span>
 {/if}
 
 <style>

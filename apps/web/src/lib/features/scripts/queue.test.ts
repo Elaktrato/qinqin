@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { allSystems, systemById } from './packs';
 import { DAY, MINUTE, type ItemState } from './progress';
-import { buildRound, distractors, itemQuestion, pickIds, seeded, shows, shuffle, syllableQuestion, wordQuestion } from './queue';
+import {
+	buildRound,
+	distractors,
+	itemQuestion,
+	pickIds,
+	seeded,
+	shows,
+	shuffle,
+	syllableQuestion,
+	wordQuestion
+} from './queue';
 
 const T0 = Date.parse('2026-11-26T10:00:00Z');
 const hira = systemById('hiragana')!;
@@ -42,7 +52,11 @@ describe('pickIds', () => {
 			['b', st(1, T0 + DAY, T0)]
 		]);
 		expect(new Set(pickIds(['a', 'b'], map, T0, 2, 5, seeded(1)))).toEqual(new Set(['a', 'b']));
-		expect(pickIds(['a', 'b', 'c', 'd'], map, T0, 3, 0, seeded(1)).filter((x) => x === 'a' || x === 'b' || x === 'c' || x === 'd')).toHaveLength(3);
+		expect(
+			pickIds(['a', 'b', 'c', 'd'], map, T0, 3, 0, seeded(1)).filter(
+				(x) => x === 'a' || x === 'b' || x === 'c' || x === 'd'
+			)
+		).toHaveLength(3);
 		const weakFirst = pickIds(['a', 'b'], map, T0, 1, 0, seeded(1));
 		expect(weakFirst).toEqual(['b']);
 	});
@@ -102,7 +116,13 @@ describe('itemQuestion', () => {
 	});
 
 	it('type: every glyph that shares the asked romanisation counts (じ/ぢ "ji", ず/づ "zu", the katakana rows too)', () => {
-		const ask = (system: typeof hira, glyph: string) => itemQuestion(system, 'type', system.items.find((i) => i.glyph === glyph)!, seeded(1));
+		const ask = (system: typeof hira, glyph: string) =>
+			itemQuestion(
+				system,
+				'type',
+				system.items.find((i) => i.glyph === glyph)!,
+				seeded(1)
+			);
 		expect(ask(hira, 'じ').accepts).toEqual(expect.arrayContaining(['じ', 'ぢ']));
 		expect(ask(hira, 'ぢ').accepts).toEqual(expect.arrayContaining(['じ', 'ぢ']));
 		expect(ask(hira, 'ず').accepts).toEqual(expect.arrayContaining(['ず', 'づ']));
@@ -180,6 +200,8 @@ describe('buildRound', () => {
 	});
 
 	it('is the same for the same seed', () => {
-		expect(buildRound(cyr, 'recall', new Map(), T0, seeded(9))).toEqual(buildRound(cyr, 'recall', new Map(), T0, seeded(9)));
+		expect(buildRound(cyr, 'recall', new Map(), T0, seeded(9))).toEqual(
+			buildRound(cyr, 'recall', new Map(), T0, seeded(9))
+		);
 	});
 });

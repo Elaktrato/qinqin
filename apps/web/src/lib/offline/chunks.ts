@@ -2,7 +2,16 @@
 // decoding each line strictly and writing one chunk's records in one IndexedDB transaction. Pure apart from the
 // transaction, so the install worker and the page (where no Worker exists) share it.
 
-import { done, STORES, type EntryRecord, type FormRecord, type LinkRecord, type ReadingRecord, type SenseRecord, type StrokeRecord } from './db';
+import {
+	done,
+	STORES,
+	type EntryRecord,
+	type FormRecord,
+	type LinkRecord,
+	type ReadingRecord,
+	type SenseRecord,
+	type StrokeRecord
+} from './db';
 
 export const KNOWN_FORMATS: readonly number[] = [1];
 
@@ -65,8 +74,10 @@ export function parseLine(text: string): Line {
 	switch (v[0]) {
 		case 'e': {
 			const [, id, kind, pri, uk, attrs, forms, readings] = v;
-			if (v.length !== 8 || !isId(id) || !isStr(kind) || !isInt(pri) || typeof uk !== 'boolean' || !isObj(attrs)) refuse('an entry');
-			if (!Object.values(attrs).every(isStr) || !Array.isArray(forms) || !Array.isArray(readings)) refuse('an entry');
+			if (v.length !== 8 || !isId(id) || !isStr(kind) || !isInt(pri) || typeof uk !== 'boolean' || !isObj(attrs))
+				refuse('an entry');
+			if (!Object.values(attrs).every(isStr) || !Array.isArray(forms) || !Array.isArray(readings))
+				refuse('an entry');
 			return {
 				kind: 'entry',
 				id,
@@ -75,18 +86,37 @@ export function parseLine(text: string): Line {
 				uk,
 				attrs: attrs as Record<string, string>,
 				forms: forms.map((f) => {
-					if (!Array.isArray(f) || f.length !== 3 || !isStr(f[0]) || !isStrList(f[1]) || !isInt(f[2])) refuse('a form');
+					if (!Array.isArray(f) || f.length !== 3 || !isStr(f[0]) || !isStrList(f[1]) || !isInt(f[2]))
+						refuse('a form');
 					return { text: f[0], flags: f[1], pri: f[2] };
 				}),
 				readings: readings.map((r) => {
-					if (!Array.isArray(r) || r.length !== 5 || !isStr(r[0]) || !isStr(r[1]) || !isStr(r[2]) || !isStrList(r[3]) || !isInt(r[4])) refuse('a reading');
+					if (
+						!Array.isArray(r) ||
+						r.length !== 5 ||
+						!isStr(r[0]) ||
+						!isStr(r[1]) ||
+						!isStr(r[2]) ||
+						!isStrList(r[3]) ||
+						!isInt(r[4])
+					)
+						refuse('a reading');
 					return { type: r[0], value: r[1], plain: r[2], flags: r[3], pri: r[4] };
 				})
 			};
 		}
 		case 's': {
 			const [, entryId, ord, pos, tags, glosses, xrefs, rich] = v;
-			if (v.length !== 8 || !isId(entryId) || !isInt(ord) || !isStrList(pos) || !isStrList(tags) || !isStrList(glosses) || !isStrList(xrefs) || !isStr(rich)) {
+			if (
+				v.length !== 8 ||
+				!isId(entryId) ||
+				!isInt(ord) ||
+				!isStrList(pos) ||
+				!isStrList(tags) ||
+				!isStrList(glosses) ||
+				!isStrList(xrefs) ||
+				!isStr(rich)
+			) {
 				refuse('a sense');
 			}
 			return { kind: 'sense', entryId, ord, pos, tags, glosses, xrefs, rich };
@@ -126,7 +156,9 @@ export async function gunzip(bytes: Uint8Array): Promise<string> {
 			controller.close();
 		}
 	});
-	const stream = source.pipeThrough(new DecompressionStream('gzip') as unknown as ReadableWritablePair<Uint8Array, Uint8Array>);
+	const stream = source.pipeThrough(
+		new DecompressionStream('gzip') as unknown as ReadableWritablePair<Uint8Array, Uint8Array>
+	);
 	return new Response(stream).text();
 }
 
@@ -158,7 +190,12 @@ const SEQ_PER_CHUNK = 10_000_000;
  * senses of an entry read back in the server's order (`OfflineDB.sensesOf`) without state carried between chunks,
  * and a resumed install needs none. Returns the number of entry (or character) lines.
  */
-export async function writeLines(db: IDBDatabase, target: Target, lines: readonly Line[], chunkIndex: number): Promise<number> {
+export async function writeLines(
+	db: IDBDatabase,
+	target: Target,
+	lines: readonly Line[],
+	chunkIndex: number
+): Promise<number> {
 	if (target.kind === 'strokes') {
 		const records: StrokeRecord[] = lines.map((l) => {
 			if (l.kind !== 'stroke') refuse('a dictionary line in a stroke file');
@@ -208,7 +245,18 @@ export async function writeLines(db: IDBDatabase, target: Target, lines: readonl
 					refuse(`a ${l.kind} of another entry`);
 				}
 				if (l.kind === 'sense') {
-					senses.push({ dict, rev, entryId: l.entryId, ord: l.ord, seq: chunkIndex * SEQ_PER_CHUNK + i, pos: l.pos, tags: l.tags, glosses: l.glosses, xrefs: l.xrefs, rich: l.rich });
+					senses.push({
+						dict,
+						rev,
+						entryId: l.entryId,
+						ord: l.ord,
+						seq: chunkIndex * SEQ_PER_CHUNK + i,
+						pos: l.pos,
+						tags: l.tags,
+						glosses: l.glosses,
+						xrefs: l.xrefs,
+						rich: l.rich
+					});
 					const words = glossWords(l.glosses);
 					const e = current === null ? undefined : entries.get(current);
 					if (e !== undefined) e.glossWords = [...new Set([...e.glossWords, ...words])];
@@ -246,7 +294,13 @@ export async function writeLines(db: IDBDatabase, target: Target, lines: readonl
  * nothing), decompresses, decodes every line, then writes them in one transaction. Returns the entry (or character)
  * lines written. The install worker runs it; the page runs it where no Worker exists.
  */
-export async function processChunk(db: IDBDatabase, target: Target, bytes: Uint8Array, sha256: string, chunkIndex: number): Promise<number> {
+export async function processChunk(
+	db: IDBDatabase,
+	target: Target,
+	bytes: Uint8Array,
+	sha256: string,
+	chunkIndex: number
+): Promise<number> {
 	if ((await sha256Hex(bytes)) !== sha256) throw new Error('offline chunk: the checksum does not match');
 	return writeLines(db, target, decodeChunk(await gunzip(bytes)), chunkIndex);
 }

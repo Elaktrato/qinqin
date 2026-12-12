@@ -16,7 +16,12 @@
 		states,
 		now
 	}: {
-		summaries: readonly { drill: DrillDef; summary: DrillSummary; items: readonly DrillItem[]; answers: readonly DrillAnswer[] }[];
+		summaries: readonly {
+			drill: DrillDef;
+			summary: DrillSummary;
+			items: readonly DrillItem[];
+			answers: readonly DrillAnswer[];
+		}[];
 		weakestCount: number;
 		states: DrillStates;
 		now: number;
@@ -24,7 +29,8 @@
 
 	function countOf(summary: DrillSummary): { text: string; tone: 'accent' | 'muted' } | null {
 		if (summary.due > 0) return { text: t('practice.drill.due', { n: formatNumber(summary.due) }), tone: 'accent' };
-		if (summary.fresh > 0) return { text: t('practice.drill.fresh', { n: formatNumber(summary.fresh) }), tone: 'muted' };
+		if (summary.fresh > 0)
+			return { text: t('practice.drill.fresh', { n: formatNumber(summary.fresh) }), tone: 'muted' };
 		return null;
 	}
 </script>
@@ -35,7 +41,9 @@
 {:else}
 	<div class="weakest">
 		{#if weakestCount > 0}
-			<Button variant="primary" wide href={practiceHref({ view: 'weakest' })}>{t('practice.weakest.button', { count: weakestCount })}</Button>
+			<Button variant="primary" wide href={practiceHref({ view: 'weakest' })}>
+				{t('practice.weakest.button', { count: weakestCount })}
+			</Button>
 			<p class="line">{t('practice.weakest.line')}</p>
 		{:else}
 			<p class="line">{t('practice.weakest.empty')}</p>
@@ -51,11 +59,15 @@
 					<Row
 						href={drill.href ?? practiceHref({ view: 'drill', drill: drill.id })}
 						label={drill.title}
-						sub={summary.total === 0 && drill.href === undefined ? t('practice.drill.noItems') : drill.description}
+						sub={summary.total === 0 && drill.href === undefined
+							? t('practice.drill.noItems')
+							: drill.description}
 						value={count?.text}
 						tone={count?.tone}
 					>
-						{#snippet lead()}<span class="icon"><Icon name={drill.icon ?? 'study'} size={22} /></span>{/snippet}
+						{#snippet lead()}<span class="icon">
+								<Icon name={drill.icon ?? 'study'} size={22} />
+							</span>{/snippet}
 					</Row>
 				</li>
 			{/each}

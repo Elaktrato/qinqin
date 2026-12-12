@@ -8,13 +8,16 @@ import { isPrivateHost, normalizeServer, readSettings, serverProblem } from './s
 import { addonFetch } from './transport';
 
 describe('add-on server over plain http', () => {
-	it.each(['http://qinqin.example.com', 'http://203.0.113.7', 'http://100.64.0.1', 'http://[2001:db8::1]', 'http://1249767432'])(
-		'refuses %s (a public host)',
-		(input) => {
-			expect(normalizeServer(input)).toBeNull();
-			expect(serverProblem(input)).toBe('insecure');
-		}
-	);
+	it.each([
+		'http://qinqin.example.com',
+		'http://203.0.113.7',
+		'http://100.64.0.1',
+		'http://[2001:db8::1]',
+		'http://1249767432'
+	])('refuses %s (a public host)', (input) => {
+		expect(normalizeServer(input)).toBeNull();
+		expect(serverProblem(input)).toBe('insecure');
+	});
 	it.each([
 		['http://192.168.1.20:8080', 'http://192.168.1.20:8080'],
 		['http://localhost:5173', 'http://localhost:5173'],
@@ -35,18 +38,41 @@ describe('add-on server over plain http', () => {
 		const settings = readSettings({ server: 'http://qinqin.example.com', token: 'qq_pat_secret' });
 		expect(settings.server).toBe('');
 		const base = vi.fn().mockResolvedValue(new Response('{}'));
-		const f = addonFetch(base as unknown as typeof fetch, () => ({ server: settings.server, token: settings.token }));
+		const f = addonFetch(base as unknown as typeof fetch, () => ({
+			server: settings.server,
+			token: settings.token
+		}));
 		await f('/api/workspaces').catch(() => undefined);
 		for (const [url] of base.mock.calls as [string][]) expect(url.startsWith('http://')).toBe(false);
 	});
 	it('the check refuses it before sending the token', async () => {
 		const base = vi.fn().mockResolvedValue(new Response('[]'));
-		expect(await checkServer(base as unknown as typeof fetch, 'http://qinqin.example.com', 'qq_pat_secret')).toEqual({ ok: false, problem: 'insecure' });
+		expect(
+			await checkServer(base as unknown as typeof fetch, 'http://qinqin.example.com', 'qq_pat_secret')
+		).toEqual({ ok: false, problem: 'insecure' });
 		expect(base).not.toHaveBeenCalled();
 	});
 	it('decides private hosts exactly as the Android shell does', () => {
-		for (const h of ['localhost', 'a.localhost', 'nas', 'x.local', '127.0.0.1', '10.1.2.3', '172.16.0.1', '172.32.0.1', '192.168.0.1', '169.254.1.1',
-			'100.64.0.1', '8.8.8.8', 'example.com', '[::1]', '[fd12::1]', '[fe80::1]', '[2001:db8::1]', 'nas.']) {
+		for (const h of [
+			'localhost',
+			'a.localhost',
+			'nas',
+			'x.local',
+			'127.0.0.1',
+			'10.1.2.3',
+			'172.16.0.1',
+			'172.32.0.1',
+			'192.168.0.1',
+			'169.254.1.1',
+			'100.64.0.1',
+			'8.8.8.8',
+			'example.com',
+			'[::1]',
+			'[fd12::1]',
+			'[fe80::1]',
+			'[2001:db8::1]',
+			'nas.'
+		]) {
 			expect(isPrivateHost(h), h).toBe(shellIsPrivateHost(h));
 		}
 	});

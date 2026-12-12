@@ -41,12 +41,7 @@ export function weekHeading(monday: string, today: string, locale?: string): str
  * shown. `inProgress` is false for a browsed past week, whose comparison is
  * the week before the shown one — never "last week" relative to today.
  */
-export function compareText(
-	value: number,
-	previous: number,
-	unit: 'count' | 'seconds',
-	inProgress = true
-): string {
+export function compareText(value: number, previous: number, unit: 'count' | 'seconds', inProgress = true): string {
 	const same = inProgress ? 'weekly.compare.same' : 'weekly.compare.sameBefore';
 	if (unit === 'seconds') {
 		const diff = Math.floor(value / 60) - Math.floor(previous / 60);
@@ -230,28 +225,56 @@ export function summaryLines(
 		const reading = byKey.get('reading');
 		const sum = (a: number | null | undefined, b: number | null | undefined) =>
 			a === null || a === undefined || b === null || b === undefined ? null : a + b;
-		const time = { value: sum(flash?.value, reading?.value), previous: sum(flash?.previous, reading?.previous), unit: 'seconds' as const };
+		const time = {
+			value: sum(flash?.value, reading?.value),
+			previous: sum(flash?.previous, reading?.previous),
+			unit: 'seconds' as const
+		};
 		const lines: SummaryLine[] = [];
 		for (const key of ['reviews', 'newCards'] as const) {
 			const row = byKey.get(key);
-			if (row !== undefined) lines.push(countLine(key, rowLabel(row, sources), row, s.nothingToCompare, s.inProgress));
+			if (row !== undefined)
+				lines.push(countLine(key, rowLabel(row, sources), row, s.nothingToCompare, s.inProgress));
 		}
 		// Offline the reading time is unknown: the flashcard time alone, said so, without a comparison.
 		const timeLine =
 			time.value === null && flash !== undefined && flash.value !== null
-				? plain('time', t('weekly.term.studyTime'), t('weekly.term.flashcardsOnly', { time: formatDuration(flash.value) }))
+				? plain(
+						'time',
+						t('weekly.term.studyTime'),
+						t('weekly.term.flashcardsOnly', { time: formatDuration(flash.value) })
+					)
 				: countLine('time', t('weekly.term.studyTime'), time, s.nothingToCompare, s.inProgress);
 		return [...lines, timeLine, ...tail];
 	}
-	const lines = s.rows.map((row) => countLine(row.key, rowLabel(row, sources), row, s.nothingToCompare, s.inProgress));
+	const lines = s.rows.map((row) =>
+		countLine(row.key, rowLabel(row, sources), row, s.nothingToCompare, s.inProgress)
+	);
 	lines.push(...tail);
 	if (s.mature !== null) {
-		lines.push(countLine('mature', t('weekly.term.mature'), { ...s.mature, unit: 'count' }, s.nothingToCompare, s.inProgress));
+		lines.push(
+			countLine(
+				'mature',
+				t('weekly.term.mature'),
+				{ ...s.mature, unit: 'count' },
+				s.nothingToCompare,
+				s.inProgress
+			)
+		);
 	}
-	if (characters === 'pending') lines.push(plain('characters', t('weekly.term.characters'), t('weekly.term.counting')));
+	if (characters === 'pending')
+		lines.push(plain('characters', t('weekly.term.characters'), t('weekly.term.counting')));
 	else if (characters === 'unavailable') lines.push(plain('characters', t('weekly.term.characters'), offline()));
 	else if (characters !== null) {
-		lines.push(countLine('characters', t('weekly.term.characters'), { ...characters, unit: 'count' }, s.nothingToCompare, s.inProgress));
+		lines.push(
+			countLine(
+				'characters',
+				t('weekly.term.characters'),
+				{ ...characters, unit: 'count' },
+				s.nothingToCompare,
+				s.inProgress
+			)
+		);
 	}
 	if (s.goal !== null) lines.push(plain('goal', t('weekly.term.goal'), goalText(s.goal, s.inProgress)));
 	// The other goals (#162), page only: the weekly goal line above counts the main goal.

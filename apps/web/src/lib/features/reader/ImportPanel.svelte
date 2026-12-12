@@ -114,18 +114,27 @@
 		<!-- The check step (ImportConfirm board): the title to keep, what was read as info rows, the chapters under
 		     their count, one primary that adds the text. -->
 		<section class="confirm" aria-labelledby="import-confirm-heading">
-			<h3 id="import-confirm-heading" class="visually-hidden" tabindex="-1" bind:this={confirmHeading}
-				>{t('reader.import.confirmHeading')}</h3
-			>
+			<h3 id="import-confirm-heading" class="visually-hidden" tabindex="-1" bind:this={confirmHeading}>
+				{t('reader.import.confirmHeading')}
+			</h3>
 			<Field label={t('reader.import.titleLabel')} bind:value={title} lang={preview.language} maxlength={200} />
 			<div role="list" aria-label={t('reader.import.facts')}>
-				<div role="listitem"><Row label={t('reader.import.languageTerm')} value={languageLabel(preview.language)} /></div>
+				<div role="listitem">
+					<Row label={t('reader.import.languageTerm')} value={languageLabel(preview.language)} />
+				</div>
 				<div role="listitem"><Row label={t('reader.import.formatTerm')} value={format} /></div>
 				<div role="listitem">
-					<Row label={t('reader.import.sizeTerm')} value={t('reader.import.characters', { count: preview.characters })} />
+					<Row
+						label={t('reader.import.sizeTerm')}
+						value={t('reader.import.characters', { count: preview.characters })}
+					/>
 				</div>
 			</div>
-			<SectionHeading id="import-chapters-heading" text={t('reader.library.chapters', { count: preview.chapterCount })} level={4} />
+			<SectionHeading
+				id="import-chapters-heading"
+				text={t('reader.library.chapters', { count: preview.chapterCount })}
+				level={4}
+			/>
 			<ol class="chapters" lang={preview.language} aria-labelledby="import-chapters-heading">
 				{#each preview.chapters.slice(0, SHOWN) as chapter, i (i)}
 					<li>{chapter.title || t('reader.chapter', { n: i + 1 })}</li>
@@ -137,9 +146,9 @@
 			{#if conflict}
 				<p class="error" role="alert">{conflict}</p>
 			{/if}
-			<Button variant="primary" wide busy={busy} disabled={busy || !!conflict} onclick={commit}
-				>{t('reader.import.import')}</Button
-			>
+			<Button variant="primary" wide {busy} disabled={busy || !!conflict} onclick={commit}>
+				{t('reader.import.import')}
+			</Button>
 			<Button variant="plain" disabled={busy} onclick={back}>{t('common.action.back')}</Button>
 		</section>
 	{:else}
@@ -165,8 +174,12 @@
 							disabled={busy}
 						/>
 						<div class="row">
-							<Button disabled={busy} onclick={() => fileInput?.click()}>{t('reader.import.chooseFile')}</Button>
-							{#if file}<span class="chosen">{t('reader.import.chosenFile', { name: file.name })}</span>{/if}
+							<Button disabled={busy} onclick={() => fileInput?.click()}>
+								{t('reader.import.chooseFile')}
+							</Button>
+							{#if file}<span class="chosen">
+									{t('reader.import.chosenFile', { name: file.name })}
+								</span>{/if}
 						</div>
 						<p class="hint">{t('reader.import.fileHint')}</p>
 					{:else}
@@ -182,7 +195,7 @@
 				</div>
 			{/snippet}
 		</Tabs>
-		<Button variant="primary" wide busy={busy} disabled={busy} onclick={next}>{t('reader.import.next')}</Button>
+		<Button variant="primary" wide {busy} disabled={busy} onclick={next}>{t('reader.import.next')}</Button>
 	{/if}
 
 	<p class="status" role="status" aria-live="polite">

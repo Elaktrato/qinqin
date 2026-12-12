@@ -2,8 +2,8 @@ package studyday
 
 import (
 	"archive/zip"
+	"go/build"
 	"path"
-	"runtime"
 	"sort"
 	"strings"
 	"testing"
@@ -47,7 +47,7 @@ func TestClockBackAcrossMidnightKeepsTheDate(t *testing.T) {
 
 func allZoneNames(t *testing.T) []string {
 	t.Helper()
-	zr, err := zip.OpenReader(runtime.GOROOT() + "/lib/time/zoneinfo.zip")
+	zr, err := zip.OpenReader(build.Default.GOROOT + "/lib/time/zoneinfo.zip")
 	if err != nil {
 		t.Skipf("no zoneinfo.zip: %v", err)
 	}

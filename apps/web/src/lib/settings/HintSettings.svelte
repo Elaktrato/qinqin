@@ -82,7 +82,10 @@
 							<span class="card">{CARD_LABELS[card]}</span>
 							{#if hintApplies(kind, card)}
 								<Select
-									label={t('settings.hints.rowLabel', { kind: KIND_LABELS[kind], card: CARD_LABELS[card] })}
+									label={t('settings.hints.rowLabel', {
+										kind: KIND_LABELS[kind],
+										card: CARD_LABELS[card]
+									})}
 									hideLabel
 									value={settings[kind][card]}
 									options={MODE_OPTIONS}

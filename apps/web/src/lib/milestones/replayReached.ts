@@ -68,10 +68,7 @@ interface Cell {
  * sweep replays the points with ts ≤ now and calls `probe` after each
  * instant with the running values. reachedFromReplay reads the crossings.
  */
-export function sweep(
-	input: ReplayInputs,
-	probe: (t: number, state: SweepState) => void
-): SweepWindow {
+export function sweep(input: ReplayInputs, probe: (t: number, state: SweepState) => void): SweepWindow {
 	const { families, timelines, now } = input;
 	const wantMature = families.has('words-mature');
 	const wantLevels = families.has('level-complete');
@@ -178,7 +175,9 @@ export function sweep(
 			const previous = current.get(entry.card.id);
 			current.set(entry.card.id, p.schedule);
 			if (entry.glyphs.length > 0) {
-				const delta = cardStrength(p.schedule.stability) - (previous === undefined ? 0 : cardStrength(previous.stability));
+				const delta =
+					cardStrength(p.schedule.stability) -
+					(previous === undefined ? 0 : cardStrength(previous.stability));
 				for (const glyph of entry.glyphs) {
 					sums.set(glyph, (sums.get(glyph) ?? 0) + delta);
 					if (previous === undefined) counts.set(glyph, (counts.get(glyph) ?? 0) + 1);
@@ -292,7 +291,8 @@ export function reachedFromReplay(input: ReplayInputs): Reached[] {
 		memo.set(input.timelines, byKey);
 	}
 	const cached = byKey.get(key);
-	if (cached !== undefined && cached.window.from <= input.now && input.now < cached.window.until) return cached.result;
+	if (cached !== undefined && cached.window.from <= input.now && input.now < cached.window.until)
+		return cached.result;
 	const answer = compute(input);
 	byKey.delete(key);
 	if (byKey.size >= 4) byKey.delete(byKey.keys().next().value as string);

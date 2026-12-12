@@ -34,7 +34,10 @@ async function mount(check: VoiceCheck = 'ok', canOpenSettings = false) {
 	const player = new ReadAloudPlayer({ voice: () => v });
 	const onrate = vi.fn();
 	const onshadowing = vi.fn();
-	render(ReadAloudBar, { props: { player, language: 'Japanese', onrate, onshadowing } as never, context: ctx.context });
+	render(ReadAloudBar, {
+		props: { player, language: 'Japanese', onrate, onshadowing } as never,
+		context: ctx.context
+	});
 	await player.start(plan, { lang: 'ja', openEnded: true });
 	flushSync();
 	return { v, player, onrate, onshadowing };
@@ -63,7 +66,9 @@ describe('ReadAloudBar', () => {
 		expect(screen.getByRole('button', { name: 'Pause' }).className).toContain('filled');
 		await fireEvent.click(screen.getByRole('button', { name: 'Next sentence' }));
 		expect(player.index).toBe(1);
-		expect(screen.getByRole('progressbar', { name: 'Read aloud' }).getAttribute('aria-valuetext')).toBe('Sentence 2 of 2');
+		expect(screen.getByRole('progressbar', { name: 'Read aloud' }).getAttribute('aria-valuetext')).toBe(
+			'Sentence 2 of 2'
+		);
 	});
 
 	it('offers the speed steps and the shadowing switch with its explanation', async () => {
@@ -122,9 +127,15 @@ describe('liveText', () => {
 		expect(liveText({ ...base, state: 'idle' }, 'Japanese')).toBe('');
 		expect(liveText({ ...base, state: 'idle', ended: 'stopped' }, 'Japanese')).toBe('Stopped reading aloud');
 		expect(liveText({ ...base, state: 'idle', ended: 'book' }, 'Japanese')).toBe('End of the book');
-		expect(liveText({ ...base, state: 'idle', ended: 'selection' }, 'Japanese')).toBe('Finished reading the selection');
-		expect(liveText({ ...base, state: 'speaking' }, 'Japanese')).toBe(liveText({ ...base, state: 'turn' }, 'Japanese'));
+		expect(liveText({ ...base, state: 'idle', ended: 'selection' }, 'Japanese')).toBe(
+			'Finished reading the selection'
+		);
+		expect(liveText({ ...base, state: 'speaking' }, 'Japanese')).toBe(
+			liveText({ ...base, state: 'turn' }, 'Japanese')
+		);
 		expect(liveText({ ...base, state: 'turning' }, 'Japanese')).toBe('On to the next chapter…');
-		expect(liveText({ ...base, state: 'problem', problem: 'nothing' }, 'Japanese')).toBe('There’s nothing to read aloud here.');
+		expect(liveText({ ...base, state: 'problem', problem: 'nothing' }, 'Japanese')).toBe(
+			'There’s nothing to read aloud here.'
+		);
 	});
 });

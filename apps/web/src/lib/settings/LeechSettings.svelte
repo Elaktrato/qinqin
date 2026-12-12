@@ -8,7 +8,14 @@
 	import { useSession } from '#lib/context/context.ts';
 	import { keyedData } from '#lib/sync/keyed.ts';
 	import { saveLeechPolicy } from '#lib/studycore/commands/keyed.ts';
-	import { LEECH_ACTIONS, LEECH_POLICY_KEY, parseLeechPolicy, writeLeechPolicy, type LeechAction, type LeechPolicy } from '#lib/studycore/leech.ts';
+	import {
+		LEECH_ACTIONS,
+		LEECH_POLICY_KEY,
+		parseLeechPolicy,
+		writeLeechPolicy,
+		type LeechAction,
+		type LeechPolicy
+	} from '#lib/studycore/leech.ts';
 	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
 	import { LEECHES_QUERY } from '#lib/features/flashcards/session/leechStep.ts';
 	import { thresholdChoices } from './leechForm';
@@ -44,7 +51,10 @@
 	};
 	const actionOptions = LEECH_ACTIONS.map((action) => ({ value: action, label: ACTION_LABELS[action] }));
 	const thresholdOptions = $derived(
-		thresholdChoices(policy?.threshold ?? null).map((n) => ({ value: String(n), label: t('settings.leeches.thresholdOption', { count: n }) }))
+		thresholdChoices(policy?.threshold ?? null).map((n) => ({
+			value: String(n),
+			label: t('settings.leeches.thresholdOption', { count: n })
+		}))
 	);
 
 	async function change(patch: Partial<LeechPolicy>): Promise<void> {

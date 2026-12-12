@@ -55,7 +55,9 @@ describe('heatmap tint ramp', () => {
 		expect(decls('.heatmap :global(.tile.today)')['outline']).toBe('var(--outline-width) solid var(--accent)');
 		expect(decls('.heatmap :global(.tile.today)')['outline-offset']).toBe('1.5px');
 		const forced = source.slice(source.indexOf('@media (forced-colors'));
-		expect(forced).toMatch(/\.heatmap :global\(\.tile\.today\) \{\s*outline: 2px solid Highlight;\s*outline-offset: 1px;/);
+		expect(forced).toMatch(
+			/\.heatmap :global\(\.tile\.today\) \{\s*outline: 2px solid Highlight;\s*outline-offset: 1px;/
+		);
 	});
 
 	for (const theme of BUILTIN_THEMES) {

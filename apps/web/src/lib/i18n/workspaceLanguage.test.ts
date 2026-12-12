@@ -34,7 +34,12 @@ describe('docs/contracts/settings/interface-language.json', () => {
 
 	for (const c of fixture.reminder) {
 		it(`reminder: ${c.name}`, () => {
-			expect(commonSetting(c.account, c.workspaces.map((w) => workspaceSetting(w as Settings)))).toBe(c.expect);
+			expect(
+				commonSetting(
+					c.account,
+					c.workspaces.map((w) => workspaceSetting(w as Settings))
+				)
+			).toBe(c.expect);
 		});
 	}
 });

@@ -581,10 +581,10 @@ func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[stri
 // bob's objects as {name} (authzWorld.ids). form sends the body's fields as
 // multipart form fields instead of JSON. want is the answer (0: 404).
 type authzProbe struct {
-	method, path, body string
-	form               map[string]string
-	file               string // with form: "jpeg" or "epub" sends a valid file of that kind (the intake checks it first)
-	want               int
+	path, body string
+	form       map[string]string
+	file       string // with form: "jpeg" or "epub" sends a valid file of that kind (the intake checks it first)
+	want       int
 }
 
 // authzProbes are the requests that name another user's object or workspace,

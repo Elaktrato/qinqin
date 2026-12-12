@@ -43,7 +43,10 @@ describe('navLayoutStore', () => {
 	it('a failed load keeps what is painted', async () => {
 		const storage = memoryStorage();
 		storage.setItem(NAV_LAYOUT_CACHE_KEY, JSON.stringify({ user: 7, layout: drawer }));
-		const store = createNavLayoutStore({ load: () => Promise.reject(new Error('offline')), storage: () => storage });
+		const store = createNavLayoutStore({
+			load: () => Promise.reject(new Error('offline')),
+			storage: () => storage
+		});
 		await store.setUser(7);
 		expect(store.layout).toEqual(drawer);
 	});
@@ -85,7 +88,11 @@ describe('navLayoutStore', () => {
 
 	it('an optimistic value shows but is not cached; a confirmed one is', async () => {
 		const storage = memoryStorage();
-		const store = createNavLayoutStore({ load: async () => ({ phone: 'bar', bar: [] }), storage: () => storage, now: () => 0 });
+		const store = createNavLayoutStore({
+			load: async () => ({ phone: 'bar', bar: [] }),
+			storage: () => storage,
+			now: () => 0
+		});
 		await store.setUser(7);
 		store.set(drawer, false);
 		expect(store.layout).toEqual(drawer);

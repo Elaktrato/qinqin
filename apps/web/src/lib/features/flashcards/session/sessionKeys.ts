@@ -13,9 +13,7 @@ export const STUDY_SCOPES = new Set(['study', 'study.flip', 'study.grade', 'stud
 /** Focused form controls, buttons and links keep native Space/Enter. */
 function isInteractive(target: EventTarget | null): boolean {
 	if (!(target instanceof HTMLElement)) return false;
-	return (
-		target.closest('input, textarea, select, button, a, [contenteditable="true"]') !== null
-	);
+	return target.closest('input, textarea, select, button, a, [contenteditable="true"]') !== null;
 }
 
 /**
@@ -24,10 +22,7 @@ function isInteractive(target: EventTarget | null): boolean {
  */
 function blocksGradeKeys(target: EventTarget | null): boolean {
 	if (!(target instanceof HTMLElement)) return false;
-	return (
-		target.closest('input, textarea, select, [contenteditable="true"], [data-card-input]') !==
-		null
-	);
+	return target.closest('input, textarea, select, [contenteditable="true"], [data-card-input]') !== null;
 }
 
 export function revealByKey(c: StudySessionController): void {
@@ -90,13 +85,23 @@ export function onKeydown(c: StudySessionController, d: SessionDeps, event: Keyb
 
 	if (!c.done) {
 		// A listening card's front is its sound (#135): P plays it again before the answer too.
-		if (current.item.kind === 'listening' && !isInteractive(event.target) && shortcuts.matches('study.play', event) && canSound(c.currentAudio)) {
+		if (
+			current.item.kind === 'listening' &&
+			!isInteractive(event.target) &&
+			shortcuts.matches('study.play', event) &&
+			canSound(c.currentAudio)
+		) {
 			event.preventDefault();
 			c.playCurrent();
 			return;
 		}
 		// A speaking card (#136) plays its model with P before it is done too.
-		if (current.item.kind === 'speaking' && !isInteractive(event.target) && shortcuts.matches('study.play', event) && canSound(c.currentAudio)) {
+		if (
+			current.item.kind === 'speaking' &&
+			!isInteractive(event.target) &&
+			shortcuts.matches('study.play', event) &&
+			canSound(c.currentAudio)
+		) {
 			event.preventDefault();
 			c.playCurrent();
 			return;

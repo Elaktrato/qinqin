@@ -29,7 +29,11 @@ async function openFromHome(page: Page) {
 }
 
 test('Study all on Home opens the modal and Start studies', async ({ page, learner }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written }))
+	);
 	const modal = await openFromHome(page);
 	await expect(page).toHaveURL(/\/$/);
 	await expect(modal).toContainText('All due · 4');
@@ -50,8 +54,17 @@ test('Study all on Home opens the modal and Start studies', async ({ page, learn
 	await expect(page.getByRole('dialog', { name: 'Study' })).toHaveCount(0);
 });
 
-test('a chip is saved for the workspace: kept after a reload and in another browser', async ({ page, learner, browser, baseURL }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+test('a chip is saved for the workspace: kept after a reload and in another browser', async ({
+	page,
+	learner,
+	browser,
+	baseURL
+}) => {
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written }))
+	);
 	// A sentence, so Word Salad has a card to offer (#289: a type without cards is not offered).
 	await learner.api.post(`/api/entries/${await learner.entryId('ja', '学校')}/sentences`, { hanzi: '学校に行く。' });
 	const modal = await openFromHome(page);
@@ -63,7 +76,9 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 
 	await page.reload();
 	await page.getByRole('button', { name: /^Study all/ }).click();
-	await expect(page.getByRole('dialog', { name: 'Study' }).getByRole('switch', { name: /^Word Salad/ })).toBeChecked();
+	await expect(
+		page.getByRole('dialog', { name: 'Study' }).getByRole('switch', { name: /^Word Salad/ })
+	).toBeChecked();
 
 	// Another browser (no shared storage): the setup comes from the account.
 	const other = await browser.newContext({ storageState: signedInState(baseURL!, learner) });
@@ -82,7 +97,11 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 });
 
 test('Advanced settings: a change there shows in the modal when the learner comes back', async ({ page, learner }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written }))
+	);
 	// The Study place opens the modal (#358); the deck list has no Study button since #360.
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
@@ -108,7 +127,11 @@ test.describe('on a phone', () => {
 	test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 	test('the modal is the bottom sheet, and Start studies', async ({ page, learner }) => {
-		await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+		await addCards(
+			learner,
+			'ja',
+			WORDS.map((written) => ({ kind: 'vocab' as const, written }))
+		);
 		await page.goto('/study');
 		const sheet = page.getByRole('dialog', { name: 'Study' });
 		await expect(sheet).toBeVisible();
@@ -118,7 +141,12 @@ test.describe('on a phone', () => {
 		await expect
 			.poll(async () => {
 				const box = await sheet.boundingBox();
-				return box === null ? null : { bottomGap: Math.round(Math.abs(box.y + box.height - PHONE.height)), width: Math.round(box.width) };
+				return box === null
+					? null
+					: {
+							bottomGap: Math.round(Math.abs(box.y + box.height - PHONE.height)),
+							width: Math.round(box.width)
+						};
 			})
 			.toEqual({ bottomGap: 0, width: PHONE.width });
 		await sheet.getByRole('button', { name: /^Start · / }).click();

@@ -14,8 +14,14 @@ describe('parsePracticeRoute', () => {
 	});
 
 	it("is a drill's own weakest round", () => {
-		expect(parsePracticeRoute('tone-pairs/weakest', ['tone-pairs'])).toEqual({ view: 'drillWeakest', drill: 'tone-pairs' });
-		expect(parsePracticeRoute('/tone-pairs/weakest/', ['tone-pairs'])).toEqual({ view: 'drillWeakest', drill: 'tone-pairs' });
+		expect(parsePracticeRoute('tone-pairs/weakest', ['tone-pairs'])).toEqual({
+			view: 'drillWeakest',
+			drill: 'tone-pairs'
+		});
+		expect(parsePracticeRoute('/tone-pairs/weakest/', ['tone-pairs'])).toEqual({
+			view: 'drillWeakest',
+			drill: 'tone-pairs'
+		});
 	});
 
 	it('falls back to the list for a drill that does not apply or a longer path', () => {
@@ -32,7 +38,10 @@ describe('parsePracticeRoute', () => {
 		expect(parsePracticeRoute(`/translation/${id}/`, ['translation'])).toEqual({ view: 'exercise', id });
 		expect(parsePracticeRoute('translation/new', ['tone-pairs'])).toEqual({ view: 'list' });
 		expect(parsePracticeRoute('translation/01j0000000000000000000000a', ['translation'])).toEqual({ view: 'list' });
-		expect(parsePracticeRoute('translation/weakest', ['translation'])).toEqual({ view: 'drillWeakest', drill: 'translation' });
+		expect(parsePracticeRoute('translation/weakest', ['translation'])).toEqual({
+			view: 'drillWeakest',
+			drill: 'translation'
+		});
 		expect(practiceHref({ view: 'translate' })).toBe('/practice/translation/new');
 		expect(practiceHref({ view: 'exercise', id })).toBe(`/practice/translation/${id}`);
 	});
@@ -42,7 +51,13 @@ describe('parsePracticeRoute', () => {
 		expect(practiceHref({ view: 'weakest' })).toBe('/practice/weakest');
 		expect(practiceHref({ view: 'drill', drill: 'sample' })).toBe('/practice/sample');
 		expect(practiceHref({ view: 'drillWeakest', drill: 'sample' })).toBe('/practice/sample/weakest');
-		expect(parsePracticeRoute(practiceHref({ view: 'drillWeakest', drill: 'sample' }).slice('/practice/'.length), ['sample'])).toEqual({ view: 'drillWeakest', drill: 'sample' });
-		expect(parsePracticeRoute(practiceHref({ view: 'drill', drill: 'sample' }).slice('/practice/'.length), ['sample'])).toEqual({ view: 'drill', drill: 'sample' });
+		expect(
+			parsePracticeRoute(practiceHref({ view: 'drillWeakest', drill: 'sample' }).slice('/practice/'.length), [
+				'sample'
+			])
+		).toEqual({ view: 'drillWeakest', drill: 'sample' });
+		expect(
+			parsePracticeRoute(practiceHref({ view: 'drill', drill: 'sample' }).slice('/practice/'.length), ['sample'])
+		).toEqual({ view: 'drill', drill: 'sample' });
 	});
 });

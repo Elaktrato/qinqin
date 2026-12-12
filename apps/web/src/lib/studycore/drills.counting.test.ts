@@ -32,11 +32,24 @@ const fixture = countingFixture as unknown as Fixture;
 const WS = 7;
 
 function lessonRun(n: number, ts: string): GrammarRun {
-	return parseGrammarRun({ id: build.eventId(900 + n), workspaceId: WS, ts, type: 'grammar', payload: grammarPayload('p', 'l', 1, 1) })!;
+	return parseGrammarRun({
+		id: build.eventId(900 + n),
+		workspaceId: WS,
+		ts,
+		type: 'grammar',
+		payload: grammarPayload('p', 'l', 1, 1)
+	})!;
 }
 
 function drillEvent(n: number, ts: string): StudyEvent {
-	return { id: build.eventId(500 + n), workspaceId: WS, device: 'web', ts, type: 'drill.tone-pairs', payload: { item: '3-4', mode: 'produce', grade: 3 } };
+	return {
+		id: build.eventId(500 + n),
+		workspaceId: WS,
+		device: 'web',
+		ts,
+		type: 'drill.tone-pairs',
+		payload: { item: '3-4', mode: 'produce', grade: 3 }
+	};
 }
 
 describe('docs/contracts/drills/counting.json', () => {
@@ -48,18 +61,27 @@ describe('docs/contracts/drills/counting.json', () => {
 
 	for (const c of fixture.xp) {
 		it(`xp: ${c.name}`, () => {
-			const reviews = c.events.map((e) => (e.type === 'review' ? parseReview(e) : null)).filter((r): r is ReviewEvent => r !== null);
+			const reviews = c.events
+				.map((e) => (e.type === 'review' ? parseReview(e) : null))
+				.filter((r): r is ReviewEvent => r !== null);
 			const lessons = c.lessons.map((ts, i) => lessonRun(i + 1, ts));
-			expect(xpFromReviews(reviews, studyDay(c.history).dayOf, lessons, drillAnswersOf(WS, c.events))).toBe(c.expect);
+			expect(xpFromReviews(reviews, studyDay(c.history).dayOf, lessons, drillAnswersOf(WS, c.events))).toBe(
+				c.expect
+			);
 		});
 	}
 
 	for (const c of fixture.streak) {
 		it(`streak: ${c.name}`, () => {
 			const day = studyDay([{ zone: c.zone, from: null }]);
-			const reviews = c.reviews.map((ts, i) => build.review({ id: build.eventId(i + 1), cardId: `c${i}`, ts, grade: 3 }));
+			const reviews = c.reviews.map((ts, i) =>
+				build.review({ id: build.eventId(i + 1), cardId: `c${i}`, ts, grade: 3 })
+			);
 			const lessons = c.lessons.map((ts, i) => lessonRun(i + 1, ts));
-			const answers = drillAnswersOf(WS, c.drills.map((ts, i) => drillEvent(i + 1, ts)));
+			const answers = drillAnswersOf(
+				WS,
+				c.drills.map((ts, i) => drillEvent(i + 1, ts))
+			);
 			expect(dailyStreak(reviews, Date.parse(c.now), day, c.vacation, lessons, answers)).toEqual(c.expect);
 		});
 	}

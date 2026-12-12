@@ -24,7 +24,11 @@
 		<div class="paint" {style} data-scheme={theme.scheme} inert>
 			<div class="surface">
 				<section class="card">
-					<span class="card-tags"><Tag>{t('settings.themeEditor.preview.level')}</Tag><Tag tone="accent">{t('settings.themeEditor.preview.new')}</Tag></span>
+					<span class="card-tags">
+						<Tag>{t('settings.themeEditor.preview.level')}</Tag><Tag tone="accent">
+							{t('settings.themeEditor.preview.new')}
+						</Tag>
+					</span>
 					<p class="hanzi" lang={SAMPLE_LANG}>{SAMPLE_WORD}</p>
 					<p class="meaning">{t('settings.themeEditor.preview.meaning')}</p>
 					<div class="grades">
@@ -37,7 +41,11 @@
 
 				<section class="reader">
 					<p class="text" lang={SAMPLE_LANG}>
-						{#each SAMPLE_SENTENCE as part, i (i)}{#if part.mark === 'highlight'}<mark>{part.text}</mark>{:else if part.mark}<span class={part.mark}>{part.text}</span>{:else}{part.text}{/if}{/each}
+						{#each SAMPLE_SENTENCE as part, i (i)}{#if part.mark === 'highlight'}<mark>
+									{part.text}
+								</mark>{:else if part.mark}<span class={part.mark}>
+									{part.text}
+								</span>{:else}{part.text}{/if}{/each}
 					</p>
 					<div class="popup">
 						<p class="head" lang={SAMPLE_LANG}>{SAMPLE_WORD}</p>
@@ -61,7 +69,9 @@
 					<p class="muted">{t('settings.themeEditor.preview.muted')}</p>
 				</section>
 			</div>
-			<div class="chrome-bar"><span>{t('settings.themeEditor.preview.frame')}</span><span class="dot"></span></div>
+			<div class="chrome-bar">
+				<span>{t('settings.themeEditor.preview.frame')}</span><span class="dot"></span>
+			</div>
 		</div>
 	{/if}
 </figure>

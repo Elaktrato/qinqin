@@ -9,7 +9,14 @@
 	// API: <GroupPage id onname? />
 	import { goto } from '$app/navigation';
 	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
-	import { acceptGroup, getGroup, groupMembers, leaveGroup, type GroupMember, type GroupView } from '#lib/api/groups.ts';
+	import {
+		acceptGroup,
+		getGroup,
+		groupMembers,
+		leaveGroup,
+		type GroupMember,
+		type GroupView
+	} from '#lib/api/groups.ts';
 	import { loadChallenges, type ChallengesView } from '#lib/api/challenges.ts';
 	import { listSharedDecks, type SharedDeck } from '#lib/api/sharedDecks.ts';
 	import ChallengeCard from '#lib/challenges/ChallengeCard.svelte';
@@ -23,7 +30,19 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatRating } from '#lib/features/flashcards/shared/feedback.ts';
 	import PersonMenu from '#lib/safety/PersonMenu.svelte';
-	import { ActionPair, Button, ConfirmSheet, FaceStack, LoadState, PageHead, Row, Section, StateNote, Tabs, resource } from '#lib/ui/index.ts';
+	import {
+		ActionPair,
+		Button,
+		ConfirmSheet,
+		FaceStack,
+		LoadState,
+		PageHead,
+		Row,
+		Section,
+		StateNote,
+		Tabs,
+		resource
+	} from '#lib/ui/index.ts';
 	import { adminNames, groupCan, leaveOffered, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
@@ -51,16 +70,35 @@
 	let challenges = $state<ChallengesView | null>(null);
 	const today = isoDate(new Date());
 
-	const live = $derived(challenges ? liveChallenge(challenges.challenges.filter((c) => c.groupId === id), today) : null);
+	const live = $derived(
+		challenges
+			? liveChallenge(
+					challenges.challenges.filter((c) => c.groupId === id),
+					today
+				)
+			: null
+	);
 	const canStart = $derived(challenges?.groups.some((g) => g.id === id && g.canCreate) ?? false);
 
 	$effect(() => {
 		if (standing === null || standing === 'pending') return;
-		if (social) loadChallenges().then((v) => (challenges = v), () => (challenges = null));
+		if (social)
+			loadChallenges().then(
+				(v) => (challenges = v),
+				() => (challenges = null)
+			);
 	});
 	$effect(() => {
-		if (tab === 'members' && isAdmin && members === null) groupMembers(id).then((m) => (members = m), () => (members = []));
-		if (tab === 'shared' && decks === null) listSharedDecks().then((d) => (decks = d.filter((x) => x.group?.id === id)), () => (decks = []));
+		if (tab === 'members' && isAdmin && members === null)
+			groupMembers(id).then(
+				(m) => (members = m),
+				() => (members = [])
+			);
+		if (tab === 'shared' && decks === null)
+			listSharedDecks().then(
+				(d) => (decks = d.filter((x) => x.group?.id === id)),
+				() => (decks = [])
+			);
 	});
 
 	async function run(fn: () => Promise<void>): Promise<void> {
@@ -97,117 +135,183 @@
 	}
 </script>
 
-<LoadState resource={group} errorText={loadErrorText} notFound={{ title: t('groups.title'), text: t('groups.page.gone'), action: { label: t('groups.page.back'), href: '/community?tab=groups' } }}>
+<LoadState
+	resource={group}
+	errorText={loadErrorText}
+	notFound={{
+		title: t('groups.title'),
+		text: t('groups.page.gone'),
+		action: { label: t('groups.page.back'), href: '/community?tab=groups' }
+	}}
+>
 	{#snippet children(g)}
-			<div class="group">
-				<PageHead title={g.name} back="/community?tab=groups" backLabel={t('groups.page.back')} big sub={subLine(g)}>
-					{#snippet actions()}
-						{#if isAdmin}<Button variant="plain" href={`/groups/${id}/admin`}>{t('groups.page.manage')}</Button>{/if}
-					{/snippet}
-				</PageHead>
-				{#if g.description}<p class="description">{g.description}</p>{/if}
-				<div class="faces">
-					{#if g.admins.length > 0}
-						<FaceStack people={g.admins.map((a) => ({ name: a.name }))} label={t('groups.admins', { names: adminNames(g.admins) })} />
-						<span class="muted">{t('groups.admins', { names: adminNames(g.admins) })}</span>
-					{:else}
-						<span class="muted">{t('groups.noAdmins')}</span>
-					{/if}
-					{#if isAdmin}<span class="push"><Button href={`/groups/${id}/invites`}>{t('groups.page.invite')}</Button></span>{/if}
-				</div>
-				{#if error}<p class="error" role="alert">{error}</p>{/if}
-
-				{#if standing === 'pending'}
-					<Section title={t('groups.request.intro')}>
-						<p class="muted">{t('groups.join.privacy')}</p>
-						<Button variant="primary" wide disabled={busy} onclick={accept}>{t('groups.request.accept')}</Button>
-						<ActionPair quiet={{ label: t('groups.invite.noThanks'), onclick: decline, disabled: busy }} />
-					</Section>
+		<div class="group">
+			<PageHead
+				title={g.name}
+				back="/community?tab=groups"
+				backLabel={t('groups.page.back')}
+				big
+				sub={subLine(g)}
+			>
+				{#snippet actions()}
+					{#if isAdmin}<Button variant="plain" href={`/groups/${id}/admin`}>
+							{t('groups.page.manage')}
+						</Button>{/if}
+				{/snippet}
+			</PageHead>
+			{#if g.description}<p class="description">{g.description}</p>{/if}
+			<div class="faces">
+				{#if g.admins.length > 0}
+					<FaceStack
+						people={g.admins.map((a) => ({ name: a.name }))}
+						label={t('groups.admins', { names: adminNames(g.admins) })}
+					/>
+					<span class="muted">{t('groups.admins', { names: adminNames(g.admins) })}</span>
 				{:else}
-					<Tabs
-						label={g.name}
-						tabs={[
-							{ id: 'now', label: t('groups.page.tab.now') },
-							{ id: 'shared', label: t('groups.page.tab.shared') },
-							{ id: 'members', label: t('groups.page.tab.members') }
-						]}
-						bind:selected={tab}
-					>
-						{#snippet panel(which)}
-							<div class="panel">
-								{#if which === 'now'}
-									{#if live}<ChallengeCard challenge={live} />{/if}
-									<GroupAssignments groupId={id} />
-									{#if isAdmin}<Row label={t('groups.admin.class')} sub={t('groups.admin.classSub')} href={`/groups/${id}/class`} />{/if}
-									{#if shareActivity}<GroupFeed groupId={id} latest />{/if}
-									{#if canStart}
-										<Button icon="add" onclick={() => (starting = true)}>{t('challenges.create.title')}</Button>
-									{/if}
-								{:else if which === 'shared'}
-									{#if decks === null}
-										<p class="muted" role="status">{t('groups.loading')}</p>
-									{:else if decks.length === 0}
-										<StateNote kind="empty" layout="inline" title={t('groups.page.sharedNone')} text={t('groups.page.sharedNoneText')} />
-									{:else}
-										{#each decks as d (d.id)}
-											<Row
-												label={d.name}
-												sub={[d.author, t('community.shared.words', { count: d.wordCount }), d.rating && d.rating.count > 0 ? `★ ${formatRating(d.rating.average)}` : '']
-													.filter(Boolean)
-													.join(' · ')}
-												href={`/flashcards/shared/${d.id}`}
-											/>
-										{/each}
-									{/if}
-								{:else if isAdmin}
-									{#if members === null}
-										<p class="muted" role="status">{t('groups.loading')}</p>
-									{:else}
-										{#each members as m (m.id)}
-											<Row label={m.id === me ? t('groups.members.you', { name: m.username }) : m.username} value={m.status === 'pending' ? statusLabel(m.status) : roleLabel(m.role)}>
-												{#snippet lead()}<Avatar name={m.username} />{/snippet}
-												{#snippet trail()}
-													{#if m.id !== me}<PersonMenu userId={m.id} name={m.username} groupId={m.status === 'active' ? id : undefined} />{/if}
-												{/snippet}
-											</Row>
-										{/each}
-										<Row label={t('groups.admin.manage')} sub={t('groups.admin.manageSub')} href={`/groups/${id}/manage`} />
-									{/if}
+					<span class="muted">{t('groups.noAdmins')}</span>
+				{/if}
+				{#if isAdmin}<span class="push">
+						<Button href={`/groups/${id}/invites`}>{t('groups.page.invite')}</Button>
+					</span>{/if}
+			</div>
+			{#if error}<p class="error" role="alert">{error}</p>{/if}
+
+			{#if standing === 'pending'}
+				<Section title={t('groups.request.intro')}>
+					<p class="muted">{t('groups.join.privacy')}</p>
+					<Button variant="primary" wide disabled={busy} onclick={accept}>
+						{t('groups.request.accept')}
+					</Button>
+					<ActionPair quiet={{ label: t('groups.invite.noThanks'), onclick: decline, disabled: busy }} />
+				</Section>
+			{:else}
+				<Tabs
+					label={g.name}
+					tabs={[
+						{ id: 'now', label: t('groups.page.tab.now') },
+						{ id: 'shared', label: t('groups.page.tab.shared') },
+						{ id: 'members', label: t('groups.page.tab.members') }
+					]}
+					bind:selected={tab}
+				>
+					{#snippet panel(which)}
+						<div class="panel">
+							{#if which === 'now'}
+								{#if live}<ChallengeCard challenge={live} />{/if}
+								<GroupAssignments groupId={id} />
+								{#if isAdmin}<Row
+										label={t('groups.admin.class')}
+										sub={t('groups.admin.classSub')}
+										href={`/groups/${id}/class`}
+									/>{/if}
+								{#if shareActivity}<GroupFeed groupId={id} latest />{/if}
+								{#if canStart}
+									<Button icon="add" onclick={() => (starting = true)}>
+										{t('challenges.create.title')}
+									</Button>
+								{/if}
+							{:else if which === 'shared'}
+								{#if decks === null}
+									<p class="muted" role="status">{t('groups.loading')}</p>
+								{:else if decks.length === 0}
+									<StateNote
+										kind="empty"
+										layout="inline"
+										title={t('groups.page.sharedNone')}
+										text={t('groups.page.sharedNoneText')}
+									/>
 								{:else}
-									<p class="muted">{t('groups.page.membersHidden')}</p>
-									{#each g.admins as a (a.id)}
-										<Row label={a.id === me ? t('groups.members.you', { name: a.name }) : a.name} value={roleLabel('groupAdmin')}>
-											{#snippet lead()}<Avatar name={a.name} />{/snippet}
+									{#each decks as d (d.id)}
+										<Row
+											label={d.name}
+											sub={[
+												d.author,
+												t('community.shared.words', { count: d.wordCount }),
+												d.rating && d.rating.count > 0
+													? `★ ${formatRating(d.rating.average)}`
+													: ''
+											]
+												.filter(Boolean)
+												.join(' · ')}
+											href={`/flashcards/shared/${d.id}`}
+										/>
+									{/each}
+								{/if}
+							{:else if isAdmin}
+								{#if members === null}
+									<p class="muted" role="status">{t('groups.loading')}</p>
+								{:else}
+									{#each members as m (m.id)}
+										<Row
+											label={m.id === me
+												? t('groups.members.you', { name: m.username })
+												: m.username}
+											value={m.status === 'pending' ? statusLabel(m.status) : roleLabel(m.role)}
+										>
+											{#snippet lead()}<Avatar name={m.username} />{/snippet}
 											{#snippet trail()}
-												{#if a.id !== me}<PersonMenu userId={a.id} name={a.name} groupId={id} />{/if}
+												{#if m.id !== me}<PersonMenu
+														userId={m.id}
+														name={m.username}
+														groupId={m.status === 'active' ? id : undefined}
+													/>{/if}
 											{/snippet}
 										</Row>
 									{/each}
+									<Row
+										label={t('groups.admin.manage')}
+										sub={t('groups.admin.manageSub')}
+										href={`/groups/${id}/manage`}
+									/>
 								{/if}
-							</div>
-						{/snippet}
-					</Tabs>
+							{:else}
+								<p class="muted">{t('groups.page.membersHidden')}</p>
+								{#each g.admins as a (a.id)}
+									<Row
+										label={a.id === me ? t('groups.members.you', { name: a.name }) : a.name}
+										value={roleLabel('groupAdmin')}
+									>
+										{#snippet lead()}<Avatar name={a.name} />{/snippet}
+										{#snippet trail()}
+											{#if a.id !== me}<PersonMenu
+													userId={a.id}
+													name={a.name}
+													groupId={id}
+												/>{/if}
+										{/snippet}
+									</Row>
+								{/each}
+							{/if}
+						</div>
+					{/snippet}
+				</Tabs>
 
-					{#if leaveOffered(standing!, g.locked)}
-						<ActionPair quiet={{ label: t('groups.leave.submit'), onclick: () => (leaving = true), disabled: busy }} />
-					{:else if standing === 'member' && g.locked}
-						<p class="muted">{t('groups.leave.locked')}</p>
-					{/if}
+				{#if leaveOffered(standing!, g.locked)}
+					<ActionPair
+						quiet={{ label: t('groups.leave.submit'), onclick: () => (leaving = true), disabled: busy }}
+					/>
+				{:else if standing === 'member' && g.locked}
+					<p class="muted">{t('groups.leave.locked')}</p>
 				{/if}
-			</div>
-			<ConfirmSheet
-				bind:open={leaving}
-				title={t('groups.leave.title', { name: g.name })}
-				text={t('groups.leave.confirm', { name: g.name })}
-				confirmLabel={t('groups.leave.submit')}
-				{busy}
-				{error}
-				onconfirm={() => void leave()}
-			/>
-			{#if starting}
-				<ChallengeNew bind:open={starting} groups={challenges?.groups.filter((x) => x.canCreate) ?? []} groupId={id}
-					oncreated={(cid) => void goto(`/challenges/${cid}`)} />
 			{/if}
+		</div>
+		<ConfirmSheet
+			bind:open={leaving}
+			title={t('groups.leave.title', { name: g.name })}
+			text={t('groups.leave.confirm', { name: g.name })}
+			confirmLabel={t('groups.leave.submit')}
+			{busy}
+			{error}
+			onconfirm={() => void leave()}
+		/>
+		{#if starting}
+			<ChallengeNew
+				bind:open={starting}
+				groups={challenges?.groups.filter((x) => x.canCreate) ?? []}
+				groupId={id}
+				oncreated={(cid) => void goto(`/challenges/${cid}`)}
+			/>
+		{/if}
 	{/snippet}
 </LoadState>
 

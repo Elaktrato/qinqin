@@ -5,7 +5,11 @@ import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('$app/navigation', () => ({
+	goto: vi.fn(() => Promise.resolve()),
+	afterNavigate: vi.fn(),
+	beforeNavigate: vi.fn()
+}));
 vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
@@ -24,8 +28,10 @@ import { dataRow } from '../lib/testing/keyed';
 // The session's event log (record 0009): its methods, faked on the class.
 let recordSessionOnce!: MockInstance<EventLog['recordSessionWhenSettled']>;
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
-	recordSessionOnce = vi.spyOn(EventLog.prototype, 'recordSessionWhenSettled').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
+	recordSessionOnce = vi
+		.spyOn(EventLog.prototype, 'recordSessionWhenSettled')
+		.mockImplementation((async () => {}) as never);
 });
 
 /** The app context the layout mounts with (a fresh one per mount, as a page load). */
@@ -48,7 +54,8 @@ function mountAt(path: string, token: string | null, navLayout: unknown = null) 
 	if (token) localStorage.setItem('qinqin.token', token);
 	vi.mocked(api).mockImplementation((async (url: string) => {
 		if (url === '/api/auth/me') return { id: 1, username: 'u', admin: false };
-		if (navLayout !== null && url.includes('prefix=nav-layout')) return [dataRow({ key: 'nav-layout', workspaceId: null, data: navLayout })];
+		if (navLayout !== null && url.includes('prefix=nav-layout'))
+			return [dataRow({ key: 'nav-layout', workspaceId: null, data: navLayout })];
 		return [];
 	}) as never);
 	return render(Layout, { props: { children }, context: freshApp() });
@@ -167,7 +174,11 @@ describe('layout auth guard', () => {
 		expect(main.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(nav.closest('header')).toBeNull();
 		const bar = within(nav).getByRole('navigation', { name: 'Main' });
-		expect(within(bar).getAllByRole('link').map((a) => a.textContent)).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
+		expect(
+			within(bar)
+				.getAllByRole('link')
+				.map((a) => a.textContent)
+		).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
 		expect(within(bar).getByRole('link', { name: 'Dictionary' }).getAttribute('aria-current')).toBe('page');
 		expect(document.documentElement.hasAttribute('data-bottom-bar')).toBe(true);
 	});
@@ -186,7 +197,8 @@ describe('layout auth guard', () => {
 		const bar = mountAt('/reader', 'tok');
 		await bar.findByText('page body');
 		// Generated ids differ between two mounts; everything else must not.
-		const markup = (el: HTMLElement) => el.innerHTML.replace(/ (id|for|aria-controls|aria-describedby|aria-labelledby)="[^"]*"/g, '');
+		const markup = (el: HTMLElement) =>
+			el.innerHTML.replace(/ (id|for|aria-controls|aria-describedby|aria-labelledby)="[^"]*"/g, '');
 		const withBar = markup(desktop(bar.container));
 		cleanup();
 		const drawer = mountAt('/reader', 'tok', { version: 1, phone: 'drawer' });
@@ -316,9 +328,7 @@ describe('layout restricted sessions', () => {
 
 	it('sends an enrolment session to its setup page', async () => {
 		mountRestricted('/', 'mfa_enrollment');
-		await waitFor(() =>
-			expect(goto).toHaveBeenCalledWith('/account/two-factor-setup', { replace: true })
-		);
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/account/two-factor-setup', { replace: true }));
 	});
 
 	it('leaves the open Sources page reachable', async () => {

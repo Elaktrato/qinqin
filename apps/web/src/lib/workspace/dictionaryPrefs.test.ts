@@ -55,7 +55,9 @@ describe('dictionary-prefs contract', () => {
 	});
 
 	it.each(fixture.parseNames.map((c) => [c.name, c] as const))('names: %s', (_, c) => {
-		expect(Object.fromEntries([...dictionaryPrefs(ws(c.settings)).names].map(([id, n]) => [String(id), n]))).toEqual(c.expect);
+		expect(
+			Object.fromEntries([...dictionaryPrefs(ws(c.settings)).names].map(([id, n]) => [String(id), n]))
+		).toEqual(c.expect);
 	});
 
 	it.each(fixture.parseLookupHidden.map((c) => [c.name, c] as const))('lookup hidden: %s', (_, c) => {

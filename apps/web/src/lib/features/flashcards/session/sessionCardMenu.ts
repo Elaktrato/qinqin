@@ -87,7 +87,9 @@ export async function suspendCurrent(c: StudySessionController, d: SessionDeps):
 			tier: current.tier,
 			shown: current
 		});
-		c.cards = c.cards.map((card) => (card.id === item.cardId ? { ...card, suspended: { at: new Date().toISOString(), reason: 'manual' } } : card));
+		c.cards = c.cards.map((card) =>
+			card.id === item.cardId ? { ...card, suspended: { at: new Date().toISOString(), reason: 'manual' } } : card
+		);
 		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 		c.buryNote = '';
 		c.leechNote = '';

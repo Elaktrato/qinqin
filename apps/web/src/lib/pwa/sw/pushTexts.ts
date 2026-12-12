@@ -55,7 +55,8 @@ export const ENGLISH_FALLBACK: Readonly<Record<PushTextKey, string>> = {
 	'settings.reminders.notify.journal.title': 'Shared journal',
 	'settings.reminders.notify.journal.body': 'There is something new on a shared journal entry.',
 	'settings.reminders.notify.inbox.title': 'Something new',
-	'settings.reminders.notify.inbox.body': '{count, plural, one {# new notification in qinqin.} other {# new notifications in qinqin.}}',
+	'settings.reminders.notify.inbox.body':
+		'{count, plural, one {# new notification in qinqin.} other {# new notifications in qinqin.}}',
 	'settings.reminders.notify.generic.title': 'qinqin',
 	'settings.reminders.notify.generic.body': 'Open qinqin to see what is waiting.'
 };
@@ -69,7 +70,10 @@ export function pushTextsOf(raw: (key: PushTextKey) => string, locale: string): 
 
 export async function writePushTexts(caches: CacheStorageLike, texts: PushTexts): Promise<void> {
 	const cache = await caches.open(PUSH_TEXTS_CACHE);
-	await cache.put(PUSH_TEXTS_URL, new Response(JSON.stringify(texts), { headers: { 'content-type': 'application/json' } }));
+	await cache.put(
+		PUSH_TEXTS_URL,
+		new Response(JSON.stringify(texts), { headers: { 'content-type': 'application/json' } })
+	);
 }
 
 export async function clearPushTexts(caches: CacheStorageLike): Promise<void> {

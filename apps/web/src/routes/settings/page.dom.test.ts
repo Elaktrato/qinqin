@@ -11,7 +11,8 @@ vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 
 import { goto } from '$app/navigation';
 import { api } from '#lib/api/client.ts';
-import { setUrl } from '#lib/testing/appState.svelte.ts';import { primaryActions } from '#lib/ui/testing/primary.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();
@@ -28,9 +29,21 @@ beforeEach(() => {
 	ctx.session.workspaces.loadError = '';
 	vi.mocked(api).mockImplementation((async (url: string) => {
 		if (url === '/api/features') return [journal];
-		if (url === '/api/account/oidc') return { available: false, providers: [], links: [], hasPassword: true, passkeys: 0 };
-		if (url.startsWith('/api/ai/providers')) return { providers: [], canManageCustom: false, privateAllowed: false };
-		if (url.startsWith('/api/ai')) return { key: null, keys: [], active: null, fake: false, models: [], available: false, reason: '', usage: { callsLastHour: 0, limitPerHour: 10, inputTokens: 0, outputTokens: 0 } };
+		if (url === '/api/account/oidc')
+			return { available: false, providers: [], links: [], hasPassword: true, passkeys: 0 };
+		if (url.startsWith('/api/ai/providers'))
+			return { providers: [], canManageCustom: false, privateAllowed: false };
+		if (url.startsWith('/api/ai'))
+			return {
+				key: null,
+				keys: [],
+				active: null,
+				fake: false,
+				models: [],
+				available: false,
+				reason: '',
+				usage: { callsLastHour: 0, limitPerHour: 10, inputTokens: 0, outputTokens: 0 }
+			};
 		return [];
 	}) as never);
 });
@@ -50,7 +63,11 @@ describe('the Settings list (#366)', () => {
 		expect(screen.queryByRole('tablist')).toBeNull();
 		expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: /mei/ }).getAttribute('href')).toBe('/settings?tab=account');
-		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['This workspace', 'App', 'Data and server']);
+		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+			'This workspace',
+			'App',
+			'Data and server'
+		]);
 		expect(screen.getByRole('link', { name: /^Reading aids/ }).getAttribute('href')).toBe('/settings?tab=display');
 		expect(screen.getByRole('link', { name: /^Workspaces/ }).textContent).toContain('1');
 		expect(screen.queryByRole('link', { name: /Server admin/ })).toBeNull();
@@ -105,7 +122,9 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		render(Page, { context: ctx.context });
 		const list = screen.getByRole('list', { name: 'Workspaces' });
 		expect(within(list).getByRole('button', { name: 'Move Japanese up' })).toBeTruthy();
-		expect((within(list).getByRole('button', { name: 'Move Chinese up' }) as HTMLButtonElement).disabled).toBe(true);
+		expect((within(list).getByRole('button', { name: 'Move Chinese up' }) as HTMLButtonElement).disabled).toBe(
+			true
+		);
 		expect(primaryActions(document.body)).toHaveLength(1);
 		expect(screen.getByRole('button', { name: 'Create workspace' }).className).toContain('primary');
 		expect(screen.getByRole('button', { name: 'Delete workspace' })).toBeTruthy();
@@ -131,7 +150,7 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		expect(screen.queryByText('Loading workspaces…')).toBeNull();
 	});
 
-	it('the drawer\'s + lands on the New workspace heading (#new-workspace, focusable by script)', async () => {
+	it("the drawer's + lands on the New workspace heading (#new-workspace, focusable by script)", async () => {
 		render(Page, { context: ctx.context });
 		const heading = document.getElementById('new-workspace');
 		expect(heading?.textContent).toBe('New workspace');
@@ -143,7 +162,11 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		render(Page, { context: ctx.context });
 		expect(screen.getByText('Could not load workspaces.')).toBeTruthy();
 		vi.mocked(api).mockImplementation((async (url: string) =>
-			url === '/api/workspaces' ? [{ id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' }] : url === '/api/features' ? [] : []) as never);
+			url === '/api/workspaces'
+				? [{ id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' }]
+				: url === '/api/features'
+					? []
+					: []) as never);
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 		await waitFor(() => expect(screen.queryByText('Could not load workspaces.')).toBeNull());
 	});

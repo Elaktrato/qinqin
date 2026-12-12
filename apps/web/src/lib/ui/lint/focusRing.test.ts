@@ -36,6 +36,7 @@ describe('focus rings', () => {
 	});
 
 	it('the pending files still have one (else remove them)', () => {
-		for (const rel of PENDING) expect(offenders(readFileSync(join(src, rel), 'utf8')).length, rel).toBeGreaterThan(0);
+		for (const rel of PENDING)
+			expect(offenders(readFileSync(join(src, rel), 'utf8')).length, rel).toBeGreaterThan(0);
 	});
 });

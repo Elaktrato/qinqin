@@ -121,5 +121,5 @@ func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.Set("Content-Type", "application/json")
-	w.Write(body)
+	_, _ = w.Write(body)
 }

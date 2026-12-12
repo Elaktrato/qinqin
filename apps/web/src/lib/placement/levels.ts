@@ -38,5 +38,7 @@ function primary(code: string): string {
  * is a level a learner can know).
  */
 export function declarableSchemes(language: string, schemes: readonly Scheme[]): Scheme[] {
-	return schemes.filter((s) => primary(s.language) === primary(language) && s.levels.length > 0 && !isSampleScheme(s));
+	return schemes.filter(
+		(s) => primary(s.language) === primary(language) && s.levels.length > 0 && !isSampleScheme(s)
+	);
 }

@@ -14,7 +14,10 @@ const m = (surface: string, start: number, id: number, reading?: { type: string;
 
 describe('the reading lesson text (#222, Ruling 23)', () => {
 	const text = '你好！谢谢！';
-	const matches = [m('你好', 0, 101, { type: 'pinyin', value: 'nǐ hǎo' }), m('谢谢', 3, 102, { type: 'pinyin', value: 'xiè xie' })];
+	const matches = [
+		m('你好', 0, 101, { type: 'pinyin', value: 'nǐ hǎo' }),
+		m('谢谢', 3, 102, { type: 'pinyin', value: 'xiè xie' })
+	];
 
 	it('cuts the text into plain runs and words, with a reading on the words the learner has not reached', () => {
 		expect(readingParts(text, matches, new Set([101]))).toEqual([
@@ -34,11 +37,23 @@ describe('the reading lesson text (#222, Ruling 23)', () => {
 			{ text: '好', entryId: 7, reading: { type: 'pinyin', value: 'hǎo' } }
 		]);
 		// A match inside one already taken is left out.
-		expect(readingParts(astral, [m('好', 1, 7), m('𠀋好', 0, 8)], new Set())).toEqual([{ text: '𠀋好', entryId: 8, reading: null }]);
+		expect(readingParts(astral, [m('好', 1, 7), m('𠀋好', 0, 8)], new Set())).toEqual([
+			{ text: '𠀋好', entryId: 8, reading: null }
+		]);
 	});
 
 	it('unreachedEntries: the entries of the unreached words, once, in text order', () => {
-		const parts = readingParts('谢谢你好谢谢', [m('谢谢', 0, 102, { type: 'pinyin', value: 'x' }), m('你好', 2, 101, { type: 'pinyin', value: 'n' }), m('谢谢', 4, 102, { type: 'pinyin', value: 'x' })], new Set([101]));
-		expect(unreachedEntries(parts)).toEqual([{ entryId: 102, text: '谢谢', reading: { type: 'pinyin', value: 'x' } }]);
+		const parts = readingParts(
+			'谢谢你好谢谢',
+			[
+				m('谢谢', 0, 102, { type: 'pinyin', value: 'x' }),
+				m('你好', 2, 101, { type: 'pinyin', value: 'n' }),
+				m('谢谢', 4, 102, { type: 'pinyin', value: 'x' })
+			],
+			new Set([101])
+		);
+		expect(unreachedEntries(parts)).toEqual([
+			{ entryId: 102, text: '谢谢', reading: { type: 'pinyin', value: 'x' } }
+		]);
 	});
 });

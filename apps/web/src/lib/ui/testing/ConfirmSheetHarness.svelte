@@ -4,7 +4,8 @@
 	import Field from '../Field.svelte';
 	import type { ReauthOffer, ReauthProof } from '../reauth';
 
-	let { offer = null, onconfirm }: { offer?: ReauthOffer | null; onconfirm: (proof: ReauthProof | null) => void } = $props();
+	let { offer = null, onconfirm }: { offer?: ReauthOffer | null; onconfirm: (proof: ReauthProof | null) => void } =
+		$props();
 	let typed = $state('');
 </script>
 

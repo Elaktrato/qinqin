@@ -25,9 +25,11 @@ describe('card browser contract: header', () => {
 
 describe('card browser contract: tags', () => {
 	for (const c of fixture.tags.parse) it(`parse: ${c.name}`, () => expect(parseTags(c.value)).toEqual(c.expect));
-	for (const c of fixture.tags.normalize) it(`normalize: ${c.name}`, () => expect(normalizeTag(c.input)).toEqual(c.expect));
+	for (const c of fixture.tags.normalize)
+		it(`normalize: ${c.name}`, () => expect(normalizeTag(c.input)).toEqual(c.expect));
 	for (const c of fixture.tags.add) it(`add: ${c.name}`, () => expect(addTag(c.tags, c.tag)).toEqual(c.expect));
-	for (const c of fixture.tags.remove) it(`remove: ${c.name}`, () => expect(removeTag(c.tags, c.tag)).toEqual(c.expect));
+	for (const c of fixture.tags.remove)
+		it(`remove: ${c.name}`, () => expect(removeTag(c.tags, c.tag)).toEqual(c.expect));
 	for (const c of fixture.tags.write) {
 		it(`write: ${c.name}`, () => {
 			const body = cardRow(c.card as unknown as StudyCard, c.stored as Record<string, unknown>);
@@ -49,7 +51,9 @@ describe('card browser contract: reset', () => {
 	}
 	for (const c of fixture.reset.history) {
 		it(`history: ${c.name}`, () => {
-			const reviews = c.reviews.map((r) => build.review({ id: r.id, cardId: r.cardId, ts: r.ts, grade: r.grade }));
+			const reviews = c.reviews.map((r) =>
+				build.review({ id: r.id, cardId: r.cardId, ts: r.ts, grade: r.grade })
+			);
 			const cards = c.cards as unknown as StudyCard[];
 			const out = applyResets(cards, reviews);
 			const ids = new Set(cards.map((card) => card.id));
@@ -83,7 +87,10 @@ function rowOf(raw: FixtureRow): BrowseRow {
 	return makeRow({
 		card,
 		base: { readings: raw.readings, glosses: raw.glosses, levels: raw.levels },
-		schedule: raw.schedule === null ? null : { due: raw.schedule.due, state: raw.schedule.state, stability: 1, difficulty: 5 },
+		schedule:
+			raw.schedule === null
+				? null
+				: { due: raw.schedule.due, state: raw.schedule.state, stability: 1, difficulty: 5 },
 		lastMs: raw.lastReview === null ? null : Date.parse(raw.lastReview),
 		lapses: raw.lapses,
 		reviews: raw.lastReview === null ? 0 : 1,

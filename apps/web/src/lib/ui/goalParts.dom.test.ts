@@ -27,17 +27,25 @@ describe('RingMeter', () => {
 });
 
 describe('DayBars', () => {
-	const days = [10, 0, 20].map((value, i) => ({ key: `d${i}`, label: ['Mon', 'Tue', 'Wed'][i], tip: `Day ${i}: ${value} points`, value, today: i === 2 }));
+	const days = [10, 0, 20].map((value, i) => ({
+		key: `d${i}`,
+		label: ['Mon', 'Tue', 'Wed'][i],
+		tip: `Day ${i}: ${value} points`,
+		value,
+		today: i === 2
+	}));
 
 	it('is a list read day by day, the busiest full height, nothing a stub', () => {
-		const { container } = render(DayBars, { label: 'Activity by day', days: [...days, { key: 'd3', label: 'Thu', tip: 'Thursday: to come', value: 0, future: true }] });
+		const { container } = render(DayBars, {
+			label: 'Activity by day',
+			days: [...days, { key: 'd3', label: 'Thu', tip: 'Thursday: to come', value: 0, future: true }]
+		});
 		const list = screen.getByRole('list', { name: 'Activity by day' });
-		expect(within(list).getAllByRole('listitem').map((li) => li.querySelector('.visually-hidden')?.textContent)).toEqual([
-			'Day 0: 10 points',
-			'Day 1: 0 points',
-			'Day 2: 20 points',
-			'Thursday: to come'
-		]);
+		expect(
+			within(list)
+				.getAllByRole('listitem')
+				.map((li) => li.querySelector('.visually-hidden')?.textContent)
+		).toEqual(['Day 0: 10 points', 'Day 1: 0 points', 'Day 2: 20 points', 'Thursday: to come']);
 		const bars = [...container.querySelectorAll<HTMLElement>('.bar')];
 		expect(bars.map((b) => b.style.height)).toEqual(['50%', '3%', '100%']);
 		expect(bars[1].classList.contains('none')).toBe(true);
@@ -48,7 +56,12 @@ describe('DayBars', () => {
 describe('BarRow', () => {
 	it('a button with its label and value, the bar decorative', async () => {
 		let opened = 0;
-		const { container } = render(BarRow, { label: 'Read 20 minutes', value: '12 of 20 min', share: 0.6, onclick: () => opened++ });
+		const { container } = render(BarRow, {
+			label: 'Read 20 minutes',
+			value: '12 of 20 min',
+			share: 0.6,
+			onclick: () => opened++
+		});
 		const button = screen.getByRole('button', { name: /Read 20 minutes\s*12 of 20 min/ });
 		await fireEvent.click(button);
 		expect(opened).toBe(1);
@@ -57,7 +70,13 @@ describe('BarRow', () => {
 	});
 
 	it('a link with a sub line; plain without an action', () => {
-		render(BarRow, { label: 'HSK 4 by 21 December', value: '24 days left', share: 0.81, sub: '1,284 of 1,584 words', href: '/plan' });
+		render(BarRow, {
+			label: 'HSK 4 by 21 December',
+			value: '24 days left',
+			share: 0.81,
+			sub: '1,284 of 1,584 words',
+			href: '/plan'
+		});
 		expect(screen.getByRole('link').getAttribute('href')).toBe('/plan');
 		expect(screen.getByText('1,284 of 1,584 words')).toBeTruthy();
 	});

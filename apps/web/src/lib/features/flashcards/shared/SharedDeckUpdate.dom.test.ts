@@ -6,7 +6,11 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('#lib/api/sharedDecks.ts', () => ({ importSharedDeck: vi.fn(), sharedDeckFile: vi.fn(), unpublishDeck: vi.fn() }));
+vi.mock('#lib/api/sharedDecks.ts', () => ({
+	importSharedDeck: vi.fn(),
+	sharedDeckFile: vi.fn(),
+	unpublishDeck: vi.fn()
+}));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadRawStudyData: vi.fn()
@@ -62,11 +66,31 @@ function card(entryId: number, deckIds: string[]): StudyCard {
 /** The workspace's rows as the server holds them: the copy (with its link) and the cards. */
 function rows(link: unknown, cards: StudyCard[], cardStamp = at) {
 	const stored = new Map<string, unknown>([
-		[`decks:${DECK}`, { id: DECK, name: 'Animals', createdAt: at, source: null, extra: { shared: link }, workspaceId: 1, version: 1, updatedAt: at, deletedAt: null }]
+		[
+			`decks:${DECK}`,
+			{
+				id: DECK,
+				name: 'Animals',
+				createdAt: at,
+				source: null,
+				extra: { shared: link },
+				workspaceId: 1,
+				version: 1,
+				updatedAt: at,
+				deletedAt: null
+			}
+		]
 	]);
 	const knownAt = new Map<string, string>([[`decks:${DECK}`, at]]);
 	for (const c of cards) knownAt.set(`cards:${c.id}`, cardStamp);
-	return { decks: [{ id: DECK, name: 'Animals', createdAt: at }], cards, unreadable: new Set<string>(), deckSettings: {}, knownAt, stored };
+	return {
+		decks: [{ id: DECK, name: 'Animals', createdAt: at }],
+		cards,
+		unreadable: new Set<string>(),
+		deckSettings: {},
+		knownAt,
+		stored
+	};
 }
 
 let ctx: TestContext;
@@ -90,7 +114,11 @@ describe('SharedDeckPreview: an update the server skipped part of', () => {
 			if (calls > 1) return;
 			// The server applies the deck row but skips card 2: another device wrote it a moment ago.
 			const deck = writes.find((w) => w.collection === 'decks')!;
-			server = rows((deck.row as { extra: Record<string, unknown> }).extra.shared, [card(1, [DECK]), card(2, ['general', 'other'])], '2026-12-02T00:00:00.000Z');
+			server = rows(
+				(deck.row as { extra: Record<string, unknown> }).extra.shared,
+				[card(1, [DECK]), card(2, ['general', 'other'])],
+				'2026-12-02T00:00:00.000Z'
+			);
 			throw new PartialPushError('1 change was not saved', writes.length - 1, 1);
 		});
 		render(SharedDeckPreview, { props: { preview, source: { kind: 'file' } }, context: ctx.context });
@@ -98,10 +126,12 @@ describe('SharedDeckPreview: an update the server skipped part of', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Update' }));
 		await waitFor(() => expect(calls).toBe(2));
 		const second = vi.mocked(pushStudy).mock.calls[1][2];
-		const row = second.find((w) => w.collection === 'cards' && (w.row as { id: string }).id === 'c-vocab-2')?.row as { deckIds: string[] } | undefined;
+		const row = second.find((w) => w.collection === 'cards' && (w.row as { id: string }).id === 'c-vocab-2')
+			?.row as { deckIds: string[] } | undefined;
 		expect(row?.deckIds).toEqual(['general', 'other', DECK]);
 		const deck = second.find((w) => w.collection === 'decks');
-		if (deck) expect(sharedLinkOf((deck.row as { extra: Record<string, unknown> }).extra)?.entryIds).toEqual([1, 2]);
+		if (deck)
+			expect(sharedLinkOf((deck.row as { extra: Record<string, unknown> }).extra)?.entryIds).toEqual([1, 2]);
 		expect(screen.queryByRole('alert')).toBeNull();
 	});
 });

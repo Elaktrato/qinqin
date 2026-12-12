@@ -8,7 +8,16 @@ const corr = (id: number, quote: string, prefix: string, suffix: string): ShareC
 	kind: 'correction',
 	text: '',
 	replyTo: null,
-	annotation: { id: `p${id}`, quote, prefix, suffix, correction: 'x', explanation: '', category: '', kind: 'mistake' },
+	annotation: {
+		id: `p${id}`,
+		quote,
+		prefix,
+		suffix,
+		correction: 'x',
+		explanation: '',
+		category: '',
+		kind: 'mistake'
+	},
 	status: 'open',
 	createdAt: '',
 	updatedAt: ''
@@ -39,7 +48,9 @@ describe('placeCorrections', () => {
 describe('noticeLine', () => {
 	it('words every kind', () => {
 		for (const what of ['shared', 'comment', 'correction', 'reply', 'accepted', 'dismissed'] as const) {
-			expect(noticeLine({ id: 1, shareId: 2, what, username: 'tom', title: 'Kino', createdAt: '' })).toContain('tom');
+			expect(noticeLine({ id: 1, shareId: 2, what, username: 'tom', title: 'Kino', createdAt: '' })).toContain(
+				'tom'
+			);
 		}
 	});
 });

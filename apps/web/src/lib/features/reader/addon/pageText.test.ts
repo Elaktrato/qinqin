@@ -7,17 +7,37 @@ const runs = (...texts: string[]) => texts.map((text) => ({ text }));
 
 describe('cutSentence', () => {
 	it('cuts the hovered sentence and the offset in it', () => {
-		expect(cutSentence(runs('我喜欢猫。你喜欢狗吗？'), 0, 8)).toEqual({ sentence: '你喜欢狗吗？', offset: 3, start: 5 });
+		expect(cutSentence(runs('我喜欢猫。你喜欢狗吗？'), 0, 8)).toEqual({
+			sentence: '你喜欢狗吗？',
+			offset: 3,
+			start: 5
+		});
 	});
 	it('reads across text nodes (a link or emphasis inside the sentence)', () => {
-		expect(cutSentence(runs('昨日は', '東京', 'に行きました。次の文。'), 1, 1)).toEqual({ sentence: '昨日は東京に行きました。', offset: 4, start: 0 });
-		expect(cutSentence(runs('昨日は', '東京', 'に行きました。次の文。'), 2, 8)).toEqual({ sentence: '次の文。', offset: 1, start: 12 });
+		expect(cutSentence(runs('昨日は', '東京', 'に行きました。次の文。'), 1, 1)).toEqual({
+			sentence: '昨日は東京に行きました。',
+			offset: 4,
+			start: 0
+		});
+		expect(cutSentence(runs('昨日は', '東京', 'に行きました。次の文。'), 2, 8)).toEqual({
+			sentence: '次の文。',
+			offset: 1,
+			start: 12
+		});
 	});
 	it('counts code points (a character outside the BMP is one)', () => {
-		expect(cutSentence(runs('𠮷野家で食べた。'), 0, 2)).toEqual({ sentence: '𠮷野家で食べた。', offset: 1, start: 0 });
+		expect(cutSentence(runs('𠮷野家で食べた。'), 0, 2)).toEqual({
+			sentence: '𠮷野家で食べた。',
+			offset: 1,
+			start: 0
+		});
 	});
 	it('leaves white space at the ends out', () => {
-		expect(cutSentence(runs('\n    これはペンです。\n  '), 0, 7)).toEqual({ sentence: 'これはペンです。', offset: 2, start: 5 });
+		expect(cutSentence(runs('\n    これはペンです。\n  '), 0, 7)).toEqual({
+			sentence: 'これはペンです。',
+			offset: 2,
+			start: 5
+		});
 	});
 	it('looks nothing up on punctuation, white space, Latin or digits', () => {
 		expect(cutSentence(runs('猫。'), 0, 1)).toBeNull();

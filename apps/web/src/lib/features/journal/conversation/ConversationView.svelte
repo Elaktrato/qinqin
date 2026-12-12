@@ -26,7 +26,17 @@
 	import { journalHref } from '../route';
 	import { getJournalSettings, recordJournalEvent } from '../store';
 	import { LIMITS, discardConversation, getConversation, saveConversation, sendTurn } from './conversations';
-	import { conversationCorrections, isFull, lastAnswer, levelLabel, runTurn, saveAsEntry, sendableText, turnErrorText, turnGate } from './talk';
+	import {
+		conversationCorrections,
+		isFull,
+		lastAnswer,
+		levelLabel,
+		runTurn,
+		saveAsEntry,
+		sendableText,
+		turnErrorText,
+		turnGate
+	} from './talk';
 	import type { Conversation } from './types';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { romanisationsOf } from '#lib/languages/romanisation.ts';
@@ -42,7 +52,8 @@
 		studyLang,
 		aiAvailable,
 		aiBanner
-	}: { workspaceId: number; id: string; studyLang: string; aiAvailable: boolean | null; aiBanner: string | null } = $props();
+	}: { workspaceId: number; id: string; studyLang: string; aiAvailable: boolean | null; aiBanner: string | null } =
+		$props();
 
 	const ws = untrack(() => workspaceId);
 	const aborter = new AbortController();
@@ -57,7 +68,8 @@
 					ask: (body, signal) => askFollowup(ws, 'conversation', id, body, signal),
 					mark: (annotationId, on) => markNotMistake(ws, 'conversation', id, annotationId, on),
 					newTurnId: newUlid,
-					hideRomanisation: () => hidesRomanisation(romanisationsOf(studyLang), (type) => romanisation.shows(type))
+					hideRomanisation: () =>
+						hidesRomanisation(romanisationsOf(studyLang), (type) => romanisation.shows(type))
 				},
 				'conversation',
 				id
@@ -87,7 +99,9 @@
 	let marks: Record<number, { focusAnnotation(id: string): Promise<void> } | undefined> = $state({});
 
 	const messages = $derived(conversation?.messages ?? []);
-	const headTitle = $derived(conversation ? conversation.topic || t('journal.talk.untitled') : t('journal.talk.title'));
+	const headTitle = $derived(
+		conversation ? conversation.topic || t('journal.talk.untitled') : t('journal.talk.title')
+	);
 	const corrections = $derived(conversationCorrections(messages));
 	const sheetCorrections = $derived(corrections.list.filter((c) => c.state === 'placed'));
 	/** The learner message an annotation (m<seq>a<n>) belongs to. */
@@ -95,11 +109,23 @@
 		const seq = Number(/^m(\d+)a/.exec(annotationId)?.[1]);
 		return messages.find((m) => m.seq === seq)?.text ?? '';
 	}
-	const askContext = $derived<AskContext>({ state: followups, textOf: messageTextOf, available: aiAvailable, banner: aiBanner, providerNames: names });
+	const askContext = $derived<AskContext>({
+		state: followups,
+		textOf: messageTextOf,
+		available: aiAvailable,
+		banner: aiBanner,
+		providerNames: names
+	});
 	const full = $derived(isFull(messages));
-	const gate = $derived(turnGate({ available: aiAvailable, banner: aiBanner, opened: messages.length > 0, full, busy, text }));
+	const gate = $derived(
+		turnGate({ available: aiAvailable, banner: aiBanner, opened: messages.length > 0, full, busy, text })
+	);
 	const answer = $derived(lastAnswer(messages));
-	const answerLine = $derived(answer ? answeredBy(answer.model, answer.provider ? (names?.get(answer.provider) ?? answer.provider) : undefined) : '');
+	const answerLine = $derived(
+		answer
+			? answeredBy(answer.model, answer.provider ? (names?.get(answer.provider) ?? answer.provider) : undefined)
+			: ''
+	);
 	// One lookup paragraph per partner message: data-p is the message's index.
 	const partnerTexts = $derived(messages.map((m) => (m.role === 'partner' ? m.text : '')));
 
@@ -121,7 +147,10 @@
 
 	onMount(() => {
 		void loadProviderNames(session.caches.providerNames).then((m) => (names = m));
-		getJournalSettings(ws).then((s) => (explanationLang = s.explanationLanguage), () => {});
+		getJournalSettings(ws).then(
+			(s) => (explanationLang = s.explanationLanguage),
+			() => {}
+		);
 		getConversation(ws, id).then(
 			(c) => {
 				conversation = c;
@@ -233,7 +262,10 @@
 			<StateNote kind="not-found" layout="inline" text={t('journal.talk.gone')} />
 		{:else}
 			<p class="meta">
-				{levelLabel(conversation.level)} · {t('journal.talk.count', { count: messages.length, max: LIMITS.messages })}{#if answerLine}
+				{levelLabel(conversation.level)} · {t('journal.talk.count', {
+					count: messages.length,
+					max: LIMITS.messages
+				})}{#if answerLine}
 					· {answerLine}{/if}
 			</p>
 			{#if messages.some((m) => m.role === 'partner')}<p class="hint">{t('journal.talk.lookupHint')}</p>{/if}
@@ -255,7 +287,9 @@
 					{#snippet body(message)}
 						{@const m = messages.find((x) => x.seq === message.id)}
 						{#if m && m.role === 'partner'}
-							<p class="text" lang={studyLang} data-p={messages.indexOf(m)}><span data-r="0">{m.text}</span></p>
+							<p class="text" lang={studyLang} data-p={messages.indexOf(m)}>
+								<span data-r="0">{m.text}</span>
+							</p>
 						{:else if m}
 							<ReviewText
 								bind:this={marks[m.seq]}
@@ -278,7 +312,13 @@
 			{/if}
 
 			{#if messages.length === 0}
-				<Button variant="primary" wide onclick={() => send()} disabled={!gate.enabled} aria-describedby={gate.hint ? 'turn-hint' : undefined}>
+				<Button
+					variant="primary"
+					wide
+					onclick={() => send()}
+					disabled={!gate.enabled}
+					aria-describedby={gate.hint ? 'turn-hint' : undefined}
+				>
 					{t('journal.talk.begin')}
 				</Button>
 			{:else}
@@ -326,7 +366,9 @@
 				<Button variant="plain" onclick={save} disabled={saving || busy || messages.length === 0}>
 					{saving ? t('journal.talk.saving') : t('journal.talk.save')}
 				</Button>
-				<Button variant="plain" tone="danger" onclick={() => (confirmingDiscard = true)} disabled={busy}>{t('journal.talk.discard')}</Button>
+				<Button variant="plain" tone="danger" onclick={() => (confirmingDiscard = true)} disabled={busy}>
+					{t('journal.talk.discard')}
+				</Button>
 			</div>
 			{#if actionError}<p class="error" role="alert">{actionError}</p>{/if}
 
@@ -336,7 +378,15 @@
 
 	{#if !phone && status === 'ready' && corrections.list.length > 0}
 		<div class="margin-col">
-			<JournalMargin mode="corrections" corrections={corrections.list} {openId} onopen={openCorrection} {studyLang} {explanationLang} ask={askContext} />
+			<JournalMargin
+				mode="corrections"
+				corrections={corrections.list}
+				{openId}
+				onopen={openCorrection}
+				{studyLang}
+				{explanationLang}
+				ask={askContext}
+			/>
 		</div>
 	{/if}
 </div>

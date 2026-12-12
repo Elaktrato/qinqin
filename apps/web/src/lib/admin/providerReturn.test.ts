@@ -60,7 +60,15 @@ describe('keep and take', () => {
 	});
 
 	it('survives a storage that refuses', () => {
-		const broken = { getItem: () => { throw new Error('x'); }, setItem: () => { throw new Error('x'); }, removeItem: () => undefined };
+		const broken = {
+			getItem: () => {
+				throw new Error('x');
+			},
+			setItem: () => {
+				throw new Error('x');
+			},
+			removeItem: () => undefined
+		};
 		expect(keepAdminConfirmation(broken, kept)).toBe(false);
 		expect(takeAdminConfirmation(broken, back)).toBeNull();
 	});

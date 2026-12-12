@@ -17,7 +17,14 @@ import { OIDC_FLOW_KEY } from '#lib/account/oidcFlow.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext;
-const options = { registration: 'closed', emailPolicy: 'off', passwordReset: false, emailCodeLogin: false, passwordMinLength: 10, providers: [{ slug: 'kc', name: 'Keycloak' }] };
+const options = {
+	registration: 'closed',
+	emailPolicy: 'off',
+	passwordReset: false,
+	emailCodeLogin: false,
+	passwordMinLength: 10,
+	providers: [{ slug: 'kc', name: 'Keycloak' }]
+};
 
 beforeEach(() => {
 	ctx = testContext({ user: null });
@@ -35,8 +42,18 @@ afterEach(() => {
 describe('provider buttons', () => {
 	it('starts the provider sign-in and keeps the binding in this tab', async () => {
 		const assign = vi.fn();
-		vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, assign, hash: '', pathname: '/login', search: '' } as Location);
-		vi.mocked(startProviderSignIn).mockResolvedValue({ url: 'https://id.example.org/authorize?x', binding: 'bind-1', expiresAt: '' });
+		vi.spyOn(window, 'location', 'get').mockReturnValue({
+			...window.location,
+			assign,
+			hash: '',
+			pathname: '/login',
+			search: ''
+		} as Location);
+		vi.mocked(startProviderSignIn).mockResolvedValue({
+			url: 'https://id.example.org/authorize?x',
+			binding: 'bind-1',
+			expiresAt: ''
+		});
 		render(Page, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Continue with Keycloak' }));
 		await waitFor(() => expect(assign).toHaveBeenCalledWith('https://id.example.org/authorize?x'));
@@ -70,9 +87,13 @@ describe('the return from the provider', () => {
 	it('says why when the account is not linked', async () => {
 		sessionStorage.setItem(OIDC_FLOW_KEY, JSON.stringify({ binding: 'bind-1' }));
 		history.replaceState(null, '', '/login#oidc=handoff-1');
-		vi.mocked(completeProvider).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'oidc_not_linked', message: 'm' })));
+		vi.mocked(completeProvider).mockRejectedValue(
+			new ApiError(403, JSON.stringify({ error: 'oidc_not_linked', message: 'm' }))
+		);
 		render(Page, { context: ctx.context });
-		expect((await screen.findByRole('alert')).textContent).toContain('No qinqin account is linked to this account yet');
+		expect((await screen.findByRole('alert')).textContent).toContain(
+			'No qinqin account is linked to this account yet'
+		);
 	});
 
 	it('says why a callback failed, and why a flow from another tab cannot finish', async () => {

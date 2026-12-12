@@ -64,7 +64,14 @@ describe('saved sentences (contract reader/saved-sentences.json)', () => {
 });
 
 describe('saveBookSentence', () => {
-	const vocab: StudyCard = { id: 'v', kind: 'vocab', entryId: 7, written: '学习', deckIds: ['d1'], createdAt: '2026-11-01T00:00:00Z' };
+	const vocab: StudyCard = {
+		id: 'v',
+		kind: 'vocab',
+		entryId: 7,
+		written: '学习',
+		deckIds: ['d1'],
+		createdAt: '2026-11-01T00:00:00Z'
+	};
 
 	function deps(over: Partial<SaveDeps> = {}): SaveDeps {
 		return {
@@ -81,7 +88,12 @@ describe('saveBookSentence', () => {
 		const out = await saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: ' 他在学习。' });
 		expect(out).toEqual({ outcome: 'saved', sentenceId: 9 });
 		expect(d.addSentence).toHaveBeenCalledWith(7, '他在学习。');
-		expect(d.addCard).toHaveBeenCalledWith(3, 7, { kind: 'sentence', sentenceId: 9, deckIds: ['d1'], written: '学习' });
+		expect(d.addCard).toHaveBeenCalledWith(3, 7, {
+			kind: 'sentence',
+			sentenceId: 9,
+			deckIds: ['d1'],
+			written: '学习'
+		});
 	});
 
 	it('adds a card on an existing sentence without posting', async () => {
@@ -126,7 +138,13 @@ describe('saveBookSentence', () => {
 
 	it('gives an own sentence without a source the source (the server adopts it)', async () => {
 		const d = deps({ getEntry: vi.fn(async () => ({ sentences: [{ id: 1, hanzi: '我喜欢学习。', userId: 4 }] })) });
-		const out = await saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: '我喜欢学习。', source });
+		const out = await saveBookSentence(d, {
+			workspaceId: 3,
+			entryId: 7,
+			entryKind: 'word',
+			text: '我喜欢学习。',
+			source
+		});
 		expect(out).toEqual({ outcome: 'saved', sentenceId: 1 });
 		expect(d.addSentence).toHaveBeenCalledWith(7, '我喜欢学习。', source);
 	});
@@ -134,7 +152,12 @@ describe('saveBookSentence', () => {
 	it('leaves pack sentences and sourced ones alone', async () => {
 		for (const s of [
 			{ id: 1, hanzi: '我喜欢学习。', userId: null },
-			{ id: 1, hanzi: '我喜欢学习。', userId: 4, source: { kind: 'book', bookId: 6, title: 'B', chapter: 0, paragraph: 0, start: 0, end: 1 } }
+			{
+				id: 1,
+				hanzi: '我喜欢学习。',
+				userId: 4,
+				source: { kind: 'book', bookId: 6, title: 'B', chapter: 0, paragraph: 0, start: 0, end: 1 }
+			}
 		]) {
 			const d = deps({ getEntry: vi.fn(async () => ({ sentences: [s] })) });
 			await saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: '我喜欢学习。', source });
@@ -147,13 +170,21 @@ describe('saveBookSentence', () => {
 			getEntry: vi.fn(async () => ({ sentences: [{ id: 1, hanzi: '我喜欢学习。', userId: 4 }] })),
 			addSentence: vi.fn(async () => Promise.reject(new Error('422')))
 		});
-		const out = await saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: '我喜欢学习。', source });
+		const out = await saveBookSentence(d, {
+			workspaceId: 3,
+			entryId: 7,
+			entryKind: 'word',
+			text: '我喜欢学习。',
+			source
+		});
 		expect(out).toEqual({ outcome: 'saved', sentenceId: 1 });
 	});
 
 	it('a failed post throws (the caller reports it)', async () => {
 		const d = deps({ addSentence: vi.fn(async () => Promise.reject(new Error('offline'))) });
-		await expect(saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: '他在学习。' })).rejects.toThrow('offline');
+		await expect(
+			saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: '他在学习。' })
+		).rejects.toThrow('offline');
 		expect(d.addCard).not.toHaveBeenCalled();
 	});
 });

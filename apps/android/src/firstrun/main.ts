@@ -23,13 +23,23 @@ const TIMEOUT_MS = 10_000;
 // The native HTTP path: no CORS, and the error's `code` is the Java exception (verify.ts classifies it).
 const http: HttpFn = async (url) => {
 	const answer = await Promise.race([
-		CapacitorHttp.get({ url, connectTimeout: TIMEOUT_MS, readTimeout: TIMEOUT_MS, headers: { Accept: 'application/json' } }),
-		new Promise<never>((_, reject) => setTimeout(() => reject({ code: 'SocketTimeoutException', message: 'timeout' }), TIMEOUT_MS + 2000))
+		CapacitorHttp.get({
+			url,
+			connectTimeout: TIMEOUT_MS,
+			readTimeout: TIMEOUT_MS,
+			headers: { Accept: 'application/json' }
+		}),
+		new Promise<never>((_, reject) =>
+			setTimeout(() => reject({ code: 'SocketTimeoutException', message: 'timeout' }), TIMEOUT_MS + 2000)
+		)
 	]);
 	return { status: answer.status, url: answer.url, data: answer.data, headers: answer.headers };
 };
 
-const { lang, t } = translator(readMessages(document), typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]));
+const { lang, t } = translator(
+	readMessages(document),
+	typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language])
+);
 document.documentElement.lang = lang;
 
 const el = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -144,10 +154,16 @@ async function submit(): Promise<void> {
 		input.focus();
 		return;
 	}
-	note('good', a.cleartext ? t('app.firstRun.found', { version: r.version }) : `${t('app.firstRun.found', { version: r.version })} ${t('app.firstRun.secure')}`);
+	note(
+		'good',
+		a.cleartext
+			? t('app.firstRun.found', { version: r.version })
+			: `${t('app.firstRun.found', { version: r.version })} ${t('app.firstRun.secure')}`
+	);
 	if (r.compat.status === 'shellOutdated') {
 		note('warn', t('app.firstRun.compat.shellOutdated'));
-		if (r.compat.missing.length > 0) note('warn', t('app.firstRun.compat.missing', { features: r.compat.missing.join(', ') }));
+		if (r.compat.missing.length > 0)
+			note('warn', t('app.firstRun.compat.missing', { features: r.compat.missing.join(', ') }));
 	} else if (r.compat.status === 'serverOutdated') {
 		note('warn', t('app.firstRun.compat.serverOutdated'));
 	}
@@ -207,7 +223,14 @@ async function start(): Promise<void> {
 	});
 	// Back from the first-run screen leaves the app (there is nothing behind it).
 	void App.addListener('backButton', () => void App.minimizeApp());
-	if (server && (error === 'unreachable' || error === 'timeout' || error === 'tls' || error === 'notQinqin' || error === 'webview')) {
+	if (
+		server &&
+		(error === 'unreachable' ||
+			error === 'timeout' ||
+			error === 'tls' ||
+			error === 'notQinqin' ||
+			error === 'webview')
+	) {
 		showForm(false);
 		const h = document.createElement('h1');
 		h.className = 'error-title';

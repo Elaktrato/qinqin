@@ -31,7 +31,10 @@ const BUILT_IN = new Set(['grade', 'freq', 'strokes', 'common', 'hkgrade']);
 const PACK = 'pack:';
 
 /** The default packs of a language, in preference order, then the prefix any other default pack starts with. */
-const DEFAULT_PACKS: Readonly<Record<string, readonly string[]>> = { ja: ['jlpt-kanji'], zh: ['hsk-chars', 'hsk-words'] };
+const DEFAULT_PACKS: Readonly<Record<string, readonly string[]>> = {
+	ja: ['jlpt-kanji'],
+	zh: ['hsk-chars', 'hsk-words']
+};
 const DEFAULT_PREFIX: Readonly<Record<string, string>> = { ja: 'jlpt-', zh: 'hsk-' };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -78,7 +81,8 @@ export function readMasteryMap(settings: Record<string, unknown> | null | undefi
 export function gradingOptions(language: string, schemes: readonly Scheme[]): GradingOption[] {
 	const byId = new Map(schemes.map((s) => [s.id, s]));
 	return groupOptions(language, schemes).flatMap((option): GradingOption[] => {
-		if (!option.key.startsWith('scheme:')) return [{ value: option.key, label: option.label, groupKey: option.key, scheme: null }];
+		if (!option.key.startsWith('scheme:'))
+			return [{ value: option.key, label: option.label, groupKey: option.key, scheme: null }];
 		const scheme = byId.get(Number(option.key.slice('scheme:'.length)));
 		if (scheme?.packId === undefined || scheme.packId === '') return [];
 		return [{ value: `${PACK}${scheme.packId}`, label: option.label, groupKey: option.key, scheme }];
@@ -90,7 +94,11 @@ export function gradingOptions(language: string, schemes: readonly Scheme[]): Gr
  * first installed default pack, else a pack with the default prefix, else the first built-in). Null for a language
  * without a character map.
  */
-export function resolveGrading(language: string, schemes: readonly Scheme[], stored: MasteryMapSettings): string | null {
+export function resolveGrading(
+	language: string,
+	schemes: readonly Scheme[],
+	stored: MasteryMapSettings
+): string | null {
 	const options = gradingOptions(language, schemes);
 	if (options.length === 0) return null;
 	if (stored.grading !== null && options.some((o) => o.value === stored.grading)) return stored.grading;
@@ -130,7 +138,11 @@ export function includeOutsidePatch(includeOutside: boolean): Record<string, unk
 }
 
 /** studyLevelsPatch: the merge patch of a pack's study set, in level order; every level deletes the set (null). */
-export function studyLevelsPatch(pack: string, levels: readonly number[], ords: readonly number[]): Record<string, unknown> {
+export function studyLevelsPatch(
+	pack: string,
+	levels: readonly number[],
+	ords: readonly number[]
+): Record<string, unknown> {
 	const kept = ords.filter((ord) => levels.includes(ord));
 	const every = ords.every((ord) => kept.includes(ord));
 	return { [MASTERY_MAP_KEY]: { levels: { [pack]: every ? null : kept } } };

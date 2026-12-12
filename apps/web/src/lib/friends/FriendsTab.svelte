@@ -48,13 +48,27 @@
 							{#snippet lead()}<Avatar name={r.username} />{/snippet}
 						</Row>
 						<div class="answer">
-							<Button variant="plain" tone="muted" disabled={busy} aria-label={t('friends.requests.declineNamed', { name: r.username })}
-								onclick={() => act(() => deleteRequest(r.id), t('friends.requests.declined'))}>{t('friends.requests.notNow')}</Button
+							<Button
+								variant="plain"
+								tone="muted"
+								disabled={busy}
+								aria-label={t('friends.requests.declineNamed', { name: r.username })}
+								onclick={() => act(() => deleteRequest(r.id), t('friends.requests.declined'))}
 							>
-							<Button variant="filled" disabled={busy} aria-label={t('friends.requests.acceptNamed', { name: r.username })}
-								onclick={() => act(() => acceptRequest(r.id), t('friends.requests.accepted', { name: r.username }))}
-								>{t('friends.requests.accept')}</Button
+								{t('friends.requests.notNow')}
+							</Button>
+							<Button
+								variant="filled"
+								disabled={busy}
+								aria-label={t('friends.requests.acceptNamed', { name: r.username })}
+								onclick={() =>
+									act(
+										() => acceptRequest(r.id),
+										t('friends.requests.accepted', { name: r.username })
+									)}
 							>
+								{t('friends.requests.accept')}
+							</Button>
 						</div>
 					{/each}
 				</section>
@@ -80,9 +94,14 @@
 					{#each v.outgoing as r (r.id)}
 						<Row label={r.label} sub={t('friends.requests.waiting')}>
 							{#snippet trail()}
-								<Button variant="plain" disabled={busy} aria-label={t('friends.requests.cancelNamed', { name: r.label })}
-									onclick={() => act(() => deleteRequest(r.id), t('friends.requests.cancelled'))}>{t('friends.requests.cancel')}</Button
+								<Button
+									variant="plain"
+									disabled={busy}
+									aria-label={t('friends.requests.cancelNamed', { name: r.label })}
+									onclick={() => act(() => deleteRequest(r.id), t('friends.requests.cancelled'))}
 								>
+									{t('friends.requests.cancel')}
+								</Button>
 							{/snippet}
 						</Row>
 					{/each}

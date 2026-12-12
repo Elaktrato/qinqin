@@ -27,7 +27,12 @@ export function offlineAction(
 	if (row.state === 'building' || row.state === 'failed') return installed !== null ? 'keep' : 'wait';
 	if (!knownFormats.includes(row.formatVersion)) return 'unsupported';
 	if (installed === null) return 'download';
-	if (installed.revision !== row.revision || installed.contentHash !== row.contentHash || installed.formatVersion !== row.formatVersion) return 'download';
+	if (
+		installed.revision !== row.revision ||
+		installed.contentHash !== row.contentHash ||
+		installed.formatVersion !== row.formatVersion
+	)
+		return 'download';
 	return 'keep';
 }
 
@@ -70,7 +75,11 @@ export function planChecks(
 ): PlanStep[] {
 	if (local !== null && local !== cat.instanceId) return [{ kind: 'reset' }];
 	const steps: PlanStep[] = [];
-	const decide = (installed: Installed | null, resuming: boolean, row: OfflineDictionaryRow | OfflineStrokesRow | undefined) =>
+	const decide = (
+		installed: Installed | null,
+		resuming: boolean,
+		row: OfflineDictionaryRow | OfflineStrokesRow | undefined
+	) =>
 		offlineAction(installed, row ?? null, opts.knownFormats, local, cat.instanceId) === 'download' &&
 		row !== undefined && { update: installed !== null && !resuming, row };
 	for (const d of kept) {
@@ -79,10 +88,14 @@ export function planChecks(
 			steps.push({ kind: 'delete', target: 'dictionary', id: d.id });
 			continue;
 		}
-		const resuming = d.installing !== null && d.installing.revision === row.revision && d.installing.contentHash === row.contentHash;
+		const resuming =
+			d.installing !== null &&
+			d.installing.revision === row.revision &&
+			d.installing.contentHash === row.contentHash;
 		const go = decide(d.active, resuming, row);
 		if (!go) continue;
-		if (go.update && opts.metered && !opts.manual) steps.push({ kind: 'offer', target: 'dictionary', id: d.id, revision: row.revision, bytes: row.bytes });
+		if (go.update && opts.metered && !opts.manual)
+			steps.push({ kind: 'offer', target: 'dictionary', id: d.id, revision: row.revision, bytes: row.bytes });
 		else steps.push({ kind: 'install', target: 'dictionary', row, update: go.update });
 	}
 	for (const s of strokes) {
@@ -91,10 +104,20 @@ export function planChecks(
 			steps.push({ kind: 'delete', target: 'strokes', language: s.language });
 			continue;
 		}
-		const resuming = s.installing !== null && s.installing.revision === row.revision && s.installing.contentHash === row.contentHash;
+		const resuming =
+			s.installing !== null &&
+			s.installing.revision === row.revision &&
+			s.installing.contentHash === row.contentHash;
 		const go = decide(s.active, resuming, row);
 		if (!go) continue;
-		if (go.update && opts.metered && !opts.manual) steps.push({ kind: 'offer', target: 'strokes', language: s.language, revision: row.revision, bytes: row.bytes });
+		if (go.update && opts.metered && !opts.manual)
+			steps.push({
+				kind: 'offer',
+				target: 'strokes',
+				language: s.language,
+				revision: row.revision,
+				bytes: row.bytes
+			});
 		else steps.push({ kind: 'install', target: 'strokes', row, update: go.update });
 	}
 	return steps;
@@ -110,7 +133,17 @@ export const MAIN_DICTIONARIES: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** offered: the catalogue rows of a language's main dictionaries the device does not keep yet. */
-export function offered(cat: OfflineCatalogue, language: string, kept: readonly DictionaryRecord[]): OfflineDictionaryRow[] {
+export function offered(
+	cat: OfflineCatalogue,
+	language: string,
+	kept: readonly DictionaryRecord[]
+): OfflineDictionaryRow[] {
 	const main = MAIN_DICTIONARIES[language] ?? [];
-	return cat.dictionaries.filter((d) => d.language === language && d.scope === 'server' && main.includes(d.packId) && !kept.some((k) => k.id === d.id));
+	return cat.dictionaries.filter(
+		(d) =>
+			d.language === language &&
+			d.scope === 'server' &&
+			main.includes(d.packId) &&
+			!kept.some((k) => k.id === d.id)
+	);
 }

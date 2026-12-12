@@ -27,18 +27,28 @@ afterEach(() => {
 describe('ReportDialog (the report sheet)', () => {
 	it('says who reads it and that the reporter stays private; a reason is needed', async () => {
 		const onclose = vi.fn();
-		render(ReportDialog, { props: { target: { kind: 'user', id: 4 }, name: 'ben', groupId: 7, onclose }, context: ctx.context });
+		render(ReportDialog, {
+			props: { target: { kind: 'user', id: 4 }, name: 'ben', groupId: 7, onclose },
+			context: ctx.context
+		});
 		expect(screen.getByRole('dialog', { name: 'Report ben' })).toBeTruthy();
 		expect(screen.getByText("The server's administrators and this group's admins read your report.")).toBeTruthy();
 		expect(screen.getByText('The person you report is never told who reported them.')).toBeTruthy();
 		const send = screen.getByRole('button', { name: 'Send report' }) as HTMLButtonElement;
 		expect(send.disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('radio', { name: 'Harassment or bullying' }));
-		await fireEvent.input(screen.getByRole('textbox', { name: 'What happened (optional)' }), { target: { value: '  Rude.  ' } });
+		await fireEvent.input(screen.getByRole('textbox', { name: 'What happened (optional)' }), {
+			target: { value: '  Rude.  ' }
+		});
 		await fireEvent.click(screen.getByRole('switch', { name: /Also block ben/ }));
 		await fireEvent.click(send);
 		await waitFor(() => expect(onclose).toHaveBeenCalledWith({ sent: true, blocked: true }));
-		expect(api.sendReport).toHaveBeenCalledWith({ target: { kind: 'user', id: 4 }, reason: 'harassment', note: 'Rude.', groupId: 7 });
+		expect(api.sendReport).toHaveBeenCalledWith({
+			target: { kind: 'user', id: 4 },
+			reason: 'harassment',
+			note: 'Rude.',
+			groupId: 7
+		});
 		expect(api.blockPerson).toHaveBeenCalledWith(4);
 	});
 	it('content: no block offer, the server-only note', async () => {
@@ -70,7 +80,12 @@ describe('BlockDialog (the block sheet)', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: 'Spam or advertising' }));
 		await fireEvent.click(block);
 		await waitFor(() => expect(onclose).toHaveBeenCalledWith(true));
-		expect(api.sendReport).toHaveBeenCalledWith({ target: { kind: 'user', id: 5 }, reason: 'spam', note: '', groupId: 3 });
+		expect(api.sendReport).toHaveBeenCalledWith({
+			target: { kind: 'user', id: 5 },
+			reason: 'spam',
+			note: '',
+			groupId: 3
+		});
 		expect(api.blockPerson).toHaveBeenCalledWith(5);
 	});
 	it('a plain block sends no report', async () => {
@@ -88,13 +103,18 @@ describe('ModerationDialog (the moderate sheet)', () => {
 		const onclose = vi.fn();
 		render(ModerationDialog, { props: { action: 'warn', name: 'sam', onconfirm, onclose }, context: ctx.context });
 		expect(screen.getByText('Everything here goes into the activity log.')).toBeTruthy();
-		await fireEvent.input(screen.getByRole('textbox', { name: 'Message to sam (optional)' }), { target: { value: ' Be kind. ' } });
+		await fireEvent.input(screen.getByRole('textbox', { name: 'Message to sam (optional)' }), {
+			target: { value: ' Be kind. ' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Warn' }));
 		await waitFor(() => expect(onclose).toHaveBeenCalled());
 		expect(onconfirm).toHaveBeenCalledWith('Be kind.');
 	});
 	it('a suspension has no message', async () => {
-		render(ModerationDialog, { props: { action: 'suspend', name: 'sam', onconfirm: vi.fn(), onclose: vi.fn() }, context: ctx.context });
+		render(ModerationDialog, {
+			props: { action: 'suspend', name: 'sam', onconfirm: vi.fn(), onclose: vi.fn() },
+			context: ctx.context
+		});
 		expect(screen.queryByRole('textbox')).toBeNull();
 	});
 });

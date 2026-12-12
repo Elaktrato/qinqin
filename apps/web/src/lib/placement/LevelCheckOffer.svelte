@@ -59,7 +59,10 @@
 
 {#if show && workspace}
 	<section class="offer" aria-labelledby="level-check-offer-title" data-testid="level-check-offer">
-		<h2 id="level-check-offer-title">{t('app.home.levelCheckTitle')} <Tag tone="accent">{t('settings.levelCheck.experimental')}</Tag></h2>
+		<h2 id="level-check-offer-title">
+			{t('app.home.levelCheckTitle')}
+			<Tag tone="accent">{t('settings.levelCheck.experimental')}</Tag>
+		</h2>
 		<p>{t('app.home.levelCheckText')}</p>
 		<div class="row">
 			<a class="open" href="/settings?tab=known#level-check">{t('app.home.levelCheckAction')}</a>

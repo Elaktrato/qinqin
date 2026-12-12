@@ -14,7 +14,9 @@
 	{#if reader.book && reader.rail.mode === 'sheet'}
 		<span class="rail-button">
 			<IconButton
-				label={reader.railAlert ? `${t('reader.rail.marks')} ${t('reader.rail.attention')}` : t('reader.rail.marks')}
+				label={reader.railAlert
+					? `${t('reader.rail.marks')} ${t('reader.rail.attention')}`
+					: t('reader.rail.marks')}
 				icon="contents"
 				placement="below-end"
 				aria-haspopup="dialog"
@@ -33,7 +35,9 @@
 
 <div class="top-row">
 	<IconButton href={LIBRARY_HREF} label={t('reader.sources.back')} icon="back" />
-	{#if reader.book}<h1 class="book-title" lang={reader.book.language}>{reader.book.title}</h1>{:else}<span class="book-title"></span>{/if}
+	{#if reader.book}<h1 class="book-title" lang={reader.book.language}>{reader.book.title}</h1>{:else}<span
+			class="book-title"
+		></span>{/if}
 	<span class="top-actions">
 		{#if reader.book && reader.content}
 			<IconButton

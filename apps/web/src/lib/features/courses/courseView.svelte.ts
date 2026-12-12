@@ -53,7 +53,11 @@ export class CourseView {
 			if (list === null) {
 				listing = refreshCourseList(session, this.#workspace.language);
 				listing.catch(() => undefined); // awaited below; never an unhandled rejection meanwhile
-			} else void refreshCourseList(session, this.#workspace.language).then((l) => this.#alive() && (this.list = l), () => (this.stale = true));
+			} else
+				void refreshCourseList(session, this.#workspace.language).then(
+					(l) => this.#alive() && (this.list = l),
+					() => (this.stale = true)
+				);
 			if (list !== null) this.list = list;
 			if (listing !== null && this.#courseId === null) {
 				this.list = list = await listing;
@@ -93,7 +97,8 @@ export class CourseView {
 
 	/** filledLesson: the unit's lesson as the server filled it, also one this device leaves out (null: none). */
 	filledLesson(unit: string, lesson: string): CourseLesson | null {
-		for (const s of this.#filled?.sections ?? []) for (const u of s.units) if (u.id === unit) return u.lessons.find((l) => l.id === lesson) ?? null;
+		for (const s of this.#filled?.sections ?? [])
+			for (const u of s.units) if (u.id === unit) return u.lessons.find((l) => l.id === lesson) ?? null;
 		return null;
 	}
 

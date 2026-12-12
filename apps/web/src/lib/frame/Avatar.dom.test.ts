@@ -13,7 +13,10 @@ describe('Avatar: a face with the profile picture', () => {
 	let made = 0;
 	const stub = (answer: () => Response) => {
 		made = 0;
-		vi.stubGlobal('fetch', vi.fn(async () => answer()));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => answer())
+		);
 		// jsdom has no object URLs: give the real URL class the two statics.
 		Object.assign(URL, { createObjectURL: () => `blob:pic-${++made}`, revokeObjectURL: () => undefined });
 	};
@@ -61,7 +64,10 @@ describe('Avatar: a face with the profile picture', () => {
 
 	it('names the person when it stands alone (alt)', async () => {
 		stub(() => new Response('jpg', { status: 200 }));
-		const { container } = render(Avatar, { props: { name: 'mei', src: url, size: 'xxl', alt: 'Your profile picture' }, context: testContext().context });
+		const { container } = render(Avatar, {
+			props: { name: 'mei', src: url, size: 'xxl', alt: 'Your profile picture' },
+			context: testContext().context
+		});
 		const box = container.querySelector('.avatar');
 		expect(box?.getAttribute('role')).toBe('img');
 		expect(box?.getAttribute('aria-label')).toBe('Your profile picture');

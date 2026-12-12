@@ -33,13 +33,23 @@ let update: ReturnType<typeof vi.spyOn>;
 const WRITTEN = ['', '学校', '水', '本', '私'];
 
 function vocab(n: number, deckIds = ['general']) {
-	return build.card({ id: `c-vocab-${n}`, kind: 'vocab', entryId: n, written: WRITTEN[n], deckIds, createdAt: `2026-01-0${n}T00:00:00.000Z` });
+	return build.card({
+		id: `c-vocab-${n}`,
+		kind: 'vocab',
+		entryId: n,
+		written: WRITTEN[n],
+		deckIds,
+		createdAt: `2026-01-0${n}T00:00:00.000Z`
+	});
 }
 
 const DECK = { id: 'd1', name: 'Verbs', createdAt: '2026-01-01T00:00:00Z' };
 
 function workspace(language: string): void {
-	ctx.session.workspaces.set({ list: [{ id: 1, language, name: language } as never], current: { id: 1, language, name: language } as never });
+	ctx.session.workspaces.set({
+		list: [{ id: 1, language, name: language } as never],
+		current: { id: 1, language, name: language } as never
+	});
 }
 
 async function open(): Promise<HTMLElement> {
@@ -60,7 +70,15 @@ beforeEach(() => {
 	rowsGate = null;
 	putError = null;
 	eligible = () => ['sentence', 'writing', 'tone', 'reverse', 'cloze'];
-	const row = () => ({ key: 'study-setup', userId: 1, workspaceId: 1, data: saved, version: 1, updatedAt: '2026-11-25T00:00:00Z', deletedAt: null });
+	const row = () => ({
+		key: 'study-setup',
+		userId: 1,
+		workspaceId: 1,
+		data: saved,
+		version: 1,
+		updatedAt: '2026-11-25T00:00:00Z',
+		deletedAt: null
+	});
 	ctx = testContext({
 		routes: {
 			'GET /api/rows': async () => {
@@ -79,7 +97,9 @@ beforeEach(() => {
 	});
 	workspace('ja');
 	update = vi.spyOn(StudySetups.prototype, 'update');
-	vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1'])] }));
+	vi.mocked(loadStudyHistory).mockResolvedValue(
+		build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1'])] })
+	);
 });
 
 afterEach(() => {
@@ -99,7 +119,9 @@ describe('the study modal', () => {
 		expect(within(dialog).getByRole('button', { name: /^What/ }).textContent).toContain('All my decks');
 		expect(within(dialog).getByRole('heading', { level: 3, name: 'Mix in' })).toBeTruthy();
 		expect(within(dialog).getByRole('switch', { name: /^Vocab/ }).textContent).toContain('2');
-		expect(within(dialog).getByRole('radio', { name: 'Today’s plan · 2' }).getAttribute('aria-checked')).toBe('true');
+		expect(within(dialog).getByRole('radio', { name: 'Today’s plan · 2' }).getAttribute('aria-checked')).toBe(
+			'true'
+		);
 		expect(within(dialog).getByRole('radio', { name: 'All due · 2' })).toBeTruthy();
 		expect(dialog.querySelector('.koi-field')).toBeNull();
 	});
@@ -113,13 +135,24 @@ describe('the study modal', () => {
 		expect(within(dialog).getByRole('checkbox', { name: 'Verbs · 1 due' })).toBeTruthy();
 		await fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Verbs · 1 due' }));
 		expect(update).toHaveBeenCalledWith(1, { decks: ['general'] });
-		expect(within(dialog).getByRole('link', { name: /^Advanced/ }).getAttribute('href')).toBe(`/study/advanced?from=${encodeURIComponent(location.pathname)}`);
+		expect(
+			within(dialog)
+				.getByRole('link', { name: /^Advanced/ })
+				.getAttribute('href')
+		).toBe(`/study/advanced?from=${encodeURIComponent(location.pathname)}`);
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
-		await waitFor(() => expect(within(dialog).getByRole('button', { name: /^What/ }).textContent).toContain('My decks · 1 of 2'));
+		await waitFor(() =>
+			expect(within(dialog).getByRole('button', { name: /^What/ }).textContent).toContain('My decks · 1 of 2')
+		);
 	});
 
 	it('is the bottom sheet on the phone, still titled', async () => {
-		vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query, addEventListener() {}, removeEventListener() {} }));
+		vi.stubGlobal('matchMedia', (query: string) => ({
+			matches: true,
+			media: query,
+			addEventListener() {},
+			removeEventListener() {}
+		}));
 		const sheet = await open();
 		expect(sheet.className).toContain('sheet');
 		expect(within(sheet).getByRole('heading', { name: 'Study all' })).toBeTruthy();
@@ -139,10 +172,18 @@ describe('the study modal', () => {
 		expect(within(dialog).queryByRole('switch', { name: /^Reverse/ })).toBeNull();
 		cleanup();
 		vi.mocked(loadStudyHistory).mockResolvedValue(
-			build.history({ decks: [DECK], cards: [vocab(1, ['d1'])], deckSettings: { d1: { deckId: 'd1', cardTypes: ['reverse'], extra: {} } } })
+			build.history({
+				decks: [DECK],
+				cards: [vocab(1, ['d1'])],
+				deckSettings: { d1: { deckId: 'd1', cardTypes: ['reverse'], extra: {} } }
+			})
 		);
 		const again = await open();
-		expect(((await within(again).findByRole('switch', { name: /^Reverse/ })) as HTMLElement).getAttribute('aria-checked')).toBe('true');
+		expect(
+			((await within(again).findByRole('switch', { name: /^Reverse/ })) as HTMLElement).getAttribute(
+				'aria-checked'
+			)
+		).toBe('true');
 	});
 
 	it('the last chip stays selected', async () => {
@@ -169,7 +210,14 @@ describe('the study modal', () => {
 		release();
 		await waitFor(() => expect(writing.disabled).toBe(false));
 		await fireEvent.click(writing);
-		await waitFor(() => expect(saved).toMatchObject({ decks: ['d1'], newLimit: 7, typeOrder: 'grouped', cardTypes: ['vocab', 'writing'] }));
+		await waitFor(() =>
+			expect(saved).toMatchObject({
+				decks: ['d1'],
+				newLimit: 7,
+				typeOrder: 'grouped',
+				cardTypes: ['vocab', 'writing']
+			})
+		);
 	});
 
 	it('opening it writes nothing, even when it repaired the saved setup, and says what it fell back to', async () => {
@@ -186,7 +234,13 @@ describe('the study modal', () => {
 		await waitFor(() => expect((start as HTMLButtonElement).disabled).toBe(false));
 		await fireEvent.click(start);
 		const config = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!);
-		expect(config).toMatchObject({ mode: 'decks', deckIds: ['general', 'd1'], newLimit: 7, cardTypes: ['vocab', 'read'], from: location.pathname });
+		expect(config).toMatchObject({
+			mode: 'decks',
+			deckIds: ['general', 'd1'],
+			newLimit: 7,
+			cardTypes: ['vocab', 'read'],
+			from: location.pathname
+		});
 		expect(config.studyAll).toBeUndefined();
 		expect(Number.isInteger(config.seed)).toBe(true);
 		expect(goto).toHaveBeenCalledWith('/study/session');
@@ -206,9 +260,13 @@ describe('the study modal', () => {
 	it('with nothing to study it says so and Start is disabled', async () => {
 		eligible = () => [];
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: new Date().toISOString(), grade: 4 });
-		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] }));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] })
+		);
 		const dialog = await open();
-		await waitFor(() => expect(dialog.textContent).toContain('Nothing is due and no new cards are left in the selected decks.'));
+		await waitFor(() =>
+			expect(dialog.textContent).toContain('Nothing is due and no new cards are left in the selected decks.')
+		);
 		expect((within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement).disabled).toBe(true);
 	});
 
@@ -217,7 +275,17 @@ describe('the study modal', () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			build.history({
 				cards: [vocab(1)],
-				vacations: [{ version: 1, id: 'V', start: today, end: null, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
+				vacations: [
+					{
+						version: 1,
+						id: 'V',
+						start: today,
+						end: null,
+						scope: 'all',
+						createdDay: today,
+						createdAt: `${today}T00:00:00Z`
+					}
+				]
 			})
 		);
 		const dialog = await open();
@@ -235,11 +303,21 @@ describe('the study modal', () => {
 		await fireEvent.click(within(dialog).getByRole('switch', { name: /^Word Salad/ }));
 		// A refusal drops the change and shows the error's own text, not the offline line.
 		await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toBe(t('apiError.tooLarge')));
-		expect(within(dialog).getByRole('switch', { name: /^Word Salad/ }).getAttribute('aria-checked')).toBe('false');
+		expect(
+			within(dialog)
+				.getByRole('switch', { name: /^Word Salad/ })
+				.getAttribute('aria-checked')
+		).toBe('false');
 	});
 
 	it('a level setup shows the scheme and level in What', async () => {
-		const scheme = { id: 3, name: 'JLPT', unit: 'word', language: 'ja', levels: [{ id: 1, ord: 1, name: 'N5' }] } as Scheme;
+		const scheme = {
+			id: 3,
+			name: 'JLPT',
+			unit: 'word',
+			language: 'ja',
+			levels: [{ id: 1, ord: 1, name: 'N5' }]
+		} as Scheme;
 		vi.mocked(getSchemes).mockResolvedValue([scheme]);
 		saved = { ...defaultSetup(), mode: 'levels', schemeId: 3, levelName: 'N5' };
 		const dialog = await open();
@@ -259,7 +337,9 @@ describe('the study modal', () => {
 		saved = { ...defaultSetup(), cardTypes: ['vocab', 'sentence'] };
 		eligible = (id) => (id === 1 ? ['writing'] : ['writing', 'reverse']);
 		const dialog = await open();
-		await waitFor(() => expect(dialog.textContent).toContain('Word Salad: no example sentences for these words yet.'));
+		await waitFor(() =>
+			expect(dialog.textContent).toContain('Word Salad: no example sentences for these words yet.')
+		);
 		expect(within(dialog).queryByRole('switch', { name: /^Word Salad/ })).toBeNull();
 		expect(within(dialog).getByRole('switch', { name: /^Writing/ })).toBeTruthy();
 		// Vocab is the last visible selected chip: locked, and the hidden choice is kept.
@@ -281,10 +361,16 @@ describe('the study modal', () => {
 
 	it('a deck selection with nothing at all to study shows no chips and the empty state', async () => {
 		eligible = () => [];
-		const reviewed = [1, 2].map((n) => build.review({ cardId: `c-vocab-${n}`, ts: new Date().toISOString(), grade: 4 }));
-		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1'])], reviews: reviewed }));
+		const reviewed = [1, 2].map((n) =>
+			build.review({ cardId: `c-vocab-${n}`, ts: new Date().toISOString(), grade: 4 })
+		);
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1'])], reviews: reviewed })
+		);
 		const dialog = await open();
-		await waitFor(() => expect(dialog.textContent).toContain('Nothing is due and no new cards are left in the selected decks.'));
+		await waitFor(() =>
+			expect(dialog.textContent).toContain('Nothing is due and no new cards are left in the selected decks.')
+		);
 		expect(within(dialog).queryAllByRole('switch')).toEqual([]);
 	});
 
@@ -312,7 +398,11 @@ describe('the study modal', () => {
 		await tick();
 		expect(vi.mocked(loadStudyHistory).mock.calls.length).toBe(calls);
 		ctx.session.study.cache.markStale(1);
-		expect(((await within(dialog).findByRole('switch', { name: /^Reverse/ })) as HTMLElement).getAttribute('aria-checked')).toBe('true');
+		expect(
+			((await within(dialog).findByRole('switch', { name: /^Reverse/ })) as HTMLElement).getAttribute(
+				'aria-checked'
+			)
+		).toBe('true');
 	});
 });
 
@@ -348,7 +438,9 @@ describe('grammar review in the study modal (#181)', () => {
 		saved = { ...defaultSetup(), grammar: true };
 		eligible = () => [];
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: new Date().toISOString(), grade: 4 });
-		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] }));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] })
+		);
 		const dialog = await open();
 		const start = within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement;
 		await waitFor(() => expect(start.disabled).toBe(false));
@@ -362,9 +454,13 @@ describe('grammar review in the study modal (#181)', () => {
 		saved = { ...defaultSetup(), grammar: true };
 		eligible = () => [];
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: new Date().toISOString(), grade: 4 });
-		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] }));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] })
+		);
 		const dialog = await open();
-		await waitFor(() => expect(within(dialog).getByRole('switch', { name: /^Grammar review/ }).textContent).toContain('0'));
+		await waitFor(() =>
+			expect(within(dialog).getByRole('switch', { name: /^Grammar review/ }).textContent).toContain('0')
+		);
 		expect((within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement).disabled).toBe(true);
 	});
 });
@@ -382,17 +478,32 @@ describe('the study modal: review ahead and cram (#303)', () => {
 	it('review ahead counts the cards due in the next days; "count as real reviews" is off', async () => {
 		const now = Date.now();
 		const reviewed = (n: number, daysAgo: number) =>
-			build.review({ cardId: `c-vocab-${n}`, ts: new Date(now - daysAgo * 86_400_000).toISOString(), grade: 3, id: `r${n}` });
+			build.review({
+				cardId: `c-vocab-${n}`,
+				ts: new Date(now - daysAgo * 86_400_000).toISOString(),
+				grade: 3,
+				id: `r${n}`
+			});
 		vi.mocked(loadStudyHistory).mockResolvedValue(
-			build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1']), vocab(3)], reviews: [reviewed(1, 0), reviewed(2, 0)] })
+			build.history({
+				decks: [DECK],
+				cards: [vocab(1), vocab(2, ['d1']), vocab(3)],
+				reviews: [reviewed(1, 0), reviewed(2, 0)]
+			})
 		);
 		const dialog = await openPractice();
-		expect(within(dialog).getByRole('radio', { name: /^Review ahead/ }).getAttribute('aria-checked')).toBe('true');
+		expect(
+			within(dialog)
+				.getByRole('radio', { name: /^Review ahead/ })
+				.getAttribute('aria-checked')
+		).toBe('true');
 		const real = within(dialog).getByRole('switch', { name: /^Count these as real reviews/ });
 		expect(real.getAttribute('aria-checked')).toBe('false');
 		// Two cards reviewed today with Good are due within the next days; c-vocab-3 is new.
 		await fireEvent.click(within(dialog).getByRole('radio', { name: '7 days' }));
-		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
+		await waitFor(() =>
+			expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise')
+		);
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Start practice' }));
 		const config = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!);
 		expect(config.practice).toEqual({ type: 'ahead', days: 7, size: 20, real: false });
@@ -405,19 +516,29 @@ describe('the study modal: review ahead and cram (#303)', () => {
 		const dialog = await openPractice();
 		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		expect(within(dialog).queryByRole('checkbox', { name: 'Count these as real reviews' })).toBeNull();
-		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
+		await waitFor(() =>
+			expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise')
+		);
 		await fireEvent.click(within(dialog).getByRole('radio', { name: '10' }));
 		expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('This session: 2 cards');
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Start practice' }));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!).practice).toEqual({ type: 'cram', source: 'setup', size: 10 });
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!).practice).toEqual({
+			type: 'cram',
+			source: 'setup',
+			size: 10
+		});
 	});
 
 	it('nothing failed recently: Start practice is disabled', async () => {
 		const dialog = await openPractice();
 		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Failed recently' }));
-		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('0 cards to practise'));
-		expect((within(dialog).getByRole('button', { name: 'Start practice' }) as HTMLButtonElement).disabled).toBe(true);
+		await waitFor(() =>
+			expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('0 cards to practise')
+		);
+		expect((within(dialog).getByRole('button', { name: 'Start practice' }) as HTMLButtonElement).disabled).toBe(
+			true
+		);
 	});
 
 	it('promises an unchanged schedule only while the answers are not counted as real reviews (teacher review)', async () => {
@@ -436,12 +557,11 @@ describe('the study modal: review ahead and cram (#303)', () => {
 	it('More ways to study is one view: the four ways as a radio list, each with its own choices (StudyCustom, #359)', async () => {
 		const dialog = await openPractice();
 		const ways = within(dialog).getByRole('radiogroup', { name: 'Way to study' });
-		expect(within(ways).getAllByRole('radio').map((r) => r.querySelector('.label')?.textContent)).toEqual([
-			'Review ahead',
-			'Cram',
-			'Weakest characters',
-			'Leeches'
-		]);
+		expect(
+			within(ways)
+				.getAllByRole('radio')
+				.map((r) => r.querySelector('.label')?.textContent)
+		).toEqual(['Review ahead', 'Cram', 'Weakest characters', 'Leeches']);
 		expect(dialog.querySelector('[data-practice-start]')).not.toBeNull();
 		await fireEvent.click(within(ways).getByRole('radio', { name: /^Leeches/ }));
 		expect(dialog.querySelector('[data-practice-start]')).toBeNull();
@@ -461,9 +581,17 @@ describe('the study modal: focus sessions (#76)', () => {
 	const reviewed = (n: number, grade: 1 | 2 | 3 | 4) =>
 		build.review({ cardId: `c-vocab-${n}`, ts: new Date(now - 86_400_000).toISOString(), grade, id: `r${n}` });
 	function focusHistory(extra: { suspendLeech?: boolean } = {}) {
-		const leech = { ...vocab(4), tags: ['leech'], ...(extra.suspendLeech ? { suspended: { at: '2026-01-05T00:00:00Z', reason: 'leech' as const } } : {}) };
+		const leech = {
+			...vocab(4),
+			tags: ['leech'],
+			...(extra.suspendLeech ? { suspended: { at: '2026-01-05T00:00:00Z', reason: 'leech' as const } } : {})
+		};
 		vi.mocked(loadStudyHistory).mockResolvedValue(
-			build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1']), vocab(3), leech], reviews: [reviewed(1, 1), reviewed(2, 3), reviewed(4, 1)] })
+			build.history({
+				decks: [DECK],
+				cards: [vocab(1), vocab(2, ['d1']), vocab(3), leech],
+				reviews: [reviewed(1, 1), reviewed(2, 3), reviewed(4, 1)]
+			})
 		);
 	}
 	async function openOn(source: 'weak' | 'leeches'): Promise<HTMLElement> {
@@ -481,10 +609,16 @@ describe('the study modal: focus sessions (#76)', () => {
 		await waitFor(() => expect(link.disabled).toBe(false));
 		await fireEvent.click(link);
 		await within(dialog).findByRole('heading', { name: 'More ways to study' });
-		expect(within(dialog).getByRole('radio', { name: /^Weakest characters/ }).getAttribute('aria-checked')).toBe('true');
+		expect(
+			within(dialog)
+				.getByRole('radio', { name: /^Weakest characters/ })
+				.getAttribute('aria-checked')
+		).toBe('true');
 		expect(within(dialog).getByRole('radio', { name: '20' }).getAttribute('aria-checked')).toBe('true');
 		// 学校, 水 and 私 are reviewed and weak; 本 is new. One card per word.
-		await waitFor(() => expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('4 weak characters'));
+		await waitFor(() =>
+			expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('4 weak characters')
+		);
 		expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('3 cards to focus on');
 		expect(within(dialog).queryByRole('radio', { name: 'All' })).toBeNull();
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Start focus session' }));
@@ -497,11 +631,21 @@ describe('the study modal: focus sessions (#76)', () => {
 	it('opened on the leeches, it counts them and offers All; a suspended leech is named and left out', async () => {
 		focusHistory({ suspendLeech: true });
 		const dialog = await openOn('leeches');
-		expect(within(dialog).getByRole('radio', { name: /^Leeches/ }).getAttribute('aria-checked')).toBe('true');
-		await waitFor(() => expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('0 cards to focus on'));
+		expect(
+			within(dialog)
+				.getByRole('radio', { name: /^Leeches/ })
+				.getAttribute('aria-checked')
+		).toBe('true');
+		await waitFor(() =>
+			expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('0 cards to focus on')
+		);
 		expect(dialog.textContent).toContain('1 leech is suspended and left out.');
-		expect(within(dialog).getByRole('link', { name: 'Show leeches' }).getAttribute('href')).toBe('/flashcards/cards?leech=1');
-		expect((within(dialog).getByRole('button', { name: 'Start focus session' }) as HTMLButtonElement).disabled).toBe(true);
+		expect(within(dialog).getByRole('link', { name: 'Show leeches' }).getAttribute('href')).toBe(
+			'/flashcards/cards?leech=1'
+		);
+		expect(
+			(within(dialog).getByRole('button', { name: 'Start focus session' }) as HTMLButtonElement).disabled
+		).toBe(true);
 		await fireEvent.click(within(dialog).getByRole('radio', { name: 'All' }));
 		expect(within(dialog).getByRole('radio', { name: 'All' }).getAttribute('aria-checked')).toBe('true');
 		// Back to the weakest characters: All is not offered there, the size is 20 again.
@@ -514,7 +658,9 @@ describe('the study modal: focus sessions (#76)', () => {
 		focusHistory();
 		const dialog = await openOn('weak');
 		expect(within(dialog).queryByRole('radio', { name: 'Weakest characters' })).toBeNull();
-		await waitFor(() => expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('1 card to focus on'));
+		await waitFor(() =>
+			expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('1 card to focus on')
+		);
 	});
 
 	it('not on a vacation day', async () => {
@@ -523,12 +669,24 @@ describe('the study modal: focus sessions (#76)', () => {
 			build.history({
 				cards: [vocab(1)],
 				reviews: [reviewed(1, 1)],
-				vacations: [{ version: 1, id: 'V', start: today, end: null, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
+				vacations: [
+					{
+						version: 1,
+						id: 'V',
+						start: today,
+						end: null,
+						scope: 'all',
+						createdDay: today,
+						createdAt: `${today}T00:00:00Z`
+					}
+				]
 			})
 		);
 		const dialog = await openOn('weak');
 		await waitFor(() => expect(dialog.textContent).toContain('Not on a vacation day: your schedule is paused.'));
-		expect((within(dialog).getByRole('button', { name: 'Start focus session' }) as HTMLButtonElement).disabled).toBe(true);
+		expect(
+			(within(dialog).getByRole('button', { name: 'Start focus session' }) as HTMLButtonElement).disabled
+		).toBe(true);
 	});
 
 	it('Back returns to the main view', async () => {

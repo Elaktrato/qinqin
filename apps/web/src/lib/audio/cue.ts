@@ -29,8 +29,14 @@ export interface CardAudio {
  * naturalReading: the reading the natural voice gets with a word's text: the pinned pinyin when it is one of the
  * pinyin readings, else the first one; undefined without pinyin (Japanese speaks its kana reading as the text).
  */
-export function naturalReading(readings: readonly { type: string; value: string }[] | undefined, pinned?: string): string | undefined {
-	const pinyin = (readings ?? []).filter((r) => r.type === 'pinyin').map((r) => r.value.trim()).filter((v) => v !== '');
+export function naturalReading(
+	readings: readonly { type: string; value: string }[] | undefined,
+	pinned?: string
+): string | undefined {
+	const pinyin = (readings ?? [])
+		.filter((r) => r.type === 'pinyin')
+		.map((r) => r.value.trim())
+		.filter((v) => v !== '');
 	if (pinned !== undefined && pinyin.includes(pinned.trim())) return pinned.trim();
 	return pinyin[0];
 }
@@ -47,7 +53,13 @@ export function naturalRequest(audio: Pick<CardAudio, 'lang' | 'speakText' | 're
  * cardAudio is the audio of a card's entry: its headword clips, with the AI voice (`ai`, #301), the natural voice
  * (`natural`, known to speak the language now) and the device-voice fallback per the settings.
  */
-export function cardAudio(entry: Entry, res: AudioResolution | null | undefined, settings: AudioSettings, ai = false, natural = false): CardAudio {
+export function cardAudio(
+	entry: Entry,
+	res: AudioResolution | null | undefined,
+	settings: AudioSettings,
+	ai = false,
+	natural = false
+): CardAudio {
 	const reading = naturalReading(entry.readings);
 	return {
 		clips: headwordClips(res ?? null),

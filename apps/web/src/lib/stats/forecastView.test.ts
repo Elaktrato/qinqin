@@ -75,7 +75,11 @@ describe('areaTotals', () => {
 		const end = Date.parse('2026-12-12T00:00:00Z');
 		const areas = areaTotals({
 			flashcards: 120,
-			grammarDue: [Date.parse('2026-11-30T00:00:00Z'), Date.parse('2026-12-11T23:00:00Z'), Date.parse('2026-12-12T00:00:00Z')],
+			grammarDue: [
+				Date.parse('2026-11-30T00:00:00Z'),
+				Date.parse('2026-12-11T23:00:00Z'),
+				Date.parse('2026-12-12T00:00:00Z')
+			],
 			drillDue: [],
 			end
 		});
@@ -98,7 +102,10 @@ describe('recentRates', () => {
 		const rates = recentRates({ today: '2026-12-05', vacation, of: (d) => amounts[d] ?? { reviews: 0, fresh: 0 } });
 		expect(rates).toEqual({ reviews: 60 / 12, fresh: 10 / 12 });
 		const off = [{ start: '2026-11-01', end: '2026-12-31' }];
-		expect(recentRates({ today: '2026-12-05', vacation: off, of: () => ({ reviews: 1, fresh: 1 }) })).toEqual({ reviews: 0, fresh: 0 });
+		expect(recentRates({ today: '2026-12-05', vacation: off, of: () => ({ reviews: 1, fresh: 1 }) })).toEqual({
+			reviews: 0,
+			fresh: 0
+		});
 	});
 });
 

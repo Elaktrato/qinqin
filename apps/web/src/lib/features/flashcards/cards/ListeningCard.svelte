@@ -57,7 +57,20 @@
 		workspaceId?: number | null;
 	}
 
-	let { item, entry, revealed, onDone, audio, sound, noSound = null, onPlay, loadModel, onSkip, homophones = null, workspaceId = null }: Props = $props();
+	let {
+		item,
+		entry,
+		revealed,
+		onDone,
+		audio,
+		sound,
+		noSound = null,
+		onPlay,
+		loadModel,
+		onSkip,
+		homophones = null,
+		workspaceId = null
+	}: Props = $props();
 	// Hidden romanisation (#284): the answer's readings and the homophones' readings drop a hidden type.
 	const roman = useRomanisation();
 
@@ -65,7 +78,9 @@
 	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const prefs = $derived(
+		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+	);
 	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
@@ -106,7 +121,9 @@
 			</button>
 			{#if !revealed}
 				<div class="listen-controls">
-					<Button variant="plain" onclick={() => play(DICTATION_SLOW)} data-testid="listening-slower">{t('flashcards.listening.slower')}</Button>
+					<Button variant="plain" onclick={() => play(DICTATION_SLOW)} data-testid="listening-slower">
+						{t('flashcards.listening.slower')}
+					</Button>
 				</div>
 			{/if}
 			{#if sound === 'voice'}
@@ -114,12 +131,18 @@
 			{/if}
 		{:else}
 			<div class="no-sound" role="status" data-testid="listening-no-sound">
-				<p class="no-sound-title"><Icon name="alert" size="s" /> <span>{t('flashcards.listening.noSound.title')}</span></p>
+				<p class="no-sound-title">
+					<Icon name="alert" size="s" /> <span>{t('flashcards.listening.noSound.title')}</span>
+				</p>
 				<!-- One paragraph; no space after a full-width full stop (ja). -->
 				<p>
 					{joinSentences([
-						noSound?.offline ? t('flashcards.listening.noSound.offline') : t('flashcards.listening.noSound.noClip'),
-						noSound?.voiceOff ? t('flashcards.listening.noSound.voiceOff') : t('flashcards.listening.noSound.noVoice')
+						noSound?.offline
+							? t('flashcards.listening.noSound.offline')
+							: t('flashcards.listening.noSound.noClip'),
+						noSound?.voiceOff
+							? t('flashcards.listening.noSound.voiceOff')
+							: t('flashcards.listening.noSound.noVoice')
 					])}
 				</p>
 				{#if !revealed && onSkip}
@@ -149,7 +172,11 @@
 		{#if hasReadings || (audio && sound !== 'none')}
 			<div class="fa-readings">
 				{#if hasReadings}
-					<ReadingTable readings={faces.readings} language={entry.language} label={t('flashcards.card.readings')} />
+					<ReadingTable
+						readings={faces.readings}
+						language={entry.language}
+						label={t('flashcards.card.readings')}
+					/>
 				{/if}
 				{#if audio && sound !== 'none'}
 					<span class="fa-play">
@@ -179,7 +206,9 @@
 						<li>
 							<span class="hw" lang={studyLang(word.language)}>{word.written}</span>
 							{#if reading}
-								<span class="hr"><ReadingText type={reading.type} value={reading.value} language={word.language} /></span>
+								<span class="hr">
+									<ReadingText type={reading.type} value={reading.value} language={word.language} />
+								</span>
 							{/if}
 							{#if word.glosses.length > 0}
 								<span class="hg">{word.glosses[0].gloss}</span>

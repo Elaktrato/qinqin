@@ -11,7 +11,15 @@ const kanji: AudioPackInfo = {
 	notice: 'Recordings from [Kanji alive](https://kanjialive.com).',
 	clipCount: 10156
 };
-const commons: AudioPackInfo = { ...kanji, packId: 'commons-audio-zh', name: 'Commons Mandarin', language: 'zh', license: 'per file', notice: '', clipCount: 3 };
+const commons: AudioPackInfo = {
+	...kanji,
+	packId: 'commons-audio-zh',
+	name: 'Commons Mandarin',
+	language: 'zh',
+	license: 'per file',
+	notice: '',
+	clipCount: 3
+};
 
 describe('audioSection', () => {
 	it('is absent when no audio pack is installed', () => {
@@ -25,7 +33,11 @@ describe('audioSection', () => {
 			['Commons Mandarin', 'per file', 'Kanji alive (https://kanjialive.com), CC BY 4.0']
 		]);
 		expect(s.table.notes).toHaveLength(1);
-		expect(s.table.notes[0].paragraphs[0].parts.some((p) => p.type === 'link' && new URL(p.href).hostname === 'kanjialive.com')).toBe(true);
+		expect(
+			s.table.notes[0].paragraphs[0].parts.some(
+				(p) => p.type === 'link' && new URL(p.href).hostname === 'kanjialive.com'
+			)
+		).toBe(true);
 		expect(s.table.rows[0].noteId).toBeDefined();
 		expect(s.table.rows[1].noteId).toBeUndefined();
 	});
@@ -34,7 +46,9 @@ describe('audioSection', () => {
 		const s = audioSection([kanji, commons])!;
 		const [a, b] = s.table.rows;
 		expect(s.creditsPages[a.key]).toBeUndefined();
-		expect(s.creditsPages[b.key]).toEqual([{ label: 'Per-recording credits', href: '/api/audio-packs/commons-audio-zh/credits?limit=500' }]);
+		expect(s.creditsPages[b.key]).toEqual([
+			{ label: 'Per-recording credits', href: '/api/audio-packs/commons-audio-zh/credits?limit=500' }
+		]);
 	});
 
 	it('encodes the pack id in the link', () => {
@@ -45,7 +59,11 @@ describe('audioSection', () => {
 	it('pages the credits of a big per-file pack, 500 recordings per link', () => {
 		const s = audioSection([{ ...commons, clipCount: 1203 }])!;
 		const pages = Object.values(s.creditsPages)[0];
-		expect(pages.map((p) => p.label)).toEqual(['Per-recording credits 1–500', 'Per-recording credits 501–1000', 'Per-recording credits 1001–1203']);
+		expect(pages.map((p) => p.label)).toEqual([
+			'Per-recording credits 1–500',
+			'Per-recording credits 501–1000',
+			'Per-recording credits 1001–1203'
+		]);
 		expect(pages.map((p) => p.href)).toEqual([
 			'/api/audio-packs/commons-audio-zh/credits?limit=500',
 			'/api/audio-packs/commons-audio-zh/credits?limit=500&offset=500',

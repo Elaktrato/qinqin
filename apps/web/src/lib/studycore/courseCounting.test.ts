@@ -35,7 +35,13 @@ const fixture = countingFixture as unknown as Fixture;
 const WS = 7;
 
 function lessonRun(n: number, ts: string): GrammarRun {
-	return parseGrammarRun({ id: build.eventId(900 + n), workspaceId: WS, ts, type: 'grammar', payload: grammarPayload('p', 'l', 1, 1) })!;
+	return parseGrammarRun({
+		id: build.eventId(900 + n),
+		workspaceId: WS,
+		ts,
+		type: 'grammar',
+		payload: grammarPayload('p', 'l', 1, 1)
+	})!;
 }
 
 describe('docs/contracts/courses/counting.json', () => {
@@ -52,20 +58,35 @@ describe('docs/contracts/courses/counting.json', () => {
 
 	for (const c of fixture.xp) {
 		it(`xp: ${c.name}`, () => {
-			const reviews = c.events.map((e) => (e.type === 'review' ? parseReview(e) : null)).filter((r): r is ReviewEvent => r !== null);
+			const reviews = c.events
+				.map((e) => (e.type === 'review' ? parseReview(e) : null))
+				.filter((r): r is ReviewEvent => r !== null);
 			const lessons = c.lessons.map((ts, i) => lessonRun(i + 1, ts));
-			expect(xpFromReviews(reviews, studyDay(c.history).dayOf, lessons, [], courseStepsOf(WS, c.events))).toBe(c.expect);
+			expect(xpFromReviews(reviews, studyDay(c.history).dayOf, lessons, [], courseStepsOf(WS, c.events))).toBe(
+				c.expect
+			);
 		});
 	}
 
 	for (const c of fixture.streak) {
 		it(`streak: ${c.name}`, () => {
 			const day = studyDay([{ zone: c.zone, from: null }]);
-			const reviews = c.reviews.map((ts, i) => build.review({ id: build.eventId(i + 1), cardId: `c${i}`, ts, grade: 3 }));
+			const reviews = c.reviews.map((ts, i) =>
+				build.review({ id: build.eventId(i + 1), cardId: `c${i}`, ts, grade: 3 })
+			);
 			const lessons = c.lessons.map((ts, i) => lessonRun(i + 1, ts));
 			const drills = c.drills.map((ts) => ({ at: Date.parse(ts) }));
-			const events: StudyEvent[] = c.course.map(({ ts, ...payload }, i) => ({ id: build.eventId(700 + i), workspaceId: WS, device: 'web', ts, type: 'course', payload }));
-			expect(dailyStreak(reviews, Date.parse(c.now), day, c.vacation, lessons, drills, courseStepsOf(WS, events))).toEqual(c.expect);
+			const events: StudyEvent[] = c.course.map(({ ts, ...payload }, i) => ({
+				id: build.eventId(700 + i),
+				workspaceId: WS,
+				device: 'web',
+				ts,
+				type: 'course',
+				payload
+			}));
+			expect(
+				dailyStreak(reviews, Date.parse(c.now), day, c.vacation, lessons, drills, courseStepsOf(WS, events))
+			).toEqual(c.expect);
 		});
 	}
 
@@ -78,7 +99,11 @@ describe('docs/contracts/courses/counting.json', () => {
 			type: 'course',
 			payload: { kind: 'unit-test', course: 'c', unit: 'u', score: 1, total: 1, passed: true, early: false }
 		});
-		const steps = courseStepsOf(WS, [ev(3, '2026-01-02T00:00:00Z'), ev(1, '2026-01-01T00:00:00Z'), ev(2, '2026-01-01T00:00:00Z', 8)]);
+		const steps = courseStepsOf(WS, [
+			ev(3, '2026-01-02T00:00:00Z'),
+			ev(1, '2026-01-01T00:00:00Z'),
+			ev(2, '2026-01-01T00:00:00Z', 8)
+		]);
 		expect(steps.map((s) => s.id)).toEqual([build.eventId(1), build.eventId(3)]);
 	});
 });

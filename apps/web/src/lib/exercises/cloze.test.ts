@@ -114,9 +114,7 @@ describe('normalizeAnswer and accepted answers', () => {
 
 	it('accepts the surface; a written/form surface also accepts the other forms and variants', () => {
 		const entry = { written: '食べる', forms: [{ text: '食べます' }], variants: [{ written: '喰べる' }] };
-		expect([...acceptedClozeAnswers('食べます', entry)].sort()).toEqual(
-			['食べる', '食べます', '喰べる'].sort()
-		);
+		expect([...acceptedClozeAnswers('食べます', entry)].sort()).toEqual(['食べる', '食べます', '喰べる'].sort());
 		expect([...acceptedClozeAnswers('食べました', entry)]).toEqual(['食べました']);
 	});
 });
@@ -139,7 +137,9 @@ describe('pickDistractors', () => {
 	});
 
 	it('is deterministic for a seed and input order', () => {
-		expect(pickDistractors(input)).toEqual(pickDistractors({ ...input, candidates: [...input.candidates].reverse() }));
+		expect(pickDistractors(input)).toEqual(
+			pickDistractors({ ...input, candidates: [...input.candidates].reverse() })
+		);
 	});
 
 	it('falls back to other lengths when too few match, and may return fewer than 3', () => {
@@ -149,7 +149,12 @@ describe('pickDistractors', () => {
 });
 
 describe('clozeMode', () => {
-	const base = { tier: 0 as const, answer: '食べる', entryForms: ['食べる', '食べます'], distractors: ['a', 'b', 'c'] };
+	const base = {
+		tier: 0 as const,
+		answer: '食べる',
+		entryForms: ['食べる', '食べます'],
+		distractors: ['a', 'b', 'c']
+	};
 	it('chooses at tier 0 with 3 distractors for an uninflected answer', () => {
 		expect(clozeMode(base)).toBe('choose');
 	});
@@ -213,7 +218,9 @@ describe('literal fallback and longer matches', () => {
 	it('skips an occurrence inside a strictly longer match, keeps one inside an equal-length match', () => {
 		const entry = { id: 7, written: '日本' };
 		expect(blankSpans('日本語を話す', entry, [{ start: 0, end: 3, entries: [{ id: 8 }] }])).toEqual([]);
-		expect(blankSpans('日本語を話す', entry, [{ start: 0, end: 2, entries: [{ id: 9 }] }])).toEqual([{ start: 0, end: 2 }]);
+		expect(blankSpans('日本語を話す', entry, [{ start: 0, end: 2, entries: [{ id: 9 }] }])).toEqual([
+			{ start: 0, end: 2 }
+		]);
 	});
 });
 

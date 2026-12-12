@@ -72,7 +72,9 @@
 	});
 
 	const grammar = $derived(planner.grammarOn && planner.setup?.grammar ? planner.grammarDue : null);
-	const tiles = $derived(studyTiles(members, { cards: planner.cardsToday, drills, grammar: planner.grammarDue, mistakes }));
+	const tiles = $derived(
+		studyTiles(members, { cards: planner.cardsToday, drills, grammar: planner.grammarDue, mistakes })
+	);
 	const sub = $derived(studyAllSub({ cards: planner.cardsToday, grammar }));
 
 	// A later navigation here: afterNavigate runs after the layout's, which closes the modal on every navigation.
@@ -104,11 +106,21 @@
 	{/if}
 	<ul class="tiles" aria-label={t('study.place.tools')}>
 		{#each tiles as tile (tile.id)}
-			<li><IconTile label={tile.label} href={tile.href} icon={tile.icon} badge={tile.badge} badgeLabel={tile.badgeLabel} /></li>
+			<li>
+				<IconTile
+					label={tile.label}
+					href={tile.href}
+					icon={tile.icon}
+					badge={tile.badge}
+					badgeLabel={tile.badgeLabel}
+				/>
+			</li>
 		{/each}
 	</ul>
 	{#if look.koi}
-		<div class="pond" aria-hidden="true"><KoiField seed={5} count={5} height={180} place="top" still={!look.waterMotion} /></div>
+		<div class="pond" aria-hidden="true">
+			<KoiField seed={5} count={5} height={180} place="top" still={!look.waterMotion} />
+		</div>
 	{/if}
 </div>
 

@@ -34,7 +34,8 @@ export function noMailReason(request: Pick<RegistrationRequest, 'email'>, mailCo
 
 /** The status sentence after a decision. */
 export function decidedText(kind: 'approve' | 'deny', username: string, notified: boolean): string {
-	if (kind === 'approve') return notified ? t('admin.signups.approvedMailed', { username }) : t('admin.signups.approved', { username });
+	if (kind === 'approve')
+		return notified ? t('admin.signups.approvedMailed', { username }) : t('admin.signups.approved', { username });
 	return notified ? t('admin.signups.deniedMailed', { username }) : t('admin.signups.denied', { username });
 }
 

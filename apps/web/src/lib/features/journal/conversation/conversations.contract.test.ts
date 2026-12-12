@@ -32,7 +32,8 @@ describe('docs/contracts/journal/conversations.json', () => {
 	});
 
 	it('sends every accepted start as it is, and turns a refused one into one the server takes', () => {
-		for (const c of fixture.start.accept) expect(startBody(str(c.topic), c.level as never)).toEqual({ topic: str(c.topic), level: c.level });
+		for (const c of fixture.start.accept)
+			expect(startBody(str(c.topic), c.level as never)).toEqual({ topic: str(c.topic), level: c.level });
 		for (const c of fixture.start.refuse) {
 			const body = startBody(str(c.topic), c.level as never);
 			expect(LEVELS, c.why).toContain(body.level);
@@ -44,7 +45,7 @@ describe('docs/contracts/journal/conversations.json', () => {
 	it.each(fixture.turn)('turn: $why ($code)', ({ text, hasMessages, code }) => {
 		const ready = { available: true, banner: null, opened: hasMessages, full: false, busy: false };
 		const gate = turnGate({ ...ready, text: str(text) });
-		if (code === '' ) expect(gate.enabled).toBe(true);
+		if (code === '') expect(gate.enabled).toBe(true);
 		else if (code === 'bad_request') {
 			// The client sends the text without the control characters the server refuses.
 			expect(sendableText(str(text))).not.toMatch(/[\u0000-\u0008]/);

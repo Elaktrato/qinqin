@@ -86,7 +86,6 @@
 		if (keyboard) void refocus(answerList, at, bankList?.querySelector('button') ?? null);
 	}
 
-
 	// ---- Drag and drop (#291) -------------------------------------------------------------------------------
 	// A press on a tile becomes a drag once it moves past the slop (`isDrag`); below it the release is the tap
 	// it always was. A drag is captured by the board (the dragged tile leaves its row, so it cannot hold the
@@ -235,7 +234,8 @@
 		drag = null;
 		dropAt = null;
 		overBank = false;
-		if (pointerId !== undefined && boardEl?.hasPointerCapture?.(pointerId)) boardEl.releasePointerCapture(pointerId);
+		if (pointerId !== undefined && boardEl?.hasPointerCapture?.(pointerId))
+			boardEl.releasePointerCapture(pointerId);
 	}
 
 	function onWindowKeydown(event: KeyboardEvent): void {
@@ -316,7 +316,9 @@
 
 	$effect(() => {
 		if (dockCheck === undefined) return;
-		dockCheck(disabled || solved ? null : { label: t('flashcards.card.check'), run: check, disabled: placed.length === 0 });
+		dockCheck(
+			disabled || solved ? null : { label: t('flashcards.card.check'), run: check, disabled: placed.length === 0 }
+		);
 	});
 
 	function giveUp(): void {
@@ -361,8 +363,10 @@
 						aria-describedby={disabled ? undefined : `${uid}-keys`}
 						onpointerdown={(event) => pointerDown(event, id, 'answer')}
 						onkeydown={(event) => void tileKeydown(event, id)}
-						onclick={(event) => tap(event, (keyboard) => unplace(id, keyboard))}>{bank[id]}</button
+						onclick={(event) => tap(event, (keyboard) => unplace(id, keyboard))}
 					>
+						{bank[id]}
+					</button>
 				</li>
 			{/if}
 		{:else}
@@ -387,18 +391,22 @@
 						data-salad-tile
 						aria-label={t('flashcards.salad.place', { word: bank[id] })}
 						onpointerdown={(event) => pointerDown(event, id, 'bank')}
-						onclick={(event) => tap(event, (keyboard) => place(id, keyboard))}>{bank[id]}</button
+						onclick={(event) => tap(event, (keyboard) => place(id, keyboard))}
 					>
+						{bank[id]}
+					</button>
 				</li>
 			{/each}
 		</ul>
 
 		<div class="actions">
-			<Button variant="secondary" disabled={placed.length === 0} onclick={undo}>{t('flashcards.salad.undo')}</Button>
+			<Button variant="secondary" disabled={placed.length === 0} onclick={undo}>
+				{t('flashcards.salad.undo')}
+			</Button>
 			{#if dockCheck === undefined}
-				<Button variant="primary" disabled={!complete} bind:element={checkButton} onclick={check}
-					>{t('flashcards.card.check')}</Button
-				>
+				<Button variant="primary" disabled={!complete} bind:element={checkButton} onclick={check}>
+					{t('flashcards.card.check')}
+				</Button>
 			{/if}
 			<Button variant="secondary" onclick={giveUp}>{t('flashcards.card.showAnswer')}</Button>
 		</div>
@@ -415,17 +423,19 @@
 			style:width="{drag.width}px"
 			style:left="{drag.x - drag.grabX}px"
 			style:top="{drag.pointerType === 'touch' ? drag.y - drag.height - 12 : drag.y - drag.grabY}px"
-			>{bank[drag.id]}</span
 		>
+			{bank[drag.id]}
+		</span>
 	{/if}
 </div>
 
 <p class="visually-hidden" data-salad-announce aria-live="polite">{announcement}</p>
 
 <p class="feedback" class:bad={wrongChecks > 0 && !solved} role="status" aria-live="polite">
-	{#if feedback}{#if solved}<Icon name="check" size="s" />{:else if wrongChecks > 0}<Icon name="close" size="s" />{/if}<span
-			>{feedback}</span
-		>{/if}
+	{#if feedback}{#if solved}<Icon name="check" size="s" />{:else if wrongChecks > 0}<Icon
+				name="close"
+				size="s"
+			/>{/if}<span>{feedback}</span>{/if}
 </p>
 
 <style>

@@ -58,7 +58,11 @@ export function practiceLabelOf(practice: StudySessionConfig['practice'] | null)
 export function deckAndLevel(c: StudySessionController, item: FlowItem): { deck: string | null; level: string | null } {
 	const deckId = (item.card?.deckIds ?? item.deckIds ?? [])[0];
 	const deck =
-		deckId === undefined ? '' : deckId === 'general' ? t('flashcards.deck.general') : (c.deckNames.get(deckId) ?? '');
+		deckId === undefined
+			? ''
+			: deckId === 'general'
+				? t('flashcards.deck.general')
+				: (c.deckNames.get(deckId) ?? '');
 	const entry = c.entries[item.entryId];
 	const badge = entry?.badges?.[0];
 	const level =

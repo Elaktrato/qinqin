@@ -21,8 +21,15 @@
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 	const drills = $derived(workspace === null ? [] : availableDrills(workspace.language, deviceStorage()));
-	const route = $derived(parsePracticeRoute(rest, drills.map((d) => d.id)));
-	const drill = $derived(route.view === 'drill' || route.view === 'drillWeakest' ? drills.find((d) => d.id === route.drill) : undefined);
+	const route = $derived(
+		parsePracticeRoute(
+			rest,
+			drills.map((d) => d.id)
+		)
+	);
+	const drill = $derived(
+		route.view === 'drill' || route.view === 'drillWeakest' ? drills.find((d) => d.id === route.drill) : undefined
+	);
 
 	let data = $state.raw<PracticeData | null>(null);
 	let error = $state('');
@@ -72,13 +79,25 @@
 				})
 	);
 	const weakest = $derived(
-		data === null ? [] : weakestRound(drills.map((d) => ({ drill: d.id, items: data!.items.get(d.id) ?? [] })), data.states, now, data.clock)
+		data === null
+			? []
+			: weakestRound(
+					drills.map((d) => ({ drill: d.id, items: data!.items.get(d.id) ?? [] })),
+					data.states,
+					now,
+					data.clock
+				)
 	);
 	const entries = $derived.by((): RoundEntry[] => {
 		if (data === null) return [];
 		if (route.view === 'weakest') return weakest;
 		if (route.view === 'drillWeakest' && drill !== undefined)
-			return weakestRound([{ drill: drill.id, items: data.items.get(drill.id) ?? [] }], data.states, now, data.clock);
+			return weakestRound(
+				[{ drill: drill.id, items: data.items.get(drill.id) ?? [] }],
+				data.states,
+				now,
+				data.clock
+			);
 		if (drill !== undefined) return roundOf(drill.id, data.items.get(drill.id) ?? [], data.states, now, data.clock);
 		return [];
 	});
@@ -98,13 +117,20 @@
 		const ws = workspace;
 		if (ws === null) return false;
 		// Write-ahead in the outbox: an answer that cannot be sent now is sent later.
-		const kept = await session.outbox.recordEvent(answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade, Date.now(), answer.extra));
+		const kept = await session.outbox.recordEvent(
+			answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade, Date.now(), answer.extra)
+		);
 		return kept !== null;
 	}
+
+	// The part of the document title before "Practice": the translation exercises, else the round's title.
+	const viewTitle = $derived(
+		translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? '' : roundTitle
+	);
 </script>
 
 <svelte:head>
-	<title>{pageTitle(translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? '' : roundTitle, t('practice.title'))}</title>
+	<title>{pageTitle(viewTitle, t('practice.title'))}</title>
 </svelte:head>
 
 <div class="page-body practice">
@@ -115,7 +141,11 @@
 		<TranslationArea {workspace} exerciseId={route.view === 'exercise' ? route.id : null} />
 	{:else if error}
 		<PageHead title={headTitle} back={headBack} />
-		<StateNote kind="error" text={error} action={{ label: t('common.action.retry'), onclick: () => (generation += 1) }} />
+		<StateNote
+			kind="error"
+			text={error}
+			action={{ label: t('common.action.retry'), onclick: () => (generation += 1) }}
+		/>
 	{:else if data === null}
 		<PageHead title={headTitle} back={headBack} />
 		<Skeleton count={5} />

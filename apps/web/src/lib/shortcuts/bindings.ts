@@ -13,7 +13,8 @@ const VERSION = 1;
 export type Bindings = Readonly<Record<string, readonly string[]>>;
 
 export type RemapRefusal = 'unknown' | 'fixed' | 'invalid' | 'reserved' | 'clash';
-export type RemapResult = { ok: true; write: Record<string, unknown> } | { ok: false; reason: RemapRefusal; other?: string };
+export type RemapResult =
+	{ ok: true; write: Record<string, unknown> } | { ok: false; reason: RemapRefusal; other?: string };
 
 function isObject(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -31,11 +32,16 @@ function storedKeys(value: unknown): Record<string, unknown> {
 /** learnerKeys: the stored entries of known shortcuts, in their raw form. */
 export function learnerKeys(value: unknown): Readonly<Record<string, string>> {
 	const out: Record<string, string> = {};
-	for (const [id, key] of Object.entries(storedKeys(value))) if (shortcutDef(id) && typeof key === 'string') out[id] = key;
+	for (const [id, key] of Object.entries(storedKeys(value)))
+		if (shortcutDef(id) && typeof key === 'string') out[id] = key;
 	return out;
 }
 
-function takenBy(taken: readonly { def: ShortcutDef; key: string }[], def: ShortcutDef, key: string): ShortcutDef | null {
+function takenBy(
+	taken: readonly { def: ShortcutDef; key: string }[],
+	def: ShortcutDef,
+	key: string
+): ShortcutDef | null {
 	return taken.find((x) => x.def.id !== def.id && x.key === key && concurrent(x.def.scope, def.scope))?.def ?? null;
 }
 
@@ -72,7 +78,12 @@ function pressOf(e: KeyEventLike): string | null {
  * matchShortcut: the press is the shortcut `id` (docs/contracts/shortcuts/README.md "Matching").
  * inField: the press was typed into a text field (default: its target takes text).
  */
-export function matchShortcut(bindings: Bindings, id: string, e: KeyEventLike, inField: boolean = takesText(e.target)): boolean {
+export function matchShortcut(
+	bindings: Bindings,
+	id: string,
+	e: KeyEventLike,
+	inField: boolean = takesText(e.target)
+): boolean {
 	const def = shortcutDef(id);
 	if (!def || def.hold) return false;
 	const press = pressOf(e);
@@ -121,6 +132,7 @@ export function checkRemap(value: unknown, id: string, key: string): RemapResult
 /** writeReset: the row without the entry of `id`, or (null) without the entries of every known shortcut. */
 export function writeReset(value: unknown, id: string | null): Record<string, unknown> {
 	const stored = { ...storedKeys(value) };
-	for (const key of Object.keys(stored)) if (id === null ? shortcutDef(key) !== undefined : key === id) delete stored[key];
+	for (const key of Object.keys(stored))
+		if (id === null ? shortcutDef(key) !== undefined : key === id) delete stored[key];
 	return write(value, stored);
 }

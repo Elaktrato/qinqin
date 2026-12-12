@@ -16,15 +16,42 @@ import { planSetup, type SetupPlanInput } from './setupPlan';
 const NOW = new Date('2026-11-27T09:00:00Z');
 
 const WORDS = [
-	'私', '学校', '行く', '水', '飲む', '食べる', '本', '読む', '学生', '先生',
-	'日本', '時間', '友達', '電車', '会社', '映画', '天気', '料理', '部屋', '家族',
-	'仕事', '毎日', '自分', '名前', '言葉'
+	'私',
+	'学校',
+	'行く',
+	'水',
+	'飲む',
+	'食べる',
+	'本',
+	'読む',
+	'学生',
+	'先生',
+	'日本',
+	'時間',
+	'友達',
+	'電車',
+	'会社',
+	'映画',
+	'天気',
+	'料理',
+	'部屋',
+	'家族',
+	'仕事',
+	'毎日',
+	'自分',
+	'名前',
+	'言葉'
 ];
 
 /** Vocab cards of the Japanese words, entry ids 101.., reviewed once a long time ago (not due). */
 function deck(words: readonly string[]): { cards: StudyCard[]; reviews: ReturnType<typeof build.review>[] } {
 	const cards = words.map((written, i) =>
-		build.card({ id: `c-vocab-${101 + i}`, entryId: 101 + i, written, createdAt: new Date(Date.UTC(2026, 0, 1, 0, 0, i)).toISOString() })
+		build.card({
+			id: `c-vocab-${101 + i}`,
+			entryId: 101 + i,
+			written,
+			createdAt: new Date(Date.UTC(2026, 0, 1, 0, 0, i)).toISOString()
+		})
 	);
 	const reviews = cards.map((card) => build.review({ cardId: card.id, ts: '2026-11-26T08:00:00Z', grade: 4 }));
 	return { cards, reviews };
@@ -35,14 +62,25 @@ async function serverIndex(cards: readonly StudyCard[], withSentence: ReadonlySe
 	const byId = new Map(cards.map((card) => [card.entryId, card.written ?? '']));
 	const index = new EligibilityIndex({
 		fetch: async (ids) =>
-			Object.fromEntries(ids.map((id) => [String(id), withSentence.has(byId.get(id) ?? '') ? ['sentence', 'writing', 'reverse', 'cloze'] : ['writing', 'reverse']])),
+			Object.fromEntries(
+				ids.map((id) => [
+					String(id),
+					withSentence.has(byId.get(id) ?? '')
+						? ['sentence', 'writing', 'reverse', 'cloze']
+						: ['writing', 'reverse']
+				])
+			),
 		now: () => NOW.getTime()
 	});
 	await index.ensure(cards.map((card) => card.entryId));
 	return index;
 }
 
-function input(cards: StudyCard[], reviews: ReturnType<typeof build.review>[], over: Partial<SetupPlanInput> = {}): SetupPlanInput {
+function input(
+	cards: StudyCard[],
+	reviews: ReturnType<typeof build.review>[],
+	over: Partial<SetupPlanInput> = {}
+): SetupPlanInput {
 	return {
 		status: 'ready',
 		mode: 'decks',
@@ -56,12 +94,26 @@ function input(cards: StudyCard[], reviews: ReturnType<typeof build.review>[], o
 		weights: DEFAULT_W,
 		ctx: UTC_CONTEXT,
 		language: 'ja',
-		level: { scheme: null, levelName: null, schemesLoaded: false, schemeError: '', schemeCount: 0, entries: [], loading: false, error: '' },
+		level: {
+			scheme: null,
+			levelName: null,
+			schemesLoaded: false,
+			schemeError: '',
+			schemeCount: 0,
+			entries: [],
+			loading: false,
+			error: ''
+		},
 		...over
 	};
 }
 
-function plan(cards: StudyCard[], reviews: ReturnType<typeof build.review>[], kinds: StudyCardKind[], skip?: ReadonlySet<string>): DeckSessionPlan {
+function plan(
+	cards: StudyCard[],
+	reviews: ReturnType<typeof build.review>[],
+	kinds: StudyCardKind[],
+	skip?: ReadonlySet<string>
+): DeckSessionPlan {
 	return deckSessionPlan({
 		cards,
 		reviews,
@@ -126,7 +178,9 @@ describe('#288: the count holds', () => {
 		const session = plan(cards, reviews, ['sentence'], index.skip());
 		expect(setup.session).toBe(5);
 		expect(session.queue).toHaveLength(5);
-		const shownWords = new Set(cards.filter((card) => withSentence.has(card.written ?? '')).map((card) => card.entryId));
+		const shownWords = new Set(
+			cards.filter((card) => withSentence.has(card.written ?? '')).map((card) => card.entryId)
+		);
 		const run = replay(session, (entryId) => shownWords.has(entryId));
 		expect(run.shown).toBe(5);
 		expect(run.counters.every((line) => line.endsWith('/5'))).toBe(true);
@@ -163,11 +217,16 @@ describe('"This session" is the queue Start plans', () => {
 	it('for every limit, the count is the queue length', async () => {
 		const { cards, reviews } = deck(WORDS);
 		const index = await serverIndex(cards, new Set(WORDS.filter((_, i) => i % 3 === 0)));
-		const half = reviews.map((review, i) => (i % 2 === 0 ? build.review({ cardId: review.payload.cardId, ts: '2026-11-01T08:00:00Z', grade: 2 }) : review));
+		const half = reviews.map((review, i) =>
+			i % 2 === 0 ? build.review({ cardId: review.payload.cardId, ts: '2026-11-01T08:00:00Z', grade: 2 }) : review
+		);
 		for (const newLimit of [1, 3, 10, 20]) {
 			for (const reviewLimit of [1, 5, 100]) {
 				for (const kinds of [['vocab'], ['sentence'], ['vocab', 'sentence', 'writing']] as StudyCardKind[][]) {
-					const setup = planSetup(input(cards, half, { kinds, newLimit, reviewLimit, skip: index.skip() }), NOW);
+					const setup = planSetup(
+						input(cards, half, { kinds, newLimit, reviewLimit, skip: index.skip() }),
+						NOW
+					);
 					const session = deckSessionPlan({
 						cards,
 						reviews: half,

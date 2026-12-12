@@ -8,7 +8,17 @@ import type { SegmentCandidate, SegmentMatch } from './types';
 function checkMatch(m: Wire<SegmentMatch>, reading: boolean) {
 	// stem and function: the seed has neither a compound stem nor a function word (languages with rules only).
 	expect(keys(m)).toEqual(
-		members<SegmentMatch>({ surface: true, start: true, end: true, lemma: true, stem: false, reason: true, entries: true, reading, function: false })
+		members<SegmentMatch>({
+			surface: true,
+			start: true,
+			end: true,
+			lemma: true,
+			stem: false,
+			reason: true,
+			entries: true,
+			reading,
+			function: false
+		})
 	);
 	for (const e of m.entries) {
 		expect(['word', 'character']).toContain(e.kind);
@@ -40,7 +50,11 @@ describe('segment api.json', () => {
 		const at: Wire<{ match: SegmentMatch | null }> = fx.at.answer;
 		const fetchMock = answerWith(at, fx.noMatch.answer);
 		expect(await segmentAt('ja', 'をしたい', 1)).toEqual({ ...fx.at.answer.match, start: 1, end: 4 });
-		expect(Object.fromEntries(requestOf(fetchMock).url.searchParams)).toEqual({ lang: 'ja', text: 'したい', offset: '0' });
+		expect(Object.fromEntries(requestOf(fetchMock).url.searchParams)).toEqual({
+			lang: 'ja',
+			text: 'したい',
+			offset: '0'
+		});
 		expect(await segmentAt('ja', 'をを', 0)).toBeNull();
 		checkMatch(fx.at.answer.match, false);
 		expect(fx.noMatch.answer).toEqual({ match: null });

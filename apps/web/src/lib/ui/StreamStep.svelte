@@ -22,7 +22,15 @@
 	}: { label: string; state: State; stateLabel: string; href?: string | null; icon?: IconName } = $props();
 
 	const mark: IconName = $derived(
-		state === 'done' ? 'check' : state === 'current' ? 'play' : state === 'locked' ? 'lock' : state === 'test' ? 'test' : icon
+		state === 'done'
+			? 'check'
+			: state === 'current'
+				? 'play'
+				: state === 'locked'
+					? 'lock'
+					: state === 'test'
+						? 'test'
+						: icon
 	);
 	const name = $derived(`${label}, ${stateLabel}`);
 </script>
@@ -33,7 +41,9 @@
 {/snippet}
 
 {#if href}
-	<a class="stream-step {state}" {href} aria-label={name} aria-current={state === 'current' ? 'step' : undefined}>{@render body()}</a>
+	<a class="stream-step {state}" {href} aria-label={name} aria-current={state === 'current' ? 'step' : undefined}>
+		{@render body()}
+	</a>
 {:else}
 	<span class="stream-step {state}" role="img" aria-label={name}>{@render body()}</span>
 {/if}

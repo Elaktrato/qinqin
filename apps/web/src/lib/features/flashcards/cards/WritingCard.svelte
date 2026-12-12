@@ -90,13 +90,17 @@
 		current = null;
 		try {
 			const ch = chars[index];
-			const parsed = parseStrokeData(ch, await loadStrokeData(session.caches.strokes, ch, undefined, entry.language));
+			const parsed = parseStrokeData(
+				ch,
+				await loadStrokeData(session.caches.strokes, ch, undefined, entry.language)
+			);
 			if (!alive) return;
 			if (parsed === null) throw new Error(`No stroke data for ${ch}`);
 			current = parsed;
 			busy = false;
 			// Warm the cache for the next character of the word.
-			if (index + 1 < chars.length) void loadStrokeData(session.caches.strokes, chars[index + 1], undefined, entry.language);
+			if (index + 1 < chars.length)
+				void loadStrokeData(session.caches.strokes, chars[index + 1], undefined, entry.language);
 		} catch {
 			fail();
 		}
@@ -110,7 +114,9 @@
 		const next = position + 1;
 		if (next >= chars.length) {
 			position = chars.length;
-			feedback = outcome.revealed ? t('flashcards.writing.revealed', { char: outcome.char }) : t('flashcards.writing.done');
+			feedback = outcome.revealed
+				? t('flashcards.writing.revealed', { char: outcome.char })
+				: t('flashcards.writing.done');
 			onDone({
 				suggested: suggestWritingGrade(outcomes),
 				meta: {
@@ -180,7 +186,11 @@
 </script>
 
 <FacePrompt>
-	<p class="fp-word written" lang={studyLang(entry.language)} aria-label={done ? written : t('flashcards.writing.wordLabel')}>
+	<p
+		class="fp-word written"
+		lang={studyLang(entry.language)}
+		aria-label={done ? written : t('flashcards.writing.wordLabel')}
+	>
 		{masked}
 	</p>
 	<HintShown {entry} />
@@ -231,7 +241,10 @@
 					{hintSignal}
 					label={done
 						? t('flashcards.writing.written', { word: written })
-						: t('flashcards.writing.draw', { n: Math.min(position + 1, chars.length), total: chars.length })}
+						: t('flashcards.writing.draw', {
+								n: Math.min(position + 1, chars.length),
+								total: chars.length
+							})}
 				/>
 			{/key}
 		{:else}

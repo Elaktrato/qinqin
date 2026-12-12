@@ -96,7 +96,8 @@ export async function loadHomePrompts(place: HomePromptsPlace): Promise<HomeProm
 	if (user === null) return emptyHomePrompts();
 	const entry = entryOf(place, user);
 	const mirror = (): HomePrompts => readMirror(local(place), user);
-	if (entry.value !== null && place.deps.now() - entry.at < REFRESH_EVERY) return mergeHomePrompts(entry.value, mirror());
+	if (entry.value !== null && place.deps.now() - entry.at < REFRESH_EVERY)
+		return mergeHomePrompts(entry.value, mirror());
 	if (entry.inFlight === null) {
 		entry.inFlight = fetchAndMerge(place, user).then(
 			(value) => {

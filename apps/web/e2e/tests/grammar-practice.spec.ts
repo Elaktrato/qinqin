@@ -21,16 +21,55 @@ const PACK = {
 	levels: [{ id: 'n5', name: 'N5', schemeLevels: [] }]
 };
 const EXAMPLES = [
-	{ id: 'e1', text: '私は学生です。', reading: '', translation: 'I am a student.', focus: '学生', distractors: ['先生', '学校'] },
-	{ id: 'e2', text: '田中さんは先生です。', reading: '', translation: 'Mr Tanaka is a teacher.', focus: '先生', distractors: ['学生', '医者'] }
+	{
+		id: 'e1',
+		text: '私は学生です。',
+		reading: '',
+		translation: 'I am a student.',
+		focus: '学生',
+		distractors: ['先生', '学校']
+	},
+	{
+		id: 'e2',
+		text: '田中さんは先生です。',
+		reading: '',
+		translation: 'Mr Tanaka is a teacher.',
+		focus: '先生',
+		distractors: ['学生', '医者']
+	}
 ];
-const LESSON = { id: 'wa', level: 'n5', title: 'The topic particle は', summary: 'X は Y です', pattern: ['X は Y です'], body: ['は marks the topic.'], examples: EXAMPLES };
+const LESSON = {
+	id: 'wa',
+	level: 'n5',
+	title: 'The topic particle は',
+	summary: 'X は Y です',
+	pattern: ['X は Y です'],
+	body: ['は marks the topic.'],
+	examples: EXAMPLES
+};
 
 async function plantPack(page: Page): Promise<void> {
 	await page.route(/\/api\/grammar(\?.*)?$/, (route) =>
-		route.fulfill({ json: [{ ...PACK, lessons: [{ id: LESSON.id, level: 'n5', title: LESSON.title, summary: LESSON.summary, examples: EXAMPLES.length }] }] })
+		route.fulfill({
+			json: [
+				{
+					...PACK,
+					lessons: [
+						{
+							id: LESSON.id,
+							level: 'n5',
+							title: LESSON.title,
+							summary: LESSON.summary,
+							examples: EXAMPLES.length
+						}
+					]
+				}
+			]
+		})
 	);
-	await page.route(/\/api\/grammar\/e2e-grammar\/wa$/, (route) => route.fulfill({ json: { pack: PACK, lesson: LESSON, prev: '', next: '' } }));
+	await page.route(/\/api\/grammar\/e2e-grammar\/wa$/, (route) =>
+		route.fulfill({ json: { pack: PACK, lesson: LESSON, prev: '', next: '' } })
+	);
 }
 
 test('a grammar practice that ends on word order reaches its result, and the app goes on working', async ({ page }) => {

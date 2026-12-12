@@ -33,7 +33,12 @@ describe('GradeRow', () => {
 
 	it('reports keyboard activation apart from a click; chosen makes toggles with a note', async () => {
 		const onpick = vi.fn();
-		render(GradeRow, { label: 'Grade', items: grades.map((g) => ({ ...g, note: 'your grade' })), chosen: 1, onpick });
+		render(GradeRow, {
+			label: 'Grade',
+			items: grades.map((g) => ({ ...g, note: 'your grade' })),
+			chosen: 1,
+			onpick
+		});
 		const buttons = screen.getAllByRole('button');
 		expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false']);
 		expect(buttons[0].textContent).toContain('your grade');

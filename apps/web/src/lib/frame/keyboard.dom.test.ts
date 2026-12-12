@@ -9,7 +9,12 @@ let mm: typeof window.matchMedia;
 beforeEach(() => {
 	vi.useFakeTimers();
 	mm = window.matchMedia;
-	window.matchMedia = ((q: string) => ({ matches: q === '(pointer: coarse)', media: q, addEventListener() {}, removeEventListener() {} })) as never;
+	window.matchMedia = ((q: string) => ({
+		matches: q === '(pointer: coarse)',
+		media: q,
+		addEventListener() {},
+		removeEventListener() {}
+	})) as never;
 	document.body.innerHTML = '<input id="f"><button id="b">Check</button>';
 });
 afterEach(() => {

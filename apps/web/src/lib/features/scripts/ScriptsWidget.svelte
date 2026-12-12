@@ -18,7 +18,11 @@
 	const session = useSession();
 
 	// The last progress of this workspace shows at once on a revisit (#290).
-	const shown = new WidgetLoad<{ id: string; summary: Summary }[]>(session, 'scripts', session.workspaces.current?.id ?? null);
+	const shown = new WidgetLoad<{ id: string; summary: Summary }[]>(
+		session,
+		'scripts',
+		session.workspaces.current?.id ?? null
+	);
 	const rows = $derived(shown.value ?? []);
 
 	const workspace = $derived(session.workspaces.current);
@@ -49,7 +53,10 @@
 				}
 				const map = deriveProgress(mergeLog(log, pending));
 				const now = Date.now();
-				return systemsFor(writingSystemsOf(ws.language)).map((s) => ({ id: s.id, summary: summarise(s.items, map, now) }));
+				return systemsFor(writingSystemsOf(ws.language)).map((s) => ({
+					id: s.id,
+					summary: summarise(s.items, map, now)
+				}));
 			},
 			(err) => errorText(err, t('scripts.widget.loadFailed'))
 		);
@@ -82,12 +89,12 @@
 		{#each rows as row (row.id)}
 			<li>
 				<span class="name">{systemLabel(row.id)}</span>
-				<span class="count"
-					>{t('scripts.summary.known', {
+				<span class="count">
+					{t('scripts.summary.known', {
 						known: formatNumber(row.summary.known),
 						total: formatNumber(row.summary.total)
-					})}</span
-				>
+					})}
+				</span>
 			</li>
 		{/each}
 	</ul>

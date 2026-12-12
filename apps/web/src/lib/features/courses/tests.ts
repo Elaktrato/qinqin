@@ -49,7 +49,11 @@ export interface TestFlow {
 const PART = 5;
 
 /** budget: how many questions a test gives its words, grammar and text (Ruling 1). */
-export function budget(have: { questions: number; words: number; grammar: number; text: number }): { words: number; grammar: number; text: number } {
+export function budget(have: { questions: number; words: number; grammar: number; text: number }): {
+	words: number;
+	grammar: number;
+	text: number;
+} {
 	const part = Math.ceil(have.questions / PART);
 	let grammar = Math.min(have.grammar, part);
 	let text = Math.min(have.text, part);
@@ -77,16 +81,28 @@ function seedNumber(seed: string): number {
  * sampleWords: up to `size` entries of the strata, with the level check's planner: each stratum an even share of the
  * entries the app does not call known; known ones fill only what is left (Ruling 2).
  */
-export function sampleWords(strata: readonly (readonly number[])[], index: KnownIndex, size: number, seed: number): { perStratum: number[][] } {
+export function sampleWords(
+	strata: readonly (readonly number[])[],
+	index: KnownIndex,
+	size: number,
+	seed: number
+): { perStratum: number[][] } {
 	const perStratum: number[][] = strata.map(() => []);
 	if (strata.length === 0 || size <= 0) return { perStratum };
-	const levels = (lists: readonly (readonly number[])[]) => lists.map((entryIds, i) => ({ id: i, name: String(i), entryIds }));
+	const levels = (lists: readonly (readonly number[])[]) =>
+		lists.map((entryIds, i) => ({ id: i, name: String(i), entryIds }));
 	const first = planCheck({ levels: levels(strata), target: strata.length, index, seed, sampleSize: size });
 	first.sample.forEach((id, i) => perStratum[first.sampleLevel[i]].push(id));
 	const left = size - first.sample.length;
 	if (left > 0) {
 		const proven = strata.map((list) => list.filter((id) => familiarity(id, index) === 'known'));
-		const second = planCheck({ levels: levels(proven), target: proven.length, index: EMPTY_KNOWN_INDEX, seed: (seed ^ 0x5bd1e995) >>> 0, sampleSize: left });
+		const second = planCheck({
+			levels: levels(proven),
+			target: proven.length,
+			index: EMPTY_KNOWN_INDEX,
+			seed: (seed ^ 0x5bd1e995) >>> 0,
+			sampleSize: left
+		});
 		second.sample.forEach((id, i) => {
 			if (!perStratum.some((s) => s.includes(id))) perStratum[second.sampleLevel[i]].push(id);
 		});
@@ -125,7 +141,12 @@ export function sentencesOf(text: string): string[] {
 const LETTER = /\p{L}/gu;
 
 /** textGap: a gap for `form` in the sentence with three wrong choices, or null (Ruling 6). */
-export function textGap(sentence: string, form: string, candidates: readonly string[], seed: string): Omit<GapItem, 'id' | 'translation'> | null {
+export function textGap(
+	sentence: string,
+	form: string,
+	candidates: readonly string[],
+	seed: string
+): Omit<GapItem, 'id' | 'translation'> | null {
 	const span = blankSpans(sentence, { id: -1, written: form }, [])[0];
 	if (span === undefined) return null;
 	const chars = [...sentence];
@@ -180,7 +201,14 @@ function hasHan(text: string): boolean {
 }
 
 /** The reading question of a word, or null when its language or its reading gives none (Ruling 4). */
-function readingQuestion(course: Course, w: WordInfo, others: readonly (readonly WordInfo[])[], seed: string, n: number, shown: (r: string) => boolean): Question | null {
+function readingQuestion(
+	course: Course,
+	w: WordInfo,
+	others: readonly (readonly WordInfo[])[],
+	seed: string,
+	n: number,
+	shown: (r: string) => boolean
+): Question | null {
 	if (w.reading === '' || !shown(w.reading)) return null;
 	let answer: string;
 	let wrong: string[];
@@ -193,10 +221,21 @@ function readingQuestion(course: Course, w: WordInfo, others: readonly (readonly
 		if (!hasHan(w.form) || w.reading === w.form) return null;
 		answer = w.reading;
 		const ordered = others.flatMap((tier, i) => shuffleTokens([...tier], `${seed}:${w.key}:reading:${n}:${i}`));
-		wrong = [...new Set(ordered.filter((o) => o.key !== w.key && o.reading !== '' && o.reading !== answer).map((o) => o.reading))].slice(0, CHOICES - 1);
+		wrong = [
+			...new Set(
+				ordered.filter((o) => o.key !== w.key && o.reading !== '' && o.reading !== answer).map((o) => o.reading)
+			)
+		].slice(0, CHOICES - 1);
 	} else return null;
 	if (wrong.length < CHOICES - 1) return null;
-	return { id: `reading:${w.key}:${n}`, type: 'reading', word: w.key, prompt: w.form, answer, choices: shuffleTokens([answer, ...wrong], `${seed}:${w.key}:reading:${n}:order`) };
+	return {
+		id: `reading:${w.key}:${n}`,
+		type: 'reading',
+		word: w.key,
+		prompt: w.form,
+		answer,
+		choices: shuffleTokens([answer, ...wrong], `${seed}:${w.key}:reading:${n}:order`)
+	};
 }
 
 type WordType = 'meaning' | 'form' | 'reading' | 'listen';
@@ -223,7 +262,10 @@ function roundRobin<T>(lists: readonly (readonly T[])[]): T[] {
 	return out;
 }
 
-function grammarItems(parts: readonly Part[], grammar: TestInput['grammar']): { unit: string; point: string; item: GapItem }[][] {
+function grammarItems(
+	parts: readonly Part[],
+	grammar: TestInput['grammar']
+): { unit: string; point: string; item: GapItem }[][] {
 	const out: { unit: string; point: string; item: GapItem }[][] = [];
 	const seen = new Set<string>();
 	for (const { unit } of parts) {
@@ -236,7 +278,11 @@ function grammarItems(parts: readonly Part[], grammar: TestInput['grammar']): { 
 	return out;
 }
 
-function textItems(course: Course, parts: readonly Part[], seed: string): { unit: string; word: string; gap: Omit<GapItem, 'id' | 'translation'> }[][] {
+function textItems(
+	course: Course,
+	parts: readonly Part[],
+	seed: string
+): { unit: string; word: string; gap: Omit<GapItem, 'id' | 'translation'> }[][] {
 	const all = course.sections.flatMap((s) => s.units.flatMap((u) => u.words.map((w) => w.form)));
 	return parts.map(({ unit }) => {
 		if (unit.text === null) return [];
@@ -271,7 +317,12 @@ function spread(steps: Step[]): Step[] {
 	const wordOf = (s: Step) => (s.kind === 'question' ? s.question.word : '');
 	for (let i = 1; i < out.length; i++) {
 		if (wordOf(out[i]) !== wordOf(out[i - 1])) continue;
-		const j = out.findIndex((s, k) => k > i && wordOf(s) !== wordOf(out[i - 1]) && (k + 1 >= out.length || wordOf(out[k + 1]) !== wordOf(out[i])));
+		const j = out.findIndex(
+			(s, k) =>
+				k > i &&
+				wordOf(s) !== wordOf(out[i - 1]) &&
+				(k + 1 >= out.length || wordOf(out[k + 1]) !== wordOf(out[i]))
+		);
 		const at = j >= 0 ? j : out.findIndex((s, k) => k > i && wordOf(s) !== wordOf(out[i - 1]));
 		if (at >= 0) [out[i], out[at]] = [out[at], out[i]];
 	}
@@ -316,8 +367,12 @@ function assemble(input: TestInput, parts: readonly Part[], questions: number, p
 	const words: WordInfo[] = [];
 	for (let i = 0; words.length < split.words && sampled.length > 0; i++) words.push(sampled[i % sampled.length]);
 
-	const others = (key: string) => choicePool(input.course, poolUnit === '' ? (unitOf.get(key) ?? '') : poolUnit, info);
-	const steps: Step[] = words.map((w, n) => ({ kind: 'question', question: { ...wordQuestion(input, w, others(w.key), n), unit: unitOf.get(w.key) } }));
+	const others = (key: string) =>
+		choicePool(input.course, poolUnit === '' ? (unitOf.get(key) ?? '') : poolUnit, info);
+	const steps: Step[] = words.map((w, n) => ({
+		kind: 'question',
+		question: { ...wordQuestion(input, w, others(w.key), n), unit: unitOf.get(w.key) }
+	}));
 	grammar.slice(0, split.grammar).forEach(({ unit, point, item }) => {
 		steps.push({
 			kind: 'question',
@@ -337,7 +392,16 @@ function assemble(input: TestInput, parts: readonly Part[], questions: number, p
 	text.slice(0, split.text).forEach(({ unit, word, gap }) => {
 		steps.push({
 			kind: 'question',
-			question: { id: `text:${unit}:${word}`, type: 'text', word, prompt: '', answer: gap.answer, choices: gap.choices, gap: { before: gap.before, after: gap.after, translation: null }, unit }
+			question: {
+				id: `text:${unit}:${word}`,
+				type: 'text',
+				word,
+				prompt: '',
+				answer: gap.answer,
+				choices: gap.choices,
+				gap: { before: gap.before, after: gap.after, translation: null },
+				unit
+			}
 		});
 	});
 	return spread(shuffleTokens(steps, `${seed}:order`));
@@ -364,7 +428,9 @@ export function buildUnitTest(input: TestInput & { unit: string }): TestFlow | n
 	const at = findUnit(input.course, input.unit);
 	if (at === null) return null;
 	const { questions, passPercent } = input.course.checkpoints.unit;
-	const steps = at.unit.test ? assemble(input, [{ unit: at.unit, strata: lessonStrata(at.unit) }], questions, at.unit.id) : [];
+	const steps = at.unit.test
+		? assemble(input, [{ unit: at.unit, strata: lessonStrata(at.unit) }], questions, at.unit.id)
+		: [];
 	return { steps, passPercent };
 }
 
@@ -409,7 +475,13 @@ export function reviewOf(course: Course, steps: readonly Step[], results: readon
  * every word of its unit; an exam a stratified sample of its section (the same planner), `size` words (default
  * twice the questions, at least 20), so a section of hundreds of words costs a few dozen entry reads.
  */
-export function wordsToLoad(course: Course, scope: { unit: string } | { section: string }, index: KnownIndex, seed: string, size?: number): CourseWord[] {
+export function wordsToLoad(
+	course: Course,
+	scope: { unit: string } | { section: string },
+	index: KnownIndex,
+	seed: string,
+	size?: number
+): CourseWord[] {
 	if ('unit' in scope) return [...(findUnit(course, scope.unit)?.unit.words ?? [])];
 	const section = course.sections.find((s) => s.id === scope.section);
 	if (section === undefined) return [];

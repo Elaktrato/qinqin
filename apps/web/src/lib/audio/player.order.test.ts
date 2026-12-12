@@ -71,14 +71,22 @@ describe('docs/contracts/audio/ai-voice.json order through the player and read a
 			if (i.readAloud) {
 				// As the reader builds it (readerAloud.svelte.ts): the AI voice, the natural voice, the device voice.
 				const device = deviceVoice({ native: w.native, probe: async () => (i.deviceVoice ? 'ok' : 'missing') });
-				const behindAi = w.natural.usable('zh') ? withFallback(naturalVoiceSource(w.natural, w.player), device) : device;
+				const behindAi = w.natural.usable('zh')
+					? withFallback(naturalVoiceSource(w.natural, w.player), device)
+					: device;
 				const voice = i.ai ? withFallback(aiVoiceSource(w.ai, w.player), behindAi) : behindAi;
 				if (text !== '') await voice.speak(text, 'zh', 1);
 			} else {
 				// As a play button and a card press it: the card says whether the AI voice is on and the natural voice known.
 				await activate(
 					w.player,
-					{ clips: i.clips ? [clip] : [], speakText: text, deviceVoice: i.deviceSetting, ai: i.ai, natural: i.natural && i.online && !i.naturalCooling },
+					{
+						clips: i.clips ? [clip] : [],
+						speakText: text,
+						deviceVoice: i.deviceSetting,
+						ai: i.ai,
+						natural: i.natural && i.online && !i.naturalCooling
+					},
 					'zh'
 				);
 			}

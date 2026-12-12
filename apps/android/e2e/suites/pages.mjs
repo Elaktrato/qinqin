@@ -7,7 +7,18 @@ import { screenshot, sleep, waitFor } from '../lib.mjs';
 import { clickNamed, click, collectErrors, find, waitText, workspaceRow, NAV } from '../page.mjs';
 import { addBook, addCards, setMode, useLearner } from './common.mjs';
 
-const SETTINGS_TABS = ['workspaces', 'layout', 'appearance', 'study', 'features', 'notifications', 'ai', 'account', 'data', 'admin'];
+const SETTINGS_TABS = [
+	'workspaces',
+	'layout',
+	'appearance',
+	'study',
+	'features',
+	'notifications',
+	'ai',
+	'account',
+	'data',
+	'admin'
+];
 const ADMIN_SECTIONS = ['users', 'invites', 'email', 'security', 'backup', 'updates'];
 
 /** Evaluated in the page after it settled: returns the invariants as numbers and lists. */
@@ -47,9 +58,15 @@ export async function run(ctx) {
 
 	await rec.step('pages: sign in as the learner, seed a book and cards', async () => {
 		await useLearner(ctx, B);
-		await addCards(B, 'ja', ['私', '学校'].map((written) => ({ kind: 'vocab', written }))).catch(() => {});
+		await addCards(
+			B,
+			'ja',
+			['私', '学校'].map((written) => ({ kind: 'vocab', written }))
+		).catch(() => {});
 		B.bookId = B.bookId ?? (await addBook(ctx, B, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。']));
-		B.entryId = (await B.api(`/api/search?q=${encodeURIComponent('学校')}&lang=ja`)).find((h) => h.written === '学校')?.id;
+		B.entryId = (await B.api(`/api/search?q=${encodeURIComponent('学校')}&lang=ja`)).find(
+			(h) => h.written === '学校'
+		)?.id;
 		errors = await collectErrors(ctx.cdp);
 		return { bookId: B.bookId, entryId: B.entryId };
 	});
@@ -90,8 +107,10 @@ export async function run(ctx) {
 		screenshot(`pages-${theme}-${name}`);
 		const problems = [];
 		if (inv.scheme !== (theme === 'night' ? 'dark' : 'light')) problems.push(`scheme ${inv.scheme}`);
-		if (Math.max(inv.scrollWidth, inv.bodyScrollWidth) > inv.innerWidth + 2) problems.push(`horizontal overflow ${Math.max(inv.scrollWidth, inv.bodyScrollWidth)} > ${inv.innerWidth}`);
-		if (inv.covered > 2 && !name.startsWith('overlay-')) smallTargets[`${theme}/${name}/barCoversEnd`] = inv.covered; // heuristic (nested scrollers): listed, checked by eye on the screenshot
+		if (Math.max(inv.scrollWidth, inv.bodyScrollWidth) > inv.innerWidth + 2)
+			problems.push(`horizontal overflow ${Math.max(inv.scrollWidth, inv.bodyScrollWidth)} > ${inv.innerWidth}`);
+		if (inv.covered > 2 && !name.startsWith('overlay-'))
+			smallTargets[`${theme}/${name}/barCoversEnd`] = inv.covered; // heuristic (nested scrollers): listed, checked by eye on the screenshot
 		if (inv.clipped.length > 0) smallTargets[`${theme}/${name}/clipped`] = inv.clipped; // listed for the hand checklist, not failed: a label may be cut on purpose
 		if (inv.barSmall.length > 0) problems.push(`bar targets under 44px: ${JSON.stringify(inv.barSmall)}`);
 		if (inv.headerSmall.length > 0) smallTargets[`${theme}/${name}/header`] = inv.headerSmall;
@@ -117,7 +136,14 @@ export async function run(ctx) {
 			for (const [name, url] of routes()) {
 				try {
 					await ctx.cdp.eval(`location.assign(${JSON.stringify(url)})`);
-					await waitFor(`${name} to render`, async () => (await ctx.cdp.eval(`location.pathname + location.search`)).length > 0 && (await ctx.cdp.eval('document.readyState')) === 'complete' && (await ctx.cdp.eval('document.body.innerText.trim().length')) > 5, { timeout: 30_000, interval: 300 });
+					await waitFor(
+						`${name} to render`,
+						async () =>
+							(await ctx.cdp.eval(`location.pathname + location.search`)).length > 0 &&
+							(await ctx.cdp.eval('document.readyState')) === 'complete' &&
+							(await ctx.cdp.eval('document.body.innerText.trim().length')) > 5,
+						{ timeout: 30_000, interval: 300 }
+					);
 					await inspect(theme, name);
 					seen.push(name);
 				} catch (err) {
@@ -127,35 +153,54 @@ export async function run(ctx) {
 			return { visited: seen.length, of: routes().length };
 		});
 
-		await rec.step(`pages (${theme}): overlays (workspace sheet, account menu, study modal, session card)`, async () => {
-			const views = [];
-			await ctx.cdp.eval("location.assign('/')");
-			await waitFor('Home', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
-			await sleep(800);
-			// The bottom bar holds the five places, so no More (#356): the sheet seen here is the workspace flag's.
-			await clickNamed(ctx.cdp, 'Workspace:');
-			await waitFor('the sheet', () => ctx.cdp.eval(`!!(${find.dialog('Workspaces')}) && !!(${workspaceRow('Japanese')})`), { timeout: 10_000 });
-			await inspect(theme, 'overlay-workspace-sheet');
-			await ctx.cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-			await ctx.cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-			await sleep(500);
-			await clickNamed(ctx.cdp, 'Account menu');
-			await waitFor('the menu', () => ctx.cdp.eval(`!!(${find.css('[role=menu]')})`), { timeout: 10_000 });
-			await inspect(theme, 'overlay-account-menu');
-			views.push('workspaces', 'account');
-			// A direct visit to the Study place opens the study modal over it (#356).
-			await ctx.cdp.eval("location.assign('/study')");
-			await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 30_000 });
-			await inspect(theme, 'overlay-study-modal');
-			await clickNamed(ctx.cdp, 'Start · ');
-			await waitText(ctx.cdp, /\d+ \/ \d+/, { timeout: 30_000 });
-			await inspect(theme, 'study-session-front');
-			await clickNamed(ctx.cdp, 'Show answer');
-			await waitFor('the grades', () => ctx.cdp.eval(`!!(${find.named('Good')})`), { timeout: 10_000 });
-			await inspect(theme, 'study-session-back');
-			views.push('study-modal', 'session-front', 'session-back');
-			return views;
-		});
+		await rec.step(
+			`pages (${theme}): overlays (workspace sheet, account menu, study modal, session card)`,
+			async () => {
+				const views = [];
+				await ctx.cdp.eval("location.assign('/')");
+				await waitFor('Home', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
+				await sleep(800);
+				// The bottom bar holds the five places, so no More (#356): the sheet seen here is the workspace flag's.
+				await clickNamed(ctx.cdp, 'Workspace:');
+				await waitFor(
+					'the sheet',
+					() => ctx.cdp.eval(`!!(${find.dialog('Workspaces')}) && !!(${workspaceRow('Japanese')})`),
+					{ timeout: 10_000 }
+				);
+				await inspect(theme, 'overlay-workspace-sheet');
+				await ctx.cdp.send('Input.dispatchKeyEvent', {
+					type: 'rawKeyDown',
+					key: 'Escape',
+					code: 'Escape',
+					windowsVirtualKeyCode: 27
+				});
+				await ctx.cdp.send('Input.dispatchKeyEvent', {
+					type: 'keyUp',
+					key: 'Escape',
+					code: 'Escape',
+					windowsVirtualKeyCode: 27
+				});
+				await sleep(500);
+				await clickNamed(ctx.cdp, 'Account menu');
+				await waitFor('the menu', () => ctx.cdp.eval(`!!(${find.css('[role=menu]')})`), { timeout: 10_000 });
+				await inspect(theme, 'overlay-account-menu');
+				views.push('workspaces', 'account');
+				// A direct visit to the Study place opens the study modal over it (#356).
+				await ctx.cdp.eval("location.assign('/study')");
+				await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), {
+					timeout: 30_000
+				});
+				await inspect(theme, 'overlay-study-modal');
+				await clickNamed(ctx.cdp, 'Start · ');
+				await waitText(ctx.cdp, /\d+ \/ \d+/, { timeout: 30_000 });
+				await inspect(theme, 'study-session-front');
+				await clickNamed(ctx.cdp, 'Show answer');
+				await waitFor('the grades', () => ctx.cdp.eval(`!!(${find.named('Good')})`), { timeout: 10_000 });
+				await inspect(theme, 'study-session-back');
+				views.push('study-modal', 'session-front', 'session-back');
+				return views;
+			}
+		);
 	}
 
 	num.pagesSmallTargets = smallTargets;

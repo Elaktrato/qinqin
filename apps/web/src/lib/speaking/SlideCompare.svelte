@@ -58,7 +58,16 @@
 		pitch?: boolean;
 	}
 
-	let { model, modelSource, take, suggested = 0, sources, player, overlay = $bindable(false), pitch = $bindable(false) }: Props = $props();
+	let {
+		model,
+		modelSource,
+		take,
+		suggested = 0,
+		sources,
+		player,
+		overlay = $bindable(false),
+		pitch = $bindable(false)
+	}: Props = $props();
 
 	const uid = $props.id();
 	let offset = $state(0);
@@ -248,14 +257,22 @@
 
 	/** Canvas cannot use var(): the inks are the computed colours of the labels (theme tokens, or system colours). */
 	function inks(): Ink {
-		const colour = (el: HTMLElement | undefined, fallback: string) => (el ? getComputedStyle(el).color || fallback : fallback);
+		const colour = (el: HTMLElement | undefined, fallback: string) =>
+			el ? getComputedStyle(el).color || fallback : fallback;
 		const rule = colour(box, '#888');
 		return { model: colour(modelInk, rule), take: colour(takeInk, rule), rule };
 	}
 
-	function fit(canvas: HTMLCanvasElement, fallbackHeight: number): { ctx: CanvasRenderingContext2D; size: Size } | null {
+	function fit(
+		canvas: HTMLCanvasElement,
+		fallbackHeight: number
+	): { ctx: CanvasRenderingContext2D; size: Size } | null {
 		const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
-		const size: Size = { width: canvas.clientWidth || width || 300, height: canvas.clientHeight || fallbackHeight, dpr };
+		const size: Size = {
+			width: canvas.clientWidth || width || 300,
+			height: canvas.clientHeight || fallbackHeight,
+			dpr
+		};
 		const w = Math.round(size.width * dpr);
 		const h = Math.round(size.height * dpr);
 		if (canvas.width !== w) canvas.width = w;
@@ -269,7 +286,16 @@
 		const takeVoice = { bars: takeBars, contour: take.contour };
 		if (layout === 'overlay' && model) {
 			const o = overlayCanvas && fit(overlayCanvas, 96);
-			if (o) drawOverlay(o.ctx, o.size, ink, { model: { bars: modelBars, contour: model.contour }, take: takeVoice, step, shift: offset, axis, pitch, head });
+			if (o)
+				drawOverlay(o.ctx, o.size, ink, {
+					model: { bars: modelBars, contour: model.contour },
+					take: takeVoice,
+					step,
+					shift: offset,
+					axis,
+					pitch,
+					head
+				});
 			return;
 		}
 		const top = pitch ? pitchScale(model?.contour ?? null, take.contour) : null;
@@ -277,14 +303,48 @@
 		const headOf = (track: 'model' | 'take') => (playing === track || playing === 'both' ? head : null);
 		const m = model && modelCanvas && fit(modelCanvas, 56);
 		if (m && model)
-			drawTrack(m.ctx, m.size, ink, { track: 'model', voice: { bars: modelBars, contour: model.contour }, step, shift: 0, axis, top, head: headOf('model') });
+			drawTrack(m.ctx, m.size, ink, {
+				track: 'model',
+				voice: { bars: modelBars, contour: model.contour },
+				step,
+				shift: 0,
+				axis,
+				top,
+				head: headOf('model')
+			});
 		const k = takeCanvas && fit(takeCanvas, 56);
-		if (k) drawTrack(k.ctx, k.size, ink, { track: 'take', voice: takeVoice, step, shift: offset, axis, top, head: headOf('take') });
+		if (k)
+			drawTrack(k.ctx, k.size, ink, {
+				track: 'take',
+				voice: takeVoice,
+				step,
+				shift: offset,
+				axis,
+				top,
+				head: headOf('take')
+			});
 	}
 
 	// Redraw whenever what is drawn, the size or the theme changes.
 	$effect(() => {
-		void [layout, pitch, offset, head, playing, width, inkTick, axis, step, modelBars, takeBars, modelCanvas, takeCanvas, overlayCanvas, model, take];
+		void [
+			layout,
+			pitch,
+			offset,
+			head,
+			playing,
+			width,
+			inkTick,
+			axis,
+			step,
+			modelBars,
+			takeBars,
+			modelCanvas,
+			takeCanvas,
+			overlayCanvas,
+			model,
+			take
+		];
 		untrack(draw);
 	});
 
@@ -309,7 +369,10 @@
 			.filter((q): q is MediaQueryList => q !== null && typeof q.addEventListener === 'function');
 		for (const q of queries) q.addEventListener('change', bump);
 		const observer = typeof MutationObserver === 'function' ? new MutationObserver(bump) : null;
-		observer?.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+		observer?.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['class', 'style', 'data-theme']
+		});
 		return () => {
 			for (const q of queries) q.removeEventListener('change', bump);
 			observer?.disconnect();
@@ -385,8 +448,16 @@
 		{#if layout === 'overlay' && model}
 			<div class="row">
 				<p class="head legend">
-					<span class="who"><span class="label model" bind:this={modelInk}>{modelLabel}</span>{@render duration(model.wave.seconds)}</span>
-					<span class="who"><span class="label take" bind:this={takeInk}>{t('study.speaking.slide.take')}</span>{@render duration(take.wave.seconds)}</span>
+					<span class="who">
+						<span class="label model" bind:this={modelInk}>{modelLabel}</span>{@render duration(
+							model.wave.seconds
+						)}
+					</span>
+					<span class="who">
+						<span class="label take" bind:this={takeInk}>
+							{t('study.speaking.slide.take')}
+						</span>{@render duration(take.wave.seconds)}
+					</span>
 				</p>
 				{@render slider('overlay')}
 			</div>
@@ -394,7 +465,9 @@
 			{#if model}
 				<div class="row">
 					<p class="head">
-						<span class="label model" bind:this={modelInk}>{modelLabel}</span>{@render duration(model.wave.seconds)}
+						<span class="label model" bind:this={modelInk}>{modelLabel}</span>{@render duration(
+							model.wave.seconds
+						)}
 					</p>
 					<div class="bars" role="img" aria-label={t('study.speaking.slide.modelWave')}>
 						<canvas bind:this={modelCanvas} aria-hidden="true"></canvas>
@@ -403,7 +476,9 @@
 			{/if}
 			<div class="row">
 				<p class="head">
-					<span class="label take" bind:this={takeInk}>{t('study.speaking.slide.take')}</span>{@render duration(take.wave.seconds)}
+					<span class="label take" bind:this={takeInk}>
+						{t('study.speaking.slide.take')}
+					</span>{@render duration(take.wave.seconds)}
 				</p>
 				{#if model}
 					{@render slider('track')}
@@ -423,15 +498,19 @@
 				icon={playing === which ? 'stop' : 'play'}
 				aria-pressed={playing === which ? 'true' : 'false'}
 				onclick={() => void play(which)}
-				data-testid="slide-play-{which}">{playLabel[which]()}</Button
+				data-testid="slide-play-{which}"
 			>
+				{playLabel[which]()}
+			</Button>
 		{/each}
 	</div>
 	{#if model}
 		<p class="where" aria-hidden="true" data-testid="slide-where">{position(offset)}</p>
 		<p class="hint">{t('study.speaking.slide.hint')}</p>
 		<div class="actions">
-			<Button variant="plain" icon="move" onclick={align} data-testid="slide-align">{t('study.speaking.slide.align')}</Button>
+			<Button variant="plain" icon="move" onclick={align} data-testid="slide-align">
+				{t('study.speaking.slide.align')}
+			</Button>
 		</div>
 	{/if}
 	<div class="switches">

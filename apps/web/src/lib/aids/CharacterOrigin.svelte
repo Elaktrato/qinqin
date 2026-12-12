@@ -57,7 +57,9 @@
 {#if view}
 	<section class="origin" aria-labelledby="{uid}-t" data-testid="origin">
 		{#if heading === null}<p id="{uid}-t" class="title">{t('entry.origin.title')}</p>
-		{:else}<svelte:element this={`h${heading}`} id="{uid}-t" class="title">{t('entry.origin.title')}</svelte:element>{/if}
+		{:else}<svelte:element this={`h${heading}`} id="{uid}-t" class="title">
+				{t('entry.origin.title')}
+			</svelte:element>{/if}
 		<p class="kind">{t(view.kindKey)}</p>
 		{#if view.shownFor}<p class="note">{t('entry.origin.shownFor', { char: view.shownFor })}</p>{/if}
 		{#if view.components.length > 0}
@@ -73,11 +75,21 @@
 			</ul>
 		{/if}
 		<p class="text" lang={glossLang(undefined)}>{view.text}</p>
-		{#if view.otherLanguage}<p class="note">{t('entry.origin.otherLanguage', { language: languageLabel(view.otherLanguage) })}</p>{/if}
+		{#if view.otherLanguage}<p class="note">
+				{t('entry.origin.otherLanguage', { language: languageLabel(view.otherLanguage) })}
+			</p>{/if}
 		<p class="credit">
 			<Msg key="entry.origin.credit" args={{ license: view.license }}>
-				{#snippet link(text: string)}<a href={view?.page} target="_blank" rel="noopener noreferrer">{text}</a>{/snippet}
-				{#snippet licence(text: string)}{#if licenceHref}<a href={licenceHref} target="_blank" rel="noopener noreferrer">{text}</a>{:else}{text}{/if}{/snippet}
+				{#snippet link(text: string)}<a href={view?.page} target="_blank" rel="noopener noreferrer">
+						{text}
+					</a>{/snippet}
+				{#snippet licence(text: string)}{#if licenceHref}<a
+							href={licenceHref}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{text}
+						</a>{:else}{text}{/if}{/snippet}
 			</Msg>
 		</p>
 	</section>

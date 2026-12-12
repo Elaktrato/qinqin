@@ -12,7 +12,9 @@ export async function fakeVoice(page: Page, withVoice: boolean): Promise<void> {
 	await page.addInitScript((voice) => {
 		const spoken: { text: string; rate: number }[] = [];
 		(window as unknown as { __spoken: typeof spoken }).__spoken = spoken;
-		const voices = voice ? [{ lang: 'ja-JP', name: 'Stand-in', voiceURI: 'stand-in', default: true, localService: true }] : [];
+		const voices = voice
+			? [{ lang: 'ja-JP', name: 'Stand-in', voiceURI: 'stand-in', default: true, localService: true }]
+			: [];
 		class Utterance {
 			text: string;
 			voice: unknown = null;

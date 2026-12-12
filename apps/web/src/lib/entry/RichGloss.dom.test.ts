@@ -46,7 +46,9 @@ describe('rich glosses', () => {
 			context: ctx.context
 		});
 		expect(container.querySelector('ruby rt')?.textContent).toBe('がっこう');
-		expect(container.querySelector('a[href^="/search"]')?.getAttribute('href')).toBe('/search?q=%E5%87%84%E3%81%84');
+		expect(container.querySelector('a[href^="/search"]')?.getAttribute('href')).toBe(
+			'/search?q=%E5%87%84%E3%81%84'
+		);
 		const out = container.querySelector('a[href="https://example.org/"]');
 		expect(out?.getAttribute('rel')).toBe('noopener noreferrer');
 		expect(container.querySelector('script')).toBeNull();
@@ -62,7 +64,12 @@ describe('rich glosses', () => {
 			props: {
 				senses: [],
 				senseGroups: [
-					group(['cat'], { info: [{ key: 'onyomi', value: 'ビョウ' }, { key: 'stat', name: 'strokes', label: 'Stroke count', value: '11' }] })
+					group(['cat'], {
+						info: [
+							{ key: 'onyomi', value: 'ビョウ' },
+							{ key: 'stat', name: 'strokes', label: 'Stroke count', value: '11' }
+						]
+					})
 				]
 			},
 			context: ctx.context

@@ -53,7 +53,11 @@ export interface FitPadOptions {
 
 /** The nearest ancestor that scrolls vertically, or null for the page itself. */
 function scroller(node: Element): HTMLElement | null {
-	for (let cur = node.parentElement; cur && cur !== document.body && cur !== document.documentElement; cur = cur.parentElement) {
+	for (
+		let cur = node.parentElement;
+		cur && cur !== document.body && cur !== document.documentElement;
+		cur = cur.parentElement
+	) {
 		const y = getComputedStyle(cur).overflowY;
 		if (y === 'auto' || y === 'scroll') return cur;
 	}
@@ -83,7 +87,10 @@ function measureSlack(end: Element, dock: Element | null | undefined, box: HTMLE
  * the container or the window changes size (rotation, a resized window, the browser bar). The pad inside is
  * `width: 100%` and square; its canvas follows through its own ResizeObserver.
  */
-export function fitPad(node: HTMLElement, options: FitPadOptions): { update: (o: FitPadOptions) => void; destroy: () => void } {
+export function fitPad(
+	node: HTMLElement,
+	options: FitPadOptions
+): { update: (o: FitPadOptions) => void; destroy: () => void } {
 	let opts = options;
 	let frame = 0;
 	const fit = () => {
@@ -95,7 +102,10 @@ export function fitPad(node: HTMLElement, options: FitPadOptions): { update: (o:
 		const width = parent.clientWidth - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
 		const side = node.getBoundingClientRect().width;
 		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-		const next = padSide({ width, side, slack: measureSlack(end, opts.dock?.(), scroller(node)) }, padLimits(rem, matches('(pointer: coarse)')));
+		const next = padSide(
+			{ width, side, slack: measureSlack(end, opts.dock?.(), scroller(node)) },
+			padLimits(rem, matches('(pointer: coarse)'))
+		);
 		if (Math.abs(next - side) >= 1) node.style.width = `${next}px`;
 	};
 	const schedule = () => {

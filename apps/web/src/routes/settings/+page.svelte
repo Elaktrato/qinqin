@@ -47,7 +47,15 @@
 	import KnownSettings from '#lib/placement/KnownSettings.svelte';
 	import LevelCheck from '#lib/placement/LevelCheck.svelte';
 	import StarterSettings from '#lib/starter/StarterSettings.svelte';
-	import { movedTabHref, type SettingsScreen, parseSettingsScreen, screenLabel, screenParentHref, settingsHref, settingsTitleParts } from '#lib/settings/tabs.ts';
+	import {
+		movedTabHref,
+		type SettingsScreen,
+		parseSettingsScreen,
+		screenLabel,
+		screenParentHref,
+		settingsHref,
+		settingsTitleParts
+	} from '#lib/settings/tabs.ts';
 
 	const app = useApp();
 	const session = useSession();
@@ -58,7 +66,13 @@
 	// The rows that open a screen under another one (Study → What you know, Scheduling, Time off and More; Reading
 	// aids → Visual aids); Account and Appearance list their own.
 	const child = (s: SettingsScreen) => ({ label: screenLabel(s), href: settingsHref(s) });
-	const below = { known: child('known'), scheduling: child('scheduling'), timeoff: child('timeoff'), studymore: child('studymore'), aids: child('aids') };
+	const below = {
+		known: child('known'),
+		scheduling: child('scheduling'),
+		timeoff: child('timeoff'),
+		studymore: child('studymore'),
+		aids: child('aids')
+	};
 
 	// Home and navigation's old links (`?tab=layout`, `?tab=home`) open Home in edit mode (#493), `#bottom-bar` at the
 	// bottom bar; the old address is replaced.
@@ -150,12 +164,14 @@
 								language={active.language}
 								natural={session.naturalVoice}
 								player={{ play: (clips, rate) => session.player.play(clips, rate) }}
-								onChange={async (patch) => void (await session.workspaces.setSettings(active.id, patch))}
+								onChange={async (patch) =>
+									void (await session.workspaces.setSettings(active.id, patch))}
 							/>
 							<AiVoiceSettings
 								settings={active.settings}
 								language={active.language}
-								onChange={async (patch) => void (await session.workspaces.setSettings(active.id, patch))}
+								onChange={async (patch) =>
+									void (await session.workspaces.setSettings(active.id, patch))}
 							/>
 						{:else}
 							<StateNote kind="no-workspace" layout="inline" />

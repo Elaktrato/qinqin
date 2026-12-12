@@ -29,7 +29,13 @@
 	import type { Contour } from './contour';
 	import { expectedTones, judgeTones } from './mandarin';
 	import { judgeAccent, type PitchAccentPattern } from './japanese';
-	import { browserMicrophone, decodeTake, type Microphone, type MicrophoneProblem, type MicrophoneState } from './microphone';
+	import {
+		browserMicrophone,
+		decodeTake,
+		type Microphone,
+		type MicrophoneProblem,
+		type MicrophoneState
+	} from './microphone';
 	import type { KeptTake } from './recordings';
 	import { createAnalyser, type PitchAnalyser } from './worker';
 	import { DEFAULT_STRICTNESS, strictThresholds, type Strictness } from './strictness';
@@ -123,7 +129,13 @@
 	}
 
 	const feedback = $derived(
-		speakingFeedback({ language, model, readings, accents: accents.length, voiceAudio: model === 'voice' && loadModel !== undefined })
+		speakingFeedback({
+			language,
+			model,
+			readings,
+			accents: accents.length,
+			voiceAudio: model === 'voice' && loadModel !== undefined
+		})
 	);
 	// Before a take: how to go about it; while a take is analysed: nothing; then what the analysis found.
 	const advice = $derived<SpeakingAdvice | null>(busy ? null : speakingAdvice(takeUrl === null ? null : outcome));
@@ -229,13 +241,20 @@
 				};
 				modelMissing = null;
 			} else {
-				slide = { model: null, take: { wave: analysis.waveform, contour: take }, suggested: 0, sources: { model: null, take: blob } };
+				slide = {
+					model: null,
+					take: { wave: analysis.waveform, contour: take },
+					suggested: 0,
+					sources: { model: null, take: blob }
+				};
 				modelMissing = model === 'voice' ? 'voice' : model === 'clip' ? 'unreadable' : null;
 			}
 			const pinyin = speakingPinyin(readings);
 			const thresholds = strictThresholds(level);
-			if (feedback.judge === 'tones' && pinyin !== null) next.tones = judgeTones(take, expectedTones(pinyin, written), thresholds);
-			if (feedback.judge === 'accent' && accents.length > 0) next.accent = { match: judgeAccent(take, accents[0], thresholds).match };
+			if (feedback.judge === 'tones' && pinyin !== null)
+				next.tones = judgeTones(take, expectedTones(pinyin, written), thresholds);
+			if (feedback.judge === 'accent' && accents.length > 0)
+				next.accent = { match: judgeAccent(take, accents[0], thresholds).match };
 			outcome = next;
 		} catch {
 			outcome = { failed: true };
@@ -313,7 +332,9 @@
 		});
 	});
 
-	const recordLabel = $derived(recording ? t('study.speaking.stop') : takeUrl ? t('study.speaking.recordAgain') : t('study.speaking.record'));
+	const recordLabel = $derived(
+		recording ? t('study.speaking.stop') : takeUrl ? t('study.speaking.recordAgain') : t('study.speaking.record')
+	);
 </script>
 
 <div class="speak" role="group" aria-labelledby="{uid}-h">
@@ -370,7 +391,9 @@
 		{#if micState.kind === 'recording'}<span class="dot" aria-hidden="true"></span>{/if}{statusText(micState)}
 	</p>
 	{#if model === 'none'}
-		<p class="note" data-testid="speak-no-model">{practice ? t('study.speaking.noModelPractice') : t('study.speaking.noModel')}</p>
+		<p class="note" data-testid="speak-no-model">
+			{practice ? t('study.speaking.noModelPractice') : t('study.speaking.noModel')}
+		</p>
 	{/if}
 	{#if advice}
 		<p class="advice" data-testid="speak-advice" aria-live="polite">{adviceText(advice)}</p>
@@ -381,8 +404,14 @@
 		</button>
 	{/if}
 	<p class="privacy">
-		{kept ? t('study.speaking.privacy.kept') : practice ? t('study.speaking.privacy.practice') : t('study.speaking.privacy.memory')}
-		{#if slide?.model?.source === 'natural'}{' '}<span data-testid="speak-privacy-natural">{t('study.speaking.privacy.natural')}</span>{/if}
+		{kept
+			? t('study.speaking.privacy.kept')
+			: practice
+				? t('study.speaking.privacy.practice')
+				: t('study.speaking.privacy.memory')}
+		{#if slide?.model?.source === 'natural'}{' '}<span data-testid="speak-privacy-natural">
+				{t('study.speaking.privacy.natural')}
+			</span>{/if}
 	</p>
 </div>
 

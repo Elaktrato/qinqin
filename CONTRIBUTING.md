@@ -18,8 +18,10 @@ replacement for the checks below.
 ## Before you open a pull request
 
 ```sh
+make format       # Prettier on the web app, the add-on and the Android shell
 make test         # script tests, web, Android and font pack tests, go test
-make lint         # seed archives, type checks, go mod verify, go vet
+make test-race    # go test with the race detector (CI runs this one)
+make lint         # seed archives, lint-web (type checks, ESLint, Prettier check) and lint-go (go vet, gofmt, golangci-lint)
 make docs-check   # sources, generated API pages, the schema page, the repository guard tests
 make build        # the web app and the browser add-on
 make e2e          # the browser end-to-end suite (needs Chromium: see Development)

@@ -7,7 +7,12 @@ describe('a stage that announces "no pinyin" shows none, whatever the reading se
 		const word = { usuallyKana: false };
 		expect(stageNote('zh', 4, word)).toBe('noPinyin');
 		const settings = readHintSettings({ hints: { reading: { vocab: 'always' } } });
-		const plan = resolveHints({ cardKind: 'vocab', settings, entry: { hasReading: true, hasPicture: true }, forced: starterForcedHints('zh', 4, word) });
+		const plan = resolveHints({
+			cardKind: 'vocab',
+			settings,
+			entry: { hasReading: true, hasPicture: true },
+			forced: starterForcedHints('zh', 4, word)
+		});
 		expect(plan.always).toEqual([]);
 		expect(plan.onRequest).toEqual(['reading', 'picture']);
 	});

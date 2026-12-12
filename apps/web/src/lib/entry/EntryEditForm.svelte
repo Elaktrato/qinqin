@@ -85,25 +85,19 @@
 	const patch = $derived(baseline === null ? {} : buildPatch(baseline, draft));
 	// The patch that reproduces what is stored now; equal patches mean no change.
 	const storedPatch = $derived(baseline === null ? {} : buildPatch(baseline, toDraft(current)));
-	const hasChanges = $derived(
-		baseline !== null && JSON.stringify(patch) !== JSON.stringify(storedPatch)
-	);
+	const hasChanges = $derived(baseline !== null && JSON.stringify(patch) !== JSON.stringify(storedPatch));
 	// buildPatch drops a blank written form, which would silently turn into
 	// "remove the overlay": block it instead.
 	const blankWritten = $derived(written.trim() === '');
 	// Rows the server would refuse (400): both fields are required.
-	const blankReading = $derived(
-		rows.some((row) => row.type.trim() === '' || row.value.trim() === '')
-	);
+	const blankReading = $derived(rows.some((row) => row.type.trim() === '' || row.value.trim() === ''));
 	// Anything the caller has (stored or in the draft) that differs from shared.
 	const differsFromShared = $derived(Object.keys(patch).length > 0 || Object.keys(storedPatch).length > 0);
 
 	function toDraft(source: EntryDetail) {
 		return {
 			written: source.written,
-			readings: [...source.readings]
-				.sort((a, b) => a.ord - b.ord)
-				.map(({ type, value }) => ({ type, value }))
+			readings: [...source.readings].sort((a, b) => a.ord - b.ord).map(({ type, value }) => ({ type, value }))
 		};
 	}
 
@@ -168,8 +162,14 @@
 	{/if}
 
 	<div class="written">
-		<Field label={t('entry.editor.written')} bind:value={written} name="written" autocomplete="off" required
-			hint={blankWritten ? t('entry.editor.writtenEmpty') : undefined} />
+		<Field
+			label={t('entry.editor.written')}
+			bind:value={written}
+			name="written"
+			autocomplete="off"
+			required
+			hint={blankWritten ? t('entry.editor.writtenEmpty') : undefined}
+		/>
 	</div>
 
 	<fieldset class="readings">
@@ -181,14 +181,28 @@
 			{#each rows as row, index (row.key)}
 				<li class="row">
 					<span class="type">
-						<Field label={t('entry.editor.readingType', { n: index + 1 })} hideLabel
-							placeholder={t('entry.editor.typePlaceholder')} autocomplete="off" bind:value={row.type} />
+						<Field
+							label={t('entry.editor.readingType', { n: index + 1 })}
+							hideLabel
+							placeholder={t('entry.editor.typePlaceholder')}
+							autocomplete="off"
+							bind:value={row.type}
+						/>
 					</span>
 					<span class="value">
-						<Field label={t('entry.editor.readingValue', { n: index + 1 })} hideLabel
-							placeholder={t('entry.editor.valuePlaceholder')} autocomplete="off" bind:value={row.value} />
+						<Field
+							label={t('entry.editor.readingValue', { n: index + 1 })}
+							hideLabel
+							placeholder={t('entry.editor.valuePlaceholder')}
+							autocomplete="off"
+							bind:value={row.value}
+						/>
 					</span>
-					<IconButton icon="close" label={t('entry.editor.removeReading', { n: index + 1 })} onclick={() => removeRow(row.key)} />
+					<IconButton
+						icon="close"
+						label={t('entry.editor.removeReading', { n: index + 1 })}
+						onclick={() => removeRow(row.key)}
+					/>
 				</li>
 			{/each}
 		</ul>

@@ -25,7 +25,11 @@ export interface ToolbarAction {
 }
 
 /** paintToolbar shows the switch on the button; false when the dimmed copy could not be drawn (the icon stays). */
-export async function paintToolbar(action: ToolbarAction, enabled: boolean, dimmed: () => Promise<Record<number, ImageData>>): Promise<boolean> {
+export async function paintToolbar(
+	action: ToolbarAction,
+	enabled: boolean,
+	dimmed: () => Promise<Record<number, ImageData>>
+): Promise<boolean> {
 	try {
 		if (enabled) await action.setIcon({ path: ICON_PATH });
 		else await action.setIcon({ imageData: await dimmed() });

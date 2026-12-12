@@ -42,12 +42,7 @@ const reviewParseFixture: unknown = JSON.parse(
 // on the id, exactly like the server's own ordering.
 const eventId = (n: number): string => build.eventId(n);
 
-function review(
-	cardId: string,
-	grade: ReviewGrade,
-	ts: string,
-	id = eventId(1)
-): ReviewEvent {
+function review(cardId: string, grade: ReviewGrade, ts: string, id = eventId(1)): ReviewEvent {
 	return build.review({ id, cardId, grade, ts, workspaceId: 7 });
 }
 
@@ -69,7 +64,9 @@ const NOW = new Date('2026-06-01T00:00:00.000Z');
 describe('scheduleFor', () => {
 	it('returns null when the card has no reviews', () => {
 		expect(scheduleFor('missing', [], NOW, DEFAULT_W, IDENTITY_CLOCK)).toBeNull();
-		expect(scheduleFor('missing', [review('other', 3, '2026-01-01T00:00:00.000Z')], NOW, DEFAULT_W, IDENTITY_CLOCK)).toBeNull();
+		expect(
+			scheduleFor('missing', [review('other', 3, '2026-01-01T00:00:00.000Z')], NOW, DEFAULT_W, IDENTITY_CLOCK)
+		).toBeNull();
 	});
 
 	it('replays the same events to the same schedule', () => {
@@ -91,7 +88,9 @@ describe('scheduleFor', () => {
 		const b = review('c1', 1, '2026-01-02T00:00:00.000Z', eventId(2));
 
 		// Same instant: the id decides which grade is applied last.
-		expect(scheduleFor('c1', [a, b], NOW, DEFAULT_W, IDENTITY_CLOCK)).toEqual(scheduleFor('c1', [b, a], NOW, DEFAULT_W, IDENTITY_CLOCK));
+		expect(scheduleFor('c1', [a, b], NOW, DEFAULT_W, IDENTITY_CLOCK)).toEqual(
+			scheduleFor('c1', [b, a], NOW, DEFAULT_W, IDENTITY_CLOCK)
+		);
 	});
 
 	it('ignores reviews of other cards', () => {
@@ -102,7 +101,9 @@ describe('scheduleFor', () => {
 			review('c2', 1, '2026-01-02T00:00:00.000Z', eventId(3))
 		];
 
-		expect(scheduleFor('c1', other, NOW, DEFAULT_W, IDENTITY_CLOCK)).toEqual(scheduleFor('c1', own, NOW, DEFAULT_W, IDENTITY_CLOCK));
+		expect(scheduleFor('c1', other, NOW, DEFAULT_W, IDENTITY_CLOCK)).toEqual(
+			scheduleFor('c1', own, NOW, DEFAULT_W, IDENTITY_CLOCK)
+		);
 	});
 
 	it('makes Again due earlier than Good for the same history', () => {
@@ -110,13 +111,17 @@ describe('scheduleFor', () => {
 		const again = scheduleFor(
 			'c1',
 			[...history, review('c1', 1, '2026-01-02T00:00:00.000Z', eventId(2))],
-			NOW
-		, DEFAULT_W, IDENTITY_CLOCK);
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		const good = scheduleFor(
 			'c1',
 			[...history, review('c1', 3, '2026-01-02T00:00:00.000Z', eventId(2))],
-			NOW
-		, DEFAULT_W, IDENTITY_CLOCK);
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 
 		expect(again).not.toBeNull();
 		expect(good).not.toBeNull();
@@ -127,8 +132,10 @@ describe('scheduleFor', () => {
 		const schedule = scheduleFor(
 			'c1',
 			[review('c1', 3, '2026-01-01T00:00:00.000Z', eventId(1))],
-			NOW
-		, DEFAULT_W, IDENTITY_CLOCK);
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 
 		expect(schedule).not.toBeNull();
 		expect(new Date(schedule!.due).toISOString()).toBe(schedule!.due);
@@ -184,15 +191,18 @@ describe('malformed review events', () => {
 		const valid = review('c1', 3, '2026-01-01T00:00:00.000Z', eventId(1));
 		const poisoned = malformed('c1', 9, '2026-01-02T00:00:00.000Z');
 
-		expect(scheduleFor('c1', [valid, poisoned], NOW, DEFAULT_W, IDENTITY_CLOCK)).toEqual(scheduleFor('c1', [valid], NOW, DEFAULT_W, IDENTITY_CLOCK));
+		expect(scheduleFor('c1', [valid, poisoned], NOW, DEFAULT_W, IDENTITY_CLOCK)).toEqual(
+			scheduleFor('c1', [valid], NOW, DEFAULT_W, IDENTITY_CLOCK)
+		);
 		expect(xpFromReviews([valid, poisoned], UTC_DAY.dayOf)).toBe(25);
 	});
 
 	it('ignores an invalid timestamp and an empty card id', () => {
 		expect(scheduleFor('c1', [malformed('c1', 3, 'not-a-timestamp')], NOW, DEFAULT_W, IDENTITY_CLOCK)).toBeNull();
-		expect(scheduleFor('c1', [malformed('', 3, '2026-01-01T00:00:00.000Z')], NOW, DEFAULT_W, IDENTITY_CLOCK)).toBeNull();
+		expect(
+			scheduleFor('c1', [malformed('', 3, '2026-01-01T00:00:00.000Z')], NOW, DEFAULT_W, IDENTITY_CLOCK)
+		).toBeNull();
 	});
-
 });
 
 describe('scheduleFor weights', () => {
@@ -274,7 +284,14 @@ describe('identity clock golden', () => {
 		let at = Date.parse('2025-01-01T08:00:00Z');
 		for (let i = 0; i < 2000; i++) {
 			at += Math.floor(rnd() * 3 * 86_400_000) + 60_000;
-			events.push(review(`c${i % 200}`, (1 + Math.floor(rnd() * 4)) as ReviewGrade, new Date(at).toISOString(), eventId(i)));
+			events.push(
+				review(
+					`c${i % 200}`,
+					(1 + Math.floor(rnd() * 4)) as ReviewGrade,
+					new Date(at).toISOString(),
+					eventId(i)
+				)
+			);
 		}
 		const f = fsrs();
 		const rating = { 1: Rating.Again, 2: Rating.Hard, 3: Rating.Good, 4: Rating.Easy } as const;
@@ -302,7 +319,9 @@ describe('docs/contracts/events/envelope.json: replay order', () => {
 		steps: { post?: { events?: EnvelopeEvent[] }; list?: string; expect: { ids?: string[] } }[];
 		stored: EnvelopeEvent[];
 	}
-	const order = (envelopeFixture as unknown as { cases: EnvelopeCase[] }).cases.find((c) => c.name.startsWith('list order'));
+	const order = (envelopeFixture as unknown as { cases: EnvelopeCase[] }).cases.find((c) =>
+		c.name.startsWith('list order')
+	);
 	it('sortedReviews over the stored copies equals the server list order (ts, then id)', () => {
 		expect(order).toBeDefined();
 		const serverOrder = order!.steps.find((s) => s.list === '')!.expect.ids!;
@@ -404,7 +423,10 @@ describe('docs/contracts/scheduler next-intervals.json and interval-text.json (#
 		expect(fixture.rule).toBe('scheduler/next-intervals');
 		expect(fixture.cases.length).toBeGreaterThanOrEqual(8);
 		for (const c of fixture.cases) {
-			expect(c.expected.map((e) => e.grade), c.name).toEqual([1, 2, 3, 4]);
+			expect(
+				c.expected.map((e) => e.grade),
+				c.name
+			).toEqual([1, 2, 3, 4]);
 			for (const e of c.expected) expect(e.ms, c.name).toBe(Date.parse(e.due) - Date.parse(c.now));
 		}
 	});

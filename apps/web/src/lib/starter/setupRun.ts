@@ -28,7 +28,11 @@ export interface SetupDeps {
 
 /** goalRow: a new workspace's goal row with the "study time" goal of `minutes`, from `today`. */
 export function goalRow(minutes: number, today: string) {
-	const planned = planGoalsEdit(null, { set: { metric: 'flashcards:studyTime', target: minutes }, id: PRIMARY_GOAL }, today);
+	const planned = planGoalsEdit(
+		null,
+		{ set: { metric: 'flashcards:studyTime', target: minutes }, id: PRIMARY_GOAL },
+		today
+	);
 	return 'row' in planned ? planned.row : null;
 }
 
@@ -58,7 +62,11 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 				const level = levels[w.upTo - 1];
 				if (level === undefined) break;
 				const ids = newMarks(rangeEntries(levels, w.upTo), await deps.knownIds(w.workspace));
-				const batch: KnownBatch = { id: newUlid(), source: 'range', scope: scopeLabel(found.scheme.name, level.name) };
+				const batch: KnownBatch = {
+					id: newUlid(),
+					source: 'range',
+					scope: scopeLabel(found.scheme.name, level.name)
+				};
 				if (ids.length > 0) await deps.setKnown(w.workspace, ids, batch);
 				break;
 			}

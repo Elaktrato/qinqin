@@ -54,8 +54,17 @@ describe('notifications in the shell', () => {
 	it('schedules with epoch milliseconds, the channel and a validated route', async () => {
 		const q = fake();
 		const at = new Date(Date.now() + 3600_000);
-		expect(await scheduleNotification({ id: 7, title: 'Study', body: '12 due', at, channel, route: '/study' })).toBe(true);
-		expect(q.schedule).toHaveBeenCalledWith({ id: 7, title: 'Study', body: '12 due', at: at.getTime(), channel, route: '/study' });
+		expect(
+			await scheduleNotification({ id: 7, title: 'Study', body: '12 due', at, channel, route: '/study' })
+		).toBe(true);
+		expect(q.schedule).toHaveBeenCalledWith({
+			id: 7,
+			title: 'Study',
+			body: '12 due',
+			at: at.getTime(),
+			channel,
+			route: '/study'
+		});
 	});
 
 	it('refuses what the shell would refuse, without calling it', async () => {
@@ -64,8 +73,12 @@ describe('notifications in the shell', () => {
 		expect(await scheduleNotification({ id: -1, title: 't', at: soon, channel })).toBe(false);
 		expect(await scheduleNotification({ id: 1, title: ' ', at: soon, channel })).toBe(false);
 		expect(await scheduleNotification({ id: 1, title: 't', at: Date.now() - 1000, channel })).toBe(false);
-		expect(await scheduleNotification({ id: 1, title: 't', at: soon, channel, route: 'https://evil.example' })).toBe(false);
-		expect(await scheduleNotification({ id: 1, title: 't', at: soon, channel: { id: 'bad id!', name: 'x' } })).toBe(false);
+		expect(
+			await scheduleNotification({ id: 1, title: 't', at: soon, channel, route: 'https://evil.example' })
+		).toBe(false);
+		expect(await scheduleNotification({ id: 1, title: 't', at: soon, channel: { id: 'bad id!', name: 'x' } })).toBe(
+			false
+		);
 		expect(q.schedule).not.toHaveBeenCalled();
 	});
 

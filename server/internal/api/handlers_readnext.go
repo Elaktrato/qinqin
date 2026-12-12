@@ -57,7 +57,7 @@ func (s *studyAPI) handleReadNext(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	svc := readnext.Service{DB: s.db, Books: books, Segment: s.segmenter(), Memory: &s.readNext,
-		Build: s.build.Version + "+" + s.build.Commit}
+		Build: s.build.Version + "+" + s.build.Commit, Budget: s.test.readNextBudget}
 	ans, err := svc.Suggest(r.Context(), u.ID, req.Workspace, known)
 	if errors.Is(err, library.ErrWorkspaceNotFound) {
 		libraryError(w, err)

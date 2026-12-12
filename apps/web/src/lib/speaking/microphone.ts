@@ -82,7 +82,10 @@ export interface Microphone {
 
 /** microphoneProblem: the problem a getUserMedia or recorder error stands for. */
 export function microphoneProblem(error: unknown): MicrophoneProblem {
-	const name = error instanceof Error || (typeof error === 'object' && error !== null && 'name' in error) ? String((error as { name: unknown }).name) : '';
+	const name =
+		error instanceof Error || (typeof error === 'object' && error !== null && 'name' in error)
+			? String((error as { name: unknown }).name)
+			: '';
 	switch (name) {
 		case 'NotAllowedError':
 		case 'PermissionDeniedError':
@@ -116,7 +119,9 @@ export async function queryMicrophone(deps: PermissionDeps): Promise<MicrophoneP
 }
 
 /** The constraints asked for: the browser's usual voice processing, which keeps the pitch. */
-const CONSTRAINTS: MediaStreamConstraints = { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } };
+const CONSTRAINTS: MediaStreamConstraints = {
+	audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+};
 
 /** createMicrophone: one microphone for a run of takes. */
 export function createMicrophone(deps: MicrophoneDeps): Microphone {
@@ -211,7 +216,9 @@ export function createMicrophone(deps: MicrophoneDeps): Microphone {
 
 /** decodeTake: the browser's decoder, mixed down to mono. */
 export async function decodeTake(blob: Blob): Promise<{ samples: Float32Array; sampleRate: number }> {
-	const Ctx = globalThis.AudioContext ?? (globalThis as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+	const Ctx =
+		globalThis.AudioContext ??
+		(globalThis as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 	if (!Ctx) throw new Error('no audio decoder');
 	const ctx = new Ctx();
 	try {

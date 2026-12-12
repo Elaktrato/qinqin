@@ -34,10 +34,7 @@ function works(name: 'localStorage' | 'sessionStorage'): boolean {
 	try {
 		const s = (globalThis as Record<string, unknown>)[name] as Storage | undefined;
 		return (
-			!!s &&
-			typeof s.clear === 'function' &&
-			typeof s.getItem === 'function' &&
-			typeof s.setItem === 'function'
+			!!s && typeof s.clear === 'function' && typeof s.getItem === 'function' && typeof s.setItem === 'function'
 		);
 	} catch {
 		return false;

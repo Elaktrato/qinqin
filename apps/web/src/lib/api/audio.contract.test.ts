@@ -8,7 +8,10 @@ import { getEntryAudio, resolveAudio, type AudioClip, type AudioResolution } fro
 function checkResolution(r: Wire<AudioResolution>) {
 	expect(keys(r)).toEqual(members<AudioResolution>({ terms: true, syllables: true }));
 	const clips = [...r.terms, ...(r.syllables ?? []).flatMap((s) => s ?? [])];
-	for (const c of clips) expect(keys(c)).toEqual(members<AudioClip>({ url: true, packId: true, license: true, attribution: true, source: true }));
+	for (const c of clips)
+		expect(keys(c)).toEqual(
+			members<AudioClip>({ url: true, packId: true, license: true, attribution: true, source: true })
+		);
 }
 
 describe('audio api.json', () => {

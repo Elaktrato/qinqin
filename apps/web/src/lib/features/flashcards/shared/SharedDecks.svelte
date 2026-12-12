@@ -12,13 +12,11 @@
 		type SharedPreview
 	} from '#lib/api/sharedDecks.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
-	import { languageLabel } from '#lib/languages/index.ts';
-	import { Button, PageHead, Row, SearchField, SectionHeading, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
+	import { PageHead, Row, SearchField, SectionHeading, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { flashcardsHref } from '../route';
 	import { LIMITS, parseDeckFile } from './deckFile';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';
-	import { licenceLabel } from './sharedView';
 	import { formatRating, SORTS } from './feedback';
 
 	const session = useSession();
@@ -66,7 +64,12 @@
 			d.author,
 			t('flashcards.shared.wordCount', { count: d.wordCount }),
 			d.level || '',
-			d.rating && d.rating.count > 0 ? t('flashcards.shared.rating.short', { average: formatRating(d.rating.average), count: d.rating.count }) : '',
+			d.rating && d.rating.count > 0
+				? t('flashcards.shared.rating.short', {
+						average: formatRating(d.rating.average),
+						count: d.rating.count
+					})
+				: '',
 			d.mine ? (d.group?.name ?? t('flashcards.publish.everyone')) : (d.group?.name ?? ''),
 			d.imports ? t('flashcards.shared.imports', { count: d.imports }) : '',
 			d.mine && d.downloads !== undefined ? t('flashcards.shared.downloads', { count: d.downloads }) : ''
@@ -124,7 +127,11 @@
 			href={flashcardsHref({ view: 'shared-deck', id: d.id ?? 0 })}
 			label={d.name}
 			sub={sub(d)}
-			value={d.status === 'pending' ? t('flashcards.shared.waitingShort') : d.hidden ? t('flashcards.shared.hiddenShort') : undefined}
+			value={d.status === 'pending'
+				? t('flashcards.shared.waitingShort')
+				: d.hidden
+					? t('flashcards.shared.hiddenShort')
+					: undefined}
 			tone={d.status === 'pending' ? 'accent' : 'muted'}
 		/>
 	</li>
@@ -133,7 +140,12 @@
 <PageHead title={t('flashcards.title.shared')} back={flashcardsHref({ view: 'list' })} />
 
 <form class="search" role="search" onsubmit={search}>
-	<SearchField label={t('flashcards.shared.search')} placeholder={t('flashcards.shared.search')} bind:value={query} enterkeyhint="search" />
+	<SearchField
+		label={t('flashcards.shared.search')}
+		placeholder={t('flashcards.shared.search')}
+		bind:value={query}
+		enterkeyhint="search"
+	/>
 </form>
 <Tabs label={t('flashcards.shared.sort.label')} tabs={sortTabs} selected={sort} onselect={resort} />
 
@@ -164,7 +176,13 @@
 <section class="file" aria-labelledby="shared-file">
 	<label class="file-action">
 		<span id="shared-file">{t('flashcards.shared.fileTitle')}</span>
-		<input class="visually-hidden" type="file" accept=".json,application/json" disabled={fileBusy} onchange={(e) => void pickFile(e)} />
+		<input
+			class="visually-hidden"
+			type="file"
+			accept=".json,application/json"
+			disabled={fileBusy}
+			onchange={(e) => void pickFile(e)}
+		/>
 	</label>
 	<p class="hint">{t('flashcards.shared.fileIntro')}</p>
 	{#if fileBusy}<p role="status">{t('flashcards.shared.fileReading')}</p>{/if}

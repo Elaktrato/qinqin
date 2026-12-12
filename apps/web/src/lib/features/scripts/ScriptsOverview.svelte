@@ -5,7 +5,7 @@
 	import { useSession } from '#lib/context/context.ts';
 	import { fetchStrokeData } from '#lib/writing/strokeData.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
-		import { Button, Row, SectionHeading, StageKey, StageMark, Tabs } from '#lib/ui/index.ts';
+	import { Button, Row, SectionHeading, StageKey, StageMark, Tabs } from '#lib/ui/index.ts';
 	import { stageLabel } from '#lib/stages/stages.ts';
 	import { chartGroups, type ChartCell } from './chart';
 	import { groupLabel, keyboardNote, modeHint, modeLabel, systemLabel } from './labels';
@@ -64,11 +64,19 @@
 	const now = Date.now();
 	const summary = $derived(summarise(system.items, progress, now));
 	const groups = $derived(chartGroups(system, progress, now));
-	const tabs = $derived(systems.map((s) => ({ id: s.id, label: systemLabel(s.id), href: scriptsHref({ view: 'overview', system: s.id }) })));
+	const tabs = $derived(
+		systems.map((s) => ({
+			id: s.id,
+			label: systemLabel(s.id),
+			href: scriptsHref({ view: 'overview', system: s.id })
+		}))
+	);
 
 	let openId = $state<string | null>(null);
 	const open = $derived(system.items.find((i) => i.id === openId) ?? null);
-	const openCell = $derived(open === null ? null : (groups.flatMap((g) => g.cells).find((c) => c.item.id === open.id) ?? null));
+	const openCell = $derived(
+		open === null ? null : (groups.flatMap((g) => g.cells).find((c) => c.item.id === open.id) ?? null)
+	);
 	let sheetOpen = $state(false);
 	$effect(() => {
 		if (!sheetOpen) openId = null;
@@ -76,7 +84,10 @@
 
 	const cellLabel = (c: ChartCell): string =>
 		noRomaji
-			? t(c.due ? 'scripts.cell.labelDueNoRomaji' : 'scripts.cell.labelNoRomaji', { glyph: c.item.glyph, mastery: stageLabel(c.stage) })
+			? t(c.due ? 'scripts.cell.labelDueNoRomaji' : 'scripts.cell.labelNoRomaji', {
+					glyph: c.item.glyph,
+					mastery: stageLabel(c.stage)
+				})
 			: t(c.due ? 'scripts.cell.labelDue' : 'scripts.cell.label', {
 					glyph: c.item.glyph,
 					roman: c.item.roman,
@@ -98,7 +109,9 @@
 {/if}
 
 <p class="summary">
-	<strong>{t('scripts.summary.known', { known: formatNumber(summary.known), total: formatNumber(summary.total) })}</strong>
+	<strong>
+		{t('scripts.summary.known', { known: formatNumber(summary.known), total: formatNumber(summary.total) })}
+	</strong>
 	{#if summary.due > 0}<span class="due">{t('scripts.summary.due', { count: summary.due })}</span>{/if}
 </p>
 
@@ -108,8 +121,18 @@
 		<ul class="cells">
 			{#each group.cells as cell (cell.item.id)}
 				<li>
-					<button type="button" class="cell" data-stage={cell.stage} data-due={cell.due} aria-haspopup="dialog" aria-label={cellLabel(cell)} onclick={() => toggle(cell.item)}>
-						<span aria-hidden="true"><StageMark glyph={cell.item.glyph} stage={cell.stage} lang={system.language} size={22} /></span>
+					<button
+						type="button"
+						class="cell"
+						data-stage={cell.stage}
+						data-due={cell.due}
+						aria-haspopup="dialog"
+						aria-label={cellLabel(cell)}
+						onclick={() => toggle(cell.item)}
+					>
+						<span aria-hidden="true">
+							<StageMark glyph={cell.item.glyph} stage={cell.stage} lang={system.language} size={22} />
+						</span>
 						{#if !noRomaji}<span class="roman" aria-hidden="true">{cell.item.roman}</span>{/if}
 					</button>
 				</li>
@@ -117,21 +140,35 @@
 		</ul>
 	{/each}
 	<div class="key"><StageKey /></div>
-
 </section>
 
 {#if open && openCell}
-	<LetterSheet bind:open={sheetOpen} item={open} {system} stage={openCell.stage} writeHref={modes.includes('write') ? modeHref('write') : null} {deviceVoice} />
+	<LetterSheet
+		bind:open={sheetOpen}
+		item={open}
+		{system}
+		stage={openCell.stage}
+		writeHref={modes.includes('write') ? modeHref('write') : null}
+		{deviceVoice}
+	/>
 {/if}
 
 {#if rest.length > 0 || system.id === 'hangul'}
 	<section aria-labelledby="scripts-more-modes">
 		<SectionHeading id="scripts-more-modes" text={t('scripts.practice.more')} />
 		{#each rest as mode (mode)}
-			<Row href={modeHref(mode)} label={modeLabel(mode)} sub={mode === 'type' ? keyboardNote(system.id) || modeHint(mode) : modeHint(mode)} />
+			<Row
+				href={modeHref(mode)}
+				label={modeLabel(mode)}
+				sub={mode === 'type' ? keyboardNote(system.id) || modeHint(mode) : modeHint(mode)}
+			/>
 		{/each}
 		{#if system.id === 'hangul'}
-			<Row href={scriptsHref({ view: 'build', system: system.id })} label={t('scripts.build.title')} sub={t('scripts.build.hint')} />
+			<Row
+				href={scriptsHref({ view: 'build', system: system.id })}
+				label={t('scripts.build.title')}
+				sub={t('scripts.build.hint')}
+			/>
 		{/if}
 	</section>
 {/if}
@@ -144,9 +181,11 @@
 
 {#if first}
 	<div class="dock">
-		<Button variant="primary" wide href={modeHref(first)}
-			>{summary.due > 0 ? t('scripts.practice.startDue', { mode: modeLabel(first), count: summary.due }) : modeLabel(first)}</Button
-		>
+		<Button variant="primary" wide href={modeHref(first)}>
+			{summary.due > 0
+				? t('scripts.practice.startDue', { mode: modeLabel(first), count: summary.due })
+				: modeLabel(first)}
+		</Button>
 		{#if second}<Button wide href={modeHref(second)}>{modeLabel(second)}</Button>{/if}
 	</div>
 {/if}

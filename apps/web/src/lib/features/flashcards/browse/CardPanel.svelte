@@ -7,12 +7,30 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatDay, formatNumber } from '#lib/i18n/format.ts';
 	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
-	import { Button, Field, GradeTrail, IconButton, Row, SectionHeading, TagList, type TagItem } from '#lib/ui/index.ts';
+	import {
+		Button,
+		Field,
+		GradeTrail,
+		IconButton,
+		Row,
+		SectionHeading,
+		TagList,
+		type TagItem
+	} from '#lib/ui/index.ts';
 	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 	import { normalizeTag } from '#lib/studycore/tags.ts';
 	import type { BrowseRow } from './browseRows';
 	import type { HistoryLine } from './cardHistory';
-	import { dueText, gradeLabel, intervalText, kindLabel, lastText, levelLabel, stateLabel, type DayEnv } from './browseView';
+	import {
+		dueText,
+		gradeLabel,
+		intervalText,
+		kindLabel,
+		lastText,
+		levelLabel,
+		stateLabel,
+		type DayEnv
+	} from './browseView';
 
 	let {
 		row,
@@ -69,9 +87,13 @@
 	// The last reviews as grade dots, oldest first (the board's twelve).
 	const TRAIL = 12;
 	const trail = $derived(
-		history
-			.slice(-TRAIL)
-			.map((line, i, all) => ({ grade: Math.min(4, Math.max(1, line.grade)) as 1 | 2 | 3 | 4, name: t('flashcards.browse.panel.trailItem', { n: history.length - all.length + i + 1, grade: gradeLabel(line.grade) }) }))
+		history.slice(-TRAIL).map((line, i, all) => ({
+			grade: Math.min(4, Math.max(1, line.grade)) as 1 | 2 | 3 | 4,
+			name: t('flashcards.browse.panel.trailItem', {
+				n: history.length - all.length + i + 1,
+				grade: gradeLabel(line.grade)
+			})
+		}))
 	);
 	const days = (n: number): string => formatNumber(n, { maximumFractionDigits: 1 });
 	/** A day count for a plural message: one decimal, as the number it is (1 day, 1.5 days). */
@@ -96,7 +118,9 @@
 		/>
 		<Row
 			label={t('flashcards.browse.col.due')}
-			value={row.intervalDays !== null ? `${dueText(row, dayEnv)} · ${t('flashcards.browse.panel.interval', { interval: intervalText(row.intervalDays) })}` : dueText(row, dayEnv)}
+			value={row.intervalDays !== null
+				? `${dueText(row, dayEnv)} · ${t('flashcards.browse.panel.interval', { interval: intervalText(row.intervalDays) })}`
+				: dueText(row, dayEnv)}
 		/>
 		{#if row.schedule !== null}
 			<Row
@@ -104,7 +128,11 @@
 				value={`${t('flashcards.browse.panel.days', { count: dayCount(row.schedule.stability) })} · ${days(row.schedule.difficulty)}`}
 			/>
 		{/if}
-		<Row label={t('flashcards.browse.col.lapses')} value={formatNumber(row.lapses)} tone={row.lapses > 0 ? 'bad' : 'muted'} />
+		<Row
+			label={t('flashcards.browse.col.lapses')}
+			value={formatNumber(row.lapses)}
+			tone={row.lapses > 0 ? 'bad' : 'muted'}
+		/>
 		<Row label={t('flashcards.browse.panel.reviews')} value={formatNumber(row.reviews)} />
 		{#if row.lastMs !== null}<Row label={t('flashcards.browse.col.last')} value={lastText(row, dayEnv)} />{/if}
 		<Row label={t('flashcards.browse.panel.decks')} value={row.card.deckIds.map(deckName).join(', ')} />
@@ -132,7 +160,9 @@
 							<tr class:old={line.beforeReset}>
 								<td>
 									{formatDateTime(line.ms, { dateStyle: 'medium', timeStyle: 'short' })}
-									{#if line.beforeReset}<span class="muted small">{t('flashcards.browse.panel.beforeReset')}</span>{/if}
+									{#if line.beforeReset}<span class="muted small">
+											{t('flashcards.browse.panel.beforeReset')}
+										</span>{/if}
 								</td>
 								<td>{gradeLabel(line.grade)}</td>
 								<td>{intervalText(line.intervalDays)}</td>
@@ -153,15 +183,28 @@
 				{#each row.card.tags ?? [] as name (name)}
 					<li>
 						<span>{name}</span>
-						<IconButton icon="close" disabled={busy} label={t('flashcards.browse.panel.removeTag', { tag: name })} onclick={() => onuntag(name)} />
+						<IconButton
+							icon="close"
+							disabled={busy}
+							label={t('flashcards.browse.panel.removeTag', { tag: name })}
+							onclick={() => onuntag(name)}
+						/>
 					</li>
 				{/each}
 			</ul>
 		{/if}
 		<form class="add" onsubmit={addTag}>
-			<Field label={t('flashcards.browse.tag.label')} bind:value={tag} hint={t('flashcards.browse.tag.hint')} error={tagError} autocomplete="off">
+			<Field
+				label={t('flashcards.browse.tag.label')}
+				bind:value={tag}
+				hint={t('flashcards.browse.tag.hint')}
+				error={tagError}
+				autocomplete="off"
+			>
 				{#snippet end()}
-					{#if tag.trim() !== ''}<Button variant="plain" type="submit" disabled={busy}>{t('flashcards.browse.panel.addTag')}</Button>{/if}
+					{#if tag.trim() !== ''}<Button variant="plain" type="submit" disabled={busy}>
+							{t('flashcards.browse.panel.addTag')}
+						</Button>{/if}
 				{/snippet}
 			</Field>
 		</form>
@@ -171,7 +214,9 @@
 		<div class="confirm" role="group" aria-label={t('flashcards.browse.reset.title')}>
 			<p>{t('flashcards.browse.reset.text', { count: 1 })}</p>
 			<div class="pair">
-				<Button variant="plain" tone="muted" onclick={() => (confirmingReset = false)}>{t('common.action.cancel')}</Button>
+				<Button variant="plain" tone="muted" onclick={() => (confirmingReset = false)}>
+					{t('common.action.cancel')}
+				</Button>
 				<Button
 					variant="plain"
 					tone="danger"
@@ -179,16 +224,27 @@
 					onclick={() => {
 						confirmingReset = false;
 						onreset();
-					}}>{t('flashcards.browse.reset.confirm', { count: 1 })}</Button
+					}}
 				>
+					{t('flashcards.browse.reset.confirm', { count: 1 })}
+				</Button>
 			</div>
 		</div>
 	{/if}
 	<div class="actions">
 		<Button variant="plain" href={`/entry/${row.card.entryId}`}>{t('flashcards.browse.panel.openEntry')}</Button>
-		<Button variant="plain" tone="muted" disabled={busy || row.reviews === 0} onclick={() => (confirmingReset = true)}>{t('flashcards.browse.panel.reset')}</Button>
+		<Button
+			variant="plain"
+			tone="muted"
+			disabled={busy || row.reviews === 0}
+			onclick={() => (confirmingReset = true)}
+		>
+			{t('flashcards.browse.panel.reset')}
+		</Button>
 		{#if row.suspended}
-			<Button variant="plain" tone="muted" disabled={busy} onclick={onunsuspend}>{t('entry.cards.unsuspend')}</Button>
+			<Button variant="plain" tone="muted" disabled={busy} onclick={onunsuspend}>
+				{t('entry.cards.unsuspend')}
+			</Button>
 		{:else}
 			<Button variant="plain" tone="muted" disabled={busy} onclick={onsuspend}>{t('entry.cards.suspend')}</Button>
 		{/if}

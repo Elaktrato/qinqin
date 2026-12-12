@@ -10,7 +10,15 @@ import * as build from '#lib/testing/study.ts';
 import { cardRow, deckRow } from './rows';
 import { addCard } from '#lib/features/flashcards/commands/cards.ts';
 import { renameDeck } from '#lib/features/flashcards/commands/decks.ts';
-import { getStudyData, hasCard, loadRawStudyData, loadStudyData, loadStudyHistory, onStudyChange, studyPullPages } from './data';
+import {
+	getStudyData,
+	hasCard,
+	loadRawStudyData,
+	loadStudyData,
+	loadStudyHistory,
+	onStudyChange,
+	studyPullPages
+} from './data';
 
 let ctx: TestContext = studyContext();
 beforeEach(() => {
@@ -38,7 +46,12 @@ afterEach(() => {
 
 describe('one study cache behind every read', () => {
 	it('widgets, the is-studied check and the planners share one round', async () => {
-		const [a, b, raw, data] = await Promise.all([loadStudyHistory(ctx.session.study, WS), loadStudyHistory(ctx.session.study, WS), loadRawStudyData(ctx.session.study, WS), getStudyData(ctx.session.study, WS)]);
+		const [a, b, raw, data] = await Promise.all([
+			loadStudyHistory(ctx.session.study, WS),
+			loadStudyHistory(ctx.session.study, WS),
+			loadRawStudyData(ctx.session.study, WS),
+			getStudyData(ctx.session.study, WS)
+		]);
 		expect(a).toBe(b);
 		expect(a.cards.map((c) => c.id)).toEqual(['c-vocab-1', 'c-vocab-2']);
 		expect(raw.cards).toHaveLength(2);

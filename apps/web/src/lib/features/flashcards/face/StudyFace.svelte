@@ -68,7 +68,11 @@
 <div class="study-face">
 	<SessionTop {progress} {countText} {onend} {onmenu} {menuOpen} {menuDisabled} />
 	{#if status}{@render status()}{/if}
-	<article class="fc" aria-label={cardLabel} use:longPress={{ onpress: () => onmenu?.(), disabled: onmenu === undefined || menuDisabled }}>
+	<article
+		class="fc"
+		aria-label={cardLabel}
+		use:longPress={{ onpress: () => onmenu?.(), disabled: onmenu === undefined || menuDisabled }}
+	>
 		<FaceHeader {kindLabel} {headingLabel} {deck} {level} {tags} bind:heading />
 		{@render children()}
 		{#if note}{@render note()}{/if}

@@ -18,7 +18,12 @@ describe('Permissions (session state)', () => {
 		expect(p.can('aiOwnKey')).toBe(true);
 	});
 	it('hides what the answer denies', async () => {
-		const { p, calls } = make({ permissions: { aiOwnKey: { allowed: false, reason: 'denied' }, uploadTexts: { allowed: true, reason: 'group' } } });
+		const { p, calls } = make({
+			permissions: {
+				aiOwnKey: { allowed: false, reason: 'denied' },
+				uploadTexts: { allowed: true, reason: 'group' }
+			}
+		});
 		await p.load();
 		expect(calls).toEqual(['/api/account/permissions']);
 		expect(p.status).toBe('ready');

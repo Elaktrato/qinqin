@@ -53,7 +53,11 @@ export function parsePlan(raw: unknown): ReminderPlan | null {
 		generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : '',
 		zone: typeof raw.zone === 'string' ? raw.zone : '',
 		enabled: raw.enabled === true,
-		channels: { email: flag(raw.channels, 'email'), push: flag(raw.channels, 'push'), device: flag(raw.channels, 'device') },
+		channels: {
+			email: flag(raw.channels, 'email'),
+			push: flag(raw.channels, 'push'),
+			device: flag(raw.channels, 'device')
+		},
 		available: { email: flag(raw.available, 'email'), push: flag(raw.available, 'push') },
 		slots: (Array.isArray(raw.slots) ? raw.slots : []).flatMap((s) => {
 			const slot = parseSlot(s);

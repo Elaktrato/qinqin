@@ -22,7 +22,14 @@
 		admin = false,
 		onname,
 		content
-	}: { id: number; title: string; back?: string; admin?: boolean; onname?: (name: string) => void; content: Snippet<[GroupView]> } = $props();
+	}: {
+		id: number;
+		title: string;
+		back?: string;
+		admin?: boolean;
+		onname?: (name: string) => void;
+		content: Snippet<[GroupView]>;
+	} = $props();
 
 	const group = resource<GroupView>(async () => {
 		const g = (await getGroup(id)).group;
@@ -33,14 +40,28 @@
 </script>
 
 <div class="sub">
-	<LoadState resource={group} errorText={loadErrorText} level={1}
-		notFound={{ title: t('groups.title'), text: t('groups.page.gone'), action: { label: t('groups.page.back'), href: '/community?tab=groups' } }}>
+	<LoadState
+		resource={group}
+		errorText={loadErrorText}
+		level={1}
+		notFound={{
+			title: t('groups.title'),
+			text: t('groups.page.gone'),
+			action: { label: t('groups.page.back'), href: '/community?tab=groups' }
+		}}
+	>
 		{#snippet children(g)}
 			{#if allowed(g)}
 				<PageHead title={t('groups.sub.title', { name: g.name, what: title })} back={back ?? `/groups/${id}`} />
 				{@render content(g)}
 			{:else}
-				<StateNote kind="not-found" level={1} title={t('groups.title')} text={t('groups.page.gone')} action={{ label: t('groups.page.back'), href: `/groups/${id}` }} />
+				<StateNote
+					kind="not-found"
+					level={1}
+					title={t('groups.title')}
+					text={t('groups.page.gone')}
+					action={{ label: t('groups.page.back'), href: `/groups/${id}` }}
+				/>
 			{/if}
 		{/snippet}
 	</LoadState>

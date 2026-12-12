@@ -11,7 +11,13 @@ body {
 	min-height: 100%;
 	background: var(--panel);
 	color: var(--text);
-	font: 1rem/1.45 Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	font:
+		1rem/1.45 Figtree,
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
 }
 main {
 	display: flex;

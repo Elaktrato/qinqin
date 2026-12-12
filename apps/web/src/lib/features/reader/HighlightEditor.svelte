@@ -89,7 +89,11 @@
 	function initial(): { highlight: ReturnType<HighlightList['get']>; note: string; carried: boolean } {
 		const h = list.get(id);
 		const saved = h?.note ?? '';
-		return { highlight: h, note: initialNote ?? saved, carried: initialNote !== undefined && initialNote !== saved };
+		return {
+			highlight: h,
+			note: initialNote ?? saved,
+			carried: initialNote !== undefined && initialNote !== saved
+		};
 	}
 	$effect(() => ondraft?.(draft));
 	// A carried-over note is not saved until the user saves it.
@@ -187,7 +191,10 @@
 		void tick().then(() => {
 			if (focusNote) noteField?.focus({ preventScroll: true });
 			else
-				(box?.querySelector<HTMLButtonElement>('.swatch.current') ?? box?.querySelector<HTMLButtonElement>('.swatch'))?.focus({
+				(
+					box?.querySelector<HTMLButtonElement>('.swatch.current') ??
+					box?.querySelector<HTMLButtonElement>('.swatch')
+				)?.focus({
 					preventScroll: true
 				});
 		});
@@ -233,14 +240,27 @@
 	>
 		<div class="head">
 			<p class="title" id={titleId}>
-				<span class="visually-hidden">{`${t('reader.editor.label')} `}</span><span class="snippet {view.color}" {lang}
-					>{snippetAt(view.text, 60)}</span
+				<span class="visually-hidden">{`${t('reader.editor.label')} `}</span><span
+					class="snippet {view.color}"
+					{lang}
 				>
+					{snippetAt(view.text, 60)}
+				</span>
 			</p>
-			<span class="close"><IconButton label={t('reader.editor.close')} icon="close" size="s" placement="start" onclick={() => close()} /></span>
+			<span class="close">
+				<IconButton
+					label={t('reader.editor.close')}
+					icon="close"
+					size="s"
+					placement="start"
+					onclick={() => close()}
+				/>
+			</span>
 		</div>
 		{#if failed}
-			<p class="notice failure">{t('reader.editor.noteKept', { failure: sentence(failure || t('reader.editor.failed')) })}</p>
+			<p class="notice failure">
+				{t('reader.editor.noteKept', { failure: sentence(failure || t('reader.editor.failed')) })}
+			</p>
 		{:else if notice}<p class="notice">{notice}</p>{/if}
 
 		<div class="colors" role="group" aria-label={t('reader.editor.colour')} hidden={failed}>
@@ -285,13 +305,21 @@
 		<div class="actions">
 			{#if failed}
 				<Button variant="plain" tone="muted" onclick={() => close(true)}>{t('reader.editor.discard')}</Button>
-				<Button variant="plain" class="retry" disabled={tooLong} onclick={() => onretry?.(draft)}>{t('reader.editor.tryAgain')}</Button>
+				<Button variant="plain" class="retry" disabled={tooLong} onclick={() => onretry?.(draft)}>
+					{t('reader.editor.tryAgain')}
+				</Button>
 			{:else if confirming}
 				<span class="question">{t('reader.editor.deleteQuestion')}</span>
-				<Button variant="plain" tone="muted" class="cancel" onclick={() => void cancelDelete()}>{t('common.action.cancel')}</Button>
-				<Button variant="plain" tone="danger" class="yes" onclick={confirmDelete}>{t('reader.editor.yesDelete')}</Button>
+				<Button variant="plain" tone="muted" class="cancel" onclick={() => void cancelDelete()}>
+					{t('common.action.cancel')}
+				</Button>
+				<Button variant="plain" tone="danger" class="yes" onclick={confirmDelete}>
+					{t('reader.editor.yesDelete')}
+				</Button>
 			{:else}
-				<Button variant="plain" tone="danger" class="delete" onclick={() => void askDelete()}>{t('reader.editor.delete')}</Button>
+				<Button variant="plain" tone="danger" class="delete" onclick={() => void askDelete()}>
+					{t('reader.editor.delete')}
+				</Button>
 				<Button variant="plain" onclick={() => close()}>{t('reader.editor.done')}</Button>
 			{/if}
 		</div>

@@ -321,7 +321,9 @@ func (s *adminAPI) startOffsite(w http.ResponseWriter, r *http.Request, kind, li
 // (202 with the run's id; its result shows in GET).
 func (s *adminAPI) handleOffsiteRun(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
-	job, ok := s.startOffsite(w, r, offsite.KindBackup, "offsite-run", "off-site backups", admin.ID, func(ctx context.Context, j *offsite.Job) { j.Backup(ctx) })
+	job, ok := s.startOffsite(w, r, offsite.KindBackup, "offsite-run", "off-site backups", admin.ID, func(ctx context.Context, j *offsite.Job) {
+		_ = j.Backup(ctx) // the run log holds the outcome
+	})
 	if !ok {
 		return
 	}
@@ -348,7 +350,9 @@ func (s *adminAPI) handleOffsiteRestoreTest(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	pass := req.Passphrase
-	job, ok := s.startOffsite(w, r, offsite.KindRestoreTest, "offsite-restore-test", "restore tests", admin.ID, func(ctx context.Context, j *offsite.Job) { j.RestoreTest(ctx, pass) })
+	job, ok := s.startOffsite(w, r, offsite.KindRestoreTest, "offsite-restore-test", "restore tests", admin.ID, func(ctx context.Context, j *offsite.Job) {
+		_ = j.RestoreTest(ctx, pass) // the run log holds the outcome
+	})
 	if !ok {
 		return
 	}

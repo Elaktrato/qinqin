@@ -19,7 +19,15 @@ describe('invites view', () => {
 	});
 	it('rows show uses and let anything not revoked be revoked', () => {
 		const i = (o: Partial<InviteDto>): InviteDto => ({
-			id: 1, note: '', maxUses: 5, uses: 2, expiresAt: null, createdAt: 't', createdBy: { id: 1, name: 'a' }, state: 'active', ...o
+			id: 1,
+			note: '',
+			maxUses: 5,
+			uses: 2,
+			expiresAt: null,
+			createdAt: 't',
+			createdBy: { id: 1, name: 'a' },
+			state: 'active',
+			...o
 		});
 		const rows = inviteRows([i({}), i({ id: 2, state: 'revoked', note: 'x' })]);
 		expect(rows[0]).toMatchObject({ uses: '2 / 5', expires: 'Never', canRevoke: true, note: 'No note' });

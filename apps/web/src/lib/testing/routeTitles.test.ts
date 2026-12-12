@@ -3,7 +3,7 @@ import { featurePageImports, setsTitle } from './routeTitles';
 
 describe('setsTitle', () => {
 	it('accepts a head title built with pageTitle', () => {
-		expect(setsTitle('<svelte:head>\n\t<title>{pageTitle(\'Search\')}</title>\n</svelte:head>')).toBe(true);
+		expect(setsTitle("<svelte:head>\n\t<title>{pageTitle('Search')}</title>\n</svelte:head>")).toBe(true);
 		expect(setsTitle('<svelte:head><meta name="x" /><title>{pageTitle()}</title></svelte:head>')).toBe(true);
 	});
 

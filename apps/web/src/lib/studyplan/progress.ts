@@ -55,7 +55,14 @@ function validTime(ts: string): number | null {
 }
 
 function isValid(review: { cardId: string; grade: number; ts: string }): boolean {
-	return typeof review.cardId === 'string' && review.cardId !== '' && Number.isInteger(review.grade) && review.grade >= 1 && review.grade <= 4 && validTime(review.ts) !== null;
+	return (
+		typeof review.cardId === 'string' &&
+		review.cardId !== '' &&
+		Number.isInteger(review.grade) &&
+		review.grade >= 1 &&
+		review.grade <= 4 &&
+		validTime(review.ts) !== null
+	);
 }
 
 function bump(byDay: Record<string, number>, day: string): void {
@@ -97,7 +104,9 @@ export function planProgress(input: ProgressInput): PlanProgress | null {
 	}
 
 	// The first valid review of an entry's live vocab card; and every valid review by day.
-	const vocabEntry = new Map(input.cards.filter((card) => card.kind === 'vocab').map((card) => [card.id, card.entryId]));
+	const vocabEntry = new Map(
+		input.cards.filter((card) => card.kind === 'vocab').map((card) => [card.id, card.entryId])
+	);
 	const firstReview = new Map<number, number>();
 	const reviews: Record<string, number> = {};
 	for (const review of input.reviews) {

@@ -79,7 +79,8 @@ const ROMAJI = /^[a-zāīūēō]+$/iu;
 const MAX_TEXT = 200;
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && v === v.trim() && [...v].length <= MAX_TEXT;
+const isText = (v: unknown): v is string =>
+	typeof v === 'string' && v.trim() !== '' && v === v.trim() && [...v].length <= MAX_TEXT;
 const texts = (v: unknown): v is string[] => Array.isArray(v) && v.length > 0 && v.every(isText);
 
 /** isKana: a hiragana or katakana letter. */
@@ -96,7 +97,12 @@ export function isSetCharacter(ch: unknown): ch is string {
 export function validSetKey(key: unknown): key is string {
 	if (typeof key !== 'string') return false;
 	const members = [...key];
-	return members.length >= MIN_MEMBERS && members.length <= MAX_MEMBERS && members.every(isSetCharacter) && new Set(members).size === members.length;
+	return (
+		members.length >= MIN_MEMBERS &&
+		members.length <= MAX_MEMBERS &&
+		members.every(isSetCharacter) &&
+		new Set(members).size === members.length
+	);
 }
 
 /** The number of times `ch` occurs in `word`. */
@@ -116,7 +122,15 @@ function characterProblem(language: SetsLanguage, ch: string, c: unknown): strin
 		if (language !== 'ja') return 'bad-character';
 		const script = HIRAGANA.test(ch) ? 'hiragana' : 'katakana';
 		const other = script === 'hiragana' ? KATAKANA : HIRAGANA;
-		if (c.script !== script || !isText(c.romaji) || !ROMAJI.test(c.romaji) || typeof c.pair !== 'string' || !isKana(c.pair) || !other.test(c.pair)) return 'bad-kana';
+		if (
+			c.script !== script ||
+			!isText(c.romaji) ||
+			!ROMAJI.test(c.romaji) ||
+			typeof c.pair !== 'string' ||
+			!isKana(c.pair) ||
+			!other.test(c.pair)
+		)
+			return 'bad-kana';
 		return exampleHas(c.example, ch, 'romaji', 'meaning') ? null : 'bad-example';
 	}
 	if (language === 'zh') {
@@ -142,8 +156,19 @@ function marksProblem(marks: unknown, members: readonly string[], characters: Re
 	return false;
 }
 
-function setProblem(language: SetsLanguage, s: unknown, characters: Record<string, unknown>, seen: Set<string>): string | null {
-	if (!isObject(s) || !Array.isArray(s.members) || !s.members.every((m) => typeof m === 'string') || !validSetKey(s.members.join('')) || s.members.length !== [...s.members.join('')].length) {
+function setProblem(
+	language: SetsLanguage,
+	s: unknown,
+	characters: Record<string, unknown>,
+	seen: Set<string>
+): string | null {
+	if (
+		!isObject(s) ||
+		!Array.isArray(s.members) ||
+		!s.members.every((m) => typeof m === 'string') ||
+		!validSetKey(s.members.join('')) ||
+		s.members.length !== [...s.members.join('')].length
+	) {
 		return 'bad-members';
 	}
 	const members = s.members as string[];
@@ -151,8 +176,14 @@ function setProblem(language: SetsLanguage, s: unknown, characters: Record<strin
 	const sorted = [...members].sort().join('');
 	if (seen.has(sorted)) return 'duplicate-set';
 	seen.add(sorted);
-	if (s.script !== undefined && (language !== 'zh' || (s.script !== 'Hans' && s.script !== 'Hant'))) return 'bad-script';
-	if (!isObject(s.notes) || Object.keys(s.notes).length !== members.length || !members.every((m) => isText((s.notes as Record<string, unknown>)[m]))) return 'bad-note';
+	if (s.script !== undefined && (language !== 'zh' || (s.script !== 'Hans' && s.script !== 'Hant')))
+		return 'bad-script';
+	if (
+		!isObject(s.notes) ||
+		Object.keys(s.notes).length !== members.length ||
+		!members.every((m) => isText((s.notes as Record<string, unknown>)[m]))
+	)
+		return 'bad-note';
 	if (marksProblem(s.marks, members, characters)) return 'bad-marks';
 	return null;
 }
@@ -163,7 +194,8 @@ export function setsProblem(file: unknown): SetsProblem | null {
 	if (file.version !== 1) return { code: 'bad-version', path: 'version' };
 	if (file.language !== 'zh' && file.language !== 'ja') return { code: 'bad-language', path: 'language' };
 	if (file.license !== 'CC-BY-4.0') return { code: 'bad-license', path: 'license' };
-	if (typeof file.attribution !== 'string' || !file.attribution.includes(PROJECT_CREDIT)) return { code: 'bad-attribution', path: 'attribution' };
+	if (typeof file.attribution !== 'string' || !file.attribution.includes(PROJECT_CREDIT))
+		return { code: 'bad-attribution', path: 'attribution' };
 	if (!isObject(file.characters)) return { code: 'no-characters', path: 'characters' };
 	if (!Array.isArray(file.sets) || file.sets.length === 0) return { code: 'no-sets', path: 'sets' };
 	const language = file.language;
@@ -179,7 +211,8 @@ export function setsProblem(file: unknown): SetsProblem | null {
 		if (code !== null) return { code, path: `sets.${i}` };
 		for (const m of (file.sets[i] as { members: string[] }).members) used.add(m);
 	}
-	for (const ch of Object.keys(characters)) if (!used.has(ch)) return { code: 'unused-character', path: `characters.${ch}` };
+	for (const ch of Object.keys(characters))
+		if (!used.has(ch)) return { code: 'unused-character', path: `characters.${ch}` };
 	return null;
 }
 
@@ -201,7 +234,12 @@ function characterOf(ch: string, c: Record<string, unknown>, language: SetsLangu
 			bopomofo: [...(c.bopomofo as string[])],
 			meaning: c.meaning as string,
 			strokes: c.strokes as number,
-			example: { word: example.word, pinyin: example.pinyin, bopomofo: example.bopomofo, meaning: example.meaning }
+			example: {
+				word: example.word,
+				pinyin: example.pinyin,
+				bopomofo: example.bopomofo,
+				meaning: example.meaning
+			}
 		};
 		if (example.hant !== undefined) out.example.hant = example.hant;
 		return out;
@@ -218,14 +256,24 @@ function characterOf(ch: string, c: Record<string, unknown>, language: SetsLangu
 /** parseSetsFile: a set file without problems, or null. */
 export function parseSetsFile(file: unknown): SetsFile | null {
 	if (setsProblem(file) !== null) return null;
-	const f = file as { language: SetsLanguage; characters: Record<string, Record<string, unknown>>; sets: Record<string, unknown>[] };
+	const f = file as {
+		language: SetsLanguage;
+		characters: Record<string, Record<string, unknown>>;
+		sets: Record<string, unknown>[];
+	};
 	const characters: Record<string, LookAlikeCharacter> = {};
 	for (const [ch, c] of Object.entries(f.characters)) characters[ch] = characterOf(ch, c, f.language);
 	const sets = f.sets.map((s): LookAlikeSet => {
 		const members = [...(s.members as string[])];
 		const marks: Record<string, number[]> = {};
-		for (const [m, strokes] of Object.entries(s.marks as Record<string, number[]>)) if (strokes.length > 0) marks[m] = [...strokes];
-		const set: LookAlikeSet = { key: members.join(''), members, notes: { ...(s.notes as Record<string, string>) }, marks };
+		for (const [m, strokes] of Object.entries(s.marks as Record<string, number[]>))
+			if (strokes.length > 0) marks[m] = [...strokes];
+		const set: LookAlikeSet = {
+			key: members.join(''),
+			members,
+			notes: { ...(s.notes as Record<string, string>) },
+			marks
+		};
 		if (s.script !== undefined) set.script = s.script as ChineseScript;
 		return set;
 	});
@@ -277,7 +325,8 @@ export function modeFor(answers: number): LookAlikeMode {
 
 /** The example word a workspace reads: the traditional form in a Hant workspace where there is one. */
 export function exampleWord(c: LookAlikeCharacter, language: string): string {
-	if (c.kind === 'hanzi' && chineseScript(language) === 'Hant' && primary(language) === 'zh') return c.example.hant ?? c.example.word;
+	if (c.kind === 'hanzi' && chineseScript(language) === 'Hant' && primary(language) === 'zh')
+		return c.example.hant ?? c.example.word;
 	return c.example.word;
 }
 
@@ -287,7 +336,10 @@ export const GAP = '＿';
 /** gapPrompt: the member's example word with the member left out, and its meaning (no reading). */
 export function gapPrompt(file: SetsFile, member: string, language: string): { gap: string; meaning: string } {
 	const c = file.characters[member];
-	return { gap: [...exampleWord(c, language)].map((ch) => (ch === member ? GAP : ch)).join(''), meaning: c.example.meaning };
+	return {
+		gap: [...exampleWord(c, language)].map((ch) => (ch === member ? GAP : ch)).join(''),
+		meaning: c.example.meaning
+	};
 }
 
 export interface LookAlikePayload {
@@ -303,7 +355,12 @@ export interface LookAlikePayload {
  * the event's payload names the set, the mode, the grade, then the two characters (docs/contracts/lookalikes/). Null
  * when the mode is not the drill's or a character is not a member.
  */
-export function answerOf(item: string, mode: string, asked: string, given: string): { right: boolean; grade: 1 | 3; payload: LookAlikePayload } | null {
+export function answerOf(
+	item: string,
+	mode: string,
+	asked: string,
+	given: string
+): { right: boolean; grade: 1 | 3; payload: LookAlikePayload } | null {
 	if (!validSetKey(item) || !(LOOK_ALIKE_MODES as readonly string[]).includes(mode)) return null;
 	const members = [...item];
 	if (!members.includes(asked) || !members.includes(given)) return null;

@@ -31,7 +31,11 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-const mount = () => render(AiExamples, { props: { entry: { id: 7, language: 'zh', sentences: [] }, onkept: vi.fn() }, context: ctx.context });
+const mount = () =>
+	render(AiExamples, {
+		props: { entry: { id: 7, language: 'zh', sentences: [] }, onkept: vi.fn() },
+		context: ctx.context
+	});
 
 async function ready(): Promise<HTMLElement> {
 	const button = await screen.findByRole('button', { name: 'Generate examples' });

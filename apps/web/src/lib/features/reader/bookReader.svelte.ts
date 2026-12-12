@@ -88,10 +88,14 @@ export class BookReader {
 
 	// The chosen script applies once its converter has loaded; until then
 	// (or if loading fails) the text stays as it is.
-	readonly wantedVariant = $derived.by<Variant>(() => (profileOf(this.book?.language ?? '').variants ? this.prefs.variant : 'original'));
+	readonly wantedVariant = $derived.by<Variant>(() =>
+		profileOf(this.book?.language ?? '').variants ? this.prefs.variant : 'original'
+	);
 	variant = $state<Variant>('original');
 	variantError = $state('');
-	readonly paragraphs = $derived.by(() => (this.content ? this.content.data.paragraphs.map((p) => displayRuns(p, this.variant)) : []));
+	readonly paragraphs = $derived.by(() =>
+		this.content ? this.content.data.paragraphs.map((p) => displayRuns(p, this.variant)) : []
+	);
 	readonly hasRuby = $derived.by(() => this.content?.data.paragraphs.some((p) => p.some((run) => run.ruby)) ?? false);
 	// zh-Hans/zh-Hant pick the right glyph forms in fonts covering both.
 	readonly textLang = $derived.by(() => studyLang(this.book?.language, { variant: this.variant }) ?? '');
@@ -116,7 +120,9 @@ export class BookReader {
 	readonly wantsIndex = $derived.by(
 		() =>
 			wordCountsSupported(this.book?.language ?? '') &&
-			(this.display.settings.readings === 'smart' || this.display.settings.highlightWords || this.rail.wordsPanelOpen)
+			(this.display.settings.readings === 'smart' ||
+				this.display.settings.highlightWords ||
+				this.rail.wordsPanelOpen)
 	);
 	studyDecks = $state.raw<Deck[]>([]);
 	// Whose index `index` is, and whether it is loaded: the Words panel waits for it.
@@ -124,13 +130,18 @@ export class BookReader {
 	indexState = $state<'loading' | 'ready' | 'error'>('loading');
 	#indexLoad: LatestLoad | null = null;
 
-	readonly readings = new ReadingsController((text, signal) => segmentWithReadings(this.book?.language ?? '', text, signal));
+	readonly readings = new ReadingsController((text, signal) =>
+		segmentWithReadings(this.book?.language ?? '', text, signal)
+	);
 	// One match source for readings, word states and coverage.
 	// Primitives, so a display change that keeps both does not restart a load.
 	readonly wantReadings = $derived.by(() => this.display.settings.readings !== 'never');
 	readonly wantWords = $derived.by(() => this.display.settings.highlightWords || this.rail.wordsPanelOpen);
 	readonly wantsMatches = $derived.by(() => this.wantReadings || this.wantWords);
-	readonly wantOf = (): { readings: boolean; words: boolean } => ({ readings: this.wantReadings, words: this.wantWords });
+	readonly wantOf = (): { readings: boolean; words: boolean } => ({
+		readings: this.wantReadings,
+		words: this.wantWords
+	});
 
 	readonly lookup = new LookupController({
 		container: () => this.container,
@@ -138,16 +149,25 @@ export class BookReader {
 		textLang: () => this.textLang,
 		runsOf: (p) => this.paragraphs[p],
 		// The lookup history (#72), in the book's workspace like "+".
-		onLookup: (entryId) => recordLookup(this.session.lookups.recorder, this.studyWorkspaceId, { entryId, source: 'reader', bookId: this.book?.id }),
+		onLookup: (entryId) =>
+			recordLookup(this.session.lookups.recorder, this.studyWorkspaceId, {
+				entryId,
+				source: 'reader',
+				bookId: this.book?.id
+			}),
 		// A tap on a highlighted character that is no word (punctuation, Latin) edits the highlight.
 		onTapNoWord: (target) => {
 			const hit = highlightMark(target);
 			if (hit) this.marks.editFromText(hit.id, hit.el);
 		},
 		// A sentence saved from a popup keeps the book, chapter and place (#280).
-		book: () => (this.book && this.content && this.content.n === this.chapter ? { bookId: this.book.id, chapter: this.content.n } : null),
+		book: () =>
+			this.book && this.content && this.content.n === this.chapter
+				? { bookId: this.book.id, chapter: this.content.n }
+				: null,
 		// Offline (#455): the kept dictionaries answer, for the person signed in; the popup says "Offline match".
-		offline: (lang, text, offset, kinds) => this.session.offlineDictionaries.lookup(lang, text, offset, kinds, this.session.user)
+		offline: (lang, text, offset, kinds) =>
+			this.session.offlineDictionaries.lookup(lang, text, offset, kinds, this.session.user)
 	});
 
 	// --- loading ---
@@ -197,16 +217,25 @@ export class BookReader {
 	topParagraph = $state<number | null>(null);
 
 	readonly here = $derived.by(() =>
-		this.content && this.content.n === this.chapter && this.topParagraph !== null && this.topParagraph < this.paragraphs.length
+		this.content &&
+		this.content.n === this.chapter &&
+		this.topParagraph !== null &&
+		this.topParagraph < this.paragraphs.length
 			? { chapter: this.content.n, paragraph: this.topParagraph }
 			: null
 	);
-	readonly herePosition = $derived.by(() => (this.here ? formatPosition(this.here.chapter, this.here.paragraph) : null));
+	readonly herePosition = $derived.by(() =>
+		this.here ? formatPosition(this.here.chapter, this.here.paragraph) : null
+	);
 	readonly hereBookmark = $derived.by(() => (this.herePosition ? this.bookmarks.at(this.herePosition) : null));
-	readonly canToggle = $derived.by(() => this.herePosition !== null && this.bookmarks.ready && !this.bookmarks.saving);
+	readonly canToggle = $derived.by(
+		() => this.herePosition !== null && this.bookmarks.ready && !this.bookmarks.saving
+	);
 	// A failed load leaves the button live: pressing it (or `b`) retries.
 	readonly bookmarksFailed = $derived.by(() => this.bookmarks.loadError !== '' && !this.bookmarks.loading);
-	readonly marked = $derived.by(() => (this.content ? bookmarkedParagraphs(this.bookmarks.items, this.content.n) : new Set<number>()));
+	readonly marked = $derived.by(() =>
+		this.content ? bookmarkedParagraphs(this.bookmarks.items, this.content.n) : new Set<number>()
+	);
 
 	readonly marks: ReaderHighlights;
 	readonly words: ReaderWords;
@@ -217,18 +246,36 @@ export class BookReader {
 	readonly hasDisplay = $derived.by(() => hasReadings(this.book?.language ?? '') || this.hasRuby);
 	readonly railTabs = $derived.by(() => [
 		{ id: 'contents' as const, label: t('reader.rail.contents'), icon: 'contents' as const },
-		{ id: 'bookmarks' as const, label: t('reader.bookmarks.title'), icon: 'bookmark' as const, alert: this.bookmarksFailed || this.bookmarks.error !== '' },
-		{ id: 'highlights' as const, label: t('reader.highlights.title'), icon: 'highlight' as const, alert: this.marks.failed || this.marks.list.error !== '' },
+		{
+			id: 'bookmarks' as const,
+			label: t('reader.bookmarks.title'),
+			icon: 'bookmark' as const,
+			alert: this.bookmarksFailed || this.bookmarks.error !== ''
+		},
+		{
+			id: 'highlights' as const,
+			label: t('reader.highlights.title'),
+			icon: 'highlight' as const,
+			alert: this.marks.failed || this.marks.list.error !== ''
+		},
 		{ id: 'words' as const, label: t('reader.words.title'), icon: 'words' as const },
-		...(this.hasDisplay ? [{ id: 'display' as const, label: t('reader.rail.display'), icon: 'display' as const }] : [])
+		...(this.hasDisplay
+			? [{ id: 'display' as const, label: t('reader.rail.display'), icon: 'display' as const }]
+			: [])
 	]);
 	// A stored tab the book does not have (Display on a plain-text book) shows Contents.
-	readonly activeTab = $derived.by(() => (this.railTabs.some((tab) => tab.id === this.rail.railState.tab) ? this.rail.railState.tab : 'contents'));
+	readonly activeTab = $derived.by(() =>
+		this.railTabs.some((tab) => tab.id === this.rail.railState.tab) ? this.rail.railState.tab : 'contents'
+	);
 	readonly railAlert = $derived.by(() => this.railTabs.some((tab) => tab.alert));
-	readonly contentsTitles = $derived.by(() => Array.from({ length: this.chapterCount }, (_, n) => this.chapterTitles[n]));
+	readonly contentsTitles = $derived.by(() =>
+		Array.from({ length: this.chapterCount }, (_, n) => this.chapterTitles[n])
+	);
 	// Heard even while the rail is collapsed or the drawer closed (a `b`
 	// press that failed, a list that could not load).
-	readonly bookmarkAlert = $derived.by(() => this.bookmarks.error || (this.bookmarksFailed ? this.bookmarks.loadError : ''));
+	readonly bookmarkAlert = $derived.by(
+		() => this.bookmarks.error || (this.bookmarksFailed ? this.bookmarks.loadError : '')
+	);
 
 	constructor(opts: BookReaderOptions) {
 		this.session = opts.session;
@@ -272,8 +319,16 @@ export class BookReader {
 			const loader = createLatestLoad(
 				async () => {
 					const data = await loadStudyHistory(session.study, wsId);
-					const schedules = scheduleIndex(data.cards, data.reviews, activeWeights(data), contextForData(session.zone, data, wsId).clock);
-					return { index: knownIndex(data.cards, (cardId) => schedules.get(cardId) ?? null, data.known), decks: data.decks };
+					const schedules = scheduleIndex(
+						data.cards,
+						data.reviews,
+						activeWeights(data),
+						contextForData(session.zone, data, wsId).clock
+					);
+					return {
+						index: knownIndex(data.cards, (cardId) => schedules.get(cardId) ?? null, data.known),
+						decks: data.decks
+					};
 				},
 				(v) => {
 					this.index = v.index;
@@ -305,8 +360,17 @@ export class BookReader {
 			}
 			const runs = this.paragraphs;
 			const key = `${this.id}:${this.content.n}:${this.variant}`;
-			untrack(() =>
-				void this.readings.run({ key, lang: this.book!.language, runs, start: this.topParagraph ?? 0, display: this.display.settings, index: this.index, want: this.wantOf() })
+			untrack(
+				() =>
+					void this.readings.run({
+						key,
+						lang: this.book!.language,
+						runs,
+						start: this.topParagraph ?? 0,
+						display: this.display.settings,
+						index: this.index,
+						want: this.wantOf()
+					})
 			);
 		});
 		$effect(() => {
@@ -327,7 +391,8 @@ export class BookReader {
 				if (this.display.settings.readings !== 'smart') return;
 				const target = e.target instanceof HTMLElement ? e.target : null;
 				const busy = highlightKeyBusy(target, document, inPopup(e.target));
-				if (!revealKey(e, { busy, matches: (ev) => this.shortcuts.matches('reader.reveal', ev, false) })) return;
+				if (!revealKey(e, { busy, matches: (ev) => this.shortcuts.matches('reader.reveal', ev, false) }))
+					return;
 				e.preventDefault();
 				this.reveal.toggleAll();
 			};
@@ -455,7 +520,14 @@ export class BookReader {
 				const target = e.target instanceof HTMLElement ? e.target : null;
 				// A focused or open listbox, menu or dialog owns the keys too.
 				const busy = isTextEntry(target) || inWidget(target, document);
-				if (!bookmarkKey(e, { typing: busy, popupOpen, matches: (ev) => this.shortcuts.matches('reader.bookmark', ev, false) })) return;
+				if (
+					!bookmarkKey(e, {
+						typing: busy,
+						popupOpen,
+						matches: (ev) => this.shortcuts.matches('reader.bookmark', ev, false)
+					})
+				)
+					return;
 				e.preventDefault();
 				this.toggleBookmark();
 			};
@@ -500,7 +572,18 @@ export class BookReader {
 
 	/** retryReadings runs the readings of the open chapter again (the "Try again" of a failed load). */
 	retryReadings = (key: string): void => {
-		untrack(() => void this.readings.run({ key, lang: this.book?.language ?? '', runs: this.paragraphs, start: this.topParagraph ?? 0, display: this.display.settings, index: this.index, want: this.wantOf() }));
+		untrack(
+			() =>
+				void this.readings.run({
+					key,
+					lang: this.book?.language ?? '',
+					runs: this.paragraphs,
+					start: this.topParagraph ?? 0,
+					display: this.display.settings,
+					index: this.index,
+					want: this.wantOf()
+				})
+		);
 	};
 
 	loadBook = async (bookId: number): Promise<void> => {
@@ -535,7 +618,8 @@ export class BookReader {
 		if (typeof CSS === 'undefined' || !('highlights' in CSS)) return;
 		const runs = place ? this.paragraphs[place.paragraph] : undefined;
 		const container = this.container;
-		const range = place && runs && container ? rangeForSpan(container, place.paragraph, runs, place.start, place.end) : null;
+		const range =
+			place && runs && container ? rangeForSpan(container, place.paragraph, runs, place.start, place.end) : null;
 		if (range) CSS.highlights.set(SOURCE_HIGHLIGHT, new Highlight(range));
 		else CSS.highlights.delete(SOURCE_HIGHLIGHT);
 	};

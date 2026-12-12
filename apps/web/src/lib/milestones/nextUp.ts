@@ -7,7 +7,14 @@ import type { LogTotals } from './reached';
 export type { LogTotals } from './reached';
 
 /** The families "next up" reads, in catalogue order. */
-const NEXT_FAMILIES = ['reviews', 'words-studied', 'streak', 'days-active', 'reading-hours', 'journal-entries'] as const;
+const NEXT_FAMILIES = [
+	'reviews',
+	'words-studied',
+	'streak',
+	'days-active',
+	'reading-hours',
+	'journal-entries'
+] as const;
 
 /** At most this many are next up. */
 export const NEXT_MAX = 3;
@@ -34,7 +41,14 @@ export function nextUp(totals: LogTotals, enabled: ReadonlySet<MilestoneFamily>)
 		const n = FAMILIES.find((f) => f.family === family)?.thresholds.find((t) => t * scale > value);
 		if (n === undefined) continue;
 		const threshold = n * scale;
-		out.push({ id: milestoneId(family, n), family, value, threshold, left: threshold - value, share: value / threshold });
+		out.push({
+			id: milestoneId(family, n),
+			family,
+			value,
+			threshold,
+			left: threshold - value,
+			share: value / threshold
+		});
 	}
 	// A stable sort keeps catalogue order among equal shares.
 	return out.sort((a, b) => b.share - a.share).slice(0, NEXT_MAX);

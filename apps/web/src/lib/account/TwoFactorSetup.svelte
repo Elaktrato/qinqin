@@ -71,7 +71,9 @@
 		if (busy) return;
 		busy = true;
 		error = '';
-		const proof = passkeyConfirmation ? { passkeyConfirmation } : { password, ...(askRecovery ? { code: recoveryCode.trim() } : {}) };
+		const proof = passkeyConfirmation
+			? { passkeyConfirmation }
+			: { password, ...(askRecovery ? { code: recoveryCode.trim() } : {}) };
 		try {
 			setup = await totpSetup(forced ? {} : proof);
 			password = recoveryCode = '';
@@ -95,7 +97,10 @@
 			await go('codes');
 		} catch (err) {
 			const body = apiErrorBody(err);
-			error = body?.error === 'setup_expired' ? t('account.setup.expired') : fail(err, t('account.verify.checkFailed'));
+			error =
+				body?.error === 'setup_expired'
+					? t('account.setup.expired')
+					: fail(err, t('account.verify.checkFailed'));
 			if (body?.error === 'setup_expired') await go('choose');
 		} finally {
 			busy = false;
@@ -159,12 +164,22 @@
 		<p class="lead">{t('account.setup.pick')}</p>
 		<div class="choices">
 			{#if choices.totp}
-				<Row label={t('account.setup.app')} sub={t('account.setup.appHint')} onclick={() => (forced ? startTotp() : go('password'))} chevron />
+				<Row
+					label={t('account.setup.app')}
+					sub={t('account.setup.appHint')}
+					onclick={() => (forced ? startTotp() : go('password'))}
+					chevron
+				/>
 			{:else if choices.totpWhy}
 				<p class="hint">{choices.totpWhy}</p>
 			{/if}
 			{#if choices.email}
-				<Row label={t('account.setup.email')} sub={t('account.setup.emailHint')} onclick={() => go('email')} chevron />
+				<Row
+					label={t('account.setup.email')}
+					sub={t('account.setup.emailHint')}
+					onclick={() => go('email')}
+					chevron
+				/>
 			{:else if options}
 				<p class="hint">{choices.emailWhy}</p>
 			{/if}
@@ -173,15 +188,19 @@
 	{:else if step === 'password'}
 		<h2 tabindex="-1" bind:this={heading}>{t('account.setup.confirmPassword')}</h2>
 		<form onsubmit={startTotp}>
-			<PasswordField label={t('account.field.password')} name="password" autocomplete="current-password" bind:value={password} required />
+			<PasswordField
+				label={t('account.field.password')}
+				name="password"
+				autocomplete="current-password"
+				bind:value={password}
+				required
+			/>
 			{#if askRecovery}
 				<Field label={t('account.otp.recoveryCode')} name="code" autocomplete="off" bind:value={recoveryCode} />
 				<PasskeyConfirm disabled={busy} onconfirmed={(c) => startTotp(null, c)} />
 			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<Button type="submit" variant="primary" busy={busy} disabled={!password}
-				>{t('common.action.continue')}</Button
-			>
+			<Button type="submit" variant="primary" {busy} disabled={!password}>{t('common.action.continue')}</Button>
 			<Button variant="plain" onclick={() => go('choose')}>{t('common.action.back')}</Button>
 		</form>
 	{:else if step === 'scan' && setup}
@@ -192,16 +211,24 @@
 				<p>{t('account.setup.scanStep1')}</p>
 				<p>{t('account.setup.scanStep2')}</p>
 				<p><code class="secret" data-testid="secret">{groupSecret(setup.secret)}</code></p>
-				<Button variant="plain" onclick={copySecret}>{copied ? t('common.action.copied') : t('common.action.copy')}</Button>
+				<Button variant="plain" onclick={copySecret}>
+					{copied ? t('common.action.copied') : t('common.action.copy')}
+				</Button>
 			</div>
 		</div>
 		<form onsubmit={confirm}>
 			<p class="step">{t('account.setup.scanStep3')}</p>
-			<OtpField label={attrs.label} name="code" bind:value={code} clean={(el, composing) => reconcileOtp(el, 'totp', composing)} required />
+			<OtpField
+				label={attrs.label}
+				name="code"
+				bind:value={code}
+				clean={(el, composing) => reconcileOtp(el, 'totp', composing)}
+				required
+			/>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<Button type="submit" variant="primary" wide busy={busy} disabled={!otpComplete(code, 'totp')}
-				>{t('account.setup.turnOn')}</Button
-			>
+			<Button type="submit" variant="primary" wide {busy} disabled={!otpComplete(code, 'totp')}>
+				{t('account.setup.turnOn')}
+			</Button>
 		</form>
 	{:else if step === 'codes'}
 		<RecoveryCodes codes={recovery} {site} oncontinue={finish} />
@@ -217,16 +244,24 @@
 			/>
 		{:else if emailReady}
 			<p>
-				<Msg key="account.setup.codesGoTo" args={{ address: app.auth.user?.email ?? '' }}>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg>
+				<Msg key="account.setup.codesGoTo" args={{ address: app.auth.user?.email ?? '' }}>
+					{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
+				</Msg>
 			</p>
 			<form onsubmit={enableEmail}>
 				{#if !forced}
-					<PasswordField label={t('account.field.password')} name="password" autocomplete="current-password" bind:value={password} required />
+					<PasswordField
+						label={t('account.field.password')}
+						name="password"
+						autocomplete="current-password"
+						bind:value={password}
+						required
+					/>
 				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
-				<Button type="submit" variant="primary" busy={busy} disabled={!forced && !password}
-					>{t('account.setup.turnOnEmail')}</Button
-				>
+				<Button type="submit" variant="primary" {busy} disabled={!forced && !password}>
+					{t('account.setup.turnOnEmail')}
+				</Button>
 				<Button variant="plain" onclick={() => go('choose')}>{t('common.action.back')}</Button>
 			</form>
 		{:else if verifying}
@@ -249,10 +284,16 @@
 					required
 				/>
 				{#if !forced}
-					<PasswordField label={t('account.field.password')} name="password" autocomplete="current-password" bind:value={password} required />
+					<PasswordField
+						label={t('account.field.password')}
+						name="password"
+						autocomplete="current-password"
+						bind:value={password}
+						required
+					/>
 				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
-				<Button type="submit" variant="primary" busy={busy}>{t('account.setup.sendCode')}</Button>
+				<Button type="submit" variant="primary" {busy}>{t('account.setup.sendCode')}</Button>
 				<Button variant="plain" onclick={() => go('choose')}>{t('common.action.back')}</Button>
 			</form>
 		{/if}

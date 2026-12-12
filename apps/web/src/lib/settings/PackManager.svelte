@@ -101,7 +101,10 @@
 	const filesMissing = $derived(available.filter((p) => p.filesMissing).map((p) => p.id));
 
 	const groups = $derived(groupPacks(packs));
-	const tabs = $derived([{ id: 'all', label: t('packs.tab.all') }, ...groups.map((g) => ({ id: g.type, label: g.label }))]);
+	const tabs = $derived([
+		{ id: 'all', label: t('packs.tab.all') },
+		...groups.map((g) => ({ id: g.type, label: g.label }))
+	]);
 	const shown = $derived(tab === 'all' ? groups : groups.filter((g) => g.type === tab));
 	const checking = $derived(phase === 'uploading' && progress.total > 0 && progress.loaded >= progress.total);
 	const caution = $derived(staged ? licenceCaution(staged.manifest.license) : null);
@@ -207,9 +210,15 @@
 		importProgress = undefined;
 		poll = new AbortController();
 		try {
-			const result = await waitForImport(token, { signal: poll.signal, onStatus: (s) => (importProgress = s.progress) });
+			const result = await waitForImport(token, {
+				signal: poll.signal,
+				onStatus: (s) => (importProgress = s.progress)
+			});
 			if (result.status === 'done') {
-				notice = t('packs.installed', { name: manifest.name, summary: result.summary ?? t('packs.installedDone') });
+				notice = t('packs.installed', {
+					name: manifest.name,
+					summary: result.summary ?? t('packs.installedDone')
+				});
 				if (result.warning) error = result.warning;
 				await load();
 				onchange?.();
@@ -260,6 +269,7 @@
 		return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
 	}
 </script>
+
 <div class="packs">
 	{#if notice}<p class="notice" role="status">{notice}</p>{/if}
 	{#if error}
@@ -298,22 +308,37 @@
 								<li>
 									<Row
 										label={pack.name || pack.packId}
-										sub={[pack.packId, ...packLanguages(pack).map((l) => languageLabel(l))].join(' · ')}
-										value={[pack.version, pack.updatedAt ? fmtDate(pack.updatedAt) : ''].filter(Boolean).join(' · ')}
+										sub={[pack.packId, ...packLanguages(pack).map((l) => languageLabel(l))].join(
+											' · '
+										)}
+										value={[pack.version, pack.updatedAt ? fmtDate(pack.updatedAt) : '']
+											.filter(Boolean)
+											.join(' · ')}
 									/>
 									<p class:unrecorded={!lic.recorded}>
-										{#if lic.recorded}<span class="label">{t('packs.list.licence', { label: licenceLabel() })}</span> {/if}{lic.text}
+										{#if lic.recorded}<span class="label">
+												{t('packs.list.licence', { label: licenceLabel() })}
+											</span>
+										{/if}{lic.text}
 									</p>
 									{#if pack.attribution}
-										<p><span class="label">{t('packs.list.attribution')}</span> {pack.attribution}</p>
+										<p>
+											<span class="label">{t('packs.list.attribution')}</span>
+											{pack.attribution}
+										</p>
 									{/if}
 									{#if pack.type === 'speech' && filesMissing.includes(pack.packId)}
 										<p class="caution">{t('packs.list.filesMissing')}</p>
 									{/if}
 									{#each packagesOf(pack, catalogue?.packages ?? []) as row (row.id)}
 										{@const line = packageLine(row)}
-										<p class="package"><span class="label">{t('packs.list.package')}</span> {line.text}</p>
-										{#if line.error}<p class="error package-error">{t('packs.list.buildFailed', { error: line.error })}</p>{/if}
+										<p class="package">
+											<span class="label">{t('packs.list.package')}</span>
+											{line.text}
+										</p>
+										{#if line.error}<p class="error package-error">
+												{t('packs.list.buildFailed', { error: line.error })}
+											</p>{/if}
 									{/each}
 									<div class="end">
 										<Button
@@ -344,17 +369,32 @@
 
 	<section aria-labelledby="packs-upload">
 		<SectionHeading text={t('packs.upload.title')} id="packs-upload" />
-		<form class="install" onsubmit={(event) => { event.preventDefault(); void startUpload(); }}>
+		<form
+			class="install"
+			onsubmit={(event) => {
+				event.preventDefault();
+				void startUpload();
+			}}
+		>
 			<label class="file">
 				<span>{t('packs.upload.file')}</span>
-				<input bind:this={fileInput} type="file" accept=".zip,application/zip" onchange={pick} disabled={phase !== 'idle'} />
+				<input
+					bind:this={fileInput}
+					type="file"
+					accept=".zip,application/zip"
+					onchange={pick}
+					disabled={phase !== 'idle'}
+				/>
 			</label>
 			<Select
 				label={t('packs.upload.language')}
 				bind:value={language}
 				disabled={phase !== 'idle'}
 				hint={t('packs.upload.languageHint')}
-				options={[{ value: '', label: t('packs.upload.languageFromFile') }, ...languages.map((code) => ({ value: code, label: languageLabel(code) }))]}
+				options={[
+					{ value: '', label: t('packs.upload.languageFromFile') },
+					...languages.map((code) => ({ value: code, label: languageLabel(code) }))
+				]}
 			/>
 			<Button type="submit" variant={staged ? 'secondary' : 'primary'} disabled={!file || phase !== 'idle'}>
 				{t('packs.upload.submit')}
@@ -368,7 +408,11 @@
 					<progress aria-label={t('packs.upload.checkingLabel')}></progress>
 				{:else}
 					<p>{t('packs.upload.progress', { progress: progressText(progress) })}</p>
-					<progress max={progress.total || 1} value={progress.loaded} aria-label={t('packs.upload.progressLabel')}></progress>
+					<progress
+						max={progress.total || 1}
+						value={progress.loaded}
+						aria-label={t('packs.upload.progressLabel')}
+					></progress>
 				{/if}
 				<Button variant="plain" onclick={cancelUpload}>{t('common.action.cancel')}</Button>
 			</div>
@@ -385,7 +429,12 @@
 				<li><Row label={t('packs.review.version')} value={staged.manifest.version} /></li>
 				<li><Row label={t('packs.review.type')} value={staged.manifest.type} /></li>
 				{#if staged.manifest.languages?.length}
-					<li><Row label={t('packs.review.languages')} value={staged.manifest.languages.map((l) => languageLabel(l)).join(', ')} /></li>
+					<li>
+						<Row
+							label={t('packs.review.languages')}
+							value={staged.manifest.languages.map((l) => languageLabel(l)).join(', ')}
+						/>
+					</li>
 				{:else if staged.manifest.language}
 					<li><Row label={t('packs.review.language')} value={languageLabel(staged.manifest.language)} /></li>
 				{/if}
@@ -395,7 +444,10 @@
 			<!-- Panel raised: the licence text under review, read as one object (#106). -->
 			<div class="licence"><Panel raised>{staged.manifest.license}</Panel></div>
 			{#if staged.manifest.notice}
-				<p class="notice-text"><span class="label">{t('packs.review.notice')}</span> {staged.manifest.notice}</p>
+				<p class="notice-text">
+					<span class="label">{t('packs.review.notice')}</span>
+					{staged.manifest.notice}
+				</p>
 			{/if}
 			{#if staged.themes?.length}
 				<!-- A theme pack: the measured contrast of every theme (reported, never enforced). -->
@@ -446,14 +498,20 @@
 				{t('packs.review.install')}
 			</Button>
 			<div class="end">
-				<Button variant="plain" tone="muted" onclick={discard} disabled={phase !== 'review'}>{t('packs.review.discard')}</Button>
+				<Button variant="plain" tone="muted" onclick={discard} disabled={phase !== 'review'}>
+					{t('packs.review.discard')}
+				</Button>
 			</div>
 			{#if phase === 'importing'}
 				<div class="progress" role="status">
 					<p>{t('packs.review.importing')}</p>
 					{#if importProgress && importProgress.total > 0}
 						<p>{importProgressText(importProgress)}</p>
-						<progress max={importProgress.total} value={importProgress.done} aria-label={t('packs.review.importingLabel')}></progress>
+						<progress
+							max={importProgress.total}
+							value={importProgress.done}
+							aria-label={t('packs.review.importingLabel')}
+						></progress>
 					{:else}
 						<progress aria-label={t('packs.review.importingLabel')}></progress>
 					{/if}

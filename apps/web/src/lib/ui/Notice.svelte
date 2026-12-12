@@ -10,8 +10,12 @@
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons/lucide';
 
-	let { title, text, icon = 'offline', children }: { title: string; text?: string; icon?: IconName; children?: Snippet } =
-		$props();
+	let {
+		title,
+		text,
+		icon = 'offline',
+		children
+	}: { title: string; text?: string; icon?: IconName; children?: Snippet } = $props();
 </script>
 
 <div class="notice" role="status">

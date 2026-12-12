@@ -2,7 +2,12 @@
 	// The server defaults of the permissions (#319): what people in no group may do, and what a group set to
 	// "server default" gives. All allowed out of the box.
 	import { onMount } from 'svelte';
-	import { adminPermissions, setPermissionDefaults, type AdminPermissions, type PermissionKey } from '#lib/api/permissions.ts';
+	import {
+		adminPermissions,
+		setPermissionDefaults,
+		type AdminPermissions,
+		type PermissionKey
+	} from '#lib/api/permissions.ts';
 	import { PermissionsForm } from '#lib/groups/permissionsForm.svelte.ts';
 	import { defaultRows } from '#lib/groups/permissionsView.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -27,7 +32,13 @@
 	<ul class="rows">
 		{#each rows as row (row.key)}
 			<li>
-				<SwitchRow label={row.label} sub={row.hint} checked={form.shown(row.key, row.allowed)} disabled={form.busy} onchange={(on) => toggle(row.key, on)} />
+				<SwitchRow
+					label={row.label}
+					sub={row.hint}
+					checked={form.shown(row.key, row.allowed)}
+					disabled={form.busy}
+					onchange={(on) => toggle(row.key, on)}
+				/>
 			</li>
 		{/each}
 	</ul>
@@ -40,7 +51,6 @@
 		padding: 0;
 		display: grid;
 	}
-
 
 	.muted {
 		color: var(--readable-muted);

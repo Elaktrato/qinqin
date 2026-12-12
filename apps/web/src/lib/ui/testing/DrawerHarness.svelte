@@ -1,7 +1,11 @@
 <script lang="ts">
 	// Test harness: an opener and a Drawer with two links and a button.
 	import Drawer from '../Drawer.svelte';
-	let { onclose = () => {}, initialFocus, dir }: { onclose?: () => void; initialFocus?: string; dir?: 'rtl' } = $props();
+	let {
+		onclose = () => {},
+		initialFocus,
+		dir
+	}: { onclose?: () => void; initialFocus?: string; dir?: 'rtl' } = $props();
 	let open = $state(false);
 </script>
 

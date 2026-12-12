@@ -75,7 +75,9 @@ describe('nextDue', () => {
 			buried: '2026-12-05T11:00:00Z'
 		};
 		const cards = [
-			...Object.keys(due).filter((id) => id !== 'suspended' && id !== 'buried').map((id) => card(id)),
+			...Object.keys(due)
+				.filter((id) => id !== 'suspended' && id !== 'buried')
+				.map((id) => card(id)),
 			card('suspended', { suspended: { at: '2026-12-01T00:00:00Z', reason: 'manual' } }),
 			card('buried', { buried: { day: '2026-12-05' } }),
 			card('never')

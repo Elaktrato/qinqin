@@ -24,7 +24,9 @@ export function parsePracticeConfig(raw: unknown): PracticeConfig | null {
 	if (!isRecord(raw) || !('size' in raw)) return null;
 	if (raw.type === 'focus') {
 		const source = FOCUS_SOURCES.find((s) => s === raw.source);
-		return source !== undefined && validFocusSize(source, raw.size) ? { type: 'focus', source, size: raw.size } : null;
+		return source !== undefined && validFocusSize(source, raw.size)
+			? { type: 'focus', source, size: raw.size }
+			: null;
 	}
 	if (!validPracticeSize(raw.size)) return null;
 	const size = raw.size;
@@ -33,7 +35,8 @@ export function parsePracticeConfig(raw: unknown): PracticeConfig | null {
 	}
 	if (raw.type !== 'cram') return null;
 	if (raw.source === 'setup' || raw.source === 'cards') return { type: 'cram', source: raw.source, size };
-	if (raw.source === 'failed' && validPracticeDays(raw.days)) return { type: 'cram', source: 'failed', days: raw.days, size };
+	if (raw.source === 'failed' && validPracticeDays(raw.days))
+		return { type: 'cram', source: 'failed', days: raw.days, size };
 	return null;
 }
 
@@ -58,7 +61,10 @@ export function focusRequestOf(config: StudySessionConfig): FocusRequest | null 
  * level's entries) and card types, or the session's card ids; null without
  * a practice member.
  */
-export function practiceRequestOf(config: StudySessionConfig, levelEntryIds: readonly number[]): PracticeRequest | null {
+export function practiceRequestOf(
+	config: StudySessionConfig,
+	levelEntryIds: readonly number[]
+): PracticeRequest | null {
 	const practice = config.practice;
 	if (practice === undefined || practice.type === 'focus') return null;
 	if (practice.type === 'cram' && practice.source === 'cards') {
@@ -67,7 +73,8 @@ export function practiceRequestOf(config: StudySessionConfig, levelEntryIds: rea
 	const scope = config.mode === 'levels' ? { entryIds: [...levelEntryIds] } : { deckIds: [...config.deckIds] };
 	const kinds = CARD_KINDS.filter((kind): kind is StudyCardKind => config.cardTypes.includes(kind));
 	if (practice.type === 'ahead') return { type: 'ahead', days: practice.days, scope, kinds, size: practice.size };
-	if (practice.source === 'failed') return { type: 'cram', source: 'failed', days: practice.days, scope, kinds, size: practice.size };
+	if (practice.source === 'failed')
+		return { type: 'cram', source: 'failed', days: practice.days, scope, kinds, size: practice.size };
 	return { type: 'cram', source: 'setup', scope, kinds, size: practice.size };
 }
 

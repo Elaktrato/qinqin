@@ -11,7 +11,13 @@ import { addCards } from '../support/study';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('an importer rates and comments on a shared deck; its author replies', async ({ page, browser, baseURL, admin, learner }) => {
+test('an importer rates and comments on a shared deck; its author replies', async ({
+	page,
+	browser,
+	baseURL,
+	admin,
+	learner
+}) => {
 	const tag = randomBytes(3).toString('hex');
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
 	const published = await learner.api.post<{ deck: { id: number } }>('/api/shared-decks', {
@@ -27,7 +33,11 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 	const username = `rin-${tag}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
-	const login = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+	const login = await fetch(`${baseURL}/api/auth/login`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ username, password })
+	});
 	const rin = new Api(baseURL!, ((await login.json()) as { token: string }).token);
 	await rin.post('/api/workspaces', { language: 'ja', name: '日本語' });
 	await rin.post(`/api/shared-decks/${id}/import`);
@@ -41,7 +51,9 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 	await rinPage.goto(`/flashcards/shared/${id}`);
 	const stars = rinPage.getByRole('radiogroup', { name: msg('flashcards.shared.rating.yours') });
 	await stars.getByRole('radio', { name: msg('flashcards.shared.rating.star', { count: 4 }) }).click();
-	await expect(rinPage.getByText(msg('flashcards.shared.rating.count', { count: 1 }), { exact: false })).toBeVisible();
+	await expect(
+		rinPage.getByText(msg('flashcards.shared.rating.count', { count: 1 }), { exact: false })
+	).toBeVisible();
 	const text = `Clear and short ${tag}`;
 	await rinPage.getByRole('button', { name: msg('flashcards.shared.comments.write') }).click();
 	const box = rinPage.getByRole('textbox', { name: msg('flashcards.shared.comments.label') });
@@ -57,7 +69,9 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 
 	// The author sees the rating and replies; the list sorts by rating.
 	await page.goto(`/flashcards/shared/${id}`);
-	await expect(page.getByRole('img', { name: msg('flashcards.shared.rating.summary', { average: 4 }) })).toBeVisible();
+	await expect(
+		page.getByRole('img', { name: msg('flashcards.shared.rating.summary', { average: 4 }) })
+	).toBeVisible();
 	await expect(page.getByText(text)).toBeVisible();
 	await page.getByRole('button', { name: msg('flashcards.shared.comments.reply') }).click();
 	const reply = page.getByRole('textbox', { name: msg('flashcards.shared.comments.replyLabel') });

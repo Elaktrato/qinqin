@@ -5,11 +5,18 @@ import { isRowItem, itemKey, type EventItem, type OutboxItem, type RowItem } fro
 import fixtureV4 from '../../../../../docs/contracts/pwa/outbox-v4.json';
 import { OUTBOX_DB, OUTBOX_KEY_V2, createOutboxStore } from './outboxStore';
 
-function item(id: string, userId: number | null = 1, queuedAt = "2026-11-25T08:00:00.000Z"): EventItem {
+function item(id: string, userId: number | null = 1, queuedAt = '2026-11-25T08:00:00.000Z'): EventItem {
 	return {
 		userId,
 		queuedAt,
-		event: { id, workspaceId: 7, device: 'web', ts: queuedAt, type: 'review', payload: { cardId: 'c', mode: 'vocab', grade: 3 } }
+		event: {
+			id,
+			workspaceId: 7,
+			device: 'web',
+			ts: queuedAt,
+			type: 'review',
+			payload: { cardId: 'c', mode: 'vocab', grade: 3 }
+		}
 	};
 }
 
@@ -246,6 +253,10 @@ describe('the contract fixture (docs/contracts/pwa/outbox-v4.json)', () => {
 		const row = fixtureV4.order.cases[0].items[2] as unknown as RowItem;
 		await store.put(row);
 		await store.put(item('E1'));
-		expect(createOutboxStore({ indexedDB: null, local: () => local }).items().map(itemKey)).toEqual([row.row.key, 'E1']);
+		expect(
+			createOutboxStore({ indexedDB: null, local: () => local })
+				.items()
+				.map(itemKey)
+		).toEqual([row.row.key, 'E1']);
 	});
 });

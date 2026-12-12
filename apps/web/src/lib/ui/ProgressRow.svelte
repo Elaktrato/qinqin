@@ -47,9 +47,17 @@
 			<span class="value">{valueText}</span>
 		</span>
 		{#if sub}<span class="sub">{sub}</span>{/if}
-		<span class="track" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={top} aria-valuenow={v} aria-valuetext={valueText}
-			><span class="fill" class:done style:width="{pct}%"></span></span
+		<span
+			class="track"
+			role="progressbar"
+			aria-label={label}
+			aria-valuemin={0}
+			aria-valuemax={top}
+			aria-valuenow={v}
+			aria-valuetext={valueText}
 		>
+			<span class="fill" class:done style:width="{pct}%"></span>
+		</span>
 	</span>
 {/snippet}
 

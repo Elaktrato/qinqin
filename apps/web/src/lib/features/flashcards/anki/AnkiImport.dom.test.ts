@@ -13,7 +13,10 @@ vi.mock('#lib/api/ankiImport.ts', async (importOriginal) => ({
 }));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
-	getStudyData: vi.fn(async () => ({ decks: [{ id: 'd1', name: 'Mine', createdAt: '2026-01-01T00:00:00Z' }], cards: [] }))
+	getStudyData: vi.fn(async () => ({
+		decks: [{ id: 'd1', name: 'Mine', createdAt: '2026-01-01T00:00:00Z' }],
+		cards: []
+	}))
 }));
 
 import { previewAnkiImport, runAnkiImport, type AnkiPreview, type AnkiResult } from '#lib/api/ankiImport.ts';
@@ -73,7 +76,10 @@ describe('the Anki import screen', () => {
 		const word = screen.getAllByLabelText('Word')[0] as HTMLSelectElement;
 		await fireEvent.change(word, { target: { value: '2' } });
 		await waitFor(() => expect(previewAnkiImport).toHaveBeenCalledTimes(2));
-		expect(vi.mocked(previewAnkiImport).mock.calls[1][1].mappings['1700000000001']).toEqual({ written: 2, reading: 1 });
+		expect(vi.mocked(previewAnkiImport).mock.calls[1][1].mappings['1700000000001']).toEqual({
+			written: 2,
+			reading: 1
+		});
 		await screen.findByRole('button', { name: 'Import 3 words' });
 		await fireEvent.change(screen.getByLabelText('Put the cards into'), { target: { value: 'd1' } });
 		await waitFor(() => expect(previewAnkiImport).toHaveBeenCalledTimes(3));
@@ -86,16 +92,23 @@ describe('the Anki import screen', () => {
 	});
 
 	it('names a refusal with the catalogue text and checks the size before sending', async () => {
-		vi.mocked(previewAnkiImport).mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'anki_import_unreadable', message: 'x' })));
+		vi.mocked(previewAnkiImport).mockRejectedValue(
+			new ApiError(422, JSON.stringify({ error: 'anki_import_unreadable', message: 'x' }))
+		);
 		render(AnkiImport, { context: ctx.context });
 		choose();
 		expect((await screen.findByRole('alert')).textContent).toBe('This file could not be read as an Anki export.');
 		cleanup();
 		render(AnkiImport, { context: ctx.context });
 		const input = document.querySelector('input[type="file"]') as HTMLInputElement;
-		Object.defineProperty(input, 'files', { value: [{ name: 'big.apkg', size: 200 * 1024 * 1024 }], configurable: true });
+		Object.defineProperty(input, 'files', {
+			value: [{ name: 'big.apkg', size: 200 * 1024 * 1024 }],
+			configurable: true
+		});
 		await fireEvent.change(input);
-		expect((await screen.findByRole('alert')).textContent).toBe('This file is larger than 128 MiB. In Anki, export it without media.');
+		expect((await screen.findByRole('alert')).textContent).toBe(
+			'This file is larger than 128 MiB. In Anki, export it without media.'
+		);
 	});
 
 	it('cannot import when nothing matched', async () => {

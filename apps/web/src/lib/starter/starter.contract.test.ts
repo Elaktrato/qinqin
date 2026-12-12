@@ -48,7 +48,11 @@ describe('starter contract: what each stage shows', () => {
 describe('starter contract: histories', () => {
 	for (const h of fixture.histories) {
 		it(h.name, () => {
-			const got = replayStarter(h.profile as StarterProfile, { usuallyKana: 'usuallyKana' in h && h.usuallyKana === true }, toReviews(h.reviews));
+			const got = replayStarter(
+				h.profile as StarterProfile,
+				{ usuallyKana: 'usuallyKana' in h && h.usuallyKana === true },
+				toReviews(h.reviews)
+			);
 			expect(got).toEqual(h.expect);
 		});
 	}

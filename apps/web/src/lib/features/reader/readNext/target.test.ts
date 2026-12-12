@@ -2,7 +2,16 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/readnext/target.json';
 import settingsFixture from '../../../../../../../docs/contracts/settings/workspace-settings.json';
-import { READ_NEXT_KEY, TARGET_DEFAULT, TARGET_MAX, TARGET_MIN, TARGETS, oneNewWordIn, readTarget, targetPatch } from './target';
+import {
+	READ_NEXT_KEY,
+	TARGET_DEFAULT,
+	TARGET_MAX,
+	TARGET_MIN,
+	TARGETS,
+	oneNewWordIn,
+	readTarget,
+	targetPatch
+} from './target';
 
 describe('read next target (contract)', () => {
 	it('uses the fixture key and bounds', () => {

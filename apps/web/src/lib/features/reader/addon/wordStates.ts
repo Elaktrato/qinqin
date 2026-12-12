@@ -14,7 +14,12 @@ import { stateLineText } from '../wordsPanel';
 /** loadStateLine: the state line of an entry in workspace `ws`, from its study history now. */
 export async function loadStateLine(session: Session, ws: number): Promise<(entryId: number) => string> {
 	const data = await loadStudyHistory(session.study, ws);
-	const schedules = scheduleIndex(data.cards, data.reviews, activeWeights(data), contextForData(session.zone, data, ws).clock);
+	const schedules = scheduleIndex(
+		data.cards,
+		data.reviews,
+		activeWeights(data),
+		contextForData(session.zone, data, ws).clock
+	);
 	const index = knownIndex(data.cards, (cardId) => schedules.get(cardId) ?? null, data.known);
 	const settings = session.workspaces.list.find((w) => w.id === ws)?.settings ?? null;
 	const threshold = parseDisplay(settings as Record<string, unknown> | null, null).smartThreshold;

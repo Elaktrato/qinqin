@@ -33,7 +33,16 @@ export interface LanguageProfile {
 }
 
 const ALL_PRACTICE: readonly PracticeMode[] = ['decks', 'levels', 'characterMap'];
-const PLAIN_KINDS: readonly StudyCardKind[] = ['vocab', 'sentence', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking'];
+const PLAIN_KINDS: readonly StudyCardKind[] = [
+	'vocab',
+	'sentence',
+	'reverse',
+	'cloze',
+	'read',
+	'listening',
+	'dictation',
+	'speaking'
+];
 
 /** The profiles in the fixture's order; the fallback is last. */
 export const PROFILES: readonly LanguageProfile[] = [
@@ -47,7 +56,18 @@ export const PROFILES: readonly LanguageProfile[] = [
 		strokes: true,
 		kana: false,
 		variants: true,
-		cardKinds: ['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking'],
+		cardKinds: [
+			'vocab',
+			'sentence',
+			'writing',
+			'tone',
+			'reverse',
+			'cloze',
+			'read',
+			'listening',
+			'dictation',
+			'speaking'
+		],
 		practiceModes: ALL_PRACTICE,
 		writingSystems: []
 	},

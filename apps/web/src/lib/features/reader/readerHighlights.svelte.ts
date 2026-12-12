@@ -107,16 +107,19 @@ export class ReaderHighlights {
 	constructor(reader: BookReader) {
 		this.#r = reader;
 		const r = reader;
-		const self = this;
+		// The getters below are the highlighter's own; these read the class's state.
+		const lastColor = () => this.lastColor;
+		const listReady = () => this.list.ready;
+		const notice = () => this.notice;
 		this.highlighter = {
 			get color() {
-				return self.lastColor;
+				return lastColor();
 			},
 			get ready() {
-				return self.list.ready;
+				return listReady();
 			},
 			get notice() {
-				return self.notice;
+				return notice();
 			},
 			pick: (color) => void this.highlightSelection(this.actionTarget(), color, false),
 			note: () => void this.highlightSelection(this.actionTarget(), this.lastColor, true),
@@ -147,7 +150,8 @@ export class ReaderHighlights {
 			const onKey = (e: KeyboardEvent): void => {
 				const target = e.target instanceof HTMLElement ? e.target : null;
 				const busy = highlightKeyBusy(target, document, inPopup(e.target));
-				if (!highlightKey(e, { busy, matches: (ev) => r.shortcuts.matches('reader.highlight', ev, false) })) return;
+				if (!highlightKey(e, { busy, matches: (ev) => r.shortcuts.matches('reader.highlight', ev, false) }))
+					return;
 				const span =
 					r.lookup.currentSelection() ?? (r.lookup.info?.mode === 'selection' ? this.actionTarget() : null);
 				if (!span) return;
@@ -231,7 +235,9 @@ export class ReaderHighlights {
 		}
 		const container = this.#r.container;
 		const paragraph =
-			container && this.#r.content?.n === closing.place.chapter ? paragraphElement(container, closing.place.paragraph) : null;
+			container && this.#r.content?.n === closing.place.chapter
+				? paragraphElement(container, closing.place.paragraph)
+				: null;
 		if (paragraph) focusQuietly(paragraph);
 	};
 
@@ -251,7 +257,8 @@ export class ReaderHighlights {
 			this.tell(overlapNotice());
 			this.#r.lookup.close();
 			const existing = this.list.get(failure.id);
-			const carried = draft.trim() && existing ? (existing.note ? `${existing.note}\n${draft}` : draft) : undefined;
+			const carried =
+				draft.trim() && existing ? (existing.note ? `${existing.note}\n${draft}` : draft) : undefined;
 			await this.openEditor(failure.id, { focusNote: withNote, notice: overlapNotice(), initialNote: carried });
 			return;
 		}
@@ -317,7 +324,10 @@ export class ReaderHighlights {
 			}
 			this.tell(plan.exact ? '' : overlapNotice());
 			this.#r.lookup.close();
-			await this.openEditor(plan.highlight.id, { focusNote: withNote, notice: plan.exact ? '' : overlapNotice() });
+			await this.openEditor(plan.highlight.id, {
+				focusNote: withNote,
+				notice: plan.exact ? '' : overlapNotice()
+			});
 			return;
 		}
 		this.rememberColor(color);
@@ -330,14 +340,17 @@ export class ReaderHighlights {
 			// (a temporary id until it is saved; the editor follows it).
 			this.#r.lookup.close();
 			const temp = highlights.items.find(
-				(h) => h.id < 0 && h.chapter === body.chapter && h.paragraph === body.paragraph && h.start === body.start
+				(h) =>
+					h.id < 0 && h.chapter === body.chapter && h.paragraph === body.paragraph && h.start === body.start
 			);
-			if (temp) await this.openEditor(temp.id, { focusNote: true, notice: plan.clamped ? clampNotice() : '', body });
+			if (temp)
+				await this.openEditor(temp.id, { focusNote: true, notice: plan.clamped ? clampNotice() : '', body });
 			waitingKey = this.editor?.body === body ? this.editor.key : null;
 		}
 		const result = await adding;
 		if (!result.ok) await this.addRefused(result, waitingKey, withNote);
-		else if (!withNote) this.tell(plan.clamped ? clampNotice() : t('reader.highlights.added', { text: snippetAt(body.text, 30) }));
+		else if (!withNote)
+			this.tell(plan.clamped ? clampNotice() : t('reader.highlights.added', { text: snippetAt(body.text, 30) }));
 	};
 
 	editFromText = (hid: number, mark: HTMLElement): void => {

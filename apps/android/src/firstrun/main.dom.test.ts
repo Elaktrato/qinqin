@@ -25,7 +25,8 @@ vi.mock('@capacitor/app', () => ({ App: app }));
 import { inlineMessages, pickMessages } from './generate';
 
 // The page as build-first-run.mjs makes it: the web catalogue's first-run messages inlined (#405).
-const catalogue = (lang: string) => JSON.parse(readFileSync(join(process.cwd(), `../web/src/lib/i18n/messages/${lang}.json`), 'utf8'));
+const catalogue = (lang: string) =>
+	JSON.parse(readFileSync(join(process.cwd(), `../web/src/lib/i18n/messages/${lang}.json`), 'utf8'));
 const messages = pickMessages({ en: catalogue('en'), de: catalogue('de'), ja: catalogue('ja') });
 const page = inlineMessages(readFileSync(join(process.cwd(), 'src/firstrun/index.html'), 'utf8'), messages);
 const answer = { app: 'qinqin', version: '0.7.0', contract: 2, bridge: { level: 1, features: [] } };
@@ -96,7 +97,9 @@ describe('first-run screen', () => {
 		await enter('http://10.0.2.2:8085');
 		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
 		expect(text('notes')).toMatch(/plain HTTP/i);
-		expect(text('notes')).toContain('Offline use needs https: over plain http the app works only while it reaches the server.');
+		expect(text('notes')).toContain(
+			'Offline use needs https: over plain http the app works only while it reaches the server.'
+		);
 	});
 
 	it('a saved plain http address says on the first screen that offline use needs https (#455)', async () => {
@@ -146,7 +149,11 @@ describe('first-run screen', () => {
 	});
 
 	it('warns when the app is older than the server expects', async () => {
-		http.get.mockResolvedValue({ status: 200, url: 'https://q.example.org/api/version', data: { ...answer, bridge: { level: 2, features: ['secure-storage'] } } });
+		http.get.mockResolvedValue({
+			status: 200,
+			url: 'https://q.example.org/api/version',
+			data: { ...answer, bridge: { level: 2, features: ['secure-storage'] } }
+		});
 		await load();
 		await enter('https://q.example.org');
 		await vi.waitFor(() => expect(text('notes')).toContain('older than the server expects'));
@@ -157,7 +164,9 @@ describe('first-run screen', () => {
 	it('fills the form with the server used last', async () => {
 		shell.getServer.mockResolvedValue({ url: null, lastUrl: 'https://old.example.org' });
 		await load();
-		await vi.waitFor(() => expect((document.getElementById('address') as HTMLInputElement).value).toBe('https://old.example.org'));
+		await vi.waitFor(() =>
+			expect((document.getElementById('address') as HTMLInputElement).value).toBe('https://old.example.org')
+		);
 	});
 
 	it('Back leaves the app (nothing is behind this screen)', async () => {
@@ -192,7 +201,9 @@ describe('first-run screen as the error screen of a saved server', () => {
 	it('a saved plain http server that cannot be reached says offline use needs https (#455)', async () => {
 		await load('?error=unreachable&server=http%3A%2F%2F10.0.2.2%3A8085');
 		expect(text('notes')).toContain('Can’t reach http://10.0.2.2:8085');
-		expect(text('notes')).toContain('Offline use needs https: over plain http the app works only while it reaches the server.');
+		expect(text('notes')).toContain(
+			'Offline use needs https: over plain http the app works only while it reaches the server.'
+		);
 		await load('?error=unreachable&server=https%3A%2F%2Fq.example.org');
 		expect(text('notes')).not.toContain('Offline use needs https');
 	});

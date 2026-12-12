@@ -31,7 +31,9 @@ describe('docs/contracts/images/resolve.json (resolvePicture)', () => {
 	for (const c of fixture.cases as Case[]) {
 		it(c.name, () => {
 			const got = resolvePicture(indexes, c.language, c.targets, c.sense, c.skip ?? []);
-			expect(got === null ? null : [got.packId, got.concept]).toEqual(c.concept === null ? null : [c.pack, c.concept]);
+			expect(got === null ? null : [got.packId, got.concept]).toEqual(
+				c.concept === null ? null : [c.pack, c.concept]
+			);
 		});
 	}
 });

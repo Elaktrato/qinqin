@@ -25,7 +25,13 @@
 		[
 			kindLabel(a.kind),
 			showGroup ? (a.groupName ?? '') : '',
-			state === 'overdue' ? t('groups.class.overdue') : state === 'today' ? t('groups.class.dueToday') : a.dueDate ? t('groups.class.due', { date: formatDay(a.dueDate) }) : '',
+			state === 'overdue'
+				? t('groups.class.overdue')
+				: state === 'today'
+					? t('groups.class.dueToday')
+					: a.dueDate
+						? t('groups.class.due', { date: formatDay(a.dueDate) })
+						: '',
 			a.note
 		]
 			.filter(Boolean)
@@ -33,15 +39,38 @@
 	);
 </script>
 
-<Row label={a.available ? title : t('groups.class.gone')} {sub} href={a.available ? assignmentHref(a.kind, a.target) : undefined}
-	value={a.done === 'auto' ? t('groups.class.done.auto') : a.done === 'marked' ? t('groups.class.done.marked') : undefined}
-	tone={a.done ? 'good' : 'muted'} />
+<Row
+	label={a.available ? title : t('groups.class.gone')}
+	{sub}
+	href={a.available ? assignmentHref(a.kind, a.target) : undefined}
+	value={a.done === 'auto'
+		? t('groups.class.done.auto')
+		: a.done === 'marked'
+			? t('groups.class.done.marked')
+			: undefined}
+	tone={a.done ? 'good' : 'muted'}
+/>
 {#if a.done !== 'auto' && (a.kind === 'deck' || a.kind === 'text')}
 	<div class="mark">
 		{#if a.done === 'marked'}
-			<Button variant="plain" tone="muted" disabled={busy} aria-label={t('groups.class.unmarkNamed', { title })} onclick={() => onmark(false)}>{t('groups.class.unmark')}</Button>
+			<Button
+				variant="plain"
+				tone="muted"
+				disabled={busy}
+				aria-label={t('groups.class.unmarkNamed', { title })}
+				onclick={() => onmark(false)}
+			>
+				{t('groups.class.unmark')}
+			</Button>
 		{:else}
-			<Button variant="plain" disabled={busy} aria-label={t('groups.class.markNamed', { title })} onclick={() => onmark(true)}>{t('groups.class.mark')}</Button>
+			<Button
+				variant="plain"
+				disabled={busy}
+				aria-label={t('groups.class.markNamed', { title })}
+				onclick={() => onmark(true)}
+			>
+				{t('groups.class.mark')}
+			</Button>
 		{/if}
 	</div>
 {/if}

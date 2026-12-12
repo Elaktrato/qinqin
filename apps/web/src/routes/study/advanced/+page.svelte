@@ -31,7 +31,12 @@
 	import { levelMastery } from '#lib/studycore/levelMastery.ts';
 	import { startTodayText } from '#lib/features/flashcards/session/limitsText.ts';
 	import { resolveSessionOrder } from '#lib/studycore/newOrder.ts';
-	import { decodeOrder, encodeOrder, mixedNote, sessionOrderChoices } from '#lib/features/flashcards/session/newOrderView.ts';
+	import {
+		decodeOrder,
+		encodeOrder,
+		mixedNote,
+		sessionOrderChoices
+	} from '#lib/features/flashcards/session/newOrderView.ts';
 	import { cardsInDecks } from '#lib/studycore/readModel.ts';
 	import { CARD_TYPES, type StudySessionMode } from '#lib/features/flashcards/session/session.ts';
 	import { isUncheckable, repairSetup, setupDeckIds, setupKinds } from '#lib/features/flashcards/setup/setup.ts';
@@ -40,7 +45,15 @@
 	import type { SetupPatch } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 	import { deckOrdersOf } from '#lib/features/flashcards/session/sessionOrder.ts';
 	import { parseTypeOrder, typeOrderChoices } from '#lib/features/flashcards/session/typeOrderView.ts';
-	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '#lib/studycore/types.ts';
+	import {
+		CARD_KINDS,
+		GENERAL_DECK_ID,
+		OPT_IN_KINDS,
+		OWN_KINDS,
+		UNCHECKABLE_KINDS,
+		type OptInKind,
+		type StudyCardKind
+	} from '#lib/studycore/types.ts';
 	import { Button, Field, InlineChoice, PageHead, Section, Select, Skeleton, StateNote, Tag } from '#lib/ui/index.ts';
 
 	const session = useSession();
@@ -121,10 +134,15 @@
 	const enabled = $derived(enabledKinds(deckSettings, deckIds));
 	const kinds = $derived<StudyCardKind[]>(setup === null ? [] : setupKinds(setup, enabled, language));
 	const scheme = $derived(setup === null ? null : (data.schemes.find((s) => s.id === setup.schemeId) ?? null));
-	const schemeLevels = $derived.by((): Level[] => (scheme === null ? [] : [...scheme.levels].sort((a, b) => a.ord - b.ord)));
+	const schemeLevels = $derived.by((): Level[] =>
+		scheme === null ? [] : [...scheme.levels].sort((a, b) => a.ord - b.ord)
+	);
 
 	$effect(() => {
-		const level = setup?.mode === 'levels' && scheme !== null && scheme.levels.some((l) => l.name === setup.levelName) ? setup.levelName : null;
+		const level =
+			setup?.mode === 'levels' && scheme !== null && scheme.levels.some((l) => l.name === setup.levelName)
+				? setup.levelName
+				: null;
 		if (level === null || scheme === null) data.clearLevel();
 		else void data.loadLevel(scheme.id, level);
 	});
@@ -140,7 +158,10 @@
 			schemeCharacters = [];
 			return;
 		}
-		Promise.all([fetchSchemeCharacters(session.caches.schemes, shown.id), fetchCharacters(session.caches.characters, shown.language)]).then(
+		Promise.all([
+			fetchSchemeCharacters(session.caches.schemes, shown.id),
+			fetchCharacters(session.caches.characters, shown.language)
+		]).then(
 			([levels, list]) => {
 				if (seq !== charactersSeq) return;
 				schemeCharacters = levels;
@@ -153,7 +174,9 @@
 			}
 		);
 	});
-	const levelLearned = $derived(levelMastery(schemeCharacters, universeRows, data.cards, data.reviews, new Date(), data.weights, data.ctx.clock));
+	const levelLearned = $derived(
+		levelMastery(schemeCharacters, universeRows, data.cards, data.reviews, new Date(), data.weights, data.ctx.clock)
+	);
 	function levelOptionLabel(name: string): string {
 		const count = levelLearned.get(name);
 		return count === undefined || count.total === 0
@@ -229,9 +252,14 @@
 		return (OPT_IN_KINDS as readonly string[]).includes(kind);
 	}
 	const shownKinds = $derived(
-		kinds.filter((kind) => (setup?.mode !== 'levels' || !isUncheckable(kind)) && visibleTypes.some((type) => type.id === kind))
+		kinds.filter(
+			(kind) =>
+				(setup?.mode !== 'levels' || !isUncheckable(kind)) && visibleTypes.some((type) => type.id === kind)
+		)
 	);
-	const hiddenLines = $derived(plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []);
+	const hiddenLines = $derived(
+		plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []
+	);
 
 	const orderView = $derived(
 		sessionOrderChoices({
@@ -247,7 +275,9 @@
 		return orderView.choices.some((choice) => choice.value === value) ? value : 'random';
 	});
 	const ordersMixed = $derived(
-		setup?.mode === 'decks' && orderValue === 'deck' && resolveSessionOrder('deck', deckOrdersOf(deckIds, data.decks, deckSettings)).mixed
+		setup?.mode === 'decks' &&
+			orderValue === 'deck' &&
+			resolveSessionOrder('deck', deckOrdersOf(deckIds, data.decks, deckSettings)).mixed
 	);
 
 	let limitError = $state('');
@@ -266,7 +296,10 @@
 	function saveLimit(which: 'newLimit' | 'reviewLimit', raw: string): void {
 		const value = Number(raw);
 		if (!Number.isInteger(value) || value < 1 || value > MAX_LIMIT) {
-			limitError = which === 'newLimit' ? t('study.config.newLimit', { max: MAX_LIMIT }) : t('study.config.reviewLimit', { max: MAX_LIMIT });
+			limitError =
+				which === 'newLimit'
+					? t('study.config.newLimit', { max: MAX_LIMIT })
+					: t('study.config.reviewLimit', { max: MAX_LIMIT });
 			return;
 		}
 		limitError = '';
@@ -277,7 +310,11 @@
 		if (setup === null) return;
 		if (next === 'levels' && scheme === null && data.schemes.length > 0) {
 			const first = data.schemes[0];
-			save({ mode: next, schemeId: first.id, levelName: [...first.levels].sort((a, b) => a.ord - b.ord)[0]?.name ?? null });
+			save({
+				mode: next,
+				schemeId: first.id,
+				levelName: [...first.levels].sort((a, b) => a.ord - b.ord)[0]?.name ?? null
+			});
 			return;
 		}
 		save({ mode: next });
@@ -286,7 +323,11 @@
 	function selectScheme(id: number): void {
 		const chosen = data.schemes.find((s) => s.id === id);
 		if (chosen === undefined) return;
-		save({ mode: 'levels', schemeId: chosen.id, levelName: [...chosen.levels].sort((a, b) => a.ord - b.ord)[0]?.name ?? null });
+		save({
+			mode: 'levels',
+			schemeId: chosen.id,
+			levelName: [...chosen.levels].sort((a, b) => a.ord - b.ord)[0]?.name ?? null
+		});
 	}
 
 	function toggleAllDecks(): void {
@@ -304,7 +345,11 @@
 		typeError = '';
 		if (setup === null) return;
 		if (!isUncheckable(id)) {
-			save({ cardTypes: CARD_KINDS.filter((kind) => (kind === id ? !setup.cardTypes.includes(kind) : setup.cardTypes.includes(kind))) });
+			save({
+				cardTypes: CARD_KINDS.filter((kind) =>
+					kind === id ? !setup.cardTypes.includes(kind) : setup.cardTypes.includes(kind)
+				)
+			});
 			return;
 		}
 		// An own kind (Read the sentence, #184) has no deck switch: only the setup's uncheck.
@@ -334,11 +379,19 @@
 		}
 		pendingSettings = optimistic;
 		void session.setups.update(ws, {
-			unchecked: next ? before.unchecked.filter((kind) => kind !== id) : UNCHECKABLE_KINDS.filter((kind) => kind === id || before.unchecked.includes(kind))
+			unchecked: next
+				? before.unchecked.filter((kind) => kind !== id)
+				: UNCHECKABLE_KINDS.filter((kind) => kind === id || before.unchecked.includes(kind))
 		});
 		typeSaving = id;
 		try {
-			const result = await saveDeckCardTypesForDecks(session.study, ws, allDecks.map((deck) => deck.id), id, next);
+			const result = await saveDeckCardTypesForDecks(
+				session.study,
+				ws,
+				allDecks.map((deck) => deck.id),
+				id,
+				next
+			);
 			// Decks whose stored switches this version cannot read keep them (#167).
 			if (result.unreadable.length > 0 && workspaceId === ws) typeError = t('study.store.unreadableRow');
 		} catch (err) {
@@ -376,7 +429,9 @@
 	<PageHead title={t('study.advanced.title')} back={from} backLabel={t('study.advanced.back')} onback={backToStudy} />
 
 	{#if vacationText !== null}
-		<p class="vacation" role="status">{vacationText}. <a href="/settings?tab=study">{t('study.setup.change')}</a></p>
+		<p class="vacation" role="status">
+			{vacationText}. <a href="/settings?tab=study">{t('study.setup.change')}</a>
+		</p>
 	{/if}
 	<p class="hint">{t('study.setup.intro')}</p>
 	<UnreadableRowsNotice {workspaceId} />
@@ -425,7 +480,11 @@
 					<p class="hint">{t('study.summary.companions', { count: plan.companions })}</p>
 				{/if}
 			{/if}
-			{#if setup.mode === 'decks' && showCompanionNote({ offline: plansOffline(app.offline), kinds })}<p class="hint">{companionNote()}</p>{/if}
+			{#if setup.mode === 'decks' && showCompanionNote({ offline: plansOffline(app.offline), kinds })}<p
+					class="hint"
+				>
+					{companionNote()}
+				</p>{/if}
 			{#if plan.warnings.length > 0}
 				<ul class="warnings" aria-label={t('study.summary.warnings')}>
 					{#each plan.warnings as warning (warning)}<li>{warning}</li>{/each}
@@ -455,7 +514,8 @@
 					max={MAX_LIMIT}
 					step={1}
 					value={String(setup.reviewLimit)}
-					onchange={(event: Event) => saveLimit('reviewLimit', (event.currentTarget as HTMLInputElement).value)}
+					onchange={(event: Event) =>
+						saveLimit('reviewLimit', (event.currentTarget as HTMLInputElement).value)}
 				/>
 			</div>
 			{#if limitError}<p class="error" role="alert">{limitError}</p>{/if}
@@ -474,7 +534,8 @@
 			<Select
 				label={t('study.limitsSection.typeOrder')}
 				value={setup.typeOrder}
-				onchange={(event) => save({ typeOrder: parseTypeOrder((event.currentTarget as HTMLSelectElement).value) })}
+				onchange={(event) =>
+					save({ typeOrder: parseTypeOrder((event.currentTarget as HTMLSelectElement).value) })}
 				options={typeOrderChoices()}
 			/>
 			<p class="hint">
@@ -508,7 +569,12 @@
 						{@const ticked = deckIds.includes(deck.id)}
 						<li class="deck">
 							<label class="deck-choice">
-								<input type="checkbox" checked={ticked} disabled={ticked && deckIds.length === 1} onchange={() => toggleDeck(deck.id)} />
+								<input
+									type="checkbox"
+									checked={ticked}
+									disabled={ticked && deckIds.length === 1}
+									onchange={() => toggleDeck(deck.id)}
+								/>
 								<span class="deck-name">{deck.name}</span>
 								{#if deck.id === GENERAL_DECK_ID}<Tag>{t('study.decks.default')}</Tag>{/if}
 							</label>
@@ -543,8 +609,16 @@
 						<Select
 							label={t('study.level.level')}
 							value={setup.levelName ?? ''}
-							onchange={(event) => save({ mode: 'levels', schemeId: scheme?.id ?? null, levelName: (event.currentTarget as HTMLSelectElement).value })}
-							options={schemeLevels.map((level) => ({ value: level.name, label: levelOptionLabel(level.name) }))}
+							onchange={(event) =>
+								save({
+									mode: 'levels',
+									schemeId: scheme?.id ?? null,
+									levelName: (event.currentTarget as HTMLSelectElement).value
+								})}
+							options={schemeLevels.map((level) => ({
+								value: level.name,
+								label: levelOptionLabel(level.name)
+							}))}
 						/>
 					</div>
 					{#if data.levelError}
@@ -590,7 +664,9 @@
 					icon={advancedOpen ? 'expand-down' : 'forward'}
 					aria-expanded={advancedOpen}
 					onclick={() => (advancedOpen = !advancedOpen)}
-				>{t('study.advanced.toggle')}</Button>
+				>
+					{t('study.advanced.toggle')}
+				</Button>
 				{#if advancedOpen}
 					<ul class="advanced-decks">
 						{#each allDecks as deck (deck.id)}

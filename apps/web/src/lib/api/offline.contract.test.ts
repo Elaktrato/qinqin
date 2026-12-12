@@ -53,7 +53,9 @@ describe('docs/contracts/offline/catalogue.json (#455)', () => {
 		expect(base).toEqual([...catalogue.dictionaryKeys].sort());
 		const device = (r: { deviceBytes?: number }) => (r.deviceBytes !== undefined ? catalogue.deviceKeys : []);
 		for (const d of cat.dictionaries) {
-			expect(keys(d)).toEqual([...base, ...(d.scope === 'group' ? catalogue.groupKeys : []), ...device(d)].sort());
+			expect(keys(d)).toEqual(
+				[...base, ...(d.scope === 'group' ? catalogue.groupKeys : []), ...device(d)].sort()
+			);
 			for (const c of d.chunks) expect(keys(c)).toEqual(members<OfflineChunk>({ sha256: true, bytes: true }));
 		}
 		expect(cat.dictionaries.some((d) => d.scope === 'group')).toBe(true);
@@ -73,7 +75,10 @@ describe('docs/contracts/offline/catalogue.json (#455)', () => {
 		expect(strokes).toEqual([...catalogue.strokesKeys].sort());
 		for (const s of cat.strokes) expect(keys(s)).toEqual([...strokes, ...device(s)].sort());
 		// The fixture has rows with and without the optional device estimate (an older server sends none).
-		expect(cat.dictionaries.some((d) => d.deviceBytes !== undefined) && cat.dictionaries.some((d) => d.state === 'ready' && d.deviceBytes === undefined)).toBe(true);
+		expect(
+			cat.dictionaries.some((d) => d.deviceBytes !== undefined) &&
+				cat.dictionaries.some((d) => d.state === 'ready' && d.deviceBytes === undefined)
+		).toBe(true);
 		expect(members<OfflineChunk>({ sha256: true, bytes: true })).toEqual([...catalogue.chunkKeys].sort());
 	});
 
@@ -104,7 +109,15 @@ describe('docs/contracts/offline/corrections.json (#455)', () => {
 		expect(req.url.pathname).toBe('/api/offline/corrections');
 		expect(req.url.searchParams.get('language')).toBe('zh');
 		expect(overlay.corrections).toHaveLength(items.length);
-		const want = members<OverlayItem>({ id: true, entryId: true, kind: true, groupId: true, groupName: true, patch: true, decidedAt: true });
+		const want = members<OverlayItem>({
+			id: true,
+			entryId: true,
+			kind: true,
+			groupId: true,
+			groupName: true,
+			patch: true,
+			decidedAt: true
+		});
 		expect(want).toEqual([...corrections.itemKeys].sort());
 		for (const c of overlay.corrections) expect(keys(c)).toEqual(want);
 	});

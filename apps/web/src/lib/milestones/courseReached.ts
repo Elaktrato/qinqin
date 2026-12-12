@@ -28,7 +28,12 @@ const thresholdsOf = (family: string): readonly number[] => FAMILIES.find((f) =>
  * reachedFromCourse: the course milestones of a workspace's events (any workspace's events may be passed: only the
  * course's are read; the caller filters by workspace), ordered by instant, then catalogue order.
  */
-export function reachedFromCourse(course: MilestoneCourse, events: readonly StudyEvent[], day: StudyDay, now: number): Reached[] {
+export function reachedFromCourse(
+	course: MilestoneCourse,
+	events: readonly StudyEvent[],
+	day: StudyDay,
+	now: number
+): Reached[] {
 	const out: Reached[] = [];
 	const replay = new CourseReplay(course);
 	const units = replay.order.map((_, i) => replay.unit(i) as MilestoneCourse['sections'][number]['units'][number]);
@@ -71,7 +76,8 @@ export function reachedFromCourse(course: MilestoneCourse, events: readonly Stud
 			done[i] = true;
 			characters += u.characters.length;
 			if (replay.passed[i] === 2) for (const w of u.words) words.add(w.key);
-			const own = p.unit === u.id && ((p.kind === 'unit-test' && p.passed) || (p.kind === 'lesson-finished' && !u.test));
+			const own =
+				p.unit === u.id && ((p.kind === 'unit-test' && p.passed) || (p.kind === 'lesson-finished' && !u.test));
 			if (own) reach(courseMilestoneId('course-unit', course.id, u.id));
 		});
 		course.sections.forEach((s, si) => {
@@ -109,7 +115,15 @@ const titleIn = (title: Title, language: string): string => title[language] ?? t
  * `course:<id>:unit:<u>`, and `script:<script>` the script's interface name.
  */
 export function courseNames(
-	course: { id: string; title: Title; sections: readonly { id: string; title: Title; units: readonly { id: string; title: Title; scripts: readonly string[] }[] }[] },
+	course: {
+		id: string;
+		title: Title;
+		sections: readonly {
+			id: string;
+			title: Title;
+			units: readonly { id: string; title: Title; scripts: readonly string[] }[];
+		}[];
+	},
 	language: string
 ): Map<string, string> {
 	const out = new Map<string, string>([[`course:${course.id}`, titleIn(course.title, language)]]);

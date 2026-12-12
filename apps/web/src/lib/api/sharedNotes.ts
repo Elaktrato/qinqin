@@ -66,7 +66,10 @@ export function decodeWordNotes(raw: unknown): WordNote[] {
 	const notes = raw !== null && typeof raw === 'object' ? (raw as { notes?: unknown }).notes : undefined;
 	if (!Array.isArray(notes)) return [];
 	return notes
-		.filter((n): n is Record<string, unknown> => n !== null && typeof n === 'object' && typeof (n as { id?: unknown }).id === 'number')
+		.filter(
+			(n): n is Record<string, unknown> =>
+				n !== null && typeof n === 'object' && typeof (n as { id?: unknown }).id === 'number'
+		)
 		.map((n) => ({ ...(n as unknown as SharedNote), headword: typeof n.headword === 'string' ? n.headword : '' }));
 }
 

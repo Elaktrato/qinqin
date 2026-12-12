@@ -19,7 +19,9 @@ export function emailChangeSteps(change: EmailChange, current: string): EmailCha
 				: t('account.emailChange.changeTitle', { address: change.newEmail }),
 		old: {
 			done: change.oldConfirmed,
-			text: t(change.oldConfirmed ? 'account.emailChange.oldDone' : 'account.emailChange.oldWaiting', { address: current })
+			text: t(change.oldConfirmed ? 'account.emailChange.oldDone' : 'account.emailChange.oldWaiting', {
+				address: current
+			})
 		},
 		needsCode: change.newEmail !== null && !change.newConfirmed
 	};

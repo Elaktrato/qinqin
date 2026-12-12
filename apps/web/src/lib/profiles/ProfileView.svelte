@@ -62,7 +62,8 @@
 	}
 
 	async function cheer(): Promise<void> {
-		if (await act(() => nudgeFriend(profile.userId, 'keepGoing'), t('friends.nudge.sent', { name }), false)) cheered = true;
+		if (await act(() => nudgeFriend(profile.userId, 'keepGoing'), t('friends.nudge.sent', { name }), false))
+			cheered = true;
 	}
 
 	async function add(): Promise<void> {
@@ -73,7 +74,7 @@
 <div class="profile">
 	<PageHead title={name} {back} big sub={handleLine(profile)}>
 		{#snippet lead()}
-			<Avatar name={name} size="xl" src={profile.avatarUrl} tint={profile.tint ?? undefined} />
+			<Avatar {name} size="xl" src={profile.avatarUrl} tint={profile.tint ?? undefined} />
 		{/snippet}
 		{#snippet actions()}
 			{#if self}
@@ -81,12 +82,22 @@
 			{:else if !preview && action !== 'none'}
 				<Menu icon="more" label={t('profile.more', { name })}>
 					{#if action === 'friend'}
-						<MenuItem onselect={() => void act(() => nudgeFriend(profile.userId, 'studyTogether'), t('friends.nudge.sent', { name }), false)}
-							>{t('friends.nudge.studyTogether')}</MenuItem
+						<MenuItem
+							onselect={() =>
+								void act(
+									() => nudgeFriend(profile.userId, 'studyTogether'),
+									t('friends.nudge.sent', { name }),
+									false
+								)}
 						>
-						<MenuItem onselect={() => void act(() => removeFriend(profile.userId), t('friends.removed', { name }), true)}
-							>{t('profile.action.remove')}</MenuItem
+							{t('friends.nudge.studyTogether')}
+						</MenuItem>
+						<MenuItem
+							onselect={() =>
+								void act(() => removeFriend(profile.userId), t('friends.removed', { name }), true)}
 						>
+							{t('profile.action.remove')}
+						</MenuItem>
 					{/if}
 					<MenuItem tone="bad" onselect={() => (dialog = 'block')}>{t('safety.person.block')}</MenuItem>
 					<MenuItem tone="bad" onselect={() => (dialog = 'report')}>{t('safety.person.report')}</MenuItem>
@@ -105,28 +116,49 @@
 		</div>
 	{:else if action === 'friend'}
 		<div class="actions">
-			<Button icon="check" href="/community?tab=friends" aria-label={t('profile.action.friendsNamed', { name })}>{t('profile.action.friends')}</Button>
-			<Button variant="primary" disabled={busy || cheered} aria-label={t('profile.action.cheerNamed', { name })} onclick={cheer}
-				>{cheered ? t('profile.action.cheered') : t('profile.action.cheer')}</Button
+			<Button icon="check" href="/community?tab=friends" aria-label={t('profile.action.friendsNamed', { name })}>
+				{t('profile.action.friends')}
+			</Button>
+			<Button
+				variant="primary"
+				disabled={busy || cheered}
+				aria-label={t('profile.action.cheerNamed', { name })}
+				onclick={cheer}
 			>
+				{cheered ? t('profile.action.cheered') : t('profile.action.cheer')}
+			</Button>
 		</div>
 	{:else if action === 'accept' && profile.request}
 		{@const id = profile.request.id}
 		<div class="actions">
-			<Button disabled={busy} aria-label={t('friends.requests.declineNamed', { name })}
-				onclick={() => act(() => deleteRequest(id), t('friends.requests.declined'), true)}>{t('friends.requests.decline')}</Button
+			<Button
+				disabled={busy}
+				aria-label={t('friends.requests.declineNamed', { name })}
+				onclick={() => act(() => deleteRequest(id), t('friends.requests.declined'), true)}
 			>
-			<Button variant="primary" disabled={busy} aria-label={t('friends.requests.acceptNamed', { name })}
-				onclick={() => act(() => acceptRequest(id), t('friends.requests.accepted', { name }), true)}>{t('friends.requests.accept')}</Button
+				{t('friends.requests.decline')}
+			</Button>
+			<Button
+				variant="primary"
+				disabled={busy}
+				aria-label={t('friends.requests.acceptNamed', { name })}
+				onclick={() => act(() => acceptRequest(id), t('friends.requests.accepted', { name }), true)}
 			>
+				{t('friends.requests.accept')}
+			</Button>
 		</div>
 	{:else if action === 'sent'}
 		<div class="actions"><Button disabled>{t('profile.action.sent')}</Button></div>
 	{:else if action === 'add'}
 		<div class="actions">
-			<Button variant="primary" disabled={busy || sent} aria-label={t('friends.add.askNamed', { name })} onclick={add}
-				>{sent ? t('profile.action.sent') : t('profile.action.add')}</Button
+			<Button
+				variant="primary"
+				disabled={busy || sent}
+				aria-label={t('friends.add.askNamed', { name })}
+				onclick={add}
 			>
+				{sent ? t('profile.action.sent') : t('profile.action.add')}
+			</Button>
 		</div>
 	{/if}
 
@@ -145,11 +177,30 @@
 			{#each lines as line, i (i)}<Row label={line} />{/each}
 			{#if items}
 				{#each items.decks as d (d.id)}
-					<Row label={d.name} lang={studyLang(d.language)} href={`/flashcards/shared/${d.id}`}
-						sub={[t('profile.sharedItems.deck', { count: d.words }), d.ratingCount > 0 ? t('profile.sharedItems.rating', { average: formatRating(d.ratingAverage), count: d.ratingCount }) : ''].filter(Boolean).join(' · ')} />
+					<Row
+						label={d.name}
+						lang={studyLang(d.language)}
+						href={`/flashcards/shared/${d.id}`}
+						sub={[
+							t('profile.sharedItems.deck', { count: d.words }),
+							d.ratingCount > 0
+								? t('profile.sharedItems.rating', {
+										average: formatRating(d.ratingAverage),
+										count: d.ratingCount
+									})
+								: ''
+						]
+							.filter(Boolean)
+							.join(' · ')}
+					/>
 				{/each}
 				{#each items.notes as n (n.id)}
-					<Row label={n.headword} href={`/entry/${n.entryId}`} sub={t('profile.sharedItems.mnemonic')} value={`▲ ${n.votes}`} />
+					<Row
+						label={n.headword}
+						href={`/entry/${n.entryId}`}
+						sub={t('profile.sharedItems.mnemonic')}
+						value={`▲ ${n.votes}`}
+					/>
 				{/each}
 				{#if items.noteCount > items.notes.length}
 					<p class="more">{t('profile.sharedItems.more', { count: items.noteCount })}</p>
@@ -172,7 +223,9 @@
 		</section>
 	{/if}
 
-	<p class="note">{preview ? t('profile.preview.note') : self ? t('profile.note.self') : t('profile.note.otherShared', { name })}</p>
+	<p class="note">
+		{preview ? t('profile.preview.note') : self ? t('profile.note.self') : t('profile.note.otherShared', { name })}
+	</p>
 </div>
 
 {#if dialog === 'report'}

@@ -44,7 +44,13 @@
 					{#if cell.today}
 						<LotusMark size={40} />
 					{:else if !cell.future}
-						<RippleMark strength={cell.level / 4} vacation={cell.vacation} {animate} delay={delays[i] ?? 0} size={40} />
+						<RippleMark
+							strength={cell.level / 4}
+							vacation={cell.vacation}
+							{animate}
+							delay={delays[i] ?? 0}
+							size={40}
+						/>
 					{/if}
 				</span>
 				<span class="amount">{cell.future ? '' : cell.amountText}</span>

@@ -98,7 +98,10 @@ describe('deck numbers contract', () => {
 					addDays
 				});
 				const want = expected.numbers;
-				expect({ ...got, retention: got.retention === null ? null : Math.round(got.retention * 1e4) / 1e4 }).toEqual(want);
+				expect({
+					...got,
+					retention: got.retention === null ? null : Math.round(got.retention * 1e4) / 1e4
+				}).toEqual(want);
 			});
 		}
 	}
@@ -156,13 +159,12 @@ describe('deckNumbers', () => {
 			card('c-vocab-3', 'vocab', 3, ['d1']),
 			card('c-writing-1', 'writing', 1, ['d1'])
 		];
-		const reviews = [
-			...longHistory('c-vocab-1'),
-			review('c-vocab-2', '2026-03-10T09:00:00.000Z', 1)
-		];
+		const reviews = [...longHistory('c-vocab-1'), review('c-vocab-2', '2026-03-10T09:00:00.000Z', 1)];
 		const decks = [deck('d1'), deck('d2')];
 		const got = numbers('d1', cards, reviews, decks);
-		const want = wordStateCounts(cards, reviews, decks, NOW, DEFAULT_W, IDENTITY_CLOCK).decks.find((d) => d.id === 'd1')!;
+		const want = wordStateCounts(cards, reviews, decks, NOW, DEFAULT_W, IDENTITY_CLOCK).decks.find(
+			(d) => d.id === 'd1'
+		)!;
 		expect(got.states).toEqual(want.counts);
 		expect(got.words).toBe(3);
 		expect(got.cards).toBe(4);
@@ -194,10 +196,22 @@ describe('deckNumbers', () => {
 	});
 
 	it('due and new equal the home widget counts for the same deck', () => {
-		const cards = [card('c-vocab-1', 'vocab', 1, ['d1']), card('c-vocab-2', 'vocab', 2, ['d1']), card('c-vocab-3', 'vocab', 3, ['d2'])];
+		const cards = [
+			card('c-vocab-1', 'vocab', 1, ['d1']),
+			card('c-vocab-2', 'vocab', 2, ['d1']),
+			card('c-vocab-3', 'vocab', 3, ['d2'])
+		];
 		const reviews = [review('c-vocab-1', '2026-03-01T09:00:00.000Z', 3)];
 		const got = numbers('d1', cards, reviews);
-		const widget = dueCounts({ ctx: UTC_CONTEXT, cards, reviews, deckIds: ['d1'], kinds: ['vocab'], now: NOW, w: DEFAULT_W });
+		const widget = dueCounts({
+			ctx: UTC_CONTEXT,
+			cards,
+			reviews,
+			deckIds: ['d1'],
+			kinds: ['vocab'],
+			now: NOW,
+			w: DEFAULT_W
+		});
 		expect({ due: got.due, fresh: got.fresh }).toEqual(widget);
 	});
 
@@ -252,14 +266,28 @@ describe('scheduleIndex', () => {
 		const decks = Array.from({ length: 20 }, (_, i) => deck(`d${i}`));
 		const run = (idx: ScheduleIndex) =>
 			decks.map((d) =>
-				deckNumbers({ deckId: d.id, cards, decks, reviews, index: idx, kinds: ['vocab'], now: NOW, w: DEFAULT_W, ctx: { ...UTC_CONTEXT, day: utcDay as never }, addDays })
+				deckNumbers({
+					deckId: d.id,
+					cards,
+					decks,
+					reviews,
+					index: idx,
+					kinds: ['vocab'],
+					now: NOW,
+					w: DEFAULT_W,
+					ctx: { ...UTC_CONTEXT, day: utcDay as never },
+					addDays
+				})
 			);
 		// Premise: with the real schedules the reviewed cards are due (reviews are in January).
 		expect(run(index).reduce((sum, n) => sum + n.due, 0)).toBeGreaterThan(0);
 		// If any deck replayed the history instead of reading the index, these far-future
 		// schedules would not hold: nothing reviewed may be due, only the never-reviewed are new.
 		const far: ScheduleIndex = new Map(
-			[...index.keys()].map((id) => [id, { state: 2, stability: 50, difficulty: 5, due: '2100-01-01T00:00:00.000Z' }])
+			[...index.keys()].map((id) => [
+				id,
+				{ state: 2, stability: 50, difficulty: 5, due: '2100-01-01T00:00:00.000Z' }
+			])
 		);
 		const poisoned = run(far);
 		expect(poisoned.reduce((sum, n) => sum + n.due, 0)).toBe(0);
@@ -273,7 +301,18 @@ describe('scheduleIndex', () => {
 		const index: ScheduleIndex = new Map([
 			['c-vocab-1', { state: 2, stability: 500, difficulty: 3, due: '2026-03-09T00:00:00.000Z' }]
 		]);
-		const got = deckNumbers({ deckId: 'd1', cards, decks: [deck('d1')], reviews, index, kinds: ['vocab'], now: NOW, w: DEFAULT_W, ctx: { ...UTC_CONTEXT, day: utcDay as never }, addDays });
+		const got = deckNumbers({
+			deckId: 'd1',
+			cards,
+			decks: [deck('d1')],
+			reviews,
+			index,
+			kinds: ['vocab'],
+			now: NOW,
+			w: DEFAULT_W,
+			ctx: { ...UTC_CONTEXT, day: utcDay as never },
+			addDays
+		});
 		expect(got.states.mastered).toBe(1);
 		expect(got.mastered).toBe(1);
 		expect(got.due).toBe(1);

@@ -159,7 +159,6 @@ type entry struct {
 	typ      byte
 	body     string
 	linkname string
-	size     int64 // header size when not len(body)
 }
 
 // tarball builds a .tar.gz of entries.

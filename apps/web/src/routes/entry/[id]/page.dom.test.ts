@@ -1,5 +1,4 @@
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
@@ -31,9 +30,9 @@ import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 	vi.spyOn(EventLog.prototype, 'onChange').mockImplementation((() => () => {}) as never);
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -90,7 +89,13 @@ describe('entry page robustness', () => {
 	it('lists characters under a radical with formatted readings', async () => {
 		vi.mocked(getEntry).mockResolvedValue(entry({ id: 5, written: '亻' }));
 		vi.mocked(getCharsUnderRadical).mockResolvedValue([
-			{ id: 6, language: 'zh', kind: 'character', written: '他', readings: [{ type: 'pinyin', value: 'ta1', plain: 'ta', ord: 0 }] }
+			{
+				id: 6,
+				language: 'zh',
+				kind: 'character',
+				written: '他',
+				readings: [{ type: 'pinyin', value: 'ta1', plain: 'ta', ord: 0 }]
+			}
 		] as never);
 		render(Page, { context: ctx.context });
 		const link = await screen.findByRole('link', { name: '他' });
@@ -123,9 +128,18 @@ describe('entry page robustness', () => {
 		vi.mocked(getEntry).mockResolvedValue(
 			entry({
 				kind: 'word',
-				forms: [{ text: '你', flags: [] }, { text: '妳', flags: ['trad'] }],
+				forms: [
+					{ text: '你', flags: [] },
+					{ text: '妳', flags: ['trad'] }
+				],
 				variants: [
-					{ id: 7, language: 'zh', kind: 'word', written: '妳', readings: [{ type: 'pinyin', value: 'ni3', plain: 'ni', ord: 0 }] }
+					{
+						id: 7,
+						language: 'zh',
+						kind: 'word',
+						written: '妳',
+						readings: [{ type: 'pinyin', value: 'ni3', plain: 'ni', ord: 0 }]
+					}
 				] as never
 			})
 		);
@@ -136,7 +150,9 @@ describe('entry page robustness', () => {
 
 	it('links a character to all characters with its radical', async () => {
 		vi.mocked(getEntry).mockImplementation((async (id: number) =>
-			id === 9 ? entry({ id: 9, language: 'ja', written: '言' }) : entry({ language: 'ja', written: '語', radicalId: 9 })) as never);
+			id === 9
+				? entry({ id: 9, language: 'ja', written: '言' })
+				: entry({ language: 'ja', written: '語', radicalId: 9 })) as never);
 		vi.mocked(getCharsUnderRadical).mockResolvedValue([]);
 		render(Page, { context: ctx.context });
 		const link = await screen.findByRole('link', { name: 'All characters with this radical' });
@@ -163,7 +179,9 @@ describe('entry page note', () => {
 			entry({
 				kind: 'word',
 				written: '马',
-				senses: [{ dictionaryId: 1, dictionaryName: 'D', license: '', attribution: '', gloss: 'horse' }] as never
+				senses: [
+					{ dictionaryId: 1, dictionaryName: 'D', license: '', attribution: '', gloss: 'horse' }
+				] as never
 			})
 		);
 		render(Page, { context: ctx.context });
@@ -226,7 +244,6 @@ describe('entry page written forms', () => {
 		expect(screen.queryByText(/Also written/)).toBeNull();
 	});
 });
-
 
 describe('entry page titles (#104)', () => {
 	it('names the document after the word', async () => {

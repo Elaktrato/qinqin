@@ -27,9 +27,20 @@ function mount(path: string) {
 beforeEach(() => {
 	ctx.app.auth.set({
 		token: 'tok',
-		user: { id: 1, username: 'mei', admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't' }
+		user: {
+			id: 1,
+			username: 'mei',
+			admin: false,
+			email: null,
+			emailVerified: false,
+			mustChangePassword: false,
+			createdAt: 't'
+		}
 	});
-	ctx.session.workspaces.set({ list: [{ id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' }], current: null });
+	ctx.session.workspaces.set({
+		list: [{ id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' }],
+		current: null
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -52,12 +63,26 @@ describe('TopBar', () => {
 		mount('/settings');
 		const nav = screen.getByRole('navigation', { name: 'Main' });
 		const links = within(nav).getAllByRole('link');
-		expect(links.map((l) => l.getAttribute('aria-label'))).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
-		expect(links.map((l) => l.getAttribute('href'))).toEqual(['/study', '/reader', '/search', '/stats', '/community']);
+		expect(links.map((l) => l.getAttribute('aria-label'))).toEqual([
+			'Study',
+			'Read',
+			'Dictionary',
+			'Progress',
+			'Community'
+		]);
+		expect(links.map((l) => l.getAttribute('href'))).toEqual([
+			'/study',
+			'/reader',
+			'/search',
+			'/stats',
+			'/community'
+		]);
 		for (const link of links) {
 			expect(link.textContent?.trim()).toBe('');
 			expect(link.querySelector('svg')).not.toBeNull();
-			expect(link.parentElement?.querySelector('[role="tooltip"]')?.textContent).toBe(link.getAttribute('aria-label'));
+			expect(link.parentElement?.querySelector('[role="tooltip"]')?.textContent).toBe(
+				link.getAttribute('aria-label')
+			);
 		}
 		expect(nav.querySelector('[aria-current]')).toBeNull();
 		expect(screen.getByRole('link', { name: 'qinqin, home' }).hasAttribute('aria-current')).toBe(false);

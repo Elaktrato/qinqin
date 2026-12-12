@@ -22,9 +22,20 @@ function page(over: Record<string, unknown>, cards: unknown[] = []) {
 	};
 }
 const card = (id: string) => ({
-	workspaceId: 7, id, kind: 'vocab', entryId: 1, written: null, entryKind: null, sentenceId: null,
-	skipKinds: [], deckIds: [], createdAt: '2026-11-12T08:00:00Z', extra: {}, version: 1,
-	updatedAt: '2026-11-12T08:00:00Z', deletedAt: null
+	workspaceId: 7,
+	id,
+	kind: 'vocab',
+	entryId: 1,
+	written: null,
+	entryKind: null,
+	sentenceId: null,
+	skipKinds: [],
+	deckIds: [],
+	createdAt: '2026-11-12T08:00:00Z',
+	extra: {},
+	version: 1,
+	updatedAt: '2026-11-12T08:00:00Z',
+	deletedAt: null
 });
 
 describe('urls', () => {
@@ -46,7 +57,14 @@ describe('pullAll', () => {
 	it('concatenates in order and stops at more=false', async () => {
 		const answers = [first(), page({}, [card('b')])];
 		const asked: string[] = [];
-		const out = await pullAll(async (p) => { asked.push(p); return answers.shift(); }, firstPageUrl({ collections: REQ }), REQ);
+		const out = await pullAll(
+			async (p) => {
+				asked.push(p);
+				return answers.shift();
+			},
+			firstPageUrl({ collections: REQ }),
+			REQ
+		);
 		expect(out.pages).toBe(asked.length);
 		expect(asked).toEqual([firstPageUrl({ collections: REQ }), '/api/sync/pull?page=p2.n1&v=2']);
 		expect((out.collections.cards as { id: string }[]).map((r) => r.id)).toEqual(['a', 'b']);
@@ -54,13 +72,15 @@ describe('pullAll', () => {
 		expect(out.scope).toEqual(SCOPE);
 		expect(out.instanceId).toBe(ID);
 	});
-	it('keeps a page whose rows do not decode: rows are the consumer\'s (sync README, Reading rows)', async () => {
+	it("keeps a page whose rows do not decode: rows are the consumer's (sync README, Reading rows)", async () => {
 		const bad = { ...card('b'), kind: 'listening', audioId: 12 };
 		const out = await pullAll(async () => page({ scope: SCOPE }, [card('a'), bad, 'not a row']), '/x', REQ);
 		expect(out.collections.cards).toEqual([card('a'), bad, 'not a row']);
 	});
 	it('still refuses a collection that is not an array', async () => {
-		await expect(pullAll(async () => ({ ...page({ scope: SCOPE }), collections: { cards: {}, decks: [] } }), '/x', REQ)).rejects.toThrow(/contract/);
+		await expect(
+			pullAll(async () => ({ ...page({ scope: SCOPE }), collections: { cards: {}, decks: [] } }), '/x', REQ)
+		).rejects.toThrow(/contract/);
 	});
 	it('throws on a page that fails to parse', async () => {
 		await expect(pullAll(async () => ({ nope: 1 }), '/x', REQ)).rejects.toThrow();

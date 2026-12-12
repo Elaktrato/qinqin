@@ -2,8 +2,26 @@ import { describe, expect, it } from 'vitest';
 import { advance, isCorrect, startRun, submit } from './run';
 import type { Question } from './types';
 
-const choice: Question = { mode: 'recognise', system: 'hiragana', itemId: 'hiragana:あ', prompt: 'あ', speak: 'あ', options: ['a', 'i'], answer: 'a', accepts: ['a'] };
-const typed: Question = { mode: 'type', system: 'cyrillic', itemId: 'cyrillic:Д', prompt: 'd', speak: null, options: [], answer: 'д', accepts: ['Д', 'д'] };
+const choice: Question = {
+	mode: 'recognise',
+	system: 'hiragana',
+	itemId: 'hiragana:あ',
+	prompt: 'あ',
+	speak: 'あ',
+	options: ['a', 'i'],
+	answer: 'a',
+	accepts: ['a']
+};
+const typed: Question = {
+	mode: 'type',
+	system: 'cyrillic',
+	itemId: 'cyrillic:Д',
+	prompt: 'd',
+	speak: null,
+	options: [],
+	answer: 'д',
+	accepts: ['Д', 'д']
+};
 
 describe('run', () => {
 	it('an empty round is done at once', () => {

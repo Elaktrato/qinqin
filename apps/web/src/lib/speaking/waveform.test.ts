@@ -67,7 +67,10 @@ describe('voice-message bars (#492)', () => {
 	});
 
 	it('normalises each voice to its own peak: a quiet take is drawn as tall as a loud one', () => {
-		const quiet = waveform(x.map((v) => v / 10), 1000);
+		const quiet = waveform(
+			x.map((v) => v / 10),
+			1000
+		);
 		expect(round(bars(quiet, 0.25))).toEqual([0.25, 0.25, 1, 1]);
 	});
 

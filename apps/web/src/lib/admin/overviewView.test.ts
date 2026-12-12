@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/user-overview/overview.json';
-import { overviewSearch, type OverviewDetail, type OverviewMembersPage, type OverviewUsersPage } from '#lib/api/overview.ts';
+import {
+	overviewSearch,
+	type OverviewDetail,
+	type OverviewMembersPage,
+	type OverviewUsersPage
+} from '#lib/api/overview.ts';
 import {
 	ADMIN_SORTS,
 	CSV_COLUMNS,
@@ -35,7 +40,11 @@ describe('the contract', () => {
 		expect(detail.days[0]).toEqual({ day: '2026-11-29', reviews: 30, active: true });
 	});
 	it('exports every row field of the server admin view', () => {
-		const flat = [...fixture.fields.serverAdmin.row.filter((k) => !['activity', 'security'].includes(k)), ...fixture.fields.serverAdmin.activity, ...fixture.fields.serverAdmin.security];
+		const flat = [
+			...fixture.fields.serverAdmin.row.filter((k) => !['activity', 'security'].includes(k)),
+			...fixture.fields.serverAdmin.activity,
+			...fixture.fields.serverAdmin.security
+		];
 		expect([...CSV_COLUMNS].sort()).toEqual(flat.sort());
 	});
 	it('offers inactive filters inside the server bounds', () => {
@@ -66,9 +75,18 @@ describe('overviewSearch', () => {
 	it('sends only what is set', () => {
 		expect(overviewSearch({})).toBe('');
 		expect(overviewSearch({ sort: 'username', order: 'asc', q: '  ' })).toBe('');
-		expect(overviewSearch({ offset: 50, limit: 50, sort: 'reviews7', order: 'desc', inactiveDays: 7, group: 3, noTwoStep: true, q: ' ann ' })).toBe(
-			'?offset=50&limit=50&sort=reviews7&order=desc&inactiveDays=7&group=3&noTwoStep=1&q=ann'
-		);
+		expect(
+			overviewSearch({
+				offset: 50,
+				limit: 50,
+				sort: 'reviews7',
+				order: 'desc',
+				inactiveDays: 7,
+				group: 3,
+				noTwoStep: true,
+				q: ' ann '
+			})
+		).toBe('?offset=50&limit=50&sort=reviews7&order=desc&inactiveDays=7&group=3&noTwoStep=1&q=ann');
 	});
 });
 

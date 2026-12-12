@@ -21,8 +21,14 @@ describe('the ? overlay (#306)', () => {
 		await open(null, ['reader']);
 		const dialog = screen.getByRole('dialog', { name: 'Keyboard shortcuts' });
 		expect(within(dialog).getByRole('heading', { level: 2, name: 'Keyboard shortcuts' })).toBeTruthy();
-		expect(within(dialog).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Reader', 'Everywhere']);
-		expect(within(dialog).getByRole('link', { name: 'Change keys' }).getAttribute('href')).toBe('/settings?tab=keyboard');
+		expect(
+			within(dialog)
+				.getAllByRole('heading', { level: 3 })
+				.map((h) => h.textContent)
+		).toEqual(['Reader', 'Everywhere']);
+		expect(within(dialog).getByRole('link', { name: 'Change keys' }).getAttribute('href')).toBe(
+			'/settings?tab=keyboard'
+		);
 	});
 
 	it('shows the learner’s own keys, the text-field variant and held keys', async () => {

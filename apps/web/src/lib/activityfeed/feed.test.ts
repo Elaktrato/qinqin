@@ -27,11 +27,26 @@ describe('activity feed rules (#335)', () => {
 
 	it('words every fixture item', () => {
 		expect(itemMessage(items[0], 'en')).toEqual({ key: 'groups.feed.item.streak', args: { name: 'tom', n: 30 } });
-		expect(itemMessage(items[1], 'en')).toEqual({ key: 'groups.feed.item.unit', args: { name: 'tom', part: 'Greetings', course: 'Japanese path' } });
-		expect(itemMessage(items[2], 'en')).toEqual({ key: 'groups.feed.item.level', args: { name: 'ana', level: 'N5', scheme: 'JLPT kanji' } });
-		expect(itemMessage(items[3], 'en')).toEqual({ key: 'groups.feed.item.deck', args: { name: 'ana', deck: 'Kitchen words' } });
+		expect(itemMessage(items[1], 'en')).toEqual({
+			key: 'groups.feed.item.unit',
+			args: { name: 'tom', part: 'Greetings', course: 'Japanese path' }
+		});
+		expect(itemMessage(items[2], 'en')).toEqual({
+			key: 'groups.feed.item.level',
+			args: { name: 'ana', level: 'N5', scheme: 'JLPT kanji' }
+		});
+		expect(itemMessage(items[3], 'en')).toEqual({
+			key: 'groups.feed.item.deck',
+			args: { name: 'ana', deck: 'Kitchen words' }
+		});
 		const section = fx.preview.answer.items[1] as FeedItem;
-		expect(itemMessage(section, 'en')).toEqual({ key: 'groups.feed.item.section', args: { name: 'tom', part: 'First steps', course: 'Japanese path' } });
-		expect(itemMessage({ ...section, part: null }, 'en')).toEqual({ key: 'groups.feed.item.graduated', args: { name: 'tom', course: 'Japanese path' } });
+		expect(itemMessage(section, 'en')).toEqual({
+			key: 'groups.feed.item.section',
+			args: { name: 'tom', part: 'First steps', course: 'Japanese path' }
+		});
+		expect(itemMessage({ ...section, part: null }, 'en')).toEqual({
+			key: 'groups.feed.item.graduated',
+			args: { name: 'tom', course: 'Japanese path' }
+		});
 	});
 });

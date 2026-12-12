@@ -44,7 +44,24 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
-const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course', 'origins', 'pitch', 'speech'];
+const TYPE_ORDER: PackType[] = [
+	'dictionary',
+	'frequency',
+	'levels',
+	'sentences',
+	'grammar',
+	'audio',
+	'components',
+	'strokes',
+	'lemma-rules',
+	'theme',
+	'font',
+	'images',
+	'course',
+	'origins',
+	'pitch',
+	'speech'
+];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
 export function packLanguages(pack: InstalledPack): string[] {
@@ -86,7 +103,10 @@ export function replaceLines(staged: StagedPack): { text: string; licenceChanged
 	if (old.license.trim() === '') {
 		lines.push({ text: t('packs.replace.licenceNew', { licence: m.license }), licenceChanged: true });
 	} else if (old.license !== m.license) {
-		lines.push({ text: t('packs.replace.licenceChanged', { old: old.license, new: m.license }), licenceChanged: true });
+		lines.push({
+			text: t('packs.replace.licenceChanged', { old: old.license, new: m.license }),
+			licenceChanged: true
+		});
 	} else {
 		lines.push({ text: t('packs.replace.licenceSame', { licence: m.license }), licenceChanged: false });
 	}
@@ -111,7 +131,11 @@ export function progressText(p: UploadProgress): string {
 	const mb = p.total >= 1024 * 1024;
 	const unit = mb ? 1024 * 1024 : 1024;
 	const fmt = (n: number) => formatNumber(n / unit, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-	const args = { loaded: fmt(p.loaded), total: fmt(p.total), percent: Math.min(100, Math.floor((p.loaded / p.total) * 100)) };
+	const args = {
+		loaded: fmt(p.loaded),
+		total: fmt(p.total),
+		percent: Math.min(100, Math.floor((p.loaded / p.total) * 100))
+	};
 	return mb ? t('packs.progress.mb', args) : t('packs.progress.kb', args);
 }
 

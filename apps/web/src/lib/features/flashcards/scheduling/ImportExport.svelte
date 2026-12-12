@@ -40,12 +40,7 @@
 </script>
 
 <Section title={t('flashcards.sched.importExport')}>
-	<Field
-		label={t('flashcards.sched.parameters')}
-		multiline
-		bind:value={text}
-		oninput={() => (error = '')}
-	/>
+	<Field label={t('flashcards.sched.parameters')} multiline bind:value={text} oninput={() => (error = '')} />
 	<div class="row">
 		<Button disabled={busy || text.trim() === ''} onclick={doImport}>{t('flashcards.sched.import')}</Button>
 		<Button variant="plain" onclick={copy}>{t('flashcards.sched.copyActive')}</Button>

@@ -69,7 +69,11 @@
 		{#each groups as group (group.dictionaryId)}
 			{@const scopeKey = scopeLabelKey(group.units[0]?.of.scope)}
 			<article class="dictionary" aria-labelledby={`meanings-${group.dictionaryId}`}>
-				<SectionHeading id={`meanings-${group.dictionaryId}`} focusable text={t('entry.page.meaningsFrom', { dictionary: group.dictionaryName })} />
+				<SectionHeading
+					id={`meanings-${group.dictionaryId}`}
+					focusable
+					text={t('entry.page.meaningsFrom', { dictionary: group.dictionaryName })}
+				/>
 				{#if scopeKey}<p class="scope"><Tag>{t(scopeKey)}</Tag></p>{/if}
 				<ol class="glosses">
 					{#each group.units as unit, u (u)}
@@ -78,14 +82,30 @@
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
 							<li lang={glossLang(undefined)}>
-								{#if unit.mark}<span class="mark"><Tag>{markLabel(unit.mark)}</Tag></span>{/if}{#if unit.of.corrected && unit.firstOfSense && index === 0}<span
-										class="mark"><Tag>{t(unit.of.corrected === 'group' ? 'entry.corrections.correctedGroup' : 'entry.corrections.server')}</Tag></span
-									>{/if}{#if unit.of.pos.length > 0}<span
+								{#if unit.mark}<span class="mark">
+										<Tag>{markLabel(unit.mark)}</Tag>
+									</span>{/if}{#if unit.of.corrected && unit.firstOfSense && index === 0}<span
+										class="mark"
+									>
+										<Tag>
+											{t(
+												unit.of.corrected === 'group'
+													? 'entry.corrections.correctedGroup'
+													: 'entry.corrections.server'
+											)}
+										</Tag>
+									</span>{/if}{#if unit.of.pos.length > 0}<span
 										class="pos"
-										title={tagTitle(unit.of.pos, extra.tagNotes)}>{unit.of.pos.join(', ')}</span
-									>{/if}{#if tree}<span class="rich"><RichGloss nodes={tree} dictionaryId={group.dictionaryId} /></span
-									>{:else}{gloss}{/if}
-								{#if index === 0 && unit.firstOfSense}<RichInfo info={extra.info} lang={session.workspaces.current?.language} />{/if}
+										title={tagTitle(unit.of.pos, extra.tagNotes)}
+									>
+										{unit.of.pos.join(', ')}
+									</span>{/if}{#if tree}<span class="rich">
+										<RichGloss nodes={tree} dictionaryId={group.dictionaryId} />
+									</span>{:else}{gloss}{/if}
+								{#if index === 0 && unit.firstOfSense}<RichInfo
+										info={extra.info}
+										lang={session.workspaces.current?.language}
+									/>{/if}
 							</li>
 						{/each}
 					{/each}
@@ -94,10 +114,11 @@
 					<p class="source">
 						{#if group.license}
 							{@const href = licenseUrl(group.license)}
-							<span class="license"
-								>{#if href}<a {href} target="_blank" rel="noopener noreferrer">{group.license}</a
-									>{:else}{group.license}{/if}</span
-							>
+							<span class="license">
+								{#if href}<a {href} target="_blank" rel="noopener noreferrer">
+										{group.license}
+									</a>{:else}{group.license}{/if}
+							</span>
 						{/if}
 						{#if group.license && group.attribution}<span class="separator">·</span>{/if}
 						{#each attributionParts(group.attribution) as part, index (index)}
@@ -130,7 +151,6 @@
 		display: grid;
 		gap: var(--space-4);
 	}
-
 
 	.glosses {
 		margin: 0;

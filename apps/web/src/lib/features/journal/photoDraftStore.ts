@@ -19,9 +19,7 @@ export function saveDraft(d: PhotoDraft): void {
 	}
 }
 
-export function loadDraft(
-	workspaceId: number
-): { photoId: string; text: string; engine: string } | null {
+export function loadDraft(workspaceId: number): { photoId: string; text: string; engine: string } | null {
 	try {
 		const raw = sessionStorage.getItem(KEY);
 		if (!raw) return null;

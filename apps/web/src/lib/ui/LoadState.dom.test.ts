@@ -7,7 +7,9 @@ import { Resource } from './resource.svelte';
 import ResourceHarness from './testing/ResourceHarness.svelte';
 
 const httpError = (status: number, code?: string) => Object.assign(new Error(`HTTP ${status}`), { status, code });
-const list = createRawSnippet((value: () => string[]) => ({ render: () => `<p data-testid="content">${value().join(', ')}</p>` }));
+const list = createRawSnippet((value: () => string[]) => ({
+	render: () => `<p data-testid="content">${value().join(', ')}</p>`
+}));
 
 async function shown(r: Resource<string[]>, props: Record<string, unknown> = {}) {
 	await r.load().catch(() => {});
@@ -30,7 +32,9 @@ describe('LoadState', () => {
 
 	it('an error is announced with the screen’s line and Try again', async () => {
 		const loader = vi.fn().mockRejectedValueOnce(httpError(500)).mockResolvedValueOnce(['ok']);
-		await shown(new Resource<string[]>(loader), { errorText: (e: unknown) => `failed ${(e as { status: number }).status}` });
+		await shown(new Resource<string[]>(loader), {
+			errorText: (e: unknown) => `failed ${(e as { status: number }).status}`
+		});
 		const alert = screen.getByRole('alert');
 		expect(alert.textContent).toContain('Couldn’t load this');
 		expect(alert.textContent).toContain('failed 500');
@@ -40,7 +44,9 @@ describe('LoadState', () => {
 	});
 
 	it('empty is the screen’s own words; without them the content shows the empty value', async () => {
-		await shown(new Resource(async () => [] as string[]), { empty: { title: 'No words yet', text: 'Add one while you read.' } });
+		await shown(new Resource(async () => [] as string[]), {
+			empty: { title: 'No words yet', text: 'Add one while you read.' }
+		});
 		expect(screen.getByRole('heading', { name: 'No words yet' })).toBeTruthy();
 		expect(screen.getByText('Add one while you read.')).toBeTruthy();
 		document.body.innerHTML = '';
@@ -49,16 +55,25 @@ describe('LoadState', () => {
 	});
 
 	it('not found and no workspace use the catalogue defaults; the screen may give its own', async () => {
-		await shown(new Resource<string[]>(async () => Promise.reject(httpError(404))), { level: 1, notFound: { action: { label: 'Back to decks', href: '/decks' } } });
+		await shown(new Resource<string[]>(async () => Promise.reject(httpError(404))), {
+			level: 1,
+			notFound: { action: { label: 'Back to decks', href: '/decks' } }
+		});
 		expect(screen.getByRole('heading', { level: 1, name: 'This isn’t here any more' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Back to decks' })).toBeTruthy();
 		document.body.innerHTML = '';
-		await shown(new Resource<string[]>(async () => Promise.reject(httpError(404, 'workspace_not_found'))), { layout: 'inline' });
+		await shown(new Resource<string[]>(async () => Promise.reject(httpError(404, 'workspace_not_found'))), {
+			layout: 'inline'
+		});
 		expect(screen.getByRole('heading', { name: 'Choose a workspace first' })).toBeTruthy();
 	});
 
 	it('a failed refresh keeps the content and says so quietly, with Try again', async () => {
-		const loader = vi.fn().mockResolvedValueOnce(['a']).mockRejectedValueOnce(httpError(503)).mockResolvedValueOnce(['b']);
+		const loader = vi
+			.fn()
+			.mockResolvedValueOnce(['a'])
+			.mockRejectedValueOnce(httpError(503))
+			.mockResolvedValueOnce(['b']);
 		const r = new Resource<string[]>(loader);
 		await shown(r);
 		await r.reload();

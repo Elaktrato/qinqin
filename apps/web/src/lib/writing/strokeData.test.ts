@@ -25,7 +25,8 @@ describe('strokeUrl', () => {
 		expect(strokeUrl('海', 'zh')).toBe('/hanzi/U6D77.json?lang=zh');
 	});
 	it('leaves out a language the route would refuse', () => {
-		for (const lang of [undefined, '', 'JA', 'zh-TW', 'japanese', 'j']) expect(strokeUrl('海', lang)).toBe('/hanzi/U6D77.json');
+		for (const lang of [undefined, '', 'JA', 'zh-TW', 'japanese', 'j'])
+			expect(strokeUrl('海', lang)).toBe('/hanzi/U6D77.json');
 	});
 });
 
@@ -102,7 +103,15 @@ describe('fetchStrokeData', () => {
 		});
 		cache.clear();
 		expect(
-			await fetchStrokeData(cache, '学', as(vi.fn(async () => { throw new Error('offline'); })))
+			await fetchStrokeData(
+				cache,
+				'学',
+				as(
+					vi.fn(async () => {
+						throw new Error('offline');
+					})
+				)
+			)
 		).toEqual({ kind: 'error', unreachable: true });
 		cache.clear();
 		expect(await fetchStrokeData(cache, '学', as(vi.fn(async () => jsonResponse({}, 503))))).toEqual({
@@ -113,10 +122,23 @@ describe('fetchStrokeData', () => {
 
 	it('says unreachable only when nothing answered (#455): a server error is an answer', async () => {
 		cache.clear();
-		expect(await fetchStrokeData(cache, '学', as(vi.fn(async () => { throw new TypeError('Failed to fetch'); })))).toEqual({ kind: 'error', unreachable: true });
+		expect(
+			await fetchStrokeData(
+				cache,
+				'学',
+				as(
+					vi.fn(async () => {
+						throw new TypeError('Failed to fetch');
+					})
+				)
+			)
+		).toEqual({ kind: 'error', unreachable: true });
 		for (const status of [500, 502, 503, 504]) {
 			cache.clear();
-			expect(await fetchStrokeData(cache, '学', as(vi.fn(async () => jsonResponse({}, status))))).toEqual({ kind: 'error', unreachable: false });
+			expect(await fetchStrokeData(cache, '学', as(vi.fn(async () => jsonResponse({}, status))))).toEqual({
+				kind: 'error',
+				unreachable: false
+			});
 		}
 	});
 

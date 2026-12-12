@@ -109,7 +109,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	}
 	for (const f of files.sort()) {
 		const s = diffSummary(decodePng(readFileSync(f)));
-		const bands = s.bands.map((n, i) => (n ? `${i * 40}:${n}` : '')).filter(Boolean).join(' ');
+		const bands = s.bands
+			.map((n, i) => (n ? `${i * 40}:${n}` : ''))
+			.filter(Boolean)
+			.join(' ');
 		console.log(`${relative(root, f)}  ${s.count} px  box ${JSON.stringify(s.box)}  rows ${bands}`);
 	}
 	console.log(`${files.length} diff images`);

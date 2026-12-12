@@ -67,7 +67,10 @@ export function newRecoveryCodes(proof: OwnProof): Promise<{ recoveryCodes: stri
 }
 
 /** Enabling in an enrolment session answers 202 {confirm: true}: a code was mailed, confirm it next. */
-export function setEmailMethod(enabled: boolean, password?: string): Promise<{ email?: boolean; confirm?: boolean; resendAfter?: number }> {
+export function setEmailMethod(
+	enabled: boolean,
+	password?: string
+): Promise<{ email?: boolean; confirm?: boolean; resendAfter?: number }> {
 	return api('/api/account/mfa/email', { method: 'POST', body: { enabled, ...(password ? { password } : {}) } });
 }
 

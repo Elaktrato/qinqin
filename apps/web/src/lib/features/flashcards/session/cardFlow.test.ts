@@ -1,5 +1,11 @@
 import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
-import { contextFor, NO_LIMIT_ROWS, UTC_CONTEXT, type LimitRows, type StudyContext } from '#lib/studycore/studyContext.ts';
+import {
+	contextFor,
+	NO_LIMIT_ROWS,
+	UTC_CONTEXT,
+	type LimitRows,
+	type StudyContext
+} from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
 import deckSessionFixture from '../../../../../../../docs/contracts/cards/deck-session.json';
@@ -98,12 +104,8 @@ describe('isEligible', () => {
 	});
 
 	it('needs at least one usable character for writing cards', () => {
-		expect(
-			isEligible('writing', zhEntry, { language: 'zh', hasSentence: false, usableChars: ['学'] })
-		).toBe(true);
-		expect(
-			isEligible('writing', zhEntry, { language: 'ja', hasSentence: false, usableChars: [] })
-		).toBe(false);
+		expect(isEligible('writing', zhEntry, { language: 'zh', hasSentence: false, usableChars: ['学'] })).toBe(true);
+		expect(isEligible('writing', zhEntry, { language: 'ja', hasSentence: false, usableChars: [] })).toBe(false);
 		expect(isEligible('writing', zhEntry, { language: 'zh', hasSentence: false })).toBe(false);
 	});
 
@@ -161,7 +163,6 @@ describe('helpers', () => {
 		];
 		expect(tierForCard('a', reviews, now, DEFAULT_W, IDENTITY_CLOCK)).toBe(2);
 	});
-
 });
 
 describe('deckSessionItems', () => {
@@ -208,33 +209,19 @@ describe('deckSessionItems', () => {
 
 	it('shares the new-card limit between new cards and companions', () => {
 		const items = deckSessionItems({ ...base, kinds: ['vocab', 'sentence'], newLimit: 4 });
-		expect(items.map((item) => item.cardId)).toEqual([
-			'v1',
-			'v2',
-			'v3',
-			'companion:sentence:1'
-		]);
+		expect(items.map((item) => item.cardId)).toEqual(['v1', 'v2', 'v3', 'companion:sentence:1']);
 	});
 
 	it('reviews do not use up the new-card budget', () => {
 		const reviews = [review('v1', '2026-01-05T00:00:00Z', 1)];
 		const items = deckSessionItems({ ...base, reviews, kinds: ['vocab', 'sentence'], newLimit: 3 });
-		expect(items.map((item) => item.cardId)).toEqual([
-			'v1',
-			'v2',
-			'v3',
-			'companion:sentence:1'
-		]);
+		expect(items.map((item) => item.cardId)).toEqual(['v1', 'v2', 'v3', 'companion:sentence:1']);
 	});
 
 	it('includes existing companion cards of a selected kind and does not replan them', () => {
 		const existing = [...cards, card('s1', 'sentence', 1, { sentenceId: 7 })];
 		const items = deckSessionItems({ ...base, cards: existing, kinds: ['sentence'] });
-		expect(items.map((item) => item.cardId)).toEqual([
-			's1',
-			'companion:sentence:2',
-			'companion:sentence:3'
-		]);
+		expect(items.map((item) => item.cardId)).toEqual(['s1', 'companion:sentence:2', 'companion:sentence:3']);
 		expect(items[0]).toMatchObject({ kind: 'sentence', virtual: false, sentenceId: 7 });
 	});
 
@@ -242,9 +229,22 @@ describe('deckSessionItems', () => {
 	// sentence (no limit per word); unreviewed, they are new cards and share
 	// the deck's daily new-card limit.
 	it('saved sentence cards of one word are new cards under the new-card limit', () => {
-		const reviews = [review('v1', '2026-01-05T00:00:00Z'), review('v2', '2026-01-05T00:00:00Z'), review('v3', '2026-01-05T00:00:00Z')];
-		const saved = [1, 2, 3, 4].map((n) => card(`s${n}`, 'sentence', 1, { sentenceId: n, createdAt: `2026-02-0${n}T00:00:00Z` }));
-		const items = deckSessionItems({ ...base, now: new Date('2026-01-05T01:00:00Z'), reviews, cards: [...cards, ...saved], kinds: ['sentence'], newLimit: 2 });
+		const reviews = [
+			review('v1', '2026-01-05T00:00:00Z'),
+			review('v2', '2026-01-05T00:00:00Z'),
+			review('v3', '2026-01-05T00:00:00Z')
+		];
+		const saved = [1, 2, 3, 4].map((n) =>
+			card(`s${n}`, 'sentence', 1, { sentenceId: n, createdAt: `2026-02-0${n}T00:00:00Z` })
+		);
+		const items = deckSessionItems({
+			...base,
+			now: new Date('2026-01-05T01:00:00Z'),
+			reviews,
+			cards: [...cards, ...saved],
+			kinds: ['sentence'],
+			newLimit: 2
+		});
 		expect(items.map((item) => item.cardId)).toEqual(['s1', 's2']);
 		expect(items.map((item) => item.sentenceId)).toEqual([1, 2]);
 	});
@@ -252,8 +252,16 @@ describe('deckSessionItems', () => {
 
 describe('Round 1 cards without a written snapshot', () => {
 	it('get companions of every kind, writing included (checked when shown)', () => {
-		const legacy: StudyCard = { id: 'old', kind: 'vocab', entryId: 5, deckIds: ['general'], createdAt: '2025-01-01T00:00:00Z' };
-		const items = deckSessionItems({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const legacy: StudyCard = {
+			id: 'old',
+			kind: 'vocab',
+			entryId: 5,
+			deckIds: ['general'],
+			createdAt: '2025-01-01T00:00:00Z'
+		};
+		const items = deckSessionItems({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			cards: [legacy],
 			reviews: [],
 			deckIds: ['general'],
@@ -301,7 +309,11 @@ describe('deckSessionPlan offline', () => {
 		const virtual = offline.queue.filter((item) => item.virtual);
 		expect(virtual.map((item) => item.entryId)).toEqual([2]);
 		expect(virtual.every((item) => item.kind === 'sentence')).toBe(true);
-		expect(deckSessionPlan({ ...options, offline: true, offlineKnown: () => false }).queue.every((item) => !item.virtual)).toBe(true);
+		expect(
+			deckSessionPlan({ ...options, offline: true, offlineKnown: () => false }).queue.every(
+				(item) => !item.virtual
+			)
+		).toBe(true);
 	});
 });
 
@@ -375,7 +387,9 @@ describe('deckSessionPlan on the shared builder (#175)', () => {
 	const now = new Date('2026-03-01T00:00:00Z');
 	const words = (n: number) =>
 		Array.from({ length: n }, (_, i) =>
-			card(`v${String(i + 1).padStart(2, '0')}`, 'vocab', i + 1, { createdAt: `2026-01-01T00:00:${String(i).padStart(2, '0')}Z` })
+			card(`v${String(i + 1).padStart(2, '0')}`, 'vocab', i + 1, {
+				createdAt: `2026-01-01T00:00:${String(i).padStart(2, '0')}Z`
+			})
 		);
 	const base = {
 		ctx: UTC_CONTEXT,
@@ -401,7 +415,13 @@ describe('deckSessionPlan on the shared builder (#175)', () => {
 			decks: {},
 			existingDecks: null
 		});
-		const plan = deckSessionPlan({ ...base, ctx: unlimited, cards: words(40), kinds: ['vocab', 'sentence'], newLimit: 0 });
+		const plan = deckSessionPlan({
+			...base,
+			ctx: unlimited,
+			cards: words(40),
+			kinds: ['vocab', 'sentence'],
+			newLimit: 0
+		});
 		expect(plan.queue).toEqual([]);
 		expect(plan.backfillLeft).toBe(30);
 		expect(plan.reserve).toHaveLength(30);
@@ -455,9 +475,7 @@ describe('levelSessionItems', () => {
 			{ cardId: 'level:writing:11', entryId: 11, virtual: true, kind: 'writing' },
 			{ cardId: 'level:12', entryId: 12, virtual: true, kind: 'vocab' }
 		];
-		expect(levelSessionItems(mixed, [], ['writing']).map((i) => i.cardId)).toEqual([
-			'level:writing:11'
-		]);
+		expect(levelSessionItems(mixed, [], ['writing']).map((i) => i.cardId)).toEqual(['level:writing:11']);
 	});
 });
 
@@ -466,7 +484,9 @@ describe('sessionCounts', () => {
 		const now = new Date('2026-03-01T00:00:00Z');
 		const cards = [card('v1', 'vocab', 1), card('v2', 'vocab', 2)];
 		const reviews = [review('v1', '2026-01-05T00:00:00Z', 1)];
-		const items = deckSessionItems({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const items = deckSessionItems({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			cards,
 			reviews,
 			deckIds: ['general'],
@@ -479,7 +499,18 @@ describe('sessionCounts', () => {
 		expect(sessionCounts(items, reviews)).toEqual({
 			due: 1,
 			fresh: 3,
-			byKind: { vocab: 2, sentence: 0, writing: 0, tone: 2, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0, speaking: 0 }
+			byKind: {
+				vocab: 2,
+				sentence: 0,
+				writing: 0,
+				tone: 2,
+				reverse: 0,
+				cloze: 0,
+				read: 0,
+				listening: 0,
+				dictation: 0,
+				speaking: 0
+			}
 		});
 	});
 });
@@ -640,7 +671,13 @@ describe('resolveSentence', () => {
 });
 
 describe('buryAfterAnswer', () => {
-	function item(cardId: string, kind: StudyCardKind, entryId: number, virtual = false, extra: Partial<FlowItem> = {}): FlowItem {
+	function item(
+		cardId: string,
+		kind: StudyCardKind,
+		entryId: number,
+		virtual = false,
+		extra: Partial<FlowItem> = {}
+	): FlowItem {
 		return { cardId, kind, entryId, virtual, card: null, ...extra };
 	}
 	const answered = (kind: StudyCardKind, entryId: number, cardId: string) => ({ kind, entryId, cardId });
@@ -813,7 +850,10 @@ describe('deckSessionPlan with daily limits', () => {
 			card('v1', 'vocab', 1, { written: '学习', deckIds: ['full'], createdAt: '2026-01-01T00:00:00Z' }),
 			card('v2', 'vocab', 2, { written: '学习', deckIds: ['general'], createdAt: '2026-01-02T00:00:00Z' })
 		];
-		const ctx: StudyContext = { ...UTC_CONTEXT, limits: { workspace: null, decks: { full: { new: 0 } }, existingDecks: null } };
+		const ctx: StudyContext = {
+			...UTC_CONTEXT,
+			limits: { workspace: null, decks: { full: { new: 0 } }, existingDecks: null }
+		};
 		const plan = deckSessionPlan({ ...opts, cards, deckIds: ['full', 'general'], kinds: ['sentence'], ctx });
 		expect(plan.queue.map((item) => item.entryId)).toEqual([2]);
 	});
@@ -832,15 +872,25 @@ describe('deckSessionPlan with daily limits', () => {
 describe('daily counts include cards that are not shown', () => {
 	const now = new Date('2026-03-01T12:00:00Z');
 	const rev = (n: number, cardId: string): ReviewEvent => ({
-		id: `01JREG${String(n).padStart(20, '0')}`, workspaceId: 1, device: 'w', ts: '2026-03-01T08:00:00Z', type: 'review',
+		id: `01JREG${String(n).padStart(20, '0')}`,
+		workspaceId: 1,
+		device: 'w',
+		ts: '2026-03-01T08:00:00Z',
+		type: 'review',
 		payload: { cardId, mode: 'reverse', grade: 3 }
 	});
 	const mk = (id: string, kind: StudyCardKind, entryId: number, deckIds: string[]): StudyCard => ({
-		id, kind, entryId, deckIds, createdAt: '2026-01-01T00:00:00Z', written: '学习'
+		id,
+		kind,
+		entryId,
+		deckIds,
+		createdAt: '2026-01-01T00:00:00Z',
+		written: '学习'
 	});
-	const settings = (deckId: string, on: boolean) => ({
-		[deckId]: { deckId, cardTypes: on ? ['reverse'] : [], extra: {} }
-	}) as never;
+	const settings = (deckId: string, on: boolean) =>
+		({
+			[deckId]: { deckId, cardTypes: on ? ['reverse'] : [], extra: {} }
+		}) as never;
 	const lim = (decks: Record<string, { new: number }>): StudyContext => ({
 		...UTC_CONTEXT,
 		limits: { workspace: null, decks, existingDecks: null }
@@ -848,27 +898,44 @@ describe('daily counts include cards that are not shown', () => {
 
 	it('a reverse card reviewed today still uses the deck allowance after Reverse is switched off', () => {
 		const cards = [
-			mk('v1', 'vocab', 1, ['A']), mk('r1', 'reverse', 1, ['A']),
-			mk('v2', 'vocab', 2, ['A']), mk('r2', 'reverse', 2, ['A']),
+			mk('v1', 'vocab', 1, ['A']),
+			mk('r1', 'reverse', 1, ['A']),
+			mk('v2', 'vocab', 2, ['A']),
+			mk('r2', 'reverse', 2, ['A']),
 			mk('v3', 'vocab', 3, ['A'])
 		];
 		const reviews = [rev(1, 'r1'), rev(2, 'r2')];
 		const plan = deckSessionPlan({
-			cards, reviews, deckIds: ['A'], kinds: ['vocab'], newLimit: 50, reviewLimit: 50, now, w: DEFAULT_W,
-			language: 'zh', deckSettings: settings('A', false), ctx: lim({ A: { new: 2 } })
+			cards,
+			reviews,
+			deckIds: ['A'],
+			kinds: ['vocab'],
+			newLimit: 50,
+			reviewLimit: 50,
+			now,
+			w: DEFAULT_W,
+			language: 'zh',
+			deckSettings: settings('A', false),
+			ctx: lim({ A: { new: 2 } })
 		});
 		expect(plan.queue.filter((i) => !i.virtual && i.kind === 'vocab' && i.cardId === 'v3')).toHaveLength(0);
 		expect(plan.queue).toHaveLength(0);
 	});
 
 	it('a reverse card in decks A and B reviewed today counts toward B in a session of B', () => {
-		const cards = [
-			mk('v1', 'vocab', 1, ['B']), mk('r1', 'reverse', 1, ['A', 'B']),
-			mk('v2', 'vocab', 2, ['B'])
-		];
+		const cards = [mk('v1', 'vocab', 1, ['B']), mk('r1', 'reverse', 1, ['A', 'B']), mk('v2', 'vocab', 2, ['B'])];
 		const plan = deckSessionPlan({
-			cards, reviews: [rev(1, 'r1')], deckIds: ['B'], kinds: ['vocab'], newLimit: 50, reviewLimit: 50, now, w: DEFAULT_W,
-			language: 'zh', deckSettings: settings('A', true), ctx: lim({ B: { new: 1 } })
+			cards,
+			reviews: [rev(1, 'r1')],
+			deckIds: ['B'],
+			kinds: ['vocab'],
+			newLimit: 50,
+			reviewLimit: 50,
+			now,
+			w: DEFAULT_W,
+			language: 'zh',
+			deckSettings: settings('A', true),
+			ctx: lim({ B: { new: 1 } })
 		});
 		expect(plan.queue).toHaveLength(0);
 	});
@@ -934,7 +1001,12 @@ describe('docs/contracts/cards/deck-session.json', () => {
 		const deckSettings =
 			c.deckSettings === undefined
 				? undefined
-				: Object.fromEntries(Object.entries(c.deckSettings).map(([deckId, cardTypes]) => [deckId, { deckId, cardTypes, extra: {} }]));
+				: Object.fromEntries(
+						Object.entries(c.deckSettings).map(([deckId, cardTypes]) => [
+							deckId,
+							{ deckId, cardTypes, extra: {} }
+						])
+					);
 		const rank = c.newRank;
 		return {
 			cards: c.cards,

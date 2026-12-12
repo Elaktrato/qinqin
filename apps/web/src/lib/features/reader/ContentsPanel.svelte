@@ -43,9 +43,13 @@
 					aria-labelledby={n === current ? `${titleId} ${id}-now` : undefined}
 					onclick={() => onjump?.()}
 				>
-					{#if named}<span id={titleId} {lang}>{named}</span>{:else}<span id={titleId}>{t('reader.chapter', { n: n + 1 })}</span>{/if}
+					{#if named}<span id={titleId} {lang}>{named}</span>{:else}<span id={titleId}>
+							{t('reader.chapter', { n: n + 1 })}
+						</span>{/if}
 					<!-- The "reading now" suffix is interface text: outside the title's lang. -->
-					{#if n === current}<span id="{id}-now" class="visually-hidden">{t('reader.contents.currentSuffix')}</span>{/if}
+					{#if n === current}<span id="{id}-now" class="visually-hidden">
+							{t('reader.contents.currentSuffix')}
+						</span>{/if}
 				</a>
 			</li>
 		{/each}

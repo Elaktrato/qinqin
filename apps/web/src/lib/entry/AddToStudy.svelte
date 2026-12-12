@@ -159,20 +159,24 @@
 <div class="add-to-study">
 	<div class="actions">
 		{#if inDeck === true}
-			<span class="in-study"><Tag tone="accent"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Tag></span>
+			<span class="in-study">
+				<Tag tone="accent"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Tag>
+			</span>
 			{#if wordCards.length > 0}
 				{#if suspended}
 					<Tag>{t('entry.study.suspended')}</Tag>
-					<Button variant="plain" disabled={suspending} onclick={() => void setSuspended(false)}
-						>{t('entry.study.unsuspend')}</Button
-					>
+					<Button variant="plain" disabled={suspending} onclick={() => void setSuspended(false)}>
+						{t('entry.study.unsuspend')}
+					</Button>
 				{:else}
 					<Button
 						variant="plain"
 						disabled={suspending}
 						aria-label={t('entry.study.suspendLabel')}
-						onclick={() => void setSuspended(true)}>{t('entry.study.suspend')}</Button
+						onclick={() => void setSuspended(true)}
 					>
+						{t('entry.study.suspend')}
+					</Button>
 				{/if}
 			{/if}
 		{:else}
@@ -182,7 +186,11 @@
 			<IconButton
 				tone="accent"
 				icon="add"
-				label={saving ? t('entry.study.adding') : inDeck === null ? t('entry.study.checking') : t('entry.study.add')}
+				label={saving
+					? t('entry.study.adding')
+					: inDeck === null
+						? t('entry.study.checking')
+						: t('entry.study.add')}
 				disabled={saving || inDeck !== false}
 				aria-busy={saving || inDeck === null}
 				onclick={() => void add(GENERAL_DECK_ID)}

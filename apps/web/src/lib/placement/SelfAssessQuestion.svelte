@@ -32,12 +32,16 @@
 
 <div class="test" data-testid={testid}>
 	<p class="meta">{progress}</p>
-	<p class="prompt">{unit === 'character' ? t('settings.placement.promptChar') : t('settings.placement.promptWord')}</p>
+	<p class="prompt">
+		{unit === 'character' ? t('settings.placement.promptChar') : t('settings.placement.promptWord')}
+	</p>
 	<p class="item" lang={language}>{written}</p>
 	<p class="meta">{t('settings.placement.honest')}</p>
 	<div class="answers">
 		<Button wide onclick={() => onreply(true)} data-testid="placement-know">{t('settings.placement.know')}</Button>
-		<Button wide onclick={() => onreply(false)} data-testid="placement-unsure">{t('settings.placement.unsure')}</Button>
+		<Button wide onclick={() => onreply(false)} data-testid="placement-unsure">
+			{t('settings.placement.unsure')}
+		</Button>
 	</div>
 	<div class="out"><Button variant="plain" tone="muted" onclick={oncancel}>{cancelLabel}</Button></div>
 </div>

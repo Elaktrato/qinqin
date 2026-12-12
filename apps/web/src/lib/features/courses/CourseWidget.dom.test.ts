@@ -1,8 +1,15 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
-vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/courses.ts')>()),
+	courses: vi.fn(),
+	course: vi.fn()
+}));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
+	loadStudyHistory: vi.fn()
+}));
 
 import { course, courses } from '#lib/api/courses.ts';
 import type { StudyEvent } from '#lib/events/index.ts';
@@ -14,8 +21,24 @@ import { testCourse } from './testing/course';
 
 let ctx: TestContext;
 const ws = { id: 7, language: 'zh', name: '', settings: {}, updatedAt: '' } as never;
-const info = { id: 'zh-test', name: 'Test course', version: '1', language: 'zh', license: 'CC-BY-4.0', attribution: 'tests', notice: '', title: { en: 'Test course' } };
-const ev = (id: string, payload: Record<string, unknown>): StudyEvent => ({ id, workspaceId: 7, device: 'web', ts: `2026-11-28T08:00:0${id}Z`, type: 'course', payload: { course: 'zh-test', ...payload } });
+const info = {
+	id: 'zh-test',
+	name: 'Test course',
+	version: '1',
+	language: 'zh',
+	license: 'CC-BY-4.0',
+	attribution: 'tests',
+	notice: '',
+	title: { en: 'Test course' }
+};
+const ev = (id: string, payload: Record<string, unknown>): StudyEvent => ({
+	id,
+	workspaceId: 7,
+	device: 'web',
+	ts: `2026-11-28T08:00:0${id}Z`,
+	type: 'course',
+	payload: { course: 'zh-test', ...payload }
+});
 
 beforeEach(() => {
 	ctx = testContext();
@@ -35,7 +58,9 @@ describe('Continue course on Home (#225)', () => {
 		await screen.findByRole('heading', { level: 2, name: 'Test course' });
 		expect(screen.getByText('Start at the very beginning, one short lesson at a time.')).toBeTruthy();
 		// The start unit has only a listening lesson and no words: not on the path, not counted (#488).
-		expect(screen.getByRole('link', { name: 'Start: Script' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/script');
+		expect(screen.getByRole('link', { name: 'Start: Script' }).getAttribute('href')).toBe(
+			'/courses/play/zh-test/hello/script'
+		);
 		expect(screen.getByRole('link', { name: 'Roadmap' }).getAttribute('href')).toBe('/courses');
 		expect(screen.getByText('0 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
@@ -43,12 +68,16 @@ describe('Continue course on Home (#225)', () => {
 	it('midway, it names the section and unit and continues at the next lesson', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			history({
-				courseEvents: [ev('2', { kind: 'lesson-finished', unit: 'hello', lesson: 'script', score: 1, total: 1, words: [] })]
+				courseEvents: [
+					ev('2', { kind: 'lesson-finished', unit: 'hello', lesson: 'script', score: 1, total: 1, words: [] })
+				]
 			})
 		);
 		render(CourseWidget, { context: ctx.context });
 		await screen.findByText('Level 1 · hello');
-		expect(screen.getByRole('link', { name: 'Continue: New words 1' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/words-1');
+		expect(screen.getByRole('link', { name: 'Continue: New words 1' }).getAttribute('href')).toBe(
+			'/courses/play/zh-test/hello/words-1'
+		);
 		expect(screen.getByText('0 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
 
@@ -61,12 +90,20 @@ describe('Continue course on Home (#225)', () => {
 		refilled.sections[1].units[0].lessons.shift();
 		vi.mocked(course).mockResolvedValue(refilled);
 		render(CourseWidget, { context: ctx.context });
-		await waitFor(() => expect(screen.getByRole('link', { name: 'Start: New words 1' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/words-1'));
+		await waitFor(() =>
+			expect(screen.getByRole('link', { name: 'Start: New words 1' }).getAttribute('href')).toBe(
+				'/courses/play/zh-test/hello/words-1'
+			)
+		);
 		expect(course).toHaveBeenCalledTimes(1);
 	});
 
 	it('a finished course points to what comes next', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', { kind: 'section-exam', section: 'level-2', score: 1, total: 1, passed: true })] }));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({
+				courseEvents: [ev('1', { kind: 'section-exam', section: 'level-2', score: 1, total: 1, passed: true })]
+			})
+		);
 		render(CourseWidget, { context: ctx.context });
 		await screen.findByText('You have finished the course.');
 		expect(screen.getByRole('link', { name: 'See what comes next' }).getAttribute('href')).toBe('/courses');
@@ -96,14 +133,30 @@ describe('Continue course on Home (#225)', () => {
 			history({
 				courseEvents: [
 					ev('1', { kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: false }),
-					ev('2', { kind: 'lesson-finished', unit: 'study', lesson: 'words-1', score: 1, total: 1, words: [] }),
-					ev('3', { kind: 'lesson-finished', unit: 'study', lesson: 'practice', score: 1, total: 1, words: [] })
+					ev('2', {
+						kind: 'lesson-finished',
+						unit: 'study',
+						lesson: 'words-1',
+						score: 1,
+						total: 1,
+						words: []
+					}),
+					ev('3', {
+						kind: 'lesson-finished',
+						unit: 'study',
+						lesson: 'practice',
+						score: 1,
+						total: 1,
+						words: []
+					})
 				]
 			})
 		);
 		render(CourseWidget, { context: ctx.context });
 		await screen.findByText('Level 2 · money');
-		expect(screen.getByRole('link', { name: 'Continue: New words 1' }).getAttribute('href')).toBe('/courses/play/zh-test/money/words-1');
+		expect(screen.getByRole('link', { name: 'Continue: New words 1' }).getAttribute('href')).toBe(
+			'/courses/play/zh-test/money/words-1'
+		);
 		expect(screen.getByText('2 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
 });

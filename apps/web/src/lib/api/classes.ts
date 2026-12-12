@@ -50,8 +50,13 @@ export async function createAssignment(groupId: number, input: AssignmentInput):
 	return (await api<{ assignment: Assignment }>(base(groupId), { method: 'POST', body: input })).assignment;
 }
 
-export async function editAssignment(groupId: number, id: number, patch: { note?: string; dueDate?: string | null }): Promise<Assignment> {
-	return (await api<{ assignment: Assignment }>(`${base(groupId)}/${id}`, { method: 'PATCH', body: patch })).assignment;
+export async function editAssignment(
+	groupId: number,
+	id: number,
+	patch: { note?: string; dueDate?: string | null }
+): Promise<Assignment> {
+	return (await api<{ assignment: Assignment }>(`${base(groupId)}/${id}`, { method: 'PATCH', body: patch }))
+		.assignment;
 }
 
 export function deleteAssignment(groupId: number, id: number): Promise<void> {
@@ -59,7 +64,8 @@ export function deleteAssignment(groupId: number, id: number): Promise<void> {
 }
 
 export async function markAssignment(groupId: number, id: number, done: boolean): Promise<Assignment> {
-	return (await api<{ assignment: Assignment }>(`${base(groupId)}/${id}/done`, { method: 'PUT', body: { done } })).assignment;
+	return (await api<{ assignment: Assignment }>(`${base(groupId)}/${id}/done`, { method: 'PUT', body: { done } }))
+		.assignment;
 }
 
 export async function assignmentProgress(groupId: number): Promise<StudentProgress[]> {

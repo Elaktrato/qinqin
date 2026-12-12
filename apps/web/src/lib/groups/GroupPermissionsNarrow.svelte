@@ -2,7 +2,12 @@
 	// A group admin's narrowing (#319): per permission, on as far as this group decides, or turned off for the
 	// group. What the server administrator does not give stays off and cannot be turned on here; the server accepts
 	// nothing but narrowings from a group admin.
-	import { groupPermissions, narrowGroupPermissions, type GroupPermissions, type PermissionKey } from '#lib/api/permissions.ts';
+	import {
+		groupPermissions,
+		narrowGroupPermissions,
+		type GroupPermissions,
+		type PermissionKey
+	} from '#lib/api/permissions.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Section, SwitchRow } from '#lib/ui/index.ts';
 	import { PermissionsForm } from './permissionsForm.svelte.ts';

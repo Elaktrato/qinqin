@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { CharRow } from '#lib/api/types.ts';
-import type { CellState } from './charGroups';
 import {
 	FIRST_BATCH,
 	RENDER_BATCH,
@@ -18,10 +17,6 @@ import {
 
 function row(i: number, c: string, extra: Partial<CharRow> = {}): CharRow {
 	return { i, c, ...extra };
-}
-
-function cell(r: CharRow, score = 0): CellState {
-	return { char: r, score, stage: score === 0 ? 'none' : 'new', reviewedCards: 0 };
 }
 
 describe('gridMove', () => {
@@ -191,6 +186,13 @@ describe('stage names', () => {
 	it('are the word states’ names (one scale for words and characters, lib/stages)', async () => {
 		const { WORD_STATES } = await import('#lib/stats/wordStates.ts');
 		expect(STAGE_INFO.slice(1).map((s) => s.label)).toEqual(WORD_STATES.map((s) => s.label));
-		expect(STAGE_INFO.map((s) => s.label)).toEqual(['Not studied', 'New', 'Learning', 'Young', 'Mature', 'Mastered']);
+		expect(STAGE_INFO.map((s) => s.label)).toEqual([
+			'Not studied',
+			'New',
+			'Learning',
+			'Young',
+			'Mature',
+			'Mastered'
+		]);
 	});
 });

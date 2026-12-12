@@ -42,12 +42,7 @@ export async function loadNote(ws: number, entryId: number): Promise<Note | null
  * unknown members. Blank text deletes the note (null); too long throws
  * NoteTooLongError before any request.
  */
-export async function saveNote(
-	ws: number,
-	entryId: number,
-	text: string,
-	previous: Note | null
-): Promise<Note | null> {
+export async function saveNote(ws: number, entryId: number, text: string, previous: Note | null): Promise<Note | null> {
 	const save = normalizeNoteText(text);
 	if (save.kind === 'tooLong') throw new NoteTooLongError(save.chars);
 	if (save.kind === 'delete') {

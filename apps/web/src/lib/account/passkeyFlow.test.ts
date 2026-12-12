@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { PasskeyAlreadyHere, PasskeyCancelled, passkeyConfirm, passkeyRegister, passkeySecondStep, passkeySignIn } from './passkeyFlow';
+import {
+	PasskeyAlreadyHere,
+	PasskeyCancelled,
+	passkeyConfirm,
+	passkeyRegister,
+	passkeySecondStep,
+	passkeySignIn
+} from './passkeyFlow';
 
 const loginOptions = { challenge: 'Y2hhbGxlbmdl', rpId: 'qinqin.example.org', userVerification: 'required' };
 const createOptions = {
@@ -18,7 +25,10 @@ describe('passkey ceremonies', () => {
 		const finish = vi.fn(async () => ({ status: 'ok', token: 'tok' }));
 		const out = await passkeySignIn({
 			credentials: { get, create: vi.fn() },
-			api: { passkeyLoginBegin: async () => ({ ceremony: 'c1', publicKey: loginOptions, expiresAt: '' }), passkeyLoginFinish: finish }
+			api: {
+				passkeyLoginBegin: async () => ({ ceremony: 'c1', publicKey: loginOptions, expiresAt: '' }),
+				passkeyLoginFinish: finish
+			}
 		});
 		expect(out.token).toBe('tok');
 		expect(finish).toHaveBeenCalledWith('c1', { id: 'Y3JlZA' });
@@ -32,7 +42,10 @@ describe('passkey ceremonies', () => {
 		await passkeySignIn(
 			{
 				credentials: { get, create: vi.fn() },
-				api: { passkeyLoginBegin: async () => ({ ceremony: 'c', publicKey: loginOptions, expiresAt: '' }), passkeyLoginFinish: async () => ({ status: 'ok' }) }
+				api: {
+					passkeyLoginBegin: async () => ({ ceremony: 'c', publicKey: loginOptions, expiresAt: '' }),
+					passkeyLoginFinish: async () => ({ status: 'ok' })
+				}
 			},
 			{ conditional: true, signal }
 		);
@@ -43,8 +56,14 @@ describe('passkey ceremonies', () => {
 	it('turns a closed dialog into PasskeyCancelled and sends nothing', async () => {
 		const finish = vi.fn();
 		const deps = {
-			credentials: { get: vi.fn(async () => Promise.reject(new DOMException('no', 'NotAllowedError'))), create: vi.fn() },
-			api: { passkeyLoginBegin: async () => ({ ceremony: 'c', publicKey: loginOptions, expiresAt: '' }), passkeyLoginFinish: finish }
+			credentials: {
+				get: vi.fn(async () => Promise.reject(new DOMException('no', 'NotAllowedError'))),
+				create: vi.fn()
+			},
+			api: {
+				passkeyLoginBegin: async () => ({ ceremony: 'c', publicKey: loginOptions, expiresAt: '' }),
+				passkeyLoginFinish: finish
+			}
 		};
 		await expect(passkeySignIn(deps)).rejects.toBeInstanceOf(PasskeyCancelled);
 		expect(finish).not.toHaveBeenCalled();
@@ -54,7 +73,10 @@ describe('passkey ceremonies', () => {
 		await passkeySecondStep(
 			{
 				credentials: { get: async () => cred, create: vi.fn() },
-				api: { passkeyMfaBegin: async () => ({ ceremony: 'm', publicKey: loginOptions, expiresAt: '' }), passkeyMfaFinish: finish }
+				api: {
+					passkeyMfaBegin: async () => ({ ceremony: 'm', publicKey: loginOptions, expiresAt: '' }),
+					passkeyMfaFinish: finish
+				}
 			},
 			'chal'
 		);
@@ -72,18 +94,34 @@ describe('passkey ceremonies', () => {
 	});
 	it('registers with the proof and maps a passkey already on this device', async () => {
 		const begin = vi.fn(async () => ({ ceremony: 'r', publicKey: createOptions, expiresAt: '' }));
-		const finish = vi.fn(async () => ({ passkey: { id: 1, name: 'Laptop', createdAt: '', lastUsedAt: null, transports: [], backedUp: false } }));
+		const finish = vi.fn(async () => ({
+			passkey: { id: 1, name: 'Laptop', createdAt: '', lastUsedAt: null, transports: [], backedUp: false }
+		}));
 		const create = vi.fn(async (_o?: CredentialCreationOptions) => cred);
-		await passkeyRegister({ credentials: { get: vi.fn(), create }, api: { passkeyRegisterBegin: begin, passkeyRegisterFinish: finish } }, 'Laptop', {
-			password: 'pw'
-		});
+		await passkeyRegister(
+			{
+				credentials: { get: vi.fn(), create },
+				api: { passkeyRegisterBegin: begin, passkeyRegisterFinish: finish }
+			},
+			'Laptop',
+			{
+				password: 'pw'
+			}
+		);
 		expect(begin).toHaveBeenCalledWith('Laptop', { password: 'pw' });
 		expect(finish).toHaveBeenCalledWith('r', { id: 'Y3JlZA' });
 		const arg = create.mock.calls[0][0] as CredentialCreationOptions;
 		expect(arg.publicKey?.user.name).toBe('bobby');
 		const dup = vi.fn(async () => Promise.reject(new DOMException('dup', 'InvalidStateError')));
 		await expect(
-			passkeyRegister({ credentials: { get: vi.fn(), create: dup }, api: { passkeyRegisterBegin: begin, passkeyRegisterFinish: finish } }, 'x', {})
+			passkeyRegister(
+				{
+					credentials: { get: vi.fn(), create: dup },
+					api: { passkeyRegisterBegin: begin, passkeyRegisterFinish: finish }
+				},
+				'x',
+				{}
+			)
 		).rejects.toBeInstanceOf(PasskeyAlreadyHere);
 	});
 });

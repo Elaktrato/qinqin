@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { studyDay, type StudyDay } from '#lib/time/studyDay.ts';
 
 let day: StudyDay = studyDay([{ zone: 'Asia/Tokyo', from: null }]);
-let history = [{ zone: 'Asia/Tokyo', from: null as string | null }];
+const history = [{ zone: 'Asia/Tokyo', from: null as string | null }];
 const listeners = new Set<(d: StudyDay) => void>();
 
 import { contextForData, onContextStale, type StudyDaysView } from './currentContext';
@@ -19,7 +19,14 @@ const days: StudyDaysView = {
 import type { VacationPeriod } from './vacation';
 
 const period = (over: Partial<VacationPeriod>): VacationPeriod => ({
-	version: 1, id: 'A', start: '2026-12-01', end: '2026-12-05', scope: 'all', createdDay: '2026-11-01', createdAt: '2026-11-01T00:00:00Z', ...over
+	version: 1,
+	id: 'A',
+	start: '2026-12-01',
+	end: '2026-12-05',
+	scope: 'all',
+	createdDay: '2026-11-01',
+	createdAt: '2026-11-01T00:00:00Z',
+	...over
 });
 
 describe('contextForData', () => {

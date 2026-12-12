@@ -6,7 +6,14 @@
 	// form holds a secret.
 	import { onDestroy, onMount } from 'svelte';
 	import { ApiError } from '#lib/api/client.ts';
-	import { getOffsite, newOffsiteKey, putOffsite, runOffsite, testOffsiteRestore, type OffsiteAnswer } from '#lib/api/adminOffsite.ts';
+	import {
+		getOffsite,
+		newOffsiteKey,
+		putOffsite,
+		runOffsite,
+		testOffsiteRestore,
+		type OffsiteAnswer
+	} from '#lib/api/adminOffsite.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime } from '#lib/i18n/format.ts';
 	import Msg from '#lib/ui/Msg.svelte';
@@ -65,7 +72,11 @@
 			if (resetDraft || !draft) draft = draftFrom(answer.settings);
 			if (!answer.status.running) polls = 0;
 		} catch (err) {
-			error = offsiteError(err instanceof ApiError ? err.code : undefined, err instanceof ApiError ? err.body : undefined, t('admin.offsite.loadError'));
+			error = offsiteError(
+				err instanceof ApiError ? err.code : undefined,
+				err instanceof ApiError ? err.body : undefined,
+				t('admin.offsite.loadError')
+			);
 		}
 		schedule();
 	}
@@ -84,7 +95,11 @@
 		try {
 			await fn();
 		} catch (err) {
-			error = offsiteError(err instanceof ApiError ? err.code : undefined, err instanceof ApiError ? err.body : undefined, fallback);
+			error = offsiteError(
+				err instanceof ApiError ? err.code : undefined,
+				err instanceof ApiError ? err.body : undefined,
+				fallback
+			);
 		} finally {
 			busy = false;
 		}
@@ -93,7 +108,18 @@
 	/** A refusal that is not about the proof, in the offsite sentences (the sheet says the proof's own). */
 	function offsiteFailure(err: unknown, fallback: string): never {
 		const code = err instanceof ApiError ? err.code : undefined;
-		if (code && ['wrong_password', 'code_invalid', 'rate_limited', 'password_required', 'confirmation_invalid', 'busy'].includes(code)) throw err;
+		if (
+			code &&
+			[
+				'wrong_password',
+				'code_invalid',
+				'rate_limited',
+				'password_required',
+				'confirmation_invalid',
+				'busy'
+			].includes(code)
+		)
+			throw err;
 		throw new ActionFailed(offsiteError(code, err instanceof ApiError ? err.body : undefined, fallback));
 	}
 
@@ -186,14 +212,25 @@
 
 		<SectionHeading text={t('admin.offsite.passphrase.title')} level={3} />
 		{#if answer.settings.key}
-			<p>{t('admin.offsite.passphrase.set', { id: answer.settings.key.id, date: formatDateTime(answer.settings.key.createdAt) })}</p>
+			<p>
+				{t('admin.offsite.passphrase.set', {
+					id: answer.settings.key.id,
+					date: formatDateTime(answer.settings.key.createdAt)
+				})}
+			</p>
 			<p class="hint">{t('admin.offsite.passphrase.change')}</p>
 		{:else}
 			<p>{t('admin.offsite.passphrase.none')}</p>
 		{/if}
 		<p class="warn" role="note">{t('admin.offsite.passphrase.warning')}</p>
 		<form class="stack" onsubmit={setKey}>
-			<Field label={t('admin.offsite.passphrase.new')} type="password" autocomplete="new-password" hint={t('admin.offsite.passphrase.hint')} bind:value={pass} />
+			<Field
+				label={t('admin.offsite.passphrase.new')}
+				type="password"
+				autocomplete="new-password"
+				hint={t('admin.offsite.passphrase.hint')}
+				bind:value={pass}
+			/>
 			<Field
 				label={t('admin.offsite.passphrase.again')}
 				type="password"
@@ -202,7 +239,9 @@
 				bind:value={passAgain}
 			/>
 			<div class="actions">
-				<Button type="submit" disabled={busy || pass === '' || passphraseProblem(pass, passAgain) !== ''}>{t('admin.offsite.passphrase.save')}</Button>
+				<Button type="submit" disabled={busy || pass === '' || passphraseProblem(pass, passAgain) !== ''}>
+					{t('admin.offsite.passphrase.save')}
+				</Button>
 			</div>
 		</form>
 
@@ -211,31 +250,101 @@
 				label={t('admin.offsite.target.title')}
 				value={draft.target}
 				onchange={(v) => (draft!.target = v as 's3' | 'webdav' | 'local')}
-				options={(['s3', 'webdav', 'local'] as const).map((target) => ({ value: target, label: TARGET_LABELS[target] }))}
+				options={(['s3', 'webdav', 'local'] as const).map((target) => ({
+					value: target,
+					label: TARGET_LABELS[target]
+				}))}
 			/>
 			{#if draft.target === 'local'}
-				<p class="hint">{answer.environment.localDir ? t('admin.offsite.local.on') : t('admin.offsite.local.off')}</p>
+				<p class="hint">
+					{answer.environment.localDir ? t('admin.offsite.local.on') : t('admin.offsite.local.off')}
+				</p>
 			{:else}
-				{#if !answer.environment.secretAvailable}<p class="warn" role="note">{t('admin.offsite.secret.unavailable')}</p>{/if}
+				{#if !answer.environment.secretAvailable}<p class="warn" role="note">
+						{t('admin.offsite.secret.unavailable')}
+					</p>{/if}
 				{#if draft.target === 's3'}
-					<Field label={t('admin.offsite.s3.endpoint')} name="endpoint" type="url" placeholder="https://s3.example.com" bind:value={draft.s3.endpoint} required />
-					<Field label={t('admin.offsite.s3.region')} name="region" spellcheck="false" autocapitalize="off" bind:value={draft.s3.region} required />
-					<Field label={t('admin.offsite.s3.bucket')} name="bucket" spellcheck="false" autocapitalize="off" bind:value={draft.s3.bucket} required />
-					<Field label={t('admin.offsite.s3.prefix')} name="prefix" spellcheck="false" autocapitalize="off" bind:value={draft.s3.prefix} />
-					<SwitchRow label={t('admin.offsite.s3.pathStyle')} checked={draft.s3.pathStyle} onchange={(on) => (draft!.s3.pathStyle = on)} />
-					<Field label={t('admin.offsite.s3.accessKey')} name="accessKeyId" autocomplete="off" spellcheck="false" autocapitalize="off" bind:value={draft.s3.accessKeyId} required />
+					<Field
+						label={t('admin.offsite.s3.endpoint')}
+						name="endpoint"
+						type="url"
+						placeholder="https://s3.example.com"
+						bind:value={draft.s3.endpoint}
+						required
+					/>
+					<Field
+						label={t('admin.offsite.s3.region')}
+						name="region"
+						spellcheck="false"
+						autocapitalize="off"
+						bind:value={draft.s3.region}
+						required
+					/>
+					<Field
+						label={t('admin.offsite.s3.bucket')}
+						name="bucket"
+						spellcheck="false"
+						autocapitalize="off"
+						bind:value={draft.s3.bucket}
+						required
+					/>
+					<Field
+						label={t('admin.offsite.s3.prefix')}
+						name="prefix"
+						spellcheck="false"
+						autocapitalize="off"
+						bind:value={draft.s3.prefix}
+					/>
+					<SwitchRow
+						label={t('admin.offsite.s3.pathStyle')}
+						checked={draft.s3.pathStyle}
+						onchange={(on) => (draft!.s3.pathStyle = on)}
+					/>
+					<Field
+						label={t('admin.offsite.s3.accessKey')}
+						name="accessKeyId"
+						autocomplete="off"
+						spellcheck="false"
+						autocapitalize="off"
+						bind:value={draft.s3.accessKeyId}
+						required
+					/>
 				{:else}
-					<Field label={t('admin.offsite.webdav.url')} name="url" type="url" placeholder="https://cloud.example.org/remote.php/dav/files/you/qinqin/" bind:value={draft.webdav.url} required />
-					<Field label={t('admin.offsite.webdav.username')} name="username" autocomplete="off" autocapitalize="off" bind:value={draft.webdav.username} required />
+					<Field
+						label={t('admin.offsite.webdav.url')}
+						name="url"
+						type="url"
+						placeholder="https://cloud.example.org/remote.php/dav/files/you/qinqin/"
+						bind:value={draft.webdav.url}
+						required
+					/>
+					<Field
+						label={t('admin.offsite.webdav.username')}
+						name="username"
+						autocomplete="off"
+						autocapitalize="off"
+						bind:value={draft.webdav.username}
+						required
+					/>
 				{/if}
-				{#if answer.settings.secret === 'undecryptable'}<p class="warn" role="note">{t('admin.offsite.secret.undecryptable')}</p>{/if}
+				{#if answer.settings.secret === 'undecryptable'}<p class="warn" role="note">
+						{t('admin.offsite.secret.undecryptable')}
+					</p>{/if}
 				{#if draft.secretChoice === 'keep' && !secretAgain}
 					<Row label={t('admin.offsite.secret.set')} />
-					<div><Button variant="plain" onclick={() => (draft!.secretChoice = 'replace')}>{t('admin.offsite.secret.replace')}</Button></div>
+					<div>
+						<Button variant="plain" onclick={() => (draft!.secretChoice = 'replace')}>
+							{t('admin.offsite.secret.replace')}
+						</Button>
+					</div>
 				{:else}
-					{#if secretAgain && draft.secretChoice === 'keep'}<p class="hint">{t('admin.offsite.secret.again')}</p>{/if}
+					{#if secretAgain && draft.secretChoice === 'keep'}<p class="hint">
+							{t('admin.offsite.secret.again')}
+						</p>{/if}
 					<Field
-						label={draft.target === 's3' ? t('admin.offsite.s3.secret') : t('admin.offsite.webdav.password')}
+						label={draft.target === 's3'
+							? t('admin.offsite.s3.secret')
+							: t('admin.offsite.webdav.password')}
 						type="password"
 						name="secret"
 						autocomplete="new-password"
@@ -243,13 +352,24 @@
 						oninput={() => (draft!.secretChoice = 'replace')}
 					/>
 					{#if answer.settings.secret === 'set' && !secretAgain}
-						<div><Button variant="plain" onclick={() => ((draft!.secretChoice = 'keep'), (draft!.secret = ''))}>{t('admin.offsite.secret.keep')}</Button></div>
+						<div>
+							<Button
+								variant="plain"
+								onclick={() => ((draft!.secretChoice = 'keep'), (draft!.secret = ''))}
+							>
+								{t('admin.offsite.secret.keep')}
+							</Button>
+						</div>
 					{/if}
 				{/if}
 			{/if}
 
 			<div class="group" role="group" aria-label={t('admin.offsite.schedule.title')}>
-				<SwitchRow label={t('admin.offsite.enabled')} checked={draft.enabled} onchange={(on) => (draft!.enabled = on)} />
+				<SwitchRow
+					label={t('admin.offsite.enabled')}
+					checked={draft.enabled}
+					onchange={(on) => (draft!.enabled = on)}
+				/>
 				<InlineChoice
 					label={t('admin.offsite.frequency')}
 					bind:value={draft.frequency}
@@ -286,9 +406,16 @@
 		<SectionHeading text={t('admin.offsite.test.title')} level={3} />
 		<p class="hint">{t('admin.offsite.test.intro')}</p>
 		<form class="stack" onsubmit={restoreTest}>
-			<Field label={t('admin.offsite.test.passphrase')} type="password" autocomplete="off" bind:value={testPass} />
+			<Field
+				label={t('admin.offsite.test.passphrase')}
+				type="password"
+				autocomplete="off"
+				bind:value={testPass}
+			/>
 			<div class="actions">
-				<Button type="submit" disabled={busy || testPass === '' || !!answer.status.running}>{t('admin.offsite.test.start')}</Button>
+				<Button type="submit" disabled={busy || testPass === '' || !!answer.status.running}>
+					{t('admin.offsite.test.start')}
+				</Button>
 			</div>
 		</form>
 		<p class="hint">

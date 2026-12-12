@@ -18,7 +18,14 @@ import {
 import { splitRunsByHighlights, type Highlight } from './highlights';
 import type { Run } from './paragraphText';
 
-function hl(id: number, paragraph: number, start: number, end: number, text = '', over: Partial<Highlight> = {}): Highlight {
+function hl(
+	id: number,
+	paragraph: number,
+	start: number,
+	end: number,
+	text = '',
+	over: Partial<Highlight> = {}
+): Highlight {
 	return {
 		id,
 		bookId: 1,
@@ -260,10 +267,26 @@ describe('groupSegsByRun', () => {
 	it('keeps every run, its ruby once, and all of its pieces in order', () => {
 		const h = hl(1, 0, 1, 4, '輩猫で');
 		const groups = groupSegsByRun(splitRunsByHighlights(runs, [h]), runs.length);
-		expect(groups.map((g) => [g.run, g.ruby, g.segs.map((s) => [s.text, s.startInRun, s.highlight?.id ?? null])])).toEqual([
-			[0, undefined, [['吾', 0, null], ['輩', 1, 1]]],
+		expect(
+			groups.map((g) => [g.run, g.ruby, g.segs.map((s) => [s.text, s.startInRun, s.highlight?.id ?? null])])
+		).toEqual([
+			[
+				0,
+				undefined,
+				[
+					['吾', 0, null],
+					['輩', 1, 1]
+				]
+			],
 			[1, 'ねこ', [['猫', 0, 1]]],
-			[2, undefined, [['で', 0, 1], ['ある😀', 1, null]]]
+			[
+				2,
+				undefined,
+				[
+					['で', 0, 1],
+					['ある😀', 1, null]
+				]
+			]
 		]);
 	});
 
@@ -283,11 +306,7 @@ describe('groupSegsByRun', () => {
 });
 
 describe('neighbourAfter', () => {
-	const items = [
-		hl(1, 2, 0, 3),
-		hl(2, 5, 4, 6),
-		hl(3, 0, 0, 1, '', { chapter: 1 })
-	];
+	const items = [hl(1, 2, 0, 3), hl(2, 5, 4, 6), hl(3, 0, 0, 1, '', { chapter: 1 })];
 
 	it('is the next highlight in reading order after the removed place', () => {
 		expect(neighbourAfter(items, { chapter: 0, paragraph: 3, start: 0 })?.id).toBe(2);
@@ -311,7 +330,10 @@ describe('addFailure', () => {
 	});
 
 	it('explains an overlap with a highlight it cannot show', () => {
-		expect(addFailure({ ok: false, existingId: 7, available: false }, '')).toEqual({ kind: 'message', text: elsewhereNotice() });
+		expect(addFailure({ ok: false, existingId: 7, available: false }, '')).toEqual({
+			kind: 'message',
+			text: elsewhereNotice()
+		});
 		expect(elsewhereNotice()).toMatch(/[Rr]eload/);
 	});
 

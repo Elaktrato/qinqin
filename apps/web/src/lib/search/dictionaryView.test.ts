@@ -85,7 +85,11 @@ describe('dictionaryView', () => {
 	});
 
 	it('a chosen tone wins over the query and 0 is every tone', () => {
-		expect(dictionaryView(gu, queryShape('gu3', 'zh'), { tab: 'all', tone: 1, mastery: none }).words.map((h) => h.written)).toEqual(['姑']);
+		expect(
+			dictionaryView(gu, queryShape('gu3', 'zh'), { tab: 'all', tone: 1, mastery: none }).words.map(
+				(h) => h.written
+			)
+		).toEqual(['姑']);
 		expect(dictionaryView(gu, queryShape('gu3', 'zh'), { tab: 'all', tone: 0, mastery: none }).tone).toBeNull();
 	});
 
@@ -94,7 +98,11 @@ describe('dictionaryView', () => {
 			['骨', 20],
 			['姑', 64]
 		]);
-		const v = dictionaryView(gu, queryShape('gu', 'zh'), { tab: 'all', tone: null, mastery: (h) => scores.get(h.written) ?? 0 });
+		const v = dictionaryView(gu, queryShape('gu', 'zh'), {
+			tab: 'all',
+			tone: null,
+			mastery: (h) => scores.get(h.written) ?? 0
+		});
 		expect(v.strip.map((h) => h.written)).toEqual(['姑', '骨', '故', '古']);
 	});
 
@@ -122,7 +130,9 @@ describe('dictionaryView', () => {
 		expect(v.mode).toBe('plain');
 		expect(v.words.length).toBe(3);
 		expect(v.characters.map((h) => h.written)).toEqual(['故']);
-		expect(dictionaryView(guxiang, queryShape('ma', 'zh'), { tab: 'all', tone: null, mastery: none }).mode).toBe('plain');
+		expect(dictionaryView(guxiang, queryShape('ma', 'zh'), { tab: 'all', tone: null, mastery: none }).mode).toBe(
+			'plain'
+		);
 	});
 });
 

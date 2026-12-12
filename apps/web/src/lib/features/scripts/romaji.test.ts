@@ -8,7 +8,12 @@ describe('the kana trainer with romaji hidden', () => {
 	const show = () => true;
 
 	it('hides romaji for the kana only, and only when the switch says so', () => {
-		expect([hidesRomaji('hiragana', hide), hidesRomaji('katakana', hide), hidesRomaji('hangul', hide), hidesRomaji('cyrillic', hide)]).toEqual([true, true, false, false]);
+		expect([
+			hidesRomaji('hiragana', hide),
+			hidesRomaji('katakana', hide),
+			hidesRomaji('hangul', hide),
+			hidesRomaji('cyrillic', hide)
+		]).toEqual([true, true, false, false]);
 		expect(hidesRomaji('hiragana', show)).toBe(false);
 	});
 

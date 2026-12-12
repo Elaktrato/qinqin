@@ -9,7 +9,6 @@
 	import type { WidgetStatus } from './types';
 	import { useSession } from '#lib/context/context.ts';
 
-
 	const session = useSession();
 
 	// Reading time (the reader feature): tracked time in the active workspace,

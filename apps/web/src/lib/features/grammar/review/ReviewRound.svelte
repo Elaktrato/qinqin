@@ -30,7 +30,11 @@
 	// re-ran the view's blocks inside Svelte's flush, and a word-order board on its way out threw).
 	let loaded = $state.raw<{ ws: number; data: ReviewData | null } | null>(null);
 	const status = $derived<'loading' | 'error' | 'ready'>(
-		workspace === null || loaded === null || loaded.ws !== workspace.id ? 'loading' : loaded.data === null ? 'error' : 'ready'
+		workspace === null || loaded === null || loaded.ws !== workspace.id
+			? 'loading'
+			: loaded.data === null
+				? 'error'
+				: 'ready'
 	);
 	const data = $derived(status === 'ready' ? (loaded?.data ?? null) : null);
 	let pointIndex = $state(0);
@@ -86,7 +90,10 @@
 		void loadDisplayLesson(pair.packId, pair.lessonId).then(
 			(display) => {
 				if (cancelled) return;
-				const list = display === null ? [] : reviewExercises(display.lesson, data?.states.get(point.point)?.reviews ?? 0);
+				const list =
+					display === null
+						? []
+						: reviewExercises(display.lesson, data?.states.get(point.point)?.reviews ?? 0);
 				if (display === null || list.length === 0) {
 					toPoint(pointIndex + 1);
 					return;
@@ -133,7 +140,10 @@
 		if (ws !== null && pair !== null) {
 			try {
 				// A run that cannot be sent now waits in the outbox and is sent later.
-				runs = [...runs, await recordReview(session, ws.id, pair.packId, pair.lessonId, score, exercises.length)];
+				runs = [
+					...runs,
+					await recordReview(session, ws.id, pair.packId, pair.lessonId, score, exercises.length)
+				];
 			} catch {
 				saveError = t('grammar.practice.saveFailed');
 			}
@@ -154,7 +164,11 @@
 <div class="review" class:page-body={!embedded} class:embedded>
 	{#if !embedded}
 		<!-- The screen head (#369): back to Grammar and the title. Inside a study session the round keeps its plain h1. -->
-		<PageHead title={t('grammar.review.title')} back={grammarHref({ view: 'browse' })} backLabel={t('grammar.review.back')} />
+		<PageHead
+			title={t('grammar.review.title')}
+			back={grammarHref({ view: 'browse' })}
+			backLabel={t('grammar.review.back')}
+		/>
 	{:else}
 		<h1>{t('grammar.review.title')}</h1>
 	{/if}
@@ -172,7 +186,9 @@
 		{#if !embedded}
 			<Section>
 				<p class="score" role="status">
-					{items.length > 0 ? t('grammar.review.reviewed', { count: runs.length }) : t('grammar.review.nothingDue')}
+					{items.length > 0
+						? t('grammar.review.reviewed', { count: runs.length })
+						: t('grammar.review.nothingDue')}
 				</p>
 				{#if nextDue && items.length === 0}
 					<p class="hint">{t('grammar.review.nextDue', { when: formatDateTime(nextDue) })}</p>

@@ -26,13 +26,16 @@ export function sharedLines(s: Shared): string[] {
 		}
 	}
 	if (s.week) {
-		lines.push(t('friends.shared.week', { days: s.week.daysActive, reviews: s.week.reviews, minutes: s.week.studyMinutes }));
+		lines.push(
+			t('friends.shared.week', { days: s.week.daysActive, reviews: s.week.reviews, minutes: s.week.studyMinutes })
+		);
 	}
 	if (s.course) {
 		const course = titleIn(s.course.title);
 		const section = titleIn(s.course.section);
 		if (course === '') lines.push(t('friends.shared.noCourse'));
-		else if (s.course.level !== null) lines.push(t('friends.shared.courseLevel', { course, section, level: s.course.level }));
+		else if (s.course.level !== null)
+			lines.push(t('friends.shared.courseLevel', { course, section, level: s.course.level }));
 		else lines.push(t('friends.shared.course', { course, section }));
 	}
 	return lines;

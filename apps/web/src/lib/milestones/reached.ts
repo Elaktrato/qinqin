@@ -150,7 +150,8 @@ function compute(input: LogInputs): Reached[] {
 	const entryOf = new Map<string, number>();
 	if (words !== null) {
 		for (const card of input.cards) {
-			if (card.kind === 'vocab' && card.deckIds.some((id) => input.deckIds.has(id))) entryOf.set(card.id, card.entryId);
+			if (card.kind === 'vocab' && card.deckIds.some((id) => input.deckIds.has(id)))
+				entryOf.set(card.id, card.entryId);
 		}
 	}
 	const studied = new Set<number>();
@@ -206,7 +207,12 @@ function compute(input: LogInputs): Reached[] {
 }
 
 /** The current run: the last run while its date is today or the nearest non-vacation date before today, else 0. */
-function currentRun(dates: readonly string[], runs: readonly number[], today: string, vacation: readonly Run[]): number {
+function currentRun(
+	dates: readonly string[],
+	runs: readonly number[],
+	today: string,
+	vacation: readonly Run[]
+): number {
 	const last = dates.at(-1);
 	if (last === undefined) return 0;
 	if (last === today) return runs[runs.length - 1];
@@ -239,7 +245,8 @@ export function cardsKey(cards: readonly StudyCard[], deckIds: ReadonlySet<strin
 			h = Math.imul(h, 0x01000193) >>> 0;
 		}
 	};
-	for (const card of cards) mix(`${card.id}|${card.kind}|${card.entryId}|${card.written ?? ''}|${card.deckIds.join(',')};`);
+	for (const card of cards)
+		mix(`${card.id}|${card.kind}|${card.entryId}|${card.written ?? ''}|${card.deckIds.join(',')};`);
 	return `${cards.length}:${h.toString(36)}:${[...deckIds].sort().join(',')}`;
 }
 
@@ -277,7 +284,14 @@ const eventKeys = new WeakMap<object, string>();
 
 /** The event types the log pass reads besides reviews. */
 function countedType(type: unknown): boolean {
-	return type === 'read' || type === 'journal' || type === 'grammar' || type === 'course' || type === PRACTICE_EVENT || drillOfType(type) !== null;
+	return (
+		type === 'read' ||
+		type === 'journal' ||
+		type === 'grammar' ||
+		type === 'course' ||
+		type === PRACTICE_EVENT ||
+		drillOfType(type) !== null
+	);
 }
 
 /**

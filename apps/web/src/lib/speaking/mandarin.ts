@@ -148,8 +148,8 @@ const DIP_DB = 4;
  */
 export function segmentSyllables(contour: Contour, count: number): Segmentation {
 	const p = contour.points;
-	let runs: [number, number][] = [];
-	for (let i = 0; i < p.length; ) {
+	const runs: [number, number][] = [];
+	for (let i = 0; i < p.length;) {
 		if (p[i].st === null) {
 			i++;
 			continue;
@@ -181,7 +181,11 @@ export function segmentSyllables(contour: Contour, count: number): Segmentation 
 			sure = false;
 			break;
 		}
-		let cut = dipIn(p.map((x) => x.level), a, b);
+		let cut = dipIn(
+			p.map((x) => x.level),
+			a,
+			b
+		);
 		if (cut < 0) {
 			sure = false;
 			cut = Math.floor((a + b + 1) / 2);

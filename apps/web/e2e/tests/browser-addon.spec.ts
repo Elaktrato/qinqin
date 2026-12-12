@@ -31,7 +31,9 @@ test.describe.configure({ timeout: 180_000 });
 
 test.beforeAll(() => {
 	work = mkdtempSync(join(tmpdir(), 'qinqin-addon-'));
-	execFileSync(process.execPath, [join(repoRoot, 'scripts', 'build-extension.mjs'), '--out', join(work, 'dist')], { stdio: 'pipe' });
+	execFileSync(process.execPath, [join(repoRoot, 'scripts', 'build-extension.mjs'), '--out', join(work, 'dist')], {
+		stdio: 'pipe'
+	});
 	unpacked = join(work, 'dist', 'chromium');
 	const manifest = JSON.parse(readFileSync(join(unpacked, 'manifest.json'), 'utf8'));
 	expect(manifest.manifest_version).toBe(3);
@@ -84,7 +86,9 @@ async function openSite(ctx: BrowserContext, body = PAGE): Promise<Page> {
 }
 
 async function addonFrame(page: Page): Promise<Frame> {
-	await expect.poll(() => page.frames().some((f) => f.url().startsWith(`chrome-extension://${ADDON_ID}/frame.html`))).toBe(true);
+	await expect
+		.poll(() => page.frames().some((f) => f.url().startsWith(`chrome-extension://${ADDON_ID}/frame.html`)))
+		.toBe(true);
 	return page.frames().find((f) => f.url().startsWith(`chrome-extension://${ADDON_ID}/frame.html`))!;
 }
 
@@ -94,7 +98,10 @@ async function hover(page: Page, selector: string, text: string): Promise<void> 
 	await page.mouse.move(x, y, { steps: 4 });
 }
 
-test('Shift+hover on any page opens the reader popup, and Add to deck keeps the page sentence', async ({ server, learner }) => {
+test('Shift+hover on any page opens the reader popup, and Add to deck keeps the page sentence', async ({
+	server,
+	learner
+}) => {
 	const token = await makeToken(learner);
 	const ctx = await launch();
 	const sent: Request[] = [];
@@ -139,7 +146,9 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 		};
 		await expect.poll(pulledCard).toBeDefined();
 		const card = await pulledCard();
-		const entry = await learner.api.get<{ sentences: { id: number; hanzi: string; userId: number | null; source?: unknown }[] }>(`/api/entries/${entryId}`);
+		const entry = await learner.api.get<{
+			sentences: { id: number; hanzi: string; userId: number | null; source?: unknown }[];
+		}>(`/api/entries/${entryId}`);
 		const own = entry.sentences.filter((s) => s.userId !== null);
 		expect(own.map((s) => s.hanzi)).toEqual(['毎朝、水を飲みます。']);
 		expect(own[0].source ?? null).toBeNull();
@@ -152,7 +161,9 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 
 		// What reached the server: no other sentence of the page, no page address; every request carried the token.
 		const toServer = sent.filter((r) => r.url().startsWith(server.url));
-		const elsewhere = sent.map((r) => r.url()).filter((u) => !u.startsWith(server.url) && !u.startsWith(`chrome-extension://${ADDON_ID}/`));
+		const elsewhere = sent
+			.map((r) => r.url())
+			.filter((u) => !u.startsWith(server.url) && !u.startsWith(`chrome-extension://${ADDON_ID}/`));
 		expect(elsewhere).toEqual([]);
 		for (const r of toServer) {
 			const payload = `${decodeURIComponent(r.url())} ${r.postData() ?? ''}`;
@@ -162,7 +173,9 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 			expect((await r.headerValue('referer')) ?? '').not.toContain('addon-site.test');
 			if (r.method() !== 'OPTIONS') expect(await r.headerValue('authorization')).toBe(`Bearer ${token}`);
 		}
-		const windows = toServer.filter((r) => r.url().includes('/api/lookup?')).map((r) => new URL(r.url()).searchParams.get('text') ?? '');
+		const windows = toServer
+			.filter((r) => r.url().includes('/api/lookup?'))
+			.map((r) => new URL(r.url()).searchParams.get('text') ?? '');
 		expect(windows.length).toBeGreaterThan(0);
 		expect(windows.every((w) => w.startsWith('水'))).toBe(true);
 	} finally {
@@ -170,7 +183,10 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 	}
 });
 
-test('a page that embeds the add-on’s frame itself, with a key it chose, gets no session', async ({ server, learner }) => {
+test('a page that embeds the add-on’s frame itself, with a key it chose, gets no session', async ({
+	server,
+	learner
+}) => {
 	const token = await makeToken(learner);
 	const ctx = await launch();
 	const sent: string[] = [];
@@ -198,7 +214,9 @@ test('a page that embeds the add-on’s frame itself, with a key it chose, gets 
 		// Two walls, each enough alone (checked once by removing the other): Chromium refuses a page's load of the
 		// static URL of a use_dynamic_url resource (the iframe still fires load, empty), and a frame that does load
 		// (Firefox has no dynamic URL) waits for the background, which never heard of key k.
-		await expect.poll(() => page.evaluate(() => (window as unknown as { connected?: boolean }).connected === true)).toBe(true);
+		await expect
+			.poll(() => page.evaluate(() => (window as unknown as { connected?: boolean }).connected === true))
+			.toBe(true);
 		// A control instead of a fixed wait: the real add-on looks up a word on the same page. Once that lookup reached
 		// the server, the hostile frame had every chance to send its own; none of its sentence may have left.
 		await page.keyboard.down('Shift');
@@ -222,7 +240,9 @@ test('the options page fits a phone and says when the server refuses the token',
 
 		await learner.api.call('DELETE', '/api/account/tokens');
 		await options.getByRole('button', { name: 'Check' }).click();
-		await expect(options.getByText('The server did not accept this token. Check it, or make a new one.')).toBeVisible();
+		await expect(
+			options.getByText('The server did not accept this token. Check it, or make a new one.')
+		).toBeVisible();
 	} finally {
 		await ctx.close();
 	}
@@ -250,7 +270,9 @@ test('the popup follows the workspace’s hidden romanisation', async ({ server,
 
 		// Settings → Study → Romanisation: Show pinyin and Show bopomofo on Never (settings/romanisation.json); a page
 		// loaded afterwards has a new frame, which reads the workspace again.
-		await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, { settings: { romanisation: { pinyin: 'never', bopomofo: 'never' } } });
+		await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, {
+			settings: { romanisation: { pinyin: 'never', bopomofo: 'never' } }
+		});
 		await page.reload();
 		const text = await (await lookUp()).innerText();
 		expect(text).not.toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/);
@@ -260,14 +282,18 @@ test('the popup follows the workspace’s hidden romanisation', async ({ server,
 	}
 });
 
-test('the toolbar panel: not set up, then its switch stops lookups on open pages and stays off after a restart (#372)', async ({ server, learner }) => {
+test('the toolbar panel: not set up, then its switch stops lookups on open pages and stays off after a restart (#372)', async ({
+	server,
+	learner
+}) => {
 	const token = await makeToken(learner);
 	const profile = mkdtempSync(join(work, 'profile-'));
 	let ctx = await launch(profile);
 	const lookups: string[] = [];
 	const watch = (c: BrowserContext) =>
 		c.on('request', (r) => {
-			if (r.url().startsWith(`${server.url}/api/lookup?`)) lookups.push(new URL(r.url()).searchParams.get('text') ?? '');
+			if (r.url().startsWith(`${server.url}/api/lookup?`))
+				lookups.push(new URL(r.url()).searchParams.get('text') ?? '');
 		});
 	watch(ctx);
 	const panelUrl = `chrome-extension://${ADDON_ID}/popup.html`;
@@ -282,7 +308,9 @@ test('the toolbar panel: not set up, then its switch stops lookups on open pages
 
 		await signIn(ctx, server.url, token);
 		await panel.reload();
-		await expect(panel.getByRole('radiogroup', { name: 'Workspace' }).getByRole('radio', { checked: true })).toContainText('Japanese');
+		await expect(
+			panel.getByRole('radiogroup', { name: 'Workspace' }).getByRole('radio', { checked: true })
+		).toContainText('Japanese');
 		const toggle = panel.getByRole('switch', { name: 'Look up words' });
 		await expect(toggle).toBeChecked();
 		await expect(panel.getByText('Hold Shift and point at a word to look it up.')).toBeVisible();

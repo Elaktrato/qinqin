@@ -21,7 +21,9 @@ export interface CourseStep {
 }
 
 /** courseStepOf reads one stored event as a course step; null when it is none (or unreadable, #221 parse). */
-export function courseStepOf(event: Pick<StudyEvent, 'id' | 'workspaceId' | 'ts' | 'type' | 'payload'>): CourseStep | null {
+export function courseStepOf(
+	event: Pick<StudyEvent, 'id' | 'workspaceId' | 'ts' | 'type' | 'payload'>
+): CourseStep | null {
 	const p = parseCourseEvent(event);
 	if (p === null) return null;
 	const step = (item: string[]): CourseStep => ({ id: p.id, workspaceId: event.workspaceId, at: p.at, item });

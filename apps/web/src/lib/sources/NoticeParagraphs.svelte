@@ -14,16 +14,16 @@
 
 {#each list as paragraph, i (i)}
 	<p>
-		{#each paragraph.parts as part, j (j)}{#if part.type === 'link'}<a href={part.href} rel="noreferrer"
-					><SourceText value={part.text} {lang} /></a
-				>{:else}<SourceText value={part.text} {lang} />{/if}{/each}
+		{#each paragraph.parts as part, j (j)}{#if part.type === 'link'}<a href={part.href} rel="noreferrer">
+					<SourceText value={part.text} {lang} />
+				</a>{:else}<SourceText value={part.text} {lang} />{/if}{/each}
 	</p>
 {/each}
 {#each sharedWith as shared (shared.id)}
 	<p class="shared">
-		<Msg key="sources.shared" args={{ name: shared.name }}
-			>{#snippet link(text: string)}<a href={`#${shared.id}`}>{text}</a>{/snippet}</Msg
-		>
+		<Msg key="sources.shared" args={{ name: shared.name }}>
+			{#snippet link(text: string)}<a href={`#${shared.id}`}>{text}</a>{/snippet}
+		</Msg>
 	</p>
 {/each}
 

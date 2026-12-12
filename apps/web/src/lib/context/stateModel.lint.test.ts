@@ -22,10 +22,12 @@ const LIB = join(SRC, 'lib');
 
 /** file (relative to src/) + name -> why it is not per-user state. */
 const ALLOWED: Record<string, string> = {
-	'lib/i18n/index.ts:language': 'the interface language of the page: installed before mount, a change reloads the page',
+	'lib/i18n/index.ts:language':
+		'the interface language of the page: installed before mount, a change reloads the page',
 	'lib/i18n/index.ts:messages': 'the interface catalogue of that language, the same way',
 	'lib/i18n/index.ts:fmtLocale': 'the formatting locale of that language, the same way',
-	'lib/i18n/interfaceLanguage.ts:startedByReload': 'whether this page load is the start a language reload caused: set by the root layout\'s load, used up by its first language check (#484), no user data',
+	'lib/i18n/interfaceLanguage.ts:startedByReload':
+		"whether this page load is the start a language reload caused: set by the root layout's load, used up by its first language check (#484), no user data",
 	'lib/i18n/index.ts:warned': 'missing-key warnings already logged: catalogue keys, no user data',
 	'lib/i18n/format.ts:cache': 'Intl formatters by locale and options',
 	'lib/i18n/message.ts:parsedCache': 'parsed catalogue messages',
@@ -34,7 +36,8 @@ const ALLOWED: Record<string, string> = {
 	'lib/i18n/message.ts:numberFormats': 'Intl.NumberFormat by locale',
 	'lib/ui/ime.ts:composing': 'whether the keyboard has an IME composition open: input-device state, no user data',
 	'lib/ui/ime.ts:target': 'the element that holds the open composition: input-device state, no user data',
-	'lib/features/scripts/pending.ts:flushing': 'workspace ids with a flush in flight: a transient guard, emptied when the request settles, holds no answers',
+	'lib/features/scripts/pending.ts:flushing':
+		'workspace ids with a flush in flight: a transient guard, emptied when the request settles, holds no answers',
 	'lib/ui/ime.ts:installed': 'whether the document listeners are attached: no data',
 	'lib/time/studyDay.ts:formatters': 'Intl.DateTimeFormat by zone',
 	'lib/radicals/kangxi.ts:numbers': 'built from the bundled Kangxi table at load',
@@ -43,10 +46,12 @@ const ALLOWED: Record<string, string> = {
 	'lib/features/flashcards/Mascot.svelte:probes': 'whether bundled mascot images exist, no user data',
 	'lib/features/reader/variants.ts:converters': 'script converters built from bundled tables',
 	'lib/features/reader/variants.ts:loading': 'the converter tables loading, no user data',
-	'lib/studycore/scheduler.ts:schedulers': "ts-fsrs instances by weight values (at most 16): a pure function's memo, no rows",
+	'lib/studycore/scheduler.ts:schedulers':
+		"ts-fsrs instances by weight values (at most 16): a pure function's memo, no rows",
 	'lib/milestones/reached.ts:nextIdentity': 'a counter that tells objects apart, no data',
 	'lib/milestones/replayReached.ts:nextIdentity': 'a counter that tells objects apart, no data',
-	'lib/api/client.ts:observer': "the one observer slot of the API client: the app context installs it at start and removes it at dispose",
+	'lib/api/client.ts:observer':
+		'the one observer slot of the API client: the app context installs it at start and removes it at dispose',
 	'lib/weekly/replay.ts:replayStats': 'an operation counter the performance tests read, no user data',
 	'lib/weekly/summary.ts:summaryStats': 'an operation counter the performance tests read, no user data',
 	'lib/milestones/reached.ts:reachedStats': 'an operation counter the performance tests read, no user data',
@@ -54,10 +59,14 @@ const ALLOWED: Record<string, string> = {
 	'lib/native/awake.ts:holders': 'how many study pages hold the screen on: device state, nothing of a user',
 	'lib/native/awake.ts:sentinel': 'the browser wake lock held for them: device state, nothing of a user',
 	'lib/native/awake.ts:asking': 'whether a wake lock request is in flight: device state, nothing of a user',
-	'lib/native/awake.ts:visibilityOn': 'whether the tab-visibility listener is installed: device state, nothing of a user',
-	'lib/native/speech.ts:known': 'which languages this device has a text-to-speech voice for: a device fact, nothing of a user',
-	'lib/reminders/device/port.ts:installed': "the shell's native notification module, installed once at startup by setDevicePort (app-wide hardware access, no user data)",
-	'lib/api/client.ts:memoryToken': 'the credential itself (storage blocked): clearToken drops it at every session end',
+	'lib/native/awake.ts:visibilityOn':
+		'whether the tab-visibility listener is installed: device state, nothing of a user',
+	'lib/native/speech.ts:known':
+		'which languages this device has a text-to-speech voice for: a device fact, nothing of a user',
+	'lib/reminders/device/port.ts:installed':
+		"the shell's native notification module, installed once at startup by setDevicePort (app-wide hardware access, no user data)",
+	'lib/api/client.ts:memoryToken':
+		'the credential itself (storage blocked): clearToken drops it at every session end',
 	'lib/api/client.ts:memoryKey': 'the session key (storage blocked, #377): clearToken drops it at every session end'
 };
 
@@ -155,8 +164,21 @@ describe('findState', () => {
 			"const library: Route = { view: 'library' };"
 		].join('\n');
 		expect(findState(planted).map((f) => f.name)).toEqual([
-			'cache', 'seen', 'shared', 'memo', 'timer', 'report', 'rows', 'providers', 'byId',
-			'legacy', 'outbox', 'player', 'queue', 'slot', 'stats'
+			'cache',
+			'seen',
+			'shared',
+			'memo',
+			'timer',
+			'report',
+			'rows',
+			'providers',
+			'byId',
+			'legacy',
+			'outbox',
+			'player',
+			'queue',
+			'slot',
+			'stats'
 		]);
 	});
 

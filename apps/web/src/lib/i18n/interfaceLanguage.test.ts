@@ -70,11 +70,15 @@ describe('the localStorage mirror', () => {
 
 describe('startupLanguage', () => {
 	it('signed in (a token is stored): the mirror for the first paint and an offline start', () => {
-		expect(startupLanguage({ signedIn: true, storage: memoryStorage({ [MIRROR_KEY]: 'en' }), browser: ['de'] })).toBe('en');
+		expect(
+			startupLanguage({ signedIn: true, storage: memoryStorage({ [MIRROR_KEY]: 'en' }), browser: ['de'] })
+		).toBe('en');
 	});
 	it('signed in without a mirror, or signed out: the browser languages', () => {
 		expect(startupLanguage({ signedIn: true, storage: memoryStorage(), browser: ['en-GB'] })).toBe('en');
-		expect(startupLanguage({ signedIn: false, storage: memoryStorage({ [MIRROR_KEY]: 'xx' }), browser: [] })).toBe('en');
+		expect(startupLanguage({ signedIn: false, storage: memoryStorage({ [MIRROR_KEY]: 'xx' }), browser: [] })).toBe(
+			'en'
+		);
 	});
 });
 
@@ -82,22 +86,40 @@ describe('followInterfaceLanguage', () => {
 	it('mirrors the resolved language and reloads only when it differs from the running one', () => {
 		const s = memoryStorage();
 		const reload = vi.fn();
-		expect(followInterfaceLanguage({ account: '', workspace: null }, { running: 'en', storage: s, session: memoryStorage(), browser: ['en'], catalogue: (l) => l, reload })).toBe(false);
+		expect(
+			followInterfaceLanguage(
+				{ account: '', workspace: null },
+				{ running: 'en', storage: s, session: memoryStorage(), browser: ['en'], catalogue: (l) => l, reload }
+			)
+		).toBe(false);
 		expect(reload).not.toHaveBeenCalled();
 		expect(s.getItem(MIRROR_KEY)).toBe('en');
-		expect(followInterfaceLanguage({ account: 'en', workspace: null }, { running: 'xx', storage: s, session: memoryStorage(), browser: [], catalogue: (l) => l, reload })).toBe(true);
+		expect(
+			followInterfaceLanguage(
+				{ account: 'en', workspace: null },
+				{ running: 'xx', storage: s, session: memoryStorage(), browser: [], catalogue: (l) => l, reload }
+			)
+		).toBe(true);
 		expect(reload).toHaveBeenCalledTimes(1);
 	});
 	it('an older server without the field behaves like the browser default', () => {
 		const reload = vi.fn();
-		expect(followInterfaceLanguage({ account: undefined, workspace: null }, { running: 'en', storage: null, session: null, browser: ['fr'], catalogue: (l) => l, reload })).toBe(false);
+		expect(
+			followInterfaceLanguage(
+				{ account: undefined, workspace: null },
+				{ running: 'en', storage: null, session: null, browser: ['fr'], catalogue: (l) => l, reload }
+			)
+		).toBe(false);
 	});
 });
 
 describe('applyDocumentLanguage', () => {
 	it('sets <html lang> and dir', () => {
 		const attrs = new Map<string, string>();
-		const el = { setAttribute: (k: string, v: string) => void attrs.set(k, v), getAttribute: (k: string) => attrs.get(k) ?? null };
+		const el = {
+			setAttribute: (k: string, v: string) => void attrs.set(k, v),
+			getAttribute: (k: string) => attrs.get(k) ?? null
+		};
 		applyDocumentLanguage(el, 'en');
 		expect(el.getAttribute('lang')).toBe('en');
 		expect(el.getAttribute('dir')).toBe('ltr');

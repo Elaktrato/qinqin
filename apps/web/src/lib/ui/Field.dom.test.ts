@@ -16,7 +16,13 @@ describe('Field', () => {
 	});
 
 	it('its own label link, invalid state and descriptions win over passed-through attributes', () => {
-		render(Field, { label: 'Name', hint: 'As shown', error: 'Too long', 'aria-invalid': 'false', 'aria-describedby': 'x' });
+		render(Field, {
+			label: 'Name',
+			hint: 'As shown',
+			error: 'Too long',
+			'aria-invalid': 'false',
+			'aria-describedby': 'x'
+		});
 		const input = screen.getByLabelText('Name');
 		expect(input.getAttribute('aria-invalid')).toBe('true');
 		expect(input.getAttribute('aria-describedby')).toMatch(/-hint \S+-error x$/);

@@ -112,7 +112,14 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 			const statusOf = new Map(us.lessons.map((l) => [l.id, l]));
 			const lessons = u.lessons.map((l) => {
 				const ls = statusOf.get(l.id) ?? { status: 'locked' as const, started: false };
-				return { id: l.id, kind: l.kind, label: lessonLabel(l), status: ls.status, started: ls.started, href: ls.status === 'locked' ? null : href(u.id, l.id) };
+				return {
+					id: l.id,
+					kind: l.kind,
+					label: lessonLabel(l),
+					status: ls.status,
+					started: ls.started,
+					href: ls.status === 'locked' ? null : href(u.id, l.id)
+				};
 			});
 			const catchUp = us.catchUp.map((c, i) => ({
 				id: c.id,
@@ -126,7 +133,8 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 			total += u.words.length;
 			const milestones: RoadmapUnit['milestones'] = [];
 			while (markAt < MILESTONE_WORDS.length && MILESTONE_WORDS[markAt] <= total) {
-				if (MILESTONE_WORDS[markAt] > before) milestones.push({ words: MILESTONE_WORDS[markAt], reached: reached >= MILESTONE_WORDS[markAt] });
+				if (MILESTONE_WORDS[markAt] > before)
+					milestones.push({ words: MILESTONE_WORDS[markAt], reached: reached >= MILESTONE_WORDS[markAt] });
 				markAt += 1;
 			}
 			return {
@@ -140,7 +148,10 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 				lessons,
 				catchUp,
 				words: u.words.length,
-				test: u.test && us.status !== 'done' && !us.testPassed ? courseHref({ view: 'test', course: course.id, unit: u.id }) : null,
+				test:
+					u.test && us.status !== 'done' && !us.testPassed
+						? courseHref({ view: 'test', course: course.id, unit: u.id })
+						: null,
 				skippedWords: us.skipped ? u.words.map((w) => w.key) : [],
 				milestones
 			};
@@ -153,7 +164,8 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 			levelName: s.levelName !== null && s.levelName.trim() !== title.trim() ? s.levelName : null,
 			status: ss.status,
 			examPassed: ss.examPassed,
-			exam: s.exam && ss.status !== 'done' ? courseHref({ view: 'exam', course: course.id, section: s.id }) : null,
+			exam:
+				s.exam && ss.status !== 'done' ? courseHref({ view: 'exam', course: course.id, section: s.id }) : null,
 			units
 		};
 	});
@@ -163,11 +175,22 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 		const u = course.sections.flatMap((s) => s.units).find((x) => x.id === unit)!;
 		next =
 			lesson === NEXT_TEST
-				? { href: courseHref({ view: 'test', course: course.id, unit }), label: t('courses.roadmap.takeTest'), unit }
-				: { href: href(unit, lesson), label: lessonLabel(u.lessons.find((l) => l.id === lesson) ?? { id: lesson, kind: 'practice' }), unit };
+				? {
+						href: courseHref({ view: 'test', course: course.id, unit }),
+						label: t('courses.roadmap.takeTest'),
+						unit
+					}
+				: {
+						href: href(unit, lesson),
+						label: lessonLabel(u.lessons.find((l) => l.id === lesson) ?? { id: lesson, kind: 'practice' }),
+						unit
+					};
 	} else {
 		// Every unit is done: a catch-up lesson is what is left, if any.
-		for (const s of sections) for (const u of s.units) if (next === null && u.catchUp.length > 0) next = { href: u.catchUp[0].href!, label: u.catchUp[0].label, unit: u.id };
+		for (const s of sections)
+			for (const u of s.units)
+				if (next === null && u.catchUp.length > 0)
+					next = { href: u.catchUp[0].href!, label: u.catchUp[0].label, unit: u.id };
 	}
 	// Placement is offered until a unit of a section with an exam is done or anything was skipped (#224, Ruling 15).
 	const started = course.sections.some((s) => {
@@ -175,6 +198,7 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 		return ss.units.some((u) => u.skipped || (s.exam && u.status === 'done'));
 	});
 	const first = placementFirst(course.sections);
-	const placement = started || first === null ? null : courseHref({ view: 'placement', course: course.id, section: first });
+	const placement =
+		started || first === null ? null : courseHref({ view: 'placement', course: course.id, section: first });
 	return { sections, next, met: state.met.length, total, placement };
 }

@@ -50,14 +50,22 @@ describe('the script data', () => {
 	it('has the 33 Russian letters, with the Latin look-alikes marked', () => {
 		const c = systemById('cyrillic')!;
 		expect(c.items).toHaveLength(33);
-		expect(c.items.filter((i) => i.lookalike).map((i) => i.glyph).sort()).toEqual(['В', 'Н', 'Р', 'С', 'У', 'Х']);
+		expect(
+			c.items
+				.filter((i) => i.lookalike)
+				.map((i) => i.glyph)
+				.sort()
+		).toEqual(['В', 'Н', 'Р', 'С', 'У', 'Х']);
 		expect(c.items.find((i) => i.glyph === 'Д')!.lower).toBe('д');
 	});
 
 	it('romanises every Hangul example word syllable by syllable, as written', () => {
 		for (const w of systemById('hangul')!.words) {
 			const parts = [...w.text].map((ch) => romanSyllable(ch));
-			expect(parts.every((p) => p !== null), w.text).toBe(true);
+			expect(
+				parts.every((p) => p !== null),
+				w.text
+			).toBe(true);
 		}
 		// every word is built only from blocks the learner can compose
 		expect(composeSyllable(INITIALS[0], MEDIALS[0])).toBe('가');
@@ -69,7 +77,11 @@ describe('the script data', () => {
 			expect(s.words.length).toBeGreaterThanOrEqual(20);
 			if (s.id === 'hangul') continue;
 			for (const w of s.words) {
-				for (const ch of w.text) expect(glyphs.has(ch) || glyphs.has(ch.toUpperCase()) || [...glyphs].some((g) => [...g].includes(ch)), `${s.id}:${w.text}:${ch}`).toBe(true);
+				for (const ch of w.text)
+					expect(
+						glyphs.has(ch) || glyphs.has(ch.toUpperCase()) || [...glyphs].some((g) => [...g].includes(ch)),
+						`${s.id}:${w.text}:${ch}`
+					).toBe(true);
 			}
 		}
 	});

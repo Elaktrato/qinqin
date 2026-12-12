@@ -19,10 +19,7 @@
 		<Stat value={String(numbers.studied)} label={t('flashcards.stats.studied')} />
 		<Stat value={String(numbers.mastered)} label={t('flashcards.stats.mastered')} />
 		<Stat value={String(numbers.reviews30)} label={t('flashcards.stats.reviews')} />
-		<span
-			class="recall"
-			title={numbers.retention === null ? t('flashcards.stats.retentionLater') : ''}
-		>
+		<span class="recall" title={numbers.retention === null ? t('flashcards.stats.retentionLater') : ''}>
 			<Stat value={retention} label={t('flashcards.stats.retention')} />
 		</span>
 	</div>

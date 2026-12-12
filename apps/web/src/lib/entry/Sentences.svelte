@@ -62,16 +62,24 @@
 			{#each sentences as sentence (sentence.id)}
 				{@const mark = aiMark(sentence.ai)}
 				<li class="sentence">
-					<p class="hanzi" id={`sentence-${sentence.id}`} lang={studyLang(language)}
-						>{#each parts(sentence.hanzi) as part, index (index)}{#if part.match}<b class="term">{part.text}</b
-								>{:else}{part.text}{/if}{/each}</p
-					>
-					{#if sentence.pinyin && roman.showsText(sentence.pinyin, language)}<p class="pinyin" lang={readingLang('pinyin', language)}>{sentence.pinyin}</p>{/if}
+					<p class="hanzi" id={`sentence-${sentence.id}`} lang={studyLang(language)}>
+						{#each parts(sentence.hanzi) as part, index (index)}{#if part.match}<b class="term">
+									{part.text}
+								</b>{:else}{part.text}{/if}{/each}
+					</p>
+					{#if sentence.pinyin && roman.showsText(sentence.pinyin, language)}<p
+							class="pinyin"
+							lang={readingLang('pinyin', language)}
+						>
+							{sentence.pinyin}
+						</p>{/if}
 					{#if ownTranslation && sentence.userId !== null && mark === null && !sentence.credit}
 						<div class="translation">{@render ownTranslation(sentence)}</div>
 					{:else if sentence.translation}
 						<p class="translation" lang={glossLang(undefined)}>{sentence.translation}</p>
-						{#if aiMark(sentence.translationAi) !== null}<span class="tr-ai">{t('entry.translation.byAi')}</span>{/if}
+						{#if aiMark(sentence.translationAi) !== null}<span class="tr-ai">
+								{t('entry.translation.byAi')}
+							</span>{/if}
 					{/if}
 					{#if mark !== null}
 						<AiTag ai={sentence.ai} label={aiLabelOf?.(mark)} />
@@ -79,10 +87,20 @@
 					{:else if sentence.credit}
 						<SentenceCredit credit={sentence.credit} />
 					{:else}
-						{#if sentence.source}<SentenceSource source={sentence.source} />{:else}<span class="origin">{origin(sentence)}</span>{/if}
+						{#if sentence.source}<SentenceSource source={sentence.source} />{:else}<span class="origin">
+								{origin(sentence)}
+							</span>{/if}
 						{#if sentence.userId !== null}{@render ownActions?.(sentence, `sentence-${sentence.id}`)}{/if}
 					{/if}
-					<span class="share"><ShareButton text={sentenceShareText(sentence, mark === null ? (sentence.credit ? creditText(sentence.credit) : origin(sentence)) : '')} label={t('entry.sentences.shareLabel')} /></span>
+					<span class="share">
+						<ShareButton
+							text={sentenceShareText(
+								sentence,
+								mark === null ? (sentence.credit ? creditText(sentence.credit) : origin(sentence)) : ''
+							)}
+							label={t('entry.sentences.shareLabel')}
+						/>
+					</span>
 				</li>
 			{/each}
 		</ul>

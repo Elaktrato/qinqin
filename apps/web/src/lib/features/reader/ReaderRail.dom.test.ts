@@ -135,8 +135,18 @@ describe('ReaderRail (sheet mode)', () => {
 		const { onToggle } = mount({ mode: 'sheet', open: true, active: 'highlights' });
 		const dialog = screen.getByRole('dialog', { name: 'Book tools' });
 		const tabs = within(dialog).getAllByRole('tab');
-		expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Contents', 'Bookmarks', 'Highlights', 'Words', 'Display']);
-		expect(within(dialog).getByRole('tab', { name: /Highlights/ }).getAttribute('aria-selected')).toBe('true');
+		expect(tabs.map((tab) => tab.textContent?.trim())).toEqual([
+			'Contents',
+			'Bookmarks',
+			'Highlights',
+			'Words',
+			'Display'
+		]);
+		expect(
+			within(dialog)
+				.getByRole('tab', { name: /Highlights/ })
+				.getAttribute('aria-selected')
+		).toBe('true');
 		expect(within(dialog).getByRole('tabpanel').textContent).toContain('highlights panel');
 		await fireEvent.click(within(dialog).getByRole('tab', { name: /Words/ }));
 		expect(within(dialog).getByRole('tab', { name: /Words/ }).getAttribute('aria-selected')).toBe('true');
@@ -157,6 +167,8 @@ describe('ReaderRail styles', () => {
 		const forced = style.slice(style.indexOf('@media (forced-colors: active)'));
 		expect(forced).toMatch(/Highlight/);
 		expect(forced).toMatch(/ButtonText/);
-		expect(source).toMatch(/import \{[^}]*Sheet[^}]*\} from '#lib\/ui\/index\.ts'|import Sheet from '#lib\/ui\/Sheet.svelte'/);
+		expect(source).toMatch(
+			/import \{[^}]*Sheet[^}]*\} from '#lib\/ui\/index\.ts'|import Sheet from '#lib\/ui\/Sheet.svelte'/
+		);
 	});
 });

@@ -73,7 +73,11 @@ describe('parseGoalsRow', () => {
 		for (const target of [0, 10000, 1.5, -1, Number.NaN]) {
 			expect(one({ metric: 'flashcards:new', target })).toEqual({ version: 1, showStreak: true, history: [] });
 		}
-		expect(one({ metric: 'flashcards:new', target: 9999 })).not.toEqual({ version: 1, showStreak: true, history: [] });
+		expect(one({ metric: 'flashcards:new', target: 9999 })).not.toEqual({
+			version: 1,
+			showStreak: true,
+			history: []
+		});
 	});
 
 	it('limits study time to 1..1440 minutes', () => {
@@ -224,7 +228,9 @@ describe('planGoalsEdit', () => {
 
 	it('throws on a newer row and an invalid goal', () => {
 		expect(() => planGoalsEdit('newer', { remove: 'b' }, today)).toThrow();
-		expect(() => planGoalsEdit(base([]), { add: { metric: 'flashcards:new', target: 0 }, id: 'b' }, today)).toThrow(RangeError);
+		expect(() => planGoalsEdit(base([]), { add: { metric: 'flashcards:new', target: 0 }, id: 'b' }, today)).toThrow(
+			RangeError
+		);
 	});
 
 	it(`keeps at most ${MAX_SLOT_ENTRIES} entries of a slot, dropping the oldest`, () => {
@@ -233,7 +239,11 @@ describe('planGoalsEdit', () => {
 			metric: 'flashcards:new' as const,
 			target: i + 1
 		}));
-		const result = planGoalsEdit(base([{ id: 'b', history }]), { set: { metric: 'flashcards:new', target: 999 }, id: 'b' }, today);
+		const result = planGoalsEdit(
+			base([{ id: 'b', history }]),
+			{ set: { metric: 'flashcards:new', target: 999 }, id: 'b' },
+			today
+		);
 		const slot = otherSlots((result as { row: GoalsRow }).row)[0];
 		expect(slot.history).toHaveLength(MAX_SLOT_ENTRIES);
 		expect(slot.history[0]).toEqual(history[1]);
@@ -254,7 +264,11 @@ describe('planGoalsEdit', () => {
 			// No goal today but one ahead: not retired.
 			{ id: 'ahead', history: [{ from: '2026-12-05', metric: 'activity:read', target: 3 }] }
 		];
-		const result = planGoalsEdit(base(others), { add: { metric: 'activity:journal', target: 1 }, id: 'new' }, today);
+		const result = planGoalsEdit(
+			base(others),
+			{ add: { metric: 'activity:journal', target: 1 }, id: 'new' },
+			today
+		);
 		const ids = otherSlots((result as { row: GoalsRow }).row).map((s) => s.id);
 		expect(ids).toHaveLength(MAX_SLOTS);
 		expect(ids).not.toContain('old');

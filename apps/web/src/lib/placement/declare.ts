@@ -64,5 +64,7 @@ export function declarations(
 			if (mark.createdAt > found.createdAt) found.createdAt = mark.createdAt;
 		}
 	}
-	return [...byId.values()].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : a.id < b.id ? 1 : -1));
+	return [...byId.values()].sort((a, b) =>
+		a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : a.id < b.id ? 1 : -1
+	);
 }

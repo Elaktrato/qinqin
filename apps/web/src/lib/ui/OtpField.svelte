@@ -41,7 +41,9 @@
 	const current = $derived(Math.min(value.length, length - 1));
 
 	function take(input: HTMLInputElement, composing: boolean): void {
-		const next = clean ? clean(input, composing) : input.value.normalize('NFKC').replace(/\D/g, '').slice(0, length);
+		const next = clean
+			? clean(input, composing)
+			: input.value.normalize('NFKC').replace(/\D/g, '').slice(0, length);
 		if (!composing && input.value !== next) input.value = next;
 		value = next;
 	}
@@ -51,9 +53,14 @@
 	<label for={id} class="visually-hidden">{label}</label>
 	<div class="row" style:--cells={length}>
 		{#each cells as cell, i (i)}
-			<span class="cell" class:filled={cell !== ''} class:current={focused && i === current && value.length < length} aria-hidden="true"
-				>{cell}</span
+			<span
+				class="cell"
+				class:filled={cell !== ''}
+				class:current={focused && i === current && value.length < length}
+				aria-hidden="true"
 			>
+				{cell}
+			</span>
 		{/each}
 		<input
 			inputmode="numeric"

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import rules from '../../../../../docs/contracts/safety/rules.json';
-import { ACTIONS, CONTENT_ONLY_ACTIONS, GROUP_ADMIN_ACTIONS, MESSAGE_MAX, NOTE_MAX, REASONS, actionsFor, textProblem } from './rules';
+import {
+	ACTIONS,
+	CONTENT_ONLY_ACTIONS,
+	GROUP_ADMIN_ACTIONS,
+	MESSAGE_MAX,
+	NOTE_MAX,
+	REASONS,
+	actionsFor,
+	textProblem
+} from './rules';
 
 describe('the lists follow docs/contracts/safety/rules.json', () => {
 	it('reasons, actions and limits', () => {
@@ -27,7 +36,11 @@ describe('actionsFor', () => {
 	});
 	it('content: hide, or unhide once hidden', () => {
 		expect(actionsFor({ kind: 'group', groupId: 7 }, deck)).toEqual(['dismiss', 'hide', 'warn']);
-		expect(actionsFor({ kind: 'server' }, { ...deck, status: 'closed', hidden: true, hiddenHere: true })).toEqual(['unhide', 'warn', 'suspend']);
+		expect(actionsFor({ kind: 'server' }, { ...deck, status: 'closed', hidden: true, hiddenHere: true })).toEqual([
+			'unhide',
+			'warn',
+			'suspend'
+		]);
 	});
 	it("a group admin lifts only the group's own hide (#330 review authz-3)", () => {
 		const group = { kind: 'group' as const, groupId: 7 };

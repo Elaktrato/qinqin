@@ -90,8 +90,10 @@
 				variant={answered && option === shown.reading ? 'primary' : 'secondary'}
 				disabled={answered}
 				aria-pressed={picked === option}
-				onclick={() => choose(option)}>{option}</Button
+				onclick={() => choose(option)}
 			>
+				{option}
+			</Button>
 		{/each}
 	</div>
 {:else}
@@ -113,11 +115,15 @@
 		/>
 		{#if !answered}
 			<div class="actions">
-				<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>{t('practice.counters.check')}</Button>
+				<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>
+					{t('practice.counters.check')}
+				</Button>
 				<Button onclick={() => (choosing = true)}>{t('practice.counters.showChoices')}</Button>
 			</div>
 		{/if}
-		<p class="problem">{#if problem}<span role="alert">{problem}</span>{/if}</p>
+		<p class="problem">
+			{#if problem}<span role="alert">{problem}</span>{/if}
+		</p>
 	</div>
 {/if}
 
@@ -133,7 +139,9 @@
 			{/if}
 		</span>
 		{#if roman.shows('romaji') && shown.romaji}<span class="romaji">{shown.romaji}</span>{/if}
-		{#if others.length > 0}<span lang={JA}>{t('practice.counters.alsoRight', { list: others.join(t('practice.counters.listSeparator')) })}</span>{/if}
+		{#if others.length > 0}<span lang={JA}>
+				{t('practice.counters.alsoRight', { list: others.join(t('practice.counters.listSeparator')) })}
+			</span>{/if}
 	</p>
 {/if}
 

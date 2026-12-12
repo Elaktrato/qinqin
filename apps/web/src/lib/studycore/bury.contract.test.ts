@@ -42,7 +42,11 @@ describe('bury contract: buried', () => {
 			const day = studyDay([{ zone: c.zone, from: null }]);
 			const now = new Date(c.now);
 			expect(day.dayOf(now.getTime())).toBe(c.today);
-			const cards = (c.cards as unknown as StudyCard[]).map((card) => ({ ...card, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' }));
+			const cards = (c.cards as unknown as StudyCard[]).map((card) => ({
+				...card,
+				deckIds: ['general'],
+				createdAt: '2026-11-01T00:00:00Z'
+			}));
 			const { cardIds } = buriedNow({ cards, reviews: [], now, studyDay: day });
 			expect([...cardIds].sort()).toEqual(c.buriedCardIds);
 		});
@@ -51,7 +55,13 @@ describe('bury contract: buried', () => {
 
 describe('withBury', () => {
 	it('sets and clears the day', () => {
-		const card: StudyCard = { id: 'c', kind: 'vocab', entryId: 1, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' };
+		const card: StudyCard = {
+			id: 'c',
+			kind: 'vocab',
+			entryId: 1,
+			deckIds: ['general'],
+			createdAt: '2026-11-01T00:00:00Z'
+		};
 		expect(withBury(card, '2026-12-05').buried).toEqual({ day: '2026-12-05' });
 		expect('buried' in withBury(withBury(card, '2026-12-05'), null)).toBe(false);
 	});

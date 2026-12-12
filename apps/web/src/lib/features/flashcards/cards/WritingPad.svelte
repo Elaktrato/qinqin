@@ -291,13 +291,7 @@
 	}
 </script>
 
-<div
-	class="pad"
-	class:done={finished}
-	data-card-input
-	role="img"
-	aria-label={label}
->
+<div class="pad" class:done={finished} data-card-input role="img" aria-label={label}>
 	<svg class="layer" viewBox="0 0 1024 1024" aria-hidden="true">
 		<line x1="0" y1="0" x2="1024" y2="1024" class="grid diag" />
 		<line x1="1024" y1="0" x2="0" y2="1024" class="grid diag" />
@@ -305,11 +299,7 @@
 		<line x1="0" y1="512" x2="1024" y2="512" class="grid" />
 		<g transform="translate(0 900) scale(1 -1)">
 			{#each strokes.outlines as outline, index (index)}
-				<path
-					d={outline}
-					class="outline"
-					class:filled={filled.includes(index)}
-				/>
+				<path d={outline} class="outline" class:filled={filled.includes(index)} />
 			{/each}
 			{#if trace !== null && !filled.includes(trace)}
 				<path d={strokes.outlines[trace]} class="trace" />

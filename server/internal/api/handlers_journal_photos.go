@@ -112,7 +112,7 @@ func (s *studyAPI) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 	}
 	setFileHeaders(w.Header(), "image/jpeg")
 	w.Header().Set("Cache-Control", "no-store")
-	w.Write(data)
+	_, _ = w.Write(data)
 }
 
 // handlePhotoKeepalive serves PUT /api/journal/photos/{id}/keepalive.

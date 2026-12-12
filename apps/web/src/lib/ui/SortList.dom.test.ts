@@ -16,7 +16,14 @@ afterEach(() => cleanup());
 
 function mount(onmove: (key: number | string, index: number) => void | Promise<void>, list = items) {
 	return render(SortList, {
-		props: { items: list, key: (i: { id: number }) => i.id, name: (i: { name: string }) => i.name, label: 'Workspaces', onmove, row } as never
+		props: {
+			items: list,
+			key: (i: { id: number }) => i.id,
+			name: (i: { name: string }) => i.name,
+			label: 'Workspaces',
+			onmove,
+			row
+		} as never
 	});
 }
 
@@ -44,7 +51,9 @@ describe('SortList', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Move Japanese up' }));
 		expect(onmove).toHaveBeenCalledWith(2, 0);
 		expect(screen.getByRole('status').textContent).toBe('Japanese is now 1 of 3.');
-		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Japanese down' })));
+		await waitFor(() =>
+			expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Japanese down' }))
+		);
 	});
 
 	it('announces a failed save', async () => {
@@ -61,7 +70,15 @@ describe('SortList', () => {
 
 	it('keepSlot: a lone row keeps the controls’ space as an empty, hidden slot', () => {
 		const { container } = render(SortList, {
-			props: { items: [items[0]], key: (i: { id: number }) => i.id, name: (i: { name: string }) => i.name, label: 'Workspaces', onmove: () => {}, row, keepSlot: true } as never
+			props: {
+				items: [items[0]],
+				key: (i: { id: number }) => i.id,
+				name: (i: { name: string }) => i.name,
+				label: 'Workspaces',
+				onmove: () => {},
+				row,
+				keepSlot: true
+			} as never
 		});
 		const slot = container.querySelector('li > .controls');
 		expect(slot?.getAttribute('aria-hidden')).toBe('true');

@@ -6,7 +6,10 @@ import type { JournalEntry } from './types';
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
 vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/journal') } }));
 vi.mock('./api', () => ({
-	getCapabilities: vi.fn(async () => ({ ai: { available: true, banner: null }, ocr: { available: false, languageReady: false, language: '' } })),
+	getCapabilities: vi.fn(async () => ({
+		ai: { available: true, banner: null },
+		ocr: { available: false, languageReady: false, language: '' }
+	})),
 	photoObjectUrl: vi.fn(async () => 'blob:x')
 }));
 vi.mock('./store', () => ({
@@ -48,7 +51,7 @@ afterEach(cleanup);
 describe('JournalPage in three columns (#103)', () => {
 	it('the list view shows the entries column, the empty page and the ideas margin', async () => {
 		render(JournalPage, { props: { rest: '' }, context: ctx.context });
-		expect((await screen.findAllByRole("link", { name: "Write today's entry" })).length).toBeGreaterThan(0);
+		expect((await screen.findAllByRole('link', { name: "Write today's entry" })).length).toBeGreaterThan(0);
 		expect(screen.getByText('Pick an entry or start a new one.')).toBeTruthy();
 		expect(screen.getByRole('complementary', { name: 'Margin' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'Ideas for today' })).toBeTruthy();
@@ -56,7 +59,9 @@ describe('JournalPage in three columns (#103)', () => {
 	});
 
 	it('the grid is entries + page + margin at 1000, page + margin from 720 and one column below', () => {
-		expect(source).toMatch(/@media \(min-width: 62\.5rem\)[\s\S]*grid-template-columns: 16rem minmax\(0, 1fr\) 16rem[\s\S]*\.journal-grid\.list \.empty-page \{\s*display: grid/);
+		expect(source).toMatch(
+			/@media \(min-width: 62\.5rem\)[\s\S]*grid-template-columns: 16rem minmax\(0, 1fr\) 16rem[\s\S]*\.journal-grid\.list \.empty-page \{\s*display: grid/
+		);
 		expect(source).toMatch(/@media \(min-width: 45rem\)[\s\S]*grid-template-columns: 13rem minmax\(0, 1fr\)/);
 		expect(source).toMatch(/@media \(max-width: 44.99rem\)[\s\S]*\.journal-grid\.list \.empty-page/);
 	});

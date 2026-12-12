@@ -28,7 +28,9 @@ function describeScheduling(data: StudyHistory): string {
 	const active = data.fsrs?.active;
 	if (active === null || active === undefined) return t('study.setup.schedDefault');
 	const day = active.createdAt.slice(0, 10);
-	return active.source === 'optimized' ? t('study.setup.schedOptimised', { day }) : t('study.setup.schedImported', { day });
+	return active.source === 'optimized'
+		? t('study.setup.schedOptimised', { day })
+		: t('study.setup.schedImported', { day });
 }
 
 export function createSetupData(session: Session, opts: { fresh: boolean }) {

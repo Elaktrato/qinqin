@@ -30,6 +30,11 @@ export function packageAction(
 	if (row.state === 'building' || row.state === 'failed') return installed !== null ? 'keep' : 'wait';
 	if (!knownFormats.includes(row.formatVersion)) return 'unsupported';
 	if (installed === null) return 'download';
-	if (installed.revision !== row.revision || installed.contentHash !== row.contentHash || installed.formatVersion !== row.formatVersion) return 'download';
+	if (
+		installed.revision !== row.revision ||
+		installed.contentHash !== row.contentHash ||
+		installed.formatVersion !== row.formatVersion
+	)
+		return 'download';
 	return 'keep';
 }

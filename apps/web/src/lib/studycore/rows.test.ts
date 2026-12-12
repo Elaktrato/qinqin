@@ -81,7 +81,7 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 		});
 	}
 
-	it('keeps a newer client\'s kinds in skipKinds and cardTypes through a read and a write (contract 61)', () => {
+	it("keeps a newer client's kinds in skipKinds and cardTypes through a read and a write (contract 61)", () => {
 		const vocab = (rowsFixture.cases as RowsCase[])[0].row;
 		const card = parseRow('cards', { ...vocab, skipKinds: ['tone', 'flash'] }) as CardRow;
 		expect(card).not.toBeNull();
@@ -89,7 +89,11 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 		expect(study.skipKinds).toEqual(['tone']);
 		expect(study.keptSkipKinds).toEqual(['flash']);
 		// An edit of the known kinds writes the foreign one back after them.
-		expect(cardRow({ ...study, skipKinds: ['writing', 'tone'] }, card.extra).skipKinds).toEqual(['writing', 'tone', 'flash']);
+		expect(cardRow({ ...study, skipKinds: ['writing', 'tone'] }, card.extra).skipKinds).toEqual([
+			'writing',
+			'tone',
+			'flash'
+		]);
 		expect(cardRow({ ...study, skipKinds: [] }, card.extra).skipKinds).toEqual(['flash']);
 		const ds = (rowsFixture.cases as RowsCase[]).find((c) => c.collection === 'deckSettings' && c.valid)!.row;
 		const settings = parseRow('deckSettings', { ...ds, cardTypes: ['cloze', 'flash'] }) as DeckSettingsRow;
@@ -101,7 +105,7 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 		expect(settingsRow({ ...s, cardTypes: [] }).cardTypes).toEqual(['flash']);
 	});
 
-	it('a vocab card with a newer client\'s skip kind, a leech mark (#66) and other extra members loses nothing on write', () => {
+	it("a vocab card with a newer client's skip kind, a leech mark (#66) and other extra members loses nothing on write", () => {
 		const vocab = (rowsFixture.cases as RowsCase[])[0].row;
 		const extra = {
 			leech: { at: '2026-11-30T09:00:00Z', lapses: 8 },
@@ -204,7 +208,11 @@ describe('typed rows <-> study shapes', () => {
 			deckIds: ['general'],
 			createdAt: '2026-11-10T08:00:00Z'
 		});
-		expect(cardRow(bare, { color: 'red' })).toMatchObject({ written: null, sentenceId: null, extra: { color: 'red' } });
+		expect(cardRow(bare, { color: 'red' })).toMatchObject({
+			written: null,
+			sentenceId: null,
+			extra: { color: 'red' }
+		});
 	});
 
 	it('a pinned reading lives in extra.reading (#346, docs/contracts/senses)', () => {
@@ -267,8 +275,14 @@ describe('typed rows <-> study shapes', () => {
 		const wild = parseRow('fsrsSets', { ...valid.row, w: Array(21).fill(1000) }) as FsrsSetRow;
 		expect(wild).not.toBeNull();
 		expect(setOf(wild)).toBeNull();
-		expect(activeRow('S1', '2026-11-12T10:00:00Z')).toEqual({ setId: 'S1', changedAt: '2026-11-12T10:00:00Z', extra: {} });
-		expect(activeOf(parseRow('fsrsActive', { ...meta, setId: null, changedAt: null, extra: {} }) as FsrsActiveRow)).toEqual({
+		expect(activeRow('S1', '2026-11-12T10:00:00Z')).toEqual({
+			setId: 'S1',
+			changedAt: '2026-11-12T10:00:00Z',
+			extra: {}
+		});
+		expect(
+			activeOf(parseRow('fsrsActive', { ...meta, setId: null, changedAt: null, extra: {} }) as FsrsActiveRow)
+		).toEqual({
 			setId: null,
 			changedAt: null
 		});

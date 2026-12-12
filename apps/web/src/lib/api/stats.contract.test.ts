@@ -20,11 +20,16 @@ describe('stats activity-api.json', () => {
 
 	it('every member is declared; the units are count or seconds', () => {
 		const a = fx.activity.answer;
-		expect(keys(a)).toEqual(members<ActivityResponse>({ from: true, to: true, timeZone: true, sources: true, cells: true }));
+		expect(keys(a)).toEqual(
+			members<ActivityResponse>({ from: true, to: true, timeZone: true, sources: true, cells: true })
+		);
 		for (const s of a.sources) {
 			expect(keys(s)).toEqual(members<ActivitySource>({ type: true, feature: true, unit: true }));
 			expect(['count', 'seconds']).toContain(s.unit);
 		}
-		for (const c of a.cells) expect(keys(c)).toEqual(members<ActivityCell>({ day: true, workspace: true, type: true, points: true, raw: true }));
+		for (const c of a.cells)
+			expect(keys(c)).toEqual(
+				members<ActivityCell>({ day: true, workspace: true, type: true, points: true, raw: true })
+			);
 	});
 });

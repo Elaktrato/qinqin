@@ -6,7 +6,9 @@ import { MIN_GRAPH, ratio } from './contrast';
 import { accentChoices, cssVariables, derive } from './derive';
 import { BUILTIN_THEMES } from './testing/builtinThemes';
 
-const cases = BUILTIN_THEMES.flatMap((theme) => accentChoices(theme).map((accent) => ({ id: `${theme.id}/${accent}`, theme, accent })));
+const cases = BUILTIN_THEMES.flatMap((theme) =>
+	accentChoices(theme).map((accent) => ({ id: `${theme.id}/${accent}`, theme, accent }))
+);
 
 describe.each(cases)('$id', ({ theme, accent }) => {
 	const d = derive(theme, accent);

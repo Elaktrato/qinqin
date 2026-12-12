@@ -207,7 +207,13 @@ export function studyDay(history: readonly ZoneChange[]): StudyDay {
 	}
 	const zone = history.length > 0 ? history[history.length - 1].zone : 'UTC';
 	if (segments.length === 0) {
-		segments.push({ fmt: formatterFor('UTC'), from: Number.NEGATIVE_INFINITY, floor: '', starts: new Map(), wins: [] });
+		segments.push({
+			fmt: formatterFor('UTC'),
+			from: Number.NEGATIVE_INFINITY,
+			floor: '',
+			starts: new Map(),
+			wins: []
+		});
 	}
 
 	function segmentAt(ms: number): number {

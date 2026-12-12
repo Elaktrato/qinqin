@@ -15,5 +15,8 @@ export function checkTyped(input: string, accepts: readonly string[]): boolean {
 /** A typing hint: the key text of an item as a sequence of keys ("H, K" is two presses). */
 export function keySteps(key: string | undefined): string[] {
 	if (key === undefined) return [];
-	return key.split(',').map((s) => s.trim()).filter((s) => s !== '');
+	return key
+		.split(',')
+		.map((s) => s.trim())
+		.filter((s) => s !== '');
 }

@@ -79,7 +79,9 @@ describe('canApply', () => {
 			ok: false,
 			reason: 'The workspace changed. Optimise again.'
 		});
-		expect(canApply({ ...base, currentWorkspace: null, candidate: { logLoss: 0.1 }, source: 'optimized' }).ok).toBe(false);
+		expect(canApply({ ...base, currentWorkspace: null, candidate: { logLoss: 0.1 }, source: 'optimized' }).ok).toBe(
+			false
+		);
 	});
 
 	it('allows an import regardless of log loss', () => {
@@ -105,14 +107,20 @@ describe('canApply held-out gate', () => {
 	});
 
 	it('offers a small log only when the gain is more than twice its noise', () => {
-		expect(canApply({ ...base, candidate: { logLoss: 0.3, heldOut: held({ gain: 0.01, se: 0.004 }) } })).toEqual({ ok: true });
+		expect(canApply({ ...base, candidate: { logLoss: 0.3, heldOut: held({ gain: 0.01, se: 0.004 }) } })).toEqual({
+			ok: true
+		});
 		const r = canApply({ ...base, candidate: { logLoss: 0.3, heldOut: held({ gain: 0.01, se: 0.006 }) } });
 		expect(r.ok).toBe(false);
 		expect(!r.ok && r.reason).toMatch(/most recent reviews/);
 	});
 
 	it('lets a large log through unless it is clearly worse on its latest reviews', () => {
-		expect(canApply({ ...base, candidate: { logLoss: 0.3, heldOut: held({ small: false, gain: -0.0005 }) } }).ok).toBe(true);
-		expect(canApply({ ...base, candidate: { logLoss: 0.3, heldOut: held({ small: false, gain: -0.01 }) } }).ok).toBe(false);
+		expect(
+			canApply({ ...base, candidate: { logLoss: 0.3, heldOut: held({ small: false, gain: -0.0005 }) } }).ok
+		).toBe(true);
+		expect(
+			canApply({ ...base, candidate: { logLoss: 0.3, heldOut: held({ small: false, gain: -0.01 }) } }).ok
+		).toBe(false);
 	});
 });

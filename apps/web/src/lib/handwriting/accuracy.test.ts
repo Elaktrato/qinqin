@@ -13,7 +13,10 @@ import { encodeShape } from './shapes';
 const dir = join(__dirname, '..', '..', '..', 'node_modules', 'hanzi-writer-data');
 const data = readdirSync(dir)
 	.filter((f) => f.endsWith('.json') && f !== 'package.json' && [...f.slice(0, -5)].length === 1)
-	.map((f) => ({ char: f.slice(0, -5), medians: JSON.parse(readFileSync(join(dir, f), 'utf8')).medians as [number, number][][] }));
+	.map((f) => ({
+		char: f.slice(0, -5),
+		medians: JSON.parse(readFileSync(join(dir, f), 'utf8')).medians as [number, number][][]
+	}));
 const candidates = buildCandidates(Object.fromEntries(data.map((d) => [d.char, encodeShape(d.medians)])));
 const N = Number(process.env.HANDWRITING_ACCURACY_N ?? 60);
 

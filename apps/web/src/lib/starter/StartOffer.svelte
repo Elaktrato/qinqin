@@ -47,7 +47,9 @@
 	let changes = $state(0);
 	const workspace = $derived(session.workspaces.current);
 	const featuresReady = $derived(session.features.status === 'ready' || session.features.status === 'error');
-	const coursesOn = $derived(session.features.status === 'ready' && featureEnabled(COURSES_ID, session.features.list));
+	const coursesOn = $derived(
+		session.features.status === 'ready' && featureEnabled(COURSES_ID, session.features.list)
+	);
 	const starterOn = $derived(readStarterSettings(workspace?.settings).enabled);
 
 	function storage(): Storage | null {
@@ -97,7 +99,9 @@
 			const code = ws.language.toLowerCase().split('-')[0];
 			const [history, found, sets, schemes] = await Promise.all([
 				quiet(loadStudyHistory(session.study, ws.id), null),
-				on ? quiet(shownWorkspaceCourse(session, { id: ws.id, language: ws.language }), null) : Promise.resolve(null),
+				on
+					? quiet(shownWorkspaceCourse(session, { id: ws.id, language: ws.language }), null)
+					: Promise.resolve(null),
 				quiet(starterSets(), []),
 				quiet(getSchemes(), [])
 			]);
@@ -106,15 +110,24 @@
 			if (found !== null) {
 				const first = placementFirst(found.sections);
 				start = {
-					start: courseHome(found, courseState(found, history)).next?.href ?? courseHref({ view: 'roadmap', course: null }),
-					placement: first === null ? null : courseHref({ view: 'placement', course: found.id, section: first })
+					start:
+						courseHome(found, courseState(found, history)).next?.href ??
+						courseHref({ view: 'roadmap', course: null }),
+					placement:
+						first === null ? null : courseHref({ view: 'placement', course: found.id, section: first })
 				};
 			}
 			const facts = {
-				fresh: history.cards.length === 0 && (history.known?.length ?? 0) === 0 && history.courseEvents.length === 0,
+				fresh:
+					history.cards.length === 0 &&
+					(history.known?.length ?? 0) === 0 &&
+					history.courseEvents.length === 0,
 				course: start,
 				courseDismissed: isCourseStartDismissed(storage(), ws.id),
-				starterSet: !starterMode && starterProfile(ws.language) !== null && (Array.isArray(sets) ? sets : []).some((s) => s.language === code),
+				starterSet:
+					!starterMode &&
+					starterProfile(ws.language) !== null &&
+					(Array.isArray(sets) ? sets : []).some((s) => s.language === code),
 				starterDismissed: isStarterDismissed(storage(), ws.id),
 				schemes: declarableSchemes(ws.language, Array.isArray(schemes) ? schemes : []).length,
 				placementDismissed: isDismissed(storage(), ws.id)
@@ -122,7 +135,12 @@
 			const next = startWays(facts);
 			course = start;
 			ways = next;
-			offered = startWays({ ...facts, courseDismissed: false, starterDismissed: false, placementDismissed: false });
+			offered = startWays({
+				...facts,
+				courseDismissed: false,
+				starterDismissed: false,
+				placementDismissed: false
+			});
 			if (!next.includes(choice as StartWay)) choice = next[0] ?? '';
 		})();
 	});
@@ -182,7 +200,14 @@
 		<RadioList label={t('app.home.start.title')} bind:value={choice} {options} />
 		<div class="actions">
 			{#if choice === 'starter'}
-				<StarterAdd language={workspace.language} workspaceId={workspace.id} label={t('app.home.start.go')} enableMode wide onadded={added} />
+				<StarterAdd
+					language={workspace.language}
+					workspaceId={workspace.id}
+					label={t('app.home.start.go')}
+					enableMode
+					wide
+					onadded={added}
+				/>
 			{:else}
 				<Button variant="primary" wide onclick={go}>{t('app.home.start.go')}</Button>
 			{/if}

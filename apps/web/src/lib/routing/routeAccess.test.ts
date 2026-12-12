@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	allowed,
-	normalizePath,
-	restrictedTarget,
-	redirectTarget,
-	routeAccess
-} from './routeAccess';
+import { allowed, normalizePath, restrictedTarget, redirectTarget, routeAccess } from './routeAccess';
 
 describe('normalizePath', () => {
 	it('drops trailing slashes and keeps the root', () => {
@@ -107,7 +101,7 @@ describe('restrictedTarget', () => {
 		['auth-only page (signed in)', '/login'],
 		['register', '/register'],
 		['unknown page', '/no-such-page'],
-		['the other restriction\'s page', '/account/two-factor-setup'],
+		["the other restriction's page", '/account/two-factor-setup'],
 		['a subpath of the allowed page', '/account/password/extra']
 	])('sends a password-change session from the %s to the change page', (_name, path) => {
 		expect(restrictedTarget(path, 'password_change')).toBe('/account/password');
@@ -117,7 +111,7 @@ describe('restrictedTarget', () => {
 		['private page', '/study'],
 		['home', '/'],
 		['auth-only page', '/login'],
-		['the other restriction\'s page', '/account/password']
+		["the other restriction's page", '/account/password']
 	])('sends an enrolment session from the %s to the setup page', (_name, path) => {
 		expect(restrictedTarget(path, 'mfa_enrollment')).toBe('/account/two-factor-setup');
 	});

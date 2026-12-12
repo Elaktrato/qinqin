@@ -44,7 +44,10 @@ afterEach(cleanup);
 
 describe('JournalMargin (#103)', () => {
 	it('corrections: heading, counts and one note per correction in order', () => {
-		render(JournalMargin, { props: { mode: 'corrections', corrections: list, openId: null, onopen: vi.fn(), ...ideas }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'corrections', corrections: list, openId: null, onopen: vi.fn(), ...ideas },
+			context: ctx.context
+		});
 		expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('3 corrections');
 		expect(document.querySelector('.counts')?.textContent).toBe('2 mistakes · 1 suggestion');
 		const notes = [...document.querySelectorAll('button.note')];
@@ -53,14 +56,20 @@ describe('JournalMargin (#103)', () => {
 	});
 
 	it('expands only the open note', () => {
-		render(JournalMargin, { props: { mode: 'corrections', corrections: list, openId: 'b', onopen: vi.fn(), ...ideas }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'corrections', corrections: list, openId: 'b', onopen: vi.fn(), ...ideas },
+			context: ctx.context
+		});
 		const notes = [...document.querySelectorAll('button.note')];
 		expect(notes.map((n) => n.getAttribute('aria-expanded'))).toEqual(['false', 'true', 'false']);
 	});
 
 	it('opening a note calls onopen and scrolls it into view', async () => {
 		const onopen = vi.fn();
-		render(JournalMargin, { props: { mode: 'corrections', corrections: list, openId: null, onopen, ...ideas }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'corrections', corrections: list, openId: null, onopen, ...ideas },
+			context: ctx.context
+		});
 		const note = document.getElementById('correction-a')!;
 		const scroll = vi.fn();
 		note.scrollIntoView = scroll;
@@ -71,7 +80,10 @@ describe('JournalMargin (#103)', () => {
 	});
 
 	it('separates list-only and missing corrections with the existing words', () => {
-		render(JournalMargin, { props: { mode: 'corrections', corrections: list, openId: null, onopen: vi.fn(), ...ideas }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'corrections', corrections: list, openId: null, onopen: vi.fn(), ...ideas },
+			context: ctx.context
+		});
 		const text = document.querySelector('aside')!.textContent!;
 		expect(text).toContain('Not placed in the text');
 		expect(text).toContain('No longer in the text');
@@ -83,26 +95,38 @@ describe('JournalMargin (#103)', () => {
 		mark.id = 'mark-a';
 		document.body.append(mark);
 		const onopen = vi.fn();
-		render(JournalMargin, { props: { mode: 'corrections', corrections: list, openId: 'a', onopen, ...ideas }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'corrections', corrections: list, openId: 'a', onopen, ...ideas },
+			context: ctx.context
+		});
 		await fireEvent.keyDown(screen.getByRole('complementary'), { key: 'Escape' });
 		expect(onopen).toHaveBeenCalledWith(null);
 		expect(document.activeElement).toBe(mark);
 	});
 
 	it('says when there are no corrections', () => {
-		render(JournalMargin, { props: { mode: 'corrections', corrections: [], openId: null, onopen: vi.fn(), ...ideas }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'corrections', corrections: [], openId: null, onopen: vi.fn(), ...ideas },
+			context: ctx.context
+		});
 		expect(screen.getByText('No corrections in the current text.')).toBeTruthy();
 	});
 
 	it('ideas mode renders IdeasPanel and the margin is a landmark', () => {
-		render(JournalMargin, { props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas },
+			context: ctx.context
+		});
 		expect(screen.getByRole('complementary', { name: 'Margin' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'Ideas for today' })).toBeTruthy();
 	});
 
 	it('with AI off on the server, Get ideas is disabled and described by the banner and the settings link', () => {
 		const off: AiGate = { enabled: false, hint: 'AI features are off on this server.', settingsLink: true };
-		render(JournalMargin, { props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas, gate: off }, context: ctx.context });
+		render(JournalMargin, {
+			props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas, gate: off },
+			context: ctx.context
+		});
 		const get = screen.getByRole('button', { name: 'Get ideas' }) as HTMLButtonElement;
 		expect(get.disabled).toBe(true);
 		const hint = document.getElementById(get.getAttribute('aria-describedby') ?? '');
@@ -112,14 +136,25 @@ describe('JournalMargin (#103)', () => {
 
 	it('with follow-ups (#298): the open correction shows its thread; a marked mistake leaves the count and reads Not a mistake', async () => {
 		const state = new FollowupsState(
-			{ load: async () => null, ask: async () => Promise.reject(new Error('x')), mark: async () => Promise.reject(new Error('x')), newTurnId: () => 't', hideRomanisation: () => false },
+			{
+				load: async () => null,
+				ask: async () => Promise.reject(new Error('x')),
+				mark: async () => Promise.reject(new Error('x')),
+				newTurnId: () => 't',
+				hideRomanisation: () => false
+			},
 			'entry',
 			'e1'
 		);
 		state.set({ source: 'entry', sourceId: 'e1', reviewAt: 'r', threads: [], notMistakes: ['a'], updatedAt: 'u' });
 		const ask = { state, textOf: () => 'text', available: true, banner: null, providerNames: null };
-		render(JournalMargin, { props: { mode: 'corrections', corrections: list, openId: 'a', onopen: vi.fn(), ...ideas, ask }, context: ctx.context });
-		expect(document.querySelector('.counts')?.textContent?.replace(/\s+/g, ' ')).toBe('1 mistake · 1 suggestion · 1 not a mistake');
+		render(JournalMargin, {
+			props: { mode: 'corrections', corrections: list, openId: 'a', onopen: vi.fn(), ...ideas, ask },
+			context: ctx.context
+		});
+		expect(document.querySelector('.counts')?.textContent?.replace(/\s+/g, ' ')).toBe(
+			'1 mistake · 1 suggestion · 1 not a mistake'
+		);
 		expect(document.getElementById('correction-a')?.textContent).toContain('Not a mistake');
 		expect(screen.getByRole('group', { name: 'Ask about this correction' })).toBeTruthy();
 		expect(screen.getAllByRole('group', { name: 'Ask about this correction' })).toHaveLength(1);

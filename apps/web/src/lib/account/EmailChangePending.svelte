@@ -44,12 +44,13 @@
 	{#if steps.needsCode && change.newEmail}
 		<EmailVerify
 			address={change.newEmail}
-			onverified={(res) => onchanged(res?.emailChange ?? null, res?.emailChange ? '' : t('account.emailChange.changed'))}
+			onverified={(res) =>
+				onchanged(res?.emailChange ?? null, res?.emailChange ? '' : t('account.emailChange.changed'))}
 		/>
 	{/if}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<div>
-		<Button variant="plain" tone="danger" busy={busy} onclick={cancel}>{t('account.emailChange.cancel')}</Button>
+		<Button variant="plain" tone="danger" {busy} onclick={cancel}>{t('account.emailChange.cancel')}</Button>
 	</div>
 </div>
 

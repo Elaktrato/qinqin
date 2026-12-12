@@ -1,7 +1,16 @@
 // The default profile editor's pure steps (#314): each answers a new profile (never edits one in place) that
 // parseProfile accepts, so what the editor sends is what the server stores.
 
-import { deckKey, FIELDS, SETTINGS_KEYS, workspaceName, type Deck, type Field, type Profile, type ProfileWorkspace } from './profile';
+import {
+	deckKey,
+	FIELDS,
+	SETTINGS_KEYS,
+	workspaceName,
+	type Deck,
+	type Field,
+	type Profile,
+	type ProfileWorkspace
+} from './profile';
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const OWN_THEME = /^own-/;
@@ -101,12 +110,18 @@ function goalInEffect(row: unknown): ProfileWorkspace['goal'] {
  * captureStudy: the study settings of one of my workspaces as a default: its study settings keys, its study setup
  * (for every deck: my deck ids mean nothing to anyone else) and the daily goal in effect.
  */
-export function captureStudy(settings: Record<string, unknown>, setup: unknown, goals: unknown): Partial<ProfileWorkspace> {
+export function captureStudy(
+	settings: Record<string, unknown>,
+	setup: unknown,
+	goals: unknown
+): Partial<ProfileWorkspace> {
 	const out: Partial<ProfileWorkspace> = {};
 	const kept: Record<string, unknown> = {};
-	for (const k of SETTINGS_KEYS) if (k in settings && settings[k] !== null && settings[k] !== undefined) kept[k] = settings[k];
+	for (const k of SETTINGS_KEYS)
+		if (k in settings && settings[k] !== null && settings[k] !== undefined) kept[k] = settings[k];
 	if (Object.keys(kept).length > 0) out.settings = kept;
-	if (isRecord(setup) && Number.isInteger(setup.version) && (setup.version as number) >= 1) out.studySetup = { ...setup, decks: 'all' };
+	if (isRecord(setup) && Number.isInteger(setup.version) && (setup.version as number) >= 1)
+		out.studySetup = { ...setup, decks: 'all' };
 	const goal = goalInEffect(goals);
 	if (goal !== undefined) out.goal = goal;
 	return out;

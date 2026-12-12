@@ -57,10 +57,20 @@
 			() => undefined
 		);
 		if (session.permissions.can('social')) {
-			myNudges().then((n) => (nudges = n), () => undefined);
-			loadChallenges().then((v) => (challenges = v.challenges.filter((c) => c.notice !== null)), () => undefined);
+			myNudges().then(
+				(n) => (nudges = n),
+				() => undefined
+			);
+			loadChallenges().then(
+				(v) => (challenges = v.challenges.filter((c) => c.notice !== null)),
+				() => undefined
+			);
 		}
-		if (session.permissions.can('shareJournal')) shareNotices().then((n) => (shares = n), () => undefined);
+		if (session.permissions.can('shareJournal'))
+			shareNotices().then(
+				(n) => (shares = n),
+				() => undefined
+			);
 	});
 
 	function keep<T>(list: T[], set: (v: T[]) => void, next: T[], undo: () => Promise<void>): void {
@@ -85,8 +95,14 @@
 			});
 		}
 		if (app.worker.updateAvailable)
-			out.push({ id: 'update', source: 'update', tone: 'info', heading: t('banners.update.heading'), text: t('pwa.update.available'),
-				action: { label: t('pwa.update.reload'), onclick: () => app.worker.apply() } });
+			out.push({
+				id: 'update',
+				source: 'update',
+				tone: 'info',
+				heading: t('banners.update.heading'),
+				text: t('pwa.update.available'),
+				action: { label: t('pwa.update.reload'), onclick: () => app.worker.apply() }
+			});
 		if (!session) return out;
 		for (const w of session.warnings.list)
 			out.push({
@@ -97,9 +113,16 @@
 				text: t('safety.warning.reason', { reason: reasonLabel(w.reason) }),
 				lines: [
 					w.message,
-					w.source === 'group' && w.group ? t('safety.warning.fromGroup', { name: w.group.name }) : w.source === 'group' ? t('safety.warning.fromGroupGone') : t('safety.warning.fromServer')
+					w.source === 'group' && w.group
+						? t('safety.warning.fromGroup', { name: w.group.name })
+						: w.source === 'group'
+							? t('safety.warning.fromGroupGone')
+							: t('safety.warning.fromServer')
 				].filter(Boolean),
-				dismiss: { label: t('safety.warning.close'), run: () => void session.warnings.seen(w.id).catch(() => (error = t('safety.warning.seenError'))) }
+				dismiss: {
+					label: t('safety.warning.close'),
+					run: () => void session.warnings.seen(w.id).catch(() => (error = t('safety.warning.seenError')))
+				}
 			});
 		for (const a of session.announcements.banner) {
 			const text = pickText(a, lang);
@@ -111,21 +134,43 @@
 				text: '',
 				body: { text: text.body, lang: text.lang },
 				lines: a.group ? [t('announcements.from.group', { name: a.group.name })] : [],
-				dismiss: { label: t('announcements.banner.dismiss', { title: text.title }), run: () => void session.announcements.dismiss(a.id).catch(() => (error = t('announcements.error.dismiss'))) }
+				dismiss: {
+					label: t('announcements.banner.dismiss', { title: text.title }),
+					run: () =>
+						void session.announcements.dismiss(a.id).catch(() => (error = t('announcements.error.dismiss')))
+				}
 			});
 		}
 		if (!emailHidden && emailSection(policy, app.auth.user?.email ?? null).banner)
-			out.push({ id: 'email', source: 'email', tone: 'info', heading: t('banners.email.heading'), text: emailBannerText(),
-				action: { label: t('banners.email.add'), href: '/settings?tab=account' }, dismiss: { label: t('banners.dismiss'), run: () => (emailHidden = true) } });
+			out.push({
+				id: 'email',
+				source: 'email',
+				tone: 'info',
+				heading: t('banners.email.heading'),
+				text: emailBannerText(),
+				action: { label: t('banners.email.add'), href: '/settings?tab=account' },
+				dismiss: { label: t('banners.dismiss'), run: () => (emailHidden = true) }
+			});
 		for (const n of nudges)
 			out.push({
 				id: `nudge:${n.id}`,
 				source: 'nudge',
 				tone: 'info',
 				heading: t('friends.nudges.heading'),
-				text: t(n.kind === 'studyTogether' ? 'friends.nudges.studyTogether' : 'friends.nudges.keepGoing', { name: n.username }),
+				text: t(n.kind === 'studyTogether' ? 'friends.nudges.studyTogether' : 'friends.nudges.keepGoing', {
+					name: n.username
+				}),
 				action: { label: t('banners.nudge.study'), href: '/study' },
-				dismiss: { label: t('friends.nudges.close'), run: () => keep(nudges, (v) => (nudges = v), nudges.filter((x) => x.id !== n.id), () => seeNudge(n.id)) }
+				dismiss: {
+					label: t('friends.nudges.close'),
+					run: () =>
+						keep(
+							nudges,
+							(v) => (nudges = v),
+							nudges.filter((x) => x.id !== n.id),
+							() => seeNudge(n.id)
+						)
+				}
 			});
 		for (const c of challenges)
 			out.push({
@@ -137,7 +182,13 @@
 				action: { label: t('challenges.notice.open'), href: `/challenges/${c.id}` },
 				dismiss: {
 					label: t('challenges.notice.dismiss'),
-					run: () => keep(challenges, (v) => (challenges = v), challenges.filter((x) => x.id !== c.id), () => (c.notice ? seeChallengeNotice(c.id, c.notice) : Promise.resolve()))
+					run: () =>
+						keep(
+							challenges,
+							(v) => (challenges = v),
+							challenges.filter((x) => x.id !== c.id),
+							() => (c.notice ? seeChallengeNotice(c.id, c.notice) : Promise.resolve())
+						)
 				}
 			});
 		if (shares.length > 0 && !onSharedJournal)
@@ -148,7 +199,16 @@
 				heading: t('journalShare.notices.heading'),
 				text: t('journalShare.notices.count', { count: shares.length }),
 				action: { label: t('journalShare.notices.open'), href: '/shared-journal' },
-				dismiss: { label: t('journalShare.notices.close'), run: () => keep(shares, (v) => (shares = v), [], () => seeShareNotices(shares.map((s) => s.id))) }
+				dismiss: {
+					label: t('journalShare.notices.close'),
+					run: () =>
+						keep(
+							shares,
+							(v) => (shares = v),
+							[],
+							() => seeShareNotices(shares.map((s) => s.id))
+						)
+				}
 			});
 		return orderBanners(out);
 	});
@@ -156,7 +216,11 @@
 	const shown = $derived(items.length === 0 ? null : items[index % items.length]);
 	const queue = $derived(
 		items.length > 1
-			? { text: t('banners.place', { n: (index % items.length) + 1, total: items.length }), nextLabel: t('banners.next'), onnext: () => (index = (index + 1) % items.length) }
+			? {
+					text: t('banners.place', { n: (index % items.length) + 1, total: items.length }),
+					nextLabel: t('banners.next'),
+					onnext: () => (index = (index + 1) % items.length)
+				}
 			: null
 	);
 </script>

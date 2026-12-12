@@ -47,7 +47,13 @@ describe('declarations', () => {
 			{ entryId: 9, createdAt: '2026-11-27T10:00:00.000Z', batch: batchB }
 		]);
 		expect(list).toEqual([
-			{ id: 'B', source: 'placement', scope: 'HSK · HSK 4', createdAt: '2026-11-27T10:00:00.000Z', entryIds: [9] },
+			{
+				id: 'B',
+				source: 'placement',
+				scope: 'HSK · HSK 4',
+				createdAt: '2026-11-27T10:00:00.000Z',
+				entryIds: [9]
+			},
 			{ id: 'A', source: 'range', scope: 'HSK · HSK 2', createdAt: '2026-11-26T10:00:00.000Z', entryIds: [1, 2] }
 		]);
 	});

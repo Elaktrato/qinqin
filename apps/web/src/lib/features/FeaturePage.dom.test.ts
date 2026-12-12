@@ -16,7 +16,6 @@ beforeEach(() => {
 	ctx = testContext();
 });
 
-
 afterEach(() => {
 	cleanup();
 	document.title = '';

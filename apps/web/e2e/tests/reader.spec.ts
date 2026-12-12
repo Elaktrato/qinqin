@@ -7,7 +7,11 @@ import { boxOf, centreOf, pointAt } from '../support/pointer';
 import { addBook } from '../support/study';
 
 test('pointing at a word in a Japanese book shows its dictionary entry', async ({ page, learner }) => {
-	const bookId = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。', '学生は本を読みます。']);
+	const bookId = await addBook(learner, 'ja', '学校の本', [
+		'私は学校に行きます。',
+		'水を飲みます。',
+		'学生は本を読みます。'
+	]);
 
 	await page.goto('/reader');
 	await page.getByRole('link', { name: /学校の本/ }).click();
@@ -48,8 +52,14 @@ async function expectRanked(popup: Locator, glosses: string[]): Promise<void> {
 	await expect(popup).toContainText(glosses[glosses.length - 1]);
 	const text = await popup.innerText();
 	const at = glosses.map((g) => text.indexOf(g));
-	expect(at.every((i) => i >= 0), `${glosses.join(', ')} in ${text}`).toBe(true);
-	expect([...at].sort((a, b) => a - b), `order of ${glosses.join(', ')} in ${text}`).toEqual(at);
+	expect(
+		at.every((i) => i >= 0),
+		`${glosses.join(', ')} in ${text}`
+	).toBe(true);
+	expect(
+		[...at].sort((a, b) => a - b),
+		`order of ${glosses.join(', ')} in ${text}`
+	).toEqual(at);
 }
 
 test.describe('on a phone', () => {
@@ -81,7 +91,10 @@ test.describe('on a phone', () => {
 		await expect(sheet).toContainText('water');
 	});
 
-	test('tapping a word opens its entry in the bottom sheet, with the word above the sheet and nothing selected', async ({ page, learner }) => {
+	test('tapping a word opens its entry in the bottom sheet, with the word above the sheet and nothing selected', async ({
+		page,
+		learner
+	}) => {
 		const filler = Array.from({ length: 12 }, () => '私は学校に行きます。');
 		const bookId = await addBook(learner, 'ja', '水の本', [...filler, '私は水を飲みます。', ...filler]);
 		await page.goto(`/reader/book/${bookId}/0`);
@@ -127,7 +140,10 @@ test.describe('on a phone', () => {
 		await expectAboveSheet(page, sheet, paragraph, '水');
 	});
 
-	test('a long entry: the sheet takes at most 60 % of the screen and scrolls inside, the word above it (#282)', async ({ page, learner }) => {
+	test('a long entry: the sheet takes at most 60 % of the screen and scrolls inside, the word above it (#282)', async ({
+		page,
+		learner
+	}) => {
 		const filler = Array.from({ length: 12 }, () => '私は学校に行きます。');
 		const bookId = await addBook(learner, 'ja', '辞書の本', [...filler, '辞書を読みます。', ...filler]);
 		await page.goto(`/reader/book/${bookId}/0`);
@@ -145,10 +161,15 @@ test.describe('on a phone', () => {
 		const measure = () =>
 			sheet.evaluate((el) => {
 				const body = el.querySelector('.body') as HTMLElement;
-				return { height: el.getBoundingClientRect().height, scrolls: body.scrollHeight > body.clientHeight + 1 };
+				return {
+					height: el.getBoundingClientRect().height,
+					scrolls: body.scrollHeight > body.clientHeight + 1
+				};
 			});
 		const opened = await measure();
-		expect(opened.height, `sheet height ${opened.height} of ${viewport.height}`).toBeLessThanOrEqual(viewport.height * 0.6);
+		expect(opened.height, `sheet height ${opened.height} of ${viewport.height}`).toBeLessThanOrEqual(
+			viewport.height * 0.6
+		);
 		expect(opened.scrolls, 'the long entry scrolls inside the sheet').toBe(true);
 
 		// The content scrolls to its end inside the sheet; the sheet stays put.
@@ -161,7 +182,12 @@ test.describe('on a phone', () => {
 		// Dragging the handle up does not grow it past the cap.
 		const handle = sheet.locator('.grab');
 		const grab = await handle.boundingBox();
-		await handle.dispatchEvent('pointerdown', { clientX: grab!.x + 10, clientY: grab!.y + 10, pointerId: 3, isPrimary: true });
+		await handle.dispatchEvent('pointerdown', {
+			clientX: grab!.x + 10,
+			clientY: grab!.y + 10,
+			pointerId: 3,
+			isPrimary: true
+		});
 		await handle.dispatchEvent('pointermove', { clientX: grab!.x + 10, clientY: 20, pointerId: 3 });
 		expect((await measure()).height).toBeLessThanOrEqual(viewport.height * 0.6);
 		expect((await sheet.boundingBox())!.y).toBeCloseTo(viewport.height - opened.height, 0);
@@ -173,7 +199,10 @@ test.describe('on a phone', () => {
 test.describe('on a small phone (#362)', () => {
 	test.use({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
 
-	test('the popup is always 55 % of the screen, a short entry too, with its three actions on screen', async ({ page, learner }) => {
+	test('the popup is always 55 % of the screen, a short entry too, with its three actions on screen', async ({
+		page,
+		learner
+	}) => {
 		const filler = Array.from({ length: 8 }, () => '私は学校に行きます。');
 		const bookId = await addBook(learner, 'ja', '小さい本', [...filler, '私は水を飲みます。', ...filler]);
 		await page.goto(`/reader/book/${bookId}/0`);
@@ -210,5 +239,7 @@ async function expectAboveSheet(page: Page, sheet: Locator, paragraph: Locator, 
 			{ message: `${word} above the sheet and on the screen` }
 		)
 		.toEqual({ onScreen: true, above: true });
-	expect(await page.evaluate(() => CSS.highlights.has('reader-lookup')), 'the looked-up word stays marked').toBe(true);
+	expect(await page.evaluate(() => CSS.highlights.has('reader-lookup')), 'the looked-up word stays marked').toBe(
+		true
+	);
 }

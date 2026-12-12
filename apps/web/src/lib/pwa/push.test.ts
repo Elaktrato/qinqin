@@ -15,7 +15,10 @@ import {
 
 // base64url of 65 bytes 4,0,1,...,63 (an uncompressed-point shaped key).
 const KEY_BYTES = Uint8Array.from([4, ...Array.from({ length: 64 }, (_, i) => i)]);
-const KEY = btoa(String.fromCharCode(...KEY_BYTES)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+const KEY = btoa(String.fromCharCode(...KEY_BYTES))
+	.replaceAll('+', '-')
+	.replaceAll('/', '_')
+	.replaceAll('=', '');
 
 function subscription(endpoint = 'https://push.example/s/1') {
 	return {
@@ -26,12 +29,21 @@ function subscription(endpoint = 'https://push.example/s/1') {
 	};
 }
 
-function envOf(over: Partial<PushEnv> & { permission?: NotificationPermission; request?: NotificationPermission; sub?: ReturnType<typeof subscription> | null } = {}) {
+function envOf(
+	over: Partial<PushEnv> & {
+		permission?: NotificationPermission;
+		request?: NotificationPermission;
+		sub?: ReturnType<typeof subscription> | null;
+	} = {}
+) {
 	const sub = over.sub === undefined ? null : over.sub;
 	const state = { sub };
 	const manager = {
 		getSubscription: vi.fn(async () => state.sub),
-		subscribe: vi.fn(async (_options: { userVisibleOnly: boolean; applicationServerKey: Uint8Array }) => (state.sub = subscription()))
+		subscribe: vi.fn(
+			async (_options: { userVisibleOnly: boolean; applicationServerKey: Uint8Array }) =>
+				(state.sub = subscription())
+		)
 	};
 	const requestPermission = vi.fn(async (): Promise<NotificationPermission> => over.request ?? 'granted');
 	const local = memoryStorage();
@@ -66,10 +78,13 @@ function fakeApi(routes: Record<string, unknown>) {
 
 describe('pushSupport', () => {
 	it('is ok in a secure browser with the APIs', () => expect(pushSupport(envOf().env)).toEqual({ ok: true }));
-	it('is never available in the Android shell', () => expect(pushSupport(envOf({ isShell: () => true }).env)).toEqual({ ok: false, reason: 'shell' }));
-	it('needs HTTPS', () => expect(pushSupport(envOf({ isSecureContext: false }).env)).toEqual({ ok: false, reason: 'insecure' }));
+	it('is never available in the Android shell', () =>
+		expect(pushSupport(envOf({ isShell: () => true }).env)).toEqual({ ok: false, reason: 'shell' }));
+	it('needs HTTPS', () =>
+		expect(pushSupport(envOf({ isSecureContext: false }).env)).toEqual({ ok: false, reason: 'insecure' }));
 	it.each([['hasServiceWorker'], ['hasPushManager'], ['hasNotification']])('is unsupported without %s', (k) =>
-		expect(pushSupport(envOf({ [k]: false } as never).env)).toEqual({ ok: false, reason: 'unsupported' }));
+		expect(pushSupport(envOf({ [k]: false } as never).env)).toEqual({ ok: false, reason: 'unsupported' })
+	);
 	it('on iOS only works as an installed home-screen app', () => {
 		expect(pushSupport(envOf({ ios: true, standalone: false }).env)).toEqual({ ok: false, reason: 'iosInstall' });
 		expect(pushSupport(envOf({ ios: true, standalone: true }).env)).toEqual({ ok: true });
@@ -92,7 +107,10 @@ describe('enablePush', () => {
 		const result = await enablePush({ api, env, user: 5 });
 		expect(result).toEqual({ ok: true, id: 7 });
 		expect(order).toEqual(['permission', 'key', 'post']);
-		const opts = manager.subscribe.mock.calls[0][0] as { userVisibleOnly: boolean; applicationServerKey: Uint8Array };
+		const opts = manager.subscribe.mock.calls[0][0] as {
+			userVisibleOnly: boolean;
+			applicationServerKey: Uint8Array;
+		};
 		expect(opts.userVisibleOnly).toBe(true);
 		expect([...opts.applicationServerKey]).toEqual([...KEY_BYTES]);
 		expect(api).toHaveBeenLastCalledWith('/api/push/subscriptions', {
@@ -104,7 +122,10 @@ describe('enablePush', () => {
 	it('reuses a subscription this browser already has', async () => {
 		const existing = subscription('https://push.example/s/old');
 		const { env, manager } = envOf({ sub: existing });
-		const api = fakeApi({ 'GET /api/push/vapid-key': { publicKey: KEY }, 'POST /api/push/subscriptions': { id: 2 } });
+		const api = fakeApi({
+			'GET /api/push/vapid-key': { publicKey: KEY },
+			'POST /api/push/subscriptions': { id: 2 }
+		});
 		await enablePush({ api, env, user: 1 });
 		expect(manager.subscribe).not.toHaveBeenCalled();
 	});
@@ -123,19 +144,29 @@ describe('enablePush', () => {
 	});
 	it('says the server cannot send push (503)', async () => {
 		const { env } = envOf();
-		const api = fakeApi({ 'GET /api/push/vapid-key': new ApiError(503, JSON.stringify({ error: 'push_unavailable', message: 'x' })) });
+		const api = fakeApi({
+			'GET /api/push/vapid-key': new ApiError(503, JSON.stringify({ error: 'push_unavailable', message: 'x' }))
+		});
 		expect(await enablePush({ api, env, user: 1 })).toEqual({ ok: false, reason: 'serverUnavailable' });
 	});
 	it('reports too many devices and unsubscribes a fresh subscription the server did not accept', async () => {
 		const { env, state } = envOf();
-		const api = fakeApi({ 'GET /api/push/vapid-key': { publicKey: KEY }, 'POST /api/push/subscriptions': new ApiError(409, JSON.stringify({ error: 'too_many_subscriptions', message: 'x' })) });
+		const api = fakeApi({
+			'GET /api/push/vapid-key': { publicKey: KEY },
+			'POST /api/push/subscriptions': new ApiError(
+				409,
+				JSON.stringify({ error: 'too_many_subscriptions', message: 'x' })
+			)
+		});
 		expect(await enablePush({ api, env, user: 1 })).toEqual({ ok: false, reason: 'tooMany' });
 		expect(state.sub?.unsubscribe).toHaveBeenCalled();
 	});
 	it('reports a failing subscribe', async () => {
 		const { env, manager } = envOf();
 		manager.subscribe.mockRejectedValue(new DOMException('x', 'AbortError'));
-		expect(await enablePush({ api: fakeApi({ 'GET /api/push/vapid-key': { publicKey: KEY } }), env, user: 1 })).toEqual({ ok: false, reason: 'failed' });
+		expect(
+			await enablePush({ api: fakeApi({ 'GET /api/push/vapid-key': { publicKey: KEY } }), env, user: 1 })
+		).toEqual({ ok: false, reason: 'failed' });
 	});
 });
 
@@ -172,7 +203,13 @@ describe('listDevices', () => {
 		const { env, local } = envOf();
 		local().setItem(deviceIdKey(5), '2');
 		const api = fakeApi({
-			'GET /api/push/subscriptions': { subscriptions: [{ id: 1, label: 'A', createdAt: 'x', lastSuccessAt: null }, { id: 2, label: 'B', createdAt: 'y', lastSuccessAt: 'z', extra: 1 }, { nope: true }] }
+			'GET /api/push/subscriptions': {
+				subscriptions: [
+					{ id: 1, label: 'A', createdAt: 'x', lastSuccessAt: null },
+					{ id: 2, label: 'B', createdAt: 'y', lastSuccessAt: 'z', extra: 1 },
+					{ nope: true }
+				]
+			}
 		});
 		expect(await listDevices({ api, env, user: 5 })).toEqual([
 			{ id: 1, label: 'A', createdAt: 'x', lastSuccessAt: null, current: false },
@@ -180,7 +217,9 @@ describe('listDevices', () => {
 		]);
 	});
 	it('is empty for an odd answer', async () => {
-		expect(await listDevices({ api: fakeApi({ 'GET /api/push/subscriptions': 'x' }), env: envOf().env, user: 1 })).toEqual([]);
+		expect(
+			await listDevices({ api: fakeApi({ 'GET /api/push/subscriptions': 'x' }), env: envOf().env, user: 1 })
+		).toEqual([]);
 	});
 });
 

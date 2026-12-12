@@ -38,7 +38,15 @@ describe('sentence case for label-like values', () => {
 	});
 
 	it('scans the label-like namespaces only', () => {
-		for (const key of ['a.title', 'a.label', 'a.heading', 'a.action.save', 'a.tabs.one', 'a.col.name', 'a.submit']) {
+		for (const key of [
+			'a.title',
+			'a.label',
+			'a.heading',
+			'a.action.save',
+			'a.tabs.one',
+			'a.col.name',
+			'a.submit'
+		]) {
 			expect(isLabelKey(key), key).toBe(true);
 		}
 		for (const key of ['a.hint', 'a.failed', 'auth.signIn.failed', 'settings.plugins.hint']) {

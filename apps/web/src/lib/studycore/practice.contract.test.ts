@@ -5,11 +5,22 @@ import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/study/practice.json';
 import type { StudyEvent } from '#lib/events/index.ts';
-import { planPractice, practiceCandidates, type PracticeRequest } from '#lib/features/flashcards/session/practicePlan.ts';
+import {
+	planPractice,
+	practiceCandidates,
+	type PracticeRequest
+} from '#lib/features/flashcards/session/practicePlan.ts';
 import { studyDay } from '#lib/time/studyDay.ts';
 import { dailyStreak, GRADE_BONUS, PRACTICE_ANSWER_XP, xpFromReviews } from './exp';
 import { DEFAULT_W } from './fsrsParams';
-import { parsePractice, practiceOf, practicePayload, PRACTICE_EVENT, PRACTICE_SESSIONS, type PracticeInput } from './practice';
+import {
+	parsePractice,
+	practiceOf,
+	practicePayload,
+	PRACTICE_EVENT,
+	PRACTICE_SESSIONS,
+	type PracticeInput
+} from './practice';
 import { historyOf, reviewsOf } from './readModel';
 import { parseReview } from './reviewParse';
 import { scheduleFor, type Schedule } from './scheduler';
@@ -58,7 +69,10 @@ describe('practice contract: history', () => {
 			expect((history.practice ?? []).map((p) => p.id)).toEqual(c.expect.practice);
 			expect(practiceOf(c.workspaceId, log).map((p) => p.id)).toEqual(c.expect.practice);
 			// The schedule replays the reviews alone: the practice answers change nothing.
-			const onlyReviews = reviewsOf(c.workspaceId, log.filter((e) => e.type === 'review'));
+			const onlyReviews = reviewsOf(
+				c.workspaceId,
+				log.filter((e) => e.type === 'review')
+			);
 			const now = new Date('2026-03-20T12:00:00Z');
 			for (const cardId of new Set(history.reviews.map((r) => r.payload.cardId))) {
 				expect(scheduleFor(cardId, history.reviews, now, DEFAULT_W, IDENTITY_CLOCK)).toEqual(
@@ -123,7 +137,9 @@ describe('practice contract: streak', () => {
 	for (const c of fixture.streak) {
 		it(c.name, () => {
 			const log = events(c.events);
-			expect(dailyStreak(reviewsOf(7, log), Date.parse(c.now), day, [], [], [], [], practiceOf(7, log))).toEqual(c.expect);
+			expect(dailyStreak(reviewsOf(7, log), Date.parse(c.now), day, [], [], [], [], practiceOf(7, log))).toEqual(
+				c.expect
+			);
 		});
 	}
 });

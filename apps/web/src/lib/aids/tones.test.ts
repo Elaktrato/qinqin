@@ -44,7 +44,11 @@ describe('toneSegments', () => {
 
 	it('is the identity on the text, and empty for an empty string', () => {
 		for (const v of ['nǐ hǎo', "xī'ān", 'lǜ sè', ' a  b ', '']) {
-			expect(toneSegments(v).map((s) => s.text).join('')).toBe(v);
+			expect(
+				toneSegments(v)
+					.map((s) => s.text)
+					.join('')
+			).toBe(v);
 		}
 		expect(toneSegments('')).toEqual([]);
 	});
@@ -69,7 +73,8 @@ describe('toneColors', () => {
 		for (const theme of FALLBACK_THEMES) {
 			const colors = toneColors(theme.colors);
 			expect(colors).toHaveLength(5);
-			for (const c of colors) expect(ratio(c, theme.colors.panel), `${theme.id} ${c}`).toBeGreaterThanOrEqual(4.5);
+			for (const c of colors)
+				expect(ratio(c, theme.colors.panel), `${theme.id} ${c}`).toBeGreaterThanOrEqual(4.5);
 		}
 	});
 

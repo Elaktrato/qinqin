@@ -69,7 +69,16 @@ interface BarStyle {
 }
 
 /** The bars of one voice, `shift` seconds along the model's line; the heard ones full while it plays. */
-function voiceBars(ctx: CanvasRenderingContext2D, size: Size, levels: Float32Array, step: number, shift: number, axis: Axis, head: number | null, style: BarStyle): void {
+function voiceBars(
+	ctx: CanvasRenderingContext2D,
+	size: Size,
+	levels: Float32Array,
+	step: number,
+	shift: number,
+	axis: Axis,
+	head: number | null,
+	style: BarStyle
+): void {
 	const span = axis.to - axis.from;
 	if (!(span > 0) || !(step > 0)) return;
 	const stepPx = (step / span) * size.width;
@@ -95,7 +104,16 @@ function voiceBars(ctx: CanvasRenderingContext2D, size: Size, levels: Float32Arr
 }
 
 /** A pitch line with a break wherever the voice is unvoiced. */
-function pitch(ctx: CanvasRenderingContext2D, size: Size, c: Contour, shift: number, axis: Axis, top: number, colour: string, model: boolean): void {
+function pitch(
+	ctx: CanvasRenderingContext2D,
+	size: Size,
+	c: Contour,
+	shift: number,
+	axis: Axis,
+	top: number,
+	colour: string,
+	model: boolean
+): void {
 	const pad = 4;
 	const y = (st: number) => size.height / 2 - (st / top) * (size.height / 2 - pad);
 	ctx.strokeStyle = colour;
@@ -148,7 +166,8 @@ export function drawTrack(ctx: CanvasRenderingContext2D, size: Size, ink: Ink, d
 	begin(ctx, size);
 	const colour = d.track === 'model' ? ink.model : ink.take;
 	voiceBars(ctx, size, d.voice.bars, d.step, d.shift, d.axis, d.head, { colour, filled: true, alpha: 1 });
-	if (d.top !== null && d.voice.contour) pitch(ctx, size, d.voice.contour, d.shift, d.axis, d.top, colour, d.track === 'model');
+	if (d.top !== null && d.voice.contour)
+		pitch(ctx, size, d.voice.contour, d.shift, d.axis, d.top, colour, d.track === 'model');
 	playhead(ctx, size, d.head, d.axis, ink);
 }
 

@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, lookupsActive, normalizeServer, pageSettingsOf, readEnabled, readSettings, triggerHeld, TRIGGER_KEYS } from './settings';
+import {
+	DEFAULT_SETTINGS,
+	lookupsActive,
+	normalizeServer,
+	pageSettingsOf,
+	readEnabled,
+	readSettings,
+	triggerHeld,
+	TRIGGER_KEYS
+} from './settings';
 
 describe('normalizeServer', () => {
 	it.each([
@@ -12,12 +21,17 @@ describe('normalizeServer', () => {
 	])('%s -> %s', (input, want) => {
 		expect(normalizeServer(input)).toBe(want);
 	});
-	it.each(['', '   ', 'ftp://example.org', 'javascript:alert(1)', 'https://', 'https://user:pass@example.org', 'http://exa mple.org'])(
-		'refuses %s',
-		(input) => {
-			expect(normalizeServer(input)).toBeNull();
-		}
-	);
+	it.each([
+		'',
+		'   ',
+		'ftp://example.org',
+		'javascript:alert(1)',
+		'https://',
+		'https://user:pass@example.org',
+		'http://exa mple.org'
+	])('refuses %s', (input) => {
+		expect(normalizeServer(input)).toBeNull();
+	});
 });
 
 describe('readSettings', () => {
@@ -28,13 +42,17 @@ describe('readSettings', () => {
 		expect(DEFAULT_SETTINGS.trigger).toBe('shift');
 	});
 	it('keeps valid members and drops the rest one by one', () => {
-		expect(readSettings({ server: 'https://a.example/', token: ' qq_pat_x ', workspaceId: 3, trigger: 'alt' })).toEqual({
+		expect(
+			readSettings({ server: 'https://a.example/', token: ' qq_pat_x ', workspaceId: 3, trigger: 'alt' })
+		).toEqual({
 			server: 'https://a.example',
 			token: 'qq_pat_x',
 			workspaceId: 3,
 			trigger: 'alt'
 		});
-		expect(readSettings({ server: 'ftp://x', token: 5, workspaceId: -1, trigger: 'meta' })).toEqual(DEFAULT_SETTINGS);
+		expect(readSettings({ server: 'ftp://x', token: 5, workspaceId: -1, trigger: 'meta' })).toEqual(
+			DEFAULT_SETTINGS
+		);
 		expect(readSettings({ workspaceId: 2.5 }).workspaceId).toBeNull();
 	});
 });

@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { applyWorkspaceOrder, moveWorkspace, moveWorkspaceTo, parseWorkspaceOrder, withWorkspaceOrder, WORKSPACE_ORDER_KEY } from './order';
+import {
+	applyWorkspaceOrder,
+	moveWorkspace,
+	moveWorkspaceTo,
+	parseWorkspaceOrder,
+	withWorkspaceOrder,
+	WORKSPACE_ORDER_KEY
+} from './order';
 
 // docs/contracts/settings/workspace-order.json: the user-global keyed row "workspace-order" (#398).
 const fixture = JSON.parse(

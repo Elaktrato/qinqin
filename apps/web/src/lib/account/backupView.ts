@@ -166,8 +166,11 @@ export function nextPollDelay(attempt: number): number {
 
 export function formatBytes(n: number): string {
 	if (n < 1024) return `${n} B`;
-	if (n < 1024 * 1024) return t('account.backup.sizeKib', { n: formatNumber(n / 1024, { maximumFractionDigits: 0 }) });
-	return t('account.backup.sizeMib', { n: formatNumber(n / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+	if (n < 1024 * 1024)
+		return t('account.backup.sizeKib', { n: formatNumber(n / 1024, { maximumFractionDigits: 0 }) });
+	return t('account.backup.sizeMib', {
+		n: formatNumber(n / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+	});
 }
 
 export const LOCAL_KEYS_AFTER_RESTORE = ['qinqin.workspace', 'qinqin.study.session'] as const;

@@ -56,7 +56,9 @@
 	const targetName = $derived(levels[Number(target) - 1]?.name ?? '');
 	const estimate = $derived(plan === null ? null : checkEstimate(plan, answers));
 	const entry = $derived(
-		mode === 'ask' && plan !== null && loaded !== null ? loaded.data.entries.get(plan.sample[answers.length]) : undefined
+		mode === 'ask' && plan !== null && loaded !== null
+			? loaded.data.entries.get(plan.sample[answers.length])
+			: undefined
 	);
 
 	$effect(() => {
@@ -168,15 +170,32 @@
 		<div class="form">
 			{#if mode === 'idle' || mode === 'loading'}
 				<p class="hint" data-testid="level-check-limits">{t('settings.levelCheck.limits')}</p>
-				<Select label={t('settings.known.scheme')} bind:value={schemeId} options={schemeOptions} disabled={mode === 'loading'} />
+				<Select
+					label={t('settings.known.scheme')}
+					bind:value={schemeId}
+					options={schemeOptions}
+					disabled={mode === 'loading'}
+				/>
 				{#if levelsFailed}
 					<p class="error" role="alert">{t('settings.known.loadFailed')}</p>
 				{:else if loaded === null}
 					<p class="hint">{t('settings.known.loadingLevels')}</p>
 				{:else}
-					<Select label={t('settings.levelCheck.target')} bind:value={target} options={levelOptions} disabled={mode === 'loading'} />
+					<Select
+						label={t('settings.levelCheck.target')}
+						bind:value={target}
+						options={levelOptions}
+						disabled={mode === 'loading'}
+					/>
 					<p class="hint">{t('settings.levelCheck.how', { count: SAMPLE_SIZE })}</p>
-					<Button variant="primary" wide busy={mode === 'loading'} disabled={target === ''} onclick={start} data-testid="level-check-start">
+					<Button
+						variant="primary"
+						wide
+						busy={mode === 'loading'}
+						disabled={target === ''}
+						onclick={start}
+						data-testid="level-check-start"
+					>
 						{t('settings.levelCheck.start')}
 					</Button>
 				{/if}
@@ -205,9 +224,17 @@
 						{t('settings.levelCheck.estimate', { share: pct(estimate.share), level: targetName })}
 					</p>
 					{#if estimate.exact}
-						<p class="hint" data-testid="level-check-exact">{t('settings.levelCheck.exact', { count: estimate.asked })}</p>
+						<p class="hint" data-testid="level-check-exact">
+							{t('settings.levelCheck.exact', { count: estimate.asked })}
+						</p>
 					{:else if estimate.asked > 0}
-						<p class="hint">{t('settings.levelCheck.range', { low: pct(estimate.low), high: pct(estimate.high), count: estimate.asked })}</p>
+						<p class="hint">
+							{t('settings.levelCheck.range', {
+								low: pct(estimate.low),
+								high: pct(estimate.high),
+								count: estimate.asked
+							})}
+						</p>
 					{/if}
 					<p>{bandText(estimate.band)}</p>
 
@@ -215,17 +242,26 @@
 					<ul class="levels">
 						{#each estimate.perLevel as row (row.name)}
 							<li>
-								<span class="level-line"
-									><b>{row.name}</b><span class="note"
-										>{pct(row.share)}
+								<span class="level-line">
+									<b>{row.name}</b><span class="note">
+										{pct(row.share)}
 										{#if row.pooled}
 											{t('settings.levelCheck.levelPooled')}
 										{:else if !row.exact}
-											{t('settings.levelCheck.levelRange', { low: pct(row.low), high: pct(row.high), count: row.asked })}
-										{/if}</span
-									></span
-								>
-								<ProgressLine label={row.name} value={Math.round(row.share * 100)} max={100} text={pct(row.share)} />
+											{t('settings.levelCheck.levelRange', {
+												low: pct(row.low),
+												high: pct(row.high),
+												count: row.asked
+											})}
+										{/if}
+									</span>
+								</span>
+								<ProgressLine
+									label={row.name}
+									value={Math.round(row.share * 100)}
+									max={100}
+									text={pct(row.share)}
+								/>
 							</li>
 						{/each}
 					</ul>
@@ -242,7 +278,12 @@
 					{#if estimate.next !== null}
 						{@const next = estimate.next}
 						<p>{t('settings.levelCheck.nextText', { level: next.name })}</p>
-						<Button variant="primary" wide onclick={() => studyNext(next.position)} data-testid="level-check-study">
+						<Button
+							variant="primary"
+							wide
+							onclick={() => studyNext(next.position)}
+							data-testid="level-check-study"
+						>
 							{t('settings.levelCheck.study', { level: next.name })}
 						</Button>
 					{:else}
@@ -252,7 +293,9 @@
 					<p class="hint">{t('settings.levelCheck.limits')}</p>
 					<div class="quiet">
 						<Button variant="plain" onclick={start}>{t('settings.levelCheck.again')}</Button>
-						<Button variant="plain" tone="muted" onclick={() => (mode = 'idle')}>{t('settings.levelCheck.close')}</Button>
+						<Button variant="plain" tone="muted" onclick={() => (mode = 'idle')}>
+							{t('settings.levelCheck.close')}
+						</Button>
 					</div>
 				</div>
 			{/if}

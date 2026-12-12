@@ -58,7 +58,9 @@
 	// Bumped after a refused or cancelled change: the controls show the stored values again.
 	let shown = $state(0);
 
-	const candidates = $derived(users.filter((u) => !u.disabled && !members.some((m) => m.id === u.id && m.status === 'active')));
+	const candidates = $derived(
+		users.filter((u) => !u.disabled && !members.some((m) => m.id === u.id && m.status === 'active'))
+	);
 	const roleOptions = $derived([
 		{ value: 'member', label: roleLabel('member') },
 		{ value: 'groupAdmin', label: roleLabel('groupAdmin') }
@@ -91,7 +93,14 @@
 		);
 	});
 
-	function action(which: string, title: string, text: string, confirmLabel: string, run: (r: Reauth) => Promise<void>, done: string): AdminAction {
+	function action(
+		which: string,
+		title: string,
+		text: string,
+		confirmLabel: string,
+		run: (r: Reauth) => Promise<void>,
+		done: string
+	): AdminAction {
 		return {
 			id: which,
 			title,
@@ -113,10 +122,17 @@
 		const g = group;
 		if (!g) return null;
 		if (which === 'delete') {
-			return action(which, t('admin.groups.delete.title', { name: g.name }), t('admin.groups.delete.what', { count: g.memberCount }), t('admin.groups.delete.submit'), async (r) => {
-				await adminDeleteGroup(id, typed, r);
-				await goto(adminSectionHref('groups'));
-			}, '');
+			return action(
+				which,
+				t('admin.groups.delete.title', { name: g.name }),
+				t('admin.groups.delete.what', { count: g.memberCount }),
+				t('admin.groups.delete.submit'),
+				async (r) => {
+					await adminDeleteGroup(id, typed, r);
+					await goto(adminSectionHref('groups'));
+				},
+				''
+			);
 		}
 		if (which.startsWith('patch:')) {
 			let patch: { name: string; description: string; locked: boolean; allowNewAccounts: boolean };
@@ -126,25 +142,46 @@
 				return null;
 			}
 			if (typeof patch?.name !== 'string' || typeof patch.allowNewAccounts !== 'boolean') return null;
-			return action(which, t('admin.groups.confirm.title'), t('admin.groups.confirm.newAccounts'), t('admin.groups.confirm.submit'), async (r) => {
-				show((await adminPatchGroup(id, { ...patch, ...r })).group);
-			}, t('groups.settings.saved'));
+			return action(
+				which,
+				t('admin.groups.confirm.title'),
+				t('admin.groups.confirm.newAccounts'),
+				t('admin.groups.confirm.submit'),
+				async (r) => {
+					show((await adminPatchGroup(id, { ...patch, ...r })).group);
+				},
+				t('groups.settings.saved')
+			);
 		}
 		const role = /^role:(\d+):(member|groupAdmin)$/.exec(which);
 		if (role) {
 			const u = users.find((x) => x.id === Number(role[1])) ?? members.find((x) => x.id === Number(role[1]));
 			if (!u) return null;
 			const to = role[2] as GroupRole;
-			return action(which, t('admin.groups.confirm.title'), t('admin.groups.confirm.groupAdmin', { name: u.username }), t('admin.groups.confirm.submit'), async (r) => {
-				await adminSetMember(id, u.id, to, r);
-			}, t('admin.groups.roleSet', { name: u.username, role: roleLabel(to) }));
+			return action(
+				which,
+				t('admin.groups.confirm.title'),
+				t('admin.groups.confirm.groupAdmin', { name: u.username }),
+				t('admin.groups.confirm.submit'),
+				async (r) => {
+					await adminSetMember(id, u.id, to, r);
+				},
+				t('admin.groups.roleSet', { name: u.username, role: roleLabel(to) })
+			);
 		}
 		const out = /^remove:(\d+)$/.exec(which);
 		const m = out ? members.find((x) => x.id === Number(out[1])) : undefined;
 		if (!m) return null;
-		return action(which, t('admin.groups.confirm.remove', { name: m.username }), t('admin.user.removeGroup.text'), t('admin.user.removeGroup.confirm'), async (r) => {
-			await adminRemoveMember(id, m.id, r);
-		}, t('groups.members.removed', { name: m.username }));
+		return action(
+			which,
+			t('admin.groups.confirm.remove', { name: m.username }),
+			t('admin.user.removeGroup.text'),
+			t('admin.user.removeGroup.confirm'),
+			async (r) => {
+				await adminRemoveMember(id, m.id, r);
+			},
+			t('groups.members.removed', { name: m.username })
+		);
 	}
 
 	function ask(which: string): void {
@@ -183,7 +220,10 @@
 			if (!users.some((x) => x.id === u.id) && !members.some((x) => x.id === u.id)) return;
 			ask(`role:${u.id}:${role}`);
 		} else {
-			void plain(() => adminSetMember(id, u.id, role), t('admin.groups.roleSet', { name: u.username, role: roleLabel(role) }));
+			void plain(
+				() => adminSetMember(id, u.id, role),
+				t('admin.groups.roleSet', { name: u.username, role: roleLabel(role) })
+			);
 		}
 	}
 
@@ -196,7 +236,11 @@
 	}
 </script>
 
-<PageHead title={group?.name ?? t('admin.section.groups')} back={adminSectionHref('groups')} backLabel={t('admin.groups.back')} />
+<PageHead
+	title={group?.name ?? t('admin.section.groups')}
+	back={adminSectionHref('groups')}
+	backLabel={t('admin.groups.back')}
+/>
 {#if loadError && !group}
 	<StateNote kind="error" text={loadError} action={{ label: t('common.action.retry'), onclick: () => void load() }} />
 {:else if group}
@@ -212,7 +256,11 @@
 				<Field label={t('groups.field.name')} bind:value={name} maxlength={80} required autocomplete="off" />
 				<Field label={t('groups.field.description')} multiline bind:value={description} maxlength={500} />
 				<SwitchRow label={t('groups.field.locked')} bind:checked={locked} />
-				<SwitchRow label={t('admin.groups.field.newAccounts')} sub={t('admin.groups.field.newAccountsHint')} bind:checked={allowNewAccounts} />
+				<SwitchRow
+					label={t('admin.groups.field.newAccounts')}
+					sub={t('admin.groups.field.newAccountsHint')}
+					bind:checked={allowNewAccounts}
+				/>
 				<div><Button type="submit" disabled={busy}>{t('groups.settings.save')}</Button></div>
 			</form>
 		</section>
@@ -232,9 +280,15 @@
 								disabled={busy}
 								onchange={(e) => setRole(m, (e.currentTarget as HTMLSelectElement).value as GroupRole)}
 							/>
-							<Button variant="plain" tone="danger" disabled={busy} aria-label={t('groups.members.removeNamed', { name: m.username })} onclick={() => ask(`remove:${m.id}`)}
-								>{t('groups.members.remove')}</Button
+							<Button
+								variant="plain"
+								tone="danger"
+								disabled={busy}
+								aria-label={t('groups.members.removeNamed', { name: m.username })}
+								onclick={() => ask(`remove:${m.id}`)}
 							>
+								{t('groups.members.remove')}
+							</Button>
 						</div>
 					</li>
 				{:else}
@@ -245,10 +299,15 @@
 				<Select
 					label={t('admin.groups.add.user')}
 					bind:value={addUser}
-					options={[{ value: '', label: t('admin.groups.add.choose') }, ...candidates.map((u) => ({ value: String(u.id), label: u.username }))]}
+					options={[
+						{ value: '', label: t('admin.groups.add.choose') },
+						...candidates.map((u) => ({ value: String(u.id), label: u.username }))
+					]}
 				/>
 				<Select label={t('admin.groups.add.role')} bind:value={addRole} options={roleOptions} />
-				<div><Button type="submit" disabled={busy || addUser === ''}>{t('admin.groups.add.submit')}</Button></div>
+				<div>
+					<Button type="submit" disabled={busy || addUser === ''}>{t('admin.groups.add.submit')}</Button>
+				</div>
 			</form>
 		</section>
 	{/key}
@@ -274,14 +333,22 @@
 	{/if}
 
 	<div class="end">
-		<Button variant="plain" tone="danger" disabled={busy} onclick={() => ask('delete')}>{t('admin.groups.delete.open')}</Button>
+		<Button variant="plain" tone="danger" disabled={busy} onclick={() => ask('delete')}>
+			{t('admin.groups.delete.open')}
+		</Button>
 	</div>
 {/if}
 
 <AdminConfirmSheet {confirm} canConfirm={confirm.action?.id !== 'delete' || typed === group?.name}>
 	{#if confirm.action?.id === 'delete' && group}
 		<p class="muted">{t('admin.groups.delete.keeps')} {t('admin.groups.delete.cannotUndo')}</p>
-		<Field label={t('admin.groups.delete.typeToConfirm', { name: group.name })} bind:value={typed} autocomplete="off" spellcheck="false" autocapitalize="off" />
+		<Field
+			label={t('admin.groups.delete.typeToConfirm', { name: group.name })}
+			bind:value={typed}
+			autocomplete="off"
+			spellcheck="false"
+			autocapitalize="off"
+		/>
 	{/if}
 </AdminConfirmSheet>
 

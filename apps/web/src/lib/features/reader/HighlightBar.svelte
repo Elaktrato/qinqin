@@ -30,22 +30,34 @@
 			aria-label={color === actions.color
 				? t('reader.highlights.lastUsed', { label: t(HIGHLIGHT_IN[color]) })
 				: t(HIGHLIGHT_IN[color])}
-			title={color === actions.color ? t('reader.highlights.lastUsedShort', { label: t(HIGHLIGHT_IN[color]) }) : t(HIGHLIGHT_IN[color])}
+			title={color === actions.color
+				? t('reader.highlights.lastUsedShort', { label: t(HIGHLIGHT_IN[color]) })
+				: t(HIGHLIGHT_IN[color])}
 			onclick={() => actions.pick(color)}
 		></button>
 	{/each}
 	<span class="sep" aria-hidden="true"></span>
-	<IconButton label={t('reader.highlights.withNote')} icon="note" tone="accent" placement="above" onclick={() => actions.note()} />
+	<IconButton
+		label={t('reader.highlights.withNote')}
+		icon="note"
+		tone="accent"
+		placement="above"
+		onclick={() => actions.note()}
+	/>
 	{#if actions.readAloud}
 		<!-- Read the selection aloud (#232): on a phone the only way, the sheet covers the reader's own button. -->
-		<IconButton label={t('reader.aloud.start')} icon="sound" tone="accent" placement="above" onclick={() => actions.readAloud?.()} />
+		<IconButton
+			label={t('reader.aloud.start')}
+			icon="sound"
+			tone="accent"
+			placement="above"
+			onclick={() => actions.readAloud?.()}
+		/>
 	{/if}
 </div>
-<p
-	class="hl-notice"
-	id="hl-bar-notice"
-	role={live ? 'status' : undefined}
-	aria-live={live ? 'polite' : undefined}>{actions.notice}</p>
+<p class="hl-notice" id="hl-bar-notice" role={live ? 'status' : undefined} aria-live={live ? 'polite' : undefined}>
+	{actions.notice}
+</p>
 
 <style>
 	.hl-bar {

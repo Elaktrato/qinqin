@@ -88,7 +88,14 @@ function buildProbes(rules: LemmaTable | null, window: string[]): Probe[] {
 		const { candidates, work: spent } = rules.deinflectBudget(prefix, Math.min(MAX_WORK, deinflectMax - work));
 		work += spent;
 		for (const d of candidates) {
-			const p: Probe = { term: d.form, form: d.form, length: n, reasons: d.reasons, class: d.class, compound: false };
+			const p: Probe = {
+				term: d.form,
+				form: d.form,
+				length: n,
+				reasons: d.reasons,
+				class: d.class,
+				compound: false
+			};
 			if (!add(p)) return probes;
 			for (const c of rules.compounds) {
 				if (!d.form.endsWith(c.suffix)) continue;
@@ -121,12 +128,21 @@ function weakReading(m: Match): boolean {
 const tagged = (s: SenseRecord, tags: readonly string[]) => s.pos.some((p) => tags.includes(p));
 
 function headwordOf(e: LoadedEntry): string {
-	return displayForm({ forms: e.record.forms, readings: e.record.readings, senses: e.senses.slice(0, 1).map((s) => ({ tags: s.tags })) });
+	return displayForm({
+		forms: e.record.forms,
+		readings: e.record.readings,
+		senses: e.senses.slice(0, 1).map((s) => ({ tags: s.tags }))
+	});
 }
 
 /** displayTerm: Japanese shows the written form that matched (unless search-only); otherwise the display form. */
 function displayTerm(language: string, m: Match): string {
-	if (language === 'ja' && m.reading < 0 && !m.entry.record.forms.some((f) => f.text === m.probe.term && f.flags.includes('sK'))) return m.probe.term;
+	if (
+		language === 'ja' &&
+		m.reading < 0 &&
+		!m.entry.record.forms.some((f) => f.text === m.probe.term && f.flags.includes('sK'))
+	)
+		return m.probe.term;
 	return headwordOf(m.entry);
 }
 
@@ -134,7 +150,8 @@ function rankKeys(language: string, hints: Hints | undefined, m: Match): Candida
 	const e = m.entry.record;
 	const term = m.probe.term;
 	const plain = readingPlain(language, hints, term);
-	const readingIs = (r: { value: string; plain: string }) => r.value === term || (plain !== null && plain !== '' && r.plain === plain);
+	const readingIs = (r: { value: string; plain: string }) =>
+		r.value === term || (plain !== null && plain !== '' && r.plain === plain);
 	const c: Candidate = {
 		matchedLen: m.probe.length,
 		yields: false,
@@ -151,7 +168,9 @@ function rankKeys(language: string, hints: Hints | undefined, m: Match): Candida
 		at: 0
 	};
 	c.primary =
-		(e.readings.length > 0 && readingIs(e.readings[0])) || (e.forms.length > 0 && e.forms[0].text === term) || e.forms.some((f) => f.text === term && f.flags.includes('trad'));
+		(e.readings.length > 0 && readingIs(e.readings[0])) ||
+		(e.forms.length > 0 && e.forms[0].text === term) ||
+		e.forms.some((f) => f.text === term && f.flags.includes('trad'));
 	for (const f of e.forms) if (f.text === term) c.exactCount++;
 	const counted: string[] = [];
 	for (const r of e.readings) {
@@ -195,12 +214,20 @@ function markYields(cs: Candidate[], expression: boolean[]): void {
 	for (let i = 0; i < cs.length; i++) {
 		const c = cs[i];
 		if (!expression[i] || c.chainLen !== 0) continue;
-		c.yields = cs.some((d) => d.matchedLen === c.matchedLen && d.chainLen > 0 && !d.expressionSense && d.pri > 0 && d.pri >= c.pri);
+		c.yields = cs.some(
+			(d) => d.matchedLen === c.matchedLen && d.chainLen > 0 && !d.expressionSense && d.pri > 0 && d.pri >= c.pri
+		);
 	}
 }
 
 /** The entries of the kept dictionaries of a language found by an index read, merged by id, ordered by id. */
-async function load(db: OfflineDB, dicts: Map<number, DictionaryRecord>, language: string, records: EntryRecord[], kind?: string): Promise<LoadedEntry[]> {
+async function load(
+	db: OfflineDB,
+	dicts: Map<number, DictionaryRecord>,
+	language: string,
+	records: EntryRecord[],
+	kind?: string
+): Promise<LoadedEntry[]> {
 	const byId = new Map<number, EntryRecord[]>();
 	for (const r of records) {
 		if (dicts.get(r.dict)?.language !== language || (kind !== undefined && r.kind !== kind)) continue;
@@ -251,7 +278,8 @@ export async function offlineLookup(db: OfflineDB, q: OfflineLookupQuery): Promi
 		if (!byForm.has(p.term)) byForm.set(p.term, await load(db, dicts, language, await db.entriesByForm(p.term)));
 		const pl = readingPlain(language, hints, p.term);
 		// Reading hits are words only: a character entry is found by its character.
-		if (pl !== null && readingsWanted && !byReading.has(pl)) byReading.set(pl, await load(db, dicts, language, await db.entriesByPlain(pl), 'word'));
+		if (pl !== null && readingsWanted && !byReading.has(pl))
+			byReading.set(pl, await load(db, dicts, language, await db.entriesByPlain(pl), 'word'));
 	}
 
 	const best = new Map<number, Match>();
@@ -260,7 +288,11 @@ export async function offlineLookup(db: OfflineDB, q: OfflineLookupQuery): Promi
 		if ((kinds.length > 0 && !kinds.includes(e.record.kind)) || !hasClass(rules, e, p.class)) return;
 		const cur = best.get(e.record.id);
 		if (cur === undefined) order.push(e.record.id);
-		else if (p.length < cur.probe.length || (p.length === cur.probe.length && (p.reasons?.length ?? 0) >= (cur.probe.reasons?.length ?? 0))) return;
+		else if (
+			p.length < cur.probe.length ||
+			(p.length === cur.probe.length && (p.reasons?.length ?? 0) >= (cur.probe.reasons?.length ?? 0))
+		)
+			return;
 		best.set(e.record.id, { entry: e, probe: p, reading });
 	};
 	for (const p of probes) {
@@ -284,19 +316,44 @@ export async function offlineLookup(db: OfflineDB, q: OfflineLookupQuery): Promi
 		c.expressionSense = m.entry.senses.some((s) => tagged(s, expressionPos));
 		return c;
 	});
-	const expression = matches.map((m) => m.entry.record.forms.length === 0 && expressionPos.length > 0 && m.entry.senses.length > 0 && m.entry.senses.every((s) => tagged(s, expressionPos)));
+	const expression = matches.map(
+		(m) =>
+			m.entry.record.forms.length === 0 &&
+			expressionPos.length > 0 &&
+			m.entry.senses.length > 0 &&
+			m.entry.senses.every((s) => tagged(s, expressionPos))
+	);
 	markYields(cands, expression);
 	cands.sort(compareCandidates);
 
 	const overlay = q.userId === null ? [] : await storedOverlay(db, language, q.userId);
-	return cands.slice(0, MAX_ENTRIES).map((c) => result(language, matches[c.at], dicts, window, q.offset, overlayItemsOf(overlay, matches[c.at].entry.record.id)));
+	return cands
+		.slice(0, MAX_ENTRIES)
+		.map((c) =>
+			result(
+				language,
+				matches[c.at],
+				dicts,
+				window,
+				q.offset,
+				overlayItemsOf(overlay, matches[c.at].entry.record.id)
+			)
+		);
 }
 
-function result(language: string, m: Match, dicts: Map<number, DictionaryRecord>, window: string[], offset: number, overlay: Parameters<typeof layerOverlay>[2]): OfflineLookupResult {
+function result(
+	language: string,
+	m: Match,
+	dicts: Map<number, DictionaryRecord>,
+	window: string[],
+	offset: number,
+	overlay: Parameters<typeof layerOverlay>[2]
+): OfflineLookupResult {
 	const e = m.entry.record;
 	// Ranking and the matched reading stay on the pack's values; the result shows the corrected readings and senses.
 	const layered = layerOverlay(e.readings, m.entry.senses, overlay);
-	const flagsOf = (type: string, value: string) => e.readings.find((r) => r.type === type && r.value === value)?.flags ?? [];
+	const flagsOf = (type: string, value: string) =>
+		e.readings.find((r) => r.type === type && r.value === value)?.flags ?? [];
 	const reading = m.reading >= 0 ? e.readings[m.reading].value : (e.readings[0]?.value ?? '');
 	const first = m.entry.senses[0];
 	return {
@@ -305,7 +362,12 @@ function result(language: string, m: Match, dicts: Map<number, DictionaryRecord>
 		term: displayTerm(language, m),
 		reading,
 		forms: e.forms.map((f) => ({ text: f.text, flags: [...f.flags] })),
-		readings: layered.readings.map((r) => ({ type: r.type, value: r.value, plain: r.plain, flags: [...flagsOf(r.type, r.value)] })),
+		readings: layered.readings.map((r) => ({
+			type: r.type,
+			value: r.value,
+			plain: r.plain,
+			flags: [...flagsOf(r.type, r.value)]
+		})),
 		matched: window.slice(0, m.probe.length).join(''),
 		start: offset,
 		end: offset + m.probe.length,

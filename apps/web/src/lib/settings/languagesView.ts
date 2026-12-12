@@ -53,7 +53,15 @@ export function languageRows(
 }
 
 /** The counts of a 409 language_in_use that mean "installed packs" (docs/contracts/auth/errors.json). */
-const PACK_COUNTS = ['dictionaries', 'levelLists', 'frequencyPacks', 'sentencePacks', 'grammarPacks', 'audioPacks', 'legacySentences'];
+const PACK_COUNTS = [
+	'dictionaries',
+	'levelLists',
+	'frequencyPacks',
+	'sentencePacks',
+	'grammarPacks',
+	'audioPacks',
+	'legacySentences'
+];
 
 /**
  * inUseLines are the lines under a refused language removal: how many workspaces and installed packs still use

@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { allWidgets } from '#lib/widgets/registry.ts';
 import type { FeatureSwitch } from './switches.svelte';
-import { FLASHCARDS_ID, GRAMMAR_ID, JOURNAL_ID, READER_ID, STATS_ID, coreFeatures, featureById, featureEnabled, featureKnownOff, findFeature, widgetFeatures, widgetOffFeature } from './index';
+import {
+	FLASHCARDS_ID,
+	GRAMMAR_ID,
+	JOURNAL_ID,
+	READER_ID,
+	STATS_ID,
+	coreFeatures,
+	featureById,
+	featureEnabled,
+	featureKnownOff,
+	findFeature,
+	widgetFeatures,
+	widgetOffFeature
+} from './index';
 
 function state(id: string, enabled = true): FeatureSwitch {
 	return { id, enabled };
@@ -21,7 +34,16 @@ describe('core features', () => {
 			['courses', 'Courses'],
 			['stats', 'Stats']
 		]);
-		expect(coreFeatures.map((f) => f.href)).toEqual(['/flashcards', '/reader', '/journal', '/grammar', '/scripts', '/practice', '/courses', '/stats']);
+		expect(coreFeatures.map((f) => f.href)).toEqual([
+			'/flashcards',
+			'/reader',
+			'/journal',
+			'/grammar',
+			'/scripts',
+			'/practice',
+			'/courses',
+			'/stats'
+		]);
 	});
 
 	it('a feature without a switch row is on; its row switches it', () => {
@@ -34,7 +56,8 @@ describe('core features', () => {
 		expect(featureKnownOff(STATS_ID, { list: [state(STATS_ID, false)], status: 'ready' })).toBe(true);
 		expect(featureKnownOff(STATS_ID, { list: [state(STATS_ID)], status: 'ready' })).toBe(false);
 		expect(featureKnownOff(STATS_ID, { list: [], status: 'ready' })).toBe(false);
-		for (const status of ['idle', 'loading', 'error'] as const) expect(featureKnownOff(STATS_ID, { list: [], status })).toBe(false);
+		for (const status of ['idle', 'loading', 'error'] as const)
+			expect(featureKnownOff(STATS_ID, { list: [], status })).toBe(false);
 	});
 
 	it('findFeature resolves an enabled feature by its slug', () => {

@@ -1,0 +1,30 @@
+# What `make format-check` (Prettier, #410) leaves alone. Prettier also skips what /.gitignore lists. Patterns are
+# relative to the repository root; the make targets run Prettier from here.
+
+# Data, not code: JSON (message catalogues, lint baselines, word and stroke lists, manifests, fixtures), TSV/JSONL,
+# and the Markdown docs (their own checks are in `make docs-check`).
+*.json
+*.jsonl
+*.tsv
+*.md
+
+# Lockfiles.
+package-lock.json
+
+# Build output and test results (the packages' own .gitignore files, which Prettier does not read).
+apps/web/build/
+apps/web/.svelte-kit/
+apps/web/e2e/test-results/
+apps/web/e2e/playwright-report/
+apps/web/e2e/readme-output/
+apps/android/www/
+apps/android/android/
+apps/extension/dist/
+
+# Fixtures and screenshot baselines.
+apps/web/e2e/fixtures/
+apps/web/e2e/screenshots/**/*-snapshots/
+apps/web/src/lib/writing/fixtures/
+
+# Generated files (regenerate them; the generator's own output is the format).
+apps/web/src/lib/ui/icons/lucide.ts

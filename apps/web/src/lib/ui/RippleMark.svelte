@@ -19,7 +19,14 @@
 		delay = 0,
 		size = 34,
 		label
-	}: { strength: number; vacation?: boolean; animate?: boolean; delay?: number; size?: number; label?: string } = $props();
+	}: {
+		strength: number;
+		vacation?: boolean;
+		animate?: boolean;
+		delay?: number;
+		size?: number;
+		label?: string;
+	} = $props();
 
 	const look = $derived(rippleRings(strength, vacation));
 	// Read once: a mark that started still stays still.

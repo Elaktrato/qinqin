@@ -3,11 +3,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
-vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/courses.ts')>()),
+	courses: vi.fn(),
+	course: vi.fn()
+}));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
+	loadStudyHistory: vi.fn()
+}));
 vi.mock('./cards', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./cards')>()),
-	addCourseCards: vi.fn(async () => [{ id: 'c-vocab-101', kind: 'vocab', entryId: 101, deckIds: ['d-course-zh-test'], createdAt: '' }]),
+	addCourseCards: vi.fn(async () => [
+		{ id: 'c-vocab-101', kind: 'vocab', entryId: 101, deckIds: ['d-course-zh-test'], createdAt: '' }
+	]),
 	recordFirstReviews: vi.fn(async () => undefined)
 }));
 vi.mock('./lessonData', async (importOriginal) => ({
@@ -31,9 +40,24 @@ import { testCourse } from './testing/course';
 let ctx: TestContext;
 let recorded: StudyEventBody[];
 const ws = { id: 7, language: 'zh', name: '', settings: { 'audio.deviceVoice': false }, updatedAt: '' } as never;
-const info = { id: 'zh-test', name: 'Test course', version: '1', language: 'zh', license: 'CC-BY-4.0', attribution: '', notice: '', title: { en: 'Test course' } };
+const info = {
+	id: 'zh-test',
+	name: 'Test course',
+	version: '1',
+	language: 'zh',
+	license: 'CC-BY-4.0',
+	attribution: '',
+	notice: '',
+	title: { en: 'Test course' }
+};
 const GLOSS: Record<string, string> = { 你好: 'hello', 谢谢: 'thanks', 学习: 'to study', 银行: 'bank', 中国: 'China' };
-const READING: Record<string, string> = { 你好: 'nǐ hǎo', 谢谢: 'xiè xie', 学习: 'xué xí', 银行: 'yín háng', 中国: 'zhōng guó' };
+const READING: Record<string, string> = {
+	你好: 'nǐ hǎo',
+	谢谢: 'xiè xie',
+	学习: 'xué xí',
+	银行: 'yín háng',
+	中国: 'zhōng guó'
+};
 
 beforeEach(() => {
 	ctx = testContext();
@@ -43,7 +67,15 @@ beforeEach(() => {
 	vi.mocked(courses).mockResolvedValue([info]);
 	vi.mocked(course).mockResolvedValue(testCourse());
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());
-	vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: GLOSS[w.key] ?? null }])));
+	vi.mocked(loadWordInfo).mockImplementation(
+		async (words) =>
+			new Map(
+				words.map((w) => [
+					w.key,
+					{ key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: GLOSS[w.key] ?? null }
+				])
+			)
+	);
 });
 afterEach(() => {
 	cleanup();
@@ -67,7 +99,9 @@ async function answerAll(opts: { right: boolean } = { right: true }): Promise<nu
 		if (!ask) return asked;
 		const want = rightAnswer(ask);
 		const choices = [...ask.querySelectorAll<HTMLButtonElement>('.choice')];
-		const pick = opts.right ? choices.find((c) => c.textContent?.trim() === want) : choices.find((c) => c.textContent?.trim() !== want);
+		const pick = opts.right
+			? choices.find((c) => c.textContent?.trim() === want)
+			: choices.find((c) => c.textContent?.trim() !== want);
 		await fireEvent.click(pick!);
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		asked += 1;
@@ -76,24 +110,81 @@ async function answerAll(opts: { right: boolean } = { right: true }): Promise<nu
 }
 
 const grammarItems = () =>
-	new Map([['g:shi', [{ id: 'e1', before: '我', after: '学生。', answer: '是', choices: ['是', '有', '在'], translation: 'I am a student.', title: 'The verb 是' }]]]);
+	new Map([
+		[
+			'g:shi',
+			[
+				{
+					id: 'e1',
+					before: '我',
+					after: '学生。',
+					answer: '是',
+					choices: ['是', '有', '在'],
+					translation: 'I am a student.',
+					title: 'The verb 是'
+				}
+			]
+		]
+	]);
 
 describe('the lesson player (#222)', () => {
 	it('a word lesson of the current unit runs through and ends in a summary', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({ courseEvents: [{ id: 'a', workspaceId: 7, device: 'web', ts: '2026-11-28T08:00:00Z', type: 'course', payload: { kind: 'lesson-finished', course: 'zh-test', unit: 'sounds', lesson: 'listening', score: 0, total: 0, words: [] } },
-				{ id: 'b', workspaceId: 7, device: 'web', ts: '2026-11-28T08:01:00Z', type: 'course', payload: { kind: 'lesson-finished', course: 'zh-test', unit: 'hello', lesson: 'script', score: 0, total: 0, words: [] } }
-			] })
+			history({
+				courseEvents: [
+					{
+						id: 'a',
+						workspaceId: 7,
+						device: 'web',
+						ts: '2026-11-28T08:00:00Z',
+						type: 'course',
+						payload: {
+							kind: 'lesson-finished',
+							course: 'zh-test',
+							unit: 'sounds',
+							lesson: 'listening',
+							score: 0,
+							total: 0,
+							words: []
+						}
+					},
+					{
+						id: 'b',
+						workspaceId: 7,
+						device: 'web',
+						ts: '2026-11-28T08:01:00Z',
+						type: 'course',
+						payload: {
+							kind: 'lesson-finished',
+							course: 'zh-test',
+							unit: 'hello',
+							lesson: 'script',
+							score: 0,
+							total: 0,
+							words: []
+						}
+					}
+				]
+			})
 		);
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
+			context: ctx.context
+		});
 		// The start page (#360, LessonStart): where the lesson sits, its words with their meaning, its parts.
 		expect(await screen.findByRole('heading', { level: 1, name: 'New words 1' })).toBeTruthy();
 		expect(document.querySelector('.lesson-start .bar')?.textContent).toContain('hello · lesson 2');
 		expect(screen.getByText('2 new words')).toBeTruthy();
 		const learn = screen.getByRole('region', { name: "You'll learn" });
-		expect([...learn.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['你好 hello', '谢谢 thanks']);
+		expect([...learn.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+			'你好 hello',
+			'谢谢 thanks'
+		]);
 		const steps = screen.getByRole('region', { name: 'Steps' });
-		expect([...steps.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['1 Meet the words', '2 Practise']);
+		expect([...steps.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+			'1 Meet the words',
+			'2 Practise'
+		]);
 		expect(screen.queryByRole('progressbar')).toBeNull();
 		expect(recorded.map((e) => (e.payload as { kind: string }).kind)).toEqual(['lesson-started']);
 		await fireEvent.click(screen.getByRole('button', { name: 'Start lesson' }));
@@ -105,27 +196,55 @@ describe('the lesson player (#222)', () => {
 		await screen.findByRole('heading', { level: 1, name: 'Lesson done' });
 		expect(screen.getByText(/· 4 of 4 right the first time$/)).toBeTruthy();
 		expect(screen.getByRole('region', { name: 'Words you met' })).toBeTruthy();
-		expect(recorded.map((e) => (e.payload as { kind: string }).kind)).toEqual(['lesson-started', 'lesson-finished']);
-		expect(recorded[1].payload).toMatchObject({ unit: 'hello', lesson: 'words-1', score: 4, total: 4, words: ['你好', '谢谢'] });
+		expect(recorded.map((e) => (e.payload as { kind: string }).kind)).toEqual([
+			'lesson-started',
+			'lesson-finished'
+		]);
+		expect(recorded[1].payload).toMatchObject({
+			unit: 'hello',
+			lesson: 'words-1',
+			score: 4,
+			total: 4,
+			words: ['你好', '谢谢']
+		});
 		expect(addCourseCards).toHaveBeenCalledTimes(1);
-		expect(vi.mocked(recordFirstReviews).mock.calls[0][3]).toEqual(new Map([[101, 3], [102, 3]]));
+		expect(vi.mocked(recordFirstReviews).mock.calls[0][3]).toEqual(
+			new Map([
+				[101, 3],
+				[102, 3]
+			])
+		);
 	});
 
 	it('a locked lesson says so and offers the way back', async () => {
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'money', lesson: 'words-1' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'money', lesson: 'words-1' } },
+			context: ctx.context
+		});
 		await screen.findByText(/still locked/);
 		expect(recorded).toEqual([]);
 	});
 
 	it('the unit test records its result against the pass mark, early when lessons are open', async () => {
 		vi.mocked(loadGrammarItems).mockResolvedValue(grammarItems());
-		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'hello' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'test', course: 'zh-test', unit: 'hello' } },
+			context: ctx.context
+		});
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		await answerAll();
 		await screen.findByRole('heading', { level: 1, name: /^Passed/ });
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		// Two words, two questions each, and the unit's grammar point.
-		expect(recorded[0].payload).toEqual({ kind: 'unit-test', course: 'zh-test', unit: 'hello', score: 5, total: 5, passed: true, early: true });
+		expect(recorded[0].payload).toEqual({
+			kind: 'unit-test',
+			course: 'zh-test',
+			unit: 'hello',
+			score: 5,
+			total: 5,
+			passed: true,
+			early: true
+		});
 		expect(vi.mocked(loadGrammarItems).mock.calls[0][0]).toEqual(['g:shi']);
 		expect(screen.getByText(/Everything before this point is done now/)).toBeTruthy();
 		expect(screen.queryByRole('heading', { name: 'What to review' })).toBeNull();
@@ -133,7 +252,10 @@ describe('the lesson player (#222)', () => {
 
 	it('a failed test shows what to review, keeps progress and can be retried', async () => {
 		vi.mocked(loadGrammarItems).mockResolvedValue(grammarItems());
-		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'hello' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'test', course: 'zh-test', unit: 'hello' } },
+			context: ctx.context
+		});
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		await answerAll({ right: false });
 		await screen.findByRole('heading', { level: 1, name: /^Not passed yet/ });
@@ -160,14 +282,36 @@ describe('the lesson player (#222)', () => {
 		// Offline: the entries fail, so no word is askable; that is not "nothing to ask" (Ruling 9).
 		vi.mocked(loadWordInfo).mockImplementation(async (words, _fetch, report) => {
 			if (report) report.failed = true;
-			return new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }]));
+			return new Map(
+				words.map((w) => [
+					w.key,
+					{ key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }
+				])
+			);
 		});
-		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'study' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'test', course: 'zh-test', unit: 'study' } },
+			context: ctx.context
+		});
 		await screen.findByText(/could not load/);
 		expect(screen.queryByRole('heading', { name: /^Passed/ })).toBeNull();
 		expect(recorded).toEqual([]);
 		// Back online: Try again builds the test.
-		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: GLOSS[w.key] ?? null }])));
+		vi.mocked(loadWordInfo).mockImplementation(
+			async (words) =>
+				new Map(
+					words.map((w) => [
+						w.key,
+						{
+							key: w.key,
+							form: w.form,
+							reading: w.reading,
+							entryId: w.entryId,
+							gloss: GLOSS[w.key] ?? null
+						}
+					])
+				)
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		cleanup();
@@ -175,33 +319,61 @@ describe('the lesson player (#222)', () => {
 			if (report) report.failed = true;
 			return new Map();
 		});
-		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } },
+			context: ctx.context
+		});
 		await screen.findByText(/could not load/);
 		expect(recorded).toEqual([]);
 	});
 
 	it('a test that truly has nothing to ask still passes (Ruling 9)', async () => {
-		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }])));
-		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'study' } }, context: ctx.context });
+		vi.mocked(loadWordInfo).mockImplementation(
+			async (words) =>
+				new Map(
+					words.map((w) => [
+						w.key,
+						{ key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }
+					])
+				)
+		);
+		render(LessonPlayer, {
+			props: { route: { view: 'test', course: 'zh-test', unit: 'study' } },
+			context: ctx.context
+		});
 		await screen.findByRole('heading', { level: 1, name: /^Passed/ });
 		await waitFor(() => expect(recorded).toHaveLength(1));
-		expect(recorded[0].payload).toMatchObject({ kind: 'unit-test', unit: 'study', score: 0, total: 0, passed: true });
+		expect(recorded[0].payload).toMatchObject({
+			kind: 'unit-test',
+			unit: 'study',
+			score: 0,
+			total: 0,
+			passed: true
+		});
 	});
 
 	it('placement: a passed exam offers the next one and Start here; a failed first exam places at the start', async () => {
-		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } },
+			context: ctx.context
+		});
 		await screen.findByText(/Placement asks the section exams/);
 		await answerAll();
 		await screen.findByRole('heading', { level: 1, name: /^Passed/ });
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0].payload).toMatchObject({ kind: 'section-exam', section: 'level-1', passed: true });
-		expect(screen.getByRole('link', { name: 'Next: the Level 2 exam' }).getAttribute('href')).toBe('/courses/play/zh-test/section/level-2/placement');
+		expect(screen.getByRole('link', { name: 'Next: the Level 2 exam' }).getAttribute('href')).toBe(
+			'/courses/play/zh-test/section/level-2/placement'
+		);
 		await fireEvent.click(screen.getByRole('button', { name: /^Start at .+ instead$/ }));
 		await waitFor(() => expect(recorded).toHaveLength(2));
 		expect(recorded[1].payload).toEqual({ kind: 'placement', course: 'zh-test', section: 'level-2' });
 		cleanup();
 		recorded = [];
-		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } },
+			context: ctx.context
+		});
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		const asked = await answerAll({ right: false });
 		// The course starts in Level 1: the start section's only unit has nothing to practise and is not shown (#488).
@@ -227,7 +399,14 @@ describe('no empty lesson (#488)', () => {
 		type: 'course',
 		payload: { kind: 'lesson-finished', course: 'zh-test', unit, lesson, score: 1, total: 1, words: [] }
 	});
-	const testPassed = { id: '0', workspaceId: 7, device: 'web' as const, ts: '2026-12-08T07:59:00Z', type: 'course', payload: { kind: 'unit-test', course: 'zh-test', unit: 'hello', score: 1, total: 1, passed: true, early: false } };
+	const testPassed = {
+		id: '0',
+		workspaceId: 7,
+		device: 'web' as const,
+		ts: '2026-12-08T07:59:00Z',
+		type: 'course',
+		payload: { kind: 'unit-test', course: 'zh-test', unit: 'hello', score: 1, total: 1, passed: true, early: false }
+	};
 
 	function withListening() {
 		const c = testCourse();
@@ -240,31 +419,59 @@ describe('no empty lesson (#488)', () => {
 
 	it('a link to a listening lesson with no voice moves on to the next step, recording nothing', async () => {
 		vi.mocked(course).mockResolvedValue(withListening());
-		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [testPassed, ev('1', 'study', 'words-1')] }));
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'study', lesson: 'listening' } }, context: ctx.context });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/play/zh-test/study/practice', { replace: true }));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({ courseEvents: [testPassed, ev('1', 'study', 'words-1')] })
+		);
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'study', lesson: 'listening' } },
+			context: ctx.context
+		});
+		await waitFor(() =>
+			expect(goto).toHaveBeenCalledWith('/courses/play/zh-test/study/practice', { replace: true })
+		);
 		expect(recorded).toEqual([]);
 		expect(screen.queryByText(/nothing to practise/i)).toBeNull();
 		expect(screen.queryByText('This lesson is not in the course any more.')).toBeNull();
 	});
 
 	it('a link to the start unit with nothing to practise moves on to where the path starts', async () => {
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'sounds', lesson: 'listening' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'sounds', lesson: 'listening' } },
+			context: ctx.context
+		});
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/play/zh-test/hello/script', { replace: true }));
 		expect(recorded).toEqual([]);
 	});
 
 	it('a lesson whose words have nothing to ask goes back to the course rather than to itself', async () => {
-		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }])));
-		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', 'hello', 'script'), ev('2', 'hello', 'words-1'), ev('3', 'hello', 'grammar-shi')] }));
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'practice' } }, context: ctx.context });
+		vi.mocked(loadWordInfo).mockImplementation(
+			async (words) =>
+				new Map(
+					words.map((w) => [
+						w.key,
+						{ key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }
+					])
+				)
+		);
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({
+				courseEvents: [ev('1', 'hello', 'script'), ev('2', 'hello', 'words-1'), ev('3', 'hello', 'grammar-shi')]
+			})
+		);
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'practice' } },
+			context: ctx.context
+		});
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses', { replace: true }));
 		expect(recorded).toEqual([]);
 	});
 	it('while loading: an announced, busy skeleton under a usable Close, no bare heading or text (#403 States)', async () => {
 		let release!: () => void;
 		vi.mocked(loadStudyHistory).mockImplementation(() => new Promise((res) => (release = () => res(history()))));
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
+			context: ctx.context
+		});
 		const busy = await screen.findByRole('status');
 		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
 		expect(busy.getAttribute('aria-busy')).toBe('true');
@@ -272,15 +479,22 @@ describe('no empty lesson (#488)', () => {
 		expect(busy.closest('.loading')).toBeTruthy();
 		expect(busy.querySelectorAll('.row').length).toBe(4);
 		// The heading stays for screen readers; the screen shows the skeleton, not a bare "Courses".
-		expect(screen.getByRole('heading', { level: 1, name: 'Courses' }).classList.contains('visually-hidden')).toBe(true);
+		expect(screen.getByRole('heading', { level: 1, name: 'Courses' }).classList.contains('visually-hidden')).toBe(
+			true
+		);
 		expect(screen.getByRole('link', { name: 'Leave the lesson' }).getAttribute('href')).toBe('/courses');
 		release();
 		await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
 	});
 
 	it('a word lesson reads its words once, through the session gloss cache', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', 'sounds', 'listening'), ev('2', 'hello', 'script')] }));
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({ courseEvents: [ev('1', 'sounds', 'listening'), ev('2', 'hello', 'script')] })
+		);
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
+			context: ctx.context
+		});
 		await screen.findByRole('button', { name: 'Start lesson' });
 		expect(loadWordInfo).toHaveBeenCalledTimes(1);
 		const [words, , , held] = vi.mocked(loadWordInfo).mock.calls[0];
@@ -291,7 +505,10 @@ describe('no empty lesson (#488)', () => {
 	it('a course not held yet is read beside the course list, not after it', async () => {
 		let list!: (v: (typeof info)[]) => void;
 		vi.mocked(courses).mockImplementation(() => new Promise((res) => (list = res)));
-		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
+			context: ctx.context
+		});
 		await waitFor(() => expect(course).toHaveBeenCalledWith('zh-test'));
 		expect(courses).toHaveBeenCalledTimes(1);
 		list([info]);

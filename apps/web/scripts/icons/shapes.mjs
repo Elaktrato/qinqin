@@ -42,8 +42,6 @@ export function markShapes({ maskable = false } = {}) {
 	return [bg, { type: 'poly', subpaths: subpaths.map((sp) => sp.map(fit)), color: WHITE }];
 }
 
-const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
-
 /** The logo's outline (one path, 1080 x 1080 viewBox), read from the single source file. */
 export function logoPath() {
 	const svg = readFileSync(new URL('../../src/lib/assets/qinqin-logo.svg', import.meta.url), 'utf8');

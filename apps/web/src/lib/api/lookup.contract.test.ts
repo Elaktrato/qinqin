@@ -19,7 +19,9 @@ describe('dictionary lookup.json', () => {
 	it('lookupAt() returns the results, start and end shifted by the offset', async () => {
 		const answer: Wire<{ results: LookupResult[] }> = fx.lookup.answer;
 		// The client sends the window at offset 0; the fixture's server read 宿題をした at 3, so the window is した.
-		const fetchMock = answerWith({ results: answer.results.map((r) => ({ ...r, start: r.start - 3, end: r.end - 3 })) });
+		const fetchMock = answerWith({
+			results: answer.results.map((r) => ({ ...r, start: r.start - 3, end: r.end - 3 }))
+		});
 		const got = await lookupAt('ja', '宿題をした', 3);
 		expect(got).toEqual(fx.lookup.answer.results);
 		const { url } = requestOf(fetchMock);
@@ -31,17 +33,44 @@ describe('dictionary lookup.json', () => {
 		for (const r of fx.lookup.answer.results) {
 			expect(keys(r)).toEqual(
 				members<LookupResult>({
-					entryId: true, kind: true, term: true, reading: true, forms: true, readings: true, matched: true, start: true, end: true,
-					reasons: true, tags: true, frequencies: true, senses: true, pri: true, levels: true
+					entryId: true,
+					kind: true,
+					term: true,
+					reading: true,
+					forms: true,
+					readings: true,
+					matched: true,
+					start: true,
+					end: true,
+					reasons: true,
+					tags: true,
+					frequencies: true,
+					senses: true,
+					pri: true,
+					levels: true
 				})
 			);
 			for (const f of r.forms) expect(keys(f)).toEqual(members<Form>({ text: true, flags: true }));
-			for (const x of r.readings) expect(keys(x)).toEqual(members<LookupReading>({ type: true, value: true, plain: true, flags: true }));
+			for (const x of r.readings)
+				expect(keys(x)).toEqual(members<LookupReading>({ type: true, value: true, plain: true, flags: true }));
 			// display: only when the pack gives one (the fixture's pack does not).
-			for (const x of r.frequencies) expect(keys(x)).toEqual(members<Frequency>({ packId: true, packName: true, rank: true, display: false }));
+			for (const x of r.frequencies)
+				expect(keys(x)).toEqual(
+					members<Frequency>({ packId: true, packName: true, rank: true, display: false })
+				);
 			// rich: a Yomitan sense only.
 			for (const s of r.senses) {
-				expect(keys(s)).toEqual(members<Sense>({ dictionaryId: true, dictionaryName: true, pos: true, tags: true, glosses: true, xrefs: true, rich: false }));
+				expect(keys(s)).toEqual(
+					members<Sense>({
+						dictionaryId: true,
+						dictionaryName: true,
+						pos: true,
+						tags: true,
+						glosses: true,
+						xrefs: true,
+						rich: false
+					})
+				);
 			}
 			expect(['word', 'character']).toContain(r.kind);
 			expect(r.levels).toEqual([]);

@@ -109,7 +109,13 @@
 			{#if buddy.mood === 'cheering'}
 				<ellipse cx="32" cy="43" rx="7" ry="6" fill="currentColor" />
 			{:else}
-				<path d="M24 40 q8 8 16 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+				<path
+					d="M24 40 q8 8 16 0"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.5"
+					stroke-linecap="round"
+				/>
 			{/if}
 		{/if}
 	</svg>

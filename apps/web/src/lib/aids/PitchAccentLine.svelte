@@ -9,7 +9,10 @@
 	import type { ReadingPitch } from '#lib/pitch/answer.ts';
 	import { pitchLine, pitchName } from '#lib/pitch/lines.ts';
 
-	let { readings, credit = true }: { readings: readonly ReadingPitch[]; /** The source credit line(s). */ credit?: boolean } = $props();
+	let {
+		readings,
+		credit = true
+	}: { readings: readonly ReadingPitch[]; /** The source credit line(s). */ credit?: boolean } = $props();
 
 	const drawn = $derived(
 		readings.flatMap((r) =>
@@ -30,18 +33,29 @@
 		<ul class="accents">
 			{#each drawn as accent (accent.key)}
 				<li>
-					<span class="line" role="img" aria-label={accent.name} lang={ja}
-						>{#each accent.line.morae as mora, i (i)}<span class="mora" class:high={mora.high} class:drop={mora.drop} aria-hidden="true"
-								>{mora.text}</span
-							>{/each}<span class="particle" class:high={accent.line.particleHigh} aria-hidden="true"></span></span
-					>
+					<span class="line" role="img" aria-label={accent.name} lang={ja}>
+						{#each accent.line.morae as mora, i (i)}<span
+								class="mora"
+								class:high={mora.high}
+								class:drop={mora.drop}
+								aria-hidden="true"
+							>
+								{mora.text}
+							</span>{/each}<span
+							class="particle"
+							class:high={accent.line.particleHigh}
+							aria-hidden="true"
+						></span>
+					</span>
 					{#if accent.tag}<span class="tag" lang={ja} aria-hidden="true">{accent.tag}</span>{/if}
 				</li>
 			{/each}
 		</ul>
 		{#if credit}
 			{#each credits as source (source.packId)}
-				<p class="pitch-credit">{t('study.aids.pitch.credit', { name: source.name, license: source.license })}</p>
+				<p class="pitch-credit">
+					{t('study.aids.pitch.credit', { name: source.name, license: source.license })}
+				</p>
 			{/each}
 		{/if}
 	</div>

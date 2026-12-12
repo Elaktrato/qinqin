@@ -61,7 +61,11 @@
 	const plan = resource<Loaded>(
 		async () => {
 			const ws = workspace!;
-			const [view, schemes, history] = await Promise.all([loadStudyPlan(session, ws, features), getSchemes(), loadStudyHistory(session.study, ws.id)]);
+			const [view, schemes, history] = await Promise.all([
+				loadStudyPlan(session, ws, features),
+				getSchemes(),
+				loadStudyHistory(session.study, ws.id)
+			]);
 			const today = session.zone.day().today();
 			if (choiceFor !== ws.id) {
 				choiceFor = ws.id;
@@ -94,8 +98,18 @@
 	const today = $derived(session.zone.day().today());
 	const loaded = $derived(plan.value ?? null);
 	const ready = $derived(loaded?.view.kind === 'ready' ? loaded.view : null);
-	const row = $derived(loaded === null ? null : loaded.view.kind === 'ready' ? loaded.view.target.row : loaded.view.kind === 'unavailable' ? loaded.view.row : null);
-	const lists = $derived(loaded === null || workspace === null ? [] : listOptions(loaded.schemes, workspace.language));
+	const row = $derived(
+		loaded === null
+			? null
+			: loaded.view.kind === 'ready'
+				? loaded.view.target.row
+				: loaded.view.kind === 'unavailable'
+					? loaded.view.row
+					: null
+	);
+	const lists = $derived(
+		loaded === null || workspace === null ? [] : listOptions(loaded.schemes, workspace.language)
+	);
 	const levels = $derived(loaded === null ? [] : levelOptions(loaded.schemes, choice.scheme));
 	const goal = $derived(ready === null ? null : goalOffer(ready.pace, ready.goal, ready.flashcards));
 	const limit = $derived(ready === null ? null : limitOffer(ready.pace, ready.limitNew));
@@ -116,14 +130,21 @@
 		formError = '';
 		status = '';
 		const level = Number.parseInt(choice.level, 10);
-		const write = planTargetEdit(row?.raw ?? null, { scheme: choice.scheme, level: Number.isNaN(level) ? -1 : level, date: choice.date }, today);
+		const write = planTargetEdit(
+			row?.raw ?? null,
+			{ scheme: choice.scheme, level: Number.isNaN(level) ? -1 : level, date: choice.date },
+			today
+		);
 		if (write === null) {
 			formOpen = false;
 			status = t('study.plan.form.saved');
 			return;
 		}
 		if ('error' in write) {
-			formError = write.error === 'date-before-today' ? t('study.plan.form.dateBeforeToday') : t('study.plan.form.invalid');
+			formError =
+				write.error === 'date-before-today'
+					? t('study.plan.form.dateBeforeToday')
+					: t('study.plan.form.invalid');
 			return;
 		}
 		if (!('put' in write)) return;
@@ -177,113 +198,195 @@
 			return t('study.plan.adjust.limitDone', { n: formatNumber(n) });
 		}, t('study.plan.adjust.failed'));
 
-	const offerTitle = $derived(confirm === 'goal' ? t('study.plan.adjust.goalTitle') : t('study.plan.adjust.limitTitle'));
+	const offerTitle = $derived(
+		confirm === 'goal' ? t('study.plan.adjust.goalTitle') : t('study.plan.adjust.limitTitle')
+	);
 
 	const narrow = (day: string): string => formatWeekday(day, 'narrow');
 	function dayTip(day: string, studied: boolean, vacation: boolean): string {
 		const name = formatDay(day, { weekday: 'long' });
-		return t(vacation ? 'study.plan.day.break' : studied ? 'study.plan.day.studied' : 'study.plan.day.none', { day: name });
+		return t(vacation ? 'study.plan.day.break' : studied ? 'study.plan.day.studied' : 'study.plan.day.none', {
+			day: name
+		});
 	}
 </script>
 
 <div class="page-body">
-<PageHead title={t('study.plan.headTitle')} back="/stats/goals" backLabel={t('stats.backToProgress')} />
+	<PageHead title={t('study.plan.headTitle')} back="/stats/goals" backLabel={t('stats.backToProgress')} />
 
-<LoadState resource={plan} count={5} errorText={loadErrorText} noWorkspace={{ text: t('study.plan.noWorkspace') }}>
-	{#snippet children(data: Loaded)}
-		{@const view = data.view}
-		<div class="plan">
-			{#if view.kind === 'newer'}
-				<StateNote kind="empty" layout="inline" title={t('goals.page.newerTitle')} text={t('study.plan.newer')} />
-			{:else if view.kind === 'none'}
-				{#if lists.length === 0}
-					<StateNote kind="empty" layout="inline" title={t('study.plan.noneTitle')} text={t('study.plan.noLists')} />
-				{:else}
-					<StateNote kind="empty" layout="inline" title={t('study.plan.noneTitle')} text={t('study.plan.intro')} action={{ label: t('study.plan.form.title'), onclick: openForm }} />
-				{/if}
-			{:else if view.kind === 'unavailable'}
-				<StateNote kind="empty" layout="inline" title={t('study.plan.unavailableTitle')} text={t('study.plan.unavailable')} action={{ label: t('study.plan.form.change'), onclick: openForm }} />
-			{:else}
-				{@const pace = view.pace}
-				{@const characters = itemsAreCharacters(view.target)}
-				{@const share = shareStarted(view.progress.words)}
-				{@const projected = projectedText(pace)}
-				{@const week = weekCells({ monday: pace.week.from, today, studied: { ...view.progress.reviews.byDay, ...view.progress.words.byDay }, vacation: data.vacation })}
-				{@const weekLine = weekText(pace.week, characters)}
-				<section class="head" aria-labelledby="plan-target" data-testid="plan-summary">
-					<p class="kicker">{t('goals.page.target')}</p>
-					<h2 id="plan-target">{targetTitle(view.target.levelName, view.target.row.date)}</h2>
-					<p class="sub">
-						{pace.status === 'passed'
-							? t('study.plan.target.list', { list: view.target.scheme.name, date: formatDay(view.target.row.setOn) })
-							: t('study.plan.headSub', { days: t('goals.page.daysLeft', { count: pace.daysLeft, n: formatNumber(pace.daysLeft) }), percent: formatPercent(share) })}
-					</p>
-					<ProgressLine label={t('study.plan.shareLabel')} value={Math.round(share * 100)} max={100} text={formatPercent(share)} />
-					<p class="status {pace.status}"><span class="dot" aria-hidden="true"></span>{statusText(pace.status)}</p>
-					{#if pace.status === 'unknown'}<p class="sub">{t('study.plan.unknownHint')}</p>{/if}
-					{#if pace.status === 'reached'}<p class="sub">{t('study.plan.reachedHint')}</p>{/if}
-					{#if pace.status === 'passed'}<p class="sub">{t('study.plan.passedHint')}</p>{/if}
-					{#if projected !== null}<p class="sub">{projected}</p>{/if}
-				</section>
-
-				<section aria-labelledby="plan-takes">
-					<SectionHeading id="plan-takes" text={t('study.plan.takes')} />
-					{#if pace.words.perDay !== null && pace.status !== 'reached'}
-						<Row
-							label={t(characters ? 'study.plan.row.charactersPerDay' : 'study.plan.row.wordsPerDay')}
-							value={pace.recentPace === null
-								? formatNumber(pace.words.perDay)
-								: t('study.plan.row.youDo', { n: formatNumber(pace.words.perDay), recent: formatNumber(pace.recentPace, { maximumFractionDigits: 1 }) })}
-						/>
-						<Row label={t('study.plan.row.reviewsPerDay')} value={t('study.plan.row.about', { n: formatNumber(pace.reviewsPerDay) })} />
-						{#if pace.grammar !== null && pace.grammar.perWeek !== null && pace.grammar.left > 0}
-							<Row label={t('study.plan.row.grammarPerWeek')} value={formatNumber(pace.grammar.perWeek)} sub={t('study.plan.row.left', { n: formatNumber(pace.grammar.left) })} />
-						{/if}
-						{#if pace.units !== null && pace.units.perWeek !== null && pace.units.left > 0}
-							<Row label={t('study.plan.row.unitsPerWeek')} value={formatNumber(pace.units.perWeek)} sub={t('study.plan.row.left', { n: formatNumber(pace.units.left) })} />
-						{/if}
-					{/if}
-					<Row
-						label={t(characters ? 'study.plan.row.charactersToGo' : 'study.plan.row.wordsToGo')}
-						value={t('goals.progress.amountOfTarget', { amount: formatNumber(view.progress.words.remaining), target: formatNumber(view.progress.words.total) })}
+	<LoadState resource={plan} count={5} errorText={loadErrorText} noWorkspace={{ text: t('study.plan.noWorkspace') }}>
+		{#snippet children(data: Loaded)}
+			{@const view = data.view}
+			<div class="plan">
+				{#if view.kind === 'newer'}
+					<StateNote
+						kind="empty"
+						layout="inline"
+						title={t('goals.page.newerTitle')}
+						text={t('study.plan.newer')}
 					/>
-					{#if pace.heavy}<p class="note" role="note">{t('study.plan.heavy')}</p>{/if}
-					{#if view.course === null}<p class="note">{t('study.plan.wordsOnly')}</p>{/if}
-					{#if goal !== null}
-						<Button variant="plain" disabled={busy} onclick={() => (confirm = 'goal')}>{t('study.plan.adjust.goal', { count: goal.target, n: formatNumber(goal.target) })}</Button>
-					{/if}
-					{#if limit !== null}
-						<Button variant="plain" disabled={busy} onclick={() => (confirm = 'limit')}>{t('study.plan.adjust.limit', { n: formatNumber(limit) })}</Button>
-					{/if}
-				</section>
-
-				{#if pace.week.planned !== null || pace.status === 'reached'}
-					<section aria-labelledby="plan-week">
-						<SectionHeading id="plan-week" text={t('study.plan.thisWeek')}>
-							{#snippet actions()}{#if weekLine !== null}<span class="meta">{weekLine}</span>{/if}{/snippet}
-						</SectionHeading>
-						<MonthDots
-							label={weekLine ?? t('study.plan.thisWeek')}
-							weekdays={week.map((c) => narrow(c.day))}
-							cells={week.map((c) => ({ ...c, tip: dayTip(c.day, c.share > 0, c.vacation) }))}
+				{:else if view.kind === 'none'}
+					{#if lists.length === 0}
+						<StateNote
+							kind="empty"
+							layout="inline"
+							title={t('study.plan.noneTitle')}
+							text={t('study.plan.noLists')}
 						/>
+					{:else}
+						<StateNote
+							kind="empty"
+							layout="inline"
+							title={t('study.plan.noneTitle')}
+							text={t('study.plan.intro')}
+							action={{ label: t('study.plan.form.title'), onclick: openForm }}
+						/>
+					{/if}
+				{:else if view.kind === 'unavailable'}
+					<StateNote
+						kind="empty"
+						layout="inline"
+						title={t('study.plan.unavailableTitle')}
+						text={t('study.plan.unavailable')}
+						action={{ label: t('study.plan.form.change'), onclick: openForm }}
+					/>
+				{:else}
+					{@const pace = view.pace}
+					{@const characters = itemsAreCharacters(view.target)}
+					{@const share = shareStarted(view.progress.words)}
+					{@const projected = projectedText(pace)}
+					{@const week = weekCells({
+						monday: pace.week.from,
+						today,
+						studied: { ...view.progress.reviews.byDay, ...view.progress.words.byDay },
+						vacation: data.vacation
+					})}
+					{@const weekLine = weekText(pace.week, characters)}
+					<section class="head" aria-labelledby="plan-target" data-testid="plan-summary">
+						<p class="kicker">{t('goals.page.target')}</p>
+						<h2 id="plan-target">{targetTitle(view.target.levelName, view.target.row.date)}</h2>
+						<p class="sub">
+							{pace.status === 'passed'
+								? t('study.plan.target.list', {
+										list: view.target.scheme.name,
+										date: formatDay(view.target.row.setOn)
+									})
+								: t('study.plan.headSub', {
+										days: t('goals.page.daysLeft', {
+											count: pace.daysLeft,
+											n: formatNumber(pace.daysLeft)
+										}),
+										percent: formatPercent(share)
+									})}
+						</p>
+						<ProgressLine
+							label={t('study.plan.shareLabel')}
+							value={Math.round(share * 100)}
+							max={100}
+							text={formatPercent(share)}
+						/>
+						<p class="status {pace.status}">
+							<span class="dot" aria-hidden="true"></span>{statusText(pace.status)}
+						</p>
+						{#if pace.status === 'unknown'}<p class="sub">{t('study.plan.unknownHint')}</p>{/if}
+						{#if pace.status === 'reached'}<p class="sub">{t('study.plan.reachedHint')}</p>{/if}
+						{#if pace.status === 'passed'}<p class="sub">{t('study.plan.passedHint')}</p>{/if}
+						{#if projected !== null}<p class="sub">{projected}</p>{/if}
 					</section>
-				{/if}
-			{/if}
 
-			{#if row !== null}
-				<div class="bottom">
-					{#if view.kind === 'ready'}<Button variant="plain" disabled={busy} onclick={openForm}>{t('study.plan.form.change')}</Button>{:else}<span></span>{/if}
-					<ActionPair quiet={{ label: t('study.plan.remove.action'), disabled: busy, onclick: () => (confirm = 'remove') }} />
-				</div>
-			{/if}
-			<p class="status-line" role="status">{status}</p>
-		</div>
-	{/snippet}
-</LoadState>
+					<section aria-labelledby="plan-takes">
+						<SectionHeading id="plan-takes" text={t('study.plan.takes')} />
+						{#if pace.words.perDay !== null && pace.status !== 'reached'}
+							<Row
+								label={t(characters ? 'study.plan.row.charactersPerDay' : 'study.plan.row.wordsPerDay')}
+								value={pace.recentPace === null
+									? formatNumber(pace.words.perDay)
+									: t('study.plan.row.youDo', {
+											n: formatNumber(pace.words.perDay),
+											recent: formatNumber(pace.recentPace, { maximumFractionDigits: 1 })
+										})}
+							/>
+							<Row
+								label={t('study.plan.row.reviewsPerDay')}
+								value={t('study.plan.row.about', { n: formatNumber(pace.reviewsPerDay) })}
+							/>
+							{#if pace.grammar !== null && pace.grammar.perWeek !== null && pace.grammar.left > 0}
+								<Row
+									label={t('study.plan.row.grammarPerWeek')}
+									value={formatNumber(pace.grammar.perWeek)}
+									sub={t('study.plan.row.left', { n: formatNumber(pace.grammar.left) })}
+								/>
+							{/if}
+							{#if pace.units !== null && pace.units.perWeek !== null && pace.units.left > 0}
+								<Row
+									label={t('study.plan.row.unitsPerWeek')}
+									value={formatNumber(pace.units.perWeek)}
+									sub={t('study.plan.row.left', { n: formatNumber(pace.units.left) })}
+								/>
+							{/if}
+						{/if}
+						<Row
+							label={t(characters ? 'study.plan.row.charactersToGo' : 'study.plan.row.wordsToGo')}
+							value={t('goals.progress.amountOfTarget', {
+								amount: formatNumber(view.progress.words.remaining),
+								target: formatNumber(view.progress.words.total)
+							})}
+						/>
+						{#if pace.heavy}<p class="note" role="note">{t('study.plan.heavy')}</p>{/if}
+						{#if view.course === null}<p class="note">{t('study.plan.wordsOnly')}</p>{/if}
+						{#if goal !== null}
+							<Button variant="plain" disabled={busy} onclick={() => (confirm = 'goal')}>
+								{t('study.plan.adjust.goal', { count: goal.target, n: formatNumber(goal.target) })}
+							</Button>
+						{/if}
+						{#if limit !== null}
+							<Button variant="plain" disabled={busy} onclick={() => (confirm = 'limit')}>
+								{t('study.plan.adjust.limit', { n: formatNumber(limit) })}
+							</Button>
+						{/if}
+					</section>
+
+					{#if pace.week.planned !== null || pace.status === 'reached'}
+						<section aria-labelledby="plan-week">
+							<SectionHeading id="plan-week" text={t('study.plan.thisWeek')}>
+								{#snippet actions()}{#if weekLine !== null}<span class="meta">
+											{weekLine}
+										</span>{/if}{/snippet}
+							</SectionHeading>
+							<MonthDots
+								label={weekLine ?? t('study.plan.thisWeek')}
+								weekdays={week.map((c) => narrow(c.day))}
+								cells={week.map((c) => ({ ...c, tip: dayTip(c.day, c.share > 0, c.vacation) }))}
+							/>
+						</section>
+					{/if}
+				{/if}
+
+				{#if row !== null}
+					<div class="bottom">
+						{#if view.kind === 'ready'}<Button variant="plain" disabled={busy} onclick={openForm}>
+								{t('study.plan.form.change')}
+							</Button>{:else}<span></span>{/if}
+						<ActionPair
+							quiet={{
+								label: t('study.plan.remove.action'),
+								disabled: busy,
+								onclick: () => (confirm = 'remove')
+							}}
+						/>
+					</div>
+				{/if}
+				<p class="status-line" role="status">{status}</p>
+			</div>
+		{/snippet}
+	</LoadState>
 </div>
 
-<Sheet bind:open={formOpen} label={row === null ? t('study.plan.form.title') : t('study.plan.form.change')} title={row === null ? t('study.plan.form.title') : t('study.plan.form.change')}>
+<Sheet
+	bind:open={formOpen}
+	label={row === null ? t('study.plan.form.title') : t('study.plan.form.change')}
+	title={row === null ? t('study.plan.form.title') : t('study.plan.form.change')}
+>
 	<form
 		class="form"
 		onsubmit={(e) => {
@@ -293,7 +396,14 @@
 	>
 		<Select label={t('study.plan.form.list')} options={lists} bind:value={choice.scheme} onchange={onList} />
 		<Select label={t('study.plan.form.level')} options={levels} bind:value={choice.level} />
-		<Field label={t('study.plan.form.date')} type="date" min={today} hint={t('study.plan.form.dateHint')} bind:value={choice.date} error={formError} />
+		<Field
+			label={t('study.plan.form.date')}
+			type="date"
+			min={today}
+			hint={t('study.plan.form.dateHint')}
+			bind:value={choice.date}
+			error={formError}
+		/>
 		<Button type="submit" variant="primary" wide {busy}>{t('study.plan.form.save')}</Button>
 	</form>
 </Sheet>
@@ -309,23 +419,33 @@
 />
 
 {#if (confirm === 'goal' && goal !== null) || (confirm === 'limit' && limit !== null)}
-	<Sheet
-		open={true}
-		label={offerTitle}
-		title={offerTitle}
-		onclose={() => (confirm = null)}
-	>
+	<Sheet open={true} label={offerTitle} title={offerTitle} onclose={() => (confirm = null)}>
 		<div class="offer">
 			{#if confirm === 'goal' && goal !== null}
-				<p>{ready?.goal === null ? t('study.plan.adjust.goalNone', { count: goal.target, n: formatNumber(goal.target) }) : t('study.plan.adjust.goalFrom', { count: goal.target, n: formatNumber(goal.target) })}</p>
+				<p>
+					{ready?.goal === null
+						? t('study.plan.adjust.goalNone', { count: goal.target, n: formatNumber(goal.target) })
+						: t('study.plan.adjust.goalFrom', { count: goal.target, n: formatNumber(goal.target) })}
+				</p>
 				<p class="note">{t('study.plan.adjust.hint')}</p>
-				<Button variant="primary" wide {busy} onclick={() => void useGoal(goal.target)}>{t('study.plan.adjust.goalConfirm')}</Button>
+				<Button variant="primary" wide {busy} onclick={() => void useGoal(goal.target)}>
+					{t('study.plan.adjust.goalConfirm')}
+				</Button>
 			{:else if limit !== null}
-				<p>{t('study.plan.adjust.limitText', { old: formatNumber(ready?.limitNew ?? 0), n: formatNumber(limit) })}</p>
+				<p>
+					{t('study.plan.adjust.limitText', {
+						old: formatNumber(ready?.limitNew ?? 0),
+						n: formatNumber(limit)
+					})}
+				</p>
 				<p class="note">{t('study.plan.adjust.hint')}</p>
-				<Button variant="primary" wide {busy} onclick={() => void raiseLimit(limit)}>{t('study.plan.adjust.limitConfirm')}</Button>
+				<Button variant="primary" wide {busy} onclick={() => void raiseLimit(limit)}>
+					{t('study.plan.adjust.limitConfirm')}
+				</Button>
 			{/if}
-			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirm = null)}>{t('common.action.cancel')}</Button>
+			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirm = null)}>
+				{t('common.action.cancel')}
+			</Button>
 		</div>
 	</Sheet>
 {/if}

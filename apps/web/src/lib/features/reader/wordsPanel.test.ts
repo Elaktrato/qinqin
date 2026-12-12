@@ -37,7 +37,9 @@ describe('words panel texts', () => {
 	});
 	it('figures with grouped numbers', () => {
 		expect(figuresText(cov({}))).toBe('1,234 of 1,420 words · 46 different new words · 12 learning');
-		expect(figuresText(cov({ known: 1, tokens: 1, types: { new: 1, learning: 0 } }))).toBe('1 of 1 word · 1 different new word · 0 learning');
+		expect(figuresText(cov({ known: 1, tokens: 1, types: { new: 1, learning: 0 } }))).toBe(
+			'1 of 1 word · 1 different new word · 0 learning'
+		);
 	});
 	it('unmatched passages', () => {
 		expect(unmatchedText(0)).toBeNull();
@@ -48,14 +50,28 @@ describe('words panel texts', () => {
 		expect(countingText(5, 12)).toBe('Counting… 5 of 12 parts');
 	});
 	it('button labels with counts', () => {
-		expect(buttonLabels(3, 40)).toEqual({ addSelected: 'Add selected (3)', addAll: 'Add all new words (40)', know: 'I know these (3)' });
+		expect(buttonLabels(3, 40)).toEqual({
+			addSelected: 'Add selected (3)',
+			addAll: 'Add all new words (40)',
+			know: 'I know these (3)'
+		});
 	});
 	it('add result lines', () => {
-		expect(addResultText({ created: 40, joined: 3, skipped: 0, missing: 0 }, 'General')).toBe('Added 40 words to General; 3 already had cards and joined it');
-		expect(addResultText({ created: 1, joined: 0, skipped: 2, missing: 0 }, 'Reading')).toBe('Added 1 word to Reading');
-		expect(addResultText({ created: 0, joined: 1, skipped: 0, missing: 0 }, 'Reading')).toBe('1 word already had a card and joined Reading');
-		expect(addResultText({ created: 0, joined: 0, skipped: 2, missing: 0 }, 'Reading')).toBe('Nothing new to add to Reading');
-		expect(addResultText({ created: 1, joined: 0, skipped: 0, missing: 2 }, 'Reading')).toBe('Added 1 word to Reading; 2 could not be found');
+		expect(addResultText({ created: 40, joined: 3, skipped: 0, missing: 0 }, 'General')).toBe(
+			'Added 40 words to General; 3 already had cards and joined it'
+		);
+		expect(addResultText({ created: 1, joined: 0, skipped: 2, missing: 0 }, 'Reading')).toBe(
+			'Added 1 word to Reading'
+		);
+		expect(addResultText({ created: 0, joined: 1, skipped: 0, missing: 0 }, 'Reading')).toBe(
+			'1 word already had a card and joined Reading'
+		);
+		expect(addResultText({ created: 0, joined: 0, skipped: 2, missing: 0 }, 'Reading')).toBe(
+			'Nothing new to add to Reading'
+		);
+		expect(addResultText({ created: 1, joined: 0, skipped: 0, missing: 2 }, 'Reading')).toBe(
+			'Added 1 word to Reading; 2 could not be found'
+		);
 	});
 	it('mark result line', () => {
 		expect(markResultText(1)).toBe('Marked 1 word as known');
@@ -89,7 +105,14 @@ describe('list paging and decks', () => {
 });
 
 describe('stateLineText (the popup state line)', () => {
-	const index = { scores: new Map([[1, 85], [2, 40]]), carded: new Set([1, 2]), marks: new Set([3, 1]) };
+	const index = {
+		scores: new Map([
+			[1, 85],
+			[2, 40]
+		]),
+		carded: new Set([1, 2]),
+		marks: new Set([3, 1])
+	};
 	it('names the state and why a word is known', () => {
 		expect(stateLineText(9, index, 80)).toBe('New word');
 		expect(stateLineText(2, index, 80)).toBe('Learning');

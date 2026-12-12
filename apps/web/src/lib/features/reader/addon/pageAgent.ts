@@ -144,7 +144,12 @@ export class PageAgent {
 		const r = char.getBoundingClientRect();
 		this.#hovered = { page, cut };
 		this.#pointing = true;
-		this.#send({ type: 'point', sentence: cut.sentence, offset: cut.offset, anchor: { x: r.left, y: r.top, w: r.width, h: r.height } });
+		this.#send({
+			type: 'point',
+			sentence: cut.sentence,
+			offset: cut.offset,
+			anchor: { x: r.left, y: r.top, w: r.width, h: r.height }
+		});
 	}
 
 	#noWord(): void {
@@ -237,7 +242,9 @@ export class PageAgent {
 			case 'shown': {
 				this.#open = true;
 				const hovered = this.#hovered;
-				this.#highlight(hovered ? rangeOf(hovered.page, hovered.cut.start + m.start, hovered.cut.start + m.end) : null);
+				this.#highlight(
+					hovered ? rangeOf(hovered.page, hovered.cut.start + m.start, hovered.cut.start + m.end) : null
+				);
 				return;
 			}
 			case 'popups':

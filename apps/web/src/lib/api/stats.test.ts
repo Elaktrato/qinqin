@@ -18,9 +18,7 @@ describe('fetchActivity', () => {
 			new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } })
 		);
 		expect(await fetchActivity('2026-08-15', '2026-11-13')).toEqual(body);
-		expect(String(vi.mocked(fetch).mock.calls[0][0])).toBe(
-			'/api/stats/activity?from=2026-08-15&to=2026-11-13'
-		);
+		expect(String(vi.mocked(fetch).mock.calls[0][0])).toBe('/api/stats/activity?from=2026-08-15&to=2026-11-13');
 	});
 
 	it('adds the workspace when given', async () => {

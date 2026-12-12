@@ -64,12 +64,7 @@ export interface CoreFeature {
 	component?: Component<{ rest: string }>;
 }
 
-function feature(
-	id: string,
-	title: MessageKey,
-	def: FeatureDef,
-	component?: Component<{ rest: string }>
-): CoreFeature {
+function feature(id: string, title: MessageKey, def: FeatureDef, component?: Component<{ rest: string }>): CoreFeature {
 	return {
 		id,
 		get title() {
@@ -140,7 +135,10 @@ export function widgetFeatures(widget: Pick<WidgetDef, 'owner' | 'requires'>): s
  * widgetOffFeature: the first feature a widget needs that the server does not list as on (switched off, or no
  * row yet), or null when all are on.
  */
-export function widgetOffFeature(widget: Pick<WidgetDef, 'owner' | 'requires'>, states: readonly FeatureSwitch[]): string | null {
+export function widgetOffFeature(
+	widget: Pick<WidgetDef, 'owner' | 'requires'>,
+	states: readonly FeatureSwitch[]
+): string | null {
 	return widgetFeatures(widget).find((id) => stateOf(id, states)?.enabled !== true) ?? null;
 }
 
@@ -158,7 +156,9 @@ export function featureKnownOff(id: string, value: FeatureSwitchesValue): boolea
  * loaded yet) shows none, so a switched-off feature's widget never flashes in.
  */
 export function featureWidgets(states: readonly FeatureSwitch[]): WidgetDef[] {
-	return coreFeatures.flatMap((f) => f.def.widgets ?? []).filter((widget) => widgetOffFeature(widget, states) === null);
+	return coreFeatures
+		.flatMap((f) => f.def.widgets ?? [])
+		.filter((widget) => widgetOffFeature(widget, states) === null);
 }
 
 /** featureById: the core feature of an id. */

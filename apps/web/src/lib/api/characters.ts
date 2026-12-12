@@ -2,7 +2,6 @@ import { api } from './client';
 import type { CharactersResponse, CharRow } from './types';
 import type { CharacterCache } from '../context/caches';
 
-
 export type { CharRow } from './types';
 
 export interface CharacterList {

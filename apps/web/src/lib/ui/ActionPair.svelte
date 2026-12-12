@@ -13,12 +13,18 @@
 </script>
 
 <div class="pair">
-	{#if quiet}<Button variant="plain" tone="muted" href={quiet.href} disabled={quiet.disabled} onclick={quiet.onclick}
-			>{quiet.label}</Button
-		>{:else}<span></span>{/if}
-	{#if danger}<Button variant="plain" tone="danger" href={danger.href} disabled={danger.disabled} onclick={danger.onclick}
-			>{danger.label}</Button
-		>{/if}
+	{#if quiet}<Button variant="plain" tone="muted" href={quiet.href} disabled={quiet.disabled} onclick={quiet.onclick}>
+			{quiet.label}
+		</Button>{:else}<span></span>{/if}
+	{#if danger}<Button
+			variant="plain"
+			tone="danger"
+			href={danger.href}
+			disabled={danger.disabled}
+			onclick={danger.onclick}
+		>
+			{danger.label}
+		</Button>{/if}
 </div>
 
 <style>

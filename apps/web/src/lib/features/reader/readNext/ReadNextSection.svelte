@@ -40,7 +40,9 @@
 	const answer = $derived(view?.answer ?? null);
 	const ranked = $derived(answer === null ? [] : rankCandidates(answer.candidates, target));
 	const shown = $derived(shownCandidates(ranked, limit));
-	const moreLeft = $derived(!shown.fallback && limit < MORE && ranked.filter((r) => r.band === 'right').length > limit);
+	const moreLeft = $derived(
+		!shown.fallback && limit < MORE && ranked.filter((r) => r.band === 'right').length > limit
+	);
 
 	// One view per workspace: a held answer shows at once and is refreshed behind it.
 	$effect(() => {
@@ -130,11 +132,15 @@
 				{/if}
 			{:else if (answer?.pending ?? 0) === 0}
 				<p class="hint">
-					<Msg key="reader.readNext.empty">{#snippet link(text: string)}<a href={SOURCES_HREF}>{text}</a>{/snippet}</Msg>
+					<Msg key="reader.readNext.empty">
+						{#snippet link(text: string)}<a href={SOURCES_HREF}>{text}</a>{/snippet}
+					</Msg>
 				</p>
 			{/if}
 			{#if (answer?.pending ?? 0) > 0}
-				<p class="hint" role="status" aria-live="polite">{t('reader.readNext.counting', { count: answer?.pending ?? 0 })}</p>
+				<p class="hint" role="status" aria-live="polite">
+					{t('reader.readNext.counting', { count: answer?.pending ?? 0 })}
+				</p>
 			{/if}
 			{#if actionError}<p class="error" role="alert">{actionError}</p>{/if}
 		{/if}

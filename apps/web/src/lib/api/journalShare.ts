@@ -79,7 +79,14 @@ export interface CorrectionInput {
 }
 
 export const SHARE_LIMITS = { maxPeople: 50, maxGroups: 20, commentRunes: 2000, fieldRunes: 1000 } as const;
-export const NOTICE_KINDS: readonly NoticeWhat[] = ['shared', 'comment', 'correction', 'reply', 'accepted', 'dismissed'];
+export const NOTICE_KINDS: readonly NoticeWhat[] = [
+	'shared',
+	'comment',
+	'correction',
+	'reply',
+	'accepted',
+	'dismissed'
+];
 
 const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 const STATUSES: readonly string[] = ['open', 'accepted', 'dismissed'];
@@ -112,7 +119,10 @@ function decodeComment(raw: unknown): ShareComment | null {
 export function decodeSharedEntry(raw: unknown): SharedEntry {
 	const o = (raw ?? {}) as Record<string, unknown>;
 	const owner = (o.owner ?? {}) as Partial<Person>;
-	const list = (v: unknown) => arr<unknown>(v).map(decodeComment).filter((c): c is ShareComment => c !== null);
+	const list = (v: unknown) =>
+		arr<unknown>(v)
+			.map(decodeComment)
+			.filter((c): c is ShareComment => c !== null);
 	return {
 		id: Number(o.id) || 0,
 		owner: { userId: Number(owner.userId) || 0, username: String(owner.username ?? '') },
@@ -127,14 +137,23 @@ export function decodeSharedEntry(raw: unknown): SharedEntry {
 	};
 }
 
-const share = (ws: number, entryId: string) => `/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`;
+const share = (ws: number, entryId: string) =>
+	`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`;
 
 export async function getEntryShare(ws: number, entryId: string): Promise<EntryShare | null> {
 	return (await api<{ share: EntryShare | null }>(share(ws, entryId)))?.share ?? null;
 }
 
-export async function putEntryShare(ws: number, entryId: string, people: number[], groups: number[]): Promise<EntryShare | null> {
-	return (await api<{ share: EntryShare | null }>(share(ws, entryId), { method: 'PUT', body: { people, groups } }))?.share ?? null;
+export async function putEntryShare(
+	ws: number,
+	entryId: string,
+	people: number[],
+	groups: number[]
+): Promise<EntryShare | null> {
+	return (
+		(await api<{ share: EntryShare | null }>(share(ws, entryId), { method: 'PUT', body: { people, groups } }))
+			?.share ?? null
+	);
 }
 
 export function stopSharing(ws: number, entryId: string): Promise<void> {

@@ -43,12 +43,21 @@ export function meaningOf(c: LookAlikeCharacter): string {
 }
 
 /** exampleOf: the member's example word in the workspace's script, its readings as shown, its meaning. */
-export function exampleOf(c: LookAlikeCharacter, language: string, roman: RomanisationView): { word: string; lang: string; sounds: Piece[]; meaning: string } {
+export function exampleOf(
+	c: LookAlikeCharacter,
+	language: string,
+	roman: RomanisationView
+): { word: string; lang: string; sounds: Piece[]; meaning: string } {
 	const lang = studyLang(language) ?? language;
 	const word = exampleWord(c, language);
 	switch (c.kind) {
 		case 'hanzi':
-			return { word, lang, sounds: chinese(c.example.pinyin, c.example.bopomofo, roman), meaning: c.example.meaning };
+			return {
+				word,
+				lang,
+				sounds: chinese(c.example.pinyin, c.example.bopomofo, roman),
+				meaning: c.example.meaning
+			};
 		case 'kanji':
 			return { word, lang, sounds: [{ text: c.example.reading, lang: 'ja' }], meaning: c.example.meaning };
 		case 'kana':

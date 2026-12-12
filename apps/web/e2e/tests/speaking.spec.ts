@@ -39,7 +39,9 @@ async function fakeMicrophone(page: Page, allow: boolean): Promise<void> {
 /** Lets the stand-in microphone run half a second: a take cut at once holds no audio to decode. */
 async function speakAWhile(page: Page): Promise<void> {
 	await expect
-		.poll(() => page.evaluate(() => performance.now() - ((window as unknown as { __micAt?: number }).__micAt ?? Infinity)))
+		.poll(() =>
+			page.evaluate(() => performance.now() - ((window as unknown as { __micAt?: number }).__micAt ?? Infinity))
+		)
 		.toBeGreaterThan(500);
 }
 
@@ -71,12 +73,16 @@ function watchUploads(page: Page): Request[] {
 	page.on('request', (r) => {
 		const type = r.headers()['content-type'] ?? '';
 		const body = r.postDataBuffer();
-		if (/^audio\/|multipart\/|octet-stream/.test(type) || (body !== null && body.length > 16_000)) suspicious.push(r);
+		if (/^audio\/|multipart\/|octet-stream/.test(type) || (body !== null && body.length > 16_000))
+			suspicious.push(r);
 	});
 	return suspicious;
 }
 
-test('a speaking card plays the model, records, plays back and records a speaking review; the take never leaves', async ({ page, learner }) => {
+test('a speaking card plays the model, records, plays back and records a speaking review; the take never leaves', async ({
+	page,
+	learner
+}) => {
 	await fakeVoice(page, true);
 	await fakeMicrophone(page, true);
 	await speakingSetup(learner, page);
@@ -92,11 +98,15 @@ test('a speaking card plays the model, records, plays back and records a speakin
 	// Nothing plays and nothing asks for the microphone on its own.
 	expect(await page.evaluate(() => (window as unknown as { __micAsked: string[] }).__micAsked)).toEqual([]);
 	expect(await page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken)).toEqual([]);
-	await expect(card.getByText('Your recording stays on this device and is gone when you leave the card.')).toBeVisible();
+	await expect(
+		card.getByText('Your recording stays on this device and is gone when you leave the card.')
+	).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the speaking card, before a take');
 
 	await card.getByRole('button', { name: 'Play the model' }).click();
-	await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken.map((s) => s.text))).toEqual(['みず']);
+	await expect
+		.poll(() => page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken.map((s) => s.text)))
+		.toEqual(['みず']);
 
 	await card.getByRole('button', { name: 'Record', exact: true }).click();
 	await expect(card.getByRole('status').filter({ hasText: 'Recording…' })).toBeVisible();
@@ -116,7 +126,11 @@ test('a speaking card plays the model, records, plays back and records a speakin
 	await page.getByRole('button', { name: /^Good\b/ }).click();
 	await expect.poll(async () => (await learner.api.reviews(ws)).length - before).toBe(1);
 	const review = (await learner.api.reviews(ws)).at(-1)!;
-	expect(review.payload).toMatchObject({ cardId: `c-speaking-${await learner.entryId('ja', '水')}`, mode: 'speaking', grade: 3 });
+	expect(review.payload).toMatchObject({
+		cardId: `c-speaking-${await learner.entryId('ja', '水')}`,
+		mode: 'speaking',
+		grade: 3
+	});
 	expect(uploads.map((r) => `${r.method()} ${r.url()}`)).toEqual([]);
 	// Keep my recordings is off by default: nothing was kept in this browser.
 	const kept = await page.evaluate(
@@ -157,7 +171,9 @@ test('without any voice the speaking card says there is no model and still recor
 	await start(page);
 
 	const card = page.getByRole('article', { name: /^Say it card/ });
-	await expect(card.getByText('There’s no model to listen to on this device. Say it from the reading.')).toBeVisible();
+	await expect(
+		card.getByText('There’s no model to listen to on this device. Say it from the reading.')
+	).toBeVisible();
 	await expect(card.getByRole('button', { name: 'Play the model' })).toBeDisabled();
 	await card.getByRole('button', { name: 'Record', exact: true }).click();
 	await speakAWhile(page);
@@ -165,7 +181,10 @@ test('without any voice the speaking card says there is no model and still recor
 	await expect(page.getByRole('button', { name: /^Good\b/ })).toBeVisible();
 });
 
-test('with Keep my recordings on, the graded take is kept in this browser and offered as the first try', async ({ page, learner }) => {
+test('with Keep my recordings on, the graded take is kept in this browser and offered as the first try', async ({
+	page,
+	learner
+}) => {
 	await fakeVoice(page, true);
 	await fakeMicrophone(page, true);
 	await speakingSetup(learner, page);
@@ -174,7 +193,9 @@ test('with Keep my recordings on, the graded take is kept in this browser and of
 	await start(page);
 
 	const card = page.getByRole('article', { name: /^Say it card/ });
-	await expect(card.getByText('Your recordings are kept on this device only. Delete them in Settings.')).toBeVisible();
+	await expect(
+		card.getByText('Your recordings are kept on this device only. Delete them in Settings.')
+	).toBeVisible();
 	await card.getByRole('button', { name: 'Record', exact: true }).click();
 	await speakAWhile(page);
 	await card.getByRole('button', { name: 'Stop recording' }).click();
@@ -211,7 +232,10 @@ test('a listening card plays slower, and its answer offers Say it', async ({ pag
 	);
 	await seedRandom(page, 134);
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 
 	const card = page.getByRole('article', { name: /^Listen card/ });
 	await card.getByRole('button', { name: 'Slower', exact: true }).click();
@@ -238,10 +262,14 @@ async function takeOne(page: Page, scope: ReturnType<Page['locator']>): Promise<
 	await expect(scope.getByRole('img', { name: 'Sound wave of your recording' })).toBeVisible();
 }
 
-const spokenTexts = (page: Page) => page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken.map((s) => s.text));
+const spokenTexts = (page: Page) =>
+	page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken.map((s) => s.text));
 const micAsked = (page: Page) => page.evaluate(() => (window as unknown as { __micAsked: string[] }).__micAsked);
 
-test('Say it on the entry page and on a vocab answer: practice that keeps nothing, sends nothing and counts nothing', async ({ page, learner }) => {
+test('Say it on the entry page and on a vocab answer: practice that keeps nothing, sends nothing and counts nothing', async ({
+	page,
+	learner
+}) => {
 	await fakeVoice(page, true);
 	await fakeMicrophone(page, true);
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
@@ -265,7 +293,10 @@ test('Say it on the entry page and on a vocab answer: practice that keeps nothin
 
 	// The vocab card's answer (FaceAnswer extras).
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 	await page.getByRole('button', { name: 'Show answer' }).click();
 	const answer = page.getByRole('region', { name: 'Answer' });
 	await answer.getByRole('button', { name: 'Say it', exact: true }).click();
@@ -312,8 +343,25 @@ test('Say it under a grammar example, told apart by its sentence', async ({ page
 	await fakeMicrophone(page, true);
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	// The suite installs no grammar pack: a planted lesson with two examples.
-	const pack = { packId: 'e2e-say', name: 'E2E grammar', version: '1', language: 'ja', license: 'CC BY 4.0', attribution: 'qinqin tests', notice: '', levels: [{ id: 'n5', name: 'N5', schemeLevels: [] }] };
-	const example = (id: string, text: string, translation: string) => ({ id, text, reading: '', translation, focus: '', distractors: [], diagram: [] });
+	const pack = {
+		packId: 'e2e-say',
+		name: 'E2E grammar',
+		version: '1',
+		language: 'ja',
+		license: 'CC BY 4.0',
+		attribution: 'qinqin tests',
+		notice: '',
+		levels: [{ id: 'n5', name: 'N5', schemeLevels: [] }]
+	};
+	const example = (id: string, text: string, translation: string) => ({
+		id,
+		text,
+		reading: '',
+		translation,
+		focus: '',
+		distractors: [],
+		diagram: []
+	});
 	const lesson = {
 		id: 'wa',
 		level: 'n5',
@@ -321,9 +369,14 @@ test('Say it under a grammar example, told apart by its sentence', async ({ page
 		summary: 'X は Y です',
 		pattern: ['X は Y です'],
 		body: ['は marks the topic.'],
-		examples: [example('e1', '私は学生です。', 'I am a student.'), example('e2', '水は冷たいです。', 'The water is cold.')]
+		examples: [
+			example('e1', '私は学生です。', 'I am a student.'),
+			example('e2', '水は冷たいです。', 'The water is cold.')
+		]
 	};
-	await page.route(/\/api\/grammar\/e2e-say\/wa$/, (route) => route.fulfill({ json: { pack, lesson, prev: '', next: '' } }));
+	await page.route(/\/api\/grammar\/e2e-say\/wa$/, (route) =>
+		route.fulfill({ json: { pack, lesson, prev: '', next: '' } })
+	);
 	await page.goto('/grammar/e2e-say/wa');
 	const buttons = page.getByRole('button', { name: 'Say it', exact: true });
 	await expect(buttons).toHaveCount(2);
@@ -336,7 +389,10 @@ test('Say it under a grammar example, told apart by its sentence', async ({ page
 	await expectNoSidewaysScroll(page, 'a grammar example with Say it open');
 });
 
-test('How strict in Settings: Normal by default, a guide, kept for this person on this device', async ({ page, learner }) => {
+test('How strict in Settings: Normal by default, a guide, kept for this person on this device', async ({
+	page,
+	learner
+}) => {
 	await page.goto('/settings?tab=sound');
 	const group = page.getByRole('radiogroup', { name: 'How strict' });
 	await expect(group).toHaveAccessibleDescription('The feedback is only a guide. You grade yourself.');
@@ -345,6 +401,8 @@ test('How strict in Settings: Normal by default, a guide, kept for this person o
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
 	expect(await page.evaluate((id) => localStorage.getItem(`qinqin.speaking.strict.${id}`), me.id)).toBe('easy');
 	await page.reload();
-	await expect(page.getByRole('radiogroup', { name: 'How strict' }).getByRole('radio', { name: 'Easy' })).toBeChecked();
+	await expect(
+		page.getByRole('radiogroup', { name: 'How strict' }).getByRole('radio', { name: 'Easy' })
+	).toBeChecked();
 	await expectNoSidewaysScroll(page, 'Settings → Sound and speaking with How strict');
 });

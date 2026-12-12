@@ -3,7 +3,14 @@
 // still filter by workspace themselves.
 
 import type { StudyEvent } from '#lib/events/index.ts';
-import { CARD_KINDS, type ReviewEvent, type ReviewGrade, type ReviewMeta, type ReviewPayload, type StudyCardKind } from './types';
+import {
+	CARD_KINDS,
+	type ReviewEvent,
+	type ReviewGrade,
+	type ReviewMeta,
+	type ReviewPayload,
+	type StudyCardKind
+} from './types';
 
 function isCount(value: unknown): value is number {
 	return typeof value === 'number' && Number.isInteger(value) && value >= 0;
@@ -47,9 +54,7 @@ export function parseReviewPayload(payload: unknown): ReviewPayload | null {
 	if (typeof grade !== 'number' || !Number.isInteger(grade) || grade < 1 || grade > 4) {
 		return null;
 	}
-	const realMode: StudyCardKind = CARD_KINDS.includes(mode as StudyCardKind)
-		? (mode as StudyCardKind)
-		: 'vocab';
+	const realMode: StudyCardKind = CARD_KINDS.includes(mode as StudyCardKind) ? (mode as StudyCardKind) : 'vocab';
 	const parsed: ReviewPayload = { cardId, mode: realMode, grade: grade as ReviewGrade };
 	const parsedMeta = parseMeta(meta);
 	if (parsedMeta !== undefined) parsed.meta = parsedMeta;

@@ -6,8 +6,14 @@ import type { ReadingPitch } from '#lib/pitch/answer.ts';
 import type { FlowItem } from '../session/cardFlow';
 
 const { getEntryPitch, entryPicture } = vi.hoisted(() => ({ getEntryPitch: vi.fn(), entryPicture: vi.fn() }));
-vi.mock('#lib/api/pitch.ts', async (original) => ({ ...(await original<typeof import('#lib/api/pitch.ts')>()), getEntryPitch }));
-vi.mock('#lib/api/images.ts', async (original) => ({ ...(await original<typeof import('#lib/api/images.ts')>()), entryPicture }));
+vi.mock('#lib/api/pitch.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/pitch.ts')>()),
+	getEntryPitch
+}));
+vi.mock('#lib/api/images.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/images.ts')>()),
+	entryPicture
+}));
 vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import VocabCard from '../cards/VocabCard.svelte';
@@ -39,7 +45,13 @@ function setup(revealed: boolean, settings: Record<string, unknown> = {}) {
 	updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
 	return render(CardHarness, {
 		context: ctx.context,
-		props: { card: VocabCard, cardProps: { item, entry, revealed, onDone: vi.fn() }, hintPlan: { always: [], onRequest: [] }, done: revealed, onhints: () => {} }
+		props: {
+			card: VocabCard,
+			cardProps: { item, entry, revealed, onDone: vi.fn() },
+			hintPlan: { always: [], onRequest: [] },
+			done: revealed,
+			onhints: () => {}
+		}
 	});
 }
 

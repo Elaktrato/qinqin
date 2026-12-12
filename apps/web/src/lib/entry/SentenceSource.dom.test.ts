@@ -28,7 +28,16 @@ describe('SentenceSource (#280)', () => {
 	});
 
 	it('replaces the user number on the entry page', () => {
-		const own: Sentence = { id: 3, entryId: 1, sourcePack: '', userId: 4, hanzi: '书上的句子。', pinyin: '', translation: '', source };
+		const own: Sentence = {
+			id: 3,
+			entryId: 1,
+			sourcePack: '',
+			userId: 4,
+			hanzi: '书上的句子。',
+			pinyin: '',
+			translation: '',
+			source
+		};
 		const { container } = render(Sentences, { sentences: [own], language: 'zh' });
 		expect(screen.getByRole('link', { name: 'From Book five, chapter 3' })).toBeTruthy();
 		expect(container.textContent).not.toContain('#4');

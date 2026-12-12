@@ -34,7 +34,9 @@
 <AuthScreen title={t('auth.forced.mfaTitle')} sub={t('auth.forced.mfaIntro')} logo>
 	<TwoFactorSetup {options} forced onfinished={finished} />
 	<div class="out">
-		<Button variant="plain" tone="muted" onclick={() => app.auth.logout()}>{t('auth.forced.signOutInstead')}</Button>
+		<Button variant="plain" tone="muted" onclick={() => app.auth.logout()}>
+			{t('auth.forced.signOutInstead')}
+		</Button>
 	</div>
 </AuthScreen>
 

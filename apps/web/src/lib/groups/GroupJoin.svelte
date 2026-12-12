@@ -11,7 +11,11 @@
 	import { Button, Field, Sheet } from '#lib/ui/index.ts';
 	import { joinToken } from './rules';
 
-	let { open = $bindable(false), code = $bindable(''), onjoined }: { open?: boolean; code?: string; onjoined: (name: string) => void } = $props();
+	let {
+		open = $bindable(false),
+		code = $bindable(''),
+		onjoined
+	}: { open?: boolean; code?: string; onjoined: (name: string) => void } = $props();
 
 	let found = $state<{ token: string; name: string; description: string } | null>(null);
 	let busy = $state(false);
@@ -68,15 +72,24 @@
 <Sheet bind:open label={t('groups.join.title')} title={t('groups.join.title')}>
 	<form class="join" onsubmit={submit}>
 		<p class="quiet">{t('groups.join.how')}</p>
-		<Field label={t('groups.join.code')} bind:value={code} error={error} autocomplete="off" spellcheck="false" autocapitalize="off"
-			oninput={() => (found = null)} />
+		<Field
+			label={t('groups.join.code')}
+			bind:value={code}
+			{error}
+			autocomplete="off"
+			spellcheck="false"
+			autocapitalize="off"
+			oninput={() => (found = null)}
+		/>
 		{#if found}
 			<div class="found">
 				<p class="name">{found.name}</p>
 				{#if found.description}<p class="quiet">{found.description}</p>{/if}
 				<p class="quiet">{t('groups.join.privacy')}</p>
 			</div>
-			<Button type="submit" variant="primary" wide {busy}>{t('groups.join.submitNamed', { name: found.name })}</Button>
+			<Button type="submit" variant="primary" wide {busy}>
+				{t('groups.join.submitNamed', { name: found.name })}
+			</Button>
 		{:else}
 			<Button type="submit" variant="primary" wide {busy}>{t('groups.join.check')}</Button>
 		{/if}

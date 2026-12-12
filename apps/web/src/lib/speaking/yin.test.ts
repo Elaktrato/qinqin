@@ -33,7 +33,11 @@ describe('trackPitch (YIN)', () => {
 	}
 
 	it('does not jump an octave when the 2nd harmonic is stronger than the fundamental', () => {
-		const frames = inside(trackPitch(tone({ sampleRate: RATE, seconds: 0.5, f0: 150, harmonics: [0.4, 1, 0.6, 0.3] }), RATE), 0, 0.5);
+		const frames = inside(
+			trackPitch(tone({ sampleRate: RATE, seconds: 0.5, f0: 150, harmonics: [0.4, 1, 0.6, 0.3] }), RATE),
+			0,
+			0.5
+		);
 		for (const f of frames) expect(Math.abs((f.hz ?? 0) - 150)).toBeLessThan(3);
 	});
 
@@ -46,7 +50,11 @@ describe('trackPitch (YIN)', () => {
 	});
 
 	it('follows a falling glide over an octave (a 4th tone)', () => {
-		const frames = inside(trackPitch(tone({ sampleRate: RATE, seconds: 0.4, f0: (t) => hz(300, (-12 * t) / 0.4) }), RATE), 0, 0.4);
+		const frames = inside(
+			trackPitch(tone({ sampleRate: RATE, seconds: 0.4, f0: (t) => hz(300, (-12 * t) / 0.4) }), RATE),
+			0,
+			0.4
+		);
 		const first = frames[0].hz ?? 0;
 		const last = frames[frames.length - 1].hz ?? 0;
 		expect(first).toBeGreaterThan(last * 1.6);
@@ -80,7 +88,11 @@ describe('trackPitch (YIN)', () => {
 	it('returns no frames for a signal shorter than one window, and honours a narrower range', () => {
 		expect(trackPitch(new Float32Array(100), RATE)).toEqual([]);
 		// 480 Hz is outside 60–300 Hz: whatever is found is not 480 Hz.
-		const frames = inside(trackPitch(tone({ sampleRate: RATE, seconds: 0.4, f0: 480 }), RATE, { maxHz: 300 }), 0, 0.4);
+		const frames = inside(
+			trackPitch(tone({ sampleRate: RATE, seconds: 0.4, f0: 480 }), RATE, { maxHz: 300 }),
+			0,
+			0.4
+		);
 		for (const f of frames) expect(Math.abs((f.hz ?? 0) - 480)).toBeGreaterThan(20);
 	});
 });

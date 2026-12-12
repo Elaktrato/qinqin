@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createMicrophone, microphoneProblem, queryMicrophone, type MediaRecorderLike, type MicrophoneDeps, type MicrophoneState } from './microphone';
+import {
+	createMicrophone,
+	microphoneProblem,
+	queryMicrophone,
+	type MediaRecorderLike,
+	type MicrophoneDeps,
+	type MicrophoneState
+} from './microphone';
 import { fakeMicrophone } from '#lib/testing/fakeMicrophone.ts';
 
 function domError(name: string): Error {
@@ -67,14 +74,26 @@ describe('microphoneProblem', () => {
 describe('queryMicrophone', () => {
 	it('reads the permission without asking', async () => {
 		const query = vi.fn(async () => ({ state: 'denied' }));
-		expect(await queryMicrophone({ secure: true, getUserMedia: async () => ({}) as MediaStream, permissions: { query } })).toBe('denied');
+		expect(
+			await queryMicrophone({
+				secure: true,
+				getUserMedia: async () => ({}) as MediaStream,
+				permissions: { query }
+			})
+		).toBe('denied');
 		expect(query).toHaveBeenCalledWith({ name: 'microphone' });
 	});
 
 	it('is unknown where the browser cannot say, and says when it cannot work at all', async () => {
 		const g = async () => ({}) as MediaStream;
 		expect(await queryMicrophone({ secure: true, getUserMedia: g })).toBe('unknown');
-		expect(await queryMicrophone({ secure: true, getUserMedia: g, permissions: { query: async () => Promise.reject(new TypeError()) } })).toBe('unknown');
+		expect(
+			await queryMicrophone({
+				secure: true,
+				getUserMedia: g,
+				permissions: { query: async () => Promise.reject(new TypeError()) }
+			})
+		).toBe('unknown');
 		expect(await queryMicrophone({ secure: false, getUserMedia: g })).toBe('insecure');
 		expect(await queryMicrophone({ secure: true })).toBe('unsupported');
 	});
@@ -85,7 +104,9 @@ describe('createMicrophone', () => {
 		const { mic, deps, tracks, states } = setup();
 		expect(mic.state).toEqual({ kind: 'idle' });
 		await mic.start();
-		expect(deps.getUserMedia).toHaveBeenCalledWith({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+		expect(deps.getUserMedia).toHaveBeenCalledWith({
+			audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+		});
 		expect(mic.state.kind).toBe('recording');
 		const take = await mic.stop();
 		expect(take.sampleRate).toBe(16000);

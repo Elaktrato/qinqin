@@ -61,7 +61,7 @@ describe('addonFetch', () => {
 		expect(new Headers(base.mock.calls[0][1]?.headers).get('authorization')).toBe('Bearer qq_pat_x');
 	});
 
-	it('drops the web app\'s session header: the add-on has no cookie session, and CORS would refuse it (#377)', async () => {
+	it("drops the web app's session header: the add-on has no cookie session, and CORS would refuse it (#377)", async () => {
 		const base = vi.fn(async (_url: string, _init?: RequestInit) => ok());
 		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
 		await f('/api/workspaces', { headers: { 'x-qinqin-csrf': '-', 'X-Qinqin-Csrf': 'a'.repeat(64) } });
@@ -88,10 +88,24 @@ describe('addonFetch', () => {
 	});
 
 	// #504: the lookup popup's pitch-accent lines (EntryPitch → getEntryPitch) reach the server with the token.
-	it('sends the popup\'s pitch request to the server and hands back its answer', async () => {
-		const answer = { pitch: [{ reading: 'はし', morae: ['は', 'し'], accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }], source: { packId: 'p', name: 'P', license: 'CC0-1.0' } }] };
-		const base = vi.fn(async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(answer), { status: 200 }));
-		vi.stubGlobal('fetch', addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' })));
+	it("sends the popup's pitch request to the server and hands back its answer", async () => {
+		const answer = {
+			pitch: [
+				{
+					reading: 'はし',
+					morae: ['は', 'し'],
+					accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }],
+					source: { packId: 'p', name: 'P', license: 'CC0-1.0' }
+				}
+			]
+		};
+		const base = vi.fn(
+			async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(answer), { status: 200 })
+		);
+		vi.stubGlobal(
+			'fetch',
+			addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }))
+		);
 		try {
 			const pitch = await getEntryPitch(12);
 			expect(base).toHaveBeenCalledTimes(1);

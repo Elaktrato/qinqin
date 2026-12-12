@@ -38,7 +38,13 @@ function history(seed: number): ReviewEvent[] {
 
 const CLOCKS: [string, StudyClock][] = [
 	['identity', IDENTITY_CLOCK],
-	['vacation', clockFromRuns([{ a: T0 + 20 * DAY, n: 5 }, { a: T0 + 60 * DAY, n: 3 }])]
+	[
+		'vacation',
+		clockFromRuns([
+			{ a: T0 + 20 * DAY, n: 5 },
+			{ a: T0 + 60 * DAY, n: 3 }
+		])
+	]
 ];
 
 describe('scheduleTimeline', () => {

@@ -171,7 +171,12 @@ export interface SharedImportSource {
  * part of the plan (the deck row among it) plans from the link the first attempt started from, so a word that
  * never arrived is added, not taken for one the learner took out.
  */
-export function planSharedImport(preview: SharedImportSource, raw: ImportData, now: Date, opts: { previous?: SharedLink | null } = {}): ImportPlan {
+export function planSharedImport(
+	preview: SharedImportSource,
+	raw: ImportData,
+	now: Date,
+	opts: { previous?: SharedLink | null } = {}
+): ImportPlan {
 	const deckId = sharedDeckId(preview.deck.sourceId);
 	const existing = raw.decks.find((d) => d.id === deckId) ?? null;
 	const storedExtra = extraOf(raw, 'decks', deckId);
@@ -193,13 +198,29 @@ export function planSharedImport(preview: SharedImportSource, raw: ImportData, n
 	for (const w of preview.words) if (w.entryId !== null && !firstWord.has(w.entryId)) firstWord.set(w.entryId, w);
 	const items: AddItem[] = merge.added.map((e) => {
 		const w = firstWord.get(e)!;
-		return { entryId: e, written: w.written, ...(w.reading ? { reading: w.reading } : {}), ...(w.character ? { entryKind: 'character' as const } : {}) };
+		return {
+			entryId: e,
+			written: w.written,
+			...(w.reading ? { reading: w.reading } : {}),
+			...(w.character ? { entryKind: 'character' as const } : {})
+		};
 	});
 	const target = { id: deckId, name: existing?.name ?? preview.deck.name };
-	const plan = planAddToDeck({ items, target, existingDeck: existing, rawCards: raw.cards, unreadable: raw.unreadable, now });
+	const plan = planAddToDeck({
+		items,
+		target,
+		existingDeck: existing,
+		rawCards: raw.cards,
+		unreadable: raw.unreadable,
+		now
+	});
 	const writes: StudyWrite[] = [];
 	const cardTypes = cleanCardTypes(preview.deck.cardTypes) as OptInKind[];
-	if (raw.deckSettings?.[deckId] === undefined && cardTypes.length > 0 && !raw.unreadable.has(studyKey('deckSettings', deckId))) {
+	if (
+		raw.deckSettings?.[deckId] === undefined &&
+		cardTypes.length > 0 &&
+		!raw.unreadable.has(studyKey('deckSettings', deckId))
+	) {
 		const w = studyWrite(raw, 'deckSettings', settingsRow({ deckId, cardTypes, extra: {} }));
 		if (w !== null) writes.push(w);
 	}

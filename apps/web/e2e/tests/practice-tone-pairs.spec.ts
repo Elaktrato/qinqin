@@ -31,7 +31,9 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 
 	// Practice is in the Study place of a Chinese workspace (#356).
 	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
-	await expect(page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })).toBeVisible();
+	await expect(
+		page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })
+	).toBeVisible();
 	await page.goBack();
 
 	await page.getByRole('link', { name: /^Tone pairs/ }).click();
@@ -61,9 +63,16 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 
 	// The three answers reached the server and count as activity of the drill.
 	await expect
-		.poll(async () => (await learner.api.events(learner.workspaces.zh)).filter((e) => e.type === 'drill.tone-pairs').map((e) => (e.payload as { item: string }).item).sort())
+		.poll(async () =>
+			(await learner.api.events(learner.workspaces.zh))
+				.filter((e) => e.type === 'drill.tone-pairs')
+				.map((e) => (e.payload as { item: string }).item)
+				.sort()
+		)
 		.toEqual(['1-2', '2-2', '3-3']);
-	const activity = await learner.api.get<{ sources: { type: string }[]; cells: { type: string; points: number }[] }>('/api/stats/activity');
+	const activity = await learner.api.get<{ sources: { type: string }[]; cells: { type: string; points: number }[] }>(
+		'/api/stats/activity'
+	);
 	expect(activity.sources.map((s) => s.type)).toContain('drill.tone-pairs');
 	expect(activity.cells.filter((c) => c.type === 'drill.tone-pairs').reduce((n, c) => n + c.points, 0)).toBe(3);
 
@@ -81,9 +90,15 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 
 	// The drill is a goal choice (the goal sheet, #363) and a source of the heatmap.
 	await page.goto('/stats/goals');
-	await page.getByRole('button', { name: 'Add a goal' }).or(page.getByRole('button', { name: 'Set a daily goal' })).first().click();
+	await page
+		.getByRole('button', { name: 'Add a goal' })
+		.or(page.getByRole('button', { name: 'Set a daily goal' }))
+		.first()
+		.click();
 	await expect(page.getByRole('dialog').getByRole('radio', { name: 'Tone pairs' })).toHaveCount(1);
 	// The weekly summary has an activity row for it.
 	await page.goto('/stats/week');
-	await expect(page.getByRole('region', { name: 'Your week' }).getByText('Tone pairs', { exact: true })).toBeVisible();
+	await expect(
+		page.getByRole('region', { name: 'Your week' }).getByText('Tone pairs', { exact: true })
+	).toBeVisible();
 });

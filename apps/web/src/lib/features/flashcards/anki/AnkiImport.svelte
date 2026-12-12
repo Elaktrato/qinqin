@@ -37,7 +37,8 @@
 		if (ws === null) return;
 		void getStudyData(session.study, ws).then(
 			(data) => {
-				if (workspaceId === ws) decks = data.decks.filter((d) => d.id !== GENERAL_DECK_ID).map((d) => ({ id: d.id, name: d.name }));
+				if (workspaceId === ws)
+					decks = data.decks.filter((d) => d.id !== GENERAL_DECK_ID).map((d) => ({ id: d.id, name: d.name }));
 			},
 			() => undefined
 		);
@@ -123,8 +124,14 @@
 		<SectionHeading id="anki-done" text={t('flashcards.anki.doneTitle')} />
 		<div role="status">
 			<Row label={t('flashcards.anki.doneCreated')} value={String(result.cardsCreated)} />
-			{#if result.cardsJoined > 0}<Row label={t('flashcards.anki.doneJoined')} value={String(result.cardsJoined)} />{/if}
-			{#if result.cardsAlready > 0}<Row label={t('flashcards.anki.doneAlready')} value={String(result.cardsAlready)} />{/if}
+			{#if result.cardsJoined > 0}<Row
+					label={t('flashcards.anki.doneJoined')}
+					value={String(result.cardsJoined)}
+				/>{/if}
+			{#if result.cardsAlready > 0}<Row
+					label={t('flashcards.anki.doneAlready')}
+					value={String(result.cardsAlready)}
+				/>{/if}
 			<Row label={t('flashcards.anki.doneReviews')} value={String(result.reviewsAdded)} />
 		</div>
 		<div class="dock">
@@ -153,8 +160,12 @@
 					<p class="words">{preview.unmatched.map((u) => u.written).join('、')}</p>
 				</details>
 			{/if}
-			{#if c.withoutHistory > 0}<p class="small muted">{t('flashcards.anki.withoutHistory', { count: c.withoutHistory })}</p>{/if}
-			{#if c.otherCards > 0}<p class="small muted">{t('flashcards.anki.otherCards', { count: c.otherCards })}</p>{/if}
+			{#if c.withoutHistory > 0}<p class="small muted">
+					{t('flashcards.anki.withoutHistory', { count: c.withoutHistory })}
+				</p>{/if}
+			{#if c.otherCards > 0}<p class="small muted">
+					{t('flashcards.anki.otherCards', { count: c.otherCards })}
+				</p>{/if}
 			{#if c.media > 0}<p class="small muted">{t('flashcards.anki.media', { count: c.media })}</p>{/if}
 		</section>
 
@@ -178,23 +189,40 @@
 							value={String(m.reading)}
 							options={[{ value: '-1', label: t('flashcards.anki.noReading') }, ...opts.written]}
 							disabled={busy !== ''}
-							onchange={(e: Event) => remap(nt.id, 'reading', (e.currentTarget as HTMLSelectElement).value)}
+							onchange={(e: Event) =>
+								remap(nt.id, 'reading', (e.currentTarget as HTMLSelectElement).value)}
 						/>
 					{/if}
 				</div>
-				{#if sampleWord(nt, m) !== ''}<p class="small">{t('flashcards.anki.sample', { word: sampleWord(nt, m) })}</p>{/if}
+				{#if sampleWord(nt, m) !== ''}<p class="small">
+						{t('flashcards.anki.sample', { word: sampleWord(nt, m) })}
+					</p>{/if}
 			</section>
 		{/each}
 
 		<section class="into">
-			<Select label={t('flashcards.anki.into')} bind:value={deck} options={deckOptions} disabled={busy !== ''} onchange={() => void read()} />
+			<Select
+				label={t('flashcards.anki.into')}
+				bind:value={deck}
+				options={deckOptions}
+				disabled={busy !== ''}
+				onchange={() => void read()}
+			/>
 			{#if deck === 'anki' && preview.decks.length > 0}
 				<p class="small muted">{preview.decks.map((d) => d.name).join(' · ')}</p>
 			{/if}
 		</section>
 		<div class="dock">
-			<Button variant="primary" wide busy={busy === 'importing'} disabled={busy !== '' || c.matched === 0} onclick={() => void importNow()}>
-				{busy === 'importing' ? t('flashcards.anki.importing') : t('flashcards.anki.import', { count: c.matched })}
+			<Button
+				variant="primary"
+				wide
+				busy={busy === 'importing'}
+				disabled={busy !== '' || c.matched === 0}
+				onclick={() => void importNow()}
+			>
+				{busy === 'importing'
+					? t('flashcards.anki.importing')
+					: t('flashcards.anki.import', { count: c.matched })}
 			</Button>
 		</div>
 	{/if}

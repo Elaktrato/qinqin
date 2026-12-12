@@ -8,15 +8,16 @@ import type { MfaState } from './mfaView';
 import { relativeTime } from './sessionsView';
 
 export type PasskeySection =
-	| { kind: 'unsupported'; text: string }
-	| { kind: 'unavailable'; text: string }
-	| { kind: 'ready'; canAdd: boolean };
+	{ kind: 'unsupported'; text: string } | { kind: 'unavailable'; text: string } | { kind: 'ready'; canAdd: boolean };
 
 /** Where the section stands: this browser, this server, the limit. */
 export function passkeySection(list: PasskeyList, browserCanUse: boolean): PasskeySection {
 	if (!browserCanUse) return { kind: 'unsupported', text: t('account.passkeys.unsupported') };
 	if (!list.available) {
-		const text = list.reason === 'ip_address' || list.reason === 'not_a_domain' ? t('account.passkeys.needsDomain') : t('account.passkeys.needsHttps');
+		const text =
+			list.reason === 'ip_address' || list.reason === 'not_a_domain'
+				? t('account.passkeys.needsDomain')
+				: t('account.passkeys.needsHttps');
 		return { kind: 'unavailable', text };
 	}
 	return { kind: 'ready', canAdd: list.passkeys.length < list.max };
@@ -39,7 +40,9 @@ export function passkeyRows(list: readonly PasskeyDto[], now: Date, tz?: string)
 		created: t('account.passkeys.created', {
 			date: formatDate(new Date(p.createdAt), { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz })
 		}),
-		lastUsed: p.lastUsedAt ? t('account.passkeys.lastUsed', { when: relativeTime(p.lastUsedAt, now, tz) }) : t('account.passkeys.neverUsed')
+		lastUsed: p.lastUsedAt
+			? t('account.passkeys.lastUsed', { when: relativeTime(p.lastUsedAt, now, tz) })
+			: t('account.passkeys.neverUsed')
 	}));
 }
 

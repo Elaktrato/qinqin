@@ -13,12 +13,23 @@ import {
 import type { ReviewEvent } from '#lib/studycore/types.ts';
 
 function review(cardId: string, grade: number, ts: string): ReviewEvent {
-	return { id: `${cardId}-${ts}`, workspaceId: 1, device: 'd', ts, type: 'review', payload: { cardId, mode: 'vocab', grade: grade as 1 } };
+	return {
+		id: `${cardId}-${ts}`,
+		workspaceId: 1,
+		device: 'd',
+		ts,
+		type: 'review',
+		payload: { cardId, mode: 'vocab', grade: grade as 1 }
+	};
 }
 
 describe('cardStarterReviews', () => {
 	it('keeps only the card own reviews, as {at, grade}', () => {
-		const events = [review('a', 3, '2026-03-01T09:00:00Z'), review('b', 1, '2026-03-01T09:00:00Z'), review('a', 2, '2026-03-02T09:00:00Z')];
+		const events = [
+			review('a', 3, '2026-03-01T09:00:00Z'),
+			review('b', 1, '2026-03-01T09:00:00Z'),
+			review('a', 2, '2026-03-02T09:00:00Z')
+		];
 		expect(cardStarterReviews('a', events)).toEqual([
 			{ at: '2026-03-01T09:00:00Z', grade: 3 },
 			{ at: '2026-03-02T09:00:00Z', grade: 2 }
@@ -49,8 +60,14 @@ describe('starter settings', () => {
 		expect(readStarterSettings({ starter: 'yes' })).toEqual({ enabled: false, scope: 'base' });
 	});
 	it('reads valid members and ignores the rest', () => {
-		expect(readStarterSettings({ starter: { enabled: true, scope: 'all' } })).toEqual({ enabled: true, scope: 'all' });
-		expect(readStarterSettings({ starter: { enabled: 'x', scope: 'everything' } })).toEqual({ enabled: false, scope: 'base' });
+		expect(readStarterSettings({ starter: { enabled: true, scope: 'all' } })).toEqual({
+			enabled: true,
+			scope: 'all'
+		});
+		expect(readStarterSettings({ starter: { enabled: 'x', scope: 'everything' } })).toEqual({
+			enabled: false,
+			scope: 'base'
+		});
 	});
 	it('patches one member', () => {
 		expect(starterPatch({ enabled: true })).toEqual({ starter: { enabled: true } });
@@ -75,26 +92,50 @@ describe('starterFront', () => {
 		]
 	};
 	it('stage 1 shows the romaji only', () => {
-		expect(starterFront('ja', 1, { usuallyKana: false }, entry)).toEqual({ main: 'ringo', mainLang: 'ja-Latn', annotation: null, annotationLang: null, placement: null });
+		expect(starterFront('ja', 1, { usuallyKana: false }, entry)).toEqual({
+			main: 'ringo',
+			mainLang: 'ja-Latn',
+			annotation: null,
+			annotationLang: null,
+			placement: null
+		});
 	});
 	it('stage 2 shows kana with romaji', () => {
-		expect(starterFront('ja', 2, { usuallyKana: false }, entry)).toMatchObject({ main: 'りんご', annotation: 'ringo' });
+		expect(starterFront('ja', 2, { usuallyKana: false }, entry)).toMatchObject({
+			main: 'りんご',
+			annotation: 'ringo'
+		});
 	});
 	it('stage 5 shows the word with kana above', () => {
-		expect(starterFront('ja', 5, { usuallyKana: false }, entry)).toMatchObject({ main: '林檎', annotation: 'りんご', placement: 'above' });
+		expect(starterFront('ja', 5, { usuallyKana: false }, entry)).toMatchObject({
+			main: '林檎',
+			annotation: 'りんご',
+			placement: 'above'
+		});
 	});
 	it('stage 2 puts the romaji below the kana', () => {
 		expect(starterFront('ja', 2, { usuallyKana: false }, entry)).toMatchObject({ placement: 'below' });
 	});
 	it('drops an annotation equal to the main text (a loanword at stage 5)', () => {
 		const coffee = { language: 'ja', written: 'コーヒー', readings: [{ type: 'kana', value: 'コーヒー' }] };
-		expect(starterFront('ja', 5, { usuallyKana: false }, coffee)).toMatchObject({ main: 'コーヒー', annotation: null, placement: null });
+		expect(starterFront('ja', 5, { usuallyKana: false }, coffee)).toMatchObject({
+			main: 'コーヒー',
+			annotation: null,
+			placement: null
+		});
 	});
 	it('a usually-kana word at its normal card shows its kana', () => {
 		expect(starterFront('ja', 4, { usuallyKana: true }, entry)).toMatchObject({ main: 'りんご', annotation: null });
 	});
 	it('a loanword keeps its katakana', () => {
-		const coffee = { language: 'ja', written: 'コーヒー', readings: [{ type: 'kana', value: 'コーヒー' }, { type: 'romaji', value: 'kōhī' }] };
+		const coffee = {
+			language: 'ja',
+			written: 'コーヒー',
+			readings: [
+				{ type: 'kana', value: 'コーヒー' },
+				{ type: 'romaji', value: 'kōhī' }
+			]
+		};
 		expect(starterFront('ja', 3, { usuallyKana: false }, coffee)).toMatchObject({ main: 'コーヒー' });
 	});
 	it('the normal card has no front of its own', () => {
@@ -106,21 +147,41 @@ describe('starterFront', () => {
 	});
 	it('Chinese stage 1 shows pinyin, stage 2 hanzi with pinyin', () => {
 		const zh = { language: 'zh', written: '苹果', readings: [{ type: 'pinyin', value: 'píngguǒ' }] };
-		expect(starterFront('zh', 1, { usuallyKana: false }, zh)).toMatchObject({ main: 'píngguǒ', mainLang: 'zh-Latn-pinyin' });
-		expect(starterFront('zh', 2, { usuallyKana: false }, zh)).toMatchObject({ main: '苹果', annotation: 'píngguǒ', annotationLang: 'zh-Latn-pinyin' });
+		expect(starterFront('zh', 1, { usuallyKana: false }, zh)).toMatchObject({
+			main: 'píngguǒ',
+			mainLang: 'zh-Latn-pinyin'
+		});
+		expect(starterFront('zh', 2, { usuallyKana: false }, zh)).toMatchObject({
+			main: '苹果',
+			annotation: 'píngguǒ',
+			annotationLang: 'zh-Latn-pinyin'
+		});
 	});
 });
 
 describe('stageNote', () => {
 	const plain = { usuallyKana: false };
 	it('names what a Japanese stage adds', () => {
-		expect([1, 2, 3, 4, 5, 6].map((s) => stageNote('ja', s, plain))).toEqual([null, 'kana', 'noRomaji', 'pictureHint', 'kanji', 'normal']);
+		expect([1, 2, 3, 4, 5, 6].map((s) => stageNote('ja', s, plain))).toEqual([
+			null,
+			'kana',
+			'noRomaji',
+			'pictureHint',
+			'kanji',
+			'normal'
+		]);
 	});
 	it('says katakana for a loanword', () => {
 		expect(stageNote('ja', 2, plain, { katakana: true })).toBe('katakana');
 	});
 	it('names what a Chinese stage adds', () => {
-		expect([1, 2, 3, 4, 5].map((s) => stageNote('zh', s, plain))).toEqual([null, 'hanzi', 'pictureHint', 'noPinyin', 'normal']);
+		expect([1, 2, 3, 4, 5].map((s) => stageNote('zh', s, plain))).toEqual([
+			null,
+			'hanzi',
+			'pictureHint',
+			'noPinyin',
+			'normal'
+		]);
 	});
 	it('a usually-kana word reaches its normal card at stage 4', () => {
 		expect(stageNote('ja', 4, { usuallyKana: true })).toBe('normal');
@@ -128,7 +189,14 @@ describe('stageNote', () => {
 });
 
 describe('Starter mode and hidden romanisation (#284)', () => {
-	const ja = { language: 'ja', written: '林檎', readings: [{ type: 'kana', value: 'りんご' }, { type: 'romaji', value: 'ringo' }] };
+	const ja = {
+		language: 'ja',
+		written: '林檎',
+		readings: [
+			{ type: 'kana', value: 'りんご' },
+			{ type: 'romaji', value: 'ringo' }
+		]
+	};
 	const zh = {
 		language: 'zh',
 		written: '苹果',
@@ -143,9 +211,19 @@ describe('Starter mode and hidden romanisation (#284)', () => {
 	const word = { usuallyKana: false };
 
 	it('Japanese with romaji hidden starts at the kana, with no romaji under it', () => {
-		expect(starterFront('ja', 1, word, ja, { shows: noRomaji })).toMatchObject({ main: 'りんご', annotation: null, placement: null });
-		expect(starterFront('ja', 2, word, ja, { shows: noRomaji })).toMatchObject({ main: 'りんご', annotation: null });
-		expect(starterFront('ja', 5, word, ja, { shows: noRomaji })).toMatchObject({ main: '林檎', annotation: 'りんご' });
+		expect(starterFront('ja', 1, word, ja, { shows: noRomaji })).toMatchObject({
+			main: 'りんご',
+			annotation: null,
+			placement: null
+		});
+		expect(starterFront('ja', 2, word, ja, { shows: noRomaji })).toMatchObject({
+			main: 'りんご',
+			annotation: null
+		});
+		expect(starterFront('ja', 5, word, ja, { shows: noRomaji })).toMatchObject({
+			main: '林檎',
+			annotation: 'りんご'
+		});
 	});
 
 	it('Chinese with pinyin and bopomofo hidden: no pinyin stage, the characters from the start', () => {
@@ -155,7 +233,11 @@ describe('Starter mode and hidden romanisation (#284)', () => {
 
 	it('Chinese with only pinyin hidden: bopomofo stands in for it', () => {
 		expect(starterFront('zh', 1, word, zh, { shows: noPinyin })).toMatchObject({ main: 'ㄆㄧㄥˊ ㄍㄨㄛˇ' });
-		expect(starterFront('zh', 2, word, zh, { shows: noPinyin })).toMatchObject({ main: '苹果', annotation: 'ㄆㄧㄥˊ ㄍㄨㄛˇ', placement: 'above' });
+		expect(starterFront('zh', 2, word, zh, { shows: noPinyin })).toMatchObject({
+			main: '苹果',
+			annotation: 'ㄆㄧㄥˊ ㄍㄨㄛˇ',
+			placement: 'above'
+		});
 	});
 
 	it('no "now in kana" or "the romaji are gone" note with romaji hidden', () => {

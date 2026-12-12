@@ -25,15 +25,22 @@ async function tapWater(page: Page, bookId: number) {
 	return sheet;
 }
 
-async function sentenceCards(learner: Learner, entryId: number): Promise<{ sentenceId: number | null; deletedAt: string | null }[]> {
-	const page = await learner.api.get<{ collections: { cards: { kind: string; entryId: number; sentenceId: number | null; deletedAt: string | null }[] } }>(
-		`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`
-	);
+async function sentenceCards(
+	learner: Learner,
+	entryId: number
+): Promise<{ sentenceId: number | null; deletedAt: string | null }[]> {
+	const page = await learner.api.get<{
+		collections: {
+			cards: { kind: string; entryId: number; sentenceId: number | null; deletedAt: string | null }[];
+		};
+	}>(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`);
 	return page.collections.cards.filter((c) => c.kind === 'sentence' && c.entryId === entryId);
 }
 
 async function ownSentences(learner: Learner, entryId: number): Promise<{ id: number; hanzi: string }[]> {
-	const entry = await learner.api.get<{ sentences: { id: number; hanzi: string; userId: number | null }[] }>(`/api/entries/${entryId}`);
+	const entry = await learner.api.get<{ sentences: { id: number; hanzi: string; userId: number | null }[] }>(
+		`/api/entries/${entryId}`
+	);
 	return entry.sentences.filter((s) => s.userId !== null);
 }
 
@@ -50,7 +57,11 @@ test('a studied word saves its book sentence as a card, and the entry page remov
 
 	const saved = await ownSentences(learner, entryId);
 	expect(saved.map((s) => s.hanzi)).toEqual([SENTENCE]);
-	await expect.poll(async () => (await sentenceCards(learner, entryId)).filter((c) => c.deletedAt === null).map((c) => c.sentenceId)).toEqual([saved[0].id]);
+	await expect
+		.poll(async () =>
+			(await sentenceCards(learner, entryId)).filter((c) => c.deletedAt === null).map((c) => c.sentenceId)
+		)
+		.toEqual([saved[0].id]);
 
 	await page.goto(`/entry/${entryId}`);
 	const remove = page.getByRole('button', { name: 'Remove' });
@@ -59,14 +70,18 @@ test('a studied word saves its book sentence as a card, and the entry page remov
 	await remove.click();
 	await expect(remove).toBeHidden();
 	expect(await ownSentences(learner, entryId)).toEqual([]);
-	await expect.poll(async () => (await sentenceCards(learner, entryId)).filter((c) => c.deletedAt === null)).toEqual([]);
+	await expect
+		.poll(async () => (await sentenceCards(learner, entryId)).filter((c) => c.deletedAt === null))
+		.toEqual([]);
 });
 
 test('the automatic mode saves the sentence when a studied word is looked up', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
 	const entryId = await learner.entryId('ja', '水');
 	const bookId = await addBook(learner, 'ja', '水の本', [SENTENCE]);
-	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.ja}`, { settings: { reader: { saveSentences: true } } });
+	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.ja}`, {
+		settings: { reader: { saveSentences: true } }
+	});
 
 	const sheet = await tapWater(page, bookId);
 	await expect(sheet.getByText('New sentence saved as a card.')).toBeVisible();

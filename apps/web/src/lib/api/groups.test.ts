@@ -4,7 +4,17 @@ import type { AdminGroup, GroupInviteCreated, GroupMember, GroupView, UserGroup 
 
 // docs/contracts/groups/groups.json (replayed against the server by contract_groups_test.go): every answer has
 // exactly the members the client's types read.
-const VIEW: (keyof GroupView)[] = ['id', 'name', 'description', 'locked', 'memberCount', 'admins', 'role', 'status', 'joinedAt'];
+const VIEW: (keyof GroupView)[] = [
+	'id',
+	'name',
+	'description',
+	'locked',
+	'memberCount',
+	'admins',
+	'role',
+	'status',
+	'joinedAt'
+];
 const MEMBER: (keyof GroupMember)[] = ['id', 'username', 'role', 'status', 'joinedAt'];
 const ADMIN_GROUP: (keyof AdminGroup)[] = [
 	'id',
@@ -54,7 +64,13 @@ describe('groups.json answers decode with the client types', () => {
 	});
 	it('the error codes have catalogue text', async () => {
 		const { API_ERROR_KEYS } = await import('./apiErrors');
-		for (const c of [fx.leave_locked, fx.leave_last_group_admin, fx.admin_name_taken, fx.invite_must_expire, fx.join_invalid]) {
+		for (const c of [
+			fx.leave_locked,
+			fx.leave_last_group_admin,
+			fx.admin_name_taken,
+			fx.invite_must_expire,
+			fx.join_invalid
+		]) {
 			expect(API_ERROR_KEYS[c.body.error]).toBeTruthy();
 		}
 	});

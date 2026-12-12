@@ -31,7 +31,12 @@ describe('auditKind', () => {
 describe('auditDays', () => {
 	const now = new Date(2026, 11, 5, 15, 0);
 	const local = (d: number, h: number) => new Date(2026, 11, d, h, 30).toISOString();
-	const events = [ev(5, local(5, 14), 'user_disabled'), ev(4, local(5, 9), 'password_changed'), ev(3, local(4, 18), 'report_created'), ev(2, local(1, 8), 'user_created', null)];
+	const events = [
+		ev(5, local(5, 14), 'user_disabled'),
+		ev(4, local(5, 9), 'password_changed'),
+		ev(3, local(4, 18), 'report_created'),
+		ev(2, local(1, 8), 'user_created', null)
+	];
 
 	it('groups the events by local day, newest first, Today and Yesterday by name', () => {
 		const days = auditDays(events, 'all', now);

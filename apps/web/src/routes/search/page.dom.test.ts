@@ -60,9 +60,9 @@ import Page from './+page.svelte';
 // The session's event log (record 0009): its methods, faked on the class.
 let record!: MockInstance<EventLog['record']>;
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 	vi.spyOn(EventLog.prototype, 'onChange').mockImplementation((() => () => {}) as never);
-	record = vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	record = vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -97,9 +97,7 @@ function entry(id: number, written: string): Entry {
 
 /** setViewport mimics the frame's one switch: the phone by default. */
 function setViewport(phone: boolean): void {
-	const media = phone
-		? PHONE_MEDIA_QUERY
-		: `(min-width: ${FRAME_PHONE_BREAKPOINT}px)`;
+	const media = phone ? PHONE_MEDIA_QUERY : `(min-width: ${FRAME_PHONE_BREAKPOINT}px)`;
 	vi.stubGlobal(
 		'matchMedia',
 		vi.fn((q: string) => ({
@@ -172,9 +170,7 @@ describe('search page', () => {
 
 	it('shows the URL entry even when it is not among the hits, and records that entry', async () => {
 		searchMock.mockResolvedValue([hit(7, '勤奋')]);
-		getEntryMock.mockImplementation(async (id: number) =>
-			id === 9 ? entry(9, '覆') : entry(7, '勤奋')
-		);
+		getEntryMock.mockImplementation(async (id: number) => (id === 9 ? entry(9, '覆') : entry(7, '勤奋')));
 		setUrl('/search?q=cover&e=9');
 		render(Page, { context: ctx.context });
 		const heading = await screen.findByRole('heading', { level: 2, name: '覆' });
@@ -409,9 +405,7 @@ describe('search page', () => {
 		ctx.session.workspaces.set({ list: [], current: null });
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), false);
 		render(Page, { context: ctx.context });
-		expect((screen.getByLabelText('Search entries') as HTMLInputElement).placeholder).toBe(
-			'Loading workspaces…'
-		);
+		expect((screen.getByLabelText('Search entries') as HTMLInputElement).placeholder).toBe('Loading workspaces…');
 	});
 
 	it('disables the search input and says why when there is no workspace', async () => {
@@ -482,7 +476,6 @@ describe('search page', () => {
 		expect(goto).not.toHaveBeenCalled();
 	});
 });
-
 
 describe('the search field and filters (#104)', () => {
 	const schemes = [
@@ -558,9 +551,7 @@ describe('the search field and filters (#104)', () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('button', { name: 'Clear filters' })).toBeTruthy();
 	});
-
 });
-
 
 describe('the search layout switch (#104)', () => {
 	it('uses the frame 720px switch in the CSS and the script', async () => {
@@ -581,23 +572,21 @@ describe('the search layout switch (#104)', () => {
 	});
 });
 
-	it('links the detail not-found state back to the current search URL (#104)', async () => {
-		searchMock.mockResolvedValue([hit(7, '勤奋')]);
-		getEntryMock.mockRejectedValue(new (await import('#lib/api/client.ts')).ApiError(404, 'not found'));
-		setUrl('/search?q=qin&kind=word&e=999');
-		render(Page, { context: ctx.context });
-		expect(await screen.findByRole('heading', { level: 2, name: 'Entry not found' })).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Back to search' }).getAttribute('href')).toBe(
-			'/search?q=qin&kind=word'
-		);
-	});
-
+it('links the detail not-found state back to the current search URL (#104)', async () => {
+	searchMock.mockResolvedValue([hit(7, '勤奋')]);
+	getEntryMock.mockRejectedValue(new (await import('#lib/api/client.ts')).ApiError(404, 'not found'));
+	setUrl('/search?q=qin&kind=word&e=999');
+	render(Page, { context: ctx.context });
+	expect(await screen.findByRole('heading', { level: 2, name: 'Entry not found' })).toBeTruthy();
+	expect(screen.getByRole('link', { name: 'Back to search' }).getAttribute('href')).toBe('/search?q=qin&kind=word');
+});
 
 describe('search page a11y names (#104)', () => {
 	it('names every icon-only button and gives it a tooltip', async () => {
 		render(Page, { context: ctx.context });
-		const iconButtons = [...screen.queryAllByRole('button'), ...screen.getAllByRole('link')]
-			.filter((b) => (b.textContent ?? '').trim() === '');
+		const iconButtons = [...screen.queryAllByRole('button'), ...screen.getAllByRole('link')].filter(
+			(b) => (b.textContent ?? '').trim() === ''
+		);
 		expect(iconButtons.length).toBeGreaterThan(0);
 		for (const button of iconButtons) {
 			expect(button.getAttribute('aria-label')).toBeTruthy();
@@ -634,9 +623,17 @@ describe('the Dictionary views (#361)', () => {
 		setUrl('/search?q=gu');
 		render(Page, { context: ctx.context });
 		const choice = await screen.findByRole('radiogroup', { name: 'Tone' });
-		expect(within(choice).getAllByRole('radio').map((r) => r.textContent?.trim())).toEqual(['All', 'gū', 'gǔ', 'gù']);
+		expect(
+			within(choice)
+				.getAllByRole('radio')
+				.map((r) => r.textContent?.trim())
+		).toEqual(['All', 'gū', 'gǔ', 'gù']);
 		const strip = screen.getByRole('heading', { name: /Characters · 3/ }).closest('section')!;
-		expect(within(strip).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/entry/1', '/entry/2', '/entry/4']);
+		expect(
+			within(strip)
+				.getAllByRole('link')
+				.map((a) => a.getAttribute('href'))
+		).toEqual(['/entry/1', '/entry/2', '/entry/4']);
 		const words = screen.getByRole('list', { name: 'Words' });
 		// 安顾 does not start with gu.
 		expect(within(words).queryByRole('link', { name: /^安顾/ })).toBeNull();
@@ -675,7 +672,9 @@ describe('the Dictionary views (#361)', () => {
 	});
 
 	it('one character that is a part adds the characters built with it, linking to find by parts', async () => {
-		vi.mocked(fetchComponents).mockResolvedValue({ chars: { 故: ['古', '攵'], 姑: ['女', '古'], 古: ['十', '口'] } } as never);
+		vi.mocked(fetchComponents).mockResolvedValue({
+			chars: { 故: ['古', '攵'], 姑: ['女', '古'], 古: ['十', '口'] }
+		} as never);
 		vi.mocked(fetchCharacters).mockResolvedValue({
 			chars: [
 				{ i: 1, c: '故', r: 'gù', m: '' },

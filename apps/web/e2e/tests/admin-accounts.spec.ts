@@ -10,7 +10,11 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('signing an account out everywhere asks for the own password and lands in the activity log', async ({ page, admin, learner }) => {
+test('signing an account out everywhere asks for the own password and lands in the activity log', async ({
+	page,
+	admin,
+	learner
+}) => {
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=users');
 	await expect(page.getByRole('heading', { name: msg('admin.section.users'), level: 1 })).toBeVisible();
@@ -33,7 +37,13 @@ test('signing an account out everywhere asks for the own password and lands in t
 	await expect(page.getByRole('status').filter({ hasText: learner.username })).toBeVisible();
 
 	// The learner's own session is gone.
-	await expect.poll(() => fetch(`${learner.api.base}/api/auth/me`, { headers: { authorization: `Bearer ${learner.api.token}` } }).then((r) => r.status)).toBe(401);
+	await expect
+		.poll(() =>
+			fetch(`${learner.api.base}/api/auth/me`, {
+				headers: { authorization: `Bearer ${learner.api.token}` }
+			}).then((r) => r.status)
+		)
+		.toBe(401);
 
 	await page.goto('/settings?tab=admin&section=audit');
 	await expect(page.getByRole('heading', { name: msg('admin.section.audit'), level: 1 })).toBeVisible();

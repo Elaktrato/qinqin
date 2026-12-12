@@ -29,9 +29,13 @@ beforeEach(() => {
 	server = new StudyServer({ pageSize: 100, now: () => clock });
 	const at = '2026-01-01T00:00:00Z';
 	const meta = { workspaceId: WS, version: 1, updatedAt: at, deletedAt: null };
-	for (let d = 0; d < 5; d++) server.putTyped('decks', { ...deckRow({ id: `deck-${d}`, name: `D${d}`, createdAt: at }), ...meta });
+	for (let d = 0; d < 5; d++)
+		server.putTyped('decks', { ...deckRow({ id: `deck-${d}`, name: `D${d}`, createdAt: at }), ...meta });
 	for (let i = 1; i <= 2000; i++) {
-		server.putTyped('cards', { ...cardRow(build.card({ id: `c-vocab-${i}`, entryId: i, deckIds: ['deck-1'], createdAt: at })), ...meta });
+		server.putTyped('cards', {
+			...cardRow(build.card({ id: `c-vocab-${i}`, entryId: i, deckIds: ['deck-1'], createdAt: at })),
+			...meta
+		});
 	}
 	const events = [];
 	for (let i = 0; i < 3000; i++) {
@@ -45,8 +49,17 @@ beforeEach(() => {
 	};
 	vi.stubGlobal('fetch', vi.fn(server.fetch));
 	ctx = studyContext({ deps: { now: () => clock } });
-	ctx.session.workspaces.set({ list: [{ id: WS, language: 'zh', name: 'w' } as never], current: { id: WS, language: 'zh', name: 'w' } as never });
-	ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }, { id: 'stats', enabled: true }], status: 'ready' });
+	ctx.session.workspaces.set({
+		list: [{ id: WS, language: 'zh', name: 'w' } as never],
+		current: { id: WS, language: 'zh', name: 'w' } as never
+	});
+	ctx.session.features.set({
+		list: [
+			{ id: 'flashcards', enabled: true },
+			{ id: 'stats', enabled: true }
+		],
+		status: 'ready'
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -55,7 +68,9 @@ afterEach(() => {
 
 /** The widgets' loading lines ("Loading activity…", "Loading study data…", ...). */
 const loadingLines = (): number =>
-	[...document.querySelectorAll('[data-widget] *')].filter((el) => el.children.length === 0 && /^\s*Loading\b/.test(el.textContent ?? '')).length;
+	[...document.querySelectorAll('[data-widget] *')].filter(
+		(el) => el.children.length === 0 && /^\s*Loading\b/.test(el.textContent ?? '')
+	).length;
 
 /** Every default widget shows its content (no loading line; the flashcards line and the week are there). */
 const contentShown = (): boolean =>
@@ -98,23 +113,29 @@ const kinds = (requests: readonly string[]): Record<string, number> => {
 
 function report(name: string, v: { requests: string[]; sawLoading: number; beforeContent: number }): void {
 	if (process.env.QINQIN_MEASURE === '1') {
-		process.stdout.write(`\n${name}: ${v.requests.length} requests (${v.beforeContent} before the content), ${v.sawLoading} loading lines seen ${JSON.stringify(kinds(v.requests))}`);
+		process.stdout.write(
+			`\n${name}: ${v.requests.length} requests (${v.beforeContent} before the content), ${v.sawLoading} loading lines seen ${JSON.stringify(kinds(v.requests))}`
+		);
 	}
 }
 
 describe('Home revisited (#290)', () => {
-	it.each([0, 30])('measures a first visit and a revisit after the freshness window (latency %i ms)', async (latency) => {
-		server.latencyMs = latency;
-		const first = await visit();
-		clock += 20_000;
-		const again = await visit();
-		clock += 1_000;
-		const quick = await visit();
-		report(`first visit, ${latency} ms latency`, first);
-		report(`revisit after 20 s, ${latency} ms latency`, again);
-		report(`revisit 1 s later, ${latency} ms latency`, quick);
-		expect(first.requests.length).toBeGreaterThan(0);
-	}, 60_000);
+	it.each([0, 30])(
+		'measures a first visit and a revisit after the freshness window (latency %i ms)',
+		async (latency) => {
+			server.latencyMs = latency;
+			const first = await visit();
+			clock += 20_000;
+			const again = await visit();
+			clock += 1_000;
+			const quick = await visit();
+			report(`first visit, ${latency} ms latency`, first);
+			report(`revisit after 20 s, ${latency} ms latency`, again);
+			report(`revisit 1 s later, ${latency} ms latency`, quick);
+			expect(first.requests.length).toBeGreaterThan(0);
+		},
+		60_000
+	);
 
 	it('a revisit shows every widget with content at its first paint, before any answer, and no loading line', async () => {
 		await visit();
@@ -146,7 +167,11 @@ describe('Home revisited (#290)', () => {
 		};
 		render(Page, { context: ctx.context });
 		expect(contentShown()).toBe(true);
-		await waitFor(() => expect(document.body.textContent).toContain('Could not refresh your study data. Showing what was loaded last.'));
+		await waitFor(() =>
+			expect(document.body.textContent).toContain(
+				'Could not refresh your study data. Showing what was loaded last.'
+			)
+		);
 		expect(contentShown()).toBe(true);
 		expect(document.body.textContent).not.toMatch(/Could not load/);
 	}, 30_000);

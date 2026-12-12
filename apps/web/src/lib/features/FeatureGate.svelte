@@ -32,7 +32,9 @@
 			<StateNote kind="error" level={1} title={t('features.switchedOff.loadFailed')} text="" />
 		{:else}
 			<StateNote kind="off" level={1} title={switchedOffTitle(id)}>
-				<Msg key="features.switchedOff.text">{#snippet link(text: string)}<a href="/settings?tab=features">{text}</a>{/snippet}</Msg>
+				<Msg key="features.switchedOff.text">
+					{#snippet link(text: string)}<a href="/settings?tab=features">{text}</a>{/snippet}
+				</Msg>
 			</StateNote>
 		{/if}
 	</div>

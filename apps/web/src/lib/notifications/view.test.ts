@@ -46,7 +46,15 @@ describe('inbox view', () => {
 	it('groups into Today, This week and Earlier by the local day', () => {
 		const at = (iso: string): NotificationItem => ({ ...items[0], at: iso });
 		const now = new Date('2026-12-05T12:00:00');
-		const groups = groupItems([at('2026-12-05T08:00:00'), at('2026-12-04T22:00:00'), at('2026-11-29T10:00:00'), at('2026-11-28T10:00:00')], now);
+		const groups = groupItems(
+			[
+				at('2026-12-05T08:00:00'),
+				at('2026-12-04T22:00:00'),
+				at('2026-11-29T10:00:00'),
+				at('2026-11-28T10:00:00')
+			],
+			now
+		);
 		expect(groups.map((g) => [g.label, g.items.length])).toEqual([
 			['Today', 1],
 			['This week', 2],

@@ -99,7 +99,9 @@ describe('the Hint control (#215)', () => {
 		const field = document.createElement('input');
 		document.body.append(field);
 		field.focus();
-		await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Hint' }).getAttribute('aria-keyshortcuts')).toBe('Alt+H'));
+		await vi.waitFor(() =>
+			expect(screen.getByRole('button', { name: 'Hint' }).getAttribute('aria-keyshortcuts')).toBe('Alt+H')
+		);
 		field.remove();
 	});
 

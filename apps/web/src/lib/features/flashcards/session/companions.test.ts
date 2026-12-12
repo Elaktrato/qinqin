@@ -59,9 +59,7 @@ describe('planCompanions', () => {
 	it('respects the deck filter', () => {
 		const scoped = [...cards, card('d', 'vocab', 4, { deckIds: ['other'] })];
 		expect(planCompanions({ ...base, cards: scoped }).map((i) => i.entryId)).toEqual([1, 2, 3]);
-		expect(
-			planCompanions({ ...base, cards: scoped, deckIds: ['other'] }).map((i) => i.entryId)
-		).toEqual([4]);
+		expect(planCompanions({ ...base, cards: scoped, deckIds: ['other'] }).map((i) => i.entryId)).toEqual([4]);
 	});
 
 	it('respects the new budget', () => {
@@ -159,11 +157,7 @@ describe('planCompanions for character cards', () => {
 
 	it('leaves cards without the snapshot as before', () => {
 		const old = [card('b', 'vocab', 2)];
-		expect(planCompanions({ ...base, cards: old }).map((i) => i.kind)).toEqual([
-			'sentence',
-			'writing',
-			'tone'
-		]);
+		expect(planCompanions({ ...base, cards: old }).map((i) => i.kind)).toEqual(['sentence', 'writing', 'tone']);
 	});
 });
 

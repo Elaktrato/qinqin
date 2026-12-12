@@ -36,7 +36,9 @@ func Applied(ctx context.Context, q interface {
 		var n int
 		if r, qerr := q.QueryContext(ctx, `SELECT COUNT(*) FROM sqlite_master WHERE name = 'schema_migrations'`); qerr == nil {
 			if r.Next() {
-				r.Scan(&n)
+				if serr := r.Scan(&n); serr != nil {
+					n = -1 // unknown: the read error below is reported
+				}
 			}
 			r.Close()
 			if n == 0 {

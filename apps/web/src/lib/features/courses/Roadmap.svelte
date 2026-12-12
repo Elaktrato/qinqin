@@ -10,7 +10,19 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
-	import { Button, ResultHead, CourseStream, KoiField, PageHead, Row, SectionHeading, Select, Skeleton, StateNote, StreamStep } from '#lib/ui/index.ts';
+	import {
+		Button,
+		ResultHead,
+		CourseStream,
+		KoiField,
+		PageHead,
+		Row,
+		SectionHeading,
+		Select,
+		Skeleton,
+		StateNote,
+		StreamStep
+	} from '#lib/ui/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { STREAM_WIDTH, streamLayout, streamSteps } from './stream';
 	import { addCourseCards, markCourseKnown, uncardedMetWords } from './cards';
@@ -37,7 +49,9 @@
 	const language = getLanguage();
 	const map = $derived(view?.course && view.state ? buildRoadmap(view.course, view.state, language) : null);
 	// Leaving the course (#225): with every unit done, a short guide to studying freely.
-	const guide = $derived(view?.state && graduated(view.state) ? freeStudyGuide((id) => !featureKnownOff(id, session.features)) : null);
+	const guide = $derived(
+		view?.state && graduated(view.state) ? freeStudyGuide((id) => !featureKnownOff(id, session.features)) : null
+	);
 	let adding = $state<string | null>(null);
 	let message = $state('');
 	let marking = false;
@@ -45,7 +59,9 @@
 	// The unit drawn on the stream: the one the learner picked, else the current one, else the first.
 	let picked = $state<string | null>(null);
 	const units = $derived(map?.sections.flatMap((s) => s.units.map((u) => ({ unit: u, section: s }))) ?? []);
-	const shown = $derived(units.find((x) => x.unit.id === picked) ?? units.find((x) => x.unit.current) ?? units[0] ?? null);
+	const shown = $derived(
+		units.find((x) => x.unit.id === picked) ?? units.find((x) => x.unit.current) ?? units[0] ?? null
+	);
 	const steps = $derived(shown ? streamSteps(shown.unit) : []);
 	const layout = $derived(streamLayout(steps.length));
 	const doneCount = $derived(shown ? shown.unit.lessons.filter((l) => l.status === 'done').length : 0);
@@ -97,11 +113,23 @@
 		const units = course.sections.flatMap((s) => s.units);
 		const at = units.findIndex((u) => u.id === current.unit);
 		if (at < 0) return;
-		const glosses = courseGlosses(session.caches.courses, session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId });
-		void loadWordInfo(units.slice(at, at + 2).flatMap((u) => u.words), undefined, undefined, glosses);
+		const glosses = courseGlosses(
+			session.caches.courses,
+			session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId }
+		);
+		void loadWordInfo(
+			units.slice(at, at + 2).flatMap((u) => u.words),
+			undefined,
+			undefined,
+			glosses
+		);
 	});
 
-	const uncarded = $derived(view?.course && view.state && view.history ? uncardedMetWords(view.course, view.state.met, view.history.cards) : []);
+	const uncarded = $derived(
+		view?.course && view.state && view.history
+			? uncardedMetWords(view.course, view.state.met, view.history.cards)
+			: []
+	);
 
 	function addUnitCards(unit: RoadmapUnit): Promise<void> {
 		const words = view?.course?.sections.flatMap((s) => s.units).find((u) => u.id === unit.id)?.words ?? [];
@@ -115,7 +143,10 @@
 		message = '';
 		try {
 			const created = await addCourseCards(session.study, view.workspaceId, course, words);
-			message = created.length === 0 ? t('courses.roadmap.noneAdded') : t('courses.roadmap.cardsAdded', { count: created.length });
+			message =
+				created.length === 0
+					? t('courses.roadmap.noneAdded')
+					: t('courses.roadmap.cardsAdded', { count: created.length });
 			await view.reread();
 		} catch (err) {
 			message = errorText(err, t('courses.roadmap.addFailed'));
@@ -138,7 +169,9 @@
 <div class="page-body roadmap">
 	<PageHead title={view?.course ? titleText(view.course.title, language) : t('features.courses.title')} back="/study">
 		{#snippet actions()}
-			{#if map}<span class="met">{t('courses.roadmap.words', { met: formatNumber(map.met), total: formatNumber(map.total) })}</span>{/if}
+			{#if map}<span class="met">
+					{t('courses.roadmap.words', { met: formatNumber(map.met), total: formatNumber(map.total) })}
+				</span>{/if}
 		{/snippet}
 	</PageHead>
 	{#if view === null}
@@ -150,7 +183,11 @@
 	{:else if view.status === 'none'}
 		<StateNote kind="empty" title={t('courses.roadmap.noneTitle')} text={t('courses.roadmap.none')} />
 	{:else if view.status === 'missing' || !map || !view.course}
-		<StateNote kind="not-found" text={t('courses.roadmap.missing')} action={{ label: t('courses.roadmap.backToCourse'), href: courseHref({ view: 'roadmap', course: null }) }} />
+		<StateNote
+			kind="not-found"
+			text={t('courses.roadmap.missing')}
+			action={{ label: t('courses.roadmap.backToCourse'), href: courseHref({ view: 'roadmap', course: null }) }}
+		/>
 	{:else}
 		{@const course = view.course}
 		{#if view.stale}<p class="quiet" role="status">{t('courses.roadmap.stale')}</p>{/if}
@@ -158,7 +195,13 @@
 
 		{#if guide !== null}
 			<section class="graduation" aria-labelledby="graduation-title" data-testid="course-graduation">
-				<ResultHead level={2} title={t('courses.graduation.done')} line={t('courses.graduation.line', { count: map.sections.reduce((n, sec) => n + sec.units.length, 0) })} />
+				<ResultHead
+					level={2}
+					title={t('courses.graduation.done')}
+					line={t('courses.graduation.line', {
+						count: map.sections.reduce((n, sec) => n + sec.units.length, 0)
+					})}
+				/>
 				<SectionHeading id="graduation-title" text={t('courses.graduation.title')} />
 				{#each guide as item (item.href)}
 					<Row href={item.href} label={item.title} sub={item.text} />
@@ -168,30 +211,54 @@
 
 		{#if shown}
 			<section class="unit-stream" aria-labelledby="unit-{shown.unit.id}">
-				<p class="where">{shown.section.title}{#if shown.section.levelName} · {shown.section.levelName}{/if}</p>
+				<p class="where">
+					{shown.section.title}{#if shown.section.levelName}
+						· {shown.section.levelName}{/if}
+				</p>
 				<div class="unit-head">
 					<h2 id="unit-{shown.unit.id}" tabindex="-1" bind:this={streamTop}>{shown.unit.title}</h2>
-					<span class="count">{t('courses.stream.done', { done: doneCount, total: shown.unit.lessons.length })}</span>
+					<span class="count">
+						{t('courses.stream.done', { done: doneCount, total: shown.unit.lessons.length })}
+					</span>
 				</div>
 				<ol class="stream" style:height="{layout.height}px" style:width="{STREAM_WIDTH}px">
-					<li class="water" aria-hidden="true"><CourseStream points={layout.points} width={STREAM_WIDTH} height={layout.height} /></li>
+					<li class="water" aria-hidden="true">
+						<CourseStream points={layout.points} width={STREAM_WIDTH} height={layout.height} />
+					</li>
 					{#each steps as item, i (item.key)}
-						<li class="step" class:big={item.state === 'current'} style:left="{layout.points[i].x}px" style:top="{layout.points[i].y}px">
-							<StreamStep label={item.label} state={item.state} stateLabel={t(STEP_STATUS[item.state])} href={item.href} icon={item.icon} />
+						<li
+							class="step"
+							class:big={item.state === 'current'}
+							style:left="{layout.points[i].x}px"
+							style:top="{layout.points[i].y}px"
+						>
+							<StreamStep
+								label={item.label}
+								state={item.state}
+								stateLabel={t(STEP_STATUS[item.state])}
+								href={item.href}
+								icon={item.icon}
+							/>
 						</li>
 					{/each}
 				</ol>
 				{#if shown.unit.skippedWords.length > 0}
-					<Button busy={adding === shown.unit.id} onclick={() => void addUnitCards(shown.unit)}>{t('courses.roadmap.addCards')}</Button>
+					<Button busy={adding === shown.unit.id} onclick={() => void addUnitCards(shown.unit)}>
+						{t('courses.roadmap.addCards')}
+					</Button>
 				{/if}
 				{#each shown.unit.milestones as mark (mark.words)}
-					<p class="milestone" class:reached={mark.reached}>{t('courses.roadmap.milestone', { count: mark.words })}</p>
+					<p class="milestone" class:reached={mark.reached}>
+						{t('courses.roadmap.milestone', { count: mark.words })}
+					</p>
 				{/each}
 			</section>
 		{/if}
 
 		{#if map.placement}
-			<p class="link-line"><Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button></p>
+			<p class="link-line">
+				<Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button>
+			</p>
 		{/if}
 		{#if view.listeningHidden}
 			<!-- #488: listening lessons are left out with no voice; said once, quietly, with where to get one. -->
@@ -203,14 +270,18 @@
 		{#if uncarded.length > 0}
 			<p class="quiet">
 				{t('courses.roadmap.uncarded', { count: uncarded.length })}
-				<Button variant="plain" busy={adding === 'met'} onclick={() => void addCards('met', uncarded)}>{t('courses.roadmap.addCards')}</Button>
+				<Button variant="plain" busy={adding === 'met'} onclick={() => void addCards('met', uncarded)}>
+					{t('courses.roadmap.addCards')}
+				</Button>
 			</p>
 		{/if}
 
-
 		{#each map.sections as section (section.id)}
 			<section class="section" aria-labelledby="section-{section.id}">
-				<SectionHeading id="section-{section.id}" text={section.levelName ? `${section.title} · ${section.levelName}` : section.title}>
+				<SectionHeading
+					id="section-{section.id}"
+					text={section.levelName ? `${section.title} · ${section.levelName}` : section.title}
+				>
 					{#snippet actions()}<span class="status">{t(STATUS[section.status])}</span>{/snippet}
 				</SectionHeading>
 				<ul class="units">
@@ -248,12 +319,16 @@
 		</footer>
 		<!-- The pond: a band of water at the end of the course, never behind its text (as on Study). -->
 		{#if look.koi}
-			<div class="pond" aria-hidden="true"><KoiField seed={11} count={5} height={180} still={!look.waterMotion} /></div>
+			<div class="pond" aria-hidden="true">
+				<KoiField seed={11} count={5} height={180} still={!look.waterMotion} />
+			</div>
 		{/if}
 
 		<div class="dock">
 			{#if map.next}
-				<Button variant="primary" wide href={map.next.href}>{t('courses.roadmap.continue', { lesson: map.next.label })}</Button>
+				<Button variant="primary" wide href={map.next.href}>
+					{t('courses.roadmap.continue', { lesson: map.next.label })}
+				</Button>
 			{:else}
 				<p class="quiet" role="status">{t('courses.roadmap.finished')}</p>
 			{/if}

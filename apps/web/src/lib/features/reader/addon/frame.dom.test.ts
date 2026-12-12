@@ -67,7 +67,12 @@ describe('startFrame', () => {
 	// its own content script registered that key.
 	function fakeBrowser(claimed: boolean) {
 		return {
-			loadSettings: vi.fn(async () => ({ server: 'https://qinqin.example', token: 'qq_fake_token_for_tests', workspaceId: 3, trigger: 'shift' })),
+			loadSettings: vi.fn(async () => ({
+				server: 'https://qinqin.example',
+				token: 'qq_fake_token_for_tests',
+				workspaceId: 3,
+				trigger: 'shift'
+			})),
 			saveSettings: vi.fn(async () => undefined),
 			onSettingsChange: vi.fn(() => () => undefined),
 			url: (path: string) => `chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/${path}`,
@@ -87,7 +92,9 @@ describe('startFrame', () => {
 		const c = new MessageChannel();
 		const answers: unknown[] = [];
 		c.port1.onmessage = (e) => answers.push(e.data);
-		window.dispatchEvent(connectEvent({ qinqin: 1, type: 'connect', key: 'pagechosenkey' }, window.parent, c.port2));
+		window.dispatchEvent(
+			connectEvent({ qinqin: 1, type: 'connect', key: 'pagechosenkey' }, window.parent, c.port2)
+		);
 		await started;
 		await new Promise((r) => setTimeout(r, 20));
 		expect(browser.claimFrame).toHaveBeenCalledWith('pagechosenkey');
@@ -106,7 +113,9 @@ describe('startFrame', () => {
 		const c = new MessageChannel();
 		const answers: unknown[] = [];
 		c.port1.onmessage = (e) => answers.push(e.data);
-		window.dispatchEvent(connectEvent({ qinqin: 1, type: 'connect', key: 'registeredkey' }, window.parent, c.port2));
+		window.dispatchEvent(
+			connectEvent({ qinqin: 1, type: 'connect', key: 'registeredkey' }, window.parent, c.port2)
+		);
 		await vi.waitFor(() => expect(browser.loadSettings).toHaveBeenCalled());
 		expect(browser.claimFrame).toHaveBeenCalledWith('registeredkey');
 		await vi.waitFor(() => expect(answers).toEqual([{ qinqin: 1, type: 'ready' }]));

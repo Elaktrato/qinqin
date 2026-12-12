@@ -105,7 +105,13 @@ describe('slotTokens / applySlot', () => {
 });
 
 describe('last tokens', () => {
-	const last = lastTokensFor(parseAppearance({ version: 1, mode: 'dark', corners: 'round' }), latte, 'azure', mocha, 'pink');
+	const last = lastTokensFor(
+		parseAppearance({ version: 1, mode: 'dark', corners: 'round' }),
+		latte,
+		'azure',
+		mocha,
+		'pink'
+	);
 
 	it('round-trips through storage under the device key', () => {
 		const s = memoryStorage();
@@ -152,7 +158,10 @@ describe('last tokens', () => {
 describe('applyStartupTheme (before the app mounts)', () => {
 	it('uses the last tokens when there are some', () => {
 		const s = memoryStorage();
-		saveLastTokens(lastTokensFor(parseAppearance({ version: 1, mode: 'light' }), FALLBACK_THEMES[0], 'teal', mocha, null), s);
+		saveLastTokens(
+			lastTokensFor(parseAppearance({ version: 1, mode: 'light' }), FALLBACK_THEMES[0], 'teal', mocha, null),
+			s
+		);
 		expect(applyStartupTheme(s, true, root)).toBe('last');
 		expect(root.style.getPropertyValue('--accent')).toBe('#00808a');
 	});
@@ -185,7 +194,13 @@ describe('the first-paint script (static/boot/theme.js, loaded by app.html)', ()
 	}
 
 	it('paints exactly what applyLastTokens paints', () => {
-		const last: LastTokens = lastTokensFor(parseAppearance({ version: 1, corners: 'sharp', spacing: 'compact' }), latte, 'azure', mocha, 'pink');
+		const last: LastTokens = lastTokensFor(
+			parseAppearance({ version: 1, corners: 'sharp', spacing: 'compact' }),
+			latte,
+			'azure',
+			mocha,
+			'pink'
+		);
 		for (const dark of [false, true]) {
 			clearRoot(root);
 			applyLastTokens(last, dark, root);

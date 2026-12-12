@@ -10,7 +10,9 @@ import { convert, resourceName } from '../../../scripts/i18n-android.mjs';
 
 describe('resourceName', () => {
 	it('joins the segments with _', () => {
-		expect(resourceName('settings.account.interfaceLanguage.label')).toBe('settings_account_interfaceLanguage_label');
+		expect(resourceName('settings.account.interfaceLanguage.label')).toBe(
+			'settings_account_interfaceLanguage_label'
+		);
 	});
 });
 
@@ -31,9 +33,13 @@ describe('command line', () => {
 		writeFileSync(join(dir, 'en.json'), JSON.stringify({ 'app.hello': 'Hello {name}' }));
 		writeFileSync(join(dir, 'notes.json'), JSON.stringify({ 'app.hello': 'A greeting' }));
 		const script = resolve(__dirname, '../../../scripts/i18n-android.mjs');
-		const out = execFileSync(process.execPath, [script, join(dir, 'de.json'), join(dir, 'en.json'), join(dir, 'notes.json')], {
-			encoding: 'utf8'
-		});
+		const out = execFileSync(
+			process.execPath,
+			[script, join(dir, 'de.json'), join(dir, 'en.json'), join(dir, 'notes.json')],
+			{
+				encoding: 'utf8'
+			}
+		);
 		expect(out).toBe(
 			'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <!-- A greeting -->\n    <string name="app_hello">Hallo %1$s</string>\n</resources>\n'
 		);

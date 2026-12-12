@@ -80,7 +80,9 @@ export function blankSpans(
 	// A kana-only surface of a word written with Han (はし for 橋) is a homophone
 	// unless the segmenter ranks the entry first for it (#186).
 	const resolves = (m: SegmentLike) =>
-		hanWord && !HAN.test(chars.slice(m.start, m.end).join('')) ? m.entries[0]?.id === entry.id : m.entries.some((e) => e.id === entry.id);
+		hanWord && !HAN.test(chars.slice(m.start, m.end).join(''))
+			? m.entries[0]?.id === entry.id
+			: m.entries.some((e) => e.id === entry.id);
 	const matched = clean(
 		matches.filter(resolves).map((m) => ({ start: m.start, end: m.end })),
 		chars.length
@@ -90,12 +92,7 @@ export function blankSpans(
 	// a strictly longer match (中国 in 中国人) is part of another word.
 	return literalSpans(chars, [entry.written, ...(entry.forms ?? []).map((f) => f.text)]).filter(
 		(span) =>
-			!matches.some(
-				(m) =>
-					m.start <= span.start &&
-					m.end >= span.end &&
-					m.end - m.start > span.end - span.start
-			)
+			!matches.some((m) => m.start <= span.start && m.end >= span.end && m.end - m.start > span.end - span.start)
 	);
 }
 

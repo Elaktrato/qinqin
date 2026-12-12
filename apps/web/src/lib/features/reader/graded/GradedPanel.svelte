@@ -79,14 +79,22 @@
 	{:else if loading}
 		<p role="status" aria-live="polite">{t('reader.graded.loading')}</p>
 	{:else if error}
-		<StateNote kind="error" layout="inline" text={error} action={{ label: t('reader.sources.retry'), onclick: () => attempt++ }} />
+		<StateNote
+			kind="error"
+			layout="inline"
+			text={error}
+			action={{ label: t('reader.sources.retry'), onclick: () => attempt++ }}
+		/>
 	{:else if texts.length === 0}
 		<p class="hint">{t('reader.graded.none')}</p>
 	{:else}
 		<InlineChoice
 			label={t('reader.graded.level')}
 			bind:value={level}
-			options={[{ value: 'all', label: t('reader.graded.allLevels') }, ...choices.map((c) => ({ value: String(c.level), label: c.name }))]}
+			options={[
+				{ value: 'all', label: t('reader.graded.allLevels') },
+				...choices.map((c) => ({ value: String(c.level), label: c.name }))
+			]}
 		/>
 		<ul class="texts" data-testid="graded-texts">
 			{#each shown as text (text.id)}
@@ -97,10 +105,12 @@
 							<strong lang={text.language}>{text.title}</strong>
 							<Tag>{text.levelName}</Tag>
 						</span>
-						<span class="meta"
-							>{t(KIND_KEYS[text.kind])} · {t('reader.graded.length', { count: text.length })}{#if !text.humanReviewed}
-								· {t('reader.graded.reviewedByAgents')}{/if}</span
-						>
+						<span class="meta">
+							{t(KIND_KEYS[text.kind])} · {t('reader.graded.length', {
+								count: text.length
+							})}{#if !text.humanReviewed}
+								· {t('reader.graded.reviewedByAgents')}{/if}
+						</span>
 						{#if text.glosses.length > 0}
 							<details>
 								<summary>{t('reader.graded.newWords', { count: text.glosses.length })}</summary>
@@ -108,7 +118,9 @@
 									{#each text.glosses as gloss (gloss.word)}
 										{@const reading = roman.text(gloss.reading, text.language)}
 										<li>
-											<span lang={text.language}>{gloss.word}</span>{#if reading && reading !== gloss.word}
+											<span lang={text.language}>
+												{gloss.word}
+											</span>{#if reading && reading !== gloss.word}
 												<span class="reading" lang={text.language}> {reading}</span>{/if}
 											<span class="meaning"> — {gloss.meaning}</span>
 										</li>

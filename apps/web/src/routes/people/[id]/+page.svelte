@@ -12,7 +12,10 @@
 
 	const id = $derived(/^\d+$/.test(page.params.id ?? '') ? Number(page.params.id) : 0);
 	const person = resource(
-		() => (id > 0 ? loadPerson(id) : Promise.reject(Object.assign(new Error('not found'), { status: 404, code: 'not_found' }))),
+		() =>
+			id > 0
+				? loadPerson(id)
+				: Promise.reject(Object.assign(new Error('not found'), { status: 404, code: 'not_found' })),
 		{ empty: () => false, key: () => id }
 	);
 	const title = $derived(person.value && person.value.userId === id ? displayName(person.value) : t('profile.title'));
@@ -27,7 +30,11 @@
 		resource={person}
 		shape="rows"
 		level={1}
-		notFound={{ title: t('profile.notFound.title'), text: t('profile.notFound.text'), action: { label: t('nav.community'), href: '/community' } }}
+		notFound={{
+			title: t('profile.notFound.title'),
+			text: t('profile.notFound.text'),
+			action: { label: t('nav.community'), href: '/community' }
+		}}
 		errorText={loadErrorText}
 	>
 		{#snippet children(p)}

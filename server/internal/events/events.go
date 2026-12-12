@@ -148,7 +148,7 @@ func StreamSince(ctx context.Context, w io.Writer, sqlDB *sql.DB, userID int64, 
 	}
 	defer rows.Close()
 	out := bufio.NewWriterSize(w, 32<<10)
-	out.WriteByte('[')
+	_ = out.WriteByte('[') // bufio keeps the first error for Flush
 	first := true
 	for rows.Next() {
 		ev, err := scanEvent(rows, userID)
@@ -160,7 +160,7 @@ func StreamSince(ctx context.Context, w io.Writer, sqlDB *sql.DB, userID int64, 
 			return fmt.Errorf("encode study event %s: %w", ev.ID, err)
 		}
 		if !first {
-			out.WriteByte(',')
+			_ = out.WriteByte(',') // bufio keeps the first error for Flush
 		}
 		first = false
 		if _, err := out.Write(raw); err != nil {
@@ -170,7 +170,7 @@ func StreamSince(ctx context.Context, w io.Writer, sqlDB *sql.DB, userID int64, 
 	if err := rows.Err(); err != nil {
 		return fmt.Errorf("read study events of user %d: %w", userID, err)
 	}
-	out.WriteByte(']')
+	_ = out.WriteByte(']') // bufio keeps the first error for Flush
 	return out.Flush()
 }
 

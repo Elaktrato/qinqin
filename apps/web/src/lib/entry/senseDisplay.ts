@@ -167,7 +167,11 @@ export function displaySenses(senses: readonly SenseLike[], pinned?: string): Se
 		}
 		let tagMark: SenseMark | null = null;
 		for (const tag of sense.tags ?? []) tagMark = stronger(tagMark, TAG_MARKS[tag] ?? null);
-		const cls: SenseClass = (sense.tags ?? []).includes(TAG_SHORT) ? 'short' : minorSense(sense) ? 'minor' : 'everyday';
+		const cls: SenseClass = (sense.tags ?? []).includes(TAG_SHORT)
+			? 'short'
+			: minorSense(sense)
+				? 'minor'
+				: 'everyday';
 		const plain: SenseUnit = { sense: i, class: cls, mark: null, folded: false, glosses: [] };
 		const marked: SenseUnit = { sense: i, class: 'sensitive', mark: null, folded: false, glosses: [] };
 		for (const gloss of sense.glosses) {
@@ -198,6 +202,10 @@ export function displaySenses(senses: readonly SenseLike[], pinned?: string): Se
  */
 export function displayGloss(senses: readonly SenseLike[], pinned?: string): string {
 	const units = displaySenses(senses, pinned);
-	const unit = units.find((u) => u.class === 'short') ?? units.find((u) => u.class === 'everyday') ?? units.find((u) => u.class === 'minor') ?? units[0];
+	const unit =
+		units.find((u) => u.class === 'short') ??
+		units.find((u) => u.class === 'everyday') ??
+		units.find((u) => u.class === 'minor') ??
+		units[0];
 	return unit?.glosses[0] ?? '';
 }

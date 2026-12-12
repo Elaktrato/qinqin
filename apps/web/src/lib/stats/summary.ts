@@ -77,7 +77,11 @@ function ownReviews(reviews: readonly ReviewEvent[], workspaceId: number): Revie
 }
 
 /** schedulesOf builds one lookup for every live card: the fixture's, or one replay of the log. */
-function schedulesOf(input: SummaryInput, reviews: readonly ReviewEvent[], ctx: ReturnType<typeof contextFor>): ScheduleIndex {
+function schedulesOf(
+	input: SummaryInput,
+	reviews: readonly ReviewEvent[],
+	ctx: ReturnType<typeof contextFor>
+): ScheduleIndex {
 	if (input.schedule !== undefined) {
 		return new Map(input.cards.map((card) => [card.id, input.schedule!(card.id)]));
 	}
@@ -108,11 +112,7 @@ export function summaryNumbers(input: SummaryInput): SummaryNumbers {
 	const index = schedulesOf(input, reviews, ctx);
 	const today = input.day.today(input.now);
 
-	const known = knownEntries(
-		input.cards,
-		(cardId) => index.get(cardId) ?? null,
-		input.known ?? []
-	);
+	const known = knownEntries(input.cards, (cardId) => index.get(cardId) ?? null, input.known ?? []);
 
 	const recall = deckNumbers({
 		deckId: null,
@@ -149,9 +149,7 @@ export function summaryNumbers(input: SummaryInput): SummaryNumbers {
  * reviewsPerDay counts the valid reviews of one workspace on each of the
  * last 30 learner days, oldest first, zero-filled. Today is flagged.
  */
-export function reviewsPerDay(
-	input: Pick<SummaryInput, 'workspaceId' | 'now' | 'day' | 'reviews'>
-): ReviewDay[] {
+export function reviewsPerDay(input: Pick<SummaryInput, 'workspaceId' | 'now' | 'day' | 'reviews'>): ReviewDay[] {
 	const today = input.day.today(input.now);
 	const first = addDays(today, -(STATS_WINDOW_DAYS - 1));
 	const counts = new Map<string, number>();

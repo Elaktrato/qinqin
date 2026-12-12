@@ -10,12 +10,22 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('share a text with the group; a member reads their own copy', async ({ page, browser, baseURL, admin, learner }) => {
+test('share a text with the group; a member reads their own copy', async ({
+	page,
+	browser,
+	baseURL,
+	admin,
+	learner
+}) => {
 	const tag = randomBytes(3).toString('hex');
 	const username = `mei-${tag}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
-	const login = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+	const login = await fetch(`${baseURL}/api/auth/login`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ username, password })
+	});
 	const mei = new Api(baseURL!, ((await login.json()) as { token: string }).token);
 	const meiId = (await mei.get<{ id: number }>('/api/auth/me')).id;
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
@@ -30,7 +40,11 @@ test('share a text with the group; a member reads their own copy', async ({ page
 	form.set('kind', 'paste');
 	form.set('title', title);
 	form.set('file', new Blob(['猫が好きです。\n\n犬も好きです。'], { type: 'text/plain' }), 'paste.txt');
-	const imported = await fetch(`${baseURL}/api/library/import`, { method: 'POST', headers: { authorization: `Bearer ${learner.api.token}` }, body: form });
+	const imported = await fetch(`${baseURL}/api/library/import`, {
+		method: 'POST',
+		headers: { authorization: `Bearer ${learner.api.token}` },
+		body: form
+	});
 	expect(imported.status).toBe(201);
 	const book = (await imported.json()) as { id: number };
 
@@ -40,7 +54,9 @@ test('share a text with the group; a member reads their own copy', async ({ page
 	await page.getByRole('menuitem', { name: msg('reader.share.button') }).click();
 	await expect(page.getByText(msg('reader.share.copyright'))).toBeVisible();
 	await page.getByRole('checkbox', { name: `Book club ${tag}` }).check();
-	await expect(page.getByRole('switch', { name: msg('reader.share.highlights', { group: `Book club ${tag}` }) })).toHaveAttribute('aria-checked', 'false');
+	await expect(
+		page.getByRole('switch', { name: msg('reader.share.highlights', { group: `Book club ${tag}` }) })
+	).toHaveAttribute('aria-checked', 'false');
 	await page.getByRole('button', { name: msg('reader.share.save') }).click();
 	await expect(page.getByText(msg('reader.share.saved'))).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the share panel');

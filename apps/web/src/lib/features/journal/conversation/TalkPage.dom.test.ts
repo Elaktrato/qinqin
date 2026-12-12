@@ -29,16 +29,34 @@ const gate = { enabled: true, hint: null, settingsLink: false };
 describe('TalkPage', () => {
 	it('starts a conversation with a topic and the level of the latest one', async () => {
 		vi.mocked(listConversations).mockResolvedValue([
-			{ id: 'c1', topic: '周末', level: 'intermediate', messageCount: 3, createdAt: '', updatedAt: '2026-11-24T08:00:00Z' }
+			{
+				id: 'c1',
+				topic: '周末',
+				level: 'intermediate',
+				messageCount: 3,
+				createdAt: '',
+				updatedAt: '2026-11-24T08:00:00Z'
+			}
 		]);
-		vi.mocked(startConversation).mockResolvedValue({ id: 'c2', topic: '学校', level: 'intermediate', createdAt: '', updatedAt: '', messages: [] });
+		vi.mocked(startConversation).mockResolvedValue({
+			id: 'c2',
+			topic: '学校',
+			level: 'intermediate',
+			createdAt: '',
+			updatedAt: '',
+			messages: []
+		});
 		render(TalkPage, { props: { workspaceId: 3, gate, studyLang: 'zh-Hans' }, context: ctx.context });
 		const open = await screen.findByRole('link', { name: /周末/ });
 		expect(open.getAttribute('href')).toBe('/journal/talk/c1');
 		expect(open.textContent).toContain('3 messages');
-		await waitFor(() => expect(screen.getByRole('radio', { name: 'Intermediate' }).getAttribute('aria-checked')).toBe('true'));
+		await waitFor(() =>
+			expect(screen.getByRole('radio', { name: 'Intermediate' }).getAttribute('aria-checked')).toBe('true')
+		);
 		expect(screen.getByText(/last 12 messages/)).toBeTruthy();
-		await fireEvent.input(screen.getByRole('textbox', { name: 'Topic (optional)' }), { target: { value: ' 学校 ' } });
+		await fireEvent.input(screen.getByRole('textbox', { name: 'Topic (optional)' }), {
+			target: { value: ' 学校 ' }
+		});
 		const start = screen.getByRole('button', { name: 'Start' });
 		expect(primaryActions(document.body)).toEqual([start]);
 		await fireEvent.click(start);
@@ -51,7 +69,9 @@ describe('TalkPage', () => {
 		vi.mocked(listConversations).mockImplementation(() => new Promise((r) => (resolve = r as never)));
 		render(TalkPage, { props: { workspaceId: 3, gate, studyLang: 'zh-Hans' }, context: ctx.context });
 		await fireEvent.click(screen.getByRole('radio', { name: 'Advanced' }));
-		resolve([{ id: 'c1', topic: '', level: 'elementary', messageCount: 1, createdAt: '', updatedAt: '2026-11-24' }] as never);
+		resolve([
+			{ id: 'c1', topic: '', level: 'elementary', messageCount: 1, createdAt: '', updatedAt: '2026-11-24' }
+		] as never);
 		await screen.findByRole('link', { name: /without a topic/ });
 		expect(screen.getByRole('radio', { name: 'Advanced' }).getAttribute('aria-checked')).toBe('true');
 	});
@@ -59,7 +79,9 @@ describe('TalkPage', () => {
 	it('shows a refused start by its error code', async () => {
 		vi.mocked(listConversations).mockResolvedValue([]);
 		const { ApiError } = await import('#lib/api/client.ts');
-		vi.mocked(startConversation).mockRejectedValue(new ApiError(409, JSON.stringify({ error: 'conversation_limit', message: 'x' })));
+		vi.mocked(startConversation).mockRejectedValue(
+			new ApiError(409, JSON.stringify({ error: 'conversation_limit', message: 'x' }))
+		);
 		render(TalkPage, { props: { workspaceId: 3, gate, studyLang: 'zh-Hans' }, context: ctx.context });
 		expect(await screen.findByText('No open conversations.')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));

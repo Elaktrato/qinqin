@@ -20,7 +20,13 @@
 	import { ALL_WORKSPACES, onStudyChange } from '#lib/studycore/data.ts';
 	import { loadStudyPlan, type PlanView } from '#lib/studyplan/load.ts';
 	import { shareStarted } from '#lib/studyplan/planView.ts';
-	import { PLAN_HREF, statusText, targetTitle, wordsPerDayText, itemsAreCharacters } from '#lib/studyplan/planText.ts';
+	import {
+		PLAN_HREF,
+		statusText,
+		targetTitle,
+		wordsPerDayText,
+		itemsAreCharacters
+	} from '#lib/studyplan/planText.ts';
 	import BarRow from '#lib/ui/BarRow.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -122,7 +128,10 @@
 		if (day.unavailable) return activityError ?? t('goals.status.unavailable');
 		if (day.status === 'vacation') return t('goals.page.onBreak');
 		if (day.status === 'met') return t('goals.page.done');
-		return t('goals.progress.amountOfTarget', { amount: formatNumber(day.amount), target: formatNumber(day.target ?? 0) });
+		return t('goals.progress.amountOfTarget', {
+			amount: formatNumber(day.amount),
+			target: formatNumber(day.target ?? 0)
+		});
 	}
 
 	const NO_TARGET = 'none';
@@ -138,7 +147,12 @@
 		{@const met = weekMet(goal.week)}
 		<div class="goals">
 			{#if goal.newer}
-				<StateNote kind="empty" layout="inline" title={t('goals.page.newerTitle')} text={t('widgets.goal.newer')} />
+				<StateNote
+					kind="empty"
+					layout="inline"
+					title={t('goals.page.newerTitle')}
+					text={t('widgets.goal.newer')}
+				/>
 			{:else}
 				{#if hasMain && today.metric !== null && today.target !== null}
 					<section class="main" aria-labelledby="main-goal">
@@ -149,12 +163,19 @@
 						/>
 						<div class="main-text">
 							<h2 id="main-goal" class="kicker">{t('settings.goal.main')}</h2>
-							<p class="name">{t('goals.page.aDay', { goal: goalName({ metric: today.metric, target: today.target }, goal.sources) })}</p>
+							<p class="name">
+								{t('goals.page.aDay', {
+									goal: goalName({ metric: today.metric, target: today.target }, goal.sources)
+								})}
+							</p>
 							<p class="sub">
 								{#if today.unavailable}{goal.activityError ?? t('goals.status.unavailable')}
 								{:else if today.status === 'vacation'}{t('goals.status.vacation')}
 								{:else if today.status === 'met'}{t('goals.status.reached')}
-								{:else}{t('goals.page.doneLeft', { done: formatNumber(today.amount), left: formatNumber(Math.max(0, today.target - today.amount)) })}{/if}
+								{:else}{t('goals.page.doneLeft', {
+										done: formatNumber(today.amount),
+										left: formatNumber(Math.max(0, today.target - today.amount))
+									})}{/if}
 							</p>
 						</div>
 						<IconButton label={t('goals.page.edit')} icon="edit" onclick={() => edit(PRIMARY_GOAL)} />
@@ -163,14 +184,24 @@
 					<ul class="week" aria-label={t('goals.page.week')}>
 						{#each goal.week as day (day.day)}
 							<li>
-								<RingMeter size="s" label={dayLabel(day, today.day)} value={day.fraction} off={day.status === 'vacation' || day.status === 'none'} />
-								<span class="letter" class:now={day.day === today.day} aria-hidden="true">{narrow(day.day)}</span>
+								<RingMeter
+									size="s"
+									label={dayLabel(day, today.day)}
+									value={day.fraction}
+									off={day.status === 'vacation' || day.status === 'none'}
+								/>
+								<span class="letter" class:now={day.day === today.day} aria-hidden="true">
+									{narrow(day.day)}
+								</span>
 							</li>
 						{/each}
 					</ul>
 					<div class="met">
 						<p>
-							{#if met !== null && goal.streak !== null}{t('goals.page.metStreak', { met: t('goals.page.met', { count: met.of, met: formatNumber(met.met) }), streak: streakText(goal.streak) })}
+							{#if met !== null && goal.streak !== null}{t('goals.page.metStreak', {
+									met: t('goals.page.met', { count: met.of, met: formatNumber(met.met) }),
+									streak: streakText(goal.streak)
+								})}
 							{:else if met !== null}{t('goals.page.met', { count: met.of, met: formatNumber(met.met) })}
 							{:else if goal.streak !== null}{streakText(goal.streak)}{/if}
 						</p>
@@ -189,7 +220,12 @@
 				{#if hasMain || others.length > 0}
 					<section aria-labelledby="also-today">
 						<SectionHeading id="also-today" text={t('goals.page.others')}>
-							{#snippet actions()}<span class="meta">{t('goals.page.othersCount', { n: formatNumber(others.length), max: formatNumber(MAX_GOALS - 1) })}</span>{/snippet}
+							{#snippet actions()}<span class="meta">
+									{t('goals.page.othersCount', {
+										n: formatNumber(others.length),
+										max: formatNumber(MAX_GOALS - 1)
+									})}
+								</span>{/snippet}
 						</SectionHeading>
 						{#each goal.others as other (other.id)}
 							{@const day = other.day}
@@ -206,7 +242,9 @@
 						{#if goalsOn(goal.row, today.day).length >= MAX_GOALS}
 							<p class="meta">{t('settings.goal.full', { max: MAX_GOALS })}</p>
 						{:else}
-							<Button variant="plain" icon="add" onclick={() => edit(null)}>{t('settings.goal.add')}</Button>
+							<Button variant="plain" icon="add" onclick={() => edit(null)}>
+								{t('settings.goal.add')}
+							</Button>
 						{/if}
 					</section>
 				{/if}
@@ -223,13 +261,21 @@
 						share={shareStarted(plan.progress.words)}
 						sub={pace.words.perDay === null || pace.status === 'reached'
 							? statusText(pace.status)
-							: t('goals.page.targetSub', { status: statusText(pace.status), pace: wordsPerDayText(pace.words.perDay, itemsAreCharacters(plan.target)) })}
+							: t('goals.page.targetSub', {
+									status: statusText(pace.status),
+									pace: wordsPerDayText(pace.words.perDay, itemsAreCharacters(plan.target))
+								})}
 						href={PLAN_HREF}
 					>
 						{#snippet lead()}<Icon name="flag" size={20} />{/snippet}
 					</BarRow>
 				{:else}
-					<Row label={view.plan === null || view.plan.kind === NO_TARGET ? t('goals.page.setTarget') : t('goals.page.openPlan')} href={PLAN_HREF} />
+					<Row
+						label={view.plan === null || view.plan.kind === NO_TARGET
+							? t('goals.page.setTarget')
+							: t('goals.page.openPlan')}
+						href={PLAN_HREF}
+					/>
 				{/if}
 			</section>
 

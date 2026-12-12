@@ -111,7 +111,11 @@ describe('createWorkspaceCache with revalidate (#290)', () => {
 		const refreshed: number[] = [];
 		const failed: number[] = [];
 		const cache = createWorkspaceCache(load, now, TTL, {
-			revalidate: { changed: (a, b) => a.join() !== b.join(), refreshed: (id) => refreshed.push(id), failed: (id) => failed.push(id) }
+			revalidate: {
+				changed: (a, b) => a.join() !== b.join(),
+				refreshed: (id) => refreshed.push(id),
+				failed: (id) => failed.push(id)
+			}
 		});
 		return { cache, refreshed, failed };
 	}
@@ -176,7 +180,12 @@ describe('createWorkspaceCache with a saved copy (#485)', () => {
 	const now = () => clock;
 
 	function revalidate() {
-		return { changed: (a: string[], b: string[]) => a.join() !== b.join(), refreshed: vi.fn(), failed: vi.fn(), stored: vi.fn() };
+		return {
+			changed: (a: string[], b: string[]) => a.join() !== b.join(),
+			refreshed: vi.fn(),
+			failed: vi.fn(),
+			stored: vi.fn()
+		};
 	}
 
 	it('the first read answers with the saved copy before the load answers, and the load replaces it behind', async () => {
@@ -201,7 +210,12 @@ describe('createWorkspaceCache with a saved copy (#485)', () => {
 
 	it('a failing reload behind the saved copy keeps it and reports the failure', async () => {
 		const r = revalidate();
-		const cache = createWorkspaceCache(vi.fn(async () => Promise.reject(new Error('offline'))), now, TTL, { revalidate: r, saved: async () => ['saved'] });
+		const cache = createWorkspaceCache(
+			vi.fn(async () => Promise.reject(new Error('offline'))),
+			now,
+			TTL,
+			{ revalidate: r, saved: async () => ['saved'] }
+		);
 		expect(await cache.get(3)).toEqual(['saved']);
 		await vi.waitFor(() => expect(r.failed).toHaveBeenCalled());
 		expect(await cache.get(3)).toEqual(['saved']);
@@ -220,7 +234,12 @@ describe('createWorkspaceCache with a saved copy (#485)', () => {
 
 	it('the saved copy is read once: after an invalidate the read waits for the load', async () => {
 		const saved = vi.fn(async () => ['saved']);
-		const cache = createWorkspaceCache(vi.fn(async () => ['fresh']), now, TTL, { revalidate: revalidate(), saved });
+		const cache = createWorkspaceCache(
+			vi.fn(async () => ['fresh']),
+			now,
+			TTL,
+			{ revalidate: revalidate(), saved }
+		);
 		await cache.get(3);
 		cache.invalidate(3);
 		expect(await cache.get(3)).toEqual(['fresh']);

@@ -18,7 +18,10 @@ describe.skipIf(dir === '')('the real images packages', () => {
 			const bytes = new Uint8Array(readFileSync(join(dir, f)));
 			const zip = readZip(bytes);
 			const index = readImagesPackage(await zipMember(bytes, zip.get('data.sqlite')!));
-			const rows = [...index.map.values()].reduce((n, m) => n + [...m.values()].reduce((k, l) => k + l.length, 0), 0);
+			const rows = [...index.map.values()].reduce(
+				(n, m) => n + [...m.values()].reduce((k, l) => k + l.length, 0),
+				0
+			);
 			expect(rows).toBeGreaterThan(1000);
 			expect(index.pictures.size).toBeGreaterThan(500);
 			for (const p of index.pictures.values()) expect(p.svg.startsWith('<svg')).toBe(true);

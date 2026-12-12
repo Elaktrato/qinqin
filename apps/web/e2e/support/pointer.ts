@@ -4,7 +4,10 @@
 import type { Locator, Page } from '@playwright/test';
 
 /** The viewport box of the first occurrence of `text` inside `container`. */
-export async function boxOf(container: Locator, text: string): Promise<{ x: number; y: number; width: number; height: number }> {
+export async function boxOf(
+	container: Locator,
+	text: string
+): Promise<{ x: number; y: number; width: number; height: number }> {
 	const box = await container.evaluate((el, needle) => {
 		const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
 		for (let node = walker.nextNode(); node; node = walker.nextNode()) {

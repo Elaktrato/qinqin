@@ -8,10 +8,18 @@ import { concat, hz, silence, tone } from '#lib/testing/speechSignals.ts';
 
 const RATE = 16000;
 // gù (4th tone, falling) then xiāng (1st tone, level high), as the mandarin tests say them.
-const fall = (s: number) => tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => hz(200, 4 - (8 * t) / s), amplitude: 0.5 });
+const fall = (s: number) =>
+	tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => hz(200, 4 - (8 * t) / s), amplitude: 0.5 });
 const level = (s: number) => tone({ sampleRate: RATE, seconds: s, f0: () => hz(200, 4), amplitude: 0.5 });
-const dip = (s: number) => tone({ sampleRate: RATE, seconds: s, f0: (t) => hz(200, t < s / 2 ? -2 - (4 * t) / s : -4 + (12 * (t - s / 2)) / s), amplitude: 0.5 });
-const word = (second: Float32Array) => concat(silence(RATE, 0.1), fall(0.3), silence(RATE, 0.07), second, silence(RATE, 0.1));
+const dip = (s: number) =>
+	tone({
+		sampleRate: RATE,
+		seconds: s,
+		f0: (t) => hz(200, t < s / 2 ? -2 - (4 * t) / s : -4 + (12 * (t - s / 2)) / s),
+		amplitude: 0.5
+	});
+const word = (second: Float32Array) =>
+	concat(silence(RATE, 0.1), fall(0.3), silence(RATE, 0.07), second, silence(RATE, 0.1));
 
 function setup(take: FakeTake, extra: Record<string, unknown> = {}) {
 	const onTake = vi.fn();
@@ -54,7 +62,9 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(screen.getByRole('button', { name: 'Record' })).not.toBeNull();
 		expect((screen.getByRole('button', { name: 'Play your recording' }) as HTMLButtonElement).disabled).toBe(true);
 		expect(screen.getByTestId('speak-advice').textContent).toBe('Listen, say it, then grade yourself.');
-		expect(screen.getByText('Your recording stays on this device and is gone when you leave the card.')).not.toBeNull();
+		expect(
+			screen.getByText('Your recording stays on this device and is gone when you leave the card.')
+		).not.toBeNull();
 		// The microphone is made (and asked) only on the first Record.
 		expect(mics).toHaveLength(0);
 	});
@@ -79,11 +89,15 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(screen.getByRole('button', { name: 'Record again' })).not.toBeNull();
 	});
 
-	it('names the first tone heard wrong, with what it sounded like (on Strict, #213\'s thresholds)', async () => {
+	it("names the first tone heard wrong, with what it sounded like (on Strict, #213's thresholds)", async () => {
 		setup({ samples: word(dip(0.4)), sampleRate: RATE }, { strictness: 'strict' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
-		await waitFor(() => expect(screen.getByTestId('speak-advice').textContent).toMatch(/^xiāng: that sounded like tone [234], not tone 1\.$/));
+		await waitFor(() =>
+			expect(screen.getByTestId('speak-advice').textContent).toMatch(
+				/^xiāng: that sounded like tone [234], not tone 1\.$/
+			)
+		);
 	});
 
 	it('compares with a model clip: both waves at once, no pitch chart, Overlay kept for the next take', async () => {
@@ -91,7 +105,10 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		const decode = vi.fn(async () => ({ samples: model.slice(), sampleRate: RATE }));
 		const loadModel = vi.fn(async () => ({ blob: new Blob(['clip']), source: 'clip' as const }));
 		const slidePlayer = { play: vi.fn(async () => null), stop: vi.fn(), dispose: vi.fn() };
-		const { playTake } = setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'clip', loadModel, decode, slidePlayer });
+		const { playTake } = setup(
+			{ samples: word(level(0.3)), sampleRate: RATE },
+			{ model: 'clip', loadModel, decode, slidePlayer }
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		// The waves (#492) show straight away, not behind a button; the pitch lines are only a switch.
@@ -127,7 +144,10 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		const decode = vi.fn(async () => ({ samples: model.slice(), sampleRate: RATE }));
 
 		it('the AI voice’s clip: both waves, the model’s row names the voice, and they compare', async () => {
-			const loadModel = vi.fn(async () => ({ blob: new Blob(['ai'], { type: 'audio/mpeg' }), source: 'ai' as const }));
+			const loadModel = vi.fn(async () => ({
+				blob: new Blob(['ai'], { type: 'audio/mpeg' }),
+				source: 'ai' as const
+			}));
 			setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'voice', loadModel, decode });
 			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
@@ -142,7 +162,10 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		});
 
 		it('the device voice spoken into a file in the Android app: both waves, named as the device voice', async () => {
-			const loadModel = vi.fn(async () => ({ blob: new Blob(['RIFF'], { type: 'audio/wav' }), source: 'device' as const }));
+			const loadModel = vi.fn(async () => ({
+				blob: new Blob(['RIFF'], { type: 'audio/wav' }),
+				source: 'device' as const
+			}));
 			setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'voice', loadModel, decode });
 			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
@@ -153,7 +176,10 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		});
 
 		it('a voice whose audio could not be had after all: the take’s wave alone, with the note', async () => {
-			setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'voice', loadModel: async () => null, decode });
+			setup(
+				{ samples: word(level(0.3)), sampleRate: RATE },
+				{ model: 'voice', loadModel: async () => null, decode }
+			);
 			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 			await screen.findByRole('img', { name: 'Sound wave of your recording' });
@@ -182,11 +208,16 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 			if ((await blob.text()) === 'clip') throw new Error('undecodable');
 			return { samples: word(level(0.3)), sampleRate: RATE };
 		});
-		setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'clip', loadModel: async () => ({ blob: new Blob(['clip']), source: 'clip' }), decode });
+		setup(
+			{ samples: word(level(0.3)), sampleRate: RATE },
+			{ model: 'clip', loadModel: async () => ({ blob: new Blob(['clip']), source: 'clip' }), decode }
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		await screen.findByRole('img', { name: 'Sound wave of your recording' });
-		expect(screen.getByTestId('speak-wave-note').textContent?.trim()).toBe('The word’s recording couldn’t be read, so only your wave is shown.');
+		expect(screen.getByTestId('speak-wave-note').textContent?.trim()).toBe(
+			'The word’s recording couldn’t be read, so only your wave is shown.'
+		);
 	});
 
 	it('shows a refused microphone as a state and stays usable', async () => {
@@ -200,7 +231,9 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 	it('without a model says so, and still records', async () => {
 		const { onTake } = setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'none' });
 		expect((screen.getByRole('button', { name: 'Play the model' }) as HTMLButtonElement).disabled).toBe(true);
-		expect(screen.getByTestId('speak-no-model').textContent).toBe('There’s no model to listen to on this device. Say it from the reading.');
+		expect(screen.getByTestId('speak-no-model').textContent).toBe(
+			'There’s no model to listen to on this device. Say it from the reading.'
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		expect(onTake).toHaveBeenCalledTimes(1);
@@ -210,8 +243,13 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 	});
 
 	it('offers the first kept try and says takes are kept', async () => {
-		const { playTake } = setup({ samples: word(level(0.3)), sampleRate: RATE }, { kept: true, earlier: { blob: new Blob(['old']), at: '2026-11-03T10:00:00Z' } });
-		expect(screen.getByText('Your recordings are kept on this device only. Delete them in Settings.')).not.toBeNull();
+		const { playTake } = setup(
+			{ samples: word(level(0.3)), sampleRate: RATE },
+			{ kept: true, earlier: { blob: new Blob(['old']), at: '2026-11-03T10:00:00Z' } }
+		);
+		expect(
+			screen.getByText('Your recordings are kept on this device only. Delete them in Settings.')
+		).not.toBeNull();
 		const earlier = screen.getByTestId('speak-earlier');
 		expect(earlier.textContent).toMatch(/^\s*Play your first try \(.*2026.*\)\s*$/);
 		await fireEvent.click(earlier);
@@ -227,14 +265,20 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 			setup(take, { ...ma, strictness: 'strict' });
 			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
-			await waitFor(() => expect(screen.getByTestId('speak-advice').textContent).toBe('mā: that sounded like tone 2, not tone 1.'));
+			await waitFor(() =>
+				expect(screen.getByTestId('speak-advice').textContent).toBe('mā: that sounded like tone 2, not tone 1.')
+			);
 		});
 
 		it('leaves it unnamed on Normal, the default: hard to tell', async () => {
 			setup(take, ma);
 			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
-			await waitFor(() => expect(screen.getByTestId('speak-advice').textContent).toBe('Hard to tell from this take. Listen and compare.'));
+			await waitFor(() =>
+				expect(screen.getByTestId('speak-advice').textContent).toBe(
+					'Hard to tell from this take. Listen and compare.'
+				)
+			);
 		});
 	});
 
@@ -243,6 +287,8 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(screen.getByText('Your recording stays on this device and is gone when you close this.')).not.toBeNull();
 		// No grade outside a card: the advice does not ask for one.
 		expect(screen.getByTestId('speak-advice').textContent).toBe('Listen, then say it.');
-		expect(screen.getByTestId('speak-no-model').textContent).toBe('There’s no model to listen to on this device. Say it as you read it.');
+		expect(screen.getByTestId('speak-no-model').textContent).toBe(
+			'There’s no model to listen to on this device. Say it as you read it.'
+		);
 	});
 });

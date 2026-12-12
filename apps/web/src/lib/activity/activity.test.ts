@@ -140,11 +140,7 @@ describe('describe', () => {
 
 describe('sourcePoints', () => {
 	it('sums the window per type', () => {
-		const map = fold(
-			resp([cell('2026-11-13', 3, 'review', 9), cell('2026-11-12', 3, 'review', 2)]),
-			ALL,
-			NOW
-		);
+		const map = fold(resp([cell('2026-11-13', 3, 'review', 9), cell('2026-11-12', 3, 'review', 2)]), ALL, NOW);
 		expect(sourcePoints(map)).toEqual({ review: 11 });
 	});
 });
@@ -180,14 +176,20 @@ describe('dayTooltip', () => {
 
 	it('uses a fallback name verbatim', () => {
 		const day = fold(resp([cell('2026-11-13', 7, 'review', 1)]), ALL, NOW).get('2026-11-13')!;
-		expect(dayTooltip(day, SOURCES, names)).toBe(
-			'2026-11-13: 1 point — 1 flashcard review · Workspace 7 1'
-		);
+		expect(dayTooltip(day, SOURCES, names)).toBe('2026-11-13: 1 point — 1 flashcard review · Workspace 7 1');
 	});
 
 	it('with a stage appends the stage phrase, and today', () => {
-		const day = fold(resp([cell('2026-11-13', 3, 'review', 9)]), { workspace: 3, hidden: [] }, NOW).get('2026-11-13')!;
-		const stage = { stage: 'bud' as const, status: 'open' as const, metric: 'activity:review' as const, amount: 21, target: 50 };
+		const day = fold(resp([cell('2026-11-13', 3, 'review', 9)]), { workspace: 3, hidden: [] }, NOW).get(
+			'2026-11-13'
+		)!;
+		const stage = {
+			stage: 'bud' as const,
+			status: 'open' as const,
+			metric: 'activity:review' as const,
+			amount: 21,
+			target: 50
+		};
 		expect(dayTooltip(day, SOURCES, names, false, { stage })).toBe(
 			'2026-11-13: 9 points — 9 flashcard reviews · 21 of 50 — Bud'
 		);
@@ -201,7 +203,12 @@ describe('dayTooltip', () => {
 	});
 
 	it('foldRange folds any window, not only the one ending today', () => {
-		const map = foldRange(resp([cell('2026-10-31', 3, 'review', 2), cell('2026-11-01', 3, 'review', 1)]), { workspace: 3, hidden: [] }, '2026-10-01', '2026-10-31');
+		const map = foldRange(
+			resp([cell('2026-10-31', 3, 'review', 2), cell('2026-11-01', 3, 'review', 1)]),
+			{ workspace: 3, hidden: [] },
+			'2026-10-01',
+			'2026-10-31'
+		);
 		expect(map.size).toBe(31);
 		expect(map.get('2026-10-31')?.total).toBe(2);
 		expect(map.has('2026-11-01')).toBe(false);
@@ -219,11 +226,7 @@ describe('dayTooltip', () => {
 });
 
 describe('windowSummary', () => {
-	const map = fold(
-		resp([cell('2026-11-13', 3, 'review', 2), cell('2026-11-12', 3, 'read', 19, 5700)]),
-		ALL,
-		NOW
-	);
+	const map = fold(resp([cell('2026-11-13', 3, 'review', 2), cell('2026-11-12', 3, 'read', 19, 5700)]), ALL, NOW);
 
 	it('names the scope and the totals', () => {
 		expect(windowSummary(map, SOURCES, 'workspace')).toBe(
@@ -309,26 +312,46 @@ describe('levelFor', () => {
 
 describe('vacation marks', () => {
 	const period = (id: string, start: string, end: string, scope: 'all' | { workspaces: number[] }) => ({
-		version: 1 as const, id, start, end, scope, createdDay: '2026-01-01', createdAt: '2026-01-01T00:00:00Z'
+		version: 1 as const,
+		id,
+		start,
+		end,
+		scope,
+		createdDay: '2026-01-01',
+		createdAt: '2026-01-01T00:00:00Z'
 	});
 	const empty = resp([]);
 
 	it('marks a workspace view by its own runs', () => {
-		const marks = vacationMarks([period('A', '2026-11-10', '2026-11-11', { workspaces: [2] })], [1, 2], 2, UTC, NOW);
+		const marks = vacationMarks(
+			[period('A', '2026-11-10', '2026-11-11', { workspaces: [2] })],
+			[1, 2],
+			2,
+			UTC,
+			NOW
+		);
 		expect(marks.get('2026-11-10')).toEqual({ mode: 'all', workspaces: [2] });
 		expect(marks.get('2026-11-12')).toBeUndefined();
-		expect(vacationMarks([period('A', '2026-11-10', '2026-11-11', { workspaces: [2] })], [1, 2], 1, UTC, NOW).size).toBe(0);
+		expect(
+			vacationMarks([period('A', '2026-11-10', '2026-11-11', { workspaces: [2] })], [1, 2], 1, UTC, NOW).size
+		).toBe(0);
 	});
 
 	it('marks the all-workspaces view "all" only when every workspace is away', () => {
-		const periods = [period('A', '2026-11-10', '2026-11-11', 'all'), period('B', '2026-11-12', '2026-11-12', { workspaces: [2] })];
+		const periods = [
+			period('A', '2026-11-10', '2026-11-11', 'all'),
+			period('B', '2026-11-12', '2026-11-12', { workspaces: [2] })
+		];
 		const marks = vacationMarks(periods, [1, 2], null, UTC, NOW);
 		expect(marks.get('2026-11-10')).toEqual({ mode: 'all', workspaces: [1, 2] });
 		expect(marks.get('2026-11-12')).toEqual({ mode: 'some', workspaces: [2] });
 	});
 
 	it('puts the marks on the folded days and into the tooltip', () => {
-		const periods = [period('A', '2026-11-10', '2026-11-10', 'all'), period('B', '2026-11-12', '2026-11-12', { workspaces: [2] })];
+		const periods = [
+			period('A', '2026-11-10', '2026-11-10', 'all'),
+			period('B', '2026-11-12', '2026-11-12', { workspaces: [2] })
+		];
 		const marks = vacationMarks(periods, [1, 2], null, UTC, NOW);
 		const map = foldActivity(empty, { workspace: null, hidden: [] }, UTC, NOW, HEATMAP_DAYS, marks);
 		const names = (id: number) => (id === 2 ? '日本語' : '中文');

@@ -33,7 +33,9 @@
 	let nextButton = $state<HTMLElement | undefined>(undefined);
 	let instruction = $state<HTMLElement | null>(null);
 
-	const parts = $derived(exercise.kind === 'cloze' ? clozeParts(exercise.example.text, exercise.example.focus) : null);
+	const parts = $derived(
+		exercise.kind === 'cloze' ? clozeParts(exercise.example.text, exercise.example.focus) : null
+	);
 
 	$effect(() => {
 		const ex = exercise;
@@ -78,7 +80,13 @@
 	{#if tokens === null}
 		<p role="status">{t('grammar.practice.preparing')}</p>
 	{:else}
-		<WordSaladBoard solution={tokens} {seed} disabled={result !== null} language={textLang} onResult={(r) => void answer(firstTry(r))} />
+		<WordSaladBoard
+			solution={tokens}
+			{seed}
+			disabled={result !== null}
+			language={textLang}
+			onResult={(r) => void answer(firstTry(r))}
+		/>
 	{/if}
 {/if}
 

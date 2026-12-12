@@ -66,7 +66,12 @@ describe('install prompt', () => {
 		const target = new EventTarget();
 		const install = new InstallPrompt();
 		install.capture(target);
-		target.dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'dismissed' as const }) }));
+		target.dispatchEvent(
+			Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+				prompt: async () => {},
+				userChoice: Promise.resolve({ outcome: 'dismissed' as const })
+			})
+		);
 		expect(install.available).toBe(true);
 		target.dispatchEvent(new Event('appinstalled'));
 		expect(install.available).toBe(false);
@@ -76,7 +81,11 @@ describe('install prompt', () => {
 describe('requestPersistOnce', () => {
 	function mem(): Storage {
 		const d = new Map<string, string>();
-		return { getItem: (k: string) => d.get(k) ?? null, setItem: (k: string, v: string) => void d.set(k, v), removeItem: (k: string) => void d.delete(k) } as Storage;
+		return {
+			getItem: (k: string) => d.get(k) ?? null,
+			setItem: (k: string, v: string) => void d.set(k, v),
+			removeItem: (k: string) => void d.delete(k)
+		} as Storage;
 	}
 
 	it('asks once, and only when running standalone', async () => {
@@ -90,6 +99,8 @@ describe('requestPersistOnce', () => {
 	});
 
 	it('never throws without the API', async () => {
-		await expect(requestPersistOnce({ standalone: true, persist: undefined, storage: mem() })).resolves.toBeUndefined();
+		await expect(
+			requestPersistOnce({ standalone: true, persist: undefined, storage: mem() })
+		).resolves.toBeUndefined();
 	});
 });

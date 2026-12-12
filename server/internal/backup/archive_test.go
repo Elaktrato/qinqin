@@ -44,7 +44,6 @@ type zopts struct {
 	noMan    bool
 	extra    []zip.FileHeader // entries written verbatim after the rest (with data in rawData)
 	flags    map[string]uint16
-	method   map[string]uint16
 	dupOf    string
 }
 

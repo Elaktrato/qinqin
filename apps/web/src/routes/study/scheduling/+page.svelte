@@ -8,8 +8,8 @@
 	import OptimizePanel from '#lib/features/flashcards/scheduling/OptimizePanel.svelte';
 	import PreviewPanel from '#lib/features/flashcards/scheduling/PreviewPanel.svelte';
 	import SavedSets from '#lib/features/flashcards/scheduling/SavedSets.svelte';
-import { contextForData, currentContext } from '#lib/studycore/currentContext.ts';
-import type { StudyContext } from '#lib/studycore/studyContext.ts';
+	import { contextForData, currentContext } from '#lib/studycore/currentContext.ts';
+	import type { StudyContext } from '#lib/studycore/studyContext.ts';
 	import { buildDataset, type Dataset } from '#lib/features/flashcards/fsrs/dataset.ts';
 	import { evaluate, type Fit } from '#lib/features/flashcards/fsrs/evaluate.ts';
 	import type { HeldOut, OptimizeResult } from '#lib/features/flashcards/fsrs/optimize.ts';
@@ -193,10 +193,7 @@ import type { StudyContext } from '#lib/studycore/studyContext.ts';
 		}
 		previewPending = true;
 		const ctl = new AbortController();
-		runPreview(
-			{ ...data, from: c.fromW, to: c.w, now: new Date(), ctx },
-			{ signal: ctl.signal }
-		)
+		runPreview({ ...data, from: c.fromW, to: c.w, now: new Date(), ctx }, { signal: ctl.signal })
 			.then((p) => {
 				preview = p;
 				previewPending = false;
@@ -303,10 +300,7 @@ import type { StudyContext } from '#lib/studycore/studyContext.ts';
 				return undefined;
 			},
 			null,
-			(before) =>
-				(fsrs.pointer ?? null) !== before
-					? t('study.sched.deletedActiveChanged')
-					: null
+			(before) => ((fsrs.pointer ?? null) !== before ? t('study.sched.deletedActiveChanged') : null)
 		);
 	}
 
@@ -335,13 +329,12 @@ import type { StudyContext } from '#lib/studycore/studyContext.ts';
 
 	function activeSetLabel(active: { source: string; createdAt: string; labelled?: number }): string {
 		const day = active.createdAt.slice(0, 10);
-		const label = active.source === 'optimized' ? t('study.sched.optimised', { day }) : t('study.sched.imported', { day });
+		const label =
+			active.source === 'optimized' ? t('study.sched.optimised', { day }) : t('study.sched.imported', { day });
 		return active.labelled === undefined ? label : t('study.sched.withReviews', { count: active.labelled, label });
 	}
 
-	const activeLabel = $derived(
-		fsrs.active === null ? t('study.sched.default') : activeSetLabel(fsrs.active)
-	);
+	const activeLabel = $derived(fsrs.active === null ? t('study.sched.default') : activeSetLabel(fsrs.active));
 </script>
 
 <svelte:head>
@@ -351,14 +344,22 @@ import type { StudyContext } from '#lib/studycore/studyContext.ts';
 <!-- SettingsScheduling's full page (#369): the screen head back to Settings → Scheduling (where the leech rows and
      the row to this page live, #366), the states in the content's place, the undo as the library's strip. -->
 <div class="page-body page">
-	<PageHead title={t('study.sched.title')} back="/settings?tab=scheduling" backLabel={t('study.sched.backToSettings')} />
+	<PageHead
+		title={t('study.sched.title')}
+		back="/settings?tab=scheduling"
+		backLabel={t('study.sched.backToSettings')}
+	/>
 
 	{#if workspaceId === null}
 		<StateNote kind="no-workspace" />
 	{:else if loading}
 		<Skeleton count={4} label={t('study.sched.loading')} />
 	{:else if loadError}
-		<StateNote kind="error" text={loadError} action={{ label: t('common.action.retry'), onclick: () => load(workspaceId) }} />
+		<StateNote
+			kind="error"
+			text={loadError}
+			action={{ label: t('common.action.retry'), onclick: () => load(workspaceId) }}
+		/>
 	{:else}
 		{#if problem}
 			<p class="error" role="alert">{problem}</p>
@@ -366,7 +367,9 @@ import type { StudyContext } from '#lib/studycore/studyContext.ts';
 		<p class="active">
 			{t('study.sched.active', { label: activeLabel })}
 			{#if fsrs.active !== null}
-				<Button variant="plain" disabled={locked} onclick={() => use(null)}>{t('study.sched.useDefaults')}</Button>
+				<Button variant="plain" disabled={locked} onclick={() => use(null)}>
+					{t('study.sched.useDefaults')}
+				</Button>
 			{/if}
 		</p>
 
@@ -414,7 +417,12 @@ import type { StudyContext } from '#lib/studycore/studyContext.ts';
 </div>
 
 {#if undo}
-	<UndoStrip message={undo.text} duration={UNDO_MS} onaction={() => void undoLast()} ondismiss={() => (undo = null)} />
+	<UndoStrip
+		message={undo.text}
+		duration={UNDO_MS}
+		onaction={() => void undoLast()}
+		ondismiss={() => (undo = null)}
+	/>
 {/if}
 
 <style>

@@ -73,8 +73,7 @@ function randomChars(rand: () => number, count: number): CharRow[] {
 	for (let n = 0; n < count; n++) {
 		const c = String.fromCodePoint(0x4e00 + n);
 		const r: CharRow = { i: n + 1, c };
-		const maybe = <T>(values: readonly T[]): T | undefined =>
-			rand() < 0.35 ? undefined : pick(rand, values);
+		const maybe = <T>(values: readonly T[]): T | undefined => (rand() < 0.35 ? undefined : pick(rand, values));
 		const s = maybe([1, 2, 3, 7, 12, 29, 0, -1, 2.5]);
 		if (s !== undefined) r.s = s;
 		const g = maybe([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]);
@@ -176,7 +175,13 @@ describe('groupOptions', () => {
 			scheme(21, 'JLPT kanji (approximate)', 'ja', 'jlpt-kanji', ['N5']),
 			scheme(22, 'Jōyō kanji by school grade', 'ja', 'my-joyo', ['A'])
 		];
-		expect(groupOptions('ja', ja).map((o) => o.key)).toEqual(['grade', 'freq', 'strokes', 'scheme:21', 'scheme:22']);
+		expect(groupOptions('ja', ja).map((o) => o.key)).toEqual([
+			'grade',
+			'freq',
+			'strokes',
+			'scheme:21',
+			'scheme:22'
+		]);
 		expect(HIDDEN_GROUPING_PACK_IDS.has('joyo-grades')).toBe(true);
 	});
 
@@ -256,14 +261,7 @@ describe('buildSections: ja frequency', () => {
 			row(10, 'j', { f: 0 })
 		];
 		const sections = buildSections(chars, 'freq');
-		expect(labels(sections)).toEqual([
-			'1–500',
-			'501–1000',
-			'1001–1500',
-			'1501–2000',
-			'2001–2501',
-			'Not ranked'
-		]);
+		expect(labels(sections)).toEqual(['1–500', '501–1000', '1001–1500', '1501–2000', '2001–2501', 'Not ranked']);
 		expect(glyphs(bySection(sections, '1–500'))).toEqual(['a', 'b']);
 		expect(glyphs(bySection(sections, '2001–2501'))).toEqual(['g', 'h']);
 		expect(glyphs(bySection(sections, 'Not ranked'))).toEqual(['i', 'j']);
@@ -325,11 +323,7 @@ describe('buildSections: zh HK grade', () => {
 	it('orders primary grades 1–6 then No grade', () => {
 		const chars = [row(1, 'a', { h: 6 }), row(2, 'b', { h: 1 }), row(3, 'c'), row(4, 'd', { h: 7 })];
 		const sections = buildSections(chars, 'hkgrade');
-		expect(labels(sections)).toEqual([
-			'Primary grade 1 (Hong Kong)',
-			'Primary grade 6 (Hong Kong)',
-			'No grade'
-		]);
+		expect(labels(sections)).toEqual(['Primary grade 1 (Hong Kong)', 'Primary grade 6 (Hong Kong)', 'No grade']);
 		expect(glyphs(bySection(sections, 'No grade'))).toEqual(['c', 'd']);
 	});
 });
@@ -387,10 +381,16 @@ describe('buildSections: property checks', () => {
 				const seen = sections.flatMap((s) => s.chars.map((c) => c.i));
 				expect(seen.length, key).toBe(chars.length);
 				expect(new Set(seen).size, key).toBe(chars.length);
-				expect(sections.every((s) => s.chars.length > 0), key).toBe(true);
+				expect(
+					sections.every((s) => s.chars.length > 0),
+					key
+				).toBe(true);
 				for (const section of sections) {
 					const order = section.chars.map((c) => c.i);
-					expect([...order].sort((a, b) => a - b), key).toEqual(order);
+					expect(
+						[...order].sort((a, b) => a - b),
+						key
+					).toEqual(order);
 				}
 			}
 		});
@@ -458,7 +458,15 @@ function cell(c: string, score: number, extra: Partial<CharRow> = {}): CellState
 
 describe('sectionStats', () => {
 	it('counts learned at the threshold and every stage', () => {
-		const cells = [cell('a', 0), cell('b', 10), cell('c', 30), cell('g', 64), cell('d', 79), cell('e', 80), cell('f', 100)];
+		const cells = [
+			cell('a', 0),
+			cell('b', 10),
+			cell('c', 30),
+			cell('g', 64),
+			cell('d', 79),
+			cell('e', 80),
+			cell('f', 100)
+		];
 		expect(MASTERY_THRESHOLD).toBe(80);
 		expect(MASTERY_THRESHOLD).toBe(MASTERY_SOURCE);
 		expect(stageOf(MASTERY_SOURCE)).toBe('mastered');
@@ -630,7 +638,9 @@ describe('docs/contracts/decks/char-mastery.json: cells over variant glyphs', ()
 	for (const c of fixture.cells) {
 		it(c.name, () => {
 			const cells = cellStates(c.chars, new Map(Object.entries(c.mastery)));
-			expect(cells.map((x) => ({ c: x.char.c, score: x.score, stage: x.stage, reviewedCards: x.reviewedCards }))).toEqual(c.expect);
+			expect(
+				cells.map((x) => ({ c: x.char.c, score: x.score, stage: x.stage, reviewedCards: x.reviewedCards }))
+			).toEqual(c.expect);
 			expect(cells.map((x) => x.char)).toEqual(c.chars);
 		});
 	}

@@ -15,18 +15,34 @@ const provider = (over: Partial<ProviderInfo> & { id: string }): ProviderInfo =>
 });
 
 const ANTHROPIC = provider({
-	id: 'anthropic', name: 'Anthropic', kind: 'anthropic', defaultModel: 'claude-opus-5-5',
-	models: [{ id: 'claude-opus-5-5', label: 'Claude Opus 5.5' }, { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' }]
+	id: 'anthropic',
+	name: 'Anthropic',
+	kind: 'anthropic',
+	defaultModel: 'claude-opus-5-5',
+	models: [
+		{ id: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
+		{ id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' }
+	]
 });
 const DEEPSEEK = provider({
-	id: 'deepseek', name: 'DeepSeek', defaultModel: 'deepseek-flash', structured: 'json_object',
+	id: 'deepseek',
+	name: 'DeepSeek',
+	defaultModel: 'deepseek-flash',
+	structured: 'json_object',
 	models: [
 		{ id: 'deepseek-flash', label: 'DeepSeek Flash', vision: true },
 		{ id: 'deepseek-v4-pro', label: 'DeepSeek V4 Pro', vision: false }
 	]
 });
 const OPENAI = provider({ id: 'openai', name: 'OpenAI' });
-const CUSTOM = provider({ id: 'custom-abcdefghij', name: 'Company gateway', custom: true, host: 'llm.example.com', keyRequired: false, structured: 'json_object' });
+const CUSTOM = provider({
+	id: 'custom-abcdefghij',
+	name: 'Company gateway',
+	custom: true,
+	host: 'llm.example.com',
+	keyRequired: false,
+	structured: 'json_object'
+});
 
 const PROVIDERS: ProvidersResponse = {
 	providers: [ANTHROPIC, OPENAI, DEEPSEEK, CUSTOM],
@@ -35,14 +51,27 @@ const PROVIDERS: ProvidersResponse = {
 };
 
 const key = (id: string, model: string, over: Partial<StoredKey> = {}): StoredKey => ({
-	provider: id, hint: '…1234', model, state: 'ok', createdAt: '', ...over
+	provider: id,
+	hint: '…1234',
+	model,
+	state: 'ok',
+	createdAt: '',
+	...over
 });
 
 function status(over: Partial<AiStatus> = {}, reason = ''): AiStatus {
 	return {
-		secret: 'ok', provider: '', fake: false, key: null, keys: [], active: null, models: [],
+		secret: 'ok',
+		provider: '',
+		fake: false,
+		key: null,
+		keys: [],
+		active: null,
+		models: [],
 		usage: { callsLastHour: 0, limitPerHour: 30, inputTokens: 0, outputTokens: 0 },
-		available: reason === '', reason, ...over
+		available: reason === '',
+		reason,
+		...over
 	};
 }
 
@@ -96,17 +125,43 @@ describe('canAddKey', () => {
 describe('rows', () => {
 	it('orders the active provider first and keeps the rest in stored order', () => {
 		const keys = [key('anthropic', 'claude-opus-5-5'), key('openai', 'm'), key('deepseek', 'deepseek-v4-pro')];
-		const rows = aiSettingsView(status({ keys, active: { provider: 'deepseek', name: 'DeepSeek', model: 'deepseek-v4-pro', vision: false, structured: 'json_object' } }), PROVIDERS).rows;
+		const rows = aiSettingsView(
+			status({
+				keys,
+				active: {
+					provider: 'deepseek',
+					name: 'DeepSeek',
+					model: 'deepseek-v4-pro',
+					vision: false,
+					structured: 'json_object'
+				}
+			}),
+			PROVIDERS
+		).rows;
 		expect(rows.map((r) => r.id)).toEqual(['deepseek', 'anthropic', 'openai']);
 		expect(rows.map((r) => r.active)).toEqual([true, false, false]);
 	});
 
 	it('fills name, model label, vision (model override) and structured label', () => {
-		const keys = [key('deepseek', 'deepseek-v4-pro'), key('anthropic', 'claude-sonnet-5-5'), key('openai', 'my-own-model')];
+		const keys = [
+			key('deepseek', 'deepseek-v4-pro'),
+			key('anthropic', 'claude-sonnet-5-5'),
+			key('openai', 'my-own-model')
+		];
 		const rows = aiSettingsView(status({ keys }), PROVIDERS).rows;
 		const by = Object.fromEntries(rows.map((r) => [r.id, r]));
-		expect(by.deepseek).toMatchObject({ name: 'DeepSeek', modelLabel: 'DeepSeek V4 Pro', vision: false, structuredLabel: 'JSON mode', hint: '…1234' });
-		expect(by.anthropic).toMatchObject({ modelLabel: 'Claude Sonnet 5.5', vision: true, structuredLabel: 'Structured replies' });
+		expect(by.deepseek).toMatchObject({
+			name: 'DeepSeek',
+			modelLabel: 'DeepSeek V4 Pro',
+			vision: false,
+			structuredLabel: 'JSON mode',
+			hint: '…1234'
+		});
+		expect(by.anthropic).toMatchObject({
+			modelLabel: 'Claude Sonnet 5.5',
+			vision: true,
+			structuredLabel: 'Structured replies'
+		});
 		expect(by.openai).toMatchObject({ modelLabel: 'my-own-model', vision: true });
 	});
 
@@ -122,7 +177,12 @@ describe('rows', () => {
 			PROVIDERS
 		).rows;
 		expect(rows).toHaveLength(1);
-		expect(rows[0]).toMatchObject({ id: 'gemini', name: 'Google Gemini', state: 'disabled', stateText: 'Turned off by the server' });
+		expect(rows[0]).toMatchObject({
+			id: 'gemini',
+			name: 'Google Gemini',
+			state: 'disabled',
+			stateText: 'Turned off by the server'
+		});
 	});
 
 	it('shows the admin host for a custom endpoint', () => {
@@ -136,7 +196,12 @@ describe('addable', () => {
 		const v = aiSettingsView(status({ keys: [key('anthropic', 'claude-opus-5-5')] }), PROVIDERS);
 		expect(v.addable.builtin.map((p) => p.id)).toEqual(['openai', 'deepseek']);
 		expect(v.addable.custom.map((p) => p.id)).toEqual(['custom-abcdefghij']);
-		const all = aiSettingsView(status({ keys: [key('anthropic', 'm'), key('openai', 'm'), key('deepseek', 'm'), key('custom-abcdefghij', 'm')] }), PROVIDERS);
+		const all = aiSettingsView(
+			status({
+				keys: [key('anthropic', 'm'), key('openai', 'm'), key('deepseek', 'm'), key('custom-abcdefghij', 'm')]
+			}),
+			PROVIDERS
+		);
 		expect(all.addable.builtin).toEqual([]);
 		expect(all.addable.custom).toEqual([]);
 	});
@@ -150,7 +215,9 @@ describe('addable', () => {
 describe('lines and helpers', () => {
 	it('formats usage with grouped numbers', () => {
 		const usage = { callsLastHour: 3, limitPerHour: 30, inputTokens: 12345, outputTokens: 2345 };
-		expect(aiSettingsView(status({ usage }), PROVIDERS).usageLine).toBe('3 of 30 AI calls this hour · 12,345 tokens in, 2,345 out');
+		expect(aiSettingsView(status({ usage }), PROVIDERS).usageLine).toBe(
+			'3 of 30 AI calls this hour · 12,345 tokens in, 2,345 out'
+		);
 	});
 
 	it('flags the fake provider', () => {

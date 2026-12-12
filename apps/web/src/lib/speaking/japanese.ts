@@ -75,7 +75,9 @@ function bridged(contour: Contour): number[] {
 		const v = st[i];
 		if (v === null) continue;
 		if (last < 0) for (let k = 0; k < i; k++) out[k] = v;
-		else for (let k = last + 1; k < i; k++) out[k] = (st[last] as number) + ((v - (st[last] as number)) * (k - last)) / (i - last);
+		else
+			for (let k = last + 1; k < i; k++)
+				out[k] = (st[last] as number) + ((v - (st[last] as number)) * (k - last)) / (i - last);
 		out[i] = v;
 		last = i;
 	}
@@ -90,10 +92,14 @@ function bridged(contour: Contour): number[] {
 export function judgeAccent(
 	contour: Contour,
 	pattern: PitchAccentPattern,
-	thresholds: Pick<StrictThresholds, 'accentWrongFall' | 'accentWrongFlat'> = { accentWrongFall: DOWNSTEP, accentWrongFlat: NO_FALL }
+	thresholds: Pick<StrictThresholds, 'accentWrongFall' | 'accentWrongFlat'> = {
+		accentWrongFall: DOWNSTEP,
+		accentWrongFlat: NO_FALL
+	}
 ): AccentFeedback {
 	const voiced = contour.points.filter((p) => p.st !== null).length;
-	if (voiced < MIN_VOICED || pattern.morae < 1) return { expected: pattern, heard: null, match: null, sure: false, fall: null };
+	if (voiced < MIN_VOICED || pattern.morae < 1)
+		return { expected: pattern, heard: null, match: null, sure: false, fall: null };
 	const st = bridged(contour);
 	const times = contour.points.map((p) => p.time);
 	const span = Math.max(1e-6, contour.end - contour.start);

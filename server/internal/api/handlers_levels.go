@@ -170,5 +170,5 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 	h.Set("Content-Type", "application/json")
 	h.Set("Content-Length", strconv.Itoa(len(body)))
 	w.WriteHeader(http.StatusOK)
-	w.Write(body)
+	_, _ = w.Write(body)
 }

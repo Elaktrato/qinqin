@@ -69,7 +69,14 @@ function deferred<T>() {
 beforeEach(() => {
 	select(1);
 	flashcards(true);
-	vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+	vi.mocked(loadStudyHistory).mockResolvedValue({
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
+	});
 	vi.mocked(reviewsPerDay).mockReturnValue(series({ '2026-11-17': 21, '2026-11-18': 7 }));
 });
 afterEach(() => {
@@ -87,10 +94,7 @@ describe('ReviewsPerDayWidget', () => {
 		expect(container.querySelectorAll('.chart [data-day]')).toHaveLength(30);
 		expect(container.querySelectorAll('.chart .bar')).toHaveLength(2);
 		const list = container.querySelectorAll('ul.sr-only li');
-		expect([...list].map((li) => li.textContent)).toEqual([
-			'17 Nov: 21 reviews',
-			'18 Nov: 7 reviews, today'
-		]);
+		expect([...list].map((li) => li.textContent)).toEqual(['17 Nov: 21 reviews', '18 Nov: 7 reviews, today']);
 		expect(container.querySelector('.chart')?.getAttribute('aria-hidden')).toBe('true');
 	});
 
@@ -207,7 +211,9 @@ describe('ReviewsPerDayWidget in a Japanese interface', () => {
 	it('marks today beside the day', async () => {
 		installCatalogue('ja', ja);
 		const { container } = render(ReviewsPerDayWidget, { context: ctx.context });
-		await waitFor(() => expect(container.querySelector('[data-day="2026-11-18"]')?.getAttribute('title')).toMatch(/（今日）：/));
+		await waitFor(() =>
+			expect(container.querySelector('[data-day="2026-11-18"]')?.getAttribute('title')).toMatch(/（今日）：/)
+		);
 		expect(container.querySelector('[data-day="2026-11-18"]')?.getAttribute('title')).not.toContain(',');
 	});
 });

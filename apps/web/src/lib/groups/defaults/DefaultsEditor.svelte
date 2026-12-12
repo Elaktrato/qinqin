@@ -16,7 +16,16 @@
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { keyedData } from '#lib/sync/keyed.ts';
 	import { Button, CheckRow, Field, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
-	import { captureAppearance, captureStudy, fieldsSet, withDeck, withFeature, withWorkspace, withWorkspaceChange, withoutWorkspace } from './editor';
+	import {
+		captureAppearance,
+		captureStudy,
+		fieldsSet,
+		withDeck,
+		withFeature,
+		withWorkspace,
+		withWorkspaceChange,
+		withoutWorkspace
+	} from './editor';
 	import { deckKey, FIELDS, parseProfile, type Deck, type Field as ApplyField, type Profile } from './profile';
 	const DECK_STARTER = 'starter';
 
@@ -39,7 +48,9 @@
 	let applyFields = $state<ApplyField[]>([]);
 	let preview = $state<number | null>(null);
 
-	const featureRows = $derived(coreFeatures.map((f) => ({ id: f.id, title: f.title, value: profile.features?.[f.id] })));
+	const featureRows = $derived(
+		coreFeatures.map((f) => ({ id: f.id, title: f.title, value: profile.features?.[f.id] }))
+	);
 	const offered = $derived(languages.filter((l) => l.installed || l.kind === 'code'));
 	const setFields = $derived(fieldsSet(profile));
 
@@ -138,7 +149,13 @@
 			const rows = keyedData(ws.id);
 			const [setup, goals] = await Promise.all([rows.find('study-setup'), rows.find('goals:workspace')]);
 			const got = captureStudy(ws.settings, setup, goals);
-			change(withWorkspaceChange(profile, index, { settings: got.settings, studySetup: got.studySetup, goal: got.goal }));
+			change(
+				withWorkspaceChange(profile, index, {
+					settings: got.settings,
+					studySetup: got.studySetup,
+					goal: got.goal
+				})
+			);
 		} catch (err) {
 			error = errorText(err, t('groups.defaults.loadFailed'));
 		}
@@ -171,7 +188,9 @@
 	}
 
 	function toggleField(field: ApplyField, on: boolean): void {
-		applyFields = on ? FIELDS.filter((f) => f === field || applyFields.includes(f)) : applyFields.filter((f) => f !== field);
+		applyFields = on
+			? FIELDS.filter((f) => f === field || applyFields.includes(f))
+			: applyFields.filter((f) => f !== field);
 		preview = null;
 	}
 
@@ -228,7 +247,9 @@
 				<p class="muted">{profile.appearance ? t('groups.defaults.theme.set') : t('groups.defaults.none')}</p>
 				<div class="actions">
 					<Button disabled={busy} onclick={useMyAppearance}>{t('groups.defaults.theme.useMine')}</Button>
-					{#if profile.appearance}<Button disabled={busy} onclick={clearAppearance}>{t('groups.defaults.remove')}</Button>{/if}
+					{#if profile.appearance}<Button disabled={busy} onclick={clearAppearance}>
+							{t('groups.defaults.remove')}
+						</Button>{/if}
 				</div>
 			</fieldset>
 
@@ -259,7 +280,9 @@
 				<legend>{t('groups.defaults.workspaces.label')}</legend>
 				<p class="muted">{t('groups.defaults.workspaces.hint')}</p>
 				{#each profile.workspaces ?? [] as ws, i (`${ws.language}\u0000${ws.name}`)}
-					{@const title = ws.name ? t('groups.defaults.workspaces.named', { language: languageLabel(ws.language), name: ws.name }) : languageLabel(ws.language)}
+					{@const title = ws.name
+						? t('groups.defaults.workspaces.named', { language: languageLabel(ws.language), name: ws.name })
+						: languageLabel(ws.language)}
 					<section class="workspace" aria-label={title}>
 						<SectionHeading text={title} level={4} />
 						<div class="chips">
@@ -270,15 +293,20 @@
 									aria-label={t('groups.defaults.decks.removeNamed', {
 										name: deckLabel(deck)
 									})}
-									onclick={() => change(withDeck(profile, i, deck, false))}>{t('groups.defaults.remove')}</Button
+									onclick={() => change(withDeck(profile, i, deck, false))}
 								>
+									{t('groups.defaults.remove')}
+								</Button>
 							{/each}
 						</div>
 						<div class="actions">
 							{#if !(ws.decks ?? []).some((d) => d.type === DECK_STARTER)}
-								<Button disabled={busy} onclick={() => change(withDeck(profile, i, { type: DECK_STARTER }, true))}
-									>{t('groups.defaults.decks.addStarter')}</Button
+								<Button
+									disabled={busy}
+									onclick={() => change(withDeck(profile, i, { type: DECK_STARTER }, true))}
 								>
+									{t('groups.defaults.decks.addStarter')}
+								</Button>
 							{/if}
 						</div>
 						{#if decksOf(ws.language).length > 0}
@@ -289,10 +317,15 @@
 									onchange={(e) => (levelPick = { ...levelPick, [i]: e.currentTarget.value })}
 									options={[
 										{ value: '', label: t('groups.defaults.decks.choose') },
-										...decksOf(ws.language).map((d) => ({ value: `${d.packId}\u0000${d.level}`, label: `${d.schemeName} · ${d.level}` }))
+										...decksOf(ws.language).map((d) => ({
+											value: `${d.packId}\u0000${d.level}`,
+											label: `${d.schemeName} · ${d.level}`
+										}))
 									]}
 								/>
-								<Button disabled={busy || !levelPick[i]} onclick={() => addLevel(i, ws.language)}>{t('groups.defaults.decks.add')}</Button>
+								<Button disabled={busy || !levelPick[i]} onclick={() => addLevel(i, ws.language)}>
+									{t('groups.defaults.decks.add')}
+								</Button>
 							</div>
 						{/if}
 
@@ -301,7 +334,9 @@
 							{#if ws.settings}<Tag>{t('groups.defaults.study.settings')}</Tag>{/if}
 							{#if ws.studySetup}<Tag>{t('groups.defaults.study.setup')}</Tag>{/if}
 							{#if ws.goal}<Tag>{t('groups.defaults.study.goal')}</Tag>{/if}
-							{#if !ws.settings && !ws.studySetup && !ws.goal}<span class="muted">{t('groups.defaults.none')}</span>{/if}
+							{#if !ws.settings && !ws.studySetup && !ws.goal}<span class="muted">
+									{t('groups.defaults.none')}
+								</span>{/if}
 						</div>
 						{#if myWorkspaces(ws.language).length > 0}
 							<div class="pick">
@@ -311,21 +346,33 @@
 									onchange={(e) => (studyPick = { ...studyPick, [i]: e.currentTarget.value })}
 									options={[
 										{ value: '', label: t('groups.defaults.study.choose') },
-										...myWorkspaces(ws.language).map((w) => ({ value: String(w.id), label: w.name || languageLabel(w.language) }))
+										...myWorkspaces(ws.language).map((w) => ({
+											value: String(w.id),
+											label: w.name || languageLabel(w.language)
+										}))
 									]}
 								/>
-								<Button disabled={busy || !studyPick[i]} onclick={() => useMyStudy(i)}>{t('groups.defaults.study.useMine')}</Button>
+								<Button disabled={busy || !studyPick[i]} onclick={() => useMyStudy(i)}>
+									{t('groups.defaults.study.useMine')}
+								</Button>
 							</div>
 						{:else}
 							<p class="muted">{t('groups.defaults.study.noneOfMine')}</p>
 						{/if}
 						<div class="actions">
 							{#if ws.settings || ws.studySetup || ws.goal}
-								<Button disabled={busy} onclick={() => clearStudy(i)}>{t('groups.defaults.study.clear')}</Button>
+								<Button disabled={busy} onclick={() => clearStudy(i)}>
+									{t('groups.defaults.study.clear')}
+								</Button>
 							{/if}
-							<Button tone="danger" disabled={busy} aria-label={t('groups.defaults.workspaces.removeNamed', { name: title })}
-								onclick={() => change(withoutWorkspace(profile, i))}>{t('groups.defaults.workspaces.remove')}</Button
+							<Button
+								tone="danger"
+								disabled={busy}
+								aria-label={t('groups.defaults.workspaces.removeNamed', { name: title })}
+								onclick={() => change(withoutWorkspace(profile, i))}
 							>
+								{t('groups.defaults.workspaces.remove')}
+							</Button>
 						</div>
 					</section>
 				{/each}
@@ -335,8 +382,15 @@
 						bind:value={newLanguage}
 						options={offered.map((l) => ({ value: l.code, label: l.name || languageName(l.code) }))}
 					/>
-					<Field label={t('groups.defaults.workspaces.name')} bind:value={newName} maxlength={40} autocomplete="off" />
-					<Button type="submit" disabled={busy || newLanguage === ''}>{t('groups.defaults.workspaces.add')}</Button>
+					<Field
+						label={t('groups.defaults.workspaces.name')}
+						bind:value={newName}
+						maxlength={40}
+						autocomplete="off"
+					/>
+					<Button type="submit" disabled={busy || newLanguage === ''}>
+						{t('groups.defaults.workspaces.add')}
+					</Button>
 				</form>
 			</fieldset>
 
@@ -353,16 +407,26 @@
 		{:else}
 			<div role="group" aria-describedby={`${uid}-apply`}>
 				{#each setFields as field (field)}
-					<CheckRow label={t(FIELD_LABEL[field])} checked={applyFields.includes(field)} disabled={busy}
-						onchange={(on) => toggleField(field, on)} />
+					<CheckRow
+						label={t(FIELD_LABEL[field])}
+						checked={applyFields.includes(field)}
+						disabled={busy}
+						onchange={(on) => toggleField(field, on)}
+					/>
 				{/each}
 			</div>
 			{#if preview !== null}<p role="status">{t('groups.defaults.apply.count', { count: preview })}</p>{/if}
 			<div class="actions">
-				<Button disabled={busy || applyFields.length === 0} onclick={() => runApply(true)}>{t('groups.defaults.apply.preview')}</Button>
-				<Button variant="primary" disabled={busy || preview === null || preview === 0} onclick={() => runApply(false)}
-					>{t('groups.defaults.apply.submit')}</Button
+				<Button disabled={busy || applyFields.length === 0} onclick={() => runApply(true)}>
+					{t('groups.defaults.apply.preview')}
+				</Button>
+				<Button
+					variant="primary"
+					disabled={busy || preview === null || preview === 0}
+					onclick={() => runApply(false)}
 				>
+					{t('groups.defaults.apply.submit')}
+				</Button>
 			</div>
 		{/if}
 	</Section>
@@ -409,7 +473,6 @@
 	.workspace > :global(.section-heading) {
 		margin-bottom: var(--space-2);
 	}
-
 
 	.chips,
 	.actions,

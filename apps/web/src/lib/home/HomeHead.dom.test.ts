@@ -36,7 +36,10 @@ const iso = (daysAgo: number): string => new Date(now.getTime() - daysAgo * 86_4
 
 describe('HomeHead', () => {
 	it('shows the streak, the 28-day strip as a group of days, the level and the stages', async () => {
-		const cards = [build.card({ id: 'c1', entryId: 1, createdAt: iso(3) }), build.card({ id: 'c2', entryId: 2, createdAt: iso(3) })];
+		const cards = [
+			build.card({ id: 'c1', entryId: 1, createdAt: iso(3) }),
+			build.card({ id: 'c2', entryId: 2, createdAt: iso(3) })
+		];
 		const reviews = [
 			build.review({ cardId: 'c1', ts: iso(2), grade: 3, meta: { durationMs: 30_000 } }),
 			build.review({ cardId: 'c1', ts: iso(1), grade: 3, meta: { durationMs: 30_000 } }),
@@ -125,7 +128,9 @@ describe('HomeHead', () => {
 		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'ja', name: 'ja' } as never });
 		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }], status: 'ready' });
 		const cards = [build.card({ id: 'c1', entryId: 1, createdAt: iso(3) })];
-		const reviews = [1, 2, 3].map(() => build.review({ cardId: 'c1', ts: iso(2), grade: 3, meta: { durationMs: 60_000 } }));
+		const reviews = [1, 2, 3].map(() =>
+			build.review({ cardId: 'c1', ts: iso(2), grade: 3, meta: { durationMs: 60_000 } })
+		);
 		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ cards, reviews }));
 		render(HomeHead, { context: ctx.context });
 		await screen.findByRole('radiogroup');
@@ -142,7 +147,13 @@ describe('HomeHead', () => {
 
 		// A copy kept before the days could be chosen held today's minutes as a number.
 		const { holdValue } = await import('#lib/widgets/widgetLoad.svelte.ts');
-		const kept = JSON.parse(localStorage.getItem([...Array(localStorage.length).keys()].map((i) => localStorage.key(i) ?? '').find((k) => k.startsWith('qinqin.home.')) ?? '') ?? 'null');
+		const kept = JSON.parse(
+			localStorage.getItem(
+				[...Array(localStorage.length).keys()]
+					.map((i) => localStorage.key(i) ?? '')
+					.find((k) => k.startsWith('qinqin.home.')) ?? ''
+			) ?? 'null'
+		);
 		expect(kept).not.toBeNull();
 		ctx.session.caches.held.values.clear();
 		const head = kept.held['home-head'].value;

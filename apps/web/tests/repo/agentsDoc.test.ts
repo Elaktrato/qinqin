@@ -86,10 +86,13 @@ function agentsFindings(md: string, repo: Repo): string[] {
 		const clean = text.replace(/\/$/, '');
 		if (clean.includes('*')) {
 			const glob = new RegExp(`^${clean.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*')}$`);
-			if (!repo.ignoredEntries.some((entry) => glob.test(entry))) out.push(`\`${text}\`: a pattern that matches no ignored path`);
+			if (!repo.ignoredEntries.some((entry) => glob.test(entry)))
+				out.push(`\`${text}\`: a pattern that matches no ignored path`);
 			continue;
 		}
-		const found = BASES.some((base) => repo.exists(base + clean) || repo.ignored(base + clean) || repo.ignored(`${base}${clean}/`));
+		const found = BASES.some(
+			(base) => repo.exists(base + clean) || repo.ignored(base + clean) || repo.ignored(`${base}${clean}/`)
+		);
 		if (found || (!clean.includes('/') && repo.hasBaseName(clean))) continue;
 		if (!clean.includes('/')) {
 			out.push(`\`${text}\`: no tracked file of that name`);
@@ -100,7 +103,8 @@ function agentsFindings(md: string, repo: Repo): string[] {
 
 	for (const line of code) {
 		const make = /^\s*make ([\w.-]+)/.exec(line);
-		if (make && !repo.makeTargets.has(make[1])) out.push(`code line "${line.trim()}": no Makefile target ${make[1]}`);
+		if (make && !repo.makeTargets.has(make[1]))
+			out.push(`code line "${line.trim()}": no Makefile target ${make[1]}`);
 	}
 	return out;
 }
@@ -156,7 +160,10 @@ describe('AGENTS.md', () => {
 
 describe('the AGENTS.md check fails on a planted mistake', () => {
 	const repo: Repo = {
-		exists: (path) => ['AGENTS.md', 'docs', 'docs/wiki', 'docs/wiki/Development.md', 'apps/web/src/lib/ui', 'Makefile'].includes(path),
+		exists: (path) =>
+			['AGENTS.md', 'docs', 'docs/wiki', 'docs/wiki/Development.md', 'apps/web/src/lib/ui', 'Makefile'].includes(
+				path
+			),
 		hasBaseName: (name) => name === 'en.json',
 		ignored: (path) => path === 'plugins/upstream/',
 		ignoredEntries: ['plugins/data-local', 'plugins/upstream'],

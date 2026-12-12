@@ -16,7 +16,10 @@
 	import { useApp } from '#lib/context/context.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { SessionHints } from '#lib/features/flashcards/session/sessionHints.svelte.ts';
-	import { StudySessionController, sessionConfigPresent } from '#lib/features/flashcards/session/sessionController.svelte.ts';
+	import {
+		StudySessionController,
+		sessionConfigPresent
+	} from '#lib/features/flashcards/session/sessionController.svelte.ts';
 	import { SessionSummary } from '#lib/features/flashcards/session/sessionSummary.svelte.ts';
 	import SessionFace from '#lib/features/flashcards/session/SessionFace.svelte';
 	import SessionDoneView from '#lib/features/flashcards/session/SessionDoneView.svelte';
@@ -52,7 +55,14 @@
 	const missingConfig = !sessionConfigPresent();
 
 	// The session's state, data and keys (sessionController.svelte.ts); the done board's numbers (sessionSummary).
-	const ctl: StudySessionController = new StudySessionController({ session, app, config, missingConfig, shortcuts, hints });
+	const ctl: StudySessionController = new StudySessionController({
+		session,
+		app,
+		config,
+		missingConfig,
+		shortcuts,
+		hints
+	});
 	const summary = new SessionSummary(ctl);
 
 	/**
@@ -98,18 +108,36 @@
 			level={2}
 			title={t('study.session.unavailable')}
 			text={ctl.workspaceMismatch}
-			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+			action={{
+				label: t('study.session.back'),
+				href: '/study',
+				onclick: (e: MouseEvent) => backToStudy(e, true)
+			}}
 		/>
 	{:else if ctl.loadError}
-		<StateNote kind="error" level={2} title={t('study.session.unavailable')} text={ctl.loadError} action={{ label: t('study.session.retry'), onclick: ctl.retryLoad }} />
-		<p class="back"><a class="back-link" href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</a></p>
+		<StateNote
+			kind="error"
+			level={2}
+			title={t('study.session.unavailable')}
+			text={ctl.loadError}
+			action={{ label: t('study.session.retry'), onclick: ctl.retryLoad }}
+		/>
+		<p class="back">
+			<a class="back-link" href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>
+				{t('study.session.back')}
+			</a>
+		</p>
 	{:else if ctl.noWorkspace}
 		<StateNote
 			kind="no-workspace"
 			level={2}
 			title={t('study.session.noWorkspace')}
 			text={t('study.session.noWorkspaceText')}
-			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+			action={{
+				label: t('study.session.back'),
+				href: '/study',
+				onclick: (e: MouseEvent) => backToStudy(e, true)
+			}}
 		/>
 	{:else if ctl.loading}
 		<div class="loading"><Skeleton shape="text" count={4} label={t('study.session.loading')} /></div>
@@ -119,16 +147,36 @@
 		<StateNote
 			kind="empty"
 			level={2}
-			title={ctl.focusMode ? t('study.focus.empty') : ctl.practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')}
-			text={ctl.focusMode ? t('study.focus.emptyText') : ctl.practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}
-			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+			title={ctl.focusMode
+				? t('study.focus.empty')
+				: ctl.practiceMode !== null
+					? t('study.session.practiceEmpty')
+					: t('study.session.empty')}
+			text={ctl.focusMode
+				? t('study.focus.emptyText')
+				: ctl.practiceMode !== null
+					? t('study.session.practiceEmptyText')
+					: t('study.session.emptyText')}
+			action={{
+				label: t('study.session.back'),
+				href: '/study',
+				onclick: (e: MouseEvent) => backToStudy(e, true)
+			}}
 		/>
 	{:else if (ctl.complete || ctl.queue.length === 0) && ctl.viewing === null}
 		<SessionDoneView {ctl} {summary} {config} {backToStudy} {startFollowUp} />
 	{:else if ctl.viewing !== null || ctl.currentItem !== undefined}
 		{@const item = ctl.shownCard?.item ?? ctl.viewing?.item ?? ctl.currentItem!}
 		{@const kindLabel = KIND_TASK_LABELS[item.kind]}
-		<SessionFace {ctl} {hints} {shortcuts} {item} {kindLabel} onend={() => backToStudy(null, true)} bind:cardHints />
+		<SessionFace
+			{ctl}
+			{hints}
+			{shortcuts}
+			{item}
+			{kindLabel}
+			onend={() => backToStudy(null, true)}
+			bind:cardHints
+		/>
 	{/if}
 	<SessionMenus {ctl} />
 	<!-- Always present: each grade is announced once, after its card has gone. -->
@@ -158,5 +206,4 @@
 		color: var(--reading-accent);
 		font-weight: var(--weight-bold);
 	}
-
 </style>

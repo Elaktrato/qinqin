@@ -25,7 +25,8 @@ describe('the contract', () => {
 	});
 
 	it('refuses what is not an answer', () => {
-		for (const raw of [null, 'x', [], { settings: {} }, { ...fixture.answer, runs: [{ id: 'x' }] }]) expect(parseOffsite(raw)).toBeNull();
+		for (const raw of [null, 'x', [], { settings: {} }, { ...fixture.answer, runs: [{ id: 'x' }] }])
+			expect(parseOffsite(raw)).toBeNull();
 		const badTarget = { ...fixture.answer, settings: { ...fixture.answer.settings, target: 'ftp' } };
 		expect(parseOffsite(badTarget)).toBeNull();
 	});
@@ -91,7 +92,12 @@ describe('the form', () => {
 	});
 
 	it('lists the time zones with UTC first and the saved one kept', () => {
-		expect(zoneList(['Europe/Berlin', 'Asia/Tokyo'], 'America/Lima')).toEqual(['UTC', 'America/Lima', 'Asia/Tokyo', 'Europe/Berlin']);
+		expect(zoneList(['Europe/Berlin', 'Asia/Tokyo'], 'America/Lima')).toEqual([
+			'UTC',
+			'America/Lima',
+			'Asia/Tokyo',
+			'Europe/Berlin'
+		]);
 		expect(zoneList(undefined, 'UTC')).toEqual(['UTC']);
 	});
 
@@ -111,7 +117,10 @@ describe('the status', () => {
 		expect(lines.some((l) => l.startsWith('Next scheduled backup'))).toBe(true);
 		const failedLater: OffsiteAnswer = {
 			...answer,
-			status: { ...answer.status, lastFailure: { ...answer.status.lastFailure!, id: 9, startedAt: '2026-12-01T05:00:00Z' } }
+			status: {
+				...answer.status,
+				lastFailure: { ...answer.status.lastFailure!, id: 9, startedAt: '2026-12-01T05:00:00Z' }
+			}
 		};
 		expect(statusLines(failedLater).some((l) => l.includes('The target refused the credentials'))).toBe(true);
 		const off: OffsiteAnswer = { ...answer, status: { ...answer.status, lastSuccess: null, nextRunAt: null } };

@@ -29,7 +29,18 @@ export function hiragana(text: string): string {
 	return text.replace(KATAKANA, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 }
 
-const MACRONS: Readonly<Record<string, string>> = { ā: 'aa', ī: 'ii', ū: 'uu', ē: 'ee', ō: 'ou', â: 'aa', î: 'ii', û: 'uu', ê: 'ee', ô: 'ou' };
+const MACRONS: Readonly<Record<string, string>> = {
+	ā: 'aa',
+	ī: 'ii',
+	ū: 'uu',
+	ē: 'ee',
+	ō: 'ou',
+	â: 'aa',
+	î: 'ii',
+	û: 'uu',
+	ê: 'ee',
+	ô: 'ou'
+};
 
 /** romajiKey: romaji compared without case, separators or macrons (ū → uu), m before b/p/m as n (sambon = sanbon). */
 export function romajiKey(text: string): string {
@@ -43,7 +54,12 @@ const LATIN = /^[a-zāīūēōâîûêôǎǐǒǔǚáíóúǘàìòùǜéèěüv0
 
 /** pinyinKey: typed or stored pinyin as `ben3 ce4` (no mark or digit: the neutral tone 5, so `ben` is not `ben3`). */
 export function pinyinKey(text: string): string | null {
-	const tokens = text.normalize('NFKC').toLowerCase().trim().split(/[\s'’]+/).filter((t) => t !== '');
+	const tokens = text
+		.normalize('NFKC')
+		.toLowerCase()
+		.trim()
+		.split(/[\s'’]+/)
+		.filter((t) => t !== '');
 	if (tokens.length === 0) return null;
 	const out: string[] = [];
 	for (const token of tokens) {
@@ -66,7 +82,8 @@ function spellings(m: CounterMeasure): string[] {
 }
 
 function matchesMeasure(typed: string, m: CounterMeasure): boolean {
-	if (spellings(m).some((s) => normaliseText(s) === typed || hiragana(normaliseText(s)) === hiragana(typed))) return true;
+	if (spellings(m).some((s) => normaliseText(s) === typed || hiragana(normaliseText(s)) === hiragana(typed)))
+		return true;
 	for (const r of m.readings) {
 		if (r.type === 'kana' && hiragana(r.value) === hiragana(typed)) return true;
 		if (r.type === 'romaji' && LATIN.test(typed) && romajiKey(r.value) === romajiKey(typed)) return true;
@@ -114,7 +131,9 @@ function shuffled<T>(list: readonly T[], rng: Rng): T[] {
 
 /** shownMeasure: how a measure word is written for this noun (traditional for a traditional noun). */
 export function shownMeasure(m: CounterMeasure, traditional: boolean): string {
-	return traditional && m.variants.length > 0 && m.readings.some((r) => r.type === 'pinyin') ? m.variants[0] : m.written;
+	return traditional && m.variants.length > 0 && m.readings.some((r) => r.type === 'pinyin')
+		? m.variants[0]
+		: m.written;
 }
 
 /** The container measure words, and the ones never offered as wrong to a noun counted by a container (measures.json). */
@@ -130,7 +149,8 @@ export function nounChoices(noun: CounterNoun, pool: readonly CounterMeasure[], 
 	const right = noun.measures[0];
 	const taken = new Set([...noun.measures, ...(noun.fallback ? [noun.fallback] : [])].flatMap(spellings));
 	for (const ch of noun.written) taken.add(ch);
-	if (noun.measures.some((m) => spellings(m).some((s) => CONTAINERS.includes(s)))) for (const w of CONTAINER_AVOID) taken.add(w);
+	if (noun.measures.some((m) => spellings(m).some((s) => CONTAINERS.includes(s))))
+		for (const w of CONTAINER_AVOID) taken.add(w);
 	const wrong: string[] = [];
 	for (const m of shuffled(pool, rng)) {
 		if (spellings(m).some((s) => taken.has(s))) continue;
@@ -148,7 +168,13 @@ export function readingChoices(item: NumberReadings, counter: CounterReadings, r
 	const accepted = new Set(item.answers.map((a) => a.reading));
 	const others = counter.numbers.filter((n) => n.number !== item.number).map((n) => n.answers[0].reading);
 	const wrong: string[] = [];
-	for (const r of [...shuffled(item.mistakes.map((m) => m.reading), rng), ...shuffled(others, rng)]) {
+	for (const r of [
+		...shuffled(
+			item.mistakes.map((m) => m.reading),
+			rng
+		),
+		...shuffled(others, rng)
+	]) {
 		if (accepted.has(r) || wrong.includes(r)) continue;
 		wrong.push(r);
 		if (wrong.length === 3) break;

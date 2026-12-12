@@ -12,7 +12,9 @@ import { addCards } from '../support/study';
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `pictures-w${workerInfo.workerIndex}`, { seed: fixtureImages });
+			const server = await startServer(workerInfo.project.outputDir, `pictures-w${workerInfo.workerIndex}`, {
+				seed: fixtureImages
+			});
 			await use(server);
 			await server.stop();
 		},
@@ -39,7 +41,13 @@ test('a picture shows with the network off, from the kept images package', async
 	const id = await learner.entryId('ja', '水');
 	// The server builds the package at start: wait until the catalogue lists it ready.
 	await expect
-		.poll(async () => (await learner.api.get<{ packages: { id: string; state: string }[] }>('/api/packages')).packages.find((p) => p.id === 'images.e2e-images')?.state, { timeout: 30_000 })
+		.poll(
+			async () =>
+				(await learner.api.get<{ packages: { id: string; state: string }[] }>('/api/packages')).packages.find(
+					(p) => p.id === 'images.e2e-images'
+				)?.state,
+			{ timeout: 30_000 }
+		)
 		.toBe('ready');
 	await prepareOffline(page);
 	const kept = await page.evaluate(async () => {
@@ -65,9 +73,13 @@ test('Report picture hides the picture for this learner; the next one shows', as
 	await expect(page.getByRole('group', { name: 'What is wrong with this picture?' })).toBeVisible();
 	await expectNoSidewaysScroll(page, `/entry/${id} reporting a picture`);
 	await page.getByRole('button', { name: 'It shows something else' }).click();
-	await expect(page.getByRole('status').filter({ hasText: 'Thanks. This picture won’t be shown for this word again.' })).toBeVisible();
+	await expect(
+		page.getByRole('status').filter({ hasText: 'Thanks. This picture won’t be shown for this word again.' })
+	).toBeVisible();
 	await expect(figure.getByRole('img', { name: 'book' })).toBeVisible();
-	const reports = await learner.api.get<{ reports: { entryId: number; packId: string; concept: string }[] }>('/api/images/reports');
+	const reports = await learner.api.get<{ reports: { entryId: number; packId: string; concept: string }[] }>(
+		'/api/images/reports'
+	);
 	expect(reports.reports).toEqual([{ entryId: id, packId: 'e2e-images', concept: 'DROP' }]);
 	await page.reload();
 	await expect(page.getByTestId('entry-picture').getByRole('img', { name: 'book' })).toBeVisible();

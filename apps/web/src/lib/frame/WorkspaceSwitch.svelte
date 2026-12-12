@@ -32,7 +32,9 @@
 
 	function rowOf(workspace: Workspace): { label: string; sub?: string } {
 		const d = workspaceDisplay(list, workspace);
-		return d.showName && d.name !== d.label ? { label: d.name, sub: d.label } : { label: d.showName ? d.name : d.label };
+		return d.showName && d.name !== d.label
+			? { label: d.name, sub: d.label }
+			: { label: d.showName ? d.name : d.label };
 	}
 
 	function choose(id: number): void {
@@ -42,18 +44,17 @@
 </script>
 
 <Tooltip text={label} placement="below-end">
-	{#snippet children()}
-		<button
-			type="button"
-			class="flag"
-			aria-label={label}
-			aria-haspopup="dialog"
-			aria-expanded={open}
-			aria-controls={open ? `${uid}-sheet` : undefined}
-			onclick={() => (open = true)}
-			>{#if current}<Flag code={current.language} size={30} decorative />{:else}<Icon name="flag" />{/if}</button
-		>
-	{/snippet}
+	<button
+		type="button"
+		class="flag"
+		aria-label={label}
+		aria-haspopup="dialog"
+		aria-expanded={open}
+		aria-controls={open ? `${uid}-sheet` : undefined}
+		onclick={() => (open = true)}
+	>
+		{#if current}<Flag code={current.language} size={30} decorative />{:else}<Icon name="flag" />{/if}
+	</button>
 </Tooltip>
 
 <Sheet bind:open label={t('app.workspaces.picker.list')} title={t('app.workspaces.picker.list')}>
@@ -74,13 +75,13 @@
 				</li>
 			{/each}
 		</ul>
-		<Button variant="plain" icon="add" href="/settings?tab=workspaces#new-workspace" onclick={() => (open = false)}
-			>{t('nav.workspaces.add')}</Button
-		>
+		<Button variant="plain" icon="add" href="/settings?tab=workspaces#new-workspace" onclick={() => (open = false)}>
+			{t('nav.workspaces.add')}
+		</Button>
 		<span class="manage">
-			<Button variant="plain" tone="muted" href="/settings?tab=workspaces" onclick={() => (open = false)}
-				>{t('nav.workspaces.manage')}</Button
-			>
+			<Button variant="plain" tone="muted" href="/settings?tab=workspaces" onclick={() => (open = false)}>
+				{t('nav.workspaces.manage')}
+			</Button>
 		</span>
 	</div>
 </Sheet>

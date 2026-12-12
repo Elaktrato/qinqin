@@ -92,7 +92,13 @@
 {:else if action === 'disable' || action === 'regen' || action === 'emailOff'}
 	<Section title={actionTitle}>
 		<form onsubmit={submit} class="stack">
-			<Field label={t('account.field.yourPassword')} type="password" autocomplete="current-password" bind:value={password} required />
+			<Field
+				label={t('account.field.yourPassword')}
+				type="password"
+				autocomplete="current-password"
+				bind:value={password}
+				required
+			/>
 			{#if action !== 'emailOff'}
 				<Field
 					label={t('account.mfa.codeOrRecovery')}
@@ -108,7 +114,12 @@
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<div class="actions">
 				<Button variant="plain" tone="muted" onclick={() => open('none')}>{t('common.action.cancel')}</Button>
-				<Button type="submit" variant={action === 'regen' ? 'primary' : 'plain'} tone={action === 'regen' ? 'default' : 'danger'} disabled={busy}>
+				<Button
+					type="submit"
+					variant={action === 'regen' ? 'primary' : 'plain'}
+					tone={action === 'regen' ? 'default' : 'danger'}
+					disabled={busy}
+				>
 					{actionTitle}
 				</Button>
 			</div>
@@ -126,7 +137,11 @@
 			value={mfa?.email ? t('settings.account.rows.on') : t('settings.account.rows.off')}
 			tone={mfa?.email ? 'good' : 'muted'}
 		/>
-		<Row label={t('account.passkeys.title')} value={String(mfa?.passkeys ?? 0)} href="/settings?tab=signin#passkeys" />
+		<Row
+			label={t('account.passkeys.title')}
+			value={String(mfa?.passkeys ?? 0)}
+			href="/settings?tab=signin#passkeys"
+		/>
 		{#if (choices.totp || choices.email) && !mfa?.totp}
 			<Row label={t('account.mfa.setUp')} onclick={() => open('setup')} />
 		{:else if mfa?.totp && !mfa?.email && choices.email && app.auth.user?.emailVerified}
@@ -136,14 +151,22 @@
 	{#if mfa?.totp || (mfa?.passkeys ?? 0) > 0}
 		<Section title={t('account.mfa.recoveryTitle')}>
 			<Row label={t('account.mfa.codesLeft')} value={String(mfa?.recoveryCodesLeft ?? 0)} />
-			<Row label={t('account.mfa.newRecovery')} sub={t('account.mfa.newRecoverySub')} onclick={() => open('regen')} />
+			<Row
+				label={t('account.mfa.newRecovery')}
+				sub={t('account.mfa.newRecoverySub')}
+				onclick={() => open('regen')}
+			/>
 			<p class="hint">{t('account.mfa.recoveryNote')}</p>
 		</Section>
 	{/if}
 	{#if mfa?.totp || mfa?.email}
 		<div class="actions end">
-			{#if mfa?.totp}<Button variant="plain" tone="danger" onclick={() => open('disable')}>{t('account.mfa.turnOffApp')}</Button>{/if}
-			{#if mfa?.email}<Button variant="plain" tone="danger" onclick={() => open('emailOff')}>{t('account.mfa.turnOffEmail')}</Button>{/if}
+			{#if mfa?.totp}<Button variant="plain" tone="danger" onclick={() => open('disable')}>
+					{t('account.mfa.turnOffApp')}
+				</Button>{/if}
+			{#if mfa?.email}<Button variant="plain" tone="danger" onclick={() => open('emailOff')}>
+					{t('account.mfa.turnOffEmail')}
+				</Button>{/if}
 		</div>
 	{/if}
 {/if}

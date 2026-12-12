@@ -28,7 +28,12 @@ describe('PageHead', () => {
 	});
 
 	it('big with a kicker: the kicker in the bar is no heading, the title stays the h1', () => {
-		const { container } = render(PageHead, { title: 'At the market', big: true, kicker: 'Unit 4 · lesson 6', back: '/courses' });
+		const { container } = render(PageHead, {
+			title: 'At the market',
+			big: true,
+			kicker: 'Unit 4 · lesson 6',
+			back: '/courses'
+		});
 		expect(container.querySelector('.bar')?.textContent).toContain('Unit 4 · lesson 6');
 		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['At the market']);
 	});
@@ -56,7 +61,11 @@ describe('ActionBar', () => {
 			]
 		});
 		const bar = screen.getByRole('toolbar', { name: '4 selected' });
-		expect([...bar.querySelectorAll('button')].map((b) => b.textContent?.trim())).toEqual(['Move', 'Reset', 'Delete']);
+		expect([...bar.querySelectorAll('button')].map((b) => b.textContent?.trim())).toEqual([
+			'Move',
+			'Reset',
+			'Delete'
+		]);
 		await fireEvent.click(screen.getByRole('button', { name: 'Move' }));
 		expect((screen.getByRole('button', { name: 'Reset' }) as HTMLButtonElement).disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
@@ -83,12 +92,24 @@ describe('StreamStep', () => {
 describe('ChoiceList', () => {
 	it('picks a choice; once answered the right and the wrong pick say so in words', async () => {
 		const onpick = vi.fn();
-		const { rerender } = render(ChoiceList, { label: 'Which one is right?', choices: ['A', 'B', 'C'], lang: 'zh-Hans', onpick });
+		const { rerender } = render(ChoiceList, {
+			label: 'Which one is right?',
+			choices: ['A', 'B', 'C'],
+			lang: 'zh-Hans',
+			onpick
+		});
 		const list = screen.getByRole('list', { name: 'Which one is right?' });
 		expect(list.querySelectorAll('button')).toHaveLength(3);
 		await fireEvent.click(screen.getByRole('button', { name: 'B' }));
 		expect(onpick).toHaveBeenCalledWith('B');
-		await rerender({ label: 'Which one is right?', choices: ['A', 'B', 'C'], answered: true, right: 'A', picked: 'B', onpick });
+		await rerender({
+			label: 'Which one is right?',
+			choices: ['A', 'B', 'C'],
+			answered: true,
+			right: 'A',
+			picked: 'B',
+			onpick
+		});
 		expect(screen.getByRole('button', { name: 'A Right' })).toHaveProperty('disabled', true);
 		const wrong = screen.getByRole('button', { name: 'B Not quite' });
 		expect(wrong.getAttribute('aria-pressed')).toBe('true');
@@ -98,7 +119,14 @@ describe('ChoiceList', () => {
 
 describe('DeckRow', () => {
 	it('links the deck with its due value, its stage bar named by the deck and its sub line', () => {
-		const { container } = render(DeckRow, { name: 'HSK 3', href: '/flashcards/deck/d1', value: '31 due', due: true, counts: { new: 2, young: 1 }, sub: '3 words' });
+		const { container } = render(DeckRow, {
+			name: 'HSK 3',
+			href: '/flashcards/deck/d1',
+			value: '31 due',
+			due: true,
+			counts: { new: 2, young: 1 },
+			sub: '3 words'
+		});
 		const link = screen.getByRole('link', { name: /^HSK 3 31 due/ });
 		expect(link.getAttribute('href')).toBe('/flashcards/deck/d1');
 		expect(container.querySelector('.value.due')?.textContent).toBe('31 due');

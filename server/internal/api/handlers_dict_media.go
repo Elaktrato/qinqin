@@ -35,5 +35,5 @@ func (s *dictAPI) handleDictionaryMedia(w http.ResponseWriter, r *http.Request) 
 	h.Set("Cache-Control", "private, max-age=86400")
 	h.Set("Content-Length", strconv.Itoa(len(data)))
 	w.WriteHeader(http.StatusOK)
-	w.Write(data)
+	_, _ = w.Write(data)
 }

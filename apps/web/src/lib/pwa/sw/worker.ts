@@ -34,7 +34,10 @@ export interface SwScope {
 		openWindow(url: string): Promise<unknown>;
 	};
 	registration: {
-		showNotification(title: string, options: { body: string; tag: string; icon: string; data: { route: string } }): Promise<void>;
+		showNotification(
+			title: string,
+			options: { body: string; tag: string; icon: string; data: { route: string } }
+		): Promise<void>;
 	};
 	caches: CacheStorageLike;
 	fetch(request: Request, init?: { signal?: AbortSignal }): Promise<Response>;
@@ -70,7 +73,10 @@ export function shellLists(
 ): { build: string[]; files: string[] } {
 	return {
 		build: immutable.map((f) => rootRelative(f.path)),
-		files: assets.map((f) => f.path).filter((p) => !NOT_IN_SHELL.test(p)).map(rootRelative)
+		files: assets
+			.map((f) => f.path)
+			.filter((p) => !NOT_IN_SHELL.test(p))
+			.map(rootRelative)
 	};
 }
 
@@ -89,7 +95,9 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 	};
 
 	scope.addEventListener('install', (event) => {
-		event.waitUntil(onInstall({ caches: scope.caches, fetch: (r) => scope.fetch(r), origin }, config.version, shellUrls));
+		event.waitUntil(
+			onInstall({ caches: scope.caches, fetch: (r) => scope.fetch(r), origin }, config.version, shellUrls)
+		);
 	});
 	scope.addEventListener('activate', (event) => {
 		event.waitUntil(onActivate({ caches: scope.caches, claim: () => scope.clients.claim() }, config.version));

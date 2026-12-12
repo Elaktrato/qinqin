@@ -8,7 +8,9 @@ export async function confirmWithPassword(title: string, confirm: string, passwo
 	expect(within(sheet).getByText('It’s noted in the activity log.')).toBeTruthy();
 	const button = within(sheet).getByRole('button', { name: confirm }) as HTMLButtonElement;
 	expect(button.disabled).toBe(true);
-	await fireEvent.input(within(sheet).getByLabelText('Your own password, to confirm'), { target: { value: password } });
+	await fireEvent.input(within(sheet).getByLabelText('Your own password, to confirm'), {
+		target: { value: password }
+	});
 	await fireEvent.click(button);
 	return sheet;
 }

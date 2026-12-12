@@ -12,11 +12,7 @@ const FEATURE_PREFIXES = ['/p/flashcards', '/p/reader', '/p/journal', '/p/gramma
  * and fragment: the map's /study/map to Stats -> Characters, and
  * /p/<feature>[/rest] of the four core features to /<feature>[/rest]. null for any other path.
  */
-export function legacyRedirect(url: {
-	pathname: string;
-	search: string;
-	hash: string;
-}): string | null {
+export function legacyRedirect(url: { pathname: string; search: string; hash: string }): string | null {
 	const path = normalizePath(url.pathname);
 	if (path === '/study/map') return `/stats/characters${url.search}${url.hash}`;
 	for (const prefix of FEATURE_PREFIXES) {

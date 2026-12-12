@@ -100,7 +100,9 @@ describe('in the shell', () => {
 		const stop = startNative();
 		expect(shell.QinqinShell.setBars).toHaveBeenLastCalledWith({ background: '#e3f4fa', darkIcons: true });
 		root.style.setProperty('--chrome', '#201533');
-		await vi.waitFor(() => expect(shell.QinqinShell.setBars).toHaveBeenLastCalledWith({ background: '#201533', darkIcons: false }));
+		await vi.waitFor(() =>
+			expect(shell.QinqinShell.setBars).toHaveBeenLastCalledWith({ background: '#201533', darkIcons: false })
+		);
 		stop();
 	});
 });
@@ -145,7 +147,10 @@ describe('the injected plugin proxy (emulator finding, #35)', () => {
 	it('survives an addListener that returns the handle itself, not a promise', async () => {
 		const remove = vi.fn();
 		const addListener = vi.fn(() => ({ remove }));
-		win.Capacitor = { isNativePlatform: () => true, Plugins: { App: { addListener, minimizeApp: vi.fn(), exitApp: vi.fn() }, QinqinShell: {} } };
+		win.Capacitor = {
+			isNativePlatform: () => true,
+			Plugins: { App: { addListener, minimizeApp: vi.fn(), exitApp: vi.fn() }, QinqinShell: {} }
+		};
 		const stop = startNative();
 		await vi.waitFor(() => expect(addListener).toHaveBeenCalled());
 		stop();

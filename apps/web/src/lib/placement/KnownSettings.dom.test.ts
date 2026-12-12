@@ -18,7 +18,15 @@ import { getStudyData } from '#lib/studycore/data.ts';
 import type { StudyData } from '#lib/studycore/types.ts';
 import KnownSettings from './KnownSettings.svelte';
 
-const word = (id: number) => ({ id, language: 'zh', kind: 'word', written: `字${id}`, readings: [], attrs: {}, radicalId: null });
+const word = (id: number) => ({
+	id,
+	language: 'zh',
+	kind: 'word',
+	written: `字${id}`,
+	readings: [],
+	attrs: {},
+	radicalId: null
+});
 const LEVELS: Record<string, number[]> = { 'HSK 1': [1, 2, 3], 'HSK 2': [4, 5], 'HSK 3': [6, 7, 8] };
 
 let ctx: TestContext;
@@ -62,7 +70,13 @@ describe('KnownSettings', () => {
 		expect(setKnownMarks).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByTestId('known-confirm'));
 		await waitFor(() => expect(setKnownMarks).toHaveBeenCalledTimes(1));
-		const [, ws, ids, on, opts] = vi.mocked(setKnownMarks).mock.calls[0] as unknown as [unknown, number, number[], boolean, { batch: { id: string; source: string; scope: string } }];
+		const [, ws, ids, on, opts] = vi.mocked(setKnownMarks).mock.calls[0] as unknown as [
+			unknown,
+			number,
+			number[],
+			boolean,
+			{ batch: { id: string; source: string; scope: string } }
+		];
 		expect(ws).toBe(1);
 		expect(ids).toEqual([2, 3, 4, 5]);
 		expect(on).toBe(true);
@@ -85,8 +99,16 @@ describe('KnownSettings', () => {
 		study({
 			known: [4, 5, 20],
 			knownDeclared: [
-				{ entryId: 4, createdAt: '2026-11-26T10:00:00.000Z', batch: { id: 'B1', source: 'placement', scope: 'HSK · HSK 2' } },
-				{ entryId: 5, createdAt: '2026-11-26T10:00:00.000Z', batch: { id: 'B1', source: 'placement', scope: 'HSK · HSK 2' } }
+				{
+					entryId: 4,
+					createdAt: '2026-11-26T10:00:00.000Z',
+					batch: { id: 'B1', source: 'placement', scope: 'HSK · HSK 2' }
+				},
+				{
+					entryId: 5,
+					createdAt: '2026-11-26T10:00:00.000Z',
+					batch: { id: 'B1', source: 'placement', scope: 'HSK · HSK 2' }
+				}
 			]
 		});
 		render(KnownSettings, { context: ctx.context });
@@ -122,7 +144,13 @@ describe('KnownSettings', () => {
 		expect(setKnownMarks).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByTestId('placement-confirm'));
 		await waitFor(() => expect(setKnownMarks).toHaveBeenCalledTimes(1));
-		const call = vi.mocked(setKnownMarks).mock.calls[0] as unknown as [unknown, number, number[], boolean, { batch: { source: string } }];
+		const call = vi.mocked(setKnownMarks).mock.calls[0] as unknown as [
+			unknown,
+			number,
+			number[],
+			boolean,
+			{ batch: { source: string } }
+		];
 		expect(call[2]).toHaveLength(8);
 		expect(call[4].batch.source).toBe('placement');
 	});
@@ -141,7 +169,9 @@ describe('KnownSettings', () => {
 		await screen.findByText('3 new entries would be marked as known.');
 		await fireEvent.click(screen.getByTestId('placement-confirm'));
 		await waitFor(() => expect(setKnownMarks).toHaveBeenCalledTimes(1));
-		expect((vi.mocked(setKnownMarks).mock.calls[0] as unknown as [unknown, number, number[]])[2]).toEqual([1, 2, 3]);
+		expect((vi.mocked(setKnownMarks).mock.calls[0] as unknown as [unknown, number, number[]])[2]).toEqual([
+			1, 2, 3
+		]);
 	});
 
 	it('placement: a result with no level passed cannot be marked and can be dropped', async () => {
@@ -220,7 +250,11 @@ describe('KnownSettings', () => {
 		await fireEvent.click(screen.getByTestId('known-mark'));
 		await fireEvent.click(screen.getByTestId('known-confirm'));
 		await waitFor(() => expect(setKnownMarks).toHaveBeenCalledTimes(2));
-		const batches = vi.mocked(setKnownMarks).mock.calls.map((c) => (c as unknown as [unknown, number, number[], boolean, { batch: { id: string } }])[4].batch.id);
+		const batches = vi
+			.mocked(setKnownMarks)
+			.mock.calls.map(
+				(c) => (c as unknown as [unknown, number, number[], boolean, { batch: { id: string } }])[4].batch.id
+			);
 		expect(batches[1]).toBe(batches[0]);
 	});
 

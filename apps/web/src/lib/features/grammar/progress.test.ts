@@ -14,7 +14,16 @@ import { loadProgress, progressKey, recordRun, runEvent } from './progress';
 const NOW = Date.parse('2026-11-27T10:00:00.250Z');
 
 function history(events: { id: string; ts: string; payload: unknown }[]) {
-	return { decks: [], cards: [], reviews: [], merged: 0, grammarRuns: grammarRunsOf(7, events.map((e) => ({ ...e, workspaceId: 7, device: 'web', type: 'grammar' }))) };
+	return {
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: grammarRunsOf(
+			7,
+			events.map((e) => ({ ...e, workspaceId: 7, device: 'web', type: 'grammar' }))
+		)
+	};
 }
 
 function session(recorded: (event: StudyEventBody) => StudyEventBody | null = (e) => e) {
@@ -62,6 +71,17 @@ describe('lesson progress from the grammar events (#277)', () => {
 	});
 
 	it('recordRun throws when the run was not kept (its workspace was deleted)', async () => {
-		await expect(recordRun(session(() => null), 7, 'p', 'one', 2, 4, undefined, NOW)).rejects.toThrow();
+		await expect(
+			recordRun(
+				session(() => null),
+				7,
+				'p',
+				'one',
+				2,
+				4,
+				undefined,
+				NOW
+			)
+		).rejects.toThrow();
 	});
 });

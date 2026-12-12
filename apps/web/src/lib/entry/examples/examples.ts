@@ -6,7 +6,13 @@
 
 import { t } from '#lib/i18n/index.ts';
 import { ApiError } from '#lib/api/client.ts';
-import { EXAMPLE_LIMITS, type ExampleLevel, type ExamplesView, type Generated, type ReportReason } from '#lib/api/examples.ts';
+import {
+	EXAMPLE_LIMITS,
+	type ExampleLevel,
+	type ExamplesView,
+	type Generated,
+	type ReportReason
+} from '#lib/api/examples.ts';
 import type { SentenceAi } from '#lib/api/types.ts';
 import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
 import { pollUntil, sendRetryingInFlight, type PollOptions } from '#lib/features/journal/reviewPoll.ts';
@@ -18,7 +24,9 @@ export function needsExamples(sentences: readonly { hanzi: string }[], drafts: r
 
 /** aiLabel: "AI-written · model · Provider" (the provider by its display name when known). */
 export function aiLabel(mark: SentenceAi, names: ReadonlyMap<string, string>): string {
-	const who = [mark.model, mark.provider ? (names.get(mark.provider) ?? mark.provider) : ''].filter((s) => s !== '').join(' · ');
+	const who = [mark.model, mark.provider ? (names.get(mark.provider) ?? mark.provider) : '']
+		.filter((s) => s !== '')
+		.join(' · ');
 	return who === '' ? t('entry.examples.aiWritten') : t('entry.examples.aiWrittenBy', { who });
 }
 

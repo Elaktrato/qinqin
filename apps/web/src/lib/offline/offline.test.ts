@@ -10,11 +10,19 @@ import { inThreadSink } from './install';
 import { CHECK_EVERY_MS, OfflineDictionaries } from './offline.svelte';
 
 function fileOf(rev: number, gloss: string) {
-	const bytes = new Uint8Array(gzipSync(`["e",1,"word",0,false,{},[["好",[],0]],[["pinyin","hǎo","hao3",[],0]]]\n["s",1,0,[],[],["${gloss}"],[],""]\n`));
+	const bytes = new Uint8Array(
+		gzipSync(
+			`["e",1,"word",0,false,{},[["好",[],0]],[["pinyin","hǎo","hao3",[],0]]]\n["s",1,0,[],[],["${gloss}"],[],""]\n`
+		)
+	);
 	return { bytes, chunk: { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length } };
 }
 
-function row(rev: number, gloss: string, over: Partial<OfflineDictionaryRow> = {}): { row: OfflineDictionaryRow; bytes: Uint8Array } {
+function row(
+	rev: number,
+	gloss: string,
+	over: Partial<OfflineDictionaryRow> = {}
+): { row: OfflineDictionaryRow; bytes: Uint8Array } {
 	const f = fileOf(rev, gloss);
 	return {
 		bytes: f.bytes,
@@ -41,7 +49,13 @@ function row(rev: number, gloss: string, over: Partial<OfflineDictionaryRow> = {
 	};
 }
 
-function world(opts: { persist?: boolean; storage?: () => Promise<{ quota?: number; usage?: number }>; first?: ReturnType<typeof row> } = {}) {
+function world(
+	opts: {
+		persist?: boolean;
+		storage?: () => Promise<{ quota?: number; usage?: number }>;
+		first?: ReturnType<typeof row>;
+	} = {}
+) {
 	let current = opts.first ?? row(1, 'good');
 	let instance = 'inst-1';
 	let connection: ConnectionLike | undefined;
@@ -53,7 +67,12 @@ function world(opts: { persist?: boolean; storage?: () => Promise<{ quota?: numb
 	const factory = new IDBFactory();
 	const off = new OfflineDictionaries({
 		factory,
-		catalogue: async (): Promise<OfflineCatalogue> => ({ format: 1, instanceId: instance, dictionaries: [current.row], strokes: [] }),
+		catalogue: async (): Promise<OfflineCatalogue> => ({
+			format: 1,
+			instanceId: instance,
+			dictionaries: [current.row],
+			strokes: []
+		}),
 		overlay: async (language) => {
 			overlays.push(language);
 			return { format: 1, language, corrections: [] };
@@ -149,7 +168,10 @@ describe('OfflineDictionaries', () => {
 		w.publish(next);
 		w.setConnection({ type: 'cellular' });
 		await w.off.check(5, { force: true });
-		expect(w.off.keptRecord(7)).toMatchObject({ active: { revision: 1 }, updateAvailable: { revision: 2, bytes: next.row.bytes } });
+		expect(w.off.keptRecord(7)).toMatchObject({
+			active: { revision: 1 },
+			updateAvailable: { revision: 2, bytes: next.row.bytes }
+		});
 		await w.off.updateNow(5);
 		expect(w.off.keptRecord(7)).toMatchObject({ active: { revision: 2 }, updateAvailable: null });
 	});
@@ -236,13 +258,15 @@ describe('OfflineDictionaries', () => {
 		expect(w.synced).toEqual(['zh']);
 	});
 
-	it('answers the Reader popup\'s lookup from the kept dictionaries, null for a language it does not keep (#455)', async () => {
+	it("answers the Reader popup's lookup from the kept dictionaries, null for a language it does not keep (#455)", async () => {
 		const w = world();
 		await w.off.refreshCatalogue();
 		expect(await w.off.lookup('zh', '好的', 0, undefined, 5)).toBeNull();
 		await w.off.keep(w.off.row(7)!, 5);
 		const found = await w.off.lookup('zh', '好的', 0, undefined, 5);
-		expect(found?.map((r) => [r.entryId, r.matched, (r as { offline?: boolean }).offline])).toEqual([[1, '好', true]]);
+		expect(found?.map((r) => [r.entryId, r.matched, (r as { offline?: boolean }).offline])).toEqual([
+			[1, '好', true]
+		]);
 		expect(await w.off.lookupFor(() => 5)('zh', '你好', 1)).toHaveLength(1);
 		expect(await w.off.lookup('ja', '好', 0, undefined, 5)).toBeNull();
 	});

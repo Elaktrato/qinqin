@@ -41,10 +41,7 @@ export function decodeOrder(value: string): SessionNewOrder {
 }
 
 /** rankingPack is the language's first installed pack (the server lists them by priority). */
-export function rankingPack(
-	packs: readonly FrequencyPack[],
-	language: string
-): FrequencyPack | null {
+export function rankingPack(packs: readonly FrequencyPack[], language: string): FrequencyPack | null {
 	const code = language.toLowerCase();
 	return packs.find((pack) => pack.language.toLowerCase() === code) ?? null;
 }
@@ -61,7 +58,10 @@ function levelChoices(schemes: readonly Scheme[], language: string): OrderChoice
 	const code = language.toLowerCase();
 	return schemes
 		.filter((scheme) => scheme.language.toLowerCase() === code && scheme.packId)
-		.map((scheme) => ({ value: `level:${scheme.packId}`, label: t('study.order.byLevel', { scheme: scheme.name }) }));
+		.map((scheme) => ({
+			value: `level:${scheme.packId}`,
+			label: t('study.order.byLevel', { scheme: scheme.name })
+		}));
 }
 
 export interface OrderEnv {
@@ -76,9 +76,10 @@ export interface OrderEnv {
  * level order or, for a word scheme, most frequent first (word frequency
  * does not rank characters).
  */
-export function sessionOrderChoices(
-	env: OrderEnv & { mode: 'decks' | 'levels'; levelScheme?: Scheme | null }
-): { choices: OrderChoice[]; hint: string | null } {
+export function sessionOrderChoices(env: OrderEnv & { mode: 'decks' | 'levels'; levelScheme?: Scheme | null }): {
+	choices: OrderChoice[];
+	hint: string | null;
+} {
 	const pack = rankingPack(env.packs, env.language);
 	const hint = pack === null ? noPackHint(env.language) : null;
 	if (env.mode === 'levels') {
@@ -112,10 +113,7 @@ export function deckOrderChoices(env: OrderEnv): { choices: OrderChoice[]; hint:
  * resolveAvailableOrder: a stored order whose data is gone (the pack or
  * the scheme was uninstalled later) behaves as added and says so once.
  */
-export function resolveAvailableOrder(
-	order: NewOrder,
-	env: OrderEnv
-): { order: NewOrder; note: string | null } {
+export function resolveAvailableOrder(order: NewOrder, env: OrderEnv): { order: NewOrder; note: string | null } {
 	if (order.by === 'frequency' && rankingPack(env.packs, env.language) === null) {
 		return {
 			order: { by: 'added' },
@@ -124,9 +122,7 @@ export function resolveAvailableOrder(
 	}
 	if (order.by === 'level') {
 		const code = env.language.toLowerCase();
-		const found = env.schemes.some(
-			(s) => s.packId === order.packId && s.language.toLowerCase() === code
-		);
+		const found = env.schemes.some((s) => s.packId === order.packId && s.language.toLowerCase() === code);
 		if (!found) return { order: { by: 'added' }, note: missingLevelsNote() };
 	}
 	return { order, note: null };
@@ -149,11 +145,12 @@ function orderLabel(order: NewOrder): string {
  * with "added". A stored order this server cannot run stays selected as a
  * disabled "(not available)" choice until the learner picks another.
  */
-export function deckOrderControl(input: {
-	stored: NewOrder | null;
-	env: OrderEnv | null;
-	failed: boolean;
-}): { choices: ControlChoice[]; value: string; disabled: boolean; hint: string | null } {
+export function deckOrderControl(input: { stored: NewOrder | null; env: OrderEnv | null; failed: boolean }): {
+	choices: ControlChoice[];
+	value: string;
+	disabled: boolean;
+	hint: string | null;
+} {
 	const stored = input.stored ?? ADDED;
 	const value = encodeOrder(stored);
 	if (input.env === null || input.failed) {

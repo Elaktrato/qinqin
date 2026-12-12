@@ -20,7 +20,10 @@ const ex: Exercise = {
 
 describe('runExercise', () => {
 	it('sends again after in_flight', async () => {
-		const send = vi.fn<() => Promise<Exercise>>().mockRejectedValueOnce(apiErr(409, 'in_flight')).mockResolvedValueOnce(ex);
+		const send = vi
+			.fn<() => Promise<Exercise>>()
+			.mockRejectedValueOnce(apiErr(409, 'in_flight'))
+			.mockResolvedValueOnce(ex);
 		const r = await runExercise({ send, reload: async () => null }, noSleep);
 		expect(send).toHaveBeenCalledTimes(2);
 		expect(r.exercise?.id).toBe(ex.id);

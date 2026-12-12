@@ -63,11 +63,7 @@ function effective(p: VacationPeriod, today: string): Run | null {
 }
 
 /** vacationRuns: the merged runs of consecutive vacation dates of one workspace. */
-export function vacationRuns(
-	periods: readonly VacationPeriod[],
-	workspaceId: number,
-	today: string
-): Run[] {
+export function vacationRuns(periods: readonly VacationPeriod[], workspaceId: number, today: string): Run[] {
 	const ranges = periods
 		.filter((p) => covers(p, workspaceId))
 		.flatMap((p) => {
@@ -121,9 +117,7 @@ export function planCreate(
 	let start: string;
 	if (draft.start === 'now') {
 		const studied =
-			draft.scope === 'all'
-				? o.reviewedToday('all')
-				: draft.scope.workspaces.some((w) => o.reviewedToday(w));
+			draft.scope === 'all' ? o.reviewedToday('all') : draft.scope.workspaces.some((w) => o.reviewedToday(w));
 		startsTomorrow = studied;
 		start = studied ? addDays(o.today, 1) : o.today;
 	} else start = draft.start;
@@ -142,8 +136,7 @@ export function planCreate(
 			const r = effective(p, o.today);
 			if (r === null) return [];
 			const touches =
-				r.start <= (draft.end === null ? '9999-12-31' : addDays(draft.end, 1)) &&
-				start <= addDays(r.end, 1);
+				r.start <= (draft.end === null ? '9999-12-31' : addDays(draft.end, 1)) && start <= addDays(r.end, 1);
 			return touches ? [{ p, r }] : [];
 		})
 		.sort((a, b) => (a.r.start < b.r.start ? -1 : a.r.start > b.r.start ? 1 : a.p.id < b.p.id ? -1 : 1));

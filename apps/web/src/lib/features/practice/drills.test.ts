@@ -21,14 +21,23 @@ describe('the drill registry', () => {
 		store.setItem(DEV_DRILLS_KEY, 'something-else');
 		expect(devDrills(store)).toEqual([]);
 		expect(devDrills(null)).toEqual([]);
-		const throwing = { getItem: () => { throw new Error('denied'); } } as unknown as Storage;
+		const throwing = {
+			getItem: () => {
+				throw new Error('denied');
+			}
+		} as unknown as Storage;
 		expect(devDrills(throwing)).toEqual([]);
 	});
 
 	it('keeps the drills that apply to the language', () => {
 		const store = memoryStorage();
 		store.setItem(DEV_DRILLS_KEY, 'sample');
-		expect(availableDrills('ja', store).map((d) => d.id)).toEqual([...DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id), 'sample']);
-		expect(availableDrills('ja', memoryStorage()).map((d) => d.id)).toEqual(DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id));
+		expect(availableDrills('ja', store).map((d) => d.id)).toEqual([
+			...DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id),
+			'sample'
+		]);
+		expect(availableDrills('ja', memoryStorage()).map((d) => d.id)).toEqual(
+			DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id)
+		);
 	});
 });

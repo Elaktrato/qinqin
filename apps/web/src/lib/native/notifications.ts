@@ -75,16 +75,26 @@ export async function scheduleNotification(n: LocalNotification): Promise<boolea
 	const at = n.at instanceof Date ? n.at.getTime() : n.at;
 	const route = n.route === undefined ? undefined : routeHref(n.route);
 	if (
-		!Number.isSafeInteger(n.id) || n.id < 0 || n.id > 2147483647 ||
+		!Number.isSafeInteger(n.id) ||
+		n.id < 0 ||
+		n.id > 2147483647 ||
 		n.title.trim() === '' ||
-		!Number.isFinite(at) || at <= Date.now() ||
+		!Number.isFinite(at) ||
+		at <= Date.now() ||
 		!/^[A-Za-z0-9_.-]{1,40}$/.test(n.channel.id) ||
 		route === null
 	) {
 		return false;
 	}
 	try {
-		await s.schedule({ id: n.id, title: n.title, ...(n.body ? { body: n.body } : {}), at, channel: n.channel, ...(route ? { route } : {}) });
+		await s.schedule({
+			id: n.id,
+			title: n.title,
+			...(n.body ? { body: n.body } : {}),
+			at,
+			channel: n.channel,
+			...(route ? { route } : {})
+		});
 		return true;
 	} catch {
 		return false;

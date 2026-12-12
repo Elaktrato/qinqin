@@ -39,10 +39,14 @@ vi.mock('#lib/exercises/writing.ts', async (importOriginal) => ({
 const { fakeCard } = vi.hoisted(() => ({
 	fakeCard: async () => ({ default: (await import('#lib/testing/FakeCard.svelte')).default })
 }));
-vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', async () => ({ default: (await import('#lib/testing/FakeWritingCard.svelte')).default }));
+vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', async () => ({
+	default: (await import('#lib/testing/FakeWritingCard.svelte')).default
+}));
 vi.mock('#lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
 vi.mock('#lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
-vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', async () => ({ default: (await import('#lib/testing/FakeTypingCard.svelte')).default }));
+vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', async () => ({
+	default: (await import('#lib/testing/FakeTypingCard.svelte')).default
+}));
 vi.mock('#lib/features/flashcards/cards/ClozeCard.svelte', fakeCard);
 vi.mock('#lib/api/segment.ts', () => ({ segmentBatch: vi.fn(async () => []) }));
 vi.mock('#lib/notes/store.ts', () => ({
@@ -50,7 +54,9 @@ vi.mock('#lib/notes/store.ts', () => ({
 	loadNoteCfg: vi.fn(async () => ({ onAnswer: true, extra: {} }))
 }));
 vi.mock('#lib/features/flashcards/Mascot.svelte', () => ({ default: () => ({}) }));
-vi.mock('#lib/features/grammar/review/ReviewRound.svelte', async () => ({ default: (await import('#lib/testing/FakeGrammarReview.svelte')).default }));
+vi.mock('#lib/features/grammar/review/ReviewRound.svelte', async () => ({
+	default: (await import('#lib/testing/FakeGrammarReview.svelte')).default
+}));
 vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 vi.mock('#lib/features/flashcards/session/sessionMix.ts', async (importOriginal) => {
 	const real = await importOriginal<typeof import('#lib/features/flashcards/session/sessionMix.ts')>();
@@ -197,7 +203,8 @@ describe('character level session', () => {
 
 		await fireEvent.click(screen.getByRole('button', { name: /Good/ }));
 		await waitFor(() => expect(recordReview).toHaveBeenCalledTimes(1));
-		expect(addCard).toHaveBeenCalledWith(expect.anything(), 
+		expect(addCard).toHaveBeenCalledWith(
+			expect.anything(),
 			1,
 			11,
 			expect.objectContaining({ kind: 'vocab', written: '日', entryKind: 'character' })
@@ -237,9 +244,7 @@ describe('character level session', () => {
 
 	it('skips a writing item without stroke data and shows the next reserve item', async () => {
 		configure(['writing'], 1);
-		vi.mocked(usableChars).mockImplementation(async (written: string) =>
-			written === '日' ? [] : [...written]
-		);
+		vi.mocked(usableChars).mockImplementation(async (written: string) => (written === '日' ? [] : [...written]));
 		render(Page, { context: ctx.context });
 		expect(await screen.findByLabelText('Write card')).toBeTruthy();
 		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
@@ -287,18 +292,34 @@ describe('offline start', () => {
 	function configureDecks(cardTypes: string[]): void {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes
+			})
 		);
 	}
-	const word = (id: number): StudyCard => ({ id: `v${id}`, kind: 'vocab', entryId: id, written: '日', deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' });
-
+	const word = (id: number): StudyCard => ({
+		id: `v${id}`,
+		kind: 'vocab',
+		entryId: id,
+		written: '日',
+		deckIds: ['general'],
+		createdAt: '2026-01-01T00:00:00.000Z'
+	});
 
 	it('says the workspace is not ready when nothing was saved', async () => {
 		ctx.app.offline.reportNetworkFailure();
 		configureDecks(['vocab']);
 		vi.mocked(loadStudyData).mockRejectedValue(new TypeError('Failed to fetch'));
 		render(Page, { context: ctx.context });
-		expect(await screen.findByText("This workspace isn't ready for offline study yet. Open it once while online.")).toBeTruthy();
+		expect(
+			await screen.findByText("This workspace isn't ready for offline study yet. Open it once while online.")
+		).toBeTruthy();
 	});
 
 	it('a level session offline says it needs a connection', async () => {
@@ -323,7 +344,15 @@ describe('personal note on the answer side', () => {
 	function configureDecks(cardTypes: string[]): void {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes
+			})
 		);
 	}
 	const word = {
@@ -334,7 +363,9 @@ describe('personal note on the answer side', () => {
 		readings: [{ type: 'pinyin', value: 'rì běn', plain: 'riben', ord: 0 }],
 		badges: [],
 		variants: [],
-		sentences: [{ id: 301, entryId: 21, hanzi: '我去日本。', pinyin: 'wo3 qu4 ri4 ben3', translation: 'I go to Japan.' }],
+		sentences: [
+			{ id: 301, entryId: 21, hanzi: '我去日本。', pinyin: 'wo3 qu4 ri4 ben3', translation: 'I go to Japan.' }
+		],
 		senses: [{ dictionaryId: 1, dictionaryName: 'CC', packId: 'c', license: 'x', attribution: 'x', gloss: 'Japan' }]
 	} as unknown as Entry;
 	const cardOf = (kind: string): StudyCard =>
@@ -454,7 +485,10 @@ describe('session states keep the page outline (#101)', () => {
 
 describe('the open page (#101)', () => {
 	function shown(): string[] {
-		return screen.getAllByRole('button').filter((b) => b.closest('[role="group"]')).map((b) => b.querySelector('.detail')?.textContent ?? '');
+		return screen
+			.getAllByRole('button')
+			.filter((b) => b.closest('[role="group"]'))
+			.map((b) => b.querySelector('.detail')?.textContent ?? '');
 	}
 
 	it('shows the next interval on each grade button once the card is done', async () => {
@@ -472,8 +506,7 @@ describe('the open page (#101)', () => {
 		configure(['vocab']);
 		// Record the grade the session actually writes, not an independently guessed one.
 		let recorded:
-			| { workspaceId: number; cardId: string; grade: number; mode: string | undefined; at: Date }
-			| undefined;
+			{ workspaceId: number; cardId: string; grade: number; mode: string | undefined; at: Date } | undefined;
 		vi.mocked(recordReview).mockImplementationOnce(async (workspaceId, cardId, grade, mode) => {
 			recorded = { workspaceId, cardId, grade, mode, at: new Date() };
 			return null;
@@ -531,7 +564,9 @@ describe('the open page (#101)', () => {
 		expect(shown()).toEqual(Array(4).fill('practice'));
 		await fireEvent.click(screen.getByRole('button', { name: /^Good, practice only/ }));
 		await waitFor(() =>
-			expect(document.querySelector('.graded[role="status"]')?.textContent).toBe('Good. Practice only, not counted.')
+			expect(document.querySelector('.graded[role="status"]')?.textContent).toBe(
+				'Good. Practice only, not counted.'
+			)
 		);
 		expect(recordReview).toHaveBeenCalledTimes(1);
 	});
@@ -592,15 +627,26 @@ describe('the open page (#101)', () => {
 		await screen.findByLabelText('Recognise card');
 		const head = document.querySelector('.face-head')!;
 		expect(head.querySelector('.kind')?.textContent).toBe('Recognise');
-		expect([...head.querySelectorAll('[data-tag]')].map((el) => el.textContent)).toEqual(['Recognise', 'JLPT kanji N5']);
+		expect([...head.querySelectorAll('[data-tag]')].map((el) => el.textContent)).toEqual([
+			'Recognise',
+			'JLPT kanji N5'
+		]);
 	});
 });
 
 describe('deck and level tags in a deck session (#101, #286)', () => {
-	it('names the card\'s first deck and its level badge', async () => {
+	it("names the card's first deck and its level badge", async () => {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['d1'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'] })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['d1'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['vocab']
+			})
 		);
 		vi.mocked(getEntry).mockImplementation(async (id: number) => ({
 			...kanji(id, GLYPHS[id] ?? '?'),
@@ -608,14 +654,28 @@ describe('deck and level tags in a deck session (#101, #286)', () => {
 		}));
 		vi.mocked(loadStudyData).mockResolvedValue({
 			decks: [{ id: 'd1', name: 'Kanji', createdAt: '2026-01-01T00:00:00.000Z' }],
-			cards: [{ id: 'v11', kind: 'vocab', entryId: 11, written: '日', deckIds: ['d1'], createdAt: '2026-01-01T00:00:00.000Z' }],
+			cards: [
+				{
+					id: 'v11',
+					kind: 'vocab',
+					entryId: 11,
+					written: '日',
+					deckIds: ['d1'],
+					createdAt: '2026-01-01T00:00:00.000Z'
+				}
+			],
 			reviews: [],
 			merged: 0
 		} as never);
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Recognise card');
 		await waitFor(() =>
-			expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => [el.textContent, el.getAttribute('data-tag')])).toEqual([
+			expect(
+				[...document.querySelectorAll('.face-head [data-tag]')].map((el) => [
+					el.textContent,
+					el.getAttribute('data-tag')
+				])
+			).toEqual([
 				['Recognise', 'accent'],
 				['JLPT kanji N5', 'neutral'],
 				['Kanji', 'accent']
@@ -634,22 +694,46 @@ describe('kana display forms on the faces (#101, prep-run item 1)', () => {
 		badges: [],
 		variants: [],
 		sentences: [],
-		senses: [{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', gloss: "possessive particle" }]
+		senses: [
+			{
+				dictionaryId: 1,
+				dictionaryName: 'JMdict',
+				packId: 'j',
+				license: 'x',
+				attribution: 'x',
+				gloss: 'possessive particle'
+			}
+		]
 	} as unknown as Entry;
 	const card = (kind: string): StudyCard =>
-		({ id: `k-${kind}`, kind, entryId: 41, written: 'の', deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' }) as StudyCard;
+		({
+			id: `k-${kind}`,
+			kind,
+			entryId: 41,
+			written: 'の',
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00.000Z'
+		}) as StudyCard;
 
 	function decks(kind: string): void {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: [kind] })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: [kind]
+			})
 		);
 		vi.mocked(getEntry).mockResolvedValue(no);
 		vi.mocked(loadStudyData).mockResolvedValue({
 			decks: [],
 			cards: [card(kind)],
 			reviews: [],
-			merged: 0,
+			merged: 0
 		} as never);
 	}
 
@@ -664,7 +748,6 @@ describe('kana display forms on the faces (#101, prep-run item 1)', () => {
 		await screen.findByRole('group', { name: 'Grade this card' });
 		expect(document.querySelector('.fc')?.textContent).not.toContain('乃');
 	});
-
 });
 
 describe('the session loads once (#101, found in the real-app check)', () => {
@@ -720,7 +803,9 @@ describe('order of card types (#132)', () => {
 	});
 
 	it('mixed follows the session seed, Recognise first for a new word', async () => {
-		const { mixFlowQueue: real } = await vi.importActual<typeof import('#lib/features/flashcards/session/sessionMix.ts')>('#lib/features/flashcards/session/sessionMix.ts');
+		const { mixFlowQueue: real } = await vi.importActual<
+			typeof import('#lib/features/flashcards/session/sessionMix.ts')
+		>('#lib/features/flashcards/session/sessionMix.ts');
 		const first = (seed: number) => real(plan, [], { seed, order: 'mixed', vocabFirst: true })[0];
 		const seeds = Array.from({ length: 60 }, (_, i) => i + 1);
 		// A new word's writing card waits for its vocab card: the first card is always a vocab card.
@@ -761,7 +846,16 @@ describe('the mix on the page (#132 review)', () => {
 	it('the same setup gives the same seed and queue on a reload', async () => {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'levels', schemeId: 3, levelName: 'N5', deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'], seed: 4321 })
+			JSON.stringify({
+				mode: 'levels',
+				schemeId: 3,
+				levelName: 'N5',
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['vocab'],
+				seed: 4321
+			})
 		);
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Recognise card');
@@ -772,7 +866,9 @@ describe('the mix on the page (#132 review)', () => {
 		expect(calls).toHaveLength(2);
 		expect(calls[0][2]).toEqual({ seed: 4321, order: 'mixed', vocabFirst: false });
 		expect(calls[1][2]).toEqual(calls[0][2]);
-		expect(vi.mocked(mixFlowQueue).mock.results.map((r) => (r.value as { cardId: string }[]).map((i) => i.cardId))).toEqual([
+		expect(
+			vi.mocked(mixFlowQueue).mock.results.map((r) => (r.value as { cardId: string }[]).map((i) => i.cardId))
+		).toEqual([
 			expect.any(Array),
 			(vi.mocked(mixFlowQueue).mock.results[0].value as { cardId: string }[]).map((i) => i.cardId)
 		]);
@@ -796,10 +892,27 @@ describe('Back: change a misclicked grade (#131)', () => {
 	function configureDecks(): void {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'], newOrder: 'deck', typeOrder: 'grouped' })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['vocab'],
+				newOrder: 'deck',
+				typeOrder: 'grouped'
+			})
 		);
 	}
-	const word = (id: number): StudyCard => ({ id: `v${id}`, kind: 'vocab', entryId: id, written: GLYPHS[id], deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' });
+	const word = (id: number): StudyCard => ({
+		id: `v${id}`,
+		kind: 'vocab',
+		entryId: id,
+		written: GLYPHS[id],
+		deckIds: ['general'],
+		createdAt: '2026-01-01T00:00:00.000Z'
+	});
 	let seq = 0;
 	const recorded: ReviewEvent[] = [];
 
@@ -859,7 +972,17 @@ describe('Back: change a misclicked grade (#131)', () => {
 	it('a prepared Recall card keeps the focus in its answer field after the grade (#486)', async () => {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab', 'reverse'], newOrder: 'deck', typeOrder: 'grouped' })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['vocab', 'reverse'],
+				newOrder: 'deck',
+				typeOrder: 'grouped'
+			})
 		);
 		const old = new Date(Date.now() - 3 * 86_400_000).toISOString();
 		vi.mocked(loadStudyData).mockResolvedValue({
@@ -869,9 +992,14 @@ describe('Back: change a misclicked grade (#131)', () => {
 			}),
 			deckSettings: { general: { deckId: 'general', cardTypes: ['reverse'], extra: {} } }
 		} as never);
-		vi.mocked(mixFlowQueue).mockImplementationOnce((queue) => [...queue].sort((a, b) => (a.kind === 'vocab' ? 0 : 1) - (b.kind === 'vocab' ? 0 : 1)));
+		vi.mocked(mixFlowQueue).mockImplementationOnce((queue) =>
+			[...queue].sort((a, b) => (a.kind === 'vocab' ? 0 : 1) - (b.kind === 'vocab' ? 0 : 1))
+		);
 		// Recall is for words, not single characters.
-		vi.mocked(getEntry).mockImplementation(async (id: number) => ({ ...kanji(id, GLYPHS[id] ?? '?'), kind: 'word' }));
+		vi.mocked(getEntry).mockImplementation(async (id: number) => ({
+			...kanji(id, GLYPHS[id] ?? '?'),
+			kind: 'word'
+		}));
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Recognise card');
 		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
@@ -1013,7 +1141,9 @@ describe('Back: change a misclicked grade (#131)', () => {
 		await gradeShown(/^Good/);
 		expect(await screen.findByText('Done for now')).toBeTruthy();
 		// Two Good vocab reviews: 2 x (10 + 5) + the daily bonus 10.
-		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+40 XP · level 1, \d+ % to 2 · daily bonus \+10$/);
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(
+			/^\+40 XP · level 1, \d+ % to 2 · daily bonus \+10$/
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Change the last grade' }));
 		await fireEvent.click(gradeButton('Easy'));
 		await waitFor(() => expect(recordReplacement).toHaveBeenCalledWith(recorded[1], 4));
@@ -1054,10 +1184,20 @@ describe('leaving the session (the study modal)', () => {
 	function configureFrom(from: string): void {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'], from })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['vocab'],
+				from
+			})
 		);
 	}
-	const word = (id: number): StudyCard => build.card({ id: `v${id}`, kind: 'vocab', entryId: id, written: '日', deckIds: ['general'] });
+	const word = (id: number): StudyCard =>
+		build.card({ id: `v${id}`, kind: 'vocab', entryId: id, written: '日', deckIds: ['general'] });
 	async function gradeShown(name: RegExp): Promise<void> {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Show answer' }));
 		await fireEvent.click(screen.getByRole('button', { name }));
@@ -1111,11 +1251,32 @@ describe('Starter mode on the session page (#214)', () => {
 		badges: [],
 		variants: [],
 		sentences: [],
-		senseGroups: [{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', pos: [], tags: [], glosses: ['apple'], xrefs: [] }],
-		senses: [{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', gloss: 'apple' }]
+		senseGroups: [
+			{
+				dictionaryId: 1,
+				dictionaryName: 'JMdict',
+				packId: 'j',
+				license: 'x',
+				attribution: 'x',
+				pos: [],
+				tags: [],
+				glosses: ['apple'],
+				xrefs: []
+			}
+		],
+		senses: [
+			{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', gloss: 'apple' }
+		]
 	} as unknown as Entry;
 	const card = (deckIds: string[]): StudyCard =>
-		({ id: 'c-vocab-51', kind: 'vocab', entryId: 51, written: '林檎', deckIds, createdAt: '2026-01-01T00:00:00.000Z' }) as StudyCard;
+		({
+			id: 'c-vocab-51',
+			kind: 'vocab',
+			entryId: 51,
+			written: '林檎',
+			deckIds,
+			createdAt: '2026-01-01T00:00:00.000Z'
+		}) as StudyCard;
 	const review = (day: number, grade: number): ReviewEvent => ({
 		id: `r${day}`,
 		workspaceId: 1,
@@ -1141,7 +1302,15 @@ describe('Starter mode on the session page (#214)', () => {
 		const settings = opts.settings ?? { starter: { enabled: true } };
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general', 'd-starter-ja'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'] })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general', 'd-starter-ja'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['vocab']
+			})
 		);
 		vi.mocked(getEntry).mockResolvedValue(apple);
 		vi.mocked(entryPicture).mockResolvedValue(picture);
@@ -1187,7 +1356,9 @@ describe('Starter mode on the session page (#214)', () => {
 		expect(front.textContent).not.toContain('ringo');
 		await waitFor(() => expect(screen.getByRole('button', { name: 'Hint' })).toBeTruthy());
 		expect(screen.queryByRole('img', { name: 'red apple' })).toBeNull();
-		expect(screen.getByTestId('starter-note').textContent).toBe('New: the picture is now a hint. Press Hint to see it.');
+		expect(screen.getByTestId('starter-note').textContent).toBe(
+			'New: the picture is now a hint. Press Hint to see it.'
+		);
 	});
 
 	it('is the normal card when Starter mode is off', async () => {
@@ -1222,25 +1393,56 @@ describe('the eligibility index plans the session (#288)', () => {
 			readings: [{ type: 'kana', value: 'がっこう', plain: 'gakkou', ord: 0 }],
 			badges: [],
 			variants: [],
-			sentences: sentence ? [{ id: 900 + id, entryId: id, hanzi: `${written}に行く。`, pinyin: '', translation: 'x' }] : [],
-			senses: [{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', gloss: 'school' }]
+			sentences: sentence
+				? [{ id: 900 + id, entryId: id, hanzi: `${written}に行く。`, pinyin: '', translation: 'x' }]
+				: [],
+			senses: [
+				{
+					dictionaryId: 1,
+					dictionaryName: 'JMdict',
+					packId: 'j',
+					license: 'x',
+					attribution: 'x',
+					gloss: 'school'
+				}
+			]
 		}) as unknown as Entry;
 
 	it('a word the server says has no sentence never gets a word salad: the counter is the length from the start', async () => {
 		ctx = testContext({
 			routes: {
 				'POST /api/study/eligibility': (body: unknown) => ({
-					entries: Object.fromEntries((body as { ids: number[] }).ids.map((id) => [String(id), id === 32 ? ['sentence'] : []]))
+					entries: Object.fromEntries(
+						(body as { ids: number[] }).ids.map((id) => [String(id), id === 32 ? ['sentence'] : []])
+					)
 				})
 			}
 		});
 		Object.assign(ctx.session.outbox, outboxFakes);
-		ctx.session.workspaces.set({ list: [{ id: 1, language: 'ja', name: 'ja' } as never], current: { id: 1, language: 'ja', name: 'ja' } as never });
+		ctx.session.workspaces.set({
+			list: [{ id: 1, language: 'ja', name: 'ja' } as never],
+			current: { id: 1, language: 'ja', name: 'ja' } as never
+		});
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['sentence'] })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['sentence']
+			})
 		);
-		const card = (id: number, written: string): StudyCard => ({ id: `c-vocab-${id}`, kind: 'vocab', entryId: id, written, deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' });
+		const card = (id: number, written: string): StudyCard => ({
+			id: `c-vocab-${id}`,
+			kind: 'vocab',
+			entryId: id,
+			written,
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00.000Z'
+		});
 		history([card(31, '学校'), card(32, '水'), card(33, '本')], []);
 		vi.mocked(getEntry).mockImplementation(async (id: number) => jaWord(id, id === 32 ? '水' : '学校', id === 32));
 		render(Page, { context: ctx.context });
@@ -1255,11 +1457,22 @@ describe('grammar review in a session (#181)', () => {
 	function configure(grammar: boolean): void {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'], grammar })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 20,
+				reviewLimit: 100,
+				cardTypes: ['vocab'],
+				grammar
+			})
 		);
 	}
-	const grammarOn = (enabled: boolean) => ctx.session.features.set({ list: [{ id: 'grammar', enabled }], status: 'ready' });
-	const word = (id: number): StudyCard => build.card({ id: `v${id}`, kind: 'vocab', entryId: id, written: '日', deckIds: ['general'] });
+	const grammarOn = (enabled: boolean) =>
+		ctx.session.features.set({ list: [{ id: 'grammar', enabled }], status: 'ready' });
+	const word = (id: number): StudyCard =>
+		build.card({ id: `v${id}`, kind: 'vocab', entryId: id, written: '日', deckIds: ['general'] });
 
 	it('runs the round after the cards, then the summary counts the points and their EXP', async () => {
 		configure(true);
@@ -1302,11 +1515,28 @@ describe('grammar review in a session (#181)', () => {
 });
 
 describe('practice sessions: review ahead and cram (#303)', () => {
-	const word = (id: number): StudyCard => ({ id: `v${id}`, kind: 'vocab', entryId: id, written: GLYPHS[id], deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' });
+	const word = (id: number): StudyCard => ({
+		id: `v${id}`,
+		kind: 'vocab',
+		entryId: id,
+		written: GLYPHS[id],
+		deckIds: ['general'],
+		createdAt: '2026-01-01T00:00:00.000Z'
+	});
 	function configurePractice(practice: unknown): void {
 		sessionStorage.setItem(
 			SESSION_CONFIG_KEY,
-			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 1, reviewLimit: 1, cardTypes: ['vocab'], seed: 7, practice })
+			JSON.stringify({
+				mode: 'decks',
+				schemeId: null,
+				levelName: null,
+				deckIds: ['general'],
+				newLimit: 1,
+				reviewLimit: 1,
+				cardTypes: ['vocab'],
+				seed: 7,
+				practice
+			})
 		);
 	}
 	let seq = 0;

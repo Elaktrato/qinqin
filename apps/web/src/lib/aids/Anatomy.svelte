@@ -60,7 +60,9 @@
 {#if parts.length > 0}
 	<section class="anatomy" aria-labelledby="{uid}-t" data-testid="anatomy">
 		{#if heading === null}<p id="{uid}-t" class="title">{t('study.aids.anatomy.title')}</p>
-		{:else}<svelte:element this={`h${heading}`} id="{uid}-t" class="title">{t('study.aids.anatomy.title')}</svelte:element>{/if}
+		{:else}<svelte:element this={`h${heading}`} id="{uid}-t" class="title">
+				{t('study.aids.anatomy.title')}
+			</svelte:element>{/if}
 		<ul class="parts">
 			{#each parts as part (part.glyph)}
 				<li data-part={part.glyph}>

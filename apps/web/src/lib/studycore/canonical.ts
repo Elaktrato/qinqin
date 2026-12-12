@@ -106,10 +106,7 @@ export interface CanonicalStudy {
  * inputs are untouched). Pure and idempotent; inputs without duplicates
  * come back as they are.
  */
-export function canonicalCards(
-	cards: readonly StudyCard[],
-	reviews: readonly ReviewEvent[]
-): CanonicalStudy {
+export function canonicalCards(cards: readonly StudyCard[], reviews: readonly ReviewEvent[]): CanonicalStudy {
 	const groups = new Map<string, StudyCard[]>();
 	for (const card of cards) {
 		const key = keyOf(card);

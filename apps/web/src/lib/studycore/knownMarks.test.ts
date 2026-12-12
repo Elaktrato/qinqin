@@ -57,7 +57,11 @@ describe('declaration fields (#74)', () => {
 		expect(parseKnownBatch({ batch: 5, source: 'range', scope: 'x' })).toBeNull();
 		expect(parseKnownBatch({ batch: '', source: 'range', scope: 'x' })).toBeNull();
 		expect(parseKnownBatch({ batch: 'a', source: 'other', scope: 'x' })).toBeNull();
-		expect(parseKnownBatch({ batch: 'a', source: 'placement' })).toEqual({ id: 'a', source: 'placement', scope: '' });
+		expect(parseKnownBatch({ batch: 'a', source: 'placement' })).toEqual({
+			id: 'a',
+			source: 'placement',
+			scope: ''
+		});
 		expect(parseKnownBatch(null)).toBeNull();
 	});
 

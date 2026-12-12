@@ -26,7 +26,10 @@ export interface TargetEdit {
 	date: string;
 }
 
-export type TargetWrite = { put: Record<string, unknown> } | { delete: true } | { error: 'date-before-today' | 'invalid' | 'newer' | 'unreadable' };
+export type TargetWrite =
+	| { put: Record<string, unknown> }
+	| { delete: true }
+	| { error: 'date-before-today' | 'invalid' | 'newer' | 'unreadable' };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -42,7 +45,8 @@ export function parseStudyPlanRow(data: unknown): ParsedStudyPlan {
 	if (data.version > VERSION) return 'newer';
 	if (data.version < VERSION) return null;
 	const { scheme, level, date, setOn } = data;
-	if (typeof scheme !== 'string' || !PACK_ID.test(scheme) || !isLevel(level) || !isDay(date) || !isDay(setOn)) return null;
+	if (typeof scheme !== 'string' || !PACK_ID.test(scheme) || !isLevel(level) || !isDay(date) || !isDay(setOn))
+		return null;
 	return { scheme, level, date, setOn, raw: data };
 }
 
@@ -55,9 +59,11 @@ export function planTargetEdit(row: unknown, edit: TargetEdit | null, today: str
 	if (parsed === 'newer') return { error: 'newer' };
 	if (parsed === null && row !== null && row !== undefined) return { error: 'unreadable' };
 	if (edit === null) return parsed === null ? null : { delete: true };
-	if (typeof edit.scheme !== 'string' || !PACK_ID.test(edit.scheme) || !isLevel(edit.level) || !isDay(edit.date)) return { error: 'invalid' };
+	if (typeof edit.scheme !== 'string' || !PACK_ID.test(edit.scheme) || !isLevel(edit.level) || !isDay(edit.date))
+		return { error: 'invalid' };
 	if (edit.date < today) return { error: 'date-before-today' };
-	if (parsed !== null && parsed.scheme === edit.scheme && parsed.level === edit.level && parsed.date === edit.date) return null;
+	if (parsed !== null && parsed.scheme === edit.scheme && parsed.level === edit.level && parsed.date === edit.date)
+		return null;
 	const sameTarget = parsed !== null && parsed.scheme === edit.scheme && parsed.level === edit.level;
 	return {
 		put: {

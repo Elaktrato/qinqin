@@ -26,7 +26,16 @@ function json(body: unknown, status = 200): Response {
 	return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 }
 const calls = () =>
-	vi.mocked(fetch).mock.calls.map(([url, init]) => [String(url), (init as RequestInit | undefined)?.method ?? 'GET', (init as RequestInit | undefined)?.body] as const);
+	vi
+		.mocked(fetch)
+		.mock.calls.map(
+			([url, init]) =>
+				[
+					String(url),
+					(init as RequestInit | undefined)?.method ?? 'GET',
+					(init as RequestInit | undefined)?.body
+				] as const
+		);
 const T = '2026-11-15T09:00:00.000Z';
 const item = (entryId: number) => ({ entryId, count: 1, firstAt: T, lastAt: T, sources: { reader: 1 }, books: [] });
 const listOf = (data: unknown) => json([dataRow({ key: 'lookups', data, version: 1, updatedAt: T })]);
@@ -54,7 +63,9 @@ describe('lookups store', () => {
 	});
 
 	it('removes by reading, then writing the row without the ids', async () => {
-		vi.mocked(fetch).mockResolvedValueOnce(listOf({ version: 1, clearedAt: null, items: [item(5), item(6), item(7)] }));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			listOf({ version: 1, clearedAt: null, items: [item(5), item(6), item(7)] })
+		);
 		vi.mocked(fetch).mockResolvedValueOnce(json({}));
 		const h = await removeFromHistory(lookups, 3, [5, 7]);
 		expect(h.items.map((i) => i.entryId)).toEqual([6]);
@@ -67,7 +78,9 @@ describe('lookups store', () => {
 		vi.mocked(fetch).mockResolvedValueOnce(listOf({ version: 1, clearedAt: null, items: [item(5)], x: 1 }));
 		vi.mocked(fetch).mockResolvedValueOnce(json({}));
 		vi.mocked(fetch).mockResolvedValueOnce(json({ deleted: 4 }));
-		const out = await clearHistory(lookups, 3, new Date('2026-11-16T12:00:00.000Z'), { invalidateEvents: invalidate });
+		const out = await clearHistory(lookups, 3, new Date('2026-11-16T12:00:00.000Z'), {
+			invalidateEvents: invalidate
+		});
 		expect(out.eventsDeleted).toBe(4);
 		expect(out.history).toEqual({ clearedAt: '2026-11-16T12:00:00.000Z', items: [], extra: { x: 1 } });
 		const c = calls();
@@ -76,7 +89,12 @@ describe('lookups store', () => {
 			['/api/rows/lookups?workspace=3', 'PUT'],
 			['/api/events/lookups?workspace=3', 'DELETE']
 		]);
-		expect(JSON.parse(String(c[1][2]))).toEqual({ x: 1, version: 1, clearedAt: '2026-11-16T12:00:00.000Z', items: [] });
+		expect(JSON.parse(String(c[1][2]))).toEqual({
+			x: 1,
+			version: 1,
+			clearedAt: '2026-11-16T12:00:00.000Z',
+			items: []
+		});
 		expect(c.some(([url, method]) => method === 'DELETE' && url.includes('/api/rows/'))).toBe(false);
 		expect(invalidate).toHaveBeenCalledWith(3);
 	});
@@ -113,8 +131,12 @@ describe('lookups store', () => {
 
 	it('the clear uses the server time of its write as clearedAt (clock skew)', async () => {
 		vi.mocked(fetch).mockResolvedValueOnce(json([]));
-		vi.mocked(fetch).mockResolvedValueOnce(json(dataRow({ key: 'lookups', workspaceId: 3, updatedAt: '2026-11-16T11:59:58Z' })));
-		vi.mocked(fetch).mockResolvedValueOnce(json(dataRow({ key: 'lookups', workspaceId: 3, updatedAt: '2026-11-16T11:59:59Z' })));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			json(dataRow({ key: 'lookups', workspaceId: 3, updatedAt: '2026-11-16T11:59:58Z' }))
+		);
+		vi.mocked(fetch).mockResolvedValueOnce(
+			json(dataRow({ key: 'lookups', workspaceId: 3, updatedAt: '2026-11-16T11:59:59Z' }))
+		);
 		vi.mocked(fetch).mockResolvedValueOnce(json({ deleted: 0 }));
 		const out = await clearHistory(lookups, 3, new Date('2026-11-16T12:00:07.000Z'));
 		expect(out.history.clearedAt).toBe('2026-11-16T11:59:58Z');
@@ -131,15 +153,21 @@ describe('lookups store', () => {
 		expect(await repairAfterClear(lookups, 3, mine)).toBe(true);
 		expect(calls()[1].slice(0, 2)).toEqual(['/api/rows/lookups?workspace=3', 'PUT']);
 		expect(JSON.parse(String(calls()[1][2]))).toEqual({ version: 1, clearedAt: mine, items: [] });
-		vi.mocked(fetch).mockResolvedValueOnce(listOf({ version: 1, clearedAt: mine, items: [{ ...item(6), lastAt: '2026-11-16T12:00:05Z' }] }));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			listOf({ version: 1, clearedAt: mine, items: [{ ...item(6), lastAt: '2026-11-16T12:00:05Z' }] })
+		);
 		expect(await repairAfterClear(lookups, 3, mine)).toBe(false);
 		expect(calls()).toHaveLength(3);
 	});
 	it('reads and writes the user-global switch, keeping unknown members', async () => {
-		vi.mocked(fetch).mockResolvedValueOnce(json([dataRow({ key: 'lookupcfg', data: { version: 1, record: false, k: 2 } })]));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			json([dataRow({ key: 'lookupcfg', data: { version: 1, record: false, k: 2 } })])
+		);
 		expect(await loadLookupCfg()).toEqual({ record: false, extra: { k: 2 } });
 		expect(calls()[0][0]).toBe('/api/rows?prefix=lookupcfg');
-		vi.mocked(fetch).mockResolvedValueOnce(json([dataRow({ key: 'lookupcfg', data: { version: 1, record: false, k: 2 } })]));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			json([dataRow({ key: 'lookupcfg', data: { version: 1, record: false, k: 2 } })])
+		);
 		vi.mocked(fetch).mockResolvedValueOnce(json({}));
 		await saveLookupCfg(lookups, true);
 		const [url, method, body] = calls()[2];
@@ -175,19 +203,42 @@ describe('scrubOfflineLookups', () => {
 	it("filters the own partition's saved pull and event logs in place; offline study stays ready", async () => {
 		const removed: string[] = [];
 		vi.stubGlobal('localStorage', {
-			getItem: () => 'tok', setItem: () => {}, removeItem: (k: string) => removed.push(k), length: 1, key: () => 'qinqin.pwa.prepared.1.3'
+			getItem: () => 'tok',
+			setItem: () => {},
+			removeItem: (k: string) => removed.push(k),
+			length: 1,
+			key: () => 'qinqin.pwa.prepared.1.3'
 		});
 		const caches = new FakeCacheStorage();
 		const own = await caches.open(await ownPartition('tok'));
 		const other = await caches.open('qinqin-api-v1-someoneelse');
-		const pull = { format: 2, collections: { rows: [dataRow({ key: 'lookups', data: { items: [{ entryId: 5 }] } }), dataRow({ key: 'note:5', data: { text: 'n' } })] } };
+		const pull = {
+			format: 2,
+			collections: {
+				rows: [
+					dataRow({ key: 'lookups', data: { items: [{ entryId: 5 }] } }),
+					dataRow({ key: 'note:5', data: { text: 'n' } })
+				]
+			}
+		};
 		await own.put(pullUrl, new Response(JSON.stringify(pull), { headers: savedAt }));
-		await own.put(eventsUrl, new Response(JSON.stringify([{ id: '1', type: 'lookup', payload: { query: 'ma' } }, { id: '2', type: 'review' }]), { headers: savedAt }));
+		await own.put(
+			eventsUrl,
+			new Response(
+				JSON.stringify([
+					{ id: '1', type: 'lookup', payload: { query: 'ma' } },
+					{ id: '2', type: 'review' }
+				]),
+				{ headers: savedAt }
+			)
+		);
 		await own.put(noteUrl, new Response('[]', { headers: savedAt }));
 		await own.put('https://app.test/api/workspaces', new Response('[1]'));
 		await other.put(pullUrl, new Response(JSON.stringify(pull)));
 		await scrubOfflineLookups(caches);
-		expect([...own.entries.keys()].sort()).toEqual([pullUrl, eventsUrl, noteUrl, 'https://app.test/api/workspaces'].sort());
+		expect([...own.entries.keys()].sort()).toEqual(
+			[pullUrl, eventsUrl, noteUrl, 'https://app.test/api/workspaces'].sort()
+		);
 		const savedPull = await (await own.match(pullUrl))!.json();
 		expect(savedPull.collections.rows.map((r: { key: string }) => r.key)).toEqual(['note:5']);
 		expect((await own.match(pullUrl))!.headers.get('x-qinqin-saved-at')).toBe('2026-11-16T10:00:00.000Z');
@@ -199,7 +250,11 @@ describe('scrubOfflineLookups', () => {
 	it('deletes an unreadable saved copy or a saved lookups read, and then clears the prepared receipts', async () => {
 		const removed: string[] = [];
 		vi.stubGlobal('localStorage', {
-			getItem: () => 'tok', setItem: () => {}, removeItem: (k: string) => removed.push(k), length: 1, key: () => 'qinqin.pwa.prepared.1.3'
+			getItem: () => 'tok',
+			setItem: () => {},
+			removeItem: (k: string) => removed.push(k),
+			length: 1,
+			key: () => 'qinqin.pwa.prepared.1.3'
 		});
 		const caches = new FakeCacheStorage();
 		const own = await caches.open(await ownPartition('tok'));
@@ -220,7 +275,10 @@ describe('scrubOfflineLookups', () => {
 });
 
 describe('Clear against another device that read the row before it (the real race)', () => {
-	interface Row { data: unknown; updatedAt: string }
+	interface Row {
+		data: unknown;
+		updatedAt: string;
+	}
 	let server: Map<number, Row>;
 	let serverNow: string;
 	beforeEach(() => {
@@ -255,7 +313,10 @@ describe('Clear against another device that read the row before it (the real rac
 		expect(server.get(3)!.data).toEqual({ version: 1, clearedAt: '2026-11-16T12:00:00Z', items: [] });
 		// B writes back its merge of the stale copy: its own (old) clearedAt
 		serverNow = '2026-11-16T12:00:03Z';
-		server.set(3, { data: { ...deviceBRead, items: [...deviceBRead.items, { ...item(6), lastAt: '2026-11-16T12:00:02Z' }] }, updatedAt: serverNow });
+		server.set(3, {
+			data: { ...deviceBRead, items: [...deviceBRead.items, { ...item(6), lastAt: '2026-11-16T12:00:02Z' }] },
+			updatedAt: serverNow
+		});
 		await vi.advanceTimersByTimeAsync(29_000);
 		expect((server.get(3)!.data as { items: unknown[] }).items).toHaveLength(2);
 		await vi.advanceTimersByTimeAsync(1_000);

@@ -85,7 +85,9 @@
 			{#if !speech.engine.available}
 				<p class="problem">
 					{#if speech.engine.reason === 'missing'}
-						<Msg key="admin.speech.engineMissing">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
+						<Msg key="admin.speech.engineMissing">
+							{#snippet code(text: string)}<code>{text}</code>{/snippet}
+						</Msg>
 					{:else}
 						{engineMissingText(speech.engine.reason)}
 					{/if}
@@ -116,7 +118,9 @@
 			<Row label={t('admin.speech.cache')} value={formatSize(speech.cacheBytes)} />
 			{#if speech.cacheBytes > 0}
 				<div class="end">
-					<Button variant="plain" tone="danger" onclick={() => (confirmEmpty = true)} disabled={emptying}>{t('admin.speech.empty')}</Button>
+					<Button variant="plain" tone="danger" onclick={() => (confirmEmpty = true)} disabled={emptying}>
+						{t('admin.speech.empty')}
+					</Button>
 				</div>
 			{/if}
 		{/if}

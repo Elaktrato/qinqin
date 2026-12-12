@@ -51,7 +51,9 @@ describe('StrokePlayer offline (#455)', () => {
 
 	it('loads again when the browser is back online', async () => {
 		const data = { strokes: [{}, {}, {}, {}, {}, {}] };
-		vi.mocked(fetchStrokeData).mockResolvedValueOnce({ kind: 'error', unreachable: true }).mockResolvedValueOnce({ kind: 'ok', data });
+		vi.mocked(fetchStrokeData)
+			.mockResolvedValueOnce({ kind: 'error', unreachable: true })
+			.mockResolvedValueOnce({ kind: 'ok', data });
 		stroke.mockResolvedValue(null);
 		render(StrokePlayer, { props: { char: '好', lang: 'zh' }, context: ctx.context });
 		await screen.findByText('Stroke order needs a connection.');

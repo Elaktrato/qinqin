@@ -11,7 +11,9 @@ import type { Entry } from '#lib/api/types.ts';
 
 const clip: AudioClip = { url: '/c/a.opus', packId: 'p', license: 'CC0', attribution: 'A', source: '' };
 
-function fakePlayer(over: Partial<Player> = {}): Player & { play: ReturnType<typeof vi.fn>; speak: ReturnType<typeof vi.fn> } {
+function fakePlayer(
+	over: Partial<Player> = {}
+): Player & { play: ReturnType<typeof vi.fn>; speak: ReturnType<typeof vi.fn> } {
 	return {
 		playing: false,
 		stop: vi.fn(),
@@ -32,10 +34,14 @@ describe('buttonState with the AI voice', () => {
 		expect(s.title).toBe('AI voice');
 	});
 	it('still needs text', () => {
-		expect(buttonState({ clips: [], speakText: '', deviceVoice: true, voiceAvailable: true, ai: true }).visible).toBe(false);
+		expect(
+			buttonState({ clips: [], speakText: '', deviceVoice: true, voiceAvailable: true, ai: true }).visible
+		).toBe(false);
 	});
 	it('a recording still comes first', () => {
-		expect(buttonState({ clips: [clip], speakText: '你好', deviceVoice: true, voiceAvailable: true, ai: true }).mode).toBe('clips');
+		expect(
+			buttonState({ clips: [clip], speakText: '你好', deviceVoice: true, voiceAvailable: true, ai: true }).mode
+		).toBe('clips');
 	});
 });
 
@@ -48,7 +54,10 @@ describe('activate with the AI voice', () => {
 	it('with the device voice off it still speaks, without a fallback', async () => {
 		const player = fakePlayer();
 		await activate(player, { clips: [], speakText: '你好', deviceVoice: false, ai: true }, 'zh', 0.75);
-		expect(player.speak).toHaveBeenCalledWith('你好', 'zh', expect.any(Function), 0.75, { ai: true, device: false });
+		expect(player.speak).toHaveBeenCalledWith('你好', 'zh', expect.any(Function), 0.75, {
+			ai: true,
+			device: false
+		});
 	});
 	it('a failing recording hands over to the AI voice', async () => {
 		const player = fakePlayer({ play: vi.fn().mockRejectedValue(new Error('x')) });
@@ -77,6 +86,8 @@ describe('study cards and listening with the AI voice', () => {
 	it('listeningSound: a voice with the AI voice on, even without a device voice', () => {
 		expect(listeningSound(listeningAudio(entry, null, settings, undefined, true), false)).toBe('voice');
 		expect(listeningSound(listeningAudio(entry, null, settings), false)).toBe('none');
-		expect(listeningSound(listeningAudio({ ...entry, written: '' } as Entry, null, settings, undefined, true), false)).toBe('none');
+		expect(
+			listeningSound(listeningAudio({ ...entry, written: '' } as Entry, null, settings, undefined, true), false)
+		).toBe('none');
 	});
 });

@@ -36,7 +36,13 @@ interface PointView {
 }
 interface Fixture {
 	rule: string;
-	constants: { learnedPercent: number; newPerDay: number; roundSize: number; exercisesPerReview: number; reviewMode: string };
+	constants: {
+		learnedPercent: number;
+		newPerDay: number;
+		roundSize: number;
+		exercisesPerReview: number;
+		reviewMode: string;
+	};
 	weights: number[];
 	learned: { score: number; total: number; expect: boolean }[];
 	grade: { score: number; total: number; expect: number }[];
@@ -50,11 +56,17 @@ interface Fixture {
 		events: StudyEvent[];
 		expect: { items: { point: string; why: string }[]; due: number; new: number; newToday: number };
 	}[];
-	pick: { name: string; examples: { id: string; cloze: boolean; order: boolean }[]; reviews: number; expect: { example: string; kind: string }[] }[];
+	pick: {
+		name: string;
+		examples: { id: string; cloze: boolean; order: boolean }[];
+		reviews: number;
+		expect: { example: string; kind: string }[];
+	}[];
 }
 const fixture = reviewFixture as unknown as Fixture;
 const WS = 7;
-const clockOf = (runs: { a: string; days: number }[]) => clockFromRuns(runs.map((r) => ({ a: Date.parse(r.a), n: r.days })));
+const clockOf = (runs: { a: string; days: number }[]) =>
+	clockFromRuns(runs.map((r) => ({ a: Date.parse(r.a), n: r.days })));
 
 describe('docs/contracts/grammar/review.json', () => {
 	it('is the review rule with its constants and the default weights', () => {
@@ -69,7 +81,11 @@ describe('docs/contracts/grammar/review.json', () => {
 
 	it('is what the oracle writes', () => {
 		const repo = resolve(__dirname, '../../../../..');
-		execFileSync(process.execPath, [resolve(repo, 'scripts/contracts/gen-grammar-review-fixtures.mjs'), '--check'], { cwd: repo, stdio: 'pipe' });
+		execFileSync(
+			process.execPath,
+			[resolve(repo, 'scripts/contracts/gen-grammar-review-fixtures.mjs'), '--check'],
+			{ cwd: repo, stdio: 'pipe' }
+		);
 	});
 
 	for (const c of fixture.learned) {

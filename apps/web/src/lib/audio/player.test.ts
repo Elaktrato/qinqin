@@ -2,7 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { createPlayer, deviceVoiceFor } from './player';
 import type { AudioClip } from '../api/audio';
 
-const clip = (n: string): AudioClip => ({ url: `/c/${n}.opus`, packId: 'p', license: 'CC0', attribution: 'A', source: '' });
+const clip = (n: string): AudioClip => ({
+	url: `/c/${n}.opus`,
+	packId: 'p',
+	license: 'CC0',
+	attribution: 'A',
+	source: ''
+});
 
 // A fake audio element: records what it was asked to do; tests end clips by hand.
 class FakeAudio {
@@ -64,7 +70,11 @@ describe('createPlayer', () => {
 	it('stop ends the sequence and cancels speech', async () => {
 		const el = new FakeAudio();
 		const cancel = vi.fn();
-		const p = createPlayer(() => el as unknown as HTMLAudioElement, { cancel, getVoices: () => [], speak: vi.fn() } as unknown as SpeechSynthesis);
+		const p = createPlayer(() => el as unknown as HTMLAudioElement, {
+			cancel,
+			getVoices: () => [],
+			speak: vi.fn()
+		} as unknown as SpeechSynthesis);
 		const done = p.play([clip('a'), clip('b')]);
 		await tick();
 		p.stop();
@@ -89,8 +99,22 @@ describe('createPlayer', () => {
 	it('speak uses a matching device voice and reports false without one', () => {
 		const spoken: { text: string; voice: unknown; lang: string }[] = [];
 		const voices = [{ lang: 'en-US' }, { lang: 'zh-TW' }] as SpeechSynthesisVoice[];
-		const synth = { getVoices: () => voices, speak: (u: unknown) => spoken.push(u as never), cancel: vi.fn() } as unknown as SpeechSynthesis;
-		vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; voice: unknown = null; lang = ''; constructor(t: string) { this.text = t; } });
+		const synth = {
+			getVoices: () => voices,
+			speak: (u: unknown) => spoken.push(u as never),
+			cancel: vi.fn()
+		} as unknown as SpeechSynthesis;
+		vi.stubGlobal(
+			'SpeechSynthesisUtterance',
+			class {
+				text: string;
+				voice: unknown = null;
+				lang = '';
+				constructor(t: string) {
+					this.text = t;
+				}
+			}
+		);
 		const p = createPlayer(() => new FakeAudio() as unknown as HTMLAudioElement, synth);
 		expect(p.speak('你好', 'zh')).toBe(true);
 		expect(spoken).toHaveLength(1);
@@ -120,7 +144,11 @@ describe('createPlayer with a source resolver', () => {
 	});
 
 	it('rejects when the source cannot be resolved', async () => {
-		const p = createPlayer(() => new FakeAudio() as unknown as HTMLAudioElement, null, () => Promise.reject(new Error('401')));
+		const p = createPlayer(
+			() => new FakeAudio() as unknown as HTMLAudioElement,
+			null,
+			() => Promise.reject(new Error('401'))
+		);
 		await expect(p.play([clip('a')])).rejects.toThrow('401');
 		expect(p.playing).toBe(false);
 	});
@@ -129,7 +157,12 @@ describe('createPlayer with a source resolver', () => {
 describe('createPlayer with a ready source (iOS: play inside the tap)', () => {
 	it('calls play() synchronously when the clip is already loaded', () => {
 		const el = new FakeAudio();
-		const p = createPlayer(() => el as unknown as HTMLAudioElement, null, () => Promise.reject(new Error('not needed')), (url) => `blob:${url}`);
+		const p = createPlayer(
+			() => el as unknown as HTMLAudioElement,
+			null,
+			() => Promise.reject(new Error('not needed')),
+			(url) => `blob:${url}`
+		);
 		void p.play([clip('a')]);
 		// No await in between: a user-activation-gated play() must happen in the same tick.
 		expect(el.log).toEqual(['play blob:/c/a.opus']);
@@ -137,7 +170,12 @@ describe('createPlayer with a ready source (iOS: play inside the tap)', () => {
 
 	it('falls back to the async path when the clip is not loaded yet', async () => {
 		const el = new FakeAudio();
-		const p = createPlayer(() => el as unknown as HTMLAudioElement, null, (u) => Promise.resolve(`blob:${u}`), () => null);
+		const p = createPlayer(
+			() => el as unknown as HTMLAudioElement,
+			null,
+			(u) => Promise.resolve(`blob:${u}`),
+			() => null
+		);
 		void p.play([clip('a')]);
 		expect(el.log).toEqual([]);
 		await tick();
@@ -153,7 +191,14 @@ describe('speak end callback', () => {
 			speak: (u: never) => utterances.push(u),
 			cancel: vi.fn()
 		} as unknown as SpeechSynthesisVoice[] & SpeechSynthesis;
-		vi.stubGlobal('SpeechSynthesisUtterance', class { voice: unknown = null; lang = ''; constructor(public text: string) {} });
+		vi.stubGlobal(
+			'SpeechSynthesisUtterance',
+			class {
+				voice: unknown = null;
+				lang = '';
+				constructor(public text: string) {}
+			}
+		);
 		const p = createPlayer(() => new FakeAudio() as unknown as HTMLAudioElement, synth);
 		const ended = vi.fn();
 		expect(p.speak('風', 'ja', ended)).toBe(true);
@@ -189,7 +234,13 @@ describe('the shell voice', () => {
 
 	it('speaks through the shell and ends when the speech ends', async () => {
 		const native = fakeNative('ok');
-		const p = createPlayer(() => new FakeAudio() as unknown as HTMLAudioElement, null, undefined, undefined, native);
+		const p = createPlayer(
+			() => new FakeAudio() as unknown as HTMLAudioElement,
+			null,
+			undefined,
+			undefined,
+			native
+		);
 		const onEnd = vi.fn();
 		expect(p.speak('你好', 'zh', onEnd)).toBe(true);
 		expect(p.playing).toBe(true);
@@ -201,14 +252,26 @@ describe('the shell voice', () => {
 
 	it('says no when the shell has no voice for the language', () => {
 		const native = fakeNative('missing');
-		const p = createPlayer(() => new FakeAudio() as unknown as HTMLAudioElement, null, undefined, undefined, native);
+		const p = createPlayer(
+			() => new FakeAudio() as unknown as HTMLAudioElement,
+			null,
+			undefined,
+			undefined,
+			native
+		);
 		expect(p.speak('こんにちは', 'ja')).toBe(false);
 		expect(native.speak).not.toHaveBeenCalled();
 	});
 
 	it('stop stops the shell voice', () => {
 		const native = fakeNative('ok', new Promise(() => undefined));
-		const p = createPlayer(() => new FakeAudio() as unknown as HTMLAudioElement, null, undefined, undefined, native);
+		const p = createPlayer(
+			() => new FakeAudio() as unknown as HTMLAudioElement,
+			null,
+			undefined,
+			undefined,
+			native
+		);
 		p.speak('你好', 'zh');
 		p.stop();
 		expect(native.stop).toHaveBeenCalled();
@@ -221,7 +284,9 @@ describe('hasDeviceVoice', () => {
 		const v = (lang: string) => ({ lang }) as SpeechSynthesisVoice;
 		expect(hasDeviceVoice('zh', [v('zh-CN')], null)).toBe(true);
 		expect(hasDeviceVoice('ja', [v('zh-CN')], null)).toBe(false);
-		expect(hasDeviceVoice('zh', [v('zh-CN')], { state: () => 'unknown', speak: async () => true, stop() {} })).toBe(false);
+		expect(hasDeviceVoice('zh', [v('zh-CN')], { state: () => 'unknown', speak: async () => true, stop() {} })).toBe(
+			false
+		);
 		expect(hasDeviceVoice('zh', [], { state: () => 'ok', speak: async () => true, stop() {} })).toBe(true);
 	});
 });

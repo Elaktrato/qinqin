@@ -6,8 +6,16 @@ import { handleError } from '../../hooks.client';
 
 type Input = Parameters<typeof handleError>[0];
 
-function input(error: unknown, kind: 'unknown' | 'framework' = 'unknown', route: string | null = '/grammar/[...rest]'): Input {
-	const event = { url: new URL('http://x/grammar/ja-grammar/n5-desu/practice?ws=3'), params: { rest: 'ja-grammar/n5-desu/practice' }, route: { id: route } };
+function input(
+	error: unknown,
+	kind: 'unknown' | 'framework' = 'unknown',
+	route: string | null = '/grammar/[...rest]'
+): Input {
+	const event = {
+		url: new URL('http://x/grammar/ja-grammar/n5-desu/practice?ws=3'),
+		params: { rest: 'ja-grammar/n5-desu/practice' },
+		route: { id: route }
+	};
 	return { kind, error, event } as unknown as Input;
 }
 
@@ -25,7 +33,9 @@ afterEach(() => {
 });
 
 function reports(): Record<string, unknown>[] {
-	return fetchMock.mock.calls.filter(([path]) => path === '/api/client-errors').map(([, init]) => JSON.parse((init as RequestInit).body as string));
+	return fetchMock.mock.calls
+		.filter(([path]) => path === '/api/client-errors')
+		.map(([, init]) => JSON.parse((init as RequestInit).body as string));
 }
 
 describe('handleError reports', () => {
@@ -37,7 +47,13 @@ describe('handleError reports', () => {
 		expect(path).toBe('/api/client-errors');
 		expect(init.method).toBe('POST');
 		expect(reports()).toEqual([
-			{ route: '/grammar/[...rest]', name: 'TypeError', message: "Cannot read properties of undefined (reading 'best') ##-a", version: expect.any(String), client: 'web' }
+			{
+				route: '/grammar/[...rest]',
+				name: 'TypeError',
+				message: "Cannot read properties of undefined (reading 'best') ##-a",
+				version: expect.any(String),
+				client: 'web'
+			}
 		]);
 		expect(String(init.body)).not.toContain('n5-desu');
 	});

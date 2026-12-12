@@ -36,7 +36,9 @@ export function confusedWith(file: SetsFile, written: string, language: string):
  */
 export function confusionLanguage(entryLanguage: string, workspaceLanguage: string | undefined): string {
 	const primary = (l: string) => l.trim().toLowerCase().split(/[-_]/)[0];
-	return workspaceLanguage !== undefined && primary(workspaceLanguage) === primary(entryLanguage) ? workspaceLanguage : entryLanguage;
+	return workspaceLanguage !== undefined && primary(workspaceLanguage) === primary(entryLanguage)
+		? workspaceLanguage
+		: entryLanguage;
 }
 
 /** loadConfusions: the look-alikes of a written form from the bundled sets (none for a language without sets). */

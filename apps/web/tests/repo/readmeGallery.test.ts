@@ -40,9 +40,7 @@ const VISIBLE = 3;
 
 describe('README screenshot gallery', () => {
 	it('links the 13 images in order, each with alt text', () => {
-		expect(links.map((link) => link.path)).toEqual(
-			WANT.map((name) => `docs/assets/screenshots/${name}`)
-		);
+		expect(links.map((link) => link.path)).toEqual(WANT.map((name) => `docs/assets/screenshots/${name}`));
 		for (const link of links) expect(link.alt.length, link.path).toBeGreaterThan(0);
 	});
 

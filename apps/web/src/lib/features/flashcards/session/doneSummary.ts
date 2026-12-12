@@ -20,7 +20,8 @@ export type GradeCounts = Record<1 | 2 | 3 | 4, number>;
 export function gradeSplit(events: readonly Answered[]): GradeCounts {
 	const out: GradeCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
 	for (const { payload } of events) {
-		if (payload.grade === 1 || payload.grade === 2 || payload.grade === 3 || payload.grade === 4) out[payload.grade] += 1;
+		if (payload.grade === 1 || payload.grade === 2 || payload.grade === 3 || payload.grade === 4)
+			out[payload.grade] += 1;
 	}
 	return out;
 }

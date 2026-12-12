@@ -6,11 +6,7 @@
 	// The flag is labelled with the language name, never the country.
 	// `decorative` hides the flag from assistive tech when the language
 	// name is already printed next to it.
-	let {
-		code,
-		size = 16,
-		decorative = false
-	}: { code: string; size?: number; decorative?: boolean } = $props();
+	let { code, size = 16, decorative = false }: { code: string; size?: number; decorative?: boolean } = $props();
 
 	const kind = $derived(flagFor(code));
 	const label = $derived(languageLabel(code));
@@ -27,12 +23,7 @@
 	}
 
 	const bigStar = star(5, 5, 3);
-	const smallStars = [
-		star(10, 2, 1, 23),
-		star(12, 4, 1, 46),
-		star(12, 7, 1, 70),
-		star(10, 9, 1, 21)
-	];
+	const smallStars = [star(10, 2, 1, 23), star(12, 4, 1, 46), star(12, 7, 1, 70), star(10, 9, 1, 21)];
 </script>
 
 <svg

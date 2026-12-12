@@ -4,7 +4,8 @@ import { handleMessage } from './pitch.worker';
 import { createAnalyser } from './worker';
 import { concat, silence, tone } from '#lib/testing/speechSignals.ts';
 
-const take = (rate: number) => concat(silence(rate, 0.1), tone({ sampleRate: rate, seconds: 0.4, f0: 180 }), silence(rate, 0.1));
+const take = (rate: number) =>
+	concat(silence(rate, 0.1), tone({ sampleRate: rate, seconds: 0.4, f0: 180 }), silence(rate, 0.1));
 
 describe('analyse', () => {
 	it('resamples, tracks and builds the contour of a 48 kHz take', () => {

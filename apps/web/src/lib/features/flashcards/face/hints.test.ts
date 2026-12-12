@@ -33,12 +33,27 @@ describe('hintsForEntry', () => {
 			hasRomanisation: false,
 			hasWritten: false
 		});
-		expect(hintsForEntry({ readings: [] })).toEqual({ hasReading: false, hasPicture: false, hasRomanisation: false, hasWritten: false });
+		expect(hintsForEntry({ readings: [] })).toEqual({
+			hasReading: false,
+			hasPicture: false,
+			hasRomanisation: false,
+			hasWritten: false
+		});
 	});
 
 	it('offers a picture only when the caller says the entry has one', () => {
-		expect(hintsForEntry({ readings: [] }, { hasPicture: true })).toEqual({ hasReading: false, hasPicture: true, hasRomanisation: false, hasWritten: false });
-		expect(hintsForEntry({ readings: [] }, {})).toEqual({ hasReading: false, hasPicture: false, hasRomanisation: false, hasWritten: false });
+		expect(hintsForEntry({ readings: [] }, { hasPicture: true })).toEqual({
+			hasReading: false,
+			hasPicture: true,
+			hasRomanisation: false,
+			hasWritten: false
+		});
+		expect(hintsForEntry({ readings: [] }, {})).toEqual({
+			hasReading: false,
+			hasPicture: false,
+			hasRomanisation: false,
+			hasWritten: false
+		});
 	});
 });
 

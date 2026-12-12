@@ -51,7 +51,10 @@ describe('DefaultsEditor (#314)', () => {
 	});
 
 	it('applies to existing members only after a preview, with the fields the profile sets', async () => {
-		vi.mocked(api.applyDefaults).mockImplementation(async (_scope, _fields, preview) => ({ users: 4, applied: !preview }));
+		vi.mocked(api.applyDefaults).mockImplementation(async (_scope, _fields, preview) => ({
+			users: 4,
+			applied: !preview
+		}));
 		render(DefaultsEditor, { props: { scope: { kind: 'server' } }, context: ctx.context });
 		const field = await screen.findByRole('checkbox', { name: 'Interface language' });
 		expect((field as HTMLInputElement).checked).toBe(true);

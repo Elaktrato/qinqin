@@ -27,3 +27,16 @@ export function onLeavePhoneFrame(run: () => void): () => void {
 	query.addEventListener('change', change);
 	return () => query.removeEventListener('change', change);
 }
+
+/**
+ * followPhoneFrame calls `set` with whether the window is in the phone frame now and again on every change, and
+ * returns the unsubscribe. A no-op where matchMedia is missing.
+ */
+export function followPhoneFrame(set: (phone: boolean) => void): () => void {
+	if (typeof matchMedia !== 'function') return () => {};
+	const query = matchMedia(PHONE_MEDIA_QUERY);
+	set(query.matches);
+	const change = (e: { matches: boolean }): void => set(e.matches);
+	query.addEventListener('change', change);
+	return () => query.removeEventListener('change', change);
+}

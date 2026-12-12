@@ -16,9 +16,18 @@ function withListening(test = false): Course {
 	return c;
 }
 
-const units = (c: Course) => c.sections.flatMap((s) => s.units.map((u) => `${u.id}:${u.lessons.map((l) => l.id).join(',')}`));
-const event = (id: string, ts: string, payload: Record<string, unknown>) => ({ id, workspaceId: 7, device: 'web' as const, ts, type: 'course', payload: { course: 'zh-test', ...payload } });
-const lessonFinished = (unit: string, lesson: string, ts: string) => event(`${unit}-${lesson}`, ts, { kind: 'lesson-finished', unit, lesson, score: 1, total: 1, words: [] });
+const units = (c: Course) =>
+	c.sections.flatMap((s) => s.units.map((u) => `${u.id}:${u.lessons.map((l) => l.id).join(',')}`));
+const event = (id: string, ts: string, payload: Record<string, unknown>) => ({
+	id,
+	workspaceId: 7,
+	device: 'web' as const,
+	ts,
+	type: 'course',
+	payload: { course: 'zh-test', ...payload }
+});
+const lessonFinished = (unit: string, lesson: string, ts: string) =>
+	event(`${unit}-${lesson}`, ts, { kind: 'lesson-finished', unit, lesson, score: 1, total: 1, words: [] });
 
 describe('shownCourse (#488): no part with nothing to practise', () => {
 	it('keeps the listening lessons of units with words while a voice can speak', () => {
@@ -71,7 +80,14 @@ describe('shownCourse (#488): no part with nothing to practise', () => {
 			lessonFinished('hello', 'grammar-shi', '2026-12-08T08:02:00Z'),
 			lessonFinished('hello', 'practice', '2026-12-08T08:03:00Z'),
 			lessonFinished('hello', 'reading', '2026-12-08T08:04:00Z'),
-			event('t', '2026-12-08T08:05:00Z', { kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: false }),
+			event('t', '2026-12-08T08:05:00Z', {
+				kind: 'unit-test',
+				unit: 'hello',
+				score: 1,
+				total: 1,
+				passed: true,
+				early: false
+			}),
 			lessonFinished('study', 'words-1', '2026-12-08T08:06:00Z'),
 			lessonFinished('study', 'practice', '2026-12-08T08:07:00Z')
 		];
@@ -102,7 +118,8 @@ describe('shownCourse (#488): no part with nothing to practise', () => {
 });
 
 describe('courseVoice (#488)', () => {
-	const session = (aiOn: boolean, settings: Record<string, unknown> = {}) => ({ aiVoice: { on: aiOn }, workspaces: { current: { settings } } }) as never;
+	const session = (aiOn: boolean, settings: Record<string, unknown> = {}) =>
+		({ aiVoice: { on: aiOn }, workspaces: { current: { settings } } }) as never;
 
 	it('the AI voice speaks while it is on and the device is online', async () => {
 		expect(await courseVoice(session(true), 'zh')).toBe(true);

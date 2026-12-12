@@ -13,7 +13,12 @@ describe('visibility.json: active and banner from the listed item', () => {
 		});
 	}
 	it('a banner leaves once its end passes while the page is open', () => {
-		const item = { startsAt: '2026-12-02T09:00:00Z', endsAt: '2026-12-02T10:30:00Z', active: true, dismissed: false };
+		const item = {
+			startsAt: '2026-12-02T09:00:00Z',
+			endsAt: '2026-12-02T10:30:00Z',
+			active: true,
+			dismissed: false
+		};
 		expect(inBanner(item, now)).toBe(true);
 		expect(inBanner(item, Date.parse('2026-12-02T10:30:00Z'))).toBe(false);
 	});
@@ -48,8 +53,14 @@ describe('pickText', () => {
 		['zh', 'Hello'],
 		['ja', 'Hello']
 	];
-	for (const [lang, want] of cases) it(`${lang || '(none)'} → ${want}`, () => expect(pickText(a, lang).title).toBe(want));
+	for (const [lang, want] of cases)
+		it(`${lang || '(none)'} → ${want}`, () => expect(pickText(a, lang).title).toBe(want));
 	it('a German main text with an English translation stays German for French', () => {
-		expect(pickText({ lang: 'de', title: 'Hallo', body: 'b', translations: [{ lang: 'en', title: 'Hello', body: 'b' }] }, 'fr').title).toBe('Hallo');
+		expect(
+			pickText(
+				{ lang: 'de', title: 'Hallo', body: 'b', translations: [{ lang: 'en', title: 'Hello', body: 'b' }] },
+				'fr'
+			).title
+		).toBe('Hallo');
 	});
 });

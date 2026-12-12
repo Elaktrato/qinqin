@@ -25,7 +25,15 @@ afterEach(() => {
 describe('Settings > Study > Visual aids (#212)', () => {
 	it('has a switch per aid, all on by default', () => {
 		open();
-		for (const name of ['Pictures', 'Tone colours', 'Tone contour', 'Character anatomy', 'Grammar diagrams', 'Word maps', 'Pitch-accent lines']) {
+		for (const name of [
+			'Pictures',
+			'Tone colours',
+			'Tone contour',
+			'Character anatomy',
+			'Grammar diagrams',
+			'Word maps',
+			'Pitch-accent lines'
+		]) {
 			expect((screen.getByRole('checkbox', { name }) as HTMLInputElement).checked).toBe(true);
 		}
 	});

@@ -8,10 +8,7 @@
 	import { SectionHeading } from '#lib/ui/index.ts';
 	const session = useSession();
 
-	let {
-		review,
-		explanationLang
-	}: { review: Review; explanationLang?: string } = $props();
+	let { review, explanationLang }: { review: Review; explanationLang?: string } = $props();
 
 	// null while the names load: the line then names the model alone.
 	let names = $state<Map<string, string> | null>(null);

@@ -50,7 +50,9 @@ function dropPending(storage: Storage, id: number): void {
 		if (!Array.isArray(parsed)) return;
 		const inWorkspace = (item: unknown): boolean => {
 			const event = (item as { event?: unknown } | null)?.event;
-			return typeof event === 'object' && event !== null && (event as { workspaceId?: unknown }).workspaceId === id;
+			return (
+				typeof event === 'object' && event !== null && (event as { workspaceId?: unknown }).workspaceId === id
+			);
 		};
 		const kept = parsed.filter((item) => !inWorkspace(item));
 		if (kept.length === parsed.length) return;

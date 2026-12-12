@@ -53,9 +53,7 @@
 		);
 	});
 
-	const deckHref = $derived(
-		set ? flashcardsHref({ view: 'deck', deckId: starterSetTarget(set).id }) : '#'
-	);
+	const deckHref = $derived(set ? flashcardsHref({ view: 'deck', deckId: starterSetTarget(set).id }) : '#');
 
 	async function add(): Promise<void> {
 		if (!set || busy) return;
@@ -89,7 +87,9 @@
 			{t('flashcards.starterSet.size', { count: set.wordCount })}{#if !set.humanReviewed}
 				{' '}{t('flashcards.starterSet.reviewedByAgents')}{/if}
 		</p>
-		<Button variant="primary" {wide} disabled={busy} onclick={add}>{label ?? t('flashcards.starterSet.add')}</Button>
+		<Button variant="primary" {wide} disabled={busy} onclick={add}>
+			{label ?? t('flashcards.starterSet.add')}
+		</Button>
 		{#if result}
 			<span role="status">{result}</span>
 			<a href={deckHref}>{t('flashcards.starter.openCopy')}</a>

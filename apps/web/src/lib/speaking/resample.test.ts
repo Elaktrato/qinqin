@@ -10,7 +10,7 @@ function rms(x: Float32Array): number {
 
 function zeroCrossings(x: Float32Array): number {
 	let n = 0;
-	for (let i = 1; i < x.length; i++) if ((x[i - 1] < 0) !== (x[i] < 0)) n++;
+	for (let i = 1; i < x.length; i++) if (x[i - 1] < 0 !== x[i] < 0) n++;
 	return n;
 }
 

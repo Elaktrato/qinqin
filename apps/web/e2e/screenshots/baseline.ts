@@ -46,10 +46,12 @@ const theme = (id: string): Theme => {
 /** qinqin Day and Night: every core screen. */
 export const MAIN = [theme('qinqin-day'), theme('qinqin-night')];
 /** Home only: the qinqin pack's other themes, and the first theme of every other bundled pack. */
-export const PACKS = packs.flatMap((p) => (p.pack === 'qinqin' ? p.themes.filter((t) => !MAIN.includes(t)) : p.themes.slice(0, 1)));
+export const PACKS = packs.flatMap((p) =>
+	p.pack === 'qinqin' ? p.themes.filter((t) => !MAIN.includes(t)) : p.themes.slice(0, 1)
+);
 
 /** One learner per worker, always called `mei`: a name on screen is the same in every run. */
-export const test = base.extend<{}, { baselineLearner: Learner }>({
+export const test = base.extend<Record<never, never>, { baselineLearner: Learner }>({
 	baselineLearner: [
 		async ({ server, admin }, use) => {
 			const username = 'mei';
@@ -59,7 +61,9 @@ export const test = base.extend<{}, { baselineLearner: Learner }>({
 			const list = await api.get<{ id: number; language: string }[]>('/api/workspaces');
 			const workspaces = Object.fromEntries(list.map((w) => [w.language, w.id]));
 			const entryId = async (language: string, written: string) => {
-				const hits = await api.get<{ id: number; written: string }[]>(`/api/search?q=${encodeURIComponent(written)}&lang=${language}`);
+				const hits = await api.get<{ id: number; written: string }[]>(
+					`/api/search?q=${encodeURIComponent(written)}&lang=${language}`
+				);
 				const hit = hits.find((h) => h.written === written);
 				if (!hit) throw new Error(`no ${language} entry ${written} in the fixture packs`);
 				return hit.id;
@@ -76,5 +80,9 @@ export const test = base.extend<{}, { baselineLearner: Learner }>({
 
 /** Paints `t` through the person's appearance row: its scheme's slot holds it and the mode follows the scheme. */
 export async function useTheme(learner: Learner, t: Theme): Promise<void> {
-	await learner.api.call('PUT', '/api/rows/appearance', { version: 1, mode: t.scheme, [t.scheme]: { theme: t.id, accent: null } });
+	await learner.api.call('PUT', '/api/rows/appearance', {
+		version: 1,
+		mode: t.scheme,
+		[t.scheme]: { theme: t.id, accent: null }
+	});
 }

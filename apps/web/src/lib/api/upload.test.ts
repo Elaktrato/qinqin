@@ -49,7 +49,11 @@ function setup() {
 
 describe('uploadWithProgress', () => {
 	beforeEach(() => {
-		vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'qinqin.token' ? 'tok-1' : null), setItem() {}, removeItem() {} });
+		vi.stubGlobal('localStorage', {
+			getItem: (k: string) => (k === 'qinqin.token' ? 'tok-1' : null),
+			setItem() {},
+			removeItem() {}
+		});
 		goto.mockReset();
 	});
 	afterEach(() => {
@@ -58,7 +62,11 @@ describe('uploadWithProgress', () => {
 	});
 
 	it('sends the session key of a cookie session and no bearer (#377)', async () => {
-		vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'qinqin.sessionKey' ? 'k'.repeat(32) : null), setItem() {}, removeItem() {} });
+		vi.stubGlobal('localStorage', {
+			getItem: (k: string) => (k === 'qinqin.sessionKey' ? 'k'.repeat(32) : null),
+			setItem() {},
+			removeItem() {}
+		});
 		const { x, xhr } = setup();
 		void uploadWithProgress('/api/admin/packs', new FormData(), { xhr }).catch(() => undefined);
 		expect(x.headers['x-qinqin-csrf']).toBe('k'.repeat(32));
@@ -142,7 +150,9 @@ describe('uploadWithProgress', () => {
 		const { x, xhr } = setup();
 		const ctl = new AbortController();
 		ctl.abort();
-		const err = (await uploadWithProgress('/p', new FormData(), { xhr, signal: ctl.signal }).catch((e: Error) => e)) as Error;
+		const err = (await uploadWithProgress('/p', new FormData(), { xhr, signal: ctl.signal }).catch(
+			(e: Error) => e
+		)) as Error;
 		expect(err.name).toBe('AbortError');
 		expect(x.body).toBeNull();
 	});
@@ -172,7 +182,11 @@ describe('pack calls', () => {
 	});
 
 	it('waitForImport polls every 2000 ms until done', async () => {
-		const seq: StagedStatus[] = [{ status: 'importing' }, { status: 'importing' }, { status: 'done', summary: '4 entries' }];
+		const seq: StagedStatus[] = [
+			{ status: 'importing' },
+			{ status: 'importing' },
+			{ status: 'done', summary: '4 entries' }
+		];
 		let i = 0;
 		vi.stubGlobal(
 			'fetch',
@@ -187,11 +201,18 @@ describe('pack calls', () => {
 	it('waitForImport stops on failed and on abort', async () => {
 		vi.stubGlobal(
 			'fetch',
-			vi.fn().mockImplementation(async () => new Response('{"status":"failed","error":"invalid pack: x"}', { status: 200 }))
+			vi
+				.fn()
+				.mockImplementation(
+					async () => new Response('{"status":"failed","error":"invalid pack: x"}', { status: 200 })
+				)
 		);
 		expect((await waitForImport('t1', { sleep: async () => {} })).status).toBe('failed');
 
-		vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => new Response('{"status":"importing"}', { status: 200 })));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn().mockImplementation(async () => new Response('{"status":"importing"}', { status: 200 }))
+		);
 		const ctl = new AbortController();
 		const p = waitForImport('t1', {
 			signal: ctl.signal,

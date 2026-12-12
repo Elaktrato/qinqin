@@ -22,7 +22,9 @@
 	onclose={() => staySignedIn(app)}
 >
 	{#snippet actions()}
-		<Button variant="plain" tone="danger" onclick={() => signOutAndDelete(app)}>{t('account.logout.delete')}</Button>
+		<Button variant="plain" tone="danger" onclick={() => signOutAndDelete(app)}>
+			{t('account.logout.delete')}
+		</Button>
 		<Button variant="primary" class="stay" onclick={() => staySignedIn(app)}>{t('account.logout.stay')}</Button>
 	{/snippet}
 </Dialog>

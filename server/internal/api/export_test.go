@@ -34,6 +34,9 @@ func WithClock(c func() time.Time) Option { return func(s *server) { s.test.cloc
 
 func WithImportDone(ch chan string) Option { return func(s *server) { s.test.importDone = ch } }
 
+// WithReadNextBudget sets how long one read-next request counts (the default is two seconds of wall clock).
+func WithReadNextBudget(d time.Duration) Option { return func(s *server) { s.test.readNextBudget = d } }
+
 // WithStorageDone receives once per finished storage scan.
 func WithStorageDone(ch chan struct{}) Option { return func(s *server) { s.test.storageDone = ch } }
 

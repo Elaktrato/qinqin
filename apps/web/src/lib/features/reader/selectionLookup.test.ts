@@ -33,18 +33,16 @@ function result(term: string, kind: LookupResult['kind'], start: number): Lookup
 
 // Every prefix match at the offset, longest first, like the lookup endpoint.
 function fakeLookup(words: Dictionary = base) {
-	return vi.fn(
-		async (_lang: string, text: string, offset: number, kinds?: string[], _signal?: AbortSignal) => {
-			const points = Array.from(text);
-			const found: LookupResult[] = [];
-			for (let end = points.length; end > offset; end--) {
-				const term = points.slice(offset, end).join('');
-				const kind = words[term];
-				if (kind && (!kinds || kinds.includes(kind))) found.push(result(term, kind, offset));
-			}
-			return found;
+	return vi.fn(async (_lang: string, text: string, offset: number, kinds?: string[], _signal?: AbortSignal) => {
+		const points = Array.from(text);
+		const found: LookupResult[] = [];
+		for (let end = points.length; end > offset; end--) {
+			const term = points.slice(offset, end).join('');
+			const kind = words[term];
+			if (kind && (!kinds || kinds.includes(kind))) found.push(result(term, kind, offset));
 		}
-	);
+		return found;
+	});
 }
 
 describe('selectionSpanTarget', () => {

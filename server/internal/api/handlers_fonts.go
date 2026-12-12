@@ -90,7 +90,7 @@ func (s *dictAPI) handleListFonts(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.Set("Content-Type", "application/json")
-	w.Write(body)
+	_, _ = w.Write(body)
 }
 
 // fontFile is the name of a slice: its sha256 in lower-case hex.

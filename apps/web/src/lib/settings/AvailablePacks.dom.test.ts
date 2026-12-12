@@ -14,7 +14,9 @@ const ja = listed.find((p) => p.id === 'kokoro-ja')!;
 const CONFIRM = 'I have read the licence and attribution above and this server may use the data under these terms';
 
 const json = (body: unknown, status = 200) =>
-	body === undefined ? new Response(null, { status: 204 }) : new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+	body === undefined
+		? new Response(null, { status: 204 })
+		: new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 interface Call {
 	method: string;
@@ -49,7 +51,11 @@ beforeEach(() => {
 		vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
 			const url = new URL(String(input), 'http://localhost');
 			const method = init?.method ?? 'GET';
-			calls.push({ method, path: url.pathname, body: typeof init?.body === 'string' ? JSON.parse(init.body) : undefined });
+			calls.push({
+				method,
+				path: url.pathname,
+				body: typeof init?.body === 'string' ? JSON.parse(init.body) : undefined
+			});
 			if (url.pathname === '/api/admin/packs/available') return json({ enabled, packs: enabled ? packs : [] });
 			if (url.pathname.startsWith('/api/admin/packs/available/')) {
 				if (method === 'POST') return start();
@@ -89,7 +95,9 @@ describe('AvailablePacks', () => {
 		expect(li.textContent).toContain('kokoro-zh');
 		expect(li.textContent).toMatch(/1\.1-zh-6cc0f0d2 · 128\sMB/);
 		expect(li.textContent).toContain('Apache-2.0');
-		expect(li.textContent).toContain('Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData');
+		expect(li.textContent).toContain(
+			'Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData'
+		);
 		expect((await item('Kokoro Japanese voice')).textContent).toContain('Apache-2.0 AND BSD-3-Clause');
 		await waitFor(() => expect(onlist).toHaveBeenCalledWith(packs));
 	});
@@ -104,7 +112,13 @@ describe('AvailablePacks', () => {
 		await fireEvent.click(within(li).getByRole('switch', { name: CONFIRM }));
 		expect(install.disabled).toBe(false);
 		await fireEvent.click(install);
-		await waitFor(() => expect(calls.find((c) => c.method === 'POST')).toEqual({ method: 'POST', path: '/api/admin/packs/available/kokoro-zh', body: { license: 'Apache-2.0' } }));
+		await waitFor(() =>
+			expect(calls.find((c) => c.method === 'POST')).toEqual({
+				method: 'POST',
+				path: '/api/admin/packs/available/kokoro-zh',
+				body: { license: 'Apache-2.0' }
+			})
+		);
 	});
 
 	it('Cancel closes the licence check without fetching', async () => {
@@ -119,14 +133,21 @@ describe('AvailablePacks', () => {
 	it('shows the progress: downloading, checking, installing, then Installed', async () => {
 		const { oninstalled } = show();
 		const done = fx.progress.answers[1].answer;
-		steps = [fx.progress.answers[0].answer, { ...done, state: 'verifying' }, { ...done, state: 'installing' }, done];
+		steps = [
+			fx.progress.answers[0].answer,
+			{ ...done, state: 'verifying' },
+			{ ...done, state: 'installing' },
+			done
+		];
 		const li = await openAndTick();
 		await fireEvent.click(within(li).getByRole('button', { name: 'Install' }));
 		const status = await within(li).findByRole('status');
 		expect(status.textContent).toMatch(/Downloading… 0 B of 128\sMB \(0 %\)/);
 		expect(within(li).getByRole('button', { name: 'Cancel the download of Kokoro Chinese voice' })).toBeTruthy();
 		await step();
-		await waitFor(() => expect(within(li).getByRole('status').textContent).toMatch(/Downloading… 52\sMB of 128\sMB \(40 %\)/));
+		await waitFor(() =>
+			expect(within(li).getByRole('status').textContent).toMatch(/Downloading… 52\sMB of 128\sMB \(40 %\)/)
+		);
 		await step();
 		await waitFor(() => expect(within(li).getByRole('status').textContent).toContain('Checking the files…'));
 		await step();
@@ -145,8 +166,14 @@ describe('AvailablePacks', () => {
 		steps = [fx.progress.answers[3].answer];
 		const li = await openAndTick();
 		await fireEvent.click(within(li).getByRole('button', { name: 'Install' }));
-		await fireEvent.click(await within(li).findByRole('button', { name: 'Cancel the download of Kokoro Chinese voice' }));
-		await waitFor(() => expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/admin/packs/available/kokoro-zh')).toBe(true));
+		await fireEvent.click(
+			await within(li).findByRole('button', { name: 'Cancel the download of Kokoro Chinese voice' })
+		);
+		await waitFor(() =>
+			expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/admin/packs/available/kokoro-zh')).toBe(
+				true
+			)
+		);
 		await step();
 		expect(await screen.findByText('Download cancelled. Nothing was installed.')).toBeTruthy();
 	});
@@ -157,23 +184,31 @@ describe('AvailablePacks', () => {
 		const li = await openAndTick();
 		await fireEvent.click(within(li).getByRole('button', { name: 'Install' }));
 		await step();
-		expect((await within(li).findByRole('alert')).textContent).toBe('The pack could not be downloaded or did not match its checksum. Nothing was installed.');
+		expect((await within(li).findByRole('alert')).textContent).toBe(
+			'The pack could not be downloaded or did not match its checksum. Nothing was installed.'
+		);
 	});
 
-	it('a refused start shows the code\'s text: another fetch running', async () => {
+	it("a refused start shows the code's text: another fetch running", async () => {
 		start = () => json({ error: 'fetch_busy', message: 'x' }, 409);
 		show();
 		const li = await openAndTick();
 		await fireEvent.click(within(li).getByRole('button', { name: 'Install' }));
-		expect((await within(li).findByRole('alert')).textContent).toBe('The server is already fetching a pack. Try again when it has finished.');
+		expect((await within(li).findByRole('alert')).textContent).toBe(
+			'The server is already fetching a pack. Try again when it has finished.'
+		);
 	});
 
 	it('an installed pack reads Installed; one whose files are gone offers the reinstall', async () => {
-		packs = packs.map((p): AvailablePack => (p.id === 'kokoro-ja' ? { ...p, installed: true, filesMissing: true } : { ...p, installed: true }));
+		packs = packs.map((p): AvailablePack =>
+			p.id === 'kokoro-ja' ? { ...p, installed: true, filesMissing: true } : { ...p, installed: true }
+		);
 		show();
 		const jaItem = await item('Kokoro Japanese voice');
 		expect(within(jaItem).getByText('Files missing: reinstall')).toBeTruthy();
-		expect(within(jaItem).getByRole('button', { name: 'Install Kokoro Japanese voice' }).textContent?.trim()).toBe('Reinstall');
+		expect(within(jaItem).getByRole('button', { name: 'Install Kokoro Japanese voice' }).textContent?.trim()).toBe(
+			'Reinstall'
+		);
 		const zhItem = await item('Kokoro Chinese voice');
 		expect(within(zhItem).getByText('Installed')).toBeTruthy();
 		expect(within(zhItem).queryByRole('button')).toBeNull();

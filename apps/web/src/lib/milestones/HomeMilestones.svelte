@@ -13,7 +13,6 @@
 	import { STATS_ID, featureKnownOff } from '#lib/features/index.ts';
 	import { dismissHomePrompt, loadHomePrompts } from '#lib/home/homePromptsStore.ts';
 
-
 	const session = useSession();
 
 	let view = $state.raw<MilestonesView | null>(null);

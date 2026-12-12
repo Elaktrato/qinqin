@@ -21,7 +21,9 @@ describe('the text map and the catalogue agree', () => {
 	it('the page builds the map from its catalogue, every key present', () => {
 		const texts = pushTextsOf(rawMessage, 'en-GB');
 		expect(Object.keys(texts.messages).sort()).toEqual([...PUSH_TEXT_KEYS].sort());
-		expect(texts.messages['settings.reminders.notify.due.body']).toBe(ENGLISH_FALLBACK['settings.reminders.notify.due.body']);
+		expect(texts.messages['settings.reminders.notify.due.body']).toBe(
+			ENGLISH_FALLBACK['settings.reminders.notify.due.body']
+		);
 	});
 });
 
@@ -46,13 +48,24 @@ describe('storing and reading', () => {
 
 describe('pushText', () => {
 	it('formats the stored message with the count and its locale', () => {
-		const texts = { locale: 'en', messages: { 'settings.reminders.notify.due.body': '{count, plural, one {# Karte} other {# Karten}}' } } as const;
+		const texts = {
+			locale: 'en',
+			messages: { 'settings.reminders.notify.due.body': '{count, plural, one {# Karte} other {# Karten}}' }
+		} as const;
 		expect(pushText('settings.reminders.notify.due.body', texts, 3)).toBe('3 Karten');
 		expect(pushText('settings.reminders.notify.due.body', texts, 1)).toBe('1 Karte');
 	});
 	it('falls back to English with no map, a missing key or a broken message', () => {
 		expect(pushText('settings.reminders.notify.due.body', null, 15)).toBe('15 cards are due.');
-		expect(pushText('settings.reminders.notify.due.title', { locale: 'en', messages: {} }, null)).toBe('Time to study');
-		expect(pushText('settings.reminders.notify.due.body', { locale: 'en', messages: { 'settings.reminders.notify.due.body': '{count, plural, ' } }, 2)).toBe('2 cards are due.');
+		expect(pushText('settings.reminders.notify.due.title', { locale: 'en', messages: {} }, null)).toBe(
+			'Time to study'
+		);
+		expect(
+			pushText(
+				'settings.reminders.notify.due.body',
+				{ locale: 'en', messages: { 'settings.reminders.notify.due.body': '{count, plural, ' } },
+				2
+			)
+		).toBe('2 cards are due.');
 	});
 });

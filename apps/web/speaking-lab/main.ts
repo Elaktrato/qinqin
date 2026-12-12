@@ -9,7 +9,8 @@ import themes from '../../../server/internal/themes/builtin/catppuccin/themes.js
 
 const dark = matchMedia('(prefers-color-scheme: dark)').matches;
 const theme = (themes as Theme[]).find((t) => t.id === (dark ? 'catppuccin-mocha' : 'catppuccin-latte'))!;
-for (const [k, v] of Object.entries(cssVariables(theme, derive(theme, null)))) document.documentElement.style.setProperty(k, v);
+for (const [k, v] of Object.entries(cssVariables(theme, derive(theme, null))))
+	document.documentElement.style.setProperty(k, v);
 document.documentElement.style.colorScheme = theme.scheme;
 
 mount(SpeakingLab, { target: document.getElementById('lab')! });

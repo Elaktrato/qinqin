@@ -38,7 +38,9 @@
 				</ul>
 			</section>
 		{/each}
-		<p class="change"><a href="/settings?tab=keyboard" onclick={() => (store.overlayOpen = false)}>{t('app.shortcuts.change')}</a></p>
+		<p class="change">
+			<a href="/settings?tab=keyboard" onclick={() => (store.overlayOpen = false)}>{t('app.shortcuts.change')}</a>
+		</p>
 	</div>
 </Sheet>
 

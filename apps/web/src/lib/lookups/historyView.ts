@@ -54,7 +54,10 @@ export function whereText(item: LookupItem, books: ReadonlyMap<number, string>):
 /** dayLabel: "3 Nov", with the year when it is not today's year (the format locale's short day). */
 export function dayLabel(day: string, today: string): string {
 	const sameYear = day.slice(0, 4) === today.slice(0, 4);
-	return formatDay(day, sameYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
+	return formatDay(
+		day,
+		sameYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }
+	);
 }
 
 /** inWhen: whether a lookup's last day (YYYY-MM-DD) falls in the "when" tab, seen from the learner's today. */
@@ -99,7 +102,11 @@ export function historyRows(
 
 /** rowSub: the row's muted line — where it was looked up, how often (from twice) and the last day. */
 export function rowSub(row: Pick<HistoryRow, 'where' | 'count' | 'lastDay'>, today: string): string {
-	const parts = [row.where, row.count > 1 ? `×${row.count}` : '', t('lookups.last', { day: dayLabel(row.lastDay, today) })];
+	const parts = [
+		row.where,
+		row.count > 1 ? `×${row.count}` : '',
+		t('lookups.last', { day: dayLabel(row.lastDay, today) })
+	];
 	return parts.filter(Boolean).join(' · ');
 }
 
@@ -111,7 +118,10 @@ export function stateLabel(state: LookupState): string {
 			: t('lookups.state.known');
 }
 
-export function addResultText(r: { created: number; joined: number; skipped: number; missing: number }, deck: string): string {
+export function addResultText(
+	r: { created: number; joined: number; skipped: number; missing: number },
+	deck: string
+): string {
 	const parts: string[] = [];
 	if (r.created > 0) parts.push(t('lookups.add.created', { count: r.created, deck }));
 	if (r.joined > 0) parts.push(t('lookups.add.joined', { count: r.joined }));
@@ -128,7 +138,10 @@ export function addResultText(r: { created: number; joined: number; skipped: num
 /** deckOptions: General first, then the decks by createdAt (ties: id). */
 export function deckOptions(decks: readonly Pick<Deck, 'id' | 'name' | 'createdAt'>[]): { id: string; name: string }[] {
 	const sorted = [...decks].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
-	return [{ id: GENERAL_DECK_ID, name: t('entry.study.general') }, ...sorted.map((d) => ({ id: d.id, name: d.name }))];
+	return [
+		{ id: GENERAL_DECK_ID, name: t('entry.study.general') },
+		...sorted.map((d) => ({ id: d.id, name: d.name }))
+	];
 }
 
 /**

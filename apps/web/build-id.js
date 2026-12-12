@@ -17,7 +17,10 @@ export function buildId() {
 	if (process.env.QINQIN_BUILD_ID) return process.env.QINQIN_BUILD_ID;
 	let hash = 'nogit';
 	try {
-		hash = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || hash;
+		hash =
+			execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+				.toString()
+				.trim() || hash;
 	} catch {
 		// Built outside a git checkout (a Docker context without .git).
 	}

@@ -34,7 +34,8 @@ function level(value: unknown): Level {
 }
 
 function parseMessage(value: unknown): Message | null {
-	if (!isRecord(value) || (value.role !== 'learner' && value.role !== 'partner') || typeof value.text !== 'string') return null;
+	if (!isRecord(value) || (value.role !== 'learner' && value.role !== 'partner') || typeof value.text !== 'string')
+		return null;
 	const annotations: Annotation[] = [];
 	for (const raw of Array.isArray(value.annotations) ? value.annotations : []) {
 		const a = parseAnnotation(raw);
@@ -61,7 +62,14 @@ export function parseConversation(v: unknown): Conversation | null {
 		const m = parseMessage(raw);
 		if (m) messages.push(m);
 	}
-	return { id: v.id, topic: str(v.topic), level: level(v.level), createdAt: str(v.createdAt), updatedAt: str(v.updatedAt), messages };
+	return {
+		id: v.id,
+		topic: str(v.topic),
+		level: level(v.level),
+		createdAt: str(v.createdAt),
+		updatedAt: str(v.updatedAt),
+		messages
+	};
 }
 
 function parseSummary(v: unknown): ConversationSummary | null {
@@ -100,7 +108,9 @@ export async function listConversations(workspaceId: number): Promise<Conversati
 }
 
 export async function startConversation(workspaceId: number, topic: string, lvl: Level): Promise<Conversation> {
-	return conversationOf(await api<unknown>(`/api/journal/conversations${q(workspaceId)}`, { body: { topic, level: lvl } }));
+	return conversationOf(
+		await api<unknown>(`/api/journal/conversations${q(workspaceId)}`, { body: { topic, level: lvl } })
+	);
 }
 
 /** One conversation, or null when it is gone. */
@@ -118,12 +128,23 @@ export async function getConversation(workspaceId: number, id: string): Promise<
  * a retry with the same id answers the stored turn without a second AI call.
  * Answers the stored conversation.
  */
-export async function sendTurn(workspaceId: number, id: string, text: string, turnId: string, signal?: AbortSignal): Promise<Conversation> {
+export async function sendTurn(
+	workspaceId: number,
+	id: string,
+	text: string,
+	turnId: string,
+	signal?: AbortSignal
+): Promise<Conversation> {
 	return conversationOf(await api<unknown>(path(workspaceId, id, '/turn'), { body: { text, turnId }, signal }));
 }
 
 /** Saves the conversation as a journal entry (it is removed); answers the entry. */
-export async function saveConversation(workspaceId: number, id: string, entryId: string, date: string): Promise<JournalEntry | null> {
+export async function saveConversation(
+	workspaceId: number,
+	id: string,
+	entryId: string,
+	date: string
+): Promise<JournalEntry | null> {
 	return parseEntry(await api<unknown>(path(workspaceId, id, '/save'), { body: { entryId, date } }));
 }
 

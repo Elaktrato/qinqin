@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/storage/quotas.json';
-import { QUOTA_KEYS, type MyStorage, type QuotaLimits, type QuotasAnswer, type StorageFilesPage, type OrphansAnswer } from '#lib/api/adminStorage.ts';
+import {
+	QUOTA_KEYS,
+	type MyStorage,
+	type QuotaLimits,
+	type QuotasAnswer,
+	type StorageFilesPage,
+	type OrphansAnswer
+} from '#lib/api/adminStorage.ts';
 import { limitText, limitsLine, manageLink, parseLimit, parseLimits, usageLine, usageNotice } from './quotaView';
 
 // docs/contracts/storage/quotas.json (#317): the keys and the answers the server sends decode into the web's types.
@@ -13,7 +20,14 @@ describe('docs/contracts/storage/quotas.json', () => {
 		expect(q.groups[0].limits.avatars).toBe(0);
 		expect(limitsLine(q.server)).toContain('GB');
 		const files = fixture.answers.files.answer as StorageFilesPage;
-		expect(Object.keys(files.files[0]).sort()).toEqual(['bytes', 'category', 'files', 'modifiedAt', 'userId', 'username']);
+		expect(Object.keys(files.files[0]).sort()).toEqual([
+			'bytes',
+			'category',
+			'files',
+			'modifiedAt',
+			'userId',
+			'username'
+		]);
 		const o = fixture.answers.orphans.answer as OrphansAnswer;
 		expect(o.files).toBe(o.orphans.reduce((n, x) => n + x.files, 0));
 		const mine = fixture.answers.mine.answer as MyStorage;

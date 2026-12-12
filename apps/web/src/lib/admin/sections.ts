@@ -38,7 +38,11 @@ export const ADMIN_SECTIONS = [
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
 /** Sections that became part of another one; their old addresses open it. */
-const MERGED: Readonly<Record<string, AdminSection>> = { invites: 'signups', maintenance: 'announcements', corrections: 'reports' };
+const MERGED: Readonly<Record<string, AdminSection>> = {
+	invites: 'signups',
+	maintenance: 'announcements',
+	corrections: 'reports'
+};
 
 const LABEL_KEYS = {
 	home: 'admin.section.home',
@@ -72,7 +76,8 @@ const LABEL_KEYS = {
 export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = Object.fromEntries(
 	ADMIN_SECTIONS.map((s) => [s, undefined])
 ) as unknown as Record<AdminSection, string>;
-for (const s of ADMIN_SECTIONS) Object.defineProperty(ADMIN_SECTION_LABELS, s, { get: () => t(LABEL_KEYS[s]), enumerable: true });
+for (const s of ADMIN_SECTIONS)
+	Object.defineProperty(ADMIN_SECTION_LABELS, s, { get: () => t(LABEL_KEYS[s]), enumerable: true });
 
 /** parseAdminSection reads `?section=`: missing or unknown is the home, a merged section's old name its new place. */
 export function parseAdminSection(value: string | null): AdminSection {
@@ -111,11 +116,18 @@ export interface AdminGroup {
 /** The home's grid (AdminHome board): People, Server, Content. */
 export const ADMIN_GROUPS: readonly AdminGroup[] = [
 	{ id: 'people', tiles: ['users', 'overview', 'roles', 'groups', 'signups'] },
-	{ id: 'server', tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health'] },
+	{
+		id: 'server',
+		tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health']
+	},
 	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'announcements', 'inactivity'] }
 ];
 
-const GROUP_KEYS = { people: 'admin.home.group.people', server: 'admin.home.group.server', content: 'admin.home.group.content' } as const;
+const GROUP_KEYS = {
+	people: 'admin.home.group.people',
+	server: 'admin.home.group.server',
+	content: 'admin.home.group.content'
+} as const;
 
 const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	users: 'community',
@@ -167,8 +179,14 @@ export interface AdminTileGroup {
 }
 
 function badgeOf(id: AdminTileId, totals: AdminTotals): Pick<AdminTile, 'badge' | 'badgeLabel'> {
-	const count = (n: number, key: 'admin.home.badge.people' | 'admin.home.badge.waiting' | 'admin.home.badge.reports' | 'admin.home.badge.health') =>
-		n > 0 ? { badge: formatNumber(n), badgeLabel: t(key, { count: n }) } : {};
+	const count = (
+		n: number,
+		key:
+			| 'admin.home.badge.people'
+			| 'admin.home.badge.waiting'
+			| 'admin.home.badge.reports'
+			| 'admin.home.badge.health'
+	) => (n > 0 ? { badge: formatNumber(n), badgeLabel: t(key, { count: n }) } : {});
 	switch (id) {
 		case 'users':
 			return count(totals.people, 'admin.home.badge.people');
@@ -181,7 +199,10 @@ function badgeOf(id: AdminTileId, totals: AdminTotals): Pick<AdminTile, 'badge' 
 		case 'storage':
 			return totals.storageBytes === null
 				? {}
-				: { badge: formatSize(totals.storageBytes), badgeLabel: t('admin.home.badge.storage', { size: formatSize(totals.storageBytes) }) };
+				: {
+						badge: formatSize(totals.storageBytes),
+						badgeLabel: t('admin.home.badge.storage', { size: formatSize(totals.storageBytes) })
+					};
 		default:
 			return {};
 	}
@@ -204,5 +225,7 @@ export function adminTiles(totals: AdminTotals | null): AdminTileGroup[] {
 
 /** The document title parts of an admin page, most specific first ("Accounts · Server admin"). */
 export function adminTitleParts(section: AdminSection): string[] {
-	return section === 'home' ? [ADMIN_SECTION_LABELS.home] : [ADMIN_SECTION_LABELS[section], ADMIN_SECTION_LABELS.home];
+	return section === 'home'
+		? [ADMIN_SECTION_LABELS.home]
+		: [ADMIN_SECTION_LABELS[section], ADMIN_SECTION_LABELS.home];
 }

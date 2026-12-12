@@ -10,7 +10,10 @@ import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LookupResult } from '#lib/api/types.ts';
 
-const layout = vi.hoisted(() => ({ caret: null as { node: Node; offset: number } | null, under: null as Element | null }));
+const layout = vi.hoisted(() => ({
+	caret: null as { node: Node; offset: number } | null,
+	under: null as Element | null
+}));
 vi.mock('./dom', async (orig) => ({
 	...(await orig<typeof import('./dom')>()),
 	caretFromPoint: () => layout.caret,
@@ -19,9 +22,23 @@ vi.mock('./dom', async (orig) => ({
 }));
 const entry = (entryId: number, matched: string): LookupResult =>
 	({
-		entryId, kind: 'word', term: matched, reading: '', forms: [], readings: [], matched, start: 0, end: matched.length,
-		reasons: [], tags: [], frequencies: [], levels: [], pri: 0,
-		senses: [{ dictionaryId: 1, dictionaryName: 'Test', pos: [], tags: [], glosses: [`gloss ${matched}`], xrefs: [] }]
+		entryId,
+		kind: 'word',
+		term: matched,
+		reading: '',
+		forms: [],
+		readings: [],
+		matched,
+		start: 0,
+		end: matched.length,
+		reasons: [],
+		tags: [],
+		frequencies: [],
+		levels: [],
+		pri: 0,
+		senses: [
+			{ dictionaryId: 1, dictionaryName: 'Test', pos: [], tags: [], glosses: [`gloss ${matched}`], xrefs: [] }
+		]
 	}) as unknown as LookupResult;
 vi.mock('#lib/api/lookup.ts', async (orig) => ({
 	...(await orig<typeof import('#lib/api/lookup.ts')>()),
@@ -51,8 +68,20 @@ beforeEach(() => {
 	vi.useFakeTimers();
 	ctx = testContext();
 	clock = 1000;
-	vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), media: query, addEventListener() {}, removeEventListener() {} }));
-	vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+	vi.stubGlobal('matchMedia', (query: string) => ({
+		matches: query.includes('max-width'),
+		media: query,
+		addEventListener() {},
+		removeEventListener() {}
+	}));
+	vi.stubGlobal(
+		'ResizeObserver',
+		class {
+			observe() {}
+			unobserve() {}
+			disconnect() {}
+		}
+	);
 	vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
 	// jsdom has no hit testing: the element under the finger once the sheet is gone.
 	Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: () => layout.under });
@@ -65,7 +94,10 @@ beforeEach(() => {
 		now: () => clock
 	});
 	detach = ctl.attach();
-	const view = render(ChapterText, { props: { paragraphs: [[{ text: TEXT }]], lang: 'ja', lookup: ctl }, context: ctx.context });
+	const view = render(ChapterText, {
+		props: { paragraphs: [[{ text: TEXT }]], lang: 'ja', lookup: ctl },
+		context: ctx.context
+	});
 	root = view.container.querySelector('.chapter-text');
 	run = root!.querySelector('[data-r]')!;
 	render(PopupStackView, { props: { lookup: ctl, studyWorkspaceId: null }, context: ctx.context });
@@ -90,7 +122,15 @@ afterEach(() => {
 async function tapOn(el: Element, under: Element | null, caret: number): Promise<MouseEvent> {
 	layout.caret = { node: run.firstChild!, offset: caret };
 	layout.under = under;
-	const init = { bubbles: true, pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0, clientX: 50, clientY: 110 };
+	const init = {
+		bubbles: true,
+		pointerId: 1,
+		pointerType: 'touch',
+		isPrimary: true,
+		button: 0,
+		clientX: 50,
+		clientY: 110
+	};
 	el.dispatchEvent(new PointerEvent('pointerdown', init));
 	clock += 80;
 	el.dispatchEvent(new PointerEvent('pointerup', init));
@@ -118,7 +158,15 @@ describe('a tap behind the open sheet', () => {
 	it('the sheet stays modal until the finger lifts', async () => {
 		await tapOn(run, run, 2);
 		const dialog = sheet();
-		dialog.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0 }));
+		dialog.dispatchEvent(
+			new PointerEvent('pointerdown', {
+				bubbles: true,
+				pointerId: 1,
+				pointerType: 'touch',
+				isPrimary: true,
+				button: 0
+			})
+		);
 		await vi.advanceTimersByTimeAsync(0);
 		expect(dialog.isConnected).toBe(true);
 		expect(dialog.getAttribute('aria-modal')).toBe('true');
@@ -138,7 +186,15 @@ describe('a tap behind the open sheet', () => {
 		expect(followed).not.toHaveBeenCalled();
 		expect(click.defaultPrevented).toBe(true);
 		// The next click on the link is the learner's own again.
-		link.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 2, pointerType: 'touch', isPrimary: true, button: 0 }));
+		link.dispatchEvent(
+			new PointerEvent('pointerdown', {
+				bubbles: true,
+				pointerId: 2,
+				pointerType: 'touch',
+				isPrimary: true,
+				button: 0
+			})
+		);
 		link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, detail: 1 }));
 		expect(followed).toHaveBeenCalledTimes(1);
 	});

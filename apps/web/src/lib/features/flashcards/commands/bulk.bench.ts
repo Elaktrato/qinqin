@@ -6,14 +6,28 @@
 import { describe, test, vi, type BenchFn } from 'vitest';
 
 import { newSession, studyContext } from '#lib/testing/context.ts';
-import { WORKSPACE_ID, card, deck, fakeStorage, isPush, itemsOf, jsonResponse, pluginRow, rawResponse } from '#lib/testing/studyFetch.ts';
+import {
+	WORKSPACE_ID,
+	card,
+	deck,
+	fakeStorage,
+	isPush,
+	itemsOf,
+	jsonResponse,
+	pluginRow,
+	rawResponse
+} from '#lib/testing/studyFetch.ts';
 import { bulkCards, bulkRestore } from './bulk';
 
 const CARDS = 20_000;
 const cards = Array.from({ length: CARDS }, (_, i) => card(`c-vocab-${i + 1}`, i + 1, ['deck-1']));
 const ids = cards.map((c) => c.id);
 const listed = {
-	rows: [pluginRow('deck:deck-1', deck('deck-1', 'deck-1')), pluginRow('deck:deck-2', deck('deck-2', 'deck-2')), ...cards.map((row) => pluginRow(`card:${row.id}`, row))]
+	rows: [
+		pluginRow('deck:deck-1', deck('deck-1', 'deck-1')),
+		pluginRow('deck:deck-2', deck('deck-2', 'deck-2')),
+		...cards.map((row) => pluginRow(`card:${row.id}`, row))
+	]
 };
 
 vi.stubGlobal('localStorage', fakeStorage());
@@ -38,33 +52,21 @@ const timed = (name: string, fn: BenchFn) =>
 	});
 
 describe('bulk actions on 20,000 cards', () => {
-	timed(
-		'suspend: read, plan, 100 pushes',
-		async () => {
-			newSession(ctx);
-			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
-		}
-	);
-	timed(
-		'suspend, then its undo (100 pushes each)',
-		async () => {
-			newSession(ctx);
-			const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
-			await bulkRestore(ctx.session.study, WORKSPACE_ID, before, { revive: false });
-		}
-	);
-	timed(
-		'move to another deck',
-		async () => {
-			newSession(ctx);
-			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'move', deckId: 'deck-2' });
-		}
-	);
-	timed(
-		'add a tag',
-		async () => {
-			newSession(ctx);
-			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'tag', tag: 'leech' });
-		}
-	);
+	timed('suspend: read, plan, 100 pushes', async () => {
+		newSession(ctx);
+		await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
+	});
+	timed('suspend, then its undo (100 pushes each)', async () => {
+		newSession(ctx);
+		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
+		await bulkRestore(ctx.session.study, WORKSPACE_ID, before, { revive: false });
+	});
+	timed('move to another deck', async () => {
+		newSession(ctx);
+		await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'move', deckId: 'deck-2' });
+	});
+	timed('add a tag', async () => {
+		newSession(ctx);
+		await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'tag', tag: 'leech' });
+	});
 });

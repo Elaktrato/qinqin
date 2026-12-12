@@ -24,9 +24,21 @@ beforeEach(() => {
 });
 
 const result = {
-	entryId: 5, kind: 'word', term: '故乡', reading: 'gù xiāng', forms: [], readings: [], matched: '故乡', start: 0, end: 2,
-	reasons: [], tags: [], frequencies: [], levels: [{ scheme: 'HSK', level: '5' }],
-	senses: [{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', pos: [], tags: [], glosses: ['hometown'], xrefs: [] }], pri: 0
+	entryId: 5,
+	kind: 'word',
+	term: '故乡',
+	reading: 'gù xiāng',
+	forms: [],
+	readings: [],
+	matched: '故乡',
+	start: 0,
+	end: 2,
+	reasons: [],
+	tags: [],
+	frequencies: [],
+	levels: [{ scheme: 'HSK', level: '5' }],
+	senses: [{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', pos: [], tags: [], glosses: ['hometown'], xrefs: [] }],
+	pri: 0
 } as unknown as LookupResult;
 
 function stubPhone(matches: boolean): void {
@@ -53,7 +65,14 @@ function fakeLookup(mode: 'hover' | 'selection', frames: PopupFrame[]) {
 	return lookup;
 }
 
-const root: PopupFrame = { id: 1, depth: 1, anchor: { x: 10, y: 10, w: 20, h: 20 }, text: '故乡', offset: 0, results: [result] };
+const root: PopupFrame = {
+	id: 1,
+	depth: 1,
+	anchor: { x: 10, y: 10, w: 20, h: 20 },
+	text: '故乡',
+	offset: 0,
+	results: [result]
+};
 const highlighter: HighlightActions = { color: 'yellow', ready: true, notice: '', pick: vi.fn(), note: vi.fn() };
 
 beforeEach(() => {
@@ -73,7 +92,10 @@ afterEach(() => {
 
 function mount(mode: 'hover' | 'selection' = 'selection', frames: PopupFrame[] = [root]) {
 	const lookup = fakeLookup(mode, frames);
-	render(PopupStackView, { props: { lookup: lookup as unknown as LookupController, studyWorkspaceId: 7, highlighter }, context: ctx.context });
+	render(PopupStackView, {
+		props: { lookup: lookup as unknown as LookupController, studyWorkspaceId: 7, highlighter },
+		context: ctx.context
+	});
 	return lookup;
 }
 
@@ -141,11 +163,14 @@ describe('the lookup on the phone (#102)', () => {
 	it('inside the sheet the highlight result is a status region (the page live regions are inert)', () => {
 		stubPhone(true);
 		const actions = { ...highlighter, notice: 'Highlight added: 故乡' };
-		render(PopupStackView, { props: {
-			lookup: fakeLookup('selection', [root]) as unknown as LookupController,
-			studyWorkspaceId: 7,
-			highlighter: actions
-		}, context: ctx.context });
+		render(PopupStackView, {
+			props: {
+				lookup: fakeLookup('selection', [root]) as unknown as LookupController,
+				studyWorkspaceId: 7,
+				highlighter: actions
+			},
+			context: ctx.context
+		});
 		const sheet = screen.getByRole('dialog', { name: 'Dictionary: 故乡' });
 		expect(within(sheet).getByRole('status').textContent).toBe('Highlight added: 故乡');
 	});
@@ -153,11 +178,14 @@ describe('the lookup on the phone (#102)', () => {
 	it('a replaced lookup sheet does not close the lookup that replaced it', async () => {
 		stubPhone(true);
 		const lookup = fakeLookup('hover', [root]);
-		const view = render(PopupStackView, { props: {
-			lookup: lookup as unknown as LookupController,
-			studyWorkspaceId: 7,
-			highlighter
-		}, context: ctx.context });
+		const view = render(PopupStackView, {
+			props: {
+				lookup: lookup as unknown as LookupController,
+				studyWorkspaceId: 7,
+				highlighter
+			},
+			context: ctx.context
+		});
 		const old = screen.getByRole('dialog', { name: 'Dictionary: 故乡' });
 		// A new root frame (a rotation, a replaced hover root): the old sheet unmounts.
 		await view.rerender({
@@ -191,11 +219,14 @@ describe('the lookup on the phone (#102)', () => {
 			removeEventListener() {}
 		}));
 		const lookup = fakeLookup('hover', [root, { ...root, id: 2, depth: 2, text: '乡' }]);
-		render(PopupStackView, { props: {
-			lookup: lookup as unknown as LookupController,
-			studyWorkspaceId: 7,
-			highlighter
-		}, context: ctx.context });
+		render(PopupStackView, {
+			props: {
+				lookup: lookup as unknown as LookupController,
+				studyWorkspaceId: 7,
+				highlighter
+			},
+			context: ctx.context
+		});
 		// A narrow desktop window with a mouse: the root and its Shift+hover child.
 		expect(screen.getAllByRole('dialog')).toHaveLength(2);
 		change!({ matches: true });
@@ -225,7 +256,9 @@ describe('the lookup on the phone (#102)', () => {
 			}
 		);
 		let height = 300;
-		const offsetHeight = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+		const offsetHeight = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+			this: HTMLElement
+		) {
 			return this.tagName === 'DIALOG' ? height : 0;
 		});
 		try {
@@ -256,13 +289,19 @@ describe('the lookup on the phone (#102)', () => {
 			}
 		);
 		let height = 300;
-		const offsetHeight = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+		const offsetHeight = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+			this: HTMLElement
+		) {
 			return this.tagName === 'DIALOG' ? height : 0;
 		});
 		const space = () => document.documentElement.style.getPropertyValue('--lookup-sheet-space');
 		try {
 			const view = render(PopupStackView, {
-				props: { lookup: fakeLookup('selection', [root]) as unknown as LookupController, studyWorkspaceId: 7, highlighter },
+				props: {
+					lookup: fakeLookup('selection', [root]) as unknown as LookupController,
+					studyWorkspaceId: 7,
+					highlighter
+				},
 				context: ctx.context
 			});
 			expect(space()).toBe('300px');
@@ -281,7 +320,10 @@ describe('the lookup on the phone (#102)', () => {
 		const visual = new EventTarget();
 		vi.stubGlobal('visualViewport', visual);
 		const lookup = fakeLookup('selection', [root]);
-		const view = render(PopupStackView, { props: { lookup: lookup as unknown as LookupController, studyWorkspaceId: 7, highlighter }, context: ctx.context });
+		const view = render(PopupStackView, {
+			props: { lookup: lookup as unknown as LookupController, studyWorkspaceId: 7, highlighter },
+			context: ctx.context
+		});
 		const opened = lookup.keepWordAbove.mock.calls.length;
 		window.dispatchEvent(new Event('resize'));
 		expect(lookup.keepWordAbove).toHaveBeenCalledTimes(opened + 1);

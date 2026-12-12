@@ -83,7 +83,12 @@ export function tallyChapter(
 			tokens++;
 			const t = types.get(first.id);
 			if (t === undefined) {
-				const item: TypeTally = { entryId: first.id, count: 1, lemma: m.lemma, first: { chapter, p, start: m.start } };
+				const item: TypeTally = {
+					entryId: first.id,
+					count: 1,
+					lemma: m.lemma,
+					first: { chapter, p, start: m.start }
+				};
 				if (m.reading) item.reading = m.reading.value;
 				types.set(first.id, item);
 			} else {
@@ -126,7 +131,15 @@ export function mergeTallies(tallies: Iterable<ChapterTally>): ChapterTally {
 
 /** coverageOf: known tokens / tokens, floored to a whole percent; null without tokens. */
 export function coverageOf(tally: ChapterTally, stateOf: (entryId: number) => Familiarity): Coverage {
-	const out: Coverage = { tokens: tally.tokens, known: 0, learning: 0, new: 0, types: { new: 0, learning: 0 }, unmatched: tally.unmatched, percent: null };
+	const out: Coverage = {
+		tokens: tally.tokens,
+		known: 0,
+		learning: 0,
+		new: 0,
+		types: { new: 0, learning: 0 },
+		unmatched: tally.unmatched,
+		percent: null
+	};
 	for (const t of tally.types.values()) {
 		const state = stateOf(t.entryId);
 		out[state] += t.count;

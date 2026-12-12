@@ -33,7 +33,16 @@ const deck: Assignment = {
 	createdAt: 't',
 	done: null
 };
-const lesson: Assignment = { ...deck, id: 6, kind: 'grammarLesson', target: 'zh-grammar:le-change', title: '了', note: '', dueDate: null, done: 'auto' };
+const lesson: Assignment = {
+	...deck,
+	id: 6,
+	kind: 'grammarLesson',
+	target: 'zh-grammar:le-change',
+	title: '了',
+	note: '',
+	dueDate: null,
+	done: 'auto'
+};
 
 beforeEach(() => {
 	ctx = testContext();
@@ -87,7 +96,14 @@ describe('ClassProgress (#364 ClassProgress and AssignForm boards)', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: 'Pick a date' }));
 		await fireEvent.input(screen.getByLabelText('Due date (optional)'), { target: { value: '2099-02-01' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Assign' }));
-		await waitFor(() => expect(api.createAssignment).toHaveBeenCalledWith(3, { kind: 'deck', target: '12', note: '', dueDate: '2099-02-01' }));
+		await waitFor(() =>
+			expect(api.createAssignment).toHaveBeenCalledWith(3, {
+				kind: 'deck',
+				target: '12',
+				note: '',
+				dueDate: '2099-02-01'
+			})
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 		const sheet = await screen.findByRole('dialog', { name: 'Stop assigning Animals?' });
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Delete' }));

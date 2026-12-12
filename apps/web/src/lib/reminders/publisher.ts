@@ -63,7 +63,10 @@ export function createFactsPublisher(deps: FactsPublisherDeps): FactsPublisher {
 					}
 				}
 			}
-			if (!stopped) await deps.after?.({ published }).catch((err) => console.warn('reminders: after-publish step failed', err));
+			if (!stopped)
+				await deps
+					.after?.({ published })
+					.catch((err) => console.warn('reminders: after-publish step failed', err));
 		} finally {
 			running = false;
 			if (again && !stopped) {

@@ -12,8 +12,7 @@
 		list,
 		size = 16,
 		withLanguage = false
-	}: { workspace: Workspace; list: readonly Workspace[]; size?: number; withLanguage?: boolean } =
-		$props();
+	}: { workspace: Workspace; list: readonly Workspace[]; size?: number; withLanguage?: boolean } = $props();
 
 	const display = $derived(workspaceDisplay(list, workspace));
 </script>

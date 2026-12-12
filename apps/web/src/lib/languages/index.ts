@@ -82,10 +82,7 @@ export function workspaceDisplay(
  * use, deduplicated by code and sorted by label. Labels always come
  * from the code, never from the server's pack names.
  */
-export function languageOptions(
-	installed: readonly Language[],
-	list: readonly Workspace[]
-): LanguageInfo[] {
+export function languageOptions(installed: readonly Language[], list: readonly Workspace[]): LanguageInfo[] {
 	const codes = new Map<string, LanguageInfo>();
 	const entries = [
 		...installed.map((lang) => ({ code: lang.code, hasDictionary: lang.installed })),

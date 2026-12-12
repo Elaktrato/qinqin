@@ -92,7 +92,9 @@
 			.filter((x) => x.written !== query)
 			.map((x) => {
 				const reading = x.reading && roman.shows(x.reading.type) ? x.reading.value : '';
-				return reading && reading !== x.written ? t('search.own.alsoWord', { word: x.written, reading }) : x.written;
+				return reading && reading !== x.written
+					? t('search.own.alsoWord', { word: x.written, reading })
+					: x.written;
 			})
 	);
 	const announcement = $derived(
@@ -136,7 +138,12 @@
 					</button>
 					{#each OWN_SOURCES as source (source)}
 						{#if counts[source] > 0}
-							<button type="button" class="chip" aria-pressed={filter === source} onclick={() => choose(source)}>
+							<button
+								type="button"
+								class="chip"
+								aria-pressed={filter === source}
+								onclick={() => choose(source)}
+							>
 								{t(SOURCE_KEY[source])} <span class="n">{formatNumber(counts[source])}</span>
 							</button>
 						{/if}
@@ -149,14 +156,21 @@
 							<li>
 								<a class="result" href={ownHref(r.link)}>
 									<span class="head">
-										{#if title(r)}<span class="title" lang={language ?? undefined}>{title(r)}</span>{/if}
-										{#if subtitle(r)}<span class="sub" lang={language ?? undefined}>{subtitle(r)}</span>{/if}
+										{#if title(r)}<span class="title" lang={language ?? undefined}>
+												{title(r)}
+											</span>{/if}
+										{#if subtitle(r)}<span class="sub" lang={language ?? undefined}>
+												{subtitle(r)}
+											</span>{/if}
 									</span>
-									<span class="snippet" lang={language ?? undefined}
-										>{#each segments(r.snippet, r.highlights) as seg, si (si)}{#if seg.mark}<mark>{seg.text}</mark
-												>{:else}{seg.text}{/if}{/each}</span
-									>
-									{#if r.hits > 1}<span class="hits">{t('search.own.hits', { count: r.hits })}</span>{/if}
+									<span class="snippet" lang={language ?? undefined}>
+										{#each segments(r.snippet, r.highlights) as seg, si (si)}{#if seg.mark}<mark>
+													{seg.text}
+												</mark>{:else}{seg.text}{/if}{/each}
+									</span>
+									{#if r.hits > 1}<span class="hits">
+											{t('search.own.hits', { count: r.hits })}
+										</span>{/if}
 								</a>
 							</li>
 						{/each}

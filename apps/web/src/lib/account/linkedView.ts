@@ -25,12 +25,23 @@ export function linkedRows(data: LinkedAccounts, now: Date, tz?: string): Linked
 	return rows;
 }
 
-function row(slug: string, name: string, link: LinkedAccount | null, offered: boolean, now: Date, tz?: string): LinkedRow {
+function row(
+	slug: string,
+	name: string,
+	link: LinkedAccount | null,
+	offered: boolean,
+	now: Date,
+	tz?: string
+): LinkedRow {
 	if (!link) return { slug, name, link, detail: t('account.linked.notLinked'), canLink: offered };
 	const parts = [
 		...(link.email ? [link.email] : []),
-		t('account.linked.since', { date: formatDate(new Date(link.createdAt), { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }) }),
-		link.lastUsedAt ? t('account.linked.lastUsed', { when: relativeTime(link.lastUsedAt, now, tz) }) : t('account.linked.neverUsed')
+		t('account.linked.since', {
+			date: formatDate(new Date(link.createdAt), { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz })
+		}),
+		link.lastUsedAt
+			? t('account.linked.lastUsed', { when: relativeTime(link.lastUsedAt, now, tz) })
+			: t('account.linked.neverUsed')
 	];
 	return { slug, name, link, detail: parts.join(' · '), canLink: false };
 }

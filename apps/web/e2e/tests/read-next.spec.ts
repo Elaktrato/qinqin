@@ -14,24 +14,37 @@ const KNOWN = '私は学校に行きます。';
 const NEW = '水と本。';
 
 async function useWorkspace(page: Page, learner: Learner, language: string): Promise<void> {
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces[language]);
+	await page.addInitScript(
+		(id) => localStorage.setItem('qinqin.workspace', String(id)),
+		learner.workspaces[language]
+	);
 }
 
 /** Marks every word of `known` known (keyed rows known:<entryId>), as "I know this word" does. */
 async function markKnown(learner: Learner, text: string): Promise<void> {
 	const ws = learner.workspaces.ja;
-	const { matches } = await learner.api.post<{ matches: { entries: { id: number }[]; function?: boolean }[] }>('/api/segment', {
-		lang: 'ja',
-		text
-	});
+	const { matches } = await learner.api.post<{ matches: { entries: { id: number }[]; function?: boolean }[] }>(
+		'/api/segment',
+		{
+			lang: 'ja',
+			text
+		}
+	);
 	for (const m of matches) {
 		const entryId = m.entries[0]?.id;
 		if (entryId === undefined || m.function) continue;
-		await learner.api.call('PUT', `/api/rows/known:${entryId}?workspace=${ws}`, { version: 1, entryId, createdAt: new Date().toISOString() });
+		await learner.api.call('PUT', `/api/rows/known:${entryId}?workspace=${ws}`, {
+			version: 1,
+			entryId,
+			createdAt: new Date().toISOString()
+		});
 	}
 }
 
-test('a book at the target is suggested; the target is adjustable; Home and the book link to it', async ({ page, learner }) => {
+test('a book at the target is suggested; the target is adjustable; Home and the book link to it', async ({
+	page,
+	learner
+}) => {
 	const title = '読む本';
 	const bookId = await addBook(learner, 'ja', title, [...Array.from({ length: 12 }, () => KNOWN), NEW]);
 	await markKnown(learner, KNOWN + '水');

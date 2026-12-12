@@ -20,7 +20,12 @@
 		name = '',
 		groupId,
 		onclose
-	}: { target: ReportTarget; name?: string; groupId?: number; onclose: (done: { sent: boolean; blocked: boolean }) => void } = $props();
+	}: {
+		target: ReportTarget;
+		name?: string;
+		groupId?: number;
+		onclose: (done: { sent: boolean; blocked: boolean }) => void;
+	} = $props();
 
 	let open = $state(true);
 	let reason = $state('');
@@ -32,7 +37,13 @@
 	const person = $derived(target.kind === 'user');
 	const problem = $derived(textProblem(note, NOTE_MAX));
 	const ready = $derived(reason !== '' && problem === '' && !busy);
-	const title = $derived(name ? t('safety.report.titleNamed', { name }) : person ? t('safety.report.titlePerson') : t('safety.report.titleContent'));
+	const title = $derived(
+		name
+			? t('safety.report.titleNamed', { name })
+			: person
+				? t('safety.report.titlePerson')
+				: t('safety.report.titleContent')
+	);
 
 	function finish(done: { sent: boolean; blocked: boolean }): void {
 		if (closed) return;
@@ -69,17 +80,29 @@
 	<form class="report" onsubmit={submit}>
 		<p class="quiet">{groupId ? t('safety.report.whoGroup') : t('safety.report.whoServer')}</p>
 		<p class="quiet">{t('safety.report.private')}</p>
-		<RadioList label={t('safety.report.reason')} bind:value={reason} options={REASONS.map((r) => ({ value: r, label: reasonLabel(r) }))} />
+		<RadioList
+			label={t('safety.report.reason')}
+			bind:value={reason}
+			options={REASONS.map((r) => ({ value: r, label: reasonLabel(r) }))}
+		/>
 		<Field
 			label={t('safety.report.note')}
 			hint={t('safety.report.noteHint')}
 			multiline
 			maxlength={NOTE_MAX}
 			bind:value={note}
-			error={problem === 'control' ? t('safety.report.noteControl') : problem === 'long' ? t('safety.report.noteLong', { max: NOTE_MAX }) : ''}
+			error={problem === 'control'
+				? t('safety.report.noteControl')
+				: problem === 'long'
+					? t('safety.report.noteLong', { max: NOTE_MAX })
+					: ''}
 		/>
 		{#if person}
-			<SwitchRow label={name ? t('safety.report.alsoBlockNamed', { name }) : t('safety.report.alsoBlock')} sub={t('safety.block.short')} bind:checked={alsoBlock} />
+			<SwitchRow
+				label={name ? t('safety.report.alsoBlockNamed', { name }) : t('safety.report.alsoBlock')}
+				sub={t('safety.block.short')}
+				bind:checked={alsoBlock}
+			/>
 		{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<Button type="submit" variant="primary" wide disabled={!ready} {busy}>{t('safety.report.send')}</Button>

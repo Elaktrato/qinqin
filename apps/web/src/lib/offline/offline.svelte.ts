@@ -7,7 +7,13 @@
 // save-data connection becomes "Update available (size)") and refreshes the corrections overlay of the kept
 // languages.
 
-import { getOfflineCatalogue, getOverlay, type OfflineCatalogue, type OfflineDictionaryRow, type Overlay } from '#lib/api/offline.ts';
+import {
+	getOfflineCatalogue,
+	getOverlay,
+	type OfflineCatalogue,
+	type OfflineDictionaryRow,
+	type Overlay
+} from '#lib/api/offline.ts';
 import { metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
 import { KNOWN_FORMATS } from './chunks';
 import { refreshOverlay } from './corrections';
@@ -23,7 +29,15 @@ import { offlineLookup } from './longestMatch';
 import { offlineEntry } from './entry';
 import { offlineSearch } from './search';
 import { offlineStroke } from './strokes';
-import { installDictionary, installStrokes, keepRecord, keepStrokesRecord, workerSink, type ChunkSink, type InstallResult } from './install';
+import {
+	installDictionary,
+	installStrokes,
+	keepRecord,
+	keepStrokesRecord,
+	workerSink,
+	type ChunkSink,
+	type InstallResult
+} from './install';
 
 /** CHECK_EVERY_MS: a background check runs at most this often (the plan: every five minutes). */
 export const CHECK_EVERY_MS = 5 * 60 * 1000;
@@ -201,15 +215,35 @@ export class OfflineDictionaries {
 			case 'offer':
 				if (step.target === 'dictionary') {
 					const rec = await db.dictionary(step.id);
-					if (rec !== undefined) await db.putDictionary({ ...rec, updateAvailable: { revision: step.revision, bytes: step.bytes } });
+					if (rec !== undefined)
+						await db.putDictionary({
+							...rec,
+							updateAvailable: { revision: step.revision, bytes: step.bytes }
+						});
 				} else {
 					const rec = await db.strokeFile(step.language);
-					if (rec !== undefined) await db.putStrokeFile({ ...rec, updateAvailable: { revision: step.revision, bytes: step.bytes } });
+					if (rec !== undefined)
+						await db.putStrokeFile({
+							...rec,
+							updateAvailable: { revision: step.revision, bytes: step.bytes }
+						});
 				}
 				return;
 			case 'install':
-				if (step.target === 'dictionary') await this.#install(dictionaryKey(step.row.id), (deps) => installDictionary(db, step.row, deps), db, { dict: step.row.id });
-				else await this.#install(strokesKey(step.row.language), (deps) => installStrokes(db, step.row, deps), db, { lang: step.row.language });
+				if (step.target === 'dictionary')
+					await this.#install(
+						dictionaryKey(step.row.id),
+						(deps) => installDictionary(db, step.row, deps),
+						db,
+						{ dict: step.row.id }
+					);
+				else
+					await this.#install(
+						strokesKey(step.row.language),
+						(deps) => installStrokes(db, step.row, deps),
+						db,
+						{ lang: step.row.language }
+					);
 		}
 	}
 
@@ -291,7 +325,8 @@ export class OfflineDictionaries {
 		const db = this.#db;
 		if (db === null) return Promise.resolve();
 		return this.#enqueue(async () => {
-			if (this.catalogue !== null && (await db.meta()) === undefined) await db.ensureInstance(this.catalogue.instanceId);
+			if (this.catalogue !== null && (await db.meta()) === undefined)
+				await db.ensureInstance(this.catalogue.instanceId);
 			if ((await db.strokeFile(language)) === undefined) await db.putStrokeFile(keepStrokesRecord(language));
 			await this.load();
 		}).then(() => this.check(userId, { force: true }));
@@ -353,7 +388,11 @@ export class OfflineDictionaries {
 	}
 
 	/** search: the kept dictionaries' hits; null when none of the language is kept or the query needs the server. */
-	async search(lang: string, text: string, opts: { kind?: string; scheme?: string; level?: string } = {}): Promise<SearchHit[] | null> {
+	async search(
+		lang: string,
+		text: string,
+		opts: { kind?: string; scheme?: string; level?: string } = {}
+	): Promise<SearchHit[] | null> {
 		if (this.#db === null || this.#disposed || !(await this.keepsLanguage(lang))) return null;
 		return offlineSearch(this.#db, { lang, text, kind: opts.kind, scheme: opts.scheme, level: opts.level });
 	}
@@ -378,7 +417,13 @@ export class OfflineDictionaries {
 	 * lookup: the Reader popup's match from the kept dictionaries (longestMatch.ts) with the language's kept rule
 	 * table and the person's overlay, marked offline; null when no dictionary of the language is kept.
 	 */
-	async lookup(lang: string, text: string, offset: number, kinds: readonly string[] | undefined, userId: number | null): Promise<LookupResult[] | null> {
+	async lookup(
+		lang: string,
+		text: string,
+		offset: number,
+		kinds: readonly string[] | undefined,
+		userId: number | null
+	): Promise<LookupResult[] | null> {
 		if (this.#db === null || this.#disposed || !(await this.keepsLanguage(lang))) return null;
 		let rules: LemmaTable | null = null;
 		try {
@@ -390,7 +435,9 @@ export class OfflineDictionaries {
 	}
 
 	/** lookupFor: `lookup` as a LookupController's offline option, for the person signed in when it runs. */
-	lookupFor(userId: () => number | null): (lang: string, text: string, offset: number, kinds?: string[]) => Promise<LookupResult[] | null> {
+	lookupFor(
+		userId: () => number | null
+	): (lang: string, text: string, offset: number, kinds?: string[]) => Promise<LookupResult[] | null> {
 		return (lang, text, offset, kinds) => this.lookup(lang, text, offset, kinds, userId());
 	}
 
@@ -413,7 +460,11 @@ export class OfflineDictionaries {
 			bytes += device ?? active.bytes;
 		};
 		for (const d of this.kept) add(d.active, this.row(d.id));
-		for (const s of this.strokes) add(s.active, this.catalogue?.strokes.find((r) => r.language === s.language));
+		for (const s of this.strokes)
+			add(
+				s.active,
+				this.catalogue?.strokes.find((r) => r.language === s.language)
+			);
 		return { bytes, estimated };
 	}
 }

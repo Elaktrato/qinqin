@@ -43,8 +43,10 @@
 				<p class="license-texts">
 					{#each view.licenseTexts as licence, i (licence.path)}{#if i > 0}{', '}{/if}<a
 							href={licence.path}
-							data-sveltekit-reload>{licence.label}</a
-						>{/each}
+							data-sveltekit-reload
+						>
+							{licence.label}
+						</a>{/each}
 				</p>
 			{/if}
 		</li>

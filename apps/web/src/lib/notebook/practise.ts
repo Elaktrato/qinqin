@@ -35,7 +35,12 @@ export function dueCardIds(
 }
 
 /** cardSessionConfig: a deck session over every deck and card kind, limited to these cards, without daily limits. */
-export function cardSessionConfig(deckIds: readonly string[], cardIds: readonly string[], from: string, seed: number = newSessionSeed()): StudySessionConfig {
+export function cardSessionConfig(
+	deckIds: readonly string[],
+	cardIds: readonly string[],
+	from: string,
+	seed: number = newSessionSeed()
+): StudySessionConfig {
 	return {
 		...DEFAULT_CONFIG,
 		deckIds: [...deckIds],

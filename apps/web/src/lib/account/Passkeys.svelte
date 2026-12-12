@@ -15,7 +15,11 @@
 	// Settings, Account: the account's passkeys (#156). Adding and removing
 	// re-ask the password (plus the second step), or a passkey confirmation.
 
-	type Action = { kind: 'none' } | { kind: 'add' } | { kind: 'rename'; id: number } | { kind: 'remove'; id: number; name: string };
+	type Action =
+		| { kind: 'none' }
+		| { kind: 'add' }
+		| { kind: 'rename'; id: number }
+		| { kind: 'remove'; id: number; name: string };
 	let list = $state<PasskeyList | null>(null);
 	let loadError = $state('');
 	let action = $state<Action>({ kind: 'none' });
@@ -46,7 +50,12 @@
 		action = next;
 		password = code = error = '';
 		notice = '';
-		name = next.kind === 'add' ? defaultPasskeyName(navigator.userAgent) : next.kind === 'rename' ? (list?.passkeys.find((p) => p.id === next.id)?.name ?? '') : '';
+		name =
+			next.kind === 'add'
+				? defaultPasskeyName(navigator.userAgent)
+				: next.kind === 'rename'
+					? (list?.passkeys.find((p) => p.id === next.id)?.name ?? '')
+					: '';
 	}
 
 	async function act(fn: () => Promise<void>) {
@@ -69,7 +78,9 @@
 	}
 
 	function proof(confirmation?: string): OwnProof {
-		return confirmation ? { passkeyConfirmation: confirmation } : { password, ...(askCode ? { code: code.trim() } : {}) };
+		return confirmation
+			? { passkeyConfirmation: confirmation }
+			: { password, ...(askCode ? { code: code.trim() } : {}) };
 	}
 
 	function add(confirmation?: string) {
@@ -125,10 +136,16 @@
 					<li>
 						<Row label={row.name} sub="{row.kind} · {row.created} · {row.lastUsed}">
 							{#snippet trail()}
-								<Button variant="plain" onclick={() => open({ kind: 'rename', id: row.id })}>{t('account.passkeys.rename')}</Button>
-								<Button variant="plain" tone="danger" onclick={() => open({ kind: 'remove', id: row.id, name: row.name })}
-									>{t('account.passkeys.remove')}</Button
+								<Button variant="plain" onclick={() => open({ kind: 'rename', id: row.id })}>
+									{t('account.passkeys.rename')}
+								</Button>
+								<Button
+									variant="plain"
+									tone="danger"
+									onclick={() => open({ kind: 'remove', id: row.id, name: row.name })}
 								>
+									{t('account.passkeys.remove')}
+								</Button>
 							{/snippet}
 						</Row>
 					</li>
@@ -149,21 +166,48 @@
 				{#if action.kind === 'remove'}
 					<p>{t('account.passkeys.removeConfirm', { name: action.name })}</p>
 				{:else}
-					<Field label={t('account.passkeys.name')} name="passkey-name" maxlength={64} bind:value={name} required />
+					<Field
+						label={t('account.passkeys.name')}
+						name="passkey-name"
+						maxlength={64}
+						bind:value={name}
+						required
+					/>
 				{/if}
 				{#if action.kind !== 'rename'}
-					<Field label={t('account.field.yourPassword')} type="password" autocomplete="current-password" bind:value={password} />
+					<Field
+						label={t('account.field.yourPassword')}
+						type="password"
+						autocomplete="current-password"
+						bind:value={password}
+					/>
 					{#if askCode}
-						<Field label={t('account.mfa.codeOrRecovery')} name="code" autocomplete="one-time-code" bind:value={code} />
+						<Field
+							label={t('account.mfa.codeOrRecovery')}
+							name="code"
+							autocomplete="one-time-code"
+							bind:value={code}
+						/>
 					{/if}
 					<PasskeyConfirm
 						disabled={busy}
-						onconfirmed={(c) => (action.kind === 'add' ? add(c) : action.kind === 'remove' ? remove(action.id, c) : undefined)}
+						onconfirmed={(c) =>
+							action.kind === 'add'
+								? add(c)
+								: action.kind === 'remove'
+									? remove(action.id, c)
+									: undefined}
 					/>
 				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
 				<div class="actions">
-					<Button type="submit" variant="primary" tone={action.kind === 'remove' ? 'danger' : 'default'} {busy} disabled={busy}>
+					<Button
+						type="submit"
+						variant="primary"
+						tone={action.kind === 'remove' ? 'danger' : 'default'}
+						{busy}
+						disabled={busy}
+					>
 						{action.kind === 'add'
 							? busy
 								? t('account.passkeys.adding')
@@ -172,7 +216,9 @@
 								? t('account.passkeys.removeSubmit')
 								: t('account.passkeys.renameSubmit')}
 					</Button>
-					<Button variant="plain" tone="muted" onclick={() => open({ kind: 'none' })} disabled={busy}>{t('common.action.cancel')}</Button>
+					<Button variant="plain" tone="muted" onclick={() => open({ kind: 'none' })} disabled={busy}>
+						{t('common.action.cancel')}
+					</Button>
 				</div>
 			</form>
 		{/if}

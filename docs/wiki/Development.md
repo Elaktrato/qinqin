@@ -46,7 +46,20 @@ npm --prefix apps/web run build
 cd server && go vet ./... && go test ./... && go run ./tools/schemadoc --check
 node scripts/check-sources.mjs && node --test scripts/*.test.mjs
 npm --prefix apps/web run e2e
+make lint-web     # ESLint and the Prettier check besides the type checks
+make lint-go      # gofmt and golangci-lint besides go vet
+make test-race    # go test with the race detector
 ```
+
+Code style (#410): Prettier formats the web app, the browser add-on and the Android shell's TypeScript and scripts
+(`/.prettierrc.json`: tabs, single quotes, no trailing commas, width 120; `prettier-plugin-svelte` for `.svelte`;
+`/.prettierignore` leaves out JSON, Markdown, lockfiles, fixtures, screenshot baselines and generated files).
+`make format` writes it, `make format-check` checks it. ESLint runs the recommended rules of ESLint,
+typescript-eslint and eslint-plugin-svelte (`apps/web/eslint.config.js`, `apps/android/eslint.config.mjs`); the few
+left off are listed with their reasons in the config. Go is checked by `gofmt` and by golangci-lint at the version the
+`Makefile` pins with `server/.golangci.yml` (errcheck, ineffassign, staticcheck, unused; test files are left to
+errcheck's eye). `.editorconfig` sets the basics for every editor. The one commit that formatted the whole tree is in
+`.git-blame-ignore-revs`: `git config blame.ignoreRevsFile .git-blame-ignore-revs` makes a local `git blame` skip it.
 
 - A slow opt-in test seeds the real bundled packs and checks lookups against them: `QINQIN_REAL_DATA_TESTS=1 go test ./cmd/qinqin -run RealPacks -v` (from `server/`). Other test-only switches: `QINQIN_REQUIRE_TESSERACT=1` (the OCR test fails instead of skipping when the binary is missing; CI sets it), `QINQIN_BIG_TESTS`, `QINQIN_PERF_BUDGET_MS`.
 - Repository checks, in `apps/web/tests/repo/` (the docs, the README, the wiki, the shipped licence texts, the bundle size, the web folder rules of [record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md) in `folderRules.test.ts`, `AGENTS.md` (every path, link and `make` target it names exists, `agentsDoc.test.ts`), the file-size budget of 800 lines per non-test source file in `fileSize.test.ts` (the files over it are allow-listed in `fileSize.allow.json` with a ceiling that may only go down); `npm test` runs them with the unit tests): `cd apps/web && npx vitest run tests/repo/` and `node scripts/gen-api-docs.mjs --check` (every wiki page is in `_Sidebar.md`, every link resolves, the generated API pages are current; every wiki link in `README.md` points at an existing `docs/wiki` page and heading; every architecture record follows the template of `docs/architecture/README.md` and is in its index).
@@ -63,15 +76,19 @@ its own (`make help` lists them). `make quick` is the one target CI does not run
 | `make install` | `npm ci` in `apps/web`, `apps/android` and `scripts/fonts` |
 | `make test` | `node --test scripts/*.test.mjs`, the web and Android unit tests (`npm test`), the font pack script test, `go test ./...` |
 | `make quick` | `scripts/quick.sh`: for the files changed against `origin/develop` (committed, uncommitted and new), `npx vitest related --run` on the changed `apps/web` files, `go vet` and `go test` for the packages holding a changed `.go` file, `node --test` for the changed `scripts/*.test.mjs` and the test beside each changed `scripts/*.mjs`; it says what it skipped (`QUICK_BASE=<ref>` compares with another ref) |
-| `make lint` | `scripts/check-archives.sh`, `npm run check` in `apps/web` and `apps/android`, `go mod verify`, `go vet ./...` |
+| `make test-race` | `go test -race -timeout 60m ./...` (CI's `go` job runs it in place of a plain `go test`; under the race detector the pure-Go SQLite engine is instrumented too, so the binaries that import whole dictionaries take far longer than the default 10 minutes; the `go` job takes about 65 minutes) |
+| `make lint` | `scripts/check-archives.sh`, `make lint-web` and `make lint-go` |
+| `make lint-web` | `make format-check`, `npm run check` in `apps/web` and `apps/android`, ESLint with no warnings allowed on `apps/web` and `apps/extension` (apps/web's install) and on `apps/android` |
+| `make lint-go` | `go mod verify`, `go vet ./...`, the toolchain's `gofmt -l` (fails on any file it lists), golangci-lint at the pinned version (`go run`, built with the toolchain of `server/go.mod`) |
+| `make format` / `make format-check` | Prettier writes or checks `apps/web` and `apps/extension` (apps/web's install, with the Svelte plugin) and `apps/android` |
 | `make docs-check` | `node scripts/check-sources.mjs`, `node scripts/gen-api-docs.mjs --check`, `go run ./tools/schemadoc --check`, the repository checks (`npx vitest run tests/repo/`) |
 | `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |
 | `make build` | The web build and the browser add-on (`node scripts/build-extension.mjs --out dist/addon`) |
 
 CI's `e2e` jobs call `make e2e E2E_ARGS=--shard=<n>/3` (one shard each); `E2E_ARGS` passes anything to Playwright, so
-`make e2e E2E_ARGS=study` runs one spec file. The other jobs run their steps directly, since they split the commands differently
-(the `test` job interleaves them with the installs, the `go` job sets `QINQIN_REQUIRE_TESSERACT=1` for `go test`, and `test` names the
-add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
+`make e2e E2E_ARGS=study` runs one spec file. The `test` job calls `make lint-web` and the `go` job `make lint-go` and
+`make test-race` (with `QINQIN_REQUIRE_TESSERACT=1`); their other steps run directly, since they split the commands
+differently (the `test` job interleaves them with the installs and names the add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
 
 ## Browser end-to-end tests
 
@@ -331,8 +348,8 @@ switches.
 
 `.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main`, `develop` and the integration branches (`feature/**`):
 
-1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the Android first-run screen tests, the font pack script test, the web build, the browser add-on build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
-2. **go** (beside `test`): `go mod verify`, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, and the schema page check (`go run ./tools/schemadoc --check`).
+1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), `make lint-web` (type checks, ESLint, the Prettier check), the web tests, the Android first-run screen tests, the font pack script test, the web build, the browser add-on build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
+2. **go** (beside `test`): `make lint-go` (`go mod verify`, `go vet`, `gofmt`, golangci-lint) and `make test-race` (every Go test with the race detector) with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, and the schema page check (`go run ./tools/schemadoc --check`).
 3. **e2e (1/3, 2/3, 3/3)** (beside `test`, three runners, Playwright's `--shard`): each installs Chromium (cached per Playwright version; its system libraries every run),
    builds the web app and runs its third of the browser end-to-end suite
    (`make e2e E2E_ARGS=--shard=<n>/3`: `npm run build`, then `npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the

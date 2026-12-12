@@ -43,7 +43,9 @@ function reviews(ws: number): ReviewEvent[] {
 
 function history(ws: number): StudyHistory {
 	return build.history({
-		cards: Array.from({ length: 10 }, (_, i) => build.card({ id: `c-vocab-${i + 1}`, entryId: i + 1, createdAt: 't' })),
+		cards: Array.from({ length: 10 }, (_, i) =>
+			build.card({ id: `c-vocab-${i + 1}`, entryId: i + 1, createdAt: 't' })
+		),
 		reviews: reviews(ws)
 	});
 }
@@ -52,10 +54,31 @@ let row: unknown;
 let events: Map<number, StudyEvent[]>;
 let ctx: TestContext;
 const routes: Record<string, Route> = {
-	'GET /api/rows': () => (row === null ? [] : [{ key: 'home-prompts', userId: 1, workspaceId: null, data: row, version: 1, updatedAt: '2026-12-08T00:00:00Z', deletedAt: null }]),
+	'GET /api/rows': () =>
+		row === null
+			? []
+			: [
+					{
+						key: 'home-prompts',
+						userId: 1,
+						workspaceId: null,
+						data: row,
+						version: 1,
+						updatedAt: '2026-12-08T00:00:00Z',
+						deletedAt: null
+					}
+				],
 	'PUT /api/rows/home-prompts': (body) => {
 		row = body;
-		return { key: 'home-prompts', userId: 1, workspaceId: null, data: body, version: 1, updatedAt: '2026-12-08T00:00:00Z', deletedAt: null };
+		return {
+			key: 'home-prompts',
+			userId: 1,
+			workspaceId: null,
+			data: body,
+			version: 1,
+			updatedAt: '2026-12-08T00:00:00Z',
+			deletedAt: null
+		};
 	}
 };
 
@@ -118,7 +141,16 @@ describe('HomeMilestones: Hide is remembered for the person', () => {
 		// A day later, a first journal entry in B: a milestone newer than the hide, and only that one is named.
 		cleanup();
 		vi.setSystemTime(NOW + DAY);
-		events.set(4, [{ id: 'j1', workspaceId: 4, device: 'web', ts: new Date(NOW + DAY - 60_000).toISOString(), type: 'journal', payload: { entryId: 'J1' } }]);
+		events.set(4, [
+			{
+				id: 'j1',
+				workspaceId: 4,
+				device: 'web',
+				ts: new Date(NOW + DAY - 60_000).toISOString(),
+				type: 'journal',
+				payload: { entryId: 'J1' }
+			}
+		]);
 		ctx = newContext(WS_B);
 		render(HomeMilestones, { context: ctx.context });
 		await waitFor(() => expect(card()).not.toBeNull());

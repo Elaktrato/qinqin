@@ -21,7 +21,16 @@ function entry(over: Partial<Entry> = {}): Entry {
 		variants: [],
 		sentences: [],
 		forms: [],
-		senses: [{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'formula' }],
+		senses: [
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				packId: 'c',
+				license: 'x',
+				attribution: 'x',
+				gloss: 'formula'
+			}
+		],
 		...over
 	} as Entry;
 }
@@ -31,7 +40,13 @@ const item: FlowItem = {
 	kind: 'dictation',
 	entryId: 1,
 	virtual: false,
-	card: { id: 'c-dictation-1', kind: 'dictation', entryId: 1, deckIds: ['general'], createdAt: '2026-11-30T00:00:00Z' }
+	card: {
+		id: 'c-dictation-1',
+		kind: 'dictation',
+		entryId: 1,
+		deckIds: ['general'],
+		createdAt: '2026-11-30T00:00:00Z'
+	}
 };
 const audio: CardAudio = { clips: [], speakText: '公式', lang: 'zh', deviceVoice: true };
 const HINTS: HintPlan = { always: [], onRequest: ['reading'] };
@@ -45,8 +60,25 @@ function setup(over: Record<string, unknown> = {}) {
 	const onDone = vi.fn();
 	const onPlay = vi.fn();
 	const onSkip = vi.fn();
-	const props = { item, entry: entry(), revealed: false, language: 'zh', onDone, audio, sound: 'voice', settings: SETTINGS, onPlay, onSkip, ...over };
-	const view = render(CardHarness, { card: DictationCard, kindLabel: 'Listen and type', cardProps: props, hintPlan: HINTS });
+	const props = {
+		item,
+		entry: entry(),
+		revealed: false,
+		language: 'zh',
+		onDone,
+		audio,
+		sound: 'voice',
+		settings: SETTINGS,
+		onPlay,
+		onSkip,
+		...over
+	};
+	const view = render(CardHarness, {
+		card: DictationCard,
+		kindLabel: 'Listen and type',
+		cardProps: props,
+		hintPlan: HINTS
+	});
 	const instance = () => (view.component as unknown as { cardInstance(): Instance }).cardInstance();
 	return { onDone, onPlay, onSkip, view, props, instance };
 }
@@ -138,7 +170,12 @@ describe('DictationCard answer', () => {
 		await fireEvent.input(field(), { target: { value: '公事' } });
 		await fireEvent.keyDown(field(), { key: 'Enter' });
 		expect(onDone).toHaveBeenCalledWith({ suggested: 1, meta: { mistakes: 1 } });
-		await view.rerender({ card: DictationCard, kindLabel: 'Listen and type', cardProps: { ...props, revealed: true }, hintPlan: HINTS });
+		await view.rerender({
+			card: DictationCard,
+			kindLabel: 'Listen and type',
+			cardProps: { ...props, revealed: true },
+			hintPlan: HINTS
+		});
 		expect(screen.getByTestId('dictation-verdict').textContent).toContain('Not quite.');
 		const marks = screen.getByTestId('dictation-marks');
 		expect(marks.querySelector('.ch.extra')?.textContent).toBe('事');
@@ -148,18 +185,37 @@ describe('DictationCard answer', () => {
 	});
 
 	it('the reading says it was heard right', async () => {
-		const { view, props } = setup({ entry: entry({ language: 'ja', written: '食べる', readings: [{ type: 'kana', value: 'たべる', plain: 'たべる', ord: 0 }] }), language: 'ja' });
+		const { view, props } = setup({
+			entry: entry({
+				language: 'ja',
+				written: '食べる',
+				readings: [{ type: 'kana', value: 'たべる', plain: 'たべる', ord: 0 }]
+			}),
+			language: 'ja'
+		});
 		await fireEvent.input(field(), { target: { value: 'たべる' } });
 		await fireEvent.keyDown(field(), { key: 'Enter' });
-		await view.rerender({ card: DictationCard, kindLabel: 'Listen and type', cardProps: { ...props, revealed: true }, hintPlan: HINTS });
-		expect(screen.getByTestId('dictation-verdict').textContent).toContain('You heard it right, but the word is written differently.');
+		await view.rerender({
+			card: DictationCard,
+			kindLabel: 'Listen and type',
+			cardProps: { ...props, revealed: true },
+			hintPlan: HINTS
+		});
+		expect(screen.getByTestId('dictation-verdict').textContent).toContain(
+			'You heard it right, but the word is written differently.'
+		);
 	});
 
 	it('a right answer shows no marks', async () => {
 		const { view, props } = setup();
 		await fireEvent.input(field(), { target: { value: '公式' } });
 		await fireEvent.keyDown(field(), { key: 'Enter' });
-		await view.rerender({ card: DictationCard, kindLabel: 'Listen and type', cardProps: { ...props, revealed: true }, hintPlan: HINTS });
+		await view.rerender({
+			card: DictationCard,
+			kindLabel: 'Listen and type',
+			cardProps: { ...props, revealed: true },
+			hintPlan: HINTS
+		});
 		expect(screen.getByTestId('dictation-verdict').textContent).toContain('Correct!');
 		expect(screen.queryByTestId('dictation-marks')).toBeNull();
 	});
@@ -171,8 +227,22 @@ describe('DictationCard: hidden romanisation (#284, #359)', () => {
 		const ctx = testContext();
 		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
-		const props = { item, entry: entry(), revealed: true, language: 'zh', onDone: vi.fn(), audio, sound: 'voice', settings: SETTINGS, onPlay: vi.fn(), onSkip: vi.fn() };
-		const hidden = render(CardHarness, { props: { card: DictationCard, kindLabel: 'Card', cardProps: props, done: true }, context: ctx.context });
+		const props = {
+			item,
+			entry: entry(),
+			revealed: true,
+			language: 'zh',
+			onDone: vi.fn(),
+			audio,
+			sound: 'voice',
+			settings: SETTINGS,
+			onPlay: vi.fn(),
+			onSkip: vi.fn()
+		};
+		const hidden = render(CardHarness, {
+			props: { card: DictationCard, kindLabel: 'Card', cardProps: props, done: true },
+			context: ctx.context
+		});
 		expect(hidden.container.textContent).not.toContain('gōng shì');
 		cleanup();
 		const shown = render(CardHarness, { card: DictationCard, kindLabel: 'Card', cardProps: props, done: true });

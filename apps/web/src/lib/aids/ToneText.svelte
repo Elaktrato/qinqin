@@ -24,18 +24,24 @@
 	const segments = $derived(on ? toneSegments(value) : []);
 </script>
 
-{#if !on}{value}{:else}<span class="tones" style={view.toneStyle}
-		>{#each segments as segment, i (i)}{#if segment.tone === null}{segment.text}{:else}<span
+{#if !on}{value}{:else}<span class="tones" style={view.toneStyle}>
+		{#each segments as segment, i (i)}{#if segment.tone === null}{segment.text}{:else}<span
 					class="syl"
 					class:with-contour={withContour}
 					data-tone={segment.tone}
 					style:color={withColors ? `var(--tone-${segment.tone})` : undefined}
 					title={toneName(segment.tone)}
-					>{segment.text}{#if withContour}<svg class="contour" viewBox="0 0 10 10" aria-hidden="true" focusable="false"
-							><path d={TONE_CONTOURS[segment.tone].path} /></svg
-						>{/if}</span
-				>{/if}{/each}</span
-	>{/if}
+				>
+					{segment.text}{#if withContour}<svg
+							class="contour"
+							viewBox="0 0 10 10"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path d={TONE_CONTOURS[segment.tone].path} />
+						</svg>{/if}
+				</span>{/if}{/each}
+	</span>{/if}
 
 <style>
 	.syl {

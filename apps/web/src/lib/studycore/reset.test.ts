@@ -30,7 +30,10 @@ describe('historyOf with a reset card (#305)', () => {
 		const after = historyOf(1, { decks: [], cards: [card({ reset: { at: '2026-11-20T00:00:00Z' } })] }, events);
 		expect(scheduleFor('c-vocab-1', before.reviews, new Date(), DEFAULT_W, IDENTITY_CLOCK)).not.toBeNull();
 		expect(scheduleFor('c-vocab-1', after.reviews, new Date(), DEFAULT_W, IDENTITY_CLOCK)).toBeNull();
-		expect(after.reviews.map((r) => r.payload.cardId)).toEqual([resetReviewId('c-vocab-1'), resetReviewId('c-vocab-1')]);
+		expect(after.reviews.map((r) => r.payload.cardId)).toEqual([
+			resetReviewId('c-vocab-1'),
+			resetReviewId('c-vocab-1')
+		]);
 		const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 		expect(xpFromReviews(after.reviews, dayOf)).toBe(xpFromReviews(before.reviews, dayOf));
 		expect(xpFromReviews(after.reviews, dayOf)).toBeGreaterThan(0);

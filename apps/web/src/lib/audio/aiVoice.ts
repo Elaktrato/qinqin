@@ -42,7 +42,13 @@ export function snapSpeed(v: unknown): number {
 export function readAiVoice(settings: Record<string, unknown> | null | undefined): AiVoiceSettings {
 	const raw = settings?.[AI_VOICE_KEY];
 	const o = raw !== null && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
-	return { enabled: o.enabled === true, provider: id(o.provider), model: id(o.model), voice: id(o.voice), speed: snapSpeed(o.speed) };
+	return {
+		enabled: o.enabled === true,
+		provider: id(o.provider),
+		model: id(o.model),
+		voice: id(o.voice),
+		speed: snapSpeed(o.speed)
+	};
 }
 
 /** aiVoiceOn: switched on with a provider chosen. */
