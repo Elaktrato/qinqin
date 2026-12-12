@@ -29,30 +29,44 @@
 {/snippet}
 
 <div class="parts-tree" role="group" aria-label={label}>
-	<span class="halo" aria-hidden="true"><span class="root" {lang}>{root}</span></span>
-	{#if parts.length > 0}
-		<ul class="level">
-			{#each parts as part, i (`${part.glyph}-${i}`)}
-				<li>
-					{@render node(part, 1)}
-					{#if part.parts && part.parts.length > 0}
-						<ul class="level sub">
-							{#each part.parts as sub, j (`${sub.glyph}-${j}`)}
-								<li>{@render node(sub, 2)}</li>
-							{/each}
-						</ul>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	<div class="tree">
+		<span class="halo" aria-hidden="true"><span class="root" {lang}>{root}</span></span>
+		{#if parts.length > 0}
+			<ul class="level">
+				{#each parts as part, i (`${part.glyph}-${i}`)}
+					<li>
+						{@render node(part, 1)}
+						{#if part.parts && part.parts.length > 0}
+							<ul class="level sub">
+								{#each part.parts as sub, j (`${sub.glyph}-${j}`)}
+									<li>{@render node(sub, 2)}</li>
+								{/each}
+							</ul>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
 </div>
 
 <style>
+	/* A wide tree (群: seven parts in a row) scrolls inside its own box rather than widening the column and the
+	   page: wrapping the row would break the connector rails. contain: inline-size keeps the tree's width out of the
+	   column's sizing; .tree is at least the box wide (so a narrow tree stays centred) and as wide as its content
+	   (so a wide one scrolls from its first part, none cut off on the left). The padding keeps the focus ring in. */
 	.parts-tree {
+		overflow-x: auto;
+		contain: inline-size;
+	}
+	.tree {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		box-sizing: border-box;
+		width: max-content;
+		min-width: 100%;
+		padding: var(--space-1);
 	}
 	.halo {
 		display: grid;

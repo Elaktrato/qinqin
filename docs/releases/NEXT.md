@@ -34,6 +34,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Sources (German „Natürliche Stimme", Japanese 「自然な音声」). After **Empty cache** the note reads "The clip cache has been
   emptied." In Japanese, Settings → Sound and speaking's section is now 「自然な音声（サーバーで作成）」; in German, Say it's
   model label is „Vorlage · natürliche Stimme" and its privacy line says the server „erzeugt" the voice.
+- **Entry page: a wide parts tree widened the page.** A character with many parts (群) laid its parts out in one row
+  that ran past the column and made the whole page scroll sideways. The tree now scrolls inside its own box, with
+  its connector lines intact, and the page keeps its width on a desktop and a phone.
 - **Writing cards write the card's own character.** In a study session the writing pad no longer asks for the
   previous card's character when the next card had been prepared ahead (a regression from v0.12.0's faster card change).
 
