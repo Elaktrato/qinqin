@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #469 — PDFs in the Reader (contract 167)
+
+- **`POST /api/library/import` takes kind `pdf`** (`library/pdf.json`, `library/README.md` "A PDF"): the device reads
+  the PDF with pdf.js in a worker and sends `file` as JSON `{title, author, vertical, pages: [{page, label, text}]}`
+  (at most 2,000 pages, numbered from 1 in order); the PDF itself never reaches the server. One chapter per page with
+  text, titled `p. <label>`; `format` and `source` are `pdf`; `vertical` marks every chapter of a Japanese book
+  vertical. `import.json` lists the kind and its source.
+- **A chapter carries `page`** (`GET /api/library/books/{id}/chapters/{n}`): the PDF page it was read from, present
+  only for a PDF's chapters; a client treats a missing key as no page.
+
 ## #467 — reading the text of a photo for a lookup (contract 166)
 
 - **New folder `recognize/`**: `GET /api/recognize?workspace=` (what a read can use: the AI and the offline models,

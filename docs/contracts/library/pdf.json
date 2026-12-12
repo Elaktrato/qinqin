@@ -1,0 +1,154 @@
+{
+ "version": 1,
+ "rule": "library-import-pdf",
+ "_doc": "A PDF in the Reader (#469): the device reads the PDF (pdf.js in a worker) and sends its pages' text as JSON to POST /api/library/import with kind pdf; the PDF itself never leaves the device. limits: maxBytes is the most a PDF may weigh and maxPages the most pages it may have (both checked on the device before parsing, maxPages again on the server), parseSeconds the time the device gives the whole parse, labelMaxChars the longest page label kept. payload: what the device sends. pages: payload -> chapters (title, page, vertical, paragraphs as plain text) in a workspace of language. refused: payloads the server refuses, with the error code. reflow: lines of a page -> the paragraphs the device sends (lines joined into a paragraph unless a line is short or the next one is indented; spaces between CJK characters and before CJK punctuation dropped; vertical presentation forms folded). Decoded by server/internal/library/textimport/pdf_contract_test.go and apps/web/src/lib/features/reader/pdf/pdfText.contract.test.ts.",
+ "limits": {
+  "maxBytes": 20971520,
+  "maxPages": 2000,
+  "parseSeconds": 120,
+  "labelMaxChars": 20
+ },
+ "kind": "pdf",
+ "format": "pdf",
+ "source": "pdf",
+ "titlePrefix": "p. ",
+ "payload": {
+  "keys": ["title", "author", "vertical", "pages"],
+  "pageKeys": ["page", "label", "text"]
+ },
+ "pages": [
+  {
+   "name": "one chapter per page with text, titled by its label; the page's paragraphs are its lines",
+   "language": "zh",
+   "input": {
+    "title": "中文课本",
+    "author": "",
+    "vertical": false,
+    "pages": [
+     { "page": 1, "label": "1", "text": "第一课 你好\n你好！我在中国学习。\n我喝茶。" },
+     { "page": 2, "label": "2", "text": "我每天学习中文，早上喝茶，晚上看书。\n\n  你好，我们一起学习吧。  " }
+    ]
+   },
+   "wantTitle": "中文课本",
+   "want": [
+    { "title": "p. 1", "page": 1, "vertical": false, "paragraphs": ["第一课 你好", "你好！我在中国学习。", "我喝茶。"] },
+    { "title": "p. 2", "page": 2, "vertical": false, "paragraphs": ["我每天学习中文，早上喝茶，晚上看书。", "你好，我们一起学习吧。"] }
+   ]
+  },
+  {
+   "name": "a page without text is left out; the pages keep their numbers; a missing label is the number",
+   "language": "ja",
+   "input": {
+    "title": "",
+    "author": "山田",
+    "vertical": false,
+    "pages": [
+     { "page": 1, "label": "i", "text": "まえがき" },
+     { "page": 2, "label": "ii", "text": " \n " },
+     { "page": 5, "label": "", "text": "私は学校に行きます。" }
+    ]
+   },
+   "wantTitle": "まえがき",
+   "want": [
+    { "title": "p. i", "page": 1, "vertical": false, "paragraphs": ["まえがき"] },
+    { "title": "p. 5", "page": 5, "vertical": false, "paragraphs": ["私は学校に行きます。"] }
+   ]
+  },
+  {
+   "name": "vertical Japanese marks every chapter vertical",
+   "language": "ja",
+   "input": {
+    "title": "日本語の本",
+    "author": "",
+    "vertical": true,
+    "pages": [
+     { "page": 1, "label": "1", "text": "私は学校に行きます。\n水を飲みます。" },
+     { "page": 2, "label": "2", "text": "学生は本を読みます。" }
+    ]
+   },
+   "wantTitle": "日本語の本",
+   "want": [
+    { "title": "p. 1", "page": 1, "vertical": true, "paragraphs": ["私は学校に行きます。", "水を飲みます。"] },
+    { "title": "p. 2", "page": 2, "vertical": true, "paragraphs": ["学生は本を読みます。"] }
+   ]
+  },
+  {
+   "name": "vertical is Japanese only: a Chinese book stays horizontal",
+   "language": "zh",
+   "input": {
+    "title": "竖排",
+    "author": "",
+    "vertical": true,
+    "pages": [{ "page": 1, "label": "1", "text": "我们今天去学校。" }]
+   },
+   "wantTitle": "竖排",
+   "want": [{ "title": "p. 1", "page": 1, "vertical": false, "paragraphs": ["我们今天去学校。"] }]
+  },
+  {
+   "name": "a label is cleaned and cut at labelMaxChars; control characters go from the text",
+   "language": "zh",
+   "input": {
+    "title": "  长  标签 ",
+    "author": "",
+    "vertical": false,
+    "pages": [{ "page": 3, "label": " 附录\u0007 一二三四五六七八九十一二三四五六七八九十 ", "text": "水\u0007很\t好。" }]
+   },
+   "wantTitle": "长 标签",
+   "want": [{ "title": "p. 附录 一二三四五六七八九十一二三四五六七", "page": 3, "vertical": false, "paragraphs": ["水很 好。"] }]
+  }
+ ],
+ "refused": [
+  { "name": "not JSON", "raw": "%PDF-1.7\n", "error": "import_unsupported" },
+  { "name": "no pages", "raw": "{\"title\":\"x\",\"pages\":[]}", "error": "import_empty" },
+  { "name": "pages out of order", "raw": "{\"pages\":[{\"page\":2,\"label\":\"2\",\"text\":\"水\"},{\"page\":1,\"label\":\"1\",\"text\":\"山\"}]}", "error": "import_unsupported" },
+  { "name": "a page number below 1", "raw": "{\"pages\":[{\"page\":0,\"label\":\"0\",\"text\":\"水\"}]}", "error": "import_unsupported" },
+  { "name": "a page number over maxPages", "raw": "{\"pages\":[{\"page\":2001,\"label\":\"x\",\"text\":\"水\"}]}", "error": "too_large" },
+  { "name": "no Chinese or Japanese text", "raw": "{\"pages\":[{\"page\":1,\"label\":\"1\",\"text\":\"Hello\"}]}", "error": "import_empty" }
+ ],
+ "reflow": [
+  {
+   "name": "full lines join into one paragraph; a short line ends it",
+   "lines": [
+    { "text": "我每天学习中文，早上喝", "indent": false },
+    { "text": "茶，晚上看书。我在中国", "indent": false },
+    { "text": "学习了三年。", "indent": false },
+    { "text": "你好，我们一起学习吧。", "indent": true }
+   ],
+   "want": ["我每天学习中文，早上喝茶，晚上看书。我在中国学习了三年。", "你好，我们一起学习吧。"]
+  },
+  {
+   "name": "an indented line starts a paragraph even after a full line",
+   "lines": [
+    { "text": "私は学校に行きます。毎日", "indent": false },
+    { "text": "水を飲みます。", "indent": true }
+   ],
+   "want": ["私は学校に行きます。毎日", "水を飲みます。"]
+  },
+  {
+   "name": "spaces between CJK characters go, a space beside Latin text stays",
+   "lines": [{ "text": "你 好 ！ 我 学 习 Chinese  now 。", "indent": false }],
+   "want": ["你好！我学习 Chinese now。"]
+  },
+  {
+   "name": "vertical presentation forms fold to the usual characters",
+   "lines": [{ "text": "︵私︶は学校に行きます︒﹁水﹂︑", "indent": false }],
+   "want": ["（私）は学校に行きます。「水」、"]
+  },
+  {
+   "name": "a line ending a sentence that fills the line still joins the next one",
+   "lines": [
+    { "text": "学生は本を読みます。私は", "indent": false },
+    { "text": "水を飲みます。", "indent": false }
+   ],
+   "want": ["学生は本を読みます。私は水を飲みます。"]
+  },
+  {
+   "name": "empty lines are no paragraphs",
+   "lines": [
+    { "text": "  ", "indent": false },
+    { "text": "出口", "indent": false }
+   ],
+   "want": ["出口"]
+  }
+ ]
+}

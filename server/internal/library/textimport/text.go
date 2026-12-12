@@ -142,7 +142,7 @@ func split(c library.Chapter) []library.Chapter {
 		parts = append(parts, library.Chapter{Paragraphs: cur})
 	}
 	for i := range parts {
-		parts[i].Title = c.Title
+		parts[i].Title, parts[i].Vertical, parts[i].Page = c.Title, c.Vertical, c.Page
 		if i > 0 && c.Title != "" {
 			parts[i].Title = c.Title + " (" + strconv.Itoa(i+1) + ")"
 		}

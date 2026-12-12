@@ -41,6 +41,8 @@ const (
 	KindPaste = "paste"
 	KindFile  = "file"
 	KindURL   = "url"
+	// KindPDF is a PDF read on the device: its pages' text as JSON (#469, pdf.go).
+	KindPDF = "pdf"
 )
 
 // Format is what the input was read as.
@@ -53,6 +55,7 @@ const (
 	FormatVTT  Format = "vtt"
 	FormatASS  Format = "ass"
 	FormatHTML Format = "html"
+	FormatPDF  Format = "pdf"
 )
 
 var extensions = map[string]Format{
@@ -76,7 +79,7 @@ var (
 	ErrBlocked = errors.New("textimport: address blocked")
 	// ErrFetch: the page could not be fetched.
 	ErrFetch = errors.New("textimport: fetch failed")
-	// ErrBadKind: kind is not paste, file or url.
+	// ErrBadKind: kind is not paste, file, url or pdf.
 	ErrBadKind = errors.New("textimport: unknown kind")
 )
 
@@ -129,6 +132,8 @@ func (im Importer) Import(ctx context.Context, in Input) (Result, error) {
 		format = FormatText
 	case KindFile:
 		format = byName(in.Filename)
+	case KindPDF:
+		format = FormatPDF
 	case KindURL:
 		if im.Fetcher == nil {
 			return Result{}, ErrBlocked
@@ -162,6 +167,27 @@ func (im Importer) Import(ctx context.Context, in Input) (Result, error) {
 
 	var metaTitle string
 	switch format {
+	case FormatPDF:
+		var meta pdfMeta
+		res.Chapters, meta, err = pdfChapters(data)
+		if err != nil {
+			return Result{}, err
+		}
+		res.Encoding, res.Author, metaTitle = "UTF-8", meta.author, meta.title
+		if res.Detected, err = detectLanguage(allText(res.Chapters)); err != nil {
+			return Result{}, err
+		}
+		res.Language = in.WorkspaceLanguage
+		if res.Detected != "" {
+			res.Language = res.Detected
+		}
+		// Vertical text is Japanese only, as an epub's (reader/vertical.json).
+		for i := range res.Chapters {
+			res.Chapters[i].Vertical = meta.vertical && res.Language == "ja"
+		}
+		// A page's title is its label, never the book's: like a subtitle window's time.
+		res.Title = chooseTitle(in.Title, in.Kind, in.Filename, metaTitle, res.Chapters, true)
+		return res, nil
 	case FormatEpub:
 		meta, chs, err := epub.Parse(bytes.NewReader(data), int64(len(data)))
 		if err != nil {
@@ -219,7 +245,7 @@ func contentAgrees(kind string, f Format, data []byte) error {
 	switch t := intake.Sniff(data); {
 	case t != intake.TypeText && t != intake.TypeZip:
 		return ErrUnsupported
-	case kind == KindPaste && t != intake.TypeText:
+	case (kind == KindPaste || kind == KindPDF) && t != intake.TypeText:
 		return ErrUnsupported
 	case (f == FormatEpub) != (t == intake.TypeZip):
 		return ErrUnsupported
@@ -236,6 +262,8 @@ func sourceFor(kind string, f Format) string {
 		return "web"
 	case kind == KindPaste:
 		return "paste"
+	case kind == KindPDF:
+		return "pdf"
 	case f == FormatEpub:
 		return "upload"
 	case f == FormatSRT || f == FormatVTT || f == FormatASS:
@@ -383,7 +411,7 @@ func chooseTitle(confirmed, kind, filename, meta string, chs []library.Chapter, 
 	if t := cleanTitle(meta); t != "" {
 		return t
 	}
-	if kind == KindFile && filename != "" {
+	if (kind == KindFile || kind == KindPDF) && filename != "" {
 		base := path.Base(strings.ReplaceAll(filename, `\`, "/"))
 		if ext := path.Ext(base); ext != "" && len(ext) < len(base) {
 			base = strings.TrimSuffix(base, ext)
