@@ -8,7 +8,7 @@
 	import { setDevicePort } from '#lib/reminders/device/port.ts';
 	import { shellPort } from '#lib/reminders/device/shellPort.ts';
 	import { catalogueLanguage, getLanguage, t } from '#lib/i18n/index.ts';
-	import { followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
+	import { browserLanguages, followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
 	import FirstWorkspace from '#lib/starter/FirstWorkspace.svelte';
@@ -260,7 +260,7 @@
 					running: getLanguage(),
 					storage,
 					session: app.deps.session(),
-					browser: typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]),
+					browser: browserLanguages(),
 					catalogue: catalogueLanguage,
 					reload: reloadPage,
 					remembered: current === null ? rememberedWorkspace(storage) : null

@@ -28,6 +28,8 @@ const ALLOWED: Record<string, string> = {
 	'lib/i18n/index.ts:fmtLocale': 'the formatting locale of that language, the same way',
 	'lib/i18n/interfaceLanguage.ts:startedByReload':
 		"whether this page load is the start a language reload caused: set by the root layout's load, used up by its first language check (#484), no user data",
+	'lib/i18n/interfaceLanguage.ts:startBrowser':
+		"the browser's languages as this page load's start read them (#549): the browser's, no user data, a new page load reads them again",
 	'lib/i18n/index.ts:warned': 'missing-key warnings already logged: catalogue keys, no user data',
 	'lib/i18n/format.ts:cache': 'Intl formatters by locale and options',
 	'lib/i18n/message.ts:parsedCache': 'parsed catalogue messages',
