@@ -35,9 +35,13 @@ test:
 quick:
 	scripts/quick.sh
 
-# The race detector (#410): every Go test with -race. CI's go job runs this instead of plain `go test`.
+# The race detector (#410): every Go test with -race. CI's go job runs this instead of plain `go test`. Under -race
+# the SQLite engine (modernc.org/sqlite, pure Go) is instrumented too, so the test binaries that import whole
+# dictionaries take far longer than go test's default 10 minutes: internal/offlinedict's size test of the real
+# CC-CEDICT, JMdict and KANJIDIC2 about 35 minutes on 4 cores, internal/api about 20. The race run has a budget of its
+# own, which only stops a hung binary; plain `go test` (make test) keeps the default.
 test-race:
-	cd server && go test -race ./...
+	cd server && go test -race -timeout 60m ./...
 
 lint: lint-web lint-go
 	scripts/check-archives.sh

@@ -76,7 +76,7 @@ its own (`make help` lists them). `make quick` is the one target CI does not run
 | `make install` | `npm ci` in `apps/web`, `apps/android` and `scripts/fonts` |
 | `make test` | `node --test scripts/*.test.mjs`, the web and Android unit tests (`npm test`), the font pack script test, `go test ./...` |
 | `make quick` | `scripts/quick.sh`: for the files changed against `origin/develop` (committed, uncommitted and new), `npx vitest related --run` on the changed `apps/web` files, `go vet` and `go test` for the packages holding a changed `.go` file, `node --test` for the changed `scripts/*.test.mjs` and the test beside each changed `scripts/*.mjs`; it says what it skipped (`QUICK_BASE=<ref>` compares with another ref) |
-| `make test-race` | `go test -race ./...` (CI's `go` job runs it in place of a plain `go test`) |
+| `make test-race` | `go test -race -timeout 60m ./...` (CI's `go` job runs it in place of a plain `go test`; under the race detector the pure-Go SQLite engine is instrumented too, so the binaries that import whole dictionaries take far longer than the default 10 minutes: about 40 minutes in all) |
 | `make lint` | `scripts/check-archives.sh`, `make lint-web` and `make lint-go` |
 | `make lint-web` | `make format-check`, `npm run check` in `apps/web` and `apps/android`, ESLint with no warnings allowed on `apps/web` and `apps/extension` (apps/web's install) and on `apps/android` |
 | `make lint-go` | `go mod verify`, `go vet ./...`, the toolchain's `gofmt -l` (fails on any file it lists), golangci-lint at the pinned version (`go run`, built with the toolchain of `server/go.mod`) |

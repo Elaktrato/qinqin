@@ -133,7 +133,9 @@ type testHooks struct {
 	routes      []route
 	social      map[string]bool
 	storageDone chan struct{} // receives once per finished storage scan
-	healthDone  chan string   // receives a repair's name when it ends
+	// readNextBudget is how long one read-next request counts; 0: readnext.DefaultBudget.
+	readNextBudget time.Duration
+	healthDone     chan string // receives a repair's name when it ends
 	// healthDial replaces the post-quantum check's connection to the public
 	// address; nil: the network guard's dialer.
 	healthDial func(ctx context.Context, network, addr string) (net.Conn, error)
