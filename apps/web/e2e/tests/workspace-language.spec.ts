@@ -169,3 +169,21 @@ test.describe('#484: a phone in Japanese, an account in Japanese', () => {
 		await expectInterface(page, 'ja');
 	});
 });
+
+// #549: Chromium reports its own languages (en-US) to a page while it is being left, not the ones Playwright's locale
+// emulates. A page left as soon as it showed Japanese could still be following the account's language (`me` and the
+// workspace list arriving late): it mirrored English for the next start and set the language-reload marker, so the
+// next page started in English and, when it was a reload, stayed in English (the boot-retry spec's flake, CI run
+// 49006734621). A page load now decides with the browser languages its start read.
+test.describe('#549: a browser in Japanese and an account that follows it', () => {
+	test.use({ locale: 'ja-JP', serviceWorkers: 'block' });
+
+	test('pages left as soon as they show Japanese start the next page in Japanese too', async ({ page }) => {
+		for (const path of ['/stats', '/practice', '/sources']) {
+			await page.goto(path);
+			await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+			await page.reload();
+			await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+		}
+	});
+});

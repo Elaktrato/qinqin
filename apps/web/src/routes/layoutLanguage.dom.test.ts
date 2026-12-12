@@ -33,7 +33,12 @@ import type { Workspace } from '#lib/api/types.ts';
 import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
 import { contextOf } from '#lib/context/context.ts';
 import { EventLog } from '#lib/events/index.ts';
-import { RELOAD_MARKER_KEY, workspaceMirrorKey } from '#lib/i18n/interfaceLanguage.ts';
+import {
+	RELOAD_MARKER_KEY,
+	browserLanguages,
+	forgetBrowserLanguages,
+	workspaceMirrorKey
+} from '#lib/i18n/interfaceLanguage.ts';
 import { fakeDeps } from '#lib/testing/context.ts';
 import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Layout from './+layout.svelte';
@@ -56,6 +61,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+	forgetBrowserLanguages();
 	cleanup();
 	app?.dispose();
 	vi.clearAllMocks();
@@ -138,5 +144,23 @@ describe("the layout follows the current workspace's interface language (#297)",
 		await waitFor(() => expect(reloadPage).toHaveBeenCalledTimes(1));
 		expect(localStorage.getItem('qq.interfaceLanguage')).toBe('xx');
 		expect(localStorage.getItem(workspaceMirrorKey(1))).toBeNull();
+	});
+
+	// #549: Chromium reports the browser's own languages to a page that is being left, not the ones an emulated
+	// locale gives it (Playwright's `locale`); a follow that ran there mirrored English for a Japanese browser and
+	// set the reload marker, so the next page started in English and, after a reload, stayed in it.
+	it('browser languages reported after the start change nothing: the start decided with its own', async () => {
+		browserLanguages(); // the root layout's load: the browser reads en-US
+		const reported = vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['xx']);
+		try {
+			mount({ workspaces: [ws(1)] });
+			await loaded();
+			await new Promise((r) => setTimeout(r, 20));
+			expect(reloadPage).not.toHaveBeenCalled();
+			expect(localStorage.getItem('qq.interfaceLanguage')).toBe('en');
+			expect(sessionStorage.getItem(RELOAD_MARKER_KEY)).toBeNull();
+		} finally {
+			reported.mockRestore();
+		}
 	});
 });

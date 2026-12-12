@@ -74,6 +74,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Two-factor, Settings → AI, the web push and authenticator errors) no longer name `QINQIN_SECRET`. They say the
   server is not set up for the feature and to ask the administrator. Server admin pages, the server log and
   `qinqin secret` still name it; Server admin → Health says whether it is missing or invalid.
+- **Interface language (#549):** a page load keeps to the browser languages it started with. A page that was being left
+  could still follow the account's language with the languages the browser reported then, and under an emulated
+  locale (the e2e suite's Japanese browser) it saved English for the next start, which then opened in English. A change
+  of the browser's languages now applies from the next page load.
 
 ## Dependencies
 

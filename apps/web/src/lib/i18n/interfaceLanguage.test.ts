@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	MIRROR_KEY,
 	applyDocumentLanguage,
+	browserLanguages,
 	followInterfaceLanguage,
+	forgetBrowserLanguages,
 	readMirror,
 	resolveInterfaceLanguage,
 	startupLanguage,
@@ -49,6 +51,24 @@ describe('resolveInterfaceLanguage', () => {
 		expect(resolveInterfaceLanguage('', ['en-US'])).toBe('en');
 		// A tag no catalogue supports negotiates like any candidate (today: en).
 		expect(resolveInterfaceLanguage('zh-Hant', [])).toBe('en');
+	});
+});
+
+// #549: Chromium reports the browser's own languages to a page that is being left, not the ones an emulated locale
+// gives it; a late follow there mirrored English for a Japanese browser. The start's languages hold for the page load.
+describe("browserLanguages: the browser's languages as the start read them", () => {
+	afterEach(() => forgetBrowserLanguages());
+
+	it('later reads give the languages of the first, whatever the browser reports since', () => {
+		const nav = { languages: ['ja-JP'] as readonly string[], language: 'ja-JP' };
+		expect(browserLanguages(nav)).toEqual(['ja-JP']);
+		nav.languages = ['en-US'];
+		nav.language = 'en-US';
+		expect(browserLanguages(nav)).toEqual(['ja-JP']);
+	});
+
+	it('navigator.language when the browser has no list', () => {
+		expect(browserLanguages({ language: 'de-DE' } as Navigator)).toEqual(['de-DE']);
 	});
 });
 

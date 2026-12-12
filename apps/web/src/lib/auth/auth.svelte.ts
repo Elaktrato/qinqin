@@ -4,7 +4,7 @@
 // goes, or when another user signs in under this tab.
 
 import { UserError } from '#lib/api/userError.ts';
-import { resolveInterfaceLanguage, writeMirror } from '#lib/i18n/interfaceLanguage.ts';
+import { browserLanguages, resolveInterfaceLanguage, writeMirror } from '#lib/i18n/interfaceLanguage.ts';
 import { hasSession, stepFor, type LoginStep, type MfaChallenge } from '#lib/account/loginFlow.ts';
 import { emailLoginVerify, mfaStep, type LoginBody } from '#lib/api/mfa.ts';
 import { cleanupPartitions, ownPartition } from '#lib/pwa/partitions.ts';
@@ -362,8 +362,7 @@ export class Auth {
 	 * another language is decided once the workspace is known too (routes/+layout.svelte, followInterfaceLanguage).
 	 */
 	#followAccountLanguage(me: User): void {
-		const browser = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
-		writeMirror(this.#deps.local(), resolveInterfaceLanguage(me.interfaceLanguage ?? '', browser));
+		writeMirror(this.#deps.local(), resolveInterfaceLanguage(me.interfaceLanguage ?? '', browserLanguages()));
 	}
 }
 
