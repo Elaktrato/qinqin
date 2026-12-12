@@ -1782,7 +1782,6 @@
 	"journal.list.chars": "A journal row's length, after its status.",
 	"journal.list.count": "The count line under the journal entries.",
 	"journal.list.entries": "Accessible name of the list of journal entries.",
-	"journal.list.idea": "Journal list section heading over the ideas for today's entry.",
 	"journal.list.photo": "Journal list row: turn a photo of a handwritten page into an entry.",
 	"journal.list.talk": "Journal list row: a conversation with the AI about a topic, in the studied language.",
 	"journal.list.write": "Journal list primary button: start a new entry.",

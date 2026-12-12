@@ -51,6 +51,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Words get the same rows (Pinyin, Bopomofo, Kana). Values in Japanese or Chinese script are joined with 、, pinyin
   and romaji with a comma; each pinyin value keeps its play button, a romanisation hidden in Settings has no row,
   and on a phone a long row wraps between values, never inside one.
+- **Journal: "Ideas for today" once.** On a computer the journal list showed "Today's idea" and an "Ideas for today"
+  link above Write today's entry as well as the Ideas for today margin beside it. The margin is now the one place
+  for ideas there; on a phone the entries column keeps only the "Ideas for today" link, which opens the ideas
+  sheet. With AI off on the server, the disabled Get ideas is described by the note under it for screen readers.
 
 ## Dependencies
 

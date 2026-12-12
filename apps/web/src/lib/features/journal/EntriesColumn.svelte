@@ -1,12 +1,13 @@
 <script lang="ts">
-	// The journal's entries column (#103; #362 JournalList board): Today's idea (the ideas on demand: an AI call only
-	// when asked), Write today's entry (the view's primary on the list), Talk it through and From a photo of a page,
-	// then the entries as dated rows (DateMark, the title, the status from the stored review and the length), the
-	// count line and the settings. The list is the cached per-workspace store.
+	// The journal's entries column (#103; #362 JournalList board): Ideas for today (on the phone only: it opens the
+	// ideas sheet; from 45rem on the ideas are the margin beside this column, so a second way there only repeated
+	// them), Write today's entry (the view's primary on the list), Talk it through and From a photo of a page, then
+	// the entries as dated rows (DateMark, the title, the status from the stored review and the length), the count
+	// line and the settings. The list is the cached per-workspace store.
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { onMount } from 'svelte';
-	import { Button, DateMark, Icon, IconButton, Row, SectionHeading } from '#lib/ui/index.ts';
+	import { Button, DateMark, Icon, IconButton, Row } from '#lib/ui/index.ts';
 	import { photoObjectUrl } from './api';
 	import { entryLabel } from './entryLabel';
 	import { entryStatus, entryStatusLabel } from './entryStatus';
@@ -29,7 +30,8 @@
 		language: string;
 		currentId?: string | null;
 		primaryNew?: boolean;
-		onideas: () => void;
+		/** Opens the ideas sheet; without it (beside an open entry) the column offers no ideas link. */
+		onideas?: () => void;
 	} = $props();
 
 	const store = $derived(journalEntriesFor(session.caches.journalEntries, workspaceId));
@@ -64,11 +66,12 @@
 </script>
 
 <div class="column">
-	<section class="idea" aria-labelledby="idea-heading">
-		<SectionHeading id="idea-heading" text={t('journal.list.idea')} />
-		<button type="button" class="ideas" onclick={onideas}>{t('journal.list.ideasToday')}</button>
+	<div class="idea">
+		{#if onideas}
+			<button type="button" class="ideas" onclick={onideas}>{t('journal.list.ideasToday')}</button>
+		{/if}
 		<Button variant={primaryNew ? 'primary' : 'secondary'} wide href={journalHref({ view: 'new' })}>{t('journal.list.write')}</Button>
-	</section>
+	</div>
 
 	<ul class="ways">
 		<li>
@@ -126,10 +129,6 @@
 		display: grid;
 		gap: var(--space-2);
 	}
-	/* The gap and the heading's margin make its 1rem step to the content. */
-	.idea > :global(.section-heading) {
-		margin-bottom: var(--space-2);
-	}
 	.ways,
 	.entries {
 		margin: 0;
@@ -165,6 +164,12 @@
 	.ideas:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
+	}
+	/* The desktop frame (#99, frame/breakpoint.ts: 720px = 45rem) shows the ideas in the margin beside the list. */
+	@media (min-width: 45rem) {
+		.ideas {
+			display: none;
+		}
 	}
 	.foot {
 		display: flex;

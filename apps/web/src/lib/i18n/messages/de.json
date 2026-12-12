@@ -4152,7 +4152,6 @@
 	"journal.list.count": "{count, plural, one {# Eintrag} other {# Einträge}}",
 	"journal.list.empty": "Noch keine Einträge. Schreib ein paar Zeilen in der Sprache, die du lernst; die KI kann Korrekturen unterstreichen, wenn du auf Durchsehen tippst.",
 	"journal.list.entries": "Einträge",
-	"journal.list.idea": "Idee für heute",
 	"journal.list.ideasToday": "Ideen für heute",
 	"journal.list.loadFailed": "Deine Einträge ließen sich nicht laden. Versuch es noch einmal.",
 	"journal.list.loading": "Einträge werden geladen…",
