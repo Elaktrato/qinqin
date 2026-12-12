@@ -1,9 +1,27 @@
 // The emulator driver's recovery from an unplanned activity relaunch (the flake of #35/#37): counting "App destroyed"
 // lines of the shell's logcat, and retrying a step once after the page's DevTools target died with a relaunch.
 import { describe, expect, it, vi } from 'vitest';
-import { RelaunchCounter, looksDead, pickTarget, withRecovery } from './recover.mjs';
+import { RelaunchCounter, SHELL_RETRY, looksDead, pickTarget, withRecovery } from './recover.mjs';
 
 describe('RelaunchCounter', () => {
+	it('with SHELL_RETRY counts the shell\'s first-page retries and nothing else', () => {
+		const c = new RelaunchCounter(SHELL_RETRY);
+		c.feed(
+			[
+				'12-09 09:37:15.490 I/qinqin-shell( 4675): offline retry (error -1)',
+				'12-09 09:37:15.490 D/Capacitor( 4675): App destroyed',
+				'12-09 09:37:15.491 I/qinqin-shell( 4675): something else',
+				'12-09 09:37:15.492 I/other( 4675): offline retry (error -1)',
+				'12-09 09:37:16.000 I/qinqin-shell(12345): offline retry (error -6)',
+				''
+			].join('\n')
+		);
+		expect(c.count).toBe(2);
+		const d = new RelaunchCounter();
+		d.feed('12-09 09:37:15.490 I/qinqin-shell( 4675): offline retry (error -1)\n');
+		expect(d.count).toBe(0);
+	});
+
 	it('counts the Capacitor "App destroyed" lines and nothing else', () => {
 		const c = new RelaunchCounter();
 		c.feed(

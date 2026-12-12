@@ -26,6 +26,10 @@ Fixtures:
   `parse` (`value` → the order read), `write` (`stored` + `order` → the row written), `apply` (the server's list +
   the order → the list shown), `move` and `moveTo` (one place up or down, or to an index → the order written) (web:
   `lib/workspace/order.test.ts`; Go: `cmd/qinqin/core_rows_test.go`).
+- `home-prompts.json` — the user-global row `home-prompts` (a keyed row, `keyed/`): `row` (an example), `snoozeDays`,
+  `parse` (`value` → the stamps read), `write` (`stored` + `change` → the row written), `snooze` (is the level-check
+  offer snoozed for a language at `now`) and `card` (which unseen milestones Home's card may name) (web:
+  `lib/home/homePrompts.test.ts`; Go: `cmd/qinqin/core_rows_test.go`).
 - `dictionary-prefs.json` — the workspace-settings keys `dictionaryOrder`, `dictionaryNames` and
   `lookupHiddenDictionaries` (#397, below): `parseOrder`, `parseNames`, `parseLookupHidden`, `label` (the name shown),
   `namePatch`, `rank` and `moveTo` (Settings → Dictionaries), `lookup` (the reader popup and hover lookup) and `entry`
@@ -73,6 +77,7 @@ collection). Keys in use:
 | `readNext` | object `{target: integer}` | `target` 95; a finite number is rounded half up and clamped to 90–98, anything else is 95; see `readnext/target.json` | `features/reader/readNext/target.ts` | the Read next section of the library (#183, by merge patch) |
 | `readAloud` | object `{rate: number, shadowing: boolean}` | `rate` 0.9, snapped to the nearest of 0.6, 0.75, 0.9, 1, 1.25 (anything but a finite number is 0.9); `shadowing` false (anything but a boolean), member by member; see `reader/read-aloud.json` | `features/reader/readAloud.ts` | the reader's read-aloud bar (#232, a member at a time, by merge patch) |
 | `aiVoice` | object `{enabled: boolean, provider: string, model: string, voice: string, speed: number}` | `enabled` false (anything but `true`; the owner's "off by default"), `provider`/`model`/`voice` `""` (anything but a string; trimmed; over 200 characters reads as `""`), `speed` 1 snapped to the nearest of 0.75, 0.9, 1, 1.25 (ties to the slower; anything but a finite number is 1), member by member; on = enabled with a provider; see `audio/ai-voice.json` | `audio/aiVoice.ts` | Settings > Workspaces > Audio > AI voice (#301, a member at a time, by merge patch) |
+| `naturalVoice` | string `"female"`, `"male"` or `"off"` | `"female"` (anything else); `"off"` is "Device voice only"; see `speech/README.md` | `audio/settings.ts` | Settings > Workspaces > Audio > Natural voice (from the server), shown only when the server offers it for the workspace's language |
 
 Readers ignore keys they do not know, and a writer never removes them: clients change settings only by a
 **merge patch**, never by writing the whole object. A restore remaps the dictionary ids of `hiddenDictionaries`, `dictionaryOrder`, `lookupHiddenDictionaries` and
@@ -300,6 +305,29 @@ Ruling: Android reads and writes `workspace-order` the same way — cost: none.
 
 Ruling: Android reads and writes `nav-layout` the same way (its phone frame follows `phone` and `bar`; lenient
 read, unknown keys kept, re-read before write) — cost: none.
+
+**`home-prompts`** (owner request 2026-12-08) — `{"version": 1, "levelCheck": {"zh": "2026-12-08T09:30:00.000Z"},
+"milestonesHiddenAt": "2026-12-08T09:30:00.000Z"}`: when the person last dismissed Home's two prompts. No row = never.
+
+- `levelCheck`: workspace language → when the level-check offer's "Not now" was chosen. The offer stays away for
+  **30 days** (`snoozeDays`) in every workspace of that language, on every device; a stamp ahead of the clock (another
+  device) counts as now-or-later and snoozes too. Another language's check is offered on its own.
+- `milestonesHiddenAt`: when the milestones card's "Hide" was chosen, in any workspace. Home's card names only unseen
+  milestones reached after it (`milestones/README.md`, "What is shown").
+- Read (`parseHomePrompts`): an object with an integer `version` ≥ 1 (a newer version is read leniently); a stamp is
+  a non-empty string that parses as a date (RFC 3339), anything else is no stamp; `levelCheck` members with an empty
+  language drop.
+- Write (`withHomePrompts`): the stored object with the changed stamps, **never moving a stamp back** (the later of
+  stored and new wins), every other key kept, `version` kept when it is an integer ≥ 1, else 1; re-read before write.
+- The web also keeps the last known row on the device (localStorage `qinqin.homePrompts.<userId>`): a dismissal lands
+  there first and the next successful read writes what the row lacks back into it.
+- The server stores it like any user-global keyed row (no code of its own); it syncs and a restore brings it back.
+
+Ruling: one synced row, not localStorage per workspace (the old level-check key `qinqin.levelcheck.dismissed.<id>`,
+read once more and turned into a snooze) — a dismissal must hold across workspaces and devices — cost: one more row
+per user, holding only time stamps and language codes the server never reads.
+
+Ruling: Android reads and writes `home-prompts` the same way — cost: none.
 
 **`appearance`** — the person's theme, accent and adjustments: a third user-global keyed row, specified
 with the themes in [`themes/README.md`](../themes/README.md) ("The `appearance` row", fixture `themes/appearance.json`).

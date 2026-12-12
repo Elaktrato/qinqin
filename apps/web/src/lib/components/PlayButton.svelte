@@ -29,9 +29,12 @@
 	let playing = $state(false);
 	let mine = false;
 
-	// The AI voice of the workspace (#301) speaks where there is no clip, before the device voice.
+	// The AI voice of the workspace (#301) speaks where there is no clip, before the device voice; then the server's
+	// natural voice (docs/contracts/speech/): a play tries it whenever it may (lib/audio/player.ts), and a button shows
+	// for it without a device voice once the session knows the server speaks the language.
 	const ai = $derived(session.aiVoice.on);
-	const view = $derived(buttonState({ clips, speakText, deviceVoice, voiceAvailable, ai }));
+	const natural = $derived(session.naturalVoice.usable(lang));
+	const view = $derived(buttonState({ clips, speakText, deviceVoice, voiceAvailable, ai, natural }));
 
 	// Fetch the clip as soon as the button exists, so a tap can start the audio in
 	// the same tick (iOS Safari only plays inside the user's tap); until it has
@@ -65,7 +68,7 @@
 		mine = true;
 		playing = true;
 		try {
-			await activate(player, { clips, speakText, deviceVoice, ai }, lang);
+			await activate(player, { clips, speakText, deviceVoice, ai, natural }, lang);
 		} finally {
 			playing = false;
 		}

@@ -95,6 +95,17 @@ describe('the roadmap model (#222)', () => {
 		expect(r.sections[1].units[1].milestones).toEqual([]);
 	});
 
+	it('a section titled with its level name shows the level once (no "≈ N5 · ≈ N5")', () => {
+		expect(map([]).sections.map((s) => s.levelName)).toEqual([null, '1', '2']);
+		const named = { ...course, sections: course.sections.map((s) => (s.levelName === null ? s : { ...s, title: { en: s.levelName } })) };
+		const r = roadmap(named, courseState(named, { courseEvents: [], known: [] }));
+		expect(r.sections.map((s) => [s.title, s.levelName])).toEqual([
+			['Start', null],
+			['1', null],
+			['2', null]
+		]);
+	});
+
 	it('titleText picks the interface language, else English', () => {
 		expect(titleText({ en: 'Hello', de: 'Hallo' }, 'de')).toBe('Hallo');
 		expect(titleText({ en: 'Hello' }, 'ja')).toBe('Hello');

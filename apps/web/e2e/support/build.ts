@@ -71,6 +71,21 @@ export function buildBinary(work: string): string {
 }
 
 /**
+ * buildSpeechFake builds the test-only speech engine (server/cmd/qinqin-speech-fake, plan
+ * 2026-12-09-kokoro-speech-pack.md task F3): it speaks the sidecar's protocol and answers every synth with a 0.5 s
+ * sine, so the natural voice's specs run without a model. Nothing is embedded, so it builds from server/ in place.
+ */
+export function buildSpeechFake(work: string): string {
+	const bin = join(work, 'qinqin-speech-fake');
+	execFileSync('go', ['build', '-trimpath', '-o', bin, './cmd/qinqin-speech-fake'], {
+		cwd: join(repoRoot, 'server'),
+		stdio: 'inherit',
+		env: { ...process.env, CGO_ENABLED: '0', GOFLAGS: '-buildvcs=false' }
+	});
+	return bin;
+}
+
+/**
  * A throw-away secret per test process: it seals the fake AI keys the
  * conversation spec stores, on a server that is deleted with the run.
  */

@@ -5,7 +5,7 @@
 
 # Web: the SvelteKit SPA. adapter-static emits build/index.html plus hashed
 # assets; the Go builder embeds that directory into the binary.
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS web
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
 WORKDIR /src/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci
@@ -20,9 +20,9 @@ RUN node /src/scripts/prepare-strokes-pack.mjs --out /out/strokes/hanzi-writer-s
 COPY apps/web/ ./
 RUN npm run build
 
-# Builder: Go >= 1.27.4 is required (server/go.mod). Pure Go, no CGO,
+# Builder: Go >= 1.27.5 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
@@ -110,6 +110,33 @@ RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
 RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
 
+# Speech engine (the natural voice): the qinqin-speech sidecar (speech-engine/, MIT), built on the runtime's own pinned
+# Alpine with Alpine's Rust 1.100.1 and checked against Alpine's ONNX Runtime 1.30 headers (onnxruntime-dev). The
+# binary links no ONNX Runtime: it loads the runtime package's libonnxruntime.so.1 when it starts, and the `ort` crate
+# is built without its download-binaries feature (no prebuilt library is fetched; speech-engine/tests/features.rs).
+# Crates come from crates.io as Cargo.lock pins them (--locked). /out/licenses gets the sidecar's licence,
+# THIRD-PARTY.md (every crate with its licence text, scripts/speech-third-party.mjs) and, in alpine/, the licence texts
+# of Alpine's onnxruntime and the libraries it pulls in (Alpine's packages install none; committed in
+# speech-engine/licences/alpine, utf8_range's MIT text among them; abseil-cpp's is the Apache-2.0 text; the notices of
+# the code protobuf bundles also come from Alpine's own `protoc --notices`). --build-arg WITH_SPEECH=0 skips the build; /out then
+# stays empty.
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS speech
+ARG WITH_SPEECH=1
+WORKDIR /src/speech-engine
+COPY speech-engine/ ./
+COPY server/internal/fetchpack/licences/APACHE-2.0.txt /src/licences/APACHE-2.0.txt
+RUN mkdir -p /out && if [ "$WITH_SPEECH" = "1" ]; then \
+      apk add --no-cache rust cargo onnxruntime-dev \
+      && { rustc --version | grep -q '^rustc 1\.100\.1 ' || { echo "expected Alpine's rustc 1.100.1, got: $(rustc --version)"; exit 1; }; } \
+      && cargo build --locked --release \
+      && install -D -m 0755 target/release/qinqin-speech /out/qinqin-speech \
+      && { /out/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.' || { echo "ONNX Runtime 1.30 did not load"; exit 1; }; } \
+      && mkdir -p /out/licenses && cp LICENSE THIRD-PARTY.md /out/licenses/ \
+      && cp -R licences/alpine /out/licenses/alpine \
+      && cp /src/licences/APACHE-2.0.txt /out/licenses/alpine/abseil-cpp-LICENSE.txt \
+      && protoc --notices > /out/licenses/alpine/protobuf-NOTICES.txt; \
+    fi
+
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
 FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 # The runtime takes the Alpine security fixes released since the pinned base digest was built (#327); the
@@ -136,6 +163,21 @@ RUN --mount=type=bind,from=tessdata,source=/out,target=/tmp/tessdata-vert \
       && cp /tmp/tessdata-vert/jpn_vert.traineddata "$dir/" \
       && mkdir -p /usr/share/licenses/tessdata-jpn_vert && cp /tmp/tessdata-vert/LICENSE /usr/share/licenses/tessdata-jpn_vert/ \
       && tesseract --list-langs 2>&1 | grep -qx jpn_vert; \
+    fi
+# The speech engine for the natural voice (Kokoro speech packs): Alpine's onnxruntime (MIT; with abseil-cpp,
+# Apache-2.0, protobuf and re2, BSD-3-Clause; libgcc, libstdc++ and icu come with Tesseract already) and the
+# qinqin-speech binary from the speech stage, where the server looks for it (QINQIN_SPEECH_ENGINE's default), with its
+# licence texts in /usr/share/licenses/qinqin-speech. It is inert until an administrator installs a speech pack and
+# turns the voice on: no process runs and no port opens. About 58 MB with the OCR packages (69 MB without); CI's image
+# scan (security.yml) covers it, since that build keeps this default. --build-arg WITH_SPEECH=0 leaves it out, and the
+# natural voice is then hidden. Unpinned packages, as with Tesseract above.
+ARG WITH_SPEECH=1
+RUN --mount=type=bind,from=speech,source=/out,target=/tmp/speech \
+    if [ "$WITH_SPEECH" = "1" ]; then \
+      apk add --no-cache onnxruntime \
+      && install -D -m 0755 /tmp/speech/qinqin-speech /usr/libexec/qinqin/qinqin-speech \
+      && mkdir -p /usr/share/licenses/qinqin-speech && cp -R /tmp/speech/licenses/. /usr/share/licenses/qinqin-speech/ \
+      && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.'; \
     fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
 COPY --from=build /out/licenses /usr/share/licenses/qinqin-go

@@ -3,6 +3,7 @@
 
 import { t } from '#lib/i18n/index.ts';
 import { keyParts } from './keys';
+import type { ShortcutDef } from './registry';
 
 export interface KeyLabel {
 	/** What is shown. */
@@ -51,6 +52,12 @@ export function keyLabel(key: string, apple: boolean = isAppleDevice()): KeyLabe
 	if (shift) mods.push(apple ? { text: '⇧', spoken: t('app.shortcuts.key.shift') } : { text: t('app.shortcuts.key.shift'), spoken: t('app.shortcuts.key.shift') });
 	const all = [...mods, b];
 	return { text: all.map((p) => p.text).join(apple ? '' : '+'), spoken: all.map((p) => p.spoken).join(' ') };
+}
+
+/** fieldKeyLabel: the key that works inside a text field (Alt plus the first key) for a shortcut with that variant. */
+export function fieldKeyLabel(def: ShortcutDef, keys: readonly string[]): KeyLabel | null {
+	if (def.field !== 'alt' || keys.length === 0) return null;
+	return keyLabel(keys[0].startsWith('Alt+') ? keys[0] : `Alt+${keys[0]}`);
 }
 
 /**

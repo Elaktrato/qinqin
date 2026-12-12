@@ -15,6 +15,7 @@ vi.mock('#lib/writing/strokeData.ts', () => ({
 import WritingCard from './WritingCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
 import padSource from './WritingPad.svelte?raw';
+import source from './WritingCard.svelte?raw';
 import { loadStrokeData } from '#lib/writing/strokeData.ts';
 
 let ctx: TestContext = testContext();
@@ -78,6 +79,26 @@ describe('WritingCard on the open page (#101)', () => {
 		expect(answer.textContent).toContain('The character is 你.');
 	});
 
+	it('the Hint button and the character dots share one row above the pad, so the pad gets the height (#486)', async () => {
+		const props = { item, entry, chars: ['你', '好'], done: false, onDone: vi.fn() };
+		render(CardHarness, { props: { card: WritingCard, cardProps: props, kindLabel: 'Write', hintPlan: { always: [], onRequest: ['reading'] } }, context: ctx.context });
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		const hint = screen.getByRole('button', { name: 'Hint' });
+		const dots = screen.getByRole('list', { name: 'Characters' });
+		const row = hint.closest('.work-head');
+		expect(row).not.toBeNull();
+		expect(dots.closest('.work-head')).toBe(row);
+		const pad = document.querySelector('.pad-wrap')!;
+		expect(row!.compareDocumentPosition(pad) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(source).toMatch(/\.work-head\s*\{[^}]*display:\s*flex/);
+		// The readings table costs a row per reading system: the writing face tightens its gaps instead (#486, CI's
+		// writing-pad.spec: the pad shrank to 169 px on a 360 × 740 phone with the table at full spacing).
+		expect(source).toMatch(/:global\(\.fc\.fc:has\(\.pad-wrap\)\)\s*\{[^}]*gap:\s*var\(--space-2\)/);
+		expect(source).toMatch(/\.face-prompt\.face-prompt\)\s*\{[^}]*gap:\s*var\(--space-1\)/);
+		// The pad refits when the face's tags change size (lib/writing/padSize.ts `watch`).
+		expect(source).toMatch(/watch:\s*\(node: HTMLElement\) => \[node\.closest\('\.study-face'\)\?\.querySelector\('\.face-head'\)\]/);
+	});
+
 	it('the stroke hint is a secondary button in the work area', async () => {
 		await setup();
 		const hint = screen.getByRole('button', { name: 'Next stroke hint' });
@@ -128,5 +149,25 @@ describe('WritingCard without stroke data (#101, prep-run item 2)', () => {
 		vi.mocked(loadStrokeData).mockReturnValueOnce(new Promise(() => {}));
 		render(CardHarness, { props: { card: WritingCard, cardProps: { item, entry, chars: ['你'], done: false, onDone: vi.fn() } }, context: ctx.context });
 		expect(screen.queryByRole('button', { name: 'Show strokes' })).toBeNull();
+	});
+});
+
+// #503: the prompt's meaning follows the card workspace's dictionary order and leaves its hidden dictionaries out.
+describe('WritingCard prompt in the dictionary order (#503)', () => {
+	it('takes the meaning from the first dictionary of the order', async () => {
+		const ws = { id: 7, language: 'zh', name: '', settings: { dictionaryOrder: [2, 1], hiddenDictionaries: [3] }, updatedAt: 't' } as never;
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		const ordered = {
+			...entry,
+			senses: [
+				{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'hello' },
+				{ dictionaryId: 2, dictionaryName: 'Mine', packId: 'm', license: 'x', attribution: 'x', gloss: 'hi there' },
+				{ dictionaryId: 3, dictionaryName: 'Hidden', packId: 'h', license: 'x', attribution: 'x', gloss: 'secret' }
+			]
+		} as unknown as Entry;
+		await setup({ entry: ordered, workspaceId: 7 });
+		const sub = document.querySelector('.fp-sub')!;
+		expect(sub.textContent).toContain('hi there; hello');
+		expect(sub.textContent).not.toContain('secret');
 	});
 });

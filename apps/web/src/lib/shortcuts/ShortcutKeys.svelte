@@ -1,15 +1,16 @@
 <script lang="ts">
 	// The keys of one shortcut as the learner has them (#306): each key in <kbd> (⌥ on Apple devices),
 	// "or" between them, the text-field variant of the hint, "Hold Shift" for a held key, "No key" when a
-	// later default lost its key to one of the learner's.
+	// later default lost its key to one of the learner's. `field={false}` leaves the text-field note to the
+	// caller (Settings → Keyboard puts it on its own line, so it doesn't widen the keys and shift them).
 	import { t } from '#lib/i18n/index.ts';
-	import { keyLabel } from './labels';
+	import { fieldKeyLabel, keyLabel } from './labels';
 	import type { ShortcutDef } from './registry';
 
-	let { def, keys }: { def: ShortcutDef; keys: readonly string[] } = $props();
+	let { def, keys, field = true }: { def: ShortcutDef; keys: readonly string[]; field?: boolean } = $props();
 
 	const labels = $derived(keys.map((key) => keyLabel(key)));
-	const fieldKey = $derived(def.field === 'alt' && keys.length > 0 ? keyLabel(keys[0].startsWith('Alt+') ? keys[0] : `Alt+${keys[0]}`) : null);
+	const fieldKey = $derived(field ? fieldKeyLabel(def, keys) : null);
 </script>
 
 {#snippet kbd(label: { text: string; spoken: string })}

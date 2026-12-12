@@ -2,6 +2,7 @@ package api
 
 import (
 	"errors"
+	"log"
 	"net/http"
 
 	"qinqin/internal/announcements"
@@ -28,7 +29,9 @@ func writeNoAnnouncement(w http.ResponseWriter) {
 	writeError(w, http.StatusNotFound, "not_found", "No such announcement.")
 }
 
-// announcementFail maps the store's errors to responses.
+// announcementFail maps the store's errors to responses. Any other error is
+// logged (method, path and the store's error; no request body) and answers
+// 500 internal.
 func (s *server) announcementFail(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, announcements.ErrNotFound):
@@ -38,6 +41,9 @@ func (s *server) announcementFail(w http.ResponseWriter, r *http.Request, err er
 	case errors.Is(err, announcements.ErrLimit):
 		writeError(w, http.StatusConflict, "announcement_limit", "There are as many announcements as can be kept; delete old ones first.")
 	default:
+		if r.Context().Err() == nil {
+			log.Printf("announcements %s %s: %v", r.Method, r.URL.Path, err)
+		}
 		writeInternal(w, r)
 	}
 }

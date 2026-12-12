@@ -42,7 +42,7 @@ describe('admin sections (#367)', () => {
 		const ids = ADMIN_GROUPS.flatMap((g) => g.tiles);
 		expect(new Set(ids).size).toBe(ids.length);
 		expect(ADMIN_GROUPS[0].tiles).toEqual(['users', 'overview', 'roles', 'groups', 'signups']);
-		expect(ADMIN_GROUPS[1].tiles).toEqual(['security', 'signin', 'packs', 'languages', 'ai', 'email', 'backup', 'updates', 'health']);
+		expect(ADMIN_GROUPS[1].tiles).toEqual(['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health']);
 		expect(ADMIN_GROUPS[2].tiles).toEqual(['defaults', 'storage', 'reports', 'announcements', 'inactivity']);
 	});
 
@@ -58,6 +58,8 @@ describe('admin sections (#367)', () => {
 		expect(tile('packs').href).toBe('/settings?tab=admin&section=packs');
 		expect(tile('languages').href).toBe('/settings?tab=admin&section=languages');
 		expect(tile('ai').href).toBe('/settings?tab=admin&section=ai');
+		expect(tile('speech').href).toBe('/settings?tab=admin&section=speech');
+		expect(tile('speech').icon).toBe('sound');
 		expect(tile('roles').href).toBe('/settings?tab=admin&section=roles');
 	});
 

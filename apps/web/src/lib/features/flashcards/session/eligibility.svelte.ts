@@ -25,6 +25,29 @@ export interface EligibilityDeps {
 	/** One request: the kinds of each asked id (an absent id has none). */
 	fetch(ids: number[]): Promise<Record<string, readonly string[]>>;
 	now(): number;
+	/**
+	 * The answers kept on the device for the user (#485): read once (null while the user is not known yet), written
+	 * after each answer. A start plans with them at once (as answers older than the time to live: asked again
+	 * behind). Absent: nothing is kept.
+	 */
+	kept?: { read(): unknown; write(value: KeptEligibility): void };
+}
+
+/** The kept answers: per entry, the kinds it can make (a bit per SERVER_KINDS) and when the server said so. */
+export interface KeptEligibility {
+	version: 1;
+	rows: [entryId: number, kinds: number, at: number][];
+}
+
+/** The kept rows of a stored value, or [] (an unreadable value is no value). */
+export function parseKeptEligibility(value: unknown): KeptEligibility['rows'] {
+	if (typeof value !== 'object' || value === null || (value as { version?: unknown }).version !== 1) return [];
+	const rows = (value as { rows?: unknown }).rows;
+	if (!Array.isArray(rows)) return [];
+	return rows.filter(
+		(row): row is [number, number, number] =>
+			Array.isArray(row) && row.length === 3 && Number.isInteger(row[0]) && row[0] > 0 && Number.isInteger(row[1]) && row[1] >= 0 && Number.isFinite(row[2])
+	);
 }
 
 interface Row {
@@ -44,9 +67,35 @@ export class EligibilityIndex {
 	#generation = 0;
 	#version = $state(0);
 	#skip: { version: number; set: Set<string> } | null = null;
+	/** Whether the kept answers were read (once the user is known). */
+	#keptRead = false;
 
 	constructor(deps: EligibilityDeps) {
 		this.#deps = deps;
+	}
+
+	/** Reads the answers kept on the device once: each is held with its own time, so an old one is asked again. */
+	#readKept(): void {
+		if (this.#keptRead || this.#deps.kept === undefined) return;
+		const value = this.#deps.kept.read();
+		if (value === null) return;
+		this.#keptRead = true;
+		for (const [id, mask, at] of parseKeptEligibility(value)) {
+			if (this.#rows.has(id)) continue;
+			this.#rows.set(id, { kinds: new Set(SERVER_KINDS.filter((_, bit) => (mask & (1 << bit)) !== 0)), at });
+		}
+		this.#skip = null;
+	}
+
+	#writeKept(): void {
+		if (this.#deps.kept === undefined || !this.#keptRead) return;
+		const rows: KeptEligibility['rows'] = [];
+		for (const [id, row] of this.#rows) {
+			let mask = 0;
+			for (const [bit, kind] of SERVER_KINDS.entries()) if (row.kinds.has(kind)) mask |= 1 << bit;
+			rows.push([id, mask, row.at]);
+		}
+		this.#deps.kept.write({ version: 1, rows });
 	}
 
 	/** Changes whenever an answer lands or a kind is ruled out: read it to recompute a plan. */
@@ -57,12 +106,14 @@ export class EligibilityIndex {
 	/** Whether the server answered for the entry. */
 	knows(entryId: number): boolean {
 		void this.#version;
+		this.#readKept();
 		return this.#rows.has(entryId);
 	}
 
 	/** Whether the entry can make `kind`: undefined while unknown (vocab: always undefined unless ruled out). */
 	allows(kind: StudyCardKind, entryId: number): boolean | undefined {
 		void this.#version;
+		this.#readKept();
 		if (this.#ruledOut.has(`${kind}:${entryId}`)) return false;
 		if (!(SERVER_KINDS as readonly string[]).includes(kind)) return undefined;
 		const row = this.#rows.get(entryId);
@@ -76,6 +127,7 @@ export class EligibilityIndex {
 	 * request leaves its ids unknown (asked again next time); it never rejects.
 	 */
 	async ensure(ids: Iterable<number>): Promise<void> {
+		this.#readKept();
 		const now = this.#deps.now();
 		const wait: Promise<void>[] = [];
 		const unknown: number[] = [];
@@ -131,10 +183,13 @@ export class EligibilityIndex {
 			this.#rows.set(id, { kinds: new Set(Array.isArray(kinds) ? kinds : []), at });
 		}
 		this.#version++;
+		this.#readKept();
+		this.#writeKept();
 	}
 
 	/** The `kind:entryId` keys planning leaves out: kinds the server did not list for a known entry, and drops. */
 	skip(): Set<string> {
+		this.#readKept();
 		const version = this.#version;
 		if (this.#skip !== null && this.#skip.version === version) return this.#skip.set;
 		const set = new Set(this.#ruledOut);
@@ -160,6 +215,7 @@ export class EligibilityIndex {
 		this.#pending.delete(entryId);
 		for (const key of [...this.#ruledOut]) if (key.endsWith(`:${entryId}`)) this.#ruledOut.delete(key);
 		this.#version++;
+		this.#writeKept();
 	}
 
 	/** clear forgets everything (the session end). */
@@ -177,4 +233,51 @@ export class EligibilityIndex {
 /** The entries planning asks about: those of the vocab cards (companions are made from them). */
 export function companionEntryIds(cards: readonly { kind: StudyCardKind; entryId: number }[]): number[] {
 	return [...new Set(cards.filter((card) => card.kind === 'vocab').map((card) => card.entryId))];
+}
+
+/** The device key of one user's kept answers (#485); the family is removed at sign-out. */
+export const KEPT_ELIGIBILITY_PREFIX = 'qinqin.eligibility.v1.';
+
+/** keptEligibility: the device store of the user's answers in `storage` (null while the user is not known). */
+export function keptEligibility(storage: () => Storage | null, user: () => number | null): NonNullable<EligibilityDeps['kept']> {
+	const key = (): string | null => {
+		const id = user();
+		return id === null ? null : `${KEPT_ELIGIBILITY_PREFIX}${id}`;
+	};
+	return {
+		read() {
+			const k = key();
+			if (k === null) return null;
+			try {
+				const raw = storage()?.getItem(k) ?? null;
+				return raw === null ? {} : (JSON.parse(raw) as unknown);
+			} catch {
+				return {};
+			}
+		},
+		write(value) {
+			const k = key();
+			if (k === null) return;
+			try {
+				storage()?.setItem(k, JSON.stringify(value));
+			} catch {
+				// Storage full or denied: the answers are asked again next start.
+			}
+		}
+	};
+}
+
+/** forgetKeptEligibility removes every user's kept answers (the sign-out). */
+export function forgetKeptEligibility(storage: Storage | null): void {
+	if (storage === null) return;
+	try {
+		const keys: string[] = [];
+		for (let i = 0; i < storage.length; i++) {
+			const key = storage.key(i);
+			if (key?.startsWith(KEPT_ELIGIBILITY_PREFIX)) keys.push(key);
+		}
+		for (const key of keys) storage.removeItem(key);
+	} catch {
+		// Nothing to remove.
+	}
 }

@@ -73,6 +73,18 @@ describe('FilterTabs', () => {
 		expect(screen.getByRole('button', { name: 'Reading, 0 points' }).getAttribute('tabindex')).toBe('0');
 	});
 
+	it('no scrollbar: a click on a tab cut off at the edge scrolls it into view', async () => {
+		render(FilterTabs, { label: 'Activity types', items: ITEMS, pressed: [], ontoggle: vi.fn() });
+		// Tab 3 sits at 360-460, past the 300px row.
+		await fireEvent.click(screen.getByRole('button', { name: 'Journal, 0 points' }));
+		expect(scrollBy).toHaveBeenLastCalledWith({ left: expect.any(Number), behavior: expect.any(String) });
+		expect(scrollBy.mock.lastCall![0].left).toBeGreaterThan(160);
+		const css = source.slice(source.indexOf('<style>'));
+		expect(css).toMatch(/\.scroll \{[^}]*scrollbar-width: none;/);
+		expect(css).not.toMatch(/scrollbar-width: thin/);
+		expect(css).toMatch(/::-webkit-scrollbar \{[^}]*display: none;/);
+	});
+
 	it('the look: muted at rest, the shown ones in the text colour on a 2px accent underline; a fade from tokens', () => {
 		const css = source.slice(source.indexOf('<style>'));
 		expect(css).toMatch(/color: var\(--readable-muted\)/);

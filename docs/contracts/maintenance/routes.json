@@ -74,6 +74,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/admin/packs/available/{id}",
+			"class": "allow"
+		},
+		{
 			"pattern": "DELETE /api/admin/packs/staged/{token}",
 			"class": "write"
 		},
@@ -96,6 +100,10 @@
 		{
 			"pattern": "DELETE /api/admin/shared-decks/{id}",
 			"class": "allow"
+		},
+		{
+			"pattern": "DELETE /api/admin/speech/cache",
+			"class": "write"
 		},
 		{
 			"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
@@ -398,6 +406,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/packs/available",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/packs/available/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/packs/staged/{token}",
 			"class": "read"
 		},
@@ -423,6 +439,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/shared-decks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/speech",
 			"class": "read"
 		},
 		{
@@ -994,6 +1014,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/speech",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/speech/clips/{file}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/starter-sets",
 			"class": "read"
 		},
@@ -1267,6 +1295,10 @@
 		},
 		{
 			"pattern": "POST /api/admin/packs",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/packs/available/{id}",
 			"class": "write"
 		},
 		{
@@ -1714,6 +1746,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/speech",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/study/eligibility",
 			"class": "read"
 		},
@@ -1791,6 +1827,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/shared-decks/settings",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/speech",
 			"class": "write"
 		},
 		{

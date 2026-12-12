@@ -1,6 +1,6 @@
 # Data packs on the server
 
-Everything qinqin knows about words and characters comes from **packs**: dictionaries, frequency lists, level lists, sentences, grammar lessons, audio, character components, stroke-order data, colour themes and hanzi/kanji fonts. A pack is a folder (or a zip of one) with a `manifest.json` and its data file ([Data pack format](Data-pack-format)). Installing one writes its rows into the database; the server then turns the installed data into **data packages** that clients download. This page is the administrator's side; what each bundled pack is and how it is licensed is in [Data and licences](Data-and-licences).
+Everything qinqin knows about words and characters comes from **packs**: dictionaries, frequency lists, level lists, sentences, grammar lessons, audio, character components, stroke-order data, colour themes, hanzi/kanji fonts and the natural voice's speech models. A pack is a folder (or a zip of one) with a `manifest.json` and its data file ([Data pack format](Data-pack-format)). Installing one writes its rows into the database; the server then turns the installed data into **data packages** that clients download. This page is the administrator's side; what each bundled pack is and how it is licensed is in [Data and licences](Data-and-licences).
 
 ## Bundled, built into the image, and local-only
 
@@ -11,6 +11,7 @@ Everything qinqin knows about words and characters comes from **packs**: diction
 | **Built into the image** (not committed), Japanese stroke order | The CC BY-SA 3.0 pack `kanjivg-strokes` (`/opt/qinqin/kanjivg`; built from pinned KanjiVG, `--build-arg WITH_KANJIVG=0` skips it) | The first start (auto-seed), or `qinqin seed` |
 | **Built into the image** (not committed), pictures | The two CC BY-SA 4.0 picture packs `images-openmoji` and `images-mulberry` (`/opt/qinqin/images`; built from pinned upstream releases, only the pictures a word mapping uses; `--build-arg WITH_IMAGES=0` leaves them out) | The first start, or `qinqin seed` |
 | **Built by you** (never committed or bundled) | Font packs, made with `scripts/prepare-font-pack.mjs` from a pinned upstream face ([Data and licences](Data-and-licences#hanzi-and-kanji-font-packs)) | Upload in Server admin → Packs, or `qinqin seed --packs <folder>` |
+| **Fetched by the server** (never committed, bundled or in the image) | The natural voice's speech packs `kokoro-ja` and `kokoro-zh` (Kokoro voice models, Apache-2.0; see [the natural voice](#the-natural-voice-speech-packs)) | Server admin → Packs → **Available to install**: the server downloads the pinned files when you ask. Without internet: `qinqin packs fetch <id>` on another machine, then `qinqin seed --packs <folder>` |
 | **Local-only** (the gitignored `plugins/data-local/`) | Data with an unclear or restrictive licence: a Chinese frequency list, a Chinese components pack, a level list of your own | `qinqin seed` with the folder mounted and named in `--packs` |
 
 The bundled set is chosen so a fresh server can seed itself offline on its first start and every pack's licence allows redistribution (see `docs/sources.md`). Local-only data stays on your server: it is never part of the repository or the image, and you are responsible for its terms.
@@ -46,14 +47,14 @@ Rules behind it:
 - Uploads go up to **128 MiB** (a zip of at most 2,000 files and 512 MiB unpacked); larger packs are installed with `qinqin seed`. Your reverse proxy must allow bodies of 130 MB.
 - A stage lives 30 minutes, belongs to the administrator who uploaded it, and at most 3 stages exist at a time on the server ("finish or discard a staged pack first"). Abandoned stages are swept every 5 minutes.
 - The install sends the licence string back to the server, which compares it with the one it parsed: this proves the licence you were shown is the one being installed. **The server never checks that a stated licence is true**; it shows it "as stated by the pack".
-- **Audio packs cannot be uploaded** (thousands of clips exceed the upload limits): install them with the fetch script and `qinqin seed`. Every other type can.
+- **Audio packs cannot be uploaded** (thousands of clips exceed the upload limits): install them with the fetch script and `qinqin seed`. **Speech packs cannot be uploaded either**: install them from **Available to install** (below) or with `qinqin packs fetch` and `qinqin seed`. Every other type can.
 - Installed packs are stored under `/data/packs/<type>/<id>/<version>/`.
 
 The API behind this: `POST /api/admin/packs` (multipart field `pack`), `GET` and `DELETE /api/admin/packs/staged/{token}`, `POST /api/admin/packs/staged/{token}` with `{"license": "..."}` (409 on a mismatch, 202 when the import starts) ([API reference](API-Reference#administration)).
 
 ### The installed list
 
-Packs are grouped by type (Dictionaries, Frequency lists, Level lists, Sentences, Grammar lessons, Audio, Character components, Stroke data, Lemmatizer rules, Themes, Fonts). Each shows its licence and attribution as stored ("Licence not recorded — reinstall the pack to record it" when the server holds no licence for a pack), and one **Package** line per data package built from it, for example "lexicon.zh: revision 3, 15.2 MB, ready", "being built", "build failed" (with the error, which only administrators see) or "removed". "Packages are being built" appears above the list while the server builds. **See all credits on the Sources page** links to `/sources`.
+Packs are grouped by type (Dictionaries, Frequency lists, Level lists, Sentences, Grammar lessons, Audio, Character components, Stroke data, Lemmatizer rules, Themes, Fonts, Natural voice). Each shows its licence and attribution as stored ("Licence not recorded — reinstall the pack to record it" when the server holds no licence for a pack), and one **Package** line per data package built from it, for example "lexicon.zh: revision 3, 15.2 MB, ready", "being built", "build failed" (with the error, which only administrators see) or "removed". "Packages are being built" appears above the list while the server builds. **See all credits on the Sources page** links to `/sources`.
 
 ### Uninstalling
 
@@ -64,6 +65,7 @@ Packs are grouped by type (Dictionaries, Frequency lists, Level lists, Sentences
 - strokes: characters it alone carried show no strokes, and the server will **not** reinstall the bundled stroke data at start any more (run `qinqin seed` to bring it back);
 - lemmatizer rules: inflected words of its language are recognised by the table built into the server again (Japanese has one), or not at all; the Reader and lookups follow at once. The server does **not** reinstall an uninstalled bundled `ja-lemma` at start (run `qinqin seed` to bring it back);
 - audio: its recordings are deleted from `/data/audio` and play buttons fall back to the device voice;
+- a speech pack: its model files are deleted from `/data/packs/speech` and the natural voice no longer speaks its language (play buttons fall back to the device voice); install it again from Available to install;
 - a font pack: its faces disappear and Chinese and Japanese text falls back to the device's own fonts;
 - a theme pack: its themes disappear from the pickers; anyone who chose one sees their slot's default theme, and their choice comes back if the pack is installed again.
 
@@ -83,7 +85,7 @@ Since v0.4.0 dictionary and other shared data no longer travels in the sync pull
 | `levels.<pack>`, `sentences.<pack>`, `frequency.<pack>`, `components.<pack>`, `grammar.<pack>`, `strokes.<pack>`, `lemma-rules.<pack>` | One installed pack each |
 | `audio.<pack>` | One audio pack, its clips included; marked optional, so clients ask before downloading |
 
-Theme and font packs build no package: clients read them from `GET /api/themes`, `GET /api/fonts` and the font slices.
+Theme and font packs build no package: clients read them from `GET /api/themes`, `GET /api/fonts` and the font slices. Speech packs build none either: clients never download them; the server speaks with them.
 
 - **The catalogue** is `GET /api/packages` (signed-in users, read tokens allowed): the packages of the caller's workspace languages, or `?languages=zh,ja` or `?languages=all`, each with its revision, content hash, file SHA-256, size, state (`ready`, `building`, `failed`, `deleted`), licences and source packs. `GET /api/packages/{id}/{revision}` is the file, resumable with `Range`. At most 2 downloads per user run at once.
 - **What a package holds**: a zip (`<id>-r<revision>.qqpkg`) with `manifest.json`, a `NOTICE.md` (per source pack: name, version, licence, attribution, notice), the pack's own licence files verbatim under `LICENSES/<pack id>/`, and `data.sqlite`, a read-only database. A package contains exactly what the server has installed. Clients verify a file before use and replace it on a new revision; they never merge package rows into their own data.
@@ -95,6 +97,44 @@ Theme and font packs build no package: clients read them from `GET /api/themes`,
 ### Licence texts in packages
 
 At import the server keeps each pack's licence files: the files at the pack root named `LICENSE*`, `LICENCE*`, `ATTRIBUTION*`, `NOTICE*` or `COPYING*` (case-insensitive, at most 8 files of 256 KiB, valid UTF-8; others are skipped with a log line). Packs installed by a release before v0.4.0 have none stored: their packages carry only the licence name and attribution (the catalogue says `licenseTexts: false`) and the log says `pack <id>: no licence texts stored; run "qinqin seed"`. **Re-seed once** after upgrading: `qinqin seed` re-imports the bundled packs with their texts and the packages get a new revision. A pack you uploaded from the web needs to be uploaded again (or seeded from its folder).
+
+## The natural voice (speech packs)
+
+The **natural voice** is speech the server makes itself with the Kokoro voice models, so learners hear a voice where a word has no recording: the same voice on every device, also in browsers whose own voice cannot be recorded for Say it. Where the server offers it, it reads every play button that would otherwise use the device voice (never instead of a recording or the AI voice); the order on every platform, Android included, is recording → AI voice → natural voice → device voice. In Say it its clip is also the model's sound wave, labelled "Model · natural voice", and Play the model plays that same clip. It needs the speech engine (in the published image; [Deploying](Admin-deploying#the-natural-voice)) and one pack per language:
+
+| Pack | Language | Voices | Download | On disk |
+|---|---|---|---|---|
+| `kokoro-ja` (Kokoro Japanese voice) | Japanese | female `jf_alpha`, male `jm_kumo` | about 110 MB (the int8 model, the voices, the tokenizer and jpreprocess's naist-jdic dictionary archive) | about 138 MB |
+| `kokoro-zh` (Kokoro Chinese voice) | Chinese | female `zf_001`, male `zm_010` | about 128 MB | about 128 MB |
+
+Spanish has no natural voice: it stays on the device voice.
+
+### Available to install
+
+Server admin → Packs → **Available to install** lists the packs the server can fetch, with name, language, download size, licence and attribution as stated.
+
+1. Press **Install** on a pack. The licence check opens, with the same switch and wording as an upload's review; tick it to agree.
+2. The server downloads the pinned files from Hugging Face (onnx-community's conversions at a fixed commit) and, for Japanese, jpreprocess's dictionary release; it shows "Downloading… 40 MB of 110 MB (36 %)", then "Checking the files…", then "Installing…". **Cancel** stops it: "Download cancelled. Nothing was installed."
+3. "Kokoro Japanese voice is installed." The pack appears in the installed list under **Natural voice**.
+
+Rules behind it:
+
+- **Nothing is fetched on its own.** The server downloads only when an administrator presses Install (or runs `qinqin packs fetch`). One download runs at a time.
+- **Pinned and checked.** Every file's address, size and SHA-256 are built into the server (`server/internal/fetchpack/recipes.json`). The download goes over HTTPS only, through the server's network guard (public addresses only, at most 5 redirects, no proxy), stops at the pinned size and checks the hash while it streams; any mismatch stops the install and leaves nothing behind. The Japanese archive gives up only its nine pinned dictionary files; anything else in it is refused.
+- **`QINQIN_PACK_FETCH=off`** hides Available to install ("This server does not fetch packs…") for a server that must never connect out ([Environment variables](Admin-environment-variables)).
+- **Licence texts.** Each pack carries `LICENSE` (Apache-2.0), `ATTRIBUTION.md` (the model cards' credits) and, for Japanese, jpreprocess's and naist-jdic's notices; the Sources page credits them ([Data and licences](Data-and-licences#the-natural-voice-kokoro-speech-packs)).
+- Installed speech packs are stored under `/data/packs/speech/<id>/<version>/`. They are **not in server backups**: after a restore the pack shows "Files missing: reinstall" and **Reinstall** fetches it again ([Backup and recovery](Admin-backup-and-recovery)).
+
+**Without internet on the server:** on a machine that has it, run `qinqin packs fetch kokoro-ja` (it writes a checked pack folder to `plugins/data-speech/kokoro-ja`, or `--out <dir>`; `--print-hashes` lists every file's size and SHA-256), copy the folder over and install it with `qinqin seed --packs plugins/data-speech` ([the command line](Admin-backup-and-recovery#the-command-line)).
+
+### Server admin → Natural voice
+
+**Offer the natural voice** switches it on or off for everyone (on by default once a pack and the engine are there). The page shows each language (installed or not, engine present or missing, running or idle), the engine found (its protocol, ONNX Runtime and jpreprocess versions) or why there is none, whether `QINQIN_SECRET` is usable (the clip cache's keys come from it; without it the voice is off), and the clip cache's size with **Empty cache**.
+
+- **Memory:** each language uses about 400 MB while it is loaded; it unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`).
+- **CPU:** a new word takes about a second of CPU; after that it comes from the cache. One word is made at a time per language, each learner has one request in flight, at most 16 wait (15 seconds each), and each learner may make 120 new clips and 1,200 requests an hour.
+- **Clip cache:** shared by everyone, up to 500 MB by default (`QINQIN_SPEECH_CACHE_MB`), least recently played first out. It holds no text and no account, and is not backed up.
+- Learners choose the voice (Female, Male, Device voice only) in Settings → Sound and speaking ([Settings tour](Settings-tour#sound-and-speaking)). The natural voice needs the connection to the server: offline the device voice speaks.
 
 ## The stroke-order data pack
 

@@ -8,7 +8,7 @@
 	import { useApp } from '#lib/context/context.ts';
 	import { learnerKeys } from '#lib/shortcuts/bindings.ts';
 	import { keyOfEvent, RESERVED_PRESS } from '#lib/shortcuts/keys.ts';
-	import { keyLabel, pressLabel } from '#lib/shortcuts/labels.ts';
+	import { fieldKeyLabel, keyLabel, pressLabel } from '#lib/shortcuts/labels.ts';
 	import { SCOPES, SHORTCUTS, shortcutDef, type ShortcutDef } from '#lib/shortcuts/registry.ts';
 	import ShortcutKeys from '#lib/shortcuts/ShortcutKeys.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -107,10 +107,12 @@
 		<Section title={section.scope.label()} level={3} headingId="{uid}-{section.scope.id}">
 			<ul>
 				{#each section.items as item (item.id)}
+					{@const fieldKey = item.hold ? null : fieldKeyLabel(item, store.keysOf(item.id))}
 					<li data-shortcut={item.id}>
 						<div class="what">
 							<span class="label">{item.label()}</span>
-							<ShortcutKeys def={item} keys={store.keysOf(item.id)} />
+							<ShortcutKeys def={item} keys={store.keysOf(item.id)} field={false} />
+							{#if fieldKey}<span class="field">{t('app.shortcuts.inField', { key: fieldKey.text })}</span>{/if}
 							{#if !item.fixed && isChanged(item)}<span class="default">{t('settings.keyboard.default', { keys: keysText(item.keys) })}</span>{/if}
 						</div>
 						<div class="actions">
@@ -190,6 +192,7 @@
 		min-width: 0;
 		overflow-wrap: anywhere;
 	}
+	.field,
 	.default {
 		flex-basis: 100%;
 		color: var(--readable-muted);

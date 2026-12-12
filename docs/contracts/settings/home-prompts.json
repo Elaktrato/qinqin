@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "rule": "settings/home-prompts",
+ "key": "home-prompts",
+ "scope": "user-global",
+ "note": "When the person last dismissed Home's prompts (owner request 2026-12-08). levelCheck: workspace language → when the level-check offer's \"Not now\" was chosen (RFC 3339); the offer stays away for snoozeDays in every workspace of that language. milestonesHiddenAt: when the milestones card's \"Hide\" was chosen, in any workspace; Home's card then shows only unseen milestones reached after it. A stamp is a string Date.parse / RFC 3339 reads; anything else is no stamp. A write re-reads the row, keeps every other key and a newer version, and never moves a stamp back.",
+ "row": {"version": 1, "levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}, "milestonesHiddenAt": "2026-12-08T09:30:00.000Z"},
+ "snoozeDays": 30,
+ "parse": [
+  {
+   "name": "a version 1 row",
+   "value": {"version": 1, "levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}, "milestonesHiddenAt": "2026-12-08T09:30:00.000Z"},
+   "expect": {"levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}, "milestonesHiddenAt": "2026-12-08T09:30:00.000Z"}
+  },
+  {"name": "no row", "value": null, "expect": {"levelCheck": {}, "milestonesHiddenAt": null}},
+  {"name": "not an object", "value": ["zh"], "expect": {"levelCheck": {}, "milestonesHiddenAt": null}},
+  {"name": "version missing", "value": {"levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}}, "expect": {"levelCheck": {}, "milestonesHiddenAt": null}},
+  {
+   "name": "a newer version is read leniently",
+   "value": {"version": 2, "levelCheck": {"ja": "2026-12-01T00:00:00Z"}, "milestonesHiddenAt": "2026-12-02T00:00:00Z", "other": {"x": 1}},
+   "expect": {"levelCheck": {"ja": "2026-12-01T00:00:00Z"}, "milestonesHiddenAt": "2026-12-02T00:00:00Z"}
+  },
+  {
+   "name": "stamps that do not parse, empty languages and non-strings drop",
+   "value": {"version": 1, "levelCheck": {"zh": "soon", "ja": 1733650000000, "": "2026-12-01T00:00:00Z", "ko": "2026-12-03T00:00:00Z"}, "milestonesHiddenAt": ""},
+   "expect": {"levelCheck": {"ko": "2026-12-03T00:00:00Z"}, "milestonesHiddenAt": null}
+  },
+  {"name": "levelCheck not an object", "value": {"version": 1, "levelCheck": ["zh"]}, "expect": {"levelCheck": {}, "milestonesHiddenAt": null}}
+ ],
+ "write": [
+  {
+   "name": "a level-check snooze on no row",
+   "stored": null,
+   "change": {"levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}},
+   "expect": {"version": 1, "levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}}
+  },
+  {
+   "name": "a hide keeps the other languages, unknown keys and a newer version",
+   "stored": {"version": 2, "levelCheck": {"ja": "2026-12-01T00:00:00Z"}, "other": {"x": 1}},
+   "change": {"milestonesHiddenAt": "2026-12-08T09:30:00.000Z"},
+   "expect": {"version": 2, "levelCheck": {"ja": "2026-12-01T00:00:00Z"}, "other": {"x": 1}, "milestonesHiddenAt": "2026-12-08T09:30:00.000Z"}
+  },
+  {
+   "name": "a stamp never moves back",
+   "stored": {"version": 1, "levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}, "milestonesHiddenAt": "2026-12-08T09:30:00.000Z"},
+   "change": {"levelCheck": {"zh": "2026-12-01T00:00:00.000Z"}, "milestonesHiddenAt": "2026-12-01T00:00:00.000Z"},
+   "expect": {"version": 1, "levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}, "milestonesHiddenAt": "2026-12-08T09:30:00.000Z"}
+  },
+  {
+   "name": "an unreadable stored stamp is replaced",
+   "stored": {"version": 0, "levelCheck": {"zh": "soon"}},
+   "change": {"levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}},
+   "expect": {"version": 1, "levelCheck": {"zh": "2026-12-08T09:30:00.000Z"}}
+  }
+ ],
+ "snooze": [
+  {"name": "never dismissed", "levelCheck": {}, "language": "zh", "now": "2026-12-08T10:00:00Z", "snoozed": false},
+  {"name": "dismissed an hour ago", "levelCheck": {"zh": "2026-12-08T09:00:00Z"}, "language": "zh", "now": "2026-12-08T10:00:00Z", "snoozed": true},
+  {"name": "another language's dismissal does not count", "levelCheck": {"ja": "2026-12-08T09:00:00Z"}, "language": "zh", "now": "2026-12-08T10:00:00Z", "snoozed": false},
+  {"name": "29 days and 23 hours later", "levelCheck": {"zh": "2026-11-08T11:00:00Z"}, "language": "zh", "now": "2026-12-08T10:00:00Z", "snoozed": true},
+  {"name": "30 days later it is offered again", "levelCheck": {"zh": "2026-11-08T10:00:00Z"}, "language": "zh", "now": "2026-12-08T10:00:00Z", "snoozed": false},
+  {"name": "a stamp in the future (another device's clock) still snoozes", "levelCheck": {"zh": "2026-12-09T10:00:00Z"}, "language": "zh", "now": "2026-12-08T10:00:00Z", "snoozed": true}
+ ],
+ "card": [
+  {"name": "never hidden: every unseen milestone", "milestonesHiddenAt": null, "reachedAt": ["2026-11-01T08:00:00Z", "2026-12-08T08:00:00Z"], "expect": ["2026-11-01T08:00:00Z", "2026-12-08T08:00:00Z"]},
+  {"name": "hidden: only milestones reached after it", "milestonesHiddenAt": "2026-12-05T12:00:00Z", "reachedAt": ["2026-11-01T08:00:00Z", "2026-12-05T12:00:00Z", "2026-12-08T08:00:00Z"], "expect": ["2026-12-08T08:00:00Z"]},
+  {"name": "hidden after the newest: no card", "milestonesHiddenAt": "2026-12-08T09:00:00Z", "reachedAt": ["2026-11-01T08:00:00Z", "2026-12-08T08:00:00Z"], "expect": []}
+ ]
+}
