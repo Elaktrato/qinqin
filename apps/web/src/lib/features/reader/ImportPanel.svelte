@@ -235,6 +235,10 @@
 		gap: var(--space-3);
 		min-width: 0;
 	}
+	/* The gap and the heading's margin make its 1rem step to the chapters. */
+	.confirm > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 
 	/* The chapters as hairline rows (no numbers: their titles are the book's). */
 	.chapters {

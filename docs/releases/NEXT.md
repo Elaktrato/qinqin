@@ -43,6 +43,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its connector lines intact, and the page keeps its width on a desktop and a phone.
 - **Writing cards write the card's own character.** In a study session the writing pad no longer asks for the
   previous card's character when the next card had been prepared ahead (a regression from v0.12.0's faster card change).
+- **A step under every section heading (#505).** Content no longer sits right on the line under a section heading
+  (the meanings under "Meanings · JMdict", the home widgets, settings, stats, admin and the other pages): every section
+  heading keeps the same 1rem step from its line to the content below, whatever holds it.
 
 ## Dependencies
 

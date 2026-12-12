@@ -141,7 +141,7 @@
 
 <style>
 	.summary {
-		margin: var(--space-3) 0 0;
+		margin: 0;
 		font-size: var(--font-size-s);
 		color: var(--readable-muted);
 	}

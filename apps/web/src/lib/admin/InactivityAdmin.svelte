@@ -272,6 +272,10 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.page > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 
 	.policy {
 		display: grid;
@@ -287,10 +291,10 @@
 		min-width: 0;
 	}
 
+	/* The legend holds a section heading, whose own margin is the 1rem step to the fields. */
 	legend {
 		font-weight: 600;
 		padding: 0;
-		margin-bottom: var(--space-2);
 	}
 
 
@@ -320,6 +324,10 @@
 	.preview {
 		display: grid;
 		gap: var(--space-2);
+	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.preview > :global(.section-heading) {
+		margin-bottom: var(--space-2);
 	}
 
 

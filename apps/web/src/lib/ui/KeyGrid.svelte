@@ -74,7 +74,6 @@
 		display: grid;
 		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
 		gap: var(--space-1);
-		padding-top: var(--space-2);
 	}
 	.key-grid:focus {
 		outline: none;

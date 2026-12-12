@@ -99,7 +99,6 @@
 
 <style>
 	.body {
-		margin-top: 0.9rem;
 		display: grid;
 		gap: 0.5rem;
 		justify-items: start;

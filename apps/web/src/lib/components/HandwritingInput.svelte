@@ -333,7 +333,7 @@
 	/* Five columns on a phone (the board), more on a wider screen. */
 	.results {
 		margin: 0;
-		padding: var(--space-2) 0 0;
+		padding: 0;
 		list-style: none;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(max(var(--hit), 18%), 1fr));

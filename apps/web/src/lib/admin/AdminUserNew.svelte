@@ -160,6 +160,10 @@
 		gap: var(--space-3);
 		max-width: 32rem;
 	}
+	/* The gap and the heading's margin make its 1rem step to the choice below. */
+	.new > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	.password {
 		display: flex;
 		align-items: end;

@@ -97,7 +97,7 @@
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--space-3) var(--space-2);
 		list-style: none;
-		margin: var(--space-3) 0;
+		margin: 0 0 var(--space-3);
 		padding: 0;
 	}
 	.words li {

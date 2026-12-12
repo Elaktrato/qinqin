@@ -128,6 +128,10 @@
 		display: grid;
 		gap: var(--space-3);
 	}
+	/* The gap and the heading's margin make its 1rem step to the choice. */
+	.start > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	.error {
 		margin: 0;
 		color: var(--readable-bad);

@@ -142,10 +142,6 @@
 {/if}
 
 <style>
-	.target {
-		margin-top: var(--space-3);
-	}
-
 	.hint {
 		font-size: var(--font-size-label);
 		color: var(--readable-muted);

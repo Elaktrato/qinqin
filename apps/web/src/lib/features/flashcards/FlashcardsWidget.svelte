@@ -283,7 +283,6 @@
 		display: flex;
 		align-items: center;
 		gap: 0.9rem;
-		margin-top: 0.9rem;
 	}
 
 	.progress {
