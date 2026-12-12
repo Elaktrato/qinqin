@@ -2,11 +2,12 @@
 # (.github/workflows/build.yml); nothing here adds a check of its own. Run `make install` once (it is `npm ci` in
 # each npm directory, as CI does). Node 26 (.nvmrc) and the Go of server/go.mod.
 
-.PHONY: help install test lint docs-check e2e build speech-engine
+.PHONY: help install test quick lint docs-check e2e build speech-engine
 
 help:
 	@echo "make install     npm ci in apps/web, apps/android and scripts/fonts"
 	@echo "make test        the script tests, the web, Android and font pack tests, go test"
+	@echo "make quick       only the tests of what changed against origin/develop (not a CI gate)"
 	@echo "make lint        the seed archives, the web and Android type checks, go mod verify and go vet"
 	@echo "make docs-check  sources, the generated API pages, the schema page and the repository guard tests"
 	@echo "make e2e         the browser end-to-end suite (Playwright, Chromium; installs nothing)"
@@ -24,6 +25,11 @@ test:
 	cd apps/android && npm test
 	node --test scripts/prepare-font-pack.test.mjs
 	cd server && go test ./...
+
+# The fast local loop (#477), not a CI gate: vitest related for the changed web files, go vet and go test for the
+# packages with a changed .go file, node --test for the changed script tests (scripts/quick.sh says what it skips).
+quick:
+	scripts/quick.sh
 
 lint:
 	scripts/check-archives.sh

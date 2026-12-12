@@ -1,0 +1,16 @@
+{
+	"apps/web/src/lib/entry/EntryView.svelte": 1022,
+	"apps/web/src/lib/features/flashcards/browse/CardBrowser.svelte": 858,
+	"apps/web/src/lib/features/journal/EntryEditor.svelte": 896,
+	"apps/web/src/lib/widgets/edit/HomeWidgets.svelte": 1206,
+	"server/internal/announcements/announcements.go": 838,
+	"server/internal/api/oidc.go": 891,
+	"server/internal/backup/archive.go": 867,
+	"server/internal/backup/export.go": 872,
+	"server/internal/datapkg/registry.go": 820,
+	"server/internal/dict/lexicon_import.go": 862,
+	"server/internal/groups/groups.go": 980,
+	"server/internal/journalshare/store.go": 838,
+	"server/internal/lexicon/lexicon.go": 954,
+	"server/internal/library/sources/aozora/aozora.go": 895
+}

@@ -108,7 +108,7 @@ func TestEveryKeptWorkspaceTableIsRemapped(t *testing.T) {
 	remapped := RemappedWorkspaceTables()
 	for _, name := range kept {
 		if !slices.Contains(remapped, name) {
-			t.Errorf("%s is kept on restore and names a workspace, but the restore does not remap it (restore.go keptWorkspaceTables)", name)
+			t.Errorf("%s is kept on restore and names a workspace, but the restore does not remap it (restore_kept.go keptWorkspaceTables)", name)
 		}
 	}
 	for _, name := range remapped {

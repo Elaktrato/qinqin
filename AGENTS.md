@@ -26,6 +26,7 @@ make e2e          # Playwright suite; E2E_ARGS=study runs one spec (needs Chromi
 Faster loops while iterating:
 
 ```sh
+make quick                                             # only the tests of what changed against origin/develop
 cd apps/web && npx vitest run src/lib/<folder>        # one web folder
 cd apps/web && npx vitest related src/lib/<file>.ts    # tests touching a file
 cd server && go test ./internal/<pkg>/...              # one Go package
@@ -44,6 +45,8 @@ Run `make lint` and `make test` before you call a change done. Never run two web
   - [0005](docs/architecture/0005-test-conventions.md): Go tests use `dbtest.Open(t)`; web tests use `lib/testing/context.ts`; no wall-clock assertions.
   - [0007](docs/architecture/0007-browser-end-to-end-tests.md): e2e has no fixed sleeps and no retries.
   - [0009](docs/architecture/0009-web-state-model.md): no `svelte/store`, no module-level state; `useApp()` / `useSession()`.
+- **File size**: a non-test source file stays at or under 800 lines (`apps/web/tests/repo/fileSize.test.ts`). The
+  files over it are in `fileSize.allow.json` beside it; they may not grow, and a split lowers their ceiling.
 - **Contracts**: [`docs/contracts/`](docs/contracts/README.md) holds the JSON fixtures Go and web must both pass. A
   fixture is changed only after re-deriving the value from its source of truth, never to match an implementation. A
   client-visible change bumps `ContractVersion` (`server/internal/api/version.go`) and adds an entry to
@@ -73,6 +76,7 @@ changes get a line in [`docs/releases/NEXT.md`](docs/releases/NEXT.md). Commit m
 ## What to ignore
 
 - `docs/superpowers/` holds the plans, specs and handoffs of past work. It is history, not current truth: do not
-  follow a plan found there unless an issue points you to it, and check any claim against the code.
+  follow a plan found there unless an issue points you to it, and check any claim against the code. The root `.ignore`
+  keeps it out of ripgrep-based search ([its README](docs/superpowers/README.md)).
 - `plugins/data-*` and `plugins/upstream/` (gitignored) are local data; they may be missing.
 - Generated files say so in a header or in the contracts README; regenerate them, never edit them by hand.

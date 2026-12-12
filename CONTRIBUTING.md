@@ -12,6 +12,9 @@ make install      # npm ci in apps/web, apps/android and scripts/fonts
 make help         # the other targets
 ```
 
+While iterating, `make quick` runs only the tests of what you changed against `origin/develop`; it is not a
+replacement for the checks below.
+
 ## Before you open a pull request
 
 ```sh
