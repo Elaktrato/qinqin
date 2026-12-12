@@ -607,7 +607,7 @@ async function shellSuite() {
 	const recorded = [];
 	// ---- native device features (#36): cheap, deterministic checks of the bridge pieces ------------------------
 	await rec.step(
-		'native plugins: speech, files, share, notifications and the shell answer through the bridge',
+		'native plugins: speech, files, share, notifications and the shell answer through the bridge (local network: granted below API 37)',
 		async () => {
 			const r = await cdp.eval(`(async () => {
 			const P = window.Capacitor.Plugins;
@@ -617,7 +617,8 @@ async function shellSuite() {
 			const perm = await P.QinqinNotifications.permission();
 			const pending = await P.QinqinNotifications.pending();
 			const buzz = await P.QinqinShell.vibrate({ ms: 20 });
-			return { kinds, zh, ja, perm, pending, buzz };
+			const lan = await P.QinqinShell.localNetwork();
+			return { kinds, zh, ja, perm, pending, buzz, lan };
 		})()`);
 			for (const [n, k] of Object.entries(r.kinds))
 				if (k === 'undefined') throw new Error(`${n} is missing: ${JSON.stringify(r)}`);
@@ -625,6 +626,11 @@ async function shellSuite() {
 				throw new Error(`speech answers: ${JSON.stringify(r)}`);
 			if (!['granted', 'denied', 'prompt'].includes(r.perm.state) || !Array.isArray(r.pending.ids))
 				throw new Error(JSON.stringify(r));
+			// Android 17's local network permission (#459) does not exist below API 37: the shell must say "granted",
+			// or a server on the home network would be held back on every older phone.
+			const api = Number(adb(['shell', 'getprop', 'ro.build.version.sdk']));
+			if (api < 37 ? r.lan.state !== 'granted' : !['granted', 'denied', 'prompt'].includes(r.lan.state))
+				throw new Error(`local network permission on API ${api}: ${JSON.stringify(r.lan)}`);
 			num.nativePlugins = r;
 			return r;
 		}

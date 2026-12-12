@@ -1,5 +1,24 @@
 # Review record: German interface catalogue (de, #144)
 
+## Android 17: the local network permission on the first-run screen (2026-12-12, #459)
+7 new keys (`app.firstRun.localNetwork.title`, `.why`, `.maybe`, `.allow`, `.refused`, `.settings` and
+`app.firstRun.saved.localNetwork`: the step that asks for Android 17's local network permission, its refusal and the
+saved server that waits for it), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the first-run screen's existing strings and the screen described. **Agent reviews only; no person has
+reviewed these strings.** Applied:
+- Both: `allow` „Zugriff erlauben“, `settings` „Einstellungen öffnen“ and the title OK.
+- Both: „Android lässt qinqin nur mit deiner Erlaubnis darauf zugreifen“ instead of „… lässt qinqin ihn … erreichen“
+  (the pronoun between two names was clumsy; „zugreifen“ repeats the title's and the button's „Zugriff“), the same in
+  `why` and `saved.localNetwork`; R2's „Wenn dieser Server … ist, lässt Android …“ for `maybe` (the draft's „Falls …:“
+  read stiff).
+- Both: `refused` names the settings as Android does („Einstellungen“, matching the button, not
+  „Systemeinstellungen“), the path quoted with an arrow („Berechtigungen“ → „Geräte in der Nähe“, Android's German
+  labels) and Android's verb „zulassen“ (R1); R1's „Server im Internet (HTTPS) brauchen sie nicht“.
+- Both, for the English source: "home network" is too narrow (a school's server on the school's network) and the
+  existing strings say "your own network"; the source now says "local network" (Android's own term), German „lokales
+  Netzwerk“ in all five sentences instead of the draft's „Heimnetz“. Not taken: changing the existing
+  `problem.insecurePublic` (out of this change's scope).
+
 ## Learner messages without the server secret's name (2026-12-12, #540)
 4 changed keys, after the owner decided that learners should not read `QINQIN_SECRET`: each now says the server is not
 set up and sends the reader to „die Administration deines Servers“ (as `account.mfa.totpUnavailable` already did).
