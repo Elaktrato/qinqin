@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 
 import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { testContext } from '#lib/testing/context.ts';
 import BottomBar from './BottomBar.svelte';
 import { DEFAULT_BAR } from './navLayout';
 import { homeSection, type FrameSection } from './sections';
@@ -85,7 +86,27 @@ describe('BottomBar', () => {
 		expect(more.getAttribute('aria-expanded')).toBe('true');
 		const links = within(sheet).getAllByRole('link');
 		expect(links.map((a) => a.textContent?.trim())).toEqual(['Community', 'Garden', 'Decks', 'Grammar', 'Edit the bar']);
-		expect(links.at(-1)!.getAttribute('href')).toBe('/settings?tab=layout#bottom-bar');
+		// Home's edit mode at the bottom bar (#493).
+		expect(links.at(-1)!.getAttribute('href')).toBe('/?edit=bar');
+	});
+
+	it('Edit the bar leaves a request only on Home itself; elsewhere the address opens it, once (#493 review)', async () => {
+		const ctx = testContext();
+		setUrl('/garden');
+		render(BottomBar, { props: { sections: six, bar: DEFAULT_BAR, current: 'garden' }, context: ctx.context });
+		await fireEvent.click(screen.getByRole('button', { name: 'More' }));
+		const away = new MouseEvent('click', { bubbles: true, cancelable: true });
+		within(await screen.findByRole('dialog', { name: 'More' })).getByRole('link', { name: 'Edit the bar' }).dispatchEvent(away);
+		expect(ctx.app.homeEdit.pending).toBeNull();
+		expect(away.defaultPrevented).toBe(false);
+		cleanup();
+		setUrl('/');
+		render(BottomBar, { props: { sections: six, bar: DEFAULT_BAR, current: 'home' }, context: ctx.context });
+		await fireEvent.click(screen.getByRole('button', { name: 'More' }));
+		const home = new MouseEvent('click', { bubbles: true, cancelable: true });
+		within(await screen.findByRole('dialog', { name: 'More' })).getByRole('link', { name: 'Edit the bar' }).dispatchEvent(home);
+		expect(ctx.app.homeEdit.pending).toBe('bar');
+		expect(home.defaultPrevented).toBe(true);
 	});
 
 	it('More is current on a page of one of its rows, and the sheet marks that row', async () => {

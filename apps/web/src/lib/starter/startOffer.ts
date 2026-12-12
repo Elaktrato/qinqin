@@ -1,6 +1,8 @@
 // The start offer on Home (#225, #358 StartOffer board): a fresh workspace (no card, no known mark, no course
 // event) is asked how it wants to start, from the ways that apply (startWays). "Not now" is remembered on this device
 // only, per workspace; the keys of the older course-start, Starter and placement offers still count.
+import { dismissKey, setDismissed } from '#lib/placement/offer.ts';
+import { setStarterDismissed, starterDismissKey } from './offer';
 
 export function courseStartDismissKey(workspaceId: number): string {
 	return `qinqin.courseStart.dismissed.${workspaceId}`;
@@ -19,6 +21,27 @@ export function setCourseStartDismissed(storage: Storage | null, workspaceId: nu
 		storage?.setItem(courseStartDismissKey(workspaceId), '1');
 	} catch {
 		// Private mode or denied storage: the card shows again next visit.
+	}
+}
+
+/**
+ * dismissStart is "Not now" on the whole offer (and its removal in Home's edit mode, #493): the Starter and placement
+ * ways, and the course start where a course applies.
+ */
+export function dismissStart(storage: Storage | null, workspaceId: number, course: boolean): void {
+	if (course) setCourseStartDismissed(storage, workspaceId);
+	setStarterDismissed(storage, workspaceId);
+	setDismissed(storage, workspaceId);
+}
+
+/** clearStartDismissed brings the offer back (Home's edit mode, #493): every "Not now" key of this workspace goes. */
+export function clearStartDismissed(storage: Storage | null, workspaceId: number): void {
+	for (const key of [courseStartDismissKey(workspaceId), starterDismissKey(workspaceId), dismissKey(workspaceId)]) {
+		try {
+			storage?.removeItem(key);
+		} catch {
+			// Private mode or denied storage: nothing was kept either.
+		}
 	}
 }
 

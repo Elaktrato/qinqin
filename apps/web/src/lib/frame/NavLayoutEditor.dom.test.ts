@@ -5,7 +5,7 @@ import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
 import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
 import { DEFAULT_BAR, type NavLayout, type NavLayoutChange } from '#lib/frame/navLayout.ts';
 import { createNavLayoutStore } from '#lib/frame/navLayoutStore.svelte.ts';
-import NavLayoutSettings from './NavLayoutSettings.svelte';
+import NavLayoutEditor from './NavLayoutEditor.svelte';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -28,7 +28,7 @@ function setup(initial: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] }, sav
 				return { phone: change.phone ?? 'bar', bar: [...(change.bar ?? DEFAULT_BAR)] };
 			})
 	);
-	const view = render(NavLayoutSettings, { props: { store, load: async () => initial, save }, context: ctx.context });
+	const view = render(NavLayoutEditor, { props: { store, load: async () => initial, save }, context: ctx.context });
 	return { store, save, ...view };
 }
 
@@ -49,7 +49,7 @@ afterEach(() => {
 	ctx.session.features.set({ list: [], status: 'idle' });
 });
 
-describe('Settings → Layout: phone navigation', () => {
+describe('Home edit mode → Bottom bar: phone navigation', () => {
 	it('two choices, Bottom bar checked by default, each with a one-line description', () => {
 		setup();
 		const bar = screen.getByRole('radio', { name: 'Bottom bar' });
@@ -69,12 +69,33 @@ describe('Settings → Layout: phone navigation', () => {
 	});
 });
 
-describe('Settings → Layout: the bottom bar', () => {
+describe('Home edit mode → Bottom bar: the bottom bar', () => {
 	it('lists Home, the places and the members: pins first in bar order, then the others in frame order', () => {
 		setup();
 		expect(rowNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Home', 'Decks', 'Journal', 'Grammar', 'Courses']);
 		expect(placeSwitch('Read').getAttribute('aria-checked')).toBe('true');
 		expect(placeSwitch('Journal').getAttribute('aria-checked')).toBe('false');
+	});
+
+	it('every row keeps the same trailing space: pins have the move controls, the others an empty slot, so the switches line up', () => {
+		setup();
+		const rows = [...document.querySelectorAll('[data-section]')].map((place) => place.closest('li')!);
+		expect(rows).toHaveLength(10);
+		for (const li of rows.slice(0, 5)) expect(li.lastElementChild?.classList.contains('controls')).toBe(true);
+		for (const li of rows.slice(5)) {
+			const slot = li.lastElementChild as HTMLElement;
+			expect(slot.hasAttribute('data-sort-slot')).toBe(true);
+			expect(slot.getAttribute('aria-hidden')).toBe('true');
+			expect(slot.childElementCount).toBe(0);
+		}
+	});
+
+	it('a lone pin keeps the empty slot too, lined up with the others', () => {
+		setup({ phone: 'bar', bar: ['study'] });
+		const lone = document.querySelector('[data-section="study"]')!.closest('li')!;
+		expect(within(lone).queryByRole('button', { name: /^Move/ })).toBeNull();
+		expect(lone.lastElementChild?.classList.contains('controls')).toBe(true);
+		expect(lone.lastElementChild?.getAttribute('aria-hidden')).toBe('true');
 	});
 
 	it('explains the five-item rule in one line: all when they fit, else four then More', async () => {
@@ -185,7 +206,7 @@ describe('Settings → Layout: the bottom bar', () => {
 	it('the mount read never overwrites a change made before it lands', async () => {
 		let answer: (v: NavLayout) => void = () => {};
 		const store = createNavLayoutStore({ load: async () => ({ phone: 'bar', bar: [...DEFAULT_BAR] }), storage: () => null });
-		render(NavLayoutSettings, { props: {
+		render(NavLayoutEditor, { props: {
 			store,
 			load: () => new Promise<NavLayout>((resolve) => (answer = resolve)),
 			save: async (c: NavLayoutChange) => ({ phone: c.phone ?? 'bar', bar: [...DEFAULT_BAR] })
@@ -194,5 +215,28 @@ describe('Settings → Layout: the bottom bar', () => {
 		answer({ phone: 'bar', bar: [...DEFAULT_BAR] });
 		await new Promise((r) => setTimeout(r));
 		expect(store.phone).toBe('drawer');
+	});
+
+	it('mounted again while the last editor’s pin is still saving: its read of the old row never lands (#493 review)', async () => {
+		let release: () => void = () => {};
+		const old: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] };
+		const store = createNavLayoutStore({ load: async () => old, storage: () => null });
+		store.set(old);
+		const save = vi.fn(
+			(c: NavLayoutChange) =>
+				new Promise<NavLayout>((resolve) => (release = () => resolve({ phone: 'bar', bar: [...(c.bar ?? DEFAULT_BAR)] })))
+		);
+		const first = render(NavLayoutEditor, { props: { store, load: async () => old, save }, context: ctx.context });
+		await new Promise((r) => setTimeout(r));
+		await fireEvent.click(placeSwitch('Journal'));
+		expect(store.bar).toContain('journal');
+		first.unmount();
+		// A second editor (a tab switch, Done and back): its own read answers with the row before the pin.
+		render(NavLayoutEditor, { props: { store, load: async () => old, save }, context: ctx.context });
+		await new Promise((r) => setTimeout(r));
+		expect(store.bar).toContain('journal');
+		release();
+		await new Promise((r) => setTimeout(r));
+		expect(store.bar).toContain('journal');
 	});
 });

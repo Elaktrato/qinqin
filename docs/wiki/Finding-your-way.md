@@ -24,9 +24,9 @@ The top bar shows no page name: the page's own heading names the page.
 
 ## On a phone (under 720 px)
 
-A phone shows the places either in a **bottom bar** (the default) or in a **side menu**; you choose in Settings → Appearance and layout → Home and navigation.
+A phone shows the places either in a **bottom bar** (the default) or in a **side menu**; you choose under **Bottom bar** while you [edit the home page](#editing-the-home-page).
 
-The **bottom bar** shows Study, Read, Dictionary, Progress and Community, each an icon with its name; the current one is in the accent colour on a soft pill. In Settings → Appearance and layout → Home and navigation you can pin other items, such as Decks or Home, before them: when more than five items would show, the bar shows four and **More**, which lists the rest and **Edit the bar**. If you had kept the old default bar (Home, Decks, Reader, Search), you now get the five places; a bar you arranged yourself stays as it was.
+The **bottom bar** shows Study, Read, Dictionary, Progress and Community, each an icon with its name; the current one is in the accent colour on a soft pill. Under **Bottom bar** in the home page's edit mode you can pin other items, such as Decks or Home, before them: when more than five items would show, the bar shows four and **More**, which lists the rest and **Edit the bar**. If you had kept the old default bar (Home, Decks, Reader, Search), you now get the five places; a bar you arranged yourself stays as it was.
 
 With the **side menu**, the top bar starts with the **menu button**. It opens a drawer:
 
@@ -59,9 +59,22 @@ When the device is offline, or the server cannot be reached, a note at the top o
 
 ## The home page
 
-The home page greets you by the time of day on your device ("Good morning"), shows today's date in your study day, and has a search box (**Search entries…**) that opens Search. Below it come a card for new [milestones](Milestones), when there are any, and your widgets ([Settings → Appearance and layout → Home and navigation](Settings-tour#home-and-navigation) chooses them). If none of your widgets fits the current workspace, the page says so and links to Settings.
+The home page greets you by the time of day on your device ("Good morning"), shows today's date in your study day, and has a search box (**Search entries…**) that opens Search. Below it come a card for new [milestones](Milestones), when there are any, and your widgets, and at the end **Edit home page** ([below](#editing-the-home-page)). If none of your widgets fits the current workspace, the page says so and offers the edit mode.
 
 Coming back to the home page shows what it showed last straight away, and the widgets refresh quietly behind it: there is no loading line on a return visit. After a reload, or in the Android app, the widget layout you chose shows at once too (it is kept on the device for your account and removed when you sign out). When a refresh fails, for example while you are offline, the page keeps what it shows and says "Could not refresh your study data. Showing what was loaded last." The decks page and the Reader's library work the same way.
+
+## Editing the home page
+
+**Edit home page**, at the end of the home page, switches it into edit mode where it is; **Done** leaves it. There is no Save button: every change is saved to your account as you make it, so every device and workspace gets it, and a removed widget comes with a short **Undo**. While you edit, the streak, the level and the offers at the top step aside.
+
+- **On a wide screen** each widget keeps its content under a bar with a drag handle, **Move up**, **Move down** and **×** (remove). Drag a widget by its handle to another place in the grid. A panel beside the grid has two tabs: **Widgets** lists the widgets that are not on the home page, each with a line about it; drag one into the grid where it should go, or **Add** puts it at the end. **Bottom bar** holds the phone's navigation (below).
+- **On a phone** each widget becomes a compact card with its name, a line about it, the buttons and the handle; press and hold a card (or drag the handle) to move it, or use **Move up** and **Move down**. **Add widget** opens a sheet of the widgets that are not shown; tap one to add it at the end. The **Bottom bar** section follows: **On a phone** (bottom bar or side menu), the bar's places with **In the bar** switches and their order, a preview of the bar and **Reset to default**.
+
+Everything works without dragging: Remove, Move up, Move down and Add are buttons, focus stays on the button you used (or moves to the next widget after a removal, and to a widget you just added), and a screen reader hears each change. Nothing animates when your device asks for reduced motion. **Reset to default**, under the widgets, asks first and then restores the default layout (continue course, activity, flashcards, the daily goal, the study plan, then this week; **Continue course** shows only for a language with a [course](Courses)).
+
+The edit mode shows the widgets that can appear in the current workspace. One that does not fit its language keeps its place in your layout for the workspaces where it does; one whose feature is switched off returns when you switch the feature on again (the list of hidden widgets says so). On the **Activity** widget's card you choose its **Heatmap layout**: Garden grid (52 weeks), Month calendar or This week ([Stats and the heatmap](Stats-and-heatmap)); Stats keeps the garden grid.
+
+The address `/?edit` opens the home page in edit mode and `/?edit=bar` at the bottom bar; **Edit the bar** in the bottom bar's **More** goes there too. The old Settings addresses (`/settings?tab=layout`, `/settings?tab=home`) lead to the same place: Settings → Home and navigation is gone, and your layout and bar stay as they were.
 
 ## Pages you can open without signing in
 

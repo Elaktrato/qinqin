@@ -25,7 +25,7 @@ export const statsDef: FeatureDef = {
 			size: 'wide',
 			surfaces: ['home'],
 			component: ActivityHeatmap,
-			// Home shows the layout chosen in Settings → Home.
+			// Home shows the layout chosen in its edit mode (#493).
 			homeComponent: ActivityHome
 		},
 		{
