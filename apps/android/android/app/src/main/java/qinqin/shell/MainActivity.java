@@ -1,6 +1,7 @@
 package qinqin.shell;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.webkit.CookieManager;
 import androidx.activity.EdgeToEdge;
@@ -16,7 +17,9 @@ import com.getcapacitor.CapConfig;
  *   and the message listener are limited to the server URL's origin; links to other hosts open in the system
  *   browser, Bridge.launchIntent);
  * - none (first run, after Change server, or the saved server failed): the bundled first-run screen at
- *   https://localhost, with the failure kind in its query.
+ *   https://localhost, with the failure kind in its query;
+ * - a saved server on the home network while Android 17's local network permission is missing (#459): the
+ *   first-run screen with error=localNetwork, which says why and asks (the WebView would only time out).
  * Plugin options live in capacitor.config.ts; the ones that matter here are set below.
  */
 public class MainActivity extends BridgeActivity {
@@ -56,6 +59,9 @@ public class MainActivity extends BridgeActivity {
         // Old WebViews lack the message listener and the document-start script: Capacitor then exposes its
         // bridge to every page and frame it loads. Never open a remote server like that.
         if (server != null && failure == null && !webViewIsCurrent()) failure = "webview";
+        if (server != null && failure == null && LocalNetwork.mustAsk(Build.VERSION.SDK_INT, LocalNetwork.granted(this), server)) {
+            failure = "localNetwork";
+        }
         CapConfig.Builder b = new CapConfig.Builder(this);
         if (server != null && failure == null) {
             b.setServerUrl(server);

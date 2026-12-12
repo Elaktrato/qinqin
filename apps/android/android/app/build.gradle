@@ -25,8 +25,9 @@ android {
     defaultConfig {
         applicationId identity.appId
         minSdkVersion rootProject.ext.minSdkVersion
-        // Kept explicit (AGP 9 would default it to compileSdk, 37): targeting Android 17 blocks local network
-        // access without the ACCESS_LOCAL_NETWORK runtime permission, and a qinqin server is often on the LAN (#426).
+        // Android 17 (37, #459): local network access needs the ACCESS_LOCAL_NETWORK runtime permission, which the
+        // first-run screen asks for when the server is on a private address (LocalNetwork). Kept explicit so a
+        // compileSdk bump does not move it.
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Release builds pass both from the tag (apps/android/scripts/version-code.mjs, #148); a local or debug
         // build gets package.json's version and code 1.
