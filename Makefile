@@ -2,13 +2,17 @@
 # (.github/workflows/build.yml); nothing here adds a check of its own. Run `make install` once (it is `npm ci` in
 # each npm directory, as CI does). Node 26 (.nvmrc) and the Go of server/go.mod.
 
-.PHONY: help install test quick lint docs-check e2e build speech-engine
+.PHONY: help install test test-race quick lint lint-web lint-go format format-check docs-check e2e build speech-engine
 
 help:
 	@echo "make install     npm ci in apps/web, apps/android and scripts/fonts"
 	@echo "make test        the script tests, the web, Android and font pack tests, go test"
+	@echo "make test-race   go test with the race detector (CI's go job runs it instead of plain go test)"
 	@echo "make quick       only the tests of what changed against origin/develop (not a CI gate)"
-	@echo "make lint        the seed archives, the web and Android type checks, go mod verify and go vet"
+	@echo "make lint        the seed archives, lint-web and lint-go"
+	@echo "make lint-web    type checks, ESLint and the Prettier check of the web app, the add-on and the Android shell"
+	@echo "make lint-go     go mod verify, go vet, the gofmt check and golangci-lint"
+	@echo "make format      Prettier writes the web app, the add-on and the Android shell (format-check only checks)"
 	@echo "make docs-check  sources, the generated API pages, the schema page and the repository guard tests"
 	@echo "make e2e         the browser end-to-end suite (Playwright, Chromium; installs nothing)"
 	@echo "make build       the web app and the browser add-on (dist/addon)"
@@ -31,12 +35,44 @@ test:
 quick:
 	scripts/quick.sh
 
-lint:
+# The race detector (#410): every Go test with -race. CI's go job runs this instead of plain `go test`.
+test-race:
+	cd server && go test -race ./...
+
+lint: lint-web lint-go
 	scripts/check-archives.sh
+
+# Type checks, ESLint (apps/web/eslint.config.js; the add-on through apps/extension/eslint.config.mjs; the Android
+# shell's own apps/android/eslint.config.mjs) with no warnings allowed, and the Prettier check (#410).
+lint-web: format-check
 	cd apps/web && npm run check
 	cd apps/android && npm run check
+	apps/web/node_modules/.bin/eslint --max-warnings 0 apps/web apps/extension
+	cd apps/android && node_modules/.bin/eslint --max-warnings 0 .
+
+# The Go checks (#410): go vet, gofmt (the toolchain's own, from go.mod) and golangci-lint at the pinned version with
+# server/.golangci.yml (errcheck, ineffassign, staticcheck, unused). golangci-lint is built with go.mod's toolchain,
+# which it must be to read this module; `go run` fetches it through the module proxy, checked against the checksum
+# database, and never adds it to go.mod.
+GOLANGCI_LINT_VERSION := v2.15.0
+lint-go:
 	cd server && go mod verify
 	cd server && go vet ./...
+	cd server && unformatted=$$("$$(go env GOROOT)/bin/gofmt" -l .) && \
+		if [ -n "$$unformatted" ]; then echo "gofmt would change:"; echo "$$unformatted"; exit 1; fi
+	cd server && GOTOOLCHAIN=$$(go env GOVERSION) \
+		go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION) run ./...
+
+# Prettier (#410) with /.prettierrc.json and /.prettierignore, from the repository root: apps/web's install formats
+# the web app and the add-on (with prettier-plugin-svelte, apps/web/prettier.config.js), apps/android's the Android
+# shell. Run `make format` before committing; `make format-check` is what `make lint` and CI run.
+format:
+	apps/web/node_modules/.bin/prettier --write --log-level warn apps/web apps/extension
+	apps/android/node_modules/.bin/prettier --write --log-level warn apps/android
+
+format-check:
+	apps/web/node_modules/.bin/prettier --check --log-level warn apps/web apps/extension
+	apps/android/node_modules/.bin/prettier --check --log-level warn apps/android
 
 docs-check:
 	node scripts/check-sources.mjs

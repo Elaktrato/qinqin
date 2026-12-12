@@ -27,6 +27,11 @@ becomes its own data pack with its licence text (`docs/sources.md`, "Stroke-orde
 checks every Go module and every npm package against this list in the `security` workflow (#327), and every Rust crate
 of the speech sidecar in the `speech-engine` workflow; a new dependency with another licence, or none, fails there.
 
+Tools that only check the code run beside it and are not dependencies: golangci-lint (GPL-3.0, `make lint-go`) is
+fetched at a pinned version with `go run`, never vendored, linked, shipped or listed in `server/go.mod`. The npm lint
+and format tools (Prettier, ESLint and their plugins) are development dependencies in the lockfiles, checked like the
+rest (all MIT).
+
 The speech sidecar (`speech-engine/`, the natural voice) is MIT; its crates are listed with their licences and licence
 texts in `speech-engine/THIRD-PARTY.md`, generated from `Cargo.lock` by `scripts/speech-third-party.mjs` (the workflow
 fails when it is stale). Most are MIT and/or Apache-2.0; jpreprocess and its dictionary code are BSD-3-Clause; `ort`

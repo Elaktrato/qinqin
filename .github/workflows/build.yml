@@ -44,19 +44,21 @@ jobs:
       - name: Install web dependencies
         working-directory: apps/web
         run: npm ci
-      - name: Check and test web
+      - name: Install the Android shell's dependencies
+        working-directory: apps/android
+        run: npm ci
+      # `make lint-web` (#410): the type checks (svelte-check, tsc), ESLint with no warnings allowed and the Prettier
+      # check, for the web app, the browser add-on and the Android shell.
+      - name: Lint web, add-on and Android
+        run: make lint-web
+      - name: Test web
         working-directory: apps/web
-        run: |
-          npm run check
-          npm test
+        run: npm test
       # The Android shell's first-run screen (TypeScript, jsdom): cheap, no Android SDK needed. Its Java unit tests
       # run in the android-emulator workflow (./gradlew testDebugUnitTest).
-      - name: Check and test the Android first-run screen
+      - name: Test the Android first-run screen
         working-directory: apps/android
-        run: |
-          npm ci
-          npm test
-          npm run check
+        run: npm test
       # The font pack script's build test needs its subsetter (a build-time
       # tool of the script only) and opencc-js from the web install above;
       # without them the first script test run skips it.
@@ -118,15 +120,18 @@ jobs:
       # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152).
       - name: Install Tesseract
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
-      - name: Vet and test Go
-        working-directory: server
+      # `make lint-go` (#410): go mod verify, go vet, the gofmt check and golangci-lint (server/.golangci.yml, the
+      # version the Makefile pins).
+      - name: Lint Go
+        run: make lint-go
+      # `make test-race` (#410): every Go test with the race detector, in place of a plain go test.
+      - name: Test Go with the race detector
         env:
           QINQIN_REQUIRE_TESSERACT: "1"
-        run: |
-          go mod verify
-          go vet ./...
-          go test ./...
-          go run ./tools/schemadoc --check
+        run: make test-race
+      - name: Schema page
+        working-directory: server
+        run: go run ./tools/schemadoc --check
 
   # Browser end-to-end tests (#157, apps/web/e2e): the real binary with the
   # built SPA embedded, one throw-away data directory and port per worker,
