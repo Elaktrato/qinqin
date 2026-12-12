@@ -8,7 +8,7 @@
 //   modules are evaluated. Call it in a function, a `$derived`, or markup.
 // - Numbers and dates in `{name}` arguments are pre-formatted with `#lib/i18n/format.ts` helpers; a plural's `#` is
 //   formatted for you.
-import en from './messages/en.json';
+import en from './messages/en';
 import { formatMessage, formatParts, type Part } from './message';
 import { DEFAULT_FORMAT_LOCALE, DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, formatLocale, negotiate } from './negotiate';
 
@@ -26,11 +26,13 @@ let messages: Readonly<Record<string, string>> = english;
 let fmtLocale = DEFAULT_FORMAT_LOCALE;
 const warned = new Set<string>();
 
-/** Lazily loaded non-English catalogues; `en` is in the main bundle. */
-const loaders = import.meta.glob<{ default: Record<string, string> }>([
-	'./messages/*.json',
-	'!./messages/en.json',
-	'!./messages/notes.json'
+/**
+ * Lazily loaded non-English catalogues, one chunk per language: `messages/<lang>/index.ts` merges that language's
+ * key-area files (#477). `en` is in the main bundle.
+ */
+const loaders = import.meta.glob<{ default: Readonly<Record<string, string>> }>([
+	'./messages/*/index.ts',
+	'!./messages/en/index.ts'
 ]);
 
 function lookup(key: string): string {
@@ -92,7 +94,7 @@ function deviceLanguages(): readonly string[] {
 /** The language whose catalogue `loadCatalogue(lang)` installs: the negotiated one if it has a file, else en. */
 export function catalogueLanguage(lang: string): string {
 	const resolved = negotiate([lang], SUPPORTED_LANGUAGES);
-	return resolved !== DEFAULT_LANGUAGE && loaders[`./messages/${resolved}.json`] !== undefined
+	return resolved !== DEFAULT_LANGUAGE && loaders[`./messages/${resolved}/index.ts`] !== undefined
 		? resolved
 		: DEFAULT_LANGUAGE;
 }
@@ -104,7 +106,7 @@ export function catalogueLanguage(lang: string): string {
 export async function loadCatalogue(lang: string, device: readonly string[] = deviceLanguages()): Promise<void> {
 	const chosen = catalogueLanguage(lang);
 	let next: Readonly<Record<string, string>> = english;
-	if (chosen !== DEFAULT_LANGUAGE) next = (await loaders[`./messages/${chosen}.json`]()).default;
+	if (chosen !== DEFAULT_LANGUAGE) next = (await loaders[`./messages/${chosen}/index.ts`]()).default;
 	language = chosen;
 	messages = next;
 	fmtLocale = formatLocale(chosen, device);

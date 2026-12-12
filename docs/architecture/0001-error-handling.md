@@ -32,7 +32,7 @@ mapper, `writeWorkspaceError` in `server/internal/api/handlers_workspaces.go`). 
 
 **Web.** `ApiError` (`apps/web/src/lib/api/client.ts`) parses the body once into `code` and `body`. A screen
 shows a failure only through `errorText(err, fallback)` (`apps/web/src/lib/api/apiErrors.ts`): the catalogue
-text of a known code (`API_ERROR_KEYS`, `apiError.<code>` in `en.json`), the translated text of a `UserError`,
+text of a known code (`API_ERROR_KEYS`, `apiError.<code>` in `messages/en/apiError.json`), the translated text of a `UserError`,
 the text of a `ShownError` (already interface text), else the screen's own fallback. Errors the app raises for
 the learner are `UserError` (a catalogue key and arguments, `apps/web/src/lib/api/userError.ts`); developer
 errors stay plain `Error`s.

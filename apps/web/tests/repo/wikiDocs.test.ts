@@ -108,7 +108,13 @@ describe('interface language in the wiki and README (#73)', () => {
 	it('a Translating page is linked from the sidebar and says how a language is added', () => {
 		expect(page('_Sidebar.md')).toContain('(Translating-qinqin)');
 		const text = page('Translating-qinqin.md');
-		for (const want of ['en.json', 'catalogue test', 'server/internal/mail/messages', 'i18n-android', 'machine'])
+		for (const want of [
+			'messages/en/',
+			'catalogue test',
+			'server/internal/mail/messages',
+			'i18n-android',
+			'machine'
+		])
 			expect(text, want).toContain(want);
 	});
 	it('the README feature list mentions the interface language', () => {

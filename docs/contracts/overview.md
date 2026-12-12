@@ -240,7 +240,7 @@ Study-day inputs are not rows: the learner's zone history is `GET/PUT /api/me/ti
 ## Interface language
 
 - Every user-visible string comes from a catalogue (`i18n/README.md`): the web's
-  `apps/web/src/lib/i18n/messages/en.json` is the source of every client key; Android converts it to
+  English catalogue (`apps/web/src/lib/i18n/messages/en/`, one file per key area) is the source of every client key; Android converts it to
   `values/strings.xml` with the reference converter (`apps/web/scripts/i18n-android.mjs`) and keeps Android-only
   keys under `android.*`. Plurals, arguments and rich-text tags follow the shared ICU subset; `messages.json` and
   `android-convert.json` pin both sides.

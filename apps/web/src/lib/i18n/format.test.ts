@@ -15,7 +15,7 @@ import {
 	languageName
 } from './format';
 import { installCatalogue, resetCatalogue } from './index';
-import en from './messages/en.json';
+import en from './messages/en';
 
 afterEach(() => resetCatalogue());
 

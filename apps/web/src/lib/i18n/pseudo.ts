@@ -1,5 +1,5 @@
 // The test-only pseudo-locale en-XA (spec Ruling): every message wrapped in ⟦…⟧ and every ASCII letter accented,
-// arguments, tags and plural structure kept. Tests generate it from en.json; it is never a shipped catalogue.
+// arguments, tags and plural structure kept. Tests generate it from the English catalogue; it is never a shipped catalogue.
 import { parseMessage, type Segment } from './message';
 
 const LOWER = 'ȧƀƈḓḗƒɠħīĵķŀḿƞǿƥɋřşŧŭṽẇẋẏẑ';

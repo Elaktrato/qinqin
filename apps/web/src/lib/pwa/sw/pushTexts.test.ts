@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import en from '../../i18n/messages/en.json';
+import en from '../../i18n/messages/en';
 import { rawMessage } from '../../i18n';
 import { FakeCacheStorage } from '../../testing/fakeCaches';
 import {

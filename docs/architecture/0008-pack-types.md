@@ -69,7 +69,7 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
 5. **Contract**: the row in `docs/contracts/packages/pack-types.json` and a line in
    `docs/contracts/CHANGELOG.md`; on the web, the type in `PackType` (`apps/web/src/lib/api/packs.ts`), its
    label, order and uninstall text in `apps/web/src/lib/settings/packsView.ts` and the strings in
-   `apps/web/src/lib/i18n/messages/en.json`.
+   English catalogue (`apps/web/src/lib/i18n/messages/en/`, the area's file).
 6. **Data package**, if it builds one: its package type in `Types()` and its schema in `typeDefs`
    (`server/internal/datapkg/write.go`), `docs/contracts/packages/schemas.json` and `catalogue.json`, and on
    the web `PACKAGE_TYPES` and `PACKAGE_ID` in `apps/web/src/lib/api/packages.ts`.

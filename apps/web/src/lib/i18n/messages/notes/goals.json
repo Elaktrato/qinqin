@@ -1,0 +1,20 @@
+{
+	"goals.item.status": "One line of Home's list of other daily goals (#162): {goal} is goals.name.* or an activity count (\"20 minutes of reading\"), {status} a goals.status.* text or the activity load error.",
+	"goals.name.newCards": "A daily goal in words (#162), e.g. in \"Goal: 10 new cards\"; # is the goal's target.",
+	"goals.name.studyTime": "A daily goal in words (#162); # is the target in minutes.",
+	"goals.page.aDay": "{goal} is a goal in words, e.g. \"50 flashcard reviews\".",
+	"goals.page.break": "Link to the vacation settings.",
+	"goals.page.day": "A small ring's name; {day} is a weekday (\"Tuesday\") or \"Today\", {percent} e.g. \"60%\".",
+	"goals.page.dayBreak": "A small ring's name on a vacation day.",
+	"goals.page.dayNone": "A small ring's name on a day without a goal.",
+	"goals.page.doneLeft": "Today's progress under the main goal; the numbers are in the goal's unit (reviews, minutes …).",
+	"goals.page.met": "The main goal over the last seven days; vacation days are not counted.",
+	"goals.page.metStreak": "{met}: \"Met on 5 of 7 days\"; {streak}: \"Goal streak: 12 days\".",
+	"goals.page.othersCount": "How many more goals besides the main one, of the most allowed (\"2 of 4 more\").",
+	"goals.page.targetSub": "{status}: \"On track\", \"Behind plan\" …; {pace}: \"13 new words a day\".",
+	"goals.progress.newCards": "{amount} is today's count; # is the target, which the plural follows (\"32 of 50 new cards today\").",
+	"goals.sheet.less": "The minus button's name; the screen reader adds \": How many a day\".",
+	"goals.sheet.more": "The plus button's name; the screen reader adds \": How many a day\".",
+	"goals.sheet.unitCount": "Shown under the big number in the goal sheet, e.g. \"50\" over \"a day\".",
+	"goals.sheet.unitMinutes": "Shown under the big number in the goal sheet, e.g. \"20\" over \"minutes a day\"."
+}

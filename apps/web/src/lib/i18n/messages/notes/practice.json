@@ -1,0 +1,23 @@
+{
+	"practice.conjugation.typeFirst": "Shown when Check or Enter is pressed on an empty answer field; \"the form\" is the conjugated form the question asks for (polite, past, ...). Nothing is graded.",
+	"practice.result.line": "{drill} is the drill's or round's name, e.g. \"Tone pairs\".",
+	"practice.translation.askAboutReview": "Heading of the follow-up thread about the whole AI check of an exercise (like journal.followup on a review).",
+	"practice.translation.check": "Button: sends the answer to the learner's AI for corrections (one AI call).",
+	"practice.translation.description": "Description of the translation drill on the Practice list (#307). \"your own AI\": the AI provider and key the learner set up in Settings → AI.",
+	"practice.translation.drill.ask": "Above the sentence to translate in a drill question; the sentence follows on its own line.",
+	"practice.translation.drill.askAi": "Link from the drill question to a new AI-checked exercise of the same sentence.",
+	"practice.translation.drill.gradeLabel": "Group label of the two self-grading buttons.",
+	"practice.translation.drill.hadIt": "Self-grading button after the learner compared their translation with the model translations: right (Good).",
+	"practice.translation.drill.hint": "Hint under the drill's answer field: typing is optional, the learner grades themselves.",
+	"practice.translation.drill.notYet": "Self-grading button: wrong (Again).",
+	"practice.translation.generate": "Button: one AI call writes five new sentences to translate (replacing the earlier AI sentences).",
+	"practice.translation.original": "Heading over the sentence (Tatoeba or course text) the prompt is a translation of, shown after the answer.",
+	"practice.translation.source.ai": "Source button: sentences the learner's AI writes.",
+	"practice.translation.source.aiLine": "{model} is an AI model id, e.g. claude-opus-5-5.",
+	"practice.translation.source.course": "Source button: lines of the course units' reading texts.",
+	"practice.translation.source.courseLine": "{course} is a course title (English).",
+	"practice.translation.source.tatoeba": "Source button: example sentences from Tatoeba (a proper name, the sentence collection tatoeba.org).",
+	"practice.translation.title": "Title of the translation drill (#307) on the Practice list and its rounds.",
+	"practice.translation.translations": "Heading over one to three translations the AI gives (and, in the drill, the original sentence).",
+	"practice.weakest.button": "{count} is the number of items in the round."
+}

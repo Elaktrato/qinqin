@@ -4,20 +4,18 @@
 // on a phone in Japanese with an account in Japanese, where saving English must turn the interface English at once
 // (the language reload) and on every later start, and switching workspaces shows each one's language.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { readLanguage } from '../../scripts/catalogue.mjs';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 const LABEL = 'Interface language in this workspace';
 
-const catalogues = join(import.meta.dirname, '..', '..', 'src', 'lib', 'i18n', 'messages');
 /** A message of the `lang` catalogue (these tests choose the language themselves, not by project). */
 function text(lang: string, key: string): string {
-	const value = (JSON.parse(readFileSync(join(catalogues, `${lang}.json`), 'utf8')) as Record<string, string>)[key];
+	const value = readLanguage(lang)[key];
 	if (value === undefined) throw new Error(`no message ${key} in ${lang}`);
 	return value;
 }

@@ -1,0 +1,6 @@
+{
+	"format.duration.days": "{count, plural, one {# Tag} other {# Tage}}",
+	"format.duration.hours": "{count, plural, one {# Stunde} other {# Stunden}}",
+	"format.duration.minutes": "{count, plural, one {# Minute} other {# Minuten}}",
+	"format.duration.seconds": "{count, plural, one {# Sekunde} other {# Sekunden}}"
+}

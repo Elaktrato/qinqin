@@ -17,7 +17,7 @@ vi.mock('#lib/api/library.ts', () => ({
 
 import { deleteBook, listAllBooks, listBooks } from '#lib/api/library.ts';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import ja from '#lib/i18n/messages/ja.json';
+import ja from '#lib/i18n/messages/ja/index.ts';
 import type { Book } from '#lib/api/types.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Library from './Library.svelte';

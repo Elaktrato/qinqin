@@ -1,0 +1,6 @@
+{
+	"format.duration.days": "{count, plural, other {#日}}",
+	"format.duration.hours": "{count, plural, other {#時間}}",
+	"format.duration.minutes": "{count, plural, other {#分}}",
+	"format.duration.seconds": "{count, plural, other {#秒}}"
+}

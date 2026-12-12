@@ -2,7 +2,7 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import en from '#lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en/index.ts';
 
 vi.mock('#lib/api/sharedDecks.ts', () => ({
 	deckComments: vi.fn(),

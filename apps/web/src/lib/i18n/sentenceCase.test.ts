@@ -2,7 +2,7 @@
 // reviewed list; the English value changes, never the key. The ratchet (sentenceCasePending.json) may only shrink:
 // a listed key that is clean now fails.
 import { describe, expect, it } from 'vitest';
-import en from './messages/en.json';
+import en from './messages/en';
 import names from './sentenceCaseNames.json';
 import pending from './sentenceCasePending.json';
 import { isLabelKey, sentenceCaseFindings } from './sentenceCase';

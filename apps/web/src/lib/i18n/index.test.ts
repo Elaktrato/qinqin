@@ -84,9 +84,9 @@ describe('loadCatalogue', () => {
 });
 
 describe('catalogueLanguage', () => {
-	it('every supported language has a catalogue file (else its start would load en and never match)', () => {
+	it('every supported language has a catalogue folder (else its start would load en and never match)', () => {
 		for (const lang of SUPPORTED_LANGUAGES) {
-			expect(existsSync(resolve(__dirname, 'messages', `${lang}.json`)), lang).toBe(true);
+			expect(existsSync(resolve(__dirname, 'messages', lang, 'index.ts')), lang).toBe(true);
 			expect(catalogueLanguage(lang)).toBe(lang);
 		}
 	});

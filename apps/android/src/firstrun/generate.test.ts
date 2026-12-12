@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { cssVariables, derive } from '../../../web/src/lib/theme/derive';
 import { fallbackTheme } from '../../../web/src/lib/theme/fallback';
 import { FIRST_RUN_KEYS } from '../../../web/src/lib/native/firstRunKeys';
+import { readLanguage } from '../../../web/scripts/catalogue.mjs';
 import { FIRST_RUN_LANGUAGES, inlineLogo, inlineMessages, pickMessages, tokensCss } from './generate';
 
 // #405: the first-run screen's colours and words come from the web app at build time (build-first-run.mjs): the
 // CSS variables of the compiled-in qinqin Day and Night (the same derive rule as the web), and the messages of the
 // web catalogue. Nothing is declared by hand, so a token or a translation reaches the screen with the next build.
-const catalogue = (lang: string): Record<string, string> =>
-	JSON.parse(readFileSync(new URL(`../../../web/src/lib/i18n/messages/${lang}.json`, import.meta.url), 'utf8'));
+const catalogue = (lang: string): Record<string, string> => readLanguage(lang);
 
 describe('tokensCss', () => {
 	const css = tokensCss();

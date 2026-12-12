@@ -47,7 +47,8 @@ export function pickMessages(catalogues: Record<string, Record<string, string>>)
 		out[lang] = {};
 		for (const key of FIRST_RUN_KEYS) {
 			const message = all[key];
-			if (typeof message !== 'string') throw new Error(`first-run message ${key} is missing in ${lang}.json`);
+			if (typeof message !== 'string')
+				throw new Error(`first-run message ${key} is missing in the ${lang} catalogue`);
 			out[lang][key] = message;
 		}
 	}

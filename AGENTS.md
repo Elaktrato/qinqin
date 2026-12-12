@@ -64,8 +64,10 @@ Run `make lint` and `make test` before you call a change done. Never run two web
   [› When you add a feature or a language](docs/wiki/Development.md#when-you-add-a-feature-or-a-language).
 - **Migrations**: after adding one under `server/internal/db/migrations`, run `go run ./tools/schemadoc` from
   `server/` (CI checks the schema page).
-- **i18n**: no hardcoded UI strings (`apps/web/src/lib/i18n/hardcoded.test.ts`). A new key goes into `en.json`,
-  `de.json` and `ja.json` under `apps/web/src/lib/i18n/messages/`; the catalogue and lint tests there say what else.
+- **i18n**: no hardcoded UI strings (`apps/web/src/lib/i18n/hardcoded.test.ts`). A new key `<area>.x.y` goes into
+  `en/<area>.json`, `de/<area>.json` and `ja/<area>.json` under `apps/web/src/lib/i18n/messages/` (one file per key
+  area, keys written in full; a note into `notes/<area>.json`); the catalogue and lint tests there say what else.
+  Node tools read a whole language with `apps/web/scripts/catalogue.mjs`.
 - **Data and licences**: new data needs a clear licence and an entry in `docs/sources.md`. Data with an unclear or
   restrictive licence is fetched locally, gitignored and never committed ([LICENSING.md](LICENSING.md)).
 - **CI supply chain** (`scripts/workflows.test.mjs`): actions pinned to a full SHA with a `# vX` comment, `permissions:`
