@@ -56,12 +56,13 @@ npm --prefix apps/web run e2e
 ## The Makefile
 
 The root `Makefile` runs the gates above in groups; each target runs the same commands as CI and adds no check of
-its own (`make help` lists them):
+its own (`make help` lists them). `make quick` is the one target CI does not run: the fast loop while iterating.
 
 | Target | Runs |
 |---|---|
 | `make install` | `npm ci` in `apps/web`, `apps/android` and `scripts/fonts` |
 | `make test` | `node --test scripts/*.test.mjs`, the web and Android unit tests (`npm test`), the font pack script test, `go test ./...` |
+| `make quick` | `scripts/quick.sh`: for the files changed against `origin/develop` (committed, uncommitted and new), `npx vitest related --run` on the changed `apps/web` files, `go vet` and `go test` for the packages holding a changed `.go` file, `node --test` for the changed `scripts/*.test.mjs` and the test beside each changed `scripts/*.mjs`; it says what it skipped (`QUICK_BASE=<ref>` compares with another ref) |
 | `make lint` | `scripts/check-archives.sh`, `npm run check` in `apps/web` and `apps/android`, `go mod verify`, `go vet ./...` |
 | `make docs-check` | `node scripts/check-sources.mjs`, `node scripts/gen-api-docs.mjs --check`, `go run ./tools/schemadoc --check`, the repository checks (`npx vitest run tests/repo/`) |
 | `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |

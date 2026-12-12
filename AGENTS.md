@@ -26,6 +26,7 @@ make e2e          # Playwright suite; E2E_ARGS=study runs one spec (needs Chromi
 Faster loops while iterating:
 
 ```sh
+make quick                                             # only the tests of what changed against origin/develop
 cd apps/web && npx vitest run src/lib/<folder>        # one web folder
 cd apps/web && npx vitest related src/lib/<file>.ts    # tests touching a file
 cd server && go test ./internal/<pkg>/...              # one Go package
