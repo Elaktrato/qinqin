@@ -1527,6 +1527,22 @@ tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Dies
 only; no person has reviewed this string.** Applied:
 - OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
   „schon“ fits the du tone).
+## Editing the home page in place (2026-12-08, #493)
+12 keys (`app.home.edit.*`: the edit mode's heading, hint, Add/Remove buttons, the hidden-widgets panel, the undo line
+and the empty state with its link), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the edit mode, the panel and the undo strip described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `allShown` „Alle Widgets sind schon auf der Startseite.“; `emptyLink` „<link>Bearbeite die Startseite</link>, um
+  Widgets hinzuzufügen.“ (the infinitive link before „um … zu“ read clipped).
+- R2 only, taken: `restored` „{widget} wieder zur Startseite hinzugefügt.“ (no verb agreement with plural widget names).
+- The rest OK from both, as drafted.
+- Removed with Settings → Startseite und Navigation: `app.home.chooseWidgets`, `settings.home.{hiddenHere, hint, ifAdded,
+  layout.*Description, loadFailed, loading, noWidgets, notFor, on, preview, previewEmpty, previewHint,
+  previewHintLanguage, title}`, `settings.screens.layout` (retired).
+- Second round (the same day, after a code review: edit mode reads the layout again before changes build on it):
+  `app.home.edit.loading`, `app.home.edit.loadFailed`, read by two more reviewer runs (R1, R2). `loading` OK from both,
+  as drafted. Both: `loadFailed` „… ließ sich nicht laden ({reason}). Du kannst es erst ändern, wenn es geladen ist.“
+  (the draft's „Deshalb kannst du es noch nicht ändern“ read stiff; the new line leads into „Wiederholen“).
 ## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
 9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
 `apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,

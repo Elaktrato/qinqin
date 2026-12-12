@@ -25,7 +25,7 @@ export interface PageEntry {
 }
 
 export const PAGES: PageEntry[] = [
-	{ route: '/', files: ['routes/+page.svelte', 'lib/widgets/ActivityHome.svelte', 'lib/widgets/WidgetCard.svelte', 'lib/home/HomeHead.svelte', 'lib/starter/StartOffer.svelte', 'lib/starter/FirstWorkspace.svelte'], owner: '#100', views: ['home', 'empty home'] },
+	{ route: '/', files: ['routes/+page.svelte', 'lib/widgets/edit/HomeWidgets.svelte', 'lib/frame/NavLayoutEditor.svelte', 'lib/widgets/ActivityHome.svelte', 'lib/widgets/WidgetCard.svelte', 'lib/home/HomeHead.svelte', 'lib/starter/StartOffer.svelte', 'lib/starter/FirstWorkspace.svelte'], owner: '#100', views: ['home', 'empty home', 'edit home'] },
 	{ route: '/login', files: ['routes/login/+page.svelte', 'lib/account/AuthScreen.svelte'], owner: '#106', views: ['password', 'two-step code', 'email start', 'email code'] },
 	{ route: '/register', files: ['routes/register/+page.svelte'], owner: '#106', views: ['register'] },
 	{ route: '/reset', files: ['routes/reset/+page.svelte'], owner: '#106', views: ['request link', 'set password'] },
@@ -33,7 +33,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/account/password', files: ['routes/account/password/+page.svelte'], owner: '#106', views: ['forced password'] },
 	{ route: '/account/two-factor-setup', files: ['routes/account/two-factor-setup/+page.svelte', 'lib/account/TwoFactorSetup.svelte', 'lib/account/QrCode.svelte', 'lib/account/RecoveryCodes.svelte'], owner: '#106', views: ['two-step setup'] },
 	{ route: '/settings/themes', files: ['routes/settings/themes/+page.svelte', 'lib/settings/themeEditor/ThemeEditor.svelte', 'lib/settings/themeEditor/ThemePreview.svelte'], owner: 'none', views: ['editor'] },
-	{ route: '/settings', files: ['routes/settings/+page.svelte', 'lib/settings/tabs.ts', 'lib/settings/SettingsList.svelte', 'lib/settings/WorkspaceManage.svelte', 'lib/settings/DictionarySettings.svelte', 'lib/settings/DictionaryDetail.svelte', 'lib/settings/DictionaryAdd.svelte', 'lib/settings/SettingsAbout.svelte'], owner: '#106', views: ['list', 'account', 'privacy', 'study', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary', 'dictionary-add', 'admin', 'about'] },
+	{ route: '/settings', files: ['routes/settings/+page.svelte', 'lib/settings/tabs.ts', 'lib/settings/SettingsList.svelte', 'lib/settings/WorkspaceManage.svelte', 'lib/settings/DictionarySettings.svelte', 'lib/settings/DictionaryDetail.svelte', 'lib/settings/DictionaryAdd.svelte', 'lib/settings/SettingsAbout.svelte'], owner: '#106', views: ['list', 'account', 'privacy', 'study', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary', 'dictionary-add', 'admin', 'about'] },
 	{ route: '/flashcards/[...rest]', files: ['routes/flashcards/[...rest]/+page.svelte', 'lib/features/flashcards/FlashcardsPage.svelte'], owner: '#106', views: ['decks view'] },
 	{ route: '/setup', files: ['routes/setup/+page.svelte', 'lib/starter/SetupScreen.svelte'], owner: 'none', views: ['languages', 'start', 'daily goal', 'features'] },
 	{ route: '/study', files: ['routes/study/+page.svelte'], owner: 'none', views: ['study place'] },

@@ -126,6 +126,6 @@ units whose words were loaded while you were online (the current unit and the ne
 Android app shows the same pages.
 
 Courses is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. It is
-one of the Study place's tiles; you can also pin it to the bottom bar in Settings → Appearance and layout → Home and navigation.
+one of the Study place's tiles; you can also pin it to the bottom bar under **Bottom bar** in the home page's edit mode ([Editing the home page](Finding-your-way#editing-the-home-page)).
 
 For developers: [Courses data model](Courses-data-model).

@@ -76,7 +76,7 @@ The library page starts with **Read next** (#183, Chinese and Japanese workspace
 - **Aim for** sets the target, 90 % to 98 % known (95 % by default), per workspace; the line under it says what that means ("about one new word in 20"). A text is suggested when it is at the target to three points above with at least one new word, nearest the target first, then fewer new words, then shorter. When nothing is at the target yet, the three nearest show, marked **A stretch** or **Easy**. Three show at first, **Show more** up to ten.
 - **Known** is what the Words tab calls known: a word you marked "I know this word", or whose card scores at least the reader's threshold (Display settings). A review or a mark updates the figures; nothing is counted again.
 - **Counting:** the server counts each text once with its dictionaries and keeps the count (a book chapter's beside the book, on your own server), until a dictionary, frequency or level pack changes. A long chapter is counted on its first 20,000 characters ("Counted on the start of the chapter"). The first visit to a large library fills in over a minute or two ("Counting 12 more texts…"); later visits answer at once.
-- **Home:** the optional **Read next** widget (Settings → Appearance and layout → Home and navigation) shows the two nearest texts. The end of a book's last chapter links to **What to read next**.
+- **Home:** the optional **Read next** widget (add it with **Edit home page** at the end of the home page) shows the two nearest texts. The end of a book's last chapter links to **What to read next**.
 
 The rule and the route: `docs/contracts/readnext/`.
 

@@ -8,6 +8,7 @@
 import { setApiObserver } from '../api/client';
 import { createPackFaces, type PackFaces } from '../fonts/packFaces.svelte';
 import { createNavLayoutStore, type NavLayoutStore } from '../frame/navLayoutStore.svelte';
+import { HomeEditRequest } from '../widgets/edit/editRequest.svelte';
 import { InstallPrompt } from '../pwa/installPrompt.svelte';
 import { createThemeStore, type ThemeStore } from '../theme/store.svelte';
 import { ShortcutStore } from '../shortcuts/store.svelte';
@@ -36,6 +37,8 @@ export class AppContext {
 	readonly shortcuts = new ShortcutStore();
 	/** The person's phone navigation (bottom bar or side menu). */
 	readonly navLayout: NavLayoutStore;
+	/** A request to open Home's edit mode from a link elsewhere (#493). */
+	readonly homeEdit = new HomeEditRequest();
 	/** The faces of the installed font packs. */
 	readonly fonts: PackFaces;
 	/** The number of unsent reviews the sign-out dialog is asking about; null = no dialog. */
