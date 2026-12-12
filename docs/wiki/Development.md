@@ -4,7 +4,7 @@ Working on qinqin itself: running it from a checkout, the checks CI runs, branch
 
 ## Prerequisites
 
-Go 1.27.5 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js 26 (`.nvmrc`; the `engines` field of each `package.json` says the same, and CI and the Dockerfile use it). Optional: `tesseract` with its language models for offline photo reading, `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
+Go 1.27.5 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js 26 (`.nvmrc`; the `engines` field of each `package.json` says the same, and CI and the Dockerfile use it). Optional: `tesseract` with its language models for offline photo reading (the photo lookup's end-to-end specs need it, with `chi_sim`, `chi_tra`, `jpn` and `jpn_vert`), `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
 
 ## Running from a checkout
 
@@ -378,7 +378,7 @@ switches.
 
 The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
 
-`.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`).
+`.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`), and the Chinese and Japanese models (`tesseract-ocr-chi-sim`, `-chi-tra`, `-jpn`) for the photo lookup's sign fixtures (#467); the e2e shards install the same, so the photo lookup's specs read the signs for real.
 
 `.github/workflows/render-screenshots.yml` runs on pushes to `render-screenshots/**` branches and renders the
 README gallery and the missing screenshot baselines as an artifact ([Screenshot baselines](#screenshot-baselines)).

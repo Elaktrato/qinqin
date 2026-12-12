@@ -100,7 +100,7 @@ Only when you press an AI button, and only to the active provider: the entry tex
 
 ## Limits
 
-30 provider calls per user and rolling hour across all providers (checking a key, a repeated request, every conversation turn and every generation of AI examples count), one AI call in flight per user, 5,000 characters per review, 1,000 characters per conversation message, 50 messages per conversation, 20 open conversations per workspace, 10 MiB and 25 megapixels per photo, at most 10 pending photos and 30 uploads per user and hour, 60 offline reads per user and hour, replies capped at 8 MiB and 150 seconds per call. When the hourly limit is used up the page says "You have used all AI calls for this hour. Try again in …".
+30 provider calls per user and rolling hour across all providers (checking a key, a repeated request, every conversation turn and every generation of AI examples count), one AI call in flight per user, 5,000 characters per review, 1,000 characters per conversation message, 50 messages per conversation, 20 open conversations per workspace, 10 MiB and 25 megapixels per photo, at most 10 pending photos and 30 uploads per user and hour, 60 offline reads per user and hour (shared with Search's [photo lookup](Searching-and-entries#look-up-from-a-photo)), replies capped at 8 MiB and 150 seconds per call. When the hourly limit is used up the page says "You have used all AI calls for this hour. Try again in …".
 
 ## AI voices
 

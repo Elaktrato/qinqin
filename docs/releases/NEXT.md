@@ -9,6 +9,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Look up from a photo (#467).** In a Chinese or Japanese workspace, the camera icon in Search's field opens **Look
+  up from a photo**: take a photo of a sign, a menu or a page (or choose one), draw a box around the text if you like,
+  and read it with your server's text recognition (the default) or your own AI key. The words appear beside the photo,
+  each tappable for the Reader's lookup with **Add to deck**, and the lookup counts in your history; vertical Japanese
+  reads as in the journal. The page says which engine read the text and that it can misread. The photo is read in
+  memory and **never kept on the server**; **Send to Reader** keeps the text as a Reader text and the photo on that
+  device only. A read on the server counts toward the same 60 an hour as the journal's offline reading; without a
+  connection the page says that reading needs the server. For administrators: a new route, `POST /api/recognize`
+  (contract 166), with the journal's limits, and nothing written under `/data`
+  ([Searching and entries](https://github.com/Elaktrato/qinqin/wiki/Searching-and-entries#look-up-from-a-photo)).
 - **Android app: Android 17 and a server on your local network (#459).** The app now targets Android 17, which lets
   an app reach devices on the local network only with the person's permission ("Nearby devices"). On an Android 17
   phone, a server on a local address (`192.168.…`, `10.…`, `*.local`, a bare name such as `nas`, the same list

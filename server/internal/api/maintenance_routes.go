@@ -342,6 +342,8 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/journal/suggestions":                         mWrite,
 	"GET /api/journal/capabilities":                         mRead,
 	"POST /api/journal/transcribe":                          mWrite,
+	"GET /api/recognize":                                    mRead,
+	"POST /api/recognize":                                   mWrite, // an AI read records its call
 	"POST /api/journal/photos":                              mWrite,
 	"GET /api/journal/photos/{id}":                          mRead,
 	"PUT /api/journal/photos/{id}/keepalive":                mWrite,

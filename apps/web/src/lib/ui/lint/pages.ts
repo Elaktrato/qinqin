@@ -222,6 +222,17 @@ export const PAGES: PageEntry[] = [
 		views: ['radical and parts']
 	},
 	{
+		route: '/search/photo',
+		files: [
+			'routes/search/photo/+page.svelte',
+			'lib/search/photo/PhotoLookup.svelte',
+			'lib/search/photo/PhotoBox.svelte',
+			'lib/search/photo/PhotoWords.svelte'
+		],
+		owner: 'none',
+		views: ['choose a photo', 'box and read', 'reading', 'words', 'no text', 'offline']
+	},
+	{
 		route: '/search/draw',
 		files: ['routes/search/draw/+page.svelte'],
 		owner: '#104',

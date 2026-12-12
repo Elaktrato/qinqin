@@ -121,7 +121,7 @@ test('the image installs the vertical Japanese model with the OCR (#152)', () =>
 	assert.match(script, /VERT_SHA256=\$\{TESSDATA_VERT_SHA256:-[0-9a-f]{64}\}/);
 	assert.match(script, /LICENSE_SHA256=\$\{TESSDATA_LICENSE_SHA256:-[0-9a-f]{64}\}/);
 	const wf = readFileSync(join(root, '.github/workflows/build.yml'), 'utf8');
-	assert.match(wf, /apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert/);
+	assert.match(wf, /apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra/);
 });
 
 // The image carries the licence texts of the Go modules in the binary: go-licenses, installed by

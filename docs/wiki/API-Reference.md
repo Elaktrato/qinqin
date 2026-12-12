@@ -150,6 +150,15 @@ All `/api/ai` errors are JSON `{error, message}` and never HTTP 401: 404 `unknow
 | `GET /api/journal/photos/{id}`, `PUT …/{id}/keepalive`, `DELETE …/{id}` | The stored JPEG (`no-store`); keep an open draft's photo alive (204); delete it (204). A foreign workspace or photo is 404 |
 | `POST /api/journal/transcribe` `{workspaceId, photoId, engine: "ai" \| "offline", layout?: "horizontal" \| "vertical"}` | `{text, engine, unreadable}`. `ai` sends the stored photo to the provider with the caller's key (one counted call); `offline` runs Tesseract on the server and sends nothing anywhere (`layout: "vertical"` reads with `jpn_vert`; only offline in a Japanese workspace, else 400 `bad_request`; 409 `ocr_language_missing` "no model for vertical Japanese" without it): 409 `ocr_unavailable` without Tesseract, 409 `ocr_language_missing` for a language without a model, 503 `busy`, 429 `rate_limited` (60 an hour). No automatic fallback; nothing is stored beyond the photo's last-seen time |
 
+### Photo lookup
+
+Search's photo lookup (#467, `docs/contracts/recognize/`); a signed-in user, never an access token; another user's or an unknown workspace is 404 `workspace_not_found`. The photo is read in memory and never stored.
+
+| Route | Purpose |
+|---|---|
+| `GET /api/recognize?workspace=` | What a read can use there: `{ai: <status>, ocr: {available, languageReady, verticalReady, language}}`, as `GET /api/journal/capabilities` |
+| `POST /api/recognize` | Multipart `file` (JPEG, PNG or WebP, sniffed; 10 MiB, 25 megapixels), `workspace`, `engine` (`offline` or `ai`), `layout` (`horizontal`, or `vertical` offline in a Japanese workspace; else 400 `bad_request`). `{text, engine, model, unreadable, truncated}` (`no-store`): the text cleaned (control and bidi characters dropped, empty lines dropped, at most 5,000 code points), `model` the AI model that answered (`""` offline). `offline` runs Tesseract (60 reads an hour, shared with `POST /api/journal/transcribe`: 429 `rate_limited`; 409 `ocr_unavailable`, `ocr_language_missing`; 503 `busy`; 422 `ocr_failed`); `ai` is one AI call with the caller's key (409 `no_key`, `no_vision`, …). 413 `photo_too_large`, 415 `unsupported_image`, 422 `image_too_large`. No fallback between the engines |
+
 ## Accounts and sign-in
 
 The rules are `docs/contracts/auth/` (start with its README); [API overview](API-Overview#authentication) has the flow.

@@ -253,18 +253,10 @@ func (s *studyAPI) handleJournalCapabilities(w http.ResponseWriter, r *http.Requ
 	if !ok {
 		return
 	}
-	st, err := s.aiStatus(r.Context(), u.ID)
+	caps, err := s.readingCapabilities(r.Context(), u.ID, t.language)
 	if err != nil {
 		writeInternal(w, r)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"ai": st,
-		"ocr": map[string]any{
-			"available":     s.ocrAvailable(),
-			"languageReady": s.ocrAvailable() && s.ocr.HasLanguages(journal.OCRLanguages(t.language)),
-			"verticalReady": s.ocrAvailable() && s.ocr.HasLanguages(journal.OCRModels(t.language, journal.LayoutVertical)),
-			"language":      t.language,
-		},
-	})
+	writeJSON(w, http.StatusOK, caps)
 }

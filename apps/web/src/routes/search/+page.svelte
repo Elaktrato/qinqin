@@ -36,6 +36,7 @@
 	import { resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
 	import { dictionaryView, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { firstGloss } from '#lib/search/rowText.ts';
+	import { photoLookupLanguage } from '#lib/search/photo/photoLookup.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
@@ -463,6 +464,9 @@
 					disabled={lang === null}
 				>
 					{#snippet trail()}
+						{#if lang !== null && photoLookupLanguage(lang)}
+							<IconButton label={t('search.byPhoto')} icon="camera" href="/search/photo" />
+						{/if}
 						{#if lang !== null && usesHan(lang)}
 							<IconButton label={t('search.byDrawing')} icon="draw" href="/search/draw" />
 						{/if}

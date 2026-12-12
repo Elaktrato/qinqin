@@ -35,6 +35,7 @@ export const LOGIC_FOLDERS = [
 	'packages',
 	'pitch',
 	'radicals',
+	'recognize',
 	'routing',
 	'security',
 	'session',
