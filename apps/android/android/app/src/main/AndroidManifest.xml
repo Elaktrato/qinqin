@@ -101,4 +101,9 @@
          WebView's audio capture. Recordings stay on the device: nothing is uploaded. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Android 17 (#459): an app that targets API 37 reaches nothing on the local network (its WebView included)
+         without this runtime permission, in the "Nearby devices" group. The first-run screen asks for it only when the
+         server is on a private address (the plain-http rule, LocalNetwork); a server on the internet never needs it.
+         Below Android 17 it does not exist and is never asked for. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 </manifest>

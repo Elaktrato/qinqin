@@ -38,7 +38,14 @@ export const FIRST_RUN_KEYS = [
 	'app.firstRun.saved.webview',
 	'app.firstRun.compat.shellOutdated',
 	'app.firstRun.compat.serverOutdated',
-	'app.firstRun.compat.missing'
+	'app.firstRun.compat.missing',
+	'app.firstRun.localNetwork.title',
+	'app.firstRun.localNetwork.why',
+	'app.firstRun.localNetwork.maybe',
+	'app.firstRun.localNetwork.allow',
+	'app.firstRun.localNetwork.refused',
+	'app.firstRun.localNetwork.settings',
+	'app.firstRun.saved.localNetwork'
 ] as const;
 
 export type FirstRunKey = (typeof FIRST_RUN_KEYS)[number];
