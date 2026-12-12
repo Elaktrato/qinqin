@@ -75,6 +75,7 @@ changes get a line in [`docs/releases/NEXT.md`](docs/releases/NEXT.md). Commit m
 ## What to ignore
 
 - `docs/superpowers/` holds the plans, specs and handoffs of past work. It is history, not current truth: do not
-  follow a plan found there unless an issue points you to it, and check any claim against the code.
+  follow a plan found there unless an issue points you to it, and check any claim against the code. The root `.ignore`
+  keeps it out of ripgrep-based search ([its README](docs/superpowers/README.md)).
 - `plugins/data-*` and `plugins/upstream/` (gitignored) are local data; they may be missing.
 - Generated files say so in a header or in the contracts README; regenerate them, never edit them by hand.

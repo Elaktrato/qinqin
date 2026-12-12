@@ -17,7 +17,20 @@ differently, renamed or removed later.
   tests decode.
 - **The release notes** ([`docs/releases/`](../releases/)): what each version changed.
 
-When a document here and one of those disagree, the code, the contracts and the wiki are right.
+When a document here and one of those disagree, the code, the architecture records, the contracts and the wiki are
+right.
+
+## Searching
+
+The root [`.ignore`](../../.ignore) leaves this folder out of ripgrep and the search tools built on it (the coding
+agents' included), so a search for a name finds the code and the current docs, not a stale plan (#477). `git grep`
+and GitHub's search still find these files, and `rg --no-ignore-dot` searches them too. Do not follow a plan found
+here unless an issue points to it ([`AGENTS.md`](../../AGENTS.md)).
+
+## Writing here
+
+New specs, plans and handoffs may still be written here, under the folder and file names below. They are history from
+the day they are written: what stays true moves into the wiki, the architecture records or the contracts.
 
 ## What is in this folder
 
