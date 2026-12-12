@@ -122,8 +122,15 @@ afterEach(() => {
 });
 
 describe('sources in the lighter look (#106)', () => {
-	const source = readFileSync(join(__dirname, '+page.svelte'), 'utf8');
-	const css = source.slice(source.indexOf('<style>'));
+	// The page and the components it draws its tables, notes and credits with (lib/sources, #477).
+	const files = [
+		join(__dirname, '+page.svelte'),
+		...['PackTableView', 'PackNotes', 'CreditList', 'NoticeParagraphs'].map((name) =>
+			join(__dirname, '../../lib/sources', `${name}.svelte`)
+		)
+	].map((file) => readFileSync(file, 'utf8'));
+	const source = files.join('\n');
+	const css = files.map((text) => text.slice(text.indexOf('<style>'))).join('\n');
 
 	it('every table is a .ui-table inside a named scroll region, and no view has a primary action', async () => {
 		localStorage.setItem('qinqin.token', 'tok');

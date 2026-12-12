@@ -3,7 +3,6 @@
 	"apps/web/src/lib/features/flashcards/browse/CardBrowser.svelte": 858,
 	"apps/web/src/lib/features/journal/EntryEditor.svelte": 896,
 	"apps/web/src/lib/widgets/edit/HomeWidgets.svelte": 1206,
-	"apps/web/src/routes/sources/+page.svelte": 1319,
 	"server/internal/announcements/announcements.go": 838,
 	"server/internal/api/oidc.go": 891,
 	"server/internal/api/passkeys.go": 975,
