@@ -6,7 +6,7 @@ export const ssr = false;
 export const prerender = false;
 
 import { getLanguage, loadCatalogue } from '#lib/i18n/index.ts';
-import { applyDocumentLanguage, beginStart, startupLanguage } from '#lib/i18n/interfaceLanguage.ts';
+import { applyDocumentLanguage, beginStart, browserLanguages, startupLanguage } from '#lib/i18n/interfaceLanguage.ts';
 import { getToken } from '#lib/api/client.ts';
 import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
 import { applyStartupTheme } from '#lib/theme/apply.ts';
@@ -41,7 +41,7 @@ export async function load(): Promise<Record<string, never>> {
 	// Signed in: a session (#377: the session key of a cookie session, or a legacy bearer token not moved yet). Read
 	// as signed out, a start would always open in the browser's language (#484).
 	const signedIn = getToken() !== null;
-	const browser = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
+	const browser = browserLanguages();
 	await loadCatalogue(startupLanguage({ signedIn, storage: store, browser, workspace: rememberedWorkspace(store) }));
 	if (typeof document !== 'undefined') applyDocumentLanguage(document.documentElement, getLanguage());
 	beginStart(sessionStorageOrNull());
