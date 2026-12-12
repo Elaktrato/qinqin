@@ -1,0 +1,104 @@
+package backup
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// The safety export a restore writes first (the user's data as it was) and the rule that keeps the newest ones.
+
+// SafetyDir is where a user's pre-restore exports live.
+func SafetyDir(dataDir string, userID int64) string {
+	return filepath.Join(dataDir, "backups", "pre-restore", strconv.FormatInt(userID, 10))
+}
+
+// WriteSafetyExport writes the user's current data to <data>/backups/
+// pre-restore/<id>/<ts>.zip (temp file, then rename) and removes the older
+// ones: only the newest is kept.
+func WriteSafetyExport(ctx context.Context, d RestoreDeps, userID int64) (string, error) {
+	dir := SafetyDir(d.DataDir, userID)
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return "", fmt.Errorf("backup: safety export dir: %w", err)
+	}
+	now := d.now().UTC()
+	final := filepath.Join(dir, now.Format("20060102-150405.000")+".zip")
+	tmp := final + ".part"
+	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+	if err != nil {
+		return "", fmt.Errorf("backup: safety export: %w", err)
+	}
+	_, err = WriteUser(ctx, d.DB, d.DataDir, userID, f, Meta{AppVersion: AppVersion, SchemaVersion: SchemaVersion(ctx, d.DB), Now: now})
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
+		os.Remove(tmp)
+		return "", fmt.Errorf("backup: safety export: %w", err)
+	}
+	if err := os.Rename(tmp, final); err != nil {
+		os.Remove(tmp)
+		return "", err
+	}
+	pruneSafetyDir(dir, now)
+	return final, nil
+}
+
+// pruneSafetyDir keeps the newest three safety exports and every one younger
+// than 7 days (whichever keeps more); the rest go. An older copy is never
+// dropped merely because a newer one was written: it needs three newer ones.
+func pruneSafetyDir(dir string, now time.Time) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return
+	}
+	var names []string
+	for _, e := range entries {
+		if strings.HasSuffix(e.Name(), ".zip") {
+			names = append(names, e.Name())
+		}
+	}
+	slices.Sort(names) // names are timestamps: oldest first
+	for i, n := range names {
+		if i >= len(names)-3 {
+			break // the newest three
+		}
+		info, err := os.Stat(filepath.Join(dir, n))
+		if err == nil && now.Sub(info.ModTime()) <= 7*24*time.Hour {
+			continue
+		}
+		os.Remove(filepath.Join(dir, n))
+	}
+}
+
+// LatestSafetyExport returns the newest safety export of the user, if any.
+func LatestSafetyExport(dataDir string, userID int64) (string, bool) {
+	entries, err := os.ReadDir(SafetyDir(dataDir, userID))
+	if err != nil {
+		return "", false
+	}
+	best := ""
+	for _, e := range entries {
+		if strings.HasSuffix(e.Name(), ".zip") && e.Name() > best {
+			best = e.Name()
+		}
+	}
+	if best == "" {
+		return "", false
+	}
+	return filepath.Join(SafetyDir(dataDir, userID), best), true
+}
+
+// SweepSafetyExports applies the retention rule (newest three or 7 days) to every user.
+func SweepSafetyExports(dataDir string, _ time.Duration, now time.Time) {
+	root := filepath.Join(dataDir, "backups", "pre-restore")
+	users, _ := os.ReadDir(root)
+	for _, u := range users {
+		pruneSafetyDir(filepath.Join(root, u.Name()), now)
+	}
+}
