@@ -4,7 +4,11 @@
 //   3. a reader lookup by a real touch (adb tap) on a word; the sheet shows the dictionary entry;
 //   4. the bottom bar (#356: the five places edge to edge; a pinned sixth item brings More) and the Android back
 //      button: sheet, menu and dialog first, then history, then the app leaves to the background (it must not crash);
-//   5. offline dictionaries (#455): keep the sample dictionary ja-mini on the device; with the server stopped a tap in
+//   5. the home-screen widget (#468, suites/widget.mjs): signing out clears its counts; signed in, the web app hands
+//      over the cards due now, the new cards left today and the streak, and new ones after the study session; the
+//      shell's own rule (a day that is over is stale); the widget's and shortcuts' actions open Study and Search;
+//      placed on the launcher at the end for the Day and Night shots;
+//   6. offline dictionaries (#455): keep the sample dictionary ja-mini on the device; with the server stopped a tap in
 //      the open chapter ("Offline match", books are not kept offline) and Add to deck; then in airplane mode a cold
 //      start, search ("Offline results"), the entry ("Offline copy") and a study session; back online the server
 //      holds the card once and its review once.
@@ -29,6 +33,7 @@ import {
 } from '../page.mjs';
 import { addBook, addCards, apiLogin, resilient, reviewsOf, setBar } from './common.mjs';
 import { navigationBarTop, statusBarBottom, underNavigationBar } from '../chrome.mjs';
+import { actionsOpenScreens, placeWidget, shellRule, widgetWhen } from './widget.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む'];
 
@@ -69,6 +74,8 @@ export async function run(ctx) {
 			await click(ctx.cdp, find.named('Sign out'));
 		});
 		await waitFor('the sign-in page', async () => (await where(ctx.cdp)).path === '/login', { timeout: 30_000 });
+		// Signing out clears the home-screen widget's counts (#468): they were the person's.
+		num.widgetSignedOut = await widgetWhen(ctx.cdp, 'cleared by signing out', (w) => w.counts === null, 20_000);
 		screenshot('core-01-sign-in');
 		await focusField(ctx.cdp, find.field('Username'));
 		await typeText(ctx.cdp, B.username);
@@ -94,6 +101,24 @@ export async function run(ctx) {
 		return { alert };
 	});
 	if (rec.suiteFailed()) return;
+
+	await rec.step(
+		'widget: signed in, the web app hands the shell B’s counts (four new cards, nothing due)',
+		async () => {
+			num.widgetBefore = await widgetWhen(
+				ctx.cdp,
+				'Japanese, four new cards, nothing due, no streak',
+				(w) =>
+					w.state === 'fresh' &&
+					w.counts?.workspace === 'Japanese' &&
+					w.counts.fresh >= WORDS.length &&
+					w.counts.due === 0 &&
+					w.counts.streak === 0
+			);
+			return num.widgetBefore;
+		}
+	);
+	let sessionEnd = 0;
 
 	await rec.step(
 		'study: grade a card, go BACK, regrade it; the server holds the replacement exactly once',
@@ -149,6 +174,7 @@ export async function run(ctx) {
 				await click(ctx.cdp, find.named('Good'));
 			}
 			await waitText(ctx.cdp, /Done for now/);
+			sessionEnd = Date.now();
 			screenshot('core-04-session-done');
 			// The server: one review per card plus one replacement that names the review it voids (events/review-replace.json).
 			const reviews = await waitFor(
@@ -183,6 +209,54 @@ export async function run(ctx) {
 			};
 			await click(ctx.cdp, find.named('End session')).catch(() => {});
 			return num.studyBack;
+		}
+	);
+
+	await rec.step(
+		'widget: after the session the counts say nothing due, no new card left, a streak of 1',
+		async () => {
+			// The page's clock is the device's; the counts are taken after the last grade (2 s debounce).
+			const end = sessionEnd - 60_000;
+			num.widgetAfter = await widgetWhen(
+				ctx.cdp,
+				'the session’s counts',
+				(w) =>
+					w.state === 'fresh' &&
+					w.counts?.takenAt > end &&
+					w.counts.due === 0 &&
+					w.counts.fresh === 0 &&
+					w.counts.streak === 1
+			);
+			if (!(num.widgetAfter.counts.staleAt > num.widgetAfter.counts.takenAt))
+				throw new Error(`the day's end: ${JSON.stringify(num.widgetAfter)}`);
+			return num.widgetAfter;
+		}
+	);
+
+	await rec.step(
+		'widget: the shell’s rule (a day that is over is stale, bad counts refused), then counts again',
+		async () => {
+			const r = await shellRule(ctx.cdp);
+			if (r.stale.state !== 'stale' || r.refused === null || r.after.state !== 'stale')
+				throw new Error(JSON.stringify(r));
+			// Back in the front, the web app sends the counts again.
+			await ctx.cdp.eval("document.dispatchEvent(new Event('visibilitychange'))");
+			const again = await widgetWhen(
+				ctx.cdp,
+				'sent again',
+				(w) => w.state === 'fresh' && w.counts?.workspace === 'Japanese' && w.counts.streak === 1
+			);
+			num.widgetRule = { ...r, again };
+			return num.widgetRule;
+		}
+	);
+
+	await rec.step(
+		'widget and app shortcuts: Look up and Add a word open Search focused, Study the study sheet',
+		async () => {
+			num.widgetActions = await actionsOpenScreens(ctx);
+			await ctx.cdp.eval("location.assign('/')");
+			return num.widgetActions;
 		}
 	);
 
@@ -421,6 +495,16 @@ export async function run(ctx) {
 	);
 
 	await offlineDictionary(ctx, B);
+
+	// Last, because the launcher's dialog and the home screen leave the app: the widget on the launcher, for the shots.
+	await rec.step(
+		'widget: placed on the home screen (Day and Night shots; best effort, the launcher’s dialog)',
+		async () => {
+			num.widgetHome = await placeWidget(ctx);
+			ctx.launch();
+			return num.widgetHome;
+		}
+	);
 
 	rec.numbers.coreErrors = errors.slice(0, 20);
 	await rec.step('core: no uncaught page errors during the suite', async () => {

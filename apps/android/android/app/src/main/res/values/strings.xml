@@ -4,4 +4,35 @@
     <string name="title_activity_main">qinqin</string>
     <string name="shortcut_change_server">Change server</string>
     <string name="lookup_in_qinqin">Look up in qinqin</string>
+    <!-- The home-screen widget and the app shortcuts (#468). -->
+    <string name="shortcut_study">Study</string>
+    <string name="shortcut_look_up">Look up</string>
+    <string name="shortcut_add_word">Add a word</string>
+    <string name="widget_label">Cards due</string>
+    <string name="widget_description">Cards due now, new cards left today and your streak, with the Look up and Add a word buttons.</string>
+    <string name="widget_due">due</string>
+    <string name="widget_new">new</string>
+    <string name="widget_streak_preview">days in a row</string>
+    <string name="widget_open_to_update">Open to update</string>
+    <string name="widget_updated">Updated %1$s</string>
+    <string name="widget_look_up">Look up</string>
+    <string name="widget_add_word">Add a word</string>
+    <string name="widget_a11y_counts">%1$s: %2$s, %3$s, %4$s. %5$s. Opens Study.</string>
+    <string name="widget_a11y_stale">%1$s: open to update. Opens Study.</string>
+    <plurals name="widget_streak">
+        <item quantity="one">day in a row</item>
+        <item quantity="other">days in a row</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="one">%d card due</item>
+        <item quantity="other">%d cards due</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="one">%d new card left today</item>
+        <item quantity="other">%d new cards left today</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
+    </plurals>
 </resources>

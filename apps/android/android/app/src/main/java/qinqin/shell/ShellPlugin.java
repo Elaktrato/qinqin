@@ -1,6 +1,8 @@
 package qinqin.shell;
 
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -11,6 +13,8 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.WindowManager;
 import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.webkit.WebView;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
@@ -23,8 +27,8 @@ import com.getcapacitor.annotation.PermissionCallback;
 
 /**
  * qinqin's own tiny Capacitor plugin ("QinqinShell"): the saved server address, "Change server", Android 17's local
- * network permission for a server on the home network (#459, LocalNetwork), and the colour behind the system bars,
- * plus keep-awake and vibration. The other pieces of the shell are their own plugins
+ * network permission for a server on the home network (#459, LocalNetwork), the colour behind the system bars, the
+ * home-screen widget's counts (#468, StudyWidget) and the keyboard for a focused field, plus keep-awake and vibration. The other pieces of the shell are their own plugins
  * (SpeechPlugin, FilesPlugin, SharePlugin, NotificationsPlugin), registered in MainActivity; the rest is stock
  * Capacitor (App, ...).
  */
@@ -186,6 +190,91 @@ public class ShellPlugin extends Plugin {
         }
         r.put("vibrated", ok);
         call.resolve(r);
+    }
+
+    /**
+     * `{due, fresh, streak, workspace, takenAt, staleAt}`: the home-screen widget's counts (#468), computed by the web
+     * app (lib/home/phoneWidget.ts); stored on the device and drawn. Refused when a value is out of range
+     * (WidgetCounts.of).
+     */
+    @PluginMethod
+    public void setWidget(PluginCall call) {
+        JSObject d = call.getData();
+        Long due = ReminderSpec.asLong(d.opt("due"));
+        Long fresh = ReminderSpec.asLong(d.opt("fresh"));
+        Long streak = ReminderSpec.asLong(d.opt("streak"));
+        Long takenAt = ReminderSpec.asLong(d.opt("takenAt"));
+        Long staleAt = ReminderSpec.asLong(d.opt("staleAt"));
+        WidgetCounts counts = due == null || fresh == null || streak == null || takenAt == null || staleAt == null
+            ? null
+            : WidgetCounts.of(due, fresh, streak, call.getString("workspace", ""), takenAt, staleAt);
+        if (counts == null) {
+            call.reject("not valid widget counts");
+            return;
+        }
+        WidgetStore.put(getContext(), counts);
+        WidgetRender.refresh(getContext());
+        call.resolve();
+    }
+
+    /** Forgets the widget's counts (signing out): it says "Open to update". */
+    @PluginMethod
+    public void clearWidget(PluginCall call) {
+        WidgetRender.clear(getContext());
+        call.resolve();
+    }
+
+    /**
+     * `{counts, state, placed}`: what the widget draws (counts null when none; state "empty", "stale" or "fresh") and
+     * how many are on the home screen. For the emulator suite (apps/android/e2e), which cannot read a launcher's widget.
+     */
+    @PluginMethod
+    public void widgetState(PluginCall call) {
+        Context c = getContext();
+        WidgetCounts counts = WidgetStore.get(c);
+        JSObject r = new JSObject();
+        if (counts == null) {
+            r.put("counts", org.json.JSONObject.NULL);
+        } else {
+            JSObject o = new JSObject();
+            o.put("due", counts.due);
+            o.put("fresh", counts.fresh);
+            o.put("streak", counts.streak);
+            o.put("workspace", counts.workspace);
+            o.put("takenAt", counts.takenAt);
+            o.put("staleAt", counts.staleAt);
+            r.put("counts", o);
+        }
+        r.put("state", WidgetCounts.state(counts, System.currentTimeMillis()).name().toLowerCase(java.util.Locale.ROOT));
+        r.put("placed", WidgetRender.placed(c));
+        call.resolve(r);
+    }
+
+    /** Asks the launcher to place the widget (Android's own dialog); resolves `{asked}` (false: the launcher cannot). */
+    @PluginMethod
+    public void pinWidget(PluginCall call) {
+        AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+        boolean can = m != null && m.isRequestPinAppWidgetSupported();
+        if (can) m.requestPinAppWidget(new ComponentName(getContext(), StudyWidget.class), null, null);
+        JSObject r = new JSObject();
+        r.put("asked", can);
+        call.resolve(r);
+    }
+
+    /**
+     * Raises the keyboard for the page's focused field: the widget's Look up and Add a word open Search with it up
+     * (lib/search/start). A page can focus a field but cannot raise Android's keyboard without a tap.
+     */
+    @PluginMethod
+    public void showKeyboard(PluginCall call) {
+        final Activity activity = getActivity();
+        activity.runOnUiThread(() -> {
+            WebView web = getBridge().getWebView();
+            web.requestFocus();
+            InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) imm.showSoftInput(web, 0);
+            call.resolve();
+        });
     }
 
     /** The one colour form the web app sends (bars.ts): `#rrggbb`. Named colours and `#aarrggbb` are refused. */

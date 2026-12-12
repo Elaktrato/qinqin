@@ -32,6 +32,7 @@
 	import { prepareActiveWorkspace } from '#lib/pwa/prepareRuntime.ts';
 	import { markAppStarted } from '#lib/pwa/bootRetry.ts';
 	import { startReminders } from '#lib/reminders/runtime.ts';
+	import { startPhoneWidget, type PhoneWidgetHandle } from '#lib/home/phoneWidget.ts';
 	import { flushPending } from '#lib/features/scripts/pending.ts';
 	import BrandLink from '#lib/frame/BrandLink.svelte';
 	import LogoutDialog from '#lib/account/LogoutDialog.svelte';
@@ -326,6 +327,24 @@
 		const current = session;
 		if (current === null || !current.workspaces.loaded || app.auth.restriction !== null) return;
 		return untrack(() => startReminders(current));
+	});
+
+	// The Android home-screen widget (#468): the current workspace's counts handed to the shell (lib/home/phoneWidget),
+	// sent again when the workspace changes; the session's end (signing out) clears the widget.
+	let phoneWidget: PhoneWidgetHandle | null = null;
+	$effect(() => {
+		const current = session;
+		if (current === null || !current.workspaces.loaded || app.auth.restriction !== null) return;
+		const handle = untrack(() => startPhoneWidget(current, app.offline));
+		phoneWidget = handle;
+		return () => {
+			handle.stop();
+			if (phoneWidget === handle) phoneWidget = null;
+		};
+	});
+	$effect(() => {
+		void session?.workspaces.current?.id;
+		untrack(() => phoneWidget?.request());
 	});
 
 	// The person's appearance row: loaded once per signed-in user (not for a

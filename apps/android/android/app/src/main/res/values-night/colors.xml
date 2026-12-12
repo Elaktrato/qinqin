@@ -2,4 +2,10 @@
 <resources>
     <!-- qinqin Night chrome. -->
     <color name="qq_chrome">#201533</color>
+    <!-- The home-screen widget: qinqin Night's panel, text, muted text and accent (cyan). -->
+    <color name="widget_background">#201533</color>
+    <color name="widget_text">#ffffff</color>
+    <color name="widget_muted">#aebbdb</color>
+    <color name="widget_accent">#0ce6f2</color>
+    <color name="widget_ripple">#330ce6f2</color>
 </resources>

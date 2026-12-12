@@ -7,7 +7,8 @@ import java.util.List;
 
 /**
  * What reached the app from outside while it ran or started: a text another app shared ("Share" > qinqin), a
- * text selected elsewhere ("Look up in qinqin"), or the route of a tapped notification (via NotificationTapActivity). The web app drains it
+ * text selected elsewhere ("Look up in qinqin"), the route of a tapped notification (via NotificationTapActivity), or
+ * the screen a home-screen widget tap or a launcher shortcut opens (ShellActions, #468). The web app drains it
  * when its session is ready (QinqinShare.takeIncoming), so nothing is lost while it loads or while the person
  * signs in. In memory only: the queue dies with the process, which is fine for a tap or a share.
  */
@@ -51,6 +52,19 @@ final class IncomingStore {
             intent.setAction(Intent.ACTION_MAIN);
         }
         if (any && listener != null) listener.run();
+        if (takeAction(action)) intent.setAction(Intent.ACTION_MAIN);
+    }
+
+    /**
+     * A widget tap or a launcher shortcut (#468): its fixed route (ShellActions), queued like a notification's; false
+     * for any other action. The route comes from the action's name, never from the intent's extras.
+     */
+    static synchronized boolean takeAction(String action) {
+        String route = ShellActions.routeOf(action);
+        if (route == null) return false;
+        push("route", route);
+        if (listener != null) listener.run();
+        return true;
     }
 
     /** A tapped notification's route, from NotificationTapActivity (in-process, so not forgeable). Checked again here. */
