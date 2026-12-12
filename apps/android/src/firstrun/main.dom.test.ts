@@ -22,11 +22,11 @@ const { shell, http, app } = vi.hoisted(() => ({
 vi.mock('@capacitor/core', () => ({ CapacitorHttp: http, registerPlugin: () => shell }));
 vi.mock('@capacitor/app', () => ({ App: app }));
 
+import { readLanguage } from '../../../web/scripts/catalogue.mjs';
 import { inlineMessages, pickMessages } from './generate';
 
 // The page as build-first-run.mjs makes it: the web catalogue's first-run messages inlined (#405).
-const catalogue = (lang: string) =>
-	JSON.parse(readFileSync(join(process.cwd(), `../web/src/lib/i18n/messages/${lang}.json`), 'utf8'));
+const catalogue = (lang: string) => readLanguage(lang);
 const messages = pickMessages({ en: catalogue('en'), de: catalogue('de'), ja: catalogue('ja') });
 const page = inlineMessages(readFileSync(join(process.cwd(), 'src/firstrun/index.html'), 'utf8'), messages);
 const answer = { app: 'qinqin', version: '0.7.0', contract: 2, bridge: { level: 1, features: [] } };

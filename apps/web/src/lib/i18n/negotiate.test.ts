@@ -23,22 +23,24 @@ describe('negotiate', () => {
 	});
 });
 
-describe('catalogueLanguages: the list is the catalogue files (#297)', () => {
-	it('is every messages/<tag>.json, en first, the rest sorted; notes.json and other names are not languages', () => {
+describe('catalogueLanguages: the list is the catalogue folders (#297, #477)', () => {
+	it('is every messages/<tag>/index.ts, en first, the rest sorted; notes/ and other names are not languages', () => {
 		const files = [
-			'./messages/notes.json',
-			'./messages/ja.json',
-			'./messages/en.json',
-			'./messages/de.json',
-			'./messages/zh-Hant.json'
+			'./messages/notes/index.ts',
+			'./messages/ja/index.ts',
+			'./messages/en/index.ts',
+			'./messages/de/index.ts',
+			'./messages/zh-Hant/index.ts'
 		];
 		expect(catalogueLanguages(files)).toEqual(['en', 'de', 'ja', 'zh-Hant']);
 		expect(
 			catalogueLanguages([
-				'./messages/README.json',
-				'./messages/EN.json',
-				'./messages/de_DE.json',
-				'./other/fr.json'
+				'./messages/README/index.ts',
+				'./messages/EN/index.ts',
+				'./messages/de_DE/index.ts',
+				'./messages/fr.json',
+				'./messages/fr/admin.json',
+				'./other/fr/index.ts'
 			])
 		).toEqual(['en']);
 	});
@@ -47,8 +49,8 @@ describe('catalogueLanguages: the list is the catalogue files (#297)', () => {
 		expect(catalogueLanguages([])).toEqual(['en']);
 	});
 
-	it('a second catalogue file makes it negotiable with no other change', () => {
-		const supported = catalogueLanguages(['./messages/en.json', './messages/xx.json']);
+	it('a second catalogue folder makes it negotiable with no other change', () => {
+		const supported = catalogueLanguages(['./messages/en/index.ts', './messages/xx/index.ts']);
 		expect(negotiate(['xx-YY'], supported)).toBe('xx');
 	});
 });

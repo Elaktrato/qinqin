@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { afterEach } from 'vitest';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import ja from '#lib/i18n/messages/ja.json';
+import ja from '#lib/i18n/messages/ja/index.ts';
 
 import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 import { deleteDeckText } from './deleteText';

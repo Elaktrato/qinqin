@@ -140,11 +140,14 @@ jobs:
   # Chromium only. Runs beside `test`; a failure blocks like a unit test.
   # Traces, screenshots, videos, the HTML report and the server logs are
   # uploaded only when it fails, for 7 days.
-  # The suite is split into three shards (Playwright's --shard), one runner each: 373 tests since #369 (axe on every
-  # route, 200 % text) took about 19 minutes on one runner. Each shard builds the web app and the binary itself.
-  # The `e2e` job below gathers the shards into the one `e2e` check that develop's ruleset requires.
+  # The suite is split over four runners: 373 tests since #369 (axe on every route, 200 % text) took about 19 minutes
+  # on one. Three run Playwright's --shard of every spec but axe.spec.ts, one runs axe.spec.ts alone (#477 item 6):
+  # --shard splits by test count into consecutive runs, and the axe spec's eleven tests (three of them 3 minutes each,
+  # 12.5 minutes in all) always fell into shard 1, which took 11 to 16 minutes while shard 3 took 5 to 6.
+  # Each runner builds the web app and the binary itself. The `e2e` job below gathers them into the one `e2e` check
+  # that develop's ruleset requires.
   e2e-shard:
-    name: e2e (${{ matrix.shard }}/3)
+    name: e2e (${{ matrix.part }})
     runs-on: ubuntu-latest
     # The unsharded suite took 23 to 30 minutes by 2026-12-09 (446 tests), so its limit was 45 minutes. A shard runs a
     # third of it plus the two builds. The limit only stops a hung run; it checks nothing.
@@ -154,7 +157,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        # The same pattern on both sides (a regular expression on the spec's path), so every test runs exactly once.
+        include:
+          - { shard: '1', part: 1/3, args: --shard=1/3 --grep-invert=axe.spec.ts }
+          - { shard: '2', part: 2/3, args: --shard=2/3 --grep-invert=axe.spec.ts }
+          - { shard: '3', part: 3/3, args: --shard=3/3 --grep-invert=axe.spec.ts }
+          - { shard: axe, part: axe, args: axe.spec.ts }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -191,8 +199,8 @@ jobs:
       # instead of building the web app a second time.
       - name: Build web and run the end-to-end tests
         env:
-          SHARD: ${{ matrix.shard }}
-        run: make e2e E2E_ARGS="--shard=$SHARD/3"
+          PLAYWRIGHT_ARGS: ${{ matrix.args }}
+        run: make e2e E2E_ARGS="$PLAYWRIGHT_ARGS"
       - name: Where the screenshot baselines differ
         if: failure()
         working-directory: apps/web

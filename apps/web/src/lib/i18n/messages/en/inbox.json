@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "Friend requests, cheers, replies and news from your groups show up here.",
+	"inbox.empty.title": "Nothing new",
+	"inbox.group.earlier": "Earlier",
+	"inbox.group.today": "Today",
+	"inbox.group.week": "This week",
+	"inbox.item.announcement": "Announcement: {title}",
+	"inbox.item.challengeHalfway": "{group}: “{challenge}” is halfway through",
+	"inbox.item.challengeLastDay": "{group}: last day of “{challenge}”",
+	"inbox.item.challengeStart": "{group}: “{challenge}” starts today",
+	"inbox.item.cheer": "{name} cheered you on",
+	"inbox.item.correctionAccepted": "Your correction to {word} was accepted",
+	"inbox.item.deckComment": "{count, plural, one {{name} commented on “{deck}”} other {{name} and others left # comments on “{deck}”}}",
+	"inbox.item.deckReply": "{name} replied to your comment on “{deck}”",
+	"inbox.item.friendRequest": "{name} wants to be friends",
+	"inbox.item.journalComment": "{count, plural, one {{name} commented on your shared journal entry} other {# new comments on your shared journal entry}}",
+	"inbox.item.journalCorrection": "{count, plural, one {{name} suggested a correction to your journal entry} other {{name} suggested # corrections to your journal entry}}",
+	"inbox.item.studyTogether": "{name} asks to study together",
+	"inbox.item.upvote": "{count, plural, one {# person upvoted your mnemonic for {word}} other {# people upvoted your mnemonic for {word}}}",
+	"inbox.markAll": "Mark all read",
+	"inbox.settings": "Choose what you're told about",
+	"inbox.unread": "Unread"
+}

@@ -2,17 +2,15 @@
 // chromium project is English; chromium-de/-ja run some specs in a translated interface, #144/#145). A spec that
 // finds elements by their visible text calls msg(key) instead of writing the English, so it runs in every language.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { test } from '@playwright/test';
+import { readLanguage } from '../../scripts/catalogue.mjs';
 
-const dir = join(import.meta.dirname, '..', '..', 'src', 'lib', 'i18n', 'messages');
 const cache = new Map<string, Record<string, string>>();
 
 function catalogue(lang: string): Record<string, string> {
 	let c = cache.get(lang);
 	if (!c) {
-		c = JSON.parse(readFileSync(join(dir, `${lang}.json`), 'utf8')) as Record<string, string>;
+		c = readLanguage(lang);
 		cache.set(lang, c);
 	}
 	return c;

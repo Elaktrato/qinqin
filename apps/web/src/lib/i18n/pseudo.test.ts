@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatMessage, messageShape, parseMessage } from './message';
 import { pseudoCatalogue, pseudoText } from './pseudo';
-import en from './messages/en.json';
+import en from './messages/en';
 
 // The test-only pseudo-locale en-XA (spec Ruling): every message wrapped and accented, arguments, tags and
 // plural structure kept. Generated in tests, never shipped.

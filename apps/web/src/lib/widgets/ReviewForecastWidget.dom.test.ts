@@ -3,7 +3,7 @@ import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import * as build from '#lib/testing/study.ts';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import ja from '#lib/i18n/messages/ja.json';
+import ja from '#lib/i18n/messages/ja/index.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

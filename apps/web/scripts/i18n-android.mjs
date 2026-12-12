@@ -2,12 +2,14 @@
 // Reference converter from a qinqin message catalogue to an Android strings.xml (issue #73; the normative rule is
 // docs/contracts/i18n/README.md "Android conversion", fixture android-convert.json).
 //
-//   node scripts/i18n-android.mjs <lang.json> [en.json] [notes.json] > values-<lang>/strings.xml
+//   node scripts/i18n-android.mjs src/lib/i18n/messages/<lang> [src/lib/i18n/messages/en] \
+//     [src/lib/i18n/messages/notes] > values-<lang>/strings.xml
 //
-// en.json fixes the argument positions (identical for every language); without it the catalogue is English.
+// Each argument is a catalogue folder (its key-area files merged, #477) or a single .json catalogue. en fixes the
+// argument positions (identical for every language); without it the catalogue is English.
 // Uses the web parser (src/lib/i18n/message.ts) through Node's type stripping.
-import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { readCatalogue } from './catalogue.mjs';
 import { parseMessage } from '../src/lib/i18n/message.ts';
 
 /** `settings.account.title` → `settings_account_title`. */
@@ -115,10 +117,13 @@ export function convert(catalogue, en, notes) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 	const [file, enFile, notesFile] = process.argv.slice(2);
 	if (!file) {
-		console.error('usage: node scripts/i18n-android.mjs <lang.json> [en.json] [notes.json]');
+		console.error(
+			'usage: node scripts/i18n-android.mjs <lang folder or .json> [en folder or .json] [notes folder or .json]'
+		);
 		process.exit(2);
 	}
-	const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
-	const catalogue = read(file);
-	process.stdout.write(convert(catalogue, enFile ? read(enFile) : catalogue, notesFile ? read(notesFile) : {}));
+	const catalogue = readCatalogue(file);
+	process.stdout.write(
+		convert(catalogue, enFile ? readCatalogue(enFile) : catalogue, notesFile ? readCatalogue(notesFile) : {})
+	);
 }

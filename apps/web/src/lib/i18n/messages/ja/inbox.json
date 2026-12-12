@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "フレンドリクエスト、応援、返信、グループからのお知らせがここに表示されます。",
+	"inbox.empty.title": "新しい通知はありません",
+	"inbox.group.earlier": "それ以前",
+	"inbox.group.today": "今日",
+	"inbox.group.week": "この1週間",
+	"inbox.item.announcement": "お知らせ：{title}",
+	"inbox.item.challengeHalfway": "{group}：「{challenge}」が折り返し地点を迎えました",
+	"inbox.item.challengeLastDay": "{group}：「{challenge}」は今日が最終日です",
+	"inbox.item.challengeStart": "{group}：「{challenge}」が今日から始まります",
+	"inbox.item.cheer": "{name}さんから応援が届きました",
+	"inbox.item.correctionAccepted": "「{word}」への修正案が承認されました",
+	"inbox.item.deckComment": "{count, plural, other {「{deck}」に新しいコメントが#件あります（最新：{name}さん）}}",
+	"inbox.item.deckReply": "「{deck}」へのコメントに{name}さんが返信しました",
+	"inbox.item.friendRequest": "{name}さんからフレンドリクエストが届きました",
+	"inbox.item.journalComment": "{count, plural, other {共有した日記に新しいコメントが#件あります（最新：{name}さん）}}",
+	"inbox.item.journalCorrection": "{count, plural, other {{name}さんが日記に#件の訂正を提案しました}}",
+	"inbox.item.studyTogether": "{name}さんが一緒に勉強しようと誘っています",
+	"inbox.item.upvote": "{count, plural, other {「{word}」の覚え方に#人が高評価を付けました}}",
+	"inbox.markAll": "すべて既読にする",
+	"inbox.settings": "通知する内容を選ぶ",
+	"inbox.unread": "未読"
+}

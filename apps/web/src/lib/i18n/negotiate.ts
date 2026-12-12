@@ -6,11 +6,11 @@ export const DEFAULT_LANGUAGE = 'en';
 
 const SETTING = /^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$/;
 
-const CATALOGUE_FILE = /^\.\/messages\/([^/]+)\.json$/;
+const CATALOGUE_FILE = /^\.\/messages\/([^/]+)\/index\.ts$/;
 
 /**
- * The interface languages of a set of catalogue files (`./messages/<tag>.json`): every file named by a language tag
- * (`notes.json` is not one), `en` first (the source catalogue, always there), the others sorted (#297).
+ * The interface languages of a set of catalogue files (`./messages/<tag>/index.ts`, #477): every folder named by a
+ * language tag (`notes/` is not one), `en` first (the source catalogue, always there), the others sorted (#297).
  */
 export function catalogueLanguages(files: readonly string[]): string[] {
 	const tags = new Set<string>();
@@ -22,13 +22,13 @@ export function catalogueLanguages(files: readonly string[]): string[] {
 }
 
 /**
- * The interface languages with a catalogue: the files in `messages/` (#297). Adding `messages/de.json` makes German
- * negotiable, and selectable in Settings, with no other change.
+ * The interface languages with a catalogue: the folders in `messages/` with an `index.ts` (#297, #477). Adding
+ * `messages/de/` makes German negotiable, and selectable in Settings, with no other change.
  */
 export const SUPPORTED_LANGUAGES: readonly string[] = catalogueLanguages(
-	// The same pattern as index.ts's lazy loaders (en is in the main bundle; notes.json is for translators), so the
-	// build makes no extra chunk.
-	Object.keys(import.meta.glob(['./messages/*.json', '!./messages/en.json', '!./messages/notes.json']))
+	// The same pattern as index.ts's lazy loaders (en is in the main bundle; notes/ is for translators and has no
+	// index.ts), so the build makes no extra chunk.
+	Object.keys(import.meta.glob(['./messages/*/index.ts', '!./messages/en/index.ts']))
 );
 
 /**

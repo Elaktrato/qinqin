@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import de from '#lib/i18n/messages/de.json';
+import de from '#lib/i18n/messages/de/index.ts';
 import AddonPopup from './AddonPopup.svelte';
 import type { AddonBrowser } from './browserApi';
 import { HELP_URL } from './popup';

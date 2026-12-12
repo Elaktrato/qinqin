@@ -1,22 +1,29 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import retired from '../../../../../docs/contracts/i18n/retired-keys.json';
+import { catalogueModule, readCatalogue } from '../../../scripts/catalogue.mjs';
 import { KEY_AREAS, keyProblem } from './keys';
 import { callSiteProblems, literalKeys, parityProblems } from './catalogueCheck';
 import { parseMessage } from './message';
 
-// The catalogue checks (spec "Catalogue tests"): key scheme and area list, every message parses, sorted keys,
-// no retired key, non-en parity, every en key used as a literal in non-test src/, every literal key exists,
-// call-site arguments match, no dynamic keys.
+// The catalogue checks (spec "Catalogue tests"): key scheme and area list, one file per key area (#477), every
+// message parses, sorted keys, no retired key, non-en parity, every en key used as a literal in non-test src/, every
+// literal key exists, call-site arguments match, no dynamic keys.
 
 const src = resolve(__dirname, '../..');
 const dir = resolve(__dirname, 'messages');
-const readJson = (p: string): Record<string, string> => JSON.parse(readFileSync(p, 'utf8'));
-const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-const en = readJson(join(dir, 'en.json'));
-const notes = readJson(join(dir, 'notes.json'));
-const languages = files.filter((f) => f !== 'notes.json').map((f) => f.replace(/\.json$/, ''));
+/** `messages/<lang>/` per language, and `messages/notes/` for the translator notes (#477). */
+const folders = readdirSync(dir, { withFileTypes: true })
+	.filter((e) => e.isDirectory())
+	.map((e) => e.name);
+const areaFiles = (folder: string): string[] =>
+	readdirSync(join(dir, folder))
+		.filter((f) => f.endsWith('.json'))
+		.sort();
+const en = readCatalogue(join(dir, 'en'));
+const notes = readCatalogue(join(dir, 'notes'));
+const languages = folders.filter((f) => f !== 'notes');
 
 function walk(d: string): string[] {
 	const out: string[] = [];
@@ -54,16 +61,59 @@ describe('key scheme', () => {
 	});
 });
 
-describe.each(languages)('messages/%s.json', (lang) => {
-	const raw = readFileSync(join(dir, `${lang}.json`), 'utf8');
-	const catalogue = readJson(join(dir, `${lang}.json`));
+describe('the catalogue folders (#477)', () => {
+	it('holds en, de, ja and notes, and nothing but folders', () => {
+		expect(folders).toEqual(expect.arrayContaining(['en', 'de', 'ja', 'notes']));
+		expect(readdirSync(dir).filter((f) => !folders.includes(f))).toEqual([]);
+	});
 
-	it('is a flat object of strings with sorted keys', () => {
-		const keys = Object.keys(catalogue);
+	it('every language folder has the index.ts that merges it (without one the language is never offered)', () => {
+		expect(languages.filter((lang) => !existsSync(join(dir, lang, 'index.ts')))).toEqual([]);
+	});
+
+	// The build writes each index.ts as its folder merged into one object (scripts/catalogue.mjs); tests and the dev
+	// server run index.ts itself. Both must be the same catalogue.
+	const indexes = import.meta.glob<Readonly<Record<string, string>>>('./messages/*/index.ts', {
+		eager: true,
+		import: 'default'
+	});
+	it.each(languages)('%s/index.ts merges to the catalogue the build writes', (lang) => {
+		const merged = indexes[`./messages/${lang}/index.ts`];
+		expect(Object.keys(merged).length).toBeGreaterThan(1000);
+		expect(merged).toEqual(readCatalogue(join(dir, lang)));
+		expect(catalogueModule(join(dir, lang))).toBe(
+			`export default ${JSON.stringify(readCatalogue(join(dir, lang)))};\n`
+		);
+	});
+
+	it('en/index.ts imports exactly the area files of en/ (MessageKey and the main bundle come from it)', () => {
+		const index = readFileSync(join(dir, 'en', 'index.ts'), 'utf8');
+		const imported = [...index.matchAll(/^import (\w+) from '\.\/(\w+)\.json';$/gm)];
+		expect(imported.map((m) => `${m[2]}.json`).sort()).toEqual(areaFiles('en'));
+		for (const m of imported) {
+			expect(m[1], m[2]).toBe(m[2]);
+			expect(index, m[1]).toContain(`\t...${m[1]}`);
+		}
+	});
+});
+
+describe.each(folders)('messages/%s/', (folder) => {
+	it.each(areaFiles(folder))('%s is one key area: a flat object of strings, keys sorted, each <area>.*', (file) => {
+		const area = file.replace(/\.json$/, '');
+		const raw = readFileSync(join(dir, folder, file), 'utf8');
+		const part: Record<string, unknown> = JSON.parse(raw);
+		const keys = Object.keys(part);
+		expect(KEY_AREAS as readonly string[]).toContain(area);
+		expect(keys.length).toBeGreaterThan(0);
+		expect(keys.filter((k) => !k.startsWith(`${area}.`))).toEqual([]);
 		expect(keys).toEqual([...keys].sort());
-		for (const v of Object.values(catalogue)) expect(typeof v).toBe('string');
+		for (const v of Object.values(part)) expect(typeof v).toBe('string');
 		expect(raw.endsWith('\n')).toBe(true);
 	});
+});
+
+describe.each(languages)('messages/%s', (lang) => {
+	const catalogue = readCatalogue(join(dir, lang));
 
 	it('every key matches the scheme', () => {
 		expect(Object.keys(catalogue).filter((k) => keyProblem(k) !== null)).toEqual([]);
@@ -98,10 +148,9 @@ describe.each(languages)('messages/%s.json', (lang) => {
 	});
 });
 
-describe('notes.json', () => {
-	it('notes only keys of en, sorted', () => {
+describe('messages/notes', () => {
+	it('notes only keys of en', () => {
 		expect(Object.keys(notes).filter((k) => !(k in en))).toEqual([]);
-		expect(Object.keys(notes)).toEqual(Object.keys(notes).sort());
 	});
 });
 

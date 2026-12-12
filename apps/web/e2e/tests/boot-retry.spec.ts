@@ -1,10 +1,9 @@
 // #352: a first import that fails at start (seen under load in the phone-width spec: a blank page, "Failed to fetch
 // dynamically imported module ... entry/app.js") must not leave the page blank: app.html's boot retry reloads it.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
+import { readLanguage } from '../../scripts/catalogue.mjs';
 
 test('a failed first import of the app reloads the page instead of leaving it blank', async ({ page }) => {
 	// Every request for SvelteKit's app entry during the first document load fails as a dropped connection would;
@@ -44,9 +43,7 @@ test('a failed first import of the app reloads the page instead of leaving it bl
 test.describe('a failed catalogue import at start (#444)', () => {
 	test.use({ locale: 'ja-JP', serviceWorkers: 'block' });
 
-	const ja = JSON.parse(
-		readFileSync(join(import.meta.dirname, '..', '..', 'src', 'lib', 'i18n', 'messages', 'ja.json'), 'utf8')
-	) as Record<string, string>;
+	const ja = readLanguage('ja');
 	// A message only the Japanese catalogue holds, to tell its chunk from the others by content (chunk names are hashes).
 	const marker = ja['account.backup.countBooks'];
 

@@ -9,7 +9,7 @@
 	import { Button, Section, Select } from '#lib/ui/index.ts';
 
 	// Settings → Workspaces → Interface language (#297): the current workspace's own interface language, or "Use my
-	// account setting" (the default). One choice per catalogue in lib/i18n/messages (a new catalogue file is a new
+	// account setting" (the default). One choice per catalogue in lib/i18n/messages (a new catalogue folder is a new
 	// choice). Stored in the workspace's settings (synced, part of a backup). Saving changes the workspace; the root
 	// layout then reloads the page into the new language (lib/i18n/interfaceLanguage.ts followInterfaceLanguage).
 	let { label }: { label: string } = $props();

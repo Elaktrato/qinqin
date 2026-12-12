@@ -5,7 +5,7 @@ import { render } from '@testing-library/svelte';
 import { testContext } from './context';
 import type { Component } from 'svelte';
 import { installCatalogue } from '#lib/i18n/index.ts';
-import en from '#lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en/index.ts';
 import { pseudoCatalogue } from '#lib/i18n/pseudo.ts';
 
 const ENGLISH = /[A-Za-z]{2,}/;

@@ -1,0 +1,9 @@
+{
+	"community.lately": "Kürzlich",
+	"community.shared.anonymous": "anonym",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Decks",
+	"community.shared.mnemonics": "Eselsbrücken zu deinen Wörtern",
+	"community.shared.noDecks": "Noch keine geteilten Decks in dieser Sprache.",
+	"community.shared.words": "{count, plural, one {# Wort} other {# Wörter}}"
+}

@@ -85,7 +85,8 @@ its own (`make help` lists them). `make quick` is the one target CI does not run
 | `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |
 | `make build` | The web build and the browser add-on (`node scripts/build-extension.mjs --out dist/addon`) |
 
-CI's `e2e` jobs call `make e2e E2E_ARGS=--shard=<n>/3` (one shard each); `E2E_ARGS` passes anything to Playwright, so
+CI's `e2e` jobs call `make e2e E2E_ARGS="--shard=<n>/3 --grep-invert=axe.spec.ts"` (one shard each) and
+`make e2e E2E_ARGS=axe.spec.ts`; `E2E_ARGS` passes anything to Playwright, so
 `make e2e E2E_ARGS=study` runs one spec file. The `test` job calls `make lint-web` and the `go` job `make lint-go` and
 `make test-race` (with `QINQIN_REQUIRE_TESSERACT=1`); their other steps run directly, since they split the commands
 differently (the `test` job interleaves them with the installs and names the add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
@@ -293,6 +294,14 @@ tones, writing) are in `apps/web/src/lib/exercises/`. Flashcard-only code (sessi
 setup, the optimizer, the card and deck commands) is in `apps/web/src/lib/features/flashcards/`. The core never
 imports flashcards (`studyCoreImportFindings`); a new feature such as a drill reads the core and adds its own folder.
 
+Interface text comes from the catalogue (`apps/web/src/lib/i18n/messages/`, [Translating qinqin](Translating-qinqin)),
+stored as one file per key area and language (#477): a new key `<area>.part.name` goes into `en/<area>.json`,
+`de/<area>.json` and `ja/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
+`notes/<area>.json`. A new key area is also added to the closed list in `docs/contracts/i18n/README.md` and
+`lib/i18n/keys.ts`, and its English file imported in `messages/en/index.ts`. `npx vitest run src/lib/i18n` checks the
+rest (the area of every key, parity with English, no retired key, every key used). Node tools read a whole language
+with `readLanguage` from `apps/web/scripts/catalogue.mjs`.
+
 Pages show held data first and refresh it behind (#290). The study cache (`lib/studycore/cache.ts`) answers a
 loaded workspace at once and reads a delta round in the background; only a first load, `force`, `full`, a slot
 marked stale and a `current` read (`planningView`, `loadRawStudyData`, `loadStudyData`: a write and a page that
@@ -350,12 +359,16 @@ switches.
 
 1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), `make lint-web` (type checks, ESLint, the Prettier check), the web tests, the Android first-run screen tests, the font pack script test, the web build, the browser add-on build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
 2. **go** (beside `test`): `make lint-go` (`go mod verify`, `go vet`, `gofmt`, golangci-lint) and `make test-race` (every Go test with the race detector) with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, and the schema page check (`go run ./tools/schemadoc --check`).
-3. **e2e (1/3, 2/3, 3/3)** (beside `test`, three runners, Playwright's `--shard`): each installs Chromium (cached per Playwright version; its system libraries every run),
-   builds the web app and runs its third of the browser end-to-end suite
-   (`make e2e E2E_ARGS=--shard=<n>/3`: `npm run build`, then `npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
+3. **e2e (1/3, 2/3, 3/3, axe)** (beside `test`, four runners): each installs Chromium (cached per Playwright version; its system libraries every run),
+   builds the web app and runs its part of the browser end-to-end suite (`npm run build`, then `npm run e2e`; above):
+   the three shards run Playwright's `--shard=<n>/3` of every spec but `axe.spec.ts`
+   (`make e2e E2E_ARGS="--shard=<n>/3 --grep-invert=axe.spec.ts"`), the screenshot baselines included, and **e2e (axe)**
+   runs `axe.spec.ts` alone (`make e2e E2E_ARGS=axe.spec.ts`). `--shard` splits by test count into consecutive runs,
+   and the axe spec's eleven tests (12.5 minutes, three of them about 3 minutes each) made whichever shard held them
+   twice as long as the others (#477). On a failure the traces, screenshots (and the
    baselines' expected, actual and diff images), videos, the HTML report and the server logs are uploaded as the
-   `e2e-failure-<n>` artifact, kept 7 days. The **e2e** check, the one develop's ruleset requires, gathers the shards:
-   it passes only when all three passed.
+   `e2e-failure-<n>` (or `e2e-failure-axe`) artifact, kept 7 days. The **e2e** check, the one develop's ruleset
+   requires, gathers the four: it passes only when all of them passed.
 4. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
    unit tests and the folder rule that keeps `apps/extension` on `lib/features/reader/addon/index.ts`, the build
    test (it fails if it was skipped) and `browser-addon.spec.ts` with the unpacked add-on in Chromium. A redesign

@@ -3,7 +3,7 @@
 // plurals as in the catalogue) in the Cache API under one fixed key; the worker reads it at `push` time and
 // formats it with the same message formatter. With no stored map (never opened since the sign-in, a cleared
 // cache) it falls back to ENGLISH_FALLBACK below. That constant is the one allowed place for fallback English
-// outside the catalogue; pushTexts.test.ts pins it to messages/en.json, so the two cannot drift.
+// outside the catalogue; pushTexts.test.ts pins it to the English catalogue (messages/en/), so the two cannot drift.
 //
 // Why the Cache API and not IndexedDB: a cache is reachable from both the page and the worker without a schema or
 // a version upgrade, and the worker already holds `caches`. The entry never holds user data: interface text only.
@@ -41,7 +41,7 @@ export interface PushTexts {
 	messages: Partial<Record<PushTextKey, string>>;
 }
 
-/** English, as in messages/en.json (pushTexts.test.ts keeps them equal). */
+/** English, as in the English catalogue (pushTexts.test.ts keeps them equal). */
 export const ENGLISH_FALLBACK: Readonly<Record<PushTextKey, string>> = {
 	'settings.reminders.notify.due.title': 'Time to study',
 	'settings.reminders.notify.due.body': '{count, plural, one {# card is due.} other {# cards are due.}}',

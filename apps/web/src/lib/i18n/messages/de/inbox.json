@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "Freundschaftsanfragen, Anfeuerungen, Antworten und Neuigkeiten aus deinen Gruppen erscheinen hier.",
+	"inbox.empty.title": "Nichts Neues",
+	"inbox.group.earlier": "Früher",
+	"inbox.group.today": "Heute",
+	"inbox.group.week": "Diese Woche",
+	"inbox.item.announcement": "Ankündigung: {title}",
+	"inbox.item.challengeHalfway": "{group}: Halbzeit bei „{challenge}“",
+	"inbox.item.challengeLastDay": "{group}: letzter Tag von „{challenge}“",
+	"inbox.item.challengeStart": "{group}: „{challenge}“ beginnt heute",
+	"inbox.item.cheer": "{name} hat dich angefeuert",
+	"inbox.item.correctionAccepted": "Deine Korrektur zu {word} wurde angenommen",
+	"inbox.item.deckComment": "{count, plural, one {{name} hat „{deck}“ kommentiert} other {{name} und andere haben # Kommentare zu „{deck}“ geschrieben}}",
+	"inbox.item.deckReply": "{name} hat auf deinen Kommentar zu „{deck}“ geantwortet",
+	"inbox.item.friendRequest": "{name} möchte mit dir befreundet sein",
+	"inbox.item.journalComment": "{count, plural, one {{name} hat deinen geteilten Tagebucheintrag kommentiert} other {# neue Kommentare zu deinem geteilten Tagebucheintrag}}",
+	"inbox.item.journalCorrection": "{count, plural, one {{name} hat eine Korrektur zu deinem Tagebucheintrag vorgeschlagen} other {{name} hat # Korrekturen zu deinem Tagebucheintrag vorgeschlagen}}",
+	"inbox.item.studyTogether": "{name} fragt, ob ihr zusammen lernen wollt",
+	"inbox.item.upvote": "{count, plural, one {# Person hat deine Eselsbrücke zu {word} als hilfreich markiert} other {# Personen haben deine Eselsbrücke zu {word} als hilfreich markiert}}",
+	"inbox.markAll": "Alle als gelesen markieren",
+	"inbox.settings": "Wähle, worüber du benachrichtigt wirst",
+	"inbox.unread": "Ungelesen"
+}

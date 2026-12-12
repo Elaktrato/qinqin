@@ -2,9 +2,12 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, searchForWorkspaceRoot } from 'vite';
 import { buildId } from './build-id.js';
+import { cataloguePlugin } from './scripts/catalogue.mjs';
 
 export default defineConfig({
 	plugins: [
+		// #477: each language's catalogue is built as one object from its key-area files (scripts/catalogue.mjs).
+		cataloguePlugin(),
 		// SvelteKit 3 takes its options here (svelte.config.js is gone).
 		sveltekit({
 			// SPA: one index.html plus hashed assets. The Go binary serves the
@@ -25,6 +28,9 @@ export default defineConfig({
 			})
 		})
 	],
+	// Workers are bundled apart from the app and take their own plugins: with the catalogue merged as one object,
+	// a worker that never calls t() leaves the English catalogue out (scripts/catalogue.mjs).
+	worker: { plugins: () => [cataloguePlugin()] },
 	server: {
 		fs: { allow: [searchForWorkspaceRoot('.')] },
 		// The Go API on :8080 is the development backend.

@@ -1,0 +1,20 @@
+{
+	"features.courses.switchedOff": "Kurse sind ausgeschaltet",
+	"features.courses.title": "Kurse",
+	"features.flashcards.switchedOff": "Lernkarten sind ausgeschaltet",
+	"features.flashcards.title": "Decks",
+	"features.grammar.switchedOff": "Grammatik ist ausgeschaltet",
+	"features.grammar.title": "Grammatik",
+	"features.journal.switchedOff": "Das Tagebuch ist ausgeschaltet",
+	"features.journal.title": "Tagebuch",
+	"features.practice.switchedOff": "Üben ist ausgeschaltet",
+	"features.practice.title": "Üben",
+	"features.reader.switchedOff": "Der Reader ist ausgeschaltet",
+	"features.reader.title": "Reader",
+	"features.scripts.switchedOff": "Schriftübungen sind ausgeschaltet",
+	"features.scripts.title": "Schriften",
+	"features.stats.switchedOff": "Die Statistik ist ausgeschaltet",
+	"features.stats.title": "Statistik",
+	"features.switchedOff.loadFailed": "Deine Einstellungen ließen sich nicht laden. Lade die Seite neu, um es noch einmal zu versuchen.",
+	"features.switchedOff.text": "Du hast das für dich ausgeschaltet. Schalte es unter <link>Einstellungen → Funktionen</link> wieder ein."
+}
