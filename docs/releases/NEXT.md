@@ -17,6 +17,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   permission was refused or taken back shows the same step instead of a timeout. A server on the internet with
   `https://` never needs it, and older Android versions see no change. See
   [Android › Server address](https://github.com/Elaktrato/qinqin/wiki/Android#server-address).
+- **Android app: a home-screen widget and app shortcuts (#468).** A resizable **Cards due** widget shows the current
+  workspace's cards due now, the new cards left today and your streak, with the time they were counted; a tap opens
+  the study sheet, **Look up** opens Search with the keyboard up and **Add a word** opens Search to find the word to
+  add. The app hands the numbers to the widget when it opens, after a session, after a sync and on a workspace switch;
+  the widget never contacts the server, so it works offline and over http. When your next learner day starts it says
+  **Open to update** instead of yesterday's numbers. Signing out (and Change server) clears it. Long-press the app
+  icon for **Study**, **Look up** and **Add a word** next to **Change server**. Day and Night, English, German and
+  Japanese. See [Android › Home-screen widget and shortcuts](https://github.com/Elaktrato/qinqin/wiki/Android#home-screen-widget-and-shortcuts).
 - **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
   Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
   maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
