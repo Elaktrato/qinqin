@@ -1340,7 +1340,10 @@ committed or compiled into the binary; `--build-arg WITH_OCR=0` leaves all of it
 
 The Sources page credits Tesseract (with the models it ships) and Leptonica through the journal feature. The vertical
 test photo `server/internal/journal/testdata/vertical-ja.jpg` is the project's own text (CC BY 4.0) set in Noto Sans
-JP (SIL OFL 1.1, which puts no terms on documents made with the font).
+JP (SIL OFL 1.1, which puts no terms on documents made with the font). The photo lookup's sign photos (#467,
+`apps/web/e2e/fixtures/photo-lookup/`: `zh-sign.jpg`, `ja-sign.jpg`, `ja-vertical-sign.jpg`) are test fixtures made the
+same way: the project's own text (CC BY 4.0) rendered by `render.py` beside them with Noto Sans SC and Noto Sans JP, the
+font files `scripts/prepare-font-pack.mjs` pins (SIL OFL 1.1); no photograph of a real sign is used.
 
 ## Interface font
 

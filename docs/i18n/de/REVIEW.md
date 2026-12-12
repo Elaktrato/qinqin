@@ -1,5 +1,12 @@
 # Review record: German interface catalogue (de, #144)
 
+## Look up from a photo (2026-12-12, #467)
+48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader
+text sent from it). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the journal's
+photo to entry where the meaning is the same („Foto aufnehmen“, „Foto auswählen“, „Lesen mit“, „Senkrecht geschriebenes
+Japanisch“, „Sendet … mit deinem eigenen Schlüssel an deinen KI-Anbieter“); the engine choices continue „Lesen mit“
+(„Diesem Server“, „Deiner KI“). „Reader“ is kept as the place's name.
+
 ## Learner messages without the server secret's name (2026-12-12, #540)
 4 changed keys, after the owner decided that learners should not read `QINQIN_SECRET`: each now says the server is not
 set up and sends the reader to „die Administration deines Servers“ (as `account.mfa.totpUnavailable` already did).

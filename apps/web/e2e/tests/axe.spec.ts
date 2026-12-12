@@ -83,6 +83,7 @@ const ROUTES = (ids: Ids): string[] => [
 	'/search',
 	`/search?q=${encodeURIComponent('学校')}`,
 	'/search/draw',
+	'/search/photo',
 	'/search/parts',
 	'/lookups',
 	`/entry/${ids.entry}`,

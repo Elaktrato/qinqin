@@ -1,5 +1,11 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## 写真から調べる (2026-12-12, #467)
+48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader
+text sent from it). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the journal's
+photo to entry where the meaning is the same（「写真を撮る」「写真を選ぶ」「読み取り方法」「縦書きの日本語」「ご自身のキーを使ってAIプロバイダーに送信します」）;
+Reader is 「リーダー」 as elsewhere in the catalogue.
+
 ## Learner messages without the server secret's name (2026-12-12, #540)
 4 changed keys, after the owner decided that learners should not read `QINQIN_SECRET`: each now says the server is not
 set up and ends with 「管理者に問い合わせてください。」 (as `account.mfa.totpUnavailable` already did). **Drafted with

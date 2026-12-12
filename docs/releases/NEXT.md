@@ -9,6 +9,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Look up from a photo (#467).** In a Chinese or Japanese workspace, the camera icon in Search's field opens **Look
+  up from a photo**: take a photo of a sign, a menu or a page (or choose one), draw a box around the text if you like,
+  and read it with your server's text recognition (the default) or your own AI key. The words appear beside the photo,
+  each tappable for the Reader's lookup with **Add to deck**, and the lookup counts in your history; vertical Japanese
+  reads as in the journal. The page says which engine read the text and that it can misread. The photo is read in
+  memory and **never kept on the server**; **Send to Reader** keeps the text as a Reader text and the photo on that
+  device only. A read on the server counts toward the same 60 an hour as the journal's offline reading; without a
+  connection the page says that reading needs the server. For administrators: a new route, `POST /api/recognize`
+  (contract 166), with the journal's limits, and nothing written under `/data`
+  ([Searching and entries](https://github.com/Elaktrato/qinqin/wiki/Searching-and-entries#look-up-from-a-photo)).
 - **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
   Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
   maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
