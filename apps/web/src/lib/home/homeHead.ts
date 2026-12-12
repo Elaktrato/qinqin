@@ -99,9 +99,12 @@ export function stripDays(counts: ReadonlyMap<string, number>, today: string, va
 	});
 }
 
-/** minutesToday: today's flashcard answer time (the goals' amount), rounded to whole minutes. */
-export function minutesToday(reviews: readonly ReviewEvent[], dayOf: (ms: number) => string, today: string): number {
-	return Math.round((flashcardAmounts(reviews, dayOf).get(today)?.studySeconds ?? 0) / 60);
+/** minutesByDay: the flashcard answer time (the goals' amount) of each of `days` (the strip's learner days), rounded to
+ *  whole minutes, 0 for a day without answers. A plain record, not a Map: Home's head is kept on the device as JSON
+ *  (#485, widgets/homeData.ts). */
+export function minutesByDay(reviews: readonly ReviewEvent[], dayOf: (ms: number) => string, days: readonly string[]): Record<string, number> {
+	const amounts = flashcardAmounts(reviews, dayOf);
+	return Object.fromEntries(days.map((day) => [day, Math.round((amounts.get(day)?.studySeconds ?? 0) / 60)]));
 }
 
 export type StudyArea = 'flashcards' | 'drills' | 'grammar' | 'listening';

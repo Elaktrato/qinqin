@@ -55,6 +55,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   link above Write today's entry as well as the Ideas for today margin beside it. The margin is now the one place
   for ideas there; on a phone the entries column keeps only the "Ideas for today" link, which opens the ideas
   sheet. With AI off on the server, the disabled Get ideas is described by the note under it for screen readers.
+- Home: tapping a day in the streak panel now chooses it instead of opening Stats; the line under the days shows
+  that day's date and study time, and the date opens that week in Progress → Your week. Today is chosen at first;
+  the arrow keys move between days. In the Android app (and on phones) a pressed button, link or panel no longer
+  turns translucent blue; it presses in slightly instead.
 
 ## Dependencies
 
