@@ -44,6 +44,8 @@ Run `make lint` and `make test` before you call a change done. Never run two web
   - [0005](docs/architecture/0005-test-conventions.md): Go tests use `dbtest.Open(t)`; web tests use `lib/testing/context.ts`; no wall-clock assertions.
   - [0007](docs/architecture/0007-browser-end-to-end-tests.md): e2e has no fixed sleeps and no retries.
   - [0009](docs/architecture/0009-web-state-model.md): no `svelte/store`, no module-level state; `useApp()` / `useSession()`.
+- **File size**: a non-test source file stays at or under 800 lines (`apps/web/tests/repo/fileSize.test.ts`). The
+  files over it are in `fileSize.allow.json` beside it; they may not grow, and a split lowers their ceiling.
 - **Contracts**: [`docs/contracts/`](docs/contracts/README.md) holds the JSON fixtures Go and web must both pass. A
   fixture is changed only after re-deriving the value from its source of truth, never to match an implementation. A
   client-visible change bumps `ContractVersion` (`server/internal/api/version.go`) and adds an entry to
