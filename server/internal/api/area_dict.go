@@ -41,8 +41,10 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
 		// The character origin (#230): signed in, like the word map's compounds; no tokens.
 		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok, ownServer},
-		// The pitch accent of an entry's readings (#182): signed in, like the origin; no tokens.
-		{"GET /api/entries/{id}/pitch", s.handleEntryPitch, accUser, nil, noTok, ownServer},
+		// The pitch accent of an entry's readings (#182): signed in, like the origin. A read token
+		// too (#504), so the browser add-on's lookup popup draws the pitch-accent lines; dictionary
+		// data like the entry itself, the same for every user.
+		{"GET /api/entries/{id}/pitch", s.handleEntryPitch, accUser, nil, tokReadGlobal, ownServer},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal, ownServer},
 		// The conjugation trainer (#178): its words and their forms; no tokens.
 		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok, ownServer},

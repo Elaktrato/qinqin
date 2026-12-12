@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #504 — the browser add-on reads an entry's pitch (contract 165)
+
+- `GET /api/entries/{id}/pitch` takes a read access token (scope `read`, workspace `any`), as `GET /api/entries/{id}`
+  does (`auth/tokens-routes.json`, `auth/permissions.json`): the answer is the session's, the same for every user.
+  The entry's other session-only reads (`/origin`, `/compounds`, `/homophones`) still refuse tokens.
+- `addon/routes.json` lists it, so the add-on's transport sends it and CORS opens it (`addon/cors.json`: two
+  preflight cases); the lookup popup draws the pitch-accent lines as the reader does (`pitch/README.md`).
+
 ## Natural voice: speech packs synthesized on the server (contract 164)
 
 - **New folder `speech/`** (plan `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`): the server makes Kokoro

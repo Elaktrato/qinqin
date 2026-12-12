@@ -8,6 +8,7 @@
 const ROUTES: readonly (readonly [string, string])[] = [
 	['DELETE', '/api/rows/{key}'],
 	['GET', '/api/entries/{id}'],
+	['GET', '/api/entries/{id}/pitch'],
 	['GET', '/api/events'],
 	['GET', '/api/features'],
 	['GET', '/api/lookup'],

@@ -986,7 +986,10 @@
 		{
 			"pattern": "GET /api/entries/{id}/pitch",
 			"access": "user",
-			"token": null,
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
 			"owner": "server"
 		},
 		{
