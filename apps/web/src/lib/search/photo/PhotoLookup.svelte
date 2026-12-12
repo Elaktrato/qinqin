@@ -52,17 +52,23 @@
 	let engine = $state<Engine>('offline');
 	let vertical = $state(false);
 	let caps = $state.raw<ReadingCapabilities | null>(null);
+	/** Why the capabilities could not be read (the server out of reach, say); asked again once the app is back online. */
+	let capsError = $state<{ offline: boolean; text: string } | null>(null);
+	const online = $derived(app.offline.online);
 	$effect(() => {
 		const ws = workspaceId;
+		if (!online) return;
 		const abort = new AbortController();
-		caps = null;
 		getReadingCapabilities(ws, abort.signal).then(
 			(found) => {
 				if (abort.signal.aborted) return;
+				if (caps === null) engine = defaultEngine(found);
 				caps = found;
-				engine = defaultEngine(found);
+				capsError = null;
 			},
-			() => {}
+			(err: unknown) => {
+				if (!abort.signal.aborted && caps === null) capsError = readError(err);
+			}
 		);
 		return () => abort.abort();
 	});
@@ -71,9 +77,12 @@
 		{ value: 'offline', label: t('search.photo.engineOffline') },
 		{ value: 'ai', label: t('search.photo.engineAi') }
 	];
-	const note = $derived(readNote(caps, engine, languageLabel(language)));
+	const note = $derived(
+		caps === null && capsError !== null
+			? { ok: false, text: capsError.text }
+			: readNote(caps, engine, languageLabel(language))
+	);
 	const verticalUi = $derived(verticalChoice(language, engine, caps));
-	const online = $derived(app.offline.online);
 
 	function setUrl(blob: Blob | null, old: string | null): string | null {
 		if (old) URL.revokeObjectURL(old);

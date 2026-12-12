@@ -42,6 +42,8 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 				await page
 					.getByRole('img', { name: msg('search.photo.photoAlt') })
 					.evaluate((img: HTMLImageElement) => img.decode());
+				// The read button sat low on a phone: the shot starts at the top of the page, wherever the read left it.
+				await page.evaluate(() => window.scrollTo(0, 0));
 				await capture(page, t, 'words', width);
 			});
 		}
