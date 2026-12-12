@@ -2,6 +2,8 @@
 	// Import your own text (#69, docs/contracts/library/README.md "Importing your own text"): paste, a file or a web
 	// address; Next asks the server for a preview (title, language, format, chapters), the confirm step lets the
 	// title be changed and imports. The input is sent again for the import: the server keeps nothing in between.
+	// A PDF chosen in the File tab (#469) is read on this device first (pdf/PdfImport); its pages' text then goes
+	// through the same check step, and the PDF itself is kept on this device beside the book (pdf/bookPdfs).
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Field, Row, SectionHeading, Tabs } from '#lib/ui/index.ts';
@@ -11,6 +13,10 @@
 	import { apiErrorMessage } from './errors';
 	import { bookHref } from './route';
 	import { IMPORT_ACCEPT, formatLabel, importProblem, languageConflict } from './textImport';
+	import { useSession } from '#lib/context/context.ts';
+	import { deviceIndexedDB } from './deviceFiles';
+	import { bookPdfStore } from './pdf/bookPdfs';
+	import { PDF_ACCEPT, isPdfFile, type PdfPayload } from './pdf/pdfText';
 
 	let {
 		workspaceId,
@@ -38,6 +44,10 @@
 	let added = $state<Book | null>(null);
 	let fileInput = $state<HTMLInputElement | undefined>(undefined);
 	let confirmHeading = $state<HTMLElement | undefined>(undefined);
+	const session = useSession();
+	/** The PDF being added, and its pages' text once read (#469). */
+	let pdfFile = $state.raw<File | null>(null);
+	let pdfPages = $state.raw<PdfPayload | null>(null);
 
 	const tabs = $derived([
 		{ id: 'paste', label: t('reader.import.tab.paste') },
@@ -54,6 +64,7 @@
 	});
 
 	function input() {
+		if (pdfFile && pdfPages) return { kind: 'pdf' as const, workspaceId, file: pdfFile, pages: pdfPages };
 		return { kind, workspaceId, text, file, url: url.trim() };
 	}
 
@@ -65,6 +76,17 @@
 			error = problem;
 			return;
 		}
+		if (kind === 'file' && file && isPdfFile(file)) {
+			pdfPages = null;
+			pdfFile = file;
+			return;
+		}
+		await showPreview();
+	}
+
+	/** The check step of what the panel holds (a PDF's pages once read). */
+	async function showPreview(): Promise<void> {
+		error = '';
 		busy = true;
 		try {
 			const p = await previewImport(input());
@@ -79,11 +101,31 @@
 		}
 	}
 
+	function pdfReady(pages: PdfPayload): void {
+		pdfPages = pages;
+		void showPreview();
+	}
+
+	function pdfBack(): void {
+		pdfFile = null;
+		pdfPages = null;
+		error = '';
+	}
+
 	async function commit(): Promise<void> {
 		error = '';
 		busy = true;
 		try {
 			const book = await importText({ ...input(), title: title.trim() });
+			// The PDF stays on this device beside its book, to show its pages (never uploaded).
+			if (pdfFile && session.user !== null)
+				await bookPdfStore({ indexedDB: deviceIndexedDB(), user: session.user }).put(
+					book.id,
+					pdfFile,
+					new Date()
+				);
+			pdfFile = null;
+			pdfPages = null;
 			added = book;
 			preview = null;
 			text = '';
@@ -151,7 +193,15 @@
 			</Button>
 			<Button variant="plain" disabled={busy} onclick={back}>{t('common.action.back')}</Button>
 		</section>
-	{:else}
+	{/if}
+	{#if pdfFile}
+		<!-- Loaded only for a PDF, so the panel's own code stays small (pdf.js itself loads later, from its folder). -->
+		<div hidden={!!preview}>
+			{#await import('./pdf/PdfImport.svelte') then { default: PdfImport }}
+				<PdfImport file={pdfFile} {workspaceId} {language} onready={pdfReady} onback={pdfBack} />
+			{/await}
+		</div>
+	{:else if !preview}
 		<Tabs label={t('reader.import.tabs')} {tabs} bind:selected={tab} onselect={() => (error = '')}>
 			{#snippet panel(id: string)}
 				<div class="panel">
@@ -168,7 +218,7 @@
 							bind:this={fileInput}
 							class="visually-hidden"
 							type="file"
-							accept={IMPORT_ACCEPT}
+							accept={`${IMPORT_ACCEPT},${PDF_ACCEPT}`}
 							aria-label={t('reader.import.fileLabel')}
 							onchange={onFile}
 							disabled={busy}

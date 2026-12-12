@@ -161,6 +161,17 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 });
 
 describe('shellLists from $app/manifest', () => {
+	it('leaves pdf.js out of the shell (#469): its folder is loaded only when a PDF is opened', () => {
+		const { build } = shellLists(
+			[
+				{ path: '_app/immutable/entry/start.Ab1.js' },
+				{ path: '_app/immutable/pdfjs-6-5-438/pdf.min.js' },
+				{ path: '_app/immutable/pdfjs-6-5-438/cmaps/UniJIS-UCS2-V.bcmap' }
+			],
+			[]
+		);
+		expect(build).toEqual(['/_app/immutable/entry/start.Ab1.js']);
+	});
 	it('makes the hashed files and the static files root-relative URLs', () => {
 		const lists = shellLists(
 			[{ path: '_app/immutable/entry/start.Ab1.js' }, { path: '_app/immutable/assets/0.Cd2.css' }],

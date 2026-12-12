@@ -170,6 +170,41 @@
 		"reason": "An SPDX-style licence name, shown verbatim (data)."
 	},
 	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause",
+		"reason": "An SPDX licence expression (data): pdf.js and the parts of its package the Reader ships (#469)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright 2026 Mozilla Foundation; Copyright 1990-2009 Adobe Systems Incorporated; Copyright 2014 The PDFium Authors; Copyright (c) 2002-2014, Universite catholique de Louvain (UCL), Belgium",
+		"reason": "Copyright lines, quoted verbatim from the LICENSE files of pdfjs-dist (data, #469)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Apache-2.0 (pdf.js)",
+		"reason": "An SPDX licence name and the part it covers (data, #469); apart from opencc-js's Apache-2.0 link of the same page."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "BSD-3-Clause (CMaps)",
+		"reason": "An SPDX licence name and the part of pdf.js it covers (data, #469)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "BSD-3-Clause (JBIG2)",
+		"reason": "An SPDX licence name and the part of pdf.js it covers (data, #469)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "BSD-2-Clause (OpenJPEG)",
+		"reason": "An SPDX licence name and the part of pdf.js it covers (data, #469)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "BSD-2-Clause (pdf.js OpenJPEG)",
+		"reason": "An SPDX licence name and the part of pdf.js it covers (data, #469)."
+	},
+	{
 		"file": "lib/features/scripts/manifest.ts",
 		"text": "CC BY 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."

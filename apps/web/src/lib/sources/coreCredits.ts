@@ -156,6 +156,25 @@ export const coreCredits: SourceCredit[] = [
 			]
 		},
 		{ notice: 'sources.core.opencc' }
+	),
+	// PDFs in the Reader (#469): pdf.js and the parts of its package the app ships (scripts/pdfjs.mjs), each licence
+	// text copied verbatim from pdfjs-dist (tests/repo/thirdPartyLicenses.test.ts).
+	credit(
+		{
+			name: 'pdf.js',
+			url: 'https://github.com/mozilla/pdf.js',
+			license: 'Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause',
+			attribution:
+				'Copyright 2026 Mozilla Foundation; Copyright 1990-2009 Adobe Systems Incorporated; Copyright 2014 The PDFium Authors; Copyright (c) 2002-2014, Universite catholique de Louvain (UCL), Belgium',
+			licenseTexts: [
+				licenceText('Apache-2.0 (pdf.js)', '/PDFJS-LICENSE.TXT'),
+				licenceText('BSD-3-Clause (CMaps)', '/PDFJS-CMAPS-LICENSE.TXT'),
+				licenceText('BSD-3-Clause (JBIG2)', '/PDFIUM-JBIG2-LICENSE.TXT'),
+				licenceText('BSD-2-Clause (OpenJPEG)', '/OPENJPEG-LICENSE.TXT'),
+				licenceText('BSD-2-Clause (pdf.js OpenJPEG)', '/PDFJS-OPENJPEG-LICENSE.TXT')
+			]
+		},
+		{ notice: 'sources.core.pdfjs' }
 	)
 ];
 

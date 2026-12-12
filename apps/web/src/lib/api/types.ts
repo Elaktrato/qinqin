@@ -494,6 +494,8 @@ export interface Chapter {
 	paragraphs: { text: string; ruby?: string }[][];
 	/** The book declares Japanese vertical text (#150, docs/contracts/reader/vertical.json); absent means false. */
 	vertical?: boolean;
+	/** The page of a PDF the chapter was read from, from 1 (#469, docs/contracts/library/pdf.json); absent otherwise. */
+	page?: number;
 }
 
 export interface SourceInfo {
