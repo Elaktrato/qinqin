@@ -1,0 +1,45 @@
+# golangci-lint for the Go server (#410), at the version the Makefile pins (`make lint`; CI's `go` job runs it).
+# Exactly four linters. What each leaves out, and why, is in the v0.13.0 plan's §7
+# (docs/superpowers/plans/2026-12-12-v0.13.0-plan.md).
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - ineffassign
+    - staticcheck
+    - unused
+  settings:
+    errcheck:
+      exclude-functions:
+        # `defer tx.Rollback()` after a Commit: it returns sql.ErrTxDone then, and on an earlier error the error that
+        # matters is the one being returned.
+        - (*database/sql.Tx).Rollback
+    staticcheck:
+      # golangci-lint's default set (all but the naming and comment-format style checks) without the quick fixes
+      # (QF*), which suggest rewrites of working code.
+      checks:
+        - all
+        - -ST1000
+        - -ST1003
+        - -ST1016
+        - -ST1020
+        - -ST1021
+        - -ST1022
+        - -QF*
+  exclusions:
+    # golangci-lint's standard exclusions for errcheck: Close, Flush, os.Remove(All), the fmt print family and
+    # os.(Un)Setenv, whose errors code conventionally drops.
+    presets:
+      - std-error-handling
+    rules:
+      # Unchecked errors in test files (setup writes, scans before an assertion): errcheck checks the server's code.
+      - path: _test\.go
+        linters:
+          - errcheck
+
+issues:
+  # Every finding, not the first 50 per linter.
+  max-issues-per-linter: 0
+  max-same-issues: 0
