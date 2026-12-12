@@ -13,6 +13,29 @@ export const MIRROR_KEY = 'qq.interfaceLanguage';
 
 const RTL = new Set(['ar', 'fa', 'he', 'ur']);
 
+// The browser's languages of this page load, as its start read them (#549).
+let startBrowser: readonly string[] | null = null;
+
+/**
+ * The browser's languages (navigator.languages, else navigator.language) as this page load read them first: the
+ * root layout's load, which chose the catalogue with them. Every later read (the account's mirror when `me` is in,
+ * the follow of the workspace's language) gets the same, so a page load decides with one set of languages; a change
+ * of the browser's languages applies from the next start. Chromium reports its own languages to a page while it is
+ * being left, not the ones an emulated locale gives it (Playwright's `locale`): a follow that ran there mirrored
+ * English for a Japanese browser and set the reload marker, so the next page started in English (#549).
+ */
+export function browserLanguages(
+	nav: Pick<Navigator, 'languages' | 'language'> | undefined = globalThis.navigator
+): readonly string[] {
+	startBrowser ??= nav === undefined ? [] : [...(nav.languages ?? [nav.language])];
+	return startBrowser;
+}
+
+/** Tests: the next browserLanguages() reads the browser again. */
+export function forgetBrowserLanguages(): void {
+	startBrowser = null;
+}
+
 /** The resolved interface language: the stored setting if non-empty, else the browser's languages. */
 export function resolveInterfaceLanguage(setting: string | undefined, browser: readonly string[]): string {
 	return negotiate(setting ? [setting] : [...browser], SUPPORTED_LANGUAGES);

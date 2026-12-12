@@ -9,6 +9,7 @@ vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage }));
 import { getToken, notifyUnauthorized } from '#lib/api/client.ts';
 import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
 import type { SessionEndReason } from '#lib/context/session.svelte.ts';
+import { browserLanguages, forgetBrowserLanguages } from '#lib/i18n/interfaceLanguage.ts';
 import { fakeDeps } from '#lib/testing/context.ts';
 
 let app: AppContext = createAppContext(fakeDeps());
@@ -151,6 +152,20 @@ describe('auth store', () => {
 		await app.auth.loadMe();
 		expect(localStorage.getItem('qq.interfaceLanguage')).toBe('en');
 		expect(reloadPage).not.toHaveBeenCalled();
+	});
+
+	it('mirrors with the browser languages the start read, not ones the browser reports since (#549)', async () => {
+		localStorage.setItem('qinqin.token', 'stored');
+		browserLanguages(); // the root layout's load: the browser reads en-US
+		// Chromium, while a page is left, reports its own languages instead of an emulated locale's.
+		const reported = vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['ja-JP']);
+		try {
+			await app.auth.loadMe();
+			expect(localStorage.getItem('qq.interfaceLanguage')).toBe('en');
+		} finally {
+			reported.mockRestore();
+			forgetBrowserLanguages();
+		}
 	});
 
 	it('keeps the stored token when the user cannot be loaded', async () => {
