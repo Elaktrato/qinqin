@@ -55,7 +55,9 @@ describe('hanzi.css: study text by its lang', () => {
 		expect(rule('body [lang]')).toBe('font-family: var(--font-ui);');
 		expect(rule("body [lang|='zh'], body [lang|='ja']")).toBe('font-family: var(--font-hanzi);');
 		expect(rule("body [lang|='zh-Latn'], body [lang|='ja-Latn']")).toBe('font-family: var(--font-ui);');
-		const order = ['body [lang] {', "body [lang|='zh'], body [lang|='ja'] {", "body [lang|='zh-Latn']"].map((s) => css.indexOf(s));
+		// On the selectors with their line breaks folded, so a list split over lines is found as one.
+		const flat = css.replace(/\s+/g, ' ');
+		const order = ['body [lang] {', "body [lang|='zh'], body [lang|='ja'] {", "body [lang|='zh-Latn']"].map((s) => flat.indexOf(s));
 		expect(order).toEqual([...order].sort((a, b) => a - b));
 	});
 

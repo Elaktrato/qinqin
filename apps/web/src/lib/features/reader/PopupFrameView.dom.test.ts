@@ -66,7 +66,7 @@ describe('PopupFrameView (#102)', () => {
 	});
 
 	it('marks nested popups by depth with an --accent start line (an inset, a shape), not by colours', () => {
-		expect(style).toMatch(/\.popup:not\(\.depth-1\)\s*\{[^}]*box-shadow:\s*inset 2px 0 0 var\(--accent\), var\(--shadow-float\)/);
+		expect(style).toMatch(/\.popup:not\(\.depth-1\)\s*\{[^}]*box-shadow:\s*inset 2px 0 0 var\(--accent\),\s*var\(--shadow-float\)/);
 		expect(style).not.toMatch(/--warn/);
 	});
 
