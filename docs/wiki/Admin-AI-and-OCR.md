@@ -12,7 +12,7 @@ Only when a user presses an AI button, and only to the provider that user made a
 
 ## The server secret
 
-`QINQIN_SECRET` (32 random bytes, base64: `head -c 32 /dev/urandom | base64`) encrypts the stored keys (AES-256-GCM, bound to the user and the provider; a custom endpoint's key also to the endpoint's address). Keys are never returned by the API, written to logs, or included in sync or backups in plain text; only the last four characters are shown as a hint. Without a valid secret the server still starts and AI shows as disabled with the reason (not set, or not 32 bytes of base64), and no key can be stored. The same secret seals the SMTP password and the authenticator secrets.
+`QINQIN_SECRET` (32 random bytes, base64: `head -c 32 /dev/urandom | base64`) encrypts the stored keys (AES-256-GCM, bound to the user and the provider; a custom endpoint's key also to the endpoint's address). Keys are never returned by the API, written to logs, or included in sync or backups in plain text; only the last four characters are shown as a hint. Without a valid secret the server still starts, AI shows as disabled, and no key can be stored. Learners see only that the server is not set up for AI and that they should ask the administrator; Server admin → Health says whether the secret is missing or not 32 bytes of base64. The same secret seals the SMTP password and the authenticator secrets.
 
 Back it up separately from `/data`; it is never written there. Lost, users must enter their keys again. Rotation: [Backup, recovery and the command line](Admin-backup-and-recovery#rotating-qinqin_secret).
 

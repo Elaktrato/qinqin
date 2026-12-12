@@ -54,10 +54,10 @@ describe('banner', () => {
 
 	it('keeps the server-side texts', () => {
 		expect(aiSettingsView(status({ secret: 'missing' }, 'no_secret'), PROVIDERS).banner).toBe(
-			'AI features are off on this server: the administrator has not set QINQIN_SECRET.'
+			'AI features are off: this server is not set up for them. Ask your administrator.'
 		);
 		expect(aiSettingsView(status({ secret: 'invalid' }, 'invalid_secret'), PROVIDERS).banner).toBe(
-			'AI features are off: QINQIN_SECRET is set but invalid (it must be 32 random bytes, base64).'
+			"AI features are off because of a problem with the server's setup. Ask your administrator."
 		);
 		expect(aiSettingsView(status({}, 'key_undecryptable'), PROVIDERS).banner).toBe(
 			'Your saved key can no longer be read (the server secret changed). Enter it again.'

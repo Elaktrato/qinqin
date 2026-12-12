@@ -291,7 +291,7 @@ describe('Settings → AI', () => {
 
 	it('shows the banner and no form when the server cannot store keys', async () => {
 		setup(status({ secret: 'missing', reason: 'no_secret' }));
-		expect(await screen.findByText(/has not set QINQIN_SECRET/)).toBeTruthy();
+		expect(await screen.findByText(/this server is not set up for them/)).toBeTruthy();
 		expect(screen.queryByLabelText('Provider')).toBeNull();
 	});
 

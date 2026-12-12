@@ -16,7 +16,8 @@ The token is checked with `GET /api/workspaces` (`GET /api/auth/me` stays sessio
 
 The add-on calls only the routes in `routes.json`; its transport refuses any other `/api/` path before sending,
 and any URL that is not an `/api/` path of the configured server. Every route there takes an access token with the
-listed scope (the Go test fails otherwise). No route's token rule was changed for the add-on.
+listed scope (the Go test fails otherwise). One route's token rule was opened for the add-on:
+`GET /api/entries/{id}/pitch` takes a read token (#504), so the lookup popup draws the pitch-accent lines.
 
 ## What leaves the page
 

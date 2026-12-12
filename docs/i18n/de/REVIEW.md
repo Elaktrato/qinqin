@@ -1,5 +1,17 @@
 # Review record: German interface catalogue (de, #144)
 
+## Learner messages without the server secret's name (2026-12-12, #540)
+4 changed keys, after the owner decided that learners should not read `QINQIN_SECRET`: each now says the server is not
+set up and sends the reader to „die Administration deines Servers“ (as `account.mfa.totpUnavailable` already did).
+**Drafted with the change; not reviewed yet (no agent or person).** The admin pages (`admin.*`) keep the name.
+- `account.mfa.totpUnavailable` „Authenticator-Apps sind auf diesem Server nicht eingerichtet. Frag die Administration
+  deines Servers.“
+- `apiError.secretUnavailable` „Dafür ist der Server nicht eingerichtet. Frag die Administration deines Servers.“
+- `settings.ai.banner.noSecret` „KI-Funktionen sind aus: Dieser Server ist dafür nicht eingerichtet. Frag die
+  Administration deines Servers.“
+- `settings.ai.banner.invalidSecret` „KI-Funktionen sind aus, weil bei der Einrichtung des Servers etwas nicht stimmt.
+  Frag die Administration deines Servers.“ (the old text named the variable and its format, 32 Bytes in Base64).
+
 ## Settings: the journal link without its arrow, Features without a second title (2026-12-09)
 No new key and no new wording, so no reviewer run. `settings.ai.journalLink` lost its trailing `→` in every catalogue
 (now „Tagebuch-Einstellungen (Korrekturhinweise, Erklärungssprache)“): the row is a link row whose chevron already says

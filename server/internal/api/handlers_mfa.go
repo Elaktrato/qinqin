@@ -79,7 +79,7 @@ func otpauthURI(issuer, username, secret string) string {
 func (s *authAPI) writeMFAError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, auth.ErrMFAUnavailable):
-		writeError(w, http.StatusConflict, "secret_unavailable", "Two-factor authentication needs QINQIN_SECRET to be set on the server.")
+		writeError(w, http.StatusConflict, "secret_unavailable", "Authenticator apps are not set up on this server. Ask your administrator.")
 	default:
 		writeInternal(w, r)
 	}
