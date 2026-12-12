@@ -1,5 +1,12 @@
 # Review record: German interface catalogue (de, #144)
 
+## Look up from a photo (2026-12-12, #467)
+48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader
+text sent from it). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the journal's
+photo to entry where the meaning is the same („Foto aufnehmen“, „Foto auswählen“, „Lesen mit“, „Senkrecht geschriebenes
+Japanisch“, „Sendet … mit deinem eigenen Schlüssel an deinen KI-Anbieter“); the engine choices continue „Lesen mit“
+(„Diesem Server“, „Deiner KI“). „Reader“ is kept as the place's name.
+
 ## Android 17: the local network permission on the first-run screen (2026-12-12, #459)
 7 new keys (`app.firstRun.localNetwork.title`, `.why`, `.maybe`, `.allow`, `.refused`, `.settings` and
 `app.firstRun.saved.localNetwork`: the step that asks for Android 17's local network permission, its refusal and the
@@ -104,6 +111,7 @@ the glossary. **Agent reviews only; no person has reviewed these strings.** Appl
 - R1 only, taken: `admin.security.providersSub` „Beliebige …“; `settings.ai.custom.removeText` names the people's own
   KI-Schlüssel; `settings.languages.intro` „eine Sprache, die noch genutzt wird“.
 - The rest OK from both.
+
 ## Study, second part: practice, notebook, course results, scripts, decks (2026-12-05, #360)
 The 79 new keys of #360's second PR: the practice list and a round's end (`practice.*`, `practice.translation.*`), the
 notebook's tabs and buttons (`study.notebook.*`), the course's test line and results (`courses.player.*`,
@@ -170,6 +178,7 @@ reviewers agreed unless a name is given):
 - One reviewer, applied: `list.ready`, `list.readyAction`, `title.ready` „Vorgefertigte Decks“ (R2: „Fertige“ can
   mean finished).
 - Not applied: `list.shared` „Geteiltes Deck finden“ (R1, improve). The rest OK from both.
+
 ## Read and Journal (2026-12-05, #362)
 The 37 new or changed keys of the Read place (`reader.places.*`, `reader.library.{continue,bookSub,moreNamed,deleteText,emptyHintAdd}`),
 the Import page (`reader.import.{own,libraries}`), the word popup (`reader.study.{actions,deckShort,sentenceShort,inStudyNamed}`,
@@ -1112,6 +1121,7 @@ notification mails (`mail.passwordChangeRequired.*`, `mail.signedOut*`), read by
 - One reviewer, taken: `hint` „… sowie einem Sonderzeichen“ (B); `invalidSelection` „alle oder einzelne Personen“
   (A); `requireChangeHint` with a second „werden“ (A, repairs the zeugma).
 - The rule texts use „! oder %“: „#“ cannot appear in a message outside a plural.
+
 ## Access token expiry (2026-12-01, #328)
 
 Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
@@ -1294,6 +1304,7 @@ kept. **Agent reviews only; no person has reviewed these strings.** Applied:
   recording); `study.done.reshown` „nicht gewertet“ (R2).
 - `study.done.gradeAgain`/`gradeHard`: „# Mal „Nochmal““ / „# Mal „Schwer““ — the bare „# Mal Nochmal“ reads as the adverb
   (R1, as polish; R2 proposed „# ×“); R1's quotes taken.
+
 ## The Dictionary, entries, characters and their stats (2026-12-05, #361, #399)
 Fifty-four new keys (the Dictionary's tabs, tone choice, character strip, sections, built-with and "more ways" links
 `search.*`; the entry's tags, "Kenne ich", parts tree and words `entry.known.*`, `entry.parts.*`, `entry.tags.label`,
@@ -1311,6 +1322,7 @@ strings.** Applied:
 - Not applied: R1's „Lernstand“ for „Gedächtnis“ (optional). Both checked „Deck“ and „sie“ (Eselsbrücke) against the
   other strings: consistent.
 - The rest OK from both.
+
 ## Pitch-accent lines (2026-12-05, #281)
 Twelve new keys (the Visual aids switch `settings.aids.pitchAccent`, `settings.aids.pitchAccentNote`; the line's
 screen-reader name, kinds, drop and credit `study.aids.pitch.*`), read by two native-German teacher agents (R1, R2,
@@ -1343,6 +1355,7 @@ screens described. **Agent reviews only; no person has reviewed these strings.**
 - R2 only, taken: `settings.speaking.keep` „Aufnahmen aufbewahren“ (no „Meine“ in the du-voice), `keepSub` „So hörst
   du später deine Fortschritte. Nur auf diesem Gerät.“.
 - The card type and task stay „Sprechen“ / „Sprechen-Karte“ (both). The rest OK from both.
+
 ## Settings, dictionary names and order, the workspace order (2026-12-05, #366, #397, #398)
 Seventy new or changed keys (the Settings list and screen names `settings.screens.*`, `settings.list.*`; the reorder
 buttons `common.sort.*`; the dictionary list, page and add screen `settings.dictionaryList.*`,
@@ -1360,6 +1373,7 @@ with the screens described. **Agent reviews only; no person has reviewed these s
 - R2 taken: `settings.dictionary.positionSub` „Kleinere Zahlen kommen zuerst“ (shorter), `removeText` „… bleiben
   erhalten“.
 - Not applied: R2's „Verfügbarkeit“ (R1's wording says it plainly). The rest OK from both.
+
 ## Server admin (2026-12-05, #367)
 144 new or changed keys (the admin home `admin.home.*`, the section names `admin.section.*`, one account
 `admin.user.*`, the accounts list `admin.users.*`, the activity log `admin.audit.*`, `admin.groups.confirm.remove`,
@@ -1382,6 +1396,7 @@ with the source, the notes and the house style. **Agent reviews only; no person 
   temporary password).
 - `admin.audit.readOnly` gained „Wird 180 Tage aufbewahrt.“ after the reviews (the server's retention); not re-read.
 - The rest OK from both.
+
 ## Getting started, Setup and the Android first run (2026-12-05, #368, #405)
 102 new or changed keys (sign-in, the second step and the emailed code `auth.signIn.*`, `auth.mfa.*`,
 `auth.emailLogin.*`; reset `auth.reset.*`; two-step setup `account.setup.scanStep*`, `account.recovery.title`; the eye
@@ -1410,6 +1425,7 @@ these strings.** Applied:
 - Source changes from both: the Practice line is generic now („Kurze Übungen zu kniffligen Punkten“: tone pairs are
   Chinese only); the certificate help names the phone's security settings instead of a menu path that differs by
   vendor; no full stop after `{address}`/`{features}`.
+
 ## Progress: the place, the overview, the character map and the forecast (2026-12-05, #363)
 Sixty-four keys (the view tabs and the place `stats.tabs.forecast`, `stats.tabsLabel`, `stats.backToProgress`,
 `stats.week.title`; the overview `stats.overview.*`; the map's head, groups and Change sheet `stats.map.head`,
@@ -1425,6 +1441,7 @@ the screens described. **Agent reviews only; no person has reviewed these string
 - R1 only, taken: `stats.map.showAll` / `showFewer` with „anzeigen“; `stats.map.sheet.label` „Zeichenübersicht“.
 - R2 only, taken: „Auf Kurs“ for `stats.forecast.plan.onTrack` and `onTrackJust` („Im Plan“ collides with Lernplan).
 - `stats.map.head` „{set} · {down} von {total} sicher“: both OK („sicher“ covers Gefestigt and Gemeistert).
+
 ## Read and Journal, part 2, and the browser add-on (2026-12-05, #362 part 2)
 Seventeen keys (the photo's Read with `journal.photo.engineAi`/`engineOffline`; journal settings
 `journal.settings.corrections`/`aiRow`; the talk's length `journal.talk.count`; the add-on's first run and its four
@@ -1449,6 +1466,7 @@ with the screens described. **Agent reviews only; no person has reviewed these s
   festgelegt“; `study.plan.headSub` „… des Wegs“ (started, not finished).
 - R2 only, taken: `goals.page.othersCount` „{n} von max. {max}“; `study.plan.shareLabel` „Begonnener Anteil am
   Prüfungsziel“; `milestones.page.noWorkspace` „… um die Meilensteine zu sehen“.
+
 ## Dictionary leftovers: the lookup history, the draw page, the map's way to the stats (2026-12-05, #361b)
 Seventeen keys (the lookup history's tabs, empty states, selection and deck sheet `lookups.when.*`,
 `lookups.emptyTitle`, `lookups.emptyText`, `lookups.open`, `lookups.selectOften`, `lookups.addTo`, `lookups.forget`,
@@ -1463,6 +1481,7 @@ reviews only; no person has reviewed these strings.** Applied:
   title names the deck).
 - R1 only, taken: `lookups.deckSheet.add` „Zu „{deck}“ hinzufügen“; `stats.map.tapAgainStats` „Tippe noch einmal für die
   Statistik dieses Zeichens.“
+
 ## Settings, part 2: the account's screens, Easier reading, time off, scheduling, adding a dictionary (2026-12-05, #366)
 Sixty-seven keys (the new screens `settings.screens.*`, the Account rows `settings.account.rows.*`, the devices list
 `settings.account.sessions.*`, the password switch, two-step sign-in `account.mfa.*`, `settings.tokens.yours`, Your files
@@ -1477,6 +1496,7 @@ only; no person has reviewed these strings.** Applied:
   without „entspricht deinem Gedächtnis“; `settings.scheduling.fsrsOpen` „Parametersätze“ („Sätze“ reads as sentences).
 - R2 only, taken: `settings.account.sessions.title` „Angemeldete Geräte“; `settings.account.sessions.logoutOthers` „Auf allen
   anderen Geräten abmelden“.
+
 ## How strict and Say it outside a card (2026-12-05, #136 part 2)
 Seven new keys (`settings.speaking.strict.*`: How strict, its guide line and the three levels;
 `study.speaking.privacy.practice`, `study.speaking.noModelPractice` for Say it on the entry page, the vocab answer, the
@@ -1491,6 +1511,7 @@ no tools) with the screens described. **Agent reviews only; no person has review
 - Second round (the same day): three advice lines for Say it outside a card, which has no grade
   (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
   yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.
+
 ## Community, part 2: groups, challenges, classes, safety sheets, banners (2026-12-05, #364 and #365)
 161 keys (the group page and its tools `groups.page.*`, `groups.admin.*`, `groups.manage.*`, `groups.sub.*`,
 `groups.members.*`, `groups.invites.*`, `groups.join.*`, `groups.new.*`; challenges `challenges.card.*`,
@@ -1511,6 +1532,7 @@ sheets `safety.*`; friends' sharing and shared goal `friends.*`; Community `comm
 - R2 only, taken: `announcements.earlier` „Ältere“; `challenges.create.length` „Dauer“; `groups.class.assign.dueNone`
   „Kein Datum“; `groups.class.page.deleteTitle` „Aufgabe „{title}“ zurückziehen?“; `groups.class.page.deleteText`;
   `groups.new.next` as two sentences.
+
 ## Health: the proxy's post-quantum key exchange (2026-12-06, #449)
 13 keys (`admin.health.f.settings.postQuantum.*`, `admin.health.pqReason.*`, `admin.health.readGuide`), read by two
 native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the page and the sentence the reasons
@@ -1524,6 +1546,7 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - The rest OK from both, as drafted.
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2): OK from both, as drafted.
+
 ## Courses: listening without a voice (2026-12-08, #488)
 1 key (`courses.roadmap.listeningHidden`, the one quiet line under the course path when listening lessons are left out
 for want of a voice, followed by a link to „Audio und Sprachausgabe“), read by two native-German teacher agents (R1,
@@ -1532,18 +1555,21 @@ R2, `claude -p --effort high`, no tools). **Agent reviews only; no person has re
 - R1 taken: „sobald eine Stimme für diese Sprache verfügbar ist – auf diesem Gerät oder als KI-Stimme“ („Stimme“ no
   longer three times; „KI-Stimme“ as the catalogue names it).
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+
 ## Study cards: the re-show count and the tone button (2026-12-08, #486)
 No new key, so no reviewer run. Removed from every catalogue: `study.session.progressRepeat` („{position} / {total},
 {count} zu wiederholen“): a card that comes back now adds one to the total and the top bar shows `study.session.count`
 alone. The tone card's new button on each pad and the group of five tones it opens take their names from the existing
 `flashcards.tone.toneForN` („Ton für Silbe {n}“) and `flashcards.tone.toneFor`; `flashcards.tone.prompt` („nutze die
 Schaltflächen“) still fits, the five tones are buttons behind that one.
+
 ## Grammar list: the check for a lesson done (2026-12-08, #491)
 1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-German
 teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
 **Agent reviews only; no person has reviewed this string.** Applied:
 - Both: „Fertig“ instead of the draft „Erledigt“ (the course pages already say „Fertig“ for a finished lesson;
   „Erledigt“ reads as a ticked-off to-do item).
+
 ## The app's error page (2026-12-08, #490)
 3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-German teacher agents (R1, R2, `claude -p
 --effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
@@ -1551,6 +1577,7 @@ in the line). **Agent reviews only; no person has reviewed these strings.** Appl
 - Both: `text` „… oder geh zurück zum <link>Start</link>.“ („zu Start“ clipped; the link keeps `nav.home`'s „Start“).
 - R1 only, taken: `text` „Lade die Seite neu …“ (R2 kept „sie“; „die Seite“ needs no look back at the heading).
 - `title` and `reload` OK from both, as drafted.
+
 ## Level deck: all of it in the decks (2026-12-08)
 1 key (`flashcards.system.allAdded`, the quiet line under the buttons of a level deck once every word or character of
 the level is in the learner's decks), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
@@ -1558,6 +1585,7 @@ tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Dies
 only; no person has reviewed this string.** Applied:
 - OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
   „schon“ fits the du tone).
+
 ## Editing the home page in place (2026-12-08, #493)
 12 keys (`app.home.edit.*`: the edit mode's heading, hint, Add/Remove buttons, the hidden-widgets panel, the undo line
 and the empty state with its link), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
@@ -1574,6 +1602,7 @@ strings.** Applied:
   `app.home.edit.loading`, `app.home.edit.loadFailed`, read by two more reviewer runs (R1, R2). `loading` OK from both,
   as drafted. Both: `loadFailed` „… ließ sich nicht laden ({reason}). Du kannst es erst ändern, wenn es geladen ist.“
   (the draft's „Deshalb kannst du es noch nicht ändern“ read stiff; the new line leads into „Wiederholen“).
+
 ## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
 9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
 `apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
@@ -1582,11 +1611,13 @@ code has a text. **Drafts only: no reviewer run and no person yet.** They get th
 natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); „natürliche
 Stimme“ is a working term until then. `speechClipGone` and `speechFailed` say „Audio“, never „Aufnahme“: in Say it
 „Deine Aufnahme“ is the learner's own recording (2026-12-09).
+
 ## Natural voice: the speech pack type in the pack list (2026-12-09, drafts, not yet reviewed)
 2 keys (`packs.type.speech` „Natürliche Stimme“, `packs.uninstall.speech`), added with the pack type `speech` (task C1
 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They
 get their reviewer run with the natural-voice strings of task D2. „Zur Installation verfügbar“ stands for the admin list
 "Available to install" (task D3), whose German name is not settled yet; the two must match.
+
 ## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
 12 keys (`settings.audio.natural.*`: `title` „Natürliche Stimme (vom Server)“, `female` „Weiblich“, `male`
 „Männlich“, `off` „Nur Gerätestimme“, `needsServer`, `offlineNow`, `unavailableNow`, `sample` „Hörprobe abspielen“,
@@ -1596,6 +1627,7 @@ reviewer run takes them together with the error texts and the pack-type strings 
 Stimme deines Geräts“ follow `settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`;
 `sampleFailed` follows `settings.audio.ai.sampleFailed`. „Lizenz laut Angabe“ keeps the rule that a licence is only
 ever shown as stated.
+
 ## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
 54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
 list „Zur Installation verfügbar“ in Server admin → Pakete, with the licence check, the download progress and its
@@ -1606,6 +1638,7 @@ together with the D2 strings and the error texts above. Open: whether the tile s
 „Natürliche Stimme“ like the page's heading; „Engine“ and „Clip-Cache“ are kept as admin terms; the state parts of a
 language (`admin.speech.lang.*`) are joined with „ · “, so they start lower case after the first. `packs.list.filesMissing`
 quotes `packs.available.title`; the two must match.
+
 ## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
 14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
 section „Natürliche Stimme“ at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
@@ -1615,6 +1648,7 @@ no person yet.** The reviewer run takes them together with the other natural-voi
 stands for the speech front ends (text → Laute); „Engine“ follows `admin.speech.*`; „die Administration“ follows the
 existing „Frag die Administration deines Servers“. Dataset names, licences and links in `credit.kokoro` and
 `credit.onnxRuntime` stay exactly as in English.
+
 ## Say it: the sound waves side by side (2026-12-08, #492)
 17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
 and value texts, Align and Play both, the announcement after Align), read by two native-German teacher agents (R1, R2,
@@ -1632,6 +1666,7 @@ has reviewed these strings.** Applied:
   instead of „s“ (a screen reader may read „s“ as a letter; English now says „seconds“ too).
 - Not taken: R1's lower-case after the colon in `aligned` (the line is only announced, never shown).
 - `view`, `waves`, `pitch`, `model`, `take`, `position`, `align` OK from both, as drafted.
+
 ## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
 After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
 labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
@@ -1650,6 +1685,7 @@ the change; not reviewed yet (no agent or person).** Changed or new:
 - `advice.compare` / `advice.practiceCompare`: „Linien“ → „Wellen“.
 - Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you` (the
   collapsed button, the tabs and the pitch chart are gone).
+
 ## Say it: the model's wave from a voice (2026-12-09, #519)
 Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
 voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
@@ -1658,6 +1694,7 @@ reviewed yet (no agent or person).** New:
   (shorter than `common.audio.deviceVoice` „Stimme des Geräts“: a row label beside the length, and in Overlay beside
   „Du“ on one line). The middle dot as in the credit line („Urheber · Lizenz“).
 - `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
+
 ## Natural voice: Say it and the play buttons (2026-12-10, drafts, not yet reviewed)
 3 keys, added with tasks E1 and E3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no
 reviewer run and no person yet.** The reviewer run takes them together with the other natural-voice strings above.

@@ -499,6 +499,26 @@ export class LookupController implements PopupHost {
 		const at = this.#wordAt(x, y, target, true);
 		this.close();
 		if (!at) return this.#opts.onTapNoWord?.(target);
+		await this.#openSticky(container, at);
+	}
+
+	/**
+	 * openAt opens the sticky lookup of the word at code point `offset` of paragraph `p`, as a tap on it does: for a
+	 * page that shows its words as buttons (the photo lookup, #467), on a click or a key. A paragraph or an offset
+	 * that is not there opens nothing.
+	 */
+	async openAt(p: number, offset: number): Promise<void> {
+		const container = this.#opts.container();
+		const runs = this.#opts.runsOf(p);
+		if (!container || !runs) return;
+		const text = paragraphString(runs);
+		if (!Number.isInteger(offset) || offset < 0 || offset >= Array.from(text).length) return;
+		this.close();
+		await this.#openSticky(container, { p, text, offset });
+	}
+
+	/** The sticky lookup of a tap or openAt: the word's results, highlighted and anchored at the word. */
+	async #openSticky(container: HTMLElement, at: WordPoint): Promise<void> {
 		const abort = new AbortController();
 		this.#selectionAbort = abort;
 		const seq = this.#selectionSeq;

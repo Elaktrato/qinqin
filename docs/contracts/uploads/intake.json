@@ -244,6 +244,34 @@
     "code": "anki_import_unsupported"
    },
    "quota": ""
+  },
+  {
+   "name": "recognize",
+   "route": "POST /api/recognize",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 10485760,
+   "types": [
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "fields": [
+    "workspace",
+    "engine",
+    "layout"
+   ],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "photo_too_large"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_image"
+   },
+   "quota": ""
   }
  ],
  "archives": {

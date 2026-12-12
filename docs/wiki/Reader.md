@@ -17,6 +17,8 @@ The Reader takes Chinese and Japanese books; in a workspace of another language 
 
 Imports run on the server, one work per request, from an allow-list of hosts. Each imported book keeps its source credit (Aozora's 底本 edition; Gutenberg's public-domain note). A server behind a mandatory outbound proxy cannot import from sources (uploads still work).
 
+A text sent from Search's [photo lookup](Searching-and-entries#look-up-from-a-photo) (**Send to Reader**) is an imported text like a pasted one, titled by its first line; the photo it was read from is kept **on that device only** and shown on its first page behind **Show the photo** (not on other devices, not in backups; deleted with the text from that device's library and on sign-out).
+
 The library lists each book with its author, language, source and number of chapters, and lets you delete it (asked first). If the current library is empty but other workspaces hold books, the page lists them under **Your books in other workspaces** with **Switch to this workspace**.
 
 ## Looking words up

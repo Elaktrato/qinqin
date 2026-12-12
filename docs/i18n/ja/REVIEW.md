@@ -1,5 +1,11 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## 写真から調べる (2026-12-12, #467)
+48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader
+text sent from it). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the journal's
+photo to entry where the meaning is the same（「写真を撮る」「写真を選ぶ」「読み取り方法」「縦書きの日本語」「ご自身のキーを使ってAIプロバイダーに送信します」）;
+Reader is 「リーダー」 as elsewhere in the catalogue.
+
 ## Android 17: the local network permission on the first-run screen (2026-12-12, #459)
 7 new keys (`app.firstRun.localNetwork.title`, `.why`, `.maybe`, `.allow`, `.refused`, `.settings` and
 `app.firstRun.saved.localNetwork`: the step that asks for Android 17's local network permission, its refusal and the
@@ -92,6 +98,7 @@ no person has reviewed these strings.** Applied:
 - Both proposed 退避コピー for `admin.storage.prune.title`; the catalogue already says 「復元前のバックアップ」 for these
   copies (`admin.storage.backups`, `cat.backups`, the audit line), so the title follows that (builder).
 - The rest OK from both.
+
 ## Study, second part: practice, notebook, course results, scripts, decks (2026-12-05, #360)
 The 79 new keys of #360's second PR (practice, the notebook, course tests and results, the script trainer, grammar
 practice, deck settings and publishing, ready-made decks, a card's details and filters, shared decks). Two
@@ -159,6 +166,7 @@ reviewers agreed unless a name is given):
   `lesson.dueNow` 「今すぐ復習」 (R2; R1 「復習予定」).
 - One reviewer, applied: `list.ready`, `list.readyAction`, `title.ready` 「用意されたデッキ」 (R1); `browse.emptyTitle`
   (R1); `start.part.read` 「本文を読む」, `deck.deleteDeckText`, `deck.emptyText` (R2). The rest OK from both.
+
 ## Read and Journal (2026-12-05, #362)
 The 37 new or changed keys of the Read place (`reader.places.*`, `reader.library.{continue,bookSub,moreNamed,deleteText,emptyHintAdd}`),
 the Import page (`reader.import.{own,libraries}`), the word popup (`reader.study.{actions,deckShort,sentenceShort,inStudyNamed}`,
@@ -1087,6 +1095,7 @@ Applied (builder's decisions):
   `everyone.text` 「セキュリティ上の問題が起きたときに使います」 (B; 緊急時 too vague); `preview.line` with the sessions in
   brackets (B); `notify` 「メールアドレス確認済みの#人に…」 (B); `weakPasswordCommon` as a refusal (A) with 設定 (B).
 - Not taken: A's `weakPassword` 「このパスワードはパスワードの条件を…」 (doubles パスワード).
+
 ## Access token expiry (2026-12-01, #328)
 
 Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
@@ -1279,6 +1288,7 @@ the screens described. Thirty-four kept. **Agent reviews only; no person has rev
   +{xp}」 (R2); `study.menu.entrySub` 「{word}の辞書項目」 (R2, the glossary's 項目).
 - `study.done.gradeAgain`/`gradeHard`: 「もう一度 #回」/「難しい #回」 (R2: 「×」 is read aloud as 「かける」). R2's `=1`
   form is not taken: the catalogue's message format has no exact matches.
+
 ## The Dictionary, entries, characters and their stats (2026-12-05, #361, #399)
 Fifty-four new keys (the Dictionary's tabs, tone choice, character strip, sections, built-with and "more ways" links
 `search.*`; the entry's tags, 「知っている」, parts tree and words `entry.known.*`, `entry.parts.*`, `entry.tags.label`,
@@ -1297,6 +1307,7 @@ strings.** Applied:
   `search.tabs.notes` 「マイノート」 (メモ is also one of its sources and the note tag).
 - Not applied: R2's 「#デッキに収録」 for `search.tags.inDecks` — kept 「#個のデッキに収録」 as `entry.chips.inDecks` has it.
 - The rest OK from both.
+
 ## Pitch-accent lines (2026-12-05, #281)
 Twelve new keys (the Visual aids switch `settings.aids.pitchAccent`, `settings.aids.pitchAccentNote`; the line's
 screen-reader name, kinds, drop and credit `study.aids.pitch.*`), read by two native-Japanese teacher agents (R1, R2,
@@ -1328,6 +1339,7 @@ these strings.** Applied:
   `advice.unsure` 「この録音では判断が難しいです。…」.
 - Not applied (outside this change, noted for #369): both flagged `study.types.intro` (並べ替え for sentence cards, 作られます
   vs 作成されます). Card type and task 発音 OK from both. The rest OK.
+
 ## Settings, dictionary names and order, the workspace order (2026-12-05, #366, #397, #398)
 Seventy new or changed keys (the Settings list and screen names `settings.screens.*`, `settings.list.*`; the reorder
 buttons `common.sort.*`; the dictionary list, page and add screen `settings.dictionaryList.*`,
@@ -1342,6 +1354,7 @@ tools) with the screens described. **Agent reviews only; no person has reviewed 
   `list.adminValue` 「管理者権限あり」.
 - R2 taken: `earlier`/`later` 「繰り上げ」「繰り下げ」 (a pair), `useSub` (the lookup sub line's shape),
   `removeTitle` with 「」, `scopeServer` 「全ユーザー」, `list.accountSub` 「アカウント、パスワード、ログイン」 (shorter).
+
 ## Server admin (2026-12-05, #367)
 144 new or changed keys (the admin home `admin.home.*`, the section names `admin.section.*`, one account
 `admin.user.*`, the accounts list `admin.users.*`, the activity log `admin.audit.*`, `admin.groups.confirm.remove`,
@@ -1361,6 +1374,7 @@ with the source, the notes and the house style. **Agent reviews only; no person 
   設定します」; `admin.user.removeAdmin.text` with が.
 - `admin.audit.readOnly` gained 「記録は180日間保存されます。」 after the reviews (the server's retention); not re-read.
 - The rest OK from both.
+
 ## Getting started, Setup and the Android first run (2026-12-05, #368, #405)
 102 new or changed keys (as in the German entry), read by two native-Japanese teacher agents (R1, R2,
 `claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed these
@@ -1383,6 +1397,7 @@ with the source, the notes and the house style. **Agent reviews only; no person 
   (not つづり for an address).
 - Not applied: R1's 「自分の級を判定する」 (R2's shorter 「実力を測る」 taken). The source changes listed in the German
   entry apply here too (the Practice line, the certificate help, „Ask whoever runs it“).
+
 ## Progress: the place, the overview, the character map and the forecast (2026-12-05, #363)
 Sixty-four keys (the view tabs and the place `stats.tabs.forecast`, `stats.tabsLabel`, `stats.backToProgress`,
 `stats.week.title`; the overview `stats.overview.*`; the map's head, groups and Change sheet `stats.map.head`,
@@ -1402,6 +1417,7 @@ with the screens described. **Agent reviews only; no person has reviewed these s
   `stats.map.showFewer` 「折りたたむ」.
 - R2 only, taken: `stats.forecast.offTitle` 「単語カードはオフです」.
 - Not applied: R2's suggestion to replace the " · " separator with ・ (it is a visual separator here, as elsewhere).
+
 ## Read and Journal, part 2, and the browser add-on (2026-12-05, #362 part 2)
 Seventeen keys (the photo's Read with `journal.photo.engineAi`/`engineOffline`; journal settings
 `journal.settings.corrections`/`aiRow`; the talk's length `journal.talk.count`; the add-on's first run and its four
@@ -1433,6 +1449,7 @@ with the screens described. **Agent reviews only; no person has reviewed these s
 - R2 only, taken: `settings.goal.moved` 「…で設定できます」; `goals.page.doneLeft` 「完了{done}・残り{left}」;
   `weekly.page.comparedBefore` 「前週との比較」; `milestones.page.next` 「次のマイルストーン」 (もうすぐ is wrong for
   distant ones); `goals.page.aDay` 「1日あたり{goal}」 (both noted 1日 could read as ついたち).
+
 ## Dictionary leftovers: the lookup history, the draw page, the map's way to the stats (2026-12-05, #361b)
 Seventeen keys (`lookups.when.*`, `lookups.emptyTitle`, `lookups.emptyText`, `lookups.open`, `lookups.selectOften`,
 `lookups.addTo`, `lookups.forget`, `lookups.selection`, `lookups.deckSheet.*`, `search.backToDictionary`,
@@ -1442,6 +1459,7 @@ Seventeen keys (`lookups.when.*`, `lookups.emptyTitle`, `lookups.emptyText`, `lo
   explanation, not a request (R2's 「…または検索結果を開くと、ここに記録されます。」).
 - R1 only, taken: `lookups.open` 「{word}を辞書で開く」; `lookups.deckSheet.add` 「「{deck}」に追加」;
   `stats.map.tapAgainStats` 「もう一度タップすると、この字の統計を開きます。」.
+
 ## Settings, part 2: the account's screens, Easier reading, time off, scheduling, adding a dictionary (2026-12-05, #366)
 The same sixty-seven keys as de, read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
 tools). **Agent reviews only; no person has reviewed these strings.** Applied:
@@ -1454,6 +1472,7 @@ tools). **Agent reviews only; no person has reviewed these strings.** Applied:
   matching 「自分」 for Me); `settings.screens.known` 「既習の範囲」 (R1).
 - R1 only, taken: `signOutOthersSub` 「…おそれがある場合におすすめです」; the FSRS hint with 「復習履歴」「記憶の傾向」.
 - R2 only, not taken: `settings.account.password.forgot` as a question — kept as a link label.
+
 ## How strict, Say it outside a card, and `study.types.intro` (2026-12-05, #136 part 2)
 Seven new keys (`settings.speaking.strict.*`: How strict, its guide line and the three levels;
 `study.speaking.privacy.practice`, `study.speaking.noModelPractice`) and the fix of `study.types.intro` that both
@@ -1471,6 +1490,7 @@ tools) with the screens described. **Agent reviews only; no person has reviewed 
 - Second round (the same day): three advice lines for Say it outside a card, which has no grade
   (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
   yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.
+
 ## Community, part 2: groups, challenges, classes, safety sheets, banners (2026-12-05, #364 and #365)
 161 keys (the group page and its tools, challenges, classes, the safety sheets, friends' sharing and shared goal,
 Community's Lately and Shared, the profile's Shared part, the banner queue, the corrections tabs,
@@ -1482,6 +1502,7 @@ Community's Lately and Shared, the profile's Shared part, the banner queue, the 
   `safety.block.alsoReport` あわせて….
 - R1 only, taken: `friends.goal.perDay` 1日の学習時間（分）; `groups.class.page.deleteText` names whose study and list;
   `groups.class.page.deleteTitle` with 「{title}」; `groups.manage.canLeaveSub` as two sentences.
+
 ## Health: the proxy's post-quantum key exchange (2026-12-06, #449)
 13 keys (`admin.health.f.settings.postQuantum.*`, `admin.health.pqReason.*`, `admin.health.readGuide`), read by two
 native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the page and the sentence the reasons
@@ -1495,6 +1516,7 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2). R1 OK; R2 taken:
   ローカルアドレスまたはプライベートアドレス (the standard terms, kept parallel) instead of ローカルまたはプライベートのアドレス.
+
 ## Courses: listening without a voice (2026-12-08, #488)
 1 key (`courses.roadmap.listeningHidden`, the one quiet line under the course path when listening lessons are left out
 for want of a voice, followed by a link to 「音声と読み上げ」), read by two native-Japanese teacher agents (R1, R2,
@@ -1503,12 +1525,14 @@ for want of a voice, followed by a link to 「音声と読み上げ」), read by
 - R2's 端末の読み上げ音声 / AI音声 not taken: the catalogue's own names are 端末の音声 (`common.audio.deviceVoice`) and
   AIの読み上げ音声 (`common.audio.aiVoice`), which R1 also asked to keep.
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+
 ## Study cards: the re-show count and the tone button (2026-12-08, #486)
 No new key, so no reviewer run. Removed from every catalogue: `study.session.progressRepeat`
 （「{position} / {total}、やり直し{count}」）: a card that comes back now adds one to the total and the top bar shows
 `study.session.count` alone. The tone card's new button on each pad and the group of five tones it opens take their
 names from the existing `flashcards.tone.toneForN`（「{n}音節目の声調」）and `flashcards.tone.toneFor`;
 `flashcards.tone.prompt`（「ボタンを使うか」）still fits, the five tones are buttons behind that one.
+
 ## Grammar list: the check for a lesson done (2026-12-08, #491)
 1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-Japanese
 teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
@@ -1516,6 +1540,7 @@ teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and ho
 - R1: the draft 完了 OK. R2, taken: 学習済み — on a grammar list 完了 is also a grammar term (perfective, as in 〜た or
   〜てしまう), so 「〜た、過去（普通形）、完了」 would sound like part of the description; 学習済み is plainly a learner
   status and does not clash with 習得 (the level's "learned" count).
+
 ## The app's error page (2026-12-08, #490)
 3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-Japanese teacher agents (R1, R2, `claude -p
 --effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
@@ -1524,6 +1549,7 @@ in the line). **Agent reviews only; no person has reviewed these strings.** Appl
 - R1's wording taken: 「再読み込みして、もう一度お試しください。<link>ホーム</link>に戻ることもできます。」 (keeps the
   glossary's 「もう一度お試しください」 and offers Home as an option; R2's 「〜いただくか、〜に戻ってください」 not taken).
 - `title` and `reload` OK from both, as drafted.
+
 ## Level deck: all of it in the decks (2026-12-08)
 1 key (`flashcards.system.allAdded`, the quiet line under the buttons of a level deck once every word or character of
 the level is in the learner's decks), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
@@ -1532,6 +1558,7 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+
 ## Editing the home page in place (2026-12-08, #493)
 12 keys (`app.home.edit.*`: the edit mode's heading, hint, Add/Remove buttons, the hidden-widgets panel, the undo line
 and the empty state with its link), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
@@ -1548,6 +1575,7 @@ strings.** Applied:
   `app.home.edit.loading`, `app.home.edit.loadFailed`, read by two more reviewer runs (R1, R2). `loading` OK from both,
   as drafted. Both: `loadFailed` 「…読み込めませんでした（{reason}）。読み込みが完了するまで変更できません。」 (the draft's
   「そのため、まだ変更できません。」 read stiff; the new line says what has to happen first, before 「再試行」).
+
 ## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
 9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
 `apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
@@ -1556,11 +1584,13 @@ code has a text. **Drafts only: no reviewer run and no person yet.** They get th
 natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); 「自然な音声」 is a
 working term until then. `speechClipGone` and `speechFailed` say 「音声」, never 「録音」 (the learner's own recording
 in Say it).
+
 ## Natural voice: the speech pack type in the pack list (2026-12-09, drafts, not yet reviewed)
 2 keys (`packs.type.speech` 「自然な音声」, `packs.uninstall.speech`), added with the pack type `speech` (task C1 of
 `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They get
 their reviewer run with the natural-voice strings of task D2. 「インストール可能」 stands for the admin list "Available to
 install" (task D3), whose Japanese name is not settled yet; the two must match.
+
 ## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
 12 keys (`settings.audio.natural.*`: `title` 「自然な音声（サーバー）」, `female` 「女性」, `male` 「男性」, `off`
 「端末の音声のみ」, `needsServer`, `offlineNow`, `unavailableNow`, `sample` 「サンプルを再生」, `playing`,
@@ -1569,6 +1599,7 @@ install" (task D3), whose Japanese name is not settled yet; the two must match.
 reviewer run takes them together with the error texts and the pack-type strings above. 「端末の音声」 follows
 `settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`; `sampleFailed` follows
 `settings.audio.ai.sampleFailed`. 「記載されたライセンス」 keeps the rule that a licence is only ever shown as stated.
+
 ## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
 54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
 list 「インストール可能」 in Server admin → パック, with the licence check, the download progress and its error texts),
@@ -1579,6 +1610,7 @@ the D2 strings and the error texts above. Open: whether the tile should read 「
 page's heading; 「エンジン」 and 「クリップキャッシュ」 are kept as admin terms; the state parts of a language
 (`admin.speech.lang.*`) are joined with 「 · 」. `packs.list.filesMissing` quotes `packs.available.title`; the two must
 match.
+
 ## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
 14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
 section 「自然な音声」 at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
@@ -1588,6 +1620,7 @@ person yet.** The reviewer run takes them together with the other natural-voice 
 for the speech front ends (text → sounds); 「エンジン」 follows `admin.speech.*`; naist-jdic's institute is written
 奈良先端科学技術大学院大学. Dataset names, licences and links in `credit.kokoro` and `credit.onnxRuntime` stay
 exactly as in English.
+
 ## Say it: the sound waves side by side (2026-12-08, #492)
 17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
 and value texts, Align and Play both, the announcement after Align), read by two native-Japanese teacher agents (R1,
@@ -1604,6 +1637,7 @@ draggable, the existing 「お手本を再生」, 「自分の録音を再生」
   taken; both avoid the repeated 合う/合わせる).
 - R2 taken: `view` 「表示方法」 (R1: 「表示の切り替え」; both: 「表示」 alone is vague as a tab list's name).
 - `group`, `waves`, `model`, `take`, `modelWave`, `position` OK from both, as drafted.
+
 ## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
 After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
 labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
@@ -1618,6 +1652,7 @@ the change; not reviewed yet (no agent or person).** Changed or new:
   「この語の録音を読み込めなかったため、自分の波形だけを表示しています。」
 - `advice.compare` / `advice.practiceCompare`: 「2本の線」 → 「2つの波形」.
 - Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you`.
+
 ## Say it: the model's wave from a voice (2026-12-09, #519)
 Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
 voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
@@ -1626,6 +1661,7 @@ reviewed yet (no agent or person).** New:
   length, and in Overlay beside 「自分」 on one line); `slide.modelDevice` 「お手本・端末の音声」 (as
   `common.audio.deviceVoice`). The nakaguro joins the two as a compact label; a reviewer may prefer 「お手本（AI音声）」.
 - `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
+
 ## Natural voice: Say it and the play buttons (2026-12-10, drafts, not yet reviewed)
 3 keys, added with tasks E1 and E3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no
 reviewer run and no person yet.** The reviewer run takes them together with the other natural-voice strings above.

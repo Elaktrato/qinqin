@@ -1,0 +1,63 @@
+{
+	"_comment": "Reading the text of a photo for a lookup (#467): POST /api/recognize. The rules are in README.md beside this file. Go: server/internal/recognize/contract_test.go and server/internal/api/handlers_recognize_test.go; web: apps/web/src/lib/recognize/recognize.contract.test.ts.",
+	"limits": {
+		"maxBytes": 10485760,
+		"maxMegapixels": 25,
+		"maxRunes": 5000,
+		"offlineReadsHour": 60,
+		"secondsPerRead": 60
+	},
+	"options": [
+		{ "lang": "zh", "engine": "offline", "layout": "", "ok": true, "models": "chi_sim+chi_tra" },
+		{ "lang": "zh", "engine": "offline", "layout": "horizontal", "ok": true, "models": "chi_sim+chi_tra" },
+		{ "lang": "ja", "engine": "offline", "layout": "", "ok": true, "models": "jpn" },
+		{ "lang": "ja", "engine": "offline", "layout": "vertical", "ok": true, "models": "jpn_vert" },
+		{ "lang": "ja", "engine": "ai", "layout": "", "ok": true, "models": "" },
+		{ "lang": "ja", "engine": "ai", "layout": "horizontal", "ok": true, "models": "" },
+		{ "lang": "ja", "engine": "ai", "layout": "vertical", "ok": false },
+		{ "lang": "zh", "engine": "offline", "layout": "vertical", "ok": false },
+		{ "lang": "ja", "engine": "offline", "layout": "Vertical", "ok": false },
+		{ "lang": "ja", "engine": "offline", "layout": "auto", "ok": false },
+		{ "lang": "zh", "engine": "telepathy", "layout": "", "ok": false },
+		{ "lang": "zh", "engine": "", "layout": "", "ok": false },
+		{ "lang": "es", "engine": "offline", "layout": "", "ok": true, "models": "eng" },
+		{ "lang": "ko", "engine": "offline", "layout": "", "ok": true, "models": "" }
+	],
+	"clean": [
+		{ "name": "spaces between CJK characters go", "in": "禁止 吸 烟\n\n出口\n", "text": "禁止吸烟\n出口", "truncated": false },
+		{ "name": "CR LF and CR are line ends", "in": "東京駅\r\n\r\n出口はこちら\r", "text": "東京駅\n出口はこちら", "truncated": false },
+		{ "name": "a space next to Latin text stays, runs of spaces are one", "in": "  Exit   出口  here ", "text": "Exit 出口 here", "truncated": false },
+		{ "name": "control and bidi characters go, a tab is a space", "in": "出\u202E口\u0007\t東京", "text": "出口東京", "truncated": false },
+		{ "name": "zero-width characters and the byte order mark go", "in": "\uFEFF本日\u200B休業", "text": "本日休業", "truncated": false },
+		{ "name": "a vertical read keeps one line per column", "in": "本 日 休業\nまた 明 日\n", "text": "本日休業\nまた明日", "truncated": false },
+		{ "name": "punctuation lines stay", "in": "。\n「出口」", "text": "。\n「出口」", "truncated": false },
+		{ "name": "only white space is no text", "in": " \n\t\r\n\u3000 ", "text": "", "truncated": false },
+		{ "name": "an ideographic space is a space", "in": "出口\u3000Exit", "text": "出口 Exit", "truncated": false }
+	],
+	"cleanLong": [
+		{
+			"name": "lines are kept while the text fits maxRunes, counting the line ends",
+			"repeat": "一二三四五六七八九\n",
+			"times": 600,
+			"lines": 500,
+			"runes": 4999,
+			"lastLine": "一二三四五六七八九",
+			"truncated": true
+		},
+		{
+			"name": "a line over maxRunes is cut at it",
+			"repeat": "あ",
+			"times": 6000,
+			"lines": 1,
+			"runes": 5000,
+			"lastLine": null,
+			"truncated": true
+		}
+	],
+	"answer": {
+		"keys": ["engine", "model", "text", "truncated", "unreadable"],
+		"offline": { "text": "禁止吸烟\n出口", "engine": "offline", "model": "", "unreadable": false, "truncated": false },
+		"ai": { "text": "東京駅\n出口はこちら", "engine": "ai", "model": "fake-model", "unreadable": false, "truncated": false },
+		"empty": { "text": "", "engine": "offline", "model": "", "unreadable": true, "truncated": false }
+	}
+}

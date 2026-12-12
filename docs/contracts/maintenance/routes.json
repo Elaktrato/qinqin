@@ -942,6 +942,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/recognize",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/reminders/plan",
 			"class": "read"
 		},
@@ -1703,6 +1707,10 @@
 		},
 		{
 			"pattern": "POST /api/push/subscriptions",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/recognize",
 			"class": "write"
 		},
 		{

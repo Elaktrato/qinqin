@@ -169,6 +169,8 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			`/search?q=${encodeURIComponent('学校')}`,
 			// The handwriting lookup (#70): the pad and, without a strokes pack on the e2e server, the no-data note.
 			'/search/draw',
+			// Look up from a photo (#467): the page before a photo is chosen.
+			'/search/photo',
 			`/entry/${entry}`,
 			// Your dictionary correction suggestions (#333).
 			'/corrections',

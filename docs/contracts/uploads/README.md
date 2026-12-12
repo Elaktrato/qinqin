@@ -27,6 +27,7 @@ caller of an administrator route). Go: `server/internal/api/contract_dictionary_
 | `photo` | `POST /api/journal/photos` | `file` (+ `workspace`) | 10 MiB | JPEG, PNG, WebP | memory | 2 min |
 | `backup` | `POST /api/account/restore` | the body itself | 128 MiB | zip | file | 30 min |
 | `theme` | `POST /api/themes/own/import` | `file` | 256 KiB | text | memory | 2 min |
+| `recognize` | `POST /api/recognize` | `file` (+ `workspace`, `engine`, `layout`) | 10 MiB | JPEG, PNG, WebP | memory, dropped after the read (#467) | 2 min |
 
 - **The cap is enforced while reading.** The body may be at most the cap plus 1 MiB of multipart framing; the file
   part is counted as it is copied and refused at cap + 1 byte. Nothing is read to the end first.
@@ -52,7 +53,7 @@ The intake keeps each route's existing codes (clients already map them):
 
 | Refusal | Answer |
 |---|---|
-| over the cap | the rule's `tooLarge`: 413 `too_large` (packs, dictionaries, epub, text, theme), 413 `photo_too_large` (avatar, photo), 413 `backup_too_large` |
+| over the cap | the rule's `tooLarge`: 413 `too_large` (packs, dictionaries, epub, text, theme), 413 `photo_too_large` (avatar, photo, recognize), 413 `backup_too_large` |
 | wrong type | the rule's `badType`: 400 `pack_invalid` "invalid pack: the upload is not a zip file", 422 `epub_unreadable`, 415 `import_unsupported`, 415 `unsupported_image`, 422 `backup_invalid`, 400 `theme_invalid` |
 | too slow | **408 `upload_timeout`** (new): nothing was stored; try again on a faster connection |
 | malformed | 400 `bad_request`: not `multipart/form-data`, the file field missing, a second file, a field over 8 KiB, more than 16 parts, a body that stopped |

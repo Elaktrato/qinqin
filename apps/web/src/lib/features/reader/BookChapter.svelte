@@ -4,6 +4,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import type { Chapter } from '#lib/api/types.ts';
 	import { IconButton } from '#lib/ui/index.ts';
+	import BookPhoto from './BookPhoto.svelte';
 	import ChapterText from './ChapterText.svelte';
 	import ReadingRuler from './ReadingRuler.svelte';
 	import { wordCountsSupported } from './wordsPanel';
@@ -68,6 +69,7 @@
 	<h2 id={chapterTitleId} class="chapter-title" lang={content.data.title.trim() ? reader.textLang : undefined}>
 		{chapterTitle(content.data.title, content.n)}
 	</h2>
+	{#if content.n === 0 && !reader.display.vertical}<BookPhoto bookId={id} />{/if}
 	<ChapterText
 		paragraphs={reader.paragraphs}
 		display={reader.display.settings}

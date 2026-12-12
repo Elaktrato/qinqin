@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder), #70 (the `handwriting` logic folder, `HandwritingInput` in `lib/components`), #406 (the browser add-on's entry point). A merge from an issue that changes what this record names adds it here and
+Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder), #70 (the `handwriting` logic folder, `HandwritingInput` in `lib/components`), #406 (the browser add-on's entry point), #467 (the `recognize` logic folder). A merge from an issue that changes what this record names adds it here and
 updates the record.
 
 ## Context
@@ -33,7 +33,7 @@ Under `apps/web/src/lib/`:
   its page), `home` (Home's head and the Study place's counts, #358), `milestones`, `notebook` (the mistake notebook and its round, #227), `notes`, `placement` (the placement test and "I already know this", #74), `pwa`, `search`, `settings`, `sources`, `speaking` (microphone capture and pitch feedback on the device, #213), `starter` (Starter mode's settings, offer and add button, #214), `stats`, `studyplan` (the exam target and study plan, its page and widget, #226), `weekly`, `widgets` (the
   home and Stats overview board) and `workspace`.
 - **Logic-only folders**: the shared layers below the features, with no component: `api`, `audio`, `auth`,
-  `context`, `events`, `exercises`, `fonts`, `handwriting` (the handwriting lookup's matcher, #70), `i18n`, `languages`, `native`, `offline` (the dictionaries kept on the device: their IndexedDB records, install and updates, #455), `packages`, `radicals`, `routing`,
+  `context`, `events`, `exercises`, `fonts`, `handwriting` (the handwriting lookup's matcher, #70), `i18n`, `languages`, `native`, `offline` (the dictionaries kept on the device: their IndexedDB records, install and updates, #455), `packages`, `radicals`, `recognize` (reading the text of a photo: the client of `/api/recognize`, the photo's preparation on the device and the words of the read text, #467; the Reader's scanned PDFs reuse it, #469), `routing`,
   `security` (the Trusted Types policy, #326),
   `session`, `studycore`, `sync`, `theme`, `time`, `writing`.
 - **The study core** (`lib/studycore`, with `lib/exercises`): what every feature reads of studying. The study

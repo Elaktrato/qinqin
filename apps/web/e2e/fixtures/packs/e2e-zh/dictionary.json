@@ -8,6 +8,10 @@
     {"written": "三", "kind": "word", "readings": [{"type": "pinyin", "value": "Sān"}], "glosses": ["surname San"]},
     {"written": "三", "kind": "word", "readings": [{"type": "pinyin", "value": "sān"}], "glosses": ["three", "3"]},
     {"written": "喝", "kind": "word", "readings": [{"type": "pinyin", "value": "hē"}], "glosses": ["to drink"]},
-    {"written": "喝", "kind": "word", "readings": [{"type": "pinyin", "value": "hè"}], "glosses": ["to shout"]}
+    {"written": "喝", "kind": "word", "readings": [{"type": "pinyin", "value": "hè"}], "glosses": ["to shout"]},
+    {"written": "禁止", "kind": "word", "readings": [{"type": "pinyin", "value": "jìn zhǐ"}], "glosses": ["to prohibit", "to forbid"]},
+    {"written": "吸烟", "kind": "word", "readings": [{"type": "pinyin", "value": "xī yān"}], "glosses": ["to smoke"]},
+    {"written": "吸煙", "kind": "word", "readings": [{"type": "pinyin", "value": "xī yān"}], "glosses": ["to smoke (traditional)"]},
+    {"written": "出口", "kind": "word", "readings": [{"type": "pinyin", "value": "chū kǒu"}], "glosses": ["exit", "to export"]}
   ]
 }
