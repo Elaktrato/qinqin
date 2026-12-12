@@ -110,6 +110,12 @@
 			text={problemText(flow.problem)}
 			action={{ label: t('reader.pdf.another'), onclick: onback }}
 		/>
+	{:else if flow.step === 'ready'}
+		<!-- Back from the check step (or after a refused preview): the pages are read; Next checks them again. -->
+		<div class="next">
+			<Button variant="primary" wide onclick={() => onready(flow.payload())}>{t('reader.import.next')}</Button>
+			<Button variant="plain" onclick={onback}>{t('common.action.back')}</Button>
+		</div>
 	{:else if flow.step === 'scanned'}
 		<p>{scannedIntro(flow.scanned.length, flow.pages.length)}</p>
 		{#if flow.recognising}

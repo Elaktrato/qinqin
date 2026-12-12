@@ -60,8 +60,13 @@ test('a Chinese PDF with a text layer: one chapter per page, looked up, its page
 		if (r.url().endsWith('/api/library/import')) sent.push(r.postData() ?? '');
 	});
 	await choosePdf(page, learner.workspaces.zh, 'zh-text.pdf');
+	// Back from the check step keeps the pages read: Next checks them again without reading the PDF again.
+	const confirm = page.getByRole('region', { name: msg('reader.import.confirmHeading') });
+	await confirm.getByRole('button', { name: msg('common.action.back') }).click();
+	await expect(confirm).toBeHidden();
+	await page.getByRole('button', { name: msg('reader.import.next') }).click();
 	await importChecked(page, '中文课本', ['p. 1', 'p. 2']);
-	expect(sent.length).toBe(2);
+	expect(sent.length).toBe(3);
 	for (const body of sent) {
 		expect(body).toContain('application/json');
 		expect(body).toContain('"page":1');
