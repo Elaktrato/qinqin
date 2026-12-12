@@ -102,11 +102,11 @@ jobs:
         run: scripts/smoke-embed.sh
 
   # The Go server's gate, beside `test` so the two run at the same time (about 4 minutes each when they ran in one job).
-  # With the race detector (#410) its tests take about 40 minutes: the SQLite engine is pure Go and instrumented too, and
+  # With the race detector (#410) the job takes about 65 minutes: the SQLite engine is pure Go and instrumented too, and
   # internal/offlinedict imports the whole shipped dictionaries (Makefile, test-race). The limit only stops a hung run.
   go:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     permissions:
       contents: read
     steps:

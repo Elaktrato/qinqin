@@ -18,6 +18,12 @@ func nested(depth int, open, inner, close string) json.RawMessage {
 // the depth limit becomes its text, within the text budget.
 func TestSanitizeDeepNestingIsLinear(t *testing.T) {
 	big := `"` + strings.Repeat("a", 1<<20) + `"`
+	// Linear work takes well under a second here. The race detector slows every memory access several times over, so
+	// its bound is ten times the plain one.
+	limit := 2 * time.Second
+	if raceEnabled {
+		limit = 20 * time.Second
+	}
 	for name, raw := range map[string]json.RawMessage{
 		"span":    nested(4000, `{"tag":"span","content":`, big, `}`),
 		"unknown": nested(4000, `{"tag":"x","content":`, big, `}`),
@@ -26,7 +32,7 @@ func TestSanitizeDeepNestingIsLinear(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			start := time.Now()
 			nodes := Sanitize(raw, nil)
-			if took := time.Since(start); took > 2*time.Second {
+			if took := time.Since(start); took > limit {
 				t.Fatalf("Sanitize took %v", took)
 			}
 			text := plain(nodes)
