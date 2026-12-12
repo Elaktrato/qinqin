@@ -12,6 +12,14 @@
       "extractDate": "",
       "sha256": "",
       "packs": ["han-origins-wiktionary"]
+    },
+    {
+      "name": "Japanese",
+      "language": "ja",
+      "url": "https://kaikki.org/dictionary/Japanese/kaikki.org-dictionary-Japanese.jsonl",
+      "extractDate": "",
+      "sha256": "",
+      "packs": ["wiktionary-pitch"]
     }
   ]
 }

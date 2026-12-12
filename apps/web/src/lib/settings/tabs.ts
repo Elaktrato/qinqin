@@ -1,8 +1,10 @@
 // The Settings screens and their `?tab=` deep links (#366, the Settings board): `/settings` is the list, every row
 // opens a sub-screen at `/settings?tab=<id>` with a back link to its parent. The ids of the old tabs (v0.10) are kept,
-// so every link to them still lands; `?tab=home` is Layout (#188).
+// so every link to them still lands; Home and navigation (`?tab=layout`, before it `?tab=home`, #188) moved onto Home
+// itself (#493): those addresses open Home in edit mode (movedTabHref).
 
 import { t } from '#lib/i18n/index.ts';
+import { homeEditHref } from '#lib/widgets/edit/editRequest.svelte.ts';
 
 export const SETTINGS_SCREENS = [
 	'account',
@@ -25,7 +27,6 @@ export const SETTINGS_SCREENS = [
 	'ai',
 	'appearance',
 	'access',
-	'layout',
 	'notifications',
 	'keyboard',
 	'workspaces',
@@ -59,7 +60,6 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 	ai: null,
 	appearance: null,
 	access: 'appearance',
-	layout: 'appearance',
 	notifications: null,
 	keyboard: null,
 	workspaces: null,
@@ -118,8 +118,6 @@ export function screenLabel(screen: SettingsScreen): string {
 			return t('settings.screens.appearance');
 		case 'access':
 			return t('settings.screens.access');
-		case 'layout':
-			return t('settings.screens.layout');
 		case 'notifications':
 			return t('settings.screens.notifications');
 		case 'keyboard':
@@ -153,12 +151,17 @@ export function SETTINGS_LIST(admin: boolean): SettingsListSection[] {
 	];
 }
 
-/** Old `?tab=` values and the screen they are now (#188: Home became Layout). */
-export const RENAMED_TABS: Readonly<Record<string, SettingsScreen>> = { home: 'layout' };
+/**
+ * movedTabHref: where an old `?tab=` that is no longer a Settings screen goes, or null. Home and navigation
+ * (`?tab=layout`, and `?tab=home` before #188) is Home's edit mode now (#493); its `#bottom-bar` opens the bottom bar.
+ */
+export function movedTabHref(tab: string | null, hash = ''): string | null {
+	if (tab !== 'layout' && tab !== 'home') return null;
+	return homeEditHref(hash === '#bottom-bar' ? 'bar' : 'widgets');
+}
 
 /** parseSettingsScreen reads `?tab=`: the screen, or null for the list (none, unknown, or not the viewer's). */
 export function parseSettingsScreen(value: string | null, admin = false): SettingsScreen | null {
-	if (value !== null && Object.hasOwn(RENAMED_TABS, value)) value = RENAMED_TABS[value];
 	if (value === null || !(SETTINGS_SCREENS as readonly string[]).includes(value)) return null;
 	const screen = value as SettingsScreen;
 	return admin || !ADMIN_ONLY.includes(screen) ? screen : null;

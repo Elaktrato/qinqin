@@ -192,10 +192,11 @@ describe('Settings → Appearance', () => {
 		expect(preview.querySelector('.w-learning')).not.toBeNull();
 	});
 
-	it('Appearance rows to your own theme, Home and navigation and Easier reading (#366)', async () => {
+	it('Appearance rows to your own theme, editing the home page and Easier reading (#366, #493)', async () => {
 		await setup();
 		const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-		expect(hrefs).toEqual(expect.arrayContaining(['/settings/themes', '/settings?tab=layout', '/settings?tab=access']));
+		expect(hrefs).toEqual(expect.arrayContaining(['/settings/themes', '/?edit', '/settings?tab=access']));
+		expect(hrefs).not.toContain('/settings?tab=layout');
 		expect(screen.queryByRole('switch', { name: /Reading ruler/ })).toBeNull();
 	});
 });

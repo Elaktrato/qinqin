@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	ADMIN_SECTIONS,
 	adminSectionHref,
+	movedTabHref,
 	parseAdminSection,
 	SETTINGS_LIST,
 	SETTINGS_SCREENS,
@@ -53,9 +54,29 @@ describe('parseSettingsScreen', () => {
 
 	it('every screen opens from its id; the old tab ids keep their links', () => {
 		for (const screen of SETTINGS_SCREENS) expect(parseSettingsScreen(screen, true)).toBe(screen);
-		for (const old of ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data'])
+		for (const old of ['workspaces', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data'])
 			expect(parseSettingsScreen(old)).toBe(old);
-		expect(parseSettingsScreen('home')).toBe('layout');
+	});
+
+	it('Home and navigation is no Settings screen any more (#493)', () => {
+		expect(parseSettingsScreen('layout')).toBeNull();
+		expect(parseSettingsScreen('home')).toBeNull();
+		expect(SETTINGS_SCREENS).not.toContain('layout');
+	});
+});
+
+describe('movedTabHref (#493)', () => {
+	it('Home and navigation’s old addresses open Home in edit mode; #bottom-bar at the bottom bar', () => {
+		expect(movedTabHref('layout')).toBe('/?edit');
+		expect(movedTabHref('home')).toBe('/?edit');
+		expect(movedTabHref('layout', '#bottom-bar')).toBe('/?edit=bar');
+		expect(movedTabHref('home', '#bottom-bar')).toBe('/?edit=bar');
+	});
+
+	it('every other tab stays in Settings', () => {
+		expect(movedTabHref(null)).toBeNull();
+		expect(movedTabHref('appearance')).toBeNull();
+		expect(movedTabHref('nope', '#bottom-bar')).toBeNull();
 	});
 });
 
@@ -69,7 +90,6 @@ describe('hrefs and the way back', () => {
 	it('back goes to the parent screen, else the list', () => {
 		expect(screenParentHref('ai')).toBe('/settings');
 		expect(screenParentHref('privacy')).toBe('/settings?tab=account');
-		expect(screenParentHref('layout')).toBe('/settings?tab=appearance');
 		expect(screenParentHref('aids')).toBe('/settings?tab=display');
 		expect(screenParentHref('studymore')).toBe('/settings?tab=study');
 		expect(screenParentHref('dictionary')).toBe('/settings?tab=data');

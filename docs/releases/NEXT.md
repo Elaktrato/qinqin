@@ -9,6 +9,27 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
+  Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
+  maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
+  Wiktionary fills the readings it lacks. Not bundled yet (see [Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#pitch-accents-from-wiktionary)).
+- **Home: edit the home page where it is (#493).** **Edit home page**, at the end of Home, switches it into an edit
+  mode in place, like a dashboard editor; **Done** leaves it. Every change saves as you make it, and a removed widget
+  comes with a short **Undo**. On a wide screen each widget keeps its content under a bar with a drag handle, Move
+  up, Move down and × (remove), and a side panel lists the widgets that are not shown (drag one into the grid at a
+  place, or **Add** puts it at the end) with a second tab for the **Bottom bar**. On a phone the widgets become
+  compact cards (press and hold, or the handle, to drag), **Add widget** opens a sheet of the hidden ones, and the
+  **Bottom bar** section follows. Remove, Move up, Move down and Add are buttons, so nothing needs a drag; focus stays
+  on the button used, every change is announced, and nothing animates with reduced motion. The Activity widget's
+  heatmap layout is chosen on its card. **Settings → Home and navigation is gone**: `/settings?tab=layout` and
+  `?tab=home` open Home in edit mode (`#bottom-bar` at the bottom bar), Appearance has an **Edit home page** row, and
+  the bottom bar's **Edit the bar** goes there too. Your stored layout and bar stay as they were (the same
+  `home-layout` and `nav-layout` rows; no contract change). Edit mode reads your layout fresh as it opens (and when
+  you come back to the tab), so a change made on another device is never overwritten by an old copy; **Done** waits
+  for a save that is under way and stays open, with **Retry**, if it failed. A new workspace's **How would you like
+  to start?** is listed too, above the widgets: × takes it off Home just like its **Not now** (for that workspace, on
+  this device), with **Undo**, and the hidden widgets' list brings it back, after a **Not now** as well. See
+  [Editing the home page](https://github.com/Elaktrato/qinqin/wiki/Finding-your-way#editing-the-home-page).
 - **Natural voice wording.** Server admin's **Speech** tile is now called **Natural voice**, like its page, Settings and
   Sources (German „Natürliche Stimme", Japanese 「自然な音声」). After **Empty cache** the note reads "The clip cache has been
   emptied." In Japanese, Settings → Sound and speaking's section is now 「自然な音声（サーバーで作成）」; in German, Say it's
@@ -17,6 +38,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   accent: UniDic accent types, BSD-3-Clause", as if that were the word's accent. It now reads as a credit, "Pitch
   accent from UniDic accent types (BSD-3-Clause)", in smaller, quieter type (German „Tonhöhenakzent aus …“; the
   Japanese 「アクセント出典：…」 already read as a credit).
+- **Entry page: a wide parts tree widened the page.** A character with many parts (群) laid its parts out in one row
+  that ran past the column and made the whole page scroll sideways. The tree now scrolls inside its own box, with
+  its connector lines intact, and the page keeps its width on a desktop and a phone.
+- **Writing cards write the card's own character.** In a study session the writing pad no longer asks for the
+  previous card's character when the next card had been prepared ahead (a regression from v0.12.0's faster card change).
 
 ## Dependencies
 
