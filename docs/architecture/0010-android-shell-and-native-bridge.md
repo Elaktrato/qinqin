@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #35, #36, #37, #148, #283. A merge from one of these issues that changes what this record names updates the record.
+Touched by: #35, #36, #37, #148, #283, #459. A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 
@@ -92,6 +92,11 @@ UI in native code.
   native `ServerStore.isAllowedOrigin` (https, or http on a private host: the same rule in Java), which every save and
   every read of the saved address passes. Requests the server's own page makes to other hosts are not restricted by the
   platform.
+- **The local network (Android 17, #459).** The shell targets API 37, so it reaches a private host only with the
+  ACCESS_LOCAL_NETWORK runtime permission. "Private" is the cleartext rule's `isPrivateHost` on both sides, not a
+  second list. Only the first-run screen asks (`QinqinShell.requestLocalNetwork` and `.openAppSettings` refuse a
+  server's page); the activity does not open a saved private server while the permission is missing but shows the
+  first-run screen with `error=localNetwork`. Below API 37 the shell reports the permission as granted and never asks.
 
 - **Native device features (#36, plan `docs/superpowers/plans/2026-11-25-native-features.md`).** Each is a small own
   Java plugin in `apps/android` (androidx and the Android framework only: no Play Services, no Firebase, no

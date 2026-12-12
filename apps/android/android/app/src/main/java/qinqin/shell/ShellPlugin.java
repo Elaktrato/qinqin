@@ -2,8 +2,11 @@ package qinqin.shell;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.WindowManager;
@@ -15,15 +18,22 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 
 /**
- * qinqin's own tiny Capacitor plugin ("QinqinShell"): the saved server address, "Change server", and the colour
- * behind the system bars, plus keep-awake and vibration. The other pieces of the shell are their own plugins
+ * qinqin's own tiny Capacitor plugin ("QinqinShell"): the saved server address, "Change server", Android 17's local
+ * network permission for a server on the home network (#459, LocalNetwork), and the colour behind the system bars,
+ * plus keep-awake and vibration. The other pieces of the shell are their own plugins
  * (SpeechPlugin, FilesPlugin, SharePlugin, NotificationsPlugin), registered in MainActivity; the rest is stock
  * Capacitor (App, ...).
  */
-@CapacitorPlugin(name = "QinqinShell")
+@CapacitorPlugin(
+    name = "QinqinShell",
+    permissions = {@Permission(strings = {LocalNetwork.PERMISSION}, alias = ShellPlugin.LOCAL_NETWORK)}
+)
 public class ShellPlugin extends Plugin {
+    static final String LOCAL_NETWORK = "localNetwork";
 
     @PluginMethod
     public void getServer(PluginCall call) {
@@ -70,6 +80,61 @@ public class ShellPlugin extends Plugin {
         }
         call.resolve();
         reload();
+    }
+
+    /** `{state}`: "granted" (always, below Android 17), "prompt" or "denied" (LocalNetwork.state). */
+    @PluginMethod
+    public void localNetwork(PluginCall call) {
+        call.resolve(localNetworkAnswer());
+    }
+
+    /**
+     * Shows Android's dialog for the local network permission when it can still be shown; resolves `{state}` after.
+     * Only the first-run screen asks: a server's page has no reason to.
+     */
+    @PluginMethod
+    public void requestLocalNetwork(PluginCall call) {
+        if (!onFirstRunScreen()) {
+            call.reject("only from the first-run screen");
+            return;
+        }
+        if (!LocalNetwork.enforced(Build.VERSION.SDK_INT) || !"prompt".equals(localNetworkState())) {
+            call.resolve(localNetworkAnswer());
+            return;
+        }
+        requestPermissionForAlias(LOCAL_NETWORK, call, "afterLocalNetwork");
+    }
+
+    @PermissionCallback
+    private void afterLocalNetwork(PluginCall call) {
+        LocalNetwork.markAsked(getContext());
+        call.resolve(localNetworkAnswer());
+    }
+
+    /** Opens the app's page in the system settings (Permissions, Nearby devices), from the first-run screen. */
+    @PluginMethod
+    public void openAppSettings(PluginCall call) {
+        if (!onFirstRunScreen()) {
+            call.reject("only from the first-run screen");
+            return;
+        }
+        Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null));
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getActivity().startActivity(i);
+        call.resolve();
+    }
+
+    private String localNetworkState() {
+        Context c = getContext();
+        boolean rationale = LocalNetwork.enforced(Build.VERSION.SDK_INT)
+            && getActivity().shouldShowRequestPermissionRationale(LocalNetwork.PERMISSION);
+        return LocalNetwork.state(Build.VERSION.SDK_INT, LocalNetwork.granted(c), LocalNetwork.asked(c), rationale);
+    }
+
+    private JSObject localNetworkAnswer() {
+        JSObject r = new JSObject();
+        r.put("state", localNetworkState());
+        return r;
     }
 
     /** The system bars: the colour behind them and whether their icons are dark (on a light colour). */
