@@ -122,8 +122,9 @@
 {/if}
 
 <style>
+	/* The heading keeps its 1rem step to the scope tag or the list (SectionHeading); the tag keeps 1rem to the list. */
 	.scope {
-		margin: 0 0 var(--space-2);
+		margin: 0 0 var(--space-4);
 	}
 	.senses {
 		display: grid;

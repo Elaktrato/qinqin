@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Home's head (v0.11.0 design §7, §10; Main board; #358): the streak (current, best, last studied) over the last
 	// 28 learner days as water — a studied day ripples (one to three rings by how full it was), a vacation day is a
-	// dashed ring, today is the lotus — with the date and today's minutes; Study all with the koi in its fill and the
+	// dashed ring, today is the lotus — a radiogroup of days (tap or arrow keys choose one, today by default) over the
+	// chosen day's date (a link to that week in Stats) and minutes; Study all with the koi in its fill and the
 	// quick icons; the level line; and "What you're studying", the study stages by area (the shared stage module).
 	// The ripples play on the first Home open of the learner's day with "Ripples and movement" on (#357,
 	// rippleDay.ts); later opens show them still. The workspace's history is read once (the shared cache) and held
@@ -24,7 +25,8 @@
 	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
 	import { IconTile, LotusMark, ProgressLine, RippleMark, SectionHeading, Skeleton, StageBar, StageTotals, StateNote, StudyAllButton } from '#lib/ui/index.ts';
 	import { rippleDelays } from '#lib/ui/water.ts';
-	import { minutesToday, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts, type AreaStages, type StreakStats, type StripDay, type StudyArea } from './homeHead';
+	import { weekHref, weekOf } from '#lib/weekly/week.ts';
+	import { minutesByDay, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts, type AreaStages, type StreakStats, type StripDay, type StudyArea } from './homeHead';
 
 	const app = useApp();
 	const session = useSession();
@@ -34,7 +36,8 @@
 		streak: StreakStats;
 		strip: StripDay[];
 		today: string;
-		minutes: number;
+		/** Rounded flashcard minutes of each strip day; a plain record, as the head is kept on the device as JSON (#485). */
+		minutes: Record<string, number>;
 		xp: number;
 		areas: AreaStages[];
 	}
@@ -63,11 +66,12 @@
 					practice: history.practice ?? []
 				};
 				const schedules = scheduleIndex(history.cards, history.reviews, activeWeights(history), ctx.clock);
+				const strip = stripDays(studyDayCounts(items, day.dayOf), today, ctx.vacation);
 				return {
 					streak: streakStats(items, now, day, ctx.vacation),
-					strip: stripDays(studyDayCounts(items, day.dayOf), today, ctx.vacation),
+					strip,
 					today,
-					minutes: minutesToday(history.reviews, day.dayOf, today),
+					minutes: minutesByDay(history.reviews, day.dayOf, strip.map((d) => d.day)),
 					xp: xpFromReviews(history.reviews, day.dayOf, history.grammarRuns, items.drillAnswers, items.courseSteps, items.practice),
 					areas: studyAreas({
 						cards: history.cards,
@@ -134,6 +138,46 @@
 		if (head === null) return '';
 		return t('app.home.strip.label', { count: head.strip.filter((d) => d.count > 0).length, total: head.strip.length });
 	});
+	// The chosen day (owner request, 2026-12-08): a tap or an arrow key chooses a day and the caption under the strip
+	// follows it; the caption's date opens that week in Stats. Today until the person chooses (and again when the
+	// chosen day has left the strip).
+	let chosen = $state<string | null>(null);
+	let dayButtons = $state<(HTMLButtonElement | null)[]>([]);
+	const selected = $derived.by(() => {
+		const head = shown.value;
+		if (head === null) return null;
+		return head.strip.find((d) => d.day === chosen) ?? head.strip.find((d) => d.today) ?? head.strip[head.strip.length - 1] ?? null;
+	});
+	const selectedDate = $derived(selected === null ? '' : formatDay(selected.day, { weekday: 'short', day: 'numeric', month: 'long' }));
+	const selectedMinutes = $derived.by(() => {
+		const head = shown.value;
+		if (head === null || selected === null) return '';
+		// A head kept on the device by an older version has `minutes` as today's number: read it as unknown, 0.
+		const count = (typeof head.minutes === 'object' && head.minutes !== null ? head.minutes[selected.day] : undefined) ?? 0;
+		return selected.today ? t('app.home.minutesToday', { count }) : t('app.home.minutesOn', { count });
+	});
+
+	function onDayKey(e: KeyboardEvent): void {
+		const strip = shown.value?.strip ?? [];
+		if (strip.length === 0 || selected === null) return;
+		const rtl = (e.currentTarget as HTMLElement).matches(':dir(rtl)');
+		const at = strip.findIndex((d) => d.day === selected.day);
+		const targets: Record<string, number> = {
+			ArrowRight: at + (rtl ? -1 : 1),
+			ArrowLeft: at + (rtl ? 1 : -1),
+			ArrowDown: at + 7,
+			ArrowUp: at - 7,
+			Home: 0,
+			End: strip.length - 1
+		};
+		const target = targets[e.key];
+		if (target === undefined) return;
+		e.preventDefault();
+		const i = Math.min(strip.length - 1, Math.max(0, target));
+		chosen = strip[i].day;
+		dayButtons[i]?.focus();
+	}
+
 	const lastStudied = $derived.by(() => {
 		const last = shown.value?.streak.lastStudied ?? null;
 		if (last === null) return t('app.home.streak.never');
@@ -167,22 +211,32 @@
 				<dd>{lastStudied}</dd>
 			</div>
 		</dl>
-		<a class="strip" href="/stats" aria-label={stripLabel}>
-			<span class="days" aria-hidden="true">
-				{#each head.strip as d, i (d.day)}
-					<span class="day" title={dayLabel(d)}>
-						{#if d.today}
-							<LotusMark />
-						{:else}
-							<RippleMark strength={d.strength} vacation={d.vacation} {animate} delay={delays[i] ?? 0} />
-						{/if}
-					</span>
-				{/each}
-			</span>
-		</a>
-		<p class="date">
-			<span>{formatDay(head.today, { weekday: 'short', day: 'numeric', month: 'long' })}</span>
-			<span>{t('app.home.minutesToday', { count: head.minutes })}</span>
+		<div class="days" role="radiogroup" aria-label={stripLabel} tabindex="-1" onkeydown={onDayKey}>
+			{#each head.strip as d, i (d.day)}
+				<button
+					type="button"
+					class="day"
+					role="radio"
+					aria-checked={d.day === selected?.day}
+					aria-label={dayLabel(d)}
+					title={dayLabel(d)}
+					tabindex={d.day === selected?.day ? 0 : -1}
+					bind:this={dayButtons[i]}
+					onclick={() => (chosen = d.day)}
+				>
+					{#if d.today}
+						<LotusMark />
+					{:else}
+						<RippleMark strength={d.strength} vacation={d.vacation} {animate} delay={delays[i] ?? 0} />
+					{/if}
+				</button>
+			{/each}
+		</div>
+		<p class="date" aria-live="polite">
+			{#if selected !== null}
+				<a href={weekHref(weekOf(selected.day), head.today)} aria-label={t('app.home.day.open', { date: selectedDate })}>{selectedDate}</a>
+				<span>{selectedMinutes}</span>
+			{/if}
 		</p>
 		{#if shown.stale}<p class="stale" role="status">{t('common.notRefreshed')}</p>{/if}
 	</section>
@@ -274,16 +328,6 @@
 		font-weight: var(--weight-bold);
 		color: var(--readable-muted);
 	}
-	.strip {
-		display: block;
-		color: inherit;
-		text-decoration: none;
-		border-radius: var(--radius);
-	}
-	.strip:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
 	.days {
 		display: grid;
 		grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -299,6 +343,34 @@
 		/* Never wider than its seventh of the row (200 % text, #369). */
 		width: min(2.125rem, 100%);
 		aspect-ratio: 1;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+	}
+	.days:focus {
+		outline: none;
+	}
+	.day:hover:not([aria-checked='true']) {
+		background: var(--raised);
+	}
+	/* The chosen day: a filled disc with an accent ring just outside the ripples, so it never reads as one more ring
+	   (never colour alone: the caption names the day too). Focused, the focus ring takes its place. */
+	.day[aria-checked='true'] {
+		background: var(--raised);
+		outline: 2px solid var(--accent);
+		outline-offset: 1px;
+	}
+	.day:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+	@media (forced-colors: active) {
+		.day[aria-checked='true'] {
+			outline: 3px solid Highlight;
+		}
 	}
 	.date {
 		display: flex;
@@ -308,6 +380,16 @@
 		font-size: var(--font-size-s);
 		font-weight: var(--weight-strong);
 		color: var(--readable-muted);
+	}
+	.date a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.date a:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+		border-radius: var(--radius);
 	}
 	.stale {
 		margin: 0;

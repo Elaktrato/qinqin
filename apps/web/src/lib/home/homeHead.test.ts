@@ -4,7 +4,7 @@ import { studyDay } from '#lib/time/studyDay.ts';
 import * as build from '#lib/testing/study.ts';
 import type { DrillAnswer } from '#lib/studycore/drills.ts';
 import type { GrammarRun } from '#lib/studycore/grammarRuns.ts';
-import { FULL_DAY_ITEMS, minutesToday, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts } from './homeHead';
+import { FULL_DAY_ITEMS, minutesByDay, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts } from './homeHead';
 
 const UTC = studyDay([]);
 const now = Date.parse('2026-01-28T12:00:00Z');
@@ -80,11 +80,17 @@ describe('stripDays', () => {
 	});
 });
 
-describe('minutesToday', () => {
-	it('the flashcard answer time of the learner day (each answer capped at a minute, goals/amounts), in whole minutes', () => {
+describe('minutesByDay', () => {
+	it('the flashcard answer time of each strip day (each answer capped at a minute, goals/amounts), in whole minutes', () => {
 		const reviews = [rev(1, '2026-01-28T10:00:00Z', 60_000), rev(2, '2026-01-28T10:05:00Z', 90_000), rev(3, '2026-01-27T10:00:00Z', 600_000)];
-		expect(minutesToday(reviews, UTC.dayOf, '2026-01-28')).toBe(2);
-		expect(minutesToday([], UTC.dayOf, '2026-01-28')).toBe(0);
+		const minutes = minutesByDay(reviews, UTC.dayOf, ['2026-01-26', '2026-01-27', '2026-01-28']);
+		expect(minutes).toEqual({ '2026-01-26': 0, '2026-01-27': 1, '2026-01-28': 2 });
+		expect(minutesByDay([], UTC.dayOf, ['2026-01-28'])).toEqual({ '2026-01-28': 0 });
+	});
+
+	it('survives being kept on the device as JSON (#485)', () => {
+		const minutes = minutesByDay([rev(1, '2026-01-28T10:00:00Z', 120_000)], UTC.dayOf, ['2026-01-27', '2026-01-28']);
+		expect(JSON.parse(JSON.stringify(minutes))).toEqual(minutes);
 	});
 });
 

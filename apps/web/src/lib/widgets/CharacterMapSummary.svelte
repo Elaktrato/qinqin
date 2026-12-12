@@ -151,7 +151,7 @@
 	}
 
 	.total {
-		margin: 0.9rem 0 0.5rem;
+		margin: 0 0 0.5rem;
 		font-size: 0.95rem;
 	}
 

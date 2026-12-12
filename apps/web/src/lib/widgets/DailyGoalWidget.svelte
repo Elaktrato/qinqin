@@ -118,13 +118,12 @@
 
 <style>
 	.body {
-		margin-top: 0.9rem;
 		display: grid;
 		gap: 0.6rem;
 	}
 
 	.hint {
-		margin: 0.9rem 0 0.5rem;
+		margin: 0 0 0.5rem;
 		font-size: 0.9rem;
 		color: var(--readable-muted);
 	}

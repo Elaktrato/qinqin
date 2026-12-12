@@ -48,9 +48,6 @@
 	.section {
 		padding-block: 0 var(--space-4);
 	}
-	.section :global(.section-heading) {
-		margin-bottom: var(--space-2);
-	}
 	/* Untitled sections keep the hairline between them (separate instances: global). */
 	:global(.qq-section.untitled + .qq-section.untitled) {
 		border-top: 1px solid var(--hair);

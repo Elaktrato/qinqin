@@ -329,6 +329,10 @@
 		gap: var(--space-3);
 		max-width: 32rem;
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.stack > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 
 	.grow {
 		flex: 1 1 12rem;

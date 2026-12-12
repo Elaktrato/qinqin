@@ -118,8 +118,6 @@
 		display: grid;
 		gap: var(--space-2);
 		justify-items: start;
-		/* Clear of the heading's rule, as the other widgets' first line is. */
-		margin-top: var(--space-3);
 	}
 	.where,
 	.progress {

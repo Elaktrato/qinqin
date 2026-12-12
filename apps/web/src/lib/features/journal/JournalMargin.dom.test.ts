@@ -100,6 +100,16 @@ describe('JournalMargin (#103)', () => {
 		expect(screen.getByRole('heading', { name: 'Ideas for today' })).toBeTruthy();
 	});
 
+	it('with AI off on the server, Get ideas is disabled and described by the banner and the settings link', () => {
+		const off: AiGate = { enabled: false, hint: 'AI features are off on this server.', settingsLink: true };
+		render(JournalMargin, { props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas, gate: off }, context: ctx.context });
+		const get = screen.getByRole('button', { name: 'Get ideas' }) as HTMLButtonElement;
+		expect(get.disabled).toBe(true);
+		const hint = document.getElementById(get.getAttribute('aria-describedby') ?? '');
+		expect(hint?.textContent).toContain('AI features are off on this server.');
+		expect(screen.getByRole('link', { name: 'Open Settings → AI' }).getAttribute('href')).toBe('/settings?tab=ai');
+	});
+
 	it('with follow-ups (#298): the open correction shows its thread; a marked mistake leaves the count and reads Not a mistake', async () => {
 		const state = new FollowupsState(
 			{ load: async () => null, ask: async () => Promise.reject(new Error('x')), mark: async () => Promise.reject(new Error('x')), newTurnId: () => 't', hideRomanisation: () => false },

@@ -1055,11 +1055,18 @@
 		padding: var(--space-2) 0 var(--space-4);
 		background: var(--panel);
 	}
+	/* The gap and the heading's margin make its 1rem step to the content, as on the pages. */
+	section > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	/* A phone-wide column (390px boards), so a section's screenshot reads like the boards. */
 	.phone {
 		display: grid;
 		gap: var(--space-2);
 		max-width: 24.375rem;
+	}
+	.phone > :global(.section-heading) {
+		margin-bottom: var(--space-2);
 	}
 	.tiles {
 		display: grid;

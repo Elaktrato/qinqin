@@ -46,6 +46,22 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its connector lines intact, and the page keeps its width on a desktop and a phone.
 - **Writing cards write the card's own character.** In a study session the writing pad no longer asks for the
   previous card's character when the next card had been prepared ahead (a regression from v0.12.0's faster card change).
+- **A step under every section heading (#505).** Content no longer sits right on the line under a section heading
+  (the meanings under "Meanings · JMdict", the home widgets, settings, stats, admin and the other pages): every section
+  heading keeps the same 1rem step from its line to the content below, whatever holds it.
+- **Entry page: the readings are a table.** The header names each reading type once and lists all its values after
+  it, in reading order: "On | グン" and "Kun | む.れる、む.れ、むら、むら.がる" instead of "Kun:" before every value.
+  Words get the same rows (Pinyin, Bopomofo, Kana). Values in Japanese or Chinese script are joined with 、, pinyin
+  and romaji with a comma; each pinyin value keeps its play button, a romanisation hidden in Settings has no row,
+  and on a phone a long row wraps between values, never inside one.
+- **Journal: "Ideas for today" once.** On a computer the journal list showed "Today's idea" and an "Ideas for today"
+  link above Write today's entry as well as the Ideas for today margin beside it. The margin is now the one place
+  for ideas there; on a phone the entries column keeps only the "Ideas for today" link, which opens the ideas
+  sheet. With AI off on the server, the disabled Get ideas is described by the note under it for screen readers.
+- Home: tapping a day in the streak panel now chooses it instead of opening Stats; the line under the days shows
+  that day's date and study time, and the date opens that week in Progress → Your week. Today is chosen at first;
+  the arrow keys move between days. In the Android app (and on phones) a pressed button, link or panel no longer
+  turns translucent blue; it presses in slightly instead.
 - **Learners no longer see the server secret's name (#540).** Messages that a learner can see (Account →
   Two-factor, Settings → AI, the web push and authenticator errors) no longer name `QINQIN_SECRET`. They say the
   server is not set up for the feature and to ask the administrator. Server admin pages, the server log and

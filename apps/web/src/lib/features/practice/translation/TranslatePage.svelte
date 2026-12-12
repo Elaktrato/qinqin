@@ -289,6 +289,10 @@
 		gap: var(--space-3);
 		margin-top: var(--space-5);
 	}
+	/* The gap and the heading's margin make its 1rem step to the prompt. */
+	.answer > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	.answer p {
 		margin: 0;
 	}

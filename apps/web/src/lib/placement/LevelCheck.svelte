@@ -281,6 +281,10 @@
 	.result p {
 		margin: 0;
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.result > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	.error {
 		margin: var(--space-2) 0 0;
 		padding-inline-start: var(--space-2);

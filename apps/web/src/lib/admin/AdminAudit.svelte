@@ -80,6 +80,10 @@
 		gap: var(--space-1);
 		margin-top: var(--space-4);
 	}
+	/* The gap and the heading's margin make its 1rem step to the list. */
+	.day > :global(.section-heading) {
+		margin-bottom: var(--space-3);
+	}
 	.events {
 		margin: 0;
 		padding: 0;

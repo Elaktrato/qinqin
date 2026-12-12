@@ -34,7 +34,11 @@
 		justify-content: space-between;
 		gap: var(--space-2);
 		min-height: 1.5rem;
+		/* 1rem from the rule to the content below, everywhere (#505). In block flow it collapses with the content's
+		   own top margin; a grid or flex parent whose gap already spaces its children takes the gap off this margin
+		   (`.parent > :global(.section-heading)`), so the step stays 1rem. */
 		margin-top: var(--space-5);
+		margin-bottom: var(--space-4);
 		padding-bottom: var(--space-2);
 		border-bottom: 1px solid var(--line);
 	}

@@ -405,6 +405,10 @@
 		border-block-start: 1px solid var(--line);
 		min-width: 0;
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.workspace > :global(.section-heading) {
+		margin-bottom: var(--space-2);
+	}
 
 
 	.chips,

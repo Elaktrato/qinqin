@@ -95,7 +95,7 @@
 
 <style>
 	.rows {
-		margin: var(--space-3) 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
