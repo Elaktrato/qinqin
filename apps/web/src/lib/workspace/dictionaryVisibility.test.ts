@@ -9,9 +9,7 @@ function ws(id: number, settings: Record<string, unknown> = {}): Workspace {
 
 describe('hiddenDictionaries', () => {
 	it('keeps positive integers and ignores malformed values', () => {
-		expect(hiddenDictionaries(ws(1, { hiddenDictionaries: [3, 'x', 4.5, -1, 7] }))).toEqual(
-			new Set([3, 7])
-		);
+		expect(hiddenDictionaries(ws(1, { hiddenDictionaries: [3, 'x', 4.5, -1, 7] }))).toEqual(new Set([3, 7]));
 	});
 
 	it('is empty when missing, not an array, or no workspace', () => {

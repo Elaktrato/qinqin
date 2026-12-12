@@ -96,9 +96,7 @@
 		error={shown.error}
 		stale={shown.stale}
 		onretry={() => void load(workspaceId, language, true)}
-		emptyText={notHan
-			? t('widgets.characters.notHan')
-			: t('widgets.characters.noneInstalled')}
+		emptyText={notHan ? t('widgets.characters.notHan') : t('widgets.characters.noneInstalled')}
 	>
 		{#snippet actions()}
 			{#if status === 'ready'}

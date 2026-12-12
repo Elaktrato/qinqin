@@ -4,7 +4,18 @@ import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
 import ja from '#lib/i18n/messages/ja.json';
 import type { EntryBase } from '#lib/api/types.ts';
 import { parseLookups, type LookupItem } from './lookups';
-import { PAGE_SIZE, addResultText, dayLabel, deckOptions, historyCountText, historyRows, inWhen, rowSub, stateLabel, whereText } from './historyView';
+import {
+	PAGE_SIZE,
+	addResultText,
+	dayLabel,
+	deckOptions,
+	historyCountText,
+	historyRows,
+	inWhen,
+	rowSub,
+	stateLabel,
+	whereText
+} from './historyView';
 
 const item = (entryId: number, over: Partial<LookupItem> = {}): LookupItem => ({
 	entryId,
@@ -16,7 +27,15 @@ const item = (entryId: number, over: Partial<LookupItem> = {}): LookupItem => ({
 	...over
 });
 const base = (id: number, written: string, reading = ''): EntryBase =>
-	({ id, language: 'zh', kind: 'word', written, readings: reading ? [{ type: 'pinyin', value: reading, plain: reading }] : [], attrs: {}, radicalId: null }) as unknown as EntryBase;
+	({
+		id,
+		language: 'zh',
+		kind: 'word',
+		written,
+		readings: reading ? [{ type: 'pinyin', value: reading, plain: reading }] : [],
+		attrs: {},
+		radicalId: null
+	}) as unknown as EntryBase;
 const books = new Map([
 	[17, '三体'],
 	[4, '活着']
@@ -24,7 +43,9 @@ const books = new Map([
 
 describe('whereText', () => {
 	it('names books, then lessons and search', () => {
-		expect(whereText(item(1, { books: [17, 4], sources: { reader: 3, lesson: 1, search: 2 } }), books)).toBe('《三体》, 《活着》, lessons and search');
+		expect(whereText(item(1, { books: [17, 4], sources: { reader: 3, lesson: 1, search: 2 } }), books)).toBe(
+			'《三体》, 《活着》, lessons and search'
+		);
 	});
 	it('a book the library no longer has reads "a removed book", once', () => {
 		expect(whereText(item(1, { books: [99, 17, 98] }), books)).toBe('a removed book and 《三体》');
@@ -47,7 +68,12 @@ describe('historyRows', () => {
 	const h = parseLookups({
 		version: 1,
 		clearedAt: null,
-		items: [item(1, { lastAt: '2026-11-05T09:00:00Z', count: 4, books: [17] }), item(2, { lastAt: '2026-11-04T23:30:00Z' }), item(3), item(4)]
+		items: [
+			item(1, { lastAt: '2026-11-05T09:00:00Z', count: 4, books: [17] }),
+			item(2, { lastAt: '2026-11-04T23:30:00Z' }),
+			item(3),
+			item(4)
+		]
 	});
 	const bases = new Map([
 		[1, base(1, '马', 'mǎ')],
@@ -61,7 +87,17 @@ describe('historyRows', () => {
 	it('keeps the newest-first order and fills each row', () => {
 		const rows = historyRows(h, bases, books, stateOf, dayOf, 'all');
 		expect(rows.map((r) => r.entryId)).toEqual([1, 2, 3, 4]);
-		expect(rows[0]).toEqual({ entryId: 1, written: '马', reading: 'mǎ', gloss: '', count: 4, lastDay: '2026-11-05', where: '《三体》', state: 'new', missing: false });
+		expect(rows[0]).toEqual({
+			entryId: 1,
+			written: '马',
+			reading: 'mǎ',
+			gloss: '',
+			count: 4,
+			lastDay: '2026-11-05',
+			where: '《三体》',
+			state: 'new',
+			missing: false
+		});
 		expect(rows[1].lastDay).toBe('2026-11-05');
 		expect(rows[2]).toMatchObject({ entryId: 3, written: null, missing: true });
 	});
@@ -85,10 +121,18 @@ describe('historyRows', () => {
 
 	it('"Today" and "This week" keep the words last looked up then; the week starts on Monday', () => {
 		// Lookups on Thu 5 Nov (two of them, one late on the 4th in UTC) and Tue 3 Nov 2026.
-		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'today', '2026-11-05').map((r) => r.entryId)).toEqual([1, 2]);
-		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'week', '2026-11-05').map((r) => r.entryId)).toEqual([1, 2, 3, 4]);
-		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'week', '2026-11-09').map((r) => r.entryId)).toEqual([]);
-		expect(historyRows(h, bases, books, stateOf, dayOf, 'nocard', 'today', '2026-11-05').map((r) => r.entryId)).toEqual([1]);
+		expect(
+			historyRows(h, bases, books, stateOf, dayOf, 'all', 'today', '2026-11-05').map((r) => r.entryId)
+		).toEqual([1, 2]);
+		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'week', '2026-11-05').map((r) => r.entryId)).toEqual(
+			[1, 2, 3, 4]
+		);
+		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'week', '2026-11-09').map((r) => r.entryId)).toEqual(
+			[]
+		);
+		expect(
+			historyRows(h, bases, books, stateOf, dayOf, 'nocard', 'today', '2026-11-05').map((r) => r.entryId)
+		).toEqual([1]);
 		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'all', '2027-01-01')).toHaveLength(4);
 	});
 });
@@ -104,7 +148,17 @@ describe('inWhen', () => {
 });
 
 describe('rowSub', () => {
-	const row = { entryId: 1, written: '马', reading: '', gloss: '', count: 4, lastDay: '2026-11-03', where: '《三体》 and search', state: 'new' as const, missing: false };
+	const row = {
+		entryId: 1,
+		written: '马',
+		reading: '',
+		gloss: '',
+		count: 4,
+		lastDay: '2026-11-03',
+		where: '《三体》 and search',
+		state: 'new' as const,
+		missing: false
+	};
 	it('where, how often (from twice) and the last day, joined by a middle dot', () => {
 		expect(rowSub(row, '2026-11-16')).toBe('《三体》 and search · ×4 · last 3 Nov');
 		expect(rowSub({ ...row, count: 1, where: '' }, '2026-11-16')).toBe('last 3 Nov');
@@ -118,10 +172,18 @@ describe('labels', () => {
 		expect(stateLabel('known')).toBe('Known');
 	});
 	it('the add result names created and joined counts', () => {
-		expect(addResultText({ created: 2, joined: 1, skipped: 0, missing: 0 }, 'General')).toBe('Added 2 new cards to General and 1 word joined the deck.');
-		expect(addResultText({ created: 1, joined: 0, skipped: 0, missing: 0 }, 'HSK')).toBe('Added 1 new card to HSK.');
-		expect(addResultText({ created: 0, joined: 0, skipped: 2, missing: 0 }, 'HSK')).toBe('Nothing to add: these words are already in HSK.');
-		expect(addResultText({ created: 0, joined: 0, skipped: 0, missing: 1 }, 'HSK')).toBe('Nothing to add. 1 word is not in the dictionary any more.');
+		expect(addResultText({ created: 2, joined: 1, skipped: 0, missing: 0 }, 'General')).toBe(
+			'Added 2 new cards to General and 1 word joined the deck.'
+		);
+		expect(addResultText({ created: 1, joined: 0, skipped: 0, missing: 0 }, 'HSK')).toBe(
+			'Added 1 new card to HSK.'
+		);
+		expect(addResultText({ created: 0, joined: 0, skipped: 2, missing: 0 }, 'HSK')).toBe(
+			'Nothing to add: these words are already in HSK.'
+		);
+		expect(addResultText({ created: 0, joined: 0, skipped: 0, missing: 1 }, 'HSK')).toBe(
+			'Nothing to add. 1 word is not in the dictionary any more.'
+		);
 	});
 	it('decks: General first, then by createdAt', () => {
 		expect(

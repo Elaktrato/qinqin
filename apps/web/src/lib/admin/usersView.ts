@@ -8,7 +8,14 @@ import { userPatchNeedsReauth, type UserPatchChange } from './adminReauthRules';
  * Actions that always ask the acting administrator to confirm it's them (docs/contracts/auth/admin-reauth.json,
  * contract 146, #367): everything that signs someone out, locks them out or removes their data.
  */
-const ALWAYS_REAUTH: ReadonlySet<UserActionId> = new Set(['makeAdmin', 'resetLink', 'delete', 'signOutEverywhere', 'removePicture', 'resetMfa']);
+const ALWAYS_REAUTH: ReadonlySet<UserActionId> = new Set([
+	'makeAdmin',
+	'resetLink',
+	'delete',
+	'signOutEverywhere',
+	'removePicture',
+	'resetMfa'
+]);
 
 /** The PATCH an account action sends (none for the other actions). */
 export function actionPatch(id: UserActionId): UserPatchChange | null {
@@ -101,7 +108,13 @@ function flagOf(u: AdminUserDto): string | undefined {
 }
 
 /** The accounts list (AdminUsers board): the filter, then a search over the user name and the address. */
-export function userListRows(users: readonly AdminUserDto[], filter: UserFilter, query: string, selfId: number, now: Date): UserListRow[] {
+export function userListRows(
+	users: readonly AdminUserDto[],
+	filter: UserFilter,
+	query: string,
+	selfId: number,
+	now: Date
+): UserListRow[] {
 	const q = query.trim().toLowerCase();
 	return users
 		.filter((u) => {
@@ -113,7 +126,10 @@ export function userListRows(users: readonly AdminUserDto[], filter: UserFilter,
 		.map((u) => ({
 			id: u.id,
 			username: u.username,
-			sub: t('admin.users.sub', { role: u.admin ? t('admin.users.role.admin') : t('admin.users.role.member'), seen: lastSeenLabel(u.lastSeenAt, now) }),
+			sub: t('admin.users.sub', {
+				role: u.admin ? t('admin.users.role.admin') : t('admin.users.role.member'),
+				seen: lastSeenLabel(u.lastSeenAt, now)
+			}),
 			flag: flagOf(u),
 			bad: u.disabled,
 			self: u.id === selfId,

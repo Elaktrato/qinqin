@@ -52,9 +52,7 @@ const LINTS: Record<'colour' | 'opacity', (src: string, kind: StyleKind) => Find
 };
 
 /** Files the manifest names with owner '#106': the only ones the `control` rule scans. */
-const CONTROL_FILES = new Set(
-	PAGES.filter((page) => page.owner === '#106').flatMap((page) => page.files)
-);
+const CONTROL_FILES = new Set(PAGES.filter((page) => page.owner === '#106').flatMap((page) => page.files));
 
 const src = resolve(__dirname, '../../..');
 
@@ -65,8 +63,7 @@ const isScanned = (rel: string): boolean =>
 	!rel.startsWith('lib/theme/');
 
 /** The `control` rule: a page file #106 owns, never the base components (lib/ui owns the controls). */
-export const scannedForControl = (rel: string): boolean =>
-	CONTROL_FILES.has(rel) && !rel.startsWith('lib/ui/');
+export const scannedForControl = (rel: string): boolean => CONTROL_FILES.has(rel) && !rel.startsWith('lib/ui/');
 
 function walk(dir: string): string[] {
 	const out: string[] = [];
@@ -144,9 +141,7 @@ const PAGE_REMAINDER: Partial<Record<Rule, string[]>> = {};
 describe('the page manifest and the ratchet (#106)', () => {
 	it('no #106 page file is on a restyle list except the named Select-pass remainder', () => {
 		// Pages owned by other items are their owners' ratchet; this test guards #106's.
-		const pageFiles = new Set(
-			PAGES.filter((page) => page.owner === '#106').flatMap((page) => page.files)
-		);
+		const pageFiles = new Set(PAGES.filter((page) => page.owner === '#106').flatMap((page) => page.files));
 		for (const rule of ['weight', 'caps', 'border', 'shadow', 'control'] as const) {
 			const remainder = PAGE_REMAINDER[rule] ?? [];
 			const list = pending[rule] as string[];

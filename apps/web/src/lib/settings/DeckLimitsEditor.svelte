@@ -4,7 +4,7 @@
 	import { DEFAULT_LIMITS, type LimitPair } from '#lib/studycore/limits.ts';
 	import { saveDeckLimits } from '#lib/features/flashcards/commands/settings.ts';
 	import { getStudyData } from '#lib/studycore/data.ts';
-		import { deckFieldFrom, deckRowFrom, type FieldMode, type FieldState } from './limitsForm';
+	import { deckFieldFrom, deckRowFrom, type FieldMode, type FieldState } from './limitsForm';
 	import { Button, InlineChoice, Stepper } from '#lib/ui/index.ts';
 	import { MAX_LIMIT } from '#lib/studycore/limits.ts';
 	import { useSession } from '#lib/context/context.ts';

@@ -24,7 +24,10 @@ function banner(page: Page) {
 	return page.getByRole('status').filter({ hasText: msg('app.maintenance.title') });
 }
 
-test('the administrator starts and ends maintenance in Settings; the banner shows the message', async ({ page, admin }) => {
+test('the administrator starts and ends maintenance in Settings; the banner shows the message', async ({
+	page,
+	admin
+}) => {
 	try {
 		await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 		await page.goto('/settings?tab=admin&section=maintenance');
@@ -48,7 +51,11 @@ test('the administrator starts and ends maintenance in Settings; the banner show
 	}
 });
 
-test('reviews given during maintenance wait on the device and are sent once afterwards', async ({ page, admin, learner }) => {
+test('reviews given during maintenance wait on the device and are sent once afterwards', async ({
+	page,
+	admin,
+	learner
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '私' }]);
 	const ws = learner.workspaces.ja;
 	try {

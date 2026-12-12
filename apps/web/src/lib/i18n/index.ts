@@ -92,7 +92,9 @@ function deviceLanguages(): readonly string[] {
 /** The language whose catalogue `loadCatalogue(lang)` installs: the negotiated one if it has a file, else en. */
 export function catalogueLanguage(lang: string): string {
 	const resolved = negotiate([lang], SUPPORTED_LANGUAGES);
-	return resolved !== DEFAULT_LANGUAGE && loaders[`./messages/${resolved}.json`] !== undefined ? resolved : DEFAULT_LANGUAGE;
+	return resolved !== DEFAULT_LANGUAGE && loaders[`./messages/${resolved}.json`] !== undefined
+		? resolved
+		: DEFAULT_LANGUAGE;
 }
 
 /**
@@ -109,7 +111,11 @@ export async function loadCatalogue(lang: string, device: readonly string[] = de
 }
 
 /** Tests and the pseudo-locale harness: installs a catalogue directly. */
-export function installCatalogue(lang: string, catalogue: Readonly<Record<string, string>>, locale: string = lang): void {
+export function installCatalogue(
+	lang: string,
+	catalogue: Readonly<Record<string, string>>,
+	locale: string = lang
+): void {
 	language = lang;
 	messages = catalogue;
 	fmtLocale = locale;

@@ -10,7 +10,15 @@
 	import { tick } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { loadChallenges, setMembersCreate } from '#lib/api/challenges.ts';
-	import { askToJoin, editGroup, groupMembers, leaveGroup, removeGroupMember, type GroupMember, type GroupView } from '#lib/api/groups.ts';
+	import {
+		askToJoin,
+		editGroup,
+		groupMembers,
+		leaveGroup,
+		removeGroupMember,
+		type GroupMember,
+		type GroupView
+	} from '#lib/api/groups.ts';
 	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	import Avatar from '#lib/frame/Avatar.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -39,7 +47,10 @@
 		canLeave = !group.locked;
 	});
 	$effect(() => {
-		groupMembers(group.id).then((m) => (members = m), () => (members = []));
+		groupMembers(group.id).then(
+			(m) => (members = m),
+			() => (members = [])
+		);
 		if (session?.permissions.can('social'))
 			loadChallenges().then(
 				(v) => (membersCreate = v.groups.find((g) => g.id === group.id)?.membersCreate ?? null),
@@ -64,20 +75,26 @@
 
 	const save = (e: SubmitEvent) => {
 		e.preventDefault();
-		return act(async () => onchange((await editGroup(group.id, { description, locked: !canLeave })).group), t('groups.settings.saved'));
+		return act(
+			async () => onchange((await editGroup(group.id, { description, locked: !canLeave })).group),
+			t('groups.settings.saved')
+		);
 	};
 
 	const ask = (e: SubmitEvent) => {
 		e.preventDefault();
 		const name = username.trim();
 		if (name === '') return;
-		return act(async () => {
-			await askToJoin(group.id, name);
-			username = '';
-			members = await groupMembers(group.id);
-			await tick();
-			usernameInput?.focus();
-		}, t('groups.members.asked', { name }));
+		return act(
+			async () => {
+				await askToJoin(group.id, name);
+				username = '';
+				members = await groupMembers(group.id);
+				await tick();
+				usernameInput?.focus();
+			},
+			t('groups.members.asked', { name })
+		);
 	};
 
 	const isInvitation = (m: GroupMember): boolean => m.status === 'pending';
@@ -89,7 +106,9 @@
 				members = await groupMembers(group.id);
 				removing = null;
 			},
-			m.status === 'pending' ? t('groups.members.withdrawn', { name: m.username }) : t('groups.members.removed', { name: m.username })
+			m.status === 'pending'
+				? t('groups.members.withdrawn', { name: m.username })
+				: t('groups.members.removed', { name: m.username })
 		);
 </script>
 
@@ -101,33 +120,63 @@
 
 {#if membersCreate !== null}
 	<Section title={t('groups.manage.membersCan')}>
-		<SwitchRow label={t('groups.manage.startChallenges')} sub={t('groups.manage.startChallengesSub')} checked={membersCreate} disabled={busy}
-			onchange={(on) => void act(async () => {
-				await setMembersCreate(group.id, on);
-				membersCreate = on;
-			}, t(on ? 'challenges.settings.on' : 'challenges.settings.off'))} />
+		<SwitchRow
+			label={t('groups.manage.startChallenges')}
+			sub={t('groups.manage.startChallengesSub')}
+			checked={membersCreate}
+			disabled={busy}
+			onchange={(on) =>
+				void act(
+					async () => {
+						await setMembersCreate(group.id, on);
+						membersCreate = on;
+					},
+					t(on ? 'challenges.settings.on' : 'challenges.settings.off')
+				)}
+		/>
 	</Section>
 {/if}
 
 <Section title={t('groups.members.title')}>
 	<form class="ask" onsubmit={ask}>
-		<Field label={t('groups.members.username')} hint={t('groups.members.askHint')} bind:value={username} bind:element={usernameInput}
-			autocomplete="off" autocapitalize="off" spellcheck="false" />
+		<Field
+			label={t('groups.members.username')}
+			hint={t('groups.members.askHint')}
+			bind:value={username}
+			bind:element={usernameInput}
+			autocomplete="off"
+			autocapitalize="off"
+			spellcheck="false"
+		/>
 		<Button type="submit" disabled={busy || username.trim() === ''}>{t('groups.members.ask')}</Button>
 	</form>
 	{#each members as m (m.id)}
-		<Row label={m.id === me ? t('groups.members.you', { name: m.username }) : m.username} value={m.status === 'pending' ? statusLabel(m.status) : roleLabel(m.role)}>
+		<Row
+			label={m.id === me ? t('groups.members.you', { name: m.username }) : m.username}
+			value={m.status === 'pending' ? statusLabel(m.status) : roleLabel(m.role)}
+		>
 			{#snippet lead()}<Avatar name={m.username} />{/snippet}
 			{#snippet trail()}
 				{#if removable(m, me)}
-					<Button variant="plain" tone="muted" disabled={busy} aria-label={t('groups.members.removeNamed', { name: m.username })} onclick={() => (removing = m)}
-						>{m.status === 'pending' ? t('groups.members.withdraw') : t('groups.members.remove')}</Button
+					<Button
+						variant="plain"
+						tone="muted"
+						disabled={busy}
+						aria-label={t('groups.members.removeNamed', { name: m.username })}
+						onclick={() => (removing = m)}
 					>
+						{m.status === 'pending' ? t('groups.members.withdraw') : t('groups.members.remove')}
+					</Button>
 				{/if}
 			{/snippet}
 		</Row>
 	{/each}
-	<p class="quiet">{t('groups.memberCount', { count: members.filter((m) => m.status === 'active').length })} · {t('groups.manage.admins', { count: members.filter((m) => m.role === 'groupAdmin' && m.status === 'active').length })}</p>
+	<p class="quiet">
+		{t('groups.memberCount', { count: members.filter((m) => m.status === 'active').length })} · {t(
+			'groups.manage.admins',
+			{ count: members.filter((m) => m.role === 'groupAdmin' && m.status === 'active').length }
+		)}
+	</p>
 </Section>
 
 <p class="status" role="status">{notice}</p>
@@ -140,18 +189,36 @@
 {#if removing}
 	{@const m = removing}
 	{@const invited = isInvitation(m)}
-	<ConfirmSheet open title={invited ? t('groups.members.withdrawTitle', { name: m.username }) : t('groups.members.removeTitle', { name: m.username })}
+	<ConfirmSheet
+		open
+		title={invited
+			? t('groups.members.withdrawTitle', { name: m.username })
+			: t('groups.members.removeTitle', { name: m.username })}
 		text={invited ? undefined : t('groups.members.removeText')}
-		confirmLabel={invited ? t('groups.members.withdraw') : t('groups.members.remove')} {busy} {error}
-		onconfirm={() => void remove(m)} oncancel={() => (removing = null)} />
+		confirmLabel={invited ? t('groups.members.withdraw') : t('groups.members.remove')}
+		{busy}
+		{error}
+		onconfirm={() => void remove(m)}
+		oncancel={() => (removing = null)}
+	/>
 {/if}
-<ConfirmSheet bind:open={leaving} title={t('groups.leave.title', { name: group.name })} text={t('groups.leave.confirm', { name: group.name })}
-	confirmLabel={t('groups.leave.submit')} {busy} {error}
-	onconfirm={() => void act(async () => {
-		await leaveGroup(group.id);
-		leaving = false;
-		await goto('/community?tab=groups');
-	}, t('groups.leave.done', { name: group.name }))} />
+<ConfirmSheet
+	bind:open={leaving}
+	title={t('groups.leave.title', { name: group.name })}
+	text={t('groups.leave.confirm', { name: group.name })}
+	confirmLabel={t('groups.leave.submit')}
+	{busy}
+	{error}
+	onconfirm={() =>
+		void act(
+			async () => {
+				await leaveGroup(group.id);
+				leaving = false;
+				await goto('/community?tab=groups');
+			},
+			t('groups.leave.done', { name: group.name })
+		)}
+/>
 
 <style>
 	.settings,

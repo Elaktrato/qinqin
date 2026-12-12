@@ -8,7 +8,10 @@ import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('an AI sentence translated and checked, asked about, and practised again in the drill', async ({ page, learner }) => {
+test('an AI sentence translated and checked, asked about, and practised again in the drill', async ({
+	page,
+	learner
+}) => {
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
@@ -45,7 +48,9 @@ test('an AI sentence translated and checked, asked about, and practised again in
 
 	// The drill answer: the exercise's id, Again (a mistake).
 	await expect
-		.poll(async () => (await learner.api.events(ws)).filter((e) => e.type === 'drill.translation').map((e) => [e.id, e.payload]))
+		.poll(async () =>
+			(await learner.api.events(ws)).filter((e) => e.type === 'drill.translation').map((e) => [e.id, e.payload])
+		)
 		.toEqual([[id, expect.objectContaining({ mode: 'exercise', grade: 1, exercise: id })]]);
 
 	// The prompt is in the translation drill: self-graded against the model translations.
@@ -56,6 +61,10 @@ test('an AI sentence translated and checked, asked about, and practised again in
 	await expectNoSidewaysScroll(page, '/practice/translation (drill)');
 	await page.getByRole('button', { name: 'I had it' }).click();
 	await expect
-		.poll(async () => (await learner.api.events(ws)).filter((e) => e.type === 'drill.translation').map((e) => (e.payload as { mode: string }).mode))
+		.poll(async () =>
+			(await learner.api.events(ws))
+				.filter((e) => e.type === 'drill.translation')
+				.map((e) => (e.payload as { mode: string }).mode)
+		)
 		.toEqual(['exercise', 'recall']);
 });

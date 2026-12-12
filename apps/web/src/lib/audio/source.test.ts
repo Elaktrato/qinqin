@@ -22,8 +22,14 @@ describe('clipObjectUrl', () => {
 		n = 0;
 		revoked.length = 0;
 		vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'qinqin.token' ? 'tok' : null) });
-		vi.stubGlobal('fetch', vi.fn(async () => blobResponse('OggS')));
-		vi.stubGlobal('URL', { createObjectURL: () => `blob:clip-${++n}`, revokeObjectURL: (u: string) => revoked.push(u) });
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => blobResponse('OggS'))
+		);
+		vi.stubGlobal('URL', {
+			createObjectURL: () => `blob:clip-${++n}`,
+			revokeObjectURL: (u: string) => revoked.push(u)
+		});
 	});
 	afterEach(() => vi.unstubAllGlobals());
 
@@ -67,7 +73,9 @@ describe('clipObjectUrl', () => {
 
 	it('never revokes a clip that is still being fetched, and trims once the fetches settle', async () => {
 		const gates: (() => void)[] = [];
-		vi.mocked(fetch).mockImplementation(() => new Promise((resolve) => gates.push(() => resolve(blobResponse('OggS')))));
+		vi.mocked(fetch).mockImplementation(
+			() => new Promise((resolve) => gates.push(() => resolve(blobResponse('OggS'))))
+		);
 		const pending = Array.from({ length: 41 }, (_, i) => clipObjectUrl(cache, `/c/p${i}.opus`));
 		expect(revoked).toEqual([]);
 		gates.forEach((g) => g());

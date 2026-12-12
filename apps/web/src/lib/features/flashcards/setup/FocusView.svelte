@@ -73,12 +73,16 @@
 	<InlineChoice
 		label={t('study.practice.size')}
 		value={size === null ? 'all' : String(size)}
-		options={sizes.map((n) => ({ value: n === null ? 'all' : String(n), label: n === null ? t('study.practice.sizeAll') : String(n) }))}
+		options={sizes.map((n) => ({
+			value: n === null ? 'all' : String(n),
+			label: n === null ? t('study.practice.sizeAll') : String(n)
+		}))}
 		onchange={(v) => (size = v === 'all' ? null : Number(v))}
 	/>
 
 	<p class="line" role="status" data-focus-count>
-		{#if covered !== null}{#if source === 'weak'}{t('study.focus.weakCount', { count: weak })} · {/if}{t('study.focus.count', { count: covered })} · {t('study.modal.session', { count: sessionCount })}{/if}
+		{#if covered !== null}{#if source === 'weak'}{t('study.focus.weakCount', { count: weak })} ·
+			{/if}{t('study.focus.count', { count: covered })} · {t('study.modal.session', { count: sessionCount })}{/if}
 	</p>
 	{#if suspended > 0}
 		<p class="line muted note">
@@ -91,7 +95,9 @@
 	{/if}
 	<p class="line muted note">{t('study.focus.fromSetup')}</p>
 
-	<Button variant="primary" wide data-focus-start disabled={sessionCount === 0 || vacation} onclick={start}>{t('study.focus.start')}</Button>
+	<Button variant="primary" wide data-focus-start disabled={sessionCount === 0 || vacation} onclick={start}>
+		{t('study.focus.start')}
+	</Button>
 </div>
 
 <style>

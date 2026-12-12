@@ -84,7 +84,9 @@ describe('CreateTokenDialog', () => {
 			currentPassword: 'pw'
 		});
 		expect(f.oncreated).toHaveBeenCalledWith(created.accessToken);
-		expect((screen.getByLabelText('Your new access token', { selector: 'input' }) as HTMLInputElement).value).toBe('qq_secret');
+		expect((screen.getByLabelText('Your new access token', { selector: 'input' }) as HTMLInputElement).value).toBe(
+			'qq_secret'
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
 		expect(f.onclose).toHaveBeenCalledTimes(1);
 	});
@@ -108,7 +110,9 @@ describe('CreateTokenDialog', () => {
 	});
 
 	it('a refusal shows a fixed sentence and puts focus back in the password field', async () => {
-		vi.mocked(createToken).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'server words' })));
+		vi.mocked(createToken).mockRejectedValue(
+			new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'server words' }))
+		);
 		const f = setup();
 		await fireEvent.input(f.name, { target: { value: 'ci' } });
 		await fireEvent.input(f.password, { target: { value: 'pw' } });
@@ -140,7 +144,9 @@ describe('CreateTokenDialog', () => {
 	});
 
 	it('a wrong code clears the code field and puts focus there', async () => {
-		vi.mocked(createToken).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'code_invalid', message: 'x' })));
+		vi.mocked(createToken).mockRejectedValue(
+			new ApiError(403, JSON.stringify({ error: 'code_invalid', message: 'x' }))
+		);
 		const f = setup(true);
 		const code = screen.getByLabelText('Code from your authenticator app (or a recovery code)') as HTMLInputElement;
 		await fireEvent.input(f.name, { target: { value: 'ci' } });

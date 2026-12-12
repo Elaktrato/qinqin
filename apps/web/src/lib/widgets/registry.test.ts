@@ -26,7 +26,11 @@ function state(id: string, enabled = true): FeatureSwitch {
 	return { id, enabled };
 }
 
-const core = [widget('core-a', 'core'), widget('core-han', 'core', { appliesTo: (l) => l === 'zh' }), widget('core-a', 'other')];
+const core = [
+	widget('core-a', 'core'),
+	widget('core-han', 'core', { appliesTo: (l) => l === 'zh' }),
+	widget('core-a', 'other')
+];
 
 const ids = (list: WidgetDef[]) => list.map((w) => w.id);
 
@@ -88,7 +92,14 @@ describe('allWidgets', () => {
 
 	it('Stats switched off takes its widgets and word states away; the goal, the week and the features stay (#295)', () => {
 		const list = ids(allWidgets([state('flashcards'), state('reader'), state('stats', false)], 'zh'));
-		expect(list).toEqual(['daily-goal', 'study-plan', 'weekly-summary', 'flashcards-summary', 'reading-time', 'read-next']);
+		expect(list).toEqual([
+			'daily-goal',
+			'study-plan',
+			'weekly-summary',
+			'flashcards-summary',
+			'reading-time',
+			'read-next'
+		]);
 		// No switches loaded yet: no Stats widget flashes in.
 		expect(ids(allWidgets([], 'zh'))).toEqual(['daily-goal', 'study-plan', 'weekly-summary']);
 		// Word states needs flashcards and Stats.
@@ -96,7 +107,7 @@ describe('allWidgets', () => {
 		expect(ids(allWidgets([state('flashcards'), state('stats')], 'zh'))).toContain('word-states');
 	});
 
-	it('summary-numbers is Stats\', wide, on Home (Progress draws its own views), not in the default home layout', () => {
+	it("summary-numbers is Stats', wide, on Home (Progress draws its own views), not in the default home layout", () => {
 		const list = allWidgets([state('flashcards'), state('stats')], 'zh');
 		const summary = list.find((w) => w.id === 'summary-numbers')!;
 		expect(summary).toMatchObject({
@@ -108,7 +119,7 @@ describe('allWidgets', () => {
 		expect(DEFAULT_LAYOUT).not.toContain('summary-numbers');
 	});
 
-	it('reviews-per-day is Stats\', wide, on Home, not in the default home layout', () => {
+	it("reviews-per-day is Stats', wide, on Home, not in the default home layout", () => {
 		const list = allWidgets([state('flashcards'), state('stats')], 'zh');
 		const reviews = list.find((w) => w.id === 'reviews-per-day')!;
 		expect(reviews).toMatchObject({
@@ -120,7 +131,7 @@ describe('allWidgets', () => {
 		expect(DEFAULT_LAYOUT).not.toContain('reviews-per-day');
 	});
 
-	it('review-forecast is Stats\', wide, needs flashcards, the Home strip, not in the default home layout (#304, #363)', () => {
+	it("review-forecast is Stats', wide, needs flashcards, the Home strip, not in the default home layout (#304, #363)", () => {
 		const list = allWidgets([state('flashcards'), state('stats')], 'zh');
 		const forecast = list.find((w) => w.id === 'review-forecast')!;
 		expect(forecast).toMatchObject({

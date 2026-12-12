@@ -165,7 +165,11 @@ export class HeatmapChoice {
 	#inFlight = false;
 	#pending = false;
 
-	constructor(session: Session, initial: HeatmapLayout, save: (layout: HeatmapLayout) => Promise<void> = saveHeatmapLayout) {
+	constructor(
+		session: Session,
+		initial: HeatmapLayout,
+		save: (layout: HeatmapLayout) => Promise<void> = saveHeatmapLayout
+	) {
 		this.#session = session;
 		this.#save = save;
 		this.value = this.saved = initial;
@@ -186,7 +190,7 @@ export class HeatmapChoice {
 			return false;
 		}
 		this.#inFlight = true;
-		let failure: unknown = null;
+		let failure: unknown;
 		try {
 			do {
 				this.#pending = false;

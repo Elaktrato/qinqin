@@ -5,9 +5,29 @@
 	// same controls either way. Every change goes straight to the address (onchange); the day numbers on change
 	// (Enter or leaving the field), not per key.
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, CheckGrid, Field, InlineChoice, RadioList, SectionHeading, Select, Stepper, SwitchRow } from '#lib/ui/index.ts';
+	import {
+		Button,
+		CheckGrid,
+		Field,
+		InlineChoice,
+		RadioList,
+		SectionHeading,
+		Select,
+		Stepper,
+		SwitchRow
+	} from '#lib/ui/index.ts';
 	import type { StudyCardKind } from '#lib/studycore/types.ts';
-	import { BROWSE_STATES, DUE_PRESETS, SORT_KEYS, dueOfPreset, duePreset, emptyQuery, type BrowseQuery, type DuePreset, type SortKey } from './query';
+	import {
+		BROWSE_STATES,
+		DUE_PRESETS,
+		SORT_KEYS,
+		dueOfPreset,
+		duePreset,
+		emptyQuery,
+		type BrowseQuery,
+		type DuePreset,
+		type SortKey
+	} from './query';
 	import { columnLabel, kindLabel, levelLabel, stateLabel } from './browseView';
 
 	let {
@@ -94,13 +114,23 @@
 	{#if onapplysaved}
 		<section>
 			<SectionHeading text={t('flashcards.browse.saved.label')} />
-			<RadioList label={t('flashcards.browse.saved.label')} value={selectedSaved} options={saved.map((f) => ({ value: f.id, label: f.name }))} onchange={onapplysaved} />
+			<RadioList
+				label={t('flashcards.browse.saved.label')}
+				value={selectedSaved}
+				options={saved.map((f) => ({ value: f.id, label: f.name }))}
+				onchange={onapplysaved}
+			/>
 			<div class="links">
 				{#if onsave}<Button variant="plain" onclick={onsave}>{t('flashcards.browse.saved.save')}</Button>{/if}
 				{#if savedName !== null && ondeletesaved}
-					<Button variant="plain" tone="danger" onclick={ondeletesaved} aria-label={t('flashcards.browse.saved.deleteNamed', { name: savedName })}
-						>{t('flashcards.browse.saved.delete')}</Button
+					<Button
+						variant="plain"
+						tone="danger"
+						onclick={ondeletesaved}
+						aria-label={t('flashcards.browse.saved.deleteNamed', { name: savedName })}
 					>
+						{t('flashcards.browse.saved.delete')}
+					</Button>
 				{/if}
 			</div>
 		</section>
@@ -114,7 +144,12 @@
 			options={BROWSE_STATES.map((state) => ({ value: state, label: stateLabel(state) }))}
 			onchange={(values) => set({ states: BROWSE_STATES.filter((s) => values.includes(s)) })}
 		/>
-		<InlineChoice label={t('flashcards.browse.filter.due')} value={preset} options={DUE_PRESETS.map((p) => ({ value: p, label: PRESET_LABELS[p]() }))} onchange={setPreset} />
+		<InlineChoice
+			label={t('flashcards.browse.filter.due')}
+			value={preset}
+			options={DUE_PRESETS.map((p) => ({ value: p, label: PRESET_LABELS[p]() }))}
+			onchange={setPreset}
+		/>
 		{#if preset === 'custom'}
 			<div class="pair">
 				<Field
@@ -147,7 +182,11 @@
 			moreLabel={t('settings.deckLimits.more')}
 			onchange={(n) => set({ lapses: n >= 1 ? n : null })}
 		/>
-		<SwitchRow label={t('flashcards.browse.filter.leech')} checked={query.leech} onchange={(on) => set({ leech: on })} />
+		<SwitchRow
+			label={t('flashcards.browse.filter.leech')}
+			checked={query.leech}
+			onchange={(on) => set({ leech: on })}
+		/>
 	</section>
 
 	{#if decks.length > 1}

@@ -4,9 +4,7 @@ import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
 import { convertDiagram } from '#lib/aids/diagrams.ts';
 import type { Example, Lesson } from './types';
 
-export type Exercise =
-	| { kind: 'cloze'; example: Example; choices: string[] }
-	| { kind: 'order'; example: Example };
+export type Exercise = { kind: 'cloze'; example: Example; choices: string[] } | { kind: 'order'; example: Example };
 
 /**
  * convertLesson runs every displayed string of the examples through `convert` (script variant). A diagram (#276) is

@@ -67,7 +67,10 @@ export function sidewaysOverflow(page: Page): Promise<SidewaysReport> {
 		const textInsideSidewaysBox = (parent: Element): boolean =>
 			getComputedStyle(parent).overflowX !== 'visible' || insideSidewaysBox(parent);
 		const describe = (el: Element, left: number, right: number, text?: string): string => {
-			const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+			const cls =
+				typeof el.className === 'string' && el.className.trim()
+					? '.' + el.className.trim().split(/\s+/).join('.')
+					: '';
 			const sample = (text ?? el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40);
 			const id = el.id ? '#' + el.id : '';
 			return `${el.tagName.toLowerCase()}${id}${cls} "${sample}" [${Math.round(left)}, ${Math.round(right)}]`;
@@ -102,7 +105,13 @@ export function sidewaysOverflow(page: Page): Promise<SidewaysReport> {
 				offenders.push(describe(parent, r.left, r.right, node.textContent));
 			}
 		}
-		return { screenWidth: vw, innerWidth: window.innerWidth, scrollWidth: root.scrollWidth, bodyScrollWidth: body.scrollWidth, offenders };
+		return {
+			screenWidth: vw,
+			innerWidth: window.innerWidth,
+			scrollWidth: root.scrollWidth,
+			bodyScrollWidth: body.scrollWidth,
+			offenders
+		};
 	}, screen.width);
 }
 
@@ -149,7 +158,10 @@ export function wrappedActions(page: Page): Promise<string[]> {
 			'button, a[href], [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="img"], summary'
 		);
 		const describe = (el: Element, text: string, what: string): string => {
-			const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+			const cls =
+				typeof el.className === 'string' && el.className.trim()
+					? '.' + el.className.trim().split(/\s+/).join('.')
+					: '';
 			return `${el.tagName.toLowerCase()}${cls} "${text.slice(0, 40)}" (${what})`;
 		};
 		/** The line tops of a range's rectangles: a new line starts at least half a line below the last one's top. */
@@ -181,7 +193,13 @@ export function wrappedActions(page: Page): Promise<string[]> {
 					const after = text[i];
 					// Two letters with nothing between them: a soft hyphen (\u00ad) or a hyphen between them is a proper break.
 					const between = text.slice(prevIndex + 1, i);
-					if (between === '' && spaced.test(before) && spaced.test(after) && wordChar.test(before) && wordChar.test(after)) {
+					if (
+						between === '' &&
+						spaced.test(before) &&
+						spaced.test(after) &&
+						wordChar.test(before) &&
+						wordChar.test(after)
+					) {
 						let a = i - 1;
 						let b = i + 1;
 						while (a > 0 && wordChar.test(text[a - 1])) a--;

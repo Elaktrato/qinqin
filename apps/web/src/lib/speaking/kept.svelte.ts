@@ -36,7 +36,8 @@ export class KeptRecordings {
 	get store(): RecordingStore | null {
 		const user = this.#deps.user();
 		if (user === null) return null;
-		if (this.#store?.user !== user) this.#store = { user, store: createRecordingStore({ indexedDB: this.#deps.indexedDB, user }) };
+		if (this.#store?.user !== user)
+			this.#store = { user, store: createRecordingStore({ indexedDB: this.#deps.indexedDB, user }) };
 		return this.#store.store;
 	}
 

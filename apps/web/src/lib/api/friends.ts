@@ -99,7 +99,12 @@ export function decodeFriends(raw: unknown): FriendsView {
 		sharing: { ...NO_SHARING, ...Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v === 'boolean')) },
 		friends: arr<Friend>(o.friends).map((f) => ({
 			...f,
-			shared: { streak: f.shared?.streak ?? null, goal: f.shared?.goal ?? null, week: f.shared?.week ?? null, course: f.shared?.course ?? null },
+			shared: {
+				streak: f.shared?.streak ?? null,
+				goal: f.shared?.goal ?? null,
+				week: f.shared?.week ?? null,
+				course: f.shared?.course ?? null
+			},
 			goal: f.goal ?? null
 		})),
 		incoming: arr<Incoming>(o.incoming),

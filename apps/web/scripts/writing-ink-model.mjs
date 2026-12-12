@@ -63,7 +63,7 @@ function rdp(ps, eps) {
 function turn(a, b, c) {
 	const u = { x: b.x - a.x, y: b.y - a.y };
 	const v = { x: c.x - b.x, y: c.y - b.y };
-	const cos = (u.x * v.x + u.y * v.y) / ((Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y)) || 1e-9);
+	const cos = (u.x * v.x + u.y * v.y) / (Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y) || 1e-9);
 	return (Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI;
 }
 
@@ -188,7 +188,10 @@ export function rotate(ps, deg) {
 	const r = (deg * Math.PI) / 180;
 	const cs = Math.cos(r);
 	const sn = Math.sin(r);
-	return ps.map((p) => ({ x: c.x + (p.x - c.x) * cs - (p.y - c.y) * sn, y: c.y + (p.x - c.x) * sn + (p.y - c.y) * cs }));
+	return ps.map((p) => ({
+		x: c.x + (p.x - c.x) * cs - (p.y - c.y) * sn,
+		y: c.y + (p.x - c.x) * sn + (p.y - c.y) * cs
+	}));
 }
 
 export const shift = (ps, dx, dy) => ps.map((p) => ({ x: p.x + dx, y: p.y + dy }));
@@ -208,7 +211,10 @@ export function correctVariants(m, rnd, hands = 4) {
 	if (corners.length === 0) out.push(['straight line', straight(m)]);
 	for (let k = 0; k < hands; k++) out.push([`hand ${k + 1}`, hand(m, rnd)]);
 	// Pointer jitter: many samples, each off by up to 0.003 (about a pixel on a phone pad).
-	out.push(['fine jitter', resample(m, 120).map((p) => ({ x: p.x + (rnd() * 2 - 1) * 0.003, y: p.y + (rnd() * 2 - 1) * 0.003 }))]);
+	out.push([
+		'fine jitter',
+		resample(m, 120).map((p) => ({ x: p.x + (rnd() * 2 - 1) * 0.003, y: p.y + (rnd() * 2 - 1) * 0.003 }))
+	]);
 	const ho = hookOmitted(m);
 	if (ho) {
 		out.push(['hook omitted', hand(ho, rnd, { amp: 0.015, endFrac: 0.05, rotDeg: 5 })]);

@@ -56,8 +56,10 @@ const RENDERERS: readonly string[] = [
 
 /** file -> why it may print a reading whatever the setting. */
 const EXEMPT: Readonly<Record<string, string>> = {
-	'lib/settings/VisualAidsSettings.svelte': 'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner',
-	'lib/features/flashcards/anki/AnkiImport.svelte': "its .reading is the index of a note type's reading field (the mapping); it shows written forms only"
+	'lib/settings/VisualAidsSettings.svelte':
+		'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner',
+	'lib/features/flashcards/anki/AnkiImport.svelte':
+		"its .reading is the index of a note type's reading field (the mapping); it shows written forms only"
 };
 
 function svelteFiles(dir: string, out: string[] = []): string[] {
@@ -72,7 +74,10 @@ function svelteFiles(dir: string, out: string[] = []): string[] {
 
 describe('hidden romanisation guard (#284)', () => {
 	it('every component that prints a reading asks the rule', () => {
-		const files = svelteFiles(SRC).map((path) => ({ path: relative(SRC, path), source: readFileSync(path, 'utf8') }));
+		const files = svelteFiles(SRC).map((path) => ({
+			path: relative(SRC, path),
+			source: readFileSync(path, 'utf8')
+		}));
 		expect(romanisationFindings(files, RENDERERS, EXEMPT)).toEqual([]);
 	});
 
@@ -80,21 +85,33 @@ describe('hidden romanisation guard (#284)', () => {
 		const bypass = '<script lang="ts">let { s } = $props();</script>\n<p class="pinyin">{s.pinyin}</p>';
 		const viaHelper =
 			"<script lang=\"ts\">import { useRomanisation } from '#lib/languages/useRomanisation.ts';\nconst roman = useRomanisation();</script>\n<p>{roman.text(s.pinyin, 'zh')}</p>";
-		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], [], {})[0].problem).toMatch(/not in RENDERERS/);
-		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], ['lib/new/Drill.svelte'], {})[0].problem).toMatch(
-			/without asking/
+		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], [], {})[0].problem).toMatch(
+			/not in RENDERERS/
 		);
-		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: viaHelper }], ['lib/new/Drill.svelte'], {})).toEqual([]);
+		expect(
+			romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], ['lib/new/Drill.svelte'], {})[0]
+				.problem
+		).toMatch(/without asking/);
+		expect(
+			romanisationFindings([{ path: 'lib/new/Drill.svelte', source: viaHelper }], ['lib/new/Drill.svelte'], {})
+		).toEqual([]);
 	});
 
 	it('reads markup only: message keys, comments and the script do not count', () => {
-		expect(readingFields("<script>const x = s.pinyin;</script>\n<p>{t('entry.reading.pinyin')}</p><!-- row.reading -->")).toEqual([]);
+		expect(
+			readingFields(
+				"<script>const x = s.pinyin;</script>\n<p>{t('entry.reading.pinyin')}</p><!-- row.reading -->"
+			)
+		).toEqual([]);
 		expect(readingFields('<span>{w.reading}</span>')).toHaveLength(1);
 		expect(readingFields('<ToneText value={v} />')).toHaveLength(1);
 		expect(usesHelper('// useRomanisation\n<p>{x}</p>')).toBe(false);
 	});
 
 	it('flags a listed file that prints no reading any more', () => {
-		expect(romanisationFindings([{ path: 'lib/a/Old.svelte', source: '<p>{x}</p>' }], ['lib/a/Old.svelte'], {})[0].problem).toMatch(/listed but/);
+		expect(
+			romanisationFindings([{ path: 'lib/a/Old.svelte', source: '<p>{x}</p>' }], ['lib/a/Old.svelte'], {})[0]
+				.problem
+		).toMatch(/listed but/);
 	});
 });

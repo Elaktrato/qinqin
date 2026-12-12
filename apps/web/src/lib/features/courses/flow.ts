@@ -80,7 +80,8 @@ export function shortGloss(senses: readonly { gloss: string }[]): string | null 
 }
 
 export function findUnit(course: Course, id: string): { unit: CourseUnit; section: Course['sections'][number] } | null {
-	for (const section of course.sections) for (const unit of section.units) if (unit.id === id) return { unit, section };
+	for (const section of course.sections)
+		for (const unit of section.units) if (unit.id === id) return { unit, section };
 	return null;
 }
 
@@ -107,12 +108,25 @@ export function choicePool(course: Course, unitId: string, info: ReadonlyMap<str
 }
 
 /** question: a meaning, form or listening question on a word, three other choices from the nearest tiers. */
-export function question(type: 'meaning' | 'form' | 'listen', w: WordInfo, others: readonly (readonly WordInfo[])[], seed: string, n: number): Question {
+export function question(
+	type: 'meaning' | 'form' | 'listen',
+	w: WordInfo,
+	others: readonly (readonly WordInfo[])[],
+	seed: string,
+	n: number
+): Question {
 	const value = (x: WordInfo) => (type === 'meaning' ? x.gloss : x.form);
 	const answer = value(w)!;
 	// Each tier shuffled for the question, the nearest tier first.
 	const ordered = others.flatMap((tier, i) => shuffleTokens([...tier], `${seed}:${w.key}:${type}:${n}:${i}`));
-	const near = [...new Set(ordered.filter((o) => o.key !== w.key).map(value).filter((v): v is string => v !== null && v !== answer))].slice(0, CHOICES - 1);
+	const near = [
+		...new Set(
+			ordered
+				.filter((o) => o.key !== w.key)
+				.map(value)
+				.filter((v): v is string => v !== null && v !== answer)
+		)
+	].slice(0, CHOICES - 1);
 	return {
 		id: `${type}:${w.key}:${n}`,
 		type,
@@ -128,11 +142,17 @@ function asked(words: readonly WordInfo[]): WordInfo[] {
 }
 
 /** checkQuestions: one meaning question per word, then form questions up to `count`, at most two per word. */
-function checkQuestions(words: readonly WordInfo[], others: readonly (readonly WordInfo[])[], count: number, seed: string): Step[] {
+function checkQuestions(
+	words: readonly WordInfo[],
+	others: readonly (readonly WordInfo[])[],
+	count: number,
+	seed: string
+): Step[] {
 	const ws = asked(words);
 	const steps: Step[] = ws.map((w, i) => ({ kind: 'question', question: question('meaning', w, others, seed, i) }));
 	const total = Math.min(Math.max(ws.length, count), 2 * ws.length);
-	for (let i = 0; steps.length < total; i++) steps.push({ kind: 'question', question: question('form', ws[i % ws.length], others, seed, ws.length + i) });
+	for (let i = 0; steps.length < total; i++)
+		steps.push({ kind: 'question', question: question('form', ws[i % ws.length], others, seed, ws.length + i) });
 	return steps;
 }
 
@@ -166,9 +186,13 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 		case 'script': {
 			const steps: Step[] = lesson.characters.map((char) => ({ kind: 'character', char }));
 			if (lesson.scripts.length > 0) steps.push({ kind: 'scripts', scripts: [...lesson.scripts] });
-			const chars = asked(lesson.characters.map((c) => input.characters?.get(c)).filter((w): w is WordInfo => w !== undefined));
+			const chars = asked(
+				lesson.characters.map((c) => input.characters?.get(c)).filter((w): w is WordInfo => w !== undefined)
+			);
 			const charPool = [chars, ...others];
-			chars.forEach((w, i) => steps.push({ kind: 'question', question: question('meaning', w, charPool, seed, i) }));
+			chars.forEach((w, i) =>
+				steps.push({ kind: 'question', question: question('meaning', w, charPool, seed, i) })
+			);
 			return { ...none, steps };
 		}
 		case 'grammar':
@@ -179,11 +203,16 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 			const metWords = unitWords.filter((w) => input.met.has(w.key));
 			const ws = asked(metWords.length > 0 ? metWords : unitWords);
 			if (ws.length === 0) return none;
-			const types: ('meaning' | 'form' | 'listen')[] = input.voice ? ['meaning', 'form', 'listen'] : ['meaning', 'form'];
+			const types: ('meaning' | 'form' | 'listen')[] = input.voice
+				? ['meaning', 'form', 'listen']
+				: ['meaning', 'form'];
 			const order = shuffleTokens(ws, `${seed}:practice`);
 			const steps: Step[] = [];
 			for (let i = 0; i < 2 * lessonQuestions; i++) {
-				steps.push({ kind: 'question', question: question(types[i % types.length], order[i % order.length], others, seed, i) });
+				steps.push({
+					kind: 'question',
+					question: question(types[i % types.length], order[i % order.length], others, seed, i)
+				});
 			}
 			return { ...none, steps };
 		}
@@ -191,7 +220,10 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 			// No words, or no voice to speak them: nothing to practise; the path leaves such a lesson out (#488).
 			const ws = unitWords.slice(0, MAX_SOUND_WORDS);
 			if (ws.length === 0 || !input.voice) return none;
-			return { ...none, steps: ws.map((w, i) => ({ kind: 'question', question: question('listen', w, others, seed, i) })) };
+			return {
+				...none,
+				steps: ws.map((w, i) => ({ kind: 'question', question: question('listen', w, others, seed, i) }))
+			};
 		}
 		case 'speaking': {
 			const ws = unitWords.slice(0, MAX_SOUND_WORDS);

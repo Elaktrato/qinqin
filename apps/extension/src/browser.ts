@@ -1,6 +1,12 @@
 // The add-on's browser calls (lib/features/reader/addon/browserApi.ts) over the WebExtension API: `browser.*` where
 // it exists (Firefox, promises), else `chrome.*` (Chromium; Manifest V3 returns promises too).
-import { ICON_PATH, ICON_SIZES, dimPixels, type AddonBrowser, type ToolbarAction } from '#lib/features/reader/addon/index.ts';
+import {
+	ICON_PATH,
+	ICON_SIZES,
+	dimPixels,
+	type AddonBrowser,
+	type ToolbarAction
+} from '#lib/features/reader/addon/index.ts';
 
 const SETTINGS = 'settings';
 /** The toolbar panel's on/off switch (#372), apart from the settings: the options page writes those whole. */
@@ -16,12 +22,19 @@ export interface MessageSender {
 	url?: string;
 	tab?: { id?: number };
 }
-type OnMessage = (message: unknown, sender: MessageSender, sendResponse: (answer: unknown) => void) => boolean | undefined;
+type OnMessage = (
+	message: unknown,
+	sender: MessageSender,
+	sendResponse: (answer: unknown) => void
+) => boolean | undefined;
 export interface Ext {
 	storage: {
 		local: StorageArea;
 		session: StorageArea;
-		onChanged: { addListener(fn: (changes: Record<string, unknown>, area: string) => void): void; removeListener(fn: unknown): void };
+		onChanged: {
+			addListener(fn: (changes: Record<string, unknown>, area: string) => void): void;
+			removeListener(fn: unknown): void;
+		};
 	};
 	runtime: {
 		id: string;
@@ -49,7 +62,8 @@ export function ext(): Ext {
 
 export function webExtension(): AddonBrowser {
 	const api = ext();
-	const ask = async (message: object): Promise<unknown> => api.runtime.sendMessage({ qinqin: 1, ...message }).catch(() => undefined);
+	const ask = async (message: object): Promise<unknown> =>
+		api.runtime.sendMessage({ qinqin: 1, ...message }).catch(() => undefined);
 	const onLocalChange = (name: string, fn: () => void): (() => void) => {
 		const listener = (changes: Record<string, unknown>, area: string): void => {
 			if (area === 'local' && name in changes) fn();

@@ -157,7 +157,9 @@ describe('recordEvent (#277: a grammar lesson run takes the review path)', () =>
 	it('of a deleted workspace: null, and no notice about a review', async () => {
 		notices.dismiss();
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-		vi.mocked(fetch).mockResolvedValue(new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 }));
+		vi.mocked(fetch).mockResolvedValue(
+			new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 })
+		);
 		await expect(outbox.recordEvent(run)).resolves.toBeNull();
 		expect(pending()).toEqual([]);
 		expect(notices.text).toBeNull();
@@ -236,7 +238,9 @@ describe('recordReview', () => {
 	it('does not queue a review of a deleted workspace, and says so', async () => {
 		notices.dismiss();
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-		vi.mocked(fetch).mockResolvedValue(new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 }));
+		vi.mocked(fetch).mockResolvedValue(
+			new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 })
+		);
 
 		await expect(outbox.recordReview(7, 'card-1', 2)).resolves.toBeNull();
 
@@ -298,7 +302,12 @@ describe('recordReplacement (#131)', () => {
 		device: 'web',
 		ts: '2026-03-15T08:30:00.123Z',
 		type: 'review' as const,
-		payload: { cardId: 'card-1', mode: 'writing' as const, grade: 1 as const, meta: { mistakes: 3, durationMs: 9000 } }
+		payload: {
+			cardId: 'card-1',
+			mode: 'writing' as const,
+			grade: 1 as const,
+			meta: { mistakes: 3, durationMs: 9000 }
+		}
 	};
 
 	it("copies the target's card, mode, meta and ts and names it", async () => {
@@ -327,7 +336,12 @@ describe('recordReplacement (#131)', () => {
 		const { meta: _meta, ...payload } = target.payload;
 		await outbox.recordReplacement({ ...target, payload }, 2);
 
-		expect(lastBatch().events[0].payload).toEqual({ cardId: 'card-1', mode: 'writing', grade: 2, replaces: target.id });
+		expect(lastBatch().events[0].payload).toEqual({
+			cardId: 'card-1',
+			mode: 'writing',
+			grade: 2,
+			replaces: target.id
+		});
 	});
 
 	it('sorts above its target even when the device clock is behind it (#131)', async () => {
@@ -354,7 +368,11 @@ describe('recordReplacement (#131)', () => {
 	});
 
 	it('replaces a practice answer with a practice answer, keeping its session (#303)', async () => {
-		const answer = { ...target, type: 'practice' as const, payload: { ...target.payload, session: 'ahead' as const } };
+		const answer = {
+			...target,
+			type: 'practice' as const,
+			payload: { ...target.payload, session: 'ahead' as const }
+		};
 		const event = await outbox.recordReplacement(answer, 4);
 
 		const [sent] = lastBatch().events;
@@ -387,7 +405,9 @@ describe('recordPractice (#303)', () => {
 		expect(sent.type).toBe('practice');
 		expect(sent.workspaceId).toBe(7);
 		expect(sent.id).toMatch(ULID);
-		expect(JSON.stringify(sent.payload)).toBe('{"cardId":"card-1","mode":"vocab","grade":1,"session":"cram","meta":{"hints":1}}');
+		expect(JSON.stringify(sent.payload)).toBe(
+			'{"cardId":"card-1","mode":"vocab","grade":1,"session":"cram","meta":{"hints":1}}'
+		);
 	});
 
 	it('is kept in the outbox when the POST fails (offline sessions)', async () => {
@@ -412,9 +432,7 @@ describe('flushPendingReviews', () => {
 	});
 
 	it('retries queued events with their original ULIDs and clears them', async () => {
-		vi.mocked(fetch)
-			.mockRejectedValueOnce(new Error('offline'))
-			.mockRejectedValueOnce(new Error('offline'));
+		vi.mocked(fetch).mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('offline'));
 
 		await outbox.recordReview(7, 'card-1', 3);
 		await outbox.recordReview(7, 'card-2', 4);
@@ -424,9 +442,7 @@ describe('flushPendingReviews', () => {
 		const ids = queued.map((event) => event.id);
 
 		vi.mocked(fetch).mockClear();
-		vi.mocked(fetch).mockImplementation(async () =>
-			jsonResponse({ accepted: 1, duplicates: 0 })
-		);
+		vi.mocked(fetch).mockImplementation(async () => jsonResponse({ accepted: 1, duplicates: 0 }));
 		await outbox.flush();
 
 		expect(sentEvents().map((event) => event.id)).toEqual(ids);
@@ -434,9 +450,7 @@ describe('flushPendingReviews', () => {
 	});
 
 	it('drops one permanently rejected event without blocking the rest', async () => {
-		vi.mocked(fetch)
-			.mockRejectedValueOnce(new Error('offline'))
-			.mockRejectedValueOnce(new Error('offline'));
+		vi.mocked(fetch).mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('offline'));
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
 		await outbox.recordReview(7, 'card-1', 3);
@@ -456,9 +470,7 @@ describe('flushPendingReviews', () => {
 	});
 
 	it('sends nothing and keeps the queue while signed out', async () => {
-		vi.mocked(fetch)
-			.mockRejectedValueOnce(new Error('offline'))
-			.mockRejectedValueOnce(new Error('offline'));
+		vi.mocked(fetch).mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('offline'));
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
 		await outbox.recordReview(7, 'card-1', 3);
@@ -486,9 +498,7 @@ describe('flushPendingReviews', () => {
 	});
 
 	it('drops a 404 event for one workspace without blocking another workspace', async () => {
-		vi.mocked(fetch)
-			.mockRejectedValueOnce(new Error('offline'))
-			.mockRejectedValueOnce(new Error('offline'));
+		vi.mocked(fetch).mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('offline'));
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
 		await outbox.recordReview(5, 'card-1', 3);
@@ -519,8 +529,12 @@ describe('flushPendingReviews', () => {
 
 		vi.mocked(fetch).mockClear();
 		vi.mocked(fetch)
-			.mockResolvedValueOnce(new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 }))
-			.mockResolvedValueOnce(new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 }))
+			.mockResolvedValueOnce(
+				new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 })
+			)
+			.mockResolvedValueOnce(
+				new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 })
+			)
 			.mockResolvedValueOnce(jsonResponse({ accepted: 1, duplicates: 0 }));
 		await outbox.flush();
 
@@ -666,7 +680,6 @@ describe('startReviewOutbox', () => {
 	});
 });
 
-
 describe('outbox per user', () => {
 	beforeEach(() => {
 		setOutboxUser(1, 'secret');
@@ -723,13 +736,15 @@ describe('outbox per user', () => {
 		// Tab 2 signs in as B: the shared localStorage token changes, tab 1 does not know yet.
 		localStorage.setItem('qinqin.token', 'tokB');
 		vi.mocked(fetch).mockClear();
-		vi.mocked(fetch).mockResolvedValue(new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 }));
+		vi.mocked(fetch).mockResolvedValue(
+			new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 })
+		);
 		await outbox.flush(); // the poll fires in tab 1
 		expect(fetch).not.toHaveBeenCalled();
 		expect(pending()).toHaveLength(2);
 	});
 
-	it('a token replaced during the flush stops it; a 404 for the new user never drops the old owner\'s review', async () => {
+	it("a token replaced during the flush stops it; a 404 for the new user never drops the old owner's review", async () => {
 		await queueAs(1, 7, 'a1');
 		await queueAs(1, 7, 'a2');
 		vi.mocked(fetch).mockClear();
@@ -764,7 +779,9 @@ describe('outbox per user', () => {
 
 	// Ruling (#198): the v0.3.x queue is neither read nor removed.
 	it('ignores the v0.3.x queue', async () => {
-		const v1 = JSON.stringify([{ id: 'L1', workspaceId: 7, device: 'web', ts: '2026-03-15T08:30:00.000Z', type: 'review', payload: {} }]);
+		const v1 = JSON.stringify([
+			{ id: 'L1', workspaceId: 7, device: 'web', ts: '2026-03-15T08:30:00.000Z', type: 'review', payload: {} }
+		]);
 		localStorage.setItem('qinqin.study.pending', v1);
 		vi.mocked(fetch).mockRejectedValue(new Error('offline'));
 		await outbox.flush();
@@ -773,7 +790,7 @@ describe('outbox per user', () => {
 		expect(localStorage.getItem('qinqin.study.pending')).toBe(v1);
 	});
 
-	it('stops at a 401 and keeps every item for the same user\'s next sign-in', async () => {
+	it("stops at a 401 and keeps every item for the same user's next sign-in", async () => {
 		await queueAs(1, 7, 'a1');
 		await queueAs(1, 7, 'a2');
 		vi.mocked(fetch).mockClear();
@@ -812,7 +829,7 @@ describe('outbox per user', () => {
 		expect(outbox.pendingCount(2)).toBe(1);
 	});
 
-	it('clearPending removes only that user\'s items', async () => {
+	it("clearPending removes only that user's items", async () => {
 		await queueAs(1, 7, 'a1');
 		await queueAs(2, 7, 'b1');
 		outbox.clearPending(1);
@@ -823,7 +840,11 @@ describe('outbox per user', () => {
 		localStorage.setItem(
 			PENDING_REVIEWS_KEY,
 			JSON.stringify([
-				{ userId: 9, queuedAt: '2020-01-01T00:00:00.000Z', event: { id: 'old', workspaceId: 7, device: 'web', ts: 't', type: 'review', payload: {} } }
+				{
+					userId: 9,
+					queuedAt: '2020-01-01T00:00:00.000Z',
+					event: { id: 'old', workspaceId: 7, device: 'web', ts: 't', type: 'review', payload: {} }
+				}
 			])
 		);
 		vi.mocked(fetch).mockResolvedValue(jsonResponse({ accepted: 1, duplicates: 0 }));

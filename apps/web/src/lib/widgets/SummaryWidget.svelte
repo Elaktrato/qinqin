@@ -21,7 +21,6 @@
 	import type { WidgetStatus } from './types';
 	import { useSession } from '#lib/context/context.ts';
 
-
 	const session = useSession();
 
 	let noWorkspace = $state(false);
@@ -37,9 +36,7 @@
 	const summary = $derived(numbers.value);
 	// Before the states are known the feature counts as on (no flash of the note).
 	const flashcardsOn = $derived(
-		session.features.status === 'ready'
-			? featureEnabled(FLASHCARDS_ID, session.features.list)
-			: true
+		session.features.status === 'ready' ? featureEnabled(FLASHCARDS_ID, session.features.list) : true
 	);
 
 	const status = $derived<WidgetStatus>(

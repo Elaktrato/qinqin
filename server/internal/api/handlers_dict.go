@@ -231,7 +231,9 @@ func placePack(packsDir string, m pack.Manifest, src, token string) error {
 	}
 	if err := os.Rename(src, dest); err != nil {
 		if aside != "" {
-			os.Rename(aside, dest)
+			if rerr := os.Rename(aside, dest); rerr != nil {
+				log.Printf("api: put back %s after a failed replace: %v", dest, rerr)
+			}
 		}
 		return err
 	}

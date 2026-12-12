@@ -64,25 +64,32 @@
 			<!-- #319: the caller's groups fix the interface language; the server refuses a change. -->
 			<p class="hint">{t('groups.permissions.off.changeLanguage')}</p>
 		{:else}
-		<form onsubmit={save} class="stack">
-			<Select
-				label={t('settings.workspaces.interfaceLanguage.label')}
-				bind:value={draft}
-				aria-describedby="workspace-language-hint"
-				options={[
-					{ value: '', label: t('settings.workspaces.interfaceLanguage.account', { language: languageName(accountLanguage, accountLanguage) }) },
-					...choices
-				]}
-			/>
-			<p class="hint" id="workspace-language-hint">{t('settings.workspaces.interfaceLanguage.hint', { workspace: label })}</p>
-			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			{#if notice}<p class="hint" role="status">{notice}</p>{/if}
-			<div>
-				<Button type="submit" busy={busy}>
-					{busy ? t('common.state.saving') : t('settings.workspaces.interfaceLanguage.save')}
-				</Button>
-			</div>
-		</form>
+			<form onsubmit={save} class="stack">
+				<Select
+					label={t('settings.workspaces.interfaceLanguage.label')}
+					bind:value={draft}
+					aria-describedby="workspace-language-hint"
+					options={[
+						{
+							value: '',
+							label: t('settings.workspaces.interfaceLanguage.account', {
+								language: languageName(accountLanguage, accountLanguage)
+							})
+						},
+						...choices
+					]}
+				/>
+				<p class="hint" id="workspace-language-hint">
+					{t('settings.workspaces.interfaceLanguage.hint', { workspace: label })}
+				</p>
+				{#if error}<p class="error" role="alert">{error}</p>{/if}
+				{#if notice}<p class="hint" role="status">{notice}</p>{/if}
+				<div>
+					<Button type="submit" {busy}>
+						{busy ? t('common.state.saving') : t('settings.workspaces.interfaceLanguage.save')}
+					</Button>
+				</div>
+			</form>
 		{/if}
 	</Section>
 {/if}

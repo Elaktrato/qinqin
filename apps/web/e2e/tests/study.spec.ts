@@ -178,11 +178,13 @@ test('a mixed session: both card types interleave, Z and Back change a grade', a
 		const target = reviews.find((t) => t.id === r.payload.replaces);
 		expect(target?.payload.cardId).toBe(r.payload.cardId);
 	}
-	const targetOf = (g: number) => reviews.find((r) => r.id === replacements.find((x) => x.payload.grade === g)?.payload.replaces);
+	const targetOf = (g: number) =>
+		reviews.find((r) => r.id === replacements.find((x) => x.payload.grade === g)?.payload.replaces);
 	expect(targetOf(3)?.payload.grade).toBe(1);
 	expect(targetOf(4)?.payload.grade).toBe(2);
 	// The replaced reviews are those of cards 1 and 3.
-	const cardIdOf = async (f: Face) => `c-${f.type === 'Recognise' ? 'vocab' : 'reverse'}-${await learner.entryId('ja', f.word)}`;
+	const cardIdOf = async (f: Face) =>
+		`c-${f.type === 'Recognise' ? 'vocab' : 'reverse'}-${await learner.entryId('ja', f.word)}`;
 	expect(targetOf(3)?.payload.cardId).toBe(await cardIdOf(faces[0]));
 	expect(targetOf(4)?.payload.cardId).toBe(await cardIdOf(faces[2]));
 });

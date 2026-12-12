@@ -16,8 +16,13 @@
 		options,
 		columns = 2,
 		onchange
-	}: { label: string; values?: string[]; options: Option[]; columns?: 1 | 2; onchange?: (values: string[]) => void } =
-		$props();
+	}: {
+		label: string;
+		values?: string[];
+		options: Option[];
+		columns?: 1 | 2;
+		onchange?: (values: string[]) => void;
+	} = $props();
 
 	function toggle(value: string, on: boolean): void {
 		values = on ? [...values.filter((v) => v !== value), value] : values.filter((v) => v !== value);

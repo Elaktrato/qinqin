@@ -36,13 +36,16 @@
 		preview,
 		source,
 		onremoved
-	}: { preview: SharedPreview; source: { kind: 'server'; id: number } | { kind: 'file' }; onremoved?: () => void } = $props();
+	}: { preview: SharedPreview; source: { kind: 'server'; id: number } | { kind: 'file' }; onremoved?: () => void } =
+		$props();
 	const session = useSession();
 	const roman = useRomanisation();
 
 	const deck = $derived(preview.deck);
 	const workspace = $derived(session.workspaces.current);
-	const sameLanguage = $derived(workspace !== null && workspace !== undefined && workspace.language === deck.language);
+	const sameLanguage = $derived(
+		workspace !== null && workspace !== undefined && workspace.language === deck.language
+	);
 
 	let copyVersion = $state<number | null>(null);
 	let copyExists = $state(false);
@@ -135,7 +138,11 @@
 		error = '';
 		try {
 			const file = await sharedDeckFile(source.id);
-			const result = await saveFile(deckFileName(deck.sourceId), 'application/json', new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }));
+			const result = await saveFile(
+				deckFileName(deck.sourceId),
+				'application/json',
+				new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' })
+			);
 			if (result === 'failed') error = t('flashcards.shared.downloadFailed');
 		} catch (err) {
 			error = errorText(err, t('flashcards.shared.downloadFailed'));
@@ -162,7 +169,9 @@
 	<h2 id="shared-deck-title" class="name">{deck.name}</h2>
 	<p class="meta">
 		{t('flashcards.shared.byline', { author: deck.author, version: deck.version })}
-		· {languageLabel(deck.language)}{#if deck.level} · {deck.level}{/if}{#if deck.group} · {t('flashcards.shared.inGroup', { group: deck.group.name })}{/if}
+		· {languageLabel(deck.language)}{#if deck.level}
+			· {deck.level}{/if}{#if deck.group}
+			· {t('flashcards.shared.inGroup', { group: deck.group.name })}{/if}
 	</p>
 	{#if deck.status === 'pending'}<p class="note">{t('flashcards.shared.waiting')}</p>{/if}
 	{#if deck.hidden}<p class="note">{t('flashcards.shared.hidden')}</p>{/if}
@@ -170,13 +179,24 @@
 
 	<section aria-labelledby="shared-before">
 		<SectionHeading id="shared-before" text={t('flashcards.shared.before')} />
-		<Row label={t('flashcards.shared.onServer')} value={t('flashcards.shared.matchedShort', { matched: preview.matched, total: preview.words.length })} tone={preview.unmatched === 0 ? 'good' : 'muted'} />
+		<Row
+			label={t('flashcards.shared.onServer')}
+			value={t('flashcards.shared.matchedShort', { matched: preview.matched, total: preview.words.length })}
+			tone={preview.unmatched === 0 ? 'good' : 'muted'}
+		/>
 		{#if preview.unmatched > 0}
-			<Row label={t('flashcards.shared.notFound')} value={t('flashcards.shared.notFoundValue', { count: preview.unmatched })} tone="bad" />
+			<Row
+				label={t('flashcards.shared.notFound')}
+				value={t('flashcards.shared.notFoundValue', { count: preview.unmatched })}
+				tone="bad"
+			/>
 		{/if}
 		<Row label={t('flashcards.shared.kindsLabel')} value={cardKindsText(deck.cardTypes)} />
 		<Row label={t('flashcards.shared.licenceLabel')} value={licenceLabel(deck.licence)} />
-		{#if deck.downloads !== undefined}<Row label={t('flashcards.shared.importsLabel')} value={t('flashcards.shared.downloads', { count: deck.downloads })} />{/if}
+		{#if deck.downloads !== undefined}<Row
+				label={t('flashcards.shared.importsLabel')}
+				value={t('flashcards.shared.downloads', { count: deck.downloads })}
+			/>{/if}
 		{#if deck.updatedAt}<Row label={t('flashcards.shared.updatedLabel')} value={formatDate(deck.updatedAt)} />{/if}
 	</section>
 
@@ -191,11 +211,18 @@
 	<section aria-labelledby="shared-words">
 		<SectionHeading id="shared-words" text={t('flashcards.shared.wordList', { count: preview.words.length })} />
 		<p class="words">
-			{#each preview.words as w, i (i)}{#if i > 0}<span aria-hidden="true"> · </span>{/if}<span class:missing={w.entryId === null}
-					><span lang={deck.language}>{w.written}</span>{#if roman.text(w.reading, deck.language)}<span class="reading" lang={deck.language}
-							> {roman.text(w.reading, deck.language)}</span
-						>{/if}{#if w.entryId === null}<span class="visually-hidden"> ({t('flashcards.shared.notHere')})</span>{/if}</span
-				>{/each}
+			{#each preview.words as w, i (i)}{#if i > 0}<span aria-hidden="true"> · </span>{/if}<span
+					class:missing={w.entryId === null}
+				>
+					<span lang={deck.language}>{w.written}</span>{#if roman.text(w.reading, deck.language)}<span
+							class="reading"
+							lang={deck.language}
+						>
+							{roman.text(w.reading, deck.language)}
+						</span>{/if}{#if w.entryId === null}<span class="visually-hidden">
+							({t('flashcards.shared.notHere')})
+						</span>{/if}
+				</span>{/each}
 		</p>
 	</section>
 
@@ -206,8 +233,12 @@
 				{#each reportLines(pending.plan.merge) as line (line)}<li>{line}</li>{/each}
 			</ul>
 			<p class="hint">{t('flashcards.shared.updateKeeps')}</p>
-			<Button variant="primary" wide disabled={busy} {busy} onclick={() => void confirmUpdate()}>{t('flashcards.shared.update')}</Button>
-			<Button variant="plain" disabled={busy} onclick={() => (pending = null)}>{t('flashcards.shared.keep')}</Button>
+			<Button variant="primary" wide disabled={busy} {busy} onclick={() => void confirmUpdate()}>
+				{t('flashcards.shared.update')}
+			</Button>
+			<Button variant="plain" disabled={busy} onclick={() => (pending = null)}>
+				{t('flashcards.shared.keep')}
+			</Button>
 		</section>
 	{/if}
 
@@ -220,7 +251,12 @@
 				<details>
 					<summary>{t('flashcards.shared.skippedList', { count: done.merge.skipped.length })}</summary>
 					<ul class="lines">
-						{#each done.merge.skipped as w, i (i)}<li lang={deck.language}>{w.written}{#if roman.text(w.reading, deck.language)}（{roman.text(w.reading, deck.language)}）{/if}</li>{/each}
+						{#each done.merge.skipped as w, i (i)}<li lang={deck.language}>
+								{w.written}{#if roman.text(w.reading, deck.language)}（{roman.text(
+										w.reading,
+										deck.language
+									)}）{/if}
+							</li>{/each}
 					</ul>
 				</details>
 			{/if}
@@ -237,7 +273,9 @@
 				</Button>
 			{/if}
 			{#if copyExists}
-				<Button variant="plain" href={flashcardsHref({ view: 'deck', deckId: sharedDeckId(deck.sourceId) })}>{t('flashcards.shared.openCopy')}</Button>
+				<Button variant="plain" href={flashcardsHref({ view: 'deck', deckId: sharedDeckId(deck.sourceId) })}>
+					{t('flashcards.shared.openCopy')}
+				</Button>
 			{/if}
 			{#if source.kind === 'server'}
 				<Button variant="plain" onclick={() => void download()}>{t('flashcards.shared.download')}</Button>
@@ -263,15 +301,23 @@
 				<p>{t('flashcards.shared.unpublishConfirm')}</p>
 				<ActionPair
 					quiet={{ label: t('common.action.cancel'), disabled: busy, onclick: () => (confirmRemove = false) }}
-					danger={{ label: t('flashcards.shared.unpublishYes'), disabled: busy, onclick: () => void remove() }}
+					danger={{
+						label: t('flashcards.shared.unpublishYes'),
+						disabled: busy,
+						onclick: () => void remove()
+					}}
 				/>
 			</div>
 		{:else}
 			<div class="bottom">
 				{#if deck.mine}
-					<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirmRemove = true)}>{t('flashcards.shared.unpublish')}</Button>
+					<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirmRemove = true)}>
+						{t('flashcards.shared.unpublish')}
+					</Button>
 				{:else}
-					<Button variant="plain" tone="muted" onclick={() => (reporting = true)}>{t('flashcards.shared.report')}</Button>
+					<Button variant="plain" tone="muted" onclick={() => (reporting = true)}>
+						{t('flashcards.shared.report')}
+					</Button>
 				{/if}
 			</div>
 		{/if}

@@ -492,7 +492,8 @@ export class LookupController implements PopupHost {
 	 */
 	async #resolveTap(x: number, y: number, target: EventTarget | null): Promise<void> {
 		const container = this.#opts.container();
-		if (!container || !(target instanceof Element) || !container.contains(target) || target.closest(TAP_IGNORE)) return;
+		if (!container || !(target instanceof Element) || !container.contains(target) || target.closest(TAP_IGNORE))
+			return;
 		const selection = typeof window === 'undefined' ? null : window.getSelection();
 		if (selection && selection.rangeCount > 0 && !selection.isCollapsed) return;
 		const at = this.#wordAt(x, y, target, true);
@@ -511,7 +512,9 @@ export class LookupController implements PopupHost {
 		}
 		if (abort.signal.aborted || seq !== this.#selectionSeq) return;
 		const first = results[0];
-		const span = first ? { p: at.p, start: first.start, end: first.end } : { p: at.p, start: at.offset, end: at.offset + 1 };
+		const span = first
+			? { p: at.p, start: first.start, end: first.end }
+			: { p: at.p, start: at.offset, end: at.offset + 1 };
 		const range = this.#rangeOf(span);
 		if (!range) return;
 		this.#highlight(range);
@@ -527,7 +530,14 @@ export class LookupController implements PopupHost {
 		});
 		if (id === null) return;
 		this.tapped = true;
-		this.info = { mode: 'selection', lang, textLang: this.#opts.textLang(), note: '', paragraph: at.text, source: this.#placeOf(at.p) };
+		this.info = {
+			mode: 'selection',
+			lang,
+			textLang: this.#opts.textLang(),
+			note: '',
+			paragraph: at.text,
+			source: this.#placeOf(at.p)
+		};
 		if (first) this.#opts.onLookup?.(first.entryId, 'selection');
 	}
 
@@ -625,7 +635,14 @@ export class LookupController implements PopupHost {
 			results: null
 		});
 		if (id === null) return;
-		this.info = { mode: 'selection', lang, textLang: this.#opts.textLang(), note: '', paragraph: text, source: this.#placeOf(span.p) };
+		this.info = {
+			mode: 'selection',
+			lang,
+			textLang: this.#opts.textLang(),
+			note: '',
+			paragraph: text,
+			source: this.#placeOf(span.p)
+		};
 		try {
 			const found = await lookupSelection(lang, text, target, this.#lookup, abort.signal);
 			if (seq !== this.#selectionSeq || !this.info) return;

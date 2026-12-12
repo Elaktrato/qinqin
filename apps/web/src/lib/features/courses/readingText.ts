@@ -13,7 +13,11 @@ export interface ReadingPart {
 	reading: { type: string; value: string } | null;
 }
 
-export function readingParts(text: string, matches: readonly SegmentMatch[], reached: ReadonlySet<number>): ReadingPart[] {
+export function readingParts(
+	text: string,
+	matches: readonly SegmentMatch[],
+	reached: ReadonlySet<number>
+): ReadingPart[] {
 	const chars = [...text];
 	const out: ReadingPart[] = [];
 	let at = 0;
@@ -26,7 +30,9 @@ export function readingParts(text: string, matches: readonly SegmentMatch[], rea
 		plain(match.start);
 		// A function word (a particle, the copula) is never unreached (docs/contracts/segment/).
 		const reading =
-			!match.function && !reached.has(entry.id) && match.reading ? { type: match.reading.type, value: match.reading.value } : null;
+			!match.function && !reached.has(entry.id) && match.reading
+				? { type: match.reading.type, value: match.reading.value }
+				: null;
 		out.push({ text: chars.slice(match.start, match.end).join(''), entryId: entry.id, reading });
 		at = match.end;
 	}
@@ -35,7 +41,9 @@ export function readingParts(text: string, matches: readonly SegmentMatch[], rea
 }
 
 /** unreachedEntries: the words shown with a reading, each entry once, in text order. */
-export function unreachedEntries(parts: readonly ReadingPart[]): { entryId: number; text: string; reading: { type: string; value: string } }[] {
+export function unreachedEntries(
+	parts: readonly ReadingPart[]
+): { entryId: number; text: string; reading: { type: string; value: string } }[] {
 	const seen = new Set<number>();
 	const out: { entryId: number; text: string; reading: { type: string; value: string } }[] = [];
 	for (const p of parts) {

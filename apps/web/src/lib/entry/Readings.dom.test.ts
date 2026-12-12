@@ -4,7 +4,9 @@ import type { Reading, Workspace } from '#lib/api/types.ts';
 import type { AudioClip } from '#lib/api/audio.ts';
 import { testContext } from '#lib/testing/context.ts';
 
-vi.mock('#lib/components/PlayButton.svelte', async () => ({ default: (await import('./testing/PlayButtonStub.svelte')).default }));
+vi.mock('#lib/components/PlayButton.svelte', async () => ({
+	default: (await import('./testing/PlayButtonStub.svelte')).default
+}));
 
 import Readings from './Readings.svelte';
 
@@ -21,9 +23,17 @@ const text = (): string => (document.body.textContent ?? '').replace(/\s+/g, ' '
 
 describe('Readings and the romanisation setting', () => {
 	it('shows no romanisation while the workspace list is loading, then follows the setting', async () => {
-		const ws: Workspace = { id: 1, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
+		const ws: Workspace = {
+			id: 1,
+			language: 'zh',
+			name: '',
+			settings: { romanisation: { pinyin: 'never' } },
+			updatedAt: 't'
+		};
 		let answer: (list: Workspace[]) => void = () => {};
-		const ctx = testContext({ routes: { 'GET /api/workspaces': () => new Promise<Workspace[]>((resolve) => (answer = resolve)) } });
+		const ctx = testContext({
+			routes: { 'GET /api/workspaces': () => new Promise<Workspace[]>((resolve) => (answer = resolve)) }
+		});
 		const loading = ctx.session.workspaces.load();
 		render(Readings, { props: { readings, language: 'zh' }, context: ctx.context });
 		expect(ctx.session.workspaces.loading).toBe(true);
@@ -65,10 +75,12 @@ describe('Readings and the romanisation setting', () => {
 // then every value of that type in reading order, joined by the list separator of the reading's script.
 describe('Readings as a table', () => {
 	const signedOut = () => testContext({ user: null }).context;
-	const rows = (): HTMLTableRowElement[] => within(screen.getByRole('table', { name: 'Readings' })).getAllByRole('row');
-	const cellText = (row: HTMLElement): string => (row.querySelector('td')?.textContent ?? '').replace(/\s+/g, ' ').trim();
+	const rows = (): HTMLTableRowElement[] =>
+		within(screen.getByRole('table', { name: 'Readings' })).getAllByRole('row');
+	const cellText = (row: HTMLElement): string =>
+		(row.querySelector('td')?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
-	it('groups a character\'s on and kun readings into one row each, the label once', () => {
+	it("groups a character's on and kun readings into one row each, the label once", () => {
 		const gun = [
 			{ type: 'on', value: 'グン', ord: 0 },
 			{ type: 'kun', value: 'む.れる', ord: 1 },
@@ -105,7 +117,7 @@ describe('Readings as a table', () => {
 		expect(rows().map((row) => cellText(row))).toEqual(['グン', 'む.れる、むら']);
 	});
 
-	it('shows a word\'s pinyin and zhuyin in a row each, Latin values joined with a comma', () => {
+	it("shows a word's pinyin and zhuyin in a row each, Latin values joined with a comma", () => {
 		const hang = [
 			{ type: 'pinyin', value: 'xíng', plain: 'xing2', ord: 0 },
 			{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: '', ord: 1 },
@@ -122,7 +134,7 @@ describe('Readings as a table', () => {
 		expect(zhuyin.querySelector('td .reading')?.getAttribute('lang')).toBe('zh-Bopo');
 	});
 
-	it('shows a Japanese word\'s kana in a Kana row', () => {
+	it("shows a Japanese word's kana in a Kana row", () => {
 		const kana = [{ type: 'kana', value: 'がっこう', ord: 0 }] as Reading[];
 		render(Readings, { props: { readings: kana, language: 'ja' }, context: signedOut() });
 		const [row] = rows();
@@ -141,7 +153,13 @@ describe('Readings as a table', () => {
 
 	it('leaves out the row of a hidden romanisation (#284)', () => {
 		const ctx = testContext();
-		const ws: Workspace = { id: 1, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
+		const ws: Workspace = {
+			id: 1,
+			language: 'zh',
+			name: '',
+			settings: { romanisation: { pinyin: 'never' } },
+			updatedAt: 't'
+		};
 		ctx.session.workspaces.set({ list: [ws], current: ws }, true);
 		render(Readings, { props: { readings, language: 'zh' }, context: ctx.context });
 		const all = rows();
@@ -153,14 +171,26 @@ describe('Readings as a table', () => {
 
 	it('renders nothing when every reading is hidden', () => {
 		const ctx = testContext();
-		const ws: Workspace = { id: 1, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never', bopomofo: 'never' } }, updatedAt: 't' };
+		const ws: Workspace = {
+			id: 1,
+			language: 'zh',
+			name: '',
+			settings: { romanisation: { pinyin: 'never', bopomofo: 'never' } },
+			updatedAt: 't'
+		};
 		ctx.session.workspaces.set({ list: [ws], current: ws }, true);
 		render(Readings, { props: { readings, language: 'zh' }, context: ctx.context });
 		expect(screen.queryByRole('table')).toBeNull();
 	});
 
 	it('keeps a play button after each pinyin value, with the clips aligned to the sorted readings', () => {
-		const clip = (n: string): AudioClip => ({ url: `/api/audio/clips/${n}.opus`, packId: 'p', license: '', attribution: '', source: '' });
+		const clip = (n: string): AudioClip => ({
+			url: `/api/audio/clips/${n}.opus`,
+			packId: 'p',
+			license: '',
+			attribution: '',
+			source: ''
+		});
 		// Out of order on purpose: the audio is aligned with the readings sorted by ord.
 		const hang = [
 			{ type: 'pinyin', value: 'háng', plain: 'hang2', ord: 2 },
@@ -172,7 +202,10 @@ describe('Readings as a table', () => {
 			expect(reading.type).toBe('pinyin');
 			return slots[index];
 		};
-		render(Readings, { props: { readings: hang, language: 'zh', lang: 'zh', word: '行', audioFor }, context: signedOut() });
+		render(Readings, {
+			props: { readings: hang, language: 'zh', lang: 'zh', word: '行', audioFor },
+			context: signedOut()
+		});
 		const [pinyin, zhuyin] = rows();
 		const buttons = within(pinyin).getAllByRole('button');
 		expect(buttons.map((b) => [b.getAttribute('aria-label'), b.dataset.clips, b.dataset.lang])).toEqual([

@@ -48,7 +48,11 @@
 		error = '';
 		try {
 			const p = invitePayload(Number(maxUses), Number(expiry), note);
-			const out = await createGroupInvite(groupId, { maxUses: p.maxUses, expiresInDays: Number(expiry), note: p.note });
+			const out = await createGroupInvite(groupId, {
+				maxUses: p.maxUses,
+				expiresInDays: Number(expiry),
+				note: p.note
+			});
 			created = {
 				join: inviteLink(location.origin, out.joinPath),
 				register: out.registerPath ? inviteLink(location.origin, out.registerPath) : null
@@ -92,12 +96,30 @@
 {#if created}
 	<Section title={t('admin.invites.newLink')}>
 		<p class="quiet">{t('admin.invites.shownOnce')}</p>
-		<Field label={t('groups.invites.joinLink')} readonly value={created.join} onfocus={(e) => e.currentTarget.select()}>
-			{#snippet end()}<IconButton icon="copy" label={t('groups.invites.copyJoin')} onclick={() => copy('join', created!.join)} />{/snippet}
+		<Field
+			label={t('groups.invites.joinLink')}
+			readonly
+			value={created.join}
+			onfocus={(e) => e.currentTarget.select()}
+		>
+			{#snippet end()}<IconButton
+					icon="copy"
+					label={t('groups.invites.copyJoin')}
+					onclick={() => copy('join', created!.join)}
+				/>{/snippet}
 		</Field>
 		{#if created.register}
-			<Field label={t('groups.invites.registerLink')} readonly value={created.register} onfocus={(e) => e.currentTarget.select()}>
-				{#snippet end()}<IconButton icon="copy" label={t('groups.invites.copyRegister')} onclick={() => copy('register', created!.register!)} />{/snippet}
+			<Field
+				label={t('groups.invites.registerLink')}
+				readonly
+				value={created.register}
+				onfocus={(e) => e.currentTarget.select()}
+			>
+				{#snippet end()}<IconButton
+						icon="copy"
+						label={t('groups.invites.copyRegister')}
+						onclick={() => copy('register', created!.register!)}
+					/>{/snippet}
 			</Field>
 		{:else}
 			<p class="quiet">{t('groups.invites.noNewAccounts')}</p>
@@ -109,9 +131,22 @@
 
 <Section title={t('admin.invites.create')}>
 	<form class="make" onsubmit={create}>
-		<Stepper label={t('admin.invites.uses.label')} bind:value={maxUses} min={1} max={100} lessLabel={t('groups.invites.fewer')} moreLabel={t('groups.invites.more')} />
-		<InlineChoice label={t('admin.invites.expires')} bind:value={expiry}
-			options={GROUP_INVITE_DAYS.map((d) => ({ value: String(d), label: t('admin.invites.expiry.days', { count: d }) }))} />
+		<Stepper
+			label={t('admin.invites.uses.label')}
+			bind:value={maxUses}
+			min={1}
+			max={100}
+			lessLabel={t('groups.invites.fewer')}
+			moreLabel={t('groups.invites.more')}
+		/>
+		<InlineChoice
+			label={t('admin.invites.expires')}
+			bind:value={expiry}
+			options={GROUP_INVITE_DAYS.map((d) => ({
+				value: String(d),
+				label: t('admin.invites.expiry.days', { count: d })
+			}))}
+		/>
 		<Field label={t('admin.invites.note')} bind:value={note} maxlength={100} autocomplete="off" />
 		<Button type="submit" variant="primary" wide {busy}>{t('admin.invites.create')}</Button>
 	</form>
@@ -123,9 +158,15 @@
 			<Row label={row.note} sub={`${row.uses} · ${row.expires}`} value={row.state}>
 				{#snippet trail()}
 					{#if row.canRevoke}
-						<Button variant="plain" tone="muted" disabled={busy} aria-label={t('admin.invites.revokeNamed', { note: row.note })} onclick={() => revoke(row.id)}
-							>{t('admin.invites.revoke')}</Button
+						<Button
+							variant="plain"
+							tone="muted"
+							disabled={busy}
+							aria-label={t('admin.invites.revokeNamed', { note: row.note })}
+							onclick={() => revoke(row.id)}
 						>
+							{t('admin.invites.revoke')}
+						</Button>
 					{/if}
 				{/snippet}
 			</Row>

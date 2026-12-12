@@ -45,7 +45,10 @@ func (st *restoreTx) clear() ([]int64, *keptRow, error) {
 	}
 	for rs.Next() {
 		var id int64
-		rs.Scan(&id)
+		if err := rs.Scan(&id); err != nil {
+			rs.Close()
+			return nil, nil, err
+		}
 		oldBooks = append(oldBooks, id)
 	}
 	if err := closeRows(rs); err != nil {

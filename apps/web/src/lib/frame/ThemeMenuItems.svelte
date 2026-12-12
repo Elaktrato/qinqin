@@ -48,11 +48,11 @@
 	<MenuItem separator />
 {/if}
 {#each choices as theme (theme.id)}
-	<MenuItem checked={theme.id === current.theme} onselect={() => pick(theme.id)}
-		><span class="swatch" aria-hidden="true" style:background={theme.colors.panel}
-			><i style:background={theme.accents[theme.defaultAccent]}></i></span
-		>{theme.name}</MenuItem
-	>
+	<MenuItem checked={theme.id === current.theme} onselect={() => pick(theme.id)}>
+		<span class="swatch" aria-hidden="true" style:background={theme.colors.panel}>
+			<i style:background={theme.accents[theme.defaultAccent]}></i>
+		</span>{theme.name}
+	</MenuItem>
 {/each}
 {#if choices.length > 0}<MenuItem separator />{/if}
 <MenuItem href="/settings?tab=appearance">{t('account.menu.themeSettings')}</MenuItem>

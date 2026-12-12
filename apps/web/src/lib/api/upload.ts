@@ -69,8 +69,7 @@ export function uploadWithProgress<T>(path: string, form: FormData | Blob, opts:
 				notifyErrorAnswer(err, sentAs);
 				reject(err);
 			});
-		xhr.onerror = () =>
-			finish(() => reject(new ApiError(0, t('common.upload.network'))));
+		xhr.onerror = () => finish(() => reject(new ApiError(0, t('common.upload.network'))));
 		xhr.onabort = () => finish(() => reject(abortError()));
 		xhr.send(form);
 	});

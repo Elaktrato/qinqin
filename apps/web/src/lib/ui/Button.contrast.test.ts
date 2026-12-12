@@ -103,7 +103,9 @@ it('the filled exceptions are offered accents of built-in themes, never a defaul
 	}
 });
 
-const cases = BUILTIN_THEMES.flatMap((theme) => accentChoices(theme).map((accent) => ({ id: `${theme.id}/${accent}`, theme, accent })));
+const cases = BUILTIN_THEMES.flatMap((theme) =>
+	accentChoices(theme).map((accent) => ({ id: `${theme.id}/${accent}`, theme, accent }))
+);
 
 describe.each(cases)('$id', ({ theme, accent }) => {
 	const vars = cssVariables(theme, derive(theme, accent));

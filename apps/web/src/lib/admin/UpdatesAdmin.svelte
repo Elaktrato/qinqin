@@ -56,9 +56,9 @@
 			<p class="hint">{t('admin.update.checkedAt', { when: formatDateTime(status.check.checkedAt) })}</p>
 		{/if}
 
-		<Button disabled={!canCheck(status, busy)} onclick={() => run(checkUpdateNow, t('admin.update.loadError'))}
-			>{busy ? t('admin.update.checking') : t('admin.update.checkNow')}</Button
-		>
+		<Button disabled={!canCheck(status, busy)} onclick={() => run(checkUpdateNow, t('admin.update.loadError'))}>
+			{busy ? t('admin.update.checking') : t('admin.update.checkNow')}
+		</Button>
 
 		{#if status.check.latest?.notes}
 			<SectionHeading text={t('admin.update.notes')} level={3} />
@@ -83,7 +83,8 @@
 		{#if saved}<p class="hint" role="status">{t('admin.update.saved')}</p>{/if}
 		<p class="hint">{t('admin.update.howTo')}</p>
 		<!-- Re-read after the release check changed: the target and what blocks it follow it. -->
-		{#key `${status.settings.enabled}|${status.check.checkedAt}|${status.check.latest?.version}`}<UpdateApply />{/key}
+		{#key `${status.settings.enabled}|${status.check.checkedAt}|${status.check.latest?.version}`}<UpdateApply
+			/>{/key}
 	{/if}
 </Section>
 

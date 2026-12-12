@@ -19,7 +19,8 @@ function fakeContext(state = 'suspended') {
 				buffer: null as AudioBuffer | null,
 				connect: () => undefined,
 				disconnect: () => undefined,
-				start: (at: number, from: number, length?: number) => started.push({ at, from, length, duration: node.buffer?.duration ?? 0 }),
+				start: (at: number, from: number, length?: number) =>
+					started.push({ at, from, length, duration: node.buffer?.duration ?? 0 }),
 				stop: () => stopped.push(1)
 			};
 			return node as unknown as AudioBufferSourceNode;
@@ -81,7 +82,10 @@ describe('the lined-up playback (#492)', () => {
 		await player.play(playPlan('model', 0, 8, 4), sources);
 		expect(f.ctx.resume).toHaveBeenCalledTimes(1);
 		const running = fakeContext('running');
-		await createSlidePlayer({ makeContext: () => running.ctx, audioSession: () => null }).play(playPlan('model', 0, 8, 4), sources);
+		await createSlidePlayer({ makeContext: () => running.ctx, audioSession: () => null }).play(
+			playPlan('model', 0, 8, 4),
+			sources
+		);
 		expect(running.ctx.resume).not.toHaveBeenCalled();
 	});
 

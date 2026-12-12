@@ -3,7 +3,13 @@
 // docs/contracts/auth/admin-reauth.json authSettings) goes through the admin confirm sheet with the administrator's
 // re-authentication. Cancelling redraws the controls from the stored settings (`shown`).
 import { errorText } from '#lib/api/apiErrors.ts';
-import { getAuthSettings, patchAuthSettings, type AuthSettings, type EmailPolicy, type Registration } from '#lib/api/adminSettings.ts';
+import {
+	getAuthSettings,
+	patchAuthSettings,
+	type AuthSettings,
+	type EmailPolicy,
+	type Registration
+} from '#lib/api/adminSettings.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
 import { settingsPatchNeedsReauth, type SettingsPatch } from './adminReauthRules';
@@ -21,7 +27,15 @@ const EMAIL_SAVED: Record<EmailPolicy, MessageKey> = {
 	required: 'admin.security.saved.email.required'
 };
 
-const PATCH_KEYS = ['registration', 'emailPolicy', 'mfaEnforced', 'emailCodeLogin', 'passwordMinLength', 'passwordMaxAgeDays', 'signOutOthers'] as const;
+const PATCH_KEYS = [
+	'registration',
+	'emailPolicy',
+	'mfaEnforced',
+	'emailCodeLogin',
+	'passwordMinLength',
+	'passwordMaxAgeDays',
+	'signOutOthers'
+] as const;
 
 /** The sentence after a change was saved. */
 export function savedText(patch: SettingsPatch): string {

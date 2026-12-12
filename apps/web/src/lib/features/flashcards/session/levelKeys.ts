@@ -8,7 +8,10 @@ import type { LevelItemsCache } from '#lib/context/caches.ts';
 import { loadLevelItems } from '../decks/systemDeckItems';
 import { levelDecks } from '../decks/systemDecks';
 
-export async function loadLevelKeys(cache: LevelItemsCache, scheme: Scheme): Promise<(entryId: number) => number | null> {
+export async function loadLevelKeys(
+	cache: LevelItemsCache,
+	scheme: Scheme
+): Promise<(entryId: number) => number | null> {
 	const decks = levelDecks([scheme], scheme.language);
 	const levels = await Promise.all(decks.map((deck) => loadLevelItems(cache, deck)));
 	const keys = new Map<number, number>();

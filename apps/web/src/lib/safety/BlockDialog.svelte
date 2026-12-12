@@ -10,7 +10,12 @@
 	import { Button, RadioList, Sheet, SwitchRow } from '#lib/ui/index.ts';
 	import { REASONS, reasonLabel } from './rules';
 
-	let { userId, name, groupId, onclose }: { userId: number; name: string; groupId?: number; onclose: (blocked: boolean) => void } = $props();
+	let {
+		userId,
+		name,
+		groupId,
+		onclose
+	}: { userId: number; name: string; groupId?: number; onclose: (blocked: boolean) => void } = $props();
 	let open = $state(true);
 	let alsoReport = $state(false);
 	let reason = $state('');
@@ -31,7 +36,13 @@
 		busy = true;
 		error = '';
 		try {
-			if (alsoReport) await sendReport({ target: { kind: 'user', id: userId }, reason, note: '', ...(groupId ? { groupId } : {}) });
+			if (alsoReport)
+				await sendReport({
+					target: { kind: 'user', id: userId },
+					reason,
+					note: '',
+					...(groupId ? { groupId } : {})
+				});
 			await blockPerson(userId);
 			finish(true);
 		} catch (err) {
@@ -41,7 +52,12 @@
 	}
 </script>
 
-<Sheet bind:open label={t('safety.block.title', { name })} title={t('safety.block.title', { name })} onclose={() => finish(false)}>
+<Sheet
+	bind:open
+	label={t('safety.block.title', { name })}
+	title={t('safety.block.title', { name })}
+	onclose={() => finish(false)}
+>
 	<form class="block" onsubmit={confirm}>
 		<ul class="what">
 			<li>{t('safety.block.what')}</li>
@@ -50,10 +66,16 @@
 		</ul>
 		<SwitchRow label={t('safety.block.alsoReport', { name })} bind:checked={alsoReport} />
 		{#if alsoReport}
-			<RadioList label={t('safety.report.reason')} bind:value={reason} options={REASONS.map((r) => ({ value: r, label: reasonLabel(r) }))} />
+			<RadioList
+				label={t('safety.report.reason')}
+				bind:value={reason}
+				options={REASONS.map((r) => ({ value: r, label: reasonLabel(r) }))}
+			/>
 		{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<Button type="submit" variant="primary" wide disabled={busy || (alsoReport && reason === '')} {busy}>{t('safety.block.confirm')}</Button>
+		<Button type="submit" variant="primary" wide disabled={busy || (alsoReport && reason === '')} {busy}>
+			{t('safety.block.confirm')}
+		</Button>
 	</form>
 </Sheet>
 

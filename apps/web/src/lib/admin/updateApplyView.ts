@@ -101,13 +101,7 @@ export interface ApplyForm {
 
 /** Whether "Update now" may be pressed; the server checks everything again. */
 export function canSubmit(s: ApplyStatus, f: ApplyForm): boolean {
-	return (
-		s.blocked === '' &&
-		s.target !== null &&
-		f.confirm &&
-		!f.busy &&
-		(s.backup.fresh || f.skipBackup)
-	);
+	return s.blocked === '' && s.target !== null && f.confirm && !f.busy && (s.backup.fresh || f.skipBackup);
 }
 
 function repoOf(image: ApplyStatus['image']): string {

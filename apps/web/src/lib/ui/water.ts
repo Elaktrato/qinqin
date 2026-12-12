@@ -99,7 +99,9 @@ export const RIPPLE_RING_MS = 1600;
 
 /** rippleDelays: one random start (whole ms, 0–3200) per day. */
 export function rippleDelays(n: number, random: Random = Math.random): number[] {
-	return Array.from({ length: Math.max(0, n) }, () => Math.min(RIPPLE_MAX_DELAY_MS, Math.max(0, Math.round(random() * RIPPLE_MAX_DELAY_MS))));
+	return Array.from({ length: Math.max(0, n) }, () =>
+		Math.min(RIPPLE_MAX_DELAY_MS, Math.max(0, Math.round(random() * RIPPLE_MAX_DELAY_MS)))
+	);
 }
 
 export interface RippleLook {
@@ -148,7 +150,9 @@ export function streamPath(points: readonly Point[]): string {
 }
 
 /** prefersReducedMotion: the device asks for less motion (false where it cannot be read). */
-export function prefersReducedMotion(win: Pick<Window, 'matchMedia'> | null | undefined = typeof window === 'undefined' ? null : window): boolean {
+export function prefersReducedMotion(
+	win: Pick<Window, 'matchMedia'> | null | undefined = typeof window === 'undefined' ? null : window
+): boolean {
 	try {
 		return typeof win?.matchMedia === 'function' && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	} catch {

@@ -2,8 +2,20 @@ import { describe, expect, it } from 'vitest';
 import type { SmtpSettings } from '#lib/api/adminSettings.ts';
 import { draftFrom, needsReentry, passwordNote, payloadFrom, portForMode, testFailure } from './smtpForm';
 
-const saved: SmtpSettings = { configured: true, host: 'mail.example.org', port: 587, tls: 'starttls', username: 'u', password: 'set',
-	fromAddress: 'q@example.org', fromName: 'qinqin', publicUrl: 'https://x.example.org', secret: 'ok', allowPrivate: false, updatedAt: 't' };
+const saved: SmtpSettings = {
+	configured: true,
+	host: 'mail.example.org',
+	port: 587,
+	tls: 'starttls',
+	username: 'u',
+	password: 'set',
+	fromAddress: 'q@example.org',
+	fromName: 'qinqin',
+	publicUrl: 'https://x.example.org',
+	secret: 'ok',
+	allowPrivate: false,
+	updatedAt: 't'
+};
 
 describe('smtpForm', () => {
 	it('never prefills the password and keeps it by default', () => {
@@ -34,7 +46,9 @@ describe('smtpForm', () => {
 		const d = draftFrom(saved);
 		expect(needsReentry(saved, d)).toBe(false);
 		expect(needsReentry(saved, { ...d, host: 'other.example.org' })).toBe(true);
-		expect(needsReentry(saved, { ...d, host: 'other.example.org', passwordChoice: 'replace', password: 'x' })).toBe(false);
+		expect(needsReentry(saved, { ...d, host: 'other.example.org', passwordChoice: 'replace', password: 'x' })).toBe(
+			false
+		);
 		expect(needsReentry({ ...saved, password: 'none' }, { ...d, host: 'o' })).toBe(false);
 		// reset links carry the public URL: a new one needs the password again too
 		expect(needsReentry(saved, { ...d, publicUrl: 'https://elsewhere.example.org' })).toBe(true);

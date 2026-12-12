@@ -17,12 +17,7 @@
 	import { aiErrorView, type AiErrorView } from './aiErrors';
 	import { anchorAnnotations, isOutdated, originalCounts } from './anchor';
 	import { requestReview } from './api';
-	import {
-		AUTOSAVE_MS,
-		MAX_REVIEW_CHARS,
-		codePoints,
-		journalEventDue
-	} from './entryDraft';
+	import { AUTOSAVE_MS, MAX_REVIEW_CHARS, codePoints, journalEventDue } from './entryDraft';
 	import {
 		ENTRY_MAX_CHARS,
 		aiButtonGate,
@@ -39,7 +34,7 @@
 	} from './editorLogic';
 	import { pollForReview } from './reviewPoll';
 	import { journalHref, newEntryHref } from './route';
-	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import {
 		deleteEntry,
 		getEntry,
@@ -126,12 +121,8 @@
 	let margin = $state<HTMLElement | null>(null);
 
 	const chars = $derived(codePoints(text));
-	const reviewGate = $derived(
-		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: true })
-	);
-	const ideasGate = $derived(
-		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: false })
-	);
+	const reviewGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: true }));
+	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: false }));
 	const anchoring = $derived(review ? anchorAnnotations(text, review.annotations, originals) : null);
 	const outdated = $derived(review ? isOutdated(text, review) : false);
 	const correctionsList = $derived(review && anchoring ? corrections(review, anchoring) : []);
@@ -155,7 +146,8 @@
 						ask: (body, signal) => askFollowup(ws, 'entry', id, body, signal),
 						mark: (annotationId, on) => markNotMistake(ws, 'entry', id, annotationId, on),
 						newTurnId: newUlid,
-						hideRomanisation: () => hidesRomanisation(romanisationsOf(language), (type) => romanisation.shows(type))
+						hideRomanisation: () =>
+							hidesRomanisation(romanisationsOf(language), (type) => romanisation.shows(type))
 					},
 					'entry',
 					id
@@ -166,7 +158,9 @@
 		return () => state.dispose();
 	});
 	const askContext = $derived<AskContext | undefined>(
-		followups ? { state: followups, textOf: () => text, available: aiAvailable, banner: aiBanner, providerNames } : undefined
+		followups
+			? { state: followups, textOf: () => text, available: aiAvailable, banner: aiBanner, providerNames }
+			: undefined
 	);
 	function touch(): void {
 		dirty = true;
@@ -193,7 +187,12 @@
 		dirty = false;
 		saveState = 'saving';
 		// The server refuses control characters and a title over its limit: send what it takes.
-		const snapshot: JournalEntry = { ...entry, title: entryTitle(title), text: plainText(text), date: date || entry.date };
+		const snapshot: JournalEntry = {
+			...entry,
+			title: entryTitle(title),
+			text: plainText(text),
+			date: date || entry.date
+		};
 		const textChanged = snapshot.text !== savedText;
 		try {
 			const saved = await saveEntry(ws, snapshot, opts);
@@ -477,14 +476,7 @@
 
 	onMount(() => {
 		void loadProviderNames(session.caches.providerNames).then((m) => (providerNames = m));
-		if (typeof matchMedia !== 'function') return;
-		const mq = matchMedia(PHONE_MEDIA_QUERY);
-		phone = mq.matches;
-		const change = (event: MediaQueryListEvent): void => {
-			phone = event.matches;
-		};
-		mq.addEventListener?.('change', change);
-		return () => mq.removeEventListener?.('change', change);
+		return followPhoneFrame((matches) => (phone = matches));
 	});
 </script>
 
@@ -513,9 +505,9 @@
 			<p class="error" role="alert">{t('journal.editor.loadFailed')}</p>
 			<Button variant="secondary" onclick={() => load(entryId)}>{t('journal.list.retry')}</Button>
 		{:else}
-			<h1 bind:this={heading} tabindex="-1" class="visually-hidden"
-				>{persisted ? t('journal.editor.entry') : t('journal.editor.new')}</h1
-			>
+			<h1 bind:this={heading} tabindex="-1" class="visually-hidden">
+				{persisted ? t('journal.editor.entry') : t('journal.editor.new')}
+			</h1>
 
 			{#if mode === 'edit'}
 				<form class="editor" onsubmit={(e) => e.preventDefault()}>
@@ -561,12 +553,14 @@
 						<p class="count over">{t('journal.editor.longest')}</p>
 					{/if}
 				</form>
-				<p class="foot" aria-live="polite">{saveStatusText(saveState)
-					? t('journal.editor.foot', {
-							count: formatNumber(chars),
-							status: saveState === 'error' ? saveError : saveStatusText(saveState)
-						})
-					: formatNumber(chars)}</p>
+				<p class="foot" aria-live="polite">
+					{saveStatusText(saveState)
+						? t('journal.editor.foot', {
+								count: formatNumber(chars),
+								status: saveState === 'error' ? saveError : saveStatusText(saveState)
+							})
+						: formatNumber(chars)}
+				</p>
 				{#if saveState === 'error'}
 					<Button variant="plain" onclick={() => void flush()}>{t('journal.editor.save')}</Button>
 				{/if}
@@ -608,11 +602,7 @@
 				{#if review && outdated}
 					<div class="outdated">
 						<p>{t('journal.editor.outdated')}</p>
-						<Button
-							variant="plain"
-							onclick={runReview}
-							disabled={reviewing || !reviewGate.enabled}
-						>
+						<Button variant="plain" onclick={runReview} disabled={reviewing || !reviewGate.enabled}>
 							{t('journal.editor.reviewAgain')}
 						</Button>
 						<Button variant="plain" onclick={showReview}>
@@ -624,7 +614,10 @@
 				<!-- #362 part 2 (JournalReview board): the review of the entry, its corrections in the text, the overall
 				     review under section headings, Edit and Review again as quiet text actions. -->
 				<h2 class="review-title" bind:this={reviewHeading} tabindex="-1">{t('journal.editor.review')}</h2>
-				<p class="meta">{formatDay(date, { dateStyle: 'full' })}{#if title.trim()} · <span lang={studyLanguage}>{title.trim()}</span>{/if}</p>
+				<p class="meta">
+					{formatDay(date, { dateStyle: 'full' })}{#if title.trim()}
+						· <span lang={studyLanguage}>{title.trim()}</span>{/if}
+				</p>
 				{#if outdated}
 					<div class="outdated">
 						<p>{t('journal.editor.outdated')}</p>
@@ -639,7 +632,13 @@
 					</div>
 				{/if}
 				{#if phone && sheetCorrections.length > 0}
-					<Button variant="plain" onclick={() => { openCorrection(sheetCorrections[0].annotation.id); correctionSheet = true; }}>
+					<Button
+						variant="plain"
+						onclick={() => {
+							openCorrection(sheetCorrections[0].annotation.id);
+							correctionSheet = true;
+						}}
+					>
 						{t('journal.sheet.open', { count: sheetCorrections.length })}
 					</Button>
 				{/if}
@@ -652,7 +651,7 @@
 					onopen={openCorrection}
 					studyLang={studyLanguage ?? language}
 				/>
-				<OverallReview {review} explanationLang={explanationLang} />
+				<OverallReview {review} {explanationLang} />
 				{#if followups}
 					<FollowupThread
 						state={followups}
@@ -708,7 +707,7 @@
 					gate={ideasGate}
 					onstart={startFromIdea}
 					studyLang={studyLanguage ?? language}
-					explanationLang={explanationLang}
+					{explanationLang}
 					ask={askContext}
 				/>
 			{:else}
@@ -721,7 +720,7 @@
 					gate={ideasGate}
 					onstart={startFromIdea}
 					studyLang={studyLanguage ?? language}
-					explanationLang={explanationLang}
+					{explanationLang}
 				/>
 			{/if}
 		</div>
@@ -758,7 +757,7 @@
 			gate={ideasGate}
 			onstart={startFromIdea}
 			studyLang={studyLanguage ?? language}
-			explanationLang={explanationLang}
+			{explanationLang}
 			ask={askContext}
 		/>
 	{/if}
@@ -773,7 +772,7 @@
 			gate={ideasGate}
 			onstart={startFromIdea}
 			studyLang={studyLanguage ?? language}
-			explanationLang={explanationLang}
+			{explanationLang}
 		/>
 	{/if}
 {/if}

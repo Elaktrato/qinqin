@@ -127,7 +127,9 @@ describe('HighlightList add', () => {
 	it('reloads once when the overlapped highlight is not known locally (another tab)', async () => {
 		let lists = 0;
 		const api = fakeApi({
-			list: vi.fn(async () => (++lists === 1 ? [hl(4)] : [hl(4), hl(12, { chapter: 1, paragraph: 2, start: 2, end: 4 })])),
+			list: vi.fn(async () =>
+				++lists === 1 ? [hl(4)] : [hl(4), hl(12, { chapter: 1, paragraph: 2, start: 2, end: 4 })]
+			),
 			add: vi.fn(async () => Promise.reject(new HighlightOverlapError('already highlighted', 12)))
 		});
 		const list = await loaded(api);
@@ -180,7 +182,9 @@ describe('HighlightList add', () => {
 		expect(await list.add(body)).toEqual({ ok: false, existingId: 4, available: true });
 		expect(api.add).not.toHaveBeenCalled();
 		// The same range in another chapter is not an overlap.
-		const other = await loaded(fakeApi({ list: vi.fn(async () => [hl(4, { chapter: 0, paragraph: 2, start: 3, end: 5 })]) }));
+		const other = await loaded(
+			fakeApi({ list: vi.fn(async () => [hl(4, { chapter: 0, paragraph: 2, start: 3, end: 5 })]) })
+		);
 		expect((await other.add(body)).ok).toBe(true);
 	});
 
@@ -189,9 +193,7 @@ describe('HighlightList add', () => {
 		const list = await loaded(api);
 		await list.add(body);
 		expect(list.items).toEqual([]);
-		expect(list.error).toBe(
-			'This book already has the most highlights allowed (2000). Delete one to add another.'
-		);
+		expect(list.error).toBe('This book already has the most highlights allowed (2000). Delete one to add another.');
 	});
 
 	it('does nothing before the list is loaded', async () => {
@@ -279,7 +281,6 @@ describe('HighlightList update and remove', () => {
 		expect(list.items).toEqual([]);
 		expect(list.error).toBe('This highlight no longer exists.');
 	});
-
 
 	it('drops an update result that arrives after switching books', async () => {
 		const pending = deferred<Highlight>();

@@ -79,9 +79,9 @@ import { deleteAiSentence } from '#lib/api/examples.ts';
 // The session's event log (record 0009): its methods, faked on the class.
 let record!: MockInstance<EventLog['record']>;
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 	vi.spyOn(EventLog.prototype, 'onChange').mockImplementation((() => () => {}) as never);
-	record = vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	record = vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -159,33 +159,48 @@ describe('EntryView', () => {
 	});
 });
 
-
 describe('EntryView after an edit', () => {
 	it('names the new written form through ontitle', async () => {
 		setUrl('/entry/5?edit=1');
 		getEntryMock.mockResolvedValue(entry());
 		const titles: string[] = [];
-		render(EntryView, { props: { entryId: 5, recordView: false, ontitle: (w: string) => titles.push(w) }, context: ctx.context });
+		render(EntryView, {
+			props: { entryId: 5, recordView: false, ontitle: (w: string) => titles.push(w) },
+			context: ctx.context
+		});
 		await fireEvent.click(await screen.findByRole('button', { name: 'Save entry' }));
 		expect(titles).toContain('勤勉');
 	});
 });
-
 
 describe('the entry header and main column (#104)', () => {
 	it('shows the word large, its variant with a label, readings, chips and the actions', async () => {
 		getEntryMock.mockResolvedValue(
 			entry({
 				written: '发',
-				forms: [{ text: '发', flags: [] }, { text: '發', flags: ['trad'] }],
+				forms: [
+					{ text: '发', flags: [] },
+					{ text: '發', flags: ['trad'] }
+				],
 				variants: [
-					{ id: 7, language: 'zh', kind: 'character', written: '發', readings: [], attrs: {}, radicalId: null }
+					{
+						id: 7,
+						language: 'zh',
+						kind: 'character',
+						written: '發',
+						readings: [],
+						attrs: {},
+						radicalId: null
+					}
 				],
 				readings: [{ type: 'pinyin', value: 'fā', plain: 'fa', ord: 0 }],
 				badges: [{ schemeId: 1, schemeName: 'HSK', levelName: '5', derived: false }]
 			})
 		);
-		const { container } = render(EntryView, { props: { entryId: 5, headingLevel: 1, recordView: false }, context: ctx.context });
+		const { container } = render(EntryView, {
+			props: { entryId: 5, headingLevel: 1, recordView: false },
+			context: ctx.context
+		});
 		await screen.findByRole('heading', { level: 1, name: '发' });
 		const header = container.querySelector('header')!;
 		const variant = within(header).getByRole('link', { name: /發.*traditional/ });
@@ -201,7 +216,16 @@ describe('the entry header and main column (#104)', () => {
 	it('puts meanings before examples before related', async () => {
 		getEntryMock.mockResolvedValue(
 			entry({
-				senses: [{ dictionaryId: 1, dictionaryName: 'CEDICT', packId: 'c', license: '', attribution: '', gloss: 'diligent' }],
+				senses: [
+					{
+						dictionaryId: 1,
+						dictionaryName: 'CEDICT',
+						packId: 'c',
+						license: '',
+						attribution: '',
+						gloss: 'diligent'
+					}
+				],
 				senseGroups: [
 					{
 						dictionaryId: 1,
@@ -229,7 +253,6 @@ describe('the entry header and main column (#104)', () => {
 	});
 });
 
-
 describe('a word stroke picker (#104)', () => {
 	it('names each picker button after the character it shows', async () => {
 		getEntryMock.mockResolvedValue(
@@ -245,7 +268,6 @@ describe('a word stroke picker (#104)', () => {
 		expect(screen.getByRole('button', { name: 'Show the strokes of 奋' })).toBeTruthy();
 	});
 });
-
 
 describe("a word's characters (#104)", () => {
 	it('shows the reading in its reading lang, the gloss in the gloss lang and only the known meta parts', async () => {
@@ -286,7 +308,6 @@ describe("a word's characters (#104)", () => {
 	});
 });
 
-
 describe('entry extras and the not-found state (#104)', () => {
 	it('refreshes the In N decks chip after an add', async () => {
 		let cards: unknown[] = [];
@@ -302,7 +323,13 @@ describe('entry extras and the not-found state (#104)', () => {
 	});
 
 	it('names the look-alikes of a character, each a link to its search (#228)', async () => {
-		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '未', readings: [{ type: 'pinyin', value: 'wèi', plain: 'wei4', ord: 0 }] }));
+		getEntryMock.mockResolvedValue(
+			entry({
+				kind: 'character',
+				written: '未',
+				readings: [{ type: 'pinyin', value: 'wèi', plain: 'wei4', ord: 0 }]
+			})
+		);
 		render(EntryView, { props: { entryId: 5 }, context: ctx.context });
 		const heading = await screen.findByRole('heading', { name: 'Easily confused with' });
 		const link = within(heading.closest('section')!).getByRole('link', { name: '末' });
@@ -319,12 +346,15 @@ describe('entry extras and the not-found state (#104)', () => {
 
 	it('renders the not-found state at the given heading level and links back to the search URL', async () => {
 		getEntryMock.mockRejectedValue(new ApiError(404, 'not found'));
-		render(EntryView, { props: {
-			entryId: 999,
-			headingLevel: 2,
-			recordView: false,
-			backHref: '/search?q=qin&kind=word'
-		}, context: ctx.context });
+		render(EntryView, {
+			props: {
+				entryId: 999,
+				headingLevel: 2,
+				recordView: false,
+				backHref: '/search?q=qin&kind=word'
+			},
+			context: ctx.context
+		});
 		const heading = await screen.findByRole('heading', { level: 2, name: 'Entry not found' });
 		expect(heading.tagName).toBe('H2');
 		expect(screen.getByRole('link', { name: 'Back to search' }).getAttribute('href')).toBe(
@@ -332,7 +362,6 @@ describe('entry extras and the not-found state (#104)', () => {
 		);
 	});
 });
-
 
 describe('entry a11y names (#104)', () => {
 	it('names the Choose a deck icon button and gives it a tooltip', async () => {
@@ -356,7 +385,16 @@ describe('kept AI examples on the entry', () => {
 
 	it('keeps the focus in the examples after a delete', async () => {
 		const ai = { provider: 'anthropic', model: 'm' };
-		const sentence = (id: number, hanzi: string) => ({ id, entryId: 5, sourcePack: '', userId: 1, hanzi, pinyin: '', translation: 't', ai });
+		const sentence = (id: number, hanzi: string) => ({
+			id,
+			entryId: 5,
+			sourcePack: '',
+			userId: 1,
+			hanzi,
+			pinyin: '',
+			translation: 't',
+			ai
+		});
 		getEntryMock.mockResolvedValue(entry({ sentences: [sentence(1, '勤奋一。'), sentence(2, '勤奋二。')] }));
 		render(EntryView, { props: { entryId: 5 }, context: ctx.context });
 		const first = (await screen.findAllByRole('button', { name: 'Delete' }))[0];
@@ -384,9 +422,19 @@ describe('hidden romanisation on the entry page (#284)', () => {
 					{ type: 'bopomofo', value: 'ㄑㄧㄣˊ ㄈㄣˋ', plain: 'ㄑㄧㄣˊ ㄈㄣˋ', ord: 1 }
 				],
 				characters: [
-					{ id: 6, written: '勤', reading: { type: 'pinyin', value: 'qín' }, gloss: 'diligent', radical: null, strokes: 13, levels: [] }
+					{
+						id: 6,
+						written: '勤',
+						reading: { type: 'pinyin', value: 'qín' },
+						gloss: 'diligent',
+						radical: null,
+						strokes: 13,
+						levels: []
+					}
 				],
-				sentences: [{ id: 3, hanzi: '他很勤奋。', pinyin: 'tā hěn qínfèn.', translation: 'He is diligent.' } as never]
+				sentences: [
+					{ id: 3, hanzi: '他很勤奋。', pinyin: 'tā hěn qínfèn.', translation: 'He is diligent.' } as never
+				]
 			})
 		);
 		const { container } = render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
@@ -410,14 +458,34 @@ describe('hidden romanisation on the entry page (#284)', () => {
 // their Word Salad cards go too, in each workspace of the entry's language.
 describe('removing a saved sentence', () => {
 	const own = { id: 3, entryId: 5, sourcePack: '', userId: 1, hanzi: '他很勤奋。', pinyin: '', translation: '' };
-	const pack = { id: 2, entryId: 5, sourcePack: 'sample', userId: null, hanzi: '勤奋好。', pinyin: '', translation: '' };
+	const pack = {
+		id: 2,
+		entryId: 5,
+		sourcePack: 'sample',
+		userId: null,
+		hanzi: '勤奋好。',
+		pinyin: '',
+		translation: ''
+	};
 	beforeEach(() => {
 		const zh = { id: 1, language: 'zh', name: 'zh' };
-		ctx.session.workspaces.set({ list: [zh, { id: 2, language: 'ja', name: 'ja' }] as never, current: zh as never });
+		ctx.session.workspaces.set({
+			list: [zh, { id: 2, language: 'ja', name: 'ja' }] as never,
+			current: zh as never
+		});
 		vi.mocked(getStudyData).mockImplementation((async () => ({
 			decks: [],
 			known: [],
-			cards: [{ id: 's3', kind: 'sentence', entryId: 5, sentenceId: 3, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' }]
+			cards: [
+				{
+					id: 's3',
+					kind: 'sentence',
+					entryId: 5,
+					sentenceId: 3,
+					deckIds: ['general'],
+					createdAt: '2026-11-01T00:00:00Z'
+				}
+			]
 		})) as never);
 	});
 
@@ -442,7 +510,11 @@ describe('removing a saved sentence', () => {
 		expect(buttons).toHaveLength(1);
 		await fireEvent.click(buttons[0]);
 		await screen.findByText('Added a Read the sentence card.');
-		expect(addCard).toHaveBeenCalledWith(expect.anything(), 1, 5, { kind: 'read', sentenceId: 3, deckIds: ['general'] });
+		expect(addCard).toHaveBeenCalledWith(expect.anything(), 1, 5, {
+			kind: 'read',
+			sentenceId: 3,
+			deckIds: ['general']
+		});
 	});
 
 	it('the translation of an own sentence is typed on the page (#184); a pack sentence keeps plain text', async () => {
@@ -473,16 +545,18 @@ describe('the Entry and Character boards (#361)', () => {
 	it('tags the entry in the library order: level, frequency, kind, then your decks', async () => {
 		vi.mocked(getEntryRanks).mockResolvedValue({ pack: null, ranks: [{ id: 5, rank: 812 }] } as never);
 		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [] } as never);
-		getEntryMock.mockResolvedValue(entry({ badges: [{ schemeId: 1, schemeName: 'HSK', levelName: '5', derived: false }] }));
+		getEntryMock.mockResolvedValue(
+			entry({ badges: [{ schemeId: 1, schemeName: 'HSK', levelName: '5', derived: false }] })
+		);
 		const { container } = render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
 		await screen.findByRole('heading', { level: 1, name: '勤奋' });
 		const header = container.querySelector('header')!;
 		await waitFor(() =>
-			expect(within(within(header).getByRole('list', { name: 'Tags' })).getAllByRole('listitem').map((li) => li.textContent?.trim())).toEqual([
-				'HSK 5',
-				'812 in frequency',
-				'Word'
-			])
+			expect(
+				within(within(header).getByRole('list', { name: 'Tags' }))
+					.getAllByRole('listitem')
+					.map((li) => li.textContent?.trim())
+			).toEqual(['HSK 5', '812 in frequency', 'Word'])
 		);
 	});
 

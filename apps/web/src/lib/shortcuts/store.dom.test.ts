@@ -5,7 +5,10 @@ const press = (key: string, extra: Partial<KeyboardEventInit> = {}) => new Keybo
 
 describe('ShortcutStore', () => {
 	it('uses the defaults until a row is loaded, then the learner’s keys', async () => {
-		const store = new ShortcutStore({ loadRow: async () => ({ version: 1, keys: { 'study.grade.1': 'J' } }), saveRow: async () => {} });
+		const store = new ShortcutStore({
+			loadRow: async () => ({ version: 1, keys: { 'study.grade.1': 'J' } }),
+			saveRow: async () => {}
+		});
 		expect(store.matches('study.grade.1', press('1'))).toBe(true);
 		await store.setUser(7);
 		expect(store.matches('study.grade.1', press('1'))).toBe(false);
@@ -16,7 +19,10 @@ describe('ShortcutStore', () => {
 	});
 
 	it('keeps the defaults when the row can’t be read', async () => {
-		const store = new ShortcutStore({ loadRow: async () => Promise.reject(new Error('offline')), saveRow: async () => {} });
+		const store = new ShortcutStore({
+			loadRow: async () => Promise.reject(new Error('offline')),
+			saveRow: async () => {}
+		});
 		await store.setUser(7);
 		expect(store.keysOf('reader.bookmark')).toEqual(['B']);
 	});
@@ -30,7 +36,10 @@ describe('ShortcutStore', () => {
 		stored = { version: 1, keys: { 'reader.bookmark': 'M', 'study.play': 'K' } };
 		const result = await store.remap('study.grade.1', 'J');
 		expect(result.ok).toBe(true);
-		expect(stored).toEqual({ version: 1, keys: { 'reader.bookmark': 'M', 'study.play': 'K', 'study.grade.1': 'J' } });
+		expect(stored).toEqual({
+			version: 1,
+			keys: { 'reader.bookmark': 'M', 'study.play': 'K', 'study.grade.1': 'J' }
+		});
 		expect(store.keysOf('study.play')).toEqual(['K']);
 	});
 
@@ -43,7 +52,10 @@ describe('ShortcutStore', () => {
 	});
 
 	it('a failed write rejects and keeps the keys', async () => {
-		const store = new ShortcutStore({ loadRow: async () => null, saveRow: async () => Promise.reject(new Error('500')) });
+		const store = new ShortcutStore({
+			loadRow: async () => null,
+			saveRow: async () => Promise.reject(new Error('500'))
+		});
 		await store.setUser(7);
 		await expect(store.remap('study.grade.1', 'J')).rejects.toThrow();
 		expect(store.keysOf('study.grade.1')).toEqual(['1']);

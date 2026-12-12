@@ -253,7 +253,10 @@ func Plan(ctx context.Context, db *sql.DB, a *Archive, userID int64) (Report, *M
 		var ids []int64
 		for rs.Next() {
 			var id int64
-			rs.Scan(&id)
+			if err := rs.Scan(&id); err != nil {
+				rs.Close()
+				return rep, nil, err
+			}
 			ids = append(ids, id)
 		}
 		rs.Close()

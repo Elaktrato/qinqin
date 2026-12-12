@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/admin-reauth.json';
 
-vi.mock('./client', async (importOriginal) => ({ ...(await importOriginal<typeof import('./client')>()), api: vi.fn() }));
+vi.mock('./client', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./client')>()),
+	api: vi.fn()
+}));
 
 import { api } from './client';
 import { removeLanguage } from './adminLanguages';

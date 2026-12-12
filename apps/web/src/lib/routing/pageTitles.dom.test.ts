@@ -1,5 +1,4 @@
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
@@ -19,7 +18,7 @@ import Home from '../../routes/+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 afterEach(() => {

@@ -74,18 +74,20 @@
 			{#each rows as row (row.type)}
 				<tr data-type={row.type}>
 					{#if row.label !== null}<th scope="row">{row.label}</th>{/if}
-					<td colspan={row.label === null ? 2 : undefined}
-						>{#each row.values as { reading, index }, i (`${reading.ord}:${index}`)}<span class="value"
-								><span class="reading" class:romanised={isRomanised(row.type)} lang={row.lang}
-									><ToneText type={row.type} value={reading.value} /></span
-								>{#if audioFor && row.type === 'pinyin'}<PlayButton
+					<td colspan={row.label === null ? 2 : undefined}>
+						{#each row.values as { reading, index }, i (`${reading.ord}:${index}`)}<span class="value">
+								<span class="reading" class:romanised={isRomanised(row.type)} lang={row.lang}>
+									<ToneText type={row.type} value={reading.value} />
+								</span>{#if audioFor && row.type === 'pinyin'}<PlayButton
 										clips={audioFor(reading, index) ?? []}
 										{lang}
 										{deviceVoice}
 										label={word ? `${word} (${reading.value})` : reading.value}
-									/>{/if}</span
-							>{#if i < row.values.length - 1}<span class="sep" lang={row.lang}>{row.separator}</span>{/if}{/each}</td
-					>
+									/>{/if}
+							</span>{#if i < row.values.length - 1}<span class="sep" lang={row.lang}>
+									{row.separator}
+								</span>{/if}{/each}
+					</td>
 				</tr>
 			{/each}
 		</tbody>

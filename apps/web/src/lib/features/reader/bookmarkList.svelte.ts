@@ -200,9 +200,7 @@ const NON_TEXT_INPUTS = new Set([
  * textarea, contenteditable). Checkboxes, buttons and closed selects do
  * not, so `b` still works after ticking Furigana or picking a chapter.
  */
-export function isTextEntry(
-	el: { tagName: string; type?: string; isContentEditable?: boolean } | null
-): boolean {
+export function isTextEntry(el: { tagName: string; type?: string; isContentEditable?: boolean } | null): boolean {
 	if (!el) return false;
 	if (el.isContentEditable) return true;
 	const tag = el.tagName.toUpperCase();

@@ -93,12 +93,15 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 		});
 		await context.exposeBinding('__qqCspViolation', (_source, line: string) => void cspViolations.push(line));
 		await context.addInitScript(() => {
-			const report = (window as unknown as { __qqCspViolation: (line: string) => Promise<void> }).__qqCspViolation;
+			const report = (window as unknown as { __qqCspViolation: (line: string) => Promise<void> })
+				.__qqCspViolation;
 			window.addEventListener(
 				'securitypolicyviolation',
 				(e) => {
 					const where = e.sourceFile ? ` (${e.sourceFile}:${e.lineNumber})` : '';
-					void report(`${e.effectiveDirective} refused ${e.blockedURI || 'inline'} on ${location.pathname}${where} ${e.sample}`.trim());
+					void report(
+						`${e.effectiveDirective} refused ${e.blockedURI || 'inline'} on ${location.pathname}${where} ${e.sample}`.trim()
+					);
 				},
 				true
 			);

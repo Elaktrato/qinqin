@@ -8,7 +8,13 @@
 	import { resetRequest } from '#lib/api/mfa.ts';
 	import { readFragment } from '#lib/account/fragment.ts';
 	import { stepFor } from '#lib/account/loginFlow.ts';
-	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import {
+		DEFAULT_POLICY,
+		confirmProblem,
+		loadPasswordPolicy,
+		passwordProblem,
+		type PasswordPolicy
+	} from '#lib/account/passwordRules.ts';
 	import PasswordRules from '#lib/account/PasswordRules.svelte';
 	import { Button, Field, Icon, PasswordField } from '#lib/ui/index.ts';
 	import AuthScreen from '#lib/account/AuthScreen.svelte';
@@ -135,9 +141,9 @@
 			<PasswordField label={t('auth.reset.repeat')} autocomplete="new-password" bind:value={confirm} required />
 			<p class="hint">{t('auth.reset.signsOut')}</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<Button type="submit" variant="primary" wide busy={busy}
-				>{busy ? t('auth.reset.saving') : t('auth.reset.submit')}</Button
-			>
+			<Button type="submit" variant="primary" wide {busy}>
+				{busy ? t('auth.reset.saving') : t('auth.reset.submit')}
+			</Button>
 		</form>
 	</AuthScreen>
 {:else if mailReset}
@@ -166,9 +172,9 @@
 					required
 				/>
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
-				<Button type="submit" variant="primary" wide busy={busy}
-					>{busy ? t('auth.emailLogin.sending') : t('auth.reset.send')}</Button
-				>
+				<Button type="submit" variant="primary" wide {busy}>
+					{busy ? t('auth.emailLogin.sending') : t('auth.reset.send')}
+				</Button>
 			</form>
 		{/if}
 	</AuthScreen>

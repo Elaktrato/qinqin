@@ -8,7 +8,11 @@ import type { sourceRect } from './avatarCrop';
 export const OUTPUT_PX = 512;
 
 /** cropToBlob draws `rect` of `picture` at OUTPUT_PX × OUTPUT_PX and encodes it as PNG. */
-export function cropToBlob(picture: CanvasImageSource, rect: ReturnType<typeof sourceRect>, doc: Document = document): Promise<Blob> {
+export function cropToBlob(
+	picture: CanvasImageSource,
+	rect: ReturnType<typeof sourceRect>,
+	doc: Document = document
+): Promise<Blob> {
 	const canvas = doc.createElement('canvas');
 	canvas.width = canvas.height = OUTPUT_PX;
 	const ctx = canvas.getContext('2d');
@@ -17,6 +21,9 @@ export function cropToBlob(picture: CanvasImageSource, rect: ReturnType<typeof s
 	ctx.imageSmoothingQuality = 'high';
 	ctx.drawImage(picture, rect.sx, rect.sy, rect.size, rect.size, 0, 0, OUTPUT_PX, OUTPUT_PX);
 	return new Promise((resolve, reject) =>
-		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('avatar: the canvas gave no picture'))), 'image/png')
+		canvas.toBlob(
+			(blob) => (blob ? resolve(blob) : reject(new Error('avatar: the canvas gave no picture'))),
+			'image/png'
+		)
 	);
 }

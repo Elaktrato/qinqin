@@ -18,10 +18,7 @@ vi.mock('#lib/features/flashcards/decks/deckStats.ts', async (importOriginal) =>
 	const actual = await importOriginal<typeof import('#lib/features/flashcards/decks/deckStats.ts')>();
 	return { ...actual, deckNumbers: vi.fn(actual.deckNumbers) };
 });
-import {
-	deckNumbers,
-	STATS_WINDOW_DAYS as DECK_WINDOW_DAYS
-} from '#lib/features/flashcards/decks/deckStats.ts';
+import { deckNumbers, STATS_WINDOW_DAYS as DECK_WINDOW_DAYS } from '#lib/features/flashcards/decks/deckStats.ts';
 import { reviewsPerDay, STATS_WINDOW_DAYS, summaryNumbers, type SummaryInput } from './summary';
 
 interface FixtureCard {
@@ -111,9 +108,7 @@ describe('summaryNumbers, every contract case', () => {
 		expect(got.studiedSeconds).toBeCloseTo(c.expect.studiedSeconds, 10);
 
 		const series = reviewsPerDay(input);
-		const nonEmpty = series
-			.filter((day) => day.count > 0)
-			.map((day): [string, number] => [day.day, day.count]);
+		const nonEmpty = series.filter((day) => day.count > 0).map((day): [string, number] => [day.day, day.count]);
 		expect(nonEmpty).toEqual(c.expect.reviewsPerDay);
 		expect(series).toHaveLength(30);
 		expect(series[29]).toEqual({ day: today, count: series[29].count, today: true });
@@ -128,7 +123,13 @@ describe('summaryNumbers', () => {
 		const day = input.day;
 		const today = day.today(input.now);
 		const run = (id: string, ws: number, date: string): GrammarRun => {
-			const r = parseGrammarRun({ id, workspaceId: ws, ts: `${date}T12:00:00Z`, type: 'grammar', payload: grammarPayload('p', 'a', 1, 1) });
+			const r = parseGrammarRun({
+				id,
+				workspaceId: ws,
+				ts: `${date}T12:00:00Z`,
+				type: 'grammar',
+				payload: grammarPayload('p', 'a', 1, 1)
+			});
 			if (r === null) throw new Error('no run');
 			return r;
 		};
@@ -136,34 +137,69 @@ describe('summaryNumbers', () => {
 		expect(base).toBe(0);
 		const own = [run('g1', input.workspaceId, addDays(today, -1)), run('g2', input.workspaceId, today)];
 		expect(summaryNumbers({ ...input, reviews: [], vacation: [], grammarRuns: own }).streak).toBe(2);
-		expect(summaryNumbers({ ...input, reviews: [], vacation: [], grammarRuns: [run('g3', input.workspaceId + 1, today)] }).streak).toBe(0);
+		expect(
+			summaryNumbers({
+				...input,
+				reviews: [],
+				vacation: [],
+				grammarRuns: [run('g3', input.workspaceId + 1, today)]
+			}).streak
+		).toBe(0);
 	});
 
 	it('counts a drill answer day in the streak, of this workspace only', () => {
 		const input = inputOf(cases[0]);
 		const today = input.day.today(input.now);
 		const answer = (id: string, ws: number, date: string): DrillAnswer => {
-			const a = parseDrillAnswer({ id, workspaceId: ws, ts: `${date}T12:00:00Z`, type: 'drill.tone-pairs', payload: drillPayload('3-4', 'produce', 1) });
+			const a = parseDrillAnswer({
+				id,
+				workspaceId: ws,
+				ts: `${date}T12:00:00Z`,
+				type: 'drill.tone-pairs',
+				payload: drillPayload('3-4', 'produce', 1)
+			});
 			if (a === null) throw new Error('no answer');
 			return a;
 		};
 		const own = [answer('d1', input.workspaceId, addDays(today, -1)), answer('d2', input.workspaceId, today)];
 		expect(summaryNumbers({ ...input, reviews: [], vacation: [], drillAnswers: own }).streak).toBe(2);
-		expect(summaryNumbers({ ...input, reviews: [], vacation: [], drillAnswers: [answer('d3', input.workspaceId + 1, today)] }).streak).toBe(0);
+		expect(
+			summaryNumbers({
+				...input,
+				reviews: [],
+				vacation: [],
+				drillAnswers: [answer('d3', input.workspaceId + 1, today)]
+			}).streak
+		).toBe(0);
 	});
 
 	it('counts a course step day in the streak, of this workspace only (#225)', () => {
 		const input = inputOf(cases[0]);
 		const today = input.day.today(input.now);
 		const step = (id: string, ws: number, date: string): CourseStep => {
-			const payload = { kind: 'lesson-finished', course: 'c', unit: 'u', lesson: 'words-1', score: 1, total: 1, words: [] };
+			const payload = {
+				kind: 'lesson-finished',
+				course: 'c',
+				unit: 'u',
+				lesson: 'words-1',
+				score: 1,
+				total: 1,
+				words: []
+			};
 			const s = courseStepOf({ id, workspaceId: ws, ts: `${date}T12:00:00Z`, type: 'course', payload });
 			if (s === null) throw new Error('no step');
 			return s;
 		};
 		const own = [step('k1', input.workspaceId, addDays(today, -1)), step('k2', input.workspaceId, today)];
 		expect(summaryNumbers({ ...input, reviews: [], vacation: [], courseSteps: own }).streak).toBe(2);
-		expect(summaryNumbers({ ...input, reviews: [], vacation: [], courseSteps: [step('k3', input.workspaceId + 1, today)] }).streak).toBe(0);
+		expect(
+			summaryNumbers({
+				...input,
+				reviews: [],
+				vacation: [],
+				courseSteps: [step('k3', input.workspaceId + 1, today)]
+			}).streak
+		).toBe(0);
 	});
 
 	it('uses the decks page’s 30-day window, one constant for both', () => {

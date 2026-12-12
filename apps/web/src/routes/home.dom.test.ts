@@ -1,7 +1,5 @@
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
-const SHARED_DAY = studyDayOf([]);
 import { EventLog } from '#lib/events/index.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
@@ -81,7 +79,12 @@ describe('home milestones', () => {
 	it('shows the card for the log families above the widgets', async () => {
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(cardHeading()).toBeTruthy());
-		expect(loadMilestones).toHaveBeenCalledWith(expect.anything(), 1, { scope: 'home', language: 'zh', states: expect.anything(), hiddenAt: null });
+		expect(loadMilestones).toHaveBeenCalledWith(expect.anything(), 1, {
+			scope: 'home',
+			language: 'zh',
+			states: expect.anything(),
+			hiddenAt: null
+		});
 		expect(screen.getByText(/^100 reviews, reached/)).toBeTruthy();
 	});
 
@@ -134,12 +137,19 @@ describe('home milestones', () => {
 
 	it('a workspace switch reloads and drops the stale answer', async () => {
 		const first = deferred<MilestonesView>();
-		vi.mocked(loadMilestones).mockReturnValueOnce(first.promise).mockResolvedValueOnce(milestones('from workspace 2'));
+		vi.mocked(loadMilestones)
+			.mockReturnValueOnce(first.promise)
+			.mockResolvedValueOnce(milestones('from workspace 2'));
 		render(Page, { context: ctx.context });
 		await tick();
 		select(2);
 		await waitFor(() => expect(screen.getByText(/^from workspace 2, reached/)).toBeTruthy());
-		expect(loadMilestones).toHaveBeenLastCalledWith(expect.anything(), 2, { scope: 'home', language: 'zh', states: expect.anything(), hiddenAt: null });
+		expect(loadMilestones).toHaveBeenLastCalledWith(expect.anything(), 2, {
+			scope: 'home',
+			language: 'zh',
+			states: expect.anything(),
+			hiddenAt: null
+		});
 		first.resolve(milestones('from workspace 1'));
 		await tick();
 		await Promise.resolve();
@@ -177,16 +187,16 @@ describe('home heading (#358 Main board)', () => {
 describe('home with a feature switched off', () => {
 	it('shows no widget of a switched-off feature', async () => {
 		const actual = await vi.importActual<typeof import('#lib/widgets/registry.ts')>('#lib/widgets/registry.ts');
-		vi.mocked(allWidgets).mockImplementation((states, language) =>
-			actual.allWidgets(states, language, [])
-		);
+		vi.mocked(allWidgets).mockImplementation((states, language) => actual.allWidgets(states, language, []));
 		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }], status: 'ready' });
 		const { unmount } = render(Page, { context: ctx.context });
 		await waitFor(() => expect(document.querySelector('[data-widget="flashcards-summary"]')).not.toBeNull());
 		unmount();
 		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: false }], status: 'ready' });
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(screen.getByText(/None of your home widgets is available in this workspace/)).toBeTruthy());
+		await waitFor(() =>
+			expect(screen.getByText(/None of your home widgets is available in this workspace/)).toBeTruthy()
+		);
 		expect(document.querySelector('[data-widget="flashcards-summary"]')).toBeNull();
 		// Edit mode on Home itself (#493), no longer a Settings screen.
 		expect(screen.getByRole('button', { name: 'Edit the home page' })).toBeTruthy();

@@ -25,7 +25,14 @@ const challenge = (methods: string[], emailHint: string | null = null) => ({
 });
 const err = (status: number, body: object) => new ApiError(status, JSON.stringify(body));
 const opts = (o: object = {}) =>
-	({ registration: 'closed', emailPolicy: 'off', passwordReset: false, emailCodeLogin: false, passwordMinLength: 10, ...o }) as never;
+	({
+		registration: 'closed',
+		emailPolicy: 'off',
+		passwordReset: false,
+		emailCodeLogin: false,
+		passwordMinLength: 10,
+		...o
+	}) as never;
 
 beforeEach(() => {
 	vi.mocked(getAuthOptions).mockResolvedValue(opts());
@@ -64,7 +71,9 @@ describe('two-step sign-in', () => {
 	it('submits the code and leaves the page to the layout guard on success', async () => {
 		await toSecondStep();
 		vi.mocked(completeMfa).mockResolvedValue({ kind: 'session' } as never);
-		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '123456' } });
+		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), {
+			target: { value: '123456' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await waitFor(() => expect(completeMfa).toHaveBeenCalledWith('chal_example', 'totp', '123456'));
 	});
@@ -73,9 +82,13 @@ describe('two-step sign-in', () => {
 		await toSecondStep();
 		const btn = screen.getByRole('button', { name: 'Continue' }) as HTMLButtonElement;
 		expect(btn.disabled).toBe(true);
-		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '12345' } });
+		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), {
+			target: { value: '12345' }
+		});
 		expect(btn.disabled).toBe(true);
-		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '123456' } });
+		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), {
+			target: { value: '123456' }
+		});
 		expect(btn.disabled).toBe(false);
 	});
 
@@ -94,7 +107,9 @@ describe('two-step sign-in', () => {
 	it('puts the attempts left in the error', async () => {
 		await toSecondStep();
 		vi.mocked(completeMfa).mockRejectedValue(err(401, { error: 'code_invalid', message: 'x', attemptsLeft: 3 }));
-		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '000000' } });
+		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), {
+			target: { value: '000000' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('That code is not right. 3 attempts left.');
 	});
@@ -102,7 +117,9 @@ describe('two-step sign-in', () => {
 	it('returns to step one with a sentence when the challenge is gone', async () => {
 		await toSecondStep();
 		vi.mocked(completeMfa).mockRejectedValue(err(401, { error: 'challenge_expired', message: 'x' }));
-		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '000000' } });
+		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), {
+			target: { value: '000000' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await screen.findByRole('heading', { name: 'Sign in' });
 		expect((await screen.findByRole('status')).textContent).toContain('Enter your details again');
@@ -129,7 +146,9 @@ describe('two-step sign-in', () => {
 		expect((screen.getByRole('button', { name: 'Send a new code' }) as HTMLButtonElement).disabled).toBe(true);
 		expect(document.querySelector('[aria-live="polite"]')).toBeTruthy();
 		await vi.advanceTimersByTimeAsync(61000);
-		await waitFor(() => expect((screen.getByRole('button', { name: 'Send a new code' }) as HTMLButtonElement).disabled).toBe(false));
+		await waitFor(() =>
+			expect((screen.getByRole('button', { name: 'Send a new code' }) as HTMLButtonElement).disabled).toBe(false)
+		);
 		expect(screen.getByText(/ask for a new code now/)).toBeTruthy();
 	});
 });
@@ -183,7 +202,13 @@ describe('sign-in by emailed code', () => {
 
 	it('shows the server sentence for a rate limit on the start', async () => {
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ emailCodeLogin: true }));
-		vi.mocked(emailLoginStart).mockRejectedValue(new ApiError(429, JSON.stringify({ error: 'rate_limited', message: 'Too many requests. Try again in 5 minutes.' }), 300));
+		vi.mocked(emailLoginStart).mockRejectedValue(
+			new ApiError(
+				429,
+				JSON.stringify({ error: 'rate_limited', message: 'Too many requests. Try again in 5 minutes.' }),
+				300
+			)
+		);
 		render(Page, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Email me a code' }));
 		await fireEvent.input(screen.getByLabelText('Username or email address'), { target: { value: 'owner' } });

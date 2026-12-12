@@ -30,7 +30,11 @@ describe('t', () => {
 	});
 
 	it('formats arguments and plurals with the active format locale', () => {
-		installCatalogue('xx', { 'test.due': '{n, plural, one {# card} other {# cards}}', 'test.hi': 'Hi {name}' }, 'de');
+		installCatalogue(
+			'xx',
+			{ 'test.due': '{n, plural, one {# card} other {# cards}}', 'test.hi': 'Hi {name}' },
+			'de'
+		);
 		expect(t(k('test.due'), { n: 1234 })).toBe('1.234 cards');
 		expect(t(k('test.hi'), { name: 'Li' })).toBe('Hi Li');
 		expect(getLanguage()).toBe('xx');

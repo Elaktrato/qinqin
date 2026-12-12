@@ -1,5 +1,4 @@
 import { StudyDays } from '#lib/time/studyDays.ts';
-import type { MockInstance } from 'vitest';
 import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
@@ -46,7 +45,16 @@ const item = (entryId: number, over: Partial<LookupItem> = {}): LookupItem => ({
 	...over
 });
 const base = (id: number, written: string): EntryBase =>
-	({ id, language: 'zh', kind: 'word', written, readings: [{ type: 'pinyin', value: `r${id}`, plain: '' }], attrs: {}, radicalId: null, glosses: [`gloss ${id}`] }) as unknown as EntryBase;
+	({
+		id,
+		language: 'zh',
+		kind: 'word',
+		written,
+		readings: [{ type: 'pinyin', value: `r${id}`, plain: '' }],
+		attrs: {},
+		radicalId: null,
+		glosses: [`gloss ${id}`]
+	}) as unknown as EntryBase;
 
 function data(items: LookupItem[], over: Partial<PageData> = {}, states: Record<number, LookupState> = {}): PageData {
 	const history: LookupHistory = { clearedAt: null, items, extra: {} };
@@ -74,7 +82,9 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 	const list = () => screen.findByRole('list', { name: 'Looked-up words' });
 
 	it('lists 50 words newest first and shows 50 more', async () => {
-		const items = Array.from({ length: 60 }, (_, i) => item(i + 1, { lastAt: new Date(Date.UTC(2026, 10, 15) - i * 60_000).toISOString() }));
+		const items = Array.from({ length: 60 }, (_, i) =>
+			item(i + 1, { lastAt: new Date(Date.UTC(2026, 10, 15) - i * 60_000).toISOString() })
+		);
 		vi.mocked(loadPage).mockResolvedValue(data(items));
 		render(Page, { context: ctx.context });
 		const words = await list();
@@ -94,11 +104,27 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 	});
 
 	it('a row is one checkbox named by the word, described by its meaning, where, how often, when and state; a link opens the entry', async () => {
-		vi.mocked(loadPage).mockResolvedValue(data([item(1, { count: 4, lastAt: '2026-11-03T09:00:00Z', books: [17], sources: { reader: 3, search: 1 } }), item(2)], {}, { 2: 'learning' }));
+		vi.mocked(loadPage).mockResolvedValue(
+			data(
+				[
+					item(1, {
+						count: 4,
+						lastAt: '2026-11-03T09:00:00Z',
+						books: [17],
+						sources: { reader: 3, search: 1 }
+					}),
+					item(2)
+				],
+				{},
+				{ 2: 'learning' }
+			)
+		);
 		const { container } = render(Page, { context: ctx.context });
 		const rows = within(await list()).getAllByRole('listitem');
 		const box = within(rows[0]).getByRole('checkbox', { name: '词1' });
-		const described = (box.getAttribute('aria-describedby') ?? '').split(' ').map((id) => container.querySelector(`[id="${id}"]`)?.textContent);
+		const described = (box.getAttribute('aria-describedby') ?? '')
+			.split(' ')
+			.map((id) => container.querySelector(`[id="${id}"]`)?.textContent);
 		expect(described).toEqual(['gloss 1', '《三体》 and search · ×4 · last 3 Nov', 'No card']);
 		expect(rows[1].textContent).toContain('In study');
 		expect(within(rows[0]).getByRole('link', { name: 'Open 词1' }).getAttribute('href')).toBe('/entry/1');
@@ -106,11 +132,17 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 
 	it('the when tabs: All first, Today and This week keep the recent words, an empty tab says so', async () => {
 		const now = new Date().toISOString();
-		vi.mocked(loadPage).mockResolvedValue(data([item(1, { lastAt: now }), item(2, { lastAt: '2020-01-01T09:00:00Z' })]));
+		vi.mocked(loadPage).mockResolvedValue(
+			data([item(1, { lastAt: now }), item(2, { lastAt: '2020-01-01T09:00:00Z' })])
+		);
 		render(Page, { context: ctx.context });
 		await list();
 		const tabs = screen.getByRole('tablist', { name: 'When' });
-		expect(within(tabs).getAllByRole('tab').map((t) => t.textContent)).toEqual(['Today', 'This week', 'All']);
+		expect(
+			within(tabs)
+				.getAllByRole('tab')
+				.map((t) => t.textContent)
+		).toEqual(['Today', 'This week', 'All']);
 		expect(within(tabs).getByRole('tab', { name: 'All' }).getAttribute('aria-selected')).toBe('true');
 		expect(within(await list()).getAllByRole('listitem')).toHaveLength(2);
 		await fireEvent.click(within(tabs).getByRole('tab', { name: 'Today' }));
@@ -139,7 +171,9 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 		const sheet = await screen.findByRole('dialog', { name: 'Add to a deck' });
 		await fireEvent.click(within(sheet).getByRole('radio', { name: 'HSK' }));
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Add to HSK' }));
-		await waitFor(() => expect(addEntries).toHaveBeenCalledWith(expect.anything(), 3, [1, 3], { id: 'd1', name: 'HSK' }));
+		await waitFor(() =>
+			expect(addEntries).toHaveBeenCalledWith(expect.anything(), 3, [1, 3], { id: 'd1', name: 'HSK' })
+		);
 		expect(await screen.findByText('Added 1 new card to HSK.')).toBeTruthy();
 		// Adding clears the selection and reloads the states.
 		await waitFor(() => expect(screen.queryByRole('button', { name: /to a deck/ })).toBeNull());
@@ -162,7 +196,11 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 
 	it('"Select the words you keep looking up" ticks the new words looked up three times or more', async () => {
 		vi.mocked(loadPage).mockResolvedValue(
-			data([item(1, { count: 5 }), item(2, { count: 3 }), item(3, { count: 2 }), item(4, { count: 9 })], {}, { 4: 'learning' })
+			data(
+				[item(1, { count: 5 }), item(2, { count: 3 }), item(3, { count: 2 }), item(4, { count: 9 })],
+				{},
+				{ 4: 'learning' }
+			)
 		);
 		render(Page, { context: ctx.context });
 		await list();
@@ -198,18 +236,28 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 
 	it('Clear asks first in a sheet; Cancel does nothing; Delete clears and shows the empty state', async () => {
 		vi.mocked(loadPage).mockResolvedValue(data([item(1)]));
-		vi.mocked(clearHistory).mockResolvedValue({ eventsDeleted: 2, history: { clearedAt: '2026-11-16T12:00:00Z', items: [], extra: {} } });
+		vi.mocked(clearHistory).mockResolvedValue({
+			eventsDeleted: 2,
+			history: { clearedAt: '2026-11-16T12:00:00Z', items: [], extra: {} }
+		});
 		render(Page, { context: ctx.context });
 		await list();
 		await fireEvent.click(screen.getByRole('button', { name: 'Clear history…' }));
 		let sheet = await screen.findByRole('dialog', { name: 'Clear the lookup history' });
-		expect(sheet.textContent).toContain('Delete the lookup history of Chinese, including old search records? This cannot be undone.');
+		expect(sheet.textContent).toContain(
+			'Delete the lookup history of Chinese, including old search records? This cannot be undone.'
+		);
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Cancel' }));
 		expect(clearHistory).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Clear history…' }));
 		sheet = await screen.findByRole('dialog', { name: 'Clear the lookup history' });
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Delete' }));
-		await waitFor(() => expect(clearHistory).toHaveBeenCalledWith(expect.anything(), 3, expect.any(Date), { invalidateEvents: expect.any(Function), onRepaired: expect.any(Function) }));
+		await waitFor(() =>
+			expect(clearHistory).toHaveBeenCalledWith(expect.anything(), 3, expect.any(Date), {
+				invalidateEvents: expect.any(Function),
+				onRepaired: expect.any(Function)
+			})
+		);
 		expect(await screen.findByText('No lookups yet')).toBeTruthy();
 	});
 
@@ -226,7 +274,9 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 	});
 
 	it('a failed load says so with Try again', async () => {
-		vi.mocked(loadPage).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(data([item(1)]));
+		vi.mocked(loadPage)
+			.mockRejectedValueOnce(new Error('offline'))
+			.mockResolvedValueOnce(data([item(1)]));
 		render(Page, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
 		expect(await list()).toBeTruthy();
@@ -243,7 +293,10 @@ describe('/lookups page (#72; the Lookups board, #361)', () => {
 	it('words and titles with markup render as text', async () => {
 		const evil = '<img src=x onerror=alert(1)>';
 		vi.mocked(loadPage).mockResolvedValue(
-			data([item(1, { books: [17] })], { bases: new Map([[1, base(1, evil)]]), books: new Map([[17, '<b>bold</b>']]) })
+			data([item(1, { books: [17] })], {
+				bases: new Map([[1, base(1, evil)]]),
+				books: new Map([[17, '<b>bold</b>']])
+			})
 		);
 		const { container } = render(Page, { context: ctx.context });
 		await list();

@@ -35,9 +35,7 @@
 
 	const aiAvailable = $derived(capabilities ? capabilities.ai.available : capError ? false : null);
 	const aiBanner = $derived(capabilities ? bannerOf(capabilities.ai) : null);
-	const ideasGate = $derived(
-		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars: 1, forReview: false })
-	);
+	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars: 1, forReview: false }));
 
 	let seq = 0;
 	$effect(() => {
@@ -50,14 +48,17 @@
 			.then((c) => {
 				if (mine === seq) capabilities = c;
 			})
-			.catch(() => getAiStatus().then(
-				(ai) => {
-					if (mine === seq) capabilities = { ai, ocr: { available: false, languageReady: false, language: '' } };
-				},
-				() => {
-					if (mine === seq) capError = true;
-				}
-			));
+			.catch(() =>
+				getAiStatus().then(
+					(ai) => {
+						if (mine === seq)
+							capabilities = { ai, ocr: { available: false, languageReady: false, language: '' } };
+					},
+					() => {
+						if (mine === seq) capError = true;
+					}
+				)
+			);
 	});
 
 	// An entry belongs to one workspace: switching the workspace in the
@@ -115,7 +116,11 @@
 		<JournalSettingsView {workspace} />
 	{:else if route.view === 'talk'}
 		{#key workspace.id}
-			<TalkPage workspaceId={workspace.id} gate={ideasGate} studyLang={studyLang(workspace.language) ?? workspace.language} />
+			<TalkPage
+				workspaceId={workspace.id}
+				gate={ideasGate}
+				studyLang={studyLang(workspace.language) ?? workspace.language}
+			/>
 		{/key}
 	{:else if route.view === 'conversation'}
 		{#key `${workspace.id}:${route.id}`}

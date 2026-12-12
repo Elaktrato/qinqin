@@ -3,7 +3,13 @@
 	// groups share with them, and the entries they share. Each opens /shared-journal/{id}.
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { seeShareNotices, shareNotices, sharedJournal, type ListedShare, type ShareNotice } from '#lib/api/journalShare.ts';
+	import {
+		seeShareNotices,
+		shareNotices,
+		sharedJournal,
+		type ListedShare,
+		type ShareNotice
+	} from '#lib/api/journalShare.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDay } from '#lib/i18n/format.ts';
 	import { Button, Face, PageHead, Row, SectionHeading, StateNote, Tabs } from '#lib/ui/index.ts';
@@ -77,7 +83,9 @@
 	{#if notices.length > 0}
 		<section aria-labelledby="notices-heading">
 			<SectionHeading id="notices-heading" text={t('journalShare.notices.heading')}>
-				{#snippet actions()}<Button variant="plain" disabled={busy} onclick={seeAll}>{t('journalShare.notices.seen')}</Button>{/snippet}
+				{#snippet actions()}<Button variant="plain" disabled={busy} onclick={seeAll}>
+						{t('journalShare.notices.seen')}
+					</Button>{/snippet}
 			</SectionHeading>
 			<ul class="list" aria-label={t('journalShare.notices.heading')}>
 				{#each notices as n (n.id)}

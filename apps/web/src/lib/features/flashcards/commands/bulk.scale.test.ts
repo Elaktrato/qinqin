@@ -4,7 +4,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
-import { WORKSPACE_ID, card, deck, isPush, itemsOf, jsonResponse, pluginRow, pushBodies, rawResponse, useStudyStoreMocks } from '#lib/testing/studyFetch.ts';
+import {
+	WORKSPACE_ID,
+	card,
+	deck,
+	isPush,
+	itemsOf,
+	jsonResponse,
+	pluginRow,
+	pushBodies,
+	rawResponse,
+	useStudyStoreMocks
+} from '#lib/testing/studyFetch.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
 import { bulkCards, bulkRestore } from './bulk';
 
@@ -18,7 +29,11 @@ const CARDS = 20_000;
 
 function serve(rows: StudyCard[]): void {
 	const listed = {
-		rows: [pluginRow('deck:deck-1', deck('deck-1', 'deck-1')), pluginRow('deck:deck-2', deck('deck-2', 'deck-2')), ...rows.map((row) => pluginRow(`card:${row.id}`, row))]
+		rows: [
+			pluginRow('deck:deck-1', deck('deck-1', 'deck-1')),
+			pluginRow('deck:deck-2', deck('deck-2', 'deck-2')),
+			...rows.map((row) => pluginRow(`card:${row.id}`, row))
+		]
 	};
 	vi.mocked(fetch).mockImplementation(async (input, init) => {
 		if (isPush(input, init)) {

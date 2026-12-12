@@ -47,7 +47,14 @@ export function cardFacts(reviews: readonly ReviewEvent[]): Map<string, CardFact
 		const again = grade === 1;
 		const a = acc.get(cardId);
 		if (a === undefined) {
-			acc.set(cardId, { firstMs: ms, firstId: review.id, firstAgain: again, lastMs: ms, reviews: 1, agains: again ? 1 : 0 });
+			acc.set(cardId, {
+				firstMs: ms,
+				firstId: review.id,
+				firstAgain: again,
+				lastMs: ms,
+				reviews: 1,
+				agains: again ? 1 : 0
+			});
 			continue;
 		}
 		a.reviews++;
@@ -60,6 +67,7 @@ export function cardFacts(reviews: readonly ReviewEvent[]): Map<string, CardFact
 		}
 	}
 	const out = new Map<string, CardFacts>();
-	for (const [id, a] of acc) out.set(id, { lastMs: a.lastMs, reviews: a.reviews, lapses: a.agains - (a.firstAgain ? 1 : 0) });
+	for (const [id, a] of acc)
+		out.set(id, { lastMs: a.lastMs, reviews: a.reviews, lapses: a.agains - (a.firstAgain ? 1 : 0) });
 	return out;
 }

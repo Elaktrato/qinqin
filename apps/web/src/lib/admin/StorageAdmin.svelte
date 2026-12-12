@@ -27,7 +27,17 @@
 	import StorageOrphans from './StorageOrphans.svelte';
 	import StorageQuotas from './StorageQuotas.svelte';
 	import ScopedDictionariesAdmin from './ScopedDictionariesAdmin.svelte';
-	import { canClearAIAudio, categoryRows, formatSize, groupRows, itemLine, packTitle, pollDelay, scanLine, userParts } from './storageView';
+	import {
+		canClearAIAudio,
+		categoryRows,
+		formatSize,
+		groupRows,
+		itemLine,
+		packTitle,
+		pollDelay,
+		scanLine,
+		userParts
+	} from './storageView';
 
 	const PAGE = 50;
 	const app = useApp();
@@ -108,7 +118,10 @@
 				failed: t('admin.storage.actionError'),
 				run: async (proof) => {
 					const r = await pruneSafetyExports(proof ?? { currentPassword: '' });
-					notice = r.files > 0 ? t('admin.storage.pruned', { count: r.files, size: formatSize(r.bytes) }) : t('admin.storage.prunedNone');
+					notice =
+						r.files > 0
+							? t('admin.storage.pruned', { count: r.files, size: formatSize(r.bytes) })
+							: t('admin.storage.prunedNone');
 					await load();
 				}
 			};
@@ -167,7 +180,9 @@
 {#if answer}
 	<div class="status">
 		<p aria-live="polite" data-testid="storage-scan">{scanLine(answer)}</p>
-		<Button variant="plain" disabled={busy || answer.scan.running} onclick={refresh}>{t('admin.storage.refresh')}</Button>
+		<Button variant="plain" disabled={busy || answer.scan.running} onclick={refresh}>
+			{t('admin.storage.refresh')}
+		</Button>
 	</div>
 {/if}
 <p role="status" class="notice">{notice}</p>
@@ -176,7 +191,12 @@
 	<div class="total">
 		<strong data-testid="storage-total">{formatSize(report.totalBytes)}</strong>
 		{#if report.disk}
-			<span>{t('admin.storage.diskFreeOf', { free: formatSize(report.disk.freeBytes), total: formatSize(report.disk.totalBytes) })}</span>
+			<span>
+				{t('admin.storage.diskFreeOf', {
+					free: formatSize(report.disk.freeBytes),
+					total: formatSize(report.disk.totalBytes)
+				})}
+			</span>
 		{/if}
 	</div>
 	<ul class="bars" data-testid="storage-categories">
@@ -184,7 +204,9 @@
 			<li>
 				<span class="name">{row.label}</span>
 				<span class="size">{row.size}</span>
-				<span class="bar" aria-hidden="true"><span style:width="{Math.max(row.share * 100, 0.5)}%"></span></span>
+				<span class="bar" aria-hidden="true">
+					<span style:width="{Math.max(row.share * 100, 0.5)}%"></span>
+				</span>
 			</li>
 		{/each}
 	</ul>
@@ -194,17 +216,31 @@
 		<ul class="rows" data-testid="storage-users">
 			{#each users as u (u.id)}
 				<li>
-					<Row label={u.username} sub={userParts(u).map((p) => `${p.label} ${p.size}`).join(' · ')} value={formatSize(u.totalBytes)} />
+					<Row
+						label={u.username}
+						sub={userParts(u)
+							.map((p) => `${p.label} ${p.size}`)
+							.join(' · ')}
+						value={formatSize(u.totalBytes)}
+					/>
 					{#if canClearAIAudio(u)}
-						<Button variant="plain" tone="danger" aria-label={t('admin.storage.clearNamed', { name: u.username })} disabled={busy} onclick={() => ask(`clear:${u.id}`)}
-							>{t('admin.storage.clearAIAudio')}</Button
+						<Button
+							variant="plain"
+							tone="danger"
+							aria-label={t('admin.storage.clearNamed', { name: u.username })}
+							disabled={busy}
+							onclick={() => ask(`clear:${u.id}`)}
 						>
+							{t('admin.storage.clearAIAudio')}
+						</Button>
 					{/if}
 				</li>
 			{/each}
 		</ul>
 		{#if allUsers === null && report.userCount > report.users.length}
-			<Button variant="plain" disabled={busy} onclick={showAll}>{t('admin.storage.showAll', { count: report.userCount })}</Button>
+			<Button variant="plain" disabled={busy} onclick={showAll}>
+				{t('admin.storage.showAll', { count: report.userCount })}
+			</Button>
 		{:else if allUsers !== null && allUsers.length < allTotal}
 			<Button variant="plain" disabled={busy} onclick={showAll}>{t('admin.storage.more')}</Button>
 		{/if}
@@ -245,13 +281,20 @@
 
 	<section aria-labelledby="storage-database">
 		<SectionHeading text={t('admin.storage.database')} id="storage-database" />
-		<p class="hint">{t('admin.storage.databaseFiles', { file: formatSize(report.database.fileBytes), wal: formatSize(report.database.walBytes) })}</p>
+		<p class="hint">
+			{t('admin.storage.databaseFiles', {
+				file: formatSize(report.database.fileBytes),
+				wal: formatSize(report.database.walBytes)
+			})}
+		</p>
 		<ul class="bars">
 			{#each groupRows(report.database.groups, report.database.pageBytes) as row (row.id)}
 				<li>
 					<span class="name">{row.label}</span>
 					<span class="size">{row.size}</span>
-					<span class="bar" aria-hidden="true"><span style:width="{Math.max(row.share * 100, 0.5)}%"></span></span>
+					<span class="bar" aria-hidden="true">
+						<span style:width="{Math.max(row.share * 100, 0.5)}%"></span>
+					</span>
 				</li>
 			{/each}
 		</ul>
@@ -260,7 +303,12 @@
 				<summary>{t('admin.storage.tables')}</summary>
 				<ul class="rows">
 					{#each report.database.tables as tb (tb.name)}
-						<li><Row label={tb.name} value={`${formatSize(tb.bytes)} · ${t('admin.storage.rows', { count: tb.rows })}`} /></li>
+						<li>
+							<Row
+								label={tb.name}
+								value={`${formatSize(tb.bytes)} · ${t('admin.storage.rows', { count: tb.rows })}`}
+							/>
+						</li>
 					{/each}
 				</ul>
 			</details>

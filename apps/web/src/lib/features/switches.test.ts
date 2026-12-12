@@ -2,14 +2,19 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/api/client.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/client.ts')>()), api: vi.fn() }));
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
+	api: vi.fn()
+}));
 
 import { api } from '#lib/api/client.ts';
 import { FeatureSwitches } from './switches.svelte';
 import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 import { coreFeatures, featureEnabled } from './index';
 
-const fixture = JSON.parse(readFileSync(resolve(__dirname, '../../../../../docs/contracts/features/switches.json'), 'utf8')) as {
+const fixture = JSON.parse(
+	readFileSync(resolve(__dirname, '../../../../../docs/contracts/features/switches.json'), 'utf8')
+) as {
 	features: string[];
 	list: unknown[];
 	reads: { name: string; list: unknown; enabled: Record<string, boolean> }[];
@@ -38,7 +43,7 @@ describe('docs/contracts/features/switches.json', () => {
 	});
 });
 
-describe('feature switches (the session\'s)', () => {
+describe("feature switches (the session's)", () => {
 	it('loads the list and becomes ready', async () => {
 		mocked.mockResolvedValue(fixture.list);
 		const pending = switches.load();
@@ -56,7 +61,9 @@ describe('feature switches (the session\'s)', () => {
 	});
 
 	it('saves one switch and reloads', async () => {
-		mocked.mockResolvedValueOnce({ id: 'journal', enabled: false, updatedAt: '2026-11-24T10:00:00Z' }).mockResolvedValueOnce([]);
+		mocked
+			.mockResolvedValueOnce({ id: 'journal', enabled: false, updatedAt: '2026-11-24T10:00:00Z' })
+			.mockResolvedValueOnce([]);
 		await switches.save('journal', false);
 		expect(mocked.mock.calls[0]).toEqual(['/api/features/journal', { method: 'PUT', body: { enabled: false } }]);
 		expect(mocked.mock.calls[1]).toEqual(['/api/features']);
@@ -75,7 +82,7 @@ describe('feature switches (the session\'s)', () => {
 
 /** A saved-copies reader answering every read with `read()` (#485). */
 function savedFrom(read: () => Promise<unknown>): Pick<SavedCopies, 'read'> {
-	return { read: <T,>() => read() as Promise<T | undefined> };
+	return { read: <T>() => read() as Promise<T | undefined> };
 }
 
 describe('feature switches: the saved copy first (#485)', () => {
@@ -85,7 +92,9 @@ describe('feature switches: the saved copy first (#485)', () => {
 		const saved = savedFrom(async () => [{ id: 'reader', enabled: false }]);
 		const s = new FeatureSwitches({ api, alive: () => true, saved });
 		const load = s.load();
-		await vi.waitFor(() => expect(value(s)).toEqual({ list: [{ id: 'reader', enabled: false, updatedAt: null }], status: 'ready' }));
+		await vi.waitFor(() =>
+			expect(value(s)).toEqual({ list: [{ id: 'reader', enabled: false, updatedAt: null }], status: 'ready' })
+		);
 		answer([{ id: 'reader', enabled: true }]);
 		await load;
 		expect(value(s)).toEqual({ list: [{ id: 'reader', enabled: true, updatedAt: null }], status: 'ready' });
@@ -100,7 +109,11 @@ describe('feature switches: the saved copy first (#485)', () => {
 	it('an answer that came first is never replaced by the saved copy', async () => {
 		mocked.mockResolvedValue([{ id: 'reader', enabled: true }]);
 		let give: (v: unknown) => void = () => undefined;
-		const s = new FeatureSwitches({ api, alive: () => true, saved: savedFrom(() => new Promise((resolve) => (give = resolve))) });
+		const s = new FeatureSwitches({
+			api,
+			alive: () => true,
+			saved: savedFrom(() => new Promise((resolve) => (give = resolve)))
+		});
 		await s.load();
 		give([{ id: 'reader', enabled: false }]);
 		await Promise.resolve();

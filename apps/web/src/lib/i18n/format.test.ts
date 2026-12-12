@@ -20,7 +20,7 @@ import en from './messages/en.json';
 afterEach(() => resetCatalogue());
 
 /** Intl uses narrow no-break spaces in some patterns; compare with plain spaces. */
-const plain = (s: string) => s.replace(/[  ]/g, ' ');
+const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ');
 const inLocale = (locale: string) => installCatalogue('en', en, locale);
 /** ICU versions differ in the spaces around a range dash. */
 const dash = (s: string) => s.replace(/\s*–\s*/gu, '–');
@@ -108,7 +108,9 @@ describe('learner days', () => {
 
 	it('an explicit locale overrides the format locale for one call', () => {
 		expect(formatNumber(100000, {}, 'de')).toBe('100.000');
-		expect(formatDay('2026-11-03', { day: 'numeric', month: 'long', year: 'numeric' }, 'en-GB')).toBe('3 November 2026');
+		expect(formatDay('2026-11-03', { day: 'numeric', month: 'long', year: 'numeric' }, 'en-GB')).toBe(
+			'3 November 2026'
+		);
 		expect(formatWeekday('2026-11-16', 'long', 'de')).toBe('Montag');
 		expect(formatNumber(100000)).toBe('100,000');
 	});

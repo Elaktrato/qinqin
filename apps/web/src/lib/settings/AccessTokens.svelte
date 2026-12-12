@@ -3,7 +3,13 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { listTokens, revokeAllTokens, revokeToken } from '#lib/api/tokens.ts';
-	import { DEFAULT_LIFETIME, soonCount, tokenRows, type TokenDto, type TokenLifetime } from '#lib/account/tokensView.ts';
+	import {
+		DEFAULT_LIFETIME,
+		soonCount,
+		tokenRows,
+		type TokenDto,
+		type TokenLifetime
+	} from '#lib/account/tokensView.ts';
 	import CreateTokenDialog from './CreateTokenDialog.svelte';
 	import { ActionPair, Button, ConfirmSheet, Row, Section } from '#lib/ui/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
@@ -93,7 +99,9 @@
 				<li>
 					<Row
 						label={row.name}
-						sub="{row.masked} · {row.scopeLabel} · {row.workspaceLabel} · {row.expiryText}{row.expiresSoon ? ` · ${t('settings.tokens.renewSoon')}` : ''}"
+						sub="{row.masked} · {row.scopeLabel} · {row.workspaceLabel} · {row.expiryText}{row.expiresSoon
+							? ` · ${t('settings.tokens.renewSoon')}`
+							: ''}"
 						value={row.lastUsedText}
 						tone={row.expiresSoon ? 'bad' : 'muted'}
 					>
@@ -103,8 +111,10 @@
 								tone="danger"
 								disabled={busy}
 								aria-label={t('settings.tokens.revokeNamed', { name: row.name })}
-								onclick={() => (confirmOne = row.id)}>{t('settings.tokens.revoke')}</Button
+								onclick={() => (confirmOne = row.id)}
 							>
+								{t('settings.tokens.revoke')}
+							</Button>
 						{/snippet}
 					</Row>
 				</li>
@@ -114,7 +124,9 @@
 	<Row label={t('settings.tokens.new')} onclick={() => (creating = true)} disabled={busy} />
 </Section>
 {#if rows.length > 0}
-	<ActionPair danger={{ label: t('settings.tokens.revokeAll'), disabled: busy, onclick: () => (confirmAll = true) }} />
+	<ActionPair
+		danger={{ label: t('settings.tokens.revokeAll'), disabled: busy, onclick: () => (confirmAll = true) }}
+	/>
 {/if}
 
 {#if confirmOneRow}

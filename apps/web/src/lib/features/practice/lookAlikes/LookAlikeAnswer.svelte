@@ -9,7 +9,13 @@
 	import type { LookAlikeSet, SetsFile } from './sets';
 	import LookAlikeGlyph from './LookAlikeGlyph.svelte';
 
-	let { set, file, language, asked, given }: { set: LookAlikeSet; file: SetsFile; language: string; asked: string; given: string } = $props();
+	let {
+		set,
+		file,
+		language,
+		asked,
+		given
+	}: { set: LookAlikeSet; file: SetsFile; language: string; asked: string; given: string } = $props();
 
 	const roman = useRomanisation();
 	const lang = $derived(studyLang(language));
@@ -20,18 +26,30 @@
 		{@const c = file.characters[member]}
 		{@const example = exampleOf(c, language, roman)}
 		<li class:asked={member === asked}>
-			<LookAlikeGlyph char={member} {lang} strokeLang={file.language} count={c.kind === 'kana' ? undefined : c.strokes} marks={set.marks[member] ?? []} />
+			<LookAlikeGlyph
+				char={member}
+				{lang}
+				strokeLang={file.language}
+				count={c.kind === 'kana' ? undefined : c.strokes}
+				marks={set.marks[member] ?? []}
+			/>
 			<div class="about">
 				<p class="head">
-					{#each soundsOf(c, roman) as sound, i (i)}<span class="sound" lang={sound.lang}>{sound.text}</span>{/each}
+					{#each soundsOf(c, roman) as sound, i (i)}<span class="sound" lang={sound.lang}>
+							{sound.text}
+						</span>{/each}
 					{#if meaningOf(c)}<span>{meaningOf(c)}</span>{/if}
 					{#if member === asked}<span class="tag">{t('practice.lookAlikes.asked')}</span>{/if}
-					{#if member === given && given !== asked}<span class="tag">{t('practice.lookAlikes.chosen')}</span>{/if}
+					{#if member === given && given !== asked}<span class="tag">
+							{t('practice.lookAlikes.chosen')}
+						</span>{/if}
 				</p>
 				<p class="note">{set.notes[member]}</p>
 				<p class="example">
 					<span lang={example.lang}>{example.word}</span>
-					{#each example.sounds as sound, i (i)}<span class="sound" lang={sound.lang}>{sound.text}</span>{/each}
+					{#each example.sounds as sound, i (i)}<span class="sound" lang={sound.lang}>
+							{sound.text}
+						</span>{/each}
 					<span>{example.meaning}</span>
 				</p>
 			</div>

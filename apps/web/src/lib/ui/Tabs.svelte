@@ -90,36 +90,40 @@
 
 {#if routes}
 	<div class="rail" class:scroll>
-	<nav class="tabs" class:fill class:scroll aria-label={label} bind:this={list}>
-		{#each tabs as tab (tab.id)}
-			<a
-				class="tab"
-				href={tab.href}
-				aria-current={tab.id === selected ? 'page' : undefined}
-				data-sveltekit-keepfocus
-				data-sveltekit-noscroll>{tab.label}</a
-			>
-		{/each}
-	</nav>
+		<nav class="tabs" class:fill class:scroll aria-label={label} bind:this={list}>
+			{#each tabs as tab (tab.id)}
+				<a
+					class="tab"
+					href={tab.href}
+					aria-current={tab.id === selected ? 'page' : undefined}
+					data-sveltekit-keepfocus
+					data-sveltekit-noscroll
+				>
+					{tab.label}
+				</a>
+			{/each}
+		</nav>
 	</div>
 {:else}
 	<div class="rail" class:scroll>
-	<div class="tabs" class:fill class:scroll role="tablist" aria-label={label} bind:this={list}>
-		{#each tabs as tab (tab.id)}
-			{@const on = tab.id === selected}
-			<button
-				type="button"
-				class="tab"
-				role="tab"
-				id={tabId(tab.id)}
-				aria-selected={on ? 'true' : 'false'}
-				aria-controls={on && panel ? panelId : undefined}
-				tabindex={on ? 0 : -1}
-				onclick={() => choose(tab.id, false)}
-				{onkeydown}>{tab.label}</button
-			>
-		{/each}
-	</div>
+		<div class="tabs" class:fill class:scroll role="tablist" aria-label={label} bind:this={list}>
+			{#each tabs as tab (tab.id)}
+				{@const on = tab.id === selected}
+				<button
+					type="button"
+					class="tab"
+					role="tab"
+					id={tabId(tab.id)}
+					aria-selected={on ? 'true' : 'false'}
+					aria-controls={on && panel ? panelId : undefined}
+					tabindex={on ? 0 : -1}
+					onclick={() => choose(tab.id, false)}
+					{onkeydown}
+				>
+					{tab.label}
+				</button>
+			{/each}
+		</div>
 	</div>
 	{#if panel}
 		<div class="panel" role="tabpanel" id={panelId} aria-labelledby={tabId(selected)} tabindex="0">

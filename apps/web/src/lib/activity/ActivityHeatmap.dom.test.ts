@@ -45,7 +45,14 @@ const empty = { from: '', to: '', timeZone: 'UTC', sources: [], cells: [] };
 
 beforeEach(() => {
 	vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [] });
-	vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+	vi.mocked(loadStudyHistory).mockResolvedValue({
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
+	});
 	vi.mocked(currentStudyDay).mockReturnValue(studyDay([]));
 	vi.mocked(onStudyDayChange).mockReturnValue(() => {});
 });
@@ -122,17 +129,32 @@ describe('ActivityHeatmap learner days', () => {
 describe('ActivityHeatmap vacation marks', () => {
 	it('hatches vacation days, says so in the tooltip and lists them for assistive tech', async () => {
 		const today = studyDay([]).today();
-		ctx.session.workspaces.set({ list: [{ id: 3, language: 'zh', name: 'zh' } as never], current: { id: 3, language: 'zh', name: 'zh' } as never });
+		ctx.session.workspaces.set({
+			list: [{ id: 3, language: 'zh', name: 'zh' } as never],
+			current: { id: 3, language: 'zh', name: 'zh' } as never
+		});
 		vi.mocked(getStudyData).mockResolvedValue({
 			decks: [],
 			cards: [],
-			vacations: [{ version: 1, id: 'A', start: today, end: today, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
+			vacations: [
+				{
+					version: 1,
+					id: 'A',
+					start: today,
+					end: today,
+					scope: 'all',
+					createdDay: today,
+					createdAt: `${today}T00:00:00Z`
+				}
+			]
 		});
 		vi.mocked(fetchActivity).mockResolvedValue({ from: today, to: today, timeZone: 'UTC', sources: [], cells: [] });
 		render(ActivityHeatmap, { context: ctx.context });
 		await waitFor(() => expect(document.querySelectorAll('.cell.vacation')).toHaveLength(1));
 		// Today is named in its text, not only ringed (#100).
-		expect(document.querySelector('.cell.vacation')?.getAttribute('title')).toBe(`${today}: no activity · On vacation · today`);
+		expect(document.querySelector('.cell.vacation')?.getAttribute('title')).toBe(
+			`${today}: no activity · On vacation · today`
+		);
 		const list = screen.getByRole('list', { name: 'Daily activity' });
 		expect(within(list).getAllByRole('listitem')).toHaveLength(1);
 	});
@@ -153,7 +175,9 @@ function withGoal(): string {
 		decks: [],
 		cards: [],
 		reviews: [],
-		merged: 0, grammarRuns: [], courseEvents: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: [],
 		goals: {
 			version: 1,
 			showStreak: true,
@@ -201,7 +225,9 @@ describe('ActivityHeatmap garden and flower stages', () => {
 		const list = await screen.findByRole('list', { name: 'Daily activity' });
 		// 61 goal days (60 back and today), each with a stage.
 		await waitFor(() => expect(within(list).getAllByRole('listitem')).toHaveLength(61));
-		const items = within(list).getAllByRole('listitem').map((li) => li.textContent ?? '');
+		const items = within(list)
+			.getAllByRole('listitem')
+			.map((li) => li.textContent ?? '');
 		expect(items.find((text) => text.startsWith(`${today}:`))).toContain('21 of 50 — Bud');
 		expect(items.find((text) => text.startsWith(`${addDays(today, -1)}:`))).toContain('60 of 50 — In bloom');
 		expect(items.find((text) => text.startsWith(`${addDays(today, -2)}:`))).toContain('0 of 50 — Nothing yet');
@@ -237,7 +263,9 @@ describe('ActivityHeatmap garden and flower stages', () => {
 		ctx.session.workspaces.set({ list: [WS, WS4], current: WS4 });
 		await waitFor(() => expect(loadStudyHistory).toHaveBeenLastCalledWith(expect.anything(), 4));
 		await waitFor(() => expect(within(list).getAllByRole('listitem')).toHaveLength(61));
-		const items = within(list).getAllByRole('listitem').map((li) => li.textContent ?? '');
+		const items = within(list)
+			.getAllByRole('listitem')
+			.map((li) => li.textContent ?? '');
 		expect(items.find((text) => text.startsWith(`${addDays(today, -2)}:`))).toContain('5 of 50 — ');
 	});
 
@@ -334,7 +362,9 @@ describe('ActivityHeatmap across midnight (#100 review)', () => {
 			'2026-11-16'
 		]);
 		expect(document.querySelectorAll('.grid .cell.today')).toHaveLength(1);
-		expect(document.querySelector('.grid .cell[data-day="2026-11-15"]')?.getAttribute('title')).not.toMatch(/today$/);
+		expect(document.querySelector('.grid .cell[data-day="2026-11-15"]')?.getAttribute('title')).not.toMatch(
+			/today$/
+		);
 	});
 
 	it('the week layout follows the new day too', async () => {

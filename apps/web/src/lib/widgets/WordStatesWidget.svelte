@@ -56,7 +56,14 @@
 			workspace,
 			async () => {
 				const data = await loadStudyHistory(session.study, workspace, { force });
-				return wordStateCounts(data.cards, data.reviews, data.decks, new Date(), activeWeights(data), contextForData(session.zone, data, workspace).clock);
+				return wordStateCounts(
+					data.cards,
+					data.reviews,
+					data.decks,
+					new Date(),
+					activeWeights(data),
+					contextForData(session.zone, data, workspace).clock
+				);
 			},
 			(err) => errorText(err, t('widgets.words.loadFailed'))
 		);
@@ -164,7 +171,9 @@
 					<tbody>
 						{#each result.decks as row (row.id)}
 							<tr>
-								<th scope="row"><a href={flashcardsHref({ view: 'deck', deckId: row.id })}>{row.name}</a></th>
+								<th scope="row">
+									<a href={flashcardsHref({ view: 'deck', deckId: row.id })}>{row.name}</a>
+								</th>
 								{#each WORD_STATES as item (item.state)}
 									<td class="num">{row.counts[item.state]}</td>
 								{/each}
@@ -258,7 +267,11 @@
 
 	/* A soft edge on the right while columns are hidden there. */
 	.table-wrap.more-right {
-		mask-image: linear-gradient(to right, currentColor calc(100% - 1.5rem), transparent); /* only the alpha counts */
+		mask-image: linear-gradient(
+			to right,
+			currentColor calc(100% - 1.5rem),
+			transparent
+		); /* only the alpha counts */
 	}
 
 	.scroll-hint {

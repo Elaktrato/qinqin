@@ -32,7 +32,9 @@ describe('aids/tones contract', () => {
 	it('pins the spectrum, the contrast bar and the contours', () => {
 		expect([...TONE_SPECTRUM]).toEqual(tonesFixture.spectrum);
 		expect(tonesFixture.minContrast).toBe(4.5);
-		expect(Object.fromEntries(Object.entries(TONE_CONTOURS).map(([k, v]) => [k, v.path]))).toEqual(tonesFixture.contours);
+		expect(Object.fromEntries(Object.entries(TONE_CONTOURS).map(([k, v]) => [k, v.path]))).toEqual(
+			tonesFixture.contours
+		);
 	});
 
 	for (const c of tonesFixture.segments) {
@@ -45,7 +47,8 @@ describe('aids/tones contract', () => {
 		it(`colours on ${c.colors.panel}/${c.colors.text}`, () => {
 			const got = toneColors(c.colors);
 			expect(got).toEqual(c.expect);
-			for (const color of got) expect(ratio(color, c.colors.panel)).toBeGreaterThanOrEqual(tonesFixture.minContrast);
+			for (const color of got)
+				expect(ratio(color, c.colors.panel)).toBeGreaterThanOrEqual(tonesFixture.minContrast);
 		});
 	}
 });

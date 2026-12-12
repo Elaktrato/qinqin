@@ -78,7 +78,9 @@ export function isRadical(n: number): boolean {
 /** radicalsListing is every radical whose character or forms include char, in number order. */
 export function radicalsListing(char: string): number[] {
 	return rows
-		.filter((r) => r.c === char || r.forms.all.includes(char) || r.forms.zh.includes(char) || r.forms.ja.includes(char))
+		.filter(
+			(r) => r.c === char || r.forms.all.includes(char) || r.forms.zh.includes(char) || r.forms.ja.includes(char)
+		)
 		.map((r) => r.n);
 }
 

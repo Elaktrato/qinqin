@@ -55,7 +55,9 @@ function workspaceCalls(): number {
 
 describe('isWorkspaceGone', () => {
 	it('is the API 404 for a workspace that no longer exists', () => {
-		expect(isWorkspaceGone(new ApiError(404, '{"error":"workspace_not_found","message":"No such workspace."}'))).toBe(true);
+		expect(
+			isWorkspaceGone(new ApiError(404, '{"error":"workspace_not_found","message":"No such workspace."}'))
+		).toBe(true);
 	});
 
 	it('is nothing else', () => {

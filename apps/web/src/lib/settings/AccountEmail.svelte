@@ -79,7 +79,9 @@
 {#if view.visible}
 	<Section title={t('settings.account.rows.email')} headingId="email">
 		<p class="hint">
-			{#if app.auth.user?.email}{t('settings.account.email.current', { email: app.auth.user.email })}{:else}{t('settings.account.email.none')}{/if}
+			{#if app.auth.user?.email}{t('settings.account.email.current', { email: app.auth.user.email })}{:else}{t(
+					'settings.account.email.none'
+				)}{/if}
 		</p>
 		{#if change && app.auth.user?.email}
 			<EmailChangePending
@@ -104,7 +106,9 @@
 			{:else}
 				<p class="hint">
 					{t('settings.account.email.unconfirmed')}
-					<Button variant="plain" onclick={() => (verifying = true)}>{t('settings.account.email.confirm')}</Button>
+					<Button variant="plain" onclick={() => (verifying = true)}>
+						{t('settings.account.email.confirm')}
+					</Button>
 				</p>
 			{/if}
 		{/if}
@@ -116,7 +120,13 @@
 			}}
 		>
 			<Field label={view.label} type="email" autocomplete="email" bind:value={draft} />
-			<Field label={t('account.field.yourPassword')} type="password" autocomplete="current-password" bind:value={password} required />
+			<Field
+				label={t('account.field.yourPassword')}
+				type="password"
+				autocomplete="current-password"
+				bind:value={password}
+				required
+			/>
 			{#if needsCode}
 				<Field
 					label={t(mfa?.totp ? 'settings.account.email.code' : 'settings.account.email.recoveryCode')}
@@ -131,9 +141,17 @@
 			<PasskeyConfirm disabled={busy || address === null} onconfirmed={(c) => save(address, c)} />
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<p class="ok" role="status">{done}</p>
-			<Button type="submit" variant="primary" wide disabled={busy || address === null}>{t('settings.account.email.save')}</Button>
+			<Button type="submit" variant="primary" wide disabled={busy || address === null}>
+				{t('settings.account.email.save')}
+			</Button>
 			{#if view.canClear}
-				<ActionPair danger={{ label: t('settings.account.email.remove'), disabled: busy || password === '', onclick: () => save(null) }} />
+				<ActionPair
+					danger={{
+						label: t('settings.account.email.remove'),
+						disabled: busy || password === '',
+						onclick: () => save(null)
+					}}
+				/>
 			{/if}
 		</form>
 	</Section>

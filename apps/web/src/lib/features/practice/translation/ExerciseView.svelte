@@ -87,11 +87,15 @@
 
 <ul class="tags" aria-label={t('practice.translation.tags')}>
 	<li><Tag tone="accent">{t('practice.translation.tag')}</Tag></li>
-	{#if (LEVELS as readonly string[]).includes(exercise.prompt.ai?.level ?? '')}<li><Tag>{levelLabel(exercise.prompt.ai!.level as Level)}</Tag></li>{/if}
+	{#if (LEVELS as readonly string[]).includes(exercise.prompt.ai?.level ?? '')}<li>
+			<Tag>{levelLabel(exercise.prompt.ai!.level as Level)}</Tag>
+		</li>{/if}
 </ul>
 <h1 class="prompt" lang={exercise.prompt.language || undefined}>{exercise.prompt.text}</h1>
 <PromptSourceLine prompt={exercise.prompt} />
-<p class="answer" lang={studyLang}><span class="visually-hidden">{t('practice.translation.yourAnswer')}: </span>{exercise.answer}</p>
+<p class="answer" lang={studyLang}>
+	<span class="visually-hidden">{t('practice.translation.yourAnswer')}: </span>{exercise.answer}
+</p>
 
 <section aria-labelledby="ex-feedback">
 	<SectionHeading id="ex-feedback" text={t('practice.translation.feedback')} />
@@ -105,14 +109,26 @@
 				{@const off = a.kind === 'mistake' && followups.isNotMistake(a.id)}
 				<li class="correction">
 					<p class="kind">
-						<span class="dot" data-shape={off ? 'dashed' : a.kind === 'suggestion' ? 'ring' : 'filled'} aria-hidden="true"></span>
-						{off ? t('journal.kind.notMistake') : a.kind === 'suggestion' ? t('journal.kind.suggestion') : t('journal.kind.mistake')}
+						<span
+							class="dot"
+							data-shape={off ? 'dashed' : a.kind === 'suggestion' ? 'ring' : 'filled'}
+							aria-hidden="true"
+						></span>
+						{off
+							? t('journal.kind.notMistake')
+							: a.kind === 'suggestion'
+								? t('journal.kind.suggestion')
+								: t('journal.kind.mistake')}
 						· {categoryLabel(a.category)}
 					</p>
 					<p class="fix">
-						<span class="visually-hidden">{t('journal.review.youWrote')} </span><s lang={studyLang}>{a.quote}</s>
+						<span class="visually-hidden">{t('journal.review.youWrote')} </span><s lang={studyLang}>
+							{a.quote}
+						</s>
 						<span aria-hidden="true">→</span>
-						<span class="visually-hidden">{t('journal.review.correction')} </span><b lang={studyLang}>{a.correction}</b>
+						<span class="visually-hidden">{t('journal.review.correction')} </span><b lang={studyLang}>
+							{a.correction}
+						</b>
 					</p>
 					{#if a.explanation}<p class="why" lang={explanationLang}>{a.explanation}</p>{/if}
 					<FollowupThread
@@ -154,13 +170,20 @@
 		{/each}
 	</ul>
 	{#if exercise.prompt.original}
-		<p class="original"><span class="muted">{t('practice.translation.original')}:</span> <span lang={studyLang}>{exercise.prompt.original}</span></p>
+		<p class="original">
+			<span class="muted">{t('practice.translation.original')}:</span>
+			<span lang={studyLang}>{exercise.prompt.original}</span>
+		</p>
 	{/if}
 </section>
 
 <div class="actions">
-	<Button variant="primary" wide href={practiceHref({ view: 'translate' })}>{t('practice.translation.another')}</Button>
-	<Button variant="plain" tone="danger" onclick={remove} disabled={deleting}>{t('practice.translation.delete')}</Button>
+	<Button variant="primary" wide href={practiceHref({ view: 'translate' })}>
+		{t('practice.translation.another')}
+	</Button>
+	<Button variant="plain" tone="danger" onclick={remove} disabled={deleting}>
+		{t('practice.translation.delete')}
+	</Button>
 </div>
 {#if deleteError}<p role="alert">{deleteError}</p>{/if}
 

@@ -29,7 +29,10 @@ beforeEach(() => {
 		vi.fn(async (input: unknown) => {
 			await gate;
 			const url = String(input);
-			if (url === '/api/workspaces') return Response.json([{ id: 7, language: 'zh', name: 'A', settings: {}, updatedAt: '2026-01-01T00:00:00Z' }]);
+			if (url === '/api/workspaces')
+				return Response.json([
+					{ id: 7, language: 'zh', name: 'A', settings: {}, updatedAt: '2026-01-01T00:00:00Z' }
+				]);
 			if (url === '/api/features') return Response.json([{ id: 'journal', enabled: true, updatedAt: null }]);
 			return new Response('{}', { status: 404 });
 		})
@@ -77,13 +80,40 @@ describe('a new session starts with empty content-keyed memos (#173, record 0009
 		const day = studyDay([]);
 		const now = Date.parse('2026-11-17T12:00:00Z');
 		const reviews = [
-			{ id: 'r1', workspaceId: 1, device: 'web', ts: '2026-11-16T10:00:00Z', type: 'review', payload: { cardId: 'c1', mode: 'vocab', grade: 3 } }
+			{
+				id: 'r1',
+				workspaceId: 1,
+				device: 'web',
+				ts: '2026-11-16T10:00:00Z',
+				type: 'review',
+				payload: { cardId: 'c1', mode: 'vocab', grade: 3 }
+			}
 		] as never[];
 		const cards = [{ id: 'c1', kind: 'vocab', entryId: 1, deckIds: ['general'], createdAt: 't' }] as never[];
 		const week = () =>
-			weekSummary(ctx.session.caches.weekPasses, { monday: '2026-11-16', now, day, workspaceId: 1, reviews, vacation: [], activity: { sources: [], cells: [] }, goals: null, mature: () => 0 } as never);
+			weekSummary(ctx.session.caches.weekPasses, {
+				monday: '2026-11-16',
+				now,
+				day,
+				workspaceId: 1,
+				reviews,
+				vacation: [],
+				activity: { sources: [], cells: [] },
+				goals: null,
+				mature: () => 0
+			} as never);
 		const reached = () =>
-			reachedFromLog(ctx.session.caches.reached, { reviews, events: [], cards, deckIds: new Set(['general']), day, vacation: [], now, families: new Set(['reviews'] as never[]), workspaceId: 1 } as never);
+			reachedFromLog(ctx.session.caches.reached, {
+				reviews,
+				events: [],
+				cards,
+				deckIds: new Set(['general']),
+				day,
+				vacation: [],
+				now,
+				families: new Set(['reviews'] as never[]),
+				workspaceId: 1
+			} as never);
 		const timelines = () => timelinesFor(ctx.session.caches.timelines, reviews, DEFAULT_W, IDENTITY_CLOCK);
 
 		const t1 = timelines();

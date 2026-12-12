@@ -59,7 +59,9 @@ export function targetRange(
 	unit: 'count' | 'seconds' | null
 ): { min: 1; max: number; unit: 'count' | 'minutes' } {
 	const minutes = metric === 'flashcards:studyTime' || (activityType(metric) !== null && unit === 'seconds');
-	return minutes ? { min: 1, max: MAX_MINUTES_TARGET, unit: 'minutes' } : { min: 1, max: MAX_COUNT_TARGET, unit: 'count' };
+	return minutes
+		? { min: 1, max: MAX_MINUTES_TARGET, unit: 'minutes' }
+		: { min: 1, max: MAX_COUNT_TARGET, unit: 'count' };
 }
 
 function validTarget(metric: GoalMetric, target: unknown): target is number {
@@ -139,10 +141,7 @@ export function goalOn(row: GoalsRow | null, day: string): Goal | null {
 export function metricsBetween(row: GoalsRow | null, from: string, to: string): GoalMetric[] {
 	if (row === null) return [];
 	const first = entryOn(row, from);
-	const entries = [
-		...(first === null ? [] : [first]),
-		...row.history.filter((e) => e.from > from && e.from <= to)
-	];
+	const entries = [...(first === null ? [] : [first]), ...row.history.filter((e) => e.from > from && e.from <= to)];
 	return [...new Set(entries.flatMap((e) => (e.metric === null ? [] : [e.metric])))];
 }
 
@@ -224,10 +223,7 @@ export interface DayGoal extends Goal {
 }
 
 export type GoalsEdit =
-	| { add: Goal; id: string }
-	| { set: Goal; id: string }
-	| { remove: string }
-	| { makePrimary: string };
+	{ add: Goal; id: string } | { set: Goal; id: string } | { remove: string } | { makePrimary: string };
 
 export type GoalsEditError = 'full' | 'duplicate' | 'unknown';
 

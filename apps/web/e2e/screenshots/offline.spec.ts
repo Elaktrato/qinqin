@@ -15,7 +15,13 @@
 
 import type { Locator, Page } from '@playwright/test';
 import { expect, seedRandom } from '../support/fixtures';
-import { keepDictionary, offlineCatalogueReady, prepareOffline, startOfflineDictionaryServer, useWorkspace } from '../support/offline';
+import {
+	keepDictionary,
+	offlineCatalogueReady,
+	prepareOffline,
+	startOfflineDictionaryServer,
+	useWorkspace
+} from '../support/offline';
 import { pointAt, tapAt } from '../support/pointer';
 import type { RunningServer } from '../support/server';
 import { addBook } from '../support/study';
@@ -66,7 +72,11 @@ async function expectOffline(page: Page): Promise<void> {
 
 /** Nothing in the lookup animates any more (the sheet's slide-in, the popup's own transitions). */
 async function settled(lookup: Locator): Promise<void> {
-	await expect.poll(() => lookup.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length)).toBe(0);
+	await expect
+		.poll(() =>
+			lookup.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length)
+		)
+		.toBe(0);
 }
 
 for (const width of Object.keys(WIDTHS) as Width[]) {

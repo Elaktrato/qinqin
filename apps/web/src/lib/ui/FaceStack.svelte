@@ -9,15 +9,20 @@
 	//   max     faces drawn (default 4)
 	import Face from './Face.svelte';
 
-	let { people, label, max = 4 }: { people: { name: string; picture?: string | null }[]; label: string; max?: number } =
-		$props();
+	let {
+		people,
+		label,
+		max = 4
+	}: { people: { name: string; picture?: string | null }[]; label: string; max?: number } = $props();
 
 	const shown = $derived(people.slice(0, max));
 	const more = $derived(Math.max(0, people.length - shown.length));
 </script>
 
 <span class="face-stack" role="img" aria-label={label}>
-	{#each shown as person, i (i)}<span class="slot"><Face name={person.name} picture={person.picture ?? null} size="xs" /></span>{/each}
+	{#each shown as person, i (i)}<span class="slot">
+			<Face name={person.name} picture={person.picture ?? null} size="xs" />
+		</span>{/each}
 	{#if more > 0}<span class="slot more" aria-hidden="true">+{more}</span>{/if}
 </span>
 

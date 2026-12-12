@@ -6,7 +6,9 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('#lib/api/characters.ts', () => ({ fetchCharacters: vi.fn(async () => ({ chars: [], count: 0 })) }));
-vi.mock('#lib/api/strokeShapes.ts', () => ({ fetchStrokeShapes: vi.fn(async () => ({ language: 'zh', candidates: { chars: ['好'] } })) }));
+vi.mock('#lib/api/strokeShapes.ts', () => ({
+	fetchStrokeShapes: vi.fn(async () => ({ language: 'zh', candidates: { chars: ['好'] } }))
+}));
 vi.mock('#lib/search/charStages.ts', () => ({ charStager: vi.fn(async () => () => new Map()) }));
 
 import Page from './+page.svelte';

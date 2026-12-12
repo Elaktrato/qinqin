@@ -7,14 +7,29 @@ import { studyDay as utcDay, type StudyDay } from '#lib/time/studyDay.ts';
 import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { isValidReview, sortedReviews } from '#lib/studycore/scheduler.ts';
 import { isSuspended } from '#lib/studycore/suspend.ts';
-import { OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
+import {
+	OPT_IN_KINDS,
+	type OptInKind,
+	type ReviewEvent,
+	type StudyCard,
+	type StudyCardKind
+} from '#lib/studycore/types.ts';
 
 export const COMPANION_PREFIX = 'companion:';
 
 export type CompanionKind = 'sentence' | 'writing' | 'tone' | OptInKind;
 
 /** Kind order; the opt-in kinds come last (reverse is preferred over cloze, cloze over listening, listening over dictation, dictation over speaking). */
-const COMPANION_KINDS: readonly CompanionKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking'];
+const COMPANION_KINDS: readonly CompanionKind[] = [
+	'sentence',
+	'writing',
+	'tone',
+	'reverse',
+	'cloze',
+	'listening',
+	'dictation',
+	'speaking'
+];
 
 /** A not-yet-created card of `kind` for a vocab card's entry. */
 export interface CompanionItem {
@@ -104,14 +119,8 @@ export function planCompanions({
 	const have = new Set(cards.filter((c) => c.kind !== 'vocab').map((c) => `${c.kind}:${c.entryId}`));
 	// A suspended vocab card is no companion source.
 	const sources = cards
-		.filter(
-			(card) =>
-				card.kind === 'vocab' && !isSuspended(card) && card.deckIds.some((id) => decks.has(id))
-		)
-		.sort(
-			(a, b) =>
-				createdAtMs(a) - createdAtMs(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
-		);
+		.filter((card) => card.kind === 'vocab' && !isSuspended(card) && card.deckIds.some((id) => decks.has(id)))
+		.sort((a, b) => createdAtMs(a) - createdAtMs(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
 	const day = studyDay ?? utcDay([]);
 	const today = day.today(now);

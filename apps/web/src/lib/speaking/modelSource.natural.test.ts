@@ -14,7 +14,13 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-const voiceAudio = (over: Partial<CardAudio> = {}): CardAudio => ({ clips: [], speakText: '故乡', lang: 'zh', deviceVoice: true, ...over });
+const voiceAudio = (over: Partial<CardAudio> = {}): CardAudio => ({
+	clips: [],
+	speakText: '故乡',
+	lang: 'zh',
+	deviceVoice: true,
+	...over
+});
 
 function naturalVoice(answer: string | null = 'blob:natural', may = true) {
 	const speak = vi.fn(async (_req: SpeakRequest) => answer);
@@ -35,8 +41,15 @@ const read = () => vi.fn(async (url: string) => new Blob([url]));
 
 describe('modelSources with the natural voice', () => {
 	it('after the AI voice and before the device voice', () => {
-		expect(modelSources({ clip: false, ai: true, natural: true, deviceAudio: true })).toEqual(['ai', 'natural', 'device']);
-		expect(modelSources({ clip: false, ai: false, natural: true, deviceAudio: true })).toEqual(['natural', 'device']);
+		expect(modelSources({ clip: false, ai: true, natural: true, deviceAudio: true })).toEqual([
+			'ai',
+			'natural',
+			'device'
+		]);
+		expect(modelSources({ clip: false, ai: false, natural: true, deviceAudio: true })).toEqual([
+			'natural',
+			'device'
+		]);
 		expect(modelSources({ clip: false, ai: false, natural: true, deviceAudio: false })).toEqual(['natural']);
 	});
 
@@ -71,7 +84,15 @@ describe('modelLoader with the natural voice', () => {
 
 	it('in a browser, where the device voice cannot be had as audio, the natural voice still gives a wave', async () => {
 		const { natural } = naturalVoice();
-		const load = modelLoader({ audio: voiceAudio(), clips: new ClipCache(), ai: null, natural, read: read(), canSynthesize: () => false, deviceReady: () => true });
+		const load = modelLoader({
+			audio: voiceAudio(),
+			clips: new ClipCache(),
+			ai: null,
+			natural,
+			read: read(),
+			canSynthesize: () => false,
+			deviceReady: () => true
+		});
 		expect(load).toBeDefined();
 		expect((await load?.())?.source).toBe('natural');
 	});
@@ -79,7 +100,14 @@ describe('modelLoader with the natural voice', () => {
 	it('the AI voice failing: the natural voice, and the AI voice’s notice does not promise the device voice', async () => {
 		const { natural } = naturalVoice();
 		const { ai, failed } = aiVoice(true);
-		const load = modelLoader({ audio: voiceAudio({ ai: true }), clips: new ClipCache(), ai, natural, read: read(), canSynthesize: () => false });
+		const load = modelLoader({
+			audio: voiceAudio({ ai: true }),
+			clips: new ClipCache(),
+			ai,
+			natural,
+			read: read(),
+			canSynthesize: () => false
+		});
 		expect((await load?.())?.source).toBe('natural');
 		expect(failed).toHaveBeenCalledWith(expect.any(Error), false);
 	});
@@ -87,7 +115,14 @@ describe('modelLoader with the natural voice', () => {
 	it('the AI voice answering: the natural voice is not asked', async () => {
 		const { natural, speak } = naturalVoice();
 		const { ai } = aiVoice(false);
-		const load = modelLoader({ audio: voiceAudio({ ai: true }), clips: new ClipCache(), ai, natural, read: read(), canSynthesize: () => false });
+		const load = modelLoader({
+			audio: voiceAudio({ ai: true }),
+			clips: new ClipCache(),
+			ai,
+			natural,
+			read: read(),
+			canSynthesize: () => false
+		});
 		expect((await load?.())?.source).toBe('ai');
 		expect(speak).not.toHaveBeenCalled();
 	});
@@ -95,31 +130,66 @@ describe('modelLoader with the natural voice', () => {
 	it('the natural voice failing (busy, refused, gone): the device voice spoken into a file in the Android app', async () => {
 		const { natural } = naturalVoice(null);
 		const synthesize = vi.fn(async () => new Blob(['wav']));
-		const load = modelLoader({ audio: voiceAudio(), clips: new ClipCache(), ai: null, natural, read: read(), synthesize, canSynthesize: () => true, deviceReady: () => true });
+		const load = modelLoader({
+			audio: voiceAudio(),
+			clips: new ClipCache(),
+			ai: null,
+			natural,
+			read: read(),
+			synthesize,
+			canSynthesize: () => true,
+			deviceReady: () => true
+		});
 		expect((await load?.())?.source).toBe('device');
 		expect(synthesize).toHaveBeenCalledWith('故乡', 'zh');
 	});
 
 	it('the natural voice failing in a browser: no model audio (the panel’s note)', async () => {
 		const { natural } = naturalVoice(null);
-		const load = modelLoader({ audio: voiceAudio(), clips: new ClipCache(), ai: null, natural, read: read(), canSynthesize: () => false });
+		const load = modelLoader({
+			audio: voiceAudio(),
+			clips: new ClipCache(),
+			ai: null,
+			natural,
+			read: read(),
+			canSynthesize: () => false
+		});
 		expect(await load?.()).toBeNull();
 	});
 
 	it('offline, Device voice only, Spanish or not offered (it may not be asked): never asked, straight to the device voice', async () => {
 		const { natural, speak, mayTry } = naturalVoice('blob:natural', false);
 		const synthesize = vi.fn(async () => new Blob(['wav']));
-		const load = modelLoader({ audio: voiceAudio({ lang: 'es', speakText: 'hola' }), clips: new ClipCache(), ai: null, natural, read: read(), synthesize, canSynthesize: () => true, deviceReady: () => true });
+		const load = modelLoader({
+			audio: voiceAudio({ lang: 'es', speakText: 'hola' }),
+			clips: new ClipCache(),
+			ai: null,
+			natural,
+			read: read(),
+			synthesize,
+			canSynthesize: () => true,
+			deviceReady: () => true
+		});
 		expect((await load?.())?.source).toBe('device');
 		expect(mayTry).toHaveBeenCalledWith('es');
 		expect(speak).not.toHaveBeenCalled();
 		// In a browser that leaves nothing that could give audio: no loader at all.
-		expect(modelLoader({ audio: voiceAudio(), clips: new ClipCache(), ai: null, natural, canSynthesize: () => false })).toBeUndefined();
+		expect(
+			modelLoader({ audio: voiceAudio(), clips: new ClipCache(), ai: null, natural, canSynthesize: () => false })
+		).toBeUndefined();
 	});
 
 	it('nothing to say: the natural voice is not asked', () => {
 		const { natural, speak } = naturalVoice();
-		expect(modelLoader({ audio: voiceAudio({ speakText: '' }), clips: new ClipCache(), ai: null, natural, canSynthesize: () => false })).toBeUndefined();
+		expect(
+			modelLoader({
+				audio: voiceAudio({ speakText: '' }),
+				clips: new ClipCache(),
+				ai: null,
+				natural,
+				canSynthesize: () => false
+			})
+		).toBeUndefined();
 		expect(speak).not.toHaveBeenCalled();
 	});
 });
@@ -128,7 +198,13 @@ describe('the natural clip’s bytes, never a fetch of its blob: URL (the CSP’
 	const CLIP = `/api/speech/clips/${'c'.repeat(64)}.wav`;
 	const STATUS = {
 		enabled: true,
-		languages: [{ lang: 'zh', voices: ['female', 'male'], pack: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' } }],
+		languages: [
+			{
+				lang: 'zh',
+				voices: ['female', 'male'],
+				pack: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' }
+			}
+		],
 		maxTextRunes: 200
 	};
 
@@ -142,10 +218,18 @@ describe('the natural clip’s bytes, never a fetch of its blob: URL (the CSP’
 			throw new Error(`unexpected fetch ${String(input)}`);
 		});
 		vi.stubGlobal('fetch', fetchSpy);
-		const api = vi.fn(async (_path: string, options: { method?: string } = {}) => ((options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }));
+		const api = vi.fn(async (_path: string, options: { method?: string } = {}) =>
+			(options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }
+		);
 		const bytes = new Blob(['RIFF natural'], { type: 'audio/wav' });
 		const clips = new ClipCache();
-		const natural = new NaturalVoice({ settings: () => ({ naturalVoice: 'female' }), clips, online: () => true, api: api as unknown as Api, clip: async () => bytes });
+		const natural = new NaturalVoice({
+			settings: () => ({ naturalVoice: 'female' }),
+			clips,
+			online: () => true,
+			api: api as unknown as Api,
+			clip: async () => bytes
+		});
 		const load = modelLoader({ audio: voiceAudio(), clips, ai: null, natural, canSynthesize: () => false });
 		const got = await load?.();
 		expect(got?.source).toBe('natural');
@@ -162,7 +246,15 @@ describe('the natural clip’s bytes, never a fetch of its blob: URL (the CSP’
 		vi.stubGlobal('fetch', fetchSpy);
 		const { natural } = naturalVoice('blob:http://127.0.0.1/gone');
 		const synthesize = vi.fn(async () => new Blob(['wav']));
-		const load = modelLoader({ audio: voiceAudio(), clips: new ClipCache(), ai: null, natural, synthesize, canSynthesize: () => true, deviceReady: () => true });
+		const load = modelLoader({
+			audio: voiceAudio(),
+			clips: new ClipCache(),
+			ai: null,
+			natural,
+			synthesize,
+			canSynthesize: () => true,
+			deviceReady: () => true
+		});
 		expect((await load?.())?.source).toBe('device');
 		expect(fetchSpy).not.toHaveBeenCalled();
 	});

@@ -13,14 +13,21 @@ const activity = read('java/qinqin/shell/MainActivity.java').replace(/\/\*[\s\S]
 
 /** style returns the items of one <style>, by name. */
 function style(name: string): { parent: string; items: Record<string, string> } {
-	const m = new RegExp(`<style name="${name.replace(/\./g, '\\.')}" parent="([^"]+)"\\s*(?:/>|>([\\s\\S]*?)</style>)`).exec(styles);
+	const m = new RegExp(
+		`<style name="${name.replace(/\./g, '\\.')}" parent="([^"]+)"\\s*(?:/>|>([\\s\\S]*?)</style>)`
+	).exec(styles);
 	if (!m) throw new Error(`no style ${name}`);
 	const items: Record<string, string> = {};
 	for (const i of (m[2] ?? '').matchAll(/<item name="([^"]+)">([^<]*)<\/item>/g)) items[i[1]] = i[2].trim();
 	return { parent: m[1], items };
 }
 
-const noTitle = { windowNoTitle: 'true', windowActionBar: 'false', 'android:windowNoTitle': 'true', 'android:windowActionBar': 'false' };
+const noTitle = {
+	windowNoTitle: 'true',
+	windowActionBar: 'false',
+	'android:windowNoTitle': 'true',
+	'android:windowActionBar': 'false'
+};
 
 describe('themes (#283)', () => {
 	it('the main activity starts on the splash theme', () => {

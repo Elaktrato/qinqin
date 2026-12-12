@@ -55,7 +55,16 @@
 		aria-label={t('settings.themeEditor.pick', { name: label })}
 		oninput={picked}
 	/>
-	<Field {label} bind:value={text} {error} spellcheck={false} autocomplete="off" maxlength={7} oninput={typed} onchange={committed} />
+	<Field
+		{label}
+		bind:value={text}
+		{error}
+		spellcheck={false}
+		autocomplete="off"
+		maxlength={7}
+		oninput={typed}
+		onchange={committed}
+	/>
 </div>
 
 <style>

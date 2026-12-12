@@ -19,9 +19,7 @@ export interface Rect {
 
 /** What the page tells the frame. */
 export type FrameMessage =
-	| { type: 'point'; sentence: string; offset: number; anchor: Rect }
-	| { type: 'noWord' }
-	| { type: 'close' };
+	{ type: 'point'; sentence: string; offset: number; anchor: Rect } | { type: 'noWord' } | { type: 'close' };
 
 /** What the frame tells the page. */
 export type PageMessage =
@@ -52,7 +50,8 @@ function envelope(data: unknown): Record<string, unknown> | null {
 function rect(v: unknown): Rect | null {
 	if (typeof v !== 'object' || v === null) return null;
 	const r = v as Record<string, unknown>;
-	const n = (k: string): number | null => (typeof r[k] === 'number' && Number.isFinite(r[k]) ? (r[k] as number) : null);
+	const n = (k: string): number | null =>
+		typeof r[k] === 'number' && Number.isFinite(r[k]) ? (r[k] as number) : null;
 	const [x, y, w, h] = [n('x'), n('y'), n('w'), n('h')];
 	if (x === null || y === null || w === null || h === null || w < 0 || h < 0) return null;
 	return { x, y, w, h };
@@ -86,7 +85,9 @@ export function parsePageMessage(data: unknown): PageMessage | null {
 	if (m === null) return null;
 	switch (m.type) {
 		case 'shown':
-			return isIndex(m.start) && isIndex(m.end) && m.start < m.end ? { type: 'shown', start: m.start, end: m.end } : null;
+			return isIndex(m.start) && isIndex(m.end) && m.start < m.end
+				? { type: 'shown', start: m.start, end: m.end }
+				: null;
 		case 'popups': {
 			if (!Array.isArray(m.rects) || m.rects.length > MESSAGE_LIMITS.rectsMax) return null;
 			const rects = m.rects.map(rect);

@@ -30,7 +30,16 @@ function entry(over: Partial<Entry> = {}): Entry {
 		variants: [],
 		sentences: [],
 		forms: [],
-		senses: [{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'hometown' }],
+		senses: [
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				packId: 'c',
+				license: 'x',
+				attribution: 'x',
+				gloss: 'hometown'
+			}
+		],
 		...over
 	} as Entry;
 }
@@ -117,7 +126,14 @@ describe('SpeakingCard (#136, CardSpeaking)', () => {
 		render(CardHarness, {
 			card: SpeakingCard,
 			kindLabel: 'Say it',
-			cardProps: { item: card, entry: entry(), revealed: false, onDone: vi.fn(), sound: 'voice', onPlay: vi.fn() },
+			cardProps: {
+				item: card,
+				entry: entry(),
+				revealed: false,
+				onDone: vi.fn(),
+				sound: 'voice',
+				onPlay: vi.fn()
+			},
 			hintPlan: { always: [], onRequest: ['romanisation'] }
 		});
 		expect(screen.queryByText('gù xiāng')).toBeNull();

@@ -17,10 +17,14 @@ export function deviceOfflinePictures(): OfflinePictures {
 	return new OfflinePictures({
 		store: () => {
 			const caches = platformCaches();
-			return caches === undefined || typeof location === 'undefined' ? null : new PackageStore(caches, location.origin);
+			return caches === undefined || typeof location === 'undefined'
+				? null
+				: new PackageStore(caches, location.origin);
 		},
 		entry: (id) => getEntry(id),
-		reported: async () => (await api<{ reports: { entryId: number; packId: string; concept: string }[] }>('/api/images/reports')).reports
+		reported: async () =>
+			(await api<{ reports: { entryId: number; packId: string; concept: string }[] }>('/api/images/reports'))
+				.reports
 	});
 }
 

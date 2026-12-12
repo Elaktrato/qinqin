@@ -17,7 +17,12 @@ export interface AddonSettings {
 	trigger: TriggerKey;
 }
 
-export const DEFAULT_SETTINGS: Readonly<AddonSettings> = Object.freeze({ server: '', token: '', workspaceId: null, trigger: 'shift' });
+export const DEFAULT_SETTINGS: Readonly<AddonSettings> = Object.freeze({
+	server: '',
+	token: '',
+	workspaceId: null,
+	trigger: 'shift'
+});
 
 function ipv4(host: string): number[] | null {
 	const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
@@ -45,7 +50,13 @@ export function isPrivateHost(host: string): boolean {
 	const v4 = ipv4(h);
 	if (v4) {
 		const [a, b] = v4;
-		return a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254);
+		return (
+			a === 127 ||
+			a === 10 ||
+			(a === 172 && b >= 16 && b <= 31) ||
+			(a === 192 && b === 168) ||
+			(a === 169 && b === 254)
+		);
 	}
 	if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local')) return true;
 	return !h.includes('.');
@@ -94,8 +105,10 @@ export function readSettings(raw: unknown): AddonSettings {
 	const r = raw as Record<string, unknown>;
 	if (typeof r.server === 'string') out.server = normalizeServer(r.server) ?? '';
 	if (typeof r.token === 'string') out.token = r.token.trim();
-	if (typeof r.workspaceId === 'number' && Number.isSafeInteger(r.workspaceId) && r.workspaceId > 0) out.workspaceId = r.workspaceId;
-	if (typeof r.trigger === 'string' && (TRIGGER_KEYS as readonly string[]).includes(r.trigger)) out.trigger = r.trigger as TriggerKey;
+	if (typeof r.workspaceId === 'number' && Number.isSafeInteger(r.workspaceId) && r.workspaceId > 0)
+		out.workspaceId = r.workspaceId;
+	if (typeof r.trigger === 'string' && (TRIGGER_KEYS as readonly string[]).includes(r.trigger))
+		out.trigger = r.trigger as TriggerKey;
 	return out;
 }
 
@@ -118,7 +131,11 @@ export interface PageSettings {
 	trigger: TriggerKey;
 }
 
-export const UNCONFIGURED: Readonly<PageSettings> = Object.freeze({ configured: false, enabled: true, trigger: DEFAULT_SETTINGS.trigger });
+export const UNCONFIGURED: Readonly<PageSettings> = Object.freeze({
+	configured: false,
+	enabled: true,
+	trigger: DEFAULT_SETTINGS.trigger
+});
 
 /** pageSettingsOf: the page's part of the settings and the on/off switch. */
 export function pageSettingsOf(s: AddonSettings, enabled: boolean): PageSettings {

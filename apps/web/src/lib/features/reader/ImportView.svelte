@@ -22,7 +22,9 @@
 
 	let sources = $state<SourceInfo[] | null>(null);
 	let sourcesError = $state('');
-	const here = $derived((sources ?? []).filter((s) => workspace !== null && s.languages.includes(workspace.language)));
+	const here = $derived(
+		(sources ?? []).filter((s) => workspace !== null && s.languages.includes(workspace.language))
+	);
 
 	$effect(() => {
 		let alive = true;

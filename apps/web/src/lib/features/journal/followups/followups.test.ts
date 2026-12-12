@@ -18,7 +18,17 @@ function answered(annotationId: string, turnId: string, text = 'x', originalOk =
 		annotationId,
 		messages: [
 			{ seq: 1, role: 'learner', text: 'q', textHash: textHash(text), turnId, createdAt: 'a' },
-			{ seq: 2, role: 'tutor', text: 'answer', textHash: textHash(text), originalOk, model: 'm', provider: 'anthropic', turnId, createdAt: 'a' }
+			{
+				seq: 2,
+				role: 'tutor',
+				text: 'answer',
+				textHash: textHash(text),
+				originalOk,
+				model: 'm',
+				provider: 'anthropic',
+				turnId,
+				createdAt: 'a'
+			}
 		]
 	};
 }
@@ -65,7 +75,10 @@ describe('follow-ups', () => {
 		expect(r.doc?.threads).toHaveLength(1);
 
 		const lost = vi.fn<() => Promise<Followups>>().mockRejectedValue(new TypeError('Failed to fetch'));
-		const reload = vi.fn<() => Promise<Followups | null>>().mockResolvedValueOnce(doc([answered('a1', 'other')])).mockResolvedValue(doc([answered('a1', 'q1')]));
+		const reload = vi
+			.fn<() => Promise<Followups | null>>()
+			.mockResolvedValueOnce(doc([answered('a1', 'other')]))
+			.mockResolvedValue(doc([answered('a1', 'q1')]));
 		const onWaiting = vi.fn();
 		const late = await runAsk({ send: lost, reload }, 'q1', { ...noSleep, timeoutMs: 10, onWaiting });
 		expect(onWaiting).toHaveBeenCalledOnce();
@@ -105,8 +118,12 @@ describe('follow-ups', () => {
 		expect((bodies[2] as { turnId: string }).turnId).toBe('t2');
 	});
 
-	it('a refusal in the thread\'s words names the cap', async () => {
-		const s = new FollowupsState(io({ ask: async () => Promise.reject(apiErr(409, 'thread_full')) }), 'entry', 'e1');
+	it("a refusal in the thread's words names the cap", async () => {
+		const s = new FollowupsState(
+			io({ ask: async () => Promise.reject(apiErr(409, 'thread_full')) }),
+			'entry',
+			'e1'
+		);
 		s.drafts.a1 = 'More?';
 		await s.ask('a1');
 		expect(s.errors.a1?.text).toMatch(/5 questions/);
@@ -124,7 +141,11 @@ describe('follow-ups', () => {
 	});
 
 	it('loads, and a failed load is an error state', async () => {
-		const s = new FollowupsState(io({ load: async () => doc([answered('a1', 't', 'x', true)], ['a1']) }), 'entry', 'e1');
+		const s = new FollowupsState(
+			io({ load: async () => doc([answered('a1', 't', 'x', true)], ['a1']) }),
+			'entry',
+			'e1'
+		);
 		await s.load();
 		expect(s.status).toBe('ready');
 		expect(s.originalOk('a1')).toBe(true);

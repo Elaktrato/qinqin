@@ -15,29 +15,60 @@ export class SessionSummary {
 
 	readonly allGrammarRuns = $derived.by(() => [...this.#s.grammarRuns, ...this.#s.sessionGrammarRuns]);
 	readonly historyXp = $derived.by(() =>
-		xpFromReviews(this.#s.reviews, this.#s.studyDay.dayOf, this.#s.grammarRuns, this.#s.drillAnswers, this.#s.courseSteps, this.#s.practiceAnswers)
+		xpFromReviews(
+			this.#s.reviews,
+			this.#s.studyDay.dayOf,
+			this.#s.grammarRuns,
+			this.#s.drillAnswers,
+			this.#s.courseSteps,
+			this.#s.practiceAnswers
+		)
 	);
 	readonly allPractice = $derived.by(() => [...this.#s.practiceAnswers, ...this.#s.sessionPractice]);
 	readonly totalXp = $derived.by(() =>
-		xpFromReviews([...this.#s.reviews, ...this.#s.sessionReviews], this.#s.studyDay.dayOf, this.allGrammarRuns, this.#s.drillAnswers, this.#s.courseSteps, this.allPractice)
+		xpFromReviews(
+			[...this.#s.reviews, ...this.#s.sessionReviews],
+			this.#s.studyDay.dayOf,
+			this.allGrammarRuns,
+			this.#s.drillAnswers,
+			this.#s.courseSteps,
+			this.allPractice
+		)
 	);
 	readonly sessionXp = $derived.by(() => this.totalXp - this.historyXp);
 	readonly progress = $derived.by(() => levelProgress(this.totalXp));
 	readonly streak = $derived.by(() =>
-		dailyStreak([...this.#s.reviews, ...this.#s.sessionReviews], Date.now(), this.#s.studyDay, this.#s.sessionVacation, this.allGrammarRuns, this.#s.drillAnswers, this.#s.courseSteps, this.allPractice)
+		dailyStreak(
+			[...this.#s.reviews, ...this.#s.sessionReviews],
+			Date.now(),
+			this.#s.studyDay,
+			this.#s.sessionVacation,
+			this.allGrammarRuns,
+			this.#s.drillAnswers,
+			this.#s.courseSteps,
+			this.allPractice
+		)
 	);
 	// Per-kind XP of this session and the grammar runs' EXP; whatever they do not explain is the daily bonus.
 	readonly kindXp = $derived.by(() => xpByKind(this.#s.sessionReviews));
 	readonly grammarXp = $derived.by(() => this.#s.sessionGrammarRuns.length * LESSON_RUN_XP);
 	// A practice answer's EXP (#303) has no daily bonus, so this is all of it.
-	readonly practiceXp = $derived.by(() => xpFromReviews([], this.#s.studyDay.dayOf, [], [], [], this.#s.sessionPractice));
-	readonly dailyBonusXp = $derived.by(() =>
-		this.sessionXp - this.grammarXp - this.practiceXp - Object.values(this.kindXp).reduce((sum, value) => sum + value, 0)
+	readonly practiceXp = $derived.by(() =>
+		xpFromReviews([], this.#s.studyDay.dayOf, [], [], [], this.#s.sessionPractice)
+	);
+	readonly dailyBonusXp = $derived.by(
+		() =>
+			this.sessionXp -
+			this.grammarXp -
+			this.practiceXp -
+			Object.values(this.kindXp).reduce((sum, value) => sum + value, 0)
 	);
 
 	/** The answers this session recorded (practice answers in a practice session), regrades applied. */
-	readonly doneEvents = $derived.by(() => this.#s.recordsAsPractice ? this.#s.sessionPractice : this.#s.sessionReviews);
-	readonly doneSplit = $derived.by(() => this.doneEvents.length === 0 ? null : gradeSplit(this.doneEvents));
+	readonly doneEvents = $derived.by(() =>
+		this.#s.recordsAsPractice ? this.#s.sessionPractice : this.#s.sessionReviews
+	);
+	readonly doneSplit = $derived.by(() => (this.doneEvents.length === 0 ? null : gradeSplit(this.doneEvents)));
 	readonly doneTrouble = $derived.by(() => troubleCards(this.doneEvents));
 	readonly troubleRows = $derived.by(() =>
 		this.doneTrouble.flatMap((row): TroubleRow[] => {

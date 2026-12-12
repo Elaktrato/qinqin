@@ -10,7 +10,10 @@
 
 	let { checks }: { checks: readonly Check[] } = $props();
 
-	const ratio = (n: number) => t('settings.themeEditor.ratio', { ratio: formatNumber(n, { minimumFractionDigits: 1, maximumFractionDigits: 2 }) });
+	const ratio = (n: number) =>
+		t('settings.themeEditor.ratio', {
+			ratio: formatNumber(n, { minimumFractionDigits: 1, maximumFractionDigits: 2 })
+		});
 
 	function result(c: Check): string {
 		if (c.pass) return t('settings.themeEditor.check.pass');

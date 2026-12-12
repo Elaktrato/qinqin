@@ -46,7 +46,8 @@ export function blockOf(node: Node): Element | null {
 
 /** Whether `node` sits in a left-out element below `top` (null: anywhere above it). */
 function skipped(node: Node, top: Element | null): boolean {
-	for (let el = node.parentElement; el !== null && el !== top; el = el.parentElement) if (SKIP.has(el.tagName)) return true;
+	for (let el = node.parentElement; el !== null && el !== top; el = el.parentElement)
+		if (SKIP.has(el.tagName)) return true;
 	return false;
 }
 
@@ -74,9 +75,9 @@ export function pageRuns(hit: Text): PageRuns | null {
 	const at = all.indexOf(hit);
 	if (at < 0) return null;
 	let from = at;
-	for (let before = 0; from > 0 && before < READ_AROUND; ) before += all[--from].data.length;
+	for (let before = 0; from > 0 && before < READ_AROUND;) before += all[--from].data.length;
 	let to = at + 1;
-	for (let after = 0; to < all.length && after < READ_AROUND; ) after += all[to++].data.length;
+	for (let after = 0; to < all.length && after < READ_AROUND;) after += all[to++].data.length;
 	const nodes = all.slice(from, to);
 	return { nodes, runs: nodes.map((n) => ({ text: n.data })), index: at - from };
 }

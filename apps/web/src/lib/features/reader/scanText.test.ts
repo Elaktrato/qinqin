@@ -14,7 +14,13 @@ interface FakeNode {
 	getAttribute(name: string): string | null;
 }
 
-function node(nodeType: number, nodeValue: string | null, attrs: Record<string, string>, children: FakeNode[], nodeName = nodeType === 3 ? '#text' : 'SPAN'): FakeNode {
+function node(
+	nodeType: number,
+	nodeValue: string | null,
+	attrs: Record<string, string>,
+	children: FakeNode[],
+	nodeName = nodeType === 3 ? '#text' : 'SPAN'
+): FakeNode {
 	const n: FakeNode = {
 		nodeType,
 		nodeValue,
@@ -31,7 +37,8 @@ function node(nodeType: number, nodeValue: string | null, attrs: Record<string, 
 const el = (attrs: Record<string, string>, ...children: FakeNode[]) => node(1, null, attrs, children);
 const txt = (value: string) => node(3, value, {}, []);
 // An element with a tag name (BR, RT, DIV...), as a Yomitan rich gloss renders them.
-const tag = (name: string, attrs: Record<string, string>, ...children: FakeNode[]) => node(1, null, attrs, children, name);
+const tag = (name: string, attrs: Record<string, string>, ...children: FakeNode[]) =>
+	node(1, null, attrs, children, name);
 
 // The DOM types are what scanTarget takes; the fakes satisfy what it reads.
 const scan = (root: FakeNode, caret: FakeNode, offset: number) =>
@@ -89,7 +96,12 @@ describe('scanTarget', () => {
 	// A Yomitan structured gloss (a monolingual dictionary such as 大辞林) renders ruby, line breaks and blocks.
 	it('leaves ruby readings out of a rich region: the reading is not part of the word', () => {
 		const after = txt('字の読み');
-		const region = el({ 'data-scan': 'ja' }, txt('見'), tag('RUBY', {}, txt('漢'), tag('RP', {}, txt('(')), tag('RT', {}, txt('かん')), tag('RP', {}, txt(')'))), after);
+		const region = el(
+			{ 'data-scan': 'ja' },
+			txt('見'),
+			tag('RUBY', {}, txt('漢'), tag('RP', {}, txt('(')), tag('RT', {}, txt('かん')), tag('RP', {}, txt(')'))),
+			after
+		);
 		const root = el({}, region);
 		expect(scan(root, after, 0)).toMatchObject({ text: '見漢字の読み', offset: 2 });
 	});
@@ -109,7 +121,10 @@ describe('scanTarget', () => {
 
 	it('ends a line after a block (a list item, a table cell), so neighbouring cells do not join into one word', () => {
 		const second = txt('動詞');
-		const region = el({ 'data-scan': 'ja' }, tag('TABLE', {}, tag('TR', {}, tag('TD', {}, txt('名詞')), tag('TD', {}, second))));
+		const region = el(
+			{ 'data-scan': 'ja' },
+			tag('TABLE', {}, tag('TR', {}, tag('TD', {}, txt('名詞')), tag('TD', {}, second)))
+		);
 		const root = el({}, region);
 		expect(scan(root, second, 0)).toMatchObject({ text: '名詞\n動詞\n', offset: 3 });
 	});

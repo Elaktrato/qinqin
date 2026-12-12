@@ -74,7 +74,15 @@ describe('buildFacts', () => {
 		});
 	});
 	it('clamps counts to 0..1,000,000 as integers', () => {
-		const facts = buildFacts({ workspace: 1, now: NOW, dueNow: 5e9, dues: [], goal: { set: false, status: 'none' }, streak: { current: -2.5, todayMet: false }, vacation: [] });
+		const facts = buildFacts({
+			workspace: 1,
+			now: NOW,
+			dueNow: 5e9,
+			dues: [],
+			goal: { set: false, status: 'none' },
+			streak: { current: -2.5, todayMet: false },
+			vacation: []
+		});
 		expect(facts.dueNow).toBe(1_000_000);
 		expect(facts.streak.current).toBe(0);
 	});
@@ -92,7 +100,10 @@ describe('factsOf (a goal view to the goal and streak facts)', () => {
 	});
 	it('the streak is 0 / false without one', () => {
 		expect(factsOf(view('open', null)).streak).toEqual({ current: 0, todayMet: false });
-		expect(factsOf(view('open', { current: 4, todayMet: true, capped: false })).streak).toEqual({ current: 4, todayMet: true });
+		expect(factsOf(view('open', { current: 4, todayMet: true, capped: false })).streak).toEqual({
+			current: 4,
+			todayMet: true
+		});
 	});
 });
 
@@ -116,7 +127,10 @@ describe('publishFacts', () => {
 		const api = vi.fn(put) as never;
 		await publishFacts(ctx.session, 3, { api, now: () => NOW.getTime() });
 		expect(api).toHaveBeenCalledTimes(1);
-		const [path, options] = (api as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [string, { method: string; body: Record<string, unknown> }];
+		const [path, options] = (api as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [
+			string,
+			{ method: string; body: Record<string, unknown> }
+		];
 		expect(path).toBe('/api/reminders/facts');
 		expect(options.method).toBe('PUT');
 		expect(options.body).toMatchObject({

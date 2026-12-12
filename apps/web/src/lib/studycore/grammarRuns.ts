@@ -70,7 +70,9 @@ function isCount(value: unknown): value is number {
 }
 
 /** parseGrammarRun reads a stored event as a run (a lesson or a review); null when it is not a readable one (an unknown mode included). */
-export function parseGrammarRun(event: Pick<StudyEvent, 'id' | 'workspaceId' | 'ts' | 'type' | 'payload'>): GrammarRun | null {
+export function parseGrammarRun(
+	event: Pick<StudyEvent, 'id' | 'workspaceId' | 'ts' | 'type' | 'payload'>
+): GrammarRun | null {
 	if (event === null || typeof event !== 'object' || event.type !== GRAMMAR_EVENT) return null;
 	const p = event.payload;
 	if (typeof p !== 'object' || p === null || Array.isArray(p)) return null;
@@ -81,7 +83,17 @@ export function parseGrammarRun(event: Pick<StudyEvent, 'id' | 'workspaceId' | '
 	if (typeof event.ts !== 'string') return null;
 	const at = Date.parse(event.ts);
 	if (!Number.isFinite(at)) return null;
-	return { id: String(event.id), workspaceId: event.workspaceId, ts: event.ts, at, point, ...ids, mode, score, total };
+	return {
+		id: String(event.id),
+		workspaceId: event.workspaceId,
+		ts: event.ts,
+		at,
+		point,
+		...ids,
+		mode,
+		score,
+		total
+	};
 }
 
 /** grammarRunsOf keeps the workspace's readable runs of a log, in replay order (instant, then id). */
@@ -100,7 +112,10 @@ export function grammarRunsOf(workspaceId: number, events: readonly StudyEvent[]
  * lesson now has another number of exercises (a re-import, a script
  * conversion), whose scores are not comparable: then it starts over.
  */
-export function applyRun(prev: GrammarProgress | undefined, run: Pick<GrammarRun, 'ts' | 'score' | 'total'>): GrammarProgress {
+export function applyRun(
+	prev: GrammarProgress | undefined,
+	run: Pick<GrammarRun, 'ts' | 'score' | 'total'>
+): GrammarProgress {
 	const best = prev !== undefined && prev.total === run.total ? Math.max(prev.best, run.score) : run.score;
 	return { best, total: run.total, completedAt: run.ts, runs: (prev?.runs ?? 0) + 1 };
 }

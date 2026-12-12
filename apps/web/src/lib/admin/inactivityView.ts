@@ -1,6 +1,11 @@
 // The inactive account policy's form and dry run (#341, docs/contracts/inactivity/): the draft's rules (the same as
 // the server's, policy.json), whether the shown dry run belongs to the draft, and one line per account.
-import type { InactivityDraft, InactivityPolicy, InactivityPreview, InactivityPreviewItem } from '#lib/api/inactivity.ts';
+import type {
+	InactivityDraft,
+	InactivityPolicy,
+	InactivityPreview,
+	InactivityPreviewItem
+} from '#lib/api/inactivity.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { formatDate } from '#lib/i18n/format.ts';
 
@@ -10,7 +15,9 @@ export const MAX_EXEMPT_GROUPS = 100;
 export type PolicyRule = 'warn_range' | 'disable_range' | 'delete_range' | 'no_action' | 'order' | 'groups';
 
 /** The first rule a draft breaks, in the server's order; null when it is valid. */
-export function policyRule(d: Pick<InactivityDraft, 'warnMonths' | 'disableMonths' | 'deleteMonths' | 'exemptGroups'>): PolicyRule | null {
+export function policyRule(
+	d: Pick<InactivityDraft, 'warnMonths' | 'disableMonths' | 'deleteMonths' | 'exemptGroups'>
+): PolicyRule | null {
 	const whole = (n: number) => Number.isInteger(n);
 	if (!whole(d.warnMonths) || d.warnMonths < 1 || d.warnMonths > MAX_MONTHS) return 'warn_range';
 	if (!whole(d.disableMonths) || d.disableMonths < 0 || d.disableMonths > MAX_MONTHS) return 'disable_range';
@@ -22,7 +29,11 @@ export function policyRule(d: Pick<InactivityDraft, 'warnMonths' | 'disableMonth
 		(d.disableMonths > 0 && d.deleteMonths > 0 && d.deleteMonths <= d.disableMonths)
 	)
 		return 'order';
-	if (d.exemptGroups.length > MAX_EXEMPT_GROUPS || new Set(d.exemptGroups).size !== d.exemptGroups.length || d.exemptGroups.some((g) => g <= 0))
+	if (
+		d.exemptGroups.length > MAX_EXEMPT_GROUPS ||
+		new Set(d.exemptGroups).size !== d.exemptGroups.length ||
+		d.exemptGroups.some((g) => g <= 0)
+	)
 		return 'groups';
 	return null;
 }
@@ -57,7 +68,9 @@ export function formOf(p: InactivityPolicy, suggested: InactivityPolicy): Inacti
 		enabled: p.enabled,
 		warnMonths: String(p.warnMonths),
 		disableOn: p.disableMonths > 0,
-		disableMonths: String(p.disableMonths > 0 ? p.disableMonths : Math.max(p.warnMonths + 1, suggested.warnMonths + 1)),
+		disableMonths: String(
+			p.disableMonths > 0 ? p.disableMonths : Math.max(p.warnMonths + 1, suggested.warnMonths + 1)
+		),
 		deleteOn: p.deleteMonths > 0,
 		deleteMonths: String(p.deleteMonths > 0 ? p.deleteMonths : suggested.deleteMonths),
 		exemptTokenHolders: p.exemptTokenHolders,
@@ -80,7 +93,13 @@ export function draftOf(f: InactivityForm): InactivityDraft {
 
 /** The draft's identity for the dry run: switching on is offered only after a dry run of the same rules. */
 export function draftKey(d: InactivityDraft): string {
-	return JSON.stringify([d.warnMonths, d.disableMonths, d.deleteMonths, d.exemptTokenHolders, [...d.exemptGroups].sort((a, b) => a - b)]);
+	return JSON.stringify([
+		d.warnMonths,
+		d.disableMonths,
+		d.deleteMonths,
+		d.exemptTokenHolders,
+		[...d.exemptGroups].sort((a, b) => a - b)
+	]);
 }
 
 /** Whether a save needs the strong re-authentication: the policy is on after it. */

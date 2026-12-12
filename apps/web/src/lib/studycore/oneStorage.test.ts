@@ -28,7 +28,10 @@ describe('study writes use one storage', () => {
 
 	it('no source in src/ but lib/sync/keyed.ts builds a keyed row route', () => {
 		const offenders = Object.entries(sources)
-			.filter(([path, text]) => path !== KEYED && path !== CLASSIFY && path !== ADDON_TRANSPORT && /['"`]\/api\/rows\b/.test(text))
+			.filter(
+				([path, text]) =>
+					path !== KEYED && path !== CLASSIFY && path !== ADDON_TRANSPORT && /['"`]\/api\/rows\b/.test(text)
+			)
 			.map(([path]) => path);
 		expect(offenders).toEqual([]);
 	});

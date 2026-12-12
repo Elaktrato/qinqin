@@ -79,7 +79,8 @@ export function fetchRunning(state: FetchState): boolean {
 /** listAvailable reads Available to install; an answer that is not one lists nothing (fetching off). */
 export async function listAvailable(): Promise<AvailablePacks> {
 	const out = await api<AvailablePacks>('/api/admin/packs/available');
-	if (out === null || typeof out !== 'object' || Array.isArray(out) || !Array.isArray(out.packs)) return { enabled: false, packs: [] };
+	if (out === null || typeof out !== 'object' || Array.isArray(out) || !Array.isArray(out.packs))
+		return { enabled: false, packs: [] };
 	return { enabled: out.enabled === true, packs: out.enabled === true ? out.packs : [] };
 }
 

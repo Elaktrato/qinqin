@@ -54,15 +54,21 @@
 		<Skeleton shape="text" count={4} />
 	{:else}
 		<p class="body" {lang}>
-			{#each parts as part, i (i)}{#if part.reading}<span class="new"
-						>{#if roman.shows(part.reading.type)}<ruby>{part.text}<rt>{part.reading.value}</rt></ruby>{:else}{part.text}{/if}</span
-					>{:else}{part.text}{/if}{/each}
+			{#each parts as part, i (i)}{#if part.reading}<span class="new">
+						{#if roman.shows(part.reading.type)}<ruby>
+								{part.text}<rt>{part.reading.value}</rt>
+							</ruby>{:else}{part.text}{/if}
+					</span>{:else}{part.text}{/if}{/each}
 		</p>
 		{#if translation}
 			{#if showTranslation}
 				<p class="translation">{translation}</p>
 			{:else}
-				<div class="show"><Button variant="plain" onclick={() => (showTranslation = true)}>{t('courses.reading.showTranslation')}</Button></div>
+				<div class="show">
+					<Button variant="plain" onclick={() => (showTranslation = true)}>
+						{t('courses.reading.showTranslation')}
+					</Button>
+				</div>
 			{/if}
 		{/if}
 		{#if unreached.length > 0}

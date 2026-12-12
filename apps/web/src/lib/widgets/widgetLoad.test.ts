@@ -61,9 +61,13 @@ describe('WidgetLoad (#290)', () => {
 	it('a failed refresh keeps the value with a quiet notice; the next success clears it', async () => {
 		const w = new WidgetLoad<number>(ctx.session, 'w', 1);
 		await w.run(1, async () => 5, fail);
-		await w.run(1, async () => {
-			throw new Error('offline');
-		}, fail);
+		await w.run(
+			1,
+			async () => {
+				throw new Error('offline');
+			},
+			fail
+		);
 		expect(w.value).toBe(5);
 		expect(w.error).toBe('');
 		expect(w.stale).toBe('failed: offline');
@@ -73,9 +77,13 @@ describe('WidgetLoad (#290)', () => {
 
 	it('a failed first load is an error', async () => {
 		const w = new WidgetLoad<number>(ctx.session, 'w', 1);
-		await w.run(1, async () => {
-			throw new Error('offline');
-		}, fail);
+		await w.run(
+			1,
+			async () => {
+				throw new Error('offline');
+			},
+			fail
+		);
 		expect(w.error).toBe('failed: offline');
 		expect(w.loading).toBe(false);
 	});
@@ -110,10 +118,14 @@ describe('WidgetLoad (#290)', () => {
 	it('a load can show a first value before it finishes (a two-step load)', async () => {
 		const w = new WidgetLoad<number>(ctx.session, 'w', 1);
 		const rest = deferred<number>();
-		const running = w.run(1, async (show) => {
-			show(1);
-			return rest.promise;
-		}, fail);
+		const running = w.run(
+			1,
+			async (show) => {
+				show(1);
+				return rest.promise;
+			},
+			fail
+		);
 		await Promise.resolve();
 		expect(w.value).toBe(1);
 		expect(w.loading).toBe(false);

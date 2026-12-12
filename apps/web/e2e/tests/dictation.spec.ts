@@ -33,7 +33,10 @@ async function start(page: Page): Promise<void> {
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 
-test('a dictation card plays the word, takes the typed word and records a dictation review', async ({ page, learner }) => {
+test('a dictation card plays the word, takes the typed word and records a dictation review', async ({
+	page,
+	learner
+}) => {
 	await fakeVoice(page, true);
 	await dictationSetup(learner, page);
 	const ws = learner.workspaces.ja;
@@ -61,7 +64,11 @@ test('a dictation card plays the word, takes the typed word and records a dictat
 	await page.getByRole('button', { name: /^Good\b/ }).click();
 	await expect.poll(async () => (await learner.api.reviews(ws)).length - before).toBe(1);
 	const review = (await learner.api.reviews(ws)).at(-1)!;
-	expect(review.payload).toMatchObject({ cardId: `c-dictation-${await learner.entryId('ja', '水')}`, mode: 'dictation', grade: 3 });
+	expect(review.payload).toMatchObject({
+		cardId: `c-dictation-${await learner.entryId('ja', '水')}`,
+		mode: 'dictation',
+		grade: 3
+	});
 });
 
 test('replays beyond the free ones are hints, and the kana alone is heard right', async ({ page, learner }) => {

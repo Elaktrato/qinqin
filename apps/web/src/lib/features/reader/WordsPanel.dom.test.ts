@@ -5,7 +5,15 @@ import type { Coverage, UnknownItem } from './coverage';
 
 afterEach(cleanup);
 
-const coverage: Coverage = { tokens: 10, known: 7, learning: 1, new: 2, types: { new: 2, learning: 1 }, unmatched: 1, percent: 70 };
+const coverage: Coverage = {
+	tokens: 10,
+	known: 7,
+	learning: 1,
+	new: 2,
+	types: { new: 2, learning: 1 },
+	unmatched: 1,
+	percent: 70
+};
 const item = (entryId: number, lemma: string, count: number, state: 'new' | 'learning'): UnknownItem => ({
 	entryId,
 	lemma,
@@ -125,7 +133,10 @@ describe('WordsPanel', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 		expect(r.oncancelbook).toHaveBeenCalled();
 		expect(screen.queryByRole('radio', { name: 'Whole book' })).toBeNull();
-		await r.rerender({ bookProgress: null, book: { coverage: { ...coverage, percent: 82 }, list: [item(9, '书', 9, 'new')] } });
+		await r.rerender({
+			bookProgress: null,
+			book: { coverage: { ...coverage, percent: 82 }, list: [item(9, '书', 9, 'new')] }
+		});
 		expect(screen.getByText('You know 82% of the words in this book')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('radio', { name: 'Whole book' }));
 		expect(screen.getByRole('checkbox', { name: /^书 / })).toBeTruthy();

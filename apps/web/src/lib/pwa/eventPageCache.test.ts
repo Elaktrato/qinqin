@@ -5,7 +5,9 @@ import { ownPartition } from './partitions';
 
 const ORIGIN = 'https://x.test';
 const page = (next: string | null) =>
-	new Response(JSON.stringify({ events: [], more: next !== null, next }), { headers: { 'content-type': 'application/json' } });
+	new Response(JSON.stringify({ events: [], more: next !== null, next }), {
+		headers: { 'content-type': 'application/json' }
+	});
 
 async function cacheWith(entries: Record<string, string | null>): Promise<FakeCache> {
 	const cache = new FakeCache();
@@ -13,7 +15,8 @@ async function cacheWith(entries: Record<string, string | null>): Promise<FakeCa
 	return cache;
 }
 
-const keysOf = async (cache: FakeCache) => (await cache.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search);
+const keysOf = async (cache: FakeCache) =>
+	(await cache.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search);
 
 describe('pruneEventPages', () => {
 	it('deletes the saved continuations of a workspace that no saved first page leads to', async () => {

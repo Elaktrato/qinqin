@@ -33,7 +33,10 @@ afterEach(cleanup);
 
 function setup(over: Record<string, unknown> = {}) {
 	const onDone = vi.fn();
-	const view = render(CardHarness, { props: { card: ToneCard, cardProps: { item, entry, done: false, onDone, ...over }, kindLabel: 'Tones' }, context: ctx.context });
+	const view = render(CardHarness, {
+		props: { card: ToneCard, cardProps: { item, entry, done: false, onDone, ...over }, kindLabel: 'Tones' },
+		context: ctx.context
+	});
 	return { onDone, ...view };
 }
 
@@ -67,7 +70,9 @@ describe('ToneCard answer readings', () => {
 
 	it('one reading: a single value', () => {
 		setup({ done: true });
-		expect(screen.getByRole('table', { name: 'Readings' }).textContent?.replace(/\s+/g, ' ').trim()).toBe('Pinyin nǐ hǎo');
+		expect(screen.getByRole('table', { name: 'Readings' }).textContent?.replace(/\s+/g, ' ').trim()).toBe(
+			'Pinyin nǐ hǎo'
+		);
 	});
 
 	it('shows no table before the answer', () => {
@@ -145,7 +150,10 @@ describe('ToneCard with pinyin hidden (#284, owner decision)', () => {
 	it('asks for the tones of the characters and answers with tone numbers and contours, never pinyin', async () => {
 		hidePinyin();
 		const { container } = setup();
-		expect(pads().map((p) => p.getAttribute('aria-label'))).toEqual(['Syllable 1, 你: no tone yet', 'Syllable 2, 好: no tone yet']);
+		expect(pads().map((p) => p.getAttribute('aria-label'))).toEqual([
+			'Syllable 1, 你: no tone yet',
+			'Syllable 2, 好: no tone yet'
+		]);
 		await key('3');
 		await key('2');
 		await key('Enter');
@@ -165,9 +173,16 @@ describe('ToneCard with pinyin hidden (#284, owner decision)', () => {
 
 	it('names syllables by number, not pinyin, when the characters do not line up', () => {
 		hidePinyin();
-		const erhua = { ...entry, written: '一点儿', readings: [{ type: 'pinyin', value: 'yì diǎnr', plain: 'yi4dianr3', ord: 0 }] } as unknown as Entry;
+		const erhua = {
+			...entry,
+			written: '一点儿',
+			readings: [{ type: 'pinyin', value: 'yì diǎnr', plain: 'yi4dianr3', ord: 0 }]
+		} as unknown as Entry;
 		const { container } = setup({ entry: erhua });
-		expect(pads().map((p) => p.getAttribute('aria-label'))).toEqual(['Syllable 1: no tone yet', 'Syllable 2: no tone yet']);
+		expect(pads().map((p) => p.getAttribute('aria-label'))).toEqual([
+			'Syllable 1: no tone yet',
+			'Syllable 2: no tone yet'
+		]);
 		expect(container.textContent).not.toMatch(/yi|dian/);
 	});
 });
@@ -216,7 +231,9 @@ describe('ToneCard and tone sandhi (#300)', () => {
 	it('with "Grade spoken tones" only 2-4-5 is right, and the card says so', async () => {
 		workspace({ tones: { gradeSpoken: true } });
 		const { onDone, container } = setup({ entry: buKeQi });
-		expect(container.querySelector('.face-prompt')?.textContent).toContain('Mark the tones as spoken (tone sandhi).');
+		expect(container.querySelector('.face-prompt')?.textContent).toContain(
+			'Mark the tones as spoken (tone sandhi).'
+		);
 		await answer('4', '4', '5');
 		expect(onDone.mock.calls[0][0]).toMatchObject({ suggested: 2, meta: { mistakes: 1 } });
 		expect(rows(container)[0].classList.contains('wrong')).toBe(true);
@@ -276,7 +293,8 @@ describe('ToneCard on a phone (#486)', () => {
 		readings: [{ type: 'pinyin', value: 'bù kè qi', plain: 'bu4ke4qi5', ord: 0 }]
 	} as unknown as Entry;
 	const style = source.slice(source.indexOf('<style'));
-	const rule = (selector: string) => style.match(new RegExp(`\\n\\t${selector.replace(/\./g, '\\.')}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+	const rule = (selector: string) =>
+		style.match(new RegExp(`\\n\\t${selector.replace(/\./g, '\\.')}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
 
 	it('three pads fit in one row: each syllable takes at most a third of the row, the pad stays square', () => {
 		expect(rule('.syllables')).toMatch(/width:\s*100%/);
@@ -293,7 +311,8 @@ describe('ToneCard on a phone (#486)', () => {
 		expect(container.querySelector('.tone-buttons')).toBeNull();
 		expect(screen.queryByRole('button', { name: /^[1-5]: / })).toBeNull();
 		expect(container.querySelectorAll('.syllable')).toHaveLength(3);
-		for (const syllable of container.querySelectorAll('.syllable')) expect(syllable.textContent).not.toMatch(/[1-5][ˉˊˇˋ·]/);
+		for (const syllable of container.querySelectorAll('.syllable'))
+			expect(syllable.textContent).not.toMatch(/[1-5][ˉˊˇˋ·]/);
 	});
 
 	it('a button per pad chooses its tone without a gesture (WCAG 2.5.1): five tones, the choice, focus back', async () => {
@@ -343,8 +362,20 @@ describe('ToneCard on a phone (#486)', () => {
 		setup({ entry: buKeQi });
 		const pad = pads()[2];
 		pad.setPointerCapture = () => {};
-		await fireEvent.pointerDown(pad, { isPrimary: true, pointerType: 'touch', clientX: 10, clientY: 10, pointerId: 1 });
-		await fireEvent.pointerUp(pad, { isPrimary: true, pointerType: 'touch', clientX: 10, clientY: 10, pointerId: 1 });
+		await fireEvent.pointerDown(pad, {
+			isPrimary: true,
+			pointerType: 'touch',
+			clientX: 10,
+			clientY: 10,
+			pointerId: 1
+		});
+		await fireEvent.pointerUp(pad, {
+			isPrimary: true,
+			pointerType: 'touch',
+			clientX: 10,
+			clientY: 10,
+			pointerId: 1
+		});
 		expect(pad.getAttribute('aria-label')).toBe('Syllable 3, 气: neutral tone');
 	});
 

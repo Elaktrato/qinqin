@@ -123,7 +123,13 @@ export function firstVisible(senses: readonly PopupSense[]): number {
 	const first = senses[0];
 	if (first === undefined) return 0;
 	let n = 0;
-	while (n < senses.length && n < SENSES_VISIBLE && !senses[n].folded && senses[n].dictionaryId === first.dictionaryId) n++;
+	while (
+		n < senses.length &&
+		n < SENSES_VISIBLE &&
+		!senses[n].folded &&
+		senses[n].dictionaryId === first.dictionaryId
+	)
+		n++;
 	return n;
 }
 
@@ -142,7 +148,12 @@ export function senseChips(s: Sense): string[] {
 	return [
 		...s.pos,
 		...s.tags.filter(
-			(t) => t !== 'uk' && t !== TAG_SHORT && !MARK_TAGS.includes(t) && !t.startsWith(TAG_READING) && !t.startsWith(TAG_ANTONYM)
+			(t) =>
+				t !== 'uk' &&
+				t !== TAG_SHORT &&
+				!MARK_TAGS.includes(t) &&
+				!t.startsWith(TAG_READING) &&
+				!t.startsWith(TAG_ANTONYM)
 		)
 	];
 }
@@ -179,7 +190,9 @@ export function parseXref(text: string): Xref {
 
 /** moreLabel words a "show more" button of hidden senses or entries. */
 export function moreLabel(hidden: number, kind: 'sense' | 'entry'): string {
-	return kind === 'sense' ? t('reader.entry.moreSenses', { count: hidden }) : t('reader.entry.moreEntries', { count: hidden });
+	return kind === 'sense'
+		? t('reader.entry.moreSenses', { count: hidden })
+		: t('reader.entry.moreEntries', { count: hidden });
 }
 
 /**
@@ -190,6 +203,8 @@ export function moreLabel(hidden: number, kind: 'sense' | 'entry'): string {
 export function levelChips(r: LookupResult): string[] {
 	return (r.levels ?? []).map((l) => {
 		const word = l.scheme.trim().split(/\s+/)[0] ?? '';
-		return word && l.level.startsWith(word) ? l.level : t('reader.entry.level', { scheme: l.scheme, level: l.level });
+		return word && l.level.startsWith(word)
+			? l.level
+			: t('reader.entry.level', { scheme: l.scheme, level: l.level });
 	});
 }

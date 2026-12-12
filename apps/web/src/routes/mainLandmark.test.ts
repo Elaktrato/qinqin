@@ -45,7 +45,12 @@ describe('the main landmark', () => {
 	it('walks the route list', () => {
 		const names = pages.map((p) => relative(routes, p));
 		expect(names.length).toBeGreaterThanOrEqual(19);
-		for (const known of ['+page.svelte', 'settings/+page.svelte', 'lookups/+page.svelte', 'account/password/+page.svelte']) {
+		for (const known of [
+			'+page.svelte',
+			'settings/+page.svelte',
+			'lookups/+page.svelte',
+			'account/password/+page.svelte'
+		]) {
 			expect(names).toContain(known);
 		}
 	});
@@ -58,11 +63,14 @@ describe('the main landmark', () => {
 
 	const others = svelteFiles(src).filter((f) => f !== rootLayout && !f.endsWith('+page.svelte'));
 
-	it.each(others.map((p) => [relative(src, p), p]))('%s brings no main (layouts and components a route renders)', (_name, file) => {
-		const source = readFileSync(file, 'utf8');
-		expect(mains(source)).toBe(0);
-		expect(roleMain(source)).toBe(false);
-	});
+	it.each(others.map((p) => [relative(src, p), p]))(
+		'%s brings no main (layouts and components a route renders)',
+		(_name, file) => {
+			const source = readFileSync(file, 'utf8');
+			expect(mains(source)).toBe(0);
+			expect(roleMain(source)).toBe(false);
+		}
+	);
 
 	it('no global rule styles the main element (the frame main is full width; pages use .page-body)', () => {
 		const css = readFileSync(resolve(src, 'app.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

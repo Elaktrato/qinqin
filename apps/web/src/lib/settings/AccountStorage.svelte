@@ -30,11 +30,18 @@
 {#if mine}
 	<p class="total" data-testid="my-storage-total">{usageLine(mine.totalBytes, mine.totalLimitBytes)}</p>
 	{#if notice}
-		<p class="notice {notice.level}" role={notice.level === 'full' ? 'alert' : 'status'} data-testid="storage-notice">{notice.text}</p>
+		<p
+			class="notice {notice.level}"
+			role={notice.level === 'full' ? 'alert' : 'status'}
+			data-testid="storage-notice"
+		>
+			{notice.text}
+		</p>
 	{/if}
 	<Section title={t('settings.account.storage.uses')}>
 		{#each mine.categories as c (c.id)}
-			{@const label = c.id === 'dictionaries' ? t('settings.account.storage.dictionaries') : CATEGORY_LABELS[c.id]}
+			{@const label =
+				c.id === 'dictionaries' ? t('settings.account.storage.dictionaries') : CATEGORY_LABELS[c.id]}
 			<Row
 				{label}
 				sub={c.counted ? undefined : t('settings.account.storage.notCounted')}

@@ -61,7 +61,9 @@ describe('parseWritingModes', () => {
 
 describe('writingModePatch', () => {
 	it('patches only the one book', () => {
-		expect(writingModePatch(12, 'vertical', { reader: { writingModes: { '3': 'horizontal' }, font: 'serif' } })).toEqual({
+		expect(
+			writingModePatch(12, 'vertical', { reader: { writingModes: { '3': 'horizontal' }, font: 'serif' } })
+		).toEqual({
 			reader: { writingModes: { '12': 'vertical' } }
 		});
 	});

@@ -225,12 +225,24 @@
 		></canvas>
 	</div>
 	<div class="actions">
-		<Button variant="plain" tone="muted" disabled={strokes.length === 0} onclick={undo} data-testid="handwriting-undo"
-			>{t('search.handwriting.undo')}</Button
+		<Button
+			variant="plain"
+			tone="muted"
+			disabled={strokes.length === 0}
+			onclick={undo}
+			data-testid="handwriting-undo"
 		>
-		<Button variant="plain" tone="muted" disabled={strokes.length === 0} onclick={clear} data-testid="handwriting-clear"
-			>{t('search.handwriting.clear')}</Button
+			{t('search.handwriting.undo')}
+		</Button>
+		<Button
+			variant="plain"
+			tone="muted"
+			disabled={strokes.length === 0}
+			onclick={clear}
+			data-testid="handwriting-clear"
 		>
+			{t('search.handwriting.clear')}
+		</Button>
 	</div>
 
 	<p class="visually-hidden" role="status" aria-live="polite">{status}</p>

@@ -16,8 +16,10 @@
 	height={size}
 	fill="currentColor"
 	aria-hidden="true"
-	focusable="false"><path d={outline} /></svg
+	focusable="false"
 >
+	<path d={outline} />
+</svg>
 
 <style>
 	.logo {

@@ -11,18 +11,31 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('a teacher assigns a text; a student marks it done; the teacher sees who is done', async ({ page, browser, baseURL, admin, learner }) => {
+test('a teacher assigns a text; a student marks it done; the teacher sees who is done', async ({
+	page,
+	browser,
+	baseURL,
+	admin,
+	learner
+}) => {
 	const tag = randomBytes(3).toString('hex');
 	const username = `stu-${tag}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
-	const login = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+	const login = await fetch(`${baseURL}/api/auth/login`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ username, password })
+	});
 	const stu = new Api(baseURL!, ((await login.json()) as { token: string }).token);
 	const stuId = (await stu.get<{ id: number }>('/api/auth/me')).id;
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
 	const name = `Class ${tag}`;
 	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name });
-	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
+	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, {
+		role: 'groupAdmin',
+		currentPassword: ADMIN.password
+	});
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${stuId}`, { role: 'member' });
 
 	// The teacher's text, shared with the class.
@@ -32,10 +45,16 @@ test('a teacher assigns a text; a student marks it done; the teacher sees who is
 	form.set('kind', 'paste');
 	form.set('title', title);
 	form.set('file', new Blob(['猫が好きです。'], { type: 'text/plain' }), 'paste.txt');
-	const imported = await fetch(`${baseURL}/api/library/import`, { method: 'POST', headers: { authorization: `Bearer ${learner.api.token}` }, body: form });
+	const imported = await fetch(`${baseURL}/api/library/import`, {
+		method: 'POST',
+		headers: { authorization: `Bearer ${learner.api.token}` },
+		body: form
+	});
 	expect(imported.status).toBe(201);
 	const book = (await imported.json()) as { id: number };
-	await learner.api.call('PUT', `/api/library/books/${book.id}/share`, { groups: [{ id: group.id, highlights: false }] });
+	await learner.api.call('PUT', `/api/library/books/${book.id}/share`, {
+		groups: [{ id: group.id, highlights: false }]
+	});
 
 	// The teacher assigns it on the class page, in the sheet.
 	await page.goto(`/groups/${group.id}/class`);

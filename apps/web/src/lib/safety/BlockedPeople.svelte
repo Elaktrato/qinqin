@@ -32,16 +32,26 @@
 
 <Section title={t('safety.blocked.title')} level={3}>
 	<p class="muted">{t('safety.blocked.intro')}</p>
-	<LoadState resource={blocked} layout="inline" level={4} errorText={loadErrorText} empty={{ title: t('safety.blocked.none') }}>
+	<LoadState
+		resource={blocked}
+		layout="inline"
+		level={4}
+		errorText={loadErrorText}
+		empty={{ title: t('safety.blocked.none') }}
+	>
 		{#snippet children(list)}
 			<ul class="rows" aria-label={t('safety.blocked.title')}>
 				{#each list as p (p.userId)}
 					<li>
 						<span class="name">{p.username}</span>
 						<span class="muted">{t('safety.blocked.since', { date: formatDate(p.blockedAt) })}</span>
-						<Button disabled={busy} aria-label={t('safety.blocked.unblockNamed', { name: p.username })} onclick={() => void unblock(p)}
-							>{t('safety.blocked.unblock')}</Button
+						<Button
+							disabled={busy}
+							aria-label={t('safety.blocked.unblockNamed', { name: p.username })}
+							onclick={() => void unblock(p)}
 						>
+							{t('safety.blocked.unblock')}
+						</Button>
 					</li>
 				{/each}
 			</ul>

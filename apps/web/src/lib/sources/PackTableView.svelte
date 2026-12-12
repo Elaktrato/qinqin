@@ -65,18 +65,26 @@
 					<th scope="row" class="name">{@render cell(row.name, row.language)}</th>
 					{#if noteColumn}
 						<td class="note-cell">
-							{#if row.noteId}<a href={`#${row.noteId}`}
-									>{t('sources.note')}<span class="visually-hidden">{` ${t('sources.noteOn', { name: row.name })}`}</span></a
-								>{/if}
+							{#if row.noteId}<a href={`#${row.noteId}`}>
+									{t('sources.note')}<span class="visually-hidden">
+										{` ${t('sources.noteOn', { name: row.name })}`}
+									</span>
+								</a>{/if}
 						</td>
 					{/if}
-					{#if cells}{@render cells(row)}{:else if language}<td title={row.language}>{languageLabel(row.language)}</td>{/if}
+					{#if cells}{@render cells(row)}{:else if language}<td title={row.language}>
+							{languageLabel(row.language)}
+						</td>{/if}
 					<td>{row.version}</td>
 					<td class="licence">
 						{#if licenseHref[row.key]}
-							<a href={licenseHref[row.key]} rel={licenseRel} data-sveltekit-reload={licenseReload ? '' : undefined}
-								>{row.license}</a
+							<a
+								href={licenseHref[row.key]}
+								rel={licenseRel}
+								data-sveltekit-reload={licenseReload ? '' : undefined}
 							>
+								{row.license}
+							</a>
 						{:else}
 							{@render cell(row.license, row.language)}
 						{/if}

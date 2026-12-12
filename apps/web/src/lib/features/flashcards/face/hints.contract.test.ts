@@ -111,10 +111,7 @@ describe('hints contract: the grade rule', () => {
 	for (const c of fixture.results) {
 		it(c.name, () => {
 			expect(
-				applyHints(
-					{ suggested: c.result.suggested as ReviewGrade | null, meta: c.result.meta },
-					c.used
-				)
+				applyHints({ suggested: c.result.suggested as ReviewGrade | null, meta: c.result.meta }, c.used)
 			).toEqual(c.expect);
 		});
 	}

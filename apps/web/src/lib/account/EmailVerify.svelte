@@ -84,7 +84,9 @@
 
 <form onsubmit={submit} class="verify">
 	<p>
-		<Msg key="account.verify.intro" args={{ address }}>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg>
+		<Msg key="account.verify.intro" args={{ address }}>
+			{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
+		</Msg>
 	</p>
 	<label>
 		{attrs.label}
@@ -100,9 +102,7 @@
 		/>
 	</label>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	<Button type="submit" variant="primary" busy={busy} disabled={!otpComplete(code, 'email')}
-		>{submitLabel}</Button
-	>
+	<Button type="submit" variant="primary" {busy} disabled={!otpComplete(code, 'email')}>{submitLabel}</Button>
 	<p class="hint">
 		{resendText(left)}
 		<Button variant="plain" disabled={busy || left > 0} onclick={resend}>{t('account.verify.sendNew')}</Button>

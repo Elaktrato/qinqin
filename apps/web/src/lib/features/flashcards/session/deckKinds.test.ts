@@ -12,13 +12,15 @@ import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-03-01T12:00:00Z');
 
-function card(
-	id: string,
-	kind: StudyCardKind,
-	entryId: number,
-	extra: Partial<StudyCard> = {}
-): StudyCard {
-	return build.card({ id, kind, entryId, written: `字${entryId}`, createdAt: `2026-01-0${Math.min(entryId, 9)}T00:00:00.000Z`, ...extra });
+function card(id: string, kind: StudyCardKind, entryId: number, extra: Partial<StudyCard> = {}): StudyCard {
+	return build.card({
+		id,
+		kind,
+		entryId,
+		written: `字${entryId}`,
+		createdAt: `2026-01-0${Math.min(entryId, 9)}T00:00:00.000Z`,
+		...extra
+	});
 }
 
 function review(cardId: string, ts: string, grade: ReviewGrade = 3, mode: StudyCardKind = 'vocab'): ReviewEvent {
@@ -93,10 +95,7 @@ describe('reverse and cloze planning per deck', () => {
 	});
 
 	it('honours skipKinds', () => {
-		const cards = [
-			card('c-vocab-1', 'vocab', 1, { skipKinds: ['reverse'] }),
-			card('c-vocab-2', 'vocab', 2)
-		];
+		const cards = [card('c-vocab-1', 'vocab', 1, { skipKinds: ['reverse'] }), card('c-vocab-2', 'vocab', 2)];
 		const items = deckSessionItems({ ...base, cards, deckSettings: cfg('general', 'reverse') });
 		expect(ids(items)).toEqual(['companion:reverse:2']);
 	});
@@ -116,16 +115,22 @@ describe('reverse and cloze planning per deck', () => {
 
 	it('plans one opt-in item per word, reverse preferred, cloze when reverse is remembered ineligible', () => {
 		const cards = [card('c-vocab-1', 'vocab', 1), card('c-vocab-2', 'vocab', 2)];
-		const common = { ...base, cards, kinds: ['reverse', 'cloze'] as StudyCardKind[], deckSettings: cfg('general', 'reverse', 'cloze') };
+		const common = {
+			...base,
+			cards,
+			kinds: ['reverse', 'cloze'] as StudyCardKind[],
+			deckSettings: cfg('general', 'reverse', 'cloze')
+		};
 		expect(ids(deckSessionItems(common))).toEqual(['companion:reverse:1', 'companion:reverse:2']);
 		expect(ids(deckSessionItems({ ...common, skip: new Set(['reverse:1']) }))).toEqual([
 			'companion:reverse:2',
 			'companion:cloze:1'
 		]);
 		// Only cloze enabled: cloze for both.
-		expect(
-			ids(deckSessionItems({ ...common, deckSettings: cfg('general', 'cloze') }))
-		).toEqual(['companion:cloze:1', 'companion:cloze:2']);
+		expect(ids(deckSessionItems({ ...common, deckSettings: cfg('general', 'cloze') }))).toEqual([
+			'companion:cloze:1',
+			'companion:cloze:2'
+		]);
 	});
 
 	it('cloze is planned when the reverse card exists but is not due', () => {
@@ -172,13 +177,9 @@ describe('reverse and cloze planning per deck', () => {
 });
 
 describe('burying in deck sessions', () => {
-	const cards = [
-		card('c-vocab-1', 'vocab', 1),
-		card('c-reverse-1', 'reverse', 1),
-		card('c-vocab-2', 'vocab', 2)
-	];
+	const cards = [card('c-vocab-1', 'vocab', 1), card('c-reverse-1', 'reverse', 1), card('c-vocab-2', 'vocab', 2)];
 
-	it('an answer today removes the word\'s opt-in items (real and virtual)', () => {
+	it("an answer today removes the word's opt-in items (real and virtual)", () => {
 		const reviews = [review('c-vocab-1', '2026-03-01T08:00:00Z', 3)];
 		const items = deckSessionItems({
 			...base,
@@ -233,7 +234,8 @@ describe('burying in level sessions', () => {
 		const excludeEntries = buriedLevelEntries(buried, cards);
 		expect([...excludeEntries]).toEqual([1]);
 		const entries = [1, 2, 3].map((id) => ({ id, kind: 'word' }));
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
 			entries,
 			cards,
 			reviews,
@@ -245,10 +247,17 @@ describe('burying in level sessions', () => {
 		});
 		expect(queue.map((item) => item.entryId)).toEqual([2, 3]);
 		// levelSessionItems also drops anything buried that slipped in.
-		const plain = buildLevelQueue({ ctx: UTC_CONTEXT, entries, cards, reviews, newLimit: 3, reviewLimit: 10, now: NOW, w: DEFAULT_W });
-		expect(
-			levelSessionItems(plain, cards, ['vocab'], buried).map((item) => item.entryId)
-		).toEqual([2, 3]);
+		const plain = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			entries,
+			cards,
+			reviews,
+			newLimit: 3,
+			reviewLimit: 10,
+			now: NOW,
+			w: DEFAULT_W
+		});
+		expect(levelSessionItems(plain, cards, ['vocab'], buried).map((item) => item.entryId)).toEqual([2, 3]);
 	});
 });
 
@@ -273,7 +282,11 @@ describe('level exclusion only follows vocab and writing', () => {
 
 describe('orphan opt-in cards', () => {
 	it('a reverse card without a live vocab row of its word is not queued', () => {
-		const cards = [card('c-reverse-1', 'reverse', 1), card('c-vocab-2', 'vocab', 2), card('c-reverse-2', 'reverse', 2)];
+		const cards = [
+			card('c-reverse-1', 'reverse', 1),
+			card('c-vocab-2', 'vocab', 2),
+			card('c-reverse-2', 'reverse', 2)
+		];
 		const items = deckSessionItems({
 			...base,
 			cards,

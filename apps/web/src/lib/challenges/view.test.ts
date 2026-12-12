@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import kinds from '../../../../../docs/contracts/challenges/kinds.json';
 import type { ChallengeKind, KindSpec } from '#lib/api/challenges.ts';
-import { bar, daysLeft, isoDate, KIND_LABELS, kindLabel, noticeText, progressLine, splitChallenges, stateOn, validAmount } from './view';
+import {
+	bar,
+	daysLeft,
+	isoDate,
+	KIND_LABELS,
+	kindLabel,
+	noticeText,
+	progressLine,
+	splitChallenges,
+	stateOn,
+	validAmount
+} from './view';
 
 describe('challenge view', () => {
 	it('labels every kind of kinds.json, in its order', () => {

@@ -3,7 +3,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ page: { status: 500, error: { message: 'Internal Error' }, url: new URL('http://localhost/grammar') } }));
+const state = vi.hoisted(() => ({
+	page: { status: 500, error: { message: 'Internal Error' }, url: new URL('http://localhost/grammar') }
+}));
 vi.mock('$app/state', () => state);
 vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage: vi.fn() }));
 

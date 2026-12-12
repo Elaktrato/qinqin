@@ -33,7 +33,9 @@ describe('colourFindings', () => {
 	it('finds named colours but not transparent, currentColor or inherit', () => {
 		expect(
 			texts(
-				svelte('a { color: white; background: transparent; border-color: currentColor; fill: inherit; stroke: Red; }')
+				svelte(
+					'a { color: white; background: transparent; border-color: currentColor; fill: inherit; stroke: Red; }'
+				)
 			)
 		).toEqual(['white', 'Red']);
 	});
@@ -88,6 +90,9 @@ describe('colourFindings', () => {
 	});
 
 	it('scans a whole .css file', () => {
-		expect(texts('body { background: var(--panel, Canvas); }\n.x { color: #000; }', 'css')).toEqual(['Canvas', '#000']);
+		expect(texts('body { background: var(--panel, Canvas); }\n.x { color: #000; }', 'css')).toEqual([
+			'Canvas',
+			'#000'
+		]);
 	});
 });

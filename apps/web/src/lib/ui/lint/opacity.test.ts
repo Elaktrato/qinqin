@@ -25,7 +25,9 @@ describe('opacityFindings', () => {
 
 	it('disabled states are exempt', () => {
 		expect(
-			texts("button:disabled { opacity: 0.5; } .x[disabled] { opacity: .5 } .y[aria-disabled='true'] { opacity: .5 }")
+			texts(
+				"button:disabled { opacity: 0.5; } .x[disabled] { opacity: .5 } .y[aria-disabled='true'] { opacity: .5 }"
+			)
 		).toEqual([]);
 	});
 

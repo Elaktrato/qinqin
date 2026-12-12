@@ -94,7 +94,9 @@
 		</ul>
 	</section>
 	{#if answered}
-		<p role="status">{grade === 1 ? t('practice.translation.drill.notYetDone') : t('practice.translation.drill.hadItDone')}</p>
+		<p role="status">
+			{grade === 1 ? t('practice.translation.drill.notYetDone') : t('practice.translation.drill.hadItDone')}
+		</p>
 	{:else}
 		<div class="actions" role="group" aria-label={t('practice.translation.drill.gradeLabel')}>
 			<Button variant="primary" onclick={() => choose(3)}>{t('practice.translation.drill.hadIt')}</Button>

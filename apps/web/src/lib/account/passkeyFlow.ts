@@ -24,12 +24,17 @@ export class PasskeyCancelled extends Error {
 	}
 }
 
-async function get(deps: PasskeyDeps, options: unknown, extra: Partial<CredentialRequestOptions> = {}): Promise<unknown> {
+async function get(
+	deps: PasskeyDeps,
+	options: unknown,
+	extra: Partial<CredentialRequestOptions> = {}
+): Promise<unknown> {
 	let cred: Credential | null;
 	try {
 		cred = await deps.credentials.get({ publicKey: requestOptions(options), ...extra });
 	} catch (err) {
-		if (err instanceof DOMException && (err.name === 'NotAllowedError' || err.name === 'AbortError')) throw new PasskeyCancelled();
+		if (err instanceof DOMException && (err.name === 'NotAllowedError' || err.name === 'AbortError'))
+			throw new PasskeyCancelled();
 		throw err;
 	}
 	if (!cred) throw new PasskeyCancelled();
@@ -41,7 +46,10 @@ async function get(deps: PasskeyDeps, options: unknown, extra: Partial<Credentia
  * offers the passkeys in the username field's autofill and the promise
  * waits until one is picked (or `signal` aborts it).
  */
-export async function passkeySignIn(deps: PasskeyDeps, opts: { conditional?: boolean; signal?: AbortSignal } = {}): Promise<LoginBody> {
+export async function passkeySignIn(
+	deps: PasskeyDeps,
+	opts: { conditional?: boolean; signal?: AbortSignal } = {}
+): Promise<LoginBody> {
 	const a = apiOf(deps);
 	const begun = await a.passkeyLoginBegin();
 	const extra: Partial<CredentialRequestOptions> = {};
@@ -76,7 +84,8 @@ export async function passkeyRegister(
 	try {
 		cred = await deps.credentials.create({ publicKey: creationOptions(begun.publicKey) });
 	} catch (err) {
-		if (err instanceof DOMException && (err.name === 'NotAllowedError' || err.name === 'AbortError')) throw new PasskeyCancelled();
+		if (err instanceof DOMException && (err.name === 'NotAllowedError' || err.name === 'AbortError'))
+			throw new PasskeyCancelled();
 		// InvalidStateError: this authenticator already holds a passkey of this account.
 		if (err instanceof DOMException && err.name === 'InvalidStateError') throw new PasskeyAlreadyHere();
 		throw err;

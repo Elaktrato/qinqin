@@ -8,7 +8,11 @@ const line = (sts: (number | null)[]) => sts.map((st, i) => ({ time: i * 0.01, s
 
 describe('PitchLines', () => {
 	it('is one named image with both lines', () => {
-		render(PitchLines, { model: line([0, 1, 2, 3]), learner: line([0, 0.5, 1, 2]), label: 'Your pitch and the model\'s' });
+		render(PitchLines, {
+			model: line([0, 1, 2, 3]),
+			learner: line([0, 0.5, 1, 2]),
+			label: "Your pitch and the model's"
+		});
 		const img = screen.getByRole('img', { name: "Your pitch and the model's" });
 		expect(img.querySelector('[data-line="model"]')).not.toBeNull();
 		expect(img.querySelector('[data-line="learner"]')).not.toBeNull();

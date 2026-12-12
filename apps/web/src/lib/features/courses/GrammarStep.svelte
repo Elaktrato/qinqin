@@ -16,7 +16,13 @@
 	import { recordRun } from '#lib/features/grammar/progress.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 
-	let { point, available, workspaceId, ondone }: { point: string; available: boolean; workspaceId: number; ondone: (score: number, total: number) => void } = $props();
+	let {
+		point,
+		available,
+		workspaceId,
+		ondone
+	}: { point: string; available: boolean; workspaceId: number; ondone: (score: number, total: number) => void } =
+		$props();
 
 	const session = useSession();
 	const roman = useRomanisation();
@@ -51,7 +57,9 @@
 		};
 	});
 
-	const exercises = $derived(data ? buildExercises(data.lesson, data.lesson.id).filter((e) => e.kind === 'cloze') : []);
+	const exercises = $derived(
+		data ? buildExercises(data.lesson, data.lesson.id).filter((e) => e.kind === 'cloze') : []
+	);
 	const current = $derived(exercises[index] ?? null);
 	const parts = $derived(current ? clozeParts(current.example.text, current.example.focus) : null);
 
@@ -76,7 +84,9 @@
 		const score = results.filter(Boolean).length;
 		if (ids !== null) {
 			// A run that cannot be sent now waits in the outbox; a deleted workspace loses it.
-			await recordRun(session, workspaceId, ids.packId, ids.lessonId, score, exercises.length, undefined).catch(() => undefined);
+			await recordRun(session, workspaceId, ids.packId, ids.lessonId, score, exercises.length, undefined).catch(
+				() => undefined
+			);
 		}
 		ondone(score, exercises.length);
 	}
@@ -98,7 +108,9 @@
 				{@const at = ex.focus ? ex.text.indexOf(ex.focus) : -1}
 				<li>
 					<p class="example" lang={data.textLang}>
-						{#if at >= 0}{ex.text.slice(0, at)}<span class="target">{ex.focus}</span>{ex.text.slice(at + ex.focus.length)}{:else}{ex.text}{/if}
+						{#if at >= 0}{ex.text.slice(0, at)}<span class="target">{ex.focus}</span>{ex.text.slice(
+								at + ex.focus.length
+							)}{:else}{ex.text}{/if}
 					</p>
 					{#if roman.text(ex.reading, data.view.pack.language)}<p class="reading">{ex.reading}</p>{/if}
 					<p class="translation">{ex.translation}</p>
@@ -106,12 +118,20 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="more"><a href={grammarHref({ view: 'lesson', pack: data.view.pack.packId, lesson: data.lesson.id })}>{t('courses.grammar.open')}</a></p>
-		<Button variant="primary" onclick={() => void practise()}>{exercises.length > 0 ? t('courses.grammar.practise') : t('courses.player.continue')}</Button>
+		<p class="more">
+			<a href={grammarHref({ view: 'lesson', pack: data.view.pack.packId, lesson: data.lesson.id })}>
+				{t('courses.grammar.open')}
+			</a>
+		</p>
+		<Button variant="primary" onclick={() => void practise()}>
+			{exercises.length > 0 ? t('courses.grammar.practise') : t('courses.player.continue')}
+		</Button>
 	</section>
 {:else if current && parts}
 	{#key index}
-		<p class="instruction" tabindex="-1" bind:this={heading}>{t('courses.grammar.cloze', { n: index + 1, total: exercises.length })}</p>
+		<p class="instruction" tabindex="-1" bind:this={heading}>
+			{t('courses.grammar.cloze', { n: index + 1, total: exercises.length })}
+		</p>
 		<p class="translation">{current.example.translation}</p>
 		<ClozeChoice
 			before={parts.before}

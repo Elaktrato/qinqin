@@ -5,7 +5,16 @@
 	// a switch on keeps a wider audience, off is only me), and the ways to the profile's audience table and to the
 	// people you blocked.
 	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
-	import { endPairGoal, loadFriends, muteFriend, saveSharing, type Friend, type FriendsView, type Sharing, type SharingItem } from '#lib/api/friends.ts';
+	import {
+		endPairGoal,
+		loadFriends,
+		muteFriend,
+		saveSharing,
+		type Friend,
+		type FriendsView,
+		type Sharing,
+		type SharingItem
+	} from '#lib/api/friends.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { Button, LoadState, PageHead, ProgressRow, Row, Section, SwitchRow, resource } from '#lib/ui/index.ts';
 	import Avatar from '#lib/frame/Avatar.svelte';
@@ -46,8 +55,16 @@
 
 	function goalLine(f: Friend): string {
 		const g = f.goal!;
-		if (!g.accepted) return g.proposedByMe ? t('friends.goal.proposed', { minutes: g.minutes, name: f.username }) : t('friends.goal.offer', { minutes: g.minutes, name: f.username });
-		return t('friends.goal.progress', { minutes: g.minutes, me: g.me?.days ?? 0, name: f.username, friend: g.friend?.days ?? 0 });
+		if (!g.accepted)
+			return g.proposedByMe
+				? t('friends.goal.proposed', { minutes: g.minutes, name: f.username })
+				: t('friends.goal.offer', { minutes: g.minutes, name: f.username });
+		return t('friends.goal.progress', {
+			minutes: g.minutes,
+			me: g.me?.days ?? 0,
+			name: f.username,
+			friend: g.friend?.days ?? 0
+		});
 	}
 </script>
 
@@ -60,8 +77,14 @@
 					{@const g = f.goal!}
 					{#if g.accepted}
 						{@const bar = goalBar(g)}
-						<ProgressRow label={f.username} sub={goalLine(f)} value={bar.done} max={bar.of} valueText={t('friends.goal.days', { done: bar.done, of: bar.of })}
-							href={`/people/${f.userId}`}>
+						<ProgressRow
+							label={f.username}
+							sub={goalLine(f)}
+							value={bar.done}
+							max={bar.of}
+							valueText={t('friends.goal.days', { done: bar.done, of: bar.of })}
+							href={`/people/${f.userId}`}
+						>
 							{#snippet lead()}<Avatar name={f.username} />{/snippet}
 						</ProgressRow>
 					{:else}
@@ -70,15 +93,23 @@
 						</Row>
 					{/if}
 					<div class="end">
-						<Button variant="plain" tone="muted" disabled={busy} aria-label={t('friends.goal.endNamed', { name: f.username })}
-							onclick={() => act(() => endPairGoal(f.userId), t('friends.goal.ended'))}>{g.accepted ? t('friends.goal.end') : t('friends.goal.withdraw')}</Button
+						<Button
+							variant="plain"
+							tone="muted"
+							disabled={busy}
+							aria-label={t('friends.goal.endNamed', { name: f.username })}
+							onclick={() => act(() => endPairGoal(f.userId), t('friends.goal.ended'))}
 						>
+							{g.accepted ? t('friends.goal.end') : t('friends.goal.withdraw')}
+						</Button>
 					</div>
 				{:else}
 					<p class="quiet">{t('friends.goal.none')}</p>
 				{/each}
 				{#if v.friends.some((f) => f.goal === null)}
-					<span><Button icon="add" onclick={() => (proposing = true)}>{t('friends.goal.proposeOne')}</Button></span>
+					<span>
+						<Button icon="add" onclick={() => (proposing = true)}>{t('friends.goal.proposeOne')}</Button>
+					</span>
 				{/if}
 			</Section>
 
@@ -86,15 +117,28 @@
 				<Section title={t('friends.nudges.title')}>
 					<p class="quiet">{t('friends.nudges.rule')}</p>
 					{#each v.friends as f (f.userId)}
-						<SwitchRow label={t('friends.nudges.may', { name: f.username })} checked={!f.muted} disabled={busy}
-							onchange={(on) => void act(() => muteFriend(f.userId, !on), t(on ? 'friends.unmuted' : 'friends.muted', { name: f.username }))} />
+						<SwitchRow
+							label={t('friends.nudges.may', { name: f.username })}
+							checked={!f.muted}
+							disabled={busy}
+							onchange={(on) =>
+								void act(
+									() => muteFriend(f.userId, !on),
+									t(on ? 'friends.unmuted' : 'friends.muted', { name: f.username })
+								)}
+						/>
 					{/each}
 				</Section>
 			{/if}
 
 			<Section title={t('friends.sharing.see')}>
 				{#each ITEMS as item (item.id)}
-					<SwitchRow label={t(item.label)} checked={v.sharing[item.id]} disabled={busy} onchange={(on) => void share(v.sharing, item.id, on)} />
+					<SwitchRow
+						label={t(item.label)}
+						checked={v.sharing[item.id]}
+						disabled={busy}
+						onchange={(on) => void share(v.sharing, item.id, on)}
+					/>
 				{/each}
 				<p class="quiet">{t('friends.sharing.note')}</p>
 				<Row label={t('friends.sharing.profile')} href="/profile/privacy" />
@@ -103,11 +147,14 @@
 
 			<p class="status" role="status">{notice}</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<SharedGoalSheet bind:open={proposing} friends={v.friends.filter((f) => f.goal === null)}
+			<SharedGoalSheet
+				bind:open={proposing}
+				friends={v.friends.filter((f) => f.goal === null)}
 				onproposed={(names) => {
 					notice = t('friends.goal.sent', { names: names.join(', ') });
 					void view.reload();
-				}} />
+				}}
+			/>
 		{/snippet}
 	</LoadState>
 </div>

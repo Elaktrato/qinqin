@@ -48,21 +48,98 @@ export interface FamilyDef {
 
 /** Catalogue order: it breaks ties in every list. */
 export const FAMILIES: readonly FamilyDef[] = [
-	{ family: 'reviews', thresholds: [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000], unit: 'count', requires: 'flashcards', hanOnly: false, source: 'log' },
-	{ family: 'words-studied', thresholds: [10, 50, 100, 250, 500, 1000, 2500, 5000, 10000], unit: 'count', requires: 'flashcards', hanOnly: false, source: 'log' },
-	{ family: 'words-mature', thresholds: [10, 50, 100, 250, 500, 1000, 2500, 5000], unit: 'count', requires: 'flashcards', hanOnly: false, source: 'replay' },
-	{ family: 'characters-learned', thresholds: [10, 50, 100, 250, 500, 1000, 2000, 3000, 5000], unit: 'count', requires: 'flashcards', hanOnly: true, source: 'replay' },
-	{ family: 'streak', thresholds: [3, 7, 14, 30, 60, 100, 180, 365, 500, 730, 1000], unit: 'days', requires: 'flashcards', hanOnly: false, source: 'log' },
-	{ family: 'days-active', thresholds: [10, 30, 50, 100, 200, 365, 500, 1000], unit: 'days', requires: null, hanOnly: false, source: 'log' },
-	{ family: 'reading-hours', thresholds: [1, 5, 10, 25, 50, 100, 250, 500, 1000], unit: 'hours', requires: 'reader', hanOnly: false, source: 'log' },
-	{ family: 'journal-entries', thresholds: [1, 10, 25, 50, 100, 250, 365, 500], unit: 'count', requires: 'journal', hanOnly: false, source: 'log' },
-	{ family: 'level-complete', thresholds: [], unit: 'count', requires: 'flashcards', hanOnly: false, source: 'replay' },
+	{
+		family: 'reviews',
+		thresholds: [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000],
+		unit: 'count',
+		requires: 'flashcards',
+		hanOnly: false,
+		source: 'log'
+	},
+	{
+		family: 'words-studied',
+		thresholds: [10, 50, 100, 250, 500, 1000, 2500, 5000, 10000],
+		unit: 'count',
+		requires: 'flashcards',
+		hanOnly: false,
+		source: 'log'
+	},
+	{
+		family: 'words-mature',
+		thresholds: [10, 50, 100, 250, 500, 1000, 2500, 5000],
+		unit: 'count',
+		requires: 'flashcards',
+		hanOnly: false,
+		source: 'replay'
+	},
+	{
+		family: 'characters-learned',
+		thresholds: [10, 50, 100, 250, 500, 1000, 2000, 3000, 5000],
+		unit: 'count',
+		requires: 'flashcards',
+		hanOnly: true,
+		source: 'replay'
+	},
+	{
+		family: 'streak',
+		thresholds: [3, 7, 14, 30, 60, 100, 180, 365, 500, 730, 1000],
+		unit: 'days',
+		requires: 'flashcards',
+		hanOnly: false,
+		source: 'log'
+	},
+	{
+		family: 'days-active',
+		thresholds: [10, 30, 50, 100, 200, 365, 500, 1000],
+		unit: 'days',
+		requires: null,
+		hanOnly: false,
+		source: 'log'
+	},
+	{
+		family: 'reading-hours',
+		thresholds: [1, 5, 10, 25, 50, 100, 250, 500, 1000],
+		unit: 'hours',
+		requires: 'reader',
+		hanOnly: false,
+		source: 'log'
+	},
+	{
+		family: 'journal-entries',
+		thresholds: [1, 10, 25, 50, 100, 250, 365, 500],
+		unit: 'count',
+		requires: 'journal',
+		hanOnly: false,
+		source: 'log'
+	},
+	{
+		family: 'level-complete',
+		thresholds: [],
+		unit: 'count',
+		requires: 'flashcards',
+		hanOnly: false,
+		source: 'replay'
+	},
 	{ family: 'course-started', thresholds: [], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' },
 	{ family: 'course-unit', thresholds: [], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' },
 	{ family: 'course-section', thresholds: [], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' },
 	{ family: 'course-script', thresholds: [], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' },
-	{ family: 'course-characters', thresholds: [100, 250, 500, 1000], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' },
-	{ family: 'course-words', thresholds: [50, 100, 250, 500, 1000, 1500, 2000, 3000], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' },
+	{
+		family: 'course-characters',
+		thresholds: [100, 250, 500, 1000],
+		unit: 'count',
+		requires: 'courses',
+		hanOnly: false,
+		source: 'course'
+	},
+	{
+		family: 'course-words',
+		thresholds: [50, 100, 250, 500, 1000, 1500, 2000, 3000],
+		unit: 'count',
+		requires: 'courses',
+		hanOnly: false,
+		source: 'course'
+	},
 	{ family: 'course-graduated', thresholds: [], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' }
 ];
 
@@ -128,9 +205,7 @@ export type ParsedCourseId =
 	| { family: CourseFamily; course: string; threshold: number };
 
 export type ParsedId =
-	| { family: ThresholdFamily; threshold: number }
-	| { family: 'level-complete'; deckId: string }
-	| ParsedCourseId;
+	{ family: ThresholdFamily; threshold: number } | { family: 'level-complete'; deckId: string } | ParsedCourseId;
 
 function parseCourseId(family: CourseFamily, rest: string): ParsedCourseId | null {
 	const kind = COURSE_PART[family];

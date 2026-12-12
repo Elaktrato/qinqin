@@ -10,7 +10,9 @@ const running = fx.speech.answers[0].answer;
 const noEngine = fx.speech.answers[1].answer;
 
 const json = (body: unknown, status = 200) =>
-	body === undefined ? new Response(null, { status: 204 }) : new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+	body === undefined
+		? new Response(null, { status: 204 })
+		: new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 interface Call {
 	method: string;
@@ -53,23 +55,35 @@ describe('SpeechAdmin', () => {
 		expect((await offer()).getAttribute('aria-checked')).toBe('true');
 		expect(screen.getByText('Speech engine: protocol 1 · ONNX Runtime 1.30.0 · jpreprocess 0.17.0')).toBeTruthy();
 		const list = screen.getByRole('list', { name: 'Languages and their voices' });
-		const rows = within(list).getAllByRole('listitem').map((li) => li.textContent ?? '');
+		const rows = within(list)
+			.getAllByRole('listitem')
+			.map((li) => li.textContent ?? '');
 		expect(rows[0]).toContain('Installed · engine present · running');
 		expect(rows[1]).toContain('Not installed · engine present · idle');
 		expect(screen.getByText(/about 400 MB of memory while it is loaded/)).toBeTruthy();
 		expect(screen.getByText(/about a second of CPU time/)).toBeTruthy();
 		expect(screen.getByText(/up to 500 MB by default/)).toBeTruthy();
 		expect(screen.getByText('Clip cache').closest('.row')?.textContent).toMatch(/Clip cache\s*7\.3\sMB/);
-		expect(screen.getByRole('link', { name: /Install the voices under Packs/ }).getAttribute('href')).toBe('/settings?tab=admin&section=packs');
+		expect(screen.getByRole('link', { name: /Install the voices under Packs/ }).getAttribute('href')).toBe(
+			'/settings?tab=admin&section=packs'
+		);
 		expect(screen.queryByText(/has no speech engine/)).toBeNull();
 	});
 
 	it('the switch saves', async () => {
 		render(SpeechAdmin);
 		await fireEvent.click(await offer());
-		await waitFor(() => expect(calls.find((c) => c.method === 'PUT')).toEqual({ method: 'PUT', path: '/api/admin/speech', body: { enabled: false } }));
+		await waitFor(() =>
+			expect(calls.find((c) => c.method === 'PUT')).toEqual({
+				method: 'PUT',
+				path: '/api/admin/speech',
+				body: { enabled: false }
+			})
+		);
 		await waitFor(async () => expect((await offer()).getAttribute('aria-checked')).toBe('false'));
-		expect((await screen.findByRole('status')).textContent).toBe('The natural voice is no longer offered; play buttons use the device voice.');
+		expect((await screen.findByRole('status')).textContent).toBe(
+			'The natural voice is no longer offered; play buttons use the device voice.'
+		);
 	});
 
 	it('a refused save goes back to the stored state and says so', async () => {
@@ -84,7 +98,9 @@ describe('SpeechAdmin', () => {
 		answer = noEngine;
 		render(SpeechAdmin);
 		const code = await screen.findByText('WITH_SPEECH=1', { selector: 'code' });
-		expect(code.closest('p')?.textContent).toBe('This server build has no speech engine (build it with WITH_SPEECH=1).');
+		expect(code.closest('p')?.textContent).toBe(
+			'This server build has no speech engine (build it with WITH_SPEECH=1).'
+		);
 		const rows = within(screen.getByRole('list', { name: 'Languages and their voices' })).getAllByRole('listitem');
 		for (const li of rows) expect(li.textContent).toContain('Not installed · engine missing · idle');
 		expect(screen.queryByText(/^Speech engine:/)).toBeNull();
@@ -106,7 +122,9 @@ describe('SpeechAdmin', () => {
 		expect(calls.some((c) => c.method === 'DELETE')).toBe(false);
 		answer = { ...running, cacheBytes: 0 };
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Empty cache' }));
-		await waitFor(() => expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/admin/speech/cache')).toBe(true));
+		await waitFor(() =>
+			expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/admin/speech/cache')).toBe(true)
+		);
 		expect(await screen.findByText('The clip cache has been emptied.')).toBeTruthy();
 		await waitFor(() => expect(screen.queryByRole('button', { name: 'Empty cache' })).toBeNull());
 	});

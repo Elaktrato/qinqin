@@ -73,7 +73,11 @@ function readLanguage(raw: unknown): SpeechLanguage | null {
 	const voices = Array.isArray(o.voices) ? o.voices.filter(isVoice) : [];
 	if (voices.length === 0) return null;
 	const p = o.pack !== null && typeof o.pack === 'object' ? (o.pack as Record<string, unknown>) : {};
-	return { lang: o.lang, voices, pack: { id: str(p.id), version: str(p.version), licence: str(p.licence), attribution: str(p.attribution) } };
+	return {
+		lang: o.lang,
+		voices,
+		pack: { id: str(p.id), version: str(p.version), licence: str(p.licence), attribution: str(p.attribution) }
+	};
 }
 
 /**
@@ -84,8 +88,13 @@ export function readSpeechStatus(raw: unknown): SpeechStatus {
 	if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return speechOff();
 	const o = raw as Record<string, unknown>;
 	if (o.enabled !== true) return speechOff();
-	const languages = (Array.isArray(o.languages) ? o.languages : []).map(readLanguage).filter((l): l is SpeechLanguage => l !== null);
-	const max = typeof o.maxTextRunes === 'number' && Number.isInteger(o.maxTextRunes) && o.maxTextRunes > 0 ? o.maxTextRunes : SPEECH_MAX_TEXT_RUNES;
+	const languages = (Array.isArray(o.languages) ? o.languages : [])
+		.map(readLanguage)
+		.filter((l): l is SpeechLanguage => l !== null);
+	const max =
+		typeof o.maxTextRunes === 'number' && Number.isInteger(o.maxTextRunes) && o.maxTextRunes > 0
+			? o.maxTextRunes
+			: SPEECH_MAX_TEXT_RUNES;
 	return { enabled: languages.length > 0, languages, maxTextRunes: max };
 }
 

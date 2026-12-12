@@ -27,7 +27,12 @@ afterEach(cleanup);
 function caps(language: string, verticalReady?: boolean): Capabilities {
 	return {
 		ai: { available: false, banner: null } as never,
-		ocr: { available: true, languageReady: true, language, ...(verticalReady === undefined ? {} : { verticalReady }) }
+		ocr: {
+			available: true,
+			languageReady: true,
+			language,
+			...(verticalReady === undefined ? {} : { verticalReady })
+		}
 	};
 }
 

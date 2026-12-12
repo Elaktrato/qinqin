@@ -25,13 +25,15 @@ export function parityProblems(lang: string, messages: Catalogue, en: Catalogue)
 			continue;
 		}
 		const base = messageShape(en[key]);
-		if (base.args.join() !== here.args.join()) out.push(`${key}: arguments ${base.args.join()} != ${here.args.join()}`);
+		if (base.args.join() !== here.args.join())
+			out.push(`${key}: arguments ${base.args.join()} != ${here.args.join()}`);
 		if (base.tags.join() !== here.tags.join()) out.push(`${key}: tags ${base.tags.join()} != ${here.tags.join()}`);
 		if (base.plural && !here.plural) out.push(`${key}: plural in en, not here`);
 		else if (!base.plural && here.plural) out.push(`${key}: plural here, not in en`);
 		else if (here.plural) {
 			const got = [...here.categories].sort();
-			if (got.join() !== expected.join()) out.push(`${key}: plural categories ${expected.join()} != ${got.join()}`);
+			if (got.join() !== expected.join())
+				out.push(`${key}: plural categories ${expected.join()} != ${got.join()}`);
 		}
 	}
 	return out;

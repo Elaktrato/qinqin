@@ -50,7 +50,9 @@ beforeEach(() => {
 		decks: [greetings, verbs],
 		cards: [card(1, ['d1']), card(2, ['d1', 'd2']), card(3, ['d1'])],
 		reviews: [],
-		merged: 0, grammarRuns: [], courseEvents: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: [],
 		deckSettings: { d1: { deckId: 'd1', cardTypes: ['cloze'], extra: {} } }
 	});
 	vi.mocked(renameDeck).mockResolvedValue({ ...greetings, name: 'Hello' });
@@ -193,10 +195,15 @@ describe('DeckSettingsView', () => {
 			);
 			expect(select().value).toBe('added');
 			await fireEvent.change(select(), { target: { value: 'frequency' } });
-			await waitFor(() => expect(saveDeckNewOrder).toHaveBeenCalledWith(expect.anything(), 1, 'd1', { by: 'frequency' }));
+			await waitFor(() =>
+				expect(saveDeckNewOrder).toHaveBeenCalledWith(expect.anything(), 1, 'd1', { by: 'frequency' })
+			);
 			await fireEvent.change(select(), { target: { value: 'level:hsk-words' } });
 			await waitFor(() =>
-				expect(saveDeckNewOrder).toHaveBeenCalledWith(expect.anything(), 1, 'd1', { by: 'level', packId: 'hsk-words' })
+				expect(saveDeckNewOrder).toHaveBeenCalledWith(expect.anything(), 1, 'd1', {
+					by: 'level',
+					packId: 'hsk-words'
+				})
 			);
 			expect(saveDeckCardTypes).not.toHaveBeenCalled();
 		});
@@ -206,7 +213,9 @@ describe('DeckSettingsView', () => {
 				decks: [greetings],
 				cards: [],
 				reviews: [],
-				merged: 0, grammarRuns: [], courseEvents: [],
+				merged: 0,
+				grammarRuns: [],
+				courseEvents: [],
 				deckSettings: { d1: { deckId: 'd1', cardTypes: [], newOrder: { by: 'frequency' }, extra: {} } }
 			});
 			render(DeckSettingsView, { props: { deckId: 'd1' }, context: ctx.context });
@@ -229,7 +238,9 @@ describe('DeckSettingsView', () => {
 				decks: [greetings],
 				cards: [],
 				reviews: [],
-				merged: 0, grammarRuns: [], courseEvents: [],
+				merged: 0,
+				grammarRuns: [],
+				courseEvents: [],
 				deckSettings: { d1: { deckId: 'd1', cardTypes: [], newOrder: { by: 'frequency' }, extra: {} } }
 			});
 			render(DeckSettingsView, { props: { deckId: 'd1' }, context: ctx.context });
@@ -246,7 +257,9 @@ describe('DeckSettingsView', () => {
 				decks: [greetings],
 				cards: [],
 				reviews: [],
-				merged: 0, grammarRuns: [], courseEvents: [],
+				merged: 0,
+				grammarRuns: [],
+				courseEvents: [],
 				deckSettings: { d1: { deckId: 'd1', cardTypes: [], newOrder: { by: 'frequency' }, extra: {} } }
 			});
 			render(DeckSettingsView, { props: { deckId: 'd1' }, context: ctx.context });
@@ -269,7 +282,9 @@ describe('DeckSettingsView', () => {
 			render(DeckSettingsView, { props: { deckId: 'general' }, context: ctx.context });
 			await waitFor(() => expect(select().options.length).toBe(3));
 			await fireEvent.change(select(), { target: { value: 'frequency' } });
-			await waitFor(() => expect(saveDeckNewOrder).toHaveBeenCalledWith(expect.anything(), 1, 'general', { by: 'frequency' }));
+			await waitFor(() =>
+				expect(saveDeckNewOrder).toHaveBeenCalledWith(expect.anything(), 1, 'general', { by: 'frequency' })
+			);
 		});
 	});
 });

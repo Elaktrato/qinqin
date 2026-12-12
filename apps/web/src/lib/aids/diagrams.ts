@@ -50,7 +50,8 @@ export const MAX_PARTS = 24;
 export const MAX_PART_LENGTH = 40;
 
 const SKIPPED = /[\p{P}\s]/gu;
-const isRole = (v: unknown): v is DiagramRole => typeof v === 'string' && (DIAGRAM_ROLES as readonly string[]).includes(v);
+const isRole = (v: unknown): v is DiagramRole =>
+	typeof v === 'string' && (DIAGRAM_ROLES as readonly string[]).includes(v);
 
 /** cover: the text a diagram's parts must join to: the sentence without punctuation and white space. */
 const cover = (text: string): string => text.replace(SKIPPED, '');
@@ -151,5 +152,7 @@ export function roleColors(colors: Pick<ThemeColors, 'panel' | 'text'>): Record<
 /** roleStyle: the custom properties a diagram's element carries for the painted theme (`--role-subject-bg: ...`). */
 export function roleStyle(colors: Pick<ThemeColors, 'panel' | 'text'>): string {
 	const all = roleColors(colors);
-	return DIAGRAM_ROLES.map((role) => `--role-${role}-bg:${all[role].bg};--role-${role}-edge:${all[role].edge}`).join(';');
+	return DIAGRAM_ROLES.map((role) => `--role-${role}-bg:${all[role].bg};--role-${role}-edge:${all[role].edge}`).join(
+		';'
+	);
 }

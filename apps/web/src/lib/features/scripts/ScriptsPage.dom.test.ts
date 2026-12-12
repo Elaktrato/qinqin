@@ -59,7 +59,8 @@ describe('the writing-system trainer page', () => {
 		expect(await screen.findByRole('link', { name: 'Katakana' })).toBeTruthy();
 		expect(screen.getByRole('button', { name: 'あ, a, Not studied' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'With dakuten' })).toBeTruthy();
-		for (const mode of ['Recognise', 'Recall', 'Read', 'Type']) expect(screen.getByRole('link', { name: new RegExp(`^${mode}`) })).toBeTruthy();
+		for (const mode of ['Recognise', 'Recall', 'Read', 'Type'])
+			expect(screen.getByRole('link', { name: new RegExp(`^${mode}`) })).toBeTruthy();
 		expect(primaryActions(document.body)).toHaveLength(1);
 	});
 
@@ -90,7 +91,9 @@ describe('the writing-system trainer page', () => {
 		open('ko');
 		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
 		// The syllable builder is its own page (#360 HangulBuild board).
-		expect((await screen.findByRole('link', { name: /^Build a syllable/ })).getAttribute('href')).toBe('/scripts/hangul/build');
+		expect((await screen.findByRole('link', { name: /^Build a syllable/ })).getAttribute('href')).toBe(
+			'/scripts/hangul/build'
+		);
 		expect(screen.queryByRole('link', { name: 'Katakana' })).toBeNull();
 	});
 
@@ -99,8 +102,12 @@ describe('the writing-system trainer page', () => {
 		render(ScriptsPage, { props: { rest: 'hangul/build' }, context: ctx.context });
 		expect(await screen.findByRole('heading', { level: 1, name: 'Build a syllable' })).toBeTruthy();
 		expect(await screen.findByText('Reads as ga')).toBeTruthy();
-		await fireEvent.click(within(screen.getByRole('radiogroup', { name: 'First consonant' })).getByRole('radio', { name: 'ㅎ' }));
-		await fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Final consonant' })).getByRole('radio', { name: 'ㄴ' }));
+		await fireEvent.click(
+			within(screen.getByRole('radiogroup', { name: 'First consonant' })).getByRole('radio', { name: 'ㅎ' })
+		);
+		await fireEvent.click(
+			within(screen.getByRole('radiogroup', { name: 'Final consonant' })).getByRole('radio', { name: 'ㄴ' })
+		);
 		expect(screen.getByText('Reads as han')).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Back' }).getAttribute('href')).toBe('/scripts/hangul');
 	});
@@ -121,7 +128,10 @@ describe('the writing-system trainer page', () => {
 describe('a practice round', () => {
 	it('records a right answer as a script event, then a wrong one', async () => {
 		const post = open('ja');
-		const { container } = render(ScriptsPage, { props: { rest: 'hiragana/practice/recognise' }, context: ctx.context });
+		const { container } = render(ScriptsPage, {
+			props: { rest: 'hiragana/practice/recognise' },
+			context: ctx.context
+		});
 		const shown = () => shownText(container);
 		const romanOf = (glyph: string) => systemById('hiragana')!.items.find((i) => i.glyph === glyph)!.roman;
 
@@ -130,7 +140,11 @@ describe('a practice round', () => {
 		expect(await screen.findByText('Correct.')).toBeTruthy();
 		expect(post).toHaveBeenCalledTimes(1);
 		const sent = post.mock.calls[0][0][0];
-		expect(sent).toMatchObject({ workspaceId: 7, type: 'script', payload: { system: 'hiragana', item: `hiragana:${first}`, mode: 'recognise', ok: true } });
+		expect(sent).toMatchObject({
+			workspaceId: 7,
+			type: 'script',
+			payload: { system: 'hiragana', item: `hiragana:${first}`, mode: 'recognise', ok: true }
+		});
 
 		await fireEvent.click(screen.getByRole('button', { name: 'Next' }));
 		const second = await waitFor(() => {
@@ -138,7 +152,9 @@ describe('a practice round', () => {
 			expect(s).not.toBe(first);
 			return s;
 		});
-		const wrong = screen.getAllByRole('button').find((b) => b.classList.contains('choice') && b.textContent?.trim() !== romanOf(second))!;
+		const wrong = screen
+			.getAllByRole('button')
+			.find((b) => b.classList.contains('choice') && b.textContent?.trim() !== romanOf(second))!;
 		await fireEvent.click(wrong);
 		expect(await screen.findByText(`Not quite. The answer is ${romanOf(second)}.`)).toBeTruthy();
 		expect(post.mock.calls[1][0][0]).toMatchObject({ payload: { item: `hiragana:${second}`, ok: false } });
@@ -147,7 +163,10 @@ describe('a practice round', () => {
 	it('keeps an answer the server did not take, counts it, and sends it on the next visit', async () => {
 		const post = open('ja');
 		post.mockRejectedValue(new Error('offline'));
-		const { container, unmount } = render(ScriptsPage, { props: { rest: 'hiragana/practice/recognise' }, context: ctx.context });
+		const { container, unmount } = render(ScriptsPage, {
+			props: { rest: 'hiragana/practice/recognise' },
+			context: ctx.context
+		});
 		const first = await shownText(container);
 		const roman = systemById('hiragana')!.items.find((i) => i.glyph === first)!.roman;
 		await fireEvent.click(await screen.findByRole('button', { name: roman }));
@@ -169,7 +188,10 @@ describe('a practice round', () => {
 
 	it('finishes a round with a score and offers another', async () => {
 		open('ru');
-		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/recall' }, context: ctx.context });
+		const { container } = render(ScriptsPage, {
+			props: { rest: 'cyrillic/practice/recall' },
+			context: ctx.context
+		});
 		for (let n = 0; n < 10; n++) {
 			const options = await waitFor(() => {
 				const list = [...container.querySelectorAll<HTMLButtonElement>('.choice-grid .choice')];
@@ -199,7 +221,13 @@ describe('a practice round', () => {
 
 describe('the kana trainer with romaji hidden (#284)', () => {
 	function openHidden() {
-		const ws = { id: 7, language: 'ja', name: '', settings: { romanisation: { romaji: 'never' } }, updatedAt: '' } as never;
+		const ws = {
+			id: 7,
+			language: 'ja',
+			name: '',
+			settings: { romanisation: { romaji: 'never' } },
+			updatedAt: ''
+		} as never;
 		ctx.session.workspaces.set({ list: [ws], current: ws });
 		vi.spyOn(ctx.session.events, 'load').mockResolvedValue([] as never);
 		vi.spyOn(ctx.session.events, 'post').mockResolvedValue(undefined);
@@ -220,7 +248,10 @@ describe('the kana trainer with romaji hidden (#284)', () => {
 
 	it('a Recall prompt is the sound, with the romaji behind a hint', async () => {
 		openHidden();
-		const { container } = render(ScriptsPage, { props: { rest: 'hiragana/practice/recall' }, context: ctx.context });
+		const { container } = render(ScriptsPage, {
+			props: { rest: 'hiragana/practice/recall' },
+			context: ctx.context
+		});
 		const show = await screen.findByTestId('show-romaji');
 		expect(container.querySelector('.shown')).toBeNull();
 		await fireEvent.click(show);
@@ -229,7 +260,10 @@ describe('the kana trainer with romaji hidden (#284)', () => {
 
 	it('a Recognise round is not run', async () => {
 		openHidden();
-		const { container } = render(ScriptsPage, { props: { rest: 'hiragana/practice/recognise' }, context: ctx.context });
+		const { container } = render(ScriptsPage, {
+			props: { rest: 'hiragana/practice/recognise' },
+			context: ctx.context
+		});
 		expect(await screen.findByTestId('romaji-hidden')).toBeTruthy();
 		expect(container.querySelector('.run')).not.toBeNull();
 		expect(container.querySelector('.choice-grid')).toBeNull();

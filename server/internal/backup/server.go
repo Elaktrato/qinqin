@@ -132,7 +132,10 @@ func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error)
 		os.Remove(path)
 		return "", fmt.Errorf("backup: snapshot: %w", err)
 	}
-	os.Chmod(path, 0o600)
+	if err := os.Chmod(path, 0o600); err != nil {
+		os.Remove(path)
+		return "", fmt.Errorf("backup: snapshot: %w", err)
+	}
 	return path, nil
 }
 
@@ -300,7 +303,8 @@ func EstimateServerBytes(dataDir string, inc Include) int64 {
 	var total int64
 	speechPacks := filepath.Join(dataDir, "packs", SpeechPacksDir)
 	add := func(p string) {
-		filepath.WalkDir(p, func(path string, d fs.DirEntry, err error) error {
+		// The walk skips what it cannot read (the callback never fails), so it has no error to give.
+		_ = filepath.WalkDir(p, func(path string, d fs.DirEntry, err error) error {
 			if err == nil && d.IsDir() && path == speechPacks {
 				return filepath.SkipDir // not in the archive (WriteServer)
 			}

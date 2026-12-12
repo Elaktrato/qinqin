@@ -23,10 +23,32 @@
 	import { grammarPointStates } from '#lib/studycore/grammarReview.ts';
 	import { activeWeights } from '#lib/studycore/readModel.ts';
 	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
-	import { IconTile, LotusMark, ProgressLine, RippleMark, SectionHeading, Skeleton, StageBar, StageTotals, StateNote, StudyAllButton } from '#lib/ui/index.ts';
+	import {
+		IconTile,
+		LotusMark,
+		ProgressLine,
+		RippleMark,
+		SectionHeading,
+		Skeleton,
+		StageBar,
+		StageTotals,
+		StateNote,
+		StudyAllButton
+	} from '#lib/ui/index.ts';
 	import { rippleDelays } from '#lib/ui/water.ts';
 	import { weekHref, weekOf } from '#lib/weekly/week.ts';
-	import { minutesByDay, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts, type AreaStages, type StreakStats, type StripDay, type StudyArea } from './homeHead';
+	import {
+		minutesByDay,
+		stageTotals,
+		streakStats,
+		stripDays,
+		studyAreas,
+		studyDayCounts,
+		type AreaStages,
+		type StreakStats,
+		type StripDay,
+		type StudyArea
+	} from './homeHead';
 
 	const app = useApp();
 	const session = useSession();
@@ -43,7 +65,11 @@
 	}
 
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
-	const shown = new WidgetLoad<Head>(session, 'home-head', untrack(() => workspaceId));
+	const shown = new WidgetLoad<Head>(
+		session,
+		'home-head',
+		untrack(() => workspaceId)
+	);
 
 	async function load(ws: number | null, force = false): Promise<void> {
 		if (ws === null) {
@@ -71,8 +97,19 @@
 					streak: streakStats(items, now, day, ctx.vacation),
 					strip,
 					today,
-					minutes: minutesByDay(history.reviews, day.dayOf, strip.map((d) => d.day)),
-					xp: xpFromReviews(history.reviews, day.dayOf, history.grammarRuns, items.drillAnswers, items.courseSteps, items.practice),
+					minutes: minutesByDay(
+						history.reviews,
+						day.dayOf,
+						strip.map((d) => d.day)
+					),
+					xp: xpFromReviews(
+						history.reviews,
+						day.dayOf,
+						history.grammarRuns,
+						items.drillAnswers,
+						items.courseSteps,
+						items.practice
+					),
 					areas: studyAreas({
 						cards: history.cards,
 						schedule: (card) => schedules.get(card.id) ?? null,
@@ -115,7 +152,9 @@
 	const planner = createSetupPlanner(session, app, { active: () => workspaceId !== null });
 	const cardsToday = $derived(planner.cardsToday);
 	const sections = $derived(frameSections(session.features, session.workspaces.current?.language ?? null));
-	const quick = $derived(membersOf(STUDY_ID, sections).filter((m) => ['courses', 'practice', 'flashcards'].includes(m.id)));
+	const quick = $derived(
+		membersOf(STUDY_ID, sections).filter((m) => ['courses', 'practice', 'flashcards'].includes(m.id))
+	);
 	const QUICK_ORDER = ['courses', 'practice', 'flashcards'];
 	const quickSorted = $derived([...quick].sort((a, b) => QUICK_ORDER.indexOf(a.id) - QUICK_ORDER.indexOf(b.id)));
 	const canStudy = $derived(membersOf(STUDY_ID, sections).some((m) => m.id === 'flashcards'));
@@ -136,7 +175,10 @@
 	const stripLabel = $derived.by(() => {
 		const head = shown.value;
 		if (head === null) return '';
-		return t('app.home.strip.label', { count: head.strip.filter((d) => d.count > 0).length, total: head.strip.length });
+		return t('app.home.strip.label', {
+			count: head.strip.filter((d) => d.count > 0).length,
+			total: head.strip.length
+		});
 	});
 	// The chosen day (owner request, 2026-12-08): a tap or an arrow key chooses a day and the caption under the strip
 	// follows it; the caption's date opens that week in Stats. Today until the person chooses (and again when the
@@ -146,14 +188,22 @@
 	const selected = $derived.by(() => {
 		const head = shown.value;
 		if (head === null) return null;
-		return head.strip.find((d) => d.day === chosen) ?? head.strip.find((d) => d.today) ?? head.strip[head.strip.length - 1] ?? null;
+		return (
+			head.strip.find((d) => d.day === chosen) ??
+			head.strip.find((d) => d.today) ??
+			head.strip[head.strip.length - 1] ??
+			null
+		);
 	});
-	const selectedDate = $derived(selected === null ? '' : formatDay(selected.day, { weekday: 'short', day: 'numeric', month: 'long' }));
+	const selectedDate = $derived(
+		selected === null ? '' : formatDay(selected.day, { weekday: 'short', day: 'numeric', month: 'long' })
+	);
 	const selectedMinutes = $derived.by(() => {
 		const head = shown.value;
 		if (head === null || selected === null) return '';
 		// A head kept on the device by an older version has `minutes` as today's number: read it as unknown, 0.
-		const count = (typeof head.minutes === 'object' && head.minutes !== null ? head.minutes[selected.day] : undefined) ?? 0;
+		const count =
+			(typeof head.minutes === 'object' && head.minutes !== null ? head.minutes[selected.day] : undefined) ?? 0;
 		return selected.today ? t('app.home.minutesToday', { count }) : t('app.home.minutesOn', { count });
 	});
 
@@ -190,7 +240,12 @@
 	<StateNote kind="no-workspace" layout="inline" />
 {:else if workspaceId === null || shown.value === null}
 	{#if shown.error}
-		<StateNote kind="error" layout="inline" text={shown.error} action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, true) }} />
+		<StateNote
+			kind="error"
+			layout="inline"
+			text={shown.error}
+			action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, true) }}
+		/>
 	{:else}
 		<Skeleton shape="text" count={4} label={t('app.home.loading')} />
 	{/if}
@@ -200,11 +255,19 @@
 		<dl class="stats">
 			<div>
 				<dt>{t('app.home.streak.current')}</dt>
-				<dd>{formatNumber(head.streak.current)}<span class="unit">{t('app.home.streak.days', { count: head.streak.current })}</span></dd>
+				<dd>
+					{formatNumber(head.streak.current)}<span class="unit">
+						{t('app.home.streak.days', { count: head.streak.current })}
+					</span>
+				</dd>
 			</div>
 			<div>
 				<dt>{t('app.home.streak.best')}</dt>
-				<dd>{formatNumber(head.streak.best)}<span class="unit">{t('app.home.streak.days', { count: head.streak.best })}</span></dd>
+				<dd>
+					{formatNumber(head.streak.best)}<span class="unit">
+						{t('app.home.streak.days', { count: head.streak.best })}
+					</span>
+				</dd>
 			</div>
 			<div>
 				<dt>{t('app.home.streak.last')}</dt>
@@ -234,7 +297,12 @@
 		</div>
 		<p class="date" aria-live="polite">
 			{#if selected !== null}
-				<a href={weekHref(weekOf(selected.day), head.today)} aria-label={t('app.home.day.open', { date: selectedDate })}>{selectedDate}</a>
+				<a
+					href={weekHref(weekOf(selected.day), head.today)}
+					aria-label={t('app.home.day.open', { date: selectedDate })}
+				>
+					{selectedDate}
+				</a>
 				<span>{selectedMinutes}</span>
 			{/if}
 		</p>
@@ -263,13 +331,21 @@
 		<section class="level" aria-label={t('app.home.level.title')}>
 			<p class="level-line">
 				<span>{t('app.home.level.level', { level: progress.level })}</span>
-				<span class="to-next">{t('app.home.level.toNext', { xp: formatNumber(progress.xpForNext - progress.xpInto), level: progress.level + 1 })}</span>
+				<span class="to-next">
+					{t('app.home.level.toNext', {
+						xp: formatNumber(progress.xpForNext - progress.xpInto),
+						level: progress.level + 1
+					})}
+				</span>
 			</p>
 			<ProgressLine
 				label={t('app.home.level.progress')}
 				value={progress.xpInto}
 				max={progress.xpForNext}
-				text={t('app.home.level.progressText', { into: formatNumber(progress.xpInto), next: formatNumber(progress.xpForNext) })}
+				text={t('app.home.level.progressText', {
+					into: formatNumber(progress.xpInto),
+					next: formatNumber(progress.xpForNext)
+				})}
 			/>
 		</section>
 	{/if}

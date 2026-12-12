@@ -55,7 +55,8 @@ export async function startServer(
 ): Promise<RunningServer> {
 	const bin = process.env.QINQIN_E2E_BIN;
 	const template = opts.template ?? process.env.QINQIN_E2E_TEMPLATE;
-	if (!bin || !template) throw new Error('QINQIN_E2E_BIN / QINQIN_E2E_TEMPLATE unset: run through the e2e config (global setup)');
+	if (!bin || !template)
+		throw new Error('QINQIN_E2E_BIN / QINQIN_E2E_TEMPLATE unset: run through the e2e config (global setup)');
 	const root = scratchDir(`qinqin-e2e-${name}-`);
 	const dataDir = join(root, 'data');
 	const packs = join(root, 'no-packs');
@@ -64,7 +65,8 @@ export async function startServer(
 	const offsite = join(root, 'offsite');
 	mkdirSync(offsite, { recursive: true });
 	cpSync(template, dataDir, { recursive: true });
-	if (opts.seed !== undefined) execFileSync(bin, ['seed', '--data', dataDir, '--packs', opts.seed], { env: serverEnv(packs), stdio: 'pipe' });
+	if (opts.seed !== undefined)
+		execFileSync(bin, ['seed', '--data', dataDir, '--packs', opts.seed], { env: serverEnv(packs), stdio: 'pipe' });
 	mkdirSync(logDir, { recursive: true });
 	const logFile = join(logDir, `server-${name}.log`);
 	const log = createWriteStream(logFile);
@@ -83,7 +85,12 @@ export async function startServer(
 		// Its own process group: teardown signals the whole group, so nothing
 		// serve starts outlives it.
 		const proc = spawn(bin, ['serve', '--addr', `127.0.0.1:${port}`, '--data', dataDir], {
-			env: { ...serverEnv(packs), QINQIN_BACKUP_LOCAL_DIR: offsite, ...(opts.localhost ? { QINQIN_PUBLIC_URL: url } : {}), ...(opts.env ?? {}) },
+			env: {
+				...serverEnv(packs),
+				QINQIN_BACKUP_LOCAL_DIR: offsite,
+				...(opts.localhost ? { QINQIN_PUBLIC_URL: url } : {}),
+				...(opts.env ?? {})
+			},
 			stdio: ['ignore', 'pipe', 'pipe'],
 			detached: true
 		});

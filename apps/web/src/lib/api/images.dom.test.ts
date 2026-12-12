@@ -23,7 +23,8 @@ const picture = (over: Partial<EntryPicture> = {}): EntryPicture => ({
 	svg: APPLE,
 	...over
 });
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const json = (body: unknown, status = 200) =>
+	new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 describe('images api client', () => {
 	beforeEach(() => {
@@ -48,7 +49,11 @@ describe('images api client', () => {
 		await entryPicture(7, { sense: 3 });
 		await entryPicture(7, { sense: 0 });
 		await entryPicture(7, {});
-		expect(vi.mocked(fetch).mock.calls.map((c) => c[0])).toEqual(['/api/images/entries/7?sense=3', '/api/images/entries/7', '/api/images/entries/7']);
+		expect(vi.mocked(fetch).mock.calls.map((c) => c[0])).toEqual([
+			'/api/images/entries/7?sense=3',
+			'/api/images/entries/7',
+			'/api/images/entries/7'
+		]);
 	});
 
 	it('answers null when no pack maps the entry', async () => {
@@ -57,7 +62,11 @@ describe('images api client', () => {
 	});
 
 	it('answers null for a picture that is not a plain SVG', async () => {
-		vi.mocked(fetch).mockImplementation(async () => json({ picture: picture({ svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>' }) }));
+		vi.mocked(fetch).mockImplementation(async () =>
+			json({
+				picture: picture({ svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>' })
+			})
+		);
 		expect(await entryPicture(1)).toBeNull();
 	});
 
@@ -67,7 +76,20 @@ describe('images api client', () => {
 	});
 
 	it('imagePacks is public: no credentials are sent', async () => {
-		vi.mocked(fetch).mockImplementation(async () => json([{ packId: 'images-openmoji', name: 'OpenMoji', version: '17.0.0', languages: ['ja', 'zh'], license: 'CC BY-SA 4.0', attribution: 'x', pictureCount: 1, mappingCount: 2 }]));
+		vi.mocked(fetch).mockImplementation(async () =>
+			json([
+				{
+					packId: 'images-openmoji',
+					name: 'OpenMoji',
+					version: '17.0.0',
+					languages: ['ja', 'zh'],
+					license: 'CC BY-SA 4.0',
+					attribution: 'x',
+					pictureCount: 1,
+					mappingCount: 2
+				}
+			])
+		);
 		const list = await imagePacks();
 		expect(list[0].packId).toBe('images-openmoji');
 		const [url, init] = vi.mocked(fetch).mock.calls[0] as [string, RequestInit];
@@ -98,7 +120,9 @@ describe('safeSvg', () => {
 		expect(safeSvg(APPLE)).toBe(
 			'<svg xmlns="http://www.w3.org/2000/svg" id="emoji" viewBox="0 0 72 72"><g id="line"><path fill="none" stroke="#000" stroke-width="2" d="M1 2h3"/><path fill="#000000" d="M0 0"/><circle fill="#000" stroke="black" r="2"/><rect fill="#abda4d" width="1" height="1"/></g></svg>'
 		);
-		expect(safeSvg('<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg"><use href="#a"/></svg>')).not.toBeNull();
+		expect(
+			safeSvg('<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg"><use href="#a"/></svg>')
+		).not.toBeNull();
 	});
 
 	it('refuses what can run code or load something', () => {
@@ -140,7 +164,9 @@ describe('svgElement', () => {
 		const el = svgElement(safeSvg(APPLE));
 		expect(el?.namespaceURI).toBe('http://www.w3.org/2000/svg');
 		expect(el?.querySelectorAll('path').length).toBe(2);
-		expect(svgElement('<svg xmlns="http://www.w3.org/2000/svg"><!--><img/src="x"/onerror="alert(1)">--></svg>')).toBeNull();
+		expect(
+			svgElement('<svg xmlns="http://www.w3.org/2000/svg"><!--><img/src="x"/onerror="alert(1)">--></svg>')
+		).toBeNull();
 	});
 });
 

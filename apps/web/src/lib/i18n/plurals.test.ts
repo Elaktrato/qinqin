@@ -39,7 +39,12 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 		'1 study event got new ids because another account here uses it.',
 		'2 study events got new ids because another account here uses them.'
 	],
-	['account.data.missingSentences', {}, '1 example sentence cannot be matched either.', '2 example sentences cannot be matched either.'],
+	[
+		'account.data.missingSentences',
+		{},
+		'1 example sentence cannot be matched either.',
+		'2 example sentences cannot be matched either.'
+	],
 	[
 		'account.data.droppedReviews',
 		{},
@@ -62,8 +67,18 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['flashcards.browse.count', { shown: '1' }, '1 of 1 card', '1 of 2 cards'],
 	['flashcards.browse.done.moved', { deck: 'Verbs' }, '1 card moved to Verbs.', '2 cards moved to Verbs.'],
 	['flashcards.browse.panel.days', {}, '1 day', '2 days'],
-	['flashcards.browse.done.tagged', { tag: 'verbs' }, 'Tag “verbs” added to 1 card.', 'Tag “verbs” added to 2 cards.'],
-	['flashcards.browse.done.untagged', { tag: 'verbs' }, 'Tag “verbs” removed from 1 card.', 'Tag “verbs” removed from 2 cards.'],
+	[
+		'flashcards.browse.done.tagged',
+		{ tag: 'verbs' },
+		'Tag “verbs” added to 1 card.',
+		'Tag “verbs” added to 2 cards.'
+	],
+	[
+		'flashcards.browse.done.untagged',
+		{ tag: 'verbs' },
+		'Tag “verbs” removed from 1 card.',
+		'Tag “verbs” removed from 2 cards.'
+	],
 	[
 		'app.workspaces.delete.books',
 		{},
@@ -135,14 +150,24 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['study.setup.unit.words', {}, 'word', 'words'],
 	['study.summary.cardsIn', {}, 'card in', 'cards in'],
 	['study.summary.decksDot', {}, 'deck ·', 'decks ·'],
-	['study.sched.withReviews', { label: 'Imported 2026-11-01' }, 'Imported 2026-11-01 · 1 review', 'Imported 2026-11-01 · 2 reviews'],
+	[
+		'study.sched.withReviews',
+		{ label: 'Imported 2026-11-01' },
+		'Imported 2026-11-01 · 1 review',
+		'Imported 2026-11-01 · 2 reviews'
+	],
 	[
 		'study.session.buried',
 		{},
 		'1 related card is buried until tomorrow',
 		'2 related cards are buried until tomorrow'
 	],
-	['study.done.reshown', {}, '1 card shown again for practice, not counted', '2 cards shown again for practice, not counted'],
+	[
+		'study.done.reshown',
+		{},
+		'1 card shown again for practice, not counted',
+		'2 cards shown again for practice, not counted'
+	],
 	['study.done.streak', {}, 'day 1 of your streak', 'day 2 of your streak'],
 	['study.done.minutes', {}, '1 minute', '2 minutes'],
 	// stats and weekly (Task 14)
@@ -150,7 +175,12 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['weekly.daysActive.text', { active: 1 }, 'Active on 1 of 1 day', 'Active on 1 of 2 days'],
 	['weekly.daysActive.soFar', { active: 1 }, 'Active on 1 of 1 day so far', 'Active on 1 of 2 days so far'],
 	['weekly.streak.text', {}, 'Study streak: 1 day', 'Study streak: 2 days'],
-	['weekly.streak.endOfWeek', {}, 'Study streak at the end of the week: 1 day', 'Study streak at the end of the week: 2 days'],
+	[
+		'weekly.streak.endOfWeek',
+		{},
+		'Study streak at the end of the week: 1 day',
+		'Study streak at the end of the week: 2 days'
+	],
 	['weekly.goal.text', { met: 1 }, 'Daily goal met on 1 of 1 day', 'Daily goal met on 1 of 2 days'],
 	['weekly.goal.soFar', { met: 1 }, 'Daily goal met on 1 of 1 day so far', 'Daily goal met on 1 of 2 days so far'],
 	['stats.activity.points', {}, '1 point', '2 points'],
@@ -189,13 +219,38 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['packs.contrast.failing', {}, '1 check is below its minimum.', '2 checks are below their minimum.'],
 	// admin (Task 17)
 	['admin.delete.preview.workspaces', {}, '1 workspace', '2 workspaces'],
-	['admin.delete.preview.studyEvents', {}, '1 recorded review and study event', '2 recorded reviews and study events'],
-	['admin.delete.preview.cards', {}, '1 flashcard, with its decks and study settings', '2 flashcards, with their decks and study settings'],
-	['admin.delete.preview.keyedRows', {}, '1 other saved item (notes, known words, settings)', '2 other saved items (notes, known words, settings)'],
-	['admin.delete.preview.books', {}, '1 book in the library, with its bookmarks and highlights', '2 books in the library, with their bookmarks and highlights'],
+	[
+		'admin.delete.preview.studyEvents',
+		{},
+		'1 recorded review and study event',
+		'2 recorded reviews and study events'
+	],
+	[
+		'admin.delete.preview.cards',
+		{},
+		'1 flashcard, with its decks and study settings',
+		'2 flashcards, with their decks and study settings'
+	],
+	[
+		'admin.delete.preview.keyedRows',
+		{},
+		'1 other saved item (notes, known words, settings)',
+		'2 other saved items (notes, known words, settings)'
+	],
+	[
+		'admin.delete.preview.books',
+		{},
+		'1 book in the library, with its bookmarks and highlights',
+		'2 books in the library, with their bookmarks and highlights'
+	],
 	['admin.delete.preview.overlays', {}, '1 edited dictionary entry', '2 edited dictionary entries'],
 	['admin.delete.preview.sentences', {}, '1 sentence they added', '2 sentences they added'],
-	['admin.delete.preview.journalEntries', {}, '1 journal entry, with its review', '2 journal entries, with their reviews'],
+	[
+		'admin.delete.preview.journalEntries',
+		{},
+		'1 journal entry, with its review',
+		'2 journal entries, with their reviews'
+	],
 	['admin.delete.preview.journalPhotos', {}, '1 journal photo draft', '2 journal photo drafts'],
 	['admin.delete.preview.aiKeys', {}, '1 stored AI key', '2 stored AI keys'],
 	['admin.delete.preview.sessions', {}, '1 signed-in session', '2 signed-in sessions'],
@@ -207,7 +262,12 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 		'1 person has email codes as their only second step and cannot sign in while email does not work. Fix the setup below, or reset their two-factor under Users.',
 		'2 people have email codes as their only second step and cannot sign in while email does not work. Fix the setup below, or reset their two-factor under Users.'
 	],
-	['admin.users.notice.signedOut', { name: 'li' }, 'li was signed out of 1 session.', 'li was signed out of 2 sessions.'],
+	[
+		'admin.users.notice.signedOut',
+		{ name: 'li' },
+		'li was signed out of 1 session.',
+		'li was signed out of 2 sessions.'
+	],
 	// flashcards and milestones (Task 18)
 	['flashcards.deck.cards', {}, '1 card', '2 cards'],
 	[

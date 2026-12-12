@@ -57,7 +57,9 @@ describe('Resource', () => {
 		const noWorkspace = new Resource(async () => Promise.reject(httpError(404, 'workspace_not_found')));
 		await noWorkspace.load();
 		expect(noWorkspace.phase).toBe('no-workspace');
-		const custom = new Resource(async () => Promise.reject(httpError(410)), { notFound: (e) => (e as { status: number }).status === 410 });
+		const custom = new Resource(async () => Promise.reject(httpError(410)), {
+			notFound: (e) => (e as { status: number }).status === 410
+		});
 		await custom.load();
 		expect(custom.phase).toBe('not-found');
 		const plain = new Resource(async () => Promise.reject(httpError(404)), { notFound: () => false });
@@ -111,7 +113,11 @@ describe('Resource', () => {
 	});
 
 	it('reload keeps the value while it refreshes; a failed refresh keeps it and says so', async () => {
-		const loader = vi.fn().mockResolvedValueOnce(['a']).mockRejectedValueOnce(httpError(503)).mockResolvedValueOnce(['b']);
+		const loader = vi
+			.fn()
+			.mockResolvedValueOnce(['a'])
+			.mockRejectedValueOnce(httpError(503))
+			.mockResolvedValueOnce(['b']);
 		const r = new Resource<string[]>(loader);
 		await r.load();
 		const p = r.reload();

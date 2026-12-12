@@ -19,7 +19,18 @@ test('kana practice is recorded as script events and shows in the chart', async 
 	await page.getByRole('link', { name: /^Recognise/ }).click();
 	await expect(page).toHaveURL(/\/scripts\/hiragana\/practice\/recognise$/);
 	const glyph = (await page.locator('.shown').textContent()) ?? '';
-	const answers: Record<string, string> = { あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o', か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko' };
+	const answers: Record<string, string> = {
+		あ: 'a',
+		い: 'i',
+		う: 'u',
+		え: 'e',
+		お: 'o',
+		か: 'ka',
+		き: 'ki',
+		く: 'ku',
+		け: 'ke',
+		こ: 'ko'
+	};
 	// The first round of new letters asks the first five of the chart (あ い う え お) among ten.
 	const roman = answers[glyph];
 	test.skip(roman === undefined, 'the round started with a letter outside the table');
@@ -29,7 +40,9 @@ test('kana practice is recorded as script events and shows in the chart', async 
 	await expect
 		.poll(async () => {
 			const events = await learner.api.events(learner.workspaces.ja);
-			return events.filter((e) => e.type === 'script').map((e) => [(e.payload as ScriptEvent['payload']).item, (e.payload as ScriptEvent['payload']).ok]);
+			return events
+				.filter((e) => e.type === 'script')
+				.map((e) => [(e.payload as ScriptEvent['payload']).item, (e.payload as ScriptEvent['payload']).ok]);
 		})
 		.toEqual([[`hiragana:${glyph}`, true]]);
 

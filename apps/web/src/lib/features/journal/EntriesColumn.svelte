@@ -70,7 +70,9 @@
 		{#if onideas}
 			<button type="button" class="ideas" onclick={onideas}>{t('journal.list.ideasToday')}</button>
 		{/if}
-		<Button variant={primaryNew ? 'primary' : 'secondary'} wide href={journalHref({ view: 'new' })}>{t('journal.list.write')}</Button>
+		<Button variant={primaryNew ? 'primary' : 'secondary'} wide href={journalHref({ view: 'new' })}>
+			{t('journal.list.write')}
+		</Button>
 	</div>
 
 	<ul class="ways">
@@ -80,7 +82,10 @@
 			</Row>
 		</li>
 		<li>
-			<Row label={t(resumable ? 'journal.list.resume' : 'journal.list.photo')} href={journalHref({ view: 'photo' })}>
+			<Row
+				label={t(resumable ? 'journal.list.resume' : 'journal.list.photo')}
+				href={journalHref({ view: 'photo' })}
+			>
 				{#snippet lead()}<Icon name="camera" />{/snippet}
 			</Row>
 		</li>

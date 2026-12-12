@@ -117,7 +117,13 @@
 			formError = t('journalShare.suggest.notFound');
 			return;
 		}
-		const input = { ...span, textHash: entry.textHash, correction: correction.trim(), explanation: explanation.trim(), kind };
+		const input = {
+			...span,
+			textHash: entry.textHash,
+			correction: correction.trim(),
+			explanation: explanation.trim(),
+			kind
+		};
 		if (await act(() => addCorrection(id, input), t('journalShare.suggest.sent'))) {
 			quote = correction = explanation = '';
 			quoteFrom = 0;
@@ -141,9 +147,17 @@
 			{/each}
 		</ul>
 	{/if}
-	<form class="row" aria-label={t('journalShare.reply.named', { name: c.author.username })} onsubmit={(e) => sendReply(e, c)}>
+	<form
+		class="row"
+		aria-label={t('journalShare.reply.named', { name: c.author.username })}
+		onsubmit={(e) => sendReply(e, c)}
+	>
 		<div class="grow">
-			<Field label={t('journalShare.reply.label')} value={replies[c.id] ?? ''} oninput={(e) => (replies[c.id] = (e.currentTarget as HTMLInputElement).value)} />
+			<Field
+				label={t('journalShare.reply.label')}
+				value={replies[c.id] ?? ''}
+				oninput={(e) => (replies[c.id] = (e.currentTarget as HTMLInputElement).value)}
+			/>
 		</div>
 		<Button variant="plain" type="submit" disabled={busy}>{t('journalShare.reply.send')}</Button>
 	</form>
@@ -152,10 +166,19 @@
 {#snippet tools(c: ShareComment)}
 	<div class="actions">
 		{#if c.author.userId === me || entry?.mine}
-			<Button variant="plain" tone="danger" disabled={busy} onclick={() => act(() => deleteComment(id, c.id), t('journalShare.deleted'))}>{t('journalShare.delete')}</Button>
+			<Button
+				variant="plain"
+				tone="danger"
+				disabled={busy}
+				onclick={() => act(() => deleteComment(id, c.id), t('journalShare.deleted'))}
+			>
+				{t('journalShare.delete')}
+			</Button>
 		{/if}
 		{#if c.author.userId !== me}
-			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (reporting = c)}>{t('journalShare.report')}</Button>
+			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (reporting = c)}>
+				{t('journalShare.report')}
+			</Button>
 		{/if}
 	</div>
 {/snippet}
@@ -174,10 +197,20 @@
 	{#if entry}
 		<p class="byline">
 			<Face name={entry.owner.username} size="s" />
-			<span class="muted">{entry.mine ? t('journalShare.entry.mine', { date: formatDay(entry.date) }) : t('journalShare.entry.by', { name: entry.owner.username, date: formatDay(entry.date) })}</span>
+			<span class="muted">
+				{entry.mine
+					? t('journalShare.entry.mine', { date: formatDay(entry.date) })
+					: t('journalShare.entry.by', { name: entry.owner.username, date: formatDay(entry.date) })}
+			</span>
 		</p>
 		<div bind:this={textBox}>
-			<ReviewText text={entry.text} placed={placement.placed} {annotations} {openId} onopen={(a) => (openId = a)} />
+			<ReviewText
+				text={entry.text}
+				placed={placement.placed}
+				{annotations}
+				{openId}
+				onopen={(a) => (openId = a)}
+			/>
 		</div>
 
 		<Section title={t('journalShare.corrections.title')}>
@@ -188,14 +221,56 @@
 					{#each entry.corrections as c (c.id)}
 						{@const a = c.annotation}
 						<li class:open={openId === a?.id} id={a ? `correction-${a.id}` : undefined}>
-							<p class="line">{t('journalShare.correction.line', { name: c.author.username, quote: a?.quote ?? '', correction: a?.correction ?? '' })}</p>
+							<p class="line">
+								{t('journalShare.correction.line', {
+									name: c.author.username,
+									quote: a?.quote ?? '',
+									correction: a?.correction ?? ''
+								})}
+							</p>
 							{#if c.text}<p class="text">{c.text}</p>{/if}
-							<p class="muted small">{t(a?.kind === 'suggestion' ? 'journal.kind.suggestion' : 'journal.kind.mistake')} · {t(STATUS[c.status ?? 'open'])}{placement.apart.includes(c) ? ` · ${t('journalShare.corrections.apart')}` : ''}</p>
+							<p class="muted small">
+								{t(a?.kind === 'suggestion' ? 'journal.kind.suggestion' : 'journal.kind.mistake')} · {t(
+									STATUS[c.status ?? 'open']
+								)}{placement.apart.includes(c) ? ` · ${t('journalShare.corrections.apart')}` : ''}
+							</p>
 							{#if entry.mine}
 								<div class="actions">
-									{#if c.status !== 'accepted'}<Button variant="plain" disabled={busy} onclick={() => act(() => decideCorrection(id, c.id, 'accepted'), t('journalShare.decided'))}>{t('journalShare.decide.accept')}</Button>{/if}
-									{#if c.status !== 'dismissed'}<Button variant="plain" tone="muted" disabled={busy} onclick={() => act(() => decideCorrection(id, c.id, 'dismissed'), t('journalShare.decided'))}>{t('journalShare.decide.dismiss')}</Button>{/if}
-									{#if c.status !== 'open'}<Button variant="plain" tone="muted" disabled={busy} onclick={() => act(() => decideCorrection(id, c.id, 'open'), t('journalShare.decided'))}>{t('journalShare.decide.reopen')}</Button>{/if}
+									{#if c.status !== 'accepted'}<Button
+											variant="plain"
+											disabled={busy}
+											onclick={() =>
+												act(
+													() => decideCorrection(id, c.id, 'accepted'),
+													t('journalShare.decided')
+												)}
+										>
+											{t('journalShare.decide.accept')}
+										</Button>{/if}
+									{#if c.status !== 'dismissed'}<Button
+											variant="plain"
+											tone="muted"
+											disabled={busy}
+											onclick={() =>
+												act(
+													() => decideCorrection(id, c.id, 'dismissed'),
+													t('journalShare.decided')
+												)}
+										>
+											{t('journalShare.decide.dismiss')}
+										</Button>{/if}
+									{#if c.status !== 'open'}<Button
+											variant="plain"
+											tone="muted"
+											disabled={busy}
+											onclick={() =>
+												act(
+													() => decideCorrection(id, c.id, 'open'),
+													t('journalShare.decided')
+												)}
+										>
+											{t('journalShare.decide.reopen')}
+										</Button>{/if}
 								</div>
 							{/if}
 							{@render tools(c)}
@@ -210,7 +285,13 @@
 					<SectionHeading text={t('journalShare.suggest.title')} level={3} />
 					<p class="muted small">{t('journalShare.suggest.hint')}</p>
 					<div class="row">
-						<div class="grow"><Field label={t('journalShare.suggest.quote')} bind:value={quote} oninput={() => (quoteFrom = 0)} /></div>
+						<div class="grow">
+							<Field
+								label={t('journalShare.suggest.quote')}
+								bind:value={quote}
+								oninput={() => (quoteFrom = 0)}
+							/>
+						</div>
 						<Button variant="plain" onclick={useSelection}>{t('journalShare.suggest.useSelection')}</Button>
 					</div>
 					<Field label={t('journalShare.suggest.correction')} bind:value={correction} />
@@ -246,7 +327,9 @@
 			{/if}
 			<form class="stack" onsubmit={sendComment}>
 				<Field label={t('journalShare.comments.label')} bind:value={comment} multiline />
-				<Button type="submit" variant="primary" wide disabled={busy || comment.trim() === ''}>{t('journalShare.comments.send')}</Button>
+				<Button type="submit" variant="primary" wide disabled={busy || comment.trim() === ''}>
+					{t('journalShare.comments.send')}
+				</Button>
 			</form>
 		</Section>
 	{/if}

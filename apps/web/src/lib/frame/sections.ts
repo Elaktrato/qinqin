@@ -45,7 +45,16 @@ const MEMBER_ICONS: Record<string, string> = {
 /** The features that are places of their own (Read, Progress); every other feature is a member of Study. */
 const PLACE_FEATURES = new Set(['reader', 'stats']);
 /** The community pages (the Community place, #356; each also reachable from its own links). */
-export const COMMUNITY_PATHS = ['/community', '/friends', '/groups', '/challenges', '/assignments', '/shared-journal', '/announcements', '/people'];
+export const COMMUNITY_PATHS = [
+	'/community',
+	'/friends',
+	'/groups',
+	'/challenges',
+	'/assignments',
+	'/shared-journal',
+	'/announcements',
+	'/people'
+];
 
 /** iconOf maps an icon name to the icon set; unknown or absent names get the generic `plugin` icon. */
 export function iconOf(name: string | undefined): IconName {
@@ -66,15 +75,52 @@ export function frameSections(state: FeatureSwitchesValue, language: string | nu
 	const ready = state.status === 'ready';
 	const on = (id: string) => ready && featureEnabled(id, state.list);
 	const members: FrameSection[] = coreFeatures
-		.filter((f) => !PLACE_FEATURES.has(f.id) && on(f.id) && (f.appliesTo === undefined || (language !== null && f.appliesTo(language))))
-		.map((f) => ({ id: f.slug, label: f.title, href: f.href, icon: iconOf(MEMBER_ICONS[f.slug]), match: [f.href], parent: STUDY_ID }));
-	const studyPaths = ['/study', '/notebook', ...coreFeatures.filter((f) => !PLACE_FEATURES.has(f.id)).map((f) => f.href)];
+		.filter(
+			(f) =>
+				!PLACE_FEATURES.has(f.id) &&
+				on(f.id) &&
+				(f.appliesTo === undefined || (language !== null && f.appliesTo(language)))
+		)
+		.map((f) => ({
+			id: f.slug,
+			label: f.title,
+			href: f.href,
+			icon: iconOf(MEMBER_ICONS[f.slug]),
+			match: [f.href],
+			parent: STUDY_ID
+		}));
+	const studyPaths = [
+		'/study',
+		'/notebook',
+		...coreFeatures.filter((f) => !PLACE_FEATURES.has(f.id)).map((f) => f.href)
+	];
 	const places: FrameSection[] = [];
-	if (members.length > 0) places.push({ id: STUDY_ID, label: t('nav.study'), href: '/study', icon: 'study', match: studyPaths });
-	if (on('reader')) places.push({ id: 'reader', label: t('nav.read'), href: '/reader', icon: 'reader', match: ['/reader'] });
-	places.push({ id: 'search', label: t('nav.dictionary'), href: '/search', icon: 'search', match: ['/search', '/entry', '/lookups', '/corrections'] });
-	if (on('stats')) places.push({ id: 'stats', label: t('nav.progress'), href: '/stats', icon: 'stats', match: ['/stats', '/plan'] });
-	places.push({ id: COMMUNITY_ID, label: t('nav.community'), href: '/community', icon: 'community', match: COMMUNITY_PATHS });
+	if (members.length > 0)
+		places.push({ id: STUDY_ID, label: t('nav.study'), href: '/study', icon: 'study', match: studyPaths });
+	if (on('reader'))
+		places.push({ id: 'reader', label: t('nav.read'), href: '/reader', icon: 'reader', match: ['/reader'] });
+	places.push({
+		id: 'search',
+		label: t('nav.dictionary'),
+		href: '/search',
+		icon: 'search',
+		match: ['/search', '/entry', '/lookups', '/corrections']
+	});
+	if (on('stats'))
+		places.push({
+			id: 'stats',
+			label: t('nav.progress'),
+			href: '/stats',
+			icon: 'stats',
+			match: ['/stats', '/plan']
+		});
+	places.push({
+		id: COMMUNITY_ID,
+		label: t('nav.community'),
+		href: '/community',
+		icon: 'community',
+		match: COMMUNITY_PATHS
+	});
 	return [...places, ...members];
 }
 

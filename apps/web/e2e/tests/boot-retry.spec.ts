@@ -44,7 +44,9 @@ test('a failed first import of the app reloads the page instead of leaving it bl
 test.describe('a failed catalogue import at start (#444)', () => {
 	test.use({ locale: 'ja-JP', serviceWorkers: 'block' });
 
-	const ja = JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'src', 'lib', 'i18n', 'messages', 'ja.json'), 'utf8')) as Record<string, string>;
+	const ja = JSON.parse(
+		readFileSync(join(import.meta.dirname, '..', '..', 'src', 'lib', 'i18n', 'messages', 'ja.json'), 'utf8')
+	) as Record<string, string>;
 	// A message only the Japanese catalogue holds, to tell its chunk from the others by content (chunk names are hashes).
 	const marker = ja['account.backup.countBooks'];
 
@@ -63,7 +65,8 @@ test.describe('a failed catalogue import at start (#444)', () => {
 			const url = route.request().url();
 			const response = await route.fetch();
 			const body = await response.text();
-			if (!isCatalogue.has(url)) isCatalogue.set(url, body.includes('"account.backup.countBooks"') && body.includes(marker));
+			if (!isCatalogue.has(url))
+				isCatalogue.set(url, body.includes('"account.backup.countBooks"') && body.includes(marker));
 			if (isCatalogue.get(url)) {
 				const load = state.loads;
 				const attempt = (attempts.get(load) ?? 0) + 1;
@@ -85,7 +88,9 @@ test.describe('a failed catalogue import at start (#444)', () => {
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText(ja['sources.title']);
 	}
 
-	test('pages of the same tab that recovered from a failed start do not use up the retry of a later one', async ({ page }) => {
+	test('pages of the same tab that recovered from a failed start do not use up the retry of a later one', async ({
+		page
+	}) => {
 		// Every request for the catalogue fails in the first load of each of three pages (both the root layout's
 		// import and SvelteKit's second try with the root error page); the reload after it works.
 		const state = await failCatalogue(page, (load) => load % 2 === 1);
@@ -96,11 +101,15 @@ test.describe('a failed catalogue import at start (#444)', () => {
 		}
 		await page.goto('/sources');
 		await expectSourcesInJapanese(page);
-		expect(new Set(state.failed), 'the catalogue failed in the first load of each page').toEqual(new Set([1, 3, 5]));
+		expect(new Set(state.failed), 'the catalogue failed in the first load of each page').toEqual(
+			new Set([1, 3, 5])
+		);
 		expect(state.loads, 'each page loaded twice: the failed start and the one reload').toBe(6);
 	});
 
-	test('a catalogue import that fails once at start reloads the page instead of leaving an error page', async ({ page }) => {
+	test('a catalogue import that fails once at start reloads the page instead of leaving an error page', async ({
+		page
+	}) => {
 		// Only the root layout's own import fails; SvelteKit's second try (for its error page) gets the file.
 		const state = await failCatalogue(page, (load, attempt) => load === 1 && attempt === 1);
 		await page.goto('/sources');

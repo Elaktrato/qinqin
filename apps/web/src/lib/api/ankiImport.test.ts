@@ -27,7 +27,10 @@ describe('the Anki import routes', () => {
 	afterEach(() => vi.unstubAllGlobals());
 
 	function stub(answer: unknown) {
-		const fetchMock = vi.fn(async () => new Response(JSON.stringify(answer), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+		const fetchMock = vi.fn(
+			async () =>
+				new Response(JSON.stringify(answer), { status: 200, headers: { 'Content-Type': 'application/json' } })
+		);
 		vi.stubGlobal('fetch', fetchMock);
 		return fetchMock;
 	}
@@ -35,7 +38,11 @@ describe('the Anki import routes', () => {
 	it('sends the file, the workspace, the mapping and the deck as a form', async () => {
 		const fetchMock = stub(preview.examples[1].answer);
 		const file = new File(['Word,Reading\n水,shuǐ\n'], 'words.csv', { type: 'text/csv' });
-		const out = await previewAnkiImport(file, { workspaceId: 7, mappings: { csv: { written: 0, reading: 1 } }, deck: 'anki' });
+		const out = await previewAnkiImport(file, {
+			workspaceId: 7,
+			mappings: { csv: { written: 0, reading: 1 } },
+			deck: 'anki'
+		});
 		expect(out.format).toBe('csv');
 		const [path, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
 		expect(path).toContain('/api/import/anki/preview');
@@ -48,8 +55,8 @@ describe('the Anki import routes', () => {
 
 	it('refuses an answer that breaks the contract', async () => {
 		stub({ decksCreated: 1 });
-		await expect(runAnkiImport(new File(['x'], 'x.csv'), { workspaceId: 7, mappings: {}, deck: 'general' })).rejects.toBeInstanceOf(
-			AnkiAnswerError
-		);
+		await expect(
+			runAnkiImport(new File(['x'], 'x.csv'), { workspaceId: 7, mappings: {}, deck: 'general' })
+		).rejects.toBeInstanceOf(AnkiAnswerError);
 	});
 });

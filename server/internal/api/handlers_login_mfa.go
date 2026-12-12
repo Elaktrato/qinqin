@@ -394,7 +394,9 @@ func (s *authAPI) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 			}
 		} else if errors.Is(checkErr, auth.ErrTOTPCodeInvalid) || errors.Is(checkErr, auth.ErrRecoveryInvalid) || errors.Is(checkErr, auth.ErrNoTOTP) || errors.Is(checkErr, auth.ErrMFAUnavailable) {
 			if spent.Attempts >= auth.MaxAttempts {
-				auth.ExhaustIfSpent(r.Context(), s.db, spent)
+				if err := auth.ExhaustIfSpent(r.Context(), s.db, spent); err != nil {
+					log.Printf("api: mark a spent sign-in challenge: %v", err)
+				}
 				checkErr = auth.ErrChallengeInvalid
 			} else {
 				checkErr = &auth.CodeError{Err: auth.ErrCodeWrong, AttemptsLeft: attemptsLeft}

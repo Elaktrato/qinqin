@@ -15,10 +15,12 @@ const unflat = (a: readonly number[]): Pt[] => {
 const chars: Record<string, Pt[][]> = Object.fromEntries(
 	Object.entries(fixtures.chars as Record<string, number[][]>).map(([ch, ms]) => [ch, ms.map(unflat)])
 );
-const cases = (fixtures.cases as { name: string; char: string; next: number; ink: number[]; expect: Expect }[]).map((c) => ({
-	...c,
-	ink: unflat(c.ink)
-}));
+const cases = (fixtures.cases as { name: string; char: string; next: number; ink: number[]; expect: Expect }[]).map(
+	(c) => ({
+		...c,
+		ink: unflat(c.ink)
+	})
+);
 
 describe('matchStroke fixtures', () => {
 	for (const { name, char, next, ink, expect: e } of cases) {
@@ -35,7 +37,9 @@ describe('joins', () => {
 	const deng = parseStrokeData('等', JSON.parse(dengRaw))!.medians;
 	it('a single stroke drawn on its own is never credited as a join', () => {
 		for (const ch of ['通', '张', '东', '新', '别', '回']) {
-			chars[ch]?.forEach((m, i) => expect(matchStroke(m, chars[ch], i)).toMatchObject({ kind: 'match', strokes: [i] }));
+			chars[ch]?.forEach((m, i) =>
+				expect(matchStroke(m, chars[ch], i)).toMatchObject({ kind: 'match', strokes: [i] })
+			);
 		}
 	});
 	it('a stroke drawn backwards does not pass as a join running the other way (等)', () => {
@@ -51,8 +55,14 @@ describe('joins', () => {
 		}
 	});
 	it('a join pays for its extra stroke: a stroke followed by a tiny one is matched alone', () => {
-		const a = [{ x: 0.2, y: 0.5 }, { x: 0.8, y: 0.5 }];
-		const tiny = [{ x: 0.81, y: 0.5 }, { x: 0.83, y: 0.52 }];
+		const a = [
+			{ x: 0.2, y: 0.5 },
+			{ x: 0.8, y: 0.5 }
+		];
+		const tiny = [
+			{ x: 0.81, y: 0.5 },
+			{ x: 0.83, y: 0.52 }
+		];
 		expect(matchStroke(a, [a, tiny], 0)).toMatchObject({ kind: 'match', strokes: [0] });
 	});
 });
@@ -60,11 +70,39 @@ describe('joins', () => {
 describe('ink that cannot be judged', () => {
 	const yi = parseStrokeData('一', JSON.parse(yiRaw))!.medians;
 	it('is ignored when any point is not finite', () => {
-		expect(matchStroke([{ x: NaN, y: NaN }, { x: 0.5, y: 0.5 }, { x: 0.8, y: 0.5 }], yi, 0).kind).toBe('ignored');
-		expect(matchStroke([{ x: Infinity, y: 0.5 }, { x: Infinity, y: 0.6 }], yi, 0).kind).toBe('ignored');
+		expect(
+			matchStroke(
+				[
+					{ x: NaN, y: NaN },
+					{ x: 0.5, y: 0.5 },
+					{ x: 0.8, y: 0.5 }
+				],
+				yi,
+				0
+			).kind
+		).toBe('ignored');
+		expect(
+			matchStroke(
+				[
+					{ x: Infinity, y: 0.5 },
+					{ x: Infinity, y: 0.6 }
+				],
+				yi,
+				0
+			).kind
+		).toBe('ignored');
 	});
 	it('is ignored as a tap, or for a stroke index outside the character', () => {
-		expect(matchStroke([{ x: 0.5, y: 0.5 }, { x: 0.505, y: 0.5 }], yi, 0).kind).toBe('ignored');
+		expect(
+			matchStroke(
+				[
+					{ x: 0.5, y: 0.5 },
+					{ x: 0.505, y: 0.5 }
+				],
+				yi,
+				0
+			).kind
+		).toBe('ignored');
 		expect(matchStroke(yi[0], yi, 1).kind).toBe('ignored');
 	});
 });
@@ -73,15 +111,42 @@ describe('single-stroke character (一)', () => {
 	const yi = parseStrokeData('一', JSON.parse(yiRaw))!.medians;
 	it('matches the stroke, a shifted copy and a straight line; misses it reversed or upright', () => {
 		expect(matchStroke(yi[0], yi, 0)).toMatchObject({ kind: 'match', strokes: [0] });
-		expect(matchStroke(yi[0].map((p) => ({ x: p.x, y: p.y + 0.15 })), yi, 0)).toMatchObject({ kind: 'match', strokes: [0] });
-		expect(matchStroke([{ x: 0.15, y: 0.5 }, { x: 0.85, y: 0.47 }], yi, 0)).toMatchObject({ kind: 'match', strokes: [0] });
+		expect(
+			matchStroke(
+				yi[0].map((p) => ({ x: p.x, y: p.y + 0.15 })),
+				yi,
+				0
+			)
+		).toMatchObject({ kind: 'match', strokes: [0] });
+		expect(
+			matchStroke(
+				[
+					{ x: 0.15, y: 0.5 },
+					{ x: 0.85, y: 0.47 }
+				],
+				yi,
+				0
+			)
+		).toMatchObject({ kind: 'match', strokes: [0] });
 		expect(matchStroke([...yi[0]].reverse(), yi, 0)).toMatchObject({ kind: 'miss', reason: 'direction' });
-		expect(matchStroke([{ x: 0.5, y: 0.15 }, { x: 0.5, y: 0.85 }], yi, 0)).toMatchObject({ kind: 'miss', reason: 'direction' });
+		expect(
+			matchStroke(
+				[
+					{ x: 0.5, y: 0.15 },
+					{ x: 0.5, y: 0.85 }
+				],
+				yi,
+				0
+			)
+		).toMatchObject({ kind: 'miss', reason: 'direction' });
 	});
 });
 
 describe('ties', () => {
-	const a = [{ x: 0.2, y: 0.5 }, { x: 0.8, y: 0.5 }];
+	const a = [
+		{ x: 0.2, y: 0.5 },
+		{ x: 0.8, y: 0.5 }
+	];
 	it('go to the expected stroke when another stroke fits exactly as well', () => {
 		expect(matchStroke(a, [a, a.map((p) => ({ ...p }))], 0)).toMatchObject({ kind: 'match', strokes: [0] });
 		expect(matchStroke(a, [a, a.map((p) => ({ ...p }))], 1)).toMatchObject({ kind: 'match', strokes: [1] });
@@ -103,14 +168,27 @@ describe('hands', () => {
 });
 
 describe('short strokes', () => {
-	const line = [[{ x: 0.4, y: 0.5 }, { x: 0.5, y: 0.5 }]];
+	const line = [
+		[
+			{ x: 0.4, y: 0.5 },
+			{ x: 0.5, y: 0.5 }
+		]
+	];
 	it('accepts a short stroke whose end overshoots by a hand-sized amount', () => {
-		const ink = [{ x: 0.4, y: 0.5 }, { x: 0.46, y: 0.5 }, { x: 0.5, y: 0.53 }];
+		const ink = [
+			{ x: 0.4, y: 0.5 },
+			{ x: 0.46, y: 0.5 },
+			{ x: 0.5, y: 0.53 }
+		];
 		const r = matchStroke(ink, line, 0);
 		expect(r.kind).toBe('match');
 	});
 	it('still rejects an endpoint far off even for a short stroke', () => {
-		const ink = [{ x: 0.4, y: 0.5 }, { x: 0.5, y: 0.5 }, { x: 0.5, y: 0.62 }];
+		const ink = [
+			{ x: 0.4, y: 0.5 },
+			{ x: 0.5, y: 0.5 },
+			{ x: 0.5, y: 0.62 }
+		];
 		expect(matchStroke(ink, line, 0).kind).toBe('miss');
 	});
 });
@@ -120,12 +198,20 @@ describe('好 drawn the way a hand draws it', () => {
 	const hao = chars['好'];
 	const line = (...ps: [number, number][]) => ps.map(([x, y]) => ({ x, y }));
 	it('stroke 2: a vague straight line down and slightly left', () => {
-		expect(matchStroke(line([0.41, 0.36], [0.37, 0.55], [0.16, 0.77]), hao, 1)).toMatchObject({ kind: 'match', strokes: [1] });
+		expect(matchStroke(line([0.41, 0.36], [0.37, 0.55], [0.16, 0.77]), hao, 1)).toMatchObject({
+			kind: 'match',
+			strokes: [1]
+		});
 		expect(matchStroke(line([0.4, 0.35], [0.14, 0.78]), hao, 1)).toMatchObject({ kind: 'match', strokes: [1] });
 	});
 	it('stroke 4: the corner of 子 in one motion, sharp or rounded', () => {
-		expect(matchStroke(line([0.49, 0.24], [0.74, 0.21], [0.65, 0.35]), hao, 3)).toMatchObject({ kind: 'match', strokes: [3] });
-		expect(matchStroke(line([0.49, 0.24], [0.68, 0.2], [0.73, 0.22], [0.72, 0.26], [0.65, 0.35]), hao, 3)).toMatchObject({
+		expect(matchStroke(line([0.49, 0.24], [0.74, 0.21], [0.65, 0.35]), hao, 3)).toMatchObject({
+			kind: 'match',
+			strokes: [3]
+		});
+		expect(
+			matchStroke(line([0.49, 0.24], [0.68, 0.2], [0.73, 0.22], [0.72, 0.26], [0.65, 0.35]), hao, 3)
+		).toMatchObject({
 			kind: 'match',
 			strokes: [3]
 		});

@@ -22,7 +22,18 @@
 	import { languageLabel } from '#lib/languages/index.ts';
 	import Avatar from '#lib/frame/Avatar.svelte';
 	import { formatDay } from '#lib/i18n/format.ts';
-	import { ActionPair, Button, ConfirmSheet, PageHead, ProgressLine, ProgressRow, Section, Select, StateNote, Stepper } from '#lib/ui/index.ts';
+	import {
+		ActionPair,
+		Button,
+		ConfirmSheet,
+		PageHead,
+		ProgressLine,
+		ProgressRow,
+		Section,
+		Select,
+		StateNote,
+		Stepper
+	} from '#lib/ui/index.ts';
 	import { isoDate, kindLabel, leftText, progressLine, stateOn, validAmount } from './view';
 
 	let { id }: { id: number } = $props();
@@ -86,7 +97,12 @@
 		loadCourse(courseId)
 			.then((co) => {
 				let n = 0;
-				units = (co?.sections ?? []).flatMap((s) => s.units.map((u) => ({ value: u.id, label: t('challenges.join.unitOption', { n: ++n, title: titleIn(u.title) }) })));
+				units = (co?.sections ?? []).flatMap((s) =>
+					s.units.map((u) => ({
+						value: u.id,
+						label: t('challenges.join.unitOption', { n: ++n, title: titleIn(u.title) })
+					}))
+				);
 				if (!units.some((u) => u.value === unit)) unit = units[0]?.value ?? '';
 			})
 			.catch(() => (units = []));
@@ -122,10 +138,16 @@
 				formError = t('challenges.join.noCourse');
 				return;
 			}
-			await act(() => joinChallenge(id, { workspaceId: ws, kind, amount: 0, course: courseId, unit }), t('challenges.join.done'));
+			await act(
+				() => joinChallenge(id, { workspaceId: ws, kind, amount: 0, course: courseId, unit }),
+				t('challenges.join.done')
+			);
 			return;
 		}
-		const n = validAmount(String(amount), KINDS.find((k) => k.kind === kind));
+		const n = validAmount(
+			String(amount),
+			KINDS.find((k) => k.kind === kind)
+		);
 		if (n === null) {
 			formError = t('challenges.join.amountInvalid', { max: KINDS.find((k) => k.kind === kind)?.max ?? 1 });
 			return;
@@ -159,32 +181,68 @@
 	{#if missing && !detail}
 		<PageHead title={t('challenges.title')} back="/challenges" backLabel={t('challenges.back')} />
 		{#if notice === ''}
-			<StateNote kind="not-found" title={t('challenges.title')} text={t('challenges.missing')} action={{ label: t('challenges.back'), href: '/challenges' }} />
+			<StateNote
+				kind="not-found"
+				title={t('challenges.title')}
+				text={t('challenges.missing')}
+				action={{ label: t('challenges.back'), href: '/challenges' }}
+			/>
 		{:else}
 			<p class="status" role="status">{notice}</p>
 		{/if}
 	{:else if detail && c}
-		<PageHead title={c.name} back="/challenges" backLabel={t('challenges.back')} big
-			sub={[c.groupName, phase === 'running' ? leftText(c.end, today) : phase === 'upcoming' ? t('challenges.page.starts', { date: formatDay(c.start) }) : t('challenges.card.ended'), t('challenges.list.participants', { count: c.participants })].join(' · ')} />
+		<PageHead
+			title={c.name}
+			back="/challenges"
+			backLabel={t('challenges.back')}
+			big
+			sub={[
+				c.groupName,
+				phase === 'running'
+					? leftText(c.end, today)
+					: phase === 'upcoming'
+						? t('challenges.page.starts', { date: formatDay(c.start) })
+						: t('challenges.card.ended'),
+				t('challenges.list.participants', { count: c.participants })
+			].join(' · ')}
+		/>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<p class="status" role="status">{notice}</p>
 
 		{#if detail.total}
 			{@const tot = detail.total}
 			<div class="total">
-				<p class="big"><strong>{tot.amount}</strong> <span class="of">{t('challenges.page.of', { target: tot.target })}</span></p>
-				<ProgressLine label={t('challenges.total.bar')} value={Math.min(tot.amount, tot.target)} max={Math.max(1, tot.target)}
-					text={progressLine(tot.kind, tot.amount, tot.target)} />
-				<p class="quiet">{progressLine(tot.kind, tot.amount, tot.target)}{tot.met ? ` · ${t('challenges.met')}` : ''} · {t('challenges.total.hint')}</p>
+				<p class="big">
+					<strong>{tot.amount}</strong>
+					<span class="of">{t('challenges.page.of', { target: tot.target })}</span>
+				</p>
+				<ProgressLine
+					label={t('challenges.total.bar')}
+					value={Math.min(tot.amount, tot.target)}
+					max={Math.max(1, tot.target)}
+					text={progressLine(tot.kind, tot.amount, tot.target)}
+				/>
+				<p class="quiet">
+					{progressLine(tot.kind, tot.amount, tot.target)}{tot.met ? ` · ${t('challenges.met')}` : ''} · {t(
+						'challenges.total.hint'
+					)}
+				</p>
 			</div>
 		{/if}
 
 		<Section title={t('challenges.people.everyone')}>
 			{#if detail.canSeePeople}
 				{#each detail.people as p (p.userId)}
-					<ProgressRow label={(p.me ? t('challenges.people.me', { name: p.username }) : p.username) + (p.rank !== null ? ` · ${t('challenges.people.rank', { rank: p.rank })}` : '')}
-						sub={`${kindLabel(p.kind)} · ${languageLabel(p.language)}`} value={p.amount} max={p.target} done={p.met}
-						valueText={progressLine(p.kind, p.amount, p.target) + (p.met ? ` · ${t('challenges.met')}` : '')}>
+					<ProgressRow
+						label={(p.me ? t('challenges.people.me', { name: p.username }) : p.username) +
+							(p.rank !== null ? ` · ${t('challenges.people.rank', { rank: p.rank })}` : '')}
+						sub={`${kindLabel(p.kind)} · ${languageLabel(p.language)}`}
+						value={p.amount}
+						max={p.target}
+						done={p.met}
+						valueText={progressLine(p.kind, p.amount, p.target) +
+							(p.met ? ` · ${t('challenges.met')}` : '')}
+					>
 						{#snippet lead()}<Avatar name={p.username} size="s" />{/snippet}
 					</ProgressRow>
 				{:else}
@@ -198,30 +256,68 @@
 		{#if phase !== 'ended'}
 			<Section title={t('challenges.page.yourPart')}>
 				<form class="stack" onsubmit={join}>
-					<Select label={t('challenges.join.workspace')} bind:value={workspace}
-						options={workspaces.map((w) => ({ value: String(w.id), label: w.name || languageLabel(w.language) }))} />
-					<Select label={t('challenges.join.kind')} bind:value={kind} options={KINDS.map((k) => ({ value: k.kind, label: kindLabel(k.kind) }))} />
+					<Select
+						label={t('challenges.join.workspace')}
+						bind:value={workspace}
+						options={workspaces.map((w) => ({
+							value: String(w.id),
+							label: w.name || languageLabel(w.language)
+						}))}
+					/>
+					<Select
+						label={t('challenges.join.kind')}
+						bind:value={kind}
+						options={KINDS.map((k) => ({ value: k.kind, label: kindLabel(k.kind) }))}
+					/>
 					{#if kind === 'courseUnit'}
-						<Select label={t('challenges.join.course')} bind:value={courseId} options={courseList.map((x) => ({ value: x.id, label: titleIn(x.title) || x.name }))} />
+						<Select
+							label={t('challenges.join.course')}
+							bind:value={courseId}
+							options={courseList.map((x) => ({ value: x.id, label: titleIn(x.title) || x.name }))}
+						/>
 						<Select label={t('challenges.join.unit')} bind:value={unit} options={units} />
 					{:else}
-						<Stepper label={t('challenges.join.amount')} sub={t('challenges.page.amountSub')} bind:value={amount} min={1}
-							max={KINDS.find((k) => k.kind === kind)?.max ?? 1} step={kind === 'reviews' || kind === 'readingMinutes' ? 10 : 1}
-							lessLabel={t('challenges.create.less')} moreLabel={t('challenges.create.more')} />
+						<Stepper
+							label={t('challenges.join.amount')}
+							sub={t('challenges.page.amountSub')}
+							bind:value={amount}
+							min={1}
+							max={KINDS.find((k) => k.kind === kind)?.max ?? 1}
+							step={kind === 'reviews' || kind === 'readingMinutes' ? 10 : 1}
+							lessLabel={t('challenges.create.less')}
+							moreLabel={t('challenges.create.more')}
+						/>
 					{/if}
 					<p class="quiet">{t('challenges.join.privacy')}</p>
 					{#if formError}<p class="error" role="alert">{formError}</p>{/if}
-					<Button type="submit" variant="primary" wide disabled={busy}>{t(c.me ? 'challenges.join.change' : 'challenges.join.submit')}</Button>
+					<Button type="submit" variant="primary" wide disabled={busy}>
+						{t(c.me ? 'challenges.join.change' : 'challenges.join.submit')}
+					</Button>
 				</form>
 			</Section>
 		{/if}
 
 		<ActionPair
-			quiet={c.me ? { label: t('challenges.leave'), onclick: () => void act(() => leaveChallenge(id), t('challenges.left')), disabled: busy } : undefined}
-			danger={c.canDelete ? { label: t('challenges.delete'), onclick: () => (deleting = true), disabled: busy } : undefined}
+			quiet={c.me
+				? {
+						label: t('challenges.leave'),
+						onclick: () => void act(() => leaveChallenge(id), t('challenges.left')),
+						disabled: busy
+					}
+				: undefined}
+			danger={c.canDelete
+				? { label: t('challenges.delete'), onclick: () => (deleting = true), disabled: busy }
+				: undefined}
 		/>
-		<ConfirmSheet bind:open={deleting} title={t('challenges.page.deleteTitle', { name: c.name })} text={t('challenges.page.deleteText')}
-			confirmLabel={t('challenges.delete')} {busy} {error} onconfirm={() => void remove()} />
+		<ConfirmSheet
+			bind:open={deleting}
+			title={t('challenges.page.deleteTitle', { name: c.name })}
+			text={t('challenges.page.deleteText')}
+			confirmLabel={t('challenges.delete')}
+			{busy}
+			{error}
+			onconfirm={() => void remove()}
+		/>
 	{:else}
 		<p class="quiet" role="status">{t('groups.loading')}</p>
 	{/if}

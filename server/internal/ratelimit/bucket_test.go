@@ -119,7 +119,7 @@ func TestBucketClockBackwards(t *testing.T) {
 
 func TestKeyer(t *testing.T) {
 	a, b := NewKeyer(), NewKeyer()
-	if a.Key("x", "y") != a.Key("x", "y") {
+	if first, again := a.Key("x", "y"), a.Key("x", "y"); first != again {
 		t.Fatal("one Keyer unstable")
 	}
 	if a.Key("x") == b.Key("x") {

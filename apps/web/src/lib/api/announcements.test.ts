@@ -4,8 +4,29 @@ import type { Announcement, AnnouncementItem, PublicAnnouncement } from './annou
 
 // docs/contracts/announcements/announcements.json (replayed against the server by contract_announcements_test.go):
 // every answer has exactly the members the client's types read.
-const ITEM: (keyof AnnouncementItem)[] = ['id', 'group', 'severity', 'lang', 'title', 'body', 'translations', 'startsAt', 'endsAt', 'active', 'dismissed'];
-const PUBLIC: (keyof PublicAnnouncement)[] = ['id', 'severity', 'lang', 'title', 'body', 'translations', 'startsAt', 'endsAt'];
+const ITEM: (keyof AnnouncementItem)[] = [
+	'id',
+	'group',
+	'severity',
+	'lang',
+	'title',
+	'body',
+	'translations',
+	'startsAt',
+	'endsAt',
+	'active',
+	'dismissed'
+];
+const PUBLIC: (keyof PublicAnnouncement)[] = [
+	'id',
+	'severity',
+	'lang',
+	'title',
+	'body',
+	'translations',
+	'startsAt',
+	'endsAt'
+];
 const FULL: (keyof Announcement)[] = [
 	'id',
 	'group',
@@ -42,7 +63,8 @@ describe('announcements.json answers decode with the client types', () => {
 	});
 	it('the error codes have catalogue text', async () => {
 		const { API_ERROR_KEYS } = await import('./apiErrors');
-		for (const c of [fx.dismiss_not_visible, fx.group_email, fx.admin_email_unavailable]) expect(API_ERROR_KEYS[c.body.error]).toBeTruthy();
+		for (const c of [fx.dismiss_not_visible, fx.group_email, fx.admin_email_unavailable])
+			expect(API_ERROR_KEYS[c.body.error]).toBeTruthy();
 		expect(API_ERROR_KEYS['announcement_limit']).toBeTruthy();
 	});
 });

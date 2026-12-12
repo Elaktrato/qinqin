@@ -114,7 +114,11 @@
 		if (r.generated) {
 			pendingRequest = null;
 			const g = r.generated;
-			view = { drafts: g.drafts, defaultLevel: level, lastRequest: { requestId: g.requestId, dropped: g.dropped, provider: g.provider, model: g.model } };
+			view = {
+				drafts: g.drafts,
+				defaultLevel: level,
+				lastRequest: { requestId: g.requestId, dropped: g.dropped, provider: g.provider, model: g.model }
+			};
 			status = generatedText(r.generated);
 		} else {
 			status = '';
@@ -131,7 +135,11 @@
 		const left = view?.drafts ?? [];
 		const next = left[Math.min(Math.max(index, 0), left.length - 1)];
 		const button = next ? document.querySelector<HTMLElement>(`[aria-describedby="ai-draft-${next.id}"]`) : null;
-		(button ?? document.getElementById('ai-examples-heading') ?? document.getElementById('sentences-heading'))?.focus();
+		(
+			button ??
+			document.getElementById('ai-examples-heading') ??
+			document.getElementById('sentences-heading')
+		)?.focus();
 	}
 
 	async function keep(draft: ExampleDraft): Promise<void> {
@@ -166,15 +174,28 @@
 		{#if available === false && denied}
 			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
 		{:else if available === false}
-			<p class="hint">{t('entry.examples.noKey')} <a href="/settings?tab=ai">{t('entry.examples.settingsLink')}</a></p>
+			<p class="hint">
+				{t('entry.examples.noKey')} <a href="/settings?tab=ai">{t('entry.examples.settingsLink')}</a>
+			</p>
 		{:else}
 			<div class="generate">
-				<Select label={t('entry.examples.level')} bind:value={level} options={levelOptions} onchange={() => (levelPicked = true)} />
-				<Button variant={drafts.length === 0 ? 'primary' : 'secondary'} aria-disabled={busy || available === null} onclick={generate}
-					>{drafts.length === 0 ? t('entry.examples.generate') : t('entry.examples.generateAgain')}</Button
+				<Select
+					label={t('entry.examples.level')}
+					bind:value={level}
+					options={levelOptions}
+					onchange={() => (levelPicked = true)}
+				/>
+				<Button
+					variant={drafts.length === 0 ? 'primary' : 'secondary'}
+					aria-disabled={busy || available === null}
+					onclick={generate}
 				>
+					{drafts.length === 0 ? t('entry.examples.generate') : t('entry.examples.generateAgain')}
+				</Button>
 			</div>
-			<p class="note">{drafts.length > 0 ? `${t('entry.examples.replaceNote')} ` : ''}{t('entry.examples.sent')}</p>
+			<p class="note">
+				{drafts.length > 0 ? `${t('entry.examples.replaceNote')} ` : ''}{t('entry.examples.sent')}
+			</p>
 		{/if}
 		<p class="status" role="status" aria-live="polite">{status}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -184,10 +205,19 @@
 				{#each drafts as draft (draft.id)}
 					<li class="draft">
 						<p class="hanzi" id={`ai-draft-${draft.id}`} lang={studyLang(entry.language)}>{draft.hanzi}</p>
-						{#if draft.pinyin && roman.showsText(draft.pinyin, entry.language)}<p class="pinyin" lang={readingLang('pinyin', entry.language)}>{draft.pinyin}</p>{/if}
+						{#if draft.pinyin && roman.showsText(draft.pinyin, entry.language)}<p
+								class="pinyin"
+								lang={readingLang('pinyin', entry.language)}
+							>
+								{draft.pinyin}
+							</p>{/if}
 						<p class="translation" lang={glossLang(undefined)}>{draft.translation}</p>
 						<span class="origin">{aiLabel({ provider: draft.provider, model: draft.model }, names)}</span>
-						<ExampleActions describedBy={`ai-draft-${draft.id}`} onkeep={() => keep(draft)} onremove={(reason) => remove(draft, reason)} />
+						<ExampleActions
+							describedBy={`ai-draft-${draft.id}`}
+							onkeep={() => keep(draft)}
+							onremove={(reason) => remove(draft, reason)}
+						/>
 					</li>
 				{/each}
 			</ul>

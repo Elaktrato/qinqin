@@ -3,7 +3,6 @@ import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
 import type { EntryBase, Scheme } from './types';
 import type { SchemeCache } from '../context/caches';
 
-
 /**
  * getSchemes queries GET /api/schemes: every installed level scheme with
  * its ordered levels. The list is public and workspace-independent, so a

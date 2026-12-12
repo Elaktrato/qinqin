@@ -13,7 +13,9 @@ export interface KeyLabel {
 }
 
 /** isAppleDevice: macOS, iOS or iPadOS (where Alt is ⌥ Option). */
-export function isAppleDevice(nav: { platform?: string; userAgent?: string } | undefined = globalThis.navigator): boolean {
+export function isAppleDevice(
+	nav: { platform?: string; userAgent?: string } | undefined = globalThis.navigator
+): boolean {
 	if (!nav) return false;
 	return /Mac|iPhone|iPad|iPod/i.test(nav.platform ?? '') || /Mac OS X|iPhone|iPad/i.test(nav.userAgent ?? '');
 }
@@ -49,7 +51,12 @@ export function keyLabel(key: string, apple: boolean = isAppleDevice()): KeyLabe
 	const b = base(name);
 	const mods: KeyLabel[] = [];
 	if (alt) mods.push(apple ? { text: '⌥', spoken: 'Option' } : { text: 'Alt', spoken: 'Alt' });
-	if (shift) mods.push(apple ? { text: '⇧', spoken: t('app.shortcuts.key.shift') } : { text: t('app.shortcuts.key.shift'), spoken: t('app.shortcuts.key.shift') });
+	if (shift)
+		mods.push(
+			apple
+				? { text: '⇧', spoken: t('app.shortcuts.key.shift') }
+				: { text: t('app.shortcuts.key.shift'), spoken: t('app.shortcuts.key.shift') }
+		);
 	const all = [...mods, b];
 	return { text: all.map((p) => p.text).join(apple ? '' : '+'), spoken: all.map((p) => p.spoken).join(' ') };
 }

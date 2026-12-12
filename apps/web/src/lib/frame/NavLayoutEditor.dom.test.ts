@@ -18,7 +18,10 @@ const seven = [state(FLASHCARDS_ID, 0), state(READER_ID, 0), state('journal', 0)
 
 let saved: NavLayoutChange[];
 
-function setup(initial: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] }, saveImpl?: (c: NavLayoutChange) => Promise<NavLayout>) {
+function setup(
+	initial: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] },
+	saveImpl?: (c: NavLayoutChange) => Promise<NavLayout>
+) {
 	const store = createNavLayoutStore({ load: async () => initial, storage: () => null });
 	store.set(initial);
 	const save = vi.fn(
@@ -32,9 +35,12 @@ function setup(initial: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] }, sav
 	return { store, save, ...view };
 }
 
-const rowNames = () => [...document.querySelectorAll('[data-section] [role="switch"] .label')].map((el) => el.textContent);
+const rowNames = () =>
+	[...document.querySelectorAll('[data-section] [role="switch"] .label')].map((el) => el.textContent);
 const placeSwitch = (name: string) =>
-	document.querySelector<HTMLElement>(`[data-section="${{ Study: 'study', Read: 'reader', Journal: 'journal', Grammar: 'grammar' }[name] ?? name}"] [role="switch"]`)!;
+	document.querySelector<HTMLElement>(
+		`[data-section="${{ Study: 'study', Read: 'reader', Journal: 'journal', Grammar: 'grammar' }[name] ?? name}"] [role="switch"]`
+	)!;
 const previewNames = () =>
 	within(screen.getByRole('list', { name: 'The bottom bar on a phone' }))
 		.getAllByRole('listitem')
@@ -72,7 +78,18 @@ describe('Home edit mode → Bottom bar: phone navigation', () => {
 describe('Home edit mode → Bottom bar: the bottom bar', () => {
 	it('lists Home, the places and the members: pins first in bar order, then the others in frame order', () => {
 		setup();
-		expect(rowNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Home', 'Decks', 'Journal', 'Grammar', 'Courses']);
+		expect(rowNames()).toEqual([
+			'Study',
+			'Read',
+			'Dictionary',
+			'Progress',
+			'Community',
+			'Home',
+			'Decks',
+			'Journal',
+			'Grammar',
+			'Courses'
+		]);
 		expect(placeSwitch('Read').getAttribute('aria-checked')).toBe('true');
 		expect(placeSwitch('Journal').getAttribute('aria-checked')).toBe('false');
 	});
@@ -114,7 +131,9 @@ describe('Home edit mode → Bottom bar: the bottom bar', () => {
 		expect(store.bar).toEqual([...DEFAULT_BAR, 'journal']);
 		await fireEvent.click(placeSwitch('Read'));
 		expect(previewNames()).toEqual(['Study', 'Dictionary', 'Progress', 'Community', 'More']);
-		await waitFor(() => expect(saved.at(-1)).toEqual({ bar: ['study', 'search', 'stats', 'community', 'journal'] }));
+		await waitFor(() =>
+			expect(saved.at(-1)).toEqual({ bar: ['study', 'search', 'stats', 'community', 'journal'] })
+		);
 		// The switch keeps focus after its row moves between the groups.
 		expect(document.activeElement).toBe(placeSwitch('Read'));
 	});
@@ -126,7 +145,9 @@ describe('Home edit mode → Bottom bar: the bottom bar', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Move Dictionary up' }));
 		expect(store.bar).toEqual(['study', 'search', 'reader', 'stats', 'community']);
 		expect(await screen.findByText('Dictionary is now 2 of 5.')).toBeTruthy();
-		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Dictionary up' })));
+		await waitFor(() =>
+			expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Dictionary up' }))
+		);
 		// Items not in the bar have no move buttons.
 		expect(screen.queryByRole('button', { name: 'Move Journal up' })).toBeNull();
 	});
@@ -205,12 +226,18 @@ describe('Home edit mode → Bottom bar: the bottom bar', () => {
 
 	it('the mount read never overwrites a change made before it lands', async () => {
 		let answer: (v: NavLayout) => void = () => {};
-		const store = createNavLayoutStore({ load: async () => ({ phone: 'bar', bar: [...DEFAULT_BAR] }), storage: () => null });
-		render(NavLayoutEditor, { props: {
-			store,
-			load: () => new Promise<NavLayout>((resolve) => (answer = resolve)),
-			save: async (c: NavLayoutChange) => ({ phone: c.phone ?? 'bar', bar: [...DEFAULT_BAR] })
-		}, context: ctx.context });
+		const store = createNavLayoutStore({
+			load: async () => ({ phone: 'bar', bar: [...DEFAULT_BAR] }),
+			storage: () => null
+		});
+		render(NavLayoutEditor, {
+			props: {
+				store,
+				load: () => new Promise<NavLayout>((resolve) => (answer = resolve)),
+				save: async (c: NavLayoutChange) => ({ phone: c.phone ?? 'bar', bar: [...DEFAULT_BAR] })
+			},
+			context: ctx.context
+		});
 		await fireEvent.click(screen.getByRole('radio', { name: 'Side menu' }));
 		answer({ phone: 'bar', bar: [...DEFAULT_BAR] });
 		await new Promise((r) => setTimeout(r));
@@ -224,7 +251,9 @@ describe('Home edit mode → Bottom bar: the bottom bar', () => {
 		store.set(old);
 		const save = vi.fn(
 			(c: NavLayoutChange) =>
-				new Promise<NavLayout>((resolve) => (release = () => resolve({ phone: 'bar', bar: [...(c.bar ?? DEFAULT_BAR)] })))
+				new Promise<NavLayout>(
+					(resolve) => (release = () => resolve({ phone: 'bar', bar: [...(c.bar ?? DEFAULT_BAR)] }))
+				)
 		);
 		const first = render(NavLayoutEditor, { props: { store, load: async () => old, save }, context: ctx.context });
 		await new Promise((r) => setTimeout(r));

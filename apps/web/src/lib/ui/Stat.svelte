@@ -21,11 +21,12 @@
 	<span class="label">{label}</span>
 	<span class="value">{value}</span>
 	{#if change}
-		<span class="change {change.direction}"
-			>{#if change.direction !== 'same'}<Icon name={change.direction === 'up' ? 'arrow-up' : 'arrow-down'} size="s" />{/if}<span
-				>{change.text}</span
-			></span
-		>
+		<span class="change {change.direction}">
+			{#if change.direction !== 'same'}<Icon
+					name={change.direction === 'up' ? 'arrow-up' : 'arrow-down'}
+					size="s"
+				/>{/if}<span>{change.text}</span>
+		</span>
 	{/if}
 </div>
 

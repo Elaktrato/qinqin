@@ -50,7 +50,11 @@ export function passkeyMfaBegin(challenge: string): Promise<PasskeyBegin> {
 }
 
 export function passkeyMfaFinish(challenge: string, ceremony: string, credential: unknown): Promise<LoginBody> {
-	return api('/api/auth/login/mfa/passkey/finish', { method: 'POST', body: { challenge, ceremony, credential }, auth: false });
+	return api('/api/auth/login/mfa/passkey/finish', {
+		method: 'POST',
+		body: { challenge, ceremony, credential },
+		auth: false
+	});
 }
 
 export function listPasskeys(): Promise<PasskeyList> {
@@ -61,7 +65,10 @@ export function passkeyRegisterBegin(name: string, proof: OwnProof): Promise<Pas
 	return api('/api/account/passkeys/register/begin', { method: 'POST', body: { name, ...proof } });
 }
 
-export function passkeyRegisterFinish(ceremony: string, credential: unknown): Promise<{ passkey: PasskeyDto; recoveryCodes?: string[] }> {
+export function passkeyRegisterFinish(
+	ceremony: string,
+	credential: unknown
+): Promise<{ passkey: PasskeyDto; recoveryCodes?: string[] }> {
 	return api('/api/account/passkeys/register/finish', { method: 'POST', body: { ceremony, credential } });
 }
 
@@ -77,6 +84,9 @@ export function passkeyConfirmBegin(): Promise<PasskeyBegin> {
 	return api('/api/account/passkeys/confirm/begin', { method: 'POST', body: {} });
 }
 
-export function passkeyConfirmFinish(ceremony: string, credential: unknown): Promise<{ confirmation: string; expiresAt: string }> {
+export function passkeyConfirmFinish(
+	ceremony: string,
+	credential: unknown
+): Promise<{ confirmation: string; expiresAt: string }> {
 	return api('/api/account/passkeys/confirm/finish', { method: 'POST', body: { ceremony, credential } });
 }

@@ -58,20 +58,21 @@ describe('view store', () => {
 	it('reads the user-global qinqin-core activity-view row', async () => {
 		expect(ACTIVITY_VIEW_KEY).toBe('activity-view');
 		vi.mocked(fetch).mockResolvedValue(
-			new Response(JSON.stringify([dataRow({ key: 'activity-view', data: { version: 1, scope: 'all', hidden: ['journal'] } })]), {
-				headers: { 'content-type': 'application/json' }
-			})
+			new Response(
+				JSON.stringify([
+					dataRow({ key: 'activity-view', data: { version: 1, scope: 'all', hidden: ['journal'] } })
+				]),
+				{
+					headers: { 'content-type': 'application/json' }
+				}
+			)
 		);
 		expect(await loadActivityView()).toEqual({ scope: 'all', hidden: ['journal'] });
-		expect(String(vi.mocked(fetch).mock.calls[0][0])).toBe(
-			'/api/rows?prefix=activity-view'
-		);
+		expect(String(vi.mocked(fetch).mock.calls[0][0])).toBe('/api/rows?prefix=activity-view');
 	});
 
 	it('loads the default when the row is missing or the server fails', async () => {
-		vi.mocked(fetch).mockResolvedValueOnce(
-			new Response('[]', { headers: { 'content-type': 'application/json' } })
-		);
+		vi.mocked(fetch).mockResolvedValueOnce(new Response('[]', { headers: { 'content-type': 'application/json' } }));
 		expect(await loadActivityView()).toEqual(DEFAULT_ACTIVITY_VIEW);
 		expect(vi.mocked(fetch)).toHaveBeenCalledTimes(1); // an empty list, no 404 request
 		vi.mocked(fetch).mockResolvedValueOnce(new Response('boom', { status: 500 }));

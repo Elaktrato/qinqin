@@ -16,7 +16,8 @@
 </script>
 
 {#each nodes as node, i (i)}
-	{#if typeof node === 'string'}{node}{:else if node.tag === 'br'}<br />{:else if node.tag === 'img' && node.path}<RichImage
+	{#if typeof node === 'string'}{node}{:else if node.tag === 'br'}<br
+		/>{:else if node.tag === 'img' && node.path}<RichImage
 			{dictionaryId}
 			path={node.path}
 			alt={node.alt}
@@ -27,35 +28,44 @@
 			href={searchUrl(node.href)}
 			lang={node.lang}
 			title={node.title}
-			class={classes(node.style)}><RichGloss nodes={node.content ?? []} {dictionaryId} /></a
-		>{:else if node.tag === 'a' && node.href}<a
+			class={classes(node.style)}
+		>
+			<RichGloss nodes={node.content ?? []} {dictionaryId} />
+		</a>{:else if node.tag === 'a' && node.href}<a
 			href={node.href}
 			target="_blank"
 			rel="noopener noreferrer"
 			lang={node.lang}
 			title={node.title}
-			class={classes(node.style)}><RichGloss nodes={node.content ?? []} {dictionaryId} /></a
-		>{:else if node.tag === 'table'}<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) --><span
+			class={classes(node.style)}
+		>
+			<RichGloss nodes={node.content ?? []} {dictionaryId} />
+		</a>{:else if node.tag === 'table'}<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) --><span
 			class="rich-table"
 			tabindex="0"
 			role="region"
 			aria-label={t('entry.rich.table')}
-			><table lang={node.lang} title={node.title} class={classes(node.style)}
-				><RichGloss nodes={node.content ?? []} {dictionaryId} /></table
-			></span
-		>{:else if node.tag === 'td' || node.tag === 'th'}<svelte:element
+		>
+			<table lang={node.lang} title={node.title} class={classes(node.style)}>
+				<RichGloss nodes={node.content ?? []} {dictionaryId} />
+			</table>
+		</span>{:else if node.tag === 'td' || node.tag === 'th'}<svelte:element
 			this={node.tag}
 			colspan={node.colSpan}
 			rowspan={node.rowSpan}
 			lang={node.lang}
 			title={node.title}
-			class={classes(node.style)}><RichGloss nodes={node.content ?? []} {dictionaryId} /></svelte:element
-		>{:else if node.tag !== 'img' && node.tag !== 'a'}<svelte:element
+			class={classes(node.style)}
+		>
+			<RichGloss nodes={node.content ?? []} {dictionaryId} />
+		</svelte:element>{:else if node.tag !== 'img' && node.tag !== 'a'}<svelte:element
 			this={node.tag}
 			lang={node.lang}
 			title={node.title}
-			class={classes(node.style)}><RichGloss nodes={node.content ?? []} {dictionaryId} /></svelte:element
-		>{:else}<RichGloss nodes={node.content ?? []} {dictionaryId} />{/if}
+			class={classes(node.style)}
+		>
+			<RichGloss nodes={node.content ?? []} {dictionaryId} />
+		</svelte:element>{:else}<RichGloss nodes={node.content ?? []} {dictionaryId} />{/if}
 {/each}
 
 <style>

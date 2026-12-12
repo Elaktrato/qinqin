@@ -171,7 +171,8 @@ export function strokesSection(
 	);
 	const licenseHref: Record<number, string> = {};
 	list.forEach((p, i) => {
-		if (/arphic public license/i.test(p.license) && localLicensePath(ARPHIC_TEXT) !== null) licenseHref[i] = ARPHIC_TEXT;
+		if (/arphic public license/i.test(p.license) && localLicensePath(ARPHIC_TEXT) !== null)
+			licenseHref[i] = ARPHIC_TEXT;
 	});
 	return { show: error !== '' || list.length > 0, table, licenseHref };
 }
@@ -216,7 +217,13 @@ export function themesSection(
 	const licenseTexts = answer.packs.flatMap((p, i) =>
 		p.licenseText === ''
 			? []
-			: [{ key: i, label: t('sources.themes.licenseText', { name: p.name, license: p.license }), text: p.licenseText }]
+			: [
+					{
+						key: i,
+						label: t('sources.themes.licenseText', { name: p.name, license: p.license }),
+						text: p.licenseText
+					}
+				]
 	);
 	return { show: error !== '' || answer.packs.length > 0, table, themeNames, builtin, licenseTexts };
 }
@@ -261,7 +268,8 @@ export function fontsSection(
 		const href = licenseUrl(p.license);
 		if (href) licenseHref[i] = href;
 		const originals = [...new Set(list.faces.filter((f) => f.packId === p.packId).map((f) => f.original))];
-		if (originals.length > 0 && !latin(p.packId)) modified.push(t('sources.fonts.modified', { name: p.name, original: originals.join(', ') }));
+		if (originals.length > 0 && !latin(p.packId))
+			modified.push(t('sources.fonts.modified', { name: p.name, original: originals.join(', ') }));
 	});
 	const latinPacks = list.packs.some((p) => latin(p.packId));
 	return { show: error !== '' || list.packs.length > 0, table, licenseHref, modified, latinPacks };

@@ -38,7 +38,9 @@ function preSlot(pre) {
 export function androidVersion(tag) {
 	const { name, major, minor, patch, pre } = parseTag(tag);
 	if (major > 209 || minor > 99 || patch > 99) {
-		throw new VersionError(`version ${name} is outside the versionCode scheme (major <= 209, minor <= 99, patch <= 99)`);
+		throw new VersionError(
+			`version ${name} is outside the versionCode scheme (major <= 209, minor <= 99, patch <= 99)`
+		);
 	}
 	const slot = pre === null ? RELEASE_SLOT : preSlot(pre);
 	return { versionName: name, versionCode: major * 1000000 + minor * 10000 + patch * 100 + slot };

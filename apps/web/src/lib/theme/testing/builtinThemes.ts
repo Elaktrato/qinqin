@@ -20,7 +20,16 @@ export function over(fg: string, bg: string): string {
 	const a = fg.length === 9 ? parseInt(fg.slice(7, 9), 16) / 255 : 1;
 	const f = channels(fg);
 	const b = channels(bg);
-	return '#' + f.map((v, i) => Math.round(v * a + b[i] * (1 - a)).toString(16).padStart(2, '0')).join('');
+	return (
+		'#' +
+		f
+			.map((v, i) =>
+				Math.round(v * a + b[i] * (1 - a))
+					.toString(16)
+					.padStart(2, '0')
+			)
+			.join('')
+	);
 }
 
 /** hueOf: the HSL hue of `#rrggbb` in degrees (0 for a grey). */

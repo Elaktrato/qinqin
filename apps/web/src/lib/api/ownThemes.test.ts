@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/themes/own-themes.json';
-import { deleteOwnTheme, importThemeFile, listOwnThemes, parseImported, parseOwnThemes, saveOwnTheme, themeFileForm } from './ownThemes';
+import {
+	deleteOwnTheme,
+	importThemeFile,
+	listOwnThemes,
+	parseImported,
+	parseOwnThemes,
+	saveOwnTheme,
+	themeFileForm
+} from './ownThemes';
 import type { Theme } from '#lib/theme/types.ts';
 
 const { family: _family, ...valid } = fixture.parse[0].in as unknown as Theme;
@@ -14,7 +22,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('parseOwnThemes', () => {
 	it('keeps personal themes, marks them own and drops broken or foreign ones', () => {
-		const injected = { ...valid, id: 'own-bad', colors: { ...valid.colors, panel: 'url(https://tracker.example/x)' } };
+		const injected = {
+			...valid,
+			id: 'own-bad',
+			colors: { ...valid.colors, panel: 'url(https://tracker.example/x)' }
+		};
 		const out = parseOwnThemes({
 			themes: [{ ...valid, packId: 'x', builtin: true }, injected, { ...valid, id: 'nord' }, valid],
 			limit: 32
@@ -64,7 +76,14 @@ describe('the routes', () => {
 		await saveOwnTheme({ ...valid, packId: 'x', builtin: false, own: true } as Theme);
 		const put = calls.find((c) => c.init.method === 'PUT')!;
 		expect(put.url).toBe('/api/themes/own/own-sunset');
-		expect(Object.keys(JSON.parse(String(put.init.body))).sort()).toEqual(['accents', 'colors', 'defaultAccent', 'id', 'name', 'scheme']);
+		expect(Object.keys(JSON.parse(String(put.init.body))).sort()).toEqual([
+			'accents',
+			'colors',
+			'defaultAccent',
+			'id',
+			'name',
+			'scheme'
+		]);
 		await deleteOwnTheme('own-sunset');
 		expect(calls.at(-1)!.url).toBe('/api/themes/own/own-sunset');
 		const drafts = await importThemeFile(new Blob(['[]'], { type: 'application/json' }));

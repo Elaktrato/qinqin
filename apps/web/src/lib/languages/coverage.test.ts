@@ -3,10 +3,15 @@ import type { Dictionary, Scheme } from '#lib/api/types.ts';
 import { coverage, dictionaryHint, levelsHint } from './coverage';
 
 const dict = (id: number, language: string): Dictionary => ({
-	id, name: `d${id}`, version: '1', license: '', attribution: '', packId: `p${id}`, language
+	id,
+	name: `d${id}`,
+	version: '1',
+	license: '',
+	attribution: '',
+	packId: `p${id}`,
+	language
 });
-const scheme = (language: string): Scheme =>
-	({ id: 1, name: 'HSK', unit: 'word', language, levels: [] }) as Scheme;
+const scheme = (language: string): Scheme => ({ id: 1, name: 'HSK', unit: 'word', language, levels: [] }) as Scheme;
 
 describe('coverage', () => {
 	it('counts dictionaries of the language and level schemes', () => {
@@ -31,8 +36,6 @@ describe('hints', () => {
 		expect(dictionaryHint('Spanish', false)).toBe(
 			'No dictionary is installed for Spanish. Ask the administrator of this server to install one.'
 		);
-		expect(levelsHint('Spanish')).toBe(
-			'No level lists for Spanish: level badges and filters are unavailable.'
-		);
+		expect(levelsHint('Spanish')).toBe('No level lists for Spanish: level badges and filters are unavailable.');
 	});
 });

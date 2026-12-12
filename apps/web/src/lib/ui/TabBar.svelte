@@ -47,9 +47,9 @@
 	<ul style:--items={count}>
 		{#each items as item (item.id)}
 			<li>
-				<a class="item" href={item.href} aria-current={current === item.id ? 'page' : undefined}
-					><span class="pill"><Icon name={item.icon} size="l" /></span><span class="label">{item.label}</span></a
-				>
+				<a class="item" href={item.href} aria-current={current === item.id ? 'page' : undefined}>
+					<span class="pill"><Icon name={item.icon} size="l" /></span><span class="label">{item.label}</span>
+				</a>
 			</li>
 		{/each}
 		{#if more}
@@ -61,8 +61,10 @@
 					aria-expanded={more.expanded}
 					aria-controls={more.expanded ? more.controls : undefined}
 					aria-current={current === 'more' ? 'true' : undefined}
-					onclick={more.onclick}><span class="pill"><Icon name="more" size="l" /></span><span class="label">{more.label}</span></button
+					onclick={more.onclick}
 				>
+					<span class="pill"><Icon name="more" size="l" /></span><span class="label">{more.label}</span>
+				</button>
 			</li>
 		{/if}
 	</ul>

@@ -10,12 +10,22 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('share a mnemonic anonymously; another learner upvotes and copies it', async ({ page, browser, baseURL, admin, learner }) => {
+test('share a mnemonic anonymously; another learner upvotes and copies it', async ({
+	page,
+	browser,
+	baseURL,
+	admin,
+	learner
+}) => {
 	const tag = randomBytes(3).toString('hex');
 	const username = `rin-${tag}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
-	const login = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+	const login = await fetch(`${baseURL}/api/auth/login`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ username, password })
+	});
 	const rin = new Api(baseURL!, ((await login.json()) as { token: string }).token);
 	await rin.post('/api/workspaces', { language: 'zh', name: '中文' });
 	const entry = await learner.entryId('zh', '好');

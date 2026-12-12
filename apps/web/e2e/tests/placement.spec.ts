@@ -22,7 +22,10 @@ async function switchToChinese(page: Page): Promise<void> {
 const marks = (learner: Learner) =>
 	learner.api.get<MarkRow[]>(`/api/rows?workspace=${learner.workspaces.zh}&prefix=known:`);
 
-test('Home offers it on an empty workspace; a range is confirmed, written as one batch and undone', async ({ page, learner }) => {
+test('Home offers it on an empty workspace; a range is confirmed, written as one batch and undone', async ({
+	page,
+	learner
+}) => {
 	await switchToChinese(page);
 	await page.goto('/');
 	// The start offer (#225, #358): "I know some already" goes to the level declaration.

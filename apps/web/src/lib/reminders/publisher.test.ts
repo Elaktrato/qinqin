@@ -71,7 +71,9 @@ describe('createFactsPublisher', () => {
 		warn.mockRestore();
 	});
 	it('a failing settings read publishes nothing and does not throw', async () => {
-		const { publisher, publish, after, advance } = setup({ enabled: async () => Promise.reject(new Error('offline')) });
+		const { publisher, publish, after, advance } = setup({
+			enabled: async () => Promise.reject(new Error('offline'))
+		});
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 		publisher.request();
 		await advance(5100);

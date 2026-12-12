@@ -131,11 +131,10 @@ export function scaledSize(width: number, height: number, edge = DOWNSCALE_EDGE)
 }
 
 /** The label of the offline button: "instead" only when the AI read just failed. */
-export function offlineButtonLabel(input: {
-	failedEngine: Engine | null;
-	offlineInstead: boolean;
-}): string {
-	return input.failedEngine === 'ai' && input.offlineInstead ? t('journal.photo.offlineInstead') : t('journal.photo.offline');
+export function offlineButtonLabel(input: { failedEngine: Engine | null; offlineInstead: boolean }): string {
+	return input.failedEngine === 'ai' && input.offlineInstead
+		? t('journal.photo.offlineInstead')
+		: t('journal.photo.offline');
 }
 
 /** The workspace language whose offline reading has a vertical model (#152). */

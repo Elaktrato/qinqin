@@ -81,7 +81,7 @@ func TestBookmarkLabels(t *testing.T) {
 		{"  " + strings.Repeat("a", 120) + "\n ", strings.Repeat("a", 120)}, // trimmed before counting
 		{"line one\nline two\t\tend", "line one line two end"},              // whitespace runs collapse
 		{"a\x00b\x1fc", "abc"}, // control characters dropped
-		{"soft­hyphen 👩‍💻", "soft­hyphen 👩‍💻"}, // format characters kept
+		{"soft\u00adhyphen 👩\u200d💻", "soft\u00adhyphen 👩\u200d💻"}, // format characters kept
 	} {
 		m, _, err := f.AddBookmark(ctx, f.a, bk.ID, fmt.Sprintf("0:%d", i), tc.in)
 		if err != nil || m.Label != tc.want {

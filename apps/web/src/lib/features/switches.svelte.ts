@@ -64,7 +64,8 @@ export class FeatureSwitches implements FeatureSwitchesValue {
 		const first = this.#value.status === 'idle';
 		this.#value = { list: [], status: 'loading' };
 		let answered = false;
-		const copy = first && this.#deps.saved ? this.#deps.saved.read<unknown>('/api/features') : Promise.resolve(undefined);
+		const copy =
+			first && this.#deps.saved ? this.#deps.saved.read<unknown>('/api/features') : Promise.resolve(undefined);
 		void copy.then((saved) => {
 			if (saved === undefined || answered || !this.#deps.alive() || this.#value.status !== 'loading') return;
 			this.set({ list: parse(saved), status: 'ready' });

@@ -35,11 +35,8 @@ describe.each(BUILTIN_THEMES.map((t) => [t.id, t] as const))('%s', (_id, theme) 
 	it('paints them as --highlight-*', () => {
 		const d = derive(theme, null);
 		const v = cssVariables(theme, d);
-		expect([v['--highlight-yellow'], v['--highlight-green'], v['--highlight-blue'], v['--highlight-pink']]).toEqual([
-			d.highlights.yellow,
-			d.highlights.green,
-			d.highlights.blue,
-			d.highlights.pink
-		]);
+		expect([v['--highlight-yellow'], v['--highlight-green'], v['--highlight-blue'], v['--highlight-pink']]).toEqual(
+			[d.highlights.yellow, d.highlights.green, d.highlights.blue, d.highlights.pink]
+		);
 	});
 });

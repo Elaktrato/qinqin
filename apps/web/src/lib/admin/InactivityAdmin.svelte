@@ -79,7 +79,12 @@
 	function useSuggested(): void {
 		if (!view || !form) return;
 		const s = formOf(view.suggested, view.suggested);
-		form = { ...s, enabled: form.enabled, exemptGroups: form.exemptGroups, exemptTokenHolders: form.exemptTokenHolders };
+		form = {
+			...s,
+			enabled: form.enabled,
+			exemptGroups: form.exemptGroups,
+			exemptTokenHolders: form.exemptTokenHolders
+		};
 	}
 
 	async function runPreview(): Promise<void> {
@@ -170,21 +175,46 @@
 			<Row
 				label={t('admin.inactivity.title')}
 				value={view.policy.enabled && view.policy.enabledAt
-					? t('admin.inactivity.state.onSince', { date: formatDate(view.policy.enabledAt, { dateStyle: 'medium' }) })
+					? t('admin.inactivity.state.onSince', {
+							date: formatDate(view.policy.enabledAt, { dateStyle: 'medium' })
+						})
 					: t('admin.inactivity.state.off')}
 			/>
 		</div>
 		<form id="{uid}-form" class="policy" onsubmit={submit}>
 			<fieldset disabled={busy}>
 				<legend><SectionHeading text={t('admin.inactivity.steps')} level={3} /></legend>
-				<Field label={t('admin.inactivity.warnMonths')} hint={t('admin.inactivity.warnHint')} type="number" inputmode="numeric" min="1" max="120" bind:value={form.warnMonths} />
+				<Field
+					label={t('admin.inactivity.warnMonths')}
+					hint={t('admin.inactivity.warnHint')}
+					type="number"
+					inputmode="numeric"
+					min="1"
+					max="120"
+					bind:value={form.warnMonths}
+				/>
 				<SwitchRow label={t('admin.inactivity.disableStep')} bind:checked={form.disableOn} />
 				{#if form.disableOn}
-					<Field label={t('admin.inactivity.disableMonths')} type="number" inputmode="numeric" min="1" max="120" bind:value={form.disableMonths} />
+					<Field
+						label={t('admin.inactivity.disableMonths')}
+						type="number"
+						inputmode="numeric"
+						min="1"
+						max="120"
+						bind:value={form.disableMonths}
+					/>
 				{/if}
 				<SwitchRow label={t('admin.inactivity.deleteStep')} bind:checked={form.deleteOn} />
 				{#if form.deleteOn}
-					<Field label={t('admin.inactivity.deleteMonths')} hint={t('admin.inactivity.deleteHint')} type="number" inputmode="numeric" min="1" max="120" bind:value={form.deleteMonths} />
+					<Field
+						label={t('admin.inactivity.deleteMonths')}
+						hint={t('admin.inactivity.deleteHint')}
+						type="number"
+						inputmode="numeric"
+						min="1"
+						max="120"
+						bind:value={form.deleteMonths}
+					/>
 				{/if}
 				<p class="hint">{t('admin.inactivity.unwarnable')}</p>
 				<Button variant="plain" onclick={useSuggested}>{t('admin.inactivity.useSuggested')}</Button>
@@ -195,14 +225,20 @@
 				<p class="hint">{t('admin.inactivity.alwaysExempt')}</p>
 				<SwitchRow label={t('admin.inactivity.exemptTokenHolders')} bind:checked={form.exemptTokenHolders} />
 				{#each groups as g (g.id)}
-					<SwitchRow label={t('admin.inactivity.exemptGroup', { name: g.name })} checked={form.exemptGroups.includes(g.id)} onchange={(on) => toggleGroup(g.id, on)} />
+					<SwitchRow
+						label={t('admin.inactivity.exemptGroup', { name: g.name })}
+						checked={form.exemptGroups.includes(g.id)}
+						onchange={(on) => toggleGroup(g.id, on)}
+					/>
 				{/each}
 			</fieldset>
 
 			{#if rule}<p class="error" role="alert">{ruleText(rule)}</p>{/if}
 
 			<div class="actions">
-				<Button disabled={busy || rule !== null} onclick={runPreview}>{t('admin.inactivity.preview.run')}</Button>
+				<Button disabled={busy || rule !== null} onclick={runPreview}>
+					{t('admin.inactivity.preview.run')}
+				</Button>
 			</div>
 
 			{#if preview}
@@ -216,18 +252,27 @@
 								<li>
 									<div class="who"><strong>{a.username}</strong> <span>{stepLine(a)}</span></div>
 									<p class="facts">{accountFacts(a)}</p>
-									<Button variant="plain" disabled={busy} onclick={() => exempt(a.userId, true)} aria-label={t('admin.inactivity.exemptNamed', { name: a.username })}
-										>{t('admin.inactivity.exempt')}</Button
+									<Button
+										variant="plain"
+										disabled={busy}
+										onclick={() => exempt(a.userId, true)}
+										aria-label={t('admin.inactivity.exemptNamed', { name: a.username })}
 									>
+										{t('admin.inactivity.exempt')}
+									</Button>
 								</li>
 							{/each}
 						</ul>
 					{/if}
 					{#if preview.exempt.length > 0}
 						<details>
-							<summary>{t('admin.inactivity.preview.exemptList', { count: preview.exempt.length })}</summary>
+							<summary>
+								{t('admin.inactivity.preview.exemptList', { count: preview.exempt.length })}
+							</summary>
 							<ul class="plain">
-								{#each preview.exempt as a (a.userId)}<li><strong>{a.username}</strong> · {reasonText(a.reason)}</li>{/each}
+								{#each preview.exempt as a (a.userId)}<li>
+										<strong>{a.username}</strong> · {reasonText(a.reason)}
+									</li>{/each}
 							</ul>
 						</details>
 					{/if}
@@ -242,7 +287,9 @@
 				{/if}
 			</fieldset>
 			<div class="actions">
-				<Button type="submit" variant="primary" wide disabled={!ready} {busy}>{t('admin.inactivity.save')}</Button>
+				<Button type="submit" variant="primary" wide disabled={!ready} {busy}>
+					{t('admin.inactivity.save')}
+				</Button>
 			</div>
 		</form>
 
@@ -254,9 +301,14 @@
 				{#each view.exemptAccounts as a (a.userId)}
 					<li>
 						<strong>{a.username}</strong>
-						<Button variant="plain" disabled={busy} onclick={() => exempt(a.userId, false)} aria-label={t('admin.inactivity.unexemptNamed', { name: a.username })}
-							>{t('admin.inactivity.unexempt')}</Button
+						<Button
+							variant="plain"
+							disabled={busy}
+							onclick={() => exempt(a.userId, false)}
+							aria-label={t('admin.inactivity.unexemptNamed', { name: a.username })}
 						>
+							{t('admin.inactivity.unexempt')}
+						</Button>
 					</li>
 				{/each}
 			</ul>
@@ -297,7 +349,6 @@
 		padding: 0;
 	}
 
-
 	p {
 		margin: 0;
 		overflow-wrap: anywhere;
@@ -329,7 +380,6 @@
 	.preview > :global(.section-heading) {
 		margin-bottom: var(--space-2);
 	}
-
 
 	ul {
 		list-style: none;

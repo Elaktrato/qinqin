@@ -13,12 +13,19 @@ const KEY = 'a'.repeat(64);
 const CLIP = `/api/speech/clips/${KEY}.wav`;
 const STATUS = {
 	enabled: true,
-	languages: [{ lang: 'zh', voices: ['female', 'male'], pack: { id: 'kokoro-zh', version: '1.1-zh-6cc0f0d2', licence: 'Apache-2.0', attribution: 'Kokoro' } }],
+	languages: [
+		{
+			lang: 'zh',
+			voices: ['female', 'male'],
+			pack: { id: 'kokoro-zh', version: '1.1-zh-6cc0f0d2', licence: 'Apache-2.0', attribution: 'Kokoro' }
+		}
+	],
 	maxTextRunes: 200
 };
 const OFF = { enabled: false, languages: [], maxTextRunes: 200 };
 
-const refusal = (status: number, code: string, retry?: number) => new ApiError(status, JSON.stringify({ error: code, message: 'x' }), retry);
+const refusal = (status: number, code: string, retry?: number) =>
+	new ApiError(status, JSON.stringify({ error: code, message: 'x' }), retry);
 
 interface Options {
 	settings?: Record<string, unknown>;
@@ -118,7 +125,7 @@ describe('NaturalVoice: the status', () => {
 });
 
 describe('NaturalVoice: speak', () => {
-	it('sends the text in the body only, with the learner\'s voice and the reading', async () => {
+	it("sends the text in the body only, with the learner's voice and the reading", async () => {
 		const s = setup({ settings: { naturalVoice: 'male' } });
 		expect(await s.voice.speak({ lang: 'zh', text: ' 学校\n', reading: 'xuéxiào' })).toBe('blob:clip-1');
 		expect(s.posts()).toEqual([{ lang: 'zh', text: '学校', reading: 'xuéxiào', voice: 'male' }]);
@@ -190,7 +197,7 @@ describe('NaturalVoice: offline', () => {
 });
 
 describe('NaturalVoice: the cool-down', () => {
-	it('lasts a minute after a failure, the contract\'s cooldownMs', async () => {
+	it("lasts a minute after a failure, the contract's cooldownMs", async () => {
 		expect(NATURAL_VOICE_COOLDOWN_MS).toBe(aiVoiceFx.limits.cooldownMs);
 		const s = setup({
 			post: () => {

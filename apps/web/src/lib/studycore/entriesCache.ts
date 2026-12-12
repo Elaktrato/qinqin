@@ -11,7 +11,6 @@ import { getEntry } from '#lib/api/entries.ts';
 import type { StudyCard } from './types';
 import type { WrittenCache } from '#lib/context/caches.ts';
 
-
 // One page load resolves a modest number of legacy cards at a time; the
 // map must stay responsive while an old deck is backfilled.
 const FETCH_CONCURRENCY = 4;
@@ -43,10 +42,7 @@ export function missingWrittenEntryIds(cards: readonly StudyCard[]): number[] {
  * cards that already carry a snapshot keep it — the snapshot is the
  * card's own historical form.
  */
-export function withWritten(
-	cards: readonly StudyCard[],
-	written: ReadonlyMap<number, string | null>
-): StudyCard[] {
+export function withWritten(cards: readonly StudyCard[], written: ReadonlyMap<number, string | null>): StudyCard[] {
 	return cards.map((card) => {
 		if (card.written !== undefined) return card;
 		const resolved = written.get(card.entryId);
@@ -61,8 +57,7 @@ async function fetchWritten(cache: WrittenCache, entryId: number): Promise<Writt
 	}
 	try {
 		const entry = await getEntry(entryId);
-		const written =
-			typeof entry.written === 'string' && entry.written !== '' ? entry.written : null;
+		const written = typeof entry.written === 'string' && entry.written !== '' ? entry.written : null;
 		// A successful lookup is stable: retrying cannot teach the API a
 		// written form it does not have.
 		cache.writtenByEntry.set(entryId, written);
@@ -159,10 +154,7 @@ export async function fillMissingWrittenProgressively(
 		}
 	}
 
-	const workers = Array.from(
-		{ length: Math.min(FETCH_CONCURRENCY, toFetch.length) },
-		() => worker()
-	);
+	const workers = Array.from({ length: Math.min(FETCH_CONCURRENCY, toFetch.length) }, () => worker());
 	await Promise.all(workers);
 
 	finished = true;
@@ -187,4 +179,3 @@ export async function fillMissingWritten(cache: WrittenCache, cards: readonly St
 	});
 	return result;
 }
-

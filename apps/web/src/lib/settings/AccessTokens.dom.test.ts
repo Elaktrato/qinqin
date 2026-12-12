@@ -39,7 +39,10 @@ beforeEach(() => {
 	createError = null;
 	lifetime = {};
 	ctx.session.workspaces.set({ list: [{ id: 7, name: 'Chinese', language: 'zh' } as never], current: null });
-	vi.mocked(api).mockImplementation((async (url: string, opts?: { method?: string; body?: Record<string, unknown> }) => {
+	vi.mocked(api).mockImplementation((async (
+		url: string,
+		opts?: { method?: string; body?: Record<string, unknown> }
+	) => {
 		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: list, ...lifetime };
 		if (url === '/api/account/tokens' && opts?.method === 'POST') {
 			if (createError) throw createError;
@@ -106,9 +109,17 @@ describe('Settings → Account: access tokens', () => {
 		expect(field.readOnly).toBe(true);
 		expect(dialog.textContent).toContain('You will not see this token again');
 		expect(dialog.textContent).toContain(`curl -sS -H "Authorization: Bearer ${FAKE}"`);
-		const call = vi.mocked(api).mock.calls.find(([u, o]) => u === '/api/account/tokens' && (o as { method?: string })?.method === 'POST');
+		const call = vi
+			.mocked(api)
+			.mock.calls.find(([u, o]) => u === '/api/account/tokens' && (o as { method?: string })?.method === 'POST');
 		expect(call?.[1]).toMatchObject({
-			body: { name: 'cron sync', scope: 'write', workspaceId: null, expiresInDays: 90, currentPassword: 'secret-pass-alice' }
+			body: {
+				name: 'cron sync',
+				scope: 'write',
+				workspaceId: null,
+				expiresInDays: 90,
+				currentPassword: 'secret-pass-alice'
+			}
 		});
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Copy' }));
 		expect(writeText).toHaveBeenCalledWith(FAKE);
@@ -133,14 +144,22 @@ describe('Settings → Account: access tokens', () => {
 		await fireEvent.change(within(dialog).getByLabelText('Expires after'), { target: { value: '7' } });
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Create token' }));
 		await within(dialog).findByLabelText('Your new access token');
-		const call = vi.mocked(api).mock.calls.find(([u, o]) => u === '/api/account/tokens' && (o as { method?: string })?.method === 'POST');
+		const call = vi
+			.mocked(api)
+			.mock.calls.find(([u, o]) => u === '/api/account/tokens' && (o as { method?: string })?.method === 'POST');
 		expect(call?.[1]).toMatchObject({ body: { scope: 'read', workspaceId: 7, expiresInDays: 7 } });
 	});
 
 	it.each([
 		[apiError(403, 'wrong_password', 'The current password is wrong.'), 'The password is wrong.'],
-		[apiError(409, 'token_limit', 'You already have 20 access tokens. Revoke one first.'), 'You already have 20 access tokens. Revoke one first.'],
-		[apiError(422, 'invalid_token_request', 'The name must be 1 to 64 characters.'), 'This access token request is not valid.']
+		[
+			apiError(409, 'token_limit', 'You already have 20 access tokens. Revoke one first.'),
+			'You already have 20 access tokens. Revoke one first.'
+		],
+		[
+			apiError(422, 'invalid_token_request', 'The name must be 1 to 64 characters.'),
+			'This access token request is not valid.'
+		]
 	])('shows the server refusal %#', async (err, text) => {
 		createError = err;
 		render(AccessTokens, { context: ctx.context });
@@ -156,7 +175,9 @@ describe('Settings → Account: access tokens', () => {
 		await screen.findByRole('list', { name: 'Access tokens' });
 		const dialog = await openAndFill('   ');
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Create token' }));
-		expect((await within(dialog).findByRole('alert')).textContent).toContain('The name must be 1 to 64 characters.');
+		expect((await within(dialog).findByRole('alert')).textContent).toContain(
+			'The name must be 1 to 64 characters.'
+		);
 		expect(vi.mocked(api).mock.calls.some(([, o]) => (o as { method?: string })?.method === 'POST')).toBe(false);
 	});
 
@@ -181,7 +202,9 @@ describe('Settings → Account: access tokens', () => {
 		expect(select.value).toBe('30');
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Create token' }));
 		await within(dialog).findByLabelText('Your new access token');
-		const call = vi.mocked(api).mock.calls.find(([u, o]) => u === '/api/account/tokens' && (o as { method?: string })?.method === 'POST');
+		const call = vi
+			.mocked(api)
+			.mock.calls.find(([u, o]) => u === '/api/account/tokens' && (o as { method?: string })?.method === 'POST');
 		expect(call?.[1]).toMatchObject({ body: { expiresInDays: 30 } });
 	});
 
@@ -193,7 +216,13 @@ describe('Settings → Account: access tokens', () => {
 		const confirm = await screen.findByRole('dialog', { name: 'Confirm revoking token 1' });
 		await fireEvent.click(within(confirm).getByRole('button', { name: 'Yes, revoke it' }));
 		await waitFor(() => expect(screen.queryByText('token 1')).toBeNull());
-		expect(vi.mocked(api).mock.calls.some(([u, o]) => u === '/api/account/tokens/1' && (o as { method?: string })?.method === 'DELETE')).toBe(true);
+		expect(
+			vi
+				.mocked(api)
+				.mock.calls.some(
+					([u, o]) => u === '/api/account/tokens/1' && (o as { method?: string })?.method === 'DELETE'
+				)
+		).toBe(true);
 	});
 
 	it('revokes all after a confirmation', async () => {

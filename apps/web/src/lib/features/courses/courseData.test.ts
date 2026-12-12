@@ -1,13 +1,36 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/courses.ts')>()),
+	courses: vi.fn(),
+	course: vi.fn()
+}));
 
 import { course, courses, type CourseInfo } from '#lib/api/courses.ts';
 import { memoryStorage, newSession, testContext, type TestContext } from '#lib/testing/context.ts';
-import { COURSE_COPY_PREFIX, chosenCourse, heldCourse, heldCourseList, onCourseChange, pickCourse, refreshCourse, refreshCourseList, workspaceCourse } from './courseData';
+import {
+	COURSE_COPY_PREFIX,
+	chosenCourse,
+	heldCourse,
+	heldCourseList,
+	onCourseChange,
+	pickCourse,
+	refreshCourse,
+	refreshCourseList,
+	workspaceCourse
+} from './courseData';
 import { testCourse } from './testing/course';
 
-const info = (id: string, language = 'zh'): CourseInfo => ({ id, name: id, version: '1', language, license: 'CC-BY-4.0', attribution: '', notice: '', title: { en: id } });
+const info = (id: string, language = 'zh'): CourseInfo => ({
+	id,
+	name: id,
+	version: '1',
+	language,
+	license: 'CC-BY-4.0',
+	attribution: '',
+	notice: '',
+	title: { en: id }
+});
 
 let ctx: TestContext;
 let localStorage: Storage;
@@ -19,7 +42,8 @@ beforeEach(() => {
 });
 afterEach(() => vi.clearAllMocks());
 
-const copyKeys = () => [...Array(localStorage.length)].map((_, i) => localStorage.key(i)!).filter((k) => k.startsWith(COURSE_COPY_PREFIX));
+const copyKeys = () =>
+	[...Array(localStorage.length)].map((_, i) => localStorage.key(i)!).filter((k) => k.startsWith(COURSE_COPY_PREFIX));
 
 describe('the course of a workspace (#225)', () => {
 	it('reads the list and the course once, then answers from what is held', async () => {

@@ -130,7 +130,7 @@ describe('EntryNote', () => {
 		expect(screen.queryByRole('button')).toBeNull();
 	});
 
-	it('the worker\'s 503 without a saved copy counts as out of reach too; back online the note loads', async () => {
+	it("the worker's 503 without a saved copy counts as out of reach too; back online the note loads", async () => {
 		vi.mocked(loadNote).mockRejectedValueOnce(new ApiError(503, 'unavailable')).mockResolvedValueOnce(note('back'));
 		render(EntryNote, { workspaceId: 3, entryId: 5 });
 		await screen.findByText('Your note needs a connection.');

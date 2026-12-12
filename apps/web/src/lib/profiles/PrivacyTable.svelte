@@ -7,7 +7,14 @@
 	// API: <PrivacyTable privacy />
 	import { untrack } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { AUDIENCES, PROFILE_PARTS, savePrivacy, type Audience, type Privacy, type ProfilePart } from '#lib/api/profiles.ts';
+	import {
+		AUDIENCES,
+		PROFILE_PARTS,
+		savePrivacy,
+		type Audience,
+		type Privacy,
+		type ProfilePart
+	} from '#lib/api/profiles.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { PageHead, RadioList, Row, SectionHeading, Sheet, SwitchRow } from '#lib/ui/index.ts';
 	import { audienceLabel } from './view.ts';
@@ -73,7 +80,13 @@
 	<section aria-labelledby="privacy-parts">
 		<SectionHeading id="privacy-parts" text={t('profile.privacy.parts')} />
 		{#each PROFILE_PARTS as part (part)}
-			<Row label={t(PART_LABEL[part])} value={audienceLabel(current[part])} tone={current[part] === 'me' ? 'muted' : 'accent'} chevron onclick={() => open(part)} />
+			<Row
+				label={t(PART_LABEL[part])}
+				value={audienceLabel(current[part])}
+				tone={current[part] === 'me' ? 'muted' : 'accent'}
+				chevron
+				onclick={() => open(part)}
+			/>
 		{/each}
 	</section>
 
@@ -101,7 +114,12 @@
 
 {#if editing !== null}
 	{@const label = t(PART_LABEL[editing])}
-	<Sheet bind:open={sheetOpen} label={t('profile.privacy.sheet', { part: label })} title={t('profile.privacy.sheet', { part: label })} onclose={() => (sheetOpen = false)}>
+	<Sheet
+		bind:open={sheetOpen}
+		label={t('profile.privacy.sheet', { part: label })}
+		title={t('profile.privacy.sheet', { part: label })}
+		onclose={() => (sheetOpen = false)}
+	>
 		<RadioList label={t('profile.privacy.sheet', { part: label })} bind:value={choice} {options} onchange={pick} />
 	</Sheet>
 {/if}

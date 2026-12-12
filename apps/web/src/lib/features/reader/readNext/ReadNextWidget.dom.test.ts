@@ -6,7 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('./load', async (orig) => ({ ...(await orig<typeof import('./load')>()), loadReadNext: vi.fn(), addGraded: vi.fn() }));
+vi.mock('./load', async (orig) => ({
+	...(await orig<typeof import('./load')>()),
+	loadReadNext: vi.fn(),
+	addGraded: vi.fn()
+}));
 
 import { DEFAULT_LAYOUT } from '#lib/widgets/layout.ts';
 import { readerDef } from '../manifest';
@@ -41,7 +45,11 @@ afterEach(() => {
 
 describe('ReadNextWidget', () => {
 	it('shows the two nearest texts and links to the full list', async () => {
-		vi.mocked(loadReadNext).mockResolvedValue({ candidates: [book(1, 97), book(2, 95), book(3, 96)], pending: 0, retryAfter: 0 });
+		vi.mocked(loadReadNext).mockResolvedValue({
+			candidates: [book(1, 97), book(2, 95), book(3, 96)],
+			pending: 0,
+			retryAfter: 0
+		});
 		render(ReadNextWidget, { context: ctx.context });
 		const rows = await screen.findByTestId('read-next-rows');
 		expect([...rows.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Book 2', 'Book 3']);

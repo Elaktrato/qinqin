@@ -43,7 +43,9 @@ describe('Menu', () => {
 		const trigger = screen.getByRole('button', { name: 'More actions' });
 		expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
 		expect(trigger.getAttribute('aria-expanded')).toBe('false');
-		expect(screen.getAllByRole('tooltip', { hidden: true }).some((t) => t.textContent === 'More actions')).toBe(true);
+		expect(screen.getAllByRole('tooltip', { hidden: true }).some((t) => t.textContent === 'More actions')).toBe(
+			true
+		);
 		expect(screen.queryByRole('menu')).toBeNull();
 	});
 
@@ -101,7 +103,9 @@ describe('Menu', () => {
 
 	it('Escape closes and returns focus; Tab and an outside pointer close without taking focus', async () => {
 		render(MenuHarness);
-		let { trigger, menu } = await openMenu();
+		const opened = await openMenu();
+		const trigger = opened.trigger;
+		let menu = opened.menu;
 		await fireEvent.keyDown(menu, { key: 'Escape' });
 		expect(screen.queryByRole('menu')).toBeNull();
 		expect(document.activeElement).toBe(trigger);

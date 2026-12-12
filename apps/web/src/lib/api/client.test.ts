@@ -4,16 +4,7 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 
 vi.mock('$app/navigation', () => ({ goto }));
 
-import {
-	ApiError,
-	api,
-	apiBlob,
-	apiErrorBody,
-	clearToken,
-	getToken,
-	setApiObserver,
-	setToken
-} from './client';
+import { ApiError, api, apiBlob, apiErrorBody, clearToken, getToken, setApiObserver, setToken } from './client';
 
 function fakeStorage(): Storage {
 	const data = new Map<string, string>();
@@ -173,12 +164,8 @@ describe('restricted sessions', () => {
 	])('a %s (%i) is not a restriction', async (code, status) => {
 		const handler = vi.fn();
 		setApiObserver({ restricted: handler });
-		vi.mocked(fetch).mockResolvedValue(
-			new Response(JSON.stringify({ error: code, message: 'm' }), { status })
-		);
-		await expect(api('/api/account/password', { method: 'POST', body: {} })).rejects.toBeInstanceOf(
-			ApiError
-		);
+		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ error: code, message: 'm' }), { status }));
+		await expect(api('/api/account/password', { method: 'POST', body: {} })).rejects.toBeInstanceOf(ApiError);
 		expect(handler).not.toHaveBeenCalled();
 	});
 
@@ -221,7 +208,10 @@ describe('api client token scope', () => {
 		it(`does not attach the bearer token to ${target}`, async () => {
 			vi.stubGlobal('localStorage', fakeStorage());
 			localStorage.setItem('qinqin.token', 'secret');
-			vi.stubGlobal('fetch', vi.fn(async () => new Response('{}')));
+			vi.stubGlobal(
+				'fetch',
+				vi.fn(async () => new Response('{}'))
+			);
 
 			await api(target);
 
@@ -233,7 +223,10 @@ describe('api client token scope', () => {
 	it('still attaches it to a same-origin absolute path', async () => {
 		vi.stubGlobal('localStorage', fakeStorage());
 		localStorage.setItem('qinqin.token', 'secret');
-		vi.stubGlobal('fetch', vi.fn(async () => new Response('{}')));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('{}'))
+		);
 
 		await api('/api/auth/me');
 
@@ -308,15 +301,15 @@ describe('apiBlob and apiErrorBody', () => {
 	});
 
 	it('api records Retry-After on the error', async () => {
-		vi.mocked(fetch).mockResolvedValue(
-			new Response('{}', { status: 429, headers: { 'retry-after': '90' } })
-		);
+		vi.mocked(fetch).mockResolvedValue(new Response('{}', { status: 429, headers: { 'retry-after': '90' } }));
 		await expect(api('/x')).rejects.toMatchObject({ status: 429, retryAfterSeconds: 90 });
 	});
 
 	it('apiErrorBody parses the JSON body and returns null for plain text', () => {
 		// The English message is not handed out (#168 review): screens show the code's text.
-		expect(apiErrorBody(new ApiError(409, '{"error":"no_key","message":"Add a key."}'))).toStrictEqual({ error: 'no_key' });
+		expect(apiErrorBody(new ApiError(409, '{"error":"no_key","message":"Add a key."}'))).toStrictEqual({
+			error: 'no_key'
+		});
 		expect(apiErrorBody(new ApiError(500, 'internal error'))).toBeNull();
 		expect(apiErrorBody(new Error('x'))).toBeNull();
 		expect(apiErrorBody(new ApiError(400, '{"foo":1}'))).toBeNull();
@@ -340,7 +333,7 @@ describe('api client reports connectivity', () => {
 		vi.unstubAllGlobals();
 	});
 
-	it('a response from the worker\'s saved copy is reported with its headers', async () => {
+	it("a response from the worker's saved copy is reported with its headers", async () => {
 		vi.mocked(fetch).mockResolvedValue(
 			new Response('[]', {
 				headers: { 'x-qinqin-offline': '1', 'x-qinqin-saved-at': '2026-11-16T14:02:00.000Z' }

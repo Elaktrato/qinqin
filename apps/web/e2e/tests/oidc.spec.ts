@@ -40,7 +40,14 @@ async function signOut(page: Page): Promise<void> {
 	await expect(page).toHaveURL(/\/login$/);
 }
 
-test('the administrator adds a provider; a learner links it and signs in with it', async ({ page, learner, idp, server, browser, admin: adminApi }) => {
+test('the administrator adds a provider; a learner links it and signs in with it', async ({
+	page,
+	learner,
+	idp,
+	server,
+	browser,
+	admin: _admin
+}) => {
 	// The administrator, in their own browser context.
 	const adminContext = await browser.newContext({
 		baseURL: server.url,

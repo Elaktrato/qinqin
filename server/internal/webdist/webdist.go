@@ -170,5 +170,5 @@ func serveIndex(w http.ResponseWriter, r *http.Request, fsys fs.FS) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", cacheNoStore)
 	w.WriteHeader(http.StatusOK)
-	io.WriteString(w, placeholder)
+	_, _ = io.WriteString(w, placeholder)
 }

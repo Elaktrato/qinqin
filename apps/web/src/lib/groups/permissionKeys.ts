@@ -23,19 +23,34 @@ export const PERMISSION_KEYS: readonly PermissionKey[] = [
 export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: MessageKey }> = {
 	uploadTexts: { label: 'groups.permissions.key.uploadTexts.label', hint: 'groups.permissions.key.uploadTexts.hint' },
 	aiOwnKey: { label: 'groups.permissions.key.aiOwnKey.label', hint: 'groups.permissions.key.aiOwnKey.hint' },
-	changeLanguage: { label: 'groups.permissions.key.changeLanguage.label', hint: 'groups.permissions.key.changeLanguage.hint' },
+	changeLanguage: {
+		label: 'groups.permissions.key.changeLanguage.label',
+		hint: 'groups.permissions.key.changeLanguage.hint'
+	},
 	changeTheme: { label: 'groups.permissions.key.changeTheme.label', hint: 'groups.permissions.key.changeTheme.hint' },
 	importDictionaries: {
 		label: 'groups.permissions.key.importDictionaries.label',
 		hint: 'groups.permissions.key.importDictionaries.hint'
 	},
 	social: { label: 'groups.permissions.key.social.label', hint: 'groups.permissions.key.social.hint' },
-	directContact: { label: 'groups.permissions.key.directContact.label', hint: 'groups.permissions.key.directContact.hint' },
-	shareJournal: { label: 'groups.permissions.key.shareJournal.label', hint: 'groups.permissions.key.shareJournal.hint' },
+	directContact: {
+		label: 'groups.permissions.key.directContact.label',
+		hint: 'groups.permissions.key.directContact.hint'
+	},
+	shareJournal: {
+		label: 'groups.permissions.key.shareJournal.label',
+		hint: 'groups.permissions.key.shareJournal.hint'
+	},
 	shareTexts: { label: 'groups.permissions.key.shareTexts.label', hint: 'groups.permissions.key.shareTexts.hint' },
 	shareNotes: { label: 'groups.permissions.key.shareNotes.label', hint: 'groups.permissions.key.shareNotes.hint' },
-	publishDecks: { label: 'groups.permissions.key.publishDecks.label', hint: 'groups.permissions.key.publishDecks.hint' },
-	shareActivity: { label: 'groups.permissions.key.shareActivity.label', hint: 'groups.permissions.key.shareActivity.hint' }
+	publishDecks: {
+		label: 'groups.permissions.key.publishDecks.label',
+		hint: 'groups.permissions.key.publishDecks.hint'
+	},
+	shareActivity: {
+		label: 'groups.permissions.key.shareActivity.label',
+		hint: 'groups.permissions.key.shareActivity.hint'
+	}
 };
 
 export interface GroupValue {

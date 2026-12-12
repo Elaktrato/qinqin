@@ -99,7 +99,14 @@ describe('schemesForLanguage', () => {
 
 describe('reconcileFilters', () => {
 	const mk = (packId: string, levels: string[]) =>
-		({ id: 1, name: packId, unit: 'w', language: 'zh', packId, levels: levels.map((name, i) => ({ id: i, ord: i, name })) }) as Scheme;
+		({
+			id: 1,
+			name: packId,
+			unit: 'w',
+			language: 'zh',
+			packId,
+			levels: levels.map((name, i) => ({ id: i, ord: i, name }))
+		}) as Scheme;
 	const zh = [mk('hsk', ['HSK 1'])];
 	it('drops a scheme that does not belong to the language, with its level', () => {
 		expect(reconcileFilters({ kind: 'word', scheme: 'jlpt', level: 'N5' }, zh)).toEqual({

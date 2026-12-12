@@ -26,8 +26,6 @@ describe('mascotState', () => {
 	});
 
 	it('builds the asset path', () => {
-		expect(mascotState({ level: 12, streak: 7, todayDone: true }).assetPath).toBe(
-			'/mascot/3-proud.svg'
-		);
+		expect(mascotState({ level: 12, streak: 7, todayDone: true }).assetPath).toBe('/mascot/3-proud.svg');
 	});
 });

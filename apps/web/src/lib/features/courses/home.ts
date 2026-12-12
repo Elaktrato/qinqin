@@ -25,8 +25,11 @@ export function courseHome(course: HomeCourse, state: CourseState): CourseHomeMo
 	const done = units.filter((u) => u.status === 'done').length;
 	const words = course.sections.reduce((n, s) => n + s.units.reduce((m, u) => m + u.words.length, 0), 0);
 	const href = (unit: string, lesson: string): string =>
-		lesson === NEXT_TEST ? courseHref({ view: 'test', course: course.id, unit }) : courseHref({ view: 'lesson', course: course.id, unit, lesson });
-	let at: { section: string; unit: string; lesson: string } | null = state.current === null ? null : { ...state.current, lesson: state.current.next };
+		lesson === NEXT_TEST
+			? courseHref({ view: 'test', course: course.id, unit })
+			: courseHref({ view: 'lesson', course: course.id, unit, lesson });
+	let at: { section: string; unit: string; lesson: string } | null =
+		state.current === null ? null : { ...state.current, lesson: state.current.next };
 	if (at === null) {
 		// Every unit is done: a catch-up lesson is what is left, if any (the roadmap's rule).
 		for (const s of state.sections) {

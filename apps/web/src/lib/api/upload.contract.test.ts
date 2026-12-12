@@ -25,7 +25,9 @@ class FakeXHR {
 
 async function refusal(status: number, answer: object): Promise<ApiError> {
 	const x = new FakeXHR();
-	const pending = uploadWithProgress('/api/admin/packs', new FormData(), { xhr: () => x as unknown as XMLHttpRequest });
+	const pending = uploadWithProgress('/api/admin/packs', new FormData(), {
+		xhr: () => x as unknown as XMLHttpRequest
+	});
 	x.status = status;
 	x.responseText = JSON.stringify(answer);
 	x.onload?.();
@@ -51,12 +53,15 @@ describe('uploads answers.json', () => {
 		expect(fx.malformed.status).toBe(intake.shared.malformed.status);
 	});
 
-	it.each(['badType', 'tooLarge', 'signedOut', 'malformed'] as const)('uploadWithProgress() rejects %s with its status, code and body', async (member) => {
-		const { status, answer } = fx[member];
-		const err = await refusal(status, answer);
-		expect(err.status).toBe(status);
-		expect(err.code).toBe(answer.error);
-		expect(err.body).toEqual(answer);
-		expect(Object.keys(answer).sort()).toEqual(['error', 'message']);
-	});
+	it.each(['badType', 'tooLarge', 'signedOut', 'malformed'] as const)(
+		'uploadWithProgress() rejects %s with its status, code and body',
+		async (member) => {
+			const { status, answer } = fx[member];
+			const err = await refusal(status, answer);
+			expect(err.status).toBe(status);
+			expect(err.code).toBe(answer.error);
+			expect(err.body).toEqual(answer);
+			expect(Object.keys(answer).sort()).toEqual(['error', 'message']);
+		}
+	);
 });

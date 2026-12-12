@@ -69,14 +69,16 @@ export class SqliteDb {
 		if (bytes.length < 100 || MAGIC.some((b, i) => bytes[i] !== b)) throw new SqliteError('not a SQLite database');
 		const raw = this.#view.getUint16(16);
 		this.#pageSize = raw === 1 ? 65536 : raw;
-		if (this.#pageSize < 512 || (this.#pageSize & (this.#pageSize - 1)) !== 0) throw new SqliteError('bad page size');
+		if (this.#pageSize < 512 || (this.#pageSize & (this.#pageSize - 1)) !== 0)
+			throw new SqliteError('bad page size');
 		this.#usable = this.#pageSize - bytes[20];
 		if (this.#view.getUint32(56) !== 1) throw new SqliteError('not a UTF-8 database');
 		if (bytes.length % this.#pageSize !== 0) throw new SqliteError('the file is not whole pages');
 		this.#pages = bytes.length / this.#pageSize;
 		for (const row of this.#scan(1)) {
 			const [type, name, , root, sql] = row.values;
-			if (type !== 'table' || typeof name !== 'string' || typeof root !== 'number' || typeof sql !== 'string') continue;
+			if (type !== 'table' || typeof name !== 'string' || typeof root !== 'number' || typeof sql !== 'string')
+				continue;
 			if (name.startsWith('sqlite_')) continue;
 			this.tables.set(name, { name, root, ...columnsOf(sql) });
 		}
@@ -195,7 +197,7 @@ export class SqliteDb {
 		};
 		const [headerSize, first] = read(0);
 		const types: number[] = [];
-		for (let at = first; at < headerSize; ) {
+		for (let at = first; at < headerSize;) {
 			const [t, next] = read(at);
 			types.push(t);
 			at = next;

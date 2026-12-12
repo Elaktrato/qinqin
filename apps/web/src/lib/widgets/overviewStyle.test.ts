@@ -21,7 +21,8 @@ describe('the Stats overview widgets in the lighter look', () => {
 	it.each(WIDGETS)('%s: type weights stay at or below 600 and labels are not all-caps', (_name, source) => {
 		const css = styleOf(source);
 		const weights = [...css.matchAll(/font-weight:\s*([^;]+);/g)].map((m) => m[1].trim());
-		for (const weight of weights) expect(['400', '500', '600', 'var(--weight-medium)', 'var(--weight-strong)']).toContain(weight);
+		for (const weight of weights)
+			expect(['400', '500', '600', 'var(--weight-medium)', 'var(--weight-strong)']).toContain(weight);
 		expect(css).not.toMatch(/font-weight:\s*(bold|[7-9]00)/);
 		expect(css).not.toMatch(/text-transform:/);
 	});
@@ -34,7 +35,13 @@ describe('the Stats overview widgets in the lighter look', () => {
 
 	it('WordStatesWidget draws the cards-by-state bar in the stage colours, with a legend in words', () => {
 		const css = styleOf(wordStates);
-		for (const token of ['--stage-new', '--stage-learning', '--stage-young', '--stage-mature', '--stage-mastered']) {
+		for (const token of [
+			'--stage-new',
+			'--stage-learning',
+			'--stage-young',
+			'--stage-mature',
+			'--stage-mastered'
+		]) {
 			expect(css).toContain(`var(${token})`);
 		}
 		expect(wordStates).toMatch(/\{#each WORD_STATES as item/);

@@ -82,12 +82,14 @@ export function makeRow({ card, base, schedule, lastMs, lapses, reviews, buried 
 		schedule,
 		dueMs: dueMs === null || Number.isNaN(dueMs) ? null : dueMs,
 		lastMs,
-		intervalDays: dueMs === null || lastMs === null || Number.isNaN(dueMs) ? null : Math.max(0, dueMs - lastMs) / DAY_MS,
+		intervalDays:
+			dueMs === null || lastMs === null || Number.isNaN(dueMs) ? null : Math.max(0, dueMs - lastMs) / DAY_MS,
 		lapses,
 		reviews,
 		buried,
 		suspended: isSuspended(card),
-		tagText: card.tags !== undefined && card.tags.length > 0 ? card.tags.map((t) => t.toLowerCase()).join(' ') : null,
+		tagText:
+			card.tags !== undefined && card.tags.length > 0 ? card.tags.map((t) => t.toLowerCase()).join(' ') : null,
 		createdMs: Date.parse(card.createdAt) || 0,
 		text: fold(parts.join('\n'))
 	};

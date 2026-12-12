@@ -22,7 +22,9 @@
 		session.features.status === 'ready' && session.features.list.find((s) => s.id === 'journal')?.enabled !== false
 	);
 	const workspaceId = $derived(
-		session.workspaces.current && language !== '' && primary(session.workspaces.current.language) === primary(language)
+		session.workspaces.current &&
+			language !== '' &&
+			primary(session.workspaces.current.language) === primary(language)
 			? session.workspaces.current.id
 			: null
 	);
@@ -63,7 +65,9 @@
 					<p class="fix">
 						<Msg key="grammar.watchOut.fix" args={{ quote: item.quote, correction: item.correction }}>
 							{#snippet quote(text: string)}<span lang={textLang}>{text}</span>{/snippet}
-							{#snippet correction(text: string)}<span class="correction" lang={textLang}>{text}</span>{/snippet}
+							{#snippet correction(text: string)}<span class="correction" lang={textLang}>
+									{text}
+								</span>{/snippet}
 						</Msg>
 						· <a href={journalHref({ view: 'entry', id: item.entryId })}>{entryName(item)}</a>
 					</p>

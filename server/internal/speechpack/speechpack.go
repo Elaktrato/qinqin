@@ -16,6 +16,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -230,7 +231,9 @@ func place(src, dest string, m pack.Manifest) (err error) {
 	}
 	if err := os.Rename(stage, dest); err != nil {
 		if aside != "" {
-			os.Rename(aside, dest)
+			if rerr := os.Rename(aside, dest); rerr != nil {
+				log.Printf("speechpack: put back %s after a failed replace: %v", dest, rerr)
+			}
 		}
 		return fmt.Errorf("import speech %s: %w", m.ID, err)
 	}

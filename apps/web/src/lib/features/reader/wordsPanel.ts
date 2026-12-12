@@ -21,7 +21,9 @@ export function wordCountsSupported(lang: string): boolean {
 export function coverageText(c: Coverage, scope: 'chapter' | 'book'): string {
 	if (c.percent === null) return scope === 'chapter' ? t('reader.words.noneChapter') : t('reader.words.noneBook');
 	const percent = formatPercent(c.percent / 100);
-	return scope === 'chapter' ? t('reader.words.coverageChapter', { percent }) : t('reader.words.coverageBook', { percent });
+	return scope === 'chapter'
+		? t('reader.words.coverageChapter', { percent })
+		: t('reader.words.coverageBook', { percent });
 }
 
 export function figuresText(c: Coverage): string {
@@ -78,7 +80,9 @@ export function pageOf<T>(list: readonly T[], pages: number): { shown: T[]; more
 }
 
 export function deckOptions(decks: readonly Deck[]): { id: string; name: string }[] {
-	const own = [...decks].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt) || a.id.localeCompare(b.id));
+	const own = [...decks].sort(
+		(a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt) || a.id.localeCompare(b.id)
+	);
 	return [{ id: GENERAL_DECK_ID, name: t('reader.words.general') }, ...own.map((d) => ({ id: d.id, name: d.name }))];
 }
 

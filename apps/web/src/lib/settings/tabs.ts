@@ -180,7 +180,13 @@ export function screenParentHref(screen: SettingsScreen): string {
 }
 
 // The admin area's sections and addresses live with the admin screens (#367).
-export { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, parseAdminSection, type AdminSection } from '#lib/admin/sections.ts';
+export {
+	ADMIN_SECTIONS,
+	ADMIN_SECTION_LABELS,
+	adminSectionHref,
+	parseAdminSection,
+	type AdminSection
+} from '#lib/admin/sections.ts';
 import { adminTitleParts, parseAdminSection } from '#lib/admin/sections.ts';
 
 /**

@@ -36,8 +36,21 @@ const answerEvent = (n: number, item: string): StudyEvent => ({
 function history(written: string[], answers: StudyEvent[] = []) {
 	return {
 		decks: [],
-		cards: written.map((w, i) => ({ id: `c${i}`, kind: 'vocab', entryId: i + 1, written: w, deckIds: ['d'], createdAt: '2026-11-01T00:00:00Z' })),
-		reviews: written.map((_, i) => ({ id: `r${i}`, workspaceId: 1, ts: `2026-11-0${i + 2}T00:00:00Z`, type: 'review', payload: { cardId: `c${i}`, mode: 'vocab', grade: 3 } })),
+		cards: written.map((w, i) => ({
+			id: `c${i}`,
+			kind: 'vocab',
+			entryId: i + 1,
+			written: w,
+			deckIds: ['d'],
+			createdAt: '2026-11-01T00:00:00Z'
+		})),
+		reviews: written.map((_, i) => ({
+			id: `r${i}`,
+			workspaceId: 1,
+			ts: `2026-11-0${i + 2}T00:00:00Z`,
+			type: 'review',
+			payload: { cardId: `c${i}`, mode: 'vocab', grade: 3 }
+		})),
 		merged: 0,
 		grammarRuns: [],
 		courseEvents: [],
@@ -67,10 +80,17 @@ const show = (rest: string) => render(PracticePage, { props: { rest }, context: 
 
 /** Stroke data for /hanzi/: `count` strokes for 未 and 末, nothing else. */
 function strokeServer(count: number) {
-	const data = { strokes: Array.from({ length: count }, (_, i) => `M ${i} 0 L ${i} 10 Z`), medians: Array.from({ length: count }, () => [[0, 0], [10, 10]]) };
+	const data = {
+		strokes: Array.from({ length: count }, (_, i) => `M ${i} 0 L ${i} 10 Z`),
+		medians: Array.from({ length: count }, () => [
+			[0, 0],
+			[10, 10]
+		])
+	};
 	return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
 		const url = String(input);
-		if (url.startsWith('/hanzi/U672A.json') || url.startsWith('/hanzi/U672B.json')) return new Response(JSON.stringify(data), { status: 200 });
+		if (url.startsWith('/hanzi/U672A.json') || url.startsWith('/hanzi/U672B.json'))
+			return new Response(JSON.stringify(data), { status: 200 });
 		return new Response('', { status: 404 });
 	});
 }
@@ -126,7 +146,9 @@ describe('a look-alike round', () => {
 		expect(status.textContent).toContain('Not quite: it is 未, not 末.');
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0].type).toBe('drill.look-alikes');
-		expect(JSON.stringify(recorded[0].payload)).toBe('{"item":"未末","mode":"recognise","grade":1,"asked":"未","given":"末"}');
+		expect(JSON.stringify(recorded[0].payload)).toBe(
+			'{"item":"未末","mode":"recognise","grade":1,"asked":"未","given":"末"}'
+		);
 		// The answer: every member with its note, the asked and the given one named; the marked strokes drawn.
 		const members = screen.getByRole('list', { name: 'The characters of the set' });
 		expect(within(members).getByText('asked')).toBeTruthy();

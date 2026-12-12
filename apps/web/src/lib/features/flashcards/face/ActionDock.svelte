@@ -43,8 +43,10 @@
 				wide
 				disabled={primary?.disabled ?? false}
 				bind:element={primaryElement}
-				onclick={() => primary?.run()}>{primary?.label}</Button
+				onclick={() => primary?.run()}
 			>
+				{primary?.label}
+			</Button>
 		</div>
 	{/if}
 	{#if aux}<div class="aux">{@render aux()}</div>{/if}

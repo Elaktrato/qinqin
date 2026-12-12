@@ -121,11 +121,13 @@ function parseChunks(v: unknown, where: string): OfflineChunk[] {
  */
 function parseFile(r: Record<string, unknown>, where: string) {
 	if (!isStr(r.state) || !STATES.includes(r.state)) fail(`${where}: state`);
-	if (!isPos(r.formatVersion) || !isNat(r.revision) || !isStr(r.contentHash) || !isNat(r.bytes)) fail(`${where}: file fields`);
+	if (!isPos(r.formatVersion) || !isNat(r.revision) || !isStr(r.contentHash) || !isNat(r.bytes))
+		fail(`${where}: file fields`);
 	if (r.builtAt !== null && !isStr(r.builtAt)) fail(`${where}: builtAt`);
 	const chunks = parseChunks(r.chunks, where);
 	if (r.state === 'ready') {
-		if (r.revision < 1 || !HASH.test(r.contentHash) || chunks.length === 0) fail(`${where}: a ready row without its file`);
+		if (r.revision < 1 || !HASH.test(r.contentHash) || chunks.length === 0)
+			fail(`${where}: a ready row without its file`);
 		if (chunks.reduce((n, c) => n + c.bytes, 0) !== r.bytes) fail(`${where}: bytes`);
 	}
 	if (r.deviceBytes !== undefined && (r.state !== 'ready' || !isPos(r.deviceBytes))) fail(`${where}: deviceBytes`);
@@ -147,7 +149,8 @@ export function parseOfflineCatalogue(raw: unknown): OfflineCatalogue {
 	if (!Array.isArray(raw.dictionaries) || !Array.isArray(raw.strokes)) fail('lists');
 	const dictionaries = raw.dictionaries.map((d, i): OfflineDictionaryRow => {
 		const where = `dictionary ${i}`;
-		if (!isObj(d) || !isPos(d.id) || !isStr(d.packId) || !isStr(d.name) || !isStr(d.version) || !isStr(d.language)) fail(where);
+		if (!isObj(d) || !isPos(d.id) || !isStr(d.packId) || !isStr(d.name) || !isStr(d.version) || !isStr(d.language))
+			fail(where);
 		if (!isStr(d.scope) || !SCOPES.includes(d.scope)) fail(`${where}: scope`);
 		if (!isNat(d.entries) || !isStr(d.license) || !isStr(d.attribution) || !isStr(d.notice)) fail(where);
 		const row: OfflineDictionaryRow = {
@@ -174,7 +177,8 @@ export function parseOfflineCatalogue(raw: unknown): OfflineCatalogue {
 		const where = `strokes ${i}`;
 		if (!isObj(s) || !isStr(s.language) || !isNat(s.characters) || !Array.isArray(s.sources)) fail(where);
 		const sources = s.sources.map((p) => {
-			if (!isObj(p) || ![p.packId, p.name, p.version, p.license, p.attribution, p.notice].every(isStr)) fail(`${where}: a source`);
+			if (!isObj(p) || ![p.packId, p.name, p.version, p.license, p.attribution, p.notice].every(isStr))
+				fail(`${where}: a source`);
 			return p as unknown as OfflineStrokeSource;
 		});
 		return { language: s.language, ...parseFile(s, where), characters: s.characters, sources };
@@ -184,19 +188,40 @@ export function parseOfflineCatalogue(raw: unknown): OfflineCatalogue {
 
 /** parseOverlay decodes GET /api/offline/corrections; it throws on anything the contract does not allow. */
 export function parseOverlay(raw: unknown): Overlay {
-	if (!isObj(raw) || raw.format !== 1 || !isStr(raw.language) || !Array.isArray(raw.corrections)) throw new Error('offline overlay: top level');
+	if (!isObj(raw) || raw.format !== 1 || !isStr(raw.language) || !Array.isArray(raw.corrections))
+		throw new Error('offline overlay: top level');
 	const corrections = raw.corrections.map((c): OverlayItem => {
-		if (!isObj(c) || !isPos(c.id) || !isPos(c.entryId) || !isStr(c.kind) || !KINDS.includes(c.kind) || !isObj(c.patch) || !isStr(c.decidedAt)) {
+		if (
+			!isObj(c) ||
+			!isPos(c.id) ||
+			!isPos(c.entryId) ||
+			!isStr(c.kind) ||
+			!KINDS.includes(c.kind) ||
+			!isObj(c.patch) ||
+			!isStr(c.decidedAt)
+		) {
 			throw new Error('offline overlay: an item');
 		}
-		if ((c.groupId !== null && !isPos(c.groupId)) || (c.groupName !== null && !isStr(c.groupName))) throw new Error('offline overlay: a group');
+		if ((c.groupId !== null && !isPos(c.groupId)) || (c.groupName !== null && !isStr(c.groupName)))
+			throw new Error('offline overlay: a group');
 		const p = c.patch;
-		if (p.readings !== undefined && (!Array.isArray(p.readings) || !p.readings.every((r) => isObj(r) && isStr(r.type) && isStr(r.value)))) {
+		if (
+			p.readings !== undefined &&
+			(!Array.isArray(p.readings) || !p.readings.every((r) => isObj(r) && isStr(r.type) && isStr(r.value)))
+		) {
 			throw new Error('offline overlay: readings');
 		}
 		if (p.sense !== undefined) {
 			const s = p.sense;
-			if (!isObj(s) || !isPos(s.dictionaryId) || typeof s.ord !== 'number' || !Number.isInteger(s.ord) || s.ord < -1 || !isStrList(s.pos) || !isStrList(s.glosses)) {
+			if (
+				!isObj(s) ||
+				!isPos(s.dictionaryId) ||
+				typeof s.ord !== 'number' ||
+				!Number.isInteger(s.ord) ||
+				s.ord < -1 ||
+				!isStrList(s.pos) ||
+				!isStrList(s.glosses)
+			) {
 				throw new Error('offline overlay: sense');
 			}
 		}

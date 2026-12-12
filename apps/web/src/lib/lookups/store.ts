@@ -62,7 +62,6 @@ export async function removeFromHistory(lookups: LookupsState, ws: number, entry
 /** How long after a Clear the row is checked once for a stale write-back. */
 export const REPAIR_AFTER_CLEAR_MS = 30_000;
 
-
 /** The server time of a write (`updatedAt` of the PUT answer), if it is RFC 3339. */
 function serverTime(res: unknown): string | null {
 	const at = (res as { updatedAt?: unknown } | null | undefined)?.updatedAt;
@@ -120,7 +119,9 @@ export async function clearHistory(
 	);
 	let deleted: number;
 	try {
-		const res = await api<{ deleted?: unknown } | undefined>(`/api/events/lookups?workspace=${ws}`, { method: 'DELETE' });
+		const res = await api<{ deleted?: unknown } | undefined>(`/api/events/lookups?workspace=${ws}`, {
+			method: 'DELETE'
+		});
 		deleted = typeof res?.deleted === 'number' ? res.deleted : 0;
 	} catch {
 		throw new LookupEventsNotDeletedError();
@@ -210,7 +211,10 @@ export async function scrubOfflineLookups(
 			} else if (body !== text) {
 				const headers = new Headers(saved.headers);
 				headers.delete('content-length');
-				await cache.put(req, new Response(body, { status: saved.status, statusText: saved.statusText, headers }));
+				await cache.put(
+					req,
+					new Response(body, { status: saved.status, statusText: saved.statusText, headers })
+				);
 			}
 		}
 		if (deleted) clearReceipts(typeof localStorage === 'undefined' ? null : localStorage);

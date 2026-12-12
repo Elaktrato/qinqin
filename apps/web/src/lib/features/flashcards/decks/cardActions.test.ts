@@ -18,7 +18,9 @@ function deps(over: Partial<CardActionsDeps> = {}): CardActionsDeps & {
 		deleteCards: vi.fn(async (_ws: number, ids: readonly string[]) => ids.map((id) => ({ ...row(1), id }))),
 		moveCards: vi.fn(async (_ws: number, ids: readonly string[]) => ids.map((id) => ({ ...row(1), id }))),
 		restoreCards: vi.fn(async () => {}),
-		dropSiblingCards: vi.fn(async (_ws: number, ids: readonly string[]) => ids.map((id) => ({ ...row(1, 'reverse'), id }))),
+		dropSiblingCards: vi.fn(async (_ws: number, ids: readonly string[]) =>
+			ids.map((id) => ({ ...row(1, 'reverse'), id }))
+		),
 		skipKind: vi.fn(async () => [row(1)]),
 		unskipKind: vi.fn(async () => [row(1)]),
 		suspendCards: vi.fn(async (_ws: number, ids: readonly string[]) => ids.map((id) => ({ ...row(1), id }))),
@@ -58,7 +60,9 @@ describe('createCardActions', () => {
 		await actions.remove(7, ['c-vocab-1']);
 		// The user switched to workspace 9 and pressed Undo.
 		await actions.undo();
-		expect(d.restoreCards).toHaveBeenCalledWith(7, [expect.objectContaining({ id: 'c-vocab-1' })], { onlyLive: false });
+		expect(d.restoreCards).toHaveBeenCalledWith(7, [expect.objectContaining({ id: 'c-vocab-1' })], {
+			onlyLive: false
+		});
 	});
 
 	it('remove offers an undo with the removed rows and reloads', async () => {
@@ -71,7 +75,9 @@ describe('createCardActions', () => {
 		expect(now().undo?.text).toBe('Card deleted.');
 		expect(now().undo?.onlyLive).toBe(false);
 		await actions.undo();
-		expect(d.restoreCards).toHaveBeenCalledWith(7, [expect.objectContaining({ id: 'c-vocab-1' })], { onlyLive: false });
+		expect(d.restoreCards).toHaveBeenCalledWith(7, [expect.objectContaining({ id: 'c-vocab-1' })], {
+			onlyLive: false
+		});
 		expect(now().undo).toBeNull();
 	});
 
@@ -90,7 +96,11 @@ describe('createCardActions', () => {
 
 	it('keeps the landed part of a partial failure undoable and shows the error', async () => {
 		const landed = [row(1)];
-		const d = deps({ deleteCards: vi.fn(async () => { throw new PartialCardsError('half', landed, new Error('x')); }) });
+		const d = deps({
+			deleteCards: vi.fn(async () => {
+				throw new PartialCardsError('half', landed, new Error('x'));
+			})
+		});
 		const actions = createCardActions(d);
 		const now = snapshot(actions);
 		await actions.remove(7, ['c-vocab-1', 'c-vocab-2']);
@@ -100,7 +110,11 @@ describe('createCardActions', () => {
 	});
 
 	it('a non-partial failure shows the message and offers no undo', async () => {
-		const d = deps({ moveCards: vi.fn(async () => { throw new Error('nope'); }) });
+		const d = deps({
+			moveCards: vi.fn(async () => {
+				throw new Error('nope');
+			})
+		});
 		const actions = createCardActions(d);
 		const now = snapshot(actions);
 		await actions.move(7, ['a'], 'x', 'X');
@@ -230,7 +244,9 @@ describe('createCardActions', () => {
 		expect(d.unsuspendCards).toHaveBeenCalledWith(7, ['c-vocab-1'], { word: true });
 		expect(now().undo?.text).toBe('Word unsuspended.');
 		await actions.undo();
-		expect(d.restoreCards).toHaveBeenCalledWith(7, [expect.objectContaining({ id: 'c-vocab-1' })], { onlyLive: true });
+		expect(d.restoreCards).toHaveBeenCalledWith(7, [expect.objectContaining({ id: 'c-vocab-1' })], {
+			onlyLive: true
+		});
 	});
 
 	it('an action that changed nothing offers no undo', async () => {

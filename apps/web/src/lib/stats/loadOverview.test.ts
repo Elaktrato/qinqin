@@ -65,7 +65,9 @@ function mastery(): Map<string, CharMastery> {
 let ctx = testContext();
 beforeEach(() => {
 	ctx = testContext();
-	vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ cards: [build.card({ id: 'c1' })], reviews: REVIEWS }));
+	vi.mocked(loadStudyHistory).mockResolvedValue(
+		build.history({ cards: [build.card({ id: 'c1' })], reviews: REVIEWS })
+	);
 	vi.mocked(fetchActivity).mockResolvedValue({
 		from: '2026-11-30',
 		to: '2026-12-03',
@@ -88,18 +90,35 @@ beforeEach(() => {
 
 describe('loadOverview', () => {
 	it('reads the summary numbers and the reviews series of the summary rules', async () => {
-		const view = await loadOverview(ctx.session, { id: 1, language: 'zh', settings: {} }, { flashcards: true, now: NOW });
+		const view = await loadOverview(
+			ctx.session,
+			{ id: 1, language: 'zh', settings: {} },
+			{ flashcards: true, now: NOW }
+		);
 		const data = await loadStudyHistory(ctx.session.study, 1);
 		const day = ctx.session.zone.day();
 		expect(view.reviews?.series).toEqual(reviewsPerDay({ workspaceId: 1, now: NOW, day, reviews: data.reviews }));
 		expect(view.reviews?.average).toBe(0);
 		expect(view.numbers?.streak).toBe(
-			summaryNumbers({ workspaceId: 1, now: NOW, day, cards: data.cards, decks: [], reviews: data.reviews, w: [], kinds: [] }).streak
+			summaryNumbers({
+				workspaceId: 1,
+				now: NOW,
+				day,
+				cards: data.cards,
+				decks: [],
+				reviews: data.reviews,
+				w: [],
+				kinds: []
+			}).streak
 		);
 	});
 
 	it('time this week: flashcards answer time and this workspace’s reading, from Monday', async () => {
-		const view = await loadOverview(ctx.session, { id: 1, language: 'zh', settings: {} }, { flashcards: true, now: NOW });
+		const view = await loadOverview(
+			ctx.session,
+			{ id: 1, language: 'zh', settings: {} },
+			{ flashcards: true, now: NOW }
+		);
 		expect(view.week.areas).toEqual([
 			{ area: 'flashcards', seconds: 60 },
 			{ area: 'reading', seconds: 600 }
@@ -107,7 +126,11 @@ describe('loadOverview', () => {
 	});
 
 	it('the month without a goal: studied days of the days so far', async () => {
-		const view = await loadOverview(ctx.session, { id: 1, language: 'zh', settings: {} }, { flashcards: true, now: NOW });
+		const view = await loadOverview(
+			ctx.session,
+			{ id: 1, language: 'zh', settings: {} },
+			{ flashcards: true, now: NOW }
+		);
 		expect(view.month.month).toBe('2026-12');
 		expect(view.month.goal).toBe(false);
 		expect(view.month.line).toEqual({ done: 2, of: 3 });
@@ -115,9 +138,21 @@ describe('loadOverview', () => {
 
 	it('the donut counts the map’s set with the map’s own pass', async () => {
 		const settings = { masteryMap: { grading: 'pack:hsk-chars' } };
-		const view = await loadOverview(ctx.session, { id: 1, language: 'zh', settings }, { flashcards: true, now: NOW });
-		const set = mapSet({ language: 'zh', chars: CHARS, schemes: HSK, settings: readMasteryMap(settings), members: MEMBERS });
-		const map = sectionStats(cellStates(set.chars!, masteryForChars(masteryGlyphs(set.chars!), [], [], new Date(NOW), [], {} as never)));
+		const view = await loadOverview(
+			ctx.session,
+			{ id: 1, language: 'zh', settings },
+			{ flashcards: true, now: NOW }
+		);
+		const set = mapSet({
+			language: 'zh',
+			chars: CHARS,
+			schemes: HSK,
+			settings: readMasteryMap(settings),
+			members: MEMBERS
+		});
+		const map = sectionStats(
+			cellStates(set.chars!, masteryForChars(masteryGlyphs(set.chars!), [], [], new Date(NOW), [], {} as never))
+		);
 		expect(view.donut?.label).toBe('HSK 3.0 (characters)');
 		expect(view.donut?.stats).toEqual(map);
 		expect(view.donut?.stats.total).toBe(4);
@@ -125,7 +160,11 @@ describe('loadOverview', () => {
 	});
 
 	it('flashcards off: no numbers and no reviews line; another language: no donut', async () => {
-		const view = await loadOverview(ctx.session, { id: 1, language: 'es', settings: {} }, { flashcards: false, now: NOW });
+		const view = await loadOverview(
+			ctx.session,
+			{ id: 1, language: 'es', settings: {} },
+			{ flashcards: false, now: NOW }
+		);
 		expect(view.numbers).toBeNull();
 		expect(view.reviews).toBeNull();
 		expect(view.donut).toBeNull();
@@ -134,7 +173,11 @@ describe('loadOverview', () => {
 
 	it('a failed activity request leaves reading out and says so', async () => {
 		vi.mocked(fetchActivity).mockRejectedValue(new Error('offline'));
-		const view = await loadOverview(ctx.session, { id: 1, language: 'zh', settings: {} }, { flashcards: true, now: NOW });
+		const view = await loadOverview(
+			ctx.session,
+			{ id: 1, language: 'zh', settings: {} },
+			{ flashcards: true, now: NOW }
+		);
 		expect(view.activityFailed).toBe(true);
 		expect(view.week.areas).toEqual([{ area: 'flashcards', seconds: 60 }]);
 	});

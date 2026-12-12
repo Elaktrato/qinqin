@@ -9,7 +9,12 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { WordInfo } from './flow';
 
-	let { word, language, deviceVoice, heading }: { word: WordInfo; language: string; deviceVoice: boolean; heading: string } = $props();
+	let {
+		word,
+		language,
+		deviceVoice,
+		heading
+	}: { word: WordInfo; language: string; deviceVoice: boolean; heading: string } = $props();
 
 	const roman = useRomanisation();
 	const reading = $derived(roman.text(word.reading, language));
@@ -23,7 +28,9 @@
 		<p class="gloss">{word.gloss ?? t('courses.player.noGloss')}</p>
 		<PlayButton clips={[]} speakText={word.form} lang={language} {deviceVoice} label={word.form} />
 	</div>
-	<div class="origin"><CharacterOrigin entryId={word.entryId} written={word.form} {language} heading={null} links={false} /></div>
+	<div class="origin">
+		<CharacterOrigin entryId={word.entryId} written={word.form} {language} heading={null} links={false} />
+	</div>
 </section>
 
 <style>

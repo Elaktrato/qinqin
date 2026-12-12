@@ -35,28 +35,6 @@ var unihanManifest = pack.Manifest{
 	Format:      "unihan",
 }
 
-// loadUnihanFixture builds the pack around the committed sample: its
-// manifest plus a dictionary.txt holding the fixture's lines verbatim.
-func loadUnihanFixture(t *testing.T) pack.Pack {
-	t.Helper()
-	data, err := os.ReadFile(unihanFixture)
-	if err != nil {
-		t.Fatalf("read %s: %v", unihanFixture, err)
-	}
-	dir := t.TempDir()
-	manifest, err := json.Marshal(unihanManifest)
-	if err != nil {
-		t.Fatalf("marshal manifest: %v", err)
-	}
-	mustWriteFile(t, filepath.Join(dir, "manifest.json"), string(manifest))
-	mustWriteFile(t, filepath.Join(dir, "dictionary.txt"), string(data))
-	pk, err := pack.LoadPack(dir)
-	if err != nil {
-		t.Fatalf("LoadPack(unihan sample): %v", err)
-	}
-	return pk
-}
-
 // importUnihanPack builds a unihan pack around lines with manifest m and
 // imports it, returning the import's result or its error.
 func importUnihanPack(t *testing.T, ctx context.Context, sqlDB *sql.DB, m pack.Manifest, lines ...string) (dict.Result, error) {

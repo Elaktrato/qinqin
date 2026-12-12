@@ -90,7 +90,13 @@ function world(seed: number) {
 		{ packId: 'w', level: 'A', unit: 'word', entryIds: [1000, 1001, 1002] },
 		{ packId: 'w', level: 'B', unit: 'word', entryIds: Array.from({ length: 30 }, (_, i) => 1000 + i) },
 		{ packId: 'c', level: 'A', unit: 'character', cells: [['一'], ['二'], ['学', '學']], entryIds: [] },
-		{ packId: 'c', level: 'B', unit: 'character', cells: chars.slice(0, 12).map((r) => [r.c, ...(r.v ?? [])]), entryIds: [] }
+		{
+			packId: 'c',
+			level: 'B',
+			unit: 'character',
+			cells: chars.slice(0, 12).map((r) => [r.c, ...(r.v ?? [])]),
+			entryIds: []
+		}
 	];
 	return { cards, timelines: givenTimelines(map), map, chars, levels, now: start + 130 * 86_400_000 };
 }
@@ -104,21 +110,40 @@ describe('the sweep equals a snapshot at every point (seeded)', () => {
 			const glyphs = masteryGlyphs(w.chars);
 			let steps = 0;
 			sweep(
-				{ cards: w.cards, deckIds, timelines: w.timelines, day: UTC, now: w.now, families: ALL, chars: w.chars, levels: w.levels },
+				{
+					cards: w.cards,
+					deckIds,
+					timelines: w.timelines,
+					day: UTC,
+					now: w.now,
+					families: ALL,
+					chars: w.chars,
+					levels: w.levels
+				},
 				(t, state) => {
 					steps += 1;
 					const at = (id: string) => scheduleAt(w.timelines.of(id), t + 1);
-					expect(state.mature, `mature at ${t}`).toBe(scoped.filter((c) => isMatureOrBeyond(wordStage(at(c.id)))).length);
+					expect(state.mature, `mature at ${t}`).toBe(
+						scoped.filter((c) => isMatureOrBeyond(wordStage(at(c.id)))).length
+					);
 					const mastery = masteryFromSchedules(glyphs, w.cards, at);
-					const learned = cellStates(w.chars, mastery).filter((cell) => cell.score >= MASTERY_THRESHOLD).length;
+					const learned = cellStates(w.chars, mastery).filter(
+						(cell) => cell.score >= MASTERY_THRESHOLD
+					).length;
 					expect(state.learned, `learned at ${t}`).toBe(learned);
 					w.levels.forEach((level, i) => {
 						let members: number;
 						if (level.unit === 'character') {
 							const m = masteryFromSchedules(level.cells!.flat(), w.cards, at);
-							members = level.cells!.filter((forms) => forms.some((g) => (m.get(g)?.score ?? 0) >= MASTERY_THRESHOLD)).length;
+							members = level.cells!.filter((forms) =>
+								forms.some((g) => (m.get(g)?.score ?? 0) >= MASTERY_THRESHOLD)
+							).length;
 						} else {
-							members = new Set(level.entryIds).size - [...new Set(level.entryIds)].filter((e) => !scoped.some((c) => c.entryId === e && isMatureOrBeyond(wordStage(at(c.id))))).length;
+							members =
+								new Set(level.entryIds).size -
+								[...new Set(level.entryIds)].filter(
+									(e) => !scoped.some((c) => c.entryId === e && isMatureOrBeyond(wordStage(at(c.id))))
+								).length;
 						}
 						expect(state.levels[i], `level ${i} at ${t}`).toBe(members);
 					});
@@ -132,9 +157,25 @@ describe('the sweep equals a snapshot at every point (seeded)', () => {
 		const w = world(21);
 		const deckIds = new Set([GENERAL_DECK_ID, 'd1']);
 		const scoped = w.cards.filter((c) => c.kind === 'vocab' && c.deckIds.some((d) => deckIds.has(d)));
-		const got = reachedFromReplay({ cards: w.cards, deckIds, timelines: w.timelines, day: UTC, now: w.now, families: ALL, chars: w.chars, levels: w.levels });
-		const instants = [...new Set(Object.values(w.map).flat().map((p) => Date.parse(p.ts)))].sort((a, b) => a - b);
-		const matureAt = (t: number) => scoped.filter((c) => isMatureOrBeyond(wordStage(scheduleAt(w.timelines.of(c.id), t + 1)))).length;
+		const got = reachedFromReplay({
+			cards: w.cards,
+			deckIds,
+			timelines: w.timelines,
+			day: UTC,
+			now: w.now,
+			families: ALL,
+			chars: w.chars,
+			levels: w.levels
+		});
+		const instants = [
+			...new Set(
+				Object.values(w.map)
+					.flat()
+					.map((p) => Date.parse(p.ts))
+			)
+		].sort((a, b) => a - b);
+		const matureAt = (t: number) =>
+			scoped.filter((c) => isMatureOrBeyond(wordStage(scheduleAt(w.timelines.of(c.id), t + 1)))).length;
 		for (const n of [10, 50]) {
 			const first = instants.find((t) => matureAt(t) >= n);
 			expect(got.find((r) => r.id === `words-mature:${n}`)?.at, `words-mature:${n}`).toBe(first);
@@ -144,7 +185,11 @@ describe('the sweep equals a snapshot at every point (seeded)', () => {
 
 describe('reachedFromReplay', () => {
 	const t0 = Date.parse('2026-01-01T09:00:00Z');
-	const point = (ts: number, state: number, stability: number) => ({ ts: new Date(ts).toISOString(), state, stability });
+	const point = (ts: number, state: number, stability: number) => ({
+		ts: new Date(ts).toISOString(),
+		state,
+		stability
+	});
 	const ten = (kind: StudyCardKind = 'vocab', deck = GENERAL_DECK_ID): StudyCard[] =>
 		Array.from({ length: 10 }, (_, i) => ({ id: `c${i}`, kind, entryId: i, deckIds: [deck], createdAt: 't' }));
 	const matureTen = (lapse?: number) =>
@@ -169,7 +214,9 @@ describe('reachedFromReplay', () => {
 	});
 
 	it('a lapse after the crossing keeps the milestone', () => {
-		expect(reachedFromReplay(input({ timelines: matureTen(20_000) })).map((r) => r.id)).toEqual(['words-mature:10']);
+		expect(reachedFromReplay(input({ timelines: matureTen(20_000) })).map((r) => r.id)).toEqual([
+			'words-mature:10'
+		]);
 	});
 
 	it('a lapse before the 10th crossing delays it to never', () => {
@@ -179,7 +226,9 @@ describe('reachedFromReplay', () => {
 	it('a card in no existing deck, a reverse card and a deleted card never count', () => {
 		const cards = ten();
 		expect(reachedFromReplay(input({ cards: cards.slice(1) }))).toEqual([]);
-		expect(reachedFromReplay(input({ cards: [...cards.slice(1), { ...cards[0], deckIds: ['gone'] }] }))).toEqual([]);
+		expect(reachedFromReplay(input({ cards: [...cards.slice(1), { ...cards[0], deckIds: ['gone'] }] }))).toEqual(
+			[]
+		);
 		expect(reachedFromReplay(input({ cards: [...cards.slice(1), { ...cards[0], kind: 'reverse' }] }))).toEqual([]);
 	});
 
@@ -226,4 +275,3 @@ describe('reachedFromReplay', () => {
 		expect(reachedFromReplay(input({ timelines: matureTen() }))).not.toBe(a);
 	});
 });
-

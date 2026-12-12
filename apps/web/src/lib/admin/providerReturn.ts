@@ -38,7 +38,11 @@ export function keepAdminConfirmation(storage: FlowStorage, kept: KeptConfirmati
  * confirmation for this page whose action this part does not know is left for another part of the same page
  * (#367: Backups, Storage and Moderation hold several parts).
  */
-export function takeAdminConfirmation(storage: FlowStorage, here: string, wants?: (action: string) => boolean): KeptConfirmation | null {
+export function takeAdminConfirmation(
+	storage: FlowStorage,
+	here: string,
+	wants?: (action: string) => boolean
+): KeptConfirmation | null {
 	let raw: string | null;
 	try {
 		raw = storage.getItem(ADMIN_CONFIRM_KEY);
@@ -46,10 +50,12 @@ export function takeAdminConfirmation(storage: FlowStorage, here: string, wants?
 	} catch {
 		return null;
 	}
-	let kept: KeptConfirmation | null = null;
+	let kept: KeptConfirmation | null;
 	try {
 		const k = JSON.parse(raw) as Partial<KeptConfirmation>;
-		const ok = ['back', 'action', 'provider', 'confirmation'].every((x) => typeof k[x as keyof KeptConfirmation] === 'string' && k[x as keyof KeptConfirmation] !== '');
+		const ok = ['back', 'action', 'provider', 'confirmation'].every(
+			(x) => typeof k[x as keyof KeptConfirmation] === 'string' && k[x as keyof KeptConfirmation] !== ''
+		);
 		kept = ok && k.back === here ? (k as KeptConfirmation) : null;
 	} catch {
 		kept = null;

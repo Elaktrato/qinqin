@@ -8,7 +8,13 @@ import type { Run } from './paragraphText';
 function hl(id: number, start: number, end: number): Highlight {
 	return { id, start, end, note: '', color: 'yellow', text: '' } as unknown as Highlight;
 }
-const dict = (start: number, end: number, rt: string, concealed = false): Piece => ({ start, end, rt, concealed, source: 'dict' });
+const dict = (start: number, end: number, rt: string, concealed = false): Piece => ({
+	start,
+	end,
+	rt,
+	concealed,
+	source: 'dict'
+});
 
 const flat = (plan: ReturnType<typeof planParagraph>) =>
 	plan.map((g) => g.segs.map((s) => [s.text, s.startInRun, s.rt ?? null, s.concealed ?? null]));
@@ -16,22 +22,43 @@ const flat = (plan: ReturnType<typeof planParagraph>) =>
 describe('splitRunsByHighlights cuts', () => {
 	it('also cuts at extra positions', () => {
 		const segs = splitRunsByHighlights([{ text: '你好世界' }], [], [2]);
-		expect(segs.map((s) => [s.text, s.startInRun])).toEqual([['你好', 0], ['世界', 2]]);
+		expect(segs.map((s) => [s.text, s.startInRun])).toEqual([
+			['你好', 0],
+			['世界', 2]
+		]);
 	});
 	it('keeps the highlight across a cut', () => {
 		const segs = splitRunsByHighlights([{ text: '你好世界' }], [hl(1, 0, 4)], [2]);
-		expect(segs.map((s) => [s.text, s.highlight?.id])).toEqual([['你好', 1], ['世界', 1]]);
+		expect(segs.map((s) => [s.text, s.highlight?.id])).toEqual([
+			['你好', 1],
+			['世界', 1]
+		]);
 	});
 });
 
 describe('planParagraph', () => {
 	it('attaches a generated reading to its exact piece', () => {
-		const plan = planParagraph([{ text: '你好世界' }], [], [dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè', true)], true);
-		expect(flat(plan)).toEqual([[['你好', 0, 'nǐ hǎo', false], ['世界', 2, 'shì jiè', true]]]);
+		const plan = planParagraph(
+			[{ text: '你好世界' }],
+			[],
+			[dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè', true)],
+			true
+		);
+		expect(flat(plan)).toEqual([
+			[
+				['你好', 0, 'nǐ hǎo', false],
+				['世界', 2, 'shì jiè', true]
+			]
+		]);
 	});
 
 	it('a highlight edge inside a word drops that word reading only', () => {
-		const plan = planParagraph([{ text: '你好世界' }], [hl(1, 1, 3)], [dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè')], true);
+		const plan = planParagraph(
+			[{ text: '你好世界' }],
+			[hl(1, 1, 3)],
+			[dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè')],
+			true
+		);
 		expect(flat(plan)[0].map((s) => s[2])).toEqual([null, null, null]);
 	});
 
@@ -47,7 +74,12 @@ describe('planParagraph', () => {
 
 	it('uses code points: an astral character before the word', () => {
 		const plan = planParagraph([{ text: '𠮷你好' }], [], [dict(1, 3, 'nǐ hǎo')], true);
-		expect(flat(plan)).toEqual([[['𠮷', 0, null, null], ['你好', 2, 'nǐ hǎo', false]]]);
+		expect(flat(plan)).toEqual([
+			[
+				['𠮷', 0, null, null],
+				['你好', 2, 'nǐ hǎo', false]
+			]
+		]);
 	});
 
 	it('book ruby follows the display flag and the book piece', () => {
@@ -79,18 +111,38 @@ describe('planParagraph with word states', () => {
 			{ start: 0, end: 2, state: 'new' },
 			{ start: 2, end: 4, state: 'learning' }
 		]);
-		expect(words(plan)).toEqual([[['你好', 'new', true], ['世界', 'learning', true]]]);
+		expect(words(plan)).toEqual([
+			[
+				['你好', 'new', true],
+				['世界', 'learning', true]
+			]
+		]);
 	});
 
 	it('a ja reading piece inside a new word: both pieces new, only the last ends the word', () => {
-		const plan = planParagraph([{ text: '食べました' }], [], [dict(0, 1, 'た')], true, [{ start: 0, end: 5, state: 'new' }]);
-		expect(words(plan)).toEqual([[['食', 'new', false], ['べました', 'new', true]]]);
+		const plan = planParagraph([{ text: '食べました' }], [], [dict(0, 1, 'た')], true, [
+			{ start: 0, end: 5, state: 'new' }
+		]);
+		expect(words(plan)).toEqual([
+			[
+				['食', 'new', false],
+				['べました', 'new', true]
+			]
+		]);
 		expect(plan[0].segs[0].rt).toBe('た');
 	});
 
 	it('a word across two runs keeps its state on both', () => {
-		const plan = planParagraph([{ text: '你' }, { text: '好世' }], [], [], true, [{ start: 0, end: 2, state: 'new' }]);
-		expect(words(plan)).toEqual([[['你', 'new', false]], [['好', 'new', true], ['世', null, false]]]);
+		const plan = planParagraph([{ text: '你' }, { text: '好世' }], [], [], true, [
+			{ start: 0, end: 2, state: 'new' }
+		]);
+		expect(words(plan)).toEqual([
+			[['你', 'new', false]],
+			[
+				['好', 'new', true],
+				['世', null, false]
+			]
+		]);
 	});
 
 	it('a highlight over half a word drops that word, not its neighbour', () => {
@@ -98,19 +150,34 @@ describe('planParagraph with word states', () => {
 			{ start: 0, end: 2, state: 'new' },
 			{ start: 2, end: 4, state: 'new' }
 		]);
-		expect(words(plan)).toEqual([[['你', null, false], ['好', null, false], ['世界', 'new', true]]]);
+		expect(words(plan)).toEqual([
+			[
+				['你', null, false],
+				['好', null, false],
+				['世界', 'new', true]
+			]
+		]);
 	});
 
 	it('plain text between words gets no state', () => {
 		const plan = planParagraph([{ text: '你，好' }], [], [], true, [{ start: 2, end: 3, state: 'learning' }]);
-		expect(words(plan)).toEqual([[['你，', null, false], ['好', 'learning', true]]]);
+		expect(words(plan)).toEqual([
+			[
+				['你，', null, false],
+				['好', 'learning', true]
+			]
+		]);
 	});
 });
 
 describe('planParagraph word states at scale', () => {
 	it('500 alternating words, given out of order, each get their own state', () => {
 		const text = '你'.repeat(1000);
-		const ranges = Array.from({ length: 500 }, (_, i) => ({ start: i * 2, end: i * 2 + 2, state: (i % 2 === 0 ? 'new' : 'learning') as 'new' | 'learning' }));
+		const ranges = Array.from({ length: 500 }, (_, i) => ({
+			start: i * 2,
+			end: i * 2 + 2,
+			state: (i % 2 === 0 ? 'new' : 'learning') as 'new' | 'learning'
+		}));
 		const plan = planParagraph([{ text }], [], [], true, [...ranges].reverse());
 		const segs = plan[0].segs;
 		expect(segs).toHaveLength(500);
@@ -127,23 +194,48 @@ describe('planParagraph: upright digits (#150)', () => {
 
 	it('cuts an upright run into its own piece', () => {
 		const plan = planParagraph([{ text: '第12章' }], [], [], true, [], [{ start: 1, end: 3 }]);
-		expect(up(plan)).toEqual([[['第', 0, false, null], ['12', 1, true, null], ['章', 3, false, null]]]);
+		expect(up(plan)).toEqual([
+			[
+				['第', 0, false, null],
+				['12', 1, true, null],
+				['章', 3, false, null]
+			]
+		]);
 	});
 
 	it('keeps the highlight over an upright run, cut at its edges', () => {
 		const plan = planParagraph([{ text: '第12章' }], [hl(7, 0, 4)], [], true, [], [{ start: 1, end: 3 }]);
-		expect(up(plan)).toEqual([[['第', 0, false, 7], ['12', 1, true, 7], ['章', 3, false, 7]]]);
+		expect(up(plan)).toEqual([
+			[
+				['第', 0, false, 7],
+				['12', 1, true, 7],
+				['章', 3, false, 7]
+			]
+		]);
 	});
 
 	it('offsets stay in UTF-16 per run and a run edge inside a range drops it', () => {
 		const plan = planParagraph([{ text: '𠮷1' }, { text: '2日' }], [], [], true, [], [{ start: 1, end: 3 }]);
 		expect(up(plan)).toEqual([[['𠮷1', 0, false, null]], [['2日', 0, false, null]]]);
 		const plan2 = planParagraph([{ text: '𠮷3人' }], [], [], true, [], [{ start: 1, end: 2 }]);
-		expect(up(plan2)).toEqual([[['𠮷', 0, false, null], ['3', 2, true, null], ['人', 3, false, null]]]);
+		expect(up(plan2)).toEqual([
+			[
+				['𠮷', 0, false, null],
+				['3', 2, true, null],
+				['人', 3, false, null]
+			]
+		]);
 	});
 
 	it('marks the upright piece inside a word state', () => {
-		const plan = planParagraph([{ text: '3人' }], [], [], true, [{ start: 0, end: 2, state: 'new' }], [{ start: 0, end: 1 }]);
+		const plan = planParagraph(
+			[{ text: '3人' }],
+			[],
+			[],
+			true,
+			[{ start: 0, end: 2, state: 'new' }],
+			[{ start: 0, end: 1 }]
+		);
 		expect(plan[0].segs.map((s) => [s.text, s.upright ?? false, s.word, s.wordEnd ?? false])).toEqual([
 			['3', true, 'new', false],
 			['人', false, 'new', true]

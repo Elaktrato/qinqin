@@ -25,7 +25,11 @@ describe('the Settings list', () => {
 	});
 
 	it('labels the rows as the board does', () => {
-		expect(SETTINGS_LIST(true).flatMap((s) => s.screens).map(screenLabel)).toEqual([
+		expect(
+			SETTINGS_LIST(true)
+				.flatMap((s) => s.screens)
+				.map(screenLabel)
+		).toEqual([
 			'Study',
 			'Reading aids',
 			'Sound and speaking',
@@ -54,7 +58,18 @@ describe('parseSettingsScreen', () => {
 
 	it('every screen opens from its id; the old tab ids keep their links', () => {
 		for (const screen of SETTINGS_SCREENS) expect(parseSettingsScreen(screen, true)).toBe(screen);
-		for (const old of ['workspaces', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data'])
+		for (const old of [
+			'workspaces',
+			'appearance',
+			'study',
+			'keyboard',
+			'features',
+			'notifications',
+			'ai',
+			'account',
+			'privacy',
+			'data'
+		])
 			expect(parseSettingsScreen(old)).toBe(old);
 	});
 
@@ -100,8 +115,22 @@ describe('hrefs and the way back', () => {
 		for (const s of ['password', 'twostep', 'tokens', 'signin', 'files', 'yourdata'] as const)
 			expect(screenParentHref(s)).toBe('/settings?tab=account');
 		expect(screenParentHref('access')).toBe('/settings?tab=appearance');
-		for (const s of ['known', 'timeoff', 'scheduling'] as const) expect(screenParentHref(s)).toBe('/settings?tab=study');
-		expect(['password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'access', 'known', 'timeoff', 'scheduling'].map((s) => screenLabel(s as never))).toEqual([
+		for (const s of ['known', 'timeoff', 'scheduling'] as const)
+			expect(screenParentHref(s)).toBe('/settings?tab=study');
+		expect(
+			[
+				'password',
+				'twostep',
+				'tokens',
+				'signin',
+				'files',
+				'yourdata',
+				'access',
+				'known',
+				'timeoff',
+				'scheduling'
+			].map((s) => screenLabel(s as never))
+		).toEqual([
 			'Password',
 			'Two-step sign-in',
 			'Access tokens',

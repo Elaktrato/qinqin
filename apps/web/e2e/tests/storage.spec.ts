@@ -33,7 +33,9 @@ test('an administrator sees where the disk space goes', async ({ page, admin, le
 	await expect(page.getByTestId('storage-packs')).not.toBeEmpty();
 	await expect(page.getByTestId('storage-largest')).not.toBeEmpty();
 	// The worker's server has other learners too: find this one in the full list, with their book counted for them.
-	const all = await admin.get<{ users: { username: string; books: { bytes: number; files: number } }[] }>('/api/admin/storage/users?limit=200');
+	const all = await admin.get<{ users: { username: string; books: { bytes: number; files: number } }[] }>(
+		'/api/admin/storage/users?limit=200'
+	);
 	const mine = all.users.find((u) => u.username === learner.username);
 	expect(mine?.books.files, "the learner's book files").toBeGreaterThan(0);
 	// Sizes and counts only: the book's title is nowhere on the page.
@@ -52,7 +54,9 @@ test('an administrator sees where the disk space goes', async ({ page, admin, le
 });
 
 test('a learner cannot open the storage overview', async ({ learner, server }) => {
-	const res = await fetch(`${server.url}/api/admin/storage`, { headers: { Authorization: `Bearer ${learner.api.token}` } });
+	const res = await fetch(`${server.url}/api/admin/storage`, {
+		headers: { Authorization: `Bearer ${learner.api.token}` }
+	});
 	expect(res.status).toBe(403);
 	const anonymous = await fetch(`${server.url}/api/admin/storage`);
 	expect(anonymous.status).toBe(401);

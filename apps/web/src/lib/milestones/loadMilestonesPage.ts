@@ -6,7 +6,10 @@ import { loadWeek, loadWeekCharacters } from '#lib/weekly/loadWeek.ts';
 import { weekOf } from '#lib/weekly/week.ts';
 import { loadMilestones, type MilestonesView } from './loadMilestones';
 
-export async function loadMilestonesPage(session: Session, workspace: { id: number; language: string }): Promise<MilestonesView> {
+export async function loadMilestonesPage(
+	session: Session,
+	workspace: { id: number; language: string }
+): Promise<MilestonesView> {
 	const monday = weekOf(session.zone.day().today());
 	const week = await loadWeek(session, workspace.id, monday, { detail: true });
 	// Offline (the universe cannot be read): the character families wait; the rest is shown.
@@ -15,6 +18,16 @@ export async function loadMilestonesPage(session: Session, workspace: { id: numb
 	const inputs =
 		timelines === undefined
 			? {}
-			: { week: characters === null ? { timelines, chars: null } : { timelines, chars: characters.universe.chars, cards: characters.universe.cards } };
-	return loadMilestones(session, workspace.id, { scope: 'week', language: workspace.language, states: session.features, ...inputs });
+			: {
+					week:
+						characters === null
+							? { timelines, chars: null }
+							: { timelines, chars: characters.universe.chars, cards: characters.universe.cards }
+				};
+	return loadMilestones(session, workspace.id, {
+		scope: 'week',
+		language: workspace.language,
+		states: session.features,
+		...inputs
+	});
 }

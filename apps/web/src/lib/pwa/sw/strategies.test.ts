@@ -1,7 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeCacheStorage } from '../../testing/fakeCaches';
 import { classify } from './classify';
-import { FONT_CACHE, FONT_CAP, HANZI_CACHE, HANZI_CAP, OFFLINE_HEADER, SAVED_AT_HEADER, handleFetch, type Deps } from './strategies';
+import {
+	FONT_CACHE,
+	FONT_CAP,
+	HANZI_CACHE,
+	HANZI_CAP,
+	OFFLINE_HEADER,
+	SAVED_AT_HEADER,
+	handleFetch,
+	type Deps
+} from './strategies';
 import { partitionName } from './partition';
 import eventsPageFixture from '../../../../../../docs/contracts/events/page.json';
 import pullPageFixture from '../../../../../../docs/contracts/sync/pull-page.json';
@@ -53,13 +62,26 @@ afterEach(() => vi.useRealTimers());
 
 describe('api: the lookup history never reaches Cache Storage (#72)', () => {
 	it('a saved pull holds no lookups rows and a saved event log no lookup events; the live answers are whole', async () => {
-		const pull = { format: 2, collections: { rows: [{ key: 'lookups', data: { items: [{ entryId: 5 }] } }, { key: 'known:5', data: {} }] } };
+		const pull = {
+			format: 2,
+			collections: {
+				rows: [
+					{ key: 'lookups', data: { items: [{ entryId: 5 }] } },
+					{ key: 'known:5', data: {} }
+				]
+			}
+		};
 		fetchMock.mockResolvedValueOnce(json(pull));
 		const live = await run(request('/api/sync/pull?v=2&collections=rows&workspace=3', { auth: 'Bearer a' }));
 		expect((await live.json()).collections.rows).toHaveLength(2);
-		const evs = [{ id: '1', type: 'lookup', payload: { query: 'ma' } }, { id: '2', type: 'review' }];
+		const evs = [
+			{ id: '1', type: 'lookup', payload: { query: 'ma' } },
+			{ id: '2', type: 'review' }
+		];
 		fetchMock.mockResolvedValueOnce(json(evs));
-		const liveEvents = await run(request('/api/events?since=1970-01-01T00:00:00Z&workspace=3', { auth: 'Bearer a' }));
+		const liveEvents = await run(
+			request('/api/events?since=1970-01-01T00:00:00Z&workspace=3', { auth: 'Bearer a' })
+		);
 		expect(await liveEvents.json()).toHaveLength(2);
 		const cache = await caches.open(await partitionName('Bearer a'));
 		const saved = [...cache.entries.values()];
@@ -130,7 +152,9 @@ describe('api: network-first, partitioned by credential', () => {
 	});
 
 	it('does not store a response that says no-store, but still returns it', async () => {
-		fetchMock.mockResolvedValue(new Response('["secret"]', { status: 200, headers: { 'cache-control': 'private, No-Store' } }));
+		fetchMock.mockResolvedValue(
+			new Response('["secret"]', { status: 200, headers: { 'cache-control': 'private, No-Store' } })
+		);
 		const res = await run(request(URL1, { auth: 'Bearer a' }));
 		expect(await res.json()).toEqual(['secret']);
 		expect((await (await caches.open(await partitionName('Bearer a'))).keys()).length).toBe(0);
@@ -160,7 +184,7 @@ describe('api: network-first, partitioned by credential', () => {
 		expect(res.status).toBe(403);
 	});
 
-	it('two credentials get two partitions and never see each other\'s entries', async () => {
+	it("two credentials get two partitions and never see each other's entries", async () => {
 		fetchMock.mockResolvedValueOnce(json(['of-a']));
 		await run(request(URL1, { auth: 'Bearer a' }));
 		fetchMock.mockRejectedValueOnce(new TypeError('offline'));
@@ -176,7 +200,14 @@ describe('api: network-first, partitioned by credential', () => {
 	it('a walk of event log pages is served offline page by page (#110)', async () => {
 		const first = '/api/events?limit=2000&since=1970-01-01T00%3A00%3A00Z&workspace=2';
 		const second = '/api/events?page=e1.k&workspace=2';
-		const p1 = { events: [{ id: '1', type: 'review' }, { id: '2', type: 'lookup' }], more: true, next: 'e1.k' };
+		const p1 = {
+			events: [
+				{ id: '1', type: 'review' },
+				{ id: '2', type: 'lookup' }
+			],
+			more: true,
+			next: 'e1.k'
+		};
 		const p2 = { events: [{ id: '3', type: 'review' }], more: false, next: null };
 		fetchMock.mockResolvedValueOnce(json(p1)).mockResolvedValueOnce(json(p2));
 		await run(request(first, { auth: 'Bearer a' }));
@@ -192,7 +223,10 @@ describe('api: network-first, partitioned by credential', () => {
 	// The headers the server really sends with a page (the contracts pin them): a page
 	// that says no-store is never saved, and offline study would have no data.
 	function withServerHeaders(body: unknown, cacheControl: string): Response {
-		return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json', 'cache-control': cacheControl } });
+		return new Response(JSON.stringify(body), {
+			status: 200,
+			headers: { 'content-type': 'application/json', 'cache-control': cacheControl }
+		});
 	}
 
 	it("event log pages with the server's Cache-Control are saved and served offline (#110)", async () => {
@@ -281,7 +315,14 @@ describe('navigate', () => {
 	it('a file or a server route is still asked of the network first, the precached / its fallback', async () => {
 		await (await caches.open(SHELL)).put(ORIGIN + '/', new Response('<html>shell</html>'));
 		fetchMock.mockImplementation(async () => new Response('licences'));
-		for (const path of ['/third-party-licenses.txt', '/healthz', '/hanzi/U4E00.json', '/fonts/a', '/boot/retry.js', '/service-worker.js']) {
+		for (const path of [
+			'/third-party-licenses.txt',
+			'/healthz',
+			'/hanzi/U4E00.json',
+			'/fonts/a',
+			'/boot/retry.js',
+			'/service-worker.js'
+		]) {
 			expect(await (await run(request(path, { mode: 'navigate' }))).text(), path).toBe('licences');
 		}
 		fetchMock.mockRejectedValueOnce(new TypeError('offline'));
@@ -340,7 +381,8 @@ describe('hanzi', () => {
 
 	it('caps the cache by deleting the oldest entries', async () => {
 		const cache = await caches.open(HANZI_CACHE);
-		for (let i = 0; i < HANZI_CAP; i++) await cache.put(`${ORIGIN}/hanzi/U${(0x4e00 + i).toString(16).toUpperCase()}.json`, new Response('{}'));
+		for (let i = 0; i < HANZI_CAP; i++)
+			await cache.put(`${ORIGIN}/hanzi/U${(0x4e00 + i).toString(16).toUpperCase()}.json`, new Response('{}'));
 		fetchMock.mockResolvedValue(json({}));
 		await run(request('/hanzi/UFFFF.json'));
 		expect(cache.entries.size).toBe(HANZI_CAP);
@@ -354,7 +396,10 @@ describe('hanzi', () => {
 		await run(request('/hanzi/U6D77.json'));
 		await run(request('/hanzi/U6D77.json?lang=ja'));
 		expect(fetchMock).toHaveBeenCalledTimes(2);
-		expect([...cache.entries.keys()].sort()).toEqual([`${ORIGIN}/hanzi/U6D77.json`, `${ORIGIN}/hanzi/U6D77.json?lang=ja`]);
+		expect([...cache.entries.keys()].sort()).toEqual([
+			`${ORIGIN}/hanzi/U6D77.json`,
+			`${ORIGIN}/hanzi/U6D77.json?lang=ja`
+		]);
 		// Served from the cache the second time, each its own data.
 		expect(await (await run(request('/hanzi/U6D77.json?lang=ja'))).json()).toEqual({ lang: 'ja' });
 		expect(await (await run(request('/hanzi/U6D77.json'))).json()).toEqual({ lang: null });

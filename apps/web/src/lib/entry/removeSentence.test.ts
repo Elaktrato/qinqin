@@ -2,7 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 import type { StudyCard } from '#lib/studycore/types.ts';
 import { removeOwnSentence, sentenceCardIds, type RemoveDeps } from './removeSentence';
 
-const card = (over: Partial<StudyCard>): StudyCard => ({ id: 'x', kind: 'sentence', entryId: 7, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z', ...over });
+const card = (over: Partial<StudyCard>): StudyCard => ({
+	id: 'x',
+	kind: 'sentence',
+	entryId: 7,
+	deckIds: ['general'],
+	createdAt: '2026-11-01T00:00:00Z',
+	...over
+});
 
 describe('sentenceCardIds (#279)', () => {
 	it('picks the sentence cards of that sentence only', () => {
@@ -25,7 +32,9 @@ describe('removeOwnSentence (#279)', () => {
 		return {
 			remove: vi.fn(async () => {}),
 			workspaces: [1, 2],
-			cards: vi.fn(async (ws: number) => (ws === 1 ? [card({ id: 's1', sentenceId: 3 })] : [card({ id: 'other', sentenceId: 9 })])),
+			cards: vi.fn(async (ws: number) =>
+				ws === 1 ? [card({ id: 's1', sentenceId: 3 })] : [card({ id: 'other', sentenceId: 9 })]
+			),
 			deleteCards: vi.fn(async () => {}),
 			...over
 		};

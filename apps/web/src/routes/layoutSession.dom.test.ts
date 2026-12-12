@@ -6,7 +6,11 @@ import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('$app/navigation', () => ({
+	goto: vi.fn(() => Promise.resolve()),
+	afterNavigate: vi.fn(),
+	beforeNavigate: vi.fn()
+}));
 vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
@@ -56,10 +60,14 @@ describe('the layout keeps the page across a reload of `me`', () => {
 		});
 		await fireEvent.click(await findByRole('button', { name: /^New recovery codes/ }));
 		await fireEvent.input(await findByLabelText('Your password'), { target: { value: 'pw' } });
-		await fireEvent.input(await findByLabelText('Code from your app, or a recovery code'), { target: { value: '123456' } });
+		await fireEvent.input(await findByLabelText('Code from your app, or a recovery code'), {
+			target: { value: '123456' }
+		});
 		await fireEvent.click(await findByRole('button', { name: 'Make new recovery codes' }));
 		// The component reloads `me` after the change; the codes must still be shown.
-		await waitFor(() => expect(vi.mocked(api).mock.calls.filter(([u]) => u === '/api/auth/me').length).toBeGreaterThanOrEqual(2));
+		await waitFor(() =>
+			expect(vi.mocked(api).mock.calls.filter(([u]) => u === '/api/auth/me').length).toBeGreaterThanOrEqual(2)
+		);
 		await new Promise((r) => setTimeout(r, 20));
 		expect(app.session).toBe(session);
 		expect(await findByText(/code-one-1111/)).toBeTruthy();

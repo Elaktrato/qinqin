@@ -108,9 +108,7 @@ export function stagePack(
 	} = {}
 ): Promise<StagedPack> {
 	if (file.size > MAX_PACK_UPLOAD) {
-		return Promise.reject(
-			new ApiError(413, 'pack zip larger than 128 MiB — use qinqin seed for larger packs')
-		);
+		return Promise.reject(new ApiError(413, 'pack zip larger than 128 MiB — use qinqin seed for larger packs'));
 	}
 	const form = new FormData();
 	// The language goes first: the server reads it before the zip.
@@ -160,7 +158,10 @@ export async function discardStaged(token: string): Promise<void> {
 
 /** uninstallPack removes an installed pack; the administrator re-authenticates (#367, admin-reauth.json). */
 export async function uninstallPack(type: PackType, packId: string, reauth: Reauth): Promise<void> {
-	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, { method: 'DELETE', body: { ...reauth } });
+	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, {
+		method: 'DELETE',
+		body: { ...reauth }
+	});
 }
 
 /** listSentencePacks queries the public GET /api/sentence-packs for the Sources page. */

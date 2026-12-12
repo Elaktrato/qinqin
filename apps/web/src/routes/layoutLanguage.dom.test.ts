@@ -7,7 +7,11 @@ import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('$app/navigation', () => ({
+	goto: vi.fn(() => Promise.resolve()),
+	afterNavigate: vi.fn(),
+	beforeNavigate: vi.fn()
+}));
 vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
@@ -82,7 +86,7 @@ async function loaded(): Promise<NonNullable<AppContext['session']>> {
 	});
 }
 
-describe('the layout follows the current workspace\'s interface language (#297)', () => {
+describe("the layout follows the current workspace's interface language (#297)", () => {
 	it('a workspace without its own language and an account in en: no reload', async () => {
 		mount({ workspaces: [ws(1), ws(2, { interfaceLanguage: 'xx' })] });
 		await loaded();
@@ -118,7 +122,7 @@ describe('the layout follows the current workspace\'s interface language (#297)'
 		expect(sessionStorage.getItem(RELOAD_MARKER_KEY)).toBeNull();
 	});
 
-	it('the workspace list does not load (offline): the start\'s language stays, no reload into the account\'s', async () => {
+	it("the workspace list does not load (offline): the start's language stays, no reload into the account's", async () => {
 		localStorage.setItem('qinqin.workspace', '2');
 		localStorage.setItem(workspaceMirrorKey(2), 'xx');
 		mount({ workspaces: new Error('offline'), account: 'en' });
@@ -128,7 +132,7 @@ describe('the layout follows the current workspace\'s interface language (#297)'
 		expect(localStorage.getItem(workspaceMirrorKey(2))).toBe('xx');
 	});
 
-	it('a workspace following an account in another language reloads into the account\'s', async () => {
+	it("a workspace following an account in another language reloads into the account's", async () => {
 		mount({ workspaces: [ws(1)], account: 'xx' });
 		await loaded();
 		await waitFor(() => expect(reloadPage).toHaveBeenCalledTimes(1));

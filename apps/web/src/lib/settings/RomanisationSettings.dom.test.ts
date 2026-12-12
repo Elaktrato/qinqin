@@ -59,7 +59,9 @@ describe('Settings > Study > Romanisation (#284)', () => {
 	it('saves one type at a time by merge patch', async () => {
 		open('zh', { romanisation: { bopomofo: 'never' } });
 		await fireEvent.click(radio('Show pinyin', 'never'));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { romanisation: { pinyin: 'never' } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { romanisation: { pinyin: 'never' } })
+		);
 	});
 
 	it('shows a failed save', async () => {

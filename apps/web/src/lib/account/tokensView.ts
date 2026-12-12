@@ -96,7 +96,12 @@ export function scopeText(scope: 'read' | 'write'): string {
 	return scope === 'write' ? t('settings.tokens.readWrite') : t('settings.tokens.readOnly');
 }
 
-export function tokenRows(list: TokenDto[], workspaces: { id: number; name: string }[], now: Date, tz?: string): TokenRow[] {
+export function tokenRows(
+	list: TokenDto[],
+	workspaces: { id: number; name: string }[],
+	now: Date,
+	tz?: string
+): TokenRow[] {
 	return list.map((tok) => ({
 		id: tok.id,
 		name: tok.name,
@@ -133,9 +138,12 @@ export type FormCheck = { ok: true } | { ok: false; field: string; message: stri
 export function validateTokenForm(f: TokenForm, maxDays: number = MAX_EXPIRY): FormCheck {
 	const name = f.name.trim();
 	const runes = [...name].length;
-	if (runes < 1 || runes > MAX_TOKEN_NAME) return { ok: false, field: 'name', message: t('settings.tokens.form.nameLength') };
-	if (f.scope !== 'read' && f.scope !== 'write') return { ok: false, field: 'scope', message: t('settings.tokens.form.chooseScope') };
-	if (!Number.isInteger(f.days) || f.days < 1 || f.days > maxDays) return { ok: false, field: 'days', message: t('settings.tokens.form.expiryRange', { max: maxDays }) };
+	if (runes < 1 || runes > MAX_TOKEN_NAME)
+		return { ok: false, field: 'name', message: t('settings.tokens.form.nameLength') };
+	if (f.scope !== 'read' && f.scope !== 'write')
+		return { ok: false, field: 'scope', message: t('settings.tokens.form.chooseScope') };
+	if (!Number.isInteger(f.days) || f.days < 1 || f.days > maxDays)
+		return { ok: false, field: 'days', message: t('settings.tokens.form.expiryRange', { max: maxDays }) };
 	if (f.password === '') return { ok: false, field: 'password', message: t('settings.tokens.form.passwordMissing') };
 	return { ok: true };
 }

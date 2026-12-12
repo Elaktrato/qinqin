@@ -16,8 +16,14 @@ describe('anatomyOf', () => {
 		expect(parts[2].meaning).toBeNull();
 	});
 
-	it('marks the part that is the character\'s radical', () => {
-		expect(anatomyOf('語', chars, meanings, '言').map((p) => p.isRadical)).toEqual([true, false, false, false, false]);
+	it("marks the part that is the character's radical", () => {
+		expect(anatomyOf('語', chars, meanings, '言').map((p) => p.isRadical)).toEqual([
+			true,
+			false,
+			false,
+			false,
+			false
+		]);
 	});
 
 	it('leaves out the character itself and has nothing for a character with no parts or none in the pack', () => {
@@ -40,11 +46,7 @@ describe('anatomyOf', () => {
 
 describe('meaningIndex', () => {
 	it('maps a character to its first gloss and ignores rows without one', () => {
-		const index = meaningIndex([
-			{ c: '日', m: 'sun' },
-			{ c: '月' },
-			{ c: '口', m: '' }
-		]);
+		const index = meaningIndex([{ c: '日', m: 'sun' }, { c: '月' }, { c: '口', m: '' }]);
 		expect(index.get('日')).toBe('sun');
 		expect(index.has('月')).toBe(false);
 		expect(index.has('口')).toBe(false);

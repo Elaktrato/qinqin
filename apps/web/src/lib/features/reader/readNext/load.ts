@@ -43,10 +43,16 @@ export function openReadingUnits(state: CourseState): Set<string> {
  * keepCourseTexts: the answer with only the course candidates of `course` whose unit is in `open`; with no course
  * (none for the language, or the feature off) no course candidate stays.
  */
-export function keepCourseTexts(answer: ReadNextAnswer, course: string | null, open: ReadonlySet<string>): ReadNextAnswer {
+export function keepCourseTexts(
+	answer: ReadNextAnswer,
+	course: string | null,
+	open: ReadonlySet<string>
+): ReadNextAnswer {
 	return {
 		...answer,
-		candidates: answer.candidates.filter((c) => c.kind !== 'course' || (c.course.id === course && open.has(c.course.unit)))
+		candidates: answer.candidates.filter(
+			(c) => c.kind !== 'course' || (c.course.id === course && open.has(c.course.unit))
+		)
 	};
 }
 
@@ -63,7 +69,12 @@ export interface LearnerMemo {
 
 async function readLearner(session: Session, ws: Workspace): Promise<Learner> {
 	const history = await loadStudyHistory(session.study, ws.id);
-	const schedules = scheduleIndex(history.cards, history.reviews, activeWeights(history), contextForData(session.zone, history, ws.id).clock);
+	const schedules = scheduleIndex(
+		history.cards,
+		history.reviews,
+		activeWeights(history),
+		contextForData(session.zone, history, ws.id).clock
+	);
 	const index = knownIndex(history.cards, (id) => schedules.get(id) ?? null, history.known);
 	return { known: knownIds(index, parseDisplay(ws.settings, null).smartThreshold), history };
 }
@@ -98,7 +109,10 @@ export const GRADED_SOURCE = 'graded';
  * addGraded adds a graded reader to the workspace's library and answers its book id; one already there (409, added
  * since the count) is looked up instead. null when the library does not list it after all.
  */
-export async function addGraded(workspaceId: number, candidate: Extract<ReadNextCandidate, { kind: 'graded' }>): Promise<number | null> {
+export async function addGraded(
+	workspaceId: number,
+	candidate: Extract<ReadNextCandidate, { kind: 'graded' }>
+): Promise<number | null> {
 	try {
 		return (await importFromSource(GRADED_SOURCE, candidate.graded.id, workspaceId)).id;
 	} catch (err) {

@@ -7,7 +7,11 @@ import { expect, test } from '../support/fixtures';
 
 test.use({ signedIn: false });
 
-test('with registration open, a newcomer creates an account, sets it up in four steps and lands on Home', async ({ page, admin, server }) => {
+test('with registration open, a newcomer creates an account, sets it up in four steps and lands on Home', async ({
+	page,
+	admin,
+	server
+}) => {
 	await admin.call('PATCH', '/api/admin/settings/auth', { registration: 'open', currentPassword: ADMIN.password });
 	const username = `newcomer-${randomBytes(4).toString('hex')}`;
 
@@ -30,7 +34,10 @@ test('with registration open, a newcomer creates an account, sets it up in four 
 	await page.getByRole('checkbox', { name: 'Chinese' }).check();
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Where are you starting?' })).toBeVisible();
-	await page.getByRole('radiogroup', { name: 'Where you start in Chinese' }).getByRole('radio', { name: /I know some already/ }).click();
+	await page
+		.getByRole('radiogroup', { name: 'Where you start in Chinese' })
+		.getByRole('radio', { name: /I know some already/ })
+		.click();
 	await page.getByRole('radiogroup', { name: 'Known up to' }).getByRole('radio').first().click();
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'How much a day?' })).toBeVisible();
@@ -48,15 +55,23 @@ test('with registration open, a newcomer creates an account, sets it up in four 
 	// What Setup wrote, read back as the newcomer.
 	const api = new Api(server.url, await login(server.url, username, password));
 	const zh = (await api.get<{ id: number; language: string }[]>('/api/workspaces')).find((w) => w.language === 'zh')!;
-	const goals = await api.get<{ data: { history: { metric: string; target: number }[] } }>(`/api/rows/goals:workspace?workspace=${zh.id}`);
+	const goals = await api.get<{ data: { history: { metric: string; target: number }[] } }>(
+		`/api/rows/goals:workspace?workspace=${zh.id}`
+	);
 	expect(goals.data.history.at(-1)).toMatchObject({ metric: 'flashcards:studyTime', target: 10 });
 	expect((await api.get<unknown[]>(`/api/rows?workspace=${zh.id}&prefix=known:`)).length).toBeGreaterThan(0);
 	const features = await api.get<{ id: string; enabled: boolean }[]>('/api/features');
 	expect(features.find((f) => f.id === 'journal')?.enabled).toBe(false);
 });
 
-test('with approval required, a sign-up waits, cannot sign in, and signs in once approved (#321)', async ({ page, admin }) => {
-	await admin.call('PATCH', '/api/admin/settings/auth', { registration: 'approval', currentPassword: ADMIN.password });
+test('with approval required, a sign-up waits, cannot sign in, and signs in once approved (#321)', async ({
+	page,
+	admin
+}) => {
+	await admin.call('PATCH', '/api/admin/settings/auth', {
+		registration: 'approval',
+		currentPassword: ADMIN.password
+	});
 	const username = `waiting-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 

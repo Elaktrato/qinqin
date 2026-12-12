@@ -100,14 +100,24 @@ function counts<K extends string>(v: unknown, keys: readonly K[]): Record<K, num
 }
 
 function noteType(v: unknown): AnkiNoteType | null {
-	if (!isObj(v) || typeof v.id !== 'string' || typeof v.name !== 'string' || typeof v.cloze !== 'boolean') return null;
-	if (!isStrings(v.fields) || !isCount(v.notes) || !Array.isArray(v.samples) || !v.samples.every(isStrings)) return null;
+	if (!isObj(v) || typeof v.id !== 'string' || typeof v.name !== 'string' || typeof v.cloze !== 'boolean')
+		return null;
+	if (!isStrings(v.fields) || !isCount(v.notes) || !Array.isArray(v.samples) || !v.samples.every(isStrings))
+		return null;
 	const m = v.mapping;
 	if (!isObj(m) || !Number.isInteger(m.written) || !Number.isInteger(m.reading)) return null;
 	const written = m.written as number;
 	const reading = m.reading as number;
 	if (written < 0 || written >= v.fields.length || reading < -1 || reading >= v.fields.length) return null;
-	return { id: v.id, name: v.name, cloze: v.cloze, fields: v.fields, mapping: { written, reading }, notes: v.notes, samples: v.samples };
+	return {
+		id: v.id,
+		name: v.name,
+		cloze: v.cloze,
+		fields: v.fields,
+		mapping: { written, reading },
+		notes: v.notes,
+		samples: v.samples
+	};
 }
 
 /** decodeAnkiPreview: the preview answer, or null when it breaks the contract. */
@@ -155,7 +165,9 @@ export class AnkiAnswerError extends Error {
 
 /** previewAnkiImport reads the file on the server: note types, decks, counts; nothing is stored. */
 export async function previewAnkiImport(file: File, choice: AnkiChoice): Promise<AnkiPreview> {
-	const out = decodeAnkiPreview(await api<unknown>('/api/import/anki/preview', { method: 'POST', body: form(file, choice) }));
+	const out = decodeAnkiPreview(
+		await api<unknown>('/api/import/anki/preview', { method: 'POST', body: form(file, choice) })
+	);
 	if (out === null) throw new AnkiAnswerError();
 	return out;
 }

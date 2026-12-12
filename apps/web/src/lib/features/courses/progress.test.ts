@@ -24,7 +24,16 @@ describe('course progress (#222)', () => {
 	it('courseState replays the history over the course: a finished lesson moves the unit on', () => {
 		const fresh = courseState(course, { courseEvents: [], known: [] });
 		expect(fresh.current).toEqual({ section: 'start', unit: 'sounds', next: 'listening' });
-		const events = [ev('a', '2026-11-28T08:00:00Z', { kind: 'lesson-finished', unit: 'sounds', lesson: 'listening', score: 0, total: 0, words: [] })];
+		const events = [
+			ev('a', '2026-11-28T08:00:00Z', {
+				kind: 'lesson-finished',
+				unit: 'sounds',
+				lesson: 'listening',
+				score: 0,
+				total: 0,
+				words: []
+			})
+		];
 		const state = courseState(course, { courseEvents: events, known: [] });
 		expect(state.current).toEqual({ section: 'level-1', unit: 'hello', next: 'script' });
 	});
@@ -36,7 +45,19 @@ describe('course progress (#222)', () => {
 	});
 
 	it('courseEvent builds the event in the contract order, stamped now', () => {
-		const event = courseEvent(7, { kind: 'lesson-finished', course: 'zh-test', unit: 'hello', lesson: 'words-1', score: 3, total: 4, words: ['你好'] }, Date.parse('2026-11-28T09:00:00Z'));
+		const event = courseEvent(
+			7,
+			{
+				kind: 'lesson-finished',
+				course: 'zh-test',
+				unit: 'hello',
+				lesson: 'words-1',
+				score: 3,
+				total: 4,
+				words: ['你好']
+			},
+			Date.parse('2026-11-28T09:00:00Z')
+		);
 		expect(event).toMatchObject({ workspaceId: 7, device: 'web', ts: '2026-11-28T09:00:00.000Z', type: 'course' });
 		expect(JSON.stringify(event.payload)).toBe(
 			'{"kind":"lesson-finished","course":"zh-test","unit":"hello","lesson":"words-1","score":3,"total":4,"words":["你好"]}'

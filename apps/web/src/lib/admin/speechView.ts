@@ -10,7 +10,11 @@ export function engineMissingText(reason: string): string {
 
 /** engineLine: the engine this server found ("protocol 1 · ONNX Runtime 1.30.0 · jpreprocess 0.17.0"). */
 export function engineLine(engine: SpeechEngineInfo): string {
-	return t('admin.speech.engineFound', { protocol: engine.protocol, ort: engine.ortVersion || '–', jpreprocess: engine.jpreprocess || '–' });
+	return t('admin.speech.engineFound', {
+		protocol: engine.protocol,
+		ort: engine.ortVersion || '–',
+		jpreprocess: engine.jpreprocess || '–'
+	});
 }
 
 /** secretText: QINQIN_SECRET missing or invalid turns the natural voice off. */
@@ -22,7 +26,11 @@ export function secretText(secret: SpeechAdmin['secret']): string {
 export function languageLine(lang: SpeechAdminLanguage, engine: SpeechEngineInfo): string {
 	return [
 		lang.installed ? t('admin.speech.lang.installed') : t('admin.speech.lang.notInstalled'),
-		lang.engine ? t('admin.speech.lang.engine') : engine.available ? t('admin.speech.lang.engineUnusable') : t('admin.speech.lang.noEngine'),
+		lang.engine
+			? t('admin.speech.lang.engine')
+			: engine.available
+				? t('admin.speech.lang.engineUnusable')
+				: t('admin.speech.lang.noEngine'),
 		lang.process === 'running' ? t('admin.speech.lang.running') : t('admin.speech.lang.idle')
 	].join(' · ');
 }

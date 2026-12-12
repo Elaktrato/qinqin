@@ -12,7 +12,15 @@ import { clearPackages } from '#lib/packages/store.ts';
 import { forgetPersonalOffline } from '#lib/offline/db.ts';
 import { clearReceipts } from '#lib/pwa/prepareOffline.ts';
 import { browserPushEnv, forgetThisDevice } from '#lib/pwa/push.ts';
-import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '#lib/api/client.ts';
+import {
+	ApiError,
+	SESSION_KEY,
+	TOKEN_KEY,
+	clearToken,
+	getLegacyToken,
+	getToken,
+	setSessionKey
+} from '#lib/api/client.ts';
 import type { AppDeps } from '#lib/context/deps.ts';
 import type { SessionEndReason } from '#lib/context/session.svelte.ts';
 
@@ -50,9 +58,7 @@ export interface AuthState {
 }
 
 /** What a sign-in attempt came to: a session, or a second step to answer first. */
-export type SignInResult =
-	| { kind: 'session'; user: User; step: LoginStep }
-	| { kind: 'mfa'; mfa: MfaChallenge };
+export type SignInResult = { kind: 'session'; user: User; step: LoginStep } | { kind: 'mfa'; mfa: MfaChallenge };
 
 export type AuthDeps = Pick<AppDeps, 'api' | 'local' | 'session' | 'window' | 'saved'>;
 
@@ -190,7 +196,10 @@ export class Auth {
 		this.#followAccountLanguage(me);
 		// Offline copies of any other credential (another user on this device, an
 		// earlier login of this one) are not this session's: remove them.
-		void ownPartition(stored).then((own) => cleanupPartitions(undefined, own), () => undefined);
+		void ownPartition(stored).then(
+			(own) => cleanupPartitions(undefined, own),
+			() => undefined
+		);
 		return me;
 	}
 
@@ -267,7 +276,10 @@ export class Auth {
 		if (extra.email) body.email = extra.email;
 		if (extra.invite) body.invite = extra.invite;
 		if (extra.website) body.website = extra.website;
-		const created = await this.#deps.api<User | { status?: unknown }>('/api/auth/register', { method: 'POST', body });
+		const created = await this.#deps.api<User | { status?: unknown }>('/api/auth/register', {
+			method: 'POST',
+			body
+		});
 		if (created && (created as { status?: unknown }).status === 'pending') return { kind: 'pending' };
 		await this.login(username, password);
 		return { kind: 'created', user: created as User };
@@ -314,10 +326,14 @@ export class Auth {
 		const move = async () => {
 			if (getLegacyToken() === null) return;
 			try {
-				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', { method: 'POST', body: {} });
+				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', {
+					method: 'POST',
+					body: {}
+				});
 				if (typeof out?.session === 'string' && out.session !== '') setSessionKey(out.session);
 			} catch (err) {
-				if (!(err instanceof ApiError) || err.status !== 401) console.warn('session: the move to the cookie waits', err);
+				if (!(err instanceof ApiError) || err.status !== 401)
+					console.warn('session: the move to the cookie waits', err);
 			}
 		};
 		const locks = typeof navigator === 'undefined' ? undefined : navigator.locks;

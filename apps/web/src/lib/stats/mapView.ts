@@ -34,7 +34,11 @@ export function studyLevels(
 		.sort((a, b) => a.ord - b.ord)
 		.filter((level) => loaded.has(level.id))
 		.map((level) => ({ levelId: level.id, ord: level.ord, name: level.name }));
-	const ords = studySet(scheme.packId ?? '', all.map((level) => level.ord), stored);
+	const ords = studySet(
+		scheme.packId ?? '',
+		all.map((level) => level.ord),
+		stored
+	);
 	return { all, set: all.filter((level) => ords.includes(level.ord)) };
 }
 

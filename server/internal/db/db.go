@@ -124,7 +124,8 @@ func migrateThrough(sqlDB *sql.DB, last string) error {
 	if _, err := sqlDB.Exec(`PRAGMA secure_delete = ON`); err != nil {
 		return fmt.Errorf("secure_delete on: %w", err)
 	}
-	defer sqlDB.Exec(`PRAGMA secure_delete = OFF`)
+	// Left on when this fails: slower deletes, never weaker ones.
+	defer func() { _, _ = sqlDB.Exec(`PRAGMA secure_delete = OFF`) }()
 	if _, err := sqlDB.Exec(`CREATE TABLE IF NOT EXISTS schema_migrations (
 		version TEXT PRIMARY KEY,
 		updated_at TEXT NOT NULL

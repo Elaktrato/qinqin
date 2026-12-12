@@ -38,7 +38,9 @@
 	});
 
 	function deckSub(d: SharedDeck): string {
-		return [d.group ? d.group.name : d.author, t('community.shared.words', { count: d.wordCount }), d.level].filter(Boolean).join(' · ');
+		return [d.group ? d.group.name : d.author, t('community.shared.words', { count: d.wordCount }), d.level]
+			.filter(Boolean)
+			.join(' · ');
 	}
 
 	const rows = $derived(
@@ -53,8 +55,12 @@
 	{#if on('flashcards')}
 		<Section title={t('community.shared.decks')}>
 			{#each decks as d (d.id)}
-				<Row label={d.name} sub={deckSub(d)} href={`/flashcards/shared/${d.id}`}
-					value={d.rating && d.rating.count > 0 ? `★ ${formatRating(d.rating.average)}` : undefined} />
+				<Row
+					label={d.name}
+					sub={deckSub(d)}
+					href={`/flashcards/shared/${d.id}`}
+					value={d.rating && d.rating.count > 0 ? `★ ${formatRating(d.rating.average)}` : undefined}
+				/>
 			{:else}
 				<p class="quiet">{t('community.shared.noDecks')}</p>
 			{/each}
@@ -67,9 +73,16 @@
 	{#if notes.length > 0}
 		<Section title={t('community.shared.mnemonics')}>
 			{#each notes as n (n.id)}
-				<Row label={n.headword} lang={studyLang(workspace?.language)} sub={n.text}
-					value={t('community.shared.byVotes', { name: n.author?.username ?? t('community.shared.anonymous'), votes: n.votes })}
-					href={`/entry/${n.entryId}`} />
+				<Row
+					label={n.headword}
+					lang={studyLang(workspace?.language)}
+					sub={n.text}
+					value={t('community.shared.byVotes', {
+						name: n.author?.username ?? t('community.shared.anonymous'),
+						votes: n.votes
+					})}
+					href={`/entry/${n.entryId}`}
+				/>
 			{/each}
 		</Section>
 	{/if}

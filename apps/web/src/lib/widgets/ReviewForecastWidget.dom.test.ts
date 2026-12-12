@@ -38,7 +38,10 @@ beforeEach(() => {
 });
 
 function select(id: number | null): void {
-	ctx.session.workspaces.set({ list: [], current: id === null ? null : ({ id, language: 'zh', name: `w${id}` } as never) });
+	ctx.session.workspaces.set({
+		list: [],
+		current: id === null ? null : ({ id, language: 'zh', name: `w${id}` } as never)
+	});
 }
 
 /** A forecast of `n` days from 2026-11-30 with the given days filled in. */
@@ -65,7 +68,13 @@ const DATA = build.history({
 
 beforeEach(() => {
 	select(1);
-	ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }, { id: 'stats', enabled: true }], status: 'ready' });
+	ctx.session.features.set({
+		list: [
+			{ id: 'flashcards', enabled: true },
+			{ id: 'stats', enabled: true }
+		],
+		status: 'ready'
+	});
 	vi.mocked(loadStudyHistory).mockResolvedValue(DATA);
 	vi.mocked(reviewForecast).mockImplementation((input) =>
 		forecast(input.days, { 0: { learning: 2, young: 1, fresh: 3 }, 2: { mature: 4 }, 5: { vacation: true } }, 1)
@@ -108,7 +117,9 @@ describe('ReviewForecastWidget on Home (#304, #363)', () => {
 			forecast(input.days, { 0: { vacation: true }, 1: { vacation: true }, 2: { young: 2 } }, 2)
 		);
 		render(ReviewForecastWidget, { context: ctx.context });
-		expect(await screen.findByText('Includes 2 overdue cards, counted on 2 Dec, after your vacation.')).toBeTruthy();
+		expect(
+			await screen.findByText('Includes 2 overdue cards, counted on 2 Dec, after your vacation.')
+		).toBeTruthy();
 	});
 
 	it('Japanese: the two summary sentences join without a space after 。', async () => {

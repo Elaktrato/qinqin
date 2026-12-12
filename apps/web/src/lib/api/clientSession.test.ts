@@ -41,7 +41,10 @@ function sent(): Headers {
 describe('session key transport', () => {
 	beforeEach(() => {
 		vi.stubGlobal('localStorage', fakeStorage());
-		vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 200 })));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('{}', { status: 200 }))
+		);
 		clearToken();
 	});
 	afterEach(() => {

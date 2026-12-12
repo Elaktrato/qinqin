@@ -6,4 +6,6 @@
 	let { value, lang }: { value: string; lang: string } = $props();
 </script>
 
-{#each scriptRuns(value, lang) as run, i (i)}{#if run.lang}<span lang={run.lang}>{run.text}</span>{:else}{run.text}{/if}{/each}
+{#each scriptRuns(value, lang) as run, i (i)}{#if run.lang}<span lang={run.lang}>
+			{run.text}
+		</span>{:else}{run.text}{/if}{/each}

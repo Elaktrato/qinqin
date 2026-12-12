@@ -11,8 +11,18 @@ beforeEach(() => {
 	ctx = testContext();
 });
 
-const latte: ListedTheme = { ...FALLBACK_THEMES[0], family: FALLBACK_THEMES[0].family ?? '', packId: 'qinqin', builtin: true };
-const mocha: ListedTheme = { ...FALLBACK_THEMES[1], family: FALLBACK_THEMES[1].family ?? '', packId: 'qinqin', builtin: true };
+const latte: ListedTheme = {
+	...FALLBACK_THEMES[0],
+	family: FALLBACK_THEMES[0].family ?? '',
+	packId: 'qinqin',
+	builtin: true
+};
+const mocha: ListedTheme = {
+	...FALLBACK_THEMES[1],
+	family: FALLBACK_THEMES[1].family ?? '',
+	packId: 'qinqin',
+	builtin: true
+};
 const nord: ListedTheme = {
 	...mocha,
 	id: 'nord',

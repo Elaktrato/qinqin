@@ -16,7 +16,9 @@ describe('the watch-out answer', () => {
 	}
 
 	it('asks for the point in the workspace', () => {
-		expect(watchOutPath(7, 'ja-grammar', 'n4-you-ni')).toBe('/api/journal/watch-out/ja-grammar/n4-you-ni?workspace=7');
+		expect(watchOutPath(7, 'ja-grammar', 'n4-you-ni')).toBe(
+			'/api/journal/watch-out/ja-grammar/n4-you-ni?workspace=7'
+		);
 		expect(watchOutPath(7, 'a/b', 'c d')).toBe('/api/journal/watch-out/a%2Fb/c%20d?workspace=7');
 	});
 });

@@ -31,7 +31,9 @@ vi.mock('#lib/features/reader/useLookup.svelte.ts', () => ({
 		}
 	}
 }));
-vi.mock('#lib/features/reader/PopupStackView.svelte', async () => ({ default: (await import('./EmptyStub.test.svelte')).default }));
+vi.mock('#lib/features/reader/PopupStackView.svelte', async () => ({
+	default: (await import('./EmptyStub.test.svelte')).default
+}));
 
 import { goto } from '$app/navigation';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
@@ -50,20 +52,56 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-const empty: Conversation = { id: 'c1', topic: '周末', level: 'elementary', createdAt: '', updatedAt: '', messages: [] };
+const empty: Conversation = {
+	id: 'c1',
+	topic: '周末',
+	level: 'elementary',
+	createdAt: '',
+	updatedAt: '',
+	messages: []
+};
 const talked: Conversation = {
 	...empty,
 	messages: [
-		{ seq: 1, role: 'partner', text: '你好！你周末做什么了？', annotations: [], model: 'claude-x', provider: 'anthropic', turnId: 'o', createdAt: '' },
+		{
+			seq: 1,
+			role: 'partner',
+			text: '你好！你周末做什么了？',
+			annotations: [],
+			model: 'claude-x',
+			provider: 'anthropic',
+			turnId: 'o',
+			createdAt: ''
+		},
 		{
 			seq: 2,
 			role: 'learner',
 			text: '我是很好。',
-			annotations: [{ id: 'm2a1', quote: '是很', prefix: '我', suffix: '好。', correction: '很', explanation: 'Kein 是.', category: 'grammar', kind: 'mistake' }],
+			annotations: [
+				{
+					id: 'm2a1',
+					quote: '是很',
+					prefix: '我',
+					suffix: '好。',
+					correction: '很',
+					explanation: 'Kein 是.',
+					category: 'grammar',
+					kind: 'mistake'
+				}
+			],
 			turnId: 't2',
 			createdAt: ''
 		},
-		{ seq: 3, role: 'partner', text: '太好了。', annotations: [], model: 'claude-x', provider: 'anthropic', turnId: 't2', createdAt: '' }
+		{
+			seq: 3,
+			role: 'partner',
+			text: '太好了。',
+			annotations: [],
+			model: 'claude-x',
+			provider: 'anthropic',
+			turnId: 't2',
+			createdAt: ''
+		}
 	]
 };
 
@@ -103,7 +141,9 @@ describe('ConversationView', () => {
 
 	it('sends a message and keeps it in the composer when the turn fails', async () => {
 		vi.mocked(getConversation).mockResolvedValue(talked);
-		vi.mocked(sendTurn).mockRejectedValue(new ApiError(429, JSON.stringify({ error: 'rate_limited', message: 'x' }), 60));
+		vi.mocked(sendTurn).mockRejectedValue(
+			new ApiError(429, JSON.stringify({ error: 'rate_limited', message: 'x' }), 60)
+		);
 		show();
 		const box = await screen.findByRole('textbox', { name: 'Your message' });
 		const send = screen.getByRole('button', { name: 'Send' });
@@ -145,7 +185,16 @@ describe('ConversationView', () => {
 			messages: [
 				...talked.messages,
 				{ seq: 4, role: 'learner', text: '我去了。', annotations: [], turnId: 'x', createdAt: '' },
-				{ seq: 5, role: 'partner', text: '去哪儿了？', annotations: [], model: 'claude-x', provider: 'anthropic', turnId: 'x', createdAt: '' }
+				{
+					seq: 5,
+					role: 'partner',
+					text: '去哪儿了？',
+					annotations: [],
+					model: 'claude-x',
+					provider: 'anthropic',
+					turnId: 'x',
+					createdAt: ''
+				}
 			]
 		};
 		let resolve!: (c: Conversation) => void;
@@ -171,7 +220,9 @@ describe('ConversationView', () => {
 		vi.mocked(getConversation).mockResolvedValue(talked);
 		vi.mocked(sendTurn).mockRejectedValue(new ApiError(413, JSON.stringify({ error: 'too_long', message: 'x' })));
 		show();
-		await fireEvent.input(await screen.findByRole('textbox', { name: 'Your message' }), { target: { value: '好' } });
+		await fireEvent.input(await screen.findByRole('textbox', { name: 'Your message' }), {
+			target: { value: '好' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Send' }));
 		expect((await screen.findByRole('alert')).textContent).toContain('A message has at most 1,000 characters.');
 	});
@@ -185,7 +236,15 @@ describe('ConversationView', () => {
 
 	it('saves the conversation as an entry and opens it', async () => {
 		vi.mocked(getConversation).mockResolvedValue(talked);
-		vi.mocked(saveConversation).mockResolvedValue({ id: 'E1', date: '2026-11-24', title: '周末', text: 'x', source: 'typed', createdAt: '', updatedAt: '' });
+		vi.mocked(saveConversation).mockResolvedValue({
+			id: 'E1',
+			date: '2026-11-24',
+			title: '周末',
+			text: 'x',
+			source: 'typed',
+			createdAt: '',
+			updatedAt: ''
+		});
 		show();
 		await fireEvent.click(await screen.findByRole('button', { name: 'Save as journal entry' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/journal/e/E1'));

@@ -52,7 +52,15 @@ beforeEach(() => {
 	});
 	ctx.session.features.set({ list: [], status: 'ready' });
 	vi.mocked(starterSets).mockResolvedValue([
-		{ id: 'starter-zh', language: 'zh', name: 'Starter words (Chinese)', license: 'CC0-1.0', attribution: 'x', wordCount: 55, humanReviewed: false }
+		{
+			id: 'starter-zh',
+			language: 'zh',
+			name: 'Starter words (Chinese)',
+			license: 'CC0-1.0',
+			attribution: 'x',
+			wordCount: 55,
+			humanReviewed: false
+		}
 	]);
 	vi.mocked(getSchemes).mockResolvedValue([]);
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());

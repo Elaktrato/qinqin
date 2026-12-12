@@ -17,7 +17,9 @@
 	const hintKeys = $derived(shortcuts.keysOf('study.hint'));
 	// aria-keyshortcuts values (the written form is the ARIA key syntax, not interface text).
 	const KEYS_IN_FIELD = $derived(hintKeys.map((k) => (k.startsWith('Alt+') ? k : `Alt+${k}`)).join(' '));
-	const KEYS = $derived([...hintKeys, KEYS_IN_FIELD].filter((k, i, all) => k !== '' && all.indexOf(k) === i).join(' '));
+	const KEYS = $derived(
+		[...hintKeys, KEYS_IN_FIELD].filter((k, i, all) => k !== '' && all.indexOf(k) === i).join(' ')
+	);
 	let announcement = $state('');
 	let note = $state<HTMLElement | null>(null);
 	// Focus is in a text field: there H is a letter, only Alt+H asks.
@@ -33,7 +35,8 @@
 	} as const satisfies Record<HintKind, MessageKey>;
 
 	function ask(): void {
-		const button = document.activeElement instanceof HTMLElement && document.activeElement.dataset.testid === 'hint-button';
+		const button =
+			document.activeElement instanceof HTMLElement && document.activeElement.dataset.testid === 'hint-button';
 		const kind = hints.reveal();
 		if (kind === null) return;
 		announcement = t(SHOWN[kind]);
@@ -58,6 +61,13 @@
 />
 
 {#if hints.canReveal}
-	<Button variant="plain" onclick={ask} aria-keyshortcuts={(inTextField ? KEYS_IN_FIELD : KEYS) || undefined} data-testid="hint-button">{t('flashcards.hint.button')}</Button>
+	<Button
+		variant="plain"
+		onclick={ask}
+		aria-keyshortcuts={(inTextField ? KEYS_IN_FIELD : KEYS) || undefined}
+		data-testid="hint-button"
+	>
+		{t('flashcards.hint.button')}
+	</Button>
 {/if}
 <span class="sr-only" aria-live="polite" tabindex="-1" bind:this={note} data-testid="hint-note">{announcement}</span>

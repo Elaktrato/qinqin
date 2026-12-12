@@ -56,7 +56,8 @@ export async function loadWeek(
 	const today = day.today(now);
 	const data = await loadStudyHistory(session.study, workspaceId, { force: opts?.force === true });
 	const sunday = addDays(monday, 6);
-	let activity: { sources: ActivitySource[]; cells: Awaited<ReturnType<typeof fetchActivity>>['cells'] } | null = null;
+	let activity: { sources: ActivitySource[]; cells: Awaited<ReturnType<typeof fetchActivity>>['cells'] } | null =
+		null;
 	let activityError: string | null = null;
 	try {
 		const response = await fetchActivity(previousWeek(monday), sunday < today ? sunday : today, workspaceId);
@@ -88,7 +89,12 @@ export async function loadWeek(
 		goals: goalsOf(data.goals),
 		mature
 	});
-	return { summary, sources: activity?.sources ?? [], activityError, ...(timelines === undefined ? {} : { timelines }) };
+	return {
+		summary,
+		sources: activity?.sources ?? [],
+		activityError,
+		...(timelines === undefined ? {} : { timelines })
+	};
 }
 
 /**

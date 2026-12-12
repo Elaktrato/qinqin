@@ -13,7 +13,10 @@ test('a new learner starts the course from Home and comes back to the next lesso
 	await page.goto('/search');
 	await page.getByRole('button', { name: 'Workspace: Japanese' }).click();
 	// On the phone the flag opens the workspace switcher sheet (#356).
-	await page.getByRole('dialog', { name: 'Workspaces' }).getByRole('button', { name: /^Chinese/ }).click();
+	await page
+		.getByRole('dialog', { name: 'Workspaces' })
+		.getByRole('button', { name: /^Chinese/ })
+		.click();
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 
 	await page.getByRole('banner').getByRole('link', { name: 'qinqin, home' }).click();
@@ -24,7 +27,10 @@ test('a new learner starts the course from Home and comes back to the next lesso
 	await expect(ways.getByRole('radio', { name: /^Follow the course/ })).toHaveAttribute('aria-checked', 'true');
 	await expect(ways.getByRole('radio', { name: /^Find my level first/ })).toBeVisible();
 	const widget = page.getByTestId('course-widget');
-	await expect(widget.getByRole('link', { name: 'Start: New words 1' })).toHaveAttribute('href', '/courses/play/e2e-zh-course/first/words-1');
+	await expect(widget.getByRole('link', { name: 'Start: New words 1' })).toHaveAttribute(
+		'href',
+		'/courses/play/e2e-zh-course/first/words-1'
+	);
 	await expectNoSidewaysScroll(page, 'Home with the course start card and widget');
 
 	await start.getByRole('button', { name: 'Start', exact: true }).click();
@@ -45,7 +51,10 @@ test('a new learner starts the course from Home and comes back to the next lesso
 	// Back home (the player has no bottom bar: through the course).
 	await page.getByRole('link', { name: 'Back to the course' }).click();
 	await page.getByRole('banner').getByRole('link', { name: 'qinqin, home' }).click();
-	await expect(page.getByTestId('course-widget').getByRole('link', { name: 'Continue: Practice' })).toHaveAttribute('href', '/courses/play/e2e-zh-course/first/practice');
+	await expect(page.getByTestId('course-widget').getByRole('link', { name: 'Continue: Practice' })).toHaveAttribute(
+		'href',
+		'/courses/play/e2e-zh-course/first/practice'
+	);
 	await expect(page.getByTestId('course-widget').getByText('0 of 2 units done · 2 of 3 words met')).toBeVisible();
 	await expect(page.getByText(/^First course lesson, reached /)).toBeVisible();
 	await expect(page.getByTestId('start-offer')).toHaveCount(0);

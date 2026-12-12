@@ -109,13 +109,24 @@
 	function answerOf(i: number): { plain: string; text: string; citation: Tone; spoken: Tone } | null {
 		const best = result?.verdict.best?.[i];
 		if (result === null || best === undefined) return null;
-		return { plain: best.plain, text: best.text, citation: best.tone, spoken: result.verdict.spoken?.[i] ?? best.tone };
+		return {
+			plain: best.plain,
+			text: best.text,
+			citation: best.tone,
+			spoken: result.verdict.spoken?.[i] ?? best.tone
+		};
 	}
 
 	const pairText = (tones: readonly Tone[]): string => tones.join('-');
 	// The tones that were wanted: the citation tones, or the spoken ones while spoken tones are graded.
 	const expected = $derived(
-		result === null ? '' : pairText(toneSettings.gradeSpoken ? (result.verdict.spoken ?? []) : (result.verdict.best ?? []).map((s) => s.tone))
+		result === null
+			? ''
+			: pairText(
+					toneSettings.gradeSpoken
+						? (result.verdict.spoken ?? [])
+						: (result.verdict.best ?? []).map((s) => s.tone)
+				)
 	);
 </script>
 
@@ -124,7 +135,9 @@
 	<PlayButton {clips} speakText={word.written} lang={word.language} {deviceVoice} label={word.written} />
 </div>
 <p class="ask">{t('practice.tonePairs.ask')}</p>
-<p class="grading">{toneSettings.gradeSpoken ? t('practice.tonePairs.gradesSpoken') : t('practice.tonePairs.gradesCitation')}</p>
+<p class="grading">
+	{toneSettings.gradeSpoken ? t('practice.tonePairs.gradesSpoken') : t('practice.tonePairs.gradesCitation')}
+</p>
 
 <div class="entry">
 	<label for="tone-pair-answer">{t('practice.tonePairs.field')}</label>
@@ -147,10 +160,14 @@
 			aria-invalid={problem !== ''}
 		/>
 		{#if result === null && !answered}
-			<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>{t('practice.tonePairs.check')}</Button>
+			<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>
+				{t('practice.tonePairs.check')}
+			</Button>
 		{/if}
 	</div>
-	<p id="tone-pair-problem" class="problem">{#if problem}<span role="alert">{problem}</span>{/if}</p>
+	<p id="tone-pair-problem" class="problem">
+		{#if problem}<span role="alert">{problem}</span>{/if}
+	</p>
 </div>
 
 <ol class="syllables" aria-label={t('practice.tonePairs.syllables')}>
@@ -184,24 +201,28 @@
 					{#if showPinyin}
 						<span>{shown.text}</span>
 						{#if sandhi}
-							<span class="spoken"
-								><span aria-hidden="true">→ {markedSyllable(shown.plain, shown.spoken)}</span><span class="sr-only"
-									>{t('flashcards.tone.spokenAs', { tone: markedSyllable(shown.plain, shown.spoken) })}</span
-								></span
-							>
+							<span class="spoken">
+								<span aria-hidden="true">→ {markedSyllable(shown.plain, shown.spoken)}</span><span
+									class="sr-only"
+								>
+									{t('flashcards.tone.spokenAs', { tone: markedSyllable(shown.plain, shown.spoken) })}
+								</span>
+							</span>
 						{/if}
 					{:else}
-						<span class="tone"
-							><span aria-hidden="true">{shown.citation}{TONE_GLYPHS[shown.citation]}</span><ToneContour tone={shown.citation} /><span
-								class="sr-only">{nameOf(shown.citation)}</span
-							></span
-						>
+						<span class="tone">
+							<span aria-hidden="true">{shown.citation}{TONE_GLYPHS[shown.citation]}</span><ToneContour
+								tone={shown.citation}
+							/><span class="sr-only">{nameOf(shown.citation)}</span>
+						</span>
 						{#if sandhi}
-							<span class="tone spoken"
-								><span aria-hidden="true">→ {shown.spoken}{TONE_GLYPHS[shown.spoken]}</span><ToneContour tone={shown.spoken} /><span
-									class="sr-only">{t('flashcards.tone.spokenAs', { tone: nameOf(shown.spoken) })}</span
-								></span
-							>
+							<span class="tone spoken">
+								<span aria-hidden="true">→ {shown.spoken}{TONE_GLYPHS[shown.spoken]}</span><ToneContour
+									tone={shown.spoken}
+								/><span class="sr-only">
+									{t('flashcards.tone.spokenAs', { tone: nameOf(shown.spoken) })}
+								</span>
+							</span>
 						{/if}
 					{/if}
 				</p>

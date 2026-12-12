@@ -21,7 +21,8 @@ export const tonePairDrill: DrillDef = {
 	},
 	// The languages with tones (zh, zh-Hant), as the tone settings: the sandhi rules are Mandarin's.
 	appliesTo: (language) => hasToneSettings(language),
-	items: ({ session, workspace, history }) => loadPairItems(session, workspace.language, history.cards, history.drillAnswers ?? []),
+	items: ({ session, workspace, history }) =>
+		loadPairItems(session, workspace.language, history.cards, history.drillAnswers ?? []),
 	// The word asked and its pair by tone numbers (characters are no reading).
 	label: (item) => {
 		const data = item.data as PairItemData | undefined;

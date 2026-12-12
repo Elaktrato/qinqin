@@ -45,7 +45,11 @@ describe('createBookCounter', () => {
 		const progress: [number, number][] = [];
 		const { failed } = await counter.count(3, (d, t) => progress.push([d, t]));
 		expect(failed).toEqual([]);
-		expect(progress).toEqual([[1, 3], [2, 3], [3, 3]]);
+		expect(progress).toEqual([
+			[1, 3],
+			[2, 3],
+			[3, 3]
+		]);
 		expect([...counter.tallies.keys()].sort()).toEqual([0, 1, 2]);
 		expect(counter.tallies.get(1)?.tokens).toBe(2);
 		expect(counter.tallies.get(1)?.types.get(11)?.first).toEqual({ chapter: 1, p: 0, start: 2 });
@@ -89,7 +93,9 @@ describe('createBookCounter', () => {
 	});
 
 	it('never more than the concurrency in flight', async () => {
-		const getChapter = async () => ({ paragraphs: Array.from({ length: 6 }, () => [{ text: '你好'.repeat(1500) }]) as Run[][] });
+		const getChapter = async () => ({
+			paragraphs: Array.from({ length: 6 }, () => [{ text: '你好'.repeat(1500) }]) as Run[][]
+		});
 		let inFlight = 0;
 		let max = 0;
 		const segment = async () => {

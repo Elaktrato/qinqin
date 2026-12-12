@@ -84,7 +84,11 @@
 				const p = await getUserOverview({ ...base, offset, limit });
 				return { total: p.total, rows: p.users };
 			});
-			const saved = await saveFile(csvFileName(new Date()), 'text/csv', new Blob([overviewCsv(all)], { type: 'text/csv;charset=utf-8' }));
+			const saved = await saveFile(
+				csvFileName(new Date()),
+				'text/csv',
+				new Blob([overviewCsv(all)], { type: 'text/csv;charset=utf-8' })
+			);
 			if (saved === 'failed') error = t('admin.overview.exportFailed');
 		} catch (err) {
 			error = errorText(err, t('admin.overview.loadError'));
@@ -102,13 +106,15 @@
 </script>
 
 <div class="page">
-
 	<form class="filters" onsubmit={apply} aria-label={t('admin.overview.filters')}>
 		<SearchField label={t('admin.overview.search')} bind:value={text} />
 		<Select
 			label={t('admin.overview.filter.group')}
 			bind:value={group}
-			options={[{ value: '', label: t('admin.overview.filter.allGroups') }, ...groups.map((g) => ({ value: String(g.id), label: g.name }))]}
+			options={[
+				{ value: '', label: t('admin.overview.filter.allGroups') },
+				...groups.map((g) => ({ value: String(g.id), label: g.name }))
+			]}
 		/>
 		<Select label={t('admin.overview.filter.activity')} bind:value={inactive} options={inactiveOptions()} />
 		<Select label={t('admin.overview.sort.label')} bind:value={sort} options={sortOptions(ADMIN_SORTS)} />
@@ -123,7 +129,9 @@
 		<SwitchRow label={t('admin.overview.filter.noTwoStep')} bind:checked={noTwoStep} />
 		<div class="actions">
 			<Button type="submit" disabled={busy}>{t('admin.overview.apply')}</Button>
-			<Button variant="plain" disabled={busy || total === 0} onclick={exportCsv}>{t('admin.overview.export')}</Button>
+			<Button variant="plain" disabled={busy || total === 0} onclick={exportCsv}>
+				{t('admin.overview.export')}
+			</Button>
 		</div>
 	</form>
 
@@ -138,7 +146,8 @@
 			{#if storageAt}
 				{t('admin.overview.storageAt', { time: formatDateTime(storageAt) })}
 			{:else}
-				{t('admin.overview.storageNone')} <a href={adminSectionHref('storage')}>{t('admin.overview.storageOpen')}</a>
+				{t('admin.overview.storageNone')}
+				<a href={adminSectionHref('storage')}>{t('admin.overview.storageOpen')}</a>
 			{/if}
 		</p>
 
@@ -157,7 +166,9 @@
 								u.mustChangePassword ? t('admin.users.status.mustChangePassword') : '',
 								reviewsLine(u.activity),
 								twoStepLabel(u.security),
-								u.storageBytes === null ? '' : t('admin.overview.storage', { size: formatSize(u.storageBytes) }),
+								u.storageBytes === null
+									? ''
+									: t('admin.overview.storage', { size: formatSize(u.storageBytes) }),
 								u.groups.map((g) => g.name).join(', ')
 							]
 								.filter(Boolean)

@@ -16,7 +16,9 @@ describe('AudioSettings', () => {
 		expect(boxes[1]).toContain('checked');
 	});
 	it('reflects the stored workspace settings', () => {
-		const { body } = render(AudioSettings, { props: { settings: { audioAutoplay: true, audioDeviceVoice: false }, onChange: async () => {} } });
+		const { body } = render(AudioSettings, {
+			props: { settings: { audioAutoplay: true, audioDeviceVoice: false }, onChange: async () => {} }
+		});
 		const boxes = [...text(body).matchAll(/<input[^>]*type="checkbox"[^>]*>/g)].map((m) => m[0]);
 		expect(boxes[0]).toContain('checked');
 		expect(boxes[1]).not.toContain('checked');

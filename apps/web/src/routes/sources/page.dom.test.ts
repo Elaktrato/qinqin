@@ -76,15 +76,44 @@ beforeEach(() => {
 	originPacks = () => json([]);
 	pitchPacks = () => json([]);
 	lemmaPacks = () =>
-		json([{ packId: 'ja-lemma', name: 'Japanese lemmatizer rules', version: '2026-11-22', language: 'ja', license: 'CC0-1.0', attribution: 'Rule table written for qinqin', notice: '' }]);
+		json([
+			{
+				packId: 'ja-lemma',
+				name: 'Japanese lemmatizer rules',
+				version: '2026-11-22',
+				language: 'ja',
+				license: 'CC0-1.0',
+				attribution: 'Rule table written for qinqin',
+				notice: ''
+			}
+		]);
 	strokes = () => json([strokePack]);
 	imagePacks = () => json([]);
 	themesAnswer = () =>
 		json({
 			themes: [],
 			packs: [
-				{ packId: 'catppuccin', name: 'Catppuccin', version: '1.0', license: 'MIT', attribution: '© 2021 Catppuccin', notice: '', licenseText: 'MIT License\n\nPermission is hereby granted, free of charge', builtin: true, themes: ['catppuccin-latte'] },
-				{ packId: 'paper-themes', name: 'Paper themes', version: '2', license: 'CC0-1.0', attribution: 'Paper', notice: '', builtin: false, themes: [] }
+				{
+					packId: 'catppuccin',
+					name: 'Catppuccin',
+					version: '1.0',
+					license: 'MIT',
+					attribution: '© 2021 Catppuccin',
+					notice: '',
+					licenseText: 'MIT License\n\nPermission is hereby granted, free of charge',
+					builtin: true,
+					themes: ['catppuccin-latte']
+				},
+				{
+					packId: 'paper-themes',
+					name: 'Paper themes',
+					version: '2',
+					license: 'CC0-1.0',
+					attribution: 'Paper',
+					notice: '',
+					builtin: false,
+					themes: []
+				}
 			]
 		});
 	fonts = () => json(fontList);
@@ -151,11 +180,17 @@ describe('sources in the lighter look (#106)', () => {
 		expect(primaryActions(document.body)).toHaveLength(0);
 	});
 
-	it('keeps the sections and their ids in today\'s order', async () => {
+	it("keeps the sections and their ids in today's order", async () => {
 		render(Page);
 		await screen.findByRole('heading', { name: 'Frequency lists' });
 		const ids = [...document.querySelectorAll('section h2[id]')].map((h) => h.id);
-		const order = ['sources-dictionaries', 'sources-frequency', 'sources-levels', 'sources-grammar', 'sources-core'];
+		const order = [
+			'sources-dictionaries',
+			'sources-frequency',
+			'sources-levels',
+			'sources-grammar',
+			'sources-core'
+		];
 		const seen = ids.filter((id) => order.includes(id));
 		expect(seen).toEqual(order);
 	});
@@ -244,7 +279,9 @@ describe('sources page: character origins (#230)', () => {
 		render(Page);
 		const heading = await screen.findByRole('heading', { name: 'Character origins' });
 		const section = heading.closest('section')!;
-		await waitFor(() => expect(within(section).getAllByText('Wiktionary character origins').length).toBeGreaterThan(0));
+		await waitFor(() =>
+			expect(within(section).getAllByText('Wiktionary character origins').length).toBeGreaterThan(0)
+		);
 		expect(within(section).getByText('CC BY-SA 4.0')).toBeTruthy();
 		expect(within(section).getByText('Wiktionary contributors')).toBeTruthy();
 		expect(within(section).getByText('Character origins from the Chinese entries of Wiktionary.')).toBeTruthy();
@@ -293,7 +330,9 @@ describe('sources page: lemmatizer rules', () => {
 		render(Page);
 		const heading = await screen.findByRole('heading', { name: 'Lemmatizer rules' });
 		const section = heading.closest('section')!;
-		await waitFor(() => expect(within(section).getAllByText('Japanese lemmatizer rules').length).toBeGreaterThan(0));
+		await waitFor(() =>
+			expect(within(section).getAllByText('Japanese lemmatizer rules').length).toBeGreaterThan(0)
+		);
 		expect(within(section).getByText('CC0-1.0')).toBeTruthy();
 		expect(within(section).getByText('Rule table written for qinqin')).toBeTruthy();
 	});
@@ -326,7 +365,9 @@ describe('sources page: stroke packs', () => {
 		await waitFor(() => expect(within(section).getAllByText('Hanzi Writer stroke data').length).toBeGreaterThan(0));
 		expect(within(section).getByText(/Make Me a Hanzi, hanzi-writer-data/)).toBeTruthy();
 		expect(within(section).getByText('Stroke order data derived from Make Me a Hanzi.')).toBeTruthy();
-		expect(within(section).getByRole('link', { name: 'Arphic Public License' }).getAttribute('href')).toBe('/ARPHICPL.TXT');
+		expect(within(section).getByRole('link', { name: 'Arphic Public License' }).getAttribute('href')).toBe(
+			'/ARPHICPL.TXT'
+		);
 	});
 
 	it('no longer lists the stroke data under Built into the app', async () => {
@@ -357,7 +398,8 @@ describe('sources page: pictures (#216)', () => {
 		version: '17.0.0',
 		languages: ['ja', 'zh'],
 		license: 'CC BY-SA 4.0',
-		attribution: 'All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 (https://openmoji.org)',
+		attribution:
+			'All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 (https://openmoji.org)',
 		notice: 'Pictures: the black-outline SVG files of OpenMoji.',
 		pictureCount: 962,
 		mappingCount: 3172
@@ -367,9 +409,13 @@ describe('sources page: pictures (#216)', () => {
 		imagePacks = () => json([openmoji]);
 		render(Page);
 		const section = (await screen.findByRole('heading', { name: 'Pictures' })).closest('section')!;
-		await waitFor(() => expect(within(section).getAllByText('OpenMoji pictures (black outline)').length).toBeGreaterThan(0));
+		await waitFor(() =>
+			expect(within(section).getAllByText('OpenMoji pictures (black outline)').length).toBeGreaterThan(0)
+		);
 		expect(within(section).getByText(/All emojis designed by OpenMoji/)).toBeTruthy();
-		expect(within(section).getByRole('link', { name: 'CC BY-SA 4.0' }).getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+		expect(within(section).getByRole('link', { name: 'CC BY-SA 4.0' }).getAttribute('href')).toBe(
+			'https://creativecommons.org/licenses/by-sa/4.0/'
+		);
 		expect(within(section).getByText('Pictures: the black-outline SVG files of OpenMoji.')).toBeTruthy();
 	});
 
@@ -393,8 +439,12 @@ describe('sources page: font packs', () => {
 		render(Page);
 		const heading = await screen.findByRole('heading', { name: 'Fonts' });
 		const section = heading.closest('section')!;
-		await waitFor(() => expect(within(section).getAllByText('qinqin Kai JP (Klee One, subset)').length).toBeGreaterThan(0));
-		expect(within(section).getByRole('link', { name: 'OFL-1.1' }).getAttribute('href')).toBe('https://openfontlicense.org/');
+		await waitFor(() =>
+			expect(within(section).getAllByText('qinqin Kai JP (Klee One, subset)').length).toBeGreaterThan(0)
+		);
+		expect(within(section).getByRole('link', { name: 'OFL-1.1' }).getAttribute('href')).toBe(
+			'https://openfontlicense.org/'
+		);
 		expect(within(section).getByText('qinqin Kai JP is a modified version of Klee One.')).toBeTruthy();
 		expect(within(section).getByText(/a modified \(subset, renamed\) version of Klee One/)).toBeTruthy();
 	});
@@ -425,9 +475,13 @@ describe('sources page: the reader sources are core credits (v0.4.0)', () => {
 		for (const name of ['Aozora Bunko', 'Project Gutenberg', 'opencc-js']) {
 			expect(within(core).getByRole('heading', { name })).toBeTruthy();
 		}
-		const mit = within(core).getAllByRole('link', { name: 'MIT license text' }).map((a) => a.getAttribute('href'));
+		const mit = within(core)
+			.getAllByRole('link', { name: 'MIT license text' })
+			.map((a) => a.getAttribute('href'));
 		expect(mit).toContain('/OPENCC-JS-LICENSE.TXT');
-		expect(within(core).getByRole('link', { name: 'Apache-2.0 license text' }).getAttribute('href')).toBe('/OPENCC-APACHE-2.0.TXT');
+		expect(within(core).getByRole('link', { name: 'Apache-2.0 license text' }).getAttribute('href')).toBe(
+			'/OPENCC-APACHE-2.0.TXT'
+		);
 		// No plugin section for the reader any more.
 		expect(screen.queryByRole('list', { name: 'Reader sources' })).toBeNull();
 	});
@@ -492,10 +546,21 @@ describe('sources page: the natural voice', () => {
 	it('credits the models, the front ends and the engine, and none of them under Built into the app', async () => {
 		render(Page);
 		const list = await screen.findByRole('list', { name: 'Models, front ends and engine' });
-		for (const name of ['Kokoro-82M', 'misaki', 'PaddleSpeech', 'cutlet', 'jpreprocess', 'naist-jdic', 'ONNX Runtime', 'ort']) {
+		for (const name of [
+			'Kokoro-82M',
+			'misaki',
+			'PaddleSpeech',
+			'cutlet',
+			'jpreprocess',
+			'naist-jdic',
+			'ONNX Runtime',
+			'ort'
+		]) {
 			expect(within(list).getByRole('heading', { name })).toBeTruthy();
 		}
-		expect(within(list).getByRole('link', { name: 'Koniwa' }).getAttribute('href')).toBe('https://github.com/koniwa/koniwa');
+		expect(within(list).getByRole('link', { name: 'Koniwa' }).getAttribute('href')).toBe(
+			'https://github.com/koniwa/koniwa'
+		);
 		const core = screen.getByRole('list', { name: 'Built into the app' });
 		expect(within(core).queryByRole('heading', { name: 'misaki' })).toBeNull();
 	});

@@ -94,7 +94,14 @@ export interface ApplyStatus {
 	running: UpdateAttempt | null;
 	agent: { nonce: string; state: 'running' | 'done' | 'failed'; at: string; message?: string } | null;
 	attempts: UpdateAttempt[];
-	seed: { available: boolean; due: string[]; running: boolean; lastRunAt: string | null; lastCount: number; failed: boolean };
+	seed: {
+		available: boolean;
+		due: string[];
+		running: boolean;
+		lastRunAt: string | null;
+		lastCount: number;
+		failed: boolean;
+	};
 	waitSeconds: number;
 }
 

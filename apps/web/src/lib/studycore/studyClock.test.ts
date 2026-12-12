@@ -31,16 +31,16 @@ describe('properties', () => {
 				at += (n + 1 + Math.floor(rnd() * 20)) * DAY;
 			}
 			const clock = clockFromRuns(runs);
-			let prev = -Infinity;
 			for (let j = 0; j < 40; j++) {
 				const t = 1_700_000_000_000 - 5 * DAY + Math.floor(rnd() * 200 * DAY);
 				const x = clock.v(t);
 				expect(clock.v(clock.inverse(x))).toBe(x);
 				const inside = runs.some((r) => t >= r.a && t < r.a + r.n * DAY);
 				if (!inside) expect(clock.inverse(x)).toBe(t);
-				void prev;
 			}
-			const ts = Array.from({ length: 30 }, () => 1_700_000_000_000 + Math.floor(rnd() * 200 * DAY)).sort((p, q) => p - q);
+			const ts = Array.from({ length: 30 }, () => 1_700_000_000_000 + Math.floor(rnd() * 200 * DAY)).sort(
+				(p, q) => p - q
+			);
 			const fed = ts.map((t) => clock.v(t));
 			for (let i = 1; i < fed.length; i++) expect(fed[i]).toBeGreaterThanOrEqual(fed[i - 1]);
 		}

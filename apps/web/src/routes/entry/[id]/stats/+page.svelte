@@ -70,7 +70,13 @@
 				if (ws !== undefined && signedIn) {
 					const history = await loadStudyHistory(session.study, ws);
 					if (!live) return;
-					stats = charStats(entry.written, history, new Date(), activeWeights(history), contextForData(session.zone, history, ws).clock);
+					stats = charStats(
+						entry.written,
+						history,
+						new Date(),
+						activeWeights(history),
+						contextForData(session.zone, history, ws).clock
+					);
 				}
 				load = { state: 'ready', char: entry.written, language: entry.language, stats };
 			} catch (err) {
@@ -127,7 +133,12 @@
 		</header>
 
 		{#if !stats}
-			<StateNote kind="empty" layout="inline" title={t('entry.stats.emptyTitle', { char })} text={t('entry.stats.emptyText')} />
+			<StateNote
+				kind="empty"
+				layout="inline"
+				title={t('entry.stats.emptyTitle', { char })}
+				text={t('entry.stats.emptyText')}
+			/>
 		{:else}
 			<div class="stats">
 				<Stat value={formatNumber(stats.reviews)} label={t('entry.stats.reviews')} />
@@ -137,10 +148,16 @@
 			</div>
 			<dl class="dates">
 				{#if stats.firstSeen}
-					<div><dt>{t('entry.stats.firstSeen')}</dt><dd>{formatDate(stats.firstSeen, { dateStyle: 'medium' })}</dd></div>
+					<div>
+						<dt>{t('entry.stats.firstSeen')}</dt>
+						<dd>{formatDate(stats.firstSeen, { dateStyle: 'medium' })}</dd>
+					</div>
 				{/if}
 				{#if stats.nextDue}
-					<div><dt>{t('entry.stats.nextDue')}</dt><dd>{formatDate(stats.nextDue, { dateStyle: 'medium' })}</dd></div>
+					<div>
+						<dt>{t('entry.stats.nextDue')}</dt>
+						<dd>{formatDate(stats.nextDue, { dateStyle: 'medium' })}</dd>
+					</div>
 				{/if}
 			</dl>
 

@@ -26,7 +26,7 @@
 			var n = last && typeof last.at === 'number' && now - last.at < 60000 ? last.n : 0;
 			if (n >= 2) return false;
 			sessionStorage.setItem(KEY, JSON.stringify({ at: now, n: n + 1 }));
-		} catch (e) {
+		} catch {
 			return false;
 		}
 		reloading = true;
@@ -39,7 +39,7 @@
 		document.documentElement.setAttribute('data-app-started', '');
 		try {
 			sessionStorage.removeItem(KEY);
-		} catch (e) {
+		} catch {
 			// Storage blocked: nothing was counted either (retry() does not reload without a count).
 		}
 	}

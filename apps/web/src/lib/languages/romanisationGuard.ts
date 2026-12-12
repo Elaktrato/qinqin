@@ -64,13 +64,23 @@ export function romanisationFindings(
 		seen.add(path);
 		if (path in exempt) continue;
 		if (!renderers.includes(path)) {
-			out.push({ path, problem: `prints ${fields.join(', ')} but is not in RENDERERS: render through useRomanisation() or ReadingText (lib/languages/useRomanisation.ts) and list it` });
+			out.push({
+				path,
+				problem: `prints ${fields.join(', ')} but is not in RENDERERS: render through useRomanisation() or ReadingText (lib/languages/useRomanisation.ts) and list it`
+			});
 		} else if (!usesHelper(source)) {
-			out.push({ path, problem: `prints ${fields.join(', ')} without asking the hidden-romanisation rule (useRomanisation, ReadingText or ReadingTable)` });
+			out.push({
+				path,
+				problem: `prints ${fields.join(', ')} without asking the hidden-romanisation rule (useRomanisation, ReadingText or ReadingTable)`
+			});
 		}
 	}
 	for (const path of [...renderers, ...Object.keys(exempt)]) {
-		if (!seen.has(path)) out.push({ path, problem: 'listed but prints no reading field any more (or is gone): take it off the list' });
+		if (!seen.has(path))
+			out.push({
+				path,
+				problem: 'listed but prints no reading field any more (or is gone): take it off the list'
+			});
 	}
 	return out;
 }

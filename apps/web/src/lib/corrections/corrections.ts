@@ -115,7 +115,9 @@ const commas = (s: string) =>
 export function buildPatch(kind: CorrectionKind, form: CorrectionForm): CorrectionPatch {
 	if (kind === 'reading') {
 		return {
-			readings: form.readings.map((r) => ({ type: r.type.trim(), value: r.value.trim() })).filter((r) => r.value !== '')
+			readings: form.readings
+				.map((r) => ({ type: r.type.trim(), value: r.value.trim() }))
+				.filter((r) => r.value !== '')
 		};
 	}
 	if (kind === 'example') {

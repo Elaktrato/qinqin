@@ -132,7 +132,9 @@ describe('Stats week page', () => {
 	it('both arrows page to the neighbouring weeks from a completed week', async () => {
 		setUrl('/stats/week?week=2026-11-09');
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(loadWeek).toHaveBeenCalledWith(expect.anything(), 1, '2026-11-09', expect.anything()));
+		await waitFor(() =>
+			expect(loadWeek).toHaveBeenCalledWith(expect.anything(), 1, '2026-11-09', expect.anything())
+		);
 		const prev = screen.getByRole('button', { name: 'Previous week' });
 		const next = screen.getByRole('button', { name: 'Next week' });
 		expect((prev as HTMLButtonElement).disabled).toBe(false);
@@ -291,7 +293,9 @@ describe('Stats week page', () => {
 			return v;
 		});
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(document.querySelector('.headline')?.textContent?.trim()).toBe('1 of 3 days · 40 min'));
+		await waitFor(() =>
+			expect(document.querySelector('.headline')?.textContent?.trim()).toBe('1 of 3 days · 40 min')
+		);
 		expect(document.querySelector('.change')?.textContent).toBe('30 min more than last week');
 		const bars = screen.getByRole('list', { name: 'Activity by day' });
 		expect(within(bars).getAllByRole('listitem')).toHaveLength(7);
@@ -300,16 +304,20 @@ describe('Stats week page', () => {
 	});
 
 	describe('milestones', () => {
-		it('loads every family with the page\'s timelines and universe: the card above the week, the week\'s milestones as rows to Milestones', async () => {
+		it("loads every family with the page's timelines and universe: the card above the week, the week's milestones as rows to Milestones", async () => {
 			const timelines = givenTimelines({});
 			const universe = { chars: [{ i: 1, c: '好' }], cards: [], timelines };
 			vi.mocked(loadWeek).mockImplementation(async (_study, _ws, monday) => ({ ...view(monday), timelines }));
 			vi.mocked(loadWeekCharacters).mockResolvedValue({ value: 3, previous: 1, universe } as never);
 			vi.mocked(loadMilestones).mockResolvedValue(someMilestones());
 			render(Page, { context: ctx.context });
-			await waitFor(() => expect(screen.getByRole('heading', { level: 3, name: 'Milestone reached' })).toBeTruthy());
+			await waitFor(() =>
+				expect(screen.getByRole('heading', { level: 3, name: 'Milestone reached' })).toBeTruthy()
+			);
 			// Inside the week's section (h2), below its heading; the history keeps its own h2.
-			expect(screen.getByRole('heading', { level: 3, name: 'Milestone reached' }).closest('section.week')).not.toBeNull();
+			expect(
+				screen.getByRole('heading', { level: 3, name: 'Milestone reached' }).closest('section.week')
+			).not.toBeNull();
 			expect(loadMilestones).toHaveBeenCalledWith(expect.anything(), 1, {
 				states: expect.anything(),
 				scope: 'week',
@@ -322,7 +330,9 @@ describe('Stats week page', () => {
 			// Only the item of the shown week, linking to Milestones; the history is a page of its own (#363).
 			const reached = screen.getByRole('heading', { level: 3, name: 'Reached this week' }).closest('section')!;
 			const links = within(reached).getAllByRole('link');
-			expect(links.map((a) => [a.textContent?.replace(/\s+/g, ' ').trim(), a.getAttribute('href')])).toEqual([['100 reviews Tuesday New', '/stats/milestones']]);
+			expect(links.map((a) => [a.textContent?.replace(/\s+/g, ' ').trim(), a.getAttribute('href')])).toEqual([
+				['100 reviews Tuesday New', '/stats/milestones']
+			]);
 			expect(document.getElementById('milestones')).toBeNull();
 		});
 
@@ -346,7 +356,12 @@ describe('Stats week page', () => {
 			vi.mocked(loadWeek).mockImplementation(async (_study, _ws, monday) => ({ ...view(monday), timelines }));
 			render(Page, { context: ctx.context });
 			await waitFor(() => expect(loadMilestones).toHaveBeenCalled());
-			expect(loadMilestones).toHaveBeenCalledWith(expect.anything(), 1, { scope: 'week', language: 'es', states: expect.anything(), week: { timelines, chars: null } });
+			expect(loadMilestones).toHaveBeenCalledWith(expect.anything(), 1, {
+				scope: 'week',
+				language: 'es',
+				states: expect.anything(),
+				week: { timelines, chars: null }
+			});
 		});
 
 		it('Dismiss hides the card and marks the covered milestones', async () => {
@@ -375,11 +390,15 @@ describe('Stats week page', () => {
 
 		it('a workspace switch drops a stale milestones answer', async () => {
 			const first = deferred<MilestonesView>();
-			vi.mocked(loadMilestones).mockReturnValueOnce(first.promise).mockResolvedValue(someMilestones('from workspace 2'));
+			vi.mocked(loadMilestones)
+				.mockReturnValueOnce(first.promise)
+				.mockResolvedValue(someMilestones('from workspace 2'));
 			render(Page, { context: ctx.context });
 			await waitFor(() => expect(loadMilestones).toHaveBeenCalledTimes(1));
 			select(2);
-			await waitFor(() => expect(screen.getByText(/^from workspace 2, reached/, { selector: '.milestone-card li' })).toBeTruthy());
+			await waitFor(() =>
+				expect(screen.getByText(/^from workspace 2, reached/, { selector: '.milestone-card li' })).toBeTruthy()
+			);
 			first.resolve(someMilestones('from workspace 1'));
 			await tick();
 			await Promise.resolve();

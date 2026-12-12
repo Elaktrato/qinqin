@@ -11,7 +11,9 @@ import { addCards } from '../support/study';
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `pitch-w${workerInfo.workerIndex}`, { seed: fixturePitch });
+			const server = await startServer(workerInfo.project.outputDir, `pitch-w${workerInfo.workerIndex}`, {
+				seed: fixturePitch
+			});
 			await use(server);
 			await server.stop();
 		},
@@ -33,7 +35,10 @@ test("the entry page draws the word's pitch line, named and credited", async ({ 
 test('the answer of a card draws the line; the switch off takes it away', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '本' }]);
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await page.getByRole('button', { name: 'Show answer' }).click();
 	await expect(page.getByRole('img', { name: 'Pitch of ほん: atamadaka, drops after mora 1' })).toBeVisible();

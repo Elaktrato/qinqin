@@ -20,7 +20,9 @@ function validVersion(value: unknown): value is number {
 
 /** The ids that count: positive safe integers, each once (the first wins). */
 function cleanIds(list: readonly unknown[]): number[] {
-	return [...new Set(list.filter((id): id is number => typeof id === 'number' && Number.isSafeInteger(id) && id > 0))];
+	return [
+		...new Set(list.filter((id): id is number => typeof id === 'number' && Number.isSafeInteger(id) && id > 0))
+	];
 }
 
 /** parseWorkspaceOrder reads a stored row: the order, or [] (no row, a malformed row, no list). */
@@ -43,7 +45,12 @@ export function applyWorkspaceOrder<T extends { id: number }>(workspaces: readon
 }
 
 /** moveWorkspaceTo: the new order with `id` at `index` (clamped) among the workspaces shown; unknown ids change nothing. */
-export function moveWorkspaceTo(workspaces: readonly { id: number }[], order: readonly number[], id: number, index: number): number[] {
+export function moveWorkspaceTo(
+	workspaces: readonly { id: number }[],
+	order: readonly number[],
+	id: number,
+	index: number
+): number[] {
 	const ids = applyWorkspaceOrder(workspaces, order).map((w) => w.id);
 	const from = ids.indexOf(id);
 	if (from < 0) return applyWorkspaceOrder(workspaces, order).map((w) => w.id);
@@ -53,7 +60,12 @@ export function moveWorkspaceTo(workspaces: readonly { id: number }[], order: re
 }
 
 /** moveWorkspace: the new order with `id` one place up (-1) or down (1); a no-op at the ends. */
-export function moveWorkspace(workspaces: readonly { id: number }[], order: readonly number[], id: number, direction: -1 | 1): number[] {
+export function moveWorkspace(
+	workspaces: readonly { id: number }[],
+	order: readonly number[],
+	id: number,
+	direction: -1 | 1
+): number[] {
 	const from = applyWorkspaceOrder(workspaces, order).findIndex((w) => w.id === id);
 	return moveWorkspaceTo(workspaces, order, id, from < 0 ? from : from + direction);
 }

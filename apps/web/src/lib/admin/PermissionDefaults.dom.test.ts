@@ -59,7 +59,9 @@ describe('PermissionDefaults (the server defaults)', () => {
 	});
 	it('a second save keeps "Saved." until its own answer (#446)', async () => {
 		const second = deferred<AdminPermissions>();
-		vi.mocked(api.setPermissionDefaults).mockResolvedValueOnce(with_({ changeTheme: false })).mockReturnValueOnce(second.promise);
+		vi.mocked(api.setPermissionDefaults)
+			.mockResolvedValueOnce(with_({ changeTheme: false }))
+			.mockReturnValueOnce(second.promise);
 		render(PermissionDefaults, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('switch', { name: /^Change the theme/ }));
 		await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Saved.'));

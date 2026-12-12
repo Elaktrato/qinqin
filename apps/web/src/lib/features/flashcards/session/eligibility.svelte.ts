@@ -11,7 +11,16 @@
 import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 /** The kinds the server decides, in kind order. */
-export const SERVER_KINDS = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking'] as const;
+export const SERVER_KINDS = [
+	'sentence',
+	'writing',
+	'tone',
+	'reverse',
+	'cloze',
+	'listening',
+	'dictation',
+	'speaking'
+] as const;
 export type ServerKind = (typeof SERVER_KINDS)[number];
 
 /** Entries are asked again after this long (a pack or a sentence may have arrived). */
@@ -46,7 +55,13 @@ export function parseKeptEligibility(value: unknown): KeptEligibility['rows'] {
 	if (!Array.isArray(rows)) return [];
 	return rows.filter(
 		(row): row is [number, number, number] =>
-			Array.isArray(row) && row.length === 3 && Number.isInteger(row[0]) && row[0] > 0 && Number.isInteger(row[1]) && row[1] >= 0 && Number.isFinite(row[2])
+			Array.isArray(row) &&
+			row.length === 3 &&
+			Number.isInteger(row[0]) &&
+			row[0] > 0 &&
+			Number.isInteger(row[1]) &&
+			row[1] >= 0 &&
+			Number.isFinite(row[2])
 	);
 }
 
@@ -239,7 +254,10 @@ export function companionEntryIds(cards: readonly { kind: StudyCardKind; entryId
 export const KEPT_ELIGIBILITY_PREFIX = 'qinqin.eligibility.v1.';
 
 /** keptEligibility: the device store of the user's answers in `storage` (null while the user is not known). */
-export function keptEligibility(storage: () => Storage | null, user: () => number | null): NonNullable<EligibilityDeps['kept']> {
+export function keptEligibility(
+	storage: () => Storage | null,
+	user: () => number | null
+): NonNullable<EligibilityDeps['kept']> {
 	const key = (): string | null => {
 		const id = user();
 		return id === null ? null : `${KEPT_ELIGIBILITY_PREFIX}${id}`;

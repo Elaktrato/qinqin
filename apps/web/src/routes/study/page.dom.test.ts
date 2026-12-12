@@ -5,7 +5,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 type Nav = { type: string };
 const { hooks } = vi.hoisted(() => ({ hooks: [] as ((nav: Nav) => void)[] }));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: (fn: (nav: Nav) => void) => hooks.push(fn) }));
+vi.mock('$app/navigation', () => ({
+	goto: vi.fn(() => Promise.resolve()),
+	afterNavigate: (fn: (nav: Nav) => void) => hooks.push(fn)
+}));
 
 import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
 import { testContext } from '#lib/testing/context.ts';
@@ -39,7 +42,13 @@ describe('/study', () => {
 		const h1 = screen.getByRole('heading', { level: 1, name: 'Study' });
 		expect(h1.classList.contains('visually-hidden')).toBe(true);
 		const tiles = within(screen.getByRole('list', { name: 'Ways to study' })).getAllByRole('link');
-		expect(tiles.map((a) => a.textContent?.trim())).toEqual(['Courses', 'Decks', 'Grammar', 'Journal', 'Mistake notebook']);
+		expect(tiles.map((a) => a.textContent?.trim())).toEqual([
+			'Courses',
+			'Decks',
+			'Grammar',
+			'Journal',
+			'Mistake notebook'
+		]);
 		expect(tiles.at(-1)?.getAttribute('href')).toBe('/notebook');
 	});
 
@@ -47,7 +56,10 @@ describe('/study', () => {
 		const ctx = mount();
 		const pond = document.querySelector('.pond') as HTMLElement;
 		expect(pond.getAttribute('aria-hidden')).toBe('true');
-		expect(screen.getByRole('list', { name: 'Ways to study' }).compareDocumentPosition(pond) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(
+			screen.getByRole('list', { name: 'Ways to study' }).compareDocumentPosition(pond) &
+				Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
 		expect(pond.querySelector('.koi-field')).not.toBeNull();
 		cleanup();
 		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, koi: false });

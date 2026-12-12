@@ -17,14 +17,18 @@ describe('SharedDeckDetail', () => {
 	beforeEach(() => vi.mocked(api.getSharedDeck).mockReset());
 
 	it('a deck that is gone is not found', async () => {
-		vi.mocked(api.getSharedDeck).mockRejectedValueOnce(new ApiError(404, JSON.stringify({ error: 'not_found', message: 'gone' })));
+		vi.mocked(api.getSharedDeck).mockRejectedValueOnce(
+			new ApiError(404, JSON.stringify({ error: 'not_found', message: 'gone' }))
+		);
 		render(SharedDeckDetail, { id: 9 });
 		expect(await screen.findByRole('heading', { level: 2, name: 'This isn’t here any more' })).toBeTruthy();
 		expect(api.getSharedDeck).toHaveBeenCalledWith(9);
 	});
 
 	it('a failure is announced and Try again loads again', async () => {
-		vi.mocked(api.getSharedDeck).mockRejectedValueOnce(new ApiError(500, 'boom')).mockReturnValueOnce(new Promise(() => {}));
+		vi.mocked(api.getSharedDeck)
+			.mockRejectedValueOnce(new ApiError(500, 'boom'))
+			.mockReturnValueOnce(new Promise(() => {}));
 		render(SharedDeckDetail, { id: 9 });
 		expect((await screen.findByRole('alert')).textContent).toContain('Couldn’t load this');
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));

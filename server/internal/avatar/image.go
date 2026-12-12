@@ -175,7 +175,7 @@ func Normalize(ctx context.Context, data []byte) (Images, error) {
 	// Halve the square (a 2×2 average each time) while it is at least twice
 	// the large size, so CatmullRom, whose buffer is the target's width times
 	// the source's height, works on at most about 512 px.
-	var from image.Image = src
+	from := src
 	fromRect := square
 	for fromRect.Dx() >= 2*LargeSize {
 		half := image.NewRGBA(image.Rect(0, 0, fromRect.Dx()/2, fromRect.Dy()/2))

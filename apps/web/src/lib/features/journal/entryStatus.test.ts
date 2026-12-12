@@ -6,13 +6,26 @@ import { textHash } from './textHash';
 import type { Annotation, Review } from './types';
 
 const note = (kind?: Annotation['kind']): Annotation =>
-	({ id: 'n', quote: 'x', prefix: '', suffix: '', correction: 'y', explanation: '', category: '', kind }) as Annotation;
-const review = (text: string, annotations: Annotation[]): Review => ({ textHash: textHash(text), annotations }) as Review;
+	({
+		id: 'n',
+		quote: 'x',
+		prefix: '',
+		suffix: '',
+		correction: 'y',
+		explanation: '',
+		category: '',
+		kind
+	}) as Annotation;
+const review = (text: string, annotations: Annotation[]): Review =>
+	({ textHash: textHash(text), annotations }) as Review;
 const entry = (text: string) => ({ text });
 
 describe('reviewSummary', () => {
 	it('counts the mistakes (a legacy note without a kind is one), not the suggestions', () => {
-		expect(reviewSummary(review('a', [note('mistake'), note(), note('suggestion')]))).toEqual({ textHash: textHash('a'), mistakes: 2 });
+		expect(reviewSummary(review('a', [note('mistake'), note(), note('suggestion')]))).toEqual({
+			textHash: textHash('a'),
+			mistakes: 2
+		});
 	});
 });
 
@@ -26,8 +39,13 @@ describe('entryStatus', () => {
 	});
 
 	it('n corrections, all correct, changed since the review', () => {
-		expect(entryStatus(entry('a'), reviewSummary(review('a', [note('mistake'), note('mistake')])))).toEqual({ kind: 'corrections', count: 2 });
-		expect(entryStatus(entry('a'), reviewSummary(review('a', [note('suggestion')])))).toEqual({ kind: 'allCorrect' });
+		expect(entryStatus(entry('a'), reviewSummary(review('a', [note('mistake'), note('mistake')])))).toEqual({
+			kind: 'corrections',
+			count: 2
+		});
+		expect(entryStatus(entry('a'), reviewSummary(review('a', [note('suggestion')])))).toEqual({
+			kind: 'allCorrect'
+		});
 		expect(entryStatus(entry('ab'), reviewSummary(review('a', [note('mistake')])))).toEqual({ kind: 'changed' });
 	});
 

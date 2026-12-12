@@ -41,10 +41,7 @@ const base = { language: 'ja', newEntryIds: [1, 2], online: true, seed: 5 };
 describe('sessionNewKey', () => {
 	it('decks: the decks’ common frequency order loads ranks for the new entries only', async () => {
 		const d = deps();
-		const r = await sessionNewKey(
-			{ ...base, mode: 'decks', order: 'deck', deckOrders: [{ by: 'frequency' }] },
-			d
-		);
+		const r = await sessionNewKey({ ...base, mode: 'decks', order: 'deck', deckOrders: [{ by: 'frequency' }] }, d);
 		expect(r.note).toBeNull();
 		expect(r.key?.(2)).toBe(20);
 		expect(d.ranks).toHaveBeenCalledWith('ja', [1, 2]);
@@ -99,17 +96,12 @@ describe('sessionNewKey', () => {
 
 	it('levels: level order unless frequency on a word scheme', async () => {
 		const d = deps();
-		expect(
-			await sessionNewKey({ ...base, mode: 'levels', order: 'deck', levelUnit: 'word' }, d)
-		).toEqual({
+		expect(await sessionNewKey({ ...base, mode: 'levels', order: 'deck', levelUnit: 'word' }, d)).toEqual({
 			key: null,
 			note: null
 		});
 		expect(
-			await sessionNewKey(
-				{ ...base, mode: 'levels', order: { by: 'frequency' }, levelUnit: 'character' },
-				d
-			)
+			await sessionNewKey({ ...base, mode: 'levels', order: { by: 'frequency' }, levelUnit: 'character' }, d)
 		).toEqual({ key: null, note: null });
 		const words = await sessionNewKey(
 			{ ...base, mode: 'levels', order: { by: 'frequency' }, levelUnit: 'word' },
@@ -159,9 +151,7 @@ describe('candidateNewEntries', () => {
 
 	it('decks: the entries of never-reviewed cards in the selected decks', () => {
 		const cards = [card('a', 1), card('b', 2), card('c', 3, ['other']), card('d', 4)];
-		expect(candidateNewEntries({ cards, reviews: [reviewed('b')], deckIds: ['general'] })).toEqual([
-			1, 4
-		]);
+		expect(candidateNewEntries({ cards, reviews: [reviewed('b')], deckIds: ['general'] })).toEqual([1, 4]);
 	});
 
 	it('levels: level entries without a reviewed card of every selected kind', () => {
@@ -188,7 +178,9 @@ describe('candidateNewEntries', () => {
 
 describe('deckOrdersOf', () => {
 	it('takes the orders of the selected decks that still exist', () => {
-		const settings = { general: { deckId: 'general', cardTypes: [], newOrder: { by: 'frequency' as const }, extra: {} } };
+		const settings = {
+			general: { deckId: 'general', cardTypes: [], newOrder: { by: 'frequency' as const }, extra: {} }
+		};
 		expect(deckOrdersOf(['general', 'gone'], [{ id: 'd1' }], settings)).toEqual([{ by: 'frequency' }]);
 		expect(deckOrdersOf(['general', 'd1'], [{ id: 'd1' }], settings)).toEqual([{ by: 'frequency' }, null]);
 		expect(deckOrdersOf(['gone'], [], undefined)).toEqual([]);

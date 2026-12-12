@@ -29,11 +29,18 @@
 			.join(' · ');
 	}
 
-	const emptyTitle = (tab: string): string => (tab === 'finished' ? t('challenges.list.noneFinished') : t('challenges.list.none'));
+	const emptyTitle = (tab: string): string =>
+		tab === 'finished' ? t('challenges.list.noneFinished') : t('challenges.list.none');
 
 	function when(c: Challenge): string {
 		const s = stateOn(c, today);
-		return s === 'upcoming' ? t('challenges.state.upcoming') : s === 'ended' ? (c.me?.met ? t('challenges.card.done') : t('challenges.card.ended')) : leftText(c.end, today);
+		return s === 'upcoming'
+			? t('challenges.state.upcoming')
+			: s === 'ended'
+				? c.me?.met
+					? t('challenges.card.done')
+					: t('challenges.card.ended')
+				: leftText(c.end, today);
 	}
 </script>
 
@@ -41,10 +48,14 @@
 	<PageHead title={t('challenges.title')} back="/community" />
 	<LoadState resource={view} errorText={loadErrorText}>
 		{#snippet children(v)}
-			<Tabs label={t('challenges.title')} tabs={[
-				{ id: 'running', label: t('challenges.tab.running', { count: parts.running.length }) },
-				{ id: 'finished', label: t('challenges.tab.finished') }
-			]} bind:selected={tab}>
+			<Tabs
+				label={t('challenges.title')}
+				tabs={[
+					{ id: 'running', label: t('challenges.tab.running', { count: parts.running.length }) },
+					{ id: 'finished', label: t('challenges.tab.finished') }
+				]}
+				bind:selected={tab}
+			>
 				{#snippet panel(which)}
 					{@const list = which === 'running' ? parts.running : parts.finished}
 					<div class="panel">
@@ -58,7 +69,11 @@
 			</Tabs>
 			{#if creatable.length > 0}
 				<Button icon="add" onclick={() => (starting = true)}>{t('challenges.create.title')}</Button>
-				<ChallengeNew bind:open={starting} groups={creatable} oncreated={(id) => void goto(`/challenges/${id}`)} />
+				<ChallengeNew
+					bind:open={starting}
+					groups={creatable}
+					oncreated={(id) => void goto(`/challenges/${id}`)}
+				/>
 			{/if}
 			<p class="quiet">{t('challenges.list.how')}</p>
 			{#if v.groups.length === 0}<p class="quiet">{t('challenges.list.noGroups')}</p>{/if}

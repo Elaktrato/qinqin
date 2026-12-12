@@ -32,7 +32,10 @@ export async function listDrafts(workspaceId: number): Promise<Draft[]> {
 
 /** One AI call: new prompts at a level, replacing the workspace's drafts. */
 export async function generateDrafts(workspaceId: number, level: string, signal?: AbortSignal): Promise<Draft[]> {
-	const v = await api<{ drafts?: unknown }>(`/api/translation/prompts/ai${q(workspaceId)}`, { body: { level }, signal });
+	const v = await api<{ drafts?: unknown }>(`/api/translation/prompts/ai${q(workspaceId)}`, {
+		body: { level },
+		signal
+	});
 	return list(v?.drafts, parseDraft);
 }
 
@@ -52,7 +55,9 @@ export async function getExercise(workspaceId: number, id: string): Promise<Exer
 
 export async function deleteExercise(workspaceId: number, id: string): Promise<void> {
 	try {
-		await api<unknown>(`/api/translation/exercises/${encodeURIComponent(id)}${q(workspaceId)}`, { method: 'DELETE' });
+		await api<unknown>(`/api/translation/exercises/${encodeURIComponent(id)}${q(workspaceId)}`, {
+			method: 'DELETE'
+		});
 	} catch (err) {
 		if (!(err instanceof ApiError && err.status === 404)) throw err;
 	}

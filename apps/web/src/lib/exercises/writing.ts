@@ -1,7 +1,7 @@
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
 // Script=Han also admits 々 〆 〇; usableChars drops them (no stroke files).
-const HAN =/^\p{Script=Han}$/u;
+const HAN = /^\p{Script=Han}$/u;
 
 export function isHan(ch: string): boolean {
 	return HAN.test(ch);
@@ -33,10 +33,7 @@ export function suggestWritingGrade(outcomes: CharOutcome[]): ReviewGrade {
 }
 
 /** Writable characters for which stroke data is available. */
-export async function usableChars(
-	written: string,
-	load: (ch: string) => Promise<unknown | null>
-): Promise<string[]> {
+export async function usableChars(written: string, load: (ch: string) => Promise<unknown | null>): Promise<string[]> {
 	const chars = writableChars(written);
 	const data = await Promise.all(chars.map((ch) => load(ch)));
 	return chars.filter((_, i) => data[i] !== null);

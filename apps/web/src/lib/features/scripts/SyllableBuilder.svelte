@@ -27,9 +27,9 @@
 		<li><span class="visually-hidden">{t('scripts.build.initial')}: </span>{initial}</li>
 		<li><span class="visually-hidden">{t('scripts.build.vowel')}: </span>{medial}</li>
 		<li class:empty={final === ''}>
-			<span class="visually-hidden">{t('scripts.build.final')}: </span>{final === '' ? '' : final}{#if final === ''}<span class="visually-hidden"
-					>{t('scripts.build.finalNone')}</span
-				>{/if}
+			<span class="visually-hidden">{t('scripts.build.final')}: </span>{final === ''
+				? ''
+				: final}{#if final === ''}<span class="visually-hidden">{t('scripts.build.finalNone')}</span>{/if}
 		</li>
 	</ol>
 	<span class="equals" aria-hidden="true">=</span>

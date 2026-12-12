@@ -339,7 +339,6 @@
 	</p>
 
 	<Section title={t('sources.dictionaries.title')} headingId="sources-dictionaries">
-
 		{#if loading}
 			<p>{t('sources.dictionaries.loading')}</p>
 		{:else if error}
@@ -363,7 +362,6 @@
 	</Section>
 
 	<Section title={t('sources.frequency.title')} headingId="sources-frequency">
-
 		{#if frequencyLoading}
 			<p>{t('sources.frequency.loading')}</p>
 		{:else if frequencyError}
@@ -488,7 +486,12 @@
 				<p class="error" role="alert">{strokesError}</p>
 				<Button onclick={loadStrokes}>{t('sources.retry')}</Button>
 			{:else}
-				<PackTableView table={strokes.table} labelledBy="sources-strokes" licenseHref={strokes.licenseHref} licenseReload />
+				<PackTableView
+					table={strokes.table}
+					labelledBy="sources-strokes"
+					licenseHref={strokes.licenseHref}
+					licenseReload
+				/>
 				<PackNotes table={strokes.table} />
 			{/if}
 			<p class="notice">
@@ -503,11 +506,16 @@
 				<p class="error" role="alert">{imagesError}</p>
 				<Button onclick={loadImages}>{t('sources.retry')}</Button>
 			{:else}
-				<PackTableView table={images.table} labelledBy="sources-images" licenseHref={images.licenseHref} licenseRel="noopener">
+				<PackTableView
+					table={images.table}
+					labelledBy="sources-images"
+					licenseHref={images.licenseHref}
+					licenseRel="noopener"
+				>
 					{#snippet cells(row: PackRow)}
-						<td title={(images.languages[row.key] ?? []).join(', ')}
-							>{(images.languages[row.key] ?? []).map((code) => languageLabel(code)).join(', ')}</td
-						>
+						<td title={(images.languages[row.key] ?? []).join(', ')}>
+							{(images.languages[row.key] ?? []).map((code) => languageLabel(code)).join(', ')}
+						</td>
 					{/snippet}
 				</PackTableView>
 				<PackNotes table={images.table} />
@@ -524,7 +532,12 @@
 				<p class="error" role="alert">{fontsError}</p>
 				<Button onclick={loadFonts}>{t('sources.retry')}</Button>
 			{:else}
-				<PackTableView table={fonts.table} labelledBy="sources-fonts" licenseHref={fonts.licenseHref} licenseRel="noreferrer" />
+				<PackTableView
+					table={fonts.table}
+					labelledBy="sources-fonts"
+					licenseHref={fonts.licenseHref}
+					licenseRel="noreferrer"
+				/>
 				{#each fonts.modified as line, i (i)}
 					<p>{line}</p>
 				{/each}
@@ -539,8 +552,12 @@
 
 	{#if audio}
 		<Section title={t('sources.audio.title')} headingId="sources-audio">
-
-			<PackTableView table={audio.table} labelledBy="sources-audio" licenseHref={audio.licenseHref} licenseRel="noopener">
+			<PackTableView
+				table={audio.table}
+				labelledBy="sources-audio"
+				licenseHref={audio.licenseHref}
+				licenseRel="noopener"
+			>
 				{#snippet tailHead()}<th scope="col">{t('sources.col.credits')}</th>{/snippet}
 				{#snippet tailCell(row: PackRow)}
 					<td>
@@ -570,14 +587,15 @@
 		{:else if speech.offered}
 			<PackTableView table={speech.table} labelledBy="sources-speech" notes={false} />
 		{:else}
-			{#if !speechSignedIn}<p>{t('sources.speech.signedOut')}</p>{:else if speechStatus !== null}<p>{t('sources.speech.none')}</p>{/if}
+			{#if !speechSignedIn}<p>{t('sources.speech.signedOut')}</p>{:else if speechStatus !== null}<p>
+					{t('sources.speech.none')}
+				</p>{/if}
 		{/if}
 		<h3 class="feature-name" id="sources-speech-credits">{t('sources.speech.engine.title')}</h3>
 		<CreditList credits={speech.credits} level="h4" labelledBy="sources-speech-credits" />
 	</Section>
 
 	<Section title={t('sources.levels.title')} headingId="sources-levels">
-
 		{#if schemesLoading}
 			<p>{t('sources.levels.loading')}</p>
 		{:else if schemesError}
@@ -596,7 +614,6 @@
 	</Section>
 
 	<Section title={t('sources.grammar.title')} headingId="sources-grammar">
-
 		{#if grammarLoading}
 			<p>{t('sources.grammar.loading')}</p>
 		{:else if grammarError}
@@ -619,7 +636,11 @@
 			<p class="lede">{t('sources.features.lede')}</p>
 			{#each features as feature (feature.id)}
 				<h3 class="feature-name">{feature.name}</h3>
-				<CreditList credits={feature.credits} level="h4" label={t('sources.features.sources', { name: feature.name })} />
+				<CreditList
+					credits={feature.credits}
+					level="h4"
+					label={t('sources.features.sources', { name: feature.name })}
+				/>
 			{/each}
 		</Section>
 	{/if}

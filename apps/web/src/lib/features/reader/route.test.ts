@@ -68,9 +68,7 @@ describe('hrefs', () => {
 
 describe('safeHttpUrl', () => {
 	it('keeps http and https URLs', () => {
-		expect(safeHttpUrl('https://www.aozora.gr.jp/cards/1.html')).toBe(
-			'https://www.aozora.gr.jp/cards/1.html'
-		);
+		expect(safeHttpUrl('https://www.aozora.gr.jp/cards/1.html')).toBe('https://www.aozora.gr.jp/cards/1.html');
 		expect(safeHttpUrl('http://example.org/')).toBe('http://example.org/');
 	});
 

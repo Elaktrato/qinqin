@@ -6,7 +6,10 @@ export interface BadgeQualifier {
 	spoken: string;
 }
 
-const approximate = (): BadgeQualifier => ({ shown: t('entry.badges.approxShown'), spoken: t('entry.badges.approxSpoken') });
+const approximate = (): BadgeQualifier => ({
+	shown: t('entry.badges.approxShown'),
+	spoken: t('entry.badges.approxSpoken')
+});
 
 /**
  * badgeSchemeParts is a scheme name as the muted qualifier of a level badge

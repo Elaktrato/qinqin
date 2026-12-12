@@ -52,62 +52,70 @@
 
 {#if builtin.length + custom.length > 0}
 	<Section title={t('settings.ai.add.title')}>
-	<form class="addform" onsubmit={submit} autocomplete="off">
-		<Select
-			label={t('settings.ai.add.provider')}
-			value={selectedId}
-			onchange={choose}
-			options={[{ value: '', label: t('settings.ai.add.choose') }]}
-			groups={[
-				{ label: t('settings.ai.add.builtIn'), options: builtin.map((p) => ({ value: p.id, label: p.name })) },
-				{ label: t('settings.ai.add.byAdmin'), options: custom.map((p) => ({ value: p.id, label: p.name })) }
-			].filter((group) => group.options.length > 0)}
-		/>
+		<form class="addform" onsubmit={submit} autocomplete="off">
+			<Select
+				label={t('settings.ai.add.provider')}
+				value={selectedId}
+				onchange={choose}
+				options={[{ value: '', label: t('settings.ai.add.choose') }]}
+				groups={[
+					{
+						label: t('settings.ai.add.builtIn'),
+						options: builtin.map((p) => ({ value: p.id, label: p.name }))
+					},
+					{
+						label: t('settings.ai.add.byAdmin'),
+						options: custom.map((p) => ({ value: p.id, label: p.name }))
+					}
+				].filter((group) => group.options.length > 0)}
+			/>
 
-		{#if provider}
-			<p class="privacy" data-testid="privacy-note" aria-live="polite">{privacyNote(provider.name)}</p>
-			{#if provider.custom && provider.host}
-				<p class="admin-line">{t('settings.ai.adminLine', { host: provider.host })}</p>
+			{#if provider}
+				<p class="privacy" data-testid="privacy-note" aria-live="polite">{privacyNote(provider.name)}</p>
+				{#if provider.custom && provider.host}
+					<p class="admin-line">{t('settings.ai.adminLine', { host: provider.host })}</p>
+				{/if}
+				<!-- An API key, not a login: keep password managers from filling the account password. -->
+				<Field
+					label={t('settings.ai.add.apiKey')}
+					type="password"
+					autocomplete="new-password"
+					data-1p-ignore
+					data-lpignore="true"
+					data-bwignore
+					data-form-type="other"
+					autocapitalize="off"
+					spellcheck="false"
+					bind:value={key}
+					aria-describedby={needsKey ? undefined : 'key-optional'}
+				/>
+				{#if !needsKey}
+					<p id="key-optional" class="hint">{t('settings.ai.add.keyOptional')}</p>
+				{/if}
+				{#if provider.keyUrl}
+					<p class="hint">
+						<a href={provider.keyUrl} target="_blank" rel="noopener noreferrer">
+							{t('settings.ai.add.getKey', { name: provider.name })}
+						</a>
+					</p>
+				{/if}
+				<Field
+					label={t('settings.ai.add.model')}
+					list="ai-add-models"
+					bind:value={model}
+					autocomplete="off"
+					spellcheck="false"
+				/>
+				<datalist id="ai-add-models">
+					{#each modelSuggestions(provider) as m (m.id)}<option value={m.id}>{m.label}</option>{/each}
+				</datalist>
+				<div class="actions">
+					<Button type="submit" variant="primary" disabled={!canSave}>
+						{working ? t('settings.ai.add.working') : t('common.action.save')}
+					</Button>
+				</div>
 			{/if}
-			<!-- An API key, not a login: keep password managers from filling the account password. -->
-			<Field
-				label={t('settings.ai.add.apiKey')}
-				type="password"
-				autocomplete="new-password"
-				data-1p-ignore
-				data-lpignore="true"
-				data-bwignore
-				data-form-type="other"
-				autocapitalize="off"
-				spellcheck="false"
-				bind:value={key}
-				aria-describedby={needsKey ? undefined : 'key-optional'}
-			/>
-			{#if !needsKey}
-				<p id="key-optional" class="hint">{t('settings.ai.add.keyOptional')}</p>
-			{/if}
-			{#if provider.keyUrl}
-				<p class="hint">
-					<a href={provider.keyUrl} target="_blank" rel="noopener noreferrer">{t('settings.ai.add.getKey', { name: provider.name })}</a>
-				</p>
-			{/if}
-			<Field
-				label={t('settings.ai.add.model')}
-				list="ai-add-models"
-				bind:value={model}
-				autocomplete="off"
-				spellcheck="false"
-			/>
-			<datalist id="ai-add-models">
-				{#each modelSuggestions(provider) as m (m.id)}<option value={m.id}>{m.label}</option>{/each}
-			</datalist>
-			<div class="actions">
-				<Button type="submit" variant="primary" disabled={!canSave}
-					>{working ? t('settings.ai.add.working') : t('common.action.save')}</Button
-				>
-			</div>
-		{/if}
-	</form>
+		</form>
 	</Section>
 {/if}
 

@@ -105,7 +105,9 @@
 	const firstStudyDay = $derived(series.find((d) => !d.vacation) ?? null);
 	const hasCards = $derived(
 		loaded !== null &&
-			loaded.data.cards.some((card) => !isSuspended(card) && card.deckIds.some((id) => existingDecks.includes(id)))
+			loaded.data.cards.some(
+				(card) => !isSuspended(card) && card.deckIds.some((id) => existingDecks.includes(id))
+			)
 	);
 
 	const status = $derived<WidgetStatus>(
@@ -136,7 +138,9 @@
 	}
 
 	function dayText(day: ForecastDay, label: string): string {
-		return day.vacation ? t('stats.forecast.dayVacation', { day: label }) : t('stats.forecast.dayTitle', { day: label, count: totalOf(day) });
+		return day.vacation
+			? t('stats.forecast.dayVacation', { day: label })
+			: t('stats.forecast.dayTitle', { day: label, count: totalOf(day) });
 	}
 
 	function share(n: number): string {

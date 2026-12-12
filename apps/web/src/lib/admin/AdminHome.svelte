@@ -44,7 +44,9 @@
 				<Stat value={d.storage ? formatSize(d.storage.totalBytes) : '–'} label={t('admin.home.stat.storage')} />
 				<Stat value={formatNumber(d.queues.openReports)} label={t('admin.home.stat.reports')} />
 			</div>
-			<p class="more"><Button variant="plain" href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</Button></p>
+			<p class="more">
+				<Button variant="plain" href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</Button>
+			</p>
 		{:else if dashboard.phase === 'loading'}
 			<Skeleton shape="text" count={1} />
 		{:else}
@@ -58,7 +60,13 @@
 			<ul class="tiles">
 				{#each group.tiles as tile (tile.id)}
 					<li>
-						<IconTile label={tile.label} href={tile.href} icon={tile.icon} badge={tile.badge} badgeLabel={tile.badgeLabel} />
+						<IconTile
+							label={tile.label}
+							href={tile.href}
+							icon={tile.icon}
+							badge={tile.badge}
+							badgeLabel={tile.badgeLabel}
+						/>
 					</li>
 				{/each}
 			</ul>

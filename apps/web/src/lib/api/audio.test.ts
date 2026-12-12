@@ -51,7 +51,11 @@ describe('audio api client', () => {
 		const ids = Array.from({ length: 450 }, (_, i) => i + 1);
 		const out = await resolveAudio(cache, ids);
 		expect(fetch).toHaveBeenCalledTimes(3);
-		const sizes = vi.mocked(fetch).mock.calls.map(([, init]) => (JSON.parse(String((init as RequestInit).body)) as { entryIds: number[] }).entryIds.length);
+		const sizes = vi
+			.mocked(fetch)
+			.mock.calls.map(
+				([, init]) => (JSON.parse(String((init as RequestInit).body)) as { entryIds: number[] }).entryIds.length
+			);
 		expect(sizes).toEqual([200, 200, 50]);
 		expect(Object.keys(out)).toHaveLength(450);
 		expect(out['1'].terms[0].url).toContain('c1');

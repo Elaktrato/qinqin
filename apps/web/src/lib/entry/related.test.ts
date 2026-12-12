@@ -15,8 +15,28 @@ const entry = {
 	sentences: [],
 	senses: [],
 	senseGroups: [
-		{ dictionaryId: 1, dictionaryName: 'J', packId: 'j', license: 'x', attribution: 'x', pos: [], tags: [], glosses: [], xrefs: ['為さる', 'する・為る'] },
-		{ dictionaryId: 2, dictionaryName: 'K', packId: 'k', license: 'x', attribution: 'x', pos: [], tags: [], glosses: [], xrefs: ['為さる', ''] }
+		{
+			dictionaryId: 1,
+			dictionaryName: 'J',
+			packId: 'j',
+			license: 'x',
+			attribution: 'x',
+			pos: [],
+			tags: [],
+			glosses: [],
+			xrefs: ['為さる', 'する・為る']
+		},
+		{
+			dictionaryId: 2,
+			dictionaryName: 'K',
+			packId: 'k',
+			license: 'x',
+			attribution: 'x',
+			pos: [],
+			tags: [],
+			glosses: [],
+			xrefs: ['為さる', '']
+		}
 	]
 } as unknown as Entry;
 

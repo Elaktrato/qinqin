@@ -102,7 +102,12 @@ export function joinSentences(parts: readonly string[]): string {
 	return out;
 }
 
-const NO_COUNTS: DayCounts = { newDone: new Map(), reviewDone: new Map(), reviewedToday: new Set(), firstDay: new Map() };
+const NO_COUNTS: DayCounts = {
+	newDone: new Map(),
+	reviewDone: new Map(),
+	reviewedToday: new Set(),
+	firstDay: new Map()
+};
 
 /**
  * forecastDays is the rule of docs/contracts/stats/forecast.json: one entry
@@ -121,7 +126,15 @@ export function forecastDays(input: ForecastInput): Forecast {
 	for (let i = 0; i < count; i++) {
 		const date = addDays(today, i);
 		index.set(date, i);
-		days.push({ day: date, today: i === 0, vacation: isVacationDay(vacation, date), learning: 0, young: 0, mature: 0, fresh: 0 });
+		days.push({
+			day: date,
+			today: i === 0,
+			vacation: isVacationDay(vacation, date),
+			learning: 0,
+			young: 0,
+			mature: 0,
+			fresh: 0
+		});
 	}
 	if (count === 0) return { days, overdue: 0 };
 	const last = days[count - 1].day;

@@ -97,14 +97,24 @@
 				{#each list as d (d.id)}
 					<Row
 						label={d.name}
-						sub={[`${languageLabel(d.language)} · ${formatSize(d.bytes)}`, d.attribution ? t('packs.scoped.credit', { attribution: d.attribution, license: d.license }) : '']
+						sub={[
+							`${languageLabel(d.language)} · ${formatSize(d.bytes)}`,
+							d.attribution
+								? t('packs.scoped.credit', { attribution: d.attribution, license: d.license })
+								: ''
+						]
 							.filter(Boolean)
 							.join(' · ')}
 					>
 						{#snippet trail()}
-							<Button variant="plain" tone="danger" disabled={busy} onclick={() => ((confirming = d), (removeError = ''))}
-								>{t('packs.scoped.remove')}</Button
+							<Button
+								variant="plain"
+								tone="danger"
+								disabled={busy}
+								onclick={() => ((confirming = d), (removeError = ''))}
 							>
+								{t('packs.scoped.remove')}
+							</Button>
 						{/snippet}
 					</Row>
 				{/each}
@@ -134,9 +144,16 @@
 				label={t('packs.upload.language')}
 				bind:value={language}
 				disabled={busy}
-				options={[{ value: '', label: t('packs.upload.languageFromFile') }, ...languages.map((code) => ({ value: code, label: languageLabel(code) }))]}
+				options={[
+					{ value: '', label: t('packs.upload.languageFromFile') },
+					...languages.map((code) => ({ value: code, label: languageLabel(code) }))
+				]}
 			/>
-			<div><Button type="submit" variant="filled" busy={busy} disabled={!file}>{busy ? t('packs.scoped.adding') : t('packs.scoped.add')}</Button></div>
+			<div>
+				<Button type="submit" variant="filled" {busy} disabled={!file}>
+					{busy ? t('packs.scoped.adding') : t('packs.scoped.add')}
+				</Button>
+			</div>
 		</form>
 	{:else if groupId === undefined}
 		<p class="hint" data-testid="scoped-dictionaries-denied">{t('packs.scoped.denied')}</p>
@@ -148,7 +165,7 @@
 	title={t('settings.dictionary.removeTitle', { name: confirming?.name ?? '' })}
 	text={t('settings.dictionary.removeText')}
 	confirmLabel={t('packs.scoped.removeConfirm')}
-	busy={busy}
+	{busy}
 	error={removeError}
 	oncancel={() => (confirming = null)}
 	onconfirm={() => confirming && void remove(confirming.id)}

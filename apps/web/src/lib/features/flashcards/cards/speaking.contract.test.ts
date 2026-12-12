@@ -25,7 +25,12 @@ describe('speaking cards (docs/contracts/cards/speaking.json)', () => {
 	}
 
 	it('the pinyin the tones are judged against is the first clean toned reading', () => {
-		expect(speakingPinyin([{ type: 'pinyin', value: 'zhong1' }, { type: 'pinyin', value: 'zhōng' }])).toBe('zhōng');
+		expect(
+			speakingPinyin([
+				{ type: 'pinyin', value: 'zhong1' },
+				{ type: 'pinyin', value: 'zhōng' }
+			])
+		).toBe('zhōng');
 		expect(speakingPinyin([{ type: 'kana', value: 'はし' }])).toBeNull();
 	});
 });

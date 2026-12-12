@@ -19,11 +19,7 @@ export interface Fit {
  * only items on or after that UTC day count, but every card is still
  * replayed from its first review.
  */
-export function evaluate(
-	w: readonly number[],
-	data: Dataset,
-	opts: { sinceDay?: number } = {}
-): Fit {
+export function evaluate(w: readonly number[], data: Dataset, opts: { sinceDay?: number } = {}): Fit {
 	const sumR = new Float64Array(BINS);
 	const sumY = new Float64Array(BINS);
 	const count = new Float64Array(BINS);

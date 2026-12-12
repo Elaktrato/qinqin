@@ -59,7 +59,13 @@ describe('ImportPanel (#69)', () => {
 
 		await fireEvent.input(screen.getByLabelText('Text'), { target: { value: '前言\n第一章 出发\n他走了。' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-		expect(previewImport).toHaveBeenCalledWith({ kind: 'paste', workspaceId: 3, text: '前言\n第一章 出发\n他走了。', file: undefined, url: '' });
+		expect(previewImport).toHaveBeenCalledWith({
+			kind: 'paste',
+			workspaceId: 3,
+			text: '前言\n第一章 出发\n他走了。',
+			file: undefined,
+			url: ''
+		});
 
 		const heading = await screen.findByRole('heading', { name: 'Check and import' });
 		expect(document.activeElement).toBe(heading);
@@ -77,7 +83,9 @@ describe('ImportPanel (#69)', () => {
 
 		await fireEvent.input(title, { target: { value: '我的文章' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Import' }));
-		expect(importText).toHaveBeenCalledWith(expect.objectContaining({ kind: 'paste', workspaceId: 3, title: '我的文章' }));
+		expect(importText).toHaveBeenCalledWith(
+			expect.objectContaining({ kind: 'paste', workspaceId: 3, title: '我的文章' })
+		);
 		const link = await screen.findByRole('link', { name: 'Start reading' });
 		expect(link.getAttribute('href')).toBe('/reader/book/42/0');
 		expect(screen.getByRole('status').textContent).toContain('Added "我的文章".');
@@ -94,7 +102,9 @@ describe('ImportPanel (#69)', () => {
 	});
 
 	it('a web address: refused addresses never leave the page, the server refusal shows its sentence', async () => {
-		vi.mocked(previewImport).mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'url_blocked', message: 'x' })));
+		vi.mocked(previewImport).mockRejectedValue(
+			new ApiError(422, JSON.stringify({ error: 'url_blocked', message: 'x' }))
+		);
 		setup();
 		await fireEvent.click(screen.getByRole('tab', { name: 'Web address' }));
 		const field = screen.getByLabelText('Address of the article (URL)');
@@ -108,7 +118,15 @@ describe('ImportPanel (#69)', () => {
 	});
 
 	it('a file: chosen through the button, its name shown, too large refused before sending', async () => {
-		vi.mocked(previewImport).mockResolvedValue(preview({ format: 'srt', encoding: 'GB18030', source: 'subtitles', chapterCount: 1, chapters: [{ title: '0:00:00', paragraphs: 12 }] }));
+		vi.mocked(previewImport).mockResolvedValue(
+			preview({
+				format: 'srt',
+				encoding: 'GB18030',
+				source: 'subtitles',
+				chapterCount: 1,
+				chapters: [{ title: '0:00:00', paragraphs: 12 }]
+			})
+		);
 		setup();
 		await fireEvent.click(screen.getByRole('tab', { name: 'File' }));
 		const input = screen.getByLabelText('Text, epub or subtitle file (max 20 MB)') as HTMLInputElement;
@@ -131,7 +149,9 @@ describe('ImportPanel (#69)', () => {
 		setup();
 		await fireEvent.input(screen.getByLabelText('Text'), { target: { value: '私は学生です。' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-		expect((await screen.findByRole('alert')).textContent).toMatch(/This text is in Japanese, but this workspace is for Chinese/);
+		expect((await screen.findByRole('alert')).textContent).toMatch(
+			/This text is in Japanese, but this workspace is for Chinese/
+		);
 		expect((screen.getByRole('button', { name: 'Import' }) as HTMLButtonElement).disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('button', { name: 'Back' }));
 		expect((screen.getByLabelText('Text') as HTMLTextAreaElement).value).toBe('私は学生です。');

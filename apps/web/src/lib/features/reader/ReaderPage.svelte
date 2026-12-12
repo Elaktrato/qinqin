@@ -12,10 +12,14 @@
 	const route = $derived(parseRoute(rest));
 	// A saved sentence's link (#280): the word's place in the chapter.
 	const at = $derived(parseAt(page.url.searchParams.get('at')));
+	// The part of the document title before "Reader".
+	const viewTitle = $derived(
+		route.view === 'book' ? 'Book' : route.view === 'sources' ? 'Sources' : route.view === 'import' ? 'Import' : ''
+	);
 </script>
 
 <svelte:head>
-	<title>{pageTitle(route.view === 'book' ? 'Book' : route.view === 'sources' ? 'Sources' : route.view === 'import' ? 'Import' : '', 'Reader')}</title>
+	<title>{pageTitle(viewTitle, 'Reader')}</title>
 </svelte:head>
 
 {#if route.view === 'sources'}

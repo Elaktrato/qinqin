@@ -37,10 +37,12 @@ describe('the contract', () => {
 describe('providerLine', () => {
 	it('names the kind or the problem, never an address', () => {
 		expect(providerLine(status.provider)).toBe('Updates go through a Portainer stack webhook.');
-		expect(providerLine({ kind: 'manual', configured: false, allowPrivate: false })).toBe('Updates are applied by hand: the steps are below.');
-		expect(providerLine({ kind: 'watchtower', configured: false, problem: 'missing_token', allowPrivate: false })).toBe(
-			'An update provider is set but cannot be used (no token). Check the server’s environment variables.'
+		expect(providerLine({ kind: 'manual', configured: false, allowPrivate: false })).toBe(
+			'Updates are applied by hand: the steps are below.'
 		);
+		expect(
+			providerLine({ kind: 'watchtower', configured: false, problem: 'missing_token', allowPrivate: false })
+		).toBe('An update provider is set but cannot be used (no token). Check the server’s environment variables.');
 	});
 });
 
@@ -52,9 +54,9 @@ describe('backupLine', () => {
 		expect(backupLine({ lastAt: '2026-12-01T09:40:00Z', ageSeconds: 1200, fresh: true, maxAgeSeconds: 3600 })).toBe(
 			'Last server backup: 20 minutes ago.'
 		);
-		expect(backupLine({ lastAt: '2026-11-30T09:40:00Z', ageSeconds: 3 * 3600, fresh: false, maxAgeSeconds: 3600 })).toBe(
-			'Last server backup: 3 hours ago. An update needs one made within the last hour.'
-		);
+		expect(
+			backupLine({ lastAt: '2026-11-30T09:40:00Z', ageSeconds: 3 * 3600, fresh: false, maxAgeSeconds: 3600 })
+		).toBe('Last server backup: 3 hours ago. An update needs one made within the last hour.');
 	});
 });
 
@@ -74,12 +76,19 @@ describe('canSubmit', () => {
 
 describe('the image of the manual steps and of the way back', () => {
 	it('moves a pinned tag and keeps a moving one', () => {
-		expect(manualImage({ ...status, image: { ref: 'r:v0.9.0', repo: 'ghcr.io/elaktrato/qinqin', tag: 'v0.9.0', pinning: 'release' } })).toBe(
+		expect(
+			manualImage({
+				...status,
+				image: { ref: 'r:v0.9.0', repo: 'ghcr.io/elaktrato/qinqin', tag: 'v0.9.0', pinning: 'release' }
+			})
+		).toBe('ghcr.io/elaktrato/qinqin:v0.10.0');
+		expect(manualImage(status)).toBe('ghcr.io/elaktrato/qinqin:v0.10.0');
+		expect(manualImage({ ...status, image: { ref: '', repo: '', tag: '', pinning: 'unknown' } })).toBe(
 			'ghcr.io/elaktrato/qinqin:v0.10.0'
 		);
-		expect(manualImage(status)).toBe('ghcr.io/elaktrato/qinqin:v0.10.0');
-		expect(manualImage({ ...status, image: { ref: '', repo: '', tag: '', pinning: 'unknown' } })).toBe('ghcr.io/elaktrato/qinqin:v0.10.0');
-		expect(rollbackImage(status.attempts[0] as UpdateAttempt, status.image)).toBe('ghcr.io/elaktrato/qinqin:v0.8.0');
+		expect(rollbackImage(status.attempts[0] as UpdateAttempt, status.image)).toBe(
+			'ghcr.io/elaktrato/qinqin:v0.8.0'
+		);
 	});
 });
 
@@ -87,15 +96,21 @@ describe('attemptLine', () => {
 	it('says who updated from what to what and how it ended', () => {
 		const [done, refused] = status.attempts as UpdateAttempt[];
 		expect(attemptLine(done)).toMatch(/: 0\.8\.0 → 0\.9\.0, admin, now running 0\.9\.0$/);
-		expect(attemptLine(refused)).toMatch(/: 0\.8\.0 → 0\.9\.0, a deleted administrator, without a backup, refused: the provider refused the credentials$/);
+		expect(attemptLine(refused)).toMatch(
+			/: 0\.8\.0 → 0\.9\.0, a deleted administrator, without a backup, refused: the provider refused the credentials$/
+		);
 	});
 });
 
 describe('applyErrorText', () => {
 	it('words the refusals of the apply', () => {
-		expect(applyErrorText('provider_failed', { reason: 'unreachable' })).toBe('The update was not started: the provider could not be reached.');
+		expect(applyErrorText('provider_failed', { reason: 'unreachable' })).toBe(
+			'The update was not started: the provider could not be reached.'
+		);
 		expect(applyErrorText('update_unavailable', { reason: 'target_changed' })).toBe(blockedText('target_changed'));
-		expect(applyErrorText('backup_required', {})).toBe('Make a server backup first, or choose to update without one.');
+		expect(applyErrorText('backup_required', {})).toBe(
+			'Make a server backup first, or choose to update without one.'
+		);
 		expect(applyErrorText('wrong_password', {})).toBe('Your password is wrong.');
 		expect(applyErrorText(undefined, {})).toBe('Could not start the update.');
 	});
@@ -129,7 +144,13 @@ describe('waitForVersion', () => {
 
 	it('times out when the version never changes', async () => {
 		const c = clock();
-		const got = await waitForVersion({ from: '0.9.0', waitMs: 60_000, intervalMs: 5000, fetchVersion: async () => '0.9.0', ...c });
+		const got = await waitForVersion({
+			from: '0.9.0',
+			waitMs: 60_000,
+			intervalMs: 5000,
+			fetchVersion: async () => '0.9.0',
+			...c
+		});
 		expect(got).toEqual({ outcome: 'timeout' });
 		expect(c.now()).toBeGreaterThanOrEqual(60_000);
 	});
@@ -138,7 +159,14 @@ describe('waitForVersion', () => {
 		const c = clock();
 		const ac = new AbortController();
 		ac.abort();
-		const got = await waitForVersion({ from: '0.9.0', waitMs: 60_000, intervalMs: 5000, fetchVersion: async () => '0.9.0', ...c, signal: ac.signal });
+		const got = await waitForVersion({
+			from: '0.9.0',
+			waitMs: 60_000,
+			intervalMs: 5000,
+			fetchVersion: async () => '0.9.0',
+			...c,
+			signal: ac.signal
+		});
 		expect(got).toEqual({ outcome: 'aborted' });
 	});
 });

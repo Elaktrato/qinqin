@@ -52,7 +52,9 @@ describe('Senses with hidden dictionaries', () => {
 		hide([2]);
 		render(Senses, { props: { senses }, context: ctx.context });
 		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 from hidden dictionaries' }));
-		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Meanings · CEDICT' })));
+		await waitFor(() =>
+			expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Meanings · CEDICT' }))
+		);
 	});
 
 	it('does not leak the revealed state to another entry when keyed', async () => {
@@ -67,22 +69,31 @@ describe('Senses with hidden dictionaries', () => {
 
 describe('Senses licence', () => {
 	it('links a recognised licence to its text', () => {
-		render(Senses, { props: { senses: [{ ...sense(1, 'CEDICT', 'hello'), license: 'CC BY-SA 4.0' }] }, context: ctx.context });
+		render(Senses, {
+			props: { senses: [{ ...sense(1, 'CEDICT', 'hello'), license: 'CC BY-SA 4.0' }] },
+			context: ctx.context
+		});
 		const link = screen.getByRole('link', { name: 'CC BY-SA 4.0' });
 		expect(link.getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
 		expect(link.getAttribute('rel')).toContain('noopener');
 	});
 
 	it('keeps an unrecognised licence as plain text', () => {
-		render(Senses, { props: { senses: [{ ...sense(1, 'Test', 'hello'), license: 'Unicode License v3 (fixture)' }] }, context: ctx.context });
+		render(Senses, {
+			props: { senses: [{ ...sense(1, 'Test', 'hello'), license: 'Unicode License v3 (fixture)' }] },
+			context: ctx.context
+		});
 		expect(screen.getByText('Unicode License v3 (fixture)')).toBeTruthy();
 		expect(screen.queryByRole('link')).toBeNull();
 	});
 });
 
-
 describe('Senses as Meanings (#104)', () => {
-	const senses = [sense(1, 'CEDICT', 'diligent; industrious'), sense(1, 'CEDICT', 'diligence'), sense(2, 'Unihan', 'hard work')];
+	const senses = [
+		sense(1, 'CEDICT', 'diligent; industrious'),
+		sense(1, 'CEDICT', 'diligence'),
+		sense(2, 'Unihan', 'hard work')
+	];
 	const groups: SenseGroup[] = [
 		{
 			dictionaryId: 1,
@@ -146,9 +157,18 @@ describe('Senses in the person dictionary order (#361, set by #397)', () => {
 	});
 
 	it('shows the person’s own name for a dictionary (#397); another workspace keeps the pack’s name', () => {
-		const ws = { id: 1, language: 'zh', name: '', settings: { dictionaryNames: { '1': 'Everyday' } }, updatedAt: 't' };
+		const ws = {
+			id: 1,
+			language: 'zh',
+			name: '',
+			settings: { dictionaryNames: { '1': 'Everyday' } },
+			updatedAt: 't'
+		};
 		ctx.session.workspaces.set({ list: [ws], current: ws });
 		render(Senses, { props: { senses: [sense(1, 'CEDICT', 'a'), sense(2, 'Unihan', 'b')] }, context: ctx.context });
-		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['Meanings · Everyday', 'Meanings · Unihan']);
+		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([
+			'Meanings · Everyday',
+			'Meanings · Unihan'
+		]);
 	});
 });

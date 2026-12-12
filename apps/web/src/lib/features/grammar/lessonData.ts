@@ -29,10 +29,7 @@ export async function loadDisplayLesson(pack: string, id: string): Promise<Displ
 		// The converter could not load: show the text as the pack wrote it.
 		variant = 'original';
 	}
-	const lesson =
-		variant === 'original'
-			? view.lesson
-			: convertLesson(view.lesson, (s) => convertText(s, variant));
+	const lesson = variant === 'original' ? view.lesson : convertLesson(view.lesson, (s) => convertText(s, variant));
 	const textLang = studyLang(language, { variant }) ?? language;
 	return { view, lesson, textLang };
 }

@@ -21,7 +21,12 @@ const now = Date.parse('2026-12-02T10:00:00Z');
 
 describe('Announcements', () => {
 	it('loads on start, shows the banner order and follows the tab coming back', async () => {
-		let list = [item({ id: 1 }), item({ id: 2, severity: 'important', startsAt: '2026-12-01T00:00:00Z' }), item({ id: 3, dismissed: true }), item({ id: 4, active: false })];
+		let list = [
+			item({ id: 1 }),
+			item({ id: 2, severity: 'important', startsAt: '2026-12-01T00:00:00Z' }),
+			item({ id: 3, dismissed: true }),
+			item({ id: 4, active: false })
+		];
 		const api = fakeApi({ 'GET /api/announcements': () => ({ announcements: list }) });
 		const doc = fakeDocument();
 		const s = new Announcements({ api, now: () => now, alive: () => true, document: doc });

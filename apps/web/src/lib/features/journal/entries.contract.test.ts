@@ -42,6 +42,8 @@ describe('docs/contracts/journal/entries.json', () => {
 
 	it('cuts guidance at the documented length', () => {
 		const long = 'g'.repeat(fixture.limits.guidanceCodePoints + 5);
-		expect([...parseSettings({ guidance: long, explanationLanguage: 'en' }).guidance]).toHaveLength(fixture.limits.guidanceCodePoints);
+		expect([...parseSettings({ guidance: long, explanationLanguage: 'en' }).guidance]).toHaveLength(
+			fixture.limits.guidanceCodePoints
+		);
 	});
 });

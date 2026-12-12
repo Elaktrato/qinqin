@@ -18,7 +18,14 @@ function record(id: number, scope: DictionaryRecord['scope'], userId: number | n
 		license: 'CC0',
 		attribution: '',
 		notice: '',
-		active: { revision: 1, contentHash: 'sha256:x', formatVersion: 1, bytes: 1, items: 1, installedAt: '2026-12-07T00:00:00Z' },
+		active: {
+			revision: 1,
+			contentHash: 'sha256:x',
+			formatVersion: 1,
+			bytes: 1,
+			items: 1,
+			installedAt: '2026-12-07T00:00:00Z'
+		},
 		installing: null,
 		updateAvailable: null,
 		error: null,
@@ -35,8 +42,29 @@ async function seeded(factory: IDBFactory) {
 	const raw = await db.db();
 	await new Promise<void>((r) => {
 		const tx = raw.transaction(['entries', 'strokeFiles', 'strokes'], 'readwrite');
-		for (const d of [1, 2, 3]) tx.objectStore('entries').put({ dict: d, rev: 1, id: 10 + d, kind: 'word', pri: 0, uk: false, attrs: {}, forms: [], readings: [], formTexts: ['好'], plains: [], glossWords: [] });
-		tx.objectStore('strokeFiles').put({ language: 'zh', active: { revision: 1, contentHash: 'h', formatVersion: 1, bytes: 1, items: 1, installedAt: '' }, installing: null, updateAvailable: null, error: null, addedAt: '' });
+		for (const d of [1, 2, 3])
+			tx.objectStore('entries').put({
+				dict: d,
+				rev: 1,
+				id: 10 + d,
+				kind: 'word',
+				pri: 0,
+				uk: false,
+				attrs: {},
+				forms: [],
+				readings: [],
+				formTexts: ['好'],
+				plains: [],
+				glossWords: []
+			});
+		tx.objectStore('strokeFiles').put({
+			language: 'zh',
+			active: { revision: 1, contentHash: 'h', formatVersion: 1, bytes: 1, items: 1, installedAt: '' },
+			installing: null,
+			updateAvailable: null,
+			error: null,
+			addedAt: ''
+		});
 		tx.objectStore('strokes').put({ lang: 'zh', rev: 1, char: '好', data: { strokes: [] } });
 		tx.oncomplete = () => r();
 	});

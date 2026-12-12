@@ -24,6 +24,9 @@ export async function sendReminderTest(channel: TestChannel, api: typeof default
 		return { ok: true };
 	} catch (err) {
 		const code = err instanceof ApiError ? err.code : undefined;
-		return { ok: false, messageKey: (code !== undefined ? MESSAGES[code] : undefined) ?? 'settings.reminders.test.error.other' };
+		return {
+			ok: false,
+			messageKey: (code !== undefined ? MESSAGES[code] : undefined) ?? 'settings.reminders.test.error.other'
+		};
 	}
 }

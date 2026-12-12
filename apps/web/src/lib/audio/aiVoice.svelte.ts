@@ -99,7 +99,10 @@ export class AiVoice implements AiSpeech {
 
 	failed(err: unknown, device = false): void {
 		const wasCooling = this.cooling;
-		const retry = err instanceof ApiError && err.status === 429 && err.retryAfterSeconds !== undefined ? err.retryAfterSeconds * 1000 : 0;
+		const retry =
+			err instanceof ApiError && err.status === 429 && err.retryAfterSeconds !== undefined
+				? err.retryAfterSeconds * 1000
+				: 0;
 		this.#coolUntil = this.#now() + Math.max(retry, AI_VOICE_COOLDOWN_MS);
 		if (!wasCooling) this.#deps.notify?.(device);
 	}

@@ -114,7 +114,14 @@ export async function submitGrade(
 					recordReview:
 						practiceMode !== null && practiceMode.type !== 'focus' && recordsAsPractice
 							? (ws, cardId, grade, mode, meta) =>
-									session.outbox.recordPractice(ws, cardId, grade, mode ?? item.kind, practiceMode.type, meta)
+									session.outbox.recordPractice(
+										ws,
+										cardId,
+										grade,
+										mode ?? item.kind,
+										practiceMode.type,
+										meta
+									)
 							: (...args) => session.outbox.recordReview(...args)
 				})
 		});
@@ -147,7 +154,9 @@ export async function submitGrade(
 			} else {
 				c.sessionReviews = [
 					...c.sessionReviews,
-					recorded?.type === 'review' ? recorded : sessionReview(result.card, value, workspaceId, item.kind, meta)
+					recorded?.type === 'review'
+						? recorded
+						: sessionReview(result.card, value, workspaceId, item.kind, meta)
 				];
 			}
 		}
@@ -176,11 +185,15 @@ export async function submitGrade(
 		c.leechNote = '';
 		if (result !== null && !recordsAsPractice) {
 			// The answer may bury the word's other cards until tomorrow (a practice answer buries nothing, #303).
-			const next = buryAfterAnswer({ queue: step.queue, reserve: c.reserve, backfillLeft: d.book.backfillLeft }, c.index, {
-				kind: item.kind,
-				entryId: item.entryId,
-				cardId: item.cardId
-			});
+			const next = buryAfterAnswer(
+				{ queue: step.queue, reserve: c.reserve, backfillLeft: d.book.backfillLeft },
+				c.index,
+				{
+					kind: item.kind,
+					entryId: item.entryId,
+					cardId: item.cardId
+				}
+			);
 			if (next.buried > 0) {
 				c.buryNote = t('study.session.buried', { count: next.buried });
 			}
@@ -241,14 +254,18 @@ export async function regrade(c: StudySessionController, d: SessionDeps, value: 
 		c.steps = c.steps.map((other, i) => (i === at ? { ...other, grade: value, review } : other));
 		// A changed grade undoes the leech this answer made, or (now Again) asks the rule (#66).
 		if (step.leech !== undefined && value !== 1) await c.undoLeech(at, workspaceId);
-		else if (step.leech === undefined && value === 1 && review?.type === 'review') await c.leechAfterAnswer(at, workspaceId, c.index + 1);
+		else if (step.leech === undefined && value === 1 && review?.type === 'review')
+			await c.leechAfterAnswer(at, workspaceId, c.index + 1);
 		if (c.sessionWorkspaceId !== workspaceId) return;
 		const names = c.gradeNames;
 		c.gradedMessage = c.recordsAsPractice
 			? t('study.session.practiceRegraded', { grade: names[value] })
 			: shownIntervals === null
 				? t('study.session.regrade.changedPractice', { grade: names[value] })
-				: t('study.session.regrade.changed', { grade: names[value], when: longInterval(shownIntervals[value]) });
+				: t('study.session.regrade.changed', {
+						grade: names[value],
+						when: longInterval(shownIntervals[value])
+					});
 		c.backAt = null;
 		c.ensureEntry(c.queue[c.index]);
 		await tick();
@@ -266,7 +283,13 @@ export async function regrade(c: StudySessionController, d: SessionDeps, value: 
  * rows as they were for Back. Offline only the line is said: the next online
  * start writes it. A failed write is silent: the next start retries.
  */
-export async function leechAfterAnswer(c: StudySessionController, d: SessionDeps, at: number, workspaceId: number, frontier: number): Promise<void> {
+export async function leechAfterAnswer(
+	c: StudySessionController,
+	d: SessionDeps,
+	at: number,
+	workspaceId: number,
+	frontier: number
+): Promise<void> {
 	const step = c.steps[at];
 	if (step === undefined) return;
 	const cardId = step.item.cardId;
@@ -281,7 +304,9 @@ export async function leechAfterAnswer(c: StudySessionController, d: SessionDeps
 		return;
 	}
 	try {
-		const before = await markLeeches(d.session.study, workspaceId, [{ cardId, lapses: verdict.lapses }], policy, { at: when });
+		const before = await markLeeches(d.session.study, workspaceId, [{ cardId, lapses: verdict.lapses }], policy, {
+			at: when
+		});
 		if (c.sessionWorkspaceId !== workspaceId) return;
 		const suspends = policy.action === 'suspend' && card.suspended === undefined;
 		c.cards = c.cards.map((c) => (c.id === cardId ? sessionCopy(policy, c, verdict.lapses, when, false) : c));
@@ -295,7 +320,12 @@ export async function leechAfterAnswer(c: StudySessionController, d: SessionDeps
 }
 
 /** undoLeech writes the rows of step `at` back as they were before its answer made the card a leech. */
-export async function undoLeech(c: StudySessionController, d: SessionDeps, at: number, workspaceId: number): Promise<void> {
+export async function undoLeech(
+	c: StudySessionController,
+	d: SessionDeps,
+	at: number,
+	workspaceId: number
+): Promise<void> {
 	const step = c.steps[at];
 	const made = step?.leech;
 	if (step === undefined || made === undefined) return;

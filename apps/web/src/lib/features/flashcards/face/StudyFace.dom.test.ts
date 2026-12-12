@@ -21,8 +21,8 @@ const LITERAL = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
 describe('StudyFace (#101)', () => {
 	it('renders session top, header, card regions and dock in this order', () => {
 		render(CardHarness, { card: PrimaryCard, cardProps: { revealed: true }, done: true });
-		const order = ['.session-top', '.face-head', '.face-prompt', '.face-work', '.face-answer', '.dock'].map(
-			(sel) => document.querySelector(sel)
+		const order = ['.session-top', '.face-head', '.face-prompt', '.face-work', '.face-answer', '.dock'].map((sel) =>
+			document.querySelector(sel)
 		);
 		order.forEach((el, i) => expect(el, String(i)).not.toBeNull());
 		for (let i = 1; i < order.length; i++) {
@@ -31,7 +31,9 @@ describe('StudyFace (#101)', () => {
 	});
 
 	it('keeps the session messages above the card', () => {
-		const status = createRawSnippet(() => ({ render: () => '<p class="session-message">3 related cards are buried</p>' }));
+		const status = createRawSnippet(() => ({
+			render: () => '<p class="session-message">3 related cards are buried</p>'
+		}));
 		render(CardHarness, { card: PrimaryCard, status });
 		const message = document.querySelector('.session-message')!;
 		const card = document.querySelector('.fc')!;
@@ -46,7 +48,7 @@ describe('StudyFace (#101)', () => {
 		expect(document.querySelector('[role="tooltip"]')?.textContent).toBe('End session');
 	});
 
-	it('End session runs the session\'s own end instead of following the link', async () => {
+	it("End session runs the session's own end instead of following the link", async () => {
 		const onend = vi.fn();
 		render(CardHarness, { card: PrimaryCard, onend });
 		const click = new MouseEvent('click', { bubbles: true, cancelable: true });
@@ -71,10 +73,19 @@ describe('StudyFace (#101)', () => {
 	});
 
 	it('the header shows the kind as the accent tag, then level, the status tags and the deck (v0.11.0 Session board)', () => {
-		render(CardHarness, { card: PrimaryCard, kindLabel: 'Build the sentence', deck: 'General', level: 'HSK 1', tags: ['Again, look 2 of 3'] });
+		render(CardHarness, {
+			card: PrimaryCard,
+			kindLabel: 'Build the sentence',
+			deck: 'General',
+			level: 'HSK 1',
+			tags: ['Again, look 2 of 3']
+		});
 		const head = document.querySelector('.face-head')!;
 		expect(head.querySelector('.kind')?.textContent).toBe('Build the sentence');
-		const tags = [...head.querySelectorAll('[data-tag]')].map((el) => [el.textContent, el.getAttribute('data-tag')]);
+		const tags = [...head.querySelectorAll('[data-tag]')].map((el) => [
+			el.textContent,
+			el.getAttribute('data-tag')
+		]);
 		expect(tags.map(([text]) => text)).toEqual(['Build the sentence', 'HSK 1', 'Again, look 2 of 3', 'General']);
 		expect(tags[0]?.[1]).toBe('accent');
 		expect(tags[3]?.[1]).toBe('accent');
@@ -95,10 +106,24 @@ describe('StudyFace (#101)', () => {
 	});
 
 	it('the level deck and the level show once, and at most three tags follow the task, the last "+n" (#486)', () => {
-		render(CardHarness, { card: PrimaryCard, kindLabel: 'Write', level: 'HSK 3.0 (characters) HSK 1', deck: 'HSK 3.0 (characters) · HSK 1' });
-		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual(['Write', 'HSK 3.0 (characters) HSK 1']);
+		render(CardHarness, {
+			card: PrimaryCard,
+			kindLabel: 'Write',
+			level: 'HSK 3.0 (characters) HSK 1',
+			deck: 'HSK 3.0 (characters) · HSK 1'
+		});
+		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual([
+			'Write',
+			'HSK 3.0 (characters) HSK 1'
+		]);
 		cleanup();
-		render(CardHarness, { card: PrimaryCard, kindLabel: 'Write', level: 'HSK 1', deck: 'Travel', tags: ['Practice', 'Again, look 2 of 3', 'New'] });
+		render(CardHarness, {
+			card: PrimaryCard,
+			kindLabel: 'Write',
+			level: 'HSK 1',
+			deck: 'Travel',
+			tags: ['Practice', 'Again, look 2 of 3', 'New']
+		});
 		const shown = [...document.querySelectorAll('.face-head [data-tag]')];
 		expect(shown.map((el) => el.textContent)).toEqual(['Write', 'HSK 1', 'Practice', '+3']);
 		expect(shown[3].getAttribute('aria-label')).toBe('3 more tags');
@@ -107,10 +132,15 @@ describe('StudyFace (#101)', () => {
 
 	it('a card without deck or level shows only its kind (and its status)', () => {
 		render(CardHarness, { card: PrimaryCard, kindLabel: 'Recognise' });
-		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual(['Recognise']);
+		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual([
+			'Recognise'
+		]);
 		cleanup();
 		render(CardHarness, { card: PrimaryCard, kindLabel: 'Recognise', level: 'JLPT kanji N5' });
-		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual(['Recognise', 'JLPT kanji N5']);
+		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual([
+			'Recognise',
+			'JLPT kanji N5'
+		]);
 	});
 
 	it('a registered primary renders one primary Button in the dock and runs on click', async () => {

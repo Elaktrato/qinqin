@@ -80,12 +80,18 @@ describe('ClozeChoice', () => {
 	});
 
 	it('picks with the learner’s own choice keys and shows them (#306)', async () => {
-		const store = new ShortcutStore({ loadRow: async () => ({ version: 1, keys: { 'choice.2': 'W' } }), saveRow: async () => {} });
+		const store = new ShortcutStore({
+			loadRow: async () => ({ version: 1, keys: { 'choice.2': 'W' } }),
+			saveRow: async () => {}
+		});
 		await store.setUser(1);
 		const ctx = testContext({ user: { id: 1 } });
 		Object.defineProperty(ctx.app, 'shortcuts', { value: store });
 		const onResult = vi.fn();
-		render(ClozeChoice, { props: { before: '我', after: '茶。', choices, answer: '朋友', onResult }, context: ctx.context });
+		render(ClozeChoice, {
+			props: { before: '我', after: '茶。', choices, answer: '朋友', onResult },
+			context: ctx.context
+		});
 		const second = screen.getByRole('button', { name: /朋友/ });
 		expect(second.getAttribute('aria-keyshortcuts')).toBe('W');
 		expect(second.querySelector('kbd')?.textContent).toBe('W');

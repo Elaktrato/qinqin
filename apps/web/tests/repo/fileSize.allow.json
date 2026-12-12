@@ -1,8 +1,8 @@
 {
-	"apps/web/src/lib/entry/EntryView.svelte": 1022,
-	"apps/web/src/lib/features/flashcards/browse/CardBrowser.svelte": 858,
-	"apps/web/src/lib/features/journal/EntryEditor.svelte": 896,
-	"apps/web/src/lib/widgets/edit/HomeWidgets.svelte": 1206,
+	"apps/web/src/lib/entry/EntryView.svelte": 1010,
+	"apps/web/src/lib/features/flashcards/browse/CardBrowser.svelte": 851,
+	"apps/web/src/lib/features/journal/EntryEditor.svelte": 895,
+	"apps/web/src/lib/widgets/edit/HomeWidgets.svelte": 1191,
 	"server/internal/announcements/announcements.go": 838,
 	"server/internal/api/oidc.go": 891,
 	"server/internal/backup/archive.go": 867,

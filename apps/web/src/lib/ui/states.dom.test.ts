@@ -14,7 +14,12 @@ afterEach(() => vi.useRealTimers());
 
 describe('StateNote', () => {
 	it('empty: the caller’s title and line, at most one action', () => {
-		render(StateNote, { kind: 'empty', title: 'No cards yet', text: 'Start with a deck.', action: { label: 'Add the HSK 1 deck', href: '/decks/hsk1' } });
+		render(StateNote, {
+			kind: 'empty',
+			title: 'No cards yet',
+			text: 'Start with a deck.',
+			action: { label: 'Add the HSK 1 deck', href: '/decks/hsk1' }
+		});
 		expect(screen.getByRole('heading', { level: 2, name: 'No cards yet' })).toBeTruthy();
 		expect(screen.getByText('Start with a deck.')).toBeTruthy();
 		expect(screen.getAllByRole('link')).toHaveLength(1);
@@ -32,7 +37,9 @@ describe('StateNote', () => {
 	});
 
 	it('rich text replaces the line', () => {
-		const children = createRawSnippet(() => ({ render: () => '<span>Turn it on in <a href="/settings">Settings</a>.</span>' }));
+		const children = createRawSnippet(() => ({
+			render: () => '<span>Turn it on in <a href="/settings">Settings</a>.</span>'
+		}));
 		render(StateNote, { kind: 'off', title: 'Off', children });
 		expect(screen.getByRole('link', { name: 'Settings' })).toBeTruthy();
 	});
@@ -78,7 +85,14 @@ describe('Banner', () => {
 	it('a named region with a dot by tone, an action and a named dismiss', async () => {
 		const onaction = vi.fn();
 		const ondismiss = vi.fn();
-		const { container } = render(Banner, { tone: 'important', heading: 'Maintenance', actionLabel: 'Details', onaction, dismissLabel: 'Dismiss', ondismiss });
+		const { container } = render(Banner, {
+			tone: 'important',
+			heading: 'Maintenance',
+			actionLabel: 'Details',
+			onaction,
+			dismissLabel: 'Dismiss',
+			ondismiss
+		});
 		expect(screen.getByRole('region', { name: 'Maintenance' })).toBeTruthy();
 		expect(container.querySelector('.banner.important .dot')).not.toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Details' }));

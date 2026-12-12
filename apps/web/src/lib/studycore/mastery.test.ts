@@ -3,7 +3,14 @@ import { describe, expect, it } from 'vitest';
 
 import charMasteryFixture from '../../../../../docs/contracts/decks/char-mastery.json';
 import { DEFAULT_W } from './fsrsParams';
-import { cardScore, masteryForChars, masteryFromSchedules, MASTERY_KINDS, MAX_STABILITY_DAYS, type CharMastery } from './mastery';
+import {
+	cardScore,
+	masteryForChars,
+	masteryFromSchedules,
+	MASTERY_KINDS,
+	MAX_STABILITY_DAYS,
+	type CharMastery
+} from './mastery';
 import { scheduleFor, type Schedule } from './scheduler';
 import type { ReviewEvent, ReviewGrade, StudyCard } from './types';
 import * as build from '#lib/testing/study.ts';
@@ -24,12 +31,7 @@ const NOW = new Date('2026-06-01T00:00:00.000Z');
 
 const eventId = (n: number): string => build.eventId(n, '01JMASTERY', 27);
 
-function review(
-	cardId: string,
-	grade: ReviewGrade,
-	ts: string,
-	id = eventId(1)
-): ReviewEvent {
+function review(cardId: string, grade: ReviewGrade, ts: string, id = eventId(1)): ReviewEvent {
 	return build.review({ id, cardId, grade, ts, workspaceId: 7 });
 }
 
@@ -85,12 +87,7 @@ describe('masteryForChar', () => {
 
 	it('ranks a longer spaced history higher than a single review', () => {
 		const short = masteryForChar('猫', [card('short', '猫')], goodHistory('short', [0]), NOW);
-		const long = masteryForChar(
-			'猫',
-			[card('long', '猫')],
-			goodHistory('long', [0, 1, 11, 41]),
-			NOW
-		);
+		const long = masteryForChar('猫', [card('long', '猫')], goodHistory('long', [0, 1, 11, 41]), NOW);
 
 		expect(long.score).toBeGreaterThan(short.score);
 		expect(long.stage).toBe('mastered');
@@ -217,10 +214,7 @@ describe('masteryForChars across card kinds', () => {
 
 	it('counts writing and sentence cards for their written characters', () => {
 		const cards = [kindCard('w1', 'writing', '猫'), kindCard('s1', 'sentence', '我爱猫')];
-		const reviews = [
-			...goodHistory('w1', [0, 1, 11]),
-			...goodHistory('s1', [0, 1, 11])
-		];
+		const reviews = [...goodHistory('w1', [0, 1, 11]), ...goodHistory('s1', [0, 1, 11])];
 		const map = masteryForChars(['猫', '爱', '狗'], cards, reviews, NOW, DEFAULT_W, IDENTITY_CLOCK);
 		expect(map.get('猫')?.reviewedCards).toBe(2);
 		expect(map.get('爱')?.reviewedCards).toBe(1);
@@ -239,9 +233,7 @@ describe('masteryForChars', () => {
 		// 40 characters, two cards each, with a mix of short and long
 		// histories plus a few unreviewed cards. Every card's written form
 		// is a two-character word, so most characters share cards.
-		const chars = Array.from({ length: 40 }, (_, index) =>
-			String.fromCodePoint(0x4e00 + index)
-		);
+		const chars = Array.from({ length: 40 }, (_, index) => String.fromCodePoint(0x4e00 + index));
 		const cards: StudyCard[] = [];
 		const reviews: ReviewEvent[] = [];
 		for (let index = 0; index < chars.length; index += 1) {
@@ -251,10 +243,7 @@ describe('masteryForChars', () => {
 			cards.push(pair, single);
 			if (index % 7 !== 0) {
 				const offsets = index % 3 === 0 ? [0] : [0, 1, 11, 41];
-				reviews.push(
-					...goodHistory(pair.id, offsets),
-					...goodHistory(single.id, offsets)
-				);
+				reviews.push(...goodHistory(pair.id, offsets), ...goodHistory(single.id, offsets));
 			}
 		}
 		// A character no card contains, and a legacy card with no snapshot.
@@ -285,7 +274,14 @@ describe('masteryForChars', () => {
 	});
 
 	it('includes every requested character, even without a reviewed card', () => {
-		const map = masteryForChars(['猫', '狗'], [card('c1', '猫')], goodHistory('c1', [0]), NOW, DEFAULT_W, IDENTITY_CLOCK);
+		const map = masteryForChars(
+			['猫', '狗'],
+			[card('c1', '猫')],
+			goodHistory('c1', [0]),
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 
 		expect(map.size).toBe(2);
 		expect(map.get('狗')).toEqual({ score: 0, stage: 'none', reviewedCards: 0 });
@@ -301,7 +297,9 @@ describe('masteryForChars', () => {
 	});
 
 	it('returns an empty map for no characters', () => {
-		expect(masteryForChars([], [card('c1', '猫')], goodHistory('c1', [0]), NOW, DEFAULT_W, IDENTITY_CLOCK).size).toBe(0);
+		expect(
+			masteryForChars([], [card('c1', '猫')], goodHistory('c1', [0]), NOW, DEFAULT_W, IDENTITY_CLOCK).size
+		).toBe(0);
 	});
 });
 
@@ -320,8 +318,9 @@ describe('reverse and cloze cards never move mastery', () => {
 			[base, reverse, cloze],
 			[...vocabReviews, ...easy],
 			NOW,
-			DEFAULT_W
-		, IDENTITY_CLOCK);
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect([...withNew]).toEqual([...without]);
 	});
 
@@ -388,7 +387,13 @@ describe('docs/contracts/decks/char-mastery.json', () => {
 		rule: string;
 		masteryKinds: string[];
 		maxStabilityDays: number;
-		cases: { name: string; chars: string[]; cards: StudyCard[]; schedules: Record<string, number | null>; expect: Record<string, CharMastery> }[];
+		cases: {
+			name: string;
+			chars: string[];
+			cards: StudyCard[];
+			schedules: Record<string, number | null>;
+			expect: Record<string, CharMastery>;
+		}[];
 	};
 	it('has the kinds (the stage bands are stages/stages.json)', () => {
 		expect(fixture.rule).toBe('decks/char-mastery');

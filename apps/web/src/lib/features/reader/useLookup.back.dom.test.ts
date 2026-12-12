@@ -39,7 +39,12 @@ let detach: () => void;
 beforeEach(() => {
 	const container = document.createElement('div');
 	document.body.append(container);
-	ctl = new LookupController({ container: () => container, lang: () => 'zh', textLang: () => 'zh-Hans', runsOf: () => [{ text: '马上' }] });
+	ctl = new LookupController({
+		container: () => container,
+		lang: () => 'zh',
+		textLang: () => 'zh-Hans',
+		runsOf: () => [{ text: '马上' }]
+	});
 	detach = ctl.attach();
 });
 afterEach(() => {
@@ -58,7 +63,12 @@ describe('back button and the reader lookup popup', () => {
 	it('with no popup open the press is not handled, so back goes on to the history', () => {
 		expect(pressEscape(document)).toBe(false);
 		const goBack = vi.fn();
-		const result = onBack(true, { dismiss: () => false, escape: () => pressEscape(document), goBack, leave: vi.fn() });
+		const result = onBack(true, {
+			dismiss: () => false,
+			escape: () => pressEscape(document),
+			goBack,
+			leave: vi.fn()
+		});
 		expect(result).toBe('history');
 		expect(goBack).toHaveBeenCalledOnce();
 	});
@@ -66,7 +76,12 @@ describe('back button and the reader lookup popup', () => {
 	it('back with a popup open closes it and does not navigate', () => {
 		hover.deps!.show(shown);
 		const goBack = vi.fn();
-		const result = onBack(true, { dismiss: () => false, escape: () => pressEscape(document), goBack, leave: vi.fn() });
+		const result = onBack(true, {
+			dismiss: () => false,
+			escape: () => pressEscape(document),
+			goBack,
+			leave: vi.fn()
+		});
 		expect(result).toBe('escape');
 		expect(goBack).not.toHaveBeenCalled();
 		expect(ctl.info).toBeNull();

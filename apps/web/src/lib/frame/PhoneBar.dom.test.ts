@@ -23,7 +23,15 @@ const sections = frameSections({
 beforeEach(() => {
 	ctx.app.auth.set({
 		token: 'tok',
-		user: { id: 1, username: 'mei', admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't' }
+		user: {
+			id: 1,
+			username: 'mei',
+			admin: false,
+			email: null,
+			emailVerified: false,
+			mustChangePassword: false,
+			createdAt: 't'
+		}
 	});
 	const zh = { id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' };
 	ctx.session.workspaces.set({ list: [zh], current: zh });
@@ -47,7 +55,10 @@ describe('PhoneBar', () => {
 	});
 
 	it('side-menu mode: menu button, logo, bell, flag, avatar; no page title (pages keep their own h1)', () => {
-		const { container } = render(PhoneHarness, { props: { sections, current: 'reader', page: true }, context: ctx.context });
+		const { container } = render(PhoneHarness, {
+			props: { sections, current: 'reader', page: true },
+			context: ctx.context
+		});
 		const bar = container.querySelector('.phone-bar') as HTMLElement;
 		const order = [...bar.querySelectorAll('a, button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
 		expect(order).toEqual(['Open menu', 'qinqin, home', 'Notifications', 'Workspace: Chinese', 'Account menu']);
@@ -110,7 +121,10 @@ describe('PhoneBar', () => {
 
 describe('PhoneBar in bottom-bar mode (#188, #356)', () => {
 	it('logo, bell, flag, avatar: no menu button, no drawer and no title', () => {
-		const { container } = render(PhoneHarness, { props: { sections, current: 'reader', page: true, mode: 'bar' }, context: ctx.context });
+		const { container } = render(PhoneHarness, {
+			props: { sections, current: 'reader', page: true, mode: 'bar' },
+			context: ctx.context
+		});
 		const bar = container.querySelector('.phone-bar') as HTMLElement;
 		const order = [...bar.querySelectorAll('a, button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
 		expect(order).toEqual(['qinqin, home', 'Notifications', 'Workspace: Chinese', 'Account menu']);
@@ -119,7 +133,10 @@ describe('PhoneBar in bottom-bar mode (#188, #356)', () => {
 	});
 
 	it('the logo is a 46 px link to Home named "qinqin, home", the first focusable item, current only on Home', async () => {
-		const view = render(PhoneHarness, { props: { sections, current: 'reader', mode: 'bar' }, context: ctx.context });
+		const view = render(PhoneHarness, {
+			props: { sections, current: 'reader', mode: 'bar' },
+			context: ctx.context
+		});
 		const bar = view.container.querySelector('.phone-bar') as HTMLElement;
 		const logo = within(bar).getByRole('link', { name: 'qinqin, home' });
 		expect(logo.getAttribute('href')).toBe('/');
@@ -155,7 +172,10 @@ describe('PhoneBar in bottom-bar mode (#188, #356)', () => {
 	});
 
 	it('switching to bottom-bar mode closes an open drawer', async () => {
-		const { rerender } = render(PhoneHarness, { props: { sections, current: 'reader', mode: 'drawer' }, context: ctx.context });
+		const { rerender } = render(PhoneHarness, {
+			props: { sections, current: 'reader', mode: 'drawer' },
+			context: ctx.context
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
 		await screen.findByRole('dialog', { name: 'Menu' });
 		await rerender({ sections, current: 'reader', mode: 'bar' });

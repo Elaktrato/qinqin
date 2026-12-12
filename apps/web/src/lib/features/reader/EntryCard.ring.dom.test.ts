@@ -5,7 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LookupResult } from '#lib/api/types.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 
-const card = { id: 'v5', kind: 'vocab', entryId: 5, written: '你好', deckIds: ['general', 'd1'], createdAt: '2026-11-01T00:00:00Z' };
+const card = {
+	id: 'v5',
+	kind: 'vocab',
+	entryId: 5,
+	written: '你好',
+	deckIds: ['general', 'd1'],
+	createdAt: '2026-11-01T00:00:00Z'
+};
 let history: { cards: unknown[]; reviews: unknown[]; decks: unknown[] } = { cards: [], reviews: [], decks: [] };
 const listeners: ((ws: number) => void)[] = [];
 
@@ -98,7 +105,11 @@ describe('the popup ring (#362)', () => {
 		await waitFor(() => expect(bar.querySelectorAll('button:not([disabled]), a').length).toBeGreaterThan(1));
 		const names = [...bar.querySelectorAll('button, a')].map((el) => el.getAttribute('aria-label'));
 		expect(names).toEqual(['Add to deck: 你好', 'Save this sentence for 你好', 'Open the entry for 你好']);
-		expect((within(bar).getByRole('button', { name: 'Save this sentence for 你好' }) as HTMLButtonElement).disabled).toBe(true);
-		expect(within(bar).getByRole('link', { name: 'Open the entry for 你好' }).getAttribute('href')).toBe('/entry/5');
+		expect(
+			(within(bar).getByRole('button', { name: 'Save this sentence for 你好' }) as HTMLButtonElement).disabled
+		).toBe(true);
+		expect(within(bar).getByRole('link', { name: 'Open the entry for 你好' }).getAttribute('href')).toBe(
+			'/entry/5'
+		);
 	});
 });

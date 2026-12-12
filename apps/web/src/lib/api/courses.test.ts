@@ -9,7 +9,15 @@ interface FillCase {
 }
 const fixture = fillFixture as unknown as { rule: string; cases: FillCase[] };
 
-const META = { id: 'zh-test', name: 'Test course', version: '1', license: 'CC-BY-4.0', attribution: 'Testers', notice: '', fill: '0123456789abcdef' };
+const META = {
+	id: 'zh-test',
+	name: 'Test course',
+	version: '1',
+	license: 'CC-BY-4.0',
+	attribution: 'Testers',
+	notice: '',
+	fill: '0123456789abcdef'
+};
 
 describe('docs/contracts/courses/fill.json', () => {
 	it('is the fill rule', () => {
@@ -55,11 +63,30 @@ describe('decodeCourse', () => {
 		const lessons = unitsOf(b)[0]!.lessons as Record<string, unknown>[];
 		lessons.splice(1, 0, { id: 'drill', kind: 'drill' });
 		const course = decodeCourse(b);
-		expect(course?.sections[0]!.units[0]!.lessons.map((l) => l.id)).toEqual(['script', 'words-1', 'grammar-a', 'practice', 'reading']);
+		expect(course?.sections[0]!.units[0]!.lessons.map((l) => l.id)).toEqual([
+			'script',
+			'words-1',
+			'grammar-a',
+			'practice',
+			'reading'
+		]);
 	});
 
 	it('decodes the course list', () => {
-		const list = { courses: [{ id: 'zh-test', name: 'N', version: '1', language: 'zh', license: 'CC-BY-4.0', attribution: 'A', notice: '', title: { en: 'T' } }] };
+		const list = {
+			courses: [
+				{
+					id: 'zh-test',
+					name: 'N',
+					version: '1',
+					language: 'zh',
+					license: 'CC-BY-4.0',
+					attribution: 'A',
+					notice: '',
+					title: { en: 'T' }
+				}
+			]
+		};
 		expect(decodeCourseList(list)).toEqual(list.courses);
 		expect(decodeCourseList({ courses: [{ id: 3 }] })).toEqual([]);
 		expect(decodeCourseList(null)).toEqual([]);

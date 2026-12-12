@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	isCorrect,
-	loadTokens,
-	shuffleTokens,
-	splitWithin,
-	suggestSaladGrade,
-	tierFor,
-	tokenize
-} from './wordSalad';
+import { isCorrect, loadTokens, shuffleTokens, splitWithin, suggestSaladGrade, tierFor, tokenize } from './wordSalad';
 
 describe('tierFor', () => {
 	it('maps stability to tiers', () => {

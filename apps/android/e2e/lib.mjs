@@ -16,10 +16,17 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** adb: runs `adb <args>`; returns trimmed stdout. A failing command throws unless `soft`. */
 export function adb(args, { soft = false, timeout = 120_000 } = {}) {
 	try {
-		return execFileSync(ADB, args, { encoding: 'utf8', timeout, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+		return execFileSync(ADB, args, {
+			encoding: 'utf8',
+			timeout,
+			maxBuffer: 256 * 1024 * 1024,
+			stdio: ['ignore', 'pipe', 'pipe']
+		}).trim();
 	} catch (err) {
 		if (soft) return `ERROR: ${(err.stderr || err.message || '').toString().trim()}`;
-		throw new Error(`adb ${args.join(' ')}: ${(err.stderr || err.message || '').toString().trim()}`);
+		throw new Error(`adb ${args.join(' ')}: ${(err.stderr || err.message || '').toString().trim()}`, {
+			cause: err
+		});
 	}
 }
 
@@ -34,7 +41,8 @@ export async function waitFor(what, fn, { timeout = 30_000, interval = 500 } = {
 		} catch (err) {
 			last = err;
 		}
-		if (Date.now() > until) throw new Error(`timeout (${timeout} ms) waiting for ${what}${last ? `: ${last.message}` : ''}`);
+		if (Date.now() > until)
+			throw new Error(`timeout (${timeout} ms) waiting for ${what}${last ? `: ${last.message}` : ''}`);
 		await sleep(interval);
 	}
 }
@@ -46,12 +54,20 @@ export async function waitFor(what, fn, { timeout = 30_000, interval = 500 } = {
  */
 export function dismissAnr() {
 	try {
-		if (!/Application Not Responding|isn't responding/.test(adb(['shell', 'dumpsys', 'window', 'windows'], { soft: true, timeout: 20_000 }))) return false;
+		if (
+			!/Application Not Responding|isn't responding/.test(
+				adb(['shell', 'dumpsys', 'window', 'windows'], { soft: true, timeout: 20_000 })
+			)
+		)
+			return false;
 		adb(['shell', 'uiautomator', 'dump', '/sdcard/anr.xml'], { soft: true, timeout: 30_000 });
 		const xml = adb(['shell', 'cat', '/sdcard/anr.xml'], { soft: true });
 		const m = /text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(xml);
 		if (!m) return false;
-		adb(['shell', 'input', 'tap', String(Math.round((+m[1] + +m[3]) / 2)), String(Math.round((+m[2] + +m[4]) / 2))], { soft: true });
+		adb(
+			['shell', 'input', 'tap', String(Math.round((+m[1] + +m[3]) / 2)), String(Math.round((+m[2] + +m[4]) / 2))],
+			{ soft: true }
+		);
 		return true;
 	} catch {
 		return false;
@@ -61,7 +77,10 @@ export function dismissAnr() {
 export function screenshot(name) {
 	dismissAnr();
 	try {
-		const png = execFileSync(ADB, ['exec-out', 'screencap', '-p'], { maxBuffer: 64 * 1024 * 1024, timeout: 30_000 });
+		const png = execFileSync(ADB, ['exec-out', 'screencap', '-p'], {
+			maxBuffer: 64 * 1024 * 1024,
+			timeout: 30_000
+		});
 		writeFileSync(join(OUT, `${name}.png`), png);
 	} catch {
 		// A missing screenshot never fails a step.
@@ -108,7 +127,9 @@ const liveCdps = new Set();
  * pending calls fail at once instead of after 60 s.
  */
 export function startRelaunchWatch() {
-	const child = spawn(ADB, ['logcat', '-v', 'time', '-T', '1', 'Capacitor:D', 'qinqin-shell:I', '*:S'], { stdio: ['ignore', 'pipe', 'ignore'] });
+	const child = spawn(ADB, ['logcat', '-v', 'time', '-T', '1', 'Capacitor:D', 'qinqin-shell:I', '*:S'], {
+		stdio: ['ignore', 'pipe', 'ignore']
+	});
 	child.stdout.setEncoding('utf8');
 	child.stdout.on('data', (chunk) => {
 		relaunches.feed(chunk);
@@ -174,7 +195,8 @@ export class Cdp {
 	/** eval: the value of a JS expression in the page (promises awaited, result by value). */
 	async eval(expression) {
 		const r = await this.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-		if (r.exceptionDetails) throw new Error(`page exception: ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
+		if (r.exceptionDetails)
+			throw new Error(`page exception: ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
 		return r.result.value;
 	}
 
@@ -211,7 +233,9 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 			try {
 				await cdp.send('Runtime.evaluate', { expression: '1+1', returnByValue: true }, 8_000);
 			} catch (err) {
-				console.log(`target ${pages[0].url} did not answer (${err.message}); targets: ${JSON.stringify(pages.map((p) => p.url))}`);
+				console.log(
+					`target ${pages[0].url} did not answer (${err.message}); targets: ${JSON.stringify(pages.map((p) => p.url))}`
+				);
 				cdp.close();
 				return null;
 			}
@@ -229,7 +253,11 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 export async function pageState(cdp, origin) {
 	let state;
 	try {
-		const r = await cdp.send('Runtime.evaluate', { expression: PAGE_STATE, awaitPromise: true, returnByValue: true }, 20_000);
+		const r = await cdp.send(
+			'Runtime.evaluate',
+			{ expression: PAGE_STATE, awaitPromise: true, returnByValue: true },
+			20_000
+		);
 		state = r.result?.value ?? { error: r.exceptionDetails?.text ?? 'no value' };
 	} catch (err) {
 		state = { error: String(err.message || err) };
@@ -255,7 +283,9 @@ export async function waitForPage(cdp, origin, what, fn, opts, record = () => {}
 	} catch (err) {
 		const state = await pageState(cdp, origin);
 		record(state);
-		throw new Error(`${err.message}; page: ${state.reading}; ${JSON.stringify({ ...state, reading: undefined })}`);
+		throw new Error(`${err.message}; page: ${state.reading}; ${JSON.stringify({ ...state, reading: undefined })}`, {
+			cause: err
+		});
 	}
 }
 
@@ -277,7 +307,11 @@ export class Recorder {
 		this.steps.push(entry);
 		console.log(`--- ${name}`);
 		try {
-			const { value: data, retried, reattached } = await withRecovery(fn, {
+			const {
+				value: data,
+				retried,
+				reattached
+			} = await withRecovery(fn, {
 				counter: relaunches,
 				recover: () => this.recover(),
 				enabled: typeof this.recover === 'function',
@@ -321,7 +355,9 @@ export class Recorder {
 /** Prints the log lines that matter when something fails (the whole log goes to e2e-out/logcat.txt). */
 export function logcatTail(lines = 120) {
 	const all = adb(['logcat', '-d', '-v', 'time'], { soft: true, timeout: 60_000 });
-	const keep = all.split('\n').filter((l) => /chromium|Capacitor|qinqin|WebView|ServiceWorker|AndroidRuntime|FATAL/i.test(l));
+	const keep = all
+		.split('\n')
+		.filter((l) => /chromium|Capacitor|qinqin|WebView|ServiceWorker|AndroidRuntime|FATAL/i.test(l));
 	console.log(`--- logcat (last ${lines} relevant lines of ${keep.length})\n${keep.slice(-lines).join('\n')}`);
 	return all;
 }

@@ -108,7 +108,9 @@ const ROUTES = (ids: Ids): string[] => [
 	`/groups/${ids.group}/admin`,
 	`/groups/${ids.group}/manage`,
 	`/groups/${ids.group}/invites`,
-	...['announcements', 'permissions', 'defaults', 'dictionaries', 'reports', 'corrections'].map((t) => `/groups/${ids.group}/admin/${t}`),
+	...['announcements', 'permissions', 'defaults', 'dictionaries', 'reports', 'corrections'].map(
+		(t) => `/groups/${ids.group}/admin/${t}`
+	),
 	'/challenges',
 	'/challenges/999999',
 	'/assignments',
@@ -129,12 +131,64 @@ const ROUTES = (ids: Ids): string[] => [
 ];
 
 /** The learner's Settings screens (lib/settings/tabs.ts). */
-const SETTINGS_SCREENS = ['account', 'password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'privacy', 'study', 'known', 'timeoff', 'scheduling', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'access', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
+const SETTINGS_SCREENS = [
+	'account',
+	'password',
+	'twostep',
+	'tokens',
+	'signin',
+	'files',
+	'yourdata',
+	'privacy',
+	'study',
+	'known',
+	'timeoff',
+	'scheduling',
+	'studymore',
+	'display',
+	'aids',
+	'sound',
+	'features',
+	'ai',
+	'appearance',
+	'access',
+	'layout',
+	'notifications',
+	'keyboard',
+	'workspaces',
+	'data',
+	'dictionary-add',
+	'about'
+];
 
 /** The admin area (lib/admin/sections.ts), as the administrator. */
 const ADMIN_ROUTES = (ids: Ids): string[] => [
 	'/settings?tab=admin',
-	...['dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai', 'speech', 'packs'].map((s) => `/settings?tab=admin&section=${s}`),
+	...[
+		'dashboard',
+		'audit',
+		'users',
+		'user-new',
+		'overview',
+		'roles',
+		'groups',
+		'signups',
+		'security',
+		'signin',
+		'email',
+		'backup',
+		'updates',
+		'health',
+		'defaults',
+		'storage',
+		'reports',
+		'announcements',
+		'inactivity',
+		'languages',
+		'ai',
+		'speech',
+		'packs'
+	].map((s) => `/settings?tab=admin&section=${s}`),
 	`/settings?tab=admin&section=user&id=${ids.me}`
 ];
 
@@ -142,10 +196,26 @@ const ADMIN_ROUTES = (ids: Ids): string[] => [
 const PUBLIC_ROUTES = ['/login', '/register', '/reset', '/email-change'];
 
 /** The core screens checked in the other house themes. */
-const CORE = (ids: Ids): string[] => ['/', '/study', '/flashcards', '/reader', `/search?q=${encodeURIComponent('学校')}`, `/entry/${ids.entry}`, '/journal', '/stats', '/community', '/settings?tab=appearance', '/login'];
+const CORE = (ids: Ids): string[] => [
+	'/',
+	'/study',
+	'/flashcards',
+	'/reader',
+	`/search?q=${encodeURIComponent('学校')}`,
+	`/entry/${ids.entry}`,
+	'/journal',
+	'/stats',
+	'/community',
+	'/settings?tab=appearance',
+	'/login'
+];
 
 async function useTheme(api: Api, t: Theme): Promise<void> {
-	await api.call('PUT', '/api/rows/appearance', { version: 1, mode: t.scheme, [t.scheme]: { theme: t.id, accent: null } });
+	await api.call('PUT', '/api/rows/appearance', {
+		version: 1,
+		mode: t.scheme,
+		[t.scheme]: { theme: t.id, accent: null }
+	});
 }
 
 /** One line per serious or critical violation: the rule, the route and the first nodes. */
@@ -175,7 +245,13 @@ async function audit(page: Page, path: string, scheme: Scheme | null): Promise<F
 	return found.concat(
 		result.violations
 			.filter((v) => v.impact === 'serious' || v.impact === 'critical')
-			.map((v) => `${path} [${v.impact}] ${v.id}: ${v.nodes.slice(0, 4).map((n) => n.target.join(' ')).join(' | ')}${v.nodes.length > 4 ? ` (+${v.nodes.length - 4})` : ''}`)
+			.map(
+				(v) =>
+					`${path} [${v.impact}] ${v.id}: ${v.nodes
+						.slice(0, 4)
+						.map((n) => n.target.join(' '))
+						.join(' | ')}${v.nodes.length > 4 ? ` (+${v.nodes.length - 4})` : ''}`
+			)
 	);
 }
 
@@ -202,9 +278,15 @@ async function seed(learner: Learner, admin: Api): Promise<Ids> {
 	]);
 	const book = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。']);
 	const entry = await learner.entryId('ja', '学校');
-	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: `axe ${learner.username}`, description: 'A group for the axe checks.' });
+	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', {
+		name: `axe ${learner.username}`,
+		description: 'A group for the axe checks.'
+	});
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
-	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
+	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, {
+		role: 'groupAdmin',
+		currentPassword: ADMIN.password
+	});
 	const adminMe = await admin.get<{ id: number }>('/api/auth/me');
 	return { entry, book, group: group.id, me: adminMe.id, other: adminMe.id };
 }
@@ -218,7 +300,10 @@ for (const width of ['phone', 'desktop'] as const) {
 
 		test(`every learner route in qinqin Day (${width})`, async ({ page, learner, admin }, info) => {
 			const ids = await seed(learner, admin);
-			await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+			await page.addInitScript(
+				(id) => localStorage.setItem('qinqin.workspace', String(id)),
+				learner.workspaces.ja
+			);
 			await useTheme(learner.api, DAY);
 			await auditAll(page, ROUTES(ids), 'light', info);
 		});
@@ -253,9 +338,17 @@ test.describe('phone, other themes', () => {
 	for (const t of HOUSE) {
 		test(`the core screens in ${t.id}`, async ({ page, learner, admin }, info) => {
 			const ids = await seed(learner, admin);
-			await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+			await page.addInitScript(
+				(id) => localStorage.setItem('qinqin.workspace', String(id)),
+				learner.workspaces.ja
+			);
 			await useTheme(learner.api, t);
-			await auditAll(page, CORE(ids).filter((p) => p !== '/login'), t.scheme, info);
+			await auditAll(
+				page,
+				CORE(ids).filter((p) => p !== '/login'),
+				t.scheme,
+				info
+			);
 		});
 	}
 });

@@ -64,7 +64,11 @@ const NUMBERED = /^(.*?)(\d+)$/u;
  * setLabel: the study set in a few words. The whole grading is its name, one level its name; a run of levels whose
  * names share a prefix ending in a space and then a number is "HSK 1–3", another run "N5–N4"; levels with a gap are listed.
  */
-export function setLabel(grading: string, all: readonly StudyLevel[] | null, set: readonly StudyLevel[] | null): string {
+export function setLabel(
+	grading: string,
+	all: readonly StudyLevel[] | null,
+	set: readonly StudyLevel[] | null
+): string {
 	if (all === null || set === null || set.length === 0 || set.length === all.length) return grading;
 	if (set.length === 1) return set[0].name;
 	const at = all.findIndex((level) => level.levelId === set[0].levelId);

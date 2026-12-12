@@ -65,7 +65,8 @@
 	// Vertical Japanese (#152): the learner says the page is written top to bottom; offline reading only.
 	let vertical = $state(false);
 	const verticalUi = $derived(verticalChoice(language, capabilities?.ocr ?? null));
-	let engine = $state<Engine>('ai');
+	// The default engine follows whether AI is set up; choosing one overrides it until that changes.
+	let engine = $derived<Engine>(defaultEngine(aiAvailable));
 	const engineOptions = [
 		{ value: 'offline', label: t('journal.photo.engineOffline') },
 		{ value: 'ai', label: t('journal.photo.engineAi') }
@@ -83,9 +84,6 @@
 						: t('journal.photo.aiMissing')
 			: (offlineReason ?? t('journal.photo.offlineNote'))
 	);
-	$effect(() => {
-		engine = defaultEngine(aiAvailable);
-	});
 
 	const photoId = $derived('photoId' in flow ? flow.photoId : null);
 	// A string: it only changes with the photo, not with every keystroke.
@@ -328,7 +326,13 @@
 				<SwitchRow label={t('journal.photo.vertical')} bind:checked={vertical} disabled={verticalUi.disabled} />
 				<p class="hint">{verticalUi.note}</p>
 			{/if}
-			<Button variant="primary" wide disabled={!canRead} aria-describedby="read-note" onclick={() => void read(engine)}>
+			<Button
+				variant="primary"
+				wide
+				disabled={!canRead}
+				aria-describedby="read-note"
+				onclick={() => void read(engine)}
+			>
 				{engine === 'ai'
 					? t('journal.photo.readAi')
 					: offlineButtonLabel({
@@ -353,11 +357,11 @@
 	{#if flow.unreadable}<p class="hint" role="status">{t('journal.photo.noText')}</p>{/if}
 	<div class="side">
 		<div class="photo">
-			<span class="toggle"
-				><Button variant="plain" onclick={() => (showPhoto = !showPhoto)}>
+			<span class="toggle">
+				<Button variant="plain" onclick={() => (showPhoto = !showPhoto)}>
 					{showPhoto ? t('journal.photo.hide') : t('journal.photo.show')}
-				</Button></span
-			>
+				</Button>
+			</span>
 			{#if showPhoto && photoUrl}
 				<img class="preview" src={photoUrl} alt={t('journal.photo.checkAlt')} />
 			{/if}

@@ -136,7 +136,11 @@ function newerOrSame(incoming: string | undefined, held: string | undefined): bo
 }
 
 /** The stamp the merge keeps for a key, readable or not. */
-function heldStamp(rows: StudyRows, key: string, readable: { updatedAt: string; deletedAt: string | null } | undefined): string | undefined {
+function heldStamp(
+	rows: StudyRows,
+	key: string,
+	readable: { updatedAt: string; deletedAt: string | null } | undefined
+): string | undefined {
 	if (readable !== undefined) return newestOf([readable.updatedAt, readable.deletedAt]);
 	return rows.unreadable.get(key)?.stamp;
 }
@@ -149,7 +153,14 @@ function setLast<V>(map: Map<string, V>, key: string, value: V): void {
 
 /** isStudyKey: a keyed row the study reads (goals, the exam target, known marks, vacations, milestones, the leech policy). */
 function isStudyKey(key: string): boolean {
-	return key === GOALS_KEY || key === LEECH_POLICY_KEY || key === STUDY_PLAN_KEY || key.startsWith(KNOWN_PREFIX) || key.startsWith(VACATION_PREFIX) || key.startsWith(MILESTONE_KEY_PREFIX);
+	return (
+		key === GOALS_KEY ||
+		key === LEECH_POLICY_KEY ||
+		key === STUDY_PLAN_KEY ||
+		key.startsWith(KNOWN_PREFIX) ||
+		key.startsWith(VACATION_PREFIX) ||
+		key.startsWith(MILESTONE_KEY_PREFIX)
+	);
 }
 
 /**
@@ -159,7 +170,11 @@ function isStudyKey(key: string): boolean {
  * Rows of other workspaces and keyed rows that are not the study's are left out. Answers
  * whether anything changed.
  */
-export function mergeRows(rows: StudyRows, collections: Record<string, unknown[] | undefined>, workspaceId: number): boolean {
+export function mergeRows(
+	rows: StudyRows,
+	collections: Record<string, unknown[] | undefined>,
+	workspaceId: number
+): boolean {
 	let changed = false;
 	const protect = (key: string, collection: Counted, raw: unknown, quiet = false): void => {
 		const stamp = stampOfRaw(raw);
@@ -190,12 +205,19 @@ export function mergeRows(rows: StudyRows, collections: Record<string, unknown[]
 				if (typeof where === 'number' && where !== workspaceId) continue;
 				const identity = rawIdentity(collection, raw);
 				if (identity === null) anonymous(collection, raw);
-				else protect(studyKey(collection, identity), collection, raw, collection === 'cards' && foreignCard(raw));
+				else
+					protect(
+						studyKey(collection, identity),
+						collection,
+						raw,
+						collection === 'cards' && foreignCard(raw)
+					);
 				continue;
 			}
 			if (row.workspaceId !== workspaceId) continue;
 			const key = studyKey(collection, identityOf(collection, row));
-			if (!newerOrSame(newestOf([row.updatedAt, row.deletedAt]), heldStamp(rows, key, rows.typed.get(key)))) continue;
+			if (!newerOrSame(newestOf([row.updatedAt, row.deletedAt]), heldStamp(rows, key, rows.typed.get(key))))
+				continue;
 			rows.unreadable.delete(key);
 			if (!sameRow(rows.typed.get(key), row)) changed = true;
 			setLast(rows.typed, key, row);
@@ -211,7 +233,8 @@ export function mergeRows(rows: StudyRows, collections: Record<string, unknown[]
 		if (row === null) {
 			const where = isRecord(value) ? value.workspaceId : undefined;
 			if (typeof where === 'number' && where !== workspaceId) continue;
-			if (isRecord(value) && typeof value.key === 'string') protect(keyedSlot(value.key, where === null), 'rows', value);
+			if (isRecord(value) && typeof value.key === 'string')
+				protect(keyedSlot(value.key, where === null), 'rows', value);
 			else anonymous('rows', value);
 			continue;
 		}
@@ -269,7 +292,11 @@ export function overlayQueued(rows: StudyRows, queued: readonly QueuedTyped[]): 
 		const key = studyKey(collection, identityOf(collection, row));
 		if (out.unreadable.has(key)) continue;
 		const held = out.typed.get(key);
-		if (held !== undefined && !newerOrSame(newestOf([row.updatedAt, row.deletedAt]), newestOf([held.updatedAt, held.deletedAt]))) continue;
+		if (
+			held !== undefined &&
+			!newerOrSame(newestOf([row.updatedAt, row.deletedAt]), newestOf([held.updatedAt, held.deletedAt]))
+		)
+			continue;
 		setLast(out.typed, key, row);
 	}
 	return out;
@@ -486,5 +513,16 @@ export function historyOf(workspaceId: number, data: StudyData, events: readonly
 	// A reset card's earlier reviews leave it (#305, reset.ts); EXP and streaks still count them.
 	const reviews = applyResets(cards, canonical.reviews);
 	const courseEvents = events.filter((event) => event?.workspaceId === workspaceId && event.type === COURSE_EVENT);
-	return { ...data, cards, reviews, merged, grammarRuns: grammarRunsOf(workspaceId, events), drillAnswers: drillAnswersOf(workspaceId, events), practice: practiceOf(workspaceId, events), courseSteps: courseStepsOf(workspaceId, events), courseEvents, notebookMarks: notebookMarksOf(workspaceId, events) };
+	return {
+		...data,
+		cards,
+		reviews,
+		merged,
+		grammarRuns: grammarRunsOf(workspaceId, events),
+		drillAnswers: drillAnswersOf(workspaceId, events),
+		practice: practiceOf(workspaceId, events),
+		courseSteps: courseStepsOf(workspaceId, events),
+		courseEvents,
+		notebookMarks: notebookMarksOf(workspaceId, events)
+	};
 }

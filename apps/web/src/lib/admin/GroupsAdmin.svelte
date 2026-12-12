@@ -44,46 +44,47 @@
 			busy = false;
 		}
 	}
-
 </script>
 
-	<section aria-labelledby="groups-list">
-		<SectionHeading text={t('admin.groups.title')} id="groups-list" />
-		<p class="muted">{t('admin.groups.intro')}</p>
-		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		{#if loaded && groups.length > 0}
-			<ul class="rows" aria-label={t('admin.groups.title')}>
-				{#each groups as g (g.id)}
-					<li>
-						<Row
-							label={g.name}
-							sub={[
-								t('groups.memberCount', { count: g.memberCount }),
-								g.pendingCount > 0 ? t('admin.groups.pendingCount', { count: g.pendingCount }) : '',
-								g.adminCount === 0 ? t('groups.noAdmins') : '',
-								g.locked ? t('groups.locked') : '',
-								g.allowNewAccounts ? t('admin.groups.newAccounts') : ''
-							]
-								.filter(Boolean)
-								.join(' · ')}
-							href={adminGroupHref(g.id)}
-						/>
-					</li>
-				{/each}
-			</ul>
-		{:else if loaded}
-			<p class="muted">{t('admin.groups.none')}</p>
-		{/if}
-	</section>
+<section aria-labelledby="groups-list">
+	<SectionHeading text={t('admin.groups.title')} id="groups-list" />
+	<p class="muted">{t('admin.groups.intro')}</p>
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	{#if loaded && groups.length > 0}
+		<ul class="rows" aria-label={t('admin.groups.title')}>
+			{#each groups as g (g.id)}
+				<li>
+					<Row
+						label={g.name}
+						sub={[
+							t('groups.memberCount', { count: g.memberCount }),
+							g.pendingCount > 0 ? t('admin.groups.pendingCount', { count: g.pendingCount }) : '',
+							g.adminCount === 0 ? t('groups.noAdmins') : '',
+							g.locked ? t('groups.locked') : '',
+							g.allowNewAccounts ? t('admin.groups.newAccounts') : ''
+						]
+							.filter(Boolean)
+							.join(' · ')}
+						href={adminGroupHref(g.id)}
+					/>
+				</li>
+			{/each}
+		</ul>
+	{:else if loaded}
+		<p class="muted">{t('admin.groups.none')}</p>
+	{/if}
+</section>
 
-	<section aria-labelledby="groups-new">
-		<SectionHeading text={t('admin.groups.create.title')} id="groups-new" />
-		<form class="stack" onsubmit={create}>
-			<Field label={t('groups.field.name')} bind:value={name} maxlength={80} required autocomplete="off" />
-			<Field label={t('groups.field.description')} multiline bind:value={description} maxlength={500} />
-			<Button type="submit" variant="primary" wide disabled={busy || name.trim() === ''}>{t('admin.groups.create.submit')}</Button>
-		</form>
-	</section>
+<section aria-labelledby="groups-new">
+	<SectionHeading text={t('admin.groups.create.title')} id="groups-new" />
+	<form class="stack" onsubmit={create}>
+		<Field label={t('groups.field.name')} bind:value={name} maxlength={80} required autocomplete="off" />
+		<Field label={t('groups.field.description')} multiline bind:value={description} maxlength={500} />
+		<Button type="submit" variant="primary" wide disabled={busy || name.trim() === ''}>
+			{t('admin.groups.create.submit')}
+		</Button>
+	</form>
+</section>
 
 <style>
 	section {

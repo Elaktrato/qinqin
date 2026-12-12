@@ -64,8 +64,12 @@ describe('ai api client', () => {
 	it('manages custom endpoints', async () => {
 		mocked.mockResolvedValue({});
 		const input = {
-			name: 'Local', baseUrl: 'https://x.example/v1', defaultModel: 'm', vision: true,
-			keyRequired: true, structured: 'json_schema' as const
+			name: 'Local',
+			baseUrl: 'https://x.example/v1',
+			defaultModel: 'm',
+			vision: true,
+			keyRequired: true,
+			structured: 'json_schema' as const
 		};
 		await createCustomProvider(input);
 		expect(mocked).toHaveBeenCalledWith('/api/ai/custom-providers', { method: 'POST', body: input });
@@ -75,6 +79,9 @@ describe('ai api client', () => {
 			body: { vision: false }
 		});
 		await deleteCustomProvider('custom-abc', { currentPassword: 'pw' });
-		expect(mocked).toHaveBeenLastCalledWith('/api/ai/custom-providers/custom-abc', { method: 'DELETE', body: { currentPassword: 'pw' } });
+		expect(mocked).toHaveBeenLastCalledWith('/api/ai/custom-providers/custom-abc', {
+			method: 'DELETE',
+			body: { currentPassword: 'pw' }
+		});
 	});
 });

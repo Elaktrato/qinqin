@@ -12,7 +12,10 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 const LIST = 'Chinese end-to-end test levels';
 
-test('the map goes by one grading with study levels and the outside switch, saved for the workspace', async ({ page, learner }) => {
+test('the map goes by one grading with study levels and the outside switch, saved for the workspace', async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await page.goto('/stats/characters');
 	const groups = page.locator('.group h3');
@@ -54,12 +57,21 @@ test('the map goes by one grading with study levels and the outside switch, save
 			const list = await learner.api.get<{ id: number; settings: Record<string, unknown> }[]>('/api/workspaces');
 			return list.find((w) => w.id === learner.workspaces.zh)?.settings.masteryMap;
 		})
-		.toMatchObject({ grading: 'pack:e2e-zh-levels', includeOutside: true, levels: { 'e2e-zh-levels': [expect.any(Number)] } });
+		.toMatchObject({
+			grading: 'pack:e2e-zh-levels',
+			includeOutside: true,
+			levels: { 'e2e-zh-levels': [expect.any(Number)] }
+		});
 
 	await page.reload();
 	await expect(cells.first()).toHaveText('好');
 	await change.click();
 	await expect(sheet.getByRole('radio', { name: LIST })).toHaveAttribute('aria-checked', 'true');
-	await expect(sheet.getByRole('group', { name: 'Study levels' }).getByRole('checkbox', { name: 'Level 2' })).not.toBeChecked();
-	await expect(sheet.getByRole('switch', { name: new RegExp(`Include characters outside ${LIST}`) })).toHaveAttribute('aria-checked', 'true');
+	await expect(
+		sheet.getByRole('group', { name: 'Study levels' }).getByRole('checkbox', { name: 'Level 2' })
+	).not.toBeChecked();
+	await expect(sheet.getByRole('switch', { name: new RegExp(`Include characters outside ${LIST}`) })).toHaveAttribute(
+		'aria-checked',
+		'true'
+	);
 });

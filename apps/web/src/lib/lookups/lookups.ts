@@ -91,7 +91,8 @@ function parseItem(raw: unknown): LookupItem | null {
 		// The known sources always stay; at most SOURCE_MAX_KEYS members, keys of at most SOURCE_MAX_KEY_LENGTH.
 		let others = SOURCE_MAX_KEYS - KNOWN_SOURCES.length;
 		for (const [k, v] of Object.entries(raw.sources)) {
-			if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 0 || k.length > SOURCE_MAX_KEY_LENGTH) continue;
+			if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 0 || k.length > SOURCE_MAX_KEY_LENGTH)
+				continue;
 			if (!KNOWN_SOURCES.includes(k)) {
 				if (others === 0) continue;
 				others--;
@@ -118,9 +119,7 @@ function parseItem(raw: unknown): LookupItem | null {
 
 /** Newest first: lastAt desc, count desc, entryId asc. */
 function compareItems(a: LookupItem, b: LookupItem): number {
-	return (
-		(instant(b.lastAt) ?? 0) - (instant(a.lastAt) ?? 0) || b.count - a.count || a.entryId - b.entryId
-	);
+	return (instant(b.lastAt) ?? 0) - (instant(a.lastAt) ?? 0) || b.count - a.count || a.entryId - b.entryId;
 }
 
 function sortAndCap(items: LookupItem[]): LookupItem[] {
@@ -215,7 +214,11 @@ export function mergeLookups(h: LookupHistory, hits: readonly LookupHit[]): Look
 
 export function removeLookups(h: LookupHistory, entryIds: readonly number[]): LookupHistory {
 	const drop = new Set(entryIds);
-	return { clearedAt: h.clearedAt, items: h.items.filter((i) => !drop.has(i.entryId)).map(copyItem), extra: { ...h.extra } };
+	return {
+		clearedAt: h.clearedAt,
+		items: h.items.filter((i) => !drop.has(i.entryId)).map(copyItem),
+		extra: { ...h.extra }
+	};
 }
 
 export function clearedLookups(h: LookupHistory, now: Date): LookupHistory {
@@ -241,7 +244,9 @@ export function staleAfterClear(h: LookupHistory, cleared: string): boolean {
 export function promptItems(h: LookupHistory, stateOf: (entryId: number) => LookupState): LookupItem[] {
 	return h.items
 		.filter((i) => i.count >= PROMPT_MIN_COUNT && stateOf(i.entryId) === 'new')
-		.sort((a, b) => b.count - a.count || (instant(b.lastAt) ?? 0) - (instant(a.lastAt) ?? 0) || a.entryId - b.entryId)
+		.sort(
+			(a, b) => b.count - a.count || (instant(b.lastAt) ?? 0) - (instant(a.lastAt) ?? 0) || a.entryId - b.entryId
+		)
 		.slice(0, PROMPT_MAX);
 }
 
@@ -261,6 +266,9 @@ export function parseLookupCfg(data: unknown): LookupCfg {
 	return { record: row.record !== false, extra };
 }
 
-export function serializeLookupCfg(record: boolean, previous?: { extra: Record<string, unknown> }): Record<string, unknown> {
+export function serializeLookupCfg(
+	record: boolean,
+	previous?: { extra: Record<string, unknown> }
+): Record<string, unknown> {
 	return { ...(previous?.extra ?? {}), version: 1, record };
 }

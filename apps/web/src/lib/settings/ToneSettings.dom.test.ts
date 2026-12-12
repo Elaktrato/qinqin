@@ -41,9 +41,13 @@ describe('Settings > Study > Tones (#300)', () => {
 	it('saves one switch by merge patch', async () => {
 		open();
 		await fireEvent.click(box('Grade spoken tones'));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { tones: { gradeSpoken: true } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { tones: { gradeSpoken: true } })
+		);
 		await fireEvent.click(box('Show tone sandhi'));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { tones: { showSandhi: false } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { tones: { showSandhi: false } })
+		);
 	});
 
 	it('a failed save says so', async () => {

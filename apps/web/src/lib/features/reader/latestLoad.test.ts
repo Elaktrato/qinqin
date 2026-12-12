@@ -41,7 +41,11 @@ describe('createLatestLoad', () => {
 
 	it('reloads asked for during a batch become one reload after it', async () => {
 		const load = vi.fn(async () => 'v');
-		const l = createLatestLoad(load, () => {}, () => {});
+		const l = createLatestLoad(
+			load,
+			() => {},
+			() => {}
+		);
 		await l.batch(async () => {
 			void l.reload();
 			void l.reload();
@@ -54,7 +58,11 @@ describe('createLatestLoad', () => {
 
 	it('a batch without reloads loads nothing, and its result and errors pass through', async () => {
 		const load = vi.fn(async () => 'v');
-		const l = createLatestLoad(load, () => {}, () => {});
+		const l = createLatestLoad(
+			load,
+			() => {},
+			() => {}
+		);
 		expect(await l.batch(async () => 5)).toBe(5);
 		await expect(l.batch(async () => Promise.reject(new Error('boom')))).rejects.toThrow('boom');
 		expect(load).not.toHaveBeenCalled();
@@ -63,7 +71,11 @@ describe('createLatestLoad', () => {
 	it('after dispose nothing is applied', async () => {
 		const d = deferred<string>();
 		const apply = vi.fn();
-		const l = createLatestLoad(() => d.promise, apply, () => {});
+		const l = createLatestLoad(
+			() => d.promise,
+			apply,
+			() => {}
+		);
 		const a = l.reload();
 		l.dispose();
 		d.resolve('late');

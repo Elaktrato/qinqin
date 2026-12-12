@@ -65,7 +65,7 @@ describe('apiError catalogue', () => {
 		);
 	});
 
-	it('errorText: a known code from the catalogue, anything else the screen\'s fallback, never the message', () => {
+	it("errorText: a known code from the catalogue, anything else the screen's fallback, never the message", () => {
 		expect(errorText(new ApiError(401, json('wrong_password', 'server English')), 'Could not save.')).toBe(
 			'The password is wrong.'
 		);

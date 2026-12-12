@@ -35,13 +35,15 @@ export async function loadEntry(c: StudySessionController, d: SessionDeps, entry
 
 /** prefetchEntry loads the next card's entry ahead (#486), silently: the card's own load shows any error. */
 export function prefetchEntry(c: StudySessionController, d: SessionDeps, entryId: number): void {
-	if (c.entries[entryId] !== undefined || d.book.prefetching.has(entryId) || d.book.pendingEntryId === entryId) return;
+	if (c.entries[entryId] !== undefined || d.book.prefetching.has(entryId) || d.book.pendingEntryId === entryId)
+		return;
 	const seq = d.book.requestSeq;
 	d.book.prefetching.add(entryId);
 	getEntryOrOffline(entryId, (id) => d.session.offlineDictionaries.entry(id, d.session.user))
 		.then(
 			(entry) => {
-				if (seq === d.book.requestSeq && c.entries[entryId] === undefined) c.entries = { ...c.entries, [entryId]: entry };
+				if (seq === d.book.requestSeq && c.entries[entryId] === undefined)
+					c.entries = { ...c.entries, [entryId]: entry };
 			},
 			() => {
 				// Loaded again (and its error shown) when the card comes up.
@@ -55,7 +57,12 @@ export function prefetchEntry(c: StudySessionController, d: SessionDeps, entryId
  * as ineligible (resolved again, so the usual path drops it) or the cards changed under a sentence or cloze card
  * (their sentence depends on the cards).
  */
-export function takePrepared(c: StudySessionController, d: SessionDeps, item: FlowItem | undefined, entry: Entry | undefined): Resolved | null {
+export function takePrepared(
+	c: StudySessionController,
+	d: SessionDeps,
+	item: FlowItem | undefined,
+	entry: Entry | undefined
+): Resolved | null {
 	const prepared = d.book.prepared;
 	if (item === undefined || entry === undefined || prepared === null) return null;
 	if (prepared.item !== item || prepared.entry !== entry) return null;

@@ -85,7 +85,12 @@ export interface StripDay {
 }
 
 /** stripDays: the last `days` learner days up to today, oldest first. */
-export function stripDays(counts: ReadonlyMap<string, number>, today: string, vacation: readonly Run[], days = STRIP_DAYS): StripDay[] {
+export function stripDays(
+	counts: ReadonlyMap<string, number>,
+	today: string,
+	vacation: readonly Run[],
+	days = STRIP_DAYS
+): StripDay[] {
 	return Array.from({ length: days }, (_, i) => {
 		const day = addDays(today, i - (days - 1));
 		const count = counts.get(day) ?? 0;
@@ -102,7 +107,11 @@ export function stripDays(counts: ReadonlyMap<string, number>, today: string, va
 /** minutesByDay: the flashcard answer time (the goals' amount) of each of `days` (the strip's learner days), rounded to
  *  whole minutes, 0 for a day without answers. A plain record, not a Map: Home's head is kept on the device as JSON
  *  (#485, widgets/homeData.ts). */
-export function minutesByDay(reviews: readonly ReviewEvent[], dayOf: (ms: number) => string, days: readonly string[]): Record<string, number> {
+export function minutesByDay(
+	reviews: readonly ReviewEvent[],
+	dayOf: (ms: number) => string,
+	days: readonly string[]
+): Record<string, number> {
 	const amounts = flashcardAmounts(reviews, dayOf);
 	return Object.fromEntries(days.map((day) => [day, Math.round((amounts.get(day)?.studySeconds ?? 0) / 60)]));
 }

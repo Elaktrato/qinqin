@@ -18,7 +18,13 @@ const VAC: StudyContext = { ...UTC_CONTEXT, vacationToday: true };
 function ev(n: number, cardId: string, ts: string): ReviewEvent {
 	return build.review({ id: build.eventId(n, '01JT'), device: 'w', ts, cardId });
 }
-const cards: StudyCard[] = [1, 2, 3].map((n) => ({ id: `c${n}`, kind: 'vocab', entryId: n, deckIds: ['general'], createdAt: '2026-01-01T00:00:00Z' }));
+const cards: StudyCard[] = [1, 2, 3].map((n) => ({
+	id: `c${n}`,
+	kind: 'vocab',
+	entryId: n,
+	deckIds: ['general'],
+	createdAt: '2026-01-01T00:00:00Z'
+}));
 const reviews = [ev(1, 'c1', '2026-05-01T09:00:00Z')];
 
 describe('fixtures: due today', () => {
@@ -38,13 +44,26 @@ describe('a vacation day', () => {
 		expect(buildQueue({ ...base, ctx: VAC })).toEqual([]);
 		expect(dueCounts({ ...base, kinds: ['vocab'], ctx: VAC })).toEqual({ due: 0, fresh: 0 });
 		expect(deckSessionItems({ ...base, kinds: ['vocab', 'sentence'], language: 'zh', ctx: VAC })).toEqual([]);
-		expect(buildLevelQueue({ entries: [{ id: 1, kind: 'word' }], cards, reviews, now: NOW, w: DEFAULT_W, newLimit: 5, reviewLimit: 5, ctx: VAC })).toEqual([]);
+		expect(
+			buildLevelQueue({
+				entries: [{ id: 1, kind: 'word' }],
+				cards,
+				reviews,
+				now: NOW,
+				w: DEFAULT_W,
+				newLimit: 5,
+				reviewLimit: 5,
+				ctx: VAC
+			})
+		).toEqual([]);
 	});
 	it('contextFor flags the vacation date and builds the clock from the runs', () => {
 		const ctx = contextFor(studyDay([]), [{ start: '2026-06-09', end: '2026-06-11' }], NOW.getTime());
 		expect(ctx.vacationToday).toBe(true);
 		expect(ctx.clock.runs).toHaveLength(1);
-		expect(contextFor(studyDay([]), [{ start: '2026-06-01', end: '2026-06-05' }], NOW.getTime()).vacationToday).toBe(false);
+		expect(
+			contextFor(studyDay([]), [{ start: '2026-06-01', end: '2026-06-05' }], NOW.getTime()).vacationToday
+		).toBe(false);
 	});
 });
 
@@ -65,7 +84,11 @@ describe('previewChange on the context', () => {
 });
 
 describe('guard', () => {
-	const sources = import.meta.glob('/src/**/*.{ts,svelte}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+	const sources = import.meta.glob('/src/**/*.{ts,svelte}', {
+		query: '?raw',
+		import: 'default',
+		eager: true
+	}) as Record<string, string>;
 	it('UTC_CONTEXT is used by tests only', () => {
 		const bad = Object.entries(sources)
 			.filter(([path]) => !/\.test\.ts$|\/testing\//.test(path))

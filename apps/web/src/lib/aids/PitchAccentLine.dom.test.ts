@@ -7,14 +7,27 @@ import type { ReadingPitch } from '#lib/pitch/answer.ts';
 import type { Workspace } from '#lib/api/types.ts';
 
 const { getEntryPitch } = vi.hoisted(() => ({ getEntryPitch: vi.fn() }));
-vi.mock('#lib/api/pitch.ts', async (original) => ({ ...(await original<typeof import('#lib/api/pitch.ts')>()), getEntryPitch }));
+vi.mock('#lib/api/pitch.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/pitch.ts')>()),
+	getEntryPitch
+}));
 
 import PitchAccentLine from './PitchAccentLine.svelte';
 import EntryPitch from './EntryPitch.svelte';
 
 const source = { packId: 'unidic-pitch', name: 'UniDic accent types', license: 'BSD-3-Clause' };
-const hashi: ReadingPitch = { reading: 'はし', morae: ['は', 'し'], accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }], source };
-const sakura: ReadingPitch = { reading: 'さくら', morae: ['さ', 'く', 'ら'], accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }], source };
+const hashi: ReadingPitch = {
+	reading: 'はし',
+	morae: ['は', 'し'],
+	accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }],
+	source
+};
+const sakura: ReadingPitch = {
+	reading: 'さくら',
+	morae: ['さ', 'く', 'ら'],
+	accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }],
+	source
+};
 const ippai: ReadingPitch = {
 	reading: 'いっぱい',
 	morae: ['い', 'っ', 'ぱ', 'い'],
@@ -93,7 +106,10 @@ describe('PitchAccentLine (#281)', () => {
 });
 
 let ctx: TestContext;
-function open(props: { entryId: number; language: string; reading?: string | null }, settings: Record<string, unknown> = {}) {
+function open(
+	props: { entryId: number; language: string; reading?: string | null },
+	settings: Record<string, unknown> = {}
+) {
 	ctx = testContext();
 	const ws: Workspace = { id: 4, language: 'ja', name: '', settings, updatedAt: 't' };
 	updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
@@ -134,7 +150,9 @@ describe('EntryPitch (#281)', () => {
 		getEntryPitch.mockResolvedValue([hashi, sakura]);
 		const view = open({ entryId: 9, language: 'ja', reading: 'さくら' });
 		await view.findByRole('img');
-		expect(view.getAllByRole('img').map((i) => i.getAttribute('aria-label'))).toEqual(['Pitch of さくら: heiban, no drop']);
+		expect(view.getAllByRole('img').map((i) => i.getAttribute('aria-label'))).toEqual([
+			'Pitch of さくら: heiban, no drop'
+		]);
 	});
 
 	it('shows no romaji, whether romaji is hidden or shown (hidden romanisation)', async () => {

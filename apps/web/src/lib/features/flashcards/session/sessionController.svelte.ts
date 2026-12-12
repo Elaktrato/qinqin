@@ -89,7 +89,6 @@ type StudyDayRule = ReturnType<Session['zone']['day']>;
 
 export class StudySessionController {
 	readonly #session: Session;
-	readonly #app: AppContext;
 	readonly #shortcuts: ShortcutStore;
 	readonly #hints: SessionHints;
 	/** What the helper modules (sessionResolve, sessionLoad, ...) get besides the public fields. */
@@ -116,11 +115,15 @@ export class StudySessionController {
 	readonly practiceLabel: string | null;
 
 	readonly ownKeys = $derived.by(() =>
-		SHORTCUTS.some((s) => STUDY_SCOPES.has(s.scope) && !s.fixed && this.#shortcuts.keysOf(s.id).join(' ') !== s.keys.join(' '))
+		SHORTCUTS.some(
+			(s) => STUDY_SCOPES.has(s.scope) && !s.fixed && this.#shortcuts.keysOf(s.id).join(' ') !== s.keys.join(' ')
+		)
 	);
 	readonly ownKeysLine = $derived.by(() => {
 		const help = this.#shortcuts.keysOf('global.help');
-		return help.length > 0 ? t('study.session.keysCustom', { key: keyLabel(help[0]).text }) : t('study.session.keysCustomNoHelp');
+		return help.length > 0
+			? t('study.session.keysCustom', { key: keyLabel(help[0]).text })
+			: t('study.session.keysCustomNoHelp');
 	});
 
 	loading = $state(true);
@@ -212,16 +215,17 @@ export class StudySessionController {
 	readonly currentItem = $derived.by(() => this.queue[this.index]);
 	// The step shown by Back, and what the face shows: that step's card
 	// (answer side, the exercise not replayed) or the current card.
-	readonly viewing = $derived.by(() => this.backAt === null ? null : (this.steps[this.backAt] ?? null));
-	readonly shownCard = $derived.by(() => this.viewing !== null ? this.viewing.shown : this.resolved);
+	readonly viewing = $derived.by(() => (this.backAt === null ? null : (this.steps[this.backAt] ?? null)));
+	readonly shownCard = $derived.by(() => (this.viewing !== null ? this.viewing.shown : this.resolved));
 	readonly shownDone = $derived.by(() => this.viewing !== null || this.done);
 	readonly queueProgress = $derived.by(() => progressOf(this.queue, this.index));
 	readonly currentEntry = $derived.by(() =>
 		this.currentItem === undefined ? undefined : this.entries[this.currentItem.entryId]
 	);
 
-	readonly complete = $derived.by(() =>
-		!this.loading &&
+	readonly complete = $derived.by(
+		() =>
+			!this.loading &&
 			this.loadError === '' &&
 			!this.noWorkspace &&
 			this.queue.length > 0 &&
@@ -237,10 +241,19 @@ export class StudySessionController {
 	// is due), while the grammar feature is on; its runs count in this session's EXP and the streak.
 	grammarDone = $state(false);
 	sessionGrammarRuns = $state.raw<readonly GrammarRun[]>([]);
-	readonly grammarOn = $derived.by(() => this.#session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, this.#session.features.list));
+	readonly grammarOn = $derived.by(
+		() => this.#session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, this.#session.features.list)
+	);
 	readonly grammarPending = $derived.by(() => this.config.grammar === true && this.grammarOn && !this.grammarDone);
-	readonly sessionReady = $derived.by(() => !this.missingConfig && !this.workspaceMismatch && !this.loadError && !this.noWorkspace && !this.loading);
-	readonly showGrammar = $derived.by(() => this.sessionReady && this.grammarPending && (this.queue.length === 0 || (this.complete && this.viewing === null)));
+	readonly sessionReady = $derived.by(
+		() => !this.missingConfig && !this.workspaceMismatch && !this.loadError && !this.noWorkspace && !this.loading
+	);
+	readonly showGrammar = $derived.by(
+		() =>
+			this.sessionReady &&
+			this.grammarPending &&
+			(this.queue.length === 0 || (this.complete && this.viewing === null))
+	);
 
 	// The session-done board (#359): when the first card showed and when the last was answered; today's goal.
 	startedAt = $state<number | null>(null);
@@ -251,8 +264,8 @@ export class StudySessionController {
 	menuOpen = $state(false);
 	/** A bury Undo can take back: the item, where it was and the card as it was. */
 	buryUndo = $state.raw<{ item: FlowItem; pos: number } | null>(null);
-	readonly menuCard = $derived.by(() => this.viewing === null && !this.complete ? this.resolved : null);
-	readonly lastStep = $derived.by(() => this.steps.length > 0 ? this.steps[this.steps.length - 1] : undefined);
+	readonly menuCard = $derived.by(() => (this.viewing === null && !this.complete ? this.resolved : null));
+	readonly lastStep = $derived.by(() => (this.steps.length > 0 ? this.steps[this.steps.length - 1] : undefined));
 
 	readonly audioSettings = $derived.by(() => readAudioSettings(this.#session.workspaces.current?.settings));
 	readonly dictationSettings = $derived.by(() => readDictationSettings(this.#session.workspaces.current?.settings));
@@ -273,7 +286,14 @@ export class StudySessionController {
 	 * A re-show is practice (never recorded): no interval.
 	 */
 	readonly intervals = $derived.by((): Record<ReviewGrade, number> | null => {
-		if (!this.done || this.resolved === null || this.finishedAt === null || this.resolved.item.reshow !== undefined || this.recordsAsPractice) return null;
+		if (
+			!this.done ||
+			this.resolved === null ||
+			this.finishedAt === null ||
+			this.resolved.item.reshow !== undefined ||
+			this.recordsAsPractice
+		)
+			return null;
 		const item = this.resolved.item;
 		return nextIntervals(
 			item.virtual ? null : item.cardId,
@@ -307,14 +327,18 @@ export class StudySessionController {
 	 * row to mark until its first grade) and nothing else is running (#302).
 	 * Offline too (#455): the change waits in the outbox.
 	 */
-	readonly canSuspend = $derived.by(() =>
-		this.viewing === null && !this.complete && !this.grading && this.resolved !== null && this.resolved.item.virtual !== true
+	readonly canSuspend = $derived.by(
+		() =>
+			this.viewing === null &&
+			!this.complete &&
+			!this.grading &&
+			this.resolved !== null &&
+			this.resolved.item.virtual !== true
 	);
 
 	constructor(opts: StudySessionOptions) {
 		const session = opts.session;
 		this.#session = session;
-		this.#app = opts.app;
 		this.#shortcuts = opts.shortcuts;
 		this.#hints = opts.hints;
 		this.#deps = { session, app: opts.app, shortcuts: opts.shortcuts, hints: opts.hints, book: newBook() };
@@ -333,7 +357,8 @@ export class StudySessionController {
 		$effect(() => session.zone.onChange((next) => (this.studyDay = next)));
 
 		$effect(() => {
-			if (this.startedAt === null && this.sessionReady && this.currentItem !== undefined) this.startedAt = Date.now();
+			if (this.startedAt === null && this.sessionReady && this.currentItem !== undefined)
+				this.startedAt = Date.now();
 		});
 		$effect(() => {
 			const workspaceId = this.sessionWorkspaceId;
@@ -347,7 +372,12 @@ export class StudySessionController {
 			if (workspaceId === null) return;
 			void loadGoalStatus(session, workspaceId, { force: true })
 				.then((view) => {
-					if (this.sessionWorkspaceId !== workspaceId || view.today.metric === null || view.today.target === null) return;
+					if (
+						this.sessionWorkspaceId !== workspaceId ||
+						view.today.metric === null ||
+						view.today.target === null
+					)
+						return;
 					this.goalView = { text: progressText(view.today, view.sources), fraction: view.today.fraction };
 				})
 				.catch(() => {
@@ -398,7 +428,12 @@ export class StudySessionController {
 			const next = this.queue[this.index + 1];
 			const res = next === undefined ? undefined : this.audioMap[String(next.entryId)];
 			if (res !== undefined && next !== undefined && hasWordAudio(next)) {
-				preloadClips(session.caches.clips, { clips: headwordClips(res), speakText: '', lang: '', deviceVoice: false });
+				preloadClips(session.caches.clips, {
+					clips: headwordClips(res),
+					speakText: '',
+					lang: '',
+					deviceVoice: false
+				});
 			}
 		});
 
@@ -452,12 +487,18 @@ export class StudySessionController {
 				untrack(() => this.prefetchEntry(next.entryId));
 				return;
 			}
-			if (this.#deps.book.prepared !== null && this.#deps.book.prepared.item === next && this.#deps.book.prepared.entry === entry) return;
+			if (
+				this.#deps.book.prepared !== null &&
+				this.#deps.book.prepared.item === next &&
+				this.#deps.book.prepared.entry === entry
+			)
+				return;
 			const seq = ++this.#deps.book.prepareSeq;
 			const cards = untrack(() => this.cards);
 			void untrack(() => this.resolveItem(next, entry)).then(
 				(result) => {
-					if (seq === this.#deps.book.prepareSeq) this.#deps.book.prepared = { item: next, entry, cards, result };
+					if (seq === this.#deps.book.prepareSeq)
+						this.#deps.book.prepared = { item: next, entry, cards, result };
 				},
 				() => {
 					// Resolved again when it is shown; a failure there is handled there.
@@ -468,7 +509,8 @@ export class StudySessionController {
 		// The screen stays on while cards are being studied; it may sleep again at the end of the session and when
 		// the page is left (the effect's cleanup).
 		$effect(() => {
-			if (this.missingConfig || this.complete || this.loading || this.loadError !== '' || this.noWorkspace) return;
+			if (this.missingConfig || this.complete || this.loading || this.loadError !== '' || this.noWorkspace)
+				return;
 			return keepAwake();
 		});
 
@@ -556,7 +598,8 @@ export class StudySessionController {
 	speakingAccents = (entry: Entry, said: string): Promise<PitchAccentPattern[]> =>
 		sessionResolve.speakingAccents(this, this.#deps, entry, said);
 
-	firstKeptTake = (entryId: number): Promise<KeptTake | null> => sessionResolve.firstKeptTake(this, this.#deps, entryId);
+	firstKeptTake = (entryId: number): Promise<KeptTake | null> =>
+		sessionResolve.firstKeptTake(this, this.#deps, entryId);
 
 	/**
 	 * speakingModel: the model's audio of a card's Say it, to compare a take with (#519, lib/speaking/modelSource.ts):
@@ -565,7 +608,12 @@ export class StudySessionController {
 	 * undefined when none can be had here.
 	 */
 	speakingModel = (audio: CardAudio): (() => Promise<ModelAudio | null>) | undefined =>
-		modelLoader({ audio, clips: this.#session.caches.clips, ai: this.#session.aiVoice, natural: this.#session.naturalVoice });
+		modelLoader({
+			audio,
+			clips: this.#session.caches.clips,
+			ai: this.#session.aiVoice,
+			natural: this.#session.naturalVoice
+		});
 
 	/** setSpokenTake keeps the latest take of the speaking card on screen (SpeakingCard's onTake). */
 	setSpokenTake = (take: { key: string; blob: Blob }): void => {
@@ -586,8 +634,14 @@ export class StudySessionController {
 	segmentOf = (language: string, sentence: Sentence): Promise<SegmentMatch[]> =>
 		sessionResolve.segmentOf(this, this.#deps, language, sentence);
 
-	resolveCloze = (item: FlowItem, entry: Entry, language: string, history: readonly ReviewEvent[], now: Date, base: Resolved): Promise<Resolved | null> =>
-		sessionResolve.resolveCloze(this, item, entry, language, history, now, base);
+	resolveCloze = (
+		item: FlowItem,
+		entry: Entry,
+		language: string,
+		history: readonly ReviewEvent[],
+		now: Date,
+		base: Resolved
+	): Promise<Resolved | null> => sessionResolve.resolveCloze(this, item, entry, language, history, now, base);
 
 	dropIneligible = (item: FlowItem, entry: Entry | null): void =>
 		sessionEntries.dropIneligible(this, this.#deps, item, entry);
@@ -598,11 +652,16 @@ export class StudySessionController {
 	playCurrent = (rate?: number): void => {
 		const currentAudio = this.currentAudio;
 		if (!canSound(currentAudio) || currentAudio === null) return;
-		void activate(this.#session.player, currentAudio, currentAudio.lang, rate === 1 ? undefined : rate).catch(() => {});
+		void activate(this.#session.player, currentAudio, currentAudio.lang, rate === 1 ? undefined : rate).catch(
+			() => {}
+		);
 	};
 
 	retryLoad = (): void => {
-		void this.load(this.#session.workspaces.current?.id ?? null, this.#session.workspaces.current?.language ?? null);
+		void this.load(
+			this.#session.workspaces.current?.id ?? null,
+			this.#session.workspaces.current?.language ?? null
+		);
 	};
 
 	retryEntry = (): void => {

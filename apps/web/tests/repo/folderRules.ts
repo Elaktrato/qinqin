@@ -331,7 +331,9 @@ export function studyCoreImportFindings(files: SourceFile[]): string[] {
 	const g = graph(files);
 	const out: string[] = [];
 	for (const f of files) {
-		const bound = STUDY_CORE_FOLDERS.some((d) => f.path.startsWith(`lib/${d}/`)) || FLASHCARDS_FREE.some((p) => f.path.startsWith(p));
+		const bound =
+			STUDY_CORE_FOLDERS.some((d) => f.path.startsWith(`lib/${d}/`)) ||
+			FLASHCARDS_FREE.some((p) => f.path.startsWith(p));
 		if (!bound || isTestOnly(f.path)) continue;
 		for (const t of g.imports.get(f.path) ?? []) {
 			if (FLASHCARDS.some((p) => t.startsWith(p))) out.push(`${f.path} imports ${t}`);
@@ -447,7 +449,8 @@ export function addonEntryFindings(files: SourceFile[], extension: SourceFile[])
 			const web = extensionTarget(f.path, spec, g.known);
 			if (web === null) continue;
 			if (web.target === null) out.push(`${f.path}: ${spec} names no file`);
-			else if (web.target !== ADDON_ENTRY && !ADDON_STYLES.includes(web.target)) out.push(notEntry(f.path, web.target));
+			else if (web.target !== ADDON_ENTRY && !ADDON_STYLES.includes(web.target))
+				out.push(notEntry(f.path, web.target));
 		}
 	}
 	return out;

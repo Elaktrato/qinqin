@@ -68,8 +68,9 @@ func (k *softKey) authData(rpID string, attested bool) []byte {
 		out = append(out, make([]byte, 16)...) // AAGUID: none
 		out = binary.BigEndian.AppendUint16(out, uint16(len(k.credID)))
 		out = append(out, k.credID...)
-		x := k.priv.PublicKey.X.FillBytes(make([]byte, 32))
-		y := k.priv.PublicKey.Y.FillBytes(make([]byte, 32))
+		// The uncompressed point: 0x04, then X and Y of 32 bytes each.
+		point, _ := k.priv.PublicKey.Bytes()
+		x, y := point[1:33], point[33:65]
 		cose, _ := cbor.Marshal(map[int]any{1: 2, 3: -7, -1: 1, -2: x, -3: y})
 		out = append(out, cose...)
 	}

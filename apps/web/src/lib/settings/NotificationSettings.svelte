@@ -273,7 +273,11 @@
 		const state = await port.requestPermission().catch(() => 'unsupported' as const);
 		permission = state;
 		if (state === 'granted') apply({ channels: { device: true } });
-		else deviceMessage = state === 'denied' || state === 'prompt' ? 'settings.reminders.channels.device.denied' : 'settings.reminders.channels.device.unsupported';
+		else
+			deviceMessage =
+				state === 'denied' || state === 'prompt'
+					? 'settings.reminders.channels.device.denied'
+					: 'settings.reminders.channels.device.unsupported';
 	}
 
 	async function test(channel: TestChannel): Promise<void> {
@@ -302,7 +306,9 @@
 	{#if newer}<p class="error" role="alert">{t('settings.reminders.newer')}</p>{/if}
 
 	<div class="state" role="status">
-		{#if saveStatus === 'saving'}{t('common.state.saving')}{:else if saveStatus === 'saved'}{t('settings.reminders.saved')}{/if}
+		{#if saveStatus === 'saving'}{t('common.state.saving')}{:else if saveStatus === 'saved'}{t(
+				'settings.reminders.saved'
+			)}{/if}
 	</div>
 	{#if saveStatus === 'error'}
 		<div class="error-row" role="alert">
@@ -312,13 +318,23 @@
 	{/if}
 
 	<Section>
-		<SwitchRow label={t('settings.reminders.enabled.label')} checked={settings.enabled} disabled={readOnly} onchange={(on) => apply({ enabled: on })} />
+		<SwitchRow
+			label={t('settings.reminders.enabled.label')}
+			checked={settings.enabled}
+			disabled={readOnly}
+			onchange={(on) => apply({ enabled: on })}
+		/>
 		<p class="hint">{t('settings.reminders.enabled.hint')}</p>
 	</Section>
 
 	<Section title={t('settings.reminders.kinds.legend')} level={3}>
 		{#each REMINDER_KINDS as kind (kind)}
-			<SwitchRow label={t(KIND_LABELS[kind])} checked={settings.kinds[kind]} disabled={readOnly} onchange={(on) => apply({ kinds: { [kind]: on } })} />
+			<SwitchRow
+				label={t(KIND_LABELS[kind])}
+				checked={settings.kinds[kind]}
+				disabled={readOnly}
+				onchange={(on) => apply({ kinds: { [kind]: on } })}
+			/>
 		{/each}
 	</Section>
 
@@ -349,7 +365,9 @@
 						onchange={commitTimes}
 					/>
 					{#if timeDrafts.length > 1}
-						<Button variant="plain" disabled={readOnly} onclick={() => removeTime(index)}>{t('settings.reminders.times.remove', { n: index + 1 })}</Button>
+						<Button variant="plain" disabled={readOnly} onclick={() => removeTime(index)}>
+							{t('settings.reminders.times.remove', { n: index + 1 })}
+						</Button>
 					{/if}
 				</li>
 			{/each}
@@ -369,14 +387,25 @@
 		<p class="hint">{t('settings.reminders.quiet.hint')}</p>
 		{#if settings.quiet !== null}
 			<div class="quiet">
-				<Field label={t('settings.reminders.quiet.start')} type="time" value={settings.quiet.start} disabled={readOnly} onchange={(event) => setQuiet('start', event.currentTarget.value)} />
-				<Field label={t('settings.reminders.quiet.end')} type="time" value={settings.quiet.end} disabled={readOnly} onchange={(event) => setQuiet('end', event.currentTarget.value)} />
+				<Field
+					label={t('settings.reminders.quiet.start')}
+					type="time"
+					value={settings.quiet.start}
+					disabled={readOnly}
+					onchange={(event) => setQuiet('start', event.currentTarget.value)}
+				/>
+				<Field
+					label={t('settings.reminders.quiet.end')}
+					type="time"
+					value={settings.quiet.end}
+					disabled={readOnly}
+					onchange={(event) => setQuiet('end', event.currentTarget.value)}
+				/>
 			</div>
 		{/if}
 	</Section>
 
 	<Section title={t('settings.reminders.channels.legend')} level={3}>
-
 		<div class="channel">
 			<SwitchRow
 				label={t('settings.reminders.channels.email.label')}
@@ -385,10 +414,19 @@
 				onchange={(on) => apply({ channels: { email: on } })}
 			/>
 			<p class="hint" id="{uid}-email-hint">
-				{emailAvailable ? t('settings.reminders.channels.email.hint') : t('settings.reminders.channels.email.unavailable')}
+				{emailAvailable
+					? t('settings.reminders.channels.email.hint')
+					: t('settings.reminders.channels.email.unavailable')}
 			</p>
 			{#if settings.channels.email && emailAvailable}
-				<Button variant="plain" disabled={tests.email.busy} aria-describedby="{uid}-email-test" onclick={() => test('email')}>{t('settings.reminders.test.button')}</Button>
+				<Button
+					variant="plain"
+					disabled={tests.email.busy}
+					aria-describedby="{uid}-email-test"
+					onclick={() => test('email')}
+				>
+					{t('settings.reminders.test.button')}
+				</Button>
 			{/if}
 			<p id="{uid}-email-test" class:error={tests.email.failed} role="status">{tests.email.text}</p>
 		</div>
@@ -403,16 +441,29 @@
 						onchange={(on) => void togglePush(on)}
 					/>
 					<p class="hint" id="{uid}-push-hint">
-						{pushAvailable ? t('settings.reminders.channels.push.hint') : t('settings.reminders.channels.push.serverUnavailable')}
+						{pushAvailable
+							? t('settings.reminders.channels.push.hint')
+							: t('settings.reminders.channels.push.serverUnavailable')}
 					</p>
 				{:else}
 					<p><strong>{t('settings.reminders.channels.push.label')}</strong></p>
-					<p class="hint" id="{uid}-push-hint">{t(SUPPORT_TEXT[support.reason] ?? 'settings.reminders.push.unsupported')}</p>
+					<p class="hint" id="{uid}-push-hint">
+						{t(SUPPORT_TEXT[support.reason] ?? 'settings.reminders.push.unsupported')}
+					</p>
 				{/if}
 				{#if pushMessage !== ''}<p class="error" role="alert">{t(pushMessage)}</p>{/if}
-				{#if support.ok && permission === 'denied' && !thisSubscribed}<p class="hint">{t('settings.reminders.push.denied')}</p>{/if}
+				{#if support.ok && permission === 'denied' && !thisSubscribed}<p class="hint">
+						{t('settings.reminders.push.denied')}
+					</p>{/if}
 				{#if settings.channels.push && devices.length > 0 && pushAvailable}
-					<Button variant="plain" disabled={tests.push.busy} aria-describedby="{uid}-push-test" onclick={() => test('push')}>{t('settings.reminders.test.button')}</Button>
+					<Button
+						variant="plain"
+						disabled={tests.push.busy}
+						aria-describedby="{uid}-push-test"
+						onclick={() => test('push')}
+					>
+						{t('settings.reminders.test.button')}
+					</Button>
 				{/if}
 				<p id="{uid}-push-test" class:error={tests.push.failed} role="status">{tests.push.text}</p>
 
@@ -424,11 +475,22 @@
 						<ul class="devices" aria-labelledby="{uid}-devices">
 							{#each devices as device (device.id)}
 								<li>
-									<Row label={device.label} value={device.current ? `(${t('settings.reminders.push.thisDevice')})` : undefined}>
+									<Row
+										label={device.label}
+										value={device.current
+											? `(${t('settings.reminders.push.thisDevice')})`
+											: undefined}
+									>
 										{#snippet trail()}
-											<Button variant="plain" aria-label={t('settings.reminders.push.removeLabel', { label: device.label })} onclick={() => remove(device)}
-												>{t('settings.reminders.push.remove')}</Button
+											<Button
+												variant="plain"
+												aria-label={t('settings.reminders.push.removeLabel', {
+													label: device.label
+												})}
+												onclick={() => remove(device)}
 											>
+												{t('settings.reminders.push.remove')}
+											</Button>
 										{/snippet}
 									</Row>
 								</li>

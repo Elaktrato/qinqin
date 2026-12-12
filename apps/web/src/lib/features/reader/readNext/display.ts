@@ -22,7 +22,9 @@ export function whereText(c: ReadNextCandidate): string {
 		case 'book': {
 			const at = { n: c.book.chapter + 1, total: c.book.chapters };
 			const name = c.book.chapterTitle.trim();
-			return name && c.book.chapters > 1 ? t('reader.readNext.chapterNamed', { ...at, name }) : t('reader.readNext.chapter', at);
+			return name && c.book.chapters > 1
+				? t('reader.readNext.chapterNamed', { ...at, name })
+				: t('reader.readNext.chapter', at);
 		}
 		case 'graded':
 			return t('reader.readNext.graded', { level: c.graded.levelName });

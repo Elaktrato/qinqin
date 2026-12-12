@@ -1,4 +1,3 @@
-
 /**
  * Self-hosted stroke-order data. The server serves the installed strokes
  * package under /hanzi/ with codepoint names (U597D.json, upper-case hex), so
@@ -33,12 +32,18 @@ export function strokeUrl(ch: string, lang?: string): string {
  * answered at all (the fetch rejected: offline, and the worker has no saved
  * copy of the file), as opposed to a server that answered with an error.
  */
-export type StrokeResult = { kind: 'ok'; data: unknown } | { kind: 'missing' } | { kind: 'error'; unreachable: boolean };
+export type StrokeResult =
+	{ kind: 'ok'; data: unknown } | { kind: 'missing' } | { kind: 'error'; unreachable: boolean };
 
 // One promise per character and language; ok and missing results are cached so a known
 // character is not refetched on every render. Transient errors are not.
 
-export function fetchStrokeData(cache: StrokeCache, ch: string, fetchFn: typeof fetch = fetch, lang?: string): Promise<StrokeResult> {
+export function fetchStrokeData(
+	cache: StrokeCache,
+	ch: string,
+	fetchFn: typeof fetch = fetch,
+	lang?: string
+): Promise<StrokeResult> {
 	const key = `${usableLang(lang) ?? ''}|${ch}`;
 	const hit = cache.cache.get(key);
 	if (hit) return hit;

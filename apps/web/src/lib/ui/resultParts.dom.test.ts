@@ -71,7 +71,11 @@ describe('GradeTrail', () => {
 			]
 		});
 		const list = screen.getByRole('list', { name: 'Last 3 reviews, oldest first' });
-		expect([...list.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Review 1: Again', 'Review 2: Good', 'Review 3: Easy']);
+		expect([...list.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
+			'Review 1: Again',
+			'Review 2: Good',
+			'Review 3: Easy'
+		]);
 		expect(container.querySelector('li.again')?.getAttribute('title')).toBe('Review 1: Again');
 		expect(container.querySelectorAll('li.easy')).toHaveLength(1);
 	});

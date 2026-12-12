@@ -13,7 +13,11 @@ import type { WidgetDef } from './types';
  * language (no workspace) applies no filter. A duplicated id keeps its first
  * widget.
  */
-export function allWidgets(states: readonly FeatureSwitch[], language: string | null, core: WidgetDef[] = coreWidgets): WidgetDef[] {
+export function allWidgets(
+	states: readonly FeatureSwitch[],
+	language: string | null,
+	core: WidgetDef[] = coreWidgets
+): WidgetDef[] {
 	const seen = new Set<string>();
 	return [...core, ...featureWidgets(states)].filter((widget) => {
 		if (seen.has(widget.id)) return false;

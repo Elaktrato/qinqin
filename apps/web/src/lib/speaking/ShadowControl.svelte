@@ -63,8 +63,10 @@
 		aria-describedby={describedBy}
 		aria-busy={open && pending}
 		onclick={toggle}
-		data-testid="shadow-say-it">{t('flashcards.listening.sayIt')}</Button
+		data-testid="shadow-say-it"
 	>
+		{t('flashcards.listening.sayIt')}
+	</Button>
 </div>
 {#if open && !pending}
 	<div id="{uid}-panel" class="shadow">

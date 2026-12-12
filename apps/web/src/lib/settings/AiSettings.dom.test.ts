@@ -23,26 +23,95 @@ import AiSettings from './AiSettings.svelte';
 const m = vi.mocked(ai);
 
 const prov = (over: Partial<ProviderInfo> & { id: string; name: string }): ProviderInfo => ({
-	kind: 'openai', custom: false, keyRequired: true, defaultModel: 'm', models: [{ id: 'm', label: 'M' }],
-	structured: 'json_schema', vision: true, ...over
+	kind: 'openai',
+	custom: false,
+	keyRequired: true,
+	defaultModel: 'm',
+	models: [{ id: 'm', label: 'M' }],
+	structured: 'json_schema',
+	vision: true,
+	...over
 });
 
-const ANTHROPIC = prov({ id: 'anthropic', name: 'Anthropic', kind: 'anthropic', defaultModel: 'claude-opus-5-5', keyUrl: 'https://platform.claude.com/settings/keys', models: [{ id: 'claude-opus-5-5', label: 'Claude Opus 5.5' }, { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' }] });
-const OPENAI = prov({ id: 'openai', name: 'OpenAI', defaultModel: 'gpt-6-astra', keyUrl: 'https://platform.openai.com/api-keys', models: [{ id: 'gpt-6-astra', label: 'GPT-6 Astra' }] });
-const DEEPSEEK = prov({ id: 'deepseek', name: 'DeepSeek', defaultModel: 'deepseek-flash', structured: 'json_object', models: [{ id: 'deepseek-flash', label: 'DeepSeek Flash', vision: true }, { id: 'deepseek-v4-pro', label: 'DeepSeek V4 Pro', vision: false }] });
-const CUSTOM = prov({ id: 'custom-abcdefghij', name: 'Company gateway', custom: true, host: 'llm.example.com', keyRequired: false, defaultModel: 'llama3', models: [{ id: 'llama3', label: 'llama3' }], structured: 'json_object' });
-const KEYLESS_SECOND = prov({ id: 'custom-zzzzzzzzzz', name: 'Needs key', custom: true, host: 'k.example.com', keyRequired: true, defaultModel: 'x', models: [{ id: 'x', label: 'x' }] });
+const ANTHROPIC = prov({
+	id: 'anthropic',
+	name: 'Anthropic',
+	kind: 'anthropic',
+	defaultModel: 'claude-opus-5-5',
+	keyUrl: 'https://platform.claude.com/settings/keys',
+	models: [
+		{ id: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
+		{ id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' }
+	]
+});
+const OPENAI = prov({
+	id: 'openai',
+	name: 'OpenAI',
+	defaultModel: 'gpt-6-astra',
+	keyUrl: 'https://platform.openai.com/api-keys',
+	models: [{ id: 'gpt-6-astra', label: 'GPT-6 Astra' }]
+});
+const DEEPSEEK = prov({
+	id: 'deepseek',
+	name: 'DeepSeek',
+	defaultModel: 'deepseek-flash',
+	structured: 'json_object',
+	models: [
+		{ id: 'deepseek-flash', label: 'DeepSeek Flash', vision: true },
+		{ id: 'deepseek-v4-pro', label: 'DeepSeek V4 Pro', vision: false }
+	]
+});
+const CUSTOM = prov({
+	id: 'custom-abcdefghij',
+	name: 'Company gateway',
+	custom: true,
+	host: 'llm.example.com',
+	keyRequired: false,
+	defaultModel: 'llama3',
+	models: [{ id: 'llama3', label: 'llama3' }],
+	structured: 'json_object'
+});
+const KEYLESS_SECOND = prov({
+	id: 'custom-zzzzzzzzzz',
+	name: 'Needs key',
+	custom: true,
+	host: 'k.example.com',
+	keyRequired: true,
+	defaultModel: 'x',
+	models: [{ id: 'x', label: 'x' }]
+});
 
-const key = (provider: string, model: string, over: Partial<StoredKey> = {}): StoredKey => ({ provider, hint: '…1234', model, state: 'ok', createdAt: '', ...over });
+const key = (provider: string, model: string, over: Partial<StoredKey> = {}): StoredKey => ({
+	provider,
+	hint: '…1234',
+	model,
+	state: 'ok',
+	createdAt: '',
+	...over
+});
 
 function status(over: Partial<AiStatus> = {}): AiStatus {
 	return {
-		secret: 'ok', provider: '', fake: false, key: null, keys: [], active: null, models: [],
+		secret: 'ok',
+		provider: '',
+		fake: false,
+		key: null,
+		keys: [],
+		active: null,
+		models: [],
 		usage: { callsLastHour: 0, limitPerHour: 30, inputTokens: 0, outputTokens: 0 },
-		available: false, reason: 'no_key', ...over
+		available: false,
+		reason: 'no_key',
+		...over
 	};
 }
-const active = (provider: string, name: string, model: string) => ({ provider, name, model, vision: true, structured: 'json_schema' as const });
+const active = (provider: string, name: string, model: string) => ({
+	provider,
+	name,
+	model,
+	vision: true,
+	structured: 'json_schema' as const
+});
 
 function providers(over: Partial<ProvidersResponse> = {}): ProvidersResponse {
 	return { providers: [ANTHROPIC, OPENAI, DEEPSEEK, CUSTOM], canManageCustom: false, privateAllowed: false, ...over };
@@ -50,7 +119,10 @@ function providers(over: Partial<ProvidersResponse> = {}): ProvidersResponse {
 
 const configured = status({
 	keys: [key('anthropic', 'claude-opus-5-5'), key('openai', 'gpt-6-astra')],
-	active: active('anthropic', 'Anthropic', 'claude-opus-5-5'), available: true, reason: '', provider: 'anthropic'
+	active: active('anthropic', 'Anthropic', 'claude-opus-5-5'),
+	available: true,
+	reason: '',
+	provider: 'anthropic'
 });
 
 function setup(st: AiStatus, pr: ProvidersResponse = providers()) {
@@ -109,7 +181,14 @@ describe('Settings → AI key field and progress', () => {
 		const live = screen.getByRole('status');
 		expect(live.getAttribute('aria-live')).toBe('polite');
 		await waitFor(() => expect(live.textContent).toBe('Checking the key…'));
-		release(status({ keys: [key('openai', 'gpt-6-astra')], active: active('openai', 'OpenAI', 'gpt-6-astra'), available: true, reason: '' }));
+		release(
+			status({
+				keys: [key('openai', 'gpt-6-astra')],
+				active: active('openai', 'OpenAI', 'gpt-6-astra'),
+				available: true,
+				reason: ''
+			})
+		);
 		await waitFor(() => expect(live.textContent).toBe('Saved'));
 	});
 
@@ -123,7 +202,6 @@ describe('Settings → AI key field and progress', () => {
 		release(configured);
 		await waitFor(() => expect(screen.getByRole('status').textContent).toContain('works'));
 	});
-
 });
 
 describe('Settings → AI', () => {
@@ -133,12 +211,16 @@ describe('Settings → AI', () => {
 		expect(screen.queryByRole('link', { name: 'Custom endpoints' })).toBeNull();
 		cleanup();
 		setup(configured, providers({ canManageCustom: true }));
-		expect((await screen.findByRole('link', { name: 'Custom endpoints' })).getAttribute('href')).toBe('/settings?tab=admin&section=ai');
+		expect((await screen.findByRole('link', { name: 'Custom endpoints' })).getAttribute('href')).toBe(
+			'/settings?tab=admin&section=ai'
+		);
 	});
 
 	it('links to the journal settings with the row’s chevron only, no arrow in the label', async () => {
 		setup(configured);
-		const link = await screen.findByRole('link', { name: 'Journal settings (correction guidance, explanation language)' });
+		const link = await screen.findByRole('link', {
+			name: 'Journal settings (correction guidance, explanation language)'
+		});
 		expect(link.getAttribute('href')).toBe('/journal/settings');
 		expect(link.textContent).not.toContain('→');
 	});
@@ -161,9 +243,18 @@ describe('Settings → AI', () => {
 		await fireEvent.change(select, { target: { value: 'deepseek' } });
 		const input = screen.getByLabelText('API key') as HTMLInputElement;
 		await fireEvent.input(input, { target: { value: '  sk-fake-deepseek-key-0001  ' } });
-		m.saveAiKey.mockResolvedValue(status({ keys: [key('deepseek', 'deepseek-flash')], active: active('deepseek', 'DeepSeek', 'deepseek-flash'), available: true, reason: '' }));
+		m.saveAiKey.mockResolvedValue(
+			status({
+				keys: [key('deepseek', 'deepseek-flash')],
+				active: active('deepseek', 'DeepSeek', 'deepseek-flash'),
+				available: true,
+				reason: ''
+			})
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
-		await waitFor(() => expect(m.saveAiKey).toHaveBeenCalledWith('deepseek', 'sk-fake-deepseek-key-0001', 'deepseek-flash'));
+		await waitFor(() =>
+			expect(m.saveAiKey).toHaveBeenCalledWith('deepseek', 'sk-fake-deepseek-key-0001', 'deepseek-flash')
+		);
 		await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Saved'));
 		expect((screen.queryByLabelText('API key') as HTMLInputElement | null)?.value ?? '').toBe('');
 		expect(within(rows()[0]).getByText('DeepSeek')).toBeTruthy();
@@ -174,9 +265,13 @@ describe('Settings → AI', () => {
 		await fireEvent.change(await screen.findByLabelText('Provider'), { target: { value: 'openai' } });
 		const input = screen.getByLabelText('API key') as HTMLInputElement;
 		await fireEvent.input(input, { target: { value: 'sk-fake-bad-key-0001xxxxx' } });
-		m.saveAiKey.mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'key_rejected', message: 'The provider rejected the API key.' })));
+		m.saveAiKey.mockRejectedValue(
+			new ApiError(422, JSON.stringify({ error: 'key_rejected', message: 'The provider rejected the API key.' }))
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
-		await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('The provider rejected the API key.'));
+		await waitFor(() =>
+			expect(screen.getByRole('alert').textContent).toContain('The provider rejected the API key.')
+		);
 		expect((screen.getByLabelText('API key') as HTMLInputElement).value).toBe('');
 	});
 
@@ -193,7 +288,9 @@ describe('Settings → AI', () => {
 	it('Make active calls setActiveProvider and moves the badge', async () => {
 		setup(configured);
 		await screen.findByRole('list', { name: 'Your providers' });
-		m.setActiveProvider.mockResolvedValue(status({ ...configured, active: active('openai', 'OpenAI', 'gpt-6-astra') }));
+		m.setActiveProvider.mockResolvedValue(
+			status({ ...configured, active: active('openai', 'OpenAI', 'gpt-6-astra') })
+		);
 		await fireEvent.click(within(rows()[1]).getByRole('button', { name: /Make OpenAI active/ }));
 		await waitFor(() => expect(m.setActiveProvider).toHaveBeenCalledWith('openai'));
 		await waitFor(() => expect(within(rows()[0]).getByText('OpenAI')).toBeTruthy());
@@ -231,10 +328,19 @@ describe('Settings → AI', () => {
 		expect(m.deleteAiKey).not.toHaveBeenCalled();
 		await fireEvent.keyDown(sheet, { key: 'Escape' });
 		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-		await waitFor(() => expect(document.activeElement).toBe(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ })));
+		await waitFor(() =>
+			expect(document.activeElement).toBe(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ }))
+		);
 		await fireEvent.click(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ }));
 		m.deleteAiKey.mockResolvedValue(undefined);
-		m.getAiStatus.mockResolvedValue(status({ keys: [key('anthropic', 'claude-opus-5-5')], active: active('anthropic', 'Anthropic', 'claude-opus-5-5'), available: true, reason: '' }));
+		m.getAiStatus.mockResolvedValue(
+			status({
+				keys: [key('anthropic', 'claude-opus-5-5')],
+				active: active('anthropic', 'Anthropic', 'claude-opus-5-5'),
+				available: true,
+				reason: ''
+			})
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Yes, remove' }));
 		await waitFor(() => expect(m.deleteAiKey).toHaveBeenCalledWith('openai'));
 		await waitFor(() => expect(rows()).toHaveLength(1));
@@ -259,7 +365,14 @@ describe('Settings → AI', () => {
 		expect(screen.getByText(/Optional/)).toBeTruthy();
 		const save = screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement;
 		expect(save.disabled).toBe(false);
-		m.saveAiKey.mockResolvedValue(status({ keys: [key('custom-abcdefghij', 'llama3')], active: active('custom-abcdefghij', 'Company gateway', 'llama3'), available: true, reason: '' }));
+		m.saveAiKey.mockResolvedValue(
+			status({
+				keys: [key('custom-abcdefghij', 'llama3')],
+				active: active('custom-abcdefghij', 'Company gateway', 'llama3'),
+				available: true,
+				reason: ''
+			})
+		);
 		await fireEvent.click(save);
 		await waitFor(() => expect(m.saveAiKey).toHaveBeenCalledWith('custom-abcdefghij', '', 'llama3'));
 	});
@@ -279,9 +392,13 @@ describe('Settings → AI', () => {
 	});
 
 	it('disabled provider row offers Remove only', async () => {
-		setup(status({
-			keys: [key('gemini', 'gemini-3.8-flash')], disabledProviders: ['gemini'], reason: 'no_selection'
-		}));
+		setup(
+			status({
+				keys: [key('gemini', 'gemini-3.8-flash')],
+				disabledProviders: ['gemini'],
+				reason: 'no_selection'
+			})
+		);
 		await screen.findByRole('list', { name: 'Your providers' });
 		const row = rows()[0];
 		expect(within(row).getByText('Turned off by the server')).toBeTruthy();

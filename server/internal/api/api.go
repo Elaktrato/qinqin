@@ -133,7 +133,9 @@ type testHooks struct {
 	routes      []route
 	social      map[string]bool
 	storageDone chan struct{} // receives once per finished storage scan
-	healthDone  chan string   // receives a repair's name when it ends
+	// readNextBudget is how long one read-next request counts; 0: readnext.DefaultBudget.
+	readNextBudget time.Duration
+	healthDone     chan string // receives a repair's name when it ends
 	// healthDial replaces the post-quantum check's connection to the public
 	// address; nil: the network guard's dialer.
 	healthDial func(ctx context.Context, network, addr string) (net.Conn, error)
@@ -513,7 +515,7 @@ func readBodyErr(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, e
 }
 
 func handleHealthz(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("ok"))
+	_, _ = w.Write([]byte("ok"))
 }
 
 // writeJSON writes v as a JSON response body with the given status.
@@ -525,5 +527,5 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	w.Write(body)
+	_, _ = w.Write(body)
 }

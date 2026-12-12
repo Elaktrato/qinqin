@@ -9,7 +9,11 @@
 [lang|='zh'] {
 	--font-hanzi: var(--font-hanzi-hans);
 }
-[lang|='zh-Hant'], [lang|='zh-TW'], [lang|='zh-HK'], [lang|='zh-MO'], [lang|='zh-Bopo'] {
+[lang|='zh-Hant'],
+[lang|='zh-TW'],
+[lang|='zh-HK'],
+[lang|='zh-MO'],
+[lang|='zh-Bopo'] {
 	--font-hanzi: var(--font-hanzi-hant);
 }
 [lang|='ja'] {
@@ -19,10 +23,12 @@
 body [lang] {
 	font-family: var(--font-ui);
 }
-body [lang|='zh'], body [lang|='ja'] {
+body [lang|='zh'],
+body [lang|='ja'] {
 	font-family: var(--font-hanzi);
 }
-body [lang|='zh-Latn'], body [lang|='ja-Latn'] {
+body [lang|='zh-Latn'],
+body [lang|='ja-Latn'] {
 	font-family: var(--font-ui);
 }
 
@@ -34,11 +40,15 @@ body {
 	--latin-letter-spacing: var(--reading-letter-spacing, 0em);
 	--latin-word-spacing: var(--reading-word-spacing, 0em);
 }
-html[lang|='ja'] body, body [lang|='zh'], body [lang|='ja'] {
+html[lang|='ja'] body,
+body [lang|='zh'],
+body [lang|='ja'] {
 	--latin-letter-spacing: normal;
 	--latin-word-spacing: normal;
 }
-body [lang|='zh-Latn'], body [lang|='ja-Latn'], body [lang]:not([lang|='zh'], [lang|='ja']) {
+body [lang|='zh-Latn'],
+body [lang|='ja-Latn'],
+body [lang]:not([lang|='zh'], [lang|='ja']) {
 	--latin-letter-spacing: var(--reading-letter-spacing, 0em);
 	--latin-word-spacing: var(--reading-word-spacing, 0em);
 }

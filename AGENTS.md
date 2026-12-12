@@ -17,7 +17,11 @@ Node 26 (`.nvmrc`) and the Go of `server/go.mod`. All targets run what CI runs (
 ```sh
 make install      # npm ci in apps/web, apps/android, scripts/fonts (once)
 make test         # script tests, web, Android, font pack, go test
-make lint         # seed archives, type checks (svelte-check, tsc), go mod verify, go vet
+make test-race    # go test -race (CI's go job runs this instead of plain go test)
+make lint         # seed archives, lint-web and lint-go
+make lint-web     # type checks (svelte-check, tsc), ESLint, Prettier check (web, add-on, Android)
+make lint-go      # go mod verify, go vet, gofmt -l, golangci-lint (server/.golangci.yml)
+make format       # Prettier writes the web app, the add-on and the Android shell
 make docs-check   # sources, generated API pages, schema page, repository guard tests
 make build        # web app + browser add-on
 make e2e          # Playwright suite; E2E_ARGS=study runs one spec (needs Chromium)
@@ -45,6 +49,9 @@ Run `make lint` and `make test` before you call a change done. Never run two web
   - [0005](docs/architecture/0005-test-conventions.md): Go tests use `dbtest.Open(t)`; web tests use `lib/testing/context.ts`; no wall-clock assertions.
   - [0007](docs/architecture/0007-browser-end-to-end-tests.md): e2e has no fixed sleeps and no retries.
   - [0009](docs/architecture/0009-web-state-model.md): no `svelte/store`, no module-level state; `useApp()` / `useSession()`.
+- **Formatting and lint** (#410): run `make format` before committing; `make lint` fails on Prettier, ESLint
+  (`apps/web/eslint.config.js`), `gofmt` and golangci-lint (`server/.golangci.yml`) findings. Fix the finding; never
+  add a disable or `nolint` comment to get to green.
 - **File size**: a non-test source file stays at or under 800 lines (`apps/web/tests/repo/fileSize.test.ts`). The
   files over it are in `fileSize.allow.json` beside it; they may not grow, and a split lowers their ceiling.
 - **Contracts**: [`docs/contracts/`](docs/contracts/README.md) holds the JSON fixtures Go and web must both pass. A

@@ -7,7 +7,11 @@ const MAX = 60;
 export function entryLabel(entry: Pick<JournalEntry, 'title' | 'text'>): string {
 	const title = entry.title.trim();
 	if (title) return title;
-	const line = entry.text.split('\n').find((l) => l.trim() !== '')?.trim() ?? '';
+	const line =
+		entry.text
+			.split('\n')
+			.find((l) => l.trim() !== '')
+			?.trim() ?? '';
 	if (!line) return t('journal.untitled');
 	const chars = [...line];
 	return chars.length > MAX ? chars.slice(0, MAX).join('') + '…' : line;

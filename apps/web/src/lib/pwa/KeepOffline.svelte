@@ -35,15 +35,21 @@
 </script>
 
 {#if offline.supported && (row !== undefined || kept !== undefined)}
-	<SwitchRow label={label ?? t('pwa.dictionaries.keep')} sub={view.sub} checked={view.checked} disabled={userId === null} onchange={toggle} />
+	<SwitchRow
+		label={label ?? t('pwa.dictionaries.keep')}
+		sub={view.sub}
+		checked={view.checked}
+		disabled={userId === null}
+		onchange={toggle}
+	/>
 	{#if view.low && offline.free !== null}
 		<p class="low">{t('pwa.dictionaries.lowSpace', { free: formatApproxBytes(offline.free) })}</p>
 	{/if}
 	{#if view.update !== null}
 		<p class="update">
-			<Button variant="plain" onclick={() => userId !== null && void offline.updateNow(userId)}
-				>{t('pwa.dictionaries.updateAvailable', { size: formatBytes(view.update) })}</Button
-			>
+			<Button variant="plain" onclick={() => userId !== null && void offline.updateNow(userId)}>
+				{t('pwa.dictionaries.updateAvailable', { size: formatBytes(view.update) })}
+			</Button>
 		</p>
 	{/if}
 {/if}

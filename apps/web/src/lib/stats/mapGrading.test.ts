@@ -20,7 +20,13 @@ const fixture = JSON.parse(
 	key: string;
 	builtIn: Record<string, string[]>;
 	parse: { name: string; settings: Record<string, unknown> | null; expect: unknown }[];
-	resolve: { name: string; language: string; installed: string[]; settings: Record<string, unknown>; expect: string | null }[];
+	resolve: {
+		name: string;
+		language: string;
+		installed: string[];
+		settings: Record<string, unknown>;
+		expect: string | null;
+	}[];
 	studySet: { name: string; pack: string; ords: number[]; settings: Record<string, unknown>; expect: number[] }[];
 	patch: {
 		name: string;
@@ -32,7 +38,14 @@ const fixture = JSON.parse(
 /** A scheme row of GET /api/schemes for a pack id (its language from the id: hsk/tgh are zh, the rest ja). */
 function scheme(packId: string, index: number): Scheme {
 	const language = /^(hsk|tgh)/.test(packId) ? 'zh' : 'ja';
-	return { id: index + 1, name: packId, unit: 'character', language, packId, levels: [{ id: 100 + index, ord: 0, name: 'L' }] };
+	return {
+		id: index + 1,
+		name: packId,
+		unit: 'character',
+		language,
+		packId,
+		levels: [{ id: 100 + index, ord: 0, name: 'L' }]
+	};
 }
 
 describe('docs/contracts/settings/mastery-map.json', () => {

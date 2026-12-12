@@ -48,7 +48,9 @@
 	let shareOpen = $state(false);
 	// The Journal tile shows while the journal is a visible member of Study (the frame's own rule).
 	const journalOn = $derived(
-		membersOf(STUDY_ID, frameSections(session.features, workspace?.language ?? null)).some((s) => s.id === 'journal')
+		membersOf(STUDY_ID, frameSections(session.features, workspace?.language ?? null)).some(
+			(s) => s.id === 'journal'
+		)
 	);
 	const canShare = $derived(session.permissions.can('shareTexts'));
 	// When this library is empty: the user's books in other workspaces
@@ -193,14 +195,23 @@
 			<ul class="books">
 				{#each books as book (book.id)}
 					<li>
-						<Row label={book.title} lang={book.language} sub={bookSub(book)} href={bookHref(book.id, savedChapter(book.position, book.chapterCount))}>
+						<Row
+							label={book.title}
+							lang={book.language}
+							sub={bookSub(book)}
+							href={bookHref(book.id, savedChapter(book.position, book.chapterCount))}
+						>
 							{#snippet lead()}<Face name={book.title} shape="book" lang={book.language} />{/snippet}
 						</Row>
 						<Menu icon="more" label={t('reader.library.moreNamed', { title: book.title })}>
 							{#if canShare && !isLinkedCopy(book)}
-								<MenuItem icon="share" onselect={() => share(book)}>{t('reader.share.button')}</MenuItem>
+								<MenuItem icon="share" onselect={() => share(book)}>
+									{t('reader.share.button')}
+								</MenuItem>
 							{/if}
-							<MenuItem icon="delete" tone="bad" onselect={() => askDelete(book)}>{t('reader.editor.delete')}</MenuItem>
+							<MenuItem icon="delete" tone="bad" onselect={() => askDelete(book)}>
+								{t('reader.editor.delete')}
+							</MenuItem>
 						</Menu>
 					</li>
 				{/each}
@@ -222,7 +233,9 @@
 							{t('reader.library.booksIn', { count })}
 							<WorkspaceLabel workspace={other} list={session.workspaces.list} withLanguage />
 						</span>
-						<Button onclick={() => session.workspaces.select(other.id)}>{t('reader.library.switch')}</Button>
+						<Button onclick={() => session.workspaces.select(other.id)}>
+							{t('reader.library.switch')}
+						</Button>
 					</li>
 				{/each}
 			</ul>
@@ -249,7 +262,12 @@
 
 {#if sharingId !== null}
 	{@const id = sharingId}
-	<Sheet bind:open={shareOpen} title={t('reader.share.title')} label={t('reader.share.title')} onclose={() => (sharingId = null)}>
+	<Sheet
+		bind:open={shareOpen}
+		title={t('reader.share.title')}
+		label={t('reader.share.title')}
+		onclose={() => (sharingId = null)}
+	>
 		<BookSharePanel bookId={id} />
 	</Sheet>
 {/if}

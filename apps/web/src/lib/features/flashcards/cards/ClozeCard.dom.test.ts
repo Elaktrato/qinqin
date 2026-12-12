@@ -7,8 +7,26 @@ import { clozePrompt } from '#lib/exercises/cloze.ts';
 import ClozeCard from './ClozeCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
 
-const entry = { id: 1, language: 'zh', kind: 'word', written: '喜欢', readings: [], senses: [], variants: [], sentences: [], badges: [] } as unknown as Entry;
-const sentence = { id: 9, entryId: 1, sourcePack: 'p', userId: null, hanzi: '我喜欢喝茶，他也喜欢。', pinyin: 'wo3 xi3 huan5', translation: 'I like tea, he does too.' } as Sentence;
+const entry = {
+	id: 1,
+	language: 'zh',
+	kind: 'word',
+	written: '喜欢',
+	readings: [],
+	senses: [],
+	variants: [],
+	sentences: [],
+	badges: []
+} as unknown as Entry;
+const sentence = {
+	id: 9,
+	entryId: 1,
+	sourcePack: 'p',
+	userId: null,
+	hanzi: '我喜欢喝茶，他也喜欢。',
+	pinyin: 'wo3 xi3 huan5',
+	translation: 'I like tea, he does too.'
+} as Sentence;
 const item: FlowItem = { cardId: 'companion:cloze:1', kind: 'cloze', entryId: 1, virtual: true, card: null };
 const prompt = clozePrompt(sentence.hanzi, [
 	{ start: 1, end: 3 },
@@ -33,7 +51,12 @@ function setup(over: Record<string, unknown> = {}) {
 		onDone,
 		...over
 	};
-	const view = render(CardHarness, { card: ClozeCard, cardProps: props, kindLabel: 'Fill the gap', done: props.done as boolean });
+	const view = render(CardHarness, {
+		card: ClozeCard,
+		cardProps: props,
+		kindLabel: 'Fill the gap',
+		done: props.done as boolean
+	});
 	return { onDone, props, ...view };
 }
 
@@ -161,7 +184,7 @@ describe('ClozeCard (choose)', () => {
 });
 
 describe('ClozeCard extra gaps', () => {
-	it('shows each gap\'s own surface once done', () => {
+	it("shows each gap's own surface once done", () => {
 		const custom = {
 			before: ['彼は'],
 			after: ['、', { gap: true as const, answer: '食べた' }, '。'],
@@ -197,7 +220,12 @@ describe('ClozeCard on the open page (#101)', () => {
 		await fireEvent.input(field, { target: { value: '喜欢' } });
 		await fireEvent.keyDown(field, { key: 'Enter' });
 		await waitFor(() => expect(document.querySelector('.gap.right')).not.toBeNull());
-		await view.rerender({ card: ClozeCard, cardProps: { ...view.props, done: true }, kindLabel: 'Fill the gap', done: true });
+		await view.rerender({
+			card: ClozeCard,
+			cardProps: { ...view.props, done: true },
+			kindLabel: 'Fill the gap',
+			done: true
+		});
 		expect(document.querySelector('.gap.right svg')).not.toBeNull();
 	});
 
@@ -229,8 +257,22 @@ describe('ClozeCard with pinyin hidden (#284)', () => {
 		const ctx = testContext();
 		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
-		const props = { item, entry, sentence, prompt, mode: 'type', choices: [], accepted: new Set(['喜欢']), language: 'zh', done: true, onDone: vi.fn() };
-		const hidden = render(CardHarness, { props: { card: ClozeCard, cardProps: props, done: true }, context: ctx.context });
+		const props = {
+			item,
+			entry,
+			sentence,
+			prompt,
+			mode: 'type',
+			choices: [],
+			accepted: new Set(['喜欢']),
+			language: 'zh',
+			done: true,
+			onDone: vi.fn()
+		};
+		const hidden = render(CardHarness, {
+			props: { card: ClozeCard, cardProps: props, done: true },
+			context: ctx.context
+		});
 		expect(hidden.container.textContent).not.toContain('wo3 xi3 huan5');
 		cleanup();
 		const shown = render(CardHarness, { card: ClozeCard, cardProps: props, done: true });

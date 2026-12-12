@@ -110,7 +110,9 @@
 			<div class="actions" bind:this={below}>
 				<Button variant="secondary" onclick={() => (hintSignal += 1)}>{t('scripts.write.hint')}</Button>
 				<Button variant="plain" onclick={() => (revealSignal += 1)}>{t('scripts.write.show')}</Button>
-				<span class="count" role="status" aria-live="polite">{mistakes > 0 ? t('scripts.write.wrongStroke', { count: mistakes }) : ''}</span>
+				<span class="count" role="status" aria-live="polite">
+					{mistakes > 0 ? t('scripts.write.wrongStroke', { count: mistakes }) : ''}
+				</span>
 			</div>
 		{/if}
 	{/if}

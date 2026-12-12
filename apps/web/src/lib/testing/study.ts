@@ -6,7 +6,14 @@
 import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
-import type { ReviewEvent, ReviewGrade, ReviewMeta, StudyCard, StudyCardKind, StudyHistory } from '#lib/studycore/types.ts';
+import type {
+	ReviewEvent,
+	ReviewGrade,
+	ReviewMeta,
+	StudyCard,
+	StudyCardKind,
+	StudyHistory
+} from '#lib/studycore/types.ts';
 
 /** The default card creation instant. */
 export const CREATED_AT = '2026-01-01T00:00:00.000Z';
@@ -40,7 +47,17 @@ export interface ReviewSpec {
 
 /** A review event: a Good vocab review in workspace 1 unless overridden. */
 export function review(spec: ReviewSpec): ReviewEvent {
-	const { cardId, ts, grade = 3, id = `${cardId}-${ts}`, mode = 'vocab', workspaceId = 1, device = 'web', meta, replaces } = spec;
+	const {
+		cardId,
+		ts,
+		grade = 3,
+		id = `${cardId}-${ts}`,
+		mode = 'vocab',
+		workspaceId = 1,
+		device = 'web',
+		meta,
+		replaces
+	} = spec;
 	return {
 		id,
 		workspaceId,

@@ -59,5 +59,7 @@ export function scrubForCache(pathname: string, text: string): string | null {
 	const rows = (paged as { rows?: unknown }).rows;
 	if (!Array.isArray(rows)) return text;
 	const keptRows = rows.filter((r) => !isLookupRow(r));
-	return keptRows.length === rows.length ? text : JSON.stringify({ ...pull, collections: { ...paged, rows: keptRows } });
+	return keptRows.length === rows.length
+		? text
+		: JSON.stringify({ ...pull, collections: { ...paged, rows: keptRows } });
 }

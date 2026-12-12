@@ -46,11 +46,21 @@ export function studyTiles(members: readonly FrameSection[], counts: HubCounts):
 		return at < 0 ? ORDER.length : at;
 	};
 	const due = (count: number): string => t('study.place.due', { count });
-	const counted: Record<string, number | null> = { flashcards: counts.cards, practice: counts.drills, grammar: counts.grammar };
+	const counted: Record<string, number | null> = {
+		flashcards: counts.cards,
+		practice: counts.drills,
+		grammar: counts.grammar
+	};
 	const tiles: HubTile[] = [...members]
 		.map((m, i) => ({ m, i }))
 		.sort((a, b) => rank(a.m.id) - rank(b.m.id) || a.i - b.i)
-		.map(({ m }) => ({ id: m.id, label: m.label, href: m.href, icon: m.icon, ...badge(counted[m.id] ?? null, due) }));
+		.map(({ m }) => ({
+			id: m.id,
+			label: m.label,
+			href: m.href,
+			icon: m.icon,
+			...badge(counted[m.id] ?? null, due)
+		}));
 	tiles.push({
 		id: 'notebook',
 		label: t('study.notebook.title'),

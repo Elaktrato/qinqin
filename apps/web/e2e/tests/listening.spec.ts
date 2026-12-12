@@ -15,7 +15,9 @@ async function fakeVoice(page: Page, withVoice: boolean): Promise<void> {
 	await page.addInitScript((voice) => {
 		const spoken: string[] = [];
 		(window as unknown as { __spoken: string[] }).__spoken = spoken;
-		const voices = voice ? [{ lang: 'ja-JP', name: 'Stand-in', voiceURI: 'stand-in', default: true, localService: true }] : [];
+		const voices = voice
+			? [{ lang: 'ja-JP', name: 'Stand-in', voiceURI: 'stand-in', default: true, localService: true }]
+			: [];
 		class Utterance {
 			text: string;
 			voice: unknown = null;
@@ -69,7 +71,10 @@ async function start(page: Page): Promise<void> {
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 
-test('a listening card plays the word, hides it until the answer and records a listening review', async ({ page, learner }) => {
+test('a listening card plays the word, hides it until the answer and records a listening review', async ({
+	page,
+	learner
+}) => {
 	await fakeVoice(page, true);
 	await listeningSetup(learner, page);
 	const ws = learner.workspaces.ja;
@@ -80,7 +85,9 @@ test('a listening card plays the word, hides it until the answer and records a l
 	const play = card.getByRole('button', { name: /^(Play the word|Play again)$/ });
 	await expect(play).toBeVisible();
 	// It played once on its own: the kana reading (a Japanese voice might misread the kanji).
-	await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual(['みず']);
+	await expect
+		.poll(() => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken))
+		.toEqual(['みず']);
 	await expect(card.getByText('水', { exact: true })).toHaveCount(0);
 	await expect(card.getByText('water')).toHaveCount(0);
 	await expectNoSidewaysScroll(page, 'the listening card, front');
@@ -102,7 +109,11 @@ test('a listening card plays the word, hides it until the answer and records a l
 	await page.getByRole('button', { name: /^Hard\b/ }).click();
 	await expect.poll(async () => (await learner.api.reviews(ws)).length - before).toBe(1);
 	const review = (await learner.api.reviews(ws)).at(-1)!;
-	expect(review.payload).toMatchObject({ cardId: `c-listening-${await learner.entryId('ja', '水')}`, mode: 'listening', grade: 2 });
+	expect(review.payload).toMatchObject({
+		cardId: `c-listening-${await learner.entryId('ja', '水')}`,
+		mode: 'listening',
+		grade: 2
+	});
 	expect(review.payload.meta).toMatchObject({ hints: 2 });
 });
 

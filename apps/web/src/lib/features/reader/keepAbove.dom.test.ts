@@ -18,7 +18,8 @@ describe('scrollParent', () => {
 	});
 
 	it('is the nearest ancestor that scrolls and has more content than room', () => {
-		document.body.innerHTML = '<div id="outer" style="overflow-y: auto"><div id="inner" style="overflow-y: scroll"><p id="w">字</p></div></div>';
+		document.body.innerHTML =
+			'<div id="outer" style="overflow-y: auto"><div id="inner" style="overflow-y: scroll"><p id="w">字</p></div></div>';
 		sized(document.getElementById('outer')!, 2000, 500);
 		const inner = sized(document.getElementById('inner')!, 300, 300);
 		const w = document.getElementById('w')!;

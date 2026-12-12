@@ -7,18 +7,20 @@ vi.mock('../lessonData', () => ({ loadDisplayLesson: vi.fn() }));
 vi.mock('./review', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./review')>()),
 	loadReview: vi.fn(),
-	recordReview: vi.fn(async (_s: unknown, workspaceId: number, packId: string, lessonId: string, score: number, total: number) => ({
-		id: 'r',
-		workspaceId,
-		ts: '2026-11-27T10:00:00Z',
-		at: 0,
-		point: `${packId}:${lessonId}`,
-		packId,
-		lessonId,
-		mode: 'review',
-		score,
-		total
-	}))
+	recordReview: vi.fn(
+		async (_s: unknown, workspaceId: number, packId: string, lessonId: string, score: number, total: number) => ({
+			id: 'r',
+			workspaceId,
+			ts: '2026-11-27T10:00:00Z',
+			at: 0,
+			point: `${packId}:${lessonId}`,
+			packId,
+			lessonId,
+			mode: 'review',
+			score,
+			total
+		})
+	)
 }));
 
 import { loadDisplayLesson } from '../lessonData';
@@ -29,7 +31,17 @@ let ctx: TestContext = testContext();
 const ws = { id: 1, language: 'ja', name: '', settings: {}, updatedAt: '' } as never;
 
 function state(point: string, reviews: number) {
-	return { point, learnedAt: '2026-11-20T08:00:00Z', reviews, lastReviewed: null, firstReviewAt: null, due: '2026-11-20T08:10:00Z', stability: 2, difficulty: 2, state: 1 };
+	return {
+		point,
+		learnedAt: '2026-11-20T08:00:00Z',
+		reviews,
+		lastReviewed: null,
+		firstReviewAt: null,
+		due: '2026-11-20T08:10:00Z',
+		stability: 2,
+		difficulty: 2,
+		state: 1
+	};
 }
 
 function data(points: string[]) {
@@ -52,7 +64,17 @@ const display = {
 		summary: '',
 		pattern: [],
 		body: [],
-		examples: [{ id: 'e1', text: '私は学生です。', focus: '学生', reading: 'わたしはがくせいです', translation: 'I am a student.', distractors: ['先生', '学校'], noOrder: true }]
+		examples: [
+			{
+				id: 'e1',
+				text: '私は学生です。',
+				focus: '学生',
+				reading: 'わたしはがくせいです',
+				translation: 'I am a student.',
+				distractors: ['先生', '学校'],
+				noOrder: true
+			}
+		]
 	}
 };
 

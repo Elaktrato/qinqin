@@ -28,9 +28,7 @@ describe('Sentences as Examples (#104)', () => {
 
 	it('keeps the translation muted and the source line', () => {
 		const { container } = render(Sentences, { sentences: [sentence], language: 'zh', term: '勤奋' });
-		expect(container.querySelector('.translation')?.textContent).toBe(
-			'He studies diligently every day.'
-		);
+		expect(container.querySelector('.translation')?.textContent).toBe('He studies diligently every day.');
 		expect(container.querySelector('.origin')?.textContent).toBe('sample');
 	});
 
@@ -51,7 +49,9 @@ const list: Sentence[] = [
 
 describe('Sentences (#186)', () => {
 	it('marks an AI example with its label and leaves the others as they were', () => {
-		render(Sentences, { props: { sentences: list, language: 'zh', term: '喜欢', aiLabelOf: (m) => `AI-written · ${m.model}` } });
+		render(Sentences, {
+			props: { sentences: list, language: 'zh', term: '喜欢', aiLabelOf: (m) => `AI-written · ${m.model}` }
+		});
 		expect(screen.getByText('AI-written · claude-opus-5-5')).toBeTruthy();
 		expect(screen.getByText('tatoeba')).toBeTruthy();
 		expect(screen.getByText('user #1')).toBeTruthy();
@@ -71,8 +71,12 @@ describe('Sentences: own sentences can be removed (#279)', () => {
 		}));
 
 	it('renders ownActions after the learner own sentences only, actions after AI ones', () => {
-		const { container } = render(Sentences, { props: { sentences: list, actions: marker('ai'), ownActions: marker('own') } });
-		const buttons = [...container.querySelectorAll('button[data-kind]')].map((b) => `${b.getAttribute('data-kind')}:${b.getAttribute('data-id')}`);
+		const { container } = render(Sentences, {
+			props: { sentences: list, actions: marker('ai'), ownActions: marker('own') }
+		});
+		const buttons = [...container.querySelectorAll('button[data-kind]')].map(
+			(b) => `${b.getAttribute('data-kind')}:${b.getAttribute('data-id')}`
+		);
 		expect(buttons).toEqual(['ai:2', 'own:3']);
 		expect(container.querySelector('button[data-kind="own"]')?.getAttribute('aria-describedby')).toBe('sentence-3');
 	});

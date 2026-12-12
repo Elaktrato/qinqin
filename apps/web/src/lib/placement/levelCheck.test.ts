@@ -61,7 +61,12 @@ describe('planCheck', () => {
 
 describe('stratified sample', () => {
 	it('shares the questions evenly over the levels, a small pool giving all it has', () => {
-		const plan = planCheck({ levels: [level(1, range(1, 3)), level(2, range(4, 50)), level(3, range(51, 100))], target: 3, index: index([]), seed: 2 });
+		const plan = planCheck({
+			levels: [level(1, range(1, 3)), level(2, range(4, 50)), level(3, range(51, 100))],
+			target: 3,
+			index: index([]),
+			seed: 2
+		});
 		const per = [0, 0, 0];
 		for (const l of plan.sampleLevel) per[l] += 1;
 		expect(per).toEqual([3, 9, 8]);
@@ -118,7 +123,14 @@ describe('checkEstimate', () => {
 
 	it('with no questions to ask the data decides', () => {
 		const full = planCheck({ levels: LEVELS, target: 1, index: index(range(1, 10)), seed: 1 });
-		expect(checkEstimate(full, [])).toMatchObject({ share: 1, low: 1, high: 1, asked: 0, band: 'ready', exact: true });
+		expect(checkEstimate(full, [])).toMatchObject({
+			share: 1,
+			low: 1,
+			high: 1,
+			asked: 0,
+			band: 'ready',
+			exact: true
+		});
 	});
 
 	it('bands follow the share: early, partway, close, ready', () => {

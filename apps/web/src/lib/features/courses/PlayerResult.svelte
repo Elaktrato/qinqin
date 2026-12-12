@@ -18,7 +18,14 @@
 	import type { GapItem, PlacementStep, Review } from './tests';
 	import TestReview from './TestReview.svelte';
 
-	type Summary = { score: number; total: number; passed: boolean | null; added: number; error: string; skipped: boolean };
+	type Summary = {
+		score: number;
+		total: number;
+		passed: boolean | null;
+		added: number;
+		error: string;
+		skipped: boolean;
+	};
 
 	let {
 		kind,
@@ -65,9 +72,16 @@
 	const roman = useRomanisation();
 	const language = $derived(course?.language ?? '');
 	const lang = $derived(studyLang(language) ?? language);
-	const percent = $derived(summary.total > 0 ? formatPercent(summary.score / summary.total, { maximumFractionDigits: 0 }) : '');
-	const sectionTitle = (id: string | null): string => (course && state ? (roadmap(course, state, getLanguage()).sections.find((s) => s.id === id)?.title ?? id ?? '') : (id ?? ''));
-	const sections = $derived(kind === 'placement' && course && state ? roadmap(course, state, getLanguage()).sections : []);
+	const percent = $derived(
+		summary.total > 0 ? formatPercent(summary.score / summary.total, { maximumFractionDigits: 0 }) : ''
+	);
+	const sectionTitle = (id: string | null): string =>
+		course && state
+			? (roadmap(course, state, getLanguage()).sections.find((s) => s.id === id)?.title ?? id ?? '')
+			: (id ?? '');
+	const sections = $derived(
+		kind === 'placement' && course && state ? roadmap(course, state, getLanguage()).sections : []
+	);
 	const STATUS = {
 		done: 'courses.status.done',
 		current: 'courses.status.current',
@@ -78,13 +92,15 @@
 
 	const headTitle = $derived.by(() => {
 		if (kind === 'lesson') return t('courses.summary.done');
-		if (placement && 'place' in placement) return t('courses.placement.startAt', { section: sectionTitle(placement.place) });
+		if (placement && 'place' in placement)
+			return t('courses.placement.startAt', { section: sectionTitle(placement.place) });
 		const verdict = summary.passed ? t('courses.summary.passed') : t('courses.summary.notPassed');
 		return percent ? `${verdict} · ${percent}` : verdict;
 	});
 	const headLine = $derived.by(() => {
 		if (summary.total === 0) return kind === 'lesson' ? title : undefined;
-		if (kind === 'lesson') return `${title} · ${t('courses.summary.score', { score: summary.score, total: summary.total })}`;
+		if (kind === 'lesson')
+			return `${title} · ${t('courses.summary.score', { score: summary.score, total: summary.total })}`;
 		return t('courses.summary.testScore', { score: summary.score, total: summary.total });
 	});
 	// The next exam of a placement run, when the one just taken was passed.
@@ -117,12 +133,19 @@
 					{@const w = info.get(key)}
 					{@const reading = w ? roman.text(w.reading, language) : ''}
 					<li>
-						<Row label={w?.form ?? key} {lang} sub={[reading, w?.gloss ?? ''].filter(Boolean).join(' · ') || undefined} href={w && w.entryId > 0 ? `/entry/${w.entryId}` : undefined} />
+						<Row
+							label={w?.form ?? key}
+							{lang}
+							sub={[reading, w?.gloss ?? ''].filter(Boolean).join(' · ') || undefined}
+							href={w && w.entryId > 0 ? `/entry/${w.entryId}` : undefined}
+						/>
 					</li>
 				{/each}
 			</ul>
 			{#if summary.added > 0 && deck}
-				<p class="cards">{t('courses.summary.cards', { count: summary.added })} <a href={deck.href}>{deck.name}</a></p>
+				<p class="cards">
+					{t('courses.summary.cards', { count: summary.added })} <a href={deck.href}>{deck.name}</a>
+				</p>
 			{/if}
 		</section>
 	{/if}
@@ -153,7 +176,11 @@
 
 	<div class="actions">
 		{#if nextExam !== null && course}
-			<Button variant="primary" wide href={courseHref({ view: 'placement', course: course.id, section: nextExam })}>
+			<Button
+				variant="primary"
+				wide
+				href={courseHref({ view: 'placement', course: course.id, section: nextExam })}
+			>
 				{t('courses.placement.next', { section: sectionTitle(nextExam) })}
 			</Button>
 			{#if placement && 'start' in placement && placement.start}
@@ -163,7 +190,9 @@
 				</Button>
 			{/if}
 		{:else if next}
-			<Button variant="primary" wide href={next.href}>{t('courses.roadmap.continue', { lesson: next.label })}</Button>
+			<Button variant="primary" wide href={next.href}>
+				{t('courses.roadmap.continue', { lesson: next.label })}
+			</Button>
 		{/if}
 		{#if summary.passed === false && kind !== 'placement'}
 			<Button variant="plain" onclick={onretry}>{t('courses.summary.tryAgain')}</Button>

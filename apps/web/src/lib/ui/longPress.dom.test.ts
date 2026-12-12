@@ -2,7 +2,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LONG_PRESS_MS, LONG_PRESS_SLOP, longPress } from './longPress';
 
-function pointer(type: string, init: { x?: number; y?: number; id?: number; kind?: string; button?: number } = {}): Event {
+function pointer(
+	type: string,
+	init: { x?: number; y?: number; id?: number; kind?: string; button?: number } = {}
+): Event {
 	const event = new Event(type, { bubbles: true, cancelable: true });
 	Object.assign(event, {
 		clientX: init.x ?? 10,
@@ -80,7 +83,9 @@ describe('longPress', () => {
 		const menu = new KeyboardEvent('keydown', { key: 'ContextMenu', bubbles: true, cancelable: true });
 		node.dispatchEvent(menu);
 		expect(menu.defaultPrevented).toBe(true);
-		node.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true }));
+		node.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true })
+		);
 		node.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', bubbles: true, cancelable: true }));
 		expect(onpress.mock.calls).toEqual([['keyboard'], ['keyboard']]);
 	});

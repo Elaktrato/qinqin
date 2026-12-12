@@ -10,8 +10,10 @@ const MAX_ROUTE = 500;
 /** cleanSharedText: control characters dropped, whitespace collapsed, at most 200 characters; null when nothing is left. */
 export function cleanSharedText(raw: unknown): string | null {
 	if (typeof raw !== 'string') return null;
-	// eslint-disable-next-line no-control-regex
-	let s = raw.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ').replace(/\s+/g, ' ').trim();
+	let s = raw
+		.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim();
 	if (s.length > MAX_TEXT) {
 		let end = MAX_TEXT;
 		const last = s.charCodeAt(end - 1);
@@ -76,7 +78,12 @@ export function startIncoming(deps: IncomingDeps): IncomingHandle {
 			if (stopped) return;
 			// Only the newest thing counts: three shares in a row open the last one.
 			for (const item of items) {
-				const href = item.kind === 'text' ? lookupHref(item.value) : item.kind === 'route' ? routeHref(item.value) : null;
+				const href =
+					item.kind === 'text'
+						? lookupHref(item.value)
+						: item.kind === 'route'
+							? routeHref(item.value)
+							: null;
 				if (href !== null) queued = href;
 			}
 			poke();

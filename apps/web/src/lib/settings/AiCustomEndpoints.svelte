@@ -69,7 +69,14 @@
 		busy = true;
 		urlError = error = message = '';
 		try {
-			await createCustomProvider({ name: name.trim(), baseUrl: baseUrl.trim(), defaultModel: defaultModel.trim(), vision, keyRequired, structured });
+			await createCustomProvider({
+				name: name.trim(),
+				baseUrl: baseUrl.trim(),
+				defaultModel: defaultModel.trim(),
+				vision,
+				keyRequired,
+				structured
+			});
 			name = baseUrl = defaultModel = '';
 			vision = false;
 			keyRequired = true;
@@ -111,7 +118,11 @@
 		busy = true;
 		error = message = '';
 		try {
-			await updateCustomProvider(editing, { defaultModel: editModel.trim(), vision: editVision, structured: editStructured });
+			await updateCustomProvider(editing, {
+				defaultModel: editModel.trim(),
+				vision: editVision,
+				structured: editStructured
+			});
 			editing = null;
 			message = t('settings.ai.custom.saved');
 		} catch (err) {
@@ -176,16 +187,39 @@
 					<li>
 						<Row label={p.name} sub={p.baseUrl ?? p.host} value={p.defaultModel} onclick={() => edit(p)} />
 						{#if editing === p.id}
-							<form class="form" onsubmit={saveEdit} aria-label={t('settings.ai.custom.editNamed', { name: p.name })}>
-								<Field label={t('settings.ai.custom.defaultModelFor', { name: p.name })} bind:value={editModel} autocomplete="off" spellcheck="false" />
+							<form
+								class="form"
+								onsubmit={saveEdit}
+								aria-label={t('settings.ai.custom.editNamed', { name: p.name })}
+							>
+								<Field
+									label={t('settings.ai.custom.defaultModelFor', { name: p.name })}
+									bind:value={editModel}
+									autocomplete="off"
+									spellcheck="false"
+								/>
 								<SwitchRow label={t('settings.ai.readsPhotos')} bind:checked={editVision} />
-								<Select label={t('settings.ai.custom.structuredFor', { name: p.name })} bind:value={editStructured} options={structuredOptions()} />
+								<Select
+									label={t('settings.ai.custom.structuredFor', { name: p.name })}
+									bind:value={editStructured}
+									options={structuredOptions()}
+								/>
 								<div class="actions">
-									<Button type="submit" disabled={busy || editModel.trim() === ''}>{t('settings.ai.custom.save')}</Button>
-									<Button variant="plain" tone="muted" onclick={() => (editing = null)}>{t('common.action.cancel')}</Button>
-									<Button variant="plain" tone="danger" aria-label={t('settings.ai.custom.removeNamed', { name: p.name })} disabled={busy} onclick={() => remove(p)}
-										>{t('common.action.remove')}</Button
+									<Button type="submit" disabled={busy || editModel.trim() === ''}>
+										{t('settings.ai.custom.save')}
+									</Button>
+									<Button variant="plain" tone="muted" onclick={() => (editing = null)}>
+										{t('common.action.cancel')}
+									</Button>
+									<Button
+										variant="plain"
+										tone="danger"
+										aria-label={t('settings.ai.custom.removeNamed', { name: p.name })}
+										disabled={busy}
+										onclick={() => remove(p)}
 									>
+										{t('common.action.remove')}
+									</Button>
 								</div>
 							</form>
 						{/if}
@@ -208,7 +242,12 @@
 				spellcheck="false"
 				error={urlError}
 			/>
-			<Field label={t('settings.ai.custom.defaultModel')} bind:value={defaultModel} autocomplete="off" spellcheck="false" />
+			<Field
+				label={t('settings.ai.custom.defaultModel')}
+				bind:value={defaultModel}
+				autocomplete="off"
+				spellcheck="false"
+			/>
 			<SwitchRow label={t('settings.ai.readsPhotos')} bind:checked={vision} />
 			<SwitchRow label={t('settings.ai.custom.needsKey')} bind:checked={keyRequired} />
 			<Select
@@ -220,7 +259,9 @@
 					{ value: 'prompt', label: t('settings.ai.custom.modePrompt') }
 				]}
 			/>
-			<Button type="submit" variant="primary" wide disabled={!canAdd} busy={busy && editing === null}>{t('settings.ai.custom.add')}</Button>
+			<Button type="submit" variant="primary" wide disabled={!canAdd} busy={busy && editing === null}>
+				{t('settings.ai.custom.add')}
+			</Button>
 		</form>
 	</section>
 {/if}

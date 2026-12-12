@@ -31,12 +31,24 @@ const f = fixture as unknown as { rule: string; order: string[]; cases: Case[] }
 /** The fixture names the Android source deviceAudio; the web calls it device. */
 const wire = (s: ModelSource): string => (s === 'device' ? 'deviceAudio' : s);
 
-const clip = { url: '/api/audio/clips/1', packId: 'p', license: 'CC BY 4.0', attribution: 'Pack', source: 'pack' } as unknown as AudioClip;
+const clip = {
+	url: '/api/audio/clips/1',
+	packId: 'p',
+	license: 'CC BY 4.0',
+	attribution: 'Pack',
+	source: 'pack'
+} as unknown as AudioClip;
 
 /** A world in which each source does what the case says: answers, or fails this time. */
 function world(i: Input) {
 	const fails = (s: string) => i.failing.includes(s);
-	const audio: CardAudio = { clips: i.clip ? [clip] : [], speakText: i.text ? '学校' : '', lang: i.lang, deviceVoice: true, ...(i.ai ? { ai: true } : {}) };
+	const audio: CardAudio = {
+		clips: i.clip ? [clip] : [],
+		speakText: i.text ? '学校' : '',
+		lang: i.lang,
+		deviceVoice: true,
+		...(i.ai ? { ai: true } : {})
+	};
 	const clips = new ClipCache();
 	const pack = fails('clip') ? Promise.reject(new Error('unreadable')) : Promise.resolve('blob:pack');
 	pack.catch(() => undefined);
@@ -54,7 +66,16 @@ function world(i: Input) {
 	};
 	const read = vi.fn(async (url: string) => new Blob([url]));
 	const synthesize = vi.fn(async () => (fails('deviceAudio') ? null : new Blob(['device'])));
-	const load = modelLoader({ audio, clips, ai, natural, read, synthesize, canSynthesize: () => i.deviceAudio, deviceReady: () => true });
+	const load = modelLoader({
+		audio,
+		clips,
+		ai,
+		natural,
+		read,
+		synthesize,
+		canSynthesize: () => i.deviceAudio,
+		deviceReady: () => true
+	});
 	return { load, read, natural };
 }
 
@@ -65,7 +86,9 @@ describe('docs/contracts/speech/order.json', () => {
 		expect(f.rule).toBe('speech/order');
 		expect(f.order).toEqual(['clip', 'ai', 'natural', 'deviceAudio']);
 		// The web's order is the fixture's, the device step last on every platform.
-		expect(modelSources({ clip: false, ai: true, natural: true, deviceAudio: true }).map(wire)).toEqual(f.order.slice(1));
+		expect(modelSources({ clip: false, ai: true, natural: true, deviceAudio: true }).map(wire)).toEqual(
+			f.order.slice(1)
+		);
 	});
 
 	for (const c of f.cases) {

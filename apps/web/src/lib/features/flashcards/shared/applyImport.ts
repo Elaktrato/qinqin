@@ -9,7 +9,12 @@ import { pushStudy } from '#lib/studycore/commands/write.ts';
 import { PartialPushError } from '#lib/sync/push.ts';
 import { planSharedImport, type ImportPlan, type SharedImportSource } from './sharedImport';
 
-export async function pushSharedImport(study: StudyState, workspaceId: number, source: SharedImportSource, plan: ImportPlan): Promise<void> {
+export async function pushSharedImport(
+	study: StudyState,
+	workspaceId: number,
+	source: SharedImportSource,
+	plan: ImportPlan
+): Promise<void> {
 	try {
 		if (plan.writes.length > 0) await pushStudy(study, workspaceId, plan.writes);
 	} catch (err) {

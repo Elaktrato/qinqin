@@ -22,11 +22,21 @@ describe('dictionary homophones.json', () => {
 		for (const h of fx.homophones.answer.homophones) {
 			expect(keys(h)).toEqual(
 				members<Homophone>(
-					{ id: true, language: true, kind: true, written: true, readings: true, attrs: true, radicalId: true, glosses: true },
+					{
+						id: true,
+						language: true,
+						kind: true,
+						written: true,
+						readings: true,
+						attrs: true,
+						radicalId: true,
+						glosses: true
+					},
 					['updatedAt', 'deletedAt']
 				)
 			);
-			for (const g of h.glosses) expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true }));
+			for (const g of h.glosses)
+				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true }));
 		}
 	});
 });

@@ -21,7 +21,13 @@
 		<StateNote kind="not-found" title={t('groups.title')} text={t('groups.page.gone')} />
 	{:else}
 		{#key id}
-			<GroupSubpage onname={(n) => (name = n)} {id} admin title={t('groups.sub.manage')} back={`/groups/${id}/admin`}>
+			<GroupSubpage
+				onname={(n) => (name = n)}
+				{id}
+				admin
+				title={t('groups.sub.manage')}
+				back={`/groups/${id}/admin`}
+			>
 				{#snippet content(g)}<GroupManage group={g} onchange={() => {}} />{/snippet}
 			</GroupSubpage>
 		{/key}

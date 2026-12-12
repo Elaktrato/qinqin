@@ -149,7 +149,9 @@ describe('the empty library (#69 follow-up)', () => {
 		vi.mocked(listBooks).mockResolvedValue([]);
 		render(Library, { context: ctx.context });
 		const p = await screen.findByText(/library is empty/);
-		expect(p.textContent?.trim()).toBe("This workspace's library is empty. Add your own text, or take one from the free libraries.");
+		expect(p.textContent?.trim()).toBe(
+			"This workspace's library is empty. Add your own text, or take one from the free libraries."
+		);
 	});
 
 	it('joins them without a space after 。 in Japanese', async () => {

@@ -56,7 +56,13 @@ describe('toggleWidget', () => {
 
 	it('starts from the default layout when nothing is stored', () => {
 		expect(toggleWidget(null, 'c', true)).toEqual([...DEFAULT_LAYOUT, 'c']);
-		expect(toggleWidget(null, 'activity-heatmap', false)).toEqual(['course-continue', 'flashcards-summary', 'daily-goal', 'study-plan', 'weekly-summary']);
+		expect(toggleWidget(null, 'activity-heatmap', false)).toEqual([
+			'course-continue',
+			'flashcards-summary',
+			'daily-goal',
+			'study-plan',
+			'weekly-summary'
+		]);
 	});
 
 	it('keeps unknown ids and collapses duplicates', () => {
@@ -125,13 +131,7 @@ describe('moveWidgetTo', () => {
 	});
 
 	it('keeps unavailable ids in their slots', () => {
-		expect(moveWidgetTo(['x', 'a', 'y', 'b', 'c'], 'c', 0, ['a', 'b', 'c'])).toEqual([
-			'x',
-			'c',
-			'y',
-			'a',
-			'b'
-		]);
+		expect(moveWidgetTo(['x', 'a', 'y', 'b', 'c'], 'c', 0, ['a', 'b', 'c'])).toEqual(['x', 'c', 'y', 'a', 'b']);
 	});
 });
 
@@ -162,11 +162,7 @@ describe('displayItems', () => {
 
 	it('uses the default layout for null and skips stats-only widgets', () => {
 		const items = displayItems(null, all, 'zh');
-		expect(items.map((item) => item.widget.id)).toEqual([
-			'activity-heatmap',
-			'flashcards-summary',
-			'map'
-		]);
+		expect(items.map((item) => item.widget.id)).toEqual(['activity-heatmap', 'flashcards-summary', 'map']);
 		expect(items.map((item) => item.on)).toEqual([true, true, false]);
 	});
 

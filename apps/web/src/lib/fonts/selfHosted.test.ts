@@ -10,7 +10,14 @@ const web = join(__dirname, '..', '..', '..');
 const build = join(web, 'build');
 
 /** Web-font services. (General CDNs are caught by FONT_URL when they would serve a font.) */
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'use.typekit.net', 'p.typekit.net', 'fonts.bunny.net', 'fontlibrary.org'];
+const FONT_HOSTS = [
+	'fonts.googleapis.com',
+	'fonts.gstatic.com',
+	'use.typekit.net',
+	'p.typekit.net',
+	'fonts.bunny.net',
+	'fontlibrary.org'
+];
 /** An absolute or protocol-relative URL of a font file, on any host. */
 const FONT_URL = /(?:[a-z][a-z0-9+.-]*:)?\/\/[^\s"'`()]+\.(?:woff2?|ttf|otf|eot)\b/gi;
 const TEXT = /\.(css|svelte|ts|js|mjs|html|json|webmanifest|svg)$/;

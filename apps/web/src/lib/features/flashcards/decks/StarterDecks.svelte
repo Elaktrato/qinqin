@@ -86,7 +86,13 @@
 				{#each group.decks as deck (deck.size)}
 					{@const row = rowOf(deck)}
 					<li>
-						<Row href={flashcardsHref({ view: 'system-frequency', packId: deck.packId, size: deck.size })} label={starterTitle(deck)} sub={row.sub} value={row.value} tone={row.tone} />
+						<Row
+							href={flashcardsHref({ view: 'system-frequency', packId: deck.packId, size: deck.size })}
+							label={starterTitle(deck)}
+							sub={row.sub}
+							value={row.value}
+							tone={row.tone}
+						/>
 					</li>
 				{/each}
 			</ul>

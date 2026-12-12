@@ -40,12 +40,29 @@ describe('barItems: the contract cases', () => {
 });
 
 describe('barItems: rules', () => {
-	const all = ['home', 'study', 'reader', 'search', 'stats', 'community', 'cards-plus', 'flashcards', 'journal', 'grammar'];
+	const all = [
+		'home',
+		'study',
+		'reader',
+		'search',
+		'stats',
+		'community',
+		'cards-plus',
+		'flashcards',
+		'journal',
+		'grammar'
+	];
 
 	it('never more than five items; More only when the list does not fit; every top-level section but Home is reachable', () => {
 		for (let n = 1; n <= all.length; n++) {
 			const visible = all.slice(0, n);
-			for (const bar of [DEFAULT_BAR, [], [...visible].reverse(), ['stats', 'home', 'stats'], ['grammar', 'journal']]) {
+			for (const bar of [
+				DEFAULT_BAR,
+				[],
+				[...visible].reverse(),
+				['stats', 'home', 'stats'],
+				['grammar', 'journal']
+			]) {
 				const r = ids(visible, bar, null);
 				expect(r.items.length).toBeLessThanOrEqual(5);
 				if (r.items.includes('more')) expect(r.items.at(-1)).toBe('more');
@@ -54,15 +71,23 @@ describe('barItems: rules', () => {
 				// Each once.
 				expect(new Set(reach).size).toBe(reach.length);
 				// The places and plugin sections always; Home and members when pinned, or under More.
-				for (const id of visible.filter((v) => v !== 'home' && !fixture.parents[v])) expect(reach).toContain(id);
+				for (const id of visible.filter((v) => v !== 'home' && !fixture.parents[v]))
+					expect(reach).toContain(id);
 				for (const id of visible.filter((v) => bar.includes(v))) expect(reach).toContain(id);
-				if (r.items.includes('more')) for (const id of visible.filter((v) => fixture.parents[v])) expect(reach).toContain(id);
+				if (r.items.includes('more'))
+					for (const id of visible.filter((v) => fixture.parents[v])) expect(reach).toContain(id);
 			}
 		}
 	});
 
 	it('the default bar is the five places, whatever members are on', () => {
-		expect(ids(all.filter((id) => id !== 'cards-plus'), DEFAULT_BAR, null).items).toEqual([...DEFAULT_BAR]);
+		expect(
+			ids(
+				all.filter((id) => id !== 'cards-plus'),
+				DEFAULT_BAR,
+				null
+			).items
+		).toEqual([...DEFAULT_BAR]);
 	});
 
 	it('a current id that is not visible (a stale path) marks nothing', () => {

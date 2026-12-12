@@ -38,7 +38,11 @@
 			const us = state.sections.flatMap((s) => s.units).find((u) => u.id === id);
 			const practice = us?.lessons.find((l) => l.id === 'practice');
 			const open = practice !== undefined && practice.status !== 'locked' && us?.status !== 'locked';
-			return { id, title: unit ? titleText(unit.title, getLanguage()) : id, href: open ? courseHref({ view: 'lesson', course: course.id, unit: id, lesson: 'practice' }) : null };
+			return {
+				id,
+				title: unit ? titleText(unit.title, getLanguage()) : id,
+				href: open ? courseHref({ view: 'lesson', course: course.id, unit: id, lesson: 'practice' }) : null
+			};
 		})
 	);
 
@@ -55,14 +59,31 @@
 			{#each review.words as key (key)}
 				{@const w = info.get(key)}
 				{@const reading = w ? roman.text(w.reading, course.language) : ''}
-				<li><Row label={w?.form ?? key} {lang} sub={[reading, w?.gloss ?? ''].filter(Boolean).join(' · ') || undefined} /></li>
+				<li>
+					<Row
+						label={w?.form ?? key}
+						{lang}
+						sub={[reading, w?.gloss ?? ''].filter(Boolean).join(' · ') || undefined}
+					/>
+				</li>
 			{/each}
 			{#each review.grammar as point (point)}
 				{@const href = grammarLink(point)}
-				<li><Row label={grammar.get(point)?.[0]?.title ?? point} sub={t('grammar.title')} href={href ?? undefined} /></li>
+				<li>
+					<Row
+						label={grammar.get(point)?.[0]?.title ?? point}
+						sub={t('grammar.title')}
+						href={href ?? undefined}
+					/>
+				</li>
 			{/each}
 			{#each units as unit (unit.id)}
-				<li><Row label={unit.href ? t('courses.review.practise', { unit: unit.title }) : unit.title} href={unit.href ?? undefined} /></li>
+				<li>
+					<Row
+						label={unit.href ? t('courses.review.practise', { unit: unit.title }) : unit.title}
+						href={unit.href ?? undefined}
+					/>
+				</li>
 			{/each}
 		</ul>
 	</section>

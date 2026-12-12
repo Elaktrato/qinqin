@@ -28,9 +28,14 @@ describe('TabBar', () => {
 		expect(screen.getAllByRole('link').some((a) => a.hasAttribute('aria-current'))).toBe(false);
 	});
 
-	it('ends with a More button that opens the caller\'s sheet and says whether it is open', async () => {
+	it("ends with a More button that opens the caller's sheet and says whether it is open", async () => {
 		const onclick = vi.fn();
-		render(TabBar, { label: 'Main', items: places, current: 'more', more: { label: 'More', expanded: true, controls: 'sheet-1', onclick } });
+		render(TabBar, {
+			label: 'Main',
+			items: places,
+			current: 'more',
+			more: { label: 'More', expanded: true, controls: 'sheet-1', onclick }
+		});
 		const more = screen.getByRole('button', { name: 'More' });
 		expect(more.getAttribute('aria-haspopup')).toBe('dialog');
 		expect(more.getAttribute('aria-expanded')).toBe('true');
@@ -42,7 +47,9 @@ describe('TabBar', () => {
 	});
 
 	it('the soft pill never outgrows its item (five items at 150 % interface size on a 360 px phone, #234)', () => {
-		expect(tabBarSource.slice(tabBarSource.indexOf('<style>'))).toMatch(/\.pill \{[^}]*width: min\(3\.5rem, 100%\)/);
+		expect(tabBarSource.slice(tabBarSource.indexOf('<style>'))).toMatch(
+			/\.pill \{[^}]*width: min\(3\.5rem, 100%\)/
+		);
 	});
 });
 

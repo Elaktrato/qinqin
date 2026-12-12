@@ -67,7 +67,9 @@ export function applyOverlay(entry: LayerEntry, items: readonly OverlayItem[]): 
 			outReadings = p.readings.map((r) => ({
 				type: r.type,
 				value: r.value,
-				plain: entry.readings.find((k) => k.type === r.type && k.value === r.value && k.plain !== '')?.plain ?? r.value
+				plain:
+					entry.readings.find((k) => k.type === r.type && k.value === r.value && k.plain !== '')?.plain ??
+					r.value
 			}));
 			applied.push(item.id);
 			continue;
@@ -77,7 +79,13 @@ export function applyOverlay(entry: LayerEntry, items: readonly OverlayItem[]): 
 		if (s.ord < 0) {
 			const at = lastOf(senses, s.dictionaryId);
 			if (at < 0) continue;
-			senses.splice(at + 1, 0, { dictionaryId: s.dictionaryId, ord: senses[at].ord + 1, pos: [...s.pos], glosses: [...s.glosses], rich: '' });
+			senses.splice(at + 1, 0, {
+				dictionaryId: s.dictionaryId,
+				ord: senses[at].ord + 1,
+				pos: [...s.pos],
+				glosses: [...s.glosses],
+				rich: ''
+			});
 			applied.push(item.id);
 			continue;
 		}

@@ -44,7 +44,10 @@ describe.skipIf(dir === '' || !existsSync(dir))('the real offline files in the d
 				`${pack}: ${meta.entries} entries, download ${meta.bytes} B; device ${total} B, server estimate ${meta.deviceBytes} B ` +
 					`(${(((meta.deviceBytes - total) / total) * 100).toFixed(3)} %) ` +
 					`(${Object.entries(sizes)
-						.map(([s, v]) => `${s}: ${v.rows} rows, values ${v.values} B, keys ${v.keys} B, indexes ${v.indexes} B`)
+						.map(
+							([s, v]) =>
+								`${s}: ${v.rows} rows, values ${v.values} B, keys ${v.keys} B, indexes ${v.indexes} B`
+						)
 						.join('; ')})`
 			);
 			expect(sizes.entries.rows).toBe(meta.entries);

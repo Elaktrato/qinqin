@@ -25,17 +25,30 @@ const ICON: Record<RoadmapLesson['kind'], IconName> = {
 	reading: 'reader'
 };
 
-const STATE: Record<RoadmapLesson['status'], StreamState> = { done: 'done', next: 'current', unlocked: 'open', locked: 'locked' };
+const STATE: Record<RoadmapLesson['status'], StreamState> = {
+	done: 'done',
+	next: 'current',
+	unlocked: 'open',
+	locked: 'locked'
+};
 
 function step(lesson: RoadmapLesson): StreamItem {
-	return { key: lesson.id, label: lesson.label, state: STATE[lesson.status], href: lesson.href, icon: ICON[lesson.kind] ?? 'play' };
+	return {
+		key: lesson.id,
+		label: lesson.label,
+		state: STATE[lesson.status],
+		href: lesson.href,
+		icon: ICON[lesson.kind] ?? 'play'
+	};
 }
 
 /** streamSteps: the unit's lessons, its catch-up lessons, then its test (to take, or done once passed). */
 export function streamSteps(unit: RoadmapUnit): StreamItem[] {
 	const out = [...unit.lessons, ...unit.catchUp].map(step);
-	if (unit.test) out.push({ key: 'test', label: t('courses.stream.test'), state: 'test', href: unit.test, icon: 'test' });
-	else if (unit.testPassed) out.push({ key: 'test', label: t('courses.stream.test'), state: 'done', href: null, icon: 'test' });
+	if (unit.test)
+		out.push({ key: 'test', label: t('courses.stream.test'), state: 'test', href: unit.test, icon: 'test' });
+	else if (unit.testPassed)
+		out.push({ key: 'test', label: t('courses.stream.test'), state: 'done', href: null, icon: 'test' });
 	return out;
 }
 
@@ -46,6 +59,9 @@ const ZIGZAG = [0.2, 0.5, 0.8, 0.5];
 
 /** streamLayout: the middle of each step (left, middle, right, middle, …) and the stream's height. */
 export function streamLayout(n: number): { points: { x: number; y: number }[]; height: number } {
-	const points = Array.from({ length: n }, (_, i) => ({ x: Math.round(ZIGZAG[i % ZIGZAG.length] * STREAM_WIDTH), y: STREAM_STEP / 2 + i * STREAM_STEP }));
+	const points = Array.from({ length: n }, (_, i) => ({
+		x: Math.round(ZIGZAG[i % ZIGZAG.length] * STREAM_WIDTH),
+		y: STREAM_STEP / 2 + i * STREAM_STEP
+	}));
 	return { points, height: n * STREAM_STEP };
 }

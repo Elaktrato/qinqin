@@ -65,6 +65,9 @@ func TestAdminResetLinkFlow(t *testing.T) {
 	}
 	// A second issue invalidates the first.
 	st, link2, _ := issueReset(t, ts.URL, owner, bobID, map[string]any{"expiresInHours": 2})
+	if st != 201 {
+		t.Fatalf("second issue = %d %+v", st, link2)
+	}
 	tok2 := tokenOf(link2.Path)
 	if r := doJSON(t, "POST", ts.URL, "/api/auth/reset/check", "", map[string]any{"token": tok}); r.StatusCode != 400 {
 		t.Errorf("first token after second issue = %d, want 400", r.StatusCode)

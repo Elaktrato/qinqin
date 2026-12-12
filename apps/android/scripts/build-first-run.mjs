@@ -15,12 +15,27 @@ await mkdir(out, { recursive: true });
 
 // The generator as one ES module in a scratch folder of the output, imported, then removed.
 const gen = `${out}/.generate.mjs`;
-await build({ entryPoints: [`${root}src/firstrun/generate.ts`], outfile: gen, bundle: true, format: 'esm', platform: 'node', target: 'node22', legalComments: 'none' });
-const { inlineLogo, inlineMessages, pickMessages, tokensCss, FIRST_RUN_LANGUAGES } = await import(pathToFileURL(gen).href);
+await build({
+	entryPoints: [`${root}src/firstrun/generate.ts`],
+	outfile: gen,
+	bundle: true,
+	format: 'esm',
+	platform: 'node',
+	target: 'node22',
+	legalComments: 'none'
+});
+const { inlineLogo, inlineMessages, pickMessages, tokensCss, FIRST_RUN_LANGUAGES } = await import(
+	pathToFileURL(gen).href
+);
 await rm(gen);
 
 const catalogues = Object.fromEntries(
-	await Promise.all(FIRST_RUN_LANGUAGES.map(async (lang) => [lang, JSON.parse(await readFile(`${web}src/lib/i18n/messages/${lang}.json`, 'utf8'))]))
+	await Promise.all(
+		FIRST_RUN_LANGUAGES.map(async (lang) => [
+			lang,
+			JSON.parse(await readFile(`${web}src/lib/i18n/messages/${lang}.json`, 'utf8'))
+		])
+	)
 );
 const logo = await readFile(`${web}src/lib/assets/qinqin-logo.svg`, 'utf8');
 const page = await readFile(`${root}src/firstrun/index.html`, 'utf8');

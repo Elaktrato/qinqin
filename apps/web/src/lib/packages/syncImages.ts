@@ -70,7 +70,16 @@ async function syncPackagesOf(t: KeptType, d: SyncImagesDeps): Promise<SyncImage
 		const checked = await checkPackage(bytes, row, catalogue.instanceId, t.formats);
 		t.read(checked.files.get('data.sqlite') ?? new Uint8Array());
 		await d.store.put(
-			{ id: row.id, type: row.type, revision: row.revision, contentHash: row.contentHash, formatVersion: row.formatVersion, instanceId: catalogue.instanceId, languages: row.languages, bytes: row.bytes },
+			{
+				id: row.id,
+				type: row.type,
+				revision: row.revision,
+				contentHash: row.contentHash,
+				formatVersion: row.formatVersion,
+				instanceId: catalogue.instanceId,
+				languages: row.languages,
+				bytes: row.bytes
+			},
 			bytes
 		);
 		out.downloaded.push(row.id);

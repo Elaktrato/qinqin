@@ -13,23 +13,19 @@ import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '#lib/st
 export async function saveParamSet(
 	study: StudyState,
 	workspaceId: number,
-	set: Omit<ParamSet, 'id' | 'createdAt'>,
+	set: Omit<ParamSet, 'id' | 'createdAt'>
 ): Promise<ParamSet> {
 	const saved: ParamSet = {
 		...set,
 		id: newUlid(),
-		createdAt: new Date().toISOString(),
+		createdAt: new Date().toISOString()
 	};
 	await pushStudy(study, workspaceId, [{ collection: 'fsrsSets', row: setRow(saved) }]);
 	return saved;
 }
 
 /** setActiveSet points the workspace at a set; null means the defaults. */
-export async function setActiveSet(
-	study: StudyState,
-	workspaceId: number,
-	setId: string | null,
-): Promise<void> {
+export async function setActiveSet(study: StudyState, workspaceId: number, setId: string | null): Promise<void> {
 	return replanned(study, workspaceId, async ({ snapshot: snap }) => {
 		// Already in use: no write (a new changedAt would be a change of nothing).
 		const stored = snap.stored.get(studyKey('fsrsActive', ''));
@@ -38,18 +34,14 @@ export async function setActiveSet(
 		const write = studyWrite(
 			snap,
 			'fsrsActive',
-			activeRow(setId, new Date().toISOString(), extraOf(snap, 'fsrsActive', '')),
+			activeRow(setId, new Date().toISOString(), extraOf(snap, 'fsrsActive', ''))
 		);
 		if (write !== null) await pushStudy(study, workspaceId, [write]);
 	});
 }
 
 /** deleteParamSet tombstones a set; the active one cannot be deleted. */
-export async function deleteParamSet(
-	study: StudyState,
-	workspaceId: number,
-	id: string,
-): Promise<void> {
+export async function deleteParamSet(study: StudyState, workspaceId: number, id: string): Promise<void> {
 	return replanned(study, workspaceId, async ({ data: { fsrs }, snapshot: snap }) => {
 		if (fsrs?.active?.id === id) {
 			throw new Error('Cannot delete the active parameters.');
@@ -61,7 +53,11 @@ export async function deleteParamSet(
 }
 
 /** saveWorkspaceLimits stores the workspace's daily limits (`null` = unlimited). */
-export async function saveWorkspaceLimits(study: StudyState, workspaceId: number, limits: Partial<LimitPair>): Promise<void> {
+export async function saveWorkspaceLimits(
+	study: StudyState,
+	workspaceId: number,
+	limits: Partial<LimitPair>
+): Promise<void> {
 	requireWorkspaceArg(workspaceId, 'saveWorkspaceLimits');
 	return replanned(study, workspaceId, async ({ snapshot: snap }) => {
 		const write = studyWrite(snap, 'limits', limitsRow(null, limits, extraOf(snap, 'limits', '')));
@@ -73,7 +69,12 @@ export async function saveWorkspaceLimits(study: StudyState, workspaceId: number
  * saveDeckLimits stores one deck's overrides (General included). A field
  * left out follows the workspace; an empty object removes the row.
  */
-export async function saveDeckLimits(study: StudyState, workspaceId: number, deckId: string, limits: Partial<LimitPair>): Promise<void> {
+export async function saveDeckLimits(
+	study: StudyState,
+	workspaceId: number,
+	deckId: string,
+	limits: Partial<LimitPair>
+): Promise<void> {
 	requireWorkspaceArg(workspaceId, 'saveDeckLimits');
 	return replanned(study, workspaceId, async ({ snapshot: snap }) => {
 		if (Object.keys(limits).length === 0) {
@@ -86,4 +87,3 @@ export async function saveDeckLimits(study: StudyState, workspaceId: number, dec
 		if (write !== null) await pushStudy(study, workspaceId, [write]);
 	});
 }
-

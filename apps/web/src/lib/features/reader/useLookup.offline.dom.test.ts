@@ -15,7 +15,8 @@ vi.mock('#lib/api/lookup.ts', async (orig) => ({
 	...(await orig<typeof import('#lib/api/lookup.ts')>()),
 	lookupAt: async (): Promise<LookupResult[]> => {
 		server.calls++;
-		if (server.down === 'error') throw Object.assign(new Error('Bad request'), { status: 400, code: 'bad_request' });
+		if (server.down === 'error')
+			throw Object.assign(new Error('Bad request'), { status: 400, code: 'bad_request' });
 		if (server.down) throw new TypeError('Failed to fetch');
 		return [{ entryId: 7, term: '水', matched: '水', start: 0, end: 1 } as unknown as LookupResult];
 	}
@@ -46,7 +47,15 @@ function controller(offline = true): LookupController {
 }
 
 async function tap(): Promise<void> {
-	const init = { bubbles: true, pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0, clientX: 50, clientY: 610 };
+	const init = {
+		bubbles: true,
+		pointerId: 1,
+		pointerType: 'touch',
+		isPrimary: true,
+		button: 0,
+		clientX: 50,
+		clientY: 610
+	};
 	run.dispatchEvent(new PointerEvent('pointerdown', init));
 	clock += 80;
 	run.dispatchEvent(new PointerEvent('pointerup', init));
@@ -72,12 +81,15 @@ afterEach(() => {
 });
 
 describe('the Reader popup offline', () => {
-	it('shows the kept dictionaries\' match when the server cannot be reached', async () => {
+	it("shows the kept dictionaries' match when the server cannot be reached", async () => {
 		const ctl = controller();
 		await tap();
 		expect(device).toHaveBeenCalledWith('ja', TEXT, 2, undefined);
 		expect(ctl.stack.frames[0]?.error).toBeFalsy();
-		expect(ctl.stack.frames[0]).toMatchObject({ text: '水', results: [{ entryId: 9, offline: true, start: 2, end: 3 }] });
+		expect(ctl.stack.frames[0]).toMatchObject({
+			text: '水',
+			results: [{ entryId: 9, offline: true, start: 2, end: 3 }]
+		});
 	});
 
 	it('asks the server again next time: a device answer is not cached', async () => {
@@ -90,7 +102,7 @@ describe('the Reader popup offline', () => {
 		expect((ctl.stack.frames[0]?.results?.[0] as { offline?: boolean }).offline).toBeUndefined();
 	});
 
-	it('keeps the server\'s error for any other failure, and without the option', async () => {
+	it("keeps the server's error for any other failure, and without the option", async () => {
 		server.down = 'error';
 		const ctl = controller();
 		await tap();
@@ -103,7 +115,7 @@ describe('the Reader popup offline', () => {
 		expect(bare.stack.frames[0]?.error).toBeTruthy();
 	});
 
-	it('keeps the server\'s error when no dictionary of the language is kept', async () => {
+	it("keeps the server's error when no dictionary of the language is kept", async () => {
 		device.mockResolvedValueOnce(null);
 		const ctl = controller();
 		await tap();

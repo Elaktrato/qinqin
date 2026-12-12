@@ -33,7 +33,11 @@ export interface PopupStudy {
 type Looked = Pick<LookupResult, 'entryId' | 'kind' | 'term'>;
 
 /** popupStudy: the ring and the deck count of one looked-up result. `scheduleOf` is asked only for cards that matter. */
-export function popupStudy(result: Looked, cards: readonly StudyCard[], scheduleOf: (cardId: string) => Schedule | null): PopupStudy {
+export function popupStudy(
+	result: Looked,
+	cards: readonly StudyCard[],
+	scheduleOf: (cardId: string) => Schedule | null
+): PopupStudy {
 	const vocab = cards.find((c) => c.kind === 'vocab' && c.entryId === result.entryId) ?? null;
 	const decks = vocab === null ? 0 : new Set(vocab.deckIds).size;
 	if (result.kind === 'character') {
@@ -45,7 +49,10 @@ export function popupStudy(result: Looked, cards: readonly StudyCard[], schedule
 	}
 	if (vocab === null) return { mastery: null, decks };
 	const schedule = scheduleOf(vocab.id);
-	return { mastery: { value: schedule === null ? 0 : cardScore(schedule.stability), stage: wordStage(schedule) }, decks };
+	return {
+		mastery: { value: schedule === null ? 0 : cardScore(schedule.stability), stage: wordStage(schedule) },
+		decks
+	};
 }
 
 /** reviewsOfCards: the reviews of `ids` only, so the popup replays a handful of cards, not the whole history. */
@@ -57,7 +64,10 @@ export function reviewsOfCards(reviews: readonly ReviewEvent[], ids: ReadonlySet
  * popupTags: the popup's tags (design §5 order, drawn by TagList: at most three, then "+n"): the levels, the
  * frequencies, the inflection chain and the entry's tags as word kinds, and "In n decks" as the person's own.
  */
-export function popupTags(result: Pick<LookupResult, 'levels' | 'frequencies' | 'reasons' | 'tags'>, decks: number): TagItem[] {
+export function popupTags(
+	result: Pick<LookupResult, 'levels' | 'frequencies' | 'reasons' | 'tags'>,
+	decks: number
+): TagItem[] {
 	const tags: TagItem[] = [
 		...levelChips(result as LookupResult).map((label) => ({ kind: 'level' as const, label })),
 		...result.frequencies.map((f) => ({ kind: 'frequency' as const, label: `${f.packName} ${frequencyLabel(f)}` })),

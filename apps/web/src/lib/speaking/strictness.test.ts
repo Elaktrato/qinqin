@@ -47,7 +47,7 @@ describe('the levels and their thresholds', () => {
 		expect(strictThresholds('easy')).toEqual({ toneWrongMargin: 1.5, accentWrongFall: 4, accentWrongFlat: 1 });
 	});
 
-	it('Strict is exactly #213\'s tuned values: no level is less sure than what was checked', () => {
+	it("Strict is exactly #213's tuned values: no level is less sure than what was checked", () => {
 		expect(strictThresholds('strict').toneWrongMargin).toBe(TUNED_TONE_MARGIN);
 		expect(strictThresholds('strict').accentWrongFall).toBe(TUNED_ACCENT.downstep);
 		expect(strictThresholds('strict').accentWrongFlat).toBe(TUNED_ACCENT.noFall);
@@ -84,7 +84,11 @@ describe('the setting on this device', () => {
 		expect(readStrictness(s, 7)).toBe('normal');
 		expect(readStrictness(null, 7)).toBe('normal');
 		expect(readStrictness(s, null)).toBe('normal');
-		const broken = { getItem: () => { throw new Error('blocked'); } } as unknown as Storage;
+		const broken = {
+			getItem: () => {
+				throw new Error('blocked');
+			}
+		} as unknown as Storage;
 		expect(readStrictness(broken, 7)).toBe('normal');
 	});
 });
@@ -108,7 +112,10 @@ function rising(rise: number) {
 
 const verdicts = (rise: number, expected: string) =>
 	Object.fromEntries(
-		STRICTNESS_LEVELS.map((level) => [level, judgeTones(rising(rise), expectedTones(expected), strictThresholds(level)).syllables[0].match])
+		STRICTNESS_LEVELS.map((level) => [
+			level,
+			judgeTones(rising(rise), expectedTones(expected), strictThresholds(level)).syllables[0].match
+		])
 	) as Record<Strictness, boolean | null>;
 
 /** The rises (semitones, as said) whose measured margin is about 0.78 (Strict only) and 1.2 (Strict and Normal). */
@@ -120,7 +127,7 @@ describe('tones at each level', () => {
 		expect(verdicts(9, 'mā')).toEqual({ easy: false, normal: false, strict: false });
 	});
 
-	it('names a wrong tone that only just clears #213\'s threshold on Strict alone', () => {
+	it("names a wrong tone that only just clears #213's threshold on Strict alone", () => {
 		expect(verdicts(BORDER.strictOnly, 'mā')).toEqual({ easy: null, normal: null, strict: false });
 	});
 
@@ -162,12 +169,17 @@ function sayAccent(levels: string, high: number) {
 		if (k > 0 && into < GLIDE) return hz(BASE, st[k - 1] + ((st[k] - st[k - 1]) * into) / GLIDE);
 		return hz(BASE, st[k]);
 	};
-	return toContour(trackPitch(concat(silence(RATE, 0.1), tone({ sampleRate: RATE, seconds, f0 }), silence(RATE, 0.1)), RATE));
+	return toContour(
+		trackPitch(concat(silence(RATE, 0.1), tone({ sampleRate: RATE, seconds, f0 }), silence(RATE, 0.1)), RATE)
+	);
 }
 
 const accentVerdicts = (levels: string, high: number, downstep: number) =>
 	Object.fromEntries(
-		STRICTNESS_LEVELS.map((level) => [level, judgeAccent(sayAccent(levels, high), { morae: 3, downstep }, strictThresholds(level)).match])
+		STRICTNESS_LEVELS.map((level) => [
+			level,
+			judgeAccent(sayAccent(levels, high), { morae: 3, downstep }, strictThresholds(level)).match
+		])
 	) as Record<Strictness, boolean | null>;
 
 describe('the downstep at each level', () => {
@@ -175,7 +187,7 @@ describe('the downstep at each level', () => {
 		expect(accentVerdicts('HLL', 6, 0)).toEqual({ easy: false, normal: false, strict: false });
 	});
 
-	it('names a fall just over #213\'s downstep on Strict alone', () => {
+	it("names a fall just over #213's downstep on Strict alone", () => {
 		expect(accentVerdicts('HLL', 3.25, 0)).toEqual({ easy: null, normal: null, strict: false });
 	});
 

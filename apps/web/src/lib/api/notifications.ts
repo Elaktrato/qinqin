@@ -41,7 +41,8 @@ export interface Inbox {
 	unread: number;
 }
 
-const obj = (v: unknown): Record<string, unknown> => (v !== null && typeof v === 'object' ? (v as Record<string, unknown>) : {});
+const obj = (v: unknown): Record<string, unknown> =>
+	v !== null && typeof v === 'object' ? (v as Record<string, unknown>) : {};
 const num = (v: unknown, d = 0): number => (typeof v === 'number' && Number.isFinite(v) ? v : d);
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 
@@ -68,7 +69,9 @@ function decodeItem(raw: unknown): NotificationItem | null {
 /** decodeInbox reads GET /api/notifications leniently. */
 export function decodeInbox(raw: unknown): Inbox {
 	const o = obj(raw);
-	const items = (Array.isArray(o.items) ? o.items : []).map(decodeItem).filter((i): i is NotificationItem => i !== null);
+	const items = (Array.isArray(o.items) ? o.items : [])
+		.map(decodeItem)
+		.filter((i): i is NotificationItem => i !== null);
 	return { items, unread: num(o.unread) };
 }
 

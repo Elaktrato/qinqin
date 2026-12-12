@@ -27,7 +27,13 @@ describe('StarRating', () => {
 		render(StarRating, { label: 'Your rating', value: 3, starLabel: (n: number) => `${n} stars`, onchange });
 		const group = screen.getByRole('radiogroup', { name: 'Your rating' });
 		const radios = screen.getAllByRole('radio');
-		expect(radios.map((r) => r.getAttribute('aria-label'))).toEqual(['1 stars', '2 stars', '3 stars', '4 stars', '5 stars']);
+		expect(radios.map((r) => r.getAttribute('aria-label'))).toEqual([
+			'1 stars',
+			'2 stars',
+			'3 stars',
+			'4 stars',
+			'5 stars'
+		]);
 		expect(radios[2].getAttribute('aria-checked')).toBe('true');
 		expect(radios.filter((r) => r.tabIndex === 0)).toEqual([radios[2]]);
 		await fireEvent.keyDown(radios[2], { key: 'ArrowRight' });

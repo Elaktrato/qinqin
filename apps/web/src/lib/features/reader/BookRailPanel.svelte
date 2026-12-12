@@ -33,10 +33,18 @@
 		onchange={reader.display.change}
 		ontoggleAll={() => reader.reveal.toggleAll()}
 		script={reader.book?.language === 'zh'
-			? { value: reader.prefs.variant, onchange: (v) => (reader.prefs.variant = v), error: reader.variantError || undefined }
+			? {
+					value: reader.prefs.variant,
+					onchange: (v) => (reader.prefs.variant = v),
+					error: reader.variantError || undefined
+				}
 			: undefined}
 		writing={verticalSupported(reader.book?.language ?? '')
-			? { mode: reader.display.writingMode, declared: reader.display.declaredVertical, onchange: reader.display.changeWritingMode }
+			? {
+					mode: reader.display.writingMode,
+					declared: reader.display.declaredVertical,
+					onchange: reader.display.changeWritingMode
+				}
 			: undefined}
 		error={reader.display.notice}
 		notice={reader.readings.failed > 0 ? t('reader.book.readingsFailed') : ''}
@@ -88,7 +96,8 @@
 				titles={reader.chapterTitles}
 				onjump={(h) => {
 					reader.rail.closeSheet();
-					if (!reader.jumpTo(formatPosition(h.chapter, h.paragraph))) reader.marks.list.error = t('reader.book.highlightMissing');
+					if (!reader.jumpTo(formatPosition(h.chapter, h.paragraph)))
+						reader.marks.list.error = t('reader.book.highlightMissing');
 				}}
 			/>{/key}
 	{/if}

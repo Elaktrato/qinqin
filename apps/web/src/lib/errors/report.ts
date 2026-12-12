@@ -40,7 +40,11 @@ const DIGITS_RE = /[0-9]+/g;
  */
 export function scrubMessage(raw: string): string {
 	// Bounded before the expressions run: a message can be any length.
-	let s = raw.slice(0, 4 * MAX_MESSAGE).replace(URL_RE, '<url>').replace(EMAIL_RE, '<email>').replace(DIGITS_RE, '#');
+	let s = raw
+		.slice(0, 4 * MAX_MESSAGE)
+		.replace(URL_RE, '<url>')
+		.replace(EMAIL_RE, '<email>')
+		.replace(DIGITS_RE, '#');
 	let out = '';
 	let other = false;
 	for (const ch of s) {
@@ -71,7 +75,12 @@ function errorParts(error: unknown): { name: string; message: string } {
 }
 
 /** buildReport: the report of an error on a route (its id, null when none matched); every field in its form. */
-export function buildReport(error: unknown, routeId: string | null | undefined, version: string, client: 'web' | 'android'): ClientErrorReport {
+export function buildReport(
+	error: unknown,
+	routeId: string | null | undefined,
+	version: string,
+	client: 'web' | 'android'
+): ClientErrorReport {
 	const { name, message } = errorParts(error);
 	return {
 		route: typeof routeId === 'string' && ROUTE_ID.test(routeId) ? routeId : UNKNOWN_ROUTE,
@@ -110,7 +119,10 @@ export function createReporter(deps: ReporterDeps): (error: unknown, routeId: st
 }
 
 /** The app's reporter: the session of this tab, POST /api/client-errors. */
-export function appReporter(version: string, client: () => 'web' | 'android'): (error: unknown, routeId: string | null | undefined) => boolean {
+export function appReporter(
+	version: string,
+	client: () => 'web' | 'android'
+): (error: unknown, routeId: string | null | undefined) => boolean {
 	return createReporter({
 		signedIn: () => getToken() !== null,
 		send: (report) => api('/api/client-errors', { method: 'POST', body: report, keepalive: true }),

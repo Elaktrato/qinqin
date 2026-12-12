@@ -50,7 +50,17 @@ describe('review', () => {
 
 	it('takes every field, and meta and replaces only when given', () => {
 		expect(
-			review({ cardId: 'c2', ts: 't', grade: 1, id: 'r9', mode: 'writing', workspaceId: 7, device: 'd', meta: { hints: 1 }, replaces: 'r8' })
+			review({
+				cardId: 'c2',
+				ts: 't',
+				grade: 1,
+				id: 'r9',
+				mode: 'writing',
+				workspaceId: 7,
+				device: 'd',
+				meta: { hints: 1 },
+				replaces: 'r8'
+			})
 		).toStrictEqual({
 			id: 'r9',
 			workspaceId: 7,
@@ -64,9 +74,23 @@ describe('review', () => {
 
 describe('history', () => {
 	it('is empty by default and takes overrides', () => {
-		expect(history()).toStrictEqual({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+		expect(history()).toStrictEqual({
+			decks: [],
+			cards: [],
+			reviews: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		});
 		const cards = [card()];
-		expect(history({ cards, merged: 2 })).toStrictEqual({ decks: [], cards, reviews: [], merged: 2, grammarRuns: [], courseEvents: [] });
+		expect(history({ cards, merged: 2 })).toStrictEqual({
+			decks: [],
+			cards,
+			reviews: [],
+			merged: 2,
+			grammarRuns: [],
+			courseEvents: []
+		});
 	});
 });
 

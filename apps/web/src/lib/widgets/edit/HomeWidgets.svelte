@@ -36,22 +36,27 @@
 		UndoStrip
 	} from '#lib/ui/index.ts';
 	import { LONG_PRESS_MS, LONG_PRESS_SLOP } from '#lib/ui/longPress.ts';
-	import { previewOrder } from '#lib/ui/sortList.ts';
-	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { PHONE_MEDIA_QUERY, followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import NavLayoutEditor, { type NavSaveStatus } from '#lib/frame/NavLayoutEditor.svelte';
 	import { useSession } from '#lib/context/context.ts';
-	import { coreFeatures, widgetOffFeature } from '#lib/features/index.ts';
 	import { allWidgets } from '../registry';
-	import { coreWidgets } from '../core';
 	import { DEFAULT_LAYOUT, homeEmptyReason, placeWidgets, resolveLayout } from '../layout';
 	import { addWidgetAt, editableLayout, moveWidgetTo, resetLayout, toggleWidget } from '../editor';
 	import { DEFAULT_HEATMAP_LAYOUT, HEATMAP_LAYOUTS, type HeatmapLayout } from '../options';
 	import { heldOptions, refreshOptions } from '../homeData';
 	import type { WidgetDef } from '../types';
-	import { insertIndex, nearestIndex, type Box } from './gridDrag';
+	import { insertIndex, nearestIndex } from './gridDrag';
 	import { HeatmapChoice, type HomeLayout } from './homeLayout.svelte.ts';
 	import type { HomeEditPart } from './editRequest.svelte.ts';
 	import type { HomeSection } from './homeSection.ts';
+	import {
+		defaultLayoutTitles,
+		measureGrid,
+		parkedWidgets,
+		pointerAt,
+		previewWidgets,
+		type Drag
+	} from './homeWidgetsView';
 
 	let {
 		layout,
@@ -82,91 +87,28 @@
 	const available = $derived(allWidgets(states, session.workspaces.language));
 	const onHome = $derived(resolveLayout(layout.stored, available, 'home'));
 	const listed = $derived(onHome.map((widget) => widget.id));
-	const hidden = $derived(available.filter((widget) => widget.surfaces.includes('home') && !listed.includes(widget.id)));
+	const hidden = $derived(
+		available.filter((widget) => widget.surfaces.includes('home') && !listed.includes(widget.id))
+	);
 	const shownSections = $derived(sections.filter((section) => section.state === 'shown'));
 	const hiddenSections = $derived(sections.filter((section) => section.state === 'hidden'));
 	const emptyReason = $derived(homeEmptyReason(layout.stored, onHome.length));
 	const isDefault = $derived(JSON.stringify(editableLayout(layout.stored)) === JSON.stringify([...DEFAULT_LAYOUT]));
 
-	// Stored ids of widgets this build knows whose feature is switched off: they stay in the layout and come back
-	// with it (a quiet note in the list of hidden widgets).
-	const parked = $derived.by(() => {
-		if (session.features.status !== 'ready') return [];
-		const shown = new Set(allWidgets(states, null).filter((w) => w.surfaces.includes('home')).map((w) => w.id));
-		return editableLayout(layout.stored).flatMap((id) => {
-			if (shown.has(id)) return [];
-			for (const feature of coreFeatures) {
-				const widget = feature.def.widgets?.find((w) => w.id === id);
-				if (!widget) continue;
-				const off = widgetOffFeature(widget, states) ?? feature.id;
-				return [{ id, title: widget.title, feature: ownerLabel(off) }];
-			}
-			return [];
-		});
-	});
-
-	function ownerLabel(owner: string): string {
-		if (owner === 'core') return t('settings.home.core');
-		return coreFeatures.find((f) => f.id === owner)?.title ?? owner;
-	}
+	// Widgets parked by a switched-off feature (homeWidgetsView.ts): a quiet note in the list of hidden widgets.
+	const parked = $derived(session.features.status === 'ready' ? parkedWidgets(states, layout.stored) : []);
 
 	// The default layout's titles, for the reset confirmation.
-	const defaultTitles = $derived.by(() => {
-		const known = [...coreWidgets, ...coreFeatures.flatMap((f) => f.def.widgets ?? [])];
-		return DEFAULT_LAYOUT.map((id) => known.find((w) => w.id === id)?.title ?? id).reduce((before, after) =>
-			t('settings.home.thenJoin', { before, after })
-		);
-	});
+	const defaultTitles = $derived(defaultLayoutTitles());
 
 	// ---- The drag ----------------------------------------------------------------------------------------------
-	// 'move': a widget of the grid; 'add': a hidden widget from the side panel. The boxes are measured once, when the
-	// drag begins (measuring the preview order again would chase itself); a scroll meanwhile moves the grid, so each
-	// pointer position is shifted by how far the grid moved since (`origin`, the grid's corner then).
-	type Drag =
-		| { kind: 'move'; id: string; from: number; to: number; pointer: number; boxes: Box[]; origin: Box | null }
-		| {
-				kind: 'add';
-				widget: WidgetDef;
-				to: number | null;
-				pointer: number;
-				boxes: Box[];
-				area: Box | null;
-				origin: Box | null;
-				x: number;
-				y: number;
-		  };
 	let drag = $state<Drag | null>(null);
 	let grid = $state<HTMLElement | null>(null);
 	// Changes wait while the layout is read again (HomeLayout.canEdit).
 	const locked = $derived(!layout.canEdit);
 
-	const shown = $derived.by((): WidgetDef[] => {
-		if (drag?.kind === 'move') return previewOrder(onHome, drag.from, drag.to);
-		if (drag?.kind === 'add' && drag.to !== null) {
-			const out = [...onHome];
-			out.splice(drag.to, 0, drag.widget);
-			return out;
-		}
-		return onHome;
-	});
+	const shown = $derived(previewWidgets(onHome, drag));
 	const placed = $derived(placeWidgets(shown));
-
-	function box(el: Element): Box {
-		const r = el.getBoundingClientRect();
-		return { left: r.left, top: r.top, width: r.width, height: r.height };
-	}
-
-	function measure(): { boxes: Box[]; area: Box | null } {
-		if (!grid) return { boxes: [], area: null };
-		return { boxes: [...grid.querySelectorAll(':scope > [data-widget]')].map(box), area: box(grid) };
-	}
-
-	// The pointer in the coordinates the boxes were measured in: shifted by how far the grid scrolled since.
-	function at(event: PointerEvent, origin: Box | null): { x: number; y: number } {
-		if (!grid || !origin) return { x: event.clientX, y: event.clientY };
-		const now = grid.getBoundingClientRect();
-		return { x: event.clientX - (now.left - origin.left), y: event.clientY - (now.top - origin.top) };
-	}
 
 	// The element that started a drag keeps the pointer (a release outside the window still ends the drag).
 	function capture(el: Element | null, pointer: number): void {
@@ -181,14 +123,14 @@
 		if (locked) return;
 		const from = listed.indexOf(id);
 		if (from < 0 || listed.length < 2) return;
-		const { boxes, area } = measure();
+		const { boxes, area } = measureGrid(grid);
 		capture(el, pointer);
 		drag = { kind: 'move', id, from, to: from, pointer, boxes, origin: area };
 	}
 
 	function beginAdd(widget: WidgetDef, pointer: number, x: number, y: number, el: Element | null): void {
 		if (locked) return;
-		const { boxes, area } = measure();
+		const { boxes, area } = measureGrid(grid);
 		capture(el, pointer);
 		drag = { kind: 'add', widget, to: null, pointer, boxes, area, origin: area, x, y };
 	}
@@ -229,7 +171,8 @@
 	}
 
 	function pressStart(event: PointerEvent, id: string): void {
-		if (event.pointerType === 'mouse' || (event.target as Element).closest('button, a, input, [role="radio"]')) return;
+		if (event.pointerType === 'mouse' || (event.target as Element).closest('button, a, input, [role="radio"]'))
+			return;
 		const el = event.currentTarget as Element;
 		holdThen(event, () => beginMove(id, event.pointerId, el));
 	}
@@ -247,7 +190,7 @@
 			return;
 		}
 		if (!drag || event.pointerId !== drag.pointer) return;
-		const { x, y } = at(event, drag.origin);
+		const { x, y } = pointerAt(grid, event, drag.origin);
 		if (drag.kind === 'move') {
 			const to = nearestIndex(x, y, drag.boxes);
 			if (to >= 0 && to !== drag.to) drag = { ...drag, to };
@@ -290,11 +233,7 @@
 	}
 
 	onMount(() => {
-		const query = typeof matchMedia === 'function' ? matchMedia(PHONE_MEDIA_QUERY) : null;
-		const follow = (e: { matches: boolean }): void => {
-			phone = e.matches;
-		};
-		query?.addEventListener('change', follow);
+		const stopPhone = followPhoneFrame((matches) => (phone = matches));
 		// While a widget is dragged by touch the page does not scroll (a non-passive listener: Svelte's are passive).
 		const noScroll = (e: TouchEvent): void => {
 			if (drag) e.preventDefault();
@@ -306,7 +245,7 @@
 		};
 		document.addEventListener('visibilitychange', back);
 		return () => {
-			query?.removeEventListener('change', follow);
+			stopPhone();
 			document.removeEventListener('touchmove', noScroll);
 			document.removeEventListener('visibilitychange', back);
 			clearPress();
@@ -317,7 +256,9 @@
 	let announcement = $state('');
 	// `index`: the widget's slot in the whole stored layout (ids of other workspaces and switched-off features too);
 	// `section`: a part outside the grid was taken off instead (it comes back to its own place).
-	let undo = $state<{ message: string; id: string; title: string; index: number; section?: HomeSection } | null>(null);
+	let undo = $state<{ message: string; id: string; title: string; index: number; section?: HomeSection } | null>(
+		null
+	);
 	let confirmingReset = $state(false);
 	let sheetOpen = $state(false);
 	let panelTab = $state<string>('widgets');
@@ -352,7 +293,10 @@
 	// Where focus goes when no widget is left to take it: Add widget (phone), the panel's first Add while its widget
 	// list shows, else the edit mode's heading.
 	function focusAfterLast(): void {
-		const panelAdd = panelTab === 'widgets' ? document.querySelector<HTMLElement>('[data-home-edit-panel] [data-action="add"]') : null;
+		const panelAdd =
+			panelTab === 'widgets'
+				? document.querySelector<HTMLElement>('[data-home-edit-panel] [data-action="add"]')
+				: null;
 		const target = phone ? addButton : panelAdd;
 		if (target) target.focus();
 		else document.getElementById('home-edit-heading')?.focus();
@@ -364,7 +308,12 @@
 		const slot = editableLayout(layout.stored).indexOf(widget.id);
 		if (!layout.set(toggleWidget(layout.stored, widget.id, false))) return;
 		// The strip is a polite status: it says what happened.
-		undo = { message: t('settings.home.removed', { widget: widget.title }), id: widget.id, title: widget.title, index: slot };
+		undo = {
+			message: t('settings.home.removed', { widget: widget.title }),
+			id: widget.id,
+			title: widget.title,
+			index: slot
+		};
 		await tick();
 		if (next !== null) focusAction(next, 'remove');
 		else focusAfterLast();
@@ -377,7 +326,13 @@
 	// A part outside the grid (the start offer): its owner keeps the choice; focus goes on to the first widget's ×.
 	async function removeSection(section: HomeSection): Promise<void> {
 		section.remove();
-		undo = { message: t('settings.home.removed', { widget: section.title }), id: section.id, title: section.title, index: -1, section };
+		undo = {
+			message: t('settings.home.removed', { widget: section.title }),
+			id: section.id,
+			title: section.title,
+			index: -1,
+			section
+		};
 		await tick();
 		if (listed.length > 0) focusAction(listed[0], 'remove');
 		else focusAfterLast();
@@ -562,7 +517,12 @@
 	});
 </script>
 
-<svelte:window onpointermove={pointerMove} onpointerup={pointerUp} onpointercancel={pointerCancel} onkeydown={keydown} />
+<svelte:window
+	onpointermove={pointerMove}
+	onpointerup={pointerUp}
+	onpointercancel={pointerCancel}
+	onkeydown={keydown}
+/>
 
 <p class="visually-hidden" role="status">{announcement}</p>
 
@@ -572,9 +532,9 @@
 		<Button variant="primary" onclick={done}>{t('common.action.done')}</Button>
 		<p class="hint">{t('app.home.edit.hint')}</p>
 		<p class="save-status" class:failed={layout.saveStatus === 'error'}>
-			{#if layout.syncing}{t('app.home.edit.loading')}{:else if layout.saveStatus === 'saving' || closing}{t('common.state.saving')}{:else if layout.saveStatus === 'saved'}{t(
-					'settings.home.saved'
-				)}{/if}
+			{#if layout.syncing}{t('app.home.edit.loading')}{:else if layout.saveStatus === 'saving' || closing}{t(
+					'common.state.saving'
+				)}{:else if layout.saveStatus === 'saved'}{t('settings.home.saved')}{/if}
 		</p>
 		{#if layout.syncError !== ''}
 			<div class="save-error" role="alert">
@@ -646,7 +606,13 @@
 						>
 							{#if editing}
 								<div class="tools">
-									<span class="grip" aria-hidden="true" onpointerdown={(event) => grab(event, widget.id)}><Icon name="grip" /></span>
+									<span
+										class="grip"
+										aria-hidden="true"
+										onpointerdown={(event) => grab(event, widget.id)}
+									>
+										<Icon name="grip" />
+									</span>
 									<!-- Takes focus when the widget was just added or brought back (script focus only). -->
 									<span class="name" tabindex="-1" data-name>{widget.title}</span>
 									<IconButton
@@ -680,7 +646,10 @@
 											label={t('settings.home.heatmapLayout')}
 											sub={t('settings.home.layoutStats')}
 											value={heatmap.value}
-											options={HEATMAP_LAYOUTS.map((option) => ({ value: option, label: t(LAYOUT_TEXT[option]) }))}
+											options={HEATMAP_LAYOUTS.map((option) => ({
+												value: option,
+												label: t(LAYOUT_TEXT[option])
+											}))}
 											onchange={(value) => void chooseHeatmap(value as HeatmapLayout)}
 										/>
 										{#if heatmap.error}<p class="error">{heatmap.error}</p>{/if}
@@ -704,15 +673,19 @@
 		{:else if switchesSettled}
 			<p class="empty">
 				{emptyReason === 'none-chosen' ? t('app.home.noWidgets') : t('app.home.noWidgetsHere')}
-				<Msg key="app.home.edit.emptyLink"
-					>{#snippet link(text: string)}<button type="button" class="link" onclick={() => void start()}>{text}</button>{/snippet}</Msg
-				>
+				<Msg key="app.home.edit.emptyLink">
+					{#snippet link(text: string)}<button type="button" class="link" onclick={() => void start()}>
+							{text}
+						</button>{/snippet}
+				</Msg>
 			</p>
 		{/if}
 
 		{#if editing && phone}
 			<div class="add-row">
-				<Button icon="add" wide bind:element={addButton} onclick={() => (sheetOpen = true)}>{t('app.home.edit.add')}</Button>
+				<Button icon="add" wide bind:element={addButton} onclick={() => (sheetOpen = true)}>
+					{t('app.home.edit.add')}
+				</Button>
 			</div>
 		{/if}
 		{#if editing && !isDefault}
@@ -734,7 +707,9 @@
 				     could land on top of a pin still saving) nor drops a change that failed to save. -->
 				{#snippet panel(id)}
 					<div hidden={id !== 'widgets'}>{@render hiddenList()}</div>
-					<div hidden={id !== 'bar'} data-home-edit-bar><NavLayoutEditor level={3} bind:status={barStatus} /></div>
+					<div hidden={id !== 'bar'} data-home-edit-bar>
+						<NavLayoutEditor level={3} bind:status={barStatus} />
+					</div>
 				{/snippet}
 			</Tabs>
 		</aside>
@@ -754,7 +729,9 @@
 
 {#if !editing && (placed.length > 0 || switchesSettled)}
 	<div class="edit-entry">
-		<Button variant="plain" icon="edit" bind:element={editButton} onclick={() => void start()}>{t('app.home.edit.title')}</Button>
+		<Button variant="plain" icon="edit" bind:element={editButton} onclick={() => void start()}>
+			{t('app.home.edit.title')}
+		</Button>
 	</div>
 {/if}
 
@@ -770,7 +747,11 @@
 		<ul class="sheet-list">
 			{#each hiddenSections as section (section.id)}
 				<li data-hidden-section={section.id}>
-					<Row label={section.title} sub={section.description} onclick={() => void restoreSectionFromSheet(section)}>
+					<Row
+						label={section.title}
+						sub={section.description}
+						onclick={() => void restoreSectionFromSheet(section)}
+					>
 						{#snippet lead()}<Icon name="add" />{/snippet}
 					</Row>
 				</li>
@@ -830,8 +811,10 @@
 						icon="add"
 						data-action="add"
 						aria-label={t('app.home.edit.addNamed', { widget: section.title })}
-						onclick={() => void restoreSection(section)}>{t('app.home.edit.addShort')}</Button
+						onclick={() => void restoreSection(section)}
 					>
+						{t('app.home.edit.addShort')}
+					</Button>
 				</li>
 			{/each}
 			{#each hidden as widget (widget.id)}
@@ -846,8 +829,10 @@
 						icon="add"
 						data-action="add"
 						aria-label={t('app.home.edit.addNamed', { widget: widget.title })}
-						onclick={() => void add(widget)}>{t('app.home.edit.addShort')}</Button
+						onclick={() => void add(widget)}
 					>
+						{t('app.home.edit.addShort')}
+					</Button>
 				</li>
 			{/each}
 		</ul>
@@ -858,8 +843,8 @@
 {#snippet parkedNote()}
 	{#if parked.length > 0}
 		<p class="hint parked">
-			{#each parked as widget, index (widget.id)}{index > 0 ? ', ' : ''}<strong>{widget.title}</strong
-				> ({widget.feature}){/each}
+			{#each parked as widget, index (widget.id)}{index > 0 ? ', ' : ''}<strong>{widget.title}</strong>
+				({widget.feature}){/each}
 			{t('settings.home.parked', { count: parked.length })}
 		</p>
 	{/if}

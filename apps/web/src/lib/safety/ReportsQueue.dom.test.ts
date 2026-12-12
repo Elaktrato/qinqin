@@ -8,7 +8,9 @@ vi.mock('#lib/api/safety.ts', () => ({
 	actOnReport: vi.fn()
 }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 
@@ -58,7 +60,9 @@ describe('ReportsQueue', () => {
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
 		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Warn ben' })).toBeNull());
 		await fireEvent.click(screen.getByRole('button', { name: 'Dismiss: ben' }));
-		await waitFor(() => expect(api.actOnReport).toHaveBeenCalledWith({ kind: 'group', groupId: 7 }, 5, 'dismiss', ''));
+		await waitFor(() =>
+			expect(api.actOnReport).toHaveBeenCalledWith({ kind: 'group', groupId: 7 }, 5, 'dismiss', '')
+		);
 		await screen.findByText('No open reports.');
 	});
 	it("a server admin's Disable account re-authenticates through the confirm sheet (#367)", async () => {
@@ -67,6 +71,10 @@ describe('ReportsQueue', () => {
 		render(ReportsQueue, { props: { scope: { kind: 'server' } }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Disable account: ben' }));
 		await confirmWithPassword("Disable ben's account?", 'Disable account');
-		await waitFor(() => expect(api.actOnReport).toHaveBeenCalledWith({ kind: 'server' }, server()[0].id, 'suspend', '', { currentPassword: 'own-pw' }));
+		await waitFor(() =>
+			expect(api.actOnReport).toHaveBeenCalledWith({ kind: 'server' }, server()[0].id, 'suspend', '', {
+				currentPassword: 'own-pw'
+			})
+		);
 	});
 });

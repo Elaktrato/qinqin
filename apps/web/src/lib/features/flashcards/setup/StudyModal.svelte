@@ -62,7 +62,9 @@
 	// Only the types with something to study (#289); every offered one until the counts are known.
 	const available = $derived(plan !== null && ready ? plan.available : null);
 	const chips = $derived(setup === null ? [] : visibleChips(setup, enabled, language, available));
-	const hiddenLines = $derived(plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []);
+	const hiddenLines = $derived(
+		plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []
+	);
 
 	const vacationText = $derived(
 		workspaceId === null || !ready || !data.ctx.vacationToday
@@ -74,7 +76,13 @@
 	const what = $derived(
 		setup === null
 			? ''
-			: whatLine({ mode: setup.mode, decks: deckIds.length, allDecks: data.decks.length + 1, scheme: planner.scheme?.name ?? null, level: setup.levelName })
+			: whatLine({
+					mode: setup.mode,
+					decks: deckIds.length,
+					allDecks: data.decks.length + 1,
+					scheme: planner.scheme?.name ?? null,
+					level: setup.levelName
+				})
 	);
 
 	// LENGTH: today's plan under the saved limits (Start), or all of it (Study all); every opening starts on the plan.
@@ -127,7 +135,14 @@
 
 	function start(): void {
 		if (setup === null || workspaceId === null) return;
-		saveConfig(setupSessionConfig(setup, deckIds, kinds, { studyAll: length === 'all', seed: newSessionSeed(), from: here(), grammar: grammarOn }));
+		saveConfig(
+			setupSessionConfig(setup, deckIds, kinds, {
+				studyAll: length === 'all',
+				seed: newSessionSeed(),
+				from: here(),
+				grammar: grammarOn
+			})
+		);
 		modal.hide();
 		void goto('/study/session');
 	}
@@ -154,7 +169,10 @@
 
 	function startPractice(practice: PracticeConfig): void {
 		if (setup === null || workspaceId === null) return;
-		saveConfig({ ...setupSessionConfig(setup, deckIds, kinds, { seed: newSessionSeed(), from: here() }), practice });
+		saveConfig({
+			...setupSessionConfig(setup, deckIds, kinds, { seed: newSessionSeed(), from: here() }),
+			practice
+		});
 		modal.hide();
 		void goto('/study/session');
 	}
@@ -201,7 +219,9 @@
 					{vacationText}. <a href="/settings?tab=study" onclick={close}>{t('study.setup.change')}</a>
 				</p>
 			{:else if !ready}
-				<p class="line muted" role="status">{data.status === 'error' ? data.error : t('study.modal.loading')}</p>
+				<p class="line muted" role="status">
+					{data.status === 'error' ? data.error : t('study.modal.loading')}
+				</p>
 			{:else if plan.guidance !== '' && !(withGrammar && (grammarDue ?? 0) > 0)}
 				<p class="line muted" role="status">{plan.guidance}</p>
 			{/if}
@@ -229,14 +249,20 @@
 					/>
 				{/if}
 				{#each hiddenLines as line (line)}<p class="line muted">{line}</p>{/each}
-				{#if ready && setup.mode === 'decks' && showCompanionNote({ offline: plansOffline(app.offline), kinds })}<p class="line muted">{companionNote()}</p>{/if}
+				{#if ready && setup.mode === 'decks' && showCompanionNote( { offline: plansOffline(app.offline), kinds } )}<p
+						class="line muted"
+					>
+						{companionNote()}
+					</p>{/if}
 				{#if ready && plan.warnings.length > 0}
 					<ul class="warnings" aria-label={t('study.summary.warnings')}>
 						{#each plan.warnings as warning (warning)}<li>{warning}</li>{/each}
 					</ul>
 				{/if}
 			</section>
-			{#if entry?.saveError}<p class="line error" role="alert">{errorText(entry.saveError, t('study.modal.notSaved'))}</p>{/if}
+			{#if entry?.saveError}<p class="line error" role="alert">
+					{errorText(entry.saveError, t('study.modal.notSaved'))}
+				</p>{/if}
 			<UnreadableRowsNotice {workspaceId} />
 
 			<section class="part" aria-labelledby="study-length">
@@ -245,13 +271,34 @@
 			</section>
 
 			<div class="actions">
-				<Button variant="primary" wide bind:element={startButton} data-start disabled={!canStart} onclick={start}>
+				<Button
+					variant="primary"
+					wide
+					bind:element={startButton}
+					data-start
+					disabled={!canStart}
+					onclick={start}
+				>
 					{t('study.start.start', { count: startCount })}
 				</Button>
-				<button type="button" class="quiet" data-practice-open disabled={!ready} onclick={() => (practiceOpen = true)}>{t('study.practice.open')}</button>
-				<button type="button" class="quiet" data-focus-open disabled={!ready} onclick={() => (focusSource = hasCharacterMap(language) ? 'weak' : 'leeches')}
-					>{t('study.focus.open')}</button
+				<button
+					type="button"
+					class="quiet"
+					data-practice-open
+					disabled={!ready}
+					onclick={() => (practiceOpen = true)}
 				>
+					{t('study.practice.open')}
+				</button>
+				<button
+					type="button"
+					class="quiet"
+					data-focus-open
+					disabled={!ready}
+					onclick={() => (focusSource = hasCharacterMap(language) ? 'weak' : 'leeches')}
+				>
+					{t('study.focus.open')}
+				</button>
 			</div>
 		{/if}
 	</div>

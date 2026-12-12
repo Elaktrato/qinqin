@@ -41,12 +41,7 @@ const CHARS = [
 const SCORES = [0, 10, 30, 60, 90];
 
 function mastery(): Map<string, CharMastery> {
-	return new Map(
-		CHARS.map((char, index) => [
-			char.c,
-			{ score: SCORES[index], stage: 'none', reviewedCards: 0 }
-		])
-	);
+	return new Map(CHARS.map((char, index) => [char.c, { score: SCORES[index], stage: 'none', reviewedCards: 0 }]));
 }
 
 function select(id: number | null, language = 'zh'): void {
@@ -60,10 +55,15 @@ beforeEach(() => {
 	localStorage.clear();
 	select(1);
 	vi.mocked(fetchCharacters).mockResolvedValue({ chars: CHARS, count: CHARS.length });
-	vi.mocked(getSchemes).mockResolvedValue([
-		{ id: 7, name: 'HSK 3.0', unit: 'level', language: 'zh', levels: [] }
-	]);
-	vi.mocked(loadStudyData).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+	vi.mocked(getSchemes).mockResolvedValue([{ id: 7, name: 'HSK 3.0', unit: 'level', language: 'zh', levels: [] }]);
+	vi.mocked(loadStudyData).mockResolvedValue({
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
+	});
 	vi.mocked(masteryForChars).mockReturnValue(mastery());
 });
 afterEach(() => {
@@ -91,7 +91,14 @@ const HSK_SCHEMES = [
 			{ id: 71, name: 'HSK 2', ord: 1 }
 		]
 	},
-	{ id: 8, name: 'HSK 3.0 (words)', unit: 'word', language: 'zh', packId: 'hsk-words', levels: [{ id: 80, name: 'HSK 1 words', ord: 0 }] }
+	{
+		id: 8,
+		name: 'HSK 3.0 (words)',
+		unit: 'word',
+		language: 'zh',
+		packId: 'hsk-words',
+		levels: [{ id: 80, name: 'HSK 1 words', ord: 0 }]
+	}
 ];
 const HSK_MEMBERS = [
 	{ levelId: 70, name: 'HSK 1', chars: new Set(['一', '二']) },
@@ -107,7 +114,10 @@ function hsk(settings: Record<string, unknown> = {}, schemes = true): void {
 
 function merge(target: unknown, patch: unknown): unknown {
 	if (typeof patch !== 'object' || patch === null || Array.isArray(patch)) return patch;
-	const out: Record<string, unknown> = typeof target === 'object' && target !== null && !Array.isArray(target) ? { ...(target as Record<string, unknown>) } : {};
+	const out: Record<string, unknown> =
+		typeof target === 'object' && target !== null && !Array.isArray(target)
+			? { ...(target as Record<string, unknown>) }
+			: {};
 	for (const [key, value] of Object.entries(patch)) {
 		if (value === null) delete out[key];
 		else out[key] = merge(out[key], value);
@@ -177,15 +187,19 @@ describe('Progress → Characters (#363)', () => {
 		expect(groupLabels(container)).toEqual(['HSK 1', 'HSK 2']);
 		const sheet = await openSheet();
 		const by = within(sheet).getByRole('radiogroup', { name: 'Group by' });
-		expect(within(by).getAllByRole('radio').map((r) => r.textContent?.trim())).toEqual([
-			'Common',
-			'HK primary grade',
-			'Strokes',
-			'HSK 3.0 (characters)',
-			'HSK 3.0 (words)'
-		]);
-		expect(within(by).getByRole('radio', { name: 'HSK 3.0 (characters)' }).getAttribute('aria-checked')).toBe('true');
-		expect(within(sheet).getByRole('switch', { name: /Include characters outside HSK 3.0 \(characters\)/ }).getAttribute('aria-checked')).toBe('false');
+		expect(
+			within(by)
+				.getAllByRole('radio')
+				.map((r) => r.textContent?.trim())
+		).toEqual(['Common', 'HK primary grade', 'Strokes', 'HSK 3.0 (characters)', 'HSK 3.0 (words)']);
+		expect(within(by).getByRole('radio', { name: 'HSK 3.0 (characters)' }).getAttribute('aria-checked')).toBe(
+			'true'
+		);
+		expect(
+			within(sheet)
+				.getByRole('switch', { name: /Include characters outside HSK 3.0 \(characters\)/ })
+				.getAttribute('aria-checked')
+		).toBe('false');
 	});
 
 	it('Include characters outside adds an Outside group and is saved in the workspace settings', async () => {
@@ -235,7 +249,9 @@ describe('Progress → Characters (#363)', () => {
 		const save = saving();
 		const container = await ready();
 		const sheet = await openSheet();
-		expect(within(sheet).getByRole('radio', { name: 'HSK 3.0 (characters)' }).getAttribute('aria-checked')).toBe('true');
+		expect(within(sheet).getByRole('radio', { name: 'HSK 3.0 (characters)' }).getAttribute('aria-checked')).toBe(
+			'true'
+		);
 		await fireEvent.click(within(sheet).getByRole('radio', { name: 'Common' }));
 		expect(save).toHaveBeenCalledWith(1, { masteryMap: { grading: 'common' } });
 		await waitFor(() => expect(cells(container)).toHaveLength(5));
@@ -250,14 +266,30 @@ describe('Progress → Characters (#363)', () => {
 	it('a Japanese workspace goes by JLPT', async () => {
 		select(1, 'ja');
 		vi.mocked(getSchemes).mockResolvedValue([
-			{ id: 9, name: 'Jōyō kanji by school grade', unit: 'character', language: 'ja', packId: 'joyo-grades', levels: [{ id: 90, name: 'Grade 1', ord: 0 }] },
-			{ id: 10, name: 'JLPT kanji (approximate)', unit: 'character', language: 'ja', packId: 'jlpt-kanji', levels: [{ id: 100, name: 'N5', ord: 0 }] }
+			{
+				id: 9,
+				name: 'Jōyō kanji by school grade',
+				unit: 'character',
+				language: 'ja',
+				packId: 'joyo-grades',
+				levels: [{ id: 90, name: 'Grade 1', ord: 0 }]
+			},
+			{
+				id: 10,
+				name: 'JLPT kanji (approximate)',
+				unit: 'character',
+				language: 'ja',
+				packId: 'jlpt-kanji',
+				levels: [{ id: 100, name: 'N5', ord: 0 }]
+			}
 		]);
 		vi.mocked(fetchSchemeCharacters).mockResolvedValue([{ levelId: 100, name: 'N5', chars: new Set(['一']) }]);
 		const container = await ready();
 		expect(cells(container)).toEqual(['一']);
 		const sheet = await openSheet();
-		expect(within(sheet).getByRole('radio', { name: 'JLPT kanji (approximate)' }).getAttribute('aria-checked')).toBe('true');
+		expect(
+			within(sheet).getByRole('radio', { name: 'JLPT kanji (approximate)' }).getAttribute('aria-checked')
+		).toBe('true');
 		expect(within(sheet).queryByRole('radio', { name: 'Jōyō kanji by school grade' })).toBeNull();
 	});
 
@@ -298,7 +330,11 @@ describe('Progress → Characters (#363)', () => {
 	});
 
 	it('a group shows its first two rows until Show all', async () => {
-		const many = Array.from({ length: 25 }, (_, i) => ({ i: 100 + i, c: String.fromCodePoint(0x4e00 + 100 + i), t: 1 }));
+		const many = Array.from({ length: 25 }, (_, i) => ({
+			i: 100 + i,
+			c: String.fromCodePoint(0x4e00 + 100 + i),
+			t: 1
+		}));
 		vi.mocked(fetchCharacters).mockResolvedValue({ chars: many, count: many.length });
 		vi.mocked(masteryForChars).mockReturnValue(new Map());
 		const container = await ready();
@@ -332,9 +368,11 @@ describe('Progress → Characters (#363)', () => {
 	});
 });
 
-describe('the map\'s stage marks (source checks)', () => {
+describe("the map's stage marks (source checks)", () => {
 	const COLOUR_TOKEN = /^--(accent|bad|warn|good|raised|chrome|grade|primary|highlight)/;
-	const tokens = (source: string): string[] => [...new Set([...source.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))];
+	const tokens = (source: string): string[] => [
+		...new Set([...source.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))
+	];
 
 	it.each([
 		['CharGrid', charGrid],

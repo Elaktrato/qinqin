@@ -16,7 +16,9 @@ const MARKED: Record<string, string> = {
 	ê: 'ếề'
 };
 
-const TONE_BASE: ReadonlyMap<string, string> = new Map(Object.entries(MARKED).flatMap(([base, marks]) => [...marks].map((m): [string, string] => [m, base])));
+const TONE_BASE: ReadonlyMap<string, string> = new Map(
+	Object.entries(MARKED).flatMap(([base, marks]) => [...marks].map((m): [string, string] => [m, base]))
+);
 
 /** pinyinPlain: lower-case pinyin letters only; tones, spaces and apostrophes removed, ü, u: and v written v. */
 export function pinyinPlain(s: string): string {
@@ -40,40 +42,128 @@ const FOLD = 0x60;
 const OKURIGANA = '.-() ';
 
 const KANA_ROMAJI: Record<string, string> = {
-	あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o',
-	か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko',
-	が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go',
-	さ: 'sa', し: 'shi', す: 'su', せ: 'se', そ: 'so',
-	ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo',
-	た: 'ta', ち: 'chi', つ: 'tsu', て: 'te', と: 'to',
-	だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do',
-	な: 'na', に: 'ni', ぬ: 'nu', ね: 'ne', の: 'no',
-	は: 'ha', ひ: 'hi', ふ: 'fu', へ: 'he', ほ: 'ho',
-	ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo',
-	ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po',
-	ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo',
-	や: 'ya', ゆ: 'yu', よ: 'yo',
-	ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro',
-	わ: 'wa', ゐ: 'wi', ゑ: 'we', を: 'wo',
+	あ: 'a',
+	い: 'i',
+	う: 'u',
+	え: 'e',
+	お: 'o',
+	か: 'ka',
+	き: 'ki',
+	く: 'ku',
+	け: 'ke',
+	こ: 'ko',
+	が: 'ga',
+	ぎ: 'gi',
+	ぐ: 'gu',
+	げ: 'ge',
+	ご: 'go',
+	さ: 'sa',
+	し: 'shi',
+	す: 'su',
+	せ: 'se',
+	そ: 'so',
+	ざ: 'za',
+	じ: 'ji',
+	ず: 'zu',
+	ぜ: 'ze',
+	ぞ: 'zo',
+	た: 'ta',
+	ち: 'chi',
+	つ: 'tsu',
+	て: 'te',
+	と: 'to',
+	だ: 'da',
+	ぢ: 'ji',
+	づ: 'zu',
+	で: 'de',
+	ど: 'do',
+	な: 'na',
+	に: 'ni',
+	ぬ: 'nu',
+	ね: 'ne',
+	の: 'no',
+	は: 'ha',
+	ひ: 'hi',
+	ふ: 'fu',
+	へ: 'he',
+	ほ: 'ho',
+	ば: 'ba',
+	び: 'bi',
+	ぶ: 'bu',
+	べ: 'be',
+	ぼ: 'bo',
+	ぱ: 'pa',
+	ぴ: 'pi',
+	ぷ: 'pu',
+	ぺ: 'pe',
+	ぽ: 'po',
+	ま: 'ma',
+	み: 'mi',
+	む: 'mu',
+	め: 'me',
+	も: 'mo',
+	や: 'ya',
+	ゆ: 'yu',
+	よ: 'yo',
+	ら: 'ra',
+	り: 'ri',
+	る: 'ru',
+	れ: 're',
+	ろ: 'ro',
+	わ: 'wa',
+	ゐ: 'wi',
+	ゑ: 'we',
+	を: 'wo',
 	ん: 'n',
 	ゔ: 'vu',
-	ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o',
-	ゃ: 'ya', ゅ: 'yu', ょ: 'yo'
+	ぁ: 'a',
+	ぃ: 'i',
+	ぅ: 'u',
+	ぇ: 'e',
+	ぉ: 'o',
+	ゃ: 'ya',
+	ゅ: 'yu',
+	ょ: 'yo'
 };
 
 const KANA_COMBOS: Record<string, string> = {
-	きゃ: 'kya', きゅ: 'kyu', きょ: 'kyo',
-	ぎゃ: 'gya', ぎゅ: 'gyu', ぎょ: 'gyo',
-	しゃ: 'sha', しゅ: 'shu', しょ: 'sho',
-	じゃ: 'ja', じゅ: 'ju', じょ: 'jo',
-	ちゃ: 'cha', ちゅ: 'chu', ちょ: 'cho',
-	にゃ: 'nya', にゅ: 'nyu', にょ: 'nyo',
-	ひゃ: 'hya', ひゅ: 'hyu', ひょ: 'hyo',
-	びゃ: 'bya', びゅ: 'byu', びょ: 'byo',
-	ぴゃ: 'pya', ぴゅ: 'pyu', ぴょ: 'pyo',
-	みゃ: 'mya', みゅ: 'myu', みょ: 'myo',
-	りゃ: 'rya', りゅ: 'ryu', りょ: 'ryo',
-	ふぁ: 'fa', ふぃ: 'fi', ふぇ: 'fe', ふぉ: 'fo'
+	きゃ: 'kya',
+	きゅ: 'kyu',
+	きょ: 'kyo',
+	ぎゃ: 'gya',
+	ぎゅ: 'gyu',
+	ぎょ: 'gyo',
+	しゃ: 'sha',
+	しゅ: 'shu',
+	しょ: 'sho',
+	じゃ: 'ja',
+	じゅ: 'ju',
+	じょ: 'jo',
+	ちゃ: 'cha',
+	ちゅ: 'chu',
+	ちょ: 'cho',
+	にゃ: 'nya',
+	にゅ: 'nyu',
+	にょ: 'nyo',
+	ひゃ: 'hya',
+	ひゅ: 'hyu',
+	ひょ: 'hyo',
+	びゃ: 'bya',
+	びゅ: 'byu',
+	びょ: 'byo',
+	ぴゃ: 'pya',
+	ぴゅ: 'pyu',
+	ぴょ: 'pyo',
+	みゃ: 'mya',
+	みゅ: 'myu',
+	みょ: 'myo',
+	りゃ: 'rya',
+	りゅ: 'ryu',
+	りょ: 'ryo',
+	ふぁ: 'fa',
+	ふぃ: 'fi',
+	ふぇ: 'fe',
+	ふぉ: 'fo'
 };
 
 const VOWELS = 'aeiou';
@@ -126,7 +216,8 @@ const UNINVERTIBLE = new Set(['ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'ゃ', 'ゅ', '
 /** The romaji syllables and their kana, longest first (the inverse of the tables, as the Go pack builds it). */
 const ROMAJI_SYLLABLES: [string, string][] = (() => {
 	const m = new Map<string, string>();
-	for (const [kana, romaji] of Object.entries(KANA_ROMAJI)) if (!UNINVERTIBLE.has(kana) && !m.has(romaji)) m.set(romaji, kana);
+	for (const [kana, romaji] of Object.entries(KANA_ROMAJI))
+		if (!UNINVERTIBLE.has(kana) && !m.has(romaji)) m.set(romaji, kana);
 	for (const [pair, romaji] of Object.entries(KANA_COMBOS)) if (!m.has(romaji)) m.set(romaji, pair);
 	return [...m.entries()].sort((a, b) => b[0].length - a[0].length);
 })();

@@ -11,7 +11,7 @@ import (
 func TestCreateDropsBidiControlsFromTitleAndAuthor(t *testing.T) {
 	f := setup(t)
 	b := book(f.a, f.wa, "bidi")
-	b.Title, b.Author = "evil‮txt.exe", "⁧someone⁩"
+	b.Title, b.Author = "evil\u202etxt.exe", "\u2067someone\u2069"
 	got, err := f.Store.Create(context.Background(), b, chapters())
 	if err != nil {
 		t.Fatal(err)

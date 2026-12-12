@@ -43,7 +43,8 @@ function ruleBlocks(style: string): { selector: string; body: string; start: num
 }
 
 function exemptBorder(selector: string, prop: string, value: string): boolean {
-	if (/:focus-visible|\[aria-selected|\[aria-current|\[aria-checked|\[aria-pressed|\.selected/.test(selector)) return true;
+	if (/:focus-visible|\[aria-selected|\[aria-current|\[aria-checked|\[aria-pressed|\.selected/.test(selector))
+		return true;
 	// Forced colours replace a state fill with a 2px system-colour border (design §5, Accessibility).
 	if (/Highlight|CanvasText|ButtonText/.test(value)) return true;
 	// The 3px inline-start bar is the non-colour cue of an error or a caution (design §5: never colour alone);
@@ -69,8 +70,7 @@ export function restyleFindings(src: string, kind: 'svelte' | 'css'): Finding[] 
 				if (value === 'bolder' || (Number.isFinite(n) && n > 800))
 					out.push({ rule: 'weight', line, text: value });
 			}
-			if (prop === 'text-transform' && /uppercase|capitalize/.test(value))
-				out.push({ rule: 'caps', line, text });
+			if (prop === 'text-transform' && /uppercase|capitalize/.test(value)) out.push({ rule: 'caps', line, text });
 			if (prop === 'font-variant' && /small-caps/.test(value)) out.push({ rule: 'caps', line, text });
 			if (
 				/^border(-(top|right|bottom|left|inline|block)(-(start|end))?)?$/.test(prop) &&

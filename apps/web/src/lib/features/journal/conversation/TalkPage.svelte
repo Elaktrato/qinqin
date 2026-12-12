@@ -56,7 +56,10 @@
 			const c = await startConversation(workspaceId, body.topic, body.level);
 			await goto(journalHref({ view: 'conversation', id: c.id }));
 		} catch (err) {
-			startError = err instanceof ApiError && err.code === 'conversation_limit' ? turnErrorText(err) : errorText(err, t('journal.talk.startFailed'));
+			startError =
+				err instanceof ApiError && err.code === 'conversation_limit'
+					? turnErrorText(err)
+					: errorText(err, t('journal.talk.startFailed'));
 		} finally {
 			starting = false;
 		}
@@ -66,21 +69,47 @@
 <!-- #362 part 2 (TalkStart board): the head, the intro, the level as an underline choice, the topic and Start as the
      one primary, the topic ideas, your conversations as rows. -->
 <div class="talk">
-	<PageHead title={t('journal.talk.title')} back={journalHref({ view: 'list' })} backLabel={t('journal.list.allEntries')} />
+	<PageHead
+		title={t('journal.talk.title')}
+		back={journalHref({ view: 'list' })}
+		backLabel={t('journal.list.allEntries')}
+	/>
 	<p class="intro">{t('journal.talk.intro')}</p>
 
 	<form class="start" onsubmit={start} aria-labelledby="talk-start">
 		<SectionHeading id="talk-start" text={t('journal.talk.startHeading')} />
-		<InlineChoice label={t('journal.talk.levelLabel')} bind:value={level} options={levelOptions} onchange={() => (levelPicked = true)} />
-		<Field label={t('journal.talk.topic')} bind:value={topic} hint={t('journal.talk.topicHint')} maxlength={LIMITS.topicRunes} lang={studyLang} />
-		<Button variant="primary" wide type="submit" disabled={starting}>{starting ? t('journal.talk.starting') : t('journal.talk.start')}</Button>
+		<InlineChoice
+			label={t('journal.talk.levelLabel')}
+			bind:value={level}
+			options={levelOptions}
+			onchange={() => (levelPicked = true)}
+		/>
+		<Field
+			label={t('journal.talk.topic')}
+			bind:value={topic}
+			hint={t('journal.talk.topicHint')}
+			maxlength={LIMITS.topicRunes}
+			lang={studyLang}
+		/>
+		<Button variant="primary" wide type="submit" disabled={starting}>
+			{starting ? t('journal.talk.starting') : t('journal.talk.start')}
+		</Button>
 		{#if startError}<p class="error" role="alert">{startError}</p>{/if}
-		<p class="privacy">{t('journal.talk.privacy', { messages: LIMITS.contextMessages, words: LIMITS.wordSample })}</p>
+		<p class="privacy">
+			{t('journal.talk.privacy', { messages: LIMITS.contextMessages, words: LIMITS.wordSample })}
+		</p>
 	</form>
 
 	<section class="ideas" aria-labelledby="talk-ideas">
 		<h2 id="talk-ideas" class="visually-hidden">{t('journal.talk.ideasHeading')}</h2>
-		<IdeasPanel {workspaceId} {gate} onstart={(title) => (topic = entryTitle(title))} title={t('journal.talk.ideasHeading')} {studyLang} {explanationLang} />
+		<IdeasPanel
+			{workspaceId}
+			{gate}
+			onstart={(title) => (topic = entryTitle(title))}
+			title={t('journal.talk.ideasHeading')}
+			{studyLang}
+			{explanationLang}
+		/>
 	</section>
 
 	<section aria-labelledby="talk-open">

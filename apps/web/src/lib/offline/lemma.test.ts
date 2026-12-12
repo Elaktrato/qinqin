@@ -18,7 +18,13 @@ describe('docs/contracts/lemma/parse.json (LemmaTable.parse = lemma.Parse)', () 
 describe('docs/contracts/lemma/deinflect.json (deinflect = lemma.Deinflect)', () => {
 	expect(deinflect.table).toBe('ja.rules.json');
 	const table = LemmaTable.parse(jaRules);
-	for (const c of deinflect.cases as { name: string; surface: string; expect: { form: string; class: string; reasons: string[] }[]; reject?: string[]; none?: boolean }[]) {
+	for (const c of deinflect.cases as {
+		name: string;
+		surface: string;
+		expect: { form: string; class: string; reasons: string[] }[];
+		reject?: string[];
+		none?: boolean;
+	}[]) {
 		it(c.name, () => {
 			const got = table.deinflect(c.surface);
 			for (const e of c.expect) expect(got).toContainEqual({ form: e.form, class: e.class, reasons: e.reasons });
@@ -29,10 +35,20 @@ describe('docs/contracts/lemma/deinflect.json (deinflect = lemma.Deinflect)', ()
 });
 
 describe('docs/contracts/lemma/budget.json (deinflectBudget = lemma.DeinflectBudget)', () => {
-	it('has the engine\'s budget', () => expect(budget.maxWork).toBe(MAX_WORK));
-	for (const c of budget.cases as { name: string; surface: string; budget?: number; table: unknown; work: number; forms: string[] }[]) {
+	it("has the engine's budget", () => expect(budget.maxWork).toBe(MAX_WORK));
+	for (const c of budget.cases as {
+		name: string;
+		surface: string;
+		budget?: number;
+		table: unknown;
+		work: number;
+		forms: string[];
+	}[]) {
 		it(c.name, () => {
-			const { candidates, work } = LemmaTable.parse(JSON.stringify(c.table)).deinflectBudget(c.surface, c.budget || MAX_WORK);
+			const { candidates, work } = LemmaTable.parse(JSON.stringify(c.table)).deinflectBudget(
+				c.surface,
+				c.budget || MAX_WORK
+			);
 			expect({ work, forms: candidates.map((x) => x.form) }).toEqual({ work: c.work, forms: c.forms });
 		});
 	}
@@ -64,10 +80,24 @@ describe('the rest of the engine', () => {
 	});
 
 	it('refuses a table over a limit or with an unknown class', () => {
-		const base = { format: 2, language: 'xb', version: 't', maxDepth: 1, classes: { w: { any: true } }, hints: {}, rules: [{ from: 'a', to: 'b', reason: 'r', out: 'w' }] };
+		const base = {
+			format: 2,
+			language: 'xb',
+			version: 't',
+			maxDepth: 1,
+			classes: { w: { any: true } },
+			hints: {},
+			rules: [{ from: 'a', to: 'b', reason: 'r', out: 'w' }]
+		};
 		expect(() => LemmaTable.parse(JSON.stringify({ ...base, maxDepth: 9 }))).toThrow('maxDepth');
-		expect(() => LemmaTable.parse(JSON.stringify({ ...base, rules: [{ from: 'a', to: 'b', reason: 'r', out: 'x' }] }))).toThrow('unknown out class');
-		expect(() => LemmaTable.parse(JSON.stringify({ ...base, rules: Array.from({ length: 1025 }, () => base.rules[0]) }))).toThrow('too many rules');
-		expect(() => LemmaTable.parse(JSON.stringify({ ...base, rules: [{ ...base.rules[0], stem: {} }] }))).toThrow('empty stem predicate');
+		expect(() =>
+			LemmaTable.parse(JSON.stringify({ ...base, rules: [{ from: 'a', to: 'b', reason: 'r', out: 'x' }] }))
+		).toThrow('unknown out class');
+		expect(() =>
+			LemmaTable.parse(JSON.stringify({ ...base, rules: Array.from({ length: 1025 }, () => base.rules[0]) }))
+		).toThrow('too many rules');
+		expect(() => LemmaTable.parse(JSON.stringify({ ...base, rules: [{ ...base.rules[0], stem: {} }] }))).toThrow(
+			'empty stem predicate'
+		);
 	});
 });

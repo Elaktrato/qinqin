@@ -17,7 +17,9 @@
 	let { entry }: { entry: Entry } = $props();
 
 	const asked = page.url.searchParams.get('suggest');
-	let open = $state<CorrectionKind | null>(CORRECTION_KINDS.includes(asked as CorrectionKind) ? (asked as CorrectionKind) : null);
+	let open = $state<CorrectionKind | null>(
+		CORRECTION_KINDS.includes(asked as CorrectionKind) ? (asked as CorrectionKind) : null
+	);
 	let reporting = $state<AppliedCorrection | null>(null);
 	let notice = $state('');
 	const applied = $derived(entry.corrections ?? []);
@@ -30,10 +32,10 @@
 				<li>
 					<span class="what">{kindLabel(c.kind)} · {scopeLabel(c.group)}</span>
 					{#if c.example}
-						<span class="example"
-							><span lang={studyLang(entry.language)}>{c.example.text}</span>{#if c.example.translation}
-								— {c.example.translation}{/if}</span
-						>
+						<span class="example">
+							<span lang={studyLang(entry.language)}>{c.example.text}</span>{#if c.example.translation}
+								— {c.example.translation}{/if}
+						</span>
 					{/if}
 					<Button variant="plain" onclick={() => (reporting = c)}>{t('entry.corrections.report')}</Button>
 				</li>

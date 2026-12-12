@@ -26,7 +26,10 @@
 			if (p) ({ offsetNode: node, offset } = p);
 		} else if (typeof d.caretRangeFromPoint === 'function') {
 			const r = d.caretRangeFromPoint(x, y);
-			if (r) ((node = r.startContainer), (offset = r.startOffset));
+			if (r) {
+				node = r.startContainer;
+				offset = r.startOffset;
+			}
 		}
 		if (node === null || node.nodeType !== Node.TEXT_NODE || !column?.contains(node)) return null;
 		const length = (node.textContent ?? '').length;
@@ -45,7 +48,12 @@
 	function place(): void {
 		const host = column?.parentElement;
 		const glyphs = follow?.() ?? null;
-		if (!column || !host || glyphs === null || (glyphs.right - glyphs.left === 0 && glyphs.bottom - glyphs.top === 0)) {
+		if (
+			!column ||
+			!host ||
+			glyphs === null ||
+			(glyphs.right - glyphs.left === 0 && glyphs.bottom - glyphs.top === 0)
+		) {
 			band = null;
 			return;
 		}

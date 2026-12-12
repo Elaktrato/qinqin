@@ -23,7 +23,14 @@
 		planOther,
 		planOtherAction
 	} from './goalEdit';
-	import { MAX_COUNT_TARGET, MAX_MINUTES_TARGET, PRIMARY_GOAL, goalsOn, type GoalMetric, type GoalsRow } from './goals';
+	import {
+		MAX_COUNT_TARGET,
+		MAX_MINUTES_TARGET,
+		PRIMARY_GOAL,
+		goalsOn,
+		type GoalMetric,
+		type GoalsRow
+	} from './goals';
 	import { goalName, type MetricOption } from './goalText';
 	import { defaultTarget, goalStep, stepped } from './goalsView';
 	import type { ActivitySource } from '#lib/api/stats.ts';
@@ -75,7 +82,9 @@
 	const unit = $derived(unitOf(metric));
 	const max = $derived(unit === 'minutes' ? MAX_MINUTES_TARGET : MAX_COUNT_TARGET);
 	const hint = $derived(limitHint({ metric, target: String(target) }, newLimit));
-	const title = $derived(primary ? t('settings.goal.main') : goal === null ? t('settings.goal.newLabel') : t('goals.sheet.other'));
+	const title = $derived(
+		primary ? t('settings.goal.main') : goal === null ? t('settings.goal.newLabel') : t('goals.sheet.other')
+	);
 
 	// Another kind starts at its own default; back to the stored kind, at the stored target.
 	function pick(next: string): void {
@@ -107,7 +116,10 @@
 		if (primary) {
 			const plan = planForm(row, { metric: '', target: '', showStreak }, options, today);
 			const promoted = 'promoted' in plan && plan.promoted !== undefined ? plan.promoted : null;
-			void run(plan, promoted === null ? undefined : t('settings.goal.promoted', { goal: goalName(promoted, sources) }));
+			void run(
+				plan,
+				promoted === null ? undefined : t('settings.goal.promoted', { goal: goalName(promoted, sources) })
+			);
 		} else if (goal !== null) void run(planOtherAction(row, { remove: goal }, today));
 	}
 </script>
@@ -145,10 +157,19 @@
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 		<div class="actions">
-			<Button variant="primary" wide {busy} disabled={metric === ''} onclick={save}>{t('goals.sheet.save')}</Button>
+			<Button variant="primary" wide {busy} disabled={metric === ''} onclick={save}>
+				{t('goals.sheet.save')}
+			</Button>
 			{#if existing !== null}
 				<ActionPair
-					quiet={primary ? undefined : { label: t('settings.goal.makeMain'), disabled: busy, onclick: () => goal !== null && void run(planOtherAction(row, { makePrimary: goal }, today)) }}
+					quiet={primary
+						? undefined
+						: {
+								label: t('settings.goal.makeMain'),
+								disabled: busy,
+								onclick: () =>
+									goal !== null && void run(planOtherAction(row, { makePrimary: goal }, today))
+							}}
 					danger={{ label: t('settings.goal.remove'), disabled: busy, onclick: remove }}
 				/>
 			{/if}

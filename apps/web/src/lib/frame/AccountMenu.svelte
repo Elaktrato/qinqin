@@ -79,7 +79,14 @@
 </script>
 
 <div class="account-menu" bind:this={wrapper}>
-	<Menu label={t('nav.account.menu')} bind:open {align} {direction} tooltipPlacement={direction === 'up' ? 'above' : align === 'end' ? 'below-end' : 'below'} triggerClass="avatar-trigger">
+	<Menu
+		label={t('nav.account.menu')}
+		bind:open
+		{align}
+		{direction}
+		tooltipPlacement={direction === 'up' ? 'above' : align === 'end' ? 'below-end' : 'below'}
+		triggerClass="avatar-trigger"
+	>
 		{#snippet trigger()}<Avatar {name} size="s" src={picture} />{/snippet}
 		{#if level === 'top'}
 			<div class="group" role="group" aria-labelledby="{uid}-who">
@@ -90,30 +97,38 @@
 					<MenuItem href="/profile" icon="user">{t('profile.mine')}</MenuItem>
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
 					{#if themeAllowed}
-					<MenuItem
-						keepOpen
-						focus
-						icon="palette"
-						label={t('account.menu.theme', { name: themeName })}
-						onselect={() => (level = 'theme')}
-						><span class="row"
-							><span>{t('nav.account.theme')}</span> <span class="value">{themeName}<Icon name="forward" size="s" /></span></span
-						></MenuItem
-					>
+						<MenuItem
+							keepOpen
+							focus
+							icon="palette"
+							label={t('account.menu.theme', { name: themeName })}
+							onselect={() => (level = 'theme')}
+						>
+							<span class="row">
+								<span>{t('nav.account.theme')}</span>
+								<span class="value">{themeName}<Icon name="forward" size="s" /></span>
+							</span>
+						</MenuItem>
 					{/if}
 				{/if}
 				{#if !restricted && (keyboard || app.shortcuts.keyboardSeen)}
 					<!-- The keyboard shortcuts (#306): only where a keyboard is likely (a fine pointer, or a key pressed). -->
-					<MenuItem icon="info" onselect={() => (app.shortcuts.overlayOpen = true)}>{t('app.shortcuts.title')}</MenuItem>
+					<MenuItem icon="info" onselect={() => (app.shortcuts.overlayOpen = true)}>
+						{t('app.shortcuts.title')}
+					</MenuItem>
 				{/if}
 				<!-- The open Sources page, for a restricted session too. -->
 				<MenuItem href="/sources" icon="library">{t('nav.sources')}</MenuItem>
 				<!-- Only the Android app has a server address to change (lib/native); it returns to the app's first-run screen. -->
 				{#if canChangeServer()}
-					<MenuItem icon="repeat" onselect={() => void changeServer()}>{t('nav.account.changeServer')}</MenuItem>
+					<MenuItem icon="repeat" onselect={() => void changeServer()}>
+						{t('nav.account.changeServer')}
+					</MenuItem>
 				{/if}
 				<MenuItem separator />
-				<MenuItem icon="sign-out" tone="bad" onselect={() => void requestSignOut(app)}>{t('nav.signOut')}</MenuItem>
+				<MenuItem icon="sign-out" tone="bad" onselect={() => void requestSignOut(app)}>
+					{t('nav.signOut')}
+				</MenuItem>
 			</div>
 		{:else}
 			<!-- The group only listens for ArrowLeft bubbling from its items (back one level). -->

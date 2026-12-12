@@ -18,8 +18,7 @@ import type { VacationPeriod } from './vacation';
 
 /** Where an owned copy of a system deck came from (decks view, "Add to my decks"). */
 export type DeckSource =
-	| { type: 'level'; packId: string; level: string }
-	| { type: 'frequency'; packId: string; size: number };
+	{ type: 'level'; packId: string; level: string } | { type: 'frequency'; packId: string; size: number };
 
 /** The implicit deck every card without another deck is in; it has no stored row. */
 export const GENERAL_DECK_ID = 'general';
@@ -39,7 +38,8 @@ export interface Deck {
  * on the front, the word typed; opt-in per deck. `speaking` (#136): the word shown, the learner says it, records
  * and compares on the device; opt-in per deck.
  */
-export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read' | 'listening' | 'dictation' | 'speaking';
+export type StudyCardKind =
+	'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read' | 'listening' | 'dictation' | 'speaking';
 
 export const CARD_KINDS: readonly StudyCardKind[] = [
 	'vocab',

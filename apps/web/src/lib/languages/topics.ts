@@ -3,7 +3,57 @@
 
 import { labelRecord } from '#lib/i18n/index.ts';
 
-export const TOPIC_IDS = ['greetings', 'people', 'family', 'relationships', 'body', 'health', 'feelings', 'character', 'food', 'drink', 'clothing', 'home', 'routine', 'shopping', 'money', 'city', 'transport', 'travel', 'position', 'geography', 'nature', 'animals', 'plants', 'weather', 'time', 'calendar', 'numbers', 'measures', 'colours', 'school', 'language', 'communication', 'work', 'business', 'technology', 'media', 'hobbies', 'sports', 'arts', 'festivals', 'society', 'law', 'culture', 'science', 'actions', 'movement', 'qualities', 'thinking', 'function'] as const;
+export const TOPIC_IDS = [
+	'greetings',
+	'people',
+	'family',
+	'relationships',
+	'body',
+	'health',
+	'feelings',
+	'character',
+	'food',
+	'drink',
+	'clothing',
+	'home',
+	'routine',
+	'shopping',
+	'money',
+	'city',
+	'transport',
+	'travel',
+	'position',
+	'geography',
+	'nature',
+	'animals',
+	'plants',
+	'weather',
+	'time',
+	'calendar',
+	'numbers',
+	'measures',
+	'colours',
+	'school',
+	'language',
+	'communication',
+	'work',
+	'business',
+	'technology',
+	'media',
+	'hobbies',
+	'sports',
+	'arts',
+	'festivals',
+	'society',
+	'law',
+	'culture',
+	'science',
+	'actions',
+	'movement',
+	'qualities',
+	'thinking',
+	'function'
+] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
 

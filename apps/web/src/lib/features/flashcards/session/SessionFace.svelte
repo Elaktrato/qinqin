@@ -57,7 +57,8 @@
 		const out: string[] = [];
 		if (ctl.practiceLabel !== null) out.push(ctl.practiceLabel);
 		if (ctl.viewing !== null && ctl.viewing.suspended === true) out.push(t('study.session.suspendedChip'));
-		else if (ctl.viewing !== null && ctl.viewing.grade !== null) out.push(t('study.session.regrade.chip', { grade: ctl.gradeNames[ctl.viewing.grade] }));
+		else if (ctl.viewing !== null && ctl.viewing.grade !== null)
+			out.push(t('study.session.regrade.chip', { grade: ctl.gradeNames[ctl.viewing.grade] }));
 		if (item.kind === 'sentence' && ctl.shownCard !== null) out.push(ctl.tierLabels[ctl.shownCard.tier]);
 		if (item.reshow !== undefined) out.push(t('study.session.again', { n: item.reshow + 1, max: MAX_RESHOWS + 1 }));
 		if (item.virtual && item.kind !== 'vocab') out.push(t('study.session.new'));
@@ -85,19 +86,27 @@
 	keys={ctl.ownKeys
 		? ctl.ownKeysLine
 		: ctl.viewing !== null
-		? ctl.viewing.suspended === true
-			? t('study.session.suspendedKeys')
-			: t('study.session.regrade.keys')
-		: ctl.withSuspendKey(ctl.withBackKey(ctl.withHintKey(
-				ctl.done && canSound(ctl.currentAudio) && !hearsFirst(item)
-					? t('study.session.keysPlays', { keys: ctl.keyHints[item.kind] })
-					: ctl.keyHints[item.kind]
-			)))}
+			? ctl.viewing.suspended === true
+				? t('study.session.suspendedKeys')
+				: t('study.session.regrade.keys')
+			: ctl.withSuspendKey(
+					ctl.withBackKey(
+						ctl.withHintKey(
+							ctl.done && canSound(ctl.currentAudio) && !hearsFirst(item)
+								? t('study.session.keysPlays', { keys: ctl.keyHints[item.kind] })
+								: ctl.keyHints[item.kind]
+						)
+					)
+				)}
 	bind:heading={ctl.faceHeading}
 >
 	{#snippet note()}
 		{#if ctl.shownCard !== null}
-			<NoteAnswer text={ctl.shownDone && !ctl.offlineSession ? ctl.sessionNotes.get(ctl.shownCard.item.entryId) : undefined} />
+			<NoteAnswer
+				text={ctl.shownDone && !ctl.offlineSession
+					? ctl.sessionNotes.get(ctl.shownCard.item.entryId)
+					: undefined}
+			/>
 		{/if}
 	{/snippet}
 	{#snippet status()}
@@ -120,9 +129,9 @@
 	{#snippet grades()}
 		{#if ctl.viewing !== null && ctl.viewing.suspended === true}
 			<div class="unsuspend">
-				<Button variant="primary" disabled={ctl.grading} onclick={() => void ctl.unsuspendStep()}
-					>{t('study.session.unsuspend')}</Button
-				>
+				<Button variant="primary" disabled={ctl.grading} onclick={() => void ctl.unsuspendStep()}>
+					{t('study.session.unsuspend')}
+				</Button>
 			</div>
 		{:else if ctl.viewing !== null}
 			<GradeBar
@@ -149,13 +158,15 @@
 				aria-label={t('study.session.regrade.backLabel')}
 				aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.back'))}
 				disabled={ctl.grading || ctl.backAt === 0}
-				onclick={() => void ctl.goBack()}>{t('study.session.regrade.back')}</Button
+				onclick={() => void ctl.goBack()}
 			>
+				{t('study.session.regrade.back')}
+			</Button>
 		{/if}
 		{#if ctl.viewing !== null}
-			<Button variant="plain" aria-keyshortcuts="Escape" onclick={() => void ctl.leaveBack()}
-				>{t('study.session.regrade.return')}</Button
-			>
+			<Button variant="plain" aria-keyshortcuts="Escape" onclick={() => void ctl.leaveBack()}>
+				{t('study.session.regrade.return')}
+			</Button>
 		{/if}
 	{/snippet}
 

@@ -12,11 +12,21 @@ import {
 	type KeptMeta
 } from './recordings';
 
-const meta = (id: string, entryId: number, at: string, bytes = 10, workspace = 1): KeptMeta => ({ id, workspace, entryId, at, bytes });
+const meta = (id: string, entryId: number, at: string, bytes = 10, workspace = 1): KeptMeta => ({
+	id,
+	workspace,
+	entryId,
+	at,
+	bytes
+});
 
 describe('keepPlan', () => {
 	it('keeps the first take of a word and its two latest', () => {
-		const kept = [meta('a', 1, '2026-12-01T00:00:00Z'), meta('b', 1, '2026-12-02T00:00:00Z'), meta('c', 1, '2026-12-03T00:00:00Z')];
+		const kept = [
+			meta('a', 1, '2026-12-01T00:00:00Z'),
+			meta('b', 1, '2026-12-02T00:00:00Z'),
+			meta('c', 1, '2026-12-03T00:00:00Z')
+		];
 		expect(keepPlan(kept, meta('d', 1, '2026-12-04T00:00:00Z'))).toEqual(['b']);
 	});
 
@@ -26,7 +36,11 @@ describe('keepPlan', () => {
 	});
 
 	it('counts the same word in another workspace apart', () => {
-		const kept = [meta('a', 1, '2026-12-01T00:00:00Z', 10, 2), meta('b', 1, '2026-12-02T00:00:00Z', 10, 2), meta('c', 1, '2026-12-03T00:00:00Z', 10, 2)];
+		const kept = [
+			meta('a', 1, '2026-12-01T00:00:00Z', 10, 2),
+			meta('b', 1, '2026-12-02T00:00:00Z', 10, 2),
+			meta('c', 1, '2026-12-03T00:00:00Z', 10, 2)
+		];
 		expect(keepPlan(kept, meta('d', 1, '2026-12-04T00:00:00Z'))).toEqual([]);
 	});
 
@@ -41,7 +55,9 @@ describe('keepPlan', () => {
 	});
 
 	it('a take larger than the whole limit is not kept at all', () => {
-		expect(keepPlan([meta('a', 1, '2026-12-01T00:00:00Z')], meta('big', 2, '2026-12-05T00:00:00Z', KEEP_MAX_BYTES + 1))).toEqual(['big']);
+		expect(
+			keepPlan([meta('a', 1, '2026-12-01T00:00:00Z')], meta('big', 2, '2026-12-05T00:00:00Z', KEEP_MAX_BYTES + 1))
+		).toEqual(['big']);
 	});
 });
 

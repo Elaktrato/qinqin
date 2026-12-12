@@ -22,26 +22,45 @@
 	const workspace = $derived(session.workspaces.current);
 
 	function value(screen: SettingsScreen): string | undefined {
-		if (screen === 'workspaces') return session.workspaces.list.length > 0 ? formatNumber(session.workspaces.list.length) : undefined;
+		if (screen === 'workspaces')
+			return session.workspaces.list.length > 0 ? formatNumber(session.workspaces.list.length) : undefined;
 		if (screen === 'admin') return t('settings.list.adminValue');
 		return undefined;
 	}
 
 	const sectionTitle = (id: 'workspace' | 'app' | 'data') =>
-		id === 'workspace' ? t('settings.list.workspace') : id === 'app' ? t('settings.list.app') : t('settings.list.data');
+		id === 'workspace'
+			? t('settings.list.workspace')
+			: id === 'app'
+				? t('settings.list.app')
+				: t('settings.list.data');
 </script>
 
 <div class="settings-list">
 	<svelte:element this={`h${heading}`} class="title">{t('settings.title')}</svelte:element>
-	<Row label={name} sub={t('settings.list.accountSub')} href={settingsHref('account')} current={current !== null && (current === 'account' || ACCOUNT_SCREENS.includes(current))}>
+	<Row
+		label={name}
+		sub={t('settings.list.accountSub')}
+		href={settingsHref('account')}
+		current={current !== null && (current === 'account' || ACCOUNT_SCREENS.includes(current))}
+	>
 		{#snippet lead()}<Avatar {name} size="l" src={picture} />{/snippet}
 	</Row>
 	{#each SETTINGS_LIST(admin) as section (section.id)}
 		{#if section.id !== 'workspace' || workspace}
 			<Section title={sectionTitle(section.id)} level={heading === 1 ? 2 : 3}>
-				{#snippet actions()}{#if section.id === 'workspace' && workspace}<WorkspaceLabel {workspace} list={session.workspaces.list} size={16} />{/if}{/snippet}
+				{#snippet actions()}{#if section.id === 'workspace' && workspace}<WorkspaceLabel
+							{workspace}
+							list={session.workspaces.list}
+							size={16}
+						/>{/if}{/snippet}
 				{#each section.screens as screen (screen)}
-					<Row label={screenLabel(screen)} value={value(screen)} href={settingsHref(screen)} current={current === screen} />
+					<Row
+						label={screenLabel(screen)}
+						value={value(screen)}
+						href={settingsHref(screen)}
+						current={current === screen}
+					/>
 				{/each}
 			</Section>
 		{/if}

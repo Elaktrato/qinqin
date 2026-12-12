@@ -43,12 +43,22 @@
 </script>
 
 <section class="question" aria-labelledby="question-{question.id}">
-	<p class="ask" id="question-{question.id}">{t(ASK[question.type])}{#if retry}<span class="again">{t('courses.question.again')}</span>{/if}</p>
+	<p class="ask" id="question-{question.id}">
+		{t(ASK[question.type])}{#if retry}<span class="again">{t('courses.question.again')}</span>{/if}
+	</p>
 	{#if question.type === 'listen'}
-		<PlayButton clips={[]} speakText={question.prompt} lang={language} {deviceVoice} label={t('courses.question.play')} />
+		<PlayButton
+			clips={[]}
+			speakText={question.prompt}
+			lang={language}
+			{deviceVoice}
+			label={t('courses.question.play')}
+		/>
 	{:else if question.gap}
 		<p class="prompt gap" {lang}>
-			{question.gap.before}<span class="blank" aria-label={t('courses.question.gap')}>{answered ? question.answer : '＿＿'}</span>{question.gap.after}
+			{question.gap.before}<span class="blank" aria-label={t('courses.question.gap')}>
+				{answered ? question.answer : '＿＿'}
+			</span>{question.gap.after}
 		</p>
 		{#if question.gap.translation}<p class="translation">{question.gap.translation}</p>{/if}
 	{:else}

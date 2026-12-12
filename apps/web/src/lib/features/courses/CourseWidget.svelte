@@ -82,7 +82,10 @@
 	function nextLabel(c: Course, m: CourseHomeModel): string {
 		if (m.next === null) return '';
 		if (m.next.lesson === NEXT_TEST) return t('courses.roadmap.takeTest');
-		const lesson = c.sections.flatMap((s) => s.units).find((u) => u.id === m.unit)?.lessons.find((l) => l.id === m.next?.lesson);
+		const lesson = c.sections
+			.flatMap((s) => s.units)
+			.find((u) => u.id === m.unit)
+			?.lessons.find((l) => l.id === m.next?.lesson);
 		return lessonLabel(lesson ?? { id: m.next.lesson, kind: 'words' });
 	}
 </script>
@@ -90,24 +93,38 @@
 {#if course !== null && model !== null}
 	<WidgetCard title={titleText(course.title, getLanguage())} headingId="course-continue-heading" status="ready">
 		{#snippet actions()}
-			<Button variant="plain" href={courseHref({ view: 'roadmap', course: null })}>{t('widgets.course.roadmap')}</Button>
+			<Button variant="plain" href={courseHref({ view: 'roadmap', course: null })}>
+				{t('widgets.course.roadmap')}
+			</Button>
 		{/snippet}
 		<div class="course" data-testid="course-widget">
 			{#if model.status === 'done'}
 				<p class="where">{t('widgets.course.done')}</p>
-				<Button variant="primary" href={courseHref({ view: 'roadmap', course: null })}>{t('widgets.course.whatNext')}</Button>
+				<Button variant="primary" href={courseHref({ view: 'roadmap', course: null })}>
+					{t('widgets.course.whatNext')}
+				</Button>
 			{:else if model.next !== null}
 				<p class="where">
 					{model.status === 'start'
 						? t('widgets.course.start')
-						: t('widgets.course.where', { section: sectionTitle(course, model.section), unit: unitTitle(course, model.unit) })}
+						: t('widgets.course.where', {
+								section: sectionTitle(course, model.section),
+								unit: unitTitle(course, model.unit)
+							})}
 				</p>
 				<Button variant="primary" href={model.next.href}>
-					{model.status === 'start' ? t('widgets.course.startAction', { lesson: nextLabel(course, model) }) : t('courses.roadmap.continue', { lesson: nextLabel(course, model) })}
+					{model.status === 'start'
+						? t('widgets.course.startAction', { lesson: nextLabel(course, model) })
+						: t('courses.roadmap.continue', { lesson: nextLabel(course, model) })}
 				</Button>
 			{/if}
 			<p class="progress">
-				{t('widgets.course.progress', { done: model.units.done, units: model.units.total, met: model.words.met, words: model.words.total })}
+				{t('widgets.course.progress', {
+					done: model.units.done,
+					units: model.units.total,
+					met: model.words.met,
+					words: model.words.total
+				})}
 			</p>
 		</div>
 	</WidgetCard>

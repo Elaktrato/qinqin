@@ -55,7 +55,8 @@
 	const hintId = $derived(`${id}-hint`);
 	const errorId = $derived(`${id}-error`);
 	const describedby = $derived(
-		[hint ? hintId : '', error ? errorId : '', rest['aria-describedby'] ?? ''].filter(Boolean).join(' ') || undefined
+		[hint ? hintId : '', error ? errorId : '', rest['aria-describedby'] ?? ''].filter(Boolean).join(' ') ||
+			undefined
 	);
 </script>
 

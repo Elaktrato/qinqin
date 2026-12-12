@@ -47,7 +47,11 @@
 			if (latest) {
 				items = await groupFeed(groupId);
 			} else {
-				const [feed, mine, own] = await Promise.all([groupFeed(groupId), loadFeedSharing(), feedPreview(groupId)]);
+				const [feed, mine, own] = await Promise.all([
+					groupFeed(groupId),
+					loadFeedSharing(),
+					feedPreview(groupId)
+				]);
 				items = feed;
 				sharing = mine;
 				preview = own;
@@ -105,7 +109,10 @@
 		notice = '';
 		const others = sharing.groups.filter((g) => g !== groupId);
 		try {
-			sharing = await saveFeedSharing({ kinds: { ...kindSet }, groups: shareHere ? [...others, groupId] : others });
+			sharing = await saveFeedSharing({
+				kinds: { ...kindSet },
+				groups: shareHere ? [...others, groupId] : others
+			});
 			notice = t('groups.feed.mine.saved');
 			items = await groupFeed(groupId);
 		} catch (err) {
@@ -131,19 +138,36 @@
 		</Section>
 	{/if}
 {:else}
-	<Tabs label={t('groups.feed.title')} tabs={[{ id: 'feed', label: t('groups.feed.tab.feed') }, { id: 'mine', label: t('groups.feed.mine.title') }]} bind:selected={tab}>
+	<Tabs
+		label={t('groups.feed.title')}
+		tabs={[
+			{ id: 'feed', label: t('groups.feed.tab.feed') },
+			{ id: 'mine', label: t('groups.feed.mine.title') }
+		]}
+		bind:selected={tab}
+	>
 		{#snippet panel(which)}
 			<div class="panel">
 				{#if which === 'feed'}
 					{#if loaded && items.length === 0 && !error}
-						<StateNote kind="empty" layout="inline" title={t('groups.feed.none')} text={t('groups.feed.intro')} />
+						<StateNote
+							kind="empty"
+							layout="inline"
+							title={t('groups.feed.none')}
+							text={t('groups.feed.intro')}
+						/>
 					{:else}
 						{@render feed()}
 					{/if}
 				{:else if sharing !== null}
 					<form class="mine" onsubmit={save} aria-label={t('groups.feed.mine.title')}>
 						<p class="quiet">{t('groups.feed.mine.kindsHint')}</p>
-						<CheckGrid label={t('groups.feed.mine.kinds')} bind:values={kinds} columns={1} options={FEED_KINDS.map((k) => ({ value: k, label: t(KIND_LABEL[k]) }))} />
+						<CheckGrid
+							label={t('groups.feed.mine.kinds')}
+							bind:values={kinds}
+							columns={1}
+							options={FEED_KINDS.map((k) => ({ value: k, label: t(KIND_LABEL[k]) }))}
+						/>
 						<SwitchRow label={t('groups.feed.mine.group')} bind:checked={shareHere} />
 						{#if saveError}<p class="error" role="alert">{saveError}</p>{/if}
 						<p class="status" role="status">{notice}</p>
