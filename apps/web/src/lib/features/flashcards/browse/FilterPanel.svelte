@@ -257,6 +257,10 @@
 		display: grid;
 		gap: var(--space-2);
 	}
+	/* The gap and the heading's margin make its 1rem step to the select. */
+	.sorting > :global(.section-heading) {
+		margin-bottom: var(--space-2);
+	}
 
 	.actions {
 		display: grid;

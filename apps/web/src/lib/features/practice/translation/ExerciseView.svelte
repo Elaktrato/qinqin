@@ -197,7 +197,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		margin: var(--space-2) 0 0;
+		margin: 0;
 		font-weight: var(--weight-heavy);
 	}
 	.verdict.clean {

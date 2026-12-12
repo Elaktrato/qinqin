@@ -27,7 +27,7 @@
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		margin: 0;
-		padding: var(--space-3) 0 var(--space-1);
+		padding: 0 0 var(--space-1);
 		list-style: none;
 	}
 	li {

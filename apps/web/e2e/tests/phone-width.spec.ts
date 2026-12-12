@@ -228,6 +228,20 @@ test('a character origin fits a 360 px phone: a long gloss and a long word in it
 	await expectNoSidewaysScroll(page, `${path} origin`);
 });
 
+test('the readings table in the entry header fits a 360 px phone: a character\'s on row and a word\'s pinyin row', async ({ page, learner }) => {
+	// One row per reading type, the label once in its row header (owner request 2026-12-08).
+	const table = () => page.getByRole('table', { name: msg('entry.readings.title'), exact: true });
+	const kanji = `/entry/${await learner.entryId('ja', '学')}`;
+	await check(page, kanji);
+	await expect(table().getByRole('rowheader', { name: msg('entry.reading.on'), exact: true })).toHaveCount(1);
+	await expect(table()).toContainText('ガク');
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
+	const word = `/entry/${await learner.entryId('zh', '你好')}`;
+	await check(page, word);
+	await expect(table().getByRole('rowheader', { name: msg('entry.reading.pinyin'), exact: true })).toHaveCount(1);
+	await expect(table()).toContainText('nǐ hǎo');
+});
+
 test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	// One answer, so the grid shows a weak pair and the weakest round has an item.

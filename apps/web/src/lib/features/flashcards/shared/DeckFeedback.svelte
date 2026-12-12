@@ -256,6 +256,10 @@
 		display: grid;
 		gap: var(--space-3);
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.feedback > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	.feedback p {
 		margin: 0;
 		overflow-wrap: anywhere;

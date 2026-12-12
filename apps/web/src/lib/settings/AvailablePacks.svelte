@@ -224,6 +224,11 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.available > :global(.section-heading),
+	.check > :global(.section-heading) {
+		margin-bottom: var(--space-2);
+	}
 	.pack-list {
 		list-style: none;
 		margin: 0;

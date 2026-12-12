@@ -1657,3 +1657,18 @@ read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no 
 other „Aus …“ credits described. **Agent reviews only; no person has reviewed this string.** Applied:
 - OK from both, as drafted: „Tonhöhenakzent aus {name} ({license})“ (no colon, so no label and value; „aus“ as in
   the other credits). R1's „laut {name}“ and R2's „nach {name}“ considered and set aside by both for „aus“.
+
+## Home: choosing a day in the streak panel (2026-12-08)
+3 keys (`app.home.strip.label` changed: the 28 days are now a group of day buttons, no longer a link to Progress;
+`app.home.minutesOn` new: the minutes of a chosen past day; `app.home.day.open` new: the accessible name of the chosen
+day's date, a link to that week in „Fortschritt“), read by two native-German teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the panel described. **Agent reviews only; no person has reviewed these strings.**
+Applied:
+- Both: `day.open` without „diese Woche“ (it means the current week; a chosen day may be in an earlier one).
+- R1 only, taken: `strip.label` „…, davon an # Tagen gelernt“ (the studied days are part of the {total}; R2 had the
+  draft OK).
+- `minutesOn` „{count} Min. gelernt“ (pairs with „Heute {count} Min.“): OK from both.
+- Second round (the same day): the first round named the section „Statistik“; its name is „Fortschritt“
+  (`nav.progress`). Two more reviewer runs (R1, R2) read „{date}: die Woche unter Fortschritt ansehen“. Both: „unter
+  Fortschritt“ („im Fortschritt“ reads as "in progress"). R1 taken: „zugehörige Woche“ (ties the week to the date
+  without a look back); R2 had the draft OK.

@@ -228,6 +228,10 @@
 		margin-top: var(--space-5);
 		max-width: 34rem;
 	}
+	/* The gap and the heading's margin make its 1rem step to the first field. */
+	.editor > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 
 	.written {
 		max-width: 20rem;

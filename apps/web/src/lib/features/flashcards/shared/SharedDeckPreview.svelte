@@ -323,7 +323,6 @@
 		margin-top: var(--space-3);
 	}
 	.words {
-		padding-top: var(--space-2);
 		font-family: var(--font-hanzi);
 		line-height: 1.9;
 	}

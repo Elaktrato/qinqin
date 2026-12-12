@@ -299,6 +299,10 @@
 		display: grid;
 		gap: var(--space-1);
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.part > :global(.section-heading) {
+		margin-bottom: var(--space-3);
+	}
 	.warnings {
 		margin: 0;
 		padding-inline-start: var(--space-4);
