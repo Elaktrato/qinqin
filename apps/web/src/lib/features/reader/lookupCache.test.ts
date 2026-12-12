@@ -26,11 +26,14 @@ function result(term: string, start: number): LookupResult {
 
 // Two-code-point "words" at the offset.
 function fake() {
-	return vi.fn(
-		async (_lang: string, text: string, offset: number, _kinds?: string[], _signal?: AbortSignal) => [
-			result(Array.from(text).slice(offset, offset + 2).join(''), offset)
-		]
-	);
+	return vi.fn(async (_lang: string, text: string, offset: number, _kinds?: string[], _signal?: AbortSignal) => [
+		result(
+			Array.from(text)
+				.slice(offset, offset + 2)
+				.join(''),
+			offset
+		)
+	]);
 }
 
 describe('cachedLookup', () => {

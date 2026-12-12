@@ -34,7 +34,15 @@ function answer(n: number, item: string, grade: number, minutesAgo: number): Stu
 }
 
 function history(events: StudyEvent[] = []) {
-	return { decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [], drillAnswers: drillAnswersOf(1, events) };
+	return {
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: [],
+		drillAnswers: drillAnswersOf(1, events)
+	};
 }
 
 beforeEach(() => {
@@ -80,7 +88,9 @@ describe('the Practice list', () => {
 	});
 
 	it('offers the weakest round once an item has an answer', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(history([answer(1, 'sample-2', 1, 30), answer(2, 'sample-1', 3, 1)]));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history([answer(1, 'sample-2', 1, 30), answer(2, 'sample-1', 3, 1)])
+		);
 		show('');
 		const weakest = await screen.findByRole('link', { name: 'Practise my weakest · 2' });
 		expect(weakest.getAttribute('href')).toBe('/practice/weakest');
@@ -103,7 +113,11 @@ describe('a round', () => {
 
 		await fireEvent.click(screen.getByRole('button', { name: 'I knew it' }));
 		await waitFor(() => expect(recorded).toHaveLength(1));
-		expect(recorded[0]).toMatchObject({ workspaceId: 1, type: 'drill.sample', payload: { item: 'sample-1', mode: 'self', grade: 3 } });
+		expect(recorded[0]).toMatchObject({
+			workspaceId: 1,
+			type: 'drill.sample',
+			payload: { item: 'sample-1', mode: 'self', grade: 3 }
+		});
 		const next = screen.getByRole('button', { name: 'Next' });
 		// The answer buttons went away: the focus goes to Next.
 		await waitFor(() => expect(document.activeElement).toBe(next));
@@ -121,15 +135,26 @@ describe('a round', () => {
 			await fireEvent.click(screen.getByRole('button', { name: choice }));
 		}
 		await waitFor(() => expect(recorded).toHaveLength(5));
-		expect(recorded.map((e) => (e.payload as { item: string }).item)).toEqual(['sample-1', 'sample-2', 'sample-3', 'sample-4', 'sample-5']);
+		expect(recorded.map((e) => (e.payload as { item: string }).item)).toEqual([
+			'sample-1',
+			'sample-2',
+			'sample-3',
+			'sample-4',
+			'sample-5'
+		]);
 		expect(recorded[1].payload).toMatchObject({ grade: 1 });
 
 		await fireEvent.click(screen.getByRole('button', { name: 'See results' }));
 		expect(screen.getByRole('heading', { level: 1, name: 'Round done' })).toBeTruthy();
 		expect(screen.getByText('Sample drill · 4 of 5 right')).toBeTruthy();
-		expect(screen.getByRole('progressbar', { name: 'Round done' }).getAttribute('aria-valuetext')).toBe('4 of 5 right');
+		expect(screen.getByRole('progressbar', { name: 'Round done' }).getAttribute('aria-valuetext')).toBe(
+			'4 of 5 right'
+		);
 		expect(screen.getByRole('listitem').textContent?.trim()).toBe('sample-2');
-		expect(screen.getAllByRole('link', { name: 'Back to the drills' }).map((a) => a.getAttribute('href'))).toEqual(['/practice', '/practice']);
+		expect(screen.getAllByRole('link', { name: 'Back to the drills' }).map((a) => a.getAttribute('href'))).toEqual([
+			'/practice',
+			'/practice'
+		]);
 
 		// Practise again: a fresh round from the history as it is now.
 		vi.mocked(loadStudyHistory).mockResolvedValue(history(recorded as StudyEvent[]));
@@ -140,7 +165,9 @@ describe('a round', () => {
 	});
 
 	it('the weakest round asks the weakest item first', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(history([answer(1, 'sample-4', 4, 60), answer(2, 'sample-3', 1, 60)]));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history([answer(1, 'sample-4', 4, 60), answer(2, 'sample-3', 1, 60)])
+		);
 		show('weakest');
 		expect(await screen.findByText('Question 1 of 2')).toBeTruthy();
 		expect(screen.getByRole('heading', { level: 1, name: 'Weakest items' })).toBeTruthy();
@@ -148,7 +175,9 @@ describe('a round', () => {
 	});
 
 	it("a drill's own weakest round asks only its answered items, weakest first", async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(history([answer(1, 'sample-4', 4, 60), answer(2, 'sample-3', 1, 60)]));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history([answer(1, 'sample-4', 4, 60), answer(2, 'sample-3', 1, 60)])
+		);
 		show('sample/weakest');
 		expect(await screen.findByText('Question 1 of 2')).toBeTruthy();
 		expect(screen.getByRole('heading', { level: 1, name: 'Sample drill: weakest' })).toBeTruthy();

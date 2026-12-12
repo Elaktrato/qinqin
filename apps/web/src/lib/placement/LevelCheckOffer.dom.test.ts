@@ -24,10 +24,31 @@ let ctx: TestContext;
 let row: unknown;
 let now: number;
 const rowRoutes: Record<string, Route> = {
-	'GET /api/rows': () => (row === null ? [] : [{ key: 'home-prompts', userId: 1, workspaceId: null, data: row, version: 1, updatedAt: '2026-12-08T00:00:00Z', deletedAt: null }]),
+	'GET /api/rows': () =>
+		row === null
+			? []
+			: [
+					{
+						key: 'home-prompts',
+						userId: 1,
+						workspaceId: null,
+						data: row,
+						version: 1,
+						updatedAt: '2026-12-08T00:00:00Z',
+						deletedAt: null
+					}
+				],
 	'PUT /api/rows/home-prompts': (body) => {
 		row = body;
-		return { key: 'home-prompts', userId: 1, workspaceId: null, data: body, version: 1, updatedAt: '2026-12-08T00:00:00Z', deletedAt: null };
+		return {
+			key: 'home-prompts',
+			userId: 1,
+			workspaceId: null,
+			data: body,
+			version: 1,
+			updatedAt: '2026-12-08T00:00:00Z',
+			deletedAt: null
+		};
 	}
 };
 
@@ -49,7 +70,14 @@ beforeEach(() => {
 	now = Date.parse('2026-12-08T10:00:00Z');
 	ctx = freshContext();
 	vi.mocked(getSchemes).mockResolvedValue([
-		{ id: 9, name: 'HSK', unit: 'word', language: 'zh', packId: 'hsk-words', levels: [{ id: 1, ord: 1, name: 'HSK 1' }] }
+		{
+			id: 9,
+			name: 'HSK',
+			unit: 'word',
+			language: 'zh',
+			packId: 'hsk-words',
+			levels: [{ id: 1, ord: 1, name: 'HSK 1' }]
+		}
 	]);
 	vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: cards(25) });
 });
@@ -93,7 +121,14 @@ describe('LevelCheckOffer', () => {
 	it('another language is a different check: a Japanese workspace still offers its own', async () => {
 		row = { version: 1, levelCheck: { zh: '2026-12-08T09:00:00.000Z' } };
 		vi.mocked(getSchemes).mockResolvedValue([
-			{ id: 9, name: 'JLPT', unit: 'word', language: 'ja', packId: 'jlpt-words', levels: [{ id: 1, ord: 1, name: 'N5' }] }
+			{
+				id: 9,
+				name: 'JLPT',
+				unit: 'word',
+				language: 'ja',
+				packId: 'jlpt-words',
+				levels: [{ id: 1, ord: 1, name: 'N5' }]
+			}
 		] as never);
 		ctx = freshContext(JA);
 		render(LevelCheckOffer, { context: ctx.context });
@@ -116,7 +151,10 @@ describe('LevelCheckOffer', () => {
 		const offline: Route = () => {
 			throw new Error('offline');
 		};
-		ctx = testContext({ routes: { 'GET /api/rows': offline, 'PUT /api/rows/home-prompts': offline }, deps: { now: () => now } });
+		ctx = testContext({
+			routes: { 'GET /api/rows': offline, 'PUT /api/rows/home-prompts': offline },
+			deps: { now: () => now }
+		});
 		ctx.session.workspaces.set({ list: [ZH1, ZH2, JA], current: ZH1 });
 		const first = render(LevelCheckOffer, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Not now' }));

@@ -29,7 +29,16 @@
 	import { DEFAULT_TIME, saveReminderSettings } from '#lib/reminders/settings.ts';
 	import { saveGoals, setKnownMarks } from '#lib/studycore/commands/keyed.ts';
 	import { getStudyData } from '#lib/studycore/data.ts';
-	import { Button, CheckTile, InlineChoice, ProgressLine, RadioList, SectionHeading, Skeleton, SwitchRow } from '#lib/ui/index.ts';
+	import {
+		Button,
+		CheckTile,
+		InlineChoice,
+		ProgressLine,
+		RadioList,
+		SectionHeading,
+		Skeleton,
+		SwitchRow
+	} from '#lib/ui/index.ts';
 	import {
 		LAST_STEP,
 		PACES,
@@ -60,9 +69,13 @@
 				storage = null;
 			}
 			const browser = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
-			return switchInterfaceLanguage(resolveInterfaceLanguage(res.language, browser), { storage, reload: reloadPage });
+			return switchInterfaceLanguage(resolveInterfaceLanguage(res.language, browser), {
+				storage,
+				reload: reloadPage
+			});
 		},
-		levelsOf: (language) => firstSchemeLevels(language, (scheme) => loadSchemeLevels(session.caches.levelItems, scheme)),
+		levelsOf: (language) =>
+			firstSchemeLevels(language, (scheme) => loadSchemeLevels(session.caches.levelItems, scheme)),
 		knownIds: async (ws) => new Set((await getStudyData(session.study, ws, { force: true })).known ?? []),
 		setKnown: (ws, ids, batch) => setKnownMarks(session.study, ws, ids, true, { batch }),
 		saveGoal: (ws, row) => saveGoals(session.study, ws, row),
@@ -96,14 +109,21 @@
 	// Step 2: where each new workspace starts.
 	type Start = { choice: StartChoice; upTo: string; levels: { value: string; label: string }[] | null };
 	let starts = $state<Record<number, Start>>({});
-	const mine = $derived(setup.workspaces.map((id) => session.workspaces.list.find((w) => w.id === id)).filter((w) => w !== undefined));
+	const mine = $derived(
+		setup.workspaces.map((id) => session.workspaces.list.find((w) => w.id === id)).filter((w) => w !== undefined)
+	);
 
 	// Step 3: the daily goal and the reminder.
 	let pace = $state(String(PACES.find((p) => p.default)?.minutes ?? 20));
 	let remind = $state(false);
 
 	// Step 4: the features, each as it is now (no row = on).
-	const offered = $derived(featureChoices(coreFeatures, mine.map((w) => w.language)));
+	const offered = $derived(
+		featureChoices(
+			coreFeatures,
+			mine.map((w) => w.language)
+		)
+	);
 	let on = $state<Record<string, boolean>>({});
 
 	const TITLES: Record<number, [MessageKey, MessageKey]> = {
@@ -142,8 +162,18 @@
 			starts[ws.id] = { choice: 'new', upTo: '', levels: null };
 			deps.levelsOf(ws.language).then(
 				(found) => {
-					const levels = found === null ? [] : nonEmptyLevels(found.data.levels).map((l, i) => ({ value: String(i + 1), label: l.name }));
-					starts[ws.id] = { ...starts[ws.id], levels, upTo: levels.length > 0 ? String(Math.min(2, levels.length)) : '' };
+					const levels =
+						found === null
+							? []
+							: nonEmptyLevels(found.data.levels).map((l, i) => ({
+									value: String(i + 1),
+									label: l.name
+								}));
+					starts[ws.id] = {
+						...starts[ws.id],
+						levels,
+						upTo: levels.length > 0 ? String(Math.min(2, levels.length)) : ''
+					};
 				},
 				() => (starts[ws.id] = { ...starts[ws.id], levels: [] })
 			);
@@ -177,9 +207,16 @@
 					appLanguage,
 					currentAppLanguage: getLanguage()
 				});
-				const made = await runWrites(writes.filter((w) => w.kind !== 'appLanguage'), deps);
+				const made = await runWrites(
+					writes.filter((w) => w.kind !== 'appLanguage'),
+					deps
+				);
 				const ids = chosen
-					.map((code) => [...session.workspaces.list, ...made.created].find((w) => w.language.toLowerCase() === code)?.id)
+					.map(
+						(code) =>
+							[...session.workspaces.list, ...made.created].find((w) => w.language.toLowerCase() === code)
+								?.id
+					)
 					.filter((id): id is number => id !== undefined);
 				if (ids[0] !== undefined) session.workspaces.select(ids[0]);
 				await goto(setupHref({ step: 2, workspaces: ids, check: [] }), { replace: true });
@@ -187,14 +224,34 @@
 				// The app reloads in the new language and opens step 2 again.
 				if (language?.kind === 'appLanguage') await deps.setAppLanguage(language.language);
 			} else if (step === 2) {
-				const list = mine.map((w) => ({ workspace: w.id, choice: starts[w.id]?.choice ?? 'new', upTo: Number(starts[w.id]?.upTo || 0) }));
+				const list = mine.map((w) => ({
+					workspace: w.id,
+					choice: starts[w.id]?.choice ?? 'new',
+					upTo: Number(starts[w.id]?.upTo || 0)
+				}));
 				await runWrites(stepWrites({ step: 2, starts: list }), deps);
-				await goto(setupHref({ step: 3, workspaces: setup.workspaces, check: list.filter((s) => s.choice === 'check').map((s) => s.workspace) }));
+				await goto(
+					setupHref({
+						step: 3,
+						workspaces: setup.workspaces,
+						check: list.filter((s) => s.choice === 'check').map((s) => s.workspace)
+					})
+				);
 			} else if (step === 3) {
-				await runWrites(stepWrites({ step: 3, workspaces: setup.workspaces, minutes: Number(pace), remind: shell && remind }), deps);
+				await runWrites(
+					stepWrites({
+						step: 3,
+						workspaces: setup.workspaces,
+						minutes: Number(pace),
+						remind: shell && remind
+					}),
+					deps
+				);
 				await goto(setupHref({ ...setup, step: 4 }));
 			} else {
-				const off = offered.filter((f) => on[f.id] === false && featureEnabled(f.id, session.features.list)).map((f) => f.id);
+				const off = offered
+					.filter((f) => on[f.id] === false && featureEnabled(f.id, session.features.list))
+					.map((f) => f.id);
 				await runWrites(stepWrites({ step: 4, off }), deps);
 				const end = endTarget(setup);
 				if (end.workspace !== null) session.workspaces.select(end.workspace);
@@ -208,13 +265,24 @@
 		}
 	}
 
-	const back = $derived(step === 1 ? { href: '/', label: t('common.action.back') } : { href: setupHref({ ...setup, step: step - 1 }), label: t('common.action.back') });
+	const back = $derived(
+		step === 1
+			? { href: '/', label: t('common.action.back') }
+			: { href: setupHref({ ...setup, step: step - 1 }), label: t('common.action.back') }
+	);
 	const canGo = $derived(step === 1 ? chosen.length > 0 : true);
 </script>
 
 <AuthScreen bind:this={screenRef} title={t(TITLES[step][0])} sub={t(TITLES[step][1])} {back}>
 	{#snippet bar()}
-		<ProgressLine label={t('app.setup.progress')} value={step} max={LAST_STEP} steps dots text={t('app.setup.stepOf', { n: step, total: LAST_STEP })} />
+		<ProgressLine
+			label={t('app.setup.progress')}
+			value={step}
+			max={LAST_STEP}
+			steps
+			dots
+			text={t('app.setup.stepOf', { n: step, total: LAST_STEP })}
+		/>
 	{/snippet}
 
 	{#if step === 1}
@@ -228,7 +296,9 @@
 			<div class="tiles" role="group" aria-label={t('app.setup.languages.title')}>
 				{#each languages as l (l.code)}
 					<CheckTile
-						label={l.hasDictionary ? l.label : t('app.workspaces.create.noDictionary', { language: l.label })}
+						label={l.hasDictionary
+							? l.label
+							: t('app.workspaces.create.noDictionary', { language: l.label })}
 						checked={chosen.includes(l.code)}
 						onchange={(c) => (chosen = c ? [...chosen, l.code] : chosen.filter((x) => x !== l.code))}
 					>
@@ -239,14 +309,21 @@
 		{/if}
 		<section aria-labelledby="setup-app-language">
 			<SectionHeading id="setup-app-language" text={t('app.setup.languages.appLanguage')} />
-			<InlineChoice label={t('app.setup.languages.appLanguage')} hideLabel bind:value={appLanguage} options={appLanguages} />
+			<InlineChoice
+				label={t('app.setup.languages.appLanguage')}
+				hideLabel
+				bind:value={appLanguage}
+				options={appLanguages}
+			/>
 			<p class="hint">{t('app.setup.languages.note')}</p>
 		</section>
 	{:else if step === 2}
 		{#each mine as ws (ws.id)}
 			{@const start = starts[ws.id]}
 			<section class="start" aria-labelledby="setup-start-{ws.id}">
-				<h2 id="setup-start-{ws.id}" class="language"><Flag code={ws.language} size={20} decorative />{languageLabel(ws.language)}</h2>
+				<h2 id="setup-start-{ws.id}" class="language">
+					<Flag code={ws.language} size={20} decorative />{languageLabel(ws.language)}
+				</h2>
 				{#if start === undefined || start.levels === null}
 					<Skeleton shape="rows" count={2} label={t('common.loading')} />
 				{:else}
@@ -264,7 +341,9 @@
 							onchange={(v) => (starts[ws.id] = { ...start, upTo: v })}
 						/>
 						<p class="hint">
-							{t('app.setup.start.knownNote', { level: start.levels.find((l) => l.value === start.upTo)?.label ?? '' })}
+							{t('app.setup.start.knownNote', {
+								level: start.levels.find((l) => l.value === start.upTo)?.label ?? ''
+							})}
 						</p>
 					{/if}
 				{/if}
@@ -274,12 +353,19 @@
 		<RadioList
 			label={t('app.setup.goal.title')}
 			bind:value={pace}
-			options={PACES.map((p) => ({ value: String(p.minutes), label: t(PACE_LABEL[p.id], { minutes: p.minutes }) }))}
+			options={PACES.map((p) => ({
+				value: String(p.minutes),
+				label: t(PACE_LABEL[p.id], { minutes: p.minutes })
+			}))}
 		/>
 		{#if shell}
 			<section aria-labelledby="setup-reminder">
 				<SectionHeading id="setup-reminder" text={t('app.setup.goal.reminder')} />
-				<SwitchRow label={t('app.setup.goal.remindAt', { time: DEFAULT_TIME })} sub={t('app.setup.goal.remindSub')} bind:checked={remind} />
+				<SwitchRow
+					label={t('app.setup.goal.remindAt', { time: DEFAULT_TIME })}
+					sub={t('app.setup.goal.remindSub')}
+					bind:checked={remind}
+				/>
 			</section>
 		{/if}
 	{:else}
@@ -299,7 +385,7 @@
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 	{#snippet footer()}
-		<Button variant="primary" wide busy={busy} disabled={!canGo} onclick={next}>
+		<Button variant="primary" wide {busy} disabled={!canGo} onclick={next}>
 			{step === LAST_STEP ? t('app.setup.finish') : t('common.action.continue')}
 		</Button>
 	{/snippet}

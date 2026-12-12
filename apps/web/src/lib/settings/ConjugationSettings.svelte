@@ -41,7 +41,11 @@
 		<p class="note">{t('settings.conjugation.later')}</p>
 		{#each CONJUGATION_FAMILIES as family (family)}
 			<label data-conjugation-family={family}>
-				<input type="checkbox" checked={pending[family] ?? on.includes(family)} onchange={(e) => change(family, e.currentTarget.checked)} />
+				<input
+					type="checkbox"
+					checked={pending[family] ?? on.includes(family)}
+					onchange={(e) => change(family, e.currentTarget.checked)}
+				/>
 				<span>{familyLabel(family)}</span>
 			</label>
 		{/each}

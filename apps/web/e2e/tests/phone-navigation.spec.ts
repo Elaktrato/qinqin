@@ -13,7 +13,9 @@ async function expectAtBottom(bar: Locator): Promise<void> {
 	await expect(bar).toBeInViewport();
 	const box = await bar.boundingBox();
 	expect(box, 'the bar is rendered').not.toBeNull();
-	expect(Math.abs(box!.y + box!.height - PHONE.height), `bar bottom at ${box!.y + box!.height}`).toBeLessThanOrEqual(1);
+	expect(Math.abs(box!.y + box!.height - PHONE.height), `bar bottom at ${box!.y + box!.height}`).toBeLessThanOrEqual(
+		1
+	);
 }
 
 /**
@@ -37,7 +39,12 @@ async function scrollPageTo(page: Page, fraction: number): Promise<void> {
 	expect(moved, 'the page is longer than the screen and scrolled').toBeGreaterThan(0);
 }
 
-test('the bottom bar navigates; the side menu option replaces it and the choice is kept', async ({ page, learner, browser, baseURL }) => {
+test('the bottom bar navigates; the side menu option replaces it and the choice is kept', async ({
+	page,
+	learner,
+	browser,
+	baseURL
+}) => {
 	await page.goto('/');
 	const bar = page.getByRole('navigation', { name: 'Main' });
 	await expect(bar).toBeVisible();
@@ -136,7 +143,9 @@ test('in bottom-bar mode the top bar shows the logo, a link to Home, on every pa
 			if (path === '/') await expect(logo).toHaveAttribute('aria-current', 'page');
 			else await expect(logo).not.toHaveAttribute('aria-current', 'page');
 			// The logo is the bar's first focusable item; the bar names no section or page.
-			const first = await banner.evaluate((el) => el.querySelector('a[href], button, input, select, textarea, [tabindex]')?.getAttribute('aria-label'));
+			const first = await banner.evaluate((el) =>
+				el.querySelector('a[href], button, input, select, textarea, [tabindex]')?.getAttribute('aria-label')
+			);
 			expect(first).toBe('qinqin, home');
 			const text = (await banner.innerText()).trim();
 			for (const name of hidden) expect(text, `the bar on ${path}`).not.toContain(name);

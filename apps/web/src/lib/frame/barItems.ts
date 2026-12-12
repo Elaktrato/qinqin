@@ -27,11 +27,7 @@ export interface BarLayout {
 	current: string | null;
 }
 
-export function barItems(
-	visible: readonly FrameSection[],
-	bar: readonly string[],
-	current: string | null
-): BarLayout {
+export function barItems(visible: readonly FrameSection[], bar: readonly string[], current: string | null): BarLayout {
 	const byId = new Map(visible.map((section) => [section.id, section]));
 	const pinned: FrameSection[] = [];
 	for (const id of bar) {

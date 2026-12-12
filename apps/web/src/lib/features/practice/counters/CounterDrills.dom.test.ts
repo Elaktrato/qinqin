@@ -35,8 +35,21 @@ let recorded: StudyEventBody[] = [];
 function history(ids: number[]) {
 	return {
 		decks: [],
-		cards: ids.map((id) => ({ id: `c${id}`, kind: 'vocab', entryId: id, deckIds: ['d'], createdAt: '2026-11-01T00:00:00Z', ...(id < 10 ? { entryKind: 'character' } : {}) })),
-		reviews: ids.map((id, i) => ({ id: `r${id}`, workspaceId: 1, ts: `2026-11-0${i + 2}T00:00:00Z`, type: 'review', payload: { cardId: `c${id}`, mode: 'vocab', grade: 3 } })),
+		cards: ids.map((id) => ({
+			id: `c${id}`,
+			kind: 'vocab',
+			entryId: id,
+			deckIds: ['d'],
+			createdAt: '2026-11-01T00:00:00Z',
+			...(id < 10 ? { entryKind: 'character' } : {})
+		})),
+		reviews: ids.map((id, i) => ({
+			id: `r${id}`,
+			workspaceId: 1,
+			ts: `2026-11-0${i + 2}T00:00:00Z`,
+			type: 'review',
+			payload: { cardId: `c${id}`, mode: 'vocab', grade: 3 }
+		})),
 		merged: 0,
 		grammarRuns: [],
 		courseEvents: [],
@@ -188,7 +201,13 @@ describe('the counter drills (Japanese)', () => {
 		const status = await screen.findByRole('status');
 		expect(status.textContent).toContain(`Right: ${first.written}【${first.answers[0].reading}】.`);
 		expect(status.textContent).not.toContain(first.answers[0].romaji);
-		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: `${readings.counters[0].id}:${first.number}`, mode: 'produce', grade: 3 }));
+		await waitFor(() =>
+			expect(recorded[0]?.payload).toEqual({
+				item: `${readings.counters[0].id}:${first.number}`,
+				mode: 'produce',
+				grade: 3
+			})
+		);
 		expect(recorded[0].type).toBe('drill.counter-readings');
 		expect(document.activeElement).toBe(field);
 	});
@@ -200,7 +219,13 @@ describe('the counter drills (Japanese)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Show choices' }));
 		const first = readings.counters[0].numbers[0];
 		await fireEvent.click(screen.getByRole('button', { name: first.answers[0].reading }));
-		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: `${readings.counters[0].id}:${first.number}`, mode: 'choose', grade: 2 }));
+		await waitFor(() =>
+			expect(recorded[0]?.payload).toEqual({
+				item: `${readings.counters[0].id}:${first.number}`,
+				mode: 'choose',
+				grade: 2
+			})
+		);
 		expect((await screen.findByRole('status')).textContent).toContain(first.answers[0].romaji);
 	});
 });

@@ -10,22 +10,19 @@ const READER_V030_SOURCES: SourceCredit[] = [
 		url: 'https://www.aozora.gr.jp/',
 		license: 'Public domain works only; catalog CC BY 4.0',
 		lang: 'ja',
-		notice:
-			'Nothing from Aozora Bunko is bundled: the server fetches its catalog and, when a user imports one, a work from aozora.gr.jp. Only works in the public domain are listed or importable: the catalog’s work copyright flag and person copyright flag must both say no copyright, and a row that does not is skipped. The catalog is used under CC BY 4.0, as stated on aozora.gr.jp, and each book keeps its 底本 (source edition) credit.'
+		notice: 'Nothing from Aozora Bunko is bundled: the server fetches its catalog and, when a user imports one, a work from aozora.gr.jp. Only works in the public domain are listed or importable: the catalog’s work copyright flag and person copyright flag must both say no copyright, and a row that does not is skipped. The catalog is used under CC BY 4.0, as stated on aozora.gr.jp, and each book keeps its 底本 (source edition) credit.'
 	},
 	{
 		name: 'Project Gutenberg',
 		url: 'https://www.gutenberg.org/',
 		license: 'Public domain in the USA',
-		notice:
-			'Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a Chinese or Japanese text ebook from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”'
+		notice: 'Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a Chinese or Japanese text ebook from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”'
 	},
 	{
 		name: 'opencc-js',
 		url: 'https://github.com/nk2028/opencc-js',
 		license: 'MIT AND Apache-2.0',
-		notice:
-			'Traditional/simplified conversion in the Reader uses opencc-js: the library is under the MIT License, and its conversion dictionaries, generated from [opencc-data](https://github.com/nk2028/opencc-data), under the Apache License, Version 2.0. Both license texts ship with this app.',
+		notice: 'Traditional/simplified conversion in the Reader uses opencc-js: the library is under the MIT License, and its conversion dictionaries, generated from [opencc-data](https://github.com/nk2028/opencc-data), under the Apache License, Version 2.0. Both license texts ship with this app.',
 		licenseTexts: [
 			{ label: 'MIT license text', path: '/OPENCC-JS-LICENSE.TXT' },
 			{ label: 'Apache-2.0 license text', path: '/OPENCC-APACHE-2.0.TXT' }
@@ -36,7 +33,20 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { coreCredits, speechCredits } from './coreCredits';
 import { localLicensePath } from './credits';
-import { componentsSection, creditView, fontsSection, lemmaSection, originsSection, pitchSection, packTable, featureCredits, sentencePackSources, speechSection, strokesSection, themesSection } from './sections';
+import {
+	componentsSection,
+	creditView,
+	fontsSection,
+	lemmaSection,
+	originsSection,
+	pitchSection,
+	packTable,
+	featureCredits,
+	sentencePackSources,
+	speechSection,
+	strokesSection,
+	themesSection
+} from './sections';
 
 describe('packTable', () => {
 	it('builds rows and a note per pack with a notice, with unique ids', () => {
@@ -113,8 +123,7 @@ describe('packTable', () => {
 			{ id: 3, name: 'Copy', language: 'zh', notice: terms },
 			{ id: 4, name: 'Near copy', language: 'zh', notice: `${terms} ` + 'Extra.' }
 		]);
-		const texts = (i: number) =>
-			table.notes[i].paragraphs.map((p) => p.parts.map((part) => part.text).join(''));
+		const texts = (i: number) => table.notes[i].paragraphs.map((p) => p.parts.map((part) => part.text).join(''));
 		expect(texts(0)).toEqual(['Characters.', 'Source: CTI. No reuse licence is granted.']);
 		expect(texts(1)).toEqual(['Words.']);
 		expect(table.notes[1].sharedWith).toEqual([{ id: 'note-levels-1', name: 'HSK chars' }]);
@@ -132,8 +141,7 @@ describe('packTable', () => {
 			{ id: 1, name: 'Twice', language: 'zh', notice: 'Same.\n\nOther.\n\nSame.' },
 			{ id: 2, name: 'Later', language: 'zh', notice: 'Same.' }
 		]);
-		const texts = (i: number) =>
-			table.notes[i].paragraphs.map((p) => p.parts.map((part) => part.text).join(''));
+		const texts = (i: number) => table.notes[i].paragraphs.map((p) => p.parts.map((part) => part.text).join(''));
 		expect(texts(0)).toEqual(['Same.', 'Other.', 'Same.']);
 		expect(table.notes[0].sharedWith).toEqual([]);
 		expect(texts(1)).toEqual([]);
@@ -179,12 +187,13 @@ describe('creditView', () => {
 describe('featureCredits', () => {
 	it('lists features that declare sources, skipping core duplicates and empty features', () => {
 		const f = (id: string, sources?: SourceCredit[]) => ({ id, title: id.toUpperCase(), def: { sources } });
-		const result = featureCredits([f('a'), f('b', [{ name: 'Hanzi-Writer ' }]), f('c', [{ name: 'lib' }, { name: 'hanzi-writer' }])], [
-			{ name: 'hanzi-writer' }
-		]);
-		expect(result.map((feature) => [feature.id, feature.name, feature.credits.map((credit) => credit.name)])).toEqual([
-			['c', 'C', ['lib']]
-		]);
+		const result = featureCredits(
+			[f('a'), f('b', [{ name: 'Hanzi-Writer ' }]), f('c', [{ name: 'lib' }, { name: 'hanzi-writer' }])],
+			[{ name: 'hanzi-writer' }]
+		);
+		expect(
+			result.map((feature) => [feature.id, feature.name, feature.credits.map((credit) => credit.name)])
+		).toEqual([['c', 'C', ['lib']]]);
 	});
 
 	it('credits the reader sources as core credits, not as a feature', () => {
@@ -256,7 +265,10 @@ describe('featureCredits', () => {
 		]);
 		expect(result[1].credits.map((credit) => credit.name)).toEqual(['qinqin script charts']);
 		// The counters table and the measure-word corrections of the Practice drills (#179), the look-alike sets (#228).
-		expect(result[2].credits.map((credit) => credit.name)).toEqual(['qinqin counters and measure words', 'qinqin look-alike sets']);
+		expect(result[2].credits.map((credit) => credit.name)).toEqual([
+			'qinqin counters and measure words',
+			'qinqin look-alike sets'
+		]);
 	});
 });
 
@@ -308,7 +320,15 @@ describe('sentencePackSources', () => {
 		const rows = packTable(
 			'sentences',
 			sentencePackSources([
-				{ packId: 'a', name: 'A', version: '1', language: 'es', license: 'CC BY 4.0', attribution: 'X', notice: 'Careful.' },
+				{
+					packId: 'a',
+					name: 'A',
+					version: '1',
+					language: 'es',
+					license: 'CC BY 4.0',
+					attribution: 'X',
+					notice: 'Careful.'
+				},
 				{ packId: 'b', name: 'B', version: '2', language: 'es', license: 'MIT', attribution: 'Y', notice: '' }
 			])
 		);
@@ -324,7 +344,15 @@ describe('sentencePackSources', () => {
 });
 
 describe('componentsSection', () => {
-	const pack = { packId: 'kanjivg-components', name: 'KanjiVG components', version: 'r20260714', language: 'ja', license: 'CC BY-SA 3.0', attribution: 'KanjiVG © Ulrich Apel', notice: 'Derived from [KanjiVG](https://kanjivg.tagaini.net).' };
+	const pack = {
+		packId: 'kanjivg-components',
+		name: 'KanjiVG components',
+		version: 'r20260714',
+		language: 'ja',
+		license: 'CC BY-SA 3.0',
+		attribution: 'KanjiVG © Ulrich Apel',
+		notice: 'Derived from [KanjiVG](https://kanjivg.tagaini.net).'
+	};
 	it('is hidden without packs and without an error', () => {
 		expect(componentsSection([], '').show).toBe(false);
 	});
@@ -343,7 +371,15 @@ describe('componentsSection', () => {
 });
 
 describe('lemmaSection', () => {
-	const pack = { packId: 'ja-lemma', name: 'Japanese lemmatizer rules', version: '2026-11-22', language: 'ja', license: 'CC0-1.0', attribution: 'Written for qinqin', notice: 'Written for qinqin, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).' };
+	const pack = {
+		packId: 'ja-lemma',
+		name: 'Japanese lemmatizer rules',
+		version: '2026-11-22',
+		language: 'ja',
+		license: 'CC0-1.0',
+		attribution: 'Written for qinqin',
+		notice: 'Written for qinqin, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).'
+	};
 	it('is hidden without packs and without an error', () => {
 		expect(lemmaSection([], '').show).toBe(false);
 	});
@@ -397,15 +433,33 @@ describe('fontsSection', () => {
 		]);
 		expect(s.table.notes).toHaveLength(1);
 		expect(s.licenseHref[0]).toBe('https://openfontlicense.org/');
-		expect(s.modified).toEqual(['qinqin Kai JP (Klee One, subset): a modified (subset, renamed) version of Klee One']);
+		expect(s.modified).toEqual([
+			'qinqin Kai JP (Klee One, subset): a modified (subset, renamed) version of Klee One'
+		]);
 		expect(s.latinPacks).toBe(false);
 	});
 	it('a Latin reading font pack (#234) is unmodified: no "modified" line, no study language, the reading note', () => {
-		const legible = { ...kai('400'), packId: 'atkinson-hyperlegible', face: 'legible' as const, script: 'Latn' as const, original: 'Atkinson Hyperlegible' };
+		const legible = {
+			...kai('400'),
+			packId: 'atkinson-hyperlegible',
+			face: 'legible' as const,
+			script: 'Latn' as const,
+			original: 'Atkinson Hyperlegible'
+		};
 		const s = fontsSection(
 			{
 				faces: [...list.faces, legible],
-				packs: [...list.packs, { packId: 'atkinson-hyperlegible', name: 'Atkinson Hyperlegible', version: '1.006', license: 'OFL-1.1', attribution: 'Braille Institute', notice: '' }]
+				packs: [
+					...list.packs,
+					{
+						packId: 'atkinson-hyperlegible',
+						name: 'Atkinson Hyperlegible',
+						version: '1.006',
+						license: 'OFL-1.1',
+						attribution: 'Braille Institute',
+						notice: ''
+					}
+				]
 			},
 			''
 		);
@@ -467,8 +521,28 @@ describe('themesSection', () => {
 		{ id: 'paper', name: 'Paper', family: '' }
 	];
 	const packs = [
-		{ packId: 'catppuccin', name: 'Catppuccin', version: '1.0', license: 'MIT', attribution: '© 2021 Catppuccin', notice: 'Colours from [the palette](https://github.com/catppuccin/palette).', licenseText: 'MIT License\n\nCopyright (c) 2021 Catppuccin\n', builtin: true, themes: ['catppuccin-latte', 'catppuccin-mocha'] },
-		{ packId: 'paper-themes', name: 'Paper themes', version: '2', license: 'MIT', attribution: 'Paper', notice: '', licenseText: '', builtin: false, themes: ['paper', 'gone'] }
+		{
+			packId: 'catppuccin',
+			name: 'Catppuccin',
+			version: '1.0',
+			license: 'MIT',
+			attribution: '© 2021 Catppuccin',
+			notice: 'Colours from [the palette](https://github.com/catppuccin/palette).',
+			licenseText: 'MIT License\n\nCopyright (c) 2021 Catppuccin\n',
+			builtin: true,
+			themes: ['catppuccin-latte', 'catppuccin-mocha']
+		},
+		{
+			packId: 'paper-themes',
+			name: 'Paper themes',
+			version: '2',
+			license: 'MIT',
+			attribution: 'Paper',
+			notice: '',
+			licenseText: '',
+			builtin: false,
+			themes: ['paper', 'gone']
+		}
 	];
 
 	it('lists every pack in the answer order with its theme names and whether it is built in', () => {
@@ -550,7 +624,12 @@ describe('speechSection (the natural voice)', () => {
 			{
 				lang: 'ja',
 				voices: ['female' as const, 'male' as const],
-				pack: { id: 'kokoro-ja', version: '1.0-1939ad2a', licence: 'Apache-2.0 AND BSD-3-Clause', attribution: 'Kokoro-82M v1.0 by hexgrad' }
+				pack: {
+					id: 'kokoro-ja',
+					version: '1.0-1939ad2a',
+					licence: 'Apache-2.0 AND BSD-3-Clause',
+					attribution: 'Kokoro-82M v1.0 by hexgrad'
+				}
 			}
 		]
 	};
@@ -570,7 +649,16 @@ describe('speechSection (the natural voice)', () => {
 		}
 	});
 	it('credits the models, the front ends and the engine, each with a licence, and none under Built into the app', () => {
-		expect(speechCredits.map((c) => c.name)).toEqual(['Kokoro-82M', 'misaki', 'PaddleSpeech', 'cutlet', 'jpreprocess', 'naist-jdic', 'ONNX Runtime', 'ort']);
+		expect(speechCredits.map((c) => c.name)).toEqual([
+			'Kokoro-82M',
+			'misaki',
+			'PaddleSpeech',
+			'cutlet',
+			'jpreprocess',
+			'naist-jdic',
+			'ONNX Runtime',
+			'ort'
+		]);
 		for (const c of speechCredits) {
 			expect(c.license, c.name).toBeTruthy();
 			expect(c.attribution, c.name).toBeTruthy();

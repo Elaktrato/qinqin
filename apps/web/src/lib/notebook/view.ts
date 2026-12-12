@@ -96,7 +96,8 @@ function lessonKind(id: string): Parameters<typeof lessonLabel>[0]['kind'] {
 }
 
 function unitTitle(course: Course | undefined, unit: string, language: string): string {
-	for (const s of course?.sections ?? []) for (const u of s.units) if (u.id === unit) return titleText(u.title, language);
+	for (const s of course?.sections ?? [])
+		for (const u of s.units) if (u.id === unit) return titleText(u.title, language);
 	return unit;
 }
 
@@ -151,7 +152,8 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 				inStudyLanguage: false,
 				source: t('study.notebook.source.grammar'),
 				wrong: scoreText(item.wrong.score, item.wrong.total),
-				href: parts === null ? null : grammarHref({ view: 'lesson', pack: parts.packId, lesson: parts.lessonId })
+				href:
+					parts === null ? null : grammarHref({ view: 'lesson', pack: parts.packId, lesson: parts.lessonId })
 			};
 		}
 		case 'course': {
@@ -176,16 +178,24 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 					title: t('study.notebook.course.unitTest', { unit: unitTitle(course, ref.unit, ctx.language) }),
 					...inCourse,
 					source,
-					wrong: t('study.notebook.wrong.notPassed', { score: item.wrong.score ?? 0, total: item.wrong.total ?? 0 }),
+					wrong: t('study.notebook.wrong.notPassed', {
+						score: item.wrong.score ?? 0,
+						total: item.wrong.total ?? 0
+					}),
 					href: courseHref({ view: 'test', course: ref.course, unit: ref.unit })
 				};
 			}
 			return {
 				...common,
-				title: t('study.notebook.course.sectionExam', { section: sectionTitle(course, ref.section, ctx.language) }),
+				title: t('study.notebook.course.sectionExam', {
+					section: sectionTitle(course, ref.section, ctx.language)
+				}),
 				...inCourse,
 				source,
-				wrong: t('study.notebook.wrong.notPassed', { score: item.wrong.score ?? 0, total: item.wrong.total ?? 0 }),
+				wrong: t('study.notebook.wrong.notPassed', {
+					score: item.wrong.score ?? 0,
+					total: item.wrong.total ?? 0
+				}),
 				href: courseHref({ view: 'exam', course: ref.course, section: ref.section })
 			};
 		}
@@ -226,7 +236,10 @@ export function tabRows(sections: readonly NotebookSection[], tab: NotebookTab['
  * practiseRound: the drill items of the notebook that their drill can ask now (a candidate of a drill that applies),
  * in the notebook's order, at most a round's size.
  */
-export function practiseRound(items: readonly NotebookItem[], ctx: Pick<NotebookContext, 'drills' | 'drillItems'>): RoundEntry[] {
+export function practiseRound(
+	items: readonly NotebookItem[],
+	ctx: Pick<NotebookContext, 'drills' | 'drillItems'>
+): RoundEntry[] {
 	const out: RoundEntry[] = [];
 	for (const item of items) {
 		if (item.ref.source !== 'drill' || !ctx.drills.has(item.ref.drill)) continue;

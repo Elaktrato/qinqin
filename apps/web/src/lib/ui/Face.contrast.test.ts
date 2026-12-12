@@ -13,7 +13,9 @@ type Mix = { token: string; pct: number; other: string };
 function mixes(tint: number): { tint: Mix; ink: Mix } {
 	const block = css.slice(css.indexOf(`.tint-${tint} {`), css.indexOf('}', css.indexOf(`.tint-${tint} {`)));
 	const read = (prop: string): Mix => {
-		const m = new RegExp(`${prop}: color-mix\\(in srgb, var\\((--[a-z0-9-]+)\\) (\\d+)%, var\\((--[a-z0-9-]+)\\)\\)`).exec(block);
+		const m = new RegExp(
+			`${prop}: color-mix\\(in srgb, var\\((--[a-z0-9-]+)\\) (\\d+)%, var\\((--[a-z0-9-]+)\\)\\)`
+		).exec(block);
 		expect(m, `${prop} of tint ${tint}`).not.toBeNull();
 		return { token: m![1], pct: Number(m![2]), other: m![3] };
 	};
@@ -23,7 +25,16 @@ function mixes(tint: number): { tint: Mix; ink: Mix } {
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 function mix(a: string, b: string, pct: number): string {
 	const [x, y] = [hex(a), hex(b)];
-	return '#' + x.map((v, i) => Math.round((v * pct + y[i] * (100 - pct)) / 100).toString(16).padStart(2, '0')).join('');
+	return (
+		'#' +
+		x
+			.map((v, i) =>
+				Math.round((v * pct + y[i] * (100 - pct)) / 100)
+					.toString(16)
+					.padStart(2, '0')
+			)
+			.join('')
+	);
 }
 
 describe.each(BUILTIN_THEMES.map((theme) => ({ id: theme.id, theme })))('$id', ({ theme }) => {

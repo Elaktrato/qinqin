@@ -38,7 +38,13 @@
 		{:else}
 			<ul data-testid="admin-scoped-dictionaries">
 				{#each list as d (d.id)}
-					<li><Row label={d.name} sub={`${owner(d)} · ${languageLabel(d.language)} · ${formatDate(d.updatedAt)}`} value={formatSize(d.bytes)} /></li>
+					<li>
+						<Row
+							label={d.name}
+							sub={`${owner(d)} · ${languageLabel(d.language)} · ${formatDate(d.updatedAt)}`}
+							value={formatSize(d.bytes)}
+						/>
+					</li>
 				{/each}
 			</ul>
 		{/if}

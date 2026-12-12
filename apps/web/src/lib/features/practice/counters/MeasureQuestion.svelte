@@ -22,9 +22,13 @@
 	const chinese = $derived(noun.language !== 'ja');
 	const lang = $derived(studyLang(noun.language));
 	const nounReading = $derived(
-		chinese ? (roman.shown(noun.readings)[0]?.value ?? '') : (noun.readings.find((r) => r.type === 'kana' && r.value !== noun.written)?.value ?? '')
+		chinese
+			? (roman.shown(noun.readings)[0]?.value ?? '')
+			: (noun.readings.find((r) => r.type === 'kana' && r.value !== noun.written)?.value ?? '')
 	);
-	const nounRomaji = $derived(!chinese && roman.shows('romaji') ? (noun.readings.find((r) => r.type === 'romaji')?.value ?? '') : '');
+	const nounRomaji = $derived(
+		!chinese && roman.shows('romaji') ? (noun.readings.find((r) => r.type === 'romaji')?.value ?? '') : ''
+	);
 	const right = $derived(noun.measures[0]);
 
 	let typed = $state('');
@@ -135,11 +139,15 @@
 		/>
 		{#if !answered}
 			<div class="actions">
-				<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>{t('practice.counters.check')}</Button>
+				<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>
+					{t('practice.counters.check')}
+				</Button>
 				<Button onclick={() => (choosing = true)}>{t('practice.counters.showChoices')}</Button>
 			</div>
 		{/if}
-		<p class="problem">{#if problem}<span role="alert">{problem}</span>{/if}</p>
+		<p class="problem">
+			{#if problem}<span role="alert">{problem}</span>{/if}
+		</p>
 	</div>
 {/if}
 
@@ -154,9 +162,11 @@
 		{:else}
 			{t('practice.counters.right', { answer: answerText })}
 		{/if}
-		{#if chinese}<span lang={lang}>{phraseOf(noun)}</span>{/if}
+		{#if chinese}<span {lang}>{phraseOf(noun)}</span>{/if}
 		{#if !chinese && right.counts}<span>{t('practice.counters.counts', { counts: right.counts })}</span>{/if}
-		{#if also.length > 0}<span>{t('practice.counters.alsoRight', { list: also.join(t('practice.counters.listSeparator')) })}</span>{/if}
+		{#if also.length > 0}<span>
+				{t('practice.counters.alsoRight', { list: also.join(t('practice.counters.listSeparator')) })}
+			</span>{/if}
 	</p>
 {/if}
 

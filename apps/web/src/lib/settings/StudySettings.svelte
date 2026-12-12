@@ -19,16 +19,9 @@
 	} from '#lib/studycore/vacation.ts';
 	import { onContextStale } from '#lib/studycore/currentContext.ts';
 	import { workspaceDisplay } from '#lib/languages/index.ts';
-	import {
-		describePeriod,
-		errorText,
-		periodStatus,
-		reviewedTodayIn,
-		startNowNote
-	} from './vacationForm';
+	import { describePeriod, errorText, periodStatus, reviewedTodayIn, startNowNote } from './vacationForm';
 	import { Button, Field, InlineChoice, Row, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
-
 
 	const session = useSession();
 
@@ -249,7 +242,13 @@
 				onchange={(v) => (startMode = v === 'date' ? 'date' : 'now')}
 			/>
 			{#if startMode === 'date'}
-				<Field label={t('settings.vacation.startDate')} type="date" min={today} bind:value={startDate} required />
+				<Field
+					label={t('settings.vacation.startDate')}
+					type="date"
+					min={today}
+					bind:value={startDate}
+					required
+				/>
 			{/if}
 			<InlineChoice
 				label={t('settings.vacation.end')}
@@ -280,14 +279,18 @@
 			/>
 			{#if scopeMode === 'chosen'}
 				{#each named as space (space.id)}
-					<SwitchRow label={space.name} checked={chosen.includes(space.id)} onchange={() => toggle(space.id)} />
+					<SwitchRow
+						label={space.name}
+						checked={chosen.includes(space.id)}
+						onchange={() => toggle(space.id)}
+					/>
 				{/each}
 			{/if}
 		</Section>
 
-		<Button type="submit" variant="primary" wide disabled={busy}
-			>{startMode === 'now' ? t('settings.vacation.startSubmit') : t('settings.vacation.schedule')}</Button
-		>
+		<Button type="submit" variant="primary" wide disabled={busy}>
+			{startMode === 'now' ? t('settings.vacation.startSubmit') : t('settings.vacation.schedule')}
+		</Button>
 	</form>
 
 	{#if error}
@@ -305,7 +308,9 @@
 					<li>
 						<Row
 							label={describePeriod(period, today, named)}
-							value={status === 'active' ? t('settings.vacation.active') : t('settings.vacation.scheduled')}
+							value={status === 'active'
+								? t('settings.vacation.active')
+								: t('settings.vacation.scheduled')}
 							tone={status === 'active' ? 'accent' : 'muted'}
 						>
 							{#snippet trail()}
@@ -313,17 +318,25 @@
 									<Button
 										variant="plain"
 										disabled={busy}
-										aria-label={t('settings.vacation.endNowLabel', { period: describePeriod(period, today, named) })}
-										onclick={() => void run(() => planEndEarly(period, today))}>{t('settings.vacation.endNow')}</Button
+										aria-label={t('settings.vacation.endNowLabel', {
+											period: describePeriod(period, today, named)
+										})}
+										onclick={() => void run(() => planEndEarly(period, today))}
 									>
+										{t('settings.vacation.endNow')}
+									</Button>
 								{:else}
 									<Button
 										variant="plain"
 										tone="danger"
 										disabled={busy}
-										aria-label={t('settings.vacation.cancelLabel', { period: describePeriod(period, today, named) })}
-										onclick={() => void run(() => planCancel(period, today))}>{t('common.action.cancel')}</Button
+										aria-label={t('settings.vacation.cancelLabel', {
+											period: describePeriod(period, today, named)
+										})}
+										onclick={() => void run(() => planCancel(period, today))}
 									>
+										{t('common.action.cancel')}
+									</Button>
 								{/if}
 							{/snippet}
 						</Row>

@@ -63,8 +63,12 @@
 					<td colspan={row.label === null ? 2 : 1}>
 						{#each row.values as value, index (index)}
 							{#if index > 0}<span class="sep" aria-hidden="true">{' | '}</span>{/if}
-							{#if emphasis}<strong class="fa-reading" lang={row.lang}><ToneText type={row.type} {value} /></strong>
-							{:else}<span class="fa-reading" lang={row.lang}><ToneText type={row.type} {value} /></span>{/if}
+							{#if emphasis}<strong class="fa-reading" lang={row.lang}>
+									<ToneText type={row.type} {value} />
+								</strong>
+							{:else}<span class="fa-reading" lang={row.lang}>
+									<ToneText type={row.type} {value} />
+								</span>{/if}
 						{/each}
 					</td>
 				</tr>

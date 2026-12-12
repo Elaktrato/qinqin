@@ -98,8 +98,21 @@ describe('DailyGoalWidget', () => {
 			view({
 				others: [
 					{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4, fraction: 0.4 }) },
-					{ id: 'c', day: today({ metric: 'flashcards:studyTime', target: 5, amount: 6, fraction: 1, status: 'met' }) },
-					{ id: 'd', day: today({ metric: 'activity:pomodoro', target: 3, amount: 0, fraction: 0, status: 'none', unavailable: true }) }
+					{
+						id: 'c',
+						day: today({ metric: 'flashcards:studyTime', target: 5, amount: 6, fraction: 1, status: 'met' })
+					},
+					{
+						id: 'd',
+						day: today({
+							metric: 'activity:pomodoro',
+							target: 3,
+							amount: 0,
+							fraction: 0,
+							status: 'none',
+							unavailable: true
+						})
+					}
 				]
 			})
 		);
@@ -118,7 +131,11 @@ describe('DailyGoalWidget', () => {
 
 	it('shows the other goals when there is no main goal today', async () => {
 		vi.mocked(loadGoalStatus).mockResolvedValue(
-			view({ today: NONE, streak: null, others: [{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4 }) }] })
+			view({
+				today: NONE,
+				streak: null,
+				others: [{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4 }) }]
+			})
 		);
 		render(DailyGoalWidget, { context: ctx.context });
 		expect(await screen.findByText('4 of 10 new cards today')).toBeTruthy();
@@ -135,7 +152,10 @@ describe('DailyGoalWidget', () => {
 
 	it('shows the paused text on vacation', async () => {
 		vi.mocked(loadGoalStatus).mockResolvedValue(
-			view({ today: today({ status: 'vacation', fraction: 0 }), streak: { current: 4, todayMet: true, capped: false } })
+			view({
+				today: today({ status: 'vacation', fraction: 0 }),
+				streak: { current: 4, todayMet: true, capped: false }
+			})
 		);
 		render(DailyGoalWidget, { context: ctx.context });
 		expect(await screen.findByText('On vacation — goal paused')).toBeTruthy();
@@ -176,7 +196,9 @@ describe('DailyGoalWidget', () => {
 		await screen.findByRole('link', { name: 'Set a daily goal' });
 		const calls = vi.mocked(loadGoalStatus).mock.calls.length;
 		vi.mocked(loadGoalStatus).mockResolvedValue(
-			view({ others: [{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4, fraction: 0.4 }) }] })
+			view({
+				others: [{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4, fraction: 0.4 }) }]
+			})
 		);
 		ctx.session.study.cache.markStale(2);
 		await tick();

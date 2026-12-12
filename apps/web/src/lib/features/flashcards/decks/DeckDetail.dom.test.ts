@@ -66,7 +66,15 @@ const reverse1: StudyCard = {
 };
 
 function base(id: number, written: string, value: string, plain: string): EntryBase {
-	return { id, language: 'zh', kind: 'word', written, readings: [{ type: 'pinyin', value, plain, ord: 0 }], attrs: {}, radicalId: null };
+	return {
+		id,
+		language: 'zh',
+		kind: 'word',
+		written,
+		readings: [{ type: 'pinyin', value, plain, ord: 0 }],
+		attrs: {},
+		radicalId: null
+	};
 }
 const BASES = new Map([
 	[1, base(1, '好', 'hǎo', 'hao3')],
@@ -83,10 +91,14 @@ function install(): void {
 		decks: [verbs, nouns],
 		cards: structuredClone(cards),
 		reviews: [],
-		merged: 0, grammarRuns: [], courseEvents: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: [],
 		deckSettings: settings as never
 	}));
-	vi.mocked(loadEntryBases).mockImplementation(async (_study, ids) => new Map(ids.filter((id) => BASES.has(id)).map((id) => [id, BASES.get(id)!])));
+	vi.mocked(loadEntryBases).mockImplementation(
+		async (_study, ids) => new Map(ids.filter((id) => BASES.has(id)).map((id) => [id, BASES.get(id)!]))
+	);
 	vi.mocked(deleteCards).mockImplementation(async (_study, _ws, ids) => {
 		const entries = new Set(cards.filter((c) => ids.includes(c.id)).map((c) => c.entryId));
 		const removed = cards.filter((c) => entries.has(c.entryId));
@@ -151,12 +163,18 @@ describe('one deck (#360, DeckMine board)', () => {
 		await open();
 		expect(primaryActions(document.body)).toEqual([screen.getByRole('button', { name: 'Study this deck' })]);
 		expect(document.querySelector('.page-head .sub')?.textContent).toBe('3 words · 4 cards · 0 due now');
-		expect(screen.getByRole('link', { name: 'Settings' }).getAttribute('href')).toBe('/flashcards/deck/d1/settings');
+		expect(screen.getByRole('link', { name: 'Settings' }).getAttribute('href')).toBe(
+			'/flashcards/deck/d1/settings'
+		);
 		expect(screen.getByRole('button', { name: 'Export this deck' })).toBeTruthy();
 		expect(screen.getByRole('region', { name: 'Verbs numbers' }).textContent).toContain('3');
 		await fireEvent.click(screen.getByRole('button', { name: 'Study this deck' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({ mode: 'decks', deckIds: ['d1'], from: location.pathname });
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({
+			mode: 'decks',
+			deckIds: ['d1'],
+			from: location.pathname
+		});
 	});
 
 	it('loads the history and the bases once per view', async () => {
@@ -166,7 +184,7 @@ describe('one deck (#360, DeckMine board)', () => {
 		expect(loadEntryBases).toHaveBeenCalledTimes(1);
 	});
 
-	it('word rows: a stage mark, the reading, its kinds of card and when it is due; each opens the word\'s cards', async () => {
+	it("word rows: a stage mark, the reading, its kinds of card and when it is due; each opens the word's cards", async () => {
 		await open();
 		await waitFor(() => expect(rowOf(1).textContent).toContain('hǎo'));
 		const link = within(rowOf(1)).getByRole('link');
@@ -185,7 +203,10 @@ describe('one deck (#360, DeckMine board)', () => {
 	});
 
 	it('the tabs All, Due, New and Suspended; kind and order in the filters sheet', async () => {
-		cards = [...cards.slice(0, 3), vocab(3, '你', { suspended: { at: '2026-01-05T00:00:00Z', reason: 'manual' } } as Partial<StudyCard>)];
+		cards = [
+			...cards.slice(0, 3),
+			vocab(3, '你', { suspended: { at: '2026-01-05T00:00:00Z', reason: 'manual' } } as Partial<StudyCard>)
+		];
 		install();
 		await open();
 		await fireEvent.click(screen.getByRole('tab', { name: 'Suspended' }));
@@ -203,7 +224,11 @@ describe('one deck (#360, DeckMine board)', () => {
 	});
 
 	it('renders 100 rows at a time', async () => {
-		cards = Array.from({ length: 130 }, (_, i) => vocab(i + 1, `字${i + 1}`, { createdAt: `2026-01-01T00:00:${String(i % 60).padStart(2, '0')}.${String(i).padStart(3, '0')}Z` }));
+		cards = Array.from({ length: 130 }, (_, i) =>
+			vocab(i + 1, `字${i + 1}`, {
+				createdAt: `2026-01-01T00:00:${String(i % 60).padStart(2, '0')}.${String(i).padStart(3, '0')}Z`
+			})
+		);
 		render(DeckDetail, { props: { deckId: 'd1' }, context: ctx.context });
 		await screen.findByRole('button', { name: 'Show 30 more' });
 		expect(wordRows()).toHaveLength(100);
@@ -215,13 +240,20 @@ describe('one deck (#360, DeckMine board)', () => {
 	it('shows where a copied deck came from', async () => {
 		vi.mocked(loadStudyHistory).mockImplementation(async () => ({
 			decks: [
-				{ id: 'cp', name: 'My HSK', createdAt: '2026-01-01T00:00:00.000Z', source: { type: 'level', packId: 'hsk-words', level: 'HSK 1' } },
+				{
+					id: 'cp',
+					name: 'My HSK',
+					createdAt: '2026-01-01T00:00:00.000Z',
+					source: { type: 'level', packId: 'hsk-words', level: 'HSK 1' }
+				},
 				verbs,
 				nouns
 			],
 			cards: structuredClone(cards).map((c) => ({ ...c, deckIds: ['cp'] })),
 			reviews: [],
-			merged: 0, grammarRuns: [], courseEvents: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
 			deckSettings: settings as never
 		}));
 		render(DeckDetail, { props: { deckId: 'cp' }, context: ctx.context });
@@ -242,7 +274,11 @@ describe('select mode (#360, DeckSelect board)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'All 3' }));
 		expect(screen.getByRole('heading', { level: 1, name: '3 selected' })).toBeTruthy();
 		const bar = screen.getByRole('toolbar', { name: '3 selected' });
-		expect([...bar.querySelectorAll('button')].map((b) => b.textContent?.trim())).toEqual(['Move', 'Suspend', 'Delete']);
+		expect([...bar.querySelectorAll('button')].map((b) => b.textContent?.trim())).toEqual([
+			'Move',
+			'Suspend',
+			'Delete'
+		]);
 		await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
 		expect(screen.queryByRole('toolbar')).toBeNull();
 	});
@@ -267,7 +303,14 @@ describe('select mode (#360, DeckSelect board)', () => {
 	});
 
 	it('a word-less row acts on all its remaining cards when deleted or moved', async () => {
-		const stray = (kind: 'reverse' | 'cloze'): StudyCard => ({ id: `c-${kind}-9`, kind, entryId: 9, written: '走', deckIds: ['d1'], createdAt: '2026-01-09T00:00:00.000Z' });
+		const stray = (kind: 'reverse' | 'cloze'): StudyCard => ({
+			id: `c-${kind}-9`,
+			kind,
+			entryId: 9,
+			written: '走',
+			deckIds: ['d1'],
+			createdAt: '2026-01-09T00:00:00.000Z'
+		});
 		cards = [...cards, stray('reverse'), stray('cloze')];
 		await open();
 		await selectMode();
@@ -276,13 +319,17 @@ describe('select mode (#360, DeckSelect board)', () => {
 		const sheet = await screen.findByRole('dialog');
 		await fireEvent.click(within(sheet).getByRole('radio', { name: 'Nouns' }));
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Move 1 word' }));
-		await waitFor(() => expect(moveCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9'], 'd2'));
+		await waitFor(() =>
+			expect(moveCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9'], 'd2')
+		);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Undo' }));
 		await waitFor(() => expect(document.querySelector('li[data-entry="9"]')).not.toBeNull());
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 走' }));
 		await fireEvent.click(within(screen.getByRole('toolbar')).getByRole('button', { name: 'Delete' }));
 		await fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Delete 1 word' }));
-		await waitFor(() => expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9']));
+		await waitFor(() =>
+			expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9'])
+		);
 	});
 
 	it('deletes after a confirmation and undoes it', async () => {
@@ -346,7 +393,9 @@ describe('DeckDetail daily limits and vacation', () => {
 			decks: [verbs, nouns],
 			cards: structuredClone(cards),
 			reviews: [],
-			merged: 0, grammarRuns: [], courseEvents: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
 			deckSettings: settings as never,
 			limits: { workspace: { new: 2 }, decks: {} }
 		}));
@@ -360,9 +409,21 @@ describe('DeckDetail daily limits and vacation', () => {
 			decks: [verbs, nouns],
 			cards: structuredClone(cards),
 			reviews: [],
-			merged: 0, grammarRuns: [], courseEvents: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
 			deckSettings: settings as never,
-			vacations: [{ version: 1, id: 'V', start: today, end: null, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
+			vacations: [
+				{
+					version: 1,
+					id: 'V',
+					start: today,
+					end: null,
+					scope: 'all',
+					createdDay: today,
+					createdAt: `${today}T00:00:00Z`
+				}
+			]
 		}));
 		await open();
 		const sub = document.querySelector('.page-head .sub') as HTMLElement;
@@ -377,7 +438,13 @@ describe('DeckDetail Study and the saved setup (review)', () => {
 		let loaded = false;
 		let release!: () => void;
 		const gate = new Promise<void>((r) => (release = r));
-		vi.spyOn(ctx.session.setups, 'of').mockImplementation(() => ({ setup: loaded ? synced : defaultSetup(), raw: null, loaded, known: loaded, saveError: null }));
+		vi.spyOn(ctx.session.setups, 'of').mockImplementation(() => ({
+			setup: loaded ? synced : defaultSetup(),
+			raw: null,
+			loaded,
+			known: loaded,
+			saveError: null
+		}));
 		const refresh = vi.spyOn(ctx.session.setups, 'refresh').mockImplementation(async () => {
 			await gate;
 			loaded = true;
@@ -388,7 +455,10 @@ describe('DeckDetail Study and the saved setup (review)', () => {
 		expect(goto).not.toHaveBeenCalledWith('/study/session');
 		release();
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({ newLimit: 7, reviewLimit: 33 });
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({
+			newLimit: 7,
+			reviewLimit: 33
+		});
 	});
 });
 
@@ -406,7 +476,9 @@ describe("a word's cards in a deck (#360, CardEdit board)", () => {
 		expect(reverse.checked).toBe(true);
 		await fireEvent.click(reverse);
 		await waitFor(() => expect(dropSiblingCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-1']));
-		await waitFor(() => expect((within(grid).getByRole('checkbox', { name: 'Reverse' }) as HTMLInputElement).checked).toBe(false));
+		await waitFor(() =>
+			expect((within(grid).getByRole('checkbox', { name: 'Reverse' }) as HTMLInputElement).checked).toBe(false)
+		);
 		await fireEvent.click(within(grid).getByRole('checkbox', { name: 'Reverse' }));
 		await waitFor(() => expect(unskipKind).toHaveBeenCalledWith(expect.anything(), 1, 1, 'reverse'));
 	});
@@ -419,7 +491,17 @@ describe("a word's cards in a deck (#360, CardEdit board)", () => {
 	});
 
 	it("lists the word's Read the sentence cards (#184) and removes them without the word", async () => {
-		cards = [...cards, { id: 'c-read-2', kind: 'read', entryId: 2, sentenceId: 9, deckIds: ['d1'], createdAt: '2026-01-05T00:00:00.000Z' }];
+		cards = [
+			...cards,
+			{
+				id: 'c-read-2',
+				kind: 'read',
+				entryId: 2,
+				sentenceId: 9,
+				deckIds: ['d1'],
+				createdAt: '2026-01-05T00:00:00.000Z'
+			}
+		];
 		install();
 		await openWord(2);
 		expect(screen.getByText('1 Read the sentence card')).toBeTruthy();

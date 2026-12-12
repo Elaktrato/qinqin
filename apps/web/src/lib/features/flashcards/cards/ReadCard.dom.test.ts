@@ -26,13 +26,47 @@ const sentence: Sentence = {
 	translation: '',
 	source: { kind: 'book', bookId: 3, title: 'Sample book', chapter: 0, paragraph: 2, start: 3, end: 5 }
 };
-const entry = { id: 7, language: 'zh', kind: 'word', written: '学习', readings: [], badges: [], variants: [], sentences: [sentence], senses: [] } as unknown as Entry;
+const entry = {
+	id: 7,
+	language: 'zh',
+	kind: 'word',
+	written: '学习',
+	readings: [],
+	badges: [],
+	variants: [],
+	sentences: [sentence],
+	senses: []
+} as unknown as Entry;
 const item: FlowItem = { cardId: 'c-read-7', kind: 'read', entryId: 7, virtual: false, card: null };
 const known = { scores: new Map([[10, 95]]), carded: new Set([10, 11]), marks: new Set<number>() };
 const matches: SegmentMatch[] = [
-	{ surface: '我', start: 0, end: 1, lemma: '我', reason: '', entries: [{ id: 10, kind: 'word' }], reading: { type: 'pinyin', value: 'wǒ' } },
-	{ surface: '喜欢', start: 1, end: 3, lemma: '喜欢', reason: '', entries: [{ id: 11, kind: 'word' }], reading: { type: 'pinyin', value: 'xǐhuan' } },
-	{ surface: '学习', start: 3, end: 5, lemma: '学习', reason: '', entries: [{ id: 7, kind: 'word' }], reading: { type: 'pinyin', value: 'xuéxí' } }
+	{
+		surface: '我',
+		start: 0,
+		end: 1,
+		lemma: '我',
+		reason: '',
+		entries: [{ id: 10, kind: 'word' }],
+		reading: { type: 'pinyin', value: 'wǒ' }
+	},
+	{
+		surface: '喜欢',
+		start: 1,
+		end: 3,
+		lemma: '喜欢',
+		reason: '',
+		entries: [{ id: 11, kind: 'word' }],
+		reading: { type: 'pinyin', value: 'xǐhuan' }
+	},
+	{
+		surface: '学习',
+		start: 3,
+		end: 5,
+		lemma: '学习',
+		reason: '',
+		entries: [{ id: 7, kind: 'word' }],
+		reading: { type: 'pinyin', value: 'xuéxí' }
+	}
 ];
 
 beforeEach(() => {
@@ -90,7 +124,11 @@ describe('ReadCard (#184)', () => {
 		expect(onTranslated).toHaveBeenCalledWith(expect.objectContaining({ translation: 'I like studying.' }));
 		expect(screen.queryByText('Translated by AI')).toBeNull();
 
-		vi.mocked(translateSentenceWithAI).mockResolvedValue({ ...sentence, translation: 'I love to study.', translationAi: { provider: 'anthropic', model: 'm' } });
+		vi.mocked(translateSentenceWithAI).mockResolvedValue({
+			...sentence,
+			translation: 'I love to study.',
+			translationAi: { provider: 'anthropic', model: 'm' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Translate with AI' }));
 		await waitFor(() => expect(screen.getByText('I love to study.')).toBeTruthy());
 		expect(screen.getByText('Translated by AI')).toBeTruthy();

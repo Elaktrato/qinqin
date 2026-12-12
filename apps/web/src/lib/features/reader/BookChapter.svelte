@@ -17,19 +17,35 @@
 		chapter,
 		content,
 		chapterTitleId
-	}: { reader: BookReader; id: number; chapter: number; content: { n: number; data: Chapter }; chapterTitleId: string } = $props();
+	}: {
+		reader: BookReader;
+		id: number;
+		chapter: number;
+		content: { n: number; data: Chapter };
+		chapterTitleId: string;
+	} = $props();
 </script>
 
 {#snippet chapterNav()}
 	{#if reader.chapterCount > 1}
 		<nav class="chapters" aria-label={t('reader.book.chaptersEnd')}>
 			{#if chapter > 0}
-				<IconButton href={bookHref(id, chapter - 1)} label={t('reader.book.previousChapter')} icon="back" placement="above" />
+				<IconButton
+					href={bookHref(id, chapter - 1)}
+					label={t('reader.book.previousChapter')}
+					icon="back"
+					placement="above"
+				/>
 			{/if}
 			{#if chapter < reader.chapterCount - 1}
-				<span class="next"
-					><IconButton href={bookHref(id, chapter + 1)} label={t('reader.book.nextChapter')} icon="forward" placement="above" /></span
-				>
+				<span class="next">
+					<IconButton
+						href={bookHref(id, chapter + 1)}
+						label={t('reader.book.nextChapter')}
+						icon="forward"
+						placement="above"
+					/>
+				</span>
 			{/if}
 		</nav>
 	{/if}
@@ -67,7 +83,10 @@
 		vertical={reader.display.vertical}
 		bind:container={reader.container}
 	/>
-	<ReadingRuler column={reader.container} enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler} />
+	<ReadingRuler
+		column={reader.container}
+		enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler}
+	/>
 </article>
 {@render chapterNav()}
 {#if reader.display.vertical && reader.lookup.info !== null}

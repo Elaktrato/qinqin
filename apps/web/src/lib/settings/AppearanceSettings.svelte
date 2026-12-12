@@ -38,7 +38,13 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { fallbackTheme } from '#lib/theme/fallback.ts';
 	import { type ThemeStore } from '#lib/theme/store.svelte.ts';
-	import { HANZI_SAMPLES, READING_SAMPLE, hasPackFace, type HanziScript, type InstalledFaces } from '#lib/fonts/hanzi.ts';
+	import {
+		HANZI_SAMPLES,
+		READING_SAMPLE,
+		hasPackFace,
+		type HanziScript,
+		type InstalledFaces
+	} from '#lib/fonts/hanzi.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
 	import { ActionPair, Button, InlineChoice, Row, Section, SwitchRow } from '#lib/ui/index.ts';
@@ -225,19 +231,23 @@
 						<legend class="visually-hidden">{t(SLOT_LABELS[slot])}</legend>
 						{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.own ? 'own' : `family:${group.family}`)}
 							<div class="group">
-								<span class="group-label" aria-hidden="true">{group.own ? t('settings.appearance.ownThemes') : group.family || t('settings.appearance.noFamily')}</span>
+								<span class="group-label" aria-hidden="true">
+									{group.own
+										? t('settings.appearance.ownThemes')
+										: group.family || t('settings.appearance.noFamily')}
+								</span>
 								{#each group.themes as theme (theme.id)}
-									<label class="chip"
-										><input
+									<label class="chip">
+										<input
 											type="radio"
 											name="appearance-theme-{slot}"
 											value={theme.id}
 											checked={resolved[slot].theme === theme.id}
 											onchange={() => pickTheme(slot, theme.id)}
-										/><span class="swatch" aria-hidden="true" style:background={theme.colors.panel}
-											><i style:background={theme.accents[theme.defaultAccent]}></i></span
-										><span>{theme.name}</span></label
-									>
+										/><span class="swatch" aria-hidden="true" style:background={theme.colors.panel}>
+											<i style:background={theme.accents[theme.defaultAccent]}></i>
+										</span><span>{theme.name}</span>
+									</label>
 								{/each}
 							</div>
 						{/each}
@@ -246,16 +256,16 @@
 					<fieldset class="accents">
 						<legend>{t('settings.appearance.accent.legend', { slot: t(SLOT_LABELS[slot]) })}</legend>
 						{#each accentOptions(slotTheme(slot)) as option (option.key)}
-							<label class="accent" title={option.key}
-								><input
+							<label class="accent" title={option.key}>
+								<input
 									type="radio"
 									name="appearance-accent-{slot}"
 									value={option.key}
 									aria-label={t('settings.appearance.accent.option', { name: option.key })}
 									checked={resolved[slot].accent === option.key}
 									onchange={() => pickAccent(slot, option.key)}
-								/><span class="dot" aria-hidden="true" style:background={option.color}></span></label
-							>
+								/><span class="dot" aria-hidden="true" style:background={option.color}></span>
+							</label>
 						{/each}
 					</fieldset>
 				</Section>
@@ -318,13 +328,19 @@
 		<InlineChoice
 			label={t('settings.appearance.uiSize.legend')}
 			value={String(draft.uiSize)}
-			options={UI_SIZES.map((size) => ({ value: String(size), label: t('settings.appearance.size.percent', { percent: size }) }))}
+			options={UI_SIZES.map((size) => ({
+				value: String(size),
+				label: t('settings.appearance.size.percent', { percent: size })
+			}))}
 			onchange={(v) => update({ ...draft, uiSize: Number(v) as Appearance['uiSize'] }, editing)}
 		/>
 		<InlineChoice
 			label={t('settings.appearance.studySize.legend')}
 			value={String(draft.studySize)}
-			options={STUDY_SIZES.map((size) => ({ value: String(size), label: t('settings.appearance.size.percent', { percent: size }) }))}
+			options={STUDY_SIZES.map((size) => ({
+				value: String(size),
+				label: t('settings.appearance.size.percent', { percent: size })
+			}))}
 			onchange={(v) => update({ ...draft, studySize: Number(v) as Appearance['studySize'] }, editing)}
 		/>
 		<p class="hint" id="appearance-study-size-hint">{t('settings.appearance.studySize.hint')}</p>
@@ -379,21 +395,25 @@
 			<p>{t('settings.appearance.preview.text')}</p>
 			<p class="muted">{t('settings.appearance.preview.muted')}</p>
 			<p class="hanzi">
-				{#each HANZI_SAMPLES as sample (sample.script)}<span lang={SAMPLE_LANG[sample.script]}>{sample.text}</span>{/each}
+				{#each HANZI_SAMPLES as sample (sample.script)}<span lang={SAMPLE_LANG[sample.script]}>
+						{sample.text}
+					</span>{/each}
 			</p>
 			<!-- The reading settings (#234) at work: study text at the study size and line spacing, its romanisation
 			     and a translation in the Latin font and spacing. -->
 			<div class="study-sample">
 				<p lang={SAMPLE_LANG.Hans}>{READING_SAMPLE.text}</p>
-				{#if roman.shows('pinyin')}<p lang={readingLang('pinyin', READING_SAMPLE.lang)} class="roman">{READING_SAMPLE.pinyin}</p>{/if}
+				{#if roman.shows('pinyin')}<p lang={readingLang('pinyin', READING_SAMPLE.lang)} class="roman">
+						{READING_SAMPLE.pinyin}
+					</p>{/if}
 				<p class="translation">{t('settings.appearance.preview.translation')}</p>
 			</div>
 			<p class="reading">
-				<Msg key="settings.appearance.preview.reading"
-					>{#snippet fresh(text: string)}<span class="w-new w-end">{text}</span>{/snippet}{#snippet learning(
+				<Msg key="settings.appearance.preview.reading">
+					{#snippet fresh(text: string)}<span class="w-new w-end">{text}</span>{/snippet}{#snippet learning(
 						text: string
-					)}<span class="w-learning w-end">{text}</span>{/snippet}</Msg
-				>
+					)}<span class="w-learning w-end">{text}</span>{/snippet}
+				</Msg>
 			</p>
 			<div class="row">
 				<span class="primary">{t('settings.appearance.preview.action')}</span>
@@ -408,7 +428,7 @@
 	{#if !store.rowLoaded}
 		<p class="hint">{t('settings.appearance.notLoaded')}</p>
 	{/if}
-	<Button variant="primary" wide busy={busy} disabled={!dirty || !store.rowLoaded} onclick={save}>
+	<Button variant="primary" wide {busy} disabled={!dirty || !store.rowLoaded} onclick={save}>
 		{busy ? t('settings.appearance.saving') : t('settings.appearance.save')}
 	</Button>
 	<!-- Always in the DOM, so the save and discard results are announced. -->

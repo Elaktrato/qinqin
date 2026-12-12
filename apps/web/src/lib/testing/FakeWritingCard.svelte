@@ -3,7 +3,10 @@
 	// (its pad loads the first character's strokes then), and has the one button that finishes the card.
 	import { untrack } from 'svelte';
 
-	let { chars, onDone }: { chars: string[]; onDone: (result: { suggested: number; meta: Record<string, unknown> }) => void } & Record<
+	let {
+		chars,
+		onDone
+	}: { chars: string[]; onDone: (result: { suggested: number; meta: Record<string, unknown> }) => void } & Record<
 		string,
 		unknown
 	> = $props();

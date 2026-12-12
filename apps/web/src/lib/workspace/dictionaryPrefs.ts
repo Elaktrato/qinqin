@@ -25,7 +25,8 @@ export interface DictionaryPrefs {
 function ids(raw: unknown): number[] {
 	if (!Array.isArray(raw)) return [];
 	const out: number[] = [];
-	for (const id of raw) if (typeof id === 'number' && Number.isSafeInteger(id) && id > 0 && !out.includes(id)) out.push(id);
+	for (const id of raw)
+		if (typeof id === 'number' && Number.isSafeInteger(id) && id > 0 && !out.includes(id)) out.push(id);
 	return out;
 }
 
@@ -44,7 +45,11 @@ function names(raw: unknown): Map<number, string> {
 /** dictionaryPrefs reads a workspace's three keys (anything malformed reads as not set). */
 export function dictionaryPrefs(ws: Workspace | null | undefined): DictionaryPrefs {
 	const s = ws?.settings ?? {};
-	return { order: ids(s[DICTIONARY_ORDER_KEY]), names: names(s[DICTIONARY_NAMES_KEY]), lookupHidden: new Set(ids(s[LOOKUP_HIDDEN_KEY])) };
+	return {
+		order: ids(s[DICTIONARY_ORDER_KEY]),
+		names: names(s[DICTIONARY_NAMES_KEY]),
+		lookupHidden: new Set(ids(s[LOOKUP_HIDDEN_KEY]))
+	};
 }
 
 /** dictionaryLabel: one's own name for a dictionary, else the pack's. */
@@ -59,7 +64,10 @@ export function dictionaryNamePatch(id: number, value: string): Record<string, u
 }
 
 /** orderByDictionary: the items of the order's dictionaries first, the rest after, each part in its given order. */
-export function orderByDictionary<T extends { dictionaryId: number }>(items: readonly T[], order: readonly number[]): T[] {
+export function orderByDictionary<T extends { dictionaryId: number }>(
+	items: readonly T[],
+	order: readonly number[]
+): T[] {
 	if (order.length === 0) return [...items];
 	const rank = (item: T) => {
 		const i = order.indexOf(item.dictionaryId);
@@ -82,7 +90,12 @@ export function rankDictionaries<T extends { id: number }>(dictionaries: readonl
  * moveDictionaryTo: the order to write with `id` at `index` (clamped) among the dictionaries shown; stored ids of
  * dictionaries not shown (another language's, an uninstalled one) stay after them, so a reinstall keeps its place.
  */
-export function moveDictionaryTo(dictionaries: readonly { id: number }[], order: readonly number[], id: number, index: number): number[] {
+export function moveDictionaryTo(
+	dictionaries: readonly { id: number }[],
+	order: readonly number[],
+	id: number,
+	index: number
+): number[] {
 	const shown = rankDictionaries(dictionaries, order).map((d) => d.id);
 	const from = shown.indexOf(id);
 	if (from >= 0) {
@@ -92,7 +105,10 @@ export function moveDictionaryTo(dictionaries: readonly { id: number }[], order:
 	return [...shown, ...ids(order).filter((other) => !shown.includes(other))];
 }
 
-function renamed<T extends { dictionaryId: number; dictionaryName: string }>(items: readonly T[], prefs: DictionaryPrefs): T[] {
+function renamed<T extends { dictionaryId: number; dictionaryName: string }>(
+	items: readonly T[],
+	prefs: DictionaryPrefs
+): T[] {
 	return items.map((item) => {
 		const name = prefs.names.get(item.dictionaryId);
 		return name === undefined ? item : { ...item, dictionaryName: name };
@@ -100,7 +116,10 @@ function renamed<T extends { dictionaryId: number; dictionaryName: string }>(ite
 }
 
 /** entrySenses: the senses of the full entry, renamed and in the person's order. */
-export function entrySenses<T extends { dictionaryId: number; dictionaryName: string }>(senses: readonly T[], prefs: DictionaryPrefs): T[] {
+export function entrySenses<T extends { dictionaryId: number; dictionaryName: string }>(
+	senses: readonly T[],
+	prefs: DictionaryPrefs
+): T[] {
 	return orderByDictionary(renamed(senses, prefs), prefs.order);
 }
 
@@ -108,7 +127,10 @@ export function entrySenses<T extends { dictionaryId: number; dictionaryName: st
  * lookupSenses: the senses of a reader popup or hover lookup — as the entry's, without the dictionaries that are off
  * in the lookup; a lookup they would leave empty keeps them.
  */
-export function lookupSenses<T extends { dictionaryId: number; dictionaryName: string }>(senses: readonly T[], prefs: DictionaryPrefs): T[] {
+export function lookupSenses<T extends { dictionaryId: number; dictionaryName: string }>(
+	senses: readonly T[],
+	prefs: DictionaryPrefs
+): T[] {
 	const all = entrySenses(senses, prefs);
 	const kept = all.filter((s) => !prefs.lookupHidden.has(s.dictionaryId));
 	return kept.length > 0 ? kept : all;

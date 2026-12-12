@@ -68,7 +68,10 @@ describe('the Starter front of a Japanese word', () => {
 	});
 
 	it('the normal card (no front) shows the written word', () => {
-		render(CardHarness, { card: VocabCard, cardProps: { item, entry, revealed: false, onDone: vi.fn(), starter: { front: null, note: null } } });
+		render(CardHarness, {
+			card: VocabCard,
+			cardProps: { item, entry, revealed: false, onDone: vi.fn(), starter: { front: null, note: null } }
+		});
 		expect(screen.queryByTestId('starter-front')).toBeNull();
 		expect(document.querySelector('.fp-word')?.textContent?.trim()).toBe('林檎');
 	});
@@ -77,7 +80,13 @@ describe('the Starter front of a Japanese word', () => {
 		const front = starterFront('ja', 2, plain, entry);
 		render(CardHarness, {
 			card: VocabCard,
-			cardProps: { item, entry, revealed: false, onDone: vi.fn(), starter: { front, note: 'New: now with hiragana' } }
+			cardProps: {
+				item,
+				entry,
+				revealed: false,
+				onDone: vi.fn(),
+				starter: { front, note: 'New: now with hiragana' }
+			}
 		});
 		const note = screen.getByTestId('starter-note');
 		expect(note.getAttribute('role')).toBe('status');

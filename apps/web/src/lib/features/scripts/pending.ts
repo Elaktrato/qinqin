@@ -13,7 +13,14 @@ export const MAX_PENDING = 2000;
 function isEvent(value: unknown, workspaceId: number): value is StudyEventBody {
 	if (typeof value !== 'object' || value === null) return false;
 	const e = value as Record<string, unknown>;
-	return e.type === 'script' && typeof e.id === 'string' && typeof e.ts === 'string' && e.workspaceId === workspaceId && typeof e.payload === 'object' && e.payload !== null;
+	return (
+		e.type === 'script' &&
+		typeof e.id === 'string' &&
+		typeof e.ts === 'string' &&
+		e.workspaceId === workspaceId &&
+		typeof e.payload === 'object' &&
+		e.payload !== null
+	);
 }
 
 /** readPending: the waiting answers of a workspace; unreadable storage or junk is an empty list. */
@@ -74,14 +81,22 @@ const flushing = new Set<number>();
  * flushPending sends what waited from an earlier, offline round (the ids make a retry harmless) and removes what
  * the server took. One flush per workspace at a time; true when nothing is left waiting.
  */
-export async function flushPending(store: Store | null, workspaceId: number, post: (events: StudyEventBody[]) => Promise<unknown>): Promise<boolean> {
+export async function flushPending(
+	store: Store | null,
+	workspaceId: number,
+	post: (events: StudyEventBody[]) => Promise<unknown>
+): Promise<boolean> {
 	if (flushing.has(workspaceId)) return false;
 	const waiting = readPending(store, workspaceId);
 	if (waiting.length === 0) return true;
 	flushing.add(workspaceId);
 	try {
 		await post(waiting);
-		writePending(store, workspaceId, withoutSent(readPending(store, workspaceId), new Set(waiting.map((e) => e.id))));
+		writePending(
+			store,
+			workspaceId,
+			withoutSent(readPending(store, workspaceId), new Set(waiting.map((e) => e.id)))
+		);
 		return readPending(store, workspaceId).length === 0;
 	} catch {
 		return false; // Still offline: they stay.

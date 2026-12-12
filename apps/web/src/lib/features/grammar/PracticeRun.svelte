@@ -72,7 +72,9 @@
 	// ("Cannot read properties of undefined (reading 'e')"): SvelteKit's bare 500 page instead of the result.
 	let cut = $state<{ key: string; tokens: string[] } | null>(null);
 	const tokenKey = (ex: Exercise): string => `${attempt}:${index}:${ex.example.id}`;
-	const tokens = $derived(current !== null && current.kind === 'order' && cut?.key === tokenKey(current) ? cut.tokens : null);
+	const tokens = $derived(
+		current !== null && current.kind === 'order' && cut?.key === tokenKey(current) ? cut.tokens : null
+	);
 	$effect(() => {
 		const ex = current;
 		if (ex === null || ex.kind !== 'order') return;
@@ -142,7 +144,13 @@
 		);
 	});
 	const best = $derived(saved ?? bestBefore);
-	const headTitle = $derived(data === null ? t('grammar.title') : t('grammar.practice.title', { point: pointGlyph(data.lesson.title, data.lesson.summary).glyph ?? data.lesson.title }));
+	const headTitle = $derived(
+		data === null
+			? t('grammar.title')
+			: t('grammar.practice.title', {
+					point: pointGlyph(data.lesson.title, data.lesson.summary).glyph ?? data.lesson.title
+				})
+	);
 	const lessonHref = $derived(grammarHref({ view: 'lesson', pack, lesson: lessonId }));
 
 	const parts = $derived(
@@ -158,14 +166,24 @@
 	{:else if status === 'error'}
 		<StateNote kind="error" text={t('grammar.lesson.loadFailed')} />
 	{:else if status === 'missing' || data === null}
-		<StateNote kind="not-found" text={t('grammar.lesson.gone')} action={{ label: t('grammar.lesson.backToLessons'), href: grammarHref({ view: 'browse' }) }} />
+		<StateNote
+			kind="not-found"
+			text={t('grammar.lesson.gone')}
+			action={{ label: t('grammar.lesson.backToLessons'), href: grammarHref({ view: 'browse' }) }}
+		/>
 	{:else if finished}
 		<section class="done" aria-label={t('grammar.practice.result')}>
 			<ResultHead
 				level={2}
-				title={isLearned(score, exercises.length) ? t('grammar.practice.learnedTitle') : t('grammar.practice.doneTitle')}
+				title={isLearned(score, exercises.length)
+					? t('grammar.practice.learnedTitle')
+					: t('grammar.practice.doneTitle')}
 				line={saved ? t('grammar.practice.best', { best: saved.best, total: saved.total }) : undefined}
-				score={{ value: score, max: exercises.length, text: t('grammar.practice.score', { score, total: exercises.length }) }}
+				score={{
+					value: score,
+					max: exercises.length,
+					text: t('grammar.practice.score', { score, total: exercises.length })
+				}}
 			/>
 			<p class="score" role="status">{t('grammar.practice.score', { score, total: exercises.length })}</p>
 			{#if isLearned(score, exercises.length)}
@@ -176,7 +194,9 @@
 			{/if}
 			<div class="actions">
 				{#if data.view.next}
-					<Button variant="primary" wide href={grammarHref({ view: 'lesson', pack, lesson: data.view.next })}>{t('grammar.practice.nextLesson')}</Button>
+					<Button variant="primary" wide href={grammarHref({ view: 'lesson', pack, lesson: data.view.next })}>
+						{t('grammar.practice.nextLesson')}
+					</Button>
 					<Button variant="plain" onclick={retry}>{t('grammar.practice.retry')}</Button>
 				{:else}
 					<Button variant="primary" wide onclick={retry}>{t('grammar.practice.retry')}</Button>
@@ -185,9 +205,18 @@
 			</div>
 		</section>
 	{:else if current === null}
-		<StateNote kind="empty" title={t('grammar.practice.noneTitle')} text={t('grammar.practice.noExercises')} action={{ label: t('grammar.practice.backToLesson'), href: lessonHref }} />
+		<StateNote
+			kind="empty"
+			title={t('grammar.practice.noneTitle')}
+			text={t('grammar.practice.noExercises')}
+			action={{ label: t('grammar.practice.backToLesson'), href: lessonHref }}
+		/>
 	{:else}
-		<ProgressLine label={t('grammar.practice.progress', { n: index + 1, total: exercises.length })} value={index} max={exercises.length} />
+		<ProgressLine
+			label={t('grammar.practice.progress', { n: index + 1, total: exercises.length })}
+			value={index}
+			max={exercises.length}
+		/>
 		<p class="progress" aria-live="polite">
 			{t('grammar.practice.progress', { n: index + 1, total: exercises.length })}{#if best}
 				· {t('grammar.practice.bestLine', { best: best.best, total: best.total })}{/if}

@@ -5,7 +5,13 @@ import { api } from './client';
 import type { AppliedCorrection } from './types';
 
 export type CorrectionKind = AppliedCorrection['kind'];
-export const CORRECTION_KINDS: readonly CorrectionKind[] = ['reading', 'meaning', 'partOfSpeech', 'measureWord', 'example'];
+export const CORRECTION_KINDS: readonly CorrectionKind[] = [
+	'reading',
+	'meaning',
+	'partOfSpeech',
+	'measureWord',
+	'example'
+];
 
 export interface ReadingValue {
 	type: string;

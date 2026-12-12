@@ -7,11 +7,65 @@
 // the stored names must be exactly these, as loadLastTokens wants.
 (function () {
 	try {
-		var NAMES = ['--chrome', '--panel', '--raised', '--line', '--text', '--muted', '--good', '--warn', '--bad', '--grade-again', '--grade-hard', '--grade-good', '--grade-easy', '--accent', '--on-accent', '--hair', '--reading-accent', '--readable-bad', '--readable-muted', '--readable-grade-again', '--readable-grade-hard', '--readable-grade-good', '--readable-grade-easy', '--focus-colour', '--float-edge', '--accent-14', '--accent-32', '--accent-58', '--accent-100', '--primary-wash', '--selected-wash', '--highlight-wash', '--highlight-yellow', '--highlight-green', '--highlight-blue', '--highlight-pink', '--stage-none', '--stage-new', '--stage-learning', '--stage-young', '--stage-mature', '--stage-mastered', '--chart-1', '--chart-2', '--chart-3', '--chart-4'];
+		var NAMES = [
+			'--chrome',
+			'--panel',
+			'--raised',
+			'--line',
+			'--text',
+			'--muted',
+			'--good',
+			'--warn',
+			'--bad',
+			'--grade-again',
+			'--grade-hard',
+			'--grade-good',
+			'--grade-easy',
+			'--accent',
+			'--on-accent',
+			'--hair',
+			'--reading-accent',
+			'--readable-bad',
+			'--readable-muted',
+			'--readable-grade-again',
+			'--readable-grade-hard',
+			'--readable-grade-good',
+			'--readable-grade-easy',
+			'--focus-colour',
+			'--float-edge',
+			'--accent-14',
+			'--accent-32',
+			'--accent-58',
+			'--accent-100',
+			'--primary-wash',
+			'--selected-wash',
+			'--highlight-wash',
+			'--highlight-yellow',
+			'--highlight-green',
+			'--highlight-blue',
+			'--highlight-pink',
+			'--stage-none',
+			'--stage-new',
+			'--stage-learning',
+			'--stage-young',
+			'--stage-mature',
+			'--stage-mastered',
+			'--chart-1',
+			'--chart-2',
+			'--chart-3',
+			'--chart-4'
+		];
 		var last = JSON.parse(localStorage.getItem('qinqin.theme.last.v1') || 'null');
-		var dark = last && (last.mode === 'dark' || (last.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches));
+		var dark =
+			last &&
+			(last.mode === 'dark' || (last.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches));
 		var slot = last && last.v === 1 && (dark ? last.dark : last.light);
-		var ok = slot && (slot.scheme === 'light' || slot.scheme === 'dark') && slot.vars && /^(4|10|16)px$/.test(last.radius) && /^(0\.75|1)$/.test(last.space);
+		var ok =
+			slot &&
+			(slot.scheme === 'light' || slot.scheme === 'dark') &&
+			slot.vars &&
+			/^(4|10|16)px$/.test(last.radius) &&
+			/^(0\.75|1)$/.test(last.space);
 		ok = ok && Object.keys(slot.vars).length === NAMES.length;
 		var names = ok ? NAMES : [];
 		for (var i = 0; ok && i < names.length; i++) {

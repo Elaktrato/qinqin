@@ -28,7 +28,11 @@ describe('read aloud (contract)', () => {
 	it('uses the fixture constants', () => {
 		expect(fixture.rule).toBe('reader/read-aloud');
 		expect(MAX_UTTERANCE).toBe(fixture.maxUtterance);
-		expect([SHADOW_FACTOR, SHADOW_MIN_MS, SHADOW_MAX_MS]).toEqual([fixture.shadow.factor, fixture.shadow.minMs, fixture.shadow.maxMs]);
+		expect([SHADOW_FACTOR, SHADOW_MIN_MS, SHADOW_MAX_MS]).toEqual([
+			fixture.shadow.factor,
+			fixture.shadow.minMs,
+			fixture.shadow.maxMs
+		]);
 		expect(READ_ALOUD_KEY).toBe(fixture.settings.key);
 		expect(RATES).toEqual(fixture.settings.rates);
 		expect(DEFAULT_RATE).toBe(fixture.settings.defaultRate);

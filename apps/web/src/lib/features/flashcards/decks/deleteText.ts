@@ -7,11 +7,7 @@ import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 import { t } from '#lib/i18n/index.ts';
 import { formatList } from '#lib/i18n/format.ts';
 
-export function deleteDeckText(
-	deck: Deck,
-	cards: readonly StudyCard[],
-	decks: readonly Deck[]
-): string {
+export function deleteDeckText(deck: Deck, cards: readonly StudyCard[], decks: readonly Deck[]): string {
 	const names = new Map<string, string>([[GENERAL_DECK_ID, t('flashcards.delete.general')]]);
 	for (const d of decks) names.set(d.id, d.name);
 	const inDeck = cards.filter((card) => card.deckIds.includes(deck.id));

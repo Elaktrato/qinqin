@@ -22,9 +22,16 @@ beforeEach(() => {
 });
 
 function entry(id: string, date: string, title: string): JournalEntry {
-	return { id, date, title, text: '', source: 'typed', createdAt: `${date}T10:00:00Z`, updatedAt: `${date}T10:00:00Z` };
+	return {
+		id,
+		date,
+		title,
+		text: '',
+		source: 'typed',
+		createdAt: `${date}T10:00:00Z`,
+		updatedAt: `${date}T10:00:00Z`
+	};
 }
-
 
 beforeEach(() => {
 	vi.mocked(listEntries).mockResolvedValue([entry('b', '2026-11-16', '週末'), entry('a', '2026-11-10', 'Dinner')]);
@@ -34,15 +41,18 @@ beforeEach(() => {
 afterEach(cleanup);
 
 function renderColumn(over: Record<string, unknown> = {}) {
-	return render(EntriesColumn, { props: {
-		workspaceId: 1,
-		workspaceName: 'Chinese',
-		language: 'zh',
-		currentId: null,
-		primaryNew: true,
-		onideas: vi.fn(),
-		...over
-	}, context: ctx.context });
+	return render(EntriesColumn, {
+		props: {
+			workspaceId: 1,
+			workspaceName: 'Chinese',
+			language: 'zh',
+			currentId: null,
+			primaryNew: true,
+			onideas: vi.fn(),
+			...over
+		},
+		context: ctx.context
+	});
 }
 
 describe('EntriesColumn in the JournalList look (#362)', () => {
@@ -57,7 +67,9 @@ describe('EntriesColumn in the JournalList look (#362)', () => {
 		expect(write.getAttribute('href')).toBe('/journal/new');
 		expect(primaryActions(document.body)).toEqual([write]);
 		expect(screen.getByRole('link', { name: /Talk it through/ }).getAttribute('href')).toBe('/journal/talk');
-		expect(screen.getByRole('link', { name: /From a photo of a page/ }).getAttribute('href')).toBe('/journal/photo');
+		expect(screen.getByRole('link', { name: /From a photo of a page/ }).getAttribute('href')).toBe(
+			'/journal/photo'
+		);
 	});
 
 	it('the ideas link is phone-only (the margin holds the ideas from 45rem) and absent without onideas', () => {
@@ -78,9 +90,15 @@ describe('EntriesColumn in the JournalList look (#362)', () => {
 			entry('c', '2026-11-09', 'Old')
 		]);
 		vi.mocked(getReview).mockImplementation(async (_ws, id) =>
-			id === 'b' ? ({ entryId: 'b', textHash: textHash('週末に'), annotations: [{ kind: 'mistake' }, { kind: 'mistake' }] } as Review)
-			: id === 'a' ? ({ entryId: 'a', textHash: textHash('other'), annotations: [] } as unknown as Review)
-			: null
+			id === 'b'
+				? ({
+						entryId: 'b',
+						textHash: textHash('週末に'),
+						annotations: [{ kind: 'mistake' }, { kind: 'mistake' }]
+					} as Review)
+				: id === 'a'
+					? ({ entryId: 'a', textHash: textHash('other'), annotations: [] } as unknown as Review)
+					: null
 		);
 		renderColumn({ currentId: 'a' });
 		const list = await screen.findByRole('list', { name: 'Entries' });

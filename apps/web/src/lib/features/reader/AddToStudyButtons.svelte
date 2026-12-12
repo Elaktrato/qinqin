@@ -56,7 +56,6 @@
 		autoSave?: boolean;
 	} = $props();
 
-
 	// null: not known yet (toggle disabled).
 	let marked = $state<boolean | null>(null);
 	let marking = $state(false);
@@ -78,7 +77,9 @@
 	// The lookup history's hint (#72): the root popup's first result, looked
 	// up often, with no card and no "I know this" mark. The count comes from
 	// the recorder's memory (0 while recording is off); no request per popup.
-	const lookedUp = $derived(first && paragraph !== null ? session.lookups.recorder.countOf(workspaceId, result.entryId) : 0);
+	const lookedUp = $derived(
+		first && paragraph !== null ? session.lookups.recorder.countOf(workspaceId, result.entryId) : 0
+	);
 	const showLookedUp = $derived(lookedUp >= PROMPT_MIN_COUNT && inStudy === false && marked === false);
 	const disabled = $derived(busy || inStudy !== false);
 
@@ -334,7 +335,9 @@
 				triggerClass="deck-trigger"
 				bind:open={menuOpen}
 			>
-				{#snippet trigger()}<Icon name="deck" size={24} /><span class="short">{t('reader.study.deckShort')}</span>{/snippet}
+				{#snippet trigger()}<Icon name="deck" size={24} /><span class="short">
+						{t('reader.study.deckShort')}
+					</span>{/snippet}
 				<MenuItem onselect={() => void add(GENERAL_DECK_ID)}>{t('reader.study.general')}</MenuItem>
 				{#each decks as deck (deck.id)}
 					<MenuItem onselect={() => void add(deck.id)}>{deck.name}</MenuItem>
@@ -376,8 +379,9 @@
 			aria-pressed={marked === true}
 			disabled={marking || marked === null}
 			onclick={() => void toggleKnown()}
-			>{#if marked}<Icon name="check" size="s" />{/if}{t('reader.study.know')}</button
 		>
+			{#if marked}<Icon name="check" size="s" />{/if}{t('reader.study.know')}
+		</button>
 		{#if inStudy && sentenceText && !readDone}
 			<button
 				type="button"
@@ -385,8 +389,10 @@
 				aria-label={t('reader.study.readCardNamed', { term })}
 				aria-disabled={savingRead}
 				aria-busy={savingRead}
-				onclick={() => void saveReadCard()}>{t('reader.study.readCard')}</button
+				onclick={() => void saveReadCard()}
 			>
+				{t('reader.study.readCard')}
+			</button>
 		{/if}
 	</div>
 	{#if stateLine}<p class="state">{stateLine}</p>{/if}

@@ -24,7 +24,10 @@ async function rightAnswer(page: Page): Promise<string> {
 /** Answers a lesson's questions right until it ends. */
 async function answerLesson(page: Page): Promise<void> {
 	for (let i = 0; i < 12 && (await page.locator('.question').count()) > 0; i++) {
-		await page.locator('.question').getByRole('button', { name: await rightAnswer(page), exact: true }).click();
+		await page
+			.locator('.question')
+			.getByRole('button', { name: await rightAnswer(page), exact: true })
+			.click();
 		await page.getByRole('button', { name: 'Continue' }).click();
 	}
 }
@@ -45,7 +48,10 @@ async function switchToChinese(page: Page): Promise<void> {
 	await page.goto('/search');
 	await page.getByRole('button', { name: 'Workspace: Japanese' }).click();
 	// On the phone the flag opens the workspace switcher sheet (#356).
-	await page.getByRole('dialog', { name: 'Workspaces' }).getByRole('button', { name: /^Chinese/ }).click();
+	await page
+		.getByRole('dialog', { name: 'Workspaces' })
+		.getByRole('button', { name: /^Chinese/ })
+		.click();
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 }
 
@@ -114,7 +120,10 @@ test('a learner who knows some finds their place through the section exams (#224
 
 	// Back on the roadmap: level 1 is skipped (its words marked known), the learner starts in level 2.
 	await expect(page).toHaveURL(/\/courses$/);
-	await expect(page.getByRole('link', { name: 'Continue: New words 1' })).toHaveAttribute('href', '/courses/play/e2e-zh-course/second/words-1');
+	await expect(page.getByRole('link', { name: 'Continue: New words 1' })).toHaveAttribute(
+		'href',
+		'/courses/play/e2e-zh-course/second/words-1'
+	);
 	await expect(page.getByRole('button', { name: /^First words/ })).toContainText('Skipped');
 	await expect(page.getByRole('link', { name: 'Already know some? Find your place' })).toHaveCount(0);
 });
@@ -154,7 +163,11 @@ test('with no voice, a unit shows no listening lesson and can still be finished 
 	await expect(page.getByText('0 / 2')).toBeVisible();
 	await expect(page.getByRole('link', { name: /^Listening/ })).toHaveCount(0);
 	await expect(page.getByRole('img', { name: /^Listening/ })).toHaveCount(0);
-	await expect(page.getByText('Listening lessons appear once a voice can speak this language: a voice on this device, or the AI voice.')).toHaveCount(1);
+	await expect(
+		page.getByText(
+			'Listening lessons appear once a voice can speak this language: a voice on this device, or the AI voice.'
+		)
+	).toHaveCount(1);
 	await expect(page.getByRole('link', { name: 'Sound and speaking' })).toHaveAttribute('href', '/settings?tab=sound');
 	await expectNoSidewaysScroll(page, 'the course without a voice');
 

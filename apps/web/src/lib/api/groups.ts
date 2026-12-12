@@ -85,7 +85,10 @@ export function leaveGroup(id: number): Promise<void> {
 	return api(`${g(id)}/leave`, { method: 'POST' });
 }
 
-export function editGroup(id: number, patch: { description?: string; locked?: boolean }): Promise<{ group: GroupView }> {
+export function editGroup(
+	id: number,
+	patch: { description?: string; locked?: boolean }
+): Promise<{ group: GroupView }> {
 	return api(g(id), { method: 'PATCH', body: patch });
 }
 
@@ -150,7 +153,12 @@ export function adminDeleteGroup(id: number, confirm: string, reauth: Reauth): P
 	return api(a(id), { method: 'DELETE', body: { confirm, ...reauth } });
 }
 
-export function adminSetMember(id: number, userId: number, role: GroupRole, reauth?: Reauth): Promise<{ member: GroupMember }> {
+export function adminSetMember(
+	id: number,
+	userId: number,
+	role: GroupRole,
+	reauth?: Reauth
+): Promise<{ member: GroupMember }> {
 	return api(`${a(id)}/members/${userId}`, { method: 'PUT', body: { role, ...reauth } });
 }
 

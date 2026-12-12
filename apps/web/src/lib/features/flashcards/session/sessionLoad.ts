@@ -6,7 +6,12 @@ import { t } from '#lib/i18n/index.ts';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { EntryBase } from '#lib/api/types.ts';
 import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
-import { deckSessionPlan, fromCard, levelSessionItems, type FlowItem } from '#lib/features/flashcards/session/cardFlow.ts';
+import {
+	deckSessionPlan,
+	fromCard,
+	levelSessionItems,
+	type FlowItem
+} from '#lib/features/flashcards/session/cardFlow.ts';
 import { buriedLevelEntries, buriedNow } from '#lib/features/flashcards/session/siblings.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
 import { buildLevelPlan, type LevelUnit } from '#lib/features/flashcards/session/levelQueue.ts';
@@ -17,7 +22,12 @@ import { getFrequencyPacks } from '#lib/api/frequency.ts';
 import { loadRanks } from '#lib/features/flashcards/session/frequencyRanks.ts';
 import { loadLevelKeys } from '#lib/features/flashcards/session/levelKeys.ts';
 import { SESSION_CONFIG_KEY, sessionNewOrder, sessionTypeOrder } from '#lib/features/flashcards/session/session.ts';
-import { candidateNewEntries, deckOrdersOf, sessionNewKey, type SessionKey } from '#lib/features/flashcards/session/sessionOrder.ts';
+import {
+	candidateNewEntries,
+	deckOrdersOf,
+	sessionNewKey,
+	type SessionKey
+} from '#lib/features/flashcards/session/sessionOrder.ts';
 import { mixFlowQueue } from '#lib/features/flashcards/session/sessionMix.ts';
 import { hasStrokeData } from '#lib/writing/strokeIndex.ts';
 import { loadNoteCfg, loadNotes } from '#lib/notes/store.ts';
@@ -74,9 +84,7 @@ export async function levelEntriesRequest(c: StudySessionController, language: s
 	}
 
 	const schemes = await getSchemes();
-	const scheme = schemes.find(
-		(candidate) => candidate.id === config.schemeId && candidate.language === language
-	);
+	const scheme = schemes.find((candidate) => candidate.id === config.schemeId && candidate.language === language);
 	if (scheme !== undefined && config.levelName !== null) {
 		c.sessionLevel = t('study.session.levelName', { scheme: scheme.name, level: config.levelName });
 	}
@@ -95,7 +103,12 @@ export async function levelEntriesRequest(c: StudySessionController, language: s
 	};
 }
 
-export async function loadSessionNotes(c: StudySessionController, d: SessionDeps, workspaceId: number, seq: number): Promise<void> {
+export async function loadSessionNotes(
+	c: StudySessionController,
+	d: SessionDeps,
+	workspaceId: number,
+	seq: number
+): Promise<void> {
 	try {
 		const [notes, cfg] = await Promise.all([loadNotes(workspaceId), loadNoteCfg(workspaceId)]);
 		if (seq === d.book.requestSeq && cfg.onAnswer) c.sessionNotes = notes;
@@ -103,7 +116,6 @@ export async function loadSessionNotes(c: StudySessionController, d: SessionDeps
 		// Notes are optional help: a failed load shows none.
 	}
 }
-
 
 /** What the load hands the planners: the data, the level, the order of new cards and the schedules at `now`. */
 export interface PlanInput {
@@ -147,7 +159,12 @@ export async function newCardOrder(
 			online: !c.offlineSession,
 			seed: c.sessionSeed
 		},
-		{ packs: getFrequencyPacks, schemes: getSchemes, ranks: (language, ids) => loadRanks(session.caches.ranks, language, ids), levelKeys: (scheme) => loadLevelKeys(session.caches.levelItems, scheme) }
+		{
+			packs: getFrequencyPacks,
+			schemes: getSchemes,
+			ranks: (language, ids) => loadRanks(session.caches.ranks, language, ids),
+			levelKeys: (scheme) => loadLevelKeys(session.caches.levelItems, scheme)
+		}
 	);
 }
 
@@ -166,7 +183,10 @@ export function planQueue(
 	let queue: FlowItem[];
 	let reserve: FlowItem[];
 	let backfillLeft: number;
-	const practiceRequest = practiceRequestOf(config, levelRequest.entries.map((entry) => entry.id));
+	const practiceRequest = practiceRequestOf(
+		config,
+		levelRequest.entries.map((entry) => entry.id)
+	);
 	const focusRequest = focusRequestOf(config);
 	if (focusRequest !== null) {
 		// A focus session (#76): the weakest characters' cards or the leeches, from every deck, shuffled with
@@ -261,7 +281,12 @@ export function planQueue(
  * load starts the session of a workspace: everything reset, the outbox flushed, the data and the level loaded, the
  * leech rule caught up, then the queue planned. A later load (another workspace) wins over a slower earlier one.
  */
-export async function load(c: StudySessionController, d: SessionDeps, workspaceId: number | null, language: string | null): Promise<void> {
+export async function load(
+	c: StudySessionController,
+	d: SessionDeps,
+	workspaceId: number | null,
+	language: string | null
+): Promise<void> {
 	const session = d.session;
 	const app = d.app;
 	const config = c.config;
@@ -380,7 +405,16 @@ export async function load(c: StudySessionController, d: SessionDeps, workspaceI
 		if (seq !== d.book.requestSeq) return;
 		c.orderNote = order.note ?? '';
 		const keyOf = order.key;
-		const plan = planQueue(c, session, { data, levelRequest, keyOf, schedules, loaded, now, workspaceId, language });
+		const plan = planQueue(c, session, {
+			data,
+			levelRequest,
+			keyOf,
+			schedules,
+			loaded,
+			now,
+			workspaceId,
+			language
+		});
 		c.queue = plan.queue;
 		c.reserve = plan.reserve;
 		d.book.backfillLeft = plan.backfillLeft;

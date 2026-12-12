@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ELIGIBILITY_BATCH, ELIGIBILITY_TTL_MS, EligibilityIndex, forgetKeptEligibility, keptEligibility } from './eligibility.svelte';
+import {
+	ELIGIBILITY_BATCH,
+	ELIGIBILITY_TTL_MS,
+	EligibilityIndex,
+	forgetKeptEligibility,
+	keptEligibility
+} from './eligibility.svelte';
 import { memoryStorage } from '#lib/testing/context.ts';
 
 function index(answer: (ids: number[]) => Record<string, string[]> | Promise<Record<string, string[]>>) {
@@ -9,7 +15,8 @@ function index(answer: (ids: number[]) => Record<string, string[]> | Promise<Rec
 	return { idx, fetch, advance: (ms: number) => (now += ms) };
 }
 
-const all = (ids: number[]) => Object.fromEntries(ids.map((id) => [String(id), ['sentence', 'writing', 'tone', 'reverse', 'cloze']]));
+const all = (ids: number[]) =>
+	Object.fromEntries(ids.map((id) => [String(id), ['sentence', 'writing', 'tone', 'reverse', 'cloze']]));
 
 describe('EligibilityIndex', () => {
 	it('rules out the kinds the server did not list, for known entries only', async () => {
@@ -161,13 +168,27 @@ describe('EligibilityIndex: the answers kept on the device (#485)', () => {
 	it('a new session plans with the kept answers at once and asks them again behind', async () => {
 		const storage = memoryStorage();
 		let now = 1_000_000;
-		const first = new EligibilityIndex({ fetch: async () => ({ '1': ['reverse'], '2': [] }), now: () => now, kept: keptEligibility(() => storage, () => 4) });
+		const first = new EligibilityIndex({
+			fetch: async () => ({ '1': ['reverse'], '2': [] }),
+			now: () => now,
+			kept: keptEligibility(
+				() => storage,
+				() => 4
+			)
+		});
 		await first.ensure([1, 2]);
 
 		now += 60_000;
 		let answer: (a: Record<string, string[]>) => void = () => undefined;
 		const fetch = vi.fn(() => new Promise<Record<string, string[]>>((resolve) => (answer = resolve)));
-		const next = new EligibilityIndex({ fetch, now: () => now, kept: keptEligibility(() => storage, () => 4) });
+		const next = new EligibilityIndex({
+			fetch,
+			now: () => now,
+			kept: keptEligibility(
+				() => storage,
+				() => 4
+			)
+		});
 		// Known at once: ensure does not wait for the server.
 		await next.ensure([1, 2]);
 		expect(next.knows(1)).toBe(true);
@@ -186,13 +207,45 @@ describe('EligibilityIndex: the answers kept on the device (#485)', () => {
 
 	it("another user's kept answers are never read; an unreadable copy is none; sign-out removes them", async () => {
 		const storage = memoryStorage();
-		const mine = new EligibilityIndex({ fetch: async () => ({ '1': ['reverse'] }), now: () => 1, kept: keptEligibility(() => storage, () => 4) });
+		const mine = new EligibilityIndex({
+			fetch: async () => ({ '1': ['reverse'] }),
+			now: () => 1,
+			kept: keptEligibility(
+				() => storage,
+				() => 4
+			)
+		});
 		await mine.ensure([1]);
-		const other = new EligibilityIndex({ fetch: async () => ({}), now: () => 1, kept: keptEligibility(() => storage, () => 5) });
+		const other = new EligibilityIndex({
+			fetch: async () => ({}),
+			now: () => 1,
+			kept: keptEligibility(
+				() => storage,
+				() => 5
+			)
+		});
 		expect(other.knows(1)).toBe(false);
 		storage.setItem('qinqin.eligibility.v1.6', '{"version":1,"rows":[["x",1,2]]}');
-		expect(new EligibilityIndex({ fetch: async () => ({}), now: () => 1, kept: keptEligibility(() => storage, () => 6) }).knows(1)).toBe(false);
+		expect(
+			new EligibilityIndex({
+				fetch: async () => ({}),
+				now: () => 1,
+				kept: keptEligibility(
+					() => storage,
+					() => 6
+				)
+			}).knows(1)
+		).toBe(false);
 		forgetKeptEligibility(storage);
-		expect(new EligibilityIndex({ fetch: async () => ({}), now: () => 1, kept: keptEligibility(() => storage, () => 4) }).knows(1)).toBe(false);
+		expect(
+			new EligibilityIndex({
+				fetch: async () => ({}),
+				now: () => 1,
+				kept: keptEligibility(
+					() => storage,
+					() => 4
+				)
+			}).knows(1)
+		).toBe(false);
 	});
 });

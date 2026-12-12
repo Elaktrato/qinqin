@@ -12,7 +12,15 @@
 	import Msg from '#lib/ui/Msg.svelte';
 	import { createToken } from '#lib/api/tokens.ts';
 	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
-	import { DEFAULT_LIFETIME, expiryChoices, exampleCommand, scopeText, validateTokenForm, type TokenDto, type TokenLifetime } from '#lib/account/tokensView.ts';
+	import {
+		DEFAULT_LIFETIME,
+		expiryChoices,
+		exampleCommand,
+		scopeText,
+		validateTokenForm,
+		type TokenDto,
+		type TokenLifetime
+	} from '#lib/account/tokensView.ts';
 
 	// "New token": the form, then a one-time view of the token. The token
 	// lives in this component's state only; closing drops it (it is never
@@ -83,7 +91,9 @@
 				scope,
 				workspaceId: workspace === '' ? null : Number(workspace),
 				expiresInDays: Number(days),
-				...(passkeyConfirmation ? { passkeyConfirmation } : { currentPassword: password, ...(needsCode ? { code: code.trim() } : {}) })
+				...(passkeyConfirmation
+					? { passkeyConfirmation }
+					: { currentPassword: password, ...(needsCode ? { code: code.trim() } : {}) })
 			});
 			password = '';
 			code = '';
@@ -134,7 +144,9 @@
 				</div>
 			</div>
 			<p class="warn">
-				<Msg key="settings.tokens.created.once">{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg>
+				<Msg key="settings.tokens.created.once">
+					{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
+				</Msg>
 			</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<p>{t('settings.tokens.created.tryIt')}</p>
@@ -202,9 +214,9 @@
 			<Button variant="primary" onclick={finish}>{t('settings.tokens.created.done')}</Button>
 		{:else}
 			<Button variant="plain" tone="muted" onclick={finish} disabled={busy}>{t('common.action.cancel')}</Button>
-			<Button type="submit" form="{uid}-form" variant="primary" {busy}
-				>{busy ? t('settings.tokens.create.creating') : t('settings.tokens.create.submit')}</Button
-			>
+			<Button type="submit" form="{uid}-form" variant="primary" {busy}>
+				{busy ? t('settings.tokens.create.creating') : t('settings.tokens.create.submit')}
+			</Button>
 		{/if}
 	{/snippet}
 </Dialog>

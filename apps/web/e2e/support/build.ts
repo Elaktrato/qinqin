@@ -37,7 +37,8 @@ export const ADMIN = { username: 'e2e-admin', password: 'e2e-admin-Passw0rd!' } 
 function webBuild(): string {
 	const build = join(webRoot, 'build');
 	if (process.env.QINQIN_E2E_REUSE_BUILD === '1') {
-		if (!existsSync(join(build, 'index.html'))) throw new Error('QINQIN_E2E_REUSE_BUILD=1 but apps/web/build has no index.html');
+		if (!existsSync(join(build, 'index.html')))
+			throw new Error('QINQIN_E2E_REUSE_BUILD=1 but apps/web/build has no index.html');
 		return build;
 	}
 	execFileSync('npm', ['run', 'build'], { cwd: webRoot, stdio: 'inherit' });
@@ -55,7 +56,10 @@ export function buildBinary(work: string): string {
 	const bin = join(work, 'qinqin');
 	try {
 		// Skipped: a local data directory and a stale embed copy.
-		const skip = new Set([join(repoRoot, 'server', 'data'), join(repoRoot, 'server', 'internal', 'webdist', 'dist')]);
+		const skip = new Set([
+			join(repoRoot, 'server', 'data'),
+			join(repoRoot, 'server', 'internal', 'webdist', 'dist')
+		]);
 		cpSync(join(repoRoot, 'server'), src, { recursive: true, filter: (path) => !skip.has(path) });
 		rmSync(join(src, 'internal', 'webdist', 'dist'), { recursive: true, force: true });
 		cpSync(build, join(src, 'internal', 'webdist', 'dist'), { recursive: true });

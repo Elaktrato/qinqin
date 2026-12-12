@@ -10,7 +10,13 @@
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
-	import { DICTIONARY_ORDER_KEY, dictionaryLabel, dictionaryPrefs, moveDictionaryTo, rankDictionaries } from '#lib/workspace/dictionaryPrefs.ts';
+	import {
+		DICTIONARY_ORDER_KEY,
+		dictionaryLabel,
+		dictionaryPrefs,
+		moveDictionaryTo,
+		rankDictionaries
+	} from '#lib/workspace/dictionaryPrefs.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { Icon, LoadState, Row, Section, SortList, StateNote, resource } from '#lib/ui/index.ts';
 	import { dictionaryScopeLabel } from './dictionaryView';
@@ -35,7 +41,9 @@
 
 	async function move(list: Dictionary[], id: number, index: number): Promise<void> {
 		if (!workspace) return;
-		await session.workspaces.setSettings(workspace.id, { [DICTIONARY_ORDER_KEY]: moveDictionaryTo(list, prefs.order, id, index) });
+		await session.workspaces.setSettings(workspace.id, {
+			[DICTIONARY_ORDER_KEY]: moveDictionaryTo(list, prefs.order, id, index)
+		});
 	}
 </script>
 
@@ -62,7 +70,9 @@
 							<Row
 								label={dictionaryLabel(prefs, d.id, d.name)}
 								sub={dictionaryScopeLabel(d)}
-								value={hidden.has(d.id) ? t('settings.dictionaryList.off') : t('settings.dictionaryList.position', { position: index + 1 })}
+								value={hidden.has(d.id)
+									? t('settings.dictionaryList.off')
+									: t('settings.dictionaryList.position', { position: index + 1 })}
 								href={settingsHref('dictionary', { id: String(d.id) })}
 							/>
 						{/snippet}

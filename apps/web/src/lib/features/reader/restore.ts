@@ -8,9 +8,7 @@
 import { parsePosition, type Position } from './position';
 
 export type RestorePlan =
-	| { kind: 'none' }
-	| { kind: 'scroll'; target: Position }
-	| { kind: 'navigate'; target: Position };
+	{ kind: 'none' } | { kind: 'scroll'; target: Position } | { kind: 'navigate'; target: Position };
 
 export function restorePlan(stored: string, chapterCount: number, urlChapter: number): RestorePlan {
 	const saved = parsePosition(stored);

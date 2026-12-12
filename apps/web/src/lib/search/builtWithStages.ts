@@ -29,5 +29,9 @@ export async function builtWithStages(
 	]);
 	const found = builtWith(part, components.chars, universe.chars, max);
 	const stages = stagesOf?.(found.chars.map((c) => c.glyph)) ?? new Map<string, Stage>();
-	return { part, total: found.total, chars: found.chars.map((c) => ({ ...c, stage: stages.get(c.glyph) ?? 'none' })) };
+	return {
+		part,
+		total: found.total,
+		chars: found.chars.map((c) => ({ ...c, stage: stages.get(c.glyph) ?? 'none' }))
+	};
 }

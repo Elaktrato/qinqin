@@ -74,7 +74,13 @@
 	const sample = $derived(aiVoiceSample(language));
 	// Why the device voice speaks now although a natural voice is chosen: offline, or the server failed just now.
 	const fallback = $derived(
-		!offered || voice === 'off' || natural === null ? '' : !natural.online ? t('settings.audio.natural.offlineNow') : natural.cooling ? t('settings.audio.natural.unavailableNow') : ''
+		!offered || voice === 'off' || natural === null
+			? ''
+			: !natural.online
+				? t('settings.audio.natural.offlineNow')
+				: natural.cooling
+					? t('settings.audio.natural.unavailableNow')
+					: ''
 	);
 	let sampleBusy = $state(false);
 	let sampleStatus = $state('');
@@ -134,31 +140,31 @@
 
 <Section title={t('settings.audio.title')} level={4}>
 	<div class="audio" aria-busy={saving}>
-	<label>
-		<input
-			type="checkbox"
-			checked={pending[AUDIO_AUTOPLAY_KEY] ?? current.autoplay}
-			onchange={(event) => change(AUDIO_AUTOPLAY_KEY, event.currentTarget.checked)}
-		/>
-		{t('settings.audio.autoplay')}
-	</label>
-	<label>
-		<input
-			type="checkbox"
-			checked={pending[AUDIO_DEVICE_VOICE_KEY] ?? current.deviceVoice}
-			onchange={(event) => change(AUDIO_DEVICE_VOICE_KEY, event.currentTarget.checked)}
-		/>
-		{t('settings.audio.deviceVoice')}
-	</label>
-	{#each missing as lang (lang)}
-		<p class="hint" role="status">{t('settings.audio.voiceMissing', { language: languageLabel(lang) })}</p>
-	{/each}
-	{#if missing.length > 0}
-		<p><Button onclick={() => void openVoiceSettings()}>{t('settings.audio.voiceSettings')}</Button></p>
-	{/if}
-	{#if error}
-		<p class="error" role="alert">{error}</p>
-	{/if}
+		<label>
+			<input
+				type="checkbox"
+				checked={pending[AUDIO_AUTOPLAY_KEY] ?? current.autoplay}
+				onchange={(event) => change(AUDIO_AUTOPLAY_KEY, event.currentTarget.checked)}
+			/>
+			{t('settings.audio.autoplay')}
+		</label>
+		<label>
+			<input
+				type="checkbox"
+				checked={pending[AUDIO_DEVICE_VOICE_KEY] ?? current.deviceVoice}
+				onchange={(event) => change(AUDIO_DEVICE_VOICE_KEY, event.currentTarget.checked)}
+			/>
+			{t('settings.audio.deviceVoice')}
+		</label>
+		{#each missing as lang (lang)}
+			<p class="hint" role="status">{t('settings.audio.voiceMissing', { language: languageLabel(lang) })}</p>
+		{/each}
+		{#if missing.length > 0}
+			<p><Button onclick={() => void openVoiceSettings()}>{t('settings.audio.voiceSettings')}</Button></p>
+		{/if}
+		{#if error}
+			<p class="error" role="alert">{error}</p>
+		{/if}
 	</div>
 </Section>
 
@@ -181,11 +187,15 @@
 			{/if}
 			{#if voice !== 'off' && sample !== ''}
 				<p>
-					<Button onclick={() => void playSample()} disabled={sampleBusy || natural?.online === false}>{t('settings.audio.natural.sample')}</Button>
+					<Button onclick={() => void playSample()} disabled={sampleBusy || natural?.online === false}>
+						{t('settings.audio.natural.sample')}
+					</Button>
 				</p>
 			{/if}
 			{#if credit}
-				<p class="note">{t('settings.audio.natural.credit', { attribution: credit.attribution, licence: credit.licence })}</p>
+				<p class="note">
+					{t('settings.audio.natural.credit', { attribution: credit.attribution, licence: credit.licence })}
+				</p>
 			{/if}
 			<Row label={t('settings.audio.natural.sources')} href="/sources#sources-speech" />
 			<p class="status" role="status">{sampleStatus}</p>

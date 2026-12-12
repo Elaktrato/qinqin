@@ -34,7 +34,11 @@ export function scrollDeltaAbove(
  * means the window scrolls (every lookup host today).
  */
 export function scrollParent(el: Element): HTMLElement | null {
-	for (let node = el.parentElement; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+	for (
+		let node = el.parentElement;
+		node && node !== document.body && node !== document.documentElement;
+		node = node.parentElement
+	) {
 		const overflow = getComputedStyle(node).overflowY;
 		if (/^(auto|scroll|overlay)$/.test(overflow) && node.scrollHeight > node.clientHeight) return node;
 	}

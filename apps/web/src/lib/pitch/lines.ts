@@ -46,7 +46,10 @@ export function pitchName(reading: string, accent: { downstep: number; kind: Pit
 	const args = {
 		reading,
 		kind: t(KIND_KEYS[accent.kind]),
-		drop: accent.downstep === 0 ? t('study.aids.pitch.noDrop') : t('study.aids.pitch.dropAfter', { n: accent.downstep })
+		drop:
+			accent.downstep === 0
+				? t('study.aids.pitch.noDrop')
+				: t('study.aids.pitch.dropAfter', { n: accent.downstep })
 	};
 	return accent.tag ? t('study.aids.pitch.nameTag', { ...args, tag: accent.tag }) : t('study.aids.pitch.name', args);
 }

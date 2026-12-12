@@ -48,7 +48,12 @@
 	function place(): void {
 		const host = column?.parentElement;
 		const glyphs = follow?.() ?? null;
-		if (!column || !host || glyphs === null || (glyphs.right - glyphs.left === 0 && glyphs.bottom - glyphs.top === 0)) {
+		if (
+			!column ||
+			!host ||
+			glyphs === null ||
+			(glyphs.right - glyphs.left === 0 && glyphs.bottom - glyphs.top === 0)
+		) {
 			band = null;
 			return;
 		}

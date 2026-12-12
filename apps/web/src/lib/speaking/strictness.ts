@@ -25,7 +25,11 @@ export interface StrictThresholds {
 }
 
 const LEVELS: Readonly<Record<Strictness, StrictThresholds>> = {
-	strict: { toneWrongMargin: TUNED_TONE_MARGIN, accentWrongFall: TUNED_ACCENT.downstep, accentWrongFlat: TUNED_ACCENT.noFall },
+	strict: {
+		toneWrongMargin: TUNED_TONE_MARGIN,
+		accentWrongFall: TUNED_ACCENT.downstep,
+		accentWrongFlat: TUNED_ACCENT.noFall
+	},
 	normal: { toneWrongMargin: 1, accentWrongFall: 3.5, accentWrongFlat: 1.5 },
 	easy: { toneWrongMargin: 1.5, accentWrongFall: 4, accentWrongFlat: 1 }
 };

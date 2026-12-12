@@ -33,7 +33,9 @@ describe('a reading lesson never shows a function word as unreached (segment/cas
 		const parts = readingParts(c.text, matches, new Set());
 		expect(parts.map((p) => p.text).join('')).toBe(c.text);
 		// Nothing is reached: every word but the function words gets a reading and a gloss.
-		expect(unreachedEntries(parts).map((u) => u.entryId)).toEqual(matches.filter((m) => !m.function).map((m) => m.entries[0].id));
+		expect(unreachedEntries(parts).map((u) => u.entryId)).toEqual(
+			matches.filter((m) => !m.function).map((m) => m.entries[0].id)
+		);
 		for (const p of parts) {
 			const m = matches.find((x) => x.entries[0].id === p.entryId);
 			if (m?.function) expect(p.reading).toBeNull();
@@ -65,6 +67,8 @@ describe('a Chinese reading lesson never shows a function word as unreached (seg
 		});
 		const parts = readingParts(c.text, matches, new Set());
 		expect(parts.map((p) => p.text).join('')).toBe(c.text);
-		expect(unreachedEntries(parts).map((u) => u.reading.value)).toEqual(c.tokens.filter((t) => !('function' in t && t.function)).map((t) => t.reading));
+		expect(unreachedEntries(parts).map((u) => u.reading.value)).toEqual(
+			c.tokens.filter((t) => !('function' in t && t.function)).map((t) => t.reading)
+		);
 	});
 });

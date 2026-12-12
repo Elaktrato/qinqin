@@ -3,7 +3,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import scrub from '../../../../../docs/contracts/client-errors/scrub.json';
 import reports from '../../../../../docs/contracts/client-errors/reports.json';
-import { MAX_MESSAGE, MAX_PER_PAGE, UNKNOWN_ROUTE, buildReport, createReporter, scrubMessage, type ClientErrorReport } from './report';
+import {
+	MAX_MESSAGE,
+	MAX_PER_PAGE,
+	UNKNOWN_ROUTE,
+	buildReport,
+	createReporter,
+	scrubMessage,
+	type ClientErrorReport
+} from './report';
 
 describe('scrubMessage (scrub.json)', () => {
 	it('has the contract maximum', () => {
@@ -22,7 +30,14 @@ describe('scrubMessage (scrub.json)', () => {
 
 describe('buildReport', () => {
 	it('the route id, the name, the scrubbed message, the version and the client', () => {
-		expect(buildReport(new TypeError('No lesson 42 for 私 at https://x.example/grammar/a/b?ws=3'), '/grammar/[...rest]', '8701c119.mio2k3x1', 'android')).toEqual({
+		expect(
+			buildReport(
+				new TypeError('No lesson 42 for 私 at https://x.example/grammar/a/b?ws=3'),
+				'/grammar/[...rest]',
+				'8701c119.mio2k3x1',
+				'android'
+			)
+		).toEqual({
 			route: '/grammar/[...rest]',
 			name: 'TypeError',
 			message: 'No lesson # for … at <url>',
@@ -34,7 +49,13 @@ describe('buildReport', () => {
 		const r = buildReport({ name: 'Weird name!', message: 7 }, '/entry/42?q=水', 'a b', 'web');
 		expect(r).toEqual({ route: UNKNOWN_ROUTE, name: 'Error', message: '', version: 'unknown', client: 'web' });
 		expect(buildReport(new Error('x'), '/', undefined as unknown as string, 'web').version).toBe('unknown');
-		expect(buildReport('a thrown string with 私の名前', null, '1', 'web')).toEqual({ route: UNKNOWN_ROUTE, name: 'NonError', message: '', version: '1', client: 'web' });
+		expect(buildReport('a thrown string with 私の名前', null, '1', 'web')).toEqual({
+			route: UNKNOWN_ROUTE,
+			name: 'NonError',
+			message: '',
+			version: '1',
+			client: 'web'
+		});
 	});
 	it("builds only bodies of the server's form (reports.json accepted)", () => {
 		const keys = Object.keys(reports.accepted[0].body).sort();
@@ -54,7 +75,13 @@ describe('createReporter', () => {
 		const { report, send } = reporter();
 		expect(report(new TypeError('boom'), '/study')).toBe(true);
 		expect(send).toHaveBeenCalledTimes(1);
-		expect(send).toHaveBeenCalledWith({ route: '/study', name: 'TypeError', message: 'boom', version: 'v1', client: 'web' });
+		expect(send).toHaveBeenCalledWith({
+			route: '/study',
+			name: 'TypeError',
+			message: 'boom',
+			version: 'v1',
+			client: 'web'
+		});
 	});
 	it('sends nothing while signed out', () => {
 		const { report, send } = reporter(false);

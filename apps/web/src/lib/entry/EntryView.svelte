@@ -110,9 +110,7 @@
 	let entry = $state<Entry | null>(null);
 	let chars = $state<EntryBase[]>([]);
 	// The other written forms (事 on the entry shown as こと); search-only ones never.
-	const alsoWritten = $derived(
-		entry ? otherForms({ forms: entry.forms ?? [], term: entry.written }, Infinity) : []
-	);
+	const alsoWritten = $derived(entry ? otherForms({ forms: entry.forms ?? [], term: entry.written }, Infinity) : []);
 	// The radical's written form, once fetched; empty shows the id instead.
 	let radicalWritten = $state('');
 	let rank = $state<number | null>(null);
@@ -181,7 +179,9 @@
 		onstate?.('loading');
 		try {
 			// Offline (#455): the dictionaries kept on this device answer, with the person's corrections overlay.
-			const loaded = await getEntryOrOffline(id, (entryId) => session.offlineDictionaries.entry(entryId, app.auth.user?.id ?? null));
+			const loaded = await getEntryOrOffline(id, (entryId) =>
+				session.offlineDictionaries.entry(entryId, app.auth.user?.id ?? null)
+			);
 			if (seq !== requestSeq) return;
 			entry = loaded;
 			ontitle?.(loaded.written);
@@ -250,9 +250,7 @@
 		void load(id);
 	});
 
-	const lookupLinks = $derived(
-		entry === null ? {} : entryRadicalLinks(entry.written, entry.kind, radicalWritten)
-	);
+	const lookupLinks = $derived(entry === null ? {} : entryRadicalLinks(entry.written, entry.kind, radicalWritten));
 	const audioSettings = $derived(readAudioSettings(session.workspaces.current?.settings));
 	const headClips = $derived(headwordClips(audio));
 	const audioFor = $derived(entry ? readingClips(audio, entry.readings) : null);
@@ -276,9 +274,7 @@
 	const strokeChar = $derived(
 		entry?.kind === 'character' ? entry.written : (chosenChar ?? entry?.characters?.[0]?.written ?? null)
 	);
-	const credit = $derived(
-		creditLine([...headClips, ...(audio?.syllables ?? []).flatMap((slot) => slot ?? [])])
-	);
+	const credit = $derived(creditLine([...headClips, ...(audio?.syllables ?? []).flatMap((slot) => slot ?? [])]));
 
 	// Load the recordings once the entry is known; a failure just means no audio.
 	$effect(() => {
@@ -345,7 +341,9 @@
 			(history) => {
 				if (!live || entry?.id !== current.id) return;
 				const clock = contextForData(session.zone, history, ws).clock;
-				ring = masteryIndex(history, new Date(), activeWeights(history), clock, [current]).get(current.id) ?? NOT_STUDIED;
+				ring =
+					masteryIndex(history, new Date(), activeWeights(history), clock, [current]).get(current.id) ??
+					NOT_STUDIED;
 			},
 			() => {}
 		);
@@ -389,7 +387,10 @@
 		);
 		void search(current.language, current.written, { kind: 'word' }).then(
 			(hits) => {
-				if (live) wordsWith = hits.filter((h) => h.written !== current.written && h.written.startsWith(current.written)).slice(0, WORDS_WITH_MAX);
+				if (live)
+					wordsWith = hits
+						.filter((h) => h.written !== current.written && h.written.startsWith(current.written))
+						.slice(0, WORDS_WITH_MAX);
 			},
 			() => {}
 		);
@@ -416,10 +417,20 @@
 	{#if loading}
 		<p class="hint" aria-live="polite">{t('entry.page.loading')}</p>
 	{:else if notFound}
-		<StateNote kind="not-found" level={headingLevel === 1 ? 1 : 2} title={t('entry.page.notFound')} text={t('entry.page.notFoundText')}
-			action={{ label: t('entry.page.backToSearch'), href: backHref }} />
+		<StateNote
+			kind="not-found"
+			level={headingLevel === 1 ? 1 : 2}
+			title={t('entry.page.notFound')}
+			text={t('entry.page.notFoundText')}
+			action={{ label: t('entry.page.backToSearch'), href: backHref }}
+		/>
 	{:else if error}
-		<StateNote kind="error" level={headingLevel === 1 ? 1 : 2} text={error} action={{ label: t('common.action.retry'), onclick: retry }} />
+		<StateNote
+			kind="error"
+			level={headingLevel === 1 ? 1 : 2}
+			text={error}
+			action={{ label: t('common.action.retry'), onclick: retry }}
+		/>
 	{:else if entry}
 		{#if isOfflineCopy(entry)}
 			<Notice title={t('entry.offline.title')} text={t('entry.offline.text')} />
@@ -427,25 +438,39 @@
 		<header class="head" class:with-ring={ring !== null}>
 			{#if ring}
 				<div class="ring">
-					<MasteryRing value={ring.value} stage={ring.stage} href={entry.kind === 'character' ? `/entry/${entry.id}/stats` : undefined} />
+					<MasteryRing
+						value={ring.value}
+						stage={ring.stage}
+						href={entry.kind === 'character' ? `/entry/${entry.id}/stats` : undefined}
+					/>
 				</div>
 			{/if}
 			<!-- The word, its other forms and readings sit beside the ring's column, so a long readings line wraps
 			     before the ring and its stage label instead of running under them. -->
 			<div class="title">
 				<div class="word-line">
-					<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="written" bind:this={headingEl} tabindex="-1" lang={studyLang(entry.language)}>{entry.written}</svelte:element>
+					<svelte:element
+						this={headingLevel === 1 ? 'h1' : 'h2'}
+						class="written"
+						bind:this={headingEl}
+						tabindex="-1"
+						lang={studyLang(entry.language)}
+					>
+						{entry.written}
+					</svelte:element>
 					{#each entry.variants as variant (variant.id)}
-						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}
-							>{variant.written} <small>{variantText(entry, variant)}</small></a
-						>
+						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}>
+							{variant.written} <small>{variantText(entry, variant)}</small>
+						</a>
 					{/each}
 				</div>
 				{#if alsoWritten.length > 0}
 					<p class="also-written">
-						<Msg key="entry.page.alsoWritten" args={{ forms: joinForms(alsoWritten, entry.language) }}
-							>{#snippet forms(text: string)}<span lang={studyLang(entry?.language)}>{text}</span>{/snippet}</Msg
-						>
+						<Msg key="entry.page.alsoWritten" args={{ forms: joinForms(alsoWritten, entry.language) }}>
+							{#snippet forms(text: string)}<span lang={studyLang(entry?.language)}>
+									{text}
+								</span>{/snippet}
+						</Msg>
 					</p>
 				{/if}
 				<div class="reads">
@@ -468,7 +493,12 @@
 			</div>
 			{#key entry.id}<EntryPitch entryId={entry.id} language={entry.language} />{/key}
 			<!-- Say it (#136): shadow the word; nothing kept, nothing counted. -->
-			{#key entry.id}<SayIt text={entry.written} language={entry.language} readings={entry.readings} entryId={entry.id} />{/key}
+			{#key entry.id}<SayIt
+					text={entry.written}
+					language={entry.language}
+					readings={entry.readings}
+					entryId={entry.id}
+				/>{/key}
 			{#if credit}<p class="credit">{credit}</p>{/if}
 			<div class="chips">
 				<TagList {tags} max={4} label={t('entry.tags.label')} />
@@ -488,7 +518,14 @@
 					kind={entry.kind}
 				/>
 				{#if session.workspaces.current && app.auth.token}
-					<IconButton icon="check" label={t('entry.known.mark')} pressed={known} disabled={knownBusy} aria-busy={knownBusy} onclick={() => void toggleKnown()} />
+					<IconButton
+						icon="check"
+						label={t('entry.known.mark')}
+						pressed={known}
+						disabled={knownBusy}
+						aria-busy={knownBusy}
+						onclick={() => void toggleKnown()}
+					/>
 				{/if}
 				{#if !editing}
 					<IconButton icon="edit" label={t('entry.page.edit')} href={`/entry/${entry.id}?edit=1`} />
@@ -499,173 +536,249 @@
 		</header>
 
 		{#if editing}
-		{#key entry.id}
-			<EntryEditForm entry={entry} onSaved={handleSaved} onCancel={closeEditor} />
-		{/key}
-	{:else}
-		<div class="columns">
-			<div class="main">
-				{#key entry.id}<Senses senses={entry.senses} senseGroups={entry.senseGroups} />{/key}
-				<Sentences sentences={entry.sentences} language={entry.language} term={entry.written} aiLabelOf={(mark) => aiLabel(mark, providerNames)}>
-					{#snippet actions(sentence: Sentence, id: string)}
-						<ExampleActions describedBy={id} onremove={(reason) => sentenceActions.removeAi(sentence, reason)} />
-					{/snippet}
-					{#snippet ownActions(sentence: Sentence, id: string)}
-						<Button variant="plain" aria-describedby={id} onclick={() => void sentenceActions.makeReadCard(sentence)}>{t('entry.sentences.readCard')}</Button>
-						<Button variant="plain" aria-describedby={id} onclick={() => void sentenceActions.removeOwn(sentence)}>{t('entry.sentences.remove')}</Button>
-					{/snippet}
-					{#snippet ownTranslation(sentence: Sentence)}
-						<TranslationEditor entryId={sentence.entryId} {sentence} onsaved={sentenceActions.translated} />
-					{/snippet}
-				</Sentences>
-				{#if sentenceActions.readNote}<p class="read-note" role="status">{sentenceActions.readNote}</p>{/if}
-				{#if sentenceActions.exampleError}<p class="example-error" role="alert">{sentenceActions.exampleError}</p>{/if}
-				{#key entry.id}<AiExamples entry={entry} onkept={sentenceActions.add} />{/key}
-				{#key entry.id}<EntryCorrections {entry} />{/key}
-				{#key entry.id}<CharacterOrigin entryId={entry.id} written={entry.written} language={entry.language} />{/key}
-				{#key entry.id}<WordMap
-						entryId={entry.id}
-						{entry}
-						{confusions}
-						hant={chineseScript(session.workspaces.current?.language ?? entry.language) === 'Hant'}
-					/>{/key}
-				{#if related.length > 0}
-					<section class="section related" aria-labelledby="related-heading">
-						<SectionHeading id="related-heading" text={t('entry.page.related')} />
-						<p class="related-row">
-							{#each related as word, i (word)}
-								{#if i > 0}<span class="sep" aria-hidden="true">·</span>{/if}
-								<a href={`/search?q=${encodeURIComponent(word)}`} lang={studyLang(entry.language)}>{word}</a>
-							{/each}
-						</p>
-					</section>
-				{/if}
-			</div>
-			<aside class="side">
-				{#if entry.characters && entry.characters.length > 0}
-					<section class="section chars-of-word" aria-labelledby="chars-of-word-heading">
-						<SectionHeading id="chars-of-word-heading" text={t('entry.page.characters')} />
-						<ul class="char-list">
-							{#each entry.characters as c (c.id)}
-								<li>
-									<a class="char" href={`/entry/${c.id}`}>
-										<span class="glyph" lang={studyLang(entry.language)}>{c.written}</span>
-										<span class="char-meta">
-											{#if c.reading && roman.shows(c.reading.type)}<span class="reading" lang={readingLang(c.reading.type, entry.language)}>{c.reading.value}</span>{/if}
-											{#if c.gloss}<span class="gloss" lang={glossLang(undefined)}>{c.gloss}</span>{/if}
-											{#if characterMeta(c)}<small>{characterMeta(c)}</small>{/if}
-										</span>
+			{#key entry.id}
+				<EntryEditForm {entry} onSaved={handleSaved} onCancel={closeEditor} />
+			{/key}
+		{:else}
+			<div class="columns">
+				<div class="main">
+					{#key entry.id}<Senses senses={entry.senses} senseGroups={entry.senseGroups} />{/key}
+					<Sentences
+						sentences={entry.sentences}
+						language={entry.language}
+						term={entry.written}
+						aiLabelOf={(mark) => aiLabel(mark, providerNames)}
+					>
+						{#snippet actions(sentence: Sentence, id: string)}
+							<ExampleActions
+								describedBy={id}
+								onremove={(reason) => sentenceActions.removeAi(sentence, reason)}
+							/>
+						{/snippet}
+						{#snippet ownActions(sentence: Sentence, id: string)}
+							<Button
+								variant="plain"
+								aria-describedby={id}
+								onclick={() => void sentenceActions.makeReadCard(sentence)}
+							>
+								{t('entry.sentences.readCard')}
+							</Button>
+							<Button
+								variant="plain"
+								aria-describedby={id}
+								onclick={() => void sentenceActions.removeOwn(sentence)}
+							>
+								{t('entry.sentences.remove')}
+							</Button>
+						{/snippet}
+						{#snippet ownTranslation(sentence: Sentence)}
+							<TranslationEditor
+								entryId={sentence.entryId}
+								{sentence}
+								onsaved={sentenceActions.translated}
+							/>
+						{/snippet}
+					</Sentences>
+					{#if sentenceActions.readNote}<p class="read-note" role="status">{sentenceActions.readNote}</p>{/if}
+					{#if sentenceActions.exampleError}<p class="example-error" role="alert">
+							{sentenceActions.exampleError}
+						</p>{/if}
+					{#key entry.id}<AiExamples {entry} onkept={sentenceActions.add} />{/key}
+					{#key entry.id}<EntryCorrections {entry} />{/key}
+					{#key entry.id}<CharacterOrigin
+							entryId={entry.id}
+							written={entry.written}
+							language={entry.language}
+						/>{/key}
+					{#key entry.id}<WordMap
+							entryId={entry.id}
+							{entry}
+							{confusions}
+							hant={chineseScript(session.workspaces.current?.language ?? entry.language) === 'Hant'}
+						/>{/key}
+					{#if related.length > 0}
+						<section class="section related" aria-labelledby="related-heading">
+							<SectionHeading id="related-heading" text={t('entry.page.related')} />
+							<p class="related-row">
+								{#each related as word, i (word)}
+									{#if i > 0}<span class="sep" aria-hidden="true">·</span>{/if}
+									<a href={`/search?q=${encodeURIComponent(word)}`} lang={studyLang(entry.language)}>
+										{word}
 									</a>
-								</li>
-							{/each}
-						</ul>
-					</section>
-				{/if}
-				{#if confusions.length > 0}
-					<section class="section" aria-labelledby="confused-heading">
-						<SectionHeading id="confused-heading" text={t('entry.page.confusedWith')} />
-						<ul class="plain-list confused">
-							{#each confusions as c (c.char)}
-								<li>
-									{#if confusions.length > 1 || c.char !== entry.written}<span lang={studyLang(entry.language)}>{c.char}</span><span class="sep" aria-hidden="true">→</span>{/if}
-									{#each c.others as other, i (other)}
-										{#if i > 0}<span class="sep" aria-hidden="true">·</span>{/if}
-										<a href={`/search?q=${encodeURIComponent(other)}`} lang={studyLang(entry.language)}>{other}</a>
-									{/each}
-								</li>
-							{/each}
-						</ul>
-					</section>
-				{/if}
-				{#if entry.kind === 'character' && tree.length > 0}
-					<section class="section" aria-labelledby="parts-heading">
-						<SectionHeading id="parts-heading" text={t('entry.parts.title')} />
-						<PartsTree root={entry.written} label={t('entry.parts.label', { char: entry.written })} parts={tree} lang={studyLang(entry.language)} />
-					</section>
-				{/if}
-				{#if wordsWith.length > 0}
-					<section class="section" aria-labelledby="words-with-heading">
-						<SectionHeading id="words-with-heading" text={t('entry.wordsWith.title')} />
-						<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: entry.written })}>
-							{#each wordsWith as hit (hit.id)}
-								{@const reading = roman.shown(hit.readings)[0]}
-								<li>
-									<WordRow
-										word={hit.written}
-										lang={studyLang(hit.language)}
-										href={`/entry/${hit.id}`}
-										reading={reading?.value}
-										readingLang={reading ? readingLang(reading.type, hit.language) : undefined}
-										gloss={firstGloss(hit, hiddenDictionaries(session.workspaces.current))}
-									/>
-								</li>
-							{/each}
-						</ul>
-					</section>
-				{/if}
-				{#if strokeChar !== null && entry.kind !== 'character'}
-					<Anatomy char={strokeChar} language={entry.language} radical={entry.kind === 'character' ? radicalWritten : ''} />
-				{/if}
-				{#if profileOf(entry.language).strokes && strokeChar !== null}
-					<section class="section" aria-labelledby="stroke-heading">
-						<SectionHeading id="stroke-heading" text={t('entry.page.strokeOrder')} />
-						{#if entry.kind === 'word' && entry.characters && entry.characters.length > 1}
-							<p class="pick">
-								{#each entry.characters as c (c.id)}
-									<button
-									type="button"
-									class="pick-char"
-									aria-pressed={strokeChar === c.written}
-									aria-label={t('entry.strokes.pick', { char: c.written })}
-									onclick={() => (chosenChar = c.written)}
-									lang={studyLang(entry.language)}>{c.written}</button>
 								{/each}
 							</p>
-						{/if}
-						<StrokePlayer char={strokeChar} lang={entry.language} />
-					</section>
-				{/if}
-				{#if !editing && session.workspaces.current}
-					{#key `${session.workspaces.current.id}:${entry.id}:${noteVersion}`}
-						<EntryNote workspaceId={session.workspaces.current.id} entryId={entry.id} />
-					{/key}
-					{#if session.permissions.can('shareNotes')}
-						{#key `${session.workspaces.current.id}:${entry.id}`}
-							<SharedNotes
-								entryId={entry.id}
-								entryLanguage={entry.language}
-								workspaceId={session.workspaces.current.id}
-								oncopied={() => noteVersion++}
-							/>
-						{/key}
+						</section>
 					{/if}
-				{/if}
-				{#if entry.radicalId !== null}
-					<section class="section" aria-labelledby="radical-heading">
-						<SectionHeading id="radical-heading" text={t('entry.page.radical')} />
-						<p>
-							<a href={`/entry/${entry.radicalId}`}>{radicalWritten || t('entry.page.radicalFallback', { number: `#${entry.radicalId}` })}</a>
-							{#if lookupLinks.withRadical}· <a href={lookupLinks.withRadical}>{t('entry.page.withRadical')}</a>{/if}
-						</p>
-					</section>
-				{/if}
-				{#if chars.length > 0}
-					<section class="section" aria-labelledby="chars-heading">
-						<SectionHeading id="chars-heading" text={t('entry.page.underRadical')} />
-						{#if lookupLinks.browse}<p class="browse"><a href={lookupLinks.browse}>{t('entry.page.browseStrokes')}</a></p>{/if}
-						<ul class="plain-list">
-							{#each chars as char (char.id)}
-								{@const charReading = roman.shown(char.readings)[0]}
-								<li><a href={`/entry/${char.id}`} lang={studyLang(entry.language)}>{char.written}</a>
-									{#if charReading}<span class="reading"><ReadingText type={charReading.type} value={charReading.value} language={entry.language} /></span>{/if}
-								</li>
-							{/each}
-						</ul>
-					</section>
-				{/if}
-			</aside>
-		</div>
-	{/if}
+				</div>
+				<aside class="side">
+					{#if entry.characters && entry.characters.length > 0}
+						<section class="section chars-of-word" aria-labelledby="chars-of-word-heading">
+							<SectionHeading id="chars-of-word-heading" text={t('entry.page.characters')} />
+							<ul class="char-list">
+								{#each entry.characters as c (c.id)}
+									<li>
+										<a class="char" href={`/entry/${c.id}`}>
+											<span class="glyph" lang={studyLang(entry.language)}>{c.written}</span>
+											<span class="char-meta">
+												{#if c.reading && roman.shows(c.reading.type)}<span
+														class="reading"
+														lang={readingLang(c.reading.type, entry.language)}
+													>
+														{c.reading.value}
+													</span>{/if}
+												{#if c.gloss}<span class="gloss" lang={glossLang(undefined)}>
+														{c.gloss}
+													</span>{/if}
+												{#if characterMeta(c)}<small>{characterMeta(c)}</small>{/if}
+											</span>
+										</a>
+									</li>
+								{/each}
+							</ul>
+						</section>
+					{/if}
+					{#if confusions.length > 0}
+						<section class="section" aria-labelledby="confused-heading">
+							<SectionHeading id="confused-heading" text={t('entry.page.confusedWith')} />
+							<ul class="plain-list confused">
+								{#each confusions as c (c.char)}
+									<li>
+										{#if confusions.length > 1 || c.char !== entry.written}<span
+												lang={studyLang(entry.language)}
+											>
+												{c.char}
+											</span><span class="sep" aria-hidden="true">→</span>{/if}
+										{#each c.others as other, i (other)}
+											{#if i > 0}<span class="sep" aria-hidden="true">·</span>{/if}
+											<a
+												href={`/search?q=${encodeURIComponent(other)}`}
+												lang={studyLang(entry.language)}
+											>
+												{other}
+											</a>
+										{/each}
+									</li>
+								{/each}
+							</ul>
+						</section>
+					{/if}
+					{#if entry.kind === 'character' && tree.length > 0}
+						<section class="section" aria-labelledby="parts-heading">
+							<SectionHeading id="parts-heading" text={t('entry.parts.title')} />
+							<PartsTree
+								root={entry.written}
+								label={t('entry.parts.label', { char: entry.written })}
+								parts={tree}
+								lang={studyLang(entry.language)}
+							/>
+						</section>
+					{/if}
+					{#if wordsWith.length > 0}
+						<section class="section" aria-labelledby="words-with-heading">
+							<SectionHeading id="words-with-heading" text={t('entry.wordsWith.title')} />
+							<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: entry.written })}>
+								{#each wordsWith as hit (hit.id)}
+									{@const reading = roman.shown(hit.readings)[0]}
+									<li>
+										<WordRow
+											word={hit.written}
+											lang={studyLang(hit.language)}
+											href={`/entry/${hit.id}`}
+											reading={reading?.value}
+											readingLang={reading ? readingLang(reading.type, hit.language) : undefined}
+											gloss={firstGloss(hit, hiddenDictionaries(session.workspaces.current))}
+										/>
+									</li>
+								{/each}
+							</ul>
+						</section>
+					{/if}
+					{#if strokeChar !== null && entry.kind !== 'character'}
+						<Anatomy
+							char={strokeChar}
+							language={entry.language}
+							radical={entry.kind === 'character' ? radicalWritten : ''}
+						/>
+					{/if}
+					{#if profileOf(entry.language).strokes && strokeChar !== null}
+						<section class="section" aria-labelledby="stroke-heading">
+							<SectionHeading id="stroke-heading" text={t('entry.page.strokeOrder')} />
+							{#if entry.kind === 'word' && entry.characters && entry.characters.length > 1}
+								<p class="pick">
+									{#each entry.characters as c (c.id)}
+										<button
+											type="button"
+											class="pick-char"
+											aria-pressed={strokeChar === c.written}
+											aria-label={t('entry.strokes.pick', { char: c.written })}
+											onclick={() => (chosenChar = c.written)}
+											lang={studyLang(entry.language)}
+										>
+											{c.written}
+										</button>
+									{/each}
+								</p>
+							{/if}
+							<StrokePlayer char={strokeChar} lang={entry.language} />
+						</section>
+					{/if}
+					{#if !editing && session.workspaces.current}
+						{#key `${session.workspaces.current.id}:${entry.id}:${noteVersion}`}
+							<EntryNote workspaceId={session.workspaces.current.id} entryId={entry.id} />
+						{/key}
+						{#if session.permissions.can('shareNotes')}
+							{#key `${session.workspaces.current.id}:${entry.id}`}
+								<SharedNotes
+									entryId={entry.id}
+									entryLanguage={entry.language}
+									workspaceId={session.workspaces.current.id}
+									oncopied={() => noteVersion++}
+								/>
+							{/key}
+						{/if}
+					{/if}
+					{#if entry.radicalId !== null}
+						<section class="section" aria-labelledby="radical-heading">
+							<SectionHeading id="radical-heading" text={t('entry.page.radical')} />
+							<p>
+								<a href={`/entry/${entry.radicalId}`}>
+									{radicalWritten ||
+										t('entry.page.radicalFallback', { number: `#${entry.radicalId}` })}
+								</a>
+								{#if lookupLinks.withRadical}· <a href={lookupLinks.withRadical}>
+										{t('entry.page.withRadical')}
+									</a>{/if}
+							</p>
+						</section>
+					{/if}
+					{#if chars.length > 0}
+						<section class="section" aria-labelledby="chars-heading">
+							<SectionHeading id="chars-heading" text={t('entry.page.underRadical')} />
+							{#if lookupLinks.browse}<p class="browse">
+									<a href={lookupLinks.browse}>{t('entry.page.browseStrokes')}</a>
+								</p>{/if}
+							<ul class="plain-list">
+								{#each chars as char (char.id)}
+									{@const charReading = roman.shown(char.readings)[0]}
+									<li>
+										<a href={`/entry/${char.id}`} lang={studyLang(entry.language)}>
+											{char.written}
+										</a>
+										{#if charReading}<span class="reading">
+												<ReadingText
+													type={charReading.type}
+													value={charReading.value}
+													language={entry.language}
+												/>
+											</span>{/if}
+									</li>
+								{/each}
+							</ul>
+						</section>
+					{/if}
+				</aside>
+			</div>
+		{/if}
 	{/if}
 </div>
 

@@ -44,7 +44,9 @@ export function validItem(drill: string, item: string): boolean {
  * entry); a Japanese kanji card is not a word.
  */
 export function studiedNounIds(history: Pick<StudyHistory, 'cards' | 'reviews'>, characters: boolean): number[] {
-	const entryOf = new Map(history.cards.filter((c) => characters || c.entryKind !== 'character').map((c) => [c.id, c.entryId]));
+	const entryOf = new Map(
+		history.cards.filter((c) => characters || c.entryKind !== 'character').map((c) => [c.id, c.entryId])
+	);
 	const first = new Map<number, string>();
 	for (const r of history.reviews) {
 		const entry = entryOf.get(r.payload.cardId);

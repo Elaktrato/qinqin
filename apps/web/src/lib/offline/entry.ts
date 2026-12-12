@@ -7,7 +7,15 @@
 // headword is the display form (displayForm.ts); `senses` one row per gloss; the radical is the lowest radical link;
 // a word's characters are its distinct Han characters (at most eight), each the character entry with that form.
 
-import type { AppliedCorrection, Entry, EntryBase, EntryCharacter, OfflineMarked, SenseGroup, SenseView } from '#lib/api/types.ts';
+import type {
+	AppliedCorrection,
+	Entry,
+	EntryBase,
+	EntryCharacter,
+	OfflineMarked,
+	SenseGroup,
+	SenseView
+} from '#lib/api/types.ts';
 import type { OverlayItem } from '#lib/api/offline.ts';
 import { displayForm } from '#lib/entry/displayForm.ts';
 import { usesHan } from '#lib/languages/index.ts';
@@ -40,12 +48,17 @@ export async function sensesOfAll(db: OfflineDB, records: readonly EntryRecord[]
 
 async function linkTargets(db: OfflineDB, records: readonly EntryRecord[], type: string): Promise<number[]> {
 	const ids = new Set<number>();
-	for (const r of records) for (const l of await db.linksFrom(r.dict, r.rev, r.id)) if (l.type === type) ids.add(l.toId);
+	for (const r of records)
+		for (const l of await db.linksFrom(r.dict, r.rev, r.id)) if (l.type === type) ids.add(l.toId);
 	return [...ids].sort((a, b) => a - b);
 }
 
 /** The display form of a record with the first sense's tags (usually kana) and the readings shown. */
-function writtenOf(record: EntryRecord, readings: readonly { type: string; value: string; flags?: readonly string[] }[], firstSense: SenseRecord | undefined): string {
+function writtenOf(
+	record: EntryRecord,
+	readings: readonly { type: string; value: string; flags?: readonly string[] }[],
+	firstSense: SenseRecord | undefined
+): string {
 	return displayForm({ forms: record.forms, readings, senses: firstSense ? [{ tags: firstSense.tags }] : [] });
 }
 
@@ -66,7 +79,16 @@ export function baseOf(
 		id: r.id,
 		language,
 		kind: r.kind,
-		written: writtenOf(r, readings ? readings.map((x) => ({ ...x, flags: r.readings.find((k) => k.type === x.type && k.value === x.value)?.flags ?? [] })) : r.readings, firstSense),
+		written: writtenOf(
+			r,
+			readings
+				? readings.map((x) => ({
+						...x,
+						flags: r.readings.find((k) => k.type === x.type && k.value === x.value)?.flags ?? []
+					}))
+				: r.readings,
+			firstSense
+		),
 		readings: shown.map((x, ord) => ({ type: x.type, value: x.value, plain: x.plain, ord })),
 		attrs: { ...r.attrs },
 		radicalId
@@ -74,7 +96,11 @@ export function baseOf(
 }
 
 /** baseById: the EntryBase of an entry kept on the device, or null. */
-export async function baseById(db: OfflineDB, dicts: Map<number, DictionaryRecord>, id: number): Promise<EntryBase | null> {
+export async function baseById(
+	db: OfflineDB,
+	dicts: Map<number, DictionaryRecord>,
+	id: number
+): Promise<EntryBase | null> {
 	const records = await recordsOf(db, id);
 	if (records.length === 0) return null;
 	const first = (await db.sensesOf(records[0].dict, records[0].rev, id))[0];
@@ -131,8 +157,17 @@ export function layerOverlay(
 	senses: readonly SenseRecord[],
 	items: readonly OverlayItem[]
 ): { readings: { type: string; value: string; plain: string }[]; senses: LayeredSense[]; applied: number[] } {
-	const layer = senses.map((s) => ({ dictionaryId: s.dict, ord: s.ord, pos: s.pos, glosses: s.glosses, rich: s.rich }));
-	const out = applyOverlay({ readings: readings.map((r) => ({ type: r.type, value: r.value, plain: r.plain })), senses: layer }, items);
+	const layer = senses.map((s) => ({
+		dictionaryId: s.dict,
+		ord: s.ord,
+		pos: s.pos,
+		glosses: s.glosses,
+		rich: s.rich
+	}));
+	const out = applyOverlay(
+		{ readings: readings.map((r) => ({ type: r.type, value: r.value, plain: r.plain })), senses: layer },
+		items
+	);
 	const marks = senseCorrections(layer, items);
 	const layered: LayeredSense[] = [];
 	let k = 0;
@@ -144,12 +179,19 @@ export function layerOverlay(
 	return { readings: out.readings, senses: layered, applied: out.applied };
 }
 
-async function charactersOf(db: OfflineDB, dicts: Map<number, DictionaryRecord>, language: string, written: string): Promise<EntryCharacter[]> {
+async function charactersOf(
+	db: OfflineDB,
+	dicts: Map<number, DictionaryRecord>,
+	language: string,
+	written: string
+): Promise<EntryCharacter[]> {
 	const out: EntryCharacter[] = [];
 	const seen = new Set<number>();
 	for (const ch of new Set([...written].filter((c) => HAN.test(c)))) {
 		if (out.length === MAX_CHARACTERS) break;
-		const candidates = (await db.entriesByForm(ch)).filter((e) => e.kind === 'character' && dicts.get(e.dict)?.language === language).sort((a, b) => a.id - b.id);
+		const candidates = (await db.entriesByForm(ch))
+			.filter((e) => e.kind === 'character' && dicts.get(e.dict)?.language === language)
+			.sort((a, b) => a.id - b.id);
 		const picked = candidates.find((e) => e.forms[0]?.text === ch) ?? candidates[0];
 		if (picked === undefined || seen.has(picked.id)) continue;
 		seen.add(picked.id);
@@ -191,8 +233,20 @@ export async function offlineEntry(db: OfflineDB, id: number, userId: number | n
 	const flat: SenseView[] = [];
 	layered.senses.forEach(({ sense: s, pack, mark }) => {
 		const d = dicts.get(s.dictionaryId);
-		const credit = { dictionaryId: s.dictionaryId, dictionaryName: d?.name || d?.packId || '', packId: d?.packId ?? '', license: d?.license ?? '', attribution: d?.attribution ?? '' };
-		const group: SenseGroup = { ...credit, pos: [...s.pos], tags: pack ? [...pack.tags] : [], glosses: [...s.glosses], xrefs: pack ? [...pack.xrefs] : [] };
+		const credit = {
+			dictionaryId: s.dictionaryId,
+			dictionaryName: d?.name || d?.packId || '',
+			packId: d?.packId ?? '',
+			license: d?.license ?? '',
+			attribution: d?.attribution ?? ''
+		};
+		const group: SenseGroup = {
+			...credit,
+			pos: [...s.pos],
+			tags: pack ? [...pack.tags] : [],
+			glosses: [...s.glosses],
+			xrefs: pack ? [...pack.xrefs] : []
+		};
 		const rich = richOf(s.rich);
 		if (rich !== undefined) group.rich = rich;
 		const scope = scopeOf(d);
@@ -212,7 +266,11 @@ export async function offlineEntry(db: OfflineDB, id: number, userId: number | n
 	const corrections: AppliedCorrection[] = items
 		.filter((c) => layered.applied.includes(c.id))
 		.map((c) => {
-			const out: AppliedCorrection = { id: c.id, kind: c.kind, group: c.groupId === null ? null : { id: c.groupId, name: c.groupName ?? '' } };
+			const out: AppliedCorrection = {
+				id: c.id,
+				kind: c.kind,
+				group: c.groupId === null ? null : { id: c.groupId, name: c.groupName ?? '' }
+			};
 			if (c.patch.example) out.example = { text: c.patch.example.text, translation: c.patch.example.translation };
 			return out;
 		});
@@ -222,12 +280,18 @@ export async function offlineEntry(db: OfflineDB, id: number, userId: number | n
 		variants,
 		sentences: [],
 		senses: flat,
-		forms: first.forms.map((f) => (f.pri > 0 ? { text: f.text, flags: [...f.flags], pri: f.pri } : { text: f.text, flags: [...f.flags] })),
+		forms: first.forms.map((f) =>
+			f.pri > 0 ? { text: f.text, flags: [...f.flags], pri: f.pri } : { text: f.text, flags: [...f.flags] }
+		),
 		senseGroups,
-		characters: base.kind === 'word' && usesHan(language) ? await charactersOf(db, dicts, language, base.written) : [],
+		characters:
+			base.kind === 'word' && usesHan(language) ? await charactersOf(db, dicts, language, base.written) : [],
 		// The server adds its own key first; the device has the forms (and a kana word's readings), which the images
 		// packages map too.
-		pictureTargets: first.forms.length > 0 ? first.forms.map((f) => f.text) : first.readings.filter((r) => r.type === 'kana').map((r) => r.value),
+		pictureTargets:
+			first.forms.length > 0
+				? first.forms.map((f) => f.text)
+				: first.readings.filter((r) => r.type === 'kana').map((r) => r.value),
 		offline: true
 	};
 	if (corrections.length > 0) entry.corrections = corrections;

@@ -45,14 +45,24 @@
 	<ul class="rows">
 		{#each rows as row (row.key)}
 			<li>
-				<Select label={row.label} hint={row.hint} value={form.shown(row.key, row.value)} options={row.options} disabled={form.busy}
-					onchange={(e) => setValue(row.key, e.currentTarget.value)} />
+				<Select
+					label={row.label}
+					hint={row.hint}
+					value={form.shown(row.key, row.value)}
+					options={row.options}
+					disabled={form.busy}
+					onchange={(e) => setValue(row.key, e.currentTarget.value)}
+				/>
 				<div class="state">
 					<Tag>{row.summary}</Tag>
 					{#if row.narrowed}
-						<Button disabled={form.busy} onclick={() => lift(row.key)} aria-label={t('groups.permissions.liftNamed', { name: row.label })}
-							>{t('groups.permissions.lift')}</Button
+						<Button
+							disabled={form.busy}
+							onclick={() => lift(row.key)}
+							aria-label={t('groups.permissions.liftNamed', { name: row.label })}
 						>
+							{t('groups.permissions.lift')}
+						</Button>
 					{/if}
 				</div>
 			</li>

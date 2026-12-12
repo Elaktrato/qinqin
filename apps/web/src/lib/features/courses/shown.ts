@@ -36,17 +36,29 @@ export function shownCourse(course: Course, voice: boolean): Course {
 				if (lessons.length > 0 || unit.test) units.push({ ...unit, lessons });
 			}
 		}
-		if (units.length > 0) sections.push(units.every((u, i) => u === section.units[i]) && units.length === section.units.length ? section : { ...section, units });
+		if (units.length > 0)
+			sections.push(
+				units.every((u, i) => u === section.units[i]) && units.length === section.units.length
+					? section
+					: { ...section, units }
+			);
 	}
 	return changed ? { ...course, sections } : course;
 }
 
 /** hidesListening: a listening lesson of the course is left out for want of a voice (the course page says so once). */
 export function hidesListening(course: Course, voice: boolean): boolean {
-	return !voice && course.sections.some((s) => s.units.some((u) => u.words.length > 0 && u.lessons.some((l) => l.kind === 'listening')));
+	return (
+		!voice &&
+		course.sections.some((s) =>
+			s.units.some((u) => u.words.length > 0 && u.lessons.some((l) => l.kind === 'listening'))
+		)
+	);
 }
 
-type VoiceSession = Pick<Session, 'aiVoice' | 'workspaces'> & { naturalVoice?: Pick<Session['naturalVoice'], 'usable'> };
+type VoiceSession = Pick<Session, 'aiVoice' | 'workspaces'> & {
+	naturalVoice?: Pick<Session['naturalVoice'], 'usable'>;
+};
 
 /**
  * courseVoice: a voice can speak the course's language here: the AI voice (#301) while it is on and the device is

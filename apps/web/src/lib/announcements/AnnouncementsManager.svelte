@@ -104,7 +104,9 @@
 </script>
 
 <Section title={t('announcements.manage.title')}>
-	<p class="muted" tabindex="-1" bind:this={top}>{kind === 'server' ? t('announcements.manage.introServer') : t('announcements.manage.introGroup')}</p>
+	<p class="muted" tabindex="-1" bind:this={top}>
+		{kind === 'server' ? t('announcements.manage.introServer') : t('announcements.manage.introGroup')}
+	</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if loaded && list.length === 0}
 		<p class="muted">{t('announcements.manage.none')}</p>
@@ -118,25 +120,39 @@
 						<div class="tags">
 							<Tag>{stateLabel(st)}</Tag>
 							{#if a.severity === 'important'}<Tag>{t('announcements.severity.important')}</Tag>{/if}
-							{#if a.email}<Tag>{a.mailDone ? t('announcements.manage.mailed') : t('announcements.manage.mailing')}</Tag>{/if}
+							{#if a.email}<Tag>
+									{a.mailDone ? t('announcements.manage.mailed') : t('announcements.manage.mailing')}
+								</Tag>{/if}
 						</div>
 					</div>
 					<div lang={a.lang}><AnnouncementBody text={a.body} /></div>
 					<p class="muted">
-						{a.audience === 'all' ? t('announcements.audience.all') : a.groups.map((g) => g.name).join(', ')} ·
+						{a.audience === 'all'
+							? t('announcements.audience.all')
+							: a.groups.map((g) => g.name).join(', ')} ·
 						{formatDateTime(a.startsAt)}{a.endsAt ? ' – ' + formatDateTime(a.endsAt) : ''}
 						{#if kind === 'server' && a.group}· {t('announcements.from.group', { name: a.group.name })}{/if}
 						{#if a.author}· {t('announcements.manage.by', { name: a.author.name })}{/if}
 					</p>
 					<div class="actions">
-						<Button onclick={() => edit(a)} aria-label={t('announcements.manage.editNamed', { title: a.title })}>{t('announcements.manage.edit')}</Button>
+						<Button
+							onclick={() => edit(a)}
+							aria-label={t('announcements.manage.editNamed', { title: a.title })}
+						>
+							{t('announcements.manage.edit')}
+						</Button>
 						{#if confirmDelete === a.id}
-							<Button tone="danger" disabled={busy} onclick={() => void remove(a.id)}>{t('announcements.manage.confirmDelete')}</Button>
+							<Button tone="danger" disabled={busy} onclick={() => void remove(a.id)}>
+								{t('announcements.manage.confirmDelete')}
+							</Button>
 							<Button onclick={() => (confirmDelete = null)}>{t('announcements.editor.cancel')}</Button>
 						{:else}
-							<Button onclick={() => (confirmDelete = a.id)} aria-label={t('announcements.manage.deleteNamed', { title: a.title })}
-								>{t('announcements.manage.delete')}</Button
+							<Button
+								onclick={() => (confirmDelete = a.id)}
+								aria-label={t('announcements.manage.deleteNamed', { title: a.title })}
 							>
+								{t('announcements.manage.delete')}
+							</Button>
 						{/if}
 					</div>
 				</li>

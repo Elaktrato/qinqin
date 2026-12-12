@@ -25,7 +25,10 @@ const marks = (ids: number[]): KnownIndex => ({ ...EMPTY_KNOWN_INDEX, marks: new
 describe('docs/contracts/courses/tests.json', () => {
 	it('budget', () => {
 		for (const c of fixture.budget.cases) {
-			expect(budget({ questions: c.questions, words: c.words, grammar: c.grammar, text: c.text }), c.name).toEqual(c.expect);
+			expect(
+				budget({ questions: c.questions, words: c.words, grammar: c.grammar, text: c.text }),
+				c.name
+			).toEqual(c.expect);
 		}
 	});
 
@@ -62,7 +65,8 @@ describe('docs/contracts/courses/tests.json', () => {
 				expect(gap, c.name).toMatchObject({ before: c.expect.before, after: c.expect.after, answer: c.form });
 				expect(gap!.choices, c.name).toHaveLength(c.expect.choices + 1);
 				expect(gap!.choices).toContain(c.form);
-				for (const choice of gap!.choices) if (choice !== c.form) expect(c.sentence.includes(choice)).toBe(false);
+				for (const choice of gap!.choices)
+					if (choice !== c.form) expect(c.sentence.includes(choice)).toBe(false);
 			}
 		}
 	});
@@ -85,11 +89,32 @@ describe('docs/contracts/courses/tests.json', () => {
 const course = testCourse();
 const GLOSS: Record<string, string> = { 你好: 'hello', 谢谢: 'thanks', 学习: 'to study', 银行: 'bank', 中国: 'China' };
 const info = new Map<string, WordInfo>(
-	course.sections.flatMap((s) => s.units.flatMap((u) => u.words)).map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: GLOSS[w.key] ?? null }])
+	course.sections
+		.flatMap((s) => s.units.flatMap((u) => u.words))
+		.map((w) => [
+			w.key,
+			{ key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: GLOSS[w.key] ?? null }
+		])
 );
-const grammarItem: GapItem = { id: 'ex1', before: '我', after: '学生。', answer: '是', choices: ['是', '有', '在'], translation: 'I am a student.' };
-const base = { course, info, index: EMPTY_KNOWN_INDEX, voice: false, readingShown: () => true, grammar: new Map([['g:shi', [grammarItem]]]), seed: 's' };
-const questions = (steps: Step[]) => steps.filter((s): s is { kind: 'question'; question: Question } => s.kind === 'question').map((s) => s.question);
+const grammarItem: GapItem = {
+	id: 'ex1',
+	before: '我',
+	after: '学生。',
+	answer: '是',
+	choices: ['是', '有', '在'],
+	translation: 'I am a student.'
+};
+const base = {
+	course,
+	info,
+	index: EMPTY_KNOWN_INDEX,
+	voice: false,
+	readingShown: () => true,
+	grammar: new Map([['g:shi', [grammarItem]]]),
+	seed: 's'
+};
+const questions = (steps: Step[]) =>
+	steps.filter((s): s is { kind: 'question'; question: Question } => s.kind === 'question').map((s) => s.question);
 
 describe('unit tests and section exams (#224)', () => {
 	it('a unit test mixes the unit words, its grammar and its text, up to the question count', () => {
@@ -110,35 +135,62 @@ describe('unit tests and section exams (#224)', () => {
 			expect(q.unit).toBe('hello');
 		}
 		const grammar = qs.find((q) => q.type === 'grammar')!;
-		expect(grammar).toMatchObject({ word: 'g:shi', point: 'g:shi', answer: '是', gap: { before: '我', after: '学生。', translation: 'I am a student.' } });
+		expect(grammar).toMatchObject({
+			word: 'g:shi',
+			point: 'g:shi',
+			answer: '是',
+			gap: { before: '我', after: '学生。', translation: 'I am a student.' }
+		});
 		expect(buildUnitTest({ ...base, unit: 'hello' })).toEqual(flow);
 	});
 
 	it('word questions rotate meaning, form, reading (and listening with a voice); no reading with pinyin hidden', () => {
-		const types = (over: Partial<typeof base>) => new Set(questions(buildUnitTest({ ...base, ...over, unit: 'hello' })!.steps).map((q) => q.type));
+		const types = (over: Partial<typeof base>) =>
+			new Set(questions(buildUnitTest({ ...base, ...over, unit: 'hello' })!.steps).map((q) => q.type));
 		expect(types({})).toEqual(new Set(['meaning', 'form', 'reading', 'grammar']));
 		expect(types({ readingShown: () => false })).toEqual(new Set(['meaning', 'form', 'grammar']));
 		const reading = questions(buildUnitTest({ ...base, unit: 'hello' })!.steps).find((q) => q.type === 'reading')!;
 		expect(reading.prompt).toBe(info.get(reading.word)!.form);
 		expect(reading.answer).toBe(info.get(reading.word)!.reading);
 		expect(reading.choices).toHaveLength(4);
-		const voiced = questions(buildUnitTest({ ...base, voice: true, course: { ...course, checkpoints: { ...course.checkpoints, unit: { questions: 20, passPercent: 80 } } }, unit: 'money' })!.steps);
+		const voiced = questions(
+			buildUnitTest({
+				...base,
+				voice: true,
+				course: { ...course, checkpoints: { ...course.checkpoints, unit: { questions: 20, passPercent: 80 } } },
+				unit: 'money'
+			})!.steps
+		);
 		expect(voiced.map((q) => q.type)).toContain('listen');
 	});
 
 	it('words the app already calls known are asked only when nothing else is left', () => {
 		const small = { ...course, checkpoints: { ...course.checkpoints, unit: { questions: 1, passPercent: 80 } } };
-		const qs = questions(buildUnitTest({ ...base, grammar: new Map(), course: small, index: marks([101]), unit: 'hello' })!.steps);
+		const qs = questions(
+			buildUnitTest({ ...base, grammar: new Map(), course: small, index: marks([101]), unit: 'hello' })!.steps
+		);
 		expect(qs.map((q) => q.word)).toEqual(['谢谢']);
 	});
 
 	it('a text question is a gap in a sentence of the unit text', () => {
 		const withText = structuredClone(course);
 		withText.sections[2].units[0].text = { title: '银行', body: '我在银行工作。' };
-		withText.sections[1].units[1].words.push({ key: '工作', form: '工作', reading: 'gōng zuò', entryId: 106, rank: null, topics: [] });
+		withText.sections[1].units[1].words.push({
+			key: '工作',
+			form: '工作',
+			reading: 'gōng zuò',
+			entryId: 106,
+			rank: null,
+			topics: []
+		});
 		const qs = questions(buildUnitTest({ ...base, course: withText, unit: 'money' })!.steps);
 		const text = qs.find((q) => q.type === 'text')!;
-		expect(text).toMatchObject({ word: '银行', answer: '银行', gap: { before: '我在', after: '工作。' }, unit: 'money' });
+		expect(text).toMatchObject({
+			word: '银行',
+			answer: '银行',
+			gap: { before: '我在', after: '工作。' },
+			unit: 'money'
+		});
 		expect(text.choices).not.toContain('工作');
 	});
 
@@ -146,7 +198,9 @@ describe('unit tests and section exams (#224)', () => {
 		const exam = buildSectionExam({ ...base, section: 'level-1' })!;
 		const qs = questions(exam.steps);
 		expect(exam.passPercent).toBe(75);
-		expect(new Set(qs.filter((q) => q.type !== 'grammar').map((q) => q.word))).toEqual(new Set(['你好', '谢谢', '学习']));
+		expect(new Set(qs.filter((q) => q.type !== 'grammar').map((q) => q.word))).toEqual(
+			new Set(['你好', '谢谢', '学习'])
+		);
 		expect(qs.find((q) => q.word === '学习')!.unit).toBe('study');
 		expect(qs.some((q) => q.type === 'grammar')).toBe(true);
 		expect(buildSectionExam({ ...base, section: 'nope' })).toBeNull();
@@ -162,14 +216,36 @@ describe('unit tests and section exams (#224)', () => {
 	it('what to review: the missed words and grammar points, and the units with misses', () => {
 		const exam = buildSectionExam({ ...base, section: 'level-1' })!;
 		const qs = questions(exam.steps);
-		const results = qs.map((q) => ({ id: q.id, word: q.word, right: q.word !== '学习' && q.type !== 'grammar', retry: false }));
-		expect(reviewOf(course, exam.steps, results)).toEqual({ words: ['学习'], grammar: ['g:shi'], units: ['hello', 'study'] });
-		expect(reviewOf(course, exam.steps, qs.map((q) => ({ id: q.id, word: q.word, right: true, retry: false })))).toEqual({ words: [], grammar: [], units: [] });
+		const results = qs.map((q) => ({
+			id: q.id,
+			word: q.word,
+			right: q.word !== '学习' && q.type !== 'grammar',
+			retry: false
+		}));
+		expect(reviewOf(course, exam.steps, results)).toEqual({
+			words: ['学习'],
+			grammar: ['g:shi'],
+			units: ['hello', 'study']
+		});
+		expect(
+			reviewOf(
+				course,
+				exam.steps,
+				qs.map((q) => ({ id: q.id, word: q.word, right: true, retry: false }))
+			)
+		).toEqual({ words: [], grammar: [], units: [] });
 	});
 
 	it('wordsToLoad: a unit test loads its unit words; an exam a stratified sample of its section, before any gloss is known', () => {
-		expect(wordsToLoad(course, { unit: 'hello' }, EMPTY_KNOWN_INDEX, 's').map((w) => w.key)).toEqual(['你好', '谢谢']);
-		expect(wordsToLoad(course, { section: 'level-1' }, EMPTY_KNOWN_INDEX, 's').map((w) => w.key).sort()).toEqual(['你好', '学习', '谢谢'].sort());
+		expect(wordsToLoad(course, { unit: 'hello' }, EMPTY_KNOWN_INDEX, 's').map((w) => w.key)).toEqual([
+			'你好',
+			'谢谢'
+		]);
+		expect(
+			wordsToLoad(course, { section: 'level-1' }, EMPTY_KNOWN_INDEX, 's')
+				.map((w) => w.key)
+				.sort()
+		).toEqual(['你好', '学习', '谢谢'].sort());
 		const two = wordsToLoad(course, { section: 'level-1' }, EMPTY_KNOWN_INDEX, 's', 2).map((w) => w.key);
 		expect(two).toHaveLength(2);
 		expect(two).toContain('学习');

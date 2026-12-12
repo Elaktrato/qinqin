@@ -50,7 +50,11 @@ export async function feedPreview(groupId: number): Promise<FeedItem[]> {
 	return (await api<{ items?: FeedItem[] }>(`/api/groups/${groupId}/activity/preview`)).items ?? [];
 }
 
-export function reactToItem(groupId: number, item: FeedItem, reacted: boolean): Promise<{ reactions: number; reacted: boolean }> {
+export function reactToItem(
+	groupId: number,
+	item: FeedItem,
+	reacted: boolean
+): Promise<{ reactions: number; reacted: boolean }> {
 	return api<{ reactions: number; reacted: boolean }>(`/api/groups/${groupId}/activity/reaction`, {
 		method: 'PUT',
 		body: { userId: item.userId, item: item.id, reacted }

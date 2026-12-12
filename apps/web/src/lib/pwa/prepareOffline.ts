@@ -163,7 +163,10 @@ function readReceiptAt(storage: Storage | null, key: string): Receipt | null {
 		const raw = storage?.getItem(key);
 		if (!raw) return null;
 		const parsed = JSON.parse(raw) as Partial<Receipt>;
-		return typeof parsed.at === 'number' && typeof parsed.cards === 'number' && typeof parsed.reviews === 'number' && typeof parsed.partition === 'string'
+		return typeof parsed.at === 'number' &&
+			typeof parsed.cards === 'number' &&
+			typeof parsed.reviews === 'number' &&
+			typeof parsed.partition === 'string'
 			? (parsed as Receipt)
 			: null;
 	} catch {
@@ -242,7 +245,14 @@ export async function prepareOffline(
 				// No new pictures this round; what was kept before still answers.
 			}
 		}
-		const saved: Receipt = { at: now, cards: data.cards.length, reviews: data.reviews.length, entries: plan.entryIds.length, pages: d.pullPages(workspaceId), partition };
+		const saved: Receipt = {
+			at: now,
+			cards: data.cards.length,
+			reviews: data.reviews.length,
+			entries: plan.entryIds.length,
+			pages: d.pullPages(workspaceId),
+			partition
+		};
 		try {
 			d.storage?.setItem(key, JSON.stringify(saved));
 		} catch {

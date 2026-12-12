@@ -94,7 +94,10 @@ describe('evaluate', () => {
 		};
 		const all = evaluate(w, data);
 		const tail = evaluate(w, data, { sinceDay: 105 });
-		const items = evaluate(w, { ...data, cards: [{ ...data.cards[0], steps: data.cards[0].steps.slice(0, 2), days: [100, 103] }] });
+		const items = evaluate(w, {
+			...data,
+			cards: [{ ...data.cards[0], steps: data.cards[0].steps.slice(0, 2), days: [100, 103] }]
+		});
 		expect(tail.items).toBe(1);
 		expect(all.items).toBe(2);
 		expect(tail.logLoss).not.toBeCloseTo(items.logLoss, 6);

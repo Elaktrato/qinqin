@@ -5,14 +5,19 @@ import { onActivate, onInstall, onMessage, shellCacheName } from './lifecycle';
 const ORIGIN = 'https://qinqin.example';
 
 function okFetch() {
-	return vi.fn<(req: Request) => Promise<Response>>(async (req) => new Response(`body of ${new URL(req.url).pathname}`));
+	return vi.fn<(req: Request) => Promise<Response>>(
+		async (req) => new Response(`body of ${new URL(req.url).pathname}`)
+	);
 }
 
 describe('onInstall', () => {
 	it('precaches every shell URL plus / into the versioned cache, bypassing the HTTP cache', async () => {
 		const caches = new FakeCacheStorage();
 		const fetchMock = okFetch();
-		await onInstall({ caches, fetch: fetchMock, origin: ORIGIN }, 'v7', ['/_app/immutable/a.js', '/manifest.webmanifest']);
+		await onInstall({ caches, fetch: fetchMock, origin: ORIGIN }, 'v7', [
+			'/_app/immutable/a.js',
+			'/manifest.webmanifest'
+		]);
 		const cache = await caches.open(shellCacheName('v7'));
 		expect([...cache.entries.keys()].sort()).toEqual(
 			[`${ORIGIN}/`, `${ORIGIN}/_app/immutable/a.js`, `${ORIGIN}/manifest.webmanifest`].sort()
@@ -31,7 +36,9 @@ describe('onInstall', () => {
 		const fetchMock = vi.fn(async (req: Request) =>
 			new URL(req.url).pathname === '/b.js' ? new Response('gone', { status: 404 }) : new Response('ok')
 		);
-		await expect(onInstall({ caches, fetch: fetchMock, origin: ORIGIN }, 'v2', ['/a.js', '/b.js'])).rejects.toThrow(/b\.js/);
+		await expect(onInstall({ caches, fetch: fetchMock, origin: ORIGIN }, 'v2', ['/a.js', '/b.js'])).rejects.toThrow(
+			/b\.js/
+		);
 		expect(await caches.keys()).toEqual([]);
 	});
 
@@ -61,7 +68,14 @@ describe('onActivate', () => {
 		}
 		const claim = vi.fn(async () => {});
 		await onActivate({ caches, claim }, 'v7');
-		expect((await caches.keys()).sort()).toEqual(['qinqin-api-v1-abc', 'qinqin-api-v2-future', 'qinqin-fonts-v1', 'qinqin-hanzi-v1', 'qinqin-shell-v7', 'unrelated']);
+		expect((await caches.keys()).sort()).toEqual([
+			'qinqin-api-v1-abc',
+			'qinqin-api-v2-future',
+			'qinqin-fonts-v1',
+			'qinqin-hanzi-v1',
+			'qinqin-shell-v7',
+			'unrelated'
+		]);
 		expect(claim).toHaveBeenCalledTimes(1);
 	});
 });

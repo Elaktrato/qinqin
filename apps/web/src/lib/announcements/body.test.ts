@@ -9,7 +9,8 @@ describe('body.json: the announcement body is text with http(s) links only', () 
 		});
 	}
 	it('never makes a link of another scheme', () => {
-		for (const s of splitBody('javascript:alert(1) vbscript:x data:x file:///etc/passwd')) expect('link' in s).toBe(false);
+		for (const s of splitBody('javascript:alert(1) vbscript:x data:x file:///etc/passwd'))
+			expect('link' in s).toBe(false);
 	});
 	it('a very long address stays text', () => {
 		const long = 'https://example.org/' + 'a'.repeat(2100);

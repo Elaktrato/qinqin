@@ -239,7 +239,11 @@ describe('migration and clearing', () => {
 	// here would make the test fail once the real clock passed it.
 	function v2Item(id: string, userId: number | null = 1): EventItem {
 		const at = new Date(Date.now() - 60_000).toISOString();
-		return { userId, queuedAt: at, event: { id, workspaceId: 7, device: 'web', ts: at, type: 'review', payload: {} } };
+		return {
+			userId,
+			queuedAt: at,
+			event: { id, workspaceId: 7, device: 'web', ts: at, type: 'review', payload: {} }
+		};
 	}
 
 	it('moves the v2 localStorage queue into the store once and sends it', async () => {

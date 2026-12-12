@@ -55,8 +55,10 @@
 					aria-label={name}
 					aria-current={workspace.id === active?.id ? 'true' : undefined}
 					data-current-workspace={workspace.id === active?.id || undefined}
-					onclick={() => choose(workspace.id)}><Flag code={workspace.language} size={24} decorative /></button
+					onclick={() => choose(workspace.id)}
 				>
+					<Flag code={workspace.language} size={24} decorative />
+				</button>
 			</Tooltip>
 		{/each}
 		<IconButton
@@ -70,20 +72,27 @@
 	{#if active && activeDisplay}
 		<p class="ws-name">
 			<b>{activeDisplay.showName ? activeDisplay.name : activeDisplay.label}</b>
-			{#if activeDisplay.showName && activeDisplay.name !== activeDisplay.label}<span>{activeDisplay.label}</span>{/if}
+			{#if activeDisplay.showName && activeDisplay.name !== activeDisplay.label}<span>
+					{activeDisplay.label}
+				</span>{/if}
 		</p>
 	{/if}
 </div>
 
 <nav class="sections" aria-label={t('nav.main')}>
 	{#each rows as row (row.id)}
-		<a href={row.href} aria-current={mark === row.id ? 'page' : undefined} onclick={onnavigate}
-			><Icon name={row.icon} /><span>{row.label}</span></a
-		>
+		<a href={row.href} aria-current={mark === row.id ? 'page' : undefined} onclick={onnavigate}>
+			<Icon name={row.icon} /><span>{row.label}</span>
+		</a>
 	{/each}
-	<a href="/announcements" aria-label={unread > 0 ? t('nav.bell.new', { count: unread }) : undefined} onclick={onnavigate}
-		><Icon name="bell" /><span>{t('nav.bell')}</span>{#if unread > 0}<span class="dot" aria-hidden="true"></span>{/if}</a
+	<a
+		href="/announcements"
+		aria-label={unread > 0 ? t('nav.bell.new', { count: unread }) : undefined}
+		onclick={onnavigate}
 	>
+		<Icon name="bell" /><span>{t('nav.bell')}</span>{#if unread > 0}<span class="dot" aria-hidden="true"
+			></span>{/if}
+	</a>
 </nav>
 
 {#if user}

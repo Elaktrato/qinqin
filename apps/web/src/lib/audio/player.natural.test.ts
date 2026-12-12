@@ -42,7 +42,12 @@ class FakeAudio {
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const audio = (el: FakeAudio) => () => el as unknown as HTMLAudioElement;
 const shell = () => ({ state: () => 'ok' as const, speak: vi.fn(() => Promise.resolve(true)), stop: vi.fn() });
-const fakeAi = (clip: () => Promise<string>) => ({ usable: vi.fn(() => true), clip: vi.fn(clip), failed: vi.fn(), speed: 1 });
+const fakeAi = (clip: () => Promise<string>) => ({
+	usable: vi.fn(() => true),
+	clip: vi.fn(clip),
+	failed: vi.fn(),
+	speed: 1
+});
 
 function fakeNatural(answer: () => Promise<string | null> = async () => 'blob:natural-1', may = true) {
 	const speak = vi.fn((_req: SpeakRequest) => answer());
@@ -211,7 +216,13 @@ const KEY = 'b'.repeat(64);
 const CLIP = `/api/speech/clips/${KEY}.wav`;
 const STATUS = {
 	enabled: true,
-	languages: [{ lang: 'zh', voices: ['female', 'male'], pack: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' } }],
+	languages: [
+		{
+			lang: 'zh',
+			voices: ['female', 'male'],
+			pack: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' }
+		}
+	],
 	maxTextRunes: 200
 };
 
@@ -226,7 +237,13 @@ describe('Play the model plays the clip Say it drew (E2)', () => {
 		});
 		const clips = new ClipCache();
 		const fetchClip = vi.fn(async () => new Blob(['RIFF natural']));
-		const natural = new NaturalVoice({ settings: () => ({ naturalVoice: 'male' }), clips, online: () => true, api: api as unknown as Api, clip: fetchClip });
+		const natural = new NaturalVoice({
+			settings: () => ({ naturalVoice: 'male' }),
+			clips,
+			online: () => true,
+			api: api as unknown as Api,
+			clip: fetchClip
+		});
 		const card: CardAudio = { clips: [], speakText: '银行', lang: 'zh', deviceVoice: true, reading: 'yín háng' };
 		const read = vi.fn(async (url: string) => new Blob([url]));
 
@@ -256,9 +273,17 @@ describe('Play the model plays the clip Say it drew (E2)', () => {
 		let n = 0;
 		vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:clip-${++n}`);
 		vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
-		const api = vi.fn(async (_path: string, options: { method?: string } = {}) => ((options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }));
+		const api = vi.fn(async (_path: string, options: { method?: string } = {}) =>
+			(options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }
+		);
 		const clips = new ClipCache();
-		const natural = new NaturalVoice({ settings: () => ({}), clips, online: () => true, api: api as unknown as Api, clip: async () => new Blob(['RIFF']) });
+		const natural = new NaturalVoice({
+			settings: () => ({}),
+			clips,
+			online: () => true,
+			api: api as unknown as Api,
+			clip: async () => new Blob(['RIFF'])
+		});
 		const card: CardAudio = { clips: [], speakText: '学校', lang: 'zh', deviceVoice: true, reading: 'xué xiào' };
 		const el = new FakeAudio();
 		const player = createPlayer(audio(el), null, undefined, undefined, shell(), null, natural);
@@ -266,7 +291,14 @@ describe('Play the model plays the clip Say it drew (E2)', () => {
 		await tick();
 		await tick();
 		const read = vi.fn(async (url: string) => new Blob([url]));
-		const model = await modelLoader({ audio: card, clips, ai: null, natural, read, canSynthesize: () => false })?.();
+		const model = await modelLoader({
+			audio: card,
+			clips,
+			ai: null,
+			natural,
+			read,
+			canSynthesize: () => false
+		})?.();
 		expect(model?.source).toBe('natural');
 		expect(el.plays()).toEqual([`play ${read.mock.calls[0]?.[0]}`]);
 		expect(api.mock.calls.filter(([, o]) => o?.method === 'POST')).toHaveLength(1);
@@ -277,8 +309,16 @@ describe('Play the model plays the clip Say it drew (E2)', () => {
 		let online = true;
 		vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:clip-${++n}`);
 		vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
-		const api = vi.fn(async (_path: string, options: { method?: string } = {}) => ((options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }));
-		const natural = new NaturalVoice({ settings: () => ({}), clips: new ClipCache(), online: () => online, api: api as unknown as Api, clip: async () => new Blob(['RIFF']) });
+		const api = vi.fn(async (_path: string, options: { method?: string } = {}) =>
+			(options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }
+		);
+		const natural = new NaturalVoice({
+			settings: () => ({}),
+			clips: new ClipCache(),
+			online: () => online,
+			api: api as unknown as Api,
+			clip: async () => new Blob(['RIFF'])
+		});
 		const el = new FakeAudio();
 		const native = shell();
 		const player = createPlayer(audio(el), null, undefined, undefined, native, null, natural);

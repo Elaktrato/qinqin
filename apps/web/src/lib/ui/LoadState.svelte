@@ -71,9 +71,23 @@
 		action={error?.action ?? retry}
 	/>
 {:else if resource.phase === 'not-found'}
-	<StateNote kind="not-found" {layout} {level} title={notFound?.title} text={notFound?.text} action={notFound?.action} />
+	<StateNote
+		kind="not-found"
+		{layout}
+		{level}
+		title={notFound?.title}
+		text={notFound?.text}
+		action={notFound?.action}
+	/>
 {:else if resource.phase === 'no-workspace'}
-	<StateNote kind="no-workspace" {layout} {level} title={noWorkspace?.title} text={noWorkspace?.text} action={noWorkspace?.action} />
+	<StateNote
+		kind="no-workspace"
+		{layout}
+		{level}
+		title={noWorkspace?.title}
+		text={noWorkspace?.text}
+		action={noWorkspace?.action}
+	/>
 {:else if resource.phase === 'off'}
 	<StateNote kind="off" {layout} {level} title={off?.title} text={off?.text} action={off?.action} />
 {:else if resource.phase === 'empty' && empty}

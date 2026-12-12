@@ -93,7 +93,10 @@ describe('dom mapping with readings inside pieces', () => {
 		const range = document.createRange();
 		range.setStart(container.querySelector('[data-p="0"] [data-r]')!.firstChild!, 3);
 		range.setEnd(container.querySelector('[data-p="1"] [data-r]')!.firstChild!, 2);
-		expect(selectionPlaces(container, range, runsOf)).toEqual({ from: { p: 0, offset: 3 }, to: { p: 1, offset: 2 } });
+		expect(selectionPlaces(container, range, runsOf)).toEqual({
+			from: { p: 0, offset: 3 },
+			to: { p: 1, offset: 2 }
+		});
 		const outside = document.createRange();
 		outside.selectNodeContents(document.body.appendChild(document.createElement('div')));
 		expect(selectionPlaces(container, outside, runsOf)).toBeNull();

@@ -47,7 +47,14 @@ const warpTimers: Timers = {
 };
 
 function serverCard(over: Partial<StudyCard> = {}, at = '2026-12-07T06:00:00.000Z', deleted = false): CardRow {
-	const card: StudyCard = { id: `c-vocab-${ENTRY}`, kind: 'vocab', entryId: ENTRY, deckIds: ['general'], createdAt: '2026-12-06T20:00:00.000Z', ...over };
+	const card: StudyCard = {
+		id: `c-vocab-${ENTRY}`,
+		kind: 'vocab',
+		entryId: ENTRY,
+		deckIds: ['general'],
+		createdAt: '2026-12-06T20:00:00.000Z',
+		...over
+	};
 	return { ...cardRow(card), workspaceId: WS, version: 1, updatedAt: at, deletedAt: deleted ? at : null } as CardRow;
 }
 
@@ -80,13 +87,16 @@ beforeEach(() => {
 		if (url.pathname !== '/api/events/batch') return undefined;
 		const body = JSON.parse(String(init?.body)) as { events: { id: string }[] };
 		for (const event of body.events) posted.push(`event:${event.id}`);
-		return new Response(JSON.stringify({ accepted: body.events.length, duplicates: 0 }), { headers: { 'content-type': 'application/json' } });
+		return new Response(JSON.stringify({ accepted: body.events.length, duplicates: 0 }), {
+			headers: { 'content-type': 'application/json' }
+		});
 	};
 	vi.stubGlobal(
 		'fetch',
 		vi.fn(async (input: unknown, init?: RequestInit) => {
 			const path = String(input);
-			if (offline && (path.startsWith('/api/sync/push') || path.startsWith('/api/events/batch'))) throw new TypeError('Failed to fetch');
+			if (offline && (path.startsWith('/api/sync/push') || path.startsWith('/api/events/batch')))
+				throw new TypeError('Failed to fetch');
 			if (path.startsWith('/api/sync/push')) posted.push('push');
 			return server.fetch(input, init);
 		})
@@ -179,7 +189,12 @@ describe('a card added while the server cannot be reached', () => {
 				// Stamped this very second: the pull's window ends at the start of the current second (sync contract), so the
 				// read again waits until its window covers the skip.
 				server.putTyped('cards', serverCard({ deckIds: ['d3'] }, new Date(clock).toISOString()));
-				return Response.json({ dataAccepted: 0, dataSkipped: 1, dataRefused: 0, skipped: [{ collection: 'cards', id: `c-vocab-${ENTRY}` }] });
+				return Response.json({
+					dataAccepted: 0,
+					dataSkipped: 1,
+					dataRefused: 0,
+					skipped: [{ collection: 'cards', id: `c-vocab-${ENTRY}` }]
+				});
 			}
 			return answer(input, init);
 		});
@@ -229,7 +244,10 @@ describe('a card added while the server cannot be reached', () => {
 			if (busy && String(input) === '/api/sync/push') {
 				pushes++;
 				const held = storedCard();
-				server.putTyped('cards', { ...serverCard({ deckIds: [`b${pushes}`] }, new Date(clock).toISOString()), version: (held?.version ?? 0) + 1 });
+				server.putTyped('cards', {
+					...serverCard({ deckIds: [`b${pushes}`] }, new Date(clock).toISOString()),
+					version: (held?.version ?? 0) + 1
+				});
 			}
 			return answer(input, init);
 		});
@@ -252,7 +270,10 @@ describe('a card added while the server cannot be reached', () => {
 		// The server stamps its write stamp to the second (this stand-in keeps the pushed stamp): the pulled copy is then
 		// older than the tab's own, so the tab keeps holding its write, whose server version it does not know.
 		const landed = storedCard()!;
-		server.putTyped('cards', { ...landed, updatedAt: new Date(Math.floor(Date.parse(landed.updatedAt) / 1000) * 1000).toISOString() });
+		server.putTyped('cards', {
+			...landed,
+			updatedAt: new Date(Math.floor(Date.parse(landed.updatedAt) / 1000) * 1000).toISOString()
+		});
 		clock += 2_000;
 		await ctx.session.study.cache.view(WS, { force: true });
 		expect(ctx.session.study.cache.heldRow(WS, `cards:c-vocab-${ENTRY}`)?.version).toBe(0);
@@ -277,7 +298,20 @@ describe('a card added while the server cannot be reached', () => {
 		offline = true;
 		await addCard(ctx.session.study, WS, ENTRY, { kind: 'sentence', deckIds: ['d1'] });
 		await ctx.session.outbox.queueRows([
-			{ ...ctx.session.outbox.queuedRows(1, WS)[0], key: `row:${WS}:cards:c-vocab-${ENTRY}`, mode: 'add', body: { ...cardRow({ id: `c-vocab-${ENTRY}`, kind: 'vocab', entryId: ENTRY, deckIds: ['d1'], createdAt: '2026-12-07T08:00:00.000Z' }) } }
+			{
+				...ctx.session.outbox.queuedRows(1, WS)[0],
+				key: `row:${WS}:cards:c-vocab-${ENTRY}`,
+				mode: 'add',
+				body: {
+					...cardRow({
+						id: `c-vocab-${ENTRY}`,
+						kind: 'vocab',
+						entryId: ENTRY,
+						deckIds: ['d1'],
+						createdAt: '2026-12-07T08:00:00.000Z'
+					})
+				}
+			}
 		]);
 		offline = false;
 		await ctx.session.outbox.flush();
@@ -312,7 +346,9 @@ describe('a change to a card made offline', () => {
 		const answer = server.fetch;
 		let status = 503;
 		vi.mocked(fetch).mockImplementation(async (input, init) =>
-			String(input) === '/api/sync/push' ? Response.json({ error: 'bad_request', message: 'no' }, { status }) : answer(input, init)
+			String(input) === '/api/sync/push'
+				? Response.json({ error: 'bad_request', message: 'no' }, { status })
+				: answer(input, init)
 		);
 		await ctx.session.outbox.flush();
 		expect(ctx.session.outbox.pendingCount(1)).toBe(1);

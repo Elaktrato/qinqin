@@ -67,7 +67,9 @@
 	// The daily goal loads on its own: a failure only leaves the ring out (a
 	// held ring stays, #290).
 	let goal = $state.raw<GoalView | null>(
-		session.workspaces.current === null ? null : (heldValue<GoalView>(session, 'flashcards-goal', session.workspaces.current.id) ?? null)
+		session.workspaces.current === null
+			? null
+			: (heldValue<GoalView>(session, 'flashcards-goal', session.workspaces.current.id) ?? null)
 	);
 	let goalSeq = 0;
 	let goalWorkspace: number | null = session.workspaces.current?.id ?? null;
@@ -88,7 +90,11 @@
 	const kinds = $derived(
 		workspaceId === null
 			? []
-			: setupKinds(session.setups.of(workspaceId).setup, enabledKinds(deckSettings, deckIds), session.workspaces.current?.language ?? '')
+			: setupKinds(
+					session.setups.of(workspaceId).setup,
+					enabledKinds(deckSettings, deckIds),
+					session.workspaces.current?.language ?? ''
+				)
 	);
 	// Another device may have changed the setup.
 	$effect(() => {
@@ -103,8 +109,23 @@
 		if (noWorkspace || cards.length === 0) {
 			return { reviews: 0, new: 0, unlimited: false, limitedOut: 0 };
 		}
-		const companions = { language: session.workspaces.current?.language ?? '', skip: session.eligibility.skip(), offline: plansOffline(app.offline), offlineKnown: (id: number) => session.eligibility.knows(id) };
-		return leftToday({ cards, reviews, deckIds, kinds, deckSettings, now: new Date(), w: weights, ctx, companions });
+		const companions = {
+			language: session.workspaces.current?.language ?? '',
+			skip: session.eligibility.skip(),
+			offline: plansOffline(app.offline),
+			offlineKnown: (id: number) => session.eligibility.knows(id)
+		};
+		return leftToday({
+			cards,
+			reviews,
+			deckIds,
+			kinds,
+			deckSettings,
+			now: new Date(),
+			w: weights,
+			ctx,
+			companions
+		});
 	});
 
 	// The learner's day rule; a zone change recomputes XP and the streak.
@@ -119,7 +140,9 @@
 	);
 	const progress = $derived(levelProgress(xp));
 	const level = $derived(progress.level);
-	const streak = $derived(dailyStreak(reviews, Date.now(), studyDay, ctx.vacation, grammarRuns, drillAnswers, courseSteps, practice));
+	const streak = $derived(
+		dailyStreak(reviews, Date.now(), studyDay, ctx.vacation, grammarRuns, drillAnswers, courseSteps, practice)
+	);
 	const status = $derived<WidgetStatus>(
 		noWorkspace ? 'no-workspace' : shown.loading ? 'loading' : shown.error ? 'error' : 'ready'
 	);
@@ -224,11 +247,9 @@
 		<div class="progress">
 			<p class="stats">
 				{vacationText ?? leftTodayText(left)} ·
-				<Msg
-					key="flashcards.widget.level"
-					args={{ level, xp: progress.xpInto, next: progress.xpForNext }}
-				>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg
-				>
+				<Msg key="flashcards.widget.level" args={{ level, xp: progress.xpInto, next: progress.xpForNext }}>
+					{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
+				</Msg>
 			</p>
 			<div
 				class="bar"
@@ -237,7 +258,11 @@
 				aria-valuemin="0"
 				aria-valuemax={progress.xpForNext}
 				aria-valuenow={progress.xpInto}
-				aria-valuetext={t('flashcards.widget.progressValue', { into: progress.xpInto, next: progress.xpForNext, level: level + 1 })}
+				aria-valuetext={t('flashcards.widget.progressValue', {
+					into: progress.xpInto,
+					next: progress.xpForNext,
+					level: level + 1
+				})}
 			>
 				<span style:width={`${(progress.xpInto / progress.xpForNext) * 100}%`}></span>
 			</div>
@@ -267,9 +292,13 @@
 			<Button
 				variant="plain"
 				data-focus-open
-				onclick={() => session.studyModal.show({ focus: hasCharacterMap(session.workspaces.current?.language ?? '') ? 'weak' : 'leeches' })}
-				>{t('flashcards.widget.focus')}</Button
+				onclick={() =>
+					session.studyModal.show({
+						focus: hasCharacterMap(session.workspaces.current?.language ?? '') ? 'weak' : 'leeches'
+					})}
 			>
+				{t('flashcards.widget.focus')}
+			</Button>
 		</p>
 	{/if}
 </WidgetCard>

@@ -19,7 +19,14 @@ const days: StudyDaysView = {
 import type { VacationPeriod } from './vacation';
 
 const period = (over: Partial<VacationPeriod>): VacationPeriod => ({
-	version: 1, id: 'A', start: '2026-12-01', end: '2026-12-05', scope: 'all', createdDay: '2026-11-01', createdAt: '2026-11-01T00:00:00Z', ...over
+	version: 1,
+	id: 'A',
+	start: '2026-12-01',
+	end: '2026-12-05',
+	scope: 'all',
+	createdDay: '2026-11-01',
+	createdAt: '2026-11-01T00:00:00Z',
+	...over
 });
 
 describe('contextForData', () => {

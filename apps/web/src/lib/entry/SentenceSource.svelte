@@ -15,9 +15,11 @@
 	const text = $derived(sourceText(source));
 </script>
 
-<span class="source"
-	>{#if linked && label.href}<a href={label.href}>{text}</a>{:else}{text}{#if label.href === null}{` · ${t('entry.sentences.sourceGone')}`}{/if}{/if}</span
->
+<span class="source">
+	{#if linked && label.href}<a href={label.href}>
+			{text}
+		</a>{:else}{text}{#if label.href === null}{` · ${t('entry.sentences.sourceGone')}`}{/if}{/if}
+</span>
 
 <style>
 	.source {

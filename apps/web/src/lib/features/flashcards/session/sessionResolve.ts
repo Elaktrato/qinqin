@@ -113,7 +113,12 @@ export function currentAudioOf(c: StudySessionController, d: SessionDeps): CardA
  * what its card needs. Null means ineligible: the item is dropped from
  * this session, and a virtual one is never created.
  */
-export async function resolveItem(c: StudySessionController, d: SessionDeps, item: FlowItem, entry: Entry): Promise<Resolved | null> {
+export async function resolveItem(
+	c: StudySessionController,
+	d: SessionDeps,
+	item: FlowItem,
+	entry: Entry
+): Promise<Resolved | null> {
 	// Every face shows the card's kana snapshot when it is a reading (a
 	// starter deck's kana row), like the deck list.
 	entry = withShownWritten(entry, item.card?.written ?? item.written);
@@ -151,7 +156,9 @@ export async function resolveItem(c: StudySessionController, d: SessionDeps, ite
 			};
 		}
 		case 'writing': {
-			const chars = await usableChars(item.written ?? entry.written, (ch) => loadStrokeData(d.session.caches.strokes, ch, undefined, entry.language));
+			const chars = await usableChars(item.written ?? entry.written, (ch) =>
+				loadStrokeData(d.session.caches.strokes, ch, undefined, entry.language)
+			);
 			if (!isEligible('writing', entry, { language, hasSentence: false, usableChars: chars })) {
 				return null;
 			}
@@ -180,14 +187,19 @@ export async function resolveItem(c: StudySessionController, d: SessionDeps, ite
 			if (!isEligible('speaking', entry, { language, hasSentence: false })) return null;
 			// No model never drops a speaking card (#136): the learner says it from the reading and records anyway.
 			const { audio, sound } = await c.resolveListening(item, entry);
-			const [accents, earlier] = await Promise.all([c.speakingAccents(entry, audio.speakText), c.firstKeptTake(item.entryId)]);
+			const [accents, earlier] = await Promise.all([
+				c.speakingAccents(entry, audio.speakText),
+				c.firstKeptTake(item.entryId)
+			]);
 			return { ...base, speaking: { audio, sound, accents, earlier } };
 		}
 		case 'read': {
 			// Exactly its own sentence (#184); one that is gone or blank drops the card.
 			const own = readSentenceOf(item.card ?? {}, entry.sentences);
 			const sentence = own === null ? null : (c.translatedSentences.get(own.id) ?? own);
-			return isEligible('read', entry, { language, hasSentence: sentence !== null }) ? { ...base, sentence } : null;
+			return isEligible('read', entry, { language, hasSentence: sentence !== null })
+				? { ...base, sentence }
+				: null;
 		}
 		case 'cloze':
 			return c.resolveCloze(item, entry, language, history, now, base);
@@ -201,7 +213,12 @@ export async function resolveItem(c: StudySessionController, d: SessionDeps, ite
  * recordings are not kept offline), else the AI voice when it is on and online (#301), else the device voice when
  * the setting is on and the device has one.
  */
-export async function resolveListening(c: StudySessionController, d: SessionDeps, item: FlowItem, entry: Entry): Promise<NonNullable<Resolved['listening']>> {
+export async function resolveListening(
+	c: StudySessionController,
+	d: SessionDeps,
+	item: FlowItem,
+	entry: Entry
+): Promise<NonNullable<Resolved['listening']>> {
 	const session = d.session;
 	const app = d.app;
 	const online = app.offline.online;
@@ -211,19 +228,44 @@ export async function resolveListening(c: StudySessionController, d: SessionDeps
 	}
 	// The AI voice (#301) only online: offline it would only delay the device voice.
 	const ai = session.aiVoice.on && online;
-	const voice = headwordClips(res ?? null).length === 0 && c.audioSettings.deviceVoice ? await voiceReady(entry.language) : false;
+	const voice =
+		headwordClips(res ?? null).length === 0 && c.audioSettings.deviceVoice
+			? await voiceReady(entry.language)
+			: false;
 	// Without a recording, the AI voice or a device voice, the card sounds only if the server's natural voice speaks
 	// its language: ask the server once per session (GET /api/speech) rather than hide the card's sound.
-	if (online && !ai && !voice && headwordClips(res ?? null).length === 0 && session.naturalVoice.mayTry(entry.language)) {
+	if (
+		online &&
+		!ai &&
+		!voice &&
+		headwordClips(res ?? null).length === 0 &&
+		session.naturalVoice.mayTry(entry.language)
+	) {
 		await session.naturalVoice.getSpeechStatus();
 	}
-	const audio = listeningAudio(entry, res, c.audioSettings, item.card?.reading, ai, session.naturalVoice.usable(entry.language));
+	const audio = listeningAudio(
+		entry,
+		res,
+		c.audioSettings,
+		item.card?.reading,
+		ai,
+		session.naturalVoice.usable(entry.language)
+	);
 	const sound = listeningSound(audio, voice);
-	return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !c.audioSettings.deviceVoice } : null };
+	return {
+		audio,
+		sound,
+		noSound: sound === 'none' ? { offline: !online, voiceOff: !c.audioSettings.deviceVoice } : null
+	};
 }
 
 /** speakingAccents: the pitch accents of the reading a Japanese speaking card says (#182, #136); none on failure. */
-export async function speakingAccents(c: StudySessionController, d: SessionDeps, entry: Entry, said: string): Promise<PitchAccentPattern[]> {
+export async function speakingAccents(
+	c: StudySessionController,
+	d: SessionDeps,
+	entry: Entry,
+	said: string
+): Promise<PitchAccentPattern[]> {
 	if (!profileOf(entry.language).kana || !d.app.auth.token || !d.app.offline.online) return [];
 	try {
 		const pitch = await getEntryPitch(entry.id);
@@ -235,7 +277,11 @@ export async function speakingAccents(c: StudySessionController, d: SessionDeps,
 }
 
 /** firstKeptTake: the first take of the word this person kept on this device (Keep my recordings, #136). */
-export async function firstKeptTake(c: StudySessionController, d: SessionDeps, entryId: number): Promise<KeptTake | null> {
+export async function firstKeptTake(
+	c: StudySessionController,
+	d: SessionDeps,
+	entryId: number
+): Promise<KeptTake | null> {
 	const workspace = c.sessionWorkspaceId;
 	if (!d.session.recordings.on || workspace === null) return null;
 	return (await d.session.recordings.store?.first({ workspace, entryId })) ?? null;
@@ -252,7 +298,12 @@ export function fetchHomophones(c: StudySessionController, d: SessionDeps, entry
 }
 
 /** segmentOf caches one sentence's segmenter matches for the session. */
-export function segmentOf(c: StudySessionController, d: SessionDeps, language: string, sentence: Sentence): Promise<SegmentMatch[]> {
+export function segmentOf(
+	c: StudySessionController,
+	d: SessionDeps,
+	language: string,
+	sentence: Sentence
+): Promise<SegmentMatch[]> {
 	let found = d.book.segmentCache.get(sentence.id);
 	if (found === undefined) {
 		const cache = d.book.segmentCache;
@@ -333,6 +384,12 @@ export async function resolveCloze(
 export function keepSpokenTake(c: StudySessionController, d: SessionDeps, item: FlowItem, workspaceId: number): void {
 	const take = d.book.spokenTake;
 	d.book.spokenTake = null;
-	if (item.kind !== 'speaking' || take === null || take.key !== `${c.index}:${item.cardId}` || !d.session.recordings.on) return;
+	if (
+		item.kind !== 'speaking' ||
+		take === null ||
+		take.key !== `${c.index}:${item.cardId}` ||
+		!d.session.recordings.on
+	)
+		return;
 	void d.session.recordings.store?.keep({ workspace: workspaceId, entryId: item.entryId }, take.blob, new Date());
 }

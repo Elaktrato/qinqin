@@ -136,7 +136,9 @@
 						onpointerup={up}
 						onpointercancel={cancel}
 						onlostpointercapture={cancel}
-					><Icon name="grip" /></span>
+					>
+						<Icon name="grip" />
+					</span>
 				</span>
 			{:else if keepSlot}
 				<span class="controls" aria-hidden="true"></span>

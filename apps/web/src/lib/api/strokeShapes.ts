@@ -24,7 +24,10 @@ const FORMAT = 1;
 
 /** decodeStrokeShapes: a body (or anything) as candidates; a malformed body or another format has none. */
 export function decodeStrokeShapes(body: Partial<StrokeShapesBody> | null): StrokeShapes {
-	const chars = body?.format === FORMAT && body.chars && typeof body.chars === 'object' && !Array.isArray(body.chars) ? body.chars : {};
+	const chars =
+		body?.format === FORMAT && body.chars && typeof body.chars === 'object' && !Array.isArray(body.chars)
+			? body.chars
+			: {};
 	return { language: typeof body?.language === 'string' ? body.language : '', candidates: buildCandidates(chars) };
 }
 

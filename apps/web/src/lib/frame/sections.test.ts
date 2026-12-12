@@ -20,7 +20,16 @@ describe('frameSections', () => {
 
 	it('leaves Progress out while Stats is switched off (#295)', () => {
 		const sections = frameSections(ready([...all.list, state(STATS_ID, false)]));
-		expect(sections.map((s) => s.id)).toEqual(['study', 'reader', 'search', 'community', 'flashcards', 'journal', 'grammar', 'courses']);
+		expect(sections.map((s) => s.id)).toEqual([
+			'study',
+			'reader',
+			'search',
+			'community',
+			'flashcards',
+			'journal',
+			'grammar',
+			'courses'
+		]);
 		expect(currentSection('/stats/week', sections)).toBeNull();
 		expect(frameSections(ready([state(STATS_ID)])).find((s) => s.id === 'stats')).toMatchObject({
 			label: 'Progress',
@@ -30,24 +39,84 @@ describe('frameSections', () => {
 		});
 	});
 
-	it('the five places first, then the members of Study in the features\' fixed order', () => {
+	it("the five places first, then the members of Study in the features' fixed order", () => {
 		const sections = frameSections(all);
-		expect(sections.map((s) => s.id)).toEqual(['study', 'reader', 'search', 'stats', 'community', 'flashcards', 'journal', 'grammar', 'courses']);
-		expect(sections.map((s) => s.icon)).toEqual(['study', 'reader', 'search', 'stats', 'community', 'study', 'journal', 'grammar', 'map']);
-		expect(sections.map((s) => s.label)).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Decks', 'Journal', 'Grammar', 'Courses']);
-		expect(sections.map((s) => s.href)).toEqual(['/study', '/reader', '/search', '/stats', '/community', '/flashcards', '/journal', '/grammar', '/courses']);
-		expect(sections.map((s) => s.parent)).toEqual([undefined, undefined, undefined, undefined, undefined, 'study', 'study', 'study', 'study']);
+		expect(sections.map((s) => s.id)).toEqual([
+			'study',
+			'reader',
+			'search',
+			'stats',
+			'community',
+			'flashcards',
+			'journal',
+			'grammar',
+			'courses'
+		]);
+		expect(sections.map((s) => s.icon)).toEqual([
+			'study',
+			'reader',
+			'search',
+			'stats',
+			'community',
+			'study',
+			'journal',
+			'grammar',
+			'map'
+		]);
+		expect(sections.map((s) => s.label)).toEqual([
+			'Study',
+			'Read',
+			'Dictionary',
+			'Progress',
+			'Community',
+			'Decks',
+			'Journal',
+			'Grammar',
+			'Courses'
+		]);
+		expect(sections.map((s) => s.href)).toEqual([
+			'/study',
+			'/reader',
+			'/search',
+			'/stats',
+			'/community',
+			'/flashcards',
+			'/journal',
+			'/grammar',
+			'/courses'
+		]);
+		expect(sections.map((s) => s.parent)).toEqual([
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			'study',
+			'study',
+			'study',
+			'study'
+		]);
 		// A feature without a switch row is on.
 		expect(frameSections(ready([])).map((s) => s.id)).toEqual(sections.map((s) => s.id));
 	});
 
 	it('leaves out a switched-off feature; Read goes with the reader', () => {
 		const sections = frameSections(ready([state(READER_ID, false), state(JOURNAL_ID, false)]));
-		expect(sections.map((s) => s.id)).toEqual(['study', 'search', 'stats', 'community', 'flashcards', 'grammar', 'courses']);
+		expect(sections.map((s) => s.id)).toEqual([
+			'study',
+			'search',
+			'stats',
+			'community',
+			'flashcards',
+			'grammar',
+			'courses'
+		]);
 	});
 
 	it('Study goes when none of its members is on', () => {
-		const off = ['flashcards', 'journal', 'grammar', 'scripts', 'practice', 'courses'].map((id) => state(id, false));
+		const off = ['flashcards', 'journal', 'grammar', 'scripts', 'practice', 'courses'].map((id) =>
+			state(id, false)
+		);
 		expect(frameSections(ready(off), 'ja').map((s) => s.id)).toEqual(['reader', 'search', 'stats', 'community']);
 	});
 
@@ -61,18 +130,38 @@ describe('frameSections', () => {
 	it('shows Scripts only for a language whose profile has a writing system (#204)', () => {
 		const withScripts = ready([...all.list, state('scripts')]);
 		const ids = (language: string | null) => frameSections(withScripts, language).map((s) => s.id);
-		expect(ids('ja')).toEqual(['study', 'reader', 'search', 'stats', 'community', 'flashcards', 'journal', 'grammar', 'scripts', 'practice', 'courses']);
+		expect(ids('ja')).toEqual([
+			'study',
+			'reader',
+			'search',
+			'stats',
+			'community',
+			'flashcards',
+			'journal',
+			'grammar',
+			'scripts',
+			'practice',
+			'courses'
+		]);
 		expect(ids('ko')).toContain('scripts');
 		expect(ids('ru-RU')).toContain('scripts');
 		expect(ids('zh')).not.toContain('scripts');
 		expect(ids('es')).not.toContain('scripts');
 		expect(ids(null)).not.toContain('scripts');
-		expect(frameSections(ready([...all.list, state('scripts', false)]), 'ja').map((s) => s.id)).not.toContain('scripts');
-		expect(frameSections(withScripts, 'ja').find((s) => s.id === 'scripts')).toMatchObject({ label: 'Scripts', href: '/scripts', icon: 'words', parent: 'study' });
+		expect(frameSections(ready([...all.list, state('scripts', false)]), 'ja').map((s) => s.id)).not.toContain(
+			'scripts'
+		);
+		expect(frameSections(withScripts, 'ja').find((s) => s.id === 'scripts')).toMatchObject({
+			label: 'Scripts',
+			href: '/scripts',
+			icon: 'words',
+			parent: 'study'
+		});
 	});
 
 	it('lists Courses for every language and leaves it out while switched off (#222)', () => {
-		for (const language of ['zh', 'ja', 'de', null]) expect(frameSections(all, language).map((s) => s.id)).toContain('courses');
+		for (const language of ['zh', 'ja', 'de', null])
+			expect(frameSections(all, language).map((s) => s.id)).toContain('courses');
 		expect(frameSections(ready([...all.list, state('courses', false)])).map((s) => s.id)).not.toContain('courses');
 		const sections = frameSections(all);
 		expect(currentSection('/courses', sections)).toBe('courses');
@@ -89,9 +178,15 @@ describe('frameSections', () => {
 		vi.stubGlobal('localStorage', store);
 		try {
 			expect(ids('ko')).toContain('practice');
-			expect(frameSections(all, 'zh').find((s) => s.id === 'practice')).toMatchObject({ label: 'Practice', href: '/practice', icon: 'repeat' });
+			expect(frameSections(all, 'zh').find((s) => s.id === 'practice')).toMatchObject({
+				label: 'Practice',
+				href: '/practice',
+				icon: 'repeat'
+			});
 			expect(currentSection('/practice/weakest', frameSections(all, 'zh'))).toBe('practice');
-			expect(frameSections(ready([...all.list, state('practice', false)]), 'zh').map((s) => s.id)).not.toContain('practice');
+			expect(frameSections(ready([...all.list, state('practice', false)]), 'zh').map((s) => s.id)).not.toContain(
+				'practice'
+			);
 		} finally {
 			vi.unstubAllGlobals();
 		}
@@ -146,7 +241,7 @@ describe('currentSection', () => {
 		expect(at('/announcements')).toBe('community');
 	});
 
-	it('a switched-off member\'s page belongs to its place', () => {
+	it("a switched-off member's page belongs to its place", () => {
 		const sections = frameSections(ready([state(GRAMMAR_ID, false)]));
 		expect(currentSection('/grammar/3', sections)).toBe('study');
 	});
@@ -159,7 +254,9 @@ describe('currentSection', () => {
 	});
 
 	it('a switched-off place is never current', () => {
-		const off = ['flashcards', 'journal', 'grammar', 'scripts', 'practice', 'courses'].map((id) => state(id, false));
+		const off = ['flashcards', 'journal', 'grammar', 'scripts', 'practice', 'courses'].map((id) =>
+			state(id, false)
+		);
 		expect(currentSection('/study/session', frameSections(ready(off)))).toBeNull();
 	});
 });

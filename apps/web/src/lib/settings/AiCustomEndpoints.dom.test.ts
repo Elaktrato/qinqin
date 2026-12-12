@@ -12,7 +12,9 @@ vi.mock('#lib/api/ai.ts', () => ({
 	deleteCustomProvider: vi.fn()
 }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 
@@ -35,12 +37,20 @@ const CUSTOM: ProviderInfo = {
 	structured: 'json_object',
 	vision: true
 };
-const providers = (over: Partial<ProvidersResponse> = {}): ProvidersResponse => ({ providers: [CUSTOM], canManageCustom: true, privateAllowed: false, ...over });
+const providers = (over: Partial<ProvidersResponse> = {}): ProvidersResponse => ({
+	providers: [CUSTOM],
+	canManageCustom: true,
+	privateAllowed: false,
+	...over
+});
 
 let ctx = testContext();
 beforeEach(() => {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 	m.getAiProviders.mockResolvedValue(providers());
 });
 afterEach(() => {
@@ -107,7 +117,9 @@ describe('Server admin → AI', () => {
 		await fillNew();
 		const url = screen.getByLabelText('Base URL') as HTMLInputElement;
 		await fireEvent.input(url, { target: { value: 'http://169.254.169.254/v1' } });
-		m.createCustomProvider.mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'endpoint_blocked', message: 'That address is never allowed.' })));
+		m.createCustomProvider.mockRejectedValue(
+			new ApiError(422, JSON.stringify({ error: 'endpoint_blocked', message: 'That address is never allowed.' }))
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
 		const msg = await screen.findByText('That address is not allowed.');
 		expect(url.getAttribute('aria-describedby')).toContain(msg.id);
@@ -120,7 +132,9 @@ describe('Server admin → AI', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: /^Company gateway/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove Company gateway endpoint' }));
 		await confirmWithPassword('Remove the Company gateway endpoint?', 'Remove');
-		await waitFor(() => expect(m.deleteCustomProvider).toHaveBeenCalledWith('custom-abcdefghij', { currentPassword: 'own-pw' }));
+		await waitFor(() =>
+			expect(m.deleteCustomProvider).toHaveBeenCalledWith('custom-abcdefghij', { currentPassword: 'own-pw' })
+		);
 		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 	});
 });

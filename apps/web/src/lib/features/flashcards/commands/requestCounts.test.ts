@@ -29,9 +29,13 @@ beforeEach(() => {
 	server = new StudyServer({ pageSize: 100 });
 	const at = '2026-01-01T00:00:00Z';
 	const meta = { workspaceId: WS, version: 1, updatedAt: at, deletedAt: null };
-	for (let d = 0; d < 5; d++) server.putTyped('decks', { ...deckRow({ id: `deck-${d}`, name: `D${d}`, createdAt: at }), ...meta });
+	for (let d = 0; d < 5; d++)
+		server.putTyped('decks', { ...deckRow({ id: `deck-${d}`, name: `D${d}`, createdAt: at }), ...meta });
 	for (let i = 1; i <= 2000; i++) {
-		server.putTyped('cards', { ...cardRow(build.card({ id: `c-vocab-${i}`, entryId: i, deckIds: ['deck-1'], createdAt: at })), ...meta });
+		server.putTyped('cards', {
+			...cardRow(build.card({ id: `c-vocab-${i}`, entryId: i, deckIds: ['deck-1'], createdAt: at })),
+			...meta
+		});
 	}
 	vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => undefined, removeItem: () => undefined });
 	vi.stubGlobal('fetch', vi.fn(server.fetch));
@@ -41,7 +45,12 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-const counts = () => ({ pulls: server.counts.pullPages, pushes: server.counts.pushes, dataWrites: server.counts.dataWrites, logs: server.counts.events });
+const counts = () => ({
+	pulls: server.counts.pullPages,
+	pushes: server.counts.pushes,
+	dataWrites: server.counts.dataWrites,
+	logs: server.counts.events
+});
 
 describe('requests per flow', () => {
 	it('addCard on a cold tab: one full round, one push (before: 21 + 1)', async () => {

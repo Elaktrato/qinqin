@@ -16,7 +16,14 @@ describe('the course start card on Home (#225)', () => {
 		expect(isCourseStartDismissed(storage, 4)).toBe(true);
 		expect(isCourseStartDismissed(storage, 5)).toBe(false);
 		expect(courseStartDismissKey(4)).toBe('qinqin.courseStart.dismissed.4');
-		const denied = { getItem: () => { throw new Error('denied'); }, setItem: () => { throw new Error('denied'); } } as unknown as Storage;
+		const denied = {
+			getItem: () => {
+				throw new Error('denied');
+			},
+			setItem: () => {
+				throw new Error('denied');
+			}
+		} as unknown as Storage;
 		expect(isCourseStartDismissed(denied, 4)).toBe(false);
 		expect(() => setCourseStartDismissed(denied, 4)).not.toThrow();
 	});
@@ -34,8 +41,16 @@ describe('the ways to start (#358, StartOffer board)', () => {
 	};
 
 	it('with a course: follow it, the Starter words, find my place, I know some', () => {
-		expect(startWays({ ...base, course: { start: '/courses/x', placement: '/courses/x/placement' } })).toEqual(['course', 'starter', 'check', 'known']);
-		expect(startWays({ ...base, starterSet: false, course: { start: '/courses/x', placement: null } })).toEqual(['course', 'known']);
+		expect(startWays({ ...base, course: { start: '/courses/x', placement: '/courses/x/placement' } })).toEqual([
+			'course',
+			'starter',
+			'check',
+			'known'
+		]);
+		expect(startWays({ ...base, starterSet: false, course: { start: '/courses/x', placement: null } })).toEqual([
+			'course',
+			'known'
+		]);
 	});
 
 	it('a course stands for the start: once Not now was said for it, nothing (the older offers stay away too)', () => {

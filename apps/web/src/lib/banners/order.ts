@@ -27,7 +27,9 @@ export function orderBanners<T extends { source: BannerSource }>(list: readonly 
 }
 
 /** firstBanner: the one banner shown and its place in the queue ("1 of 3"), or null when there is none. */
-export function firstBanner<T extends { source: BannerSource }>(list: readonly T[]): { banner: T; index: number; total: number } | null {
+export function firstBanner<T extends { source: BannerSource }>(
+	list: readonly T[]
+): { banner: T; index: number; total: number } | null {
 	const ordered = orderBanners(list);
 	return ordered.length === 0 ? null : { banner: ordered[0], index: 1, total: ordered.length };
 }

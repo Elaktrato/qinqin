@@ -27,7 +27,11 @@ export interface CardDictionaries extends DictionaryPrefs {
  * cardDictionaries reads the dictionary settings of the card's own workspace (the session's, `workspaceId`), falling
  * back to the current workspace when that is not in the list.
  */
-export function cardDictionaries(list: readonly Workspace[], workspaceId: number | null | undefined, current: Workspace | null): CardDictionaries {
+export function cardDictionaries(
+	list: readonly Workspace[],
+	workspaceId: number | null | undefined,
+	current: Workspace | null
+): CardDictionaries {
 	const own = workspaceId === null || workspaceId === undefined ? undefined : list.find((w) => w.id === workspaceId);
 	const ws = own ?? current;
 	return { ...dictionaryPrefs(ws), hidden: hiddenDictionaries(ws) };
@@ -41,7 +45,9 @@ export function cardSenses(entry: Pick<Entry, 'senses' | 'senseGroups'>, dicts?:
 	const senses = entrySenses(entry);
 	if (dicts === undefined) return senses;
 	const all = personsSenses(senses, dicts);
-	const kept = all.filter((s) => !dicts.lookupHidden.has(s.dictionaryId) && !(dicts.hidden?.has(s.dictionaryId) ?? false));
+	const kept = all.filter(
+		(s) => !dicts.lookupHidden.has(s.dictionaryId) && !(dicts.hidden?.has(s.dictionaryId) ?? false)
+	);
 	return kept.length > 0 ? kept : all;
 }
 
@@ -111,11 +117,7 @@ export interface VocabFaces {
  */
 function sentenceLines(entry: Entry, sentence: Sentence | null | undefined): string[] {
 	if (sentence === null || sentence === undefined) return [];
-	if (
-		entry.written.length === 0 ||
-		ONE_KANA.test(entry.written) ||
-		!sentence.hanzi.includes(entry.written)
-	) {
+	if (entry.written.length === 0 || ONE_KANA.test(entry.written) || !sentence.hanzi.includes(entry.written)) {
 		return [sentence.hanzi];
 	}
 	return [sentence.hanzi.split(entry.written).join(BLANK)];
@@ -129,7 +131,11 @@ function sentenceLines(entry: Entry, sentence: Sentence | null | undefined): str
  * Grouping is by name because that is what the card shows; a dictionary
  * renamed between responses still collapses to one group.
  */
-function groupGlosses(entry: Entry, pinned: string | undefined, dicts: CardDictionaries | undefined): Pick<VocabBackFace, 'glosses' | 'folded'> {
+function groupGlosses(
+	entry: Entry,
+	pinned: string | undefined,
+	dicts: CardDictionaries | undefined
+): Pick<VocabBackFace, 'glosses' | 'folded'> {
 	const shown: VocabGlossGroup[] = [];
 	const folded: VocabGlossGroup[] = [];
 	const byName = new Map<string, VocabGlossGroup>();
@@ -145,7 +151,11 @@ function groupGlosses(entry: Entry, pinned: string | undefined, dicts: CardDicti
 		const rich = richGlossesFor(unit.of, unit.glosses);
 		unit.glosses.forEach((text, i) => {
 			const tree = rich[i];
-			group.glosses.push(tree ? { text, mark: unit.mark, rich: tree, dictionaryId: unit.of.dictionaryId } : { text, mark: unit.mark });
+			group.glosses.push(
+				tree
+					? { text, mark: unit.mark, rich: tree, dictionaryId: unit.of.dictionaryId }
+					: { text, mark: unit.mark }
+			);
 		});
 	}
 	return { glosses: shown, folded };

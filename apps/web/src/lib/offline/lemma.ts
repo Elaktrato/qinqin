@@ -233,10 +233,12 @@ function decodePred(v: unknown, where: string): Pred {
 function validatePred(p: Pred, depth: number): void {
 	if (depth > LIMITS.predDepth) refuse(`stem predicate nested deeper than ${LIMITS.predDepth}`);
 	if ((p.minRunes ?? 0) < 0 || (p.minRunes ?? 0) > LIMITS.minRunes) refuse('stem predicate minRunes out of range');
-	if ((p.allOf ?? []).length > LIMITS.predChildren || (p.anyOf ?? []).length > LIMITS.predChildren) refuse('too many predicate children');
+	if ((p.allOf ?? []).length > LIMITS.predChildren || (p.anyOf ?? []).length > LIMITS.predChildren)
+		refuse('too many predicate children');
 	if ((p.notSuffix ?? []).length > LIMITS.notSuffix) refuse('too many notSuffix entries');
 	for (const s of p.notSuffix ?? []) if (runes(s) > LIMITS.affixRunes) refuse('notSuffix entry too long');
-	if (!p.minRunes && !p.notOnly && !p.notSuffix?.length && !p.allOf?.length && !p.anyOf?.length) refuse('empty stem predicate');
+	if (!p.minRunes && !p.notOnly && !p.notSuffix?.length && !p.allOf?.length && !p.anyOf?.length)
+		refuse('empty stem predicate');
 	if (p.notOnly && SCRIPTS[p.notOnly] === undefined) refuse(`unknown script ${JSON.stringify(p.notOnly)}`);
 	for (const q of [...(p.allOf ?? []), ...(p.anyOf ?? [])]) validatePred(q, depth + 1);
 }
@@ -271,7 +273,11 @@ export class LemmaTable {
 				if (!isObj(c)) refuse(`class ${name}: not an object`);
 				keysOnly(c, ['tags', 'prefixes', 'any'], `class ${name}`);
 				if (c.any !== undefined && c.any !== null && typeof c.any !== 'boolean') refuse(`class ${name}: any`);
-				this.classes.set(name, { tags: strList(c.tags, name), prefixes: strList(c.prefixes, name), any: c.any === true });
+				this.classes.set(name, {
+					tags: strList(c.tags, name),
+					prefixes: strList(c.prefixes, name),
+					any: c.any === true
+				});
 			}
 		}
 		const compounds = raw.compounds ?? [];
@@ -298,8 +304,14 @@ export class LemmaTable {
 		this.rules = (rules as unknown[]).map((r, i) => {
 			if (!isObj(r)) refuse(`rule ${i}: not an object`);
 			keysOnly(r, ['from', 'to', 'reason', 'in', 'out', 'match', 'stem', 'chainOnly'], `rule ${i}`);
-			if (r.chainOnly !== undefined && r.chainOnly !== null && typeof r.chainOnly !== 'boolean') refuse(`rule ${i}: chainOnly`);
-			const out: Rule = { from: str(r.from, `rule ${i}`), to: str(r.to, `rule ${i}`), reason: str(r.reason, `rule ${i}`), out: str(r.out, `rule ${i}`) };
+			if (r.chainOnly !== undefined && r.chainOnly !== null && typeof r.chainOnly !== 'boolean')
+				refuse(`rule ${i}: chainOnly`);
+			const out: Rule = {
+				from: str(r.from, `rule ${i}`),
+				to: str(r.to, `rule ${i}`),
+				reason: str(r.reason, `rule ${i}`),
+				out: str(r.out, `rule ${i}`)
+			};
 			const inList = strList(r.in, `rule ${i}`);
 			if (inList?.length) out.in = inList;
 			const match = str(r.match, `rule ${i}`);
@@ -339,7 +351,8 @@ export class LemmaTable {
 		const h = this.hints;
 		if (this.format < 1 || this.format > FORMAT) refuse(`format ${this.format}, want 1..${FORMAT}`);
 		if (h.keepWhole!.includes('')) refuse('hints: empty keepWhole entry');
-		if (this.format < 2 && (h.keepWhole!.length > 0 || this.rules.some((r) => r.chainOnly))) refuse('keepWhole and chainOnly need format 2');
+		if (this.format < 2 && (h.keepWhole!.length > 0 || this.rules.some((r) => r.chainOnly)))
+			refuse('keepWhole and chainOnly need format 2');
 		if (this.language === '') refuse('no language');
 		if (!LANGUAGE.test(this.language)) refuse(`language ${JSON.stringify(this.language)}`);
 		if (this.maxDepth < 1 || this.maxDepth > 8) refuse(`maxDepth ${this.maxDepth} outside 1..8`);
@@ -349,10 +362,12 @@ export class LemmaTable {
 		if (this.classes.size > LIMITS.classes) refuse('too many classes');
 		if (this.compounds.length > LIMITS.compounds) refuse('too many compounds');
 		if (h.keepWhole!.length > LIMITS.keepWhole) refuse('too many keepWhole entries');
-		if (h.expressionPos!.length > LIMITS.posHints || h.particlePos!.length > LIMITS.posHints) refuse('too many part-of-speech hints');
+		if (h.expressionPos!.length > LIMITS.posHints || h.particlePos!.length > LIMITS.posHints)
+			refuse('too many part-of-speech hints');
 		if (longer(h.readingType, LIMITS.nameRunes)) refuse('readingType too long');
 		for (const s of h.keepWhole!) if (longer(s, LIMITS.affixRunes)) refuse('keepWhole entry too long');
-		for (const s of [...h.expressionPos!, ...h.particlePos!]) if (longer(s, LIMITS.nameRunes)) refuse('part-of-speech hint too long');
+		for (const s of [...h.expressionPos!, ...h.particlePos!])
+			if (longer(s, LIMITS.nameRunes)) refuse('part-of-speech hint too long');
 		for (const [name, c] of this.classes) {
 			if (longer(name, LIMITS.nameRunes)) refuse('class name too long');
 			const tags = [...(c.tags ?? []), ...(c.prefixes ?? [])];
@@ -372,11 +387,19 @@ export class LemmaTable {
 		for (const c of this.compounds) size(c.stem);
 		if (nodes > LIMITS.tablePredNodes || notSuffix > LIMITS.tableNotSuffix) refuse('too many predicates');
 		this.rules.forEach((r, i) => {
-			if (longer(r.from, LIMITS.affixRunes) || longer(r.to, LIMITS.affixRunes) || longer(r.reason, LIMITS.reasonRunes)) refuse(`rule ${i}: too long`);
+			if (
+				longer(r.from, LIMITS.affixRunes) ||
+				longer(r.to, LIMITS.affixRunes) ||
+				longer(r.reason, LIMITS.reasonRunes)
+			)
+				refuse(`rule ${i}: too long`);
 			if ((r.in ?? []).length > LIMITS.in) refuse(`rule ${i}: too many in classes`);
 		});
-		if (h.readingScript && (SCRIPTS[h.readingScript] === undefined || !h.readingType)) refuse('hints: reading script');
-		for (const [name, c] of this.classes) if (c.any && ((c.tags ?? []).length > 0 || (c.prefixes ?? []).length > 0)) refuse(`class ${name}: any with tags`);
+		if (h.readingScript && (SCRIPTS[h.readingScript] === undefined || !h.readingType))
+			refuse('hints: reading script');
+		for (const [name, c] of this.classes)
+			if (c.any && ((c.tags ?? []).length > 0 || (c.prefixes ?? []).length > 0))
+				refuse(`class ${name}: any with tags`);
 		for (const c of this.compounds) {
 			if (c.suffix === '') refuse('compound without a suffix');
 			if (!this.classes.has(c.class)) refuse(`compound ${c.suffix}: unknown class`);
@@ -386,7 +409,8 @@ export class LemmaTable {
 			if (r.from === '' || r.reason === '') refuse(`rule ${i}: empty from or reason`);
 			if (!this.classes.has(r.out)) refuse(`rule ${i}: unknown out class`);
 			for (const c of r.in ?? []) if (!this.classes.has(c)) refuse(`rule ${i}: unknown in class`);
-			if (r.match !== undefined && !['suffix', 'suffix-or-whole', 'whole'].includes(r.match)) refuse(`rule ${i}: unknown match`);
+			if (r.match !== undefined && !['suffix', 'suffix-or-whole', 'whole'].includes(r.match))
+				refuse(`rule ${i}: unknown match`);
 			if (r.stem) validatePred(r.stem, 1);
 		});
 	}
@@ -407,7 +431,9 @@ export class LemmaTable {
 		const seen = new Set<string>();
 		const out: Candidate[] = [];
 		const surfaceRunes = runes(surface);
-		let level: { form: string; class: string; reasons: string[]; runes: number }[] = [{ form: surface, class: '', reasons: [], runes: surfaceRunes }];
+		let level: { form: string; class: string; reasons: string[]; runes: number }[] = [
+			{ form: surface, class: '', reasons: [], runes: surfaceRunes }
+		];
 		for (let depth = 0; depth < this.maxDepth && level.length > 0; depth++) {
 			const next: typeof level = [];
 			for (const n of level) {

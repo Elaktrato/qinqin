@@ -90,18 +90,28 @@ export function dismissAnnouncement(id: number): Promise<void> {
 /** Where an editor manages announcements: the server administrator's routes, or one group's. */
 export type AnnouncementScope = { kind: 'server' } | { kind: 'group'; groupId: number };
 
-const base = (s: AnnouncementScope) => (s.kind === 'server' ? '/api/admin/announcements' : `/api/groups/${s.groupId}/announcements`);
+const base = (s: AnnouncementScope) =>
+	s.kind === 'server' ? '/api/admin/announcements' : `/api/groups/${s.groupId}/announcements`;
 
-export async function managedAnnouncements(scope: AnnouncementScope): Promise<{ announcements: Announcement[]; mail: boolean }> {
+export async function managedAnnouncements(
+	scope: AnnouncementScope
+): Promise<{ announcements: Announcement[]; mail: boolean }> {
 	const out = await api<{ announcements: Announcement[]; mail?: boolean }>(base(scope));
 	return { announcements: Array.isArray(out?.announcements) ? out.announcements : [], mail: out?.mail === true };
 }
 
-export function createAnnouncement(scope: AnnouncementScope, input: AnnouncementInput): Promise<{ announcement: Announcement }> {
+export function createAnnouncement(
+	scope: AnnouncementScope,
+	input: AnnouncementInput
+): Promise<{ announcement: Announcement }> {
 	return api(base(scope), { method: 'POST', body: input });
 }
 
-export function updateAnnouncement(scope: AnnouncementScope, id: number, input: Partial<AnnouncementInput>): Promise<{ announcement: Announcement }> {
+export function updateAnnouncement(
+	scope: AnnouncementScope,
+	id: number,
+	input: Partial<AnnouncementInput>
+): Promise<{ announcement: Announcement }> {
 	return api(`${base(scope)}/${id}`, { method: 'PATCH', body: input });
 }
 

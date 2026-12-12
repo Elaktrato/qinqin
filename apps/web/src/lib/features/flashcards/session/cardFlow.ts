@@ -11,13 +11,7 @@ import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { queueCandidates } from './queue';
 import { dayCountsCached } from '#lib/studycore/limits.ts';
 import type { ClozeMode } from '#lib/exercises/cloze.ts';
-import {
-	admitSession,
-	buildSessionQueue,
-	sessionBackfill,
-	skipKindsByEntry,
-	type QueueEntry
-} from './sessionQueue';
+import { admitSession, buildSessionQueue, sessionBackfill, skipKindsByEntry, type QueueEntry } from './sessionQueue';
 
 import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { buriedNow, buries, type Buried } from './siblings';
@@ -98,10 +92,7 @@ export function languageCardKinds(kinds: readonly StudyCardKind[], language: str
 }
 
 /** The first sentence that has no sentence card yet, or null. */
-export function pickSentence<T extends { id: number }>(
-	sentences: readonly T[],
-	carded: ReadonlySet<number>
-): T | null {
+export function pickSentence<T extends { id: number }>(sentences: readonly T[], carded: ReadonlySet<number>): T | null {
 	return sentences.find((sentence) => !carded.has(sentence.id)) ?? null;
 }
 
@@ -126,11 +117,7 @@ function lacksGlosses(entry: { kind?: string; senses?: readonly unknown[] }): bo
  * can be studied for this word. Ineligible companions are dropped from the
  * session without ever being created.
  */
-export function isEligible(
-	kind: StudyCardKind,
-	entry: EntryLike,
-	ctx: EligibilityContext
-): boolean {
+export function isEligible(kind: StudyCardKind, entry: EntryLike, ctx: EligibilityContext): boolean {
 	switch (kind) {
 		case 'vocab':
 			return true;
@@ -315,7 +302,10 @@ export function deckSessionEntries({
 	newKey,
 	studyAll = false,
 	onlyCards
-}: DeckSessionOptions): { admission: Omit<Parameters<typeof admitSession>[0], 'candidates'>; entries: QueueEntry<FlowItem>[] } | null {
+}: DeckSessionOptions): {
+	admission: Omit<Parameters<typeof admitSession>[0], 'candidates'>;
+	entries: QueueEntry<FlowItem>[];
+} | null {
 	const wanted = sessionKinds(kinds, language);
 	if (wanted.length === 0 || ctx.vacationToday) return null;
 
@@ -347,9 +337,10 @@ export function deckSessionEntries({
 		counts,
 		newKey
 	});
-	const real = candidates.map(
-		(candidate): QueueEntry<FlowItem> => ({ ...candidate, item: fromCard(byId.get(candidate.cardId) as StudyCard) })
-	);
+	const real = candidates.map((candidate): QueueEntry<FlowItem> => ({
+		...candidate,
+		item: fromCard(byId.get(candidate.cardId) as StudyCard)
+	}));
 	// Words with a queued real card get no opt-in companion (planCompanions).
 	const queuedReal = admitSession({ ...admission, candidates }).inSession;
 
@@ -375,29 +366,24 @@ export function deckSessionEntries({
 		.filter((item) => !buried.keys.has(`${item.kind}:${item.entryId}`))
 		// Without a snapshot (Round 1 cards) writing is decided when shown.
 		.filter(
-			(item) =>
-				item.kind !== 'writing' ||
-				item.written === undefined ||
-				writableChars(item.written).length > 0
+			(item) => item.kind !== 'writing' || item.written === undefined || writableChars(item.written).length > 0
 		)
-		.map(
-			(item): QueueEntry<FlowItem> => ({
+		.map((item): QueueEntry<FlowItem> => ({
+			cardId: item.cardId,
+			deckIds: item.deckIds,
+			// Companions are new cards: they share the new allowance (the
+			// session limit and each deck's daily limit) with the real ones.
+			bucket: 'new',
+			item: {
 				cardId: item.cardId,
-				deckIds: item.deckIds,
-				// Companions are new cards: they share the new allowance (the
-				// session limit and each deck's daily limit) with the real ones.
-				bucket: 'new',
-				item: {
-					cardId: item.cardId,
-					kind: item.kind,
-					entryId: item.entryId,
-					virtual: true,
-					card: null,
-					...(item.written === undefined ? {} : { written: item.written }),
-					deckIds: [...item.deckIds]
-				}
-			})
-		);
+				kind: item.kind,
+				entryId: item.entryId,
+				virtual: true,
+				card: null,
+				...(item.written === undefined ? {} : { written: item.written }),
+				deckIds: [...item.deckIds]
+			}
+		}));
 
 	return { admission, entries: [...real, ...companions] };
 }

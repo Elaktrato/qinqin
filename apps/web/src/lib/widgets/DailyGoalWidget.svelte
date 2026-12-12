@@ -46,7 +46,11 @@
 			shown.clear();
 			return;
 		}
-		await shown.run(workspace, () => loadGoalStatus(session, workspace, { force }), (err) => errorText(err, t('widgets.goal.loadFailed')));
+		await shown.run(
+			workspace,
+			() => loadGoalStatus(session, workspace, { force }),
+			(err) => errorText(err, t('widgets.goal.loadFailed'))
+		);
 	}
 
 	$effect(() => {
@@ -105,7 +109,9 @@
 									{otherGoalText(other.day, goal.sources, goal.activityError)}
 								</span>
 								{#if barOf(other.day)}
-									<span class="bar" aria-hidden="true"><span style:width={`${other.day.fraction * 100}%`}></span></span>
+									<span class="bar" aria-hidden="true">
+										<span style:width={`${other.day.fraction * 100}%`}></span>
+									</span>
 								{/if}
 							</li>
 						{/each}

@@ -15,7 +15,12 @@ import { keepValue, keptValue } from './homeData';
  * Home widgets whose load waits for the server (the activity counts) or counts a goal; their values are small plain
  * data (a widget that holds cards or reviews is not kept).
  */
-export const KEPT_ON_DEVICE: ReadonlySet<string> = new Set(['home-head', 'weekly-summary', 'activity-heatmap', 'daily-goal']);
+export const KEPT_ON_DEVICE: ReadonlySet<string> = new Set([
+	'home-head',
+	'weekly-summary',
+	'activity-heatmap',
+	'daily-goal'
+]);
 
 /** The key of a widget's value in one scope (a workspace id, or a widget's own scope string). */
 function heldKey(widget: string, scope: string | number): string {

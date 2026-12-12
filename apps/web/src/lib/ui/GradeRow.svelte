@@ -12,7 +12,14 @@
 	//   onpick     (id, source) — source 'activation' when from the keyboard, 'click' from a pointer
 	//   label      the group's accessible name
 	type Id = string | number;
-	type Item = { id: Id; tone: 'again' | 'hard' | 'good' | 'easy'; label: string; detail?: string; name?: string; note?: string };
+	type Item = {
+		id: Id;
+		tone: 'again' | 'hard' | 'good' | 'easy';
+		label: string;
+		detail?: string;
+		name?: string;
+		note?: string;
+	};
 	let {
 		items,
 		suggested = null,

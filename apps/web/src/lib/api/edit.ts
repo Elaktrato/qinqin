@@ -29,16 +29,11 @@ export interface EntryDraft {
 // displayedReadings normalizes an entry's readings to the rows the editor
 // shows: ordered by ord, with only the editable type and value.
 function displayedReadings(entry: Entry): EntryPatchReading[] {
-	return [...entry.readings]
-		.sort((a, b) => a.ord - b.ord)
-		.map(({ type, value }) => ({ type, value }));
+	return [...entry.readings].sort((a, b) => a.ord - b.ord).map(({ type, value }) => ({ type, value }));
 }
 
 function sameReadings(a: EntryPatchReading[], b: EntryPatchReading[]): boolean {
-	return (
-		a.length === b.length &&
-		a.every((row, index) => row.type === b[index].type && row.value === b[index].value)
-	);
+	return a.length === b.length && a.every((row, index) => row.type === b[index].type && row.value === b[index].value);
 }
 
 /**

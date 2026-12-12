@@ -8,7 +8,9 @@ const xml = readFileSync(new URL('../android/app/src/main/AndroidManifest.xml', 
 	/<!--[\s\S]*?-->/g,
 	''
 );
-const permissions = [...xml.matchAll(/<uses-permission android:name="android\.permission\.([A-Z_]+)"/g)].map((m) => m[1]);
+const permissions = [...xml.matchAll(/<uses-permission android:name="android\.permission\.([A-Z_]+)"/g)].map(
+	(m) => m[1]
+);
 
 describe('Android manifest permissions', () => {
 	it('declares the microphone for speaking practice', () => {

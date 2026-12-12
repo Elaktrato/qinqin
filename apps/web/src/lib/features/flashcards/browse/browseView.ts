@@ -102,7 +102,8 @@ export function dueText(row: BrowseRow, env: DayEnv): string {
 /** intervalText: the gap from the last review to the due time, in the largest fitting unit. */
 export function intervalText(days: number | null): string {
 	if (days === null) return '';
-	const unit = (n: number, u: string): string => formatNumber(n, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: 0 });
+	const unit = (n: number, u: string): string =>
+		formatNumber(n, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: 0 });
 	if (days < 1) return unit(Math.max(1, Math.round(days * 24)), 'hour');
 	if (days < 31) return unit(Math.round(days), 'day');
 	if (days < 365) return unit(Math.round(days / 30.4), 'month');
@@ -188,7 +189,8 @@ export function dialogConfirm(kind: DialogKind, count: number): string {
 /** The distinct tags of the cards (one spelling per tag, ignoring case), sorted ignoring case. */
 export function distinctTags(cards: readonly { tags?: readonly string[] }[]): string[] {
 	const out = new Map<string, string>();
-	for (const card of cards) for (const tag of card.tags ?? []) if (!out.has(tag.toLowerCase())) out.set(tag.toLowerCase(), tag);
+	for (const card of cards)
+		for (const tag of card.tags ?? []) if (!out.has(tag.toLowerCase())) out.set(tag.toLowerCase(), tag);
 	return [...out.values()].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 }
 
@@ -196,7 +198,8 @@ export function distinctTags(cards: readonly { tags?: readonly string[] }[]): st
 export function chosenTagsOf(rows: readonly BrowseRow[], chosen: readonly string[]): string[] {
 	const ids = new Set(chosen);
 	const out = new Map<string, string>();
-	for (const row of rows) if (ids.has(row.card.id)) for (const tag of row.card.tags ?? []) out.set(tag.toLowerCase(), tag);
+	for (const row of rows)
+		if (ids.has(row.card.id)) for (const tag of row.card.tags ?? []) out.set(tag.toLowerCase(), tag);
 	return [...out.values()].sort();
 }
 
@@ -226,5 +229,8 @@ export function dayEnvOf(env: QueryEnv | null): { today: string; dayOf: (ms: num
 
 /** The decks a card can be in or moved to: General first, then the workspace's decks. */
 export function deckChoices(decks: readonly { id: string; name: string }[]): { id: string; name: string }[] {
-	return [{ id: GENERAL_DECK_ID, name: t('flashcards.deck.general') }, ...decks.map((d) => ({ id: d.id, name: d.name }))];
+	return [
+		{ id: GENERAL_DECK_ID, name: t('flashcards.deck.general') },
+		...decks.map((d) => ({ id: d.id, name: d.name }))
+	];
 }

@@ -8,5 +8,12 @@ import { NOTEBOOK_EVENT } from '#lib/studycore/notebook.ts';
 
 /** markEvent builds the event of one mark. */
 export function markEvent(workspaceId: number, mark: NotebookPayload, now: number = Date.now()): StudyEventBody {
-	return { id: newUlid(now), workspaceId, device: 'web', ts: new Date(now).toISOString(), type: NOTEBOOK_EVENT, payload: notebookPayload(mark) };
+	return {
+		id: newUlid(now),
+		workspaceId,
+		device: 'web',
+		ts: new Date(now).toISOString(),
+		type: NOTEBOOK_EVENT,
+		payload: notebookPayload(mark)
+	};
 }

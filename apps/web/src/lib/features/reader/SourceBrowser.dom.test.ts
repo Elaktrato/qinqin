@@ -64,9 +64,12 @@ describe('SourceBrowser in the lighter look (#106)', () => {
 	});
 });
 
-describe('SourceBrowser opened on a source (#362: the Read place\'s Graded tile, the Import page\'s rows)', () => {
+describe("SourceBrowser opened on a source (#362: the Read place's Graded tile, the Import page's rows)", () => {
 	it('starts on the source the link names, when there is one', async () => {
-		vi.mocked(listSources).mockResolvedValue([SOURCE, { ...SOURCE, id: 'aozora', name: 'Aozora Bunko', languages: ['ja', 'zh'] }]);
+		vi.mocked(listSources).mockResolvedValue([
+			SOURCE,
+			{ ...SOURCE, id: 'aozora', name: 'Aozora Bunko', languages: ['ja', 'zh'] }
+		]);
 		render(SourceBrowser, { props: { initial: 'aozora' }, context: ctx.context });
 		const tab = await screen.findByRole('tab', { name: 'Aozora Bunko' });
 		await waitFor(() => expect(tab.getAttribute('aria-selected')).toBe('true'));

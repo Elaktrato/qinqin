@@ -68,7 +68,9 @@ function escape(text, formatted) {
 	if (formatted) s = s.replace(/%/g, '%%');
 	if (s.startsWith('@') || s.startsWith('?')) s = `\\${s}`;
 	const chars = [...s];
-	s = chars.map((c, i) => (c === ' ' && (i === 0 || i === chars.length - 1 || chars[i - 1] === ' ') ? '\\u0020' : c)).join('');
+	s = chars
+		.map((c, i) => (c === ' ' && (i === 0 || i === chars.length - 1 || chars[i - 1] === ' ') ? '\\u0020' : c))
+		.join('');
 	return s
 		.replace(new RegExp(`${ARG_OPEN}(\\d+)${ARG_CLOSE}`, 'g'), '%$1$$s')
 		.replace(new RegExp(`${TAG_OPEN}([a-zA-Z0-9]+)${TAG_NAME_END}`, 'g'), '<annotation tag="$1">')

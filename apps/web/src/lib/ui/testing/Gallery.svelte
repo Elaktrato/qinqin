@@ -110,7 +110,9 @@
 	];
 	// The water (#357): the Main board's last 28 days (1 = a full day, 0 = none, -1 = vacation, the last one today) and
 	// each day's random start within 3.2 s (seeded, so the gallery is the same every time).
-	const waterDays = [1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6, 1, 1, 0.8, -1, 1, 0.9, 0.66];
+	const waterDays = [
+		1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6, 1, 1, 0.8, -1, 1, 0.9, 0.66
+	];
 	const waterDelays = rippleDelays(waterDays.length, seeded(20261127));
 	// The Course board's steps: the middle of each node on the stream.
 	const streamPoints = [
@@ -126,10 +128,30 @@
 	// Japanese pitch-accent lines (#281): one word of each kind, a reading with two tagged accents, and the credit.
 	const accentSource = { packId: 'unidic-pitch', name: 'UniDic accent types', license: 'BSD-3-Clause' };
 	const accentSamples: ReadingPitch[] = [
-		{ reading: 'さくら', morae: ['さ', 'く', 'ら'], accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }], source: accentSource },
-		{ reading: 'あめ', morae: ['あ', 'め'], accents: [{ downstep: 1, kind: 'atamadaka', pattern: 'HLL' }], source: accentSource },
-		{ reading: 'こころ', morae: ['こ', 'こ', 'ろ'], accents: [{ downstep: 2, kind: 'nakadaka', pattern: 'LHLL' }], source: accentSource },
-		{ reading: 'はし', morae: ['は', 'し'], accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }], source: accentSource }
+		{
+			reading: 'さくら',
+			morae: ['さ', 'く', 'ら'],
+			accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }],
+			source: accentSource
+		},
+		{
+			reading: 'あめ',
+			morae: ['あ', 'め'],
+			accents: [{ downstep: 1, kind: 'atamadaka', pattern: 'HLL' }],
+			source: accentSource
+		},
+		{
+			reading: 'こころ',
+			morae: ['こ', 'こ', 'ろ'],
+			accents: [{ downstep: 2, kind: 'nakadaka', pattern: 'LHLL' }],
+			source: accentSource
+		},
+		{
+			reading: 'はし',
+			morae: ['は', 'し'],
+			accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }],
+			source: accentSource
+		}
 	];
 	const accentTagged: ReadingPitch[] = [
 		{
@@ -142,16 +164,30 @@
 			source: accentSource
 		}
 	];
-	const pitchModel = pitchTimes.map((t) => ({ time: t, st: t < 0.27 ? -3 + (t / 0.27) * 7 : t < 0.33 ? null : 5 - ((t - 0.33) / 0.27) * 9 }));
-	const pitchTake = pitchTimes.map((t) => ({ time: t, st: t < 0.25 ? -2 + (t / 0.25) * 5 : t < 0.34 ? null : 3 - ((t - 0.34) / 0.26) * 3 }));
+	const pitchModel = pitchTimes.map((t) => ({
+		time: t,
+		st: t < 0.27 ? -3 + (t / 0.27) * 7 : t < 0.33 ? null : 5 - ((t - 0.33) / 0.27) * 9
+	}));
+	const pitchTake = pitchTimes.map((t) => ({
+		time: t,
+		st: t < 0.25 ? -2 + (t / 0.25) * 5 : t < 0.34 ? null : 3 - ((t - 0.34) / 0.26) * 3
+	}));
 	const tabs = [
 		{ id: 'overview', label: 'Overview' },
 		{ id: 'characters', label: 'Characters' },
 		{ id: 'week', label: 'Week' }
 	];
-	const longTabs = ['Reviews', 'Practice', 'Reading', 'Journal', 'Writing', 'Grammar', 'Lessons', 'Tone pairs', 'Measure words'].map(
-		(label) => ({ id: label.toLowerCase().replace(' ', '-'), label })
-	);
+	const longTabs = [
+		'Reviews',
+		'Practice',
+		'Reading',
+		'Journal',
+		'Writing',
+		'Grammar',
+		'Lessons',
+		'Tone pairs',
+		'Measure words'
+	].map((label) => ({ id: label.toLowerCase().replace(' ', '-'), label }));
 	let word = $state('学习');
 	let grouping = $state('level');
 	const groupings = [
@@ -202,7 +238,13 @@
 		available: true
 	};
 	const offerPassword: ReauthOffer = { password: true, code: 'none', passkey: false, providers: [], available: true };
-	const offerProvider: ReauthOffer = { password: false, code: 'recovery', passkey: false, providers: [{ slug: 'google', name: 'Google' }], available: true };
+	const offerProvider: ReauthOffer = {
+		password: false,
+		code: 'recovery',
+		passkey: false,
+		providers: [{ slug: 'google', name: 'Google' }],
+		available: true
+	};
 	const offerNone: ReauthOffer = { password: false, code: 'none', passkey: false, providers: [], available: false };
 	const noop = () => {};
 	const noPasskey = async () => null;
@@ -257,7 +299,10 @@
 				<Button busy variant="primary">Saving</Button>
 				<Button tone="danger">Delete deck</Button>
 			</div>
-			<ActionPair quiet={{ label: 'Leave group', onclick: noop }} danger={{ label: 'Delete group', onclick: noop }} />
+			<ActionPair
+				quiet={{ label: 'Leave group', onclick: noop }}
+				danger={{ label: 'Delete group', onclick: noop }}
+			/>
 		</div>
 	</section>
 
@@ -323,8 +368,22 @@
 	<section data-gallery="PointRow">
 		<SectionHeading text="Grammar points (stacked, a check when done)" />
 		<div class="phone">
-			<PointRow pattern="〜た" lang="ja" meaning="did (plain past)" note="Same point as 〜た: the past (Level N5 · First sentences)" href="#ta" done="Done" />
-			<PointRow pattern="〜ながら（while）" lang="ja" meaning="while doing" href="#nagara" value="due" tone="accent" />
+			<PointRow
+				pattern="〜た"
+				lang="ja"
+				meaning="did (plain past)"
+				note="Same point as 〜た: the past (Level N5 · First sentences)"
+				href="#ta"
+				done="Done"
+			/>
+			<PointRow
+				pattern="〜ながら（while）"
+				lang="ja"
+				meaning="while doing"
+				href="#nagara"
+				value="due"
+				tone="accent"
+			/>
 			<PointRow pattern="全然〜ない" lang="ja" meaning="not at all" href="#zenzen" />
 		</div>
 	</section>
@@ -364,8 +423,25 @@
 				moreLabel="More"
 			/>
 			<Stepper label="At the lower end" value={0} min={0} max={10} lessLabel="Fewer" moreLabel="More" />
-			<Stepper big label="Reviews a day" sub="reviews" value={50} min={1} max={9999} step={10} lessLabel="Less" moreLabel="More" />
-			<SliderRow label="How much to remember" bind:value={retention} min={80} max={97} format={(n) => `${n}%`} note="Fewer reviews, a little more forgetting" />
+			<Stepper
+				big
+				label="Reviews a day"
+				sub="reviews"
+				value={50}
+				min={1}
+				max={9999}
+				step={10}
+				lessLabel="Less"
+				moreLabel="More"
+			/>
+			<SliderRow
+				label="How much to remember"
+				bind:value={retention}
+				min={80}
+				max={97}
+				format={(n) => `${n}%`}
+				note="Fewer reviews, a little more forgetting"
+			/>
 			<InlineChoice
 				label="New cards come"
 				bind:value={order}
@@ -385,8 +461,16 @@
 					{ value: 'strict', label: 'Strict' }
 				]}
 			/>
-			<SwitchRow label="Colour the tones" sub="Pinyin and characters in four tone colours" bind:checked={toneColours} />
-			<SwitchRow label="Show tone changes" sub="Mark where 不, 一 and 3-3 pairs change tone" bind:checked={sandhi} />
+			<SwitchRow
+				label="Colour the tones"
+				sub="Pinyin and characters in four tone colours"
+				bind:checked={toneColours}
+			/>
+			<SwitchRow
+				label="Show tone changes"
+				sub="Mark where 不, 一 and 3-3 pairs change tone"
+				bind:checked={sandhi}
+			/>
 			<SwitchRow label="Switched off by the server" checked={false} disabled />
 			<SectionHeading text="Server role" level={3} />
 			<RadioList
@@ -426,7 +510,17 @@
 	<section data-gallery="Tabs">
 		<SectionHeading text="Underline tabs" />
 		<div class="phone">
-			<Tabs label="Progress views" tabs={[{ id: 'overview', label: 'Overview' }, { id: 'characters', label: 'Characters' }, { id: 'forecast', label: 'Forecast' }, { id: 'goals', label: 'Goals' }]} selected="characters" fill />
+			<Tabs
+				label="Progress views"
+				tabs={[
+					{ id: 'overview', label: 'Overview' },
+					{ id: 'characters', label: 'Characters' },
+					{ id: 'forecast', label: 'Forecast' },
+					{ id: 'goals', label: 'Goals' }
+				]}
+				selected="characters"
+				fill
+			/>
 			<Tabs label="Stats views" {tabs} selected="overview">
 				{#snippet panel(id)}<p>Panel: {id}</p>{/snippet}
 			</Tabs>
@@ -441,7 +535,11 @@
 		<div class="phone">
 			<FilterTabs
 				label="Activity types"
-				items={longTabs.map((tab, i) => ({ ...tab, count: i === 0 ? 4 : 0, name: `${tab.label}, ${i === 0 ? 4 : 0} points` }))}
+				items={longTabs.map((tab, i) => ({
+					...tab,
+					count: i === 0 ? 4 : 0,
+					name: `${tab.label}, ${i === 0 ? 4 : 0} points`
+				}))}
 				pressed={['reviews', 'practice', 'reading', 'journal']}
 				ontoggle={() => {}}
 			/>
@@ -472,8 +570,12 @@
 			<OtpField label="Code from your authenticator app" bind:value={otp} />
 			<OtpField label="Code from the email" value="270" error="That code is not right. 2 attempts left." />
 			<div class="tiles" role="group" aria-label="What are you learning?">
-				<CheckTile label="Chinese" bind:checked={learning.zh}>{#snippet lead()}<Flag code="zh" size={34} decorative />{/snippet}</CheckTile>
-				<CheckTile label="Japanese" bind:checked={learning.ja}>{#snippet lead()}<Flag code="ja" size={34} decorative />{/snippet}</CheckTile>
+				<CheckTile label="Chinese" bind:checked={learning.zh}>
+					{#snippet lead()}<Flag code="zh" size={34} decorative />{/snippet}
+				</CheckTile>
+				<CheckTile label="Japanese" bind:checked={learning.ja}>
+					{#snippet lead()}<Flag code="ja" size={34} decorative />{/snippet}
+				</CheckTile>
 			</div>
 		</div>
 	</section>
@@ -481,7 +583,14 @@
 	<section data-gallery="Tag TagList">
 		<SectionHeading text="Tags" />
 		<div class="phone">
-			<TagList tags={[{ kind: 'own', label: 'Travel' }, { kind: 'wordKind', label: 'noun' }, { kind: 'level', label: '≈ HSK 3' }]} label="Tags" />
+			<TagList
+				tags={[
+					{ kind: 'own', label: 'Travel' },
+					{ kind: 'wordKind', label: 'noun' },
+					{ kind: 'level', label: '≈ HSK 3' }
+				]}
+				label="Tags"
+			/>
 			<TagList
 				tags={[
 					{ kind: 'own', label: 'Book: 故乡', lang: 'zh-Hans' },
@@ -503,7 +612,12 @@
 		<div class="phone">
 			<StageKey label="Stages" stages={['none', 'new', 'learning', 'young', 'mature', 'mastered']} />
 			<div class="row">
-				{#each marks as [glyph, stage] (glyph)}<StageMark {glyph} {stage} lang="zh-Hans" href="#c-{glyph}" />{/each}
+				{#each marks as [glyph, stage] (glyph)}<StageMark
+						{glyph}
+						{stage}
+						lang="zh-Hans"
+						href="#c-{glyph}"
+					/>{/each}
 			</div>
 			<div class="row">
 				<MasteryRing value={74} href="#stats" />
@@ -513,10 +627,17 @@
 				<MasteryRing value={55} size="s" />
 				<MasteryRing value={88} size="s" />
 			</div>
-			<StageBar label="HSK 1" counts={{ new: 40, learning: 60, young: 90, mature: 150, mastered: 60, none: 100 }} height={4} />
+			<StageBar
+				label="HSK 1"
+				counts={{ new: 40, learning: 60, young: 90, mature: 150, mastered: 60, none: 100 }}
+				height={4}
+			/>
 			<StageBar label="HSK 2" counts={{ learning: 10, young: 5 }} total={300} />
 			<StageBar label="HSK 3" counts={{}} />
-			<StageTotals label="What you're studying" counts={{ new: 335, learning: 1190, young: 559, mature: 370, mastered: 20 }} />
+			<StageTotals
+				label="What you're studying"
+				counts={{ new: 335, learning: 1190, young: 559, mature: 370, mastered: 20 }}
+			/>
 			<div class="row">
 				<Donut
 					label="Characters: 412 of 900 in HSK 1–3 at Mature or better"
@@ -556,7 +677,13 @@
 		<SectionHeading text="Grade row" />
 		<div class="phone">
 			<GradeRow label="Grade this card" items={grades} suggested={3} onpick={noop} />
-			<GradeRow label="Grade this card again" items={grades.map((g) => ({ ...g, note: 'your grade' }))} suggested={3} chosen={1} onpick={noop} />
+			<GradeRow
+				label="Grade this card again"
+				items={grades.map((g) => ({ ...g, note: 'your grade' }))}
+				suggested={3}
+				chosen={1}
+				onpick={noop}
+			/>
 			<GradeRow label="Grading" items={grades} busy onpick={noop} />
 		</div>
 	</section>
@@ -564,16 +691,50 @@
 	<section data-gallery="ChoiceGrid">
 		<SectionHeading text="Answer choices" />
 		<div class="phone">
-			<ChoiceGrid label="Pick the word" big lang="zh-Hans" choices={[{ value: '故乡', key: { key: '1', text: '1' } }, { value: '家乡', key: { key: '2', text: '2' } }, { value: '故事', key: { key: '3', text: '3' } }, { value: '乡下', key: { key: '4', text: '4' } }]} onpick={noop} />
-			<ChoiceGrid label="Answered" big lang="zh-Hans" answered right="故乡" picked="家乡" choices={[{ value: '故乡' }, { value: '家乡' }, { value: '故事' }, { value: '乡下' }]} onpick={noop} />
-			<ChoiceGrid label="Three columns" columns={3} big lang="zh-Hans" choices={[{ value: '了' }, { value: '过' }, { value: '着' }]} onpick={noop} />
+			<ChoiceGrid
+				label="Pick the word"
+				big
+				lang="zh-Hans"
+				choices={[
+					{ value: '故乡', key: { key: '1', text: '1' } },
+					{ value: '家乡', key: { key: '2', text: '2' } },
+					{ value: '故事', key: { key: '3', text: '3' } },
+					{ value: '乡下', key: { key: '4', text: '4' } }
+				]}
+				onpick={noop}
+			/>
+			<ChoiceGrid
+				label="Answered"
+				big
+				lang="zh-Hans"
+				answered
+				right="故乡"
+				picked="家乡"
+				choices={[{ value: '故乡' }, { value: '家乡' }, { value: '故事' }, { value: '乡下' }]}
+				onpick={noop}
+			/>
+			<ChoiceGrid
+				label="Three columns"
+				columns={3}
+				big
+				lang="zh-Hans"
+				choices={[{ value: '了' }, { value: '过' }, { value: '着' }]}
+				onpick={noop}
+			/>
 		</div>
 	</section>
 
 	<section data-gallery="GradeSplit">
 		<SectionHeading text="Grade split" />
 		<div class="phone">
-			<GradeSplit items={[{ tone: 'again', label: 'Again', count: 2 }, { tone: 'hard', label: 'Hard', count: 3 }, { tone: 'good', label: 'Good', count: 12 }, { tone: 'easy', label: 'Easy', count: 3 }]} />
+			<GradeSplit
+				items={[
+					{ tone: 'again', label: 'Again', count: 2 },
+					{ tone: 'hard', label: 'Hard', count: 3 },
+					{ tone: 'good', label: 'Good', count: 12 },
+					{ tone: 'easy', label: 'Easy', count: 3 }
+				]}
+			/>
 		</div>
 	</section>
 
@@ -587,9 +748,19 @@
 			<Face name="Ana" size="xl" />
 			<Face name="Émile" size="xxl" alt="Émile" />
 			{#each [0, 1, 2, 3] as tint (tint)}<Face name="T" {tint} />{/each}
-			<FaceStack label="Mei, Jonas, Lina and 3 others" people={[{ name: 'Mei' }, { name: 'Jonas' }, { name: 'Lina' }, { name: 'Kenji' }, { name: 'Ana' }, { name: 'Bo' }]} />
+			<FaceStack
+				label="Mei, Jonas, Lina and 3 others"
+				people={[
+					{ name: 'Mei' },
+					{ name: 'Jonas' },
+					{ name: 'Lina' },
+					{ name: 'Kenji' },
+					{ name: 'Ana' },
+					{ name: 'Bo' }
+				]}
+			/>
 		</div>
-			<div class="row">
+		<div class="row">
 			<Face name="故乡" shape="book" lang="zh-Hans" />
 			<Face name="小猫钓鱼" shape="book" lang="zh-Hans" />
 			<Face name="学校の本" shape="book" lang="ja" />
@@ -602,7 +773,12 @@
 			<TabBar label="Main" items={places} current="read" />
 		</div>
 		<div class="phone">
-			<TabBar label="Main, with More" items={places.slice(0, 4)} current="more" more={{ label: 'More', expanded: false, onclick: noop }} />
+			<TabBar
+				label="Main, with More"
+				items={places.slice(0, 4)}
+				current="more"
+				more={{ label: 'More', expanded: false, onclick: noop }}
+			/>
 		</div>
 	</section>
 
@@ -622,7 +798,14 @@
 			<IconTile label="Cards" icon="study" href="#cards" size="small" />
 		</div>
 		<div class="row" role="toolbar" aria-label="Word actions">
-			<IconTile label="Deck" name="Add to a deck (already in 2)" icon="deck" size="small" tone="muted" onclick={() => {}} />
+			<IconTile
+				label="Deck"
+				name="Add to a deck (already in 2)"
+				icon="deck"
+				size="small"
+				tone="muted"
+				onclick={() => {}}
+			/>
 			<IconTile label="Sentence" name="Save this sentence" icon="sentence" size="small" onclick={() => {}} />
 			<IconTile label="Entry" name="Open the entry" icon="entry" href="#entry" size="small" />
 		</div>
@@ -631,28 +814,92 @@
 	<section data-gallery="WordRow CheckRow CharTile PartsTree MemoryLine MeterRow">
 		<SectionHeading text="Dictionary: rows, the character strip, parts and stats" />
 		<div class="phone">
-			<CheckRow label="讨价还价" word lang="zh-Hans" text="to haggle" sub="Reader · ×3 · last 3 Dec" value="No card" tone="accent" bind:checked={looked[0]}>
+			<CheckRow
+				label="讨价还价"
+				word
+				lang="zh-Hans"
+				text="to haggle"
+				sub="Reader · ×3 · last 3 Dec"
+				value="No card"
+				tone="accent"
+				bind:checked={looked[0]}
+			>
 				{#snippet trail()}<IconButton label="Open 讨价还价" icon="entry" href="#entry" />{/snippet}
 			</CheckRow>
-			<CheckRow label="便宜" word lang="zh-Hans" text="cheap" sub="search · last 2 Dec" value="In study" bind:checked={looked[1]}>
+			<CheckRow
+				label="便宜"
+				word
+				lang="zh-Hans"
+				text="cheap"
+				sub="search · last 2 Dec"
+				value="In study"
+				bind:checked={looked[1]}
+			>
 				{#snippet trail()}<IconButton label="Open 便宜" icon="entry" href="#entry" />{/snippet}
 			</CheckRow>
-			<WordRow word="故乡" lang="zh-Hans" href="#entry" reading="gùxiāng" gloss="hometown; native place" ring={{ value: 74, stage: 'mature' }}
-				tags={[{ kind: 'level', label: 'HSK 3' }, { kind: 'frequency', label: '#2,140' }, { kind: 'own', label: 'In 2 decks' }, { kind: 'own', label: 'Note' }]} />
-			<WordRow word="古巷" lang="zh-Hans" href="#entry" reading="gǔxiàng" gloss="old lane; ancient alley" ring={{ value: 0, stage: 'none' }} tags={[{ kind: 'frequency', label: '#31,870' }]} />
+			<WordRow
+				word="故乡"
+				lang="zh-Hans"
+				href="#entry"
+				reading="gùxiāng"
+				gloss="hometown; native place"
+				ring={{ value: 74, stage: 'mature' }}
+				tags={[
+					{ kind: 'level', label: 'HSK 3' },
+					{ kind: 'frequency', label: '#2,140' },
+					{ kind: 'own', label: 'In 2 decks' },
+					{ kind: 'own', label: 'Note' }
+				]}
+			/>
+			<WordRow
+				word="古巷"
+				lang="zh-Hans"
+				href="#entry"
+				reading="gǔxiàng"
+				gloss="old lane; ancient alley"
+				ring={{ value: 0, stage: 'none' }}
+				tags={[{ kind: 'frequency', label: '#31,870' }]}
+			/>
 			<div class="row">
 				<CharTile glyph="故" reading="gù" stage="mature" href="#c" lang="zh-Hans" />
 				<CharTile glyph="古" reading="gǔ" stage="young" href="#c" lang="zh-Hans" />
 				<CharTile glyph="顾" reading="gù" stage="new" href="#c" lang="zh-Hans" />
 				<CharTile glyph="鼓" reading="gǔ" stage="none" href="#c" lang="zh-Hans" />
 			</div>
-			<PartsTree root="故" label="Parts of 故" lang="zh-Hans"
-				parts={[{ glyph: '古', meaning: 'old', href: '#p', parts: [{ glyph: '十', meaning: 'ten', href: '#p' }, { glyph: '口', meaning: 'mouth', href: '#p' }] }, { glyph: '攵', meaning: 'tap', href: '#p' }]} />
-			<MemoryLine label="Memory rose from 20 to 86 percent, with two lapses"
-				points={[20, 34, 45, 52, 30, 48, 60, 68, 74, 55, 70, 79, 83, 86].map((value, i) => ({ value, lapse: i === 4 || i === 9 }))} />
+			<PartsTree
+				root="故"
+				label="Parts of 故"
+				lang="zh-Hans"
+				parts={[
+					{
+						glyph: '古',
+						meaning: 'old',
+						href: '#p',
+						parts: [
+							{ glyph: '十', meaning: 'ten', href: '#p' },
+							{ glyph: '口', meaning: 'mouth', href: '#p' }
+						]
+					},
+					{ glyph: '攵', meaning: 'tap', href: '#p' }
+				]}
+			/>
+			<MemoryLine
+				label="Memory rose from 20 to 86 percent, with two lapses"
+				points={[20, 34, 45, 52, 30, 48, 60, 68, 74, 55, 70, 79, 83, 86].map((value, i) => ({
+					value,
+					lapse: i === 4 || i === 9
+				}))}
+			/>
 			<MeterRow label="Reading" value={95} stage="mastered" valueText="95%" />
 			<MeterRow label="Tone" value={52} stage="young" valueText="52%" />
-			<MeterRow label="故意" lang="zh-Hans" value={41} stage="learning" valueText="41% · Learning" href="#entry" />
+			<MeterRow
+				label="故意"
+				lang="zh-Hans"
+				value={41}
+				stage="learning"
+				valueText="41% · Learning"
+				href="#entry"
+			/>
 		</div>
 	</section>
 
@@ -669,10 +916,16 @@
 				<StarRating label="Your rating" value={4} starLabel={(n) => `${n} stars`} onchange={() => {}} />
 				<StarRating label="4.6 of 5 from 23 ratings" value={4.6} />
 			</div>
-			<CommentRow name="Mei" meta="2 days ago" text={'Exactly the words I needed at the market.\nThe measure words are a nice touch.'}>
+			<CommentRow
+				name="Mei"
+				meta="2 days ago"
+				text={'Exactly the words I needed at the market.\nThe measure words are a nice touch.'}
+			>
 				{#snippet lead()}<Face name="Mei" size="m" />{/snippet}
 				{#snippet metaExtra()}<StarRating label="5 of 5" value={5} />{/snippet}
-				{#snippet actions()}<Button variant="plain">Reply</Button><Button variant="plain" tone="muted">Report</Button>{/snippet}
+				{#snippet actions()}<Button variant="plain">Reply</Button><Button variant="plain" tone="muted">
+						Report
+					</Button>{/snippet}
 				{#snippet replies()}
 					<CommentRow reply name="Ana (author)" meta="yesterday" text="Thanks! Fruit names are coming next.">
 						{#snippet lead()}<Face name="Ana" size="s" />{/snippet}
@@ -688,17 +941,56 @@
 	<section data-gallery="TrendLine ShareBar MonthDots DayStack">
 		<SectionHeading text="Progress: reviews, time, the month and the forecast" />
 		<div class="phone">
-			<TrendLine label="Reviews a day over 30 days, from 0 to 81, 46 on average" average={46}
-				points={[38, 52, 0, 41, 66, 58, 30, 45, 61, 49, 0, 55, 72, 44, 39, 50, 63, 81, 47, 35, 0, 58, 66, 52, 44, 40, 61, 57, 49, 34].map((value, i) => ({ value, tip: `${30 - i} days ago: ${value} reviews` }))} />
-			<ShareBar label="Time this week by area"
-				parts={[{ label: 'Flashcards', value: 118, text: '1 h 58 min' }, { label: 'Reading', value: 64, text: '1 h 4 min' }, { label: 'Grammar', value: 28, text: '28 min' }, { label: 'Journal', value: 22, text: '22 min' }]} />
-			<MonthDots label="November: goal met on 22 of 27 days" weekdays={['M', 'T', 'W', 'T', 'F', 'S', 'S']}
-				cells={[-2, -2, -2, -2, -2, 1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6, 1, 1, 0.8, -1, 1, 0.66, -3, -3, -3].map((v, i) => ({
-					day: v <= -2 && i < 5 ? null : `2026-11-${String(i - 4).padStart(2, '0')}`, future: v === -3, today: i === 31, vacation: v === -1, share: Math.max(0, v), tip: `${Math.round(Math.max(0, v) * 100)}% of the goal`
-				}))} />
-			<DayStack label="Reviews due a day for the next 14 days; busiest 71; the exam is on day 12" offLabel="off" keyLabel="Key"
-				names={{ mature: 'Mature', young: 'Young', learning: 'Learning', fresh: 'New' }} marker={{ key: 'd11', label: 'Exam' }}
-				days={Array.from({ length: 14 }, (_, i) => ({ key: `d${i}`, label: i === 0 ? 'Today' : ['T', 'F', 'S', 'S', 'M', 'T', 'W'][i % 7], tip: `day ${i}`, today: i === 0, vacation: i === 9 || i === 10, mature: 30 - i, young: 22 - i, learning: i % 3, fresh: 10 }))} />
+			<TrendLine
+				label="Reviews a day over 30 days, from 0 to 81, 46 on average"
+				average={46}
+				points={[
+					38, 52, 0, 41, 66, 58, 30, 45, 61, 49, 0, 55, 72, 44, 39, 50, 63, 81, 47, 35, 0, 58, 66, 52, 44, 40,
+					61, 57, 49, 34
+				].map((value, i) => ({ value, tip: `${30 - i} days ago: ${value} reviews` }))}
+			/>
+			<ShareBar
+				label="Time this week by area"
+				parts={[
+					{ label: 'Flashcards', value: 118, text: '1 h 58 min' },
+					{ label: 'Reading', value: 64, text: '1 h 4 min' },
+					{ label: 'Grammar', value: 28, text: '28 min' },
+					{ label: 'Journal', value: 22, text: '22 min' }
+				]}
+			/>
+			<MonthDots
+				label="November: goal met on 22 of 27 days"
+				weekdays={['M', 'T', 'W', 'T', 'F', 'S', 'S']}
+				cells={[
+					-2, -2, -2, -2, -2, 1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6,
+					1, 1, 0.8, -1, 1, 0.66, -3, -3, -3
+				].map((v, i) => ({
+					day: v <= -2 && i < 5 ? null : `2026-11-${String(i - 4).padStart(2, '0')}`,
+					future: v === -3,
+					today: i === 31,
+					vacation: v === -1,
+					share: Math.max(0, v),
+					tip: `${Math.round(Math.max(0, v) * 100)}% of the goal`
+				}))}
+			/>
+			<DayStack
+				label="Reviews due a day for the next 14 days; busiest 71; the exam is on day 12"
+				offLabel="off"
+				keyLabel="Key"
+				names={{ mature: 'Mature', young: 'Young', learning: 'Learning', fresh: 'New' }}
+				marker={{ key: 'd11', label: 'Exam' }}
+				days={Array.from({ length: 14 }, (_, i) => ({
+					key: `d${i}`,
+					label: i === 0 ? 'Today' : ['T', 'F', 'S', 'S', 'M', 'T', 'W'][i % 7],
+					tip: `day ${i}`,
+					today: i === 0,
+					vacation: i === 9 || i === 10,
+					mature: 30 - i,
+					young: 22 - i,
+					learning: i % 3,
+					fresh: 10
+				}))}
+			/>
 		</div>
 	</section>
 
@@ -707,13 +999,32 @@
 		<div class="phone">
 			<div style="display: flex; align-items: center; gap: 12px">
 				<RingMeter label="Main goal: 34 of 50 reviews" value={0.68} />
-				{#each [1, 1, 0.6, 1, 0, 1, 0.68] as v, i (i)}<RingMeter size="s" label={`Day ${i + 1}: ${Math.round(v * 100)}% of the main goal`} value={v} off={i === 4} />{/each}
+				{#each [1, 1, 0.6, 1, 0, 1, 0.68] as v, i (i)}<RingMeter
+						size="s"
+						label={`Day ${i + 1}: ${Math.round(v * 100)}% of the main goal`}
+						value={v}
+						off={i === 4}
+					/>{/each}
 			</div>
-			<DayBars label="Activity this week by day"
-				days={[32, 48, 0, 41, 26, 55, 30].map((value, i) => ({ key: `d${i}`, label: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i], tip: `Day ${i + 1}: ${value} points`, value, today: i === 6 }))} />
+			<DayBars
+				label="Activity this week by day"
+				days={[32, 48, 0, 41, 26, 55, 30].map((value, i) => ({
+					key: `d${i}`,
+					label: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i],
+					tip: `Day ${i + 1}: ${value} points`,
+					value,
+					today: i === 6
+				}))}
+			/>
 			<BarRow label="Read 20 minutes" value="12 of 20 min" share={0.6} onclick={noop} />
 			<BarRow label="1 journal entry" value="Done" tone="good" share={1} onclick={noop} />
-			<BarRow label="HSK 4 by 21 December" value="24 days left" share={0.81} sub="1,284 of 1,584 words · 13 new a day would make it" href="#plan" />
+			<BarRow
+				label="HSK 4 by 21 December"
+				value="24 days left"
+				share={0.81}
+				sub="1,284 of 1,584 words · 13 new a day would make it"
+				href="#plan"
+			/>
 			<BarRow label="30-day streak" value="6 days to go" share={0.8} />
 		</div>
 	</section>
@@ -722,8 +1033,22 @@
 		<SectionHeading text="Study all, with the koi in its fill" />
 		<div class="phone">
 			<StudyAllButton label="Study all" count="64" name="Study all, 64 cards" onclick={noop} />
-			<StudyAllButton label="Study all" size="hub" sub="48 cards · 6 drills · 3 grammar" onclick={noop} still logo="M540 90a450 450 0 1 0 0.1 0z" />
-			<StudyAllButton label="Study all" count="0" name="Study all, nothing due" onclick={noop} koi={false} disabled />
+			<StudyAllButton
+				label="Study all"
+				size="hub"
+				sub="48 cards · 6 drills · 3 grammar"
+				onclick={noop}
+				still
+				logo="M540 90a450 450 0 1 0 0.1 0z"
+			/>
+			<StudyAllButton
+				label="Study all"
+				count="0"
+				name="Study all, nothing due"
+				onclick={noop}
+				koi={false}
+				disabled
+			/>
 		</div>
 	</section>
 
@@ -733,10 +1058,29 @@
 			<ChatThread
 				label="Your questions about this sentence"
 				messages={[
-					{ id: 1, who: 'Tutor', mine: false, text: 'With two actions in a row, 了 goes after the second one: 去超市买了.' },
+					{
+						id: 1,
+						who: 'Tutor',
+						mine: false,
+						text: 'With two actions in a row, 了 goes after the second one: 去超市买了.'
+					},
 					{ id: 2, who: 'You', mine: true, text: 'But can I ever say 我去了超市? Is that wrong on its own?' },
-					{ id: 3, who: 'Tutor', mine: false, text: 'On its own it’s fine: 我去了超市 means “I went to the supermarket.”', note: 'Answered by the server’s AI tutor' },
-					{ id: 4, who: 'You', mine: true, text: '太贵了！便宜一点儿吧。', lang: 'zh-Hans', note: 'Natural. You could also say 能便宜点儿吗？', noteTone: 'good' }
+					{
+						id: 3,
+						who: 'Tutor',
+						mine: false,
+						text: 'On its own it’s fine: 我去了超市 means “I went to the supermarket.”',
+						note: 'Answered by the server’s AI tutor'
+					},
+					{
+						id: 4,
+						who: 'You',
+						mine: true,
+						text: '太贵了！便宜一点儿吧。',
+						lang: 'zh-Hans',
+						note: 'Natural. You could also say 能便宜点儿吗？',
+						noteTone: 'good'
+					}
 				]}
 			/>
 			<ChatThread
@@ -764,21 +1108,52 @@
 	<section data-gallery="StateNote Skeleton Notice UndoStrip Banner">
 		<SectionHeading text="States, notices and banners" />
 		<div class="phone">
-			<StateNote kind="empty" title="No cards yet" text="Start with a deck made for your level, or add words while you read." action={{ label: 'Add the HSK 1 deck', href: '#hsk1' }} />
-			<StateNote kind="empty" layout="inline" title="Nothing to study right now" text="You’re done for today. 12 cards come back in 3 hours." action={{ label: 'Practise anyway', onclick: noop }} />
+			<StateNote
+				kind="empty"
+				title="No cards yet"
+				text="Start with a deck made for your level, or add words while you read."
+				action={{ label: 'Add the HSK 1 deck', href: '#hsk1' }}
+			/>
+			<StateNote
+				kind="empty"
+				layout="inline"
+				title="Nothing to study right now"
+				text="You’re done for today. 12 cards come back in 3 hours."
+				action={{ label: 'Practise anyway', onclick: noop }}
+			/>
 			<StateNote kind="error" layout="inline" action={{ label: 'Try again', onclick: noop }} />
-			<StateNote kind="off" layout="inline" title="Journal is switched off" action={{ label: 'Open Settings', href: '#features' }} />
+			<StateNote
+				kind="off"
+				layout="inline"
+				title="Journal is switched off"
+				action={{ label: 'Open Settings', href: '#features' }}
+			/>
 			<StateNote kind="no-workspace" layout="inline" action={{ label: 'Choose', onclick: noop }} />
 			<StateNote kind="not-found" layout="inline" action={{ label: 'Back to search', href: '#search' }} />
 			<Skeleton />
 			<Skeleton shape="text" count={4} />
 			<Skeleton shape="grid" count={3} />
-			<Notice title="You’re offline" text="Cards, the dictionary and downloaded books still work. 23 reviews will sync when you’re back." />
+			<Notice
+				title="You’re offline"
+				text="Cards, the dictionary and downloaded books still work. 23 reviews will sync when you’re back."
+			/>
 			<UndoStrip message="Card suspended" onaction={noop} floating={false} duration={0} />
-			<Banner heading="New version" actionLabel="Reload" onaction={noop} dismissLabel="Dismiss" ondismiss={noop}><p>qinqin 0.11.1 is ready.</p></Banner>
-			<Banner tone="important" heading="Maintenance"><p>Read-only until 22:30. Your reviews wait on this phone.</p></Banner>
-			<Banner heading="Mei nudged you" actionLabel="Study now" actionHref="#study" dismissLabel="Dismiss" ondismiss={noop}
-				queue={{ text: '2 of 5', nextLabel: 'Next', onnext: noop }}><p>Ten minutes before bed?</p></Banner>
+			<Banner heading="New version" actionLabel="Reload" onaction={noop} dismissLabel="Dismiss" ondismiss={noop}>
+				<p>qinqin 0.11.1 is ready.</p>
+			</Banner>
+			<Banner tone="important" heading="Maintenance">
+				<p>Read-only until 22:30. Your reviews wait on this phone.</p>
+			</Banner>
+			<Banner
+				heading="Mei nudged you"
+				actionLabel="Study now"
+				actionHref="#study"
+				dismissLabel="Dismiss"
+				ondismiss={noop}
+				queue={{ text: '2 of 5', nextLabel: 'Next', onnext: noop }}
+			>
+				<p>Ten minutes before bed?</p>
+			</Banner>
 		</div>
 	</section>
 
@@ -787,7 +1162,13 @@
 		<div class="phone">
 			{#each loadStates as [name, r] (name)}
 				<SectionHeading text={name} level={3} />
-				<LoadState resource={r} layout="inline" level={4} empty={{ title: 'No words yet', text: 'Add words while you read.' }} off={{ title: 'Words are switched off' }}>
+				<LoadState
+					resource={r}
+					layout="inline"
+					level={4}
+					empty={{ title: 'No words yet', text: 'Add words while you read.' }}
+					off={{ title: 'Words are switched off' }}
+				>
 					{#snippet children(list)}
 						<p class="load-words" lang="zh-Hans">{list.join(' · ')}</p>
 					{/snippet}
@@ -810,7 +1191,13 @@
 		<SectionHeading text="Confirm sheets" />
 		<div class="frames">
 			<div class="frame">
-				<ConfirmSheet open title="Delete this note?" text="It’s gone from every device." confirmLabel="Delete" onconfirm={noop} />
+				<ConfirmSheet
+					open
+					title="Delete this note?"
+					text="It’s gone from every device."
+					confirmLabel="Delete"
+					onconfirm={noop}
+				/>
 			</div>
 			<div class="frame">
 				<ConfirmSheet
@@ -825,7 +1212,14 @@
 				/>
 			</div>
 			<div class="frame">
-				<ConfirmSheet open title="Unlink Google?" confirmLabel="Unlink" offer={offerPassword} error="That password is not right." onconfirm={noop} />
+				<ConfirmSheet
+					open
+					title="Unlink Google?"
+					confirmLabel="Unlink"
+					offer={offerPassword}
+					error="That password is not right."
+					onconfirm={noop}
+				/>
 			</div>
 			<div class="frame">
 				<ConfirmSheet
@@ -838,10 +1232,23 @@
 				/>
 			</div>
 			<div class="frame">
-				<ConfirmSheet open title="Reset two-step sign-in?" confirmLabel="Reset" offer={offerNone} onconfirm={noop} />
+				<ConfirmSheet
+					open
+					title="Reset two-step sign-in?"
+					confirmLabel="Reset"
+					offer={offerNone}
+					onconfirm={noop}
+				/>
 			</div>
 			<div class="frame">
-				<ConfirmSheet open title="Delete Jonas and their data?" confirmLabel="Delete" offer={offerPassword} canConfirm={false} onconfirm={noop}>
+				<ConfirmSheet
+					open
+					title="Delete Jonas and their data?"
+					confirmLabel="Delete"
+					offer={offerPassword}
+					canConfirm={false}
+					onconfirm={noop}
+				>
 					<p>3 workspaces, 1,240 cards and 12 books go.</p>
 					<Field label="Type jonas to confirm" value="" />
 				</ConfirmSheet>
@@ -868,7 +1275,11 @@
 		</div>
 		<div class="frames">
 			<div class="frame">
-				<Dialog open title="Delete this deck?" description="Its cards and their history are removed. This cannot be undone.">
+				<Dialog
+					open
+					title="Delete this deck?"
+					description="Its cards and their history are removed. This cannot be undone."
+				>
 					{#snippet actions()}
 						<Button>Keep</Button>
 						<Button tone="danger">Delete</Button>
@@ -892,7 +1303,12 @@
 			<Stat value="87%" label="Recall, last 30 days" change={{ text: '−2 points', direction: 'down' }} />
 		</div>
 		<div class="grid">
-			<PitchLines model={pitchModel} learner={pitchTake} marks={[0.3]} label="Your pitch beside the model's: the second syllable falls less" />
+			<PitchLines
+				model={pitchModel}
+				learner={pitchTake}
+				marks={[0.3]}
+				label="Your pitch beside the model's: the second syllable falls less"
+			/>
 			<PitchLines learner={pitchTake} label="Your pitch" />
 		</div>
 	</section>
@@ -909,13 +1325,22 @@
 			<p class="caption">The first Home open of the day: each day ripples after its own start</p>
 			<div class="days" role="img" aria-label="Last 28 days: studied on 22 days; today is the lotus">
 				{#each waterDays as v, i (i)}
-					{#if i === waterDays.length - 1}<LotusMark />{:else}<RippleMark strength={Math.max(0, v)} vacation={v < 0} animate delay={waterDelays[i]} />{/if}
+					{#if i === waterDays.length - 1}<LotusMark />{:else}<RippleMark
+							strength={Math.max(0, v)}
+							vacation={v < 0}
+							animate
+							delay={waterDelays[i]}
+						/>{/if}
 				{/each}
 			</div>
 			<p class="caption">Later opens that day, and reduced motion: still</p>
 			<div class="days">
 				{#each waterDays.slice(-7) as v, i (i)}
-					{#if i === 6}<LotusMark label="Today" />{:else}<RippleMark strength={Math.max(0, v)} vacation={v < 0} label={v < 0 ? 'On vacation' : `${Math.round(Math.max(0, v) * 100)} percent of the goal`} />{/if}
+					{#if i === 6}<LotusMark label="Today" />{:else}<RippleMark
+							strength={Math.max(0, v)}
+							vacation={v < 0}
+							label={v < 0 ? 'On vacation' : `${Math.round(Math.max(0, v) * 100)} percent of the goal`}
+						/>{/if}
 				{/each}
 			</div>
 		</div>
@@ -934,7 +1359,11 @@
 		<SectionHeading text="Done check, server rings and the course stream" />
 		<div class="row water-small">
 			<DoneCheck label="Done" />
-			<div class="server"><ServerRings size={200} still><span class="logo-dot" role="img" aria-label="qinqin"></span></ServerRings></div>
+			<div class="server">
+				<ServerRings size={200} still>
+					<span class="logo-dot" role="img" aria-label="qinqin"></span>
+				</ServerRings>
+			</div>
 			<CourseStream points={streamPoints} width={390} height={400} />
 		</div>
 	</section>
@@ -946,9 +1375,18 @@
 				{#snippet actions()}<Button variant="plain" href="#import">Import</Button>{/snippet}
 			</PageHead>
 			<PageHead title="HSK 3 words" back="#cards" big sub="600 words · 1,580 cards · 31 due now">
-				{#snippet actions()}<IconButton icon="download" label="Export this deck" /><IconButton icon="filters" label="Deck settings" />{/snippet}
+				{#snippet actions()}<IconButton icon="download" label="Export this deck" /><IconButton
+						icon="filters"
+						label="Deck settings"
+					/>{/snippet}
 			</PageHead>
-			<PageHead title="At the market" back="#course" big kicker="Unit 4 · lesson 6" sub="6 new words · 1 grammar point" />
+			<PageHead
+				title="At the market"
+				back="#course"
+				big
+				kicker="Unit 4 · lesson 6"
+				sub="6 new words · 1 grammar point"
+			/>
 			<PageHead title="Mei" back="#community" big sub="@mei · friends since March 2026">
 				{#snippet lead()}<Face name="Mei" size="xl" />{/snippet}
 				{#snippet actions()}<IconButton icon="more" label="More for Mei" />{/snippet}
@@ -959,8 +1397,21 @@
 	<section data-gallery="DeckRow">
 		<SectionHeading text="Deck rows" />
 		<div class="phone">
-			<DeckRow name="HSK 3 words" href="#deck" value="31 due" due counts={{ new: 120, learning: 90, young: 160, mature: 60, mastered: 40, none: 130 }} sub="600 words · 1,580 cards" />
-			<DeckRow name="Market words" href="#deck" value="Nothing due" counts={{ new: 20, learning: 8, none: 56 }} sub="84 words" />
+			<DeckRow
+				name="HSK 3 words"
+				href="#deck"
+				value="31 due"
+				due
+				counts={{ new: 120, learning: 90, young: 160, mature: 60, mastered: 40, none: 130 }}
+				sub="600 words · 1,580 cards"
+			/>
+			<DeckRow
+				name="Market words"
+				href="#deck"
+				value="Nothing due"
+				counts={{ new: 20, learning: 8, none: 56 }}
+				sub="84 words"
+			/>
 		</div>
 	</section>
 
@@ -994,15 +1445,29 @@
 	<section data-gallery="ResultHead">
 		<SectionHeading text="Head of a result" />
 		<div class="phone">
-			<ResultHead title="Round done" line="Tone pairs · 16 of 20 right" score={{ value: 16, max: 20, text: '16 of 20 right' }} />
-			<ResultHead title="Passed · 85 %" kicker="Unit 4 test" line="17 of 20 right. Unit 5 is open." align="start" />
+			<ResultHead
+				title="Round done"
+				line="Tone pairs · 16 of 20 right"
+				score={{ value: 16, max: 20, text: '16 of 20 right' }}
+			/>
+			<ResultHead
+				title="Passed · 85 %"
+				kicker="Unit 4 test"
+				line="17 of 20 right. Unit 5 is open."
+				align="start"
+			/>
 		</div>
 	</section>
 
 	<section data-gallery="KeyGrid">
 		<SectionHeading text="Grid of keys" />
 		<div class="phone">
-			<KeyGrid label="Consonants" value="ㅎ" lang="ko" options={'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split('').map((j) => ({ value: j, label: j }))} />
+			<KeyGrid
+				label="Consonants"
+				value="ㅎ"
+				lang="ko"
+				options={'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split('').map((j) => ({ value: j, label: j }))}
+			/>
 		</div>
 	</section>
 
@@ -1011,7 +1476,10 @@
 		<div class="phone">
 			<GradeTrail
 				label="Last 12 reviews, oldest first"
-				reviews={([1, 3, 3, 1, 2, 3, 1, 3, 4, 1, 3, 3] as const).map((grade, i) => ({ grade, name: `Review ${i + 1}: ${['Again', 'Hard', 'Good', 'Easy'][grade - 1]}` }))}
+				reviews={([1, 3, 3, 1, 2, 3, 1, 3, 4, 1, 3, 3] as const).map((grade, i) => ({
+					grade,
+					name: `Review ${i + 1}: ${['Again', 'Hard', 'Good', 'Easy'][grade - 1]}`
+				}))}
 			/>
 		</div>
 	</section>
@@ -1019,7 +1487,12 @@
 	<section data-gallery="ChoiceList">
 		<SectionHeading text="Answer choices as a list" />
 		<div class="phone">
-			<ChoiceList label="Before the answer" choices={['我把苹果吃了。', '我把吃苹果了。']} lang="zh-Hans" onpick={noop} />
+			<ChoiceList
+				label="Before the answer"
+				choices={['我把苹果吃了。', '我把吃苹果了。']}
+				lang="zh-Hans"
+				onpick={noop}
+			/>
 			<ChoiceList
 				label="After a wrong answer"
 				choices={['我把苹果吃了。', '我把吃苹果了。', '我吃把苹果了。']}
@@ -1035,7 +1508,9 @@
 	<section data-gallery="Icon">
 		<SectionHeading text="Icons" />
 		<div class="row icons">
-			{#each icons as name (name)}<span class="icon-cell"><Icon {name} size="l" /><small>{name}</small></span>{/each}
+			{#each icons as name (name)}<span class="icon-cell">
+					<Icon {name} size="l" /><small>{name}</small>
+				</span>{/each}
 		</div>
 	</section>
 </div>

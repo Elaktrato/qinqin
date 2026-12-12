@@ -6,7 +6,13 @@
 	// rules live in lib/theme/editor.ts; this component only wires them to the controls.
 	import { t } from '#lib/i18n/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { deleteOwnTheme, exportOwnTheme, importThemeFile, MAX_THEME_FILE, saveOwnTheme } from '#lib/api/ownThemes.ts';
+	import {
+		deleteOwnTheme,
+		exportOwnTheme,
+		importThemeFile,
+		MAX_THEME_FILE,
+		saveOwnTheme
+	} from '#lib/api/ownThemes.ts';
 	import type { ListedTheme } from '#lib/api/themes.ts';
 	import { review } from '#lib/theme/contrast.ts';
 	import { derive } from '#lib/theme/derive.ts';
@@ -69,7 +75,8 @@
 	const startGroups = $derived.by(() => {
 		const groups: { label: string; options: { value: string; label: string }[] }[] = [];
 		const option = (x: ListedTheme) => ({ value: x.id, label: x.name });
-		if (store.ownThemes.length > 0) groups.push({ label: t('settings.appearance.ownThemes'), options: store.ownThemes.map(option) });
+		if (store.ownThemes.length > 0)
+			groups.push({ label: t('settings.appearance.ownThemes'), options: store.ownThemes.map(option) });
 		for (const x of store.themes) {
 			if (x.own) continue;
 			const label = x.family || x.packId || t('settings.appearance.noFamily');
@@ -128,7 +135,9 @@
 		clearMessages();
 		try {
 			await store.save({ [draft.scheme]: { theme: editingId, accent: null } });
-			status = t(draft.scheme === 'dark' ? 'settings.themeEditor.usedDark' : 'settings.themeEditor.usedLight', { name: draft.name });
+			status = t(draft.scheme === 'dark' ? 'settings.themeEditor.usedDark' : 'settings.themeEditor.usedLight', {
+				name: draft.name
+			});
 		} catch (err) {
 			error = errorText(err, t('settings.appearance.saveFailed'));
 		} finally {
@@ -164,7 +173,9 @@
 		try {
 			const blob = await exportOwnTheme(editingId, as);
 			const result =
-				as === 'file' ? await saveFile(`${id}.json`, 'application/json', blob) : await saveFile(`theme-${id}.zip`, 'application/zip', blob);
+				as === 'file'
+					? await saveFile(`${id}.json`, 'application/json', blob)
+					: await saveFile(`theme-${id}.zip`, 'application/zip', blob);
 			if (result === 'failed') error = t('settings.themeEditor.exportFailed');
 			else if (result === 'saved') status = t('settings.themeEditor.exported');
 		} catch (err) {
@@ -206,7 +217,10 @@
 		}
 	}
 
-	const DERIVED: { label: 'onAccent' | 'readingAccent' | 'readableMuted' | 'readableBad' | 'focusRing' | 'hair'; value: () => string }[] = [
+	const DERIVED: {
+		label: 'onAccent' | 'readingAccent' | 'readableMuted' | 'readableBad' | 'focusRing' | 'hair';
+		value: () => string;
+	}[] = [
 		{ label: 'onAccent', value: () => derivedTokens.onAccent },
 		{ label: 'readingAccent', value: () => derivedTokens.readingAccent },
 		{ label: 'readableMuted', value: () => derivedTokens.readableMuted },
@@ -228,7 +242,11 @@
 	<!-- SettingsTheme board (#369): the screen head with the way back to Appearance, the preview, then the controls in
 	     open sections; deleting is red text at the end, confirmed in a sheet. -->
 	<header class="intro">
-		<PageHead title={t('settings.themeEditor.title')} back="/settings?tab=appearance" backLabel={t('settings.themeEditor.back')} />
+		<PageHead
+			title={t('settings.themeEditor.title')}
+			back="/settings?tab=appearance"
+			backLabel={t('settings.themeEditor.back')}
+		/>
 		<p class="hint">{t('settings.themeEditor.hint')}</p>
 	</header>
 
@@ -246,7 +264,13 @@
 			onchange={() => pickStart(startId)}
 		/>
 
-		<Field label={t('settings.themeEditor.name')} bind:value={draft.name} oninput={clearMessages} error={nameOK ? '' : t('settings.themeEditor.badName')} maxlength={64} />
+		<Field
+			label={t('settings.themeEditor.name')}
+			bind:value={draft.name}
+			oninput={clearMessages}
+			error={nameOK ? '' : t('settings.themeEditor.badName')}
+			maxlength={64}
+		/>
 
 		<InlineChoice
 			label={t('settings.themeEditor.scheme')}
@@ -262,7 +286,11 @@
 			<Section title={t(GROUP_LABELS[group.id])} level={2}>
 				<div class="group">
 					{#each group.keys as key (key)}
-						<ColorField label={t(TOKEN_LABELS[key])} value={draft.colors[key]} onchange={(hex) => edit(withColor(draft, key, hex))} />
+						<ColorField
+							label={t(TOKEN_LABELS[key])}
+							value={draft.colors[key]}
+							onchange={(hex) => edit(withColor(draft, key, hex))}
+						/>
 					{/each}
 				</div>
 			</Section>
@@ -273,10 +301,16 @@
 				<p class="hint">{t('settings.themeEditor.accentsHint')}</p>
 				{#each accentKeys as key (key)}
 					<div class="accent">
-						<ColorField label={t('settings.themeEditor.token.accentNamed', { name: key })} value={draft.accents[key]} onchange={(hex) => edit(withAccent(draft, key, hex))} />
+						<ColorField
+							label={t('settings.themeEditor.token.accentNamed', { name: key })}
+							value={draft.accents[key]}
+							onchange={(hex) => edit(withAccent(draft, key, hex))}
+						/>
 						{#if accentKeys.length > 1}
 							<div class="accent-actions">
-								<Button variant="plain" tone="danger" onclick={() => edit(removeAccent(draft, key))}>{t('settings.themeEditor.removeAccent', { name: key })}</Button>
+								<Button variant="plain" tone="danger" onclick={() => edit(removeAccent(draft, key))}>
+									{t('settings.themeEditor.removeAccent', { name: key })}
+								</Button>
 							</div>
 						{/if}
 					</div>
@@ -289,7 +323,16 @@
 						onchange={(v) => edit({ ...draft, defaultAccent: v })}
 					/>
 				{/if}
-				<div><Button variant="plain" icon="add" disabled={accentKeys.length >= ACCENT_LIMIT} onclick={() => edit(addAccent(draft))}>{t('settings.themeEditor.addAccent')}</Button></div>
+				<div>
+					<Button
+						variant="plain"
+						icon="add"
+						disabled={accentKeys.length >= ACCENT_LIMIT}
+						onclick={() => edit(addAccent(draft))}
+					>
+						{t('settings.themeEditor.addAccent')}
+					</Button>
+				</div>
 			</div>
 		</Section>
 
@@ -298,7 +341,11 @@
 			<p class="hint">{t('settings.themeEditor.derived.hint')}</p>
 			<ul>
 				{#each DERIVED as d (d.label)}
-					<li><span class="swatch" aria-hidden="true" style:background={d.value()}></span><span>{t(DERIVED_LABELS[d.label])}</span><code>{d.value()}</code></li>
+					<li>
+						<span class="swatch" aria-hidden="true" style:background={d.value()}></span><span>
+							{t(DERIVED_LABELS[d.label])}
+						</span><code>{d.value()}</code>
+					</li>
 				{/each}
 			</ul>
 		</details>
@@ -315,11 +362,18 @@
 		</Section>
 
 		<div class="actions">
-			<Button variant="primary" busy={busy} disabled={blocking.length > 0 || !nameOK || (editingId === null && full) || !dirty} onclick={() => save(false)}>
+			<Button
+				variant="primary"
+				{busy}
+				disabled={blocking.length > 0 || !nameOK || (editingId === null && full) || !dirty}
+				onclick={() => save(false)}
+			>
 				{editingId === null ? t('settings.themeEditor.save') : t('settings.themeEditor.saveChanges')}
 			</Button>
 			{#if editingId !== null}
-				<Button disabled={busy || blocking.length > 0 || !nameOK || full} onclick={() => save(true)}>{t('settings.themeEditor.saveAsNew')}</Button>
+				<Button disabled={busy || blocking.length > 0 || !nameOK || full} onclick={() => save(true)}>
+					{t('settings.themeEditor.saveAsNew')}
+				</Button>
 				<Button disabled={busy || dirty} onclick={use}>{t('settings.themeEditor.use')}</Button>
 			{/if}
 		</div>
@@ -330,15 +384,24 @@
 		<Section title={t('settings.themeEditor.files')} level={2}>
 			<p class="hint">{t('settings.themeEditor.filesHint')}</p>
 			<div class="actions">
-				<Button disabled={busy || editingId === null || dirty} onclick={() => exportAs('file')}>{t('settings.themeEditor.exportFile')}</Button>
-				<Button disabled={busy || editingId === null || dirty} onclick={() => exportAs('pack')}>{t('settings.themeEditor.exportPack')}</Button>
+				<Button disabled={busy || editingId === null || dirty} onclick={() => exportAs('file')}>
+					{t('settings.themeEditor.exportFile')}
+				</Button>
+				<Button disabled={busy || editingId === null || dirty} onclick={() => exportAs('pack')}>
+					{t('settings.themeEditor.exportPack')}
+				</Button>
 			</div>
 			{#if editingId === null || dirty}
 				<p class="hint">{t('settings.themeEditor.exportNeedsSave')}</p>
 			{/if}
-			<label class="import"
-				><span>{t('settings.themeEditor.import')}</span><input type="file" accept=".json,application/json" disabled={busy} onchange={importFile} /></label
-			>
+			<label class="import">
+				<span>{t('settings.themeEditor.import')}</span><input
+					type="file"
+					accept=".json,application/json"
+					disabled={busy}
+					onchange={importFile}
+				/>
+			</label>
 		</Section>
 
 		<p class="status" role="status">{status}</p>
@@ -346,7 +409,9 @@
 
 		{#if editingId !== null}
 			<div class="destructive">
-				<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirmDelete = true)}>{t('settings.themeEditor.delete')}</Button>
+				<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirmDelete = true)}>
+					{t('settings.themeEditor.delete')}
+				</Button>
 			</div>
 		{/if}
 	</div>
@@ -357,7 +422,7 @@
 	title={t('settings.themeEditor.deleteTitle', { name: draft.name })}
 	text={t('settings.themeEditor.deleteHint')}
 	confirmLabel={t('settings.themeEditor.delete')}
-	busy={busy}
+	{busy}
 	onconfirm={() => remove()}
 />
 

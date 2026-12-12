@@ -172,7 +172,16 @@ html {
    below its contrast: the opacity lint); zero specificity, so a component that sets its own scale wins. Keyboard
    focus keeps each component's :focus-visible ring. */
 @media (hover: none) {
-	:where(button, a[href], [role='button'], [role='radio'], [role='tab'], [role='menuitem'], [role='option'], summary):active:not(:disabled, [aria-disabled='true']) {
+	:where(
+			button,
+			a[href],
+			[role='button'],
+			[role='radio'],
+			[role='tab'],
+			[role='menuitem'],
+			[role='option'],
+			summary
+		):active:not(:disabled, [aria-disabled='true']) {
 		scale: 0.97;
 	}
 }

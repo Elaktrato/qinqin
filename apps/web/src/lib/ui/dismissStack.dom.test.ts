@@ -14,7 +14,10 @@ describe('overlays on the dismiss stack', () => {
 	let matches: ReturnType<typeof vi.spyOn>;
 	beforeEach(() => {
 		const original = Element.prototype.matches;
-		matches = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selectors: string) {
+		matches = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
+			this: Element,
+			selectors: string
+		) {
 			return selectors === ':focus-visible' ? false : original.call(this, selectors);
 		});
 	});

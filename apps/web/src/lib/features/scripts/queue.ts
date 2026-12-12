@@ -79,8 +79,14 @@ function confusable(a: ScriptItem, b: ScriptItem): boolean {
  */
 export function distractors(answer: ScriptItem, pool: readonly ScriptItem[], n: number, rng: Rng): ScriptItem[] {
 	const ok = pool.filter((p) => !confusable(answer, p));
-	const same = shuffle(ok.filter((p) => p.group === answer.group), rng);
-	const other = shuffle(ok.filter((p) => p.group !== answer.group), rng);
+	const same = shuffle(
+		ok.filter((p) => p.group === answer.group),
+		rng
+	);
+	const other = shuffle(
+		ok.filter((p) => p.group !== answer.group),
+		rng
+	);
 	const out: ScriptItem[] = [];
 	for (const p of [...same, ...other]) {
 		if (out.length >= n) break;
@@ -102,12 +108,27 @@ export function itemQuestion(system: ScriptSystem, mode: Exclude<Mode, 'read'>, 
 	}
 	if (mode === 'write') {
 		// Drawn, so one glyph: the sound is the prompt, the glyph the only answer (じ and ぢ are told apart by their strokes).
-		return { ...base, prompt: item.roman, speak: item.sound, options: [], answer: item.glyph, accepts: [item.glyph] };
+		return {
+			...base,
+			prompt: item.roman,
+			speak: item.sound,
+			options: [],
+			answer: item.glyph,
+			accepts: [item.glyph]
+		};
 	}
 	// Every glyph of the system that reads the same (じ and ぢ are both "ji") is a right answer to the prompt.
 	const twins = system.items.filter((i) => i.id !== item.id && i.roman === item.roman);
 	const accepts = [item, ...twins].flatMap((i) => (i.lower === undefined ? [i.glyph] : [i.glyph, i.lower]));
-	return { ...base, prompt: item.roman, speak: item.sound, options: [], answer: item.lower ?? item.glyph, accepts, ...(item.key === undefined ? {} : { key: item.key }) };
+	return {
+		...base,
+		prompt: item.roman,
+		speak: item.sound,
+		options: [],
+		answer: item.lower ?? item.glyph,
+		accepts,
+		...(item.key === undefined ? {} : { key: item.key })
+	};
 }
 
 export function wordId(system: ScriptSystem, word: ScriptWord): string {
@@ -200,16 +221,50 @@ export function buildRound(
 		// Only a system with stroke data, and only single glyphs (a digraph such as きゃ is two pads; it is practised in the other modes).
 		if (!canWrite(system.id)) return [];
 		const writable = system.items.filter((i) => [...i.glyph].length === 1);
-		const ids = pickIds(writable.map((i) => i.id), map, now, size, NEW_PER_ROUND, rng);
-		return ids.map((id) => itemQuestion(system, mode, writable.find((i) => i.id === id)!, rng));
+		const ids = pickIds(
+			writable.map((i) => i.id),
+			map,
+			now,
+			size,
+			NEW_PER_ROUND,
+			rng
+		);
+		return ids.map((id) =>
+			itemQuestion(
+				system,
+				mode,
+				writable.find((i) => i.id === id)!,
+				rng
+			)
+		);
 	}
 	if (mode !== 'read') {
-		const ids = pickIds(system.items.map((i) => i.id), map, now, size, NEW_PER_ROUND, rng);
-		return ids.map((id) => itemQuestion(system, mode, system.items.find((i) => i.id === id)!, rng));
+		const ids = pickIds(
+			system.items.map((i) => i.id),
+			map,
+			now,
+			size,
+			NEW_PER_ROUND,
+			rng
+		);
+		return ids.map((id) =>
+			itemQuestion(
+				system,
+				mode,
+				system.items.find((i) => i.id === id)!,
+				rng
+			)
+		);
 	}
 	const blocks = system.id === 'hangul' ? Math.floor(size / 2) : 0;
 	const wordIds = pickIds(readIds(system), map, now, size - blocks, NEW_PER_ROUND, rng);
-	const words = wordIds.map((id) => wordQuestion(system, system.words.find((w) => wordId(system, w) === id)!, rng));
+	const words = wordIds.map((id) =>
+		wordQuestion(
+			system,
+			system.words.find((w) => wordId(system, w) === id)!,
+			rng
+		)
+	);
 	const seen = new Set([...map.keys()].filter((k) => !k.includes(':word:') && !k.includes(':syllable:')));
 	const syllables = Array.from({ length: blocks }, () => syllableQuestion(system, seen, rng));
 	return shuffle([...words, ...syllables], rng);

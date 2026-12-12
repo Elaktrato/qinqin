@@ -28,7 +28,14 @@
 	}
 </script>
 
-<button type="button" class="switch-row" role="switch" aria-checked={checked ? 'true' : 'false'} {disabled} onclick={toggle}>
+<button
+	type="button"
+	class="switch-row"
+	role="switch"
+	aria-checked={checked ? 'true' : 'false'}
+	{disabled}
+	onclick={toggle}
+>
 	<span class="text">
 		<span class="label">{label}</span>
 		{#if sub}<span class="sub">{sub}</span>{/if}

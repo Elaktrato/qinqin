@@ -88,7 +88,9 @@ describe.each(languages)('messages/%s.json', (lang) => {
 	// #540 (the owner's decision): a learner never reads the server secret's name. Only the Server admin pages
 	// (admin.*) name QINQIN_SECRET; every other message says the server is not set up and to ask its administrator.
 	it('names the server secret only on the admin pages', () => {
-		expect(Object.keys(catalogue).filter((k) => !k.startsWith('admin.') && catalogue[k].includes('QINQIN_SECRET'))).toEqual([]);
+		expect(
+			Object.keys(catalogue).filter((k) => !k.startsWith('admin.') && catalogue[k].includes('QINQIN_SECRET'))
+		).toEqual([]);
 	});
 
 	it.runIf(lang !== 'en')('matches en: keys, arguments, tags, plural categories', () => {
@@ -114,7 +116,8 @@ describe('parityProblems (a test-only translation)', () => {
 			parityProblems(
 				'ru',
 				{
-					'study.due': '{count, plural, one {# карточка} few {# карточки} many {# карточек} other {# карточки}}',
+					'study.due':
+						'{count, plural, one {# карточка} few {# карточки} many {# карточек} other {# карточки}}',
 					'sources.intro': '{name}, <link>прочтите</link>'
 				},
 				base
@@ -163,7 +166,11 @@ describe('usage in src/', () => {
 });
 
 describe('callSiteProblems', () => {
-	const cat = { 'app.name': 'qinqin', 'study.due': '{count, plural, one {# card} other {# cards}}', 'a.b': 'Hi {name} {x}' };
+	const cat = {
+		'app.name': 'qinqin',
+		'study.due': '{count, plural, one {# card} other {# cards}}',
+		'a.b': 'Hi {name} {x}'
+	};
 	it('accepts matching calls and calls it cannot parse', () => {
 		const text = `t('app.name'); t("study.due", { count: n }); t('a.b', { name, x: 1 }); t('a.b', args); t(KEYS[k]);
 <Msg key="a.b" args={{ name: 'n', x }} /> tParts('app.name')`;

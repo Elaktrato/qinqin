@@ -109,7 +109,9 @@ export interface ClickDeps {
 export function onNotificationClick(event: ClickEv, deps: ClickDeps): void {
 	event.notification.close();
 	const data = event.notification.data;
-	const route = safeRoute(typeof data === 'object' && data !== null ? (data as { route?: unknown }).route : undefined);
+	const route = safeRoute(
+		typeof data === 'object' && data !== null ? (data as { route?: unknown }).route : undefined
+	);
 	const target = new URL(route, deps.origin).href;
 	event.waitUntil(
 		(async () => {

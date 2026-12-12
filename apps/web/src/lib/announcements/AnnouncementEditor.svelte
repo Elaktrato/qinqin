@@ -49,7 +49,13 @@
 </script>
 
 <form class="editor" onsubmit={submit}>
-	<Field label={t('announcements.editor.title')} bind:value={form.title} maxlength={MAX_TITLE} required autocomplete="off" />
+	<Field
+		label={t('announcements.editor.title')}
+		bind:value={form.title}
+		maxlength={MAX_TITLE}
+		required
+		autocomplete="off"
+	/>
 	<Field
 		label={t('announcements.editor.body')}
 		hint={t('announcements.editor.bodyHint')}
@@ -59,7 +65,13 @@
 		required
 	/>
 	<div class="row">
-		<Field label={t('announcements.editor.lang')} hint={t('announcements.editor.langHint')} bind:value={form.lang} maxlength={16} autocomplete="off" />
+		<Field
+			label={t('announcements.editor.lang')}
+			hint={t('announcements.editor.langHint')}
+			bind:value={form.lang}
+			maxlength={16}
+			autocomplete="off"
+		/>
 		<Select
 			label={t('announcements.editor.severity')}
 			bind:value={form.severity}
@@ -70,8 +82,18 @@
 		/>
 	</div>
 	<div class="row">
-		<Field type="datetime-local" label={t('announcements.editor.start')} hint={t('announcements.editor.startHint')} bind:value={form.startsAt} />
-		<Field type="datetime-local" label={t('announcements.editor.end')} hint={t('announcements.editor.endHint')} bind:value={form.endsAt} />
+		<Field
+			type="datetime-local"
+			label={t('announcements.editor.start')}
+			hint={t('announcements.editor.startHint')}
+			bind:value={form.startsAt}
+		/>
+		<Field
+			type="datetime-local"
+			label={t('announcements.editor.end')}
+			hint={t('announcements.editor.endHint')}
+			bind:value={form.endsAt}
+		/>
 	</div>
 
 	{#if scope === 'server'}
@@ -89,13 +111,21 @@
 			{:else}
 				<div role="group" aria-label={t('announcements.audience.groups')}>
 					{#each groups as g (g.id)}
-						<CheckRow label={g.name} checked={form.groupIds.includes(g.id)} onchange={(on) => toggleGroup(g.id, on)} />
+						<CheckRow
+							label={g.name}
+							checked={form.groupIds.includes(g.id)}
+							onchange={(on) => toggleGroup(g.id, on)}
+						/>
 					{/each}
 				</div>
 			{/if}
 		{/if}
-		<CheckRow label={t('announcements.editor.email')} bind:checked={form.email} disabled={!mail && !form.email}
-			sub={mail ? t('announcements.editor.emailHint') : t('announcements.editor.emailOff')} />
+		<CheckRow
+			label={t('announcements.editor.email')}
+			bind:checked={form.email}
+			disabled={!mail && !form.email}
+			sub={mail ? t('announcements.editor.emailHint') : t('announcements.editor.emailOff')}
+		/>
 		{#if form.severity === 'important' && form.audience === 'all'}
 			<p class="muted">{t('announcements.editor.signInHint')}</p>
 		{/if}
@@ -109,21 +139,38 @@
 		{#each form.translations as tr, i (i)}
 			<div class="translation">
 				<Field label={t('announcements.editor.lang')} bind:value={tr.lang} maxlength={16} autocomplete="off" />
-				<Field label={t('announcements.editor.title')} bind:value={tr.title} maxlength={MAX_TITLE} autocomplete="off" />
+				<Field
+					label={t('announcements.editor.title')}
+					bind:value={tr.title}
+					maxlength={MAX_TITLE}
+					autocomplete="off"
+				/>
 				<Field label={t('announcements.editor.body')} multiline bind:value={tr.body} maxlength={MAX_BODY} />
-				<div><Button variant="plain" tone="danger" onclick={() => removeTranslation(i)}>{t('announcements.editor.removeTranslation')}</Button></div>
+				<div>
+					<Button variant="plain" tone="danger" onclick={() => removeTranslation(i)}>
+						{t('announcements.editor.removeTranslation')}
+					</Button>
+				</div>
 			</div>
 		{/each}
 		{#if form.translations.length < MAX_TRANSLATIONS}
-			<div><Button variant="plain" icon="add" onclick={addTranslation}>{t('announcements.editor.addTranslation')}</Button></div>
+			<div>
+				<Button variant="plain" icon="add" onclick={addTranslation}>
+					{t('announcements.editor.addTranslation')}
+				</Button>
+			</div>
 		{/if}
 	</fieldset>
 
 	{#if problem}<p class="error" role="alert">{problem}</p>{/if}
 	<div class="actions">
 		<!-- On a group's page the page's own primary action stays the only one. -->
-		<Button type="submit" variant={scope === 'server' ? 'primary' : 'secondary'} disabled={busy}>{submitLabel}</Button>
-		{#if oncancel}<Button variant="plain" tone="muted" onclick={oncancel}>{t('announcements.editor.cancel')}</Button>{/if}
+		<Button type="submit" variant={scope === 'server' ? 'primary' : 'secondary'} disabled={busy}>
+			{submitLabel}
+		</Button>
+		{#if oncancel}<Button variant="plain" tone="muted" onclick={oncancel}>
+				{t('announcements.editor.cancel')}
+			</Button>{/if}
 	</div>
 </form>
 

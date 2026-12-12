@@ -35,7 +35,22 @@ describe('corrections contract', () => {
 	});
 
 	it('answers have the members Correction reads', () => {
-		const members = ['id', 'entry', 'kind', 'group', 'before', 'after', 'conflict', 'reason', 'source', 'license', 'status', 'note', 'createdAt', 'decidedAt'];
+		const members = [
+			'id',
+			'entry',
+			'kind',
+			'group',
+			'before',
+			'after',
+			'conflict',
+			'reason',
+			'source',
+			'license',
+			'status',
+			'note',
+			'createdAt',
+			'decidedAt'
+		];
 		expect(keys(api.suggest.answer)).toEqual([...members].sort());
 		expect(keys(api.mine.answer.corrections[0])).toEqual([...members].sort());
 		expect(keys(api.queue.answer.corrections[0])).toEqual([...members, 'author', 'now'].sort());

@@ -74,10 +74,7 @@ function readerObject(settings: Record<string, unknown> | null): Record<string, 
  * per-browser Furigana toggle: it is the default of `bookRuby` until the
  * workspace has its own value.
  */
-export function parseDisplay(
-	settings: Record<string, unknown> | null,
-	localFurigana: boolean | null
-): ReaderDisplay {
+export function parseDisplay(settings: Record<string, unknown> | null, localFurigana: boolean | null): ReaderDisplay {
 	const r = readerObject(settings);
 	return {
 		bookRuby: typeof r.bookRuby === 'boolean' ? r.bookRuby : (localFurigana ?? DEFAULT_DISPLAY.bookRuby),
@@ -104,7 +101,8 @@ export function displayPatch(
 	const clean: Record<string, unknown> = {};
 	if (change.bookRuby !== undefined) clean.bookRuby = change.bookRuby;
 	if (change.readings !== undefined) clean.readings = change.readings;
-	if (change.smartThreshold !== undefined) clean.smartThreshold = threshold(change.smartThreshold) ?? DEFAULT_DISPLAY.smartThreshold;
+	if (change.smartThreshold !== undefined)
+		clean.smartThreshold = threshold(change.smartThreshold) ?? DEFAULT_DISPLAY.smartThreshold;
 	if (change.rubyScale !== undefined) clean.rubyScale = scale(change.rubyScale) ?? DEFAULT_DISPLAY.rubyScale;
 	if (change.font !== undefined) clean.font = change.font;
 	if (change.highlightWords !== undefined) clean.highlightWords = change.highlightWords === true;

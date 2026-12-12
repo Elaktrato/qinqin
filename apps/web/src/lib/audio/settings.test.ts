@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { AUDIO_AUTOPLAY_KEY, AUDIO_DEVICE_VOICE_KEY, NATURAL_VOICE_CHOICES, NATURAL_VOICE_KEY, readAudioSettings, readNaturalVoice } from './settings';
+import {
+	AUDIO_AUTOPLAY_KEY,
+	AUDIO_DEVICE_VOICE_KEY,
+	NATURAL_VOICE_CHOICES,
+	NATURAL_VOICE_KEY,
+	readAudioSettings,
+	readNaturalVoice
+} from './settings';
 import settingsFixture from '../../../../../docs/contracts/settings/workspace-settings.json';
 
 describe('readAudioSettings', () => {
@@ -7,10 +14,16 @@ describe('readAudioSettings', () => {
 		expect(readAudioSettings({})).toEqual({ autoplay: false, deviceVoice: true });
 	});
 	it('reads the workspace keys', () => {
-		expect(readAudioSettings({ audioAutoplay: true, audioDeviceVoice: false })).toEqual({ autoplay: true, deviceVoice: false });
+		expect(readAudioSettings({ audioAutoplay: true, audioDeviceVoice: false })).toEqual({
+			autoplay: true,
+			deviceVoice: false
+		});
 	});
 	it('ignores values that are not booleans', () => {
-		expect(readAudioSettings({ audioAutoplay: 'yes', audioDeviceVoice: 0 })).toEqual({ autoplay: false, deviceVoice: true });
+		expect(readAudioSettings({ audioAutoplay: 'yes', audioDeviceVoice: 0 })).toEqual({
+			autoplay: false,
+			deviceVoice: true
+		});
 	});
 });
 
@@ -18,12 +31,19 @@ describe('docs/contracts/settings/workspace-settings.json: audio keys', () => {
 	const fixture = settingsFixture as unknown as {
 		rule: string;
 		keys: { key: string; default: unknown }[];
-		parse: { name: string; settings: Record<string, unknown> | null; expect: { audio: { autoplay: boolean; deviceVoice: boolean } } }[];
+		parse: {
+			name: string;
+			settings: Record<string, unknown> | null;
+			expect: { audio: { autoplay: boolean; deviceVoice: boolean } };
+		}[];
 	};
 	it('has the defaults of the key table', () => {
 		expect(fixture.rule).toBe('settings/workspace-settings');
 		const def = (k: string) => fixture.keys.find((x) => x.key === k)?.default;
-		expect(readAudioSettings({})).toEqual({ autoplay: def(AUDIO_AUTOPLAY_KEY), deviceVoice: def(AUDIO_DEVICE_VOICE_KEY) });
+		expect(readAudioSettings({})).toEqual({
+			autoplay: def(AUDIO_AUTOPLAY_KEY),
+			deviceVoice: def(AUDIO_DEVICE_VOICE_KEY)
+		});
 	});
 	for (const c of fixture.parse) {
 		it(c.name, () => expect(readAudioSettings(c.settings)).toEqual(c.expect.audio));
@@ -32,7 +52,16 @@ describe('docs/contracts/settings/workspace-settings.json: audio keys', () => {
 
 describe('readNaturalVoice (workspace-settings.json naturalVoice)', () => {
 	it('is female by default and for anything it does not know', () => {
-		for (const settings of [null, undefined, {}, { naturalVoice: 'Male' }, { naturalVoice: 'zf_001' }, { naturalVoice: 1 }, { naturalVoice: null }, { naturalVoice: { voice: 'male' } }])
+		for (const settings of [
+			null,
+			undefined,
+			{},
+			{ naturalVoice: 'Male' },
+			{ naturalVoice: 'zf_001' },
+			{ naturalVoice: 1 },
+			{ naturalVoice: null },
+			{ naturalVoice: { voice: 'male' } }
+		])
 			expect(readNaturalVoice(settings as Record<string, unknown> | null | undefined)).toBe('female');
 	});
 	it('reads the three choices', () => {

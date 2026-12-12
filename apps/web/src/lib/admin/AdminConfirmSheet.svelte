@@ -14,7 +14,11 @@
 	import { ConfirmSheet } from '#lib/ui/index.ts';
 	import type { AdminConfirm } from './adminConfirm.svelte.ts';
 
-	let { confirm, canConfirm = true, children }: { confirm: AdminConfirm; canConfirm?: boolean; children?: Snippet } = $props();
+	let {
+		confirm,
+		canConfirm = true,
+		children
+	}: { confirm: AdminConfirm; canConfirm?: boolean; children?: Snippet } = $props();
 </script>
 
 <ConfirmSheet

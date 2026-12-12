@@ -3,14 +3,7 @@ import activityFixture from '../../../../../docs/contracts/events/activity.json'
 import payloadsFixture from '../../../../../docs/contracts/events/payloads.json';
 import { describe, expect, it } from 'vitest';
 
-import {
-	MAX_READ_SECONDS,
-	formatDuration,
-	readSeconds,
-	readingPoints,
-	readingTotals,
-	topBooks
-} from './readingTime';
+import { MAX_READ_SECONDS, formatDuration, readSeconds, readingPoints, readingTotals, topBooks } from './readingTime';
 
 const NOW = new Date('2026-11-14T12:00:00.000Z');
 
@@ -223,7 +216,10 @@ describe('docs/contracts/events/activity.json: read cells per event, as the serv
 	for (const c of cases) {
 		it(c.name, () => {
 			const day = studyDay(c.history);
-			const cells = new Map<string, { day: string; workspace: number; type: string; points: number; raw: number }>();
+			const cells = new Map<
+				string,
+				{ day: string; workspace: number; type: string; points: number; raw: number }
+			>();
 			for (const e of c.events) {
 				if (e.type !== 'read') continue;
 				const points = readingPoints(e.payload);

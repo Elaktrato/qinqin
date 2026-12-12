@@ -22,7 +22,9 @@ test('an administrator checks the server and runs a repair', async ({ page, admi
 
 	// A repair through the route the page uses (the search index has nothing to report on a fresh server, so the
 	// button may not show): it is accepted, runs in the background and the page checks again.
-	const res = await admin.post<{ repair: string; running: boolean }>('/api/admin/health/repair', { repair: 'reindexSearch' });
+	const res = await admin.post<{ repair: string; running: boolean }>('/api/admin/health/repair', {
+		repair: 'reindexSearch'
+	});
 	expect(res.running).toBe(true);
 	await page.getByRole('button', { name: msg('admin.health.run') }).click();
 	await expect(summary).toContainText(/\d/);
@@ -30,7 +32,9 @@ test('an administrator checks the server and runs a repair', async ({ page, admi
 });
 
 test('a learner cannot run the health checks', async ({ learner, server }) => {
-	const res = await fetch(`${server.url}/api/admin/health`, { headers: { Authorization: `Bearer ${learner.api.token}` } });
+	const res = await fetch(`${server.url}/api/admin/health`, {
+		headers: { Authorization: `Bearer ${learner.api.token}` }
+	});
 	expect(res.status).toBe(403);
 	const anonymous = await fetch(`${server.url}/api/admin/health`);
 	expect(anonymous.status).toBe(401);

@@ -36,7 +36,14 @@ describe('characterSummary', () => {
 			learned: 0,
 			byStage: { none: 0, new: 0, learning: 0, young: 0, mature: 0, mastered: 0 }
 		});
-		const stats = characterSummary([row(1, '好'), row(2, '人')], [card('a', '好人')], [], NOW, DEFAULT_W, IDENTITY_CLOCK);
+		const stats = characterSummary(
+			[row(1, '好'), row(2, '人')],
+			[card('a', '好人')],
+			[],
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect(stats.total).toBe(2);
 		expect(stats.byStage.none).toBe(2);
 		expect(stats.learned).toBe(0);
@@ -60,7 +67,14 @@ describe('characterSummary', () => {
 	});
 
 	it('ignores cards without a written snapshot', () => {
-		const stats = characterSummary([row(1, '好')], [card('legacy')], strongHistory('legacy'), NOW, DEFAULT_W, IDENTITY_CLOCK);
+		const stats = characterSummary(
+			[row(1, '好')],
+			[card('legacy')],
+			strongHistory('legacy'),
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect(stats.byStage.none).toBe(1);
 	});
 });

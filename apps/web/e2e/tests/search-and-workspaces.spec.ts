@@ -35,7 +35,9 @@ test('switching the workspace changes the language of search', async ({ page }) 
 
 	await page.getByRole('searchbox', { name: 'Search entries' }).fill('学习');
 	await page.getByRole('searchbox', { name: 'Search entries' }).press('Enter');
-	await expect(page.getByRole('list', { name: 'Words' }).getByRole('link', { name: /学习/ })).toContainText('to study');
+	await expect(page.getByRole('list', { name: 'Words' }).getByRole('link', { name: /学习/ })).toContainText(
+		'to study'
+	);
 
 	// The choice is kept across a reload.
 	await page.reload();

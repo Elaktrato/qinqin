@@ -4,7 +4,11 @@ import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('$app/navigation', () => ({
+	goto: vi.fn(() => Promise.resolve()),
+	afterNavigate: vi.fn(),
+	beforeNavigate: vi.fn()
+}));
 
 import { goto } from '$app/navigation';
 import { api } from '#lib/api/client.ts';
@@ -16,7 +20,7 @@ import Layout from './+layout.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 	vi.spyOn(EventLog.prototype, 'recordSessionOnce').mockImplementation((() => {}) as never);
 });
 

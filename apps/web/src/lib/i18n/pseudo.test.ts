@@ -27,7 +27,8 @@ describe('pseudoCatalogue', () => {
 
 	it('keeps keys, arguments, tags and plural categories; every message parses', () => {
 		expect(Object.keys(pseudo)).toEqual(Object.keys(sample));
-		for (const [k, m] of Object.entries(sample)) expect(messageShape(parseMessage(pseudo[k]))).toEqual(messageShape(m));
+		for (const [k, m] of Object.entries(sample))
+			expect(messageShape(parseMessage(pseudo[k]))).toEqual(messageShape(m));
 	});
 
 	it('wraps and accents the text so concatenation and leftovers show', () => {
@@ -35,7 +36,9 @@ describe('pseudoCatalogue', () => {
 		expect(formatMessage(pseudo['test.args'], 'en', { name: 'ana', count: '2' })).toBe(
 			`⟦${pseudoText('Signed in as ')}ana${pseudoText(', ')}2${pseudoText(' left')}⟧`
 		);
-		expect(formatMessage(pseudo['test.plural'], 'en', { n: 1, deck: 'HSK' })).toBe(`⟦1${pseudoText(' card in ')}HSK⟧`);
+		expect(formatMessage(pseudo['test.plural'], 'en', { n: 1, deck: 'HSK' })).toBe(
+			`⟦1${pseudoText(' card in ')}HSK⟧`
+		);
 		expect(formatMessage(pseudo['test.tags'], 'en', {})).toBe(`⟦${pseudoText('Read the notes first')}⟧`);
 	});
 

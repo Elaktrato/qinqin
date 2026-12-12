@@ -38,7 +38,11 @@ function fetchEvent(req: Request): { ev: FetchEv; responded: () => Promise<Respo
 	};
 }
 
-const config = { version: 'v9', build: ['/_app/immutable/a.js'], files: ['/manifest.webmanifest', '/icons/icon-192.png'] };
+const config = {
+	version: 'v9',
+	build: ['/_app/immutable/a.js'],
+	files: ['/manifest.webmanifest', '/icons/icon-192.png']
+};
 
 describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 	it('install precaches the whole shell and does NOT skip waiting by itself', async () => {
@@ -76,7 +80,11 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 		startWorker(scope, config);
 		for (const req of [
 			new Request(`${ORIGIN}/api/admin/users`, { headers: { authorization: 'Bearer t' } }),
-			new Request(`${ORIGIN}/api/workspaces`, { method: 'POST', headers: { authorization: 'Bearer t' }, body: '{}' }),
+			new Request(`${ORIGIN}/api/workspaces`, {
+				method: 'POST',
+				headers: { authorization: 'Bearer t' },
+				body: '{}'
+			}),
 			new Request(`${ORIGIN}/api/workspaces`),
 			new Request('https://other.example/x.js')
 		]) {
@@ -89,7 +97,9 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 	it('answers an allowlisted API read and saves it for that credential only', async () => {
 		const { scope, caches, emit } = fakeScope(async () => new Response('[1]', { status: 200 }));
 		startWorker(scope, config);
-		const { ev, responded } = fetchEvent(new Request(`${ORIGIN}/api/workspaces`, { headers: { authorization: 'Bearer t' } }));
+		const { ev, responded } = fetchEvent(
+			new Request(`${ORIGIN}/api/workspaces`, { headers: { authorization: 'Bearer t' } })
+		);
 		emit('fetch', ev);
 		expect(await (await responded()!).text()).toBe('[1]');
 		const names = await caches.keys();
@@ -127,7 +137,10 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 
 	it('uses the page-stored texts from the cache for a push', async () => {
 		const { scope, caches, emit } = fakeScope(async () => new Response('x'));
-		await writePushTexts(caches, { locale: 'en', messages: { 'settings.reminders.notify.goal.title': 'Stored title' } });
+		await writePushTexts(caches, {
+			locale: 'en',
+			messages: { 'settings.reminders.notify.goal.title': 'Stored title' }
+		});
 		startWorker(scope, config);
 		const { waited, ev } = waitable();
 		emit('push', { ...ev, data: { json: () => ({ kind: 'goal', count: null }) } });
@@ -161,7 +174,13 @@ describe('shellLists from $app/manifest', () => {
 	it('leaves the licence texts and stray .DS_Store files out of the shell, in any case', () => {
 		const { files } = shellLists(
 			[],
-			[{ path: 'ARPHICPL.TXT' }, { path: 'licences/OFL.txt' }, { path: '.DS_Store' }, { path: 'icons/.DS_Store' }, { path: 'favicon.png' }]
+			[
+				{ path: 'ARPHICPL.TXT' },
+				{ path: 'licences/OFL.txt' },
+				{ path: '.DS_Store' },
+				{ path: 'icons/.DS_Store' },
+				{ path: 'favicon.png' }
+			]
 		);
 		expect(files).toEqual(['/favicon.png']);
 	});

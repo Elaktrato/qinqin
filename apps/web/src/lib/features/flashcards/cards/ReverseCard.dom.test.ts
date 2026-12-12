@@ -22,8 +22,22 @@ function entry(over: Partial<Entry> = {}): Entry {
 		sentences: [],
 		forms: [{ text: '喜歡', flags: [] }],
 		senses: [
-			{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'to like' },
-			{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'to be fond of' }
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				packId: 'c',
+				license: 'x',
+				attribution: 'x',
+				gloss: 'to like'
+			},
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				packId: 'c',
+				license: 'x',
+				attribution: 'x',
+				gloss: 'to be fond of'
+			}
 		],
 		...over
 	} as Entry;
@@ -43,7 +57,11 @@ function setup(over: { revealed?: boolean } = {}) {
 		cardProps: { item, entry: entry(), revealed: over.revealed ?? false, language: 'zh', onDone },
 		hintPlan: READING_HINT
 	});
-	return { onDone, ...view, component: (view.component as unknown as { cardInstance: () => unknown }).cardInstance() };
+	return {
+		onDone,
+		...view,
+		component: (view.component as unknown as { cardInstance: () => unknown }).cardInstance()
+	};
 }
 
 describe('ReverseCard answer readings', () => {
@@ -69,7 +87,9 @@ describe('ReverseCard answer readings', () => {
 
 	it('a single reading shows the label and the value', () => {
 		setup({ revealed: true });
-		expect(screen.getByRole('table', { name: 'Readings' }).textContent?.replace(/\s+/g, ' ').trim()).toBe('Pinyin xi3 huan5');
+		expect(screen.getByRole('table', { name: 'Readings' }).textContent?.replace(/\s+/g, ' ').trim()).toBe(
+			'Pinyin xi3 huan5'
+		);
 	});
 });
 
@@ -214,7 +234,10 @@ describe('ReverseCard on the open page (#101)', () => {
 			cardProps: { item, entry: entry(), revealed: false, language: 'zh', onDone }
 		});
 		await fireEvent.input(screen.getByLabelText('Type the word'), { target: { value: '喜欢' } });
-		await view.rerender({ card: ReverseCard, cardProps: { item, entry: entry(), revealed: true, language: 'zh', onDone } });
+		await view.rerender({
+			card: ReverseCard,
+			cardProps: { item, entry: entry(), revealed: true, language: 'zh', onDone }
+		});
 		const status = screen.getByRole('status');
 		expect(status.textContent).toContain('Correct!');
 		expect(status.querySelector('svg')).not.toBeNull();
@@ -232,7 +255,10 @@ describe('ReverseCard with a kana display form (#101, prep-run item 1)', () => {
 			} as Partial<Entry>),
 			'の'
 		);
-		render(CardHarness, { card: ReverseCard, cardProps: { item, entry: no, revealed: true, language: 'ja', onDone: vi.fn() } });
+		render(CardHarness, {
+			card: ReverseCard,
+			cardProps: { item, entry: no, revealed: true, language: 'ja', onDone: vi.fn() }
+		});
 		expect(document.querySelector('.face-answer .fa-word')?.textContent).toBe('の');
 		expect(document.querySelector('.fc')?.textContent).not.toContain('乃');
 	});
@@ -245,7 +271,10 @@ describe('ReverseCard: hidden romanisation (#284, #359)', () => {
 		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
 		const props = { item, entry: entry(), revealed: true, language: 'zh', onDone: vi.fn() };
-		const hidden = render(CardHarness, { props: { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true }, context: ctx.context });
+		const hidden = render(CardHarness, {
+			props: { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true },
+			context: ctx.context
+		});
 		expect(hidden.container.textContent).not.toContain('xi3 huan5');
 		cleanup();
 		const shown = render(CardHarness, { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true });

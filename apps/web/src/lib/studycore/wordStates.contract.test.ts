@@ -24,7 +24,14 @@ describe('familiarity (reader/word-states.json)', () => {
 	});
 
 	it('the default threshold is 80', () => {
-		const index: KnownIndex = { scores: new Map([[1, 79], [2, 80]]), carded: new Set([1, 2]), marks: new Set() };
+		const index: KnownIndex = {
+			scores: new Map([
+				[1, 79],
+				[2, 80]
+			]),
+			carded: new Set([1, 2]),
+			marks: new Set()
+		};
 		expect(familiarity(1, index)).toBe('learning');
 		expect(familiarity(2, index)).toBe('known');
 	});

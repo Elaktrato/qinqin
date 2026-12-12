@@ -41,7 +41,10 @@ describe('pure study planners', () => {
 describe('no import cycle through the scheduler', () => {
 	// The queue (flashcards' session/queue.ts) imports the scheduler, the builder and limits.ts; they must not import
 	// the scheduler back (#175 review).
-	it.each(['studycore/reviewOrder.ts', 'features/flashcards/session/sessionQueue.ts', 'studycore/limits.ts'])('%s does not import the scheduler', (file) => {
-		expect(imports(file).filter((path) => /(^|\/)scheduler$/.test(path))).toEqual([]);
-	});
+	it.each(['studycore/reviewOrder.ts', 'features/flashcards/session/sessionQueue.ts', 'studycore/limits.ts'])(
+		'%s does not import the scheduler',
+		(file) => {
+			expect(imports(file).filter((path) => /(^|\/)scheduler$/.test(path))).toEqual([]);
+		}
+	);
 });

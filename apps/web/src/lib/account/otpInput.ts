@@ -14,7 +14,8 @@ export interface OtpAttrs {
 
 /** The field attributes of a method (the authenticator and email codes are 6 digits). */
 export function otpAttrs(method: MfaMethod): OtpAttrs {
-	if (method === 'recovery') return { inputmode: 'text', autocomplete: 'off', maxlength: 24, label: t('account.otp.recoveryCode') };
+	if (method === 'recovery')
+		return { inputmode: 'text', autocomplete: 'off', maxlength: 24, label: t('account.otp.recoveryCode') };
 	return {
 		inputmode: 'numeric',
 		autocomplete: 'one-time-code',
@@ -31,7 +32,11 @@ export function otpAttrs(method: MfaMethod): OtpAttrs {
 export function sanitizeOtp(raw: string, method: MfaMethod): string {
 	// NFKC folds full-width digits and letters an IME types (１２３ -> 123).
 	raw = raw.normalize('NFKC');
-	if (method === 'recovery') return raw.replace(/[^A-Za-z0-9-]/g, '').toUpperCase().slice(0, 19);
+	if (method === 'recovery')
+		return raw
+			.replace(/[^A-Za-z0-9-]/g, '')
+			.toUpperCase()
+			.slice(0, 19);
 	return raw.replace(/\D/g, '').slice(0, 6);
 }
 

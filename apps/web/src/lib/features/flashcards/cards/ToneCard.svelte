@@ -86,8 +86,7 @@
 	let tracing = $state<number | null>(null);
 	// The tone whose contour is drawing in on a pad, and the pad's drawn tone.
 	let drawing = $state<number | null>(null);
-	const reduceMotion =
-		typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	let drawTimer: ReturnType<typeof setTimeout> | null = null;
 	onDestroy(() => {
 		if (drawTimer !== null) clearTimeout(drawTimer);
@@ -165,9 +164,14 @@
 
 	function check(): void {
 		if (done || !complete) return;
-		const result = toneVerdict(chosen as Tone[], candidates, { chars: labels, gradeSpoken: toneSettings.gradeSpoken });
+		const result = toneVerdict(chosen as Tone[], candidates, {
+			chars: labels,
+			gradeSpoken: toneSettings.gradeSpoken
+		});
 		verdict = result;
-		announcement = result.correct ? t('flashcards.card.correct') : t('flashcards.tone.wrong', { count: result.wrong });
+		announcement = result.correct
+			? t('flashcards.card.correct')
+			: t('flashcards.tone.wrong', { count: result.wrong });
 		onDone({ suggested: suggestToneGrade(result.wrong), meta: { mistakes: result.wrong } });
 	}
 
@@ -269,7 +273,6 @@
 		if (width === 0 || height === 0) return '';
 		return points.map((p) => `${(p.x / width) * 100},${(p.y / height) * 100}`).join(' ');
 	}
-
 </script>
 
 <svelte:window onkeydown={onKeydown} />
@@ -282,127 +285,144 @@
 </FacePrompt>
 
 <FaceWork>
-<HintControl />
-<ol class="syllables" aria-label={t('flashcards.tone.syllables')} data-card-input>
-	{#each syllables as syllable, index (index)}
-		{@const tone = chosen[index] ?? null}
-		{@const mark = verdict?.marks[index]}
-		<li class="syllable" class:active={index === active && !done}>
-			<div
-				class="pad"
-				class:right={mark === true}
-				class:wrong={mark === false}
-				bind:this={pads[index]}
-				role="img"
-				aria-label={padText(index, syllable.plain) === ''
-					? t('flashcards.tone.padLabelN', { n: index + 1, tone: tone === null ? t('flashcards.tone.noTone') : nameOf(tone) })
-					: t('flashcards.tone.padLabel', {
-							n: index + 1,
-							syllable: padText(index, syllable.plain),
-							tone: tone === null ? t('flashcards.tone.noTone') : nameOf(tone)
-						})}
-				onpointerdown={(event) => onPointerDown(event, index)}
-				onpointermove={(event) => onPointerMove(event, index)}
-				onpointerup={(event) => onPointerUp(event, index)}
-				onpointercancel={onPointerCancel}
-			>
-				<svg viewBox="0 0 100 100" aria-hidden="true" class="contour">
-					{#if tone !== null}
-						{#if tone === 5}
-							<circle cx="50" cy="56" r="7" />
-						{:else}
-							<path d={CONTOUR[tone]} class:draw={drawing === index} pathLength="1" />
-						{/if}
-					{/if}
-					{#if tracing === index && trace.length > 1}
-						<polyline class="trace" points={polyline(trace, pads[index] ?? null)} />
-					{/if}
-				</svg>
-				{#if mark === true}<span class="mark"><Icon name="check" size="s" /></span>{:else if mark === false}<span class="mark"><Icon name="close" size="s" /></span>{/if}
-				{#if padText(index, syllable.plain) !== ''}<span class="plain" class:char={labels !== null} lang={labels === null ? readingLang('pinyin', entry.language) : textLang}>{padText(index, syllable.plain)}</span>{/if}
-			</div>
-			{#if !done}
-				<button
-					type="button"
-					class="pick"
-					aria-label={pickLabel(index)}
-					aria-expanded={picking === index}
-					aria-controls={picking === index ? pickerId : undefined}
-					bind:this={pickButtons[index]}
-					onclick={() => void openPicker(index)}
-				>
-					<Icon name="expand-down" size="s" />
-				</button>
-			{/if}
-			{#if verdict !== null}
-				{@const answer = verdict.best?.[index] ?? syllable}
-				{@const spokenTone = verdict.spoken?.[index] ?? answer.tone}
-				{@const sandhi = toneSettings.showSandhi && spokenTone !== answer.tone}
-				<p
-					class="answer"
+	<HintControl />
+	<ol class="syllables" aria-label={t('flashcards.tone.syllables')} data-card-input>
+		{#each syllables as syllable, index (index)}
+			{@const tone = chosen[index] ?? null}
+			{@const mark = verdict?.marks[index]}
+			<li class="syllable" class:active={index === active && !done}>
+				<div
+					class="pad"
 					class:right={mark === true}
 					class:wrong={mark === false}
-					data-answer-tone={answer.tone}
-					data-spoken-tone={spokenTone}
+					bind:this={pads[index]}
+					role="img"
+					aria-label={padText(index, syllable.plain) === ''
+						? t('flashcards.tone.padLabelN', {
+								n: index + 1,
+								tone: tone === null ? t('flashcards.tone.noTone') : nameOf(tone)
+							})
+						: t('flashcards.tone.padLabel', {
+								n: index + 1,
+								syllable: padText(index, syllable.plain),
+								tone: tone === null ? t('flashcards.tone.noTone') : nameOf(tone)
+							})}
+					onpointerdown={(event) => onPointerDown(event, index)}
+					onpointermove={(event) => onPointerMove(event, index)}
+					onpointerup={(event) => onPointerUp(event, index)}
+					onpointercancel={onPointerCancel}
 				>
-					{#if showPinyin}
-						<span class="citation">{answer.text}</span>
-						{#if sandhi}
-							<span class="spoken"
-								><span aria-hidden="true" class="arrow">→</span><span aria-hidden="true" class="shown"
-									>{markedSyllable(answer.plain, spokenTone)}</span
-								><span class="sr-only">{t('flashcards.tone.spokenAs', { tone: markedSyllable(answer.plain, spokenTone) })}</span></span
-							>
+					<svg viewBox="0 0 100 100" aria-hidden="true" class="contour">
+						{#if tone !== null}
+							{#if tone === 5}
+								<circle cx="50" cy="56" r="7" />
+							{:else}
+								<path d={CONTOUR[tone]} class:draw={drawing === index} pathLength="1" />
+							{/if}
 						{/if}
-					{:else}
-						<span class="citation">
-							<span aria-hidden="true">{answer.tone}{TONES[answer.tone - 1].glyph}</span>
-							<ToneContour tone={answer.tone} />
-							<span class="sr-only">{nameOf(answer.tone)}</span>
-						</span>
-						{#if sandhi}
-							<span class="spoken">
-								<span aria-hidden="true" class="arrow">→</span>
-								<span aria-hidden="true" class="shown">{spokenTone}{TONES[spokenTone - 1].glyph}</span>
-								<ToneContour tone={spokenTone} />
-								<span class="sr-only">{t('flashcards.tone.spokenAs', { tone: nameOf(spokenTone) })}</span>
+						{#if tracing === index && trace.length > 1}
+							<polyline class="trace" points={polyline(trace, pads[index] ?? null)} />
+						{/if}
+					</svg>
+					{#if mark === true}<span class="mark">
+							<Icon name="check" size="s" />
+						</span>{:else if mark === false}<span class="mark"><Icon name="close" size="s" /></span>{/if}
+					{#if padText(index, syllable.plain) !== ''}<span
+							class="plain"
+							class:char={labels !== null}
+							lang={labels === null ? readingLang('pinyin', entry.language) : textLang}
+						>
+							{padText(index, syllable.plain)}
+						</span>{/if}
+				</div>
+				{#if !done}
+					<button
+						type="button"
+						class="pick"
+						aria-label={pickLabel(index)}
+						aria-expanded={picking === index}
+						aria-controls={picking === index ? pickerId : undefined}
+						bind:this={pickButtons[index]}
+						onclick={() => void openPicker(index)}
+					>
+						<Icon name="expand-down" size="s" />
+					</button>
+				{/if}
+				{#if verdict !== null}
+					{@const answer = verdict.best?.[index] ?? syllable}
+					{@const spokenTone = verdict.spoken?.[index] ?? answer.tone}
+					{@const sandhi = toneSettings.showSandhi && spokenTone !== answer.tone}
+					<p
+						class="answer"
+						class:right={mark === true}
+						class:wrong={mark === false}
+						data-answer-tone={answer.tone}
+						data-spoken-tone={spokenTone}
+					>
+						{#if showPinyin}
+							<span class="citation">{answer.text}</span>
+							{#if sandhi}
+								<span class="spoken">
+									<span aria-hidden="true" class="arrow">→</span><span
+										aria-hidden="true"
+										class="shown"
+									>
+										{markedSyllable(answer.plain, spokenTone)}
+									</span><span class="sr-only">
+										{t('flashcards.tone.spokenAs', {
+											tone: markedSyllable(answer.plain, spokenTone)
+										})}
+									</span>
+								</span>
+							{/if}
+						{:else}
+							<span class="citation">
+								<span aria-hidden="true">{answer.tone}{TONES[answer.tone - 1].glyph}</span>
+								<ToneContour tone={answer.tone} />
+								<span class="sr-only">{nameOf(answer.tone)}</span>
 							</span>
+							{#if sandhi}
+								<span class="spoken">
+									<span aria-hidden="true" class="arrow">→</span>
+									<span aria-hidden="true" class="shown">
+										{spokenTone}{TONES[spokenTone - 1].glyph}
+									</span>
+									<ToneContour tone={spokenTone} />
+									<span class="sr-only">
+										{t('flashcards.tone.spokenAs', { tone: nameOf(spokenTone) })}
+									</span>
+								</span>
+							{/if}
 						{/if}
-					{/if}
-				</p>
-			{/if}
-		</li>
-	{/each}
-</ol>
-
-{#if picking !== null && !done}
-	{@const index = picking}
-	<div
-		class="tone-buttons"
-		id={pickerId}
-		role="group"
-		aria-label={pickLabel(index)}
-	>
-		{#each TONES as option, i (option.tone)}
-			{@const tone = chosen[index] ?? null}
-			<button
-				type="button"
-				class:selected={tone === option.tone}
-				aria-pressed={tone === option.tone}
-				aria-label={t('flashcards.tone.button', { tone: option.tone, name: option.name })}
-				bind:this={toneButtons[i]}
-				onkeydown={onPickerKeydown}
-				onclick={() => pick(index, option.tone)}
-			>
-				<span aria-hidden="true">{option.tone}{option.glyph}</span>
-			</button>
+					</p>
+				{/if}
+			</li>
 		{/each}
-	</div>
-{/if}
+	</ol>
 
-<p class="feedback" class:bad={verdict !== null && !verdict.correct} role="status" aria-live="polite">
-	{announcement}
-</p>
+	{#if picking !== null && !done}
+		{@const index = picking}
+		<div class="tone-buttons" id={pickerId} role="group" aria-label={pickLabel(index)}>
+			{#each TONES as option, i (option.tone)}
+				{@const tone = chosen[index] ?? null}
+				<button
+					type="button"
+					class:selected={tone === option.tone}
+					aria-pressed={tone === option.tone}
+					aria-label={t('flashcards.tone.button', { tone: option.tone, name: option.name })}
+					bind:this={toneButtons[i]}
+					onkeydown={onPickerKeydown}
+					onclick={() => pick(index, option.tone)}
+				>
+					<span aria-hidden="true">{option.tone}{option.glyph}</span>
+				</button>
+			{/each}
+		</div>
+	{/if}
+
+	<p class="feedback" class:bad={verdict !== null && !verdict.correct} role="status" aria-live="polite">
+		{announcement}
+	</p>
 </FaceWork>
 
 {#if done}

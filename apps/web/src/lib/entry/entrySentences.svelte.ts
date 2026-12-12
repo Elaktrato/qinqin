@@ -143,7 +143,9 @@ export class EntrySentences {
 			const left = aiIds.filter((id) => id !== sentence.id);
 			const next = left[Math.min(Math.max(index, 0), left.length - 1)];
 			const button =
-				next === undefined ? null : document.querySelector<HTMLElement>(`[aria-describedby="sentence-${next}"]`);
+				next === undefined
+					? null
+					: document.querySelector<HTMLElement>(`[aria-describedby="sentence-${next}"]`);
 			(
 				button ??
 				document.getElementById('ai-examples-heading') ??

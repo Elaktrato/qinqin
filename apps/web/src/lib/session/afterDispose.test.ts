@@ -41,7 +41,9 @@ describe('the event log after its session ended', () => {
 	it('post refuses and sends nothing', async () => {
 		const events = ctx.session.events;
 		ctx.app.auth.logout();
-		await expect(events.post([{ id: 'x', workspaceId: 1, device: 'web', ts: 't', type: 'read', payload: null }])).rejects.toThrow();
+		await expect(
+			events.post([{ id: 'x', workspaceId: 1, device: 'web', ts: 't', type: 'read', payload: null }])
+		).rejects.toThrow();
 		expect(posted).toEqual([]);
 	});
 
@@ -55,7 +57,9 @@ describe('the event log after its session ended', () => {
 		await waiting;
 		await Promise.resolve();
 		expect(posted).toEqual([]);
-		expect([...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((k) => k?.includes('session'))).toEqual([]);
+		expect(
+			[...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((k) => k?.includes('session'))
+		).toEqual([]);
 	});
 });
 

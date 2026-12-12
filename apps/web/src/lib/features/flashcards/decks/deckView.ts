@@ -37,7 +37,14 @@ export function deckTabs(): { id: DeckTab; label: string }[] {
 
 /** The rows' query of a tab, the searched text, the kind and the order. */
 export function tabQuery(text: string, tab: DeckTab, kind: StudyCardKind | 'all', sort: RowQuery['sort']): RowQuery {
-	return { text, state: tab === 'new' ? 'new' : 'all', kind, dueNow: tab === 'due', sort, suspended: tab === 'suspended' };
+	return {
+		text,
+		state: tab === 'new' ? 'new' : 'all',
+		kind,
+		dueNow: tab === 'due',
+		sort,
+		suspended: tab === 'suspended'
+	};
 }
 
 export function dueText(row: DeckRow, now: Date): string {
@@ -72,6 +79,11 @@ export function deckExportRows(
 ): BrowseRow[] {
 	const cards = data.cards.filter((card) => card.deckIds.includes(deckId));
 	const rowBases = new Map([...bases].map(([id, b]) => [id, rowBaseOf(b)]));
-	const buried = buriedNow({ cards: data.cards, reviews: data.reviews, now: data.now, studyDay: data.ctx.day }).cardIds;
+	const buried = buriedNow({
+		cards: data.cards,
+		reviews: data.reviews,
+		now: data.now,
+		studyDay: data.ctx.day
+	}).cardIds;
 	return buildRows({ cards, facts: cardFacts(data.reviews), index: data.index, bases: rowBases, buried });
 }

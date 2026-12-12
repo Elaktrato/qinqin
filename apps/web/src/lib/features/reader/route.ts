@@ -1,10 +1,7 @@
 import type { SentenceSource } from '#lib/api/types.ts';
 
 export type ReaderRoute =
-	| { view: 'library' }
-	| { view: 'sources' }
-	| { view: 'import' }
-	| { view: 'book'; id: number; chapter: number };
+	{ view: 'library' } | { view: 'sources' } | { view: 'import' } | { view: 'book'; id: number; chapter: number };
 
 export const LIBRARY_HREF = '/reader';
 export const SOURCES_HREF = '/reader/sources';

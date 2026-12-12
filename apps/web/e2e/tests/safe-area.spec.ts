@@ -20,20 +20,26 @@ const GLOSS: Record<string, string> = { 你好: 'hello', 学习: 'to study', 中
 
 /** The Android shell's way: the insets as CSS variables on :root (set again on every page load, like the shell). */
 async function shellNavigationBar(page: Page): Promise<void> {
-	await page.addInitScript((px) => {
-		const set = () => {
-			document.documentElement.style.setProperty('--safe-area-inset-top', `${px.top}px`);
-			document.documentElement.style.setProperty('--safe-area-inset-bottom', `${px.bottom}px`);
-		};
-		if (document.documentElement) set();
-		else document.addEventListener('readystatechange', set, { once: true });
-	}, { top: STATUS_BAR, bottom: NAV_BAR });
+	await page.addInitScript(
+		(px) => {
+			const set = () => {
+				document.documentElement.style.setProperty('--safe-area-inset-top', `${px.top}px`);
+				document.documentElement.style.setProperty('--safe-area-inset-bottom', `${px.bottom}px`);
+			};
+			if (document.documentElement) set();
+			else document.addEventListener('readystatechange', set, { once: true });
+		},
+		{ top: STATUS_BAR, bottom: NAV_BAR }
+	);
 }
 
 /** A phone browser's way: env(safe-area-inset-bottom), emulated by Chromium. */
 async function browserNavigationBar(page: Page): Promise<void> {
 	const cdp = await page.context().newCDPSession(page);
-	await cdp.send('Emulation.setSafeAreaInsetsOverride' as never, { insets: { top: STATUS_BAR, left: 0, right: 0, bottom: NAV_BAR } } as never);
+	await cdp.send(
+		'Emulation.setSafeAreaInsetsOverride' as never,
+		{ insets: { top: STATUS_BAR, left: 0, right: 0, bottom: NAV_BAR } } as never
+	);
 }
 
 /** The element's bottom edge is above the navigation bar. */
@@ -42,15 +48,19 @@ async function expectAboveNavigationBar(target: Locator, what: string): Promise<
 	const box = await target.boundingBox();
 	expect(box, `${what} is rendered`).not.toBeNull();
 	const bottom = box!.y + box!.height;
-	expect(bottom, `${what}: bottom edge at ${bottom}, the navigation bar starts at ${PHONE.height - NAV_BAR}`).toBeLessThanOrEqual(
-		PHONE.height - NAV_BAR + 0.5
-	);
+	expect(
+		bottom,
+		`${what}: bottom edge at ${bottom}, the navigation bar starts at ${PHONE.height - NAV_BAR}`
+	).toBeLessThanOrEqual(PHONE.height - NAV_BAR + 0.5);
 }
 
 async function switchToChinese(page: Page): Promise<void> {
 	await page.goto('/search');
 	await page.getByRole('button', { name: 'Workspace: Japanese' }).click();
-	await page.getByRole('dialog', { name: 'Workspaces' }).getByRole('button', { name: /^Chinese/ }).click();
+	await page
+		.getByRole('dialog', { name: 'Workspaces' })
+		.getByRole('button', { name: /^Chinese/ })
+		.click();
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 }
 
@@ -90,7 +100,8 @@ for (const [how, setUp] of [
 		await page.goto('/search');
 		const bar = page.getByRole('navigation', { name: 'Main' });
 		await expect(bar.getByRole('link')).toHaveCount(5);
-		for (const link of await bar.getByRole('link').all()) await expectAboveNavigationBar(link, `bottom bar ${await link.textContent()}`);
+		for (const link of await bar.getByRole('link').all())
+			await expectAboveNavigationBar(link, `bottom bar ${await link.textContent()}`);
 		// The bar's band (its background) still reaches the screen's bottom edge, under the navigation bar.
 		const box = (await page.locator('div[data-bottom-bar]').boundingBox())!;
 		expect(Math.abs(box.y + box.height - PHONE.height)).toBeLessThanOrEqual(1);
@@ -106,7 +117,10 @@ for (const [how, setUp] of [
 		await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
 		await setUp(page);
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('button', { name: startButton() })
+			.click();
 		const show = page.getByRole('button', { name: msg('flashcards.card.showAnswer') });
 		await expectAboveNavigationBar(show, 'Show answer');
 		await show.click();
@@ -126,12 +140,16 @@ for (const [how, setUp] of [
 	['the Android shell', shellNavigationBar],
 	['a phone browser', browserNavigationBar]
 ] as const) {
-	test(`the top bar starts below the status bar and scrolled content never shows through it (${how})`, async ({ page }) => {
+	test(`the top bar starts below the status bar and scrolled content never shows through it (${how})`, async ({
+		page
+	}) => {
 		await setUp(page);
 		await page.goto('/settings?tab=appearance');
 		const banner = page.getByRole('banner').first();
 		await expect(banner).toBeVisible();
-		expect((await banner.boundingBox())!.y, 'the top bar starts below the status bar').toBeGreaterThanOrEqual(STATUS_BAR - 0.5);
+		expect((await banner.boundingBox())!.y, 'the top bar starts below the status bar').toBeGreaterThanOrEqual(
+			STATUS_BAR - 0.5
+		);
 		await page.evaluate(() => window.scrollTo(0, 400));
 		await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
 		// The strip covers the status bar, over the page content (the top bar scrolled away with the page).
@@ -139,7 +157,9 @@ for (const [how, setUp] of [
 	});
 }
 
-test('without a status bar (a desktop or phone browser without insets) there is no strip and no gap', async ({ page }) => {
+test('without a status bar (a desktop or phone browser without insets) there is no strip and no gap', async ({
+	page
+}) => {
 	await page.goto('/settings?tab=appearance');
 	const banner = page.getByRole('banner').first();
 	await expect(banner).toBeVisible();

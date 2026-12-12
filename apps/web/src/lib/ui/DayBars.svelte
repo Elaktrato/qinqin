@@ -51,7 +51,8 @@
 	}
 	.bar {
 		display: block;
-		border-radius: calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) calc(var(--radius) * 0.2) calc(var(--radius) * 0.2);
+		border-radius: calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) calc(var(--radius) * 0.2)
+			calc(var(--radius) * 0.2);
 		background: var(--stage-young);
 	}
 	.today .bar {

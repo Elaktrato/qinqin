@@ -63,7 +63,9 @@ const test = base.extend<Record<never, never>, { server: RunningServer; demo: De
 			const work = scratchDir('qinqin-readme-');
 			try {
 				const template = readmeTemplate(process.env.QINQIN_E2E_BIN!, work);
-				const server = await startServer(workerInfo.project.outputDir, `readme-w${workerInfo.workerIndex}`, { template });
+				const server = await startServer(workerInfo.project.outputDir, `readme-w${workerInfo.workerIndex}`, {
+					template
+				});
 				await use(server);
 				await server.stop();
 			} finally {
@@ -81,7 +83,14 @@ const test = base.extend<Record<never, never>, { server: RunningServer; demo: De
 			const browserState = await sessionState(server.url, username, password);
 			const demo: Demo = { username, password, browserState, ...data };
 
-			const context = await browser.newContext({ baseURL: server.url, storageState: browserState, colorScheme: THEME.scheme, timezoneId: 'UTC', locale: 'en-US', serviceWorkers: 'block' });
+			const context = await browser.newContext({
+				baseURL: server.url,
+				storageState: browserState,
+				colorScheme: THEME.scheme,
+				timezoneId: 'UTC',
+				locale: 'en-US',
+				serviceWorkers: 'block'
+			});
 			try {
 				const page = await context.newPage();
 				await pin(page, demo);
@@ -111,7 +120,11 @@ test.use({ colorScheme: THEME.scheme, reducedMotion: 'reduce' });
 
 /** The phone's navigation for this shot: the bottom bar (the default), or the side menu for the drawer. */
 async function usePhoneNavigation(learner: Learner, mode: 'bar' | 'drawer'): Promise<void> {
-	await learner.api.call('PUT', '/api/rows/nav-layout', { version: 1, phone: mode, bar: ['study', 'reader', 'search', 'stats', 'community'] });
+	await learner.api.call('PUT', '/api/rows/nav-layout', {
+		version: 1,
+		phone: mode,
+		bar: ['study', 'reader', 'search', 'stats', 'community']
+	});
 }
 
 /** The navigation row, the page's clock, random numbers and workspace (Chinese), before the first navigation. */
@@ -147,10 +160,16 @@ test.describe('1440', () => {
 		await capture(page, 'home-1440');
 	});
 
-	test('session: a flashcard after the answer, with the four grades and their intervals', async ({ page, learner }) => {
+	test('session: a flashcard after the answer, with the four grades and their intervals', async ({
+		page,
+		learner
+	}) => {
 		await prepare(page, learner);
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+		await page
+			.getByRole('dialog', { name: 'Study' })
+			.getByRole('button', { name: /^Start · / })
+			.click();
 		await expect(page).toHaveURL(/\/study\/session$/);
 		await expect(page.getByRole('article', { name: /^Recognise card$/ })).toBeVisible();
 		await page.getByRole('button', { name: 'Show answer' }).click();
@@ -171,7 +190,12 @@ test.describe('1440', () => {
 		const popup = page.getByRole('dialog', { name: /寒/ });
 		await expect(popup).toContainText('to tremble');
 		await page.waitForLoadState('networkidle');
-		const fit = await popup.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight, bottom: el.getBoundingClientRect().bottom, viewport: innerHeight }));
+		const fit = await popup.evaluate((el) => ({
+			scroll: el.scrollHeight,
+			client: el.clientHeight,
+			bottom: el.getBoundingClientRect().bottom,
+			viewport: innerHeight
+		}));
 		expect(fit.scroll, `the popup scrolls inside (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.client + 1);
 		expect(fit.bottom, `the popup leaves the viewport (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.viewport);
 		await capture(page, 'reader-1440');
@@ -250,7 +274,9 @@ test.describe('360 × 900', () => {
 		// opened it; either would show the flag's tooltip over the menu. The shot is of the menu at rest: once the
 		// flag has focus, the pointer moves to the empty part of the drawer and the flag lets go of focus. Tips are
 		// always in the page (aria-hidden), so the check is on the open one.
-		const flag = page.getByRole('group', { name: 'Workspaces' }).getByRole('button', { name: 'Workspace: Chinese' });
+		const flag = page
+			.getByRole('group', { name: 'Workspaces' })
+			.getByRole('button', { name: 'Workspace: Chinese' });
 		await expect(flag).toBeFocused();
 		await page.mouse.move(150, 650);
 		await flag.blur();

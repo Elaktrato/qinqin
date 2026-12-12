@@ -11,12 +11,22 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('a member shares a streak with the group; another member sees it and applauds', async ({ page, browser, baseURL, admin, learner }) => {
+test('a member shares a streak with the group; another member sees it and applauds', async ({
+	page,
+	browser,
+	baseURL,
+	admin,
+	learner
+}) => {
 	const tag = randomBytes(3).toString('hex');
 	const username = `feed-${tag}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
-	const login = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+	const login = await fetch(`${baseURL}/api/auth/login`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ username, password })
+	});
 	const mate = new Api(baseURL!, ((await login.json()) as { token: string }).token);
 	const mateId = (await mate.get<{ id: number }>('/api/auth/me')).id;
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
@@ -27,7 +37,12 @@ test('a member shares a streak with the group; another member sees it and applau
 	// The mate's seen 7-day streak, reached today, in a workspace of theirs.
 	const ws = await mate.post<{ id: number }>('/api/workspaces', { language: 'ja', name: '日本語' });
 	const day = new Date().toISOString().slice(0, 10);
-	await mate.call('PUT', `/api/rows/milestone:streak:7?workspace=${ws.id}`, { version: 1, id: 'streak:7', seenAt: new Date().toISOString(), reachedDay: day });
+	await mate.call('PUT', `/api/rows/milestone:streak:7?workspace=${ws.id}`, {
+		version: 1,
+		id: 'streak:7',
+		seenAt: new Date().toISOString(),
+		reachedDay: day
+	});
 
 	// The mate switches streaks on and shares with the group on the group page; the preview shows the streak.
 	const ctx = await browser.newContext({
@@ -41,7 +56,9 @@ test('a member shares a streak with the group; another member sees it and applau
 	await matePage.getByRole('tab', { name: msg('groups.feed.mine.title') }).click();
 	await matePage.getByRole('checkbox', { name: msg('groups.feed.kind.streak'), exact: true }).check();
 	const line = msg('groups.feed.item.streak', { name: username, n: 7 });
-	await expect(matePage.getByRole('region', { name: msg('groups.feed.preview.title') }).getByText(line)).toBeVisible();
+	await expect(
+		matePage.getByRole('region', { name: msg('groups.feed.preview.title') }).getByText(line)
+	).toBeVisible();
 	await matePage.getByRole('switch', { name: msg('groups.feed.mine.group') }).click();
 	await matePage.getByRole('button', { name: msg('groups.feed.mine.save'), exact: true }).click();
 	await expect(matePage.getByRole('status').filter({ hasText: msg('groups.feed.mine.saved') })).toBeVisible();
@@ -52,6 +69,8 @@ test('a member shares a streak with the group; another member sees it and applau
 	await page.goto(`/groups/${group.id}`);
 	await expect(page.getByRole('region', { name: msg('groups.feed.latest') }).getByText(line)).toBeVisible();
 	await page.getByRole('button', { name: msg('groups.feed.clapNamed', { name: username, count: 0 }) }).click();
-	await expect(page.getByRole('button', { name: msg('groups.feed.clapNamed', { name: username, count: 1 }) })).toHaveAttribute('aria-pressed', 'true');
+	await expect(
+		page.getByRole('button', { name: msg('groups.feed.clapNamed', { name: username, count: 1 }) })
+	).toHaveAttribute('aria-pressed', 'true');
 	await expectNoSidewaysScroll(page, 'the group feed');
 });

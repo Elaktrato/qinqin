@@ -5,13 +5,18 @@
 
 import type { StudyDay } from '#lib/time/studyDay.ts';
 import { isBuriedOn } from '#lib/studycore/bury.ts';
-import { CARD_KINDS, OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
+import {
+	CARD_KINDS,
+	OPT_IN_KINDS,
+	type OptInKind,
+	type ReviewEvent,
+	type StudyCard,
+	type StudyCardKind
+} from '#lib/studycore/types.ts';
 
 /** Whether answering `answered` buries a card of kind `other` (same word). */
 export function buries(answered: StudyCardKind, other: StudyCardKind): boolean {
-	return (
-		OPT_IN_KINDS.includes(answered as OptInKind) || OPT_IN_KINDS.includes(other as OptInKind)
-	);
+	return OPT_IN_KINDS.includes(answered as OptInKind) || OPT_IN_KINDS.includes(other as OptInKind);
 }
 
 export interface BuryInput {

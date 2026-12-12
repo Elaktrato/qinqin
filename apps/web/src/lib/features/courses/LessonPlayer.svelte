@@ -33,7 +33,18 @@
 	import { lessonLabel, roadmap, titleText } from './roadmap';
 	import { courseHref, type CourseRoute } from './route';
 	import { FlowRun } from './run.svelte';
-	import { buildSectionExam, buildUnitTest, decide, judge, placementNext, reviewOf, wordsToLoad, type GapItem, type PlacementStep, type Review } from './tests';
+	import {
+		buildSectionExam,
+		buildUnitTest,
+		decide,
+		judge,
+		placementNext,
+		reviewOf,
+		wordsToLoad,
+		type GapItem,
+		type PlacementStep,
+		type Review
+	} from './tests';
 	import PlayerResult from './PlayerResult.svelte';
 	import WordCard from './WordCard.svelte';
 
@@ -58,7 +69,14 @@
 	let cards = false;
 	let passPercent = $state(0);
 	let grammarScore = $state<{ score: number; total: number } | null>(null);
-	let summary = $state<{ score: number; total: number; passed: boolean | null; added: number; error: string; skipped: boolean } | null>(null);
+	let summary = $state<{
+		score: number;
+		total: number;
+		passed: boolean | null;
+		added: number;
+		error: string;
+		skipped: boolean;
+	} | null>(null);
 	// A test's questions, its grammar items, what to review, and placement's next step (#224).
 	let testSteps = $state.raw<Step[]>([]);
 	let grammarItems = $state.raw<Map<string, GapItem[]>>(new Map());
@@ -103,7 +121,10 @@
 		}
 		const units = course.sections.flatMap((s) => s.units);
 		// This workspace's glosses, under its dictionary settings as they are now.
-		const glosses = courseGlosses(session.caches.courses, session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId });
+		const glosses = courseGlosses(
+			session.caches.courses,
+			session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId }
+		);
 		const met = new Set(state.met);
 		const seed = `${route.course}:${Date.now()}`;
 		// The voice the course view found (AI voice or device voice, shown.ts).
@@ -112,35 +133,62 @@
 		attempt += 1;
 		if (route.view !== 'lesson') {
 			const history = view.history;
-			const index = history === null ? EMPTY_KNOWN_INDEX : courseKnownIndex(history, contextForData(session.zone, history, view.workspaceId).clock);
+			const index =
+				history === null
+					? EMPTY_KNOWN_INDEX
+					: courseKnownIndex(history, contextForData(session.zone, history, view.workspaceId).clock);
 			const unit = route.view === 'test' ? (units.find((u) => u.id === route.unit) ?? null) : null;
-			const section = route.view === 'test' ? null : (course.sections.find((s) => s.id === route.section) ?? null);
+			const section =
+				route.view === 'test' ? null : (course.sections.find((s) => s.id === route.section) ?? null);
 			if (unit === null && section === null) return void (status = 'gone');
 			const testSeed = `${seed}:${attempt}`;
 			// A test whose words or grammar could not load (offline, a server error) is not one with nothing to ask
 			// (Ruling 9): it neither passes nor records anything; the learner can try again.
 			const report = { failed: false };
-			const points = (unit ? [unit] : section!.units).flatMap((u) => u.lessons.flatMap((l) => (l.kind === 'grammar' && l.available ? [l.point] : [])));
+			const points = (unit ? [unit] : section!.units).flatMap((u) =>
+				u.lessons.flatMap((l) => (l.kind === 'grammar' && l.available ? [l.point] : []))
+			);
 			// The words and the grammar items load side by side.
 			[info, grammarItems] = await Promise.all([
-				loadWordInfo(wordsToLoad(course, unit ? { unit: unit.id } : { section: section!.id }, index, testSeed), undefined, report, glosses),
+				loadWordInfo(
+					wordsToLoad(course, unit ? { unit: unit.id } : { section: section!.id }, index, testSeed),
+					undefined,
+					report,
+					glosses
+				),
 				loadGrammarItems(points, undefined, report)
 			]);
-			const input = { course, info, index, voice, readingShown: (r: string) => roman.showsText(r, course.language), grammar: grammarItems, seed: testSeed };
-			const flow = unit ? buildUnitTest({ ...input, unit: unit.id })! : buildSectionExam({ ...input, section: section!.id })!;
+			const input = {
+				course,
+				info,
+				index,
+				voice,
+				readingShown: (r: string) => roman.showsText(r, course.language),
+				grammar: grammarItems,
+				seed: testSeed
+			};
+			const flow = unit
+				? buildUnitTest({ ...input, unit: unit.id })!
+				: buildSectionExam({ ...input, section: section!.id })!;
 			steps = flow.steps;
 			testSteps = flow.steps;
 			passPercent = flow.passPercent;
 			const title = unit
 				? t('courses.player.test', { unit: titleText(unit.title, getLanguage()) })
-				: t(route.view === 'placement' ? 'courses.player.placement' : 'courses.player.exam', { section: titleText(section!.title, getLanguage()) });
+				: t(route.view === 'placement' ? 'courses.player.placement' : 'courses.player.exam', {
+						section: titleText(section!.title, getLanguage())
+					});
 			found = { unit, lesson: null, title, locked: false };
 			if (report.failed) return void (status = 'unavailable');
 		} else {
 			const unit = units.find((u) => u.id === route.unit);
-			if (!unit) return void (view.filledLesson(route.unit, route.lesson) !== null ? await moveOn() : (status = 'gone'));
+			if (!unit)
+				return void (view.filledLesson(route.unit, route.lesson) !== null ? await moveOn() : (status = 'gone'));
 			const unitState = state.sections.flatMap((s) => s.units).find((u) => u.id === unit.id)!;
-			const lesson = unit.lessons.find((l) => l.id === route.lesson) ?? unitState.catchUp.find((c) => c.id === route.lesson) ?? null;
+			const lesson =
+				unit.lessons.find((l) => l.id === route.lesson) ??
+				unitState.catchUp.find((c) => c.id === route.lesson) ??
+				null;
 			if (lesson === null) {
 				// A lesson the server filled that this device leaves out: on to the next step (#488).
 				if (view.filledLesson(unit.id, route.lesson) !== null) return void (await moveOn());
@@ -152,7 +200,10 @@
 			// One read of the unit's words (a words lesson adds its own from other units) beside a script lesson's
 			// characters; glosses read this session are not asked for again.
 			const all = units.flatMap((u) => u.words);
-			const extra = lesson.kind === 'words' ? lesson.words.map((k) => all.find((w) => w.key === k)).filter((w) => w !== undefined) : [];
+			const extra =
+				lesson.kind === 'words'
+					? lesson.words.map((k) => all.find((w) => w.key === k)).filter((w) => w !== undefined)
+					: [];
 			[info, characters] = await Promise.all([
 				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses),
 				lesson.kind === 'script' ? loadCharacterInfo(course.language, lesson.characters) : characters
@@ -163,14 +214,25 @@
 			steps = flow.steps;
 			words = flow.words;
 			cards = flow.cards;
-			void recordCourseEvent(session, courseEvent(view.workspaceId, { kind: 'lesson-started', course: course.id, unit: unit.id, lesson: lesson.id })).catch(() => undefined);
+			void recordCourseEvent(
+				session,
+				courseEvent(view.workspaceId, {
+					kind: 'lesson-started',
+					course: course.id,
+					unit: unit.id,
+					lesson: lesson.id
+				})
+			).catch(() => undefined);
 		}
 		const total = steps.length;
 		planned = steps;
 		run = new FlowRun(steps, {
 			retry: route.view === 'lesson',
 			// A placement exam stops once decided (Ruling 14).
-			stopWhen: route.view === 'placement' ? (r) => decide(scoreOf(r).score, scoreOf(r).total, total, passPercent) !== null : undefined
+			stopWhen:
+				route.view === 'placement'
+					? (r) => decide(scoreOf(r).score, scoreOf(r).total, total, passPercent) !== null
+					: undefined
 		});
 		status = 'ready';
 		if (run.done) await finish();
@@ -221,7 +283,18 @@
 		try {
 			if (route.view === 'lesson' && found?.unit && found.lesson) {
 				// The lesson counts first (the outbox keeps it offline); its cards need the server.
-				await recordCourseEvent(session, courseEvent(view.workspaceId, { kind: 'lesson-finished', course: course.id, unit: found.unit.id, lesson: found.lesson.id, score, total, words }));
+				await recordCourseEvent(
+					session,
+					courseEvent(view.workspaceId, {
+						kind: 'lesson-finished',
+						course: course.id,
+						unit: found.unit.id,
+						lesson: found.lesson.id,
+						score,
+						total,
+						words
+					})
+				);
 				if (cards && words.length > 0) {
 					try {
 						const created = await addCourseCards(
@@ -244,15 +317,44 @@
 				const us = state.sections.flatMap((s) => s.units).find((u) => u.id === found!.unit!.id);
 				const early = us === undefined || us.lessons.some((l) => l.status !== 'done');
 				skipped = passed && early;
-				await recordCourseEvent(session, courseEvent(view.workspaceId, { kind: 'unit-test', course: course.id, unit: found.unit.id, score, total, passed, early }));
+				await recordCourseEvent(
+					session,
+					courseEvent(view.workspaceId, {
+						kind: 'unit-test',
+						course: course.id,
+						unit: found.unit.id,
+						score,
+						total,
+						passed,
+						early
+					})
+				);
 			} else if (route.view === 'exam' || route.view === 'placement') {
 				passed = judge(score, total, passPercent);
 				review = reviewOf(course, testSteps, results);
 				skipped = passed;
-				await recordCourseEvent(session, courseEvent(view.workspaceId, { kind: 'section-exam', course: course.id, section: route.section, score, total, passed }));
+				await recordCourseEvent(
+					session,
+					courseEvent(view.workspaceId, {
+						kind: 'section-exam',
+						course: course.id,
+						section: route.section,
+						score,
+						total,
+						passed
+					})
+				);
 				if (route.view === 'placement') {
 					placement = placementNext(course.sections, route.section, passed);
-					if ('place' in placement) await recordCourseEvent(session, courseEvent(view.workspaceId, { kind: 'placement', course: course.id, section: placement.place }));
+					if ('place' in placement)
+						await recordCourseEvent(
+							session,
+							courseEvent(view.workspaceId, {
+								kind: 'placement',
+								course: course.id,
+								section: placement.place
+							})
+						);
 				}
 			}
 			await view.reread();
@@ -281,7 +383,10 @@
 		if (!view || !course || saving) return;
 		saving = true;
 		try {
-			await recordCourseEvent(session, courseEvent(view.workspaceId, { kind: 'placement', course: course.id, section }));
+			await recordCourseEvent(
+				session,
+				courseEvent(view.workspaceId, { kind: 'placement', course: course.id, section })
+			);
 			await goto(back);
 		} catch (err) {
 			if (summary) summary = { ...summary, error: errorText(err, t('courses.summary.saveFailed')) };
@@ -291,7 +396,9 @@
 	}
 
 	const stoppedEarly = $derived(route.view === 'placement' && summary !== null && summary.total < testSteps.length);
-	const nextStep = $derived(view?.course && view.state && summary ? roadmap(view.course, view.state, getLanguage()).next : null);
+	const nextStep = $derived(
+		view?.course && view.state && summary ? roadmap(view.course, view.state, getLanguage()).next : null
+	);
 	const step = $derived(run?.step ?? null);
 	const isTest = $derived(route.view !== 'lesson');
 	const lang = $derived(studyLang(language) ?? language);
@@ -301,11 +408,14 @@
 		if (!course || !state) return new Set<number>();
 		const keys = new Set([...state.met]);
 		const ids = new Set(view?.history?.known ?? []);
-		for (const s of course.sections) for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
+		for (const s of course.sections)
+			for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
 		return ids;
 	});
 	const unitText = $derived(found?.unit?.text ?? null);
-	const showStart = $derived(route.view === 'lesson' && !begun && status === 'ready' && run !== null && summary === null);
+	const showStart = $derived(
+		route.view === 'lesson' && !begun && status === 'ready' && run !== null && summary === null
+	);
 	// The start page's content: where the lesson sits, its words or characters, its grammar point and its parts.
 	const opening = $derived.by(() => {
 		const unit = found?.unit;
@@ -335,13 +445,21 @@
 				<span class="test-title" aria-hidden="true">{found.title}</span>
 			{:else}
 				<div class="line">
-					<ProgressLine label={t('courses.player.progress')} value={Math.round((run?.progress ?? 0) * 100)} max={100} />
+					<ProgressLine
+						label={t('courses.player.progress')}
+						value={Math.round((run?.progress ?? 0) * 100)}
+						max={100}
+					/>
 				</div>
 			{/if}
 		</header>
 		{#if isTest && run && step}
 			<div class="test-line">
-				<ProgressLine label={t('courses.player.question', { n: run.position.n, of: run.position.of })} value={run.position.n - 1} max={run.position.of} />
+				<ProgressLine
+					label={t('courses.player.question', { n: run.position.n, of: run.position.of })}
+					value={run.position.n - 1}
+					max={run.position.of}
+				/>
 				<p class="meta">
 					{t('courses.player.question', { n: run.position.n, of: run.position.of })}{#if passPercent > 0}
 						· {t('courses.player.passWith', { percent: passPercent })}{/if}
@@ -374,7 +492,16 @@
 			<p>{t('courses.player.locked')}</p>
 			<Button href={back}>{t('courses.player.backToCourse')}</Button>
 		{:else if showStart && opening && found}
-			<LessonStart title={found.title} kicker={opening.kicker} {back} {language} words={opening.words} grammar={opening.grammar} parts={opening.parts} onstart={() => void begin()} />
+			<LessonStart
+				title={found.title}
+				kicker={opening.kicker}
+				{back}
+				{language}
+				words={opening.words}
+				grammar={opening.grammar}
+				parts={opening.parts}
+				onstart={() => void begin()}
+			/>
 		{:else if summary}
 			<PlayerResult
 				bind:heading={stepHeading}
@@ -390,7 +517,12 @@
 				{info}
 				grammar={grammarItems}
 				{words}
-				deck={summary.added > 0 && view?.course ? { href: `/flashcards/deck/${encodeURIComponent(courseDeckId(view.course.id))}`, name: titleText(view.course.title, getLanguage()) } : null}
+				deck={summary.added > 0 && view?.course
+					? {
+							href: `/flashcards/deck/${encodeURIComponent(courseDeckId(view.course.id))}`,
+							name: titleText(view.course.title, getLanguage())
+						}
+					: null}
 				next={nextStep}
 				{saving}
 				{back}
@@ -399,26 +531,47 @@
 			/>
 		{:else if run && step}
 			<h1 class="visually-hidden" tabindex="-1" bind:this={stepHeading}>{found?.title}</h1>
-			{#if route.view === 'placement' && run.progress === 0}<p class="intro">{t('courses.placement.intro')}</p>{/if}
+			{#if route.view === 'placement' && run.progress === 0}<p class="intro">
+					{t('courses.placement.intro')}
+				</p>{/if}
 			{#if step.kind === 'intro'}
 				{@const w = info.get(step.word)}
-				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.newWord')} />{:else}<p {lang}>{step.word}</p>{/if}
+				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.newWord')} />{:else}<p
+						{lang}
+					>
+						{step.word}
+					</p>{/if}
 			{:else if step.kind === 'character'}
-				{@const c = characters.get(step.char) ?? { key: step.char, form: step.char, reading: '', entryId: 0, gloss: null }}
+				{@const c = characters.get(step.char) ?? {
+					key: step.char,
+					form: step.char,
+					reading: '',
+					entryId: 0,
+					gloss: null
+				}}
 				<WordCard word={c} {language} {deviceVoice} heading={t('courses.player.newCharacter')} />
 			{:else if step.kind === 'scripts'}
 				<p>{t('courses.player.scripts')}</p>
 				<ul class="links">
-					{#each step.scripts as id (id)}<li><a href={scriptsHref({ view: 'overview', system: id })}>{systemLabel(id)}</a></li>{/each}
+					{#each step.scripts as id (id)}<li>
+							<a href={scriptsHref({ view: 'overview', system: id })}>{systemLabel(id)}</a>
+						</li>{/each}
 				</ul>
 			{:else if step.kind === 'say'}
 				{@const w = info.get(step.word)}
 				<p>{t('courses.player.say')}</p>
 				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.sayWord')} />{/if}
 			{:else if step.kind === 'reading'}
-				{#if unitText}<ReadingStep text={unitText} {language} {reached} />{:else}<p>{t('courses.player.noText')}</p>{/if}
+				{#if unitText}<ReadingStep text={unitText} {language} {reached} />{:else}<p>
+						{t('courses.player.noText')}
+					</p>{/if}
 			{:else if step.kind === 'grammar' && view}
-				<GrammarStep point={step.point} available={step.available} workspaceId={view.workspaceId} ondone={(s, n) => void grammarDone(s, n)} />
+				<GrammarStep
+					point={step.point}
+					available={step.available}
+					workspaceId={view.workspaceId}
+					ondone={(s, n) => void grammarDone(s, n)}
+				/>
 			{:else if step.kind === 'question'}
 				<ChoiceQuestion
 					question={step.question}
@@ -442,7 +595,13 @@
 	{#if status === 'ready' && !showStart && !summary}
 		<footer class="dock">
 			{#if run && step && step.kind !== 'grammar'}
-				<Button variant="primary" bind:element={continueButton} disabled={!run.canContinue || saving} busy={saving} onclick={() => void next()}>
+				<Button
+					variant="primary"
+					bind:element={continueButton}
+					disabled={!run.canContinue || saving}
+					busy={saving}
+					onclick={() => void next()}
+				>
 					{step.kind === 'say' ? t('courses.player.saidIt') : t('courses.player.continue')}
 				</Button>
 			{/if}

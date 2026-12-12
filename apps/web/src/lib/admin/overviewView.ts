@@ -1,6 +1,13 @@
 // The user overview's view logic (#315, docs/contracts/user-overview/): labels, sort options, the CSV export and the
 // 30-day chart. Numbers only; components stay thin.
-import type { AdminSort, GroupSort, OverviewActivity, OverviewDetail, OverviewSecurity, OverviewUser } from '#lib/api/overview.ts';
+import type {
+	AdminSort,
+	GroupSort,
+	OverviewActivity,
+	OverviewDetail,
+	OverviewSecurity,
+	OverviewUser
+} from '#lib/api/overview.ts';
 import { t } from '#lib/i18n/index.ts';
 import { formatDay, formatNumber, formatList } from '#lib/i18n/format.ts';
 
@@ -11,7 +18,16 @@ export const INACTIVE_CHOICES = [7, 14, 30, 90] as const;
 export const PAGE_SIZE = 50;
 export const EXPORT_PAGE_SIZE = 200;
 
-export const ADMIN_SORTS: readonly AdminSort[] = ['username', 'daysSinceActive', 'reviews7', 'reviews30', 'createdAt', 'storage', 'lastSignInAt', 'lastSeenAt'];
+export const ADMIN_SORTS: readonly AdminSort[] = [
+	'username',
+	'daysSinceActive',
+	'reviews7',
+	'reviews30',
+	'createdAt',
+	'storage',
+	'lastSignInAt',
+	'lastSeenAt'
+];
 export const GROUP_SORTS: readonly GroupSort[] = ['username', 'daysSinceActive', 'reviews7', 'reviews30', 'joinedAt'];
 
 const SORT_LABELS: Readonly<Record<AdminSort | GroupSort, () => string>> = {
@@ -35,7 +51,10 @@ export function sortOptions(sorts: readonly (AdminSort | GroupSort)[]): { value:
 export function inactiveOptions(): { value: string; label: string }[] {
 	return [
 		{ value: '', label: t('admin.overview.filter.everyone') },
-		...INACTIVE_CHOICES.map((n) => ({ value: String(n), label: t('admin.overview.filter.inactiveFor', { count: n }) }))
+		...INACTIVE_CHOICES.map((n) => ({
+			value: String(n),
+			label: t('admin.overview.filter.inactiveFor', { count: n })
+		}))
 	];
 }
 
@@ -138,7 +157,9 @@ export function csvFileName(now: Date): string {
 }
 
 /** allPages fetches every page of a paged answer (the export). */
-export async function allPages<T>(page: (offset: number, limit: number) => Promise<{ total: number; rows: T[] }>): Promise<T[]> {
+export async function allPages<T>(
+	page: (offset: number, limit: number) => Promise<{ total: number; rows: T[] }>
+): Promise<T[]> {
 	const out: T[] = [];
 	for (;;) {
 		const p = await page(out.length, EXPORT_PAGE_SIZE);

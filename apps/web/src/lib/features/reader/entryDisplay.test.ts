@@ -99,7 +99,11 @@ describe('readingLine', () => {
 
 	it('leaves out a hidden romanisation (#284), the untyped fallback included', () => {
 		const hidden = (type: string) => type !== 'pinyin' && type !== 'romaji';
-		const r = result({ term: '行', reading: 'xíng', readings: [{ type: 'pinyin', value: 'xíng', plain: 'xing2' }] });
+		const r = result({
+			term: '行',
+			reading: 'xíng',
+			readings: [{ type: 'pinyin', value: 'xíng', plain: 'xing2' }]
+		});
 		expect(readingLine(r, 'zh', hidden)).toBe('');
 		expect(readingLine(result({ term: '学', reading: 'xué' }), 'zh', hidden)).toBe('');
 		const both = result({
@@ -171,7 +175,11 @@ describe('shownSenses', () => {
 	it('orders by the sense display rule: slang and vulgar units last, folded and marked (#345)', () => {
 		const r = result({
 			senses: [
-				sense({ dictionaryName: 'CC-CEDICT', glosses: ['fowl', 'chicken', '(slang) prostitute'], xrefs: ['雞'] }),
+				sense({
+					dictionaryName: 'CC-CEDICT',
+					glosses: ['fowl', 'chicken', '(slang) prostitute'],
+					xrefs: ['雞']
+				}),
 				sense({ dictionaryName: 'CC-CEDICT', glosses: ['variant of 雞|鸡[ji1]'] })
 			]
 		});
@@ -188,7 +196,12 @@ describe('shownSenses with a short sense (#373, #503)', () => {
 		senses: [
 			sense({ glosses: ['to meet', 'to encounter'] }),
 			sense({ glosses: ['to have (an accident)'] }),
-			sense({ dictionaryId: 2, dictionaryName: 'Short meanings', tags: ['short', 'reading:あう'], glosses: ['to meet'] })
+			sense({
+				dictionaryId: 2,
+				dictionaryName: 'Short meanings',
+				tags: ['short', 'reading:あう'],
+				glosses: ['to meet']
+			})
 		]
 	});
 
@@ -227,7 +240,12 @@ describe('shownSenses: the dictionary order wins (#503)', () => {
 	});
 
 	it('lists every unit in the order, a minor unit inside its own dictionary', () => {
-		expect(shownSenses(r).map((s) => s.glosses[0])).toEqual(['心がひかれること。', 'liked', 'old meaning', 'likeable']);
+		expect(shownSenses(r).map((s) => s.glosses[0])).toEqual([
+			'心がひかれること。',
+			'liked',
+			'old meaning',
+			'likeable'
+		]);
 	});
 
 	it('shows only the top dictionary before "more"', () => {
@@ -279,7 +297,9 @@ describe('senseChips', () => {
 	});
 
 	it('leaves out the tags a mark chip says (#345)', () => {
-		expect(senseChips(sense({ pos: ['n'], tags: ['sl', 'uk', 'derog', 'vulg', 'net-sl', 'm-sl', 'arch'] }))).toEqual(['n', 'arch']);
+		expect(
+			senseChips(sense({ pos: ['n'], tags: ['sl', 'uk', 'derog', 'vulg', 'net-sl', 'm-sl', 'arch'] }))
+		).toEqual(['n', 'arch']);
 	});
 });
 
@@ -316,12 +336,21 @@ describe('moreLabel', () => {
 
 describe('levelChips (#102)', () => {
 	it('one chip per scheme, in result order, none for []', () => {
-		const r = { levels: [{ scheme: 'HSK', level: '3' }, { scheme: 'TOCFL', level: 'B1' }] } as LookupResult;
+		const r = {
+			levels: [
+				{ scheme: 'HSK', level: '3' },
+				{ scheme: 'TOCFL', level: 'B1' }
+			]
+		} as LookupResult;
 		expect(levelChips(r)).toEqual(['HSK 3', 'TOCFL B1']);
 		expect(levelChips({ levels: [] } as unknown as LookupResult)).toEqual([]);
 		// A level named with its scheme's word (the bundled "HSK 3.0 (words)" has levels "HSK 1"…) is not repeated.
-		expect(levelChips({ levels: [{ scheme: 'HSK 3.0 (words)', level: 'HSK 6' }] } as LookupResult)).toEqual(['HSK 6']);
-		expect(levelChips({ levels: [{ scheme: 'JLPT kanji', level: 'N3' }] } as LookupResult)).toEqual(['JLPT kanji N3']);
+		expect(levelChips({ levels: [{ scheme: 'HSK 3.0 (words)', level: 'HSK 6' }] } as LookupResult)).toEqual([
+			'HSK 6'
+		]);
+		expect(levelChips({ levels: [{ scheme: 'JLPT kanji', level: 'N3' }] } as LookupResult)).toEqual([
+			'JLPT kanji N3'
+		]);
 		// An older server sends no levels.
 		expect(levelChips({} as LookupResult)).toEqual([]);
 	});

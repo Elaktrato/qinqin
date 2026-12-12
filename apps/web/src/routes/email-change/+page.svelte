@@ -65,9 +65,13 @@
 	{:else if loaded}
 		<p>{t('account.emailChange.intro')}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<Button variant="primary" wide busy={busy} onclick={() => answer('confirm')}>{t('account.emailChange.agree')}</Button>
+		<Button variant="primary" wide {busy} onclick={() => answer('confirm')}>
+			{t('account.emailChange.agree')}
+		</Button>
 		<div class="out">
-			<Button variant="plain" tone="danger" disabled={busy} onclick={() => answer('cancel')}>{t('account.emailChange.cancel')}</Button>
+			<Button variant="plain" tone="danger" disabled={busy} onclick={() => answer('cancel')}>
+				{t('account.emailChange.cancel')}
+			</Button>
 		</div>
 	{/if}
 </AuthScreen>

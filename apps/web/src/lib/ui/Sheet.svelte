@@ -182,8 +182,10 @@
 					dragging = false;
 					start = null;
 					dragY = 0;
-				}}><i></i></span
+				}}
 			>
+				<i></i>
+			</span>
 			<IconButton label={t('common.action.close')} icon="close" placement="start" onclick={dismiss} />
 		</div>
 		<div class="body" role="presentation" onpointerdown={(e) => down(e, false)} onpointerup={up}>

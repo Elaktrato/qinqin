@@ -13,7 +13,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, test, type Learner } from '../support/fixtures';
-import { PHONE, expectNoSidewaysScroll, expectNoWrappedActions, sidewaysOverflow, wrappedActions } from '../support/layout';
+import {
+	PHONE,
+	expectNoSidewaysScroll,
+	expectNoWrappedActions,
+	sidewaysOverflow,
+	wrappedActions
+} from '../support/layout';
 import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid, signInPage } from '../support/api';
 import { interfaceLang, msg, msgPattern, startButton } from '../support/messages';
@@ -25,9 +31,61 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 test.describe.configure({ timeout: 120_000 });
 
 /** The learner's Settings screens (lib/settings/tabs.ts SETTINGS_SCREENS; Admin is the administrator's; the dictionary page needs an id). */
-const LEARNER_TABS = ['account', 'password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'privacy', 'study', 'known', 'timeoff', 'scheduling', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'access', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
+const LEARNER_TABS = [
+	'account',
+	'password',
+	'twostep',
+	'tokens',
+	'signin',
+	'files',
+	'yourdata',
+	'privacy',
+	'study',
+	'known',
+	'timeoff',
+	'scheduling',
+	'studymore',
+	'display',
+	'aids',
+	'sound',
+	'features',
+	'ai',
+	'appearance',
+	'access',
+	'layout',
+	'notifications',
+	'keyboard',
+	'workspaces',
+	'data',
+	'dictionary-add',
+	'about'
+];
 /** The admin area's pages (ADMIN_SECTIONS in lib/admin/sections.ts, #367; '' is the home; user needs an id). */
-const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai', 'speech'];
+const ADMIN_SECTIONS = [
+	'',
+	'dashboard',
+	'audit',
+	'users',
+	'user-new',
+	'overview',
+	'roles',
+	'groups',
+	'signups',
+	'security',
+	'signin',
+	'email',
+	'backup',
+	'updates',
+	'health',
+	'defaults',
+	'storage',
+	'reports',
+	'announcements',
+	'inactivity',
+	'languages',
+	'ai',
+	'speech'
+];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -95,7 +153,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			'/flashcards/anki',
 			'/study',
 			'/study/scheduling',
-			'/study/advanced',
+			'/study/advanced'
 		]
 	],
 	[
@@ -114,19 +172,12 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			`/entry/${entry}`,
 			// Your dictionary correction suggestions (#333).
 			'/corrections',
-			'/lookups',
+			'/lookups'
 		]
 	],
 	[
 		'journal, grammar, notebook and plan',
-		() => [
-			'/journal',
-			'/grammar',
-			'/grammar/review',
-			'/notebook',
-			'/notebook/practise',
-			'/plan',
-		]
+		() => ['/journal', '/grammar', '/grammar/review', '/notebook', '/notebook/practise', '/plan']
 	],
 	[
 		'Community, profiles and the inbox',
@@ -148,7 +199,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			'/challenges',
 			'/shared-journal',
 			'/announcements',
-			'/assignments',
+			'/assignments'
 		]
 	],
 	[
@@ -161,7 +212,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			'/practice/counters',
 			'/practice/counter-readings',
 			'/practice/look-alikes',
-			'/practice/translation/new',
+			'/practice/translation/new'
 		]
 	],
 	[
@@ -179,7 +230,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			'/courses/play/e2e-zh-course/first/test',
 			'/courses/play/e2e-zh-course/section/level-1/exam',
 			'/courses/play/e2e-zh-course/section/level-1/placement',
-			'/sources',
+			'/sources'
 		]
 	],
 	[
@@ -200,7 +251,10 @@ for (const [name, pagesOf] of MAIN_PAGE_GROUPS) {
 	});
 }
 
-test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({ page, learner }) => {
+test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({
+	page,
+	learner
+}) => {
 	const ws = learner.workspaces.ja;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	const long = '長い長い長い文章'.repeat(20);
@@ -218,17 +272,26 @@ test('the search in your own texts fits a 360 px phone: a long title, a long sni
 	await expectNoSidewaysScroll(page, `${path} own results`);
 });
 
-test('a character origin fits a 360 px phone: a long gloss and a long word in its text (#230)', async ({ page, learner }) => {
+test('a character origin fits a 360 px phone: a long gloss and a long word in its text (#230)', async ({
+	page,
+	learner
+}) => {
 	const id = await learner.entryId('zh', '好');
 	const path = `/entry/${id}`;
 	await check(page, path);
 	const origin = page.getByTestId('origin');
 	await expect(origin).toBeVisible();
-	await expect(origin.getByRole('link', { name: 'Wiktionary' })).toHaveAttribute('href', 'https://en.wiktionary.org/wiki/%E5%A5%BD#Chinese');
+	await expect(origin.getByRole('link', { name: 'Wiktionary' })).toHaveAttribute(
+		'href',
+		'https://en.wiktionary.org/wiki/%E5%A5%BD#Chinese'
+	);
 	await expectNoSidewaysScroll(page, `${path} origin`);
 });
 
-test('the readings table in the entry header fits a 360 px phone: a character\'s on row and a word\'s pinyin row', async ({ page, learner }) => {
+test("the readings table in the entry header fits a 360 px phone: a character's on row and a word's pinyin row", async ({
+	page,
+	learner
+}) => {
 	// One row per reading type, the label once in its row header (owner request 2026-12-08).
 	const table = () => page.getByRole('table', { name: msg('entry.readings.title'), exact: true });
 	const kanji = `/entry/${await learner.entryId('ja', '学')}`;
@@ -260,7 +323,10 @@ test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner })
 	for (const path of ['/practice', '/practice/tone-pairs', '/practice/tone-pairs/weakest']) await check(page, path);
 });
 
-test('the text import fits a 360 px phone: each tab, the confirm step with a long title, the imported line (#69)', async ({ page, learner }) => {
+test('the text import fits a 360 px phone: each tab, the confirm step with a long title, the imported line (#69)', async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	await open(page, '/reader/import');
 	for (const tab of ['reader.import.tab.file', 'reader.import.tab.url', 'reader.import.tab.paste']) {
@@ -268,7 +334,9 @@ test('the text import fits a 360 px phone: each tab, the confirm step with a lon
 		await expectNoSidewaysScroll(page, `/reader/import ${tab}`);
 	}
 	const long = 'とても長い題名の最初の行'.repeat(12);
-	await page.getByLabel(msg('reader.import.textLabel'), { exact: true }).fill(`${long}\n第一章\n水を飲みます。\n第二章\n本を読みます。`);
+	await page
+		.getByLabel(msg('reader.import.textLabel'), { exact: true })
+		.fill(`${long}\n第一章\n水を飲みます。\n第二章\n本を読みます。`);
 	await page.getByRole('button', { name: msg('reader.import.next') }).click();
 	const confirm = page.getByRole('region', { name: msg('reader.import.confirmHeading') });
 	await expect(confirm.getByRole('button', { name: msg('reader.import.import') })).toBeVisible();
@@ -278,7 +346,10 @@ test('the text import fits a 360 px phone: each tab, the confirm step with a lon
 	await expectNoSidewaysScroll(page, '/reader/import imported');
 });
 
-test('Home and the roadmap with a course fit a 360 px phone: the start card, the widget, the graduation guide (#225)', async ({ page, learner }) => {
+test('Home and the roadmap with a course fit a 360 px phone: the start card, the widget, the graduation guide (#225)', async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	// A fresh Chinese workspace: the start card and the widget.
 	await check(page, '/');
@@ -293,7 +364,14 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 				device: 'web',
 				ts: new Date().toISOString(),
 				type: 'course',
-				payload: { kind: 'section-exam', course: 'e2e-zh-course', section: 'level-2', score: 3, total: 3, passed: true }
+				payload: {
+					kind: 'section-exam',
+					course: 'e2e-zh-course',
+					section: 'level-2',
+					score: 3,
+					total: 3,
+					passed: true
+				}
 			}
 		]
 	});
@@ -304,7 +382,7 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 });
 
 // The activity widget is a Home widget (lib/stats/manifest.ts, surfaces: home); Progress has no heatmap.
-test('the activity widget\'s types are one row that scrolls sideways on Home (#487)', async ({ page, learner }) => {
+test("the activity widget's types are one row that scrolls sideways on Home (#487)", async ({ page, learner }) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 }]);
 	for (const path of ['/']) {
 		await test.step(path, async () => {
@@ -317,7 +395,11 @@ test('the activity widget\'s types are one row that scrolls sideways on Home (#4
 			expect(tops.length).toBeGreaterThan(5);
 			expect(new Set(tops).size, `${path}: the types wrap onto ${new Set(tops).size} lines`).toBe(1);
 			// The row is wider than the phone and scrolls inside itself; the page does not.
-			const row = await bar.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, overflow: getComputedStyle(el).overflowX }));
+			const row = await bar.evaluate((el) => ({
+				scroll: el.scrollWidth,
+				client: el.clientWidth,
+				overflow: getComputedStyle(el).overflowX
+			}));
 			expect(row.scroll).toBeGreaterThan(row.client);
 			expect(row.overflow).toBe('auto');
 			await expect(bar).toHaveAttribute('data-more-right', '');
@@ -325,9 +407,17 @@ test('the activity widget\'s types are one row that scrolls sideways on Home (#4
 			const fade = () =>
 				bar.evaluate((el) => {
 					const style = getComputedStyle(el);
-					return { left: style.getPropertyValue('--fade-left').trim(), right: style.getPropertyValue('--fade-right').trim(), mask: style.maskImage };
+					return {
+						left: style.getPropertyValue('--fade-left').trim(),
+						right: style.getPropertyValue('--fade-right').trim(),
+						mask: style.maskImage
+					};
 				});
-			expect(await fade()).toEqual({ left: '0px', right: expect.stringMatching(/rem/), mask: expect.stringContaining('linear-gradient') });
+			expect(await fade()).toEqual({
+				left: '0px',
+				right: expect.stringMatching(/rem/),
+				mask: expect.stringContaining('linear-gradient')
+			});
 			await expectNoSidewaysScroll(page, path);
 			// One tab stop; End moves to the last type and brings it into view without scrolling the page.
 			await tabs.first().focus();
@@ -358,7 +448,14 @@ test('the mistake notebook with items fits a 360 px phone (#227)', async ({ page
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '你好', reviewedDaysAgo: 2 }]);
 	const entry = await learner.entryId('zh', '你好');
 	const now = Date.now();
-	const event = (n: number, type: string, payload: unknown) => ({ id: ulid(now - n), workspaceId: learner.workspaces.zh, device: 'web', ts: new Date(now - n).toISOString(), type, payload });
+	const event = (n: number, type: string, payload: unknown) => ({
+		id: ulid(now - n),
+		workspaceId: learner.workspaces.zh,
+		device: 'web',
+		ts: new Date(now - n).toISOString(),
+		type,
+		payload
+	});
 	await learner.api.post('/api/events/batch', {
 		events: [
 			event(3000, 'review', { cardId: `c-vocab-${entry}`, mode: 'vocab', grade: 1 }),
@@ -369,34 +466,63 @@ test('the mistake notebook with items fits a 360 px phone (#227)', async ({ page
 	for (const path of ['/notebook', '/notebook/practise']) await check(page, path);
 });
 
-test('a Read the sentence card and the entry page that makes one fit a 360 px phone (#184)', async ({ page, learner }) => {
+test('a Read the sentence card and the entry page that makes one fit a 360 px phone (#184)', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 }]);
 	const entry = await learner.entryId('ja', '水');
 	// A long own sentence with a long translation: the card and the editor wrap, never scroll sideways.
-	const own = await learner.api.post<{ id: number }>(`/api/entries/${entry}/sentences`, { hanzi: `私は毎朝${'冷たい'.repeat(12)}水を飲みます。` });
+	const own = await learner.api.post<{ id: number }>(`/api/entries/${entry}/sentences`, {
+		hanzi: `私は毎朝${'冷たい'.repeat(12)}水を飲みます。`
+	});
 	await learner.api.call('PUT', `/api/entries/${entry}/sentences/${own.id}/translation`, { translation: LONG });
 	const stamp = new Date().toISOString();
 	await learner.api.post('/api/sync/push', {
-		cards: [{ workspaceId: learner.workspaces.ja, id: `c-read-${entry}`, kind: 'read', entryId: entry, written: null, entryKind: null, sentenceId: own.id, skipKinds: [], deckIds: ['general'], createdAt: stamp, extra: {}, updatedAt: stamp, deletedAt: null }]
+		cards: [
+			{
+				workspaceId: learner.workspaces.ja,
+				id: `c-read-${entry}`,
+				kind: 'read',
+				entryId: entry,
+				written: null,
+				entryKind: null,
+				sentenceId: own.id,
+				skipKinds: [],
+				deckIds: ['general'],
+				createdAt: stamp,
+				extra: {},
+				updatedAt: stamp,
+				deletedAt: null
+			}
+		]
 	});
 	// A pull round ships rows of the second before it: wait until the card is in one (support/study.ts).
 	await expect
 		.poll(async () => {
-			const pulled = await learner.api.get<{ collections: { cards: { id: string }[] } }>(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`);
+			const pulled = await learner.api.get<{ collections: { cards: { id: string }[] } }>(
+				`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`
+			);
 			return pulled.collections.cards.some((c) => c.id === `c-read-${entry}`);
 		})
 		.toBe(true);
 	await check(page, `/entry/${entry}`);
 	await test.step('/study/session with a Read the sentence card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('button', { name: startButton() })
+			.click();
 		await page.getByRole('button', { name: msg('flashcards.read.showMeaning') }).click();
 		await expect(page.getByText(LONG)).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (Read the sentence, back)');
 	});
 });
 
-test('a listening card without a sound, its answer and the deck switches fit a 360 px phone (#135)', async ({ page, learner }) => {
+test('a listening card without a sound, its answer and the deck switches fit a 360 px phone (#135)', async ({
+	page,
+	learner
+}) => {
 	// The test browser has no voice and the server no audio pack: the card shows its longest state, the no-sound note.
 	await addCards(
 		learner,
@@ -410,7 +536,10 @@ test('a listening card without a sound, its answer and the deck switches fit a 3
 	await check(page, '/flashcards/deck/general/settings');
 	await test.step('/study/session with a listening card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('button', { name: startButton() })
+			.click();
 		await expect(page.getByRole('button', { name: msg('flashcards.listening.skip') })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (listening, no sound)');
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
@@ -433,7 +562,10 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 	);
 	await test.step('/study/session with a dictation card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('button', { name: startButton() })
+			.click();
 		const field = page.getByRole('textbox', { name: msg('flashcards.dictation.field') });
 		await expect(field).toBeVisible();
 		await expect(page.getByRole('button', { name: msg('flashcards.dictation.slower') })).toBeVisible();
@@ -450,7 +582,10 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 	});
 });
 
-test('a suspended word fits a 360 px phone: the entry page, the decks, the card browser, its export dialog and Back in a session (#302, #305, #141)', async ({ page, learner }) => {
+test('a suspended word fits a 360 px phone: the entry page, the decks, the card browser, its export dialog and Back in a session (#302, #305, #141)', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'vocab', written: '水' },
@@ -461,7 +596,8 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
 	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
 	await expectNoSidewaysScroll(page, `/entry/${entry} (suspended)`);
-	for (const path of ['/flashcards', '/flashcards/deck/general', `/flashcards/deck/general/word/${entry}`, '/stats']) await check(page, path);
+	for (const path of ['/flashcards', '/flashcards/deck/general', `/flashcards/deck/general/word/${entry}`, '/stats'])
+		await check(page, path);
 	await test.step('/flashcards/cards: the filter sheet, a selection with its bulk bar, the card panel', async () => {
 		await open(page, '/flashcards/cards');
 		await page.getByRole('button', { name: msg('flashcards.browse.filters'), exact: true }).click();
@@ -480,14 +616,21 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 		// The export dialog (#141) with the Anki choice and its notes.
 		await page.getByRole('button', { name: msg('flashcards.browse.export.open') }).click();
 		const exportDialog = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
-		await exportDialog.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.apkg').replace(/[().]/g, '\\$&')) }).click();
-		await exportDialog.getByRole('switch', { name: new RegExp(msg('flashcards.browse.export.scheduling')) }).click();
+		await exportDialog
+			.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.apkg').replace(/[().]/g, '\\$&')) })
+			.click();
+		await exportDialog
+			.getByRole('switch', { name: new RegExp(msg('flashcards.browse.export.scheduling')) })
+			.click();
 		await expectNoSidewaysScroll(page, '/flashcards/cards (export dialog)');
 		await page.keyboard.press('Escape');
 	});
 	await test.step('/study/session with the card menu, Suspend and Back on a suspended card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('button', { name: startButton() })
+			.click();
 		await page.getByRole('button', { name: msg('study.menu.open') }).click();
 		await expectNoSidewaysScroll(page, '/study/session (the card menu)');
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.menu.suspend')}`) }).click();
@@ -498,7 +641,10 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	});
 });
 
-test('a new leech fits a 360 px phone: the note in the session, the summary, the Leeches view and its settings (#66)', async ({ page, learner }) => {
+test('a new leech fits a 360 px phone: the note in the session, the summary, the Leeches view and its settings (#66)', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
 	const ws = learner.workspaces.ja;
 	const id = `c-vocab-${await learner.entryId('ja', '水')}`;
@@ -506,12 +652,22 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 	const start = Date.now() - 30 * 86_400_000;
 	const events = Array.from({ length: 8 }, (_, i) => {
 		const ts = start + i * 86_400_000;
-		return { id: ulid(ts), workspaceId: ws, device: 'e2e', ts: new Date(ts).toISOString(), type: 'review', payload: { cardId: id, mode: 'vocab', grade: i === 0 ? 3 : 1 } };
+		return {
+			id: ulid(ts),
+			workspaceId: ws,
+			device: 'e2e',
+			ts: new Date(ts).toISOString(),
+			type: 'review',
+			payload: { cardId: id, mode: 'vocab', grade: i === 0 ? 3 : 1 }
+		};
 	});
 	await learner.api.post('/api/sync/push', { events });
 	await test.step('/study/session: the leech note, then the summary', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('button', { name: startButton() })
+			.click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
 		await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
@@ -526,14 +682,16 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 		// The card row was rewritten this second: a pull round ships it only once that second is over (support/study.ts).
 		await expect
 			.poll(async () => {
-				const pulled = await learner.api.get<{ collections: { cards: { id: string; extra: { tags?: string[] } }[] } }>(
-					`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`
-				);
+				const pulled = await learner.api.get<{
+					collections: { cards: { id: string; extra: { tags?: string[] } }[] };
+				}>(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`);
 				return pulled.collections.cards.find((c) => c.id === id)?.extra.tags;
 			})
 			.toEqual(['leech']);
 		await open(page, '/flashcards/cards?leech=1');
-		await page.getByRole('button', { name: msg('flashcards.browse.filtersCount', { count: 1 }), exact: true }).click();
+		await page
+			.getByRole('button', { name: msg('flashcards.browse.filtersCount', { count: 1 }), exact: true })
+			.click();
 		await expect(page.getByRole('switch', { name: msg('flashcards.browse.filter.leech') })).toBeChecked();
 		await expectNoSidewaysScroll(page, '/flashcards/cards?leech=1 (filters)');
 		await page.keyboard.press('Escape');
@@ -586,12 +744,26 @@ test('the focus choices, a focus session and the entry on Home fit a 360 px phon
 	await expectNoSidewaysScroll(page, '/study/session (focus)');
 });
 
-test('the review forecast fits a 360 px phone: 90 days, a long deck name and the table open (#304)', async ({ page, learner }) => {
+test('the review forecast fits a 360 px phone: 90 days, a long deck name and the table open (#304)', async ({
+	page,
+	learner
+}) => {
 	// A deck whose name has no break opportunity, pushed first: the cards' pull wait below covers it too.
 	const stamp = new Date().toISOString();
 	const deckName = 'x'.repeat(60);
 	await learner.api.post('/api/sync/push', {
-		decks: [{ workspaceId: learner.workspaces.ja, id: ulid(Date.now()), name: deckName, createdAt: stamp, source: null, extra: {}, updatedAt: stamp, deletedAt: null }]
+		decks: [
+			{
+				workspaceId: learner.workspaces.ja,
+				id: ulid(Date.now()),
+				name: deckName,
+				createdAt: stamp,
+				source: null,
+				extra: {},
+				updatedAt: stamp,
+				deletedAt: null
+			}
+		]
 	});
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
@@ -601,7 +773,9 @@ test('the review forecast fits a 360 px phone: 90 days, a long deck name and the
 	await open(page, '/stats/forecast');
 	const widget = page.getByRole('region', { name: msg('stats.tabs.forecast') });
 	await expect(widget.getByTestId('forecast-summary')).toBeVisible();
-	await expect(widget.getByRole('combobox', { name: msg('stats.forecast.deck') }).locator('option', { hasText: deckName })).toBeAttached();
+	await expect(
+		widget.getByRole('combobox', { name: msg('stats.forecast.deck') }).locator('option', { hasText: deckName })
+	).toBeAttached();
 	await widget.getByRole('radio', { name: msg('stats.forecast.rangeDays', { count: 90 }) }).check();
 	await expect(widget.locator('.column')).toHaveCount(90);
 	await widget.getByText(msg('stats.forecast.showTable')).click();
@@ -609,20 +783,46 @@ test('the review forecast fits a 360 px phone: 90 days, a long deck name and the
 	await expectNoSidewaysScroll(page, '/stats/forecast (90 days, table open)');
 });
 
-test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({ page, learner }) => {
+test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
 	const ws = learner.workspaces.ja;
 	const id = ulid(Date.now());
-	await learner.api.call('PUT', `/api/journal/entries/${id}?workspace=${ws}`, { date: '2026-11-28', title: '', text: `私は${LONG}学校に行きました。`, source: 'typed' });
+	await learner.api.call('PUT', `/api/journal/entries/${id}?workspace=${ws}`, {
+		date: '2026-11-28',
+		title: '',
+		text: `私は${LONG}学校に行きました。`,
+		source: 'typed'
+	});
 	await learner.api.post('/api/journal/review', { workspaceId: ws, entryId: id });
 	// A long question and the whole-review thread: the threads wrap, never scroll sideways.
-	await learner.api.post(`/api/journal/entries/${id}/followups/ask?workspace=${ws}`, { annotationId: 'a1', text: `Why? ${LONG}`, turnId: 'pw1' });
-	await learner.api.post(`/api/journal/entries/${id}/followups/ask?workspace=${ws}`, { annotationId: '', text: LONG, turnId: 'pw2' });
-	const c = await learner.api.post<{ id: string }>(`/api/journal/conversations?workspace=${ws}`, { topic: '学校', level: 'beginner' });
+	await learner.api.post(`/api/journal/entries/${id}/followups/ask?workspace=${ws}`, {
+		annotationId: 'a1',
+		text: `Why? ${LONG}`,
+		turnId: 'pw1'
+	});
+	await learner.api.post(`/api/journal/entries/${id}/followups/ask?workspace=${ws}`, {
+		annotationId: '',
+		text: LONG,
+		turnId: 'pw2'
+	});
+	const c = await learner.api.post<{ id: string }>(`/api/journal/conversations?workspace=${ws}`, {
+		topic: '学校',
+		level: 'beginner'
+	});
 	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, { text: '', turnId: 'pw3' });
-	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, { text: '私は学校に行きました。', turnId: 'pw4' });
-	await learner.api.post(`/api/journal/conversations/${c.id}/followups/ask?workspace=${ws}`, { annotationId: 'm2a1', text: LONG, turnId: 'pw5' });
+	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, {
+		text: '私は学校に行きました。',
+		turnId: 'pw4'
+	});
+	await learner.api.post(`/api/journal/conversations/${c.id}/followups/ask?workspace=${ws}`, {
+		annotationId: 'm2a1',
+		text: LONG,
+		turnId: 'pw5'
+	});
 	await test.step(`/journal/e/${id} with follow-ups`, async () => {
 		await page.goto(`/journal/e/${id}`);
 		await expect(page.getByRole('group', { name: msg('journal.followup.reviewHeading') })).toBeVisible();
@@ -634,17 +834,27 @@ test('a reviewed journal entry and a conversation with follow-up questions fit a
 	await check(page, `/journal/talk/${c.id}`);
 });
 
-test('the journal photo import with the vertical Japanese choice fits a 360 px phone (#152)', async ({ page, learner }) => {
+test('the journal photo import with the vertical Japanese choice fits a 360 px phone (#152)', async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	// The e2e server may or may not find a Tesseract with jpn_vert: the choice is stubbed as installed.
 	await page.route(/\/api\/journal\/capabilities\?/, async (route) => {
 		const response = await route.fetch();
 		const caps = (await response.json()) as { ocr: Record<string, unknown> };
-		await route.fulfill({ response, json: { ...caps, ocr: { ...caps.ocr, available: true, languageReady: true, verticalReady: true } } });
+		await route.fulfill({
+			response,
+			json: { ...caps, ocr: { ...caps.ocr, available: true, languageReady: true, verticalReady: true } }
+		});
 	});
 	await open(page, '/journal/photo');
-	const photo = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../../server/internal/journal/testdata/vertical-ja.jpg'));
-	await page.getByLabel(msg('journal.photo.choose')).setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
+	const photo = readFileSync(
+		join(dirname(fileURLToPath(import.meta.url)), '../../../../server/internal/journal/testdata/vertical-ja.jpg')
+	);
+	await page
+		.getByLabel(msg('journal.photo.choose'))
+		.setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
 	await page.getByRole('radio', { name: msg('journal.photo.engineOffline') }).click();
 	await expect(page.getByRole('switch', { name: msg('journal.photo.vertical') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/journal/photo (vertical Japanese choice)');
@@ -689,7 +899,17 @@ test('Server admin → Packs with a long pack, and every Admin section, fit a 36
 			...ready,
 			id,
 			url: `/api/packages/${id}/${ready!.revision}`,
-			sources: [{ type: 'dictionary', packId, name: 'Long', version: '1', license: 'CC-BY-4.0', attribution: '', notice: '' }]
+			sources: [
+				{
+					type: 'dictionary',
+					packId,
+					name: 'Long',
+					version: '1',
+					license: 'CC-BY-4.0',
+					attribution: '',
+					notice: ''
+				}
+			]
 		});
 		await route.fulfill({ response, json: catalogue });
 	});
@@ -700,14 +920,17 @@ test('Server admin → Packs with a long pack, and every Admin section, fit a 36
 		await expect(page.getByText(`lexicon.zh-${'x'.repeat(109)}`)).toBeVisible();
 		await expectNoSidewaysScroll(page, 'Server admin → Packs');
 	});
-	for (const section of ADMIN_SECTIONS) await check(page, section ? `/settings?tab=admin&section=${section}` : '/settings?tab=admin');
+	for (const section of ADMIN_SECTIONS)
+		await check(page, section ? `/settings?tab=admin&section=${section}` : '/settings?tab=admin');
 	await check(page, `/settings?tab=admin&section=user&id=${(await admin.get<{ id: number }>('/api/auth/me')).id}`);
 	// #316: the bulk dialog (counts, options, re-authentication) at phone width; nothing is applied.
 	await test.step('the sign-everyone-out dialog', async () => {
 		await open(page, '/settings?tab=admin&section=security');
 		await page.getByRole('button', { name: new RegExp(`^${msg('admin.bulk.everyone.open')}`) }).click();
 		const dialog = page.getByRole('dialog', { name: msg('admin.bulk.dialog.titleAll') });
-		await expect(dialog.getByRole('switch', { name: new RegExp(`^${msg('admin.bulk.option.requireChange')}`) })).toBeVisible();
+		await expect(
+			dialog.getByRole('switch', { name: new RegExp(`^${msg('admin.bulk.option.requireChange')}`) })
+		).toBeVisible();
 		await expectNoSidewaysScroll(page, 'the sign-everyone-out dialog');
 		await dialog.getByRole('button', { name: msg('common.action.cancel') }).click();
 	});
@@ -719,18 +942,37 @@ test('the group pages fit a 360 px phone: a long name and description (#313)', a
 		description: LONG
 	});
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
-	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
+	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, {
+		role: 'groupAdmin',
+		currentPassword: ADMIN.password
+	});
 	await check(page, '/groups');
 	await check(page, `/groups/${group.id}`);
 	// #364 part 2: the group's own pages.
-	for (const sub of ['admin', 'manage', 'invites', 'activity', 'feed', 'class', 'admin/announcements', 'admin/reports']) await check(page, `/groups/${group.id}/${sub}`);
+	for (const sub of [
+		'admin',
+		'manage',
+		'invites',
+		'activity',
+		'feed',
+		'class',
+		'admin/announcements',
+		'admin/reports'
+	])
+		await check(page, `/groups/${group.id}/${sub}`);
 });
 
-test('the Sign-ups section and its approve dialog fit a 360 px phone: a long name, address and group (#321)', async ({ page, admin }) => {
+test('the Sign-ups section and its approve dialog fit a 360 px phone: a long name, address and group (#321)', async ({
+	page,
+	admin
+}) => {
 	// The administrator's session instead of the learner's, before the first page loads.
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	const groupName = `${'g'.repeat(70)}${Date.now().toString(36)}`.slice(0, 80);
-	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: groupName, description: '' });
+	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', {
+		name: groupName,
+		description: ''
+	});
 	const username = 'u'.repeat(32);
 	// The queue answer is stubbed: real sign-ups from one address are throttled to 3 an hour.
 	await page.route('**/api/admin/registrations', (route) =>
@@ -755,7 +997,10 @@ test('the Sign-ups section and its approve dialog fit a 360 px phone: a long nam
 	await expect(page.getByRole('dialog')).toBeVisible();
 	await expectNoSidewaysScroll(page, 'Sign-ups → Approve');
 	await page.getByRole('button', { name: msg('common.action.cancel') }).click();
-	await admin.call('DELETE', `/api/admin/groups/${group.id}`, { confirm: groupName, currentPassword: ADMIN.password });
+	await admin.call('DELETE', `/api/admin/groups/${group.id}`, {
+		confirm: groupName,
+		currentPassword: ADMIN.password
+	});
 });
 
 test('an announcement banner with a long title and address fits a 360 px phone (#320)', async ({ page, admin }) => {
@@ -892,25 +1137,36 @@ test('a planted wrapped action fails the wrapped-action guard (#489)', async ({ 
 	await expectNoWrappedActions(page, 'a word wider than the screen');
 });
 
-test('a short action beside a long heading stays on one line: the character map\'s Change (#489)', async ({ page, learner }) => {
+test("a short action beside a long heading stays on one line: the character map's Change (#489)", async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	// The fixture's level list has a long name, so the map's heading fills its line (in Japanese: … · 1字中0字が定着以上).
-	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, { settings: { masteryMap: { grading: 'pack:e2e-zh-levels' } } });
+	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, {
+		settings: { masteryMap: { grading: 'pack:e2e-zh-levels' } }
+	});
 	await check(page, '/stats/characters');
 	await expect(page.getByRole('button', { name: msg('stats.map.change') })).toBeVisible();
 	await expect(page.getByRole('heading', { level: 2, name: /Chinese end-to-end test levels/ })).toBeVisible();
 	await expectNoWrappedActions(page, '/stats/characters with a long grading name');
 });
 
-test('the course path\'s step names break only between words, under each step (#489)', async ({ page, learner }) => {
+test("the course path's step names break only between words, under each step (#489)", async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await check(page, '/courses/e2e-zh-course');
 	const steps = page.locator('.stream-step');
 	await expect(steps.last().locator('.label')).toHaveText(msg('courses.stream.test'));
 	// The fixture's unit has no grammar lesson: every step name in turn on the step at the path's right edge (its
 	// third), where the room beside the step is smallest ("Gramma / tik" in German, from an owner's phone).
-	const names = ['grammar', 'listening', 'speaking', 'practice', 'reading', 'script'].map((kind) => msg(`courses.lesson.${kind}`));
-	names.push(msg('courses.lesson.words', { n: 12 }), msg('courses.lesson.catchUp', { n: 12 }), msg('courses.stream.test'));
+	const names = ['grammar', 'listening', 'speaking', 'practice', 'reading', 'script'].map((kind) =>
+		msg(`courses.lesson.${kind}`)
+	);
+	names.push(
+		msg('courses.lesson.words', { n: 12 }),
+		msg('courses.lesson.catchUp', { n: 12 }),
+		msg('courses.stream.test')
+	);
 	const right = steps.nth(2);
 	for (const name of names) {
 		await right.locator('.label').evaluate((el, text) => (el.textContent = text), name);
@@ -919,7 +1175,10 @@ test('the course path\'s step names break only between words, under each step (#
 		// The name is centred under its step.
 		const dot = (await right.locator('.dot').boundingBox())!;
 		const label = (await right.locator('.label').boundingBox())!;
-		expect(Math.abs(dot.x + dot.width / 2 - (label.x + label.width / 2)), `"${name}" centred under its step`).toBeLessThan(1);
+		expect(
+			Math.abs(dot.x + dot.width / 2 - (label.x + label.width / 2)),
+			`"${name}" centred under its step`
+		).toBeLessThan(1);
 	}
 });
 
@@ -952,14 +1211,24 @@ test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)
 				focus: 'できます',
 				distractors: ['あります', 'います'],
 				diagram: [
-					['この', 'modifier'], ['図書館', 'adverbial'], ['で', 'particle'], ['は', 'particle'], ['本', 'object'],
-					['を', 'particle'], ['十冊', 'adverbial'], ['借りる', 'predicate'], ['こと', 'object'], ['が', 'particle'],
+					['この', 'modifier'],
+					['図書館', 'adverbial'],
+					['で', 'particle'],
+					['は', 'particle'],
+					['本', 'object'],
+					['を', 'particle'],
+					['十冊', 'adverbial'],
+					['借りる', 'predicate'],
+					['こと', 'object'],
+					['が', 'particle'],
 					['できます', 'predicate']
 				].map(([text, role]) => ({ text, role }))
 			}
 		]
 	};
-	await page.route(/\/api\/grammar\/e2e-grammar\/wa$/, (route) => route.fulfill({ json: { pack, lesson, prev: '', next: '' } }));
+	await page.route(/\/api\/grammar\/e2e-grammar\/wa$/, (route) =>
+		route.fulfill({ json: { pack, lesson, prev: '', next: '' } })
+	);
 	const entry = await learner.entryId('ja', '学校');
 	for (const scheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
@@ -967,7 +1236,12 @@ test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)
 		const diagram = page.getByRole('list', { name: msg('study.aids.diagram.title') });
 		await expect(diagram.getByRole('listitem')).toHaveCount(11);
 		await page.getByRole('button', { name: msg('study.aids.diagram.showText') }).click();
-		await expect(page.getByText(`この — ${msg('study.aids.diagram.role.modifier')} · 図書館 — ${msg('study.aids.diagram.role.adverbial')}`, { exact: false })).toBeVisible();
+		await expect(
+			page.getByText(
+				`この — ${msg('study.aids.diagram.role.modifier')} · 図書館 — ${msg('study.aids.diagram.role.adverbial')}`,
+				{ exact: false }
+			)
+		).toBeVisible();
 		await expectNoSidewaysScroll(page, `/grammar/e2e-grammar/wa (${scheme}, as text)`);
 
 		// The word map of 学校: the compounds route answers 学生 for 学 (the fixture dictionary).
@@ -975,12 +1249,17 @@ test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)
 		const map = page.getByTestId('word-map');
 		await expect(map.getByRole('link', { name: /学生/ })).toBeVisible();
 		await map.getByRole('button', { name: msg('study.aids.wordMap.showText') }).click();
-		await expect(map.getByText(new RegExp('^' + msg('study.aids.wordMap.text.compounds', { char: '学', words: '学生' })))).toBeVisible();
+		await expect(
+			map.getByText(new RegExp('^' + msg('study.aids.wordMap.text.compounds', { char: '学', words: '学生' })))
+		).toBeVisible();
 		await expectNoSidewaysScroll(page, `/entry/${entry} (${scheme}, word map as text)`);
 	}
 });
 
-test('two grammar packs as one list per level, the topic filter and a lesson\'s topics fit a 360 px phone (OpenJLPT plan, Task B; #373)', async ({ page, learner }) => {
+test("two grammar packs as one list per level, the topic filter and a lesson's topics fit a 360 px phone (OpenJLPT plan, Task B; #373)", async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	// The suite installs no grammar pack: qinqin's own lessons and a second pack whose points name them (sameAs).
 	const credits = { version: '1', language: 'ja', notice: '' };
@@ -989,10 +1268,31 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 		{ id: 'n4', name: 'Level N4 · Everyday Japanese', schemeLevels: [] }
 	];
 	const ownLessons = [
-		{ id: 'n5-mashou', level: 'n5', title: 'ませんか, ましょう, ましょうか: inviting and offering', summary: 'V-ます stem + ましょう', examples: 6, tags: ['suggestion', 'invitation', 'politeness'] },
-		{ id: 'n4-deshou', level: 'n4', title: 'でしょう / だろう: probably, right?', summary: 'plain form + でしょう', examples: 6, tags: ['conjecture'] }
+		{
+			id: 'n5-mashou',
+			level: 'n5',
+			title: 'ませんか, ましょう, ましょうか: inviting and offering',
+			summary: 'V-ます stem + ましょう',
+			examples: 6,
+			tags: ['suggestion', 'invitation', 'politeness']
+		},
+		{
+			id: 'n4-deshou',
+			level: 'n4',
+			title: 'でしょう / だろう: probably, right?',
+			summary: 'plain form + でしょう',
+			examples: 6,
+			tags: ['conjecture']
+		}
 	];
-	const ownPack = { ...credits, packId: 'e2e-own', name: 'Japanese grammar (≈ JLPT levels)', license: 'CC-BY-4.0', attribution: 'qinqin tests', levels };
+	const ownPack = {
+		...credits,
+		packId: 'e2e-own',
+		name: 'Japanese grammar (≈ JLPT levels)',
+		license: 'CC-BY-4.0',
+		attribution: 'qinqin tests',
+		levels
+	};
 	const points = {
 		...credits,
 		packId: 'e2e-points',
@@ -1001,14 +1301,51 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 		attribution: `OpenJLPT contributors, CC BY-SA 4.0 ${LONG}`,
 		levels,
 		lessons: [
-			{ id: 'mashou', level: 'n5', title: '〜ましょう', summary: "let's (do)", examples: 3, sameAs: ['e2e-own:n5-mashou'] },
-			{ id: 'mashou-ka', level: 'n5', title: '〜ましょうか', summary: 'shall I ...?', examples: 3, sameAs: ['e2e-own:n5-mashou'] },
-			{ id: 'masen-ka', level: 'n5', title: '〜ませんか', summary: "won't you ...?", examples: 3, sameAs: ['e2e-own:n5-mashou'] },
-			{ id: 'deshou', level: 'n5', title: '〜でしょう', summary: 'probably; I think; ..., right?', examples: 3, sameAs: ['e2e-own:n4-deshou'] },
-			{ id: 'nakereba-naranai-nakute-wa-ikenai', level: 'n5', title: '〜なければならない / 〜なくてはいけない', summary: 'must; have to', examples: 3, tags: ['obligation', 'necessity'] }
+			{
+				id: 'mashou',
+				level: 'n5',
+				title: '〜ましょう',
+				summary: "let's (do)",
+				examples: 3,
+				sameAs: ['e2e-own:n5-mashou']
+			},
+			{
+				id: 'mashou-ka',
+				level: 'n5',
+				title: '〜ましょうか',
+				summary: 'shall I ...?',
+				examples: 3,
+				sameAs: ['e2e-own:n5-mashou']
+			},
+			{
+				id: 'masen-ka',
+				level: 'n5',
+				title: '〜ませんか',
+				summary: "won't you ...?",
+				examples: 3,
+				sameAs: ['e2e-own:n5-mashou']
+			},
+			{
+				id: 'deshou',
+				level: 'n5',
+				title: '〜でしょう',
+				summary: 'probably; I think; ..., right?',
+				examples: 3,
+				sameAs: ['e2e-own:n4-deshou']
+			},
+			{
+				id: 'nakereba-naranai-nakute-wa-ikenai',
+				level: 'n5',
+				title: '〜なければならない / 〜なくてはいけない',
+				summary: 'must; have to',
+				examples: 3,
+				tags: ['obligation', 'necessity']
+			}
 		]
 	};
-	await page.route(/\/api\/grammar(\?.*)?$/, (route) => route.fulfill({ json: [{ ...ownPack, lessons: ownLessons }, points] }));
+	await page.route(/\/api\/grammar(\?.*)?$/, (route) =>
+		route.fulfill({ json: [{ ...ownPack, lessons: ownLessons }, points] })
+	);
 	const lesson = {
 		id: 'n5-mashou',
 		level: 'n5',
@@ -1016,33 +1353,64 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 		summary: ownLessons[0].summary,
 		pattern: ['V-ます stem + ませんか', 'V-ます stem + ましょう'],
 		body: ['ましょう invites.'],
-		examples: [{ id: 'e1', text: '一緒に行きましょう。', reading: 'いっしょにいきましょう。', translation: "Let's go together.", focus: 'ましょう', distractors: ['ます', 'でしょう'] }]
+		examples: [
+			{
+				id: 'e1',
+				text: '一緒に行きましょう。',
+				reading: 'いっしょにいきましょう。',
+				translation: "Let's go together.",
+				focus: 'ましょう',
+				distractors: ['ます', 'でしょう']
+			}
+		]
 	};
-	const related = points.lessons.slice(0, 3).map((l) => ({ pack: points.packId, packName: points.name, lesson: l.id, level: 'n5', title: l.title }));
+	const related = points.lessons
+		.slice(0, 3)
+		.map((l) => ({ pack: points.packId, packName: points.name, lesson: l.id, level: 'n5', title: l.title }));
 	await page.route(/\/api\/grammar\/e2e-own\/n5-mashou$/, (route) =>
-		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related, tags: ownLessons[0].tags } })
+		route.fulfill({
+			json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related, tags: ownLessons[0].tags }
+		})
 	);
 
 	// A finished run of 〜でしょう (#491): its row shows the check; the others keep the slot empty.
 	const now = Date.now();
 	await learner.api.post('/api/events/batch', {
-		events: [{ id: ulid(now), workspaceId: learner.workspaces.ja, device: 'web', ts: new Date(now).toISOString(), type: 'grammar', payload: { point: 'e2e-points:deshou', mode: 'lesson', score: 3, total: 3 } }]
+		events: [
+			{
+				id: ulid(now),
+				workspaceId: learner.workspaces.ja,
+				device: 'web',
+				ts: new Date(now).toISOString(),
+				type: 'grammar',
+				payload: { point: 'e2e-points:deshou', mode: 'lesson', score: 3, total: 3 }
+			}
+		]
 	});
 
 	await check(page, '/grammar');
 	await expect(page.getByRole('heading', { name: points.name })).toBeVisible();
 	const deshou = page.getByRole('link', { name: /〜でしょう/ });
 	await expect(deshou).toBeVisible();
-	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
+	await expect(
+		page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))
+	).toBeVisible();
 	// Stacked rows (#491): every pattern starts at the same left edge, the meaning under it; the check only where done.
 	await expect(deshou.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toBeVisible();
 	await expect(page.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toHaveCount(1);
-	const lefts = await page.locator('.point-row .pattern').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+	const lefts = await page
+		.locator('.point-row .pattern')
+		.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
 	expect(lefts.length).toBeGreaterThan(2);
 	expect(new Set(lefts).size).toBe(1);
-	const [pattern, meaning] = await Promise.all([deshou.locator('.pattern').boundingBox(), deshou.locator('.meaning').boundingBox()]);
+	const [pattern, meaning] = await Promise.all([
+		deshou.locator('.pattern').boundingBox(),
+		deshou.locator('.meaning').boundingBox()
+	]);
 	expect(meaning!.y).toBeGreaterThanOrEqual(pattern!.y + pattern!.height - 1);
-	const slots = await page.locator('.point-row .slot').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().right)));
+	const slots = await page
+		.locator('.point-row .slot')
+		.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().right)));
 	expect(new Set(slots).size).toBe(1);
 
 	// The topic filter (#373): one topic keeps its rows and fits the phone.
@@ -1058,15 +1426,46 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 	await expect(page.getByText(msg('grammar.tag.suggestion'))).toBeVisible();
 });
 
-test('the watch-out line from your own journal corrections fits a 360 px phone, light and dark (#375)', async ({ page, learner }) => {
+test('the watch-out line from your own journal corrections fits a 360 px phone, light and dark (#375)', async ({
+	page,
+	learner
+}) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	// The suite installs no grammar pack and its AI is not real: a planted lesson and a planted answer
 	// with an unbreakable long quote and a long entry title.
-	const pack = { packId: 'e2e-watch', name: 'E2E grammar', version: '1', language: 'ja', license: 'CC BY 4.0', attribution: 'qinqin tests', notice: '', levels: [{ id: 'n4', name: 'N4', schemeLevels: [] }] };
-	const lesson = { id: 'tame-ni', level: 'n4', title: '〜ために', summary: 'in order to', pattern: ['V-dictionary + ために'], body: ['ために names a purpose.'], examples: [] };
-	await page.route(/\/api\/grammar\/e2e-watch\/tame-ni$/, (route) => route.fulfill({ json: { pack, lesson, prev: '', next: '', related: [], tags: [] } }));
-	const item = (entryId: string) => ({ entryId, date: '2026-11-30', title: `夏休みの日記${LONG}`, annotationId: 'a1', quote: `日本語を勉強するの${'の'.repeat(80)}`, correction: '日本語を勉強するために' });
-	await page.route(/\/api\/journal\/watch-out\/e2e-watch\/tame-ni\?/, (route) => route.fulfill({ json: { point: 'e2e-watch:tame-ni', items: [item('E1'), item('E2')], more: 4 } }));
+	const pack = {
+		packId: 'e2e-watch',
+		name: 'E2E grammar',
+		version: '1',
+		language: 'ja',
+		license: 'CC BY 4.0',
+		attribution: 'qinqin tests',
+		notice: '',
+		levels: [{ id: 'n4', name: 'N4', schemeLevels: [] }]
+	};
+	const lesson = {
+		id: 'tame-ni',
+		level: 'n4',
+		title: '〜ために',
+		summary: 'in order to',
+		pattern: ['V-dictionary + ために'],
+		body: ['ために names a purpose.'],
+		examples: []
+	};
+	await page.route(/\/api\/grammar\/e2e-watch\/tame-ni$/, (route) =>
+		route.fulfill({ json: { pack, lesson, prev: '', next: '', related: [], tags: [] } })
+	);
+	const item = (entryId: string) => ({
+		entryId,
+		date: '2026-11-30',
+		title: `夏休みの日記${LONG}`,
+		annotationId: 'a1',
+		quote: `日本語を勉強するの${'の'.repeat(80)}`,
+		correction: '日本語を勉強するために'
+	});
+	await page.route(/\/api\/journal\/watch-out\/e2e-watch\/tame-ni\?/, (route) =>
+		route.fulfill({ json: { point: 'e2e-watch:tame-ni', items: [item('E1'), item('E2')], more: 4 } })
+	);
 	for (const scheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
 		await check(page, '/grammar/e2e-watch/tame-ni');
@@ -1078,15 +1477,26 @@ test('the watch-out line from your own journal corrections fits a 360 px phone, 
 	}
 });
 
-test('five daily goals fit a 360 px phone: the list on Home, the forms in Settings → Study, the lines in Stats → Week (#162)', async ({ page, learner }) => {
+test('five daily goals fit a 360 px phone: the list on Home, the forms in Settings → Study, the lines in Stats → Week (#162)', async ({
+	page,
+	learner
+}) => {
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
-	const slot = (id: string, metric: string, target: number) => ({ id, history: [{ from: '2026-01-01', metric, target }] });
+	const slot = (id: string, metric: string, target: number) => ({
+		id,
+		history: [{ from: '2026-01-01', metric, target }]
+	});
 	await putRow(learner, ws, 'goals:workspace', {
 		version: 1,
 		showStreak: true,
 		history: [{ from: '2026-01-01', metric: 'activity:review', target: 9999 }],
-		others: [slot('b', 'flashcards:new', 9999), slot('c', 'flashcards:studyTime', 1440), slot('d', 'activity:read', 1440), slot('e', 'activity:journal', 9999)]
+		others: [
+			slot('b', 'flashcards:new', 9999),
+			slot('c', 'flashcards:studyTime', 1440),
+			slot('d', 'activity:read', 1440),
+			slot('e', 'activity:journal', 9999)
+		]
 	});
 	await check(page, '/');
 	await expect(page.getByRole('list', { name: msg('widgets.goal.others') }).getByRole('listitem')).toHaveCount(4);
@@ -1095,7 +1505,10 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	await check(page, '/stats/week');
 });
 
-test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % study text, the widest spacing (#234)', async ({ page, learner }) => {
+test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % study text, the widest spacing (#234)', async ({
+	page,
+	learner
+}) => {
 	// The account's appearance row (user-global) with every reading setting at its largest, the dyslexic font (from the
 	// device or the fallback: this server has no font pack), high contrast and the reading ruler.
 	await learner.api.call('PUT', '/api/rows/appearance', {
@@ -1117,7 +1530,17 @@ test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % st
 	await page.goto('/');
 	await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('24px');
 	// Every path is measured before the test fails, so one run names every screen that does not fit.
-	for (const path of ['/', '/settings?tab=appearance', `/reader/book/${bookId}/0`, `/entry/${entry}`, '/flashcards', '/search', '/stats', '/practice', '/sources']) {
+	for (const path of [
+		'/',
+		'/settings?tab=appearance',
+		`/reader/book/${bookId}/0`,
+		`/entry/${entry}`,
+		'/flashcards',
+		'/search',
+		'/stats',
+		'/practice',
+		'/sources'
+	]) {
 		await open(page, path);
 		const report = await sidewaysOverflow(page);
 		expect.soft(report.offenders, `${path}: elements sticking out of the screen`).toEqual([]);
@@ -1126,7 +1549,10 @@ test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % st
 	expect(test.info().errors).toEqual([]);
 	await test.step('/study/session at the largest sizes', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('button', { name: startButton() })
+			.click();
 		await expect(page.getByRole('button', { name: msg('flashcards.card.showAnswer') })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (largest reading settings)');
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();

@@ -36,8 +36,28 @@ let ctx: TestContext = testContext();
 beforeEach(() => {
 	ctx = testContext();
 	vi.mocked(groups.myGroups).mockResolvedValue([
-		{ id: 3, name: 'Class 3B', description: '', locked: false, memberCount: 9, admins: [], role: 'member', status: 'active', joinedAt: null },
-		{ id: 5, name: 'Asked', description: '', locked: false, memberCount: 2, admins: [], role: 'member', status: 'pending', joinedAt: null }
+		{
+			id: 3,
+			name: 'Class 3B',
+			description: '',
+			locked: false,
+			memberCount: 9,
+			admins: [],
+			role: 'member',
+			status: 'active',
+			joinedAt: null
+		},
+		{
+			id: 5,
+			name: 'Asked',
+			description: '',
+			locked: false,
+			memberCount: 2,
+			admins: [],
+			role: 'member',
+			status: 'pending',
+			joinedAt: null
+		}
 	]);
 	vi.mocked(api.getBookShare).mockResolvedValue(null);
 	vi.mocked(api.putBookShare).mockResolvedValue(structuredClone(fx.share.answer.share));
@@ -98,7 +118,10 @@ describe('SharedBooks', () => {
 describe('GroupHighlights', () => {
 	it('is not there while the sharer has not allowed group highlights', async () => {
 		vi.mocked(api.loadGroupHighlights).mockResolvedValue({ enabled: false, show: false, highlights: [] });
-		render(GroupHighlights, { props: { bookId: 77, lang: 'zh', titles: {}, onjump: () => {} }, context: ctx.context });
+		render(GroupHighlights, {
+			props: { bookId: 77, lang: 'zh', titles: {}, onjump: () => {} },
+			context: ctx.context
+		});
 		await waitFor(() => expect(api.loadGroupHighlights).toHaveBeenCalledWith(77));
 		expect(screen.queryByRole('heading', { name: 'Group highlights' })).toBeNull();
 	});

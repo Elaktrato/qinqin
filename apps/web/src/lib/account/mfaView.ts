@@ -52,7 +52,8 @@ export function twoFactorChoices(options: AuthOptions | null): TwoFactorChoices 
 /** The one-line state of the account's two-factor setup. */
 export function stateSentence(mfa: MfaState | undefined): string {
 	if (!mfa) return t('account.mfa.stateOff');
-	if (!mfa.totp && !mfa.email) return (mfa.passkeys ?? 0) > 0 ? t('account.mfa.statePasskey') : t('account.mfa.stateOff');
+	if (!mfa.totp && !mfa.email)
+		return (mfa.passkeys ?? 0) > 0 ? t('account.mfa.statePasskey') : t('account.mfa.stateOff');
 	if (mfa.totp && mfa.email) return t('account.mfa.stateBoth');
 	return mfa.totp ? t('account.mfa.stateApp') : t('account.mfa.stateEmail');
 }

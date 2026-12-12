@@ -97,7 +97,9 @@ describe('DeleteWorkspaceDialog', () => {
 		await fireEvent.input(f.typed, { target: { value: 'Work' } });
 		f.submit.focus();
 		await fireEvent.click(f.submit);
-		expect((await screen.findByRole('alert')).textContent).toBe('This is your only workspace, so it cannot be deleted.');
+		expect((await screen.findByRole('alert')).textContent).toBe(
+			'This is your only workspace, so it cannot be deleted.'
+		);
 		await waitFor(() => expect(document.activeElement).toBe(f.typed));
 		expect(f.typed.getAttribute('aria-invalid')).toBe('true');
 		expect(f.submit.disabled).toBe(false);

@@ -25,9 +25,22 @@ describe('negotiate', () => {
 
 describe('catalogueLanguages: the list is the catalogue files (#297)', () => {
 	it('is every messages/<tag>.json, en first, the rest sorted; notes.json and other names are not languages', () => {
-		const files = ['./messages/notes.json', './messages/ja.json', './messages/en.json', './messages/de.json', './messages/zh-Hant.json'];
+		const files = [
+			'./messages/notes.json',
+			'./messages/ja.json',
+			'./messages/en.json',
+			'./messages/de.json',
+			'./messages/zh-Hant.json'
+		];
 		expect(catalogueLanguages(files)).toEqual(['en', 'de', 'ja', 'zh-Hant']);
-		expect(catalogueLanguages(['./messages/README.json', './messages/EN.json', './messages/de_DE.json', './other/fr.json'])).toEqual(['en']);
+		expect(
+			catalogueLanguages([
+				'./messages/README.json',
+				'./messages/EN.json',
+				'./messages/de_DE.json',
+				'./other/fr.json'
+			])
+		).toEqual(['en']);
 	});
 
 	it('always has en (the source catalogue), even when handed no files', () => {

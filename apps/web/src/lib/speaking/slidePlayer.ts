@@ -48,7 +48,9 @@ export interface SlidePlayerDeps {
 }
 
 function defaultContext(): AudioContextLike | null {
-	const Ctx = globalThis.AudioContext ?? (globalThis as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+	const Ctx =
+		globalThis.AudioContext ??
+		(globalThis as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 	return Ctx ? new Ctx() : null;
 }
 

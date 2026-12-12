@@ -9,12 +9,8 @@ describe('resultCountText', () => {
 	});
 
 	it('says the list is cut off when the server returned the limit', () => {
-		expect(resultCountText(100, 100, 100)).toBe(
-			'Showing the first 100 results — refine your search',
-		);
+		expect(resultCountText(100, 100, 100)).toBe('Showing the first 100 results — refine your search');
 		// Language-filtered: the shown count, still marked as cut off.
-		expect(resultCountText(37, 100, 100)).toBe(
-			'Showing the first 37 results — refine your search',
-		);
+		expect(resultCountText(37, 100, 100)).toBe('Showing the first 37 results — refine your search');
 	});
 });

@@ -20,24 +20,104 @@ const MAX_USES = 64;
 const MAX_ATTR_LEN = 64 << 10;
 
 const ELEMENTS = new Set([
-	'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'defs', 'clipPath', 'mask', 'use',
-	'linearGradient', 'radialGradient', 'stop', 'title', 'desc'
+	'svg',
+	'g',
+	'path',
+	'circle',
+	'ellipse',
+	'rect',
+	'line',
+	'polyline',
+	'polygon',
+	'defs',
+	'clipPath',
+	'mask',
+	'use',
+	'linearGradient',
+	'radialGradient',
+	'stop',
+	'title',
+	'desc'
 ]);
 
 const ATTRS = new Set([
-	'id', 'class', 'version', 'viewBox', 'preserveAspectRatio', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry',
-	'fx', 'fy', 'fr', 'x1', 'y1', 'x2', 'y2', 'd', 'points', 'transform', 'pathLength', 'offset',
-	'gradientUnits', 'gradientTransform', 'spreadMethod', 'clipPathUnits', 'maskUnits', 'maskContentUnits',
-	'clip-path', 'clip-rule', 'mask', 'fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap',
-	'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'opacity',
-	'color', 'stop-color', 'stop-opacity', 'display', 'visibility', 'overflow', 'vector-effect', 'paint-order'
+	'id',
+	'class',
+	'version',
+	'viewBox',
+	'preserveAspectRatio',
+	'x',
+	'y',
+	'width',
+	'height',
+	'cx',
+	'cy',
+	'r',
+	'rx',
+	'ry',
+	'fx',
+	'fy',
+	'fr',
+	'x1',
+	'y1',
+	'x2',
+	'y2',
+	'd',
+	'points',
+	'transform',
+	'pathLength',
+	'offset',
+	'gradientUnits',
+	'gradientTransform',
+	'spreadMethod',
+	'clipPathUnits',
+	'maskUnits',
+	'maskContentUnits',
+	'clip-path',
+	'clip-rule',
+	'mask',
+	'fill',
+	'fill-opacity',
+	'fill-rule',
+	'stroke',
+	'stroke-width',
+	'stroke-linecap',
+	'stroke-linejoin',
+	'stroke-miterlimit',
+	'stroke-dasharray',
+	'stroke-dashoffset',
+	'stroke-opacity',
+	'opacity',
+	'color',
+	'stop-color',
+	'stop-opacity',
+	'display',
+	'visibility',
+	'overflow',
+	'vector-effect',
+	'paint-order'
 ]);
 
 /** The declarations of a style attribute that become the attribute of the same name. */
 const STYLE_PROPS = new Set([
-	'fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin',
-	'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'opacity', 'stop-color',
-	'stop-opacity', 'display', 'visibility', 'clip-rule', 'paint-order'
+	'fill',
+	'fill-opacity',
+	'fill-rule',
+	'stroke',
+	'stroke-width',
+	'stroke-linecap',
+	'stroke-linejoin',
+	'stroke-miterlimit',
+	'stroke-dasharray',
+	'stroke-dashoffset',
+	'stroke-opacity',
+	'opacity',
+	'stop-color',
+	'stop-opacity',
+	'display',
+	'visibility',
+	'clip-rule',
+	'paint-order'
 ]);
 
 const FRAGMENT = /^#[A-Za-z0-9_.:-]+$/;
@@ -98,7 +178,8 @@ function checkElement(el: Element, isRoot: boolean): Node {
 	};
 	for (const a of Array.from(el.attributes)) {
 		if (a.namespaceURI === XMLNS_NS) {
-			if (a.localName === 'xmlns' ? a.value !== SVG_NS : a.localName !== 'xlink' || a.value !== XLINK_NS) refuse();
+			if (a.localName === 'xmlns' ? a.value !== SVG_NS : a.localName !== 'xlink' || a.value !== XLINK_NS)
+				refuse();
 		} else if (a.localName === 'href' && (a.namespaceURI === null || a.namespaceURI === XLINK_NS)) {
 			if (n.name !== 'use' && n.name !== 'linearGradient' && n.name !== 'radialGradient') refuse();
 			if (!FRAGMENT.test(a.value)) refuse();
@@ -156,7 +237,8 @@ function checkUses(root: Node): void {
 
 /** parse checks a picture and returns its checked tree, or null when it may not be drawn. */
 function parse(svg: unknown): Node | null {
-	if (typeof svg !== 'string' || svg === '' || svg.length > MAX_SVG_BYTES || typeof DOMParser === 'undefined') return null;
+	if (typeof svg !== 'string' || svg === '' || svg.length > MAX_SVG_BYTES || typeof DOMParser === 'undefined')
+		return null;
 	try {
 		// Through the inert-parse Trusted Types policy (#326): the parsed document runs nothing and is only walked.
 		const doc = new DOMParser().parseFromString(inertMarkup(svg), 'image/svg+xml');
@@ -175,7 +257,8 @@ function parse(svg: unknown): Node | null {
 	}
 }
 
-const attrEscape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const attrEscape = (s: string) =>
+	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const textEscape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function write(n: Node, root: boolean): string {

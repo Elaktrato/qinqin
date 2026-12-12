@@ -3,17 +3,33 @@ import type { AudioClip, AudioResolution } from '#lib/api/audio.ts';
 import type { Entry } from '#lib/api/types.ts';
 import { autoplayDue, cardAudio } from './cue';
 
-const clip = (n: string): AudioClip => ({ url: `/c/${n}.opus`, packId: 'p', license: 'CC0', attribution: 'A', source: '' });
+const clip = (n: string): AudioClip => ({
+	url: `/c/${n}.opus`,
+	packId: 'p',
+	license: 'CC0',
+	attribution: 'A',
+	source: ''
+});
 const entry = { id: 5, language: 'ja', written: '風', readings: [] } as unknown as Entry;
 const settings = { autoplay: false, deviceVoice: true };
 
 describe('cardAudio', () => {
 	it('is the headword clips with the device-voice text and settings', () => {
 		const res: AudioResolution = { terms: [clip('a')], syllables: null };
-		expect(cardAudio(entry, res, settings)).toEqual({ clips: [clip('a')], speakText: '風', lang: 'ja', deviceVoice: true });
+		expect(cardAudio(entry, res, settings)).toEqual({
+			clips: [clip('a')],
+			speakText: '風',
+			lang: 'ja',
+			deviceVoice: true
+		});
 	});
 	it('has no clips when the entry is unresolved', () => {
-		expect(cardAudio(entry, undefined, { autoplay: true, deviceVoice: false })).toEqual({ clips: [], speakText: '風', lang: 'ja', deviceVoice: false });
+		expect(cardAudio(entry, undefined, { autoplay: true, deviceVoice: false })).toEqual({
+			clips: [],
+			speakText: '風',
+			lang: 'ja',
+			deviceVoice: false
+		});
 	});
 });
 

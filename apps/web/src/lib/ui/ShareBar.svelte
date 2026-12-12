@@ -10,14 +10,20 @@
 	type Part = { label: string; value: number; text: string };
 	let { parts, label }: { parts: Part[]; label: string } = $props();
 
-	const shown = $derived(parts.slice(0, 4).map((p, i) => ({ ...p, tone: i + 1 })).filter((p) => p.value > 0));
+	const shown = $derived(
+		parts
+			.slice(0, 4)
+			.map((p, i) => ({ ...p, tone: i + 1 }))
+			.filter((p) => p.value > 0)
+	);
 	const total = $derived(shown.reduce((n, p) => n + p.value, 0));
 </script>
 
 <div class="share">
 	<div class="bar" aria-hidden="true">
 		{#each shown as part (part.tone)}
-			<span class="part c{part.tone}" style:flex-grow={part.value / total} title="{part.label}: {part.text}"></span>
+			<span class="part c{part.tone}" style:flex-grow={part.value / total} title="{part.label}: {part.text}"
+			></span>
 		{/each}
 	</div>
 	<ul class="legend" aria-label={label}>

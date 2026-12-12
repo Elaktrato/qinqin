@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { submitsAnswer } from './ime';
 
-const key = (over: Partial<KeyboardEvent>) => ({ key: 'Enter', isComposing: false, keyCode: 13, shiftKey: false, ...over }) as KeyboardEvent;
+const key = (over: Partial<KeyboardEvent>) =>
+	({ key: 'Enter', isComposing: false, keyCode: 13, shiftKey: false, ...over }) as KeyboardEvent;
 
 describe('Enter in the answer field', () => {
 	it('submits a plain Enter', () => {

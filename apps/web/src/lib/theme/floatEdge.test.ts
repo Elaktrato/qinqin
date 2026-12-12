@@ -52,7 +52,9 @@ describe.each(BUILTIN_THEMES.map((theme) => ({ id: theme.id, theme })))('$id', (
 	it('has the pinned value and ratios', () => {
 		expect(DARK[theme.id], 'a new dark theme: pin its edge here').toBeDefined();
 		expect(d.floatEdge).toBe(DARK[theme.id].edge);
-		expect([ratio(d.floatEdge, c.chrome), ratio(d.floatEdge, c.panel), ratio(d.floatEdge, c.raised)]).toEqual(DARK[theme.id].ratios);
+		expect([ratio(d.floatEdge, c.chrome), ratio(d.floatEdge, c.panel), ratio(d.floatEdge, c.raised)]).toEqual(
+			DARK[theme.id].ratios
+		);
 	});
 });
 

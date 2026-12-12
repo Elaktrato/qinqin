@@ -30,7 +30,13 @@ const lookup = {
 	},
 	fromTouch: () => false
 } as unknown as LookupController;
-const dict = (start: number, end: number, rt: string, concealed = false): Piece => ({ start, end, rt, concealed, source: 'dict' });
+const dict = (start: number, end: number, rt: string, concealed = false): Piece => ({
+	start,
+	end,
+	rt,
+	concealed,
+	source: 'dict'
+});
 const display = (over: Partial<ReaderDisplay> = {}): ReaderDisplay => ({ ...DEFAULT_DISPLAY, ...over });
 
 function mount(props: {
@@ -43,7 +49,10 @@ function mount(props: {
 	showAll?: boolean;
 	words?: Map<number, WordRange[]>;
 }) {
-	const result = render(ChapterText, { props: { lang: 'zh', lookup, display: display(), ...props } as never, context: ctx.context });
+	const result = render(ChapterText, {
+		props: { lang: 'zh', lookup, display: display(), ...props } as never,
+		context: ctx.context
+	});
 	return { ...result, root: result.container.querySelector('.chapter-text') as HTMLElement };
 }
 
@@ -51,7 +60,11 @@ const zh: Run[][] = [[{ text: '你好世界' }]];
 
 describe('ChapterText readings', () => {
 	it('shows generated readings in <ruby data-o><rt>', () => {
-		const { root } = mount({ paragraphs: zh, pieces: new Map([[0, [dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè')]]]), display: display({ readings: 'always' }) });
+		const { root } = mount({
+			paragraphs: zh,
+			pieces: new Map([[0, [dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè')]]]),
+			display: display({ readings: 'always' })
+		});
 		const rubies = root.querySelectorAll('ruby[data-o]');
 		expect(Array.from(rubies).map((r) => [r.firstChild?.textContent, r.querySelector('rt')?.textContent])).toEqual([
 			['你好', 'nǐ hǎo'],
@@ -62,7 +75,11 @@ describe('ChapterText readings', () => {
 	});
 
 	it('marks known words concealed but keeps the reading in the DOM', () => {
-		const { root } = mount({ paragraphs: zh, pieces: new Map([[0, [dict(0, 2, 'nǐ hǎo', true), dict(2, 4, 'shì jiè')]]]), display: display({ readings: 'smart' }) });
+		const { root } = mount({
+			paragraphs: zh,
+			pieces: new Map([[0, [dict(0, 2, 'nǐ hǎo', true), dict(2, 4, 'shì jiè')]]]),
+			display: display({ readings: 'smart' })
+		});
 		const rts = Array.from(root.querySelectorAll('rt'));
 		expect(rts.map((r) => [r.textContent, r.classList.contains('concealed')])).toEqual([
 			['nǐ hǎo', true],
@@ -86,7 +103,16 @@ describe('ChapterText readings', () => {
 	});
 
 	it('a highlight across half a word leaves that word without a reading', () => {
-		const h = { id: 1, chapter: 0, paragraph: 0, start: 1, end: 3, text: '好世', note: '', color: 'yellow' } as unknown as Highlight;
+		const h = {
+			id: 1,
+			chapter: 0,
+			paragraph: 0,
+			start: 1,
+			end: 3,
+			text: '好世',
+			note: '',
+			color: 'yellow'
+		} as unknown as Highlight;
 		const { root } = mount({
 			paragraphs: zh,
 			pieces: new Map([[0, [dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè')]]]),
@@ -102,17 +128,28 @@ describe('ChapterText readings', () => {
 		const spans = (root: HTMLElement) => {
 			const out: unknown[] = [];
 			for (let s = 0; s < 4; s++)
-				for (let e = s + 1; e <= 4; e++) out.push(selectionSpan(root, rangeForSpan(root, 0, runs, s, e)!, () => runs));
+				for (let e = s + 1; e <= 4; e++)
+					out.push(selectionSpan(root, rangeForSpan(root, 0, runs, s, e)!, () => runs));
 			return out;
 		};
-		const withReadings = spans(mount({ paragraphs: zh, pieces: new Map([[0, [dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè', true)]]]), display: display({ readings: 'smart' }) }).root);
+		const withReadings = spans(
+			mount({
+				paragraphs: zh,
+				pieces: new Map([[0, [dict(0, 2, 'nǐ hǎo'), dict(2, 4, 'shì jiè', true)]]]),
+				display: display({ readings: 'smart' })
+			}).root
+		);
 		cleanup();
 		const plain = spans(mount({ paragraphs: zh }).root);
 		expect(withReadings).toEqual(plain);
 	});
 
 	it('keeps the language and sets the display variables', () => {
-		const { root } = mount({ paragraphs: zh, lang: 'zh-Hant', display: display({ rubyScale: 0.75, font: 'serif' }) });
+		const { root } = mount({
+			paragraphs: zh,
+			lang: 'zh-Hant',
+			display: display({ rubyScale: 0.75, font: 'serif' })
+		});
 		expect(root.getAttribute('lang')).toBe('zh-Hant');
 		expect(root.style.getPropertyValue('--reader-rt-size')).toBe('0.75em');
 		expect(root.style.getPropertyValue('--reader-font')).toContain('serif');
@@ -128,7 +165,9 @@ describe('ChapterText readings', () => {
 
 	it('a concrete reader font asks for its pack face and puts it first when installed', async () => {
 		const need = vi.spyOn(ctx.app.fonts, 'need');
-		const installed = vi.spyOn(ctx.app.fonts, 'installed', 'get').mockReturnValue(installedFaces([{ face: 'kai', script: 'Hant' }]));
+		const installed = vi
+			.spyOn(ctx.app.fonts, 'installed', 'get')
+			.mockReturnValue(installedFaces([{ face: 'kai', script: 'Hant' }]));
 		const { root, unmount } = mount({ paragraphs: zh, lang: 'zh-Hant', display: display({ font: 'kai' }) });
 		expect(need).toHaveBeenLastCalledWith('reader', ['kai']);
 		expect(root.style.getPropertyValue('--reader-font')).toMatch(/^"qq-kai-Hant", /);
@@ -163,7 +202,13 @@ describe('ChapterText reveal', () => {
 		try {
 			const pointerdown = vi.fn();
 			const reveal = createReveal();
-			const { root } = mount({ paragraphs: zh, pieces, display: display({ readings: 'smart' }), reveal, lookup: { ...lookup, pointerdown } } as never);
+			const { root } = mount({
+				paragraphs: zh,
+				pieces,
+				display: display({ readings: 'smart' }),
+				reveal,
+				lookup: { ...lookup, pointerdown }
+			} as never);
 			const word = root.querySelector('ruby.gen')!;
 			pointer('pointerdown', word);
 			pointer('pointerup', word);
@@ -209,7 +254,10 @@ describe('ChapterText word states', () => {
 		]);
 
 	it('puts the state classes on the pieces of new and learning words only', () => {
-		const { root } = mount({ paragraphs: [[{ text: '你好，世界人' }]], words: new Map([[0, [w(0, 2, 'new'), w(3, 5, 'learning')]]]) });
+		const { root } = mount({
+			paragraphs: [[{ text: '你好，世界人' }]],
+			words: new Map([[0, [w(0, 2, 'new'), w(3, 5, 'learning')]]])
+		});
 		expect(classes(root)).toEqual([
 			['SPAN', '你好', 'w-new w-end'],
 			['SPAN', '，', ''],
@@ -236,8 +284,21 @@ describe('ChapterText word states', () => {
 	});
 
 	it('draws nothing inside a user highlight', () => {
-		const h = { id: 1, chapter: 0, paragraph: 0, start: 1, end: 2, text: '好', note: '', color: 'yellow' } as unknown as Highlight;
-		const { root } = mount({ paragraphs: zh, highlights: new Map([[0, [h]]]), words: new Map([[0, [w(0, 2, 'new'), w(2, 4, 'new')]]]) });
+		const h = {
+			id: 1,
+			chapter: 0,
+			paragraph: 0,
+			start: 1,
+			end: 2,
+			text: '好',
+			note: '',
+			color: 'yellow'
+		} as unknown as Highlight;
+		const { root } = mount({
+			paragraphs: zh,
+			highlights: new Map([[0, [h]]]),
+			words: new Map([[0, [w(0, 2, 'new'), w(2, 4, 'new')]]])
+		});
 		expect(root.querySelector('mark[data-h]')?.className).not.toMatch(/w-/);
 		expect(classes(root).filter(([, , c]) => c !== '')).toEqual([['SPAN', '世界', 'w-new w-end']]);
 	});
@@ -252,17 +313,38 @@ describe('ChapterText word states', () => {
 		const n = Array.from(runs.map((r) => r.text).join('')).length;
 		const out: unknown[] = [];
 		for (let s = 0; s < n; s++)
-			for (let e = s + 1; e <= n; e++) out.push(selectionSpan(root, rangeForSpan(root, 0, runs, s, e)!, () => runs));
+			for (let e = s + 1; e <= n; e++)
+				out.push(selectionSpan(root, rangeForSpan(root, 0, runs, s, e)!, () => runs));
 		return out;
 	};
 	const scenes: { name: string; runs: Run[]; pieces?: Piece[]; hl?: Highlight[]; words: WordRange[] }[] = [
 		{ name: 'a plain run', runs: [{ text: '你好世界' }], words: [w(0, 2, 'new'), w(2, 4, 'learning')] },
-		{ name: 'generated ruby', runs: [{ text: '𠮷你好世界' }], pieces: [dict(1, 3, 'nǐ hǎo')], words: [w(1, 3, 'new'), w(3, 5, 'new')] },
-		{ name: 'a book ruby run', runs: [{ text: '漢字', ruby: 'かんじ' }, { text: 'を読む' }], words: [w(0, 2, 'new'), w(3, 5, 'learning')] },
+		{
+			name: 'generated ruby',
+			runs: [{ text: '𠮷你好世界' }],
+			pieces: [dict(1, 3, 'nǐ hǎo')],
+			words: [w(1, 3, 'new'), w(3, 5, 'new')]
+		},
+		{
+			name: 'a book ruby run',
+			runs: [{ text: '漢字', ruby: 'かんじ' }, { text: 'を読む' }],
+			words: [w(0, 2, 'new'), w(3, 5, 'learning')]
+		},
 		{
 			name: 'next to a highlight',
 			runs: [{ text: '你好世界' }],
-			hl: [{ id: 1, chapter: 0, paragraph: 0, start: 2, end: 3, text: '世', note: '', color: 'yellow' } as unknown as Highlight],
+			hl: [
+				{
+					id: 1,
+					chapter: 0,
+					paragraph: 0,
+					start: 2,
+					end: 3,
+					text: '世',
+					note: '',
+					color: 'yellow'
+				} as unknown as Highlight
+			],
 			words: [w(0, 2, 'new'), w(2, 4, 'new')]
 		}
 	];
@@ -304,7 +386,7 @@ describe('ChapterText and hidden romanisation (#284)', () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
 	}
 
-	it('draws no pinyin ruby, generated or the book\'s own, while pinyin is hidden', () => {
+	it("draws no pinyin ruby, generated or the book's own, while pinyin is hidden", () => {
 		hide('zh', { romanisation: { pinyin: 'never' } });
 		const { root } = mount({
 			paragraphs: [[{ text: '你好' }, { text: '世界', ruby: 'shìjiè' }]],
@@ -317,24 +399,40 @@ describe('ChapterText and hidden romanisation (#284)', () => {
 
 	it('keeps bopomofo ruby when only pinyin is hidden, and furigana with romaji hidden', () => {
 		hide('zh', { romanisation: { pinyin: 'never' } });
-		const zhRoot = mount({ paragraphs: [[{ text: '好', ruby: 'ㄏㄠˇ' }]], display: display({ bookRuby: true }) }).root;
+		const zhRoot = mount({
+			paragraphs: [[{ text: '好', ruby: 'ㄏㄠˇ' }]],
+			display: display({ bookRuby: true })
+		}).root;
 		expect(zhRoot.querySelector('rt')?.textContent).toBe('ㄏㄠˇ');
 		cleanup();
 		hide('ja', { romanisation: { romaji: 'never' } });
-		const jaRoot = mount({ lang: 'ja', paragraphs: [[{ text: '日本' }]], pieces: new Map([[0, [dict(0, 2, 'にほん')]]]), display: display({ readings: 'always' }) }).root;
+		const jaRoot = mount({
+			lang: 'ja',
+			paragraphs: [[{ text: '日本' }]],
+			pieces: new Map([[0, [dict(0, 2, 'にほん')]]]),
+			display: display({ readings: 'always' })
+		}).root;
 		expect(jaRoot.querySelector('rt')?.textContent).toBe('にほん');
 	});
 });
 
 describe('ChapterText vertical text (#150)', () => {
-	const ja: Run[][] = [[{ text: '第12章は' }, { text: '2026年', ruby: 'にせんにじゅうろくねん' }], [{ text: '縦書き' }]];
+	const ja: Run[][] = [
+		[{ text: '第12章は' }, { text: '2026年', ruby: 'にせんにじゅうろくねん' }],
+		[{ text: '縦書き' }]
+	];
 
 	it('only adds a class and upright pieces; the run mapping and offsets stay', () => {
-		const result = render(ChapterText, { props: { lang: 'ja', lookup, display: display(), paragraphs: ja, vertical: true } as never, context: ctx.context });
+		const result = render(ChapterText, {
+			props: { lang: 'ja', lookup, display: display(), paragraphs: ja, vertical: true } as never,
+			context: ctx.context
+		});
 		const root = result.container.querySelector('.chapter-text') as HTMLElement;
 		expect(root.classList.contains('vertical')).toBe(true);
 		const tcy = root.querySelectorAll('.tcy');
-		expect(Array.from(tcy).map((el) => [el.tagName, el.textContent, (el as HTMLElement).dataset.o])).toEqual([['SPAN', '12', '1']]);
+		expect(Array.from(tcy).map((el) => [el.tagName, el.textContent, (el as HTMLElement).dataset.o])).toEqual([
+			['SPAN', '12', '1']
+		]);
 		// Four digits stay one sideways run inside the ruby run.
 		expect(root.querySelector('ruby[data-r="1"] [data-o]')?.textContent).toBe('2026年');
 		expect(root.querySelector('ruby[data-r="1"] .tcy')).toBeNull();
@@ -345,7 +443,10 @@ describe('ChapterText vertical text (#150)', () => {
 	});
 
 	it('draws nothing upright in horizontal text', () => {
-		const result = render(ChapterText, { props: { lang: 'ja', lookup, display: display(), paragraphs: ja } as never, context: ctx.context });
+		const result = render(ChapterText, {
+			props: { lang: 'ja', lookup, display: display(), paragraphs: ja } as never,
+			context: ctx.context
+		});
 		const root = result.container.querySelector('.chapter-text') as HTMLElement;
 		expect(root.classList.contains('vertical')).toBe(false);
 		expect(root.querySelector('.tcy')).toBeNull();
@@ -353,9 +454,25 @@ describe('ChapterText vertical text (#150)', () => {
 	});
 
 	it('keeps a highlight over upright digits as one highlight cut at their edges', () => {
-		const h = { id: 4, chapter: 0, paragraph: 0, start: 0, end: 4, text: '第12章', color: 'yellow', note: '' } as unknown as Highlight;
+		const h = {
+			id: 4,
+			chapter: 0,
+			paragraph: 0,
+			start: 0,
+			end: 4,
+			text: '第12章',
+			color: 'yellow',
+			note: ''
+		} as unknown as Highlight;
 		const result = render(ChapterText, {
-			props: { lang: 'ja', lookup, display: display(), paragraphs: ja, vertical: true, highlights: new Map([[0, [h]]]) } as never,
+			props: {
+				lang: 'ja',
+				lookup,
+				display: display(),
+				paragraphs: ja,
+				vertical: true,
+				highlights: new Map([[0, [h]]])
+			} as never,
 			context: ctx.context
 		});
 		const marks = result.container.querySelectorAll('mark[data-h="4"]');

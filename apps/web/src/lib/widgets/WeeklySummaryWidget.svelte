@@ -39,8 +39,10 @@
 			return;
 		}
 		const monday = weekOf(session.zone.day().today());
-		await shown.run(`${workspace}:${monday}`, () => loadWeek(session, workspace, monday, { force }), (err) =>
-			errorText(err, t('widgets.week.loadFailed'))
+		await shown.run(
+			`${workspace}:${monday}`,
+			() => loadWeek(session, workspace, monday, { force }),
+			(err) => errorText(err, t('widgets.week.loadFailed'))
 		);
 	}
 

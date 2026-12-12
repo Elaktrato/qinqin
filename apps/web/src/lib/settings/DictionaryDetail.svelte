@@ -22,7 +22,20 @@
 		moveDictionaryTo,
 		rankDictionaries
 	} from '#lib/workspace/dictionaryPrefs.ts';
-	import { ActionPair, Button, CheckGrid, ConfirmSheet, Field, LoadState, Row, Section, StateNote, Stepper, SwitchRow, resource } from '#lib/ui/index.ts';
+	import {
+		ActionPair,
+		Button,
+		CheckGrid,
+		ConfirmSheet,
+		Field,
+		LoadState,
+		Row,
+		Section,
+		StateNote,
+		Stepper,
+		SwitchRow,
+		resource
+	} from '#lib/ui/index.ts';
 	import { dictionaryScopeLabel } from './dictionaryView';
 	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 	import { settingsHref } from './tabs';
@@ -91,7 +104,11 @@
 		{#snippet children(list)}
 			{@const d = list.find((x) => x.id === id)}
 			{#if !d}
-				<StateNote kind="not-found" layout="inline" action={{ label: t('settings.screens.data'), href: settingsHref('data') }} />
+				<StateNote
+					kind="not-found"
+					layout="inline"
+					action={{ label: t('settings.screens.data'), href: settingsHref('data') }}
+				/>
 			{:else}
 				{@const prefs = dictionaryPrefs(ws)}
 				{@const same = rankDictionaries(
@@ -111,7 +128,9 @@
 						placeholder={d.name}
 						hint={t('settings.dictionary.packName', { name: d.name })}
 					/>
-					<Button type="submit" busy={savingName}>{savingName ? t('common.state.saving') : t('common.action.save')}</Button>
+					<Button type="submit" busy={savingName}>
+						{savingName ? t('common.state.saving') : t('common.action.save')}
+					</Button>
 				</form>
 
 				<Section title={t('settings.dictionary.where')}>
@@ -119,7 +138,8 @@
 						label={t('settings.dictionary.use')}
 						sub={t('settings.dictionary.useSub')}
 						checked={used}
-						onchange={(on) => void save(ws, { [HIDDEN_DICTIONARIES_KEY]: withId([...hiddenDictionaries(ws)], !on) })}
+						onchange={(on) =>
+							void save(ws, { [HIDDEN_DICTIONARIES_KEY]: withId([...hiddenDictionaries(ws)], !on) })}
 					/>
 					<SwitchRow
 						label={t('settings.dictionary.lookup')}
@@ -136,7 +156,10 @@
 							max={same.length}
 							lessLabel={t('settings.dictionary.earlier')}
 							moreLabel={t('settings.dictionary.later')}
-							onchange={(n) => void save(ws, { [DICTIONARY_ORDER_KEY]: moveDictionaryTo(same, prefs.order, id, n - 1) })}
+							onchange={(n) =>
+								void save(ws, {
+									[DICTIONARY_ORDER_KEY]: moveDictionaryTo(same, prefs.order, id, n - 1)
+								})}
 						/>
 					{/if}
 				</Section>
@@ -147,11 +170,17 @@
 							label={t('settings.dictionary.workspaces')}
 							columns={1}
 							values={wsOfLanguage.filter((w) => !hiddenDictionaries(w).has(id)).map((w) => String(w.id))}
-							options={wsOfLanguage.map((w) => ({ value: String(w.id), label: w.name ? `${languageLabel(w.language)} · ${w.name}` : languageLabel(w.language) }))}
+							options={wsOfLanguage.map((w) => ({
+								value: String(w.id),
+								label: w.name ? `${languageLabel(w.language)} · ${w.name}` : languageLabel(w.language)
+							}))}
 							onchange={(values) => {
 								for (const w of wsOfLanguage) {
 									const on = values.includes(String(w.id));
-									if (on === hiddenDictionaries(w).has(id)) void save(w, { [HIDDEN_DICTIONARIES_KEY]: withId([...hiddenDictionaries(w)], !on) });
+									if (on === hiddenDictionaries(w).has(id))
+										void save(w, {
+											[HIDDEN_DICTIONARIES_KEY]: withId([...hiddenDictionaries(w)], !on)
+										});
 								}
 							}}
 						/>

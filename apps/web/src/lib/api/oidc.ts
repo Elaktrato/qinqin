@@ -50,7 +50,10 @@ export interface ProviderProof extends OwnProof {
 	providerConfirmation?: string;
 }
 
-export function startProviderSignIn(slug: string, opts: { invite?: string; return?: 'web' | 'app' } = {}): Promise<OidcStart> {
+export function startProviderSignIn(
+	slug: string,
+	opts: { invite?: string; return?: 'web' | 'app' } = {}
+): Promise<OidcStart> {
 	return api(`/api/auth/oidc/${encodeURIComponent(slug)}/start`, { method: 'POST', body: opts, auth: false });
 }
 

@@ -22,18 +22,25 @@ describe('docs/contracts/languages/profiles.json', () => {
 	});
 
 	it('names the writing systems of the trainer by language (#204)', () => {
-		expect([writingSystemsOf('ja-JP'), writingSystemsOf('ko'), writingSystemsOf('ru'), writingSystemsOf('zh'), writingSystemsOf('es'), writingSystemsOf('')]).toEqual([
-			['hiragana', 'katakana'],
-			['hangul'],
-			['cyrillic'],
-			[],
-			[],
-			[]
-		]);
+		expect([
+			writingSystemsOf('ja-JP'),
+			writingSystemsOf('ko'),
+			writingSystemsOf('ru'),
+			writingSystemsOf('zh'),
+			writingSystemsOf('es'),
+			writingSystemsOf('')
+		]).toEqual([['hiragana', 'katakana'], ['hangul'], ['cyrillic'], [], [], []]);
 	});
 
 	it('hasCharacterMap follows practiceModes, hasReadings follows readings (#199 fix wave)', () => {
-		expect([hasCharacterMap('zh-TW'), hasCharacterMap('ja'), hasCharacterMap('es'), hasCharacterMap('ko')]).toEqual([true, true, false, false]);
-		expect([hasReadings('zh-TW'), hasReadings('ja-JP'), hasReadings('es'), hasReadings('')]).toEqual([true, true, false, false]);
+		expect([hasCharacterMap('zh-TW'), hasCharacterMap('ja'), hasCharacterMap('es'), hasCharacterMap('ko')]).toEqual(
+			[true, true, false, false]
+		);
+		expect([hasReadings('zh-TW'), hasReadings('ja-JP'), hasReadings('es'), hasReadings('')]).toEqual([
+			true,
+			true,
+			false,
+			false
+		]);
 	});
 });

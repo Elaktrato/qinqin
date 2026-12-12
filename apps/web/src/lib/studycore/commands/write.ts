@@ -91,7 +91,8 @@ export async function pushStudy(
 				after: (from, to, ok) => {
 					if (ok) {
 						hold(cache, workspaceId, writes.slice(from, to), stamps.slice(from, to));
-						if (study.deps.alive()) void outbox.dropRows?.(writes.slice(from, to).map((write) => keyOf(workspaceId, write)));
+						if (study.deps.alive())
+							void outbox.dropRows?.(writes.slice(from, to).map((write) => keyOf(workspaceId, write)));
 					} else {
 						failedAt = from;
 						cache.markStale(workspaceId);
@@ -104,18 +105,16 @@ export async function pushStudy(
 		const queue = opts.offline !== undefined && outbox.queueRows !== undefined && study.deps.alive();
 		if (!queue || !(err instanceof PartialPushError) || err.skipped > 0 || !isUnreachable(err.cause)) throw err;
 		const nowMs = study.deps.now();
-		const rows = writes.slice(failedAt).map(
-			(write): QueuedRow => ({
-				key: keyOf(workspaceId, write),
-				workspaceId,
-				collection: write.collection,
-				mode: opts.offline!,
-				body: write.row,
-				stamp: stampOf(nowMs, write.knownAt),
-				...(write.knownAt === undefined ? {} : { knownAt: write.knownAt }),
-				...(write.deleted === true ? { deleted: true as const } : {})
-			})
-		);
+		const rows = writes.slice(failedAt).map((write): QueuedRow => ({
+			key: keyOf(workspaceId, write),
+			workspaceId,
+			collection: write.collection,
+			mode: opts.offline!,
+			body: write.row,
+			stamp: stampOf(nowMs, write.knownAt),
+			...(write.knownAt === undefined ? {} : { knownAt: write.knownAt }),
+			...(write.deleted === true ? { deleted: true as const } : {})
+		}));
 		await outbox.queueRows!(rows);
 		cache.touch(workspaceId);
 	}
@@ -127,7 +126,11 @@ export async function pushStudy(
  * refresh learns their stamps, so the new plan is stamped after them, or finds
  * the work done). A second skip is the PartialPushError it was.
  */
-export async function replanned<T>(study: StudyState, workspaceId: number, run: (view: StudyView) => Promise<T>): Promise<T> {
+export async function replanned<T>(
+	study: StudyState,
+	workspaceId: number,
+	run: (view: StudyView) => Promise<T>
+): Promise<T> {
 	try {
 		return await run(await planningView(study, workspaceId));
 	} catch (err) {
@@ -166,7 +169,12 @@ function keyedHeld(workspaceId: number | null, key: string, data: unknown, stamp
 }
 
 /** putData stores one keyed row of the study (PUT: the server stamps it and answers the row). */
-export async function putData(study: StudyState, workspaceId: number | null, key: string, value: unknown): Promise<void> {
+export async function putData(
+	study: StudyState,
+	workspaceId: number | null,
+	key: string,
+	value: unknown
+): Promise<void> {
 	const cache = bound(study);
 	assertReadableKeyed(study, workspaceId ?? ALL_WORKSPACES, key);
 	let row: KeyedRow | null;
@@ -213,7 +221,9 @@ export async function pushKeyedRows(
 			cache.markStale(workspaceId);
 			return;
 		}
-		const held = rows.slice(from, to).map((row, i) => keyedHeld(workspaceId, row.key, row.data, stamps[from + i], row.deleted === true));
+		const held = rows
+			.slice(from, to)
+			.map((row, i) => keyedHeld(workspaceId, row.key, row.data, stamps[from + i], row.deleted === true));
 		cache.applyKeyed(workspaceId, held);
 	};
 	await pushKeyed(workspaceId, rows, { ...opts, after }, stamps);

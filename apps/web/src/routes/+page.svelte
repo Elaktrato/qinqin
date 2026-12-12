@@ -38,7 +38,9 @@
 
 	// A refresh behind the held study rows or log failed (#290): the widgets keep
 	// what they show, and one quiet line says it may be out of date.
-	const notRefreshed = $derived(session.workspaces.current !== null && session.study.refresh.failed(session.workspaces.current.id));
+	const notRefreshed = $derived(
+		session.workspaces.current !== null && session.study.refresh.failed(session.workspaces.current.id)
+	);
 
 	// Requests while Home is showing; the one Home was opened with is taken in onMount (so it opens once).
 	let mounted = $state(false);

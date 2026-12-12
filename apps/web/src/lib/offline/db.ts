@@ -322,11 +322,13 @@ export class OfflineDB {
 	 * not `userId` (a sign-out that could not clear, such as a closed tab, never leaks to the next person).
 	 */
 	async ensureUser(userId: number): Promise<void> {
-		for (const d of await this.dictionaries()) if (d.userId !== null && d.userId !== userId) await this.deleteDictionary(d.id);
+		for (const d of await this.dictionaries())
+			if (d.userId !== null && d.userId !== userId) await this.deleteDictionary(d.id);
 		const db = await this.db();
 		const tx = db.transaction(STORES.corrections, 'readwrite');
 		const store = tx.objectStore(STORES.corrections);
-		for (const c of (await req(store.getAll())) as CorrectionsRecord[]) if (c.userId !== userId) store.delete(c.language);
+		for (const c of (await req(store.getAll())) as CorrectionsRecord[])
+			if (c.userId !== userId) store.delete(c.language);
 		await done(tx);
 	}
 
@@ -371,7 +373,8 @@ export class OfflineDB {
 	 * server-wide dictionaries and stroke files stay for the next person of the same instance.
 	 */
 	async clearPersonal(): Promise<void> {
-		for (const d of await this.dictionaries()) if (d.scope !== 'server' || d.userId !== null) await this.deleteDictionary(d.id);
+		for (const d of await this.dictionaries())
+			if (d.scope !== 'server' || d.userId !== null) await this.deleteDictionary(d.id);
 		const db = await this.db();
 		const tx = db.transaction(STORES.corrections, 'readwrite');
 		tx.objectStore(STORES.corrections).clear();
@@ -399,11 +402,17 @@ export class OfflineDB {
 		return out;
 	}
 
-	async #byIndex(index: 'form' | 'plain' | 'gloss' | 'id', query: IDBValidKey | IDBKeyRange, limit?: number): Promise<EntryRecord[]> {
+	async #byIndex(
+		index: 'form' | 'plain' | 'gloss' | 'id',
+		query: IDBValidKey | IDBKeyRange,
+		limit?: number
+	): Promise<EntryRecord[]> {
 		const active = await this.activeRevisions();
 		if (active.size === 0) return [];
 		const db = await this.db();
-		const hits = (await req(db.transaction(STORES.entries, 'readonly').objectStore(STORES.entries).index(index).getAll(query, limit))) as EntryRecord[];
+		const hits = (await req(
+			db.transaction(STORES.entries, 'readonly').objectStore(STORES.entries).index(index).getAll(query, limit)
+		)) as EntryRecord[];
 		const seen = new Set<string>();
 		return hits.filter((e) => {
 			const key = `${e.dict}/${e.id}`;
@@ -448,14 +457,18 @@ export class OfflineDB {
 	async sensesOf(dict: number, rev: number, entryId: number): Promise<SenseRecord[]> {
 		const db = await this.db();
 		const range = IDBKeyRange.bound([dict, rev, entryId], [dict, rev, entryId, []]);
-		return (await req(db.transaction(STORES.senses, 'readonly').objectStore(STORES.senses).getAll(range))) as SenseRecord[];
+		return (await req(
+			db.transaction(STORES.senses, 'readonly').objectStore(STORES.senses).getAll(range)
+		)) as SenseRecord[];
 	}
 
 	/** linksFrom: the links from an entry in one dictionary revision. */
 	async linksFrom(dict: number, rev: number, fromId: number): Promise<LinkRecord[]> {
 		const db = await this.db();
 		const range = IDBKeyRange.bound([dict, rev, fromId], [dict, rev, fromId, []]);
-		return (await req(db.transaction(STORES.links, 'readonly').objectStore(STORES.links).getAll(range))) as LinkRecord[];
+		return (await req(
+			db.transaction(STORES.links, 'readonly').objectStore(STORES.links).getAll(range)
+		)) as LinkRecord[];
 	}
 
 	/** stroke: a character's stroke data from the active stroke file of a language. */

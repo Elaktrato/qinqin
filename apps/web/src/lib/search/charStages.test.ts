@@ -6,7 +6,9 @@ vi.mock('#lib/studycore/data.ts', () => ({ loadStudyHistory: vi.fn(async () => (
 vi.mock('#lib/studycore/readModel.ts', () => ({ activeWeights: vi.fn(() => [0.4]) }));
 vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: vi.fn(() => ({ clock: { tz: 'x' } })) }));
 vi.mock('#lib/studycore/mastery.ts', () => ({
-	masteryForChars: vi.fn((chars: string[]) => new Map(chars.map((c) => [c, { score: 70, stage: c === '好' ? 'mature' : 'none' }])))
+	masteryForChars: vi.fn(
+		(chars: string[]) => new Map(chars.map((c) => [c, { score: 70, stage: c === '好' ? 'mature' : 'none' }]))
+	)
 }));
 
 import { loadStudyHistory } from '#lib/studycore/data.ts';

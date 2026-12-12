@@ -27,7 +27,10 @@ describe('tokens-format.json', () => {
 });
 
 describe('tokens.json', () => {
-	const cases = Object.entries(tokens).filter(([k]) => !k.startsWith('_')) as [string, { request: { method: string; path: string }; status: number; body: unknown }][];
+	const cases = Object.entries(tokens).filter(([k]) => !k.startsWith('_')) as [
+		string,
+		{ request: { method: string; path: string }; status: number; body: unknown }
+	][];
 	const catalogue = errors as unknown as Record<string, { status: number }>;
 
 	it('has every case of the plan', () => {

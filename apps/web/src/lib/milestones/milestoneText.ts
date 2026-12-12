@@ -98,7 +98,9 @@ export function moreText(more: number, locale?: string): string {
 
 /** reachedOn: "reached 3 November 2026" (the civil date, never shifted by the zone). */
 export function reachedOn(day: string, locale?: string): string {
-	return t('milestones.reachedOn', { date: formatDay(day, { day: 'numeric', month: 'long', year: 'numeric' }, locale) });
+	return t('milestones.reachedOn', {
+		date: formatDay(day, { day: 'numeric', month: 'long', year: 'numeric' }, locale)
+	});
 }
 
 /** titleWithDay: "1,000 reviews, reached 3 November 2026". */

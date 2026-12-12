@@ -38,7 +38,9 @@ describe('properties', () => {
 				const inside = runs.some((r) => t >= r.a && t < r.a + r.n * DAY);
 				if (!inside) expect(clock.inverse(x)).toBe(t);
 			}
-			const ts = Array.from({ length: 30 }, () => 1_700_000_000_000 + Math.floor(rnd() * 200 * DAY)).sort((p, q) => p - q);
+			const ts = Array.from({ length: 30 }, () => 1_700_000_000_000 + Math.floor(rnd() * 200 * DAY)).sort(
+				(p, q) => p - q
+			);
 			const fed = ts.map((t) => clock.v(t));
 			for (let i = 1; i < fed.length; i++) expect(fed[i]).toBeGreaterThanOrEqual(fed[i - 1]);
 		}

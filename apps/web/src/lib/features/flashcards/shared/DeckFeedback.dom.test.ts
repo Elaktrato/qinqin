@@ -13,7 +13,14 @@ vi.mock('#lib/api/sharedDecks.ts', () => ({
 	unrateSharedDeck: vi.fn()
 }));
 
-import { addDeckComment, deckComments, deleteDeckComment, rateSharedDeck, unrateSharedDeck, type DeckComment } from '#lib/api/sharedDecks.ts';
+import {
+	addDeckComment,
+	deckComments,
+	deleteDeckComment,
+	rateSharedDeck,
+	unrateSharedDeck,
+	type DeckComment
+} from '#lib/api/sharedDecks.ts';
 import DeckFeedback from './DeckFeedback.svelte';
 
 const comment = (over: Partial<DeckComment> = {}): DeckComment => ({
@@ -41,7 +48,9 @@ const props = (over: Record<string, unknown> = {}) => ({
 let ctx: TestContext;
 beforeEach(() => {
 	ctx = testContext({ user: { id: 1 } });
-	vi.mocked(deckComments).mockResolvedValue([comment({ replies: [comment({ id: 2, userId: 9, username: 'ann', replyTo: 1, text: 'Thanks' })] })]);
+	vi.mocked(deckComments).mockResolvedValue([
+		comment({ replies: [comment({ id: 2, userId: 9, username: 'ann', replyTo: 1, text: 'Thanks' })] })
+	]);
 });
 afterEach(() => {
 	cleanup();

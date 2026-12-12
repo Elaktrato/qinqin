@@ -20,10 +20,7 @@ export interface NoteCfg {
 	extra: Record<string, unknown>;
 }
 
-export type NoteSave =
-	| { kind: 'put'; text: string }
-	| { kind: 'delete' }
-	| { kind: 'tooLong'; chars: number };
+export type NoteSave = { kind: 'put'; text: string } | { kind: 'delete' } | { kind: 'tooLong'; chars: number };
 
 const KEY_RE = /^note:([1-9][0-9]*)$/;
 const OWN_NOTE = new Set(['version', 'entryId', 'text']);
@@ -94,11 +91,7 @@ export function normalizeNoteText(raw: string): NoteSave {
 }
 
 /** serializeNote builds the stored object; the previous row's unknown members are kept. */
-export function serializeNote(
-	entryId: number,
-	text: string,
-	previous?: Note | null
-): Record<string, unknown> {
+export function serializeNote(entryId: number, text: string, previous?: Note | null): Record<string, unknown> {
 	return { ...(previous?.extra ?? {}), version: 1, entryId, text };
 }
 

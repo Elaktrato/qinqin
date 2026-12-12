@@ -35,7 +35,13 @@ export const FAMILY_FORMS: Readonly<Record<ConjugationFamily, readonly string[]>
 };
 
 /** On by default: the beginner families. */
-export const DEFAULT_CONJUGATION_FAMILIES: readonly ConjugationFamily[] = ['polite', 'polite-past', 'negative', 'past', 'te-form'];
+export const DEFAULT_CONJUGATION_FAMILIES: readonly ConjugationFamily[] = [
+	'polite',
+	'polite-past',
+	'negative',
+	'past',
+	'te-form'
+];
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 

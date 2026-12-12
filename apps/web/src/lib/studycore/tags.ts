@@ -79,7 +79,10 @@ export function mergeTags(a: readonly string[], b: readonly string[]): string[] 
  * list is written; without tags a readable list is dropped and a value that
  * is not a list is kept (a newer client's shape is not ours to remove).
  */
-export function tagsExtra(extra: Record<string, unknown>, tags: readonly string[] | undefined): Record<string, unknown> {
+export function tagsExtra(
+	extra: Record<string, unknown>,
+	tags: readonly string[] | undefined
+): Record<string, unknown> {
 	if (tags !== undefined && tags.length > 0) return { ...extra, [TAGS_MEMBER]: [...tags] };
 	if (!(TAGS_MEMBER in extra) || !Array.isArray(extra[TAGS_MEMBER])) return extra;
 	const { [TAGS_MEMBER]: _gone, ...rest } = extra;

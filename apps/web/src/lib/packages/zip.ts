@@ -54,7 +54,8 @@ export function readZip(bytes: Uint8Array): Map<string, ZipMember> {
 		const offset = v.getUint32(at + 42, true);
 		if (flags & 0x1) throw new ZipError('encrypted member');
 		if (method !== 0 && method !== 8) throw new ZipError(`compression method ${method}`);
-		if (compressedSize === 0xffffffff || size === 0xffffffff || offset === 0xffffffff) throw new ZipError('zip64 member');
+		if (compressedSize === 0xffffffff || size === 0xffffffff || offset === 0xffffffff)
+			throw new ZipError('zip64 member');
 		let name: string;
 		try {
 			name = decoder.decode(bytes.subarray(at + 46, at + 46 + nameLen));
@@ -75,7 +76,9 @@ async function inflateRaw(data: Uint8Array): Promise<Uint8Array> {
 			controller.close();
 		}
 	});
-	const reader = source.pipeThrough(new DecompressionStream('deflate-raw') as unknown as ReadableWritablePair<Uint8Array, Uint8Array>).getReader();
+	const reader = source
+		.pipeThrough(new DecompressionStream('deflate-raw') as unknown as ReadableWritablePair<Uint8Array, Uint8Array>)
+		.getReader();
 	const chunks: Uint8Array[] = [];
 	let total = 0;
 	for (;;) {
@@ -97,7 +100,8 @@ async function inflateRaw(data: Uint8Array): Promise<Uint8Array> {
 export async function zipMember(bytes: Uint8Array, member: ZipMember): Promise<Uint8Array> {
 	const v = view(bytes);
 	const at = member.offset;
-	if (at + 30 > bytes.length || v.getUint32(at, true) !== LOCAL) throw new ZipError(`no local header for ${member.name}`);
+	if (at + 30 > bytes.length || v.getUint32(at, true) !== LOCAL)
+		throw new ZipError(`no local header for ${member.name}`);
 	const start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
 	if (start + member.compressedSize > bytes.length) throw new ZipError(`${member.name} is cut off`);
 	const raw = bytes.subarray(start, start + member.compressedSize);
@@ -107,6 +111,7 @@ export async function zipMember(bytes: Uint8Array, member: ZipMember): Promise<U
 	} catch {
 		throw new ZipError(`${member.name} does not inflate`);
 	}
-	if (out.length !== member.size) throw new ZipError(`${member.name}: ${out.length} bytes, the directory says ${member.size}`);
+	if (out.length !== member.size)
+		throw new ZipError(`${member.name}: ${out.length} bytes, the directory says ${member.size}`);
 	return out;
 }

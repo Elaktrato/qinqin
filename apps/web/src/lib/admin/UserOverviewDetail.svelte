@@ -27,7 +27,12 @@
 	});
 </script>
 
-<Sheet open label={detail ? t('admin.overview.detail.title', { name: detail.user.username }) : t('admin.overview.title')} title={detail ? t('admin.overview.detail.title', { name: detail.user.username }) : t('admin.overview.title')} {onclose}>
+<Sheet
+	open
+	label={detail ? t('admin.overview.detail.title', { name: detail.user.username }) : t('admin.overview.title')}
+	title={detail ? t('admin.overview.detail.title', { name: detail.user.username }) : t('admin.overview.title')}
+	{onclose}
+>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if detail}
 		{@const u = detail.user}
@@ -54,8 +59,16 @@
 					: t('admin.overview.detail.noSignIn')}
 			</li>
 			<li>{twoStepLabel(u.security)}</li>
-			<li>{u.storageBytes === null ? t('admin.overview.storageUnknown') : t('admin.overview.storage', { size: formatSize(u.storageBytes) })}</li>
-			<li>{u.groups.length > 0 ? t('admin.overview.detail.groups', { names: u.groups.map((g) => g.name).join(', ') }) : t('admin.users.groups.none')}</li>
+			<li>
+				{u.storageBytes === null
+					? t('admin.overview.storageUnknown')
+					: t('admin.overview.storage', { size: formatSize(u.storageBytes) })}
+			</li>
+			<li>
+				{u.groups.length > 0
+					? t('admin.overview.detail.groups', { names: u.groups.map((g) => g.name).join(', ') })
+					: t('admin.users.groups.none')}
+			</li>
 		</ul>
 
 		<h3>{t('admin.overview.detail.sessions')}</h3>
@@ -65,7 +78,11 @@
 			<ul class="plain">
 				{#each detail.sessions as s, i (i)}
 					<li>
-						{t('admin.overview.detail.sessionLine', { device: s.device, start: formatDate(s.createdAt), used: formatDateTime(s.lastUsedAt) })}
+						{t('admin.overview.detail.sessionLine', {
+							device: s.device,
+							start: formatDate(s.createdAt),
+							used: formatDateTime(s.lastUsedAt)
+						})}
 					</li>
 				{/each}
 			</ul>
@@ -79,10 +96,13 @@
 				{#each detail.tokens as tk, i (i)}
 					<li>
 						{t('admin.overview.detail.tokenLine', {
-							scope: tk.scope === 'write' ? t('settings.tokens.readWrite') : t('settings.tokens.readOnly'),
+							scope:
+								tk.scope === 'write' ? t('settings.tokens.readWrite') : t('settings.tokens.readOnly'),
 							date: formatDate(tk.expiresAt)
 						})}
-						· {tk.lastUsedAt ? t('admin.overview.detail.lastUsed', { date: formatDate(tk.lastUsedAt) }) : t('admin.overview.detail.neverUsed')}
+						· {tk.lastUsedAt
+							? t('admin.overview.detail.lastUsed', { date: formatDate(tk.lastUsedAt) })
+							: t('admin.overview.detail.neverUsed')}
 					</li>
 				{/each}
 			</ul>

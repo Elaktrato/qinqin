@@ -32,7 +32,9 @@
 	<input type="checkbox" bind:checked {disabled} onchange={() => onchange?.(checked)} />
 	{#if lead}<span class="lead" aria-hidden="true">{@render lead()}</span>{/if}
 	<span class="label" {lang}>{label}</span>
-	<span class="badge" aria-hidden="true">{#if checked}<Icon name="check" size="s" />{/if}</span>
+	<span class="badge" aria-hidden="true">
+		{#if checked}<Icon name="check" size="s" />{/if}
+	</span>
 </label>
 
 <style>

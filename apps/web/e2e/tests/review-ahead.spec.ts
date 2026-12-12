@@ -32,7 +32,10 @@ async function gradeGood(page: Page): Promise<void> {
 	await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}`) }).click();
 }
 
-test('review ahead practises a card due later without changing the review log; activity counts it', async ({ page, learner }) => {
+test('review ahead practises a card due later without changing the review log; activity counts it', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 },
 		{ kind: 'vocab', written: '水' }
@@ -61,14 +64,18 @@ test('review ahead practises a card due later without changing the review log; a
 	// The review log is exactly what it was: no schedule can have moved.
 	expect(log.filter((e) => e.type === 'review').map((e) => e.id)).toEqual(before.map((e) => e.id));
 
-	const activity = await learner.api.get<{ sources: { type: string }[]; cells: { type: string; points: number; workspace: number }[] }>(
-		`/api/stats/activity?workspace=${ws}`
-	);
+	const activity = await learner.api.get<{
+		sources: { type: string }[];
+		cells: { type: string; points: number; workspace: number }[];
+	}>(`/api/stats/activity?workspace=${ws}`);
 	expect(activity.sources.map((s) => s.type)).toContain('practice');
 	expect(activity.cells.filter((c) => c.type === 'practice').reduce((n, c) => n + c.points, 0)).toBe(1);
 });
 
-test('cram takes every card of the decks, new ones included, and records practice answers only', async ({ page, learner }) => {
+test('cram takes every card of the decks, new ones included, and records practice answers only', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '私' },
 		{ kind: 'vocab', written: '水' }
@@ -95,6 +102,8 @@ test('cram takes every card of the decks, new ones included, and records practic
 	// Both cards are still new: Start studies them as new cards.
 	await page.goto('/study');
 	await expect(
-		page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('radio', { name: msg('study.start.all', { count: 2 }) })
+		page
+			.getByRole('dialog', { name: msg('study.start.title') })
+			.getByRole('radio', { name: msg('study.start.all', { count: 2 }) })
 	).toBeVisible();
 });

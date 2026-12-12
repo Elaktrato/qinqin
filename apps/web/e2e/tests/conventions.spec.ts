@@ -17,7 +17,13 @@ const RETRIES = /\bretries\s*:|--retries\b/;
 
 function tsFiles(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-		e.isDirectory() ? (['test-results', 'playwright-report', 'fixtures'].includes(e.name) ? [] : tsFiles(join(dir, e.name))) : e.name.endsWith('.ts') ? [join(dir, e.name)] : []
+		e.isDirectory()
+			? ['test-results', 'playwright-report', 'fixtures'].includes(e.name)
+				? []
+				: tsFiles(join(dir, e.name))
+			: e.name.endsWith('.ts')
+				? [join(dir, e.name)]
+				: []
 	);
 }
 
@@ -58,7 +64,7 @@ test('nothing retries a failed test: config, specs, support code and the CI comm
 test('the rules catch what they are for', () => {
 	expect(SLEEPS.test('await page.waitForTimeout(500);')).toBe(true);
 	expect(SLEEPS.test('await new Promise((r) => setTimeout(r, 100));')).toBe(true);
-	expect(RETRIES.test("test.describe.configure({ retries: 2 });")).toBe(true);
+	expect(RETRIES.test('test.describe.configure({ retries: 2 });')).toBe(true);
 	expect(RETRIES.test('run: npm run e2e -- --retries 3')).toBe(true);
 	expect(RETRIES.test('retries: 0,')).toBe(true);
 	expect(SLEEPS.test('await expect.poll(() => f()).toBe(1);')).toBe(false);

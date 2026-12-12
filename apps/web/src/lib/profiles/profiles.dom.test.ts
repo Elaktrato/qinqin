@@ -7,7 +7,14 @@ import fx from '../../../../../docs/contracts/profiles/api.json';
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('#lib/api/friends.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/friends.ts')>();
-	return { ...real, nudgeFriend: vi.fn(), askFriend: vi.fn(), acceptRequest: vi.fn(), deleteRequest: vi.fn(), removeFriend: vi.fn() };
+	return {
+		...real,
+		nudgeFriend: vi.fn(),
+		askFriend: vi.fn(),
+		acceptRequest: vi.fn(),
+		deleteRequest: vi.fn(),
+		removeFriend: vi.fn()
+	};
 });
 vi.mock('#lib/api/profiles.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/profiles.ts')>();
@@ -28,7 +35,8 @@ const lena = () => profiles.decodePerson(structuredClone(fx.requester.answer));
 
 beforeEach(() => {
 	ctx = testContext();
-	for (const f of ['nudgeFriend', 'askFriend', 'acceptRequest', 'deleteRequest', 'removeFriend'] as const) vi.mocked(friends[f]).mockResolvedValue();
+	for (const f of ['nudgeFriend', 'askFriend', 'acceptRequest', 'deleteRequest', 'removeFriend'] as const)
+		vi.mocked(friends[f]).mockResolvedValue();
 	vi.mocked(profiles.saveProfile).mockImplementation(async () => mine());
 	vi.mocked(profiles.savePrivacy).mockImplementation(async (p) => p);
 });
@@ -59,9 +67,13 @@ describe('ProfileView', () => {
 		expect(screen.queryByText('days this week')).toBeNull();
 		// The Shared part (#364 part 2): the decks mei lets this viewer see, each opening its page.
 		expect(screen.getByRole('heading', { name: 'Shared' })).toBeTruthy();
-		expect(screen.getByRole('link', { name: /Kitchen and cooking/ }).getAttribute('href')).toBe('/flashcards/shared/40');
+		expect(screen.getByRole('link', { name: /Kitchen and cooking/ }).getAttribute('href')).toBe(
+			'/flashcards/shared/40'
+		);
 		expect(screen.getByRole('heading', { name: 'Groups you share' })).toBeTruthy();
-		expect(screen.getByText('mei chooses what shows here. You never see their study history, journal or cards.')).toBeTruthy();
+		expect(
+			screen.getByText('mei chooses what shows here. You never see their study history, journal or cards.')
+		).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Cheer mei on' }));
 		await waitFor(() => expect(friends.nudgeFriend).toHaveBeenCalledWith(7, 'keepGoing'));
 		expect((await screen.findByRole('button', { name: 'Cheer mei on' })).hasAttribute('disabled')).toBe(true);
@@ -77,7 +89,10 @@ describe('ProfileView', () => {
 	});
 
 	it('a preview has no actions and no menu', () => {
-		render(ProfileView, { props: { profile: mei(), back: '/profile/privacy', preview: true }, context: ctx.context });
+		render(ProfileView, {
+			props: { profile: mei(), back: '/profile/privacy', preview: true },
+			context: ctx.context
+		});
 		expect(screen.queryByRole('button', { name: /Cheer/ })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'More for mei' })).toBeNull();
 		expect(screen.getByText('A preview: nothing here can be changed.')).toBeTruthy();
@@ -94,7 +109,12 @@ describe('ProfileEditor', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: 'Jade' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		await waitFor(() =>
-			expect(profiles.saveProfile).toHaveBeenCalledWith({ name: 'Ela', about: 'Learning for trips to Taipei and Osaka.', tint: 2, languages: ['zh'] })
+			expect(profiles.saveProfile).toHaveBeenCalledWith({
+				name: 'Ela',
+				about: 'Learning for trips to Taipei and Osaka.',
+				tint: 2,
+				languages: ['zh']
+			})
 		);
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/profile'));
 		expect(screen.getByRole('link', { name: /Who sees these/ }).getAttribute('href')).toBe('/profile/privacy');
@@ -119,7 +139,9 @@ describe('PrivacyTable', () => {
 	it('friend requests from group members switch off, and the previews are links', async () => {
 		render(PrivacyTable, { props: { privacy: mine().privacy }, context: ctx.context });
 		await fireEvent.click(screen.getByRole('switch', { name: /Friend requests from group members/ }));
-		await waitFor(() => expect(profiles.savePrivacy).toHaveBeenCalledWith({ ...mine().privacy, groupRequests: false }));
+		await waitFor(() =>
+			expect(profiles.savePrivacy).toHaveBeenCalledWith({ ...mine().privacy, groupRequests: false })
+		);
 		expect(screen.getByRole('link', { name: 'A friend' }).getAttribute('href')).toBe('/profile/preview?as=friend');
 	});
 
@@ -129,11 +151,23 @@ describe('PrivacyTable', () => {
 		await fireEvent.click(screen.getByRole('button', { name: /Your course/ }));
 		await fireEvent.click(await screen.findByRole('radio', { name: /Everyone/ }));
 		expect(await screen.findByRole('alert')).toBeTruthy();
-		await waitFor(() => expect(screen.getByRole('button', { name: /Your course/ }).textContent).toContain('Only me'));
+		await waitFor(() =>
+			expect(screen.getByRole('button', { name: /Your course/ }).textContent).toContain('Only me')
+		);
 	});
 
 	it('the Shared part stays away while its audience keeps it from the viewer', () => {
-		render(ProfileView, { props: { profile: { ...mei(), sharedItems: null, shared: { streak: null, goal: null, week: null, course: null } }, back: '/community' }, context: ctx.context });
+		render(ProfileView, {
+			props: {
+				profile: {
+					...mei(),
+					sharedItems: null,
+					shared: { streak: null, goal: null, week: null, course: null }
+				},
+				back: '/community'
+			},
+			context: ctx.context
+		});
 		expect(screen.queryByRole('heading', { name: 'Shared' })).toBeNull();
 	});
 });

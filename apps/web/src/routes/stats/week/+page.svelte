@@ -21,7 +21,15 @@
 		weekHref,
 		weekRedirect
 	} from '#lib/weekly/week.ts';
-	import { dayName, dayShort, offlineText, summaryLines, weekHeading, weekRangeShort, type CharactersState } from '#lib/weekly/weekText.ts';
+	import {
+		dayName,
+		dayShort,
+		offlineText,
+		summaryLines,
+		weekHeading,
+		weekRangeShort,
+		type CharactersState
+	} from '#lib/weekly/weekText.ts';
 	import { timeChange, totalTime } from '#lib/weekly/weekView.ts';
 	import { formatDuration } from '#lib/stats/readingTime.ts';
 	import { formatNumber, formatWeekday } from '#lib/i18n/format.ts';
@@ -40,7 +48,6 @@
 	import type { StudyCard } from '#lib/studycore/types.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import PlanWeekLine from '#lib/studyplan/PlanWeekLine.svelte';
-
 
 	const session = useSession();
 
@@ -128,7 +135,12 @@
 					? { timelines, chars: null }
 					: { timelines, chars: universe.chars, cards: universe.cards };
 		try {
-			const loaded = await loadMilestones(session, id, { scope: 'week', language: lang, states: session.features, ...(week === undefined ? {} : { week }) });
+			const loaded = await loadMilestones(session, id, {
+				scope: 'week',
+				language: lang,
+				states: session.features,
+				...(week === undefined ? {} : { week })
+			});
 			if (seq === requestSeq) milestones = loaded;
 		} catch {
 			// The milestones are extra: the week stays without them.
@@ -186,7 +198,9 @@
 	const lines = $derived(view === null ? [] : summaryLines(view.summary, view.sources, characters, false));
 	const time = $derived(view === null ? null : totalTime(view.summary).value);
 	const change = $derived(view === null ? null : timeChange(view.summary));
-	const offline = $derived(view === null ? null : offlineText(view.activityError !== null, characters === 'unavailable'));
+	const offline = $derived(
+		view === null ? null : offlineText(view.activityError !== null, characters === 'unavailable')
+	);
 	const reached = $derived(
 		view === null || milestones === null
 			? null
@@ -224,37 +238,65 @@
 	{:else if loading && view === null}
 		<Skeleton shape="rows" count={4} label={t('weekly.page.loading')} />
 	{:else if error}
-		<StateNote kind="error" layout="inline" level={3} text={error} action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, language, monday, true) }} />
+		<StateNote
+			kind="error"
+			layout="inline"
+			level={3}
+			text={error}
+			action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, language, monday, true) }}
+		/>
 	{:else if view !== null}
 		{@const s = view.summary}
 		<div class="week-body" class:stale={busy} aria-busy={busy}>
 			<p class="headline">
 				{time === null
-					? t('weekly.page.headlineDays', { count: s.daysActive.of, active: formatNumber(s.daysActive.active) })
-					: t('weekly.page.headline', { count: s.daysActive.of, active: formatNumber(s.daysActive.active), time: formatDuration(time) })}
+					? t('weekly.page.headlineDays', {
+							count: s.daysActive.of,
+							active: formatNumber(s.daysActive.active)
+						})
+					: t('weekly.page.headline', {
+							count: s.daysActive.of,
+							active: formatNumber(s.daysActive.active),
+							time: formatDuration(time)
+						})}
 			</p>
 			{#if change !== null}<p class="change" class:up={change.direction === 'up'}>{change.text}</p>{/if}
 			{#if s.allVacation}<p class="quiet">{t('weekly.badge.allVacation')}</p>{/if}
 			{#if offline !== null}
 				<p class="quiet" role="status">
 					{offline}
-					<Button variant="plain" onclick={() => void load(workspaceId, language, monday, true)}>{t('weekly.retry')}</Button>
+					<Button variant="plain" onclick={() => void load(workspaceId, language, monday, true)}>
+						{t('weekly.retry')}
+					</Button>
 				</p>
 			{/if}
 
 			{#if s.days.length > 0}
 				<DayBars
 					label={t('weekly.page.byDay')}
-					days={s.days.map((d) => ({ key: d.date, label: dayShort(d.date), tip: dayName(d), value: d.points ?? 0, today: d.date === s.today, future: d.state === 'upcoming' }))}
+					days={s.days.map((d) => ({
+						key: d.date,
+						label: dayShort(d.date),
+						tip: dayName(d),
+						value: d.points ?? 0,
+						today: d.date === s.today,
+						future: d.state === 'upcoming'
+					}))}
 				/>
 			{/if}
 
 			<section aria-labelledby="week-compared">
-				<SectionHeading id="week-compared" level={3} text={s.inProgress ? t('weekly.page.compared') : t('weekly.page.comparedBefore')} />
+				<SectionHeading
+					id="week-compared"
+					level={3}
+					text={s.inProgress ? t('weekly.page.compared') : t('weekly.page.comparedBefore')}
+				/>
 				{#each lines as line (line.id)}
 					<Row
 						label={line.term}
-						value={line.comparison === null ? line.value : t('weekly.page.value', { value: line.value, comparison: line.comparison })}
+						value={line.comparison === null
+							? line.value
+							: t('weekly.page.value', { value: line.value, comparison: line.comparison })}
 						tone={line.trend === 'up' ? 'good' : 'muted'}
 					/>
 				{/each}
@@ -264,9 +306,21 @@
 
 			{#if reached !== null}
 				<section aria-labelledby="week-reached">
-					<SectionHeading id="week-reached" level={3} text={s.inProgress ? t('weekly.page.reached') : t('weekly.page.reachedPast', { range: shownRange })} />
+					<SectionHeading
+						id="week-reached"
+						level={3}
+						text={s.inProgress
+							? t('weekly.page.reached')
+							: t('weekly.page.reachedPast', { range: shownRange })}
+					/>
 					{#each reached as item (item.id)}
-						<Row label={item.title} sub={formatWeekday(item.day, 'long')} value={item.isNew ? MILESTONE_TEXT.isNew : undefined} tone="accent" href="/stats/milestones" />
+						<Row
+							label={item.title}
+							sub={formatWeekday(item.day, 'long')}
+							value={item.isNew ? MILESTONE_TEXT.isNew : undefined}
+							tone="accent"
+							href="/stats/milestones"
+						/>
 					{:else}
 						<p class="quiet">{MILESTONE_TEXT.none}</p>
 					{/each}

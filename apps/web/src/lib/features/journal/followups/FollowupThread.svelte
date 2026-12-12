@@ -129,10 +129,14 @@
 		<div class="mark">
 			{#if marked}
 				<p class="note">{t('journal.followup.marked')}</p>
-				<Button variant="plain" onclick={() => void fu.mark(annotationId, false)}>{t('journal.followup.undo')}</Button>
+				<Button variant="plain" onclick={() => void fu.mark(annotationId, false)}>
+					{t('journal.followup.undo')}
+				</Button>
 			{:else}
 				{#if fu.originalOk(annotationId)}<p class="note">{t('journal.followup.originalOk')}</p>{/if}
-				<Button variant="secondary" onclick={() => void fu.mark(annotationId, true)}>{t('journal.followup.notMistake')}</Button>
+				<Button variant="secondary" onclick={() => void fu.mark(annotationId, true)}>
+					{t('journal.followup.notMistake')}
+				</Button>
 			{/if}
 		</div>
 	{/if}
@@ -162,7 +166,9 @@
 				>
 					{busy ? t('journal.followup.thinking') : t('journal.followup.ask')}
 				</Button>
-				<Button variant="plain" onclick={() => fu.toggle(annotationId, false)}>{t('journal.followup.hide')}</Button>
+				<Button variant="plain" onclick={() => fu.toggle(annotationId, false)}>
+					{t('journal.followup.hide')}
+				</Button>
 			</div>
 		</form>
 	{:else}

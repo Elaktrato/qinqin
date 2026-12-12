@@ -27,22 +27,28 @@
 </script>
 
 <div class="glosses" bind:this={root}>
-{#each groups as group, groupIndex (groupIndex)}
-	{@const start = groupIndex === glosses.length}
-	<article class="dictionary">
-		<ol class="fa-glosses" tabindex="-1" data-folded-start={start ? '' : undefined}>
-			{#each group.glosses as gloss, glossIndex (glossIndex)}
-				<li>{#if gloss.mark}<span class="mark"><Tag>{markLabel(gloss.mark)}</Tag></span>{/if}{#if gloss.rich}<span class="rich"
-							><RichGloss nodes={gloss.rich} dictionaryId={gloss.dictionaryId ?? 0} /></span
-						>{:else}{gloss.text}{/if}</li>
-			{/each}
-		</ol>
-		<p class="fa-source">{group.dictionaryName}</p>
-	</article>
-{/each}
-{#if !revealed && foldedCount > 0}
-	<button type="button" class="more" onclick={reveal}>{t('flashcards.card.moreMeanings', { count: foldedCount })}</button>
-{/if}
+	{#each groups as group, groupIndex (groupIndex)}
+		{@const start = groupIndex === glosses.length}
+		<article class="dictionary">
+			<ol class="fa-glosses" tabindex="-1" data-folded-start={start ? '' : undefined}>
+				{#each group.glosses as gloss, glossIndex (glossIndex)}
+					<li>
+						{#if gloss.mark}<span class="mark">
+								<Tag>{markLabel(gloss.mark)}</Tag>
+							</span>{/if}{#if gloss.rich}<span class="rich">
+								<RichGloss nodes={gloss.rich} dictionaryId={gloss.dictionaryId ?? 0} />
+							</span>{:else}{gloss.text}{/if}
+					</li>
+				{/each}
+			</ol>
+			<p class="fa-source">{group.dictionaryName}</p>
+		</article>
+	{/each}
+	{#if !revealed && foldedCount > 0}
+		<button type="button" class="more" onclick={reveal}>
+			{t('flashcards.card.moreMeanings', { count: foldedCount })}
+		</button>
+	{/if}
 </div>
 
 <style>

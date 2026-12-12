@@ -3,7 +3,13 @@
 	// attention with its fix, and the safe repairs.
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { getHealth, runRepair, type HealthAnswer, type HealthFinding, type HealthRepair } from '#lib/api/adminHealth.ts';
+	import {
+		getHealth,
+		runRepair,
+		type HealthAnswer,
+		type HealthFinding,
+		type HealthRepair
+	} from '#lib/api/adminHealth.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Section, SectionHeading } from '#lib/ui/index.ts';
 	import { LEVEL_LABELS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine, tookLine } from './healthView';
@@ -63,7 +69,9 @@
 		<p aria-live="polite" data-testid="health-summary">
 			{#if loading && !answer}{t('admin.health.checking')}{:else if answer}{summaryLine(answer.report)}{/if}
 		</p>
-		<Button disabled={loading || busy} onclick={load}>{loading ? t('admin.health.checking') : t('admin.health.run')}</Button>
+		<Button disabled={loading || busy} onclick={load}>
+			{loading ? t('admin.health.checking') : t('admin.health.run')}
+		</Button>
 	</div>
 	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
 	{#if running}<p role="status" class="hint">{t('admin.health.repairRunning', { names: running })}</p>{/if}
@@ -81,13 +89,26 @@
 							{#if fix.command}
 								<p class="fix">{t('admin.health.fixCommand')} <code>{fix.command}</code></p>
 							{:else if fix.docs}
-								<p class="fix"><a href={fix.docs} target="_blank" rel="noopener noreferrer">{t('admin.health.readGuide')}</a></p>
+								<p class="fix">
+									<a href={fix.docs} target="_blank" rel="noopener noreferrer">
+										{t('admin.health.readGuide')}
+									</a>
+								</p>
 							{:else if fix.href}
-								<p class="fix"><a href={fix.href}>{t('admin.health.openSection', { section: fix.section ?? '' })}</a></p>
+								<p class="fix">
+									<a href={fix.href}>
+										{t('admin.health.openSection', { section: fix.section ?? '' })}
+									</a>
+								</p>
 							{:else if fix.repair && firstOfRepair(f, allFindings)}
 								{@const name = fix.repair}
 								<div class="fix">
-									<Button disabled={busy || (answer.repairing ?? []).includes(name)} onclick={() => repair(name)}>{REPAIR_LABELS[name]}</Button>
+									<Button
+										disabled={busy || (answer.repairing ?? []).includes(name)}
+										onclick={() => repair(name)}
+									>
+										{REPAIR_LABELS[name]}
+									</Button>
 								</div>
 							{/if}
 						</li>

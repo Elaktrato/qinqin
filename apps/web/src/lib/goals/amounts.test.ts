@@ -79,10 +79,7 @@ describe('flashcardAmounts', () => {
 	});
 
 	it('a card first reviewed yesterday adds no new card today', () => {
-		const out = flashcardAmounts(
-			[rv('2026-11-15T10:00:00Z', 'a'), rv('2026-11-16T10:00:00Z', 'a')],
-			UTC.dayOf
-		);
+		const out = flashcardAmounts([rv('2026-11-15T10:00:00Z', 'a'), rv('2026-11-16T10:00:00Z', 'a')], UTC.dayOf);
 		expect(out.get('2026-11-16')).toEqual({ newCards: 0, studySeconds: 0 });
 	});
 
@@ -102,7 +99,10 @@ describe('flashcardAmounts', () => {
 
 	it('keeps fractional seconds and caps each review', () => {
 		const out = flashcardAmounts(
-			[rv('2026-11-16T10:00:00Z', 'a', { durationMs: 1234 }), rv('2026-11-16T10:01:00Z', 'a', { durationMs: 61_000 })],
+			[
+				rv('2026-11-16T10:00:00Z', 'a', { durationMs: 1234 }),
+				rv('2026-11-16T10:01:00Z', 'a', { durationMs: 61_000 })
+			],
 			UTC.dayOf
 		);
 		expect(MAX_REVIEW_MS).toBe(60_000);
@@ -121,7 +121,10 @@ describe('amountsOf', () => {
 	it('joins both sources per day, empty days are NO_AMOUNTS', () => {
 		const of = amountsOf(
 			new Map([['2026-11-16', { newCards: 2, studySeconds: 30 }]]),
-			new Map<string, Record<string, number>>([['2026-11-16', { review: 7 }], ['2026-11-15', { read: 60 }]])
+			new Map<string, Record<string, number>>([
+				['2026-11-16', { review: 7 }],
+				['2026-11-15', { read: 60 }]
+			])
 		);
 		expect(of('2026-11-16')).toEqual({ activity: { review: 7 }, newCards: 2, studySeconds: 30 });
 		expect(of('2026-11-15')).toEqual({ activity: { read: 60 }, newCards: 0, studySeconds: 0 });

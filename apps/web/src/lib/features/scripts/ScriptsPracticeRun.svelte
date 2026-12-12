@@ -36,7 +36,9 @@
 		onanswer: (q: Question, ok: boolean) => void;
 	} = $props();
 
-	let run = $state.raw<RunState>(untrack(() => startRun(buildRound(system, mode, progress, Date.now(), Math.random))));
+	let run = $state.raw<RunState>(
+		untrack(() => startRun(buildRound(system, mode, progress, Date.now(), Math.random)))
+	);
 	let given = $state('');
 	let typed = $state('');
 	let showKey = $state(false);
@@ -56,7 +58,11 @@
 		practiceModes(
 			MODES.filter((m) => m !== 'write' || canWrite(system.id)),
 			noRomaji
-		).map((m) => ({ id: m, label: modeLabel(m), href: scriptsHref({ view: 'practice', system: system.id, mode: m }) }))
+		).map((m) => ({
+			id: m,
+			label: modeLabel(m),
+			href: scriptsHref({ view: 'practice', system: system.id, mode: m })
+		}))
 	);
 	const right = $derived(q === null ? null : (q.options.find((o) => q.accepts.includes(o)) ?? q.answer));
 
@@ -114,19 +120,37 @@
 
 	{#if blocked}
 		<div data-testid="romaji-hidden">
-			<StateNote kind="off" layout="inline" title={modeLabel(mode)} text={t('scripts.mode.romajiHidden')} action={{ label: t('scripts.run.back'), href: back }} />
+			<StateNote
+				kind="off"
+				layout="inline"
+				title={modeLabel(mode)}
+				text={t('scripts.mode.romajiHidden')}
+				action={{ label: t('scripts.run.back'), href: back }}
+			/>
 		</div>
 	{:else if run.questions.length === 0}
-		<StateNote kind="empty" layout="inline" title={t('scripts.run.emptyTitle')} text={t('scripts.run.empty')} action={{ label: t('scripts.run.back'), href: back }} />
+		<StateNote
+			kind="empty"
+			layout="inline"
+			title={t('scripts.run.emptyTitle')}
+			text={t('scripts.run.empty')}
+			action={{ label: t('scripts.run.back'), href: back }}
+		/>
 	{:else if q === null}
 		<div class="done">
 			<ResultHead
 				level={2}
 				title={t('scripts.run.done')}
 				line={`${systemLabel(system.id)} · ${modeLabel(mode)}`}
-				score={{ value: run.right, max: run.questions.length, text: t('scripts.run.score', { right: run.right, total: run.questions.length }) }}
+				score={{
+					value: run.right,
+					max: run.questions.length,
+					text: t('scripts.run.score', { right: run.right, total: run.questions.length })
+				}}
 			/>
-			<p class="score" role="status">{t('scripts.run.score', { right: run.right, total: run.questions.length })}</p>
+			<p class="score" role="status">
+				{t('scripts.run.score', { right: run.right, total: run.questions.length })}
+			</p>
 			<div class="actions">
 				<Button variant="primary" wide onclick={again}>{t('scripts.run.again')}</Button>
 				<Button variant="plain" href={back}>{t('scripts.run.back')}</Button>
@@ -144,12 +168,25 @@
 		</div>
 		<div class="prompt" class:compact={q.mode === 'write' || q.mode === 'type'}>
 			<p class="ask">{promptLabel(mode)}</p>
-			{#if !promptHidden}<span class="shown" lang={q.mode === 'recognise' || q.mode === 'read' ? system.language : undefined}>{q.prompt}</span>{/if}
+			{#if !promptHidden}<span
+					class="shown"
+					lang={q.mode === 'recognise' || q.mode === 'read' ? system.language : undefined}
+				>
+					{q.prompt}
+				</span>{/if}
 			{#if q.speak !== null}
-				<PlayButton clips={[]} speakText={q.speak} lang={system.language} {deviceVoice} label={promptHidden ? t('scripts.run.playSound') : q.prompt} />
+				<PlayButton
+					clips={[]}
+					speakText={q.speak}
+					lang={system.language}
+					{deviceVoice}
+					label={promptHidden ? t('scripts.run.playSound') : q.prompt}
+				/>
 			{/if}
 			{#if promptHidden}
-				<Button variant="plain" onclick={() => (showRomaji = true)} data-testid="show-romaji">{t('scripts.run.showRomaji')}</Button>
+				<Button variant="plain" onclick={() => (showRomaji = true)} data-testid="show-romaji">
+					{t('scripts.run.showRomaji')}
+				</Button>
 			{/if}
 		</div>
 
@@ -176,12 +213,22 @@
 			</div>
 		{:else if q.mode === 'write'}
 			{#key run.index}
-				<ScriptsWritePad glyph={q.answer} sound={promptHidden ? t('scripts.run.thisSound') : q.prompt} language={system.language} done={run.answered} onfinish={finishWrite} onskip={skipWrite} />
+				<ScriptsWritePad
+					glyph={q.answer}
+					sound={promptHidden ? t('scripts.run.thisSound') : q.prompt}
+					language={system.language}
+					done={run.answered}
+					onfinish={finishWrite}
+					onskip={skipWrite}
+				/>
 			{/key}
 		{:else}
 			<ChoiceGrid
 				label={promptLabel(mode)}
-				choices={q.options.map((option) => ({ value: option, lang: q.mode === 'recall' ? system.language : undefined }))}
+				choices={q.options.map((option) => ({
+					value: option,
+					lang: q.mode === 'recall' ? system.language : undefined
+				}))}
 				answered={run.answered}
 				{right}
 				picked={run.answered ? given : null}
@@ -199,9 +246,13 @@
 
 		<div class="dock">
 			{#if run.answered}
-				<Button variant="primary" wide onclick={next}>{run.index + 1 >= run.questions.length ? t('scripts.run.finish') : t('scripts.run.next')}</Button>
+				<Button variant="primary" wide onclick={next}>
+					{run.index + 1 >= run.questions.length ? t('scripts.run.finish') : t('scripts.run.next')}
+				</Button>
 			{:else if q.mode === 'type'}
-				<Button variant="primary" wide disabled={typed.trim() === ''} onclick={() => answer(typed)}>{t('scripts.run.check')}</Button>
+				<Button variant="primary" wide disabled={typed.trim() === ''} onclick={() => answer(typed)}>
+					{t('scripts.run.check')}
+				</Button>
 			{/if}
 		</div>
 	{/if}

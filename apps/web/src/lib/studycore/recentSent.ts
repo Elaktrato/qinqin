@@ -37,7 +37,11 @@ function read(store: Storage | null): Item[] {
 		return Array.isArray(parsed)
 			? parsed.filter(
 					(i): i is Item =>
-						typeof i === 'object' && i !== null && typeof i.userId === 'number' && typeof i.sentAt === 'number' && typeof i.event?.id === 'string'
+						typeof i === 'object' &&
+						i !== null &&
+						typeof i.userId === 'number' &&
+						typeof i.sentAt === 'number' &&
+						typeof i.event?.id === 'string'
 				)
 			: [];
 	} catch {
@@ -55,7 +59,10 @@ export function rememberSent(
 	if (store === null) return;
 	try {
 		const kept = read(store).filter((i) => nowMs - i.sentAt <= RECENT_SENT_TTL_MS);
-		const next = [...kept, ...events.filter((e) => remembered(e.type)).map((event) => ({ userId, sentAt: nowMs, event }))];
+		const next = [
+			...kept,
+			...events.filter((e) => remembered(e.type)).map((event) => ({ userId, sentAt: nowMs, event }))
+		];
 		store.setItem(RECENT_SENT_KEY, JSON.stringify(next.slice(-RECENT_SENT_MAX)));
 	} catch {
 		// Storage full or denied: the cache refresh covers it.
@@ -69,7 +76,9 @@ export function recentSentReviews(
 	store: Storage | null = defaultStorage()
 ): StudyEventBody[] {
 	return read(store)
-		.filter((i) => i.userId === userId && i.event.workspaceId === workspaceId && nowMs - i.sentAt <= RECENT_SENT_TTL_MS)
+		.filter(
+			(i) => i.userId === userId && i.event.workspaceId === workspaceId && nowMs - i.sentAt <= RECENT_SENT_TTL_MS
+		)
 		.map((i) => i.event);
 }
 

@@ -87,7 +87,9 @@
 	const available = $derived(allWidgets(states, session.workspaces.language));
 	const onHome = $derived(resolveLayout(layout.stored, available, 'home'));
 	const listed = $derived(onHome.map((widget) => widget.id));
-	const hidden = $derived(available.filter((widget) => widget.surfaces.includes('home') && !listed.includes(widget.id)));
+	const hidden = $derived(
+		available.filter((widget) => widget.surfaces.includes('home') && !listed.includes(widget.id))
+	);
 	const shownSections = $derived(sections.filter((section) => section.state === 'shown'));
 	const hiddenSections = $derived(sections.filter((section) => section.state === 'hidden'));
 	const emptyReason = $derived(homeEmptyReason(layout.stored, onHome.length));
@@ -169,7 +171,8 @@
 	}
 
 	function pressStart(event: PointerEvent, id: string): void {
-		if (event.pointerType === 'mouse' || (event.target as Element).closest('button, a, input, [role="radio"]')) return;
+		if (event.pointerType === 'mouse' || (event.target as Element).closest('button, a, input, [role="radio"]'))
+			return;
 		const el = event.currentTarget as Element;
 		holdThen(event, () => beginMove(id, event.pointerId, el));
 	}
@@ -253,7 +256,9 @@
 	let announcement = $state('');
 	// `index`: the widget's slot in the whole stored layout (ids of other workspaces and switched-off features too);
 	// `section`: a part outside the grid was taken off instead (it comes back to its own place).
-	let undo = $state<{ message: string; id: string; title: string; index: number; section?: HomeSection } | null>(null);
+	let undo = $state<{ message: string; id: string; title: string; index: number; section?: HomeSection } | null>(
+		null
+	);
 	let confirmingReset = $state(false);
 	let sheetOpen = $state(false);
 	let panelTab = $state<string>('widgets');
@@ -288,7 +293,10 @@
 	// Where focus goes when no widget is left to take it: Add widget (phone), the panel's first Add while its widget
 	// list shows, else the edit mode's heading.
 	function focusAfterLast(): void {
-		const panelAdd = panelTab === 'widgets' ? document.querySelector<HTMLElement>('[data-home-edit-panel] [data-action="add"]') : null;
+		const panelAdd =
+			panelTab === 'widgets'
+				? document.querySelector<HTMLElement>('[data-home-edit-panel] [data-action="add"]')
+				: null;
 		const target = phone ? addButton : panelAdd;
 		if (target) target.focus();
 		else document.getElementById('home-edit-heading')?.focus();
@@ -300,7 +308,12 @@
 		const slot = editableLayout(layout.stored).indexOf(widget.id);
 		if (!layout.set(toggleWidget(layout.stored, widget.id, false))) return;
 		// The strip is a polite status: it says what happened.
-		undo = { message: t('settings.home.removed', { widget: widget.title }), id: widget.id, title: widget.title, index: slot };
+		undo = {
+			message: t('settings.home.removed', { widget: widget.title }),
+			id: widget.id,
+			title: widget.title,
+			index: slot
+		};
 		await tick();
 		if (next !== null) focusAction(next, 'remove');
 		else focusAfterLast();
@@ -313,7 +326,13 @@
 	// A part outside the grid (the start offer): its owner keeps the choice; focus goes on to the first widget's ×.
 	async function removeSection(section: HomeSection): Promise<void> {
 		section.remove();
-		undo = { message: t('settings.home.removed', { widget: section.title }), id: section.id, title: section.title, index: -1, section };
+		undo = {
+			message: t('settings.home.removed', { widget: section.title }),
+			id: section.id,
+			title: section.title,
+			index: -1,
+			section
+		};
 		await tick();
 		if (listed.length > 0) focusAction(listed[0], 'remove');
 		else focusAfterLast();
@@ -498,7 +517,12 @@
 	});
 </script>
 
-<svelte:window onpointermove={pointerMove} onpointerup={pointerUp} onpointercancel={pointerCancel} onkeydown={keydown} />
+<svelte:window
+	onpointermove={pointerMove}
+	onpointerup={pointerUp}
+	onpointercancel={pointerCancel}
+	onkeydown={keydown}
+/>
 
 <p class="visually-hidden" role="status">{announcement}</p>
 
@@ -508,9 +532,9 @@
 		<Button variant="primary" onclick={done}>{t('common.action.done')}</Button>
 		<p class="hint">{t('app.home.edit.hint')}</p>
 		<p class="save-status" class:failed={layout.saveStatus === 'error'}>
-			{#if layout.syncing}{t('app.home.edit.loading')}{:else if layout.saveStatus === 'saving' || closing}{t('common.state.saving')}{:else if layout.saveStatus === 'saved'}{t(
-					'settings.home.saved'
-				)}{/if}
+			{#if layout.syncing}{t('app.home.edit.loading')}{:else if layout.saveStatus === 'saving' || closing}{t(
+					'common.state.saving'
+				)}{:else if layout.saveStatus === 'saved'}{t('settings.home.saved')}{/if}
 		</p>
 		{#if layout.syncError !== ''}
 			<div class="save-error" role="alert">
@@ -582,7 +606,13 @@
 						>
 							{#if editing}
 								<div class="tools">
-									<span class="grip" aria-hidden="true" onpointerdown={(event) => grab(event, widget.id)}><Icon name="grip" /></span>
+									<span
+										class="grip"
+										aria-hidden="true"
+										onpointerdown={(event) => grab(event, widget.id)}
+									>
+										<Icon name="grip" />
+									</span>
 									<!-- Takes focus when the widget was just added or brought back (script focus only). -->
 									<span class="name" tabindex="-1" data-name>{widget.title}</span>
 									<IconButton
@@ -616,7 +646,10 @@
 											label={t('settings.home.heatmapLayout')}
 											sub={t('settings.home.layoutStats')}
 											value={heatmap.value}
-											options={HEATMAP_LAYOUTS.map((option) => ({ value: option, label: t(LAYOUT_TEXT[option]) }))}
+											options={HEATMAP_LAYOUTS.map((option) => ({
+												value: option,
+												label: t(LAYOUT_TEXT[option])
+											}))}
 											onchange={(value) => void chooseHeatmap(value as HeatmapLayout)}
 										/>
 										{#if heatmap.error}<p class="error">{heatmap.error}</p>{/if}
@@ -640,15 +673,19 @@
 		{:else if switchesSettled}
 			<p class="empty">
 				{emptyReason === 'none-chosen' ? t('app.home.noWidgets') : t('app.home.noWidgetsHere')}
-				<Msg key="app.home.edit.emptyLink"
-					>{#snippet link(text: string)}<button type="button" class="link" onclick={() => void start()}>{text}</button>{/snippet}</Msg
-				>
+				<Msg key="app.home.edit.emptyLink">
+					{#snippet link(text: string)}<button type="button" class="link" onclick={() => void start()}>
+							{text}
+						</button>{/snippet}
+				</Msg>
 			</p>
 		{/if}
 
 		{#if editing && phone}
 			<div class="add-row">
-				<Button icon="add" wide bind:element={addButton} onclick={() => (sheetOpen = true)}>{t('app.home.edit.add')}</Button>
+				<Button icon="add" wide bind:element={addButton} onclick={() => (sheetOpen = true)}>
+					{t('app.home.edit.add')}
+				</Button>
 			</div>
 		{/if}
 		{#if editing && !isDefault}
@@ -670,7 +707,9 @@
 				     could land on top of a pin still saving) nor drops a change that failed to save. -->
 				{#snippet panel(id)}
 					<div hidden={id !== 'widgets'}>{@render hiddenList()}</div>
-					<div hidden={id !== 'bar'} data-home-edit-bar><NavLayoutEditor level={3} bind:status={barStatus} /></div>
+					<div hidden={id !== 'bar'} data-home-edit-bar>
+						<NavLayoutEditor level={3} bind:status={barStatus} />
+					</div>
 				{/snippet}
 			</Tabs>
 		</aside>
@@ -690,7 +729,9 @@
 
 {#if !editing && (placed.length > 0 || switchesSettled)}
 	<div class="edit-entry">
-		<Button variant="plain" icon="edit" bind:element={editButton} onclick={() => void start()}>{t('app.home.edit.title')}</Button>
+		<Button variant="plain" icon="edit" bind:element={editButton} onclick={() => void start()}>
+			{t('app.home.edit.title')}
+		</Button>
 	</div>
 {/if}
 
@@ -706,7 +747,11 @@
 		<ul class="sheet-list">
 			{#each hiddenSections as section (section.id)}
 				<li data-hidden-section={section.id}>
-					<Row label={section.title} sub={section.description} onclick={() => void restoreSectionFromSheet(section)}>
+					<Row
+						label={section.title}
+						sub={section.description}
+						onclick={() => void restoreSectionFromSheet(section)}
+					>
 						{#snippet lead()}<Icon name="add" />{/snippet}
 					</Row>
 				</li>
@@ -766,8 +811,10 @@
 						icon="add"
 						data-action="add"
 						aria-label={t('app.home.edit.addNamed', { widget: section.title })}
-						onclick={() => void restoreSection(section)}>{t('app.home.edit.addShort')}</Button
+						onclick={() => void restoreSection(section)}
 					>
+						{t('app.home.edit.addShort')}
+					</Button>
 				</li>
 			{/each}
 			{#each hidden as widget (widget.id)}
@@ -782,8 +829,10 @@
 						icon="add"
 						data-action="add"
 						aria-label={t('app.home.edit.addNamed', { widget: widget.title })}
-						onclick={() => void add(widget)}>{t('app.home.edit.addShort')}</Button
+						onclick={() => void add(widget)}
 					>
+						{t('app.home.edit.addShort')}
+					</Button>
 				</li>
 			{/each}
 		</ul>
@@ -794,8 +843,8 @@
 {#snippet parkedNote()}
 	{#if parked.length > 0}
 		<p class="hint parked">
-			{#each parked as widget, index (widget.id)}{index > 0 ? ', ' : ''}<strong>{widget.title}</strong
-				> ({widget.feature}){/each}
+			{#each parked as widget, index (widget.id)}{index > 0 ? ', ' : ''}<strong>{widget.title}</strong>
+				({widget.feature}){/each}
 			{t('settings.home.parked', { count: parked.length })}
 		</p>
 	{/if}

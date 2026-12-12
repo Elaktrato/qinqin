@@ -97,7 +97,8 @@ export function buildWordMap(input: WordMapInput): MapBranch[] {
 	const related: MapWord[] = [];
 	for (const group of input.entry.senseGroups ?? []) {
 		for (const tag of group.tags ?? []) {
-			if (tag.startsWith(TAG_ANTONYM)) pushWord(opposites, parseXref(tag.slice(TAG_ANTONYM.length)).headword, own, MAX_OPPOSITES);
+			if (tag.startsWith(TAG_ANTONYM))
+				pushWord(opposites, parseXref(tag.slice(TAG_ANTONYM.length)).headword, own, MAX_OPPOSITES);
 		}
 		for (const gloss of group.glosses ?? []) {
 			for (const word of cedictRefs(gloss, 'opposite', input.hant)) pushWord(opposites, word, own, MAX_OPPOSITES);

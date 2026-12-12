@@ -18,7 +18,9 @@ describe('soundsOf', () => {
 			{ text: 'wèi', lang: 'zh-Latn-pinyin' },
 			{ text: 'ㄨㄟˋ', lang: 'zh-Bopo' }
 		]);
-		expect(soundsOf(zh.characters['未'], view({ bopomofo: 'never' }))).toEqual([{ text: 'wèi', lang: 'zh-Latn-pinyin' }]);
+		expect(soundsOf(zh.characters['未'], view({ bopomofo: 'never' }))).toEqual([
+			{ text: 'wèi', lang: 'zh-Latn-pinyin' }
+		]);
 		expect(soundsOf(zh.characters['未'], hidden)).toEqual([]);
 	});
 	it('always shows a kanji its kana readings', () => {
@@ -49,11 +51,26 @@ describe('exampleOf', () => {
 			sounds: [{ text: 'zhōu mò', lang: 'zh-Latn-pinyin' }],
 			meaning: 'weekend'
 		});
-		expect(exampleOf(zh.characters['末'], 'zh', hidden)).toEqual({ word: '周末', lang: 'zh-Hans', sounds: [], meaning: 'weekend' });
+		expect(exampleOf(zh.characters['末'], 'zh', hidden)).toEqual({
+			word: '周末',
+			lang: 'zh-Hans',
+			sounds: [],
+			meaning: 'weekend'
+		});
 	});
 	it('gives a kanji example its kana, a kana example its romaji only where shown', () => {
-		expect(exampleOf(ja.characters['力'], 'ja', hidden)).toEqual({ word: '協力', lang: 'ja', sounds: [{ text: 'きょうりょく', lang: 'ja' }], meaning: 'cooperation' });
-		expect(exampleOf(ja.characters['ン'], 'ja', view())).toEqual({ word: 'パン', lang: 'ja', sounds: [{ text: 'pan', lang: 'ja-Latn' }], meaning: 'bread' });
+		expect(exampleOf(ja.characters['力'], 'ja', hidden)).toEqual({
+			word: '協力',
+			lang: 'ja',
+			sounds: [{ text: 'きょうりょく', lang: 'ja' }],
+			meaning: 'cooperation'
+		});
+		expect(exampleOf(ja.characters['ン'], 'ja', view())).toEqual({
+			word: 'パン',
+			lang: 'ja',
+			sounds: [{ text: 'pan', lang: 'ja-Latn' }],
+			meaning: 'bread'
+		});
 		expect(exampleOf(ja.characters['ン'], 'ja', hidden).sounds).toEqual([]);
 	});
 });

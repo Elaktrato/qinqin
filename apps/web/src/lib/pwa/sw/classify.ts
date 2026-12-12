@@ -22,7 +22,9 @@ export interface ClassifyCtx {
 /** normalizeUrl: path plus query with the keys sorted - the cache key of an API request. */
 export function normalizeUrl(url: string): string {
 	const parsed = new URL(url, 'https://x.invalid');
-	const pairs = [...parsed.searchParams.entries()].sort(([a, av], [b, bv]) => (a === b ? (av < bv ? -1 : av > bv ? 1 : 0) : a < b ? -1 : 1));
+	const pairs = [...parsed.searchParams.entries()].sort(([a, av], [b, bv]) =>
+		a === b ? (av < bv ? -1 : av > bv ? 1 : 0) : a < b ? -1 : 1
+	);
 	if (pairs.length === 0) return parsed.pathname;
 	return `${parsed.pathname}?${new URLSearchParams(pairs).toString()}`;
 }

@@ -43,7 +43,10 @@ vi.mock('#lib/api/sharedDecks.ts', () => ({ listSharedDecks: vi.fn(async () => [
 vi.mock('#lib/api/activityFeed.ts', () => ({
 	groupFeed: vi.fn(async () => []),
 	feedPreview: vi.fn(async () => []),
-	loadFeedSharing: vi.fn(async () => ({ kinds: { streak: false, unit: false, section: false, level: false, deck: false }, groups: [] })),
+	loadFeedSharing: vi.fn(async () => ({
+		kinds: { streak: false, unit: false, section: false, level: false, deck: false },
+		groups: []
+	})),
 	saveFeedSharing: vi.fn(),
 	reactToItem: vi.fn()
 }));
@@ -85,7 +88,11 @@ afterEach(() => {
 
 const open = () => render(GroupPage, { props: { id: 3 }, context: ctx.context });
 
-const manage = (o: object = {}) => render(GroupManage, { props: { group: view({ role: 'groupAdmin', ...o }) as never, onchange: vi.fn() }, context: ctx.context });
+const manage = (o: object = {}) =>
+	render(GroupManage, {
+		props: { group: view({ role: 'groupAdmin', ...o }) as never, onchange: vi.fn() },
+		context: ctx.context
+	});
 
 describe('GroupPage (#364 GroupPage board)', () => {
 	it('a member sees the group, its tabs and its group admins, never the members', async () => {
@@ -95,7 +102,9 @@ describe('GroupPage (#364 GroupPage board)', () => {
 		expect(screen.getAllByText('Group admins: ann').length).toBeGreaterThan(0);
 		expect(screen.getByRole('tab', { name: 'Now' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('tab', { name: 'Members' }));
-		expect(await screen.findByText('Only the group admins see who is in the group. These are the group admins.')).toBeTruthy();
+		expect(
+			await screen.findByText('Only the group admins see who is in the group. These are the group admins.')
+		).toBeTruthy();
 		expect(api.groupMembers).not.toHaveBeenCalled();
 		expect(screen.queryByRole('link', { name: 'Manage' })).toBeNull();
 		expect(screen.getByRole('button', { name: 'Leave the group' })).toBeTruthy();
@@ -133,7 +142,9 @@ describe('GroupPage (#364 GroupPage board)', () => {
 	});
 
 	it('a group the caller is not in reads as not found', async () => {
-		vi.mocked(api.getGroup).mockRejectedValue(new ApiError(404, JSON.stringify({ error: 'not_found', message: 'x' })));
+		vi.mocked(api.getGroup).mockRejectedValue(
+			new ApiError(404, JSON.stringify({ error: 'not_found', message: 'x' }))
+		);
 		open();
 		expect(await screen.findByText('This group does not exist, or you are not in it.')).toBeTruthy();
 	});
@@ -153,7 +164,9 @@ describe('GroupManage (#364 GroupManage board)', () => {
 	});
 
 	it('invites by username', async () => {
-		vi.mocked(api.askToJoin).mockResolvedValue({ member: { id: 9, username: 'tom', role: 'member', status: 'pending', joinedAt: null } });
+		vi.mocked(api.askToJoin).mockResolvedValue({
+			member: { id: 9, username: 'tom', role: 'member', status: 'pending', joinedAt: null }
+		});
 		manage();
 		await screen.findByText('ben');
 		await fireEvent.input(screen.getByLabelText('Username'), { target: { value: ' tom ' } });

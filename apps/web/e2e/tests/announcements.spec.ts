@@ -11,11 +11,23 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('banners, dismissal, the list, and a group admin writing to the group', async ({ page, browser, baseURL, admin, learner }) => {
+test('banners, dismissal, the list, and a group admin writing to the group', async ({
+	page,
+	browser,
+	baseURL,
+	admin,
+	learner
+}) => {
 	const tag = randomBytes(3).toString('hex');
-	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: `Class ${tag}`, description: '' });
+	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', {
+		name: `Class ${tag}`,
+		description: ''
+	});
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
-	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
+	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, {
+		role: 'groupAdmin',
+		currentPassword: ADMIN.password
+	});
 	const everyone = `Maintenance ${tag}`;
 	const { announcement } = await admin.post<{ announcement: { id: number } }>('/api/admin/announcements', {
 		audience: 'all',
@@ -28,8 +40,14 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 		// The group admin writes to the group on the group's page.
 		const note = `Homework ${tag}`;
 		await page.goto(`/groups/${group.id}/admin/announcements`);
-		await page.getByRole('textbox', { name: msg('announcements.editor.title'), exact: true }).first().fill(note);
-		await page.getByRole('textbox', { name: msg('announcements.editor.body'), exact: true }).first().fill('Page 12');
+		await page
+			.getByRole('textbox', { name: msg('announcements.editor.title'), exact: true })
+			.first()
+			.fill(note);
+		await page
+			.getByRole('textbox', { name: msg('announcements.editor.body'), exact: true })
+			.first()
+			.fill('Page 12');
 		await page.getByRole('button', { name: msg('announcements.editor.publish'), exact: true }).click();
 		await expect(page.getByRole('list', { name: msg('announcements.manage.title') })).toContainText(note);
 
@@ -38,7 +56,10 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 		const first = page.getByRole('region', { name: everyone });
 		await expect(first).toBeVisible();
 		await expect(first).toContainText('<b>not bold</b>');
-		await expect(first.getByRole('link', { name: 'https://example.org/status' })).toHaveAttribute('rel', 'noopener noreferrer nofollow');
+		await expect(first.getByRole('link', { name: 'https://example.org/status' })).toHaveAttribute(
+			'rel',
+			'noopener noreferrer nofollow'
+		);
 		await expect(page.getByRole('region', { name: note })).toHaveCount(0);
 		await expectNoSidewaysScroll(page, 'Home with a banner');
 		await first.getByRole('button', { name: msg('banners.next') }).click();
@@ -59,9 +80,16 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 		const username = `out-${tag}`;
 		const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 		await admin.post('/api/auth/register', { username, password });
-		const res = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+		const res = await fetch(`${baseURL}/api/auth/login`, {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify({ username, password })
+		});
 		expect(res.ok).toBe(true);
-		const ctx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, username, password) });
+		const ctx = await browser.newContext({
+			viewport: PHONE,
+			storageState: await sessionState(baseURL!, username, password)
+		});
 		const other = await ctx.newPage();
 		await other.goto('/announcements');
 		const theirs = other.getByRole('main');

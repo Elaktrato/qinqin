@@ -33,7 +33,14 @@ function mount(depth = 1) {
 		hold() {},
 		closeFrame
 	} as unknown as LookupController;
-	const frame: PopupFrame = { id: 3, depth, anchor: { x: 10, y: 10, w: 20, h: 20 }, text: '你好', offset: 0, results: [] };
+	const frame: PopupFrame = {
+		id: 3,
+		depth,
+		anchor: { x: 10, y: 10, w: 20, h: 20 },
+		text: '你好',
+		offset: 0,
+		results: []
+	};
 	const info = { mode: 'hover', lang: 'zh', textLang: 'zh-Hans', note: '', paragraph: '' } as unknown as StackInfo;
 	render(PopupFrameView, { props: { frame, info, lookup, studyWorkspaceId: null }, context: ctx.context });
 	return { closeFrame };
@@ -66,7 +73,9 @@ describe('PopupFrameView (#102)', () => {
 	});
 
 	it('marks nested popups by depth with an --accent start line (an inset, a shape), not by colours', () => {
-		expect(style).toMatch(/\.popup:not\(\.depth-1\)\s*\{[^}]*box-shadow:\s*inset 2px 0 0 var\(--accent\),\s*var\(--shadow-float\)/);
+		expect(style).toMatch(
+			/\.popup:not\(\.depth-1\)\s*\{[^}]*box-shadow:\s*inset 2px 0 0 var\(--accent\),\s*var\(--shadow-float\)/
+		);
 		expect(style).not.toMatch(/--warn/);
 	});
 

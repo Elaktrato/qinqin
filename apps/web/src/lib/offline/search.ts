@@ -92,14 +92,26 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 			})
 		);
 
-	tier((await db.entriesByForm(text)).filter((e) => e.forms.some((f) => f.text === text)).map((entry) => ({ entry, source: 'written' })));
+	tier(
+		(await db.entriesByForm(text))
+			.filter((e) => e.forms.some((f) => f.text === text))
+			.map((entry) => ({ entry, source: 'written' }))
+	);
 	const plain = searchPlain(language, text);
 	if (plain !== '' && out.length < limit) {
 		readingTier(await db.entriesByPlain(plain), (r) => r.plain === plain);
-		if (out.length < limit) readingTier(await db.entriesByPlainPrefix(plain, TIER_CAP), (r) => r.plain.startsWith(plain) && r.type !== 'bopomofo');
+		if (out.length < limit)
+			readingTier(
+				await db.entriesByPlainPrefix(plain, TIER_CAP),
+				(r) => r.plain.startsWith(plain) && r.type !== 'bopomofo'
+			);
 	}
 	const lower = text.toLowerCase();
-	if (out.length < limit) readingTier(await db.entriesByPlainPrefix(lower, TIER_CAP), (r) => r.plain.startsWith(lower) && r.type === 'bopomofo');
+	if (out.length < limit)
+		readingTier(
+			await db.entriesByPlainPrefix(lower, TIER_CAP),
+			(r) => r.plain.startsWith(lower) && r.type === 'bopomofo'
+		);
 	if (out.length < limit) tier(await glossTier(db, lower));
 	return out;
 }
@@ -118,7 +130,8 @@ async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRe
 			continue;
 		}
 		const senses = await db.sensesOf(entry.dict, entry.rev, entry.id);
-		if (senses.some((s) => s.glosses.some((g) => startsAtWord(g.toLowerCase(), lower)))) out.push({ entry, source: 'gloss' });
+		if (senses.some((s) => s.glosses.some((g) => startsAtWord(g.toLowerCase(), lower))))
+			out.push({ entry, source: 'gloss' });
 	}
 	return out;
 }
@@ -140,8 +153,18 @@ export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promi
 			const gloss = senses.flatMap((s) => s.glosses)[0];
 			if (gloss !== undefined) glosses.push({ dictionaryId: r.dict, gloss });
 		}
-		const radical = (await Promise.all(records.map((r) => db.linksFrom(r.dict, r.rev, id)))).flat().filter((l) => l.type === 'radical').map((l) => l.toId).sort((a, b) => a - b)[0] ?? null;
-		hits.push({ ...baseOf(records, dicts.get(records[0].dict)?.language ?? q.lang, firstSense, radical), source, glosses, levels: [] });
+		const radical =
+			(await Promise.all(records.map((r) => db.linksFrom(r.dict, r.rev, id))))
+				.flat()
+				.filter((l) => l.type === 'radical')
+				.map((l) => l.toId)
+				.sort((a, b) => a - b)[0] ?? null;
+		hits.push({
+			...baseOf(records, dicts.get(records[0].dict)?.language ?? q.lang, firstSense, radical),
+			source,
+			glosses,
+			levels: []
+		});
 	}
 	return hits;
 }

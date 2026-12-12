@@ -5,7 +5,19 @@ import { decodeInbox, NOTIFICATION_KINDS, NOTIFICATION_LIMITS, type Notification
 // docs/contracts/notifications/items.json (compared with the server by notify/contract_test.go): every item has
 // exactly the members the client reads and decodes unchanged.
 const keys = (o: object) => Object.keys(o).sort();
-const ITEM: (keyof NotificationItem)[] = ['id', 'kind', 'at', 'read', 'actor', 'subject', 'detail', 'ref', 'count', 'phase', 'request'];
+const ITEM: (keyof NotificationItem)[] = [
+	'id',
+	'kind',
+	'at',
+	'read',
+	'actor',
+	'subject',
+	'detail',
+	'ref',
+	'count',
+	'phase',
+	'request'
+];
 
 describe('notifications items.json', () => {
 	it('decodes the list unchanged', () => {

@@ -2,7 +2,17 @@ import { describe, expect, it } from 'vitest';
 import type { Question, Step } from './flow';
 import { FlowRun } from './run.svelte';
 
-const q = (word: string): Step => ({ kind: 'question', question: { id: `meaning:${word}:0`, type: 'meaning', word, prompt: word, answer: `${word}!`, choices: [`${word}!`, 'x'] } });
+const q = (word: string): Step => ({
+	kind: 'question',
+	question: {
+		id: `meaning:${word}:0`,
+		type: 'meaning',
+		word,
+		prompt: word,
+		answer: `${word}!`,
+		choices: [`${word}!`, 'x']
+	}
+});
 
 describe('FlowRun: one pass through a lesson (#222)', () => {
 	it('walks the steps; a question needs an answer before it can move on', () => {
@@ -63,7 +73,10 @@ describe('FlowRun: one pass through a lesson (#222)', () => {
 	});
 
 	it('a placement exam stops once its result is decided (#224, Ruling 14)', () => {
-		const run = new FlowRun([q('a'), q('b'), q('c'), q('d')], { retry: false, stopWhen: (r) => r.filter((x) => !x.right).length >= 2 });
+		const run = new FlowRun([q('a'), q('b'), q('c'), q('d')], {
+			retry: false,
+			stopWhen: (r) => r.filter((x) => !x.right).length >= 2
+		});
 		run.answer('x');
 		run.next();
 		expect(run.done).toBe(false);

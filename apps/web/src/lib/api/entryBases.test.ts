@@ -43,7 +43,10 @@ describe('loadEntryBases', () => {
 	it('asks for the glosses and levels as well (#305, the card browser)', async () => {
 		vi.mocked(api).mockResolvedValueOnce([] as never);
 		await loadEntryBases(cache, [7]);
-		expect(vi.mocked(api)).toHaveBeenCalledWith('/api/entries/bases', { method: 'POST', body: { ids: [7], with: ['glosses', 'levels'] } });
+		expect(vi.mocked(api)).toHaveBeenCalledWith('/api/entries/bases', {
+			method: 'POST',
+			body: { ids: [7], with: ['glosses', 'levels'] }
+		});
 	});
 
 	it('requests in chunks of 500 with at most two in flight', async () => {

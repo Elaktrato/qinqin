@@ -17,13 +17,7 @@ export { MASTERY_THRESHOLD };
 // estimated JLPT words, and any locally installed scheme) are
 // offered as `scheme:` groupings; a word scheme groups the characters its
 // words are written with (GET /api/schemes/{id}/characters).
-export type GroupKey =
-	| 'grade'
-	| 'freq'
-	| 'strokes'
-	| 'common'
-	| 'hkgrade'
-	| `scheme:${number}`;
+export type GroupKey = 'grade' | 'freq' | 'strokes' | 'common' | 'hkgrade' | `scheme:${number}`;
 
 export interface GroupOption {
 	key: GroupKey;
@@ -124,16 +118,15 @@ export function groupOptions(language: string, schemes: readonly Scheme[]): Grou
 	const lang = primarySubtag(language);
 	const builtIn = lang === 'ja' ? JA_OPTIONS : lang === 'zh' ? ZH_OPTIONS : null;
 	if (builtIn === null) return [];
-	const shown = schemes.filter((scheme) => primarySubtag(scheme.language) === lang && !isSampleScheme(scheme) && !isHiddenScheme(scheme));
+	const shown = schemes.filter(
+		(scheme) => primarySubtag(scheme.language) === lang && !isSampleScheme(scheme) && !isHiddenScheme(scheme)
+	);
 	const named = new Map<string, number>();
 	for (const scheme of shown) named.set(scheme.name, (named.get(scheme.name) ?? 0) + 1);
-	const fromSchemes = shown.map(
-		(scheme): GroupOption => ({
-			key: `scheme:${scheme.id}`,
-			label:
-				(named.get(scheme.name) ?? 0) > 1 && scheme.packId ? `${scheme.name} · ${scheme.packId}` : scheme.name
-		})
-	);
+	const fromSchemes = shown.map((scheme): GroupOption => ({
+		key: `scheme:${scheme.id}`,
+		label: (named.get(scheme.name) ?? 0) > 1 && scheme.packId ? `${scheme.name} · ${scheme.packId}` : scheme.name
+	}));
 	return [...builtIn.map((option) => ({ ...option })), ...fromSchemes];
 }
 
@@ -178,7 +171,8 @@ const FREQ_LAST: Slot = { id: 'freq-5', label: '2001–2501', rank: FREQ_LAST_BU
 
 function freqSlot(row: CharRow): Slot {
 	const f = row.f;
-	if (!isPositiveInt(f)) return { id: 'freq-none', label: t('stats.map.slot.notRanked'), rank: Number.MAX_SAFE_INTEGER };
+	if (!isPositiveInt(f))
+		return { id: 'freq-none', label: t('stats.map.slot.notRanked'), rank: Number.MAX_SAFE_INTEGER };
 	const bucket = Math.ceil(f / FREQ_BUCKET);
 	if (bucket >= FREQ_LAST_BUCKET) return FREQ_LAST;
 	const from = (bucket - 1) * FREQ_BUCKET + 1;
@@ -237,10 +231,7 @@ function schemeSlotter(members: readonly SchemeLevelMembers[] | undefined): (row
 	};
 }
 
-function slotterFor(
-	key: GroupKey,
-	members: readonly SchemeLevelMembers[] | undefined
-): (row: CharRow) => Slot {
+function slotterFor(key: GroupKey, members: readonly SchemeLevelMembers[] | undefined): (row: CharRow) => Slot {
 	switch (key) {
 		case 'grade':
 			return gradeSlot;
@@ -306,10 +297,7 @@ export function masteryGlyphs(chars: readonly CharRow[]): string[] {
  * forms does not inflate the cell. The reviewed-card count is the one of
  * the form that set the score.
  */
-export function cellStates(
-	chars: readonly CharRow[],
-	mastery: ReadonlyMap<string, CharMastery>
-): CellState[] {
+export function cellStates(chars: readonly CharRow[], mastery: ReadonlyMap<string, CharMastery>): CellState[] {
 	return chars.map((row) => {
 		let score = 0;
 		let reviewedCards = 0;
@@ -324,7 +312,13 @@ export function cellStates(
 			}
 		}
 		const paused = reviewedCards > 0 && suspended === reviewedCards;
-		return { char: row, score, stage: charStage(score), reviewedCards, ...(paused ? { paused: true as const } : {}) };
+		return {
+			char: row,
+			score,
+			stage: charStage(score),
+			reviewedCards,
+			...(paused ? { paused: true as const } : {})
+		};
 	});
 }
 
@@ -395,11 +389,7 @@ function matchesStage(cell: CellState, filter: StageFilter): boolean {
  * NFKC, Latin tone marks and hiragana/katakana do not matter. A blank
  * query matches everything.
  */
-export function filterCells(
-	cells: readonly CellState[],
-	filter: StageFilter,
-	query: string
-): CellState[] {
+export function filterCells(cells: readonly CellState[], filter: StageFilter, query: string): CellState[] {
 	const needle = fold(query.trim()).replaceAll(FIELD_SEPARATOR, '');
 	return cells.filter((cell) => {
 		if (!matchesStage(cell, filter)) return false;

@@ -47,7 +47,9 @@ function browser(): AddonBrowser {
 	};
 }
 
-function move(opts: { shift?: boolean; alt?: boolean; ctrl?: boolean; type?: string; x?: number; y?: number } = {}): void {
+function move(
+	opts: { shift?: boolean; alt?: boolean; ctrl?: boolean; type?: string; x?: number; y?: number } = {}
+): void {
 	const e = new MouseEvent('pointermove', {
 		clientX: opts.x ?? 50,
 		clientY: opts.y ?? 50,
@@ -72,7 +74,8 @@ describe('PageAgent', () => {
 		registerAnswer = true;
 		iframes = [];
 		stop = null;
-		document.body.innerHTML = '<p id="a">私は学校に行きます。</p><p id="b">毎朝、<b>水</b>を飲みます。それから出かけます。</p>';
+		document.body.innerHTML =
+			'<p id="a">私は学校に行きます。</p><p id="b">毎朝、<b>水</b>を飲みます。それから出かけます。</p>';
 		caret = { node: document.querySelector('b')!.firstChild!, offset: 0 };
 		const create = document.createElement.bind(document);
 		vi.spyOn(document, 'createElement').mockImplementation(((tag: string, options?: ElementCreationOptions) => {
@@ -105,7 +108,9 @@ describe('PageAgent', () => {
 		expect(iframes).toHaveLength(1);
 		const iframe = iframes[0];
 		const url = new URL(iframe.src);
-		expect(`${url.protocol}//${url.host}${url.pathname}`).toBe(`chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/frame.html`);
+		expect(`${url.protocol}//${url.host}${url.pathname}`).toBe(
+			`chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/frame.html`
+		);
 		const key = url.hash.slice(1);
 		let port: MessagePort | null = null;
 		let target = '';
@@ -185,7 +190,15 @@ describe('PageAgent', () => {
 		expect(document.querySelector('qinqin-addon')).not.toBeNull();
 		const { received, key } = await connect();
 		expect(key).toMatch(/^[0-9a-f]{32}$/);
-		expect(received).toEqual([{ qinqin: 1, type: 'point', sentence: '毎朝、水を飲みます。', offset: 3, anchor: { x: 0, y: 0, w: 0, h: 0 } }]);
+		expect(received).toEqual([
+			{
+				qinqin: 1,
+				type: 'point',
+				sentence: '毎朝、水を飲みます。',
+				offset: 3,
+				anchor: { x: 0, y: 0, w: 0, h: 0 }
+			}
+		]);
 		expect(JSON.stringify(received)).not.toContain('私は');
 		expect(JSON.stringify(received)).not.toContain('それから');
 	});

@@ -24,7 +24,15 @@
 	let shown = $state(false);
 </script>
 
-<Field {label} type={shown ? 'text' : 'password'} bind:value bind:element spellcheck="false" autocapitalize="off" {...rest}>
+<Field
+	{label}
+	type={shown ? 'text' : 'password'}
+	bind:value
+	bind:element
+	spellcheck="false"
+	autocapitalize="off"
+	{...rest}
+>
 	{#snippet end()}
 		<IconButton
 			label={t('common.password.show')}

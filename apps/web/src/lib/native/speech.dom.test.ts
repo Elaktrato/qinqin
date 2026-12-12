@@ -1,5 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canSynthesizeAudio, nativeSpeech, openVoiceSettings, probeVoice, resetSpeechCache, SPEECH_RATE, SYNTH_MAX_TEXT, synthesizeToAudio, voiceState } from './speech';
+import {
+	canSynthesizeAudio,
+	nativeSpeech,
+	openVoiceSettings,
+	probeVoice,
+	resetSpeechCache,
+	SPEECH_RATE,
+	SYNTH_MAX_TEXT,
+	synthesizeToAudio,
+	voiceState
+} from './speech';
 
 const win = window as unknown as { Capacitor?: unknown };
 
@@ -62,7 +72,10 @@ describe('device voice in the shell', () => {
 	});
 
 	it('a missing voice on speak marks the language missing', async () => {
-		shell({ isAvailable: async () => ({ available: true }), speak: vi.fn().mockRejectedValue(new Error('no voice')) });
+		shell({
+			isAvailable: async () => ({ available: true }),
+			speak: vi.fn().mockRejectedValue(new Error('no voice'))
+		});
 		const s = nativeSpeech();
 		expect(await s?.speak('你好', 'zh')).toBe(false);
 		expect(voiceState('zh')).toBe('missing');

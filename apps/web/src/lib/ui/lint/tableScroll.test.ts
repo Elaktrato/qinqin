@@ -48,7 +48,9 @@ describe('tables on a phone', () => {
 	it('every .ui-table is in a .ui-table-scroll region', () => {
 		const bad = walk(src)
 			.filter((p) => !/(^|\/)testing\//.test(p))
-			.flatMap((p) => unwrappedTables(readFileSync(p, 'utf8')).map((line) => `${p.slice(src.length + 1)}:${line}`));
+			.flatMap((p) =>
+				unwrappedTables(readFileSync(p, 'utf8')).map((line) => `${p.slice(src.length + 1)}:${line}`)
+			);
 		expect(bad).toEqual([]);
 	});
 });

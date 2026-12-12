@@ -10,7 +10,9 @@ describe('element base styles (#106)', () => {
 	});
 	it('draws a round checkbox with a tick and sets accent-color on the other controls', () => {
 		expect(css).toMatch(/input\[type='checkbox'\]\s*\{[^}]*appearance:\s*none[^}]*border-radius:\s*50%/);
-		expect(css).toMatch(/input\[type='checkbox'\]::after\s*\{[^}]*border-inline-start:\s*2px solid var\(--accent\)/);
+		expect(css).toMatch(
+			/input\[type='checkbox'\]::after\s*\{[^}]*border-inline-start:\s*2px solid var\(--accent\)/
+		);
 		expect(css).toMatch(/input\[type='radio'\],[\s\S]*accent-color:\s*var\(--accent\)/);
 	});
 	it('draws .ui-table with hairline rows and label-style headers', () => {

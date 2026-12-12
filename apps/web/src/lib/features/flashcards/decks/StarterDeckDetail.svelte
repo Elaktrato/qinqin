@@ -66,7 +66,8 @@
 						(d) => d.packId === wanted.packId && d.size === wanted.size
 					) ?? null;
 				deck = found;
-				if (found !== null) entries = await loadStarterEntries(session.caches.starters, found.packNumId, found.size);
+				if (found !== null)
+					entries = await loadStarterEntries(session.caches.starters, found.packNumId, found.size);
 			})
 			.catch((err) => {
 				loadError = errorText(err, t('flashcards.system.loadDeckFailed'));
@@ -182,14 +183,21 @@
 	<PageHead title={t('flashcards.list.ready')} back={flashcardsHref({ view: 'ready' })} />
 	<Skeleton count={6} />
 {:else if deck === null || target === null}
-	<StateNote kind="not-found" level={1} text={t('flashcards.deck.notFound')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
+	<StateNote
+		kind="not-found"
+		level={1}
+		text={t('flashcards.deck.notFound')}
+		action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }}
+	/>
 {:else}
 	<PageHead
 		title={target.name}
 		big
 		back={flashcardsHref({ view: 'ready' })}
 		backLabel={t('flashcards.list.ready')}
-		sub={entries === null ? undefined : `${t('flashcards.system.words', { count: view.shown.length })} · ${t('flashcards.system.inYourDecks', { count: ownedCount })} · ${t('flashcards.system.notYetCount', { count: view.shown.length - ownedCount })}`}
+		sub={entries === null
+			? undefined
+			: `${t('flashcards.system.words', { count: view.shown.length })} · ${t('flashcards.system.inYourDecks', { count: ownedCount })} · ${t('flashcards.system.notYetCount', { count: view.shown.length - ownedCount })}`}
 	/>
 	<p class="hint">
 		<span>{starterCredit(deck)}</span> · <a href="/sources">{t('flashcards.system.dataLicences')}</a>
@@ -197,14 +205,25 @@
 	{#if entries === null}
 		<Skeleton count={6} label={t('flashcards.system.loadingWords')} />
 	{:else}
-		<ProgressLine label={t('flashcards.system.inYourDecks', { count: ownedCount })} value={ownedCount} max={Math.max(1, view.shown.length)} text={`${formatNumber(ownedCount)} / ${formatNumber(view.shown.length)}`} />
+		<ProgressLine
+			label={t('flashcards.system.inYourDecks', { count: ownedCount })}
+			value={ownedCount}
+			max={Math.max(1, view.shown.length)}
+			text={`${formatNumber(ownedCount)} / ${formatNumber(view.shown.length)}`}
+		/>
 		{#if view.knownLine !== null}
 			<p class="hint">{view.knownLine}</p>
 		{/if}
 		<div class="actions">
-			<Button variant="primary" wide disabled={busy} onclick={add}>{missing.length > 0 ? t('flashcards.system.addCount', { count: missing.length }) : t('flashcards.system.addToMine')}</Button>
+			<Button variant="primary" wide disabled={busy} onclick={add}>
+				{missing.length > 0
+					? t('flashcards.system.addCount', { count: missing.length })
+					: t('flashcards.system.addToMine')}
+			</Button>
 			{#if existingCopy !== null}
-				<Button wide href={flashcardsHref({ view: 'deck', deckId: existingCopy.id })}>{t('flashcards.starter.openCopy')}</Button>
+				<Button wide href={flashcardsHref({ view: 'deck', deckId: existingCopy.id })}>
+					{t('flashcards.starter.openCopy')}
+				</Button>
 			{/if}
 		</div>
 		{#if progress !== null}
@@ -222,13 +241,17 @@
 		{#if missing.length > 0}
 			<section aria-labelledby="starter-missing">
 				<SectionHeading id="starter-missing" text={t('flashcards.system.notYet')} />
-				<ul class="items">{#each missing as item (item.id)}{@render itemRow(item)}{/each}</ul>
+				<ul class="items">
+					{#each missing as item (item.id)}{@render itemRow(item)}{/each}
+				</ul>
 			</section>
 		{/if}
 		{#if owned.length > 0}
 			<section aria-labelledby="starter-owned">
 				<SectionHeading id="starter-owned" text={t('flashcards.system.inYourDecksTitle')} />
-				<ul class="items">{#each owned as item (item.id)}{@render itemRow(item, stateLabel(item.id))}{/each}</ul>
+				<ul class="items">
+					{#each owned as item (item.id)}{@render itemRow(item, stateLabel(item.id))}{/each}
+				</ul>
 			</section>
 		{/if}
 	{/if}

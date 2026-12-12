@@ -29,7 +29,10 @@ test('only an administrator can apply an update', async ({ admin, learner, serve
 	]) {
 		const anonymous = await fetch(`${server.url}${path}`, { method });
 		expect(anonymous.status, `${method} ${path} anonymous`).toBe(401);
-		const asLearner = await fetch(`${server.url}${path}`, { method, headers: { Authorization: `Bearer ${learner.api.token}` } });
+		const asLearner = await fetch(`${server.url}${path}`, {
+			method,
+			headers: { Authorization: `Bearer ${learner.api.token}` }
+		});
 		expect(asLearner.status, `${method} ${path} as a learner`).toBe(403);
 	}
 	const res = await fetch(`${server.url}/api/admin/update/apply`, {

@@ -22,7 +22,10 @@ const opts = () => ({ iterations: 10, time: 0 });
 // Vitest 5: bench is a fixture of the test context, and a benchmark runs when its run() is awaited.
 describe('loading (once per load)', () => {
 	test('schedule index: the FSRS replay of the decks data (existing)', async ({ bench }) => {
-		await bench('schedule index: the FSRS replay of the decks data (existing)', () => void scheduleIndex(cards, reviews, DEFAULT_W, IDENTITY_CLOCK)).run({
+		await bench(
+			'schedule index: the FSRS replay of the decks data (existing)',
+			() => void scheduleIndex(cards, reviews, DEFAULT_W, IDENTITY_CLOCK)
+		).run({
 			iterations: 3,
 			time: 0
 		});
@@ -31,7 +34,9 @@ describe('loading (once per load)', () => {
 		await bench('facts: one pass over the reviews', () => void cardFacts(reviews)).run(opts());
 	});
 	test('rows: 20,000', async ({ bench }) => {
-		await bench('rows: 20,000', () => void buildRows({ cards, facts, index, bases, buried: new Set() })).run(opts());
+		await bench('rows: 20,000', () => void buildRows({ cards, facts, index, bases, buried: new Set() })).run(
+			opts()
+		);
 	});
 });
 

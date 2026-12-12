@@ -11,5 +11,7 @@ export interface ReadingItemData {
 }
 
 export function readingItems(counters: readonly CounterReadings[]): DrillItem<ReadingItemData>[] {
-	return counters.flatMap((counter) => counter.numbers.map((number) => ({ key: readingItem(counter.id, number.number), data: { counter, number } })));
+	return counters.flatMap((counter) =>
+		counter.numbers.map((number) => ({ key: readingItem(counter.id, number.number), data: { counter, number } }))
+	);
 }

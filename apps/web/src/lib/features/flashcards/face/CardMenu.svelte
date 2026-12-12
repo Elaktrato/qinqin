@@ -90,12 +90,24 @@
 					</Row>
 				{/if}
 				{#if editHref !== null}
-					<Row label={t('study.menu.edit')} sub={t('study.menu.editSub')} href={editHref} chevron={false} onclick={() => (open = false)}>
+					<Row
+						label={t('study.menu.edit')}
+						sub={t('study.menu.editSub')}
+						href={editHref}
+						chevron={false}
+						onclick={() => (open = false)}
+					>
 						{#snippet lead()}{@render icon('edit')}{/snippet}
 					</Row>
 				{/if}
 				{#if entryHref !== null}
-					<Row label={t('study.menu.entry')} sub={t('study.menu.entrySub', { word })} href={entryHref} chevron={false} onclick={() => (open = false)}>
+					<Row
+						label={t('study.menu.entry')}
+						sub={t('study.menu.entrySub', { word })}
+						href={entryHref}
+						chevron={false}
+						onclick={() => (open = false)}
+					>
 						{#snippet lead()}{@render icon('reader')}{/snippet}
 					</Row>
 				{/if}
@@ -105,12 +117,21 @@
 					</Row>
 				{/if}
 				{#if canSuspend}
-					<Row label={t('study.menu.suspend')} sub={t('study.menu.suspendSub')} onclick={() => act(onsuspend)}>
+					<Row
+						label={t('study.menu.suspend')}
+						sub={t('study.menu.suspendSub')}
+						onclick={() => act(onsuspend)}
+					>
 						{#snippet lead()}{@render icon('eye-off')}{/snippet}
 					</Row>
 				{/if}
 				{#if canReport && entry !== null}
-					<Row label={t('study.menu.report')} sub={t('study.menu.reportSub')} danger onclick={() => (reporting = true)}>
+					<Row
+						label={t('study.menu.report')}
+						sub={t('study.menu.reportSub')}
+						danger
+						onclick={() => (reporting = true)}
+					>
 						{#snippet lead()}{@render icon('flag')}{/snippet}
 					</Row>
 				{/if}

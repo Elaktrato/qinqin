@@ -6,7 +6,14 @@
 	// API: <GroupActivity groupId />
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getGroupOverview, type GroupSort, type OverviewMember } from '#lib/api/overview.ts';
-	import { GROUP_SORTS, PAGE_SIZE, inactiveOptions, reviewsLine, sinceLabel, sortOptions } from '#lib/admin/overviewView.ts';
+	import {
+		GROUP_SORTS,
+		PAGE_SIZE,
+		inactiveOptions,
+		reviewsLine,
+		sinceLabel,
+		sortOptions
+	} from '#lib/admin/overviewView.ts';
 	import Avatar from '#lib/frame/Avatar.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, InlineChoice, Row, Select, StateNote } from '#lib/ui/index.ts';
@@ -57,8 +64,14 @@
 <div class="filters">
 	<Select label={t('admin.overview.filter.activity')} bind:value={inactive} options={inactiveOptions()} />
 	<Select label={t('admin.overview.sort.label')} bind:value={sort} options={sortOptions(GROUP_SORTS)} />
-	<InlineChoice label={t('admin.overview.order.label')} bind:value={order}
-		options={[{ value: 'asc', label: t('admin.overview.order.asc') }, { value: 'desc', label: t('admin.overview.order.desc') }]} />
+	<InlineChoice
+		label={t('admin.overview.order.label')}
+		bind:value={order}
+		options={[
+			{ value: 'asc', label: t('admin.overview.order.asc') },
+			{ value: 'desc', label: t('admin.overview.order.desc') }
+		]}
+	/>
 </div>
 {#if error}<p class="error" role="alert">{error}</p>{/if}
 {#if loaded}
@@ -68,7 +81,11 @@
 	{:else}
 		<div data-testid="group-activity">
 			{#each members as m (m.id)}
-				<Row label={m.username} sub={`${roleLabel(m.role)} · ${sinceLabel(m.activity)}`} value={reviewsLine(m.activity)}>
+				<Row
+					label={m.username}
+					sub={`${roleLabel(m.role)} · ${sinceLabel(m.activity)}`}
+					value={reviewsLine(m.activity)}
+				>
 					{#snippet lead()}<Avatar name={m.username} />{/snippet}
 				</Row>
 			{/each}

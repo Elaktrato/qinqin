@@ -63,7 +63,10 @@
 		t('reader.display.extraLarge')
 	];
 	const FONTS: { value: ReaderFont; label: string }[] = $derived([
-		{ value: 'default', label: t('reader.display.fontApp', { font: t(APP_FONT_LABELS[app.theme.appearance.hanziFont]) }) },
+		{
+			value: 'default',
+			label: t('reader.display.fontApp', { font: t(APP_FONT_LABELS[app.theme.appearance.hanziFont]) })
+		},
 		{ value: 'sans', label: t('reader.display.fontSans') },
 		{ value: 'serif', label: t('reader.display.fontSerif') },
 		{ value: 'kai', label: t('reader.display.fontKai') }
@@ -104,9 +107,11 @@
 			options={MODES}
 		/>
 		{#if display.readings === 'smart'}
-			<span class="show-all"
-				><Button variant="plain" aria-pressed={showAll} onclick={ontoggleAll}>{t('reader.display.showAll')}</Button></span
-			>
+			<span class="show-all">
+				<Button variant="plain" aria-pressed={showAll} onclick={ontoggleAll}>
+					{t('reader.display.showAll')}
+				</Button>
+			</span>
 		{/if}
 
 		<div class="mark-words">
@@ -117,7 +122,10 @@
 			{#if display.highlightWords}
 				<ul id="{id}-legend" class="legend">
 					<li><span class="w-new w-end" aria-hidden="true">字</span> {t('reader.display.legendNew')}</li>
-					<li><span class="w-learning w-end" aria-hidden="true">字</span> {t('reader.display.legendLearning')}</li>
+					<li>
+						<span class="w-learning w-end" aria-hidden="true">字</span>
+						{t('reader.display.legendLearning')}
+					</li>
 					<li class="hint">{t('reader.display.legendKnown')}</li>
 				</ul>
 			{/if}
@@ -138,7 +146,9 @@
 					{/if}
 					{t('reader.display.markedKnown')}
 					<!-- The character map is a Stats page: no link while Stats is switched off (#295). -->
-					{#if !featureKnownOff(STATS_ID, session.features)}<a href="/stats/characters">{t('reader.display.whatScore')}</a>{/if}
+					{#if !featureKnownOff(STATS_ID, session.features)}<a href="/stats/characters">
+							{t('reader.display.whatScore')}
+						</a>{/if}
 				</p>
 			</div>
 		{/if}
@@ -168,7 +178,9 @@
 						{ value: 'vertical', label: t('reader.display.vertical') }
 					]}
 				/>
-				{#if writing.declared}<p id="{id}-writing-hint" class="hint">{t('reader.display.declaredVertical')}</p>{/if}
+				{#if writing.declared}<p id="{id}-writing-hint" class="hint">
+						{t('reader.display.declaredVertical')}
+					</p>{/if}
 			</div>
 		{/if}
 

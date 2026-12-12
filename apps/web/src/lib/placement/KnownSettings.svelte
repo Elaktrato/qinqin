@@ -13,14 +13,7 @@
 	import { getStudyData } from '#lib/studycore/data.ts';
 	import type { KnownBatch } from '#lib/studycore/knownMarks.ts';
 	import { Button, Section, Select } from '#lib/ui/index.ts';
-	import {
-		declarations,
-		newMarks,
-		nonEmptyLevels,
-		rangeEntries,
-		scopeLabel,
-		type Declaration
-	} from './declare';
+	import { declarations, newMarks, nonEmptyLevels, rangeEntries, scopeLabel, type Declaration } from './declare';
 	import { declarableSchemes, loadSchemeLevels, type SchemeLevels } from './levels';
 	import PlacementTest from './PlacementTest.svelte';
 
@@ -148,13 +141,20 @@
 		if (chosen === undefined) return;
 		const ids = newMarks(rangeEntries(levels, target.position), marked);
 		const scope = scopeLabel(loaded.scheme.name, chosen.name);
-		const retry = failedBatch !== null && failedBatch.ws === ws && failedBatch.batch.source === target.source && failedBatch.batch.scope === scope;
+		const retry =
+			failedBatch !== null &&
+			failedBatch.ws === ws &&
+			failedBatch.batch.source === target.source &&
+			failedBatch.batch.scope === scope;
 		const batch: KnownBatch = retry ? failedBatch!.batch : { id: newUlid(), source: target.source, scope };
 		busy = true;
 		error = '';
 		progress = { done: 0, total: ids.length };
 		try {
-			await setKnownMarks(session.study, ws, ids, true, { batch, onProgress: (done, total) => (progress = { done, total }) });
+			await setKnownMarks(session.study, ws, ids, true, {
+				batch,
+				onProgress: (done, total) => (progress = { done, total })
+			});
 			failedBatch = null;
 			message = t('settings.known.done', { count: ids.length });
 		} catch {
@@ -202,7 +202,12 @@
 		<p class="hint">{t('settings.known.noSchemes')}</p>
 	{:else}
 		<div class="form">
-			<Select label={t('settings.known.scheme')} bind:value={schemeId} options={schemeOptions} disabled={busy || mode === 'test'} />
+			<Select
+				label={t('settings.known.scheme')}
+				bind:value={schemeId}
+				options={schemeOptions}
+				disabled={busy || mode === 'test'}
+			/>
 			{#if levelsFailed}
 				<p class="error" role="alert">{t('settings.known.loadFailed')}</p>
 			{:else if loaded === null}
@@ -226,7 +231,9 @@
 				{#if marksState === 'error'}
 					<p class="error" role="alert">{t('settings.known.marksFailed')}</p>
 					<div class="row">
-						<Button onclick={() => refresh(true)} data-testid="known-reload">{t('settings.known.retryLoad')}</Button>
+						<Button onclick={() => refresh(true)} data-testid="known-reload">
+							{t('settings.known.retryLoad')}
+						</Button>
 					</div>
 				{:else if marksState === 'loading'}
 					<p class="hint">{t('settings.known.loadingMarks')}</p>
@@ -236,26 +243,45 @@
 				{#if mode !== 'confirm'}
 					<Select label={t('settings.known.upTo')} bind:value={upTo} options={levelOptions} disabled={busy} />
 					<p class="hint" aria-live="polite">
-						{fresh.length === 0 ? t('settings.known.nothingNew') : t('settings.known.preview', { count: fresh.length })}
+						{fresh.length === 0
+							? t('settings.known.nothingNew')
+							: t('settings.known.preview', { count: fresh.length })}
 					</p>
 				{/if}
 				{#if mode === 'confirm' && pending !== null}
 					<div class="confirm" role="group" aria-label={t('settings.known.mark')}>
 						<p>
 							<strong>{levels[pending.position - 1]?.name ?? ''}</strong>
-							{t('settings.known.confirmText', { count: newMarks(rangeEntries(levels, pending.position), marked).length })}
+							{t('settings.known.confirmText', {
+								count: newMarks(rangeEntries(levels, pending.position), marked).length
+							})}
 						</p>
 						<div class="row">
-							<Button variant="primary" {busy} disabled={busy || !ready} onclick={declare} data-testid="known-confirm">{t('settings.known.confirm')}</Button>
+							<Button
+								variant="primary"
+								{busy}
+								disabled={busy || !ready}
+								onclick={declare}
+								data-testid="known-confirm"
+							>
+								{t('settings.known.confirm')}
+							</Button>
 							<Button disabled={busy} onclick={() => (mode = 'idle')}>{t('common.action.cancel')}</Button>
 						</div>
 						{#if progress !== null}
-							<p class="hint" role="status" data-testid="known-progress">{t('settings.known.progress', { done: progress.done, total: progress.total })}</p>
+							<p class="hint" role="status" data-testid="known-progress">
+								{t('settings.known.progress', { done: progress.done, total: progress.total })}
+							</p>
 						{/if}
 					</div>
 				{:else}
 					<div class="row">
-						<Button variant="primary" disabled={busy || !ready || fresh.length === 0} onclick={() => ask('range', position)} data-testid="known-mark">
+						<Button
+							variant="primary"
+							disabled={busy || !ready || fresh.length === 0}
+							onclick={() => ask('range', position)}
+							data-testid="known-mark"
+						>
 							{t('settings.known.mark')}
 						</Button>
 						<Button disabled={busy || !ready} onclick={() => (mode = 'test')} data-testid="placement-start">
@@ -288,7 +314,9 @@
 							})}
 						</span>
 					</span>
-					<Button variant="plain" disabled={busy} onclick={() => undo(declaration)}>{t('common.action.undo')}</Button>
+					<Button variant="plain" disabled={busy} onclick={() => undo(declaration)}>
+						{t('common.action.undo')}
+					</Button>
 				</li>
 			{/each}
 		</ul>

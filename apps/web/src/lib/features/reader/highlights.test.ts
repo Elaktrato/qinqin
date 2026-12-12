@@ -11,7 +11,14 @@ import {
 } from './highlights';
 import { offsetFromRun, paragraphString, type Run } from './paragraphText';
 
-function hl(id: number, paragraph: number, start: number, end: number, text = '', over: Partial<Highlight> = {}): Highlight {
+function hl(
+	id: number,
+	paragraph: number,
+	start: number,
+	end: number,
+	text = '',
+	over: Partial<Highlight> = {}
+): Highlight {
 	return {
 		id,
 		bookId: 1,
@@ -114,7 +121,12 @@ describe('splitRunsByHighlights', () => {
 	});
 
 	it('covers a highlight spanning several runs, ruby on the first segment of its run only', () => {
-		const runs: Run[] = [{ text: '今日' , ruby: 'きょう' }, { text: 'は' }, { text: '漢字', ruby: 'かんじ' }, { text: 'です' }];
+		const runs: Run[] = [
+			{ text: '今日', ruby: 'きょう' },
+			{ text: 'は' },
+			{ text: '漢字', ruby: 'かんじ' },
+			{ text: 'です' }
+		];
 		// Plain text 今日は漢字です: highlight 日は漢 = [1, 4).
 		const h = hl(7, 0, 1, 4);
 		const segs = splitRunsByHighlights(runs, [h]);
@@ -159,12 +171,7 @@ describe('splitRunsByHighlights', () => {
 
 	it('ignores empty, out-of-range and overlapping highlights and clips past the end', () => {
 		const runs: Run[] = [{ text: 'abc' }];
-		const segs = splitRunsByHighlights(runs, [
-			hl(1, 0, 1, 1),
-			hl(2, 0, 5, 9),
-			hl(3, 0, 1, 9),
-			hl(4, 0, 2, 3)
-		]);
+		const segs = splitRunsByHighlights(runs, [hl(1, 0, 1, 1), hl(2, 0, 5, 9), hl(3, 0, 1, 9), hl(4, 0, 2, 3)]);
 		expect(view(segs)).toEqual([
 			[0, 'a', 0, null, null],
 			[0, 'bc', 1, null, 3]
@@ -172,7 +179,7 @@ describe('splitRunsByHighlights', () => {
 	});
 
 	it('keeps empty runs (with their ruby) as one segment', () => {
-		const runs: Run[] = [{ text: '' , ruby: 'x' }, { text: 'ab' }];
+		const runs: Run[] = [{ text: '', ruby: 'x' }, { text: 'ab' }];
 		expect(view(splitRunsByHighlights(runs, [hl(1, 0, 0, 2)]))).toEqual([
 			[0, '', 0, 'x', null],
 			[1, 'ab', 0, null, 1]

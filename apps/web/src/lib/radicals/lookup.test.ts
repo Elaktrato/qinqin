@@ -29,7 +29,9 @@ describe('lookup (docs/contracts/radicals/lookup.json)', () => {
 		expect(got.results.map((r) => r.c)).toEqual(c.want.results);
 		expect(got.total).toBe(c.want.total);
 		expect(got.groups.map((g) => ({ s: g.s, count: g.count }))).toEqual(c.want.groups);
-		expect([...got.availableParts].sort((a, b) => a.codePointAt(0)! - b.codePointAt(0)!)).toEqual(c.want.availableParts);
+		expect([...got.availableParts].sort((a, b) => a.codePointAt(0)! - b.codePointAt(0)!)).toEqual(
+			c.want.availableParts
+		);
 		expect(got.availableStrokes).toEqual(c.want.availableStrokes);
 	});
 

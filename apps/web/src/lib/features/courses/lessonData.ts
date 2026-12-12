@@ -46,9 +46,16 @@ const gone = (err: unknown) => err instanceof ApiError && err.status === 404;
  * Each workspace has its own; they are dropped when the workspace's dictionary settings (order, hidden, lookup hidden)
  * differ from those they were read under, whichever device changed them.
  */
-export function courseGlosses(cache: Pick<CourseCache, 'glosses'>, workspace: { id: number; settings?: Record<string, unknown> }): Map<number, string | null> {
+export function courseGlosses(
+	cache: Pick<CourseCache, 'glosses'>,
+	workspace: { id: number; settings?: Record<string, unknown> }
+): Map<number, string | null> {
 	const s = workspace.settings ?? {};
-	const stamp = JSON.stringify([s[DICTIONARY_ORDER_KEY] ?? null, s[HIDDEN_DICTIONARIES_KEY] ?? null, s[LOOKUP_HIDDEN_KEY] ?? null]);
+	const stamp = JSON.stringify([
+		s[DICTIONARY_ORDER_KEY] ?? null,
+		s[HIDDEN_DICTIONARIES_KEY] ?? null,
+		s[LOOKUP_HIDDEN_KEY] ?? null
+	]);
 	let held = cache.glosses.get(workspace.id);
 	if (held === undefined || held.stamp !== stamp) {
 		held = { stamp, byEntry: new Map() };
@@ -85,7 +92,12 @@ export async function loadWordInfo(
 			else if (report) report.failed = true;
 		}
 	});
-	return new Map(unique.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: glosses.get(w.entryId) ?? null }]));
+	return new Map(
+		unique.map((w) => [
+			w.key,
+			{ key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: glosses.get(w.entryId) ?? null }
+		])
+	);
 }
 
 /** loadCharacterInfo: the character entries of a script lesson, found by search; a character without one is left out. */
@@ -97,9 +109,17 @@ export async function loadCharacterInfo(
 	const out = new Map<string, WordInfo>();
 	await each(chars, async (char) => {
 		try {
-			const hit = (await searchFn(language, char, { kind: 'character' })).find((h) => h.kind === 'character' && h.written === char);
+			const hit = (await searchFn(language, char, { kind: 'character' })).find(
+				(h) => h.kind === 'character' && h.written === char
+			);
 			if (hit === undefined) return;
-			out.set(char, { key: char, form: char, reading: hit.readings[0]?.value ?? '', entryId: hit.id, gloss: shortGloss(hit.glosses ?? []) });
+			out.set(char, {
+				key: char,
+				form: char,
+				reading: hit.readings[0]?.value ?? '',
+				entryId: hit.id,
+				gloss: shortGloss(hit.glosses ?? [])
+			});
 		} catch {
 			// Offline or not found: the character is shown without help.
 		}
@@ -127,7 +147,15 @@ export async function loadGrammarItems(
 				if (ex.kind !== 'cloze') continue;
 				const parts = clozeParts(ex.example.text, ex.example.focus);
 				if (parts === null) continue;
-				items.push({ id: ex.example.id, before: parts.before, after: parts.after, answer: ex.example.focus, choices: ex.choices, translation: ex.example.translation || null, title: data.lesson.title });
+				items.push({
+					id: ex.example.id,
+					before: parts.before,
+					after: parts.after,
+					answer: ex.example.focus,
+					choices: ex.choices,
+					translation: ex.example.translation || null,
+					title: data.lesson.title
+				});
 			}
 			if (items.length > 0) out.set(point, items);
 		} catch (err) {
@@ -143,7 +171,10 @@ export async function loadGrammarItems(
  * vocab cards scored by their replayed schedules and its known marks — the level check's index, built from the study
  * core alone (the courses feature never imports the flashcards feature).
  */
-export function courseKnownIndex(history: Pick<StudyHistory, 'cards' | 'reviews' | 'known' | 'fsrs'>, clock: StudyClock): KnownIndex {
+export function courseKnownIndex(
+	history: Pick<StudyHistory, 'cards' | 'reviews' | 'known' | 'fsrs'>,
+	clock: StudyClock
+): KnownIndex {
 	const byCard = new Map<string, StudyHistory['reviews']>();
 	for (const review of history.reviews) {
 		if (!isValidReview(review)) continue;

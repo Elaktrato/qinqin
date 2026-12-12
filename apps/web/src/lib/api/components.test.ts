@@ -60,7 +60,22 @@ describe('fetchComponents', () => {
 describe('getComponentPacks', () => {
 	afterEach(() => vi.unstubAllGlobals());
 	it('lists the packs without credentials', async () => {
-		vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse([{ packId: 'p', name: 'P', version: '1', language: 'ja', license: 'CC BY-SA 3.0', attribution: 'a', notice: '' }])));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn().mockResolvedValue(
+				jsonResponse([
+					{
+						packId: 'p',
+						name: 'P',
+						version: '1',
+						language: 'ja',
+						license: 'CC BY-SA 3.0',
+						attribution: 'a',
+						notice: ''
+					}
+				])
+			)
+		);
 		const got = await getComponentPacks();
 		expect(got[0].packId).toBe('p');
 		const init = vi.mocked(fetch).mock.calls[0][1];

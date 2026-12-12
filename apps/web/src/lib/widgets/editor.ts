@@ -113,8 +113,7 @@ export function displayItems(
 		.filter((widget): widget is WidgetDef => widget !== undefined);
 	const onIds = new Set(onWidgets.map((widget) => widget.id));
 	const offWidgets = homeCapable.filter((widget) => !onIds.has(widget.id));
-	const applies = (widget: WidgetDef) =>
-		language === null || !widget.appliesTo || widget.appliesTo(language);
+	const applies = (widget: WidgetDef) => language === null || !widget.appliesTo || widget.appliesTo(language);
 	return [
 		...onWidgets.map((widget, index) => ({
 			widget,

@@ -54,9 +54,7 @@ describe('lookupAt', () => {
 	});
 
 	it('normalises missing arrays to []', async () => {
-		vi.mocked(fetch).mockResolvedValue(
-			jsonResponse({ results: [{ entryId: 1, start: 0, end: 1 }] })
-		);
+		vi.mocked(fetch).mockResolvedValue(jsonResponse({ results: [{ entryId: 1, start: 0, end: 1 }] }));
 		const [r] = await lookupAt('ja', '食', 0);
 		for (const key of ['forms', 'readings', 'reasons', 'tags', 'frequencies', 'senses', 'levels'] as const) {
 			expect(r[key]).toEqual([]);

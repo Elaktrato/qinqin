@@ -60,14 +60,27 @@ function review(i: number, at: number, cardId: string, grade = 3): ReviewEvent {
 }
 
 function event(i: number, at: number, type: string, payload: unknown): StudyEvent {
-	return { id: `e${String(i).padStart(6, '0')}`, workspaceId: 1, device: 'web', ts: new Date(at).toISOString(), type, payload };
+	return {
+		id: `e${String(i).padStart(6, '0')}`,
+		workspaceId: 1,
+		device: 'web',
+		ts: new Date(at).toISOString(),
+		type,
+		payload
+	};
 }
 
 function generate(seed: number) {
 	const next = rng(seed);
 	const cards: StudyCard[] = [];
 	for (let e = 1; e <= 40; e++) {
-		cards.push({ id: `c-vocab-${e}`, kind: 'vocab', entryId: e, deckIds: [e % 7 === 0 ? 'gone' : GENERAL_DECK_ID], createdAt: 't' });
+		cards.push({
+			id: `c-vocab-${e}`,
+			kind: 'vocab',
+			entryId: e,
+			deckIds: [e % 7 === 0 ? 'gone' : GENERAL_DECK_ID],
+			createdAt: 't'
+		});
 	}
 	const reviews: ReviewEvent[] = [];
 	const events: StudyEvent[] = [];
@@ -77,8 +90,21 @@ function generate(seed: number) {
 		at += next() < 0.08 ? Math.floor(next() * 4) * 86_400_000 : Math.floor(next() * 3_600_000 * 4);
 		const r = next();
 		if (r < 0.7) reviews.push(review(i, at, `c-vocab-${1 + Math.floor(next() * 45)}`, next() < 0.03 ? 7 : 3));
-		else if (r < 0.85) events.push(event(i, at, 'read', next() < 0.5 ? { seconds: Math.floor(next() * 4000) } : { bookId: 1, seconds: 400 }));
-		else events.push(event(i, at, 'journal', { entryId: next() < 0.2 ? Math.floor(next() * 9) : `J${Math.floor(next() * 40)}` }));
+		else if (r < 0.85)
+			events.push(
+				event(
+					i,
+					at,
+					'read',
+					next() < 0.5 ? { seconds: Math.floor(next() * 4000) } : { bookId: 1, seconds: 400 }
+				)
+			);
+		else
+			events.push(
+				event(i, at, 'journal', {
+					entryId: next() < 0.2 ? Math.floor(next() * 9) : `J${Math.floor(next() * 40)}`
+				})
+			);
 	}
 	return { cards, reviews, events, now: at - 3_600_000 * 12 };
 }
@@ -98,25 +124,51 @@ describe('reachedFromLog properties (seeded)', () => {
 		it(`count families agree with a brute force over prefixes (seed ${seed})`, () => {
 			const g = generate(seed);
 			const vacation = [{ start: '2026-01-20', end: '2026-01-22' }];
-			const got = reachedFromLog(reachedMemo, { ...g, deckIds: new Set([GENERAL_DECK_ID]), day: BERLIN, vacation, families: ALL });
+			const got = reachedFromLog(reachedMemo, {
+				...g,
+				deckIds: new Set([GENERAL_DECK_ID]),
+				day: BERLIN,
+				vacation,
+				families: ALL
+			});
 			const byId = new Map(got.map((r) => [r.id, r.at]));
-			const scoped = new Map(g.cards.filter((c) => c.deckIds.includes(GENERAL_DECK_ID)).map((c) => [c.id, c.entryId]));
+			const scoped = new Map(
+				g.cards.filter((c) => c.deckIds.includes(GENERAL_DECK_ID)).map((c) => [c.id, c.entryId])
+			);
 			type Item = { at: number; id: string; review?: ReviewEvent; event?: StudyEvent };
 			const items: Item[] = [
-				...g.reviews.filter((r) => r.payload.grade <= 4).map((r) => ({ at: Date.parse(r.ts), id: r.id, review: r })),
+				...g.reviews
+					.filter((r) => r.payload.grade <= 4)
+					.map((r) => ({ at: Date.parse(r.ts), id: r.id, review: r })),
 				...g.events.map((e) => ({ at: Date.parse(e.ts), id: e.id, event: e }))
 			]
 				.filter((i) => i.at <= g.now)
 				.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
 			const counters: Record<string, (p: readonly Item[]) => number> = {
 				reviews: (p) => p.filter((i) => i.review).length,
-				'words-studied': (p) => new Set(p.flatMap((i) => (i.review && scoped.has(i.review.payload.cardId) ? [scoped.get(i.review.payload.cardId)] : []))).size,
-				'reading-hours': (p) => p.reduce((s, i) => s + (i.event?.type === 'read' ? readSeconds(i.event.payload) : 0), 0) / 3600,
-				'journal-entries': (p) => new Set(p.flatMap((i) => (i.event?.type === 'journal' ? [journalEntryId(i.event.payload)] : [])).filter((x) => x !== null)).size,
+				'words-studied': (p) =>
+					new Set(
+						p.flatMap((i) =>
+							i.review && scoped.has(i.review.payload.cardId) ? [scoped.get(i.review.payload.cardId)] : []
+						)
+					).size,
+				'reading-hours': (p) =>
+					p.reduce((s, i) => s + (i.event?.type === 'read' ? readSeconds(i.event.payload) : 0), 0) / 3600,
+				'journal-entries': (p) =>
+					new Set(
+						p
+							.flatMap((i) => (i.event?.type === 'journal' ? [journalEntryId(i.event.payload)] : []))
+							.filter((x) => x !== null)
+					).size,
 				'days-active': (p) =>
 					new Set(
 						p
-							.filter((i) => i.review || (i.event?.type === 'read' && readSeconds(i.event.payload) > 0) || (i.event?.type === 'journal' && journalEntryId(i.event.payload) !== null))
+							.filter(
+								(i) =>
+									i.review ||
+									(i.event?.type === 'read' && readSeconds(i.event.payload) > 0) ||
+									(i.event?.type === 'journal' && journalEntryId(i.event.payload) !== null)
+							)
 							.map((i) => BERLIN.dayOf(i.at))
 							.filter((d) => !(d >= '2026-01-20' && d <= '2026-01-22'))
 					).size
@@ -137,7 +189,13 @@ describe('reachedFromLog properties (seeded)', () => {
 		it(`the streak family agrees with dailyStreak at the reached day and the day before (seed ${seed})`, () => {
 			const g = generate(seed);
 			const vacation = [{ start: '2026-01-20', end: '2026-01-22' }];
-			const got = reachedFromLog(reachedMemo, { ...g, deckIds: new Set([GENERAL_DECK_ID]), day: UTC, vacation, families: ALL });
+			const got = reachedFromLog(reachedMemo, {
+				...g,
+				deckIds: new Set([GENERAL_DECK_ID]),
+				day: UTC,
+				vacation,
+				families: ALL
+			});
 			const before = (t: number) => g.reviews.filter((r) => Date.parse(r.ts) <= t);
 			const best = dailyStreak(before(g.now), g.now, UTC, vacation).best;
 			for (const n of FAMILIES.find((f) => f.family === 'streak')!.thresholds) {
@@ -150,7 +208,9 @@ describe('reachedFromLog properties (seeded)', () => {
 				const dayBefore = UTC.dayStart(r.day) - 1;
 				expect(dailyStreak(before(dayBefore), dayBefore, UTC, vacation).best).toBeLessThan(n);
 				// reachedAt is the first valid review of the reached day.
-				const first = g.reviews.filter((x) => x.payload.grade <= 4 && UTC.dayOf(Date.parse(x.ts)) === r.day).map((x) => Date.parse(x.ts));
+				const first = g.reviews
+					.filter((x) => x.payload.grade <= 4 && UTC.dayOf(Date.parse(x.ts)) === r.day)
+					.map((x) => Date.parse(x.ts));
 				expect(r.at).toBe(Math.min(...first));
 			}
 		});
@@ -178,7 +238,9 @@ describe('reachedFromLog', () => {
 
 	it('a review after now is ignored', () => {
 		expect(reachedFromLog(reachedMemo, { ...base(), reviews: hundred, now: START + 98_000 })).toEqual([]);
-		expect(reachedFromLog(reachedMemo, { ...base(), reviews: hundred, now: START + 99_000 }).map((r) => r.id)).toEqual(['reviews:100']);
+		expect(
+			reachedFromLog(reachedMemo, { ...base(), reviews: hundred, now: START + 99_000 }).map((r) => r.id)
+		).toEqual(['reviews:100']);
 	});
 
 	it('review events in the event log are not counted twice', () => {
@@ -198,7 +260,9 @@ describe('reachedFromLog', () => {
 			event(3, START, 'journal', {}),
 			event(4, START, 'journal', null)
 		];
-		const days = Array.from({ length: 10 }, (_, i) => event(10 + i, START + i * 86_400_000, 'journal', { entryId: 5 }));
+		const days = Array.from({ length: 10 }, (_, i) =>
+			event(10 + i, START + i * 86_400_000, 'journal', { entryId: 5 })
+		);
 		expect(reachedFromLog(reachedMemo, { ...base(), events: [...events, ...days] })).toEqual([]);
 	});
 
@@ -211,7 +275,9 @@ describe('reachedFromLog', () => {
 		const events = [event(1, START, 'read', { seconds: 3600 }), event(2, START, 'journal', { entryId: 'J' })];
 		const first = reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events });
 		const passes = reachedStats.passes;
-		expect(reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events: events.map((e) => ({ ...e })) })).toBe(first);
+		expect(
+			reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events: events.map((e) => ({ ...e })) })
+		).toBe(first);
 		expect(reachedStats.passes).toBe(passes);
 		// A changed payload is a different log.
 		const longer = events.map((e) => (e.type === 'read' ? { ...e, payload: { seconds: 7200 } } : e));
@@ -224,16 +290,33 @@ describe('reachedFromLog', () => {
 		for (const extra of [
 			event(2, START + 86_400_000, 'grammar', { point: 'p:l', mode: 'lesson', score: 1, total: 1 }),
 			event(3, START + 86_400_000, 'drill.tone-pairs', { item: '3-4', mode: 'produce', grade: 3 }),
-			event(4, START + 86_400_000, 'course', { kind: 'unit-test', course: 'c', unit: 'u', score: 1, total: 1, passed: true, early: false })
+			event(4, START + 86_400_000, 'course', {
+				kind: 'unit-test',
+				course: 'c',
+				unit: 'u',
+				score: 1,
+				total: 1,
+				passed: true,
+				early: false
+			})
 		]) {
-			expect(reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events: [...events, extra] })).not.toBe(first);
+			expect(reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events: [...events, extra] })).not.toBe(
+				first
+			);
 		}
 	});
 
 	it('with workspaceId, events of another workspace are ignored', () => {
-		const events = [event(1, START, 'read', { seconds: 3600 }), { ...event(2, START, 'journal', { entryId: 'J' }), workspaceId: 2 }];
-		expect(reachedFromLog(reachedMemo, { ...base(), events, workspaceId: 1 }).map((r) => r.id)).toEqual(['reading-hours:1']);
-		expect(reachedFromLog(reachedMemo, { ...base(), events, workspaceId: 2 }).map((r) => r.id)).toEqual(['journal-entries:1']);
+		const events = [
+			event(1, START, 'read', { seconds: 3600 }),
+			{ ...event(2, START, 'journal', { entryId: 'J' }), workspaceId: 2 }
+		];
+		expect(reachedFromLog(reachedMemo, { ...base(), events, workspaceId: 1 }).map((r) => r.id)).toEqual([
+			'reading-hours:1'
+		]);
+		expect(reachedFromLog(reachedMemo, { ...base(), events, workspaceId: 2 }).map((r) => r.id)).toEqual([
+			'journal-entries:1'
+		]);
 	});
 
 	it('memoises: an equal reloaded log returns the same array', () => {
@@ -242,7 +325,16 @@ describe('reachedFromLog', () => {
 		const again = reachedFromLog(reachedMemo, { ...base(), reviews: hundred.map((r) => ({ ...r })), events });
 		expect(again).toBe(first);
 		// A different day (now moved) or another family set is a different answer.
-		expect(reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events, now: Date.parse('2026-02-03T00:00:00Z') })).not.toBe(first);
-		expect(reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events, families: new Set(['reviews']) })).not.toBe(first);
+		expect(
+			reachedFromLog(reachedMemo, {
+				...base(),
+				reviews: hundred,
+				events,
+				now: Date.parse('2026-02-03T00:00:00Z')
+			})
+		).not.toBe(first);
+		expect(
+			reachedFromLog(reachedMemo, { ...base(), reviews: hundred, events, families: new Set(['reviews']) })
+		).not.toBe(first);
 	});
 });

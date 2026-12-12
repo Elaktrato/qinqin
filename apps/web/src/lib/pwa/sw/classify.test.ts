@@ -12,7 +12,9 @@ function req(url: string, init: { method?: string; mode?: string; auth?: boolean
 		method: init.method ?? 'GET',
 		url: url.startsWith('http') ? url : ORIGIN + url,
 		mode: init.mode ?? 'cors',
-		headers: { get: (name: string) => (name.toLowerCase() === 'authorization' && init.auth !== false ? 'Bearer t' : null) }
+		headers: {
+			get: (name: string) => (name.toLowerCase() === 'authorization' && init.auth !== false ? 'Bearer t' : null)
+		}
 	};
 }
 
@@ -126,7 +128,9 @@ describe('classify: spec table', () => {
 	});
 
 	it('the watch-out line is never cached offline (#375, decision: bypass; it quotes your own writing, offline it is absent)', () => {
-		expect(routes.some((r) => r.pattern === 'GET /api/journal/watch-out/{pack}/{lesson}' && r.access === 'user')).toBe(true);
+		expect(
+			routes.some((r) => r.pattern === 'GET /api/journal/watch-out/{pack}/{lesson}' && r.access === 'user')
+		).toBe(true);
 		const url = '/api/journal/watch-out/ja-grammar/n4-you-ni?workspace=3';
 		expect(kind(url), url).toBe('bypass');
 	});
@@ -223,7 +227,9 @@ describe('classify: spec table', () => {
 		]) {
 			expect(kind(url), url).toBe('bypass');
 		}
-		expect(kind('/api/sync/pull?collections=cards&v=2&workspace=3', { auth: false }), 'no Authorization').toBe('bypass');
+		expect(kind('/api/sync/pull?collections=cards&v=2&workspace=3', { auth: false }), 'no Authorization').toBe(
+			'bypass'
+		);
 	});
 
 	it('the cacheable pull collections are the keyed rows and every typed study collection', () => {
@@ -290,7 +296,8 @@ describe('classify: the server route table', () => {
 	function sample(pattern: string): string {
 		if (pattern === 'GET /api/sync/pull') return '/api/sync/pull?v=2&collections=rows&workspace=3';
 		if (pattern === 'GET /api/rows') return '/api/rows?workspace=3&prefix=note%3A';
-		const path = pattern.split(' ')[1]
+		const path = pattern
+			.split(' ')[1]
 			.replace('{id}', pattern.includes('/entries/') ? '12' : 'qinqin-flashcards')
 			.replace('{key}', 'note%3A1')
 			.replace(/\{[a-z]+\}/g, '1');

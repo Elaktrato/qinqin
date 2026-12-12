@@ -76,7 +76,9 @@ export async function withRecovery(fn, { counter, recover, enabled = true, since
 	const attached = () => (typeof since === 'function' ? since() : before);
 	let reattached = false;
 	if (enabled && counter.count > attached()) {
-		console.log(`the activity was relaunched since the page was attached; attaching to the new page before the step`);
+		console.log(
+			`the activity was relaunched since the page was attached; attaching to the new page before the step`
+		);
 		await recover();
 		reattached = true;
 	}
@@ -85,7 +87,9 @@ export async function withRecovery(fn, { counter, recover, enabled = true, since
 		return done(await fn(), false);
 	} catch (err) {
 		if (!enabled || !looksDead(err) || counter.count <= Math.min(before, attached())) throw err;
-		console.log(`the activity was relaunched (${err.message}); attaching to the new page and running the step again`);
+		console.log(
+			`the activity was relaunched (${err.message}); attaching to the new page and running the step again`
+		);
 		await recover();
 		return done(await fn(), true);
 	}

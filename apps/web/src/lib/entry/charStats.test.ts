@@ -47,7 +47,9 @@ describe('charStats', () => {
 	});
 
 	it('next due is the soonest due of its cards', () => {
-		const dues = ['w1', 'w2', 'k1'].map((id) => scheduleFor(id, liveReviews(reviews), NOW, DEFAULT_W, IDENTITY_CLOCK)!.due).sort();
+		const dues = ['w1', 'w2', 'k1']
+			.map((id) => scheduleFor(id, liveReviews(reviews), NOW, DEFAULT_W, IDENTITY_CLOCK)!.due)
+			.sort();
 		expect(s.nextDue).toBe(dues[0]);
 	});
 

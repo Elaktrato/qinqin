@@ -50,7 +50,18 @@
 
 	// The word-map preview: a few words around 好, drawn whatever the switch says.
 	const PREVIEW_MAP: MapBranch[] = [
-		{ kind: 'compounds', groups: [{ char: '好', words: [{ text: '你好', gloss: 'hello' }, { text: '好人', gloss: 'good person' }] }] },
+		{
+			kind: 'compounds',
+			groups: [
+				{
+					char: '好',
+					words: [
+						{ text: '你好', gloss: 'hello' },
+						{ text: '好人', gloss: 'good person' }
+					]
+				}
+			]
+		},
 		{ kind: 'opposites', groups: [{ char: null, words: [{ text: '坏', gloss: 'bad' }] }] }
 	];
 
@@ -58,8 +69,18 @@
 	// particle (heiban); drawn whatever the switch says, without a credit (no pack's data).
 	const PREVIEW_SOURCE = { packId: 'preview', name: '', license: '' };
 	const PREVIEW_PITCH: ReadingPitch[] = [
-		{ reading: 'はし', morae: ['は', 'し'], accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }], source: PREVIEW_SOURCE },
-		{ reading: 'さくら', morae: ['さ', 'く', 'ら'], accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }], source: PREVIEW_SOURCE }
+		{
+			reading: 'はし',
+			morae: ['は', 'し'],
+			accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }],
+			source: PREVIEW_SOURCE
+		},
+		{
+			reading: 'さくら',
+			morae: ['さ', 'く', 'ら'],
+			accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }],
+			source: PREVIEW_SOURCE
+		}
 	];
 
 	async function change(key: AidKey, on: boolean): Promise<void> {
@@ -82,36 +103,76 @@
 		{#each AID_KEYS as key (key)}
 			<div class="aid" data-aid={key}>
 				<label>
-					<input type="checkbox" checked={pending[key] ?? aids[key]} onchange={(e) => change(key, e.currentTarget.checked)} />
+					<input
+						type="checkbox"
+						checked={pending[key] ?? aids[key]}
+						onchange={(e) => change(key, e.currentTarget.checked)}
+					/>
 					{LABELS[key]}
 				</label>
 				<p class="note">{NOTES[key]}</p>
 				{#if key === 'toneColors'}
 					<p class="preview" role="group" data-testid="tone-preview" aria-label={t('settings.aids.preview')}>
-						<span lang={readingLang('pinyin', 'zh')}><ToneText colors={true} contour={false} value="mā má mǎ mà ma" /></span>
+						<span lang={readingLang('pinyin', 'zh')}>
+							<ToneText colors={true} contour={false} value="mā má mǎ mà ma" />
+						</span>
 					</p>
 				{:else if key === 'toneContour'}
-					<p class="preview" role="group" data-testid="contour-preview" aria-label={t('settings.aids.preview')}>
-						<span lang={readingLang('pinyin', 'zh')}><ToneText colors={false} contour={true} value="mā má mǎ mà ma" /></span>
+					<p
+						class="preview"
+						role="group"
+						data-testid="contour-preview"
+						aria-label={t('settings.aids.preview')}
+					>
+						<span lang={readingLang('pinyin', 'zh')}>
+							<ToneText colors={false} contour={true} value="mā má mǎ mà ma" />
+						</span>
 					</p>
 				{:else if key === 'anatomy'}
-					<p class="preview" role="group" data-testid="anatomy-preview" aria-label={t('settings.aids.preview')}>
+					<p
+						class="preview"
+						role="group"
+						data-testid="anatomy-preview"
+						aria-label={t('settings.aids.preview')}
+					>
 						<span lang={studyLang('zh')} class="glyph">明</span>
 						<span aria-hidden="true">=</span>
-						<span lang={studyLang('zh')} class="glyph">日</span> {t('settings.aids.anatomySun')}
+						<span lang={studyLang('zh')} class="glyph">日</span>
+						{t('settings.aids.anatomySun')}
 						<span aria-hidden="true">+</span>
-						<span lang={studyLang('zh')} class="glyph">月</span> {t('settings.aids.anatomyMoon')}
+						<span lang={studyLang('zh')} class="glyph">月</span>
+						{t('settings.aids.anatomyMoon')}
 					</p>
 				{:else if key === 'grammarDiagrams'}
-					<div class="preview" role="group" data-testid="diagram-preview" aria-label={t('settings.aids.preview')}>
-						<GrammarDiagram text="我想去中国。" parts={PREVIEW_DIAGRAM} lang={studyLang('zh') ?? 'zh'} force />
+					<div
+						class="preview"
+						role="group"
+						data-testid="diagram-preview"
+						aria-label={t('settings.aids.preview')}
+					>
+						<GrammarDiagram
+							text="我想去中国。"
+							parts={PREVIEW_DIAGRAM}
+							lang={studyLang('zh') ?? 'zh'}
+							force
+						/>
 					</div>
 				{:else if key === 'pitchAccent'}
-					<div class="preview" role="group" data-testid="pitch-preview" aria-label={t('settings.aids.preview')}>
+					<div
+						class="preview"
+						role="group"
+						data-testid="pitch-preview"
+						aria-label={t('settings.aids.preview')}
+					>
 						<PitchAccentLine readings={PREVIEW_PITCH} credit={false} />
 					</div>
 				{:else if key === 'wordMaps'}
-					<div class="preview" role="group" data-testid="word-map-preview" aria-label={t('settings.aids.preview')}>
+					<div
+						class="preview"
+						role="group"
+						data-testid="word-map-preview"
+						aria-label={t('settings.aids.preview')}
+					>
 						<WordMap entryId={null} entry={{ written: '好', language: 'zh' }} preview={PREVIEW_MAP} />
 					</div>
 				{/if}

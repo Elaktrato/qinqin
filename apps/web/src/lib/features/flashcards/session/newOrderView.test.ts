@@ -228,7 +228,11 @@ describe('deckOrderControl', () => {
 		});
 		const lvl = deckOrderControl({ stored: { by: 'level', packId: 'hsk-words' }, env, failed: false });
 		expect(lvl.value).toBe('level:hsk-words');
-		expect(lvl.choices.at(-1)).toEqual({ value: 'level:hsk-words', label: 'By level: hsk-words (not available)', disabled: true });
+		expect(lvl.choices.at(-1)).toEqual({
+			value: 'level:hsk-words',
+			label: 'By level: hsk-words (not available)',
+			disabled: true
+		});
 	});
 	it('stays disabled when a list failed to load', () => {
 		const c = deckOrderControl({ stored: null, env, failed: true });

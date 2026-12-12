@@ -1,6 +1,14 @@
 // Tests of the local release script's pure checks (npm test, vitest).
 import { describe, expect, test } from 'vitest';
-import { CheckError, checkBadging, comparePinned, normalizeFingerprint, parseApksigner, parseBadging, readPinned } from './release-checks.mjs';
+import {
+	CheckError,
+	checkBadging,
+	comparePinned,
+	normalizeFingerprint,
+	parseApksigner,
+	parseBadging,
+	readPinned
+} from './release-checks.mjs';
 
 const FP = 'ab'.repeat(32);
 const good = `Verifies
@@ -17,22 +25,29 @@ describe('normalizeFingerprint', () => {
 		expect(normalizeFingerprint(FP.toUpperCase())).toBe(FP);
 		expect(normalizeFingerprint(FP.match(/../g).join(':'))).toBe(FP);
 	});
-	test.each(['', 'abc', 'zz'.repeat(32), 'ab'.repeat(31), null])('rejects %s', (v) => expect(normalizeFingerprint(v)).toBeNull());
+	test.each(['', 'abc', 'zz'.repeat(32), 'ab'.repeat(31), null])('rejects %s', (v) =>
+		expect(normalizeFingerprint(v)).toBeNull()
+	);
 });
 
 describe('parseApksigner', () => {
-	test('returns the fingerprint of a verified v2 signature', () => expect(parseApksigner(good)).toEqual({ fingerprint: FP }));
+	test('returns the fingerprint of a verified v2 signature', () =>
+		expect(parseApksigner(good)).toEqual({ fingerprint: FP }));
 	test('refuses a missing or false v2 verification', () => {
 		expect(() => parseApksigner(good.replace('Scheme v2): true', 'Scheme v2): false'))).toThrow(CheckError);
 		expect(() => parseApksigner('DOES NOT VERIFY')).toThrow(/v2/);
 	});
-	test('refuses output without a digest', () => expect(() => parseApksigner(good.replace(/^Signer #1 certificate SHA-256.*$/m, ''))).toThrow(/digest/));
-	test('refuses the debug certificate', () => expect(() => parseApksigner(good.replace('CN=qinqin', 'C=US, O=Android, CN=Android Debug'))).toThrow(/debug/));
+	test('refuses output without a digest', () =>
+		expect(() => parseApksigner(good.replace(/^Signer #1 certificate SHA-256.*$/m, ''))).toThrow(/digest/));
+	test('refuses the debug certificate', () =>
+		expect(() => parseApksigner(good.replace('CN=qinqin', 'C=US, O=Android, CN=Android Debug'))).toThrow(/debug/));
 });
 
 describe('badging', () => {
-	const out = "package: name='io.x.qinqin' versionCode='70099' versionName='0.7.0' compileSdkVersion='35'\nsdkVersion:'24'\n";
-	test('parses', () => expect(parseBadging(out)).toEqual({ id: 'io.x.qinqin', versionCode: '70099', versionName: '0.7.0' }));
+	const out =
+		"package: name='io.x.qinqin' versionCode='70099' versionName='0.7.0' compileSdkVersion='35'\nsdkVersion:'24'\n";
+	test('parses', () =>
+		expect(parseBadging(out)).toEqual({ id: 'io.x.qinqin', versionCode: '70099', versionName: '0.7.0' }));
 	test('accepts the expected version', () => expect(checkBadging(out, 70099, '0.7.0').id).toBe('io.x.qinqin'));
 	test('refuses a different code or name', () => {
 		expect(() => checkBadging(out, 70098, '0.7.0')).toThrow(/versionCode/);

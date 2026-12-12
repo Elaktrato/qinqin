@@ -79,7 +79,13 @@ export function unknownWords(
 		if (seen.has(first.id)) continue;
 		seen.add(first.id);
 		if (familiarity(first.id, index, threshold) === 'known') continue;
-		out.push({ start: m.start, end: m.end, surface: m.surface, entryId: first.id, reading: { type: m.reading.type, value: m.reading.value } });
+		out.push({
+			start: m.start,
+			end: m.end,
+			surface: m.surface,
+			entryId: first.id,
+			reading: { type: m.reading.type, value: m.reading.value }
+		});
 	}
 	return out;
 }

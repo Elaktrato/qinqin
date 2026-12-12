@@ -175,7 +175,8 @@ export function weekSummary(passes: WeekPasses, input: WeekInputs): WeekSummary 
 	const act = activity === null ? null : activityAmounts(activity.cells, workspaceId);
 	const points = new Map<string, number>();
 	for (const cell of activity?.cells ?? []) {
-		if (cell.workspace !== workspaceId || typeof cell.points !== 'number' || !Number.isFinite(cell.points)) continue;
+		if (cell.workspace !== workspaceId || typeof cell.points !== 'number' || !Number.isFinite(cell.points))
+			continue;
 		points.set(cell.day, (points.get(cell.day) ?? 0) + cell.points);
 	}
 
@@ -192,14 +193,22 @@ export function weekSummary(passes: WeekPasses, input: WeekInputs): WeekSummary 
 
 	const others = (activity?.sources ?? [])
 		.filter((s) => !BUILT_IN_TYPES.has(s.type))
-		.sort((a, b) => activityLabel(a).localeCompare(activityLabel(b)) || (a.type < b.type ? -1 : a.type > b.type ? 1 : 0))
+		.sort(
+			(a, b) =>
+				activityLabel(a).localeCompare(activityLabel(b)) || (a.type < b.type ? -1 : a.type > b.type ? 1 : 0)
+		)
 		.map((s) => activityRow(`activity:${s.type}`, s.type, s.unit))
 		.filter((row) => (row.value ?? 0) > 0 || (row.previous ?? 0) > 0);
 
 	const rows: CountRow[] = [
 		activityRow('reviews', REVIEW, 'count'),
 		{ key: 'newCards', value: sumFlash(week, 'newCards'), previous: sumFlash(prev, 'newCards'), unit: 'count' },
-		{ key: 'studyTime', value: sumFlash(week, 'studySeconds'), previous: sumFlash(prev, 'studySeconds'), unit: 'seconds' },
+		{
+			key: 'studyTime',
+			value: sumFlash(week, 'studySeconds'),
+			previous: sumFlash(prev, 'studySeconds'),
+			unit: 'seconds'
+		},
 		activityRow('reading', READ, 'seconds'),
 		activityRow('journal', JOURNAL, 'count'),
 		...others
@@ -260,13 +269,19 @@ export function weekSummary(passes: WeekPasses, input: WeekInputs): WeekSummary 
 		rows,
 		days,
 		previousDays,
-		daysActive: { active: counted.filter((d) => d.state === 'active').length, of: counted.length, localOnly: act === null },
+		daysActive: {
+			active: counted.filter((d) => d.state === 'active').length,
+			of: counted.length,
+			localOnly: act === null
+		},
 		streak,
 		mature: pair(input.mature),
 		characters: pair(input.characters),
 		goal: goalLine(input, week, today, flash, act, days),
 		otherGoals: otherGoalLines(input, week, today, flash, act, days),
-		allVacation: days.some((d) => d.state === 'vacation') && days.every((d) => d.state === 'vacation' || d.state === 'skipped'),
+		allVacation:
+			days.some((d) => d.state === 'vacation') &&
+			days.every((d) => d.state === 'vacation' || d.state === 'skipped'),
 		nothingToCompare
 	};
 }

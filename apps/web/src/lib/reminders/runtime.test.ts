@@ -24,7 +24,13 @@ afterEach(() => vi.restoreAllMocks());
 function setup(enabled = true, shell = true) {
 	const manual = manualTimers();
 	const clock = { ms: 1_000_000 };
-	const timers = { ...manual, advance: (ms: number) => { clock.ms += ms; manual.advance(ms); } };
+	const timers = {
+		...manual,
+		advance: (ms: number) => {
+			clock.ms += ms;
+			manual.advance(ms);
+		}
+	};
 	const win = fakeWindow();
 	const doc = fakeDocument();
 	const publish = vi.fn(async (_ws: number) => undefined);
@@ -36,7 +42,16 @@ function setup(enabled = true, shell = true) {
 		enabled,
 		channels: { email: false, push: false, device: true },
 		available: { email: false, push: false },
-		slots: [{ id: 1, kind: 'goal' as const, at: new Date(Date.now() + 3_600_000).toISOString(), local: '', day: '', count: null }]
+		slots: [
+			{
+				id: 1,
+				kind: 'goal' as const,
+				at: new Date(Date.now() + 3_600_000).toISOString(),
+				local: '',
+				day: '',
+				count: null
+			}
+		]
 	}));
 	const stop = startReminders(ctx.session, {
 		timers: manual,

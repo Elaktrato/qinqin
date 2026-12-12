@@ -31,7 +31,8 @@ export function frameKey(location: Pick<Location, 'hash'>): string {
 export function acceptPort(win: Window, key: string, onPort: (port: MessagePort) => void): () => void {
 	const listener = (e: MessageEvent): void => {
 		const data = e.data as { qinqin?: unknown; type?: unknown; key?: unknown } | null;
-		if (e.source !== win.parent || key === '' || data?.qinqin !== 1 || data.type !== CONNECT || data.key !== key) return;
+		if (e.source !== win.parent || key === '' || data?.qinqin !== 1 || data.type !== CONNECT || data.key !== key)
+			return;
 		const port = e.ports[0];
 		if (port === undefined) return;
 		win.removeEventListener('message', listener);

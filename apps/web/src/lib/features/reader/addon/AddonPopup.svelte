@@ -31,7 +31,10 @@
 	const hintText = $derived(t(HINTS[hint.kind === 'hold' ? hint.trigger : hint.kind]));
 	const workspaceOptions = $derived(
 		view.kind === 'ready'
-			? view.workspaces.map((w) => ({ value: String(w.id), label: w.name ? `${w.name} (${languageLabel(w.language)})` : languageLabel(w.language) }))
+			? view.workspaces.map((w) => ({
+					value: String(w.id),
+					label: w.name ? `${w.name} (${languageLabel(w.language)})` : languageLabel(w.language)
+				}))
 			: []
 	);
 	const workspaceValue = $derived(view.kind === 'ready' && view.workspaceId !== null ? String(view.workspaceId) : '');
@@ -52,7 +55,9 @@
 		<span class="logo"><Logo size={34} /></span>
 		<span class="names">
 			<h1>{t('reader.addon.options.title')}</h1>
-			{#if view.kind === 'ready' && host !== ''}<span class="sub">{t('reader.addon.popup.signedIn', { server: host })}</span>{/if}
+			{#if view.kind === 'ready' && host !== ''}<span class="sub">
+					{t('reader.addon.popup.signedIn', { server: host })}
+				</span>{/if}
 		</span>
 	</header>
 
@@ -62,15 +67,25 @@
 		<section class="not-set-up" aria-labelledby="not-set-up-title">
 			<h2 id="not-set-up-title">{t('reader.addon.popup.notSetUp.title')}</h2>
 			<p>{t(NOT_SET_UP[view.reason])}</p>
-			<Button variant="primary" wide onclick={() => void model.openSettings()}>{t('reader.addon.popup.openSettings')}</Button>
+			<Button variant="primary" wide onclick={() => void model.openSettings()}>
+				{t('reader.addon.popup.openSettings')}
+			</Button>
 		</section>
 	{:else}
 		{#if view.problem}
 			<p class="problem" role="alert">
-				{t(view.problem === 'unreachable' ? 'reader.addon.popup.unreachable' : 'reader.addon.options.problem.other')}
+				{t(
+					view.problem === 'unreachable'
+						? 'reader.addon.popup.unreachable'
+						: 'reader.addon.options.problem.other'
+				)}
 			</p>
 		{/if}
-		<SwitchRow label={t('reader.addon.popup.switch')} checked={model.enabled} onchange={() => void model.toggle()} />
+		<SwitchRow
+			label={t('reader.addon.popup.switch')}
+			checked={model.enabled}
+			onchange={() => void model.toggle()}
+		/>
 		<p class="hint" id="popup-hint">{hintText}</p>
 		{#if workspaceOptions.length > 0}
 			<InlineChoice
@@ -96,8 +111,12 @@
 
 	<nav class="actions" aria-label={t('reader.addon.options.title')}>
 		<Button variant="plain" onclick={() => void model.openSettings()}>{t('reader.addon.popup.settings')}</Button>
-		{#if model.server !== ''}<Button variant="plain" onclick={() => void model.openServer()}>{t('reader.addon.popup.open')}</Button>{/if}
-		<Button variant="plain" tone="muted" onclick={() => void model.openHelp()}>{t('reader.addon.popup.help')}</Button>
+		{#if model.server !== ''}<Button variant="plain" onclick={() => void model.openServer()}>
+				{t('reader.addon.popup.open')}
+			</Button>{/if}
+		<Button variant="plain" tone="muted" onclick={() => void model.openHelp()}>
+			{t('reader.addon.popup.help')}
+		</Button>
 	</nav>
 </div>
 

@@ -24,10 +24,18 @@ const SETTLE_MS = 45_000;
 /** Page-side API requests from the first load to the quiet Home (measured: 88-96 over the two loads). */
 const MAX_API_REQUESTS = 200;
 
-test('the first sign-in settles: no long task, no request storm, a route change and offline preparation answer', async ({ page, context, learner }) => {
+test('the first sign-in settles: no long task, no request storm, a route change and offline preparation answer', async ({
+	page,
+	context,
+	learner
+}) => {
 	// Up to 45 s to go quiet and 30 s for the receipt line on top of the sign-in: three times the default timeout.
 	test.slow();
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written }))
+	);
 	const cdp = await context.newCDPSession(page);
 	await cdp.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
 	await page.addInitScript(() => {
@@ -35,7 +43,12 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 		w.qqLongTasks = [];
 		try {
 			new PerformanceObserver((list) => {
-				for (const e of list.getEntries()) w.qqLongTasks.push({ at: location.pathname, start: Math.round(e.startTime), ms: Math.round(e.duration) });
+				for (const e of list.getEntries())
+					w.qqLongTasks.push({
+						at: location.pathname,
+						start: Math.round(e.startTime),
+						ms: Math.round(e.duration)
+					});
 			}).observe({ type: 'longtask', buffered: true });
 		} catch {
 			// No long task timing in this browser: nothing recorded.
@@ -47,7 +60,12 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 		if (url.pathname.startsWith('/api/')) api.push({ at: Date.now(), url: url.pathname + url.search });
 	});
 	const longTasks: { at: string; start: number; ms: number }[] = [];
-	const collect = async () => longTasks.push(...(await page.evaluate(() => (window as unknown as { qqLongTasks: { at: string; start: number; ms: number }[] }).qqLongTasks)));
+	const collect = async () =>
+		longTasks.push(
+			...(await page.evaluate(
+				() => (window as unknown as { qqLongTasks: { at: string; start: number; ms: number }[] }).qqLongTasks
+			))
+		);
 
 	// The driver's sign-in: the page with the token, the worker ready, a reload so it controls the page.
 	await page.goto('/');
@@ -66,10 +84,16 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 		await expect.poll(quietFor, { timeout: SETTLE_MS, intervals: [500] }).toBeGreaterThanOrEqual(QUIET_MS);
 	} catch (err) {
 		const recent = api.filter((r) => r.at > Date.now() - QUIET_MS).map((r) => r.url);
-		throw new Error(`Home never went quiet: ${recent.length} API requests in the last ${QUIET_MS} ms: ${JSON.stringify(recent)}\n${String(err)}`, { cause: err });
+		throw new Error(
+			`Home never went quiet: ${recent.length} API requests in the last ${QUIET_MS} ms: ${JSON.stringify(recent)}\n${String(err)}`,
+			{ cause: err }
+		);
 	}
 	await collect();
-	expect(api.length, `API requests from the first load to a quiet Home: ${JSON.stringify(api.map((r) => r.url))}`).toBeLessThanOrEqual(MAX_API_REQUESTS);
+	expect(
+		api.length,
+		`API requests from the first load to a quiet Home: ${JSON.stringify(api.map((r) => r.url))}`
+	).toBeLessThanOrEqual(MAX_API_REQUESTS);
 	const longest = Math.max(0, ...longTasks.map((t) => t.ms));
 	expect(longest, `the longest main-thread task (ms); all: ${JSON.stringify(longTasks)}`).toBeLessThan(MAX_TASK_MS);
 
@@ -83,15 +107,39 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 	// Offline preparation, as the driver checks it: Settings → About's receipt line.
 	const offlineAt = Date.now();
 	await page.goto('/settings?tab=about');
-	await expect(page.getByText(new RegExp(`Offline: ready - ${WORDS.length} cards saved`))).toBeVisible({ timeout: 30_000 });
+	await expect(page.getByText(new RegExp(`Offline: ready - ${WORDS.length} cards saved`))).toBeVisible({
+		timeout: 30_000
+	});
 	test.info().annotations.push({
 		type: 'first sign-in (#352)',
-		description: JSON.stringify({ throttle: THROTTLE, apiRequests: api.length, longTasks: longTasks.length, longestTaskMs: longest, routeMs, offlineReadyMs: Date.now() - offlineAt })
+		description: JSON.stringify({
+			throttle: THROTTLE,
+			apiRequests: api.length,
+			longTasks: longTasks.length,
+			longestTaskMs: longest,
+			routeMs,
+			offlineReadyMs: Date.now() - offlineAt
+		})
 	});
 });
 
 /** A long session: route after route in one page (client-side navigations), as a learner uses the app for a while. */
-const ROUTES = ['/flashcards', '/reader', '/search?q=学校', '/lookups', '/journal', '/grammar', '/notebook', '/plan', '/practice', '/stats', '/courses', '/settings?tab=study', '/settings?tab=notifications', '/'];
+const ROUTES = [
+	'/flashcards',
+	'/reader',
+	'/search?q=学校',
+	'/lookups',
+	'/journal',
+	'/grammar',
+	'/notebook',
+	'/plan',
+	'/practice',
+	'/stats',
+	'/courses',
+	'/settings?tab=study',
+	'/settings?tab=notifications',
+	'/'
+];
 /** Rounds over ROUTES. */
 const ROUNDS = 4;
 /**
@@ -100,9 +148,17 @@ const ROUNDS = 4;
  */
 const LISTENER_GROWTH = 20;
 
-test('a long session at 4x CPU: route changes answer, nothing piles up, Home goes quiet after it', async ({ page, context, learner }) => {
+test('a long session at 4x CPU: route changes answer, nothing piles up, Home goes quiet after it', async ({
+	page,
+	context,
+	learner
+}) => {
 	test.slow();
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written }))
+	);
 	const cdp = await context.newCDPSession(page);
 	await cdp.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
 	await cdp.send('Performance.enable');
@@ -125,7 +181,10 @@ test('a long session at 4x CPU: route changes answer, nothing piles up, Home goe
 		}) as typeof window.clearInterval;
 		window.setTimeout = ((fn: TimerHandler, ms?: number, ...a: unknown[]) => {
 			let id = 0;
-			const run = typeof fn === 'function' ? (...b: unknown[]) => (live.delete(id), (fn as (...x: unknown[]) => unknown)(...b)) : fn;
+			const run =
+				typeof fn === 'function'
+					? (...b: unknown[]) => (live.delete(id), (fn as (...x: unknown[]) => unknown)(...b))
+					: fn;
 			id = setT(run, ms, ...a);
 			if ((ms ?? 0) >= 1000) live.add(id);
 			return id;
@@ -147,7 +206,9 @@ test('a long session at 4x CPU: route changes answer, nothing piles up, Home goe
 	const listeners = async () => {
 		await cdp.send('HeapProfiler.collectGarbage');
 		await cdp.send('HeapProfiler.collectGarbage');
-		return (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'JSEventListeners')?.value ?? 0;
+		return (
+			(await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'JSEventListeners')?.value ?? 0
+		);
 	};
 	const rounds: { listeners: number; timers: number; slowestMs: number; slowest: string }[] = [];
 	for (let round = 0; round < ROUNDS; round++) {
@@ -164,24 +225,40 @@ test('a long session at 4x CPU: route changes answer, nothing piles up, Home goe
 				a.remove();
 			}, href);
 			const want = new URL(href, 'http://x');
-			await expect.poll(() => page.evaluate(() => location.pathname + location.search), { timeout: 5000 }).toBe(want.pathname + want.search);
+			await expect
+				.poll(() => page.evaluate(() => location.pathname + location.search), { timeout: 5000 })
+				.toBe(want.pathname + want.search);
 			await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible({ timeout: 5000 });
 			if (Date.now() - at > slowestMs) [slowestMs, slowest] = [Date.now() - at, href];
 		}
-		rounds.push({ listeners: await listeners(), timers: await page.evaluate(() => (window as unknown as { qqLiveTimers: () => number }).qqLiveTimers()), slowestMs, slowest });
+		rounds.push({
+			listeners: await listeners(),
+			timers: await page.evaluate(() => (window as unknown as { qqLiveTimers: () => number }).qqLiveTimers()),
+			slowestMs,
+			slowest
+		});
 	}
 	// The last two rounds against the first: a pile-up grows every round, a page the collector kept once does not.
 	const first = rounds[0];
 	const settled = Math.min(...rounds.slice(-2).map((r) => r.listeners));
-	expect(settled, `event listeners after each round: ${JSON.stringify(rounds)}`).toBeLessThanOrEqual(first.listeners + LISTENER_GROWTH);
-	for (const r of rounds.slice(1)) expect(r.timers, `live intervals and long timeouts after each round: ${JSON.stringify(rounds)}`).toBeLessThanOrEqual(first.timers);
+	expect(settled, `event listeners after each round: ${JSON.stringify(rounds)}`).toBeLessThanOrEqual(
+		first.listeners + LISTENER_GROWTH
+	);
+	for (const r of rounds.slice(1))
+		expect(
+			r.timers,
+			`live intervals and long timeouts after each round: ${JSON.stringify(rounds)}`
+		).toBeLessThanOrEqual(first.timers);
 	// Back on Home after the session: it goes quiet as after the first sign-in.
 	const homeAt = Date.now();
 	const quietFor = () => Date.now() - Math.max(homeAt, ...api);
 	try {
 		await expect.poll(quietFor, { timeout: SETTLE_MS, intervals: [500] }).toBeGreaterThanOrEqual(QUIET_MS);
 	} catch (err) {
-		throw new Error(`Home never went quiet after the session: ${api.filter((t) => t > Date.now() - QUIET_MS).length} API requests in the last ${QUIET_MS} ms\n${String(err)}`, { cause: err });
+		throw new Error(
+			`Home never went quiet after the session: ${api.filter((t) => t > Date.now() - QUIET_MS).length} API requests in the last ${QUIET_MS} ms\n${String(err)}`,
+			{ cause: err }
+		);
 	}
 	test.info().annotations.push({ type: 'long session (#352)', description: JSON.stringify(rounds) });
 });

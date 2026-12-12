@@ -7,7 +7,15 @@ import { decodeReadNext } from './api';
 
 const graded = (f: object) => ({
 	candidates: [
-		{ key: 'graded:a', kind: 'graded', language: 'ja', title: 't', sampled: false, graded: { id: 'a', level: 0, levelName: '≈ N5', bookId: null }, ...f }
+		{
+			key: 'graded:a',
+			kind: 'graded',
+			language: 'ja',
+			title: 't',
+			sampled: false,
+			graded: { id: 'a', level: 0, levelName: '≈ N5', bookId: null },
+			...f
+		}
 	],
 	pending: 0,
 	retryAfter: 0

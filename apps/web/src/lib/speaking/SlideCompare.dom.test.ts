@@ -8,7 +8,11 @@ import { waveform } from './waveform';
 const RATE = 8000;
 const second = () => new Float32Array(RATE).map((_, i) => Math.sin(i / 5) * (i > RATE / 4 ? 0.6 : 0));
 const line = (start: number): Contour => ({
-	points: Array.from({ length: 50 }, (_, i) => ({ time: start + i * 0.01, st: i < 25 ? i / 5 : 5 - (i - 25) / 5, level: 0 })),
+	points: Array.from({ length: 50 }, (_, i) => ({
+		time: start + i * 0.01,
+		st: i < 25 ? i / 5 : 5 - (i - 25) / 5,
+		level: 0
+	})),
 	medianHz: 200,
 	start,
 	end: start + 0.49
@@ -155,9 +159,13 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 			sources
 		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Model' }));
-		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([{ track: 'model', delay: 0, from: 0, length: 1 }]);
+		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([
+			{ track: 'model', delay: 0, from: 0, length: 1 }
+		]);
 		await fireEvent.click(screen.getByRole('button', { name: 'Your recording' }));
-		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([{ track: 'take', delay: 0, from: 0, length: 1 }]);
+		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([
+			{ track: 'take', delay: 0, from: 0, length: 1 }
+		]);
 	});
 
 	it('shows which one plays (pressed) and stops it when pressed again; with reduced motion the end still frees it', async () => {
@@ -194,7 +202,11 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 			frames++;
 			return raf(cb);
 		});
-		setup({ play: vi.fn(async () => ({ startsAt: 5, now: () => 5, active: () => true })), stop: vi.fn(), dispose: vi.fn() });
+		setup({
+			play: vi.fn(async () => ({ startsAt: 5, now: () => 5, active: () => true })),
+			stop: vi.fn(),
+			dispose: vi.fn()
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Model' }));
 		await waitFor(() => expect(frames).toBeGreaterThan(2));
 		wall = 5000;
@@ -209,11 +221,17 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 		setup();
 		await fireEvent.click(screen.getByRole('button', { name: 'Align' }));
 		expect(slider().getAttribute('aria-valuenow')).toBe('250');
-		expect(screen.getByTestId('slide-status').textContent).toBe('Lined up at the best match: 0.25 seconds later than the model');
+		expect(screen.getByTestId('slide-status').textContent).toBe(
+			'Lined up at the best match: 0.25 seconds later than the model'
+		);
 		// Said again after another Align: the words change invisibly so a screen reader reads them again.
 		await fireEvent.click(screen.getByRole('button', { name: 'Align' }));
-		expect(screen.getByTestId('slide-status').textContent?.trim()).toBe('Lined up at the best match: 0.25 seconds later than the model');
-		expect(screen.getByTestId('slide-status').textContent).not.toBe('Lined up at the best match: 0.25 seconds later than the model');
+		expect(screen.getByTestId('slide-status').textContent?.trim()).toBe(
+			'Lined up at the best match: 0.25 seconds later than the model'
+		);
+		expect(screen.getByTestId('slide-status').textContent).not.toBe(
+			'Lined up at the best match: 0.25 seconds later than the model'
+		);
 	});
 
 	it('Align glides there when motion is allowed', async () => {
@@ -221,7 +239,11 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 		setup();
 		await fireEvent.click(screen.getByRole('button', { name: 'Align' }));
 		await waitFor(() => expect(slider().getAttribute('aria-valuenow')).toBe('250'));
-		await waitFor(() => expect(screen.getByTestId('slide-status').textContent).toBe('Lined up at the best match: 0.25 seconds later than the model'));
+		await waitFor(() =>
+			expect(screen.getByTestId('slide-status').textContent).toBe(
+				'Lined up at the best match: 0.25 seconds later than the model'
+			)
+		);
 	});
 
 	it('slides the take when dragged sideways and announces where it ended', async () => {
@@ -239,7 +261,12 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 	it('without a model wave shows the take’s alone: no slider, no Overlay, no Align, and only the take plays', async () => {
 		const player: SlidePlayer = { play: vi.fn(async () => null), stop: vi.fn(), dispose: vi.fn() };
 		const sources = { model: null, take: new Blob(['take']) };
-		render(SlideCompare, { model: null, take: { wave: waveform(second(), RATE), contour: line(0.5) }, sources, player });
+		render(SlideCompare, {
+			model: null,
+			take: { wave: waveform(second(), RATE), contour: line(0.5) },
+			sources,
+			player
+		});
 		expect(view().getAttribute('data-layout')).toBe('single');
 		expect(screen.getByRole('group', { name: 'Sound wave of your recording' })).not.toBeNull();
 		expect(screen.getByRole('img', { name: 'Sound wave of your recording' })).not.toBeNull();
@@ -249,9 +276,16 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 		expect(screen.queryByRole('switch', { name: 'Overlay' })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'Align' })).toBeNull();
 		expect(screen.getByRole('switch', { name: 'Show pitch' })).not.toBeNull();
-		expect(within(playGroup()).getAllByRole('button').map((b) => b.textContent?.trim())).toEqual(['Your recording']);
+		expect(
+			within(playGroup())
+				.getAllByRole('button')
+				.map((b) => b.textContent?.trim())
+		).toEqual(['Your recording']);
 		await fireEvent.click(screen.getByRole('button', { name: 'Your recording' }));
-		expect(player.play).toHaveBeenLastCalledWith({ parts: [{ track: 'take', delay: 0, from: 0, length: 1 }], axisStart: 0, seconds: 1 }, sources);
+		expect(player.play).toHaveBeenLastCalledWith(
+			{ parts: [{ track: 'take', delay: 0, from: 0, length: 1 }], axisStart: 0, seconds: 1 },
+			sources
+		);
 		await waitFor(() => expect(drawn()).toContain('roundRect(5)'));
 	});
 
@@ -259,7 +293,13 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 		const player: SlidePlayer = { play: vi.fn(async () => null), stop: vi.fn(), dispose: vi.fn() };
 		const sources = { model: new Blob(['wav']), take: new Blob(['take']) };
 		const voice = () => ({ wave: waveform(second(), RATE), contour: line(0.25) });
-		const { unmount } = render(SlideCompare, { model: voice(), modelSource: 'device', take: voice(), sources, player });
+		const { unmount } = render(SlideCompare, {
+			model: voice(),
+			modelSource: 'device',
+			take: voice(),
+			sources,
+			player
+		});
 		expect(view().getAttribute('data-layout')).toBe('stacked');
 		expect(screen.getByText('Model · device voice', { selector: '.label' })).not.toBeNull();
 		expect(screen.getByRole('img', { name: 'Sound wave of the model' })).not.toBeNull();
@@ -268,7 +308,10 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 		unmount();
 		render(SlideCompare, { model: voice(), modelSource: 'ai', take: voice(), sources, player });
 		expect(screen.getByText('Model · AI voice', { selector: '.label' })).not.toBeNull();
-		expect(within(playGroup()).getAllByRole('button').map((b) => b.textContent?.trim())).toEqual(['Model', 'Your recording', 'Both together']);
+		expect(
+			within(playGroup())
+				.getAllByRole('button')
+				.map((b) => b.textContent?.trim())
+		).toEqual(['Model', 'Your recording', 'Both together']);
 	});
 });
-

@@ -14,7 +14,10 @@
 	import { STRICTNESS_LEVELS, isStrictness, type Strictness } from '#lib/speaking/strictness.ts';
 	import { queryMicrophone, type MicrophonePermission, type PermissionDeps } from '#lib/speaking/microphone.ts';
 
-	let { permission: given }: { /** Test seam: the microphone state instead of asking the browser. */ permission?: MicrophonePermission } = $props();
+	let {
+		permission: given
+	}: { /** Test seam: the microphone state instead of asking the browser. */ permission?: MicrophonePermission } =
+		$props();
 
 	const session = useSession();
 	const kept = session.recordings;
@@ -96,7 +99,12 @@
 
 <section class="speaking" aria-labelledby="settings-speaking-h" data-testid="speaking-settings">
 	<SectionHeading id="settings-speaking-h" text={t('settings.speaking.title')} level={4} />
-	<Row label={t('settings.speaking.microphone')} sub={t('settings.speaking.onDevice')} value={micText(permission)} tone={permission === 'denied' ? 'bad' : 'muted'} />
+	<Row
+		label={t('settings.speaking.microphone')}
+		sub={t('settings.speaking.onDevice')}
+		value={micText(permission)}
+		tone={permission === 'denied' ? 'bad' : 'muted'}
+	/>
 	<InlineChoice
 		label={t('settings.speaking.strict.label')}
 		sub={t('settings.speaking.strict.sub')}

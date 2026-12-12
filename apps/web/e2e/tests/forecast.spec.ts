@@ -7,7 +7,10 @@ import { expect, test } from '../support/fixtures';
 import { msg } from '../support/messages';
 import { addCards } from '../support/study';
 
-test('the forecast counts due, overdue and new cards, narrows to 7 days, and leaves a suspended card out', async ({ page, learner }) => {
+test('the forecast counts due, overdue and new cards, narrows to 7 days, and leaves a suspended card out', async ({
+	page,
+	learner
+}) => {
 	// One Easy review: due about 8 days later (FSRS), so 学校 (3 days ago) comes in a few days and 本 (20 days ago) is overdue.
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
@@ -44,9 +47,9 @@ test('the forecast counts due, overdue and new cards, narrows to 7 days, and lea
 	const ws = learner.workspaces.ja;
 	await expect
 		.poll(async () => {
-			const pulled = await learner.api.get<{ collections: { cards: { id: string; extra: { suspended?: unknown } }[] } }>(
-				`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`
-			);
+			const pulled = await learner.api.get<{
+				collections: { cards: { id: string; extra: { suspended?: unknown } }[] };
+			}>(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`);
 			return pulled.collections.cards.some((card) => card.extra.suspended !== undefined);
 		})
 		.toBe(true);

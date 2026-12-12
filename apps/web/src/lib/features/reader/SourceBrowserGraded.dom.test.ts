@@ -74,6 +74,8 @@ describe('the Graded readers tab (#231)', () => {
 		vi.mocked(listBooks).mockResolvedValue([{ id: 5, source: 'graded', sourceId: ZH[0].id } as Book]);
 		render(SourceBrowser, { context: ctx.context });
 		const list = await screen.findByTestId('graded-texts');
-		await waitFor(() => expect(within(list).getByRole('link', { name: 'Open it' }).getAttribute('href')).toBe('/reader/book/5/0'));
+		await waitFor(() =>
+			expect(within(list).getByRole('link', { name: 'Open it' }).getAttribute('href')).toBe('/reader/book/5/0')
+		);
 	});
 });

@@ -153,7 +153,9 @@ export function createPlayer(
 		current = mine;
 		try {
 			for (const clip of clips) {
-				const src = clip.url.startsWith('blob:') ? clip.url : (readySrc(clip.url) ?? (await resolveSrc(clip.url)));
+				const src = clip.url.startsWith('blob:')
+					? clip.url
+					: (readySrc(clip.url) ?? (await resolveSrc(clip.url)));
 				if (current !== mine) return false;
 				audio.src = src;
 				// A new source resets the rate to the default one, so both are set after it.
@@ -232,7 +234,15 @@ export function createPlayer(
 
 	// speakAi fetches the AI voice's clip and plays it on the element (rate × the learner's AI speed); a clip that
 	// cannot be had or played cools the AI voice down and hands over to the next step.
-	function speakAi(voice: AiSpeech, text: string, lang: string, onEnd: (() => void) | undefined, rate: number, device: boolean, next: () => Next): void {
+	function speakAi(
+		voice: AiSpeech,
+		text: string,
+		lang: string,
+		onEnd: (() => void) | undefined,
+		rate: number,
+		device: boolean,
+		next: () => Next
+	): void {
 		cancel();
 		busy = true;
 		const mine = {};
@@ -248,23 +258,26 @@ export function createPlayer(
 			busy = false;
 			if (!after.run()) onEnd?.();
 		};
-		voice.clip(text, lang).then(
-			(url) => {
-				if (voiceToken !== mine) return onEnd?.();
-				return play([aiClip(url)], rate * voice.speed).then(() => {
-					if (voiceToken === mine) voiceToken = null;
-					onEnd?.();
-				}, toNext);
-			},
-			toNext
-		);
+		voice.clip(text, lang).then((url) => {
+			if (voiceToken !== mine) return onEnd?.();
+			return play([aiClip(url)], rate * voice.speed).then(() => {
+				if (voiceToken === mine) voiceToken = null;
+				onEnd?.();
+			}, toNext);
+		}, toNext);
 	}
 
 	// speakNatural asks the natural voice for its clip (the session's slots first) and plays it on the element; no clip
 	// (not offered, a refusal, offline: speak answers null and cools down itself), no clip within NATURAL_VOICE_WAIT_MS
 	// (the request goes on and fills the slots for the next play) or one that cannot be played (a cool-down here) hands
 	// over to the device voice when allowed.
-	function speakNatural(voice: NaturalSpeech, req: SpeakRequest, onEnd: (() => void) | undefined, rate: number, device: boolean): void {
+	function speakNatural(
+		voice: NaturalSpeech,
+		req: SpeakRequest,
+		onEnd: (() => void) | undefined,
+		rate: number,
+		device: boolean
+	): void {
 		cancel();
 		busy = true;
 		const mine = {};
@@ -319,7 +332,12 @@ export function createPlayer(
 				const voice = natural;
 				const req: SpeakRequest = { lang, text, ...(via.reading ? { reading: via.reading } : {}) };
 				// A clip already played this session plays again from the slots, also offline.
-				if (via.natural !== false && voice !== null && text.trim() !== '' && (voice.mayTry(lang) || (voice.cached?.(req) ?? false))) {
+				if (
+					via.natural !== false &&
+					voice !== null &&
+					text.trim() !== '' &&
+					(voice.mayTry(lang) || (voice.cached?.(req) ?? false))
+				) {
 					return {
 						natural: true,
 						run: () => {

@@ -86,7 +86,12 @@ describe('createAnnotationLoader', () => {
 			return [];
 		};
 		const loader = createAnnotationLoader({ segment, maxCodePoints: 10 });
-		await loader.load('k', Array.from({ length: 12 }, () => '你好你好你好你好你好'), 0, () => {});
+		await loader.load(
+			'k',
+			Array.from({ length: 12 }, () => '你好你好你好你好你好'),
+			0,
+			() => {}
+		);
 		expect(peak).toBe(2);
 	});
 

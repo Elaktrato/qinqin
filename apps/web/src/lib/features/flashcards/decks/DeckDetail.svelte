@@ -27,15 +27,7 @@
 	import { CARD_KINDS, type StudyCardKind, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref } from '../route';
-	import {
-		PAGE_SIZE,
-		deckRows,
-		filterRows,
-		rowDue,
-		visibleCount,
-		type DeckRow,
-		type RowQuery
-	} from './deckRows';
+	import { PAGE_SIZE, deckRows, filterRows, rowDue, visibleCount, type DeckRow, type RowQuery } from './deckRows';
 	import { copiedFrom } from './systemDecks';
 	import { deckNumbers } from './deckStats';
 	import { createDecksData } from './decksData.svelte';
@@ -43,7 +35,23 @@
 	import { deckLeftText } from '../session/limitsText';
 	import { limitsLeftToday } from './DeckLimitsSlot';
 	import { deckSessionConfig, loadedSetup, sessionKinds } from './studyStart';
-	import { ActionBar, Button, ConfirmSheet, Field, IconButton, PageHead, RadioList, Row, SearchField, Select, Sheet, Skeleton, StageMark, StateNote, Tabs } from '#lib/ui/index.ts';
+	import {
+		ActionBar,
+		Button,
+		ConfirmSheet,
+		Field,
+		IconButton,
+		PageHead,
+		RadioList,
+		Row,
+		SearchField,
+		Select,
+		Sheet,
+		Skeleton,
+		StageMark,
+		StateNote,
+		Tabs
+	} from '#lib/ui/index.ts';
 	import { deleteDeck, renameDeck } from '../commands/decks';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import DeckStatsPanel from './DeckStatsPanel.svelte';
@@ -100,7 +108,8 @@
 		try {
 			const first = ids.slice(0, PAGE_SIZE);
 			merge(await loadEntryBases(session.caches.entryBases, first));
-			if (ids.length > first.length) merge(await loadEntryBases(session.caches.entryBases, ids, { priority: first }));
+			if (ids.length > first.length)
+				merge(await loadEntryBases(session.caches.entryBases, ids, { priority: first }));
 		} catch {
 			if (mine === basesSeq) basesFailed = true;
 		}
@@ -111,9 +120,7 @@
 	});
 
 	// ---- rows, search, filters --------------------------------------------------------------------
-	const rows = $derived(
-		data === null ? [] : deckRows(data.cards, deckId, data.index, bases)
-	);
+	const rows = $derived(data === null ? [] : deckRows(data.cards, deckId, data.index, bases));
 	let text = $state('');
 	let applied = $state('');
 	let searchTimer: ReturnType<typeof setTimeout> | undefined;
@@ -142,11 +149,22 @@
 
 	// The kinds a session of this deck studies, from the saved setup and the deck's settings.
 	const deckKinds = $derived(
-		data === null ? [] : sessionKinds(session.setups.of(data.workspaceId).setup, [deckId], data.deckSettings, session.workspaces.current?.language ?? '')
+		data === null
+			? []
+			: sessionKinds(
+					session.setups.of(data.workspaceId).setup,
+					[deckId],
+					data.deckSettings,
+					session.workspaces.current?.language ?? ''
+				)
 	);
-	const leftText = $derived(data === null || limitsLeftToday === null ? null : deckLeftText(limitsLeftToday(deckId, data, deckKinds)));
+	const leftText = $derived(
+		data === null || limitsLeftToday === null ? null : deckLeftText(limitsLeftToday(deckId, data, deckKinds))
+	);
 
-	const numbers = $derived(data === null || deck === null ? null : deckNumbers({ ...data, w: data.weights, deckId, kinds: deckKinds }));
+	const numbers = $derived(
+		data === null || deck === null ? null : deckNumbers({ ...data, w: data.weights, deckId, kinds: deckKinds })
+	);
 
 	// ---- selection and card management ------------------------------------------------------------
 	let selected = $state<number[]>([]);
@@ -212,7 +230,9 @@
 
 	/** The first place among the shown rows of these words, where the focus goes after they leave (0 when none). */
 	function firstShown(entries: number[]): number {
-		const index = Math.min(...entries.map((id) => filtered.findIndex((r) => r.entryId === id)).filter((i) => i >= 0));
+		const index = Math.min(
+			...entries.map((id) => filtered.findIndex((r) => r.entryId === id)).filter((i) => i >= 0)
+		);
 		return Number.isFinite(index) ? index : 0;
 	}
 
@@ -275,7 +295,12 @@
 		if (data === null) return;
 		const setup = await loadedSetup(session.setups, data.workspaceId);
 		saveConfig(
-			deckSessionConfig(setup, deckId, sessionKinds(setup, [deckId], data.deckSettings, session.workspaces.current?.language ?? ''), here())
+			deckSessionConfig(
+				setup,
+				deckId,
+				sessionKinds(setup, [deckId], data.deckSettings, session.workspaces.current?.language ?? ''),
+				here()
+			)
 		);
 		void goto('/study/session');
 	}
@@ -346,13 +371,25 @@
 	{:else if store.status === 'no-workspace'}
 		<StateNote kind="no-workspace" text={t('flashcards.deck.noWorkspace')} />
 	{:else if store.status === 'error'}
-		<StateNote kind="error" text={store.error} action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }} />
+		<StateNote
+			kind="error"
+			text={store.error}
+			action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }}
+		/>
 	{:else if deck === null || numbers === null}
-		<StateNote kind="not-found" text={t('flashcards.deck.notFound')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
+		<StateNote
+			kind="not-found"
+			text={t('flashcards.deck.notFound')}
+			action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }}
+		/>
 	{:else if selecting}
 		<PageHead title={t('flashcards.deck.selected', { count: chosen.length })} focusable>
 			{#snippet actions()}
-				<Button variant="plain" onclick={toggleAll}>{allChosen ? t('flashcards.deck.selectNone') : t('flashcards.deck.selectAllCount', { count: filtered.length })}</Button>
+				<Button variant="plain" onclick={toggleAll}>
+					{allChosen
+						? t('flashcards.deck.selectNone')
+						: t('flashcards.deck.selectAllCount', { count: filtered.length })}
+				</Button>
 				<Button variant="plain" onclick={leaveSelect}>{t('common.action.done')}</Button>
 			{/snippet}
 		</PageHead>
@@ -368,25 +405,55 @@
 							onchange={() => (selected = toggleNum(selected, row.entryId))}
 						/>
 						<span class="word" lang={studyLang(session.workspaces.current?.language)}>{row.written}</span>
-						<span class="reading" lang={wordReadingLang(session.workspaces.current?.language)}
-							>{roman.text(readingBeside(row.written, bases.get(row.entryId)?.readings ?? []), session.workspaces.current?.language ?? '')}</span
-						>
+						<span class="reading" lang={wordReadingLang(session.workspaces.current?.language)}>
+							{roman.text(
+								readingBeside(row.written, bases.get(row.entryId)?.readings ?? []),
+								session.workspaces.current?.language ?? ''
+							)}
+						</span>
 						<span class="due">{dueText(row, data?.now ?? new Date())}</span>
 					</label>
 				</li>
 			{/each}
 		</ul>
 		{#if remaining > 0}
-			<Button onclick={() => (pages += 1)}>{t('flashcards.deck.showMore', { count: Math.min(PAGE_SIZE, remaining) })}</Button>
+			<Button onclick={() => (pages += 1)}>
+				{t('flashcards.deck.showMore', { count: Math.min(PAGE_SIZE, remaining) })}
+			</Button>
 		{/if}
 		<ActionBar
 			label={t('flashcards.deck.selected', { count: chosen.length })}
 			actions={[
-				{ id: 'move', label: t('flashcards.deck.move'), icon: 'move', onclick: openMoveConfirm, disabled: chosen.length === 0 || controller.busy || moveTargets.length === 0 },
+				{
+					id: 'move',
+					label: t('flashcards.deck.move'),
+					icon: 'move',
+					onclick: openMoveConfirm,
+					disabled: chosen.length === 0 || controller.busy || moveTargets.length === 0
+				},
 				anySuspended && !anyActive
-					? { id: 'unsuspend', label: t('entry.cards.unsuspend'), icon: 'suspend', onclick: () => void setSuspended(false), disabled: controller.busy }
-					: { id: 'suspend', label: t('entry.cards.suspend'), icon: 'suspend', onclick: () => void setSuspended(true), disabled: !anyActive || controller.busy },
-				{ id: 'delete', label: t('flashcards.deck.delete'), icon: 'delete', onclick: openConfirm, danger: true, disabled: chosen.length === 0 || controller.busy }
+					? {
+							id: 'unsuspend',
+							label: t('entry.cards.unsuspend'),
+							icon: 'suspend',
+							onclick: () => void setSuspended(false),
+							disabled: controller.busy
+						}
+					: {
+							id: 'suspend',
+							label: t('entry.cards.suspend'),
+							icon: 'suspend',
+							onclick: () => void setSuspended(true),
+							disabled: !anyActive || controller.busy
+						},
+				{
+					id: 'delete',
+					label: t('flashcards.deck.delete'),
+					icon: 'delete',
+					onclick: openConfirm,
+					danger: true,
+					disabled: chosen.length === 0 || controller.busy
+				}
 			]}
 		/>
 	{:else}
@@ -396,34 +463,64 @@
 			big
 			focusable
 			sub={data?.ctx.vacationToday
-				? t('flashcards.deck.metaVacation', { words: t('flashcards.deck.words', { count: numbers.words }), cards: t('flashcards.deck.cards', { count: numbers.cards }) })
-				: t('flashcards.deck.meta', { words: t('flashcards.deck.words', { count: numbers.words }), cards: t('flashcards.deck.cards', { count: numbers.cards }), due: numbers.due })}
+				? t('flashcards.deck.metaVacation', {
+						words: t('flashcards.deck.words', { count: numbers.words }),
+						cards: t('flashcards.deck.cards', { count: numbers.cards })
+					})
+				: t('flashcards.deck.meta', {
+						words: t('flashcards.deck.words', { count: numbers.words }),
+						cards: t('flashcards.deck.cards', { count: numbers.cards }),
+						due: numbers.due
+					})}
 		>
 			{#snippet actions()}
 				{#if canPublish && workspaceId !== null}
 					<IconButton icon="share" label={t('flashcards.publish.open')} onclick={() => (publishing = true)} />
 				{/if}
 				{#if rows.length > 0 && workspaceId !== null}
-					<IconButton icon="download" label={t('flashcards.deck.export')} onclick={() => (exporting = true)} />
+					<IconButton
+						icon="download"
+						label={t('flashcards.deck.export')}
+						onclick={() => (exporting = true)}
+					/>
 				{/if}
-				{#if rows.length > 0}<Button variant="plain" onclick={() => (selecting = true)}>{t('flashcards.deck.selectMode')}</Button>{/if}
-				<IconButton icon="settings" label={t('flashcards.deck.settings')} href={flashcardsHref({ view: 'settings', deckId })} />
+				{#if rows.length > 0}<Button variant="plain" onclick={() => (selecting = true)}>
+						{t('flashcards.deck.selectMode')}
+					</Button>{/if}
+				<IconButton
+					icon="settings"
+					label={t('flashcards.deck.settings')}
+					href={flashcardsHref({ view: 'settings', deckId })}
+				/>
 			{/snippet}
 		</PageHead>
 		{#if deck.source !== undefined}
 			<p class="quiet">{t('flashcards.deck.copiedFrom', { source: copiedFrom(deck.source) })}</p>
 		{/if}
 		{#if leftText !== null && !data?.ctx.vacationToday}<p class="quiet">{leftText}</p>{/if}
-		{#if numbers.suspended > 0}<p class="quiet">{t('flashcards.deck.suspendedCount', { count: numbers.suspended })}</p>{/if}
-		<div class="study"><Button variant="primary" wide onclick={study}>{t('flashcards.deck.studyThis')}</Button></div>
+		{#if numbers.suspended > 0}<p class="quiet">
+				{t('flashcards.deck.suspendedCount', { count: numbers.suspended })}
+			</p>{/if}
+		<div class="study">
+			<Button variant="primary" wide onclick={study}>{t('flashcards.deck.studyThis')}</Button>
+		</div>
 		{#if canPublish && workspaceId !== null}
 			<PublishDeckDialog bind:open={publishing} {workspaceId} {deckId} deckName={deck.name} />
 		{/if}
 
 		{#if rows.length === 0}
-			<StateNote kind="empty" layout="inline" title={t('flashcards.deck.emptyTitle')} text={t('flashcards.deck.emptyText')} />
+			<StateNote
+				kind="empty"
+				layout="inline"
+				title={t('flashcards.deck.emptyTitle')}
+				text={t('flashcards.deck.emptyText')}
+			/>
 		{:else}
-			<SearchField label={t('flashcards.deck.search')} placeholder={t('flashcards.deck.searchPlaceholder')} bind:value={text} />
+			<SearchField
+				label={t('flashcards.deck.search')}
+				placeholder={t('flashcards.deck.searchPlaceholder')}
+				bind:value={text}
+			/>
 			<Tabs label={t('flashcards.deck.tabs')} {tabs} bind:selected={tab} />
 			<p class="count" aria-live="polite">
 				<span>{t('flashcards.deck.count', { shown: filtered.length, total: rows.length })}</span>
@@ -436,32 +533,51 @@
 					<li data-entry={row.entryId}>
 						<Row
 							href={flashcardsHref({ view: 'word', deckId, entryId: row.entryId })}
-							label={roman.text(readingBeside(row.written, bases.get(row.entryId)?.readings ?? []), session.workspaces.current?.language ?? '') || row.written}
+							label={roman.text(
+								readingBeside(row.written, bases.get(row.entryId)?.readings ?? []),
+								session.workspaces.current?.language ?? ''
+							) || row.written}
 							sub={t('flashcards.deck.kinds', { count: kindCount(row) })}
 							value={dueText(row, data?.now ?? new Date())}
 							tone={rowDue(row, data?.now ?? new Date()).kind === 'now' ? 'accent' : 'muted'}
 							chevron={false}
 						>
 							{#snippet lead()}
-								<span class="mark"><StageMark glyph={row.written} stage={row.vocab ? row.state : 'none'} lang={studyLang(session.workspaces.current?.language)} size={20} /></span>
+								<span class="mark">
+									<StageMark
+										glyph={row.written}
+										stage={row.vocab ? row.state : 'none'}
+										lang={studyLang(session.workspaces.current?.language)}
+										size={20}
+									/>
+								</span>
 							{/snippet}
 						</Row>
 					</li>
 				{/each}
 			</ul>
 			{#if remaining > 0}
-				<Button onclick={() => (pages += 1)}>{t('flashcards.deck.showMore', { count: Math.min(PAGE_SIZE, remaining) })}</Button>
+				<Button onclick={() => (pages += 1)}>
+					{t('flashcards.deck.showMore', { count: Math.min(PAGE_SIZE, remaining) })}
+				</Button>
 			{/if}
 		{/if}
 		<Row href="/search" label={t('flashcards.deck.addCard')} chevron={false} />
 
-		<div class="numbers"><DeckStatsPanel {numbers} label={t('flashcards.deck.numbersLabel', { name: deck.name })} /></div>
-		<Row href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`} label={t('flashcards.browse.linkDeck')} />
+		<div class="numbers">
+			<DeckStatsPanel {numbers} label={t('flashcards.deck.numbersLabel', { name: deck.name })} />
+		</div>
+		<Row
+			href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`}
+			label={t('flashcards.browse.linkDeck')}
+		/>
 
 		{#if !isGeneral}
 			<div class="deck-actions">
 				<Button variant="plain" onclick={beginRename}>{t('flashcards.deck.rename')}</Button>
-				<Button variant="plain" tone="danger" onclick={() => ((deckError = ''), (deletingDeck = true))}>{t('flashcards.deck.deleteDeck')}</Button>
+				<Button variant="plain" tone="danger" onclick={() => ((deckError = ''), (deletingDeck = true))}>
+					{t('flashcards.deck.deleteDeck')}
+				</Button>
 			</div>
 			{#if deckError && !renaming && !deletingDeck}<p class="error" role="alert">{deckError}</p>{/if}
 		{/if}
@@ -475,7 +591,10 @@
 			<Select
 				label={t('flashcards.deck.kind')}
 				bind:value={kind}
-				options={[{ value: 'all', label: t('flashcards.deck.all') }, ...CARD_KINDS.map((k) => ({ value: k, label: kindLabel(k) }))]}
+				options={[
+					{ value: 'all', label: t('flashcards.deck.all') },
+					...CARD_KINDS.map((k) => ({ value: k, label: kindLabel(k) }))
+				]}
 			/>
 			<RadioList
 				label={t('flashcards.deck.sort')}
@@ -490,11 +609,21 @@
 		</div>
 	</Sheet>
 
-	<Sheet bind:open={confirmingMove} label={t('flashcards.deck.confirmMove')} title={t('flashcards.deck.moveQuestion', { count: chosen.length, deck: targetName })}>
+	<Sheet
+		bind:open={confirmingMove}
+		label={t('flashcards.deck.confirmMove')}
+		title={t('flashcards.deck.moveQuestion', { count: chosen.length, deck: targetName })}
+	>
 		<div class="filters">
 			<p class="quiet">{t('flashcards.deck.moveNote')}</p>
-			<RadioList label={t('flashcards.deck.moveTo')} bind:value={target} options={moveTargets.map((d) => ({ value: d.id, label: d.name }))} />
-			<Button variant="primary" wide disabled={target === '' || controller.busy} onclick={() => void move()}>{t('flashcards.deck.moveWords', { count: chosen.length })}</Button>
+			<RadioList
+				label={t('flashcards.deck.moveTo')}
+				bind:value={target}
+				options={moveTargets.map((d) => ({ value: d.id, label: d.name }))}
+			/>
+			<Button variant="primary" wide disabled={target === '' || controller.busy} onclick={() => void move()}>
+				{t('flashcards.deck.moveWords', { count: chosen.length })}
+			</Button>
 		</div>
 	</Sheet>
 
@@ -509,7 +638,12 @@
 	{#if deck !== null}
 		<Sheet bind:open={renaming} label={t('flashcards.deck.rename')} title={t('flashcards.deck.rename')}>
 			<form class="filters" onsubmit={submitRename}>
-				<Field label={t('study.decks.newName', { deck: deck.name })} bind:value={renameName} maxlength={80} autocomplete="off" />
+				<Field
+					label={t('study.decks.newName', { deck: deck.name })}
+					bind:value={renameName}
+					maxlength={80}
+					autocomplete="off"
+				/>
 				{#if deckError}<p class="error" role="alert">{deckError}</p>{/if}
 				<Button type="submit" variant="primary" wide>{t('common.action.save')}</Button>
 			</form>
@@ -526,7 +660,12 @@
 	{/if}
 
 	{#if exporting && data !== null}
-		<ExportDialog bind:open={exporting} rows={exportRows} workspaceId={data.workspaceId} generalDeck={t('flashcards.deck.general')} />
+		<ExportDialog
+			bind:open={exporting}
+			rows={exportRows}
+			workspaceId={data.workspaceId}
+			generalDeck={t('flashcards.deck.general')}
+		/>
 	{/if}
 
 	<div class="toast-region" role="status" aria-live="polite">
@@ -540,7 +679,9 @@
 				onfocusout={() => actions.resumeTimer()}
 			>
 				<span>{controller.undo.text}</span>
-				<Button disabled={controller.busy} onclick={() => void actions.undo()}>{t('flashcards.deck.undo')}</Button>
+				<Button disabled={controller.busy} onclick={() => void actions.undo()}>
+					{t('flashcards.deck.undo')}
+				</Button>
 			</div>
 		{/if}
 	</div>
@@ -630,7 +771,8 @@
 	.toast-region {
 		position: fixed;
 		/* Above the phone bottom bar (#188) and the safe area. */
-		inset: auto var(--space-3) calc(var(--space-3) + max(var(--bottom-bar-space, 0px), var(--safe-bottom))) var(--space-3);
+		inset: auto var(--space-3) calc(var(--space-3) + max(var(--bottom-bar-space, 0px), var(--safe-bottom)))
+			var(--space-3);
 		z-index: var(--layer-float);
 		display: flex;
 		justify-content: center;

@@ -9,7 +9,14 @@ import { dataRow } from '../testing/keyed';
 function json(body: unknown, status = 200): Response {
 	return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 }
-const calls = () => vi.mocked(fetch).mock.calls.map(([url, init]) => [String(url), (init as RequestInit | undefined)?.method ?? 'GET', (init as RequestInit | undefined)?.body]);
+const calls = () =>
+	vi
+		.mocked(fetch)
+		.mock.calls.map(([url, init]) => [
+			String(url),
+			(init as RequestInit | undefined)?.method ?? 'GET',
+			(init as RequestInit | undefined)?.body
+		]);
 
 beforeEach(() => {
 	vi.stubGlobal('localStorage', { getItem: () => 'tok', setItem: () => {}, removeItem: () => {} });
@@ -35,7 +42,11 @@ describe('notes store', () => {
 	it('saves a note with PUT to the key route of the workspace', async () => {
 		vi.mocked(fetch).mockResolvedValueOnce(json({}));
 		const prev = { entryId: 5, text: 'old', extra: { attachments: [] } };
-		expect(await saveNote(3, 5, 'new\r\ntext  \n', prev)).toEqual({ entryId: 5, text: 'new\ntext', extra: { attachments: [] } });
+		expect(await saveNote(3, 5, 'new\r\ntext  \n', prev)).toEqual({
+			entryId: 5,
+			text: 'new\ntext',
+			extra: { attachments: [] }
+		});
 		const [url, method, body] = calls()[0];
 		expect([url, method]).toEqual(['/api/rows/note:5?workspace=3', 'PUT']);
 		expect(JSON.parse(String(body))).toEqual({ attachments: [], version: 1, entryId: 5, text: 'new\ntext' });
@@ -53,7 +64,9 @@ describe('notes store', () => {
 	});
 
 	it('deletes, and a missing note is fine', async () => {
-		vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ error: 'not_found', message: 'Plugin data not found.' }), { status: 404 }));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			new Response(JSON.stringify({ error: 'not_found', message: 'Plugin data not found.' }), { status: 404 })
+		);
 		await deleteNote(3, 5);
 		expect(calls()[0].slice(0, 2)).toEqual(['/api/rows/note:5?workspace=3', 'DELETE']);
 	});
@@ -70,7 +83,9 @@ describe('notes store', () => {
 	});
 
 	it('reads and writes notecfg', async () => {
-		vi.mocked(fetch).mockResolvedValueOnce(json([dataRow({ key: 'notecfg', data: { version: 1, onAnswer: false, x: 1 } })]));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			json([dataRow({ key: 'notecfg', data: { version: 1, onAnswer: false, x: 1 } })])
+		);
 		const cfg = await loadNoteCfg(4);
 		expect(cfg).toEqual({ onAnswer: false, extra: { x: 1 } });
 		expect(calls()[0][0]).toBe('/api/rows?workspace=4&prefix=notecfg');

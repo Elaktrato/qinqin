@@ -24,14 +24,15 @@ describe('levelOf', () => {
 		{ i: 5, c: '水' }
 	];
 
-	const filterByLevel = (list: CharRow[], members: typeof levels, id: number) => list.filter((r) => levelOf(r, members)?.levelId === id);
+	const filterByLevel = (list: CharRow[], members: typeof levels, id: number) =>
+		list.filter((r) => levelOf(r, members)?.levelId === id);
 
 	it('keeps the glyphs the scheme grouping assigns to the level', () => {
 		expect(filterByLevel(rows, levels, 12).map((r) => r.c)).toEqual(['日', '本']);
 		expect(filterByLevel(rows, levels, 13).map((r) => r.c)).toEqual(['語', '書']);
 	});
 
-	it('uses the own glyph before a variant, the scheme grouping\'s rule', () => {
+	it("uses the own glyph before a variant, the scheme grouping's rule", () => {
 		expect(levelOf(rows[2], levels)?.levelId).toBe(13); // 語 is not in N5; 语 is in N4
 		expect(levelOf(rows[0], levels)?.levelId).toBe(12);
 		expect(levelOf(rows[4], levels)).toBeNull();

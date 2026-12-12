@@ -16,10 +16,18 @@ test('ask, accept, share, cheer and a shared goal', async ({ page, browser, base
 	const friend = `mei-${tag}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username: friend, password });
-	const login = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: friend, password }) });
+	const login = await fetch(`${baseURL}/api/auth/login`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ username: friend, password })
+	});
 	const { token } = (await login.json()) as { token: string };
 	const as = (method: string, path: string, body?: unknown) =>
-		fetch(`${baseURL}${path}`, { method, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+		fetch(`${baseURL}${path}`, {
+			method,
+			headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+			body: body === undefined ? undefined : JSON.stringify(body)
+		});
 	const me = await learner.api.get<{ id: number; username: string }>('/api/auth/me');
 	const them = (await (await as('GET', '/api/auth/me')).json()) as { id: number };
 
@@ -36,7 +44,9 @@ test('ask, accept, share, cheer and a shared goal', async ({ page, browser, base
 	const list = (await (await as('GET', '/api/friends')).json()) as { incoming: { id: number }[] };
 	expect((await as('POST', `/api/friend-requests/${list.incoming[0].id}/accept`)).status).toBe(204);
 	expect((await as('PUT', '/api/profile', { name: 'Mei', about: 'Hidden text', languages: [] })).status).toBe(200);
-	expect((await as('PUT', '/api/friends/sharing', { streak: true, goal: false, week: false, course: false })).status).toBe(200);
+	expect(
+		(await as('PUT', '/api/friends/sharing', { streak: true, goal: false, week: false, course: false })).status
+	).toBe(200);
 
 	await page.reload();
 	const friends = page.getByRole('region', { name: msg('friends.list.title') });
@@ -61,7 +71,10 @@ test('ask, accept, share, cheer and a shared goal', async ({ page, browser, base
 	await expect(page.getByText(msg('friends.goal.proposed', { minutes: 30, name: friend }))).toBeVisible();
 
 	// The friend sees the nudge once and accepts the goal on the learner's profile.
-	const ctx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, friend, password) });
+	const ctx = await browser.newContext({
+		viewport: PHONE,
+		storageState: await sessionState(baseURL!, friend, password)
+	});
 	const other = await ctx.newPage();
 	await other.goto('/');
 	const banner = other.getByRole('region', { name: msg('friends.nudges.heading') });

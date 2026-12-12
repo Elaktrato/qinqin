@@ -27,7 +27,12 @@ function view(reviews: number | null = 12, activityError: string | null = null):
 			{ key: 'reviews', value: reviews, previous: reviews === null ? null : 7, unit: 'count' },
 			{ key: 'newCards', value: 1, previous: 1, unit: 'count' },
 			{ key: 'studyTime', value: 600, previous: 60, unit: 'seconds' },
-			{ key: 'reading', value: reviews === null ? null : 0, previous: reviews === null ? null : 0, unit: 'seconds' },
+			{
+				key: 'reading',
+				value: reviews === null ? null : 0,
+				previous: reviews === null ? null : 0,
+				unit: 'seconds'
+			},
 			{ key: 'journal', value: reviews === null ? null : 0, previous: reviews === null ? null : 0, unit: 'count' }
 		],
 		days: Array.from({ length: 7 }, (_, i) => ({

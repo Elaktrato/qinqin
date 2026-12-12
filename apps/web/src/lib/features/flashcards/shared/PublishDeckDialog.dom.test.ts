@@ -53,6 +53,8 @@ describe('PublishDeckDialog', () => {
 			author: 'ada',
 			groupId: 4
 		});
-		expect(screen.getByRole('link', { name: 'View the shared deck' }).getAttribute('href')).toBe('/flashcards/shared/3');
+		expect(screen.getByRole('link', { name: 'View the shared deck' }).getAttribute('href')).toBe(
+			'/flashcards/shared/3'
+		);
 	});
 });

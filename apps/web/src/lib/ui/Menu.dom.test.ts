@@ -43,7 +43,9 @@ describe('Menu', () => {
 		const trigger = screen.getByRole('button', { name: 'More actions' });
 		expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
 		expect(trigger.getAttribute('aria-expanded')).toBe('false');
-		expect(screen.getAllByRole('tooltip', { hidden: true }).some((t) => t.textContent === 'More actions')).toBe(true);
+		expect(screen.getAllByRole('tooltip', { hidden: true }).some((t) => t.textContent === 'More actions')).toBe(
+			true
+		);
 		expect(screen.queryByRole('menu')).toBeNull();
 	});
 

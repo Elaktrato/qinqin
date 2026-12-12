@@ -11,7 +11,14 @@ import ts from 'typescript-eslint';
 export default defineConfig(
 	{
 		// Build output and test results (apps/web/.gitignore); node_modules is ignored by default.
-		ignores: ['build/', '.svelte-kit/', 'dist/', 'e2e/test-results/', 'e2e/playwright-report/', 'e2e/readme-output/']
+		ignores: [
+			'build/',
+			'.svelte-kit/',
+			'dist/',
+			'e2e/test-results/',
+			'e2e/playwright-report/',
+			'e2e/readme-output/'
+		]
 	},
 	js.configs.recommended,
 	ts.configs.recommended,

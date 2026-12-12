@@ -10,7 +10,14 @@ import { DEFAULT_BAR } from './navLayout';
 import { homeSection, type FrameSection } from './sections';
 
 const S = (id: string, label: string, icon = 'plugin', parent?: string): FrameSection =>
-	({ id, label, href: id === 'home' ? '/' : `/${id}`, icon, match: [`/${id}`], ...(parent ? { parent } : {}) }) as FrameSection;
+	({
+		id,
+		label,
+		href: id === 'home' ? '/' : `/${id}`,
+		icon,
+		match: [`/${id}`],
+		...(parent ? { parent } : {})
+	}) as FrameSection;
 
 // The five places, two Study members, and (in `six`) a plugin's own top-level section.
 const places = [
@@ -69,7 +76,11 @@ describe('BottomBar', () => {
 		expect(items(nav)).toEqual(['Decks', 'Read', 'Study', 'Dictionary', 'More']);
 		await fireEvent.click(within(nav).getByRole('button', { name: 'More' }));
 		const sheet = await screen.findByRole('dialog', { name: 'More' });
-		expect(within(sheet).getAllByRole('link').map((a) => a.textContent?.trim())).toEqual(['Progress', 'Community', 'Grammar', 'Edit the bar']);
+		expect(
+			within(sheet)
+				.getAllByRole('link')
+				.map((a) => a.textContent?.trim())
+		).toEqual(['Progress', 'Community', 'Grammar', 'Edit the bar']);
 	});
 
 	it('four items and More when the sections do not fit; More is a button that opens the sheet', async () => {
@@ -85,7 +96,13 @@ describe('BottomBar', () => {
 		const sheet = await screen.findByRole('dialog', { name: 'More' });
 		expect(more.getAttribute('aria-expanded')).toBe('true');
 		const links = within(sheet).getAllByRole('link');
-		expect(links.map((a) => a.textContent?.trim())).toEqual(['Community', 'Garden', 'Decks', 'Grammar', 'Edit the bar']);
+		expect(links.map((a) => a.textContent?.trim())).toEqual([
+			'Community',
+			'Garden',
+			'Decks',
+			'Grammar',
+			'Edit the bar'
+		]);
 		// Home's edit mode at the bottom bar (#493).
 		expect(links.at(-1)!.getAttribute('href')).toBe('/?edit=bar');
 	});
@@ -96,7 +113,9 @@ describe('BottomBar', () => {
 		render(BottomBar, { props: { sections: six, bar: DEFAULT_BAR, current: 'garden' }, context: ctx.context });
 		await fireEvent.click(screen.getByRole('button', { name: 'More' }));
 		const away = new MouseEvent('click', { bubbles: true, cancelable: true });
-		within(await screen.findByRole('dialog', { name: 'More' })).getByRole('link', { name: 'Edit the bar' }).dispatchEvent(away);
+		within(await screen.findByRole('dialog', { name: 'More' }))
+			.getByRole('link', { name: 'Edit the bar' })
+			.dispatchEvent(away);
 		expect(ctx.app.homeEdit.pending).toBeNull();
 		expect(away.defaultPrevented).toBe(false);
 		cleanup();
@@ -104,7 +123,9 @@ describe('BottomBar', () => {
 		render(BottomBar, { props: { sections: six, bar: DEFAULT_BAR, current: 'home' }, context: ctx.context });
 		await fireEvent.click(screen.getByRole('button', { name: 'More' }));
 		const home = new MouseEvent('click', { bubbles: true, cancelable: true });
-		within(await screen.findByRole('dialog', { name: 'More' })).getByRole('link', { name: 'Edit the bar' }).dispatchEvent(home);
+		within(await screen.findByRole('dialog', { name: 'More' }))
+			.getByRole('link', { name: 'Edit the bar' })
+			.dispatchEvent(home);
 		expect(ctx.app.homeEdit.pending).toBe('bar');
 		expect(home.defaultPrevented).toBe(true);
 	});

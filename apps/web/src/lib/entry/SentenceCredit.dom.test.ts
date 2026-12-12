@@ -45,7 +45,15 @@ describe('Tatoeba credit of a pack sentence', () => {
 	});
 
 	it('credits an OpenJLPT sentence by its Tatoeba id alone (#373)', () => {
-		const idOnly = { ...credit, id: 194412, owner: '', url: 'https://tatoeba.org/sentences/show/194412', translationId: 0, translationOwner: '', translationUrl: '' };
+		const idOnly = {
+			...credit,
+			id: 194412,
+			owner: '',
+			url: 'https://tatoeba.org/sentences/show/194412',
+			translationId: 0,
+			translationOwner: '',
+			translationUrl: ''
+		};
 		render(SentenceCreditView, { credit: idOnly });
 		const a = screen.getByRole('link', { name: 'Tatoeba #194412' }) as HTMLAnchorElement;
 		expect(a.href).toBe('https://tatoeba.org/sentences/show/194412');
@@ -68,6 +76,8 @@ describe('Tatoeba credit of a pack sentence', () => {
 		expect(creditText(credit)).toBe(
 			'Tatoeba · bunbuku https://tatoeba.org/sentences/show/4706, translation CK https://tatoeba.org/sentences/show/355041'
 		);
-		expect(sentenceShareText(sentence, creditText(credit))).toContain('(Tatoeba · bunbuku https://tatoeba.org/sentences/show/4706');
+		expect(sentenceShareText(sentence, creditText(credit))).toContain(
+			'(Tatoeba · bunbuku https://tatoeba.org/sentences/show/4706'
+		);
 	});
 });

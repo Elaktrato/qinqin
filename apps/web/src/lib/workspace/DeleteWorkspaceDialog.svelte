@@ -124,9 +124,8 @@
 			bind:value={typed}
 			autocomplete="off"
 			spellcheck="false"
-			error={error}
+			{error}
 		/>
-
 	</form>
 	{#snippet actions()}
 		<Button onclick={() => finish(false)} disabled={deleting}>{t('common.action.cancel')}</Button>

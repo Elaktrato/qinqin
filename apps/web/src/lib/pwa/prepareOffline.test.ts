@@ -28,7 +28,13 @@ const SYNC_PULL_PATH = firstPageUrl({ collections: STUDY_PULL_COLLECTIONS, works
 
 const now = new Date('2026-03-01T12:00:00Z');
 
-function card(id: string, kind: StudyCardKind, entryId: number, written = '学习', createdAt = '2026-01-01T00:00:00.000Z'): StudyCard {
+function card(
+	id: string,
+	kind: StudyCardKind,
+	entryId: number,
+	written = '学习',
+	createdAt = '2026-01-01T00:00:00.000Z'
+): StudyCard {
 	return build.card({ id, kind, entryId, written, createdAt });
 }
 
@@ -54,8 +60,13 @@ describe('planOffline', () => {
 	});
 
 	it('daily limits apply to the extra new cards too (the same rule as online)', () => {
-		const limited: StudyContext = { ...UTC_CONTEXT, limits: { workspace: { new: 1 }, decks: {}, existingDecks: null } };
-		expect(planOffline({ ...base, ctx: limited }, { extraNew: 50, maxEntries: 500, studyAllExtra: 0 }).entryIds).toEqual([1]);
+		const limited: StudyContext = {
+			...UTC_CONTEXT,
+			limits: { workspace: { new: 1 }, decks: {}, existingDecks: null }
+		};
+		expect(
+			planOffline({ ...base, ctx: limited }, { extraNew: 50, maxEntries: 500, studyAllExtra: 0 }).entryIds
+		).toEqual([1]);
 	});
 
 	it('a vacation day prepares nothing', () => {
@@ -64,10 +75,19 @@ describe('planOffline', () => {
 	});
 
 	it('then prepares what Study all would add, past the daily limits, at most studyAllExtra entries (#175 review)', () => {
-		const limited: StudyContext = { ...UTC_CONTEXT, limits: { workspace: { new: 1 }, decks: {}, existingDecks: null } };
-		expect(planOffline({ ...base, ctx: limited }, { extraNew: 0, maxEntries: 500 }).entryIds).toEqual([1, 2, 3, 4, 5, 6]);
-		expect(planOffline({ ...base, ctx: limited }, { extraNew: 0, maxEntries: 500, studyAllExtra: 2 }).entryIds).toEqual([1, 2, 3]);
-		expect(planOffline({ ...base, ctx: limited }, { extraNew: 0, maxEntries: 2, studyAllExtra: 50 }).entryIds).toEqual([1, 2]);
+		const limited: StudyContext = {
+			...UTC_CONTEXT,
+			limits: { workspace: { new: 1 }, decks: {}, existingDecks: null }
+		};
+		expect(planOffline({ ...base, ctx: limited }, { extraNew: 0, maxEntries: 500 }).entryIds).toEqual([
+			1, 2, 3, 4, 5, 6
+		]);
+		expect(
+			planOffline({ ...base, ctx: limited }, { extraNew: 0, maxEntries: 500, studyAllExtra: 2 }).entryIds
+		).toEqual([1, 2, 3]);
+		expect(
+			planOffline({ ...base, ctx: limited }, { extraNew: 0, maxEntries: 2, studyAllExtra: 50 }).entryIds
+		).toEqual([1, 2]);
 	});
 
 	it('caps the entries', () => {
@@ -81,7 +101,12 @@ describe('planOffline', () => {
 	});
 
 	it('collects the characters of writing cards for stroke data', () => {
-		const withWriting = { ...base, cards: [...vocab, card('w9', 'writing', 9, '猫咪')], kinds: ['vocab', 'writing'] as StudyCardKind[], newLimit: 20 };
+		const withWriting = {
+			...base,
+			cards: [...vocab, card('w9', 'writing', 9, '猫咪')],
+			kinds: ['vocab', 'writing'] as StudyCardKind[],
+			newLimit: 20
+		};
 		const plan = planOffline(withWriting, { extraNew: 0, maxEntries: 500 });
 		expect(plan.chars.sort()).toEqual(['咪', '猫']);
 	});
@@ -91,16 +116,56 @@ describe('the URLs prepared are the URLs the pages request', () => {
 	it('every shell API path is cacheable by the worker', () => {
 		const ctx = { origin: 'https://x.test', shellUrls: new Set<string>() };
 		for (const path of OFFLINE_API_PATHS) {
-			const req = { method: 'GET', url: `https://x.test${path}`, mode: 'cors', headers: { get: () => 'Bearer t' } };
+			const req = {
+				method: 'GET',
+				url: `https://x.test${path}`,
+				mode: 'cors',
+				headers: { get: () => 'Bearer t' }
+			};
 			expect(classify(req, ctx), path).toBe('api');
 		}
-		expect(classify({ method: 'GET', url: `https://x.test${SYNC_PULL_PATH}`, mode: 'cors', headers: { get: () => 'Bearer t' } }, ctx)).toBe('api');
+		expect(
+			classify(
+				{
+					method: 'GET',
+					url: `https://x.test${SYNC_PULL_PATH}`,
+					mode: 'cors',
+					headers: { get: () => 'Bearer t' }
+				},
+				ctx
+			)
+		).toBe('api');
 		// The study pull the offline copy holds names every typed study collection.
 		const named = new URL(SYNC_PULL_PATH, 'https://x.test').searchParams.get('collections')?.split(',') ?? [];
 		expect([...named].sort()).toEqual(['rows', ...STUDY_COLLECTIONS].sort());
-		expect(classify({ method: 'GET', url: `https://x.test${fullLogPath(3)}`, mode: 'cors', headers: { get: () => 'Bearer t' } }, ctx)).toBe('api');
-		expect(classify({ method: 'GET', url: `https://x.test${entryPath(12)}`, mode: 'cors', headers: { get: () => 'Bearer t' } }, ctx)).toBe('api');
-		expect(classify({ method: 'GET', url: `https://x.test${strokeUrl('猫')}`, mode: 'cors', headers: { get: () => null } }, ctx)).toBe('hanzi');
+		expect(
+			classify(
+				{
+					method: 'GET',
+					url: `https://x.test${fullLogPath(3)}`,
+					mode: 'cors',
+					headers: { get: () => 'Bearer t' }
+				},
+				ctx
+			)
+		).toBe('api');
+		expect(
+			classify(
+				{
+					method: 'GET',
+					url: `https://x.test${entryPath(12)}`,
+					mode: 'cors',
+					headers: { get: () => 'Bearer t' }
+				},
+				ctx
+			)
+		).toBe('api');
+		expect(
+			classify(
+				{ method: 'GET', url: `https://x.test${strokeUrl('猫')}`, mode: 'cors', headers: { get: () => null } },
+				ctx
+			)
+		).toBe('hanzi');
 	});
 
 	it('the shell API paths exist in the server route table', () => {
@@ -124,7 +189,9 @@ describe('prepareOffline', () => {
 		} as Storage;
 	}
 
-	function makeDeps(over: Partial<PrepareDeps> = {}): PrepareDeps & { calls: string[]; active: { now: number; max: number } } {
+	function makeDeps(
+		over: Partial<PrepareDeps> = {}
+	): PrepareDeps & { calls: string[]; active: { now: number; max: number } } {
 		const calls: string[] = [];
 		const active = { now: 0, max: 0 };
 		const track = async (url: string) => {
@@ -164,13 +231,17 @@ describe('prepareOffline', () => {
 		const result = await prepareOffline(7, deps);
 		expect(result.status).toBe('prepared');
 		for (const path of OFFLINE_API_PATHS) expect(deps.calls).toContain(path);
-		expect(deps.calls.filter((c) => c.startsWith('/api/entries/')).sort()).toEqual([1, 2, 3, 4].map((n) => entryPath(n)).sort());
+		expect(deps.calls.filter((c) => c.startsWith('/api/entries/')).sort()).toEqual(
+			[1, 2, 3, 4].map((n) => entryPath(n)).sort()
+		);
 		expect(deps.active.max).toBeLessThanOrEqual(2);
 	});
 
 	it('keeps the images packages after the study data; a failed picture round leaves the preparation standing (#274)', async () => {
 		const order: string[] = [];
-		const deps = makeDeps({ syncPictures: async () => void order.push(`pictures after ${deps.calls.length} requests`) });
+		const deps = makeDeps({
+			syncPictures: async () => void order.push(`pictures after ${deps.calls.length} requests`)
+		});
 		expect((await prepareOffline(7, deps)).status).toBe('prepared');
 		expect(order).toEqual([`pictures after ${deps.calls.length} requests`]);
 		const failing = makeDeps({ syncPictures: async () => Promise.reject(new Error('download_busy')) });
@@ -192,18 +263,27 @@ describe('prepareOffline', () => {
 		expect(deps.calls).toContain(entryPath(9));
 
 		// Unchecked in the saved setup: not prepared.
-		const off = makeDeps({ loadHistory: async () => history, setup: async () => ({ ...defaultSetup(), unchecked: ['reverse'] }) });
+		const off = makeDeps({
+			loadHistory: async () => history,
+			setup: async () => ({ ...defaultSetup(), unchecked: ['reverse'] })
+		});
 		await prepareOffline(7, off);
 		expect(off.calls).not.toContain(entryPath(9));
 	});
 
 	it('prepares the decks of the saved setup: "all" is every deck, a list only its decks', async () => {
 		const inDeck = { ...card('c-vocab-21', 'vocab', 21, '山', '2026-01-01T00:00:00.000Z'), deckIds: ['d1'] };
-		const history = build.history({ decks: [{ id: 'd1', name: 'Hills', createdAt: '2026-01-01T00:00:00Z' }], cards: [inDeck] });
+		const history = build.history({
+			decks: [{ id: 'd1', name: 'Hills', createdAt: '2026-01-01T00:00:00Z' }],
+			cards: [inDeck]
+		});
 		const all = makeDeps({ loadHistory: async () => history, setup: async () => defaultSetup() });
 		await prepareOffline(7, all);
 		expect(all.calls).toContain(entryPath(21));
-		const general = makeDeps({ loadHistory: async () => history, setup: async () => ({ ...defaultSetup(), decks: ['general'] }) });
+		const general = makeDeps({
+			loadHistory: async () => history,
+			setup: async () => ({ ...defaultSetup(), decks: ['general'] })
+		});
 		await prepareOffline(7, general);
 		expect(general.calls).not.toContain(entryPath(21));
 	});
@@ -223,8 +303,13 @@ describe('prepareOffline', () => {
 	it('the v2 first page and its continuation of a workspace round are what the worker keeps', () => {
 		const ctx = { origin: 'https://x.test', shellUrls: new Set<string>() };
 		const headers = { get: () => 'Bearer t' };
-		for (const url of [firstPageUrl({ collections: STUDY_PULL_COLLECTIONS, workspace: 7 }), nextPageUrl('p2.abc')]) {
-			expect(classify({ method: 'GET', url: `https://x.test${url}`, mode: 'cors', headers }, ctx), url).toBe('api');
+		for (const url of [
+			firstPageUrl({ collections: STUDY_PULL_COLLECTIONS, workspace: 7 }),
+			nextPageUrl('p2.abc')
+		]) {
+			expect(classify({ method: 'GET', url: `https://x.test${url}`, mode: 'cors', headers }, ctx), url).toBe(
+				'api'
+			);
 		}
 	});
 
@@ -237,7 +322,10 @@ describe('prepareOffline', () => {
 		expect((await prepareOffline(7, soon)).status).toBe('skipped');
 		expect(loadHistory).not.toHaveBeenCalled();
 		expect(deps.calls.length).toBe(first);
-		expect((await prepareOffline(7, { ...deps, loadHistory, now: () => now.getTime() + PREPARE_THROTTLE_MS + 1 })).status).toBe('prepared');
+		expect(
+			(await prepareOffline(7, { ...deps, loadHistory, now: () => now.getTime() + PREPARE_THROTTLE_MS + 1 }))
+				.status
+		).toBe('prepared');
 		expect(loadHistory).toHaveBeenCalledTimes(1);
 	});
 

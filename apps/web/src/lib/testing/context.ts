@@ -11,7 +11,15 @@ import { ApiError, api as moduleApi, type ApiOptions } from '../api/client';
 import type { User } from '#lib/auth/auth.svelte.ts';
 import { createAppContext, type AppContext } from '../context/app.svelte';
 import { contextOf } from '../context/context';
-import { browserTimers, webStorage, type Api, type AppDeps, type EventSource, type Timers, type VisibilitySource } from '../context/deps';
+import {
+	browserTimers,
+	webStorage,
+	type Api,
+	type AppDeps,
+	type EventSource,
+	type Timers,
+	type VisibilitySource
+} from '../context/deps';
 import type { Session } from '../context/session.svelte';
 import type { Workspaces, WorkspacesState } from '#lib/workspace/workspaces.svelte.ts';
 import type { FeatureSwitches, FeatureSwitchesValue } from '../features/switches.svelte';
@@ -44,7 +52,8 @@ export function fakeApi(routes: Record<string, Route | unknown> = {}): Api & Ret
 		const method = options.method ?? (options.body === undefined ? 'GET' : 'POST');
 		const bare = path.split('?')[0];
 		const key = [`${method} ${path}`, `${method} ${bare}`].find((k) => k in routes);
-		if (key === undefined) throw new ApiError(404, JSON.stringify({ error: 'not_found', message: `no fake route ${method} ${path}` }));
+		if (key === undefined)
+			throw new ApiError(404, JSON.stringify({ error: 'not_found', message: `no fake route ${method} ${path}` }));
 		const route = routes[key];
 		return typeof route === 'function' ? (route as Route)(options.body, path, options) : route;
 	});
@@ -204,7 +213,8 @@ export function testUser(over: Partial<User> = {}): User {
 export function testContext(options: TestContextOptions = {}): TestContext {
 	const deps = fakeDeps(options.routes, options.deps ?? {});
 	const app = createAppContext(deps);
-	if (options.user !== null) app.auth.set({ token: options.token ?? 'test-token', user: testUser(options.user ?? {}) });
+	if (options.user !== null)
+		app.auth.set({ token: options.token ?? 'test-token', user: testUser(options.user ?? {}) });
 	const context = contextOf(app);
 	return {
 		app,

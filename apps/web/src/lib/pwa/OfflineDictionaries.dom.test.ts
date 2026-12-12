@@ -20,7 +20,9 @@ function use(ctx: TestContext): void {
 import KeepOffline from './KeepOffline.svelte';
 import OfflineDictionariesSection from './OfflineDictionariesSection.svelte';
 
-const bytes = new Uint8Array(gzipSync('["e",1,"word",0,false,{},[["好",[],0]],[["pinyin","hǎo","hao3",[],0]]]\n["s",1,0,[],[],["good"],[],""]\n'));
+const bytes = new Uint8Array(
+	gzipSync('["e",1,"word",0,false,{},[["好",[],0]],[["pinyin","hǎo","hao3",[],0]]]\n["s",1,0,[],[],["good"],[],""]\n')
+);
 const sha256 = createHash('sha256').update(bytes).digest('hex');
 
 function dict(over: Partial<OfflineDictionaryRow> = {}): OfflineDictionaryRow {
@@ -52,7 +54,12 @@ let persist: boolean;
 let estimate: { quota?: number; usage?: number } | undefined;
 
 function setViewport(): void {
-	vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), media: query, addEventListener() {}, removeEventListener() {} }));
+	vi.stubGlobal('matchMedia', (query: string) => ({
+		matches: query.includes('max-width'),
+		media: query,
+		addEventListener() {},
+		removeEventListener() {}
+	}));
 	Object.defineProperty(window, 'innerWidth', { value: 390, configurable: true });
 }
 
@@ -65,7 +72,12 @@ beforeEach(() => {
 	estimate = undefined;
 	current = new OfflineDictionaries({
 		factory: new IDBFactory(),
-		catalogue: async (): Promise<OfflineCatalogue> => ({ format: 1, instanceId: 'inst', dictionaries: rows, strokes: [] }),
+		catalogue: async (): Promise<OfflineCatalogue> => ({
+			format: 1,
+			instanceId: 'inst',
+			dictionaries: rows,
+			strokes: []
+		}),
 		overlay: async (language) => ({ format: 1, language, corrections: [] }),
 		fetchChunk: async () => bytes.slice(),
 		sink: (db) => inThreadSink(db),
@@ -76,8 +88,22 @@ beforeEach(() => {
 	});
 	ctx = testContext();
 	use(ctx);
-	ctx.app.auth.set({ token: 't', user: { id: 1, username: 'a', admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't' } as never });
-	ctx.session.workspaces.set({ list: [{ id: 7, language: 'zh', name: '' } as never], current: { id: 7, language: 'zh', name: '' } as never });
+	ctx.app.auth.set({
+		token: 't',
+		user: {
+			id: 1,
+			username: 'a',
+			admin: false,
+			email: null,
+			emailVerified: false,
+			mustChangePassword: false,
+			createdAt: 't'
+		} as never
+	});
+	ctx.session.workspaces.set({
+		list: [{ id: 7, language: 'zh', name: '' } as never],
+		current: { id: 7, language: 'zh', name: '' } as never
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -134,14 +160,18 @@ describe('Keep on this device (#455, phone width)', () => {
 		const sw = await screen.findByRole('switch', { name: /Keep on this device/ });
 		await waitFor(() => expect(sw.textContent).toMatch(/to download · about 136 MB on this device/));
 		await fireEvent.click(sw);
-		await waitFor(() => expect(screen.getByRole('switch').textContent).toMatch(/Kept · about 136 MB on this device/));
+		await waitFor(() =>
+			expect(screen.getByRole('switch').textContent).toMatch(/Kept · about 136 MB on this device/)
+		);
 	});
 
 	it('a calm note when the browser has less room than that, and keeping still works', async () => {
 		rows = [dict({ deviceBytes: 142_113_600 })];
 		estimate = { quota: 200 * 1024 * 1024, usage: 100 * 1024 * 1024 };
 		render(KeepOffline, { props: { id: 7 }, context: ctx.context });
-		expect(await screen.findByText('The browser reports about 100 MB free for this app, which may not be enough.')).toBeTruthy();
+		expect(
+			await screen.findByText('The browser reports about 100 MB free for this app, which may not be enough.')
+		).toBeTruthy();
 		const sw = screen.getByRole('switch');
 		expect(sw.hasAttribute('disabled')).toBe(false);
 		await fireEvent.click(sw);

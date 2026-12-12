@@ -14,7 +14,8 @@ export const LEMMA_RULES_FORMATS: readonly number[] = [1];
 export function readLemmaRules(data: Uint8Array): Map<string, string> {
 	const out = new Map<string, string>();
 	for (const r of openSqlite(data).rows('lemma_rules')) {
-		if (typeof r.language !== 'string' || typeof r.rules_json !== 'string') throw new SqliteError('a lemma_rules row without its columns');
+		if (typeof r.language !== 'string' || typeof r.rules_json !== 'string')
+			throw new SqliteError('a lemma_rules row without its columns');
 		out.set(r.language, r.rules_json);
 	}
 	return out;
@@ -27,7 +28,11 @@ export type LemmaTableCache = Map<string, Promise<LemmaTable | null>>;
  * keptLemmaTable: the table of `language` from the kept lemma-rules packages, or null when none is kept or the kept
  * one no longer checks or parses. Cached in `tables` by package revision.
  */
-export async function keptLemmaTable(store: PackageStore | null, language: string, tables: LemmaTableCache): Promise<LemmaTable | null> {
+export async function keptLemmaTable(
+	store: PackageStore | null,
+	language: string,
+	tables: LemmaTableCache
+): Promise<LemmaTable | null> {
 	if (store === null) return null;
 	const lang = language.trim().toLowerCase().split(/[-_]/)[0] ?? '';
 	const kept = (await store.list()).find((k) => k.type === 'lemma-rules' && k.languages.includes(lang));
@@ -39,7 +44,17 @@ export async function keptLemmaTable(store: PackageStore | null, language: strin
 			try {
 				const file = await store.read(kept.id);
 				if (file === null) return null;
-				const checked = await checkPackage(file.bytes, { id: kept.id, revision: kept.revision, contentHash: kept.contentHash, sha256: await sha256Hex(file.bytes) }, kept.instanceId, LEMMA_RULES_FORMATS);
+				const checked = await checkPackage(
+					file.bytes,
+					{
+						id: kept.id,
+						revision: kept.revision,
+						contentHash: kept.contentHash,
+						sha256: await sha256Hex(file.bytes)
+					},
+					kept.instanceId,
+					LEMMA_RULES_FORMATS
+				);
 				const json = readLemmaRules(checked.files.get('data.sqlite') ?? new Uint8Array()).get(lang);
 				if (json === undefined) return null;
 				const t = LemmaTable.parse(json);

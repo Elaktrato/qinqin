@@ -28,14 +28,21 @@
 	);
 </script>
 
-<Menu {label} menuLabel={t('app.workspaces.picker.list')} {align} {direction} tooltipPlacement={direction === 'up' ? 'above' : align === 'end' ? 'below-end' : 'below'} triggerClass="workspace-flag">
+<Menu
+	{label}
+	menuLabel={t('app.workspaces.picker.list')}
+	{align}
+	{direction}
+	tooltipPlacement={direction === 'up' ? 'above' : align === 'end' ? 'below-end' : 'below'}
+	triggerClass="workspace-flag"
+>
 	{#snippet trigger()}
 		{#if current}<Flag code={current.language} size={20} decorative />{:else}<Icon name="flag" />{/if}
 	{/snippet}
 	{#each list as workspace (workspace.id)}
-		<MenuItem checked={workspace.id === current?.id} onselect={() => session.workspaces.select(workspace.id)}
-			><WorkspaceLabel {workspace} {list} withLanguage /></MenuItem
-		>
+		<MenuItem checked={workspace.id === current?.id} onselect={() => session.workspaces.select(workspace.id)}>
+			<WorkspaceLabel {workspace} {list} withLanguage />
+		</MenuItem>
 	{/each}
 	{#if list.length > 0}<MenuItem separator />{/if}
 	<MenuItem href="/settings?tab=workspaces" icon="settings">{t('nav.workspaces.manage')}</MenuItem>

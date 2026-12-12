@@ -50,7 +50,12 @@ describe('shortcuts/shortcuts.json registry', () => {
 	it('the row is a user-global keyed family', () => {
 		expect(fixture.key).toBe(SHORTCUTS_KEY);
 		expect(ROW_FAMILIES).toContainEqual({ key: SHORTCUTS_KEY, prefix: false, scope: fixture.scope });
-		expect(families.families).toContainEqual({ key: SHORTCUTS_KEY, prefix: false, scope: 'user-global', contract: 'shortcuts/' });
+		expect(families.families).toContainEqual({
+			key: SHORTCUTS_KEY,
+			prefix: false,
+			scope: 'user-global',
+			contract: 'shortcuts/'
+		});
 		expect(resolveBindings(fixture.row)['study.grade.1']).toEqual(['J']);
 		expect(resolveBindings(fixture.row)['reader.bookmark']).toEqual(['M']);
 	});

@@ -17,6 +17,10 @@ export function featureSwitches(states: readonly StoredSwitch[]): FeatureSwitch[
 }
 
 /** saveFeatureSwitch stores one switch and refreshes the shared switches (nav, widgets, pages). */
-export async function saveFeatureSwitch(features: Pick<FeatureSwitches, 'save'>, id: string, enabled: boolean): Promise<void> {
+export async function saveFeatureSwitch(
+	features: Pick<FeatureSwitches, 'save'>,
+	id: string,
+	enabled: boolean
+): Promise<void> {
 	await features.save(id, enabled);
 }

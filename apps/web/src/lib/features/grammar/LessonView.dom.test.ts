@@ -91,7 +91,15 @@ describe('the same point in other packs (OpenJLPT plan, Task B)', () => {
 			...base!,
 			view: {
 				...base!.view,
-				related: [{ pack: 'ja-grammar-openjlpt', packName: 'Japanese grammar points (OpenJLPT)', lesson: 'wa', level: 'n5', title: '〜は' }]
+				related: [
+					{
+						pack: 'ja-grammar-openjlpt',
+						packName: 'Japanese grammar points (OpenJLPT)',
+						lesson: 'wa',
+						level: 'n5',
+						title: '〜は'
+					}
+				]
 			}
 		});
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
@@ -120,9 +128,12 @@ describe('grammar diagrams on a lesson (#276)', () => {
 });
 
 describe('the topics of a lesson (#373)', () => {
-	it('shows the point\'s topics as chips, by label', async () => {
+	it("shows the point's topics as chips, by label", async () => {
 		const base = await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1');
-		vi.mocked(loadDisplayLesson).mockResolvedValue({ ...base!, view: { ...base!.view, tags: ['topic', 'giving-receiving'] } });
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...base!,
+			view: { ...base!.view, tags: ['topic', 'giving-receiving'] }
+		});
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		const list = await screen.findByRole('list', { name: 'Topics' });
 		expect(list.textContent).toContain('Topic (は)');
@@ -150,14 +161,20 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 	});
 
 	it('shows the matching corrections, each linked to its entry, and how many more', async () => {
-		vi.mocked(loadWatchOut).mockResolvedValue({ point: 'basics:l1', items: [item('E1', 'Ferien'), item('E2', '')], more: 2 });
+		vi.mocked(loadWatchOut).mockResolvedValue({
+			point: 'basics:l1',
+			items: [item('E1', 'Ferien'), item('E2', '')],
+			more: 2
+		});
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		const box = await screen.findByRole('region', { name: 'Watch out' });
 		expect(vi.mocked(loadWatchOut)).toHaveBeenCalledWith(1, 'basics', 'l1');
 		expect(box.querySelector('.quote')?.textContent).toBe('私が学生');
 		expect(box.querySelector('.quote')?.getAttribute('lang')).toBe('ja');
 		expect(box.querySelector('.correction')?.textContent).toBe('私は学生');
-		expect(box.querySelector('.fix')?.textContent?.replace(/\s+/g, ' ').trim()).toMatch(/^You wrote 私が学生, corrected to 私は学生 · Ferien, /);
+		expect(box.querySelector('.fix')?.textContent?.replace(/\s+/g, ' ').trim()).toMatch(
+			/^You wrote 私が学生, corrected to 私は学生 · Ferien, /
+		);
 		const links = [...box.querySelectorAll('a')];
 		expect(links.map((a) => a.getAttribute('href'))).toEqual(['/journal/e/E1', '/journal/e/E2']);
 		expect(links[0].textContent).toMatch(/^Ferien, /);
@@ -180,7 +197,10 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 		await screen.findByRole('heading', { name: 'The は particle' });
 		cleanup();
 		ctx.session.workspaces.set({ list: [ws], current: ws });
-		ctx.session.features.set({ list: [{ id: 'journal', enabled: false, updatedAt: null }], status: 'ready' } as never);
+		ctx.session.features.set({
+			list: [{ id: 'journal', enabled: false, updatedAt: null }],
+			status: 'ready'
+		} as never);
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		await screen.findByRole('heading', { name: 'The は particle' });
 		expect(vi.mocked(loadWatchOut)).not.toHaveBeenCalled();

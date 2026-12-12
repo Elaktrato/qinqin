@@ -41,7 +41,10 @@ export function getCharsUnderRadical(id: number): Promise<EntryBase[]> {
  * response is the stored sentence (an existing one with the same text: 200).
  */
 export function addSentence(entryId: number, hanzi: string, source?: SentenceSourceRequest): Promise<Sentence> {
-	return api<Sentence>(`/api/entries/${entryId}/sentences`, { method: 'POST', body: source ? { hanzi, source } : { hanzi } });
+	return api<Sentence>(`/api/entries/${entryId}/sentences`, {
+		method: 'POST',
+		body: source ? { hanzi, source } : { hanzi }
+	});
 }
 
 /**
@@ -59,7 +62,10 @@ export async function removeSentence(entryId: number, sentenceId: number): Promi
  * the server cleans it, "" clears it, and an AI mark goes. Answers the sentence.
  */
 export function putSentenceTranslation(entryId: number, sentenceId: number, translation: string): Promise<Sentence> {
-	return api<Sentence>(`/api/entries/${entryId}/sentences/${sentenceId}/translation`, { method: 'PUT', body: { translation } });
+	return api<Sentence>(`/api/entries/${entryId}/sentences/${sentenceId}/translation`, {
+		method: 'PUT',
+		body: { translation }
+	});
 }
 
 /**

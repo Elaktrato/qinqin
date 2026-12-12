@@ -110,7 +110,11 @@
 		});
 		const wanted = new Set(scope);
 		const waiting = data.cards.filter(
-			(card) => !isSuspended(card) && kinds.includes(card.kind) && card.deckIds.some((id) => wanted.has(id)) && (index.get(card.id) ?? null) === null
+			(card) =>
+				!isSuspended(card) &&
+				kinds.includes(card.kind) &&
+				card.deckIds.some((id) => wanted.has(id)) &&
+				(index.get(card.id) ?? null) === null
 		).length;
 		const days = forecast.days;
 		const last = days[days.length - 1]?.day ?? ctx.day.today(at);
@@ -121,7 +125,9 @@
 				: null;
 		const deckOptions = [
 			{ value: ALL, label: t('study.decks.all') },
-			...(data.cards.some((card) => card.deckIds.includes(GENERAL_DECK_ID)) ? [{ value: GENERAL_DECK_ID, label: t('flashcards.deck.general') }] : []),
+			...(data.cards.some((card) => card.deckIds.includes(GENERAL_DECK_ID))
+				? [{ value: GENERAL_DECK_ID, label: t('flashcards.deck.general') }]
+				: []),
 			...data.decks
 				.filter((d) => d.id !== GENERAL_DECK_ID)
 				.sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1))
@@ -164,15 +170,21 @@
 
 	function dayTip(day: ForecastDay): string {
 		const label = day.today ? t('stats.forecast.today') : dateText(day.day);
-		return day.vacation ? t('stats.forecast.dayVacation', { day: label }) : t('stats.forecast.dayTitle', { day: label, count: totalOf(day) });
+		return day.vacation
+			? t('stats.forecast.dayVacation', { day: label })
+			: t('stats.forecast.dayTitle', { day: label, count: totalOf(day) });
 	}
 
 	function rowDate(day: ForecastDay): string {
-		return day.today ? t('stats.forecast.today') : formatDay(day.day, { weekday: 'short', day: 'numeric', month: 'short' });
+		return day.today
+			? t('stats.forecast.today')
+			: formatDay(day.day, { weekday: 'short', day: 'numeric', month: 'short' });
 	}
 
 	function minutes(count: number, secondsPer: number | null): string | undefined {
-		return secondsPer === null || count === 0 ? undefined : t('stats.forecast.minutes', { minutes: formatNumber(minutesFor(count, secondsPer)) });
+		return secondsPer === null || count === 0
+			? undefined
+			: t('stats.forecast.minutes', { minutes: formatNumber(minutesFor(count, secondsPer)) });
 	}
 
 	const AREA: Record<ForecastArea, () => string> = {
@@ -198,7 +210,10 @@
 	{#snippet children(_data: ForecastData)}
 		{#if shown !== null}
 			{@const days = shown.forecast.days}
-			{@const totals = days.reduce((sum, d) => ({ reviews: sum.reviews + reviewsOf(d), fresh: sum.fresh + d.fresh }), { reviews: 0, fresh: 0 })}
+			{@const totals = days.reduce(
+				(sum, d) => ({ reviews: sum.reviews + reviewsOf(d), fresh: sum.fresh + d.fresh }),
+				{ reviews: 0, fresh: 0 }
+			)}
 			<div class="forecast">
 				{#if !shown.hasCards}
 					<StateNote kind="empty" layout="inline" title={t('widgets.forecast.empty')} />
@@ -207,7 +222,9 @@
 						<div>
 							<dt>{t('stats.forecast.today')}</dt>
 							<dd>{formatNumber(shown.numbers.today)}</dd>
-							{#if minutes(shown.numbers.today, shown.secondsPer)}<dd class="sub">{minutes(shown.numbers.today, shown.secondsPer)}</dd>{/if}
+							{#if minutes(shown.numbers.today, shown.secondsPer)}<dd class="sub">
+									{minutes(shown.numbers.today, shown.secondsPer)}
+								</dd>{/if}
 						</div>
 						<div>
 							<dt>{t('stats.forecast.average')}</dt>
@@ -218,7 +235,15 @@
 							<dt>{t('stats.forecast.busiest')}</dt>
 							<dd>{formatNumber(shown.numbers.busiest?.count ?? 0)}</dd>
 							{#if shown.numbers.busiest !== null}
-								<dd class="sub">{shown.numbers.busiest.day === days[0].day ? t('stats.forecast.today') : formatDay(shown.numbers.busiest.day, { weekday: 'short', day: 'numeric', month: 'short' })}</dd>
+								<dd class="sub">
+									{shown.numbers.busiest.day === days[0].day
+										? t('stats.forecast.today')
+										: formatDay(shown.numbers.busiest.day, {
+												weekday: 'short',
+												day: 'numeric',
+												month: 'short'
+											})}
+								</dd>
 							{/if}
 						</div>
 					</dl>
@@ -228,25 +253,42 @@
 							label={t('stats.forecast.range')}
 							hideLabel
 							value={String(range)}
-							options={FORECAST_RANGES.map((r) => ({ value: String(r), label: t('stats.forecast.rangeDays', { count: r }) }))}
+							options={FORECAST_RANGES.map((r) => ({
+								value: String(r),
+								label: t('stats.forecast.rangeDays', { count: r })
+							}))}
 							onchange={(v) => (range = Number(v) as ForecastRange)}
 						/>
 						{#if shown.deckOptions.length > 2}
 							<div class="deck">
-								<Select label={t('stats.forecast.deck')} options={shown.deckOptions} bind:value={deck} data-testid="forecast-deck" />
+								<Select
+									label={t('stats.forecast.deck')}
+									options={shown.deckOptions}
+									bind:value={deck}
+									data-testid="forecast-deck"
+								/>
 							</div>
 						{/if}
 					</div>
 
 					<DayStack
 						label={joinSentences([
-							t('stats.forecast.summary', { count: totals.reviews, days: range, today: days[0] === undefined ? 0 : reviewsOf(days[0]) }),
+							t('stats.forecast.summary', {
+								count: totals.reviews,
+								days: range,
+								today: days[0] === undefined ? 0 : reviewsOf(days[0])
+							}),
 							totals.fresh > 0 ? t('stats.forecast.newCards', { count: totals.fresh }) : '',
 							shown.exam !== null ? t('stats.forecast.examOn', { day: dateText(shown.exam) }) : ''
 						])}
 						offLabel={t('stats.forecast.off')}
 						keyLabel={t('stats.forecast.keyLabel')}
-						names={{ mature: stageLabel('mature'), young: stageLabel('young'), learning: stageLabel('learning'), fresh: stageLabel('new') }}
+						names={{
+							mature: stageLabel('mature'),
+							young: stageLabel('young'),
+							learning: stageLabel('learning'),
+							fresh: stageLabel('new')
+						}}
 						marker={shown.exam === null ? undefined : { key: shown.exam, label: t('stats.forecast.exam') }}
 						days={days.map((d, i) => ({
 							key: d.day,
@@ -262,7 +304,11 @@
 					/>
 					<p class="summary" data-testid="forecast-summary">
 						{joinSentences([
-							t('stats.forecast.summary', { count: totals.reviews, days: range, today: days[0] === undefined ? 0 : reviewsOf(days[0]) }),
+							t('stats.forecast.summary', {
+								count: totals.reviews,
+								days: range,
+								today: days[0] === undefined ? 0 : reviewsOf(days[0])
+							}),
 							totals.fresh > 0 ? t('stats.forecast.newCards', { count: totals.fresh }) : ''
 						])}
 					</p>
@@ -274,7 +320,10 @@
 							<p class="note">
 								{first.today
 									? t('stats.forecast.overdue', { count: shown.forecast.overdue })
-									: t('stats.forecast.overdueAfter', { count: shown.forecast.overdue, day: dateText(first.day) })}
+									: t('stats.forecast.overdueAfter', {
+											count: shown.forecast.overdue,
+											day: dateText(first.day)
+										})}
 							</p>
 						{/if}
 					{/if}
@@ -289,7 +338,9 @@
 								<thead>
 									<tr>
 										<th scope="col">{t('stats.forecast.colDay')}</th>
-										{#each LEGEND as part (part.key)}<th scope="col" class="num">{part.label()}</th>{/each}
+										{#each LEGEND as part (part.key)}<th scope="col" class="num">
+												{part.label()}
+											</th>{/each}
 										<th scope="col" class="num">{t('stats.forecast.colTotal')}</th>
 									</tr>
 								</thead>
@@ -300,7 +351,9 @@
 											{#if day.vacation}
 												<td colspan="5">{t('stats.forecast.vacation')}</td>
 											{:else}
-												{#each LEGEND as part (part.key)}<td class="num">{day[part.key]}</td>{/each}
+												{#each LEGEND as part (part.key)}<td class="num">
+														{day[part.key]}
+													</td>{/each}
 												<td class="num">{totalOf(day)}</td>
 											{/if}
 										</tr>
@@ -316,7 +369,10 @@
 							<Row
 								label={AREA[area.area]()}
 								value={area.area === 'flashcards' && minutes(area.count, shown.secondsPer)
-									? t('stats.forecast.areaMinutes', { n: formatNumber(area.count), minutes: minutes(area.count, shown.secondsPer)! })
+									? t('stats.forecast.areaMinutes', {
+											n: formatNumber(area.count),
+											minutes: minutes(area.count, shown.secondsPer)!
+										})
 									: formatNumber(area.count)}
 							/>
 						{/each}
@@ -336,14 +392,23 @@
 						<p class="projection">
 							{joinSentences([
 								shown.secondsPer === null
-									? t('stats.forecast.whatIf.reviews', { perDay: formatNumber(shown.perDay), reviews: formatNumber(shown.projection.reviewsPerDay) })
+									? t('stats.forecast.whatIf.reviews', {
+											perDay: formatNumber(shown.perDay),
+											reviews: formatNumber(shown.projection.reviewsPerDay)
+										})
 									: t('stats.forecast.whatIf.reviewsMinutes', {
 											perDay: formatNumber(shown.perDay),
 											reviews: formatNumber(shown.projection.reviewsPerDay),
-											minutes: formatNumber(minutesFor(shown.projection.reviewsPerDay, shown.secondsPer))
+											minutes: formatNumber(
+												minutesFor(shown.projection.reviewsPerDay, shown.secondsPer)
+											)
 										}),
-								shown.projection.waitingDays === null ? '' : t('stats.forecast.whatIf.waiting', { count: shown.waiting }),
-								shown.projection.waitingDays === null ? '' : t('stats.forecast.whatIf.waitingDays', { count: shown.projection.waitingDays })
+								shown.projection.waitingDays === null
+									? ''
+									: t('stats.forecast.whatIf.waiting', { count: shown.waiting }),
+								shown.projection.waitingDays === null
+									? ''
+									: t('stats.forecast.whatIf.waitingDays', { count: shown.projection.waitingDays })
 							])}
 						</p>
 						<p class="note">{t('stats.forecast.whatIf.note')}</p>
@@ -357,9 +422,14 @@
 								? undefined
 								: shown.projection.plan.onTrack
 									? shown.projection.plan.spare > 0
-										? t('stats.forecast.plan.onTrack', { perDay: formatNumber(shown.perDay), spare: shown.projection.plan.spare })
+										? t('stats.forecast.plan.onTrack', {
+												perDay: formatNumber(shown.perDay),
+												spare: shown.projection.plan.spare
+											})
 										: t('stats.forecast.plan.onTrackJust', { perDay: formatNumber(shown.perDay) })
-									: t('stats.forecast.plan.behind', { needed: formatNumber(shown.projection.plan.needed) })}
+									: t('stats.forecast.plan.behind', {
+											needed: formatNumber(shown.projection.plan.needed)
+										})}
 						/>
 					{/if}
 				{/if}

@@ -26,8 +26,13 @@ export function creditText(credit: SentenceCredit): string {
 	return text;
 }
 
-export function sentenceShareText(sentence: Pick<Sentence, 'hanzi' | 'pinyin' | 'translation'>, origin: string): string {
-	const lines = [sentence.hanzi, sentence.pinyin, sentence.translation].map((s) => (s ?? '').trim()).filter((s) => s !== '');
+export function sentenceShareText(
+	sentence: Pick<Sentence, 'hanzi' | 'pinyin' | 'translation'>,
+	origin: string
+): string {
+	const lines = [sentence.hanzi, sentence.pinyin, sentence.translation]
+		.map((s) => (s ?? '').trim())
+		.filter((s) => s !== '');
 	if (origin.trim() !== '') lines.push(`(${origin.trim()})`);
 	return lines.join('\n');
 }

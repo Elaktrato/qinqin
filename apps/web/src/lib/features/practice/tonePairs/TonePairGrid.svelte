@@ -60,8 +60,15 @@
 				<span class="first" aria-hidden="true">{r + 1}{TONE_GLYPHS[row[0].tones[0]]}</span>
 				<ul class="row" aria-label={t('practice.tonePairs.grid.row', { tone: r + 1 })}>
 					{#each row as cell (cell.key)}
-						<li class="cell band-{cell.band}" class:none={!cell.has} aria-label={cellLabel(cell)} data-pair={cell.key}>
-							<span class="value" aria-hidden="true">{cell.has ? (cell.accuracy === null ? '·' : percent(cell.accuracy)) : '–'}</span>
+						<li
+							class="cell band-{cell.band}"
+							class:none={!cell.has}
+							aria-label={cellLabel(cell)}
+							data-pair={cell.key}
+						>
+							<span class="value" aria-hidden="true">
+								{cell.has ? (cell.accuracy === null ? '·' : percent(cell.accuracy)) : '–'}
+							</span>
 						</li>
 					{/each}
 				</ul>
@@ -70,7 +77,9 @@
 	</ul>
 	<p class="legend">{t('practice.tonePairs.grid.legend', { n: ACCURACY_WINDOW })}</p>
 	{#if answered}
-		<Button variant="plain" href={practiceHref({ view: 'drillWeakest', drill: drill.id })}>{t('practice.tonePairs.weakest')}</Button>
+		<Button variant="plain" href={practiceHref({ view: 'drillWeakest', drill: drill.id })}>
+			{t('practice.tonePairs.weakest')}
+		</Button>
 	{/if}
 </section>
 

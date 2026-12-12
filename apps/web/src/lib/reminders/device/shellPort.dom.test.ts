@@ -44,7 +44,9 @@ describe('shellPort', () => {
 			{ id: 7, title: 'Time to study', body: '3 cards are due.', at, route: '/study' },
 			{ id: 8, title: 'Your daily goal', body: 'Open.', at, route: '/study' }
 		]);
-		const scheduled = calls.filter((c) => c.name === 'schedule').map((c) => c.arg as { id: number; channel: { id: string } });
+		const scheduled = calls
+			.filter((c) => c.name === 'schedule')
+			.map((c) => c.arg as { id: number; channel: { id: string } });
 		expect(scheduled.map((s) => s.id)).toEqual([7, 8]);
 		expect(scheduled[0].channel.id).toBe('reminders');
 	});

@@ -109,7 +109,12 @@ describe('the budget fails on a planted violation', () => {
 	});
 
 	it('covers the right files', () => {
-		const yes = ['server/internal/api/oidc.go', 'apps/web/src/routes/+page.svelte', 'apps/web/src/lib/x.svelte.ts', 'apps/extension/src/a.ts'];
+		const yes = [
+			'server/internal/api/oidc.go',
+			'apps/web/src/routes/+page.svelte',
+			'apps/web/src/lib/x.svelte.ts',
+			'apps/extension/src/a.ts'
+		];
 		const no = [
 			'server/internal/api/oidc_test.go',
 			'apps/web/src/lib/x.test.ts',

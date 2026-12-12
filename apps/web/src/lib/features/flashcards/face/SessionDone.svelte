@@ -85,8 +85,15 @@
 			<div class="split"><GradeSplit items={splitItems} /></div>
 			{#if goal !== null}
 				<div class="goal">
-					<p class="goal-line"><span class="goal-name">{t('study.done.goal')}</span><span class="goal-text">{goal.text}</span></p>
-					<ProgressLine label={t('study.done.goal')} value={Math.round(goal.fraction * 100)} max={100} text={goal.text} />
+					<p class="goal-line">
+						<span class="goal-name">{t('study.done.goal')}</span><span class="goal-text">{goal.text}</span>
+					</p>
+					<ProgressLine
+						label={t('study.done.goal')}
+						value={Math.round(goal.fraction * 100)}
+						max={100}
+						text={goal.text}
+					/>
 				</div>
 			{/if}
 		</section>
@@ -98,7 +105,15 @@
 			<ul class="trouble">
 				{#each trouble as row (row.cardId)}
 					<li>
-						<Row label={row.word} lang={row.lang} sub={row.gloss} value={row.grade} tone="bad" href={row.href} chevron={false} />
+						<Row
+							label={row.word}
+							lang={row.lang}
+							sub={row.gloss}
+							value={row.grade}
+							tone="bad"
+							href={row.href}
+							chevron={false}
+						/>
 					</li>
 				{/each}
 			</ul>
@@ -107,9 +122,12 @@
 
 	{#if next || leeches > 0}
 		<p class="next" data-new-leeches={leeches > 0 ? '' : undefined}>
-			{#if next}{t('study.done.next', { what: next })}{/if}{#if leeches > 0}{next ? ' · ' : ''}{t('study.done.leeches', {
-					count: leeches
-				})}, <a href={leechHref}>{t('study.done.leechesSee', { count: leeches })}</a>{/if}
+			{#if next}{t('study.done.next', { what: next })}{/if}{#if leeches > 0}{next ? ' · ' : ''}{t(
+					'study.done.leeches',
+					{
+						count: leeches
+					}
+				)}, <a href={leechHref}>{t('study.done.leechesSee', { count: leeches })}</a>{/if}
 		</p>
 	{/if}
 	{#if notes}<div class="notes">{@render notes()}</div>{/if}

@@ -17,7 +17,10 @@ const TEXT_ATTRIBUTES = ['aria-label', 'title', 'placeholder', 'alt'];
  */
 export function renderPseudo(component: Component<never>, props: Record<string, unknown> = {}) {
 	installCatalogue('en-XA', pseudoCatalogue(en), 'en');
-	return render(component as unknown as Component<Record<string, unknown>>, { props, context: testContext().context });
+	return render(component as unknown as Component<Record<string, unknown>>, {
+		props,
+		context: testContext().context
+	});
 }
 
 function hidden(el: Element | null): boolean {

@@ -41,7 +41,14 @@ const ids = (list: WidgetDef[]) => list.map((w) => w.id);
 
 describe('DEFAULT_LAYOUT', () => {
 	it('is today’s home: the heatmap, the flashcards summary, the daily goal, the study plan, then this week', () => {
-		expect(DEFAULT_LAYOUT).toEqual(['course-continue', 'activity-heatmap', 'flashcards-summary', 'daily-goal', 'study-plan', 'weekly-summary']);
+		expect(DEFAULT_LAYOUT).toEqual([
+			'course-continue',
+			'activity-heatmap',
+			'flashcards-summary',
+			'daily-goal',
+			'study-plan',
+			'weekly-summary'
+		]);
 	});
 
 	it('a stored layout without this week stays without it', () => {
@@ -79,39 +86,29 @@ describe('resolveLayout', () => {
 	];
 
 	it('uses the default layout when nothing is stored', () => {
-		expect(ids(resolveLayout(null, available, 'home'))).toEqual([
-			'activity-heatmap',
-			'flashcards-summary'
-		]);
+		expect(ids(resolveLayout(null, available, 'home'))).toEqual(['activity-heatmap', 'flashcards-summary']);
 	});
 
 	it('keeps the stored order', () => {
-		expect(
-			ids(resolveLayout(['flashcards-summary', 'activity-heatmap'], available, 'home'))
-		).toEqual(['flashcards-summary', 'activity-heatmap']);
-	});
-
-	it('drops unknown and unavailable ids and keeps the rest', () => {
-		expect(
-			ids(resolveLayout(['gone', 'flashcards-summary', 'also-gone'], available, 'home'))
-		).toEqual(['flashcards-summary']);
-	});
-
-	it('drops widgets that cannot render on the surface', () => {
-		expect(ids(resolveLayout(['stats-only', 'activity-heatmap'], available, 'home'))).toEqual([
+		expect(ids(resolveLayout(['flashcards-summary', 'activity-heatmap'], available, 'home'))).toEqual([
+			'flashcards-summary',
 			'activity-heatmap'
 		]);
 	});
 
+	it('drops unknown and unavailable ids and keeps the rest', () => {
+		expect(ids(resolveLayout(['gone', 'flashcards-summary', 'also-gone'], available, 'home'))).toEqual([
+			'flashcards-summary'
+		]);
+	});
+
+	it('drops widgets that cannot render on the surface', () => {
+		expect(ids(resolveLayout(['stats-only', 'activity-heatmap'], available, 'home'))).toEqual(['activity-heatmap']);
+	});
+
 	it('removes duplicates, keeping the first position', () => {
 		expect(
-			ids(
-				resolveLayout(
-					['flashcards-summary', 'activity-heatmap', 'flashcards-summary'],
-					available,
-					'home'
-				)
-			)
+			ids(resolveLayout(['flashcards-summary', 'activity-heatmap', 'flashcards-summary'], available, 'home'))
 		).toEqual(['flashcards-summary', 'activity-heatmap']);
 	});
 
@@ -131,10 +128,7 @@ describe('parseLayout', () => {
 	});
 
 	it('drops entries that are not non-empty strings', () => {
-		expect(parseLayout({ version: 1, widgets: ['a', 3, null, '', { id: 'x' }, 'b'] })).toEqual([
-			'a',
-			'b'
-		]);
+		expect(parseLayout({ version: 1, widgets: ['a', 3, null, '', { id: 'x' }, 'b'] })).toEqual(['a', 'b']);
 	});
 
 	it('treats a corrupt or unknown value as no layout', () => {
@@ -158,10 +152,7 @@ describe('parseLayout', () => {
 	});
 
 	it('reads the widgets of a newer version leniently', () => {
-		expect(parseLayout({ version: 2, widgets: ['a', { id: 'b' }, 'c'], columns: 3 })).toEqual([
-			'a',
-			'c'
-		]);
+		expect(parseLayout({ version: 2, widgets: ['a', { id: 'b' }, 'c'], columns: 3 })).toEqual(['a', 'c']);
 	});
 
 	it('round-trips through serializeLayout', () => {
@@ -236,9 +227,7 @@ describe('layout store', () => {
 
 		expect(await loadLayout()).toEqual(['flashcards-summary']);
 		expect(vi.mocked(fetch)).toHaveBeenCalledTimes(1);
-		expect(String(vi.mocked(fetch).mock.calls[0][0])).toBe(
-			'/api/rows?prefix=home-layout'
-		);
+		expect(String(vi.mocked(fetch).mock.calls[0][0])).toBe('/api/rows?prefix=home-layout');
 	});
 
 	it('loads no layout, without a 404 request, when the row is missing', async () => {
@@ -298,7 +287,13 @@ describe('docs/contracts/settings/core-rows.json: home-layout', () => {
 		widgets: string[];
 		defaultLayout: string[];
 		layout: { name: string; value: unknown; expect: string[] | null }[];
-		resolve: { name: string; stored: string[] | null; available: { id: string; surfaces: WidgetSurface[] }[]; surface: WidgetSurface; expect: string[] }[];
+		resolve: {
+			name: string;
+			stored: string[] | null;
+			available: { id: string; surfaces: WidgetSurface[] }[];
+			surface: WidgetSurface;
+			expect: string[];
+		}[];
 		serialize: { ids: string[]; expect: unknown }[];
 	};
 	it('names the row, the default and the widget catalogue', () => {

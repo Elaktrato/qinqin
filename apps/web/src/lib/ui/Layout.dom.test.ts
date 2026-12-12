@@ -18,7 +18,9 @@ describe('Section and Panel', () => {
 		expect(screen.getByRole('region', { name: 'Characters' }).querySelector('button')!.textContent).toBe('Edit');
 		expect(css(sectionSource)).not.toMatch(/background|box-shadow/);
 		// Titled sections are separated by the heading's rule (SectionHeading); untitled ones by a hairline.
-		expect(css(sectionSource)).toMatch(/:global\(\.qq-section\.untitled \+ \.qq-section\.untitled\) \{\s*border-top: 1px solid var\(--hair\)/);
+		expect(css(sectionSource)).toMatch(
+			/:global\(\.qq-section\.untitled \+ \.qq-section\.untitled\) \{\s*border-top: 1px solid var\(--hair\)/
+		);
 		expect(meanings.className).toContain('qq-section');
 		expect(meanings.querySelector('.section-heading')).not.toBeNull();
 	});
@@ -34,7 +36,11 @@ describe('Section and Panel', () => {
 
 describe('Stat', () => {
 	it('reads label then value; the change has its words and an arrow shape', () => {
-		render(Stat, { value: '1,204', label: 'Words known', change: { text: '+38 since last week', direction: 'up' } });
+		render(Stat, {
+			value: '1,204',
+			label: 'Words known',
+			change: { text: '+38 since last week', direction: 'up' }
+		});
 		const stat = screen.getByText('1,204').closest('.stat')!;
 		expect(stat.textContent!.replace(/\s+/g, ' ').trim()).toBe('Words known 1,204 +38 since last week');
 		const change = screen.getByText('+38 since last week').closest('.change')!;

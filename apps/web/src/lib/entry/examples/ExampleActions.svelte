@@ -51,15 +51,44 @@
 <div class="actions">
 	{#if !reporting}
 		{#if onkeep}
-			<Button variant="primary" aria-describedby={describedBy} aria-disabled={busy} onclick={() => run(onkeep)}>{t('entry.examples.keep')}</Button>
+			<Button variant="primary" aria-describedby={describedBy} aria-disabled={busy} onclick={() => run(onkeep)}>
+				{t('entry.examples.keep')}
+			</Button>
 		{/if}
-		<Button variant="plain" aria-describedby={describedBy} aria-disabled={busy} onclick={() => run(() => onremove())}>{t('entry.examples.delete')}</Button>
-		<Button variant="plain" aria-describedby={describedBy} aria-disabled={busy} bind:element={reportButton} onclick={openReport}>{t('entry.examples.report')}</Button>
+		<Button
+			variant="plain"
+			aria-describedby={describedBy}
+			aria-disabled={busy}
+			onclick={() => run(() => onremove())}
+		>
+			{t('entry.examples.delete')}
+		</Button>
+		<Button
+			variant="plain"
+			aria-describedby={describedBy}
+			aria-disabled={busy}
+			bind:element={reportButton}
+			onclick={openReport}
+		>
+			{t('entry.examples.report')}
+		</Button>
 	{:else}
 		<div class="report">
-			<Select label={t('entry.examples.reportReason')} bind:value={reason} options={reasonOptions} bind:element={reasonSelect} />
+			<Select
+				label={t('entry.examples.reportReason')}
+				bind:value={reason}
+				options={reasonOptions}
+				bind:element={reasonSelect}
+			/>
 			<div class="row">
-				<Button tone="danger" aria-describedby={describedBy} aria-disabled={busy} onclick={() => run(() => onremove(reason))}>{t('entry.examples.reportSend')}</Button>
+				<Button
+					tone="danger"
+					aria-describedby={describedBy}
+					aria-disabled={busy}
+					onclick={() => run(() => onremove(reason))}
+				>
+					{t('entry.examples.reportSend')}
+				</Button>
 				<Button variant="plain" onclick={cancelReport}>{t('entry.examples.cancel')}</Button>
 			</div>
 		</div>

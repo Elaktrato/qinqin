@@ -63,7 +63,11 @@ describe('monthGrid', () => {
 	});
 
 	it('has 29 days in a leap February', () => {
-		expect(monthGrid('2028-02', '2028-12-01').flat().filter((c) => c.day !== null)).toHaveLength(29);
+		expect(
+			monthGrid('2028-02', '2028-12-01')
+				.flat()
+				.filter((c) => c.day !== null)
+		).toHaveLength(29);
 	});
 
 	it('has no padding for a month starting on Monday', () => {

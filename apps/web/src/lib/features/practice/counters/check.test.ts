@@ -48,7 +48,8 @@ describe('the readings matrix (readings.json)', () => {
 					if (i === 0) expect(checkReading(a.romaji, n), `${c.id}:${n.number} ${a.romaji}`).toBe('canonical');
 					else expect(checkReading(a.romaji, n), `${c.id}:${n.number} ${a.romaji}`).not.toBe('wrong');
 				});
-				for (const m of n.mistakes) expect(checkReading(m.reading, n), `${c.id}:${n.number} ${m.reading}`).toBe('wrong');
+				for (const m of n.mistakes)
+					expect(checkReading(m.reading, n), `${c.id}:${n.number} ${m.reading}`).toBe('wrong');
 			}
 		}
 	});
@@ -56,7 +57,7 @@ describe('the readings matrix (readings.json)', () => {
 
 const seq = () => {
 	let i = 0;
-	return () => ((i++ * 0.37) % 1);
+	return () => (i++ * 0.37) % 1;
 };
 
 describe('choices', () => {
@@ -66,7 +67,9 @@ describe('choices', () => {
 			const options = nounChoices(cat, parsed.pools.zh ?? [], seq());
 			expect(options).toHaveLength(4);
 			expect(options.filter((o) => checkMeasure(o, cat) === 'canonical')).toHaveLength(1);
-			expect(options.some((o) => checkMeasure(o, cat) === 'fallback' || checkMeasure(o, cat) === 'accepted')).toBe(false);
+			expect(
+				options.some((o) => checkMeasure(o, cat) === 'fallback' || checkMeasure(o, cat) === 'accepted')
+			).toBe(false);
 		}
 		const book = nounOf.get('zh:书')!;
 		const options = nounChoices(book, parsed.pools.zh ?? [], seq());
@@ -74,7 +77,11 @@ describe('choices', () => {
 	});
 
 	it('a traditional noun shows the traditional choices', () => {
-		const cat = { ...nounOf.get('zh:猫')!, traditional: true, measures: [{ written: '隻', variants: ['只'], readings: [] }] };
+		const cat = {
+			...nounOf.get('zh:猫')!,
+			traditional: true,
+			measures: [{ written: '隻', variants: ['只'], readings: [] }]
+		};
 		const options = nounChoices(cat, parsed.pools.zh ?? [], seq());
 		expect(options).toContain('隻');
 		expect(options.some((o) => ['个', '张', '条', '辆'].includes(o))).toBe(false);
@@ -82,25 +89,48 @@ describe('choices', () => {
 
 	it('a reading: the canonical one, the mistakes first, never an accepted one', () => {
 		const n = numberOf('hon:3')!;
-		const options = readingChoices(n, counters.find((c) => c.id === 'hon')!, seq());
+		const options = readingChoices(
+			n,
+			counters.find((c) => c.id === 'hon')!,
+			seq()
+		);
 		expect(options).toHaveLength(4);
 		expect(options).toContain('さんぼん');
 		expect(options).toContain('さんほん');
 		expect(options).toContain('さんぽん');
 		const kai = numberOf('kai-floor:3')!;
-		const kaiOptions = readingChoices(kai, counters.find((c) => c.id === 'kai-floor')!, seq());
+		const kaiOptions = readingChoices(
+			kai,
+			counters.find((c) => c.id === 'kai-floor')!,
+			seq()
+		);
 		expect(kaiOptions.filter((o) => checkReading(o, kai) !== 'wrong')).toEqual([kai.answers[0].reading]);
 		expect(new Set(kaiOptions).size).toBe(kaiOptions.length);
 	});
 
 	it('a container noun never gets another container as a wrong choice; a noun never its own character', () => {
-		const tea: CounterNoun = { id: 1, language: 'zh', written: '茶', readings: [], gloss: 'tea', measures: [{ written: '杯', variants: [], readings: [] }], fallback: null, traditional: false };
+		const tea: CounterNoun = {
+			id: 1,
+			language: 'zh',
+			written: '茶',
+			readings: [],
+			gloss: 'tea',
+			measures: [{ written: '杯', variants: [], readings: [] }],
+			fallback: null,
+			traditional: false
+		};
 		for (let k = 0; k < 30; k++) {
 			const options = nounChoices(tea, parsed.pools.zh ?? [], () => Math.random());
 			expect(options.filter((o) => measures.containerAvoid.includes(o))).toEqual(['杯']);
 		}
-		const door: CounterNoun = { ...tea, written: '门', gloss: 'door', measures: [{ written: '扇', variants: [], readings: [] }] };
-		for (let k = 0; k < 30; k++) expect(nounChoices(door, parsed.pools.zh ?? [], () => Math.random())).not.toContain('门');
+		const door: CounterNoun = {
+			...tea,
+			written: '门',
+			gloss: 'door',
+			measures: [{ written: '扇', variants: [], readings: [] }]
+		};
+		for (let k = 0; k < 30; k++)
+			expect(nounChoices(door, parsed.pools.zh ?? [], () => Math.random())).not.toContain('门');
 		expect(CONTAINERS).toEqual(measures.containers);
 		expect(CONTAINER_AVOID).toEqual(measures.containerAvoid);
 	});

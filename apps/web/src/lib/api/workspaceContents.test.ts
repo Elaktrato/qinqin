@@ -34,7 +34,14 @@ describe('fetchWorkspaceContents', () => {
 		return { id, kind: 'vocab', entryId, deckIds: ['general'], createdAt };
 	}
 	function review(id: string, cardId: string, workspaceId = 7) {
-		return { id, workspaceId, device: 'web', ts: '2026-02-01T00:00:00.000Z', type: 'review', payload: { cardId, mode: 'vocab', grade: 3 } };
+		return {
+			id,
+			workspaceId,
+			device: 'web',
+			ts: '2026-02-01T00:00:00.000Z',
+			type: 'review',
+			payload: { cardId, mode: 'vocab', grade: 3 }
+		};
 	}
 
 	it('counts the books, merged cards, decks and reviews of one workspace', async () => {
@@ -49,16 +56,18 @@ describe('fetchWorkspaceContents', () => {
 			const url = String(input);
 			if (url === '/api/library/books?workspace=7') return jsonResponse([{ id: 1 }, { id: 2 }]);
 			if (url.startsWith('/api/sync/pull')) {
-				return jsonResponse(pagedPull({
-					rows: [
-						row(`card:${a.id}`, a),
-						row(`card:${aDup.id}`, aDup),
-						row(`card:${b.id}`, b),
-						row(`card:${gone.id}`, gone, { deletedAt: '2026-01-06T00:00:00Z' }),
-						row('deck:d', { id: 'd', name: 'D', createdAt: '2026-01-01T00:00:00Z' }),
-						row(`card:${other.id}`, other, { workspaceId: 3 })
-					]
-				}));
+				return jsonResponse(
+					pagedPull({
+						rows: [
+							row(`card:${a.id}`, a),
+							row(`card:${aDup.id}`, aDup),
+							row(`card:${b.id}`, b),
+							row(`card:${gone.id}`, gone, { deletedAt: '2026-01-06T00:00:00Z' }),
+							row('deck:d', { id: 'd', name: 'D', createdAt: '2026-01-01T00:00:00Z' }),
+							row(`card:${other.id}`, other, { workspaceId: 3 })
+						]
+					})
+				);
 			}
 			if (url.startsWith('/api/events') && url.endsWith('workspace=7')) {
 				return jsonResponse([
@@ -71,7 +80,12 @@ describe('fetchWorkspaceContents', () => {
 			return new Response('unexpected', { status: 500 });
 		});
 
-		await expect(fetchWorkspaceContents(ctx.session.study, 7)).resolves.toEqual({ books: 2, cards: 2, decks: 1, reviews: 3 });
+		await expect(fetchWorkspaceContents(ctx.session.study, 7)).resolves.toEqual({
+			books: 2,
+			cards: 2,
+			decks: 1,
+			reviews: 3
+		});
 	});
 
 	it('rejects when a count cannot be fetched', async () => {

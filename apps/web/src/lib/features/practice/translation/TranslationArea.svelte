@@ -60,17 +60,36 @@
 {#if exerciseId === null}
 	<TranslatePage workspaceId={workspace.id} studyLang={lang} {aiAvailable} {aiBanner} />
 {:else}
-	<div class="back"><IconButton icon="back" label={t('practice.translation.pageTitle')} href={practiceHref({ view: 'translate' })} tooltip={false} /></div>
+	<div class="back">
+		<IconButton
+			icon="back"
+			label={t('practice.translation.pageTitle')}
+			href={practiceHref({ view: 'translate' })}
+			tooltip={false}
+		/>
+	</div>
 	{#if status === 'loading'}
 		<h1 class="visually-hidden">{t('practice.translation.exerciseTitle')}</h1>
 		<Skeleton shape="text" count={4} />
 	{:else if status === 'gone'}
-		<StateNote kind="not-found" level={1} text={t('practice.translation.gone')} action={{ label: t('practice.translation.pageTitle'), href: practiceHref({ view: 'translate' }) }} />
+		<StateNote
+			kind="not-found"
+			level={1}
+			text={t('practice.translation.gone')}
+			action={{ label: t('practice.translation.pageTitle'), href: practiceHref({ view: 'translate' }) }}
+		/>
 	{:else if status === 'error' || exercise === null}
 		<StateNote kind="error" level={1} text={t('practice.translation.loadFailed')} />
 	{:else}
 		{#key exercise.id}
-			<ExerciseView workspaceId={workspace.id} {exercise} studyLang={lang} {explanationLang} {aiAvailable} {aiBanner} />
+			<ExerciseView
+				workspaceId={workspace.id}
+				{exercise}
+				studyLang={lang}
+				{explanationLang}
+				{aiAvailable}
+				{aiBanner}
+			/>
 		{/key}
 	{/if}
 {/if}

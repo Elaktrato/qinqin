@@ -12,11 +12,28 @@ beforeEach(() => {
 
 let fake: FakeCacheStorage;
 async function receipt(user: number, entries: number, withPartition = true): Promise<void> {
-	localStorage.setItem(`qinqin.pwa.prepared.${user}.7`, JSON.stringify({ at: new Date(2026, 10, 16, 14, 2).getTime(), cards: 5, reviews: 2, entries, partition: await ownPartition('t') }));
+	localStorage.setItem(
+		`qinqin.pwa.prepared.${user}.7`,
+		JSON.stringify({
+			at: new Date(2026, 10, 16, 14, 2).getTime(),
+			cards: 5,
+			reviews: 2,
+			entries,
+			partition: await ownPartition('t')
+		})
+	);
 	if (withPartition) await fake.open(await ownPartition('t'));
 }
 
-const me = { id: 1, username: 'a', admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't' };
+const me = {
+	id: 1,
+	username: 'a',
+	admin: false,
+	email: null,
+	emailVerified: false,
+	mustChangePassword: false,
+	createdAt: 't'
+};
 
 function secure(value: boolean): void {
 	Object.defineProperty(window, 'isSecureContext', { value, configurable: true });
@@ -27,7 +44,10 @@ beforeEach(() => {
 	vi.stubGlobal('caches', fake);
 	localStorage.setItem('qinqin.token', 't');
 	ctx.app.auth.set({ token: 't', user: me });
-	ctx.session.workspaces.set({ list: [{ id: 7, language: 'zh', name: '' } as never], current: { id: 7, language: 'zh', name: '' } as never });
+	ctx.session.workspaces.set({
+		list: [{ id: 7, language: 'zh', name: '' } as never],
+		current: { id: 7, language: 'zh', name: '' } as never
+	});
 	secure(true);
 	Object.defineProperty(navigator, 'storage', {
 		value: { estimate: async () => ({ usage: 12.3 * 1024 * 1024, quota: 4.2 * 1024 ** 3 }) },
@@ -53,7 +73,9 @@ describe('Settings -> Account -> App', () => {
 		secure(false);
 		ctx.app.offline.setQueued(2, { reviews: 1, newCards: 1, changes: 0 });
 		render(AppSection, { context: ctx.context });
-		expect(screen.getByText('Offline use needs https: over plain http the app works only while it reaches the server.')).toBeTruthy();
+		expect(
+			screen.getByText('Offline use needs https: over plain http the app works only while it reaches the server.')
+		).toBeTruthy();
 		expect(screen.getByText('Waiting to be sent: 1 review and 1 new card.')).toBeTruthy();
 	});
 
@@ -64,7 +86,9 @@ describe('Settings -> Account -> App', () => {
 		expect(list.textContent).toContain('3 cards for offline study');
 		expect(screen.getByTestId('offline-waiting').textContent).toBe('Nothing is waiting to be sent.');
 		ctx.app.offline.setQueued(1, { reviews: 0, newCards: 0, changes: 1 });
-		await waitFor(() => expect(screen.getByTestId('offline-waiting').textContent).toBe('Waiting to be sent: 1 card change.'));
+		await waitFor(() =>
+			expect(screen.getByTestId('offline-waiting').textContent).toBe('Waiting to be sent: 1 card change.')
+		);
 	});
 
 	it('On this device says so when nothing is kept', async () => {
@@ -77,7 +101,12 @@ describe('Settings -> Account -> App', () => {
 		expect(screen.queryByRole('button', { name: 'Install qinqin' })).toBeNull();
 		const prompt = vi.fn(async () => {});
 		const off = ctx.app.install.capture(window);
-		window.dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt, userChoice: Promise.resolve({ outcome: 'accepted' as const }) }));
+		window.dispatchEvent(
+			Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+				prompt,
+				userChoice: Promise.resolve({ outcome: 'accepted' as const })
+			})
+		);
 		const button = await screen.findByRole('button', { name: 'Install qinqin' });
 		await fireEvent.click(button);
 		expect(prompt).toHaveBeenCalled();
@@ -85,7 +114,9 @@ describe('Settings -> Account -> App', () => {
 	});
 
 	it('iOS text without a prompt', () => {
-		vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)');
+		vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+			'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'
+		);
 		render(AppSection, { context: ctx.context });
 		expect(screen.getByText(/tap Share, then Add to Home Screen/)).toBeTruthy();
 	});
@@ -111,7 +142,7 @@ describe('Settings -> Account -> App', () => {
 		expect(screen.getByText(/Offline: not prepared yet/)).toBeTruthy();
 	});
 
-	it('another user\'s receipt is not shown', async () => {
+	it("another user's receipt is not shown", async () => {
 		await receipt(2, 120);
 		render(AppSection, { context: ctx.context });
 		expect(screen.getByText(/Offline: not prepared yet/)).toBeTruthy();

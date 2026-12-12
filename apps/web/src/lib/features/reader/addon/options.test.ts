@@ -3,8 +3,15 @@ import { checkServer, pickWorkspace } from './options';
 
 // The options page's sign-in check (#58): a token is checked with GET /api/workspaces (GET /api/auth/me is
 // session-only, docs/contracts/addon/README.md).
-const ws = (id: number, language: string, name = '') => ({ id, language, name, settings: {}, updatedAt: '2026-11-01T00:00:00Z' });
-const answer = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const ws = (id: number, language: string, name = '') => ({
+	id,
+	language,
+	name,
+	settings: {},
+	updatedAt: '2026-11-01T00:00:00Z'
+});
+const answer = (status: number, body: unknown) =>
+	new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 describe('checkServer', () => {
 	it('lists the workspaces of a good token', async () => {
@@ -24,18 +31,30 @@ describe('checkServer', () => {
 		[200, { not: 'a list' }, 'other']
 	])('a %i %j is %s', async (status, body, problem) => {
 		const f = vi.fn(async () => answer(status, body));
-		expect(await checkServer(f as unknown as typeof fetch, 'https://q.example', 'qq_pat_x')).toEqual({ ok: false, problem });
+		expect(await checkServer(f as unknown as typeof fetch, 'https://q.example', 'qq_pat_x')).toEqual({
+			ok: false,
+			problem
+		});
 	});
 	it('a request that reaches nobody (or CORS refused) is unreachable', async () => {
 		const f = vi.fn(async () => {
 			throw new TypeError('Failed to fetch');
 		});
-		expect(await checkServer(f as unknown as typeof fetch, 'https://q.example', 'qq_pat_x')).toEqual({ ok: false, problem: 'unreachable' });
+		expect(await checkServer(f as unknown as typeof fetch, 'https://q.example', 'qq_pat_x')).toEqual({
+			ok: false,
+			problem: 'unreachable'
+		});
 	});
 	it('checks the inputs before any request', async () => {
 		const f = vi.fn();
-		expect(await checkServer(f as unknown as typeof fetch, 'ftp://q.example', 'qq_pat_x')).toEqual({ ok: false, problem: 'server' });
-		expect(await checkServer(f as unknown as typeof fetch, 'https://q.example', '  ')).toEqual({ ok: false, problem: 'token' });
+		expect(await checkServer(f as unknown as typeof fetch, 'ftp://q.example', 'qq_pat_x')).toEqual({
+			ok: false,
+			problem: 'server'
+		});
+		expect(await checkServer(f as unknown as typeof fetch, 'https://q.example', '  ')).toEqual({
+			ok: false,
+			problem: 'token'
+		});
 		expect(f).not.toHaveBeenCalled();
 	});
 });

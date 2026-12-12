@@ -48,7 +48,8 @@ export function splitBody(text: string): BodySegment[] {
 	let i = 0;
 	while (i < text.length) {
 		SCHEME.lastIndex = i;
-		const m = (text[i] === 'h' || text[i] === 'H') && (i === 0 || !WORD.test(text[i - 1])) ? SCHEME.exec(text) : null;
+		const m =
+			(text[i] === 'h' || text[i] === 'H') && (i === 0 || !WORD.test(text[i - 1])) ? SCHEME.exec(text) : null;
 		if (m) {
 			const end = linkEnd(text, i, m[0].length);
 			if (end > 0) {

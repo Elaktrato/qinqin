@@ -27,7 +27,11 @@ import { forgetHomeCopies } from '#lib/widgets/homeData.ts';
 import { forgetCourseCopies } from '#lib/features/courses/courseData.ts';
 import { StudySetups } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 import { StudyModalState } from '#lib/features/flashcards/setup/studyModal.svelte.ts';
-import { EligibilityIndex, forgetKeptEligibility, keptEligibility } from '#lib/features/flashcards/session/eligibility.svelte.ts';
+import {
+	EligibilityIndex,
+	forgetKeptEligibility,
+	keptEligibility
+} from '#lib/features/flashcards/session/eligibility.svelte.ts';
 import { fetchEligibility } from '#lib/api/eligibility.ts';
 import { STUDY_SETUP_KEY } from '#lib/features/flashcards/setup/setup.ts';
 import { keyedData } from '../sync/keyed';
@@ -157,7 +161,14 @@ export class Session {
 			saved
 		});
 		this.onDispose((reason) => this.workspaces.dispose(reason));
-		this.recovery = new WorkspaceRecovery({ workspaces: this.workspaces, notices: this.notices, now, local, session, dropReviews: (id) => void this.outbox.dropWorkspace(id) });
+		this.recovery = new WorkspaceRecovery({
+			workspaces: this.workspaces,
+			notices: this.notices,
+			now,
+			local,
+			session,
+			dropReviews: (id) => void this.outbox.dropWorkspace(id)
+		});
 		this.outbox = new ReviewOutbox({
 			post: (events) => this.events.post(events),
 			local,
@@ -212,13 +223,20 @@ export class Session {
 			exists: (ws) => !this.workspaces.loaded || this.workspaces.list.some((w) => w.id === ws)
 		});
 		// The answers are kept on the device for the user (#485): a start plans Study all without asking first.
-		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now, kept: keptEligibility(local, () => this.#user) });
+		this.eligibility = new EligibilityIndex({
+			fetch: (ids) => fetchEligibility(api, ids),
+			now,
+			kept: keptEligibility(local, () => this.#user)
+		});
 		this.recordings = new KeptRecordings({ indexedDB: deps.indexedDB ?? null, local, user: () => this.#user });
 		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
 			clips: this.caches.clips,
-			notify: (device) => this.notices.show(t(device ? 'common.audio.aiVoiceUnavailableDevice' : 'common.audio.aiVoiceUnavailable'))
+			notify: (device) =>
+				this.notices.show(
+					t(device ? 'common.audio.aiVoiceUnavailableDevice' : 'common.audio.aiVoiceUnavailable')
+				)
 		});
 		this.naturalVoice = new NaturalVoice({
 			settings: () => this.workspaces.current?.settings,

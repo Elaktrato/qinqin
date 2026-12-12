@@ -133,7 +133,8 @@ export function watchSpeech(page: Page): SpeechTraffic {
 	const traffic: SpeechTraffic = { posts: [], clips: [] };
 	page.on('request', (r: Request) => {
 		const path = new URL(r.url()).pathname;
-		if (r.method() === 'POST' && path === '/api/speech') traffic.posts.push((r.postDataJSON() ?? {}) as Record<string, unknown>);
+		if (r.method() === 'POST' && path === '/api/speech')
+			traffic.posts.push((r.postDataJSON() ?? {}) as Record<string, unknown>);
 		if (r.method() === 'GET' && /^\/api\/speech\/clips\/[0-9a-f]{64}\.wav$/.test(path)) traffic.clips.push(path);
 	});
 	return traffic;

@@ -37,7 +37,13 @@ const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const num = (v: unknown): number => (typeof v === 'number' ? v : Number.NaN);
 
 /** indexOf builds the index of one pack from its rows. */
-export function indexOf(packId: string, license: string, attribution: string, pictures: { concept: string; label: string; credit: string; svg: string }[], rows: MapRow[]): ImagesIndex {
+export function indexOf(
+	packId: string,
+	license: string,
+	attribution: string,
+	pictures: { concept: string; label: string; credit: string; svg: string }[],
+	rows: MapRow[]
+): ImagesIndex {
 	const index: ImagesIndex = { packId, license, attribution, pictures: new Map(), map: new Map() };
 	for (const p of pictures) index.pictures.set(p.concept, { label: p.label, credit: p.credit, svg: p.svg });
 	for (const r of rows) {
@@ -55,7 +61,9 @@ export function readImagesPackage(data: Uint8Array): ImagesIndex {
 	const db = openSqlite(data);
 	const source = db.rows('qq_sources')[0];
 	if (!source) throw new SqliteError('an images package without its source');
-	const pictures = db.rows('pictures').map((r) => ({ concept: str(r.concept), label: str(r.label), credit: str(r.credit), svg: str(r.svg) }));
+	const pictures = db
+		.rows('pictures')
+		.map((r) => ({ concept: str(r.concept), label: str(r.label), credit: str(r.credit), svg: str(r.svg) }));
 	const rows = db.rows('map').map((r) => ({
 		language: str(r.language),
 		target: str(r.target),

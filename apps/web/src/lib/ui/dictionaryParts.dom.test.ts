@@ -70,7 +70,15 @@ describe('PartsTree', () => {
 			root: '故',
 			label: 'Parts of 故',
 			parts: [
-				{ glyph: '古', meaning: 'old', href: '/entry/3', parts: [{ glyph: '十', href: '/entry/4' }, { glyph: '口', meaning: 'mouth' }] },
+				{
+					glyph: '古',
+					meaning: 'old',
+					href: '/entry/3',
+					parts: [
+						{ glyph: '十', href: '/entry/4' },
+						{ glyph: '口', meaning: 'mouth' }
+					]
+				},
 				{ glyph: '攵', meaning: 'tap', href: '/search/parts?p=攵' }
 			]
 		});
@@ -116,7 +124,14 @@ describe('MeterRow', () => {
 	});
 
 	it('with href it is a link (a word that carries the character)', () => {
-		render(MeterRow, { label: '故乡', value: 88, stage: 'mature', valueText: '88% · Mature', href: '/entry/1', lang: 'zh-Hans' });
+		render(MeterRow, {
+			label: '故乡',
+			value: 88,
+			stage: 'mature',
+			valueText: '88% · Mature',
+			href: '/entry/1',
+			lang: 'zh-Hans'
+		});
 		expect(screen.getByRole('link').getAttribute('href')).toBe('/entry/1');
 	});
 });
@@ -148,7 +163,9 @@ describe('CheckRow', () => {
 		});
 		const box = screen.getByRole('checkbox', { name: '讨价还价' });
 		expect(box.getAttribute('aria-checked') ?? String((box as HTMLInputElement).checked)).toBe('false');
-		const described = (box.getAttribute('aria-describedby') ?? '').split(' ').map((id) => container.querySelector(`[id="${id}"]`)?.textContent);
+		const described = (box.getAttribute('aria-describedby') ?? '')
+			.split(' ')
+			.map((id) => container.querySelector(`[id="${id}"]`)?.textContent);
 		expect(described).toEqual(['to haggle', 'reader · ×3', 'No card']);
 		expect(container.querySelector('.label')?.getAttribute('lang')).toBe('zh-Hans');
 		expect(container.querySelector('.value')?.classList.contains('accent')).toBe(true);

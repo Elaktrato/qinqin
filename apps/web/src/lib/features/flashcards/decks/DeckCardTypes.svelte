@@ -40,7 +40,10 @@
 		const ws = workspaceId;
 		if (saving || ws === null) return;
 		// The stored order, the newly ticked kind last.
-		const next = [...shown.filter((k) => values.includes(k)), ...(values.filter((v) => !shown.includes(v as OptInKind)) as OptInKind[])];
+		const next = [
+			...shown.filter((k) => values.includes(k)),
+			...(values.filter((v) => !shown.includes(v as OptInKind)) as OptInKind[])
+		];
 		saving = true;
 		error = '';
 		pending = cleanCardTypes(next);

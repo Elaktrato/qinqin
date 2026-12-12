@@ -80,7 +80,13 @@
 {#if picture}
 	<div class="picture" style:--picture-size={`${size}rem`}>
 		<figure data-testid="entry-picture">
-			<div class="art" role="img" aria-label={picture.label} lang={glossLang(undefined)} use:draw={themeSvg(picture.svg)}></div>
+			<div
+				class="art"
+				role="img"
+				aria-label={picture.label}
+				lang={glossLang(undefined)}
+				use:draw={themeSvg(picture.svg)}
+			></div>
 			<figcaption>{pictureCreditLine(picture)}</figcaption>
 		</figure>
 		{#if reporting === 'closed'}
@@ -89,9 +95,17 @@
 			<div class="ask" role="group" aria-label={t('entry.picture.reportQuestion')}>
 				<p>{t('entry.picture.reportQuestion')}</p>
 				{#each PICTURE_REPORT_REASONS as reason (reason)}
-					<Button disabled={reporting === 'sending'} onclick={() => report(reason)}>{t(REASON_KEYS[reason])}</Button>
+					<Button disabled={reporting === 'sending'} onclick={() => report(reason)}>
+						{t(REASON_KEYS[reason])}
+					</Button>
 				{/each}
-				<Button variant="plain" disabled={reporting === 'sending'} onclick={() => ((reporting = 'closed'), (reportError = ''))}>{t('common.action.cancel')}</Button>
+				<Button
+					variant="plain"
+					disabled={reporting === 'sending'}
+					onclick={() => ((reporting = 'closed'), (reportError = ''))}
+				>
+					{t('common.action.cancel')}
+				</Button>
 				{#if reportError}<p class="error" role="alert">{reportError}</p>{/if}
 			</div>
 		{/if}

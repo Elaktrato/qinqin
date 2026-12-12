@@ -2,7 +2,15 @@
 // DevTools Input domain (mouse, keys, IME composition) and through Android itself (adb touch), the touch calibration
 // that maps CSS pixels to screen pixels, and a collector for uncaught errors. No Playwright.
 import { adb, dismissAnr, sleep, waitFor } from './lib.mjs';
-import { SAMPLE, SETTLE_INTERVAL, SETTLE_MAX, clickFailure, describeElement, focusFailure, readyToClick } from './settle.mjs';
+import {
+	SAMPLE,
+	SETTLE_INTERVAL,
+	SETTLE_MAX,
+	clickFailure,
+	describeElement,
+	focusFailure,
+	readyToClick
+} from './settle.mjs';
 
 const J = (s) => JSON.stringify(s);
 
@@ -16,7 +24,8 @@ export const NAV = "[...document.querySelectorAll('nav[aria-label=Main]')].find(
 export const barLink = (label) => find.named(label, 'nav[aria-label=Main] a');
 
 /** The logo in the top bar: it goes Home (Home is not in the bar since #356). */
-export const LOGO = "[...document.querySelectorAll('header a[href=\"/\"], [role=banner] a[href=\"/\"]')].find((x) => x.getClientRects().length > 0)";
+export const LOGO =
+	'[...document.querySelectorAll(\'header a[href="/"], [role=banner] a[href="/"]\')].find((x) => x.getClientRects().length > 0)';
 
 /** The workspace sheet's row for `label` (the flag in the top bar opens it on a phone, #356). */
 export const workspaceRow = (label) => find.named(label, '[role=dialog] button, dialog[open] button');
@@ -26,7 +35,10 @@ export const bodyText = (cdp) => cdp.eval('document.body ? document.body.innerTe
 /** JS expressions (strings) that evaluate to an element or null; the visible one whose name starts with `label`. */
 export const find = {
 	/** A button, link or role=button/link/menuitem/tab by accessible name (aria-label, else text), prefix match. */
-	named: (label, scope = 'button, a, [role=button], [role=link], [role=menuitem], [role=menuitemradio], [role=tab], summary') =>
+	named: (
+		label,
+		scope = 'button, a, [role=button], [role=link], [role=menuitem], [role=menuitemradio], [role=tab], summary'
+	) =>
 		`[...document.querySelectorAll(${J(scope)})].find((x) => ((x.getAttribute('aria-label') || x.textContent || '').trim().startsWith(${J(label)})) && !x.disabled && x.getAttribute('aria-disabled') !== 'true' && x.getClientRects().length > 0)`,
 	/** The first visible match of a CSS selector. */
 	css: (sel) => `[...document.querySelectorAll(${J(sel)})].find((x) => x.getClientRects().length > 0)`,
@@ -63,8 +75,22 @@ export async function click(cdp, finder, { timeout = 15_000 } = {}) {
 			const x = s.box.x + s.box.w / 2;
 			const y = s.box.y + s.box.h / 2;
 			await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
-			await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
-			await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount: 1 });
+			await cdp.send('Input.dispatchMouseEvent', {
+				type: 'mousePressed',
+				x,
+				y,
+				button: 'left',
+				buttons: 1,
+				clickCount: 1
+			});
+			await cdp.send('Input.dispatchMouseEvent', {
+				type: 'mouseReleased',
+				x,
+				y,
+				button: 'left',
+				buttons: 0,
+				clickCount: 1
+			});
 			return s;
 		}
 		if (Date.now() > until) throw new Error(clickFailure(what, s, timeout, failed?.message));
@@ -82,15 +108,24 @@ export const clickNamed = (cdp, label, opts) => click(cdp, find.named(label), op
 export async function focusField(cdp, finder, { timeout = 5000 } = {}) {
 	const clicked = await click(cdp, finder);
 	try {
-		return await waitFor('the field to be focused', () => cdp.eval(`(() => { const el = ${finder}; return !!el && document.activeElement === el; })()`), { timeout, interval: 100 });
+		return await waitFor(
+			'the field to be focused',
+			() => cdp.eval(`(() => { const el = ${finder}; return !!el && document.activeElement === el; })()`),
+			{ timeout, interval: 100 }
+		);
 	} catch (err) {
 		let state;
 		try {
-			state = await cdp.eval(`({ target: (${describeElement})(${finder}), active: (${describeElement})(document.activeElement), hasFocus: document.hasFocus(), now: ${SAMPLE(finder)} })`);
+			state = await cdp.eval(
+				`({ target: (${describeElement})(${finder}), active: (${describeElement})(document.activeElement), hasFocus: document.hasFocus(), now: ${SAMPLE(finder)} })`
+			);
 		} catch (inner) {
 			state = { active: `unknown (${inner.message})` };
 		}
-		const what = state.target && state.target !== 'nothing' ? `the field ${state.target}` : `the field ${finder.slice(0, 90)}`;
+		const what =
+			state.target && state.target !== 'nothing'
+				? `the field ${state.target}`
+				: `the field ${finder.slice(0, 90)}`;
 		throw new Error(focusFailure(what, { clicked, ...state }, timeout), { cause: err });
 	}
 }
@@ -106,8 +141,18 @@ const KEYS = {
 /** press: a key down and up through the DevTools Input domain. `vk: 229` imitates a soft keyboard's "Process" key. */
 export async function press(cdp, key, { vk, modifiers = 0 } = {}) {
 	const k = KEYS[key] || { vk: key.toUpperCase().charCodeAt(0), text: key, code: `Key${key.toUpperCase()}` };
-	const common = { key: vk === 229 ? 'Process' : key, code: k.code, windowsVirtualKeyCode: vk ?? k.vk, nativeVirtualKeyCode: vk ?? k.vk, modifiers };
-	await cdp.send('Input.dispatchKeyEvent', { type: k.text && vk !== 229 ? 'keyDown' : 'rawKeyDown', ...common, ...(k.text && vk !== 229 ? { text: k.text } : {}) });
+	const common = {
+		key: vk === 229 ? 'Process' : key,
+		code: k.code,
+		windowsVirtualKeyCode: vk ?? k.vk,
+		nativeVirtualKeyCode: vk ?? k.vk,
+		modifiers
+	};
+	await cdp.send('Input.dispatchKeyEvent', {
+		type: k.text && vk !== 229 ? 'keyDown' : 'rawKeyDown',
+		...common,
+		...(k.text && vk !== 229 ? { text: k.text } : {})
+	});
 	await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...common });
 }
 
@@ -115,7 +160,8 @@ export async function press(cdp, key, { vk, modifiers = 0 } = {}) {
 export const typeText = (cdp, text) => cdp.send('Input.insertText', { text });
 
 /** compose: the IME's pre-edit string (underlined text) in the focused element; compositionstart/update fire. */
-export const compose = (cdp, text) => cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length });
+export const compose = (cdp, text) =>
+	cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length });
 
 /** commit: ends the composition with `text` (compositionend + input), as choosing a candidate does. */
 export const commit = (cdp, text) => cdp.send('Input.insertText', { text });
@@ -141,7 +187,9 @@ export const waitText = (cdp, re, { timeout = 20_000 } = {}) =>
 /** collectErrors: uncaught exceptions and console.error calls of the page, from now on. */
 export async function collectErrors(cdp) {
 	const list = [];
-	cdp.on('Runtime.exceptionThrown', (p) => list.push(`exception: ${p.exceptionDetails?.exception?.description || p.exceptionDetails?.text}`));
+	cdp.on('Runtime.exceptionThrown', (p) =>
+		list.push(`exception: ${p.exceptionDetails?.exception?.description || p.exceptionDetails?.text}`)
+	);
 	cdp.on('Runtime.consoleAPICalled', (p) => {
 		if (p.type !== 'error') return;
 		const text = (p.args || []).map((a) => a.value ?? a.description ?? '').join(' ');
@@ -170,11 +218,19 @@ export async function calibrate(cdp) {
 		})()`);
 		await sleep(500);
 		adb(['shell', 'input', 'tap', '300', '900']);
-		c = await waitFor('the calibration tap', () => cdp.eval('window.__cal'), { timeout: 5_000, interval: 200 }).catch(() => null);
+		c = await waitFor('the calibration tap', () => cdp.eval('window.__cal'), {
+			timeout: 5_000,
+			interval: 200
+		}).catch(() => null);
 	}
 	await cdp.eval('document.getElementById("__cal")?.remove()');
 	if (!c) throw new Error('the calibration tap never reached the page (a system dialog in front?)');
-	return { dpr: c.dpr, ox: Math.round(300 - c.x * c.dpr), oy: Math.round(900 - c.y * c.dpr), size: await cdp.eval('({ w: innerWidth, h: innerHeight, sw: screen.width, sh: screen.height })') };
+	return {
+		dpr: c.dpr,
+		ox: Math.round(300 - c.x * c.dpr),
+		oy: Math.round(900 - c.y * c.dpr),
+		size: await cdp.eval('({ w: innerWidth, h: innerHeight, sw: screen.width, sh: screen.height })')
+	};
 }
 
 /** toScreen: CSS px (viewport) to screen px. */
@@ -192,7 +248,9 @@ export function swipe(cal, from, to, ms = 300) {
 export function stroke(cal, points) {
 	dismissAnr();
 	const pts = points.map((p) => toScreen(cal, p.x, p.y));
-	const cmd = pts.map(([x, y], i) => `input motionevent ${i === 0 ? 'DOWN' : i === pts.length - 1 ? 'UP' : 'MOVE'} ${x} ${y}`).join('; ');
+	const cmd = pts
+		.map(([x, y], i) => `input motionevent ${i === 0 ? 'DOWN' : i === pts.length - 1 ? 'UP' : 'MOVE'} ${x} ${y}`)
+		.join('; ');
 	adb(['shell', cmd]);
 }
 

@@ -5,7 +5,14 @@
 // AI voice first, the natural voice behind it and the device voice last (audio/ai-voice.json `order`). Read aloud does
 // not care which one speaks.
 // Single words and recordings stay with the shared player (player.ts).
-import { nativeSpeech, openVoiceSettings, probeVoice, SPEECH_RATE, type NativeSpeech, type VoiceState } from '../native/speech';
+import {
+	nativeSpeech,
+	openVoiceSettings,
+	probeVoice,
+	SPEECH_RATE,
+	type NativeSpeech,
+	type VoiceState
+} from '../native/speech';
 import type { AiSpeech } from './aiVoice.svelte';
 import { NATURAL_VOICE_WAIT_MS, type NaturalSpeech } from './naturalVoice.svelte';
 import { aiClip, deviceVoiceFor, naturalClip, type Player } from './player';
@@ -113,7 +120,10 @@ export function deviceVoice(deps: DeviceVoiceDeps = {}): VoiceSource {
 					);
 					return;
 				}
-				const voice = synth && typeof SpeechSynthesisUtterance !== 'undefined' ? deviceVoiceFor(lang, synth.getVoices()) : null;
+				const voice =
+					synth && typeof SpeechSynthesisUtterance !== 'undefined'
+						? deviceVoiceFor(lang, synth.getVoices())
+						: null;
 				if (!synth || !voice) return end('failed');
 				const u = new SpeechSynthesisUtterance(text);
 				u.voice = voice;
@@ -208,7 +218,11 @@ export interface NaturalReader extends NaturalSpeech {
  * device voice. Requests run one after the other (the server has one speech call in flight per learner): prepare
  * queues the next sentence behind the current one. `wait` is a test seam (default the 4 s).
  */
-export function naturalVoiceSource(natural: NaturalReader, player: Player, wait: number = NATURAL_VOICE_WAIT_MS): VoiceSource {
+export function naturalVoiceSource(
+	natural: NaturalReader,
+	player: Player,
+	wait: number = NATURAL_VOICE_WAIT_MS
+): VoiceSource {
 	let mine: object | null = null;
 	let queue: Promise<unknown> = Promise.resolve();
 	const fetchClip = (text: string, sentenceLang: string): Promise<string | null> => {

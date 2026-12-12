@@ -25,7 +25,8 @@ function setup(over: Partial<StudyCacheDeps> = {}) {
 	let epoch = 0;
 	const rounds: { workspaceId: number; full: boolean }[] = [];
 	const cache = new StudyCache({
-		pull: (workspaceId, since) => pullStudyRound(async (path) => (await server.fetch(path)).json(), workspaceId, since),
+		pull: (workspaceId, since) =>
+			pullStudyRound(async (path) => (await server.fetch(path)).json(), workspaceId, since),
 		now: () => clock.now,
 		epoch: () => epoch,
 		setTimer: (fn, ms) => {
@@ -67,7 +68,10 @@ describe('StudyCache: rounds', () => {
 		s.server.putTyped('cards', cardAt('a', 1, '2026-01-01T00:00:00Z'));
 		s.server.putTyped('cards', cardAt('b', 2, '2026-01-01T00:00:00Z'));
 		s.server.putTyped('cards', cardAt('gone', 3, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z'));
-		s.server.putTyped('decks', { ...deckRow({ id: 'd', name: 'D', createdAt: '2026-01-01T00:00:00Z' }), ...meta('2026-01-01T00:00:00Z') });
+		s.server.putTyped('decks', {
+			...deckRow({ id: 'd', name: 'D', createdAt: '2026-01-01T00:00:00Z' }),
+			...meta('2026-01-01T00:00:00Z')
+		});
 	});
 
 	it('loads a workspace with one full round, tombstones in the snapshot only', async () => {
@@ -92,7 +96,10 @@ describe('StudyCache: rounds', () => {
 		await s.cache.view(WS);
 		await s.advance(9_000);
 		s.server.putTyped('cards', cardAt('c', 4, new Date(s.clock.now - 2_000).toISOString()));
-		s.server.putTyped('cards', cardAt('a', 1, new Date(s.clock.now - 2_000).toISOString(), new Date(s.clock.now - 2_000).toISOString()));
+		s.server.putTyped(
+			'cards',
+			cardAt('a', 1, new Date(s.clock.now - 2_000).toISOString(), new Date(s.clock.now - 2_000).toISOString())
+		);
 		s.server.resetCounts();
 		const view = await s.cache.view(WS, { current: true });
 		expect(s.server.counts.pullPages).toBe(1);
@@ -178,7 +185,9 @@ describe('StudyCache: writes in place', () => {
 		await s.cache.view(WS);
 		const changed: number[] = [];
 		s.cache.onChange((ws) => changed.push(ws));
-		s.cache.applyTyped(WS, 'cards', [{ ...cardRow(build.card({ id: 'a', entryId: 1, deckIds: ['x'] })), ...meta('2026-02-01T10:00:00.500Z') }]);
+		s.cache.applyTyped(WS, 'cards', [
+			{ ...cardRow(build.card({ id: 'a', entryId: 1, deckIds: ['x'] })), ...meta('2026-02-01T10:00:00.500Z') }
+		]);
 		expect(changed).toEqual([WS]);
 		expect((await s.cache.view(WS)).data.cards[0].deckIds).toEqual(['x']);
 		expect(s.server.counts.pullPages).toBe(1);
@@ -200,7 +209,11 @@ describe('StudyCache: writes in place', () => {
 		let gated = false;
 		const cache = new StudyCache({
 			pull: async (workspaceId, since) => {
-				const round = await pullStudyRound(async (path) => (await s.server.fetch(path)).json(), workspaceId, since);
+				const round = await pullStudyRound(
+					async (path) => (await s.server.fetch(path)).json(),
+					workspaceId,
+					since
+				);
 				if (gated) await gate;
 				return round;
 			},
@@ -225,7 +238,22 @@ describe('StudyCache: writes in place', () => {
 		const changed: number[] = [];
 		s.cache.onChange((ws) => changed.push(ws));
 		s.cache.applyKeyed(null, [
-			{ key: 'vacation:v1', workspaceId: null, data: { version: 1, id: 'v1', start: '2026-02-01', end: '2026-02-03', scope: 'all', createdDay: '2026-02-01', createdAt: '2026-02-01T10:00:00Z' }, version: 1, updatedAt: '2026-02-01T10:00:00Z', deletedAt: null }
+			{
+				key: 'vacation:v1',
+				workspaceId: null,
+				data: {
+					version: 1,
+					id: 'v1',
+					start: '2026-02-01',
+					end: '2026-02-03',
+					scope: 'all',
+					createdDay: '2026-02-01',
+					createdAt: '2026-02-01T10:00:00Z'
+				},
+				version: 1,
+				updatedAt: '2026-02-01T10:00:00Z',
+				deletedAt: null
+			}
 		]);
 		expect(changed).toEqual([0]);
 		expect((await s.cache.view(WS)).data.vacations).toHaveLength(1);
@@ -340,7 +368,11 @@ describe('StudyCache: readers joining a round (review fixes)', () => {
 		const kinds: boolean[] = [];
 		const cache = new StudyCache({
 			pull: async (workspaceId, since) => {
-				const round = await pullStudyRound(async (path) => (await server.fetch(path)).json(), workspaceId, since);
+				const round = await pullStudyRound(
+					async (path) => (await server.fetch(path)).json(),
+					workspaceId,
+					since
+				);
 				if (gate !== null) await gate;
 				return round;
 			},
@@ -431,7 +463,11 @@ describe('StudyCache: change detection (review fixes)', () => {
 		const gate = new Promise<void>((resolve) => (release = resolve));
 		const cache = new StudyCache({
 			pull: async (workspaceId, since) => {
-				const round = await pullStudyRound(async (path) => (await s.server.fetch(path)).json(), workspaceId, since);
+				const round = await pullStudyRound(
+					async (path) => (await s.server.fetch(path)).json(),
+					workspaceId,
+					since
+				);
 				if (gated) await gate;
 				return round;
 			},
@@ -549,7 +585,13 @@ describe('StudyCache: the saved round first (#485)', () => {
 	 * server's full round as it is now: the worker's copy.
 	 */
 	function savedSetup(over: Partial<StudyCacheDeps> = {}) {
-		const state: { round: StudyRound | undefined; hold: Promise<void> | null; reads: number; home: boolean; fail: boolean } = {
+		const state: {
+			round: StudyRound | undefined;
+			hold: Promise<void> | null;
+			reads: number;
+			home: boolean;
+			fail: boolean;
+		} = {
 			round: undefined,
 			hold: null,
 			reads: 0,

@@ -10,7 +10,14 @@
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
 import { planningView, type StudyState } from '#lib/studycore/data.ts';
-import { DEFAULT_LEECH_POLICY, leechDue, markedLeech, pendingLeeches, type LeechPolicy, type LeechTarget } from '#lib/studycore/leech.ts';
+import {
+	DEFAULT_LEECH_POLICY,
+	leechDue,
+	markedLeech,
+	pendingLeeches,
+	type LeechPolicy,
+	type LeechTarget
+} from '#lib/studycore/leech.ts';
 import { extraOf, studyWrite, type StudyWrite } from '#lib/studycore/plan.ts';
 import { cardKey } from '#lib/studycore/reviewParse.ts';
 import { cardRow } from '#lib/studycore/rows.ts';
@@ -52,13 +59,18 @@ export async function markLeeches(
 	const lapsesOfKey = new Map<string, number>();
 	for (const target of targets) {
 		const card = byId.get(target.cardId);
-		if (card !== undefined) lapsesOfKey.set(keyOf(card), Math.max(target.lapses, lapsesOfKey.get(keyOf(card)) ?? 0));
+		if (card !== undefined)
+			lapsesOfKey.set(keyOf(card), Math.max(target.lapses, lapsesOfKey.get(keyOf(card)) ?? 0));
 	}
 	const planned: { row: StudyCard; write: StudyWrite }[] = [];
 	for (const row of cards) {
 		const lapses = lapsesOfKey.get(keyOf(row));
 		if (lapses === undefined || !leechDue(policy, row, lapses)) continue;
-		const write = studyWrite(snap, 'cards', cardRow(markedLeech(policy, row, lapses, at), extraOf(snap, 'cards', row.id)));
+		const write = studyWrite(
+			snap,
+			'cards',
+			cardRow(markedLeech(policy, row, lapses, at), extraOf(snap, 'cards', row.id))
+		);
 		if (write !== null) planned.push({ row, write });
 	}
 	if (planned.length === 0) return [];

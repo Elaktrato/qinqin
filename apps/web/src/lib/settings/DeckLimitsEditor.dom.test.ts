@@ -32,7 +32,9 @@ afterEach(() => cleanup());
 describe('DeckLimitsEditor', () => {
 	it('offers the workspace value and keeps it as the default choice (#360: an inline choice per limit)', async () => {
 		setup({ workspace: { new: 12 }, decks: {} });
-		expect((await screen.findByRole('radio', { name: 'Workspace (12)' })).getAttribute('aria-checked')).toBe('true');
+		expect((await screen.findByRole('radio', { name: 'Workspace (12)' })).getAttribute('aria-checked')).toBe(
+			'true'
+		);
 		expect(screen.getByRole('radio', { name: 'Workspace (200)' }).getAttribute('aria-checked')).toBe('true');
 		expect(screen.queryByRole('group', { name: 'New cards per day' })).toBeNull();
 	});
@@ -59,7 +61,9 @@ describe('DeckLimitsEditor', () => {
 	it('Own starts from the value that applies now', async () => {
 		setup({ workspace: { new: 12 }, decks: {} });
 		await fireEvent.click((await screen.findAllByRole('radio', { name: 'Own' }))[0]);
-		expect(screen.getByRole('group', { name: 'New cards per day' }).querySelector('output')?.textContent).toBe('12');
+		expect(screen.getByRole('group', { name: 'New cards per day' }).querySelector('output')?.textContent).toBe(
+			'12'
+		);
 	});
 
 	it('saves to the workspace its limits were loaded from, not one selected since (#174)', async () => {

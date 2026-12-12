@@ -89,16 +89,76 @@ export const SESSION_CONFIG_KEY = 'qinqin.study.session';
 
 /** Every card kind a session can include. */
 export const CARD_TYPES = [
-	{ id: 'vocab', get label() { return t('study.cardType.vocab'); }, available: true },
-	{ id: 'sentence', get label() { return t('study.cardType.sentence'); }, available: true },
-	{ id: 'writing', get label() { return t('study.cardType.writing'); }, available: true },
-	{ id: 'tone', get label() { return t('study.cardType.tone'); }, available: true },
-	{ id: 'reverse', get label() { return t('study.cardType.reverse'); }, available: true },
-	{ id: 'cloze', get label() { return t('study.cardType.cloze'); }, available: true },
-	{ id: 'read', get label() { return t('study.cardType.read'); }, available: true },
-	{ id: 'listening', get label() { return t('study.cardType.listening'); }, available: true },
-	{ id: 'dictation', get label() { return t('study.cardType.dictation'); }, available: true },
-	{ id: 'speaking', get label() { return t('study.cardType.speaking'); }, available: true }
+	{
+		id: 'vocab',
+		get label() {
+			return t('study.cardType.vocab');
+		},
+		available: true
+	},
+	{
+		id: 'sentence',
+		get label() {
+			return t('study.cardType.sentence');
+		},
+		available: true
+	},
+	{
+		id: 'writing',
+		get label() {
+			return t('study.cardType.writing');
+		},
+		available: true
+	},
+	{
+		id: 'tone',
+		get label() {
+			return t('study.cardType.tone');
+		},
+		available: true
+	},
+	{
+		id: 'reverse',
+		get label() {
+			return t('study.cardType.reverse');
+		},
+		available: true
+	},
+	{
+		id: 'cloze',
+		get label() {
+			return t('study.cardType.cloze');
+		},
+		available: true
+	},
+	{
+		id: 'read',
+		get label() {
+			return t('study.cardType.read');
+		},
+		available: true
+	},
+	{
+		id: 'listening',
+		get label() {
+			return t('study.cardType.listening');
+		},
+		available: true
+	},
+	{
+		id: 'dictation',
+		get label() {
+			return t('study.cardType.dictation');
+		},
+		available: true
+	},
+	{
+		id: 'speaking',
+		get label() {
+			return t('study.cardType.speaking');
+		},
+		available: true
+	}
 ] as const;
 
 /** The documented starting point: General deck, 20 new, 100 reviews. */
@@ -158,10 +218,7 @@ export function validateConfig(config: StudySessionConfig): string[] {
 		if (!isNonEmptyName(config.levelName)) {
 			errors.push(t('study.config.selectLevel'));
 		}
-	} else if (
-		config.mode === 'decks' &&
-		(!Array.isArray(config.deckIds) || config.deckIds.length === 0)
-	) {
+	} else if (config.mode === 'decks' && (!Array.isArray(config.deckIds) || config.deckIds.length === 0)) {
 		errors.push(t('study.config.selectDeck'));
 	}
 
@@ -209,8 +266,23 @@ function parseConfig(raw: string): StudySessionConfig | null {
 	}
 
 	if (!isRecord(parsed)) return null;
-	const { mode, schemeId, levelName, deckIds, newLimit, reviewLimit, cardTypes, newOrder, studyAll, seed, typeOrder, from, grammar, cardIds, practice } =
-		parsed;
+	const {
+		mode,
+		schemeId,
+		levelName,
+		deckIds,
+		newLimit,
+		reviewLimit,
+		cardTypes,
+		newOrder,
+		studyAll,
+		seed,
+		typeOrder,
+		from,
+		grammar,
+		cardIds,
+		practice
+	} = parsed;
 	if (!isStringArray(deckIds) || !isStringArray(cardTypes)) return null;
 	// A practice member that cannot be read drops the setup: it must never run as an ordinary session (#303).
 	const practiceConfig = practice === undefined ? null : parsePracticeConfig(practice);

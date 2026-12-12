@@ -18,7 +18,11 @@ function open(settings: Record<string, unknown> = {}, account = '') {
 	ctx = testContext({ user: { interfaceLanguage: account } });
 	const ws: Workspace = { id: 4, language: 'ja', name: '', settings, updatedAt: 't' };
 	updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
-	vi.spyOn(ctx.session.workspaces, 'setSettings').mockImplementation(async (id, patch) => ({ ...ws, id, settings: { ...settings, ...patch } }));
+	vi.spyOn(ctx.session.workspaces, 'setSettings').mockImplementation(async (id, patch) => ({
+		...ws,
+		id,
+		settings: { ...settings, ...patch }
+	}));
 	return render(WorkspaceLanguageSettings, { props: { label: 'Japanese' }, context: ctx.context });
 }
 
@@ -34,12 +38,16 @@ afterEach(() => {
 describe('Settings → Workspaces → Interface language (#297)', () => {
 	it('offers the account setting (named) and every catalogue by its own name', () => {
 		open();
-		expect([...select().options].map((o) => o.textContent?.trim())).toEqual(['Use my account setting (English)', 'English', 'Deutsch']);
+		expect([...select().options].map((o) => o.textContent?.trim())).toEqual([
+			'Use my account setting (English)',
+			'English',
+			'Deutsch'
+		]);
 		expect(select().value).toBe('');
 		expect(screen.getByText(/while you work in Japanese/)).toBeTruthy();
 	});
 
-	it('names the account setting\'s language', () => {
+	it("names the account setting's language", () => {
 		open({}, 'de');
 		expect(select().options[0].textContent?.trim()).toBe('Use my account setting (Deutsch)');
 	});
@@ -53,7 +61,9 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 		open();
 		await fireEvent.change(select(), { target: { value: 'de' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { interfaceLanguage: 'de' }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { interfaceLanguage: 'de' })
+		);
 		await waitFor(() => expect(localStorage.getItem('qq.interfaceLanguage.workspace.4')).toBe('de'));
 		expect(screen.queryByText(/This browser blocks site storage/)).toBeNull();
 	});
@@ -62,7 +72,9 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 		open({ interfaceLanguage: 'de' });
 		await fireEvent.change(select(), { target: { value: '' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { interfaceLanguage: null }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { interfaceLanguage: null })
+		);
 	});
 
 	it('a save the next start would not show (storage blocked) says so', async () => {

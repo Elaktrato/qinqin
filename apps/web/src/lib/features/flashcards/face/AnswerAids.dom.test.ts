@@ -7,7 +7,10 @@ import type { FlowItem } from '../session/cardFlow';
 import type { HintPlan } from './hints';
 
 const { entryPicture } = vi.hoisted(() => ({ entryPicture: vi.fn() }));
-vi.mock('#lib/api/images.ts', async (original) => ({ ...(await original<typeof import('#lib/api/images.ts')>()), entryPicture }));
+vi.mock('#lib/api/images.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/images.ts')>()),
+	entryPicture
+}));
 vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import VocabCard from '../cards/VocabCard.svelte';

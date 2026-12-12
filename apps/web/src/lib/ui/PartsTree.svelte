@@ -16,12 +16,20 @@
 
 {#snippet node(part: TreePart, level: number)}
 	{#if part.href}
-		<a class="node l{level}" href={part.href} aria-label={part.meaning ? `${part.glyph}, ${part.meaning}` : part.glyph}>
+		<a
+			class="node l{level}"
+			href={part.href}
+			aria-label={part.meaning ? `${part.glyph}, ${part.meaning}` : part.glyph}
+		>
 			<span class="glyph" {lang} aria-hidden="true">{part.glyph}</span>
 			{#if part.meaning}<span class="meaning" aria-hidden="true">{part.meaning}</span>{/if}
 		</a>
 	{:else}
-		<span class="node l{level}" role="img" aria-label={part.meaning ? `${part.glyph}, ${part.meaning}` : part.glyph}>
+		<span
+			class="node l{level}"
+			role="img"
+			aria-label={part.meaning ? `${part.glyph}, ${part.meaning}` : part.glyph}
+		>
 			<span class="glyph" {lang} aria-hidden="true">{part.glyph}</span>
 			{#if part.meaning}<span class="meaning" aria-hidden="true">{part.meaning}</span>{/if}
 		</span>

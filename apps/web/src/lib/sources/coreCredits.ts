@@ -32,80 +32,109 @@ function licenceText(name: string, path: string): { readonly label: string; path
 }
 
 export const coreCredits: SourceCredit[] = [
-	credit({
-		name: 'hanzi-writer',
-		url: 'https://github.com/chanind/hanzi-writer',
-		license: 'MIT',
-		attribution: 'Copyright (c) 2014 David Chanin',
-	}, { notice: 'sources.core.hanziWriter' }),
-	credit({
-		name: 'ts-fsrs',
-		url: 'https://github.com/open-spaced-repetition/ts-fsrs',
-		license: 'MIT',
-		attribution: 'Copyright (c) 2026 Open Spaced Repetition',
-	}, { notice: 'sources.core.tsFsrs' }),
+	credit(
+		{
+			name: 'hanzi-writer',
+			url: 'https://github.com/chanind/hanzi-writer',
+			license: 'MIT',
+			attribution: 'Copyright (c) 2014 David Chanin'
+		},
+		{ notice: 'sources.core.hanziWriter' }
+	),
+	credit(
+		{
+			name: 'ts-fsrs',
+			url: 'https://github.com/open-spaced-repetition/ts-fsrs',
+			license: 'MIT',
+			attribution: 'Copyright (c) 2026 Open Spaced Repetition'
+		},
+		{ notice: 'sources.core.tsFsrs' }
+	),
 	// The interface font (#97), bundled unmodified; its licence text ships
 	// at static/FIGTREE-OFL.TXT (upstream OFL.txt, byte for byte).
-	credit({
-		name: 'Figtree',
-		url: 'https://github.com/erikdkennedy/figtree',
-		license: 'OFL-1.1',
-		attribution: 'Copyright 2022 The Figtree Project Authors',
-		licenseTexts: [licenceText('OFL-1.1', '/FIGTREE-OFL.TXT')]
-	}, { notice: 'sources.core.figtree' }),
+	credit(
+		{
+			name: 'Figtree',
+			url: 'https://github.com/erikdkennedy/figtree',
+			license: 'OFL-1.1',
+			attribution: 'Copyright 2022 The Figtree Project Authors',
+			licenseTexts: [licenceText('OFL-1.1', '/FIGTREE-OFL.TXT')]
+		},
+		{ notice: 'sources.core.figtree' }
+	),
 	// The line icons (#98): Lucide shapes vendored as data
 	// (lib/ui/icons/lucide.ts); the package LICENSE ships at
 	// static/LUCIDE-LICENSE.TXT byte for byte (lib/ui/icons/lucide.test.ts).
-	credit({
-		name: 'Lucide',
-		url: 'https://lucide.dev',
-		license: 'ISC AND MIT',
-		attribution: 'Copyright (c) 2026 Lucide Icons and Contributors; Copyright (c) 2013-present Cole Bemis (Feather)',
-		licenseTexts: [licenceText('ISC AND MIT', '/LUCIDE-LICENSE.TXT')]
-	}, { notice: 'sources.core.lucide' }),
+	credit(
+		{
+			name: 'Lucide',
+			url: 'https://lucide.dev',
+			license: 'ISC AND MIT',
+			attribution:
+				'Copyright (c) 2026 Lucide Icons and Contributors; Copyright (c) 2013-present Cole Bemis (Feather)',
+			licenseTexts: [licenceText('ISC AND MIT', '/LUCIDE-LICENSE.TXT')]
+		},
+		{ notice: 'sources.core.lucide' }
+	),
 	// The compiled-in fallback palette (#108): qinqin Day and Night paint
 	// before the server's theme list arrives (lib/theme/fallback.ts). Its
 	// licence text ships at static/QINQIN-LICENSE.TXT, the house theme
 	// pack's LICENSE byte for byte (lib/theme/fallback.test.ts).
-	credit({
-		name: 'qinqin themes',
-		url: 'https://github.com/Elaktrato/qinqin',
-		license: 'CC BY 4.0',
-		attribution: 'qinqin contributors, CC BY 4.0',
-		licenseTexts: [licenceText('CC BY 4.0', '/QINQIN-LICENSE.TXT')]
-	}, { notice: 'sources.core.qinqinThemes' }),
+	credit(
+		{
+			name: 'qinqin themes',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY 4.0',
+			attribution: 'qinqin contributors, CC BY 4.0',
+			licenseTexts: [licenceText('CC BY 4.0', '/QINQIN-LICENSE.TXT')]
+		},
+		{ notice: 'sources.core.qinqinThemes' }
+	),
 	// The Starter words (#214, #275): built into the server (server/internal/starter/sets), written for the project
 	// under CC BY 4.0 (the licence text is the themes' one above); reviewed by agents acting as teachers, not yet by a person.
-	credit({
-		name: 'qinqin Starter words',
-		url: 'https://github.com/Elaktrato/qinqin',
-		license: 'CC BY 4.0',
-		attribution: 'qinqin contributors, CC BY 4.0'
-	}, { notice: 'sources.core.starterWords' }),
+	credit(
+		{
+			name: 'qinqin Starter words',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY 4.0',
+			attribution: 'qinqin contributors, CC BY 4.0'
+		},
+		{ notice: 'sources.core.starterWords' }
+	),
 	// The graded readers (#231): built into the server (server/internal/library/sources/graded/texts), written for
 	// the project under CC BY 4.0; reviewed by agents acting as teachers, not yet by a person.
-	credit({
-		name: 'qinqin graded readers',
-		url: 'https://github.com/Elaktrato/qinqin',
-		license: 'CC BY 4.0',
-		attribution: 'qinqin contributors, CC BY 4.0'
-	}, { notice: 'sources.core.gradedReaders' }),
+	credit(
+		{
+			name: 'qinqin graded readers',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY 4.0',
+			attribution: 'qinqin contributors, CC BY 4.0'
+		},
+		{ notice: 'sources.core.gradedReaders' }
+	),
 	// The topic labels of words (#220): built into the server (server/internal/topics/labels), written for the
 	// project and shared under CC BY-SA 4.0 (adapted from OpenMoji's groups, keyed to CC-CEDICT and JMdict); the
 	// licence name links to the legal code.
-	credit({
-		name: 'qinqin topic labels',
-		url: 'https://github.com/Elaktrato/qinqin',
-		license: 'CC BY-SA 4.0',
-		attribution: 'qinqin contributors, CC BY-SA 4.0; from CC-CEDICT, JMdict (EDRDG) and OpenMoji, each CC BY-SA 4.0'
-	}, { notice: 'sources.core.topicLabels' }),
-	credit({
-		name: 'uqr',
-		url: 'https://github.com/unjs/uqr',
-		license: 'MIT',
-		attribution: 'Copyright (c) Project Nayuki; Copyright (c) 2023 Anthony Fu',
-		licenseTexts: [licenceText('MIT', '/UQR-LICENSE.TXT')]
-	}, { notice: 'sources.core.uqr' }),
+	credit(
+		{
+			name: 'qinqin topic labels',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY-SA 4.0',
+			attribution:
+				'qinqin contributors, CC BY-SA 4.0; from CC-CEDICT, JMdict (EDRDG) and OpenMoji, each CC BY-SA 4.0'
+		},
+		{ notice: 'sources.core.topicLabels' }
+	),
+	credit(
+		{
+			name: 'uqr',
+			url: 'https://github.com/unjs/uqr',
+			license: 'MIT',
+			attribution: 'Copyright (c) Project Nayuki; Copyright (c) 2023 Anthony Fu',
+			licenseTexts: [licenceText('MIT', '/UQR-LICENSE.TXT')]
+		},
+		{ notice: 'sources.core.uqr' }
+	),
 	// The reader (a core feature since v0.4.0; these were its plugin credits,
 	// unchanged).
 	credit(
@@ -121,7 +150,10 @@ export const coreCredits: SourceCredit[] = [
 			name: 'opencc-js',
 			url: 'https://github.com/nk2028/opencc-js',
 			license: 'MIT AND Apache-2.0',
-			licenseTexts: [licenceText('MIT', '/OPENCC-JS-LICENSE.TXT'), licenceText('Apache-2.0', '/OPENCC-APACHE-2.0.TXT')]
+			licenseTexts: [
+				licenceText('MIT', '/OPENCC-JS-LICENSE.TXT'),
+				licenceText('Apache-2.0', '/OPENCC-APACHE-2.0.TXT')
+			]
 		},
 		{ notice: 'sources.core.opencc' }
 	)
@@ -135,51 +167,75 @@ export const coreCredits: SourceCredit[] = [
  * speech-engine/licences/ and speech-engine/THIRD-PARTY.md.
  */
 export const speechCredits: SourceCredit[] = [
-	credit({
-		name: 'Kokoro-82M',
-		url: 'https://huggingface.co/hexgrad/Kokoro-82M',
-		license: 'Apache-2.0',
-		attribution: 'hexgrad; ONNX conversion by onnx-community'
-	}, { notice: 'sources.speech.credit.kokoro' }),
-	credit({
-		name: 'misaki',
-		url: 'https://github.com/hexgrad/misaki',
-		license: 'Apache-2.0',
-		attribution: 'Copyright hexgrad'
-	}, { notice: 'sources.speech.credit.misaki' }),
-	credit({
-		name: 'PaddleSpeech',
-		url: 'https://github.com/PaddlePaddle/PaddleSpeech',
-		license: 'Apache-2.0',
-		attribution: 'Copyright (c) 2021 PaddlePaddle Authors'
-	}, { notice: 'sources.speech.credit.paddleSpeech' }),
-	credit({
-		name: 'cutlet',
-		url: 'https://github.com/polm/cutlet',
-		license: 'MIT',
-		attribution: "Copyright (c) 2020 Paul O'Leary McCann"
-	}, { notice: 'sources.speech.credit.cutlet' }),
-	credit({
-		name: 'jpreprocess',
-		url: 'https://github.com/jpreprocess/jpreprocess',
-		license: 'BSD-3-Clause',
-		attribution: 'Copyright (c) 2022 by JPreprocess Team'
-	}, { notice: 'sources.speech.credit.jpreprocess' }),
-	credit({
-		name: 'naist-jdic',
-		license: 'BSD-3-Clause',
-		attribution: 'Copyright (c) 2009, Nara Institute of Science and Technology, Japan'
-	}, { notice: 'sources.speech.credit.naistJdic' }),
-	credit({
-		name: 'ONNX Runtime',
-		url: 'https://github.com/microsoft/onnxruntime',
-		license: 'MIT',
-		attribution: 'Copyright (c) Microsoft Corporation'
-	}, { notice: 'sources.speech.credit.onnxRuntime' }),
-	credit({
-		name: 'ort',
-		url: 'https://github.com/pykeio/ort',
-		license: 'MIT OR Apache-2.0',
-		attribution: 'Copyright (c) 2023-2026 pyke.io'
-	}, { notice: 'sources.speech.credit.ort' })
+	credit(
+		{
+			name: 'Kokoro-82M',
+			url: 'https://huggingface.co/hexgrad/Kokoro-82M',
+			license: 'Apache-2.0',
+			attribution: 'hexgrad; ONNX conversion by onnx-community'
+		},
+		{ notice: 'sources.speech.credit.kokoro' }
+	),
+	credit(
+		{
+			name: 'misaki',
+			url: 'https://github.com/hexgrad/misaki',
+			license: 'Apache-2.0',
+			attribution: 'Copyright hexgrad'
+		},
+		{ notice: 'sources.speech.credit.misaki' }
+	),
+	credit(
+		{
+			name: 'PaddleSpeech',
+			url: 'https://github.com/PaddlePaddle/PaddleSpeech',
+			license: 'Apache-2.0',
+			attribution: 'Copyright (c) 2021 PaddlePaddle Authors'
+		},
+		{ notice: 'sources.speech.credit.paddleSpeech' }
+	),
+	credit(
+		{
+			name: 'cutlet',
+			url: 'https://github.com/polm/cutlet',
+			license: 'MIT',
+			attribution: "Copyright (c) 2020 Paul O'Leary McCann"
+		},
+		{ notice: 'sources.speech.credit.cutlet' }
+	),
+	credit(
+		{
+			name: 'jpreprocess',
+			url: 'https://github.com/jpreprocess/jpreprocess',
+			license: 'BSD-3-Clause',
+			attribution: 'Copyright (c) 2022 by JPreprocess Team'
+		},
+		{ notice: 'sources.speech.credit.jpreprocess' }
+	),
+	credit(
+		{
+			name: 'naist-jdic',
+			license: 'BSD-3-Clause',
+			attribution: 'Copyright (c) 2009, Nara Institute of Science and Technology, Japan'
+		},
+		{ notice: 'sources.speech.credit.naistJdic' }
+	),
+	credit(
+		{
+			name: 'ONNX Runtime',
+			url: 'https://github.com/microsoft/onnxruntime',
+			license: 'MIT',
+			attribution: 'Copyright (c) Microsoft Corporation'
+		},
+		{ notice: 'sources.speech.credit.onnxRuntime' }
+	),
+	credit(
+		{
+			name: 'ort',
+			url: 'https://github.com/pykeio/ort',
+			license: 'MIT OR Apache-2.0',
+			attribution: 'Copyright (c) 2023-2026 pyke.io'
+		},
+		{ notice: 'sources.speech.credit.ort' }
+	)
 ];

@@ -136,7 +136,18 @@ const RFC3339 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})
 
 const BODY_KEYS: Record<StudyCollection, { all: string[]; nullable: string[] }> = {
 	cards: {
-		all: ['id', 'kind', 'entryId', 'written', 'entryKind', 'sentenceId', 'skipKinds', 'deckIds', 'createdAt', 'extra'],
+		all: [
+			'id',
+			'kind',
+			'entryId',
+			'written',
+			'entryKind',
+			'sentenceId',
+			'skipKinds',
+			'deckIds',
+			'createdAt',
+			'extra'
+		],
 		nullable: ['written', 'entryKind', 'sentenceId']
 	},
 	decks: { all: ['id', 'name', 'createdAt', 'source', 'extra'], nullable: ['source'] },
@@ -260,7 +271,8 @@ function parseBody(c: StudyCollection, raw: Record<string, unknown>): Record<str
 	switch (c) {
 		case 'cards': {
 			const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt } = raw;
-			if (!isStr(id) || !CARD_KINDS.includes(kind as StudyCardKind) || !isId(entryId) || !isStr(createdAt)) return null;
+			if (!isStr(id) || !CARD_KINDS.includes(kind as StudyCardKind) || !isId(entryId) || !isStr(createdAt))
+				return null;
 			if (written !== null && !isStr(written)) return null;
 			if (entryKind !== null && entryKind !== 'character') return null;
 			if (sentenceId !== null && !isId(sentenceId)) return null;
@@ -268,8 +280,19 @@ function parseBody(c: StudyCollection, raw: Record<string, unknown>): Record<str
 			if (sentenceId === null && kind === 'read') return null;
 			const skips = inOrder(skipKinds, CARD_KINDS.slice(1));
 			if (skips === null || (skips.length > 0 && kind !== 'vocab')) return null;
-			if (!Array.isArray(deckIds) || !deckIds.every(isStr) || new Set(deckIds).size !== deckIds.length) return null;
-			return { id, kind, entryId, written, entryKind, sentenceId, skipKinds: skips, deckIds: [...deckIds], createdAt };
+			if (!Array.isArray(deckIds) || !deckIds.every(isStr) || new Set(deckIds).size !== deckIds.length)
+				return null;
+			return {
+				id,
+				kind,
+				entryId,
+				written,
+				entryKind,
+				sentenceId,
+				skipKinds: skips,
+				deckIds: [...deckIds],
+				createdAt
+			};
 		}
 		case 'decks': {
 			const { id, name, createdAt } = raw;
@@ -295,7 +318,8 @@ function parseBody(c: StudyCollection, raw: Record<string, unknown>): Record<str
 		case 'fsrsSets': {
 			const { id, w, createdAt, source, labelled, logLoss, baselineLogLoss } = raw;
 			if (!isStr(id) || !isStr(createdAt) || (source !== 'optimized' && source !== 'imported')) return null;
-			if (!Array.isArray(w) || w.length !== 21 || !w.every((x) => typeof x === 'number' && Number.isFinite(x))) return null;
+			if (!Array.isArray(w) || w.length !== 21 || !w.every((x) => typeof x === 'number' && Number.isFinite(x)))
+				return null;
 			if (!isNumOrNull(labelled) || !isNumOrNull(logLoss) || !isNumOrNull(baselineLogLoss)) return null;
 			return { id, w: [...w], createdAt, source, labelled, logLoss, baselineLogLoss };
 		}
@@ -325,7 +349,8 @@ export function parseRow(c: StudyCollection, raw: unknown): StudyRow | null {
 	}
 	const { workspaceId, version, updatedAt, deletedAt } = raw;
 	if (!isId(workspaceId) || !isTime(updatedAt)) return null;
-	if (version !== undefined && version !== null && !(typeof version === 'number' && Number.isInteger(version))) return null;
+	if (version !== undefined && version !== null && !(typeof version === 'number' && Number.isInteger(version)))
+		return null;
 	if (deletedAt !== undefined && deletedAt !== null && !isTime(deletedAt)) return null;
 	const body = parseBody(c, raw);
 	if (body === null) return null;
@@ -420,12 +445,20 @@ export function sameBody(a: StudyRowBody, b: StudyRowBody): boolean {
 
 /** cardOf: the study card of a row (optional members only when set). */
 export function cardOf(r: CardBody): StudyCard {
-	const card: StudyCard = { id: r.id, kind: r.kind, entryId: r.entryId, deckIds: [...r.deckIds], createdAt: r.createdAt };
+	const card: StudyCard = {
+		id: r.id,
+		kind: r.kind,
+		entryId: r.entryId,
+		deckIds: [...r.deckIds],
+		createdAt: r.createdAt
+	};
 	if (r.written !== null) card.written = r.written;
 	if (r.entryKind === 'character') card.entryKind = 'character';
 	if (r.sentenceId !== null) card.sentenceId = r.sentenceId;
 	if (r.kind === 'vocab') {
-		const known = r.skipKinds.filter((kind): kind is StudyCardKind => (CARD_KINDS as readonly string[]).includes(kind));
+		const known = r.skipKinds.filter((kind): kind is StudyCardKind =>
+			(CARD_KINDS as readonly string[]).includes(kind)
+		);
 		const kept = r.skipKinds.filter(isForeignKind);
 		if (known.length > 0) card.skipKinds = known;
 		// A newer client's kinds (contract 61): kept for the write back, never planned on.
@@ -498,7 +531,8 @@ function orderCard(card: StudyCard): StudyCard {
  */
 export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 	// A newer client's kinds go back after the known ones, unchanged (contract 61).
-	const skipKinds = c.kind === 'vocab' ? [...cleanSkipKinds(c.skipKinds ?? []), ...foreignKinds(c.keptSkipKinds ?? [])] : [];
+	const skipKinds =
+		c.kind === 'vocab' ? [...cleanSkipKinds(c.skipKinds ?? []), ...foreignKinds(c.keptSkipKinds ?? [])] : [];
 	const body: CardBody = {
 		id: c.id,
 		kind: c.kind,
@@ -513,7 +547,13 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 	};
 	const kept = leechMarkExtra(
 		resetExtra(
-			tagsExtra(buriedExtra(suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended), c.buried), c.tags),
+			tagsExtra(
+				buriedExtra(
+					suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended),
+					c.buried
+				),
+				c.tags
+			),
 			c.reset
 		),
 		c.leech
@@ -523,7 +563,12 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 }
 
 export function deckOf(r: DeckBody): Deck {
-	return { id: r.id, name: r.name, createdAt: r.createdAt, ...(r.source === null ? {} : { source: { ...r.source } }) };
+	return {
+		id: r.id,
+		name: r.name,
+		createdAt: r.createdAt,
+		...(r.source === null ? {} : { source: { ...r.source } })
+	};
 }
 
 export function deckRow(d: Deck, extra: Extra = {}): DeckBody {

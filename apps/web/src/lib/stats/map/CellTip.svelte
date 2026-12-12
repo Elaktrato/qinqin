@@ -62,9 +62,16 @@
 		<div class="top">
 			<span class="glyph" lang={studyLang(lang)}>{row.c}</span>
 			<span class="text">
-				{#if roman.text(row.r, lang)}<span class="reading" lang={readingLang(lang.startsWith('ja') ? 'kana' : 'pinyin', lang)}>{row.r}</span>{/if}
+				{#if roman.text(row.r, lang)}<span
+						class="reading"
+						lang={readingLang(lang.startsWith('ja') ? 'kana' : 'pinyin', lang)}
+					>
+						{row.r}
+					</span>{/if}
 				{#if row.m}<span class="gloss" lang={glossLang(undefined)}>{row.m}</span>{/if}
-				{#if row.v?.length}<span class="variants">{t('stats.map.alsoWritten', { variants: row.v.join(' ') })}</span>{/if}
+				{#if row.v?.length}<span class="variants">
+						{t('stats.map.alsoWritten', { variants: row.v.join(' ') })}
+					</span>{/if}
 			</span>
 		</div>
 		<div class="stage">

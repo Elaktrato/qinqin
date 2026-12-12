@@ -12,9 +12,7 @@ export function levelAttributionLine(
 	scheme: Pick<Scheme, 'attribution' | 'license'> | null | undefined
 ): string | null {
 	if (!scheme) return null;
-	const parts = [scheme.attribution, scheme.license]
-		.map((part) => (part ?? '').trim())
-		.filter((part) => part !== '');
+	const parts = [scheme.attribution, scheme.license].map((part) => (part ?? '').trim()).filter((part) => part !== '');
 	if (parts.length === 0) return null;
 	return `Levels: ${parts.join(' · ')}`;
 }

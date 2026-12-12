@@ -4,8 +4,21 @@
 	// learner's AI audio on the server with a button to clear it.
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { clearSpeech, getAiProviders, getAiStatus, getSpeechUsage, type ProviderInfo, type SpeechUsage } from '#lib/api/ai.ts';
-	import { AI_VOICE_SPEEDS, aiVoicePatch, aiVoiceSample, readAiVoice, type AiVoiceSettings } from '#lib/audio/aiVoice.ts';
+	import {
+		clearSpeech,
+		getAiProviders,
+		getAiStatus,
+		getSpeechUsage,
+		type ProviderInfo,
+		type SpeechUsage
+	} from '#lib/api/ai.ts';
+	import {
+		AI_VOICE_SPEEDS,
+		aiVoicePatch,
+		aiVoiceSample,
+		readAiVoice,
+		type AiVoiceSettings
+	} from '#lib/audio/aiVoice.ts';
 	import { aiClip } from '#lib/audio/player.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -44,7 +57,8 @@
 	const provider = $derived(providers.find((p) => p.id === shown.provider) ?? null);
 	const speech = $derived(provider?.speech ?? null);
 	const sample = $derived(aiVoiceSample(language));
-	const mb = (bytes: number) => formatNumber(bytes / 1_000_000, { maximumFractionDigits: bytes > 0 && bytes < 100_000 ? 2 : 1 });
+	const mb = (bytes: number) =>
+		formatNumber(bytes / 1_000_000, { maximumFractionDigits: bytes > 0 && bytes < 100_000 ? 2 : 1 });
 
 	onMount(async () => {
 		try {
@@ -148,7 +162,9 @@
 				label={t('settings.audio.ai.provider')}
 				value={shown.provider}
 				options={[
-					...(provider === null ? [{ value: shown.provider, label: t('settings.audio.ai.choose'), disabled: true }] : []),
+					...(provider === null
+						? [{ value: shown.provider, label: t('settings.audio.ai.choose'), disabled: true }]
+						: []),
 					...providers.map((p) => ({ value: p.id, label: p.name }))
 				]}
 				onchange={(event) => void change({ provider: event.currentTarget.value, model: '', voice: '' })}
@@ -171,11 +187,16 @@
 				<Select
 					label={t('settings.audio.ai.speed')}
 					value={String(shown.speed)}
-					options={AI_VOICE_SPEEDS.map((s) => ({ value: String(s), label: t('settings.audio.ai.speedValue', { speed: formatNumber(s) }) }))}
+					options={AI_VOICE_SPEEDS.map((s) => ({
+						value: String(s),
+						label: t('settings.audio.ai.speedValue', { speed: formatNumber(s) })
+					}))}
 					onchange={(event) => void change({ speed: Number(event.currentTarget.value) })}
 				/>
 				{#if sample}
-					<p><Button onclick={() => void listen()} disabled={busy}>{t('settings.audio.ai.listen')}</Button></p>
+					<p>
+						<Button onclick={() => void listen()} disabled={busy}>{t('settings.audio.ai.listen')}</Button>
+					</p>
 				{/if}
 				<p class="note">{t('settings.audio.ai.privacy', { provider: provider?.name ?? '' })}</p>
 			{/if}

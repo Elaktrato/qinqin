@@ -16,10 +16,47 @@ import DictionaryDetail from './DictionaryDetail.svelte';
 import DictionarySettings from './DictionarySettings.svelte';
 
 const dicts = [
-	{ id: 1, name: 'CC-CEDICT', version: '1', license: 'CC BY-SA 4.0', attribution: '', packId: 'cedict', language: 'zh', scope: 'server' },
-	{ id: 2, name: 'Notes v3', version: '1', license: '', attribution: '', packId: 'p-2', language: 'zh', scope: 'personal' },
-	{ id: 3, name: 'Cantonese', version: '1', license: '', attribution: '', packId: 'p-3', language: 'zh', scope: 'group', groupName: 'Book club' },
-	{ id: 9, name: 'JMdict', version: '1', license: '', attribution: '', packId: 'jmdict', language: 'ja', scope: 'server' }
+	{
+		id: 1,
+		name: 'CC-CEDICT',
+		version: '1',
+		license: 'CC BY-SA 4.0',
+		attribution: '',
+		packId: 'cedict',
+		language: 'zh',
+		scope: 'server'
+	},
+	{
+		id: 2,
+		name: 'Notes v3',
+		version: '1',
+		license: '',
+		attribution: '',
+		packId: 'p-2',
+		language: 'zh',
+		scope: 'personal'
+	},
+	{
+		id: 3,
+		name: 'Cantonese',
+		version: '1',
+		license: '',
+		attribution: '',
+		packId: 'p-3',
+		language: 'zh',
+		scope: 'group',
+		groupName: 'Book club'
+	},
+	{
+		id: 9,
+		name: 'JMdict',
+		version: '1',
+		license: '',
+		attribution: '',
+		packId: 'jmdict',
+		language: 'ja',
+		scope: 'server'
+	}
 ];
 
 let ctx: TestContext;
@@ -43,7 +80,10 @@ afterEach(() => {
 
 describe('the dictionary list (#397)', () => {
 	it('lists the workspace language’s dictionaries in the person’s order, with their own names and who has them', async () => {
-		workspaces({ id: 5, settings: { dictionaryOrder: [3], dictionaryNames: { '2': 'My notes' }, hiddenDictionaries: [1] } });
+		workspaces({
+			id: 5,
+			settings: { dictionaryOrder: [3], dictionaryNames: { '2': 'My notes' }, hiddenDictionaries: [1] }
+		});
 		render(DictionarySettings, { context: ctx.context });
 		const list = await screen.findByRole('list', { name: 'Your dictionaries in order' });
 		const rows = within(list).getAllByRole('link');

@@ -55,5 +55,7 @@ export function startChange(form: MaintenanceForm): MaintenanceChange {
 /** statusLine: one sentence about the state. */
 export function statusLine(m: AdminMaintenance): string {
 	if (!m.active) return t('admin.maintenance.statusOff');
-	return m.since === null ? t('admin.maintenance.statusOn') : t('admin.maintenance.statusOnSince', { time: formatDateTime(m.since) });
+	return m.since === null
+		? t('admin.maintenance.statusOn')
+		: t('admin.maintenance.statusOnSince', { time: formatDateTime(m.since) });
 }

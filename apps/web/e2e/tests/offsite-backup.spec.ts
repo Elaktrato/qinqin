@@ -35,12 +35,16 @@ test('an administrator backs up to the server directory and tests the restore', 
 
 	// Back up now: the page follows the run until it is done.
 	await page.getByRole('button', { name: msg('admin.offsite.run') }).click();
-	await expect(page.getByTestId('offsite-status').getByText(msgPattern('admin.offsite.status.lastSuccess'))).toBeVisible({ timeout: 60_000 });
+	await expect(
+		page.getByTestId('offsite-status').getByText(msgPattern('admin.offsite.status.lastSuccess'))
+	).toBeVisible({ timeout: 60_000 });
 
 	// The restore test with the passphrase.
 	await page.getByLabel(msg('admin.offsite.test.passphrase'), { exact: true }).fill(PASSPHRASE);
 	await page.getByRole('button', { name: msg('admin.offsite.test.start') }).click();
-	await expect(page.getByTestId('offsite-status').getByText(msgPattern('admin.offsite.status.testOk'))).toBeVisible({ timeout: 60_000 });
+	await expect(page.getByTestId('offsite-status').getByText(msgPattern('admin.offsite.status.testOk'))).toBeVisible({
+		timeout: 60_000
+	});
 	await expectNoSidewaysScroll(page, 'Settings → Admin → Backup with off-site backups');
 
 	const answer = await admin.get<Record<string, unknown>>('/api/admin/offsite-backup');
@@ -53,7 +57,10 @@ test('only administrators reach the off-site backup routes', async ({ learner, s
 		['GET', '/api/admin/offsite-backup'],
 		['POST', '/api/admin/offsite-backup/run']
 	]) {
-		const res = await fetch(`${server.url}${path}`, { method, headers: { Authorization: `Bearer ${learner.api.token}` } });
+		const res = await fetch(`${server.url}${path}`, {
+			method,
+			headers: { Authorization: `Bearer ${learner.api.token}` }
+		});
 		expect(res.status, `${method} ${path} as a learner`).toBe(403);
 		const anonymous = await fetch(`${server.url}${path}`, { method });
 		expect(anonymous.status, `${method} ${path} anonymous`).toBe(401);

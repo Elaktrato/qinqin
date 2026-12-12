@@ -10,15 +10,26 @@ describe('parseScriptsRoute', () => {
 
 	it('picks a named system and a practice round', () => {
 		expect(parseScriptsRoute('katakana', kana)).toEqual({ view: 'overview', system: 'katakana' });
-		expect(parseScriptsRoute('katakana/practice/recall', kana)).toEqual({ view: 'practice', system: 'katakana', mode: 'recall' });
-		expect(parseScriptsRoute('/katakana/practice/type/', kana)).toEqual({ view: 'practice', system: 'katakana', mode: 'type' });
+		expect(parseScriptsRoute('katakana/practice/recall', kana)).toEqual({
+			view: 'practice',
+			system: 'katakana',
+			mode: 'recall'
+		});
+		expect(parseScriptsRoute('/katakana/practice/type/', kana)).toEqual({
+			view: 'practice',
+			system: 'katakana',
+			mode: 'type'
+		});
 	});
 
 	it('falls back for a system the language does not have, a bad mode or a long path', () => {
 		expect(parseScriptsRoute('hangul', kana)).toEqual({ view: 'overview', system: 'hiragana' });
 		expect(parseScriptsRoute('hangul/practice/recall', kana)).toEqual({ view: 'overview', system: 'hiragana' });
 		expect(parseScriptsRoute('hiragana/practice/fly', kana)).toEqual({ view: 'overview', system: 'hiragana' });
-		expect(parseScriptsRoute('hiragana/practice/recall/extra', kana)).toEqual({ view: 'overview', system: 'hiragana' });
+		expect(parseScriptsRoute('hiragana/practice/recall/extra', kana)).toEqual({
+			view: 'overview',
+			system: 'hiragana'
+		});
 	});
 
 	it('the Hangul syllable builder is its own page; other systems have none (#360 HangulBuild board)', () => {

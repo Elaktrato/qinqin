@@ -28,7 +28,14 @@ describe('parseMaintenance (docs/contracts/maintenance/maintenance.json)', () =>
 		expect(parseMaintenance(fixture.refused.body.maintenance)).toEqual(fixture.refused.body.maintenance);
 	});
 	it('refuses what is not a status', () => {
-		for (const bad of [null, 'on', [], { active: 'yes' }, { active: true, message: 3 }, { active: true, message: '', until: 5 }]) {
+		for (const bad of [
+			null,
+			'on',
+			[],
+			{ active: 'yes' },
+			{ active: true, message: 3 },
+			{ active: true, message: '', until: 5 }
+		]) {
 			expect(parseMaintenance(bad)).toBeNull();
 		}
 	});

@@ -9,7 +9,13 @@ import { t } from '#lib/i18n/index.ts';
 import type { EntryBase, Scheme } from '#lib/api/types.ts';
 import { deckSessionItems, sessionCounts } from '../session/cardFlow';
 import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
-import { levelEntryCount, levelPlanCounts, levelTypeWarnings, levelUsable, type LevelUnit } from '../session/levelQueue';
+import {
+	levelEntryCount,
+	levelPlanCounts,
+	levelTypeWarnings,
+	levelUsable,
+	type LevelUnit
+} from '../session/levelQueue';
 import { limitsOf } from '#lib/studycore/limits.ts';
 import { cardsInDecks } from '#lib/studycore/readModel.ts';
 import { CARD_TYPES, type StudySessionMode } from '../session/session';
@@ -19,7 +25,14 @@ import { hasStrokeData } from '#lib/writing/strokeIndex.ts';
 import { writableChars } from '#lib/exercises/writing.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import type { StudyContext } from '#lib/studycore/studyContext.ts';
-import { OPT_IN_KINDS, OWN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
+import {
+	OPT_IN_KINDS,
+	OWN_KINDS,
+	type OptInKind,
+	type ReviewEvent,
+	type StudyCard,
+	type StudyCardKind
+} from '#lib/studycore/types.ts';
 
 /** The counts distinguish "none" from "some"; the session applies its own caps. */
 const COUNT_CAP = 999;
@@ -115,7 +128,18 @@ export interface SetupPlan {
 	levelSelected: boolean;
 }
 
-const NO_KINDS: Record<StudyCardKind, number> = { vocab: 0, sentence: 0, writing: 0, tone: 0, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0, speaking: 0 };
+const NO_KINDS: Record<StudyCardKind, number> = {
+	vocab: 0,
+	sentence: 0,
+	writing: 0,
+	tone: 0,
+	reverse: 0,
+	cloze: 0,
+	read: 0,
+	listening: 0,
+	dictation: 0,
+	speaking: 0
+};
 
 function isOptIn(kind: StudyCardKind): boolean {
 	return OPT_IN_KINDS.includes(kind as OptInKind);
@@ -124,7 +148,13 @@ function isOptIn(kind: StudyCardKind): boolean {
 function deckItems(
 	input: SetupPlanInput,
 	now: Date,
-	opts: { studyAll?: boolean; limits?: boolean; kinds?: readonly StudyCardKind[]; deckSettings?: Record<string, DeckSettings>; online?: boolean } = {}
+	opts: {
+		studyAll?: boolean;
+		limits?: boolean;
+		kinds?: readonly StudyCardKind[];
+		deckSettings?: Record<string, DeckSettings>;
+		online?: boolean;
+	} = {}
 ) {
 	const kinds = opts.kinds ?? input.kinds;
 	if (input.deckIds.length === 0 || kinds.length === 0) return [];
@@ -147,7 +177,11 @@ function deckItems(
 	});
 }
 
-function deckCounts(input: SetupPlanInput, now: Date, studyAll: boolean): { due: number; fresh: number; byKind: Record<StudyCardKind, number> } {
+function deckCounts(
+	input: SetupPlanInput,
+	now: Date,
+	studyAll: boolean
+): { due: number; fresh: number; byKind: Record<StudyCardKind, number> } {
 	return sessionCounts(deckItems(input, now, { studyAll }), input.reviews);
 }
 
@@ -158,7 +192,8 @@ function deckCounts(input: SetupPlanInput, now: Date, studyAll: boolean): { due:
 function offeredKinds(input: SetupPlanInput): StudyCardKind[] {
 	const own = profileOf(input.language).cardKinds;
 	if (input.mode === 'levels') return own.filter((kind) => !isOptIn(kind) && !isOwnKind(kind));
-	const enabled = input.optIns === 'any' ? new Set<OptInKind>(OPT_IN_KINDS) : enabledKinds(input.deckSettings, input.deckIds);
+	const enabled =
+		input.optIns === 'any' ? new Set<OptInKind>(OPT_IN_KINDS) : enabledKinds(input.deckSettings, input.deckIds);
 	const made = new Set(cardsInDecks(input.cards, input.deckIds).map((card) => card.kind));
 	return own.filter((kind) => (isOwnKind(kind) ? made.has(kind) : !isOptIn(kind) || enabled.has(kind as OptInKind)));
 }
@@ -211,10 +246,13 @@ function deckAvailability(
 	const counts: Partial<Record<StudyCardKind, number>> = {};
 	for (const kinds of passes) {
 		// Planned as online: offline, a companion type is not empty, only out of reach until the connection returns.
-		for (const item of deckItems(input, now, { studyAll: true, kinds, deckSettings, online: true })) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
+		for (const item of deckItems(input, now, { studyAll: true, kinds, deckSettings, online: true }))
+			counts[item.kind] = (counts[item.kind] ?? 0) + 1;
 	}
 	return {
-		hidden: offered.filter((kind) => counts[kind] === undefined).map((kind) => ({ kind, reason: deckHiddenReason(input, kind, selected) })),
+		hidden: offered
+			.filter((kind) => counts[kind] === undefined)
+			.map((kind) => ({ kind, reason: deckHiddenReason(input, kind, selected) })),
 		counts
 	};
 }
@@ -238,7 +276,14 @@ function levelAvailability(
 	return { hidden, counts };
 }
 
-function levelCounts(input: SetupPlanInput, unit: LevelUnit, kinds: StudyCardKind[], selected: boolean, now: Date, studyAll: boolean): Counts {
+function levelCounts(
+	input: SetupPlanInput,
+	unit: LevelUnit,
+	kinds: StudyCardKind[],
+	selected: boolean,
+	now: Date,
+	studyAll: boolean
+): Counts {
 	if (!selected || input.level.entries.length === 0 || !levelUsable(unit, kinds)) return { due: 0, fresh: 0 };
 	const counts = levelPlanCounts({
 		entries: input.level.entries,
@@ -251,14 +296,23 @@ function levelCounts(input: SetupPlanInput, unit: LevelUnit, kinds: StudyCardKin
 		ctx: input.ctx,
 		hasStrokes: hasStrokeData,
 		// A word buried by a reverse or cloze answer today is left out, as in the session.
-		excludeEntries: buriedLevelEntries(buriedNow({ cards: input.cards, reviews: input.reviews, now, studyDay: input.ctx.day }), input.cards),
+		excludeEntries: buriedLevelEntries(
+			buriedNow({ cards: input.cards, reviews: input.reviews, now, studyDay: input.ctx.day }),
+			input.cards
+		),
 		skip: input.skip,
 		...(studyAll ? { studyAll: true } : {})
 	});
 	return { due: counts.due, fresh: counts.fresh };
 }
 
-function levelGuidance(input: SetupPlanInput, unit: LevelUnit, kinds: StudyCardKind[], selected: boolean, counts: Counts): string {
+function levelGuidance(
+	input: SetupPlanInput,
+	unit: LevelUnit,
+	kinds: StudyCardKind[],
+	selected: boolean,
+	counts: Counts
+): string {
 	const level = input.level;
 	if (!level.schemesLoaded) return t('study.guide.loadingSchemes');
 	if (level.schemeError) return level.schemeError;
@@ -266,8 +320,10 @@ function levelGuidance(input: SetupPlanInput, unit: LevelUnit, kinds: StudyCardK
 	if (!selected) return t('study.guide.chooseLevel');
 	if (level.error) return level.error;
 	if (level.loading) return t('study.guide.loadingLevel');
-	if (level.entries.length === 0) return unit === 'character' ? t('study.guide.levelNoCharacters') : t('study.guide.levelNoWords');
-	if (!levelUsable(unit, kinds)) return unit === 'character' ? t('study.guide.characterKinds') : t('study.guide.vocabOnly');
+	if (level.entries.length === 0)
+		return unit === 'character' ? t('study.guide.levelNoCharacters') : t('study.guide.levelNoWords');
+	if (!levelUsable(unit, kinds))
+		return unit === 'character' ? t('study.guide.characterKinds') : t('study.guide.vocabOnly');
 	if (counts.due + counts.fresh === 0) {
 		if (unit === 'character' && !input.kinds.includes('vocab')) return t('study.guide.nothingToWrite');
 		return t('study.guide.levelDone');
@@ -314,7 +370,10 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 						? t('study.config.selectType')
 						: levelGuidance(input, unit, kinds, selected, counts);
 		const offered = offeredKinds(input);
-		const availability = input.status === 'ready' ? levelAvailability(input, unit, offered, selected, now) : { hidden: [], counts: {} };
+		const availability =
+			input.status === 'ready'
+				? levelAvailability(input, unit, offered, selected, now)
+				: { hidden: [], counts: {} };
 		const hidden = availability.hidden;
 		return {
 			counts,
@@ -349,10 +408,19 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 		selectedCards.length === 0
 			? []
 			: input.kinds
-					.filter((kind) => (!isOwnKind(kind) || offered.includes(kind)) && plan.byKind[kind] === 0 && !hidden.some((h) => h.kind === kind))
+					.filter(
+						(kind) =>
+							(!isOwnKind(kind) || offered.includes(kind)) &&
+							plan.byKind[kind] === 0 &&
+							!hidden.some((h) => h.kind === kind)
+					)
 					// Offline, companions wait for the connection (showCompanionNote says so), they are not missing.
 					.filter((kind) => input.offline !== true || !COMPANION_KINDS.includes(kind))
-					.map((kind) => t('study.setup.nothingOfType', { type: CARD_TYPES.find((type) => type.id === kind)?.label ?? kind }));
+					.map((kind) =>
+						t('study.setup.nothingOfType', {
+							type: CARD_TYPES.find((type) => type.id === kind)?.label ?? kind
+						})
+					);
 	let guidance = '';
 	if (input.status === 'no-workspace') guidance = t('study.guide.noWorkspace');
 	else if (input.status === 'loading') guidance = t('study.guide.loading');
@@ -372,7 +440,14 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 		kindCounts: availability.counts,
 		byKind: plan.byKind,
 		companions:
-			plan.byKind.sentence + plan.byKind.writing + plan.byKind.tone + plan.byKind.reverse + plan.byKind.cloze + plan.byKind.listening + plan.byKind.dictation + plan.byKind.speaking,
+			plan.byKind.sentence +
+			plan.byKind.writing +
+			plan.byKind.tone +
+			plan.byKind.reverse +
+			plan.byKind.cloze +
+			plan.byKind.listening +
+			plan.byKind.dictation +
+			plan.byKind.speaking,
 		warnings,
 		guidance,
 		noDailyLimit:

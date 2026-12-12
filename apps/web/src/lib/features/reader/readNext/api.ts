@@ -56,18 +56,52 @@ function decodeCandidate(v: unknown): ReadNextCandidate {
 	switch (v.kind) {
 		case 'book': {
 			const b = v.book;
-			need(isObj(b) && isId(b.id) && isCount(b.chapter) && isId(b.chapters) && b.chapter < b.chapters && isStr(b.chapterTitle), 'book');
-			return { ...base, kind: 'book', book: { id: b.id, chapter: b.chapter, chapters: b.chapters, chapterTitle: b.chapterTitle } };
+			need(
+				isObj(b) &&
+					isId(b.id) &&
+					isCount(b.chapter) &&
+					isId(b.chapters) &&
+					b.chapter < b.chapters &&
+					isStr(b.chapterTitle),
+				'book'
+			);
+			return {
+				...base,
+				kind: 'book',
+				book: { id: b.id, chapter: b.chapter, chapters: b.chapters, chapterTitle: b.chapterTitle }
+			};
 		}
 		case 'graded': {
 			const g = v.graded;
-			need(isObj(g) && isStr(g.id) && isCount(g.level) && isStr(g.levelName) && (g.bookId === null || isId(g.bookId)), 'graded');
-			return { ...base, kind: 'graded', graded: { id: g.id, level: g.level, levelName: g.levelName, bookId: g.bookId as number | null } };
+			need(
+				isObj(g) &&
+					isStr(g.id) &&
+					isCount(g.level) &&
+					isStr(g.levelName) &&
+					(g.bookId === null || isId(g.bookId)),
+				'graded'
+			);
+			return {
+				...base,
+				kind: 'graded',
+				graded: { id: g.id, level: g.level, levelName: g.levelName, bookId: g.bookId as number | null }
+			};
 		}
 		case 'course': {
 			const c = v.course;
-			need(isObj(c) && isStr(c.id) && isStr(c.unit) && isObj(c.unitTitle) && Object.values(c.unitTitle).every(isStr), 'course');
-			return { ...base, kind: 'course', course: { id: c.id, unit: c.unit, unitTitle: { ...(c.unitTitle as Record<string, string>) } } };
+			need(
+				isObj(c) &&
+					isStr(c.id) &&
+					isStr(c.unit) &&
+					isObj(c.unitTitle) &&
+					Object.values(c.unitTitle).every(isStr),
+				'course'
+			);
+			return {
+				...base,
+				kind: 'course',
+				course: { id: c.id, unit: c.unit, unitTitle: { ...(c.unitTitle as Record<string, string>) } }
+			};
 		}
 		default:
 			throw new Error('read next: malformed answer (kind)');

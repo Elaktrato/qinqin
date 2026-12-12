@@ -5,10 +5,21 @@ import { ApiError } from '#lib/api/client.ts';
 import { inUseLines, languageRows, normalizeCode } from './languagesView';
 
 const lang = (code: string, kind: 'code' | 'data', installed = false): Language => ({
-	code, name: code, installed, kind
+	code,
+	name: code,
+	installed,
+	kind
 });
 const pack = (type: InstalledPack['type'], packId: string, language: string, name = ''): InstalledPack => ({
-	type, packId, name, version: '1', language, license: 'l', attribution: 'a', notice: '', updatedAt: 't'
+	type,
+	packId,
+	name,
+	version: '1',
+	language,
+	license: 'l',
+	attribution: 'a',
+	notice: '',
+	updatedAt: 't'
 });
 
 describe('languageRows', () => {
@@ -56,7 +67,18 @@ describe('inUseLines (#168 review)', () => {
 
 	it('says how many workspaces and packs still use the language, from the counts the server sends', () => {
 		expect(
-			inUseLines(inUse({ workspaces: 2, dictionaries: 1, levelLists: 0, frequencyPacks: 1, sentencePacks: 0, grammarPacks: 0, audioPacks: 0, legacySentences: 0 }))
+			inUseLines(
+				inUse({
+					workspaces: 2,
+					dictionaries: 1,
+					levelLists: 0,
+					frequencyPacks: 1,
+					sentencePacks: 0,
+					grammarPacks: 0,
+					audioPacks: 0,
+					legacySentences: 0
+				})
+			)
 		).toEqual(['2 workspaces', '2 installed packs']);
 		expect(inUseLines(inUse({ workspaces: 1, sentencePacks: 0 }))).toEqual(['1 workspace']);
 		expect(inUseLines(inUse({ workspaces: 0, audioPacks: 1 }))).toEqual(['1 installed pack']);
@@ -65,7 +87,9 @@ describe('inUseLines (#168 review)', () => {
 	it('is empty for anything else or counts it cannot read', () => {
 		expect(inUseLines(inUse('lots'))).toEqual([]);
 		expect(inUseLines(inUse({ workspaces: 'two' }))).toEqual([]);
-		expect(inUseLines(new ApiError(409, JSON.stringify({ error: 'conflict', message: 'x', usage: { workspaces: 1 } })))).toEqual([]);
+		expect(
+			inUseLines(new ApiError(409, JSON.stringify({ error: 'conflict', message: 'x', usage: { workspaces: 1 } })))
+		).toEqual([]);
 		expect(inUseLines(new Error('x'))).toEqual([]);
 	});
 });

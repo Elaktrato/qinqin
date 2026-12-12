@@ -13,7 +13,12 @@
 	import { kindLabel, noTargets } from './labels';
 	import { loadTargets, type TargetGroup } from './targets';
 
-	let { open = $bindable(false), groupId, groupName, onassigned }: { open?: boolean; groupId: number; groupName: string; onassigned: () => void } = $props();
+	let {
+		open = $bindable(false),
+		groupId,
+		groupName,
+		onassigned
+	}: { open?: boolean; groupId: number; groupName: string; onassigned: () => void } = $props();
 
 	const language = getLanguage();
 	let kind = $state<string>('deck');
@@ -38,9 +43,13 @@
 	});
 
 	const options = $derived(
-		(targets ?? []).flatMap((g) => g.options.map((o) => ({ value: o.value, label: o.label, sub: g.label || undefined })))
+		(targets ?? []).flatMap((g) =>
+			g.options.map((o) => ({ value: o.value, label: o.label, sub: g.label || undefined }))
+		)
 	);
-	const dueError = $derived(dueKind === 'date' && due !== '' && !validDueDate(due) ? t('groups.class.assign.dueInvalid') : '');
+	const dueError = $derived(
+		dueKind === 'date' && due !== '' && !validDueDate(due) ? t('groups.class.assign.dueInvalid') : ''
+	);
 	const ready = $derived(target !== '' && !busy && dueError === '' && !(dueKind === 'date' && due === ''));
 
 	async function assign(e: SubmitEvent): Promise<void> {
@@ -49,7 +58,12 @@
 		busy = true;
 		error = '';
 		try {
-			await createAssignment(groupId, { kind: kind as AssignmentKind, target, note: note.trim(), dueDate: dueKind === 'date' ? due : null });
+			await createAssignment(groupId, {
+				kind: kind as AssignmentKind,
+				target,
+				note: note.trim(),
+				dueDate: dueKind === 'date' ? due : null
+			});
 			open = false;
 			note = '';
 			due = '';
@@ -63,9 +77,17 @@
 	}
 </script>
 
-<Sheet bind:open label={t('groups.class.assign.titleNamed', { name: groupName })} title={t('groups.class.assign.titleNamed', { name: groupName })}>
+<Sheet
+	bind:open
+	label={t('groups.class.assign.titleNamed', { name: groupName })}
+	title={t('groups.class.assign.titleNamed', { name: groupName })}
+>
 	<form class="assign" onsubmit={assign}>
-		<InlineChoice label={t('groups.class.assign.kind')} bind:value={kind} options={KINDS.map((k) => ({ value: k, label: kindLabel(k) }))} />
+		<InlineChoice
+			label={t('groups.class.assign.kind')}
+			bind:value={kind}
+			options={KINDS.map((k) => ({ value: k, label: kindLabel(k) }))}
+		/>
 		{#if targets === null}
 			<p class="quiet" role="status">{t('groups.class.loading')}</p>
 		{:else if options.length === 0}
@@ -73,8 +95,14 @@
 		{:else}
 			<RadioList label={t('groups.class.assign.target')} bind:value={target} {options} />
 		{/if}
-		<InlineChoice label={t('groups.class.assign.due')} bind:value={dueKind}
-			options={[{ value: 'none', label: t('groups.class.assign.dueNone') }, { value: 'date', label: t('groups.class.assign.dueDate') }]} />
+		<InlineChoice
+			label={t('groups.class.assign.due')}
+			bind:value={dueKind}
+			options={[
+				{ value: 'none', label: t('groups.class.assign.dueNone') },
+				{ value: 'date', label: t('groups.class.assign.dueDate') }
+			]}
+		/>
 		{#if dueKind === 'date'}
 			<Field label={t('groups.class.field.due')} type="date" bind:value={due} error={dueError} />
 		{/if}

@@ -34,7 +34,19 @@
 </script>
 
 <div class="search-field">
-	<Field {...rest} {label} {placeholder} {id} {onkeydown} type="search" hideLabel autocomplete="off" bind:value bind:element end={trail}>
+	<Field
+		{...rest}
+		{label}
+		{placeholder}
+		{id}
+		{onkeydown}
+		type="search"
+		hideLabel
+		autocomplete="off"
+		bind:value
+		bind:element
+		end={trail}
+	>
 		{#snippet start()}<Icon name="search" size={18} />{/snippet}
 	</Field>
 </div>

@@ -52,7 +52,11 @@ export function parkedWidgets(
 	states: readonly FeatureSwitch[],
 	stored: readonly string[] | null
 ): { id: string; title: string; feature: string }[] {
-	const shown = new Set(allWidgets(states, null).filter((w) => w.surfaces.includes('home')).map((w) => w.id));
+	const shown = new Set(
+		allWidgets(states, null)
+			.filter((w) => w.surfaces.includes('home'))
+			.map((w) => w.id)
+	);
 	return editableLayout(stored).flatMap((id) => {
 		if (shown.has(id)) return [];
 		for (const feature of coreFeatures) {

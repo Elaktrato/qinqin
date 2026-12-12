@@ -61,7 +61,10 @@ function lengths(value: string): [number, string][] {
 }
 
 function literal(rule: SizeRule, value: string): boolean {
-	const v = value.replace(/!important/i, '').trim().toLowerCase();
+	const v = value
+		.replace(/!important/i, '')
+		.trim()
+		.toLowerCase();
 	if (v.includes('var(')) return false;
 	if (rule === 'font-size') {
 		if (ABSOLUTE_KEYWORDS.test(v)) return true;

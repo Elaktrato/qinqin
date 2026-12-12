@@ -47,7 +47,10 @@ describe('StageBar', () => {
 	it('an image whose name lists the counts in stage order; empty stages take no part', () => {
 		const { container } = render(StageBar, { label: 'HSK 1', counts: { mature: 30, new: 12, none: 5 } });
 		expect(screen.getByRole('img', { name: 'HSK 1: New: 12, Mature: 30 and Not studied: 5' })).toBeTruthy();
-		expect([...container.querySelectorAll('.part')].map((p) => p.className.split(' ')[1])).toEqual(['st-new', 'st-mature']);
+		expect([...container.querySelectorAll('.part')].map((p) => p.className.split(' ')[1])).toEqual([
+			'st-new',
+			'st-mature'
+		]);
 	});
 
 	it('says nothing is studied when every count is zero', () => {

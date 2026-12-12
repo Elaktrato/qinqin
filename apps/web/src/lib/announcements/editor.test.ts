@@ -17,7 +17,12 @@ describe('the announcement editor', () => {
 	});
 	it('the server sends the audience; editing sends a removed end', () => {
 		const f = { ...emptyForm('en'), title: 't', body: 'b', audience: 'groups' as const, groupIds: [3] };
-		expect(inputOf(f, 'server', true)).toMatchObject({ audience: 'groups', groupIds: [3], email: false, endsAt: '' });
+		expect(inputOf(f, 'server', true)).toMatchObject({
+			audience: 'groups',
+			groupIds: [3],
+			email: false,
+			endsAt: ''
+		});
 		expect(inputOf({ ...f, audience: 'all' }, 'server', false).groupIds).toEqual([]);
 	});
 	it('fills from a stored announcement', () => {
@@ -30,8 +35,14 @@ describe('the announcement editor', () => {
 		const ok = { ...emptyForm('en'), title: 't', body: 'b' };
 		expect(formProblem(emptyForm('en'))).toBe('announcements.editor.problem.text');
 		expect(formProblem({ ...ok, audience: 'groups' })).toBe('announcements.editor.problem.groups');
-		expect(formProblem({ ...ok, startsAt: '2026-12-02T10:00', endsAt: '2026-12-02T09:00' })).toBe('announcements.editor.problem.end');
-		expect(formProblem({ ...ok, translations: [{ lang: 'en', title: 'x', body: 'y' }] })).toBe('announcements.editor.problem.languages');
-		expect(formProblem({ ...ok, translations: [{ lang: 'de', title: '', body: 'y' }] })).toBe('announcements.editor.problem.text');
+		expect(formProblem({ ...ok, startsAt: '2026-12-02T10:00', endsAt: '2026-12-02T09:00' })).toBe(
+			'announcements.editor.problem.end'
+		);
+		expect(formProblem({ ...ok, translations: [{ lang: 'en', title: 'x', body: 'y' }] })).toBe(
+			'announcements.editor.problem.languages'
+		);
+		expect(formProblem({ ...ok, translations: [{ lang: 'de', title: '', body: 'y' }] })).toBe(
+			'announcements.editor.problem.text'
+		);
 	});
 });

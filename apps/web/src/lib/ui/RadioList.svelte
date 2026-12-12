@@ -25,7 +25,8 @@
 	}
 
 	function onkeydown(e: KeyboardEvent): void {
-		const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+		const step =
+			e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
 		if (!step || enabled.length === 0) return;
 		e.preventDefault();
 		const at = enabled.findIndex((o) => o.value === focusValue);

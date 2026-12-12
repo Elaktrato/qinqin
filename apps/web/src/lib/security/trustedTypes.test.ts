@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import policy from '../../../../../docs/contracts/headers/policy.json';
 import errorHtml from '../../error.html?raw';
-import { allowedHtml, allowedScriptUrl, inertMarkupWith, installDefaultPolicy, INERT_POLICY_NAME, POLICY_NAME } from './trustedTypes';
+import {
+	allowedHtml,
+	allowedScriptUrl,
+	inertMarkupWith,
+	installDefaultPolicy,
+	INERT_POLICY_NAME,
+	POLICY_NAME
+} from './trustedTypes';
 
 const origin = 'https://qinqin.example.org';
 
@@ -32,7 +39,8 @@ describe('the default Trusted Types policy (#326)', () => {
 
 	it('passes only the empty string to an HTML sink', () => {
 		expect(allowedHtml('')).toBe('');
-		for (const html of ['<b>x</b>', ' ', '<img src=x onerror=alert(1)>', 'text']) expect(allowedHtml(html)).toBeNull();
+		for (const html of ['<b>x</b>', ' ', '<img src=x onerror=alert(1)>', 'text'])
+			expect(allowedHtml(html)).toBeNull();
 	});
 
 	it('passes only this origin’s built scripts and the service worker as script URLs', () => {

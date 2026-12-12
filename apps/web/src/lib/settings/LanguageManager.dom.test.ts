@@ -12,7 +12,9 @@ vi.mock('#lib/api/adminLanguages.ts', () => ({
 	removeLanguage: vi.fn()
 }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 
@@ -26,7 +28,10 @@ import LanguageManager from './LanguageManager.svelte';
 let ctx = testContext();
 beforeEach(() => {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 });
 const show = () => render(LanguageManager, { context: ctx.context });
 
@@ -96,14 +101,20 @@ describe('LanguageManager', () => {
 		vi.mocked(removeLanguage).mockRejectedValue(
 			new ApiError(
 				409,
-				JSON.stringify({ error: 'language_in_use', message: 'The language is still used by: 2 workspaces.', usage: { workspaces: 2, sentencePacks: 1 } })
+				JSON.stringify({
+					error: 'language_in_use',
+					message: 'The language is still used by: 2 workspaces.',
+					usage: { workspaces: 2, sentencePacks: 1 }
+				})
 			)
 		);
 		show();
 		await screen.findByText('Portuguese');
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove Portuguese (pt)' }));
 		const sheet = await confirmWithPassword('Remove Portuguese?', 'Remove');
-		expect((await within(sheet).findByRole('alert')).textContent).toBe('Workspaces or installed packs still use this language.');
+		expect((await within(sheet).findByRole('alert')).textContent).toBe(
+			'Workspaces or installed packs still use this language.'
+		);
 		const items = [...document.querySelectorAll('.in-use li')].map((li) => li.textContent);
 		expect(items).toEqual(['2 workspaces', '1 installed pack']);
 		expect(document.body.textContent).not.toContain('still used by');

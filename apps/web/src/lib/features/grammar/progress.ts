@@ -21,13 +21,24 @@ export function progressKey(packId: string, lessonId: string): string {
  * event log, queued and just-sent events included) into each lesson's
  * progress, by progressKey.
  */
-export async function loadProgress(session: Pick<Session, 'study'>, workspaceId: number, opts: { force?: boolean } = {}): Promise<Map<string, Progress>> {
+export async function loadProgress(
+	session: Pick<Session, 'study'>,
+	workspaceId: number,
+	opts: { force?: boolean } = {}
+): Promise<Map<string, Progress>> {
 	const history = await loadStudyHistory(session.study, workspaceId, opts);
 	return grammarProgress(history.grammarRuns);
 }
 
 /** runEvent builds the event of one finished run. */
-export function runEvent(workspaceId: number, packId: string, lessonId: string, score: number, total: number, now: number = Date.now()): StudyEventBody {
+export function runEvent(
+	workspaceId: number,
+	packId: string,
+	lessonId: string,
+	score: number,
+	total: number,
+	now: number = Date.now()
+): StudyEventBody {
 	return {
 		id: newUlid(now),
 		workspaceId,

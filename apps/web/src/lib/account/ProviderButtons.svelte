@@ -17,7 +17,13 @@
 		disabled = false,
 		heading,
 		onstart
-	}: { providers: ProviderButton[] | undefined; invite?: string; disabled?: boolean; heading: string; onstart?: () => void } = $props();
+	}: {
+		providers: ProviderButton[] | undefined;
+		invite?: string;
+		disabled?: boolean;
+		heading: string;
+		onstart?: () => void;
+	} = $props();
 
 	let busy = $state('');
 	let error = $state('');
@@ -29,10 +35,14 @@
 		error = '';
 		onstart?.();
 		try {
-			await goToProvider(() => startProviderSignIn(slug, invite ? { invite } : {}), { kind: 'signIn' }, {
-				storage: flowStorage(),
-				assign: (url) => location.assign(url)
-			});
+			await goToProvider(
+				() => startProviderSignIn(slug, invite ? { invite } : {}),
+				{ kind: 'signIn' },
+				{
+					storage: flowStorage(),
+					assign: (url) => location.assign(url)
+				}
+			);
 		} catch (err) {
 			error = authErrorMessage(err, t('auth.oidc.startFailed'));
 			busy = '';
@@ -46,9 +56,9 @@
 		<ul>
 			{#each shown as p (p.slug)}
 				<li>
-					<Button wide disabled={disabled || busy !== ''} busy={busy === p.slug} onclick={() => go(p.slug)}
-						>{t('auth.oidc.continueWith', { provider: p.name })}</Button
-					>
+					<Button wide disabled={disabled || busy !== ''} busy={busy === p.slug} onclick={() => go(p.slug)}>
+						{t('auth.oidc.continueWith', { provider: p.name })}
+					</Button>
 				</li>
 			{/each}
 		</ul>

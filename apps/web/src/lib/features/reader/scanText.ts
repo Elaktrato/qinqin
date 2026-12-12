@@ -22,7 +22,22 @@ export interface ScanTarget {
 // blocks: a ruby reading is not part of the text, and a line break or the end
 // of a block ends a line, so a word never runs on into the next line or cell.
 const SKIPPED = new Set(['RT', 'RP']);
-const BLOCKS = new Set(['DIV', 'P', 'LI', 'UL', 'OL', 'TABLE', 'TR', 'TD', 'TH', 'THEAD', 'TBODY', 'TFOOT', 'DETAILS', 'SUMMARY']);
+const BLOCKS = new Set([
+	'DIV',
+	'P',
+	'LI',
+	'UL',
+	'OL',
+	'TABLE',
+	'TR',
+	'TD',
+	'TH',
+	'THEAD',
+	'TBODY',
+	'TFOOT',
+	'DETAILS',
+	'SUMMARY'
+]);
 
 // The text of `region` and the UTF-16 position of the caret in it: null for
 // a caret outside the region or on text the region leaves out (a reading).
@@ -32,7 +47,8 @@ function readRegion(region: Node, caretNode: Node, caretOffset: number): { text:
 	const walk = (node: Node, skipped: boolean) => {
 		if (node.nodeType === TEXT_NODE) {
 			const value = node.nodeValue ?? '';
-			if (node === caretNode) caret = skipped ? -1 : text.length + Math.min(Math.max(0, caretOffset), value.length);
+			if (node === caretNode)
+				caret = skipped ? -1 : text.length + Math.min(Math.max(0, caretOffset), value.length);
 			if (!skipped) text += value;
 			return;
 		}

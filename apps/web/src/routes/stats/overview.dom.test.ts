@@ -17,17 +17,38 @@ import Page from './+page.svelte';
 let ctx: TestContext = testContext();
 
 function view(over: Partial<OverviewView> = {}): OverviewView {
-	const series = Array.from({ length: 30 }, (_, i) => ({ day: `2026-11-${String(i + 1).padStart(2, '0')}`, count: i === 29 ? 0 : i % 5, today: i === 29 }));
+	const series = Array.from({ length: 30 }, (_, i) => ({
+		day: `2026-11-${String(i + 1).padStart(2, '0')}`,
+		count: i === 29 ? 0 : i % 5,
+		today: i === 29
+	}));
 	return {
 		workspaceId: 1,
 		today: '2026-12-03',
 		numbers: { streak: 12, wordsKnown: 1284, recall: { share: 0.91, base: 400 }, studiedSeconds: 0 },
 		reviews: { series, average: 2 },
-		donut: { label: 'HSK 1–3', stats: { total: 900, learned: 238, byStage: { none: 230, new: 41, learning: 96, young: 121, mature: 174, mastered: 238 } } },
-		week: { areas: [{ area: 'flashcards', seconds: 7080 }, { area: 'reading', seconds: 3840 }], total: 10_920 },
+		donut: {
+			label: 'HSK 1–3',
+			stats: {
+				total: 900,
+				learned: 238,
+				byStage: { none: 230, new: 41, learning: 96, young: 121, mature: 174, mastered: 238 }
+			}
+		},
+		week: {
+			areas: [
+				{ area: 'flashcards', seconds: 7080 },
+				{ area: 'reading', seconds: 3840 }
+			],
+			total: 10_920
+		},
 		month: {
 			month: '2026-12',
-			cells: monthDays({ month: '2026-12', today: '2026-12-03', markOf: (d) => ({ vacation: false, share: d === '2026-12-02' ? 0 : 1, done: d !== '2026-12-02' }) }),
+			cells: monthDays({
+				month: '2026-12',
+				today: '2026-12-03',
+				markOf: (d) => ({ vacation: false, share: d === '2026-12-02' ? 0 : 1, done: d !== '2026-12-02' })
+			}),
 			line: { done: 2, of: 3 },
 			goal: true
 		},
@@ -38,7 +59,13 @@ function view(over: Partial<OverviewView> = {}): OverviewView {
 
 beforeEach(() => {
 	ctx = testContext();
-	ctx.session.features.set({ list: [{ id: 'stats', enabled: true }, { id: 'flashcards', enabled: true }], status: 'ready' });
+	ctx.session.features.set({
+		list: [
+			{ id: 'stats', enabled: true },
+			{ id: 'flashcards', enabled: true }
+		],
+		status: 'ready'
+	});
 	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'w1', settings: {} } as never });
 	vi.mocked(loadOverview).mockResolvedValue(view());
 });
@@ -50,10 +77,15 @@ afterEach(() => {
 describe('Progress → Overview', () => {
 	it('the donut opens the map and says its numbers in words; beside it streak, words known and recall', async () => {
 		render(Page, { context: ctx.context });
-		const donut = await screen.findByRole('link', { name: 'Characters: 412 of 900 in HSK 1–3 at Mature or better. Open the map' });
+		const donut = await screen.findByRole('link', {
+			name: 'Characters: 412 of 900 in HSK 1–3 at Mature or better. Open the map'
+		});
 		expect(donut.getAttribute('href')).toBe('/stats/characters');
 		expect(screen.getByText('Characters · HSK 1–3')).toBeTruthy();
-		const terms = [...document.querySelectorAll('dl div')].map((d) => [d.querySelector('dt')?.textContent, d.querySelector('dd')?.textContent]);
+		const terms = [...document.querySelectorAll('dl div')].map((d) => [
+			d.querySelector('dt')?.textContent,
+			d.querySelector('dd')?.textContent
+		]);
 		expect(terms).toEqual([
 			['Day streak', '12 days'],
 			['Words known', '1,284'],
@@ -63,7 +95,9 @@ describe('Progress → Overview', () => {
 
 	it('reviews as a named line with its average; time this week by area with its legend; the month as dots', async () => {
 		render(Page, { context: ctx.context });
-		expect(await screen.findByRole('img', { name: 'Reviews a day over the last 30 days, from 0 to 4, 2 on average' })).toBeTruthy();
+		expect(
+			await screen.findByRole('img', { name: 'Reviews a day over the last 30 days, from 0 to 4, 2 on average' })
+		).toBeTruthy();
 		expect(screen.getByText('Last 30 days · 2 a day on average')).toBeTruthy();
 		expect(screen.getByRole('link', { name: '3 h 02 min · your week' }).getAttribute('href')).toBe('/stats/week');
 		const legend = screen.getByRole('list', { name: 'Time this week by area' });
@@ -84,7 +118,9 @@ describe('Progress → Overview', () => {
 
 	it('no reviews in 30 days says so instead of a flat line; a failed activity read is said quietly', async () => {
 		const empty = view().reviews!.series.map((d) => ({ ...d, count: 0 }));
-		vi.mocked(loadOverview).mockResolvedValue(view({ reviews: { series: empty, average: 0 }, activityFailed: true }));
+		vi.mocked(loadOverview).mockResolvedValue(
+			view({ reviews: { series: empty, average: 0 }, activityFailed: true })
+		);
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText('No reviews in the last 30 days')).toBeTruthy();
 		expect(screen.getByText('Reading time and the month’s activity could not be loaded.')).toBeTruthy();

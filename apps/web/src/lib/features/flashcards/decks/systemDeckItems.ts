@@ -9,7 +9,6 @@ import type { LevelItemsCache } from '../../../context/caches';
 
 const CONCURRENCY = 2;
 
-
 function keyOf(deck: LevelDeck): string {
 	return `${deck.schemeId}\u0000${deck.level}\u0000${deck.unit === 'character' ? 'c' : 'w'}`;
 }

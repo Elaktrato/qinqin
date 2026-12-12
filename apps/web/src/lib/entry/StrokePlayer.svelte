@@ -80,7 +80,10 @@
 					unavailableFor = symbol;
 					return;
 				}
-				const [module, result] = await Promise.all([import('hanzi-writer'), fetchStrokeData(session.caches.strokes, symbol, undefined, language)]);
+				const [module, result] = await Promise.all([
+					import('hanzi-writer'),
+					fetchStrokeData(session.caches.strokes, symbol, undefined, language)
+				]);
 				if (cancelled) return;
 				if (result.kind === 'missing') {
 					unavailableFor = symbol;
@@ -240,9 +243,9 @@
 				<p class="note">{t('entry.strokes.loading')}</p>
 			{/if}
 			<div class="controls" class:waiting={!ready} inert={!ready} aria-hidden={ready ? undefined : 'true'}>
-				<Button icon={playing ? 'pause' : 'play'} onclick={() => void play()}
-					>{playing ? t('entry.strokes.pause') : t('entry.strokes.play')}</Button
-				>
+				<Button icon={playing ? 'pause' : 'play'} onclick={() => void play()}>
+					{playing ? t('entry.strokes.pause') : t('entry.strokes.play')}
+				</Button>
 				<Button icon="repeat" aria-pressed={looping} onclick={toggleLoop}>{t('entry.strokes.loop')}</Button>
 			</div>
 		</div>

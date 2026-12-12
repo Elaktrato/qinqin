@@ -163,7 +163,9 @@
 			<MasteryRing
 				value={known.mastery.value}
 				stage={known.mastery.stage}
-				href={Array.from(result.term).length === 1 ? `/entry/${Number(result.entryId)}/stats` : `/entry/${Number(result.entryId)}`}
+				href={Array.from(result.term).length === 1
+					? `/entry/${Number(result.entryId)}/stats`
+					: `/entry/${Number(result.entryId)}`}
 				label={t(Array.from(result.term).length === 1 ? 'reader.entry.masteryStats' : 'reader.entry.mastery', {
 					term: result.term,
 					percent: known.mastery.value,
@@ -188,11 +190,17 @@
 					<!-- Separators are expressions: Svelte trims literal whitespace at block edges. -->
 					{#each sense.glosses as gloss, g (g)}
 						{#if g > 0}{'; '}{/if}
-						{#if sense.richGlosses[g] && hasCjk(gloss)}<span class="rich scan" data-scan={lang} lang={textLang}
-								><RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} /></span
-							>{:else if sense.richGlosses[g]}<span class="rich"
-								><RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} /></span
-							>{:else if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>{gloss}</span>{:else}{gloss}{/if}
+						{#if sense.richGlosses[g] && hasCjk(gloss)}<span
+								class="rich scan"
+								data-scan={lang}
+								lang={textLang}
+							>
+								<RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} />
+							</span>{:else if sense.richGlosses[g]}<span class="rich">
+								<RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} />
+							</span>{:else if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>
+								{gloss}
+							</span>{:else}{gloss}{/if}
 					{/each}
 					{#if sense.info.length > 0}<RichInfo info={sense.info} lang={textLang} />{/if}
 					{#if sense.xrefs.length > 0}
@@ -202,8 +210,12 @@
 							{#each sense.xrefs.map(parseXref) as xref, x (x)}{#if x > 0}{', '}{/if}<span
 									class="scan"
 									data-scan={lang}
-									lang={textLang}>{xref.headword}</span
-								>{#if xref.reading}{' '}<span lang={textLang}>{`(${xref.reading})`}</span>{/if}{#if xref.senseNo}{` ${t('reader.entry.senseNo', { n: xref.senseNo })}`}{/if}{/each}
+									lang={textLang}
+								>
+									{xref.headword}
+								</span>{#if xref.reading}{' '}<span lang={textLang}>
+										{`(${xref.reading})`}
+									</span>{/if}{#if xref.senseNo}{` ${t('reader.entry.senseNo', { n: xref.senseNo })}`}{/if}{/each}
 						</span>
 					{/if}
 				</li>
@@ -224,7 +236,9 @@
 	{/if}
 	{#if sources.length > 0 || result.matched !== result.term}
 		<p class="source">
-			{sources.join(' · ')}{#if result.matched !== result.term}{#if sources.length > 0}&ensp;·&ensp;{/if}{t('reader.entry.matched')}
+			{sources.join(' · ')}{#if result.matched !== result.term}{#if sources.length > 0}&ensp;·&ensp;{/if}{t(
+					'reader.entry.matched'
+				)}
 				<span lang={textLang}>{result.matched}</span>{/if}
 		</p>
 	{/if}
@@ -353,5 +367,4 @@
 		display: block;
 		min-height: var(--hit);
 	}
-
 </style>

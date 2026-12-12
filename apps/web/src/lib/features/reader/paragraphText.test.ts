@@ -6,10 +6,7 @@ beforeAll(() => prepareVariant('traditional'));
 
 describe('displayRuns / paragraphString', () => {
 	it('concatenates run texts and never includes ruby', () => {
-		const runs = displayRuns(
-			[{ text: '私は' }, { text: '漢字', ruby: 'かんじ' }, { text: 'を読む' }],
-			'original'
-		);
+		const runs = displayRuns([{ text: '私は' }, { text: '漢字', ruby: 'かんじ' }, { text: 'を読む' }], 'original');
 		expect(runs).toEqual([{ text: '私は' }, { text: '漢字', ruby: 'かんじ' }, { text: 'を読む' }]);
 		expect(paragraphString(runs)).toBe('私は漢字を読む');
 	});

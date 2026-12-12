@@ -76,7 +76,14 @@ describe('Study all is one behaviour in deck and level sessions', () => {
 
 	it.each(Object.entries(ROWS))("%s: the setup's Study all numbers are the session's", (_name, ctx) => {
 		const deckSetup = sessionCounts(
-			deckSessionItems({ ...common, ctx, deckIds: ['general'], kinds: ['vocab'], language: 'zh', studyAll: true }),
+			deckSessionItems({
+				...common,
+				ctx,
+				deckIds: ['general'],
+				kinds: ['vocab'],
+				language: 'zh',
+				studyAll: true
+			}),
 			reviews
 		);
 		expect(deckSetup).toEqual(sessionCounts(deckPlan(ctx, true).queue, reviews));

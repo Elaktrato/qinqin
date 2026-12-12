@@ -47,7 +47,14 @@ export function parseWords(body: unknown): ConjugationWord[] {
 	if (!isObject(body) || !Array.isArray(body.words)) return [];
 	const out: ConjugationWord[] = [];
 	for (const w of body.words) {
-		if (!isObject(w) || !Number.isInteger(w.id) || !isString(w.class) || !isString(w.written) || !isString(w.reading)) continue;
+		if (
+			!isObject(w) ||
+			!Number.isInteger(w.id) ||
+			!isString(w.class) ||
+			!isString(w.written) ||
+			!isString(w.reading)
+		)
+			continue;
 		if (!Array.isArray(w.families) || !w.families.every(isString) || !isObject(w.forms)) continue;
 		const forms: Record<string, ConjugationAnswer[]> = {};
 		for (const [id, list] of Object.entries(w.forms)) {
@@ -55,9 +62,22 @@ export function parseWords(body: unknown): ConjugationWord[] {
 			if (answers.length > 0) forms[id] = answers;
 		}
 		const readings = Array.isArray(w.readings)
-			? w.readings.filter((r): r is { type: string; value: string } => isObject(r) && isString(r.type) && isString(r.value)).map((r) => ({ type: r.type, value: r.value }))
+			? w.readings
+					.filter(
+						(r): r is { type: string; value: string } =>
+							isObject(r) && isString(r.type) && isString(r.value)
+					)
+					.map((r) => ({ type: r.type, value: r.value }))
 			: [];
-		out.push({ id: w.id as number, class: w.class, written: w.written, reading: w.reading, readings, families: [...w.families], forms });
+		out.push({
+			id: w.id as number,
+			class: w.class,
+			written: w.written,
+			reading: w.reading,
+			readings,
+			families: [...w.families],
+			forms
+		});
 	}
 	return out;
 }
@@ -66,7 +86,10 @@ export function parseWords(body: unknown): ConjugationWord[] {
 export async function loadConjugationWords(api: Api, ids: readonly number[]): Promise<Map<number, ConjugationWord>> {
 	const out = new Map<number, ConjugationWord>();
 	for (let i = 0; i < ids.length; i += WORDS_CHUNK) {
-		const body = await api<unknown>('/api/drills/conjugation/words', { method: 'POST', body: { ids: ids.slice(i, i + WORDS_CHUNK) } });
+		const body = await api<unknown>('/api/drills/conjugation/words', {
+			method: 'POST',
+			body: { ids: ids.slice(i, i + WORDS_CHUNK) }
+		});
 		for (const w of parseWords(body)) out.set(w.id, w);
 	}
 	return out;

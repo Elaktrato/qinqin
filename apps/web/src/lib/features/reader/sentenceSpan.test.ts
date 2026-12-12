@@ -3,7 +3,8 @@ import { SENTENCE_MAX, sentenceAround, sentenceSpan } from './sentence';
 
 // sentenceSpan (#58): where sentenceAround's sentence is in the paragraph, so the add-on can send the sentence and
 // the hovered offset inside it.
-const slice = (text: string, s: { start: number; end: number }): string => Array.from(text).slice(s.start, s.end).join('');
+const slice = (text: string, s: { start: number; end: number }): string =>
+	Array.from(text).slice(s.start, s.end).join('');
 
 describe('sentenceSpan', () => {
 	const cases: [string, number, number][] = [

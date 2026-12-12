@@ -6,7 +6,10 @@ import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 /** The written-form and reading choices of a note type: every field by its position. */
 export function mappingOptions(fields: readonly string[]): { written: { value: string; label: string }[] } {
 	return {
-		written: fields.map((name, i) => ({ value: String(i), label: name.trim() === '' ? t('flashcards.anki.field', { n: i + 1 }) : name }))
+		written: fields.map((name, i) => ({
+			value: String(i),
+			label: name.trim() === '' ? t('flashcards.anki.field', { n: i + 1 }) : name
+		}))
 	};
 }
 

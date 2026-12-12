@@ -224,7 +224,9 @@
 	const schemeId = $derived(gradingOption?.scheme?.id ?? null);
 	const schemeMembers = $derived(schemeId !== null && members?.schemeId === schemeId ? members.levels : null);
 	// The map's set: the same function the overview's donut counts with.
-	const set = $derived(universe === null ? null : mapSet({ language, chars, schemes, settings: mapSettings, members: schemeMembers }));
+	const set = $derived(
+		universe === null ? null : mapSet({ language, chars, schemes, settings: mapSettings, members: schemeMembers })
+	);
 	const levels = $derived(set?.levels ?? null);
 	// While a pack's characters load, the map is empty rather than every character.
 	const setChars = $derived(set?.chars ?? []);
@@ -412,11 +414,21 @@
 <!-- The Characters view of Progress: the layout gives the page heading and the view tabs, so headings start at h2. -->
 <div class="map" onfocusin={trackFocus}>
 	{#if notHan}
-		<StateNote kind="empty" layout="inline" title={t('stats.map.notHan')} action={{ label: t('stats.map.seeOverview'), href: '/stats' }} />
+		<StateNote
+			kind="empty"
+			layout="inline"
+			title={t('stats.map.notHan')}
+			action={{ label: t('stats.map.seeOverview'), href: '/stats' }}
+		/>
 	{:else if noWorkspace}
 		<StateNote kind="no-workspace" layout="inline" text={t('stats.map.noWorkspace')} />
 	{:else if loadError !== null}
-		<StateNote kind="error" layout="inline" text={loadErrorText(loadError)} action={{ label: t('common.action.retry'), onclick: retry }} />
+		<StateNote
+			kind="error"
+			layout="inline"
+			text={loadErrorText(loadError)}
+			action={{ label: t('common.action.retry'), onclick: retry }}
+		/>
 	{:else if loading || universe === null}
 		<Skeleton shape="grid" count={3} label={t('stats.map.loading')} />
 	{:else if universe.count === 0}
@@ -425,8 +437,16 @@
 		</StateNote>
 	{:else}
 		<header class="head">
-			<h2>{t('stats.map.head', { set: set?.label ?? '', down: formatNumber(down), total: formatNumber(totals.total) })}</h2>
-			<Button variant="plain" type="button" onclick={() => (sheetOpen = true)} aria-haspopup="dialog">{t('stats.map.change')}</Button>
+			<h2>
+				{t('stats.map.head', {
+					set: set?.label ?? '',
+					down: formatNumber(down),
+					total: formatNumber(totals.total)
+				})}
+			</h2>
+			<Button variant="plain" type="button" onclick={() => (sheetOpen = true)} aria-haspopup="dialog">
+				{t('stats.map.change')}
+			</Button>
 		</header>
 		<StageKey stages={STAGES} label={t('stats.map.legend')} />
 
@@ -463,7 +483,10 @@
 				kind="error"
 				layout="inline"
 				text={membersError}
-				action={{ label: t('common.action.retry'), onclick: () => schemeId !== null && void loadMembers(schemeId) }}
+				action={{
+					label: t('common.action.retry'),
+					onclick: () => schemeId !== null && void loadMembers(schemeId)
+				}}
 			/>
 		{:else if grouping === null}
 			{#if membersLoading}<Skeleton shape="grid" count={2} label={t('stats.map.loadingLevels')} />{/if}
@@ -480,8 +503,14 @@
 						<h3 id="head-{view.id}">{view.label}</h3>
 						<span class="count">
 							{filtering
-								? t('stats.map.shownOf', { shown: formatNumber(view.shown.length), total: formatNumber(view.stats.total) })
-								: t('stats.map.groupDown', { down: formatNumber(downCount(view.stats.byStage)), total: formatNumber(view.stats.total) })}
+								? t('stats.map.shownOf', {
+										shown: formatNumber(view.shown.length),
+										total: formatNumber(view.stats.total)
+									})
+								: t('stats.map.groupDown', {
+										down: formatNumber(downCount(view.stats.byStage)),
+										total: formatNumber(view.stats.total)
+									})}
 						</span>
 					</div>
 					<StageBar counts={view.stats.byStage} total={view.stats.total} label={view.label} />
@@ -498,7 +527,9 @@
 					/>
 					{#if !filtering && view.shown.length > PREVIEW}
 						<Button variant="plain" type="button" aria-expanded={open} onclick={() => toggleGroup(view.id)}>
-							{open ? t('stats.map.showFewer') : t('stats.map.showAll', { n: formatNumber(view.shown.length) })}
+							{open
+								? t('stats.map.showFewer')
+								: t('stats.map.showAll', { n: formatNumber(view.shown.length) })}
 						</Button>
 					{/if}
 				</section>
@@ -506,7 +537,12 @@
 
 			<!-- Focus sessions (#76): the study window on the weakest characters' cards. -->
 			<p class="foot">
-				<Button variant="plain" type="button" data-focus-weak onclick={() => session.studyModal.show({ focus: 'weak' })}>
+				<Button
+					variant="plain"
+					type="button"
+					data-focus-weak
+					onclick={() => session.studyModal.show({ focus: 'weak' })}
+				>
 					{t('stats.map.practiseWeak')}
 				</Button>
 			</p>

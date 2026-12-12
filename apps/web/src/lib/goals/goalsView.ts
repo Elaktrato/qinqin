@@ -26,7 +26,9 @@ export function stepped(value: number, step: number, dir: 1 | -1, max: number): 
 
 /** weekMet: the met days of the days that had a goal (vacation and no-longer-counted days left out); null for none. */
 export function weekMet(week: readonly GoalDay[]): { met: number; of: number } | null {
-	const counted = week.filter((d) => !d.unavailable && (d.status === 'met' || d.status === 'missed' || d.status === 'open'));
+	const counted = week.filter(
+		(d) => !d.unavailable && (d.status === 'met' || d.status === 'missed' || d.status === 'open')
+	);
 	if (counted.length === 0) return null;
 	return { met: counted.filter((d) => d.status === 'met').length, of: counted.length };
 }

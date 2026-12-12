@@ -23,7 +23,10 @@ import { type StudyWrite } from '#lib/studycore/plan.ts';
 
 /** The typed writes as the legacy rows they stand for (test codec). */
 function keyed(writes: readonly StudyWrite[]): { key: string; data: unknown; knownAt?: string }[] {
-	return writes.map((w) => ({ ...toLegacy(w.collection, w.row), ...(w.knownAt === undefined ? {} : { knownAt: w.knownAt }) }));
+	return writes.map((w) => ({
+		...toLegacy(w.collection, w.row),
+		...(w.knownAt === undefined ? {} : { knownAt: w.knownAt })
+	}));
 }
 import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 
@@ -91,7 +94,9 @@ beforeEach(() => {
 		decks: structuredClone(decks),
 		cards: structuredClone(cards),
 		reviews: build.strongReviews('c-vocab-4'),
-		merged: 0, grammarRuns: [], courseEvents: []
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
 	}));
 	vi.mocked(loadRawStudyData).mockImplementation(async () => ({
 		decks: structuredClone(decks),
@@ -122,7 +127,10 @@ const route = { view: 'system-frequency' as const, packId: 'jiten-frequency', si
 
 describe('StarterDeckDetail', () => {
 	it('has one primary Add to my decks', async () => {
-		render(StarterDeckDetail, { props: { route: { view: 'system-frequency', packId: 'jiten-frequency', size: 500 } }, context: ctx.context });
+		render(StarterDeckDetail, {
+			props: { route: { view: 'system-frequency', packId: 'jiten-frequency', size: 500 } },
+			context: ctx.context
+		});
 		await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ });
 		expect(primaryActions(document.body)).toHaveLength(1);
 		expect(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }).className).toContain('primary');
@@ -135,9 +143,7 @@ describe('StarterDeckDetail', () => {
 		expect(screen.getByText('w1')).toBeTruthy();
 		expect(screen.queryByText('w4')).toBeNull();
 		expect(screen.getByText('From Jiten frequency list · CC BY-SA 4.0')).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Data and licences' }).getAttribute('href')).toBe(
-			'/sources'
-		);
+		expect(screen.getByRole('link', { name: 'Data and licences' }).getAttribute('href')).toBe('/sources');
 		expect(screen.queryByRole('button', { name: /Study/ })).toBeNull();
 		expect(getStarterEntries).toHaveBeenCalledWith(3, 500);
 	});
@@ -166,13 +172,19 @@ describe('StarterDeckDetail', () => {
 
 	it('skips a word the learner marked known, card or not', async () => {
 		const history = vi.mocked(loadStudyHistory).getMockImplementation()!;
-		vi.mocked(loadStudyHistory).mockImplementation(async (_study, ws) => ({ ...(await history(_study, ws)), known: [2] }));
+		vi.mocked(loadStudyHistory).mockImplementation(async (_study, ws) => ({
+			...(await history(_study, ws)),
+			known: [2]
+		}));
 		render(StarterDeckDetail, { props: { route }, context: ctx.context });
 		await screen.findByText('2 known words skipped');
 		expect(screen.queryByText('w2')).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText(/Added 2 words/);
-		expect(pushed.map((r) => r.key).filter((k) => k.startsWith('card:'))).toEqual(['card:c-vocab-1', 'card:c-vocab-3']);
+		expect(pushed.map((r) => r.key).filter((k) => k.startsWith('card:'))).toEqual([
+			'card:c-vocab-1',
+			'card:c-vocab-3'
+		]);
 	});
 
 	it('never adds known words when the study data was not loaded yet', async () => {

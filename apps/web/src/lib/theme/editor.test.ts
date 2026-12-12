@@ -75,7 +75,21 @@ describe('normalizeHex', () => {
 	});
 
 	it('refuses everything else', () => {
-		for (const bad of ['', '#', '#12', '#1234', '#12345', '#1234567', '#12345678', 'red', 'url(x)', '#ggg', '#fff;color:red', 'rgb(0,0,0)', 'var(--x)']) {
+		for (const bad of [
+			'',
+			'#',
+			'#12',
+			'#1234',
+			'#12345',
+			'#1234567',
+			'#12345678',
+			'red',
+			'url(x)',
+			'#ggg',
+			'#fff;color:red',
+			'rgb(0,0,0)',
+			'var(--x)'
+		]) {
 			expect(normalizeHex(bad), bad).toBeNull();
 		}
 	});
@@ -133,10 +147,21 @@ describe('draft changes', () => {
 		const own = startFrom({ ...base, packId: '', builtin: false, own: true } as Theme, (n) => `Copy of ${n}`);
 		expect(own.editingId).toBe('own-sunset');
 		expect(own.draft.id).toBe('own-sunset');
-		const nord = startFrom({ ...base, id: 'nord', name: 'Nord', packId: 'nord', builtin: true } as Theme, (n) => `Copy of ${n}`);
+		const nord = startFrom(
+			{ ...base, id: 'nord', name: 'Nord', packId: 'nord', builtin: true } as Theme,
+			(n) => `Copy of ${n}`
+		);
 		expect(nord.editingId).toBeNull();
 		expect(nord.draft.name).toBe('Copy of Nord');
-		expect(Object.keys(nord.draft).sort()).toEqual(['accents', 'colors', 'defaultAccent', 'family', 'id', 'name', 'scheme']);
+		expect(Object.keys(nord.draft).sort()).toEqual([
+			'accents',
+			'colors',
+			'defaultAccent',
+			'family',
+			'id',
+			'name',
+			'scheme'
+		]);
 		expect(nord.draft.colors).not.toBe(base.colors);
 	});
 

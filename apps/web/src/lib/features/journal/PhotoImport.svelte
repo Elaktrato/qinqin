@@ -326,7 +326,13 @@
 				<SwitchRow label={t('journal.photo.vertical')} bind:checked={vertical} disabled={verticalUi.disabled} />
 				<p class="hint">{verticalUi.note}</p>
 			{/if}
-			<Button variant="primary" wide disabled={!canRead} aria-describedby="read-note" onclick={() => void read(engine)}>
+			<Button
+				variant="primary"
+				wide
+				disabled={!canRead}
+				aria-describedby="read-note"
+				onclick={() => void read(engine)}
+			>
 				{engine === 'ai'
 					? t('journal.photo.readAi')
 					: offlineButtonLabel({
@@ -351,11 +357,11 @@
 	{#if flow.unreadable}<p class="hint" role="status">{t('journal.photo.noText')}</p>{/if}
 	<div class="side">
 		<div class="photo">
-			<span class="toggle"
-				><Button variant="plain" onclick={() => (showPhoto = !showPhoto)}>
+			<span class="toggle">
+				<Button variant="plain" onclick={() => (showPhoto = !showPhoto)}>
 					{showPhoto ? t('journal.photo.hide') : t('journal.photo.show')}
-				</Button></span
-			>
+				</Button>
+			</span>
 			{#if showPhoto && photoUrl}
 				<img class="preview" src={photoUrl} alt={t('journal.photo.checkAlt')} />
 			{/if}

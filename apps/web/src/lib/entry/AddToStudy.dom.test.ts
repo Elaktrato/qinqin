@@ -44,12 +44,20 @@ describe('AddToStudy', () => {
 	});
 
 	it('adds a character with the entryKind snapshot and no sentence', async () => {
-		render(AddToStudy, { props: { entryId: 11, written: '学', sentenceId: 5, kind: 'character' }, context: ctx.context });
+		render(AddToStudy, {
+			props: { entryId: 11, written: '学', sentenceId: 5, kind: 'character' },
+			context: ctx.context
+		});
 		const button = await screen.findByRole('button', { name: /Add to deck/ });
 		await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
 		await fireEvent.click(button);
 		await waitFor(() => expect(addCard).toHaveBeenCalled());
-		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [unknown, number, number, Record<string, unknown>];
+		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [
+			unknown,
+			number,
+			number,
+			Record<string, unknown>
+		];
 		expect(ws).toBe(1);
 		expect(opts.entryKind).toBe('character');
 		expect(opts.sentenceId).toBeUndefined();
@@ -57,22 +65,28 @@ describe('AddToStudy', () => {
 	});
 
 	it('adds a word as before', async () => {
-		render(AddToStudy, { props: { entryId: 12, written: '学校', sentenceId: 5, kind: 'word' }, context: ctx.context });
+		render(AddToStudy, {
+			props: { entryId: 12, written: '学校', sentenceId: 5, kind: 'word' },
+			context: ctx.context
+		});
 		const button = await screen.findByRole('button', { name: /Add to deck/ });
 		await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
 		await fireEvent.click(button);
 		await waitFor(() => expect(addCard).toHaveBeenCalled());
-		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [unknown, number, number, Record<string, unknown>];
+		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [
+			unknown,
+			number,
+			number,
+			Record<string, unknown>
+		];
 		expect(ws).toBe(1);
 		expect(opts.entryKind).toBeUndefined();
 		expect(opts.sentenceId).toBe(5);
 	});
 });
 
-
 describe('AddToStudy in the entry header (#104)', () => {
-	const deck = (id: string, name: string) =>
-		({ id, name, createdAt: '2026-01-01T00:00:00Z' }) as never;
+	const deck = (id: string, name: string) => ({ id, name, createdAt: '2026-01-01T00:00:00Z' }) as never;
 
 	it('Add to deck is an accent icon button, named by its label, and adds to General in one click', async () => {
 		render(AddToStudy, { props: { entryId: 11, written: '学', kind: 'character' }, context: ctx.context });
@@ -85,7 +99,12 @@ describe('AddToStudy in the entry header (#104)', () => {
 		expect(add.getAttribute('aria-label')).toBe('Add to deck');
 		await fireEvent.click(add);
 		await waitFor(() => expect(addCard).toHaveBeenCalled());
-		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [unknown, number, number, Record<string, unknown>];
+		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [
+			unknown,
+			number,
+			number,
+			Record<string, unknown>
+		];
 		expect(ws).toBe(1);
 		expect(opts.deckIds).toEqual([expect.stringMatching(/general/i)]);
 	});
@@ -97,7 +116,9 @@ describe('AddToStudy in the entry header (#104)', () => {
 		} as never);
 		render(AddToStudy, { props: { entryId: 11, written: '学', kind: 'character' }, context: ctx.context });
 		const choose = await screen.findByRole('button', { name: 'Choose a deck' });
-		await waitFor(() => expect((screen.getByRole('button', { name: 'Add to deck' }) as HTMLButtonElement).disabled).toBe(false));
+		await waitFor(() =>
+			expect((screen.getByRole('button', { name: 'Add to deck' }) as HTMLButtonElement).disabled).toBe(false)
+		);
 		await fireEvent.click(choose);
 		const menu = await screen.findByRole('menu', { name: 'Deck' });
 		await fireEvent.keyDown(menu, { key: 'Escape' });
@@ -105,7 +126,12 @@ describe('AddToStudy in the entry header (#104)', () => {
 		await fireEvent.click(choose);
 		await fireEvent.click(await screen.findByRole('menuitem', { name: 'History' }));
 		await waitFor(() => expect(addCard).toHaveBeenCalled());
-		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [unknown, number, number, Record<string, unknown>];
+		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [
+			unknown,
+			number,
+			number,
+			Record<string, unknown>
+		];
 		expect(ws).toBe(1);
 		expect(opts.deckIds).toEqual(['deck-1']);
 	});

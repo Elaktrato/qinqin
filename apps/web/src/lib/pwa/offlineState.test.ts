@@ -2,7 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserTimers } from '../context/deps';
 import { ALL_SENT_MS, Connectivity, offlineNote, queuedLine, type OfflineState } from './offlineState.svelte';
 
-const base: OfflineState = { online: true, servedFromCacheAt: null, queued: 0, queuedKinds: { reviews: 0, newCards: 0, changes: 0 }, allSentAt: null, prepared: null };
+const base: OfflineState = {
+	online: true,
+	servedFromCacheAt: null,
+	queued: 0,
+	queuedKinds: { reviews: 0, newCards: 0, changes: 0 },
+	allSentAt: null,
+	prepared: null
+};
 
 describe('offlineNote (the offline note in the frame, #356)', () => {
 	it('is null when everything is normal', () => {
@@ -10,7 +17,11 @@ describe('offlineNote (the offline note in the frame, #356)', () => {
 	});
 
 	it('offline, nothing queued', () => {
-		expect(offlineNote({ ...base, online: false }, 0)).toEqual({ title: 'You’re offline', text: 'Study works with saved cards.', icon: 'offline' });
+		expect(offlineNote({ ...base, online: false }, 0)).toEqual({
+			title: 'You’re offline',
+			text: 'Study works with saved cards.',
+			icon: 'offline'
+		});
 	});
 
 	it('offline with a queue, singular and plural', () => {
@@ -47,7 +58,10 @@ describe('offlineNote (the offline note in the frame, #356)', () => {
 	});
 
 	it('"Everything saved offline is sent." only for its five seconds', () => {
-		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS - 1)).toEqual({ title: 'Everything saved offline is sent.', icon: 'check' });
+		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS - 1)).toEqual({
+			title: 'Everything saved offline is sent.',
+			icon: 'check'
+		});
 		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS)).toBeNull();
 	});
 
@@ -75,12 +89,16 @@ describe('queuedLine (what waits, by kind, #455)', () => {
 
 	it('the offline note and the unreachable note use it', () => {
 		const kinds = { reviews: 1, newCards: 1, changes: 0 };
-		expect(offlineNote({ ...base, online: false, queued: 2, queuedKinds: kinds }, 0)?.text).toBe('1 review and 1 new card waiting to be sent when you’re back online.');
-		expect(offlineNote({ ...base, servedFromCacheAt: '', queued: 2, queuedKinds: kinds }, 0)?.text).toBe('1 review and 1 new card waiting to be sent when you’re back online.');
+		expect(offlineNote({ ...base, online: false, queued: 2, queuedKinds: kinds }, 0)?.text).toBe(
+			'1 review and 1 new card waiting to be sent when you’re back online.'
+		);
+		expect(offlineNote({ ...base, servedFromCacheAt: '', queued: 2, queuedKinds: kinds }, 0)?.text).toBe(
+			'1 review and 1 new card waiting to be sent when you’re back online.'
+		);
 	});
 });
 
-describe('Connectivity (the app context\'s)', () => {
+describe("Connectivity (the app context's)", () => {
 	let state: Connectivity;
 	let online = true;
 	beforeEach(() => {

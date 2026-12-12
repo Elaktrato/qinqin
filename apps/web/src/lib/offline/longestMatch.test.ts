@@ -13,10 +13,35 @@ const rulesOf = (lang: string) => (lang === 'ja' ? ja : null);
 
 describe('docs/contracts/offline/longest-match.json (offlineLookup = lookup.Service.Lookup)', () => {
 	const db = offlineDbWith(fixture.dictionaries);
-	for (const c of fixture.cases as { name: string; lang: string; text: string; offset: number; kinds?: string[]; expect: unknown[] }[]) {
+	for (const c of fixture.cases as {
+		name: string;
+		lang: string;
+		text: string;
+		offset: number;
+		kinds?: string[];
+		expect: unknown[];
+	}[]) {
 		it(c.name, async () => {
-			const got = await offlineLookup(await db, { lang: c.lang, text: c.text, offset: c.offset, kinds: c.kinds, rules: rulesOf(c.lang), userId: null });
-			expect(got.map((r) => ({ entryId: r.entryId, term: r.term, reading: r.reading, matched: r.matched, start: r.start, end: r.end, reasons: r.reasons, tags: r.tags }))).toEqual(c.expect);
+			const got = await offlineLookup(await db, {
+				lang: c.lang,
+				text: c.text,
+				offset: c.offset,
+				kinds: c.kinds,
+				rules: rulesOf(c.lang),
+				userId: null
+			});
+			expect(
+				got.map((r) => ({
+					entryId: r.entryId,
+					term: r.term,
+					reading: r.reading,
+					matched: r.matched,
+					start: r.start,
+					end: r.end,
+					reasons: r.reasons,
+					tags: r.tags
+				}))
+			).toEqual(c.expect);
 		});
 	}
 });
@@ -38,7 +63,16 @@ describe('offlineLookup', () => {
 			reasons: ['past'],
 			tags: [],
 			frequencies: [],
-			senses: [{ dictionaryId: 2, dictionaryName: 'Dict ja-fixture', pos: ['v5m'], tags: [], glosses: ['to drink'], xrefs: [] }],
+			senses: [
+				{
+					dictionaryId: 2,
+					dictionaryName: 'Dict ja-fixture',
+					pos: ['v5m'],
+					tags: [],
+					glosses: ['to drink'],
+					xrefs: []
+				}
+			],
 			pri: 92,
 			levels: [],
 			offline: true
@@ -47,13 +81,29 @@ describe('offlineLookup', () => {
 
 	it('without a rule table matches surface forms only', async () => {
 		const db = await offlineDbWith(fixture.dictionaries);
-		expect(await offlineLookup(db, { lang: 'ja', text: '飲んだ', offset: 0, rules: null, userId: null })).toEqual([]);
-		expect((await offlineLookup(db, { lang: 'ja', text: '食べる', offset: 0, rules: null, userId: null })).map((r) => r.entryId)).toEqual([13, 34]);
+		expect(await offlineLookup(db, { lang: 'ja', text: '飲んだ', offset: 0, rules: null, userId: null })).toEqual(
+			[]
+		);
+		expect(
+			(await offlineLookup(db, { lang: 'ja', text: '食べる', offset: 0, rules: null, userId: null })).map(
+				(r) => r.entryId
+			)
+		).toEqual([13, 34]);
 	});
 
-	it('shows the signed-in person\'s corrections on the result, never another person\'s', async () => {
+	it("shows the signed-in person's corrections on the result, never another person's", async () => {
 		const db = await offlineDbWith(fixture.dictionaries);
-		const items: OverlayItem[] = [{ id: 21, entryId: 25, kind: 'meaning', groupId: null, groupName: null, patch: { sense: { dictionaryId: 2, ord: 0, pos: ['v5m'], glosses: ['to swallow'] } }, decidedAt: '' }];
+		const items: OverlayItem[] = [
+			{
+				id: 21,
+				entryId: 25,
+				kind: 'meaning',
+				groupId: null,
+				groupName: null,
+				patch: { sense: { dictionaryId: 2, ord: 0, pos: ['v5m'], glosses: ['to swallow'] } },
+				decidedAt: ''
+			}
+		];
 		await db.putCorrections({ language: 'ja', userId: 5, body: JSON.stringify(items), items, fetchedAt: '' });
 		const mine = await offlineLookup(db, { lang: 'ja', text: '飲む', offset: 0, rules: ja, userId: 5 });
 		expect(mine[0].senses[0].glosses).toEqual(['to swallow']);

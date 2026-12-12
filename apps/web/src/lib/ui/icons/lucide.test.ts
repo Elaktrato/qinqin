@@ -8,7 +8,23 @@ import { ICONS, LUCIDE_NAMES, LUCIDE_VERSION } from './lucide';
 import { PINNED_VERSION, WANTED, checkPackage } from '../../../../scripts/vendor-icons.mjs';
 
 const web = join(__dirname, '..', '..', '..', '..');
-const GEOMETRY = new Set(['d', 'cx', 'cy', 'r', 'x', 'y', 'width', 'height', 'rx', 'ry', 'x1', 'x2', 'y1', 'y2', 'points']);
+const GEOMETRY = new Set([
+	'd',
+	'cx',
+	'cy',
+	'r',
+	'x',
+	'y',
+	'width',
+	'height',
+	'rx',
+	'ry',
+	'x1',
+	'x2',
+	'y1',
+	'y2',
+	'points'
+]);
 
 describe('vendored Lucide icons', () => {
 	it('holds exactly the icons the script wants, under our names', () => {

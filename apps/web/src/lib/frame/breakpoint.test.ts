@@ -1,6 +1,12 @@
 // The frame's one layout switch (#99): the number, the layout's CSS and onLeavePhoneFrame.
 import { describe, expect, it, vi } from 'vitest';
-import { PHONE_MAX_WIDTH, PHONE_MEDIA_QUERY, FRAME_PHONE_BREAKPOINT, followPhoneFrame, onLeavePhoneFrame } from './breakpoint';
+import {
+	PHONE_MAX_WIDTH,
+	PHONE_MEDIA_QUERY,
+	FRAME_PHONE_BREAKPOINT,
+	followPhoneFrame,
+	onLeavePhoneFrame
+} from './breakpoint';
 import phoneBar from './PhoneBar.svelte?raw';
 import breakpointSource from './breakpoint.ts?raw';
 import layout from '../../routes/+layout.svelte?raw';
@@ -11,7 +17,11 @@ describe('the phone breakpoint', () => {
 		const remove = vi.fn();
 		vi.stubGlobal(
 			'matchMedia',
-			vi.fn(() => ({ matches: true, addEventListener: (_: string, fn: typeof listener) => (listener = fn), removeEventListener: remove }))
+			vi.fn(() => ({
+				matches: true,
+				addEventListener: (_: string, fn: typeof listener) => (listener = fn),
+				removeEventListener: remove
+			}))
 		);
 		try {
 			const seen: boolean[] = [];
@@ -43,7 +53,10 @@ describe('the phone breakpoint', () => {
 		const remove = vi.fn();
 		vi.stubGlobal(
 			'matchMedia',
-			vi.fn(() => ({ addEventListener: (_: string, fn: typeof listener) => (listener = fn), removeEventListener: remove }))
+			vi.fn(() => ({
+				addEventListener: (_: string, fn: typeof listener) => (listener = fn),
+				removeEventListener: remove
+			}))
 		);
 		try {
 			const run = vi.fn();

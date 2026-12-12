@@ -90,7 +90,10 @@ export interface PlanConfig {
 /** Share `size` questions evenly over the pools, a pool never giving more than it has; the rest goes to the others, lower levels first. */
 function allocate(capacity: readonly number[], size: number): number[] {
 	const out = capacity.map(() => 0);
-	let left = Math.min(size, capacity.reduce((a, b) => a + b, 0));
+	let left = Math.min(
+		size,
+		capacity.reduce((a, b) => a + b, 0)
+	);
 	while (left > 0) {
 		const open = capacity.map((_, i) => i).filter((i) => out[i] < capacity[i]);
 		const each = Math.max(1, Math.floor(left / open.length));
@@ -107,7 +110,8 @@ function allocate(capacity: readonly number[], size: number): number[] {
 /** planCheck: the coverage by the learner's data and the sample to ask. */
 export function planCheck(config: PlanConfig): CheckPlan {
 	const { levels, target, index } = config;
-	if (!Number.isInteger(target) || target < 1 || target > levels.length) throw new Error('level check: target outside the levels');
+	if (!Number.isInteger(target) || target < 1 || target > levels.length)
+		throw new Error('level check: target outside the levels');
 	const seen = new Set<number>();
 	const pools: number[][] = [];
 	const rows: LevelCoverage[] = [];
@@ -130,7 +134,12 @@ export function planCheck(config: PlanConfig): CheckPlan {
 		rows.push(row);
 	}
 	const total = rows.reduce<Coverage>(
-		(sum, r) => ({ known: sum.known + r.known, learning: sum.learning + r.learning, unseen: sum.unseen + r.unseen, total: sum.total + r.total }),
+		(sum, r) => ({
+			known: sum.known + r.known,
+			learning: sum.learning + r.learning,
+			unseen: sum.unseen + r.unseen,
+			total: sum.total + r.total
+		}),
 		{ known: 0, learning: 0, unseen: 0, total: 0 }
 	);
 	const quota = allocate(
@@ -194,7 +203,9 @@ export function checkEstimate(plan: CheckPlan, answers: readonly boolean[]): Che
 		return { name: l.name, share: at(rate), low: at(lo), high: at(hi), asked: n, exact, pooled: !exact && !own };
 	});
 	const weighted = (value: (l: LevelEstimate) => number): number =>
-		plan.total.total === 0 ? 0 : perLevel.reduce((acc, l, i) => acc + value(l) * plan.levels[i].total, 0) / plan.total.total;
+		plan.total.total === 0
+			? 0
+			: perLevel.reduce((acc, l, i) => acc + value(l) * plan.levels[i].total, 0) / plan.total.total;
 	const share = weighted((l) => l.share);
 	const first = perLevel.findIndex((l) => l.share < READY_SHARE);
 	return {

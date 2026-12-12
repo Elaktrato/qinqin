@@ -119,11 +119,7 @@ const FLAT_DEGREES = 25;
  */
 export function toneFromGesture(dx: number, dy: number, minDistance?: number): Tone;
 export function toneFromGesture(path: readonly GesturePoint[], minDistance?: number): Tone;
-export function toneFromGesture(
-	first: number | readonly GesturePoint[],
-	second?: number,
-	third?: number
-): Tone {
+export function toneFromGesture(first: number | readonly GesturePoint[], second?: number, third?: number): Tone {
 	if (typeof first === 'number') {
 		return vectorTone(first, second ?? 0, third ?? DEFAULT_MIN_DISTANCE);
 	}
@@ -250,7 +246,13 @@ export function toneVerdict(
 	if (best === null) {
 		return { correct: false, wrong: chosen.length, marks: chosen.map(() => false), best: null, spoken: null };
 	}
-	return { correct: bestWrong === 0, wrong: bestWrong, marks: best.marks, best: [...best.reading], spoken: best.spoken };
+	return {
+		correct: bestWrong === 0,
+		wrong: bestWrong,
+		marks: best.marks,
+		best: [...best.reading],
+		spoken: best.spoken
+	};
 }
 
 /**

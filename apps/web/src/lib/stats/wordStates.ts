@@ -45,8 +45,12 @@ export function emptyCounts(): WordStateCounts {
 	return { new: 0, learning: 0, young: 0, mature: 0, mastered: 0, total: 0 };
 }
 
-type ScheduleFn = (cardId: string, history: readonly ReviewEvent[], now: Date,
-	w: readonly number[], clock: StudyClock
+type ScheduleFn = (
+	cardId: string,
+	history: readonly ReviewEvent[],
+	now: Date,
+	w: readonly number[],
+	clock: StudyClock
 ) => Schedule | null;
 
 function reviewsByCard(reviews: readonly ReviewEvent[]): Map<string, ReviewEvent[]> {

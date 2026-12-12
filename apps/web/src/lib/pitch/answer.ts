@@ -41,7 +41,8 @@ function decodeAccent(raw: unknown, morae: number): PitchAccent | null {
 }
 
 function decodeReading(raw: unknown): ReadingPitch | null {
-	if (!isObject(raw) || !nonEmpty(raw.reading) || !Array.isArray(raw.morae) || !Array.isArray(raw.accents)) return null;
+	if (!isObject(raw) || !nonEmpty(raw.reading) || !Array.isArray(raw.morae) || !Array.isArray(raw.accents))
+		return null;
 	const morae = splitMorae(raw.reading);
 	const served: unknown[] = raw.morae;
 	if (morae === null || morae.length !== served.length || morae.some((m, i) => m !== served[i])) return null;

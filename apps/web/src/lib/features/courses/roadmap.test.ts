@@ -8,10 +8,19 @@ const course = testCourse();
 let n = 0;
 function ev(payload: Record<string, unknown>): StudyEvent {
 	n += 1;
-	return { id: `e${String(n).padStart(3, '0')}`, workspaceId: 7, device: 'web', ts: `2026-11-28T08:${String(n).padStart(2, '0')}:00Z`, type: 'course', payload: { course: 'zh-test', ...payload } };
+	return {
+		id: `e${String(n).padStart(3, '0')}`,
+		workspaceId: 7,
+		device: 'web',
+		ts: `2026-11-28T08:${String(n).padStart(2, '0')}:00Z`,
+		type: 'course',
+		payload: { course: 'zh-test', ...payload }
+	};
 }
-const finished = (unit: string, lesson: string, words: string[] = []) => ev({ kind: 'lesson-finished', unit, lesson, score: 1, total: 1, words });
-const map = (events: StudyEvent[], known: number[] = []) => roadmap(course, courseState(course, { courseEvents: events, known }));
+const finished = (unit: string, lesson: string, words: string[] = []) =>
+	ev({ kind: 'lesson-finished', unit, lesson, score: 1, total: 1, words });
+const map = (events: StudyEvent[], known: number[] = []) =>
+	roadmap(course, courseState(course, { courseEvents: events, known }));
 
 describe('the roadmap model (#222)', () => {
 	it('a fresh learner: the first unit is current with its first lesson next, the rest locked', () => {
@@ -24,7 +33,14 @@ describe('the roadmap model (#222)', () => {
 		const sounds = r.sections[0].units[0];
 		expect(sounds).toMatchObject({ id: 'sounds', title: 'sounds', status: 'current', current: true });
 		expect(sounds.lessons).toEqual([
-			{ id: 'listening', kind: 'listening', label: 'Listening', status: 'next', started: false, href: '/courses/play/zh-test/sounds/listening' }
+			{
+				id: 'listening',
+				kind: 'listening',
+				label: 'Listening',
+				status: 'next',
+				started: false,
+				href: '/courses/play/zh-test/sounds/listening'
+			}
 		]);
 		expect(r.next).toEqual({ href: '/courses/play/zh-test/sounds/listening', label: 'Listening', unit: 'sounds' });
 		expect(r.met).toBe(0);
@@ -47,12 +63,23 @@ describe('the roadmap model (#222)', () => {
 	});
 
 	it('when every lesson of the current unit is done, its next step is the unit test', () => {
-		const events = [finished('sounds', 'listening'), finished('hello', 'script'), finished('hello', 'words-1', ['你好', '谢谢']), finished('hello', 'grammar-shi'), finished('hello', 'practice'), finished('hello', 'reading')];
+		const events = [
+			finished('sounds', 'listening'),
+			finished('hello', 'script'),
+			finished('hello', 'words-1', ['你好', '谢谢']),
+			finished('hello', 'grammar-shi'),
+			finished('hello', 'practice'),
+			finished('hello', 'reading')
+		];
 		const r = map(events);
 		const hello = r.sections[1].units[0];
 		expect(hello.status).toBe('current');
 		expect(hello.next).toBe('test');
-		expect(r.next).toEqual({ href: '/courses/play/zh-test/hello/test', label: 'Take the unit test', unit: 'hello' });
+		expect(r.next).toEqual({
+			href: '/courses/play/zh-test/hello/test',
+			label: 'Take the unit test',
+			unit: 'hello'
+		});
 		expect(r.met).toBe(2);
 	});
 
@@ -81,7 +108,14 @@ describe('the roadmap model (#222)', () => {
 		const hello = map(events).sections[1].units[0];
 		expect(hello.status).toBe('done');
 		expect(hello.catchUp).toEqual([
-			{ id: 'catch-up-1', kind: 'words', label: 'Catch-up 1', status: 'next', started: false, href: '/courses/play/zh-test/hello/catch-up-1' }
+			{
+				id: 'catch-up-1',
+				kind: 'words',
+				label: 'Catch-up 1',
+				status: 'next',
+				started: false,
+				href: '/courses/play/zh-test/hello/catch-up-1'
+			}
 		]);
 	});
 
@@ -89,7 +123,14 @@ describe('the roadmap model (#222)', () => {
 		expect(MILESTONE_WORDS).toEqual([50, 100, 250, 500, 1000, 1500, 2000, 3000]);
 		const big = testCourse();
 		const unit = big.sections[1].units[0];
-		unit.words = Array.from({ length: 60 }, (_, i) => ({ key: `w${i}`, form: `w${i}`, reading: '', entryId: 1000 + i, rank: null, topics: [] }));
+		unit.words = Array.from({ length: 60 }, (_, i) => ({
+			key: `w${i}`,
+			form: `w${i}`,
+			reading: '',
+			entryId: 1000 + i,
+			rank: null,
+			topics: []
+		}));
 		const r = roadmap(big, courseState(big, { courseEvents: [], known: [] }));
 		expect(r.sections[1].units[0].milestones).toEqual([{ words: 50, reached: false }]);
 		expect(r.sections[1].units[1].milestones).toEqual([]);
@@ -97,7 +138,10 @@ describe('the roadmap model (#222)', () => {
 
 	it('a section titled with its level name shows the level once (no "≈ N5 · ≈ N5")', () => {
 		expect(map([]).sections.map((s) => s.levelName)).toEqual([null, '1', '2']);
-		const named = { ...course, sections: course.sections.map((s) => (s.levelName === null ? s : { ...s, title: { en: s.levelName } })) };
+		const named = {
+			...course,
+			sections: course.sections.map((s) => (s.levelName === null ? s : { ...s, title: { en: s.levelName } }))
+		};
 		const r = roadmap(named, courseState(named, { courseEvents: [], known: [] }));
 		expect(r.sections.map((s) => [s.title, s.levelName])).toEqual([
 			['Start', null],
@@ -114,8 +158,12 @@ describe('the roadmap model (#222)', () => {
 	it('placement (#224): "Find your place" starts at the first section with an exam while no unit of one is done', () => {
 		expect(map([]).placement).toBe('/courses/play/zh-test/section/level-1/placement');
 		// The start section's unit done: still offered.
-		expect(map([finished('sounds', 'listening')]).placement).toBe('/courses/play/zh-test/section/level-1/placement');
-		expect(map([ev({ kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: true })]).placement).toBeNull();
+		expect(map([finished('sounds', 'listening')]).placement).toBe(
+			'/courses/play/zh-test/section/level-1/placement'
+		);
+		expect(
+			map([ev({ kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: true })]).placement
+		).toBeNull();
 		expect(map([ev({ kind: 'placement', section: 'level-1' })]).placement).toBeNull();
 	});
 });

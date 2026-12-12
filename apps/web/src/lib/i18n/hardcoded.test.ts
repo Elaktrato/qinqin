@@ -23,7 +23,10 @@ const pendingFiles: Record<Rule, string[]> = { text: [], intl: [], lang: [], err
 
 /** Test support never ships: tests, `*.test.svelte` stubs, declaration files and `testing/` folders. */
 const isLinted = (rel: string): boolean =>
-	/\.(svelte|ts)$/.test(rel) && !/\.test\.(ts|svelte)$/.test(rel) && !rel.endsWith('.d.ts') && !/(^|\/)testing\//.test(rel);
+	/\.(svelte|ts)$/.test(rel) &&
+	!/\.test\.(ts|svelte)$/.test(rel) &&
+	!rel.endsWith('.d.ts') &&
+	!/(^|\/)testing\//.test(rel);
 
 function walk(dir: string): string[] {
 	const out: string[] = [];
@@ -82,7 +85,9 @@ describe.each(['text', 'intl', 'lang', 'errmsg'] as const)('%s lint', (rule) => 
 	});
 
 	it('pending lists only existing files that still have findings, sorted', () => {
-		const stale = pendingFiles[rule].filter((rel) => !all.has(rel) || all.get(rel)![rule].every((f) => allowed(rel, f)));
+		const stale = pendingFiles[rule].filter(
+			(rel) => !all.has(rel) || all.get(rel)![rule].every((f) => allowed(rel, f))
+		);
 		expect(stale).toEqual([]);
 		expect(pendingFiles[rule]).toEqual([...pendingFiles[rule]].sort());
 	});
@@ -92,7 +97,11 @@ describe('allowlist.json', () => {
 	it('every entry has a reason and still matches a finding', () => {
 		const unused = allowlist.filter((a) => {
 			const f = all.get(a.file);
-			return a.reason.trim() === '' || f === undefined || ![...f.text, ...f.intl, ...f.lang, ...f.errmsg].some((x) => x.text === a.text);
+			return (
+				a.reason.trim() === '' ||
+				f === undefined ||
+				![...f.text, ...f.intl, ...f.lang, ...f.errmsg].some((x) => x.text === a.text)
+			);
 		});
 		expect(unused).toEqual([]);
 	});

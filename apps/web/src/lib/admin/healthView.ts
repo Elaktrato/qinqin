@@ -125,7 +125,8 @@ function args(f: HealthFinding): MessageArgs {
 		if (typeof v === 'boolean') continue;
 		out[k] = typeof v === 'number' && /bytes$/i.test(k) ? formatSize(v) : v;
 	}
-	if (f.check === 'packs.files' && f.code === 'damaged') out.count = Number(f.params.missing ?? 0) + Number(f.params.damaged ?? 0);
+	if (f.check === 'packs.files' && f.code === 'damaged')
+		out.count = Number(f.params.missing ?? 0) + Number(f.params.damaged ?? 0);
 	if (f.check === 'settings.postQuantum' && f.code === 'unreachable') {
 		const key = PQ_REASONS[String(f.params.reason ?? '')];
 		if (!key) throw new Error('unknown reason'); // a newer server's reason: its own line
@@ -138,7 +139,8 @@ function args(f: HealthFinding): MessageArgs {
 
 /** The line of a finding in the interface language; the server's English line for a code without one. */
 export function findingText(f: HealthFinding): string {
-	if (f.code === 'more' && typeof f.params.count === 'number') return t('admin.health.more', { count: f.params.count });
+	if (f.code === 'more' && typeof f.params.count === 'number')
+		return t('admin.health.more', { count: f.params.count });
 	if (f.code === 'error') return t('admin.health.error', { error: String(f.params.error ?? '') });
 	const key = FINDING_KEYS[`${f.check}.${f.code}`];
 	if (!key) return f.message;
@@ -153,7 +155,13 @@ export function findingText(f: HealthFinding): string {
  * The fix to show: a command to run on the server, an Admin section to open, a repair, or a wiki page that explains
  * it; none for a passed check.
  */
-export function fixOf(f: HealthFinding): { command?: string; href?: string; section?: string; repair?: HealthRepair; docs?: string } {
+export function fixOf(f: HealthFinding): {
+	command?: string;
+	href?: string;
+	section?: string;
+	repair?: HealthRepair;
+	docs?: string;
+} {
 	if (!f.fix || f.level === 'ok') return {};
 	if (f.fix.repair) return { repair: f.fix.repair };
 	if (f.fix.command) return { command: f.fix.command };

@@ -12,7 +12,9 @@ import { startServer, type RunningServer } from '../support/server';
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `passkeys-w${workerInfo.workerIndex}`, { localhost: true });
+			const server = await startServer(workerInfo.project.outputDir, `passkeys-w${workerInfo.workerIndex}`, {
+				localhost: true
+			});
 			await use(server);
 			await server.stop();
 		},
@@ -27,8 +29,9 @@ const test = base.extend<object, { server: RunningServer }>({
 async function virtualAuthenticator(page: Page): Promise<void> {
 	await page.addInitScript(() => {
 		if (localStorage.getItem('e2e.passkeyAutofill') !== '1') {
-			(PublicKeyCredential as unknown as { isConditionalMediationAvailable: () => Promise<boolean> }).isConditionalMediationAvailable =
-				async () => false;
+			(
+				PublicKeyCredential as unknown as { isConditionalMediationAvailable: () => Promise<boolean> }
+			).isConditionalMediationAvailable = async () => false;
 		}
 	});
 	const cdp = await page.context().newCDPSession(page);
@@ -111,6 +114,8 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	await section.getByRole('button', { name: 'Confirm with a passkey instead' }).click();
 	await expect(section.getByText('Passkey removed.')).toBeVisible();
 	await expect(section.getByText('You have no passkeys yet.')).toBeVisible();
-	const login = await page.request.post('/api/auth/login', { data: { username: learner.username, password: learner.password } });
+	const login = await page.request.post('/api/auth/login', {
+		data: { username: learner.username, password: learner.password }
+	});
 	expect((await login.json()).status).toBe('ok');
 });

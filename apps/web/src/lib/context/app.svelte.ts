@@ -66,7 +66,12 @@ export class AppContext {
 			}
 		});
 		this.worker = createWorkerRegistration(
-			deps.worker ?? { isSecureContext: false, serviceWorker: undefined, reload: () => undefined, setInterval: () => 0 }
+			deps.worker ?? {
+				isSecureContext: false,
+				serviceWorker: undefined,
+				reload: () => undefined,
+				setInterval: () => 0
+			}
 		);
 		this.theme = createThemeStore({ storage: deps.local });
 		this.navLayout = createNavLayoutStore({ storage: deps.local, now: deps.now });
@@ -127,11 +132,15 @@ export class AppContext {
 		const current = this.#session;
 		// The session ends when the token goes, or when `me` names another user
 		// than the one it holds; a user not known yet (`me` in flight) keeps it.
-		if (current !== null && (state.token === null || (id !== null && current.user !== null && id !== current.user))) {
+		if (
+			current !== null &&
+			(state.token === null || (id !== null && current.user !== null && id !== current.user))
+		) {
 			this.#end(reason ?? 'switched');
 		}
 		if (state.token === null) return;
-		if (this.#session === null) this.#session = createSession({ ...this.deps, auth: this.auth, offline: this.offline }, id);
+		if (this.#session === null)
+			this.#session = createSession({ ...this.deps, auth: this.auth, offline: this.offline }, id);
 		else if (id !== null) this.#session.adopt(id);
 	}
 

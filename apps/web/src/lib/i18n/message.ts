@@ -205,9 +205,10 @@ export function parseMessage(message: string): ParsedMessage {
 	if (hit !== undefined) return hit;
 	const p = new Parser(message);
 	const segments = p.sequence({ branch: false, tag: null });
-	const parsed: ParsedMessage = p.i === 0 && message.startsWith('{') && segments.length === 0 && message.length > 0
-		? { segments: [], plural: p.plural() }
-		: { segments, plural: null };
+	const parsed: ParsedMessage =
+		p.i === 0 && message.startsWith('{') && segments.length === 0 && message.length > 0
+			? { segments: [], plural: p.plural() }
+			: { segments, plural: null };
 	parsedCache.set(message, parsed);
 	return parsed;
 }

@@ -18,7 +18,11 @@ vi.mock('#lib/api/library.ts', () => ({
 	updateHighlight: vi.fn(),
 	deleteHighlight: vi.fn()
 }));
-vi.mock('#lib/api/segment.ts', () => ({ segmentWithReadings: vi.fn(async () => []), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
+vi.mock('#lib/api/segment.ts', () => ({
+	segmentWithReadings: vi.fn(async () => []),
+	segmentAt: vi.fn(async () => null),
+	segmentBatch: vi.fn()
+}));
 
 import { goto } from '$app/navigation';
 import { getBook, getChapter } from '#lib/api/library.ts';
@@ -68,7 +72,10 @@ beforeEach(() => {
 	// The server's copy comes back merged, as PUT /api/workspaces/{id} answers.
 	let settings: Record<string, Record<string, unknown>> = { readAloud: { rate: 1.25 } };
 	const hold = () =>
-		ctx.session.workspaces.set({ list: [{ id: 7, language: 'ja', name: '', settings, updatedAt: '' }], current: null } as never);
+		ctx.session.workspaces.set({
+			list: [{ id: 7, language: 'ja', name: '', settings, updatedAt: '' }],
+			current: null
+		} as never);
 	hold();
 	vi.spyOn(ctx.session.workspaces, 'setSettings').mockImplementation(async (_id, patch) => {
 		const p = patch as Record<string, Record<string, unknown>>;
@@ -79,8 +86,19 @@ beforeEach(() => {
 	vi.stubGlobal('IntersectionObserver', FakeObserver);
 	vi.stubGlobal('ResizeObserver', FakeObserver);
 	vi.mocked(getBook).mockResolvedValue({
-		id: 1, workspaceId: 7, language: 'ja', title: 'T', author: '', source: '', sourceId: '', sourceUrl: '',
-		attribution: '', licenseNote: '', chapterCount: 2, position: '', createdAt: ''
+		id: 1,
+		workspaceId: 7,
+		language: 'ja',
+		title: 'T',
+		author: '',
+		source: '',
+		sourceId: '',
+		sourceUrl: '',
+		attribution: '',
+		licenseNote: '',
+		chapterCount: 2,
+		position: '',
+		createdAt: ''
 	});
 	vi.mocked(getChapter).mockResolvedValue({ title: 'One', paragraphs: [[{ text: '一です。二です。' }]] });
 	vi.mocked(goto).mockClear();
@@ -121,7 +139,12 @@ describe('BookView read aloud', () => {
 		await fireEvent.change(screen.getByRole('combobox', { name: 'Speed' }), { target: { value: '0.75' } });
 		expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(7, { readAloud: { rate: 0.75 } });
 		// The sentence starts again at the new speed.
-		await waitFor(() => expect(spoken.map((u) => [u.text, u.rate])).toEqual([['一です。', 1.25], ['一です。', 0.75]]));
+		await waitFor(() =>
+			expect(spoken.map((u) => [u.text, u.rate])).toEqual([
+				['一です。', 1.25],
+				['一です。', 0.75]
+			])
+		);
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Shadowing' }));
 		expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(7, { readAloud: { shadowing: true } });
 	});
@@ -160,7 +183,9 @@ describe('BookView read aloud', () => {
 		stubSpeech([{ lang: 'en-US' }]);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Read aloud' }));
-		await waitFor(() => expect(screen.getAllByText(/There’s no Japanese voice on this device/).length).toBeGreaterThan(0));
+		await waitFor(() =>
+			expect(screen.getAllByText(/There’s no Japanese voice on this device/).length).toBeGreaterThan(0)
+		);
 		expect(spoken).toEqual([]);
 		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Try again' })));
 		expect(live()).toMatch(/no Japanese voice/);

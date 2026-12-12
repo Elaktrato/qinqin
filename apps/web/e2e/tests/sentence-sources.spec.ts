@@ -27,7 +27,9 @@ test('a saved sentence links back to its place in the book', async ({ page, lear
 	await sheet.getByRole('button', { name: 'Save this sentence for 水' }).click();
 	await expect(sheet.getByText('Sentence saved as a new card.')).toBeVisible();
 
-	const entry = await learner.api.get<{ sentences: { userId: number | null; source?: Record<string, unknown> }[] }>(`/api/entries/${entryId}`);
+	const entry = await learner.api.get<{ sentences: { userId: number | null; source?: Record<string, unknown> }[] }>(
+		`/api/entries/${entryId}`
+	);
 	const own = entry.sentences.filter((s) => s.userId !== null);
 	expect(own.map((s) => s.source)).toEqual([
 		{ kind: 'book', bookId, title: '水の本', chapter: 0, paragraph: expect.any(Number), start: 2, end: 3 }

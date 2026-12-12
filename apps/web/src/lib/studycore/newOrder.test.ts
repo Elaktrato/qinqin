@@ -94,7 +94,10 @@ describe('randomKey', () => {
 	it('an item keeps its relative place when others leave (stable within a session)', () => {
 		const ids = Array.from({ length: 30 }, (_, i) => i + 1);
 		const full = orderNew(ids, randomKey(7));
-		const fewer = orderNew(ids.filter((id) => id % 3 !== 0), randomKey(7));
+		const fewer = orderNew(
+			ids.filter((id) => id % 3 !== 0),
+			randomKey(7)
+		);
 		expect(full.filter((id) => id % 3 !== 0)).toEqual(fewer);
 	});
 });

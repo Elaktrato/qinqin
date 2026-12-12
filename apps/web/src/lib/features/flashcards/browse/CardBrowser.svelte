@@ -52,7 +52,15 @@
 	} from './browseView';
 	import { BrowseSelection } from './selection.svelte';
 	import { choiceQuery, savedFilterChoices, selectedChoice } from './savedFilterChoices';
-	import { activeFilters, filterRows, parseQuery, rowState, writeQuery, type BrowseQuery, type SortKey } from './query';
+	import {
+		activeFilters,
+		filterRows,
+		parseQuery,
+		rowState,
+		writeQuery,
+		type BrowseQuery,
+		type SortKey
+	} from './query';
 	import {
 		CARD_FILTERS_KEY,
 		newFilterId,
@@ -140,9 +148,13 @@
 	// ---- rows and the query -----------------------------------------------------------------------
 	const facts = $derived(data === null ? new Map() : cardFacts(data.reviews));
 	const buried = $derived(
-		data === null ? new Set<string>() : buriedNow({ cards: data.cards, reviews: data.reviews, now: data.now, studyDay: data.ctx.day }).cardIds
+		data === null
+			? new Set<string>()
+			: buriedNow({ cards: data.cards, reviews: data.reviews, now: data.now, studyDay: data.ctx.day }).cardIds
 	);
-	const rows = $derived(data === null ? [] : buildRows({ cards: data.cards, facts, index: data.index, bases, buried }));
+	const rows = $derived(
+		data === null ? [] : buildRows({ cards: data.cards, facts, index: data.index, bases, buried })
+	);
 
 	const deckList = $derived(data === null ? [] : deckChoices(data.decks));
 	const deckNames = $derived(new Map(deckList.map((d) => [d.id, d.name])));
@@ -192,7 +204,11 @@
 	// ---- the card panel ---------------------------------------------------------------------------
 	let pushedCard = false;
 	const openRow = $derived(openId === null ? null : (rows.find((row) => row.card.id === openId) ?? null));
-	const history = $derived(openRow === null || data === null ? [] : cardHistory(openRow.card.id, data.reviews, data.weights, data.ctx.clock));
+	const history = $derived(
+		openRow === null || data === null
+			? []
+			: cardHistory(openRow.card.id, data.reviews, data.weights, data.ctx.clock)
+	);
 	let panelOpen = $derived(openRow !== null);
 
 	function openCard(row: BrowseRow): void {
@@ -224,7 +240,12 @@
 	let busy = $state(false);
 	let progress = $state<{ done: number; total: number } | null>(null);
 	let error = $state('');
-	let undo = $state<{ ws: number; rows: import('#lib/studycore/types.ts').StudyCard[]; revive: boolean; text: string } | null>(null);
+	let undo = $state<{
+		ws: number;
+		rows: import('#lib/studycore/types.ts').StudyCard[];
+		revive: boolean;
+		text: string;
+	} | null>(null);
 	let undoTimer: ReturnType<typeof setTimeout> | undefined;
 	let undoPaused = false;
 
@@ -243,7 +264,9 @@
 		const asked = new Set(ids);
 		const target = change.type === 'move' ? deckName(change.deckId) : '';
 		try {
-			const before = await bulkCards(session.study, ws, ids, change, { onProgress: (done, total) => (progress = { done, total }) });
+			const before = await bulkCards(session.study, ws, ids, change, {
+				onProgress: (done, total) => (progress = { done, total })
+			});
 			const count = before.filter((row) => asked.has(row.id)).length || before.length;
 			if (before.length > 0) {
 				undo = { ws, rows: before, revive: change.type === 'delete', text: doneText(change, count, target) };
@@ -253,7 +276,12 @@
 		} catch (err) {
 			error = errorText(err, t('flashcards.browse.failed'));
 			if (err instanceof PartialCardsError && err.rows.length > 0) {
-				undo = { ws, rows: err.rows, revive: change.type === 'delete', text: doneText(change, err.rows.length, target) };
+				undo = {
+					ws,
+					rows: err.rows,
+					revive: change.type === 'delete',
+					text: doneText(change, err.rows.length, target)
+				};
 				armUndo();
 			}
 		} finally {
@@ -270,7 +298,10 @@
 		clearTimeout(undoTimer);
 		busy = true;
 		try {
-			await bulkRestore(session.study, slot.ws, slot.rows, { revive: slot.revive, onProgress: (done, total) => (progress = { done, total }) });
+			await bulkRestore(session.study, slot.ws, slot.rows, {
+				revive: slot.revive,
+				onProgress: (done, total) => (progress = { done, total })
+			});
 		} catch (err) {
 			error = errorText(err, t('study.store.undoFailed'));
 		} finally {
@@ -291,7 +322,9 @@
 	// The selection, or every card the filters show; the server builds the file.
 	let exportOpen = $state(false);
 	let exportStarted = $state(false);
-	const exportRows = $derived(chosen.length > 0 ? filtered.filter((row) => selection.selected.has(row.card.id)) : filtered);
+	const exportRows = $derived(
+		chosen.length > 0 ? filtered.filter((row) => selection.selected.has(row.card.id)) : filtered
+	);
 	function openExport(): void {
 		exportStarted = false;
 		exportOpen = true;
@@ -336,7 +369,8 @@
 					return;
 				}
 				{
-					const change: BulkChange = dialog === 'tag' ? { type: 'tag', tag: tagInput } : { type: 'untag', tag: tagInput };
+					const change: BulkChange =
+						dialog === 'tag' ? { type: 'tag', tag: tagInput } : { type: 'untag', tag: tagInput };
 					closeDialog();
 					void run(change, ids);
 				}
@@ -424,7 +458,11 @@
 
 <div class="browser">
 	<!-- The screen head (#369): the back chevron to Decks and the title, as every Study page. -->
-	<PageHead title={t('flashcards.browse.title')} back={flashcardsHref({ view: 'list' })} backLabel={t('flashcards.deck.back')} />
+	<PageHead
+		title={t('flashcards.browse.title')}
+		back={flashcardsHref({ view: 'list' })}
+		backLabel={t('flashcards.deck.back')}
+	/>
 
 	{#if store.status === 'loading'}
 		<p role="status">{t('flashcards.browse.loading')}</p>
@@ -448,15 +486,21 @@
 					/>
 				</div>
 				{#if !wide}
-					<Button onclick={() => (filtersOpen = true)}
-						>{filterCount > 0 ? t('flashcards.browse.filtersCount', { count: filterCount }) : t('flashcards.browse.filters')}</Button
-					>
+					<Button onclick={() => (filtersOpen = true)}>
+						{filterCount > 0
+							? t('flashcards.browse.filtersCount', { count: filterCount })
+							: t('flashcards.browse.filters')}
+					</Button>
 				{/if}
 			</div>
 
 			{#if wide}
 				<details class="wide-filters" open>
-					<summary>{filterCount > 0 ? t('flashcards.browse.filtersCount', { count: filterCount }) : t('flashcards.browse.filters')}</summary>
+					<summary>
+						{filterCount > 0
+							? t('flashcards.browse.filtersCount', { count: filterCount })
+							: t('flashcards.browse.filters')}
+					</summary>
 					<FilterPanel
 						{query}
 						decks={deckList}
@@ -475,7 +519,11 @@
 					/>
 				</details>
 			{:else}
-				<Sheet bind:open={filtersOpen} label={t('flashcards.browse.filters')} title={t('flashcards.browse.filters')}>
+				<Sheet
+					bind:open={filtersOpen}
+					label={t('flashcards.browse.filters')}
+					title={t('flashcards.browse.filters')}
+				>
 					<FilterPanel
 						{query}
 						decks={deckList}
@@ -499,7 +547,9 @@
 				</Sheet>
 			{/if}
 
-			<p class="count" aria-live="polite">{t('flashcards.browse.count', { count: rows.length, shown: n(filtered.length) })}</p>
+			<p class="count" aria-live="polite">
+				{t('flashcards.browse.count', { count: rows.length, shown: n(filtered.length) })}
+			</p>
 			{#if basesFailed}
 				<p class="hint">{t('flashcards.browse.basesFailed')}</p>
 			{:else if basesMissing > 0}
@@ -508,7 +558,12 @@
 
 			<div class="bar" role="group" aria-label={t('flashcards.browse.selection')}>
 				<label class="check">
-					<input type="checkbox" checked={allChosen} disabled={filtered.length === 0} onchange={() => selection.toggleAll(filtered, allChosen)} />
+					<input
+						type="checkbox"
+						checked={allChosen}
+						disabled={filtered.length === 0}
+						onchange={() => selection.toggleAll(filtered, allChosen)}
+					/>
 					{t('flashcards.browse.selectAll', { count: filtered.length })}
 				</label>
 				{#if selection.selecting || chosen.length > 0}
@@ -517,7 +572,9 @@
 				{:else if !wide}
 					<Button onclick={() => (selection.selecting = true)}>{t('flashcards.browse.select')}</Button>
 				{/if}
-				<Button disabled={busy || exportRows.length === 0} onclick={openExport} data-export-open>{t('flashcards.browse.export.open')}</Button>
+				<Button disabled={busy || exportRows.length === 0} onclick={openExport} data-export-open>
+					{t('flashcards.browse.export.open')}
+				</Button>
 			</div>
 			{#if !wide && !selection.selecting}
 				<p class="hint">{t('flashcards.browse.longPressHint')}</p>
@@ -525,18 +582,34 @@
 
 			{#if chosen.length > 0}
 				<div class="bar actions" role="group" aria-label={t('flashcards.browse.actions')}>
-					<Button disabled={busy} onclick={() => openDialog('move')}>{t('flashcards.browse.bulk.move')}</Button>
-					<Button disabled={busy} onclick={() => void run({ type: 'suspend' }, [...chosen])}>{t('entry.cards.suspend')}</Button>
-					<Button disabled={busy} onclick={() => void run({ type: 'unsuspend' }, [...chosen])}>{t('entry.cards.unsuspend')}</Button>
-					<Button disabled={busy} onclick={() => openDialog('reset')}>{t('flashcards.browse.bulk.reset')}</Button>
-					<Button disabled={busy} onclick={() => openDialog('tag')}>{t('flashcards.browse.bulk.addTag')}</Button>
-					<Button disabled={busy || chosenTags.length === 0} onclick={() => openDialog('untag')}>{t('flashcards.browse.bulk.removeTag')}</Button>
+					<Button disabled={busy} onclick={() => openDialog('move')}>
+						{t('flashcards.browse.bulk.move')}
+					</Button>
+					<Button disabled={busy} onclick={() => void run({ type: 'suspend' }, [...chosen])}>
+						{t('entry.cards.suspend')}
+					</Button>
+					<Button disabled={busy} onclick={() => void run({ type: 'unsuspend' }, [...chosen])}>
+						{t('entry.cards.unsuspend')}
+					</Button>
+					<Button disabled={busy} onclick={() => openDialog('reset')}>
+						{t('flashcards.browse.bulk.reset')}
+					</Button>
+					<Button disabled={busy} onclick={() => openDialog('tag')}>
+						{t('flashcards.browse.bulk.addTag')}
+					</Button>
+					<Button disabled={busy || chosenTags.length === 0} onclick={() => openDialog('untag')}>
+						{t('flashcards.browse.bulk.removeTag')}
+					</Button>
 					<Button disabled={busy} onclick={cram}>{t('flashcards.browse.bulk.cram')}</Button>
-					<Button tone="danger" disabled={busy} onclick={() => openDialog('delete')}>{t('flashcards.browse.bulk.delete')}</Button>
+					<Button tone="danger" disabled={busy} onclick={() => openDialog('delete')}>
+						{t('flashcards.browse.bulk.delete')}
+					</Button>
 				</div>
 			{/if}
 			{#if progress !== null}
-				<p role="status" class="hint">{t('flashcards.browse.working', { done: n(progress.done), total: n(progress.total) })}</p>
+				<p role="status" class="hint">
+					{t('flashcards.browse.working', { done: n(progress.done), total: n(progress.total) })}
+				</p>
 			{/if}
 			{#if error}
 				<p class="error" role="alert">{error}</p>
@@ -599,11 +672,7 @@
 		{/if}
 
 		{#if dialog !== null}
-			<Dialog
-				bind:open={dialogOpen}
-				title={dialogTitle(dialog, chosen.length)}
-				onclose={closeDialog}
-			>
+			<Dialog bind:open={dialogOpen} title={dialogTitle(dialog, chosen.length)} onclose={closeDialog}>
 				<form
 					id="browse-dialog"
 					onsubmit={(e) => {
@@ -615,23 +684,41 @@
 						<Select
 							label={t('flashcards.browse.move.deck')}
 							bind:value={moveTarget}
-							options={[{ value: '', label: t('flashcards.deck.chooseDeck') }, ...deckList.map((d) => ({ value: d.id, label: d.name }))]}
+							options={[
+								{ value: '', label: t('flashcards.deck.chooseDeck') },
+								...deckList.map((d) => ({ value: d.id, label: d.name }))
+							]}
 						/>
 					{:else if dialog === 'tag'}
-						<Field label={t('flashcards.browse.tag.label')} bind:value={tagInput} hint={t('flashcards.browse.tag.hint')} error={tagError} autocomplete="off" />
+						<Field
+							label={t('flashcards.browse.tag.label')}
+							bind:value={tagInput}
+							hint={t('flashcards.browse.tag.hint')}
+							error={tagError}
+							autocomplete="off"
+						/>
 					{:else if dialog === 'untag'}
 						<Select
 							label={t('flashcards.browse.tag.label')}
 							bind:value={tagInput}
 							error={tagError}
-							options={[{ value: '', label: t('flashcards.browse.tag.choose') }, ...chosenTags.map((tag) => ({ value: tag, label: tag }))]}
+							options={[
+								{ value: '', label: t('flashcards.browse.tag.choose') },
+								...chosenTags.map((tag) => ({ value: tag, label: tag }))
+							]}
 						/>
 					{:else if dialog === 'reset'}
 						<p>{t('flashcards.browse.reset.text', { count: chosen.length })}</p>
 					{:else if dialog === 'delete'}
 						<p>{t('flashcards.browse.delete.text', { count: chosen.length })}</p>
 					{:else if dialog === 'save'}
-						<Field label={t('flashcards.browse.saved.name')} bind:value={saveName} error={saveError} autocomplete="off" maxlength={60} />
+						<Field
+							label={t('flashcards.browse.saved.name')}
+							bind:value={saveName}
+							error={saveError}
+							autocomplete="off"
+							maxlength={60}
+						/>
 					{/if}
 				</form>
 				{#snippet actions()}
@@ -642,8 +729,9 @@
 						type="submit"
 						form="browse-dialog"
 						disabled={(dialog === 'move' && moveTarget === '') || (dialog === 'untag' && tagInput === '')}
-						>{dialogConfirm(dialog ?? 'save', chosen.length)}</Button
 					>
+						{dialogConfirm(dialog ?? 'save', chosen.length)}
+					</Button>
 				{/snippet}
 			</Dialog>
 		{/if}
@@ -696,7 +784,6 @@
 		flex: 1 1 14rem;
 		min-width: 0;
 	}
-
 
 	.bar {
 		align-items: center;

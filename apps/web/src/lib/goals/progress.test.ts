@@ -73,8 +73,12 @@ describe('goalDay', () => {
 	});
 
 	it('caps the fraction at 1 and is 0 for none and vacation', () => {
-		expect(goalDay(readRow, '2026-11-16', '2026-11-16', amounts({ activity: { read: 999 } }), [], units).fraction).toBe(1);
-		expect(goalDay(null, '2026-11-16', '2026-11-16', amounts({ activity: { read: 999 } }), [], units).fraction).toBe(0);
+		expect(
+			goalDay(readRow, '2026-11-16', '2026-11-16', amounts({ activity: { read: 999 } }), [], units).fraction
+		).toBe(1);
+		expect(
+			goalDay(null, '2026-11-16', '2026-11-16', amounts({ activity: { read: 999 } }), [], units).fraction
+		).toBe(0);
 		const away = goalDay(
 			readRow,
 			'2026-11-16',
@@ -120,7 +124,11 @@ describe('goalStreak property', () => {
 				history.push(
 					r() < 0.2
 						? { from: day, metric: null, target: null }
-						: { from: day, metric: r() < 0.5 ? 'activity:review' : 'flashcards:new', target: 1 + Math.floor(r() * 4) }
+						: {
+								from: day,
+								metric: r() < 0.5 ? 'activity:review' : 'flashcards:new',
+								target: 1 + Math.floor(r() * 4)
+							}
 				);
 			}
 			const row = parseGoalsRow({ version: 1, history }) as GoalsRow;

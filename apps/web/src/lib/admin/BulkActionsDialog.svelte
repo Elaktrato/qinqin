@@ -58,7 +58,9 @@
 		oncancel: () => finish(null),
 		run: async (proof) => {
 			if (!preview) return;
-			const result = await runBulk(bulkRequest(scope, options, proof ?? { currentPassword: '' }, preview.mail.configured));
+			const result = await runBulk(
+				bulkRequest(scope, options, proof ?? { currentPassword: '' }, preview.mail.configured)
+			);
 			finish(result);
 		}
 	});
@@ -81,7 +83,11 @@
 			{#each previewLines(preview) as line (line)}<p>{line}</p>{/each}
 		</div>
 		<div class="options">
-			<SwitchRow label={t('admin.bulk.option.requireChange')} sub={t('admin.bulk.option.requireChangeHint')} bind:checked={options.requireChange} />
+			<SwitchRow
+				label={t('admin.bulk.option.requireChange')}
+				sub={t('admin.bulk.option.requireChangeHint')}
+				bind:checked={options.requireChange}
+			/>
 			<SwitchRow
 				label={t('admin.bulk.option.signOut')}
 				checked={effective.signOut}
@@ -97,7 +103,10 @@
 				/>
 			{/if}
 			{#if preview.mail.configured && preview.reachableByEmail > 0}
-				<SwitchRow label={t('admin.bulk.option.notify', { count: preview.reachableByEmail })} bind:checked={options.notify} />
+				<SwitchRow
+					label={t('admin.bulk.option.notify', { count: preview.reachableByEmail })}
+					bind:checked={options.notify}
+				/>
 			{/if}
 		</div>
 		<p class="hint">{t('admin.bulk.passkeys')}</p>

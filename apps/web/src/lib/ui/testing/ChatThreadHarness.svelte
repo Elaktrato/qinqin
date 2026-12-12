@@ -9,7 +9,15 @@
 	label="Talk"
 	messages={[
 		{ id: 1, who: 'Partner', mine: false, text: '你好！', lang: 'zh-Hans' },
-		{ id: 2, who: 'You', mine: true, text: '我想买三斤苹果。', lang: 'zh-Hans', note: 'Good. 斤 is just right here.', noteTone: 'good' }
+		{
+			id: 2,
+			who: 'You',
+			mine: true,
+			text: '我想买三斤苹果。',
+			lang: 'zh-Hans',
+			note: 'Good. 斤 is just right here.',
+			noteTone: 'good'
+		}
 	]}
 >
 	{#snippet body(m)}

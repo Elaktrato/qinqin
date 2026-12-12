@@ -18,7 +18,12 @@
 	import { naturalReading, type CardAudio } from '#lib/audio/cue.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { existingApp } from '#lib/context/context.ts';
-	import { listeningSound, listeningSpeakText, voiceReady, type ListeningSound } from '#lib/features/flashcards/cards/listening.ts';
+	import {
+		listeningSound,
+		listeningSpeakText,
+		voiceReady,
+		type ListeningSound
+	} from '#lib/features/flashcards/cards/listening.ts';
 	import { profileOf } from '#lib/languages/profiles.ts';
 	import { accentPatterns } from '#lib/pitch/answer.ts';
 	import { modelLoader } from './modelSource';
@@ -131,7 +136,9 @@
 	// Found once the model is resolved: undefined when no audio of it can be had here (the panel's note says why).
 	const loadModel = $derived.by(() => {
 		const session = app?.session;
-		return audio && session ? modelLoader({ audio, clips: session.caches.clips, ai: session.aiVoice, natural: session.naturalVoice }) : undefined;
+		return audio && session
+			? modelLoader({ audio, clips: session.caches.clips, ai: session.aiVoice, natural: session.naturalVoice })
+			: undefined;
 	});
 
 	onDestroy(() => {

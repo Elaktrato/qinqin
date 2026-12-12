@@ -19,8 +19,25 @@
 	import { levelLabel } from '#lib/features/journal/conversation/talk.ts';
 	import { submitsAnswer } from '../conjugation/ime';
 	import { practiceHref } from '../route';
-	import { createExercise, generateDrafts, getExercise, listDrafts, listExercises, listPrompts, runExercise } from './api';
-	import { exerciseEvent, latestByKey, mistakes, promptSource, translationCandidates, type Exercise, type ExercisePrompt, type PromptSource } from './exercise';
+	import {
+		createExercise,
+		generateDrafts,
+		getExercise,
+		listDrafts,
+		listExercises,
+		listPrompts,
+		runExercise
+	} from './api';
+	import {
+		exerciseEvent,
+		latestByKey,
+		mistakes,
+		promptSource,
+		translationCandidates,
+		type Exercise,
+		type ExercisePrompt,
+		type PromptSource
+	} from './exercise';
 	import PromptSourceLine from './PromptSourceLine.svelte';
 	import { SOURCES, answerProblem, oneLine, sourceLabel } from './view';
 
@@ -29,7 +46,8 @@
 		studyLang,
 		aiAvailable,
 		aiBanner
-	}: { workspaceId: number; studyLang: string | undefined; aiAvailable: boolean | null; aiBanner: string | null } = $props();
+	}: { workspaceId: number; studyLang: string | undefined; aiAvailable: boolean | null; aiBanner: string | null } =
+		$props();
 
 	const session = useSession();
 	const romanisation = useRomanisation();
@@ -67,7 +85,15 @@
 		try {
 			const list =
 				src === 'ai'
-					? (await listDrafts(workspaceId)).map((d) => ({ key: d.key, prompt: { source: 'ai' as const, text: d.text, language: d.language, ai: { provider: d.provider, model: d.model, level: d.level } } }))
+					? (await listDrafts(workspaceId)).map((d) => ({
+							key: d.key,
+							prompt: {
+								source: 'ai' as const,
+								text: d.text,
+								language: d.language,
+								ai: { provider: d.provider, model: d.model, level: d.level }
+							}
+						}))
 					: (await listPrompts(workspaceId, src)).map(({ key, ...prompt }) => ({ key, prompt }));
 			if (mine === seq) choices = list;
 		} catch {
@@ -101,7 +127,15 @@
 		generateError = null;
 		try {
 			const drafts = await generateDrafts(workspaceId, level, aborter.signal);
-			choices = drafts.map((d) => ({ key: d.key, prompt: { source: 'ai', text: d.text, language: d.language, ai: { provider: d.provider, model: d.model, level: d.level } } }));
+			choices = drafts.map((d) => ({
+				key: d.key,
+				prompt: {
+					source: 'ai',
+					text: d.text,
+					language: d.language,
+					ai: { provider: d.provider, model: d.model, level: d.level }
+				}
+			}));
 		} catch (err) {
 			const v = aiErrorView(err, 'ideas');
 			generateError = { text: v.text, settingsLink: v.settingsLink };
@@ -130,10 +164,15 @@
 			id,
 			promptKey: picked.key,
 			answer: oneLine(answer),
-			hideRomanisation: hidesRomanisation(romanisationsOf(session.workspaces.current?.language ?? ''), (type) => romanisation.shows(type))
+			hideRomanisation: hidesRomanisation(romanisationsOf(session.workspaces.current?.language ?? ''), (type) =>
+				romanisation.shows(type)
+			)
 		};
 		const r = await runExercise(
-			{ send: () => createExercise(workspaceId, body, aborter.signal), reload: () => getExercise(workspaceId, id) },
+			{
+				send: () => createExercise(workspaceId, body, aborter.signal),
+				reload: () => getExercise(workspaceId, id)
+			},
 			{ signal: aborter.signal, onWaiting: () => (waiting = true) }
 		);
 		sending = false;
@@ -166,7 +205,11 @@
 
 <section aria-labelledby="tr-source">
 	<h2 id="tr-source" class="visually-hidden">{t('practice.translation.chooseSource')}</h2>
-	<InlineChoice label={t('practice.translation.from')} bind:value={() => source, (v) => (source = v as PromptSource)} options={sourceOptions} />
+	<InlineChoice
+		label={t('practice.translation.from')}
+		bind:value={() => source, (v) => (source = v as PromptSource)}
+		options={sourceOptions}
+	/>
 	{#if source === 'ai'}
 		<InlineChoice label={t('practice.translation.level')} bind:value={level} options={levelOptions} />
 		<div class="generate">
@@ -246,7 +289,12 @@
 <section aria-labelledby="tr-history">
 	<SectionHeading id="tr-history" text={t('practice.translation.history')} />
 	{#if again > 0}
-		<Row href={practiceHref({ view: 'drill', drill: 'translation' })} label={t('practice.translation.again')} value={t('practice.translation.againCount', { count: again })} tone="accent" />
+		<Row
+			href={practiceHref({ view: 'drill', drill: 'translation' })}
+			label={t('practice.translation.again')}
+			value={t('practice.translation.againCount', { count: again })}
+			tone="accent"
+		/>
 	{/if}
 	{#if exercises === null}
 		<Skeleton count={2} />

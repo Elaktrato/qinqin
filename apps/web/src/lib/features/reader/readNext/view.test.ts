@@ -35,7 +35,10 @@ function timers() {
 
 describe('ReadNextView', () => {
 	it('loads, then asks again after retryAfter while something is pending', async () => {
-		const load = vi.fn().mockResolvedValueOnce(answer(2, ['a'])).mockResolvedValueOnce(answer(0, ['a', 'b']));
+		const load = vi
+			.fn()
+			.mockResolvedValueOnce(answer(2, ['a']))
+			.mockResolvedValueOnce(answer(0, ['a', 'b']));
 		const tm = timers();
 		const view = new ReadNextView({ load, setTimer: tm.setTimer, clearTimer: tm.clearTimer });
 		await view.refresh();
@@ -64,7 +67,11 @@ describe('ReadNextView', () => {
 	});
 
 	it('an error shows only when nothing is shown yet; a failed reload keeps the answer', async () => {
-		const load = vi.fn().mockRejectedValueOnce(new Error('down')).mockResolvedValueOnce(answer(0, ['a'])).mockRejectedValueOnce(new Error('down'));
+		const load = vi
+			.fn()
+			.mockRejectedValueOnce(new Error('down'))
+			.mockResolvedValueOnce(answer(0, ['a']))
+			.mockRejectedValueOnce(new Error('down'));
 		const tm = timers();
 		const view = new ReadNextView({ load, setTimer: tm.setTimer, clearTimer: tm.clearTimer });
 		await view.refresh();
@@ -103,7 +110,13 @@ describe('ReadNextView', () => {
 		const seen: ReadNextAnswer[] = [];
 		const load = vi.fn().mockResolvedValue(answer(0, ['new']));
 		const tm = timers();
-		const view = new ReadNextView({ load, setTimer: tm.setTimer, clearTimer: tm.clearTimer, initial: held, onAnswer: (a) => seen.push(a) });
+		const view = new ReadNextView({
+			load,
+			setTimer: tm.setTimer,
+			clearTimer: tm.clearTimer,
+			initial: held,
+			onAnswer: (a) => seen.push(a)
+		});
 		expect(view.status).toBe('ready');
 		expect(view.answer).toBe(held);
 		await view.refresh();

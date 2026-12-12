@@ -5,7 +5,10 @@ import fixture from '../../../../../docs/contracts/origins/answer.json';
 import { decodeOriginAnswer } from '#lib/origins/answer.ts';
 
 const { getEntryOrigin } = vi.hoisted(() => ({ getEntryOrigin: vi.fn() }));
-vi.mock('#lib/api/origins.ts', async (original) => ({ ...(await original<typeof import('#lib/api/origins.ts')>()), getEntryOrigin }));
+vi.mock('#lib/api/origins.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/origins.ts')>()),
+	getEntryOrigin
+}));
 
 import CharacterOrigin from './CharacterOrigin.svelte';
 
@@ -13,7 +16,10 @@ const ma = decodeOriginAnswer(fixture.answers[0].answer)!;
 
 function open(props: Record<string, unknown> = {}, options: { user?: null } = {}) {
 	const ctx = testContext(options);
-	return render(CharacterOrigin, { props: { entryId: 7, written: '媽', language: 'zh', ...props }, context: ctx.context });
+	return render(CharacterOrigin, {
+		props: { entryId: 7, written: '媽', language: 'zh', ...props },
+		context: ctx.context
+	});
 }
 
 beforeEach(() => getEntryOrigin.mockReset());

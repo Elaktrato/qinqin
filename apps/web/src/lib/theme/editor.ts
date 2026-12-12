@@ -18,12 +18,13 @@ const MAX_ID_BYTES = 64;
 const CUSTOM_SUFFIX = '-custom';
 
 /** The colour tokens as the theme file groups them (README, "Theme file"). */
-export const TOKEN_GROUPS: ReadonlyArray<{ id: 'surfaces' | 'text' | 'states' | 'grades'; keys: readonly ColorKey[] }> = [
-	{ id: 'surfaces', keys: ['chrome', 'panel', 'raised', 'line'] },
-	{ id: 'text', keys: ['text', 'muted'] },
-	{ id: 'states', keys: ['good', 'warn', 'bad'] },
-	{ id: 'grades', keys: ['gradeAgain', 'gradeHard', 'gradeGood', 'gradeEasy'] }
-];
+export const TOKEN_GROUPS: ReadonlyArray<{ id: 'surfaces' | 'text' | 'states' | 'grades'; keys: readonly ColorKey[] }> =
+	[
+		{ id: 'surfaces', keys: ['chrome', 'panel', 'raised', 'line'] },
+		{ id: 'text', keys: ['text', 'muted'] },
+		{ id: 'states', keys: ['good', 'warn', 'bad'] },
+		{ id: 'grades', keys: ['gradeAgain', 'gradeHard', 'gradeGood', 'gradeEasy'] }
+	];
 
 const COLOR = /^#[0-9a-f]{6}$/;
 const PAINTED = /^#[0-9a-f]{6}([0-9a-f]{2})?$/;
@@ -183,7 +184,10 @@ export const NEW_DRAFT_ID = 'own-new';
  * startFrom: a draft from any theme. One of your themes is edited in place (`editingId` is its id); any other
  * theme becomes a new draft named by `copyName(name)` (cut to 64 code points).
  */
-export function startFrom(theme: Theme & { own?: boolean }, copyName: (name: string) => string): { draft: Theme; editingId: string | null } {
+export function startFrom(
+	theme: Theme & { own?: boolean },
+	copyName: (name: string) => string
+): { draft: Theme; editingId: string | null } {
 	const own = theme.own === true && isOwnId(theme.id);
 	const name = own ? theme.name : [...copyName(theme.name)].slice(0, 64).join('').trim() || theme.name;
 	const draft: Theme = {
@@ -203,7 +207,10 @@ export function withColor(draft: Theme, key: ColorKey, hex: string): Theme {
 }
 
 export function withAccent(draft: Theme, key: string, hex: string): Theme {
-	return { ...draft, accents: Object.fromEntries(Object.entries(draft.accents).map(([k, v]) => [k, k === key ? hex : v])) };
+	return {
+		...draft,
+		accents: Object.fromEntries(Object.entries(draft.accents).map(([k, v]) => [k, k === key ? hex : v]))
+	};
 }
 
 /** addAccent: a new accent (a copy of the default one's colour) at the end, up to ACCENT_LIMIT. */
@@ -218,5 +225,9 @@ export function removeAccent(draft: Theme, key: string): Theme {
 	const left = Object.entries(draft.accents).filter(([k]) => k !== key);
 	if (left.length === 0 || left.length === Object.keys(draft.accents).length) return draft;
 	const accents = Object.fromEntries(left);
-	return { ...draft, accents, defaultAccent: Object.hasOwn(accents, draft.defaultAccent) ? draft.defaultAccent : left[0][0] };
+	return {
+		...draft,
+		accents,
+		defaultAccent: Object.hasOwn(accents, draft.defaultAccent) ? draft.defaultAccent : left[0][0]
+	};
 }

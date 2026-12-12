@@ -4,13 +4,7 @@
 // cell (variants included), learned = score >= MASTERY_THRESHOLD.
 
 import type { CharRow } from '#lib/api/types.ts';
-import {
-	buildSections,
-	cellStates,
-	masteryGlyphs,
-	sectionStats,
-	type SchemeLevelMembers
-} from './charGroups';
+import { buildSections, cellStates, masteryGlyphs, sectionStats, type SchemeLevelMembers } from './charGroups';
 import { masteryForChars } from './mastery';
 import type { StudyClock } from './studyClock';
 import type { ReviewEvent, StudyCard } from './types';

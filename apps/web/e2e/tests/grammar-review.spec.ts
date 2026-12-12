@@ -22,14 +22,49 @@ const PACK = {
 	levels: [{ id: 'n5', name: 'N5', schemeLevels: [] }]
 };
 const EXAMPLES = [
-	{ id: 'e1', text: '私は学生です。', reading: '', translation: 'I am a student.', focus: '学生', distractors: ['先生', '学校'], noOrder: true },
-	{ id: 'e2', text: '田中さんは先生です。', reading: '', translation: 'Mr Tanaka is a teacher.', focus: '先生', distractors: ['学生', '医者'], noOrder: true },
-	{ id: 'e3', text: 'これは本です。', reading: '', translation: 'This is a book.', focus: '本', distractors: ['水', '車'], noOrder: true }
+	{
+		id: 'e1',
+		text: '私は学生です。',
+		reading: '',
+		translation: 'I am a student.',
+		focus: '学生',
+		distractors: ['先生', '学校'],
+		noOrder: true
+	},
+	{
+		id: 'e2',
+		text: '田中さんは先生です。',
+		reading: '',
+		translation: 'Mr Tanaka is a teacher.',
+		focus: '先生',
+		distractors: ['学生', '医者'],
+		noOrder: true
+	},
+	{
+		id: 'e3',
+		text: 'これは本です。',
+		reading: '',
+		translation: 'This is a book.',
+		focus: '本',
+		distractors: ['水', '車'],
+		noOrder: true
+	}
 ];
-const LESSON = { id: 'wa', level: 'n5', title: 'The topic particle は', summary: 'X は Y です', pattern: ['X は Y です'], body: ['は marks the topic.'], examples: EXAMPLES };
+const LESSON = {
+	id: 'wa',
+	level: 'n5',
+	title: 'The topic particle は',
+	summary: 'X は Y です',
+	pattern: ['X は Y です'],
+	body: ['は marks the topic.'],
+	examples: EXAMPLES
+};
 
 /** A lesson run of the point finished a day ago with 4 of 5: learned. */
-async function learnPoint(learner: { api: { post: (path: string, body: unknown) => Promise<unknown> }; workspaces: Record<string, number> }): Promise<void> {
+async function learnPoint(learner: {
+	api: { post: (path: string, body: unknown) => Promise<unknown> };
+	workspaces: Record<string, number>;
+}): Promise<void> {
 	const at = Date.now() - 86_400_000;
 	await learner.api.post('/api/events/batch', {
 		events: [
@@ -47,9 +82,18 @@ async function learnPoint(learner: { api: { post: (path: string, body: unknown) 
 
 async function plantPack(page: Page): Promise<void> {
 	await page.route(/\/api\/grammar(\?.*)?$/, (route) =>
-		route.fulfill({ json: [{ ...PACK, lessons: [{ id: LESSON.id, level: 'n5', title: LESSON.title, summary: LESSON.summary, examples: 3 }] }] })
+		route.fulfill({
+			json: [
+				{
+					...PACK,
+					lessons: [{ id: LESSON.id, level: 'n5', title: LESSON.title, summary: LESSON.summary, examples: 3 }]
+				}
+			]
+		})
 	);
-	await page.route(/\/api\/grammar\/e2e-grammar\/wa$/, (route) => route.fulfill({ json: { pack: PACK, lesson: LESSON, prev: '', next: '' } }));
+	await page.route(/\/api\/grammar\/e2e-grammar\/wa$/, (route) =>
+		route.fulfill({ json: { pack: PACK, lesson: LESSON, prev: '', next: '' } })
+	);
 }
 
 test('a learned grammar point comes back for review and its review is an event', async ({ page, learner }) => {
@@ -80,7 +124,9 @@ test('a learned grammar point comes back for review and its review is an event',
 
 	await expect
 		.poll(async () =>
-			(await learner.api.events(learner.workspaces.ja)).filter((e) => e.type === 'grammar').map((e) => e.payload as { mode: string; score: number; total: number })
+			(await learner.api.events(learner.workspaces.ja))
+				.filter((e) => e.type === 'grammar')
+				.map((e) => e.payload as { mode: string; score: number; total: number })
 		)
 		.toEqual([
 			{ point: 'e2e-grammar:wa', mode: 'lesson', score: 4, total: 5 },
@@ -123,6 +169,11 @@ test('a study session that includes grammar review runs the round after the card
 	await expect(page.locator('.session-done .xp')).toHaveText(/^\+(20|30) XP/);
 	await expectNoSidewaysScroll(page, 'the session summary with grammar');
 	await expect
-		.poll(async () => (await learner.api.events(learner.workspaces.ja)).filter((e) => e.type === 'grammar' && (e.payload as { mode: string }).mode === 'review').length)
+		.poll(
+			async () =>
+				(await learner.api.events(learner.workspaces.ja)).filter(
+					(e) => e.type === 'grammar' && (e.payload as { mode: string }).mode === 'review'
+				).length
+		)
 		.toBe(1);
 });

@@ -58,7 +58,8 @@ describe('HandwritingInput results', () => {
 			props: {
 				language: 'zh',
 				href: (c: string) => `/entry/${c === '好' ? 1 : 2}`,
-				stages: (chars: readonly string[]) => new Map(chars.map((c) => [c, c === '好' ? ('mature' as const) : ('none' as const)]))
+				stages: (chars: readonly string[]) =>
+					new Map(chars.map((c) => [c, c === '好' ? ('mature' as const) : ('none' as const)]))
 			}
 		});
 		await stroke();

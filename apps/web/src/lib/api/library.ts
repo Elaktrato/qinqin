@@ -1,14 +1,5 @@
 import { ApiError, api } from './client';
-import type {
-	Book,
-	Bookmark,
-	Chapter,
-	GradedText,
-	Highlight,
-	HighlightColor,
-	SourceInfo,
-	SourceResult
-} from './types';
+import type { Book, Bookmark, Chapter, GradedText, Highlight, HighlightColor, SourceInfo, SourceResult } from './types';
 
 /** listAllBooks lists the books of all the caller's workspaces (each carries its workspaceId). */
 export function listAllBooks(): Promise<Book[]> {

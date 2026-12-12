@@ -107,17 +107,22 @@
 <svelte:window onkeydown={onWindowKeydown} />
 
 {#snippet gap(surface: string | undefined)}
-	<span class="gap" class:right={outcome === 'right'} class:wrong={outcome === 'wrong' || outcome === 'gaveUp'}
-		><span class="sr-only">{t('flashcards.card.blank')}</span>{done ? (surface ?? prompt.answer) : '＿＿'}{#if done && outcome === 'right'}<Icon
-				name="check"
-				size="s"
-			/>{/if}</span
-	>
+	<span class="gap" class:right={outcome === 'right'} class:wrong={outcome === 'wrong' || outcome === 'gaveUp'}>
+		<span class="sr-only">{t('flashcards.card.blank')}</span>{done
+			? (surface ?? prompt.answer)
+			: '＿＿'}{#if done && outcome === 'right'}<Icon name="check" size="s" />{/if}
+	</span>
 {/snippet}
 
 <FacePrompt>
 	<p class="fp-sentence sentence" lang={language}>
-		{#each prompt.before as part, i (i)}{#if typeof part === 'string'}{part}{:else}{@render gap(part.answer)}{/if}{/each}{@render gap(undefined)}{#each prompt.after as part, i (i)}{#if typeof part === 'string'}{part}{:else}{@render gap(part.answer)}{/if}{/each}
+		{#each prompt.before as part, i (i)}{#if typeof part === 'string'}{part}{:else}{@render gap(
+					part.answer
+				)}{/if}{/each}{@render gap(
+			undefined
+		)}{#each prompt.after as part, i (i)}{#if typeof part === 'string'}{part}{:else}{@render gap(
+					part.answer
+				)}{/if}{/each}
 	</p>
 	<p class="fp-sub translation">{sentence.translation}</p>
 	<HintShown {entry} />

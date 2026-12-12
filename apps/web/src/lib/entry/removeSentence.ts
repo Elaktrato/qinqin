@@ -9,7 +9,9 @@ import type { StudyCard } from '#lib/studycore/types.ts';
 /** The ids of the word's sentence and read cards on that sentence. */
 export function sentenceCardIds(cards: readonly StudyCard[], entryId: number, sentenceId: number): string[] {
 	return cards
-		.filter((c) => (c.kind === 'sentence' || c.kind === 'read') && c.entryId === entryId && c.sentenceId === sentenceId)
+		.filter(
+			(c) => (c.kind === 'sentence' || c.kind === 'read') && c.entryId === entryId && c.sentenceId === sentenceId
+		)
 		.map((c) => c.id);
 }
 

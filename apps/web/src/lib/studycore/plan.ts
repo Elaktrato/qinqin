@@ -32,7 +32,7 @@ export function newSnapshot(): StudySnapshot {
 export const studyRowKey = {
 	deck: (id: string): string => studyKey('decks', id),
 	card: (id: string): string => studyKey('cards', id),
-	settings: (deckId: string): string => studyKey('deckSettings', deckId),
+	settings: (deckId: string): string => studyKey('deckSettings', deckId)
 };
 
 /** One typed study write: the row's typed body (no meta), its stored time, and whether it is a tombstone. */
@@ -63,7 +63,7 @@ export function studyWrite(
 	snap: Snap,
 	collection: StudyCollection,
 	row: StudyRowBody,
-	opts: { deleted?: boolean } = {},
+	opts: { deleted?: boolean } = {}
 ): StudyWrite | null {
 	const key = studyKey(collection, identityOf(collection, row));
 	if (snap?.unreadable?.has(key) === true) throw new UnreadableRowError(key);
@@ -99,7 +99,7 @@ export function freshCardId(
 	unreadable: ReadonlySet<string>,
 	kind: StudyCardKind,
 	entryId: number,
-	sentenceId?: number,
+	sentenceId?: number
 ): string {
 	const ids = new Set(cards.map((card) => card.id));
 	const taken = { has: (id: string) => ids.has(id) || unreadable.has(studyRowKey.card(id)) };
@@ -111,4 +111,3 @@ export function freshCardId(
 	}
 	return newUlid();
 }
-

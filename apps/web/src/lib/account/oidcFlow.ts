@@ -86,8 +86,7 @@ function take(storage: FlowStorage): Kept | null {
 }
 
 export type FlowOutcome =
-	| { kind: 'done'; result: OidcComplete; pending: PendingAction | null }
-	| { kind: 'error'; key: MessageKey };
+	{ kind: 'done'; result: OidcComplete; pending: PendingAction | null } | { kind: 'error'; key: MessageKey };
 
 /**
  * After the return: null without an #oidc fragment; otherwise the completed

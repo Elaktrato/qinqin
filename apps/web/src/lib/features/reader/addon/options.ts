@@ -34,7 +34,8 @@ export async function checkServer(fetchFn: typeof fetch, server: string, token: 
 		return { ok: false, problem: 'unreachable' };
 	}
 	if (response.status === 401) return { ok: false, problem: 'token' };
-	if (!response.ok) return { ok: false, problem: (await errorCode(response)) === 'token_workspace' ? 'tokenWorkspace' : 'other' };
+	if (!response.ok)
+		return { ok: false, problem: (await errorCode(response)) === 'token_workspace' ? 'tokenWorkspace' : 'other' };
 	try {
 		const list = (await response.json()) as unknown;
 		return Array.isArray(list) ? { ok: true, workspaces: list as Workspace[] } : { ok: false, problem: 'other' };

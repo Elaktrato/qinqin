@@ -86,7 +86,13 @@
 </script>
 
 <section class="highlights" aria-labelledby="highlights-heading">
-	<SectionHeading id="highlights-heading" focusable text={list.ready ? t('reader.highlights.titleCount', { count: list.items.length }) : t('reader.highlights.title')} />
+	<SectionHeading
+		id="highlights-heading"
+		focusable
+		text={list.ready
+			? t('reader.highlights.titleCount', { count: list.items.length })
+			: t('reader.highlights.title')}
+	/>
 	<p class="hint">
 		<Msg key="reader.highlights.hint">{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}</Msg>
 	</p>
@@ -119,12 +125,21 @@
 							disabled={h.id < 0}
 							aria-describedby={h.note ? `hl-meta-${h.id} hl-note-${h.id}` : `hl-meta-${h.id}`}
 						>
-							<span class="visually-hidden">{`${t('reader.highlights.goTo')} `}</span><span class="text" {lang}>{h.text}</span>
+							<span class="visually-hidden">{`${t('reader.highlights.goTo')} `}</span><span
+								class="text"
+								{lang}
+							>
+								{h.text}
+							</span>
 						</button>
 						<span class="meta" id="hl-meta-{h.id}">
-							<span class="visually-hidden">{t('reader.highlights.colorHighlight', { color: COLOR_NAMES[h.color] })}</span>
+							<span class="visually-hidden">
+								{t('reader.highlights.colorHighlight', { color: COLOR_NAMES[h.color] })}
+							</span>
 							{#if changed.has(h.id)}<span class="badge">{t('reader.highlights.textChanged')}</span>{/if}
-							{#if h.note}<span class="visually-hidden">{`${t('reader.highlights.noteFollows')} `}</span>{/if}
+							{#if h.note}<span class="visually-hidden">
+									{`${t('reader.highlights.noteFollows')} `}
+								</span>{/if}
 						</span>
 						{#if h.note}<p class="note" id="hl-note-{h.id}" {lang}>{h.note}</p>{/if}
 						{#if confirmingId === h.id}
@@ -136,8 +151,17 @@
 								onkeydown={(e) => confirmKey(e, h.id)}
 							>
 								{t('reader.editor.deleteQuestion')}
-								<Button variant="plain" tone="danger" onclick={() => confirmDelete(h)}>{t('reader.editor.yesDelete')}</Button>
-								<Button id="hl-cancel-{h.id}" variant="plain" tone="muted" onclick={() => cancelDelete(h.id)}>{t('common.action.cancel')}</Button>
+								<Button variant="plain" tone="danger" onclick={() => confirmDelete(h)}>
+									{t('reader.editor.yesDelete')}
+								</Button>
+								<Button
+									id="hl-cancel-{h.id}"
+									variant="plain"
+									tone="muted"
+									onclick={() => cancelDelete(h.id)}
+								>
+									{t('common.action.cancel')}
+								</Button>
 							</span>
 						{:else}
 							<span class="actions">
@@ -145,16 +169,20 @@
 									id="hl-edit-{h.id}"
 									variant="plain"
 									onclick={(e) => onedit(h, e.currentTarget as HTMLButtonElement)}
-									aria-label={t('reader.highlights.editNamed', { name: name(h) })}>{t('reader.highlights.edit')}</Button
+									aria-label={t('reader.highlights.editNamed', { name: name(h) })}
 								>
+									{t('reader.highlights.edit')}
+								</Button>
 								<Button
 									id="hl-delete-{h.id}"
 									variant="plain"
 									tone="danger"
 									onclick={() => askDelete(h)}
 									disabled={list.busy(h.id)}
-									aria-label={t('reader.highlights.deleteNamed', { name: name(h) })}>{t('reader.editor.delete')}</Button
+									aria-label={t('reader.highlights.deleteNamed', { name: name(h) })}
 								>
+									{t('reader.editor.delete')}
+								</Button>
 							</span>
 						{/if}
 					</li>

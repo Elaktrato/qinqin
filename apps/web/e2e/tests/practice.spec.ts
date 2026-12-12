@@ -41,8 +41,14 @@ test('the sample drill: a round, its answers on the server, the weakest round', 
 	// The five answers reached the server as drill.sample events.
 	await expect
 		.poll(async () => {
-			const all = [...(await learner.api.events(learner.workspaces.ja)), ...(await learner.api.events(learner.workspaces.zh))];
-			return all.filter((e) => e.type === 'drill.sample').map((e) => (e.payload as { grade: number }).grade).sort();
+			const all = [
+				...(await learner.api.events(learner.workspaces.ja)),
+				...(await learner.api.events(learner.workspaces.zh))
+			];
+			return all
+				.filter((e) => e.type === 'drill.sample')
+				.map((e) => (e.payload as { grade: number }).grade)
+				.sort();
 		})
 		.toEqual([1, 1, 3, 3, 3]);
 
@@ -50,7 +56,9 @@ test('the sample drill: a round, its answers on the server, the weakest round', 
 	await expect(page.getByRole('link', { name: 'Practise my weakest · 5' })).toBeVisible();
 	// Practice is one of the Study place's tiles (#356).
 	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
-	await expect(page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })).toBeVisible();
+	await expect(
+		page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })
+	).toBeVisible();
 	await page.goBack();
 
 	await page.getByRole('link', { name: 'Practise my weakest · 5' }).click();

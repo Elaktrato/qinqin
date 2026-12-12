@@ -166,7 +166,10 @@
 						sub={[pack.id, languageLabel(pack.language)].join(' · ')}
 						value={[pack.version, formatSize(pack.bytes)].join(' · ')}
 					/>
-					<p><span class="label">{t('packs.list.licence', { label: licenceLabel() })}</span> {pack.license}</p>
+					<p>
+						<span class="label">{t('packs.list.licence', { label: licenceLabel() })}</span>
+						{pack.license}
+					</p>
 					{#if pack.attribution}
 						<p><span class="label">{t('packs.list.attribution')}</span> {pack.attribution}</p>
 					{/if}
@@ -174,12 +177,21 @@
 						<div class="progress" role="status">
 							<p>{fetchProgressText(mine)}</p>
 							{#if mine.state === 'fetching' && mine.total > 0}
-								<progress max={mine.total} value={mine.done} aria-label={t('packs.available.progressLabel', { name: pack.name })}></progress>
+								<progress
+									max={mine.total}
+									value={mine.done}
+									aria-label={t('packs.available.progressLabel', { name: pack.name })}
+								></progress>
 							{:else}
-								<progress aria-label={t('packs.available.progressLabel', { name: pack.name })}></progress>
+								<progress aria-label={t('packs.available.progressLabel', { name: pack.name })}
+								></progress>
 							{/if}
 							<div class="end">
-								<Button variant="plain" onclick={() => void cancel(pack)} aria-label={t('packs.available.cancelNamed', { name: pack.name })}>
+								<Button
+									variant="plain"
+									onclick={() => void cancel(pack)}
+									aria-label={t('packs.available.cancelNamed', { name: pack.name })}
+								>
 									{t('common.action.cancel')}
 								</Button>
 							</div>
@@ -194,7 +206,9 @@
 								<Button onclick={() => void install(pack)} disabled={!confirmed || running !== null}>
 									{t('packs.review.install')}
 								</Button>
-								<Button variant="plain" tone="muted" onclick={closeCheck}>{t('common.action.cancel')}</Button>
+								<Button variant="plain" tone="muted" onclick={closeCheck}>
+									{t('common.action.cancel')}
+								</Button>
 							</div>
 						</div>
 					{:else if pack.installed && !pack.filesMissing}
@@ -204,7 +218,11 @@
 							<p class="caution">{t('packs.available.filesMissing')}</p>
 						{/if}
 						<div class="end">
-							<Button onclick={() => openCheck(pack)} disabled={running !== null} aria-label={t('packs.available.installNamed', { name: pack.name })}>
+							<Button
+								onclick={() => openCheck(pack)}
+								disabled={running !== null}
+								aria-label={t('packs.available.installNamed', { name: pack.name })}
+							>
 								{pack.filesMissing ? t('packs.available.reinstall') : t('packs.review.install')}
 							</Button>
 						</div>

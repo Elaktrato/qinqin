@@ -58,7 +58,8 @@ export function parseWorkerMessage(data: unknown): WorkerMessage | null {
 	if (typeof data !== 'object' || data === null) return null;
 	const m = data as Record<string, unknown>;
 	if (m.qinqin !== 1) return null;
-	if ((m.type === 'registerFrame' || m.type === 'claimFrame') && isFrameKey(m.key)) return { qinqin: 1, type: m.type, key: m.key };
+	if ((m.type === 'registerFrame' || m.type === 'claimFrame') && isFrameKey(m.key))
+		return { qinqin: 1, type: m.type, key: m.key };
 	if (m.type === 'pageSettings') return { qinqin: 1, type: 'pageSettings' };
 	return null;
 }
@@ -70,7 +71,11 @@ export function parsePageSettingsMessage(data: unknown): PageSettings | null {
 	if (m.qinqin !== 1 || m.type !== 'pageSettings' || typeof m.configured !== 'boolean') return null;
 	// An older background sent no `enabled`: on, as before the switch existed.
 	if (m.enabled !== undefined && typeof m.enabled !== 'boolean') return null;
-	return { configured: m.configured, enabled: m.enabled !== false, trigger: readSettings({ trigger: m.trigger }).trigger };
+	return {
+		configured: m.configured,
+		enabled: m.enabled !== false,
+		trigger: readSettings({ trigger: m.trigger }).trigger
+	};
 }
 
 /** The add-on's frame page, in either browser (and Chromium's dynamic URL), without its key. */
@@ -141,7 +146,14 @@ export class AddonWorker {
 	async #prune(): Promise<void> {
 		const all = await this.#deps.store.get(null);
 		const stale = Object.entries(all)
-			.filter(([k, v]) => k.startsWith(PREFIX) && !(typeof (v as { at?: unknown })?.at === 'number' && this.#now() - (v as { at: number }).at <= FRAME_KEY_TTL_MS))
+			.filter(
+				([k, v]) =>
+					k.startsWith(PREFIX) &&
+					!(
+						typeof (v as { at?: unknown })?.at === 'number' &&
+						this.#now() - (v as { at: number }).at <= FRAME_KEY_TTL_MS
+					)
+			)
 			.map(([k]) => k);
 		if (stale.length > 0) await this.#deps.store.remove(stale);
 	}

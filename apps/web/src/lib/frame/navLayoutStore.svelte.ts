@@ -133,7 +133,8 @@ export function createNavLayoutStore(overrides: Partial<NavLayoutStoreDeps> = {}
 			return { generation, epoch: saving > 0 ? -1 : saveEpoch, user };
 		},
 		acceptRead(token: ReadToken, next: NavLayout): boolean {
-			if (token.user !== user || token.generation !== generation || saving > 0 || token.epoch !== saveEpoch) return false;
+			if (token.user !== user || token.generation !== generation || saving > 0 || token.epoch !== saveEpoch)
+				return false;
 			generation++;
 			layout = next;
 			writeCache(deps.storage(), user, next);
@@ -158,4 +159,3 @@ export interface ReadToken {
 	epoch: number;
 	user: number | null;
 }
-

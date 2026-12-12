@@ -13,16 +13,26 @@ describe('outbox v2 contract fixture', () => {
 
 	it('does not mutate its input', () => {
 		const state: OutboxItem[] = [
-			{ userId: null, queuedAt: 't', event: { id: 'x', workspaceId: 1, ts: 't', type: 'review', device: 'web', payload: {} } }
+			{
+				userId: null,
+				queuedAt: 't',
+				event: { id: 'x', workspaceId: 1, ts: 't', type: 'review', device: 'web', payload: {} }
+			}
 		];
 		const copy = JSON.stringify(state);
 		settle(state, 1, Date.now());
 		expect(JSON.stringify(state)).toBe(copy);
 	});
 
-	it('drops another user\'s item with an unreadable queue time', () => {
+	it("drops another user's item with an unreadable queue time", () => {
 		const next = settle(
-			[{ userId: 1, queuedAt: 'garbage', event: { id: 'z', workspaceId: 1, ts: 't', type: 'review', device: 'web', payload: {} } }],
+			[
+				{
+					userId: 1,
+					queuedAt: 'garbage',
+					event: { id: 'z', workspaceId: 1, ts: 't', type: 'review', device: 'web', payload: {} }
+				}
+			],
 			2,
 			Date.now()
 		);

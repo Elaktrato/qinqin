@@ -80,7 +80,8 @@ export class Connectivity implements OfflineState {
 	setQueued(count: number, kinds: QueuedCounts = { ...NO_QUEUED, reviews: count }): void {
 		if (this.queued !== count) this.queued = count;
 		const held = this.queuedKinds;
-		if (held.reviews !== kinds.reviews || held.newCards !== kinds.newCards || held.changes !== kinds.changes) this.queuedKinds = { ...kinds };
+		if (held.reviews !== kinds.reviews || held.newCards !== kinds.newCards || held.changes !== kinds.changes)
+			this.queuedKinds = { ...kinds };
 	}
 
 	setPrepared(prepared: OfflineState['prepared']): void {
@@ -154,11 +155,13 @@ export function offlineNote(state: OfflineState, nowMs: number): OfflineNote | n
 	if (state.servedFromCacheAt !== null) {
 		// Unsent reviews are said first: the learner must know their answers are kept (the session end, #359, loads
 		// data from the saved copy and so lands here rather than in "offline").
-		if (state.queued > 0) return { title: t('pwa.offline.unreachableTitle'), text: queuedLine(state), icon: 'offline' };
+		if (state.queued > 0)
+			return { title: t('pwa.offline.unreachableTitle'), text: queuedLine(state), icon: 'offline' };
 		const time = savedTime(state.servedFromCacheAt);
 		const text = time === null ? t('pwa.offline.unreachable') : t('pwa.offline.unreachableSince', { time });
 		return { title: t('pwa.offline.unreachableTitle'), text, icon: 'offline' };
 	}
-	if (state.allSentAt !== null && nowMs - state.allSentAt < ALL_SENT_MS) return { title: t('pwa.offline.allSent'), icon: 'check' };
+	if (state.allSentAt !== null && nowMs - state.allSentAt < ALL_SENT_MS)
+		return { title: t('pwa.offline.allSent'), icon: 'check' };
 	return null;
 }

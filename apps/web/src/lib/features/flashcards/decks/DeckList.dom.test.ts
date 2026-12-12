@@ -32,7 +32,13 @@ beforeEach(() => {
 const verbs: Deck = { id: 'd1', name: 'Verbs', createdAt: '2026-01-01T00:00:00.000Z' };
 
 function card(n: number, deckIds: string[]): StudyCard {
-	return build.card({ id: `c-vocab-${n}`, entryId: n, written: `w${n}`, deckIds, createdAt: `2026-01-0${n}T00:00:00.000Z` });
+	return build.card({
+		id: `c-vocab-${n}`,
+		entryId: n,
+		written: `w${n}`,
+		deckIds,
+		createdAt: `2026-01-0${n}T00:00:00.000Z`
+	});
 }
 function review(cardId: string): ReviewEvent {
 	return build.review({ cardId, id: `r-${cardId}`, device: 'd', ts: '2026-01-01T09:00:00.000Z' });
@@ -120,8 +126,12 @@ describe('the deck list (#360, Decks board)', () => {
 		const ready = screen.getByRole('link', { name: 'See the ready-made decks' });
 		expect(ready.getAttribute('href')).toBe('/flashcards/ready');
 		expect(primaryActions(document.body)).toEqual([ready]);
-		expect(screen.getByRole('link', { name: 'Find a shared deck' }).getAttribute('href')).toBe('/flashcards/shared');
-		expect(screen.getByRole('link', { name: 'Bring cards from Anki' }).getAttribute('href')).toBe('/flashcards/anki');
+		expect(screen.getByRole('link', { name: 'Find a shared deck' }).getAttribute('href')).toBe(
+			'/flashcards/shared'
+		);
+		expect(screen.getByRole('link', { name: 'Bring cards from Anki' }).getAttribute('href')).toBe(
+			'/flashcards/anki'
+		);
 		expect(screen.queryByRole('searchbox')).toBeNull();
 	});
 
@@ -129,7 +139,17 @@ describe('the deck list (#360, Decks board)', () => {
 		const today = ctx.session.zone.day().today();
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			history({
-				vacations: [{ version: 1, id: 'V', start: today, end: null, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
+				vacations: [
+					{
+						version: 1,
+						id: 'V',
+						start: today,
+						end: null,
+						scope: 'all',
+						createdDay: today,
+						createdAt: `${today}T00:00:00Z`
+					}
+				]
 			})
 		);
 		render(DeckList, { context: ctx.context });
@@ -158,7 +178,9 @@ describe('New deck (#360, DeckNew board)', () => {
 		vi.mocked(createDeck).mockResolvedValue({ id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' });
 		render(DeckList, { context: ctx.context });
 		await deckLink('Verbs');
-		vi.mocked(loadStudyHistory).mockResolvedValue(history({ decks: [verbs, { id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' }] }));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({ decks: [verbs, { id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' }] })
+		);
 		const sheet = await openNewDeck();
 		await fireEvent.input(within(sheet).getByLabelText('New deck name'), { target: { value: 'Nouns' } });
 		const create = within(sheet).getByRole('button', { name: 'Create deck' });

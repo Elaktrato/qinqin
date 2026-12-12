@@ -74,19 +74,14 @@
 		{onkeydown}
 		onauxclick={(e) => {
 			if (e.button === 1) onclick?.(e);
-		}}>{@render inner()}</a
+		}}
 	>
+		{@render inner()}
+	</a>
 {:else}
-	<button
-		{...rest}
-		type="button"
-		class="word-row"
-		class:selected
-		{id}
-		{tabindex}
-		{onclick}
-		{onkeydown}>{@render inner()}</button
-	>
+	<button {...rest} type="button" class="word-row" class:selected {id} {tabindex} {onclick} {onkeydown}>
+		{@render inner()}
+	</button>
 {/if}
 
 <style>

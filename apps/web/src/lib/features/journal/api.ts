@@ -5,11 +5,7 @@ import { ApiError, api, apiBlob } from '#lib/api/client.ts';
 import { parseReview } from './review';
 import type { Capabilities, Review, Suggestions } from './types';
 
-export async function requestReview(
-	workspaceId: number,
-	entryId: string,
-	signal?: AbortSignal
-): Promise<Review> {
+export async function requestReview(workspaceId: number, entryId: string, signal?: AbortSignal): Promise<Review> {
 	const v = await api<unknown>('/api/journal/review', { body: { workspaceId, entryId }, signal });
 	const review = parseReview(v);
 	if (review === null) throw new Error('journal: the review reply is not a review');

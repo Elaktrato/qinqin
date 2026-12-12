@@ -28,10 +28,24 @@ const NOW = Date.parse('2026-11-28T12:00:00Z');
 let ctx: TestContext = testContext();
 let recorded: StudyEventBody[] = [];
 
-const card: StudyCard = { id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: '学习', deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' };
+const card: StudyCard = {
+	id: 'c-vocab-1',
+	kind: 'vocab',
+	entryId: 1,
+	written: '学习',
+	deckIds: ['general'],
+	createdAt: '2026-11-01T00:00:00Z'
+};
 
 function ev(n: number, type: string, payload: unknown, daysAgo: number): StudyEvent {
-	return { id: `01KB0000000000000000000${String(n).padStart(3, '0')}`, workspaceId: 1, device: 'web', ts: new Date(NOW - daysAgo * 86_400_000).toISOString(), type, payload };
+	return {
+		id: `01KB0000000000000000000${String(n).padStart(3, '0')}`,
+		workspaceId: 1,
+		device: 'web',
+		ts: new Date(NOW - daysAgo * 86_400_000).toISOString(),
+		type,
+		payload
+	};
 }
 
 const wrongCard = ev(1, 'review', { cardId: 'c-vocab-1', mode: 'vocab', grade: 1 }, 3);
@@ -44,7 +58,12 @@ function useHistory(events: StudyEvent[]): void {
 beforeEach(() => {
 	vi.useFakeTimers({ toFake: ['Date'] });
 	vi.setSystemTime(NOW);
-	ctx = testContext({ routes: { 'GET /api/drills/counters': { counters: [] }, 'POST /api/drills/measure-words/words': { words: [], pools: {} } } });
+	ctx = testContext({
+		routes: {
+			'GET /api/drills/counters': { counters: [] },
+			'POST /api/drills/measure-words/words': { words: [], pools: {} }
+		}
+	});
 	recorded = [];
 	localStorage.setItem(DEV_DRILLS_KEY, 'sample');
 	sessionStorage.clear();
@@ -78,8 +97,16 @@ describe('the mistake notebook', () => {
 		expect(items[1].textContent).toContain('学习');
 		expect(items[1].textContent).toContain('Card: Recognise');
 		expect(items[1].textContent).toContain('Answered Again');
-		expect(within(items[1]).getByRole('link', { name: /^学习 Answered Again/ }).getAttribute('href')).toBe('/entry/1');
-		expect(within(items[0]).getByRole('link', { name: /^sample-2/ }).getAttribute('href')).toBe('/practice/sample');
+		expect(
+			within(items[1])
+				.getByRole('link', { name: /^学习 Answered Again/ })
+				.getAttribute('href')
+		).toBe('/entry/1');
+		expect(
+			within(items[0])
+				.getByRole('link', { name: /^sample-2/ })
+				.getAttribute('href')
+		).toBe('/practice/sample');
 	});
 
 	it('says so when there is nothing to go over', async () => {
@@ -94,7 +121,11 @@ describe('the mistake notebook', () => {
 		show();
 		await fireEvent.click(await screen.findByRole('button', { name: 'Remove 学习 from the notebook' }));
 		await waitFor(() => expect(recorded).toHaveLength(1));
-		expect(recorded[0]).toMatchObject({ workspaceId: 1, type: 'notebook', payload: { action: 'remove', item: 'card:c-vocab-1' } });
+		expect(recorded[0]).toMatchObject({
+			workspaceId: 1,
+			type: 'notebook',
+			payload: { action: 'remove', item: 'card:c-vocab-1' }
+		});
 		expect(JSON.stringify(recorded[0].payload)).toBe('{"action":"remove","item":"card:c-vocab-1"}');
 		expect(await screen.findByText('Removed 学习 from the notebook.')).toBeTruthy();
 		await waitFor(() => expect(vi.mocked(loadStudyHistory).mock.calls.length).toBeGreaterThan(1));
@@ -116,11 +147,17 @@ describe('the mistake notebook', () => {
 		expect(primary.classList.contains('primary')).toBe(true);
 		await fireEvent.click(screen.getByRole('button', { name: 'Review the due cards · 1' }));
 		const saved = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) ?? 'null');
-		expect(saved).toMatchObject({ mode: 'decks', deckIds: ['general'], cardIds: ['c-vocab-1'], studyAll: true, from: '/notebook' });
+		expect(saved).toMatchObject({
+			mode: 'decks',
+			deckIds: ['general'],
+			cardIds: ['c-vocab-1'],
+			studyAll: true,
+			from: '/notebook'
+		});
 		expect(goto).toHaveBeenCalledWith('/study/session');
 	});
 
-	it('the round asks the drill items and records each answer as the drill\'s event', async () => {
+	it("the round asks the drill items and records each answer as the drill's event", async () => {
 		show('practise');
 		expect(screen.getByRole('heading', { level: 1, name: 'Practise my mistakes' })).toBeTruthy();
 		expect(await screen.findByText('sample-2')).toBeTruthy();
@@ -144,8 +181,18 @@ describe('the mistake notebook', () => {
 	it('a look-alike answer keeps the character asked and the one given', async () => {
 		vi.spyOn(Math, 'random').mockReturnValue(0);
 		vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('', { status: 404 }));
-		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh', settings: {}, updatedAt: 't' } as never });
-		const word: StudyCard = { id: 'c-zh-1', kind: 'vocab', entryId: 2, written: '未来', deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' };
+		ctx.session.workspaces.set({
+			list: [],
+			current: { id: 1, language: 'zh', name: 'zh', settings: {}, updatedAt: 't' } as never
+		});
+		const word: StudyCard = {
+			id: 'c-zh-1',
+			kind: 'vocab',
+			entryId: 2,
+			written: '未来',
+			deckIds: ['general'],
+			createdAt: '2026-11-01T00:00:00Z'
+		};
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			historyOf(1, { decks: [], cards: [word] }, [
 				ev(4, 'review', { cardId: 'c-zh-1', mode: 'vocab', grade: 3 }, 5),

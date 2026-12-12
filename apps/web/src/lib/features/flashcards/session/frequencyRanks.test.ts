@@ -68,8 +68,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.clearAllMocks());
 
-const range = (from: number, to: number) =>
-	Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 describe('loadRanks', () => {
 	it('asks in chunks of 500 with at most two in flight', async () => {
@@ -173,7 +172,9 @@ describe('loadRanks', () => {
 			const ids = (opts?.body as { ids: number[] }).ids;
 			return { pack: { ...PACK, id: n }, ranks: ids.map((id) => ({ id, rank: id })) };
 		}) as never);
-		await expect(loadRanks(cache, 'ja', range(1, 1000))).rejects.toThrow('The frequency list changed while loading');
+		await expect(loadRanks(cache, 'ja', range(1, 1000))).rejects.toThrow(
+			'The frequency list changed while loading'
+		);
 	});
 
 	it('no ids: no request', async () => {

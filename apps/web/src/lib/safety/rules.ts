@@ -3,7 +3,17 @@
 import { t } from '#lib/i18n/index.ts';
 import type { Report, ReportScope } from '#lib/api/safety.ts';
 
-export const REASONS = ['spam', 'harassment', 'hate', 'sexual', 'violence', 'selfHarm', 'personalInfo', 'impersonation', 'other'] as const;
+export const REASONS = [
+	'spam',
+	'harassment',
+	'hate',
+	'sexual',
+	'violence',
+	'selfHarm',
+	'personalInfo',
+	'impersonation',
+	'other'
+] as const;
 export type Reason = (typeof REASONS)[number];
 
 export const ACTIONS = ['dismiss', 'hide', 'unhide', 'warn', 'suspend'] as const;
@@ -80,7 +90,10 @@ export function targetLabel(kind: string): string {
  * The actions a moderator may take on a report: suspending is the server administrator's; hiding is for content
  * (unhide only when hidden by a hide this queue may lift, hide only when not hidden); an open report can be dismissed.
  */
-export function actionsFor(scope: ReportScope, r: Pick<Report, 'target' | 'status' | 'hidden' | 'hiddenHere'>): Action[] {
+export function actionsFor(
+	scope: ReportScope,
+	r: Pick<Report, 'target' | 'status' | 'hidden' | 'hiddenHere'>
+): Action[] {
 	const allowed = scope.kind === 'server' ? ACTIONS : GROUP_ADMIN_ACTIONS;
 	return allowed.filter((a) => {
 		if (CONTENT_ONLY_ACTIONS.includes(a) && r.target.kind === 'user') return false;

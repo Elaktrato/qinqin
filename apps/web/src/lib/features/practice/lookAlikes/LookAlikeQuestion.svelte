@@ -44,7 +44,8 @@
 		onAnswer({ mode, grade: answer.grade, extra: { asked, given: member } });
 	}
 
-	const variant = (member: string): 'primary' | 'secondary' => (answered && member === asked ? 'primary' : 'secondary');
+	const variant = (member: string): 'primary' | 'secondary' =>
+		answered && member === asked ? 'primary' : 'secondary';
 </script>
 
 {#if mode === 'recognise'}
@@ -53,10 +54,17 @@
 	<div class="choices meanings" role="group" aria-label={t('practice.lookAlikes.meaningsLabel')}>
 		{#each set.members as member (member)}
 			{@const c = data.file.characters[member]}
-			<Button variant={variant(member)} disabled={answered} aria-pressed={given === member} onclick={() => pick(member)}>
+			<Button
+				variant={variant(member)}
+				disabled={answered}
+				aria-pressed={given === member}
+				onclick={() => pick(member)}
+			>
 				<span class="meaning">
 					{#if meaningOf(c)}<span>{meaningOf(c)}</span>{/if}
-					{#each soundsOf(c, roman) as sound, i (i)}<span class="sound" lang={sound.lang}>{sound.text}</span>{/each}
+					{#each soundsOf(c, roman) as sound, i (i)}<span class="sound" lang={sound.lang}>
+							{sound.text}
+						</span>{/each}
 				</span>
 			</Button>
 		{/each}
@@ -67,7 +75,12 @@
 	<p class="gloss">{prompt.meaning}</p>
 	<div class="choices glyphs" role="group" aria-label={t('practice.lookAlikes.charactersLabel')}>
 		{#each set.members as member (member)}
-			<Button variant={variant(member)} disabled={answered} aria-pressed={given === member} onclick={() => pick(member)}>
+			<Button
+				variant={variant(member)}
+				disabled={answered}
+				aria-pressed={given === member}
+				onclick={() => pick(member)}
+			>
 				<span class="choice" {lang}>{member}</span>
 			</Button>
 		{/each}

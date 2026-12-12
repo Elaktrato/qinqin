@@ -21,10 +21,18 @@ const b64 = (v: unknown) => Buffer.from(JSON.stringify(v)).toString('base64url')
 
 export async function startFakeProvider(): Promise<FakeProvider> {
 	const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
-	const jwk = { ...(publicKey.export({ format: 'jwk' }) as Record<string, string>), kid: 'k1', use: 'sig', alg: 'RS256' };
+	const jwk = {
+		...(publicKey.export({ format: 'jwk' }) as Record<string, string>),
+		kid: 'k1',
+		use: 'sig',
+		alg: 'RS256'
+	};
 	const clientId = 'qinqin-e2e';
 	const clientSecret = randomBytes(12).toString('hex');
-	const codes = new Map<string, { challenge: string; nonce: string; redirect: string; sub: string; email?: string }>();
+	const codes = new Map<
+		string,
+		{ challenge: string; nonce: string; redirect: string; sub: string; email?: string }
+	>();
 	let who = { sub: 'nobody', email: undefined as string | undefined };
 	let issuer = '';
 
@@ -49,7 +57,12 @@ export async function startFakeProvider(): Promise<FakeProvider> {
 		if (url.pathname === '/authorize') {
 			const q = url.searchParams;
 			const code = randomBytes(16).toString('hex');
-			codes.set(code, { challenge: q.get('code_challenge') ?? '', nonce: q.get('nonce') ?? '', redirect: q.get('redirect_uri') ?? '', ...who });
+			codes.set(code, {
+				challenge: q.get('code_challenge') ?? '',
+				nonce: q.get('nonce') ?? '',
+				redirect: q.get('redirect_uri') ?? '',
+				...who
+			});
 			const back = new URL(q.get('redirect_uri')!);
 			back.searchParams.set('state', q.get('state') ?? '');
 			back.searchParams.set('code', code);
@@ -61,19 +74,47 @@ export async function startFakeProvider(): Promise<FakeProvider> {
 			req.on('data', (c) => (raw += c));
 			req.on('end', () => {
 				const form = new URLSearchParams(raw);
-				const basic = Buffer.from((req.headers.authorization ?? '').replace(/^Basic /, ''), 'base64').toString();
-				const [id, secret] = basic.includes(':') ? basic.split(':').map(decodeURIComponent) : [form.get('client_id'), form.get('client_secret')];
+				const basic = Buffer.from(
+					(req.headers.authorization ?? '').replace(/^Basic /, ''),
+					'base64'
+				).toString();
+				const [id, secret] = basic.includes(':')
+					? basic.split(':').map(decodeURIComponent)
+					: [form.get('client_id'), form.get('client_secret')];
 				const c = codes.get(form.get('code') ?? '');
 				codes.delete(form.get('code') ?? '');
-				const verifier = createHash('sha256').update(form.get('code_verifier') ?? '').digest('base64url');
-				if (id !== clientId || secret !== clientSecret || !c || c.challenge !== verifier || c.redirect !== form.get('redirect_uri')) {
+				const verifier = createHash('sha256')
+					.update(form.get('code_verifier') ?? '')
+					.digest('base64url');
+				if (
+					id !== clientId ||
+					secret !== clientSecret ||
+					!c ||
+					c.challenge !== verifier ||
+					c.redirect !== form.get('redirect_uri')
+				) {
 					return json(400, { error: 'invalid_grant' });
 				}
 				const now = Math.floor(Date.now() / 1000);
 				const head = b64({ alg: 'RS256', kid: 'k1', typ: 'JWT' });
-				const body = b64({ iss: issuer, aud: clientId, sub: c.sub, email: c.email, email_verified: false, nonce: c.nonce, iat: now, exp: now + 300, auth_time: now });
+				const body = b64({
+					iss: issuer,
+					aud: clientId,
+					sub: c.sub,
+					email: c.email,
+					email_verified: false,
+					nonce: c.nonce,
+					iat: now,
+					exp: now + 300,
+					auth_time: now
+				});
 				const sig = createSign('RSA-SHA256').update(`${head}.${body}`).sign(privateKey).toString('base64url');
-				json(200, { access_token: 'not-kept', token_type: 'Bearer', expires_in: 300, id_token: `${head}.${body}.${sig}` });
+				json(200, {
+					access_token: 'not-kept',
+					token_type: 'Bearer',
+					expires_in: 300,
+					id_token: `${head}.${body}.${sig}`
+				});
 			});
 			return;
 		}

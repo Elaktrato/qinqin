@@ -15,7 +15,6 @@
 	import type { WidgetStatus } from './types';
 	import { useSession } from '#lib/context/context.ts';
 
-
 	const session = useSession();
 
 	let noWorkspace = $state(false);
@@ -26,17 +25,13 @@
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
 	// Before the states are known the feature counts as on (no flash of the note).
 	const flashcardsOn = $derived(
-		session.features.status === 'ready'
-			? featureEnabled(FLASHCARDS_ID, session.features.list)
-			: true
+		session.features.status === 'ready' ? featureEnabled(FLASHCARDS_ID, session.features.list) : true
 	);
 	const total = $derived(series?.reduce((sum, day) => sum + day.count, 0) ?? 0);
 	const todayCount = $derived(series?.find((day) => day.today)?.count ?? 0);
 	const busiest = $derived(series?.reduce((max, day) => Math.max(max, day.count), 0) ?? 0);
 	const withReviews = $derived(series?.filter((day) => day.count > 0) ?? []);
-	const emptyText = $derived(
-		flashcardsOn ? t('widgets.reviewsPerDay.empty') : t('stats.summary.noFlashcards')
-	);
+	const emptyText = $derived(flashcardsOn ? t('widgets.reviewsPerDay.empty') : t('stats.summary.noFlashcards'));
 	const status = $derived<WidgetStatus>(
 		noWorkspace
 			? 'no-workspace'
@@ -53,7 +48,10 @@
 
 	function dayText(day: ReviewDay): string {
 		const date = formatDay(day.day, { day: 'numeric', month: 'short' });
-		return t(day.today ? 'stats.reviewsPerDay.dayToday' : 'stats.reviewsPerDay.day', { day: date, count: day.count });
+		return t(day.today ? 'stats.reviewsPerDay.dayToday' : 'stats.reviewsPerDay.day', {
+			day: date,
+			count: day.count
+		});
 	}
 
 	function height(day: ReviewDay): string {

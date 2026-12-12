@@ -24,8 +24,17 @@ import {
 // fixture.
 
 const PACK = {
-	id: true, type: true, language: true, name: true, version: true, bytes: true, license: true, attribution: true,
-	installed: true, filesMissing: true, state: true
+	id: true,
+	type: true,
+	language: true,
+	name: true,
+	version: true,
+	bytes: true,
+	license: true,
+	attribution: true,
+	installed: true,
+	filesMissing: true,
+	state: true
 } as const;
 const ENGINE = { available: true, reason: true, protocol: true, ortVersion: true, jpreprocess: true } as const;
 const LANGUAGE = { lang: true, installed: true, engine: true, process: true } as const;
@@ -76,7 +85,9 @@ describe('fetch.json: Available to install', () => {
 			const p: Wire<FetchProgress> = a.answer;
 			answerWith(p);
 			expect(await fetchProgress('kokoro-zh')).toEqual(p);
-			expect(keys(p)).toEqual(members<FetchProgress>({ state: true, done: true, total: true, error: 'error' in p }));
+			expect(keys(p)).toEqual(
+				members<FetchProgress>({ state: true, done: true, total: true, error: 'error' in p })
+			);
 			expect(fx.progress.states).toContain(p.state);
 		}
 		expect([...fx.progress.states]).toEqual(['idle', 'fetching', 'verifying', 'installing', 'done', 'failed']);
@@ -90,7 +101,10 @@ describe('fetch.json: Available to install', () => {
 		const [fetching, done] = [fx.progress.answers[0].answer, fx.progress.answers[1].answer];
 		answerWith(fetching, { ...fetching, state: 'verifying' }, { ...fetching, state: 'installing' }, done);
 		const seen: string[] = [];
-		const end = await waitForFetch('kokoro-zh', { sleep: async () => undefined, onProgress: (p) => seen.push(p.state) });
+		const end = await waitForFetch('kokoro-zh', {
+			sleep: async () => undefined,
+			onProgress: (p) => seen.push(p.state)
+		});
 		expect(end).toEqual(done);
 		expect(seen).toEqual(['fetching', 'verifying', 'installing']);
 	});
@@ -102,7 +116,9 @@ describe('fetch.json: Server admin → Natural voice', () => {
 			const s: Wire<SpeechAdmin> = a.answer;
 			answerWith(s);
 			expect(await getSpeechAdmin()).toEqual(s);
-			expect(keys(s)).toEqual(members<SpeechAdmin>({ enabled: true, engine: true, secret: true, languages: true, cacheBytes: true }));
+			expect(keys(s)).toEqual(
+				members<SpeechAdmin>({ enabled: true, engine: true, secret: true, languages: true, cacheBytes: true })
+			);
 			expect(keys(s)).toEqual([...fx.speech.keys].sort());
 			expect(keys(s.engine)).toEqual(members<SpeechEngineInfo>(ENGINE));
 			expect(['ok', 'missing', 'invalid']).toContain(s.secret);

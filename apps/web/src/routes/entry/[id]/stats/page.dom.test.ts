@@ -70,13 +70,21 @@ describe('the character stats page', () => {
 		expect(screen.getByRole('link', { name: 'Back to 故' }).getAttribute('href')).toBe('/entry/5');
 		expect(screen.getByText('42')).toBeTruthy();
 		expect(screen.getByText('93%')).toBeTruthy();
-		expect(vi.mocked(charStats)).toHaveBeenCalledWith('故', expect.anything(), expect.any(Date), [], expect.anything());
+		expect(vi.mocked(charStats)).toHaveBeenCalledWith(
+			'故',
+			expect.anything(),
+			expect.any(Date),
+			[],
+			expect.anything()
+		);
 	});
 
 	it('draws memory over time as one named image, the kinds and the words as meter rows', async () => {
 		vi.mocked(charStats).mockReturnValue(studied);
 		render(Page, { context: ctx.context });
-		expect(await screen.findByRole('img', { name: 'Memory over 3 reviews: from 20% to 86%; 1 lapse' })).toBeTruthy();
+		expect(
+			await screen.findByRole('img', { name: 'Memory over 3 reviews: from 20% to 86%; 1 lapse' })
+		).toBeTruthy();
 		const kinds = screen.getByRole('heading', { name: 'By card kind' }).closest('section')!;
 		expect(within(kinds).getByText('Vocab')).toBeTruthy();
 		expect(within(kinds).getByText('100% · Mastered')).toBeTruthy();
@@ -85,7 +93,14 @@ describe('the character stats page', () => {
 	});
 
 	it('a character never studied says so, with a way back to the entry', async () => {
-		vi.mocked(charStats).mockReturnValue({ ...studied, studied: false, reviews: 0, memory: [], byKind: [], words: [] });
+		vi.mocked(charStats).mockReturnValue({
+			...studied,
+			studied: false,
+			reviews: 0,
+			memory: [],
+			byKind: [],
+			words: []
+		});
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText('You have not studied 故 yet')).toBeTruthy();
 		expect(screen.queryByRole('heading', { name: 'By card kind' })).toBeNull();

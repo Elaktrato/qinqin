@@ -15,12 +15,7 @@
 	import FaceWork from '../face/FaceWork.svelte';
 	import { usePrimary, type FacePrimary } from '../face/cardFace.svelte';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import {
-		loadTokens,
-		splitWithin,
-		suggestSaladGrade,
-		type SaladTier
-	} from '#lib/exercises/wordSalad.ts';
+	import { loadTokens, splitWithin, suggestSaladGrade, type SaladTier } from '#lib/exercises/wordSalad.ts';
 
 	interface Props {
 		item: FlowItem;
@@ -88,9 +83,9 @@
 		</button>
 	{/if}
 	<p class="fp-sub target">
-		<Msg key="flashcards.card.uses" args={{ word: entry.written }}
-			>{#snippet strong(text: string)}<strong lang={language}>{text}</strong>{/snippet}</Msg
-		>
+		<Msg key="flashcards.card.uses" args={{ word: entry.written }}>
+			{#snippet strong(text: string)}<strong lang={language}>{text}</strong>{/snippet}
+		</Msg>
 	</p>
 	<HintShown {entry} />
 	<AiTag ai={sentence.ai} />

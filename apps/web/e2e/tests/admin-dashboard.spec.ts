@@ -10,7 +10,11 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('the administrator sees the admin home and the server totals on a phone, totals only', async ({ page, admin, learner }) => {
+test('the administrator sees the admin home and the server totals on a phone, totals only', async ({
+	page,
+	admin,
+	learner
+}) => {
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin');
 	await expect(page.getByRole('heading', { name: msg('admin.section.home'), level: 1 })).toBeVisible();
@@ -34,7 +38,9 @@ test('the administrator sees the admin home and the server totals on a phone, to
 	await page.getByLabel(msg('admin.dashboard.window'), { exact: true }).selectOption('90');
 	await expect(page.getByTestId('dashboard-chart').locator('li')).toHaveCount(90);
 
-	await board.getByRole('link', { name: msg('admin.dashboard.open', { section: msg('admin.section.health') }) }).click();
+	await board
+		.getByRole('link', { name: msg('admin.dashboard.open', { section: msg('admin.section.health') }) })
+		.click();
 	await expect(page).toHaveURL(/section=health/);
 	await page.getByRole('link', { name: msg('admin.section.home') }).click();
 	await expect(page).toHaveURL(/tab=admin$/);

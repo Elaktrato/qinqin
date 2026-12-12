@@ -6,10 +6,80 @@ export const INITIALS = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌ
 export const MEDIALS = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
 export const FINALS = [...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
 
-const INITIAL_ROMAN = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
-const MEDIAL_ROMAN = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+const INITIAL_ROMAN = [
+	'g',
+	'kk',
+	'n',
+	'd',
+	'tt',
+	'r',
+	'm',
+	'b',
+	'pp',
+	's',
+	'ss',
+	'',
+	'j',
+	'jj',
+	'ch',
+	'k',
+	't',
+	'p',
+	'h'
+];
+const MEDIAL_ROMAN = [
+	'a',
+	'ae',
+	'ya',
+	'yae',
+	'eo',
+	'e',
+	'yeo',
+	'ye',
+	'o',
+	'wa',
+	'wae',
+	'oe',
+	'yo',
+	'u',
+	'wo',
+	'we',
+	'wi',
+	'yu',
+	'eu',
+	'ui',
+	'i'
+];
 // The sound of a final in the syllable's last place (revised romanisation); a cluster is read by its first sound.
-const FINAL_ROMAN = ['k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+const FINAL_ROMAN = [
+	'k',
+	'k',
+	'k',
+	'n',
+	'n',
+	'n',
+	't',
+	'l',
+	'k',
+	'm',
+	'l',
+	'l',
+	'l',
+	'p',
+	'l',
+	'm',
+	'p',
+	'p',
+	't',
+	't',
+	'ng',
+	't',
+	't',
+	'k',
+	't',
+	'p',
+	't'
+];
 
 const BASE = 0xac00;
 
@@ -51,5 +121,9 @@ export function finalRoman(final: string): string {
 export function romanSyllable(text: string): string | null {
 	const p = decompose(text);
 	if (p === null) return null;
-	return INITIAL_ROMAN[INITIALS.indexOf(p.initial)] + MEDIAL_ROMAN[MEDIALS.indexOf(p.medial)] + (p.final === null ? '' : finalRoman(p.final));
+	return (
+		INITIAL_ROMAN[INITIALS.indexOf(p.initial)] +
+		MEDIAL_ROMAN[MEDIALS.indexOf(p.medial)] +
+		(p.final === null ? '' : finalRoman(p.final))
+	);
 }

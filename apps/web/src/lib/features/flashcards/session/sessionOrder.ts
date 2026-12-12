@@ -5,7 +5,13 @@
 
 import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
 import type { LevelUnit } from './levelQueue';
-import { randomKey, resolveSessionOrder, type NewOrder, type ResolvedOrder, type SessionNewOrder } from '#lib/studycore/newOrder.ts';
+import {
+	randomKey,
+	resolveSessionOrder,
+	type NewOrder,
+	type ResolvedOrder,
+	type SessionNewOrder
+} from '#lib/studycore/newOrder.ts';
 import { mixedNote, offlineNote, resolveAvailableOrder } from './newOrderView';
 import type { RanksResult } from './frequencyRanks';
 import { isValidReview } from '#lib/studycore/scheduler.ts';
@@ -40,10 +46,7 @@ export interface SessionKey {
 }
 
 /** sessionNewKey: the key for the session's new items, or null for the order it already has. */
-export async function sessionNewKey(
-	input: SessionKeyInput,
-	deps: SessionKeyDeps
-): Promise<SessionKey> {
+export async function sessionNewKey(input: SessionKeyInput, deps: SessionKeyDeps): Promise<SessionKey> {
 	let order: ResolvedOrder;
 	let note: string | null = null;
 	if (input.order === 'random') return { key: randomKey(input.seed), note: null };
@@ -94,8 +97,7 @@ export function candidateNewEntries(input: {
 	kinds?: readonly StudyCardKind[];
 }): number[] {
 	const reviewed = new Set<string>();
-	for (const review of input.reviews)
-		if (isValidReview(review)) reviewed.add(review.payload.cardId);
+	for (const review of input.reviews) if (isValidReview(review)) reviewed.add(review.payload.cardId);
 	if (input.entries === undefined) {
 		const decks = new Set(input.deckIds ?? []);
 		const out = new Set<number>();
@@ -106,11 +108,8 @@ export function candidateNewEntries(input: {
 	}
 	const kinds = input.kinds ?? ['vocab'];
 	const done = new Set<string>();
-	for (const card of input.cards)
-		if (reviewed.has(card.id)) done.add(`${card.kind}:${card.entryId}`);
-	return [...new Set(input.entries)].filter((id) =>
-		kinds.some((kind) => !done.has(`${kind}:${id}`))
-	);
+	for (const card of input.cards) if (reviewed.has(card.id)) done.add(`${card.kind}:${card.entryId}`);
+	return [...new Set(input.entries)].filter((id) => kinds.some((kind) => !done.has(`${kind}:${id}`)));
 }
 
 /**

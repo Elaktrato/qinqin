@@ -62,8 +62,10 @@
 	}
 
 	async function addKey(provider: string, key: string, model: string): Promise<void> {
-		await act(key !== '' ? t('settings.ai.act.checkingKey') : t('common.state.saving'), t('settings.ai.act.saved'), () =>
-			saveAiKey(provider, key, model)
+		await act(
+			key !== '' ? t('settings.ai.act.checkingKey') : t('common.state.saving'),
+			t('settings.ai.act.saved'),
+			() => saveAiKey(provider, key, model)
 		);
 	}
 
@@ -105,7 +107,6 @@
 		);
 		if (ok) editingModel = null;
 	}
-
 </script>
 
 <!-- Settings → AI (#366, the SettingsAI board): one heading, the screen's own; the providers as rows (name, model,
@@ -131,13 +132,19 @@
 					<li>
 						<Row
 							label={row.name}
-							sub={row.state === 'disabled' ? row.adminLine || undefined : [row.modelLabel, t('settings.ai.keyHint', { hint: row.hint })].join(' · ')}
+							sub={row.state === 'disabled'
+								? row.adminLine || undefined
+								: [row.modelLabel, t('settings.ai.keyHint', { hint: row.hint })].join(' · ')}
 							value={row.active ? t('settings.ai.active') : undefined}
 							tone={row.active ? 'accent' : 'muted'}
 						>
 							{#snippet trail()}
-								{#if row.state !== 'disabled' && row.vision}<Tag>{t('settings.ai.readsPhotos')}</Tag>{/if}
-								{#if row.state !== 'disabled' && row.structuredLabel}<Tag>{row.structuredLabel}</Tag>{/if}
+								{#if row.state !== 'disabled' && row.vision}<Tag>
+										{t('settings.ai.readsPhotos')}
+									</Tag>{/if}
+								{#if row.state !== 'disabled' && row.structuredLabel}<Tag>
+										{row.structuredLabel}
+									</Tag>{/if}
 							{/snippet}
 						</Row>
 						{#if row.adminLine && row.state !== 'disabled'}<p class="muted">{row.adminLine}</p>{/if}
@@ -154,27 +161,48 @@
 									spellcheck="false"
 								/>
 								<datalist id={`models-${row.id}`}>
-									{#each modelSuggestions(prov) as m (m.id)}<option value={m.id}>{m.label}</option>{/each}
+									{#each modelSuggestions(prov) as m (m.id)}<option value={m.id}>
+											{m.label}
+										</option>{/each}
 								</datalist>
 								<div class="actions">
-									<Button type="submit" disabled={busy || modelDraft.trim() === ''}>{t('settings.ai.saveModel')}</Button>
-									<Button variant="plain" tone="muted" onclick={() => (editingModel = null)}>{t('common.action.cancel')}</Button>
+									<Button type="submit" disabled={busy || modelDraft.trim() === ''}>
+										{t('settings.ai.saveModel')}
+									</Button>
+									<Button variant="plain" tone="muted" onclick={() => (editingModel = null)}>
+										{t('common.action.cancel')}
+									</Button>
 								</div>
 							</form>
 						{:else}
 							<div class="actions">
 								{#if row.state !== 'disabled'}
 									{#if !row.active && row.state === 'ok'}
-										<Button variant="plain" aria-label={t('settings.ai.makeActiveNamed', { name: row.name })} disabled={busy} onclick={() => makeActive(row.id)}>
+										<Button
+											variant="plain"
+											aria-label={t('settings.ai.makeActiveNamed', { name: row.name })}
+											disabled={busy}
+											onclick={() => makeActive(row.id)}
+										>
 											{t('settings.ai.makeActive')}
 										</Button>
 									{/if}
 									{#if row.state === 'ok'}
-										<Button variant="plain" aria-label={t('settings.ai.testNamed', { name: row.name })} disabled={busy} onclick={() => testKey(row.id)}>
+										<Button
+											variant="plain"
+											aria-label={t('settings.ai.testNamed', { name: row.name })}
+											disabled={busy}
+											onclick={() => testKey(row.id)}
+										>
 											{t('settings.ai.test')}
 										</Button>
 									{/if}
-									<Button variant="plain" aria-label={t('settings.ai.changeModelNamed', { name: row.name })} disabled={busy} onclick={() => startModel(row.id, row.model)}>
+									<Button
+										variant="plain"
+										aria-label={t('settings.ai.changeModelNamed', { name: row.name })}
+										disabled={busy}
+										onclick={() => startModel(row.id, row.model)}
+									>
 										{t('settings.ai.changeModel')}
 									</Button>
 								{/if}

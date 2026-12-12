@@ -41,12 +41,25 @@
 
 	const lang = $derived(studyLang(language) ?? language);
 	const sub = $derived(
-		[words.length > 0 ? t('courses.start.words', { count: words.length }) : '', grammar ? t('courses.start.grammar') : ''].filter(Boolean).join(' · ')
+		[
+			words.length > 0 ? t('courses.start.words', { count: words.length }) : '',
+			grammar ? t('courses.start.grammar') : ''
+		]
+			.filter(Boolean)
+			.join(' · ')
 	);
 </script>
 
 <div class="lesson-start">
-	<PageHead {title} {kicker} {back} backLabel={t('courses.player.backToCourse')} big sub={sub || undefined} focusable />
+	<PageHead
+		{title}
+		{kicker}
+		{back}
+		backLabel={t('courses.player.backToCourse')}
+		big
+		sub={sub || undefined}
+		focusable
+	/>
 
 	{#if words.length > 0 || grammar}
 		<section aria-labelledby="lesson-start-learn">

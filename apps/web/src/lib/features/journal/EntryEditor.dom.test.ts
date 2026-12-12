@@ -16,7 +16,15 @@ vi.mock('./store', () => ({
 	getReview: vi.fn(),
 	saveEntry: vi.fn(async (_ws, entry) => ({ ...entry, updatedAt: new Date().toISOString() })),
 	deleteEntry: vi.fn(async () => {}),
-	newEntry: vi.fn(() => ({ id: 'new1', date: '2026-11-16', title: '', text: '', source: 'typed', createdAt: '', updatedAt: '' })),
+	newEntry: vi.fn(() => ({
+		id: 'new1',
+		date: '2026-11-16',
+		title: '',
+		text: '',
+		source: 'typed',
+		createdAt: '',
+		updatedAt: ''
+	})),
 	recordJournalEvent: vi.fn(async () => {}),
 	getJournalSettings: vi.fn(async () => ({ guidance: '', explanationLanguage: 'en' })),
 	getSuggestions: vi.fn(async () => null)
@@ -85,15 +93,18 @@ beforeEach(() => {
 afterEach(cleanup);
 
 async function renderEditor(over: Record<string, unknown> = {}) {
-	render(EntryEditor, { props: {
-		workspaceId: 1,
-		entryId: 'e1',
-		initialTitle: '',
-		aiAvailable: true,
-		aiBanner: null,
-		language: 'zh',
-		...over
-	}, context: ctx.context });
+	render(EntryEditor, {
+		props: {
+			workspaceId: 1,
+			entryId: 'e1',
+			initialTitle: '',
+			aiAvailable: true,
+			aiBanner: null,
+			language: 'zh',
+			...over
+		},
+		context: ctx.context
+	});
 	await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toBeTruthy());
 }
 
@@ -188,7 +199,10 @@ describe('EntryEditor in three columns (#103)', () => {
 	});
 
 	it('below 720px tapping a mark opens the correction sheet', async () => {
-		vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+		vi.stubGlobal(
+			'matchMedia',
+			vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+		);
 		try {
 			await renderEditor();
 			await fireEvent.click(screen.getByRole('button', { name: 'Review' }));
@@ -221,5 +235,4 @@ describe('EntryEditor in three columns (#103)', () => {
 		expect(screen.getByRole('link', { name: 'Back to the journal' }).getAttribute('href')).toBe('/journal');
 		expect(document.querySelector('.head .day')?.textContent).toMatch(/\d/);
 	});
-
 });

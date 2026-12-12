@@ -85,7 +85,11 @@ export interface Course {
 	language: string;
 	title: CourseTitle;
 	source: { kind: 'levels' | 'frequency' | 'none'; pack: string | null };
-	checkpoints: { lesson: Checkpoint; unit: Checkpoint & { passPercent: number }; section: Checkpoint & { passPercent: number } };
+	checkpoints: {
+		lesson: Checkpoint;
+		unit: Checkpoint & { passPercent: number };
+		section: Checkpoint & { passPercent: number };
+	};
 	sections: CourseSection[];
 	unplaced: { key: string; form: string; reading: string; level: number; reason: string }[];
 	counts: { candidates: number; placed: number; byTopic: number; unplaced: number };
@@ -104,8 +108,23 @@ function need(ok: boolean): asserts ok {
 }
 
 function decodeWord(v: unknown): CourseWord {
-	need(isObj(v) && isStr(v.key) && isStr(v.form) && isStr(v.reading) && isInt(v.entryId) && (v.rank === null || isInt(v.rank)) && isStrs(v.topics));
-	return { key: v.key, form: v.form, reading: v.reading, entryId: v.entryId, rank: v.rank as number | null, topics: [...v.topics] };
+	need(
+		isObj(v) &&
+			isStr(v.key) &&
+			isStr(v.form) &&
+			isStr(v.reading) &&
+			isInt(v.entryId) &&
+			(v.rank === null || isInt(v.rank)) &&
+			isStrs(v.topics)
+	);
+	return {
+		key: v.key,
+		form: v.form,
+		reading: v.reading,
+		entryId: v.entryId,
+		rank: v.rank as number | null,
+		topics: [...v.topics]
+	};
 }
 
 /** decodeLesson reads one lesson; null for a kind this client does not know (a later server's), which it skips. */
@@ -139,7 +158,15 @@ function decodeText(v: unknown): CourseText | null {
 }
 
 function decodeUnit(v: unknown): CourseUnit {
-	need(isObj(v) && isStr(v.id) && isTitle(v.title) && isStrs(v.topics) && isStrs(v.grammar) && isStrs(v.characters) && isStrs(v.scripts));
+	need(
+		isObj(v) &&
+			isStr(v.id) &&
+			isTitle(v.title) &&
+			isStrs(v.topics) &&
+			isStrs(v.grammar) &&
+			isStrs(v.characters) &&
+			isStrs(v.scripts)
+	);
 	need(v.focus === null || v.focus === 'listening' || v.focus === 'speaking');
 	need(typeof v.test === 'boolean' && Array.isArray(v.words) && Array.isArray(v.lessons));
 	const lessons: CourseLesson[] = [];
@@ -163,9 +190,18 @@ function decodeUnit(v: unknown): CourseUnit {
 }
 
 function decodeSection(v: unknown): CourseSection {
-	need(isObj(v) && isStr(v.id) && (v.level === null || isInt(v.level)) && (v.levelName === null || isStr(v.levelName)));
+	need(
+		isObj(v) && isStr(v.id) && (v.level === null || isInt(v.level)) && (v.levelName === null || isStr(v.levelName))
+	);
 	need(isTitle(v.title) && typeof v.exam === 'boolean' && Array.isArray(v.units));
-	return { id: v.id, level: v.level as number | null, levelName: v.levelName as string | null, title: { ...v.title }, exam: v.exam, units: v.units.map(decodeUnit) };
+	return {
+		id: v.id,
+		level: v.level as number | null,
+		levelName: v.levelName as string | null,
+		title: { ...v.title },
+		exam: v.exam,
+		units: v.units.map(decodeUnit)
+	};
 }
 
 function decodeCheckpoint(v: unknown, marked: boolean): Checkpoint {
@@ -178,10 +214,21 @@ export function decodeCourse(body: unknown): Course | null {
 	try {
 		const b = body;
 		need(isObj(b));
-		for (const k of ['id', 'name', 'version', 'license', 'attribution', 'notice', 'fill', 'language'] as const) need(isStr(b[k]));
-		need(isTitle(b.title) && isObj(b.source) && isObj(b.checkpoints) && isObj(b.counts) && Array.isArray(b.sections) && Array.isArray(b.unplaced));
+		for (const k of ['id', 'name', 'version', 'license', 'attribution', 'notice', 'fill', 'language'] as const)
+			need(isStr(b[k]));
+		need(
+			isTitle(b.title) &&
+				isObj(b.source) &&
+				isObj(b.checkpoints) &&
+				isObj(b.counts) &&
+				Array.isArray(b.sections) &&
+				Array.isArray(b.unplaced)
+		);
 		const src = b.source;
-		need((src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'none') && (src.pack === null || isStr(src.pack)));
+		need(
+			(src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'none') &&
+				(src.pack === null || isStr(src.pack))
+		);
 		const cp = b.checkpoints;
 		const counts = b.counts;
 		for (const k of ['candidates', 'placed', 'byTopic', 'unplaced'] as const) need(isInt(counts[k]));
@@ -207,7 +254,12 @@ export function decodeCourse(body: unknown): Course | null {
 			},
 			sections: b.sections.map(decodeSection),
 			unplaced,
-			counts: { candidates: counts.candidates as number, placed: counts.placed as number, byTopic: counts.byTopic as number, unplaced: counts.unplaced as number }
+			counts: {
+				candidates: counts.candidates as number,
+				placed: counts.placed as number,
+				byTopic: counts.byTopic as number,
+				unplaced: counts.unplaced as number
+			}
 		};
 	} catch (e) {
 		if (e instanceof Malformed) return null;

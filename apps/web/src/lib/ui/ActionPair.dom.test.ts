@@ -6,7 +6,10 @@ describe('ActionPair', () => {
 	it('puts the quiet action first in muted text and the destructive one last in red text', async () => {
 		const leave = vi.fn();
 		const del = vi.fn();
-		render(ActionPair, { quiet: { label: 'Leave group', onclick: leave }, danger: { label: 'Delete group', onclick: del } });
+		render(ActionPair, {
+			quiet: { label: 'Leave group', onclick: leave },
+			danger: { label: 'Delete group', onclick: del }
+		});
 		const [first, second] = screen.getAllByRole('button');
 		expect(first.textContent).toBe('Leave group');
 		expect(first.className).toContain('muted');

@@ -50,7 +50,9 @@ describe('EntryCard hidden dictionaries', () => {
 		expect(screen.queryByText(/greeting/)).toBeNull();
 		expect(container.querySelector('.dictionary')).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more sense' }));
-		const items = [...container.querySelectorAll('ol.senses > li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
+		const items = [...container.querySelectorAll('ol.senses > li')].map((li) =>
+			li.textContent?.replace(/\s+/g, ' ').trim()
+		);
 		expect(items).toEqual(['d1 hello', 'd2 greeting']);
 	});
 });
@@ -90,7 +92,13 @@ describe('EntryCard in the lighter style (#102)', () => {
 
 describe('EntryCard Japanese word (#102)', () => {
 	it('shows the reading as ruby in the reading accent and weight 500', () => {
-		const word = { ...result, term: '食べる', reading: 'たべる', readings: [], levels: [] } as unknown as LookupResult;
+		const word = {
+			...result,
+			term: '食べる',
+			reading: 'たべる',
+			readings: [],
+			levels: []
+		} as unknown as LookupResult;
 		const { container } = render(EntryCard, { result: word, lang: 'ja', textLang: 'ja' });
 		const rt = container.querySelector('rt')!;
 		expect(rt.textContent).toBe('たべる');
@@ -121,7 +129,10 @@ describe('EntryCard and hidden romanisation (#284)', () => {
 	});
 
 	it('shows the pinyin when the switch is Always', () => {
-		const { container } = render(EntryCard, { props: { result, lang: 'zh', textLang: 'zh' }, context: withWorkspace('zh', {}) });
+		const { container } = render(EntryCard, {
+			props: { result, lang: 'zh', textLang: 'zh' },
+			context: withWorkspace('zh', {})
+		});
 		expect(container.querySelector('.reading')?.textContent).toBe('nǐ hǎo');
 	});
 });
@@ -132,14 +143,29 @@ describe('EntryCard folds slang and vulgar senses', () => {
 		...result,
 		term: '鸡',
 		senses: [
-			{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', pos: [], tags: [], glosses: ['fowl', 'chicken', '(slang) prostitute'], xrefs: [] },
-			{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', pos: [], tags: [], glosses: ['variant of 雞|鸡[ji1]'], xrefs: [] }
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				pos: [],
+				tags: [],
+				glosses: ['fowl', 'chicken', '(slang) prostitute'],
+				xrefs: []
+			},
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				pos: [],
+				tags: [],
+				glosses: ['variant of 雞|鸡[ji1]'],
+				xrefs: []
+			}
 		]
 	} as unknown as LookupResult;
 
 	it('shows the everyday senses first and the slang one behind the button', async () => {
 		const { container } = render(EntryCard, { result: ji, lang: 'zh', textLang: 'zh' });
-		const items = () => [...container.querySelectorAll('ol.senses > li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
+		const items = () =>
+			[...container.querySelectorAll('ol.senses > li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
 		expect(items()).toEqual(['fowl; chicken', 'variant of 雞|鸡[ji1]']);
 		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more sense' }));
 		expect(items()).toEqual(['fowl; chicken', 'variant of 雞|鸡[ji1]', 'vulgar (slang) prostitute']);
@@ -157,7 +183,15 @@ describe('EntryCard rich glosses and nested lookups', () => {
 		senses: [
 			{
 				...sense(7, '物事の状態やありさま'),
-				rich: { glosses: [['物事の', { tag: 'ruby', content: ['状態', { tag: 'rt', content: ['じょうたい'] }] }, 'やありさま']] }
+				rich: {
+					glosses: [
+						[
+							'物事の',
+							{ tag: 'ruby', content: ['状態', { tag: 'rt', content: ['じょうたい'] }] },
+							'やありさま'
+						]
+					]
+				}
 			},
 			{ ...sense(8, 'appearance'), rich: { glosses: [['appearance']] } }
 		]

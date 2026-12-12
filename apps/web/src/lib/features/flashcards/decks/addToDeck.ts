@@ -135,12 +135,13 @@ export function planAddToDeck(input: AddInput): AddPlan {
 	if (exclude !== undefined) plan.known = input.items.length - items.length;
 	if (input.settings !== undefined && !input.settings.exists && target.id !== GENERAL_DECK_ID) {
 		if (unreadable.has(studyKey('deckSettings', target.id))) leftAlone += 1;
-		else plan.settings = {
-			deckId: target.id,
-			cardTypes: [],
-			newOrder: input.settings.newOrder,
-			extra: {}
-		};
+		else
+			plan.settings = {
+				deckId: target.id,
+				cardTypes: [],
+				newOrder: input.settings.newOrder,
+				extra: {}
+			};
 	}
 	if (leftAlone > 0) plan.unreadable = leftAlone;
 	return plan;
@@ -152,7 +153,9 @@ export function planAddToDeck(input: AddInput): AddPlan {
  */
 export function addPlanRows(plan: AddPlan, stored?: Partial<StudySnapshot>): StudyWrite[] {
 	const writes = [
-		...(plan.deck === null ? [] : [studyWrite(stored, 'decks', deckRow(plan.deck, extraOf(stored, 'decks', plan.deck.id)))]),
+		...(plan.deck === null
+			? []
+			: [studyWrite(stored, 'decks', deckRow(plan.deck, extraOf(stored, 'decks', plan.deck.id)))]),
 		...(plan.settings === undefined ? [] : [studyWrite(stored, 'deckSettings', settingsRow(plan.settings))]),
 		...plan.writes.map((card) => studyWrite(stored, 'cards', cardRow(card, extraOf(stored, 'cards', card.id))))
 	];

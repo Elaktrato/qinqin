@@ -5,7 +5,6 @@ import { api } from './client';
 import type { ComponentPack, ComponentPart, ComponentsResponse, LemmaPack } from './types';
 import type { ComponentsCache } from '../context/caches';
 
-
 export interface ComponentIndex {
 	packs: ComponentsResponse['packs'];
 	parts: ComponentPart[];

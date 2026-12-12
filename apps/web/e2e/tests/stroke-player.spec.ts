@@ -16,7 +16,8 @@ import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
 
-const strokeFile = (ch: string): string => readFileSync(join(webRoot, 'node_modules', 'hanzi-writer-data', `${ch}.json`), 'utf8');
+const strokeFile = (ch: string): string =>
+	readFileSync(join(webRoot, 'node_modules', 'hanzi-writer-data', `${ch}.json`), 'utf8');
 const STROKES_OF_HAO = (JSON.parse(strokeFile('好')) as { strokes: string[] }).strokes.length;
 
 /** Holds every /hanzi/ request until `release` is called; `fail` answers the next ones with a 503. */
@@ -34,7 +35,11 @@ async function holdStrokes(page: Page) {
 		}
 		await released;
 		const hex = /U([0-9A-F]+)\.json/.exec(route.request().url())![1];
-		await route.fulfill({ status: 200, contentType: 'application/json', body: strokeFile(String.fromCodePoint(parseInt(hex, 16))) });
+		await route.fulfill({
+			status: 200,
+			contentType: 'application/json',
+			body: strokeFile(String.fromCodePoint(parseInt(hex, 16)))
+		});
 	});
 	return {
 		release: () => open(),
@@ -93,13 +98,18 @@ async function painted(page: Page) {
 			backgrounds: [getComputedStyle(canvas).backgroundColor, getComputedStyle(svg).backgroundColor],
 			// Anything that could paint a box behind the character.
 			fills: [...svg.querySelectorAll('rect, circle, image, foreignObject')].length,
-			filledPaths: [...svg.querySelectorAll('path')].filter((p) => (p.getAttribute('fill') ?? 'none') !== 'none' && visible(p)).length
+			filledPaths: [...svg.querySelectorAll('path')].filter(
+				(p) => (p.getAttribute('fill') ?? 'none') !== 'none' && visible(p)
+			).length
 		};
 	});
 }
 
 for (const scheme of ['light', 'dark'] as const) {
-	test(`${scheme}: loading holds the height, Play and Loop, theme colours, transparent canvas at 360 px`, async ({ page, learner }) => {
+	test(`${scheme}: loading holds the height, Play and Loop, theme colours, transparent canvas at 360 px`, async ({
+		page,
+		learner
+	}) => {
 		await page.emulateMedia({ colorScheme: scheme });
 		const strokes = await holdStrokes(page);
 		const section = await openHao(page, learner);
@@ -117,7 +127,10 @@ for (const scheme of ['light', 'dark'] as const) {
 		await expect(section.getByText(`好 · 0 of ${STROKES_OF_HAO}`)).toBeVisible();
 		const ready = (await section.boundingBox())!;
 		// Nothing below the player moves when the data arrives.
-		expect(Math.abs(ready.height - loading.height), `section height loading ${loading.height}, ready ${ready.height}`).toBeLessThan(0.5);
+		expect(
+			Math.abs(ready.height - loading.height),
+			`section height loading ${loading.height}, ready ${ready.height}`
+		).toBeLessThan(0.5);
 		expect(ready.y).toBe(loading.y);
 
 		// Colours: the strokes are the theme's accent, the outline its line colour, nothing else is visible, and

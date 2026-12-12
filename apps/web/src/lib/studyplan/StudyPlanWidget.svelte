@@ -14,7 +14,16 @@
 	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
 	import type { WidgetStatus } from '#lib/widgets/types.ts';
 	import { loadStudyPlan, type PlanView } from './load';
-	import { PLAN_HREF, itemsAreCharacters, projectedText, statusText, statusTone, targetTitle, weekText, wordsPerDayText } from './planText';
+	import {
+		PLAN_HREF,
+		itemsAreCharacters,
+		projectedText,
+		statusText,
+		statusTone,
+		targetTitle,
+		weekText,
+		wordsPerDayText
+	} from './planText';
 
 	let { compact = false }: { compact?: boolean } = $props();
 
@@ -23,7 +32,9 @@
 	const workspace = $derived(session.workspaces.current);
 	const features = $derived(session.features.status === 'ready' ? session.features.list : []);
 	const view = $derived(shown.value);
-	const status = $derived<WidgetStatus>(workspace === null ? 'no-workspace' : shown.loading ? 'loading' : shown.error ? 'error' : 'ready');
+	const status = $derived<WidgetStatus>(
+		workspace === null ? 'no-workspace' : shown.loading ? 'loading' : shown.error ? 'error' : 'ready'
+	);
 	// Home shows the card only for a target (or a load to retry once a target was shown).
 	const hidden = $derived(compact && (workspace === null || view === null || view.kind === 'none'));
 
@@ -32,7 +43,11 @@
 			shown.clear();
 			return;
 		}
-		await shown.run(ws.id, () => loadStudyPlan(session, ws, features), (err) => errorText(err, t('widgets.plan.loadFailed')));
+		await shown.run(
+			ws.id,
+			() => loadStudyPlan(session, ws, features),
+			(err) => errorText(err, t('widgets.plan.loadFailed'))
+		);
 	}
 
 	$effect(() => {
@@ -87,7 +102,9 @@
 					{@const week = weekText(pace.week, characters)}
 					<p class="target">{targetTitle(view.target.levelName, view.target.row.date)}</p>
 					<p><Tag tone={statusTone(pace.status)}>{statusText(pace.status)}</Tag></p>
-					{#if pace.words.perDay !== null && pace.status !== 'reached'}<p class="lead">{wordsPerDayText(pace.words.perDay, characters)}</p>{/if}
+					{#if pace.words.perDay !== null && pace.status !== 'reached'}<p class="lead">
+							{wordsPerDayText(pace.words.perDay, characters)}
+						</p>{/if}
 					{#if week !== null && pace.status !== 'reached'}<p>{week}</p>{/if}
 					{#if projected !== null && !compact}<p class="hint">{projected}</p>{/if}
 					<Button variant="plain" href={PLAN_HREF}>{t('widgets.plan.open')}</Button>

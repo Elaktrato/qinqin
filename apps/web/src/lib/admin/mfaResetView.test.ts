@@ -15,7 +15,10 @@ describe('resetLines', () => {
 		expect(lines.join(' ')).not.toContain('authenticator');
 	});
 	it('always says that sessions end and access tokens are revoked, and what happens next', () => {
-		for (const mfa of [{ totp: true, email: true }, { totp: false, email: false }]) {
+		for (const mfa of [
+			{ totp: true, email: true },
+			{ totp: false, email: false }
+		]) {
 			const text = resetLines(mfa).join(' ');
 			expect(text).toContain('signed out on every device');
 			expect(text).toContain('personal access tokens are revoked');
@@ -33,7 +36,6 @@ describe('hasSecondStep', () => {
 		expect(hasSecondStep({})).toBe(false);
 	});
 });
-
 
 describe('resetNotice', () => {
 	it('says what happened', () => {

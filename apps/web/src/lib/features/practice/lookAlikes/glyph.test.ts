@@ -2,7 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import { strokesFor } from './glyph';
 
-const data = (n: number) => ({ strokes: Array.from({ length: n }, (_, i) => `M ${i} 0 Z`), medians: Array.from({ length: n }, () => [[0, 0]]) });
+const data = (n: number) => ({
+	strokes: Array.from({ length: n }, (_, i) => `M ${i} 0 Z`),
+	medians: Array.from({ length: n }, () => [[0, 0]])
+});
 
 describe('strokesFor', () => {
 	it('gives each stroke outline and whether it is marked', () => {
@@ -18,4 +21,3 @@ describe('strokesFor', () => {
 		expect(strokesFor('未', null, 5, [])).toBeNull();
 	});
 });
-

@@ -86,12 +86,8 @@
 		const prefix = libraryKey(workspaceId, GRADED_SOURCE, '');
 		return importing.startsWith(prefix) ? importing.slice(prefix.length) : null;
 	});
-	const servesLanguage = $derived(
-		!!activeSource && !!language && activeSource.languages.includes(language)
-	);
-	const visible = $derived(
-		showAll ? results : results.filter((r) => !r.language || r.language === language)
-	);
+	const servesLanguage = $derived(!!activeSource && !!language && activeSource.languages.includes(language));
+	const visible = $derived(showAll ? results : results.filter((r) => !r.language || r.language === language));
 	const showingSearch = $derived(searched || searching);
 
 	async function loadSources(): Promise<void> {
@@ -284,17 +280,20 @@
 		<div class="info">
 			<strong class="title" lang={result.language || undefined}>{result.title}</strong>
 			<span class="meta">
-				<span lang={result.language || undefined}>{result.author || t('reader.library.unknownAuthor')}</span
-				>{result.language ? ` · ${languageLabel(result.language)}` : ''}{result.note
+				<span lang={result.language || undefined}>
+					{result.author || t('reader.library.unknownAuthor')}
+				</span>{result.language ? ` · ${languageLabel(result.language)}` : ''}{result.note
 					? ` · ${result.note}`
 					: ''}
 			</span>
 			{#if result.reading && roman.text(result.reading, result.language ?? '')}
-				<span class="reading"
-					><Msg key="reader.sources.matchedReading" args={{ reading: result.reading }}
-						>{#snippet reading(text: string)}<span lang={result.language || undefined}>{text}</span>{/snippet}</Msg
-					></span
-				>
+				<span class="reading">
+					<Msg key="reader.sources.matchedReading" args={{ reading: result.reading }}>
+						{#snippet reading(text: string)}<span lang={result.language || undefined}>
+								{text}
+							</span>{/snippet}
+					</Msg>
+				</span>
 			{/if}
 		</div>
 		{#if done}
@@ -334,7 +333,12 @@
 	{#if loadingSources}
 		<p>{t('reader.sources.loading')}</p>
 	{:else if sourcesError}
-		<StateNote kind="error" layout="inline" text={sourcesError} action={{ label: t('reader.sources.retry'), onclick: loadSources }} />
+		<StateNote
+			kind="error"
+			layout="inline"
+			text={sourcesError}
+			action={{ label: t('reader.sources.retry'), onclick: loadSources }}
+		/>
 	{:else if sources.length === 0}
 		<p>{t('reader.sources.none')}</p>
 	{:else}
@@ -347,89 +351,106 @@
 		>
 			{#snippet panel()}
 				<div class="panel">
-			<p class="visually-hidden" role="status" aria-live="polite">{importStatus}</p>
-			{#if importError}
-				<p class="error" role="alert">{importError}</p>
-			{/if}
-			{#if graded}
-				<GradedPanel
-					{language}
-					books={gradedBooks}
-					busy={gradedBusy}
-					onread={readGraded}
-				/>
-			{:else}
-			<form onsubmit={search} role="search">
-				<div class="query">
-					<SearchField
-						label={activeSource ? t('reader.sources.searchNamed', { name: activeSource.name }) : t('reader.sources.searchSource')}
-						id="source-query"
-						data-testid="source-search"
-						placeholder={t('reader.sources.placeholder')}
-						bind:value={query}
-					/>
-				</div>
-				<Button variant="plain" type="submit" disabled={searching || !query.trim()}>{t('reader.sources.search')}</Button>
-				{#if showingSearch}
-					<Button variant="plain" onclick={clearSearch}>{t('reader.sources.backToSuggestions')}</Button>
-				{/if}
-			</form>
-
-			{#if showingSearch}
-				<section aria-labelledby="results-heading">
-					<h2 id="results-heading" class="visually-hidden">{t('reader.sources.results')}</h2>
-					<SwitchRow label={t('reader.sources.allLanguages')} bind:checked={showAll} />
-					<p role="status" aria-live="polite">
-						{#if searching}{t('reader.sources.searching')}{:else if searched && !searchError}{resultCountText(
-								visible.length,
-								results.length,
-								SOURCE_SEARCH_LIMIT
-							)}{/if}
-					</p>
-					{#if searchError}
-						<p class="error" role="alert">{searchError}</p>
+					<p class="visually-hidden" role="status" aria-live="polite">{importStatus}</p>
+					{#if importError}
+						<p class="error" role="alert">{importError}</p>
 					{/if}
-					<ul class="results">
-						{#each visible as result (result.sourceId)}
-							{@render work(result)}
-						{/each}
-					</ul>
-				</section>
-			{:else}
-				<section aria-labelledby="browse-heading">
-					<SectionHeading id="browse-heading" text={t('reader.sources.suggestions')}>
-						{#snippet actions()}
-							{#if servesLanguage}
-								<Button variant="plain" onclick={() => (seed = shuffleSeed())} disabled={browsing}>
-									{t('reader.sources.shuffle')}
+					{#if graded}
+						<GradedPanel {language} books={gradedBooks} busy={gradedBusy} onread={readGraded} />
+					{:else}
+						<form onsubmit={search} role="search">
+							<div class="query">
+								<SearchField
+									label={activeSource
+										? t('reader.sources.searchNamed', { name: activeSource.name })
+										: t('reader.sources.searchSource')}
+									id="source-query"
+									data-testid="source-search"
+									placeholder={t('reader.sources.placeholder')}
+									bind:value={query}
+								/>
+							</div>
+							<Button variant="plain" type="submit" disabled={searching || !query.trim()}>
+								{t('reader.sources.search')}
+							</Button>
+							{#if showingSearch}
+								<Button variant="plain" onclick={clearSearch}>
+									{t('reader.sources.backToSuggestions')}
 								</Button>
 							{/if}
-						{/snippet}
-					</SectionHeading>
-					{#if !workspace}
-						<p class="hint">{t('reader.sources.chooseWorkspace')}</p>
-					{:else if !servesLanguage}
-						<p class="hint">{t('reader.sources.noTexts', { source: activeSource?.name ?? '', language: languageLabel(language) })}</p>
-					{:else if browsing}
-						<p role="status" aria-live="polite">
-							{t('reader.sources.loadingSuggestions')}
-						</p>
-					{:else if browseError}
-						<StateNote kind="error" layout="inline" text={browseError} action={{ label: t('reader.sources.retry'), onclick: () => browseAttempt++ }} />
-					{:else if suggestions.length === 0}
-						<p class="hint">
-							{t('reader.sources.noSuggestions')}
-						</p>
-					{:else}
-						<ul class="results">
-							{#each suggestions as result (result.sourceId)}
-								{@render work(result)}
-							{/each}
-						</ul>
+						</form>
+
+						{#if showingSearch}
+							<section aria-labelledby="results-heading">
+								<h2 id="results-heading" class="visually-hidden">{t('reader.sources.results')}</h2>
+								<SwitchRow label={t('reader.sources.allLanguages')} bind:checked={showAll} />
+								<p role="status" aria-live="polite">
+									{#if searching}{t(
+											'reader.sources.searching'
+										)}{:else if searched && !searchError}{resultCountText(
+											visible.length,
+											results.length,
+											SOURCE_SEARCH_LIMIT
+										)}{/if}
+								</p>
+								{#if searchError}
+									<p class="error" role="alert">{searchError}</p>
+								{/if}
+								<ul class="results">
+									{#each visible as result (result.sourceId)}
+										{@render work(result)}
+									{/each}
+								</ul>
+							</section>
+						{:else}
+							<section aria-labelledby="browse-heading">
+								<SectionHeading id="browse-heading" text={t('reader.sources.suggestions')}>
+									{#snippet actions()}
+										{#if servesLanguage}
+											<Button
+												variant="plain"
+												onclick={() => (seed = shuffleSeed())}
+												disabled={browsing}
+											>
+												{t('reader.sources.shuffle')}
+											</Button>
+										{/if}
+									{/snippet}
+								</SectionHeading>
+								{#if !workspace}
+									<p class="hint">{t('reader.sources.chooseWorkspace')}</p>
+								{:else if !servesLanguage}
+									<p class="hint">
+										{t('reader.sources.noTexts', {
+											source: activeSource?.name ?? '',
+											language: languageLabel(language)
+										})}
+									</p>
+								{:else if browsing}
+									<p role="status" aria-live="polite">
+										{t('reader.sources.loadingSuggestions')}
+									</p>
+								{:else if browseError}
+									<StateNote
+										kind="error"
+										layout="inline"
+										text={browseError}
+										action={{ label: t('reader.sources.retry'), onclick: () => browseAttempt++ }}
+									/>
+								{:else if suggestions.length === 0}
+									<p class="hint">
+										{t('reader.sources.noSuggestions')}
+									</p>
+								{:else}
+									<ul class="results">
+										{#each suggestions as result (result.sourceId)}
+											{@render work(result)}
+										{/each}
+									</ul>
+								{/if}
+							</section>
+						{/if}
 					{/if}
-				</section>
-			{/if}
-			{/if}
 				</div>
 			{/snippet}
 		</Tabs>

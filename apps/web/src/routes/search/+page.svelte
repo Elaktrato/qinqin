@@ -306,7 +306,9 @@
 	}
 
 	// Search whenever the URL query, the server filters or the workspace language change (not the tone or My notes).
-	const searchKey = $derived(`${urlQuery.trim()}\n${serverKind(filters)}\n${filters.scheme}\n${filters.level}\n${lang ?? ''}`);
+	const searchKey = $derived(
+		`${urlQuery.trim()}\n${serverKind(filters)}\n${filters.scheme}\n${filters.level}\n${lang ?? ''}`
+	);
 	$effect(() => {
 		void searchKey;
 		const q = urlQuery.trim();
@@ -346,9 +348,13 @@
 			() => {}
 		);
 		if (language) {
-			void getEntryRanks(language, list.map((h) => h.id)).then(
+			void getEntryRanks(
+				language,
+				list.map((h) => h.id)
+			).then(
 				(r) => {
-					if (live) ranks = new Map(r.ranks.filter((x) => x.rank !== null).map((x) => [x.id, x.rank as number]));
+					if (live)
+						ranks = new Map(r.ranks.filter((x) => x.rank !== null).map((x) => [x.id, x.rank as number]));
 				},
 				() => {}
 			);
@@ -397,7 +403,11 @@
 		return r ? { value: r.value, lang: readingLang(r.type, hit.language) } : null;
 	}
 	function tagsOf(hit: SearchHit) {
-		return hitTags(hit, { rank: ranks.get(hit.id) ?? null, decks: decks.get(hit.id) ?? 0, note: notes.has(hit.id) });
+		return hitTags(hit, {
+			rank: ranks.get(hit.id) ?? null,
+			decks: decks.get(hit.id) ?? 0,
+			note: notes.has(hit.id)
+		});
 	}
 	function ringOf(hit: SearchHit): RingValue | undefined {
 		if (!app.auth.token || workspaceId === null) return undefined;
@@ -463,15 +473,24 @@
 				<Tabs label={t('search.tabs.label')} {tabs} selected={tab} fill />
 				{#if showList && schemes.length > 0}
 					<div class="filters">
-						<Menu label={t('search.filters.level')} text={levelText} menuLabel={t('search.filters.level')} align="start">
-							<MenuItem checked={filters.scheme === '' && filters.level === ''} onselect={() => applyFilters({ ...filters, scheme: '', level: '' })}>
+						<Menu
+							label={t('search.filters.level')}
+							text={levelText}
+							menuLabel={t('search.filters.level')}
+							align="start"
+						>
+							<MenuItem
+								checked={filters.scheme === '' && filters.level === ''}
+								onselect={() => applyFilters({ ...filters, scheme: '', level: '' })}
+							>
 								{t('search.filters.anyLevelItem')}
 							</MenuItem>
 							{#each schemes as scheme (scheme.id)}
 								{#each scheme.levels as level (`${scheme.id}:${level.id}`)}
 									<MenuItem
 										checked={filters.scheme === scheme.packId && filters.level === level.name}
-										onselect={() => applyFilters(setLevel(setScheme(filters, scheme.packId ?? ''), level.name))}
+										onselect={() =>
+											applyFilters(setLevel(setScheme(filters, scheme.packId ?? ''), level.name))}
 									>
 										{t('search.filters.schemeLevel', { scheme: scheme.name, level: level.name })}
 									</MenuItem>
@@ -479,7 +498,12 @@
 							{/each}
 						</Menu>
 						{#if hasFilters({ ...filters, kind: '' })}
-							<Button variant="plain" onclick={() => applyFilters({ ...clearFilters(), kind: filters.kind })}>{t('search.filters.clear')}</Button>
+							<Button
+								variant="plain"
+								onclick={() => applyFilters({ ...clearFilters(), kind: filters.kind })}
+							>
+								{t('search.filters.clear')}
+							</Button>
 						{/if}
 					</div>
 				{:else if showList && schemesFailed}
@@ -499,28 +523,48 @@
 			{/if}
 
 			{#if lang === null && session.workspaces.loaded}
-				<StateNote kind="no-workspace" layout="inline" text={t('search.noWorkspace')} action={{ label: t('search.openSettings'), href: '/settings' }} />
+				<StateNote
+					kind="no-workspace"
+					layout="inline"
+					text={t('search.noWorkspace')}
+					action={{ label: t('search.openSettings'), href: '/settings' }}
+				/>
 			{:else if !showList}
-				<OwnResults query={searched ? activeQuery : ''} workspaceId={workspaceId} language={lang} />
+				<OwnResults query={searched ? activeQuery : ''} {workspaceId} language={lang} />
 				{#if !searched}<p class="hint">{t('search.own.enterQuery')}</p>{/if}
 			{:else if loading}
 				<Skeleton count={4} label={t('search.searching')} />
 			{:else if error}
-				<StateNote kind="error" layout="inline" text={error} action={{ label: t('common.action.retry'), onclick: retry }} />
+				<StateNote
+					kind="error"
+					layout="inline"
+					text={error}
+					action={{ label: t('common.action.retry'), onclick: retry }}
+				/>
 			{:else if searched && hits.length === 0}
 				<StateNote
 					kind="empty"
 					layout="inline"
 					title={t('search.empty.title')}
-					text={hasFilters(filters) ? t('search.noResultsFiltered', { query: activeQuery }) : t('search.noResults', { query: activeQuery })}
+					text={hasFilters(filters)
+						? t('search.noResultsFiltered', { query: activeQuery })
+						: t('search.noResults', { query: activeQuery })}
 				/>
 			{:else if hits.length > 0}
 				{#if view.mode === 'syllable' && toneOptions.length > 2}
-					<InlineChoice label={t('search.tone.label')} options={toneOptions} bind:value={toneValue} onchange={chooseTone} />
+					<InlineChoice
+						label={t('search.tone.label')}
+						options={toneOptions}
+						bind:value={toneValue}
+						onchange={chooseTone}
+					/>
 				{/if}
 				{#if view.mode === 'syllable' && view.showCharacters && view.strip.length > 0}
 					<section class="section" aria-labelledby="strip-heading">
-						<SectionHeading id="strip-heading" text={t('search.section.characters', { count: view.strip.length })}>
+						<SectionHeading
+							id="strip-heading"
+							text={t('search.section.characters', { count: view.strip.length })}
+						>
 							{#snippet actions()}<span class="aside">{t('search.strip.yoursFirst')}</span>{/snippet}
 						</SectionHeading>
 						<div class="strip">
@@ -536,16 +580,19 @@
 								/>
 							{/each}
 							{#if view.strip.length > STRIP_MAX && tab === 'all'}
-								<a class="more-tile" href={filterHrefOf({ ...filters, kind: 'character' }, urlTone)}
-									>{t('search.strip.more', { count: view.strip.length - STRIP_MAX })}</a
-								>
+								<a class="more-tile" href={filterHrefOf({ ...filters, kind: 'character' }, urlTone)}>
+									{t('search.strip.more', { count: view.strip.length - STRIP_MAX })}
+								</a>
 							{/if}
 						</div>
 					</section>
 				{/if}
 				{#if view.showWords && view.words.length > 0}
 					<section class="section" aria-labelledby="words-heading">
-						<SectionHeading id="words-heading" text={t('search.section.words', { count: view.words.length })} />
+						<SectionHeading
+							id="words-heading"
+							text={t('search.section.words', { count: view.words.length })}
+						/>
 						<ul class="results" aria-label={t('search.section.wordsList')}>
 							{#each view.words as hit (hit.id)}{@render row(hit)}{/each}
 						</ul>
@@ -553,7 +600,12 @@
 				{/if}
 				{#if view.showCharacters && view.mode !== 'syllable' && (view.characters.length > 0 || (built && built.chars.length > 0))}
 					<section class="section" aria-labelledby="chars-heading">
-						<SectionHeading id="chars-heading" text={t('search.section.characters', { count: view.characters.length + (built?.total ?? 0) })} />
+						<SectionHeading
+							id="chars-heading"
+							text={t('search.section.characters', {
+								count: view.characters.length + (built?.total ?? 0)
+							})}
+						/>
 						{#if view.characters.length > 0}
 							<ul class="results" aria-label={t('search.section.charactersList')}>
 								{#each view.characters as hit (hit.id)}{@render row(hit)}{/each}
@@ -563,10 +615,18 @@
 							<p class="aside built-title">{t('search.builtWith', { part: built.part })}</p>
 							<div class="marks">
 								{#each built.chars as c (c.id)}
-									<StageMark glyph={c.glyph} stage={c.stage} lang={studyLang(lang ?? undefined)} href={`/entry/${c.id}`} size={24} />
+									<StageMark
+										glyph={c.glyph}
+										stage={c.stage}
+										lang={studyLang(lang ?? undefined)}
+										href={`/entry/${c.id}`}
+										size={24}
+									/>
 								{/each}
 								{#if built.total > built.chars.length}
-									<a class="more-link" href={partsHref({ p: [built.part] })}>{t('search.builtWithAll', { count: formatNumber(built.total) })}</a>
+									<a class="more-link" href={partsHref({ p: [built.part] })}>
+										{t('search.builtWithAll', { count: formatNumber(built.total) })}
+									</a>
 								{/if}
 							</div>
 						{/if}
@@ -591,7 +651,9 @@
 		<div class="detail-pane">
 			{#if selected !== null}
 				<div class="back-to-results">
-					<Button variant="secondary" href={searchHref(activeQuery, filters, null, urlTone)}>{t('search.backToResults')}</Button>
+					<Button variant="secondary" href={searchHref(activeQuery, filters, null, urlTone)}>
+						{t('search.backToResults')}
+					</Button>
 				</div>
 			{/if}
 			{#if detailId !== null && (wide || selected !== null)}

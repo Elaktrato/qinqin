@@ -50,7 +50,9 @@ const NOT_IN_ITEM = /[\p{White_Space}\p{Cc}]/u;
 
 /** validDrillId: a drill id (`tone-pairs`), never `weakest`. */
 export function validDrillId(id: unknown): id is string {
-	return typeof id === 'string' && id.length <= MAX_DRILL_ID_LENGTH && ID.test(id) && !RESERVED_DRILL_IDS.includes(id);
+	return (
+		typeof id === 'string' && id.length <= MAX_DRILL_ID_LENGTH && ID.test(id) && !RESERVED_DRILL_IDS.includes(id)
+	);
 }
 
 /** validDrillMode: a drill's direction (`produce`, `recognise`): the id pattern. */
@@ -92,7 +94,9 @@ export interface DrillAnswer {
 }
 
 /** parseDrillAnswer reads a stored event as a drill answer; null when it is not one (it then counts nowhere). */
-export function parseDrillAnswer(event: Pick<StudyEvent, 'id' | 'workspaceId' | 'ts' | 'type' | 'payload'>): DrillAnswer | null {
+export function parseDrillAnswer(
+	event: Pick<StudyEvent, 'id' | 'workspaceId' | 'ts' | 'type' | 'payload'>
+): DrillAnswer | null {
 	const drill = drillOfType(event.type);
 	if (drill === null) return null;
 	const p: unknown = event.payload;
@@ -167,7 +171,13 @@ export function drillStates(answers: readonly DrillAnswer[], clock: StudyClock):
 			timeline.map((p) => p.ts),
 			clock
 		);
-		out.set(key, { ...timeline[timeline.length - 1].schedule, drill, item, answers: timeline.length, fed: fed[fed.length - 1] });
+		out.set(key, {
+			...timeline[timeline.length - 1].schedule,
+			drill,
+			item,
+			answers: timeline.length,
+			fed: fed[fed.length - 1]
+		});
 	}
 	return out;
 }
@@ -175,7 +185,11 @@ export function drillStates(answers: readonly DrillAnswer[], clock: StudyClock):
 const DAY = 86_400_000;
 
 /** retrievability: FSRS's chance of a right answer at `now` (the forgetting curve over the study-clock days since the last answer). */
-export function retrievability(state: Pick<DrillItemState, 'stability' | 'fed'>, now: number, clock: StudyClock): number {
+export function retrievability(
+	state: Pick<DrillItemState, 'stability' | 'fed'>,
+	now: number,
+	clock: StudyClock
+): number {
 	const elapsed = Math.max(0, clock.v(now) - state.fed) / DAY;
 	return forgettingCurve(DEFAULT_W, elapsed, state.stability);
 }
@@ -194,7 +208,13 @@ const byString = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
  * earliest due first; then new items in the drill's order, at most NEW_PER_ROUND; then the items not due yet,
  * lowest retrievability first; at most ROUND_SIZE.
  */
-export function pickRound(drill: string, items: readonly string[], states: DrillStates, now: number, clock: StudyClock): { item: string; why: RoundReason }[] {
+export function pickRound(
+	drill: string,
+	items: readonly string[],
+	states: DrillStates,
+	now: number,
+	clock: StudyClock
+): { item: string; why: RoundReason }[] {
 	const seen: { item: string; due: number; r: number }[] = [];
 	const fresh: string[] = [];
 	for (const item of new Set(items)) {
@@ -203,8 +223,12 @@ export function pickRound(drill: string, items: readonly string[], states: Drill
 		else seen.push({ item, due: Date.parse(s.due), r: retrievability(s, now, clock) });
 	}
 	const due = seen.filter((s) => s.due <= now).sort((a, b) => a.due - b.due || byString(a.item, b.item));
-	const ahead = seen.filter((s) => s.due > now).sort((a, b) => a.r - b.r || a.due - b.due || byString(a.item, b.item));
-	const out: { item: string; why: RoundReason }[] = due.slice(0, ROUND_SIZE).map((s) => ({ item: s.item, why: 'due' }));
+	const ahead = seen
+		.filter((s) => s.due > now)
+		.sort((a, b) => a.r - b.r || a.due - b.due || byString(a.item, b.item));
+	const out: { item: string; why: RoundReason }[] = due
+		.slice(0, ROUND_SIZE)
+		.map((s) => ({ item: s.item, why: 'due' }));
 	for (const item of fresh.slice(0, Math.min(NEW_PER_ROUND, ROUND_SIZE - out.length))) out.push({ item, why: 'new' });
 	for (const s of ahead.slice(0, ROUND_SIZE - out.length)) out.push({ item: s.item, why: 'ahead' });
 	return out;

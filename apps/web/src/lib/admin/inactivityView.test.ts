@@ -2,7 +2,18 @@ import { describe, expect, it } from 'vitest';
 import policyFx from '../../../../../docs/contracts/inactivity/policy.json';
 import fx from '../../../../../docs/contracts/inactivity/inactivity.json';
 import type { InactivityPolicy, InactivityPreview, InactivityPreviewItem } from '#lib/api/inactivity.ts';
-import { canSave, draftKey, draftOf, formOf, policyRule, previewLines, reasonText, ruleText, saveNeedsReauth, stepLine } from './inactivityView';
+import {
+	canSave,
+	draftKey,
+	draftOf,
+	formOf,
+	policyRule,
+	previewLines,
+	reasonText,
+	ruleText,
+	saveNeedsReauth,
+	stepLine
+} from './inactivityView';
 
 describe('policy.json: the form checks a draft like the server', () => {
 	for (const c of policyFx.cases) {
@@ -17,8 +28,21 @@ describe('the form', () => {
 	const suggested = fx.get.suggested as InactivityPolicy;
 	it('starts from the stored policy; a step that is off keeps suggested months', () => {
 		const f = formOf(suggested, suggested);
-		expect(f).toMatchObject({ enabled: false, warnMonths: '11', disableOn: false, deleteOn: true, deleteMonths: '12' });
-		expect(draftOf(f)).toEqual({ enabled: false, warnMonths: 11, disableMonths: 0, deleteMonths: 12, exemptTokenHolders: true, exemptGroups: [] });
+		expect(f).toMatchObject({
+			enabled: false,
+			warnMonths: '11',
+			disableOn: false,
+			deleteOn: true,
+			deleteMonths: '12'
+		});
+		expect(draftOf(f)).toEqual({
+			enabled: false,
+			warnMonths: 11,
+			disableMonths: 0,
+			deleteMonths: 12,
+			exemptTokenHolders: true,
+			exemptGroups: []
+		});
 		expect(draftOf({ ...f, disableOn: true })).toMatchObject({ disableMonths: 12 });
 	});
 	it('a month count that is not a whole number breaks the rule', () => {
@@ -43,7 +67,9 @@ describe('the dry run', () => {
 	const p = fx.preview as InactivityPreview;
 	it('one line per account and the summary', () => {
 		for (const a of p.accounts) expect(stepLine(a as InactivityPreviewItem)).not.toBe('');
-		expect(stepLine({ ...(p.accounts[0] as InactivityPreviewItem), next: 'delete', due: true })).not.toBe(stepLine(p.accounts[0] as InactivityPreviewItem));
+		expect(stepLine({ ...(p.accounts[0] as InactivityPreviewItem), next: 'delete', due: true })).not.toBe(
+			stepLine(p.accounts[0] as InactivityPreviewItem)
+		);
 		for (const a of p.exempt) expect(reasonText(a.reason)).not.toBe('');
 		expect(previewLines(p).length).toBe(3);
 		expect(previewLines({ ...p, truncated: true }).length).toBe(4);

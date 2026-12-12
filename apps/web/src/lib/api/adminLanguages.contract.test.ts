@@ -16,11 +16,9 @@ describe('languages admin-api.json', () => {
 		expect(await registerLanguage('eo')).toEqual(registered);
 		expect(await languageUsage()).toEqual(fx.usage.answer);
 		await removeLanguage('eo', { currentPassword: 'example-password' });
-		expect([0, 1, 2].map((n) => `${requestOf(fetchMock, n).method} ${requestOf(fetchMock, n).url.pathname}`)).toEqual([
-			'POST /api/admin/languages',
-			'GET /api/admin/languages/usage',
-			'DELETE /api/admin/languages/eo'
-		]);
+		expect(
+			[0, 1, 2].map((n) => `${requestOf(fetchMock, n).method} ${requestOf(fetchMock, n).url.pathname}`)
+		).toEqual(['POST /api/admin/languages', 'GET /api/admin/languages/usage', 'DELETE /api/admin/languages/eo']);
 		expect(requestOf(fetchMock, 0).body).toEqual({ code: 'eo' });
 		expect(keys(registered)).toEqual(members<Language>({ code: true, name: true, installed: true, kind: true }));
 		for (const u of fx.usage.answer) expect(keys(u)).toEqual(['code', 'workspaces']);

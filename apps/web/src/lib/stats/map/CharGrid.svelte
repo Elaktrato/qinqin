@@ -41,13 +41,7 @@
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import type { CellState } from '#lib/studycore/charGroups.ts';
-	import {
-		STAGE_INFO,
-		columnCount,
-		gridMove,
-		renderedCount,
-		type TipRequest
-	} from '#lib/studycore/mapGrid.ts';
+	import { STAGE_INFO, columnCount, gridMove, renderedCount, type TipRequest } from '#lib/studycore/mapGrid.ts';
 
 	let {
 		sectionId,
@@ -74,9 +68,7 @@
 		onhide: (force: boolean) => void;
 	} = $props();
 
-	const STAGE_NAME = Object.fromEntries(
-		STAGE_INFO.map(({ stage, label: name }) => [stage, name.toLowerCase()])
-	);
+	const STAGE_NAME = Object.fromEntries(STAGE_INFO.map(({ stage, label: name }) => [stage, name.toLowerCase()]));
 
 	let grid = $state<HTMLElement | null>(null);
 	let lastPointer = '';
@@ -240,8 +232,9 @@
 			aria-label={cell.paused === true
 				? t('stats.map.cellPaused', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })
 				: t('stats.map.cell', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })}
-			><span class="glyph">{cell.char.c}</span><span class="bar" aria-hidden="true"></span></a
 		>
+			<span class="glyph">{cell.char.c}</span><span class="bar" aria-hidden="true"></span>
+		</a>
 	{/each}
 </div>
 

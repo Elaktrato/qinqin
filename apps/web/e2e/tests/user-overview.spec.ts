@@ -14,7 +14,11 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Room for the wait on the server's one-minute activity cache below.
 test.describe.configure({ timeout: 180_000 });
 
-async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ username: string; id: number; api: Api }> {
+async function account(
+	server: { url: string },
+	admin: Api,
+	prefix: string
+): Promise<{ username: string; id: number; api: Api }> {
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
@@ -29,12 +33,21 @@ async function account(server: { url: string }, admin: Api, prefix: string): Pro
 	return { username, id: me.id, api };
 }
 
-test('the administrator sees numbers only; a group admin sees the group activity', async ({ page, browser, admin, learner, server }) => {
+test('the administrator sees numbers only; a group admin sees the group activity', async ({
+	page,
+	browser,
+	admin,
+	learner,
+	server
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水', reviewedDaysAgo: 0 }]);
 	const name = `Class ${randomBytes(3).toString('hex')}`;
 	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name });
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
-	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
+	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, {
+		role: 'groupAdmin',
+		currentPassword: ADMIN.password
+	});
 	const tom = await account(server, admin, 'tom');
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${tom.id}`, { role: 'member' });
 
@@ -82,7 +95,12 @@ test('the administrator sees numbers only; a group admin sees the group activity
 	});
 	const gpage = await ctx.newPage();
 	await gpage.goto(`/groups/${group.id}/activity`);
-	await expect(gpage.getByRole('heading', { level: 1, name: msg('groups.sub.title', { name, what: msg('groups.sub.activity') }) })).toBeVisible();
+	await expect(
+		gpage.getByRole('heading', {
+			level: 1,
+			name: msg('groups.sub.title', { name, what: msg('groups.sub.activity') })
+		})
+	).toBeVisible();
 	const activity = gpage.getByTestId('group-activity');
 	await expect(activity).toContainText(tom.username);
 	await expect(activity).toContainText(msg('admin.overview.since.never'));
@@ -90,12 +108,18 @@ test('the administrator sees numbers only; a group admin sees the group activity
 	await expectNoSidewaysScroll(gpage, 'the group activity');
 
 	// A plain member is refused; someone outside the group does not learn it exists; the overview is the admin's.
-	const asTom = await fetch(`${server.url}/api/groups/${group.id}/overview`, { headers: { authorization: `Bearer ${tom.api.token}` } });
+	const asTom = await fetch(`${server.url}/api/groups/${group.id}/overview`, {
+		headers: { authorization: `Bearer ${tom.api.token}` }
+	});
 	expect(asTom.status).toBe(403);
 	const outsider = await account(server, admin, 'out');
-	const asOutsider = await fetch(`${server.url}/api/groups/${group.id}/overview`, { headers: { authorization: `Bearer ${outsider.api.token}` } });
+	const asOutsider = await fetch(`${server.url}/api/groups/${group.id}/overview`, {
+		headers: { authorization: `Bearer ${outsider.api.token}` }
+	});
 	expect(asOutsider.status).toBe(404);
-	const notAdmin = await fetch(`${server.url}/api/admin/user-overview`, { headers: { authorization: `Bearer ${learner.api.token}` } });
+	const notAdmin = await fetch(`${server.url}/api/admin/user-overview`, {
+		headers: { authorization: `Bearer ${learner.api.token}` }
+	});
 	expect(notAdmin.status).toBe(403);
 	await ctx.close();
 });

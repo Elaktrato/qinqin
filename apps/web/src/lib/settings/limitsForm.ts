@@ -12,7 +12,6 @@ export interface FieldState {
 
 export type Field = keyof LimitPair;
 
-
 /** deckFieldFrom: a deck row's field as a form state (absent follows the workspace). */
 export function deckFieldFrom(row: Partial<LimitPair> | null, field: Field): FieldState {
 	if (row === null || !(field in row)) return { mode: 'workspace', value: '' };
@@ -40,9 +39,7 @@ function fieldValue(state: FieldState): number | null | undefined | 'invalid' {
 	return n === null ? 'invalid' : n;
 }
 
-function build(
-	states: Record<Field, FieldState>
-): { row: Partial<LimitPair> } | { error: string } {
+function build(states: Record<Field, FieldState>): { row: Partial<LimitPair> } | { error: string } {
 	const row: Partial<LimitPair> = {};
 	for (const field of ['new', 'reviews'] as const) {
 		const v = fieldValue(states[field]);

@@ -9,7 +9,10 @@ import type { SavedFilter } from './savedFilters';
 export const LEECHES_ID = 'builtin:leeches';
 
 export function savedFilterChoices(saved: readonly SavedFilter[]): { id: string; name: string }[] {
-	return [{ id: LEECHES_ID, name: t('flashcards.browse.saved.leeches') }, ...saved.map((f) => ({ id: f.id, name: f.name }))];
+	return [
+		{ id: LEECHES_ID, name: t('flashcards.browse.saved.leeches') },
+		...saved.map((f) => ({ id: f.id, name: f.name }))
+	];
 }
 
 /** The id the filters show as chosen for the canonical query: a saved filter's, the Leeches view's, or none. */

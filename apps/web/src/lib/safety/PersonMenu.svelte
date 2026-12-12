@@ -10,7 +10,12 @@
 	import BlockDialog from './BlockDialog.svelte';
 	import ReportDialog from './ReportDialog.svelte';
 
-	let { userId, name, groupId, profile = true }: { userId: number; name: string; groupId?: number; profile?: boolean } = $props();
+	let {
+		userId,
+		name,
+		groupId,
+		profile = true
+	}: { userId: number; name: string; groupId?: number; profile?: boolean } = $props();
 	let open = $state<'report' | 'block' | null>(null);
 	let notice = $state('');
 </script>

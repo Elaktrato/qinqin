@@ -19,7 +19,10 @@
 
 	$effect(() => {
 		const scope = { kind: 'group' as const, groupId: group.id };
-		Promise.all([listReports(scope, 'open').catch(() => []), correctionQueue(scope, 'pending').catch(() => [])]).then(([r, c]) => {
+		Promise.all([
+			listReports(scope, 'open').catch(() => []),
+			correctionQueue(scope, 'pending').catch(() => [])
+		]).then(([r, c]) => {
 			counts = { reports: r.length, corrections: c.length };
 		});
 	});

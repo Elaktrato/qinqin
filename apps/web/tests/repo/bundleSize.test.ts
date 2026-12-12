@@ -33,14 +33,19 @@ describe('stroke data is not bundled', () => {
 	it.skipIf(!existsSync(build))('the build output has no hanzi directory and stays small', () => {
 		expect(existsSync(join(build, 'hanzi'))).toBe(false);
 		const size = (dir: string): number =>
-			readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(dir, e.name)) : statSync(join(dir, e.name)).size), 0);
+			readdirSync(dir, { withFileTypes: true }).reduce(
+				(n, e) => n + (e.isDirectory() ? size(join(dir, e.name)) : statSync(join(dir, e.name)).size),
+				0
+			);
 		expect(size(build)).toBeLessThan(20 * 1024 * 1024);
 	});
 	// go:embed rejects some non-Latin file names, so no built file may be named after source text. SvelteKit names
 	// the assets itself ([name].[hash]; a Vite assetFileNames is overridden), so this checks the output (#428).
 	it.skipIf(!existsSync(build))('every built file name is printable ASCII', () => {
 		const names = (dir: string): string[] =>
-			readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? [e.name, ...names(join(dir, e.name))] : [e.name]));
+			readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+				e.isDirectory() ? [e.name, ...names(join(dir, e.name))] : [e.name]
+			);
 		expect(names(build).filter((n) => !/^[\x21-\x7e]+$/.test(n))).toEqual([]);
 	});
 });

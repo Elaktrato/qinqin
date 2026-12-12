@@ -6,7 +6,9 @@ vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('./lessonData', () => ({ loadDisplayLesson: vi.fn() }));
 vi.mock('./progress', () => ({
 	recordRun: vi.fn(async () => ({ best: 1, total: 1, completedAt: '2026-11-27T10:00:00Z', runs: 2 })),
-	loadProgress: vi.fn(async () => new Map([['basics:l1', { best: 0, total: 1, completedAt: '2026-11-26T10:00:00Z', runs: 1 }]])),
+	loadProgress: vi.fn(
+		async () => new Map([['basics:l1', { best: 0, total: 1, completedAt: '2026-11-26T10:00:00Z', runs: 1 }]])
+	),
 	progressKey: (pack: string, lesson: string) => `${pack}:${lesson}`
 }));
 const plan = vi.hoisted(() => ({ withOrder: false }));
@@ -30,7 +32,14 @@ vi.mock('./exercises', async (importOriginal) => ({
 		...(plan.withOrder
 			? ['これは本です。', '田中さんは先生です。'].map((text, i) => ({
 					kind: 'order',
-					example: { id: `o${i}`, text, focus: '', reading: '', translation: `Sentence ${i}`, distractors: [] }
+					example: {
+						id: `o${i}`,
+						text,
+						focus: '',
+						reading: '',
+						translation: `Sentence ${i}`,
+						distractors: []
+					}
 				}))
 			: [])
 	]
@@ -95,7 +104,12 @@ describe('grammar practice in the lighter look (#106)', () => {
 		await screen.findByText('Best so far: 1/1');
 		// 1/1 is at least 80 %: the point is learned and comes back for review (#181).
 		expect(screen.getByText('Learned: this point comes back for review on the Grammar page.')).toBeTruthy();
-		expect(recordRun).toHaveBeenCalledWith(expect.anything(), 1, 'basics', 'l1', 1, 1, { best: 0, total: 1, completedAt: '2026-11-26T10:00:00Z', runs: 1 });
+		expect(recordRun).toHaveBeenCalledWith(expect.anything(), 1, 'basics', 'l1', 1, 1, {
+			best: 0,
+			total: 1,
+			completedAt: '2026-11-26T10:00:00Z',
+			runs: 1
+		});
 	});
 });
 

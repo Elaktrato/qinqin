@@ -64,8 +64,10 @@
 			tabindex={option.value === focusValue ? 0 : -1}
 			{lang}
 			bind:this={keys[i]}
-			onclick={() => pick(option.value)}>{option.label}</button
+			onclick={() => pick(option.value)}
 		>
+			{option.label}
+		</button>
 	{/each}
 </div>
 

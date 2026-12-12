@@ -50,13 +50,24 @@ describe('keyedRowOf: a row of the list route or of the pull', () => {
 			updatedAt: '2026-01-01T00:00:00Z',
 			deletedAt: null
 		});
-		expect(keyedRowOf(wire({ workspaceId: null, deletedAt: '2026-01-02T00:00:00Z' }))).toMatchObject({ workspaceId: null, deletedAt: '2026-01-02T00:00:00Z' });
+		expect(keyedRowOf(wire({ workspaceId: null, deletedAt: '2026-01-02T00:00:00Z' }))).toMatchObject({
+			workspaceId: null,
+			deletedAt: '2026-01-02T00:00:00Z'
+		});
 	});
 
 	it('refuses a row off the shape (record 0002: unreadable, skipped by the reader)', () => {
 		const { version: _v, ...noVersion } = wire();
 		void _v;
-		for (const bad of [null, [], 'x', noVersion, wire({ key: 3 }), wire({ updatedAt: 'yesterday' }), wire({ extra: 1 })]) {
+		for (const bad of [
+			null,
+			[],
+			'x',
+			noVersion,
+			wire({ key: 3 }),
+			wire({ updatedAt: 'yesterday' }),
+			wire({ extra: 1 })
+		]) {
 			expect(keyedRowOf(bad)).toBeNull();
 		}
 	});
@@ -152,26 +163,44 @@ describe('pushKeyed: last-write-wins batch push of keyed rows', () => {
 
 	it('stamps each row after the time the server holds and tells the stamps', async () => {
 		server.putData({ key: 'b', workspaceId: 3, data: 1, updatedAt: '2026-01-01T00:00:00Z', deletedAt: null });
-		const sent = await pushKeyed(3, [
-			{ key: 'a', data: { x: 1 } },
-			{ key: 'b', data: {}, knownAt: '2026-03-01T00:00:00Z', deleted: true }
-		], { now: () => Date.parse('2026-02-01T10:00:00Z') });
+		const sent = await pushKeyed(
+			3,
+			[
+				{ key: 'a', data: { x: 1 } },
+				{ key: 'b', data: {}, knownAt: '2026-03-01T00:00:00Z', deleted: true }
+			],
+			{ now: () => Date.parse('2026-02-01T10:00:00Z') }
+		);
 		expect(sent).toEqual(['2026-02-01T10:00:00.000Z', '2026-03-01T00:00:00.001Z']);
 		const body = JSON.parse(String(lastCall().init.body)) as { rows: Record<string, unknown>[] };
 		expect(body.rows).toEqual([
 			{ key: 'a', workspaceId: 3, data: { x: 1 }, updatedAt: '2026-02-01T10:00:00.000Z' },
-			{ key: 'b', workspaceId: 3, data: {}, updatedAt: '2026-03-01T00:00:00.001Z', deletedAt: '2026-03-01T00:00:00.001Z' }
+			{
+				key: 'b',
+				workspaceId: 3,
+				data: {},
+				updatedAt: '2026-03-01T00:00:00.001Z',
+				deletedAt: '2026-03-01T00:00:00.001Z'
+			}
 		]);
 	});
 
 	it('sends chunks in order and reports a skipped row as a PartialPushError', async () => {
 		server.putData({ key: 'b', workspaceId: 3, data: 1, updatedAt: '2026-05-01T00:00:00Z', deletedAt: null });
 		const progress: number[] = [];
-		const err = await pushKeyed(3, [{ key: 'a', data: 1 }, { key: 'b', data: 2 }, { key: 'c', data: 3 }], {
-			chunk: 1,
-			now: () => Date.parse('2026-02-01T10:00:00Z'),
-			onProgress: (done) => progress.push(done)
-		}).catch((e: unknown) => e);
+		const err = await pushKeyed(
+			3,
+			[
+				{ key: 'a', data: 1 },
+				{ key: 'b', data: 2 },
+				{ key: 'c', data: 3 }
+			],
+			{
+				chunk: 1,
+				now: () => Date.parse('2026-02-01T10:00:00Z'),
+				onProgress: (done) => progress.push(done)
+			}
+		).catch((e: unknown) => e);
 		expect(err).toBeInstanceOf(PartialPushError);
 		expect((err as PartialPushError).done).toBe(1);
 		expect((err as PartialPushError).skipped).toBe(1);

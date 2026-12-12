@@ -17,7 +17,8 @@ export interface TargetGroup {
 	options: TargetOption[];
 }
 
-const pick = (titles: Record<string, string>, language: string) => titles[language] ?? titles.en ?? Object.values(titles)[0] ?? '';
+const pick = (titles: Record<string, string>, language: string) =>
+	titles[language] ?? titles.en ?? Object.values(titles)[0] ?? '';
 
 /** loadTargets lists the choices of one kind, in groups (a pack or a course per group; one group otherwise). */
 export async function loadTargets(kind: AssignmentKind, groupId: number, language: string): Promise<TargetGroup[]> {
@@ -25,7 +26,13 @@ export async function loadTargets(kind: AssignmentKind, groupId: number, languag
 		case 'deck': {
 			const decks = await listSharedDecks();
 			const options = decks
-				.filter((d) => d.id !== undefined && d.status === 'published' && !d.hidden && (d.group === null || d.group.id === groupId))
+				.filter(
+					(d) =>
+						d.id !== undefined &&
+						d.status === 'published' &&
+						!d.hidden &&
+						(d.group === null || d.group.id === groupId)
+				)
 				.map((d) => ({ value: String(d.id), label: d.name }));
 			return [{ label: '', options }];
 		}
@@ -45,7 +52,10 @@ export async function loadTargets(kind: AssignmentKind, groupId: number, languag
 			return packs
 				.map((p) => ({
 					label: p.name,
-					options: (p.lessons ?? []).map((l) => ({ value: `${p.packId}:${l.id}`, label: l.level ? `${l.level} · ${l.title}` : l.title }))
+					options: (p.lessons ?? []).map((l) => ({
+						value: `${p.packId}:${l.id}`,
+						label: l.level ? `${l.level} · ${l.title}` : l.title
+					}))
 				}))
 				.filter((g) => g.options.length > 0);
 		}
@@ -54,7 +64,9 @@ export async function loadTargets(kind: AssignmentKind, groupId: number, languag
 			for (const info of await courses()) {
 				const c = await course(info.id);
 				if (!c) continue;
-				const options = c.sections.flatMap((s) => s.units.map((u) => ({ value: `${info.id}/${u.id}`, label: pick(u.title, language) })));
+				const options = c.sections.flatMap((s) =>
+					s.units.map((u) => ({ value: `${info.id}/${u.id}`, label: pick(u.title, language) }))
+				);
 				if (options.length > 0) out.push({ label: pick(info.title, language) || info.name, options });
 			}
 			return out;

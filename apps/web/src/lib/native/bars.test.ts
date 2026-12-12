@@ -30,7 +30,16 @@ describe('barStyle', () => {
 	});
 
 	it('is null for anything that is not a colour it can read', () => {
-		for (const v of ['', 'red', 'rgb(1, 2)', 'rgb(300, 2, 3)', '#ff', '#fffff', 'var(--chrome)', 'color-mix(in srgb, red, blue)'])
+		for (const v of [
+			'',
+			'red',
+			'rgb(1, 2)',
+			'rgb(300, 2, 3)',
+			'#ff',
+			'#fffff',
+			'var(--chrome)',
+			'color-mix(in srgb, red, blue)'
+		])
 			expect(barStyle(v), v).toBeNull();
 	});
 });

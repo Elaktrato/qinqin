@@ -2,7 +2,6 @@
 // notices an update waiting behind the running worker, and applies it on the
 // user's say-so. The worker never takes over by itself (see sw/lifecycle.ts).
 
-
 interface WorkerLike extends EventTarget {
 	state: string;
 	postMessage(message: unknown): void;

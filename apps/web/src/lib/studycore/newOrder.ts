@@ -31,9 +31,7 @@ export function parseNewOrder(raw: unknown): NewOrder | null {
 		case 'frequency':
 			return { by: 'frequency' };
 		case 'level':
-			return typeof raw.packId === 'string' && raw.packId !== ''
-				? { by: 'level', packId: raw.packId }
-				: null;
+			return typeof raw.packId === 'string' && raw.packId !== '' ? { by: 'level', packId: raw.packId } : null;
 		default:
 			return null;
 	}

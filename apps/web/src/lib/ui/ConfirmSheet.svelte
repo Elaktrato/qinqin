@@ -100,7 +100,12 @@
 	function submit(e: SubmitEvent): void {
 		e.preventDefault();
 		if (!ready) return;
-		if (viaProvider) onconfirm({ kind: 'provider', confirmation: providerConfirmed!.confirmation, code: askCode ? code : undefined });
+		if (viaProvider)
+			onconfirm({
+				kind: 'provider',
+				confirmation: providerConfirmed!.confirmation,
+				code: askCode ? code : undefined
+			});
 		else onconfirm({ kind: 'password', password, code: askCode ? code : undefined });
 	}
 
@@ -128,7 +133,13 @@
 	}
 </script>
 
-<Sheet bind:open label={title} {title} onclose={() => oncancel?.()} initialFocus={offer?.password ? `#${uid}-password` : undefined}>
+<Sheet
+	bind:open
+	label={title}
+	{title}
+	onclose={() => oncancel?.()}
+	initialFocus={offer?.password ? `#${uid}-password` : undefined}
+>
 	{#if text}<p class="text">{text}</p>{/if}
 	{#if children}<div class="extra">{@render children()}</div>{/if}
 	{#if offer}
@@ -161,14 +172,19 @@
 				{#if !providerConfirmed && (withPasskeyOffered || offer.providers.length > 0)}
 					<div class="other">
 						{#if withPasskeyOffered}
-							<Button variant="plain" busy={passkeyBusy} disabled={busy} onclick={() => void withPasskey()}
-								>{t('account.passkeys.confirmInstead')}</Button
+							<Button
+								variant="plain"
+								busy={passkeyBusy}
+								disabled={busy}
+								onclick={() => void withPasskey()}
 							>
+								{t('account.passkeys.confirmInstead')}
+							</Button>
 						{/if}
 						{#each offer.providers as provider (provider.slug)}
-							<Button variant="plain" disabled={busy} onclick={() => onprovider?.(provider.slug)}
-								>{t('account.linked.confirmWith', { provider: provider.name })}</Button
-							>
+							<Button variant="plain" disabled={busy} onclick={() => onprovider?.(provider.slug)}>
+								{t('account.linked.confirmWith', { provider: provider.name })}
+							</Button>
 						{/each}
 					</div>
 				{/if}
@@ -177,7 +193,9 @@
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<div class="actions">
 				<Button variant="primary" type="submit" wide {busy} disabled={!ready}>{confirmLabel}</Button>
-				<Button variant="plain" tone="muted" wide disabled={busy} onclick={close}>{t('common.action.cancel')}</Button>
+				<Button variant="plain" tone="muted" wide disabled={busy} onclick={close}>
+					{t('common.action.cancel')}
+				</Button>
 			</div>
 		</form>
 	{:else}

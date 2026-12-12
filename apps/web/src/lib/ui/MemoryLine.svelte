@@ -26,7 +26,12 @@
 	{#if area}<path class="area" d={area} />{/if}
 	{#if xy.length > 1}<path class="line" d={line} />{/if}
 	{#each xy as p, i (i)}
-		{#if p.lapse}<circle class="lapse" cx={p.x} cy={p.y} r="4" />{:else if xy.length === 1}<circle class="dot" cx={p.x} cy={p.y} r="4" />{/if}
+		{#if p.lapse}<circle class="lapse" cx={p.x} cy={p.y} r="4" />{:else if xy.length === 1}<circle
+				class="dot"
+				cx={p.x}
+				cy={p.y}
+				r="4"
+			/>{/if}
 	{/each}
 </svg>
 

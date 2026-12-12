@@ -200,10 +200,7 @@ export interface RunPiece extends Seg {
  * stays with its run, so all pieces sit under one <ruby> with the <rt>
  * after them) and marks the last piece of each highlight with a note.
  */
-export function groupSegsByRun(
-	segs: Seg[],
-	runCount: number
-): { run: number; ruby?: string; segs: RunPiece[] }[] {
+export function groupSegsByRun(segs: Seg[], runCount: number): { run: number; ruby?: string; segs: RunPiece[] }[] {
 	const groups: { run: number; ruby?: string; segs: RunPiece[] }[] = [];
 	for (let r = 0; r < runCount; r++) groups.push({ run: r, segs: [] });
 	segs.forEach((seg, i) => {
@@ -245,7 +242,9 @@ export function addFailure(
 	storeError: string
 ): { kind: 'existing'; id: number } | { kind: 'message'; text: string } {
 	if (result.existingId !== undefined) {
-		return result.available ? { kind: 'existing', id: result.existingId } : { kind: 'message', text: elsewhereNotice() };
+		return result.available
+			? { kind: 'existing', id: result.existingId }
+			: { kind: 'message', text: elsewhereNotice() };
 	}
 	return { kind: 'message', text: storeError || t('reader.error.highlight') };
 }

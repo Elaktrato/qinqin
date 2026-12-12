@@ -34,10 +34,8 @@
 	// Applying an update through the server's deployment provider (#153, #155). The provider is configured in the
 	// server's environment; this page sees only its kind and whether it can be used. Logic: updateApplyView.ts.
 
-	let {
-		reload = () => window.location.reload(),
-		intervalMs = 5000
-	}: { reload?: () => void; intervalMs?: number } = $props();
+	let { reload = () => window.location.reload(), intervalMs = 5000 }: { reload?: () => void; intervalMs?: number } =
+		$props();
 
 	const app = useApp();
 	let status = $state<ApplyStatus | null>(null);
@@ -59,7 +57,9 @@
 	const manualSteps = $derived(
 		status !== null &&
 			status.target !== null &&
-			(status.blocked === 'no_provider' || status.blocked === 'provider_misconfigured' || status.blocked === 'image_pinned')
+			(status.blocked === 'no_provider' ||
+				status.blocked === 'provider_misconfigured' ||
+				status.blocked === 'image_pinned')
 	);
 	const last = $derived<UpdateAttempt | null>(status?.attempts[0] ?? null);
 	const failed = $derived(phase === 'timeout' || last?.state === 'timed_out' || last?.state === 'older');
@@ -89,7 +89,9 @@
 			const r = await testUpdateProvider();
 			testLine = r.ok
 				? t('admin.update.apply.testOk')
-				: t('admin.update.apply.testFailed', { reason: t(FAILURE_TEXT[r.reason ?? 'rejected'] ?? FAILURE_TEXT.rejected) });
+				: t('admin.update.apply.testFailed', {
+						reason: t(FAILURE_TEXT[r.reason ?? 'rejected'] ?? FAILURE_TEXT.rejected)
+					});
 		} catch (err) {
 			testLine = errorText(err, t('admin.update.apply.error.load'));
 		} finally {
@@ -136,10 +138,26 @@
 				const target = s.target.version;
 				busy = true;
 				try {
-					await applyUpdate({ target, confirm: true, ...(proof ?? { currentPassword: '' }), skipBackup: skipBackup && !s.backup.fresh });
+					await applyUpdate({
+						target,
+						confirm: true,
+						...(proof ?? { currentPassword: '' }),
+						skipBackup: skipBackup && !s.backup.fresh
+					});
 				} catch (err) {
 					const code = err instanceof ApiError ? err.code : undefined;
-					if (code && ['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'confirmation_invalid', 'busy'].includes(code)) throw err;
+					if (
+						code &&
+						[
+							'wrong_password',
+							'password_required',
+							'code_invalid',
+							'rate_limited',
+							'confirmation_invalid',
+							'busy'
+						].includes(code)
+					)
+						throw err;
 					void load();
 					throw new ActionFailed(applyErrorText(code, err instanceof ApiError ? (err.body ?? {}) : {}));
 				} finally {
@@ -180,20 +198,26 @@
 		<p>{providerLine(status.provider)}</p>
 		{#if configured}
 			<p class="row">
-				<Button disabled={testing} onclick={test}>{testing ? t('admin.update.apply.testing') : t('admin.update.apply.test')}</Button>
+				<Button disabled={testing} onclick={test}>
+					{testing ? t('admin.update.apply.testing') : t('admin.update.apply.test')}
+				</Button>
 				{#if testLine}<span role="status">{testLine}</span>{/if}
 			</p>
 		{/if}
 		<dl class="facts">
 			<dt>{t('admin.update.apply.image')}</dt>
-			<dd>{#if status.image.ref}<code>{status.image.ref}</code>{:else}{t('admin.update.apply.imageUnknown')}{/if}</dd>
+			<dd>
+				{#if status.image.ref}<code>{status.image.ref}</code>{:else}{t('admin.update.apply.imageUnknown')}{/if}
+			</dd>
 		</dl>
 
 		{#if phase === 'waiting'}
 			<p role="status" aria-live="polite">
 				{t('admin.update.apply.waiting', { version: waitingFor, minutes: Math.round(status.waitSeconds / 60) })}
 			</p>
-			{#if status.agent?.message}<p class="hint">{t('admin.update.apply.agentStatus', { message: status.agent.message })}</p>{/if}
+			{#if status.agent?.message}<p class="hint">
+					{t('admin.update.apply.agentStatus', { message: status.agent.message })}
+				</p>{/if}
 		{:else if phase === 'back'}
 			<p role="status">{t('admin.update.apply.back', { version: backVersion })}</p>
 		{:else if phase === 'timeout'}
@@ -216,8 +240,12 @@
 
 		{#if configured && status.blocked === '' && status.target && phase === 'idle'}
 			<p>{backupLine(status.backup)}</p>
-			{#if !status.backup.fresh}<p><a href={adminSectionHref('backup')}>{t('admin.update.apply.backup.make')}</a></p>{/if}
-			<Button variant="primary" wide onclick={openApply}>{t('admin.update.apply.start', { version: status.target.version })}</Button>
+			{#if !status.backup.fresh}<p>
+					<a href={adminSectionHref('backup')}>{t('admin.update.apply.backup.make')}</a>
+				</p>{/if}
+			<Button variant="primary" wide onclick={openApply}>
+				{t('admin.update.apply.start', { version: status.target.version })}
+			</Button>
 		{/if}
 
 		{#if failed && last}
@@ -234,7 +262,9 @@
 		{/if}
 
 		{#if status.seed.available && (status.seed.due.length > 0 || status.seed.running || seedLine)}
-			{#if status.seed.due.length > 0}<p>{t('admin.update.apply.seed.due', { packs: formatList(status.seed.due) })}</p>{/if}
+			{#if status.seed.due.length > 0}<p>
+					{t('admin.update.apply.seed.due', { packs: formatList(status.seed.due) })}
+				</p>{/if}
 			{#if status.seed.running}
 				<p role="status">{t('admin.update.apply.seed.running')}</p>
 			{:else if status.seed.due.length > 0}
@@ -244,7 +274,9 @@
 		{/if}
 		{#if status.seed.lastRunAt && !status.seed.running}
 			<p class="hint" role="status">
-				{status.seed.failed ? t('admin.update.apply.seed.failed') : t('admin.update.apply.seed.done', { count: status.seed.lastCount })}
+				{status.seed.failed
+					? t('admin.update.apply.seed.failed')
+					: t('admin.update.apply.seed.done', { count: status.seed.lastCount })}
 			</p>
 		{/if}
 
@@ -263,7 +295,11 @@
 	<p class="hint">{t('admin.update.apply.composeNote')}</p>
 	<SwitchRow label={t('admin.update.apply.confirm')} bind:checked={confirm} />
 	{#if status && !status.backup.fresh}
-		<SwitchRow label={t('admin.update.apply.skipBackup')} sub={t('admin.update.apply.skipBackupWarning')} bind:checked={skipBackup} />
+		<SwitchRow
+			label={t('admin.update.apply.skipBackup')}
+			sub={t('admin.update.apply.skipBackupWarning')}
+			bind:checked={skipBackup}
+		/>
 	{/if}
 </AdminConfirmSheet>
 

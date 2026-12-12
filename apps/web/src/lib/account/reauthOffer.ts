@@ -34,7 +34,6 @@ export interface ReauthEnv {
 	inShell: boolean;
 }
 
-
 export function reauthOffer(person: ReauthPerson, route: ReauthRoute, env: ReauthEnv): ReauthOffer {
 	const totp = !!person.mfa?.totp;
 	const passkeys = person.mfa?.passkeys ?? 0;

@@ -35,7 +35,9 @@
 
 <Sheet bind:open label={item.glyph}>
 	<div class="letter">
-		<span class="big" lang={system.language}>{item.lower === undefined ? item.glyph : `${item.glyph} ${item.lower}`}</span>
+		<span class="big" lang={system.language}>
+			{item.lower === undefined ? item.glyph : `${item.glyph} ${item.lower}`}
+		</span>
 		<div class="about">
 			<span class="sound" title={hidden ? t('scripts.letter.romajiHidden') : undefined}>{item.roman}</span>
 			<span class="meta">{systemLabel(system.id)} · {stageLabel(stage)}</span>
@@ -51,7 +53,11 @@
 		<Row label={t('scripts.letter.keyboard')} value={item.key} />
 	{/if}
 	{#if writeHref}
-		<div class="write"><Button variant="primary" wide href={writeHref} onclick={() => (open = false)}>{t('scripts.letter.write')}</Button></div>
+		<div class="write">
+			<Button variant="primary" wide href={writeHref} onclick={() => (open = false)}>
+				{t('scripts.letter.write')}
+			</Button>
+		</div>
 	{/if}
 </Sheet>
 

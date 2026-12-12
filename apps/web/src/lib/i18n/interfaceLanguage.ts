@@ -130,7 +130,9 @@ let startedByReload = false;
  * Whether this page load is a reload (the Navigation Timing entry's type), or null when the browser cannot tell. A
  * language reload is `location.reload()`, so the start it causes is always one.
  */
-export function pageLoadIsReload(perf: Pick<Performance, 'getEntriesByType'> | undefined = globalThis.performance): boolean | null {
+export function pageLoadIsReload(
+	perf: Pick<Performance, 'getEntriesByType'> | undefined = globalThis.performance
+): boolean | null {
 	try {
 		const entry = perf?.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
 		return entry === undefined || typeof entry.type !== 'string' ? null : entry.type === 'reload';
@@ -201,7 +203,8 @@ export function followInterfaceLanguage(
 	const startedByLanguageReload = takeStartedByReload();
 	const reloadedOnce = takeReloadMarker(o.session) || startedByLanguageReload;
 	writeMirror(o.storage, resolveInterfaceLanguage(account, o.browser));
-	if (input.workspace !== null) writeWorkspaceMirror(o.storage, input.workspace.id, workspaceSetting(input.workspace.settings));
+	if (input.workspace !== null)
+		writeWorkspaceMirror(o.storage, input.workspace.id, workspaceSetting(input.workspace.settings));
 	const workspace = input.workspace?.id ?? o.remembered ?? null;
 	const next = startupLanguage({ signedIn: true, storage: o.storage, browser: o.browser, workspace });
 	if (next !== wanted) return false;
@@ -222,10 +225,7 @@ export function switchInterfaceLanguage(resolved: string, o: { storage: Storage 
 }
 
 /** `<html lang>` and `dir` for the interface language. */
-export function applyDocumentLanguage(
-	el: { setAttribute(name: string, value: string): void },
-	language: string
-): void {
+export function applyDocumentLanguage(el: { setAttribute(name: string, value: string): void }, language: string): void {
 	el.setAttribute('lang', language);
 	el.setAttribute('dir', RTL.has(language.split('-')[0].toLowerCase()) ? 'rtl' : 'ltr');
 }

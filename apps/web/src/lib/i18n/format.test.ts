@@ -108,7 +108,9 @@ describe('learner days', () => {
 
 	it('an explicit locale overrides the format locale for one call', () => {
 		expect(formatNumber(100000, {}, 'de')).toBe('100.000');
-		expect(formatDay('2026-11-03', { day: 'numeric', month: 'long', year: 'numeric' }, 'en-GB')).toBe('3 November 2026');
+		expect(formatDay('2026-11-03', { day: 'numeric', month: 'long', year: 'numeric' }, 'en-GB')).toBe(
+			'3 November 2026'
+		);
 		expect(formatWeekday('2026-11-16', 'long', 'de')).toBe('Montag');
 		expect(formatNumber(100000)).toBe('100,000');
 	});

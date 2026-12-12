@@ -92,7 +92,8 @@
 		const style = getComputedStyle(popup);
 		const px = (v: string) => parseFloat(v) || 0;
 		chrome = {
-			edges: px(style.paddingTop) + px(style.paddingBottom) + px(style.borderTopWidth) + px(style.borderBottomWidth),
+			edges:
+				px(style.paddingTop) + px(style.paddingBottom) + px(style.borderTopWidth) + px(style.borderBottomWidth),
 			cap: 26 * px(getComputedStyle(document.documentElement).fontSize)
 		};
 	});
@@ -101,14 +102,26 @@
 {#snippet content()}
 	<div class="inner" bind:offsetHeight={contentHeight}>
 		{#if !sheet || (isRoot && info.mode === 'selection')}
-		<div class="bar">
-			{#if isRoot && info.mode === 'selection'}<span class="selected" lang={info.textLang}>{frame.text}</span>{/if}
-			<!-- Say it (#136): shadow the selected line, beside it; the voice is the model, nothing kept, nothing counted. -->
-			{#if isRoot && info.mode === 'selection' && highlighter}{#key frame.text}<SayIt text={frame.text} language={info.lang} compact />{/key}{/if}
-			{#if !sheet}<span class="close"
-					><IconButton label={t('reader.popup.close')} icon="close" size="s" placement="start" onclick={() => lookup.closeFrame(frame.id)} /></span
-				>{/if}
-		</div>
+			<div class="bar">
+				{#if isRoot && info.mode === 'selection'}<span class="selected" lang={info.textLang}>
+						{frame.text}
+					</span>{/if}
+				<!-- Say it (#136): shadow the selected line, beside it; the voice is the model, nothing kept, nothing counted. -->
+				{#if isRoot && info.mode === 'selection' && highlighter}{#key frame.text}<SayIt
+							text={frame.text}
+							language={info.lang}
+							compact
+						/>{/key}{/if}
+				{#if !sheet}<span class="close">
+						<IconButton
+							label={t('reader.popup.close')}
+							icon="close"
+							size="s"
+							placement="start"
+							onclick={() => lookup.closeFrame(frame.id)}
+						/>
+					</span>{/if}
+			</div>
 		{/if}
 		{#if isRoot && info.mode === 'selection' && highlighter}<HighlightBar actions={highlighter} live={sheet} />{/if}
 		<div class="content" aria-live="polite">
@@ -119,15 +132,25 @@
 				<p class="hint">{t('reader.popup.lookingUp')}</p>
 			{:else if results.length === 0}
 				<p class="hint">
-					<Msg key="reader.popup.none" args={{ text: frame.text }}
-						>{#snippet term(text: string)}<span lang={info.textLang}>{text}</span>{/snippet}</Msg
-					>
+					<Msg key="reader.popup.none" args={{ text: frame.text }}>
+						{#snippet term(text: string)}<span lang={info.textLang}>{text}</span>{/snippet}
+					</Msg>
 				</p>
 			{:else}
 				<!-- Matched on the device (#455): the server could not be reached. -->
-				{#if isOfflineMatch(results)}<Notice title={t('reader.lookup.offlineMatch')} text={t('reader.lookup.offlineMatchText')} />{/if}
+				{#if isOfflineMatch(results)}<Notice
+						title={t('reader.lookup.offlineMatch')}
+						text={t('reader.lookup.offlineMatchText')}
+					/>{/if}
 				{#each results.slice(0, visible) as result, i (`${result.entryId}:${result.kind}:${i}`)}
-					<EntryCard {result} lang={info.lang} textLang={info.textLang} {study} hidden={hiddenIds} first={isRoot && i === 0} />
+					<EntryCard
+						{result}
+						lang={info.lang}
+						textLang={info.textLang}
+						{study}
+						hidden={hiddenIds}
+						first={isRoot && i === 0}
+					/>
 				{/each}
 				{#if hidden > 0}
 					<button type="button" class="more" onclick={() => (shown = visibleCount(results.length, shown))}>
@@ -200,7 +223,9 @@
 	/* Nested popups (Shift+hover): an accent line at the start edge, a shape
 	   that says "opened from the one below". */
 	.popup:not(.depth-1) {
-		box-shadow: inset 2px 0 0 var(--accent), var(--shadow-float);
+		box-shadow:
+			inset 2px 0 0 var(--accent),
+			var(--shadow-float);
 	}
 
 	/* Shift held: what Shift+hover can look up stands out. */

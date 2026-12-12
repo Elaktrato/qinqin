@@ -21,10 +21,16 @@
 	const offline = session.offlineDictionaries;
 	const language = $derived(session.workspaces.current?.language ?? null);
 	const userId = $derived(app.auth.user?.id ?? null);
-	const suggested = $derived(offline.catalogue !== null && language !== null ? offered(offline.catalogue, language, offline.kept) : []);
+	const suggested = $derived(
+		offline.catalogue !== null && language !== null ? offered(offline.catalogue, language, offline.kept) : []
+	);
 	const strokesRow = $derived(offline.catalogue?.strokes.find((s) => s.language === language));
 	const strokesKept = $derived(language === null ? undefined : offline.strokes.find((s) => s.language === language));
-	const strokesView = $derived(language === null ? null : keepView(strokesKept, strokesRow, offline.progress[strokesKey(language)], offline.free));
+	const strokesView = $derived(
+		language === null
+			? null
+			: keepView(strokesKept, strokesRow, offline.progress[strokesKey(language)], offline.free)
+	);
 	const total = $derived(offline.keptOnDevice);
 	const waiting = $derived([...offline.kept, ...offline.strokes].some((r) => r.updateAvailable !== null));
 
@@ -88,9 +94,11 @@
 			</Section>
 		{/if}
 		{#if total.bytes > 0}
-			<p class="hint">{total.estimated
+			<p class="hint">
+				{total.estimated
 					? t('pwa.dictionaries.totalDevice', { size: formatApproxBytes(total.bytes) })
-					: t('pwa.dictionaries.total', { size: formatBytes(total.bytes) })}</p>
+					: t('pwa.dictionaries.total', { size: formatBytes(total.bytes) })}
+			</p>
 		{/if}
 		{#if waiting}<p class="hint">{t('pwa.dictionaries.updateHint')}</p>{/if}
 		{#if offline.persistRefused}<p class="hint" role="status">{t('pwa.dictionaries.persistRefused')}</p>{/if}

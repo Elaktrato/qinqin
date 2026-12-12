@@ -2,7 +2,7 @@
 	// A menu button and its popup (APG menu button pattern; design §5: menus
 	// are a floating layer that fades in). The trigger is an icon button with
 	// a tooltip (`icon`), a text button (`text`) or custom content with a
-// tooltip (`trigger`: the frame's flag and avatar); the popup holds MenuItems.
+	// tooltip (`trigger`: the frame's flag and avatar); the popup holds MenuItems.
 	// Opening focuses the checked item, else the first; ArrowDown/ArrowUp
 	// on the trigger open it on the first/last item; Up/Down wrap,
 	// Home/End jump, a letter jumps to the next item starting with it; Escape
@@ -66,7 +66,11 @@
 
 	function items(): HTMLElement[] {
 		return menu
-			? [...menu.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]')]
+			? [
+					...menu.querySelectorAll<HTMLElement>(
+						'[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]'
+					)
+				]
 			: [];
 	}
 
@@ -171,8 +175,10 @@
 				aria-expanded={open}
 				aria-controls={open ? menuId : undefined}
 				onclick={toggle}
-				onkeydown={triggerKeys}>{@render triggerContent()}</button
+				onkeydown={triggerKeys}
 			>
+				{@render triggerContent()}
+			</button>
 		</Tooltip>
 	{:else if icon && !text}
 		<IconButton
@@ -198,8 +204,9 @@
 			aria-controls={open ? menuId : undefined}
 			onclick={toggle}
 			onkeydown={triggerKeys}
-			>{#if icon}<Icon name={icon} size="s" />{/if}{text ?? label}<Icon name="expand-down" size="s" /></button
 		>
+			{#if icon}<Icon name={icon} size="s" />{/if}{text ?? label}<Icon name="expand-down" size="s" />
+		</button>
 	{/if}
 	{#if open}
 		<!-- svelte-ignore a11y_interactive_supports_focus -->

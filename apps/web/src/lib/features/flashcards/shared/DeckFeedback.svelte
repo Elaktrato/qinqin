@@ -140,13 +140,22 @@
 
 {#snippet editor(label: string)}
 	<form class="form" onsubmit={submit}>
-		<Field {label} multiline bind:value={text} hint={t('flashcards.shared.comments.plain', { count: chars, max: COMMENT_MAX })}
-			error={chars > COMMENT_MAX ? t('flashcards.shared.comments.plain', { count: chars, max: COMMENT_MAX }) : ''} />
+		<Field
+			{label}
+			multiline
+			bind:value={text}
+			hint={t('flashcards.shared.comments.plain', { count: chars, max: COMMENT_MAX })}
+			error={chars > COMMENT_MAX ? t('flashcards.shared.comments.plain', { count: chars, max: COMMENT_MAX }) : ''}
+		/>
 		<div class="row">
 			<Button type="submit" variant="filled" disabled={busy || cleaned === null} {busy}>
-				{form !== null && form !== 'new' && 'edit' in form ? t('common.action.save') : t('flashcards.shared.comments.post')}
+				{form !== null && form !== 'new' && 'edit' in form
+					? t('common.action.save')
+					: t('flashcards.shared.comments.post')}
 			</Button>
-			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (form = null)}>{t('common.action.cancel')}</Button>
+			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (form = null)}>
+				{t('common.action.cancel')}
+			</Button>
 		</div>
 	</form>
 {/snippet}
@@ -155,7 +164,8 @@
 	<CommentRow
 		{reply}
 		name={reply ? t('flashcards.shared.comments.byAuthor', { name: c.username }) : c.username}
-		meta={formatDate(c.createdAt) + (c.updatedAt !== c.createdAt ? ` · ${t('flashcards.shared.comments.edited')}` : '')}
+		meta={formatDate(c.createdAt) +
+			(c.updatedAt !== c.createdAt ? ` · ${t('flashcards.shared.comments.edited')}` : '')}
 		note={c.hidden ? t('flashcards.shared.comments.hidden') : undefined}
 		text={c.text}
 	>
@@ -164,16 +174,29 @@
 			{#if sameForm(form, { edit: c.id })}
 				{@render editor(t('flashcards.shared.comments.editLabel'))}
 			{:else if c.userId === me}
-				<Button variant="plain" onclick={() => open({ edit: c.id }, c.text)}>{t('flashcards.shared.comments.edit')}</Button>
-				<Button variant="plain" tone="danger" disabled={busy} onclick={() => {
-					confirming = c.id;
-					confirmOpen = true;
-				}}>{t('common.action.delete')}</Button>
+				<Button variant="plain" onclick={() => open({ edit: c.id }, c.text)}>
+					{t('flashcards.shared.comments.edit')}
+				</Button>
+				<Button
+					variant="plain"
+					tone="danger"
+					disabled={busy}
+					onclick={() => {
+						confirming = c.id;
+						confirmOpen = true;
+					}}
+				>
+					{t('common.action.delete')}
+				</Button>
 			{:else}
 				{#if mine && !reply}
-					<Button variant="plain" onclick={() => open({ reply: c.id })}>{t('flashcards.shared.comments.reply')}</Button>
+					<Button variant="plain" onclick={() => open({ reply: c.id })}>
+						{t('flashcards.shared.comments.reply')}
+					</Button>
 				{/if}
-				<Button variant="plain" tone="muted" onclick={() => (reporting = c)}>{t('flashcards.shared.report')}</Button>
+				<Button variant="plain" tone="muted" onclick={() => (reporting = c)}>
+					{t('flashcards.shared.report')}
+				</Button>
 			{/if}
 			{#if sameForm(form, { reply: c.id })}
 				{@render editor(t('flashcards.shared.comments.replyLabel'))}
@@ -192,19 +215,35 @@
 	<div class="average">
 		{#if shownRating.count > 0}
 			<span class="big">{formatRating(shownRating.average)}</span>
-			<StarRating label={t('flashcards.shared.rating.summary', { average: formatRating(shownRating.average) })} value={shownRating.average} />
-			<span class="quiet">{t('flashcards.shared.rating.count', { count: shownRating.count })} · {t('flashcards.shared.imports', { count: imports })}</span>
+			<StarRating
+				label={t('flashcards.shared.rating.summary', { average: formatRating(shownRating.average) })}
+				value={shownRating.average}
+			/>
+			<span class="quiet">
+				{t('flashcards.shared.rating.count', { count: shownRating.count })} · {t('flashcards.shared.imports', {
+					count: imports
+				})}
+			</span>
 		{:else}
-			<span class="quiet">{t('flashcards.shared.rating.none')} · {t('flashcards.shared.imports', { count: imports })}</span>
+			<span class="quiet">
+				{t('flashcards.shared.rating.none')} · {t('flashcards.shared.imports', { count: imports })}
+			</span>
 		{/if}
 	</div>
 	{#if !mine && imported}
 		<div class="yours">
 			<span class="label">{t('flashcards.shared.rating.yours')}</span>
-			<StarRating label={t('flashcards.shared.rating.yours')} value={shownMine ?? 0} disabled={ratingBusy}
-				starLabel={(n) => t('flashcards.shared.rating.star', { count: n })} onchange={(n) => void rate(n)} />
+			<StarRating
+				label={t('flashcards.shared.rating.yours')}
+				value={shownMine ?? 0}
+				disabled={ratingBusy}
+				starLabel={(n) => t('flashcards.shared.rating.star', { count: n })}
+				onchange={(n) => void rate(n)}
+			/>
 			{#if shownMine !== null}
-				<Button variant="plain" tone="muted" disabled={ratingBusy} onclick={() => void rate(null)}>{t('flashcards.shared.rating.remove')}</Button>
+				<Button variant="plain" tone="muted" disabled={ratingBusy} onclick={() => void rate(null)}>
+					{t('flashcards.shared.rating.remove')}
+				</Button>
 			{/if}
 		</div>
 	{:else if !mine}
@@ -217,7 +256,11 @@
 		{#if form === 'new'}
 			{@render editor(t('flashcards.shared.comments.label'))}
 		{:else}
-			<span><Button variant="plain" icon="add" onclick={() => open('new')}>{t('flashcards.shared.comments.write')}</Button></span>
+			<span>
+				<Button variant="plain" icon="add" onclick={() => open('new')}>
+					{t('flashcards.shared.comments.write')}
+				</Button>
+			</span>
 		{/if}
 	{/if}
 	{#if phase === 'loading'}
@@ -236,8 +279,14 @@
 	{#if notice}<p class="quiet" role="status">{notice}</p>{/if}
 </section>
 
-<ConfirmSheet bind:open={confirmOpen} title={t('flashcards.shared.comments.deleteConfirm')} confirmLabel={t('common.action.delete')} {busy}
-	onconfirm={() => confirming !== null && void remove(confirming).then(() => (confirmOpen = false))} oncancel={() => (confirming = null)} />
+<ConfirmSheet
+	bind:open={confirmOpen}
+	title={t('flashcards.shared.comments.deleteConfirm')}
+	confirmLabel={t('common.action.delete')}
+	{busy}
+	onconfirm={() => confirming !== null && void remove(confirming).then(() => (confirmOpen = false))}
+	oncancel={() => (confirming = null)}
+/>
 
 {#if reporting !== null}
 	<ReportDialog

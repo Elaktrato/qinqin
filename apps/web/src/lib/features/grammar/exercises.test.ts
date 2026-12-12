@@ -47,10 +47,7 @@ describe('buildExercises', () => {
 	});
 
 	it('has no cloze for an example with one distractor or no focus', () => {
-		const l = lesson([
-			example('a', { distractors: ['很'] }),
-			example('b', { focus: '', distractors: [] })
-		]);
+		const l = lesson([example('a', { distractors: ['很'] }), example('b', { focus: '', distractors: [] })]);
 		const ex = buildExercises(l, 'seed');
 		expect(ex.filter((e) => e.kind === 'cloze')).toHaveLength(0);
 		expect(ex.filter((e) => e.kind === 'order')).toHaveLength(2);
@@ -85,9 +82,7 @@ describe('buildExercises', () => {
 
 describe('convertLesson', () => {
 	it('converts focus and distractors with the text so the gap is found', () => {
-		const l = lesson([
-			example('ge-1', { text: '这个人', focus: '个', distractors: ['的', '很'] })
-		]);
+		const l = lesson([example('ge-1', { text: '这个人', focus: '个', distractors: ['的', '很'] })]);
 		const out = convertLesson(l, (s) => s.replaceAll('个', '個'));
 		const ex = out.examples[0];
 		expect(ex.text).toBe('这個人');
@@ -100,12 +95,16 @@ describe('convertLesson', () => {
 			{ text: '这个', role: 'subject' as const },
 			{ text: '人', role: 'object' as const }
 		];
-		const out = convertLesson(lesson([example('ge-2', { text: '这个人', diagram })]), (s) => s.replaceAll('个', '個'));
+		const out = convertLesson(lesson([example('ge-2', { text: '这个人', diagram })]), (s) =>
+			s.replaceAll('个', '個')
+		);
 		expect(out.examples[0].diagram).toEqual([
 			{ text: '这個', role: 'subject' },
 			{ text: '人', role: 'object' }
 		]);
-		const longer = convertLesson(lesson([example('ge-3', { text: '这个人', diagram })]), (s) => s.replaceAll('个', '一個'));
+		const longer = convertLesson(lesson([example('ge-3', { text: '这个人', diagram })]), (s) =>
+			s.replaceAll('个', '一個')
+		);
 		expect(longer.examples[0].diagram).toBeUndefined();
 		const none = convertLesson(lesson([example('ge-4')]), (s) => s);
 		expect('diagram' in none.examples[0]).toBe(false);
@@ -143,7 +142,12 @@ describe('buildExercises order', () => {
 			const lastCloze = ex[3].example.id;
 			expect(ex[4].kind).toBe('order');
 			expect(ex[4].example.id).not.toBe(lastCloze);
-			expect(ex.slice(4).map((e) => e.example.id).sort()).toEqual(['shi-1', 'shi-2', 'shi-3', 'shi-4']);
+			expect(
+				ex
+					.slice(4)
+					.map((e) => e.example.id)
+					.sort()
+			).toEqual(['shi-1', 'shi-2', 'shi-3', 'shi-4']);
 		}
 	});
 	it('keeps a single-example lesson working', () => {

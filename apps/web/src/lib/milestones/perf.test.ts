@@ -13,7 +13,11 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(), fetchSchemeCharacters: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({
+	getSchemes: vi.fn(async () => []),
+	getSchemeEntries: vi.fn(),
+	fetchSchemeCharacters: vi.fn()
+}));
 
 import type { CharRow } from '#lib/api/types.ts';
 import type { StudyEvent } from '#lib/events/index.ts';
@@ -51,7 +55,7 @@ beforeEach(() => {
 // The session's event log (record 0009): its methods, faked on the class.
 let loadWorkspaceEvents!: MockInstance<EventLog['load']>;
 beforeEach(() => {
-	loadWorkspaceEvents = vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	loadWorkspaceEvents = vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 });
 
 let ctx: TestContext = studyContext();
@@ -125,7 +129,16 @@ afterEach(() => vi.clearAllMocks());
 
 describe('milestones performance', () => {
 	it('one log pass, and none for an equal reloaded log', () => {
-		const input = { reviews: w.reviews, events: w.events, cards: w.cards, deckIds: new Set([GENERAL_DECK_ID]), day, vacation: [], now: NOW, families };
+		const input = {
+			reviews: w.reviews,
+			events: w.events,
+			cards: w.cards,
+			deckIds: new Set([GENERAL_DECK_ID]),
+			day,
+			vacation: [],
+			now: NOW,
+			families
+		};
 		const passes = reachedStats.passes;
 		const first = reachedFromLog(reachedMemo, input);
 		expect(reachedStats.passes - passes).toBe(1);
@@ -140,22 +153,51 @@ describe('milestones performance', () => {
 		// What loadWeek and loadWeekCharacters already did.
 		for (const card of w.cards) t.of(card.id);
 		const built = replayStats.timelines;
-		const reached = reachedFromReplay({ cards: w.cards, deckIds: new Set([GENERAL_DECK_ID]), timelines: t, day, now: NOW, families, chars: w.chars, levels: [] });
+		const reached = reachedFromReplay({
+			cards: w.cards,
+			deckIds: new Set([GENERAL_DECK_ID]),
+			timelines: t,
+			day,
+			now: NOW,
+			families,
+			chars: w.chars,
+			levels: []
+		});
 		expect(reached.some((r) => r.id.startsWith('words-mature:'))).toBe(true);
 		expect(replayStats.timelines).toBe(built);
 
 		// The loader on the Week tab: given the timelines, nothing is replayed again.
-		vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: w.cards, reviews: w.reviews, merged: 0, grammarRuns: [], courseEvents: [] });
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			decks: [],
+			cards: w.cards,
+			reviews: w.reviews,
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		});
 		vi.mocked(loadWorkspaceEvents).mockResolvedValue(w.events);
 		ctx.session.features.set({ list: [], status: 'ready' });
-		await loadMilestones(ctx.session, 1, { states: ctx.session.features, scope: 'week', language: 'zh', now: NOW, week: { timelines: t, chars: w.chars, cards: w.cards } });
+		await loadMilestones(ctx.session, 1, {
+			states: ctx.session.features,
+			scope: 'week',
+			language: 'zh',
+			now: NOW,
+			week: { timelines: t, chars: w.chars, cards: w.cards }
+		});
 		expect(replayStats.timelines).toBe(built);
 		// Home: no replay at all.
 		await loadMilestones(ctx.session, 1, { states: ctx.session.features, scope: 'home', language: 'zh', now: NOW });
 		expect(replayStats.timelines).toBe(built);
 		// A reload (new, equal history and event log arrays after the caches' TTL) walks the log no more.
 		const passes = reachedStats.passes;
-		vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: w.cards, reviews: w.reviews.map((r) => ({ ...r })), merged: 0, grammarRuns: [], courseEvents: [] });
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			decks: [],
+			cards: w.cards,
+			reviews: w.reviews.map((r) => ({ ...r })),
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		});
 		vi.mocked(loadWorkspaceEvents).mockResolvedValue(w.events.map((e) => ({ ...e })));
 		await loadMilestones(ctx.session, 1, { states: ctx.session.features, scope: 'home', language: 'zh', now: NOW });
 		expect(reachedStats.passes).toBe(passes);

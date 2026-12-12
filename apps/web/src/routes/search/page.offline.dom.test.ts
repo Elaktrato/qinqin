@@ -60,9 +60,9 @@ import Page from './+page.svelte';
 // offline the same way.
 
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 	vi.spyOn(EventLog.prototype, 'onChange').mockImplementation((() => () => {}) as never);
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -81,7 +81,8 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-const offlineNote = () => screen.queryAllByRole('status').find((n) => n.textContent?.includes('Offline results')) ?? null;
+const offlineNote = () =>
+	screen.queryAllByRole('status').find((n) => n.textContent?.includes('Offline results')) ?? null;
 
 describe('search page offline (#455)', () => {
 	it('answers from the kept dictionaries with the Offline results note when the server cannot be reached', async () => {
@@ -95,7 +96,9 @@ describe('search page offline (#455)', () => {
 	});
 
 	it('shows no note when the server answers', async () => {
-		vi.mocked(search).mockResolvedValue([{ id: 8, written: '书', readings: [], source: 'written' } as unknown as SearchHit]);
+		vi.mocked(search).mockResolvedValue([
+			{ id: 8, written: '书', readings: [], source: 'written' } as unknown as SearchHit
+		]);
 		setUrl('/search?q=shu');
 		render(Page, { context: ctx.context });
 		expect((await screen.findAllByText('书')).length).toBeGreaterThan(0);

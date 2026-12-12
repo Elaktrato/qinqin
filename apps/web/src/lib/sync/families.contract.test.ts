@@ -3,7 +3,9 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROW_FAMILIES, rowFamilyOf } from './keyed';
 
-const fixture = JSON.parse(readFileSync(resolve(__dirname, '../../../../../docs/contracts/keyed/families.json'), 'utf8')) as {
+const fixture = JSON.parse(
+	readFileSync(resolve(__dirname, '../../../../../docs/contracts/keyed/families.json'), 'utf8')
+) as {
 	families: { key: string; prefix: boolean; scope: string }[];
 	cases: { name: string; key: string; scope: string; accept: boolean; answer?: string }[];
 };
