@@ -36,6 +36,7 @@ import { fetchEligibility } from '#lib/api/eligibility.ts';
 import { STUDY_SETUP_KEY } from '#lib/features/flashcards/setup/setup.ts';
 import { keyedData } from '../sync/keyed';
 import { KeptRecordings } from '#lib/speaking/kept.svelte.ts';
+import { forgetBookPhotos } from '#lib/features/reader/bookPhotos.ts';
 import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
@@ -264,6 +265,8 @@ export class Session {
 				this.setups.forget();
 				// Kept speaking takes never outlive an explicit sign-out on this device (#136).
 				void this.recordings.forget();
+				// Nor do the photos of Reader texts sent from a photo lookup (#467).
+				if (this.#user !== null) void forgetBookPhotos(deps.indexedDB ?? null, this.#user);
 			}
 		});
 	}

@@ -8,6 +8,7 @@
 	import type { Book } from '#lib/api/types.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { apiErrorMessage } from './errors';
+	import { bookPhotoStore, deviceIndexedDB } from './bookPhotos';
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
@@ -128,6 +129,9 @@
 		status = '';
 		try {
 			await deleteBook(book.id);
+			// A photo kept on this device for the book (#467) goes with it.
+			if (session.user !== null)
+				void bookPhotoStore({ indexedDB: deviceIndexedDB(), user: session.user }).delete(book.id);
 			const left = books.filter((b) => b.id !== book.id);
 			if (workspaceId === book.workspaceId) show(book.workspaceId, left);
 			else books = left;
