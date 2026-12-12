@@ -25,12 +25,6 @@ type limiter interface {
 	Allow(key string) (ok bool, retry time.Duration)
 }
 
-// noLimit lets everything through; it is the placeholder a route can use
-// before it has a policy.
-type noLimit struct{}
-
-func (noLimit) Allow(string) (bool, time.Duration) { return true, 0 }
-
 // AuthPolicy holds every number of sign-in throttling. cmd/qinqin uses
 // DefaultAuthPolicy; only tests pass another through WithAuthPolicy.
 type AuthPolicy struct {

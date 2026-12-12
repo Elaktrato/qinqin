@@ -38,9 +38,6 @@ type Options struct {
 // MaxUnmatchedListed is how many unmatched notes a preview lists.
 const MaxUnmatchedListed = 100
 
-// maxSamples is how many notes of a note type a preview shows.
-const maxSamples = 3
-
 // maxSampleRunes cuts a sample field.
 const maxSampleRunes = 120
 

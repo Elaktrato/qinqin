@@ -445,14 +445,6 @@ func noteEntryID(r Row) (int64, bool) {
 	return entryKeyedID(r)
 }
 
-// knownEntryID is noteEntryID for a known:<n> mark.
-func knownEntryID(r Row) (int64, bool) {
-	if entryKeyedPrefix(r) != knownKeyPrefix {
-		return 0, false
-	}
-	return entryKeyedID(r)
-}
-
 // entryKeyedID is the entry id of a valid note or known mark (see
 // noteEntryID); false for an invalid one and for every other row.
 func entryKeyedID(r Row) (int64, bool) {
