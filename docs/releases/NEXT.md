@@ -46,6 +46,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **A step under every section heading (#505).** Content no longer sits right on the line under a section heading
   (the meanings under "Meanings · JMdict", the home widgets, settings, stats, admin and the other pages): every section
   heading keeps the same 1rem step from its line to the content below, whatever holds it.
+- **Entry page: the readings are a table.** The header names each reading type once and lists all its values after
+  it, in reading order: "On | グン" and "Kun | む.れる、む.れ、むら、むら.がる" instead of "Kun:" before every value.
+  Words get the same rows (Pinyin, Bopomofo, Kana). Values in Japanese or Chinese script are joined with 、, pinyin
+  and romaji with a comma; each pinyin value keeps its play button, a romanisation hidden in Settings has no row,
+  and on a phone a long row wraps between values, never inside one.
 
 ## Dependencies
 
