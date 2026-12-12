@@ -151,7 +151,7 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/entries/{id}/examples` | — | self |
 | `GET` | `/api/entries/{id}/homophones` | — | server |
 | `GET` | `/api/entries/{id}/origin` | — | server |
-| `GET` | `/api/entries/{id}/pitch` | — | server |
+| `GET` | `/api/entries/{id}/pitch` | read | server |
 | `GET` | `/api/entries/{id}/shared-notes` | — | self |
 | `GET` | `/api/events` | read (workspace) | own workspace |
 | `GET` | `/api/features` | read (all) | self |

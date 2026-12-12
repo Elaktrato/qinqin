@@ -38,6 +38,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   accent: UniDic accent types, BSD-3-Clause", as if that were the word's accent. It now reads as a credit, "Pitch
   accent from UniDic accent types (BSD-3-Clause)", in smaller, quieter type (German „Tonhöhenakzent aus …“; the
   Japanese 「アクセント出典：…」 already read as a credit).
+- **The browser add-on shows pitch accents (#504).** With the Pitch-accent lines aid on, the add-on's lookup popup
+  now draws a Japanese word's pitch accent, as the reader does. The server lets an access token read an entry's
+  pitch (`GET /api/entries/{id}/pitch`, read scope); nothing else an access token may do changed.
 - **Entry page: a wide parts tree widened the page.** A character with many parts (群) laid its parts out in one row
   that ran past the column and made the whole page scroll sideways. The tree now scrolls inside its own box, with
   its connector lines intact, and the page keeps its width on a desktop and a phone.

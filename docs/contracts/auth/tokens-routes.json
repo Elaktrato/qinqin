@@ -72,6 +72,11 @@
 			"workspace": "any"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/pitch",
+			"scope": "read",
+			"workspace": "any"
+		},
+		{
 			"pattern": "GET /api/events",
 			"scope": "read",
 			"workspace": "query"
