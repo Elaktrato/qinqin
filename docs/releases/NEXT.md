@@ -9,6 +9,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
+  Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
+  maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
+  Wiktionary fills the readings it lacks. Not bundled yet (see [Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#pitch-accents-from-wiktionary)).
 - **Home: edit the home page where it is (#493).** **Edit home page**, at the end of Home, switches it into an edit
   mode in place, like a dashboard editor; **Done** leaves it. Every change saves as you make it, and a removed widget
   comes with a short **Undo**. On a wide screen each widget keeps its content under a bar with a drag handle, Move

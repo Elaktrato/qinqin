@@ -473,12 +473,36 @@ Only CC BY-SA 4.0 or more permissive data with clear notices is bundled.
   `"type": "pitch"`, `"format": "pitch-tsv"`, `"language": "ja"`, `"license": "CC BY-SA 4.0"` and its credit line
   as `attribution`, then run `qinqin seed`. The reader takes 124,132 rows from it: two rows are skipped (a reading
   with ・, a downstep past the last mora) and three repeated rows are merged (checked 2026-12-04).
-- **Wiktionary**, the `acc=` values of its `ja-pron` template: CC BY-SA 4.0 (site licence), but most values cite the NHK, Daijirin and Shin
-  Meikai dictionaries (`acc_ref`), and no pinned dump could be fetched here. Not bundled; a later pack from a pinned
-  dump would need that decision.
+- **Wiktionary** (`wiktionary-pitch`, #451): the Tokyo accent of the `ja-pron` template in English Wiktionary's
+  Japanese entries, by way of the **kaikki.org** Japanese extract (wiktextract). #182 left it out because many
+  `acc=` values cite the NHK, Daijirin and Shin Meikai dictionaries (`acc_ref`) and no pinned dump could be fetched;
+  the owner decided on 2026-12-06 to build it ("We can go and build a wiktionary pitch pack."): the pack takes only
+  the accent number, a fact Wiktionary's contributors state and publish under CC BY-SA 4.0, never a dictionary's text
+  or layout (plan `docs/superpowers/plans/2026-12-06-451-wiktionary-pitch.md`, Ruling 1). **Generated, not yet
+  committed**: kaikki.org could not be reached from the build environment, so the owner pins the extract
+  (`server/tools/wiktionary/pin.json`, extract `Japanese`) and runs `scripts/fetch-wiktionary-pitch.sh`;
+  `scripts/check-sources.mjs` ties the pack to that pin through `GENERATED_PACKS`. See the table below.
 - **Wadoku**: its licence text could not be read from here (wadoku.de not reachable). Not bundled.
 - **NHK 日本語発音アクセント新辞典**: a commercial dictionary, all rights reserved. Not usable.
 - **OJAD** (University of Tokyo): no open licence. Not usable.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Wiktionary pitch accents** (`wiktionary-pitch`) | Japanese pitch accents: the downstep of the Tokyo accent each Japanese entry's `ja-pron` line states, per written form and kana reading (`docs/contracts/pitch/`) | CC BY-SA 4.0 (Wiktionary's text, CC BY-SA 4.0 and GFDL; the derived data under the same licence) | https://kaikki.org/dictionary/Japanese/, `scripts/fetch-wiktionary-pitch.sh` |
+
+- **Licence and attribution.** As for the character origins above: the pack ships the CC BY-SA 4.0 legal code as
+  `LICENSE` (the same file as `jmdict/LICENSE`), its manifest credits "Wiktionary contributors" with the kaikki.org
+  extract date and URL, and the notice (shown on the Sources page) links Wiktionary, kaikki.org, wiktextract and the
+  licence, says that each word's page history lists its authors and that the data is shared under the same licence,
+  and that it may contain errors. `ATTRIBUTION.md` records the extract, its SHA-256, the licence check and the changes.
+- **What is taken.** wiktextract keeps the Tokyo line "(Tokyo) ねꜜこ [nékò] (Atamadaka – [1])" as the kana before
+  the bracket (`sounds[].other`, read in its code on 2026-12-06; the `acc=` number itself is not exported): the
+  downstep is the number of morae before ꜜ, no ꜜ is 0. Malformed values (two marks, a mark first or inside a mora,
+  non-kana) are dropped and counted; `scripts/prepare-wiktionary-pitch.mjs` is reproducible (same extract, same
+  bytes). Not checked on the real file yet (no network to kaikki.org): the first run's counts are the owner's check.
+- **With UniDic.** Per reading the first pack by id that has it wins, whole (contract 128): `unidic-pitch` first,
+  `wiktionary-pitch` fills the readings UniDic lacks; when both have a reading and disagree, UniDic's accent is shown
+  with UniDic's credit.
 
 ## Frequency data
 
