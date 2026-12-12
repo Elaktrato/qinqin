@@ -1518,6 +1518,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/recognize",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/reminders/plan",
 			"access": "user",
 			"token": null,
@@ -2754,6 +2760,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/recognize",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/reminders/test",

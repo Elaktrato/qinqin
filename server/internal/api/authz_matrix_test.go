@@ -678,6 +678,8 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/journal/capabilities":             {{path: "/api/journal/capabilities?workspace={wsB}"}},
 	"POST /api/journal/transcribe":              {{path: "/api/journal/transcribe", body: `{"workspaceId":{wsB},"photoId":"{photo}","engine":"offline"}`}, {path: "/api/journal/transcribe", body: `{"workspaceId":{wsA},"photoId":"{photo}","engine":"offline"}`}},
 	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}, file: "jpeg"}},
+	"GET /api/recognize":                        {{path: "/api/recognize?workspace={wsB}"}},
+	"POST /api/recognize":                       {{path: "/api/recognize", form: map[string]string{"workspace": "{wsB}", "engine": "offline"}, file: "jpeg"}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
 	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},

@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #467 — reading the text of a photo for a lookup (contract 166)
+
+- **New folder `recognize/`**: `GET /api/recognize?workspace=` (what a read can use: the AI and the offline models,
+  the shape of `GET /api/journal/capabilities`) and `POST /api/recognize` (multipart `file`, `workspace`, `engine`
+  `offline`|`ai`, `layout` `horizontal`|`vertical`) → `{text, engine, model, unreadable, truncated}`. The photo is
+  read in memory and never stored; an offline read counts toward the 60 offline reads an hour the journal's
+  **Read offline** uses; the text is cleaned (`recognize.json` `clean`, at most 5,000 code points). Both routes join
+  `auth/permissions.json` and the service worker's route fixture (`bypass`).
+- **`uploads/intake.json`**: the rule `recognize` (10 MiB, JPEG/PNG/WebP, memory, no quota), appended last.
+
 ## #504 — the browser add-on reads an entry's pitch (contract 165)
 
 - `GET /api/entries/{id}/pitch` takes a read access token (scope `read`, workspace `any`), as `GET /api/entries/{id}`

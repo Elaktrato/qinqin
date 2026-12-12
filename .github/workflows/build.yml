@@ -118,9 +118,10 @@ jobs:
           cache-dependency-path: server/go.sum
       # The journal's offline OCR test must run for real in CI: with
       # QINQIN_REQUIRE_TESSERACT=1 a missing binary fails it instead of skipping.
-      # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152).
+      # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152); the Chinese and Japanese models for the photo
+      # lookup's sign fixtures (#467).
       - name: Install Tesseract
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
       # `make lint-go` (#410): go mod verify, go vet, the gofmt check and golangci-lint (server/.golangci.yml, the
       # version the Makefile pins).
       - name: Lint Go
@@ -193,6 +194,9 @@ jobs:
         run: |
           npx playwright install chromium
           npx playwright install-deps chromium
+      # The photo lookup (#467) reads its sign fixtures with the server's Tesseract, as the published image does.
+      - name: Install Tesseract
+        run: sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
       # `make e2e` (the Makefile): the web build (`npm run build` in apps/web), then `npm run e2e` with
       # QINQIN_E2E_REUSE_BUILD=1, so the global setup builds the binary from server/ with that build embedded
       # instead of building the web app a second time.

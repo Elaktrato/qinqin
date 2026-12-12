@@ -940,6 +940,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/recognize",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/reminders/plan",
 		"access": "user"
 	},
@@ -1701,6 +1705,10 @@
 	},
 	{
 		"pattern": "POST /api/push/subscriptions",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/recognize",
 		"access": "user"
 	},
 	{
