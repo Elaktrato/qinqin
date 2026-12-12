@@ -365,7 +365,8 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	filepath.WalkDir(pk.Dir, func(_ string, d fs.DirEntry, err error) error {
+	// The walk skips what it cannot read (the callback never fails), so it has no error to give.
+	_ = filepath.WalkDir(pk.Dir, func(_ string, d fs.DirEntry, err error) error {
 		if err == nil && d.Type().IsRegular() {
 			resp.Files++
 			if info, err := d.Info(); err == nil {

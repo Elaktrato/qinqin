@@ -226,7 +226,7 @@ func result(ctx context.Context, sqlDB *sql.DB, userID int64, p Piece, terms []s
 		r.Link = Link{Kind: "entry", EntryID: entry}
 		if kind == "book" && book.Valid && start < end && para <= ReaderOffsetMax && end <= ReaderOffsetMax {
 			var mine int
-			if sqlDB.QueryRowContext(ctx, `SELECT COUNT(*) FROM library_books WHERE id = ? AND user_id = ?`, book.Int64, userID).Scan(&mine); mine == 1 {
+			if err := sqlDB.QueryRowContext(ctx, `SELECT COUNT(*) FROM library_books WHERE id = ? AND user_id = ?`, book.Int64, userID).Scan(&mine); err == nil && mine == 1 {
 				r.Link = Link{Kind: "book", BookID: book.Int64, Chapter: chapter, Paragraph: &para, Start: start, End: end, EntryID: entry}
 			}
 		}

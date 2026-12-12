@@ -513,7 +513,7 @@ func readBodyErr(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, e
 }
 
 func handleHealthz(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("ok"))
+	_, _ = w.Write([]byte("ok"))
 }
 
 // writeJSON writes v as a JSON response body with the given status.
@@ -525,5 +525,5 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	w.Write(body)
+	_, _ = w.Write(body)
 }

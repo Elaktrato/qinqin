@@ -108,6 +108,6 @@ func netError(op string, err error) error {
 
 // drain discards a bounded rest of a body so the connection can be reused.
 func drain(r io.ReadCloser) {
-	io.Copy(io.Discard, io.LimitReader(r, 64<<10))
+	_, _ = io.Copy(io.Discard, io.LimitReader(r, 64<<10))
 	r.Close()
 }

@@ -213,7 +213,7 @@ func (h *heldResponse) replayHeld(w http.ResponseWriter) {
 	if h.status != 0 {
 		w.WriteHeader(h.status)
 	}
-	w.Write(h.body)
+	_, _ = w.Write(h.body)
 }
 
 // guardSocial wraps a declared social route (see above).

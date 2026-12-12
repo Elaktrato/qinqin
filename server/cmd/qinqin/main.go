@@ -193,7 +193,11 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	}
 	closeDB := sync.OnceValue(sqlDB.Close)
-	defer closeDB()
+	defer func() {
+		if err := closeDB(); err != nil {
+			log.Printf("close the database: %v", err)
+		}
+	}()
 	// A startup step that failed because a signal ended ctx is a stop, not
 	// a startup failure.
 	stopped := func(err error) error {
@@ -269,11 +273,15 @@ func runHTTP(ctx context.Context, srv *http.Server, ln net.Listener, grace time.
 	defer cancel()
 	if err := srv.Shutdown(sctx); err != nil {
 		logf("http server: requests still running after %s; closing them", grace)
-		srv.Close()
-		<-served
+		_ = srv.Close() // the forced close; Serve's answer below says how it ended
+		if err := <-served; !errors.Is(err, http.ErrServerClosed) {
+			logf("http server: %v", err)
+		}
 		return fmt.Errorf("http server: shutdown: %w", err)
 	}
-	<-served
+	if err := <-served; !errors.Is(err, http.ErrServerClosed) {
+		logf("http server: %v", err)
+	}
 	logf("http server stopped")
 	return nil
 }

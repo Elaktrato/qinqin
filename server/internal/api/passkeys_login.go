@@ -3,6 +3,7 @@ package api
 import (
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 
 	"github.com/go-webauthn/webauthn/protocol"
@@ -229,7 +230,9 @@ func (s *authAPI) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Req
 			return
 		}
 		if spent.Attempts >= auth.MaxAttempts {
-			auth.ExhaustIfSpent(r.Context(), s.db, spent)
+			if err := auth.ExhaustIfSpent(r.Context(), s.db, spent); err != nil {
+				log.Printf("api: mark a spent sign-in challenge: %v", err)
+			}
 			writeCodeError(w, auth.ErrChallengeInvalid, false)
 			return
 		}

@@ -234,7 +234,7 @@ func servePayload(w http.ResponseWriter, r *http.Request, p *charactersPayload) 
 	h.Set("Content-Type", "application/json")
 	h.Set("Content-Length", strconv.Itoa(len(body)))
 	w.WriteHeader(http.StatusOK)
-	w.Write(body)
+	_, _ = w.Write(body)
 }
 
 // etagMatches reports whether an If-None-Match header value matches etag

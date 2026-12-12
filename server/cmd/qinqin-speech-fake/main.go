@@ -119,7 +119,7 @@ func record(v map[string]any) {
 	}
 	defer f.Close()
 	b, _ := json.Marshal(v)
-	f.Write(append(b, '\n'))
+	_, _ = f.Write(append(b, '\n'))
 }
 
 type engine struct {
@@ -320,8 +320,8 @@ func (e *engine) synthesize(req map[string]any, out *bufio.Writer) int {
 	case "header":
 		var n [4]byte
 		binary.LittleEndian.PutUint32(n[:], maxHeader+1)
-		out.Write(n[:])
-		out.Write(make([]byte, 64))
+		_, _ = out.Write(n[:])
+		_, _ = out.Write(make([]byte, 64))
 		out.Flush()
 		return -1
 	case "payload":
@@ -358,8 +358,8 @@ func write(out *bufio.Writer, header map[string]any, payload []byte) {
 	b, _ := json.Marshal(header)
 	var n [4]byte
 	binary.LittleEndian.PutUint32(n[:], uint32(len(b)))
-	out.Write(n[:])
-	out.Write(b)
-	out.Write(payload)
+	_, _ = out.Write(n[:])
+	_, _ = out.Write(b)
+	_, _ = out.Write(payload)
 	out.Flush()
 }

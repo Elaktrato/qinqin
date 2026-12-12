@@ -49,7 +49,7 @@ func LockDir(ctx context.Context, dir string) (unlock func(), err error) {
 		}
 		if held {
 			return func() {
-				unlockFile(f)
+				_ = unlockFile(f) // closing the file below releases the lock as well
 				f.Close()
 			}, nil
 		}

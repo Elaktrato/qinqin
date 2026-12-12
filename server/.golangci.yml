@@ -16,6 +16,8 @@ linters:
         # `defer tx.Rollback()` after a Commit: it returns sql.ErrTxDone then, and on an earlier error the error that
         # matters is the one being returned.
         - (*database/sql.Tx).Rollback
+        # dbx.Tx's Rollback logs a failure itself and drops the connection (#408).
+        - (*qinqin/internal/dbx.Tx).Rollback
     staticcheck:
       # golangci-lint's default set (all but the naming and comment-format style checks) without the quick fixes
       # (QF*), which suggest rewrites of working code.

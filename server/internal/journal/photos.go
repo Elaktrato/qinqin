@@ -75,7 +75,8 @@ func (p Photos) Create(ctx context.Context, userID, workspaceID int64, jpegData 
 		return Photo{}, ErrTooManyPhotos
 	}
 	fail := func(err error) (Photo, error) {
-		p.DB.ExecContext(context.WithoutCancel(ctx), `DELETE FROM journal_photos WHERE id = ?`, id)
+		// Best effort: the error the caller gets is the one that stopped the save.
+		_, _ = p.DB.ExecContext(context.WithoutCancel(ctx), `DELETE FROM journal_photos WHERE id = ?`, id)
 		return Photo{}, err
 	}
 	if err := os.MkdirAll(filepath.Dir(p.path(userID, id)), 0o700); err != nil {

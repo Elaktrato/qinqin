@@ -326,7 +326,7 @@ func (a *adapter) download(ctx context.Context) (*catalog, error) {
 	}
 	cat, err := parseCatalog(data, a.usable)
 	if err != nil {
-		a.c.Invalidate(a.catalogURL) // do not let a bad body stick for the TTL
+		_ = a.c.Invalidate(a.catalogURL) // do not let a bad body stick for the TTL
 		return nil, err
 	}
 	return cat, nil
@@ -433,7 +433,7 @@ func (a *adapter) Fetch(ctx context.Context, sourceID string) (sources.Imported,
 		if err == nil {
 			chapters, footer, err = parseXHTML(body, w.title)
 			if err != nil {
-				a.c.Invalidate(w.htmlURL)
+				_ = a.c.Invalidate(w.htmlURL)
 			}
 		}
 		// A card over the size caps is an error, deliberately not a
@@ -449,7 +449,7 @@ func (a *adapter) Fetch(ctx context.Context, sourceID string) (sources.Imported,
 		if err == nil {
 			chapters, footer, err = parseZipText(body, w.title)
 			if err != nil {
-				a.c.Invalidate(w.textURL)
+				_ = a.c.Invalidate(w.textURL)
 			}
 		}
 		lastErr = err

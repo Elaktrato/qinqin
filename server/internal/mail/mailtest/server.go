@@ -79,7 +79,9 @@ func New(opt Options) (*Server, error) {
 	}
 	s := &Server{Addr: ln.Addr().String(), opt: opt, ln: ln, cert: cert, pool: pool, done: make(chan struct{})}
 	s.Host, _, _ = net.SplitHostPort(s.Addr)
-	fmt.Sscanf(s.Addr[strings.LastIndex(s.Addr, ":")+1:], "%d", &s.Port)
+	if _, err := fmt.Sscanf(s.Addr[strings.LastIndex(s.Addr, ":")+1:], "%d", &s.Port); err != nil {
+		panic("mailtest: listener address " + s.Addr)
+	}
 	s.wg.Add(1)
 	go s.accept()
 	return s, nil
@@ -156,7 +158,7 @@ func (s *Server) accept() {
 }
 
 func (s *Server) serve(c net.Conn) {
-	c.SetDeadline(time.Now().Add(20 * time.Second))
+	_ = c.SetDeadline(time.Now().Add(20 * time.Second)) // a test connection; the test's own timeout still applies
 	if s.opt.Stall {
 		<-s.done
 		return

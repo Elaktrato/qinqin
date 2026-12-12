@@ -128,7 +128,9 @@ func (t Transport) converse(ctx context.Context, from, to string, raw []byte) er
 	}
 	defer conn.Close()
 	deadline, _ := ctx.Deadline()
-	conn.SetDeadline(deadline)
+	if err := conn.SetDeadline(deadline); err != nil {
+		return classify(err, CatConnect)
+	}
 	stop := context.AfterFunc(ctx, func() { conn.Close() })
 	defer stop()
 
@@ -187,7 +189,7 @@ func (t Transport) converse(ctx context.Context, from, to string, raw []byte) er
 	if err := w.Close(); err != nil {
 		return classify(err, CatProtocol)
 	}
-	c.Quit()
+	_ = c.Quit() // the message is accepted; a failed goodbye changes nothing
 	return nil
 }
 

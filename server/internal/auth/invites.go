@@ -135,7 +135,8 @@ func CreateInviteFor(ctx context.Context, sqlDB *sql.DB, actorID int64, req Invi
 		inv.ExpiresAt = &s
 	}
 	var name string
-	sqlDB.QueryRowContext(ctx, `SELECT username FROM users WHERE id = ?`, actorID).Scan(&name)
+	// The invite exists already; a name that cannot be read shows as none.
+	_ = sqlDB.QueryRowContext(ctx, `SELECT username FROM users WHERE id = ?`, actorID).Scan(&name)
 	inv.CreatedBy = NameRef{ID: actorID, Name: name}
 	return inv, token, nil
 }
