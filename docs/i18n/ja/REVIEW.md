@@ -1505,6 +1505,22 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+## Editing the home page in place (2026-12-08, #493)
+12 keys (`app.home.edit.*`: the edit mode's heading, hint, Add/Remove buttons, the hidden-widgets panel, the undo line
+and the empty state with its link), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the edit mode, the panel and the undo strip described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both (R1 as optional): `emptyLink` 「<link>ホーム画面を編集</link>すると、ウィジェットを追加できます。」.
+- R2 only, taken: `remove` 「{widget}をホーム画面から削除」 (R1 kept 「{widget}を削除」; the longer one says the widget is
+  only hidden from Home, not deleted).
+- The rest OK from both, as drafted.
+- Removed with Settings → Home and navigation: `app.home.chooseWidgets`, `settings.home.{hiddenHere, hint, ifAdded,
+  layout.*Description, loadFailed, loading, noWidgets, notFor, on, preview, previewEmpty, previewHint,
+  previewHintLanguage, title}`, `settings.screens.layout` (retired).
+- Second round (the same day, after a code review: edit mode reads the layout again before changes build on it):
+  `app.home.edit.loading`, `app.home.edit.loadFailed`, read by two more reviewer runs (R1, R2). `loading` OK from both,
+  as drafted. Both: `loadFailed` 「…読み込めませんでした（{reason}）。読み込みが完了するまで変更できません。」 (the draft's
+  「そのため、まだ変更できません。」 read stiff; the new line says what has to happen first, before 「再試行」).
 ## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
 9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
 `apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
@@ -1593,3 +1609,11 @@ reviewer run and no person yet.** The reviewer run takes them together with the 
   second sentence of the privacy line, only while the model's wave is the natural voice.
 - `common.audio.naturalVoice` 「自然な音声」 (task E3): the tooltip of a play button that speaks with the natural voice,
   beside `common.audio.aiVoice` 「AIの読み上げ音声」 and `common.audio.deviceVoice` 「端末の音声」.
+
+## Pitch-accent credit worded as a credit (2026-12-08, #504)
+1 key re-read (`study.aids.pitch.credit`, the small grey source credit under the pitch-accent lines on the entry page,
+the card answer and the reader popup; English and German changed from "label: value" because they read as the accent's
+value), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the places and
+the app's other 「出典：…」 credits described. **Agent reviews only; no person has reviewed this string.** Applied:
+- OK from both, kept unchanged: 「アクセント出典：{name}（{license}）」 (built like 画像出典; 出典 before the colon makes
+  it read as a source, not as the accent; 全角括弧 as in the Wiktionary credit).

@@ -65,7 +65,7 @@ describe('PitchAccentLine (#281)', () => {
 	it('credits each source pack once', () => {
 		const view = render(PitchAccentLine, { readings: [hashi, sakura] });
 		expect([...view.container.querySelectorAll('.pitch-credit')].map((c) => c.textContent)).toEqual([
-			'Pitch accent: UniDic accent types, BSD-3-Clause'
+			'Pitch accent from UniDic accent types (BSD-3-Clause)'
 		]);
 		const bare = render(PitchAccentLine, { readings: [hashi], credit: false });
 		expect(bare.container.querySelector('.pitch-credit')).toBeNull();

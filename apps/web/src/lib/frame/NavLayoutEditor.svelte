@@ -1,7 +1,12 @@
+<script lang="ts" module>
+	export type NavSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+</script>
+
 <script lang="ts">
-	// Settings → Home and navigation → Moving around (#366, the SettingsLayout board), after the home widgets (#188):
-	// "On a phone" as an underline choice, the bar's places as switch rows (the pins in a SortList), the preview of
-	// the bar, Reset to default as quiet text. The phone navigation
+	// The bottom bar in Home's edit mode (#493: the "Bottom bar" section on a phone, a tab of the side panel on a wide
+	// screen; before, Settings → Home and navigation, #366): "On a phone" as an underline choice, the bar's places as
+	// switch rows (the pins in a SortList), the preview of the bar, Reset to default as quiet text. `level` is the
+	// first heading's level (the side panel's tab puts it under its own heading). The phone navigation
 	// (bottom bar or side menu) and the bottom bar's items: Home, the five places
 	// and the Study members (#356; any of them can be pinned). The value is
 	// the person's `nav-layout` row (lib/frame/navLayout.ts), one per account,
@@ -37,12 +42,18 @@
 	let {
 		store = app.navLayout,
 		load = loadNavLayout,
-		save = saveNavLayout
+		save = saveNavLayout,
+		level = 2,
+		status = $bindable('idle')
 	}: {
 		store?: NavLayoutStore;
 		load?: typeof loadNavLayout;
 		save?: typeof saveNavLayout;
+		level?: 2 | 3;
+		/** The save state, for Home's Done (it waits for a save under way and stays open after a failed one). */
+		status?: NavSaveStatus;
 	} = $props();
+	const sub = $derived((level + 1) as 3 | 4);
 
 	const MODE_TEXT: Record<PhoneMode, { label: MessageKey; description: MessageKey }> = {
 		bar: { label: 'settings.navLayout.mode.bar', description: 'settings.navLayout.mode.barDescription' },
@@ -63,17 +74,23 @@
 	const isDefault = $derived(JSON.stringify(bar) === JSON.stringify(DEFAULT_BAR));
 
 	let announcement = $state('');
-	let saveStatus = $state<'idle' | 'saving' | 'saved' | 'error'>('idle');
+	let saveStatus = $state<NavSaveStatus>('idle');
+	$effect(() => {
+		status = saveStatus;
+	});
 
 	// Set by the first change: the mount read below never overwrites it.
 	let touched = false;
 
 	onMount(() => {
 		if (session.features.status === 'idle') void session.features.load();
-		// Fresh from the server: another device may have changed it.
+		// Fresh from the server: another device may have changed it. The store drops the read when anything set the
+		// layout or a save began meanwhile, or one is still under way (an editor mounted again while the last one's
+		// save is in flight must not paint the old row over it).
+		const read = store.beginRead();
 		load().then(
 			(fresh) => {
-				if (!touched) store.set(fresh);
+				if (!touched) store.acceptRead(read, fresh);
 			},
 			() => {}
 		);
@@ -171,7 +188,7 @@
 
 <p class="sr-only" aria-live="polite">{announcement}</p>
 
-<Section title={t('settings.navLayout.title')} headingId="phone-navigation">
+<Section title={t('settings.navLayout.title')} {level} headingId="phone-navigation">
 	<InlineChoice
 		label={t('settings.navLayout.onPhone')}
 		value={phone}
@@ -192,7 +209,7 @@
 	{/if}
 </Section>
 
-<Section title={t('settings.navLayout.barTitle')} level={3} headingId="bottom-bar">
+<Section title={t('settings.navLayout.barTitle')} level={sub} headingId="bottom-bar">
 	<p class="hint" id="bar-rule">{fits ? t('settings.navLayout.ruleFits') : t('settings.navLayout.ruleMore')}</p>
 	{#if phone === 'drawer'}<p class="hint">{t('settings.navLayout.drawerNote')}</p>{/if}
 
@@ -205,6 +222,7 @@
 				key={(section) => section.id}
 				name={(section) => section.label}
 				label={t('settings.navLayout.inBar')}
+				keepSlot={others.length > 0}
 				onmove={(id, index) => moveTo(String(id), index)}
 			>
 				{#snippet row(section, index)}
@@ -213,14 +231,19 @@
 			</SortList>
 		{/if}
 		{#if others.length > 0}
+			<!-- The pins carry Move up, Move down and the grip at the end; these rows keep that space empty
+			     (--sort-controls), so every switch sits at the same place and the hairline still runs the full width. -->
 			<ul class="items">
 				{#each others as section (section.id)}
-					<li>{@render placeSwitch(section, -1)}</li>
+					<li>
+						<div class="content">{@render placeSwitch(section, -1)}</div>
+						{#if pins.length > 0}<span class="slot" aria-hidden="true" data-sort-slot></span>{/if}
+					</li>
 				{/each}
 			</ul>
 		{/if}
 
-		<h4 class="preview-title">{t('settings.navLayout.preview')}</h4>
+		<svelte:element this={`h${sub + 1}`} class="preview-title">{t('settings.navLayout.preview')}</svelte:element>
 		<ol class="preview" aria-label={t('settings.navLayout.previewLabel')} style:--items={preview.items.length}>
 			{#each preview.items as item (item === MORE ? '#more' : item.id)}
 				<li>
@@ -260,6 +283,25 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+	/* Drawn like a SortList row: the hairline under the whole row, not under the switch alone. */
+	.items li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
+		min-height: var(--row-min);
+		border-bottom: 1px solid var(--hair);
+	}
+	.items .content {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	.items .content :global(.switch-row) {
+		border-bottom: 0;
+	}
+	.slot {
+		flex: none;
+		inline-size: var(--sort-controls);
 	}
 	.save-status {
 		margin: 0;

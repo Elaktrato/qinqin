@@ -125,6 +125,20 @@ export function createNavLayoutStore(overrides: Partial<NavLayoutStoreDeps> = {}
 			layout = next;
 			if (confirmed) writeCache(deps.storage(), user, next);
 		},
+		/**
+		 * beginRead / acceptRead: a read made outside the store (the bottom bar editor's own load). The value lands only
+		 * when nothing set the layout and no save began since the read began, and none is under way.
+		 */
+		beginRead(): ReadToken {
+			return { generation, epoch: saving > 0 ? -1 : saveEpoch, user };
+		},
+		acceptRead(token: ReadToken, next: NavLayout): boolean {
+			if (token.user !== user || token.generation !== generation || saving > 0 || token.epoch !== saveEpoch) return false;
+			generation++;
+			layout = next;
+			writeCache(deps.storage(), user, next);
+			return true;
+		},
 		/** beginSave / endSave bracket a write: reads landing meanwhile are dropped. */
 		beginSave(): void {
 			saving++;
@@ -137,4 +151,11 @@ export function createNavLayoutStore(overrides: Partial<NavLayoutStoreDeps> = {}
 }
 
 export type NavLayoutStore = ReturnType<typeof createNavLayoutStore>;
+
+/** ReadToken: what beginRead saw, for acceptRead. */
+export interface ReadToken {
+	generation: number;
+	epoch: number;
+	user: number | null;
+}
 

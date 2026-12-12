@@ -89,6 +89,15 @@ func TestShippedPinIsUnpinnedWithAPlaceholder(t *testing.T) {
 	if !strings.HasPrefix(e.URL, "https://kaikki.org/dictionary/Chinese/") {
 		t.Errorf("url %s", e.URL)
 	}
+	// The Japanese extract feeds the pitch pack scripts/fetch-wiktionary-pitch.sh builds (#451).
+	ja, ok := p.extract("Japanese")
+	if !ok || ja.Language != "ja" || len(ja.Packs) != 1 || ja.Packs[0] != "wiktionary-pitch" ||
+		ja.URL != "https://kaikki.org/dictionary/Japanese/kaikki.org-dictionary-Japanese.jsonl" {
+		t.Fatalf("the Japanese extract %+v", ja)
+	}
+	if ja.SHA256 != "" || ja.ExtractDate != "" {
+		t.Errorf("the shipped Japanese extract is pinned (%s, %s) but no pack was built", ja.SHA256, ja.ExtractDate)
+	}
 }
 
 func TestPinThenOrigins(t *testing.T) {
