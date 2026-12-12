@@ -143,6 +143,7 @@
 	"search.section.charactersList": "Zeichen",
 	"search.section.words": "Wörter · {count}",
 	"search.section.wordsList": "Wörter",
+	"search.start.add": "Suche das Wort und füge es dann auf seiner Seite zu einem Deck hinzu.",
 	"search.strip.more": "+{count}",
 	"search.strip.yoursFirst": "Deine zuerst",
 	"search.tabs.all": "Alle",

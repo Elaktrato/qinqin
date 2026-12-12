@@ -1,5 +1,28 @@
 # Review record: German interface catalogue (de, #144)
 
+## Android: the home-screen widget and the app shortcuts (2026-12-12, #468)
+New native strings in `apps/android/android/app/src/main/res/values-de/strings.xml` (`shortcut_study`,
+`shortcut_look_up`, `shortcut_add_word`; `widget_label`, `widget_description`, `widget_due`, `widget_new`,
+`widget_streak_preview`, `widget_open_to_update`, `widget_updated`, `widget_look_up`, `widget_add_word`, the TalkBack
+`widget_a11y_counts` and `widget_a11y_stale`, the plurals `widget_streak`, `widget_a11y_due`, `widget_a11y_new`,
+`widget_a11y_streak`) and 1 new web key (`search.start.add`: the line under Search's field after the widget's
+„Wort hinzufügen“), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the
+widget described and the existing terms („Lernen“, „fällig“, „neu“, „Serie“, „Tage in Folge“, „Zum Deck hinzufügen“).
+**Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: the shortcuts, the labels under the numbers, „Zum Aktualisieren öffnen“, „Nachschlagen“ and „Wort hinzufügen“ OK.
+- Both: `widget_description` with the two button names in quotes; R2's „neue Karten für heute“ (the draft's „heute
+  noch neue Karten“ read awkwardly in a list).
+- R2 (R1 as an option): `widget_updated` „Stand: %1$s“, the usual German for a data timestamp, instead of
+  „Aktualisiert um …“.
+- R1: „Öffnet „Lernen“.“ in both TalkBack texts („Lernen“ alone reads as a verb).
+- R2: `widget_a11y_streak` „Serie: %d Tag/Tage“ (read aloud after the other counts, „3 Tage in Folge“ did not say what
+  the days are); the English source now says "%d-day streak" for the same reason. The visible label keeps „Tage in
+  Folge“ under the number.
+- Both: `search.start.add` with „zu einem Deck hinzufügen“ (echoing „Zum Deck hinzufügen“) and R1's „dann“; „Suche“, as
+  the catalogue's other imperatives („Wähle“, „Öffne“).
+- Both, for the English source: the description names the two buttons as buttons. Not taken: a separate signed-out
+  text (the widget's title falls back to the app's name, never empty, and a tap opens the sign-in, then Study).
+
 ## Look up from a photo (2026-12-12, #467)
 48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader
 text sent from it). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the journal's

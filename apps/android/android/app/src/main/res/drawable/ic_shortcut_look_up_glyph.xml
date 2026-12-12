@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app shortcut's glyph (#468), Look up: a magnifier: simple line shapes drawn for qinqin in the style of the
+     app's line icons (24-unit grid, round strokes), white in the adaptive icon's 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="33"
+        android:translateY="33"
+        android:scaleX="1.75"
+        android:scaleY="1.75">
+        <path
+            android:pathData="M20,20l-4.5,-4.5"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M3.5,10.5a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

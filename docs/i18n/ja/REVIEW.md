@@ -1,5 +1,27 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Android: the home-screen widget and the app shortcuts (2026-12-12, #468)
+New native strings in `apps/android/android/app/src/main/res/values-ja/strings.xml` (`shortcut_study`,
+`shortcut_look_up`, `shortcut_add_word`; `widget_label`, `widget_description`, `widget_due`, `widget_new`,
+`widget_streak_preview`, `widget_open_to_update`, `widget_updated`, `widget_look_up`, `widget_add_word`, the TalkBack
+`widget_a11y_counts` and `widget_a11y_stale`, the plurals `widget_streak`, `widget_a11y_due`, `widget_a11y_new`,
+`widget_a11y_streak`, each with `other` only) and 1 new web key (`search.start.add`), read by two native-Japanese
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the widget described and the existing terms (学習,
+復習, 新規, 今日の残り, 日連続, デッキに追加, qinqinで調べる). **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: the shortcuts (学習, 調べる, 単語を追加), 復習 and 新規 under the numbers, 日連続 and 「%1$s 更新」 OK.
+- R1 (R2 as the shorter option): `widget_label` 復習カード instead of 復習するカード.
+- Both: `widget_description` as one です/ます sentence with the button names in 「」 (the draft's 今の復習 was
+  unnatural).
+- R2 (R1 as its shorter alternative): `widget_open_to_update` アプリを開いて更新 (開いて更新 did not say what to open),
+  and the TalkBack text to match.
+- Both: no spaces between a number and its counter (復習%d枚, %d日連続); R2's 今日の残りの新規カード%d枚 (the existing
+  今日の残り) instead of the draft's stacked 今日の新規の残り.
+- R2: `search.start.add` 「単語を検索して、そのページからデッキに追加できます。」 (できます reads as a calm hint; the
+  draft repeated 単語). Not taken: R1's 〜してください (an order).
+- Not taken: both suggested a broader English widget name than "Cards due" (今日の学習); the widget leads with the
+  cards due, and a new name would need German reviewed again. Left for the owner.
+
 ## 写真から調べる (2026-12-12, #467)
 48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader
 text sent from it). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the journal's

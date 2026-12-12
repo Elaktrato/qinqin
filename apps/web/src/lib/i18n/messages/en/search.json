@@ -143,6 +143,7 @@
 	"search.section.charactersList": "Characters",
 	"search.section.words": "Words · {count}",
 	"search.section.wordsList": "Words",
+	"search.start.add": "Find the word, then add it to a deck from its page.",
 	"search.strip.more": "+{count}",
 	"search.strip.yoursFirst": "Yours first",
 	"search.tabs.all": "All",

@@ -80,6 +80,7 @@
 	"search.section.charactersList": "Accessible name of the character result list.",
 	"search.section.words": "Section heading over the word results; {count} is how many.",
 	"search.section.wordsList": "Accessible name of the word result list.",
+	"search.start.add": "Search opened by the Android widget's or the app shortcut's “Add a word” (#468): a line under the search field. A word is added to a deck from its entry page (the + button, “Add to deck”).",
 	"search.strip.more": "The last tile of the character strip: how many more characters; opens the Characters tab.",
 	"search.strip.yoursFirst": "Beside the character strip heading: the characters the learner studies come first.",
 	"search.tabs.all": "Dictionary tab: every result.",

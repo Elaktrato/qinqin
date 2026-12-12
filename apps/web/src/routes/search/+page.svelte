@@ -68,6 +68,7 @@
 	import Tabs from '#lib/ui/Tabs.svelte';
 	import WordRow from '#lib/ui/WordRow.svelte';
 	import OwnResults from '#lib/search/own/OwnResults.svelte';
+	import SearchStart from '#lib/search/start/SearchStart.svelte';
 	import EntryView from '#lib/entry/EntryView.svelte';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	const session = useSession();
@@ -472,6 +473,7 @@
 					{/snippet}
 				</SearchField>
 			</form>
+			<SearchStart url={page.url} ready={lang !== null} />
 
 			{#if lang !== null}
 				<Tabs label={t('search.tabs.label')} {tabs} selected={tab} fill />

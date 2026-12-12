@@ -1,5 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the launcher icon (#468): Study, Look up and Add a word open those screens (ShellActions: fixed
+     actions, each to one fixed route); "Change server" is the escape hatch when the saved server is not qinqin. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="study"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_study"
+        android:shortcutShortLabel="@string/shortcut_study">
+        <intent
+            android:action="qinqin.shell.STUDY"
+            android:targetPackage="@string/app_id"
+            android:targetClass="qinqin.shell.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="look_up"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_look_up"
+        android:shortcutShortLabel="@string/shortcut_look_up">
+        <intent
+            android:action="qinqin.shell.LOOK_UP"
+            android:targetPackage="@string/app_id"
+            android:targetClass="qinqin.shell.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_word"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add_word"
+        android:shortcutShortLabel="@string/shortcut_add_word">
+        <intent
+            android:action="qinqin.shell.ADD_WORD"
+            android:targetPackage="@string/app_id"
+            android:targetClass="qinqin.shell.MainActivity" />
+    </shortcut>
     <shortcut
         android:shortcutId="change_server"
         android:enabled="true"

@@ -30,7 +30,8 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
 
-            <!-- Long-press the launcher icon: "Change server" (an escape hatch when the saved server is not qinqin). -->
+            <!-- Long-press the launcher icon: Study, Look up, Add a word (#468) and "Change server" (an escape hatch when
+                 the saved server is not qinqin). -->
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 
         </activity>
@@ -63,6 +64,23 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
+        </receiver>
+
+        <!-- The home-screen widget (#468): exported, as a widget provider must be (the system's widget service sends it
+             APPWIDGET_UPDATE). Its own alarm and the clock and time zone changes only redraw it from the stored counts;
+             it never asks the server. -->
+        <receiver
+            android:name=".StudyWidget"
+            android:label="@string/widget_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_study" />
         </receiver>
 
         <provider

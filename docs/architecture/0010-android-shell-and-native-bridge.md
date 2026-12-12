@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #35, #36, #37, #148, #283, #459. A merge from one of these issues that changes what this record names updates the record.
+Touched by: #35, #36, #37, #148, #283, #459, #468. A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 
@@ -113,6 +113,21 @@ UI in native code.
   **not** declare the camera permission, so the system camera app takes the picture. Things that come in from outside are
   untrusted: cleaned in Java and again in the web app, capped, shown only as a search query or an in-app path, and
   held until the person is signed in and the workspaces are loaded.
+- **The home-screen widget and the app shortcuts (#468).** `StudyWidget.java` (an Android widget provider) draws what the web
+  app hands over through `QinqinShell.setWidget`: the cards due now, the new cards left today and the streak of the
+  current workspace, when they were counted and when the learner's next day starts (`lib/home/phoneWidget.ts`
+  computes them from the study cache on start, after a study change or a sync, back in the front, at the day change
+  and on a workspace switch; `lib/native/widget.ts` is the door). The shell keeps them in its private preferences
+  (`WidgetStore.java`, checked by `WidgetCounts.java`) and never asks the server: no request, no cookie outside the WebView, so
+  the widget works offline and over http. From the start of the learner's next day it says "Open to update"
+  (`WidgetRender.java` arms an inexact `AlarmManager.setWindow` alarm, RTC, no exact-alarm permission; the provider's
+  update period, a reboot and a clock or time zone change redraw it too). The session's end in the web app (signing
+  out) and Change server clear them (`QinqinShell.clearWidget`, `ServerStore.forget`). The widget's taps and the
+  static app shortcuts (Study, Look up, Add a word) are fixed intent actions on `MainActivity.java` (`ShellActions.java`), each
+  mapped to one fixed in-app route and queued like a notification's (`IncomingStore.takeAction`): an action names a
+  screen, never a path, because `MainActivity.java` is exported. Look up and Add a word open Search with `?start=lookup`
+  or `?start=add`; Search focuses its field and asks `QinqinShell.showKeyboard` to raise the keyboard
+  (`lib/search/start`). `QinqinShell.widgetState` and `.pinWidget` serve the emulator suite.
 - **Browsers keep what they have.** Without the shell, speech is the page's `speechSynthesis`, saving is an anchor
   download, sharing is `navigator.share` or the clipboard, the screen stays on through the Screen Wake Lock API, the
   grading buzz is `navigator.vibrate` on a touch device, and notifications are unsupported.

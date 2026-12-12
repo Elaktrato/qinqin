@@ -6,6 +6,8 @@
 // Nothing is imported from @capacitor/*: the same build runs in browsers and in the shell, so the plugins are
 // reached through the injected global, typed by the small interfaces below.
 
+import type { WidgetCounts } from './widget';
+
 export interface PluginListener {
 	remove(): Promise<void>;
 }
@@ -47,6 +49,11 @@ export interface ShellPlugin {
 	setBars(options: { background: string; darkIcons: boolean }): Promise<void>;
 	keepAwake(options: { on: boolean }): Promise<void>;
 	vibrate(options: { ms: number }): Promise<{ vibrated: boolean }>;
+	/** The home-screen widget's counts (#468, widget.ts). */
+	setWidget(counts: WidgetCounts): Promise<void>;
+	clearWidget(): Promise<void>;
+	/** Raises the keyboard for the focused field of the page. */
+	showKeyboard(): Promise<void>;
 }
 
 export interface AppPlugin {
