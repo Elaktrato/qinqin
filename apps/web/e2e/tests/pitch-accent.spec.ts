@@ -26,7 +26,7 @@ test("the entry page draws the word's pitch line, named and credited", async ({ 
 	await page.goto(`/entry/${id}`);
 	const lines = page.getByTestId('pitch-lines');
 	await expect(lines.getByRole('img', { name: 'Pitch of がっこう: heiban, no drop' })).toBeVisible();
-	await expect(lines).toContainText('Pitch accent: End-to-end test pitch accents, CC0-1.0');
+	await expect(lines).toContainText('Pitch accent from End-to-end test pitch accents (CC0-1.0)');
 	await expectNoSidewaysScroll(page, `/entry/${id} with a pitch line`);
 });
 

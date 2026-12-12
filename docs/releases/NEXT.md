@@ -34,6 +34,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Sources (German „Natürliche Stimme", Japanese 「自然な音声」). After **Empty cache** the note reads "The clip cache has been
   emptied." In Japanese, Settings → Sound and speaking's section is now 「自然な音声（サーバーで作成）」; in German, Say it's
   model label is „Vorlage · natürliche Stimme" and its privacy line says the server „erzeugt" the voice.
+- **The pitch-accent credit read like the accent (#504).** The small line under the pitch-accent lines said "Pitch
+  accent: UniDic accent types, BSD-3-Clause", as if that were the word's accent. It now reads as a credit, "Pitch
+  accent from UniDic accent types (BSD-3-Clause)", in smaller, quieter type (German „Tonhöhenakzent aus …“; the
+  Japanese 「アクセント出典：…」 already read as a credit).
 - **Entry page: a wide parts tree widened the page.** A character with many parts (群) laid its parts out in one row
   that ran past the column and made the whole page scroll sideways. The tree now scrolls inside its own box, with
   its connector lines intact, and the page keeps its width on a desktop and a phone.

@@ -1609,3 +1609,11 @@ reviewer run and no person yet.** The reviewer run takes them together with the 
   second sentence of the privacy line, only while the model's wave is the natural voice.
 - `common.audio.naturalVoice` 「自然な音声」 (task E3): the tooltip of a play button that speaks with the natural voice,
   beside `common.audio.aiVoice` 「AIの読み上げ音声」 and `common.audio.deviceVoice` 「端末の音声」.
+
+## Pitch-accent credit worded as a credit (2026-12-08, #504)
+1 key re-read (`study.aids.pitch.credit`, the small grey source credit under the pitch-accent lines on the entry page,
+the card answer and the reader popup; English and German changed from "label: value" because they read as the accent's
+value), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the places and
+the app's other 「出典：…」 credits described. **Agent reviews only; no person has reviewed this string.** Applied:
+- OK from both, kept unchanged: 「アクセント出典：{name}（{license}）」 (built like 画像出典; 出典 before the colon makes
+  it read as a source, not as the accent; 全角括弧 as in the Wiktionary credit).

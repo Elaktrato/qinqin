@@ -7159,7 +7159,7 @@
 	"study.aids.diagram.role.topic": "topic",
 	"study.aids.diagram.showText": "Show as text",
 	"study.aids.diagram.title": "Sentence parts",
-	"study.aids.pitch.credit": "Pitch accent: {name}, {license}",
+	"study.aids.pitch.credit": "Pitch accent from {name} ({license})",
 	"study.aids.pitch.dropAfter": "drops after mora {n}",
 	"study.aids.pitch.kind.atamadaka": "atamadaka",
 	"study.aids.pitch.kind.heiban": "heiban",

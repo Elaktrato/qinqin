@@ -109,9 +109,11 @@
 		color: var(--readable-muted);
 		font-size: var(--font-size-label);
 	}
+	/* A quiet source credit (issue 504), sized as the character origin's credit, so it does not read as part of the accent. */
 	.pitch-credit {
 		margin: 0;
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-regular);
 	}
 </style>
