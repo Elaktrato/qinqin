@@ -7,7 +7,7 @@
 help:
 	@echo "make install     npm ci in apps/web, apps/android and scripts/fonts"
 	@echo "make test        the script tests, the web, Android and font pack tests, go test"
-	@echo "make test-race   go test with the race detector (CI's go job runs it instead of plain go test)"
+	@echo "make test-race   go test with the race detector (CI runs it nightly, race.yml)"
 	@echo "make quick       only the tests of what changed against origin/develop (not a CI gate)"
 	@echo "make lint        the seed archives, lint-web and lint-go"
 	@echo "make lint-web    type checks, ESLint and the Prettier check of the web app, the add-on and the Android shell"
@@ -35,7 +35,7 @@ test:
 quick:
 	scripts/quick.sh
 
-# The race detector (#410): every Go test with -race. CI's go job runs this instead of plain `go test`. Under -race
+# The race detector (#410): every Go test with -race. CI runs it nightly (race.yml), not on every pull request. Under -race
 # the SQLite engine (modernc.org/sqlite, pure Go) is instrumented too, so the test binaries that import whole
 # dictionaries take far longer than go test's default 10 minutes: internal/offlinedict's size test of the real
 # CC-CEDICT, JMdict and KANJIDIC2 about 36 minutes on CI's 4 cores, internal/api about 28. The race run has a budget of

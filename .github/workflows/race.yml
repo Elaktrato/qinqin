@@ -1,0 +1,34 @@
+name: race
+
+# Every Go test with the race detector (#410), nightly and by hand. It ran in build.yml's go job on every pull request
+# until the owner moved it here (2026-12-12): under -race the pure-Go SQLite engine is instrumented too, and the
+# packages that import whole dictionaries took the job to about 65 minutes. Pull requests run the plain go test.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  race:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # As in build.yml's go job: the offline OCR tests run for real (#152).
+      - name: Install Tesseract
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
+      - name: Test Go with the race detector
+        env:
+          QINQIN_REQUIRE_TESSERACT: "1"
+        run: make test-race

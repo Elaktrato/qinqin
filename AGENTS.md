@@ -17,7 +17,7 @@ Node 26 (`.nvmrc`) and the Go of `server/go.mod`. All targets run what CI runs (
 ```sh
 make install      # npm ci in apps/web, apps/android, scripts/fonts (once)
 make test         # script tests, web, Android, font pack, go test
-make test-race    # go test -race (CI's go job runs this instead of plain go test)
+make test-race    # go test -race (CI runs it nightly, race.yml; slow)
 make lint         # seed archives, lint-web and lint-go
 make lint-web     # type checks (svelte-check, tsc), ESLint, Prettier check (web, add-on, Android)
 make lint-go      # go mod verify, go vet, gofmt -l, golangci-lint (server/.golangci.yml)
