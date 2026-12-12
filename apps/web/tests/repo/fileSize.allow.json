@@ -1,6 +1,6 @@
 {
 	"apps/web/src/lib/entry/EntryView.svelte": 1010,
-	"apps/web/src/lib/features/flashcards/browse/CardBrowser.svelte": 854,
+	"apps/web/src/lib/features/flashcards/browse/CardBrowser.svelte": 851,
 	"apps/web/src/lib/features/journal/EntryEditor.svelte": 895,
 	"apps/web/src/lib/widgets/edit/HomeWidgets.svelte": 1191,
 	"server/internal/announcements/announcements.go": 838,

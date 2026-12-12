@@ -48,6 +48,8 @@ function findings(rel: string): Record<Rule, Finding[]> {
 	};
 }
 const all = new Map(files.map((f) => [f, findings(f)]));
+/** The findings of one file under one rule (every listed file has an entry). */
+const findingsOf = (rel: string, rule: Rule): Finding[] => all.get(rel)?.[rule] ?? [];
 const allowed = (rel: string, f: Finding): boolean => allowlist.some((a) => a.file === rel && a.text === f.text);
 
 describe('the walk', () => {
@@ -72,7 +74,9 @@ describe.each(['text', 'intl', 'lang', 'errmsg'] as const)('%s lint', (rule) => 
 		const bad = files.flatMap((rel) =>
 			pendingFiles[rule].includes(rel)
 				? []
-				: all.get(rel)![rule].filter((f) => !allowed(rel, f)).map((f) => `${rel}:${f.line}: ${f.text}`)
+				: findingsOf(rel, rule)
+						.filter((f) => !allowed(rel, f))
+						.map((f) => `${rel}:${f.line}: ${f.text}`)
 		);
 		expect(bad).toEqual([]);
 	});
