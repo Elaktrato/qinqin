@@ -64,24 +64,11 @@ jobs:
         run: |
           npm --prefix scripts/fonts ci
           node --test scripts/prepare-font-pack.test.mjs
+      # Go is only needed here for the embed smoke test's binary; go vet and go test run in the `go` job beside this one.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      # The journal's offline OCR test must run for real in CI: with
-      # QINQIN_REQUIRE_TESSERACT=1 a missing binary fails it instead of skipping.
-      # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152).
-      - name: Install Tesseract
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
-      - name: Vet and test Go
-        working-directory: server
-        env:
-          QINQIN_REQUIRE_TESSERACT: "1"
-        run: |
-          go mod verify
-          go vet ./...
-          go test ./...
-          go run ./tools/schemadoc --check
       - name: Build web
         working-directory: apps/web
         run: npm run build
@@ -112,19 +99,55 @@ jobs:
       - name: Embed smoke test
         run: scripts/smoke-embed.sh
 
+  # The Go server's gate, beside `test` so the two run at the same time (about 4 minutes each when they ran in one job).
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # The journal's offline OCR test must run for real in CI: with
+      # QINQIN_REQUIRE_TESSERACT=1 a missing binary fails it instead of skipping.
+      # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152).
+      - name: Install Tesseract
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
+      - name: Vet and test Go
+        working-directory: server
+        env:
+          QINQIN_REQUIRE_TESSERACT: "1"
+        run: |
+          go mod verify
+          go vet ./...
+          go test ./...
+          go run ./tools/schemadoc --check
+
   # Browser end-to-end tests (#157, apps/web/e2e): the real binary with the
   # built SPA embedded, one throw-away data directory and port per worker,
   # Chromium only. Runs beside `test`; a failure blocks like a unit test.
   # Traces, screenshots, videos, the HTML report and the server logs are
   # uploaded only when it fails, for 7 days.
-  e2e:
+  # The suite is split into three shards (Playwright's --shard), one runner each: 373 tests since #369 (axe on every
+  # route, 200 % text) took about 19 minutes on one runner. Each shard builds the web app and the binary itself.
+  # The `e2e` job below gathers the shards into the one `e2e` check that develop's ruleset requires.
+  e2e-shard:
+    name: e2e (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
-    # 373 tests since #369 (axe on every route, 200 % text): about 19 minutes on a runner. 446 tests by
-    # 2026-12-09: 23 to 30 minutes, and a run that passed every test was cancelled at the old 30-minute limit.
-    # The limit only stops a hung run; it checks nothing.
-    timeout-minutes: 45
+    # The unsharded suite took 23 to 30 minutes by 2026-12-09 (446 tests), so its limit was 45 minutes. A shard runs a
+    # third of it plus the two builds. The limit only stops a hung run; it checks nothing.
+    timeout-minutes: 30
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -160,7 +183,9 @@ jobs:
       # QINQIN_E2E_REUSE_BUILD=1, so the global setup builds the binary from server/ with that build embedded
       # instead of building the web app a second time.
       - name: Build web and run the end-to-end tests
-        run: make e2e
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: make e2e E2E_ARGS="--shard=$SHARD/3"
       - name: Where the screenshot baselines differ
         if: failure()
         working-directory: apps/web
@@ -173,12 +198,28 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: e2e-failure
+          name: e2e-failure-${{ matrix.shard }}
           path: |
             apps/web/e2e/test-results/
             apps/web/e2e/playwright-report/
           retention-days: 7
           if-no-files-found: ignore
+
+  # The required `e2e` check (develop's ruleset names it): green only when every shard passed. It runs even when a
+  # shard failed or was cancelled, so it fails then instead of being skipped (a skipped check counts as passed).
+  e2e:
+    needs: e2e-shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every shard passed
+        env:
+          RESULT: ${{ needs.e2e-shard.result }}
+        run: |
+          echo "e2e shards: $RESULT"
+          test "$RESULT" = success
 
   # The browser add-on's gate (#406): a named check of its own on every PR, so a redesign PR that breaks the add-on
   # (a renamed lib/ui part, a token, a module behind lib/features/reader/addon/index.ts) fails here by name. The
@@ -247,7 +288,7 @@ jobs:
           if-no-files-found: ignore
 
   image:
-    needs: [test, e2e, addon]
+    needs: [test, go, e2e, addon]
     # Develop pushes are test-only; images publish from main and release tags.
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest

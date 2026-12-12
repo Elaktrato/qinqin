@@ -67,8 +67,9 @@ its own (`make help` lists them):
 | `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |
 | `make build` | The web build and the browser add-on (`node scripts/build-extension.mjs --out dist/addon`) |
 
-CI's `e2e` job calls `make e2e`; the other jobs run their steps directly, since they split the commands differently
-(the `test` job interleaves them with the installs, sets `QINQIN_REQUIRE_TESSERACT=1` for `go test`, and names the
+CI's `e2e` jobs call `make e2e E2E_ARGS=--shard=<n>/3` (one shard each); `E2E_ARGS` passes anything to Playwright, so
+`make e2e E2E_ARGS=study` runs one spec file. The other jobs run their steps directly, since they split the commands differently
+(the `test` job interleaves them with the installs, the `go` job sets `QINQIN_REQUIRE_TESSERACT=1` for `go test`, and `test` names the
 add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
 
 ## Browser end-to-end tests
@@ -150,7 +151,7 @@ screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings
 Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
 360 × 740 phone and at 1280 × 800, and compares each with its PNG in
 `apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's
-**e2e** job fails on a difference and uploads the expected, actual and diff images in `e2e-failure`.
+**e2e** jobs fail on a difference and upload the expected, actual and diff images in `e2e-failure-<shard>`.
 
 The shots are deterministic: one learner per worker named `mei`, the theme set through the appearance row, the page
 clock started at 2026-12-01 09:30 UTC, `Math.random` seeded, reduced motion, no service worker, the content security policy bypassed (Playwright's capture styles are inline;
@@ -329,18 +330,20 @@ switches.
 
 `.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main`, `develop` and the integration branches (`feature/**`):
 
-1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the schema page check (`go run ./tools/schemadoc --check`), the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
-2. **e2e** (beside `test`): installs Chromium (cached per Playwright version; its system libraries every run),
-   builds the web app and runs the browser end-to-end suite
-   (`make e2e`: `npm run build`, then `npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
+1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the Android first-run screen tests, the font pack script test, the web build, the browser add-on build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
+2. **go** (beside `test`): `go mod verify`, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, and the schema page check (`go run ./tools/schemadoc --check`).
+3. **e2e (1/3, 2/3, 3/3)** (beside `test`, three runners, Playwright's `--shard`): each installs Chromium (cached per Playwright version; its system libraries every run),
+   builds the web app and runs its third of the browser end-to-end suite
+   (`make e2e E2E_ARGS=--shard=<n>/3`: `npm run build`, then `npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
    baselines' expected, actual and diff images), videos, the HTML report and the server logs are uploaded as the
-   `e2e-failure` artifact, kept 7 days.
-3. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
+   `e2e-failure-<n>` artifact, kept 7 days. The **e2e** check, the one develop's ruleset requires, gathers the shards:
+   it passes only when all three passed.
+4. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
    unit tests and the folder rule that keeps `apps/extension` on `lib/features/reader/addon/index.ts`, the build
    test (it fails if it was skipped) and `browser-addon.spec.ts` with the unpacked add-on in Chromium. A redesign
    PR that breaks the add-on fails here by name.
-4. **image** (pushes to `main` and `v*` tags only, after `test`, `e2e` and `addon`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
-5. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
+5. **image** (pushes to `main` and `v*` tags only, after `test`, `go`, every `e2e` shard and `addon`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
+6. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
 
 The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
 
