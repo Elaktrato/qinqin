@@ -110,14 +110,13 @@ function textHash(text: string): string {
 function demoArchive(username: string): Buffer {
 	const ws = 1;
 	const rows: unknown[] = [];
-	let reviewed = '';
 	for (const [i, e] of ENTRIES.entries()) {
 		const written = NOW - e.daysAgo * DAY - 4 * HOUR + i;
 		const id = ulid(written);
 		const entry = { id, date: iso(written).slice(0, 10), title: e.title, text: e.text, source: 'typed', createdAt: iso(written), updatedAt: iso(written) };
 		rows.push({ workspaceId: ws, key: `journal:entry:${id}`, data: entry, version: 1, updatedAt: iso(written), modifiedAt: iso(written) });
 		if (i !== ENTRIES.length - 1) continue;
-		reviewed = iso(written + HOUR);
+		const reviewed = iso(written + HOUR);
 		const runes = [...e.text];
 		const annotations = REVIEW.annotations.map((a, k) => {
 			const at = [...e.text.slice(0, e.text.indexOf(a.quote))].length;

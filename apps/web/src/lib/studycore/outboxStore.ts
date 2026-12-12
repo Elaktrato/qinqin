@@ -282,7 +282,7 @@ class IdbStore implements OutboxStore {
 
 	/** v2 localStorage items move into the store in one committed transaction; then the key goes. */
 	async #migrate(db: IDBDatabase): Promise<void> {
-		let raw: string | null = null;
+		let raw: string | null;
 		try {
 			raw = this.#local()?.getItem(OUTBOX_KEY_V2) ?? null;
 		} catch {

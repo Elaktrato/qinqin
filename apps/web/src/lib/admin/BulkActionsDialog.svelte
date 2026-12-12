@@ -27,7 +27,7 @@
 	}: { scope: BulkScope; here: string; groupName?: string; onclose: (result: BulkResult | null) => void } = $props();
 
 	const app = useApp();
-	// svelte-ignore state_referenced_locally (the page does not change while the sheet is open)
+	// `here` is read once: the page does not change while the sheet is open.
 	const confirm = new AdminConfirm({ here: () => here, mfa: () => app.auth.user?.mfa });
 	let preview = $state<BulkPreview | null>(null);
 	let options = $state<BulkOptions>({ ...NO_OPTIONS });

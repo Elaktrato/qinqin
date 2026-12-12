@@ -10,7 +10,6 @@ const MAX_ROUTE = 500;
 /** cleanSharedText: control characters dropped, whitespace collapsed, at most 200 characters; null when nothing is left. */
 export function cleanSharedText(raw: unknown): string | null {
 	if (typeof raw !== 'string') return null;
-	// eslint-disable-next-line no-control-regex
 	let s = raw.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ').replace(/\s+/g, ' ').trim();
 	if (s.length > MAX_TEXT) {
 		let end = MAX_TEXT;

@@ -65,7 +65,8 @@
 	// Vertical Japanese (#152): the learner says the page is written top to bottom; offline reading only.
 	let vertical = $state(false);
 	const verticalUi = $derived(verticalChoice(language, capabilities?.ocr ?? null));
-	let engine = $state<Engine>('ai');
+	// The default engine follows whether AI is set up; choosing one overrides it until that changes.
+	let engine = $derived<Engine>(defaultEngine(aiAvailable));
 	const engineOptions = [
 		{ value: 'offline', label: t('journal.photo.engineOffline') },
 		{ value: 'ai', label: t('journal.photo.engineAi') }
@@ -83,9 +84,6 @@
 						: t('journal.photo.aiMissing')
 			: (offlineReason ?? t('journal.photo.offlineNote'))
 	);
-	$effect(() => {
-		engine = defaultEngine(aiAvailable);
-	});
 
 	const photoId = $derived('photoId' in flow ? flow.photoId : null);
 	// A string: it only changes with the photo, not with every keystroke.

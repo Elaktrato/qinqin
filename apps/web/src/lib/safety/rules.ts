@@ -93,7 +93,6 @@ export function actionsFor(scope: ReportScope, r: Pick<Report, 'target' | 'statu
 }
 
 // Control characters other than the line break and the tab, and the Unicode line and paragraph separators.
-// eslint-disable-next-line no-control-regex
 const CONTROL = new RegExp('[\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f\\u2028\\u2029]');
 
 /** textProblem says why a note or a message cannot be sent ('' when it can): too long, or a control character. */

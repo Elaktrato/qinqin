@@ -26,7 +26,7 @@
 	function key(e: KeyboardEvent, n: number): void {
 		if (!onchange || disabled) return;
 		const rtl = group ? getComputedStyle(group).direction === 'rtl' : false;
-		let next = n;
+		let next: number;
 		if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = rtl && e.key === 'ArrowRight' ? n - 1 : n + 1;
 		else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = rtl && e.key === 'ArrowLeft' ? n + 1 : n - 1;
 		else if (e.key === 'Home') next = 1;

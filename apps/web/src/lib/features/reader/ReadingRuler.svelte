@@ -26,7 +26,10 @@
 			if (p) ({ offsetNode: node, offset } = p);
 		} else if (typeof d.caretRangeFromPoint === 'function') {
 			const r = d.caretRangeFromPoint(x, y);
-			if (r) ((node = r.startContainer), (offset = r.startOffset));
+			if (r) {
+				node = r.startContainer;
+				offset = r.startOffset;
+			}
 		}
 		if (node === null || node.nodeType !== Node.TEXT_NODE || !column?.contains(node)) return null;
 		const length = (node.textContent ?? '').length;

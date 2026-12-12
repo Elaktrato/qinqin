@@ -42,18 +42,16 @@
 </script>
 
 <Tooltip text={label} placement="below-end">
-	{#snippet children()}
-		<button
-			type="button"
-			class="flag"
-			aria-label={label}
-			aria-haspopup="dialog"
-			aria-expanded={open}
-			aria-controls={open ? `${uid}-sheet` : undefined}
-			onclick={() => (open = true)}
-			>{#if current}<Flag code={current.language} size={30} decorative />{:else}<Icon name="flag" />{/if}</button
-		>
-	{/snippet}
+	<button
+		type="button"
+		class="flag"
+		aria-label={label}
+		aria-haspopup="dialog"
+		aria-expanded={open}
+		aria-controls={open ? `${uid}-sheet` : undefined}
+		onclick={() => (open = true)}
+		>{#if current}<Flag code={current.language} size={30} decorative />{:else}<Icon name="flag" />{/if}</button
+	>
 </Tooltip>
 
 <Sheet bind:open label={t('app.workspaces.picker.list')} title={t('app.workspaces.picker.list')}>

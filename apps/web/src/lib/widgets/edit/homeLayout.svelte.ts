@@ -186,7 +186,7 @@ export class HeatmapChoice {
 			return false;
 		}
 		this.#inFlight = true;
-		let failure: unknown = null;
+		let failure: unknown;
 		try {
 			do {
 				this.#pending = false;

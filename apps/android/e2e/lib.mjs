@@ -19,7 +19,7 @@ export function adb(args, { soft = false, timeout = 120_000 } = {}) {
 		return execFileSync(ADB, args, { encoding: 'utf8', timeout, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 	} catch (err) {
 		if (soft) return `ERROR: ${(err.stderr || err.message || '').toString().trim()}`;
-		throw new Error(`adb ${args.join(' ')}: ${(err.stderr || err.message || '').toString().trim()}`);
+		throw new Error(`adb ${args.join(' ')}: ${(err.stderr || err.message || '').toString().trim()}`, { cause: err });
 	}
 }
 
@@ -255,7 +255,7 @@ export async function waitForPage(cdp, origin, what, fn, opts, record = () => {}
 	} catch (err) {
 		const state = await pageState(cdp, origin);
 		record(state);
-		throw new Error(`${err.message}; page: ${state.reading}; ${JSON.stringify({ ...state, reading: undefined })}`);
+		throw new Error(`${err.message}; page: ${state.reading}; ${JSON.stringify({ ...state, reading: undefined })}`, { cause: err });
 	}
 }
 

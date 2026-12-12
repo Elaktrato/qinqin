@@ -67,7 +67,6 @@ function checkValue(name: string, val: string): void {
 	if (val.length > MAX_ATTR_LEN) refuse();
 	const lower = val.toLowerCase();
 	for (const bad of BAD_SUBSTRINGS) if (lower.includes(bad)) refuse();
-	// eslint-disable-next-line no-control-regex
 	if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(val)) refuse();
 	for (const m of val.matchAll(/url\(\s*['"]?\s*([^'")\s]*)/gi)) if (!FRAGMENT.test(m[1])) refuse();
 	if (lower.includes('url(') && !URL_ALLOWED_ON.has(name)) refuse();

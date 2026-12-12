@@ -51,7 +51,7 @@ export function importProblem(draft: ImportDraft): string {
 			return draft.file.size > IMPORT_MAX_BYTES ? t('reader.error.fileTooLarge') : '';
 		case 'url': {
 			const raw = (draft.url ?? '').trim();
-			let ok = false;
+			let ok: boolean;
 			try {
 				const u = new URL(raw);
 				ok = (u.protocol === 'http:' || u.protocol === 'https:') && u.hostname !== '';

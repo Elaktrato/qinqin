@@ -79,7 +79,6 @@
 	const STRIP_MAX = 8;
 	const BUILT_MAX = 24;
 
-	let query = $state('');
 	let hits = $state<SearchHit[]>([]);
 	let loading = $state(false);
 	let error = $state('');
@@ -93,6 +92,8 @@
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
 	const hidden = $derived(hiddenDictionaries(session.workspaces.current));
 	const urlQuery = $derived(page.url.searchParams.get('q') ?? '');
+	// The URL is the source of truth for the query: the input mirrors it (and is typed into until the next search).
+	let query = $derived(urlQuery);
 	const selected = $derived(selectedFromParams(page.url.searchParams));
 	const filters = $derived(filtersFromParams(page.url.searchParams));
 	const tab = $derived(tabOf(filters));
@@ -220,10 +221,7 @@
 	);
 
 	const toneOptions = $derived(toneChoices(view, shape));
-	let toneValue = $state('0');
-	$effect(() => {
-		toneValue = String(view.tone ?? 0);
-	});
+	let toneValue = $derived(String(view.tone ?? 0));
 	function chooseTone(value: string): void {
 		goto(searchHref(urlQuery.trim(), filters, selected, Number(value)), { reset: false }).catch(() => {});
 	}
@@ -306,11 +304,6 @@
 	function retry(): void {
 		if (lang && activeQuery) void runSearch(activeQuery, lang, filters);
 	}
-
-	// The URL is the source of truth for the query: the input mirrors it.
-	$effect(() => {
-		query = urlQuery;
-	});
 
 	// Search whenever the URL query, the server filters or the workspace language change (not the tone or My notes).
 	const searchKey = $derived(`${urlQuery.trim()}\n${serverKind(filters)}\n${filters.scheme}\n${filters.level}\n${lang ?? ''}`);

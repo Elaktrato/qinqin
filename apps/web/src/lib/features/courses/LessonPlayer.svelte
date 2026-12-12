@@ -108,7 +108,7 @@
 		const seed = `${route.course}:${Date.now()}`;
 		// The voice the course view found (AI voice or device voice, shown.ts).
 		const voice = view.voice ?? false;
-		let steps: Step[] = [];
+		let steps: Step[];
 		attempt += 1;
 		if (route.view !== 'lesson') {
 			const history = view.history;

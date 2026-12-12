@@ -162,19 +162,17 @@
 <div class="menu-wrap" bind:this={wrapper}>
 	{#if triggerContent}
 		<Tooltip text={label} suppress={open} placement={tooltipPlacement}>
-			{#snippet children()}
-				<button
-					bind:this={trigger}
-					type="button"
-					class="custom-trigger {triggerClass}"
-					aria-label={label}
-					aria-haspopup="menu"
-					aria-expanded={open}
-					aria-controls={open ? menuId : undefined}
-					onclick={toggle}
-					onkeydown={triggerKeys}>{@render triggerContent()}</button
-				>
-			{/snippet}
+			<button
+				bind:this={trigger}
+				type="button"
+				class="custom-trigger {triggerClass}"
+				aria-label={label}
+				aria-haspopup="menu"
+				aria-expanded={open}
+				aria-controls={open ? menuId : undefined}
+				onclick={toggle}
+				onkeydown={triggerKeys}>{@render triggerContent()}</button
+			>
 		</Tooltip>
 	{:else if icon && !text}
 		<IconButton

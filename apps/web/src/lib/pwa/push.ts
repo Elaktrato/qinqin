@@ -58,7 +58,7 @@ export function browserPushEnv(): PushEnv {
 	const nav = typeof navigator === 'undefined' ? null : navigator;
 	const ua = nav?.userAgent ?? '';
 	const ios = /iPad|iPhone|iPod/.test(ua) || (nav?.platform === 'MacIntel' && (nav?.maxTouchPoints ?? 0) > 1);
-	let standalone = false;
+	let standalone: boolean;
 	try {
 		standalone =
 			(nav as (Navigator & { standalone?: boolean }) | null)?.standalone === true ||

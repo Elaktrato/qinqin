@@ -49,16 +49,14 @@
 		{#each list as workspace (workspace.id)}
 			{@const name = flagName(workspace)}
 			<Tooltip text={name} placement="below-start">
-				{#snippet children()}
-					<button
-						type="button"
-						class="ws"
-						aria-label={name}
-						aria-current={workspace.id === active?.id ? 'true' : undefined}
-						data-current-workspace={workspace.id === active?.id || undefined}
-						onclick={() => choose(workspace.id)}><Flag code={workspace.language} size={24} decorative /></button
-					>
-				{/snippet}
+				<button
+					type="button"
+					class="ws"
+					aria-label={name}
+					aria-current={workspace.id === active?.id ? 'true' : undefined}
+					data-current-workspace={workspace.id === active?.id || undefined}
+					onclick={() => choose(workspace.id)}><Flag code={workspace.language} size={24} decorative /></button
+				>
 			</Tooltip>
 		{/each}
 		<IconButton

@@ -92,7 +92,7 @@ export function convert(catalogue, en, notes) {
 			parsed = parseMessage(catalogue[key]);
 			pos = positions(en[key]);
 		} catch (e) {
-			throw new Error(`${key}: ${e instanceof Error ? e.message : String(e)}`);
+			throw new Error(`${key}: ${e instanceof Error ? e.message : String(e)}`, { cause: e });
 		}
 		const note = notes[key];
 		if (note !== undefined) out += `    <!-- ${note.replace(/--/g, '- -')} -->\n`;

@@ -48,11 +48,8 @@
 	}
 
 	// The name field edits a draft seeded from the stored name of the workspace it is shown in.
-	let draft = $state('');
+	let draft = $derived(dictionaryPrefs(workspace).names.get(id) ?? '');
 	let savingName = $state(false);
-	$effect(() => {
-		draft = dictionaryPrefs(workspace).names.get(id) ?? '';
-	});
 
 	async function saveName(event: SubmitEvent, ws: Workspace): Promise<void> {
 		event.preventDefault();

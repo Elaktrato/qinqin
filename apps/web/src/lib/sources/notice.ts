@@ -105,7 +105,7 @@ export interface ScriptRun {
 // Han (incl. extensions and compatibility), kana, Hangul, CJK symbols
 // and punctuation, and full-width forms.
 const CJK =
-	/[ᄀ-ᇿ⺀-⿟　-〿぀-ヿ㄰-㆏ㇰ-ㇿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]|[\u{20000}-\u{3134f}]/u;
+	/[ᄀ-ᇿ⺀-⿟\u3000-〿぀-ヿ㄰-㆏ㇰ-ㇿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]|[\u{20000}-\u{3134f}]/u;
 const KANA = /[぀-ヿㇰ-ㇿｦ-ﾟ]/;
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/;
 

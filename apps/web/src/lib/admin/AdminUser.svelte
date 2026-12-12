@@ -230,117 +230,115 @@
 </script>
 
 <LoadState resource={users} errorText={loadErrorText}>
-	{#snippet children()}
-		{#if !user || !view}
-			<PageHead title={t('admin.section.user')} back={adminSectionHref('users')} backLabel={t('admin.section.users')} />
-			<StateNote kind="not-found" title={t('admin.user.notFound')} action={{ label: t('admin.section.users'), href: adminSectionHref('users') }} />
-		{:else}
-			{@const u = user}
-			<PageHead title={view.self ? t('admin.users.you', { name: u.username }) : u.username} back={adminSectionHref('users')} backLabel={t('admin.section.users')} />
-			<div class="who">
-				<Avatar name={u.username} src={u.avatarUrl ?? null} size="xl" />
-				<p>{[u.email ?? '', t('admin.user.since', { date: formatDate(u.createdAt) })].filter(Boolean).join(' · ')}</p>
-			</div>
+	{#if !user || !view}
+		<PageHead title={t('admin.section.user')} back={adminSectionHref('users')} backLabel={t('admin.section.users')} />
+		<StateNote kind="not-found" title={t('admin.user.notFound')} action={{ label: t('admin.section.users'), href: adminSectionHref('users') }} />
+	{:else}
+		{@const u = user}
+		<PageHead title={view.self ? t('admin.users.you', { name: u.username }) : u.username} back={adminSectionHref('users')} backLabel={t('admin.section.users')} />
+		<div class="who">
+			<Avatar name={u.username} src={u.avatarUrl ?? null} size="xl" />
+			<p>{[u.email ?? '', t('admin.user.since', { date: formatDate(u.createdAt) })].filter(Boolean).join(' · ')}</p>
+		</div>
 
-			<p class="notice" role="status">{notice}</p>
+		<p class="notice" role="status">{notice}</p>
 
+		<ul class="rows">
+			<li><Row label={t('admin.user.lastSeen')} value={lastSeenLabel(u.lastSeenAt, new Date())} /></li>
+			<li><Row label={t('admin.user.twoStep')} value={twoStep(u)} /></li>
+			{#if u.disabled}<li><Row label={t('admin.user.status')} value={t('admin.users.flag.disabled')} tone="bad" /></li>{/if}
+			{#if u.mustChangePassword}<li><Row label={t('admin.user.status')} value={t('admin.users.flag.mustChangePassword')} /></li>{/if}
+		</ul>
+
+		<section aria-labelledby="admin-user-role">
+			<SectionHeading text={t('admin.user.role')} id="admin-user-role" />
+			<InlineChoice
+				label={t('admin.user.serverRole')}
+				value={u.admin ? 'admin' : 'member'}
+				options={[
+					{ value: 'member', label: t('admin.users.role.member') },
+					{ value: 'admin', label: t('admin.users.role.admin') }
+				]}
+				onchange={(v) => setRole(v)}
+			/>
+			{#if view.lastAdmin}<p class="hint">{view.lastAdminReason}</p>{/if}
+		</section>
+
+		<section aria-labelledby="admin-user-groups">
+			<SectionHeading text={t('admin.user.groups')} id="admin-user-groups" />
+			{#if groupsError}<p class="hint" role="alert">{groupsError}</p>{/if}
+			{#if groups && groups.length > 0}
+				<ul class="rows">
+					{#each groups as g (g.id)}
+						<li class="group">
+							<Row label={g.name} value={g.status === 'pending' ? `${roleLabel(g.role)} · ${statusLabel(g.status)}` : roleLabel(g.role)} />
+							<Button variant="plain" tone="danger" aria-label={t('admin.users.groups.removeNamed', { group: g.name })} onclick={() => ask(`group:${g.id}`)}
+								>{t('groups.members.remove')}</Button
+							>
+						</li>
+					{/each}
+				</ul>
+			{:else if groups}
+				<p class="hint">{t('admin.users.groups.none')}</p>
+			{/if}
+			{#if others.length > 0}
+				<form class="add" onsubmit={addToGroup}>
+					<Select
+						label={t('admin.users.groups.add')}
+						bind:value={pick}
+						options={[{ value: '', label: t('admin.groups.add.choose') }, ...others.map((g) => ({ value: String(g.id), label: g.name }))]}
+					/>
+					<Button type="submit" disabled={pick === ''}>{t('admin.groups.add.submit')}</Button>
+				</form>
+			{/if}
+		</section>
+
+		<section aria-labelledby="admin-user-signin">
+			<SectionHeading text={t('admin.user.signIn')} id="admin-user-signin" />
 			<ul class="rows">
-				<li><Row label={t('admin.user.lastSeen')} value={lastSeenLabel(u.lastSeenAt, new Date())} /></li>
-				<li><Row label={t('admin.user.twoStep')} value={twoStep(u)} /></li>
-				{#if u.disabled}<li><Row label={t('admin.user.status')} value={t('admin.users.flag.disabled')} tone="bad" /></li>{/if}
-				{#if u.mustChangePassword}<li><Row label={t('admin.user.status')} value={t('admin.users.flag.mustChangePassword')} /></li>{/if}
+				<li><Row label={t('admin.user.newPassword')} sub={t('admin.user.newPassword.sub')} onclick={() => ask('requirePasswordChange')} /></li>
+				<li><Row label={t('admin.user.resetLink')} sub={t('admin.user.resetLink.sub')} onclick={() => ask('resetLink')} /></li>
+				<li>
+					<Row
+						label={t('admin.user.revokeLink')}
+						onclick={() => void simple(() => revokeResetLink(u.id), t('admin.users.notice.resetLinkRevoked', { name: u.username }))}
+					/>
+				</li>
+				{#if view.canResetMfa}<li><Row label={t('admin.user.resetMfa')} sub={t('admin.user.resetMfa.sub')} onclick={() => ask('resetMfa')} /></li>{/if}
+				<li><Row label={t('admin.user.signOut')} sub={t('admin.user.signOut.sub')} onclick={() => ask('signOutEverywhere')} /></li>
 			</ul>
-
-			<section aria-labelledby="admin-user-role">
-				<SectionHeading text={t('admin.user.role')} id="admin-user-role" />
-				<InlineChoice
-					label={t('admin.user.serverRole')}
-					value={u.admin ? 'admin' : 'member'}
-					options={[
-						{ value: 'member', label: t('admin.users.role.member') },
-						{ value: 'admin', label: t('admin.users.role.admin') }
-					]}
-					onchange={(v) => setRole(v)}
-				/>
-				{#if view.lastAdmin}<p class="hint">{view.lastAdminReason}</p>{/if}
-			</section>
-
-			<section aria-labelledby="admin-user-groups">
-				<SectionHeading text={t('admin.user.groups')} id="admin-user-groups" />
-				{#if groupsError}<p class="hint" role="alert">{groupsError}</p>{/if}
-				{#if groups && groups.length > 0}
-					<ul class="rows">
-						{#each groups as g (g.id)}
-							<li class="group">
-								<Row label={g.name} value={g.status === 'pending' ? `${roleLabel(g.role)} · ${statusLabel(g.status)}` : roleLabel(g.role)} />
-								<Button variant="plain" tone="danger" aria-label={t('admin.users.groups.removeNamed', { group: g.name })} onclick={() => ask(`group:${g.id}`)}
-									>{t('groups.members.remove')}</Button
-								>
-							</li>
-						{/each}
-					</ul>
-				{:else if groups}
-					<p class="hint">{t('admin.users.groups.none')}</p>
-				{/if}
-				{#if others.length > 0}
-					<form class="add" onsubmit={addToGroup}>
-						<Select
-							label={t('admin.users.groups.add')}
-							bind:value={pick}
-							options={[{ value: '', label: t('admin.groups.add.choose') }, ...others.map((g) => ({ value: String(g.id), label: g.name }))]}
-						/>
-						<Button type="submit" disabled={pick === ''}>{t('admin.groups.add.submit')}</Button>
-					</form>
-				{/if}
-			</section>
-
-			<section aria-labelledby="admin-user-signin">
-				<SectionHeading text={t('admin.user.signIn')} id="admin-user-signin" />
-				<ul class="rows">
-					<li><Row label={t('admin.user.newPassword')} sub={t('admin.user.newPassword.sub')} onclick={() => ask('requirePasswordChange')} /></li>
-					<li><Row label={t('admin.user.resetLink')} sub={t('admin.user.resetLink.sub')} onclick={() => ask('resetLink')} /></li>
-					<li>
-						<Row
-							label={t('admin.user.revokeLink')}
-							onclick={() => void simple(() => revokeResetLink(u.id), t('admin.users.notice.resetLinkRevoked', { name: u.username }))}
-						/>
-					</li>
-					{#if view.canResetMfa}<li><Row label={t('admin.user.resetMfa')} sub={t('admin.user.resetMfa.sub')} onclick={() => ask('resetMfa')} /></li>{/if}
-					<li><Row label={t('admin.user.signOut')} sub={t('admin.user.signOut.sub')} onclick={() => ask('signOutEverywhere')} /></li>
-				</ul>
-				{#if resetLink}
-					<div class="link" role="group" aria-label={t('admin.users.resetLink.label')}>
-						<p class="hint">{t('admin.user.resetLink.shown', { until: formatDateTime(resetLink.expiresAt) })}</p>
-						<Field label={t('admin.users.resetLink.address')} readonly value={resetLink.url} onfocus={(e) => e.currentTarget.select()} />
-						<div class="link-actions">
-							<IconButton icon="copy" label={t('common.action.copy')} onclick={copy} />
-							<Button variant="plain" onclick={() => (resetLink = null)}>{t('admin.users.resetLink.close')}</Button>
-							<span role="status">{copied ? t('common.action.copied') : ''}</span>
-						</div>
+			{#if resetLink}
+				<div class="link" role="group" aria-label={t('admin.users.resetLink.label')}>
+					<p class="hint">{t('admin.user.resetLink.shown', { until: formatDateTime(resetLink.expiresAt) })}</p>
+					<Field label={t('admin.users.resetLink.address')} readonly value={resetLink.url} onfocus={(e) => e.currentTarget.select()} />
+					<div class="link-actions">
+						<IconButton icon="copy" label={t('common.action.copy')} onclick={copy} />
+						<Button variant="plain" onclick={() => (resetLink = null)}>{t('admin.users.resetLink.close')}</Button>
+						<span role="status">{copied ? t('common.action.copied') : ''}</span>
 					</div>
-				{/if}
-			</section>
-
-			<section aria-labelledby="admin-user-account">
-				<SectionHeading text={t('admin.user.account')} id="admin-user-account" />
-				<ul class="rows">
-					{#if view.hasPicture}<li><Row label={t('admin.user.removePicture')} onclick={() => ask('removePicture')} /></li>{/if}
-					<li><Row label={t('admin.user.storage')} sub={t('admin.user.storage.sub')} href={adminSectionHref('storage')} /></li>
-					{#if u.disabled}
-						<li><Row label={t('admin.user.enable')} onclick={() => void simple(() => patchUser(u.id, { disabled: false }), t('admin.user.enabled', { name: u.username }))} /></li>
-					{:else if view.canDisable}
-						<li><Row label={t('admin.user.disable')} sub={t('admin.user.disable.sub')} onclick={() => ask('disable')} /></li>
-					{/if}
-				</ul>
-			</section>
-
-			{#if view.canDelete}
-				<div class="end">
-					<Button variant="plain" tone="danger" onclick={() => void openDelete()}>{t('admin.user.delete')}</Button>
 				</div>
 			{/if}
+		</section>
+
+		<section aria-labelledby="admin-user-account">
+			<SectionHeading text={t('admin.user.account')} id="admin-user-account" />
+			<ul class="rows">
+				{#if view.hasPicture}<li><Row label={t('admin.user.removePicture')} onclick={() => ask('removePicture')} /></li>{/if}
+				<li><Row label={t('admin.user.storage')} sub={t('admin.user.storage.sub')} href={adminSectionHref('storage')} /></li>
+				{#if u.disabled}
+					<li><Row label={t('admin.user.enable')} onclick={() => void simple(() => patchUser(u.id, { disabled: false }), t('admin.user.enabled', { name: u.username }))} /></li>
+				{:else if view.canDisable}
+					<li><Row label={t('admin.user.disable')} sub={t('admin.user.disable.sub')} onclick={() => ask('disable')} /></li>
+				{/if}
+			</ul>
+		</section>
+
+		{#if view.canDelete}
+			<div class="end">
+				<Button variant="plain" tone="danger" onclick={() => void openDelete()}>{t('admin.user.delete')}</Button>
+			</div>
 		{/if}
-	{/snippet}
+	{/if}
 </LoadState>
 
 <ConfirmSheet

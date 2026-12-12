@@ -49,7 +49,7 @@ export const MAIN = [theme('qinqin-day'), theme('qinqin-night')];
 export const PACKS = packs.flatMap((p) => (p.pack === 'qinqin' ? p.themes.filter((t) => !MAIN.includes(t)) : p.themes.slice(0, 1)));
 
 /** One learner per worker, always called `mei`: a name on screen is the same in every run. */
-export const test = base.extend<{}, { baselineLearner: Learner }>({
+export const test = base.extend<Record<never, never>, { baselineLearner: Learner }>({
 	baselineLearner: [
 		async ({ server, admin }, use) => {
 			const username = 'mei';

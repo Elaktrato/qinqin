@@ -193,10 +193,7 @@
 	let pushedCard = false;
 	const openRow = $derived(openId === null ? null : (rows.find((row) => row.card.id === openId) ?? null));
 	const history = $derived(openRow === null || data === null ? [] : cardHistory(openRow.card.id, data.reviews, data.weights, data.ctx.clock));
-	let panelOpen = $state(false);
-	$effect(() => {
-		panelOpen = openRow !== null;
-	});
+	let panelOpen = $derived(openRow !== null);
 
 	function openCard(row: BrowseRow): void {
 		pushedCard = true;

@@ -47,7 +47,6 @@ export function isOwnId(v: unknown): v is string {
 export function validName(v: unknown): v is string {
 	if (typeof v !== 'string' || v.trim() !== v) return false;
 	const n = [...v].length;
-	// eslint-disable-next-line no-control-regex
 	return n >= 1 && n <= 64 && !/[\u0000-\u001f\u007f-\u009f]/.test(v);
 }
 

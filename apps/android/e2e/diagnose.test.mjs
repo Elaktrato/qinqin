@@ -45,7 +45,6 @@ describe('diagnose', () => {
 
 describe('PAGE_STATE', () => {
 	it('is one expression that parses', () => {
-		// eslint-disable-next-line no-new-func
 		expect(() => new Function(`return ${PAGE_STATE};`)).not.toThrow();
 	});
 });
@@ -59,7 +58,6 @@ const appWhere = { href: 'http://localhost:8085/', protocol: 'http:', url: 'http
 
 /** Evaluates a page expression against stub globals, as Runtime.evaluate would in the page. */
 function inPage(expression, { location, document, navigator, isSecureContext }) {
-	// eslint-disable-next-line no-new-func
 	return new Function('location', 'document', 'navigator', 'isSecureContext', `return ${expression};`)(location, document, navigator, isSecureContext);
 }
 const errorGlobals = {
@@ -114,7 +112,6 @@ describe('PAGE_STATE on the error page', () => {
 		const fetch = async () => ({ status: 200 });
 		const performance = { now: () => 0, getEntriesByType: () => [] };
 		const localStorage = { getItem: () => null };
-		// eslint-disable-next-line no-new-func
 		const state = await new Function('location', 'document', 'navigator', 'fetch', 'performance', 'localStorage', 'setTimeout', `return ${PAGE_STATE};`)(
 			errorGlobals.location,
 			errorGlobals.document,

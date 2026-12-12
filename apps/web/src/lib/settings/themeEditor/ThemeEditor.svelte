@@ -36,7 +36,6 @@
 	import { GROUP_LABELS, TOKEN_LABELS } from './labels';
 
 	const app = useApp();
-	// svelte-ignore state_referenced_locally
 	let { store = app.theme }: { store?: ThemeStore } = $props();
 
 	function first(): { draft: Theme; editingId: string | null; startId: string } {

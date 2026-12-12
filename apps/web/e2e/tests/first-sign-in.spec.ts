@@ -66,7 +66,7 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 		await expect.poll(quietFor, { timeout: SETTLE_MS, intervals: [500] }).toBeGreaterThanOrEqual(QUIET_MS);
 	} catch (err) {
 		const recent = api.filter((r) => r.at > Date.now() - QUIET_MS).map((r) => r.url);
-		throw new Error(`Home never went quiet: ${recent.length} API requests in the last ${QUIET_MS} ms: ${JSON.stringify(recent)}\n${String(err)}`);
+		throw new Error(`Home never went quiet: ${recent.length} API requests in the last ${QUIET_MS} ms: ${JSON.stringify(recent)}\n${String(err)}`, { cause: err });
 	}
 	await collect();
 	expect(api.length, `API requests from the first load to a quiet Home: ${JSON.stringify(api.map((r) => r.url))}`).toBeLessThanOrEqual(MAX_API_REQUESTS);
@@ -181,7 +181,7 @@ test('a long session at 4x CPU: route changes answer, nothing piles up, Home goe
 	try {
 		await expect.poll(quietFor, { timeout: SETTLE_MS, intervals: [500] }).toBeGreaterThanOrEqual(QUIET_MS);
 	} catch (err) {
-		throw new Error(`Home never went quiet after the session: ${api.filter((t) => t > Date.now() - QUIET_MS).length} API requests in the last ${QUIET_MS} ms\n${String(err)}`);
+		throw new Error(`Home never went quiet after the session: ${api.filter((t) => t > Date.now() - QUIET_MS).length} API requests in the last ${QUIET_MS} ms\n${String(err)}`, { cause: err });
 	}
 	test.info().annotations.push({ type: 'long session (#352)', description: JSON.stringify(rounds) });
 });

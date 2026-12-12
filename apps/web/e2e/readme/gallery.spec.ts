@@ -57,7 +57,7 @@ async function pin(page: Page, learner: Learner): Promise<void> {
  * packs and nothing of the suite's fixtures. The milestones the history reached are dismissed once, as a learner
  * would, so the card is not in the shots.
  */
-const test = base.extend<{}, { server: RunningServer; demo: Demo }>({
+const test = base.extend<Record<never, never>, { server: RunningServer; demo: Demo }>({
 	server: [
 		async ({}, use, workerInfo) => {
 			const work = scratchDir('qinqin-readme-');

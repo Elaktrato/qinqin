@@ -274,7 +274,7 @@
 			<IconButton label="Delete" icon="delete" disabled />
 			<IconButton label="Notifications, 3 new" icon="bell" dot />
 			<Tooltip text="Home" open>
-				{#snippet children()}<IconButton label="Home (tooltip open)" icon="home" tooltip={false} />{/snippet}
+				<IconButton label="Home (tooltip open)" icon="home" tooltip={false} />
 			</Tooltip>
 		</div>
 	</section>

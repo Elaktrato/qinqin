@@ -90,7 +90,7 @@
 
 {#if tooltip}
 	<Tooltip text={label} {placement} suppress={tooltipSuppressed}>
-		{#snippet children()}{@render control()}{/snippet}
+		{@render control()}
 	</Tooltip>
 {:else}
 	{@render control()}

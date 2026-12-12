@@ -185,7 +185,9 @@ export function checkEstimate(plan: CheckPlan, answers: readonly boolean[]): Che
 		const own = !exact && n >= MIN_LEVEL_ANSWERS;
 		const ownRate = n > 0 ? levelYes[i] / n : 0;
 		const rate = exact || own ? ownRate : pooled;
-		let [lo, hi]: [number, number] = exact ? [rate, rate] : own ? wilson(levelYes[i], n) : [pooledLow, pooledHigh];
+		const range: [number, number] = exact ? [rate, rate] : own ? wilson(levelYes[i], n) : [pooledLow, pooledHigh];
+		const hi = range[1];
+		let lo = range[0];
 		// "Not sure" to everything is no evidence of knowing: the range starts at the data alone.
 		if (!exact && rate === 0) lo = 0;
 		const at = (r: number): number => (l.total === 0 ? 0 : (l.known + r * rest) / l.total);

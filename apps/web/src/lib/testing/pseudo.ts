@@ -11,10 +11,13 @@ import { pseudoCatalogue } from '#lib/i18n/pseudo.ts';
 const ENGLISH = /[A-Za-z]{2,}/;
 const TEXT_ATTRIBUTES = ['aria-label', 'title', 'placeholder', 'alt'];
 
-/** Installs en-XA (format locale `en`) and renders the component (in a fresh signed-in test context). */
-export function renderPseudo(component: Component<any>, props: Record<string, unknown> = {}) {
+/**
+ * Installs en-XA (format locale `en`) and renders the component (in a fresh signed-in test context). Any component:
+ * a sample list holds components of every shape, so the props are the caller's to get right.
+ */
+export function renderPseudo(component: Component<never>, props: Record<string, unknown> = {}) {
 	installCatalogue('en-XA', pseudoCatalogue(en), 'en');
-	return render(component, { props, context: testContext().context });
+	return render(component as unknown as Component<Record<string, unknown>>, { props, context: testContext().context });
 }
 
 function hidden(el: Element | null): boolean {

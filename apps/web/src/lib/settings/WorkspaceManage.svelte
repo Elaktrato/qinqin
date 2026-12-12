@@ -67,13 +67,10 @@
 		partHeading?.focus();
 	}
 
-	let draft = $state('');
+	// A new selection starts from its stored name.
+	let draft = $derived(selected?.name ?? '');
 	let saving = $state(false);
 	let renameError = $state('');
-	$effect(() => {
-		// A new selection starts from its stored name.
-		draft = selected?.name ?? '';
-	});
 
 	async function rename(event: SubmitEvent): Promise<void> {
 		event.preventDefault();

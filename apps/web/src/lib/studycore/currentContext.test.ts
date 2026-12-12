@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { studyDay, type StudyDay } from '#lib/time/studyDay.ts';
 
 let day: StudyDay = studyDay([{ zone: 'Asia/Tokyo', from: null }]);
-let history = [{ zone: 'Asia/Tokyo', from: null as string | null }];
+const history = [{ zone: 'Asia/Tokyo', from: null as string | null }];
 const listeners = new Set<(d: StudyDay) => void>();
 
 import { contextForData, onContextStale, type StudyDaysView } from './currentContext';

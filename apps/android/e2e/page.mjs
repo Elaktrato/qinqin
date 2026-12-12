@@ -84,7 +84,7 @@ export async function focusField(cdp, finder, { timeout = 5000 } = {}) {
 	try {
 		return await waitFor('the field to be focused', () => cdp.eval(`(() => { const el = ${finder}; return !!el && document.activeElement === el; })()`), { timeout, interval: 100 });
 	} catch (err) {
-		let state = {};
+		let state;
 		try {
 			state = await cdp.eval(`({ target: (${describeElement})(${finder}), active: (${describeElement})(document.activeElement), hasFocus: document.hasFocus(), now: ${SAMPLE(finder)} })`);
 		} catch (inner) {

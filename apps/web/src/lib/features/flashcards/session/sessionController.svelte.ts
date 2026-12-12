@@ -89,7 +89,6 @@ type StudyDayRule = ReturnType<Session['zone']['day']>;
 
 export class StudySessionController {
 	readonly #session: Session;
-	readonly #app: AppContext;
 	readonly #shortcuts: ShortcutStore;
 	readonly #hints: SessionHints;
 	/** What the helper modules (sessionResolve, sessionLoad, ...) get besides the public fields. */
@@ -314,7 +313,6 @@ export class StudySessionController {
 	constructor(opts: StudySessionOptions) {
 		const session = opts.session;
 		this.#session = session;
-		this.#app = opts.app;
 		this.#shortcuts = opts.shortcuts;
 		this.#hints = opts.hints;
 		this.#deps = { session, app: opts.app, shortcuts: opts.shortcuts, hints: opts.hints, book: newBook() };

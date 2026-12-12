@@ -101,7 +101,9 @@ describe('Menu', () => {
 
 	it('Escape closes and returns focus; Tab and an outside pointer close without taking focus', async () => {
 		render(MenuHarness);
-		let { trigger, menu } = await openMenu();
+		const opened = await openMenu();
+		const trigger = opened.trigger;
+		let menu = opened.menu;
 		await fireEvent.keyDown(menu, { key: 'Escape' });
 		expect(screen.queryByRole('menu')).toBeNull();
 		expect(document.activeElement).toBe(trigger);

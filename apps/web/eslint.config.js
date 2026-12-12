@@ -40,7 +40,13 @@ export default defineConfig(
 			'svelte/no-navigation-without-resolve': 'off',
 			// Left off (plan §7, #410): Map, Set, Date and URLSearchParams outside SvelteMap and friends. The state model
 			// (docs/architecture/0009) replaces a value rather than mutating it; the findings are working copies and caches.
-			'svelte/prefer-svelte-reactivity': 'off'
+			'svelte/prefer-svelte-reactivity': 'off',
+			// Left off (plan §7, #410): control characters in a regular expression. Every finding is a sanitiser that
+			// matches them on purpose (the server's rules for labels, comments, routes and links).
+			'no-control-regex': 'off',
+			// Left off (plan §7, #410): a string literal in braces in markup. Every finding is a separator or a space
+			// that would be trimmed or reflowed as plain text at a tag's edge ({' '}, {' · '}, {', '}).
+			'svelte/no-useless-mustaches': 'off'
 		}
 	},
 	{

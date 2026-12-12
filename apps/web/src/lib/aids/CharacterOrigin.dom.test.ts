@@ -66,7 +66,7 @@ describe('CharacterOrigin (#230)', () => {
 		expect(view.queryByTestId('origin')).toBeNull();
 		cleanup();
 
-		view = open({ written: '好人' });
+		open({ written: '好人' });
 		view = open({}, { user: null });
 		expect(getEntryOrigin).toHaveBeenCalledTimes(2);
 		expect(view.queryByTestId('origin')).toBeNull();

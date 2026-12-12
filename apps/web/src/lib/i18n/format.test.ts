@@ -20,7 +20,7 @@ import en from './messages/en.json';
 afterEach(() => resetCatalogue());
 
 /** Intl uses narrow no-break spaces in some patterns; compare with plain spaces. */
-const plain = (s: string) => s.replace(/[  ]/g, ' ');
+const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ');
 const inLocale = (locale: string) => installCatalogue('en', en, locale);
 /** ICU versions differ in the spaces around a range dash. */
 const dash = (s: string) => s.replace(/\s*–\s*/gu, '–');

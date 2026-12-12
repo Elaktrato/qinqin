@@ -17,9 +17,7 @@
 </script>
 
 <Tooltip text={title}>
-	{#snippet children()}
-		<a class="brand" {href} aria-label={label} aria-current={current ? 'page' : undefined}><Logo size={46} /></a>
-	{/snippet}
+	<a class="brand" {href} aria-label={label} aria-current={current ? 'page' : undefined}><Logo size={46} /></a>
 </Tooltip>
 
 <style>

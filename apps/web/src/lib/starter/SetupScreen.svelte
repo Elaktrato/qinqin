@@ -53,7 +53,7 @@
 		createWorkspace: (language) => session.workspaces.create(language, ''),
 		async setAppLanguage(language) {
 			const res = await putInterfaceLanguage(language);
-			let storage: Storage | null = null;
+			let storage: Storage | null;
 			try {
 				storage = localStorage;
 			} catch {

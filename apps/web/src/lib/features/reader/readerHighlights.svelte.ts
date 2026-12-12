@@ -107,16 +107,19 @@ export class ReaderHighlights {
 	constructor(reader: BookReader) {
 		this.#r = reader;
 		const r = reader;
-		const self = this;
+		// The getters below are the highlighter's own; these read the class's state.
+		const lastColor = () => this.lastColor;
+		const listReady = () => this.list.ready;
+		const notice = () => this.notice;
 		this.highlighter = {
 			get color() {
-				return self.lastColor;
+				return lastColor();
 			},
 			get ready() {
-				return self.list.ready;
+				return listReady();
 			},
 			get notice() {
-				return self.notice;
+				return notice();
 			},
 			pick: (color) => void this.highlightSelection(this.actionTarget(), color, false),
 			note: () => void this.highlightSelection(this.actionTarget(), this.lastColor, true),

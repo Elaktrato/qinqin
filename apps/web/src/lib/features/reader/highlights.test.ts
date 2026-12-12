@@ -213,7 +213,7 @@ describe('buildHighlightBody', () => {
 
 	it('trims edge whitespace by moving start and end, never the text alone', () => {
 		const para = ' 　漢字 です  。';
-		// [0, 8) is " 　漢字 です " → 漢字 です at [2, 7).
+		// [0, 8) is " \u3000漢字 です\u00a0" → 漢字 です at [2, 7).
 		const built = buildHighlightBody(para, 0, 8, 'yellow');
 		expect(built).toEqual({ tooLong: false, body: { start: 2, end: 7, text: '漢字 です', color: 'yellow' } });
 		// U+2008 PUNCTUATION SPACE is space too; the 。 stays.

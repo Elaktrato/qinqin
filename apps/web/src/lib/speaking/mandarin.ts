@@ -148,7 +148,7 @@ const DIP_DB = 4;
  */
 export function segmentSyllables(contour: Contour, count: number): Segmentation {
 	const p = contour.points;
-	let runs: [number, number][] = [];
+	const runs: [number, number][] = [];
 	for (let i = 0; i < p.length; ) {
 		if (p[i].st === null) {
 			i++;
