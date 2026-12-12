@@ -1,5 +1,21 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Android 17: the local network permission on the first-run screen (2026-12-12, #459)
+7 new keys (`app.firstRun.localNetwork.title`, `.why`, `.maybe`, `.allow`, `.refused`, `.settings` and
+`app.firstRun.saved.localNetwork`: the step that asks for Android 17's local network permission, its refusal and the
+saved server that waits for it), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the first-run screen's existing strings and the screen described. **Agent reviews only; no person has
+reviewed these strings.** Applied:
+- Both: 「アクセスを許可」 and 「設定を開く」 OK.
+- Both: ローカルネットワーク instead of the draft's ホームネットワーク (the existing `problem.insecurePublic` already says
+  ローカルネットワーク, and a school's server is not ホーム); the English source now says "local network" too.
+- Both: the bracketed 「（Androidの仕組みです）」 read like an excuse added afterwards: the sentences start with
+  「Androidでは、」 instead; 接続できません as in `saved.unreachable`; R2's 許可がないと (neutral before the person has
+  decided) instead of 許可しないと.
+- Both: `refused` says 「スマートフォンの設定」 (the phone's app is 設定; 「システムの設定」 read like translator wording)
+  and keeps ［権限］→［付近のデバイス］ (Android's Japanese labels). Not taken: R2's longer path from the Settings app
+  (［設定］→［アプリ］→［qinqin］→…): the button opens the app's own page, and the shorter path is calmer.
+
 ## Learner messages without the server secret's name (2026-12-12, #540)
 4 changed keys, after the owner decided that learners should not read `QINQIN_SECRET`: each now says the server is not
 set up and ends with 「管理者に問い合わせてください。」 (as `account.mfa.totpUnavailable` already did). **Drafted with

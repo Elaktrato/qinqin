@@ -9,6 +9,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Android app: Android 17 and a server on your local network (#459).** The app now targets Android 17, which lets
+  an app reach devices on the local network only with the person's permission ("Nearby devices"). On an Android 17
+  phone, a server on a local address (`192.168.…`, `10.…`, `*.local`, a bare name such as `nas`, the same list
+  as for plain `http://`) first shows why and **Allow access**, which opens Android's prompt. Refused, the screen says
+  the server can't be reached without it and how to allow it later (**Open settings**); a saved local server whose
+  permission was refused or taken back shows the same step instead of a timeout. A server on the internet with
+  `https://` never needs it, and older Android versions see no change. See
+  [Android › Server address](https://github.com/Elaktrato/qinqin/wiki/Android#server-address).
 - **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
   Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
   maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
