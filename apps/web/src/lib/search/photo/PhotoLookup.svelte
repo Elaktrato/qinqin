@@ -57,7 +57,10 @@
 	const online = $derived(app.offline.online);
 	$effect(() => {
 		const ws = workspaceId;
-		if (!online) return;
+		if (!online) {
+			if (caps === null) capsError = { offline: true, text: t('search.photo.offlineText') };
+			return;
+		}
 		const abort = new AbortController();
 		getReadingCapabilities(ws, abort.signal).then(
 			(found) => {
