@@ -40,6 +40,12 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 				const scans = page.getByRole('list', { name: msg('reader.pdf.scansLabel') });
 				await expect(scans.getByRole('img')).toHaveCount(2);
 				await expect(scans.getByLabel(msg('reader.pdf.pageText', { page: 2 }))).toHaveValue(/茶/);
+				// The texts as a person checks them against the pictures: the shot does not depend on how this runner's
+				// Tesseract version reads the scans.
+				await scans.getByLabel(msg('reader.pdf.pageText', { page: 1 })).fill('你好！\n我在中国学习。');
+				await scans
+					.getByLabel(msg('reader.pdf.pageText', { page: 2 }))
+					.fill('我每天早上喝茶。\n我在中国学习中文。');
 				for (const img of await scans.getByRole('img').all())
 					await img.evaluate((el: HTMLImageElement) => el.decode());
 				await capture(page, t, 'scanned', width);

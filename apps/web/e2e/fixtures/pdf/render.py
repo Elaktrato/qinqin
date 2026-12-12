@@ -70,7 +70,7 @@ def scanned_page(lines, seed):
     scale = 4  # about 290 dpi on A5
     img = Image.new('L', (int(W * scale / 1.0 * 1), int(H * scale)), 246)
     d = ImageDraw.Draw(img)
-    font = ImageFont.truetype(f'{fonts}/NotoSansSC.ttf', 16 * scale)
+    font = ImageFont.truetype(f'{fonts}/NotoSansSC.ttf', 18 * scale)
     font.set_variation_by_axes([500])
     for i, line in enumerate(lines):
         d.text((48 * scale, (64 + i * 32) * scale), line, font=font, fill=20)
@@ -84,7 +84,7 @@ def scanned_page(lines, seed):
 def zh_scanned():
     c = canvas.Canvas(f'{out}/zh-scanned.pdf', pagesize=A5, invariant=1)
     fixed(c)
-    for i, lines in enumerate([['你好！', '我在中国学习。'], ['我喝茶。']]):
+    for i, lines in enumerate([['你好！', '我在中国学习。'], ['我每天早上喝茶。', '我在中国学习中文。']]):
         c.drawImage(scanned_page(lines, i), 0, 0, width=W, height=H)
         c.showPage()
     c.save()
