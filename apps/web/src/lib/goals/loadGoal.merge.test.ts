@@ -1,5 +1,4 @@
 import { StudyDays } from '#lib/time/studyDays.ts';
-import type { MockInstance } from 'vitest';
 import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);

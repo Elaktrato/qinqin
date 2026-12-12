@@ -22,7 +22,6 @@
 		available,
 		banner,
 		providerNames,
-		studyLang,
 		explanationLang,
 		heading
 	}: {

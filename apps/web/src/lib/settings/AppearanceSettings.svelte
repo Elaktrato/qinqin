@@ -35,7 +35,6 @@
 		type Spacing,
 		type TextSpacing
 	} from '#lib/theme/appearance.ts';
-	import { UI_FONT_STACK, latinStack } from '#lib/theme/reading.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { fallbackTheme } from '#lib/theme/fallback.ts';
 	import { type ThemeStore } from '#lib/theme/store.svelte.ts';
@@ -135,10 +134,6 @@
 		standard: 'settings.appearance.contrast.standard',
 		high: 'settings.appearance.contrast.high'
 	};
-	/** Each Latin font's label is set in that font (the device's copy when the server has none). */
-	function latinLabelFont(font: LatinFont): string {
-		return font === 'default' ? UI_FONT_STACK : latinStack(font, packFacesNow);
-	}
 	// The chosen Latin font has no pack on this server: the device's copy, or a similar font, shows.
 	const latinSystemOnly = $derived(draft.latinFont !== 'default' && !packFacesNow.has(`${draft.latinFont}-Latn`));
 	const contrastOn = $derived(highContrast(draft, store.prefersMore));

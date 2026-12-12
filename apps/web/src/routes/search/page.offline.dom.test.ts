@@ -1,11 +1,9 @@
 import 'fake-indexeddb/auto';
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
-import { testContext, type TestContext, workspacesState } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
-import { tick } from 'svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, SearchHit } from '#lib/api/types.ts';
+import type { SearchHit } from '#lib/api/types.ts';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));

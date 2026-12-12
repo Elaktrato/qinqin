@@ -7,16 +7,7 @@ import type { CharRow } from '#lib/api/types.ts';
 import { t } from '#lib/i18n/index.ts';
 import { STAGE_INFO } from '#lib/stages/stages.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
-import {
-	buildSections,
-	dataGap,
-	type CellState,
-	type GroupKey,
-	type GroupOption,
-	type Section,
-	type SchemeLevelMembers,
-	type Stage
-} from './charGroups';
+import { buildSections, dataGap, type CellState, type GroupKey, type Section, type SchemeLevelMembers, type Stage } from './charGroups';
 
 /** The stages in legend order, with their visible names (lib/stages, one scale for words and characters). */
 export { STAGE_INFO };
@@ -85,10 +76,6 @@ export function learnedSummary(learned: number, total: number): string {
 		else percent = String(rounded);
 	}
 	return t('stats.map.learnedSummary', { learned: formatCount(learned), total: formatCount(total), percent });
-}
-
-function primarySubtag(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
 }
 
 /** filterAnnouncement is the live-region text after a filter changes. */

@@ -12,7 +12,7 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	})
 }));
 
-import { REMINDERS_CHANGED, notifyRemindersChanged, startReminders } from './runtime';
+import { REMINDERS_CHANGED, startReminders } from './runtime';
 
 let ctx: TestContext;
 beforeEach(() => {

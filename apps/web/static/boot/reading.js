@@ -18,7 +18,7 @@
 			if (v[P[j][0]] === null) root.style.removeProperty(P[j][0]);
 			else root.style.setProperty(P[j][0], v[P[j][0]]);
 		}
-	} catch (e) {
+	} catch {
 		// Storage blocked or a corrupt value: the app applies the settings once the row loads.
 	}
 })();

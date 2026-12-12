@@ -2,7 +2,6 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { getSchemes } from '#lib/api/schemes.ts';
-	import { languageLabel } from '#lib/languages/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { browseView, pointGlyph, topicsOf } from './browse';

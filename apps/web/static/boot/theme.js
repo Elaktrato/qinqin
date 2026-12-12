@@ -27,7 +27,7 @@
 			var meta = document.querySelector('meta[name="theme-color"]');
 			if (meta && slot.vars['--chrome']) meta.setAttribute('content', slot.vars['--chrome']);
 		}
-	} catch (e) {
+	} catch {
 		// Storage blocked or a corrupt value: the app paints the fallback.
 	}
 })();

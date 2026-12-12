@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { CharRow } from '#lib/api/types.ts';
-import type { CellState } from './charGroups';
 import {
 	FIRST_BATCH,
 	RENDER_BATCH,
@@ -18,10 +17,6 @@ import {
 
 function row(i: number, c: string, extra: Partial<CharRow> = {}): CharRow {
 	return { i, c, ...extra };
-}
-
-function cell(r: CharRow, score = 0): CellState {
-	return { char: r, score, stage: score === 0 ? 'none' : 'new', reviewedCards: 0 };
 }
 
 describe('gridMove', () => {

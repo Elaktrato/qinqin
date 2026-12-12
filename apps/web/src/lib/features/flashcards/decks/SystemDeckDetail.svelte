@@ -13,7 +13,7 @@
 	import { loadRawStudyData } from '#lib/studycore/data.ts';
 	import { pushStudy } from '#lib/studycore/commands/write.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref, type FlashcardsRoute } from '../route';
 	import { addPlanRows, planAddToDeck } from './addToDeck';
 	import { createDecksData } from './decksData.svelte';

@@ -1,5 +1,4 @@
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 

@@ -10,75 +10,18 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock("$app/navigation", () => ({ goto }));
 
 import { rememberSent } from "./recentSent";
-import { gradeItem } from "#lib/features/flashcards/session/grade.ts";
 import type { StudyEvent } from "#lib/events/index.ts";
-import type { Deck, StudyCard } from "./types";
-import {
-  addCard,
-  PartialCardsError,
-  deleteCards,
-  dropSiblingCards,
-  skipKind,
-  unskipKind,
-  moveCards,
-  restoreCards
-} from '#lib/features/flashcards/commands/cards.ts';
-import { createDeck, deleteDeck, saveDeckCardTypes, saveDeckNewOrder, renameDeck } from '#lib/features/flashcards/commands/decks.ts';
-import { loadStudyData, onStudyChange, loadRawStudyData, ALL_WORKSPACES } from './data';
-import {
-  saveParamSet,
-  setActiveSet,
-  deleteParamSet,
-  saveWorkspaceLimits,
-  saveDeckLimits
-} from '#lib/features/flashcards/commands/settings.ts';
-import { pushStudy } from './commands/write';
-import { PartialPushError } from '#lib/sync/push.ts';
-import { studyRowKey } from './plan';
-import {
-  saveVacation,
-  deleteVacation,
-  saveGoals,
-  setKnownMark,
-  setKnownMarks,
-  saveSeenMilestones
-} from './commands/keyed';
-import { GENERAL_DECK_ID } from './types';
-import { cardsInDecks, activeWeights } from './readModel';
-import seenMergeFixture from "../../../../../docs/contracts/milestones/seen-merge.json";
-import { DEFAULT_W, type ParamSet } from "./fsrsParams";
-import { legacyFamily, pageOf, pagedPull, toLegacy } from '#lib/testing/legacyCodec.ts';
-import { STUDY_COLLECTIONS, cardRow, type StudyCollection } from "./rows";
-import * as build from '#lib/testing/study.ts';
+import { moveCards } from '#lib/features/flashcards/commands/cards.ts';
+import { deleteDeck, saveDeckCardTypes, saveDeckNewOrder, renameDeck } from '#lib/features/flashcards/commands/decks.ts';
+import { loadStudyData } from './data';
+import { setActiveSet, deleteParamSet, saveWorkspaceLimits } from '#lib/features/flashcards/commands/settings.ts';
+import { cardsInDecks } from './readModel';
+import { DEFAULT_W } from "./fsrsParams";
+import { pageOf, pagedPull } from '#lib/testing/legacyCodec.ts';
 
 // Every test starts a session of its own: the study cache holds nothing.
 beforeEach(() => newSession(ctx));
-import {
-  WORKSPACE_ID,
-  ULID,
-  fakeStorage,
-  jsonResponse,
-  rawResponse,
-  type KeyedDataRow,
-  pluginRow,
-  deck,
-  card,
-  calls,
-  putBodies,
-  pushBodies,
-  type Written,
-  itemsOf,
-  writes,
-  writtenRows,
-  deletedKeys,
-  pushedRows,
-  pushAnswer,
-  isPush,
-  respondPull,
-  reviewEvent,
-  expectOneStorage,
-  useStudyStoreMocks
-} from "#lib/testing/studyFetch.ts";
+import { WORKSPACE_ID, fakeStorage, jsonResponse, rawResponse, pluginRow, deck, card, calls, pushBodies, writes, pushAnswer, isPush, respondPull, reviewEvent, expectOneStorage, useStudyStoreMocks } from "#lib/testing/studyFetch.ts";
 
 let ctx: TestContext = studyContext();
 beforeEach(() => {

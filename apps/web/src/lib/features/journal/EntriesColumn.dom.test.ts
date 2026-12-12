@@ -25,7 +25,6 @@ function entry(id: string, date: string, title: string): JournalEntry {
 	return { id, date, title, text: '', source: 'typed', createdAt: `${date}T10:00:00Z`, updatedAt: `${date}T10:00:00Z` };
 }
 
-const gate = { enabled: true, hint: null, settingsLink: false };
 
 beforeEach(() => {
 	vi.mocked(listEntries).mockResolvedValue([entry('b', '2026-11-16', '週末'), entry('a', '2026-11-10', 'Dinner')]);

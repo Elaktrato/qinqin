@@ -80,7 +80,7 @@ async function seedMainPages(learner: Learner): Promise<MainIds> {
 const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][] = [
 	[
 		'home, setup, decks and study',
-		({ bookId, entry, verticalBook }, learner) => [
+		(_ids, learner) => [
 			'/',
 			// Setup (#368): step 1 (the language tiles and the app language) and step 4 (the feature switches).
 			'/setup',
@@ -100,7 +100,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 	],
 	[
 		'Read, search and the dictionary',
-		({ bookId, entry, verticalBook }, learner) => [
+		({ bookId, entry, verticalBook }) => [
 			'/reader',
 			`/reader/book/${bookId}/0`,
 			// A saved sentence's link (#280): the reader opened at a word.
@@ -119,7 +119,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 	],
 	[
 		'journal, grammar, notebook and plan',
-		({ bookId, entry, verticalBook }, learner) => [
+		() => [
 			'/journal',
 			'/grammar',
 			'/grammar/review',
@@ -130,7 +130,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 	],
 	[
 		'Community, profiles and the inbox',
-		({ bookId, entry, verticalBook }, learner) => [
+		() => [
 			// The Community place (#356).
 			'/community',
 			'/groups',
@@ -153,7 +153,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 	],
 	[
 		'scripts and practice',
-		({ bookId, entry, verticalBook }, learner) => [
+		() => [
 			'/scripts',
 			'/practice',
 			'/practice/conjugation',
@@ -166,7 +166,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 	],
 	[
 		'Progress, courses and sources',
-		({ bookId, entry, verticalBook }, learner) => [
+		() => [
 			'/stats',
 			'/stats/week',
 			'/stats/goals',
@@ -184,7 +184,7 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 	],
 	[
 		'Settings',
-		({ bookId, entry, verticalBook }, learner) => [
+		() => [
 			'/account/password',
 			...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`),
 			// The theme editor (#311): the preview on top, the controls below.

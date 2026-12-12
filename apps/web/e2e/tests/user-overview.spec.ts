@@ -29,7 +29,7 @@ async function account(server: { url: string }, admin: Api, prefix: string): Pro
 	return { username, id: me.id, api };
 }
 
-test('the administrator sees numbers only; a group admin sees the group activity', async ({ page, browser, baseURL, admin, learner, server }) => {
+test('the administrator sees numbers only; a group admin sees the group activity', async ({ page, browser, admin, learner, server }) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水', reviewedDaysAgo: 0 }]);
 	const name = `Class ${randomBytes(3).toString('hex')}`;
 	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name });

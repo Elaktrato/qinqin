@@ -161,12 +161,6 @@
 		apply({ phone: mode }, t('settings.navLayout.modeSaved', { mode: t(MODE_TEXT[mode].label) }));
 	}
 
-	function positionOf(id: string, list: readonly string[]): { position: number; count: number } {
-		const shown = new Set(visibleIds);
-		const order = list.filter((other) => shown.has(other));
-		return { position: order.indexOf(id) + 1, count: order.length };
-	}
-
 	async function toggle(section: FrameSection, on: boolean): Promise<void> {
 		apply(
 			{ bar: toggleInBar(bar, section.id, on) },

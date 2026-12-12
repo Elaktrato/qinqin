@@ -270,7 +270,7 @@ describe('the lighter popup actions (#102)', () => {
 		mount({ result: { ...result('word'), term: c.term, forms: c.forms, readings: c.readings, senses: c.senses } });
 		await fireEvent.click(await ready(`Add to deck: ${c.term}`));
 		await waitFor(() => expect(addCard).toHaveBeenCalled());
-		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [unknown, number, number, Record<string, unknown>];
+		const [, , , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [unknown, number, number, Record<string, unknown>];
 		expect(opts.written).toBe('の');
 	});
 });

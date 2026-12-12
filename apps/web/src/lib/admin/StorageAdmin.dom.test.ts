@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/storage/storage.json';
 import quotas from '../../../../../docs/contracts/storage/quotas.json';
-import type { OrphansAnswer, QuotasAnswer, StorageAnswer, StorageFilesPage } from '#lib/api/adminStorage.ts';
+import type { StorageAnswer } from '#lib/api/adminStorage.ts';
 
 vi.mock('#lib/api/adminStorage.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/adminStorage.ts')>()),

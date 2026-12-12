@@ -1,5 +1,4 @@
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { pagedPull } from '#lib/testing/legacyCodec.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';

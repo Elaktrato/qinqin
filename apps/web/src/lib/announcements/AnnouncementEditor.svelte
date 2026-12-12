@@ -26,7 +26,6 @@
 		onsubmit: () => void;
 		oncancel?: () => void;
 	} = $props();
-	const uid = $props.id();
 	let problem = $state('');
 
 	function submit(event: SubmitEvent): void {

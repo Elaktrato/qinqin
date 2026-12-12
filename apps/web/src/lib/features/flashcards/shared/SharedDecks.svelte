@@ -12,13 +12,11 @@
 		type SharedPreview
 	} from '#lib/api/sharedDecks.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
-	import { languageLabel } from '#lib/languages/index.ts';
-	import { Button, PageHead, Row, SearchField, SectionHeading, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
+	import { PageHead, Row, SearchField, SectionHeading, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { flashcardsHref } from '../route';
 	import { LIMITS, parseDeckFile } from './deckFile';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';
-	import { licenceLabel } from './sharedView';
 	import { formatRating, SORTS } from './feedback';
 
 	const session = useSession();

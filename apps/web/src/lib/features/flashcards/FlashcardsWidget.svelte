@@ -23,7 +23,7 @@
 	import { activeWeights } from '#lib/studycore/readModel.ts';
 	import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
-	import type { Deck, PracticeEvent, ReviewEvent, ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
+	import type { Deck, PracticeEvent, ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
 	import { WidgetLoad, heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';

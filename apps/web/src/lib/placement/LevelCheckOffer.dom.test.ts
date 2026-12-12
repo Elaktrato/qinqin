@@ -15,7 +15,6 @@ import LevelCheckOffer from './LevelCheckOffer.svelte';
 
 const cards = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `c${i}` }) as never);
 
-const DAY = 86_400_000;
 const ZH1 = { id: 1, language: 'zh', name: 'zh' } as never;
 const ZH2 = { id: 2, language: 'zh', name: 'zh 2' } as never;
 const JA = { id: 3, language: 'ja', name: 'ja' } as never;

@@ -34,7 +34,7 @@
 		onDone: (result: CardResult) => void;
 	}
 
-	let { item, entry, sentence, tier, seed, language, done, onDone }: Props = $props();
+	let { entry, sentence, tier, seed, language, done, onDone }: Props = $props();
 	const roman = useRomanisation();
 
 	// The order the learner must rebuild; the board owns tiles and checking.

@@ -23,7 +23,7 @@
 	import Avatar from '#lib/frame/Avatar.svelte';
 	import ReportDialog from '#lib/safety/ReportDialog.svelte';
 	import { Button, CommentRow, ConfirmSheet, Field, SectionHeading, StarRating } from '#lib/ui/index.ts';
-	import { cleanComment, COMMENT_MAX, formatRating, STARS } from './feedback';
+	import { cleanComment, COMMENT_MAX, formatRating } from './feedback';
 
 	let {
 		deckId,

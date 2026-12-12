@@ -47,7 +47,7 @@
 		audio?: CardAudio;
 	}
 
-	let { item, entry, done, onDone, audio }: Props = $props();
+	let { entry, done, onDone, audio }: Props = $props();
 
 	// The workspace's script (a zh-Hant workspace shows traditional forms), else the entry's language.
 	const textLang = $derived(studyLang(session.workspaces.current?.language ?? entry.language));

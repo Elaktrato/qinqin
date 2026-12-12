@@ -22,7 +22,7 @@
 	import { addEntries, loadPage, type PageData } from '#lib/lookups/pageData.ts';
 	import { clearHistory, removeFromHistory, saveLookupCfg } from '#lib/lookups/store.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
-	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import {
 		ActionPair,
 		Button,

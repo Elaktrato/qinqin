@@ -44,7 +44,6 @@ beforeEach(() => {
 
 const verbs: Deck = { id: 'd1', name: 'Verbs', createdAt: '2026-01-01T00:00:00.000Z' };
 const nouns: Deck = { id: 'd2', name: 'Nouns', createdAt: '2026-01-02T00:00:00.000Z' };
-const WORDS = ['好', '喜欢', '你'];
 
 function vocab(n: number, written: string, extra: Partial<StudyCard> = {}): StudyCard {
 	return {

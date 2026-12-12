@@ -60,7 +60,7 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 		const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 		await admin.post('/api/auth/register', { username, password });
 		const res = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
-		const { token } = (await res.json()) as { token: string };
+		expect(res.ok).toBe(true);
 		const ctx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, username, password) });
 		const other = await ctx.newPage();
 		await other.goto('/announcements');

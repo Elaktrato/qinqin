@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));

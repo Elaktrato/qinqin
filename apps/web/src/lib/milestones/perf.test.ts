@@ -6,7 +6,7 @@ import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
 import { EventLog } from '#lib/events/index.ts';
-import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({

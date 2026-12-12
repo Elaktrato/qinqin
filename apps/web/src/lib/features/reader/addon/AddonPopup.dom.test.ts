@@ -75,7 +75,7 @@ describe('AddonPopup', () => {
 	});
 
 	it('the switch turns lookups off and says so; the workspace select stores the choice', async () => {
-		const { state, view } = await show({ settings: SET_UP });
+		const { state } = await show({ settings: SET_UP });
 		const toggle = (await screen.findByRole('switch')) as HTMLInputElement;
 		await fireEvent.click(toggle);
 		expect(state.enabled).toBe(false);

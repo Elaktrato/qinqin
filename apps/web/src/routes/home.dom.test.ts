@@ -1,7 +1,5 @@
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
-const SHARED_DAY = studyDayOf([]);
 import { EventLog } from '#lib/events/index.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';

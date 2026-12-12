@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/admin-users.json';
-import errors from '../../../../../docs/contracts/auth/errors.json';
 import type { AdminUserDto } from '#lib/api/adminUsers.ts';
 import { hasSecondStep, resetLines, resetNotice } from './mfaResetView';
 

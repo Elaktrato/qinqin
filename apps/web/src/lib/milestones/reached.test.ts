@@ -6,7 +6,7 @@ import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 import { studyDay } from '#lib/time/studyDay.ts';
 import { readSeconds } from '#lib/stats/readingTime.ts';
-import { FAMILIES, enabledFamilies, milestoneId, type MilestoneFamily, type ThresholdFamily } from './catalogue';
+import { FAMILIES, enabledFamilies, milestoneId, type ThresholdFamily } from './catalogue';
 import { journalEntryId, reachedFromLog, reachedStats, type LogInputs, type Reached } from './reached';
 import { asFixture, decodeCase, expectedOf, type ReachedCase } from './testing/reachedCase';
 import * as build from '#lib/testing/study.ts';

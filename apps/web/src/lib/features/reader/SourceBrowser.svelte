@@ -2,7 +2,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import Msg from '#lib/ui/Msg.svelte';
-	import { onMount, tick } from 'svelte';
+	import { onMount } from 'svelte';
 	import { ApiError } from '#lib/api/client.ts';
 	import {
 		SOURCE_SEARCH_LIMIT,

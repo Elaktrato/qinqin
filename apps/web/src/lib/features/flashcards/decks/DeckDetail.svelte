@@ -227,11 +227,6 @@
 		await focusRow(index);
 	}
 
-	function act(write: (ws: number) => Promise<void>): Promise<void> {
-		const ws = shownWorkspace();
-		return ws === null ? Promise.resolve() : write(ws);
-	}
-
 	/** suspend or unsuspend the chosen words (#302); undoable from the toast like a move. */
 	async function setSuspended(suspend: boolean): Promise<void> {
 		const ws = shownWorkspace();

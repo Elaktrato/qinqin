@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { studyContext, type TestContext } from '#lib/testing/context.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StudyCard } from '#lib/studycore/types.ts';
 
