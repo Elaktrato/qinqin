@@ -10,14 +10,22 @@ shares are on [Upload limits](Admin-upload-limits).
 |---|---|---|---|---|
 | Your own text | **Paste**, a **file** or a **web address**: plain text (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (`.srt`, `.vtt`, `.ass`), an epub, or a web page (HTML) | 20 MiB per paste, file or page; must hold Chinese or Japanese text in the workspace language; one web fetch at a time per person | Reader → **Add your own text** (tabs Paste, File, Web address); `POST /api/library/import` | below |
 | An epub book | `.epub` (a zip) | 20 MiB; the zip at most 2,000 files, 50 MiB per file, 200 MiB unpacked | Reader → **Add an epub**; `POST /api/library/upload` | [Reader](Reader#importing-books) |
+| A PDF | `.pdf`, with a text layer or scanned (pictures of text) | 20 MiB, 2,000 pages, read on your device within 2 minutes; scanned pages are read one by one with text recognition, each a read of your hourly limit; only the pages' text goes to the server and counts towards your storage | Reader → **Add your own text** → File; `POST /api/library/import` (kind `pdf`) | [Reader](Reader#a-pdf) |
 | Aozora Bunko and Project Gutenberg | public-domain works, fetched by the server | one work per request, from an allow-list of hosts; not behind a mandatory outbound proxy | Reader → **Browse graded readers and public-domain texts** (`/reader/sources`); `POST /api/library/sources/{source}/import` | [Reader](Reader#importing-books) |
 | Graded readers | short texts written for qinqin (≈ HSK 1–4, ≈ N5–N3), built into the server | none | the same page, tab **Graded readers** | [Reader](Reader#importing-books) |
+
+**A PDF** (`docs/contracts/library/pdf.json`): the File tab takes a `.pdf` too, but the PDF never goes to the server.
+The device reads it with pdf.js in a worker (no PDF script or form runs, no font is fetched, at most 20 MiB and 2,000
+pages and 2 minutes), one chapter per page; pages that are pictures of text (a scan) can be read with the server's
+text recognition or your AI, page by page, each beside its picture so you can correct it. Only the pages' text is sent
+(as JSON, previewed like any import), and the PDF is kept on that device only, to show a chapter's page. Details:
+[Reader](Reader#a-pdf).
 
 **Your own text** (`docs/contracts/library/`, [source](https://github.com/Elaktrato/qinqin/tree/main/docs/contracts/library)):
 the import shows a preview first (title, detected language, format, encoding, length and the first chapters) and
 stores the book only when you confirm. The format comes from the file name's extension, else from the content
 (a zip is an epub, `WEBVTT` is WebVTT, `[Script Info]` is ASS, a numbered timing block is SRT, anything else is
-text); a picture, a PDF or other binary content is refused. A text is split into chapters at heading lines such as
+text); a picture or other binary content is refused. A PDF chosen there is read on the device instead (next paragraph). A text is split into chapters at heading lines such as
 第一章; subtitles become chapters of ten minutes, one paragraph per cue. A web page is fetched by the server through its
 network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows
 them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)). Uploading your
