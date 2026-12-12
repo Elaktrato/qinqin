@@ -55,6 +55,13 @@ Everything below is the same web app; the app only lends it the phone's parts. I
 - **Screen stays on** while a study session runs, and may sleep again at the end of the session or when you leave it.
 - **Vibration on grading** (Settings → Study → More study options → Feedback, on by default, per workspace): a short buzz for a grade, a longer one for "Again". Also in phone browsers that support it.
 
+### Home-screen widget and shortcuts
+
+- **Widget.** Long-press the home screen, Widgets, qinqin, **Cards due**. It shows the current workspace's cards due now, the new cards left today and your streak, with the time they were counted; tap it to open the study sheet. **Look up** opens Search with the keyboard up, **Add a word** opens Search to find the word you want to add (add it from its page). It can be resized: a low or narrow widget shows the numbers only. Day and Night follow the phone.
+- **Where the numbers come from.** The app hands them to the widget whenever it runs: when it opens, after a study session, after a sync, when it comes back to the front and when you switch workspace. The widget itself never contacts your server, so it works offline and over http, and nothing but these numbers, the workspace's name and two times is kept for it on the phone. When your next learner day starts (midnight in the time zone of Settings → Study), the widget says **Open to update** instead of yesterday's numbers; open the app to count again.
+- **Signing out** clears the widget, and so does **Change server**; switching workspace shows the new workspace's numbers.
+- **App shortcuts.** Long-press the qinqin icon: **Study**, **Look up**, **Add a word** and **Change server**.
+
 ## Offline
 
 Offline start, study, the kept dictionaries and adding cards work as in the browser, through the web app's own service worker and database ([Install and offline](Install-and-offline)): the same decks, queue and outbox, the same limits. With a dictionary kept on the phone, search, a word's page and the Reader's lookup work in airplane mode, and so does **Look up in qinqin** from another app (it opens the offline search). That needs **https** (or `localhost`): over plain http on a home network a browser does not allow a service worker, and neither does the app, so without a connection to the server it shows its first screen with **Try again** instead of your decks. The first screen and that **Try again** screen say so for an `http://` address ("Offline use needs https…"), and so does Settings → About and licences. Use an https address if you want offline use. The very first start needs the server too: nothing is saved yet.
@@ -88,5 +95,6 @@ Before a build with a new toolchain (Capacitor, the Android Gradle Plugin, Gradl
 7. Saving a file (an export) and opening it again.
 8. The back gesture: back inside the app, and out of it from the first page.
 9. Light and dark: the page and the system bars follow the theme.
+10. The home-screen widget: place it, study a few cards, go home: the counts changed; after midnight it says **Open to update**; its buttons and the icon's shortcuts open Study and Search.
 
-The emulator workflow (`android-emulator.yml`) covers the offline start, a study session and the offline dictionary path; this list is what only a phone shows. Building from source: [Development](Development#android-app).
+The emulator workflow (`android-emulator.yml`) covers the offline start, a study session, the offline dictionary path and the widget's counts before and after a session (through the app; its picture on the launcher is a best-effort screenshot); this list is what only a phone shows. Building from source: [Development](Development#android-app).

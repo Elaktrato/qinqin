@@ -4,4 +4,10 @@
     <color name="qq_chrome">#ffffff</color>
     <!-- The launcher icon's blue (apps/web/static/icons/maskable-512.png). -->
     <color name="ic_launcher_background">#0b6bcb</color>
+    <!-- The home-screen widget (#468): qinqin Day's panel, text, muted text and accent (fallback.ts). -->
+    <color name="widget_background">#ffffff</color>
+    <color name="widget_text">#201533</color>
+    <color name="widget_muted">#4b4d73</color>
+    <color name="widget_accent">#0077b3</color>
+    <color name="widget_ripple">#260077b3</color>
 </resources>

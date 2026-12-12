@@ -143,6 +143,7 @@
 	"search.section.charactersList": "文字",
 	"search.section.words": "単語（{count}）",
 	"search.section.wordsList": "単語",
+	"search.start.add": "単語を検索して、そのページからデッキに追加できます。",
 	"search.strip.more": "+{count}",
 	"search.strip.yoursFirst": "学習中の文字を優先",
 	"search.tabs.all": "すべて",

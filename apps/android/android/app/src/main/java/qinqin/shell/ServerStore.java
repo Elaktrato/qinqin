@@ -45,11 +45,13 @@ final class ServerStore {
 
     /**
      * "Change server": forgets the address AND everything the old account armed (scheduled reminders, shown
-     * notifications). Otherwise they survive in SharedPreferences, are re-armed on boot, and a tap opens /study
+     * notifications, the home-screen widget's counts). Otherwise they survive in SharedPreferences, are re-armed on boot, and a tap opens /study
      * on the NEW server. Every path that drops the server goes through here.
      */
     static void forget(Context c) {
         Reminders.clearEverything(c);
+        // The home-screen widget's counts are the old account's too (#468).
+        WidgetRender.clear(c);
         clear(c);
     }
 
