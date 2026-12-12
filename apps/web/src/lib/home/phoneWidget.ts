@@ -195,9 +195,12 @@ export function startPhoneWidget(
 		}, wait);
 	}
 
-	const offStudy = onStudyChange(session.study, (changed) => {
-		if (touches(changed, deps.workspace()?.id ?? null)) request();
-	});
+	// A session's grades are events (the event log), other writes and sync rounds study rows (the study cache).
+	const changed = (workspaceId: number): void => {
+		if (touches(workspaceId, deps.workspace()?.id ?? null)) request();
+	};
+	const offLog = session.events.onChange(changed);
+	const offStudy = onStudyChange(session.study, changed);
 	const offDay = onContextStale(session.zone, request);
 	const onVisible = (): void => {
 		if (deps.document?.visibilityState === 'visible') request();
@@ -210,6 +213,7 @@ export function startPhoneWidget(
 		stopped = true;
 		if (timer !== null) deps.timers.clear(timer);
 		timer = null;
+		offLog();
 		offStudy();
 		offDay();
 		deps.document?.removeEventListener('visibilitychange', onVisible);

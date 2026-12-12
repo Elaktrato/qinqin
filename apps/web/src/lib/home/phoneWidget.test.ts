@@ -24,6 +24,7 @@ vi.mock('#lib/studycore/currentContext.ts', async (importOriginal) => ({
 }));
 
 import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { EventLog } from '#lib/events/index.ts';
 import {
 	DEBOUNCE_MS,
 	MAX_COUNT,
@@ -109,11 +110,18 @@ describe('computePhoneWidget', () => {
 
 describe('startPhoneWidget', () => {
 	let ctx: TestContext;
+	const logListeners: ((ws: number) => void)[] = [];
 	beforeEach(() => {
 		studyListeners.length = 0;
 		dayListeners.length = 0;
+		logListeners.length = 0;
+		vi.spyOn(EventLog.prototype, 'onChange').mockImplementation(((l: (ws: number) => void) => {
+			logListeners.push(l);
+			return () => logListeners.splice(logListeners.indexOf(l), 1);
+		}) as never);
 		ctx = studyContext();
 	});
+	afterEach(() => vi.restoreAllMocks());
 
 	function setup(opts: { available?: boolean; workspace?: Workspace | null } = {}) {
 		const timers = manualTimers();
@@ -165,6 +173,17 @@ describe('startPhoneWidget', () => {
 		await s.settle();
 		expect(s.port.set).toHaveBeenCalledTimes(2);
 		expect(s.port.set.mock.calls[1][0]).toMatchObject({ due: 2 });
+	});
+
+	it('sends again after a review is posted (a session’s grades go to the event log)', async () => {
+		const s = setup();
+		await s.settle();
+		for (const l of logListeners) l(1);
+		for (const l of logListeners) l(7);
+		await s.settle();
+		expect(s.port.set).toHaveBeenCalledTimes(2);
+		newSession(ctx, 'signOut');
+		expect(logListeners).toHaveLength(0);
 	});
 
 	it('ignores a study change of another workspace', async () => {

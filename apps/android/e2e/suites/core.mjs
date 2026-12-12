@@ -233,23 +233,19 @@ export async function run(ctx) {
 		}
 	);
 
-	await rec.step(
-		'widget: the shell’s rule (a day that is over is stale, bad counts refused), then counts again',
-		async () => {
-			const r = await shellRule(ctx.cdp);
-			if (r.stale.state !== 'stale' || r.refused === null || r.after.state !== 'stale')
-				throw new Error(JSON.stringify(r));
-			// Back in the front, the web app sends the counts again.
-			await ctx.cdp.eval("document.dispatchEvent(new Event('visibilitychange'))");
-			const again = await widgetWhen(
-				ctx.cdp,
-				'sent again',
-				(w) => w.state === 'fresh' && w.counts?.workspace === 'Japanese' && w.counts.streak === 1
-			);
-			num.widgetRule = { ...r, again };
-			return num.widgetRule;
-		}
-	);
+	await rec.step('widget: the shell’s rule (a day that is over is stale), then the counts again', async () => {
+		const r = await shellRule(ctx.cdp);
+		if (r.stale.state !== 'stale' || r.stale.counts?.workspace !== 'e2e') throw new Error(JSON.stringify(r));
+		// Back in the front, the web app sends the counts again.
+		await ctx.cdp.eval("document.dispatchEvent(new Event('visibilitychange'))");
+		const again = await widgetWhen(
+			ctx.cdp,
+			'sent again',
+			(w) => w.state === 'fresh' && w.counts?.workspace === 'Japanese' && w.counts.streak === 1
+		);
+		num.widgetRule = { ...r, again };
+		return num.widgetRule;
+	});
 
 	await rec.step(
 		'widget and app shortcuts: Look up and Add a word open Search focused, Study the study sheet',
