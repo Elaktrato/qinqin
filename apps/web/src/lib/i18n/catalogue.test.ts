@@ -85,6 +85,12 @@ describe.each(languages)('messages/%s.json', (lang) => {
 		expect(Object.keys(catalogue).filter((k) => (retired.keys as string[]).includes(k))).toEqual([]);
 	});
 
+	// #540 (the owner's decision): a learner never reads the server secret's name. Only the Server admin pages
+	// (admin.*) name QINQIN_SECRET; every other message says the server is not set up and to ask its administrator.
+	it('names the server secret only on the admin pages', () => {
+		expect(Object.keys(catalogue).filter((k) => !k.startsWith('admin.') && catalogue[k].includes('QINQIN_SECRET'))).toEqual([]);
+	});
+
 	it.runIf(lang !== 'en')('matches en: keys, arguments, tags, plural categories', () => {
 		expect(parityProblems(lang, catalogue, en)).toEqual([]);
 	});

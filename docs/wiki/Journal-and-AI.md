@@ -74,7 +74,7 @@ There is no automatic fallback between the two. The transcription is a draft: ch
 
 ## Setting up a provider
 
-1. An administrator must have set `QINQIN_SECRET` (see [Server secret](#server-secret)). Without it Settings → AI says "AI features are off on this server", and the rest of the app works.
+1. An administrator must have set `QINQIN_SECRET` (see [Server secret](#server-secret)). Without it Settings → AI says that AI features are off because the server is not set up for them, and the rest of the app works.
 2. Open **Settings → AI** and **Add a provider**: pick one, enter your API key (**Get a key from <provider>** links to its page), optionally a model, and save. The key is checked with the provider (one call counts toward your hourly limit), stored encrypted, and the first stored key becomes **Active**. Only the last four characters are shown afterwards ("key …abcd").
 3. You can store one key per provider, **Make active** another, **Change model**, **Test key** and **Remove** a key. You may type any model id; the list only suggests. The defaults are the providers' flagship models, which are also the most expensive: choose a cheaper model if cost matters.
 
