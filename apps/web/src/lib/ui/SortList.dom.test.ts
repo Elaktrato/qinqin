@@ -59,6 +59,16 @@ describe('SortList', () => {
 		expect(container.querySelector('.grip')).toBeNull();
 	});
 
+	it('keepSlot: a lone row keeps the controls’ space as an empty, hidden slot', () => {
+		const { container } = render(SortList, {
+			props: { items: [items[0]], key: (i: { id: number }) => i.id, name: (i: { name: string }) => i.name, label: 'Workspaces', onmove: () => {}, row, keepSlot: true } as never
+		});
+		const slot = container.querySelector('li > .controls');
+		expect(slot?.getAttribute('aria-hidden')).toBe('true');
+		expect(slot?.childElementCount).toBe(0);
+		expect(screen.queryByRole('button')).toBeNull();
+	});
+
 	it('the grip is hidden from assistive tech (the buttons do the same)', () => {
 		const { container } = mount(() => {});
 		for (const grip of container.querySelectorAll('.grip')) expect(grip.getAttribute('aria-hidden')).toBe('true');
