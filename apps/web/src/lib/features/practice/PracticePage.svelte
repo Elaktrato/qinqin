@@ -101,10 +101,15 @@
 		const kept = await session.outbox.recordEvent(answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade, Date.now(), answer.extra));
 		return kept !== null;
 	}
+
+	// The part of the document title before "Practice": the translation exercises, else the round's title.
+	const viewTitle = $derived(
+		translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? '' : roundTitle
+	);
 </script>
 
 <svelte:head>
-	<title>{pageTitle(translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? '' : roundTitle, t('practice.title'))}</title>
+	<title>{pageTitle(viewTitle, t('practice.title'))}</title>
 </svelte:head>
 
 <div class="page-body practice">
