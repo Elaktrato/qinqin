@@ -20,7 +20,7 @@ replacement for the checks below.
 ```sh
 make format       # Prettier on the web app, the add-on and the Android shell
 make test         # script tests, web, Android and font pack tests, go test
-make test-race    # go test with the race detector (CI runs this one)
+make test-race    # go test with the race detector (CI runs it nightly)
 make lint         # seed archives, lint-web (type checks, ESLint, Prettier check) and lint-go (go vet, gofmt, golangci-lint)
 make docs-check   # sources, generated API pages, the schema page, the repository guard tests
 make build        # the web app and the browser add-on
