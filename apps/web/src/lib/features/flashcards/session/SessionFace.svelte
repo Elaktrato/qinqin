@@ -171,7 +171,10 @@
 		{@const starter = hints.starterOf(current)}
 		{@const done = ctl.shownDone}
 		{@const onCardDone = ctl.viewing === null ? ctl.onCardShown : ctl.noop}
-		{#key ctl.viewing === null ? ctl.index : `back:${ctl.backAt}`}
+		<!-- Keyed on the card shown, not the queue position: the index moves on before the next card is resolved, and a
+			 prepared card (#486) replaces the previous one without a gap, so an index key would keep the previous card's
+			 instance (a writing pad with the previous character). -->
+		{#key ctl.viewing === null ? current : `back:${ctl.backAt}`}
 			<HintScope plan={hints.hintPlanOf(current)} locked={done} bind:hints={cardHints}>
 				<SessionCard {ctl} {current} {starter} {done} {onCardDone} />
 			</HintScope>
