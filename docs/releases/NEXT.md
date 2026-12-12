@@ -46,6 +46,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its connector lines intact, and the page keeps its width on a desktop and a phone.
 - **Writing cards write the card's own character.** In a study session the writing pad no longer asks for the
   previous card's character when the next card had been prepared ahead (a regression from v0.12.0's faster card change).
+- **Learners no longer see the server secret's name (#540).** Messages that a learner can see (Account →
+  Two-factor, Settings → AI, the web push and authenticator errors) no longer name `QINQIN_SECRET`. They say the
+  server is not set up for the feature and to ask the administrator. Server admin pages, the server log and
+  `qinqin secret` still name it; Server admin → Health says whether it is missing or invalid.
 
 ## Dependencies
 

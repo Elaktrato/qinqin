@@ -138,7 +138,7 @@ func (s *studyAPI) handleGetVAPIDKey(w http.ResponseWriter, r *http.Request) {
 }
 
 func writePushUnavailable(w http.ResponseWriter) {
-	writeError(w, http.StatusServiceUnavailable, "push_unavailable", "Web push is not available on this server (QINQIN_SECRET is missing or invalid).")
+	writeError(w, http.StatusServiceUnavailable, "push_unavailable", "Web push is not set up on this server. Ask your administrator.")
 }
 
 func (s *studyAPI) handleListSubscriptions(w http.ResponseWriter, r *http.Request) {

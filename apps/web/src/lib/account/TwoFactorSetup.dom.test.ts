@@ -94,7 +94,7 @@ describe('forced enrolment with an authenticator app', () => {
 	it('hides the secret and says why when the server has no usable secret', async () => {
 		render(TwoFactorSetup, { props: { options: options({ totpAvailable: false }), forced: true, onfinished: vi.fn() }, context: ctx.context });
 		expect(screen.queryByRole('button', { name: /^Authenticator app/ })).toBeNull();
-		expect(screen.getByText(/need QINQIN_SECRET/)).toBeTruthy();
+		expect(screen.getByText(/Authenticator apps are not set up on this server/)).toBeTruthy();
 	});
 
 	it('hides email codes without mail', async () => {

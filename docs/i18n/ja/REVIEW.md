@@ -1,5 +1,16 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Learner messages without the server secret's name (2026-12-12, #540)
+4 changed keys, after the owner decided that learners should not read `QINQIN_SECRET`: each now says the server is not
+set up and ends with 「管理者に問い合わせてください。」 (as `account.mfa.totpUnavailable` already did). **Drafted with
+the change; not reviewed yet (no agent or person).** The admin pages (`admin.*`) keep the name.
+- `account.mfa.totpUnavailable` 「このサーバーでは、認証アプリを使うための設定がされていません。管理者に問い合わせてください。」
+- `apiError.secretUnavailable` 「この操作に必要な設定がサーバーでされていません。管理者に問い合わせてください。」
+- `settings.ai.banner.noSecret` 「このサーバーではAI機能はオフです。AI機能を使うための設定がされていません。管理者に問い合わせてください。」
+  (the first sentence kept as it was).
+- `settings.ai.banner.invalidSecret` 「サーバーの設定に問題があるため、AI機能はオフです。管理者に問い合わせてください。」 (the
+  old text named the variable and its format).
+
 ## Settings: the journal link without its arrow, Features without a second title (2026-12-09)
 No new key and no new wording, so no reviewer run. `settings.ai.journalLink` lost its trailing `→` in every catalogue
 (now 「日記の設定（添削への要望、解説の言語）」): the row is a link row whose chevron already says it opens a page. Removed from every

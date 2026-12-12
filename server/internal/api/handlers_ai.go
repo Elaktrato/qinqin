@@ -45,11 +45,11 @@ func errInvalidEndpoint(why string) error { return &apiError{"invalid_endpoint",
 func errAIDisabled(reason string) error {
 	switch reason {
 	case "invalid_secret":
-		return &apiError{"ai_disabled", "QINQIN_SECRET is set but is not 32 bytes of base64."}
+		return &apiError{"ai_disabled", "AI is off because of a problem with the server's setup. Ask your administrator."}
 	case "no_provider":
 		return &apiError{"ai_disabled", "The AI provider is not configured on the server."}
 	}
-	return &apiError{"ai_disabled", "Set QINQIN_SECRET on the server to store an API key."}
+	return &apiError{"ai_disabled", "AI is not set up on this server. Ask your administrator."}
 }
 
 // aiMessages are the user-facing texts per code.
@@ -65,7 +65,7 @@ var aiMessages = map[string]string{
 	"bad_request":       "The provider refused the request.",
 	"in_flight":         "Another AI request is still running.",
 	"no_key":            "Add an API key in Settings → AI first.",
-	"key_undecryptable": "Your key was stored with a different QINQIN_SECRET. Enter it again.",
+	"key_undecryptable": "Your key can no longer be read. Enter it again.",
 	"no_selection":      "Choose which provider to use in Settings → AI.",
 	"unknown_provider":  "That provider does not exist.",
 	"provider_disabled": "This provider is turned off by the server.",
