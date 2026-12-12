@@ -39,7 +39,7 @@
 	} from './editorLogic';
 	import { pollForReview } from './reviewPoll';
 	import { journalHref, newEntryHref } from './route';
-	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import {
 		deleteEntry,
 		getEntry,
@@ -477,14 +477,7 @@
 
 	onMount(() => {
 		void loadProviderNames(session.caches.providerNames).then((m) => (providerNames = m));
-		if (typeof matchMedia !== 'function') return;
-		const mq = matchMedia(PHONE_MEDIA_QUERY);
-		phone = mq.matches;
-		const change = (event: MediaQueryListEvent): void => {
-			phone = event.matches;
-		};
-		mq.addEventListener?.('change', change);
-		return () => mq.removeEventListener?.('change', change);
+		return followPhoneFrame((matches) => (phone = matches));
 	});
 </script>
 

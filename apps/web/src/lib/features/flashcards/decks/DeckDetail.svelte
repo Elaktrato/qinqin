@@ -6,12 +6,11 @@
 	// card browser link, and Rename and Delete deck (a confirm sheet) close the page.
 	import { withStudy } from '#lib/studycore/data.ts';
 	import { readingBeside } from '#lib/entry/displayForm.ts';
-	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { onDestroy, tick, untrack } from 'svelte';
 	import { loadEntryBases } from '#lib/api/entryBases.ts';
 	import type { EntryBase } from '#lib/api/types.ts';
-	import type { Deck } from '#lib/studycore/types.ts';
 	import { createCardActions, type CardActionsState } from './cardActions';
 	import { saveConfig } from '../session/session';
 	import { here } from '#lib/routing/here.ts';
@@ -25,7 +24,6 @@
 		unskipKind,
 		unsuspendCards
 	} from '../commands/cards';
-	import { isSuspended } from '#lib/studycore/suspend.ts';
 	import { CARD_KINDS, type StudyCardKind, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref } from '../route';
@@ -46,15 +44,25 @@
 	import { limitsLeftToday } from './DeckLimitsSlot';
 	import { deckSessionConfig, loadedSetup, sessionKinds } from './studyStart';
 	import { ActionBar, Button, ConfirmSheet, Field, IconButton, PageHead, RadioList, Row, SearchField, Select, Sheet, Skeleton, StageMark, StateNote, Tabs } from '#lib/ui/index.ts';
-	import { formatRelativeFrom } from '#lib/i18n/format.ts';
 	import { deleteDeck, renameDeck } from '../commands/decks';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import DeckStatsPanel from './DeckStatsPanel.svelte';
 	import ExportDialog from '../browse/ExportDialog.svelte';
-	import { buildRows, cardFacts, rowBaseOf } from '../browse/browseRows';
-	import { buriedNow } from '../session/siblings';
 	import { useSession } from '#lib/context/context.ts';
 	import PublishDeckDialog from '../shared/PublishDeckDialog.svelte';
+	import { deckChoices, kindLabel } from '../browse/browseView';
+	import {
+		deckEntryIds,
+		deckExportRows,
+		deckOf,
+		deckTabs,
+		dueText,
+		hasActiveCard,
+		kindCount,
+		tabQuery,
+		toggleNum,
+		type DeckTab
+	} from './deckView';
 	const session = useSession();
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const roman = useRomanisation();
@@ -73,38 +81,14 @@
 	// A new learner day (or zone) changes what is due and on vacation.
 	$effect(() => onContextStale(session.zone, () => void store.load(workspaceId)));
 
-	const KIND_KEYS: Record<StudyCardKind, MessageKey> = {
-		vocab: 'study.cardType.vocab',
-		sentence: 'study.cardType.sentence',
-		writing: 'study.cardType.writing',
-		tone: 'study.cardType.tone',
-		reverse: 'study.cardType.reverse',
-		cloze: 'study.cardType.cloze',
-		read: 'study.cardType.read',
-		listening: 'study.cardType.listening',
-		dictation: 'study.cardType.dictation',
-		speaking: 'study.cardType.speaking'
-	};
-
 	const data = $derived(store.data);
-	const deck = $derived(
-		data === null
-			? null
-			: deckId === GENERAL_DECK_ID
-				? ({ id: GENERAL_DECK_ID, name: t('flashcards.deck.general') } as Deck)
-				: (data.decks.find((d) => d.id === deckId) ?? null)
-	);
+	const deck = $derived(data === null ? null : deckOf(data, deckId));
 
 	// ---- entry bases: visible rows first, then the rest ------------------------------------------
 	let bases = $state.raw<ReadonlyMap<number, EntryBase>>(new Map());
 	let basesFailed = $state(false);
 	let basesSeq = 0;
-	const entryIds = $derived.by(() => {
-		if (data === null) return [] as number[];
-		const ids = new Set<number>();
-		for (const card of data.cards) if (card.deckIds.includes(deckId)) ids.add(card.entryId);
-		return [...ids].sort((a, b) => a - b);
-	});
+	const entryIds = $derived(data === null ? [] : deckEntryIds(data.cards, deckId));
 
 	async function loadBases(ids: number[]): Promise<void> {
 		const mine = ++basesSeq;
@@ -133,8 +117,7 @@
 	let text = $state('');
 	let applied = $state('');
 	let searchTimer: ReturnType<typeof setTimeout> | undefined;
-	type Tab = 'all' | 'due' | 'new' | 'suspended';
-	let tab = $state<Tab>('all');
+	let tab = $state<DeckTab>('all');
 	let kind = $state<StudyCardKind | 'all'>('all');
 	let sort = $state<RowQuery['sort']>('added');
 	let pages = $state(1);
@@ -146,20 +129,8 @@
 		searchTimer = setTimeout(() => (applied = value), 150);
 	});
 
-	const query = $derived<RowQuery>({
-		text: applied,
-		state: tab === 'new' ? 'new' : 'all',
-		kind,
-		dueNow: tab === 'due',
-		sort,
-		suspended: tab === 'suspended'
-	});
-	const tabs = $derived<{ id: Tab; label: string }[]>([
-		{ id: 'all', label: t('flashcards.deck.tab.all') },
-		{ id: 'due', label: t('flashcards.deck.tab.due') },
-		{ id: 'new', label: t('flashcards.deck.tab.new') },
-		{ id: 'suspended', label: t('flashcards.deck.tab.suspended') }
-	]);
+	const query = $derived(tabQuery(applied, tab, kind, sort));
+	const tabs = $derived(deckTabs());
 	const filtered = $derived(filterRows(rows, query, data?.now ?? new Date()));
 	// A new query starts at the first page again.
 	$effect(() => {
@@ -169,24 +140,13 @@
 	const shown = $derived(filtered.slice(0, visibleCount(filtered.length, pages)));
 	const remaining = $derived(filtered.length - shown.length);
 
-	const leftText = $derived(
-		data === null || limitsLeftToday === null
-			? null
-			: deckLeftText(
-					limitsLeftToday(deckId, data, sessionKinds(session.setups.of(data.workspaceId).setup, [deckId], data.deckSettings, session.workspaces.current?.language ?? ''))
-				)
+	// The kinds a session of this deck studies, from the saved setup and the deck's settings.
+	const deckKinds = $derived(
+		data === null ? [] : sessionKinds(session.setups.of(data.workspaceId).setup, [deckId], data.deckSettings, session.workspaces.current?.language ?? '')
 	);
+	const leftText = $derived(data === null || limitsLeftToday === null ? null : deckLeftText(limitsLeftToday(deckId, data, deckKinds)));
 
-	const numbers = $derived(
-		data === null || deck === null
-			? null
-			: deckNumbers({
-					...data,
-					w: data.weights,
-					deckId,
-					kinds: sessionKinds(session.setups.of(data.workspaceId).setup, [deckId], data.deckSettings, session.workspaces.current?.language ?? '')
-				})
-	);
+	const numbers = $derived(data === null || deck === null ? null : deckNumbers({ ...data, w: data.weights, deckId, kinds: deckKinds }));
 
 	// ---- selection and card management ------------------------------------------------------------
 	let selected = $state<number[]>([]);
@@ -204,6 +164,8 @@
 		confirmingMove = false;
 	});
 
+	// The workspace on screen, read without subscribing to it.
+	const shownNow = (): number | null => untrack(() => workspaceId);
 	const actions = createCardActions({
 		deleteCards: withStudy(session.study, deleteCards),
 		moveCards: withStudy(session.study, moveCards),
@@ -213,7 +175,7 @@
 		unskipKind: withStudy(session.study, unskipKind),
 		suspendCards: withStudy(session.study, suspendCards),
 		unsuspendCards: withStudy(session.study, unsuspendCards),
-		onchanged: () => store.load(untrack(() => workspaceId), true)
+		onchanged: () => store.load(shownNow(), true)
 	});
 	let controller = $state<CardActionsState>({ busy: false, error: '', undo: null });
 	const unsubscribe = actions.state.subscribe((next) => (controller = next));
@@ -228,11 +190,7 @@
 		return row.vocab !== null ? [row.vocab.id] : row.siblings.map((card) => card.id);
 	}
 
-	const moveTargets = $derived(
-		data === null
-			? []
-			: [{ id: GENERAL_DECK_ID, name: t('flashcards.deck.general') }, ...data.decks].filter((d) => d.id !== deckId)
-	);
+	const moveTargets = $derived(data === null ? [] : deckChoices(data.decks).filter((d) => d.id !== deckId));
 
 	function idsOf(entryIds: number[]): string[] {
 		return rows.filter((row) => entryIds.includes(row.entryId)).flatMap(rowIds);
@@ -252,15 +210,21 @@
 	/** The workspace of the rows on screen, captured when the user acts (#174). */
 	const shownWorkspace = (): number | null => data?.workspaceId ?? null;
 
+	/** The first place among the shown rows of these words, where the focus goes after they leave (0 when none). */
+	function firstShown(entries: number[]): number {
+		const index = Math.min(...entries.map((id) => filtered.findIndex((r) => r.entryId === id)).filter((i) => i >= 0));
+		return Number.isFinite(index) ? index : 0;
+	}
+
 	async function remove(): Promise<void> {
 		const ws = shownWorkspace();
 		if (ws === null) return;
 		const entries = [...chosen];
-		const index = Math.min(...entries.map((id) => filtered.findIndex((r) => r.entryId === id)).filter((i) => i >= 0));
+		const index = firstShown(entries);
 		confirming = false;
 		await actions.remove(ws, idsOf(entries));
 		selected = selected.filter((id) => !entries.includes(id));
-		await focusRow(Number.isFinite(index) ? index : 0);
+		await focusRow(index);
 	}
 
 	function act(write: (ws: number) => Promise<void>): Promise<void> {
@@ -280,9 +244,7 @@
 	const chosenRows = $derived(rows.filter((row) => chosen.includes(row.entryId)));
 	const anySuspended = $derived(chosenRows.some((row) => row.suspended > 0));
 	// A word suspends its vocab and companion cards; its Read the sentence cards are its own (#184).
-	const anyActive = $derived(
-		chosenRows.some((row) => [row.vocab, ...row.siblings].some((card) => card !== null && card.kind !== 'read' && !isSuspended(card)))
-	);
+	const anyActive = $derived(chosenRows.some(hasActiveCard));
 
 	const targetName = $derived(moveTargets.find((d) => d.id === target)?.name ?? target);
 
@@ -297,11 +259,11 @@
 		const ws = shownWorkspace();
 		if (target === '' || chosen.length === 0 || ws === null) return;
 		const entries = [...chosen];
-		const index = Math.min(...entries.map((id) => filtered.findIndex((r) => r.entryId === id)).filter((i) => i >= 0));
+		const index = firstShown(entries);
 		confirmingMove = false;
 		await actions.move(ws, idsOf(entries), target, targetName);
 		selected = [];
-		await focusRow(Number.isFinite(index) ? index : 0);
+		await focusRow(index);
 	}
 
 	function openConfirm(): void {
@@ -323,25 +285,6 @@
 		void goto('/study/session');
 	}
 
-	function toggleNum(list: readonly number[], id: number): number[] {
-		return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
-	}
-
-	const kindLabel = (k: StudyCardKind): string => t(KIND_KEYS[k]);
-
-	function dueText(row: DeckRow): string {
-		const due = rowDue(row, data?.now ?? new Date());
-		if (due.kind === 'suspended') return t('flashcards.deck.due.suspended');
-		if (due.kind === 'notStarted') return t('flashcards.deck.due.notStarted');
-		if (due.kind === 'now') return t('flashcards.deck.due.now');
-		return formatRelativeFrom(due.at, data?.now ?? new Date());
-	}
-
-	/** How many kinds of card the word has in this deck ("4 kinds"). */
-	function kindCount(row: DeckRow): number {
-		return new Set([...(row.vocab ? ['vocab'] : []), ...row.siblings.map((c) => c.kind)]).size;
-	}
-
 	function leaveSelect(): void {
 		selecting = false;
 		selected = [];
@@ -349,13 +292,7 @@
 
 	// ---- export (DeckExport board): the deck's cards as the card browser's rows ---------------------
 	let exporting = $state(false);
-	const exportRows = $derived.by(() => {
-		if (!exporting || data === null) return [];
-		const cards = data.cards.filter((card) => card.deckIds.includes(deckId));
-		const rowBases = new Map([...bases].map(([id, b]) => [id, rowBaseOf(b)]));
-		const buried = buriedNow({ cards: data.cards, reviews: data.reviews, now: data.now, studyDay: data.ctx.day }).cardIds;
-		return buildRows({ cards, facts: cardFacts(data.reviews), index: data.index, bases: rowBases, buried });
-	});
+	const exportRows = $derived(!exporting || data === null ? [] : deckExportRows(data, deckId, bases));
 
 	// ---- rename and delete the deck (DeckDelete board; the same commands and wording as before) -------
 	let renaming = $state(false);
@@ -439,7 +376,7 @@
 						<span class="reading" lang={wordReadingLang(session.workspaces.current?.language)}
 							>{roman.text(readingBeside(row.written, bases.get(row.entryId)?.readings ?? []), session.workspaces.current?.language ?? '')}</span
 						>
-						<span class="due">{dueText(row)}</span>
+						<span class="due">{dueText(row, data?.now ?? new Date())}</span>
 					</label>
 				</li>
 			{/each}
@@ -506,7 +443,7 @@
 							href={flashcardsHref({ view: 'word', deckId, entryId: row.entryId })}
 							label={roman.text(readingBeside(row.written, bases.get(row.entryId)?.readings ?? []), session.workspaces.current?.language ?? '') || row.written}
 							sub={t('flashcards.deck.kinds', { count: kindCount(row) })}
-							value={dueText(row)}
+							value={dueText(row, data?.now ?? new Date())}
 							tone={rowDue(row, data?.now ?? new Date()).kind === 'now' ? 'accent' : 'muted'}
 							chevron={false}
 						>

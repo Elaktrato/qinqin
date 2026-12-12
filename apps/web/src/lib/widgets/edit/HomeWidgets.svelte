@@ -36,22 +36,27 @@
 		UndoStrip
 	} from '#lib/ui/index.ts';
 	import { LONG_PRESS_MS, LONG_PRESS_SLOP } from '#lib/ui/longPress.ts';
-	import { previewOrder } from '#lib/ui/sortList.ts';
-	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { PHONE_MEDIA_QUERY, followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import NavLayoutEditor, { type NavSaveStatus } from '#lib/frame/NavLayoutEditor.svelte';
 	import { useSession } from '#lib/context/context.ts';
-	import { coreFeatures, widgetOffFeature } from '#lib/features/index.ts';
 	import { allWidgets } from '../registry';
-	import { coreWidgets } from '../core';
 	import { DEFAULT_LAYOUT, homeEmptyReason, placeWidgets, resolveLayout } from '../layout';
 	import { addWidgetAt, editableLayout, moveWidgetTo, resetLayout, toggleWidget } from '../editor';
 	import { DEFAULT_HEATMAP_LAYOUT, HEATMAP_LAYOUTS, type HeatmapLayout } from '../options';
 	import { heldOptions, refreshOptions } from '../homeData';
 	import type { WidgetDef } from '../types';
-	import { insertIndex, nearestIndex, type Box } from './gridDrag';
+	import { insertIndex, nearestIndex } from './gridDrag';
 	import { HeatmapChoice, type HomeLayout } from './homeLayout.svelte.ts';
 	import type { HomeEditPart } from './editRequest.svelte.ts';
 	import type { HomeSection } from './homeSection.ts';
+	import {
+		defaultLayoutTitles,
+		measureGrid,
+		parkedWidgets,
+		pointerAt,
+		previewWidgets,
+		type Drag
+	} from './homeWidgetsView';
 
 	let {
 		layout,
@@ -88,85 +93,20 @@
 	const emptyReason = $derived(homeEmptyReason(layout.stored, onHome.length));
 	const isDefault = $derived(JSON.stringify(editableLayout(layout.stored)) === JSON.stringify([...DEFAULT_LAYOUT]));
 
-	// Stored ids of widgets this build knows whose feature is switched off: they stay in the layout and come back
-	// with it (a quiet note in the list of hidden widgets).
-	const parked = $derived.by(() => {
-		if (session.features.status !== 'ready') return [];
-		const shown = new Set(allWidgets(states, null).filter((w) => w.surfaces.includes('home')).map((w) => w.id));
-		return editableLayout(layout.stored).flatMap((id) => {
-			if (shown.has(id)) return [];
-			for (const feature of coreFeatures) {
-				const widget = feature.def.widgets?.find((w) => w.id === id);
-				if (!widget) continue;
-				const off = widgetOffFeature(widget, states) ?? feature.id;
-				return [{ id, title: widget.title, feature: ownerLabel(off) }];
-			}
-			return [];
-		});
-	});
-
-	function ownerLabel(owner: string): string {
-		if (owner === 'core') return t('settings.home.core');
-		return coreFeatures.find((f) => f.id === owner)?.title ?? owner;
-	}
+	// Widgets parked by a switched-off feature (homeWidgetsView.ts): a quiet note in the list of hidden widgets.
+	const parked = $derived(session.features.status === 'ready' ? parkedWidgets(states, layout.stored) : []);
 
 	// The default layout's titles, for the reset confirmation.
-	const defaultTitles = $derived.by(() => {
-		const known = [...coreWidgets, ...coreFeatures.flatMap((f) => f.def.widgets ?? [])];
-		return DEFAULT_LAYOUT.map((id) => known.find((w) => w.id === id)?.title ?? id).reduce((before, after) =>
-			t('settings.home.thenJoin', { before, after })
-		);
-	});
+	const defaultTitles = $derived(defaultLayoutTitles());
 
 	// ---- The drag ----------------------------------------------------------------------------------------------
-	// 'move': a widget of the grid; 'add': a hidden widget from the side panel. The boxes are measured once, when the
-	// drag begins (measuring the preview order again would chase itself); a scroll meanwhile moves the grid, so each
-	// pointer position is shifted by how far the grid moved since (`origin`, the grid's corner then).
-	type Drag =
-		| { kind: 'move'; id: string; from: number; to: number; pointer: number; boxes: Box[]; origin: Box | null }
-		| {
-				kind: 'add';
-				widget: WidgetDef;
-				to: number | null;
-				pointer: number;
-				boxes: Box[];
-				area: Box | null;
-				origin: Box | null;
-				x: number;
-				y: number;
-		  };
 	let drag = $state<Drag | null>(null);
 	let grid = $state<HTMLElement | null>(null);
 	// Changes wait while the layout is read again (HomeLayout.canEdit).
 	const locked = $derived(!layout.canEdit);
 
-	const shown = $derived.by((): WidgetDef[] => {
-		if (drag?.kind === 'move') return previewOrder(onHome, drag.from, drag.to);
-		if (drag?.kind === 'add' && drag.to !== null) {
-			const out = [...onHome];
-			out.splice(drag.to, 0, drag.widget);
-			return out;
-		}
-		return onHome;
-	});
+	const shown = $derived(previewWidgets(onHome, drag));
 	const placed = $derived(placeWidgets(shown));
-
-	function box(el: Element): Box {
-		const r = el.getBoundingClientRect();
-		return { left: r.left, top: r.top, width: r.width, height: r.height };
-	}
-
-	function measure(): { boxes: Box[]; area: Box | null } {
-		if (!grid) return { boxes: [], area: null };
-		return { boxes: [...grid.querySelectorAll(':scope > [data-widget]')].map(box), area: box(grid) };
-	}
-
-	// The pointer in the coordinates the boxes were measured in: shifted by how far the grid scrolled since.
-	function at(event: PointerEvent, origin: Box | null): { x: number; y: number } {
-		if (!grid || !origin) return { x: event.clientX, y: event.clientY };
-		const now = grid.getBoundingClientRect();
-		return { x: event.clientX - (now.left - origin.left), y: event.clientY - (now.top - origin.top) };
-	}
 
 	// The element that started a drag keeps the pointer (a release outside the window still ends the drag).
 	function capture(el: Element | null, pointer: number): void {
@@ -181,14 +121,14 @@
 		if (locked) return;
 		const from = listed.indexOf(id);
 		if (from < 0 || listed.length < 2) return;
-		const { boxes, area } = measure();
+		const { boxes, area } = measureGrid(grid);
 		capture(el, pointer);
 		drag = { kind: 'move', id, from, to: from, pointer, boxes, origin: area };
 	}
 
 	function beginAdd(widget: WidgetDef, pointer: number, x: number, y: number, el: Element | null): void {
 		if (locked) return;
-		const { boxes, area } = measure();
+		const { boxes, area } = measureGrid(grid);
 		capture(el, pointer);
 		drag = { kind: 'add', widget, to: null, pointer, boxes, area, origin: area, x, y };
 	}
@@ -247,7 +187,7 @@
 			return;
 		}
 		if (!drag || event.pointerId !== drag.pointer) return;
-		const { x, y } = at(event, drag.origin);
+		const { x, y } = pointerAt(grid, event, drag.origin);
 		if (drag.kind === 'move') {
 			const to = nearestIndex(x, y, drag.boxes);
 			if (to >= 0 && to !== drag.to) drag = { ...drag, to };
@@ -290,11 +230,7 @@
 	}
 
 	onMount(() => {
-		const query = typeof matchMedia === 'function' ? matchMedia(PHONE_MEDIA_QUERY) : null;
-		const follow = (e: { matches: boolean }): void => {
-			phone = e.matches;
-		};
-		query?.addEventListener('change', follow);
+		const stopPhone = followPhoneFrame((matches) => (phone = matches));
 		// While a widget is dragged by touch the page does not scroll (a non-passive listener: Svelte's are passive).
 		const noScroll = (e: TouchEvent): void => {
 			if (drag) e.preventDefault();
@@ -306,7 +242,7 @@
 		};
 		document.addEventListener('visibilitychange', back);
 		return () => {
-			query?.removeEventListener('change', follow);
+			stopPhone();
 			document.removeEventListener('touchmove', noScroll);
 			document.removeEventListener('visibilitychange', back);
 			clearPress();

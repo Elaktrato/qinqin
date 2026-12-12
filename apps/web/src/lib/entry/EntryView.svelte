@@ -1,10 +1,8 @@
 <script lang="ts">
-	import { tick } from 'svelte';
 	import { profileOf } from '#lib/languages/profiles.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatNumber } from '#lib/i18n/format.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { ApiError } from '#lib/api/client.ts';
@@ -47,7 +45,6 @@
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import TagList from '#lib/ui/TagList.svelte';
 	import WordRow from '#lib/ui/WordRow.svelte';
-	import type { TagItem } from '#lib/ui/tags.ts';
 	import type { TreePart } from '#lib/ui/partsTree.ts';
 	import { fetchCharacters } from '#lib/api/characters.ts';
 	import { fetchComponents } from '#lib/api/components.ts';
@@ -60,12 +57,10 @@
 	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
 	import { masteryIndex, NOT_STUDIED, type RingValue } from './entryMastery';
 	import { partsTreeOf } from './partsTreeOf';
-	import { badgeScheme } from './badgeText';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { relatedWords } from './related';
 	import { confusionLanguage, loadConfusions, type Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
 	import { decksContaining } from './decks';
-	import { variantLabel } from './variant';
 	import { characterMeta } from './characterMeta';
 	import { getEntryRanks } from '#lib/api/frequency.ts';
 	import { getStudyData } from '#lib/studycore/data.ts';
@@ -74,15 +69,13 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import AiExamples from './examples/AiExamples.svelte';
 	import ExampleActions from './examples/ExampleActions.svelte';
-	import { aiLabel, generateErrorText } from './examples/examples';
-	import { aiMark, deleteAiSentence, type ReportReason } from '#lib/api/examples.ts';
-	import { addSentence as postSentence, removeSentence } from '#lib/api/entries.ts';
-	import { addCard, deleteCards } from '#lib/features/flashcards/commands/cards.ts';
-	import { saveBookSentence } from '#lib/features/reader/savedSentences.ts';
+	import { aiLabel } from './examples/examples';
+	import { aiMark } from '#lib/api/examples.ts';
 	import TranslationEditor from './TranslationEditor.svelte';
 	import { Button, Notice, StateNote } from '#lib/ui/index.ts';
-	import { removeOwnSentence } from './removeSentence';
 	import type { Sentence } from '#lib/api/types.ts';
+	import { EntrySentences } from './entrySentences.svelte';
+	import { entryTags, variantText } from './entryLabels';
 	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
 
 	const session = useSession();
@@ -142,127 +135,29 @@
 	// The entry's recordings (signed-in users only; the device voice needs none).
 	let audio = $state<AudioResolution | null>(null);
 
-	// AI examples (#186): provider names for the "AI-written" label, and the
-	// last delete or report failure of a kept one.
+	// AI examples (#186): provider names for the "AI-written" label.
 	let providerNames = $state<ReadonlyMap<string, string>>(new Map());
-	let exampleError = $state('');
 	$effect(() => {
 		if (entry?.sentences.some((s) => aiMark(s.ai) !== null)) {
 			void loadProviderNames(session.caches.providerNames).then((m) => (providerNames = m));
 		}
 	});
 
-	// After a kept or deleted AI example the entry is fetched again in the
-	// background: the service worker's offline copy of the answer follows.
-	function refreshOfflineCopy(id: number): void {
-		void getEntry(id).catch(() => {});
-	}
-
-	function addSentence(sentence: Sentence): void {
-		if (entry && sentence.entryId === entry.id) {
-			entry = { ...entry, sentences: [...entry.sentences, sentence] };
-			refreshOfflineCopy(entry.id);
-			// Its study cards are planned from its sentences (#288): ask again.
-			session.eligibility.forget(entry.id);
-		}
-	}
-
-	// Removing an own sentence (#279) also tombstones its Word Salad cards in
-	// every workspace of the entry's language; `remove` is the delete call.
-	async function dropSentence(sentence: Sentence, remove: (entryId: number, sentenceId: number) => Promise<void>): Promise<void> {
-		if (!entry) return;
-		const language = entry.language;
-		const { cardsLeft } = await removeOwnSentence(
-			{
-				remove,
-				workspaces: session.workspaces.list.filter((w) => w.language === language).map((w) => w.id),
-				cards: async (ws) => (await getStudyData(session.study, ws)).cards,
-				deleteCards: (ws, ids) => deleteCards(session.study, ws, ids)
+	// The example sentences' actions (entrySentences.svelte.ts): they read and replace the entry shown here.
+	const sentenceActions = new EntrySentences(
+		{
+			get entry() {
+				return entry;
 			},
-			entry.id,
-			sentence.id
-		);
-		if (cardsLeft) exampleError = t('entry.sentences.cardsLeft');
-	}
-
-	// Read the sentence (#184): an own sentence becomes a card of the current
-	// workspace (its language must be the entry's); `readNote` says what happened.
-	let readNote = $state('');
-	async function makeReadCard(sentence: Sentence): Promise<void> {
-		if (!entry) return;
-		exampleError = '';
-		readNote = '';
-		const ws = session.workspaces.current;
-		if (!ws || ws.language !== entry.language) {
-			exampleError = t('entry.sentences.readNoWorkspace');
-			return;
-		}
-		try {
-			const out = await saveBookSentence(
-				{
-					cards: async (id) => (await getStudyData(session.study, id)).cards,
-					getEntry,
-					addSentence: postSentence,
-					addCard: (id, entryId, opts) => addCard(session.study, id, entryId, opts)
-				},
-				{ workspaceId: ws.id, entryId: entry.id, entryKind: entry.kind, text: sentence.hanzi, kind: 'read' }
-			);
-			readNote =
-				out.outcome === 'saved'
-					? t('entry.sentences.readAdded')
-					: out.outcome === 'already'
-						? t('reader.study.readAlready')
-						: out.outcome === 'savedNoCard'
-							? t('reader.study.readSavedNoCard')
-							: '';
-		} catch (err) {
-			exampleError = errorText(err, t('entry.sentences.readFailed'));
-		}
-	}
-
-	/** A translation saved on the page (#184) replaces the sentence in the entry. */
-	function translated(next: Sentence): void {
-		if (!entry || next.entryId !== entry.id) return;
-		entry = { ...entry, sentences: entry.sentences.map((s) => (s.id === next.id ? next : s)) };
-		refreshOfflineCopy(entry.id);
-	}
-
-	async function removeOwn(sentence: Sentence): Promise<void> {
-		if (!entry) return;
-		exampleError = '';
-		try {
-			await dropSentence(sentence, removeSentence);
-			entry = { ...entry, sentences: entry.sentences.filter((s) => s.id !== sentence.id) };
-			refreshOfflineCopy(entry.id);
-			session.eligibility.forget(entry.id);
-			await tick();
-			(document.getElementById('sentences-heading') ?? headingEl)?.focus();
-		} catch (err) {
-			exampleError = errorText(err, t('entry.sentences.removeFailed'));
-		}
-	}
-
-	async function removeAiSentence(sentence: Sentence, reason?: ReportReason): Promise<void> {
-		if (!entry) return;
-		exampleError = '';
-		try {
-			await dropSentence(sentence, (entryId, sentenceId) => deleteAiSentence(entryId, sentenceId, reason));
-			const aiIds = entry.sentences.filter((s) => aiMark(s.ai) !== null).map((s) => s.id);
-			const index = aiIds.indexOf(sentence.id);
-			entry = { ...entry, sentences: entry.sentences.filter((s) => s.id !== sentence.id) };
-			refreshOfflineCopy(entry.id);
-			session.eligibility.forget(entry.id);
-			// The focus stays in the examples: the next AI example's first button,
-			// else the AI examples heading, the examples heading or the word.
-			await tick();
-			const left = aiIds.filter((id) => id !== sentence.id);
-			const next = left[Math.min(Math.max(index, 0), left.length - 1)];
-			const button = next === undefined ? null : document.querySelector<HTMLElement>(`[aria-describedby="sentence-${next}"]`);
-			(button ?? document.getElementById('ai-examples-heading') ?? document.getElementById('sentences-heading') ?? headingEl)?.focus();
-		} catch (err) {
-			exampleError = generateErrorText(err);
-		}
-	}
+			set entry(next) {
+				entry = next;
+			},
+			get heading() {
+				return headingEl;
+			}
+		},
+		session
+	);
 
 	// Guards against a slow earlier request overwriting a newer entry.
 	let requestSeq = 0;
@@ -503,17 +398,7 @@
 		};
 	});
 
-	const tags = $derived.by((): TagItem[] => {
-		if (!entry) return [];
-		const out: TagItem[] = entry.badges.map((b) => ({
-			kind: 'level',
-			label: `${badgeScheme(b.schemeName)} ${b.levelName}${b.derived ? ` · ${t('entry.badges.derived')}` : ''}`
-		}));
-		if (rank !== null) out.push({ kind: 'frequency', label: t('entry.chips.frequency', { rank: formatNumber(rank) }) });
-		out.push({ kind: 'wordKind', label: t(entry.kind === 'character' ? 'entry.chips.character' : 'entry.chips.word') });
-		if (inDecks > 0) out.push({ kind: 'own', label: t('entry.chips.inDecks', { count: inDecks }) });
-		return out;
-	});
+	const tags = $derived(entry ? entryTags(entry, rank, inDecks) : []);
 
 	// Record the visit once the entry and the workspace are both known:
 	// the shell may still be loading workspaces when the entry lands.
@@ -525,16 +410,6 @@
 		viewedEntry = viewed;
 		void session.events.record('view', workspace, viewPayload(viewed));
 	});
-
-	function variantText(variant: EntryBase): string {
-		if (!entry) return '';
-		const label = variantLabel(entry, variant);
-		return label === 'traditional'
-			? t('entry.page.traditional')
-			: label === 'simplified'
-				? t('entry.page.simplified')
-				: t('entry.page.variant');
-	}
 </script>
 
 <div class="entry-view">
@@ -562,7 +437,7 @@
 					<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="written" bind:this={headingEl} tabindex="-1" lang={studyLang(entry.language)}>{entry.written}</svelte:element>
 					{#each entry.variants as variant (variant.id)}
 						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}
-							>{variant.written} <small>{variantText(variant)}</small></a
+							>{variant.written} <small>{variantText(entry, variant)}</small></a
 						>
 					{/each}
 				</div>
@@ -633,19 +508,19 @@
 				{#key entry.id}<Senses senses={entry.senses} senseGroups={entry.senseGroups} />{/key}
 				<Sentences sentences={entry.sentences} language={entry.language} term={entry.written} aiLabelOf={(mark) => aiLabel(mark, providerNames)}>
 					{#snippet actions(sentence: Sentence, id: string)}
-						<ExampleActions describedBy={id} onremove={(reason) => removeAiSentence(sentence, reason)} />
+						<ExampleActions describedBy={id} onremove={(reason) => sentenceActions.removeAi(sentence, reason)} />
 					{/snippet}
 					{#snippet ownActions(sentence: Sentence, id: string)}
-						<Button variant="plain" aria-describedby={id} onclick={() => void makeReadCard(sentence)}>{t('entry.sentences.readCard')}</Button>
-						<Button variant="plain" aria-describedby={id} onclick={() => void removeOwn(sentence)}>{t('entry.sentences.remove')}</Button>
+						<Button variant="plain" aria-describedby={id} onclick={() => void sentenceActions.makeReadCard(sentence)}>{t('entry.sentences.readCard')}</Button>
+						<Button variant="plain" aria-describedby={id} onclick={() => void sentenceActions.removeOwn(sentence)}>{t('entry.sentences.remove')}</Button>
 					{/snippet}
 					{#snippet ownTranslation(sentence: Sentence)}
-						<TranslationEditor entryId={sentence.entryId} {sentence} onsaved={translated} />
+						<TranslationEditor entryId={sentence.entryId} {sentence} onsaved={sentenceActions.translated} />
 					{/snippet}
 				</Sentences>
-				{#if readNote}<p class="read-note" role="status">{readNote}</p>{/if}
-				{#if exampleError}<p class="example-error" role="alert">{exampleError}</p>{/if}
-				{#key entry.id}<AiExamples entry={entry} onkept={addSentence} />{/key}
+				{#if sentenceActions.readNote}<p class="read-note" role="status">{sentenceActions.readNote}</p>{/if}
+				{#if sentenceActions.exampleError}<p class="example-error" role="alert">{sentenceActions.exampleError}</p>{/if}
+				{#key entry.id}<AiExamples entry={entry} onkept={sentenceActions.add} />{/key}
 				{#key entry.id}<EntryCorrections {entry} />{/key}
 				{#key entry.id}<CharacterOrigin entryId={entry.id} written={entry.written} language={entry.language} />{/key}
 				{#key entry.id}<WordMap
