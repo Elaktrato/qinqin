@@ -54,6 +54,10 @@ func TestPasskeyContractFixturesMatchTheServer(t *testing.T) {
 	id := strconv.FormatInt(int64(b.(map[string]any)["passkey"].(map[string]any)["id"].(float64)), 10)
 
 	st, b = callJSON(t, e.ts, "POST", "/api/account/passkeys/register/begin", bob, map[string]any{"name": "Phone", "passkeyConfirmation": confirmWith(t, e.ts.URL, bob, k)})
+	// The second key's begin also lists the first key under excludeCredentials, so only its status is checked.
+	if st != 200 {
+		t.Fatalf("register_begin of a second key = %d %v", st, b)
+	}
 	cer = b.(map[string]any)["ceremony"].(string)
 	bad := newSoftKey(t, rp, origin)
 	bad.noUV = true
@@ -66,6 +70,7 @@ func TestPasskeyContractFixturesMatchTheServer(t *testing.T) {
 	st, b = callJSON(t, e.ts, "POST", "/api/auth/passkey/finish", "", map[string]any{"ceremony": cer, "credential": k.get(t, options(b)), "deviceName": "Firefox on Linux"})
 	check("login_finish", st, b)
 	st, b = callJSON(t, e.ts, "POST", "/api/auth/passkey/begin", "", map[string]any{})
+	check("login_begin", st, b)
 	cer = b.(map[string]any)["ceremony"].(string)
 	st, b = callJSON(t, e.ts, "POST", "/api/auth/passkey/finish", "", map[string]any{"ceremony": cer, "credential": map[string]any{"id": "Y3JlZA"}})
 	check("login_invalid", st, b)
@@ -87,6 +92,7 @@ func TestPasskeyContractFixturesMatchTheServer(t *testing.T) {
 	check("mfa_invalid", st, b2)
 	k.count = wrong.count
 	st, b = callJSON(t, e.ts, "POST", "/api/auth/login/mfa/passkey/begin", "", map[string]any{"challenge": chal})
+	check("mfa_begin", st, b)
 	cer = b.(map[string]any)["ceremony"].(string)
 	st, b = callJSON(t, e.ts, "POST", "/api/auth/login/mfa/passkey/finish", "", map[string]any{"challenge": chal, "ceremony": cer, "credential": k.get(t, options(b))})
 	check("mfa_finish", st, b)

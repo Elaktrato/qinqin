@@ -183,6 +183,9 @@ func TestFollowupThreadRetryAndCaps(t *testing.T) {
 			t.Errorf("ask %q/%q: %d %q, want %d %q", c.ann, journalCut(c.text), r.StatusCode, b.Error, c.status, c.code)
 		}
 	}
+	if got := spy.calls(); got != n {
+		t.Errorf("the refusals called the provider %d times", got-n)
+	}
 	for i := 2; i < journal.MaxThreadQuestions; i++ {
 		if r, _ := e.ask(t, path, "a1", "?", fmt.Sprintf("f%d", i)); r.StatusCode != 200 {
 			t.Fatalf("question %d: %d", i+1, r.StatusCode)

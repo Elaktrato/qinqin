@@ -421,7 +421,7 @@ func TestLoginStatusesAndDevice(t *testing.T) {
 		t.Errorf("device from User-Agent = %q", device)
 	}
 
-	code, out = rawLogin(t, ts, "curl/8", map[string]any{"username": "alice", "password": "Secret-pass-1-1", "deviceName": "qinqin Android \x07· Pixel 8"})
+	code, _ = rawLogin(t, ts, "curl/8", map[string]any{"username": "alice", "password": "Secret-pass-1-1", "deviceName": "qinqin Android \x07· Pixel 8"})
 	if code != 200 {
 		t.Fatalf("login with deviceName = %d", code)
 	}
