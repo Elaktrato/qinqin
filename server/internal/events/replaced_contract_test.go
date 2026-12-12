@@ -77,7 +77,7 @@ func checkCase(t *testing.T, c fxCase) {
 	t.Helper()
 	var list []Review
 	for _, e := range c.Events {
-		list = append(list, Review{ID: e.ID, WorkspaceID: e.WorkspaceID, TS: e.TS, Type: e.Type, Payload: e.Payload})
+		list = append(list, Review(e))
 	}
 	replaced := Replaced(list)
 	got := []string{}

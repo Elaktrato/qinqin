@@ -31,7 +31,7 @@ func TestNormalizeEmailRejectsNonASCIILocalParts(t *testing.T) {
 			t.Errorf("%q accepted (%v)", bad, err)
 		}
 	}
-	if _, _, err := auth.NormalizeEmail("a@​example.org"); err == nil {
+	if _, _, err := auth.NormalizeEmail("a@\u200bexample.org"); err == nil {
 		t.Error("a zero-width space in the domain was accepted")
 	}
 }

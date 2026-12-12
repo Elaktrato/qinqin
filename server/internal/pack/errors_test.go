@@ -18,7 +18,9 @@ func TestNotFoundIsErrNotFound(t *testing.T) {
 	if !errors.Is(a, pack.ErrNotFound) || !errors.Is(fmt.Errorf("uninstall: %w", a), pack.ErrNotFound) {
 		t.Error("not a pack.ErrNotFound")
 	}
-	if !errors.Is(fmt.Errorf("x: %w", a), a) || errors.Is(a, b) || errors.Is(pack.ErrNotFound, a) {
+	// The sentinel is not one of them either (errors.Is the other way round).
+	var sentinel error = pack.ErrNotFound
+	if !errors.Is(fmt.Errorf("x: %w", a), a) || errors.Is(a, b) || errors.Is(sentinel, a) {
 		t.Error("two not-found errors must stay distinct")
 	}
 	if errors.Is(errors.New("level scheme not found"), pack.ErrNotFound) {

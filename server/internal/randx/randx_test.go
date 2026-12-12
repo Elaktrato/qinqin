@@ -34,7 +34,7 @@ func TestHexIsLowercaseHexOfNBytes(t *testing.T) {
 			t.Errorf("Hex(%d) = %q does not decode to %d bytes: %v", n, s, n, err)
 		}
 	}
-	if Hex(16) == Hex(16) {
+	if first, second := Hex(16), Hex(16); first == second {
 		t.Fatal("Hex(16) repeated a value")
 	}
 }

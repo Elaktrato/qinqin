@@ -35,7 +35,7 @@ func TestCharactersCacheLocksPerLanguage(t *testing.T) {
 		t.Fatal("ja waited for the zh lock")
 	}
 	zh.mu.Unlock()
-	if c.slot("ja") != c.slot("ja") || c.slot("ja") == zh {
+	if ja := c.slot("ja"); ja != c.slot("ja") || ja == zh {
 		t.Error("slots are not one per language")
 	}
 }
