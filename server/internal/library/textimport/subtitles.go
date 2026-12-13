@@ -16,9 +16,22 @@ import (
 // chapterWindow is the stretch of a subtitle timeline one chapter holds.
 const chapterWindow = 10 * 60 * 1000 // milliseconds
 
+// cueMaxMs: a cue time from 100 hours on is unreadable (import.json cueMaxMs).
+const cueMaxMs = 100 * 60 * 60 * 1000
+
 type cue struct {
-	start int64 // milliseconds
-	text  string
+	start, end int64 // milliseconds; end >= start
+	text       string
+}
+
+// newCue is a cue from its parsed times: an end that is unreadable or
+// before the start is the start.
+func newCue(start int64, end string, text string) cue {
+	e, ok := parseTime(end)
+	if !ok || e < start {
+		e = start
+	}
+	return cue{start: start, end: e, text: text}
 }
 
 var (
@@ -28,8 +41,10 @@ var (
 )
 
 // subtitleChapters reads SRT, VTT or ASS/SSA subtitles: one cue per
-// paragraph (empty and repeated cues dropped), sorted by start time,
-// in chapters of 10-minute windows titled by the window's start.
+// paragraph (empty cues dropped; a cue repeating the one before is
+// dropped and the one before ends at the later end), sorted by start
+// time, in chapters of 10-minute windows titled by the window's start.
+// Each chapter's Cues hold its paragraphs' times (#470).
 func subtitleChapters(text string, f Format) ([]library.Chapter, error) {
 	text = strings.ReplaceAll(text, "\r\n", "\n")
 	text = strings.ReplaceAll(text, "\r", "\n")
@@ -51,7 +66,13 @@ func subtitleChapters(text string, f Format) ([]library.Chapter, error) {
 		last     string
 	)
 	for _, c := range cues {
-		if c.text == "" || c.text == last {
+		if c.text == "" {
+			continue
+		}
+		if c.text == last {
+			ch := &chapters[len(chapters)-1]
+			prev := &ch.Cues[len(ch.Cues)-1]
+			prev.End = max(prev.End, c.end)
 			continue
 		}
 		last = c.text
@@ -61,6 +82,7 @@ func subtitleChapters(text string, f Format) ([]library.Chapter, error) {
 		}
 		ch := &chapters[len(chapters)-1]
 		ch.Paragraphs = append(ch.Paragraphs, library.Paragraph{{Text: c.text}})
+		ch.Cues = append(ch.Cues, library.Cue{Start: c.start, End: c.end})
 	}
 	return finish(chapters)
 }
@@ -71,7 +93,8 @@ func clock(ms int64) string {
 	return fmt.Sprintf("%d:%02d:%02d", s/3600, s/60%60, s%60)
 }
 
-// parseTime reads [h:]mm:ss[.,]fff (SRT, VTT) and h:mm:ss.cc (ASS).
+// parseTime reads [h:]mm:ss[.,]fff (SRT, VTT) and h:mm:ss.cc (ASS); a
+// time from cueMaxMs on is unreadable.
 func parseTime(s string) (int64, bool) {
 	s = strings.TrimSpace(s)
 	parts := strings.Split(s, ":")
@@ -82,10 +105,13 @@ func parseTime(s string) (int64, bool) {
 	var total int64
 	for _, p := range append(parts[:len(parts)-1:len(parts)-1], sec) {
 		n, err := strconv.ParseInt(p, 10, 64)
-		if err != nil || n < 0 {
+		if err != nil || n < 0 || n >= cueMaxMs {
 			return 0, false
 		}
 		total = total*60 + n
+		if total >= cueMaxMs {
+			return 0, false
+		}
 	}
 	ms := int64(0)
 	if frac != "" {
@@ -95,6 +121,9 @@ func parseTime(s string) (int64, bool) {
 			return 0, false
 		}
 		ms = n
+	}
+	if total*1000+ms >= cueMaxMs {
+		return 0, false
 	}
 	return total*1000 + ms, true
 }
@@ -127,12 +156,17 @@ func parseBlocks(text string, vtt bool) []cue {
 		if at < 0 {
 			continue
 		}
-		before, _, _ := strings.Cut(ls[at], "-->")
+		before, after, _ := strings.Cut(ls[at], "-->")
 		start, ok := parseTime(before)
 		if !ok {
 			continue
 		}
-		cues = append(cues, cue{start: start, text: cueText(ls[at+1:])})
+		// The end is the first field after the arrow (VTT's settings follow it).
+		end := ""
+		if f := strings.Fields(after); len(f) > 0 {
+			end = f[0]
+		}
+		cues = append(cues, newCue(start, end, cueText(ls[at+1:])))
 	}
 	return cues
 }
@@ -173,10 +207,13 @@ func parseASS(text string) []cue {
 			if len(vals) != len(fields) {
 				continue
 			}
-			startAt := -1
+			startAt, endAt := -1, -1
 			for i, f := range fields {
-				if f == "start" {
+				switch f {
+				case "start":
 					startAt = i
+				case "end":
+					endAt = i
 				}
 			}
 			if startAt < 0 {
@@ -186,12 +223,43 @@ func parseASS(text string) []cue {
 			if !ok {
 				continue
 			}
-			t := overridePattern.ReplaceAllString(vals[len(vals)-1], "")
+			end := ""
+			if endAt >= 0 {
+				end = vals[endAt]
+			}
+			t := withoutOverrides(vals[len(vals)-1])
 			t = strings.NewReplacer(`\N`, "\n", `\n`, "\n", `\h`, " ").Replace(t)
-			cues = append(cues, cue{start: start, text: cueText(strings.Split(t, "\n"))})
+			cues = append(cues, newCue(start, end, cueText(strings.Split(t, "\n"))))
 		}
 	}
 	return cues
+}
+
+// drawingMode matches an ASS override's \p<scale>: from a scale above 0
+// the text is drawing commands until \p0.
+var drawingMode = regexp.MustCompile(`\\p(\d+)`)
+
+// withoutOverrides drops an ASS line's override blocks {...} and the
+// drawing commands that a {\p1} block starts (#470): only text is left.
+func withoutOverrides(s string) string {
+	var b strings.Builder
+	drawing := false
+	for {
+		loc := overridePattern.FindStringIndex(s)
+		if loc == nil {
+			if !drawing {
+				b.WriteString(s)
+			}
+			return b.String()
+		}
+		if !drawing {
+			b.WriteString(s[:loc[0]])
+		}
+		for _, m := range drawingMode.FindAllStringSubmatch(s[loc[0]:loc[1]], -1) {
+			drawing = strings.TrimLeft(m[1], "0") != ""
+		}
+		s = s[loc[1]:]
+	}
 }
 
 // cueText cleans a cue's lines (tags, override blocks, entities) and

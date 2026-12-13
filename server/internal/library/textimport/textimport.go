@@ -93,6 +93,10 @@ type Input struct {
 	Title string
 	// WorkspaceLanguage is the language of the workspace the book goes to.
 	WorkspaceLanguage string
+	// Video, when set, makes a subtitle file a video text (#470): the book's
+	// source is "video" and it keeps the video's name and length. Any other
+	// format is ErrUnsupported.
+	Video *library.Video
 }
 
 // Result is a parsed import, ready to be stored.
@@ -109,6 +113,25 @@ type Result struct {
 	Source    string
 	SourceID  string
 	SourceURL string
+	Video     *library.Video
+}
+
+// SourceVideo is the source of a video text (#470): a subtitle file
+// imported with its video's name and length.
+const SourceVideo = "video"
+
+// CleanVideoName is a video file's name as a video text keeps it: control
+// characters as spaces, bidi controls dropped, white space collapsed. ok is
+// false for a blank name or one over library.MaxVideoName code points.
+func CleanVideoName(s string) (string, bool) {
+	s = strings.Join(strings.Fields(strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return ' '
+		}
+		return r
+	}, library.StripBidi(s))), " ")
+	n := utf8.RuneCountInString(s)
+	return s, n > 0 && n <= library.MaxVideoName
 }
 
 // Importer parses inputs; Fetcher is used for kind url.
@@ -160,8 +183,14 @@ func (im Importer) Import(ctx context.Context, in Input) (Result, error) {
 	if err := contentAgrees(in.Kind, format, data); err != nil {
 		return Result{}, err
 	}
+	if in.Video != nil && (in.Kind != KindFile || !isSubtitles(format)) {
+		return Result{}, ErrUnsupported
+	}
 	res.Format = format
 	res.Source = sourceFor(in.Kind, format)
+	if in.Video != nil {
+		res.Source, res.Video = SourceVideo, in.Video
+	}
 	sum := sha256.Sum256(data)
 	res.SourceID = hex.EncodeToString(sum[:])
 

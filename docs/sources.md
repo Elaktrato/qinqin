@@ -1373,7 +1373,11 @@ test photo `server/internal/journal/testdata/vertical-ja.jpg` is the project's o
 JP (SIL OFL 1.1, which puts no terms on documents made with the font). The photo lookup's sign photos (#467,
 `apps/web/e2e/fixtures/photo-lookup/`: `zh-sign.jpg`, `ja-sign.jpg`, `ja-vertical-sign.jpg`) are test fixtures made the
 same way: the project's own text (CC BY 4.0) rendered by `render.py` beside them with Noto Sans SC and Noto Sans JP, the
-font files `scripts/prepare-font-pack.mjs` pins (SIL OFL 1.1); no photograph of a real sign is used.
+font files `scripts/prepare-font-pack.mjs` pins (SIL OFL 1.1); no photograph of a real sign is used. The video page's fixtures (#470,
+`apps/web/e2e/fixtures/video/`) are the project's own too: `ep.webm` is one flat colour and a 440 Hz tone drawn by
+ffmpeg's built-in test sources (`make-video.sh` beside it; VP8 and Opus, royalty-free codecs), and the subtitle files
+`ep.zh.srt` and `ep.ja.ass` are text written for the tests (CC BY 4.0); no film, episode or published subtitle is
+used.
 
 ## Interface font
 

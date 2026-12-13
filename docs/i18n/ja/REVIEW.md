@@ -1,5 +1,26 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## 字幕つきの動画 (2026-12-12, #470)
+36 new keys: `reader.video.*` (the video page: choosing a video and its subtitles, the player, its subtitle bar and
+the choose-again step), `reader.import.video`, `.watchVideo`, `.watchVideoSub` (the row on the Import page),
+`reader.library.videoSub` (a video text's library row) and `entry.sentences.sourceAt`, `.sourceUntitledAt` (a saved
+sentence's source with its time on the video), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with the screen described, the glossary and the existing strings (「デッキに追加」, 「ライブラリ」,
+「『{title}』第{n}章より」, 「最大20 MB」). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `watchVideoSub` 「動画はこの端末に残ります」; `videoSub` 「動画・{name}」 with the full-width ・ of `bookSub`;
+  `loading` 「字幕を読み込み中…」 (the glossary's status pattern); `replay` 「もう一度再生」 (the glossary's replay term; a
+  bare もう一度 is a grade button); `start` 「視聴を開始」 (見始める is odd on a button); `notVideo` with 時刻情報 (R1); no
+  spaces around placeholders in `otherLength`, with 長さ before {saved} so 23:40 is not read as a clock time (R1's
+  wording).
+- Both: `sourceAt` 「『{title}』（{time}）より」: 「10:05より」 read as "from 10:05 on"; the brackets make it a place in the
+  video. `sourceUntitledAt` 「無題のテキスト（{time}）より」 (R1; R2 proposed 無題の動画, but the source is the text).
+- R1: `intro` 「…意味を調べ、そのセリフを例文としてデッキに追加できます。」 (the line becomes the example sentence);
+  `privacy` and `stays` with 再生位置; `subtitlesHint` 「{language}の字幕ファイル（.srt、.vtt、.ass、最大20 MB）。」 without
+  the colon the glossary does not list; `lineOf` 「セリフ {n}／{count}」 (セリフ, not 行, as everywhere else on the page).
+- R2 and R1 together: `chooseAgain` 「このテキストの元になった動画（{name}、{length}）を選んでください。」 (R2's 元になった,
+  R1's bracket form); `chosenVideo` 「{name}（{length}）」 (R2; the same form as `chooseAgain`).
+- Both OK: the pickers, the full-screen buttons, `tapWord`, `tapWhilePlaying`, `beforeFirst`, `readText`, `title`.
+
 ## PDFをリーダーで読む (2026-12-12, #469)
 31 new keys (29 `reader.pdf.*`: the PDF import's steps, its scanned pages and a PDF page in the Reader;
 `reader.import.format.pdf`; `sources.core.pdfjs`) and 2 changed (`reader.import.fileHint`, `reader.import.fileLabel`

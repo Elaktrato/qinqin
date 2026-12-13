@@ -20,6 +20,10 @@ func TestPullShipsSentenceSources(t *testing.T) {
 		       (?, '', ?, '二。', '', '', '2026-11-12T08:01:00Z', 'book', NULL, 'Gone', 0, 0, 0, 1),
 		       (?, '', ?, '三。', '', '', '2026-11-12T08:02:00Z', '', NULL, '', 0, 0, 0, 0)`,
 		e, alice, e, alice, e, alice)
+	// A line of a video text (#470) ships its time.
+	w.exec(`INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at,
+		source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end, source_time_ms)
+		VALUES (?, '', ?, '四。', '', '', '2026-11-12T08:03:00Z', 'book', 7, 'Ep', 1, 0, 0, 1, 605000)`, e, alice)
 	p, err := PullPage(context.Background(), w.db, alice, PageRequest{Only: map[string]bool{"sentences": true}, Now: at("2026-12-01T00:00:00Z")}, testCatalogue)
 	if err != nil {
 		t.Fatal(err)
@@ -31,10 +35,11 @@ func TestPullShipsSentenceSources(t *testing.T) {
 	var raw []map[string]json.RawMessage
 	json.Unmarshal(p.Collections["sentences"], &list)
 	json.Unmarshal(p.Collections["sentences"], &raw)
-	if len(list) != 3 {
+	if len(list) != 4 {
 		t.Fatalf("sentences = %s", p.Collections["sentences"])
 	}
 	want := map[string]string{
+		"四。": `{"kind":"book","bookId":7,"title":"Ep","chapter":1,"paragraph":0,"start":0,"end":1,"time":605000}`,
 		"一。": `{"kind":"book","bookId":5,"title":"Book five","chapter":1,"paragraph":2,"start":3,"end":5}`,
 		"二。": `{"kind":"book","bookId":null,"title":"Gone","chapter":0,"paragraph":0,"start":0,"end":1}`,
 	}

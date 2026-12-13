@@ -1,5 +1,28 @@
 # Review record: German interface catalogue (de, #144)
 
+## Video with subtitles (2026-12-12, #470)
+36 new keys: `reader.video.*` (the video page: choosing a video and its subtitles, the player, its subtitle bar and
+the choose-again step), `reader.import.video`, `.watchVideo`, `.watchVideoSub` (the row on the Import page),
+`reader.library.videoSub` (a video text's library row) and `entry.sentences.sourceAt`, `.sourceUntitledAt` (a saved
+sentence's source with its time on the video), read by two native-German teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with the screen described, the glossary and the existing terms („Zum Deck hinzufügen“, „Bibliothek“,
+„Lesungen über Wörtern“, „Aus {title}, Kapitel {n}“). **Agent reviews only; no person has reviewed these strings.**
+Applied:
+- Both: `watchVideo` „Video mit Untertiteln ansehen“ (matches the page title, shorter in the row); `loading` with the
+  glossary's „…“ without a space; `notVideo` „… keine Zeitangaben für ein Video“; `otherLength` „… für ein {saved}
+  langes Video erstellt. Die Zeilen passen vielleicht nicht.“ (R2's wording); `privacy` with the glossary's en dash
+  before „als Text in deiner Bibliothek“.
+- Both: `sourceAt` „Aus {title}, bei {time}“ (and „Aus einem Text ohne Titel, bei {time}“): a bare „10:05“ reads as a
+  time of day, which the glossary would write with „Uhr“.
+- R1: `intro` „… mit der Zeile als Beispielsatz zu einem Deck hinzufügen“ (the glossary's term for what the line
+  becomes); `needSubtitles` „Wähle noch die Untertiteldatei zu diesem Video aus.“; `subtitlesHint` „höchstens 20 MB“
+  as `reader.error.fileTooLarge`; „Position“ for the place in the video in `privacy` and `stays` (R2 kept „Stelle“);
+  `replay` „Zeile erneut abspielen“, since the glossary keeps „wiederholen“ for card reviews (R2 found „wiederholen“
+  clear beside the player; the longer label still fits a 360 px phone, checked by `phone-width.spec.ts` in German).
+- R2: `start` „Video starten“ (a bare „Ansehen“ on a form button can read as "view the file").
+- Both OK: the pickers, the full-screen buttons, `lineOf` (as „Kapitel {chapter} von {count}“), `tapWord`,
+  `tapWhilePlaying`, `beforeFirst`, `chooseAgain`, `readText`, `videoSub`.
+
 ## PDFs im Reader (2026-12-12, #469)
 31 new keys (29 `reader.pdf.*`: the PDF import's steps, its scanned pages and a PDF page in the Reader;
 `reader.import.format.pdf`; `sources.core.pdfjs`) and 2 changed (`reader.import.fileHint`, `reader.import.fileLabel`

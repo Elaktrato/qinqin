@@ -9,6 +9,7 @@ shares are on [Upload limits](Admin-upload-limits).
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
 | Your own text | **Paste**, a **file** or a **web address**: plain text (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (`.srt`, `.vtt`, `.ass`), an epub, or a web page (HTML) | 20 MiB per paste, file or page; must hold Chinese or Japanese text in the workspace language; one web fetch at a time per person | Reader → **Add your own text** (tabs Paste, File, Web address); `POST /api/library/import` | below |
+| A video's subtitles | `.srt`, `.vtt`, `.ass`/`.ssa` with a video on your device; **the video is never uploaded**, only its file name and length | as your own text (20 MiB) | Reader → Add text → **Watch a video with subtitles** (`/reader/video`); `POST /api/library/import` with `videoName` and `videoMs` | [Video with subtitles](Video) |
 | An epub book | `.epub` (a zip) | 20 MiB; the zip at most 2,000 files, 50 MiB per file, 200 MiB unpacked | Reader → **Add an epub**; `POST /api/library/upload` | [Reader](Reader#importing-books) |
 | A PDF | `.pdf`, with a text layer or scanned (pictures of text) | 20 MiB, 2,000 pages, read on your device within 2 minutes; scanned pages are read one by one with text recognition, each a read of your hourly limit; only the pages' text goes to the server and counts towards your storage | Reader → **Add your own text** → File; `POST /api/library/import` (kind `pdf`) | [Reader](Reader#a-pdf) |
 | Aozora Bunko and Project Gutenberg | public-domain works, fetched by the server | one work per request, from an allow-list of hosts; not behind a mandatory outbound proxy | Reader → **Browse graded readers and public-domain texts** (`/reader/sources`); `POST /api/library/sources/{source}/import` | [Reader](Reader#importing-books) |
@@ -26,7 +27,9 @@ the import shows a preview first (title, detected language, format, encoding, le
 stores the book only when you confirm. The format comes from the file name's extension, else from the content
 (a zip is an epub, `WEBVTT` is WebVTT, `[Script Info]` is ASS, a numbered timing block is SRT, anything else is
 text); a picture or other binary content is refused. A PDF chosen there is read on the device instead (next paragraph). A text is split into chapters at heading lines such as
-第一章; subtitles become chapters of ten minutes, one paragraph per cue. A web page is fetched by the server through its
+第一章; subtitles become chapters of ten minutes, one paragraph per cue, each with its time on the video (formatting
+tags, ASS override blocks and ASS drawings are dropped). A subtitle file sent from the video page is a *video text*
+(source `video`), linked to the video's file name and length; the video itself never reaches the server. A web page is fetched by the server through its
 network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows
 them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)). Uploading your
 own books and texts needs the group permission **Upload books and texts**; the built-in sources stay available

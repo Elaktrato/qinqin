@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/reader/sentence-sources.json';
 import type { SentenceSource } from '#lib/api/types.ts';
-import { LIBRARY_HREF, SOURCES_HREF, bookHref, parseAt, parseRoute, safeHttpUrl, sourceHref } from './route';
+import {
+	LIBRARY_HREF,
+	SOURCES_HREF,
+	VIDEO_HREF,
+	bookHref,
+	parseAt,
+	parseRoute,
+	safeHttpUrl,
+	sourceHref,
+	videoHref
+} from './route';
 
 describe('sentence source links (contract reader/sentence-sources.json)', () => {
 	for (const c of fixture.link) {
@@ -33,6 +43,16 @@ describe('parseRoute', () => {
 		expect(parseRoute('book/12')).toEqual({ view: 'book', id: 12, chapter: 0 });
 		expect(parseRoute('book/12/3')).toEqual({ view: 'book', id: 12, chapter: 3 });
 		expect(parseRoute('/book/12/0/')).toEqual({ view: 'book', id: 12, chapter: 0 });
+	});
+
+	it('parses the video page, new or of a video text (#470)', () => {
+		expect(parseRoute('video')).toEqual({ view: 'video', id: null });
+		expect(parseRoute('/video/7/')).toEqual({ view: 'video', id: 7 });
+		expect(parseRoute('video/0')).toEqual(library);
+		expect(parseRoute('video/x')).toEqual(library);
+		expect(parseRoute('video/7/1')).toEqual(library);
+		expect(VIDEO_HREF).toBe('/reader/video');
+		expect(videoHref(7)).toBe('/reader/video/7');
 	});
 
 	it('falls back to the library for anything malformed', () => {

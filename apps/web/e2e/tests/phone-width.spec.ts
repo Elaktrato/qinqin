@@ -1561,3 +1561,27 @@ test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % st
 		await expectNoSidewaysScroll(page, '/study/session answer (largest reading settings)');
 	});
 });
+
+test('the video page fits a 360 px phone: before a choice, and the player with its subtitle bar (#470)', async ({
+	page,
+	learner
+}) => {
+	const fixture = (name: string): string => fileURLToPath(new URL(`../fixtures/video/${name}`, import.meta.url));
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	await check(page, '/reader/video');
+	await page.getByLabel(msg('reader.video.chooseVideo')).setInputFiles(fixture('ep.webm'));
+	await expect(page.getByText(msg('reader.video.chosenVideo', { name: 'ep.webm', length: '0:08' }))).toBeVisible();
+	await page.getByLabel(msg('reader.video.chooseSubtitles')).setInputFiles(fixture('ep.ja.ass'));
+	await expectNoSidewaysScroll(page, '/reader/video with a video and subtitles');
+	await page.getByRole('button', { name: msg('reader.video.start') }).click();
+	await expect(page).toHaveURL(/\/reader\/video\/\d+$/);
+	await page.locator('video').evaluate(
+		(v: HTMLVideoElement) =>
+			new Promise<void>((resolve) => {
+				v.addEventListener('seeked', () => resolve(), { once: true });
+				v.currentTime = 1;
+			})
+	);
+	await expect(page.getByRole('group', { name: msg('reader.video.subtitles') })).toHaveText('私は学生です。');
+	await expectNoSidewaysScroll(page, '/reader/video/<id> the player');
+});

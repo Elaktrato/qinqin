@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #470 — video with subtitles (contract 168)
+
+- **`library/import.json`**: subtitle chapters keep their cues' times, `cues: [{start, end}]` in milliseconds, one per
+  paragraph (a repeated cue extends the one before it; `cueMaxMs`; ASS drawings left out). New fixture cases.
+- **`POST /api/library/import`** takes `videoName` and `videoMs` with a subtitle file (`uploads/intake.json` lists the
+  two fields): the book is a video text, `source` `video`, and the book rows gain `video` (`{name, durationMs}` or
+  `null`; `library/rows.json`, `sync/pull-page.json` `shapes.books`). The video itself is never sent.
+- **`reader/sentence-sources.json`**: a source may carry `time` (milliseconds, only in a video text, at most
+  `limits.maxTime`); the label names the time instead of the chapter. The pull and backups ship it.
+
 ## #469 — PDFs in the Reader (contract 167)
 
 - **`POST /api/library/import` takes kind `pdf`** (`library/pdf.json`, `library/README.md` "A PDF"): the device reads

@@ -1,7 +1,11 @@
 import type { SentenceSource } from '#lib/api/types.ts';
 
 export type ReaderRoute =
-	{ view: 'library' } | { view: 'sources' } | { view: 'import' } | { view: 'book'; id: number; chapter: number };
+	| { view: 'library' }
+	| { view: 'sources' }
+	| { view: 'import' }
+	| { view: 'book'; id: number; chapter: number }
+	| { view: 'video'; id: number | null };
 
 export const LIBRARY_HREF = '/reader';
 export const SOURCES_HREF = '/reader/sources';
@@ -11,6 +15,13 @@ export const IMPORT_HREF = '/reader/import';
 /** sourceHref of the browser opened on one source's tab (the Read place's Graded tile, the Import page's rows). */
 export function sourceTabHref(id: string): string {
 	return `${SOURCES_HREF}?source=${encodeURIComponent(id)}`;
+}
+
+/** The video page (#470): a new video with its subtitles; with an id, the video text to watch again. */
+export const VIDEO_HREF = '/reader/video';
+
+export function videoHref(id: number): string {
+	return `${VIDEO_HREF}/${id}`;
 }
 
 export function bookHref(id: number, chapter = 0): string {
@@ -37,6 +48,11 @@ export function parseRoute(rest: string): ReaderRoute {
 	if (parts.length === 0) return library;
 	if (parts[0] === 'sources' && parts.length === 1) return { view: 'sources' };
 	if (parts[0] === 'import' && parts.length === 1) return { view: 'import' };
+	if (parts[0] === 'video' && parts.length === 1) return { view: 'video', id: null };
+	if (parts[0] === 'video' && parts.length === 2) {
+		const id = parseIndex(parts[1]);
+		if (id !== null && id > 0) return { view: 'video', id };
+	}
 	if (parts[0] === 'book' && (parts.length === 2 || parts.length === 3)) {
 		const id = parseIndex(parts[1]);
 		const chapter = parts.length === 3 ? parseIndex(parts[2]) : 0;

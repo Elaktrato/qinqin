@@ -1,5 +1,15 @@
 import { ApiError, api } from './client';
-import type { Book, Bookmark, Chapter, GradedText, Highlight, HighlightColor, SourceInfo, SourceResult } from './types';
+import type {
+	Book,
+	BookVideo,
+	Bookmark,
+	Chapter,
+	GradedText,
+	Highlight,
+	HighlightColor,
+	SourceInfo,
+	SourceResult
+} from './types';
 
 /** listAllBooks lists the books of all the caller's workspaces (each carries its workspaceId). */
 export function listAllBooks(): Promise<Book[]> {
@@ -162,6 +172,8 @@ export interface ImportInput {
 	pages?: unknown;
 	/** The title the learner confirmed; empty or absent = the detected one. */
 	title?: string;
+	/** A video text (#470): the video's name and length go with its subtitle file; the video itself never does. */
+	video?: BookVideo;
 }
 
 /** ImportPreview is what POST /api/library/import answers with preview=1 (library/README.md). */
@@ -196,6 +208,10 @@ function importForm(input: ImportInput, preview: boolean): FormData {
 			})
 		);
 	if (input.title) form.append('title', input.title);
+	if (input.video) {
+		form.append('videoName', input.video.name);
+		form.append('videoMs', String(input.video.durationMs));
+	}
 	if (preview) form.append('preview', '1');
 	return form;
 }

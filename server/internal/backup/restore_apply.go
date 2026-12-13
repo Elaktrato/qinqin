@@ -194,7 +194,7 @@ func (st *restoreTx) sentences() (map[int64]int64, error) {
 	ctx, tx, userID, a, m, res := st.ctx, st.tx, st.userID, st.a, st.m, st.res
 	insSent, err := tx.PrepareContext(ctx, `INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at, ai_provider, ai_model, ai_level,
 		source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end,
-		translation_ai_provider, translation_ai_model) VALUES (?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)`)
+		translation_ai_provider, translation_ai_model, source_time_ms) VALUES (?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?)`)
 	if err != nil {
 		return nil, err
 	}
@@ -228,7 +228,7 @@ func (st *restoreTx) sentences() (map[int64]int64, error) {
 			trMark = *s.TranslationAI
 		}
 		r, err := insSent.ExecContext(ctx, ne, userID, s.Hanzi, s.Pinyin, s.Translation, s.UpdatedAt, aiProvider, aiModel, aiLevel,
-			src.Kind, src.Title, src.Chapter, src.Paragraph, src.Start, src.End, trMark.Provider, trMark.Model)
+			src.Kind, src.Title, src.Chapter, src.Paragraph, src.Start, src.End, trMark.Provider, trMark.Model, src.Time)
 		if err != nil {
 			return fmt.Errorf("backup: sentence: %w", err)
 		}
@@ -273,9 +273,10 @@ func (st *restoreTx) library(sourceBooks map[int64]int64) error {
 			break
 		}
 		r, err := tx.ExecContext(ctx, `INSERT INTO library_books (user_id, workspace_id, language, title, author, source, source_id, source_url,
-			attribution, license_note, chapter_count, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			attribution, license_note, chapter_count, position, created_at, updated_at, video_name, video_ms)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			userID, m.Workspaces[b.WorkspaceID], b.Language, b.Title, b.Author, b.Source, b.SourceID, b.SourceURL,
-			b.Attribution, b.LicenseNote, b.ChapterCount, b.Position, b.CreatedAt, now)
+			b.Attribution, b.LicenseNote, b.ChapterCount, b.Position, b.CreatedAt, now, b.VideoName, b.VideoMs)
 		if err != nil {
 			return fmt.Errorf("backup: book: %w", err)
 		}

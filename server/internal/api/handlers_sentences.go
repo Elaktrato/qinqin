@@ -81,7 +81,7 @@ func (s *dictAPI) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 		b, err := s.library().Get(r.Context(), u.ID, req.Source.BookID)
 		switch {
 		case err == nil:
-			book = &sentences.SourceBook{Language: b.Language, ChapterCount: b.ChapterCount, Title: b.Title}
+			book = &sentences.SourceBook{Language: b.Language, ChapterCount: b.ChapterCount, Title: b.Title, Video: b.Video != nil}
 		case !errors.Is(err, library.ErrNotFound):
 			writeInternal(w, r)
 			return

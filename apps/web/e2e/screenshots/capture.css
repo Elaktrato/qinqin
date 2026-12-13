@@ -9,3 +9,10 @@
 	--font-hanzi-hant: 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
 	--font-hanzi-jpan: 'IPAGothic', 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
 }
+
+/* The video page (#470): the browser's own video controls (the play button, the timeline, a loading circle while a
+   frame decodes) are Chromium's drawing, not the app's, and change with its version and its timing; a shot leaves
+   them out and keeps the frame, the subtitle bar and the app's own controls. */
+video::-webkit-media-controls {
+	display: none !important;
+}

@@ -73,6 +73,7 @@ const ROUTES = (ids: Ids): string[] => [
 	'/plan',
 	'/reader',
 	'/reader/import',
+	'/reader/video',
 	'/reader/sources',
 	`/reader/book/${ids.book}/0`,
 	'/journal',

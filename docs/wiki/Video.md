@@ -1,0 +1,60 @@
+# Video with subtitles
+
+Watch a video from your own device with its subtitles, tap a word in the subtitles to look it up, and add it to a
+deck with the line it was in (#470). The page is part of the [Reader](Reader): **Read → Add text → Watch a video with
+subtitles** (`/reader/video`), in a Chinese or Japanese workspace.
+
+**The video stays on your device.** It is never uploaded, and no video or audio is sent to the server: the page says
+so before you choose anything. Only the subtitle file goes to your server, where it becomes a text in your library
+(a *video text*), linked to the video by the video file's name and length. Your place in the video is that text's
+reading position.
+
+## Starting a video
+
+1. **Choose a video**: a video file this browser can play (for example `.mp4` or `.webm`; what plays depends on the
+   browser and the phone). The page reads its length from the file; a file the browser cannot play is said so at
+   once, before anything is sent.
+2. **Choose the subtitles**: the video's subtitle file in the workspace's language, `.srt`, `.vtt` or `.ass`/`.ssa`, up
+   to 20 MB (the same limits as [importing your own text](Import-formats#books-and-texts-the-reader)).
+3. **Start watching.** The server reads the subtitles (formatting tags, ASS styling and drawings are dropped; only the
+   text stays) and the player opens. The same video and subtitles again open the text made the first time.
+
+Adding a video text needs the group permission **Upload books and texts**, as any import does
+([Users and registration](Admin-users-and-registration)).
+
+## Watching
+
+The subtitle bar under the video shows the line that has started last (dimmed once it has ended and the next has not
+begun). Every word in it is underlined:
+
+- **Tap or click a word** to pause the video and open the Reader's lookup: the popup on a desktop, the bottom sheet on
+  a phone. **Add to deck** adds the word and saves the line as the card's example sentence, together with the line's
+  time on the video. The word's page then shows "From *title*, 10:05" under the sentence. A mouse also gets the
+  Reader's hover lookup.
+- **Replay line** plays the line again from its start and stops at its end.
+- **Readings over words** (Never, Always, Smart) is the Reader's own setting for the workspace
+  ([Display settings](Reader#display-settings)): furigana over Japanese kanji, pinyin over Chinese words, hidden for
+  words you know in Smart. Hidden romanisation (Settings) applies here too.
+- **Full screen** (the corner button) takes the video and the subtitle bar together; on an Android phone the screen
+  turns sideways where the browser allows it. The browser's own full-screen button is left out, since it would hide
+  the subtitles.
+- **Read the subtitles as text** opens the same video text in the Reader, at the line you are on.
+
+Watched time counts as reading this text: it goes into the [heatmap and daily goals](Stats-and-heatmap) like time in
+the Reader (while the video plays or you use the page; a page left alone stops counting after two minutes).
+
+## Watching again
+
+A video text is in your library with "Video · *file name*" under its title; its row opens the video page. The video
+itself was never kept, so the page asks you to **choose the video** this text was made for (its name and length are
+shown). If the file you choose has another length (more than two seconds apart), the page says the lines may not
+match and plays it anyway. The video opens at the line where you stopped, on any device.
+
+A video text is a library text like any other: bookmarks, highlights, backups and sharing treat it so; a shared copy
+is a video text too, watched with the other person's own copy of the video.
+
+## Not yet
+
+Planned for later stages of #470: a second subtitle in your own language, previous and next line, pausing after each
+line, slower playback, an A–B loop and keyboard shortcuts; a card that replays its line from the video; subtitles
+inside the video file; and videos from a link.

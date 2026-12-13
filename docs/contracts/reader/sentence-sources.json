@@ -1,8 +1,8 @@
 {
  "version": 1,
  "rule": "reader/sentence-sources",
- "doc": "Sentence sources (#280): a saved book sentence keeps its book, chapter and position (the word's code-point range in the paragraph). check, merge and detach: Go server/internal/sentences/source_contract_test.go; link, at and label: web lib/entry/sentenceSource.test.ts and lib/features/reader/route.test.ts.",
- "limits": { "maxParagraph": 100000, "maxOffset": 100000 },
+ "doc": "Sentence sources (#280): a saved book sentence keeps its book, chapter and position (the word's code-point range in the paragraph); a line of a video text (#470) also keeps its time on the video, time in milliseconds (0 <= time <= limits.maxTime, only in a book with a video; absent otherwise), and its label names the time (m:ss, or h:mm:ss from an hour) instead of the chapter. check, merge and detach: Go server/internal/sentences/source_contract_test.go; link, at and label: web lib/entry/sentenceSource.test.ts and lib/features/reader/route.test.ts.",
+ "limits": { "maxParagraph": 100000, "maxOffset": 100000, "maxTime": 359999999 },
  "check": [
   { "name": "a word in one of the caller's books", "entryLanguage": "zh",
     "book": { "owner": "caller", "language": "zh", "chapterCount": 3 },
@@ -45,7 +45,28 @@
     "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": -1, "end": 4 }, "want": "invalid" },
   { "name": "an end over the limit", "entryLanguage": "zh",
     "book": { "owner": "caller", "language": "zh", "chapterCount": 3 },
-    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 100001 }, "want": "invalid" }
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 100001 }, "want": "invalid" },
+  { "name": "a line of a video text keeps its time", "entryLanguage": "zh",
+    "book": { "owner": "caller", "language": "zh", "chapterCount": 3, "video": true },
+    "source": { "bookId": 5, "chapter": 1, "paragraph": 2, "start": 0, "end": 2, "time": 605000 }, "want": "ok" },
+  { "name": "the start of the video", "entryLanguage": "zh",
+    "book": { "owner": "caller", "language": "zh", "chapterCount": 1, "video": true },
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 2, "time": 0 }, "want": "ok" },
+  { "name": "the largest time", "entryLanguage": "zh",
+    "book": { "owner": "caller", "language": "zh", "chapterCount": 1, "video": true },
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 2, "time": 359999999 }, "want": "ok" },
+  { "name": "a video text without a time", "entryLanguage": "zh",
+    "book": { "owner": "caller", "language": "zh", "chapterCount": 1, "video": true },
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 2 }, "want": "ok" },
+  { "name": "a time in a book without a video", "entryLanguage": "zh",
+    "book": { "owner": "caller", "language": "zh", "chapterCount": 3 },
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 2, "time": 1000 }, "want": "invalid" },
+  { "name": "a negative time", "entryLanguage": "zh",
+    "book": { "owner": "caller", "language": "zh", "chapterCount": 3, "video": true },
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 2, "time": -1 }, "want": "invalid" },
+  { "name": "a time over the limit", "entryLanguage": "zh",
+    "book": { "owner": "caller", "language": "zh", "chapterCount": 3, "video": true },
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 2, "time": 360000000 }, "want": "invalid" }
  ],
  "merge": [
   { "name": "a new sentence stores the source", "existing": null,
@@ -63,6 +84,12 @@
     "existing": { "own": true, "source": { "bookId": 6, "chapter": 0, "paragraph": 7, "start": 1, "end": 3 } },
     "source": null,
     "want": { "kind": "book", "bookId": 6, "title": "Book six", "chapter": 0, "paragraph": 7, "start": 1, "end": 3 } },
+  { "name": "a sentence from a video text keeps the time", "existing": null,
+    "source": { "bookId": 5, "chapter": 1, "paragraph": 2, "start": 3, "end": 5, "time": 605000 },
+    "want": { "kind": "book", "bookId": 5, "title": "Book five", "chapter": 1, "paragraph": 2, "start": 3, "end": 5, "time": 605000 } },
+  { "name": "an own sentence without a source takes the time too", "existing": { "own": true, "source": null },
+    "source": { "bookId": 5, "chapter": 0, "paragraph": 0, "start": 0, "end": 1, "time": 0 },
+    "want": { "kind": "book", "bookId": 5, "title": "Book five", "chapter": 0, "paragraph": 0, "start": 0, "end": 1, "time": 0 } },
   { "name": "a pack sentence gets no source", "existing": { "own": false, "source": null },
     "source": { "bookId": 5, "chapter": 1, "paragraph": 2, "start": 3, "end": 5 }, "want": null }
  ],
@@ -123,6 +150,10 @@
   { "name": "an untitled book", "source": { "kind": "book", "bookId": 5, "title": "  ", "chapter": 0, "paragraph": 0, "start": 0, "end": 1 },
     "want": { "title": null, "chapter": 1, "linked": true } },
   { "name": "a deleted book keeps its title, without a link", "source": { "kind": "book", "bookId": null, "title": "Book five", "chapter": 0, "paragraph": 0, "start": 0, "end": 1 },
-    "want": { "title": "Book five", "chapter": 1, "linked": false } }
+    "want": { "title": "Book five", "chapter": 1, "linked": false } },
+  { "name": "a line of a video names its time instead of the chapter", "source": { "kind": "book", "bookId": 5, "title": "第一集", "chapter": 1, "paragraph": 2, "start": 3, "end": 5, "time": 605500 },
+    "want": { "title": "第一集", "chapter": 2, "linked": true, "time": "10:05" } },
+  { "name": "an hour and more", "source": { "kind": "book", "bookId": 5, "title": "第一集", "chapter": 6, "paragraph": 0, "start": 0, "end": 1, "time": 3723000 },
+    "want": { "title": "第一集", "chapter": 7, "linked": true, "time": "1:02:03" } }
  ]
 }

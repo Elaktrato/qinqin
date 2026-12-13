@@ -141,7 +141,7 @@ func ImportPack(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error
 const sentenceColumns = `id, entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at, ai_provider, ai_model,
 	credit_id, credit_owner, credit_tr_id, credit_tr_owner,
 	source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end,
-	translation_ai_provider, translation_ai_model`
+	translation_ai_provider, translation_ai_model, source_time_ms`
 
 // tatoebaPage is the page of a sentence on Tatoeba; a credited pack
 // sentence's id is its Tatoeba id.
@@ -170,14 +170,14 @@ func scanSentence(row interface{ Scan(...any) error }) (model.Sentence, error) {
 		creditID, trID      int64
 		owner, trOwner      string
 		src                 model.SentenceSource
-		srcBook             sql.NullInt64
+		srcBook, srcTime    sql.NullInt64
 		trProvider, trModel string
 	)
 	if err := row.Scan(&s.ID, &s.EntryID, &s.SourcePack, &userID,
 		&s.Hanzi, &s.Pinyin, &s.Translation, &updatedAt, &aiProvider, &aiModel,
 		&creditID, &owner, &trID, &trOwner,
 		&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End,
-		&trProvider, &trModel); err != nil {
+		&trProvider, &trModel, &srcTime); err != nil {
 		return s, err
 	}
 	s.TranslationAI = AIMark(trProvider, trModel)
@@ -186,6 +186,10 @@ func scanSentence(row interface{ Scan(...any) error }) (model.Sentence, error) {
 		if srcBook.Valid {
 			id := srcBook.Int64
 			src.BookID = &id
+		}
+		if srcTime.Valid {
+			tm := srcTime.Int64
+			src.Time = &tm
 		}
 		s.Source = &src
 	}
@@ -361,13 +365,13 @@ func Get(ctx context.Context, sqlDB *sql.DB, id, viewerID int64) (model.Sentence
 // and phrases (the reader saves book sentences on whatever was looked up). The row carries its owner and no source pack, so
 // pack imports and uninstalls never touch it.
 func AddUser(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, s model.Sentence) (int64, error) {
-	src, book := sourceColumns(s.Source)
+	src, book, tm := sourceColumns(s.Source)
 	res, err := sqlDB.ExecContext(ctx, `
 		INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at,
-			source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end)
-		VALUES (?, '', ?, ?, ?, ?, ?, ?, `+ownBook+`, ?, ?, ?, ?, ?)`,
+			source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end, source_time_ms)
+		VALUES (?, '', ?, ?, ?, ?, ?, ?, `+ownBook+`, ?, ?, ?, ?, ?, ?)`,
 		entryID, userID, s.Hanzi, s.Pinyin, s.Translation, pack.Now(),
-		src.Kind, book, userID, src.Title, src.Chapter, src.Paragraph, src.Start, src.End)
+		src.Kind, book, userID, src.Title, src.Chapter, src.Paragraph, src.Start, src.End, tm)
 	if err != nil {
 		return 0, fmt.Errorf("add sentence of user %d on entry %d: %w", userID, entryID, err)
 	}

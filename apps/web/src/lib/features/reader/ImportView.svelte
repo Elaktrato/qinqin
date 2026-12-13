@@ -11,7 +11,7 @@
 	import { IconButton, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
 	import ImportPanel from './ImportPanel.svelte';
 	import { apiErrorMessage } from './errors';
-	import { LIBRARY_HREF, sourceTabHref } from './route';
+	import { LIBRARY_HREF, VIDEO_HREF, sourceTabHref } from './route';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import type { Book } from '#lib/api/types.ts';
 
@@ -59,6 +59,13 @@
 				<p class="hint">{t('reader.library.unsupported')}</p>
 			{/if}
 		</section>
+
+		{#if bookLanguage}
+			<section aria-labelledby="video-heading">
+				<SectionHeading id="video-heading" text={t('reader.import.video')} />
+				<Row label={t('reader.import.watchVideo')} sub={t('reader.import.watchVideoSub')} href={VIDEO_HREF} />
+			</section>
+		{/if}
 
 		<section aria-labelledby="libraries-heading">
 			<SectionHeading id="libraries-heading" text={t('reader.import.libraries')} />

@@ -110,7 +110,9 @@
     "kind",
     "url",
     "title",
-    "preview"
+    "preview",
+    "videoName",
+    "videoMs"
    ],
    "storage": "memory",
    "totalSeconds": 300,

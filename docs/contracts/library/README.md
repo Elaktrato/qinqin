@@ -11,10 +11,11 @@ handlers with two users by `server/internal/api/contract_library_test.go`.
 
 | Row | Keys |
 | --- | --- |
-| book | `id`, `workspaceId`, `language`, `title`, `author`, `source`, `sourceId`, `sourceUrl`, `attribution`, `licenseNote`, `chapterCount`, `position`, `createdAt`, `updatedAt` |
+| book | `id`, `workspaceId`, `language`, `title`, `author`, `source`, `sourceId`, `sourceUrl`, `attribution`, `licenseNote`, `chapterCount`, `position`, `createdAt`, `updatedAt`, `video` |
 | bookmark | `id`, `bookId`, `position`, `label`, `createdAt`, `updatedAt` |
 | highlight | `id`, `bookId`, `chapter`, `paragraph`, `start`, `end`, `text`, `color`, `note`, `createdAt`, `updatedAt` |
 
+- `video` is `{name, durationMs}` for a video text (#470, below), `null` for every other book.
 - Times are RFC 3339 UTC seconds. `updatedAt` is the row's write stamp: creation, then a position `PUT`
   (book), a relabel (bookmark), a colour or note edit (highlight). A request that changes nothing (an
   existing bookmark at the same position, a highlight edit with no field) leaves it.
@@ -24,10 +25,12 @@ handlers with two users by `server/internal/api/contract_library_test.go`.
 
 ## Chapters
 
-`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?, page?}`: `paragraphs` is a list of
-paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub (or a
-PDF, #469) that declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as
-false. `page` is present only on the chapters of a PDF: the page (from 1) the chapter was read from.
+`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?, page?, cues?}`: `paragraphs` is a
+list of paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub
+(or a PDF, #469) that declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as
+false. `page` is present only on the chapters of a PDF: the page (from 1) the chapter was read from. `cues` is present
+only on a chapter read from subtitles (#470): one `{start, end}` per paragraph, in milliseconds of the video
+(`import.json` `subtitles`); a client treats a missing key, or one whose length is not the paragraphs', as no times.
 
 ## Rules
 
@@ -97,8 +100,19 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   code points is cut at paragraph boundaries, the later parts titled `<title> (2)`, `(3)`….
 - **Subtitles**: SRT, VTT (NOTE, STYLE, REGION skipped) and ASS/SSA (`[Events]`, `Format`, `Dialogue`; `Comment`
   skipped; `{…}` dropped, `\N` a line break, `\h` a space). Tags and entities removed; a cue's lines joined directly
-  next to a CJK character, else with a space; empty cues and a cue equal to the one before dropped; sorted by start.
-  One cue is one paragraph; chapters are 10-minute windows titled `H:MM:SS`.
+  next to a CJK character, else with a space; empty cues dropped; sorted by start; a cue equal to the one before is
+  dropped and the one before ends at the later end. One cue is one paragraph; chapters are 10-minute windows titled
+  `H:MM:SS`. Each chapter keeps its cues' times (`cues`, #470): the end is the timing line's second time (VTT's
+  settings after it ignored; ASS's `End` field); an end that is missing, unreadable or before the start is the
+  start. A time from `cueMaxMs` (100 hours) on is unreadable, so its cue is skipped when it is the start. ASS
+  drawings (the text after a `\p1` override, up to `\p0`) are left out with the overrides.
+- **Video texts** (#470): the video page sends a subtitle file (kind `file`) with `videoName` (the video file's name,
+  cleaned as a title is: control characters as spaces, bidi controls dropped, white space collapsed; 1 to 255 code
+  points) and `videoMs` (its length in whole milliseconds, 1 to under 100 hours). Both or neither; anything else is
+  400 `bad_request`, and with a file that is not SRT, VTT or ASS 415 `import_unsupported`. The book's `source` is
+  `video` (so the same file is a plain text and a video text once each) and `video` is `{name, durationMs}`. The video
+  itself never reaches the server. A video text is a library book like any other (bookmarks, highlights, backups,
+  sharing: a linked copy keeps `video`); its reading position is the line on screen.
 - **Web page**: fetched under the network guard (`server/internal/netguard`): the address actually dialled is
   checked after DNS, each redirect (at most 5) before it is followed, no proxy; 20 s and `maxBytes`. Private
   addresses only with `QINQIN_IMPORT_ALLOW_PRIVATE`; link-local, metadata, unspecified and multicast never. A refused
