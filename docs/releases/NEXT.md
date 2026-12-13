@@ -9,6 +9,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Video with subtitles (#470, first stage).** In a Chinese or Japanese workspace, **Read → Add text → Watch a
+  video with subtitles** plays a video from your device with its `.srt`, `.vtt` or `.ass` subtitle file. The subtitle
+  bar under the video shows the current line; tap a word to pause and look it up in the Reader's popup (the bottom
+  sheet on a phone), and **Add to deck** saves the line as the card's example sentence with its time on the video
+  ("From *title*, 10:05" on the word's page). **Replay line** plays the line again; furigana and pinyin follow the
+  Reader's **Readings over words**; **Full screen** keeps the subtitles. **The video never leaves your device**: only
+  the subtitles are saved, as a text in your library linked to the video's file name and length, and your place in
+  it is that text's reading position; opening it again asks for the video file. Watched time counts as reading in the
+  heatmap and goals. For administrators: `POST /api/library/import` takes the video's name and length with a subtitle
+  file, subtitle chapters keep their cue times, saved sentences may keep a line's time (contract 167, migration 123)
+  ([Video with subtitles](https://github.com/Elaktrato/qinqin/wiki/Video)).
 - **Look up from a photo (#467).** In a Chinese or Japanese workspace, the camera icon in Search's field opens **Look
   up from a photo**: take a photo of a sign, a menu or a page (or choose one), draw a box around the text if you like,
   and read it with your server's text recognition (the default) or your own AI key. The words appear beside the photo,

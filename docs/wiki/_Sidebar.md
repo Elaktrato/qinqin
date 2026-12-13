@@ -13,6 +13,7 @@
 - [Reminders](Reminders)
 - [Scheduling and FSRS](Scheduling-and-FSRS)
 - [Reader](Reader)
+- [Video with subtitles](Video)
 - [Grammar lessons](Grammar-lessons)
 - [Scripts trainer](Scripts-trainer)
 - [Practice and drills](Practice-and-drills)
