@@ -5,7 +5,8 @@ deck with the line it was in (#470). The page is part of the [Reader](Reader): *
 subtitles** (`/reader/video`), in a Chinese or Japanese workspace.
 
 **The video stays on your device.** It is never uploaded, and no video or audio is sent to the server: the page says
-so before you choose anything. Only the subtitle file goes to your server, where it becomes a text in your library
+so before you choose anything. The same goes for the sound of the lines your cards keep ([Cards from a
+video](#cards-from-a-video)). Only the subtitle file goes to your server, where it becomes a text in your library
 (a *video text*), linked to the video by the video file's name and length. Your place in the video is that text's
 reading position.
 
@@ -31,7 +32,8 @@ begun). Every word in it is underlined:
   a phone. **Add to deck** adds the word and saves the line as the card's example sentence, together with the line's
   time on the video. The word's page then shows "From *title*, 10:05" under the sentence. A mouse also gets the
   Reader's hover lookup.
-- **Replay line** plays the line again from its start and stops at its end.
+- **Replay line** (the circling arrow under the subtitles) plays the line again from its start and stops at its end.
+  The arrows on either side go to the **previous** and the **next line**.
 - **Readings over words** (Never, Always, Smart) is the Reader's own setting for the workspace
   ([Display settings](Reader#display-settings)): furigana over Japanese kanji, pinyin over Chinese words, hidden for
   words you know in Smart. Hidden romanisation (Settings) applies here too.
@@ -40,8 +42,67 @@ begun). Every word in it is underlined:
   the subtitles.
 - **Read the subtitles as text** opens the same video text in the Reader, at the line you are on.
 
+The quiet line under these buttons says which line you are on and which study tool is on.
+
 Watched time counts as reading this text: it goes into the [heatmap and daily goals](Stats-and-heatmap) like time in
 the Reader (while the video plays or you use the page; a page left alone stops counting after two minutes).
+
+## Study tools
+
+The sliders button next to Full screen opens the **study tools** (#554), so the player itself keeps only a few
+buttons:
+
+- **Pause after each line**: the video stops at the end of every line, so you can read it, look words up or say it
+  aloud; play goes on to the next line.
+- **Speed**: normal, 0.75× or 0.5×, with the pitch kept.
+- **A–B loop**: **Loop this line** plays the line on screen again and again; **Start a loop here** marks the first
+  line (A), and **End the loop here** on a later line (B) loops everything between them. The line under the buttons
+  shows the loop, with **Stop the loop**. A loop goes by whole lines, so it always starts and ends with a line.
+- **Second subtitle**: add a second subtitle file for the same video, in any language (usually a translation into
+  your own), `.srt`, `.vtt` or `.ass`. It stays **hidden** under the line until you tap **Show the second subtitle**,
+  and hides again on the next line; **Always show it** keeps it on. Lines whose times differ a little from the main
+  subtitles are matched by their time. Your server reads the file with the same reader as the main subtitles and
+  **keeps nothing**; the lines are kept **on this device only** (in the browser's storage), not in your library, a
+  backup or on another device. Removing the video text from this device's library or signing out here removes them.
+- **Keyboard shortcuts** opens the list of keys.
+
+The speed, pause after each line and Always show it are remembered on this device.
+
+### Keyboard
+
+On a computer the video page has its own keys (they can be changed in **Settings → Keyboard**, and `?` lists them):
+
+| Key | |
+| --- | --- |
+| Space or K | play or pause |
+| `,` or ← | previous line |
+| `.` or → | next line |
+| R | replay the line |
+| P | pause after each line on or off |
+| T | show or hide the second subtitle |
+| L | A–B loop: the first press marks A, the second B, the third stops the loop |
+| S | speed: normal, 0.75×, 0.5×, then normal again |
+| F | full screen on or off |
+
+The keys work wherever the focus is on the page, also on the video itself, except in a text field; a focused button
+keeps Space and Enter. They pause while the study tools, a word's lookup or the `?` list are open.
+
+## Cards from a video
+
+A word you add from the video page (Add to deck, Save this sentence or Reading card in its lookup) keeps the **sound of
+its line** for its card (#554). The page cuts it from the video **on this device**, by playing the line once at normal
+speed into a recording that only the page hears (you don't hear it, and the video goes on as before); it takes as
+long as the line. The clip is the line from its start to its end, at most 15 seconds.
+
+Where the clip is, a small play button sits after the sentence's source line ("From *title*, 10:05 ▶"): on the
+word's page and on the card's answer while you study. It plays the line in the video's own voice.
+
+The clip is **kept on this device only** (in the browser's storage), like the second subtitle: it is never uploaded,
+synced to your other devices or put in a backup, and your server never sees it. Up to 50 MB of clips are kept per
+person on a device, about a thousand lines; past that the oldest go first. Removing the video text from this device's
+library or signing out here removes its clips. On another device, or once a clip is gone, the card shows its source
+line as before and plays what it played before (the word's recording or a voice); there is nothing to set up. No clip
+is cut while the video playing has another length than the one the text was made for, since its lines may not match.
 
 ## Watching again
 
@@ -55,6 +116,6 @@ is a video text too, watched with the other person's own copy of the video.
 
 ## Not yet
 
-Planned for later stages of #470: a second subtitle in your own language, previous and next line, pausing after each
-line, slower playback, an A–B loop and keyboard shortcuts; a card that replays its line from the video; subtitles
-inside the video file; and videos from a link.
+Planned for a later stage (#554): opening the video at a card's saved time from the word page. Not planned yet:
+subtitles inside the video file, and videos from a link; a clip for a card added before clips existed (or on another
+device) is not made afterwards.

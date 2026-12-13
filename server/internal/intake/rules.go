@@ -44,7 +44,7 @@ var (
 	// subtitle or epub file; the URL kind sends no file.
 	TextImport = Rule{
 		Name: "text", Field: "file", Optional: true, MaxBytes: 20 << 20, Types: []Type{TypeText, TypeZip},
-		Fields: []string{"workspace", "kind", "url", "title", "preview", "videoName", "videoMs"},
+		Fields: []string{"workspace", "kind", "url", "title", "preview", "videoName", "videoMs", "lines"},
 		Memory: true, Total: TotalText, Idle: IdleWindow,
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "Text too large."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "import_unsupported", "Not a text, epub, subtitle file or web page this import reads."},

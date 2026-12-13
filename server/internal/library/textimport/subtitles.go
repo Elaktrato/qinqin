@@ -303,3 +303,59 @@ func cueText(ls []string) string {
 func isCJK(r rune) bool {
 	return unicode.Is(unicode.Han, r) || (r >= 0x3000 && r <= 0x30FF) || (r >= 0xFF00 && r <= 0xFFEF)
 }
+
+// Line is one line of a second subtitle (#554): its cue's times in
+// milliseconds and its text.
+type Line struct {
+	Start int64  `json:"start"`
+	End   int64  `json:"end"`
+	Text  string `json:"text"`
+}
+
+// Lines is a subtitle file read into its lines (import.json subtitleLines):
+// what POST /api/library/import answers with lines=1.
+type Lines struct {
+	Format   Format `json:"format"`
+	Encoding string `json:"encoding"`
+	Lines    []Line `json:"lines"`
+}
+
+// ReadSubtitleLines reads a video's second subtitle (#554): an SRT, VTT or
+// ASS file by the same reader as a video text's subtitles, into its lines in
+// time order. Unlike Import it asks for no language (a translation may be in
+// any). Nothing is stored. Errors: ErrTooLarge, ErrUnsupported (not
+// subtitles), ErrEncoding, ErrEmpty (no cue).
+func ReadSubtitleLines(filename string, data []byte, workspaceLanguage string) (Lines, error) {
+	if len(data) > MaxBytes {
+		return Lines{}, ErrTooLarge
+	}
+	format := byName(filename)
+	if format == "" {
+		format = sniff(data)
+	}
+	if err := contentAgrees(KindFile, format, data); err != nil {
+		return Lines{}, err
+	}
+	if !isSubtitles(format) {
+		return Lines{}, ErrUnsupported
+	}
+	text, encoding, err := decodeDeclared(data, "", workspaceLanguage)
+	if err != nil {
+		return Lines{}, err
+	}
+	chapters, err := subtitleChapters(text, format)
+	if err != nil {
+		return Lines{}, err
+	}
+	out := Lines{Format: format, Encoding: encoding, Lines: []Line{}}
+	for _, c := range chapters {
+		for i, p := range c.Paragraphs {
+			var b strings.Builder
+			for _, r := range p {
+				b.WriteString(r.Text)
+			}
+			out.Lines = append(out.Lines, Line{Start: c.Cues[i].Start, End: c.Cues[i].End, Text: b.String()})
+		}
+	}
+	return out, nil
+}

@@ -186,3 +186,57 @@ func TestSentenceFromAVideoKeepsTheTime(t *testing.T) {
 		t.Errorf("a time in a plain text = %d, want 422", resp.StatusCode)
 	}
 }
+
+// A video's second subtitle (#554): lines=1 reads a subtitle file in any language into its lines through the same
+// import and stores nothing.
+func TestImportSubtitleLines(t *testing.T) {
+	ts, _ := newServer(t)
+	alice := registerUser(t, ts.URL, "alice", "")
+	zh := newWorkspace(t, ts.URL, alice, "zh", "")
+	en := "1\n00:00:00,500 --> 00:00:02,500\n<b>Hello,</b> China!\n\n2\n00:00:03,000 --> 00:00:05,000\nI study Chinese.\n"
+	r := importText(t, ts.URL, alice, map[string]string{"workspace": ws(zh), "kind": "file", "lines": "1"}, "ep.en.srt", []byte(en))
+	var got struct {
+		Format   string `json:"format"`
+		Encoding string `json:"encoding"`
+		Lines    []struct {
+			Start int64  `json:"start"`
+			End   int64  `json:"end"`
+			Text  string `json:"text"`
+		} `json:"lines"`
+	}
+	cache := r.Header.Get("Cache-Control")
+	decodeJSON(t, r, &got)
+	if r.StatusCode != 200 || got.Format != "srt" || got.Encoding != "UTF-8" || len(got.Lines) != 2 ||
+		got.Lines[0].Text != "Hello, China!" || got.Lines[0].Start != 500 || got.Lines[1].End != 5000 {
+		t.Fatalf("lines: %d %+v", r.StatusCode, got)
+	}
+	if cache != "no-store" {
+		t.Errorf("Cache-Control %q", cache)
+	}
+	cases := []struct {
+		name     string
+		fields   map[string]string
+		filename string
+		content  string
+		status   int
+	}{
+		{"a paste", map[string]string{"kind": "paste"}, "p.txt", en, 400},
+		{"with a video", map[string]string{"videoName": "a.mp4", "videoMs": "1000"}, "a.srt", en, 400},
+		{"with preview", map[string]string{"preview": "1"}, "a.srt", en, 400},
+		{"another value", map[string]string{"lines": "yes"}, "a.srt", en, 400},
+		{"a text file", nil, "a.txt", "Hello.", 415},
+		{"no cue", nil, "a.vtt", "WEBVTT\n", 422},
+	}
+	for _, c := range cases {
+		f := map[string]string{"workspace": ws(zh), "kind": "file", "lines": "1"}
+		for k, v := range c.fields {
+			f[k] = v
+		}
+		if r := importText(t, ts.URL, alice, f, c.filename, []byte(c.content)); r.StatusCode != c.status {
+			t.Errorf("%s: %d, want %d", c.name, r.StatusCode, c.status)
+		}
+	}
+	if list := getJSON(t, ts.URL, "/api/library/books", alice).([]any); len(list) != 0 {
+		t.Errorf("stored %v", list)
+	}
+}

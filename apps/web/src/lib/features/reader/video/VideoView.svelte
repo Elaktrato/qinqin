@@ -200,7 +200,7 @@
 	{:else}
 		{#if mismatch}<p class="hint" role="status">{mismatch}</p>{/if}
 		{#key chosen.url}
-			<VideoPlayer {book} {lines} src={chosen.url} workspaceId={studyWorkspaceId} />
+			<VideoPlayer {book} {lines} src={chosen.url} workspaceId={studyWorkspaceId} clips={mismatch === ''} />
 		{/key}
 	{/if}
 </div>

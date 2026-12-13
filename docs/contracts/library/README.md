@@ -74,6 +74,7 @@ sources, chapter, subtitle, language, encoding and title cases), decoded by `lib
 | `url` | for `url`: an absolute `http`/`https` address without login, at most 2048 bytes |
 | `title` | optional: the confirmed title (white space collapsed, at most `titleMaxChars`); empty = detected |
 | `preview` | `1`: parse only, 200 with the preview; otherwise store, 201 with the book row |
+| `lines` | `1`: a video's second subtitle (#554, below): read the subtitle file into its lines, 200, store nothing |
 
 **Preview** (every key always present): `title`, `author`, `language`, `detectedLanguage`, `format` (`text`, `epub`,
 `srt`, `vtt`, `ass`, `html`), `encoding` (`UTF-8`, `UTF-16LE`, `UTF-16BE`, `Shift_JIS`, `EUC-JP`, `GB18030`, `Big5`;
@@ -113,6 +114,13 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   `video` (so the same file is a plain text and a video text once each) and `video` is `{name, durationMs}`. The video
   itself never reaches the server. A video text is a library book like any other (bookmarks, highlights, backups,
   sharing: a linked copy keeps `video`); its reading position is the line on screen.
+- **A second subtitle** (#554, contract 169, `import.json` `subtitleLines`): `lines=1` with kind `file` reads an SRT,
+  VTT or ASS file by the same subtitle reader and answers 200 `{format, encoding, lines: [{start, end, text}]}`
+  (`Cache-Control: no-store`), the lines in time order with their cue times in milliseconds. Nothing is stored and no
+  language is asked for (a translation may be in any language; the encoding is detected as for any file). `lines`
+  other than `1`, another kind, `videoName`/`videoMs` or `preview` with it are 400 `bad_request`; a file that is not
+  subtitles 415 `import_unsupported`, subtitles without a cue 422 `import_empty`. The video page keeps the lines on
+  the device (IndexedDB, beside the video text); the server never sees them again.
 - **Web page**: fetched under the network guard (`server/internal/netguard`): the address actually dialled is
   checked after DNS, each redirect (at most 5) before it is followed, no proxy; 20 s and `maxBytes`. Private
   addresses only with `QINQIN_IMPORT_ALLOW_PRIVATE`; link-local, metadata, unspecified and multicast never. A refused

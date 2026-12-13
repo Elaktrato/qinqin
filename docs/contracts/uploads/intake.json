@@ -112,7 +112,8 @@
     "title",
     "preview",
     "videoName",
-    "videoMs"
+    "videoMs",
+    "lines"
    ],
    "storage": "memory",
    "totalSeconds": 300,

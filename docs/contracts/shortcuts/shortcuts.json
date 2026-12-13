@@ -6,14 +6,15 @@
  "scope": "user-global",
  "row": {"version": 1, "keys": {"study.grade.1": "J", "reader.bookmark": "M"}},
  "scopes": [
-  {"id": "global", "with": ["study", "study.flip", "study.grade", "study.tone", "study.tiles", "choice", "reader"]},
+  {"id": "global", "with": ["study", "study.flip", "study.grade", "study.tone", "study.tiles", "choice", "reader", "video"]},
   {"id": "study", "with": ["global", "study.flip", "study.grade", "study.tone", "study.tiles", "choice"]},
   {"id": "study.flip", "with": ["global", "study"]},
   {"id": "study.grade", "with": ["global", "study"]},
   {"id": "study.tone", "with": ["global", "study"]},
   {"id": "study.tiles", "with": ["global", "study"]},
   {"id": "choice", "with": ["global", "study"]},
-  {"id": "reader", "with": ["global"]}
+  {"id": "reader", "with": ["global"]},
+  {"id": "video", "with": ["global"]}
  ],
  "shortcuts": [
   {"id": "global.help", "scope": "global", "keys": ["?"]},
@@ -52,7 +53,16 @@
   {"id": "reader.aloud.previous", "scope": "reader", "keys": [","]},
   {"id": "reader.aloud.next", "scope": "reader", "keys": ["."]},
   {"id": "reader.close", "scope": "reader", "keys": ["Escape"], "fixed": true},
-  {"id": "reader.scan", "scope": "reader", "keys": ["Shift"], "fixed": true, "hold": true}
+  {"id": "reader.scan", "scope": "reader", "keys": ["Shift"], "fixed": true, "hold": true},
+  {"id": "video.play", "scope": "video", "keys": ["Space", "K"]},
+  {"id": "video.previous", "scope": "video", "keys": [",", "ArrowLeft"]},
+  {"id": "video.next", "scope": "video", "keys": [".", "ArrowRight"]},
+  {"id": "video.replay", "scope": "video", "keys": ["R"]},
+  {"id": "video.pauseAfter", "scope": "video", "keys": ["P"]},
+  {"id": "video.second", "scope": "video", "keys": ["T"]},
+  {"id": "video.loop", "scope": "video", "keys": ["L"]},
+  {"id": "video.speed", "scope": "video", "keys": ["S"]},
+  {"id": "video.fullScreen", "scope": "video", "keys": ["F"]}
  ],
  "named": ["Space", "Enter", "Escape", "Backspace", "Delete", "Tab", "Insert", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown", "ContextMenu", "PrintScreen", "Pause", "Shift", "Alt", "Control", "Meta", "AltGraph", "CapsLock", "NumLock", "ScrollLock", "Fn", "OS", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"],
  "reserved": {

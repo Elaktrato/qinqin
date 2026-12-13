@@ -10,6 +10,8 @@
 	import { apiErrorMessage } from './errors';
 	import { bookPhotoStore, deviceIndexedDB } from './bookPhotos';
 	import { bookPdfStore } from './pdf/bookPdfs';
+	import { secondSubtitleStore } from './video/secondSubtitle';
+	import { lineClipStore } from './video/lineClips';
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
@@ -130,10 +132,12 @@
 		status = '';
 		try {
 			await deleteBook(book.id);
-			// A photo (#467) or a PDF (#469) kept on this device for the book goes with it.
+			// A photo (#467), a PDF (#469), a second subtitle or line clips (#554) kept on this device for the book go with it.
 			if (session.user !== null) {
 				void bookPhotoStore({ indexedDB: deviceIndexedDB(), user: session.user }).delete(book.id);
 				void bookPdfStore({ indexedDB: deviceIndexedDB(), user: session.user }).delete(book.id);
+				void secondSubtitleStore({ indexedDB: deviceIndexedDB(), user: session.user }).delete(book.id);
+				void lineClipStore({ indexedDB: deviceIndexedDB(), user: session.user }).deleteBook(book.id);
 			}
 			const left = books.filter((b) => b.id !== book.id);
 			if (workspaceId === book.workspaceId) show(book.workspaceId, left);

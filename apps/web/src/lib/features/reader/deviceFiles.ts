@@ -29,14 +29,16 @@ export interface DeviceFileStore {
 	delete(bookId: number): Promise<void>;
 }
 
-function request<T>(r: IDBRequest<T>): Promise<T> {
+/** request: an IndexedDB request as a promise. */
+export function request<T>(r: IDBRequest<T>): Promise<T> {
 	return new Promise((resolve, reject) => {
 		r.onsuccess = () => resolve(r.result);
 		r.onerror = () => reject(r.error);
 	});
 }
 
-function done(tx: IDBTransaction): Promise<void> {
+/** done: resolves when the transaction has committed, rejects when it fails or aborts. */
+export function done(tx: IDBTransaction): Promise<void> {
 	return new Promise((resolve, reject) => {
 		tx.oncomplete = () => resolve();
 		tx.onerror = () => reject(tx.error);

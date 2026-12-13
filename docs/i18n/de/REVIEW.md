@@ -1,5 +1,40 @@
 # Review record: German interface catalogue (de, #144)
 
+## Ausschnitte auf Karten (2026-12-13, #554)
+2 new keys (`entry.sentences.playClip`, the accessible name of the small ▶ after a video sentence's source line, and
+`entry.sentences.clipKept`, its tooltip) and 1 changed (`reader.video.stays`, the privacy line under the player, now
+naming the lines' sound), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screen described, the glossary and the existing strings („Zeile erneut abspielen“, „Aus {title}, bei {time}“,
+„… ihre Zeilen bleiben nur auf diesem Gerät“). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `stays` with „die Audioausschnitte der Zeilen“ (the glossary keeps „Ton“ for tones; „Klang“ is a word's
+  sound) and R1's „aus denen du Wörter hinzufügst“ (a learner adds words, not lines); its second half now names the
+  server („dein Server speichert nur …“), so the clips kept on the device do not contradict it. New glossary row
+  „der Audioausschnitt“ (R2).
+- R2: `clipKept` „Bleibt nur auf diesem Gerät“ („gespeichert“ is what the server keeps in `stays`; „bleiben“ as in the
+  second subtitle's note). R1 had the draft OK.
+- Both OK: `playClip` „Zeile aus dem Video abspielen“.
+
+## Lernwerkzeuge im Video (2026-12-13, #554)
+38 new keys: 28 `reader.video.*` (the player's previous and next line, the study tools sheet: pause after each line,
+the speed, the A–B loop, the second subtitle, the status line under the player) and 10 `app.shortcuts.*` (the scope
+`video` and its entries in the shortcut list), read by two native-German teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with the screen described, the glossary and the existing terms („Zeile erneut abspielen“,
+„Vorlesen: starten, pausieren oder fortsetzen“, „Tastenkürzel“). **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `pausesAfter` „Pause nach jeder Zeile“ (a status line stays neutral, no dropped subject); `pauseAfterSub` „…
+  spielst du weiter, kommt die nächste.“ („beim Abspielen“ read as "during playback"); `speed` „Tempo“ and
+  `videoSpeed` „Tempo ändern“ (the glossary's „normales Tempo“); `videoSecond` „Zweiten Untertitel ein- oder
+  ausblenden“; buttons as infinitives: `loopEnd` „Schleifenende hier setzen“ (R2; „Schleife hier beenden“ would read
+  as Stop), `loopLine` „Diese Zeile in Schleife abspielen“ (R2; „wiederholen“ stays with card reviews).
+- R1: `loopStart` „Schleife hier starten“; `videoLoop` „Schleife: starten, Ende setzen oder beenden“ (a verb list as
+  the read-aloud entry, with R2's „Ende setzen“); `videoPlay` „Abspielen oder pausieren“ („anhalten“ is the pause
+  after each line); `secondAlways` „Immer einblenden“ (the einblenden/ausblenden pair).
+- R2: `loopSub` „Dieselben Zeilen werden immer wieder abgespielt.“; `secondReading` „Die Untertiteldatei wird
+  gelesen…“.
+- Both OK: `previous`, `next`, `tools`, `pauseAfter`, `loop`, `loopFrom`, `loopStop`, `loopingLine`, `loopingLines`,
+  `second`, `secondSub`, `secondAdd`, `secondOther`, `secondRemove`, `secondAlwaysSub`, `secondShow`, `secondHide`,
+  `shortcuts`, `speedRate`, the other shortcut entries and `scope.video`.
+
 ## Video with subtitles (2026-12-12, #470)
 36 new keys: `reader.video.*` (the video page: choosing a video and its subtitles, the player, its subtitle bar and
 the choose-again step), `reader.import.video`, `.watchVideo`, `.watchVideoSub` (the row on the Import page),

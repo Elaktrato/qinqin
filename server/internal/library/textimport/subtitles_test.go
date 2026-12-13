@@ -1,6 +1,7 @@
 package textimport
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -48,5 +49,22 @@ func TestTextHasNoCues(t *testing.T) {
 		if c.Cues != nil {
 			t.Fatalf("text chapter with cues: %+v", c.Cues)
 		}
+	}
+}
+
+// A second subtitle is read whatever its language (#554), never past the import's size, and only from subtitles.
+func TestReadSubtitleLines(t *testing.T) {
+	got, err := ReadSubtitleLines("a.srt", []byte("1\n00:00:01,000 --> 00:00:02,000\nHello\n"), "ja")
+	if err != nil || got.Format != FormatSRT || len(got.Lines) != 1 || got.Lines[0] != (Line{Start: 1000, End: 2000, Text: "Hello"}) {
+		t.Fatalf("%+v %v", got, err)
+	}
+	if _, err := ReadSubtitleLines("a.srt", make([]byte, MaxBytes+1), "zh"); !errors.Is(err, ErrTooLarge) {
+		t.Errorf("over MaxBytes: %v", err)
+	}
+	if _, err := ReadSubtitleLines("a.epub", []byte("PK\x03\x04"), "zh"); !errors.Is(err, ErrUnsupported) {
+		t.Errorf("an epub: %v", err)
+	}
+	if _, err := ReadSubtitleLines("a.srt", []byte{0x89, 'P', 'N', 'G', 0x0d, 0x0a, 0x1a, 0x0a}, "zh"); !errors.Is(err, ErrUnsupported) {
+		t.Errorf("a picture named .srt: %v", err)
 	}
 }
