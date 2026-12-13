@@ -154,12 +154,38 @@ test('generated packs follow server/tools/wiktionary/pin.json: the packs each ex
 	const local = { name: 'Spanish', language: 'es', extractDate: '2000-01-03', sha256: 'cd'.repeat(32) };
 	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false), local])), []);
 	assert.match(checkSources(withPin(okPacks(), [{ ...local, packs: ['es-wiktionary'] }])).join('\n'), /es-wiktionary: .*not in GENERATED_PACKS/);
-	// The Japanese extract's pitch pack (#451) names its own build step.
-	const ja = { name: 'Japanese', language: 'ja', extractDate: '2000-01-04', sha256: 'ef'.repeat(32), packs: ['wiktionary-pitch'] };
+});
+
+test('wiktionary-pitch follows scripts/wiktionary-pitch.pin.json: the pinned Wikimedia dump', () => {
+	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **P** (`wiktionary-pitch`) | x |\n';
+	const pin = (date, sha256, packs = ['wiktionary-pitch']) => ({ dump: { date, url: '', sha1: '', sha256 }, packs });
+	const withPin = (packs, p) => {
+		const root = repo(packs, doc);
+		if (p) {
+			mkdirSync(join(root, 'scripts'), { recursive: true });
+			writeFileSync(join(root, 'scripts/wiktionary-pitch.pin.json'), JSON.stringify(p));
+		}
+		return root;
+	};
+	const gen = (version) => ({ ...okPacks(), 'plugins/data/wiktionary-pitch': { id: 'wiktionary-pitch', version, ...GOOD } });
+	const sum = 'ef'.repeat(32);
+	// No pin file, or not pinned (a hash without a date pins nothing): absence is fine, presence is not.
+	assert.deepEqual(checkSources(withPin(okPacks())), []);
+	assert.deepEqual(checkSources(withPin(okPacks(), pin('', ''))), []);
+	assert.deepEqual(checkSources(withPin(okPacks(), pin('', sum))), []);
 	assert.match(
-		checkSources(withPin(okPacks(), [extract(false), ja])).join('\n'),
-		/wiktionary-pitch: server\/tools\/wiktionary\/pin\.json pins 2000-01-04 but plugins\/data\/wiktionary-pitch is missing; run `scripts\/fetch-wiktionary-pitch\.sh`/
+		checkSources(withPin(gen('2000-01-04'), pin('', ''))).join('\n'),
+		/wiktionary-pitch: plugins\/data\/wiktionary-pitch exists but scripts\/wiktionary-pitch\.pin\.json does not pin the dump/
 	);
+	// Pinned: the pack must exist at the dump date, built by the fetch script.
+	assert.match(
+		checkSources(withPin(okPacks(), pin('2000-01-04', sum))).join('\n'),
+		/wiktionary-pitch: scripts\/wiktionary-pitch\.pin\.json pins the dump of 2000-01-04 but plugins\/data\/wiktionary-pitch is missing; run `scripts\/fetch-wiktionary-pitch\.sh`/
+	);
+	assert.deepEqual(checkSources(withPin(gen('2000-01-04'), pin('2000-01-04', sum))), []);
+	assert.match(checkSources(withPin(gen('2000-01-03'), pin('2000-01-04', sum))).join('\n'), /version "2000-01-03" is not the pinned dump date 2000-01-04/);
+	// A pack no list knows is reported.
+	assert.match(checkSources(withPin(okPacks(), pin('2000-01-04', sum, ['other-pitch']))).join('\n'), /other-pitch: .*not in GENERATED_PACKS/);
 });
 
 test('fetched and local-only audio packs the docs name are accepted', () => {

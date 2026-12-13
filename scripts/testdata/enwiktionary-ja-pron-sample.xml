@@ -1,0 +1,294 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" version="0.11" xml:lang="en">
+  <!--
+    A hand-made stand-in for English Wiktionary's pages-articles dump (MediaWiki XML export), for the tests of
+    scripts/prepare-wiktionary-pitch.mjs (#451). Written for the tests (CC BY 4.0, qinqin contributors), not copied
+    from Wiktionary. The accents of the well-formed words are facts from common dictionaries; the malformed values,
+    the extra pages and the title Ｑ＆Ａ's accent are made up to exercise the rules. As in a real dump, the wikitext
+    is XML-escaped (&lt; for <).
+  -->
+  <siteinfo>
+    <sitename>Wiktionary</sitename>
+    <dbname>enwiktionary</dbname>
+  </siteinfo>
+  <page>
+    <title>猫</title>
+    <ns>0</ns>
+    <id>1</id>
+    <revision>
+      <id>11</id>
+      <text bytes="1" sha1="x" xml:space="preserve">==Translingual==
+{{ja-pron|びょう|acc=0}}
+
+==Japanese==
+===Etymology===
+From Old Japanese.
+
+===Pronunciation===
+{{ja-pron|&#x306D;こ|acc=1|acc_ref=&lt;ref&gt;{{cite-book|title=A|pages=1}} see p. 1|2&lt;/ref&gt;}}
+&lt;!-- {{ja-pron|ねこ|acc=9}} --&gt;
+
+====Noun====
+{{ja-noun|ねこ}}
+
+==Korean==
+{{ja-pron|ねこ|acc=2}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>箸</title>
+    <ns>0</ns>
+    <id>2</id>
+    <revision>
+      <id>12</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+===Pronunciation===
+{{ja-pron|はし|acc=1|acc_ref={{R:ja:NHK|はし|1}}}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>橋</title>
+    <ns>0</ns>
+    <id>3</id>
+    <revision>
+      <id>13</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+===Etymology 1===
+====Pronunciation====
+{{ja-pron|はし|acc=2|acc_ref=DJR}}
+===Etymology 2===
+====Pronunciation====
+{{ja-pron
+|はし
+|accent=o
+}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>桜</title>
+    <ns>0</ns>
+    <id>4</id>
+    <revision>
+      <id>14</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|さくら|acc=0}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>さくら</title>
+    <ns>0</ns>
+    <id>5</id>
+    <revision>
+      <id>15</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|acc=h}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>カリフラワー</title>
+    <ns>0</ns>
+    <id>6</id>
+    <revision>
+      <id>16</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|カリフラワー|acc=4}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>月読</title>
+    <ns>0</ns>
+    <id>7</id>
+    <revision>
+      <id>17</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|つくよみ|つきよみ|acc=2|acc2=0|acc3=1}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>羽根突き</title>
+    <ns>0</ns>
+    <id>8</id>
+    <revision>
+      <id>18</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|はねつき|acc=o|acc2=2}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>雨</title>
+    <ns>0</ns>
+    <id>9</id>
+    <revision>
+      <id>19</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|あめ|acc=1|acc_loc=Tokyo|acc2=2|acc2_loc=Kyoto}}
+{{ja-pron|あめ|acc=1}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>川</title>
+    <ns>0</ns>
+    <id>10</id>
+    <revision>
+      <id>20</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|かわ|acc=2|acc_loc=Tōkyō}}
+{{ja-pron|かわ|accent2=2|accent2_loc=東京}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>沈思黙考</title>
+    <ns>0</ns>
+    <id>11</id>
+    <revision>
+      <id>21</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|ちんし もっこう|acc=ちんし+もっこう 1+0}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>木</title>
+    <ns>0</ns>
+    <id>12</id>
+    <revision>
+      <id>22</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|き|acc=1|acc2=2}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>今日</title>
+    <ns>0</ns>
+    <id>13</id>
+    <revision>
+      <id>23</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|きょう&lt;resp:きょお&gt;|acc=1}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>スペイン</title>
+    <ns>0</ns>
+    <id>14</id>
+    <revision>
+      <id>24</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|スペ.イン|acc=2}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>精神分裂病</title>
+    <ns>0</ns>
+    <id>15</id>
+    <revision>
+      <id>25</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|せいしん ぶんれつ びょう|acc=0}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>犬</title>
+    <ns>0</ns>
+    <id>16</id>
+    <revision>
+      <id>26</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|acc=2}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>茶屋</title>
+    <ns>0</ns>
+    <id>17</id>
+    <revision>
+      <id>27</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|ゃや|acc=0}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>何</title>
+    <ns>0</ns>
+    <id>18</id>
+    <revision>
+      <id>28</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|なに|acc=1?|acc2=}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>Ｑ&amp;Ａ</title>
+    <ns>0</ns>
+    <id>19</id>
+    <revision>
+      <id>29</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|キュー アンド エー|acc=5|acc_ref=[[w:Q|Q]] &quot;x&quot; &amp;}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜亜</title>
+    <ns>0</ns>
+    <id>20</id>
+    <revision>
+      <id>30</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|あ|acc=1}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>貓</title>
+    <ns>0</ns>
+    <id>21</id>
+    <redirect title="猫" />
+    <revision>
+      <id>31</id>
+      <text bytes="1" xml:space="preserve">#REDIRECT [[猫]]
+==Japanese==
+{{ja-pron|ねこ|acc=1}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>Template:ja-pron/documentation</title>
+    <ns>10</ns>
+    <id>22</id>
+    <revision>
+      <id>32</id>
+      <text bytes="1" xml:space="preserve">==Japanese==
+{{ja-pron|ねこ|acc=1}}
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>cat</title>
+    <ns>0</ns>
+    <id>23</id>
+    <revision>
+      <id>33</id>
+      <text bytes="1" xml:space="preserve">==English==
+===Translations===
+{{ja-pron|ねこ|acc=1}}
+</text>
+    </revision>
+  </page>
+</mediawiki>
