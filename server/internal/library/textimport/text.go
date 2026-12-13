@@ -123,23 +123,30 @@ func finish(chapters []library.Chapter) ([]library.Chapter, error) {
 func split(c library.Chapter) []library.Chapter {
 	var (
 		parts []library.Chapter
-		cur   []library.Paragraph
+		from  int // the first paragraph of the part being filled
 		size  int
 	)
-	for _, p := range c.Paragraphs {
+	// A part is c's paragraphs [from, to), with their cues when c has them (#470).
+	part := func(to int) library.Chapter {
+		p := library.Chapter{Paragraphs: c.Paragraphs[from:to:to]}
+		if len(c.Cues) == len(c.Paragraphs) && c.Cues != nil {
+			p.Cues = c.Cues[from:to:to]
+		}
+		return p
+	}
+	for i, p := range c.Paragraphs {
 		n := 0
 		for _, r := range p {
 			n += utf8.RuneCountInString(r.Text)
 		}
-		if len(cur) > 0 && size+n > chapterMaxChars {
-			parts = append(parts, library.Chapter{Paragraphs: cur})
-			cur, size = nil, 0
+		if i > from && size+n > chapterMaxChars {
+			parts = append(parts, part(i))
+			from, size = i, 0
 		}
-		cur = append(cur, p)
 		size += n
 	}
-	if len(cur) > 0 {
-		parts = append(parts, library.Chapter{Paragraphs: cur})
+	if len(c.Paragraphs) > from {
+		parts = append(parts, part(len(c.Paragraphs)))
 	}
 	for i := range parts {
 		parts[i].Title = c.Title

@@ -7,6 +7,7 @@ import (
 	"reflect"
 	"testing"
 
+	"qinqin/internal/library"
 	"qinqin/internal/model"
 	"qinqin/internal/sentences"
 )
@@ -16,8 +17,9 @@ import (
 // a book delete leaves.
 type sourceFixture struct {
 	Limits struct {
-		MaxParagraph int `json:"maxParagraph"`
-		MaxOffset    int `json:"maxOffset"`
+		MaxParagraph int   `json:"maxParagraph"`
+		MaxOffset    int   `json:"maxOffset"`
+		MaxTime      int64 `json:"maxTime"`
 	} `json:"limits"`
 	Check []struct {
 		Name          string `json:"name"`
@@ -26,6 +28,7 @@ type sourceFixture struct {
 			Owner        string `json:"owner"`
 			Language     string `json:"language"`
 			ChapterCount int    `json:"chapterCount"`
+			Video        bool   `json:"video"`
 		} `json:"book"`
 		Source sentences.SourceRequest `json:"source"`
 		Want   string                  `json:"want"`
@@ -72,7 +75,8 @@ func loadSourceFixture(t *testing.T) sourceFixture {
 
 func TestSentenceSourceLimitsContract(t *testing.T) {
 	fx := loadSourceFixture(t)
-	if fx.Limits.MaxParagraph != sentences.MaxSourceParagraph || fx.Limits.MaxOffset != sentences.MaxSourceOffset {
+	if fx.Limits.MaxParagraph != sentences.MaxSourceParagraph || fx.Limits.MaxOffset != sentences.MaxSourceOffset ||
+		fx.Limits.MaxTime != sentences.MaxSourceTime || sentences.MaxSourceTime != library.MaxVideoMs {
 		t.Fatalf("limits %+v, Go has %d and %d", fx.Limits, sentences.MaxSourceParagraph, sentences.MaxSourceOffset)
 	}
 }
@@ -83,7 +87,7 @@ func TestSentenceSourceCheckContract(t *testing.T) {
 		var book *sentences.SourceBook
 		// Another user's book is not found for the caller: the handler passes nil.
 		if c.Book != nil && c.Book.Owner == "caller" {
-			book = &sentences.SourceBook{Language: c.Book.Language, ChapterCount: c.Book.ChapterCount, Title: "T"}
+			book = &sentences.SourceBook{Language: c.Book.Language, ChapterCount: c.Book.ChapterCount, Title: "T", Video: c.Book.Video}
 		}
 		err := sentences.CheckSource(c.Source, book, c.EntryLanguage)
 		got := "ok"

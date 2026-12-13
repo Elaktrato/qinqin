@@ -61,10 +61,21 @@ type Paragraph []Run
 // chapter of a book that declares Japanese vertical text (#150,
 // docs/contracts/reader/vertical.json); it is left out of the JSON when
 // false, as in every content file written before it.
+//
+// Cues are a subtitle import's timings (#470), one per paragraph: the
+// paragraph's cue starts and ends at these milliseconds of the video. Only
+// chapters read from subtitles have them; left out of the JSON otherwise.
 type Chapter struct {
 	Title      string      `json:"title"`
 	Paragraphs []Paragraph `json:"paragraphs"`
 	Vertical   bool        `json:"vertical,omitempty"`
+	Cues       []Cue       `json:"cues,omitempty"`
+}
+
+// Cue is one subtitle line's time on the video, in milliseconds.
+type Cue struct {
+	Start int64 `json:"start"`
+	End   int64 `json:"end"`
 }
 
 // Book is a library book's metadata.
@@ -86,6 +97,39 @@ type Book struct {
 	// UpdatedAt is the row's write stamp: creation, then every position
 	// write (migration 038; the paged library sync reads it).
 	UpdatedAt time.Time `json:"updatedAt"`
+	// Video is the video a text made on the video page belongs to (#470);
+	// null for every other book.
+	Video *Video `json:"video"`
+}
+
+// The video link's limits (#470): a name of at most MaxVideoName code
+// points and a length below 100 hours (the subtitle import's cue limit).
+const (
+	MaxVideoName = 255
+	MaxVideoMs   = 100*60*60*1000 - 1
+)
+
+// Video names the video file a video text was made for: its name and
+// length in milliseconds. The file itself stays on the learner's device.
+type Video struct {
+	Name       string `json:"name"`
+	DurationMs int64  `json:"durationMs"`
+}
+
+// VideoOf is the Video of stored columns; nil for a book without one.
+func VideoOf(name string, durationMs int64) *Video {
+	if name == "" && durationMs == 0 {
+		return nil
+	}
+	return &Video{Name: name, DurationMs: durationMs}
+}
+
+// videoColumns are the stored name and length of b's video (” and 0: none).
+func videoColumns(b Book) (string, int64) {
+	if b.Video == nil {
+		return "", 0
+	}
+	return b.Video.Name, b.Video.DurationMs
 }
 
 // Store keeps books in DB with their content files under Dir.
@@ -100,7 +144,7 @@ type Store struct {
 }
 
 const columns = `id, user_id, workspace_id, language, title, author, source, source_id,
-	source_url, attribution, license_note, chapter_count, position, created_at, updated_at`
+	source_url, attribution, license_note, chapter_count, position, created_at, updated_at, video_name, video_ms`
 
 // path is the content file of a book, built from integer ids only.
 func (s Store) path(userID, id int64) string {
@@ -138,14 +182,15 @@ func (s Store) Create(ctx context.Context, b Book, chapters []Chapter) (Book, er
 	// The workspace check is part of the INSERT: one statement takes the
 	// write lock before it reads, so the transaction never has to upgrade
 	// a read snapshot (which WAL can refuse with SQLITE_BUSY_SNAPSHOT).
+	videoName, videoMs := videoColumns(b)
 	res, err := tx.ExecContext(ctx, `
 		INSERT INTO library_books (user_id, workspace_id, language, title, author, source, source_id,
-			source_url, attribution, license_note, chapter_count, position, created_at, updated_at)
-		SELECT ?1, w.id, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?13
+			source_url, attribution, license_note, chapter_count, position, created_at, updated_at, video_name, video_ms)
+		SELECT ?1, w.id, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?13, ?14, ?15
 		FROM workspaces w WHERE w.id = ?2 AND w.user_id = ?1 AND w.language = ?3`,
 		b.UserID, b.WorkspaceID, b.Language, b.Title, b.Author, b.Source, b.SourceID,
 		b.SourceURL, b.Attribution, b.LicenseNote, b.ChapterCount, b.Position,
-		b.CreatedAt.Format(time.RFC3339))
+		b.CreatedAt.Format(time.RFC3339), videoName, videoMs)
 	if err != nil {
 		if isUniqueViolation(err) {
 			return Book{}, ErrDuplicate
@@ -210,12 +255,14 @@ func writeFile(path string, content []byte) error {
 // scan reads one book row.
 func scan(row interface{ Scan(...any) error }) (Book, error) {
 	var b Book
-	var created, updated string
+	var created, updated, videoName string
+	var videoMs int64
 	err := row.Scan(&b.ID, &b.UserID, &b.WorkspaceID, &b.Language, &b.Title, &b.Author, &b.Source, &b.SourceID,
-		&b.SourceURL, &b.Attribution, &b.LicenseNote, &b.ChapterCount, &b.Position, &created, &updated)
+		&b.SourceURL, &b.Attribution, &b.LicenseNote, &b.ChapterCount, &b.Position, &created, &updated, &videoName, &videoMs)
 	if err != nil {
 		return Book{}, err
 	}
+	b.Video = VideoOf(videoName, videoMs)
 	if b.CreatedAt, err = time.Parse(time.RFC3339, created); err != nil {
 		return Book{}, fmt.Errorf("library: parse created_at %q: %w", created, err)
 	}

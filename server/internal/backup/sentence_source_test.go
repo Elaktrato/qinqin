@@ -163,3 +163,54 @@ func TestRestoreRemovesTheReplacedBooksDerivedFiles(t *testing.T) {
 		t.Fatalf("the replaced book's tally stayed: %v", err)
 	}
 }
+
+// A line of a video text (#470) keeps its time through an export and a
+// restore; a time outside the live rule makes the line unreadable.
+func TestRestoreKeepsTheVideoLineTime(t *testing.T) {
+	a, err := Open(writeZip(t, sampleFiles(t), zopts{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	tg, _ := sampleTarget(t)
+	if _, _, err := Restore(context.Background(), deps(tg.baseWorld), tg.UID, 0, a, Options{}); err != nil {
+		t.Fatalf("Restore: %v", err)
+	}
+	if _, err := tg.DB.Exec(`INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at,
+		source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end, source_time_ms)
+		SELECT entry_id, '', user_id, '看视频。', '', '', updated_at, 'book', NULL, 'Ep', 1, 2, 3, 4, 605000 FROM sentences
+		WHERE user_id = ? AND hanzi = '你好，世界。'`, tg.UID); err != nil {
+		t.Fatal(err)
+	}
+	data, _ := exportBytes(t, tg.baseWorld, tg.UID)
+	if !strings.Contains(string(mustUnzip(t, data)[PartName(NameSentences, 1)]),
+		`"source":{"kind":"book","bookId":null,"title":"Ep","chapter":1,"paragraph":2,"start":3,"end":4,"time":605000}`) {
+		t.Fatal("the export lost the line's time")
+	}
+	p := filepath.Join(t.TempDir(), "video.zip")
+	if err := os.WriteFile(p, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	back, err := Open(p)
+	if err != nil {
+		t.Fatalf("the export does not open: %v", err)
+	}
+	defer back.Close()
+	tg2, _ := sampleTarget(t)
+	if _, _, err := Restore(context.Background(), deps(tg2.baseWorld), tg2.UID, 0, back, Options{}); err != nil {
+		t.Fatalf("Restore: %v", err)
+	}
+	var tm sql.NullInt64
+	if err := tg2.DB.QueryRow(`SELECT source_time_ms FROM sentences WHERE user_id = ? AND hanzi = '看视频。'`, tg2.UID).Scan(&tm); err != nil {
+		t.Fatal(err)
+	}
+	if !tm.Valid || tm.Int64 != 605000 {
+		t.Fatalf("restored time %v", tm)
+	}
+	for _, bad := range []string{`-1`, `360000000`} {
+		line := `{"id":9,"entryId":1,"hanzi":"x","pinyin":"","translation":"","updatedAt":"2026-01-01T00:00:00Z","source":{"kind":"book","bookId":null,"title":"Ep","chapter":0,"paragraph":0,"start":0,"end":1,"time":` + bad + `}}`
+		if ownSentenceLineOK([]byte(line)) {
+			t.Errorf("time %s accepted", bad)
+		}
+	}
+}

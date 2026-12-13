@@ -80,7 +80,7 @@ func v2Segments() []segment {
 	}
 	segs = append(segs,
 		segment{coll: "books", table: "library_books", stamp: "updated_at",
-			cols:  "id, workspace_id, language, title, author, source, source_id, source_url, attribution, license_note, chapter_count, position, created_at, updated_at",
+			cols:  "id, workspace_id, language, title, author, source, source_id, source_url, attribution, license_note, chapter_count, position, created_at, updated_at, video_name, video_ms",
 			extra: byWorkspace("workspace_id"), encode: encodeBook},
 		libraryLog("books"),
 		segment{coll: "bookmarks", table: "library_bookmarks", stamp: "updated_at",
@@ -95,7 +95,7 @@ func v2Segments() []segment {
 		segment{coll: "sentences", table: "sentences", stamp: "updated_at", tomb: true,
 			cols: "id, entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at, deleted_at, ai_provider, ai_model, " +
 				"source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end, " +
-				"translation_ai_provider, translation_ai_model",
+				"translation_ai_provider, translation_ai_model, source_time_ms",
 			extra: byLanguage, encode: encodeSentence},
 		segment{coll: "events", table: "study_events", stamp: "updated_at",
 			cols: "id, workspace_id, device, ts, type, payload, updated_at",
@@ -222,11 +222,13 @@ type v2Book struct {
 func encodeBook(sc scanner) (string, int64, []byte, error) {
 	var rowid int64
 	var b v2Book
-	var created, updated string
+	var created, updated, videoName string
+	var videoMs int64
 	if err := sc.Scan(&rowid, &b.ID, &b.WorkspaceID, &b.Language, &b.Title, &b.Author, &b.Source, &b.SourceID, &b.SourceURL,
-		&b.Attribution, &b.LicenseNote, &b.ChapterCount, &b.Position, &created, &updated); err != nil {
+		&b.Attribution, &b.LicenseNote, &b.ChapterCount, &b.Position, &created, &updated, &videoName, &videoMs); err != nil {
 		return "", 0, nil, err
 	}
+	b.Video = library.VideoOf(videoName, videoMs)
 	var err error
 	if b.CreatedAt, err = parseStamp(created); err != nil {
 		return "", 0, nil, err
@@ -336,10 +338,10 @@ func encodeSentence(sc scanner) (string, int64, []byte, error) {
 	var deleted sql.NullString
 	var aiProvider, aiModel string
 	var src model.SentenceSource
-	var srcBook sql.NullInt64
+	var srcBook, srcTime sql.NullInt64
 	var trProvider, trModel string
 	if err := sc.Scan(&rowid, &s.ID, &s.EntryID, &s.SourcePack, &owner, &s.Hanzi, &s.Pinyin, &s.Translation, &updated, &deleted, &aiProvider, &aiModel,
-		&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End, &trProvider, &trModel); err != nil {
+		&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End, &trProvider, &trModel, &srcTime); err != nil {
 		return "", 0, nil, err
 	}
 	var trMark *model.SentenceAI
@@ -351,6 +353,10 @@ func encodeSentence(sc scanner) (string, int64, []byte, error) {
 		if srcBook.Valid {
 			id := srcBook.Int64
 			src.BookID = &id
+		}
+		if srcTime.Valid { // a line of a video text (#470)
+			tm := srcTime.Int64
+			src.Time = &tm
 		}
 		source = &src
 	}

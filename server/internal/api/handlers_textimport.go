@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"strconv"
 	"time"
 	"unicode/utf8"
 
@@ -100,6 +101,13 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		Title:             formField(up, r, "title"),
 		WorkspaceLanguage: wsLang,
 	}
+	video, ok := importVideo(formField(up, r, "videoName"), formField(up, r, "videoMs"), in.Kind)
+	if !ok {
+		writeError(w, http.StatusBadRequest, "bad_request",
+			"Form fields \"videoName\" and \"videoMs\" go together, with a subtitle file: a name of 1 to 255 characters and a length in milliseconds from 1 to under 100 hours.")
+		return
+	}
+	in.Video = video
 	switch in.Kind {
 	case textimport.KindPaste, textimport.KindFile:
 		if !up.Present {
@@ -165,12 +173,35 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		Source:      res.Source,
 		SourceID:    res.SourceID,
 		SourceURL:   res.SourceURL,
+		Video:       res.Video,
 	}, res.Chapters)
 	if err != nil {
 		libraryError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, book)
+}
+
+// importVideo reads a video text's form fields (#470): both absent is no
+// video; otherwise both must be there, with kind file, a name that is not
+// blank once cleaned and at most library.MaxVideoName code points, and a
+// length in whole milliseconds from 1 to library.MaxVideoMs.
+func importVideo(name, ms, kind string) (*library.Video, bool) {
+	if name == "" && ms == "" {
+		return nil, true
+	}
+	if kind != textimport.KindFile {
+		return nil, false
+	}
+	clean, ok := textimport.CleanVideoName(name)
+	if !ok {
+		return nil, false
+	}
+	n, err := strconv.ParseInt(ms, 10, 64)
+	if err != nil || n < 1 || n > library.MaxVideoMs {
+		return nil, false
+	}
+	return &library.Video{Name: clean, DurationMs: n}, true
 }
 
 // importTimeoutSlack is the time the parse may take after a fetch.

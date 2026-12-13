@@ -355,6 +355,8 @@ type SentenceSource struct {
 	Paragraph int    `json:"paragraph"`
 	Start     int    `json:"start"`
 	End       int    `json:"end"`
+	// Time is a video line's time in milliseconds (#470); absent otherwise.
+	Time *int64 `json:"time,omitempty"`
 }
 
 // SentenceAI is the mark of a kept AI example: the provider id and the
@@ -381,6 +383,9 @@ type Book struct {
 	ChapterCount int    `json:"chapterCount"`
 	Position     string `json:"position"`
 	CreatedAt    string `json:"createdAt"`
+	// The video a video text was made for (#470): its file name and length; absent for other books.
+	VideoName string `json:"videoName,omitempty"`
+	VideoMs   int64  `json:"videoMs,omitempty"`
 }
 
 // Bookmark is a library bookmark.

@@ -24,8 +24,31 @@ func FuzzImportFile(f *testing.F) {
 			if err == nil && len(r.Chapters) == 0 {
 				t.Fatalf("read %q without chapters", name)
 			}
+			checkCues(t, r)
 		}
 	})
+}
+
+// checkCues: a subtitle import has one cue per paragraph, each within
+// [0, cueMaxMs) and ending at or after its start; anything else has none.
+func checkCues(t *testing.T, r Result) {
+	t.Helper()
+	for _, c := range r.Chapters {
+		if !isSubtitles(r.Format) {
+			if c.Cues != nil {
+				t.Fatalf("%s chapter with cues", r.Format)
+			}
+			continue
+		}
+		if len(c.Cues) != len(c.Paragraphs) {
+			t.Fatalf("%d cues for %d paragraphs", len(c.Cues), len(c.Paragraphs))
+		}
+		for _, q := range c.Cues {
+			if q.Start < 0 || q.End < q.Start || q.End >= cueMaxMs {
+				t.Fatalf("cue %+v", q)
+			}
+		}
+	}
 }
 
 func FuzzArticle(f *testing.F) {
@@ -43,5 +66,22 @@ func FuzzDecode(f *testing.F) {
 	f.Add([]byte{0xa4, 0xb3, 0xa4, 0xf3}, "ja")
 	f.Fuzz(func(t *testing.T, data []byte, lang string) {
 		decode(data, lang)
+	})
+}
+
+// The subtitle readers alone (#470: the video player's lines and times come
+// from them): nothing panics, and the cues keep their rule.
+func FuzzSubtitles(f *testing.F) {
+	f.Add("1\n00:00:01,000 --> 00:00:02,000\n你好\n", uint8(0))
+	f.Add("WEBVTT\n\n00:01.000 --> 00:02.000 align:start\n<v Bob>你好</v>\n", uint8(1))
+	f.Add("[Events]\nFormat: Start, End, Text\nDialogue: 0:00:01.00,0:00:02.00,{\\p1}m 0 0{\\p0}你好\n", uint8(2))
+	formats := []Format{FormatSRT, FormatVTT, FormatASS}
+	f.Fuzz(func(t *testing.T, text string, which uint8) {
+		format := formats[int(which)%len(formats)]
+		chs, err := subtitleChapters(text, format)
+		if err != nil {
+			return
+		}
+		checkCues(t, Result{Format: format, Chapters: chs})
 	})
 }
