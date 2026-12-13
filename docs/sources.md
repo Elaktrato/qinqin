@@ -1321,6 +1321,36 @@ licence texts are committed at `apps/web/static/OPENCC-JS-LICENSE.TXT` and
 package; a web test keeps them identical) and served by the running app at
 `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`.
 
+## PDF reading (pdf.js)
+
+The Reader reads the PDFs a person adds on their device (#469) with
+[pdf.js](https://github.com/mozilla/pdf.js) (`pdfjs-dist` 6.5.438, pinned in `apps/web/package.json`). It is not in
+the app's own chunks: `apps/web/scripts/pdfjs.mjs` copies the files below from the package into one folder of the build,
+`_app/immutable/pdfjs-6-5-438/` (about 3.4 MB, left out of the service worker's precache), and the Reader loads them
+only on the PDF path. The Sources page credits it (an entry of `apps/web/src/lib/sources/coreCredits.ts`), and each
+licence text is committed in `apps/web/static/`, copied verbatim from the package (a web test keeps them identical) and
+served by the running app.
+
+| What | From the package | Licence | Licence text |
+| --- | --- | --- | --- |
+| The library and its worker | `build/pdf.min.mjs`, `build/pdf.worker.min.mjs` | Apache-2.0 (Mozilla Foundation) | `apps/web/static/PDFJS-LICENSE.TXT` |
+| The CMaps (the text of CJK PDFs that use a predefined CMap; 168 files, each fetched by name only when a PDF needs it) | `cmaps/*.bcmap` | BSD-3-Clause (Adobe Systems Incorporated) | `apps/web/static/PDFJS-CMAPS-LICENSE.TXT` |
+| The JavaScript build of the JBIG2 and CCITT decoder (scanned pages) | `wasm/jbig2_nowasm_fallback.js` | BSD-3-Clause (The PDFium Authors); pdf.js's wrapper Apache-2.0 | `apps/web/static/PDFIUM-JBIG2-LICENSE.TXT` |
+| The JavaScript build of the JPEG 2000 decoder | `wasm/openjpeg_nowasm_fallback.js` | BSD-2-Clause (OpenJPEG: UCL and others); pdf.js's wrapper BSD-2-Clause (Mozilla Foundation) | `apps/web/static/OPENJPEG-LICENSE.TXT`, `apps/web/static/PDFJS-OPENJPEG-LICENSE.TXT` |
+
+**Not shipped**, though the package has them: the WebAssembly builds (`*.wasm`: the app's content security policy
+allows no WebAssembly, so pdf.js runs with `useWasm: false` and imports the JavaScript decoders above), the standard
+fonts (`standard_fonts/`: FoxitSans and friends under Foxit's licence, Liberation under the SIL OFL; the app fetches no
+font, so glyphs come from the PDF itself), the ICC profile (`iccs/`, CC0), QuickJS (`quickjs-eval.*`, MIT: pdf.js's
+sandbox for PDF scripts, which the app never runs), the scripting sandbox and the viewer (`web/`). The optional
+`@napi-rs/canvas` the package names (MIT) is a Node.js canvas for pdf.js outside a browser; it is installed for the
+web tests only and never bundled.
+
+The e2e fixtures `apps/web/e2e/fixtures/pdf/*.pdf` are made by `render.py` beside them: the texts are the project's
+own; `zh-text.pdf` embeds a subset of Noto Sans SC and `zh-scanned.pdf` is pictures drawn with it (SIL Open Font
+License 1.1, which puts no terms on documents made with the font; the files `scripts/prepare-font-pack.mjs` pins);
+`ja-vertical.pdf` names the Adobe-Japan1 font HeiseiMin-W3 without embedding it (no font data in the file).
+
 ## Offline OCR models (journal photos)
 
 The Docker image's offline photo reading is [Tesseract](https://github.com/tesseract-ocr/tesseract) 5

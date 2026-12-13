@@ -8,6 +8,16 @@ import uqrShipped from '../../static/UQR-LICENSE.TXT?raw';
 import uqrUpstream from '../../node_modules/uqr/LICENSE?raw';
 import apacheUpstream from '../../node_modules/opencc-js/LICENSES/Apache-2.0.txt?raw';
 import mitUpstream from '../../node_modules/opencc-js/LICENSE?raw';
+import pdfjsShipped from '../../static/PDFJS-LICENSE.TXT?raw';
+import pdfjsUpstream from '../../node_modules/pdfjs-dist/LICENSE?raw';
+import cmapsShipped from '../../static/PDFJS-CMAPS-LICENSE.TXT?raw';
+import cmapsUpstream from '../../node_modules/pdfjs-dist/cmaps/LICENSE?raw';
+import jbig2Shipped from '../../static/PDFIUM-JBIG2-LICENSE.TXT?raw';
+import jbig2Upstream from '../../node_modules/pdfjs-dist/wasm/LICENSE_JBIG2?raw';
+import openjpegShipped from '../../static/OPENJPEG-LICENSE.TXT?raw';
+import openjpegUpstream from '../../node_modules/pdfjs-dist/wasm/LICENSE_OPENJPEG?raw';
+import openjpegPdfjsShipped from '../../static/PDFJS-OPENJPEG-LICENSE.TXT?raw';
+import openjpegPdfjsUpstream from '../../node_modules/pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG?raw';
 
 // Journal licence texts, copied byte for byte from:
 //  - Tesseract: https://github.com/tesseract-ocr/tesseract/blob/5.5.0/LICENSE
@@ -46,5 +56,18 @@ describe('third-party licence texts', () => {
 		expect(anthropicShipped).toContain('Apache License');
 		expect(anthropicShipped).toContain('Version 2.0');
 		expect(anthropicShipped).toContain('Anthropic');
+	});
+
+	it('ships the licences of pdf.js and the parts of its package the Reader loads (#469) verbatim', () => {
+		expect(pdfjsShipped).toBe(pdfjsUpstream);
+		expect(pdfjsShipped).toContain('Apache License');
+		expect(cmapsShipped).toBe(cmapsUpstream);
+		expect(cmapsShipped).toContain('Adobe Systems Incorporated');
+		expect(jbig2Shipped).toBe(jbig2Upstream);
+		expect(jbig2Shipped).toContain('PDFium Authors');
+		expect(openjpegShipped).toBe(openjpegUpstream);
+		expect(openjpegShipped).toContain('2-clauses');
+		expect(openjpegPdfjsShipped).toBe(openjpegPdfjsUpstream);
+		expect(openjpegPdfjsShipped).toContain('Mozilla Foundation');
 	});
 });

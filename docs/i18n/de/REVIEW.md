@@ -1,5 +1,13 @@
 # Review record: German interface catalogue (de, #144)
 
+## PDFs im Reader (2026-12-12, #469)
+31 new keys (29 `reader.pdf.*`: the PDF import's steps, its scanned pages and a PDF page in the Reader;
+`reader.import.format.pdf`; `sources.core.pdfjs`) and 2 changed (`reader.import.fileHint`, `reader.import.fileLabel`
+now name PDF). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the photo lookup
+(„Texterkennung“, „mit deinem eigenen Schlüssel an deinen KI-Anbieter“, „stündliches Limit“) and the Reader („Seite
+zeigen“ like „Foto zeigen“); the engine choice reuses `search.photo.readWith`, `engineOffline`, `engineAi` and
+`vertical`.
+
 ## Android: the home-screen widget and the app shortcuts (2026-12-12, #468)
 New native strings in `apps/android/android/app/src/main/res/values-de/strings.xml` (`shortcut_study`,
 `shortcut_look_up`, `shortcut_add_word`; `widget_label`, `widget_description`, `widget_due`, `widget_new`,

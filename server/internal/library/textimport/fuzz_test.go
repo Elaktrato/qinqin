@@ -45,3 +45,30 @@ func FuzzDecode(f *testing.F) {
 		decode(data, lang)
 	})
 }
+
+// The pages a device sends for a PDF (#469): untrusted JSON. Nothing panics; what is read has chapters, each with
+// a page in range, in order.
+func FuzzPDFPayload(f *testing.F) {
+	f.Add([]byte(`{"title":"中文","author":"","vertical":false,"pages":[{"page":1,"label":"1","text":"你好。\n我喝茶。"}]}`))
+	f.Add([]byte(`{"vertical":true,"pages":[{"page":2,"label":"ii","text":"私は学校に行きます。"},{"page":9,"label":"","text":" "}]}`))
+	f.Add([]byte(`{"pages":[{"page":1e3,"label":null,"text":"水"}]}`))
+	f.Add([]byte(`[]`))
+	f.Fuzz(func(t *testing.T, data []byte) {
+		for _, lang := range []string{"zh", "ja"} {
+			r, err := (Importer{}).Import(context.Background(), Input{Kind: KindPDF, Filename: "a.pdf", Data: data, WorkspaceLanguage: lang})
+			if err != nil {
+				continue
+			}
+			if len(r.Chapters) == 0 {
+				t.Fatal("read without chapters")
+			}
+			last := 0
+			for _, c := range r.Chapters {
+				if c.Page < last || c.Page < 1 || c.Page > pdfMaxPages || len(c.Paragraphs) == 0 {
+					t.Fatalf("chapter %q page %d after %d", c.Title, c.Page, last)
+				}
+				last = c.Page
+			}
+		}
+	})
+}

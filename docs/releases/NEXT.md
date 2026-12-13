@@ -9,6 +9,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **PDFs in the Reader (#469).** **Add your own text → File** now takes a PDF (up to 20 MB and 2,000 pages): a
+  textbook, a graded reader, a worksheet. It is read **on your device** (pdf.js, loaded only then, in a worker that
+  runs no script or form of the PDF) and becomes one chapter per page, titled **p. 12**, read with the usual lookup,
+  furigana or pinyin, bookmarks and highlights; a Japanese PDF set vertically opens as vertical text. Pages that are
+  pictures of text (a scan) are read page by page with your server's text recognition or your own AI key, each page's
+  picture beside its text so you can correct it; each page is one read of your hourly limit. Only the pages' text goes
+  to the server (and counts towards your storage): the PDF and its pages **stay on that device**, where each chapter
+  has **Show the page**. For administrators: `POST /api/library/import` takes kind `pdf` (contract 167); the web build
+  carries pdf.js in its own folder (about 3.4 MB, not precached)
+  ([Reader](https://github.com/Elaktrato/qinqin/wiki/Reader#a-pdf)).
 - **Look up from a photo (#467).** In a Chinese or Japanese workspace, the camera icon in Search's field opens **Look
   up from a photo**: take a photo of a sign, a menu or a page (or choose one), draw a box around the text if you like,
   and read it with your server's text recognition (the default) or your own AI key. The words appear beside the photo,

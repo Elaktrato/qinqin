@@ -29,6 +29,8 @@ export function formatLabel(format: string): string {
 			return t('reader.import.format.ass');
 		case 'html':
 			return t('reader.import.format.html');
+		case 'pdf':
+			return t('reader.import.format.pdf');
 	}
 	return format;
 }

@@ -46,7 +46,7 @@ type importPreview struct {
 func importError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, textimport.ErrBadKind):
-		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"kind\" must be paste, file or url.")
+		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"kind\" must be paste, file, url or pdf.")
 	case errors.Is(err, textimport.ErrUnsupported):
 		writeError(w, http.StatusUnsupportedMediaType, "import_unsupported", "Not a text, epub, subtitle file or web page this import reads.")
 	case errors.Is(err, textimport.ErrEncoding):
@@ -67,8 +67,8 @@ func importError(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 // handleImportText serves POST /api/library/import (#69): a paste, a
-// text, epub or subtitle file, or a web page fetched through the network
-// guard, read into chapters and either previewed (preview=1: 200 with
+// text, epub or subtitle file, a web page fetched through the network
+// guard, or the pages' text of a PDF read on the device (#469), read into chapters and either previewed (preview=1: 200 with
 // the title, languages, format and chapters) or stored in the library of
 // the caller's workspace named by "workspace" (201 with the book).
 func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
@@ -101,7 +101,7 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		WorkspaceLanguage: wsLang,
 	}
 	switch in.Kind {
-	case textimport.KindPaste, textimport.KindFile:
+	case textimport.KindPaste, textimport.KindFile, textimport.KindPDF:
 		if !up.Present {
 			writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the text required.")
 			return

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "library-import",
- "_doc": "Importing your own text into the reader library (#69): POST /api/library/import. maxBytes caps one file, a paste and a fetched page. kinds are the form field kind's values; extensions map a file name's extension (lower case) to its format, anything else is sniffed; sources name the book's source for each kind and format. chapters: input text -> the chapters (title, paragraphs as plain text; a case with repeat appends line, repeated times, as paragraphs after the input and gives the chapter titles and paragraph counts). subtitles: input in format -> chapters (10-minute windows of the cue start, one cue per paragraph). language: the detection rule and cases (detected '' = Han only, fits both; empty: true = no Han and no kana, 422 import_empty). encodings: text encoded by the test in encoding (with a byte order mark when bom) is detected as encoding in a workspace of language; refused cases are bytes (hex) that no candidate reads (422 import_encoding). titles: the title of a book for a kind, file name, text and confirmed title. errors: the codes the route answers besides the common ones (auth/errors.json). Decoded by server/internal/library/textimport/contract_test.go and apps/web/src/lib/features/reader/textImport.test.ts.",
+ "_doc": "Importing your own text into the reader library (#69): POST /api/library/import. maxBytes caps one file, a paste and a fetched page. kinds are the form field kind's values (pdf: a PDF read on the device, pdf.json); extensions map a file name's extension (lower case) to its format, anything else is sniffed; sources name the book's source for each kind and format. chapters: input text -> the chapters (title, paragraphs as plain text; a case with repeat appends line, repeated times, as paragraphs after the input and gives the chapter titles and paragraph counts). subtitles: input in format -> chapters (10-minute windows of the cue start, one cue per paragraph). language: the detection rule and cases (detected '' = Han only, fits both; empty: true = no Han and no kana, 422 import_empty). encodings: text encoded by the test in encoding (with a byte order mark when bom) is detected as encoding in a workspace of language; refused cases are bytes (hex) that no candidate reads (422 import_encoding). titles: the title of a book for a kind, file name, text and confirmed title. errors: the codes the route answers besides the common ones (auth/errors.json). Decoded by server/internal/library/textimport/contract_test.go and apps/web/src/lib/features/reader/textImport.test.ts.",
  "maxBytes": 20971520,
  "previewChapters": 50,
  "chapterMaxChars": 10000,
@@ -10,7 +10,8 @@
  "kinds": [
   "paste",
   "file",
-  "url"
+  "url",
+  "pdf"
  ],
  "extensions": {
   ".txt": "text",
@@ -29,7 +30,8 @@
   "file:vtt": "subtitles",
   "file:ass": "subtitles",
   "file:epub": "upload",
-  "url": "web"
+  "url": "web",
+  "pdf": "pdf"
  },
  "chapters": [
   {
