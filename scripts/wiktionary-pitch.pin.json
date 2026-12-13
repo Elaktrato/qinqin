@@ -1,0 +1,14 @@
+{
+  "source": "https://dumps.wikimedia.org/enwiktionary/",
+  "licence": {
+    "checked": "",
+    "statement": "To fill at pin time: what Wikimedia's dump licensing page (https://dumps.wikimedia.org/legal.html) and Wiktionary's licensing page (https://en.wiktionary.org/wiki/Wiktionary:Copyrights) state about the licence of Wiktionary's text (CC BY-SA 4.0 and GFDL) and the attribution they ask for. Not checked when the tool was written (2026-12-13)."
+  },
+  "dump": {
+    "date": "",
+    "url": "",
+    "sha1": "",
+    "sha256": ""
+  },
+  "packs": ["wiktionary-pitch"]
+}
