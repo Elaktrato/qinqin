@@ -86,6 +86,31 @@ func FuzzSubtitles(f *testing.F) {
 	})
 }
 
+// A second subtitle (#554): any bytes under any name. Nothing panics; what is read has lines in time order, each
+// within [0, cueMaxMs), ending at or after its start, with text.
+func FuzzSubtitleLines(f *testing.F) {
+	f.Add([]byte("1\n00:00:01,000 --> 00:00:02,000\nHello\n"), uint8(1))
+	f.Add([]byte("WEBVTT\n\n00:01.000 --> 00:02.000\nGuten Tag\n"), uint8(0))
+	f.Add([]byte("[Events]\nFormat: Start, End, Text\nDialogue: 0:00:01.00,0:00:02.00,{\\i1}Bonjour\n"), uint8(3))
+	f.Fuzz(func(t *testing.T, data []byte, which uint8) {
+		name := fuzzNames[int(which)%len(fuzzNames)]
+		for _, lang := range []string{"zh", "ja"} {
+			r, err := ReadSubtitleLines(name, data, lang)
+			if err != nil {
+				continue
+			}
+			if len(r.Lines) == 0 || !isSubtitles(r.Format) {
+				t.Fatalf("read %q as %s with %d lines", name, r.Format, len(r.Lines))
+			}
+			for i, l := range r.Lines {
+				if l.Start < 0 || l.End < l.Start || l.End >= cueMaxMs || l.Text == "" || (i > 0 && l.Start < r.Lines[i-1].Start) {
+					t.Fatalf("line %d %+v", i, l)
+				}
+			}
+		}
+	})
+}
+
 // The pages a device sends for a PDF (#469): untrusted JSON. Nothing panics; what is read has chapters, each with
 // a page in range, in order.
 func FuzzPDFPayload(f *testing.F) {

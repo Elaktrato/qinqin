@@ -52,6 +52,20 @@ type fixture struct {
 		Input  string      `json:"input"`
 		Want   []fxChapter `json:"want"`
 	} `json:"subtitles"`
+	SubtitleLines struct {
+		Cases []struct {
+			Name     string          `json:"name"`
+			Filename string          `json:"filename"`
+			Input    string          `json:"input"`
+			Want     json.RawMessage `json:"want"`
+		} `json:"cases"`
+		Refused []struct {
+			Name     string `json:"name"`
+			Filename string `json:"filename"`
+			Input    string `json:"input"`
+			Error    string `json:"error"`
+		} `json:"refused"`
+	} `json:"subtitleLines"`
 	Language struct {
 		KanaShare         float64 `json:"kanaShare"`
 		MarkerShare       float64 `json:"markerShare"`
@@ -201,6 +215,37 @@ func TestContractSubtitles(t *testing.T) {
 			continue
 		}
 		sameChapters(t, c.Name, got, c.Want)
+	}
+}
+
+// A second subtitle (#554): the same reader, its lines as the answer of lines=1, no language required.
+func TestContractSubtitleLines(t *testing.T) {
+	fx := loadFixture(t)
+	if len(fx.SubtitleLines.Cases) == 0 || len(fx.SubtitleLines.Refused) == 0 {
+		t.Fatal("no subtitleLines cases")
+	}
+	for _, c := range fx.SubtitleLines.Cases {
+		got, err := ReadSubtitleLines(c.Filename, []byte(c.Input), "zh")
+		if err != nil {
+			t.Errorf("%s: %v", c.Name, err)
+			continue
+		}
+		g, _ := json.Marshal(got)
+		var want, have any
+		json.Unmarshal(c.Want, &want)
+		json.Unmarshal(g, &have)
+		w, _ := json.Marshal(want)
+		h, _ := json.Marshal(have)
+		if string(w) != string(h) {
+			t.Errorf("%s:\n got %s\nwant %s", c.Name, h, w)
+		}
+	}
+	codes := map[error]string{ErrUnsupported: "import_unsupported", ErrEmpty: "import_empty"}
+	for _, c := range fx.SubtitleLines.Refused {
+		_, err := ReadSubtitleLines(c.Filename, []byte(c.Input), "zh")
+		if codes[err] != c.Error {
+			t.Errorf("%s: %v, want %s", c.Name, err, c.Error)
+		}
 	}
 }
 

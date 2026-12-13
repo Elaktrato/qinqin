@@ -22,7 +22,7 @@ caller of an administrator route). Go: `server/internal/api/contract_dictionary_
 | `pack` | `POST /api/admin/packs` | `pack` (+ `language`) | 128 MiB | zip | file | 30 min |
 | `dictionary` | `POST /api/admin/dictionaries` | `pack` | 128 MiB | zip | file | 30 min |
 | `epub` | `POST /api/library/upload` | `file` (+ `workspace`, `language`) | 20 MiB | zip | memory | 5 min |
-| `text` | `POST /api/library/import` | `file`, optional (+ `workspace`, `kind`, `url`, `title`, `preview`) | 20 MiB | text, zip | memory | 5 min |
+| `text` | `POST /api/library/import` | `file`, optional (+ `workspace`, `kind`, `url`, `title`, `preview`, `videoName`, `videoMs`, `lines`) | 20 MiB | text, zip | memory | 5 min |
 | `avatar` | `POST /api/account/avatar` | `file` | 5 MiB | JPEG, PNG, WebP | memory | 2 min |
 | `photo` | `POST /api/journal/photos` | `file` (+ `workspace`) | 10 MiB | JPEG, PNG, WebP | memory | 2 min |
 | `backup` | `POST /api/account/restore` | the body itself | 128 MiB | zip | file | 30 min |

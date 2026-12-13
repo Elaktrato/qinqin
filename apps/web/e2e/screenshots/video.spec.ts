@@ -1,6 +1,6 @@
-// Screenshot baselines of the video page (#470; #402): a new video before anything is chosen, and the player with the
-// Japanese fixture (e2e/fixtures/video: one colour, a tone, an ASS file written for the tests) at its first line, in
-// qinqin Day and Night at phone and desktop width. Compared with e2e/screenshots/baselines/<theme>/video-<screen>.
+// Screenshot baselines of the video page (#470; #402): a new video before anything is chosen, the player with the
+// Japanese fixture (e2e/fixtures/video: one colour, a tone, an ASS file written for the tests) at its first line, and
+// its study tools sheet (#554), in qinqin Day and Night at phone and desktop width. Compared with e2e/screenshots/baselines/<theme>/video-<screen>.
 // <width>.png like baselines.spec.ts, deterministic the same way (baseline.ts): the video is paused at one second, a
 // frame of a single colour. The video text the shot makes is deleted again, so the worker's other shots never see it.
 
@@ -55,6 +55,11 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 					await expect(bar.getByRole('button')).toHaveText(['私', '学生']);
 					await page.evaluate(() => window.scrollTo(0, 0));
 					await capture(page, t, 'player', width);
+
+					// The study tools (#554): one sheet behind the player's tools button.
+					await page.getByRole('button', { name: msg('reader.video.tools') }).click();
+					await expect(page.getByRole('dialog', { name: msg('reader.video.tools') })).toBeVisible();
+					await capture(page, t, 'tools', width);
 				} finally {
 					await learner.api.call('DELETE', `/api/library/books/${id}`);
 				}

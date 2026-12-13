@@ -19,6 +19,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   has **Show the page**. For administrators: `POST /api/library/import` takes kind `pdf` (contract 167); the web build
   carries pdf.js in its own folder (about 3.4 MB, not precached)
   ([Reader](https://github.com/Elaktrato/qinqin/wiki/Reader#a-pdf)).
+- **Video study tools (#554).** The video player gains **previous** and **next line** beside **Replay line**, and a
+  **Study tools** sheet: **pause after each line**, a slower **speed** (0.75× or 0.5×), an **A–B loop** by lines
+  (one line, or from one line to another) and a **second subtitle**, such as a translation in any language, hidden
+  under the line until you show it. The second subtitle file is read by your server, which keeps nothing; its lines
+  stay on that device. On a computer the page has keys (Space or K, `,` and `.`, R, P, T, L, S, F), listed under `?`
+  and changeable in **Settings → Keyboard**. For administrators: `POST /api/library/import` takes `lines=1`, which
+  reads a subtitle file and stores nothing (contract 169)
+  ([Video with subtitles](https://github.com/Elaktrato/qinqin/wiki/Video#study-tools)).
 - **Video with subtitles (#470, first stage).** In a Chinese or Japanese workspace, **Read → Add text → Watch a
   video with subtitles** plays a video from your device with its `.srt`, `.vtt` or `.ass` subtitle file. The subtitle
   bar under the video shows the current line; tap a word to pause and look it up in the Reader's popup (the bottom

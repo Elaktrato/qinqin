@@ -1562,7 +1562,7 @@ test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % st
 	});
 });
 
-test('the video page fits a 360 px phone: before a choice, and the player with its subtitle bar (#470)', async ({
+test('the video page fits a 360 px phone: before a choice, the player with its subtitle bar (#470) and its tools (#554)', async ({
 	page,
 	learner
 }) => {
@@ -1584,4 +1584,12 @@ test('the video page fits a 360 px phone: before a choice, and the player with i
 	);
 	await expect(page.getByRole('group', { name: msg('reader.video.subtitles') })).toHaveText('私は学生です。');
 	await expectNoSidewaysScroll(page, '/reader/video/<id> the player');
+	// The study tools (#554): a loop shown in the status line, then the sheet with every tool.
+	await page.keyboard.press('l');
+	await page.keyboard.press('l');
+	await expect(page.getByText(msg('reader.video.loopingLine', { n: 1 }))).toBeVisible();
+	await expectNoSidewaysScroll(page, '/reader/video/<id> the player with a loop');
+	await page.getByRole('button', { name: msg('reader.video.tools') }).click();
+	await expect(page.getByRole('dialog', { name: msg('reader.video.tools') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/reader/video/<id> the study tools');
 });

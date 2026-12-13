@@ -108,6 +108,10 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in.Video = video
+	if lines := formField(up, r, "lines"); lines != "" {
+		s.importSubtitleLines(w, r, up, in, lines)
+		return
+	}
 	switch in.Kind {
 	case textimport.KindPaste, textimport.KindFile, textimport.KindPDF:
 		if !up.Present {
@@ -202,6 +206,29 @@ func importVideo(name, ms, kind string) (*library.Video, bool) {
 		return nil, false
 	}
 	return &library.Video{Name: clean, DurationMs: n}, true
+}
+
+// importSubtitleLines answers lines=1 (#554): a video's second subtitle, a
+// subtitle file of kind file read into its lines by the same reader and
+// stored nowhere. It goes with no video and no preview; no language is
+// asked for.
+func (s *studyAPI) importSubtitleLines(w http.ResponseWriter, r *http.Request, up *intake.Upload, in textimport.Input, lines string) {
+	if lines != "1" || in.Kind != textimport.KindFile || in.Video != nil || formField(up, r, "preview") != "" {
+		writeError(w, http.StatusBadRequest, "bad_request",
+			"Form field \"lines\" is 1, with kind file and a subtitle file, without a video or a preview.")
+		return
+	}
+	if !up.Present {
+		writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the subtitles required.")
+		return
+	}
+	res, err := textimport.ReadSubtitleLines(up.Name, up.Data, in.WorkspaceLanguage)
+	if err != nil {
+		importError(w, r, err)
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, res)
 }
 
 // importTimeoutSlack is the time the parse may take after a fetch.

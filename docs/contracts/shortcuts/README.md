@@ -25,7 +25,7 @@ optionally:
 A **scope** is a set of shortcuts that are active at the same time on a screen: `study` (the whole session),
 `study.flip` (before a front-and-back card is turned), `study.grade` (after the answer, and while looking at an
 earlier card), `study.tone` (a tone card being answered), `study.tiles` (word tiles being placed), `choice`
-(numbered choices of a cloze card or a grammar question), `reader`. `global` (Everywhere) is active on every
+(numbered choices of a cloze card or a grammar question), `reader`, `video` (the video page's player, #554). `global` (Everywhere) is active on every
 screen. `with` lists the scopes that can be active together with a scope (symmetric; `global` is with every
 scope). Two scopes not listed together are never active at the same moment: the grade digits and the tone or
 choice digits belong to different moments of a card.

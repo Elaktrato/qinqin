@@ -216,6 +216,19 @@ function importForm(input: ImportInput, preview: boolean): FormData {
 	return form;
 }
 
+/**
+ * readSubtitleLines reads a subtitle file into its lines without storing anything (POST /api/library/import with
+ * lines=1, #554: a video's second subtitle, in any language). The answer is checked by the caller.
+ */
+export function readSubtitleLines(workspaceId: number, file: File): Promise<unknown> {
+	const form = new FormData();
+	form.append('workspace', String(workspaceId));
+	form.append('kind', 'file');
+	form.append('lines', '1');
+	form.append('file', file);
+	return api<unknown>('/api/library/import', { method: 'POST', body: form });
+}
+
 /** previewImport reads a text without storing it: title, languages, format, encoding and chapters. */
 export function previewImport(input: ImportInput): Promise<ImportPreview> {
 	return api<ImportPreview>('/api/library/import', { method: 'POST', body: importForm(input, true) });

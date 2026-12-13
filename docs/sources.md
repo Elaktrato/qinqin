@@ -1376,8 +1376,8 @@ same way: the project's own text (CC BY 4.0) rendered by `render.py` beside them
 font files `scripts/prepare-font-pack.mjs` pins (SIL OFL 1.1); no photograph of a real sign is used. The video page's fixtures (#470,
 `apps/web/e2e/fixtures/video/`) are the project's own too: `ep.webm` is one flat colour and a 440 Hz tone drawn by
 ffmpeg's built-in test sources (`make-video.sh` beside it; VP8 and Opus, royalty-free codecs), and the subtitle files
-`ep.zh.srt` and `ep.ja.ass` are text written for the tests (CC BY 4.0); no film, episode or published subtitle is
-used.
+`ep.zh.srt`, `ep.ja.ass` and the second subtitle `ep.en.srt` (#554) are text written for the tests (CC BY 4.0); no
+film, episode or published subtitle is used.
 
 ## Interface font
 
