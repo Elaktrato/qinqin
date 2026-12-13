@@ -139,9 +139,12 @@ as heiban 0. The accent number is only in the wikitext: `{{ja-pron|ねこ|acc=1|
     of namespace 0 that are no redirect, only their `==Japanese==` section without HTML comments, and every
     `{{ja-pron}}` there, split on top-level `|`. It follows Module:ja-pron (read 2026-12-13): readings are the
     positional params (no `<resp:…>`, dots or spaces), or the title; accent N (`accN`/`accentN`) belongs to reading
-    N or the last one; an `accN_loc` that is not Tokyo drops it (`not-tokyo`); `h` 0, `a` 1, `o` the last mora,
+    N or the last one; an `accN_loc` whose display text (`{{w|X|Y}}` and `[[X|Y]]` read as Y) is not exactly Tokyo,
+    Tōkyō, Tokyo dialect, Tōkyō dialect or 東京 drops it (`not-tokyo`); refs and comments are no part of a value; `h` 0, `a` 1, `o` the last mora,
     digits the number (`past-end` past the last mora); compound and phrase values (kana, `+`, `>>`, spaces, `p`)
-    are `complex`, anything else `bad-value`; a reading that is not kana or starts with a small kana is `not-kana`.
+    are `complex`, anything else `bad-value`; a reading that is not kana or starts with a small kana is `not-kana`;
+    a `{{ja-pron` that is never closed is counted (`unclosed`) and the search goes on after it. Template names match
+    as in MediaWiki (`{{Ja-pron}}`); refs, nowiki and comments are skipped when looking for `}}` and `|`.
     Term checks, merging, sorting and the gzip stay as in Ruling 4 — cost if wrong: some accents lost or dropped,
     visible in the counts the script prints.
 
@@ -156,5 +159,9 @@ into the pin's `licence.statement`, then `scripts/fetch-wiktionary-pitch.sh --pi
 new fixture `scripts/testdata/enwiktionary-ja-pron-sample.xml`), the check-sources rule for the new pin, the shipped
 `server/tools/wiktionary` pin test and the seed notice test were seen failing before the change. Fixture run: 23
 pages, 20 Japanese pages, 23 ja-pron templates, 28 accent values, 21 taken, 16 rows; dropped not-tokyo 1, not-kana
-2, complex 1, bad-value 1, past-end 1, term 1; the same bytes on a rebuild. A 500 MB synthetic stream ran at about
+2, complex 1, bad-value 1, past-end 1, term 1, unclosed 0; the same bytes on a rebuild. A 500 MB synthetic stream ran at about
 100 MB/s in about 140 MB of memory. Not run on the real dump (the owner runs it).
+An independent review of the first three commits found five gaps, fixed test-first the same day: a substring match
+took `{{w|Tokyo-type accent|Tokyo-type}} (Nagoya)` as Tokyo; the heading pre-check ran on the escaped text, so a
+comment after `==Japanese==` hid the section; `}}` inside a ref ended a template and an unclosed template stopped the
+search; `{{Ja-pron}}` was not found; `acc=1<ref name="a"/>` counted as `complex`.
