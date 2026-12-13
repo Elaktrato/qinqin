@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #554 — video study tools (contract 169)
+
+- **`POST /api/library/import` takes `lines=1`** with a subtitle file of kind `file` (`library/README.md` "A second
+  subtitle", `library/import.json` `subtitleLines`): the file is read by the same subtitle reader into
+  `{format, encoding, lines: [{start, end, text}]}` and nothing is stored; no language is required. `uploads/intake.json`
+  lists the field.
+- **`shortcuts/shortcuts.json`**: a new scope `video` (with `global`) and its shortcuts `video.play` (Space, K),
+  `video.previous` (`,`, ←), `video.next` (`.`, →), `video.replay` (R), `video.pauseAfter` (P), `video.second` (T),
+  `video.loop` (L), `video.speed` (S) and `video.fullScreen` (F). A learner's row may name them.
+
 ## #470 — video with subtitles (contract 168)
 
 - **`library/import.json`**: subtitle chapters keep their cues' times, `cues: [{start, end}]` in milliseconds, one per

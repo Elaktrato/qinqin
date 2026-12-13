@@ -31,7 +31,8 @@ begun). Every word in it is underlined:
   a phone. **Add to deck** adds the word and saves the line as the card's example sentence, together with the line's
   time on the video. The word's page then shows "From *title*, 10:05" under the sentence. A mouse also gets the
   Reader's hover lookup.
-- **Replay line** plays the line again from its start and stops at its end.
+- **Replay line** (the circling arrow under the subtitles) plays the line again from its start and stops at its end.
+  The arrows on either side go to the **previous** and the **next line**.
 - **Readings over words** (Never, Always, Smart) is the Reader's own setting for the workspace
   ([Display settings](Reader#display-settings)): furigana over Japanese kanji, pinyin over Chinese words, hidden for
   words you know in Smart. Hidden romanisation (Settings) applies here too.
@@ -40,8 +41,50 @@ begun). Every word in it is underlined:
   the subtitles.
 - **Read the subtitles as text** opens the same video text in the Reader, at the line you are on.
 
+The quiet line under these buttons says which line you are on and which study tool is on.
+
 Watched time counts as reading this text: it goes into the [heatmap and daily goals](Stats-and-heatmap) like time in
 the Reader (while the video plays or you use the page; a page left alone stops counting after two minutes).
+
+## Study tools
+
+The sliders button next to Full screen opens the **study tools** (#554), so the player itself keeps only a few
+buttons:
+
+- **Pause after each line**: the video stops at the end of every line, so you can read it, look words up or say it
+  aloud; play goes on to the next line.
+- **Speed**: normal, 0.75× or 0.5×, with the pitch kept.
+- **A–B loop**: **Loop this line** plays the line on screen again and again; **Start a loop here** marks the first
+  line (A), and **End the loop here** on a later line (B) loops everything between them. The line under the buttons
+  shows the loop, with **Stop the loop**. A loop goes by whole lines, so it always starts and ends with a line.
+- **Second subtitle**: add a second subtitle file for the same video, in any language (usually a translation into
+  your own), `.srt`, `.vtt` or `.ass`. It stays **hidden** under the line until you tap **Show the second subtitle**,
+  and hides again on the next line; **Always show it** keeps it on. Lines whose times differ a little from the main
+  subtitles are matched by their time. Your server reads the file with the same reader as the main subtitles and
+  **keeps nothing**; the lines are kept **on this device only** (in the browser's storage), not in your library, a
+  backup or on another device. Removing the video text from this device's library or signing out here removes them.
+- **Keyboard shortcuts** opens the list of keys.
+
+The speed, pause after each line and Always show it are remembered on this device.
+
+### Keyboard
+
+On a computer the video page has its own keys (they can be changed in **Settings → Keyboard**, and `?` lists them):
+
+| Key | |
+| --- | --- |
+| Space or K | play or pause |
+| `,` or ← | previous line |
+| `.` or → | next line |
+| R | replay the line |
+| P | pause after each line on or off |
+| T | show or hide the second subtitle |
+| L | A–B loop: the first press marks A, the second B, the third stops the loop |
+| S | speed: normal, 0.75×, 0.5×, then normal again |
+| F | full screen on or off |
+
+The keys work wherever the focus is on the page, also on the video itself, except in a text field; a focused button
+keeps Space and Enter. They pause while the study tools, a word's lookup or the `?` list are open.
 
 ## Watching again
 
@@ -55,6 +98,6 @@ is a video text too, watched with the other person's own copy of the video.
 
 ## Not yet
 
-Planned for later stages of #470: a second subtitle in your own language, previous and next line, pausing after each
-line, slower playback, an A–B loop and keyboard shortcuts; a card that replays its line from the video; subtitles
-inside the video file; and videos from a link.
+Planned for later stages (#554): a card that replays its line's clip from the video (the clip kept on the device,
+never uploaded); opening the video at a card's saved time from the word page. Not planned yet: subtitles inside the
+video file, and videos from a link.

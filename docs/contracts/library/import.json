@@ -357,6 +357,94 @@
    ]
   }
  ],
+ "subtitleLines": {
+  "_doc": "POST /api/library/import with lines=1 (#554): a subtitle file (kind file) read into its lines and stored nowhere, for a video's second subtitle (a translation, say). The subtitle rules above hold (the same reader), but no language is required and none is detected. cases: a file name and its text -> the 200 answer, {format, encoding, lines: [{start, end, text}]} in time order. refused: the error code of input that is not subtitles or has no cue.",
+  "cases": [
+   {
+    "name": "An English SRT: tags removed, a cue's lines joined with a space, a repeated cue extends the one before",
+    "filename": "ep.en.srt",
+    "input": "1\n00:00:00,500 --> 00:00:02,500\n<i>Hello,</i>\nChina!\n\n2\n00:00:02,500 --> 00:00:03,000\nHello, China!\n\n3\n00:00:03,000 --> 00:00:05,000\nI study Chinese.\n",
+    "want": {
+     "format": "srt",
+     "encoding": "UTF-8",
+     "lines": [
+      {
+       "start": 500,
+       "end": 3000,
+       "text": "Hello, China!"
+      },
+      {
+       "start": 3000,
+       "end": 5000,
+       "text": "I study Chinese."
+      }
+     ]
+    }
+   },
+   {
+    "name": "A German VTT by its content, settings ignored, sorted by start, past the first 10 minutes",
+    "filename": "Folge 1",
+    "input": "WEBVTT\n\n00:10:01.000 --> 00:10:02.000 align:start\nSpäter &amp; weiter\n\n00:00:01.000 --> 00:00:02.000\n<v Anna>Guten Tag!</v>\n",
+    "want": {
+     "format": "vtt",
+     "encoding": "UTF-8",
+     "lines": [
+      {
+       "start": 1000,
+       "end": 2000,
+       "text": "Guten Tag!"
+      },
+      {
+       "start": 601000,
+       "end": 602000,
+       "text": "Später & weiter"
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese ASS: overrides dropped, a missing end is the start",
+    "filename": "ep.ja.ass",
+    "input": "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\\i1}私は\\N学生です。\nDialogue: 0,0:00:04.00,x,Default,,0,0,0,,はい\n",
+    "want": {
+     "format": "ass",
+     "encoding": "UTF-8",
+     "lines": [
+      {
+       "start": 1000,
+       "end": 3000,
+       "text": "私は学生です。"
+      },
+      {
+       "start": 4000,
+       "end": 4000,
+       "text": "はい"
+      }
+     ]
+    }
+   }
+  ],
+  "refused": [
+   {
+    "name": "a text file is not subtitles",
+    "filename": "notes.txt",
+    "input": "Hello.\n",
+    "error": "import_unsupported"
+   },
+   {
+    "name": "plain text by its content",
+    "filename": "notes",
+    "input": "Hello.\n",
+    "error": "import_unsupported"
+   },
+   {
+    "name": "subtitles without a cue",
+    "filename": "empty.vtt",
+    "input": "WEBVTT\n\nNOTE nothing here\n",
+    "error": "import_empty"
+   }
+  ]
+ },
  "language": {
   "kanaShare": 0.05,
   "markerShare": 0.01,

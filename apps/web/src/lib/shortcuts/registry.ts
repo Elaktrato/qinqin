@@ -6,7 +6,7 @@
 import { t } from '#lib/i18n/index.ts';
 
 export type ScopeId =
-	'global' | 'study' | 'study.flip' | 'study.grade' | 'study.tone' | 'study.tiles' | 'choice' | 'reader';
+	'global' | 'study' | 'study.flip' | 'study.grade' | 'study.tone' | 'study.tiles' | 'choice' | 'reader' | 'video';
 
 export interface ScopeDef {
 	id: ScopeId;
@@ -33,7 +33,7 @@ export interface ShortcutDef {
 export const SCOPES: readonly ScopeDef[] = [
 	{
 		id: 'global',
-		with: ['study', 'study.flip', 'study.grade', 'study.tone', 'study.tiles', 'choice', 'reader'],
+		with: ['study', 'study.flip', 'study.grade', 'study.tone', 'study.tiles', 'choice', 'reader', 'video'],
 		label: () => t('app.shortcuts.scope.global')
 	},
 	{
@@ -46,7 +46,8 @@ export const SCOPES: readonly ScopeDef[] = [
 	{ id: 'study.tone', with: ['global', 'study'], label: () => t('app.shortcuts.scope.tone') },
 	{ id: 'study.tiles', with: ['global', 'study'], label: () => t('app.shortcuts.scope.tiles') },
 	{ id: 'choice', with: ['global', 'study'], label: () => t('app.shortcuts.scope.choice') },
-	{ id: 'reader', with: ['global'], label: () => t('app.shortcuts.scope.reader') }
+	{ id: 'reader', with: ['global'], label: () => t('app.shortcuts.scope.reader') },
+	{ id: 'video', with: ['global'], label: () => t('app.shortcuts.scope.video') }
 ];
 
 const grade = (key: () => string) => () => t('app.shortcuts.action.grade', { grade: key() });
@@ -161,7 +162,22 @@ export const SHORTCUTS: readonly ShortcutDef[] = [
 		fixed: true,
 		hold: true,
 		label: () => t('app.shortcuts.action.scan')
-	}
+	},
+	// The video page (#554): the player's study tools.
+	{ id: 'video.play', scope: 'video', keys: ['Space', 'K'], label: () => t('app.shortcuts.action.videoPlay') },
+	{
+		id: 'video.previous',
+		scope: 'video',
+		keys: [',', 'ArrowLeft'],
+		label: () => t('app.shortcuts.action.videoPrevious')
+	},
+	{ id: 'video.next', scope: 'video', keys: ['.', 'ArrowRight'], label: () => t('app.shortcuts.action.videoNext') },
+	{ id: 'video.replay', scope: 'video', keys: ['R'], label: () => t('app.shortcuts.action.videoReplay') },
+	{ id: 'video.pauseAfter', scope: 'video', keys: ['P'], label: () => t('app.shortcuts.action.videoPauseAfter') },
+	{ id: 'video.second', scope: 'video', keys: ['T'], label: () => t('app.shortcuts.action.videoSecond') },
+	{ id: 'video.loop', scope: 'video', keys: ['L'], label: () => t('app.shortcuts.action.videoLoop') },
+	{ id: 'video.speed', scope: 'video', keys: ['S'], label: () => t('app.shortcuts.action.videoSpeed') },
+	{ id: 'video.fullScreen', scope: 'video', keys: ['F'], label: () => t('app.shortcuts.action.videoFullScreen') }
 ];
 
 const BY_ID: ReadonlyMap<string, ShortcutDef> = new Map(SHORTCUTS.map((s) => [s.id, s]));
