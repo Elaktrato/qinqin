@@ -68,4 +68,19 @@ describe('openAt', () => {
 		await ctl.openAt(0, 9);
 		expect(ctl.info).toBeNull();
 	});
+
+	it('gives the source a line time when the page has one (#470: a line of a video)', async () => {
+		const timed = new LookupController({
+			container: () => container,
+			lang: () => 'ja',
+			textLang: () => 'ja',
+			runsOf: (p) => LINES[p]?.map((text) => ({ text })),
+			book: () => ({ bookId: 4, chapter: 2 }),
+			timeOf: (p) => (p === 1 ? 605000 : undefined)
+		});
+		await timed.openAt(1, 0);
+		expect(timed.info?.source).toEqual({ bookId: 4, chapter: 2, paragraph: 1, time: 605000 });
+		await timed.openAt(0, 0);
+		expect(timed.info?.source).toEqual({ bookId: 4, chapter: 2, paragraph: 0 });
+	});
 });

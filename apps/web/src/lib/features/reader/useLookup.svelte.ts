@@ -77,6 +77,8 @@ export interface BookPlace {
 	bookId: number;
 	chapter: number;
 	paragraph: number;
+	/** A line of a video text (#470): its time on the video in milliseconds, kept with a saved sentence. */
+	time?: number;
 }
 
 export interface LookupOptions {
@@ -101,6 +103,8 @@ export interface LookupOptions {
 	onTapNoWord?: (target: Element) => void;
 	/** The book and chapter on screen (the reader); absent elsewhere: saved sentences then get no source (#280). */
 	book?: () => { bookId: number; chapter: number } | null;
+	/** The time on the video of paragraph p (#470: the video page's lines); absent elsewhere. */
+	timeOf?: (p: number) => number | undefined;
 	/**
 	 * The kept dictionaries' match (#455: the session's offlineDictionaries.lookup), asked when the server cannot be
 	 * reached; its results are marked offline and the popup says "Offline match". Absent: the server's error shows.
@@ -701,7 +705,9 @@ export class LookupController implements PopupHost {
 
 	#placeOf(p: number): BookPlace | null {
 		const book = this.#opts.book?.();
-		return book ? { ...book, paragraph: p } : null;
+		if (!book) return null;
+		const time = this.#opts.timeOf?.(p);
+		return time === undefined ? { ...book, paragraph: p } : { ...book, paragraph: p, time };
 	}
 
 	#rangeOf(span: Span): Range | null {

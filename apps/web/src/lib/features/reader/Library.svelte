@@ -12,7 +12,7 @@
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
-	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref } from './route';
+	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref, videoHref } from './route';
 	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
@@ -144,8 +144,9 @@
 		}
 	}
 
-	/** "Chapter 2 of 3 · Lu Xun": the chapter a book row opens, of all, and the author. */
+	/** "Chapter 2 of 3 · Lu Xun": the chapter a book row opens, of all, and the author; a video text names its video. */
 	function bookSub(book: Book): string {
+		if (book.video) return t('reader.library.videoSub', { name: book.video.name });
 		const chapter = savedChapter(book.position, book.chapterCount) + 1;
 		return t('reader.library.bookSub', {
 			chapter,
@@ -203,7 +204,9 @@
 							label={book.title}
 							lang={book.language}
 							sub={bookSub(book)}
-							href={bookHref(book.id, savedChapter(book.position, book.chapterCount))}
+							href={book.video
+								? videoHref(book.id)
+								: bookHref(book.id, savedChapter(book.position, book.chapterCount))}
 						>
 							{#snippet lead()}<Face name={book.title} shape="book" lang={book.language} />{/snippet}
 						</Row>

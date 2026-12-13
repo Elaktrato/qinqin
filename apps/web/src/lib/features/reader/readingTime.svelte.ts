@@ -12,6 +12,9 @@
 // flushed to the workspace it was read for and a fresh timer starts
 // (a carry under 30 s is dropped, as on a book switch). Without a
 // workspace nothing accrues and nothing is posted.
+//
+// `media` (the video page, #470): a playing video's time updates count as activity too, so watched time is credited
+// to the video text like reading; a paused video stops them, and the idle cut-off applies as to a still page.
 import { untrack } from 'svelte';
 import type { Book } from '#lib/api/types.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
@@ -23,7 +26,7 @@ const ACTIVITY_THROTTLE_MS = 1000;
 const FLUSH_EVERY_MS = 5 * 60 * 1000;
 
 /** trackReadingTime creates the reading-time effect of the open book; call it during a component's init. */
-export function trackReadingTime(session: Session, book: () => Book | null): void {
+export function trackReadingTime(session: Session, book: () => Book | null, opts: { media?: boolean } = {}): void {
 	$effect(() => {
 		const bookId = book()?.id;
 		if (bookId === undefined) return;
@@ -74,7 +77,8 @@ export function trackReadingTime(session: Session, book: () => Book | null): voi
 
 		if (document.visibilityState === 'hidden') timer.hidden(Date.now());
 		const passive = { passive: true, capture: true } as const;
-		const events = ['scroll', 'pointermove', 'keydown', 'touchstart'] as const;
+		// timeupdate does not bubble; a capturing listener on the window still hears it from any video on the page.
+		const events = ['scroll', 'pointermove', 'keydown', 'touchstart', ...(opts.media ? ['timeupdate'] : [])];
 		for (const name of events) window.addEventListener(name, feed, passive);
 		document.addEventListener('visibilitychange', onVisibility);
 		window.addEventListener('pagehide', send);

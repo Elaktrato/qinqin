@@ -27,6 +27,7 @@ const SHAPES: Record<string, readonly string[]> = {
 		'position',
 		'createdAt',
 		'updatedAt',
+		'video',
 		'deletedAt'
 	],
 	bookmarks: ['id', 'bookId', 'position', 'label', 'createdAt', 'updatedAt', 'deletedAt'],

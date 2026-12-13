@@ -14,11 +14,9 @@ import type { Session } from '#lib/context/session.svelte.ts';
 import { useShortcutScope, type ShortcutStore } from '#lib/shortcuts/store.svelte.ts';
 import { profileOf, hasReadings } from '#lib/languages/profiles.ts';
 import { segmentWithReadings } from '#lib/api/segment.ts';
-import { scheduleIndex } from '../flashcards/decks/deckStats';
-import { onStudyChange, loadStudyHistory } from '#lib/studycore/data.ts';
-import { activeWeights } from '#lib/studycore/readModel.ts';
-import { contextForData } from '#lib/studycore/currentContext.ts';
-import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+import { onStudyChange } from '#lib/studycore/data.ts';
+import { EMPTY_KNOWN_INDEX, type KnownIndex } from '#lib/studycore/known.ts';
+import { loadKnownIndex } from './knownIndexLoad';
 import type { Deck } from '#lib/studycore/types.ts';
 import { recordLookup } from '#lib/lookups/sink.ts';
 import {
@@ -317,19 +315,7 @@ export class BookReader {
 				}
 			});
 			const loader = createLatestLoad(
-				async () => {
-					const data = await loadStudyHistory(session.study, wsId);
-					const schedules = scheduleIndex(
-						data.cards,
-						data.reviews,
-						activeWeights(data),
-						contextForData(session.zone, data, wsId).clock
-					);
-					return {
-						index: knownIndex(data.cards, (cardId) => schedules.get(cardId) ?? null, data.known),
-						decks: data.decks
-					};
-				},
+				() => loadKnownIndex(session, wsId),
 				(v) => {
 					this.index = v.index;
 					this.studyDecks = v.decks;

@@ -58,6 +58,8 @@ export interface SentenceSource {
 	paragraph: number;
 	start: number;
 	end: number;
+	/** A line of a video text (#470): its time on the video, in milliseconds; absent otherwise. */
+	time?: number;
 }
 
 /** The source a client sends with a new sentence (POST /api/entries/{id}/sentences). */
@@ -67,6 +69,8 @@ export interface SentenceSourceRequest {
 	paragraph: number;
 	start: number;
 	end: number;
+	/** The line's time on the video of a video text (#470). */
+	time?: number;
 }
 
 /** The credit of a pack sentence: the source, the sentence's id, owner and page, and the same for its translation. */
@@ -455,6 +459,14 @@ export interface Book {
 	chapterCount: number;
 	position: string;
 	createdAt: string;
+	/** The video a video text was made for (#470): its file's name and length; null for every other book. */
+	video?: BookVideo | null;
+}
+
+/** The video of a video text (#470): the file stays on the device; only its name and length are kept. */
+export interface BookVideo {
+	name: string;
+	durationMs: number;
 }
 
 // Bookmark is one bookmark of a library book. `position` uses the reading
@@ -494,6 +506,8 @@ export interface Chapter {
 	paragraphs: { text: string; ruby?: string }[][];
 	/** The book declares Japanese vertical text (#150, docs/contracts/reader/vertical.json); absent means false. */
 	vertical?: boolean;
+	/** A chapter read from subtitles (#470): one cue per paragraph, in milliseconds of the video; absent otherwise. */
+	cues?: { start: number; end: number }[];
 }
 
 export interface SourceInfo {

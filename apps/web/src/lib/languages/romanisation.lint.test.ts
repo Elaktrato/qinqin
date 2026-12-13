@@ -46,6 +46,7 @@ const RENDERERS: readonly string[] = [
 	'lib/features/reader/SourceBrowser.svelte',
 	'lib/features/reader/graded/GradedPanel.svelte',
 	'lib/features/reader/WordsPanel.svelte',
+	'lib/features/reader/video/SubtitleLine.svelte',
 	'lib/features/scripts/LetterSheet.svelte',
 	'lib/features/scripts/ScriptsOverview.svelte',
 	'lib/features/scripts/ScriptsPracticeRun.svelte',
