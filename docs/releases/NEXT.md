@@ -70,10 +70,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   **Open to update** instead of yesterday's numbers. Signing out (and Change server) clears it. Long-press the app
   icon for **Study**, **Look up** and **Add a word** next to **Change server**. Day and Night, English, German and
   Japanese. See [Android › Home-screen widget and shortcuts](https://github.com/Elaktrato/qinqin/wiki/Android#home-screen-widget-and-shortcuts).
-- **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
-  Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
-  maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
-  Wiktionary fills the readings it lacks. Not bundled yet (see [Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#pitch-accents-from-wiktionary)).
+- **Japanese pitch accents: a second pack from Wiktionary fills readings UniDic lacks (#451).** The new bundled pack
+  `wiktionary-pitch` (CC BY-SA 4.0, Wiktionary contributors) holds 47,515 readings with the Tokyo accent that
+  Wiktionary's Japanese entries state (the `acc=` numbers of the `ja-pron` templates), built from Wikimedia's dump of
+  English Wiktionary of 2026-12-01 by `scripts/fetch-wiktionary-pitch.sh`. UniDic's accent is still shown where UniDic
+  has the reading; Wiktionary fills the readings it lacks, many loanwords and compounds. The pitch line credits each
+  pack it used (see [Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#pitch-accents-from-wiktionary)).
 - **Home: edit the home page where it is (#493).** **Edit home page**, at the end of Home, switches it into an edit
   mode in place, like a dashboard editor; **Done** leaves it. Every change saves as you make it, and a removed widget
   comes with a short **Undo**. On a wide screen each widget keeps its content under a bar with a drag handle, Move

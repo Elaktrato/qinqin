@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -89,14 +90,14 @@ func TestShippedPinIsUnpinnedWithAPlaceholder(t *testing.T) {
 	if !strings.HasPrefix(e.URL, "https://kaikki.org/dictionary/Chinese/") {
 		t.Errorf("url %s", e.URL)
 	}
-	// The Japanese extract feeds the pitch pack scripts/fetch-wiktionary-pitch.sh builds (#451).
-	ja, ok := p.extract("Japanese")
-	if !ok || ja.Language != "ja" || len(ja.Packs) != 1 || ja.Packs[0] != "wiktionary-pitch" ||
-		ja.URL != "https://kaikki.org/dictionary/Japanese/kaikki.org-dictionary-Japanese.jsonl" {
-		t.Fatalf("the Japanese extract %+v", ja)
+	// The pitch pack (#451) is built from Wikimedia's dump (scripts/wiktionary-pitch.pin.json), not from an extract.
+	if len(p.Extracts) != 1 {
+		t.Errorf("the shipped pin has %d extracts, want only the Chinese one", len(p.Extracts))
 	}
-	if ja.SHA256 != "" || ja.ExtractDate != "" {
-		t.Errorf("the shipped Japanese extract is pinned (%s, %s) but no pack was built", ja.SHA256, ja.ExtractDate)
+	for _, x := range p.Extracts {
+		if slices.Contains(x.Packs, "wiktionary-pitch") {
+			t.Errorf("extract %s still names wiktionary-pitch", x.Name)
+		}
 	}
 }
 

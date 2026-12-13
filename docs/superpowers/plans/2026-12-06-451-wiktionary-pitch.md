@@ -115,3 +115,62 @@ from wiktextract's code, not from the file. The extractor is built and tested ag
 - Not verified: the real kaikki.org extract (blocked here), so neither the real counts nor the real `sounds` shape;
   no pack committed (Ruling 7, Local follow-up).
 - No contract, API, web or i18n change.
+
+## Amendment (2026-12-13)
+
+**Finding.** The owner checked the real kaikki.org Japanese extract (extract of 2026-10-30) on 2026-12-13: all
+66,370 Tokyo readings are plain kana with no downstep mark ꜜ (猫 → `{"other": "ねこ"}`), so Ruling 2 read every row
+as heiban 0. The accent number is only in the wikitext: `{{ja-pron|ねこ|acc=1|acc_ref=…}}` on 猫,
+`{{ja-pron|はし|acc=1|…}}` on 箸. kaikki.org also marks that per-language file "DEPRECATED, will be removed".
+
+**Rulings** (owner, 2026-12-13; they replace Rulings 2, 3 and 5 and the Local follow-up):
+
+8. Ruling: read the accents straight from Wikimedia's dump of English Wiktionary
+   (`enwiktionary-<YYYYMMDD>-pages-articles.xml.bz2`, https://dumps.wikimedia.org/enwiktionary/), not from kaikki.org.
+   The pack credits "Wiktionary contributors" and the dump; kaikki.org and wiktextract leave its notice,
+   `ATTRIBUTION.md` and TSV header — cost if wrong: none; the dump is Wiktionary's own text.
+9. Ruling: the pack has its own pin, `scripts/wiktionary-pitch.pin.json` (dump date, URL, SHA-1 as Wikimedia
+   publishes it in `enwiktionary-<YYYYMMDD>-sha1sums.txt`, SHA-256 computed locally, licence check). The `Japanese`
+   extract leaves `server/tools/wiktionary/pin.json`. `scripts/fetch-wiktionary-pitch.sh --pin <YYYYMMDD>
+   --licence-checked <YYYY-MM-DD>` writes it, refuses a dump whose SHA-1 is not the published one, and never replaces
+   a pinned dump without `--repin`. `check-sources` and the seed notice test tie the pack to this pin (pinned when
+   SHA-256 and date are set; version = dump date) — cost if wrong: none.
+10. Ruling: `scripts/prepare-wiktionary-pitch.mjs` streams the XML (constant memory but for the result), takes pages
+    of namespace 0 that are no redirect, only their `==Japanese==` section without HTML comments, and every
+    `{{ja-pron}}` there, split on top-level `|`. It follows Module:ja-pron (read 2026-12-13): readings are the
+    positional params (no `<resp:…>`, dots or spaces), or the title; accent N (`accN`/`accentN`) belongs to reading
+    N or the last one; an `accN_loc` whose display text (`{{w|X|Y}}` and `[[X|Y]]` read as Y) is not exactly Tokyo,
+    Tōkyō, Tokyo dialect, Tōkyō dialect or 東京 drops it (`not-tokyo`); refs and comments are no part of a value; `h` 0, `a` 1, `o` the last mora,
+    digits the number (`past-end` past the last mora); compound and phrase values (kana, `+`, `>>`, spaces, `p`)
+    are `complex`, anything else `bad-value`; a reading that is not kana or starts with a small kana is `not-kana`;
+    a `{{ja-pron` that is never closed is counted (`unclosed`) and the search goes on after it. Template names match
+    as in MediaWiki (`{{Ja-pron}}`); refs, nowiki and comments are skipped when looking for `}}` and `|`.
+    Term checks, merging, sorting and the gzip stay as in Ruling 4 — cost if wrong: some accents lost or dropped,
+    visible in the counts the script prints.
+
+**Local follow-up (replaces the one above).** On a machine that can reach dumps.wikimedia.org: read
+https://dumps.wikimedia.org/legal.html and https://en.wiktionary.org/wiki/Wiktionary:Copyrights, write what they state
+into the pin's `licence.statement`, then `scripts/fetch-wiktionary-pitch.sh --pin <YYYYMMDD> --licence-checked
+<YYYY-MM-DD>` and `scripts/fetch-wiktionary-pitch.sh`. Check the printed counts and a few words (猫 ねこ 1, 箸 はし 1,
+橋 はし 2) against Wiktionary, then commit the pin and `plugins/data/wiktionary-pitch`, and update the row count in
+`docs/sources.md`.
+
+**Execution (2026-12-13).** Tests first: the extractor and fetch-script tests (`scripts/prepare-wiktionary-pitch.test.mjs`,
+new fixture `scripts/testdata/enwiktionary-ja-pron-sample.xml`), the check-sources rule for the new pin, the shipped
+`server/tools/wiktionary` pin test and the seed notice test were seen failing before the change. Fixture run: 23
+pages, 20 Japanese pages, 23 ja-pron templates, 28 accent values, 21 taken, 16 rows; dropped not-tokyo 1, not-kana
+2, complex 1, bad-value 1, past-end 1, term 1, unclosed 0; the same bytes on a rebuild. A 500 MB synthetic stream ran at about
+100 MB/s in about 140 MB of memory. Not run on the real dump (the owner runs it).
+An independent review of the first three commits found five gaps, fixed test-first the same day: a substring match
+took `{{w|Tokyo-type accent|Tokyo-type}} (Nagoya)` as Tokyo; the heading pre-check ran on the escaped text, so a
+comment after `==Japanese==` hid the section; `}}` inside a ref ended a template and an unclosed template stopped the
+search; `{{Ja-pron}}` was not found; `acc=1<ref name="a"/>` counted as `complex`.
+
+**Pin and build (2026-12-13).** The owner pinned the dump of 2026-12-01 (`scripts/wiktionary-pitch.pin.json`: SHA-1
+`51545c48a07908584b91a9fafffacb25355f0440` as Wikimedia publishes it, SHA-256 `beceef25e518abf8f5df86368da2523cc10d060e545c7fb9efdd7878769b9921`, licence
+checked 2026-12-13) and built the pack twice: the same bytes both times. Counts: 12,495,713 pages read, 178,702
+Japanese pages, 65,427 ja-pron templates, 55,135 accent values, 54,280 taken, 47,515 rows; dropped: complex 723,
+not-tokyo 132, nothing else. The pack (`plugins/data/wiktionary-pitch`) is 404 KB (`pitch.tsv.gz` 379,794 bytes) and
+is committed with the pin. The shipped-pin test of `scripts/prepare-wiktionary-pitch.test.mjs` now checks the same
+rule as the Go tests (pinned: filled statement, valid date, URL, SHA-1 and SHA-256, pack at the dump date), and the
+fetch-script tests start from their own pin.
