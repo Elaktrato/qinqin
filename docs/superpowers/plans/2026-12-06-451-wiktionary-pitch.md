@@ -165,3 +165,12 @@ An independent review of the first three commits found five gaps, fixed test-fir
 took `{{w|Tokyo-type accent|Tokyo-type}} (Nagoya)` as Tokyo; the heading pre-check ran on the escaped text, so a
 comment after `==Japanese==` hid the section; `}}` inside a ref ended a template and an unclosed template stopped the
 search; `{{Ja-pron}}` was not found; `acc=1<ref name="a"/>` counted as `complex`.
+
+**Pin and build (2026-12-13).** The owner pinned the dump of 2026-12-01 (`scripts/wiktionary-pitch.pin.json`: SHA-1
+`51545c48a07908584b91a9fafffacb25355f0440` as Wikimedia publishes it, SHA-256 `beceef25e518abf8f5df86368da2523cc10d060e545c7fb9efdd7878769b9921`, licence
+checked 2026-12-13) and built the pack twice: the same bytes both times. Counts: 12,495,713 pages read, 178,702
+Japanese pages, 65,427 ja-pron templates, 55,135 accent values, 54,280 taken, 47,515 rows; dropped: complex 723,
+not-tokyo 132, nothing else. The pack (`plugins/data/wiktionary-pitch`) is 404 KB (`pitch.tsv.gz` 379,794 bytes) and
+is committed with the pin. The shipped-pin test of `scripts/prepare-wiktionary-pitch.test.mjs` now checks the same
+rule as the Go tests (pinned: filled statement, valid date, URL, SHA-1 and SHA-256, pack at the dump date), and the
+fetch-script tests start from their own pin.
