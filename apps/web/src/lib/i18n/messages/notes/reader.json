@@ -200,7 +200,7 @@
 	"reader.video.speed": "Label of the playback speed choice (normal, 0.75, 0.5).",
 	"reader.video.speedRate": "A playback speed, {rate} a localised number such as 0.75; shown in the speed choice and the status line.",
 	"reader.video.start": "The page's primary button: sends the subtitles (never the video) and opens the player (#470).",
-	"reader.video.stays": "The privacy line under the player and on the choose-again step (#470).",
+	"reader.video.stays": "The privacy line under the player and on the choose-again step (#470); since #554 it also says that the sound of a line added to a deck (the clip a card plays) stays on the device.",
 	"reader.video.subtitles": "Accessible name of the subtitle bar under the video (#470): the current line, its words as buttons.",
 	"reader.video.subtitlesHint": "Under the subtitle picker before a file is chosen. {language} is the workspace language's name (Chinese, Japanese).",
 	"reader.video.tapWhilePlaying": "Hint under the player while the video plays: a tap pauses it.",

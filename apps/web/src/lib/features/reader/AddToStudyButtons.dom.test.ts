@@ -26,6 +26,7 @@ import { addCard } from '#lib/features/flashcards/commands/cards.ts';
 import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
 import { getStudyData, hasCard } from '#lib/studycore/data.ts';
 import AddToStudyButtons from './AddToStudyButtons.svelte';
+import { clipMakerContext } from './video/clipContext';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -546,5 +547,74 @@ describe('Save this sentence (#279)', () => {
 		await tick();
 		expect(screen.queryByText('Could not save this sentence.')).toBeNull();
 		expect(screen.getByRole('button', { name: 'Save this sentence for 学' })).toBeTruthy();
+	});
+});
+
+describe('a card made on the video page asks for its line’s clip (#554 stage 3)', () => {
+	const paragraph = '我在学中文。他也学。';
+	const word = (): LookupResult => ({ ...result('word'), start: 2, end: 3 });
+	const place = { bookId: 8, chapter: 1, paragraph: 4, time: 605_000 };
+	const mount = (over: Record<string, unknown>, want: (p: unknown) => void) =>
+		render(AddToStudyButtons, {
+			props: { result: word(), workspaceId: 3, paragraph, first: true, hold: vi.fn(), ...over } as never,
+			context: new Map([...ctx.context, ...clipMakerContext(want)])
+		});
+	beforeEach(() => {
+		vi.mocked(getEntry).mockResolvedValue({ sentences: [] } as never);
+		vi.mocked(addSentence).mockResolvedValue({ id: 5 } as never);
+	});
+	afterEach(() => {
+		vi.mocked(getStudyData).mockReset();
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [] });
+		vi.mocked(hasCard).mockReset();
+		vi.mocked(hasCard).mockReturnValue(false);
+	});
+
+	it('Add to deck: once the card with its sentence is made, the line’s place goes to the video page', async () => {
+		const want = vi.fn();
+		mount({ place }, want);
+		await fireEvent.click(await screen.findByRole('button', { name: 'Add to deck: 学' }));
+		await screen.findByRole('button', { name: '学 is in study' });
+		expect(want).toHaveBeenCalledWith(place);
+	});
+
+	it('Save this sentence and Reading card ask too', async () => {
+		vi.mocked(getStudyData).mockResolvedValue({
+			decks: [],
+			cards: [{ id: 'v11', kind: 'vocab', entryId: 11, deckIds: ['d1'], createdAt: '2026-11-01T00:00:00Z' }]
+		} as never);
+		vi.mocked(hasCard).mockReturnValue(true);
+		const want = vi.fn();
+		mount({ place }, want);
+		await fireEvent.click(await screen.findByRole('button', { name: 'Save this sentence for 学' }));
+		await screen.findByText('Sentence saved as a new card.');
+		expect(want).toHaveBeenCalledTimes(1);
+		await fireEvent.click(
+			await screen.findByRole('button', { name: 'Make a Read the sentence card of the sentence with 学' })
+		);
+		await screen.findByText('Sentence saved as a Read the sentence card.');
+		expect(want).toHaveBeenCalledTimes(2);
+		expect(want).toHaveBeenLastCalledWith(place);
+	});
+
+	it('asks nothing for a book’s sentence, a failed add, or outside the video page', async () => {
+		const want = vi.fn();
+		const { time: _time, ...book } = place;
+		mount({ place: book }, want);
+		await fireEvent.click(await screen.findByRole('button', { name: 'Add to deck: 学' }));
+		await screen.findByRole('button', { name: '学 is in study' });
+		cleanup();
+		vi.mocked(addCard).mockRejectedValueOnce(new Error('offline'));
+		mount({ place }, want);
+		await fireEvent.click(await screen.findByRole('button', { name: 'Add to deck: 学' }));
+		await screen.findByText('Could not add this word to study.');
+		expect(want).not.toHaveBeenCalled();
+		cleanup();
+		render(AddToStudyButtons, {
+			props: { result: word(), workspaceId: 3, paragraph, first: true, hold: vi.fn(), place } as never,
+			context: ctx.context
+		});
+		await fireEvent.click(await screen.findByRole('button', { name: 'Add to deck: 学' }));
+		await screen.findByRole('button', { name: '学 is in study' });
 	});
 });

@@ -542,7 +542,7 @@
 	"reader.video.speed": "Speed",
 	"reader.video.speedRate": "{rate}×",
 	"reader.video.start": "Start watching",
-	"reader.video.stays": "The video stays on this device and is never uploaded; only the subtitles and your place in them are saved.",
+	"reader.video.stays": "The video, and the sound of the lines you add words from, stay on this device and are never uploaded; your server keeps only the subtitles and your place in them.",
 	"reader.video.subtitles": "Subtitles",
 	"reader.video.subtitlesHint": "Subtitles in {language}: .srt, .vtt or .ass, up to 20 MB.",
 	"reader.video.tapWhilePlaying": "Tap a word to pause and look it up.",

@@ -542,7 +542,7 @@
 	"reader.video.speed": "Tempo",
 	"reader.video.speedRate": "{rate}×",
 	"reader.video.start": "Video starten",
-	"reader.video.stays": "Das Video bleibt auf diesem Gerät und wird nie hochgeladen; gespeichert werden nur die Untertitel und deine Position darin.",
+	"reader.video.stays": "Das Video und die Audioausschnitte der Zeilen, aus denen du Wörter hinzufügst, bleiben auf diesem Gerät und werden nie hochgeladen; dein Server speichert nur die Untertitel und deine Position darin.",
 	"reader.video.subtitles": "Untertitel",
 	"reader.video.subtitlesHint": "Untertitel auf {language}: .srt, .vtt oder .ass, höchstens 20 MB.",
 	"reader.video.tapWhilePlaying": "Tippe auf ein Wort, um anzuhalten und es nachzuschlagen.",

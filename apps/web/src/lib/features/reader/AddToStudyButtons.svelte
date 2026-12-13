@@ -16,7 +16,10 @@
 	import { useSession } from '#lib/context/context.ts';
 	import type { BookPlace } from './useLookup.svelte';
 	import type { SentenceSourceRequest } from '#lib/api/types.ts';
+	import { useClipMaker } from './video/clipContext';
 	const session = useSession();
+	// On the video page (#554 stage 3), a card made with the line's sentence asks the page to keep the line's clip.
+	const wantClip = useClipMaker();
 
 	// The study actions of one popup entry (design §9 "Reader", #102): the
 	// primary "Add to deck" adds a vocab card to General in one click; with
@@ -123,6 +126,11 @@
 		}
 	}
 
+	/** A card was made with the sentence of a video line: the video page keeps that line's clip on this device. */
+	function clipLine(): void {
+		if (place && place.time !== undefined) wantClip?.(place);
+	}
+
 	/** Saves the book sentence as a Read the sentence card (#184). */
 	async function saveReadCard(): Promise<void> {
 		if (savingRead || readDone || !sentenceText) return;
@@ -138,7 +146,10 @@
 				source,
 				kind: 'read'
 			});
-			if (out.outcome !== 'none') readDone = true;
+			if (out.outcome !== 'none') {
+				readDone = true;
+				clipLine();
+			}
 			sentenceNote =
 				out.outcome === 'saved'
 					? t('reader.study.readSaved')
@@ -173,6 +184,7 @@
 			if (out.outcome !== 'none') {
 				sentenceDone = true;
 				if (out.outcome !== 'already') session.eligibility.forget(entryId);
+				clipLine();
 			}
 			sentenceNote = outcomeNote(out, auto);
 		} catch {
@@ -269,6 +281,7 @@
 				deckIds: [deckId]
 			});
 			inStudy = true;
+			if (sentenceId !== undefined) clipLine();
 			if (!note) note = t('reader.study.added');
 		} catch {
 			note = '';

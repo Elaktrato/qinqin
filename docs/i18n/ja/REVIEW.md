@@ -1,5 +1,17 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## カードのセリフ音声 (2026-12-13, #554)
+2 new keys (`entry.sentences.playClip`, the accessible name of the small ▶ after a video sentence's source line, and
+`entry.sentences.clipKept`, its tooltip) and 1 changed (`reader.video.stays`, the privacy line under the player, now
+naming the lines' sound), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screen described, the glossary and the existing strings (「もう一度再生」, 「『{title}』（{time}）より」,
+「セリフはこの端末にだけ保存されます」). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `stays` 「単語を追加したセリフ」 (the learner adds a word from the line, not the line), and the second sentence no
+  longer says "only the subtitles are saved" while the clips are saved on the device: R1's 「…に保存されるのは」 with
+  お使いのサーバー (as in `secondSub`; the English now says "your server keeps only …" too). R2's 「このほかに」 was the
+  other way out.
+- Both OK: `playClip` 「動画のセリフを再生」 (as 「{what}の発音を再生」), `clipKept` 「この端末にだけ保存されています」.
+
 ## 動画の学習ツール (2026-12-13, #554)
 38 new keys: 28 `reader.video.*` (the player's previous and next line, the study tools sheet: pause after each line,
 the speed, the A–B loop, the second subtitle, the status line under the player) and 10 `app.shortcuts.*` (the scope
