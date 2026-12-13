@@ -109,6 +109,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | activity | die Aktivität | |
 | stats | die Statistik | |
 | milestone | der Meilenstein | |
+| the sound of a video line (a clip cut on the device, #554) | der Audioausschnitt | not „Ton“ (a tone) and not „Klang“ (a word's sound); the verb stays „abspielen“ |
 | study plan | der Lernplan | |
 | exam target | das Prüfungsziel | |
 | add-on (browser add-on) | das Add-on / Browser-Add-on | Firefox DE term |

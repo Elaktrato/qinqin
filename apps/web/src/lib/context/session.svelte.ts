@@ -39,6 +39,7 @@ import { KeptRecordings } from '#lib/speaking/kept.svelte.ts';
 import { forgetBookPhotos } from '#lib/features/reader/bookPhotos.ts';
 import { forgetBookPdfs } from '#lib/features/reader/pdf/bookPdfs.ts';
 import { forgetSecondSubtitles } from '#lib/features/reader/video/secondSubtitle.ts';
+import { forgetLineClips } from '#lib/features/reader/video/lineClips.ts';
 import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
@@ -273,6 +274,8 @@ export class Session {
 				if (this.#user !== null) void forgetBookPdfs(deps.indexedDB ?? null, this.#user);
 				// Nor the second subtitles of video texts (#554).
 				if (this.#user !== null) void forgetSecondSubtitles(deps.indexedDB ?? null, this.#user);
+				// Nor the clips of video lines kept for cards (#554).
+				if (this.#user !== null) void forgetLineClips(deps.indexedDB ?? null, this.#user);
 			}
 		});
 	}

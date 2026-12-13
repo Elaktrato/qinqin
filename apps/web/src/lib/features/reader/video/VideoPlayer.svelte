@@ -8,6 +8,8 @@
 	// The study tools (#554): previous and next line beside Replay line; behind the tools button (StudyTools) pause
 	// after each line, the speed, the A–B loop by lines and a second subtitle, hidden under the line until shown. The
 	// keys are the shortcut registry's scope `video`.
+	// Clips on cards (#554 stage 3): a card made in the lookup here hands its line to the clip maker, which cuts the
+	// line's sound from this video on the device and keeps it there for the word's page and the study cards.
 	import { onDestroy, untrack } from 'svelte';
 	import { setPosition } from '#lib/api/library.ts';
 	import { segmentWithReadings } from '#lib/api/segment.ts';
@@ -34,6 +36,10 @@
 	import { bookHref } from '../route';
 	import { LookupController } from '../useLookup.svelte';
 	import StudyTools from './StudyTools.svelte';
+	import { provideClipMaker } from './clipContext';
+	import { ClipMaker } from './clipMaker';
+	import { browserCutDeps, cutClip } from './cutClip';
+	import { lineClipStore } from './lineClips';
 	import SubtitleLine from './SubtitleLine.svelte';
 	import { lineParts } from './lineParts';
 	import { readSecondSubtitle, secondSubtitleStore, type SecondSubtitle } from './secondSubtitle';
@@ -46,7 +52,8 @@
 		book,
 		lines,
 		src,
-		workspaceId
+		workspaceId,
+		clips = true
 	}: {
 		book: Book;
 		lines: VideoLine[];
@@ -54,6 +61,8 @@
 		src: string;
 		/** The workspace the text belongs to: cards and lookups go there. */
 		workspaceId: number | null;
+		/** Whether a new card's line clip may be cut (not from a video of another length, whose lines may not match). */
+		clips?: boolean;
 	} = $props();
 
 	const session = useSession();
@@ -163,6 +172,23 @@
 		if (p === undefined) return;
 		video?.pause();
 		void lookup.openAt(p, offset);
+	}
+
+	// --- clips on cards: cut on this device, kept on this device (lineClips.ts) ---
+	const clipStore = untrack(() =>
+		session.user === null ? null : lineClipStore({ indexedDB: deviceIndexedDB(), user: session.user })
+	);
+	if (clipStore) {
+		const maker = new ClipMaker({
+			bookId: untrack(() => book.id),
+			lines: () => lines,
+			src: () => src,
+			store: clipStore,
+			cut: (from, span) => cutClip(from, span, browserCutDeps()),
+			now: () => new Date(),
+			allowed: () => clips
+		});
+		provideClipMaker((place) => void maker.want(place));
 	}
 
 	// --- time, replay, the saved position ---

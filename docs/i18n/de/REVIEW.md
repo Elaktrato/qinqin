@@ -1,5 +1,19 @@
 # Review record: German interface catalogue (de, #144)
 
+## Ausschnitte auf Karten (2026-12-13, #554)
+2 new keys (`entry.sentences.playClip`, the accessible name of the small ▶ after a video sentence's source line, and
+`entry.sentences.clipKept`, its tooltip) and 1 changed (`reader.video.stays`, the privacy line under the player, now
+naming the lines' sound), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screen described, the glossary and the existing strings („Zeile erneut abspielen“, „Aus {title}, bei {time}“,
+„… ihre Zeilen bleiben nur auf diesem Gerät“). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `stays` with „die Audioausschnitte der Zeilen“ (the glossary keeps „Ton“ for tones; „Klang“ is a word's
+  sound) and R1's „aus denen du Wörter hinzufügst“ (a learner adds words, not lines); its second half now names the
+  server („dein Server speichert nur …“), so the clips kept on the device do not contradict it. New glossary row
+  „der Audioausschnitt“ (R2).
+- R2: `clipKept` „Bleibt nur auf diesem Gerät“ („gespeichert“ is what the server keeps in `stays`; „bleiben“ as in the
+  second subtitle's note). R1 had the draft OK.
+- Both OK: `playClip` „Zeile aus dem Video abspielen“.
+
 ## Lernwerkzeuge im Video (2026-12-13, #554)
 38 new keys: 28 `reader.video.*` (the player's previous and next line, the study tools sheet: pause after each line,
 the speed, the A–B loop, the second subtitle, the status line under the player) and 10 `app.shortcuts.*` (the scope

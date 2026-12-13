@@ -542,7 +542,7 @@
 	"reader.video.speed": "再生速度",
 	"reader.video.speedRate": "{rate}倍",
 	"reader.video.start": "視聴を開始",
-	"reader.video.stays": "動画はこの端末に残り、アップロードされません。保存されるのは字幕と再生位置だけです。",
+	"reader.video.stays": "動画と、単語を追加したセリフの音声はこの端末に残り、アップロードされません。お使いのサーバーに保存されるのは字幕と再生位置だけです。",
 	"reader.video.subtitles": "字幕",
 	"reader.video.subtitlesHint": "{language}の字幕ファイル（.srt、.vtt、.ass、最大20 MB）。",
 	"reader.video.tapWhilePlaying": "単語をタップすると一時停止して調べられます。",
