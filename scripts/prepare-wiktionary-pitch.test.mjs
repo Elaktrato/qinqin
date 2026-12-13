@@ -172,6 +172,17 @@ test('the fixture gives the expected rows, merged, sorted, with counts', async (
 	assert.deepEqual(stats, EXPECTED_STATS);
 });
 
+test('a Japanese heading with a trailing comment or spaces still counts', () => {
+	const page = (text) => ({ title: '猫', ns: 0, redirect: false, text });
+	for (const head of ['==Japanese== &lt;!-- x --&gt;', '==Japanese==  ', '== Japanese ==&lt;!--a--&gt; &lt;!--b--&gt;']) {
+		const { rows: list, stats } = rows([page(`${head}\n{{ja-pron|ねこ|acc=1}}\n==Korean==\n{{ja-pron|ねこ|acc=2}}\n`)]);
+		assert.deepEqual(list, [['猫', 'ねこ', '1']], head);
+		assert.equal(stats.japanese, 1, head);
+	}
+	assert.equal(japaneseSection('==Japanese== <!-- x -->\nA'), 'A');
+	assert.equal(rows([page('==Japanese language==\n{{ja-pron|ねこ|acc=1}}\n')]).stats.japanese, 0);
+});
+
 test('at most 16 accents per reading, in first-seen order', () => {
 	const kana = 'あ'.repeat(21);
 	const params = Array.from({ length: 20 }, (_, i) => `acc${i + 1}=${i + 1}`).join('|');

@@ -36,7 +36,8 @@ export function decodeEntities(s) {
 	});
 }
 
-const JAPANESE = /^==[ \t]*Japanese[ \t]*==[ \t]*$/m;
+// The level-2 heading, spaces and HTML comments allowed after it.
+const JAPANESE = /^==[ \t]*Japanese[ \t]*==[ \t]*(?:<!--[\s\S]*?-->[ \t]*)*$/m;
 const LEVEL2 = /^==[^=]/m;
 
 /** japaneseSection returns the text of the level-2 ==Japanese== section (after its heading), or null. */
@@ -242,7 +243,8 @@ export function collector() {
 	const stats = { pages: 0, japanese: 0, templates: 0, values: 0, taken: 0, dropped: { 'not-tokyo': 0, 'not-kana': 0, complex: 0, 'bad-value': 0, 'past-end': 0, term: 0 }, rows: 0 };
 	function add(page) {
 		stats.pages++;
-		if (page.ns !== 0 || page.redirect || !JAPANESE.test(page.text)) return;
+		// A cheap test first; japaneseSection matches the heading on the decoded text without comments.
+		if (page.ns !== 0 || page.redirect || !page.text.includes('Japanese')) return;
 		const section = japaneseSection(decodeEntities(page.text).replace(COMMENT, ''));
 		if (section === null) return;
 		stats.japanese++;
