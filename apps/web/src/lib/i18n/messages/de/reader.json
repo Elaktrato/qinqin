@@ -496,6 +496,7 @@
 	"reader.video.backToImport": "Zurück zu „Eigenen Text hinzufügen“",
 	"reader.video.beforeFirst": "Die Untertitel beginnen etwas später.",
 	"reader.video.chooseAgain": "Wähle das Video aus, für das dieser Text erstellt wurde: {name} ({length}).",
+	"reader.video.chooseAgainAt": "Wähle das Video aus, für das dieser Text erstellt wurde: {name} ({length}). Es öffnet sich bei deinem Beispielsatz ({time}).",
 	"reader.video.chooseSubtitles": "Untertitel auswählen",
 	"reader.video.chooseVideo": "Video auswählen",
 	"reader.video.chosenVideo": "{name} · {length}",

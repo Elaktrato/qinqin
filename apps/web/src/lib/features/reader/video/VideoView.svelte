@@ -3,9 +3,10 @@
 	// file); /reader/video/{id} watches a video text again, after choosing its video on this device (the file is
 	// never stored, here or on the server; its length is checked against the one the text was made for). The text's
 	// chapters are read in full (their cues are the lines) before the player starts. The page says, before anything
-	// is chosen, that the video stays on the device.
+	// is chosen, that the video stays on the device. A sentence's source link (#554 stage 4) adds `at`, the line to
+	// open at instead of the saved position: the page still asks for the video first, and says where it will open.
 	import { goto } from '$app/navigation';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import { getBook, getChapter } from '#lib/api/library.ts';
 	import type { Book, Chapter } from '#lib/api/types.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -13,14 +14,14 @@
 	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import { workspaceForBook } from '../readingWorkspace';
-	import { IMPORT_HREF, LIBRARY_HREF, bookHref, videoHref } from '../route';
+	import { IMPORT_HREF, LIBRARY_HREF, bookHref, videoHref, type VideoLinePlace } from '../route';
 	import { initialUploadLanguage } from '../uploadLanguage';
 	import VideoPick from './VideoPick.svelte';
 	import VideoPlayer from './VideoPlayer.svelte';
-	import { durationOf, formatClock, lengthMatches, linesOf, type VideoLine } from './video';
+	import { durationOf, formatClock, lengthMatches, linesOf, openingLine, type VideoLine } from './video';
 	import { probeDuration } from './videoFile';
 
-	let { id }: { id: number | null } = $props();
+	let { id, at = null }: { id: number | null; at?: VideoLinePlace | null } = $props();
 
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
@@ -51,6 +52,13 @@
 				})
 			: ''
 	);
+
+	/** Where a sentence's link opens the video: its line's time, said before the video is chosen. */
+	const opensAt = $derived.by(() => {
+		if (at === null || !lines) return '';
+		const i = openingLine(lines, at, '');
+		return i === null ? '' : formatClock(lines[i].start);
+	});
 
 	async function readChapters(b: Book): Promise<Chapter[]> {
 		const out: Chapter[] = new Array(b.chapterCount);
@@ -95,7 +103,10 @@
 			if (chosen === null) book = null;
 			return;
 		}
-		if (loadedFor !== want) void load(want);
+		if (loadedFor === want) return;
+		// Another video text (a link followed from this page): the video chosen for the last one is not its video.
+		if (loadedFor !== 0) untrack(() => setChosen(null));
+		void load(want);
 	});
 
 	function setChosen(url: string | null, durationMs = 0): void {
@@ -184,10 +195,18 @@
 	{:else if !chosen}
 		<div class="again">
 			<p>
-				{t('reader.video.chooseAgain', {
-					name: book.video?.name ?? '',
-					length: formatClock(book.video?.durationMs ?? 0)
-				})}
+				{#if opensAt}
+					{t('reader.video.chooseAgainAt', {
+						name: book.video?.name ?? '',
+						length: formatClock(book.video?.durationMs ?? 0),
+						time: opensAt
+					})}
+				{:else}
+					{t('reader.video.chooseAgain', {
+						name: book.video?.name ?? '',
+						length: formatClock(book.video?.durationMs ?? 0)
+					})}
+				{/if}
 			</p>
 			<p class="hint" role="note">{t('reader.video.stays')}</p>
 			<label class="file">
@@ -200,7 +219,7 @@
 	{:else}
 		{#if mismatch}<p class="hint" role="status">{mismatch}</p>{/if}
 		{#key chosen.url}
-			<VideoPlayer {book} {lines} src={chosen.url} workspaceId={studyWorkspaceId} clips={mismatch === ''} />
+			<VideoPlayer {book} {lines} {at} src={chosen.url} workspaceId={studyWorkspaceId} clips={mismatch === ''} />
 		{/key}
 	{/if}
 </div>

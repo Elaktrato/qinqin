@@ -1,5 +1,15 @@
 # Review record: German interface catalogue (de, #144)
 
+## Links zum Video (2026-12-13, #554)
+1 new key (`reader.video.chooseAgainAt`, the choose-again step of the video page opened from a sentence's source link:
+`chooseAgain` plus where the video opens), read by two native-German teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with the screen described, the glossary and the existing strings („Wähle das Video aus, …“, „Aus
+{title}, bei {time}“). **Agent reviews only; no person has reviewed this string.** Applied:
+- Both: the time in brackets, „… ({time}).“, like „({length})“ in the first sentence (the draft's „bei … bei {time}“
+  was clunky).
+- R1: „deinem Beispielsatz“ (the glossary's example sentence; „Satz“ alone could be read as „eigener Satz“). R2 had
+  „deinem Satz“.
+
 ## Ausschnitte auf Karten (2026-12-13, #554)
 2 new keys (`entry.sentences.playClip`, the accessible name of the small ▶ after a video sentence's source line, and
 `entry.sentences.clipKept`, its tooltip) and 1 changed (`reader.video.stays`, the privacy line under the player, now

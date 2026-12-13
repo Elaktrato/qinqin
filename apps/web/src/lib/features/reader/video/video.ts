@@ -91,6 +91,23 @@ export function lineOfPosition(lines: readonly VideoLine[], position: string): n
 	return found;
 }
 
+/**
+ * openingLine: the line the player opens at once the video can seek. A sentence's link (#554 stage 4) names its line
+ * (`at`): that line, even the first (whose start may be after 0), or the last line before it in a text that no longer
+ * has it. Without a link, the saved reading position's line, and nowhere (the start of the video) for the first line
+ * or nothing saved. Null: stay at the start.
+ */
+export function openingLine(
+	lines: readonly VideoLine[],
+	at: { chapter: number; paragraph: number } | null,
+	position: string
+): number | null {
+	if (lines.length === 0) return null;
+	if (at !== null) return lineOfPosition(lines, `${at.chapter}:${at.paragraph}`);
+	const i = lineOfPosition(lines, position);
+	return i <= 0 || position === '' ? null : i;
+}
+
 /** formatClock: a time on the video as m:ss, or h:mm:ss from an hour (reader/sentence-sources.json `label`). */
 export function formatClock(ms: number): string {
 	const total = Math.floor(Math.max(0, ms) / 1000);

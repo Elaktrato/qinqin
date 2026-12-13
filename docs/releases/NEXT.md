@@ -19,6 +19,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   has **Show the page**. For administrators: `POST /api/library/import` takes kind `pdf` (contract 167); the web build
   carries pdf.js in its own folder (about 3.4 MB, not precached)
   ([Reader](https://github.com/Elaktrato/qinqin/wiki/Reader#a-pdf)).
+- **Open the video at a sentence's line (#554).** The source line of a sentence added from the video page ("From
+  *title*, 10:05", on the word's page and on a card's answer) now opens the video page at that line: choose the video
+  file again (it was never kept; the length is checked as on reopening) and it opens paused there, with the line on
+  screen. Once the video text is removed from your library the line is plain text. For client authors:
+  `reader/sentence-sources.json` gains the video link and `videoAt` (contract 170; no server change)
+  ([Video with subtitles](https://github.com/Elaktrato/qinqin/wiki/Video#cards-from-a-video)).
 - **Clips on cards from a video (#554).** A word added from the video page keeps the sound of its line: the page cuts
   the line from your video **on that device** (playing it once, unheard, at normal speed; at most 15 seconds) and
   keeps it there, never uploaded, synced or backed up (up to 50 MB per person on a device, the oldest go first; gone

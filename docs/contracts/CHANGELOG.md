@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #554 — links to the video (contract 170)
+
+- **`reader/sentence-sources.json` `link`**: a source with a `time` (a line saved on the video page) links to the video
+  page at that line, `/reader/video/{bookId}?at={chapter}:{paragraph}`, instead of the reader; without a book, no
+  link, as before. A source of a video text without a time keeps the reader link. New section **`videoAt`**: the
+  video page's `at` parameter, `^\d+:\d+$` with `paragraph ≤ 100000`, else ignored. No server change.
+
 ## #554 — video study tools (contract 169)
 
 - **`POST /api/library/import` takes `lines=1`** with a subtitle file of kind `file` (`library/README.md` "A second

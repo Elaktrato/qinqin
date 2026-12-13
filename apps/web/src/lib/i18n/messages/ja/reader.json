@@ -496,6 +496,7 @@
 	"reader.video.backToImport": "「自分のテキストを追加」に戻る",
 	"reader.video.beforeFirst": "字幕はもう少し後から始まります。",
 	"reader.video.chooseAgain": "このテキストの元になった動画（{name}、{length}）を選んでください。",
+	"reader.video.chooseAgainAt": "このテキストの元になった動画（{name}、{length}）を選んでください。例文の場面（{time}）で開きます。",
 	"reader.video.chooseSubtitles": "字幕を選ぶ",
 	"reader.video.chooseVideo": "動画を選ぶ",
 	"reader.video.chosenVideo": "{name}（{length}）",

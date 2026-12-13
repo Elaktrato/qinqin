@@ -8,6 +8,7 @@ import {
 	lineAt,
 	lineOfPosition,
 	linesOf,
+	openingLine,
 	replayEnd,
 	videoProblem,
 	vttOf
@@ -109,6 +110,32 @@ describe('lineOfPosition', () => {
 		expect(lineOfPosition(lines, '')).toBe(0);
 		expect(lineOfPosition(lines, 'x')).toBe(0);
 		expect(lineOfPosition([], '0:0')).toBe(-1);
+	});
+});
+
+describe('openingLine (#554 stage 4)', () => {
+	const lines = linesOf([
+		ch(
+			[
+				[500, 1000],
+				[2000, 3000]
+			],
+			['a', 'b']
+		),
+		ch([[600000, 600001]], ['c'])
+	])!;
+	it('opens a sentence’s link at its line, even the first one (whose start is after 0)', () => {
+		expect(openingLine(lines, { chapter: 1, paragraph: 0 }, '0:1')).toBe(2);
+		expect(openingLine(lines, { chapter: 0, paragraph: 0 }, '1:0')).toBe(0);
+	});
+	it('opens a line the text no longer has at the last line before it', () => {
+		expect(openingLine(lines, { chapter: 0, paragraph: 7 }, '')).toBe(1);
+	});
+	it('without a link resumes at the saved line, and nowhere at the start of the text', () => {
+		expect(openingLine(lines, null, '0:1')).toBe(1);
+		expect(openingLine(lines, null, '0:0')).toBeNull();
+		expect(openingLine(lines, null, '')).toBeNull();
+		expect(openingLine([], { chapter: 0, paragraph: 0 }, '')).toBeNull();
 	});
 });
 

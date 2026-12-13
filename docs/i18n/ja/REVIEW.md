@@ -1,5 +1,14 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## 動画へのリンク (2026-12-13, #554)
+1 new key (`reader.video.chooseAgainAt`, the choose-again step of the video page opened from a sentence's source link:
+`chooseAgain` plus where the video opens), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with the screen described, the glossary and the existing strings (「このテキストの元になった動画…」,
+『{title}』（{time}）より). **Agent reviews only; no person has reviewed this string.** Applied:
+- Both: 例文 instead of the draft's 「あなたの文」 (unnatural in an interface; the glossary's example sentence).
+- R1: 場面 for a point in a video (not ところ); R2: 「で開きます」, since the video opens paused there rather than
+  playing from it. Result: 「例文の場面（{time}）で開きます。」
+
 ## カードのセリフ音声 (2026-12-13, #554)
 2 new keys (`entry.sentences.playClip`, the accessible name of the small ▶ after a video sentence's source line, and
 `entry.sentences.clipKept`, its tooltip) and 1 changed (`reader.video.stays`, the privacy line under the player, now
