@@ -10,6 +10,7 @@ import { importText, previewImport, type ImportPreview } from '#lib/api/library.
 import { ApiError } from '#lib/api/client.ts';
 import type { Book } from '#lib/api/types.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
+import { testContext } from '#lib/testing/context.ts';
 import ImportPanel from './ImportPanel.svelte';
 
 const preview = (over: Partial<ImportPreview> = {}): ImportPreview => ({
@@ -45,7 +46,7 @@ afterEach(() => {
 
 function setup() {
 	const onimported = vi.fn();
-	render(ImportPanel, { props: { workspaceId: 3, language: 'zh', onimported } });
+	render(ImportPanel, { props: { workspaceId: 3, language: 'zh', onimported }, context: testContext().context });
 	return { onimported };
 }
 
@@ -129,8 +130,8 @@ describe('ImportPanel (#69)', () => {
 		);
 		setup();
 		await fireEvent.click(screen.getByRole('tab', { name: 'File' }));
-		const input = screen.getByLabelText('Text, epub or subtitle file (max 20 MB)') as HTMLInputElement;
-		expect(input.accept).toBe('.txt,.text,.md,.epub,.srt,.vtt,.ass,.ssa');
+		const input = screen.getByLabelText('Text, epub, PDF or subtitle file (max 20 MB)') as HTMLInputElement;
+		expect(input.accept).toBe('.txt,.text,.md,.epub,.srt,.vtt,.ass,.ssa,.pdf,application/pdf');
 		const big = new File(['x'], 'big.txt');
 		Object.defineProperty(big, 'size', { value: 21 * 1024 * 1024 });
 		await fireEvent.change(input, { target: { files: [big] } });
@@ -155,5 +156,22 @@ describe('ImportPanel (#69)', () => {
 		expect((screen.getByRole('button', { name: 'Import' }) as HTMLButtonElement).disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('button', { name: 'Back' }));
 		expect((screen.getByLabelText('Text') as HTMLTextAreaElement).value).toBe('私は学生です。');
+	});
+
+	it('a PDF (#469) is read on the device, not sent: one it cannot read says why, and the form comes back', async () => {
+		setup();
+		await fireEvent.click(screen.getByRole('tab', { name: 'File' }));
+		const input = screen.getByLabelText('Text, epub, PDF or subtitle file (max 20 MB)') as HTMLInputElement;
+		await fireEvent.change(input, { target: { files: [new File(['not a pdf'], '课本.pdf')] } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+		// The PDF steps load as their own chunk.
+		expect(
+			await screen.findByText('The PDF is read on this device and stays here; only its text goes to your server.')
+		).toBeTruthy();
+		expect(await screen.findByText('This file could not be read as a PDF.')).toBeTruthy();
+		expect(previewImport).not.toHaveBeenCalled();
+		await fireEvent.click(screen.getByRole('button', { name: 'Choose another file' }));
+		expect(screen.getByText('Chosen: 课本.pdf')).toBeTruthy();
+		expect(screen.getByRole('tab', { name: 'File' }).getAttribute('aria-selected')).toBe('true');
 	});
 });

@@ -56,6 +56,12 @@
 	{/if}
 {/snippet}
 
+<!-- A PDF's page (#469), above the article so it shows beside horizontal and vertical text alike. -->
+{#if reader.book?.source === 'pdf' && content.data.page}
+	{#await import('./pdf/PdfPage.svelte') then { default: PdfPage }}
+		<PdfPage bookId={id} page={content.data.page} />
+	{/await}
+{/if}
 <!-- Vertical text (#150): the article is the one column, scrolling sideways; a labelled, focusable region
      so the keyboard can scroll it (the page itself never scrolls sideways). -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->

@@ -139,7 +139,7 @@ func TestContractConstants(t *testing.T) {
 	if fx.Encodings.Threshold != encodingThreshold {
 		t.Error("encoding threshold differs from the fixture")
 	}
-	if len(fx.Kinds) != 3 || fx.Kinds[0] != KindPaste || fx.Kinds[1] != KindFile || fx.Kinds[2] != KindURL {
+	if len(fx.Kinds) != 4 || fx.Kinds[0] != KindPaste || fx.Kinds[1] != KindFile || fx.Kinds[2] != KindURL || fx.Kinds[3] != KindPDF {
 		t.Errorf("kinds %v", fx.Kinds)
 	}
 	if len(fx.Extensions) != len(extensions) {

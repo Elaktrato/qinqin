@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #470 — video with subtitles (contract 167)
+## #470 — video with subtitles (contract 168)
 
 - **`library/import.json`**: subtitle chapters keep their cues' times, `cues: [{start, end}]` in milliseconds, one per
   paragraph (a repeated cue extends the one before it; `cueMaxMs`; ASS drawings left out). New fixture cases.
@@ -14,6 +14,16 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `null`; `library/rows.json`, `sync/pull-page.json` `shapes.books`). The video itself is never sent.
 - **`reader/sentence-sources.json`**: a source may carry `time` (milliseconds, only in a video text, at most
   `limits.maxTime`); the label names the time instead of the chapter. The pull and backups ship it.
+
+## #469 — PDFs in the Reader (contract 167)
+
+- **`POST /api/library/import` takes kind `pdf`** (`library/pdf.json`, `library/README.md` "A PDF"): the device reads
+  the PDF with pdf.js in a worker and sends `file` as JSON `{title, author, vertical, pages: [{page, label, text}]}`
+  (at most 2,000 pages, numbered from 1 in order); the PDF itself never reaches the server. One chapter per page with
+  text, titled `p. <label>`; `format` and `source` are `pdf`; `vertical` marks every chapter of a Japanese book
+  vertical. `import.json` lists the kind and its source.
+- **A chapter carries `page`** (`GET /api/library/books/{id}/chapters/{n}`): the PDF page it was read from, present
+  only for a PDF's chapters; a client treats a missing key as no page.
 
 ## #467 — reading the text of a photo for a lookup (contract 166)
 

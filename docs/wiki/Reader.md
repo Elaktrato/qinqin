@@ -6,7 +6,7 @@ The Reader (`/reader`, in the main navigation) is part of the app; you can switc
 
 The Reader takes Chinese and Japanese books; in a workspace of another language the library says so.
 
-- **Add an epub** (up to 20 MiB). Books go to the current workspace's library and must be in its language ("Books go to this workspace's library and must be in Chinese. A file that does not declare its language is read as Chinese."). A Chinese book cannot go into a Japanese workspace; the page asks you to switch. The same epub may live in several workspaces as separate copies.
+- **Add an epub** (up to 20 MiB), or a [PDF](#a-pdf). Books go to the current workspace's library and must be in its language ("Books go to this workspace's library and must be in Chinese. A file that does not declare its language is read as Chinese."). A Chinese book cannot go into a Japanese workspace; the page asks you to switch. The same epub may live in several workspaces as separate copies.
 - **Browse graded readers and public-domain texts** (the link under Add an epub, `/reader/sources`): one tab per source, **Graded readers**, Aozora Bunko (public domain works only) and Project Gutenberg (public domain in the USA). The first source serving the workspace language is selected, so Chinese and Japanese workspaces open on the graded readers.
   - **Graded readers** (#231): short stories, everyday dialogues and simple informational texts written for qinqin, five for each level: ≈ HSK 1–4 (Chinese, the HSK 3.0 word list) and ≈ N5–N3 (Japanese, the estimated JLPT list). The tab lists every text of the workspace language with a **Level** filter; each shows its level, kind (story, dialogue, information), length in characters and "Reviewed by agents" (teacher agents reviewed them, the owner has not yet), and **N new words**: the few words above the level, with their reading (hidden when the workspace hides that romanisation) and an English meaning. **Read** adds the text to the library as a one-chapter book and opens it; a text already in the library shows **Open it**. Every text is checked against its level by the server's segmenter: at least 95 % of its words (not counting particles and names) are at or below the level, at most 6 distinct words are above it, all of them glossed, and the text does not already fit the level below. The texts are CC BY 4.0 and credited on the Sources page; format and rule: `docs/contracts/graded/`.
   - **Suggestions for today** (Aozora and Gutenberg): 12 works, the same all day (they are chosen by your date); **Shuffle** draws another set. The first visit downloads the catalogue, which can take a moment.
@@ -22,6 +22,37 @@ A video with its subtitle file opens on the [video page](Video) (**Add text → 
 A text sent from Search's [photo lookup](Searching-and-entries#look-up-from-a-photo) (**Send to Reader**) is an imported text like a pasted one, titled by its first line; the photo it was read from is kept **on that device only** and shown on its first page behind **Show the photo** (not on other devices, not in backups; deleted with the text from that device's library and on sign-out).
 
 The library lists each book with its author, language, source and number of chapters, and lets you delete it (asked first). If the current library is empty but other workspaces hold books, the page lists them under **Your books in other workspaces** with **Switch to this workspace**.
+
+### A PDF
+
+**Add your own text** → **File** takes a PDF (`.pdf`, up to 20 MB and 2,000 pages): a textbook, a graded reader, a
+worksheet, or a scan of one (#469). The PDF is **read on your device** and **stays there**; only the text of its pages
+goes to your server, which stores it like any imported text (and counts it towards your storage).
+
+- **Reading it**: pdf.js reads the PDF in a worker of the page, with a progress line (Page 3 of 40) and **Cancel**. It
+  runs no script or form of the PDF, fetches no font, and stops after two minutes ("Reading this PDF took too long").
+  A PDF with a password is refused ("Save a copy without the password"). Chinese and Japanese PDFs that use Adobe's
+  predefined CMaps are read with the CMap files the app ships, fetched only when a PDF needs one.
+- **Pages become chapters**: one chapter per page with text, titled by its page label (**p. 12**, **p. iv**); a page
+  without text is left out, the others keep their numbers. The lines of a page are joined into paragraphs (a short line
+  or an indented one starts a new paragraph); spaces between Chinese or Japanese characters are dropped and the
+  vertical forms of punctuation (︒ ︑) become the usual ones. A Japanese PDF set mostly in vertical fonts opens as
+  [vertical text](#vertical-text-縦書き); a Chinese one stays horizontal. The check step then shows the title (the
+  PDF's own, else its file name), the language, **PDF** and the pages, as for any import.
+- **Scanned pages** (pictures of text, no text layer): the page says how many there are and offers to read them with
+  text recognition, **This server** (Tesseract; the default) or **Your AI** (your own key), as the
+  [photo lookup](Searching-and-entries#look-up-from-a-photo) does, with **Vertical Japanese** in a Japanese workspace.
+  **Read N pages** reads them one by one with a progress line and **Stop**; each page's picture is shown beside its
+  text, which you can correct. Each page is one read of your hourly limit (60 offline reads an hour, or 30 AI requests);
+  when a read is refused the reading stops there and **Read** continues from that page later. Each page is drawn on
+  the device and sent as a picture (at most 3,000 pixels on its long side) only to be read: the server keeps no page,
+  as for a photo lookup. **Add without the pages not read** goes on with what has text so far.
+- **The page beside the text**: on the device that added it, each chapter of a PDF has **Show the page**, which draws
+  the PDF page it was read from (its layout, its figures, or the scan its text came from). The PDF is kept in that
+  browser only (at most 20 PDFs per person; the oldest go first), not on the server, not synced and not in backups; it
+  goes with the book from that device's library and on sign-out. On another device the book reads as text only.
+- **Not built**: a page view with the PDF's own text layer selectable for lookups. Lookups, furigana or pinyin,
+  bookmarks and highlights work on the reflowed text, with the page shown above it.
 
 ## Looking words up
 

@@ -9,6 +9,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **PDFs in the Reader (#469).** **Add your own text → File** now takes a PDF (up to 20 MB and 2,000 pages): a
+  textbook, a graded reader, a worksheet. It is read **on your device** (pdf.js, loaded only then, in a worker that
+  runs no script or form of the PDF) and becomes one chapter per page, titled **p. 12**, read with the usual lookup,
+  furigana or pinyin, bookmarks and highlights; a Japanese PDF set vertically opens as vertical text. Pages that are
+  pictures of text (a scan) are read page by page with your server's text recognition or your own AI key, each page's
+  picture beside its text so you can correct it; each page is one read of your hourly limit. Only the pages' text goes
+  to the server (and counts towards your storage): the PDF and its pages **stay on that device**, where each chapter
+  has **Show the page**. For administrators: `POST /api/library/import` takes kind `pdf` (contract 167); the web build
+  carries pdf.js in its own folder (about 3.4 MB, not precached)
+  ([Reader](https://github.com/Elaktrato/qinqin/wiki/Reader#a-pdf)).
 - **Video with subtitles (#470, first stage).** In a Chinese or Japanese workspace, **Read → Add text → Watch a
   video with subtitles** plays a video from your device with its `.srt`, `.vtt` or `.ass` subtitle file. The subtitle
   bar under the video shows the current line; tap a word to pause and look it up in the Reader's popup (the bottom
@@ -18,7 +28,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the subtitles are saved, as a text in your library linked to the video's file name and length, and your place in
   it is that text's reading position; opening it again asks for the video file. Watched time counts as reading in the
   heatmap and goals. For administrators: `POST /api/library/import` takes the video's name and length with a subtitle
-  file, subtitle chapters keep their cue times, saved sentences may keep a line's time (contract 167, migration 123)
+  file, subtitle chapters keep their cue times, saved sentences may keep a line's time (contract 168, migration 123)
   ([Video with subtitles](https://github.com/Elaktrato/qinqin/wiki/Video)).
 - **Look up from a photo (#467).** In a Chinese or Japanese workspace, the camera icon in Search's field opens **Look
   up from a photo**: take a photo of a sign, a menu or a page (or choose one), draw a box around the text if you like,

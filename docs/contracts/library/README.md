@@ -25,10 +25,11 @@ handlers with two users by `server/internal/api/contract_library_test.go`.
 
 ## Chapters
 
-`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?, cues?}`: `paragraphs` is a list of
-paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub that
-declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as false. `cues` is
-present only on a chapter read from subtitles (#470): one `{start, end}` per paragraph, in milliseconds of the video
+`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?, page?, cues?}`: `paragraphs` is a
+list of paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub
+(or a PDF, #469) that declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as
+false. `page` is present only on the chapters of a PDF: the page (from 1) the chapter was read from. `cues` is present
+only on a chapter read from subtitles (#470): one `{start, end}` per paragraph, in milliseconds of the video
 (`import.json` `subtitles`); a client treats a missing key, or one whose length is not the paragraphs', as no times.
 
 ## Rules
@@ -131,3 +132,34 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   older `POST /api/library/upload` stored); `sourceUrl` the page's final address. An imported text is a library book
   like any other: bookmarks, highlights, read next, backups, restore, workspace and account delete and the deletion
   preview all treat it so.
+
+## A PDF (#469, contract 167)
+
+A PDF is read **on the device**: the Reader's import opens it with pdf.js in a worker and sends only the text of its
+pages; the PDF file and the pictures of its pages never reach the server (they stay in the device's IndexedDB,
+`apps/web/src/lib/features/reader/pdf/`). Fixture: `pdf.json`, decoded by `library/textimport/pdf_contract_test.go`
+(the server's reading of the pages) and `apps/web/src/lib/features/reader/pdf/pdfText.contract.test.ts` (the limits
+and the device's reflow of a page's lines).
+
+- **The request**: `POST /api/library/import` with `kind` `pdf` and `file` the JSON `{title, author, vertical, pages}`
+  (`payload`), each page `{page, label, text}`: its number from 1, its label (`iv`, `12`; the number when empty, cut
+  at `labelMaxChars`) and its text, one paragraph per line. `title` and `author` are the PDF's own (its document
+  information); the file part's name is the PDF's file name (the title when the PDF has none). The JSON counts toward
+  `maxBytes` and the caller's storage like any import; there is no other upload.
+- **Limits** (`limits`): the device refuses a PDF over `maxBytes` or `maxPages` before parsing it, and gives the parse
+  `parseSeconds` (the worker is stopped then). The server refuses more than `maxPages` pages or a page numbered over
+  it (413 `too_large`), pages out of order, numbered below 1 or anything that is not one such JSON object (415
+  `import_unsupported`), and pages without Chinese or Japanese text (422 `import_empty`).
+- **Chapters** (`pages`): one per page with text (a page whose lines are all empty is left out; the others keep their
+  numbers), titled `titlePrefix` + label (`p. 12`) and carrying `page`. The lines become paragraphs as in a pasted text
+  (control characters dropped, a tab a space, trimmed); a page over `chapterMaxChars` is cut like a chapter, every
+  part keeping its `page`. `format` and `source` are `pdf`, `encoding` `UTF-8`. The language rule is a text's; when
+  `vertical` is true and the book is Japanese every chapter is `vertical` (Chinese books stay horizontal).
+- **Title**: the confirmed one; the PDF's own; the file's name without `.pdf`; the first paragraph (never a page's
+  title).
+- **On the device** (`reflow`): pdf.js gives each page's text as runs on lines; the device joins a line to the one
+  before it unless that line is short (under 80 % of the page's longest line, in code points) or the line is indented,
+  drops spaces between CJK characters and before CJK punctuation and folds the vertical presentation forms (`︒` → `。`). A page whose text has no
+  CJK character and no letter is a scanned page: the device offers to read it with `POST /api/recognize`
+  (`recognize/README.md`), whose lines it reflows the same way. `vertical` is true when most of the text is set in
+  vertical fonts.

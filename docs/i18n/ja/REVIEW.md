@@ -21,6 +21,14 @@ high`, no tools) with the screen described, the glossary and the existing string
   R1's bracket form); `chosenVideo` 「{name}（{length}）」 (R2; the same form as `chooseAgain`).
 - Both OK: the pickers, the full-screen buttons, `tapWord`, `tapWhilePlaying`, `beforeFirst`, `readText`, `title`.
 
+## PDFをリーダーで読む (2026-12-12, #469)
+31 new keys (29 `reader.pdf.*`: the PDF import's steps, its scanned pages and a PDF page in the Reader;
+`reader.import.format.pdf`; `sources.core.pdfjs`) and 2 changed (`reader.import.fileHint`, `reader.import.fileLabel`
+now name PDF). **Drafted with the change; not reviewed yet (no agent or person).** Wording follows the photo lookup
+（「文字認識」「ご自身のキーを使ってAIプロバイダーに送信します」「1時間あたりの読み取り回数」）and the Reader
+（「ページを表示」 like 「写真を表示」）; the engine choice reuses `search.photo.readWith`, `engineOffline`, `engineAi` and
+`vertical`.
+
 ## Android: the home-screen widget and the app shortcuts (2026-12-12, #468)
 New native strings in `apps/android/android/app/src/main/res/values-ja/strings.xml` (`shortcut_study`,
 `shortcut_look_up`, `shortcut_add_word`; `widget_label`, `widget_description`, `widget_due`, `widget_new`,

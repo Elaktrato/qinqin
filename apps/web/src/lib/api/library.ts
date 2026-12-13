@@ -156,7 +156,7 @@ export function uploadBook(file: File, workspaceId: number, language?: string): 
 }
 
 /** ImportKind is how a text comes in (docs/contracts/library/import.json `kinds`). */
-export type ImportKind = 'paste' | 'file' | 'url';
+export type ImportKind = 'paste' | 'file' | 'url' | 'pdf';
 
 /** ImportInput is one text import: the pasted text, the file or the web address, for a workspace. */
 export interface ImportInput {
@@ -165,6 +165,11 @@ export interface ImportInput {
 	text?: string;
 	file?: File;
 	url?: string;
+	/**
+	 * Kind pdf (#469, docs/contracts/library/pdf.json): the pages' text read on the device, sent as JSON named after
+	 * `file` (the PDF, which itself is never sent).
+	 */
+	pages?: unknown;
 	/** The title the learner confirmed; empty or absent = the detected one. */
 	title?: string;
 	/** A video text (#470): the video's name and length go with its subtitle file; the video itself never does. */
@@ -178,7 +183,7 @@ export interface ImportPreview {
 	language: string;
 	/** 'ja', 'zh' or '' (Han only: fits both). */
 	detectedLanguage: string;
-	format: 'text' | 'epub' | 'srt' | 'vtt' | 'ass' | 'html';
+	format: 'text' | 'epub' | 'srt' | 'vtt' | 'ass' | 'html' | 'pdf';
 	encoding: string;
 	source: string;
 	sourceUrl: string;
@@ -195,6 +200,13 @@ function importForm(input: ImportInput, preview: boolean): FormData {
 	if (input.kind === 'paste') form.append('file', new File([input.text ?? ''], 'paste.txt', { type: 'text/plain' }));
 	if (input.kind === 'file' && input.file) form.append('file', input.file);
 	if (input.kind === 'url') form.append('url', input.url ?? '');
+	if (input.kind === 'pdf')
+		form.append(
+			'file',
+			new File([JSON.stringify(input.pages ?? {})], input.file?.name || 'document.pdf', {
+				type: 'application/json'
+			})
+		);
 	if (input.title) form.append('title', input.title);
 	if (input.video) {
 		form.append('videoName', input.video.name);

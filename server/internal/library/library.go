@@ -60,7 +60,9 @@ type Paragraph []Run
 // Chapter is a titled sequence of paragraphs. Vertical is set on every
 // chapter of a book that declares Japanese vertical text (#150,
 // docs/contracts/reader/vertical.json); it is left out of the JSON when
-// false, as in every content file written before it.
+// false, as in every content file written before it. Page is the page of
+// a PDF the chapter was read from (#469, docs/contracts/library/pdf.json),
+// from 1; left out (0) for every other book.
 //
 // Cues are a subtitle import's timings (#470), one per paragraph: the
 // paragraph's cue starts and ends at these milliseconds of the video. Only
@@ -69,6 +71,7 @@ type Chapter struct {
 	Title      string      `json:"title"`
 	Paragraphs []Paragraph `json:"paragraphs"`
 	Vertical   bool        `json:"vertical,omitempty"`
+	Page       int         `json:"page,omitempty"`
 	Cues       []Cue       `json:"cues,omitempty"`
 }
 

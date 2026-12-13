@@ -1,5 +1,6 @@
 {
 	"sources.audio.aiVoice": "On the Sources page under Audio: how AI voices (#301) are made and that they are never redistributed.",
+	"sources.core.pdfjs": "Sources page, under pdf.js: what it does in the app and the licences of the parts the app ships. Keep the licence names in English.",
 	"sources.dictionaries.hint": "<code> wraps a command; keep it untranslated.",
 	"sources.error.origins": "Sources page: the list of character origin packs failed to load.",
 	"sources.error.pitch": "Sources page: the list of pitch-accent packs failed to load.",
