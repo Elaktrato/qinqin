@@ -53,6 +53,12 @@ widget described and the existing terms („Lernen“, „fällig“, „neu“,
   the catalogue's other imperatives („Wähle“, „Öffne“).
 - Both, for the English source: the description names the two buttons as buttons. Not taken: a separate signed-out
   text (the widget's title falls back to the app's name, never empty, and a tap opens the sign-in, then Study).
+- 2026-12-13: the owner named the widget "Today's study" (ja 今日の学習), so `widget_label` „Fällige Karten“ became
+  „Heute lernen“, read by two more native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the
+  picker described and the alternatives „Lernen heute“, „Heutiges Lernen“, „Für heute“ and „Heute“. **Agent reviews
+  only.** Both: „Heute lernen“ is natural (an infinitive label like „Nachschlagen“, reusing „Lernen“); „Lernen heute“
+  reads like a translated headline, „Heutiges Lernen“ stiff, „Für heute“ and „Heute“ too vague in a picker.
+  `widget_description` is unchanged (it lists what the widget shows).
 
 ## Look up from a photo (2026-12-12, #467)
 48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader

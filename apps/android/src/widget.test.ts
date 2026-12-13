@@ -117,6 +117,14 @@ describe('the app shortcuts', () => {
 });
 
 describe('the widget’s strings', () => {
+	// The name in the widget picker (owner, 2026-12-13): "Today's study", not "Cards due". Android strings escape the
+	// apostrophe (an unescaped one fails the build).
+	it('names the widget Today’s study in each language', () => {
+		const unescape = (s?: string) => s?.replace(/\\'/g, "'");
+		expect(unescape(en.strings.get('widget_label'))).toBe("Today's study");
+		expect(unescape(languages.de.strings.get('widget_label'))).toBe('Heute lernen');
+		expect(unescape(languages.ja.strings.get('widget_label'))).toBe('今日の学習');
+	});
 	it.each(Object.entries(languages))('%s has every widget and shortcut string with the same arguments', (_, l) => {
 		for (const k of widgetKeys) {
 			expect(l.strings.has(k), k).toBe(true);

@@ -8,7 +8,7 @@
     <string name="shortcut_study">Study</string>
     <string name="shortcut_look_up">Look up</string>
     <string name="shortcut_add_word">Add a word</string>
-    <string name="widget_label">Cards due</string>
+    <string name="widget_label">Today\'s study</string>
     <string name="widget_description">Cards due now, new cards left today and your streak, with the Look up and Add a word buttons.</string>
     <string name="widget_due">due</string>
     <string name="widget_new">new</string>

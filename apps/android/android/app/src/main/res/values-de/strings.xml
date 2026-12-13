@@ -8,7 +8,7 @@
     <string name="shortcut_study">Lernen</string>
     <string name="shortcut_look_up">Nachschlagen</string>
     <string name="shortcut_add_word">Wort hinzufügen</string>
-    <string name="widget_label">Fällige Karten</string>
+    <string name="widget_label">Heute lernen</string>
     <string name="widget_description">Fällige Karten, neue Karten für heute und deine Serie, dazu „Nachschlagen“ und „Wort hinzufügen“.</string>
     <string name="widget_due">fällig</string>
     <string name="widget_new">neu</string>

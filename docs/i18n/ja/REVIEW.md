@@ -50,6 +50,8 @@ strings.** Applied:
   draft repeated 単語). Not taken: R1's 〜してください (an order).
 - Not taken: both suggested a broader English widget name than "Cards due" (今日の学習); the widget leads with the
   cards due, and a new name would need German reviewed again. Left for the owner.
+- 2026-12-13: the owner named the widget "Today's study"; `widget_label` is now R1's and R2's 今日の学習 (was 復習カード).
+  `widget_description` is unchanged (it lists what the widget shows).
 
 ## 写真から調べる (2026-12-12, #467)
 48 new keys: `search.byPhoto`, `search.photo.*` (the photo lookup page) and `reader.book.photo.*` (the photo of a Reader
