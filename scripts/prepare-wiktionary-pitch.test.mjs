@@ -163,6 +163,15 @@ test('accents: the place is compared by its display text, exactly', () => {
 	}
 });
 
+test('accents: refs and comments in a value are not part of it', () => {
+	assert.deepEqual(acc(['ねこ', 'acc=1<ref name="a"/>']), [{ reading: 'ねこ', downstep: 1 }]);
+	assert.deepEqual(acc(['はし', 'acc=2<ref>{{R:ja:NHK}} p. 1</ref>']), [{ reading: 'はし', downstep: 2 }]);
+	assert.deepEqual(acc(['はし', 'acc= 2 <REF NAME=b /> <!-- NHK --> ']), [{ reading: 'はし', downstep: 2 }]);
+	assert.deepEqual(acc(['はし', 'acc=<ref>x</ref>']), [], 'nothing left: no accent');
+	assert.deepEqual(acc(['はし', 'accent=2', 'acc=<ref>x</ref>']), [{ reading: 'はし', downstep: 2 }], 'an empty acc leaves accent');
+	assert.deepEqual(acc(['はし', 'acc=2', 'acc_loc=Tokyo<ref>x</ref>']), [{ reading: 'はし', downstep: 2 }]);
+});
+
 test('accents: drops by reason', () => {
 	assert.deepEqual(acc(['ちんし もっこう', 'acc=ちんし+もっこう 1+0']), [{ drop: 'complex' }]);
 	for (const v of ['1+0', '1>>0', 'p', '1 0', 'のp']) assert.deepEqual(acc(['あめ', `acc=${v}`]), [{ drop: 'complex' }], v);

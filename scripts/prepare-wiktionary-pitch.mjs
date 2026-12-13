@@ -209,6 +209,14 @@ export function placeName(loc) {
 }
 const ACCENT = /^(acc|accent)([0-9]*)(_loc)?$/;
 
+/** bare removes refs (self-closing or with their text) and HTML comments from a param value, and trims it. */
+const bare = (v) =>
+	v
+		.replace(/<ref\b[^>]*\/>/gi, '')
+		.replace(/<ref\b[^>]*>[\s\S]*?<\/ref\s*>/gi, '')
+		.replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+		.trim();
+
 /** reading turns a ja-pron reading into plain kana: no <resp:…> respelling, no dots, no ASCII spaces. */
 const reading = (r) => r.replace(/<resp:[^>]*>/g, '').replace(/[. ]/g, '');
 
@@ -233,7 +241,8 @@ export function accents({ positional, named }, title) {
 		const slot = byN.get(n) ?? {};
 		const field = m[3] ? 'loc' : 'value';
 		// acc wins over accent when both are set.
-		if (m[1] === 'acc' || slot[field] === undefined || slot[field] === '') slot[field] = value;
+		const v = bare(value);
+		if (v !== '' && (m[1] === 'acc' || !slot[field])) slot[field] = v;
 		byN.set(n, slot);
 	}
 	const out = [];
