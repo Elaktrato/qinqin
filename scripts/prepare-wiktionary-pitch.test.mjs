@@ -46,11 +46,11 @@ const EXPECTED_STATS = {
 	templates: 23,
 	values: 28,
 	taken: 21,
-	dropped: { 'not-tokyo': 1, 'not-kana': 2, complex: 1, 'bad-value': 1, 'past-end': 1, term: 1 },
+	dropped: { 'not-tokyo': 1, 'not-kana': 2, complex: 1, 'bad-value': 1, 'past-end': 1, term: 1, unclosed: 0 },
 	rows: 16
 };
 const EXPECTED_SUMMARY =
-	'wiktionary-pitch: 16 rows from 21 accents (28 accent values in 23 ja-pron templates of 20 Japanese pages, 23 pages read; dropped: not-tokyo 1, not-kana 2, complex 1, bad-value 1, past-end 1, term 1)';
+	'wiktionary-pitch: 16 rows from 21 accents (28 accent values in 23 ja-pron templates of 20 Japanese pages, 23 pages read; dropped: not-tokyo 1, not-kana 2, complex 1, bad-value 1, past-end 1, term 1, unclosed 0)';
 
 test('decodeEntities decodes the XML entities and numeric references', () => {
 	assert.equal(decodeEntities('&lt;ref&gt;a &amp;amp; &quot;b&quot; &#39;c&#39; &apos;d&apos;&lt;/ref&gt;'), '<ref>a &amp; "b" \'c\' \'d\'</ref>');
@@ -68,7 +68,23 @@ test('japaneseSection takes the level-2 Japanese section, sub-headings included'
 
 test('templates finds every ja-pron with balanced braces, and no other template', () => {
 	const text = 'a {{ja-pron|ねこ|acc_ref={{R:x|{{y}}}}}} b {{ja-pronunciation|x}} {{ja-pron}} {{ ja-pron\n|はし}} {{ja-pron|broken';
-	assert.deepEqual(templates(text, 'ja-pron'), ['ja-pron|ねこ|acc_ref={{R:x|{{y}}}}', 'ja-pron', ' ja-pron\n|はし']);
+	assert.deepEqual(templates(text, 'ja-pron'), ['ja-pron|ねこ|acc_ref={{R:x|{{y}}}}', 'ja-pron', ' ja-pron\n|はし', null], 'null: an unclosed one');
+});
+
+test('templates skips refs, nowiki and comments when it looks for the closing braces', () => {
+	const text = '{{ja-pron|つき|acc=2|acc_ref=<ref>x }} y</ref>|acc2=1}} {{ja-pron|a<ref name="n"/>|b=<nowiki>}}</nowiki>}} {{ja-pron|c<!-- }} -->}}';
+	assert.deepEqual(templates(text, 'ja-pron'), ['ja-pron|つき|acc=2|acc_ref=<ref>x }} y</ref>|acc2=1', 'ja-pron|a<ref name="n"/>|b=<nowiki>}}</nowiki>', 'ja-pron|c<!-- }} -->']);
+	assert.deepEqual(splitParams('ja-pron|a<nowiki>|</nowiki>|b<!--|-->|c'), ['ja-pron', 'a<nowiki>|</nowiki>', 'b<!--|-->', 'c']);
+	assert.deepEqual(accents(args(splitParams(templates(text, 'ja-pron')[0])), '月'), [{ reading: 'つき', downstep: 2 }, { reading: 'つき', downstep: 1 }]);
+});
+
+test('an unclosed ja-pron is counted, and the templates after it are still read', () => {
+	const text = '==Japanese==\n{{ja-pron|あ|acc=1 {{ja-pron|ねこ|acc=1}}\n{{ja-pron|はし|acc=1}}\n';
+	const { rows: list, stats } = rows([{ title: '猫', ns: 0, redirect: false, text }]);
+	assert.deepEqual(list, [['猫', 'ねこ', '1'], ['猫', 'はし', '1']]);
+	assert.equal(stats.templates, 3);
+	assert.equal(stats.values, 2);
+	assert.equal(stats.dropped.unclosed, 1);
 });
 
 test('splitParams splits on top-level | only', () => {

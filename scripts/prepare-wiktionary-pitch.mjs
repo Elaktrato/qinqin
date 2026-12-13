@@ -15,9 +15,10 @@
 // them. Pages of namespace 0 only, no redirects; the term is the page title. Readings are the positional params (no
 // <resp:…> respelling, no dots or spaces), or the title when there is none. Accent N (acc/accent, acc2/accent2, …)
 // belongs to reading N, or to the last reading when there are fewer. An accent with a place (accN_loc) whose display
-// text is not Tokyo, Tōkyō, Tokyo dialect, Tōkyō dialect or 東京 is dropped; h is 0, a is 1, o is the number of morae, digits are the downstep; compound or phrase accents
-// (kana, +, >>, spaces, p) and anything else are dropped and counted by reason. One (term, reading) keeps its
-// downsteps in first-seen order (exact repeats dropped, at most 16). Output is sorted by reading, then term (code
+// text is not Tokyo, Tōkyō, Tokyo dialect, Tōkyō dialect or 東京 is dropped; h is 0, a is 1, o is the number of morae,
+// digits are the downstep; compound or phrase accents (kana, +, >>, spaces, p) and anything else are dropped and
+// counted by reason, and so is a ja-pron that is never closed (the search goes on after it). One (term, reading) keeps
+// its downsteps in first-seen order (exact repeats dropped, at most 16). Output is sorted by reading, then term (code
 // unit order), gzipped with no timestamp, so the same dump gives the same bytes.
 import { createReadStream, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -49,50 +50,49 @@ export function japaneseSection(text) {
 	return end ? rest.slice(0, end.index) : rest;
 }
 
-/** closing returns the index of the `}}` that closes the `{{` at i, or -1. */
-function closing(s, i) {
-	let depth = 0;
-	while (i < s.length) {
-		if (s.startsWith('{{', i)) {
-			depth++;
-			i += 2;
-		} else if (s.startsWith('}}', i)) {
-			depth--;
-			if (depth === 0) return i;
-			i += 2;
-		} else i++;
+const OPAQUE = /<(ref|nowiki)(?=[\s>/])/iy;
+
+/**
+ * opaqueEnd: when s holds at i an HTML comment, or a <ref> or <nowiki> element (self-closing or up to its closing
+ * tag), the index after it; else -1. An unclosed comment runs to the end, as in MediaWiki; an unclosed ref or nowiki
+ * is ordinary text.
+ */
+function opaqueEnd(s, i) {
+	if (s[i] !== '<') return -1;
+	if (s.startsWith('<!--', i)) {
+		const e = s.indexOf('-->', i + 4);
+		return e === -1 ? s.length : e + 3;
 	}
-	return -1;
+	OPAQUE.lastIndex = i;
+	const m = OPAQUE.exec(s);
+	if (!m) return -1;
+	const gt = s.indexOf('>', i);
+	if (gt === -1) return -1;
+	if (s[gt - 1] === '/') return gt + 1;
+	const close = new RegExp(`</${m[1]}\\s*>`, 'gi');
+	close.lastIndex = gt;
+	const c = close.exec(s);
+	return c ? c.index + c[0].length : -1;
 }
 
-/** templates returns the inside (between the outer braces) of every {{name …}} in text; an unclosed one ends the search. */
-export function templates(text, name) {
-	const out = [];
-	const re = new RegExp('\\{\\{\\s*' + name.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&') + '\\s*(?=[|}])', 'g');
-	let m;
-	while ((m = re.exec(text))) {
-		const end = closing(text, m.index);
-		if (end === -1) break;
-		out.push(text.slice(m.index + 2, end));
-		re.lastIndex = end + 2;
-	}
-	return out;
-}
-
-const REF_OPEN = /<ref(?=[\s>/])/iy;
-const REF_CLOSE = /<\/ref\s*>/gi;
-
-/** topLevel returns the positions in s of the characters of chars outside {{ }}, [[ ]] and <ref>…</ref>. */
-function topLevel(s, chars) {
-	const at = [];
+/**
+ * scan walks wikitext from i: {{ }} and [[ ]] nest, comments, refs and nowiki are skipped whole. step(token, at,
+ * curly, square) sees every closing `}}` (with the depth after it) and every other character outside a skipped
+ * part (with the depths there); scan returns the index where step returned true, or -1.
+ */
+function scan(s, from, step) {
 	let curly = 0;
 	let square = 0;
-	for (let i = 0; i < s.length; ) {
-		if (s.startsWith('{{', i)) {
+	for (let i = from; i < s.length; ) {
+		const skip = opaqueEnd(s, i);
+		if (skip !== -1) {
+			i = skip;
+		} else if (s.startsWith('{{', i)) {
 			curly++;
 			i += 2;
 		} else if (curly > 0 && s.startsWith('}}', i)) {
 			curly--;
+			if (step('}}', i, curly, square)) return i;
 			i += 2;
 		} else if (s.startsWith('[[', i)) {
 			square++;
@@ -100,22 +100,46 @@ function topLevel(s, chars) {
 		} else if (square > 0 && s.startsWith(']]', i)) {
 			square--;
 			i += 2;
-		} else if (s[i] === '<' && ((REF_OPEN.lastIndex = i), REF_OPEN.test(s))) {
-			const gt = s.indexOf('>', i);
-			if (gt === -1) break;
-			if (s[gt - 1] === '/') {
-				i = gt + 1;
-				continue;
-			}
-			REF_CLOSE.lastIndex = gt;
-			const close = REF_CLOSE.exec(s);
-			i = close ? close.index + close[0].length : s.length;
 		} else {
-			if (curly === 0 && square === 0 && chars.includes(s[i])) at.push(i);
+			if (step(s[i], i, curly, square)) return i;
 			i++;
 		}
 	}
+	return -1;
+}
+
+/** closing returns the index of the `}}` that closes the `{{` at i, or -1. */
+const closing = (s, i) => scan(s, i, (t, _, curly) => t === '}}' && curly === 0);
+
+/** topLevel returns the positions in s of the characters of chars outside {{ }}, [[ ]], comments, refs and nowiki. */
+function topLevel(s, chars) {
+	const at = [];
+	scan(s, 0, (t, i, curly, square) => {
+		if (curly === 0 && square === 0 && t.length === 1 && chars.includes(t)) at.push(i);
+		return false;
+	});
 	return at;
+}
+
+/**
+ * templates returns the inside (between the outer braces) of every {{name …}} in text, in order; an unclosed one is
+ * null, and the search goes on after its opening braces.
+ */
+export function templates(text, name) {
+	const out = [];
+	const re = new RegExp('\\{\\{\\s*' + name.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&') + '\\s*(?=[|}])', 'g');
+	let m;
+	while ((m = re.exec(text))) {
+		const end = closing(text, m.index);
+		if (end === -1) {
+			out.push(null);
+			re.lastIndex = m.index + 2;
+			continue;
+		}
+		out.push(text.slice(m.index + 2, end));
+		re.lastIndex = end + 2;
+	}
+	return out;
 }
 
 /** splitParams splits a template's inside on its top-level `|`: the name first, then each param as written. */
@@ -240,7 +264,7 @@ const COMMENT = /<!--[\s\S]*?(?:-->|$)/g;
  */
 export function collector() {
 	const byKey = new Map();
-	const stats = { pages: 0, japanese: 0, templates: 0, values: 0, taken: 0, dropped: { 'not-tokyo': 0, 'not-kana': 0, complex: 0, 'bad-value': 0, 'past-end': 0, term: 0 }, rows: 0 };
+	const stats = { pages: 0, japanese: 0, templates: 0, values: 0, taken: 0, dropped: { 'not-tokyo': 0, 'not-kana': 0, complex: 0, 'bad-value': 0, 'past-end': 0, term: 0, unclosed: 0 }, rows: 0 };
 	function add(page) {
 		stats.pages++;
 		// A cheap test first; japaneseSection matches the heading on the decoded text without comments.
@@ -251,6 +275,10 @@ export function collector() {
 		const term = page.title;
 		for (const inner of templates(section, 'ja-pron')) {
 			stats.templates++;
+			if (inner === null) {
+				stats.dropped.unclosed++;
+				continue;
+			}
 			for (const a of accents(args(splitParams(inner)), term)) {
 				stats.values++;
 				if (a.drop) {
