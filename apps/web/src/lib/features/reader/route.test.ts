@@ -8,6 +8,7 @@ import {
 	bookHref,
 	parseAt,
 	parseRoute,
+	parseVideoAt,
 	safeHttpUrl,
 	sourceHref,
 	videoHref
@@ -20,6 +21,24 @@ describe('sentence source links (contract reader/sentence-sources.json)', () => 
 	for (const c of fixture.at) {
 		it(`at: ${c.name}`, () => expect(parseAt(c.at)).toEqual(c.want));
 	}
+	for (const c of fixture.videoAt) {
+		it(`videoAt: ${c.name}`, () => expect(parseVideoAt(c.at)).toEqual(c.want));
+	}
+	it('a video line’s link parses back to the video page and its line (#554)', () => {
+		const href = sourceHref({
+			kind: 'book',
+			bookId: 5,
+			title: '',
+			chapter: 1,
+			paragraph: 2,
+			start: 0,
+			end: 2,
+			time: 605000
+		})!;
+		const url = new URL(href, 'http://x');
+		expect(parseRoute(url.pathname.slice(LIBRARY_HREF.length))).toEqual({ view: 'video', id: 5 });
+		expect(parseVideoAt(url.searchParams.get('at'))).toEqual({ chapter: 1, paragraph: 2 });
+	});
 	it('a link parses back to its place', () => {
 		const href = sourceHref({ kind: 'book', bookId: 5, title: '', chapter: 2, paragraph: 4, start: 10, end: 12 })!;
 		const url = new URL(href, 'http://x');

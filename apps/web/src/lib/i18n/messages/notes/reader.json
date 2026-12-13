@@ -154,6 +154,7 @@
 	"reader.video.backToImport": "Accessible name of the back chevron on the new-video page; it goes back to the page titled reader.import.heading (Add your own text), named by that title.",
 	"reader.video.beforeFirst": "In the subtitle bar before the first line's time.",
 	"reader.video.chooseAgain": "Opening a saved video text (#470): the video is not stored, so it is chosen again on this device. {name} is the file name, {length} like 23:40.",
+	"reader.video.chooseAgainAt": "The choose-again step opened from a sentence's source link (#554 stage 4, \"From {title}, 10:05\" on the word's page or a card's answer): as reader.video.chooseAgain, then where the video will open, paused: the line of the saved sentence. {name} is the file name, {length} and {time} like 23:40.",
 	"reader.video.chooseSubtitles": "Button (a file picker) for the video's subtitle file (#470).",
 	"reader.video.chooseVideo": "Button (a file picker) for a video file on this device (#470).",
 	"reader.video.chosenVideo": "Under the video picker: the chosen file's name and its length ({length} like 23:40 or 1:02:03).",

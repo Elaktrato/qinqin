@@ -200,8 +200,14 @@ Grammar lessons and conversations save no source.
 - **A line of a video** (#470): a sentence saved on the video page also sends `time`, the line's start on the video in
   milliseconds (`0 ≤ time ≤ maxTime`, the longest video); only a video text (a book with `video`) takes one, anything
   else is the same 422. It is stored, pulled and backed up with the source (`"time"` absent when there is none) and
-  the label says "From *title*, 10:05" (`m:ss`, or `h:mm:ss` from an hour) instead of the chapter; the link is the
-  same reader link (the text of the video at that line).
+  the label says "From *title*, 10:05" (`m:ss`, or `h:mm:ss` from an hour) instead of the chapter.
+- **The link to the video** (#554, contract 170, `link`, `videoAt`): a source with a `time` links to the video page at
+  its line, `/reader/video/{bookId}?at={chapter}:{paragraph}`, on the word's page and on a card's answer alike (the
+  video opens nowhere else); without a book, no link. **`at`** there (`videoAt`): `^\d+:\d+$` with
+  `paragraph ≤ 100000`, else ignored. The video file is never stored, so the page asks for it again as on reopening
+  (the length check, the same text), then opens paused at that line (or the last line before it) instead of the saved
+  position, and saves the position from there. A source of a video text without a time (saved in the reader) keeps
+  the reader link.
 
 ## Read aloud (`read-aloud.json`, #232)
 

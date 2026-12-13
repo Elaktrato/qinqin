@@ -30,8 +30,8 @@ begun). Every word in it is underlined:
 
 - **Tap or click a word** to pause the video and open the Reader's lookup: the popup on a desktop, the bottom sheet on
   a phone. **Add to deck** adds the word and saves the line as the card's example sentence, together with the line's
-  time on the video. The word's page then shows "From *title*, 10:05" under the sentence. A mouse also gets the
-  Reader's hover lookup.
+  time on the video. The word's page then shows "From *title*, 10:05" under the sentence, a link back to that line
+  ([Back to the line](#back-to-the-line)). A mouse also gets the Reader's hover lookup.
 - **Replay line** (the circling arrow under the subtitles) plays the line again from its start and stops at its end.
   The arrows on either side go to the **previous** and the **next line**.
 - **Readings over words** (Never, Always, Smart) is the Reader's own setting for the workspace
@@ -104,6 +104,20 @@ library or signing out here removes its clips. On another device, or once a clip
 line as before and plays what it played before (the word's recording or a voice); there is nothing to set up. No clip
 is cut while the video playing has another length than the one the text was made for, since its lines may not match.
 
+## Back to the line
+
+The source line of a sentence added from the video page ("From *title*, 10:05") is a link, on the word's page and on
+the card's answer while you study: it opens the video page of that text **at that line**. The video was never kept,
+so the page asks you to choose it again, as when [watching again](#watching-again) (the same text, the length
+checked), and says the time it will open at. The video then opens **paused** at the start of that line, with the line
+on screen, rather than where you stopped; from there it is the player as usual, and the line becomes your place in
+the text.
+
+Following the link from a card's answer leaves the study session before you grade that card, so it stays due; the
+browser's back button brings you back to the session. Once the video text is removed from your library, the source
+line is plain text ("· the book was removed") and opens nothing. A sentence of a video text saved in the Reader (not
+on the video page) has no time, and its source line opens the Reader as for any text.
+
 ## Watching again
 
 A video text is in your library with "Video · *file name*" under its title; its row opens the video page. The video
@@ -114,8 +128,8 @@ match and plays it anyway. The video opens at the line where you stopped, on any
 A video text is a library text like any other: bookmarks, highlights, backups and sharing treat it so; a shared copy
 is a video text too, watched with the other person's own copy of the video.
 
-## Not yet
+## Limits
 
-Planned for a later stage (#554): opening the video at a card's saved time from the word page. Not planned yet:
-subtitles inside the video file, and videos from a link; a clip for a card added before clips existed (or on another
-device) is not made afterwards.
+Subtitles inside the video file and videos from a link are not supported: the page plays a video file from your
+device with a separate subtitle file. A clip for a card added before clips existed (or on another device) is not made
+afterwards.

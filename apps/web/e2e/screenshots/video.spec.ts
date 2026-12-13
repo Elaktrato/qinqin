@@ -1,7 +1,9 @@
 // Screenshot baselines of the video page (#470; #402): a new video before anything is chosen, the player with the
 // Japanese fixture (e2e/fixtures/video: one colour, a tone, an ASS file written for the tests) at its first line, and
 // its study tools sheet (#554), and the word's page with a sentence from the video and its line's clip kept on the
-// device (#554 stage 3: the play button after the source line), in qinqin Day and Night at phone and desktop width. Compared with e2e/screenshots/baselines/<theme>/video-<screen>.
+// device (#554 stage 3: the play button after the source line) and the video page that line opens (#554 stage 4: the
+// video asked for again, with the line's time), in qinqin Day and Night at phone and desktop width. Compared with
+// e2e/screenshots/baselines/<theme>/video-<screen>.
 // <width>.png like baselines.spec.ts, deterministic the same way (baseline.ts): the video is paused at one second, a
 // frame of a single colour. The video text and the sentence the shots make are deleted again, so the worker's other
 // shots never see them; the clip is a few bytes put into this page's IndexedDB (its sound is not on the screen).
@@ -107,6 +109,14 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 						// On a phone the examples are below the fold: the source line is brought into view.
 						await play.scrollIntoViewIfNeeded();
 						await capture(page, t, 'clip', width);
+
+						// The source line opens the video page at its line (#554 stage 4): the video is asked for
+						// again, with where it will open.
+						await page.getByRole('link', { name: /0:00/ }).click();
+						await expect(page).toHaveURL(new RegExp(`/reader/video/${id}\\?at=0:0$`));
+						await expect(page.getByLabel(msg('reader.video.chooseVideo'))).toBeAttached();
+						await page.evaluate(() => window.scrollTo(0, 0));
+						await capture(page, t, 'again', width);
 					} finally {
 						await learner.api.call('DELETE', `/api/entries/${entryId}/sentences/${sentence.id}`);
 					}

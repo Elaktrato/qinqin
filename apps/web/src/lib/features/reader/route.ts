@@ -24,6 +24,11 @@ export function videoHref(id: number): string {
 	return `${VIDEO_HREF}/${id}`;
 }
 
+/** videoLineHref is the video page of a video text opened at one line (#554 stage 4): ?at={chapter}:{paragraph}. */
+export function videoLineHref(id: number, chapter: number, paragraph: number): string {
+	return `${videoHref(id)}?at=${chapter}:${paragraph}`;
+}
+
 export function bookHref(id: number, chapter = 0): string {
 	return `${LIBRARY_HREF}/book/${id}/${chapter}`;
 }
@@ -73,12 +78,15 @@ export interface SourcePlace {
 }
 
 /**
- * sourceHref is the reader link of a saved sentence's source (#280):
- * /reader/book/{bookId}/{chapter}?at={paragraph}:{start}-{end}; null when
- * there is no book to open (deleted, or not a book source).
+ * sourceHref is the link of a saved sentence's source (#280):
+ * /reader/book/{bookId}/{chapter}?at={paragraph}:{start}-{end}; a line saved
+ * on the video page (it has a time, #470) opens the video page at that line
+ * instead, /reader/video/{bookId}?at={chapter}:{paragraph} (#554 stage 4);
+ * null when there is no book to open (deleted, or not a book source).
  */
 export function sourceHref(source: SentenceSource): string | null {
 	if (source.kind !== 'book' || source.bookId === null) return null;
+	if (typeof source.time === 'number') return videoLineHref(source.bookId, source.chapter, source.paragraph);
 	return `${bookHref(source.bookId, source.chapter)}?at=${source.paragraph}:${source.start}-${source.end}`;
 }
 
@@ -89,4 +97,20 @@ export function parseAt(at: string | null): SourcePlace | null {
 	const [paragraph, start, end] = [m[1], m[2], m[3]].map(Number);
 	if (paragraph > MAX_SOURCE_PARAGRAPH || start >= end || end > MAX_SOURCE_OFFSET) return null;
 	return { paragraph, start, end };
+}
+
+/** A line of a video text: its chapter and paragraph, the place a reading position names. */
+export interface VideoLinePlace {
+	chapter: number;
+	paragraph: number;
+}
+
+/** parseVideoAt reads the video page's `at` parameter ("chapter:paragraph"); anything malformed or too large is null. */
+export function parseVideoAt(at: string | null): VideoLinePlace | null {
+	const m = /^(\d+):(\d+)$/.exec(at ?? '');
+	if (!m) return null;
+	const chapter = parseIndex(m[1]);
+	const paragraph = parseIndex(m[2]);
+	if (chapter === null || paragraph === null || paragraph > MAX_SOURCE_PARAGRAPH) return null;
+	return { chapter, paragraph };
 }

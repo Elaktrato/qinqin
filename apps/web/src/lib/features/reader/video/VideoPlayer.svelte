@@ -10,6 +10,8 @@
 	// keys are the shortcut registry's scope `video`.
 	// Clips on cards (#554 stage 3): a card made in the lookup here hands its line to the clip maker, which cuts the
 	// line's sound from this video on the device and keeps it there for the word's page and the study cards.
+	// Links (#554 stage 4): a sentence's source link names its line (`at`); the player opens there, paused, instead of
+	// at the saved position, and goes there again when another link is followed on this page.
 	import { onDestroy, untrack } from 'svelte';
 	import { setPosition } from '#lib/api/library.ts';
 	import { segmentWithReadings } from '#lib/api/segment.ts';
@@ -33,7 +35,7 @@
 	import { browserStorage, loadPrefs } from '../prefs';
 	import { ReadingsController } from '../readings.svelte';
 	import { trackReadingTime } from '../readingTime.svelte';
-	import { bookHref } from '../route';
+	import { bookHref, type VideoLinePlace } from '../route';
 	import { LookupController } from '../useLookup.svelte';
 	import StudyTools from './StudyTools.svelte';
 	import { provideClipMaker } from './clipContext';
@@ -44,7 +46,7 @@
 	import { lineParts } from './lineParts';
 	import { readSecondSubtitle, secondSubtitleStore, type SecondSubtitle } from './secondSubtitle';
 	import { loopSpan, nextSpeed, nextStop, secondFor, stepLine, stepLoop, type Loop, type Speed } from './studyTools';
-	import { lineAt, lineOfPosition, replayEnd, vttOf, type VideoLine } from './video';
+	import { lineAt, openingLine, replayEnd, vttOf, type VideoLine } from './video';
 	import { videoKeyAction, type VideoAction } from './videoKeys';
 	import { loadVideoPrefs, saveVideoPrefs } from './videoPrefs';
 
@@ -53,10 +55,13 @@
 		lines,
 		src,
 		workspaceId,
-		clips = true
+		clips = true,
+		at = null
 	}: {
 		book: Book;
 		lines: VideoLine[];
+		/** The line a sentence's link opens at (#554 stage 4); null: the saved position. */
+		at?: VideoLinePlace | null;
 		/** The video's object URL (the file on this device). */
 		src: string;
 		/** The workspace the text belongs to: cards and lookups go there. */
@@ -228,14 +233,32 @@
 	}
 	onDestroy(() => cancelAnimationFrame(frame));
 
-	/** The saved line once the video can seek: the text's reading position, where the Reader would open it too. */
+	/**
+	 * The opening line once the video can seek: a link's line, else the text's reading position, where the Reader
+	 * would open it too. The video stays paused there with the line on screen.
+	 */
 	function resume(): void {
-		const el = video;
-		const i = lineOfPosition(lines, book.position);
-		if (!el || i <= 0 || book.position === '') return;
-		el.currentTime = lines[i].start / 1000;
-		now = lines[i].start;
+		const i = openingLine(lines, at, book.position);
+		if (video && i !== null) jump(lines[i].start);
 	}
+
+	// Another link followed while this video plays here (a later `at`): paused at its line, as on opening. A new URL
+	// with the same line (a popup's history entry) leaves the video where it is.
+	const atKey = (a: VideoLinePlace | null): string => (a ? `${a.chapter}:${a.paragraph}` : '');
+	let openedAt = untrack(() => atKey(at));
+	$effect(() => {
+		const k = atKey(at);
+		if (k === openedAt) return;
+		openedAt = k;
+		const el = untrack(() => video);
+		if (!el || el.readyState < 1 || at === null) return;
+		el.pause();
+		untrack(() => {
+			lookup.close();
+			stopAt = null;
+			resume();
+		});
+	});
 
 	/** jump: the video to `ms` (playing or not), the bar with it. */
 	function jump(ms: number): void {

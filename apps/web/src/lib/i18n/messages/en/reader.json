@@ -496,6 +496,7 @@
 	"reader.video.backToImport": "Back to Add your own text",
 	"reader.video.beforeFirst": "The subtitles start a little later.",
 	"reader.video.chooseAgain": "Choose the video this text was made for: {name} ({length}).",
+	"reader.video.chooseAgainAt": "Choose the video this text was made for: {name} ({length}). It opens at your sentence, {time}.",
 	"reader.video.chooseSubtitles": "Choose the subtitles",
 	"reader.video.chooseVideo": "Choose a video",
 	"reader.video.chosenVideo": "{name} · {length}",

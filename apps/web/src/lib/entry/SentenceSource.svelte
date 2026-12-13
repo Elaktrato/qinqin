@@ -11,14 +11,18 @@
 	 * Where the reader saved an own sentence (#280): "From title, chapter n",
 	 * a link to the reader at the word while the book is there (`linked`),
 	 * else text. Review cards pass `linked={false}`: a link would leave the
-	 * session with the card ungraded. A line of a video text (#554 stage 3)
-	 * whose clip this device keeps gets a small play button after it; without
-	 * the clip (another device, cleared) the line is as it was.
+	 * session with the card ungraded. A line saved on the video page ("From
+	 * title, 10:05") opens the video page at that line (#554 stage 4), on a
+	 * card's answer too: nothing else opens the video there, and the card stays
+	 * due, as the Read card's source link (#184). A line of a video text
+	 * (#554 stage 3) whose clip this device keeps gets a small play button after
+	 * it; without the clip (another device, cleared) the line is as it was.
 	 */
 	let { source, linked = true }: { source: SentenceSource; linked?: boolean } = $props();
 
 	const label = $derived(sourceLabel(source));
 	const text = $derived(sourceText(source));
+	const link = $derived(linked || label.time !== null ? label.href : null);
 
 	const session = existingApp()?.session ?? null;
 	let clip = $state<string | null>(null);
@@ -44,7 +48,7 @@
 </script>
 
 <span class="source" class:with-clip={clip !== null}>
-	{#if linked && label.href}<a href={label.href}>
+	{#if link}<a href={link}>
 			{text}
 		</a>{:else}{text}{#if label.href === null}{` · ${t('entry.sentences.sourceGone')}`}{/if}{/if}{#if clip !== null && session}<LineClipButton
 			url={clip}

@@ -27,6 +27,36 @@ describe('SentenceSource (#280)', () => {
 		expect(container.textContent).toBe('From Book five, chapter 3');
 	});
 
+	describe('a line of a video (#554 stage 4)', () => {
+		const line: Source = {
+			...source,
+			title: 'Episode 1',
+			chapter: 1,
+			paragraph: 2,
+			start: 0,
+			end: 2,
+			time: 605000
+		};
+
+		it('opens the video page at the line', () => {
+			render(SentenceSource, { source: line });
+			const link = screen.getByRole('link', { name: 'From Episode 1, 10:05' });
+			expect(link.getAttribute('href')).toBe('/reader/video/5?at=1:2');
+		});
+
+		it('is a link on a review card’s answer too: the video opens nowhere else', () => {
+			render(SentenceSource, { source: line, linked: false });
+			const link = screen.getByRole('link', { name: 'From Episode 1, 10:05' });
+			expect(link.getAttribute('href')).toBe('/reader/video/5?at=1:2');
+		});
+
+		it('has no link once the video text is removed from the library', () => {
+			const { container } = render(SentenceSource, { source: { ...line, bookId: null }, linked: false });
+			expect(screen.queryByRole('link')).toBeNull();
+			expect(container.textContent).toBe('From Episode 1, 10:05 · the book was removed');
+		});
+	});
+
 	it('replaces the user number on the entry page', () => {
 		const own: Sentence = {
 			id: 3,
