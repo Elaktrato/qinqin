@@ -71,6 +71,14 @@ test('templates finds every ja-pron with balanced braces, and no other template'
 	assert.deepEqual(templates(text, 'ja-pron'), ['ja-pron|ねこ|acc_ref={{R:x|{{y}}}}', 'ja-pron', ' ja-pron\n|はし', null], 'null: an unclosed one');
 });
 
+test('templates matches the name as MediaWiki does: first letter in either case, spaces around it, _ for a space', () => {
+	const text = '{{Ja-pron|a}} {{ ja-pron |b}} {{ja-pron\n}} {{JA-pron|x}} {{jA-pron|y}} {{ja-pronx|z}}';
+	assert.deepEqual(templates(text, 'ja-pron'), ['Ja-pron|a', ' ja-pron |b', 'ja-pron\n']);
+	assert.deepEqual(templates('{{R:ja NHK|1}} {{R:ja_NHK|2}} {{r:ja  NHK|3}} {{R:jaNHK|4}}', 'R:ja NHK'), ['R:ja NHK|1', 'R:ja_NHK|2', 'r:ja  NHK|3']);
+	const { rows: list } = rows([{ title: '猫', ns: 0, redirect: false, text: '==Japanese==\n{{Ja-pron|ねこ|acc=1}}\n' }]);
+	assert.deepEqual(list, [['猫', 'ねこ', '1']]);
+});
+
 test('templates skips refs, nowiki and comments when it looks for the closing braces', () => {
 	const text = '{{ja-pron|つき|acc=2|acc_ref=<ref>x }} y</ref>|acc2=1}} {{ja-pron|a<ref name="n"/>|b=<nowiki>}}</nowiki>}} {{ja-pron|c<!-- }} -->}}';
 	assert.deepEqual(templates(text, 'ja-pron'), ['ja-pron|つき|acc=2|acc_ref=<ref>x }} y</ref>|acc2=1', 'ja-pron|a<ref name="n"/>|b=<nowiki>}}</nowiki>', 'ja-pron|c<!-- }} -->']);

@@ -121,13 +121,26 @@ function topLevel(s, chars) {
 	return at;
 }
 
+const escape = (c) => c.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
+
+/**
+ * templateName matches `{{name` as MediaWiki reads a template name: the first letter in either case, a space or `_`
+ * (one or more) for each space, spaces and `_` around the name, then `|` or `}`.
+ */
+function templateName(name) {
+	const [first, ...rest] = [...name];
+	const head = first.toLowerCase() === first.toUpperCase() ? escape(first) : `[${escape(first.toLowerCase())}${escape(first.toUpperCase())}]`;
+	const tail = rest.map((c) => (c === ' ' || c === '_' ? '[ _]+' : escape(c))).join('').replace(/(?:\[ _\]\+)+/g, '[ _]+');
+	return new RegExp('\\{\\{[\\s_]*' + head + tail + '[\\s_]*(?=[|}])', 'g');
+}
+
 /**
  * templates returns the inside (between the outer braces) of every {{name …}} in text, in order; an unclosed one is
  * null, and the search goes on after its opening braces.
  */
 export function templates(text, name) {
 	const out = [];
-	const re = new RegExp('\\{\\{\\s*' + name.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&') + '\\s*(?=[|}])', 'g');
+	const re = templateName(name);
 	let m;
 	while ((m = re.exec(text))) {
 		const end = closing(text, m.index);
