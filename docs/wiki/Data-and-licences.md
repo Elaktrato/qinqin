@@ -124,18 +124,18 @@ Read the report (records by kind, entries without a recognised glyph origin and 
 
 ## Pitch accents from Wiktionary
 
-A second Japanese pitch-accent pack, `wiktionary-pitch` (#451), takes the Tokyo accent that Wiktionary's Japanese entries state (the `ja-pron` template's line "(Tokyo) ねꜜこ …", as the [kaikki.org](https://kaikki.org/dictionary/) Japanese extract keeps it) and nothing else of Wiktionary. Wiktionary's text is CC BY-SA 4.0 (and GFDL); the pack is CC BY-SA 4.0 with the legal code as `LICENSE`, credits "Wiktionary contributors" with the extract date and URL, and is shared under the same licence (ShareAlike). Like the character origins it is **generated, not committed yet**: it needs a machine that can reach kaikki.org.
+A second Japanese pitch-accent pack, `wiktionary-pitch` (#451), takes the Tokyo accent that Wiktionary's Japanese entries state (the `acc=` number of the `ja-pron` template) and nothing else of Wiktionary. It reads the templates from [Wikimedia's dump](https://dumps.wikimedia.org/enwiktionary/) of English Wiktionary (the `pages-articles` file). Wiktionary's text is CC BY-SA 4.0 (and GFDL); the pack is CC BY-SA 4.0 with the legal code as `LICENSE`, credits "Wiktionary contributors" with the dump date and URL, and is shared under the same licence (ShareAlike). Like the character origins it is **generated, not committed yet**: a maintainer builds it from the pinned dump (about 10 GB unpacked).
 
 **Which accent you see.** With both packs installed, each reading takes the accents of the first pack by id that has it, whole: `unidic-pitch` before `wiktionary-pitch`. UniDic's accent is shown wherever UniDic has the reading, also when Wiktionary gives another; Wiktionary fills the readings UniDic lacks (many loanwords and compounds). Under the pitch line the entry page and cards credit each pack a word's readings came from. To prefer Wiktionary, uninstall `unidic-pitch` (Admin → Packs).
 
-**Producing the pack** (maintainers): record the licence check in `server/tools/wiktionary/pin.json` as for the origins, then
+**Producing the pack** (maintainers, from the repository root; needs curl, sha1sum, sha256sum, bzip2 and node): read https://dumps.wikimedia.org/legal.html and Wiktionary's licensing page (https://en.wiktionary.org/wiki/Wiktionary:Copyrights) and replace the placeholder `licence.statement` in `scripts/wiktionary-pitch.pin.json` with what they say (the script refuses the placeholder). Pick a finished dump on https://dumps.wikimedia.org/enwiktionary/ (its date is the folder name), then
 
 ```
-cd server && go run ./tools/wiktionary pin --licence-checked <YYYY-MM-DD> --extract Japanese --extract-date <the extraction date kaikki.org states>
-cd .. && scripts/fetch-wiktionary-pitch.sh    # writes plugins/data/wiktionary-pitch and prints the counts
+scripts/fetch-wiktionary-pitch.sh --pin <YYYYMMDD> --licence-checked <YYYY-MM-DD>   # downloads the dump, checks Wikimedia's SHA-1, writes the pin
+scripts/fetch-wiktionary-pitch.sh    # writes plugins/data/wiktionary-pitch and prints the counts
 ```
 
-Check the counts (accents taken, dropped by reason) and a few words against Wiktionary, run `node scripts/check-sources.mjs`, and commit `pin.json` and the pack; `qinqin seed` then installs it like `unidic-pitch`. Once `pin.json` pins the Japanese extract, `check-sources` and the Go tests require the pack at the extract date.
+The pin step never replaces a pinned dump unless you add `--repin`. Check the counts (accents taken, dropped by reason) and a few words against Wiktionary, run `node scripts/check-sources.mjs`, and commit the pin and the pack; `qinqin seed` then installs it like `unidic-pitch`. Keep the downloaded dump (in `plugins/upstream/wiktionary/`), because Wikimedia keeps only the recent dumps. Once the pin is set, `check-sources` and the Go tests require the pack at the dump date.
 
 ## The natural voice (Kokoro speech packs)
 
