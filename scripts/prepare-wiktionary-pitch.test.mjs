@@ -256,6 +256,14 @@ const DUMP = 'enwiktionary-20261201-pages-articles.xml.bz2';
 const DUMP_URL = 'https://dumps.wikimedia.org/enwiktionary/20261201/' + DUMP;
 const sum = (algo, buf) => createHash(algo).update(buf).digest('hex');
 
+/** pinTemplate is an unpinned pin as the tests start from, whatever the shipped pin holds; statement replaces the placeholder. */
+const pinTemplate = (statement = 'To fill at pin time: the licence pages (a placeholder for the tests).') => ({
+	source: 'https://dumps.wikimedia.org/enwiktionary/',
+	licence: { checked: '', statement },
+	dump: { date: '', url: '', sha1: '', sha256: '' },
+	packs: ['wiktionary-pitch']
+});
+
 /** site makes a temporary dump site (dumps/20261201/: the bzip2'd fixture and its sha1sums) and a pin to fill. */
 function site({ sha1 } = {}) {
 	const dir = mkdtempSync(join(tmpdir(), 'wikt-pitch-'));
@@ -268,29 +276,86 @@ function site({ sha1 } = {}) {
 		`${'1'.repeat(40)}  enwiktionary-20261201-pages-articles-multistream.xml.bz2\n${sha1 ?? sum('sha1', bz2)}  ${DUMP}\n${'2'.repeat(40)}  enwiktionary-20261201-pages-meta-current.xml.bz2\n`
 	);
 	const pin = join(dir, 'pin.json');
-	writeFileSync(pin, JSON.stringify({ ...shippedPin, licence: { checked: '', statement: 'Test statement: CC BY-SA 4.0 and GFDL, as Wiktionary states.' } }, null, 2) + '\n');
+	writeFileSync(pin, JSON.stringify(pinTemplate('Test statement: CC BY-SA 4.0 and GFDL, as Wiktionary states.'), null, 2) + '\n');
 	const env = { ...process.env, WIKTIONARY_PIN: pin, WIKTIONARY_UPSTREAM: join(dir, 'upstream'), WIKTIONARY_DUMPS: 'file://' + join(dir, 'dumps') };
 	const run = (...a) => spawnSync('bash', [fetchScript, ...a], { encoding: 'utf8', env });
 	return { dir, pin, bz2, env, run };
 }
 
-test('the shipped pin is unpinned, with the placeholder statement', () => {
-	assert.equal(shippedPin.source, 'https://dumps.wikimedia.org/enwiktionary/');
-	assert.deepEqual(shippedPin.dump, { date: '', url: '', sha1: '', sha256: '' });
-	assert.deepEqual(shippedPin.packs, ['wiktionary-pitch']);
-	assert.equal(shippedPin.licence.checked, '');
-	assert.match(shippedPin.licence.statement, /^To fill at pin time: /);
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * pinProblems is the rule the shipped pin and the committed pack follow (as in the Go tests): a pinned dump (SHA-256
+ * and date set) has a recorded licence check, a dumps.wikimedia.org URL of that date, SHA-1 and SHA-256, and the pack
+ * at version = the dump date; an unpinned one has the placeholder statement, empty fields and no pack. packVersion
+ * is the committed manifest's version, or null when there is no pack.
+ */
+function pinProblems(pin, packVersion) {
+	const out = [];
+	const d = pin.dump ?? {};
+	const placeholder = /^to fill/i.test(String(pin.licence?.statement ?? '').trim()) || String(pin.licence?.statement ?? '').trim() === '';
+	if (pin.source !== 'https://dumps.wikimedia.org/enwiktionary/') out.push('source');
+	if (JSON.stringify(pin.packs) !== '["wiktionary-pitch"]') out.push('packs');
+	if (/^[0-9a-f]{64}$/.test(d.sha256 ?? '') && d.date) {
+		if (placeholder) out.push('statement is the placeholder');
+		if (!DATE.test(pin.licence?.checked ?? '')) out.push('licence.checked');
+		if (!DATE.test(d.date)) out.push('date');
+		const day = String(d.date).replaceAll('-', '');
+		if (d.url !== `https://dumps.wikimedia.org/enwiktionary/${day}/enwiktionary-${day}-pages-articles.xml.bz2`) out.push('url does not match the date');
+		if (!/^[0-9a-f]{40}$/.test(d.sha1 ?? '')) out.push('sha1');
+		if (packVersion !== d.date) out.push(`pack version ${packVersion}, dump date ${d.date}`);
+	} else {
+		if (!placeholder) out.push('unpinned but the statement is filled');
+		if (pin.licence?.checked || d.date || d.url || d.sha1 || d.sha256) out.push('unpinned but fields are set');
+		if (packVersion !== null) out.push('unpinned but the pack exists');
+	}
+	return out;
+}
+
+test('pinProblems: the rule for the shipped pin and the pack', () => {
+	const day = '2026-12-01';
+	const pinned = {
+		...pinTemplate('Read: CC BY-SA 4.0 and GFDL.'),
+		licence: { checked: '2026-12-13', statement: 'Read: CC BY-SA 4.0 and GFDL.' },
+		dump: { date: day, url: DUMP_URL, sha1: 'a'.repeat(40), sha256: 'b'.repeat(64) }
+	};
+	assert.deepEqual(pinProblems(pinTemplate(), null), []);
+	assert.deepEqual(pinProblems(pinned, day), []);
+	assert.deepEqual(pinProblems(pinTemplate(), day), ['unpinned but the pack exists']);
+	assert.deepEqual(pinProblems(pinTemplate('Read: x'), null), ['unpinned but the statement is filled']);
+	assert.deepEqual(pinProblems(pinned, null), ['pack version null, dump date 2026-12-01']);
+	assert.deepEqual(pinProblems(pinned, '2026-11-01'), ['pack version 2026-11-01, dump date 2026-12-01']);
+	assert.deepEqual(pinProblems({ ...pinned, licence: pinTemplate().licence }, day), ['statement is the placeholder', 'licence.checked']);
+	assert.deepEqual(pinProblems({ ...pinned, dump: { ...pinned.dump, url: DUMP_URL.replaceAll('20261201', '20261101') } }, day), ['url does not match the date']);
+	assert.deepEqual(pinProblems({ ...pinned, dump: { ...pinned.dump, sha1: '' } }, day), ['sha1']);
 });
 
-test('fetch-wiktionary-pitch.sh refuses the shipped, unpinned pin, to build and to pin', () => {
+test('the shipped pin and plugins/data/wiktionary-pitch agree', () => {
+	const manifest = new URL('../plugins/data/wiktionary-pitch/manifest.json', import.meta.url);
+	const version = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')).version : null;
+	assert.deepEqual(pinProblems(shippedPin, version), []);
+	if (version !== null) {
+		const attr = repoFile('plugins/data/wiktionary-pitch/ATTRIBUTION.md').toString('utf8');
+		for (const want of [shippedPin.dump.url, shippedPin.dump.sha1, shippedPin.dump.sha256]) assert.ok(attr.includes(want), want);
+	}
+});
+
+test('fetch-wiktionary-pitch.sh refuses a placeholder statement, to build and to pin', () => {
 	const dir = mkdtempSync(join(tmpdir(), 'wikt-pitch-'));
 	try {
-		for (const a of [[dir], ['--pin', '20261201', '--licence-checked', '2026-12-13']]) {
-			const r = spawnSync('bash', [fetchScript, ...a], { encoding: 'utf8', env: { ...process.env, WIKTIONARY_UPSTREAM: join(dir, 'upstream'), WIKTIONARY_DUMPS: 'file:///nonexistent' } });
-			assert.notEqual(r.status, 0, a.join(' '));
-			assert.match(r.stderr, /placeholder/);
+		const pin = join(dir, 'pin.json');
+		// Unpinned, and pinned but with the placeholder: the statement is checked first.
+		for (const p of [pinTemplate(), { ...pinTemplate(), dump: { date: '2026-12-01', url: DUMP_URL, sha1: 'a'.repeat(40), sha256: 'b'.repeat(64) } }]) {
+			const text = JSON.stringify(p, null, 2) + '\n';
+			writeFileSync(pin, text);
+			for (const a of [[join(dir, 'data')], ['--pin', '20261201', '--licence-checked', '2026-12-13', '--repin']]) {
+				const r = spawnSync('bash', [fetchScript, ...a], { encoding: 'utf8', env: { ...process.env, WIKTIONARY_PIN: pin, WIKTIONARY_UPSTREAM: join(dir, 'upstream'), WIKTIONARY_DUMPS: 'file:///nonexistent' } });
+				assert.notEqual(r.status, 0, a.join(' '));
+				assert.match(r.stderr, /placeholder/);
+			}
+			assert.equal(readFileSync(pin, 'utf8'), text);
 		}
-		assert.deepEqual(readdirSync(dir), []);
+		assert.deepEqual(readdirSync(dir), ['pin.json']);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
