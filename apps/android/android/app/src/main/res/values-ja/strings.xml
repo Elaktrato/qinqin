@@ -8,7 +8,7 @@
     <string name="shortcut_study">学習</string>
     <string name="shortcut_look_up">調べる</string>
     <string name="shortcut_add_word">単語を追加</string>
-    <string name="widget_label">復習カード</string>
+    <string name="widget_label">今日の学習</string>
     <string name="widget_description">復習するカード、今日の残りの新規カード、連続記録を表示します。「調べる」「単語を追加」もここから使えます。</string>
     <string name="widget_due">復習</string>
     <string name="widget_new">新規</string>
