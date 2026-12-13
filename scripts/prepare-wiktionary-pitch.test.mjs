@@ -130,6 +130,15 @@ test('accents: only Tokyo accents count', () => {
 	assert.deepEqual(acc(['あめ', 'accent2=1', 'accent2_loc=東京']), [{ reading: 'あめ', downstep: 1 }]);
 });
 
+test('accents: the place is compared by its display text, exactly', () => {
+	for (const loc of ['[[w:Tokyo dialect|Tokyo]]', '[[Tokyo]]', '{{w|Tokyo dialect}}', 'Tokyo dialect', ' Tōkyō dialect ', "'''Tokyo'''"]) {
+		assert.deepEqual(acc(['あめ', 'acc=1', `acc_loc=${loc}`]), [{ reading: 'あめ', downstep: 1 }], loc);
+	}
+	for (const loc of ['{{w|Tokyo-type accent|Tokyo-type}} (Nagoya)', '[[w:Tokyo dialect|Tokyo-type]]', 'Tokyo, Osaka', 'Kyoto', 'non-Tokyo', '[[Kyoto|Tokyo-like]]']) {
+		assert.deepEqual(acc(['あめ', 'acc=1', `acc_loc=${loc}`]), [{ drop: 'not-tokyo' }], loc);
+	}
+});
+
 test('accents: drops by reason', () => {
 	assert.deepEqual(acc(['ちんし もっこう', 'acc=ちんし+もっこう 1+0']), [{ drop: 'complex' }]);
 	for (const v of ['1+0', '1>>0', 'p', '1 0', 'のp']) assert.deepEqual(acc(['あめ', `acc=${v}`]), [{ drop: 'complex' }], v);

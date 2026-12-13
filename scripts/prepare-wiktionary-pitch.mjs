@@ -14,8 +14,8 @@
 // accents the ja-pron templates of each page's ==Japanese== section state, read as Wiktionary's Module:ja-pron reads
 // them. Pages of namespace 0 only, no redirects; the term is the page title. Readings are the positional params (no
 // <resp:…> respelling, no dots or spaces), or the title when there is none. Accent N (acc/accent, acc2/accent2, …)
-// belongs to reading N, or to the last reading when there are fewer. An accent with a place (accN_loc) other than
-// Tokyo is dropped; h is 0, a is 1, o is the number of morae, digits are the downstep; compound or phrase accents
+// belongs to reading N, or to the last reading when there are fewer. An accent with a place (accN_loc) whose display
+// text is not Tokyo, Tōkyō, Tokyo dialect, Tōkyō dialect or 東京 is dropped; h is 0, a is 1, o is the number of morae, digits are the downstep; compound or phrase accents
 // (kana, +, >>, spaces, p) and anything else are dropped and counted by reason. One (term, reading) keeps its
 // downsteps in first-seen order (exact repeats dropped, at most 16). Output is sorted by reading, then term (code
 // unit order), gzipped with no timestamp, so the same dump gives the same bytes.
@@ -152,7 +152,23 @@ export function args(parts) {
 }
 
 const joins = new Set([...'ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ']);
-const TOKYO = /tokyo|tōkyō|東京/i;
+// The places that mean the Tokyo accent, compared with a place's display text (lower case).
+const TOKYO = new Set(['tokyo', 'tōkyō', 'tokyo dialect', 'tōkyō dialect', '東京']);
+
+/**
+ * placeName reduces an accN_loc value to the text a reader sees: {{w|X|Y}} and [[X|Y]] (also [[w:X|Y]]) give Y, or
+ * X without Y; other templates, tags and bold or italic quotes are removed; spaces are collapsed and trimmed.
+ */
+export function placeName(loc) {
+	return loc
+		.replace(/\{\{\s*w\s*\|([^|{}]*)(?:\|([^|{}]*))?[^{}]*\}\}/g, (_, x, y) => y ?? x)
+		.replace(/\[\[([^|\]]*)(?:\|([^\]]*))?\]\]/g, (_, x, y) => y ?? x)
+		.replace(/\{\{[^{}]*\}\}/g, '')
+		.replace(/<[^>]*>/g, '')
+		.replace(/'{2,}/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
 const ACCENT = /^(acc|accent)([0-9]*)(_loc)?$/;
 
 /** reading turns a ja-pron reading into plain kana: no <resp:…> respelling, no dots, no ASCII spaces. */
@@ -186,7 +202,7 @@ export function accents({ positional, named }, title) {
 	for (const n of [...byN.keys()].sort((a, b) => a - b)) {
 		const { value = '', loc = '' } = byN.get(n);
 		if (value === '') continue;
-		if (loc !== '' && !TOKYO.test(loc)) {
+		if (loc !== '' && !TOKYO.has(placeName(loc).toLowerCase())) {
 			out.push({ drop: 'not-tokyo' });
 			continue;
 		}
