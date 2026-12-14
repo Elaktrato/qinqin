@@ -11,7 +11,7 @@ replies to each. Server: `server/internal/journalshare` (store, the access rule,
 - A **share** is one entry (never a whole journal) with an audience: chosen **people**, who must be the author's
   friends (#236, `friends/`) in reach and see the share while they stay friends (unfriending also removes them from
   the audience), and **groups**, which must be the author's active groups; an active member of
-  such a group sees the share while they are a member. Anyone else is 404, like an unknown id.
+  such a group sees the share while they are a member and the author is still an active member of it. Anyone else is 404, like an unknown id.
 - The entry is shown **live**: its current title, date and text. Deleting the entry or its workspace ends the share;
   so does `DELETE …/share` or a `PUT` with both lists empty. Ending a share deletes its comments, corrections and
   notices.

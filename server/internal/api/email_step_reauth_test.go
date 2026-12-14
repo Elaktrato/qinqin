@@ -105,8 +105,8 @@ func TestPasskeyConfirmationTurnsTheEmailedStepOff(t *testing.T) {
 }
 
 // While mail does not work, an account whose second step is email cannot
-// sign in; its live session cannot make sensitive changes with the password
-// alone either: a recovery code, or 503 mail_outage (#424 review).
+// sign in; its live session cannot make sensitive changes either: 503
+// mail_outage, with or without a code (#424 review).
 func TestEmailStepChangesFailClosedWithoutMail(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	setAuthSetting(t, e.db, "email_policy", "optional")
@@ -130,7 +130,7 @@ func TestEmailStepChangesFailClosedWithoutMail(t *testing.T) {
 	}
 	r = doJSON(t, "POST", e.ts.URL, "/api/account/tokens", bob, map[string]any{"name": "x", "scope": "write", "currentPassword": pw, "code": codes[0]})
 	r.Body.Close()
-	if r.StatusCode != http.StatusCreated {
-		t.Errorf("password and a recovery code without mail = %d, want 201", r.StatusCode)
+	if r.StatusCode != http.StatusServiceUnavailable {
+		t.Errorf("password and a code without mail = %d, want 503", r.StatusCode)
 	}
 }

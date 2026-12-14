@@ -19,7 +19,13 @@
 	let days = $state<string>('30');
 	let metric = $state<GroupMetric>('activeUsers');
 
-	const bars = $derived(answer ? usageBars(answer.usage, metric) : []);
+	const bars = $derived(
+		answer
+			? usageBars(answer.usage, metric).map((b, i) =>
+					answer?.usage[i]?.hidden ? { ...b, label: t('groups.dashboard.dayHidden', { day: b.day }) } : b
+				)
+			: []
+	);
 	const n = (v: number) => formatNumber(v);
 
 	/** The newest load: an older answer that arrives late (the window switched meanwhile) is dropped. */

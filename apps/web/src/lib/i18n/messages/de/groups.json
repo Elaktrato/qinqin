@@ -86,6 +86,7 @@
 	"groups.class.unmarkNamed": "{title} als nicht erledigt markieren",
 	"groups.class.unmarked": "{title} ist nicht mehr als erledigt markiert.",
 	"groups.dashboard.closedDays": "Das Diagramm endet mit gestern und beginnt am ersten Tag, an dem die Gruppe vier Mitglieder hatte: Ein Tag erscheint, wenn er vorbei ist, und bleibt dann, wie er war.",
+	"groups.dashboard.dayHidden": "{day}: weniger als vier Mitglieder haben gelernt, nicht angezeigt",
 	"groups.dashboard.dictionaries": "Die eigenen Wörterbücher der Gruppe belegen {size}.",
 	"groups.dashboard.intro": "Summen für die aktiven Mitglieder der Gruppe. Die Zahlen der einzelnen Mitglieder stehen in der Liste darunter.",
 	"groups.dashboard.loadError": "Die Summen der Gruppe konnten nicht geladen werden.",

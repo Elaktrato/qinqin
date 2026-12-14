@@ -17,7 +17,9 @@ describe('group dashboard contract', () => {
 	});
 
 	it('the metrics are the day fields but the day', () => {
-		expect([...GROUP_METRICS].sort()).toEqual(fixture.fields.usageDay.filter((k) => k !== 'day').sort());
+		expect([...GROUP_METRICS].sort()).toEqual(
+			fixture.fields.usageDay.filter((k) => k !== 'day' && k !== 'hidden').sort()
+		);
 		for (const m of GROUP_METRICS) expect(GROUP_METRIC_LABELS[m]).not.toBe('');
 		expect(isGroupMetric('reviews')).toBe(true);
 		expect(isGroupMetric('signUps')).toBe(false);
@@ -26,8 +28,8 @@ describe('group dashboard contract', () => {
 
 describe('the group chart', () => {
 	it('uses the server dashboard’s bars and totals', () => {
-		expect(usageBars(answer.usage, 'reviews').map((b) => b.value)).toEqual([412, 230]);
-		expect(usageTotal(answer.usage, 'reviews')).toMatch(/642/);
+		expect(usageBars(answer.usage, 'reviews').map((b) => b.value)).toEqual([412, 0]);
+		expect(usageTotal(answer.usage, 'reviews')).toMatch(/412/);
 		expect(usageTotal(answer.usage, 'activeUsers')).toMatch(/9/);
 	});
 });

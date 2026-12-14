@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"sync"
 	"time"
 
 	"qinqin/internal/maintenance"
@@ -57,6 +58,8 @@ func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, a
 	return nil
 }
 
+var settleMu sync.Mutex
+
 // changedMeanwhile is an attempt's maintenance once an administrator changed
 // it between the settle's read and its write: ended by them, or theirs.
 func changedMeanwhile(st maintenance.State) string {
@@ -91,6 +94,11 @@ func markMaintenance(ctx context.Context, db *sql.DB, id int64, state string) er
 // end it; the attempt stays "on" so a later settle ends it.
 // Run it after SettleAttempts.
 func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) error {
+	// One settle at a time (the update page, the settle after the wait and
+	// the start can meet): a second one would read the first's held message
+	// as not the update's own and record "" over "held".
+	settleMu.Lock()
+	defer settleMu.Unlock()
 	rows, err := db.QueryContext(ctx, `SELECT id, state, target_version, requested_at FROM update_attempts
 		WHERE maintenance = ? AND state NOT IN (?, ?) ORDER BY id`,
 		MaintOn, AttemptRequested, AttemptSent)
@@ -149,8 +157,7 @@ func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) 
 				return err
 			}
 		}
-		// Only from "on": a settle running at the same time may have
-		// recorded the outcome already (held, then read as not its own).
+		// Only from "on" (settleMu orders the settles of one server).
 		if _, err := db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE id = ? AND maintenance = ?`, next, s.id, MaintOn); err != nil {
 			return err
 		}

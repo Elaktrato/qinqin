@@ -31,7 +31,7 @@ func (s *adminAPI) handleGroupDashboard(w http.ResponseWriter, r *http.Request) 
 	}
 	now := s.now()
 	u, group := userOf(r), groupOf(r)
-	d, err := dashboard.ComputeGroup(r.Context(), s.db, group, now, days)
+	d, err := dashboard.ComputeGroup(r.Context(), s.db, group, now, days, !s.maint.sw.Active(r.Context()))
 	if err != nil {
 		writeInternal(w, r)
 		return

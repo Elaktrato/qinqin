@@ -406,8 +406,9 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.
 	}
 	if !emailed {
 		// An account whose second step would be email while mail does not
-		// work cannot sign in (planSignIn's mail outage): its changes take
-		// a recovery code, never the password alone.
+		// work cannot sign in (planSignIn's mail outage), and its changes
+		// wait too: never the password alone. (It holds no recovery codes:
+		// they go with the last authenticator or passkey.)
 		outage, err := s.emailStepWithoutMail(r.Context(), u, st)
 		if err != nil {
 			writeInternal(w, r)
@@ -416,11 +417,8 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.
 		if !outage {
 			return true
 		}
-		if code == "" {
-			s.writeMailOutage(w)
-			return false
-		}
-		return s.ownRecoveryCode(w, r, userID, code)
+		s.writeMailOutage(w)
+		return false
 	}
 	if !emailedCodeShape.MatchString(code) {
 		if code == "" {

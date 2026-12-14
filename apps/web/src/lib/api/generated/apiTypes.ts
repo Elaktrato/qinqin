@@ -181,6 +181,7 @@ export interface GroupDay {
 	day: string;
 	activeUsers: number;
 	reviews: number;
+	hidden: boolean;
 }
 
 export interface GroupQueues {

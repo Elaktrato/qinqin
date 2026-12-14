@@ -16,7 +16,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals
   (`dashboard/group.json`): members, daily active members and reviews, open reports and waiting corrections, the
   size of the group's dictionaries. Never a member's own number or name: the daily chart covers closed days only, counts a member from
-  when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end.
+  when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end and four studied on it (`hidden` otherwise).
 
 ## #381 — dictionary scope and correction labels in the lookup popup (contract 173)
 
@@ -50,6 +50,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   would be email cannot sign in (503 `mail_outage`), and these changes answer 503 `mail_outage` too.
 - **`GET /api/auth/me`** gains `emailStep` (`auth/me.json`, `auth/avatar.json`): whether the forms ask for a mailed code.
 - **`POST /api/account/email/verify`** spends the per-user code budget: 429 after too many wrong codes.
+- **Journal shares** (`journal-sharing/`): a chosen person reaches a share only while still the author's friend, and a
+  chosen group only while the author is still an active member of it; otherwise 404, like an unknown id.
 
 ## #554 — links to the video (contract 170)
 

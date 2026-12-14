@@ -1,11 +1,11 @@
 {
-  "doc": "GET /api/groups/{id}/dashboard?days=30|90 (#382): one group's totals for its group admins, over its active members whose account is not disabled (as the activity board, ../user-overview/). Never a member's own number, a name or content: usage covers closed UTC days only (yesterday back), counts a member from joined_at, keeps each closed day once worked out (group_usage_days), and starts at the first day by whose end four of the counted members had joined ([] when none). fields: the keys of each part (Go compares a live answer, the web decodes answer). days: as dashboard.json. Access: group-admin (anonymous 401, a plain member 403, anyone else 404, the server's administrators included unless they are its group admins), no tokens, no-store. Go: server/internal/api/handlers_overview_test.go (TestGroupDashboardHasTotalsOnly); web: apps/web/src/lib/groups/groupDashboardView.test.ts.",
+  "doc": "GET /api/groups/{id}/dashboard?days=30|90 (#382): one group's totals for its group admins, over its active members whose account is not disabled (as the activity board, ../user-overview/). Never a member's own number, a name or content: usage covers closed UTC days only (yesterday back), counts a member from joined_at, keeps each closed day once worked out (group_usage_days), and starts at the first day by whose end four of the counted members had joined ([] when none); a day on which fewer than four studied is hidden: true with 0 and 0. fields: the keys of each part (Go compares a live answer, the web decodes answer). days: as dashboard.json. Access: group-admin (anonymous 401, a plain member 403, anyone else 404, the server's administrators included unless they are its group admins), no tokens, no-store. Go: server/internal/api/handlers_overview_test.go (TestGroupDashboardHasTotalsOnly); web: apps/web/src/lib/groups/groupDashboardView.test.ts.",
   "route": "GET /api/groups/{id}/dashboard",
   "days": [30, 90],
   "fields": {
     "answer": ["computedAt", "days", "dictionaryBytes", "members", "queues", "usage"],
     "members": ["active30", "active7", "groupAdmins", "pending", "total"],
-    "usageDay": ["activeUsers", "day", "reviews"],
+    "usageDay": ["activeUsers", "day", "hidden", "reviews"],
     "queues": ["openReports", "pendingCorrections"]
   },
   "answer": {
@@ -13,8 +13,8 @@
     "days": 30,
     "members": { "total": 18, "groupAdmins": 1, "pending": 2, "active7": 11, "active30": 15 },
     "usage": [
-      { "day": "2026-12-12", "activeUsers": 9, "reviews": 412 },
-      { "day": "2026-12-13", "activeUsers": 6, "reviews": 230 }
+      { "day": "2026-12-12", "activeUsers": 9, "reviews": 412, "hidden": false },
+      { "day": "2026-12-13", "activeUsers": 0, "reviews": 0, "hidden": true }
     ],
     "queues": { "openReports": 1, "pendingCorrections": 3 },
     "dictionaryBytes": 10485760

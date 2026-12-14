@@ -1,9 +1,11 @@
 package comprehension
 
 import (
+	"bytes"
 	"encoding/json"
 	"maps"
 	"os"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -82,4 +84,43 @@ func TestLimitsMatchTheContract(t *testing.T) {
 	if !slices.Equal(c.Kinds, []string{KindChoice, KindShort}) || !slices.Equal(c.Levels, ai.Levels) {
 		t.Errorf("kinds %v, levels %v", c.Kinds, c.Levels)
 	}
+}
+
+// The fixture's sample answers have the Go answers' shape: every key known,
+// none missing (encoding them again gives the same JSON).
+func TestSampleAnswersMatchTheContract(t *testing.T) {
+	b, err := os.ReadFile("../../../docs/contracts/comprehension/comprehension.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var c struct {
+		Questions json.RawMessage `json:"questions"`
+		Verdict   json.RawMessage `json:"verdict"`
+	}
+	if err := json.Unmarshal(b, &c); err != nil {
+		t.Fatal(err)
+	}
+	same := func(name string, raw json.RawMessage, into any) {
+		t.Helper()
+		dec := json.NewDecoder(bytes.NewReader(raw))
+		dec.DisallowUnknownFields()
+		if err := dec.Decode(into); err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		again, _ := json.Marshal(into)
+		var a, b any
+		json.Unmarshal(raw, &a)
+		json.Unmarshal(again, &b)
+		if !reflect.DeepEqual(a, b) {
+			t.Errorf("%s: fixture %s, Go %s", name, raw, again)
+		}
+	}
+	// The route's answer (internal/api comprehensionAnswer): provider, model, questions.
+	var answer struct {
+		Provider  string     `json:"provider"`
+		Model     string     `json:"model"`
+		Questions []Question `json:"questions"`
+	}
+	same("questions", c.Questions, &answer)
+	same("verdict", c.Verdict, &Verdict{})
 }

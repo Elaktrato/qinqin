@@ -49,6 +49,7 @@
 	"groups.class.unmarkNamed": "Accessible name of the unmark button.",
 	"groups.class.unmarked": "Status after unmarking.",
 	"groups.dashboard.closedDays": "Group dashboard (#382): under the usage chart; only finished UTC days are shown, from the first day four members had joined, and a past day never changes (so a member leaving reveals nothing). Followed by the UTC note.",
+	"groups.dashboard.dayHidden": "Group dashboard (#382): a day's bar label (screen readers, tooltip) when fewer than four members studied that day; its numbers are withheld so they never show one person's study.",
 	"groups.dashboard.dictionaries": "Hint under the group dashboard; size is formatted like \"12 MB\" (#382).",
 	"groups.dashboard.intro": "Intro of the group dashboard for group admins (#382).",
 	"groups.dashboard.loadError": "Error when the group dashboard fails to load.",

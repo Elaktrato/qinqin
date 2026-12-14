@@ -29,6 +29,10 @@ type GroupDay struct {
 	Day         string `json:"day"`
 	ActiveUsers int64  `json:"activeUsers"` // active members with any study event that day
 	Reviews     int64  `json:"reviews"`     // their reviews, a changed grade counted once
+	// Hidden: fewer than MinUsageMembers studied that day, so its numbers
+	// (0 here) would be one or two people's (the kept row has them); or the
+	// day is not kept yet and maintenance keeps it from being stored.
+	Hidden bool `json:"hidden"`
 }
 
 // GroupQueues are what waits for the viewing group admin, counted by the
@@ -63,7 +67,7 @@ const MinUsageMembers = 4
 // only when at least MinUsageMembers of the counted members had joined by its
 // end; as members only join later, those days are the window's last ones,
 // and Days starts at the first of them (empty when there is none).
-func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time, days int) (GroupData, error) {
+func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time, days int, keep bool) (GroupData, error) {
 	now = now.UTC()
 	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
 	first := today.AddDate(0, 0, -days)
@@ -110,8 +114,13 @@ func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time,
 		return d, nil
 	}
 	first = first.AddDate(0, 0, start)
-	if err := usageDays(ctx, q, group, first, first.Format(tsLayout), to, days-start, &d); err != nil {
+	if err := usageDays(ctx, q, group, first, first.Format(tsLayout), to, days-start, keep, &d); err != nil {
 		return d, err
+	}
+	for i := range d.Days {
+		if d.Days[i].ActiveUsers < MinUsageMembers {
+			d.Days[i] = GroupDay{Day: d.Days[i].Day, Hidden: true}
+		}
 	}
 	return d, nil
 }
@@ -129,7 +138,7 @@ func joinedBy(joined []string, end string) int {
 
 // usageDays fills d.Days from the kept closed days, working out and keeping
 // the ones not kept yet.
-func usageDays(ctx context.Context, q dbx.Execer, group int64, first time.Time, from, to string, days int, d *GroupData) error {
+func usageDays(ctx context.Context, q dbx.Execer, group int64, first time.Time, from, to string, days int, keep bool, d *GroupData) error {
 	d.Days = make([]GroupDay, days)
 	index := make(map[string]int, days)
 	for i := range d.Days {
@@ -176,6 +185,12 @@ func usageDays(ctx context.Context, q dbx.Execer, group int64, first time.Time, 
 	for i, g := range d.Days {
 		if k, ok := kept[g.Day]; ok {
 			d.Days[i] = k
+			continue
+		}
+		if !keep {
+			// Maintenance: a read stores nothing, and a day shown unkept
+			// could differ once kept later; it shows as hidden until then.
+			d.Days[i] = GroupDay{Day: g.Day}
 			continue
 		}
 		if _, err := q.ExecContext(ctx, `INSERT INTO group_usage_days (group_id, day, active_users, reviews) VALUES (?, ?, ?, ?)

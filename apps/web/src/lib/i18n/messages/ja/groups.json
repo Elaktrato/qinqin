@@ -86,6 +86,7 @@
 	"groups.class.unmarkNamed": "{title}を未完了に戻す",
 	"groups.class.unmarked": "{title}を未完了に戻しました。",
 	"groups.dashboard.closedDays": "グラフは、グループのメンバーが4人になった最初の日から昨日までです。日が終わると表示され、その後は変わりません。",
+	"groups.dashboard.dayHidden": "{day}：学習したメンバーが4人未満のため表示しません",
 	"groups.dashboard.dictionaries": "グループ専用の辞書の容量：{size}",
 	"groups.dashboard.intro": "グループのアクティブなメンバー全体の合計です。メンバーごとの数値は下の一覧にあります。",
 	"groups.dashboard.loadError": "グループの合計を読み込めませんでした。",

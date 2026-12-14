@@ -62,7 +62,8 @@ export interface GroupDashboardAnswer {
 	computedAt: string;
 	days: DashboardDays;
 	members: { total: number; groupAdmins: number; pending: number; active7: number; active30: number };
-	usage: { day: string; activeUsers: number; reviews: number }[];
+	/** `hidden`: fewer than four studied that day (or it is not kept yet): 0 and 0, drawn as "too few". */
+	usage: { day: string; activeUsers: number; reviews: number; hidden: boolean }[];
 	queues: { openReports: number; pendingCorrections: number };
 	dictionaryBytes: number;
 }

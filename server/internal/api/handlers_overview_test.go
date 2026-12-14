@@ -251,6 +251,7 @@ type groupDashboardBody struct {
 	Usage []struct {
 		Day                  string
 		ActiveUsers, Reviews int
+		Hidden               bool
 	} `json:"usage"`
 }
 
@@ -277,9 +278,10 @@ func TestGroupDashboardUsageShowsNoOnePersonsDays(t *testing.T) {
 	now := time.Now().UTC()
 	yesterday := now.AddDate(0, 0, -1).Format("2006-01-02")
 	at := func(d time.Duration) string { return now.Add(d).Format(time.RFC3339) }
-	// Everyone joined three days ago; dan reviewed once yesterday and once
-	// four days ago (before joining), eve once yesterday, fay once today;
-	// ben's reviews move to the start of today (UTC days).
+	// Everyone joined three days ago. Yesterday ann, dan, eve and fay
+	// reviewed once each; dan also four days ago (before joining) and two
+	// days ago (alone that day); fay also today. ben's reviews move to the
+	// start of today (UTC days).
 	if _, err := e.db.Exec(`UPDATE group_members SET joined_at = ?`, at(-72*time.Hour)); err != nil {
 		t.Fatal(err)
 	}
@@ -292,6 +294,9 @@ func TestGroupDashboardUsageShowsNoOnePersonsDays(t *testing.T) {
 	review("d1", ids[0], yesterday+"T12:00:00Z")
 	review("d0", ids[0], at(-96*time.Hour))
 	review("e1", ids[1], yesterday+"T13:00:00Z")
+	review("a1", e.annID, yesterday+"T14:00:00Z")
+	review("f0", ids[2], yesterday+"T15:00:00Z")
+	review("d2", ids[0], now.AddDate(0, 0, -2).Format("2006-01-02")+"T12:00:00Z")
 	today := now.Format("2006-01-02") + "T00:00:00Z"
 	review("f1", ids[2], today)
 	if _, err := e.db.Exec(`UPDATE study_events SET ts = ? WHERE user_id = ?`, today, e.benID); err != nil {
@@ -316,12 +321,27 @@ func TestGroupDashboardUsageShowsNoOnePersonsDays(t *testing.T) {
 	if _, err := e.db.Exec(`UPDATE group_members SET joined_at = ? WHERE user_id IN (?, ?)`, at(-72*time.Hour), ids[1], ids[2]); err != nil {
 		t.Fatal(err)
 	}
+	// While maintenance is on, no day is worked out and kept: they show hidden.
+	if _, err := e.db.Exec(`UPDATE maintenance_state SET active = 1, message = 'm', since_at = ? WHERE id = 1`, at(0)); err != nil {
+		t.Fatal(err)
+	}
+	if a := groupDashboard(t, e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)); len(a.Usage) != 3 || !a.Usage[2].Hidden {
+		t.Errorf("usage during maintenance: %+v", a.Usage)
+	}
+	var kept int
+	e.db.QueryRow(`SELECT COUNT(*) FROM group_usage_days`).Scan(&kept)
+	if _, err := e.db.Exec(`UPDATE maintenance_state SET active = 0, message = '', since_at = NULL WHERE id = 1`); err != nil {
+		t.Fatal(err)
+	}
+	if kept != 0 {
+		t.Errorf("%d days kept during maintenance", kept)
+	}
 	got := e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)
 	var raw struct {
 		Usage []json.RawMessage `json:"usage"`
 	}
 	json.Unmarshal([]byte(got), &raw)
-	if len(raw.Usage) == 0 || !slices.Equal(overviewKeys(t, raw.Usage[0]), []string{"activeUsers", "day", "reviews"}) {
+	if len(raw.Usage) == 0 || !slices.Equal(overviewKeys(t, raw.Usage[0]), []string{"activeUsers", "day", "hidden", "reviews"}) {
 		t.Errorf("usage day keys (contract dashboard/group.json usageDay): %s", got)
 	}
 	a := groupDashboard(t, got)
@@ -330,14 +350,15 @@ func TestGroupDashboardUsageShowsNoOnePersonsDays(t *testing.T) {
 		t.Fatalf("usage %v, want the 3 days ending yesterday", a.Usage)
 	}
 	// ben's and fay's reviews today are not in a closed day; dan's
-	// from before they joined never counts.
-	if total, day := sum(a); total != 2 || day[yesterday] != 2 {
-		t.Errorf("usage before dan leaves: %d, %v", total, day)
+	// from before they joined never counts; the day dan studied alone is
+	// hidden.
+	if total, day := sum(a); total != 4 || day[yesterday] != 4 || !a.Usage[1].Hidden || a.Usage[1].Reviews != 0 {
+		t.Errorf("usage before dan leaves: %d, %v, %+v", total, day, a.Usage)
 	}
 	// dan is removed: yesterday stays as it was kept.
 	e.want("DELETE", "/api/groups/"+e.group+"/members/"+itoa(ids[0]), e.ann, nil, 204)
 	a = groupDashboard(t, e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200))
-	if total, day := sum(a); total != 2 || day[yesterday] != 2 {
+	if total, day := sum(a); total != 4 || day[yesterday] != 4 {
 		t.Errorf("usage after dan left: %d, %v", total, day)
 	}
 	// Three counted members are too few.
