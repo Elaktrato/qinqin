@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Feature switches per workspace (contract 171)
+
+- **New workspace-settings key `features`** (`settings/README.md`, `settings/workspace-settings.json`): core feature id
+  → boolean. In that workspace it replaces the account's switch of each feature it names with a boolean; every other
+  feature follows the account (`GET /api/features`, unchanged). A client applies the current workspace's switches
+  wherever it applies the account's (navigation, pages, widgets) and writes one at a time by merge patch, the account's
+  own value as `null`. New section **`workspace`** in `features/switches.json` (`apply`, `patch`) and a merge case in
+  `settings/workspace-settings.json`. No server change.
+
 ## #554 — links to the video (contract 170)
 
 - **`reader/sentence-sources.json` `link`**: a source with a `time` (a line saved on the video page) links to the video

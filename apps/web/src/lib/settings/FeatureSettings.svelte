@@ -1,12 +1,24 @@
 <script lang="ts">
 	import { errorText } from '#lib/api/apiErrors.ts';
-	// Settings -> Features: switch a core feature off for yourself.
+	// Settings -> Features: switch a core feature off in this workspace, or in every workspace (the default).
 	import { t } from '#lib/i18n/index.ts';
-	import { featureSwitches, saveFeatureSwitch } from './featureSwitches';
+	import { confirmLabel } from '#lib/workspace/workspaceDelete.ts';
+	import InlineChoice from '#lib/ui/InlineChoice.svelte';
+	import {
+		featureSwitches,
+		saveFeatureSwitch,
+		saveWorkspaceFeatureSwitch,
+		type FeatureScope
+	} from './featureSwitches';
 	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
-	const switches = $derived(featureSwitches(session.features.list));
+	const workspace = $derived(session.workspaces.current);
+	let chosen = $state<string>('workspace');
+	// Without a workspace there is only the account's switch.
+	const scope = $derived<FeatureScope>(workspace === null || chosen === 'account' ? 'account' : 'workspace');
+	const switches = $derived(featureSwitches(session.features.account, scope, workspace?.settings));
+	const workspaceName = $derived(workspace === null ? '' : confirmLabel(session.workspaces.list, workspace));
 	let saving = $state<string | null>(null);
 	let saved = $state<string | null>(null);
 	let error = $state('');
@@ -18,7 +30,15 @@
 		saved = null;
 		error = '';
 		try {
-			await saveFeatureSwitch(session.features, id, enabled);
+			if (scope === 'workspace' && workspace !== null)
+				await saveWorkspaceFeatureSwitch(
+					session.workspaces,
+					workspace.id,
+					session.features.account,
+					id,
+					enabled
+				);
+			else await saveFeatureSwitch(session.features, id, enabled);
 			saved = id;
 		} catch (err) {
 			box.checked = !enabled;
@@ -30,6 +50,23 @@
 </script>
 
 <p class="hint">{t('settings.features.hint')}</p>
+{#if workspace !== null}
+	<InlineChoice
+		label={t('settings.features.scope')}
+		sub={scope === 'workspace'
+			? t('settings.features.scopeWorkspaceSub', { workspace: workspaceName })
+			: t('settings.features.scopeAccountSub')}
+		bind:value={chosen}
+		options={[
+			{ value: 'workspace', label: workspaceName },
+			{ value: 'account', label: t('settings.features.scopeAccount') }
+		]}
+		onchange={() => {
+			saved = null;
+			error = '';
+		}}
+	/>
+{/if}
 
 {#if session.features.status === 'loading' || session.features.status === 'idle'}
 	<p>{t('common.loading')}</p>
@@ -48,6 +85,7 @@
 					/>
 					<span class="title">{feature.title}</span>
 				</label>
+				{#if feature.own}<span class="own">{t('settings.features.own')}</span>{/if}
 				{#if saved === feature.id}<span class="saved">{t('settings.features.saved')}</span>{/if}
 			</li>
 		{/each}
@@ -105,6 +143,10 @@
 		border-inline-start: 3px solid var(--bad);
 		color: var(--readable-bad);
 		font-weight: var(--weight-medium);
+	}
+	.own {
+		color: var(--readable-muted);
+		font-size: var(--font-size-label);
 	}
 	.hint {
 		color: var(--readable-muted);

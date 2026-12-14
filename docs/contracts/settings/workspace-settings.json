@@ -123,6 +123,12 @@
    "shape": "string: \"female\" | \"male\" | \"off\"",
    "default": "\"female\"; anything else (another string, another type, absent) reads as female; \"off\" is Device voice only; see speech/README.md",
    "owner": "apps/web/src/lib/audio/settings.ts"
+  },
+  {
+   "key": "features",
+   "shape": "object: core feature id -> boolean",
+   "default": "none: every feature follows the account's switch (GET /api/features); each member alone, anything but a boolean follows the account; see features/switches.json workspace",
+   "owner": "apps/web/src/lib/features/workspaceSwitches.ts"
   }
  ],
  "parse": [
@@ -566,6 +572,13 @@
    "stored": {"aiVoice": {"enabled": false, "provider": "openai", "voice": "nova", "pitch": 2}},
    "patch": {"aiVoice": {"enabled": true}},
    "expect": {"status": 200, "settings": {"aiVoice": {"enabled": true, "provider": "openai", "voice": "nova", "pitch": 2}}}
+  },
+  {
+   "name": "feature switches, one at a time",
+   "note": "a workspace's own switch is added beside the others; null removes one, so the feature follows the account again",
+   "stored": {"features": {"reader": false, "stats": true}},
+   "patch": {"features": {"journal": false, "stats": null}},
+   "expect": {"status": 200, "settings": {"features": {"reader": false, "journal": false}}}
   }
  ]
 }

@@ -1,9 +1,12 @@
 // The caller's feature switches (GET /api/features, docs/contracts/features/),
 // one per session (record 0009): one fetch feeds the shell nav, the feature
-// pages, the widgets and Settings → Features.
+// pages, the widgets and Settings → Features. `list` is what applies in the
+// current workspace: the account's switches with the workspace's overrides
+// (the workspace-settings key `features`, ./workspaceSwitches.ts).
 
 import type { Api } from '#lib/context/deps.ts';
 import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
+import { effectiveSwitches } from './workspaceSwitches.ts';
 
 /** One user's switch of one core feature; updatedAt is null while never set (on). */
 export interface FeatureSwitch {
@@ -23,6 +26,8 @@ export interface FeatureSwitchesDeps {
 	alive(): boolean;
 	/** The worker's saved copy (#485): the first load shows it until the answer arrives. */
 	saved?: Pick<SavedCopies, 'read'> | null;
+	/** The current workspace's settings: its `features` overrides apply over the account's switches. */
+	workspaceSettings?: () => unknown;
 }
 
 function parse(raw: unknown): FeatureSwitch[] {
@@ -43,7 +48,13 @@ export class FeatureSwitches implements FeatureSwitchesValue {
 		this.#deps = deps;
 	}
 
+	/** The switches in effect in the current workspace: the account's, with the workspace's own overrides. */
 	get list(): FeatureSwitch[] {
+		return effectiveSwitches(this.#value.list, this.#deps.workspaceSettings?.());
+	}
+
+	/** The account's switches (the default of every workspace), as GET /api/features answers them. */
+	get account(): FeatureSwitch[] {
 		return this.#value.list;
 	}
 

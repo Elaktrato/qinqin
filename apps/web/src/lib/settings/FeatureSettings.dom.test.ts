@@ -1,4 +1,5 @@
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
+import type { Workspace } from '#lib/api/types.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -91,6 +92,68 @@ describe('Settings -> Features', () => {
 		// The thrown text is never shown (#168): the screen's own sentence is.
 		expect((await screen.findByRole('alert')).textContent).toContain('Could not save the switch.');
 		expect(decks.checked).toBe(true);
+	});
+});
+
+describe('Settings -> Features in a workspace', () => {
+	let ws: Workspace;
+	beforeEach(() => {
+		ws = { id: 7, language: 'zh', name: '', settings: { features: { journal: false } }, updatedAt: '' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		vi.mocked(api).mockImplementation((async (url: string, init?: { method?: string; body?: unknown }) => {
+			if (url === '/api/workspaces/7' && init?.method === 'PUT') {
+				const patch = (init.body as { settings: { features: Record<string, boolean | null> } }).settings
+					.features;
+				const features = { ...(ws.settings.features as Record<string, boolean>) };
+				for (const [id, on] of Object.entries(patch)) {
+					if (on === null) delete features[id];
+					else features[id] = on;
+				}
+				ws = { ...ws, settings: { features } };
+				return ws;
+			}
+			if (url === '/api/workspaces') return [ws];
+			throw new Error(`unexpected ${url}`);
+		}) as never);
+	});
+
+	it("shows the workspace's switches by default and marks its own", () => {
+		render(FeatureSettings, { context: ctx.context });
+		const journal = screen.getByRole('checkbox', { name: /Journal/ }) as HTMLInputElement;
+		expect(journal.checked).toBe(false);
+		expect(screen.getAllByText('Only in this workspace')).toHaveLength(1);
+		expect(ctx.session.features.list.find((s) => s.id === 'journal')?.enabled).toBe(false);
+		expect(ctx.session.features.account.find((s) => s.id === 'journal')?.enabled).toBe(true);
+	});
+
+	it('a switch in the workspace writes the workspace setting, not the account', async () => {
+		render(FeatureSettings, { context: ctx.context });
+		await fireEvent.click(screen.getByRole('checkbox', { name: /Decks/ }));
+		await screen.findByText('Saved');
+		expect(vi.mocked(api)).toHaveBeenCalledWith('/api/workspaces/7', {
+			method: 'PUT',
+			body: { settings: { features: { flashcards: false } } }
+		});
+		expect(ctx.session.features.list.find((s) => s.id === 'flashcards')?.enabled).toBe(false);
+	});
+
+	it("back to the account's value removes the workspace's own switch", async () => {
+		render(FeatureSettings, { context: ctx.context });
+		await fireEvent.click(screen.getByRole('checkbox', { name: /Journal/ }));
+		await screen.findByText('Saved');
+		expect(vi.mocked(api)).toHaveBeenCalledWith('/api/workspaces/7', {
+			method: 'PUT',
+			body: { settings: { features: { journal: null } } }
+		});
+		expect(screen.queryByText('Only in this workspace')).toBeNull();
+	});
+
+	it('All workspaces switches the account', async () => {
+		render(FeatureSettings, { context: ctx.context });
+		await fireEvent.click(screen.getByRole('radio', { name: 'All workspaces' }));
+		const journal = screen.getByRole('checkbox', { name: /Journal/ }) as HTMLInputElement;
+		expect(journal.checked).toBe(true);
+		expect(screen.queryByText('Only in this workspace')).toBeNull();
 	});
 });
 

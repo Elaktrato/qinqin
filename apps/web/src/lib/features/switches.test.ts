@@ -120,3 +120,16 @@ describe('feature switches: the saved copy first (#485)', () => {
 		expect(s.list).toEqual([{ id: 'reader', enabled: true, updatedAt: null }]);
 	});
 });
+
+describe('feature switches in a workspace', () => {
+	it("list applies the current workspace's own switches; account keeps the account's", async () => {
+		let settings: unknown = { features: { reader: false } };
+		const ws = new FeatureSwitches({ api, alive: () => true, workspaceSettings: () => settings });
+		mocked.mockResolvedValue(fixture.list);
+		await ws.load();
+		expect(featureEnabled('reader', ws.list)).toBe(false);
+		expect(featureEnabled('reader', ws.account)).toBe(true);
+		settings = {};
+		expect(featureEnabled('reader', ws.list)).toBe(true);
+	});
+});
