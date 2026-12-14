@@ -65,7 +65,7 @@
         },
         {
          "body": {
-          "en": "Chinese is written with characters (汉字 hànzì). One character is one syllable, and most characters carry a piece of meaning: 人 is a person, 大 is big, 中 is the middle. There is no alphabet, so a character does not tell you how to say it. That is why you will learn the sounds with a notation alongside the characters, in the next unit.\n\nMandarin is not the only Chinese language. In Hong Kong and Macau most people speak Cantonese, and many families elsewhere speak Hokkien, Shanghainese or another one. They share the characters but sound very different. This course teaches Mandarin."
+          "en": "Chinese is written with characters (汉字 hànzì). One character is one syllable, and most characters carry a piece of meaning: 人 is a person, 大 is big, 中 is the middle. There is no alphabet, so a character does not tell you how to say it. That is why you will learn the sounds with a notation alongside the characters, in the next unit.\n\nMandarin is not the only Chinese language. In Hong Kong and Macau most people speak Cantonese, and many families elsewhere speak Hokkien (in Taiwan called Taiwanese, 台語), Hakka, Shanghainese or another one. They share the characters but sound very different. This course teaches Mandarin."
          },
          "examples": [
           {
@@ -178,7 +178,7 @@
         },
         {
          "body": {
-          "en": "Many characters are the same in both: 人, 大, 中, 山, 日 and 月 look the same everywhere. The grammar is the same, and so are most words (the mainland and Taiwan differ in some everyday words, whichever script you use), so learners who know one can learn to read the other later.\n\nChoose by where you will use Chinese: simplified for mainland China, Singapore or the HSK; traditional for Taiwan or Hong Kong. Everything in the course (characters, words and texts) is then shown in that script. You can switch at any time in Settings."
+          "en": "Many characters are the same in both: 人, 大, 中, 山, 日 and 月 look the same everywhere. The grammar is the same, and so are most words (the mainland and Taiwan differ in some everyday words, whichever script you use), so learners who know one can learn to read the other later.\n\nChoose by where you will use Chinese: simplified for mainland China, Singapore or the HSK; traditional for Taiwan or Hong Kong, and for the TOCFL, Taiwan's test of Chinese. Everything in the course (characters, words and texts) is then shown in that script. You can switch at any time in Settings."
          },
          "examples": [
           {
@@ -325,7 +325,7 @@
        "pages": [
         {
          "body": {
-          "en": "Every syllable has up to three parts: an initial (a consonant at the start), a final (the vowel part, sometimes ending in n or ng) and a tone. 妈 is the initial m, the final a and the 1st tone. Some syllables have no initial at all, like 爱 (love)."
+          "en": "Every syllable has up to three parts: an initial (a consonant at the start), a final (the vowel part, sometimes ending in n or ng) and a tone. 妈 is the initial m, the final a and the 1st tone. Some syllables have no initial at all, like 爱 (love).\n\nA final can begin with a short i, u or ü, called the medial: 家 is j + ia, and the i of ia is the medial. Bopomofo writes the medial as a symbol of its own (ㄧ ㄨ ㄩ)."
          },
          "examples": [
           {
@@ -340,6 +340,13 @@
            "reading": "ài",
            "translation": {
             "en": "love: no initial"
+           }
+          },
+          {
+           "text": "家",
+           "reading": "jiā",
+           "translation": {
+            "en": "home: j + i (medial) + a"
            }
           }
          ]
@@ -438,7 +445,258 @@
          ]
         }
        ]
-      },
+      }
+     ]
+    },
+    {
+     "id": "zh-start-zhuyin",
+     "title": {
+      "en": "Bopomofo symbols"
+     },
+     "for": "bopomofo",
+     "test": false,
+     "scripts": [
+      "bopomofo"
+     ],
+     "notes": [
+      {
+       "id": "zhuyin",
+       "title": {
+        "en": "How bopomofo works"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A syllable in bopomofo is at most three symbols and a tone mark: an initial, a medial (ㄧ ㄨ or ㄩ) and a final. 家 is ㄐ + ㄧ + ㄚ, 好 is ㄏ + ㄠ with ˇ. The tone mark comes after the last symbol, except ˙, which comes before. The 1st tone has no mark.\n\nBeside a character, the symbols run top to bottom to its right; in a line of text they run left to right. Next, the Scripts trainer teaches the symbols in three groups: the 21 initials, the 3 medials and the 13 finals. The tones come after this unit."
+         },
+         "examples": [
+          {
+           "text": "家",
+           "reading": "jiā",
+           "translation": {
+            "en": "home"
+           }
+          },
+          {
+           "text": "好",
+           "reading": "hǎo",
+           "translation": {
+            "en": "good"
+           }
+          },
+          {
+           "text": "吗",
+           "reading": "ma",
+           "translation": {
+            "en": "a question particle (˙ comes first)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some pinyin spellings look different from their bopomofo:\n\nzhi chi shi ri zi ci si are a single symbol each: ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ.\nyi wu yu at the start of a syllable are ㄧ ㄨ ㄩ.\nju qu xu are ㄐㄩ ㄑㄩ ㄒㄩ: pinyin drops the dots of ü after j q x.\niu ui un are ㄧㄡ ㄨㄟ ㄨㄣ: pinyin drops the middle vowel.\ning in ong iong are ㄧㄥ ㄧㄣ ㄨㄥ ㄩㄥ.\n\nYou will rarely need this unless you also read pinyin."
+         },
+         "examples": [
+          {
+           "text": "是",
+           "reading": "shì",
+           "translation": {
+            "en": "to be: one symbol, ㄕ"
+           }
+          },
+          {
+           "text": "去",
+           "reading": "qù",
+           "translation": {
+            "en": "to go: ㄑㄩ"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where does the tone mark of the 2nd, 3rd and 4th tone go?"
+         },
+         "answer": {
+          "en": "After the last symbol"
+         },
+         "wrong": [
+          {
+           "en": "Before the first symbol"
+          },
+          {
+           "en": "Above the first symbol"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which tone has no mark in bopomofo?"
+         },
+         "answer": {
+          "en": "The 1st tone"
+         },
+         "wrong": [
+          {
+           "en": "The 3rd tone"
+          },
+          {
+           "en": "The neutral tone"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "zh-start-pinyin",
+     "title": {
+      "en": "Pinyin spelling"
+     },
+     "for": "pinyin",
+     "test": false,
+     "notes": [
+      {
+       "id": "spelling",
+       "title": {
+        "en": "How pinyin is spelled"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Pinyin is mostly read as it looks, but a few spellings are short forms. Learn these, and every syllable reads correctly:\n\nAfter j q x, and in yu, ü is written u: 去 is qù, 鱼 is yú. (After n and l the dots stay: 女 nǚ.)\nIn zi ci si and zhi chi shi ri, the i is not ee: it is a buzz that continues the consonant.\niu, ui and un are short for iou, uei and uen: 六 liù, 对 duì, 春 chūn.\nAt the start of a syllable, i becomes y and u becomes w: 一 yī, 五 wǔ."
+         },
+         "examples": [
+          {
+           "text": "去",
+           "reading": "qù",
+           "translation": {
+            "en": "to go (u is ü)"
+           }
+          },
+          {
+           "text": "女",
+           "reading": "nǚ",
+           "translation": {
+            "en": "woman (dots kept)"
+           }
+          },
+          {
+           "text": "四",
+           "reading": "sì",
+           "translation": {
+            "en": "four (a buzzing i)"
+           }
+          },
+          {
+           "text": "六",
+           "reading": "liù",
+           "translation": {
+            "en": "six (iu = iou)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The tone mark goes on a or e when there is one; in ou on the o; otherwise on the last vowel. 好 is hǎo, 都 is dōu, 对 is duì, 六 is liù.\n\nWords are written joined (朋友 péngyou), and an apostrophe separates syllables that could run together: 西安 Xī'ān is two syllables, 先 xiān one."
+         },
+         "examples": [
+          {
+           "text": "好",
+           "reading": "hǎo",
+           "translation": {
+            "en": "good (mark on a)"
+           }
+          },
+          {
+           "text": "都",
+           "reading": "dōu",
+           "translation": {
+            "en": "all (mark on o)"
+           }
+          },
+          {
+           "text": "对",
+           "reading": "duì",
+           "translation": {
+            "en": "right (mark on the last vowel)"
+           }
+          },
+          {
+           "text": "西安",
+           "reading": "Xī'ān",
+           "translation": {
+            "en": "Xi'an, a city"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which vowel is the u in 去 (qù)?"
+         },
+         "answer": {
+          "en": "ü"
+         },
+         "wrong": [
+          {
+           "en": "u as in food"
+          },
+          {
+           "en": "i"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is iu short for?"
+         },
+         "answer": {
+          "en": "iou"
+         },
+         "wrong": [
+          {
+           "en": "iu as written"
+          },
+          {
+           "en": "ui"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where does the tone mark of hao go?"
+         },
+         "answer": {
+          "en": "On the a"
+         },
+         "wrong": [
+          {
+           "en": "On the o"
+          },
+          {
+           "en": "On the h"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "zh-start-tones",
+     "title": {
+      "en": "Tones"
+     },
+     "test": false,
+     "notes": [
       {
        "id": "tones",
        "title": {
@@ -482,7 +740,7 @@
         },
         {
          "body": {
-          "en": "Some syllables are short and light, without a full tone of their own: the neutral tone. Pinyin writes no mark for it; bopomofo writes ˙. Particles at the end of a sentence, like the question particle 吗, are said this way, and so is the second syllable of many words."
+          "en": "Some syllables are short and light, without a full tone of their own: the neutral tone. Pinyin writes no mark for it; bopomofo writes ˙. Particles at the end of a sentence, like the question particle 吗, are said this way, and so is the second syllable of many words.\n\nIts pitch follows the tone before it: after a 1st, 2nd or 4th tone it is low, after a 3rd tone a little higher. Taiwan uses fewer neutral tones: in many words whose second syllable is light on the mainland, Taiwan keeps the full tone."
          },
          "examples": [
           {
@@ -742,67 +1000,83 @@
      ]
     },
     {
-     "id": "zh-start-zhuyin",
+     "id": "zh-start-hanzi",
      "title": {
-      "en": "Bopomofo symbols"
+      "en": "Pictures and strokes"
      },
-     "for": "bopomofo",
      "test": false,
-     "scripts": [
-      "bopomofo"
+     "characters": [
+      "人",
+      "口",
+      "大",
+      "小",
+      "中",
+      "日",
+      "月",
+      "水",
+      "火",
+      "上",
+      "下"
      ],
      "notes": [
       {
-       "id": "zhuyin",
+       "id": "pictures",
        "title": {
-        "en": "How bopomofo works"
+        "en": "How characters are built"
        },
        "pages": [
         {
          "body": {
-          "en": "A syllable in bopomofo is at most three symbols and a tone mark: an initial, a medial (ㄧ ㄨ or ㄩ) and a final. 家 is ㄐ + ㄧ + ㄚ, 好 is ㄏ + ㄠ with ˇ. The tone mark comes after the last symbol, except ˙, which comes before. The 1st tone has no mark.\n\nBeside a character, the symbols run top to bottom to its right; in a line of text they run left to right. Next, the Scripts trainer teaches the symbols in three groups: the 21 initials, the 3 medials and the 13 finals."
+          "en": "Some characters began as pictures: 人 a person walking, 口 a mouth, 日 the sun, 月 the moon, 水 flowing water, 火 a fire. A few show an idea: 上 above and 下 below, 中 a line through the middle.\n\nMost characters, though, are built from parts: one part hints at the meaning and another at the sound. 妈 (mum) is 女 (woman) beside 马 (horse, mǎ), which gives the sound."
          },
          "examples": [
           {
-           "text": "家",
-           "reading": "jiā",
+           "text": "人",
+           "reading": "rén",
            "translation": {
-            "en": "home"
+            "en": "person"
            }
           },
           {
-           "text": "好",
-           "reading": "hǎo",
+           "text": "日",
+           "reading": "rì",
            "translation": {
-            "en": "good"
+            "en": "sun, day"
            }
           },
           {
-           "text": "吗",
-           "reading": "ma",
+           "text": "妈",
+           "reading": "mā",
            "translation": {
-            "en": "a question particle (˙ comes first)"
+            "en": "mum: 女 for meaning, 马 for sound"
            }
           }
          ]
         },
         {
          "body": {
-          "en": "Some pinyin spellings look different from their bopomofo:\n\nzhi chi shi ri zi ci si are a single symbol each: ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ.\nyi wu yu at the start of a syllable are ㄧ ㄨ ㄩ.\nju qu xu are ㄐㄩ ㄑㄩ ㄒㄩ: pinyin drops the dots of ü after j q x.\niu ui un are ㄧㄡ ㄨㄟ ㄨㄣ: pinyin drops the middle vowel.\ning in ong iong are ㄧㄥ ㄧㄣ ㄨㄥ ㄩㄥ.\n\nYou will rarely need this unless you also read pinyin."
+          "en": "Every character is written in a fixed stroke order. A few rules cover most of it: top before bottom, left before right; a horizontal stroke before a stroke that crosses it (大); the outside before the inside, but the bottom of a closed frame last (口, 日); the centre before the two sides (小, 水); and a stroke through the whole character last: 中 is 口 first, then the line through it. 上 starts with the short vertical, then the short horizontal, then the long bottom one. The lesson shows each character's strokes."
          },
          "examples": [
           {
-           "text": "是",
-           "reading": "shì",
+           "text": "大",
+           "reading": "dà",
            "translation": {
-            "en": "to be: one symbol, ㄕ"
+            "en": "big: the horizontal first"
            }
           },
           {
-           "text": "去",
-           "reading": "qù",
+           "text": "口",
+           "reading": "kǒu",
            "translation": {
-            "en": "to go: ㄑㄩ"
+            "en": "mouth: the frame closes last"
+           }
+          },
+          {
+           "text": "小",
+           "reading": "xiǎo",
+           "translation": {
+            "en": "small: the centre first"
            }
           }
          ]
@@ -811,171 +1085,46 @@
        "checks": [
         {
          "prompt": {
-          "en": "Where does the tone mark of the 2nd, 3rd and 4th tone go?"
+          "en": "In 妈, which part gives the sound?"
          },
          "answer": {
-          "en": "After the last symbol"
+          "en": "马 (horse, mǎ)"
          },
          "wrong": [
           {
-           "en": "Before the first symbol"
+           "en": "女 (woman)"
           },
           {
-           "en": "Above the first symbol"
+           "en": "Neither"
           }
          ]
         },
         {
          "prompt": {
-          "en": "Which tone has no mark in bopomofo?"
+          "en": "Which stroke of 大 comes first?"
          },
          "answer": {
-          "en": "The 1st tone"
+          "en": "The horizontal one"
          },
          "wrong": [
           {
-           "en": "The 3rd tone"
-          },
-          {
-           "en": "The neutral tone"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "zh-start-pinyin",
-     "title": {
-      "en": "Pinyin spelling"
-     },
-     "for": "pinyin",
-     "test": false,
-     "notes": [
-      {
-       "id": "spelling",
-       "title": {
-        "en": "How pinyin is spelled"
-       },
-       "pages": [
-        {
-         "body": {
-          "en": "Pinyin is mostly read as it looks, but a few spellings are short forms. Learn these, and every syllable reads correctly:\n\nAfter j q x, and in yu, ü is written u: 去 is qù, 鱼 is yú. (After n and l the dots stay: 女 nǚ.)\nIn zi ci si and zhi chi shi ri, the i is not ee: it is a buzz that continues the consonant.\niu, ui and un are short for iou, uei and uen: 六 liù, 对 duì, 春 chūn.\nAt the start of a syllable, i becomes y and u becomes w: 一 yī, 五 wǔ."
-         },
-         "examples": [
-          {
-           "text": "去",
-           "reading": "qù",
-           "translation": {
-            "en": "to go (u is ü)"
-           }
-          },
-          {
-           "text": "女",
-           "reading": "nǚ",
-           "translation": {
-            "en": "woman (dots kept)"
-           }
-          },
-          {
-           "text": "四",
-           "reading": "sì",
-           "translation": {
-            "en": "four (a buzzing i)"
-           }
-          },
-          {
-           "text": "六",
-           "reading": "liù",
-           "translation": {
-            "en": "six (iu = iou)"
-           }
-          }
-         ]
-        },
-        {
-         "body": {
-          "en": "The tone mark goes on a or e when there is one; in ou on the o; otherwise on the last vowel. 好 is hǎo, 都 is dōu, 对 is duì, 六 is liù.\n\nWords are written joined (朋友 péngyou), and an apostrophe separates syllables that could run together: 西安 Xī'ān is two syllables, 先 xiān one."
-         },
-         "examples": [
-          {
-           "text": "好",
-           "reading": "hǎo",
-           "translation": {
-            "en": "good (mark on a)"
-           }
-          },
-          {
-           "text": "都",
-           "reading": "dōu",
-           "translation": {
-            "en": "all (mark on o)"
-           }
-          },
-          {
-           "text": "对",
-           "reading": "duì",
-           "translation": {
-            "en": "right (mark on the last vowel)"
-           }
-          },
-          {
-           "text": "西安",
-           "reading": "Xī'ān",
-           "translation": {
-            "en": "Xi'an, a city"
-           }
-          }
-         ]
-        }
-       ],
-       "checks": [
-        {
-         "prompt": {
-          "en": "Which vowel is the u in 去 (qù)?"
-         },
-         "answer": {
-          "en": "ü"
-         },
-         "wrong": [
-          {
-           "en": "u as in food"
-          },
-          {
-           "en": "i"
+           "en": "The left-falling one"
           }
          ]
         },
         {
          "prompt": {
-          "en": "What is iu short for?"
+          "en": "Which stroke of 中 comes last?"
          },
          "answer": {
-          "en": "iou"
+          "en": "The vertical line through it"
          },
          "wrong": [
           {
-           "en": "iu as written"
+           "en": "The bottom of the frame"
           },
           {
-           "en": "ui"
-          }
-         ]
-        },
-        {
-         "prompt": {
-          "en": "Where does the tone mark of hao go?"
-         },
-         "answer": {
-          "en": "On the a"
-         },
-         "wrong": [
-          {
-           "en": "On the o"
-          },
-          {
-           "en": "On the h"
+           "en": "The left side of the frame"
           }
          ]
         }
@@ -1171,64 +1320,6 @@
          ]
         }
        ]
-      },
-      {
-       "id": "two",
-       "title": {
-        "en": "Two kinds of two"
-       },
-       "after": "script",
-       "pages": [
-        {
-         "body": {
-          "en": "二 is two when you count and inside numbers: 二, 十二, 二十. Before a counting word (a measure word, which comes two units later) two is 两: 两个人, two people. You will also meet 两 in 两点 (two o'clock) and 两千 (two thousand)."
-         },
-         "examples": [
-          {
-           "text": "十二",
-           "reading": "shí'èr",
-           "translation": {
-            "en": "12"
-           }
-          },
-          {
-           "text": "两个人",
-           "reading": "liǎng ge rén",
-           "translation": {
-            "en": "two people"
-           }
-          }
-         ]
-        }
-       ],
-       "checks": [
-        {
-         "prompt": {
-          "en": "Which two goes in 十＿ (12)?"
-         },
-         "answer": {
-          "en": "二"
-         },
-         "wrong": [
-          {
-           "en": "两"
-          }
-         ]
-        },
-        {
-         "prompt": {
-          "en": "Which two goes in ＿个人 (two people)?"
-         },
-         "answer": {
-          "en": "两"
-         },
-         "wrong": [
-          {
-           "en": "二"
-          }
-         ]
-        }
-       ]
       }
      ],
      "build": [
@@ -1274,123 +1365,6 @@
        "translation": {
         "en": "62"
        }
-      }
-     ]
-    },
-    {
-     "id": "zh-start-hanzi",
-     "title": {
-      "en": "Pictures and strokes"
-     },
-     "test": false,
-     "characters": [
-      "人",
-      "口",
-      "大",
-      "小",
-      "中",
-      "日",
-      "月",
-      "水",
-      "火",
-      "上",
-      "下"
-     ],
-     "notes": [
-      {
-       "id": "pictures",
-       "title": {
-        "en": "How characters are built"
-       },
-       "pages": [
-        {
-         "body": {
-          "en": "Some characters began as pictures: 人 a person walking, 口 a mouth, 日 the sun, 月 the moon, 水 flowing water, 火 a fire. A few show an idea: 上 above and 下 below, 中 a line through the middle.\n\nMost characters, though, are built from parts: one part hints at the meaning and another at the sound. 妈 (mum) is 女 (woman) beside 马 (horse, mǎ), which gives the sound."
-         },
-         "examples": [
-          {
-           "text": "人",
-           "reading": "rén",
-           "translation": {
-            "en": "person"
-           }
-          },
-          {
-           "text": "日",
-           "reading": "rì",
-           "translation": {
-            "en": "sun, day"
-           }
-          },
-          {
-           "text": "妈",
-           "reading": "mā",
-           "translation": {
-            "en": "mum: 女 for meaning, 马 for sound"
-           }
-          }
-         ]
-        },
-        {
-         "body": {
-          "en": "Every character is written in a fixed stroke order. A few rules cover most of it: top before bottom, left before right; a horizontal stroke before a vertical one that crosses it (十); the outside before the inside, but the bottom of a closed frame last (口, 日); and the centre before the two sides (小, 水). The lesson shows each character's strokes."
-         },
-         "examples": [
-          {
-           "text": "十",
-           "reading": "shí",
-           "translation": {
-            "en": "ten: the horizontal first"
-           }
-          },
-          {
-           "text": "口",
-           "reading": "kǒu",
-           "translation": {
-            "en": "mouth: the frame closes last"
-           }
-          },
-          {
-           "text": "小",
-           "reading": "xiǎo",
-           "translation": {
-            "en": "small: the centre first"
-           }
-          }
-         ]
-        }
-       ],
-       "checks": [
-        {
-         "prompt": {
-          "en": "In 妈, which part gives the sound?"
-         },
-         "answer": {
-          "en": "马 (horse, mǎ)"
-         },
-         "wrong": [
-          {
-           "en": "女 (woman)"
-          },
-          {
-           "en": "Neither"
-          }
-         ]
-        },
-        {
-         "prompt": {
-          "en": "Which stroke of 十 comes first?"
-         },
-         "answer": {
-          "en": "The horizontal one"
-         },
-         "wrong": [
-          {
-           "en": "The vertical one"
-          }
-         ]
-        }
-       ]
       }
      ]
     },
@@ -1574,21 +1548,21 @@
          "examples": [
           {
            "text": "今天星期一。",
-           "reading": "jīntiān xīngqīyī.",
+           "reading": "Jīntiān xīngqīyī.",
            "translation": {
             "en": "Today is Monday."
            }
           },
           {
            "text": "明天是十五号。",
-           "reading": "míngtiān shì shíwǔ hào.",
+           "reading": "Míngtiān shì shíwǔ hào.",
            "translation": {
             "en": "Tomorrow is the 15th."
            }
           },
           {
            "text": "今天不是星期一。",
-           "reading": "jīntiān bú shì xīngqīyī.",
+           "reading": "Jīntiān bú shì xīngqīyī.",
            "translation": {
             "en": "Today is not Monday."
            }
@@ -1687,7 +1661,7 @@
        "pages": [
         {
          "body": {
-          "en": "To count things, Chinese almost always puts a measure word between the number and the noun: 一个人, one person; 三个人, three people. 个 is the general measure word, and in speech it is the safe choice when you do not know another. Many nouns have their own: 口 counts the people in a household, so 我家有三口人 means there are three people in my family.\n\nA few nouns are their own measure and need none: 一天 one day, 一年 one year."
+          "en": "To count things, Chinese almost always puts a measure word between the number and the noun: 一个人, one person; 三个人, three people. 个 is the general measure word, and in speech it is the safe choice when you do not know another. Many nouns have their own: 口 counts the people in a household, so 三口人 is three people in a family.\n\nA few nouns are their own measure and need none: 一天 one day, 一年 one year."
          },
          "examples": [
           {
@@ -1801,6 +1775,64 @@
        ]
       },
       {
+       "id": "two",
+       "title": {
+        "en": "Two kinds of two"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "二 is two when you count and inside numbers: 二, 十二, 二十. Before a measure word two is 两: 两个人, two people. You will also meet 两 in 两点 (two o'clock) and 两千 (two thousand)."
+         },
+         "examples": [
+          {
+           "text": "十二",
+           "reading": "shí'èr",
+           "translation": {
+            "en": "12"
+           }
+          },
+          {
+           "text": "两个人",
+           "reading": "liǎng ge rén",
+           "translation": {
+            "en": "two people"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which two goes in 十＿ (12)?"
+         },
+         "answer": {
+          "en": "二"
+         },
+         "wrong": [
+          {
+           "en": "两"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which two goes in ＿个人 (two people)?"
+         },
+         "answer": {
+          "en": "两"
+         },
+         "wrong": [
+          {
+           "en": "二"
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": "how-many",
        "title": {
         "en": "How many? 几"
@@ -1809,26 +1841,26 @@
        "pages": [
         {
          "body": {
-          "en": "几 asks how many, for a small number, and needs the measure word too: 几个人? how many people? 几口人? how many people in the family? The same 几 asks for dates: 几月? which month? 几号? which day? 星期几? which day of the week?"
+          "en": "几 asks how many, for a small number, and needs the measure word too: 几个人? how many people? 几口人? how many people in the family? (In Taiwan people usually ask with 个: 几个人?) The same 几 asks for dates: 几月? which month? 几号? which day? 星期几? which day of the week?"
          },
          "examples": [
           {
-           "text": "你家有几口人？",
-           "reading": "nǐ jiā yǒu jǐ kǒu rén?",
+           "text": "几口人？",
+           "reading": "Jǐ kǒu rén?",
            "translation": {
-            "en": "How many people are in your family?"
+            "en": "How many people (in the family)?"
            }
           },
           {
            "text": "今天几号？",
-           "reading": "jīntiān jǐ hào?",
+           "reading": "Jīntiān jǐ hào?",
            "translation": {
             "en": "What is the date today?"
            }
           },
           {
            "text": "今天星期几？",
-           "reading": "jīntiān xīngqījǐ?",
+           "reading": "Jīntiān xīngqījǐ?",
            "translation": {
             "en": "What day is it today?"
            }
@@ -1863,7 +1895,7 @@
         "几",
         "号"
        ],
-       "reading": "jīntiān jǐ hào?",
+       "reading": "Jīntiān jǐ hào?",
        "translation": {
         "en": "What is the date today?"
        }
@@ -1885,7 +1917,7 @@
         "个",
         "人"
        ],
-       "reading": "jǐ ge rén?",
+       "reading": "Jǐ ge rén?",
        "translation": {
         "en": "How many people?"
        }
@@ -1918,7 +1950,7 @@
        "pages": [
         {
          "body": {
-          "en": "A Chinese sentence goes who, does, what, like English: 我有两个… I have two… Verbs never change: 我是, 你是, 他是 (I am, you are, he is). Nouns do not change for the plural either; for pronouns there is a plural ending, 们, which comes later (我们 we).\n\nTime words come early, before or after the subject, never at the end: 今天我… or 我今天… (today I…)."
+          "en": "A Chinese sentence goes who, does, what, like English: 我有两天, I have two days. Verbs never change: 我是, 你是, 他是 (I am, you are, he is). Nouns do not change for the plural either; for pronouns there is a plural ending, 们, which comes later (我们 we).\n\nTime words come early, before or after the subject, never at the end: 今天我… or 我今天… (today I…)."
          },
          "examples": [
           {
@@ -1989,26 +2021,26 @@
        "pages": [
         {
          "body": {
-          "en": "To ask a yes-or-no question, put 吗 at the end of a statement: 你好 (you are well) becomes 你好吗? (how are you?). To answer, repeat the verb rather than saying yes: 是 or 不是, 有 or 没有."
+          "en": "To ask a yes-or-no question, put 吗 at the end of a statement: 你好 (you are well) becomes 你好吗? (how are you?). 你好吗 is mostly a textbook greeting: people greet with 你好, and ask 你好吗 of someone they have not seen for a while. To answer, repeat the verb rather than saying yes: 是 or 不是, 有 or 没有."
          },
          "examples": [
           {
            "text": "今天是星期一吗？",
-           "reading": "jīntiān shì xīngqīyī ma?",
+           "reading": "Jīntiān shì xīngqīyī ma?",
            "translation": {
             "en": "Is today Monday?"
            }
           },
           {
            "text": "是。",
-           "reading": "shì.",
+           "reading": "Shì.",
            "translation": {
             "en": "Yes (it is)."
            }
           },
           {
            "text": "你好吗？",
-           "reading": "nǐ hǎo ma?",
+           "reading": "Nǐ hǎo ma?",
            "translation": {
             "en": "How are you?"
            }
@@ -2056,14 +2088,14 @@
           },
           {
            "text": "不好。",
-           "reading": "bù hǎo.",
+           "reading": "Bù hǎo.",
            "translation": {
             "en": "Not good."
            }
           },
           {
            "text": "没有。",
-           "reading": "méiyǒu.",
+           "reading": "Méiyǒu.",
            "translation": {
             "en": "There is none. / I don't have any."
            }
@@ -2104,35 +2136,35 @@
          "examples": [
           {
            "text": "你好！今天几号？",
-           "reading": "nǐ hǎo! jīntiān jǐ hào?",
+           "reading": "Nǐ hǎo! Jīntiān jǐ hào?",
            "translation": {
             "en": "Hello! What is the date today?"
            }
           },
           {
            "text": "今天十二月十四号。",
-           "reading": "jīntiān shí'èryuè shísì hào.",
+           "reading": "Jīntiān shí'èryuè shísì hào.",
            "translation": {
             "en": "Today is 14 December."
            }
           },
           {
            "text": "今天是星期一吗？",
-           "reading": "jīntiān shì xīngqīyī ma?",
+           "reading": "Jīntiān shì xīngqīyī ma?",
            "translation": {
             "en": "Is today Monday?"
            }
           },
           {
            "text": "是，今天星期一。",
-           "reading": "shì, jīntiān xīngqīyī.",
+           "reading": "Shì, jīntiān xīngqīyī.",
            "translation": {
             "en": "Yes, today is Monday."
            }
           },
           {
            "text": "明天是星期二。",
-           "reading": "míngtiān shì xīngqī'èr.",
+           "reading": "Míngtiān shì xīngqī'èr.",
            "translation": {
             "en": "Tomorrow is Tuesday."
            }
@@ -2150,7 +2182,7 @@
         "星期一",
         "吗"
        ],
-       "reading": "jīntiān shì xīngqīyī ma?",
+       "reading": "Jīntiān shì xīngqīyī ma?",
        "translation": {
         "en": "Is today Monday?"
        }
@@ -2162,32 +2194,33 @@
         "是",
         "星期一"
        ],
-       "reading": "jīntiān bú shì xīngqīyī.",
+       "reading": "Jīntiān bú shì xīngqīyī.",
        "translation": {
         "en": "Today is not Monday."
        }
       },
       {
        "tiles": [
-        "你",
-        "好",
+        "今天",
+        "是",
+        "十五号",
         "吗"
        ],
-       "reading": "nǐ hǎo ma?",
+       "reading": "Jīntiān shì shíwǔ hào ma?",
        "translation": {
-        "en": "How are you?"
+        "en": "Is today the 15th?"
        }
       },
       {
        "tiles": [
-        "他",
+        "我",
         "有",
         "两",
-        "个"
+        "天"
        ],
-       "reading": "tā yǒu liǎng ge",
+       "reading": "Wǒ yǒu liǎng tiān.",
        "translation": {
-        "en": "He has two."
+        "en": "I have two days."
        }
       },
       {
@@ -2197,21 +2230,21 @@
         "几",
         "号"
        ],
-       "reading": "míngtiān shì jǐ hào?",
+       "reading": "Míngtiān shì jǐ hào?",
        "translation": {
         "en": "What is the date tomorrow?"
        }
       },
       {
        "tiles": [
-        "我",
-        "今天",
+        "明天",
         "不",
-        "好"
+        "是",
+        "星期天"
        ],
-       "reading": "wǒ jīntiān bù hǎo.",
+       "reading": "Míngtiān bú shì xīngqītiān.",
        "translation": {
-        "en": "I'm not well today."
+        "en": "Tomorrow is not Sunday."
        }
       }
      ]

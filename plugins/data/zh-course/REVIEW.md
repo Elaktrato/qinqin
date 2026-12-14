@@ -72,7 +72,7 @@ records the rulings.
 
 The owner asked for a start section that begins before the characters: choose simplified or traditional, choose
 pinyin or bopomofo (with what each is and where it is used), then numbers to ten and counting, dates and time, a first
-look at measure words and simple sentences. It is nine units of explanation pages, quick checks, sentences to build and
+look at measure words and simple sentences. It is ten units of explanation pages, quick checks, sentences to build and
 41 characters moved forward from ≈ HSK 1 (each character is still introduced once; the server still fills every
 ≈ HSK 1 unit with 20 words, checked with the bundled data).
 
@@ -86,8 +86,13 @@ look at measure words and simple sentences. It is nine units of explanation page
    centre) and `zh-teacher-5` (Taipei, zhuyin and traditional characters at a Mandarin Training Center). Their clear
    errors were fixed: the half-third-tone example (很好吃 is hén hǎochī), traditional conversion to Taiwan's standard
    forms (吃, not 喫), 雨 ㄩˇ in the bopomofo chart, aspiration (b/p, d/t …) added, 吗 a particle, two checks whose
-   wrong answer was also right, and several overstatements. Their other suggestions went to the owner
-   (kept with the owner).
+   wrong answer was also right, and several overstatements. Their other suggestions went to the owner, who chose
+   the content and order fixes: pinyin spelling right after the syllable page (the tones are now a unit of their
+   own), strokes before numbers again, 二 and 两 with the measure words, no 你家有… before 你 and 家 are taught,
+   你好吗 explained as a textbook greeting, natural build sentences, TOCFL, Taiwanese and Hakka, Taiwan's 几个人,
+   the neutral tone's pitch, the medial in the syllable model, the strokes of 中 and 上, capitalised pinyin sentences
+   and 二 as the ㄦ example. App work (Taiwan readings, a zh-TW voice, bopomofo tone keys, a no-voice notice) and
+   more pronunciation drills are left for later.
 
 Not done, by design: grammar lessons stay in ≈ HSK 1 (a section uses one grammar level fully); the closing dialogue is
 an explanation page (start units have no reading texts). Bopomofo is converted from mainland pinyin, so 期 shows ㄑㄧ
