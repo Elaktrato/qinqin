@@ -93,7 +93,7 @@
 	"admin.backup.restore.empty": "Empty the data volume.",
 	"admin.backup.restore.extract": "Extract the archive into it: tar xzf {file} -C /data.",
 	"admin.backup.restore.intro": "Restoring is done offline, not from this page:",
-	"admin.backup.restore.start": "Start the same QINQIN_SECRET and the same or a newer image.",
+	"admin.backup.restore.start": "Start with the same QINQIN_SECRET and the same or a newer image.",
 	"admin.backup.restore.stop": "Stop the container.",
 	"admin.backup.restore.title": "Restoring a server backup",
 	"admin.backup.schedule": "For a schedule use <code>qinqin backup --out {file}</code> from cron. Details in the wiki, page Backup, recovery and the command line.",

@@ -157,6 +157,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   locale (the e2e suite's Japanese browser) it saved English for the next start, which then opened in English. A change
   of the browser's languages now applies from the next page load.
 
+- **A restored server is healthy again (v1.0 checks, #425).** A server backup does not hold `/data/fonts`, so after a
+  restore the bundled reading fonts (Atkinson Hyperlegible, OpenDyslexic) lacked their files and the health check
+  reported two problems. The first start after a restore now writes them back from the image. Personal and server
+  backups also name the release that wrote them (`appVersion`; it said 0.3.0), the sign-in page no longer shows a
+  passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
+  commands to restore a server backup into the compose volume and to decrypt an off-site backup
+  ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+
 ## Dependencies
 
 Every dependency at its newest version on 2026-12-11 (record: `docs/superpowers/plans/2026-12-11-deps-upgrade.md`);

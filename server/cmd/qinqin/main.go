@@ -36,6 +36,7 @@ import (
 	"syscall"
 	"time"
 
+	"qinqin/internal/backup"
 	"qinqin/internal/config"
 	"qinqin/internal/db"
 	"qinqin/internal/lang"
@@ -53,6 +54,7 @@ var errUsage = errors.New("usage error")
 
 func main() {
 	setPrivateUmask()
+	backup.AppVersion = version // every backup manifest (personal, server, off-site) names the release that wrote it
 	args := os.Args[1:]
 	cmd := "serve"
 	if len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' {
