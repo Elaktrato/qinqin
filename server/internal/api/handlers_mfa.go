@@ -307,6 +307,10 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Enabled  bool   `json:"enabled"`
 		Password string `json:"password"`
+		// Code: turning the method off asks for the second step it is
+		// (ownSecondStep: a code mailed by /api/account/confirm/code), not
+		// the password alone (#424).
+		Code string `json:"code"`
 	}
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -331,6 +335,9 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if p.Restriction() == "" && !s.verifyOwnPassword(w, r, p.User.ID, req.Password) {
+		return
+	}
+	if !req.Enabled && p.Restriction() == "" && !s.ownSecondStep(w, r, p.User, req.Code) {
 		return
 	}
 	if req.Enabled && p.Level == auth.LevelEnroll {
@@ -358,9 +365,39 @@ func (s *authAPI) setEmailMethod(ctx context.Context, userID int64, on bool) err
 // startEmailMethodConfirm mails a code to the (verified) address of an
 // enrolment session; a repeated call resends within the send limits.
 func (s *authAPI) startEmailMethodConfirm(w http.ResponseWriter, r *http.Request, u model.User) {
-	ch, err := auth.LoadUserChallenge(r.Context(), s.db, u.ID, auth.ChallengeMFAEnable)
+	s.mailUserCode(w, r, u, auth.ChallengeMFAEnable, mail.KindVerifyEmail)
+}
+
+// handleConfirmCode serves POST /api/account/confirm/code (#424): for an
+// account whose sign-in asks for an emailed code, it mails the code that
+// confirms a sensitive change (ownSecondStep) in place of an authenticator's.
+// 409 no_email_step for any other account; a repeated call resends within the
+// send limits.
+func (s *authAPI) handleConfirmCode(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
+	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	emailed, err := s.emailSecondStep(r.Context(), p.User, st)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if !emailed {
+		writeError(w, http.StatusConflict, "no_email_step", "This account does not confirm changes with an emailed code.")
+		return
+	}
+	s.mailUserCode(w, r, p.User, auth.ChallengeReauth, mail.KindMFACode)
+}
+
+// mailUserCode mails a fresh code of the user's challenge of this kind (made
+// when there is none) to their verified address and answers 202.
+func (s *authAPI) mailUserCode(w http.ResponseWriter, r *http.Request, u model.User, kind string, mailKind mail.Kind) {
+	ch, err := auth.LoadUserChallenge(r.Context(), s.db, u.ID, kind)
 	if errors.Is(err, auth.ErrChallengeInvalid) {
-		_, ch, err = auth.NewChallenge(r.Context(), s.db, auth.ChallengeMFAEnable, &u.ID, "", "")
+		_, ch, err = auth.NewChallenge(r.Context(), s.db, kind, &u.ID, "", "")
 	}
 	if err != nil {
 		writeInternal(w, r)
@@ -374,7 +411,7 @@ func (s *authAPI) startEmailMethodConfirm(w http.ResponseWriter, r *http.Request
 	case err != nil:
 		writeInternal(w, r)
 	default:
-		s.mailCode(u.ID, mail.KindVerifyEmail, *u.Email, code, r.Header.Get("Accept-Language"))
+		s.mailCode(u.ID, mailKind, *u.Email, code, r.Header.Get("Accept-Language"))
 		writeJSON(w, http.StatusAccepted, map[string]any{"confirm": true, "resendAfter": int(auth.ResendEvery.Seconds())})
 	}
 }

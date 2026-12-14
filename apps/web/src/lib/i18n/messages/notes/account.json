@@ -1,6 +1,8 @@
 {
 	"account.backup.replaces": "{counts} is a comma-separated list such as \"3 workspaces, 120 cards\" or the word account.backup.nothing.",
 	"account.backup.unresolvedWord": "A word the backup names that this server lacks, with what refers to it (e.g. \"2 cards and 1 edit\").",
+	"account.confirmCode.label": "Label of the code field when a sensitive account change (an access token, a passkey, deleting the account) is confirmed with a code mailed for it, because the account signs in with an emailed code (#424).",
+	"account.confirmCode.send": "Button under that field: mails the code.",
 	"account.data.backupTitle": "Section heading on Settings → Account → Your data (#366 YourData board): downloading everything as one file.",
 	"account.data.nothingChanged": "{problem} is a full sentence explaining why the restore failed.",
 	"account.data.skipped.books": "Shown after a personal restore when the group denies uploadTexts: the library's books from the backup (with their bookmarks and highlights) were left out.",

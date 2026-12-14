@@ -265,9 +265,9 @@ func (s *authAPI) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	refund()
-	// An authenticator's code, or a recovery code when the second step is a
-	// passkey (#156).
-	if !s.ownSecondStep(w, r, u.ID, req.Code) {
+	// An authenticator's code, a recovery code when the second step is a
+	// passkey (#156), or an emailed code when it is email (#424).
+	if !s.ownSecondStep(w, r, *u, req.Code) {
 		return
 	}
 	s.deleteOwnAccount(w, r, u)

@@ -1144,6 +1144,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/account/confirm/code",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/account/default-decks/done",
 		"access": "user"
 	},

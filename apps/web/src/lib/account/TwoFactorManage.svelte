@@ -11,6 +11,7 @@
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	import { Button, Field, Row, Section } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
+	import OwnCodeField from './OwnCodeField.svelte';
 	const app = useApp();
 
 	// Settings → Account → Two-step sign-in: the two-factor state and its changes. The server's options load here
@@ -60,7 +61,7 @@
 		try {
 			if (action === 'disable') await totpDisable(proof);
 			else if (action === 'regen') fresh = (await newRecoveryCodes(proof)).recoveryCodes;
-			else if (action === 'emailOff') await setEmailMethod(false, password);
+			else if (action === 'emailOff') await setEmailMethod(false, password, code.trim() || undefined);
 			action = 'none';
 			await app.auth.loadMe();
 		} catch (err) {
@@ -68,7 +69,7 @@
 			error =
 				body?.error === 'wrong_password'
 					? t('account.mfa.wrongPassword')
-					: body?.error === 'code_invalid'
+					: body?.error === 'code_invalid' || body?.error === 'code_required'
 						? t('account.mfa.codeWrong')
 						: errorText(err, t('account.mfa.failed'));
 		} finally {
@@ -110,6 +111,10 @@
 					required
 				/>
 				<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(null, c)} />
+			{:else}
+				<!-- The second step turning email off asks for (#424): an authenticator or recovery code, or a code
+				     mailed for this when email is the only one. -->
+				<OwnCodeField disabled={busy} bind:value={code} />
 			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<div class="actions">

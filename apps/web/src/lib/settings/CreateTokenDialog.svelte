@@ -11,6 +11,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { createToken } from '#lib/api/tokens.ts';
+	import OwnCodeField from '#lib/account/OwnCodeField.svelte';
 	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
 	import {
 		DEFAULT_LIFETIME,
@@ -26,11 +27,14 @@
 	// lives in this component's state only; closing drops it (it is never
 	// put in localStorage, the outbox or a cache).
 	// needsCode: the user has an authenticator, so the server also asks for a
-	// current code (or a recovery code) before it mints a token (#325).
+	// current code (or a recovery code) before it mints a token (#325);
+	// emailCode: the account signs in with an emailed code, so it asks for one
+	// mailed for this token (#424).
 	let {
 		workspaces,
 		lifetime = DEFAULT_LIFETIME,
 		needsCode = false,
+		emailCode = false,
 		oncreated,
 		onclose
 	}: {
@@ -38,6 +42,7 @@
 		/** The server's default and longest token lifetime (#328). */
 		lifetime?: TokenLifetime;
 		needsCode?: boolean;
+		emailCode?: boolean;
 		oncreated: (t: TokenDto) => void;
 		onclose: () => void;
 	} = $props();
@@ -93,7 +98,7 @@
 				expiresInDays: Number(days),
 				...(passkeyConfirmation
 					? { passkeyConfirmation }
-					: { currentPassword: password, ...(needsCode ? { code: code.trim() } : {}) })
+					: { currentPassword: password, ...(needsCode || emailCode ? { code: code.trim() } : {}) })
 			});
 			password = '';
 			code = '';
@@ -102,7 +107,7 @@
 		} catch (err) {
 			error = errorText(err, t('settings.tokens.create.error'));
 			busy = false;
-			const wrongCode = apiErrorBody(err)?.error === 'code_invalid';
+			const wrongCode = ['code_invalid', 'code_required'].includes(apiErrorBody(err)?.error ?? '');
 			if (wrongCode) code = '';
 			await tick();
 			(wrongCode && codeInput ? codeInput : passwordInput)?.focus();
@@ -204,6 +209,8 @@
 					bind:element={codeInput}
 					bind:value={code}
 				/>
+			{:else if emailCode}
+				<OwnCodeField kind="email" disabled={busy} bind:element={codeInput} bind:value={code} />
 			{/if}
 			<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(null, c)} />
 			{#if error}<p class="error" role="alert">{error}</p>{/if}

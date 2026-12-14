@@ -1869,6 +1869,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/account/confirm/code",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/account/default-decks/done",
 			"access": "user",
 			"token": null,

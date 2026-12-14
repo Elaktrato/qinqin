@@ -23,6 +23,7 @@ const (
 	ChallengeEmailLogin  = "email_login"  // passwordless sign-in by emailed code
 	ChallengeEmailVerify = "email_verify" // confirming a self-entered address
 	ChallengeMFAEnable   = "mfa_enable"   // proving the mailbox before the email method turns on
+	ChallengeReauth      = "reauth"       // re-confirming a sensitive change when the second step is email (#424)
 )
 
 // Challenge limits (smtp-mfa spec section 6).

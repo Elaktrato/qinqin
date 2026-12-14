@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #424 — confirming changes with an emailed code (contract 171)
+
+- **`POST /api/account/confirm/code`** (new, user session, no token): for an account whose sign-in asks for an emailed
+  code (no authenticator, no passkey; the email method on, or two-step sign-in enforced, with an address mail can
+  reach) it mails a code and answers 202 `{confirm, resendAfter}`; 409 `no_email_step` for any other account. A
+  repeat resends within the send limits.
+- **The own-account changes that ask for the second step** (`ownProof` with a code: an access token, adding a passkey
+  or an authenticator, removing a passkey, recovery codes, linking a provider, changing the email address, deleting
+  the account) ask such an account for that code as `code` (a recovery code works too): without it 403
+  `code_required` (new in `auth/errors.json`), a wrong one 403 `code_invalid`. **`POST /api/account/mfa/email`
+  `{enabled: false}`** takes `code` too and asks for the account's second step, whatever it is.
+- **`GET /api/auth/me`** gains `emailStep` (`auth/me.json`, `auth/avatar.json`): whether the forms ask for a mailed code.
+- **`POST /api/account/email/verify`** spends the per-user code budget: 429 after too many wrong codes.
+
 ## #554 — links to the video (contract 170)
 
 - **`reader/sentence-sources.json` `link`**: a source with a `time` (a line saved on the video page) links to the video

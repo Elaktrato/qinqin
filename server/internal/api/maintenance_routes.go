@@ -198,6 +198,7 @@ var maintenanceClasses = map[string]maintClass{
 	"DELETE /api/account/mfa/totp":                                 mWrite,
 	"POST /api/account/mfa/recovery-codes":                         mWrite,
 	"POST /api/account/mfa/email":                                  mWrite,
+	"POST /api/account/confirm/code":                               mWrite,
 	"POST /api/account/mfa/email/confirm":                          mWrite,
 	"GET /api/auth/me":                                             mRead,
 	"POST /api/account/export":                                     mWrite,

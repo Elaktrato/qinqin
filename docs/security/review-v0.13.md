@@ -7,8 +7,8 @@ cookie and CSRF (#377), the email change (#378), PDFs (#469), photos (#467), vid
 home-screen widget (#468), the Android 17 local-network permission (#459). Each finding was confirmed with a test that
 failed, then checked again by hand. The items #330 left open were checked again.
 
-**Result:** no high findings; 5 medium and 6 low. 9 are fixed, each with the reproducer kept as a regression test;
-2 are open (below).
+**Result:** no high findings; 5 medium and 6 low. 10 are fixed, each with the reproducer kept as a regression test;
+1 low is open (below).
 
 ## Fixed
 
@@ -17,6 +17,7 @@ failed, then checked again by hand. The items #330 left open were checked again.
 | Medium | A journal share to a group stayed readable after its author left the group, also for members who joined later and for text written after leaving | A group target counts only while the author is an active member (`journalshare.liveTargetSQL`), in access, the shared list, the audience and reports | `journalshare/reach_test.go`, `api/journal_share_reach_test.go` |
 | Medium | `POST /api/library/import` checked the books quota against the upload only: an epub's chapters, or a fetched page, were stored past it (the gap #330 closed on `/api/library/upload`) | The stored chapters are counted, as on the upload route | `api/textimport_quota_test.go` |
 | Medium | The code that confirms an email address had no per-user budget, and a resend started fresh attempts: the six digits could be guessed in rounds, marking an address the caller cannot read as theirs | The code budget of the sign-in second step | `api/email_verify_budget_test.go` |
+| Medium | An account whose only second step is an emailed code confirmed adding a passkey or an authenticator, an access token, deleting the account and turning the emailed step off with the password alone (the v0.10.0 notes named only the last) | Those changes ask such an account for a code mailed for the change (`POST /api/account/confirm/code`, migration 124), or a recovery code; turning emailed codes off asks for the second step whatever it is | `api/email_step_reauth_test.go` |
 | Medium | Every personal restore kept a full safety export, all of those younger than 7 days, outside every quota: restoring one's own export again and again filled the disk | The newest three are kept, however old | `backup/safety_bounded_test.go`, `backup/fixes_test.go` |
 | Low | Unfriending did not end the pair's direct journal shares | `DELETE /api/friends/{id}` removes them (`journalshare.DropPeople`) | `api/journal_share_reach_test.go` |
 | Low | Journal photos and text recognition capped pixels only: a small 16-bit PNG decoded to about 600 MB | The decoded-bytes cap of profile pictures, now shared (`imaging.MaxDecodedBytes`) | `journal/decode_cap_test.go` |
@@ -26,11 +27,8 @@ failed, then checked again by hand. The items #330 left open were checked again.
 
 ## Open
 
-Tracked in private security advisories until they are fixed (SECURITY.md):
+Tracked in a private security advisory until it is fixed (SECURITY.md):
 
-- **Medium:** re-confirming sensitive account actions for accounts whose only second step is the emailed code. This
-  widens the known issue of the v0.10.0 notes (turning the emailed step off asks only for the password); the fix is a
-  mailed confirmation code.
 - **Low:** an Android intent that another app on the phone can send; it leaks nothing. Needs a change tried on a
   device.
 

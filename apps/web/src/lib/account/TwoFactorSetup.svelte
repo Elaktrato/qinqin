@@ -16,6 +16,8 @@
 	import QrCode from './QrCode.svelte';
 	import RecoveryCodes from './RecoveryCodes.svelte';
 	import { useApp } from '#lib/context/context.ts';
+	import OwnCodeField from './OwnCodeField.svelte';
+	import { ownCodeKind } from './ownCode';
 	const app = useApp();
 
 	// One component for the forced enrolment page and for Settings, Account.
@@ -51,6 +53,8 @@
 	const attrs = otpAttrs('totp');
 	const emailReady = $derived(app.auth.user?.email && app.auth.user.emailVerified);
 	const askRecovery = $derived((app.auth.user?.mfa?.passkeys ?? 0) > 0 && !app.auth.user?.mfa?.totp);
+	// An account that signs in with an emailed code confirms with one mailed for the setup (#424).
+	const emailCode = $derived(!forced && ownCodeKind(app.auth.user) === 'email');
 
 	async function go(next: Step) {
 		step = next;
@@ -73,7 +77,7 @@
 		error = '';
 		const proof = passkeyConfirmation
 			? { passkeyConfirmation }
-			: { password, ...(askRecovery ? { code: recoveryCode.trim() } : {}) };
+			: { password, ...(askRecovery || emailCode ? { code: recoveryCode.trim() } : {}) };
 		try {
 			setup = await totpSetup(forced ? {} : proof);
 			password = recoveryCode = '';
@@ -197,6 +201,8 @@
 			/>
 			{#if askRecovery}
 				<Field label={t('account.otp.recoveryCode')} name="code" autocomplete="off" bind:value={recoveryCode} />
+			{:else if emailCode}
+				<OwnCodeField kind="email" disabled={busy} bind:value={recoveryCode} />
 				<PasskeyConfirm disabled={busy} onconfirmed={(c) => startTotp(null, c)} />
 			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}

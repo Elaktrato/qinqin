@@ -23,6 +23,8 @@
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from './passwordRules';
 	import PasswordRules from './PasswordRules.svelte';
 	import { getAuthOptions } from '#lib/api/account.ts';
+	import OwnCodeField from './OwnCodeField.svelte';
+	import { ownCodeKind } from './ownCode';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	const app = useApp();
 
@@ -53,6 +55,8 @@
 	const rows = $derived(data ? linkedRows(data, new Date()) : []);
 	const hasPassword = $derived(data?.hasPassword ?? true);
 	const askCode = $derived(needsSecondStep(app.auth.user?.mfa));
+	// An account that signs in with an emailed code confirms with one mailed for the change (#424).
+	const emailCode = $derived(!askCode && ownCodeKind(app.auth.user) === 'email');
 	const linked = $derived(data?.links.filter((l) => data?.providers.some((p) => p.slug === l.slug)) ?? []);
 	// The first password follows the instance's password policy (#316).
 	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
@@ -158,7 +162,7 @@
 	}
 
 	function proof(passkeyConfirmation?: string): ProviderProof {
-		const c = askCode && code.trim() ? { code: code.trim() } : {};
+		const c = (askCode || emailCode) && code.trim() ? { code: code.trim() } : {};
 		if (passkeyConfirmation) return { passkeyConfirmation };
 		if (confirmation) return { providerConfirmation: confirmation, ...c };
 		return { password, ...c };
@@ -297,6 +301,8 @@
 								autocomplete="one-time-code"
 								bind:value={code}
 							/>
+						{:else if emailCode}
+							<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 						{/if}
 					{:else if hasPassword}
 						<Field
@@ -312,6 +318,8 @@
 								autocomplete="one-time-code"
 								bind:value={code}
 							/>
+						{:else if emailCode}
+							<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 						{/if}
 						<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(new SubmitEvent('submit'), c)} />
 					{:else}

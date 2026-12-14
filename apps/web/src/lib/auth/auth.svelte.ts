@@ -44,6 +44,11 @@ export interface User {
 	needsCurrentPassword?: boolean;
 	/** Only `me`: which second factors the account has. */
 	mfa?: { totp: boolean; email: boolean; recoveryCodesLeft: number; passkeys?: number };
+	/**
+	 * Only `me`: the account's sign-in asks for an emailed code, so a sensitive change is confirmed with one too
+	 * (#424, lib/account/ownCode.ts).
+	 */
+	emailStep?: boolean;
 	/** Only `me`: the interface language setting ('' = follow the browser; absent on older servers). */
 	interfaceLanguage?: string;
 	/** Only `me`: the profile picture's path, or null (docs/contracts/auth/avatar.json). */

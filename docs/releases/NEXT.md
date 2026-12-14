@@ -169,6 +169,11 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
 
 - **Found by the second independent security review (#424) and fixed**, each with a test that failed first; the report
   is [`docs/security/review-v0.13.md`](../security/review-v0.13.md):
+  - *Medium:* with emailed codes as the only second step, adding a passkey or an authenticator app, a new access
+    token, linking an account, changing the email address, deleting the account and turning emailed codes off ask for
+    a code mailed for that change (**Email me a code** under the field), not the password alone. This closes the
+    v0.10.0 known issue about turning emailed codes off. For client authors: `POST /api/account/confirm/code`,
+    `emailStep` on `/api/auth/me`, the error `code_required` (contract 171, migration 124).
   - *Medium:* a journal entry shared with a group stops reaching that group when its author leaves it.
   - *Medium:* importing a text (an epub or a web page) counts what is stored towards the books quota.
   - *Medium:* the code that confirms an email address has the same attempt limit as the sign-in code.
