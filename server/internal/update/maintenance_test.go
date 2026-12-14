@@ -2,6 +2,7 @@ package update
 
 import (
 	"context"
+	"errors"
 	"testing"
 	"time"
 
@@ -199,5 +200,28 @@ func TestUpdateMaintenanceForcedAtTheSettle(t *testing.T) {
 	got, _ := getAttempt(ctx, db, a.ID)
 	if st, _ := sw.State(ctx); st.Active || got.Maintenance != MaintEnded {
 		t.Errorf("after the variable is gone: %+v, attempt %q", st, got.Maintenance)
+	}
+}
+
+// The settle's write checks ownership in its own transaction: an
+// administrator who takes maintenance over after the settle read it keeps it.
+func TestUpdateMaintenanceSettleChecksOwnershipAtTheWrite(t *testing.T) {
+	ctx := context.Background()
+	db := dbtest.Open(t)
+	sw := &maintenance.Switch{DB: db, Now: func() time.Time { return t0 }}
+	a, _ := RecordAttempt(ctx, db, newAttempt(0))
+	if err := StartMaintenance(ctx, db, sw, 0, a, t0); err != nil {
+		t.Fatal(err)
+	}
+	// What the settle's write sees once "Moving house" replaced the update's message.
+	if _, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{Active: true, Message: "Moving house"}); err != nil {
+		t.Fatal(err)
+	}
+	owned := func(cur maintenance.State) bool { return cur.Active && ownedBy(cur, "0.10.0", t0) }
+	if _, err := sw.Set(ctx, UpdateActor, maintenance.Change{OnlyIf: owned}); !errors.Is(err, maintenance.ErrChanged) {
+		t.Fatalf("ending another's maintenance = %v, want ErrChanged", err)
+	}
+	if st, _ := sw.State(ctx); !st.Active || st.Message != "Moving house" {
+		t.Errorf("state %+v", st)
 	}
 }

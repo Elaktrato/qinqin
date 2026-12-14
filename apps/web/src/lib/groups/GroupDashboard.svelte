@@ -79,16 +79,21 @@
 				]}
 			/>
 		</div>
-		<p data-testid="group-dashboard-total">{usageTotal(answer.usage, metric)}</p>
-		<ol class="chart" style:--days={bars.length} aria-label={GROUP_METRIC_LABELS[metric]}>
-			{#each bars as b (b.day)}
-				<li title={b.label}>
-					<span class="bar" class:some={b.value > 0} style:height="{Math.max(b.height * 100, 1)}%"></span>
-					<span class="visually-hidden">{b.label}</span>
-				</li>
-			{/each}
-		</ol>
-		<p class="hint">{t('admin.dashboard.utcNote')}</p>
+		{#if answer.usage.length === 0}
+			<!-- Too few members: the totals would be one or two people's days (docs/contracts/dashboard/). -->
+			<p class="hint" data-testid="group-dashboard-too-few">{t('groups.dashboard.tooFew')}</p>
+		{:else}
+			<p data-testid="group-dashboard-total">{usageTotal(answer.usage, metric)}</p>
+			<ol class="chart" style:--days={bars.length} aria-label={GROUP_METRIC_LABELS[metric]}>
+				{#each bars as b (b.day)}
+					<li title={b.label}>
+						<span class="bar" class:some={b.value > 0} style:height="{Math.max(b.height * 100, 1)}%"></span>
+						<span class="visually-hidden">{b.label}</span>
+					</li>
+				{/each}
+			</ol>
+			<p class="hint">{t('groups.dashboard.closedDays')} {t('admin.dashboard.utcNote')}</p>
+		{/if}
 		{#if answer.dictionaryBytes > 0}<p class="hint">
 				{t('groups.dashboard.dictionaries', { size: formatSize(answer.dictionaryBytes) })}
 			</p>{/if}

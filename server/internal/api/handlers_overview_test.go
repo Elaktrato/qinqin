@@ -197,18 +197,6 @@ func TestGroupAdminSeesOnlyActiveMembersActivity(t *testing.T) {
 // admins, never a name, a member's own number or content.
 func TestGroupDashboardHasTotalsOnly(t *testing.T) {
 	e := newOverviewEnv(t)
-	// ben joined two hours ago and studied an hour ago; a review from before
-	// they joined never counts (comparing the chart around a join would show
-	// one person's days).
-	if _, err := e.db.Exec(`UPDATE group_members SET joined_at = ? WHERE user_id = ?`,
-		time.Now().UTC().Add(-2*time.Hour).Format(time.RFC3339), e.benID); err != nil {
-		t.Fatal(err)
-	}
-	before := time.Now().UTC().Add(-3 * time.Hour).Format(time.RFC3339)
-	if _, err := e.db.Exec(`INSERT INTO study_events (id, user_id, workspace_id, device, ts, type, payload, updated_at) VALUES ('ovbefore', ?, 1, 'd', ?, 'review', '{"grade":3}', ?)`,
-		e.benID, before, before); err != nil {
-		t.Fatal(err)
-	}
 	e.want("POST", "/api/groups/"+e.group+"/members", e.ann, map[string]any{"username": "cat"}, 201)
 	got := e.want("GET", "/api/groups/"+e.group+"/dashboard?days=30", e.ann, nil, 200)
 	for _, leak := range []string{overviewMarker, "ben", "ann", "cat", "root", `"username"`, `"id"`} {
@@ -229,54 +217,121 @@ func TestGroupDashboardHasTotalsOnly(t *testing.T) {
 	}
 	var raw map[string]json.RawMessage
 	json.Unmarshal([]byte(got), &raw)
-	var usage []json.RawMessage
-	json.Unmarshal(raw["usage"], &usage)
 	for part, keys := range map[string][]string{"answer": overviewKeys(t, json.RawMessage(got)), "members": overviewKeys(t, raw["members"]),
-		"queues": overviewKeys(t, raw["queues"]), "usageDay": overviewKeys(t, usage[0])} {
+		"queues": overviewKeys(t, raw["queues"])} {
 		if !slices.Equal(keys, c.Fields[part]) {
 			t.Errorf("%s keys %v, contract %v", part, keys, c.Fields[part])
 		}
 	}
-	var a struct {
-		Days    int `json:"days"`
-		Members struct {
-			Total, GroupAdmins, Pending, Active7, Active30 int
-		} `json:"members"`
-		Usage []struct {
-			Day                  string
-			ActiveUsers, Reviews int
-		} `json:"usage"`
-		Queues struct {
-			OpenReports, PendingCorrections int
-		} `json:"queues"`
-		DictionaryBytes int64 `json:"dictionaryBytes"`
-	}
-	if err := json.Unmarshal([]byte(got), &a); err != nil {
-		t.Fatal(err)
-	}
+	a := groupDashboard(t, got)
 	m := a.Members
-	if a.Days != 30 || len(a.Usage) != 30 || m.Total != 2 || m.GroupAdmins != 1 || m.Pending != 1 || m.Active7 != 1 || m.Active30 != 1 {
+	// Two counted members: too few for the usage chart (dashboard.MinUsageMembers).
+	if a.Days != 30 || len(a.Usage) != 0 || m.Total != 2 || m.GroupAdmins != 1 || m.Pending != 1 || m.Active7 != 1 || m.Active30 != 1 {
 		t.Fatalf("answer %s", got)
-	}
-	reviews, active := 0, 0
-	for _, d := range a.Usage {
-		reviews += d.Reviews
-		active += d.ActiveUsers
-	}
-	if reviews != 2 || active < 1 || active > 2 {
-		t.Errorf("usage %+v", a.Usage)
 	}
 	e.want("GET", "/api/groups/"+e.group+"/dashboard?days=7", e.ann, nil, 400)
 	e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ben, nil, 403)
 	e.want("GET", "/api/groups/"+e.group+"/dashboard", e.cat, nil, 404)
 	e.want("GET", "/api/groups/"+e.group+"/dashboard", e.root, nil, 404)
-	// ben's account disabled: his numbers leave the totals.
+	// ben's account disabled: they leave the totals.
 	if _, err := e.db.Exec(`UPDATE users SET disabled_at = ? WHERE id = ?`, time.Now().UTC().Format(time.RFC3339), e.benID); err != nil {
 		t.Fatal(err)
 	}
 	got = e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)
-	if !strings.Contains(got, `"total":1`) || !strings.Contains(got, `"active7":0`) || strings.Contains(got, `"reviews":2`) {
+	if !strings.Contains(got, `"total":1`) || !strings.Contains(got, `"active7":0`) {
 		t.Errorf("after disabling ben: %s", got)
+	}
+}
+
+type groupDashboardBody struct {
+	Days    int `json:"days"`
+	Members struct {
+		Total, GroupAdmins, Pending, Active7, Active30 int
+	} `json:"members"`
+	Usage []struct {
+		Day                  string
+		ActiveUsers, Reviews int
+	} `json:"usage"`
+}
+
+func groupDashboard(t *testing.T, body string) groupDashboardBody {
+	t.Helper()
+	var a groupDashboardBody
+	if err := json.Unmarshal([]byte(body), &a); err != nil {
+		t.Fatal(err)
+	}
+	return a
+}
+
+// The usage chart (#382 review): closed days only, a member's study only
+// from when they joined, days kept once worked out so a member leaving
+// changes no past day, and only for groups of at least MinUsageMembers.
+func TestGroupDashboardUsageShowsNoOnePersonsDays(t *testing.T) {
+	e := newOverviewEnv(t)
+	var ids []int64
+	for _, name := range []string{"dan", "eve", "fay"} {
+		registerUser(t, e.url, name, e.root)
+		ids = append(ids, userID(t, e.db, name))
+		e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(ids[len(ids)-1]), e.root, map[string]any{"role": "member"}, 201)
+	}
+	now := time.Now().UTC()
+	yesterday := now.AddDate(0, 0, -1).Format("2006-01-02")
+	at := func(d time.Duration) string { return now.Add(d).Format(time.RFC3339) }
+	// Everyone joined three days ago; dan reviewed once yesterday and once
+	// four days ago (before joining), eve once yesterday, fay once today;
+	// ben's reviews move to the start of today (UTC days).
+	if _, err := e.db.Exec(`UPDATE group_members SET joined_at = ?`, at(-72*time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	review := func(id string, user int64, ts string) {
+		if _, err := e.db.Exec(`INSERT INTO study_events (id, user_id, workspace_id, device, ts, type, payload, updated_at) VALUES (?, ?, 1, 'd', ?, 'review', '{"grade":3}', ?)`,
+			id, user, ts, ts); err != nil {
+			t.Fatal(err)
+		}
+	}
+	review("d1", ids[0], yesterday+"T12:00:00Z")
+	review("d0", ids[0], at(-96*time.Hour))
+	review("e1", ids[1], yesterday+"T13:00:00Z")
+	today := now.Format("2006-01-02") + "T00:00:00Z"
+	review("f1", ids[2], today)
+	if _, err := e.db.Exec(`UPDATE study_events SET ts = ? WHERE user_id = ?`, today, e.benID); err != nil {
+		t.Fatal(err)
+	}
+	sum := func(a groupDashboardBody) (reviews int, day map[string]int) {
+		day = map[string]int{}
+		for _, u := range a.Usage {
+			reviews += u.Reviews
+			day[u.Day] = u.Reviews
+		}
+		return
+	}
+	got := e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)
+	var raw struct {
+		Usage []json.RawMessage `json:"usage"`
+	}
+	json.Unmarshal([]byte(got), &raw)
+	if len(raw.Usage) == 0 || !slices.Equal(overviewKeys(t, raw.Usage[0]), []string{"activeUsers", "day", "reviews"}) {
+		t.Errorf("usage day keys (contract dashboard/group.json usageDay): %s", got)
+	}
+	a := groupDashboard(t, got)
+	if len(a.Usage) != 30 || a.Usage[29].Day != yesterday {
+		t.Fatalf("usage ends %v, want 30 days ending yesterday", a.Usage[len(a.Usage)-1])
+	}
+	// ben's and fay's reviews today are not in a closed day; dan's
+	// from before they joined never counts.
+	if total, day := sum(a); total != 2 || day[yesterday] != 2 {
+		t.Errorf("usage before dan leaves: %d, %v", total, day)
+	}
+	// dan is removed: yesterday stays as it was kept.
+	e.want("DELETE", "/api/groups/"+e.group+"/members/"+itoa(ids[0]), e.ann, nil, 204)
+	a = groupDashboard(t, e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200))
+	if total, day := sum(a); total != 2 || day[yesterday] != 2 {
+		t.Errorf("usage after dan left: %d, %v", total, day)
+	}
+	// Three counted members are too few.
+	e.want("DELETE", "/api/groups/"+e.group+"/members/"+itoa(ids[1]), e.ann, nil, 204)
+	if a = groupDashboard(t, e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)); len(a.Usage) != 0 {
+		t.Errorf("usage of three members: %v", a.Usage)
 	}
 }
 

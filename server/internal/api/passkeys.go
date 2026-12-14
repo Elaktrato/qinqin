@@ -405,7 +405,22 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.
 		return false
 	}
 	if !emailed {
-		return true
+		// An account whose second step would be email while mail does not
+		// work cannot sign in (planSignIn's mail outage): its changes take
+		// a recovery code, never the password alone.
+		outage, err := s.emailStepWithoutMail(r.Context(), u, st)
+		if err != nil {
+			writeInternal(w, r)
+			return false
+		}
+		if !outage {
+			return true
+		}
+		if code == "" {
+			s.writeMailOutage(w)
+			return false
+		}
+		return s.ownRecoveryCode(w, r, userID, code)
 	}
 	if !emailedCodeShape.MatchString(code) {
 		if code == "" {
@@ -444,6 +459,21 @@ func (s *authAPI) emailSecondStep(ctx context.Context, u model.User, st auth.MFA
 		return false, err
 	}
 	return s.emailMethodUsable(ctx, u, set) && (st.Email || s.mfaEnforcedEffective(ctx, set)), nil
+}
+
+// emailStepWithoutMail reports whether u would have an emailed second step
+// if mail worked, and mail does not (planSignIn's dependent && !usable).
+func (s *authAPI) emailStepWithoutMail(ctx context.Context, u model.User, st auth.MFAState) (bool, error) {
+	if st.SecondStep() {
+		return false, nil
+	}
+	set, err := auth.LoadSettings(ctx, s.db)
+	if err != nil {
+		return false, err
+	}
+	addr := u.Email != nil && u.EmailVerified && set.EmailPolicy != "off"
+	dependent := st.Email || (set.MFAEnforced && addr)
+	return dependent && !s.emailMethodUsable(ctx, u, set), nil
 }
 
 // ownRecoveryCode spends one of the user's recovery codes; false: a response

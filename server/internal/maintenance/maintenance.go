@@ -37,6 +37,9 @@ var (
 	// ErrAlreadyOn: a Change with OnlyIfOff found maintenance on (set or
 	// forced) and changed nothing.
 	ErrAlreadyOn = errors.New("maintenance is already on")
+	// ErrChanged: a Change with OnlyIf found the stored maintenance no
+	// longer as the caller expected and changed nothing.
+	ErrChanged = errors.New("maintenance changed meanwhile")
 )
 
 // State is the maintenance mode as the server applies it.
@@ -92,6 +95,11 @@ type Change struct {
 	// transaction as the check (an update's own maintenance, #380): when it
 	// is on already, nothing changes and Set answers ErrAlreadyOn.
 	OnlyIfOff bool
+	// OnlyIf, when set, is asked about the stored state in the same
+	// transaction as the write: false changes nothing and Set answers
+	// ErrChanged (an update settles only the maintenance that is still its
+	// own, #380).
+	OnlyIf func(State) bool
 }
 
 // Actor is who changes it: an administrator's id, or a name for the command
@@ -188,6 +196,7 @@ func cleanMessage(m string) (string, error) {
 // Ending it while the environment forces it is ErrForced.
 func (s *Switch) Set(ctx context.Context, actor Actor, c Change) (State, error) {
 	now := s.now().UTC()
+	onlyIf := c.OnlyIf
 	if !c.Active {
 		if s.Forced != nil {
 			return State{}, ErrForced
@@ -220,6 +229,9 @@ func (s *Switch) Set(ctx context.Context, actor Actor, c Change) (State, error) 
 	}
 	if c.OnlyIfOff && (cur.Active || s.Forced != nil) {
 		return s.overlay(cur), ErrAlreadyOn
+	}
+	if onlyIf != nil && !onlyIf(cur) {
+		return s.overlay(cur), ErrChanged
 	}
 	var action string
 	switch {

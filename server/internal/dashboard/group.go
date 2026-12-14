@@ -51,13 +51,21 @@ type GroupData struct {
 	DictionaryBytes int64 // the group's own dictionaries (#318)
 }
 
-// ComputeGroup reads group's aggregates for the last days UTC days up to now
-// (today included), over its active members as they are now.
-func ComputeGroup(ctx context.Context, q dbx.Querier, group int64, now time.Time, days int) (GroupData, error) {
+// MinUsageMembers is the fewest counted members (the viewing admin
+// included) for which the usage chart shows: with fewer, the totals less the
+// admin's own numbers would be one or two people's days.
+const MinUsageMembers = 4
+
+// ComputeGroup reads group's aggregates over its active members as they are
+// now, and the usage of the last days closed UTC days (yesterday back; today
+// is not over and would change when someone leaves). A closed day is kept in
+// group_usage_days once worked out and never worked out again. Days is empty
+// while the group has fewer than MinUsageMembers counted members.
+func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time, days int) (GroupData, error) {
 	now = now.UTC()
-	nowS := now.Format(tsLayout)
-	first := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC).AddDate(0, 0, -(days - 1))
-	from := first.Format(tsLayout)
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	first := today.AddDate(0, 0, -days)
+	from, to := first.Format(tsLayout), today.Format(tsLayout)
 	var d GroupData
 
 	if err := q.QueryRowContext(ctx, `SELECT COALESCE(SUM(m.status = 'active'), 0), COALESCE(SUM(m.status = 'active' AND m.role = 'group_admin'), 0),
@@ -84,12 +92,53 @@ func ComputeGroup(ctx context.Context, q dbx.Querier, group int64, now time.Time
 		return d, fmt.Errorf("group dashboard: members: %w", err)
 	}
 
+	if err := q.QueryRowContext(ctx, `SELECT COALESCE(SUM(bytes), 0) FROM dictionaries WHERE owner_group_id = ? AND deleted_at IS NULL`, group).
+		Scan(&d.DictionaryBytes); err != nil {
+		return d, fmt.Errorf("group dashboard: dictionaries: %w", err)
+	}
+	d.Days = []GroupDay{}
+	if len(d.MemberIDs) < MinUsageMembers {
+		return d, nil
+	}
+	if err := usageDays(ctx, q, group, first, from, to, days, &d); err != nil {
+		return d, err
+	}
+	return d, nil
+}
+
+// usageDays fills d.Days from the kept closed days, working out and keeping
+// the ones not kept yet.
+func usageDays(ctx context.Context, q dbx.Execer, group int64, first time.Time, from, to string, days int, d *GroupData) error {
 	d.Days = make([]GroupDay, days)
 	index := make(map[string]int, days)
 	for i := range d.Days {
 		day := first.AddDate(0, 0, i).Format("2006-01-02")
 		d.Days[i].Day = day
 		index[day] = i
+	}
+	kept := make(map[string]GroupDay, days)
+	rows, err := q.QueryContext(ctx, `SELECT day, active_users, reviews FROM group_usage_days WHERE group_id = ? AND day >= ? AND day < ?`,
+		group, from[:10], to[:10])
+	if err != nil {
+		return fmt.Errorf("group dashboard: kept days: %w", err)
+	}
+	for rows.Next() {
+		var g GroupDay
+		if err := rows.Scan(&g.Day, &g.ActiveUsers, &g.Reviews); err != nil {
+			rows.Close()
+			return fmt.Errorf("group dashboard: kept days: %w", err)
+		}
+		kept[g.Day] = g
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return fmt.Errorf("group dashboard: kept days: %w", err)
+	}
+	if len(kept) == days {
+		for i := range d.Days {
+			d.Days[i] = kept[d.Days[i].Day]
+		}
+		return nil
 	}
 	// As the server dashboard: the members are the outer loop, each one
 	// range of idx_study_events_user_ts. A member's study counts only from
@@ -98,15 +147,20 @@ func ComputeGroup(ctx context.Context, q dbx.Querier, group int64, now time.Time
 	if err := eachDayArgs(ctx, q, `
 		SELECT substr(e.ts, 1, 10), COUNT(DISTINCT e.user_id), COALESCE(SUM(e.type = 'review' AND `+overview.NotReplacing+`), 0)
 		FROM group_members m JOIN users u ON u.id = m.user_id CROSS JOIN study_events e INDEXED BY idx_study_events_user_ts
-		WHERE m.group_id = ?3 AND m.status = 'active' AND u.disabled_at IS NULL AND e.user_id = m.user_id AND e.ts >= ?1 AND e.ts <= ?2
+		WHERE m.group_id = ?3 AND m.status = 'active' AND u.disabled_at IS NULL AND e.user_id = m.user_id AND e.ts >= ?1 AND e.ts < ?2
 			AND e.ts >= m.joined_at
-		GROUP BY 1`, []any{from, nowS, group}, index, func(i int, a, b int64) { d.Days[i].ActiveUsers, d.Days[i].Reviews = a, b }); err != nil {
-		return d, fmt.Errorf("group dashboard: study: %w", err)
+		GROUP BY 1`, []any{from, to, group}, index, func(i int, a, b int64) { d.Days[i].ActiveUsers, d.Days[i].Reviews = a, b }); err != nil {
+		return fmt.Errorf("group dashboard: study: %w", err)
 	}
-
-	if err := q.QueryRowContext(ctx, `SELECT COALESCE(SUM(bytes), 0) FROM dictionaries WHERE owner_group_id = ? AND deleted_at IS NULL`, group).
-		Scan(&d.DictionaryBytes); err != nil {
-		return d, fmt.Errorf("group dashboard: dictionaries: %w", err)
+	for i, g := range d.Days {
+		if k, ok := kept[g.Day]; ok {
+			d.Days[i] = k
+			continue
+		}
+		if _, err := q.ExecContext(ctx, `INSERT INTO group_usage_days (group_id, day, active_users, reviews) VALUES (?, ?, ?, ?)
+			ON CONFLICT DO NOTHING`, group, g.Day, g.ActiveUsers, g.Reviews); err != nil {
+			return fmt.Errorf("group dashboard: keep day: %w", err)
+		}
 	}
-	return d, nil
+	return nil
 }

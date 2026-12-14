@@ -477,8 +477,28 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 		writeInternal(w, r)
 		return
 	}
+	s.settleAfterTheWait()
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusAccepted, map[string]any{"attempt": cur[0], "waitSeconds": int64(update.WaitLimit.Seconds())})
+}
+
+// settleAfterTheWait settles the update log once the wait is over, so an
+// update that never restarted the server times out and its maintenance shows
+// "An update did not finish" without anyone opening the update page (#380).
+// A restart settles earlier, as the new version starts.
+func (s *adminAPI) settleAfterTheWait() {
+	s.goBackground(func() {
+		t := time.NewTimer(update.WaitLimit + time.Minute)
+		defer t.Stop()
+		select {
+		case <-s.bg.Done():
+			return
+		case <-t.C:
+		}
+		if err := s.settleUpdates(s.bg, s.now()); err != nil && s.bg.Err() == nil {
+			log.Printf("update: settle after the wait: %v", err)
+		}
+	})
 }
 
 // handleTestUpdateProvider serves POST /api/admin/update/provider/test: a

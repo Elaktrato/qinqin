@@ -25,14 +25,20 @@ those keys.
 `GET /api/groups/{id}/dashboard?days=30|90` (`group.json`): the same rule for one group's admins (access
 `group-admin`: anonymous 401, a plain member 403, anyone else 404, the server's administrators too unless they are its
 group admins; no access tokens, `Cache-Control: no-store`, maintenance class `read`). Totals over the group's active
-members whose account is not disabled, as the activity board counts them (`../user-overview/`); members who left no
-longer count, also for the days before. A member's study counts only from the moment they joined (`joined_at`), so the
-chart before and after someone joins never shows that one person's days.
+members whose account is not disabled, as the activity board counts them (`../user-overview/`). No total may show one
+person's days, so the usage chart:
+
+- covers closed UTC days only (the window ends yesterday; today would change when someone leaves);
+- counts a member's study only from the moment they joined (`joined_at`);
+- keeps a closed day once worked out (`group_usage_days`) and never works it out again, so a member who leaves or is
+  removed changes no past day;
+- is empty (`usage: []`) while the group has fewer than four counted members, the viewer included (the totals less
+  the admin's own numbers would be one or two people's days).
 
 | Part | Meaning |
 |---|---|
 | `members` | active members (`total`), its group admins, people asked to join who have not accepted (`pending`); `active7`/`active30` as the server dashboard's |
-| `usage` | one entry per UTC day of the window: members with any study event, their reviews (a changed grade counted once) |
+| `usage` | one entry per closed UTC day of the window (yesterday back), or none for a group of fewer than four: members with any study event, their reviews (a changed grade counted once) |
 | `queues` | as the viewer's own queues count them: open reports about the group's content, never one about the viewer (`../safety/`); dictionary corrections suggested for the group and waiting, without those of someone the viewer blocked or who blocked them (`../corrections/`) |
 | `dictionaryBytes` | the size of the group's own dictionaries (`../yomitan/` "Scopes") |
 

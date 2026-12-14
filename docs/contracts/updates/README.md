@@ -98,7 +98,8 @@ update did not finish. …` and no expected end (`maintenance: "held"`) until an
 administrator already ended stays off (`ended`). Maintenance an administrator switched on again, or whose message they
 changed, during the update is theirs and is left as it is (`maintenance` back to `""`). While `QINQIN_MAINTENANCE`
 forces maintenance, a completed update cannot end it: the attempt stays `on` and a later start without the variable
-ends it.
+ends it. The attempts settle as the new version starts, whenever the update page is read, and by
+themselves a minute after the wait, so a failed update's held message shows without anyone opening the page.
 
 ### After the 202
 

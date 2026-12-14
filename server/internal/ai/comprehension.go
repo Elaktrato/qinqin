@@ -10,8 +10,8 @@ import (
 )
 
 // Comprehension questions for a chapter or text (#235,
-// docs/contracts/comprehension/): one provider call writes three to five
-// questions about a passage, in its language and at the learner's level,
+// docs/contracts/comprehension/): one provider call writes five questions
+// about a passage, in its language and at the learner's level,
 // multiple choice and short answer; another judges a short answer, kindly,
 // quoting the passage. Only the passage is sent. The server checks both
 // replies (internal/comprehension) before the learner sees them.
@@ -21,7 +21,6 @@ const (
 	MaxComprehensionTextRunes   = 6000
 	MaxComprehensionAnswerRunes = 300
 	MaxComprehensionQuestions   = 5
-	MinComprehensionQuestions   = 3
 )
 
 // ComprehensionRequest asks for questions about Text, a passage in Language,

@@ -57,6 +57,15 @@ func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, a
 	return nil
 }
 
+// changedMeanwhile is an attempt's maintenance once an administrator changed
+// it between the settle's read and its write: ended by them, or theirs.
+func changedMeanwhile(st maintenance.State) string {
+	if st.Active {
+		return MaintUntouched
+	}
+	return MaintEnded
+}
+
 // ownedBy reports whether maintenance in st is still the one attempt
 // started at requested switched on: its message, and on since then. An
 // administrator who ended it and switched it on again, or changed its
@@ -112,20 +121,31 @@ func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) 
 			return err
 		}
 		requested, _ := time.Parse(time.RFC3339, s.requested)
+		// Checked again inside the write's transaction: an administrator
+		// may take maintenance over between this read and the write.
+		owned := func(cur maintenance.State) bool { return cur.Active && ownedBy(cur, s.target, requested) }
 		next := MaintEnded
 		switch {
 		case !st.Active:
 		case !ownedBy(st, s.target, requested):
 			next = MaintUntouched
 		case s.state == AttemptCompleted || s.state == AttemptRejected:
-			if _, err := sw.Set(ctx, UpdateActor, maintenance.Change{}); errors.Is(err, maintenance.ErrForced) {
+			now, err := sw.Set(ctx, UpdateActor, maintenance.Change{OnlyIf: owned})
+			switch {
+			case errors.Is(err, maintenance.ErrForced):
 				continue
-			} else if err != nil {
+			case errors.Is(err, maintenance.ErrChanged):
+				next = changedMeanwhile(now)
+			case err != nil:
 				return err
 			}
 		default:
 			next = MaintHeld
-			if _, err := sw.Set(ctx, UpdateActor, maintenance.Change{Active: true, Message: HeldMessage}); err != nil {
+			now, err := sw.Set(ctx, UpdateActor, maintenance.Change{Active: true, Message: HeldMessage, OnlyIf: owned})
+			switch {
+			case errors.Is(err, maintenance.ErrChanged):
+				next = changedMeanwhile(now)
+			case err != nil:
 				return err
 			}
 		}

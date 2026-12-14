@@ -1,8 +1,11 @@
 package api_test
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
+
+	"qinqin/internal/auth"
 	"testing"
 )
 
@@ -98,5 +101,36 @@ func TestPasskeyConfirmationTurnsTheEmailedStepOff(t *testing.T) {
 	}
 	if st, b := callJSON(t, e.ts, "POST", "/api/account/mfa/email", bob, map[string]any{"enabled": false, "passkeyConfirmation": confirmWith(t, e.ts.URL, bob, k)}); st != 200 {
 		t.Errorf("turning off with a passkey = %d %v, want 200", st, b)
+	}
+}
+
+// While mail does not work, an account whose second step is email cannot
+// sign in; its live session cannot make sensitive changes with the password
+// alone either: a recovery code, or 503 mail_outage (#424 review).
+func TestEmailStepChangesFailClosedWithoutMail(t *testing.T) {
+	e := newMailEnv(t, mailOpts{configure: true})
+	setAuthSetting(t, e.db, "email_policy", "optional")
+	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
+	if _, err := e.db.Exec(`UPDATE users SET email = 'bob@example.org', email_norm = 'bob@example.org', email_verified_at = 't', mfa_email = 1 WHERE username = 'bobby'`); err != nil {
+		t.Fatal(err)
+	}
+	var id int64
+	e.db.QueryRow(`SELECT id FROM users WHERE username = 'bobby'`).Scan(&id)
+	codes, err := auth.NewRecoveryCodes(context.Background(), e.db, id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doJSON(t, "DELETE", e.ts.URL, "/api/admin/settings/smtp", e.owner, ownerReauth).Body.Close()
+	const pw = "Secret-pass-1-bobby"
+	var eb errBody
+	r := doJSON(t, "POST", e.ts.URL, "/api/account/tokens", bob, map[string]any{"name": "x", "scope": "write", "currentPassword": pw})
+	decodeJSON(t, r, &eb)
+	if r.StatusCode != http.StatusServiceUnavailable || eb.Error != "mail_outage" {
+		t.Errorf("password alone without mail = %d %q, want 503 mail_outage", r.StatusCode, eb.Error)
+	}
+	r = doJSON(t, "POST", e.ts.URL, "/api/account/tokens", bob, map[string]any{"name": "x", "scope": "write", "currentPassword": pw, "code": codes[0]})
+	r.Body.Close()
+	if r.StatusCode != http.StatusCreated {
+		t.Errorf("password and a recovery code without mail = %d, want 201", r.StatusCode)
 	}
 }
