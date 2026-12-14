@@ -126,7 +126,13 @@ export class Session {
 		// The study rows and the log are shown from the saved copies on Home only, whose widgets hear the refresh
 		// behind them; a page that reads them once (the card browser, an entry) waits for the server instead.
 		const savedFirst = (): boolean => (deps.path?.() ?? '/') === '/';
-		this.features = new FeatureSwitches({ api, alive: () => this.alive, saved });
+		this.features = new FeatureSwitches({
+			api,
+			alive: () => this.alive,
+			saved,
+			// The workspace's own switches (the settings key `features`); workspaces is set further down.
+			workspaceSettings: () => (this.workspaces as Workspaces | undefined)?.current?.settings
+		});
 		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
 		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
