@@ -141,10 +141,10 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | S | Cross-site request forgery with the session cookie | `SameSite=Strict`; the cookie counts only with its key in `X-Qinqin-Csrf`, never with `Authorization` or on a request marked same-site or cross-site | none |
 | S | A stolen personal access token | Stored as SHA-256; `read` or `write` scope and an optional workspace limit; refused on account, admin, backup, AI and journal routes; revocable | Its scope until revoked (accepted) |
 | T | Changing another user's object through an id in the path or body | The route table's `owner`, 404 for another user's object, `TestAuthorizationMatrix` | Routes the matrix does not walk (focus area 1) |
-| R | An admin or group admin denies a change | The audit log (`auth_audit`, `server/internal/auth/audit.go`): actor, action and target, with a detail vocabulary that cannot hold a secret | An administrator with database access can edit it (accepted) |
-| I | Script in another user's browser through shared content (stored XSS) | No HTML sink for user content, strict CSP, Trusted Types, SVG rebuilt from an allowlist | none known |
+| R | An admin or group admin denies a change | The audit log (`auth_audit`, `server/internal/auth/audit.go`): actor, action and target, with a detail vocabulary that cannot hold a secret | Pack installs and group book removals are not recorded yet (#583); an administrator with database access can edit the log (accepted) |
+| I | Script in another user's browser through shared content (stored XSS) | No HTML sink for user content, strict CSP, Trusted Types, SVG rebuilt from an allowlist | Focus area 4 |
 | S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from the public address in the mail settings (`server/internal/mail/settings.go`), never from the request | none |
-| S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token stays in the add-on's own pages (background and frame) and never reaches a page's content script; frame keys on the add-on's own frames | none known |
+| S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token stays in the add-on's own pages (background and frame) and never reaches a page's content script; frame keys on the add-on's own frames | Focus area 4 |
 | I | Enumerating accounts through sign-in, registration, reset or address change | The same answer for known and unknown addresses | Registration says when a username is taken (accepted) |
 | D | Exhausting CPU or disk through sign-in, uploads, AI or speech | Rate limits, the hash gate, quotas, per-user AI and speech budgets, the speech queue | Volumetric DoS (out of scope) |
 | E | A plain member reaching admin or group-admin routes; a token reaching account routes | Access levels in the route table, `tokengate.go`, re-authentication for changes that lower protection | none |
@@ -155,7 +155,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 |---|---|---|---|
 | S | Another origin calls the native plugins | Plugins answer only the server's origin and the bundled first-run page; other hosts open in the system browser | What script on the origin can do once there (accepted) |
 | T | Another app changes the saved server or injects a route | Only the first-run page may `setServer`; the change-server shortcut targets an activity that is not exported; notification taps come only through the app's own `PendingIntent` | none |
-| I | Another app or a backup reads the widget or the saved server | `SharedPreferences` private to the app, cloud backup off (`android:allowBackup="false"`); the widget holds no card, word or session | A rooted phone, or device-to-device transfer by someone with the unlocked phone (out of scope; #581) |
+| I | Another app or a backup reads the widget, the saved server or the session | `SharedPreferences` private to the app, cloud backup off (`android:allowBackup="false"`); the widget holds no card, word or session | A rooted phone, or device-to-device transfer, session included, by someone with the unlocked phone (out of scope; #581) |
 | I | Plain HTTP to a server on the internet | Plain HTTP accepted only for a private host, on the first-run screen and again natively (`ServerStore.isAllowedOrigin`) | A hostile home network on plain HTTP (accepted: the self-hoster's TLS choice) |
 | S | A forged certificate for the server | The system trust store, and CAs the person installed on the phone (for a home-lab CA) | A CA the person installed is trusted (accepted) |
 | D | Shared text floods the shell | A short queue of shared items (`IncomingStore.java`), handed to the web app, which validates them like any input | none |
@@ -169,7 +169,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | S | A malicious identity provider takes over an account (an email claim that matches another account) | No account is found or linked by email; a link is made only by the signed-in user; qinqin's own second step unless the admin trusts the service's | An identity provider the admin trusts for the second step (accepted) |
 | I | Prompts and a key reach a third party | Each user's key goes only to its own provider; a custom endpoint is registered by an admin and bound into the sealed key | Prompts sent to an endpoint the admin chose (accepted) |
 | I | Secrets echoed into logs or answers | Secrets sealed at rest and kept out of answers, the audit log and logs (tested) | none |
-| D | Huge or slow answers | Size caps and deadlines in each client | none known |
+| D | Huge or slow answers | Size caps and deadlines in each client | Focus area 5 |
 
 ### 4. Uploads and parsers
 
@@ -179,7 +179,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9, accepted) |
 | E | A crafted PDF, epub or subtitle file runs script on the app's origin (in the browser, where the session key and the Android bridge are) | pdf.js without system fonts, font faces or XFA and with page and image caps (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`); the CSP with no eval; Trusted Types; no HTML sink for file content | Focus area 4 |
 | D | Zip bombs, decompression and pixel bombs | Caps while reading, decoded-byte caps for images (`server/internal/imaging`), deadlines | none |
-| I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | none known |
+| I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | Focus area 2 |
 
 ### 5. Admin-only surfaces
 
@@ -233,7 +233,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | | Threat | Control | Left |
 |---|---|---|---|
 | T | A compromised dependency, base image or action puts code in the image or the browser | Actions pinned to commits and base images to digests; `go mod verify`, `npm audit` with registry signatures, the Gradle wrapper check; Dependabot; `scripts/workflows.test.mjs` | A malicious release no scanner knows yet, past Dependabot's cooldown (accepted) |
-| T | A workflow is turned against the repository (script injection, broad tokens) | No `${{ }}` inside `run:`, `permissions:` on every job (`scripts/workflows.test.mjs`) | none known |
+| T | A workflow is turned against the repository (script injection, broad tokens) | No `${{ }}` inside `run:`, `permissions:` on every job (`scripts/workflows.test.mjs`) | Focus area 5 |
 | I | A known vulnerability ships | `govulncheck`, `npm audit` and Trivy gate CI; exceptions are dated (`.github/vulnerability-exceptions.json`) | A finding with no fix yet, under a dated exception (accepted) |
 | R | Nobody can tell what went into a release | SBOMs and provenance on release images | none |
 | S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | The update agent pulls by tag without verifying (accepted; #582) |
