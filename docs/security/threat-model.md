@@ -15,12 +15,12 @@ that loads the server's own web app), the browser add-on (`apps/extension`) and 
 Authentication is a bearer token (`Authorization: Bearer`) for scripts, the add-on and API clients. Since #377 the web
 app's session is split: an `HttpOnly`, `SameSite=Strict` cookie holds one half of the token and the page keeps the
 other half, the session key, in `localStorage` (`qinqin.sessionKey`, `apps/web/src/lib/api/client.ts`); a token an
-earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/contracts/auth/session-cookie.json`).
-Two optional native helpers run as child processes of the server, never inside it: Tesseract for text recognition
+earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/contracts/auth/session-cookie.json`). Two
+optional native helpers run as child processes of the server, never inside it: Tesseract for text recognition
 (`server/internal/journal/ocr.go`) and the natural voice's speech engine (`speech-engine/`, record
-[0012](../architecture/0012-server-speech-engine.md)). PDFs and videos are opened in the browser and never uploaded;
-a photo or a scanned page sent for a lookup is kept only for the request (a temporary file while Tesseract reads it,
-`server/internal/recognize`).
+[0012](../architecture/0012-server-speech-engine.md)). PDFs and videos are opened in the browser and never uploaded; a
+photo or a scanned page sent for a lookup is kept only for the request (`server/internal/recognize`; a temporary file
+while Tesseract reads it, `server/internal/journal/ocr.go`).
 
 ## Assets
 
@@ -49,7 +49,7 @@ a photo or a scanned page sent for a lookup is kept only for the request (a temp
 | A malicious file | A pack, a Yomitan dictionary, an epub, a text or subtitle file, a fetched web page, an image, an SVG picture in an images pack, a theme, a personal backup | Code execution, a zip bomb, path traversal, stored XSS (the v0.8.0 finding came through an images pack), memory or CPU exhaustion |
 | A malicious author of shared content | Writes a shared journal entry, comment, correction, shared note, book, deck, challenge, display name or avatar | Script in other readers' browsers, harassment past a block, reaching people the contact rule keeps away |
 | A malicious web page | Runs beside the browser add-on's content script on any page the learner visits | Drive the add-on to send text with the learner's token, read what it shows |
-| Another app on the phone | Sends intents to the shell's exported components (share, text selection, launcher shortcuts, widget updates) | Change the saved server, push content into the shell, read the widget's data |
+| Another app on the phone | Sends intents to the shell's exported components (share, text selection, the launcher, widget updates) | Change the saved server, push content into the shell, read the widget's data |
 | A compromised dependency or image | Go modules, npm packages (web, add-on, Android shell), the Gradle wrapper, base images, GitHub Actions | Code in the build, the image or the browser |
 | A network attacker | Sees or alters traffic between client and proxy, or between the server and an outbound target | Tokens in transit, a downgrade to HTTP, a forged answer from a provider |
 | A malicious identity provider | An OIDC service an admin configured, or one that was compromised | Account takeover through a crafted ID token or an email claim matching another account, SSRF through discovery |
@@ -89,13 +89,16 @@ a photo or a scanned page sent for a lookup is kept only for the request (a temp
 8. **Server ↔ host.** The container, its data volume and its environment; the Docker socket is never mounted.
 9. **Server ↔ native helpers.** Tesseract and the speech engine are native code that reads input a user chose: a photo
    the server has already decoded and re-encoded as JPEG (`server/internal/journal/image.go`), and text of at most 200
-   code points. Each runs as its own process with a timeout and a concurrency limit and a minimal environment; the speech
-   engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Both run as the server's user,
-   with its file system and network.
+   code points. Each runs as its own process with a timeout and a concurrency limit and a minimal environment; the
+   speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Both run as the
+   server's user, with its file system and network.
 10. **Server ↔ AI providers as content.** A provider's answer is untrusted data, and the text that goes into a prompt
-   (the learner's own writing, a fetched page, a book) can steer it (prompt injection). The model has no tools and
-   no actions: every answer is decoded into a fixed shape (the provider's structured output, or the strict decoder of
-   `server/internal/ai/jsonreply.go` for the OpenAI-compatible and Gemini adapters) and shown as text.
+   (the learner's own writing, a fetched page, a book) can steer it (prompt injection). The model has no tools and no
+   actions: every text answer is decoded into a fixed shape (the provider's structured output, or the strict decoder
+   of `server/internal/ai/jsonreply.go` for the OpenAI-compatible and Gemini adapters) and shown as text; AI voice
+   answers are audio clips stored per user (`server/internal/aispeech`).
+11. **Build and release.** Dependencies, base images and GitHub Actions enter the build; CI publishes the image to
+   `ghcr.io/elaktrato/qinqin`.
 
 ## Existing controls
 
@@ -120,28 +123,29 @@ a photo or a scanned page sent for a lookup is kept only for the request (a temp
 | Metrics | A separate listener, off by default, a token required off loopback, no labels a request can choose freely | `server/internal/metrics`, `server/internal/config/config.go` (the checks), `server/cmd/qinqin/metrics_env.go` |
 | Update path | The container never gets the Docker socket; the host agent treats the shared directory as hostile (no symlink is followed, the request is moved into a root-only directory first); provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
 | Maintenance | A read-only mode that still lets sign-out, revocation, blocks and moderation through | `server/internal/maintenance`, `docs/contracts/maintenance/` |
-| Service worker | The API cache partitioned by SHA-256 of the `Authorization` value; other partitions deleted at sign-in, all at sign-out, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
+| Service worker | The API cache partitioned by SHA-256 of the request's credential (the `Authorization` value or the session key); other partitions deleted at sign-in, all at sign-out, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
 
 ## Threats by boundary
 
 The threats each boundary has to stop, by STRIDE (**S**poofing, **T**ampering, **R**epudiation, **I**nformation
 disclosure, **D**enial of service, **E**levation of privilege), the control that stops each one, and what is left.
-"Left" is what remains: a risk the project accepts ([Accepted risks](#accepted-risks)), something [out of
-scope](#out-of-scope), or none. A threat that has
-no control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECURITY.md)), never added here.
+"Left" is what remains: a risk the project accepts ([Accepted risks](#accepted-risks)), planned hardening with its
+issue, ground a review focus area covers, something [out of scope](#out-of-scope), or none. A threat that has no
+control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECURITY.md)), never added here.
 
 ### 1. Browser ↔ server
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| S | Guessing or replaying a password, a second-step code or a reset link | argon2id, layered sign-in throttles, per-user code budgets, TOTP replay refusal, single-use hashed links | Credential stuffing against a reused password the second step does not cover |
-| S | Cross-site request forgery with the session cookie | `SameSite=Strict`; the cookie counts only same-origin or with the CSRF header; the other half of the token lives in the page | none |
+| S | Guessing or replaying a password, a second-step code or a reset link | argon2id, layered sign-in throttles, per-user code budgets, TOTP replay refusal, single-use hashed links | A reused password on an account without a second step (accepted) |
+| S | Cross-site request forgery with the session cookie | `SameSite=Strict`; the cookie counts only with its key in `X-Qinqin-Csrf`, never with `Authorization` or on a request marked same-site or cross-site | none |
+| S | A stolen personal access token | Stored as SHA-256; `read` or `write` scope and an optional workspace limit; refused on account, admin, backup, AI and journal routes; revocable | Its scope until revoked |
 | T | Changing another user's object through an id in the path or body | The route table's `owner`, 404 for another user's object, `TestAuthorizationMatrix` | Routes the matrix does not walk (focus area 1) |
 | R | An admin or group admin denies a change | The audit log (`auth_audit`, `server/internal/auth/audit.go`): actor, action and target, with a detail vocabulary that cannot hold a secret | An administrator with database access can edit it (accepted) |
 | I | Script in another user's browser through shared content (stored XSS) | No HTML sink for user content, strict CSP, Trusted Types, SVG rebuilt from an allowlist | none known |
-| S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from `QINQIN_PUBLIC_URL`, never from the request | none |
-| S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token stays in the background and never reaches a page's content script; frame keys on the add-on's own frames | none known |
-| I | Enumerating accounts through sign-in, registration, reset or address change | The same answer for known and unknown addresses | none known |
+| S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from the public address in the mail settings (`server/internal/mail/settings.go`), never from the request | none |
+| S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token stays in the add-on's own pages (background and frame) and never reaches a page's content script; frame keys on the add-on's own frames | none known |
+| I | Enumerating accounts through sign-in, registration, reset or address change | The same answer for known and unknown addresses | Registration says when a username is taken (accepted) |
 | D | Exhausting CPU or disk through sign-in, uploads, AI or speech | Rate limits, the hash gate, quotas, per-user AI and speech budgets, the speech queue | Volumetric DoS (out of scope) |
 | E | A plain member reaching admin or group-admin routes; a token reaching account routes | Access levels in the route table, `tokengate.go`, re-authentication for changes that lower protection | none |
 
@@ -160,8 +164,9 @@ no control is a vulnerability and is reported privately ([`SECURITY.md`](../../S
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| S | A forged answer from a provider, the update source or a pack download | Pack downloads over HTTPS only and pinned by SHA-256; the strict OIDC issuer and ID token checks | A target an admin configures without TLS (a custom AI endpoint or mail server on the LAN); a compromised third party itself (out of scope) |
+| S | A forged answer from a provider, the update source or a pack download | Pack downloads over HTTPS only and pinned by SHA-256; the strict OIDC issuer and ID token checks | A target an admin configures without TLS (accepted); a compromised third party itself (out of scope) |
 | I | SSRF into the LAN or cloud metadata through a URL import, AI endpoint, OIDC discovery, push or off-site target | `netguard` on every outbound client whose target a user or an admin chooses (the release check goes only to `api.github.com`), checked after DNS and on every redirect; private ranges only behind a per-feature switch | An admin who turns on `QINQIN_*_ALLOW_PRIVATE` chooses that reach |
+| S | A malicious identity provider takes over an account (an email claim that matches another account) | No account is found or linked by email; a link is made only by the signed-in user; qinqin's own second step unless the admin trusts the service's | An identity provider the admin trusts for the second step (accepted) |
 | I | Prompts and a key reach a third party | Each user's key goes only to its own provider; a custom endpoint is registered by an admin and bound into the sealed key | Prompts sent to an endpoint the admin chose (accepted) |
 | I | Secrets echoed into logs or answers | Secrets sealed at rest and kept out of answers, the audit log and logs (tested) | none |
 | D | Huge or slow answers | Size caps and deadlines in each client | none known |
@@ -171,7 +176,7 @@ no control is a vulnerability and is reported privately ([`SECURITY.md`](../../S
 | | Threat | Control | Left |
 |---|---|---|---|
 | T | Path traversal or links in an archive | The intake's zip checks, `O_EXCL` staging, display-only names | none |
-| E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9) |
+| E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9, #574) |
 | D | Zip bombs, decompression and pixel bombs | Caps while reading, decoded-byte caps for images (`server/internal/imaging`), deadlines | none |
 | I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | none known |
 
@@ -179,7 +184,7 @@ no control is a vulnerability and is reported privately ([`SECURITY.md`](../../S
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| S | A stolen admin session performs destructive changes | Password and second step again for backups, updates and changes that lower protection | A stolen session can still do what needs no re-authentication until it is revoked |
+| S | A stolen admin session performs destructive changes | Password and second step again for backups, updates and changes that lower protection | What needs no re-authentication, until the session is revoked (accepted) |
 | T | The container writes a request the host agent misreads | The host agent moves the request into a root-only directory first and follows no name the container controls | none |
 | I | The metrics listener leaks data | Off by default, token off loopback, no free-form labels | none |
 | I | A server archive is downloaded by someone else | Password and second step, then a single-use download ticket | none |
@@ -222,6 +227,15 @@ no control is a vulnerability and is reported privately ([`SECURITY.md`](../../S
 | I | A learner's key leaks or is used by another user | Keys sealed and bound to user, provider and endpoint; never in answers or logs; AI routes refuse access tokens | none |
 | D | Running up the key owner's bill | Per-user AI limits (`server/internal/ai/limiter.go`) | The key owner's own use |
 
+### 11. Build and release
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| T | A compromised dependency, base image or action puts code in the image or the browser | Actions pinned to commits and base images to digests; `go mod verify`, `npm audit` with registry signatures, the Gradle wrapper check; Dependabot; `scripts/workflows.test.mjs` | A malicious release of a pinned dependency that no scanner knows yet |
+| T | A workflow is turned against the repository (script injection, broad tokens) | No `${{ }}` inside `run:`, `permissions:` on every job (`scripts/workflows.test.mjs`) | none known |
+| I | A known vulnerability ships | `govulncheck`, `npm audit` and Trivy gate CI; exceptions are dated (`.github/vulnerability-exceptions.json`) | A finding with no fix yet, until its exception expires |
+| R | Nobody can tell what went into a release | SBOMs and provenance on release images | none |
+
 ## Accepted risks
 
 Decisions the project made on purpose. A change to one of them is a change to this model.
@@ -236,7 +250,17 @@ Decisions the project made on purpose. A change to one of them is a change to th
   every entry under the routes' rules instead.
 - **Feature switches are not access control.** Account and workspace switches (`docs/contracts/features/`) only hide a
   feature in the client; the server keeps accepting its data. Group permissions are the server-enforced control.
-- **Frozen shared decks.** A deck published to a group stays after its author leaves; it is a copy, not live text.
+- **Frozen shared decks.** A deck published to a group stays after its author leaves; it is a copy, not live text. A
+  copy a member imported stays theirs after they leave.
+- **The second step is optional.** An account without one falls to a reused password; the throttles slow guessing,
+  not a known password. An administrator can require a second step.
+- **Re-authentication covers changes that lower protection, not every change.** A stolen admin session can act until
+  it is revoked.
+- **Taken usernames are visible at registration.** Usernames must be unique, so registration says when one is taken;
+  email addresses are never revealed.
+- **Offline data on a signed-in device.** The service worker cache stays until sign-out.
+- **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the mail server at a LAN address
+  without TLS.
 - **The administrator is trusted with the server.** They can read the database and the audit log, but not sealed
   secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
 - **A user-installed CA on Android.** The shell trusts CAs the person installed, so a server with a home-lab CA can be
@@ -245,8 +269,9 @@ Decisions the project made on purpose. A change to one of them is a change to th
 - **Custom AI endpoints.** Prompts and the user's key go to the endpoint an administrator registered.
 - **Prompt injection changes only the answer.** With no tools and fixed answer shapes, steered output is limited to
   wrong learning content for the person who sent the text.
-- **Plain HTTP behind the proxy.** The server listens on plain HTTP; TLS is the self-hoster's reverse proxy. HSTS is sent
-  when `QINQIN_PUBLIC_URL` is https.
+- **Plain HTTP behind the proxy.** The server listens on plain HTTP; TLS is the self-hoster's reverse proxy. HSTS is
+  sent when `QINQIN_PUBLIC_URL` is https. The Android shell allows plain HTTP to a server on a private network, where
+  a hostile home network can read it.
 
 ## Keeping this model current
 
@@ -261,8 +286,8 @@ means a change that adds
 - or a new actor, such as a webhook or a public route that accepts content.
 
 The pull request template asks about it. `apps/web/tests/repo/securityDocs.test.ts` keeps every full repository path
-this page names (one that starts at a top-level folder) pointing at a file that exists. Each independent review (#330, #424) starts from this page and updates it
-with what it found.
+this page names (one that starts at a top-level folder) pointing at a file that exists. Each independent review (#330,
+#424) starts from this page and updates it with what it found.
 
 ## In scope
 

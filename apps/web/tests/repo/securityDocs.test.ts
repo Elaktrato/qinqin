@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { mdAnchors } from '#lib/testing/mdAnchors.ts';
 
-// The security pages stay true: the threat model (docs/security/threat-model.md) points reviewers at code, so a path it
+// The security pages stay true (#424 follow-up): the threat model (docs/security/threat-model.md) points reviewers at code, so a path it
 // names that was renamed or deleted sends the next review to the wrong place. Every relative link of SECURITY.md and
 // docs/security/*.md resolves (its #anchor too), every backticked repository path exists, and the threat model keeps
 // the sections a review starts from.
@@ -35,7 +35,7 @@ function linkTargets(md: string): { path: string; anchor?: string }[] {
 }
 
 /** The top-level folders a backticked path must start with to count as a repository path. */
-const ROOTS = /^(?:server|apps|docs|scripts|deploy|\.github|speech-engine)\//;
+const ROOTS = /^(?:server|apps|docs|scripts|deploy|plugins|\.github|speech-engine)\//;
 
 /** Backticked repository paths: `server/internal/api/api.go`, `docs/contracts/features/`. */
 function repoPaths(md: string): string[] {
