@@ -182,7 +182,7 @@
 
 	$effect(() => {
 		if (step !== 4 || session.features.status !== 'ready') return;
-		for (const f of offered) if (on[f.id] === undefined) on[f.id] = featureEnabled(f.id, session.features.list);
+		for (const f of offered) if (on[f.id] === undefined) on[f.id] = featureEnabled(f.id, session.features.account);
 	});
 
 	function startOptions(start: Start): { value: string; label: string; sub: string }[] {
@@ -250,7 +250,7 @@
 				await goto(setupHref({ ...setup, step: 4 }));
 			} else {
 				const off = offered
-					.filter((f) => on[f.id] === false && featureEnabled(f.id, session.features.list))
+					.filter((f) => on[f.id] === false && featureEnabled(f.id, session.features.account))
 					.map((f) => f.id);
 				await runWrites(stepWrites({ step: 4, off }), deps);
 				const end = endTarget(setup);

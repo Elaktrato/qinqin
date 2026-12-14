@@ -9,6 +9,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Feature switches per workspace.** **Settings → Features** gains **Applies to**: switch Decks, the Reader, the
+  Journal, Grammar, Scripts, Practice, Courses or Stats on or off in the current workspace only, or in **All
+  workspaces** (the default every workspace follows until you switch a feature there). The navigation, the pages and
+  the home widgets follow the workspace you are in; nothing is deleted. For client authors: the workspace-settings key
+  `features` (`features/switches.json` `workspace`, contract 171; no server change)
+  ([Settings](https://github.com/Elaktrato/qinqin/wiki/Settings-tour#features)).
 - **PDFs in the Reader (#469).** **Add your own text → File** now takes a PDF (up to 20 MB and 2,000 pages): a
   textbook, a graded reader, a worksheet. It is read **on your device** (pdf.js, loaded only then, in a worker that
   runs no script or form of the PDF) and becomes one chapter per page, titled **p. 12**, read with the usual lookup,

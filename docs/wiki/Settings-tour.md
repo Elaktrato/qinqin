@@ -53,6 +53,13 @@ Per workspace: romanisation and tones; **Visual aids** has its own screen under 
 
 Switch **Decks** (flashcards), the **Reader**, the **Journal**, **Grammar**, **Scripts**, **Practice** (the drills), **Courses** or **Stats** off for yourself. A switched-off feature's page, navigation link and widgets are hidden for you only; nothing is deleted, and reviews and reading time from another device still count in your stats and goals. Switch it back on at any time.
 
+**Applies to** chooses where a switch counts. The current workspace (by its name, the default) switches a feature in
+that workspace only: a Japanese workspace can keep Scripts and Courses while a Chinese one hides them. **All
+workspaces** sets the default, which every workspace follows until you switch the feature there yourself. A feature
+switched in the workspace itself says **Only in this workspace** and no longer follows the default; set it to the
+default's value there and it follows the default again. The pages, the navigation and the home widgets follow the switches of the
+workspace you are in.
+
 **Stats** off hides the Stats pages (Overview, Week, Characters), the Stats section in the bars and the menu, and the Stats widgets on the home page and in its edit mode: Activity, Characters, Summary, Reviews per day, Review forecast and Words. Your streak, XP and daily goal stay where you study (the Flashcards widget, the study session, the Daily goal widget), and so do the **This week** widget, the weekly summary notification and the milestone cards.
 
 ## Notifications
