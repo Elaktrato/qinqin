@@ -10,7 +10,6 @@
 	"server/internal/datapkg/registry.go": 820,
 	"server/internal/dict/lexicon_import.go": 862,
 	"server/internal/groups/groups.go": 980,
-	"server/internal/journalshare/store.go": 838,
 	"server/internal/lexicon/lexicon.go": 954,
 	"server/internal/library/sources/aozora/aozora.go": 895
 }

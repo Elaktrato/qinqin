@@ -28,8 +28,9 @@ func viewedThrough(ctx context.Context, q dbx.Querier, viewer, shareID int64) (o
 		return owner, nil, err
 	}
 	var g int64
-	err = q.QueryRowContext(ctx, `SELECT t.group_id FROM journal_share_targets t JOIN group_members m ON m.group_id = t.group_id
-		WHERE t.share_id = ? AND m.user_id = ? AND m.status = 'active'
+	err = q.QueryRowContext(ctx, `SELECT t.group_id FROM journal_share_targets t JOIN journal_shares s ON s.id = t.share_id
+		JOIN group_members m ON m.group_id = t.group_id
+		WHERE t.share_id = ? AND m.user_id = ? AND m.status = 'active' AND `+liveTargetSQL+`
 		AND NOT EXISTS (SELECT 1 FROM journal_share_targets p WHERE p.share_id = t.share_id AND p.target_id = ?)
 		ORDER BY t.group_id LIMIT 1`, shareID, viewer, viewer).Scan(&g)
 	if errors.Is(err, sql.ErrNoRows) {
