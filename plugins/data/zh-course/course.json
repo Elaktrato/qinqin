@@ -178,7 +178,7 @@
         },
         {
          "body": {
-          "en": "Many characters are the same in both: 人, 大, 中, 山, 日 and 月 look the same everywhere. The words and the grammar are the same too, so learners who know one can learn to read the other later.\n\nChoose by where you will use Chinese: simplified for mainland China, Singapore or the HSK; traditional for Taiwan or Hong Kong. Everything in the course (characters, words and texts) is then shown in that script. You can switch at any time in Settings."
+          "en": "Many characters are the same in both: 人, 大, 中, 山, 日 and 月 look the same everywhere. The grammar is the same, and so are most words (the mainland and Taiwan differ in some everyday words, whichever script you use), so learners who know one can learn to read the other later.\n\nChoose by where you will use Chinese: simplified for mainland China, Singapore or the HSK; traditional for Taiwan or Hong Kong. Everything in the course (characters, words and texts) is then shown in that script. You can switch at any time in Settings."
          },
          "examples": [
           {
@@ -248,7 +248,7 @@
        "pages": [
         {
          "body": {
-          "en": "A character does not show its sound, so learners use a sound notation alongside it. There are two in wide use, and both write exactly the same sounds.\n\nPinyin (拼音, spelled sounds) uses Latin letters with tone marks: mā má mǎ mà. It became the official system of mainland China in 1958, and Taiwan adopted it for official romanization in 2009 (older spellings still appear on signs there). Most people type Chinese with it, dictionaries are ordered by it, and it is what most foreign learners use."
+          "en": "A character does not show its sound, so learners use a sound notation alongside it. There are two in wide use, and both write exactly the same sounds.\n\nPinyin (拼音, spelled sounds) uses Latin letters with tone marks: mā má mǎ mà. It became the official system of mainland China in 1958, and Taiwan adopted it for official romanization in 2009 (older spellings still appear on signs there). On the mainland most people type Chinese with it, dictionaries are ordered by it, and it is what most foreign learners use."
          },
          "examples": [
           {
@@ -262,7 +262,7 @@
         },
         {
          "body": {
-          "en": "Bopomofo, also called zhuyin (注音符號), uses 37 symbols of its own, named after its first four: ㄅ ㄆ ㄇ ㄈ. It was published in 1918 and is how children in Taiwan learn to read: children's books print it to the right of each character, read top to bottom, and it is a common phone keyboard in Taiwan. Its tone marks are ˊ ˇ ˋ and ˙; the 1st tone has no mark.\n\nPinyin is worth knowing anyway, because dictionaries, maps and most other learners use it. Choose pinyin if you are unsure or chose simplified characters; choose bopomofo if you are heading to Taiwan; or show both side by side. You can change this at any time in Settings."
+          "en": "Bopomofo, also called zhuyin (注音符號), uses 37 symbols of its own, named after its first four: ㄅ ㄆ ㄇ ㄈ. It was published in 1918 and is how children in Taiwan learn to read: children's books print it to the right of each character, read top to bottom, and it is the most common keyboard in Taiwan. Its tone marks are ˊ ˇ ˋ and ˙; the 1st tone has no mark.\n\nPinyin is worth knowing anyway, because dictionaries, maps and most other learners use it. Choose pinyin if you are unsure or chose simplified characters; choose bopomofo if you are heading to Taiwan; or show both side by side. You can change this at any time in Settings."
          },
          "examples": [
           {
@@ -346,9 +346,23 @@
         },
         {
          "body": {
-          "en": "A few initials are new to English speakers. Learn them in their three families, which sound alike inside a family:\n\nj q x (ㄐ ㄑ ㄒ): the tongue flat behind the lower teeth, like a soft jee, chee, shee.\nzh ch sh r (ㄓ ㄔ ㄕ ㄖ): the tongue tip curled back.\nz c s (ㄗ ㄘ ㄙ): the tongue tip behind the upper teeth; c sounds like ts in cats.\n\nTwo vowels are new too: ü (ㄩ) is ee said with rounded lips, as in German ü or French u; and e (ㄜ), as in 饿 (hungry), is said further back than the e of English bed."
+          "en": "A few initials are new to English speakers. Learn them in their three families, which sound alike inside a family:\n\nj q x (ㄐ ㄑ ㄒ): the tongue flat behind the lower teeth, like a soft jee, chee, shee.\nzh ch sh r (ㄓ ㄔ ㄕ ㄖ): the tongue tip curled back.\nz c s (ㄗ ㄘ ㄙ): the tongue tip behind the upper teeth; c sounds like ts in cats.\n\nTwo vowels are new too: ü (ㄩ) is ee said with rounded lips, as in German ü or French u; and e (ㄜ), as in 饿 (hungry), is like the u of English but, said further back with the lips spread.\n\nb d g j zh z are not voiced like English b d g: they are plain, without a puff of air. p t k q ch c have a strong puff of air: hold a sheet of paper in front of your mouth and it moves. Listen to 八 bā and 趴 pā, 大 dà and 他 tā."
          },
          "examples": [
+          {
+           "text": "八",
+           "reading": "bā",
+           "translation": {
+            "en": "eight (no puff of air)"
+           }
+          },
+          {
+           "text": "趴",
+           "reading": "pā",
+           "translation": {
+            "en": "to lie on one's front (a puff of air)"
+           }
+          },
           {
            "text": "鸡",
            "reading": "jī",
@@ -468,14 +482,14 @@
         },
         {
          "body": {
-          "en": "Some syllables are short and light, without a full tone of their own: the neutral tone. Pinyin writes no mark for it; bopomofo writes ˙. Question words at the end of a sentence, like 吗, are said this way, and so is the second syllable of many words."
+          "en": "Some syllables are short and light, without a full tone of their own: the neutral tone. Pinyin writes no mark for it; bopomofo writes ˙. Particles at the end of a sentence, like the question particle 吗, are said this way, and so is the second syllable of many words."
          },
          "examples": [
           {
            "text": "吗",
            "reading": "ma",
            "translation": {
-            "en": "a question word (neutral tone)"
+            "en": "a question particle (neutral tone)"
            }
           },
           {
@@ -635,7 +649,7 @@
        "pages": [
         {
          "body": {
-          "en": "Two 3rd tones in a row are hard to say, so the first one is said as a 2nd tone. The notation keeps the original tones: 你好 is written nǐ hǎo but said ní hǎo.\n\nA 3rd tone before any other tone is said low only, without rising again: listen to 我们 and 很好吃."
+          "en": "Two 3rd tones in a row are hard to say, so the first one is said as a 2nd tone. The notation keeps the original tones: 你好 is written nǐ hǎo but said ní hǎo.\n\nA 3rd tone before a 1st, 2nd, 4th or neutral tone is said low only, without rising again: listen to 我们, 好吃 and 很高."
          },
          "examples": [
           {
@@ -653,10 +667,17 @@
            }
           },
           {
-           "text": "很好吃",
-           "reading": "hěn hǎochī",
+           "text": "好吃",
+           "reading": "hǎochī",
            "translation": {
-            "en": "very tasty"
+            "en": "tasty (a low hǎo)"
+           }
+          },
+          {
+           "text": "很高",
+           "reading": "hěn gāo",
+           "translation": {
+            "en": "very tall (a low hěn)"
            }
           }
          ]
@@ -760,14 +781,14 @@
            "text": "吗",
            "reading": "ma",
            "translation": {
-            "en": "a question word (˙ comes first)"
+            "en": "a question particle (˙ comes first)"
            }
           }
          ]
         },
         {
          "body": {
-          "en": "Five pinyin spellings hide a bopomofo symbol, so they look different from the sound:\n\nzhi chi shi ri zi ci si are a single symbol each: ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ.\nyi wu yu at the start of a syllable are ㄧ ㄨ ㄩ.\nju qu xu are ㄐㄩ ㄑㄩ ㄒㄩ: pinyin drops the dots of ü after j q x.\n\nYou will rarely need this unless you also read pinyin."
+          "en": "Some pinyin spellings look different from their bopomofo:\n\nzhi chi shi ri zi ci si are a single symbol each: ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ.\nyi wu yu at the start of a syllable are ㄧ ㄨ ㄩ.\nju qu xu are ㄐㄩ ㄑㄩ ㄒㄩ: pinyin drops the dots of ü after j q x.\niu ui un are ㄧㄡ ㄨㄟ ㄨㄣ: pinyin drops the middle vowel.\ning in ong iong are ㄧㄥ ㄧㄣ ㄨㄥ ㄩㄥ.\n\nYou will rarely need this unless you also read pinyin."
          },
          "examples": [
           {
@@ -938,7 +959,7 @@
            "en": "iu as written"
           },
           {
-           "en": "you"
+           "en": "ui"
           }
          ]
         },
@@ -1082,7 +1103,7 @@
        "pages": [
         {
          "body": {
-          "en": "一 is a 1st tone, yī, when it is said alone, when it counts, and in dates and order: 十一, 一月 (January), 一号 (the first), 星期一 (Monday), 第一 (first).\n\nBefore a word it counts, it changes: before a 4th tone it is a 2nd tone, yí, and before any other tone a 4th tone, yì. 一个 is yí ge because 个 is really a 4th tone, gè. This course writes the tone you say."
+          "en": "一 is a 1st tone, yī, when it is said alone, when it counts, and in dates and order: 十一, 一月 (January), 一号 (the first), 星期一 (Monday), 第一 (first).\n\nEverywhere else (before a measure word or a noun, and in words like 一起 together) it changes: before a 4th tone it is a 2nd tone, yí, and before any other tone a 4th tone, yì. 一个 is yí ge because 个 is really a 4th tone, gè. This course writes the tone you say."
          },
          "examples": [
           {
@@ -1399,7 +1420,7 @@
        "pages": [
         {
          "body": {
-          "en": "Months are just numbers with 月 (moon, month): 一月 is January, 十二月 December. The days of the week are 星期 (week) with a number, from Monday 星期一 to Saturday 星期六. Sunday is 星期天 in speech and 星期日 in writing. In Taiwan, people often say 禮拜 (lǐbài) for week, and read 期 as qí."
+          "en": "Months are just numbers with 月 (moon, month): 一月 is January, 十二月 December. The days of the week are 星期 (week) with a number, from Monday 星期一 to Saturday 星期六. Sunday is 星期天 in speech and 星期日 in writing. In Taiwan, 期 is read qí (ㄑㄧˊ), and people often say 礼拜 (lǐbài) for week: 礼拜一, 礼拜天. On the mainland you will also see 周一 (zhōuyī) for Monday on calendars and phones."
          },
          "examples": [
           {
@@ -1666,7 +1687,7 @@
        "pages": [
         {
          "body": {
-          "en": "To count things, Chinese almost always puts a measure word between the number and the noun: 一个人, one person; 三个人, three people. 个 is the general measure word, and in speech it is the safe choice when you do not know another. Many nouns have their own: family members are counted with 口, so 三口人 means three people in a family.\n\nA few nouns are their own measure and need none: 一天 one day, 一年 one year."
+          "en": "To count things, Chinese almost always puts a measure word between the number and the noun: 一个人, one person; 三个人, three people. 个 is the general measure word, and in speech it is the safe choice when you do not know another. Many nouns have their own: 口 counts the people in a household, so 我家有三口人 means there are three people in my family.\n\nA few nouns are their own measure and need none: 一天 one day, 一年 one year."
          },
          "examples": [
           {
@@ -1744,7 +1765,7 @@
            "en": "两人个"
           },
           {
-           "en": "二人"
+           "en": "两个人们"
           }
          ]
         },
