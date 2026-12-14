@@ -18,8 +18,11 @@ jobs:
       contents: read
     timeout-minutes: 90
     steps:
+      # Scheduled runs start only from the default branch (main), but what needs the nightly check is develop, where
+      # pull requests land; main also lacks `make test-race` until the next release.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: develop
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
