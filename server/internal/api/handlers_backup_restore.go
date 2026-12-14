@@ -132,9 +132,10 @@ func (s *adminAPI) handleRestoreDiscard(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleRestoreApply serves POST /api/account/restore/{token}
-// {confirm, password, code?, unresolved?}: the restore replaces all of the
-// user's data, so it needs the username typed, the password again and, for a
-// user with an authenticator, a current code (like PUT /api/account/email).
+// {confirm, password, code?, passkeyConfirmation?, unresolved?}: the restore
+// replaces all of the user's data, so it needs the username typed, the
+// password again and the account's own second step, or a passkey instead
+// (confirmOwn, like PUT /api/account/email).
 func (s *adminAPI) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	u := &p.User

@@ -39,7 +39,7 @@ const HeldMessage = "An update did not finish. Changes stay paused until an admi
 // administrator actorID, with an expected end of WaitLimit from now. When it
 // is already on (the administrator's own, or forced) it is left alone and
 // the update will not end it; a failed update's held maintenance is taken
-// over, and the failed attempt's marked ended.
+// over (the failed attempt stays held until this one completes).
 func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, actorID int64, a Attempt, now time.Time) error {
 	// Marked first: maintenance switched on with no mark would never be
 	// ended by a settle. A mark with maintenance still off settles as ended.
@@ -56,8 +56,9 @@ func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, a
 		start.OnlyIfOff = false
 		start.OnlyIf = func(cur maintenance.State) bool { return cur.Active && cur.Message == HeldMessage }
 		if _, err = sw.Set(ctx, maintenance.Actor{ID: actorID}, start); err == nil {
-			_, err = db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE maintenance = ? AND id <> ?`, MaintEnded, MaintHeld, a.ID)
-			return err
+			// The failed attempt stays "held" until this one completes; a
+			// refusal holds the maintenance again (SettleMaintenance).
+			return nil
 		}
 		if errors.Is(err, maintenance.ErrChanged) {
 			err = maintenance.ErrAlreadyOn
@@ -156,6 +157,17 @@ func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) 
 		case !st.Active:
 		case !ownedBy(st, s.target, requested):
 			next = MaintUntouched
+		case s.state == AttemptRejected && heldBefore(ctx, db, s.id):
+			// A refused retry of a failed update changed nothing: the
+			// server is still the one that failed, so it stays held.
+			next = MaintHeld
+			now, err := sw.Set(ctx, UpdateActor, maintenance.Change{Active: true, Message: HeldMessage, OnlyIf: owned})
+			switch {
+			case errors.Is(err, maintenance.ErrChanged):
+				next = changedMeanwhile(now)
+			case err != nil:
+				return err
+			}
 		case s.state == AttemptCompleted || s.state == AttemptRejected:
 			now, err := sw.Set(ctx, UpdateActor, maintenance.Change{OnlyIf: owned})
 			switch {
@@ -180,6 +192,20 @@ func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) 
 		if _, err := db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE id = ? AND maintenance = ?`, next, s.id, MaintOn); err != nil {
 			return err
 		}
+		if s.state == AttemptCompleted && next == MaintEnded {
+			// The failed attempts whose held maintenance this one took over.
+			if _, err := db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE maintenance = ? AND id < ?`, MaintEnded, MaintHeld, s.id); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
+}
+
+// heldBefore reports whether an attempt before id still holds maintenance:
+// id took it over (StartMaintenance).
+func heldBefore(ctx context.Context, db *sql.DB, id int64) bool {
+	var n int
+	err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM update_attempts WHERE maintenance = ? AND id < ?`, MaintHeld, id).Scan(&n)
+	return err == nil && n > 0
 }

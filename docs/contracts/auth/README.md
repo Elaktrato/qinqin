@@ -489,7 +489,8 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - `POST /api/auth/login` may answer 503 `mail_outage` (second step by email while mail is down): retry later.
 - `PUT /api/account/email` from a full session asks for the second step like the other own sensitive changes:
   `code` (authenticator or recovery code) for accounts with an authenticator, a recovery code for accounts whose
-  second step is a passkey, or `passkeyConfirmation` instead of password and code (contract 120).
+  second step is a passkey, the code from `POST /api/account/confirm/code` for accounts whose second step is an emailed
+  code (contract 173), or `passkeyConfirmation` instead of password and code (contract 120).
 
 ## Changelog
 
