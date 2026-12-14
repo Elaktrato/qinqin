@@ -456,6 +456,9 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 			log.Printf("update: end maintenance after the refusal of attempt %d: %v", a.ID, mErr)
 		}
 	})
+	// Scheduled before the answer: a client that leaves, or a refusal
+	// that could not end the maintenance, still gets the attempt settled.
+	s.settleAfterTheWait(update.WaitLimit + time.Minute)
 	timer := time.NewTimer(providerAnswerWait)
 	defer timer.Stop()
 	select {
@@ -477,7 +480,6 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 		writeInternal(w, r)
 		return
 	}
-	s.settleAfterTheWait(update.WaitLimit + time.Minute)
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusAccepted, map[string]any{"attempt": cur[0], "waitSeconds": int64(update.WaitLimit.Seconds())})
 }

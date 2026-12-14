@@ -29,9 +29,13 @@ type GroupDay struct {
 	Day         string `json:"day"`
 	ActiveUsers int64  `json:"activeUsers"` // active members with any study event that day
 	Reviews     int64  `json:"reviews"`     // their reviews, a changed grade counted once
-	// Hidden: fewer than MinUsageMembers studied that day, so its numbers
-	// (0 here) would be one or two people's (the kept row has them); or the
-	// day is not kept yet and maintenance keeps it from being stored.
+	// Reviewers: the members with a review that day; never answered, only
+	// kept so that a day's reviews are never one or two people's.
+	Reviewers int64 `json:"-"`
+	// Hidden: fewer than MinUsageMembers studied that day, or between one
+	// and MinUsageMembers-1 reviewed, so its numbers (0 here) would be one
+	// or two people's (the kept row has them); or the day is not kept yet
+	// and maintenance keeps it from being stored.
 	Hidden bool `json:"hidden"`
 }
 
@@ -118,7 +122,7 @@ func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time,
 		return d, err
 	}
 	for i := range d.Days {
-		if d.Days[i].ActiveUsers < MinUsageMembers {
+		if g := d.Days[i]; g.ActiveUsers < MinUsageMembers || (g.Reviewers > 0 && g.Reviewers < MinUsageMembers) {
 			d.Days[i] = GroupDay{Day: d.Days[i].Day, Hidden: true}
 		}
 	}
@@ -137,7 +141,9 @@ func joinedBy(joined []string, end string) int {
 }
 
 // usageDays fills d.Days from the kept closed days, working out and keeping
-// the ones not kept yet.
+// the ones not kept yet. The answer always comes from the kept rows: when two
+// requests work out the same day at once, the second insert is ignored and
+// both answer the first one's row.
 func usageDays(ctx context.Context, q dbx.Execer, group int64, first time.Time, from, to string, days int, keep bool, d *GroupData) error {
 	d.Days = make([]GroupDay, days)
 	index := make(map[string]int, days)
@@ -146,55 +152,93 @@ func usageDays(ctx context.Context, q dbx.Execer, group int64, first time.Time, 
 		d.Days[i].Day = day
 		index[day] = i
 	}
-	kept := make(map[string]GroupDay, days)
-	rows, err := q.QueryContext(ctx, `SELECT day, active_users, reviews FROM group_usage_days WHERE group_id = ? AND day >= ? AND day < ?`,
-		group, from[:10], to[:10])
+	kept, err := keptDays(ctx, q, group, from[:10], to[:10])
 	if err != nil {
-		return fmt.Errorf("group dashboard: kept days: %w", err)
+		return err
 	}
+	if len(kept) < days && keep {
+		if err := keepDays(ctx, q, group, from, to, index, kept); err != nil {
+			return err
+		}
+		if kept, err = keptDays(ctx, q, group, from[:10], to[:10]); err != nil {
+			return err
+		}
+	}
+	for i, g := range d.Days {
+		if k, ok := kept[g.Day]; ok {
+			d.Days[i] = k
+		} else {
+			// Maintenance: a read stores nothing, and a day shown unkept
+			// could differ once kept later; it shows as hidden until then.
+			d.Days[i] = GroupDay{Day: g.Day, Hidden: true}
+		}
+	}
+	return nil
+}
+
+// keptDays reads the group's kept days in [from, to).
+func keptDays(ctx context.Context, q dbx.Execer, group int64, from, to string) (map[string]GroupDay, error) {
+	kept := map[string]GroupDay{}
+	rows, err := q.QueryContext(ctx, `SELECT day, active_users, reviews, reviewers FROM group_usage_days WHERE group_id = ? AND day >= ? AND day < ?`,
+		group, from, to)
+	if err != nil {
+		return nil, fmt.Errorf("group dashboard: kept days: %w", err)
+	}
+	defer rows.Close()
 	for rows.Next() {
 		var g GroupDay
-		if err := rows.Scan(&g.Day, &g.ActiveUsers, &g.Reviews); err != nil {
-			rows.Close()
-			return fmt.Errorf("group dashboard: kept days: %w", err)
+		if err := rows.Scan(&g.Day, &g.ActiveUsers, &g.Reviews, &g.Reviewers); err != nil {
+			return nil, fmt.Errorf("group dashboard: kept days: %w", err)
 		}
 		kept[g.Day] = g
 	}
-	rows.Close()
 	if err := rows.Err(); err != nil {
-		return fmt.Errorf("group dashboard: kept days: %w", err)
+		return nil, fmt.Errorf("group dashboard: kept days: %w", err)
 	}
-	if len(kept) == days {
-		for i := range d.Days {
-			d.Days[i] = kept[d.Days[i].Day]
-		}
-		return nil
+	return kept, nil
+}
+
+// keepDays works out and stores the days of index not in kept (a row
+// already there wins).
+func keepDays(ctx context.Context, q dbx.Execer, group int64, from, to string, index map[string]int, kept map[string]GroupDay) error {
+	worked := make(map[string]GroupDay, len(index))
+	for day := range index {
+		worked[day] = GroupDay{Day: day}
 	}
 	// As the server dashboard: the members are the outer loop, each one
 	// range of idx_study_events_user_ts. A member's study counts only from
 	// the moment they joined: otherwise comparing the chart before and after
 	// someone joins would show that one person's days (#382 review).
-	if err := eachDayArgs(ctx, q, `
-		SELECT substr(e.ts, 1, 10), COUNT(DISTINCT e.user_id), COALESCE(SUM(e.type = 'review' AND `+overview.NotReplacing+`), 0)
+	rows, err := q.QueryContext(ctx, `
+		SELECT substr(e.ts, 1, 10), COUNT(DISTINCT e.user_id), COALESCE(SUM(e.type = 'review' AND `+overview.NotReplacing+`), 0),
+			COUNT(DISTINCT CASE WHEN e.type = 'review' AND `+overview.NotReplacing+` THEN e.user_id END)
 		FROM group_members m JOIN users u ON u.id = m.user_id CROSS JOIN study_events e INDEXED BY idx_study_events_user_ts
 		WHERE m.group_id = ?3 AND m.status = 'active' AND u.disabled_at IS NULL AND e.user_id = m.user_id AND e.ts >= ?1 AND e.ts < ?2
 			AND e.ts >= m.joined_at
-		GROUP BY 1`, []any{from, to, group}, index, func(i int, a, b int64) { d.Days[i].ActiveUsers, d.Days[i].Reviews = a, b }); err != nil {
+		GROUP BY 1`, from, to, group)
+	if err != nil {
 		return fmt.Errorf("group dashboard: study: %w", err)
 	}
-	for i, g := range d.Days {
-		if k, ok := kept[g.Day]; ok {
-			d.Days[i] = k
+	for rows.Next() {
+		var g GroupDay
+		if err := rows.Scan(&g.Day, &g.ActiveUsers, &g.Reviews, &g.Reviewers); err != nil {
+			rows.Close()
+			return fmt.Errorf("group dashboard: study: %w", err)
+		}
+		if _, ok := index[g.Day]; ok {
+			worked[g.Day] = g
+		}
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return fmt.Errorf("group dashboard: study: %w", err)
+	}
+	for day, g := range worked {
+		if _, ok := kept[day]; ok {
 			continue
 		}
-		if !keep {
-			// Maintenance: a read stores nothing, and a day shown unkept
-			// could differ once kept later; it shows as hidden until then.
-			d.Days[i] = GroupDay{Day: g.Day}
-			continue
-		}
-		if _, err := q.ExecContext(ctx, `INSERT INTO group_usage_days (group_id, day, active_users, reviews) VALUES (?, ?, ?, ?)
-			ON CONFLICT DO NOTHING`, group, g.Day, g.ActiveUsers, g.Reviews); err != nil {
+		if _, err := q.ExecContext(ctx, `INSERT INTO group_usage_days (group_id, day, active_users, reviews, reviewers) VALUES (?, ?, ?, ?, ?)
+			ON CONFLICT DO NOTHING`, group, g.Day, g.ActiveUsers, g.Reviews, g.Reviewers); err != nil {
 			return fmt.Errorf("group dashboard: keep day: %w", err)
 		}
 	}

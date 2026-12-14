@@ -3,10 +3,12 @@ package journalshare_test
 import (
 	"errors"
 	"testing"
+	"time"
 
 	"qinqin/internal/groups"
 	"qinqin/internal/journal"
 	"qinqin/internal/journalshare"
+	"qinqin/internal/safety"
 )
 
 // An author who leaves a group stops sharing with it (#424 review). The
@@ -61,5 +63,29 @@ func TestAChosenPersonWhoIsNoLongerAFriendLosesTheShare(t *testing.T) {
 	}
 	if list, err := w.s.SharedWith(ctx, w.cat); err != nil || len(list) > 0 {
 		t.Errorf("cat's shared list: %+v, %v", list, err)
+	}
+}
+
+// A viewer with a direct target row that outlived the friendship sees the
+// share through a group, so a report goes to that group's admins (#424
+// review): the moderation scope follows the same liveness as Access.
+func TestAStaleDirectRowDoesNotMoveTheReportOutOfTheGroup(t *testing.T) {
+	w := newWorld(t)
+	sh := w.share(t, []int64{w.ben}, []int64{w.class})
+	if _, err := w.db.Exec(`DELETE FROM friends WHERE (user_id = ? AND target_id = ?) OR (user_id = ? AND target_id = ?)`,
+		w.ann, w.ben, w.ben, w.ann); err != nil {
+		t.Fatal(err)
+	}
+	if _, via, err := w.s.Access(ctx, w.ben, sh.ID); err != nil || via == nil || *via != w.class {
+		t.Fatalf("ben's access = %v through %v, want the class", err, via)
+	}
+	st := &safety.Store{DB: w.db, Now: func() time.Time { return w.now }}
+	if ok, err := st.Report(ctx, w.ben, safety.ReportInput{Target: safety.Target{Kind: journalshare.KindShare, ID: sh.ID}, Reason: safety.Reasons()[0]}); err != nil || !ok {
+		t.Fatalf("report = %v, %v", ok, err)
+	}
+	var group *int64
+	w.db.QueryRow(`SELECT group_id FROM reports`).Scan(&group)
+	if group == nil || *group != w.class {
+		t.Errorf("report's group = %v, want the class %d", group, w.class)
 	}
 }

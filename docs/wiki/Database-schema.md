@@ -997,6 +997,7 @@ Created by [`126_group_usage_days`](https://github.com/Elaktrato/qinqin/blob/dev
 | day | `TEXT` | no | — | PK 2 |  |
 | active_users | `INTEGER` | no | — |  |  |
 | reviews | `INTEGER` | no | — |  |  |
+| reviewers | `INTEGER` | no | — |  |  |
 
 ### hidden_content
 

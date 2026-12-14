@@ -16,7 +16,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals
   (`dashboard/group.json`): members, daily active members and reviews, open reports and waiting corrections, the
   size of the group's dictionaries. Never a member's own number or name: the daily chart covers closed days only, counts a member from
-  when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end and four studied on it (`hidden` otherwise).
+  when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end and four studied on it, with none or at least four reviewing (`hidden` otherwise).
 
 ## #381 — dictionary scope and correction labels in the lookup popup (contract 173)
 

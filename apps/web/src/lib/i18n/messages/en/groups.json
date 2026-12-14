@@ -86,7 +86,7 @@
 	"groups.class.unmarkNamed": "Mark {title} not done",
 	"groups.class.unmarked": "{title} is no longer marked done.",
 	"groups.dashboard.closedDays": "The chart ends yesterday and starts on the first day the group had four members: a day shows once it is over, and stays as it was.",
-	"groups.dashboard.dayHidden": "{day}: fewer than four members studied, not shown",
+	"groups.dashboard.dayHidden": "{day}: too few members studied or reviewed, not shown",
 	"groups.dashboard.dictionaries": "The group’s own dictionaries take {size}.",
 	"groups.dashboard.intro": "Totals for the group’s active members. Each member’s own numbers are in the list below.",
 	"groups.dashboard.loadError": "Could not load the group’s totals.",

@@ -91,7 +91,7 @@ func LatestSafetyExport(dataDir string, userID int64) (string, bool) {
 	return filepath.Join(SafetyDir(dataDir, userID), best), true
 }
 
-// SweepSafetyExports applies the retention rule (newest three or 7 days) to every user.
+// SweepSafetyExports applies the retention rule (the newest three, however old) to every user.
 func SweepSafetyExports(dataDir string, _ time.Duration, now time.Time) {
 	root := filepath.Join(dataDir, "backups", "pre-restore")
 	users, _ := os.ReadDir(root)

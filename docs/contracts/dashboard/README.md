@@ -35,15 +35,15 @@ person's days, so the usage chart:
 - shows a day only when at least four of the counted members, the viewer included, had joined by its end (the totals
   less the admin's own numbers would otherwise be one or two people's days). Members only join later, so those are the
   window's last days: `usage` starts at the first of them, and is empty (`[]`) when there is none;
-- hides a day on which fewer than four members studied (`hidden: true`, with `activeUsers` and `reviews` 0): with the
-  viewer's own numbers known, the rest would be one or two people's day;
+- hides a day on which fewer than four members studied, or only one to three of them reviewed (`hidden: true`, with
+  `activeUsers` and `reviews` 0): with the viewer's own numbers known, the rest would be one or two people's day;
 - works out and keeps no new day while maintenance is on (a read stores nothing): such a day shows as hidden until
   it can be kept.
 
 | Part | Meaning |
 |---|---|
 | `members` | active members (`total`), its group admins, people asked to join who have not accepted (`pending`); `active7`/`active30` as the server dashboard's |
-| `usage` | one entry per closed UTC day of the window (yesterday back) from the first day four members had joined, `hidden` when fewer than four studied: members with any study event, their reviews (a changed grade counted once) |
+| `usage` | one entry per closed UTC day of the window (yesterday back) from the first day four members had joined, `hidden` when fewer than four studied or one to three reviewed: members with any study event, their reviews (a changed grade counted once) |
 | `queues` | as the viewer's own queues count them: open reports about the group's content, never one about the viewer (`../safety/`); dictionary corrections suggested for the group and waiting, without those of someone the viewer blocked or who blocked them (`../corrections/`) |
 | `dictionaryBytes` | the size of the group's own dictionaries (`../yomitan/` "Scopes") |
 

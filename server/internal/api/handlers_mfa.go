@@ -394,7 +394,7 @@ func (s *authAPI) handleConfirmCode(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "no_email_step", "This account does not confirm changes with an emailed code.")
 		return
 	}
-	s.mailUserCode(w, r, p.User, auth.ChallengeReauth, mail.KindMFACode)
+	s.mailUserCode(w, r, p.User, auth.ChallengeReauth, mail.KindConfirmChange)
 }
 
 // mailUserCode mails a fresh code of the user's challenge of this kind (made
