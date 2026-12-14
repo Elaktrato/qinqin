@@ -202,7 +202,7 @@ func SettleAttempts(ctx context.Context, db *sql.DB, running string, now time.Ti
 	return settleLateArrival(ctx, db, running, now)
 }
 
-// settleLateArrival completes the newest attempt when it timed out and held
+// settleLateArrival completes the newest held attempt when it timed out and held
 // maintenance but its new version came up after all (a slow provider): the
 // attempt is completed, and its maintenance goes back to "on" so that
 // SettleMaintenance ends it while it is still the update's own (#380
@@ -210,9 +210,13 @@ func SettleAttempts(ctx context.Context, db *sql.DB, running string, now time.Ti
 func settleLateArrival(ctx context.Context, db *sql.DB, running string, now time.Time) error {
 	var id int64
 	var from, state string
-	err := db.QueryRowContext(ctx, `SELECT id, from_version, state FROM update_attempts
-		WHERE id = (SELECT MAX(id) FROM update_attempts) AND state IN (?, ?) AND maintenance = ?`,
-		AttemptTimedOut, AttemptCompleted, MaintHeld).Scan(&id, &from, &state)
+	// The newest held one with no completed attempt after it: a later
+	// refused retry changed nothing and does not stand in its way.
+	err := db.QueryRowContext(ctx, `SELECT id, from_version, state FROM update_attempts a
+		WHERE state IN (?, ?) AND maintenance = ?
+			AND NOT EXISTS (SELECT 1 FROM update_attempts l WHERE l.id > a.id AND l.state = ?)
+		ORDER BY id DESC LIMIT 1`,
+		AttemptTimedOut, AttemptCompleted, MaintHeld, AttemptCompleted).Scan(&id, &from, &state)
 	if err == sql.ErrNoRows {
 		return nil
 	}

@@ -97,7 +97,9 @@ version settles it as it starts) or `rejected`; when it is `timed_out` or `older
 update did not finish. …` and no expected end (`maintenance: "held"`) until an administrator ends it, or the target comes up late after all:
 the next attempt also takes a held maintenance over (its message becomes the new start message; the failed attempt
 stays `held` until the retry completes, then becomes `ended`; a refused retry holds it again and is `held` too; an attempt that finds maintenance off, because an administrator
-ended it, marks the earlier `held` attempts `ended`); and when the newest attempt is `timed_out` and held and a newer version starts, it becomes `completed` and its held
+ended it, marks the earlier `held` attempts `ended`). Once no attempt is `on`, a settle brings `held` attempts in step:
+`ended` when an administrator ended maintenance, `""` when they changed its message; a completed attempt that
+ends maintenance marks every `held` attempt `ended`, and a late arrival is found past a refused retry; and when the newest attempt is `timed_out` and held and a newer version starts, it becomes `completed` and its held
 maintenance ends as above (unless an administrator made it theirs). The two messages an update writes are fixed English (`Updating to
 version X. Changes are paused for a few minutes.` and `An update did not finish. …`); the web shows them in the
 interface's language. Maintenance an

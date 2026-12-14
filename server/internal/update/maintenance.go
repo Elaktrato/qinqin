@@ -200,13 +200,41 @@ func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) 
 			return err
 		}
 		if s.state == AttemptCompleted && next == MaintEnded {
-			// The failed attempts whose held maintenance this one took over.
-			if _, err := db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE maintenance = ? AND id < ?`, MaintEnded, MaintHeld, s.id); err != nil {
+			// The failed attempts whose held maintenance this one ended
+			// (taken over, or held again by a refused retry).
+			if _, err := db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE maintenance = ? AND id <> ?`, MaintEnded, MaintHeld, s.id); err != nil {
 				return err
 			}
 		}
 	}
-	return nil
+	return releaseHeld(ctx, db, sw)
+}
+
+// releaseHeld brings the held attempts in step once no update is under way:
+// maintenance an administrator ended makes them ended, and maintenance they
+// made their own (another message) makes them "" (#380 review); otherwise
+// the update page kept saying maintenance stays on.
+func releaseHeld(ctx context.Context, db *sql.DB, sw *maintenance.Switch) error {
+	var on int
+	if err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM update_attempts WHERE maintenance = ?`, MaintOn).Scan(&on); err != nil {
+		return err
+	}
+	if on > 0 || sw.Forced != nil {
+		return nil // a takeover keeps the failed attempt held until it settles
+	}
+	st, err := sw.State(ctx)
+	if err != nil {
+		return err
+	}
+	next := MaintEnded
+	switch {
+	case st.Active && st.Message == HeldMessage:
+		return nil
+	case st.Active:
+		next = MaintUntouched
+	}
+	_, err = db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE maintenance = ?`, next, MaintHeld)
+	return err
 }
 
 // heldBefore reports whether an attempt before id still holds maintenance:
