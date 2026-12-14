@@ -76,6 +76,7 @@
 			clips={[]}
 			speakText={question.prompt}
 			lang={voiceLang}
+			reading={taiwan && word?.taiwan ? word.taiwan : undefined}
 			{deviceVoice}
 			label={t('courses.question.play')}
 		/>

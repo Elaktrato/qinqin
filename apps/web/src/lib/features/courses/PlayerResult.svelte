@@ -14,6 +14,7 @@
 	import { Button, ResultHead, Row, SectionHeading } from '#lib/ui/index.ts';
 	import type { WordInfo } from './flow';
 	import { roadmap } from './roadmap';
+	import { pinyinOf, taiwanFirst } from './taiwan';
 	import { courseHref } from './route';
 	import type { GapItem, PlacementStep, Review } from './tests';
 	import TestReview from './TestReview.svelte';
@@ -74,6 +75,8 @@
 	const roman = useRomanisation();
 	const language = $derived(course?.language ?? '');
 	const lang = $derived(studyLang(language, { variant }) ?? language);
+	// A Taiwan learner sees each word's Taiwan reading, as on its card (#567).
+	const taiwan = $derived(taiwanFirst(language, variant, roman.prefs));
 	const percent = $derived(
 		summary.total > 0 ? formatPercent(summary.score / summary.total, { maximumFractionDigits: 0 }) : ''
 	);
@@ -133,7 +136,11 @@
 			<ul class="rows">
 				{#each words as key (key)}
 					{@const w = info.get(key)}
-					{@const reading = w ? roman.text(w.reading, language) : ''}
+					{@const reading = w
+						? [roman.text(pinyinOf(w, taiwan), language), roman.text(w.bopomofo ?? '', language)]
+								.filter(Boolean)
+								.join(' ')
+						: ''}
 					<li>
 						<Row
 							label={w?.form ?? key}

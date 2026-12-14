@@ -64,6 +64,7 @@
 							clips={[]}
 							speakText={e.text}
 							lang={voiceLangOf(language, taiwan)}
+							reading={taiwan && e.taiwan ? e.taiwan : undefined}
 							{deviceVoice}
 							label={t('courses.page.play')}
 						/>

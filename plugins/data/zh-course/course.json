@@ -454,7 +454,7 @@
        "pages": [
         {
          "body": {
-          "en": "Pinyin's table puts the initials in rows and the finals in columns. You need not learn it by heart: learn to hear the sounds that differ by one feature. Each line is such a pair or family, with its bopomofo:\n\nb ㄅ and p ㄆ: 八 bā, 趴 pā (a puff of air)\nd ㄉ and t ㄊ: 搭 dā, 他 tā\ng ㄍ and k ㄎ: 哥 gē, 科 kē\nj ㄐ, q ㄑ and x ㄒ: 鸡 jī, 七 qī, 西 xī\nzh ㄓ, ch ㄔ and sh ㄕ: 知 zhī, 吃 chī, 师 shī\nz ㄗ, c ㄘ and s ㄙ: 字 zì, 次 cì, 四 sì\nan ㄢ and ang ㄤ: 山 shān, 伤 shāng\nen ㄣ and eng ㄥ: 分 fēn, 风 fēng\nin ㄧㄣ and ing ㄧㄥ: 心 xīn, 星 xīng\n\nListen to each pair, then try the checks."
+          "en": "Pinyin's table puts the initials in rows and the finals in columns. You need not learn it by heart: learn to hear the sounds that differ by one feature. Each line is such a pair or family, with its bopomofo:\n\nb ㄅ and p ㄆ: 八 bā, 趴 pā (a puff of air)\nd ㄉ and t ㄊ: 搭 dā, 他 tā\ng ㄍ and k ㄎ: 哥 gē, 科 kē\nj ㄐ, q ㄑ and x ㄒ: 鸡 jī, 七 qī, 西 xī\nzh ㄓ, ch ㄔ and sh ㄕ: 知 zhī, 吃 chī, 师 shī\nz ㄗ, c ㄘ and s ㄙ: 字 zì, 次 cì, 四 sì\n\nListen to each pair."
          },
          "examples": [
           {
@@ -472,19 +472,54 @@
            }
           },
           {
-           "text": "知",
-           "reading": "zhī",
+           "text": "哥",
+           "reading": "gē",
            "translation": {
-            "en": "to know (zh)"
+            "en": "older brother (g)"
            }
           },
           {
-           "text": "师",
-           "reading": "shī",
+           "text": "科",
+           "reading": "kē",
            "translation": {
-            "en": "teacher (sh)"
+            "en": "subject (k)"
            }
           },
+          {
+           "text": "七",
+           "reading": "qī",
+           "translation": {
+            "en": "seven (q)"
+           }
+          },
+          {
+           "text": "西",
+           "reading": "xī",
+           "translation": {
+            "en": "west (x)"
+           }
+          },
+          {
+           "text": "字",
+           "reading": "zì",
+           "translation": {
+            "en": "character (z)"
+           }
+          },
+          {
+           "text": "次",
+           "reading": "cì",
+           "translation": {
+            "en": "time, occurrence (c)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The finals differ at the end: n with the tongue tip up behind the teeth, ng at the back like English sing.\n\nan ㄢ and ang ㄤ: 山 shān, 伤 shāng\nen ㄣ and eng ㄥ: 分 fēn, 风 fēng\nin ㄧㄣ and ing ㄧㄥ: 心 xīn, 星 xīng\n\nIn everyday speech in Taiwan many people say in and ing (and en and eng) alike; learn to hear the standard difference anyway. Listen to each pair, then try the checks."
+         },
+         "examples": [
           {
            "text": "山",
            "reading": "shān",
@@ -497,6 +532,20 @@
            "reading": "shāng",
            "translation": {
             "en": "wound (ang)"
+           }
+          },
+          {
+           "text": "分",
+           "reading": "fēn",
+           "translation": {
+            "en": "minute (en)"
+           }
+          },
+          {
+           "text": "风",
+           "reading": "fēng",
+           "translation": {
+            "en": "wind (eng)"
            }
           },
           {
@@ -661,7 +710,7 @@
        "pages": [
         {
          "body": {
-          "en": "A syllable in bopomofo is at most three symbols and a tone mark: an initial, a medial (ㄧ ㄨ or ㄩ) and a final. 家 is ㄐ + ㄧ + ㄚ, 好 is ㄏ + ㄠ with ˇ. The tone mark comes after the last symbol, except ˙, which comes before. The 1st tone has no mark.\n\nBeside a character, the symbols run top to bottom to its right; in a line of text they run left to right. Next, the Scripts trainer teaches the symbols in three groups: the 21 initials, the 3 medials and the 13 finals. The tones come after this unit."
+          "en": "A syllable in bopomofo is at most three symbols and a tone mark: an initial, a medial (ㄧ ㄨ or ㄩ) and a final. 家 is ㄐ + ㄧ + ㄚ, 好 is ㄏ + ㄠ with ˇ. The tone mark comes after the last symbol, except ˙, which comes before. The 1st tone has no mark.\n\nBeside a character, the symbols run top to bottom to its right; in a line of text they run left to right. Next, the Scripts trainer teaches the symbols in four groups: the 21 initials, the 3 medials, the 13 finals and the 4 tone marks (ˊ ˇ ˋ ˙). The tones unit comes after this one and explains how they sound."
          },
          "examples": [
           {
@@ -1199,7 +1248,7 @@
        "pages": [
         {
          "body": {
-          "en": "In a word of two syllables each syllable keeps its tone, and together they make a shape you learn to hear: high then rising in 中文, falling then low in 汉语. Listen to these pairs and say them after the voice.\n\nRemember the changes: 你好 is said ní hǎo, and a 3rd tone before another tone stays low (好吃)."
+          "en": "In a word of two syllables each syllable keeps its tone, and together they make a shape you learn to hear: high then rising in 中文, falling then low in 汉语. Listen to these pairs and say them after the voice.\n\nRemember the changes: 你好 is said ní hǎo, and a 3rd tone before a 1st, 2nd or 4th tone stays low (好吃)."
          },
          "examples": [
           {
@@ -5238,6 +5287,10 @@
   "播放": "bò fàng",
   "亚洲": "Yǎ zhōu",
   "暂时": "zhàn shí",
-  "暂停": "zhàn tíng"
+  "暂停": "zhàn tíng",
+  "理发": "lǐ fǎ",
+  "差不多": "chā bù duō",
+  "差点儿": "chā diǎn r",
+  "一会儿": "yì huǐ r"
  }
 }

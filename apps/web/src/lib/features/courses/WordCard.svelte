@@ -36,6 +36,7 @@
 			clips={[]}
 			speakText={word.form}
 			lang={voiceLangOf(language, taiwan)}
+			reading={taiwan && word.taiwan ? word.taiwan : undefined}
 			{deviceVoice}
 			label={word.form}
 		/>

@@ -63,7 +63,7 @@ time.
   without a voice, and the lesson's last page says how many were left out, with a link to Settings → Sound.
 - **Taiwan's Mandarin:** with traditional characters or bopomofo alone, the course teaches Taiwan's readings (星期 is
   xīngqí, ㄒㄧㄥ ㄑㄧˊ) where they differ from the mainland's, and its voice is a Taiwan one (zh-TW) when your device
-  has it. Bopomofo is always shown in Taiwan's reading. A word in a lesson shows its pinyin and its bopomofo, each as
+  has it. The server's natural voice keeps its own accent but is given the Taiwan reading of a word or line that has one. Bopomofo is always shown in Taiwan's reading. A word in a lesson shows its pinyin and its bopomofo, each as
   your reading setting allows.
 - **Build sentences:** put the word tiles in order to make the sentence for a translation; the right sentence and its
   reading show after.

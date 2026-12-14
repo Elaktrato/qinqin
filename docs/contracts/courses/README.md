@@ -96,7 +96,8 @@ Unknown members are refused (so is a `words` list).
   gives for the word's pinyin (CC-CEDICT "Taiwan pr. [le4 se4]" on a line of that reading, tone-marked like the
   readings; empty when it gives none or the same).
 - `frequency`: the first live frequency pack of the language (priority order): `{pack, rows: [{key, form, reading,
-  entryId, rank}]}` — the level words' ranks, or, without a level pack, the pack's top words.
+  taiwan, entryId, rank}]}` — the level words' ranks, or, without a level pack, the pack's top words (`taiwan` as a
+  level word's).
 - `labels`: topic labels by key; a word's topics are every row of its key, the word row first, then the senses
   (`topics.File.TopicsForKey`).
 - `grammar`: the installed grammar points.

@@ -6,7 +6,12 @@
 			"id": "bopomofo",
 			"language": "zh",
 			"voice": "zh-TW",
-			"groups": ["initial", "medial", "final", "tone"],
+			"groups": [
+				"initial",
+				"medial",
+				"final",
+				"tone"
+			],
 			"items": [
 				{
 					"glyph": "ㄅ",
@@ -187,7 +192,10 @@
 					"group": "medial",
 					"sound": "迂",
 					"key": "M",
-					"alt": ["v", "yu"],
+					"alt": [
+						"v",
+						"yu"
+					],
 					"note": "Pinyin writes it yu at the start of a syllable and u after j, q and x: ㄐㄩ is ju."
 				},
 				{
@@ -218,7 +226,9 @@
 					"group": "final",
 					"sound": "欸",
 					"key": ",",
-					"alt": ["e"],
+					"alt": [
+						"e"
+					],
 					"note": "Mostly after ㄧ or ㄩ: ㄧㄝ is ye, ㄩㄝ is yue."
 				},
 				{
@@ -286,7 +296,7 @@
 				},
 				{
 					"glyph": "ˊ",
-					"roman": "2nd tone",
+					"roman": "má",
 					"group": "tone",
 					"sound": "麻",
 					"key": "6",
@@ -294,7 +304,7 @@
 				},
 				{
 					"glyph": "ˇ",
-					"roman": "3rd tone",
+					"roman": "mǎ",
 					"group": "tone",
 					"sound": "馬",
 					"key": "3",
@@ -302,7 +312,7 @@
 				},
 				{
 					"glyph": "ˋ",
-					"roman": "4th tone",
+					"roman": "mà",
 					"group": "tone",
 					"sound": "罵",
 					"key": "4",
@@ -310,9 +320,9 @@
 				},
 				{
 					"glyph": "˙",
-					"roman": "neutral tone",
+					"roman": "ma",
 					"group": "tone",
-					"sound": "嗎",
+					"sound": "好嗎",
 					"key": "7",
 					"note": "Written before the syllable: ˙ㄇㄚ is ma. On the keyboard it is typed last, like the other tones."
 				}
