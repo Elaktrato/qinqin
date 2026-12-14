@@ -285,6 +285,15 @@ func failKind(err error) string {
 	return update.FailUnreachable
 }
 
+// mayStillRun reports whether a failed provider call may still have reached
+// the provider: it ran out its whole TriggerLimit (ctx) without an answer,
+// as a slow image pull does. That is no refusal: the attempt runs on, and
+// its settle completes it or holds the maintenance (#380 review). A quick
+// failure (refused, unreachable, a dial timeout) changed nothing.
+func mayStillRun(ctx context.Context, kind string) bool {
+	return kind == update.FailTimeout && errors.Is(ctx.Err(), context.DeadlineExceeded)
+}
+
 // handleApplyUpdate serves POST /api/admin/update/apply {target, confirm,
 // currentPassword, code?, skipBackup?}: the checks in the order of the
 // contract, then the provider; 202 with the attempt.
@@ -447,6 +456,11 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 			return
 		}
 		kind := failKind(err)
+		if mayStillRun(ctx, kind) {
+			s.markSent(dbctx, a.ID)
+			log.Printf("update: the %s provider did not answer attempt %d in time; waiting for the new version", s.providerConfig().Kind, a.ID)
+			return
+		}
 		if mErr := update.MarkRejected(dbctx, s.db, a.ID, kind, s.now()); mErr != nil {
 			log.Printf("update: record the provider's refusal of attempt %d: %v", a.ID, mErr)
 		}

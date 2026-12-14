@@ -31,7 +31,8 @@ problem?, allowPrivate}`.
 **Outbound rules.** `https://` always; `http://` only with `QINQIN_UPDATE_ALLOW_PRIVATE=1` and only to a private
 address (checked on the address actually dialled). Loopback, RFC 1918, CGNAT and ULA addresses need
 `QINQIN_UPDATE_ALLOW_PRIVATE=1`; link-local, metadata, unspecified and multicast addresses are never reachable. No
-proxy from the environment, no redirect (a 3xx is `rejected`), at most 64 KiB read, 10 minutes for the whole call.
+proxy from the environment, no redirect (a 3xx is `rejected`), at most 64 KiB read, 10 minutes for the whole call. A call that runs out those 10 minutes without an answer is no refusal (the provider may
+still be pulling): the attempt counts as `sent` and settles like any other (`completed`, or `timed_out` and held).
 
 ## The image
 
