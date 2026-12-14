@@ -183,6 +183,19 @@ describe('Settings -> Features in a workspace', () => {
 		expect((screen.getByRole('checkbox', { name: /Journal/ }) as HTMLInputElement).checked).toBe(true);
 	});
 
+	it('a save answered after the scope changed says nothing under the other scope', async () => {
+		let resolve: (v: unknown) => void = () => {};
+		vi.mocked(api).mockImplementationOnce((() => new Promise((r) => (resolve = r))) as never);
+		render(FeatureSettings, { context: ctx.context });
+		await fireEvent.click(screen.getByRole('checkbox', { name: /Decks/ }));
+		await fireEvent.click(screen.getByRole('radio', { name: 'All workspaces' }));
+		resolve({ ...ws, settings: { features: { journal: false, flashcards: false } } });
+		await waitFor(() =>
+			expect((screen.getByRole('checkbox', { name: /Decks/ }) as HTMLInputElement).disabled).toBe(false)
+		);
+		expect(screen.queryByText('Saved')).toBeNull();
+	});
+
 	it('All workspaces switches the account', async () => {
 		render(FeatureSettings, { context: ctx.context });
 		await fireEvent.click(screen.getByRole('radio', { name: 'All workspaces' }));

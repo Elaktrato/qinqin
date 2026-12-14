@@ -35,9 +35,11 @@
 	async function toggle(id: string, event: Event): Promise<void> {
 		const box = event.currentTarget as HTMLInputElement;
 		const enabled = box.checked;
-		// The shell may switch workspace while this saves: the answer then belongs to a row no longer shown.
+		// The shell may switch workspace, or the person the scope, while this saves: the answer then belongs to a
+		// row no longer shown.
 		const forWorkspace = workspace?.id ?? null;
-		const still = (): boolean => (workspace?.id ?? null) === forWorkspace;
+		const forScope = scope;
+		const still = (): boolean => (workspace?.id ?? null) === forWorkspace && scope === forScope;
 		saving = id;
 		saved = null;
 		error = '';
