@@ -710,6 +710,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/dashboard",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/defaults",
 			"class": "read"
 		},
@@ -1143,6 +1147,10 @@
 		},
 		{
 			"pattern": "POST /api/account/avatar",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/confirm/code",
 			"class": "write"
 		},
 		{
@@ -1707,6 +1715,14 @@
 		},
 		{
 			"pattern": "POST /api/push/subscriptions",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension/judge",
 			"class": "write"
 		},
 		{

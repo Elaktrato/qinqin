@@ -434,10 +434,19 @@ func (s *authAPI) handleMe(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	emailStep, err := s.emailSecondStep(r.Context(), p.User, st)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
 	writeJSON(w, http.StatusOK, struct {
 		model.User
 		MFA         auth.MFAState `json:"mfa"`
 		Restriction string        `json:"restriction"`
+		// EmailStep: the account's sign-in asks for an emailed code, so a
+		// sensitive change is confirmed with one too, mailed by POST
+		// /api/account/confirm/code (#424).
+		EmailStep bool `json:"emailStep"`
 		// NeedsCurrentPassword tells the change-password form whether to ask
 		// for the current password up front (everything but the session born
 		// from the temporary-password login).
@@ -450,7 +459,7 @@ func (s *authAPI) handleMe(w http.ResponseWriter, r *http.Request) {
 		// HasPassword is false for an account made through a sign-in
 		// provider until a password is set (#337).
 		HasPassword bool `json:"hasPassword"`
-	}{p.User, st, p.Restriction(), !p.TemporarySession && hasPassword, lang, avatarURL, hasPassword})
+	}{p.User, st, p.Restriction(), emailStep, !p.TemporarySession && hasPassword, lang, avatarURL, hasPassword})
 }
 
 // The access gate. Every handler reaches a session through one of the

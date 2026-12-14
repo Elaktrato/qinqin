@@ -381,6 +381,12 @@ func (s *socialAPI) handleUnfriend(w http.ResponseWriter, r *http.Request) {
 		s.friendsFail(w, r, err)
 		return
 	}
+	// Recipients of a journal share are friends (#424): the pair's direct
+	// shares with each other end with the friendship.
+	if err := s.shareStore().DropPeople(r.Context(), u.ID, id); err != nil {
+		writeInternal(w, r)
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 

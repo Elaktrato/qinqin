@@ -135,6 +135,22 @@ describe('settings enrolment', () => {
 		expect(totpSetup).toHaveBeenCalledWith({ password: 'secret-pass-bobby' });
 	});
 
+	it('offers a passkey-only account its passkey or a recovery code (#424 review)', async () => {
+		setMe({ mfa: { passkeys: 1, totp: false } });
+		const credentials = { get: vi.fn() };
+		vi.stubGlobal('PublicKeyCredential', function PublicKeyCredential() {});
+		Object.defineProperty(navigator, 'credentials', { value: credentials, configurable: true });
+		try {
+			render(TwoFactorSetup, { props: { options: options(), onfinished: vi.fn() }, context: ctx.context });
+			await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
+			await screen.findByLabelText('Password');
+			expect(screen.getByLabelText('Recovery code')).not.toBeNull();
+			expect(screen.getByRole('button', { name: 'Confirm with a passkey instead' })).not.toBeNull();
+		} finally {
+			vi.unstubAllGlobals();
+		}
+	});
+
 	it('shows a wrong password sentence', async () => {
 		vi.mocked(totpSetup).mockRejectedValue(
 			new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }))
@@ -184,6 +200,20 @@ describe('email method path', () => {
 		await fireEvent.click(screen.getByRole('button', { name: /^Email codes/ }));
 		expect(await screen.findByText('b@example.org')).toBeTruthy();
 		expect(putEmail).not.toHaveBeenCalled();
+	});
+
+	it('asks an account with an authenticator for its code to add email codes (#424 review)', async () => {
+		setMe({ id: 1, username: 'bobby', email: 'b@example.org', emailVerified: true, mfa: { totp: true } });
+		vi.mocked(setEmailMethod).mockResolvedValue({ email: true });
+		const onfinished = vi.fn();
+		render(TwoFactorSetup, { props: { options: options(), onfinished }, context: ctx.context });
+		await fireEvent.click(screen.getByRole('button', { name: /^Email codes/ }));
+		await fireEvent.input(await screen.findByLabelText('Password'), { target: { value: 'pw' } });
+		await fireEvent.input(screen.getByLabelText('Code from your app, or a recovery code'), {
+			target: { value: '123456' }
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Turn on email codes' }));
+		await waitFor(() => expect(setEmailMethod).toHaveBeenCalledWith(true, { password: 'pw', code: '123456' }));
 	});
 });
 

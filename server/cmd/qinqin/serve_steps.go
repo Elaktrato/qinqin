@@ -264,6 +264,10 @@ func (in *instance) settleUpdates(ctx context.Context) {
 	log.Print(in.updates.LogLine())
 	if err := update.SettleAttempts(ctx, in.db, in.build.Version, time.Now()); err != nil {
 		log.Printf("update: settle the update log: %v", err)
+	} else if err := update.SettleMaintenance(ctx, in.db, in.maint); err != nil {
+		// #380: the new version runs, so the maintenance its update
+		// switched on ends (a failed update keeps it on).
+		log.Printf("update: settle maintenance after an update: %v", err)
 	}
 }
 

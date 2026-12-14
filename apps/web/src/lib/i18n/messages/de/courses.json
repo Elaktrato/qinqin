@@ -48,6 +48,7 @@
 	"courses.lessonStatus.locked": "Gesperrt",
 	"courses.lessonStatus.next": "Als Nächstes",
 	"courses.lessonStatus.unlocked": "Offen",
+	"courses.page.checksSkipped": "{count, plural, one {{n} Hörfrage dieser Lektion fällt weg: Dafür ist eine Stimme für diese Sprache nötig, auf diesem Gerät oder als KI-Stimme.} other {{n} Hörfragen dieser Lektion fallen weg: Dafür ist eine Stimme für diese Sprache nötig, auf diesem Gerät oder als KI-Stimme.}}",
 	"courses.page.count": "Seite {n} von {of}",
 	"courses.page.play": "Anhören",
 	"courses.placement.allPassed": "Du hast alle Prüfungen bestanden: Der ganze Kurs liegt hinter dir.",

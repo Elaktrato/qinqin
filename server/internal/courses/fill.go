@@ -1,6 +1,7 @@
 package courses
 
 import (
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"slices"
@@ -40,12 +41,13 @@ const (
 	ReasonCharacterLater = "character-later"
 )
 
-// ListWord is one word as the server resolved it: the dictionary entry's key, its display form and reading, and its
-// entry id on this server.
+// ListWord is one word as the server resolved it: the dictionary entry's key, its display form and reading, its
+// Taiwan reading where the dictionary gives one that differs (Chinese; else empty), and its entry id on this server.
 type ListWord struct {
 	Key     string `json:"key"`
 	Form    string `json:"form"`
 	Reading string `json:"reading"`
+	Taiwan  string `json:"taiwan"`
 	EntryID int64  `json:"entryId"`
 }
 
@@ -126,11 +128,14 @@ type FilledUnit struct {
 	Lessons    []LessonSpec `json:"lessons"`
 }
 
-// UnitWord is one word of a unit with its frequency rank (nil: none) and topics.
+// UnitWord is one word of a unit with its bopomofo (Chinese: of the Taiwan reading, else of the reading; else
+// empty), its frequency rank (nil: none) and topics. Taiwan is the course's Taiwan reading of the word when it names
+// one, else the dictionary's.
 type UnitWord struct {
 	ListWord
-	Rank   *int     `json:"rank"`
-	Topics []string `json:"topics"`
+	Bopomofo string   `json:"bopomofo"`
+	Rank     *int     `json:"rank"`
+	Topics   []string `json:"topics"`
 }
 
 // LessonSpec is one lesson of a unit. Words (words), Characters and Scripts (script), Point and Available (grammar)
@@ -162,18 +167,21 @@ type FilledPage struct {
 	AsWritten bool            `json:"asWritten"`
 }
 
-// FilledExample is an example as served: Bopomofo is the reading in bopomofo (Chinese; else empty).
+// FilledExample is an example as served: Taiwan is its Taiwan reading where it differs (else empty), Bopomofo the
+// Taiwan reading, or else the reading, in bopomofo (Chinese; else empty).
 type FilledExample struct {
 	Text        string `json:"text"`
 	Reading     string `json:"reading"`
+	Taiwan      string `json:"taiwan"`
 	Bopomofo    string `json:"bopomofo"`
 	Translation Title  `json:"translation"`
 }
 
-// FilledBuild is a sentence to build as served.
+// FilledBuild is a sentence to build as served, its readings as an example's.
 type FilledBuild struct {
 	Tiles       []string `json:"tiles"`
 	Reading     string   `json:"reading"`
+	Taiwan      string   `json:"taiwan"`
 	Bopomofo    string   `json:"bopomofo"`
 	Translation Title    `json:"translation"`
 }
@@ -298,7 +306,7 @@ func Fill(c *Course, in Input) Filled {
 				uw = words[i]
 			}
 			f.Counts.Placed += len(uw)
-			fu := fillUnit(u, uw, in.Grammar, c.Language)
+			fu := fillUnit(u, uw, in.Grammar, c)
 			if len(fu.Lessons) == 0 && !fu.Test {
 				continue // nothing to do in it: not served (#488)
 			}
@@ -513,7 +521,8 @@ func orEmpty(l []string) []string {
 }
 
 // fillUnit builds a unit's words and lessons in path order (README "Lessons").
-func fillUnit(u Unit, words []candidate, grammar map[string]bool, language string) FilledUnit {
+func fillUnit(u Unit, words []candidate, grammar map[string]bool, c *Course) FilledUnit {
+	language := c.Language
 	fu := FilledUnit{ID: u.ID, Title: u.Title, Topics: orEmpty(u.Topics), Grammar: orEmpty(u.Grammar),
 		Characters: orEmpty(u.Characters), Scripts: orEmpty(u.Scripts), Text: u.Text, Test: u.HasTest(),
 		Words: []UnitWord{}, Lessons: []LessonSpec{}}
@@ -527,7 +536,14 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool, language strin
 	}
 	keys := make([]string, 0, len(words))
 	for _, w := range words {
-		fu.Words = append(fu.Words, UnitWord{ListWord: w.w, Rank: w.rank, Topics: w.topics})
+		lw := w.w
+		if tw, ok := c.Taiwan[lw.Key]; ok {
+			lw.Taiwan = tw
+		}
+		if language != "zh" || lw.Taiwan == lw.Reading {
+			lw.Taiwan = ""
+		}
+		fu.Words = append(fu.Words, UnitWord{ListWord: lw, Bopomofo: bopomofoOf(cmp.Or(lw.Taiwan, lw.Reading), language), Rank: w.rank, Topics: w.topics})
 		keys = append(keys, w.w.Key)
 	}
 	notes := func(after string) {
@@ -563,7 +579,8 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool, language strin
 	if len(u.Build) > 0 {
 		items := make([]FilledBuild, len(u.Build))
 		for i, b := range u.Build {
-			items[i] = FilledBuild{Tiles: slices.Clone(b.Tiles), Reading: b.Reading, Bopomofo: bopomofoOf(b.Reading, language), Translation: b.Translation}
+			items[i] = FilledBuild{Tiles: slices.Clone(b.Tiles), Reading: b.Reading, Taiwan: b.Taiwan,
+				Bopomofo: bopomofoOf(cmp.Or(b.Taiwan, b.Reading), language), Translation: b.Translation}
 		}
 		fu.Lessons = append(fu.Lessons, LessonSpec{ID: KindBuild, Kind: KindBuild, Build: items})
 	}
@@ -580,7 +597,7 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool, language strin
 	return fu
 }
 
-// noteLesson is a note as its lesson, note-<id>, with each example's bopomofo.
+// noteLesson is a note as its lesson, note-<id>, with each example's bopomofo (of its Taiwan reading, if any).
 func noteLesson(n Note, language string) LessonSpec {
 	fn := &FilledNote{Title: n.Title, Pages: make([]FilledPage, len(n.Pages)), Checks: []Check{}}
 	if n.Choice != "" {
@@ -590,7 +607,8 @@ func noteLesson(n Note, language string) LessonSpec {
 	for i, p := range n.Pages {
 		fp := FilledPage{Body: p.Body, Examples: make([]FilledExample, len(p.Examples)), AsWritten: p.AsWritten}
 		for j, e := range p.Examples {
-			fp.Examples[j] = FilledExample{Text: e.Text, Reading: e.Reading, Bopomofo: bopomofoOf(e.Reading, language), Translation: e.Translation}
+			fp.Examples[j] = FilledExample{Text: e.Text, Reading: e.Reading, Taiwan: e.Taiwan,
+				Bopomofo: bopomofoOf(cmp.Or(e.Taiwan, e.Reading), language), Translation: e.Translation}
 		}
 		fn.Pages[i] = fp
 	}

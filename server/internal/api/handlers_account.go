@@ -265,9 +265,9 @@ func (s *authAPI) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	refund()
-	// An authenticator's code, or a recovery code when the second step is a
-	// passkey (#156).
-	if !s.ownSecondStep(w, r, u.ID, req.Code) {
+	// An authenticator's code, a recovery code when the second step is a
+	// passkey (#156), or an emailed code when it is email (#424).
+	if !s.ownSecondStep(w, r, *u, req.Code) {
 		return
 	}
 	s.deleteOwnAccount(w, r, u)
@@ -489,6 +489,13 @@ func (s *authAPI) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
+	// The per-user code budget (#424): a resend starts a fresh challenge with
+	// fresh attempts, so without it the six digits could be guessed in rounds
+	// and an address the caller cannot read marked as theirs.
+	refund, ok := s.codeBudget(w, p.User.ID)
+	if !ok {
+		return
+	}
 	ch, err := auth.VerifyUserCode(r.Context(), s.db, p.User.ID, auth.ChallengeEmailVerify, req.Code)
 	if err != nil {
 		if !writeCodeError(w, err, true) {
@@ -496,6 +503,7 @@ func (s *authAPI) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
+	refund()
 	// The code of a pending change's new address (#378): it proves that
 	// side; the change applies when the old address has consented too.
 	if pending, err := auth.LoadEmailChange(r.Context(), s.db, p.User.ID); err == nil && pending.NewNorm != nil && *pending.NewNorm == ch.EmailNorm {

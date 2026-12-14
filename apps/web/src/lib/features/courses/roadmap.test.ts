@@ -127,6 +127,8 @@ describe('the roadmap model (#222)', () => {
 			key: `w${i}`,
 			form: `w${i}`,
 			reading: '',
+			taiwan: '',
+			bopomofo: '',
 			entryId: 1000 + i,
 			rank: null,
 			topics: []

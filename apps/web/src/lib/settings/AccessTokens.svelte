@@ -10,6 +10,7 @@
 		type TokenDto,
 		type TokenLifetime
 	} from '#lib/account/tokensView.ts';
+	import { ownCodeKind } from '#lib/account/ownCode.ts';
 	import CreateTokenDialog from './CreateTokenDialog.svelte';
 	import { ActionPair, Button, ConfirmSheet, Row, Section } from '#lib/ui/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
@@ -154,6 +155,7 @@
 		workspaces={wsList}
 		{lifetime}
 		needsCode={app.auth.user?.mfa?.totp === true || (app.auth.user?.mfa?.passkeys ?? 0) > 0}
+		emailCode={ownCodeKind(app.auth.user) === 'email'}
 		oncreated={(tok) => set([tok, ...tokens])}
 		onclose={() => {
 			creating = false;

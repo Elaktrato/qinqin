@@ -109,7 +109,7 @@ const base = {
 	info,
 	index: EMPTY_KNOWN_INDEX,
 	voice: false,
-	readingShown: () => true,
+	readingOf: (w: WordInfo) => w.reading,
 	grammar: new Map([['g:shi', [grammarItem]]]),
 	seed: 's'
 };
@@ -148,11 +148,21 @@ describe('unit tests and section exams (#224)', () => {
 		const types = (over: Partial<typeof base>) =>
 			new Set(questions(buildUnitTest({ ...base, ...over, unit: 'hello' })!.steps).map((q) => q.type));
 		expect(types({})).toEqual(new Set(['meaning', 'form', 'reading', 'grammar']));
-		expect(types({ readingShown: () => false })).toEqual(new Set(['meaning', 'form', 'grammar']));
+		expect(types({ readingOf: () => '' })).toEqual(new Set(['meaning', 'form', 'grammar']));
 		const reading = questions(buildUnitTest({ ...base, unit: 'hello' })!.steps).find((q) => q.type === 'reading')!;
 		expect(reading.prompt).toBe(info.get(reading.word)!.form);
 		expect(reading.answer).toBe(info.get(reading.word)!.reading);
 		expect(reading.choices).toHaveLength(4);
+		// A Taiwan learner is asked the Taiwan reading they were taught (#567); the mainland one is a wrong choice.
+		const tw = questions(
+			buildUnitTest({
+				...base,
+				readingOf: (w) => (w.key === reading.word ? 'xīng qí' : w.reading),
+				unit: 'hello'
+			})!.steps
+		).find((q) => q.type === 'reading' && q.word === reading.word)!;
+		expect(tw.answer).toBe('xīng qí');
+		expect(tw.choices).toContain('xīng qí');
 		const voiced = questions(
 			buildUnitTest({
 				...base,
@@ -179,6 +189,8 @@ describe('unit tests and section exams (#224)', () => {
 			key: '工作',
 			form: '工作',
 			reading: 'gōng zuò',
+			taiwan: '',
+			bopomofo: '',
 			entryId: 106,
 			rank: null,
 			topics: []

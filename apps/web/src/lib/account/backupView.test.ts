@@ -46,7 +46,7 @@ const form = (o: Partial<ApplyForm> = {}): ApplyForm => ({
 	report: report(),
 	ackDrop: false,
 	password: 'pw',
-	hasTotp: false,
+	needsCode: false,
 	code: '',
 	typed: 'alice',
 	username: 'alice',
@@ -97,8 +97,8 @@ describe('canApply', () => {
 		expect(canApply(form())).toBe(true);
 		expect(canApply(form({ password: '' }))).toBe(false);
 		expect(canApply(form({ typed: 'ali' }))).toBe(false);
-		expect(canApply(form({ hasTotp: true }))).toBe(false);
-		expect(canApply(form({ hasTotp: true, code: '123456' }))).toBe(true);
+		expect(canApply(form({ needsCode: true }))).toBe(false);
+		expect(canApply(form({ needsCode: true, code: '123456' }))).toBe(true);
 		const un = report({ unresolved: { entries: [], entryCount: 1, sentences: 0, droppedRows: 1 } });
 		expect(canApply(form({ report: un }))).toBe(false);
 		expect(canApply(form({ report: un, ackDrop: true }))).toBe(true);

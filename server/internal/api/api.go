@@ -316,6 +316,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	if s.sweepCtx != nil {
 		s.goBackground(s.drainSearchIndex)
+		s.adminArea.settleRunningUpdate() // #380: an update still under way at this start
 	}
 	if s.sweepCtx != nil && s.inactivityEvery > 0 {
 		// Maintenance mode (#340) pauses it, like the reminders and the

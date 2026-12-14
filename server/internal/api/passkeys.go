@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -370,7 +371,7 @@ func (s *authAPI) confirmOwn(w http.ResponseWriter, r *http.Request, p *auth.Pri
 		if !ok {
 			return false
 		}
-		return !second || twoFactor || s.ownSecondStep(w, r, p.User.ID, proof.Code)
+		return !second || twoFactor || s.ownSecondStep(w, r, p.User, proof.Code)
 	}
 	if !s.verifyOwnPassword(w, r, p.User.ID, proof.Password) {
 		return false
@@ -378,13 +379,15 @@ func (s *authAPI) confirmOwn(w http.ResponseWriter, r *http.Request, p *auth.Pri
 	if !second {
 		return true
 	}
-	return s.ownSecondStep(w, r, p.User.ID, proof.Code)
+	return s.ownSecondStep(w, r, p.User, proof.Code)
 }
 
-// ownSecondStep checks the second step of an account that has one (the
-// authenticator, or a recovery code when it has only passkeys). True for an
-// account without a second step.
-func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, userID int64, code string) bool {
+// ownSecondStep checks the second step of an account that has one: the
+// authenticator, a recovery code when it has only passkeys, or a code mailed
+// by POST /api/account/confirm/code (or a recovery code) when its sign-in
+// asks for an emailed code (#424). True for an account without a second step.
+func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.User, code string) bool {
+	userID := u.ID
 	st, err := auth.LoadMFAState(r.Context(), s.db, userID)
 	if err != nil {
 		writeInternal(w, r)
@@ -394,19 +397,98 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, userID i
 	case st.TOTP:
 		return s.secondFactorOK(w, r, userID, code)
 	case st.Passkeys > 0:
-		refund, ok := s.codeBudget(w, userID)
-		if !ok {
-			return false
-		}
-		if err := auth.UseRecoveryCode(r.Context(), s.db, userID, code); err != nil {
-			if errors.Is(err, auth.ErrRecoveryInvalid) {
-				writeError(w, http.StatusForbidden, "code_invalid", "That code is not right.")
-			} else {
-				writeInternal(w, r)
-			}
-			return false
-		}
-		refund()
+		return s.ownRecoveryCode(w, r, userID, code)
 	}
+	emailed, err := s.emailSecondStep(r.Context(), u, st)
+	if err != nil {
+		writeInternal(w, r)
+		return false
+	}
+	if !emailed {
+		// An account whose second step would be email while mail does not
+		// work cannot sign in (planSignIn's mail outage), and its changes
+		// wait too: never the password alone. (It holds no recovery codes:
+		// they go with the last authenticator or passkey.)
+		outage, err := s.emailStepWithoutMail(r.Context(), u, st)
+		if err != nil {
+			writeInternal(w, r)
+			return false
+		}
+		if !outage {
+			return true
+		}
+		s.writeMailOutage(w)
+		return false
+	}
+	if !emailedCodeShape.MatchString(code) {
+		if code == "" {
+			writeError(w, http.StatusForbidden, "code_required", "Confirm with the code we email you.")
+			return false
+		}
+		return s.ownRecoveryCode(w, r, userID, code)
+	}
+	refund, ok := s.codeBudget(w, userID)
+	if !ok {
+		return false
+	}
+	if _, err := auth.VerifyUserCode(r.Context(), s.db, userID, auth.ChallengeReauth, code); err != nil {
+		if !writeCodeError(w, err, true) {
+			writeInternal(w, r)
+		}
+		return false
+	}
+	refund()
+	return true
+}
+
+// emailedCodeShape is a mailed one-time code; anything else is read as a
+// recovery code.
+var emailedCodeShape = regexp.MustCompile(`^[0-9]{6}$`)
+
+// emailSecondStep reports whether u's password sign-in asks for an emailed
+// code (planSignIn): no authenticator and no passkey, and the email method on
+// or two-step sign-in enforced, with an address mail can reach.
+func (s *authAPI) emailSecondStep(ctx context.Context, u model.User, st auth.MFAState) (bool, error) {
+	if st.SecondStep() {
+		return false, nil
+	}
+	set, err := auth.LoadSettings(ctx, s.db)
+	if err != nil {
+		return false, err
+	}
+	return s.emailMethodUsable(ctx, u, set) && (st.Email || s.mfaEnforcedEffective(ctx, set)), nil
+}
+
+// emailStepWithoutMail reports whether u would have an emailed second step
+// if mail worked, and mail does not (planSignIn's dependent && !usable).
+func (s *authAPI) emailStepWithoutMail(ctx context.Context, u model.User, st auth.MFAState) (bool, error) {
+	if st.SecondStep() {
+		return false, nil
+	}
+	set, err := auth.LoadSettings(ctx, s.db)
+	if err != nil {
+		return false, err
+	}
+	addr := u.Email != nil && u.EmailVerified && set.EmailPolicy != "off"
+	dependent := st.Email || (set.MFAEnforced && addr)
+	return dependent && !s.emailMethodUsable(ctx, u, set), nil
+}
+
+// ownRecoveryCode spends one of the user's recovery codes; false: a response
+// was written.
+func (s *authAPI) ownRecoveryCode(w http.ResponseWriter, r *http.Request, userID int64, code string) bool {
+	refund, ok := s.codeBudget(w, userID)
+	if !ok {
+		return false
+	}
+	if err := auth.UseRecoveryCode(r.Context(), s.db, userID, code); err != nil {
+		if errors.Is(err, auth.ErrRecoveryInvalid) {
+			writeError(w, http.StatusForbidden, "code_invalid", "That code is not right.")
+		} else {
+			writeInternal(w, r)
+		}
+		return false
+	}
+	refund()
 	return true
 }

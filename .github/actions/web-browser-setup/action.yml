@@ -1,0 +1,39 @@
+name: web-browser-setup
+description: >-
+  The setup of every job that drives the web app in Chromium (#416): Node 26 and Go, apps/web's dependencies from the
+  lockfile, and the Chromium of the pinned @playwright/test, cached per version (its system libraries are installed
+  every time; they are not cached). The caller checks the repository out first.
+
+# Composite actions are checked by scripts/workflows.test.mjs like the workflows: actions pinned to a commit SHA,
+# no `${{ }}` inside a `run:` script, npm ci only.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 26
+        cache: npm
+        cache-dependency-path: apps/web/package-lock.json
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: server/go.mod
+        cache-dependency-path: server/go.sum
+    - name: Install web dependencies
+      shell: bash
+      working-directory: apps/web
+      run: npm ci
+    - name: Playwright version
+      id: playwright
+      shell: bash
+      working-directory: apps/web
+      run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+    - name: Install Chromium
+      shell: bash
+      working-directory: apps/web
+      run: |
+        npx playwright install chromium
+        npx playwright install-deps chromium

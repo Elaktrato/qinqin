@@ -113,7 +113,9 @@ export class PageAgent {
 	}
 
 	#move(e: PointerEvent): void {
-		if (e.pointerType !== 'mouse' || !this.active) return;
+		// Only the person's own pointer looks up (#424): an event the page dispatched would let any site choose
+		// text to send to the learner's server and where the popup opens.
+		if (!e.isTrusted || e.pointerType !== 'mouse' || !this.active) return;
 		// Over a popup the frame takes the pointer (nested lookups, buttons); elsewhere the page keeps it.
 		if (this.#open && inRects(this.#rects, e.clientX, e.clientY)) {
 			clearTimeout(this.#timer);

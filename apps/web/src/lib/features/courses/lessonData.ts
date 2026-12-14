@@ -95,7 +95,15 @@ export async function loadWordInfo(
 	return new Map(
 		unique.map((w) => [
 			w.key,
-			{ key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: glosses.get(w.entryId) ?? null }
+			{
+				key: w.key,
+				form: w.form,
+				reading: w.reading,
+				taiwan: w.taiwan,
+				bopomofo: w.bopomofo,
+				entryId: w.entryId,
+				gloss: glosses.get(w.entryId) ?? null
+			}
 		])
 	);
 }

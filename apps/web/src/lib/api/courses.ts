@@ -19,21 +19,30 @@ export interface CourseInfo {
 	title: CourseTitle;
 }
 
-/** A unit's word: the dictionary entry's key (the word's id in progress events), display form, reading and entry id. */
+/**
+ * A unit's word: the dictionary entry's key (the word's id in progress events), display form, reading, its Taiwan
+ * reading where it differs ('' when none), its bopomofo (Chinese, of the Taiwan reading if any; else '') and entry id.
+ */
 export interface CourseWord {
 	key: string;
 	form: string;
 	reading: string;
+	taiwan: string;
+	bopomofo: string;
 	entryId: number;
 	/** The frequency rank; null when the language's frequency pack has none. */
 	rank: number | null;
 	topics: string[];
 }
 
-/** A note's example line in the course's language: its pinyin (or other) reading and, for Chinese, its bopomofo. */
+/**
+ * A note's example line in the course's language: its pinyin (or other) reading, its Taiwan reading where it differs
+ * ('' when none) and, for Chinese, its bopomofo (of the Taiwan reading if any).
+ */
 export interface CourseExample {
 	text: string;
 	reading: string;
+	taiwan: string;
 	bopomofo: string;
 	translation: CourseTitle;
 }
@@ -56,10 +65,11 @@ export interface CourseCheck {
 /** The set-up choices a note can end with: the script (simplified or traditional), the reading notation. */
 export type CourseChoice = 'script' | 'reading';
 
-/** A sentence to build from its tiles, given in the right order. */
+/** A sentence to build from its tiles, given in the right order; its readings as an example's. */
 export interface CourseBuildItem {
 	tiles: string[];
 	reading: string;
+	taiwan: string;
 	bopomofo: string;
 	translation: CourseTitle;
 }
@@ -143,6 +153,8 @@ export interface Course {
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === 'string';
+// A member a server before contract 178 does not send (a word's or a line's Taiwan reading, a word's bopomofo).
+const isOptStr = (v: unknown): v is string | undefined => v === undefined || typeof v === 'string';
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 const isStrs = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 const isTitle = (v: unknown): v is CourseTitle => isObj(v) && isStr(v.en) && Object.values(v).every(isStr);
@@ -158,6 +170,8 @@ function decodeWord(v: unknown): CourseWord {
 			isStr(v.key) &&
 			isStr(v.form) &&
 			isStr(v.reading) &&
+			isOptStr(v.taiwan) &&
+			isOptStr(v.bopomofo) &&
 			isInt(v.entryId) &&
 			(v.rank === null || isInt(v.rank)) &&
 			isStrs(v.topics)
@@ -166,6 +180,8 @@ function decodeWord(v: unknown): CourseWord {
 		key: v.key,
 		form: v.form,
 		reading: v.reading,
+		taiwan: v.taiwan ?? '',
+		bopomofo: v.bopomofo ?? '',
 		entryId: v.entryId,
 		rank: v.rank as number | null,
 		topics: [...v.topics]
@@ -212,8 +228,21 @@ function decodeLesson(v: unknown): CourseLesson | null {
 }
 
 function decodeExample(v: unknown): CourseExample {
-	need(isObj(v) && isStr(v.text) && isStr(v.reading) && isStr(v.bopomofo) && isTitle(v.translation));
-	return { text: v.text, reading: v.reading, bopomofo: v.bopomofo, translation: { ...v.translation } };
+	need(
+		isObj(v) &&
+			isStr(v.text) &&
+			isStr(v.reading) &&
+			isOptStr(v.taiwan) &&
+			isStr(v.bopomofo) &&
+			isTitle(v.translation)
+	);
+	return {
+		text: v.text,
+		reading: v.reading,
+		taiwan: v.taiwan ?? '',
+		bopomofo: v.bopomofo,
+		translation: { ...v.translation }
+	};
 }
 
 function decodePage(v: unknown): CoursePage {
@@ -234,8 +263,21 @@ function decodeCheck(v: unknown): CourseCheck {
 }
 
 function decodeBuild(v: unknown): CourseBuildItem {
-	need(isObj(v) && isStrs(v.tiles) && isStr(v.reading) && isStr(v.bopomofo) && isTitle(v.translation));
-	return { tiles: [...v.tiles], reading: v.reading, bopomofo: v.bopomofo, translation: { ...v.translation } };
+	need(
+		isObj(v) &&
+			isStrs(v.tiles) &&
+			isStr(v.reading) &&
+			isOptStr(v.taiwan) &&
+			isStr(v.bopomofo) &&
+			isTitle(v.translation)
+	);
+	return {
+		tiles: [...v.tiles],
+		reading: v.reading,
+		taiwan: v.taiwan ?? '',
+		bopomofo: v.bopomofo,
+		translation: { ...v.translation }
+	};
 }
 
 function decodeText(v: unknown): CourseText | null {

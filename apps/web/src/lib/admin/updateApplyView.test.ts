@@ -100,6 +100,12 @@ describe('attemptLine', () => {
 			/: 0\.8\.0 → 0\.9\.0, a deleted administrator, without a backup, refused: the provider refused the credentials$/
 		);
 	});
+
+	it('says when a failed update left maintenance mode on (#380)', () => {
+		const [done] = status.attempts as UpdateAttempt[];
+		const held: UpdateAttempt = { ...done, state: 'timed_out', error: 'timed_out', maintenance: 'held' };
+		expect(attemptLine(held)).toMatch(/, maintenance left on$/);
+	});
 });
 
 describe('applyErrorText', () => {

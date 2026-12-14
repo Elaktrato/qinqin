@@ -30,8 +30,10 @@ export function restoreStatus(token: string): Promise<StageView> {
 
 export interface ApplyBody {
 	confirm: string;
-	password: string;
+	password?: string;
 	code?: string;
+	/** Stands for the password and the code (#424). */
+	passkeyConfirmation?: string;
 	unresolved?: 'drop';
 }
 

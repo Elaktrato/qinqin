@@ -10,6 +10,18 @@ export const API_CACHE_FAMILY = 'qinqin-api-v';
 /** The current generation's prefix; the partition suffix follows. */
 export const API_CACHE_PREFIX = 'qinqin-api-v1-';
 
+/**
+ * The partitions of sessions signed out on this device (#424): the page marks one here before it deletes the
+ * partitions, and the worker never opens or fills a marked one, so a read still in flight at sign-out cannot
+ * re-create it. Not in the API family: the sign-out cleanup leaves it; a sign-in clears it.
+ */
+export const REVOKED_CACHE = 'qinqin-revoked';
+
+/** The key a signed-out partition is marked by in REVOKED_CACHE. */
+export function revokedKey(partition: string): string {
+	return `https://revoked.qinqin.invalid/${partition}`;
+}
+
 export interface SubtleDigest {
 	digest(algorithm: string, data: BufferSource): Promise<ArrayBuffer>;
 }

@@ -3,7 +3,7 @@
 import type { Course, CourseUnit, CourseWord } from '#lib/api/courses.ts';
 
 export function word(key: string, entryId: number, reading = '', topics: string[] = []): CourseWord {
-	return { key, form: key, reading, entryId, rank: null, topics };
+	return { key, form: key, reading, taiwan: '', bopomofo: '', entryId, rank: null, topics };
 }
 
 function unit(id: string, over: Partial<CourseUnit> = {}): CourseUnit {

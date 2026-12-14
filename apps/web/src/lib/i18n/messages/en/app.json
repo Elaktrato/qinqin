@@ -107,6 +107,8 @@
 	"app.maintenance.reading": "You can keep reading and looking things up. Reviews you do now are sent when maintenance ends.",
 	"app.maintenance.readingUntil": "Expected to end around {time}. You can keep reading and looking things up; reviews you do now are sent afterwards.",
 	"app.maintenance.title": "Maintenance: changes are paused",
+	"app.maintenance.updateHeld": "An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance.",
+	"app.maintenance.updating": "Updating to version {version}. Changes are paused for a few minutes.",
 	"app.name": "qinqin",
 	"app.notice.dismiss": "Dismiss",
 	"app.setup.failed": "That didn’t work. Check your connection and try again.",

@@ -28,6 +28,9 @@
 	} from './backupView';
 	import { Button, Field, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
+	import OwnCodeField from './OwnCodeField.svelte';
+	import PasskeyConfirm from './PasskeyConfirm.svelte';
+	import { ownCodeKind } from './ownCode.ts';
 	const app = useApp();
 
 	/** A browser navigates to the ticket; the Android app fetches it and opens the save screen (lib/native). */
@@ -62,14 +65,31 @@
 	let polls = 0;
 
 	const username = $derived(app.auth.user?.username ?? '');
-	const hasTotp = $derived(!!app.auth.user?.mfa?.totp);
+	// The account's own second step (#424): an authenticator, a recovery
+	// code with passkeys only, or an emailed code; a passkey stands for all.
+	const needsCode = $derived(ownCodeKind(app.auth.user) !== 'none');
 	const ok = $derived(
 		canApply({
 			status: view?.status ?? 'invalid',
 			report: view?.report ?? null,
 			ackDrop,
 			password,
-			hasTotp,
+			needsCode,
+			code,
+			typed,
+			username,
+			busy
+		})
+	);
+
+	// A passkey stands for the password and the code; the rest still applies.
+	const okWithPasskey = $derived(
+		canApply({
+			status: view?.status ?? 'invalid',
+			report: view?.report ?? null,
+			ackDrop,
+			password: '-',
+			needsCode: false,
 			code,
 			typed,
 			username,
@@ -170,18 +190,23 @@
 		await download();
 	}
 
-	async function restore(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
-		if (!ok) return;
+	async function restore(event: SubmitEvent | null, passkeyConfirmation?: string): Promise<void> {
+		event?.preventDefault();
+		if (passkeyConfirmation ? !okWithPasskey : !ok) return;
 		busy = true;
 		error = '';
 		try {
-			await applyRestore(token, {
-				confirm: typed,
-				password,
-				code: code.trim() || undefined,
-				unresolved: ackDrop ? 'drop' : undefined
-			});
+			await applyRestore(
+				token,
+				passkeyConfirmation
+					? { confirm: typed, passkeyConfirmation, unresolved: ackDrop ? 'drop' : undefined }
+					: {
+							confirm: typed,
+							password,
+							code: code.trim() || undefined,
+							unresolved: ackDrop ? 'drop' : undefined
+						}
+			);
 			password = '';
 			code = '';
 			polls = 0;
@@ -277,16 +302,11 @@
 				autocomplete="current-password"
 				bind:value={password}
 			/>
-			{#if hasTotp}
-				<Field
-					label={t('account.data.code')}
-					autocomplete="one-time-code"
-					spellcheck="false"
-					autocapitalize="off"
-					bind:value={code}
-				/>
+			{#if needsCode}
+				<OwnCodeField disabled={busy} bind:value={code} />
 			{/if}
 			<Field label={t('account.data.typeUsername', { username })} autocomplete="off" bind:value={typed} />
+			<PasskeyConfirm disabled={busy || !okWithPasskey} onconfirmed={(c) => restore(null, c)} />
 			<div class="actions">
 				<Button type="submit" variant="primary" disabled={!ok}>{t('account.data.restore')}</Button>
 				<Button disabled={busy} onclick={cancel}>{t('common.action.cancel')}</Button>

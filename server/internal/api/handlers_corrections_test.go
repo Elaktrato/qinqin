@@ -155,6 +155,10 @@ func TestCorrectionServerScope(t *testing.T) {
 	if !strings.Contains(look, "edited sense") || strings.Contains(look, "wrong sense") {
 		t.Errorf("lookup %s", look)
 	}
+	// It labels the corrected sense, and only that one (#381).
+	if strings.Count(look, `"corrected":"server"`) != 1 {
+		t.Errorf("lookup labels %s", look)
+	}
 	mine := e.corrections(e.ben, "/api/corrections/mine", 200)
 	if len(mine) != 1 || mine[0].Status != "approved" || mine[0].Note != "thanks" || mine[0].Author != nil {
 		t.Errorf("mine %+v", mine)
@@ -286,5 +290,38 @@ func init() {
 		serverProbe(t, e, func(id int64) {
 			e.want("POST", "/api/admin/corrections/"+itoa(id)+"/decision", e.root, map[string]any{"action": "reject"}, 404)
 		})
+	}
+}
+
+// Furigana follow an approved reading correction, under the caller's own
+// overlay (#381).
+func TestCorrectionReadingReachesFurigana(t *testing.T) {
+	e := newGroupEnv(t)
+	var dict int64
+	if err := e.db.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at)
+		VALUES ('jmdict-t', 'JMdict', '1', 'CC BY-SA 4.0', 'test', '2026-01-01T00:00:00Z') RETURNING id`).Scan(&dict); err != nil {
+		t.Fatal(err)
+	}
+	entry, err := lexicon.Store{DB: e.db}.Put(context.Background(), &lexicon.Entry{Language: "ja", Kind: "word", Key: "猫",
+		Forms: []lexicon.Form{{Text: "猫"}}, Readings: []lexicon.Reading{{Type: "kana", Value: "ねこ", Plain: "ねこ"}},
+		Senses: []lexicon.Sense{{Glosses: []string{"cat"}}}}, dict)
+	if err != nil {
+		t.Fatal(err)
+	}
+	furigana := func(token string) string {
+		t.Helper()
+		return e.want("POST", "/api/segment", token, map[string]any{"lang": "ja", "text": "猫", "readings": true}, 200)
+	}
+	if b := furigana(e.ben); !strings.Contains(b, `"value":"ねこ"`) {
+		t.Fatalf("before %s", b)
+	}
+	c := e.suggest(e.ben, entry, map[string]any{"kind": "reading", "reason": "test", "patch": map[string]any{"readings": []map[string]string{{"type": "kana", "value": "びょう"}}}}, 201)
+	e.want("POST", "/api/admin/corrections/"+itoa(c.ID)+"/decision", e.root, map[string]any{"action": "approve"}, 200)
+	if b := furigana(e.ben); !strings.Contains(b, `"value":"びょう"`) {
+		t.Errorf("corrected %s", b)
+	}
+	e.want("PUT", "/api/entries/"+itoa(entry), e.cat, map[string]any{"readings": []map[string]any{{"type": "kana", "value": "にゃん"}}}, 200)
+	if b := furigana(e.cat); !strings.Contains(b, `"value":"にゃん"`) {
+		t.Errorf("overlay %s", b)
 	}
 }

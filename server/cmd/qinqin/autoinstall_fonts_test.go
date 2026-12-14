@@ -80,12 +80,42 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 		t.Fatalf("second start: %v %q", err, rec.lines)
 	}
 
-	// An administrator's uninstall stays.
+	// A restored server backup holds the rows but not fonts/: the next start writes the files back.
+	if err := os.RemoveAll(store); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := fonts.MissingFiles(ctx, sqlDB, "test-legible", store); err != nil || n == 0 {
+		t.Fatalf("missing after removing the store: %d %v", n, err)
+	}
+	rec.lines = nil
+	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil {
+		t.Fatalf("start after a restore: %v", err)
+	}
+	if len(rec.lines) != 2 || !strings.Contains(strings.Join(rec.lines, "\n"), "wrote back") {
+		t.Fatalf("log %q, want one write-back line per pack", rec.lines)
+	}
+	for _, id := range []string{"test-legible", "test-dyslexic"} {
+		if n, err := fonts.MissingFiles(ctx, sqlDB, id, store); err != nil || n != 0 {
+			t.Fatalf("%s still misses %d file(s): %v", id, n, err)
+		}
+	}
+	rec.lines = nil
+	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil || len(rec.lines) != 0 {
+		t.Fatalf("start after the write-back: %v %q", err, rec.lines)
+	}
+
+	// An administrator's uninstall stays, also with the files gone.
 	if err := fonts.Uninstall(ctx, sqlDB, "test-legible", store); err != nil {
 		t.Fatal(err)
 	}
-	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil || len(rec.lines) != 0 {
-		t.Fatalf("after uninstall: %v %q", err, rec.lines)
+	if err := os.RemoveAll(store); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := fonts.MissingFiles(ctx, sqlDB, "test-legible", store); err != nil || n != 0 {
+		t.Fatalf("an uninstalled pack misses %d file(s): %v", n, err)
+	}
+	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil || len(rec.lines) != 1 || !strings.Contains(rec.lines[0], "test-dyslexic") {
+		t.Fatalf("after uninstall: %v %q, want only the installed pack written back", err, rec.lines)
 	}
 	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic" {
 		t.Fatalf("installed %q after the uninstall", got)

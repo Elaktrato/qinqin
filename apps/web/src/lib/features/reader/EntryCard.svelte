@@ -185,6 +185,8 @@
 				<li>
 					<!-- Once senses of several dictionaries show, each dictionary's first one names it (#503). -->
 					{#if dictionaryLabelShown(shown, i)}<span class="pos dictionary">{sense.dictionaryName}</span>{/if}
+					{#if sense.scopeKey}<span class="pos scope">{t(sense.scopeKey)}</span>{/if}
+					{#if sense.correctedKey}<span class="pos corrected">{t(sense.correctedKey)}</span>{/if}
 					{#if sense.mark}<span class="pos mark">{markLabel(sense.mark)}</span>{/if}
 					{#each senseChips(sense) as chip, c (c)}<span class="pos">{chip}</span>{/each}
 					<!-- Separators are expressions: Svelte trims literal whitespace at block edges. -->

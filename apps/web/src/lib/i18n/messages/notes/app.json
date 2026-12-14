@@ -85,6 +85,8 @@
 	"app.maintenance.reading": "Banner detail line without an expected end.",
 	"app.maintenance.readingUntil": "{time} is a date and time in the reader's format (\"2 Dec 2026, 12:00\").",
 	"app.maintenance.title": "Banner on every page while the server is in maintenance (#340); the admin's own message follows on its own line.",
+	"app.maintenance.updateHeld": "Maintenance banner (#380): the server's message after an update failed, shown in the interface language instead of the stored English.",
+	"app.maintenance.updating": "Maintenance banner (#380): the server's message while an update runs; {version} is the target version.",
 	"app.name": "The product name, shown last in every page title (\"Stats · qinqin\"). Keep it as is unless the product has an established name in the language.",
 	"app.setup.failed": "Setup: a step could not be saved.",
 	"app.setup.features.courses": "Setup step 4: sub line of the Courses switch.",

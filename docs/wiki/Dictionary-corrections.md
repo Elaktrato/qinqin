@@ -32,7 +32,8 @@ correction.
 
 A corrected sense carries **Corrected on this server** or **Corrected in your group**; the entry page lists the
 corrections applied to it with the group's name, and **Report** on each. Corrections apply on the entry page, in the
-lookup popup (without the labels yet), in the reader's word actions and in the card browser. They do not apply yet in the reader's furigana, the drills or the offline data packages. Your own edits
+lookup popup (with the same labels), in the reader's furigana, in the reader's word actions, in the card browser and in
+the offline dictionary on your devices. They do not apply yet in the drills, which build their questions from the packs. Your own edits
 of an entry still come last and win.
 
 ## Reviewing (administrators and group admins)

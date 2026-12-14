@@ -397,10 +397,6 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if err := announcements.ForgetGroup(ctx, tx.Tx, id); err != nil {
 		return err
 	}
-	// Its exemption from the inactive account policy (#341, migration 088).
-	if _, err := tx.ExecContext(ctx, `DELETE FROM inactivity_exempt_groups WHERE group_id = ?`, id); err != nil {
-		return fmt.Errorf("delete group inactivity exemption: %w", err)
-	}
 	// Its reports and warnings (#329) stay with the server, without the group.
 	if _, err := tx.ExecContext(ctx, `UPDATE reports SET group_id = NULL WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("clear group reports: %w", err)
@@ -411,6 +407,8 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	// Its shared decks (#142, migration 098) go with it, never widened to
 	// everyone, with their reports and hidden marks.
 	for _, q := range []string{
+		`DELETE FROM inactivity_exempt_groups WHERE group_id = ?1`, // its exemption from the inactive account policy (#341)
+		`DELETE FROM group_usage_days WHERE group_id = ?1`,         // the dashboard's kept days (#382)
 		// Their ratings, imports and comments (#336) first.
 		`DELETE FROM reports WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1))`,
 		`DELETE FROM hidden_content WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1))`,
@@ -422,7 +420,7 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 		`DELETE FROM shared_decks WHERE group_id = ?1`,
 	} {
 		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group shared decks: %w", err)
+			return fmt.Errorf("delete group data: %w", err)
 		}
 	}
 	// Its challenges (#334, migration 101) with every target, and its switch.

@@ -58,7 +58,7 @@ describe('dictionary lookup.json', () => {
 				expect(keys(x)).toEqual(
 					members<Frequency>({ packId: true, packName: true, rank: true, display: false })
 				);
-			// rich: a Yomitan sense only.
+			// rich: a Yomitan sense only; scope and corrected: a group or personal dictionary, a corrected sense (#381).
 			for (const s of r.senses) {
 				expect(keys(s)).toEqual(
 					members<Sense>({
@@ -68,7 +68,9 @@ describe('dictionary lookup.json', () => {
 						tags: true,
 						glosses: true,
 						xrefs: true,
-						rich: false
+						rich: false,
+						scope: false,
+						corrected: false
 					})
 				);
 			}

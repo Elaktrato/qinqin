@@ -62,7 +62,10 @@
 				status.blocked === 'image_pinned')
 	);
 	const last = $derived<UpdateAttempt | null>(status?.attempts[0] ?? null);
-	const failed = $derived(phase === 'timeout' || last?.state === 'timed_out' || last?.state === 'older');
+	// held: also a refused retry of a failed update, which changed nothing (#380 review).
+	const failed = $derived(
+		phase === 'timeout' || last?.state === 'timed_out' || last?.state === 'older' || last?.maintenance === 'held'
+	);
 
 	async function load(): Promise<void> {
 		try {
@@ -250,6 +253,7 @@
 
 		{#if failed && last}
 			<h4>{t('admin.update.apply.rollback.title')}</h4>
+			{#if last.maintenance === 'held'}<p role="alert">{t('admin.update.apply.rollback.maintenance')}</p>{/if}
 			<ol>
 				<li>{t('admin.update.apply.rollback.log')}</li>
 				<li>{t('admin.update.apply.rollback.image', { image: rollbackImage(last, status.image) })}</li>
@@ -291,6 +295,7 @@
 
 <AdminConfirmSheet confirm={sheet} canConfirm={status !== null && canSubmit(status, { confirm, skipBackup, busy })}>
 	<p class="hint">{t('admin.update.apply.restartNote')}</p>
+	<p class="hint">{t('admin.update.apply.maintenanceNote')}</p>
 	<p class="hint">{t('admin.update.apply.oneWay')}</p>
 	<p class="hint">{t('admin.update.apply.composeNote')}</p>
 	<SwitchRow label={t('admin.update.apply.confirm')} bind:checked={confirm} />

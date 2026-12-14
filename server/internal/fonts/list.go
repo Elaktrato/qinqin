@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"os"
 	"slices"
 	"sort"
 
@@ -115,4 +116,42 @@ func Known(ctx context.Context, q dbx.Querier, packID string) (bool, error) {
 		return false, fmt.Errorf("fonts: known %s: %w", packID, err)
 	}
 	return n > 0, nil
+}
+
+// MissingFiles counts the slice files of the installed pack packID that the
+// store at storeDir lacks (a server backup does not hold fonts/, so a restore
+// leaves the rows without their files). An uninstalled or unknown pack has
+// none missing.
+func MissingFiles(ctx context.Context, q dbx.Querier, packID, storeDir string) (int, error) {
+	rows, err := q.QueryContext(ctx, `
+		SELECT DISTINCT s.sha FROM font_slices s JOIN font_packs p ON p.pack_id = s.pack_id AND p.deleted_at IS NULL
+		WHERE s.pack_id = ?`, packID)
+	if err != nil {
+		return 0, fmt.Errorf("fonts: missing files of %s: %w", packID, err)
+	}
+	defer rows.Close()
+	var shas []string
+	for rows.Next() {
+		var sha string
+		if err := rows.Scan(&sha); err != nil {
+			return 0, fmt.Errorf("fonts: missing files of %s: %w", packID, err)
+		}
+		shas = append(shas, sha)
+	}
+	if err := rows.Err(); err != nil {
+		return 0, fmt.Errorf("fonts: missing files of %s: %w", packID, err)
+	}
+	missing := 0
+	for _, sha := range shas {
+		if len(sha) < 2 {
+			continue
+		}
+		if _, err := os.Stat(BlobPath(storeDir, sha)); err != nil {
+			if !errors.Is(err, os.ErrNotExist) {
+				return 0, fmt.Errorf("fonts: missing files of %s: %w", packID, err)
+			}
+			missing++
+		}
+	}
+	return missing, nil
 }

@@ -1137,6 +1137,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/dashboard",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/defaults",
 			"access": "group-admin",
 			"token": null,
@@ -1864,6 +1870,12 @@
 		},
 		{
 			"pattern": "POST /api/account/avatar",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/confirm/code",
 			"access": "user",
 			"token": null,
 			"owner": "self"
@@ -2757,6 +2769,18 @@
 		},
 		{
 			"pattern": "POST /api/push/subscriptions",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension/judge",
 			"access": "user",
 			"token": null,
 			"owner": "self"
