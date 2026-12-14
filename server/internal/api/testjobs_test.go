@@ -14,7 +14,9 @@ import (
 // still holding a connection can write the -wal/-shm files while the
 // directory is being removed ("directory not empty"). Not for a server whose
 // background context outlives the test (WithStageSweeper with a context the
-// test does not cancel): the wait would never end.
+// test does not cancel): the wait would never end. A later
+// WithBackgroundGroup in the same options replaces this group, and then
+// nothing is waited for.
 func waitForJobs(t testing.TB) api.Option {
 	t.Helper()
 	jobs := &api.Jobs{}
