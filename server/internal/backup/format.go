@@ -412,8 +412,10 @@ type Highlight struct {
 	UpdatedAt string `json:"updatedAt"`
 }
 
-// AppVersion is written to manifests; informational only.
-const AppVersion = "0.3.0"
+// AppVersion is written to manifests; informational only. The binary sets it
+// to its own version at start (main.version: "dev" for a build that is not a
+// release).
+var AppVersion = "dev"
 
 var derivedCardID = regexp.MustCompile(`^c-(vocab|sentence|writing|tone|reverse|cloze|read)-(\d{1,18})$`)
 
