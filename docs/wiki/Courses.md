@@ -10,7 +10,11 @@ for your language says so.
 
 qinqin ships two courses, installed with the other bundled packs (`zh-course`, `ja-course`):
 
-- **Chinese (≈ HSK 1–4):** a start section (sounds and tones, the first fifteen characters), then ≈ HSK 1 (15 units),
+- **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
+  learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
+  are, then teaches the sounds and tones, pinyin spelling or the bopomofo symbols (whichever you chose), numbers and
+  counting, the first characters and stroke order, dates and time, measure words and first sentences (41 characters);
+  then ≈ HSK 1 (15 units),
   ≈ HSK 2 (12), ≈ HSK 3 (16) and ≈ HSK 4 (20). The words come from the HSK 3.0 word list on your server.
 - **Japanese (≈ JLPT N5–N3):** a start section (the sounds of Japanese, hiragana, katakana), then ≈ N5 (14 units),
   ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list.
@@ -19,7 +23,9 @@ Every unit has a theme, the grammar lessons of its level and the characters it i
 ≈ N5–N4 each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
-were reviewed by agents acting as native-speaker teachers, not yet by a person.
+were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
+Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
+characters.
 
 ## The roadmap
 
@@ -50,6 +56,13 @@ time.
   lessons are left out of the path, its counts and the unit's progress (a unit is done without them), and the course
   page says so once; they appear as soon as a voice is there. A lesson or unit with nothing to practise is never on
   the path.
+- **Explanation lessons** (the Chinese start section): a few short pages, each with examples in the course's
+  language (with their reading and a button to hear them), then quick checks; some end with a set-up choice
+  (simplified or traditional; pinyin, bopomofo or both), saved at once and changeable in Settings → Reading aids. With
+  bopomofo or pinyin only, the start section shows only that notation's unit. A check that plays a sound is left out
+  without a voice.
+- **Build sentences:** put the word tiles in order to make the sentence for a translation; the right sentence and its
+  reading show after.
 - **Reading:** the unit's text, with the reading over every word you have not met yet and their meanings below; the
   translation is a tap away.
 

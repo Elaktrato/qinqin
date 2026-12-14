@@ -20,9 +20,16 @@
 		point,
 		available,
 		workspaceId,
+		variant,
 		ondone
-	}: { point: string; available: boolean; workspaceId: number; ondone: (score: number, total: number) => void } =
-		$props();
+	}: {
+		point: string;
+		available: boolean;
+		workspaceId: number;
+		/** The course's script (traditional: converted), rather than the Reader's preference. */
+		variant?: 'traditional';
+		ondone: (score: number, total: number) => void;
+	} = $props();
 
 	const session = useSession();
 	const roman = useRomanisation();
@@ -42,7 +49,7 @@
 			return;
 		}
 		let cancelled = false;
-		void loadDisplayLesson(ids.packId, ids.lessonId).then(
+		void loadDisplayLesson(ids.packId, ids.lessonId, variant ?? 'original').then(
 			(r) => {
 				if (cancelled) return;
 				data = r;

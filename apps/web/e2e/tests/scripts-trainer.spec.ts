@@ -1,4 +1,4 @@
-// The writing-system trainer (#204, kana #63): it appears in a Japanese workspace only, a practice round records
+// The writing-system trainer (#204, kana #63, bopomofo): kana in a Japanese workspace, bopomofo in a Chinese one; a practice round records
 // `script` events on the server, and the progress shows in the chart after a reload.
 
 import { expect, test } from '../support/fixtures';
@@ -51,9 +51,10 @@ test('kana practice is recorded as script events and shows in the chart', async 
 	await expect(page.getByRole('button', { name: new RegExp(`^${glyph}, ${roman}, Learning`) })).toBeVisible();
 });
 
-test('a Chinese workspace has no Scripts page', async ({ page, learner }) => {
+test('a Chinese workspace practises bopomofo on the Scripts page', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await page.goto('/scripts');
-	await expect(page.getByText('This language has no writing system to practise here.')).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Scripts' })).toHaveCount(0);
+	await expect(page.getByRole('heading', { name: 'Scripts' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'ㄅ, b, Not studied' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Katakana' })).toHaveCount(0);
 });

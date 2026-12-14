@@ -22,7 +22,9 @@ const ICON: Record<RoadmapLesson['kind'], IconName> = {
 	practice: 'repeat',
 	listening: 'sound',
 	speaking: 'sound',
-	reading: 'reader'
+	reading: 'reader',
+	note: 'idea',
+	build: 'contents'
 };
 
 const STATE: Record<RoadmapLesson['status'], StreamState> = {

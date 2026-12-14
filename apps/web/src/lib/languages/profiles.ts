@@ -69,7 +69,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 			'speaking'
 		],
 		practiceModes: ALL_PRACTICE,
-		writingSystems: []
+		writingSystems: ['bopomofo']
 	},
 	{
 		code: 'ja',

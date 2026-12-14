@@ -35,6 +35,23 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   tap away as before. For administrators: the updated pack
   (`ja-glosses-openjlpt`, version `openjlpt@0d1d341+fixes@7e43b6c`) comes in with **Settings → Admin → Updates → Run seed**
   ([Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences)).
+- **A new start for the Chinese course.** The course no longer opens with characters. Its first units ask which
+  characters you want to learn (**simplified** or **traditional**) and how you want to see the sounds (**pinyin**,
+  **bopomofo** or both), with what each is and where it is used, then explain the sounds and the tones, pinyin spelling
+  or the bopomofo symbols (whichever you chose), and teach numbers and counting, the first characters and stroke order,
+  dates and time, measure words and first sentences, with short explanation pages, quick checks and sentences to build
+  from tiles. With **traditional** chosen, the course shows its characters, words and texts in traditional characters
+  (Settings → Reading aids → **Chinese characters**). The **Scripts** trainer now teaches **bopomofo** in Chinese
+  workspaces, and the Reader's traditional view uses Taiwan's standard forms (吃, not 喫). For client authors: course
+  lesson kinds `note` and `build`, a unit's `for`, the workspace setting `script` (contract 172)
+  ([Courses](https://github.com/Elaktrato/qinqin/wiki/Courses)).
+
+- **Feature switches per workspace.** **Settings → Features** gains **Applies to**: switch Decks, the Reader, the
+  Journal, Grammar, Scripts, Practice, Courses or Stats on or off in the current workspace only, or in **All
+  workspaces** (the default every workspace follows until you switch a feature there). The navigation, the pages and
+  the home widgets follow the workspace you are in; nothing is deleted. For client authors: the workspace-settings key
+  `features` (`features/switches.json` `workspace`, contract 171; no server change)
+  ([Settings](https://github.com/Elaktrato/qinqin/wiki/Settings-tour#features)).
 - **PDFs in the Reader (#469).** **Add your own text → File** now takes a PDF (up to 20 MB and 2,000 pages): a
   textbook, a graded reader, a worksheet. It is read **on your device** (pdf.js, loaded only then, in a worker that
   runs no script or form of the PDF) and becomes one chapter per page, titled **p. 12**, read with the usual lookup,
@@ -188,7 +205,7 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     token, linking an account, changing the email address, deleting the account and turning emailed codes off ask for
     a code mailed for that change (**Email me a code** under the field), not the password alone. This closes the
     v0.10.0 known issue about turning emailed codes off. For client authors: `POST /api/account/confirm/code`,
-    `emailStep` on `/api/auth/me`, the error `code_required` (contract 171, migration 124).
+    `emailStep` on `/api/auth/me`, the error `code_required` (contract 173, migration 124).
   - *Medium:* a journal entry shared with a group stops reaching that group when its author leaves it.
   - *Medium:* importing a text (an epub or a web page) counts what is stored towards the books quota.
   - *Medium:* the code that confirms an email address has the same attempt limit as the sign-in code.

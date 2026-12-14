@@ -20,8 +20,13 @@
 	import { systemLabel } from '#lib/features/scripts/labels.ts';
 	import { scriptsHref } from '#lib/features/scripts/route.ts';
 	import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
+	import { readHanScript } from '#lib/languages/hanScript.ts';
 	import { addCourseCards, courseDeckId, recordFirstReviews } from './cards';
+	import BuildQuestion from './BuildQuestion.svelte';
 	import ChoiceQuestion from './ChoiceQuestion.svelte';
+	import ChooseStep from './ChooseStep.svelte';
+	import { convertGaps, convertInfo, scriptConverter, scriptVariant, type Convert } from './courseScript';
+	import NotePage from './NotePage.svelte';
 	import { CourseView } from './courseView.svelte';
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
 	import GrammarStep from './GrammarStep.svelte';
@@ -63,7 +68,11 @@
 	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error' | 'unavailable'>('loading');
 	let found = $state.raw<Found | null>(null);
 	let info = $state.raw<Map<string, WordInfo>>(new Map());
+	// The words as stored (simplified): cards keep these, `info` is what the lesson shows.
+	let stored = new Map<string, WordInfo>();
 	let characters = $state.raw<Map<string, WordInfo>>(new Map());
+	// The course's Chinese in the learner's script (simplified as written, or converted to traditional).
+	let convert = $state.raw<Convert>((text: string) => text);
 	let run = $state<FlowRun | null>(null);
 	let words = $state.raw<string[]>([]);
 	let cards = false;
@@ -129,6 +138,11 @@
 		const seed = `${route.course}:${Date.now()}`;
 		// The voice the course view found (AI voice or device voice, shown.ts).
 		const voice = view.voice ?? false;
+		const current = session.workspaces.current;
+		convert = await scriptConverter(
+			course.language,
+			readHanScript(current?.id === view.workspaceId ? current.settings : null)
+		);
 		let steps: Step[];
 		attempt += 1;
 		if (route.view !== 'lesson') {
@@ -158,6 +172,8 @@
 				),
 				loadGrammarItems(points, undefined, report)
 			]);
+			stored = info;
+			info = convertInfo(info, convert);
 			const input = {
 				course,
 				info,
@@ -170,8 +186,8 @@
 			const flow = unit
 				? buildUnitTest({ ...input, unit: unit.id })!
 				: buildSectionExam({ ...input, section: section!.id })!;
-			steps = flow.steps;
-			testSteps = flow.steps;
+			steps = convertGaps(flow.steps, convert);
+			testSteps = steps;
 			passPercent = flow.passPercent;
 			const title = unit
 				? t('courses.player.test', { unit: titleText(unit.title, getLanguage()) })
@@ -208,7 +224,22 @@
 				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses),
 				lesson.kind === 'script' ? loadCharacterInfo(course.language, lesson.characters) : characters
 			]);
-			const flow = buildLessonFlow({ course, info, met, voice, seed, characters, unit: unit.id, lesson })!;
+			stored = info;
+			info = convertInfo(info, convert);
+			characters = convertInfo(characters, convert);
+			const uiLanguage = getLanguage();
+			const flow = buildLessonFlow({
+				course,
+				info,
+				met,
+				voice,
+				seed,
+				characters,
+				uiLanguage,
+				convert,
+				unit: unit.id,
+				lesson
+			})!;
 			// Nothing to practise (a unit without words, a voice gone since): never an empty lesson (#488).
 			if (flow.steps.length === 0) return void (await moveOn());
 			steps = flow.steps;
@@ -301,7 +332,7 @@
 							session.study,
 							view.workspaceId,
 							course,
-							words.map((k) => info.get(k)).filter((w): w is WordInfo => w !== undefined)
+							words.map((k) => stored.get(k)).filter((w): w is WordInfo => w !== undefined)
 						);
 						added = created.length;
 						const grades = wordGrades(words, results);
@@ -401,7 +432,8 @@
 	);
 	const step = $derived(run?.step ?? null);
 	const isTest = $derived(route.view !== 'lesson');
-	const lang = $derived(studyLang(language) ?? language);
+	const variant = $derived(scriptVariant(convert));
+	const lang = $derived(studyLang(language, { variant }) ?? language);
 	const reached = $derived.by(() => {
 		const course = view?.course;
 		const state = view?.state;
@@ -412,7 +444,10 @@
 			for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
 		return ids;
 	});
-	const unitText = $derived(found?.unit?.text ?? null);
+	const unitText = $derived.by(() => {
+		const text = found?.unit?.text ?? null;
+		return text === null ? null : { ...text, title: convert(text.title), body: convert(text.body) };
+	});
 	const showStart = $derived(
 		route.view === 'lesson' && !begun && status === 'ready' && run !== null && summary === null
 	);
@@ -496,6 +531,7 @@
 				title={found.title}
 				kicker={opening.kicker}
 				{back}
+				{variant}
 				{language}
 				words={opening.words}
 				grammar={opening.grammar}
@@ -505,6 +541,7 @@
 		{:else if summary}
 			<PlayerResult
 				bind:heading={stepHeading}
+				{variant}
 				kind={route.view}
 				title={found?.title ?? ''}
 				{summary}
@@ -536,20 +573,24 @@
 				</p>{/if}
 			{#if step.kind === 'intro'}
 				{@const w = info.get(step.word)}
-				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.newWord')} />{:else}<p
-						{lang}
-					>
+				{#if w}<WordCard
+						word={w}
+						{language}
+						{variant}
+						{deviceVoice}
+						heading={t('courses.player.newWord')}
+					/>{:else}<p {lang}>
 						{step.word}
 					</p>{/if}
 			{:else if step.kind === 'character'}
 				{@const c = characters.get(step.char) ?? {
 					key: step.char,
-					form: step.char,
+					form: convert(step.char),
 					reading: '',
 					entryId: 0,
 					gloss: null
 				}}
-				<WordCard word={c} {language} {deviceVoice} heading={t('courses.player.newCharacter')} />
+				<WordCard word={c} {language} {variant} {deviceVoice} heading={t('courses.player.newCharacter')} />
 			{:else if step.kind === 'scripts'}
 				<p>{t('courses.player.scripts')}</p>
 				<ul class="links">
@@ -560,9 +601,15 @@
 			{:else if step.kind === 'say'}
 				{@const w = info.get(step.word)}
 				<p>{t('courses.player.say')}</p>
-				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.sayWord')} />{/if}
+				{#if w}<WordCard
+						word={w}
+						{language}
+						{variant}
+						{deviceVoice}
+						heading={t('courses.player.sayWord')}
+					/>{/if}
 			{:else if step.kind === 'reading'}
-				{#if unitText}<ReadingStep text={unitText} {language} {reached} />{:else}<p>
+				{#if unitText}<ReadingStep text={unitText} {language} {variant} {reached} />{:else}<p>
 						{t('courses.player.noText')}
 					</p>{/if}
 			{:else if step.kind === 'grammar' && view}
@@ -570,13 +617,38 @@
 					point={step.point}
 					available={step.available}
 					workspaceId={view.workspaceId}
+					{variant}
 					ondone={(s, n) => void grammarDone(s, n)}
 				/>
+			{:else if step.kind === 'page'}
+				<NotePage
+					title={step.title}
+					page={step.page}
+					n={step.n}
+					of={step.of}
+					{language}
+					{deviceVoice}
+					{convert}
+				/>
+			{:else if step.kind === 'choose' && view}
+				<ChooseStep choice={step.choice} workspaceId={view.workspaceId} onpick={(v) => run?.pick(v)} />
+			{:else if step.kind === 'question' && step.question.type === 'build'}
+				{#key step.question.id + String(run.retrying)}
+					<BuildQuestion
+						question={step.question}
+						{language}
+						{convert}
+						chosen={run.chosen}
+						retry={run.retrying}
+						onchoose={(c) => void choose(c)}
+					/>
+				{/key}
 			{:else if step.kind === 'question'}
 				<ChoiceQuestion
 					question={step.question}
 					word={info.get(step.question.word) ?? characters.get(step.question.word)}
 					{language}
+					{variant}
 					{deviceVoice}
 					chosen={run.chosen}
 					retry={run.retrying}

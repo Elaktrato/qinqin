@@ -1,9 +1,12 @@
 // The caller's feature switches (GET /api/features, docs/contracts/features/),
 // one per session (record 0009): one fetch feeds the shell nav, the feature
-// pages, the widgets and Settings → Features.
+// pages, the widgets and Settings → Features. `list` is what applies in the
+// current workspace: the account's switches with the workspace's overrides
+// (the workspace-settings key `features`, ./workspaceSwitches.ts).
 
 import type { Api } from '#lib/context/deps.ts';
 import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
+import { effectiveSwitches } from './workspaceSwitches.ts';
 
 /** One user's switch of one core feature; updatedAt is null while never set (on). */
 export interface FeatureSwitch {
@@ -23,6 +26,8 @@ export interface FeatureSwitchesDeps {
 	alive(): boolean;
 	/** The worker's saved copy (#485): the first load shows it until the answer arrives. */
 	saved?: Pick<SavedCopies, 'read'> | null;
+	/** The current workspace's settings: its `features` overrides apply over the account's switches. */
+	workspaceSettings?: () => unknown;
 }
 
 function parse(raw: unknown): FeatureSwitch[] {
@@ -35,15 +40,33 @@ function parse(raw: unknown): FeatureSwitch[] {
 	});
 }
 
+function sameSwitch(a: FeatureSwitch, b: FeatureSwitch): boolean {
+	return a.id === b.id && a.enabled === b.enabled && a.updatedAt === b.updatedAt;
+}
+
 export class FeatureSwitches implements FeatureSwitchesValue {
 	readonly #deps: FeatureSwitchesDeps;
 	#value = $state.raw<FeatureSwitchesValue>({ list: [], status: 'idle' });
+	// The last effective list `list` answered (not state: a cache of what it derived).
+	#effective: FeatureSwitch[] | null = null;
 
 	constructor(deps: FeatureSwitchesDeps) {
 		this.#deps = deps;
 	}
 
+	/** The switches in effect in the current workspace: the account's, with the workspace's own overrides. */
 	get list(): FeatureSwitch[] {
+		const next = effectiveSwitches(this.#value.list, this.#deps.workspaceSettings?.());
+		// The workspace list changes for any setting of any workspace: answer the same array while no switch
+		// changed, so what derives from the switches (a study plan's load) does not run again for nothing.
+		const last = this.#effective;
+		if (last !== null && last.length === next.length && last.every((s, i) => sameSwitch(s, next[i]))) return last;
+		this.#effective = next;
+		return next;
+	}
+
+	/** The account's switches (the default of every workspace), as GET /api/features answers them. */
+	get account(): FeatureSwitch[] {
 		return this.#value.list;
 	}
 

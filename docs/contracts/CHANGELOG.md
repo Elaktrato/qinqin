@@ -5,20 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #235 — comprehension questions (contract 175)
+## #235 — comprehension questions (contract 177)
 
 - **`POST /api/reader/comprehension`** and **`POST /api/reader/comprehension/judge`** (new, signed in, no token):
   questions about a passage written by the learner's own AI provider, and the verdict on a short answer
   (`comprehension/`).
 
-## #382 — a group's dashboard (contract 174)
+## #382 — a group's dashboard (contract 176)
 
 - **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals
   (`dashboard/group.json`): members, daily active members and reviews, open reports and waiting corrections, the
   size of the group's dictionaries. Never a member's own number or name: the daily chart covers closed days only, counts a member from
   when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end and four studied on it, with none or at least four reviewing (`hidden` otherwise).
 
-## #381 — dictionary scope and correction labels in the lookup popup (contract 173)
+## #381 — dictionary scope and correction labels in the lookup popup (contract 175)
 
 - **`GET /api/lookup`** (`dictionary/lookup.json`): a sense may carry `scope` (`group` or `personal`, absent for a
   server dictionary) and `corrected` (`server` or `group`, when an approved correction changed or added it), as the
@@ -26,7 +26,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`POST /api/segment`** with `readings: true`: a match's reading follows an approved reading correction the caller
   sees, under the caller's own overlay (`corrections/README.md`).
 
-## #380 — maintenance mode around an update (contract 172)
+## #380 — maintenance mode around an update (contract 174)
 
 - **An update attempt** (`updates/apply.json`, `GET` and `POST /api/admin/update/apply`) gains `maintenance`: `""` (the
   update left maintenance alone: it was already on), `on` (the update switched it on and has not settled), `ended`
@@ -35,7 +35,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - While an update switched it on, `GET /api/maintenance` answers `active: true` with the update's message, and writes
   answer 503 `maintenance` as for any maintenance.
 
-## #424 — confirming changes with an emailed code (contract 171)
+## #424 — confirming changes with an emailed code (contract 173)
 
 - **`POST /api/account/confirm/code`** (new, user session, no token): for an account whose sign-in asks for an emailed
   code (no authenticator, no passkey; the email method on, or two-step sign-in enforced, with an address mail can
@@ -52,6 +52,27 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`POST /api/account/email/verify`** spends the per-user code budget: 429 after too many wrong codes.
 - **Journal shares** (`journal-sharing/`): a chosen person reaches a share only while still the author's friend, and a
   chosen group only while the author is still an active member of it; otherwise 404, like an unknown id.
+
+## Chinese beginner course — notes, set-up choices, sentences to build (contract 172)
+
+- **`courses/pack.json`, `courses/fill.json`**: a unit may hold `notes` (explanation lessons: pages with examples,
+  quick checks, an optional set-up `choice` of `script` or `reading`, placed first or `after: "script"`), `build`
+  (sentences to put together from tiles) and `for` (`pinyin` or `bopomofo`: shown only to learners who see that
+  notation; `for` and `choice` are for a Chinese course only, a note id is at most 59 bytes). The fill serves them as lessons `note-<id>` (kind `note`) and `build` (kind `build`), each example and
+  sentence with its `bopomofo` worked out from its pinyin (a neutral-tone syllable with ˙ before it), and every filled unit gains `for` (null when absent). A
+  client skips the kinds it does not know, as before.
+- **`settings/workspace-settings.json`**: a new key `script`, `"simplified"` (the default) or `"traditional"`: the
+  Chinese characters the course shows.
+- **`languages/profiles.json`**: Chinese gains the writing system `bopomofo` (the Scripts trainer).
+
+## Feature switches per workspace (contract 171)
+
+- **New workspace-settings key `features`** (`settings/README.md`, `settings/workspace-settings.json`): core feature id
+  → boolean. In that workspace it replaces the account's switch of each feature it names with a boolean; every other
+  feature follows the account (`GET /api/features`, unchanged). A client applies the current workspace's switches
+  wherever it applies the account's (navigation, pages, widgets) and writes one at a time by merge patch, the account's
+  own value as `null`. New section **`workspace`** in `features/switches.json` (`apply`, `patch`) and a merge case in
+  `settings/workspace-settings.json`. No server change.
 
 ## #554 — links to the video (contract 170)
 
