@@ -68,6 +68,8 @@
 	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error' | 'unavailable'>('loading');
 	let found = $state.raw<Found | null>(null);
 	let info = $state.raw<Map<string, WordInfo>>(new Map());
+	// The words as stored (simplified): cards keep these, `info` is what the lesson shows.
+	let stored = new Map<string, WordInfo>();
 	let characters = $state.raw<Map<string, WordInfo>>(new Map());
 	// The course's Chinese in the learner's script (simplified as written, or converted to traditional).
 	let convert = $state.raw<Convert>((text: string) => text);
@@ -170,6 +172,7 @@
 				),
 				loadGrammarItems(points, undefined, report)
 			]);
+			stored = info;
 			info = convertInfo(info, convert);
 			const input = {
 				course,
@@ -221,6 +224,7 @@
 				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses),
 				lesson.kind === 'script' ? loadCharacterInfo(course.language, lesson.characters) : characters
 			]);
+			stored = info;
 			info = convertInfo(info, convert);
 			characters = convertInfo(characters, convert);
 			const uiLanguage = getLanguage();
@@ -328,7 +332,7 @@
 							session.study,
 							view.workspaceId,
 							course,
-							words.map((k) => info.get(k)).filter((w): w is WordInfo => w !== undefined)
+							words.map((k) => stored.get(k)).filter((w): w is WordInfo => w !== undefined)
 						);
 						added = created.length;
 						const grades = wordGrades(words, results);

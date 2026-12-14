@@ -94,7 +94,19 @@ const examItem = item(
 const course = {
 	id: 'zh',
 	title: { en: 'Chinese path' },
-	sections: [{ id: 's1', title: { en: 'Start' }, units: [{ id: 'u1', title: { en: 'Hello' } }] }]
+	sections: [
+		{
+			id: 's1',
+			title: { en: 'Start' },
+			units: [
+				{
+					id: 'u1',
+					title: { en: 'Hello' },
+					lessons: [{ id: 'note-script', kind: 'note', title: { en: 'Simplified or traditional?' } }]
+				}
+			]
+		}
+	]
 } as unknown as Course;
 
 const ctx: NotebookContext = {
@@ -156,6 +168,16 @@ describe('the notebook view', () => {
 			wrong: '2 of 5 right',
 			href: '/courses/play/zh/u1/words-2'
 		});
+		// A note is named by its own title, a sentence lesson by its kind (not "New words").
+		const lessonOf = (lesson: string) =>
+			item(
+				`course:zh:lesson:u1:${lesson}`,
+				'course',
+				{ source: 'course', course: 'zh', check: 'lesson', unit: 'u1', lesson },
+				{ score: 1, total: 2 }
+			);
+		expect(rowOf(lessonOf('note-script'), ctx).title).toBe('Hello: Simplified or traditional?');
+		expect(rowOf(lessonOf('build'), ctx).title).not.toContain('New words');
 		expect(rowOf(examItem, ctx)).toMatchObject({ title: 'Exam: s9', href: '/courses/play/zh/section/s9/exam' });
 	});
 
