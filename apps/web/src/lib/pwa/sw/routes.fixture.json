@@ -708,6 +708,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "GET /api/groups/{id}/dashboard",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "GET /api/groups/{id}/defaults",
 		"access": "group-admin"
 	},

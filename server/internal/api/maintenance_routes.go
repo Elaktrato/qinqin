@@ -102,6 +102,7 @@ var maintenanceClasses = map[string]maintClass{
 	"PATCH /api/groups/{id}":                mWrite,
 	"GET /api/groups/{id}/members":          mRead,
 	"GET /api/groups/{id}/overview":         mRead, // #315: numbers only
+	"GET /api/groups/{id}/dashboard":        mRead, // #382: totals only
 	// Classes (#187).
 	"GET /api/groups/{id}/assignments":                     mRead,
 	"POST /api/groups/{id}/assignments":                    mWrite,

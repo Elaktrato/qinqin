@@ -1137,6 +1137,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/dashboard",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/defaults",
 			"access": "group-admin",
 			"token": null,

@@ -3,6 +3,7 @@ package api_test
 import (
 	"database/sql"
 	"encoding/json"
+	"os"
 	"slices"
 	"strings"
 	"testing"
@@ -190,4 +191,79 @@ func TestGroupAdminSeesOnlyActiveMembersActivity(t *testing.T) {
 	// Removing ann as group admin ends her view at once.
 	e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(e.annID), e.root, map[string]any{"role": "member"}, 200)
 	e.want("GET", "/api/groups/"+e.group+"/overview", e.ann, nil, 403)
+}
+
+// A group's dashboard (#382): totals over its active members for its
+// admins, never a name, a member's own number or content.
+func TestGroupDashboardHasTotalsOnly(t *testing.T) {
+	e := newOverviewEnv(t)
+	e.want("POST", "/api/groups/"+e.group+"/members", e.ann, map[string]any{"username": "cat"}, 201)
+	got := e.want("GET", "/api/groups/"+e.group+"/dashboard?days=30", e.ann, nil, 200)
+	for _, leak := range []string{overviewMarker, "ben", "ann", "cat", "root", `"username"`, `"id"`} {
+		if strings.Contains(got, leak) {
+			t.Errorf("answer holds %q: %s", leak, got)
+		}
+	}
+	// The answer has the fixture's keys (docs/contracts/dashboard/group.json).
+	b, err := os.ReadFile("../../../docs/contracts/dashboard/group.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var c struct {
+		Fields map[string][]string `json:"fields"`
+	}
+	if err := json.Unmarshal(b, &c); err != nil {
+		t.Fatal(err)
+	}
+	var raw map[string]json.RawMessage
+	json.Unmarshal([]byte(got), &raw)
+	var usage []json.RawMessage
+	json.Unmarshal(raw["usage"], &usage)
+	for part, keys := range map[string][]string{"answer": overviewKeys(t, json.RawMessage(got)), "members": overviewKeys(t, raw["members"]),
+		"queues": overviewKeys(t, raw["queues"]), "usageDay": overviewKeys(t, usage[0])} {
+		if !slices.Equal(keys, c.Fields[part]) {
+			t.Errorf("%s keys %v, contract %v", part, keys, c.Fields[part])
+		}
+	}
+	var a struct {
+		Days    int `json:"days"`
+		Members struct {
+			Total, GroupAdmins, Pending, Active7, Active30 int
+		} `json:"members"`
+		Usage []struct {
+			Day                  string
+			ActiveUsers, Reviews int
+		} `json:"usage"`
+		Queues struct {
+			OpenReports, PendingCorrections int
+		} `json:"queues"`
+		DictionaryBytes int64 `json:"dictionaryBytes"`
+	}
+	if err := json.Unmarshal([]byte(got), &a); err != nil {
+		t.Fatal(err)
+	}
+	m := a.Members
+	if a.Days != 30 || len(a.Usage) != 30 || m.Total != 2 || m.GroupAdmins != 1 || m.Pending != 1 || m.Active7 != 1 || m.Active30 != 1 {
+		t.Fatalf("answer %s", got)
+	}
+	reviews, active := 0, 0
+	for _, d := range a.Usage {
+		reviews += d.Reviews
+		active += d.ActiveUsers
+	}
+	if reviews != 2 || active < 1 || active > 2 {
+		t.Errorf("usage %+v", a.Usage)
+	}
+	e.want("GET", "/api/groups/"+e.group+"/dashboard?days=7", e.ann, nil, 400)
+	e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ben, nil, 403)
+	e.want("GET", "/api/groups/"+e.group+"/dashboard", e.cat, nil, 404)
+	e.want("GET", "/api/groups/"+e.group+"/dashboard", e.root, nil, 404)
+	// ben's account disabled: his numbers leave the totals.
+	if _, err := e.db.Exec(`UPDATE users SET disabled_at = ? WHERE id = ?`, time.Now().UTC().Format(time.RFC3339), e.benID); err != nil {
+		t.Fatal(err)
+	}
+	got = e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)
+	if !strings.Contains(got, `"total":1`) || !strings.Contains(got, `"active7":0`) || strings.Contains(got, `"reviews":2`) {
+		t.Errorf("after disabling ben: %s", got)
+	}
 }

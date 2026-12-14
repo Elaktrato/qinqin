@@ -175,7 +175,12 @@ func Compute(ctx context.Context, q dbx.Querier, now time.Time, days int) (Data,
 // eachDay runs a statement answering (day, a, b) rows and hands each day in
 // the window to set.
 func eachDay(ctx context.Context, q dbx.Querier, query, from, to string, index map[string]int, set func(i int, a, b int64)) error {
-	rows, err := q.QueryContext(ctx, query, from, to)
+	return eachDayArgs(ctx, q, query, []any{from, to}, index, set)
+}
+
+// eachDayArgs is eachDay with the statement's arguments given whole.
+func eachDayArgs(ctx context.Context, q dbx.Querier, query string, args []any, index map[string]int, set func(i int, a, b int64)) error {
+	rows, err := q.QueryContext(ctx, query, args...)
 	if err != nil {
 		return err
 	}

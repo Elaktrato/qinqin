@@ -12,6 +12,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Group admins get a dashboard for their group (#382).** The group's Activity page starts with the group's totals:
+  members, how many studied in the last 7 and 30 days, a daily chart of active members or reviews, open reports and
+  waiting dictionary corrections. Like the server dashboard, it shows numbers only, never a member's own.
 - **The lookup popup says where a meaning comes from (#381).** Meanings from a group or personal dictionary are
   labelled "Group dictionary" or "Personal dictionary", and a meaning an approved correction changed says "Corrected
   on this server" or "Corrected in your group", as on the word's page. Furigana in the reader follow an approved

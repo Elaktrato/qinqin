@@ -71,6 +71,8 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/admin/dashboard", s.handleAdminDashboard, accAdminSignedIn, nil, noTok, ownAdmin},
 		// The user overview (#315, docs/contracts/user-overview/): numbers only.
 		{"GET /api/groups/{id}/overview", s.handleGroupOverview, accGroupAdmin, nil, noTok, ownGroup},
+		// A group's dashboard (#382): the group's totals for its admins.
+		{"GET /api/groups/{id}/dashboard", s.handleGroupDashboard, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/admin/user-overview", s.handleAdminUserOverview, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"GET /api/admin/user-overview/{id}", s.handleAdminUserOverviewDetail, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"PUT /api/groups/{id}/permissions", s.handlePutGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},

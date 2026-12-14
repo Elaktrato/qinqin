@@ -710,6 +710,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/dashboard",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/defaults",
 			"class": "read"
 		},

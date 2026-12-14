@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #382 — a group's dashboard (contract 174)
+
+- **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals
+  (`dashboard/group.json`): members, daily active members and reviews, open reports and waiting corrections, the
+  size of the group's dictionaries. Never a member's own number or name.
+
 ## #381 — dictionary scope and correction labels in the lookup popup (contract 173)
 
 - **`GET /api/lookup`** (`dictionary/lookup.json`): a sense may carry `scope` (`group` or `personal`, absent for a

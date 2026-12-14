@@ -20,4 +20,19 @@ those keys.
 | `queues` | open reports, waiting sign-ups | `../safety/`, `../auth/registrations.json` |
 | `adminActions` | audit log entries in the window per action, most first | `auth_audit` |
 
-Group administrators have no dashboard; their group's activity is on the group page (#315).
+## A group's dashboard (#382)
+
+`GET /api/groups/{id}/dashboard?days=30|90` (`group.json`): the same rule for one group's admins (access
+`group-admin`: anonymous 401, a plain member 403, anyone else 404, the server's administrators too unless they are its
+group admins; no access tokens, `Cache-Control: no-store`, maintenance class `read`). Totals over the group's active
+members whose account is not disabled, as the activity board counts them (`../user-overview/`); members who left no
+longer count, also for the days before.
+
+| Part | Meaning |
+|---|---|
+| `members` | active members (`total`), its group admins, people asked to join who have not accepted (`pending`); `active7`/`active30` as the server dashboard's |
+| `usage` | one entry per UTC day of the window: members with any study event, their reviews (a changed grade counted once) |
+| `queues` | open reports about the group's content (`../safety/`), dictionary corrections suggested for the group and waiting (`../corrections/`) |
+| `dictionaryBytes` | the size of the group's own dictionaries (`../yomitan/` "Scopes") |
+
+Each member's own numbers stay on the group's activity board (#315).
