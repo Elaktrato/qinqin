@@ -46,11 +46,30 @@ func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, a
 	if st.Active {
 		return nil
 	}
-	if _, err := sw.Set(ctx, maintenance.Actor{ID: actorID}, maintenance.Change{Active: true, Message: StartMessage(a.Target),
-		Until: now.Add(WaitLimit)}); err != nil {
+	// Marked first: maintenance switched on with no mark would never be
+	// ended by a settle. A mark with maintenance still off settles as ended.
+	if err := markMaintenance(ctx, db, a.ID, MaintOn); err != nil {
 		return err
 	}
-	return markMaintenance(ctx, db, a.ID, MaintOn)
+	if _, err := sw.Set(ctx, maintenance.Actor{ID: actorID}, maintenance.Change{Active: true, Message: StartMessage(a.Target),
+		Until: now.Add(WaitLimit)}); err != nil {
+		if uerr := markMaintenance(ctx, db, a.ID, MaintUntouched); uerr != nil {
+			return errors.Join(err, uerr)
+		}
+		return err
+	}
+	return nil
+}
+
+// ownedBy reports whether maintenance in st is still the one attempt
+// started at requested switched on: its message, and on since then. An
+// administrator who ended it and switched it on again, or changed its
+// message, made it their own.
+func ownedBy(st maintenance.State, target string, requested time.Time) bool {
+	if st.Message != StartMessage(target) {
+		return false
+	}
+	return st.Since.IsZero() || !st.Since.After(requested.Add(time.Minute))
 }
 
 func markMaintenance(ctx context.Context, db *sql.DB, id int64, state string) error {
@@ -61,22 +80,27 @@ func markMaintenance(ctx context.Context, db *sql.DB, id int64, state string) er
 // SettleMaintenance decides the maintenance of the settled attempts that
 // switched it on: a completed or refused update ends it, a failed one (timed
 // out, or an older version came up) keeps it on with HeldMessage and no
-// expected end. Maintenance an administrator already ended stays off.
+// expected end. Maintenance an administrator already ended stays off, and
+// maintenance they switched on again or changed is theirs and left alone.
+// While QINQIN_MAINTENANCE forces maintenance on, a completed update cannot
+// end it; the attempt stays "on" so a later settle ends it.
 // Run it after SettleAttempts.
 func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) error {
-	rows, err := db.QueryContext(ctx, `SELECT id, state FROM update_attempts WHERE maintenance = ? AND state NOT IN (?, ?) ORDER BY id`,
+	rows, err := db.QueryContext(ctx, `SELECT id, state, target_version, requested_at FROM update_attempts
+		WHERE maintenance = ? AND state NOT IN (?, ?) ORDER BY id`,
 		MaintOn, AttemptRequested, AttemptSent)
 	if err != nil {
 		return err
 	}
 	type settled struct {
-		id    int64
-		state string
+		id            int64
+		state, target string
+		requested     string
 	}
 	var list []settled
 	for rows.Next() {
 		var s settled
-		if err := rows.Scan(&s.id, &s.state); err != nil {
+		if err := rows.Scan(&s.id, &s.state, &s.target, &s.requested); err != nil {
 			rows.Close()
 			return err
 		}
@@ -91,11 +115,16 @@ func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) 
 		if err != nil {
 			return err
 		}
+		requested, _ := time.Parse(time.RFC3339, s.requested)
 		next := MaintEnded
 		switch {
 		case !st.Active:
+		case !ownedBy(st, s.target, requested):
+			next = MaintUntouched
 		case s.state == AttemptCompleted || s.state == AttemptRejected:
-			if _, err := sw.Set(ctx, UpdateActor, maintenance.Change{}); err != nil && !errors.Is(err, maintenance.ErrForced) {
+			if _, err := sw.Set(ctx, UpdateActor, maintenance.Change{}); errors.Is(err, maintenance.ErrForced) {
+				continue
+			} else if err != nil {
 				return err
 			}
 		default:

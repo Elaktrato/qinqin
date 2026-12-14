@@ -201,9 +201,9 @@
 			/>
 			{#if askRecovery}
 				<Field label={t('account.otp.recoveryCode')} name="code" autocomplete="off" bind:value={recoveryCode} />
+				<PasskeyConfirm disabled={busy} onconfirmed={(c) => startTotp(null, c)} />
 			{:else if emailCode}
 				<OwnCodeField kind="email" disabled={busy} bind:value={recoveryCode} />
-				<PasskeyConfirm disabled={busy} onconfirmed={(c) => startTotp(null, c)} />
 			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<Button type="submit" variant="primary" {busy} disabled={!password}>{t('common.action.continue')}</Button>

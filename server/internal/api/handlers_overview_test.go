@@ -267,3 +267,25 @@ func TestGroupDashboardHasTotalsOnly(t *testing.T) {
 		t.Errorf("after disabling ben: %s", got)
 	}
 }
+
+// The dashboard's queue counts follow the queues themselves: a group admin
+// never counts a report about themselves (safety's rule), so a reported
+// admin learns nothing from the number (#382 review).
+func TestGroupDashboardQueuesFollowTheQueues(t *testing.T) {
+	e := newOverviewEnv(t)
+	at := time.Now().UTC().Format(time.RFC3339)
+	for _, target := range []int64{e.annID, e.benID} {
+		if _, err := e.db.Exec(`INSERT INTO reports (created_by, target_id, content_kind, content_id, group_id, reason, created_at)
+			VALUES (?, ?, 'profile', ?, ?, 'spam', ?)`, e.catID, target, target, e.group, at); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got := e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)
+	if !strings.Contains(got, `"openReports":1`) {
+		t.Errorf("ann sees a count with the report about themselves: %s", got)
+	}
+	list := e.want("GET", "/api/groups/"+e.group+"/reports?status=open", e.ann, nil, 200)
+	if strings.Count(list, `"reason"`) != 1 {
+		t.Errorf("the queue lists %s", list)
+	}
+}

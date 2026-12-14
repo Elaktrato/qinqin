@@ -395,8 +395,8 @@ export interface LookupResult {
 	kind: 'word' | 'character';
 	term: string;
 	reading: string;
-	forms: { text: string; flags?: string[] }[];
-	readings: { type: string; value: string; plain: string; flags?: string[] }[];
+	forms: { text: string; flags: string[] }[];
+	readings: { type: string; value: string; plain: string; flags: string[] }[];
 	matched: string;
 	start: number;
 	end: number;

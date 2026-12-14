@@ -31,7 +31,10 @@ type GroupDay struct {
 	Reviews     int64  `json:"reviews"`     // their reviews, a changed grade counted once
 }
 
-// GroupQueues are what waits for the group's admins.
+// GroupQueues are what waits for the viewing group admin, counted by the
+// caller with the queues' own rules (safety and corrections): never a
+// report about the viewer, never a suggestion of someone they blocked or
+// who blocked them.
 type GroupQueues struct {
 	OpenReports        int64 `json:"openReports"`        // reports about the group's content
 	PendingCorrections int64 `json:"pendingCorrections"` // dictionary corrections suggested for the group (#333)
@@ -45,7 +48,6 @@ type GroupData struct {
 	Members         GroupMembers
 	MemberIDs       []int64 // for the caller's activity totals; never answered
 	Days            []GroupDay
-	Queues          GroupQueues
 	DictionaryBytes int64 // the group's own dictionaries (#318)
 }
 
@@ -99,11 +101,9 @@ func ComputeGroup(ctx context.Context, q dbx.Querier, group int64, now time.Time
 		return d, fmt.Errorf("group dashboard: study: %w", err)
 	}
 
-	if err := q.QueryRowContext(ctx, `SELECT (SELECT COUNT(*) FROM reports WHERE group_id = ?1 AND status = 'open'),
-		(SELECT COUNT(*) FROM dictionary_corrections WHERE group_id = ?1 AND status = 'pending'),
-		(SELECT COALESCE(SUM(bytes), 0) FROM dictionaries WHERE owner_group_id = ?1 AND deleted_at IS NULL)`, group).
-		Scan(&d.Queues.OpenReports, &d.Queues.PendingCorrections, &d.DictionaryBytes); err != nil {
-		return d, fmt.Errorf("group dashboard: queues: %w", err)
+	if err := q.QueryRowContext(ctx, `SELECT COALESCE(SUM(bytes), 0) FROM dictionaries WHERE owner_group_id = ? AND deleted_at IS NULL`, group).
+		Scan(&d.DictionaryBytes); err != nil {
+		return d, fmt.Errorf("group dashboard: dictionaries: %w", err)
 	}
 	return d, nil
 }

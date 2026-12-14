@@ -231,6 +231,8 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/workspaces/{id}", path: "/api/workspaces/{wsB}", body: `{"name":""}`},
 
 	// AI and speech.
+	{pattern: "POST /api/reader/comprehension", body: `{"language":"","level":"","text":""}`},
+	{pattern: "POST /api/reader/comprehension/judge", body: `{"language":"","text":"","question":"","expected":"","quote":"","answer":""}`},
 	{pattern: "POST /api/ai/speech", body: `{"text":"","lang":"zh","provider":"none"}`},
 	{pattern: "PUT /api/ai/active", body: `{"provider":"none"}`},
 	{pattern: "PUT /api/ai/keys/{provider}", path: "/api/ai/keys/none", body: `{"key":"","model":""}`},

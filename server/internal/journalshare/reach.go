@@ -13,10 +13,12 @@ import (
 // chosen groups while the owner is one too.
 
 // liveTargetSQL is the condition that target t of share s still holds: a
-// chosen person always (unfriending removes them, DropPeople), a chosen group
-// while the owner is an active member of it (#424: a share must not outlive
-// the owner leaving the group, and a later member must not inherit it).
-const liveTargetSQL = `(t.target_id IS NOT NULL
+// chosen person while they are still the owner's friend (unfriending also
+// removes them, DropPeople; the condition covers rows from before that and an
+// unfriend whose clean-up failed), a chosen group while the owner is an
+// active member of it (#424: a share must not outlive the owner leaving the
+// group, and a later member must not inherit it).
+const liveTargetSQL = `(t.target_id IS NOT NULL AND EXISTS (SELECT 1 FROM friends f WHERE f.user_id = s.user_id AND f.target_id = t.target_id)
 		OR t.group_id IS NOT NULL AND EXISTS (SELECT 1 FROM group_members mo
 			WHERE mo.group_id = t.group_id AND mo.user_id = s.user_id AND mo.status = 'active'))`
 

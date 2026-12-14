@@ -16,6 +16,7 @@
 	import { EXAMPLE_LEVELS, type ExampleLevel } from '#lib/api/examples.ts';
 	import { levelLabel } from '#lib/entry/examples/examples.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { glossLang } from '#lib/i18n/lang.ts';
 	import { Button, Field, Select } from '#lib/ui/index.ts';
 	import { choiceRight, scoreOf } from './comprehension';
 
@@ -120,30 +121,34 @@
 									? t('reader.comprehension.hideEnglish')
 									: t('reader.comprehension.showEnglish')}
 							</button>
-							{#if english[i]}<p class="translation" lang="en">{q.translation}</p>{/if}
+							{#if english[i]}<p class="translation" lang={glossLang(undefined)}>{q.translation}</p>{/if}
 						{/if}
 						{#if q.kind === 'choice'}
 							<div class="options" role="group" aria-label={t('reader.comprehension.options')}>
 								{#each q.options as option, o (o)}
 									<Button
 										variant={picked[i] === o ? 'primary' : 'secondary'}
-										disabled={picked[i] !== null}
-										onclick={() => (picked[i] = o)}
+										aria-pressed={picked[i] === o}
+										aria-disabled={picked[i] !== null}
+										onclick={() => {
+											if (picked[i] === null) picked[i] = o;
+										}}
 									>
 										<span lang={textLang}>{option}</span>
 									</Button>
 								{/each}
 							</div>
-							{#if picked[i] !== null}
-								<p role="status">
+							<!-- The live region is always there and filled later, so screen readers announce it. -->
+							<p role="status">
+								{#if picked[i] !== null}
 									{choiceRight(q, picked[i] ?? -1)
 										? t('reader.comprehension.right')
 										: t('reader.comprehension.wrongChoice', {
 												answer: q.options[q.correct ?? 0] ?? ''
 											})}
-								</p>
-								{#if q.quote}<blockquote lang={textLang}>{q.quote}</blockquote>{/if}
-							{/if}
+								{/if}
+							</p>
+							{#if picked[i] !== null && q.quote}<blockquote lang={textLang}>{q.quote}</blockquote>{/if}
 						{:else}
 							<Field
 								label={t('reader.comprehension.yourAnswer')}
@@ -159,14 +164,16 @@
 									{t('reader.comprehension.check')}
 								</Button>
 								{#if judgeErrors[i]}<p class="error" role="alert">{judgeErrors[i]}</p>{/if}
-							{:else}
-								{@const v = verdicts[i]}
-								<p role="status">
-									{v?.correct ? t('reader.comprehension.right') : t('reader.comprehension.notQuite')}
-									{v?.explanation}
-								</p>
-								{#if v?.quote}<blockquote lang={textLang}>{v.quote}</blockquote>{/if}
 							{/if}
+							<p role="status">
+								{#if verdicts[i]}
+									{verdicts[i]?.correct
+										? t('reader.comprehension.right')
+										: t('reader.comprehension.notQuite')}
+									<span lang={glossLang(undefined)}>{verdicts[i]?.explanation}</span>
+								{/if}
+							</p>
+							{#if verdicts[i]?.quote}<blockquote lang={textLang}>{verdicts[i]?.quote}</blockquote>{/if}
 						{/if}
 					</li>
 				{/each}
@@ -221,7 +228,7 @@
 	blockquote {
 		margin: var(--space-2) 0 0;
 		padding-inline-start: var(--space-3);
-		border-inline-start: 2px solid var(--line);
+		border-inline-start: 1px solid var(--line);
 	}
 	.error {
 		color: var(--danger, inherit);

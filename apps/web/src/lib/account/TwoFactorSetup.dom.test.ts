@@ -135,6 +135,22 @@ describe('settings enrolment', () => {
 		expect(totpSetup).toHaveBeenCalledWith({ password: 'secret-pass-bobby' });
 	});
 
+	it('offers a passkey-only account its passkey or a recovery code (#424 review)', async () => {
+		setMe({ mfa: { passkeys: 1, totp: false } });
+		const credentials = { get: vi.fn() };
+		vi.stubGlobal('PublicKeyCredential', function PublicKeyCredential() {});
+		Object.defineProperty(navigator, 'credentials', { value: credentials, configurable: true });
+		try {
+			render(TwoFactorSetup, { props: { options: options(), onfinished: vi.fn() }, context: ctx.context });
+			await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
+			await screen.findByLabelText('Password');
+			expect(screen.getByLabelText('Recovery code')).not.toBeNull();
+			expect(screen.getByRole('button', { name: 'Confirm with a passkey instead' })).not.toBeNull();
+		} finally {
+			vi.unstubAllGlobals();
+		}
+	});
+
 	it('shows a wrong password sentence', async () => {
 		vi.mocked(totpSetup).mockRejectedValue(
 			new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }))

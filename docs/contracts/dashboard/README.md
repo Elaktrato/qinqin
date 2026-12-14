@@ -32,7 +32,7 @@ longer count, also for the days before.
 |---|---|
 | `members` | active members (`total`), its group admins, people asked to join who have not accepted (`pending`); `active7`/`active30` as the server dashboard's |
 | `usage` | one entry per UTC day of the window: members with any study event, their reviews (a changed grade counted once) |
-| `queues` | open reports about the group's content (`../safety/`), dictionary corrections suggested for the group and waiting (`../corrections/`) |
+| `queues` | as the viewer's own queues count them: open reports about the group's content, never one about the viewer (`../safety/`); dictionary corrections suggested for the group and waiting, without those of someone the viewer blocked or who blocked them (`../corrections/`) |
 | `dictionaryBytes` | the size of the group's own dictionaries (`../yomitan/` "Scopes") |
 
 Each member's own numbers stay on the group's activity board (#315).

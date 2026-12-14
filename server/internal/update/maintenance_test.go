@@ -121,3 +121,83 @@ func TestUpdateMaintenanceRefusedOrEndedByHand(t *testing.T) {
 		t.Errorf("ended by hand: %+v, attempt %q", st, got.Maintenance)
 	}
 }
+
+// Maintenance an administrator switched on again, or changed, during the
+// update is theirs: the settle leaves it as it is.
+func TestUpdateMaintenanceTakenOverByHand(t *testing.T) {
+	ctx := context.Background()
+	for _, c := range []struct {
+		name   string
+		change func(sw *maintenance.Switch) error
+		msg    string
+	}{
+		{"switched on again", func(sw *maintenance.Switch) error {
+			if _, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{}); err != nil {
+				return err
+			}
+			_, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{Active: true, Message: StartMessage("0.10.0")})
+			return err
+		}, StartMessage("0.10.0")},
+		{"message changed", func(sw *maintenance.Switch) error {
+			_, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{Active: true, Message: "Moving house"})
+			return err
+		}, "Moving house"},
+	} {
+		for _, running := range []string{"0.10.0", "0.8.0"} {
+			t.Run(c.name+" "+running, func(t *testing.T) {
+				db := dbtest.Open(t)
+				now := t0
+				sw := &maintenance.Switch{DB: db, Now: func() time.Time { return now }}
+				a, _ := RecordAttempt(ctx, db, newAttempt(0))
+				if err := StartMaintenance(ctx, db, sw, 0, a, t0); err != nil {
+					t.Fatal(err)
+				}
+				now = t0.Add(3 * time.Minute)
+				if err := c.change(sw); err != nil {
+					t.Fatal(err)
+				}
+				if err := SettleAttempts(ctx, db, running, now); err != nil {
+					t.Fatal(err)
+				}
+				if err := SettleMaintenance(ctx, db, sw); err != nil {
+					t.Fatal(err)
+				}
+				got, _ := getAttempt(ctx, db, a.ID)
+				if st, _ := sw.State(ctx); !st.Active || st.Message != c.msg || got.Maintenance != MaintUntouched {
+					t.Errorf("state %+v, attempt %q", st, got.Maintenance)
+				}
+			})
+		}
+	}
+}
+
+// While QINQIN_MAINTENANCE forces maintenance, a completed update cannot end
+// it: the attempt stays "on", and the settle after the variable is gone ends
+// the update's maintenance.
+func TestUpdateMaintenanceForcedAtTheSettle(t *testing.T) {
+	ctx := context.Background()
+	db := dbtest.Open(t)
+	sw := &maintenance.Switch{DB: db, Now: func() time.Time { return t0 }}
+	a, _ := RecordAttempt(ctx, db, newAttempt(0))
+	if err := StartMaintenance(ctx, db, sw, 0, a, t0); err != nil {
+		t.Fatal(err)
+	}
+	if err := SettleAttempts(ctx, db, "0.10.0", t0.Add(time.Minute)); err != nil {
+		t.Fatal(err)
+	}
+	sw.Forced = &maintenance.Forced{Message: "forced"}
+	if err := SettleMaintenance(ctx, db, sw); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := getAttempt(ctx, db, a.ID); got.Maintenance != MaintOn {
+		t.Fatalf("attempt %q while forced", got.Maintenance)
+	}
+	sw.Forced = nil
+	if err := SettleMaintenance(ctx, db, sw); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := getAttempt(ctx, db, a.ID)
+	if st, _ := sw.State(ctx); st.Active || got.Maintenance != MaintEnded {
+		t.Errorf("after the variable is gone: %+v, attempt %q", st, got.Maintenance)
+	}
+}

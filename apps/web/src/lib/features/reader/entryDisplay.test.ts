@@ -66,10 +66,10 @@ describe('readingLine', () => {
 			term: '行',
 			reading: 'xíng',
 			readings: [
-				{ type: 'pinyin', value: 'xíng', plain: 'xing2' },
-				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: '' },
-				{ type: 'pinyin', value: 'háng', plain: 'hang2' },
-				{ type: 'pinyin', value: 'xíng', plain: 'xing2' }
+				{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] },
+				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: '', flags: [] },
+				{ type: 'pinyin', value: 'háng', plain: 'hang2', flags: [] },
+				{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] }
 			]
 		});
 		expect(readingLine(r, 'zh')).toBe('xíng · háng');
@@ -85,9 +85,9 @@ describe('readingLine', () => {
 			term: '下',
 			reading: 'カ',
 			readings: [
-				{ type: 'on', value: 'カ', plain: 'か' },
-				{ type: 'on', value: 'ゲ', plain: 'げ' },
-				{ type: 'kun', value: 'した', plain: 'した' }
+				{ type: 'on', value: 'カ', plain: 'か', flags: [] },
+				{ type: 'on', value: 'ゲ', plain: 'げ', flags: [] },
+				{ type: 'kun', value: 'した', plain: 'した', flags: [] }
 			]
 		});
 		expect(readingLine(r, 'ja')).toBe('On: カ, ゲ · Kun: した');
@@ -102,15 +102,15 @@ describe('readingLine', () => {
 		const r = result({
 			term: '行',
 			reading: 'xíng',
-			readings: [{ type: 'pinyin', value: 'xíng', plain: 'xing2' }]
+			readings: [{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] }]
 		});
 		expect(readingLine(r, 'zh', hidden)).toBe('');
 		expect(readingLine(result({ term: '学', reading: 'xué' }), 'zh', hidden)).toBe('');
 		const both = result({
 			term: '行',
 			readings: [
-				{ type: 'pinyin', value: 'xíng', plain: 'xing2' },
-				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: 'ㄒㄧㄥˊ' }
+				{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] },
+				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: 'ㄒㄧㄥˊ', flags: [] }
 			]
 		});
 		expect(readingLine(both, 'zh', hidden)).toBe('ㄒㄧㄥˊ');
@@ -119,8 +119,8 @@ describe('readingLine', () => {
 			kind: 'character',
 			term: '下',
 			readings: [
-				{ type: 'on', value: 'カ', plain: 'か' },
-				{ type: 'romaji', value: 'ka', plain: 'ka' }
+				{ type: 'on', value: 'カ', plain: 'か', flags: [] },
+				{ type: 'romaji', value: 'ka', plain: 'ka', flags: [] }
 			]
 		});
 		expect(readingLine(ja, 'ja', hidden)).toBe('On: カ');
@@ -129,7 +129,7 @@ describe('readingLine', () => {
 
 describe('otherForms', () => {
 	it('lists the written forms other than the term, at most four', () => {
-		const forms = ['學習', '学习', 'a', 'b', 'c', 'd'].map((text) => ({ text }));
+		const forms = ['學習', '学习', 'a', 'b', 'c', 'd'].map((text) => ({ text, flags: [] }));
 		expect(otherForms(result({ term: '学习', forms }))).toEqual(['學習', 'a', 'b', 'c']);
 	});
 
@@ -139,7 +139,7 @@ describe('otherForms', () => {
 			{ text: '此', flags: ['sK'] },
 			{ text: '是れ', flags: ['sK'] },
 			{ text: '之', flags: ['iK'] },
-			{ text: '維' }
+			{ text: '維', flags: [] }
 		];
 		expect(otherForms(result({ term: 'これ', forms }))).toEqual(['此れ', '之', '維']);
 	});

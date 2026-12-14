@@ -4,6 +4,8 @@ import (
 	"net/http"
 
 	"qinqin/internal/dashboard"
+	"qinqin/internal/model"
+	"qinqin/internal/safety"
 )
 
 // groupDashboardAnswer is GET /api/groups/{id}/dashboard (#382,
@@ -28,7 +30,13 @@ func (s *adminAPI) handleGroupDashboard(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	now := s.now()
-	d, err := dashboard.ComputeGroup(r.Context(), s.db, groupOf(r), now, days)
+	u, group := userOf(r), groupOf(r)
+	d, err := dashboard.ComputeGroup(r.Context(), s.db, group, now, days)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	queues, err := s.groupQueues(r, u, group)
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -49,5 +57,26 @@ func (s *adminAPI) handleGroupDashboard(w http.ResponseWriter, r *http.Request) 
 	}
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, groupDashboardAnswer{ComputedAt: overviewStamp(now), Days: days, Members: d.Members, Usage: d.Days,
-		Queues: d.Queues, DictionaryBytes: d.DictionaryBytes})
+		Queues: queues, DictionaryBytes: d.DictionaryBytes})
+}
+
+// groupQueues counts what waits for the viewing group admin as their own
+// queues list it: reports never about themselves (safety), suggestions
+// never from someone they blocked or who blocked them (corrections).
+func (s *server) groupQueues(r *http.Request, me *model.User, group int64) (dashboard.GroupQueues, error) {
+	var q dashboard.GroupQueues
+	open, err := s.safetyStore().CountOpen(r.Context(), safety.GroupScope(group, me.ID))
+	if err != nil {
+		return q, err
+	}
+	blocked, err := s.blockedPeers(r, me)
+	if err != nil {
+		return q, err
+	}
+	pending, err := s.correctionsStore().Queue(r.Context(), &group, "pending", func(author int64) bool { return !blocked[author] })
+	if err != nil {
+		return q, err
+	}
+	q.OpenReports, q.PendingCorrections = open, int64(len(pending))
+	return q, nil
 }

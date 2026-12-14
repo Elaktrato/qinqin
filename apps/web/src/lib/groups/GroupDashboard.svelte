@@ -22,11 +22,19 @@
 	const bars = $derived(answer ? usageBars(answer.usage, metric) : []);
 	const n = (v: number) => formatNumber(v);
 
+	/** The newest load: an older answer that arrives late (the window switched meanwhile) is dropped. */
+	let latest = 0;
+
 	async function load(): Promise<void> {
+		const mine = ++latest;
 		try {
-			answer = await getGroupDashboard(groupId, Number(days) as DashboardDays);
+			const next = await getGroupDashboard(groupId, Number(days) as DashboardDays);
+			if (mine !== latest) return;
+			answer = next;
 			error = '';
 		} catch (err) {
+			if (mine !== latest) return;
+			answer = null;
 			error = errorText(err, t('groups.dashboard.loadError'));
 		}
 	}

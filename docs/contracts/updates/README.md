@@ -95,7 +95,10 @@ by `QINQIN_MAINTENANCE`) is left alone: `maintenance` stays `""`. Once the attem
 switched on ends (`maintenance_ended` by `update`; `maintenance: "ended"`) when the attempt is `completed` (the new
 version settles it as it starts) or `rejected`; when it is `timed_out` or `older` it stays on with the message `An
 update did not finish. …` and no expected end (`maintenance: "held"`) until an administrator ends it. Maintenance an
-administrator already ended stays off (`ended`).
+administrator already ended stays off (`ended`). Maintenance an administrator switched on again, or whose message they
+changed, during the update is theirs and is left as it is (`maintenance` back to `""`). While `QINQIN_MAINTENANCE`
+forces maintenance, a completed update cannot end it: the attempt stays `on` and a later start without the variable
+ends it.
 
 ### After the 202
 

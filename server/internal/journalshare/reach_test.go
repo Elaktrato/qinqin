@@ -42,3 +42,24 @@ func TestAuthorLeavingTheGroupEndsTheGroupShare(t *testing.T) {
 		t.Errorf("cat's shared list holds ann's entry: %+v", list)
 	}
 }
+
+// A chosen person reads the share only while they are still the author's
+// friend, even when the target row outlived the friendship (rows from before
+// unfriending dropped them, or a clean-up that failed; #424 review).
+func TestAChosenPersonWhoIsNoLongerAFriendLosesTheShare(t *testing.T) {
+	w := newWorld(t)
+	sh := w.share(t, []int64{w.cat}, nil)
+	if _, _, err := w.s.Access(ctx, w.cat, sh.ID); err != nil {
+		t.Fatalf("cat while a friend: %v", err)
+	}
+	if _, err := w.db.Exec(`DELETE FROM friends WHERE (user_id = ? AND target_id = ?) OR (user_id = ? AND target_id = ?)`,
+		w.ann, w.cat, w.cat, w.ann); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := w.s.Access(ctx, w.cat, sh.ID); !errors.Is(err, journalshare.ErrNotFound) {
+		t.Errorf("cat after the friendship ended = %v, want ErrNotFound", err)
+	}
+	if list, err := w.s.SharedWith(ctx, w.cat); err != nil || len(list) > 0 {
+		t.Errorf("cat's shared list: %+v, %v", list, err)
+	}
+}
