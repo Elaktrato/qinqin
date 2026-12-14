@@ -134,7 +134,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w := &authzWorld{dataDir: dataDir, db: sqlDB, done: make(chan int64, 16), ids: map[string]string{}}
 	srcs := []sources.Source{&fakeSource{id: "stub"}}
 	ts := newTestServer(sqlDB, api.New(sqlDB, dataDir, srcs, api.WithAI(svc), api.WithAuthPolicy(authzPolicy()),
-		api.WithStageDone(w.done), api.WithOCR(newOCR())))
+		api.WithStageDone(w.done), api.WithOCR(newOCR()), waitForJobs(t)))
 	t.Cleanup(ts.Close)
 	w.url = ts.URL
 	lookupImport(t, sqlDB, pack.Manifest{ID: "cedict-authz", Name: "CC-CEDICT test", Version: "1", Type: "dictionary", Language: "zh",
