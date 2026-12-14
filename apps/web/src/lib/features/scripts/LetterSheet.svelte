@@ -41,7 +41,7 @@
 		<div class="about">
 			<span class="sound" title={hidden ? t('scripts.letter.romajiHidden') : undefined}>{item.roman}</span>
 			<span class="meta">{systemLabel(system.id)} · {stageLabel(stage)}</span>
-			<PlayButton clips={[]} speakText={item.sound} lang={system.language} {deviceVoice} label={item.glyph} />
+			<PlayButton clips={[]} speakText={item.sound} lang={system.voice} {deviceVoice} label={item.glyph} />
 		</div>
 	</div>
 	{#if item.lookalike || item.note}

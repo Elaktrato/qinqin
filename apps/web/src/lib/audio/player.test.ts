@@ -218,6 +218,13 @@ describe('deviceVoiceFor', () => {
 		expect(deviceVoiceFor('zh', [v('zh_CN')])?.lang).toBe('zh_CN');
 		expect(deviceVoiceFor('ja', [v('ja-JP')])?.lang).toBe('ja-JP');
 	});
+	it('prefers a voice of the region asked for, else falls back to the language (#568)', () => {
+		expect(deviceVoiceFor('zh-TW', [v('zh-CN'), v('zh-TW')])?.lang).toBe('zh-TW');
+		expect(deviceVoiceFor('zh-TW', [v('zh-CN'), v('zh-Hant-TW')])?.lang).toBe('zh-Hant-TW');
+		expect(deviceVoiceFor('zh-TW', [v('zh_TW')])?.lang).toBe('zh_TW');
+		expect(deviceVoiceFor('zh-TW', [v('zh-HK'), v('zh-CN')])?.lang).toBe('zh-CN');
+		expect(deviceVoiceFor('zh-TW', [v('en-US')])).toBeNull();
+	});
 	it('is null when no voice speaks the language', () => {
 		expect(deviceVoiceFor('zh', [v('en-US'), v('ja-JP')])).toBeNull();
 		expect(deviceVoiceFor('zh', [])).toBeNull();

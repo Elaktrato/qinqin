@@ -60,7 +60,11 @@ time.
   language (with their reading and a button to hear them), then quick checks; some end with a set-up choice
   (simplified or traditional; pinyin, bopomofo or both), saved at once and changeable in Settings → Reading aids. With
   bopomofo or pinyin only, the start section shows only that notation's unit. A check that plays a sound is left out
-  without a voice.
+  without a voice, and the lesson's last page says how many were left out, with a link to Settings → Sound.
+- **Taiwan's Mandarin:** with traditional characters or bopomofo alone, the course teaches Taiwan's readings (星期 is
+  xīngqí, ㄒㄧㄥ ㄑㄧˊ) where they differ from the mainland's, and its voice is a Taiwan one (zh-TW) when your device
+  has it. Bopomofo is always shown in Taiwan's reading. A word in a lesson shows its pinyin and its bopomofo, each as
+  your reading setting allows.
 - **Build sentences:** put the word tiles in order to make the sentence for a translation; the right sentence and its
   reading show after.
 - **Reading:** the unit's text, with the reading over every word you have not met yet and their meanings below; the

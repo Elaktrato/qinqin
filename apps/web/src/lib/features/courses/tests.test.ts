@@ -179,6 +179,8 @@ describe('unit tests and section exams (#224)', () => {
 			key: '工作',
 			form: '工作',
 			reading: 'gōng zuò',
+			taiwan: '',
+			bopomofo: '',
 			entryId: 106,
 			rank: null,
 			topics: []

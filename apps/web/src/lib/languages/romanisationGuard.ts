@@ -7,6 +7,8 @@ export const READING_FIELDS: readonly { name: string; pattern: RegExp }[] = [
 	{ name: 'a sentence or draft reading (.pinyin)', pattern: /\.pinyin\b/ },
 	{ name: 'a reading value (reading.value, readings[n].value)', pattern: /\breadings?(\[\d+\])?\??\.value\b/ },
 	{ name: 'a plain reading string (.reading)', pattern: /\.reading\b(?![-\w])/ },
+	{ name: 'a bopomofo or Taiwan reading (.bopomofo, .taiwan)', pattern: /\.(bopomofo|taiwan)\b(?![-\w])/ },
+	{ name: "a line's pinyin for the learner (pinyinOf)", pattern: /\bpinyinOf\(/ },
 	{ name: 'the trainer romanisation (.roman)', pattern: /\.roman\b/ },
 	{ name: 'a reading beside a word (readingBeside)', pattern: /\breadingBeside\(/ },
 	{ name: 'the popup reading line (readingLine)', pattern: /\breadingLine\(/ },

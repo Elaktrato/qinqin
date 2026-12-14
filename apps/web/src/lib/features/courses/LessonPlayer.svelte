@@ -621,15 +621,7 @@
 					ondone={(s, n) => void grammarDone(s, n)}
 				/>
 			{:else if step.kind === 'page'}
-				<NotePage
-					title={step.title}
-					page={step.page}
-					n={step.n}
-					of={step.of}
-					{language}
-					{deviceVoice}
-					{convert}
-				/>
+				<NotePage {step} {language} {deviceVoice} {convert} />
 			{:else if step.kind === 'choose' && view}
 				<ChooseStep choice={step.choice} workspaceId={view.workspaceId} onpick={(v) => run?.pick(v)} />
 			{:else if step.kind === 'question' && step.question.type === 'build'}

@@ -18,9 +18,9 @@ describe('lesson data (#222)', () => {
 		});
 		const info = await loadWordInfo([word('a', 1, 'ā'), word('b', 2), word('c', 3), word('a', 1, 'ā')], fetchEntry);
 		expect([...info.values()]).toEqual([
-			{ key: 'a', form: 'a', reading: 'ā', entryId: 1, gloss: 'hello' },
-			{ key: 'b', form: 'b', reading: '', entryId: 2, gloss: null },
-			{ key: 'c', form: 'c', reading: '', entryId: 3, gloss: null }
+			{ key: 'a', form: 'a', reading: 'ā', taiwan: '', bopomofo: '', entryId: 1, gloss: 'hello' },
+			{ key: 'b', form: 'b', reading: '', taiwan: '', bopomofo: '', entryId: 2, gloss: null },
+			{ key: 'c', form: 'c', reading: '', taiwan: '', bopomofo: '', entryId: 3, gloss: null }
 		]);
 		expect(fetchEntry).toHaveBeenCalledTimes(3);
 	});

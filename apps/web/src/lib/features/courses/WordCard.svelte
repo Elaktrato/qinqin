@@ -4,10 +4,11 @@
 	// device voice; a single character also shows its origin (#230), without links out of the lesson.
 	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
-	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
+	import { readingLang, studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { WordInfo } from './flow';
+	import { pinyinOf, taiwanFirst, voiceLangOf } from './taiwan';
 
 	let {
 		word,
@@ -18,16 +19,26 @@
 	}: { word: WordInfo; language: string; deviceVoice: boolean; heading: string; variant?: ScriptVariant } = $props();
 
 	const roman = useRomanisation();
-	const reading = $derived(roman.text(word.reading, language));
+	// A Taiwan learner sees the word's Taiwan reading and hears a Taiwan voice (#567, #568).
+	const taiwan = $derived(taiwanFirst(language, variant, roman.prefs));
+	const reading = $derived(roman.text(pinyinOf(word, taiwan), language));
+	const bopomofo = $derived(roman.text(word.bopomofo ?? '', language));
 </script>
 
 <section class="word" aria-label={heading}>
 	<p class="kicker">{heading}</p>
 	<div class="card">
-		{#if reading}<p class="reading">{reading}</p>{/if}
+		{#if reading}<p class="reading" lang={readingLang('pinyin', language)}>{reading}</p>{/if}
+		{#if bopomofo}<p class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</p>{/if}
 		<p class="form" lang={studyLang(language, { variant }) ?? language}>{word.form}</p>
 		<p class="gloss">{word.gloss ?? t('courses.player.noGloss')}</p>
-		<PlayButton clips={[]} speakText={word.form} lang={language} {deviceVoice} label={word.form} />
+		<PlayButton
+			clips={[]}
+			speakText={word.form}
+			lang={voiceLangOf(language, taiwan)}
+			{deviceVoice}
+			label={word.form}
+		/>
 	</div>
 	<div class="origin">
 		<CharacterOrigin entryId={word.entryId} written={word.form} {language} heading={null} links={false} />

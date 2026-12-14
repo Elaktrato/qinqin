@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Chinese course — Taiwan readings, a word's bopomofo (contract 173)
+
+- **`courses/pack.json`, `courses/fill.json`** (#567): an example or a sentence to build may carry `taiwan`, its Taiwan
+  reading where it differs, and a Chinese course may carry `taiwan`, a table of dictionary key → Taiwan reading. The
+  fill serves `taiwan` on every example and sentence (`""` when none) and takes `bopomofo` from it when present. A
+  unit's word gains `taiwan` (the course's table, else the dictionary's "Taiwan pr." note, `""` when none or the same)
+  and `bopomofo` (of the Taiwan reading, else of the reading; `""` outside Chinese). A client shows the Taiwan reading's
+  pinyin to a learner of traditional characters and reads a missing member as `""` (a server before 173).
+
 ## Chinese beginner course — notes, set-up choices, sentences to build (contract 172)
 
 - **`courses/pack.json`, `courses/fill.json`**: a unit may hold `notes` (explanation lessons: pages with examples,

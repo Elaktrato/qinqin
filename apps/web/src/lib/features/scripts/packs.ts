@@ -22,6 +22,7 @@ interface RawItem {
 interface RawSystem {
 	id: string;
 	language: string;
+	voice?: string;
 	groups: string[];
 	items: RawItem[];
 	words: { text: string; roman: string; gloss: string; sound?: string }[];
@@ -44,7 +45,7 @@ export function buildSystem(raw: RawSystem): ScriptSystem {
 		...(r.lookalike === true ? { lookalike: true } : {})
 	}));
 	const words = raw.words.map((w) => ({ text: w.text, roman: w.roman, gloss: w.gloss, sound: w.sound ?? w.text }));
-	return { id, language: raw.language, groups: raw.groups, items, words };
+	return { id, language: raw.language, voice: raw.voice ?? raw.language, groups: raw.groups, items, words };
 }
 
 const ALL: readonly ScriptSystem[] = [...kana.systems, ...hangul.systems, ...cyrillic.systems, ...bopomofo.systems].map(
