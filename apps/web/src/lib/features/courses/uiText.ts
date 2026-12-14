@@ -4,10 +4,17 @@
 // 會, 學, 國).
 
 import type { CourseTitle } from '#lib/api/courses.ts';
+import { readingLang } from '#lib/i18n/lang.ts';
+import { readingTypeOfText } from '#lib/languages/romanisation.ts';
 
 /** uiText: the title's text in the interface language (else English), converted unless it is Japanese text. */
 export function uiText(title: CourseTitle, ui: string, convert: (text: string) => string): string {
 	const own = title[ui];
 	if (own !== undefined && ui === 'ja') return own;
 	return convert(own ?? title.en);
+}
+
+/** readingTag: the lang of an example's reading line: pinyin or romaji by its letters, Japanese kana otherwise. */
+export function readingTag(reading: string, language: string): string | undefined {
+	return readingLang(readingTypeOfText(reading, language) ?? (language === 'ja' ? 'kana' : ''), language);
 }

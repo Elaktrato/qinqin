@@ -9,7 +9,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { CoursePage, CourseTitle } from '#lib/api/courses.ts';
 	import { scriptVariant, type Convert } from './courseScript';
-	import { uiText } from './uiText';
+	import { readingTag, uiText } from './uiText';
 
 	let {
 		title,
@@ -67,7 +67,7 @@
 							label={t('courses.page.play')}
 						/>
 					</div>
-					{#if reading}<span class="reading" lang={readingLang('pinyin', language)}>{reading}</span>{/if}
+					{#if reading}<span class="reading" lang={readingTag(reading, language)}>{reading}</span>{/if}
 					{#if bopomofo}<span class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</span>{/if}
 					<span class="translation">{uiText(e.translation, ui, shown)}</span>
 				</li>

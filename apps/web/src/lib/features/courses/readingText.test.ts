@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SegmentMatch } from '#lib/api/types.ts';
-import { readingParts, unreachedEntries } from './readingText';
+import { reachedEntries, readingParts, unreachedEntries } from './readingText';
+import { testCourse } from './testing/course';
 
 const m = (surface: string, start: number, id: number, reading?: { type: string; value: string }): SegmentMatch => ({
 	surface,
@@ -55,5 +56,14 @@ describe('the reading lesson text (#222, Ruling 23)', () => {
 		expect(unreachedEntries(parts)).toEqual([
 			{ entryId: 102, text: '谢谢', reading: { type: 'pinyin', value: 'x' } }
 		]);
+	});
+});
+
+describe('reachedEntries', () => {
+	it('holds the course words met in a lesson and the entries marked known', () => {
+		const course = testCourse();
+		const word = course.sections[1].units[0].words[0];
+		expect(reachedEntries(course, [word.key], [999])).toEqual(new Set([word.entryId, 999]));
+		expect(reachedEntries(null, [word.key], [999])).toEqual(new Set());
 	});
 });
