@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #235 — comprehension questions (contract 175)
+
+- **`POST /api/reader/comprehension`** and **`POST /api/reader/comprehension/judge`** (new, signed in, no token):
+  questions about a passage written by the learner's own AI provider, and the verdict on a short answer
+  (`comprehension/`).
+
 ## #382 — a group's dashboard (contract 174)
 
 - **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals

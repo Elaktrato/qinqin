@@ -2774,6 +2774,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/reader/comprehension",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension/judge",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/recognize",
 			"access": "user",
 			"token": null,

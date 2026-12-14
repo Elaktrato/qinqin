@@ -12,6 +12,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Check my understanding (#235).** With your own AI key, the end of a chapter in the reader offers three to five
+  questions about it at your level, in the text's language with English on tap. Multiple choice is graded on the
+  spot; a short answer gets a short, kind explanation from the AI with the sentence that answers it. Only the
+  chapter's text is sent.
 - **Group admins get a dashboard for their group (#382).** The group's Activity page starts with the group's totals:
   members, how many studied in the last 7 and 30 days, a daily chart of active members or reviews, open reports and
   waiting dictionary corrections. Like the server dashboard, it shows numbers only, never a member's own.

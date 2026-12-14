@@ -1718,6 +1718,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/reader/comprehension",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension/judge",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/recognize",
 			"class": "write"
 		},

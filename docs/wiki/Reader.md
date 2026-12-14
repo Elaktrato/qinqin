@@ -104,6 +104,15 @@ The **Words** tab of the side rail shows how much of the chapter you can read: "
 
 Below is the list of words you do not know yet, most frequent first (50 at a time), each with its reading, how often it appears and whether it is new or learning. Pick a deck and use **Add selected** or **Add all new words** to add them in one go (adding again adds nothing new; a word that already has a card joins the deck), or **I know these** to mark them known (with **Undo**). Word counts are available for Chinese and Japanese books.
 
+## Check my understanding
+
+With your own AI key ([Journal and AI](Journal-and-AI#setting-up-a-provider)), the end of each chapter offers
+**Check my understanding**: pick your level and your AI provider writes three to five questions about the chapter in
+its language, with the English on tap. Multiple choice is graded on your device; a short answer is judged by the AI
+with a short, kind explanation, and both quote the passage that answers the question. Only the chapter's text (its
+first 6,000 characters) and your level are sent, the provider and model are named, and the usual AI limits apply.
+Nothing is saved. Not in vertical text yet.
+
 ## Read next
 
 The library page starts with **Read next** (#183, Chinese and Japanese workspaces): texts where you already know most of the words, the comfortable zone for learning from reading. The candidates are the next chapter of each book in the library (the chapter you are in, or the following one once you have read to its last paragraph; a finished book drops out), every graded reader of the language (in the library or not: **Read** adds it and opens it) and the reading texts of your course's open units (when Courses is on). Each row shows where the text is from, "96% known · 4 new words" and opens it.

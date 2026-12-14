@@ -1,0 +1,229 @@
+<script lang="ts">
+	// "Check my understanding" at the end of a chapter (#235, docs/contracts/comprehension/): three to five questions
+	// about the chapter, written by the learner's own AI provider at their level, in the text's language with English
+	// on tap. A choice question is graded on the device, a short answer by the AI with a short, kind explanation and
+	// the passage that answers it. Only the chapter's text is sent; nothing is stored.
+	//
+	// API: <ComprehensionCheck language text />
+	import { getAiStatus } from '#lib/api/ai.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import {
+		askQuestions,
+		judgeAnswer,
+		type ComprehensionSet,
+		type ComprehensionVerdict
+	} from '#lib/api/comprehension.ts';
+	import { EXAMPLE_LEVELS, type ExampleLevel } from '#lib/api/examples.ts';
+	import { levelLabel } from '#lib/entry/examples/examples.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
+	import { choiceRight, scoreOf } from './comprehension';
+
+	let { language, text, textLang }: { language: string; text: string; textLang: string } = $props();
+
+	/** Whether the learner can use their AI key here: the section shows only then (nothing happens without a key). */
+	let available = $state(false);
+	let level = $state<ExampleLevel>('beginner');
+	let set = $state<ComprehensionSet | null>(null);
+	let busy = $state(false);
+	let error = $state('');
+	/** Per question: the option picked (choice), the answer written and the verdict (short), English shown. */
+	let picked = $state<(number | null)[]>([]);
+	let written = $state<string[]>([]);
+	let verdicts = $state<(ComprehensionVerdict | null)[]>([]);
+	let judging = $state<boolean[]>([]);
+	let judgeErrors = $state<string[]>([]);
+	let english = $state<boolean[]>([]);
+
+	const results = $derived(
+		set
+			? set.questions.map((q, i) =>
+					q.kind === 'choice'
+						? picked[i] === null || picked[i] === undefined
+							? null
+							: choiceRight(q, picked[i])
+						: (verdicts[i]?.correct ?? null)
+				)
+			: []
+	);
+	const score = $derived(scoreOf(results));
+
+	$effect(() => {
+		getAiStatus().then(
+			(s) => (available = s.available),
+			() => (available = false) // signed out, offline or an old server: hidden
+		);
+	});
+
+	async function ask(): Promise<void> {
+		busy = true;
+		error = '';
+		try {
+			const s = await askQuestions(language, level, text);
+			const n = s.questions.length;
+			picked = Array(n).fill(null);
+			written = Array(n).fill('');
+			verdicts = Array(n).fill(null);
+			judging = Array(n).fill(false);
+			judgeErrors = Array(n).fill('');
+			english = Array(n).fill(false);
+			set = s;
+		} catch (err) {
+			error = errorText(err, t('reader.comprehension.failed'));
+		} finally {
+			busy = false;
+		}
+	}
+
+	async function judge(i: number): Promise<void> {
+		if (!set) return;
+		judging[i] = true;
+		judgeErrors[i] = '';
+		try {
+			verdicts[i] = await judgeAnswer(language, text, set.questions[i], written[i]);
+		} catch (err) {
+			judgeErrors[i] = errorText(err, t('reader.comprehension.judgeFailed'));
+		} finally {
+			judging[i] = false;
+		}
+	}
+</script>
+
+{#if available}<section class="comprehension" aria-labelledby="comprehension-title">
+		<h3 id="comprehension-title">{t('reader.comprehension.title')}</h3>
+		{#if set === null}
+			<p class="hint">{t('reader.comprehension.intro')}</p>
+			<div class="ask">
+				<Select
+					label={t('reader.comprehension.level')}
+					bind:value={level}
+					options={EXAMPLE_LEVELS.map((value) => ({ value, label: levelLabel(value) }))}
+				/>
+				<Button {busy} disabled={busy} onclick={ask}>{t('reader.comprehension.ask')}</Button>
+			</div>
+		{:else}
+			<p class="hint">
+				{t('reader.comprehension.by', { who: [set.model, set.provider].filter((s) => s !== '').join(' · ') })}
+			</p>
+			<ol class="questions">
+				{#each set.questions as q, i (i)}
+					<li>
+						<p class="question" lang={textLang}>{q.question}</p>
+						{#if q.translation}
+							<button
+								type="button"
+								class="link"
+								aria-expanded={english[i]}
+								onclick={() => (english[i] = !english[i])}
+							>
+								{english[i]
+									? t('reader.comprehension.hideEnglish')
+									: t('reader.comprehension.showEnglish')}
+							</button>
+							{#if english[i]}<p class="translation" lang="en">{q.translation}</p>{/if}
+						{/if}
+						{#if q.kind === 'choice'}
+							<div class="options" role="group" aria-label={t('reader.comprehension.options')}>
+								{#each q.options as option, o (o)}
+									<Button
+										variant={picked[i] === o ? 'primary' : 'secondary'}
+										disabled={picked[i] !== null}
+										onclick={() => (picked[i] = o)}
+									>
+										<span lang={textLang}>{option}</span>
+									</Button>
+								{/each}
+							</div>
+							{#if picked[i] !== null}
+								<p role="status">
+									{choiceRight(q, picked[i] ?? -1)
+										? t('reader.comprehension.right')
+										: t('reader.comprehension.wrongChoice', {
+												answer: q.options[q.correct ?? 0] ?? ''
+											})}
+								</p>
+								{#if q.quote}<blockquote lang={textLang}>{q.quote}</blockquote>{/if}
+							{/if}
+						{:else}
+							<Field
+								label={t('reader.comprehension.yourAnswer')}
+								bind:value={written[i]}
+								disabled={verdicts[i] !== null || judging[i]}
+							/>
+							{#if verdicts[i] === null}
+								<Button
+									busy={judging[i]}
+									disabled={judging[i] || written[i].trim() === ''}
+									onclick={() => judge(i)}
+								>
+									{t('reader.comprehension.check')}
+								</Button>
+								{#if judgeErrors[i]}<p class="error" role="alert">{judgeErrors[i]}</p>{/if}
+							{:else}
+								{@const v = verdicts[i]}
+								<p role="status">
+									{v?.correct ? t('reader.comprehension.right') : t('reader.comprehension.notQuite')}
+									{v?.explanation}
+								</p>
+								{#if v?.quote}<blockquote lang={textLang}>{v.quote}</blockquote>{/if}
+							{/if}
+						{/if}
+					</li>
+				{/each}
+			</ol>
+			{#if score.answered > 0}
+				<p class="score" role="status">
+					{t('reader.comprehension.score', { right: score.right, total: score.total })}
+				</p>
+			{/if}
+			<Button variant="plain" onclick={() => (set = null)}>{t('reader.comprehension.again')}</Button>
+		{/if}
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
+	</section>{/if}
+
+<style>
+	.comprehension {
+		margin-block: var(--space-6);
+		padding-top: var(--space-4);
+		border-top: 1px solid var(--line);
+	}
+	h3 {
+		margin: 0 0 var(--space-2);
+		font-size: var(--font-size-m);
+	}
+	.ask,
+	.options {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		align-items: end;
+	}
+	.questions {
+		display: grid;
+		gap: var(--space-5);
+		padding-inline-start: var(--space-5);
+	}
+	.question {
+		margin: 0 0 var(--space-1);
+	}
+	.translation {
+		margin: var(--space-1) 0;
+		color: var(--readable-muted);
+	}
+	.link {
+		background: none;
+		border: none;
+		padding: 0;
+		min-height: var(--hit);
+		color: var(--accent);
+		cursor: pointer;
+	}
+	blockquote {
+		margin: var(--space-2) 0 0;
+		padding-inline-start: var(--space-3);
+		border-inline-start: 2px solid var(--line);
+	}
+	.error {
+		color: var(--danger, inherit);
+	}
+</style>

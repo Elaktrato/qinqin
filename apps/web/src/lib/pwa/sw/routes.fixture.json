@@ -1716,6 +1716,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/reader/comprehension",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/reader/comprehension/judge",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/recognize",
 		"access": "user"
 	},
