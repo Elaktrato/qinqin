@@ -25,7 +25,7 @@
 	import BuildQuestion from './BuildQuestion.svelte';
 	import ChoiceQuestion from './ChoiceQuestion.svelte';
 	import ChooseStep from './ChooseStep.svelte';
-	import { convertInfo, scriptConverter, type Convert } from './courseScript';
+	import { convertGaps, convertInfo, scriptConverter, type Convert } from './courseScript';
 	import NotePage from './NotePage.svelte';
 	import { CourseView } from './courseView.svelte';
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
@@ -186,8 +186,8 @@
 			const flow = unit
 				? buildUnitTest({ ...input, unit: unit.id })!
 				: buildSectionExam({ ...input, section: section!.id })!;
-			steps = flow.steps;
-			testSteps = flow.steps;
+			steps = convertGaps(flow.steps, convert);
+			testSteps = steps;
 			passPercent = flow.passPercent;
 			const title = unit
 				? t('courses.player.test', { unit: titleText(unit.title, getLanguage()) })

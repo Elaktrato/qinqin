@@ -5,6 +5,7 @@
 
 import { convertText, prepareVariant } from '#lib/features/reader/variants.ts';
 import { hasHanScript, type HanScript } from '#lib/languages/hanScript.ts';
+import type { Step } from './flow';
 
 export type Convert = (text: string) => string;
 
@@ -28,4 +29,30 @@ export function convertInfo<T extends { form: string }>(
 ): Map<string, T> {
 	if (convert === same) return new Map(info);
 	return new Map([...info].map(([k, w]) => [k, { ...w, form: convert(w.form) }]));
+}
+
+/**
+ * convertGaps: a test's fill-the-gap questions (the unit text, grammar sentences) in the script, the answer and its
+ * choices with the same conversion so they still match; other steps as they are (their words come converted).
+ */
+export function convertGaps(steps: Step[], convert: Convert): Step[] {
+	if (convert === same) return steps;
+	return steps.map((s) => {
+		if (s.kind !== 'question' || s.question.gap === undefined) return s;
+		const q = s.question;
+		const gap = q.gap!;
+		return {
+			...s,
+			question: {
+				...q,
+				answer: convert(q.answer),
+				choices: q.choices.map(convert),
+				gap: {
+					before: convert(gap.before),
+					after: convert(gap.after),
+					translation: gap.translation === null ? null : convert(gap.translation)
+				}
+			}
+		};
+	});
 }

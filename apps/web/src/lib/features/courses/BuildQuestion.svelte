@@ -105,7 +105,7 @@
 		<p class="result" role="status">
 			{right ? t('courses.build.right') : t('courses.build.wrong')}
 		</p>
-		{#if !right}<p class="answer" {lang}>{convert(question.answer.split(BUILD_JOIN).join(''))}</p>{/if}
+		{#if !right}<p class="answer" {lang}>{question.answer.split(BUILD_JOIN).map(convert).join('')}</p>{/if}
 		{#if reading}<p class="reading" lang={readingLang('pinyin', language)}>{reading}</p>{/if}
 		{#if bopomofo}<p class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</p>{/if}
 	{/if}
