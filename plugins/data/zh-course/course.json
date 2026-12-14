@@ -454,9 +454,23 @@
        "pages": [
         {
          "body": {
-          "en": "Pinyin's table puts the initials in rows and the finals in columns. You need not learn it by heart: learn to hear the sounds that differ by one feature. Each line is such a pair or family, with its bopomofo:\n\nb ㄅ and p ㄆ: 八 bā, 趴 pā (a puff of air)\nd ㄉ and t ㄊ: 搭 dā, 他 tā\ng ㄍ and k ㄎ: 哥 gē, 科 kē\nj ㄐ, q ㄑ and x ㄒ: 鸡 jī, 七 qī, 西 xī\nzh ㄓ, ch ㄔ and sh ㄕ: 知 zhī, 吃 chī, 师 shī\nz ㄗ, c ㄘ and s ㄙ: 字 zì, 次 cì, 四 sì\n\nListen to each pair."
+          "en": "Pinyin's table puts the initials in rows and the finals in columns. You need not learn it by heart: learn to hear the sounds that differ by one feature. Each line is such a pair or family, with its bopomofo:\n\nb ㄅ and p ㄆ: 八 bā, 趴 pā (a puff of air)\nd ㄉ and t ㄊ: 搭 dā, 他 tā\ng ㄍ and k ㄎ: 哥 gē, 科 kē\n\nListen to each pair."
          },
          "examples": [
+          {
+           "text": "八",
+           "reading": "bā",
+           "translation": {
+            "en": "eight (b)"
+           }
+          },
+          {
+           "text": "趴",
+           "reading": "pā",
+           "translation": {
+            "en": "to lie on one's front (p)"
+           }
+          },
           {
            "text": "搭",
            "reading": "dā",
@@ -484,6 +498,20 @@
            "translation": {
             "en": "subject (k)"
            }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Three families of initials sound alike inside the family:\n\nj ㄐ, q ㄑ and x ㄒ: 鸡 jī, 七 qī, 西 xī\nzh ㄓ, ch ㄔ and sh ㄕ: 知 zhī, 吃 chī, 师 shī\nz ㄗ, c ㄘ and s ㄙ: 字 zì, 次 cì, 四 sì\n\nListen to each family."
+         },
+         "examples": [
+          {
+           "text": "鸡",
+           "reading": "jī",
+           "translation": {
+            "en": "chicken (j)"
+           }
           },
           {
            "text": "七",
@@ -497,6 +525,27 @@
            "reading": "xī",
            "translation": {
             "en": "west (x)"
+           }
+          },
+          {
+           "text": "知",
+           "reading": "zhī",
+           "translation": {
+            "en": "to know (zh)"
+           }
+          },
+          {
+           "text": "吃",
+           "reading": "chī",
+           "translation": {
+            "en": "to eat (ch)"
+           }
+          },
+          {
+           "text": "师",
+           "reading": "shī",
+           "translation": {
+            "en": "teacher (sh)"
            }
           },
           {
@@ -677,13 +726,13 @@
          "prompt": {
           "en": "Which final do you hear?"
          },
-         "say": "心",
+         "say": "山",
          "answer": {
-          "en": "in (ㄧㄣ)"
+          "en": "an (ㄢ)"
          },
          "wrong": [
           {
-           "en": "ing (ㄧㄥ)"
+           "en": "ang (ㄤ)"
           }
          ]
         }
@@ -1466,7 +1515,7 @@
         },
         {
          "body": {
-          "en": "Every character is written in a fixed stroke order. A few rules cover most of it: top before bottom, left before right; a horizontal stroke before a stroke that crosses it (大); the outside before the inside, but the bottom of a closed frame last (口, 日); the centre before the two sides (小, 水); and a stroke through the whole character last: 中 is 口 first, then the line through it. 上 starts with the short vertical, then the short horizontal, then the long bottom one. The lesson shows each character's strokes.\n\nTaiwan's standard stroke order differs from the mainland's for a few characters, such as 必 (must). The strokes in this app follow the mainland's order; if you learn in Taiwan, your teacher may show a few characters another way, and both are fine for reading."
+          "en": "Every character is written in a fixed stroke order. A few rules cover most of it: top before bottom, left before right; a horizontal stroke before a stroke that crosses it (大); the outside before the inside, but the bottom of a closed frame last (口, 日); the centre before the two sides (小, 水); and a stroke through the whole character last: 中 is 口 first, then the line through it. 上 starts with the short vertical, then the short horizontal, then the long bottom one. The lesson shows each character's strokes.\n\nTaiwan's standard stroke order differs from the mainland's for a few characters, such as 必 (must). The strokes in this app follow the mainland's order; if you learn in Taiwan, your teacher may show a few characters another way; either order gives the same character."
          },
          "examples": [
           {
@@ -5285,7 +5334,6 @@
   "突然": "tú rán",
   "广播": "guǎng bò",
   "播放": "bò fàng",
-  "亚洲": "Yǎ zhōu",
   "暂时": "zhàn shí",
   "暂停": "zhàn tíng",
   "理发": "lǐ fǎ",

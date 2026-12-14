@@ -62,6 +62,48 @@ func wordOf(e lexicon.Entry) ListWord {
 	return w
 }
 
+// taiwanOf is a "Taiwan pr." note's pinyin (tone numbers, syllables spaced or written together: "le4 se4",
+// "bu4fen4") tone-marked and spaced syllable by syllable, like the dictionary's readings; empty when it does not
+// convert, has another number of syllables than the reading, or is the reading. Its first letter is a capital exactly
+// where the reading's is.
+func taiwanOf(note, reading string) string {
+	var syls []string
+	count := 0
+	for _, tok := range strings.Fields(note) {
+		if tok == "r" || tok == "r5" { // an erhua r stays r (CC-CEDICT's "r5")
+			syls = append(syls, "r")
+			count++
+			continue
+		}
+		ns, err := pinyin.ToNumbered(tok)
+		if err != nil {
+			return ""
+		}
+		for _, n := range ns {
+			m, err := pinyin.ToMarked(n)
+			if err != nil {
+				return ""
+			}
+			syls = append(syls, m)
+		}
+		count += len(ns)
+	}
+	if want, err := pinyin.ToNumbered(reading); err != nil || len(want) != count {
+		return ""
+	}
+	tw := strings.Join(syls, " ")
+	if tw == "" || strings.EqualFold(tw, reading) {
+		return ""
+	}
+	r := []rune(tw)
+	if reading != "" && unicode.IsUpper([]rune(reading)[0]) {
+		r[0] = unicode.ToUpper(r[0])
+	} else {
+		r[0] = unicode.ToLower(r[0])
+	}
+	return string(r)
+}
+
 // taiwanPr finds CC-CEDICT's note of a Taiwan pronunciation in a gloss: "Taiwan pr. [le4 se4]".
 var taiwanPr = regexp.MustCompile(`\bTaiwan pr\. \[([A-Za-z1-5: ]+)\]`)
 
@@ -78,15 +120,7 @@ func taiwanReading(senses []lexicon.Sense, reading string) string {
 			if m == nil {
 				continue
 			}
-			tw, err := pinyin.ToMarked(m[1])
-			if err != nil || strings.EqualFold(tw, reading) {
-				return ""
-			}
-			// A capital stays only where the reading has one (a surname line: Taiwan pr. [Wei2]).
-			if reading != "" && !unicode.IsUpper([]rune(reading)[0]) {
-				tw = strings.ToLower(tw)
-			}
-			return tw
+			return taiwanOf(m[1], reading)
 		}
 	}
 	return ""

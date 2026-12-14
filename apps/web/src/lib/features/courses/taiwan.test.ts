@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pinyinOf, taiwanFirst, voiceLangOf } from './taiwan';
+import { pinyinOf, taiwanFirst, voiceLangOf, wordReadings } from './taiwan';
 
 const both = { pinyin: 'always', bopomofo: 'always' } as const;
 const pinyinOnly = { pinyin: 'always', bopomofo: 'never' } as const;
@@ -19,6 +19,15 @@ describe("Taiwan's Mandarin in the course (#567, #568)", () => {
 		expect(pinyinOf({ reading: 'xīngqī', taiwan: 'xīngqí' }, false)).toBe('xīngqī');
 		expect(pinyinOf({ reading: 'jīntiān', taiwan: '' }, true)).toBe('jīntiān');
 		expect(pinyinOf({ reading: 'rén' }, true)).toBe('rén');
+	});
+
+	it("puts a word's shown readings on one line", () => {
+		const word = { reading: 'lā jī', taiwan: 'lè sè', bopomofo: 'ㄌㄜˋ ㄙㄜˋ' };
+		const all = (r: string) => r;
+		expect(wordReadings(word, true, all)).toBe('lè sè ㄌㄜˋ ㄙㄜˋ');
+		expect(wordReadings(word, false, all)).toBe('lā jī ㄌㄜˋ ㄙㄜˋ');
+		expect(wordReadings(word, true, (r) => (/[ㄅ-ㄩ]/u.test(r) ? r : ''))).toBe('ㄌㄜˋ ㄙㄜˋ');
+		expect(wordReadings({ reading: '' }, true, all)).toBe('');
 	});
 
 	it('speaks Chinese with a Taiwan voice', () => {

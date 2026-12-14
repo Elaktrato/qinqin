@@ -25,6 +25,10 @@ func TestTaiwanReading(t *testing.T) {
 		{"the same as the reading", []lexicon.Sense{sense("qī", "Taiwan pr. [qi1]")}, "qī", ""},
 		{"no note", []lexicon.Sense{sense("xīng qī", "week")}, "xīng qī", ""},
 		{"a note that does not convert", []lexicon.Sense{sense("qī", "Taiwan pr. [xq9]")}, "qī", ""},
+		{"syllables written together", []lexicon.Sense{sense("bù fen", "part", "Taiwan pr. [bu4fen4]")}, "bù fen", "bù fèn"},
+		{"a capital reading keeps its capital", []lexicon.Sense{sense("Yà", "Asia", "Taiwan pr. [ya3]")}, "Yà", "Yǎ"},
+		{"another number of syllables does not count", []lexicon.Sense{sense("lā jī", "Taiwan pr. [le4]")}, "lā jī", ""},
+		{"an erhua reading", []lexicon.Sense{sense("yī huì r", "Taiwan pr. [yi1 hui3 r5]")}, "yī huì r", "yī huǐ r"},
 	}
 	for _, c := range cases {
 		if got := taiwanReading(c.senses, c.reading); got != c.want {

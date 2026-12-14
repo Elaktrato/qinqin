@@ -100,12 +100,12 @@ an explanation page (start units have no reading texts).
 ## The start section's leftovers (2026-12-14, #567–#572)
 
 - **Taiwan readings** (#567): the lines with 星期 carry Taiwan's reading (xīngqí), and the course's `taiwan` table
-  gives Taiwan's standard reading (the Ministry of Education's) of 24 level words that the dictionary does not note
-  (星期, 假期, 危险, 研究, 信息, 质量, 叔叔, 广播, 亚洲, 暂时 …). Bopomofo is always worked out from the Taiwan reading;
+  gives Taiwan's standard reading (the Ministry of Education's) of 27 level words that the dictionary does not note
+  (星期, 假期, 危险, 研究, 信息, 质量, 叔叔, 广播, 暂时, 理发, 差不多, 一会儿 …). Bopomofo is always worked out from the Taiwan reading;
   a learner of traditional characters sees it in pinyin too. Words whose second syllable is neutral on the mainland but
   full in Taiwan (衣服, 休息, 认识 …) are not in the table yet.
 - **Pronunciation drills** (#571): the sounds unit gains "Hear the initials and finals" (the aspirated pairs, j q x,
-  zh ch sh, z c s, an/ang, en/eng, in/ing, eight checks to hear), the tones unit "Two syllables: tone pairs" (six
+  zh ch sh, z c s, an/ang, en/eng, in/ing over three pages, eight checks to hear), the tones unit "Two syllables: tone pairs" (six
   checks to hear) and the measure-words unit "Numbers that sound alike" (四/十, 七/吃, 两/六).
 - **Stroke order** (#572): the strokes page says that Taiwan's order differs for a few characters (必) and that the
   app shows the mainland's. Showing Taiwan's order needs stroke data with an open licence, which the project does not

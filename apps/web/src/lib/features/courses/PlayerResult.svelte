@@ -14,7 +14,7 @@
 	import { Button, ResultHead, Row, SectionHeading } from '#lib/ui/index.ts';
 	import type { WordInfo } from './flow';
 	import { roadmap } from './roadmap';
-	import { pinyinOf, taiwanFirst } from './taiwan';
+	import { taiwanFirst, wordReadings } from './taiwan';
 	import { courseHref } from './route';
 	import type { GapItem, PlacementStep, Review } from './tests';
 	import TestReview from './TestReview.svelte';
@@ -136,11 +136,7 @@
 			<ul class="rows">
 				{#each words as key (key)}
 					{@const w = info.get(key)}
-					{@const reading = w
-						? [roman.text(pinyinOf(w, taiwan), language), roman.text(w.bopomofo ?? '', language)]
-								.filter(Boolean)
-								.join(' ')
-						: ''}
+					{@const reading = w ? wordReadings(w, taiwan, (r) => roman.text(r, language)) : ''}
 					<li>
 						<Row
 							label={w?.form ?? key}

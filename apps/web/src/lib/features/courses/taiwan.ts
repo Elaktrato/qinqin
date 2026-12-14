@@ -20,6 +20,18 @@ export function pinyinOf(line: { reading: string; taiwan?: string }, taiwan: boo
 	return taiwan && line.taiwan ? line.taiwan : line.reading;
 }
 
+/**
+ * wordReadings: a word's readings as one line (a summary row): its pinyin by pinyinOf and its bopomofo, each only
+ * where `shown` (the learner's romanisation, useRomanisation().text) lets it show.
+ */
+export function wordReadings(
+	word: { reading: string; taiwan?: string; bopomofo?: string },
+	taiwan: boolean,
+	shown: (text: string) => string
+): string {
+	return [shown(pinyinOf(word, taiwan)), shown(word.bopomofo ?? '')].filter((r) => r !== '').join(' ');
+}
+
 /** voiceLangOf: the language a voice speaks the course in: zh-TW for a Taiwan learner, else the course's language. */
 export function voiceLangOf(language: string, taiwan: boolean): string {
 	return taiwan && language === 'zh' ? 'zh-TW' : language;

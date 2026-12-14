@@ -87,6 +87,27 @@ describe('distractors', () => {
 	});
 });
 
+describe('bopomofo tone marks (#569)', () => {
+	const bopo = systemById('bopomofo')!;
+	const tone = (glyph: string) => bopo.items.find((i) => i.glyph === glyph)!;
+
+	it('are asked only among themselves, and never stand in for a letter', () => {
+		const yi = bopo.items.find((i) => i.glyph === 'ㄧ')!;
+		for (let seed = 1; seed < 40; seed++) {
+			expect(distractors(tone('ˊ'), bopo.items, 3, seeded(seed)).every((i) => i.group === 'tone')).toBe(true);
+			expect(distractors(yi, bopo.items, 3, seeded(seed)).some((i) => i.group === 'tone')).toBe(false);
+		}
+	});
+
+	it('type: the mark or its key counts', () => {
+		const q = itemQuestion(bopo, 'type', tone('ˇ'), seeded(1));
+		expect(q).toMatchObject({ prompt: 'mǎ', answer: 'ˇ', key: '3' });
+		expect(q.accepts).toEqual(['ˇ', '3']);
+		const letter = itemQuestion(bopo, 'type', bopo.items[0], seeded(1));
+		expect(letter.accepts).toEqual(['ㄅ']);
+	});
+});
+
 describe('itemQuestion', () => {
 	const a = hira.items.find((i) => i.glyph === 'あ')!;
 
