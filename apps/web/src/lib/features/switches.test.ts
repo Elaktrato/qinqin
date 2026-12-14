@@ -132,4 +132,16 @@ describe('feature switches in a workspace', () => {
 		settings = {};
 		expect(featureEnabled('reader', ws.list)).toBe(true);
 	});
+
+	it('answers the same list while no switch changed (an unrelated workspace setting)', async () => {
+		let settings: unknown = { features: { reader: false } };
+		const ws = new FeatureSwitches({ api, alive: () => true, workspaceSettings: () => settings });
+		mocked.mockResolvedValue(fixture.list);
+		await ws.load();
+		const first = ws.list;
+		settings = { features: { reader: false }, readAloud: { rate: 1 } };
+		expect(ws.list).toBe(first);
+		settings = { features: { reader: true } };
+		expect(ws.list).not.toBe(first);
+	});
 });

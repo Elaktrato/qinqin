@@ -40,9 +40,15 @@ function parse(raw: unknown): FeatureSwitch[] {
 	});
 }
 
+function sameSwitch(a: FeatureSwitch, b: FeatureSwitch): boolean {
+	return a.id === b.id && a.enabled === b.enabled && a.updatedAt === b.updatedAt;
+}
+
 export class FeatureSwitches implements FeatureSwitchesValue {
 	readonly #deps: FeatureSwitchesDeps;
 	#value = $state.raw<FeatureSwitchesValue>({ list: [], status: 'idle' });
+	// The last effective list `list` answered (not state: a cache of what it derived).
+	#effective: FeatureSwitch[] | null = null;
 
 	constructor(deps: FeatureSwitchesDeps) {
 		this.#deps = deps;
@@ -50,7 +56,13 @@ export class FeatureSwitches implements FeatureSwitchesValue {
 
 	/** The switches in effect in the current workspace: the account's, with the workspace's own overrides. */
 	get list(): FeatureSwitch[] {
-		return effectiveSwitches(this.#value.list, this.#deps.workspaceSettings?.());
+		const next = effectiveSwitches(this.#value.list, this.#deps.workspaceSettings?.());
+		// The workspace list changes for any setting of any workspace: answer the same array while no switch
+		// changed, so what derives from the switches (a study plan's load) does not run again for nothing.
+		const last = this.#effective;
+		if (last !== null && last.length === next.length && last.every((s, i) => sameSwitch(s, next[i]))) return last;
+		this.#effective = next;
+		return next;
 	}
 
 	/** The account's switches (the default of every workspace), as GET /api/features answers them. */
