@@ -5,6 +5,9 @@ import type { ComprehensionQuestion } from '#lib/api/comprehension.ts';
 /** The most a request sends, in code points (the server's ai.MaxComprehensionTextRunes). */
 export const MAX_PASSAGE = 6000;
 
+/** The longest short answer, in characters (the server's ai.MaxComprehensionAnswerRunes; a longer one is 413). */
+export const MAX_ANSWER = 300;
+
 /** The chapter's text, a paragraph a line, cut at MAX_PASSAGE code points (the start of a longer chapter). */
 export function passageOf(paragraphs: readonly (readonly { text: string }[])[], max = MAX_PASSAGE): string {
 	const text = paragraphs

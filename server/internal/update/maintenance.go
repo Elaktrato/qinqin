@@ -149,7 +149,9 @@ func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) 
 				return err
 			}
 		}
-		if err := markMaintenance(ctx, db, s.id, next); err != nil {
+		// Only from "on": a settle running at the same time may have
+		// recorded the outcome already (held, then read as not its own).
+		if _, err := db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE id = ? AND maintenance = ?`, next, s.id, MaintOn); err != nil {
 			return err
 		}
 	}

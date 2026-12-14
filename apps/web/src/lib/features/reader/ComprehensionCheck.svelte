@@ -5,6 +5,7 @@
 	// the passage that answers it. Only the chapter's text is sent; nothing is stored.
 	//
 	// API: <ComprehensionCheck language text />
+	import { tick } from 'svelte';
 	import { getAiStatus } from '#lib/api/ai.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
@@ -18,7 +19,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { glossLang } from '#lib/i18n/lang.ts';
 	import { Button, Field, Select } from '#lib/ui/index.ts';
-	import { choiceRight, scoreOf } from './comprehension';
+	import { MAX_ANSWER, choiceRight, scoreOf } from './comprehension';
 
 	let { language, text, textLang }: { language: string; text: string; textLang: string } = $props();
 
@@ -35,6 +36,10 @@
 	let judging = $state<boolean[]>([]);
 	let judgeErrors = $state<string[]>([]);
 	let english = $state<boolean[]>([]);
+	/** Where focus goes when the view swaps (the focused button goes away): the questions, the Ask button. */
+	let questionsList = $state<HTMLElement>();
+	let askButton = $state<HTMLElement>();
+	let section = $state<HTMLElement>();
 
 	const results = $derived(
 		set
@@ -69,6 +74,8 @@
 			judgeErrors = Array(n).fill('');
 			english = Array(n).fill(false);
 			set = s;
+			await tick();
+			questionsList?.focus();
 		} catch (err) {
 			error = errorText(err, t('reader.comprehension.failed'));
 		} finally {
@@ -82,15 +89,23 @@
 		judgeErrors[i] = '';
 		try {
 			verdicts[i] = await judgeAnswer(language, text, set.questions[i], written[i]);
+			await tick();
+			section?.querySelector<HTMLElement>(`#comprehension-status-${i}`)?.focus(); // the Check button is gone
 		} catch (err) {
 			judgeErrors[i] = errorText(err, t('reader.comprehension.judgeFailed'));
 		} finally {
 			judging[i] = false;
 		}
 	}
+
+	async function again(): Promise<void> {
+		set = null;
+		await tick();
+		askButton?.focus();
+	}
 </script>
 
-{#if available}<section class="comprehension" aria-labelledby="comprehension-title">
+{#if available}<section class="comprehension" aria-labelledby="comprehension-title" bind:this={section}>
 		<h3 id="comprehension-title">{t('reader.comprehension.title')}</h3>
 		{#if set === null}
 			<p class="hint">{t('reader.comprehension.intro')}</p>
@@ -100,13 +115,15 @@
 					bind:value={level}
 					options={EXAMPLE_LEVELS.map((value) => ({ value, label: levelLabel(value) }))}
 				/>
-				<Button {busy} disabled={busy} onclick={ask}>{t('reader.comprehension.ask')}</Button>
+				<Button {busy} disabled={busy} onclick={ask} bind:element={askButton}>
+					{t('reader.comprehension.ask')}
+				</Button>
 			</div>
 		{:else}
 			<p class="hint">
 				{t('reader.comprehension.by', { who: [set.model, set.provider].filter((s) => s !== '').join(' · ') })}
 			</p>
-			<ol class="questions">
+			<ol class="questions" tabindex="-1" bind:this={questionsList} aria-label={t('reader.comprehension.title')}>
 				{#each set.questions as q, i (i)}
 					<li>
 						<p class="question" lang={textLang}>{q.question}</p>
@@ -153,6 +170,7 @@
 							<Field
 								label={t('reader.comprehension.yourAnswer')}
 								bind:value={written[i]}
+								maxlength={MAX_ANSWER}
 								disabled={verdicts[i] !== null || judging[i]}
 							/>
 							{#if verdicts[i] === null}
@@ -165,7 +183,7 @@
 								</Button>
 								{#if judgeErrors[i]}<p class="error" role="alert">{judgeErrors[i]}</p>{/if}
 							{/if}
-							<p role="status">
+							<p role="status" id="comprehension-status-{i}" tabindex="-1">
 								{#if verdicts[i]}
 									{verdicts[i]?.correct
 										? t('reader.comprehension.right')
@@ -183,7 +201,7 @@
 					{t('reader.comprehension.score', { right: score.right, total: score.total })}
 				{/if}
 			</p>
-			<Button variant="plain" onclick={() => (set = null)}>{t('reader.comprehension.again')}</Button>
+			<Button variant="plain" onclick={again}>{t('reader.comprehension.again')}</Button>
 		{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</section>{/if}

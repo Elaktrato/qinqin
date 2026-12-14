@@ -52,20 +52,22 @@ type GroupData struct {
 }
 
 // MinUsageMembers is the fewest counted members (the viewing admin
-// included) for which the usage chart shows: with fewer, the totals less the
-// admin's own numbers would be one or two people's days.
+// included) a day of the usage chart is worked out over: with fewer, the
+// totals less the admin's own numbers would be one or two people's days.
 const MinUsageMembers = 4
 
 // ComputeGroup reads group's aggregates over its active members as they are
 // now, and the usage of the last days closed UTC days (yesterday back; today
 // is not over and would change when someone leaves). A closed day is kept in
-// group_usage_days once worked out and never worked out again. Days is empty
-// while the group has fewer than MinUsageMembers counted members.
+// group_usage_days once worked out and never worked out again. A day shows
+// only when at least MinUsageMembers of the counted members had joined by its
+// end; as members only join later, those days are the window's last ones,
+// and Days starts at the first of them (empty when there is none).
 func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time, days int) (GroupData, error) {
 	now = now.UTC()
 	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
 	first := today.AddDate(0, 0, -days)
-	from, to := first.Format(tsLayout), today.Format(tsLayout)
+	to := today.Format(tsLayout)
 	var d GroupData
 
 	if err := q.QueryRowContext(ctx, `SELECT COALESCE(SUM(m.status = 'active'), 0), COALESCE(SUM(m.status = 'active' AND m.role = 'group_admin'), 0),
@@ -74,18 +76,21 @@ func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time,
 		Scan(&d.Members.Total, &d.Members.GroupAdmins, &d.Members.Pending); err != nil {
 		return d, fmt.Errorf("group dashboard: members: %w", err)
 	}
-	rows, err := q.QueryContext(ctx, `SELECT m.user_id FROM group_members m JOIN users u ON u.id = m.user_id
+	rows, err := q.QueryContext(ctx, `SELECT m.user_id, m.joined_at FROM group_members m JOIN users u ON u.id = m.user_id
 		WHERE m.group_id = ? AND m.status = 'active' AND u.disabled_at IS NULL ORDER BY m.user_id`, group)
 	if err != nil {
 		return d, fmt.Errorf("group dashboard: members: %w", err)
 	}
+	var joined []string
 	for rows.Next() {
 		var id int64
-		if err := rows.Scan(&id); err != nil {
+		var at string
+		if err := rows.Scan(&id, &at); err != nil {
 			rows.Close()
 			return d, fmt.Errorf("group dashboard: members: %w", err)
 		}
 		d.MemberIDs = append(d.MemberIDs, id)
+		joined = append(joined, at)
 	}
 	rows.Close()
 	if err := rows.Err(); err != nil {
@@ -97,13 +102,29 @@ func ComputeGroup(ctx context.Context, q dbx.Execer, group int64, now time.Time,
 		return d, fmt.Errorf("group dashboard: dictionaries: %w", err)
 	}
 	d.Days = []GroupDay{}
-	if len(d.MemberIDs) < MinUsageMembers {
+	start := 0 // the first day by whose end enough members had joined; every later day has them too
+	for start < days && joinedBy(joined, first.AddDate(0, 0, start+1).Format(tsLayout)) < MinUsageMembers {
+		start++
+	}
+	if start == days {
 		return d, nil
 	}
-	if err := usageDays(ctx, q, group, first, from, to, days, &d); err != nil {
+	first = first.AddDate(0, 0, start)
+	if err := usageDays(ctx, q, group, first, first.Format(tsLayout), to, days-start, &d); err != nil {
 		return d, err
 	}
 	return d, nil
+}
+
+// joinedBy counts the members who had joined before end.
+func joinedBy(joined []string, end string) int {
+	n := 0
+	for _, at := range joined {
+		if at < end {
+			n++
+		}
+	}
+	return n
 }
 
 // usageDays fills d.Days from the kept closed days, working out and keeping

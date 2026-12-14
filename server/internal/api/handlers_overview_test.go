@@ -305,6 +305,17 @@ func TestGroupDashboardUsageShowsNoOnePersonsDays(t *testing.T) {
 		}
 		return
 	}
+	// Had eve and fay only joined today, no past day had four members:
+	// nothing shows (and nothing is kept).
+	if _, err := e.db.Exec(`UPDATE group_members SET joined_at = ? WHERE user_id IN (?, ?)`, today, ids[1], ids[2]); err != nil {
+		t.Fatal(err)
+	}
+	if a := groupDashboard(t, e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)); len(a.Usage) != 0 {
+		t.Errorf("usage with two members joined today: %v", a.Usage)
+	}
+	if _, err := e.db.Exec(`UPDATE group_members SET joined_at = ? WHERE user_id IN (?, ?)`, at(-72*time.Hour), ids[1], ids[2]); err != nil {
+		t.Fatal(err)
+	}
 	got := e.want("GET", "/api/groups/"+e.group+"/dashboard", e.ann, nil, 200)
 	var raw struct {
 		Usage []json.RawMessage `json:"usage"`
@@ -314,8 +325,9 @@ func TestGroupDashboardUsageShowsNoOnePersonsDays(t *testing.T) {
 		t.Errorf("usage day keys (contract dashboard/group.json usageDay): %s", got)
 	}
 	a := groupDashboard(t, got)
-	if len(a.Usage) != 30 || a.Usage[29].Day != yesterday {
-		t.Fatalf("usage ends %v, want 30 days ending yesterday", a.Usage[len(a.Usage)-1])
+	// Everyone joined three days ago: the three closed days since.
+	if len(a.Usage) != 3 || a.Usage[2].Day != yesterday {
+		t.Fatalf("usage %v, want the 3 days ending yesterday", a.Usage)
 	}
 	// ben's and fay's reviews today are not in a closed day; dan's
 	// from before they joined never counts.

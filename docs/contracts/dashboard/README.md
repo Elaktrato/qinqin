@@ -32,13 +32,14 @@ person's days, so the usage chart:
 - counts a member's study only from the moment they joined (`joined_at`);
 - keeps a closed day once worked out (`group_usage_days`) and never works it out again, so a member who leaves or is
   removed changes no past day;
-- is empty (`usage: []`) while the group has fewer than four counted members, the viewer included (the totals less
-  the admin's own numbers would be one or two people's days).
+- shows a day only when at least four of the counted members, the viewer included, had joined by its end (the totals
+  less the admin's own numbers would otherwise be one or two people's days). Members only join later, so those are the
+  window's last days: `usage` starts at the first of them, and is empty (`[]`) when there is none.
 
 | Part | Meaning |
 |---|---|
 | `members` | active members (`total`), its group admins, people asked to join who have not accepted (`pending`); `active7`/`active30` as the server dashboard's |
-| `usage` | one entry per closed UTC day of the window (yesterday back), or none for a group of fewer than four: members with any study event, their reviews (a changed grade counted once) |
+| `usage` | one entry per closed UTC day of the window (yesterday back) from the first day four members had joined: members with any study event, their reviews (a changed grade counted once) |
 | `queues` | as the viewer's own queues count them: open reports about the group's content, never one about the viewer (`../safety/`); dictionary corrections suggested for the group and waiting, without those of someone the viewer blocked or who blocked them (`../corrections/`) |
 | `dictionaryBytes` | the size of the group's own dictionaries (`../yomitan/` "Scopes") |
 

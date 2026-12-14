@@ -477,18 +477,18 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 		writeInternal(w, r)
 		return
 	}
-	s.settleAfterTheWait()
+	s.settleAfterTheWait(update.WaitLimit + time.Minute)
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusAccepted, map[string]any{"attempt": cur[0], "waitSeconds": int64(update.WaitLimit.Seconds())})
 }
 
-// settleAfterTheWait settles the update log once the wait is over, so an
-// update that never restarted the server times out and its maintenance shows
-// "An update did not finish" without anyone opening the update page (#380).
-// A restart settles earlier, as the new version starts.
-func (s *adminAPI) settleAfterTheWait() {
+// settleAfterTheWait settles the update log after delay, a minute past the
+// wait, so an update that never brought up a new version times out and its
+// maintenance shows "An update did not finish" without anyone opening the
+// update page (#380). A new version settles earlier, as it starts.
+func (s *adminAPI) settleAfterTheWait(delay time.Duration) {
 	s.goBackground(func() {
-		t := time.NewTimer(update.WaitLimit + time.Minute)
+		t := time.NewTimer(delay)
 		defer t.Stop()
 		select {
 		case <-s.bg.Done():
@@ -499,6 +499,21 @@ func (s *adminAPI) settleAfterTheWait() {
 			log.Printf("update: settle after the wait: %v", err)
 		}
 	})
+}
+
+// settleRunningUpdate schedules the settle of an update still under way when
+// the server starts (it restarted on the same version within the wait).
+func (s *adminAPI) settleRunningUpdate() {
+	now := s.now()
+	a, err := update.RunningAttempt(s.bg, s.db, now)
+	if err != nil || a == nil {
+		return
+	}
+	requested, err := time.Parse(time.RFC3339, a.RequestedAt)
+	if err != nil {
+		return
+	}
+	s.settleAfterTheWait(requested.Add(update.WaitLimit + time.Minute).Sub(now))
 }
 
 // handleTestUpdateProvider serves POST /api/admin/update/provider/test: a

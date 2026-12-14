@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ComprehensionQuestion } from '#lib/api/comprehension.ts';
 import fixture from '../../../../../../docs/contracts/comprehension/comprehension.json';
-import { MAX_PASSAGE, choiceRight, passageOf, scoreOf } from './comprehension';
+import { MAX_ANSWER, MAX_PASSAGE, choiceRight, passageOf, scoreOf } from './comprehension';
 
 describe('passageOf', () => {
 	it('joins the runs of each paragraph, a paragraph a line, and skips empty ones', () => {
@@ -40,6 +40,7 @@ describe('grading', () => {
 describe('the contract', () => {
 	it('sends at most the server’s passage limit, and the answers have the client’s shape', () => {
 		expect(MAX_PASSAGE).toBe(fixture.limits.passageRunes);
+		expect(MAX_ANSWER).toBe(fixture.limits.answerRunes);
 		const q: ComprehensionQuestion = fixture.questions.questions[0] as ComprehensionQuestion;
 		expect(Object.keys(q).sort()).toEqual([
 			'answer',

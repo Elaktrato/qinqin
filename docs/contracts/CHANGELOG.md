@@ -16,7 +16,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals
   (`dashboard/group.json`): members, daily active members and reviews, open reports and waiting corrections, the
   size of the group's dictionaries. Never a member's own number or name: the daily chart covers closed days only, counts a member from
-  when they joined, keeps each closed day once worked out, and is empty (`usage: []`) for a group of fewer than four.
+  when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end.
 
 ## #381 — dictionary scope and correction labels in the lookup popup (contract 173)
 
@@ -43,12 +43,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   repeat resends within the send limits.
 - **The own-account changes that ask for the second step** (`ownProof` with a code: an access token, adding a passkey
   or an authenticator, removing a passkey, recovery codes, linking a provider, changing the email address, deleting
-  the account) ask such an account for that code as `code` (a recovery code works too): without it 403
+  the account) ask such an account for that code as `code` (a recovery code of an account that still holds one works too): without it 403
   `code_required` (new in `auth/errors.json`), a wrong one 403 `code_invalid`. **`POST /api/account/mfa/email`
   `{enabled: false}`** takes `code` too and asks for the account's second step, whatever it is (or a
   `passkeyConfirmation` instead, as every own-account change). While mail does not work, an account whose second step
-  would be email (it cannot sign in then, 503 `mail_outage`) makes these changes only with a recovery code as `code`;
-  without one they answer 503 `mail_outage` too.
+  would be email cannot sign in (503 `mail_outage`), and these changes answer 503 `mail_outage` too.
 - **`GET /api/auth/me`** gains `emailStep` (`auth/me.json`, `auth/avatar.json`): whether the forms ask for a mailed code.
 - **`POST /api/account/email/verify`** spends the per-user code budget: 429 after too many wrong codes.
 

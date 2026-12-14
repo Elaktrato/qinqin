@@ -293,7 +293,8 @@ exact list is on the wiki page `docs/wiki/Admin-users-and-registration.md`, "Wha
 
 ## Client rules
 A sensitive action confirms in the confirm sheet (v0.11.0, #355) with the ways `reauth-offer.json` lists: the
-password (+ an authenticator code, or a recovery code when the second step is passkeys alone), a passkey
+password (+ an authenticator code, a recovery code when the second step is passkeys alone, or a code from
+`POST /api/account/confirm/code` when the sign-in asks for an emailed code, #424), a passkey
 confirmation, or a fresh sign-in at a linked provider where the route takes `providerConfirmation` (own-account
 routes; administrator routes not yet, #367). One proof goes to the route in its own shape (`password` or
 `currentPassword`).
@@ -402,7 +403,8 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   `GET /api/account/passkeys` → `{passkeys: [{id, name, createdAt, lastUsedAt, transports, backedUp}], available,
   max, rpId?, origin?, reason?}`. `POST /api/account/passkeys/register/begin {name, password, code?}` or
   `{name, passkeyConfirmation}` re-authenticates: the password plus the account's second step (an authenticator or
-  recovery code; a recovery code when the account has only passkeys). `register/finish` answers 201
+  recovery code; a recovery code when the account has only passkeys; a code from `POST /api/account/confirm/code`
+  when the sign-in asks for an emailed code, else 403 `code_required`). `register/finish` answers 201
   `{passkey, recoveryCodes?}`: the account's FIRST second step issues ten recovery codes (shown once); 403
   `passkey_rejected`, 409 `passkey_exists`, `passkey_limit` (20), 422 `invalid_passkey_name` (1–64 characters).
   `PATCH /api/account/passkeys/{id} {name}` (204), `DELETE /api/account/passkeys/{id}` with the same
