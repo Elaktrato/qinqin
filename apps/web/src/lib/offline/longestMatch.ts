@@ -374,7 +374,7 @@ function result(
 		reasons: [...(m.probe.reasons ?? [])],
 		tags: first !== undefined && first.tags.includes('uk') ? ['usually kana'] : [],
 		frequencies: [],
-		senses: layered.senses.map(({ sense: s, pack }) => {
+		senses: layered.senses.map(({ sense: s, pack, mark }) => {
 			const d = dicts.get(s.dictionaryId);
 			const out: LookupResult['senses'][number] = {
 				dictionaryId: s.dictionaryId,
@@ -386,6 +386,9 @@ function result(
 			};
 			const rich = richOf(s.rich);
 			if (rich !== undefined) out.rich = rich;
+			// The labels the lookup route gives (#381), as the offline entry page.
+			if (d?.scope === 'group' || d?.scope === 'personal') out.scope = d.scope;
+			if (mark) out.corrected = mark.groupId === null ? 'server' : 'group';
 			return out;
 		}),
 		pri: e.pri,

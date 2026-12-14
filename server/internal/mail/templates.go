@@ -15,12 +15,15 @@ import (
 type Kind string
 
 const (
-	KindReset        Kind = "reset"
-	KindLoginCode    Kind = "login_code"
-	KindMFACode      Kind = "mfa_code"
-	KindVerifyEmail  Kind = "verify_email"
-	KindTest         Kind = "test"
-	KindEmailChanged Kind = "email_changed"
+	KindReset     Kind = "reset"
+	KindLoginCode Kind = "login_code"
+	KindMFACode   Kind = "mfa_code"
+	// KindConfirmChange is the code that confirms a change to one's own
+	// account from a signed-in session (#424): no password was asked for it.
+	KindConfirmChange Kind = "confirm_change"
+	KindVerifyEmail   Kind = "verify_email"
+	KindTest          Kind = "test"
+	KindEmailChanged  Kind = "email_changed"
 	// KindEmailRemoved tells the old address that it was removed from the
 	// account (#447), like KindEmailChanged for a change: no link, no code.
 	KindEmailRemoved Kind = "email_removed"

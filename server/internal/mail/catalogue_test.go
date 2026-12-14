@@ -14,7 +14,7 @@ import (
 	"qinqin/internal/mail/mailtest"
 )
 
-var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed, KindPasswordChangeRequired, KindSignedOut, KindSignedOutTokens, KindAnnouncement,
+var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindConfirmChange, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed, KindPasswordChangeRequired, KindSignedOut, KindSignedOutTokens, KindAnnouncement,
 	KindRegistrationWaiting, KindRegistrationApproved, KindRegistrationDenied,
 	KindInactiveWarning, KindInactiveDisabled, KindJournalActivity, KindEmailChangeConfirm, KindEmailRemoveConfirm, KindEmailRemoved}
 
@@ -30,6 +30,7 @@ func TestEnglishMailsKeepTheirText(t *testing.T) {
 		KindReset:                  {"Reset your qinqin password", "Someone asked to reset the password of your words.example.org account.\n\nOpen this link within 1 hour to choose a new password:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, ignore this message: nothing changes until the link is used.\n"},
 		KindLoginCode:              {"Your qinqin sign-in code", "Your sign-in code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, ignore this message and do not share the code with anyone.\n"},
 		KindMFACode:                {"Your qinqin two-step code", "Your two-step check code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, someone knows your password: change it and ignore this code.\n"},
+		KindConfirmChange:          {"Confirm a change to your qinqin account", "Your code to confirm a change to your words.example.org account (such as a new access token, a passkey or deleting the account) is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf you did not ask for it, someone is signed in to your account: sign out everywhere in Settings, Account, change your password and ignore this code.\n"},
 		KindVerifyEmail:            {"Confirm your email address for qinqin", "Confirm this email address for your words.example.org account with this code:\n\n123456\n\nIt is valid for 10 minutes.\n\nIf this was not you, ignore this message: the address stays unconfirmed.\n"},
 		KindTest:                   {"qinqin test message", "This is a test message from words.example.org. Email delivery works.\n\nIf this was not you, ignore this message: it was sent by an administrator of the site.\n"},
 		KindReminder:               {"Your qinqin study reminder", "Hello from words.example.org.\n\n3 cards are due.\n\nOpen qinqin: https://words.example.org/reset#t=abc\n\nYou get this email because you turned on study reminders. Stop these emails with one click: https://words.example.org/u?t=T\n\nYou can also change them in Settings, Notifications.\n"},

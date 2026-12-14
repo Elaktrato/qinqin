@@ -24,9 +24,9 @@ import (
 	"qinqin/internal/topics"
 )
 
-// fillFormat changes whenever the filled course gains or changes a member (contract 173: Taiwan readings, a word's
+// fillFormat changes whenever the filled course gains or changes a member (contract 178: Taiwan readings, a word's
 // bopomofo).
-const fillFormat = "fill:173"
+const fillFormat = "fill:178"
 
 // maxEstimateWords caps the frequency rows a level estimate resolves (the last cut-off, at most this many).
 const maxEstimateWords = 20000

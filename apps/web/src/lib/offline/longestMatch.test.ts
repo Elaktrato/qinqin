@@ -107,8 +107,11 @@ describe('offlineLookup', () => {
 		await db.putCorrections({ language: 'ja', userId: 5, body: JSON.stringify(items), items, fetchedAt: '' });
 		const mine = await offlineLookup(db, { lang: 'ja', text: '飲む', offset: 0, rules: ja, userId: 5 });
 		expect(mine[0].senses[0].glosses).toEqual(['to swallow']);
+		// The popup's label, as the lookup route gives it (#381).
+		expect(mine[0].senses[0].corrected).toBe('server');
 		const theirs = await offlineLookup(db, { lang: 'ja', text: '飲む', offset: 0, rules: ja, userId: 6 });
 		expect(theirs[0].senses[0].glosses).toEqual(['to drink']);
+		expect(theirs[0].senses[0].corrected).toBeUndefined();
 	});
 
 	it('translates offsets into the whole text', async () => {

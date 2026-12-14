@@ -67,11 +67,26 @@ export function newRecoveryCodes(proof: OwnProof): Promise<{ recoveryCodes: stri
 }
 
 /** Enabling in an enrolment session answers 202 {confirm: true}: a code was mailed, confirm it next. */
+/**
+ * A full session confirms like any own-account change (#424 review): the password and, on an account that has a
+ * second step, its code, or a passkey confirmation instead.
+ */
 export function setEmailMethod(
 	enabled: boolean,
-	password?: string
+	proof?: OwnProof
 ): Promise<{ email?: boolean; confirm?: boolean; resendAfter?: number }> {
-	return api('/api/account/mfa/email', { method: 'POST', body: { enabled, ...(password ? { password } : {}) } });
+	return api('/api/account/mfa/email', {
+		method: 'POST',
+		body: { enabled, ...(proof ?? {}) }
+	});
+}
+
+/**
+ * Turning emailed codes off confirms like any own-account change (#424): the password and the account's second step
+ * (its code, or one mailed for this), or a passkey confirmation instead.
+ */
+export function emailMethodOff(proof: OwnProof): Promise<{ email?: boolean }> {
+	return api('/api/account/mfa/email', { method: 'POST', body: { enabled: false, ...proof } });
 }
 
 /** `emailChange`: the pending change of a confirmed address after this code (#378), null when none is left. */
@@ -86,4 +101,12 @@ export function resendEmailCode(): Promise<{ resendAfter: number }> {
 /** The mailed code that turns the email method on (and ends an enrolment restriction). */
 export function confirmEmailMethod(code: string): Promise<{ email: boolean }> {
 	return api('/api/account/mfa/email/confirm', { method: 'POST', body: { code } });
+}
+
+/**
+ * Mails the code that confirms a sensitive change of an account whose second step is an emailed code (#424): the
+ * forms send it as `code`. 409 no_email_step for any other account; a repeat resends within the send limits.
+ */
+export function confirmCodeSend(): Promise<{ confirm: boolean; resendAfter: number }> {
+	return api('/api/account/confirm/code', { method: 'POST', body: {} });
 }

@@ -23,9 +23,6 @@ import com.getcapacitor.CapConfig;
  * Plugin options live in capacitor.config.ts; the ones that matter here are set below.
  */
 public class MainActivity extends BridgeActivity {
-    /** The launcher shortcut "Change server" (res/xml/shortcuts.xml): forget the saved server, show the form. */
-    static final String ACTION_CHANGE_SERVER = "qinqin.shell.CHANGE_SERVER";
-
     private String server;
     private boolean failing;
 
@@ -53,7 +50,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void load() {
-        if (consumeChangeServer(getIntent())) ServerStore.forget(this);
+        // The launcher shortcut "Change server" (ChangeServerActivity): forget the saved server, show the form.
+        if (ServerChange.consume()) ServerStore.forget(this);
         server = ServerStore.get(this);
         String failure = server == null ? null : ServerStore.takeError();
         // Old WebViews lack the message listener and the document-start script: Capacitor then exposes its
@@ -90,16 +88,10 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         IncomingStore.take(intent);
-        if (consumeChangeServer(intent)) {
+        if (ServerChange.consume()) {
             ServerStore.forget(this);
             recreate();
         }
-    }
-
-    private static boolean consumeChangeServer(Intent intent) {
-        if (intent == null || !ACTION_CHANGE_SERVER.equals(intent.getAction())) return false;
-        intent.setAction(Intent.ACTION_MAIN);
-        return true;
     }
 
     private static boolean webViewIsCurrent() {

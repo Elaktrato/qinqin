@@ -20,4 +20,33 @@ those keys.
 | `queues` | open reports, waiting sign-ups | `../safety/`, `../auth/registrations.json` |
 | `adminActions` | audit log entries in the window per action, most first | `auth_audit` |
 
-Group administrators have no dashboard; their group's activity is on the group page (#315).
+## A group's dashboard (#382)
+
+`GET /api/groups/{id}/dashboard?days=30|90` (`group.json`): the same rule for one group's admins (access
+`group-admin`: anonymous 401, a plain member 403, anyone else 404, the server's administrators too unless they are its
+group admins; no access tokens, `Cache-Control: no-store`, maintenance class `read`). Totals over the group's active
+members whose account is not disabled, as the activity board counts them (`../user-overview/`). No total may show one
+person's days, so the usage chart:
+
+- covers closed UTC days only (the window ends yesterday; today would change when someone leaves);
+- counts a member's study only from the moment they joined (`joined_at`);
+- keeps a closed day once worked out (`group_usage_days`) and never works it out again, so a member who leaves or is
+  removed changes no past day;
+- shows a day only when at least four of the counted members, the viewer included, had joined by its end (the totals
+  less the admin's own numbers would otherwise be one or two people's days). Members only join later, so those are the
+  window's last days: `usage` starts at the first of them, and is empty (`[]`) when there is none;
+- hides a day on which fewer than four members studied, or only one to three of them reviewed (`hidden: true`, with
+  `activeUsers` and `reviews` 0): with the viewer's own numbers known, the rest would be one or two people's day;
+- keeps a closed day the first time the dashboard is opened after it ended: study a device sends later (made offline,
+  or queued during maintenance) stays out of that day, so a kept day can count a little less than the server dashboard;
+- works out and keeps no new day while maintenance is on (a read stores nothing): such a day shows as hidden until
+  it can be kept.
+
+| Part | Meaning |
+|---|---|
+| `members` | active members (`total`), its group admins, people asked to join who have not accepted (`pending`); `active7`/`active30` as the server dashboard's |
+| `usage` | one entry per closed UTC day of the window (yesterday back) from the first day four members had joined, `hidden` when fewer than four studied or one to three reviewed: members with any study event, their reviews (a changed grade counted once) |
+| `queues` | as the viewer's own queues count them: open reports about the group's content, never one about the viewer (`../safety/`); dictionary corrections suggested for the group and waiting, without those of someone the viewer blocked or who blocked them (`../corrections/`) |
+| `dictionaryBytes` | the size of the group's own dictionaries (`../yomitan/` "Scopes") |
+
+Each member's own numbers stay on the group's activity board (#315).

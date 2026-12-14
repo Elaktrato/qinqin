@@ -8,6 +8,8 @@
 	import { getAuthOptions, getEmailChange, putEmail, type AuthOptions, type EmailChange } from '#lib/api/account.ts';
 	import EmailChangePending from '#lib/account/EmailChangePending.svelte';
 	import EmailVerify from '#lib/account/EmailVerify.svelte';
+	import OwnCodeField from '#lib/account/OwnCodeField.svelte';
+	import { ownCodeKind } from '#lib/account/ownCode.ts';
 	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
 	import { emailSection } from '#lib/account/emailView.ts';
 	import { mailAvailable } from '#lib/account/mfaView.ts';
@@ -137,6 +139,8 @@
 					bind:value={code}
 					required
 				/>
+			{:else if ownCodeKind(app.auth.user) === 'email'}
+				<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 			{/if}
 			<PasskeyConfirm disabled={busy || address === null} onconfirmed={(c) => save(address, c)} />
 			{#if error}<p class="error" role="alert">{error}</p>{/if}

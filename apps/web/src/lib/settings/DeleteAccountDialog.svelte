@@ -10,6 +10,8 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { previewLines } from '#lib/admin/deleteView.ts';
+	import OwnCodeField from '#lib/account/OwnCodeField.svelte';
+	import { ownCodeKind } from '#lib/account/ownCode.ts';
 	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
 	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
@@ -120,6 +122,8 @@
 				autocapitalize="off"
 				bind:value={code}
 			/>
+		{:else if ownCodeKind(app.auth.user) === 'email'}
+			<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 		{/if}
 		<PasskeyConfirm disabled={busy || typed !== username} onconfirmed={(c) => submit(null, c)} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}

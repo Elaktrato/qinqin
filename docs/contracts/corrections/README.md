@@ -30,8 +30,10 @@ carries a **reason** (1–500 characters) and an optional **source** link (http 
 Order: the pack, then the server's corrections, then the viewer's groups' corrections (by group id), each scope in
 approval order, and then the viewer's personal overlay (`overlays/`). Server corrections apply to every caller of the
 entry and lookup answers (also anonymous ones); a group's to its active members. Applied in `GET|PUT
-/api/entries/{id}`, `POST /api/entries/bases` and `GET /api/lookup` (not yet in the reader's segmenter, the drills or
-the offline data packages).
+/api/entries/{id}`, `POST /api/entries/bases`, `GET /api/lookup` (each sense a correction changed or added carries
+`corrected`: `server` or `group`, and the popup labels it, #381), the furigana of `POST /api/segment` with `readings`
+(a corrected reading, under the caller's overlay, #381) and the offline overlay (`offline/corrections.json`). Not
+yet in the drills, which build their items on the device from packs.
 
 Each approved correction keeps `base`, the pack's value it was approved over. When a pack update changes that value,
 the correction **stops applying** and the review queue shows it with `conflict: true` and the pack's value in `now`.

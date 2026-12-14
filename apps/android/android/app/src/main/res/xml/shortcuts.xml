@@ -39,6 +39,6 @@
         <intent
             android:action="qinqin.shell.CHANGE_SERVER"
             android:targetPackage="@string/app_id"
-            android:targetClass="qinqin.shell.MainActivity" />
+            android:targetClass="qinqin.shell.ChangeServerActivity" />
     </shortcut>
 </shortcuts>

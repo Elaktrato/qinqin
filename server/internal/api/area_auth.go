@@ -97,6 +97,7 @@ func (s *authAPI) routes() []route {
 		{"POST /api/account/mfa/recovery-codes", s.handleRecoveryCodes, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/mfa/email", s.handleMFAEmail, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/mfa/email/confirm", s.handleMFAEmailConfirm, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/account/confirm/code", s.handleConfirmCode, accUser, nil, noTok, ownSelf},
 		{"GET /api/auth/me", s.handleMe, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
 	}
 }

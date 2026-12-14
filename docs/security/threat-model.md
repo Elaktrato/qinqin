@@ -1,6 +1,6 @@
 # qinqin threat model
 
-The basis for the independent security review of v0.10.0 (#330) and for every later one. It names what an attacker
+The basis for the independent security review of v0.10.0 (#330) and for every later one ([v0.13's, #424](review-v0.13.md)). It names what an attacker
 wants, who the attackers are, where data crosses a trust boundary, which controls already stand there (with pointers
 into the code), and where each reviewer starts. Reporting a vulnerability: [`SECURITY.md`](../../SECURITY.md). Hardening
 an instance: the wiki page [Hardening a server](../wiki/Admin-hardening.md).

@@ -8,6 +8,8 @@
 	import { browserPasskeys, PasskeyAlreadyHere, PasskeyCancelled, passkeyRegister } from './passkeyFlow';
 	import { defaultPasskeyName, needsSecondStep, passkeyRows, passkeySection } from './passkeysView';
 	import { passkeysSupported } from './webauthn';
+	import OwnCodeField from './OwnCodeField.svelte';
+	import { ownCodeKind } from './ownCode';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	import RecoveryCodes from './RecoveryCodes.svelte';
 	const app = useApp();
@@ -35,6 +37,8 @@
 	const section = $derived(list ? passkeySection(list, supported) : null);
 	const rows = $derived(list ? passkeyRows(list.passkeys, new Date()) : []);
 	const askCode = $derived(needsSecondStep(app.auth.user?.mfa));
+	// An account that signs in with an emailed code confirms with one mailed for the change (#424).
+	const emailCode = $derived(!askCode && ownCodeKind(app.auth.user) === 'email');
 
 	async function load() {
 		try {
@@ -80,7 +84,7 @@
 	function proof(confirmation?: string): OwnProof {
 		return confirmation
 			? { passkeyConfirmation: confirmation }
-			: { password, ...(askCode ? { code: code.trim() } : {}) };
+			: { password, ...(askCode || emailCode ? { code: code.trim() } : {}) };
 	}
 
 	function add(confirmation?: string) {
@@ -188,6 +192,8 @@
 							autocomplete="one-time-code"
 							bind:value={code}
 						/>
+					{:else if emailCode}
+						<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 					{/if}
 					<PasskeyConfirm
 						disabled={busy}

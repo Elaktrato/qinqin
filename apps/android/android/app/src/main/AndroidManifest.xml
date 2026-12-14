@@ -49,6 +49,15 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- The launcher shortcut "Change server" lands here (not exported: the launcher starts shortcuts as this app, no
+             other app reaches it) and tells MainActivity in-process (#424 review). -->
+        <activity
+            android:name=".ChangeServerActivity"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:exported="false" />
+
         <!-- A notification tap lands here (not exported: only our PendingIntent reaches it), hands its route to the app in-process and opens MainActivity. -->
         <activity
             android:name=".NotificationTapActivity"

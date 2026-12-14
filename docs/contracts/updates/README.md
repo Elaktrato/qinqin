@@ -3,7 +3,7 @@
 Plan: `docs/superpowers/plans/2026-12-01-153-155-updates.md`. The release check itself (installed version, the
 newest release, its notes) is [`version/`](../version/README.md) (#154).
 
-Fixture: `apply.json` — the provider kinds, problems, blocked reasons, failure kinds, attempt states, image
+Fixture: `apply.json` — the provider kinds, problems, blocked reasons, failure kinds, attempt states, what an attempt did with maintenance mode (#380), image
 pinning, the image parse, the host agent's tag, the limits, the answer of `GET /api/admin/update/apply`, the 202 of
 the apply, and the host agent's files (Go: `update/contract_test.go`, `api/handlers_update_apply_test.go`; web:
 `lib/admin/updateApplyView.test.ts`).
@@ -31,7 +31,8 @@ problem?, allowPrivate}`.
 **Outbound rules.** `https://` always; `http://` only with `QINQIN_UPDATE_ALLOW_PRIVATE=1` and only to a private
 address (checked on the address actually dialled). Loopback, RFC 1918, CGNAT and ULA addresses need
 `QINQIN_UPDATE_ALLOW_PRIVATE=1`; link-local, metadata, unspecified and multicast addresses are never reachable. No
-proxy from the environment, no redirect (a 3xx is `rejected`), at most 64 KiB read, 10 minutes for the whole call.
+proxy from the environment, no redirect (a 3xx is `rejected`), at most 64 KiB read, 10 minutes for the whole call. A call that runs out those 10 minutes without an answer is no refusal (the provider may
+still be pulling): the attempt counts as `sent` and settles like any other (`completed`, or `timed_out` and held).
 
 ## The image
 
@@ -87,6 +88,28 @@ provider is called. An answer within 10 seconds decides: 2xx → `sent`, 202 `{a
 `{reason}`). No answer within 10 seconds counts as `sent` (Watchtower answers after its pull); a later refusal is
 still recorded, unless this server is shutting down meanwhile (the update itself stops it).
 
+**Maintenance (#380).** Right after the attempt is logged, maintenance mode goes on (`maintenance_started` by the
+administrator) with the message `Updating to version <target>. Changes are paused for a few minutes.` and an
+expected end `waitSeconds` ahead, and the apply waits up to 15 seconds for the writes in flight before it calls the
+provider. The attempt's `maintenance` is then `on`. Maintenance that was already on (the administrator's, or forced
+by `QINQIN_MAINTENANCE`) is left alone: `maintenance` stays `""`. Once the attempt settles, maintenance the update
+switched on ends (`maintenance_ended` by `update`; `maintenance: "ended"`) when the attempt is `completed` (the new
+version settles it as it starts) or `rejected`; when it is `timed_out` or `older` it stays on with the message `An
+update did not finish. …` and no expected end (`maintenance: "held"`) until an administrator ends it, or the target comes up late after all:
+the next attempt also takes a held maintenance over (its message becomes the new start message; the failed attempt
+stays `held` until the retry completes, then becomes `ended`; a refused retry holds it again and is `held` too; an attempt that finds maintenance off, because an administrator
+ended it, marks the earlier `held` attempts `ended`). Once no attempt is `on`, a settle brings `held` attempts in step:
+`ended` when an administrator ended maintenance, `""` when they changed its message; a completed attempt that
+ends maintenance marks every `held` attempt `ended`, and a late arrival is found past a refused retry; and when the newest attempt is `timed_out` and held and a newer version starts, it becomes `completed` and its held
+maintenance ends as above (unless an administrator made it theirs). The two messages an update writes are fixed English (`Updating to
+version X. Changes are paused for a few minutes.` and `An update did not finish. …`); the web shows them in the
+interface's language. Maintenance an
+administrator already ended stays off (`ended`). Maintenance an administrator switched on again, or whose message they
+changed, during the update is theirs and is left as it is (`maintenance` back to `""`). While `QINQIN_MAINTENANCE`
+forces maintenance, a completed update cannot end it: the attempt stays `on` and a later start without the variable
+ends it. The attempts settle as the new version starts, whenever the update page is read, and by
+themselves a minute after the wait, so a failed update's held message shows without anyone opening the page.
+
 ### After the 202
 
 The client polls `GET /api/version` (public) for up to `waitSeconds`; once a different version answers it reloads
@@ -112,7 +135,7 @@ server has no seed roots.
 
 ## The attempt log
 
-Table `update_attempts` (migration 072): `apply.json` `answer.attempts` shows a row as an administrator sees it.
+Table `update_attempts` (migrations 072, 125): `apply.json` `answer.attempts` shows a row as an administrator sees it.
 `actor` is the username, `""` once that administrator was deleted. The newest 50 rows are kept. Not in a personal
 export; kept on a personal restore; in a server backup with the database. No URL, token or other secret is stored.
 

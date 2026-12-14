@@ -153,7 +153,7 @@ export interface Course {
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === 'string';
-// A member a server before contract 173 does not send (a word's or a line's Taiwan reading, a word's bopomofo).
+// A member a server before contract 178 does not send (a word's or a line's Taiwan reading, a word's bopomofo).
 const isOptStr = (v: unknown): v is string | undefined => v === undefined || typeof v === 'string';
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 const isStrs = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);

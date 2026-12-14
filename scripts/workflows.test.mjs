@@ -477,6 +477,32 @@ for (const { name, text } of workflows) {
 		assert.deepEqual(signingProblems(text), []));
 }
 
+// The repository's own composite actions (#416): the step rules of the workflows hold inside them too.
+const actionsDir = join(root, '.github', 'actions');
+const composites = readdirSync(actionsDir, { withFileTypes: true })
+	.filter((d) => d.isDirectory())
+	.map((d) => ({ name: d.name, text: readFileSync(join(actionsDir, d.name, 'action.yml'), 'utf8') }));
+
+for (const { name, text } of composites) {
+	test(`actions/${name}: a composite action`, () => assert.match(text, /^runs:\n\s+using: composite$/m));
+	test(`actions/${name}: actions pinned to commit SHAs`, () => assert.deepEqual(unpinnedUses(text), []));
+	test(`actions/${name}: no expressions inside run scripts`, () => assert.deepEqual(runExpressions(text), []));
+	test(`actions/${name}: checkouts do not keep the token`, () => assert.equal(checkoutsKeepingCredentials(text), 0));
+	test(`actions/${name}: npm ci, never npm install`, () => assert.deepEqual(npmInstalls(text), []));
+	test(`actions/${name}: no secrets`, () => assert.doesNotMatch(text, /secrets\./));
+}
+
+test('every local action a workflow uses exists', () => {
+	for (const { name, text } of workflows) {
+		for (const m of text.matchAll(/uses:\s*\.\/\.github\/actions\/([\w-]+)\s*$/gm)) {
+			assert.ok(
+				composites.some((c) => c.name === m[1]),
+				`${name} uses ./.github/actions/${m[1]}`
+			);
+		}
+	}
+});
+
 test('build.yml publishes the image from one job, and that job signs it (#450)', () => {
 	const text = readFileSync(join(wfDir, 'build.yml'), 'utf8');
 	const publishing = jobs(text).filter((j) => j.lines.some((l) => /^\s+push:\s*true\b/.test(l)));

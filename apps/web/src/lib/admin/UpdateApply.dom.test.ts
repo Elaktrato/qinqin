@@ -117,6 +117,42 @@ describe('UpdateApply', () => {
 		expect(screen.getByText(/the new version did not start in time$/)).toBeTruthy();
 	});
 
+	it('says that a failed update left maintenance mode on (#380)', async () => {
+		show({
+			...base,
+			attempts: [
+				{
+					...base.attempts[0],
+					state: 'timed_out',
+					error: 'timed_out',
+					resultVersion: undefined,
+					maintenance: 'held'
+				}
+			]
+		});
+		expect(await screen.findByRole('alert')).toHaveProperty(
+			'textContent',
+			'Maintenance mode stays on, so nobody writes to a half-updated server. End it under Maintenance once the server runs as it should.'
+		);
+	});
+
+	it('keeps saying so after a refused retry held it again (#380 review)', async () => {
+		show({
+			...base,
+			attempts: [
+				{
+					...base.attempts[0],
+					state: 'rejected',
+					error: 'unreachable',
+					resultVersion: undefined,
+					maintenance: 'held'
+				}
+			]
+		});
+		expect(await screen.findByText('If the update failed')).toBeTruthy();
+		expect(screen.getByRole('alert').textContent).toContain('Maintenance mode stays on');
+	});
+
 	it('tests the provider without updating', async () => {
 		vi.mocked(api.testUpdateProvider).mockResolvedValue({ ok: false, reason: 'unreachable' });
 		show(base);

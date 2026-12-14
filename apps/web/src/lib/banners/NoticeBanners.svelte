@@ -21,7 +21,7 @@
 	import { useApp } from '#lib/context/context.ts';
 	import type { Session } from '#lib/context/session.svelte.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
-	import { maintenanceEndText } from '#lib/maintenance/state.svelte.ts';
+	import { maintenanceEndText, maintenanceMessageText } from '#lib/maintenance/state.svelte.ts';
 	import { reasonLabel } from '#lib/safety/rules.ts';
 	import { Banner } from '#lib/ui/index.ts';
 	import { orderBanners, type BannerSource } from './order.ts';
@@ -90,7 +90,7 @@
 				source: 'maintenance',
 				tone: 'important',
 				heading: t('app.maintenance.title'),
-				text: m.message,
+				text: maintenanceMessageText(m.message),
 				lines: [end === null ? t('app.maintenance.reading') : t('app.maintenance.readingUntil', { time: end })]
 			});
 		}

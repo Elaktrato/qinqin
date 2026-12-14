@@ -53,6 +53,7 @@ type Attempt struct {
 	Error         string  `json:"error,omitempty"`
 	FinishedAt    *string `json:"finishedAt"`
 	ResultVersion string  `json:"resultVersion,omitempty"`
+	Maintenance   string  `json:"maintenance"` // Maint*: what this update did with maintenance (#380)
 
 	nonce string
 }
@@ -198,7 +199,43 @@ func SettleAttempts(ctx context.Context, db *sql.DB, running string, now time.Ti
 			return err
 		}
 	}
-	return nil
+	return settleLateArrival(ctx, db, running, now)
+}
+
+// settleLateArrival completes the newest held attempt when it timed out and held
+// maintenance but its new version came up after all (a slow provider): the
+// attempt is completed, and its maintenance goes back to "on" so that
+// SettleMaintenance ends it while it is still the update's own (#380
+// review). Before, nothing ended it and every learner's change waited.
+func settleLateArrival(ctx context.Context, db *sql.DB, running string, now time.Time) error {
+	var id int64
+	var from, state string
+	// The newest held one with no completed attempt after it: a later
+	// refused retry changed nothing and does not stand in its way.
+	err := db.QueryRowContext(ctx, `SELECT id, from_version, state FROM update_attempts a
+		WHERE state IN (?, ?) AND maintenance = ?
+			AND NOT EXISTS (SELECT 1 FROM update_attempts l WHERE l.id > a.id AND l.state = ?)
+		ORDER BY id DESC LIMIT 1`,
+		AttemptTimedOut, AttemptCompleted, MaintHeld, AttemptCompleted).Scan(&id, &from, &state)
+	if err == sql.ErrNoRows {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	// completed and held: a settle stopped between the two writes below
+	// (only this function completes a held attempt).
+	if state == AttemptTimedOut {
+		if running == from || Relation(from, running) == RelAhead || Relation(from, running) == RelCurrent {
+			return nil
+		}
+		if err := finish(ctx, db, id, []string{AttemptTimedOut}, AttemptCompleted, "", running, now); err != nil {
+			return err
+		}
+	}
+	_, err = db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE id = ? AND maintenance = ? AND state = ?`,
+		MaintOn, id, MaintHeld, AttemptCompleted)
+	return err
 }
 
 // RunningAttempt is the newest attempt still under way within WaitLimit, or
@@ -221,14 +258,14 @@ func RunningAttempt(ctx context.Context, db *sql.DB, now time.Time) (*Attempt, e
 }
 
 const attemptColumns = `a.id, a.requested_at, COALESCE(u.username, ''), a.provider, a.from_version, a.target_version, a.image,
-	a.backup_at, a.backup_skipped, a.state, a.error, a.finished_at, a.result_version, a.nonce`
+	a.backup_at, a.backup_skipped, a.state, a.error, a.finished_at, a.result_version, a.nonce, a.maintenance`
 
 func scanAttempt(sc interface{ Scan(...any) error }) (Attempt, error) {
 	var a Attempt
 	var backup, finished sql.NullString
 	var skipped int
 	if err := sc.Scan(&a.ID, &a.RequestedAt, &a.Actor, &a.Provider, &a.From, &a.Target, &a.Image, &backup, &skipped, &a.State, &a.Error,
-		&finished, &a.ResultVersion, &a.nonce); err != nil {
+		&finished, &a.ResultVersion, &a.nonce, &a.Maintenance); err != nil {
 		return Attempt{}, err
 	}
 	if backup.Valid {

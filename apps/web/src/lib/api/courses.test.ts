@@ -58,7 +58,7 @@ describe('decodeCourse', () => {
 		expect(decodeCourse(c)).toBeNull();
 	});
 
-	it('reads a missing Taiwan reading or bopomofo as empty (a server before contract 173)', () => {
+	it('reads a missing Taiwan reading or bopomofo as empty (a server before contract 178)', () => {
 		// Case 7 has Taiwan readings on a word, a note example and a build item.
 		const b = structuredClone({ ...META, ...fixture.cases[6]!.expect }) as Record<string, unknown>;
 		const start = sectionsOf(b)[0]!.units as Record<string, unknown>[];

@@ -89,7 +89,7 @@ A refusal reads `archive refused (<reason>): <detail>: "<member>"` inside the ro
 
 ## What each parser guarantees
 
-Pictures (avatars, journal photos) are decoded after their dimensions are checked (at most 25 megapixels, 8192 px a
+Pictures (avatars, journal photos) are decoded after their dimensions are checked (at most 25 megapixels and 100 MiB decoded, 8192 px a
 side for avatars) and re-encoded as fresh JPEGs, which drops EXIF, GPS and every other chunk. SVG stays on the
 canonicalising gate of #216; epub chapters are reduced to text and ruby; Yomitan structured content renders through
 its whitelist (#299); theme, font and lemma packs are validated against their schemas. Every parser has a Go fuzz
