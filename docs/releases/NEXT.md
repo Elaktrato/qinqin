@@ -9,6 +9,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Better short meanings on Japanese cards (#383).** The short English meanings shown first on Japanese cards and in
+  the lookup popup (Waller's, via OpenJLPT) were reviewed: about a hundred that were wrong or misleading now say what
+  the word means (掛ける was only "to call by phone", カンニング "cunning", 混ぜる "to be mixed", 書留 "writing down"),
+  Waller's notation such as "(abbreviation)" is gone, a word has at most five short meanings, and a word read two ways
+  no longer shows the other reading's meaning (汚す よごす showed "to disgrace" first). The full JMdict meanings are a
+  tap away as before. For administrators: the updated pack
+  (`ja-glosses-openjlpt`, version `openjlpt@0d1d341+fixes@7e43b6c`) comes in with **Settings → Admin → Updates → Run seed**
+  ([Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences)).
 - **PDFs in the Reader (#469).** **Add your own text → File** now takes a PDF (up to 20 MB and 2,000 pages): a
   textbook, a graded reader, a worksheet. It is read **on your device** (pdf.js, loaded only then, in a worker that
   runs no script or form of the PDF) and becomes one chapter per page, titled **p. 12**, read with the usual lookup,
