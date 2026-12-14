@@ -210,7 +210,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 - **The speech engine** (the natural voice, [record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md))
   runs as a separate process, never inside the server (ONNX Runtime, the model parser). It runs as the server's user,
   so an exploit in it could reach what the server holds, the data directory and `QINQIN_SECRET` included; a separate
-  user for it is planned (#574). The server starts it only when a learner asks for a clip, with an empty
+  user for it is planned (#574). Text recognition (Tesseract) runs the same way, as a separate process under the
+  server's user. The server starts it only when a learner asks for a clip, with an empty
   environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
   files. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server

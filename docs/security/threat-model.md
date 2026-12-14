@@ -155,7 +155,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 |---|---|---|---|
 | S | Another origin calls the native plugins | Plugins answer only the server's origin and the bundled first-run page; other hosts open in the system browser | What script on the origin can do once there (accepted) |
 | T | Another app changes the saved server or injects a route | Only the first-run page may `setServer`; the change-server shortcut targets an activity that is not exported; notification taps come only through the app's own `PendingIntent` | none |
-| I | Another app or a backup reads the widget or the saved server | `SharedPreferences` private to the app, `android:allowBackup="false"`; the widget holds no card, word or session | A rooted or unlocked phone (out of scope) |
+| I | Another app or a backup reads the widget or the saved server | `SharedPreferences` private to the app, cloud backup off (`android:allowBackup="false"`); the widget holds no card, word or session | A rooted phone, or device-to-device transfer by someone with the unlocked phone (out of scope; #581) |
 | I | Plain HTTP to a server on the internet | Plain HTTP accepted only for a private host, on the first-run screen and again natively (`ServerStore.isAllowedOrigin`) | A hostile home network on plain HTTP (accepted: the self-hoster's TLS choice) |
 | S | A forged certificate for the server | The system trust store, and CAs the person installed on the phone (for a home-lab CA) | A CA the person installed is trusted (accepted) |
 | D | Shared text floods the shell | A short queue of shared items (`IncomingStore.java`), handed to the web app, which validates them like any input | none |
@@ -236,7 +236,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | T | A workflow is turned against the repository (script injection, broad tokens) | No `${{ }}` inside `run:`, `permissions:` on every job (`scripts/workflows.test.mjs`) | none known |
 | I | A known vulnerability ships | `govulncheck`, `npm audit` and Trivy gate CI; exceptions are dated (`.github/vulnerability-exceptions.json`) | A finding with no fix yet, under a dated exception (accepted) |
 | R | Nobody can tell what went into a release | SBOMs and provenance on release images | none |
-| S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | An instance that pulls by tag without verifying (out of scope) |
+| S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | The update agent pulls by tag without verifying (accepted; #582) |
 
 ## Accepted risks
 
@@ -273,8 +273,10 @@ Decisions the project made on purpose. A change to one of them is a change to th
   bound to a device.
 - **Supply-chain zero-days.** Dependabot updates below a major version are merged automatically after a cooldown when
   CI passes; a malicious release nobody has flagged yet can get in. Unfixable findings ship under dated exceptions.
-- **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the mail server at a LAN address
-  without TLS.
+- **Outbound targets without TLS.** An administrator may point a custom AI endpoint, the mail server or the update
+  provider's webhook at a LAN address without TLS.
+- **Updates pull by tag.** The host update agent pulls the compose file's tag and does not check the cosign signature;
+  the hardening guide shows how to verify an image by hand. Verification in the agent is planned (#582).
 - **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
   sealed secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
 - **A user-installed CA on Android.** The shell trusts CAs the person installed, so a server with a home-lab CA can be
