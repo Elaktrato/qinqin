@@ -19,7 +19,8 @@ jobs:
     timeout-minutes: 90
     steps:
       # Scheduled runs start only from the default branch (main), but what needs the nightly check is develop, where
-      # pull requests land; main also lacks `make test-race` until the next release.
+      # pull requests land; main also lacks `make test-race` until the next release. A run by hand tests develop too,
+      # whichever branch it is started from.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: develop
@@ -28,9 +29,10 @@ jobs:
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      # As in build.yml's go job: the offline OCR tests run for real (#152).
+      # As in build.yml's go job: the offline OCR tests run for real (#152), with the Chinese and Japanese models of
+      # the photo lookup's sign fixtures (#467).
       - name: Install Tesseract
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
       - name: Test Go with the race detector
         env:
           QINQIN_REQUIRE_TESSERACT: "1"
