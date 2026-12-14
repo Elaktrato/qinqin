@@ -153,7 +153,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| S | Another origin calls the native plugins | Plugins answer only the server's origin and the bundled first-run page; other hosts open in the system browser | An XSS on the server's origin (boundary 1, accepted) |
+| S | Another origin calls the native plugins | Plugins answer only the server's origin and the bundled first-run page; other hosts open in the system browser | What script on the origin can do once there (accepted) |
 | T | Another app changes the saved server or injects a route | Only the first-run page may `setServer`; the change-server shortcut targets an activity that is not exported; notification taps come only through the app's own `PendingIntent` | none |
 | I | Another app or a backup reads the widget or the saved server | `SharedPreferences` private to the app, `android:allowBackup="false"`; the widget holds no card, word or session | A rooted or unlocked phone (out of scope) |
 | I | Plain HTTP to a server on the internet | Plain HTTP accepted only for a private host, on the first-run screen and again natively (`ServerStore.isAllowedOrigin`) | A hostile home network on plain HTTP (accepted: the self-hoster's TLS choice) |
@@ -236,7 +236,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | T | A workflow is turned against the repository (script injection, broad tokens) | No `${{ }}` inside `run:`, `permissions:` on every job (`scripts/workflows.test.mjs`) | none known |
 | I | A known vulnerability ships | `govulncheck`, `npm audit` and Trivy gate CI; exceptions are dated (`.github/vulnerability-exceptions.json`) | A finding with no fix yet, under a dated exception (accepted) |
 | R | Nobody can tell what went into a release | SBOMs and provenance on release images | none |
-| S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | An instance that pulls by tag without verifying (the self-hoster's choice) |
+| S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | An instance that pulls by tag without verifying (out of scope) |
 
 ## Accepted risks
 
@@ -246,8 +246,9 @@ Decisions the project made on purpose. A change to one of them is a change to th
   root can reach, and the [hardening guide](../wiki/Admin-hardening.md) recommends user-namespace remapping or rootless
   Docker. A non-root default is planned hardening (#574), not a fix.
 - **Script on the origin acts as the user.** The session key in `localStorage` means a script running on the origin can
-  make requests while the page is open, though it cannot carry the session away. The CSP, Trusted Types and the rule of
-  no HTML sinks for user content are what keep script off the origin.
+  make requests while the page is open, and in the Android shell call the native bridge, though it cannot carry the
+  session away. The CSP, Trusted Types and the rule of no HTML sinks for user content are what keep script off the
+  origin; getting script there is a vulnerability.
 - **Unkeyed manifest in personal exports.** The SHA-256 sums prove integrity, not authenticity; a restore re-validates
   every entry under the routes' rules instead.
 - **Feature switches are not access control.** Account and workspace switches (`docs/contracts/features/`) only hide a
@@ -262,8 +263,9 @@ Decisions the project made on purpose. A change to one of them is a change to th
   email addresses are never revealed.
 - **Offline data on a signed-in device.** The service worker cache stays until sign-out.
 - **Native helpers run as the server's user.** Tesseract and the speech engine share the server's user, files and
-  network; their input is narrowed instead (a re-encoded JPEG, short normalised text). #574 takes away root; a
-  separate user for the helpers is a further step it lists.
+  network, so code execution in a helper reaches what the server holds, the database and `QINQIN_SECRET` in its
+  environment included. Their input is narrowed instead (a re-encoded JPEG, short normalised text). #574 plans a
+  non-root image and a separate user for the helpers.
 - **Private reach is the admin's choice.** `QINQIN_*_ALLOW_PRIVATE` lets one feature's outbound requests reach the LAN.
 - **An identity provider the admin trusts for the second step.** When the admin trusts a service's own second step,
   that service's sign-in is enough.
@@ -273,8 +275,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
   CI passes; a malicious release nobody has flagged yet can get in. Unfixable findings ship under dated exceptions.
 - **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the mail server at a LAN address
   without TLS.
-- **The administrator is trusted with the server.** They can read the database and the audit log, but not sealed
-  secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
+- **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
+  sealed secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
 - **A user-installed CA on Android.** The shell trusts CAs the person installed, so a server with a home-lab CA can be
   reached; such a CA is the person's own choice and needs a screen lock.
 - **Off-site storage is trusted to keep archives.** age keeps an archive secret from the bucket, not tamper-proof.
@@ -391,6 +393,8 @@ Can content reach script, or a token leave the browser?
   `apps/web/src/lib/security/trustedTypes.ts`, `apps/web/src/hooks.client.ts`, `docs/contracts/headers/policy.json`.
 - Rendering of shared and pack content: shared journal entries and comments, shared notes, corrections, books in the
   reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes.
+- Files parsed in the browser: PDFs (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`), videos and subtitles
+  (`apps/web/src/lib/features/reader/video/video.ts`), text imports (`apps/web/src/lib/features/reader/textImport.ts`).
 - The service worker: `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/` (`partition.ts`, `scrub.ts`,
   `strategies.ts`, `lifecycle.ts`); sign-out and account switches on a shared device.
 - The Android bridge: `apps/android/android/app/src/main/java/qinqin/shell/` (`ShellPlugin.java`, `FilesPlugin.java`,

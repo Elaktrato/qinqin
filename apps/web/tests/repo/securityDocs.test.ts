@@ -34,8 +34,9 @@ function linkTargets(md: string): { path: string; anchor?: string }[] {
 		});
 }
 
-/** The top-level folders a backticked path must start with to count as a repository path. */
-const ROOTS = /^(?:server|apps|docs|scripts|deploy|plugins|\.github|speech-engine)\//;
+/** The top-level folders (and root files) a backticked path must start with to count as a repository path. */
+const ROOTS =
+	/^(?:(?:server|apps|docs|scripts|deploy|plugins|\.github|speech-engine)\/|Dockerfile$|docker-compose\.yml$)/;
 
 /** Backticked repository paths: `server/internal/api/api.go`, `docs/contracts/features/`. */
 function repoPaths(md: string): string[] {
@@ -111,5 +112,7 @@ describe('docs/security/threat-model.md', () => {
 		const tables = [...section('Threats by boundary').matchAll(/^### (\d+)\. /gm)].map((m) => Number(m[1]));
 		expect(boundaries.length).toBeGreaterThan(0);
 		for (const n of boundaries) expect(tables, `### ${n}. under Threats by boundary`).toContain(n);
+		for (const part of section('Threats by boundary').split(/^### /m).slice(1))
+			expect(part, `### ${part.split('\n')[0]} has a table with rows`).toMatch(/^\| [STRIDE] \|/m);
 	});
 });
