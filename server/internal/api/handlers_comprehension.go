@@ -53,7 +53,7 @@ func passageOf(w http.ResponseWriter, language, text string) (string, bool) {
 }
 
 // handleComprehension serves POST /api/reader/comprehension {language,
-// level, text}: three to five checked questions about the passage, with the
+// level, text}: two to five checked questions about the passage, with the
 // provider and model that wrote them.
 func (s *studyAPI) handleComprehension(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)

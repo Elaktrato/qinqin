@@ -69,14 +69,20 @@ export function newRecoveryCodes(proof: OwnProof): Promise<{ recoveryCodes: stri
 /** Enabling in an enrolment session answers 202 {confirm: true}: a code was mailed, confirm it next. */
 export function setEmailMethod(
 	enabled: boolean,
-	password?: string,
-	/** Turning it off also asks for the account's second step (#424): its code, or one mailed for this. */
-	code?: string
+	password?: string
 ): Promise<{ email?: boolean; confirm?: boolean; resendAfter?: number }> {
 	return api('/api/account/mfa/email', {
 		method: 'POST',
-		body: { enabled, ...(password ? { password } : {}), ...(code ? { code } : {}) }
+		body: { enabled, ...(password ? { password } : {}) }
 	});
+}
+
+/**
+ * Turning emailed codes off confirms like any own-account change (#424): the password and the account's second step
+ * (its code, or one mailed for this), or a passkey confirmation instead.
+ */
+export function emailMethodOff(proof: OwnProof): Promise<{ email?: boolean }> {
+	return api('/api/account/mfa/email', { method: 'POST', body: { enabled: false, ...proof } });
 }
 
 /** `emailChange`: the pending change of a confirmed address after this code (#378), null when none is left. */

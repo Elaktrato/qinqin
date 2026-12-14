@@ -26,7 +26,8 @@ those keys.
 `group-admin`: anonymous 401, a plain member 403, anyone else 404, the server's administrators too unless they are its
 group admins; no access tokens, `Cache-Control: no-store`, maintenance class `read`). Totals over the group's active
 members whose account is not disabled, as the activity board counts them (`../user-overview/`); members who left no
-longer count, also for the days before.
+longer count, also for the days before. A member's study counts only from the moment they joined (`joined_at`), so the
+chart before and after someone joins never shows that one person's days.
 
 | Part | Meaning |
 |---|---|

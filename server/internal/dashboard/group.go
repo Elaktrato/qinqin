@@ -92,11 +92,14 @@ func ComputeGroup(ctx context.Context, q dbx.Querier, group int64, now time.Time
 		index[day] = i
 	}
 	// As the server dashboard: the members are the outer loop, each one
-	// range of idx_study_events_user_ts.
+	// range of idx_study_events_user_ts. A member's study counts only from
+	// the moment they joined: otherwise comparing the chart before and after
+	// someone joins would show that one person's days (#382 review).
 	if err := eachDayArgs(ctx, q, `
 		SELECT substr(e.ts, 1, 10), COUNT(DISTINCT e.user_id), COALESCE(SUM(e.type = 'review' AND `+overview.NotReplacing+`), 0)
 		FROM group_members m JOIN users u ON u.id = m.user_id CROSS JOIN study_events e INDEXED BY idx_study_events_user_ts
 		WHERE m.group_id = ?3 AND m.status = 'active' AND u.disabled_at IS NULL AND e.user_id = m.user_id AND e.ts >= ?1 AND e.ts <= ?2
+			AND e.ts >= m.joined_at
 		GROUP BY 1`, []any{from, nowS, group}, index, func(i int, a, b int64) { d.Days[i].ActiveUsers, d.Days[i].Reviews = a, b }); err != nil {
 		return d, fmt.Errorf("group dashboard: study: %w", err)
 	}

@@ -1,6 +1,6 @@
 # Comprehension questions (#235)
 
-"Check my understanding" at the end of a chapter: three to five questions about the chapter, written by the learner's
+"Check my understanding" at the end of a chapter: two to five questions about the chapter (the AI is asked for three to five; one that fails the checks below is dropped), written by the learner's
 own AI provider with their own key (the journal's AI service, [Journal and AI](../../wiki/Journal-and-AI.md)), and a short
 answer judged by it. Fixture: `comprehension.json` (limits, kinds, levels, an answer of each route).
 

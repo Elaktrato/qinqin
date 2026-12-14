@@ -1,5 +1,5 @@
 <script lang="ts">
-	// "Check my understanding" at the end of a chapter (#235, docs/contracts/comprehension/): three to five questions
+	// "Check my understanding" at the end of a chapter (#235, docs/contracts/comprehension/): up to five questions
 	// about the chapter, written by the learner's own AI provider at their level, in the text's language with English
 	// on tap. A choice question is graded on the device, a short answer by the AI with a short, kind explanation and
 	// the passage that answers it. Only the chapter's text is sent; nothing is stored.
@@ -178,11 +178,11 @@
 					</li>
 				{/each}
 			</ol>
-			{#if score.answered > 0}
-				<p class="score" role="status">
+			<p class="score" role="status">
+				{#if score.answered > 0}
 					{t('reader.comprehension.score', { right: score.right, total: score.total })}
-				</p>
-			{/if}
+				{/if}
+			</p>
 			<Button variant="plain" onclick={() => (set = null)}>{t('reader.comprehension.again')}</Button>
 		{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}

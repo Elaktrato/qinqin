@@ -12,7 +12,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
-- **Check my understanding (#235).** With your own AI key, the end of a chapter in the reader offers three to five
+- **Check my understanding (#235).** With your own AI key, the end of a chapter in the reader offers up to five
   questions about it at your level, in the text's language with English on tap. Multiple choice is graded on the
   spot; a short answer gets a short, kind explanation from the AI with the sentence that answers it. Only the
   chapter's text is sent.

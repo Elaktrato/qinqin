@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"encoding/json"
 	"net/http"
 	"testing"
 )
@@ -69,5 +70,33 @@ func TestConfirmCodeIsOnlyForEmailStepAccounts(t *testing.T) {
 	r.Body.Close()
 	if r.StatusCode != http.StatusCreated {
 		t.Errorf("token without a second step = %d, want 201", r.StatusCode)
+	}
+}
+
+// A passkey confirmation turns the emailed step off on its own, as it
+// confirms every other own-account change: a passkey account with no
+// recovery codes left is not stuck (#424 review).
+func TestPasskeyConfirmationTurnsTheEmailedStepOff(t *testing.T) {
+	e := newMailEnv(t, mailOpts{configure: true})
+	setAuthSetting(t, e.db, "email_policy", "optional")
+	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
+	const pw = "Secret-pass-1-bobby"
+	k := newSoftKey(t, "words.example.org", "https://words.example.org")
+	st, b := callJSON(t, e.ts, "POST", "/api/account/passkeys/register/begin", bob, map[string]any{"name": "Laptop", "password": pw})
+	if st != 200 {
+		t.Fatalf("register begin = %d %v", st, b)
+	}
+	raw, _ := json.Marshal(b.(map[string]any)["publicKey"])
+	if st, b := callJSON(t, e.ts, "POST", "/api/account/passkeys/register/finish", bob, map[string]any{"ceremony": b.(map[string]any)["ceremony"], "credential": k.create(t, raw)}); st != 201 && st != 200 {
+		t.Fatalf("register finish = %d %v", st, b)
+	}
+	if _, err := e.db.Exec(`UPDATE users SET email = 'bob@example.org', email_norm = 'bob@example.org', email_verified_at = 't' WHERE username = 'bobby'`); err != nil {
+		t.Fatal(err)
+	}
+	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/email", bob, map[string]any{"enabled": true, "password": pw}); r.StatusCode != 200 {
+		t.Fatal(r.StatusCode)
+	}
+	if st, b := callJSON(t, e.ts, "POST", "/api/account/mfa/email", bob, map[string]any{"enabled": false, "passkeyConfirmation": confirmWith(t, e.ts.URL, bob, k)}); st != 200 {
+		t.Errorf("turning off with a passkey = %d %v, want 200", st, b)
 	}
 }

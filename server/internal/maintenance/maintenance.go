@@ -34,6 +34,9 @@ var (
 	// ErrForced: the environment forces maintenance on; it cannot be ended
 	// here.
 	ErrForced = errors.New("maintenance is forced on by QINQIN_MAINTENANCE")
+	// ErrAlreadyOn: a Change with OnlyIfOff found maintenance on (set or
+	// forced) and changed nothing.
+	ErrAlreadyOn = errors.New("maintenance is already on")
 )
 
 // State is the maintenance mode as the server applies it.
@@ -85,6 +88,10 @@ type Change struct {
 	Active  bool
 	Message string
 	Until   time.Time // zero: none
+	// OnlyIfOff switches maintenance on only when it is off, in the same
+	// transaction as the check (an update's own maintenance, #380): when it
+	// is on already, nothing changes and Set answers ErrAlreadyOn.
+	OnlyIfOff bool
 }
 
 // Actor is who changes it: an administrator's id, or a name for the command
@@ -210,6 +217,9 @@ func (s *Switch) Set(ctx context.Context, actor Actor, c Change) (State, error) 
 	cur, err := load(ctx, tx)
 	if err != nil {
 		return State{}, err
+	}
+	if c.OnlyIfOff && (cur.Active || s.Forced != nil) {
+		return s.overlay(cur), ErrAlreadyOn
 	}
 	var action string
 	switch {

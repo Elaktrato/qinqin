@@ -39,20 +39,16 @@ const HeldMessage = "An update did not finish. Changes stay paused until an admi
 // is already on (the administrator's own, or forced) it is left alone and
 // the update will not end it.
 func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, actorID int64, a Attempt, now time.Time) error {
-	st, err := sw.State(ctx)
-	if err != nil {
-		return err
-	}
-	if st.Active {
-		return nil
-	}
 	// Marked first: maintenance switched on with no mark would never be
 	// ended by a settle. A mark with maintenance still off settles as ended.
 	if err := markMaintenance(ctx, db, a.ID, MaintOn); err != nil {
 		return err
 	}
 	if _, err := sw.Set(ctx, maintenance.Actor{ID: actorID}, maintenance.Change{Active: true, Message: StartMessage(a.Target),
-		Until: now.Add(WaitLimit)}); err != nil {
+		Until: now.Add(WaitLimit), OnlyIfOff: true}); err != nil {
+		if errors.Is(err, maintenance.ErrAlreadyOn) {
+			err = nil // the administrator's own (or forced): left alone
+		}
 		if uerr := markMaintenance(ctx, db, a.ID, MaintUntouched); uerr != nil {
 			return errors.Join(err, uerr)
 		}

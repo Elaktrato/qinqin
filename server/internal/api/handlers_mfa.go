@@ -305,12 +305,12 @@ func (s *authAPI) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
 func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	var req struct {
-		Enabled  bool   `json:"enabled"`
-		Password string `json:"password"`
-		// Code: turning the method off asks for the second step it is
-		// (ownSecondStep: a code mailed by /api/account/confirm/code), not
-		// the password alone (#424).
-		Code string `json:"code"`
+		Enabled bool `json:"enabled"`
+		// Turning the method off confirms like any own-account change
+		// (confirmOwn): a passkey confirmation, or the password and the
+		// second step it is (ownSecondStep: a code mailed by
+		// /api/account/confirm/code), not the password alone (#424).
+		ownProof
 	}
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -334,11 +334,16 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "mfa_required", "Two-step sign-in is required here: set up an authenticator before you turn off email codes.")
 		return
 	}
-	if p.Restriction() == "" && !s.verifyOwnPassword(w, r, p.User.ID, req.Password) {
-		return
-	}
-	if !req.Enabled && p.Restriction() == "" && !s.ownSecondStep(w, r, p.User, req.Code) {
-		return
+	switch {
+	case p.Restriction() != "":
+	case req.Enabled:
+		if !s.verifyOwnPassword(w, r, p.User.ID, req.Password) {
+			return
+		}
+	default:
+		if !s.confirmOwn(w, r, p, req.ownProof, true) {
+			return
+		}
 	}
 	if req.Enabled && p.Level == auth.LevelEnroll {
 		s.startEmailMethodConfirm(w, r, p.User)

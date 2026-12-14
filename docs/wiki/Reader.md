@@ -107,7 +107,7 @@ Below is the list of words you do not know yet, most frequent first (50 at a tim
 ## Check my understanding
 
 With your own AI key ([Journal and AI](Journal-and-AI#setting-up-a-provider)), the end of each chapter offers
-**Check my understanding**: pick your level and your AI provider writes three to five questions about the chapter in
+**Check my understanding**: pick your level and your AI provider writes up to five questions about the chapter in
 its language, with the English on tap. Multiple choice is graded on your device; a short answer is judged by the AI
 with a short, kind explanation, and both quote the passage that answers the question. Only the chapter's text (its
 first 6,000 characters) and your level are sent, the provider and model are named, and the usual AI limits apply.

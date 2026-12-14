@@ -197,6 +197,18 @@ func TestGroupAdminSeesOnlyActiveMembersActivity(t *testing.T) {
 // admins, never a name, a member's own number or content.
 func TestGroupDashboardHasTotalsOnly(t *testing.T) {
 	e := newOverviewEnv(t)
+	// ben joined two hours ago and studied an hour ago; a review from before
+	// they joined never counts (comparing the chart around a join would show
+	// one person's days).
+	if _, err := e.db.Exec(`UPDATE group_members SET joined_at = ? WHERE user_id = ?`,
+		time.Now().UTC().Add(-2*time.Hour).Format(time.RFC3339), e.benID); err != nil {
+		t.Fatal(err)
+	}
+	before := time.Now().UTC().Add(-3 * time.Hour).Format(time.RFC3339)
+	if _, err := e.db.Exec(`INSERT INTO study_events (id, user_id, workspace_id, device, ts, type, payload, updated_at) VALUES ('ovbefore', ?, 1, 'd', ?, 'review', '{"grade":3}', ?)`,
+		e.benID, before, before); err != nil {
+		t.Fatal(err)
+	}
 	e.want("POST", "/api/groups/"+e.group+"/members", e.ann, map[string]any{"username": "cat"}, 201)
 	got := e.want("GET", "/api/groups/"+e.group+"/dashboard?days=30", e.ann, nil, 200)
 	for _, leak := range []string{overviewMarker, "ben", "ann", "cat", "root", `"username"`, `"id"`} {

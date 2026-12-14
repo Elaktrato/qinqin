@@ -3,7 +3,7 @@
 	import { apiErrorBody } from '#lib/api/client.ts';
 	import { onMount } from 'svelte';
 	import { getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
-	import { newRecoveryCodes, setEmailMethod, totpDisable } from '#lib/api/mfa.ts';
+	import { emailMethodOff, newRecoveryCodes, totpDisable } from '#lib/api/mfa.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { recoveryWarning, stateSentence, twoFactorChoices } from './mfaView';
 	import RecoveryCodes from './RecoveryCodes.svelte';
@@ -61,7 +61,10 @@
 		try {
 			if (action === 'disable') await totpDisable(proof);
 			else if (action === 'regen') fresh = (await newRecoveryCodes(proof)).recoveryCodes;
-			else if (action === 'emailOff') await setEmailMethod(false, password, code.trim() || undefined);
+			else if (action === 'emailOff')
+				await emailMethodOff(
+					passkeyConfirmation ? { passkeyConfirmation } : { password, code: code.trim() || undefined }
+				);
 			action = 'none';
 			await app.auth.loadMe();
 		} catch (err) {
@@ -115,6 +118,7 @@
 				<!-- The second step turning email off asks for (#424): an authenticator or recovery code, or a code
 				     mailed for this when email is the only one. -->
 				<OwnCodeField disabled={busy} bind:value={code} />
+				<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(null, c)} />
 			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<div class="actions">
