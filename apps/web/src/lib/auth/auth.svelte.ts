@@ -7,7 +7,7 @@ import { UserError } from '#lib/api/userError.ts';
 import { browserLanguages, resolveInterfaceLanguage, writeMirror } from '#lib/i18n/interfaceLanguage.ts';
 import { hasSession, stepFor, type LoginStep, type MfaChallenge } from '#lib/account/loginFlow.ts';
 import { emailLoginVerify, mfaStep, type LoginBody } from '#lib/api/mfa.ts';
-import { cleanupPartitions, ownPartition } from '#lib/pwa/partitions.ts';
+import { cleanupPartitions, forgetSession, ownPartition } from '#lib/pwa/partitions.ts';
 import { clearPackages } from '#lib/packages/store.ts';
 import { forgetPersonalOffline } from '#lib/offline/db.ts';
 import { clearReceipts } from '#lib/pwa/prepareOffline.ts';
@@ -296,13 +296,16 @@ export class Auth {
 		// request still carries the token cleared next.
 		forgetThisDevice({ api: this.#deps.api, env: browserPushEnv(), user: this.user?.id ?? null });
 		// Best effort, and sent before the token is cleared (the request carries it).
-		if (getToken() !== null) {
+		const token = getToken();
+		if (token !== null) {
 			this.#deps.api('/api/auth/logout', { method: 'POST', body: {} }).catch(() => undefined);
 		}
+		// Named before the token is cleared: the partition is marked as signed out (#424).
+		const partition = token === null ? null : ownPartition(token).catch(() => '');
 		clearToken();
 		this.set(SIGNED_OUT, 'signOut');
 		// Device state that is not kept per user: offline API copies and receipts.
-		this.#forgetOfflineCopies();
+		this.#forgetOfflineCopies(partition);
 	}
 
 	/** Turns a login-shaped answer into a stored session or a second step. */
@@ -346,8 +349,8 @@ export class Auth {
 	 * part of the offline dictionaries (#455, owner ruling 1: group and personal dictionaries and the overlay go, the
 	 * server-wide dictionaries stay for this instance). Best effort.
 	 */
-	#forgetOfflineCopies(): void {
-		void cleanupPartitions(undefined, null);
+	#forgetOfflineCopies(partition: Promise<string> | null = null): void {
+		void forgetSession(undefined, partition);
 		void clearPackages();
 		void forgetPersonalOffline();
 		try {
