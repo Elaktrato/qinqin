@@ -48,7 +48,7 @@
          "examples": [
           {
            "text": "日本語",
-           "reading": "にほんご",
+           "reading": "nihongo",
            "translation": {
             "en": "Japanese (the language)"
            }
@@ -95,7 +95,7 @@
          "examples": [
           {
            "text": "私は日本語を勉強します。",
-           "reading": "わたしは にほんごを べんきょうします。",
+           "reading": "watashi wa nihongo o benkyō shimasu.",
            "translation": {
             "en": "I study Japanese: 私, 日本語 and 勉強 are kanji, は, を and します hiragana."
            }
@@ -109,7 +109,7 @@
          "examples": [
           {
            "text": "コーヒーを飲みます。",
-           "reading": "こーひーを のみます。",
+           "reading": "kōhī o nomimasu.",
            "translation": {
             "en": "I drink coffee: コーヒー katakana, を hiragana, 飲 kanji with its ending みます."
            }
@@ -185,7 +185,7 @@
        "pages": [
         {
          "body": {
-          "en": "Japanese has five vowels, short and pure: a i u e o, as in Spanish or Italian. u is said without rounding the lips.\n\nEvery kana is one beat (a mora), and all beats are the same length. Long vowels are two beats, and the difference changes the word: おばさん (aunt) has four beats, おばあさん (grandmother) five."
+          "en": "Japanese has five vowels, short and pure: a i u e o, as in Spanish or Italian. u is said without rounding the lips.\n\nEach full-size kana is one beat (a mora), and all beats are the same length; a small ゃ, ゅ or ょ joins the kana before it into one beat. Long vowels are two beats, and the difference changes the word: おばさん (aunt) has four beats, おばあさん (grandmother) five."
          },
          "examples": [
           {
@@ -204,7 +204,7 @@
           },
           {
            "text": "おばあさん",
-           "reading": "obaasan",
+           "reading": "obāsan",
            "translation": {
             "en": "grandmother (5 beats)"
            }
@@ -275,11 +275,11 @@
          },
          "say": "おばあさん",
          "answer": {
-          "en": "おばあさん (grandmother)"
+          "en": "obāsan (grandmother)"
          },
          "wrong": [
           {
-           "en": "おばさん (aunt)"
+           "en": "obasan (aunt)"
           }
          ]
         },
@@ -289,17 +289,17 @@
          },
          "say": "きって",
          "answer": {
-          "en": "きって (stamp)"
+          "en": "kitte (stamp)"
          },
          "wrong": [
           {
-           "en": "きて (come!)"
+           "en": "kite (come!)"
           }
          ]
         },
         {
          "prompt": {
-          "en": "How many beats is ほん (book)?"
+          "en": "How many beats is hon (book)?"
          },
          "answer": {
           "en": "Two"
@@ -323,7 +323,7 @@
        "pages": [
         {
          "body": {
-          "en": "r is a light tap of the tongue, somewhere between English r, l and d: ら り る れ ろ.\nふ (fu) is between f and h: blow gently, the lips not touching the teeth.\nつ (tsu) is ts as in cats, at the start of a syllable.\n\nIn fast speech, i and u between voiceless sounds almost vanish: です sounds like des, します like shimas."
+          "en": "r is a light tap of the tongue, somewhere between English r, l and d: ら り る れ ろ.\nふ (fu) is between f and h: blow gently, the lips not touching the teeth.\nつ (tsu) is ts as in cats, at the start of a syllable.\n\ni and u between voiceless consonants (k, s, t, h, p), or at the end of a word after one, almost vanish: です sounds like des, します like shimas."
          },
          "examples": [
           {
@@ -480,7 +480,7 @@
          },
          "wrong": [
           {
-           "en": "si"
+           "en": "su"
           },
           {
            "en": "chi"
@@ -509,10 +509,10 @@
            }
           },
           {
-           "text": "ぱん",
-           "reading": "pan",
+           "text": "さんぽ",
+           "reading": "sanpo",
            "translation": {
-            "en": "bread"
+            "en": "a walk (゜ makes ほ ぽ)"
            }
           },
           {
@@ -863,7 +863,7 @@
        "pages": [
         {
          "body": {
-          "en": "Japanese numbers are built like a sum read left to right. Eleven is ten-one, 十一; twenty is two-ten, 二十; thirty-five is three-ten-five, 三十五. With these ten kanji you can say every number up to 99."
+          "en": "Japanese numbers say the tens, then the units. Eleven is ten-one, 十一; twenty is two-ten, 二十; thirty-five is three-ten-five, 三十五. With these ten kanji you can say every number up to 99."
          },
          "examples": [
           {
@@ -898,19 +898,19 @@
         },
         {
          "body": {
-          "en": "Zero is ゼロ or れい. Phone numbers are read digit by digit, with の between the groups: 090-1234-5678 is ぜろきゅうぜろ の いちにさんよん の ごろくななはち."
+          "en": "Zero is ゼロ (written in katakana, which comes soon) or れい. Phone numbers are written in digits and read digit by digit, with の between the groups: 090-1234-5678 is ゼロきゅうゼロ の いちにさんよん の ごろくななはち."
          },
          "examples": [
           {
            "text": "ゼロ",
-           "reading": "ぜろ",
+           "reading": "zero",
            "translation": {
             "en": "zero"
            }
           },
           {
-           "text": "〇九〇",
-           "reading": "ぜろきゅうぜろ",
+           "text": "090",
+           "reading": "ゼロきゅうゼロ",
            "translation": {
             "en": "090 (a mobile number starts like this)"
            }
@@ -965,7 +965,7 @@
        "pages": [
         {
          "body": {
-          "en": "Three numbers have two readings: 4 is よん or し, 7 is なな or しち, 9 is きゅう or く. When you count, say よん, なな and きゅう. Some words use the other reading: months and hours use し, しち and く."
+          "en": "Three numbers have two readings: 4 is よん or し, 7 is なな or しち, 9 is きゅう or く. In numbers like 40, 47, 70 and 90, say よん, なな and きゅう (よんじゅう, ななじゅう). Months use し, しち and く (しがつ, しちがつ, くがつ); hours are special: よじ, しちじ, くじ."
          },
          "examples": [
           {
@@ -1009,17 +1009,17 @@
        "checks": [
         {
          "prompt": {
-          "en": "How do you usually say 4 when you count?"
+          "en": "How is 四十 (40) read?"
          },
          "answer": {
-          "en": "よん"
+          "en": "よんじゅう"
          },
          "wrong": [
           {
-           "en": "し"
+           "en": "しじゅう"
           },
           {
-           "en": "よ"
+           "en": "よじゅう"
           }
          ]
         },
@@ -1293,7 +1293,7 @@
        "pages": [
         {
          "body": {
-          "en": "Some katakana look alike: シ (shi) and ツ (tsu), ソ (so) and ン (n). In シ and ン the last stroke goes up from bottom left; in ツ and ソ the strokes come down from the top. Also: ク, ケ and タ; ワ, ウ and フ.\n\nSome katakana look like kanji you will meet next: ロ (ro) and 口 (mouth), エ (e) and 工, カ (ka) and 力 (power), ニ (ni) and 二 (two), ハ (ha) and 八 (eight), タ (ta) and 夕 (evening). The kanji is usually a little larger and squarer."
+          "en": "Some katakana look alike: シ (shi) and ツ (tsu), ソ (so) and ン (n). In シ and ン the last stroke goes up from bottom left; in ツ and ソ the strokes come down from the top. Also: ク, ケ and タ; ワ, ウ and フ.\n\nSome katakana look like kanji: ニ (ni) and 二 (two), ハ (ha) and 八 (eight), which you know; ロ (ro) and 口 (mouth), in the next unit; and later エ (e) and 工 (craft), カ (ka) and 力 (power), タ (ta) and 夕 (evening). The kanji is usually a little larger and squarer."
          },
          "examples": [
           {
@@ -1918,7 +1918,7 @@
         },
         {
          "body": {
-          "en": "Days of the month use 日, and the first ten have their own readings: ついたち (1st), ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか (10th). From 11 on it is number + にち (十一日 じゅういちにち), except 14 じゅうよっか, 20 はつか and 24 にじゅうよっか."
+          "en": "Days of the month use 日, and the first ten have their own readings: ついたち (1st), ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか (10th). From 11 on it is number + にち (十一日 じゅういちにち), with しち and く for 7 and 9 (十七日 じゅうしちにち, 十九日 じゅうくにち), except 14 じゅうよっか, 20 はつか and 24 にじゅうよっか."
          },
          "examples": [
           {
@@ -2019,7 +2019,7 @@
        "pages": [
         {
          "body": {
-          "en": "Hours are a number with 時: 一時, 二時, 三時. Three hours use the other reading: 四時 よじ, 七時 しちじ, 九時 くじ. Half past is 半: 三時半. 午前 (ごぜん, a.m.) and 午後 (ごご, p.m.) come before the time.\n\n何時ですか asks what time it is."
+          "en": "Hours are a number with 時: 一時, 二時, 三時. Three hours are special: 四時 よじ (not よんじ), 七時 しちじ, 九時 くじ. Half past is 半: 三時半. 午前 (ごぜん, a.m.) and 午後 (ごご, p.m.) come before the time.\n\n何時ですか asks what time it is."
          },
          "examples": [
           {
@@ -2086,7 +2086,7 @@
          },
          "wrong": [
           {
-           "en": "Two thirty p.m. only"
+           "en": "Half past twelve"
           },
           {
            "en": "A quarter past two"
@@ -2468,7 +2468,7 @@
          "examples": [
           {
            "text": "私はアンナです。",
-           "reading": "わたしは あんなです。",
+           "reading": "わたしは アンナです。",
            "translation": {
             "en": "I'm Anna."
            }
@@ -2578,14 +2578,14 @@
          "examples": [
           {
            "text": "毎日コーヒーを飲みます。",
-           "reading": "まいにち こーひーを のみます。",
+           "reading": "まいにち コーヒーを のみます。",
            "translation": {
             "en": "(I) drink coffee every day."
            }
           },
           {
            "text": "アンナさんは？",
-           "reading": "あんなさんは？",
+           "reading": "アンナさんは？",
            "translation": {
             "en": "And you, Anna? (to Anna)"
            }
@@ -2637,7 +2637,7 @@
        "pages": [
         {
          "body": {
-          "en": "の joins two nouns: the first one owns or describes the second. 私の名前 is my name, 日本の山 a mountain of Japan, 日本語の本 a Japanese book.\n\n私の名前はアンナです (my name is Anna) is correct, but stiff: people just say アンナです."
+          "en": "の joins two nouns: the first one owns or describes the second. 私の名前 is my name, 日本の山 a mountain of Japan, 日本語の本 a book in Japanese.\n\n私の名前はアンナです (my name is Anna) is correct, but stiff: people just say アンナです."
          },
          "examples": [
           {
@@ -2651,12 +2651,12 @@
            "text": "日本語の本",
            "reading": "にほんごの ほん",
            "translation": {
-            "en": "a Japanese book"
+            "en": "a book in Japanese"
            }
           },
           {
            "text": "私の名前はアンナです。",
-           "reading": "わたしの なまえは あんなです。",
+           "reading": "わたしの なまえは アンナです。",
            "translation": {
             "en": "My name is Anna (stiff)."
            }
@@ -2697,7 +2697,7 @@
          "examples": [
           {
            "text": "はじめまして。アンナです。",
-           "reading": "はじめまして。あんなです。",
+           "reading": "はじめまして。アンナです。",
            "translation": {
             "en": "Nice to meet you. I'm Anna."
            }
@@ -2710,17 +2710,17 @@
            }
           },
           {
-           "text": "はじめまして。けんです。",
-           "reading": "はじめまして。けんです。",
+           "text": "はじめまして。山田です。",
+           "reading": "はじめまして。やまだです。",
            "translation": {
-            "en": "Nice to meet you. I'm Ken."
+            "en": "Nice to meet you. I'm Yamada."
            }
           },
           {
            "text": "アンナさんは日本人ですか。",
-           "reading": "あんなさんは にほんじんですか。",
+           "reading": "アンナさんは にほんじんですか。",
            "translation": {
-            "en": "Anna, are you Japanese?"
+            "en": "Are you Japanese, Anna?"
            }
           },
           {
@@ -2743,7 +2743,7 @@
         "アンナ",
         "です"
        ],
-       "reading": "わたしは あんなです。",
+       "reading": "わたしは アンナです。",
        "translation": {
         "en": "I'm Anna."
        }
@@ -2769,7 +2769,7 @@
         "アンナ",
         "です"
        ],
-       "reading": "わたしの なまえは あんなです。",
+       "reading": "わたしの なまえは アンナです。",
        "translation": {
         "en": "My name is Anna."
        }
@@ -2777,12 +2777,12 @@
       {
        "tiles": [
         "はじめまして",
-        "けん",
+        "山田",
         "です"
        ],
-       "reading": "はじめまして。けんです。",
+       "reading": "はじめまして。やまだです。",
        "translation": {
-        "en": "Nice to meet you. I'm Ken."
+        "en": "Nice to meet you. I'm Yamada."
        }
       }
      ]
