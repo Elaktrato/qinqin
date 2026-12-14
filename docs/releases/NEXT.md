@@ -180,5 +180,5 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
   - *Medium:* a personal restore keeps the newest three safety exports, no more.
   - *Low:* unfriending ends the pair's journal shares with each other; journal photos and text recognition refuse
     pictures too large once decoded; signing out no longer leaves a copy of a read that was still loading in the
-    browser's offline cache; web pages can no longer start the browser add-on's lookups; the image no longer believes
+    browser's offline cache; web pages can no longer start the browser add-on's lookups; other apps on an Android phone can no longer make the app forget its server; the image no longer believes
     forwarded client addresses by default.

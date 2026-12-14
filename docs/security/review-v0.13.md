@@ -7,8 +7,8 @@ cookie and CSRF (#377), the email change (#378), PDFs (#469), photos (#467), vid
 home-screen widget (#468), the Android 17 local-network permission (#459). Each finding was confirmed with a test that
 failed, then checked again by hand. The items #330 left open were checked again.
 
-**Result:** no high findings; 5 medium and 6 low. 10 are fixed, each with the reproducer kept as a regression test;
-1 low is open (below).
+**Result:** no high findings; 5 medium and 6 low. All 11 are fixed, each with the reproducer kept as a regression test
+(the Android one as a check of the shortcut's target, since it needs a device to reproduce).
 
 ## Fixed
 
@@ -23,14 +23,8 @@ failed, then checked again by hand. The items #330 left open were checked again.
 | Low | Journal photos and text recognition capped pixels only: a small 16-bit PNG decoded to about 600 MB | The decoded-bytes cap of profile pictures, now shared (`imaging.MaxDecodedBytes`) | `journal/decode_cap_test.go` |
 | Low | Sign-out race (left open by #330): a read the service worker was still answering re-created the deleted cache partition and kept the signed-out user's answer | The page marks the partition as signed out (`qinqin-revoked`) before deleting it; the worker neither opens nor fills a marked one | `pwa/sw/signoutRace.test.ts` |
 | Low | Any web page could drive the browser add-on with synthetic pointer events: look up text it chose with the learner's token and place the popup | Only trusted pointer events look up | `addon/pageAgent.dom.test.ts` |
+| Low | Any app on an Android phone could make the shell forget its saved server: the exported main activity acted on the "Change server" shortcut's action | The shortcut targets a new activity that is not exported, which tells the main activity in memory | `ServerChangeTest.java`, `apps/android/src/widget.test.ts` |
 | Low | The image trusted forwarded client addresses from private networks unless run through `docker-compose.yml` (left open by #330) | `QINQIN_TRUSTED_PROXIES=none` in the image | (configuration) |
-
-## Open
-
-Tracked in a private security advisory until it is fixed (SECURITY.md):
-
-- **Low:** an Android intent that another app on the phone can send; it leaks nothing. Needs a change tried on a
-  device.
 
 ## Checked and found sound
 
