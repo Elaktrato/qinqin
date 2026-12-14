@@ -5,7 +5,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- **Docker without the compose file:** the image now sets `QINQIN_TRUSTED_PROXIES=none`, as `docker-compose.yml`
+  already did. If you run the image some other way behind a reverse proxy and left the variable empty, set it to your
+  proxy's address or `private`, or everyone shares one sign-in limit
+  ([Reverse proxy and trusted proxies](https://github.com/Elaktrato/qinqin/wiki/Admin-proxy-and-rate-limiting#trusted-proxies-and-client-addresses)).
 
 ## Changed
 
@@ -161,3 +164,16 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
 - **Speech engine:** siphasher 1.0.5 (`ort` 2.0.0-rc.15 and jpreprocess 0.17.0 are already the newest).
 - **Image:** Node 26.15.0 for the web build stage; the Go build stage moves to `golang:1.27-alpine3.25`.
 - **CI:** govulncheck v1.11.0. Every action was already at its newest release.
+
+## Security
+
+- **Found by the second independent security review (#424) and fixed**, each with a test that failed first; the report
+  is [`docs/security/review-v0.13.md`](../security/review-v0.13.md):
+  - *Medium:* a journal entry shared with a group stops reaching that group when its author leaves it.
+  - *Medium:* importing a text (an epub or a web page) counts what is stored towards the books quota.
+  - *Medium:* the code that confirms an email address has the same attempt limit as the sign-in code.
+  - *Medium:* a personal restore keeps the newest three safety exports, no more.
+  - *Low:* unfriending ends the pair's journal shares with each other; journal photos and text recognition refuse
+    pictures too large once decoded; signing out no longer leaves a copy of a read that was still loading in the
+    browser's offline cache; web pages can no longer start the browser add-on's lookups; the image no longer believes
+    forwarded client addresses by default.
