@@ -43,7 +43,7 @@
        "pages": [
         {
          "body": {
-          "en": "This course teaches standard Japanese (標準語), the Japanese of Tokyo, of the news and of textbooks. Every region has its own dialect, but everyone understands the standard.\n\nYou start with polite speech, the です and ます forms that you use with people you don't know well. Casual speech among friends comes later."
+          "en": "This course teaches standard Japanese (標準語), the Japanese of Tokyo, of the news and of textbooks. Every region has its own dialect, but everyone understands the standard. On TV you will hear others too, such as Kansai's ちゃう (isn't) and おおきに (thanks).\n\nYou start with polite speech, the です and ます forms that you use with people you don't know well. Casual speech among friends comes later."
          },
          "examples": [
           {
@@ -804,33 +804,33 @@
      "build": [
       {
        "tiles": [
-        "あり",
-        "がとう"
+        "がっこう",
+        "へ"
        ],
-       "reading": "arigatō",
+       "reading": "gakkō e",
        "translation": {
-        "en": "thank you"
+        "en": "to school"
        }
       },
       {
        "tiles": [
-        "がっ",
-        "こう"
+        "ありがとう",
+        "ございます"
        ],
-       "reading": "gakkō",
+       "reading": "arigatō gozaimasu",
        "translation": {
-        "en": "school"
+        "en": "thank you (polite)"
        }
       },
       {
        "tiles": [
-        "こん",
-        "にち",
-        "は"
+        "みず",
+        "を",
+        "ください"
        ],
-       "reading": "konnichiwa",
+       "reading": "mizu o kudasai",
        "translation": {
-        "en": "hello"
+        "en": "water, please"
        }
       }
      ]
@@ -898,7 +898,7 @@
         },
         {
          "body": {
-          "en": "Zero is ゼロ (written in katakana, which comes soon) or れい. Phone numbers are written in digits and read digit by digit, with の between the groups: 090-1234-5678 is ゼロきゅうゼロ の いちにさんよん の ごろくななはち."
+          "en": "Zero is ゼロ (written in katakana, which comes soon) or れい. Phone numbers are written in digits and read digit by digit, with の between the groups: 090-1234-5678 is ゼロきゅうゼロ の いちにさんよん の ごろくななはち. People often say まる for 0 and stretch 2 and 5 to にー and ごー."
          },
          "examples": [
           {
@@ -965,7 +965,7 @@
        "pages": [
         {
          "body": {
-          "en": "Three numbers have two readings: 4 is よん or し, 7 is なな or しち, 9 is きゅう or く. In numbers like 40, 47, 70 and 90, say よん, なな and きゅう (よんじゅう, ななじゅう). Months use し, しち and く (しがつ, しちがつ, くがつ); hours are special: よじ, しちじ, くじ."
+          "en": "(In this unit 月 means month: 四月 is the fourth month, April. つ after a number counts things.)\n\nThree numbers have two readings: 4 is よん or し, 7 is なな or しち, 9 is きゅう or く. In numbers like 40, 47, 70 and 90, say よん, なな and きゅう (よんじゅう, ななじゅう). Months use し, しち and く (しがつ, しちがつ, くがつ); hours are special: よじ, しちじ, くじ."
          },
          "examples": [
           {
@@ -1050,7 +1050,7 @@
        "pages": [
         {
          "body": {
-          "en": "Next to いち, に, さん (from Chinese), Japanese has its own numbers, used to count things up to ten: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. Ten is とお, without つ. From eleven on, only the first system is used."
+          "en": "Next to いち, に, さん (from Chinese), Japanese has its own numbers, used to count things up to ten: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. Ten is とお, without つ. From eleven on, only the first system is used, with a counter: 十一こ (じゅういっこ), eleven things."
          },
          "examples": [
           {
@@ -1220,7 +1220,7 @@
          },
          "wrong": [
           {
-           "en": "さくら (cherry blossom)"
+           "en": "ありがとう (thank you)"
           },
           {
            "en": "すみません (excuse me)"
@@ -1293,7 +1293,7 @@
        "pages": [
         {
          "body": {
-          "en": "Some katakana look alike: シ (shi) and ツ (tsu), ソ (so) and ン (n). In シ and ン the last stroke goes up from bottom left; in ツ and ソ the strokes come down from the top. Also: ク, ケ and タ; ワ, ウ and フ.\n\nSome katakana look like kanji: ニ (ni) and 二 (two), ハ (ha) and 八 (eight), which you know; ロ (ro) and 口 (mouth), in the next unit; and later エ (e) and 工 (craft), カ (ka) and 力 (power), タ (ta) and 夕 (evening). The kanji is usually a little larger and squarer."
+          "en": "Some katakana look alike: シ (shi) and ツ (tsu), ソ (so) and ン (n). In シ and ン the last stroke goes up from bottom left; in ツ and ソ the strokes come down from the top. Also: ク, ケ and タ; ワ, ウ and フ; ス and ヌ; チ and テ.\n\nSome katakana look like kanji: ニ (ni) and 二 (two), ハ (ha) and 八 (eight), which you know; ロ (ro) and 口 (mouth), in the next unit; and later エ (e) and 工 (craft), カ (ka) and 力 (power), タ (ta) and 夕 (evening). The kanji is usually a little larger and squarer."
          },
          "examples": [
           {
@@ -1383,33 +1383,33 @@
      "build": [
       {
        "tiles": [
-        "コー",
-        "ヒー"
+        "コーヒー",
+        "を",
+        "ください"
        ],
-       "reading": "kōhī",
+       "reading": "kōhī o kudasai",
        "translation": {
-        "en": "coffee"
+        "en": "coffee, please"
        }
       },
       {
        "tiles": [
-        "テ",
-        "レ",
-        "ビ"
+        "アンナ",
+        "さん"
        ],
-       "reading": "terebi",
+       "reading": "Anna-san",
        "translation": {
-        "en": "television"
+        "en": "Anna (another person's name, with さん)"
        }
       },
       {
        "tiles": [
-        "パー",
-        "ティー"
+        "パーティー",
+        "へ"
        ],
-       "reading": "pātī",
+       "reading": "pātī e",
        "translation": {
-        "en": "party"
+        "en": "to the party"
        }
       }
      ]
@@ -1445,7 +1445,7 @@
        "pages": [
         {
          "body": {
-          "en": "Some kanji began as pictures: 山 a mountain, 木 a tree, 日 the sun, 月 the moon, 口 a mouth, 人 a person walking. Some show an idea: 上 above and 下 below, 中 a line through the middle, and 本 a tree with a mark at its root: origin, and so book.\n\nMost kanji are built from parts: one hints at the meaning, another often at the sound. You will see the same parts again and again."
+          "en": "Some kanji began as pictures: 山 a mountain, 木 a tree, 日 the sun, 月 the moon, 口 a mouth, 人 a person walking. Some show an idea: 上 above and 下 below, 中 a line through the middle, and 本 a tree with a mark at its root: origin; later also book.\n\nMost kanji are built from parts: one hints at the meaning, another often at the sound. You will see the same parts again and again."
          },
          "examples": [
           {
@@ -1539,10 +1539,10 @@
            }
           },
           {
-           "text": "大学",
-           "reading": "だいがく",
+           "text": "三人",
+           "reading": "さんにん",
            "translation": {
-            "en": "university (on)"
+            "en": "three people (on, as a counter)"
            }
           }
          ]
@@ -1692,10 +1692,24 @@
            }
           },
           {
+           "text": "木曜日",
+           "reading": "もくようび",
+           "translation": {
+            "en": "Thursday"
+           }
+          },
+          {
            "text": "金曜日",
            "reading": "きんようび",
            "translation": {
             "en": "Friday"
+           }
+          },
+          {
+           "text": "土曜日",
+           "reading": "どようび",
+           "translation": {
+            "en": "Saturday"
            }
           },
           {
@@ -1738,6 +1752,128 @@
           },
           {
            "en": "土曜日 (Saturday)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "desu",
+       "title": {
+        "en": "It is …: です and か"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "A polite sentence ends in です (is): 月曜日です, it's Monday. は (read wa) marks what you talk about: 明日は月曜日です, tomorrow is Monday. Past is でした (was). To say is not, use じゃないです, or the more formal じゃありません, which you will see in textbooks."
+         },
+         "examples": [
+          {
+           "text": "月曜日です。",
+           "reading": "げつようびです。",
+           "translation": {
+            "en": "It's Monday."
+           }
+          },
+          {
+           "text": "月曜日でした。",
+           "reading": "げつようびでした。",
+           "translation": {
+            "en": "It was Monday."
+           }
+          },
+          {
+           "text": "月曜日じゃないです。",
+           "reading": "げつようびじゃないです。",
+           "translation": {
+            "en": "It isn't Monday."
+           }
+          },
+          {
+           "text": "月曜日じゃありません。",
+           "reading": "げつようびじゃありません。",
+           "translation": {
+            "en": "It isn't Monday (more formal)."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Add か to the end to make a question; the word order stays the same. Answer with はい (yes) or いいえ (no)."
+         },
+         "examples": [
+          {
+           "text": "火曜日ですか。",
+           "reading": "かようびですか。",
+           "translation": {
+            "en": "Is it Tuesday?"
+           }
+          },
+          {
+           "text": "はい、火曜日です。",
+           "reading": "はい、かようびです。",
+           "translation": {
+            "en": "Yes, it's Tuesday."
+           }
+          },
+          {
+           "text": "いいえ、水曜日です。",
+           "reading": "いいえ、すいようびです。",
+           "translation": {
+            "en": "No, it's Wednesday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say it isn't Monday?"
+         },
+         "answer": {
+          "en": "月曜日じゃないです。"
+         },
+         "wrong": [
+          {
+           "en": "月曜日です。"
+          },
+          {
+           "en": "じゃない月曜日です。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you make a question?"
+         },
+         "answer": {
+          "en": "Add か at the end"
+         },
+         "wrong": [
+          {
+           "en": "Put か at the start"
+          },
+          {
+           "en": "Change the word order"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does でした mean?"
+         },
+         "answer": {
+          "en": "was"
+         },
+         "wrong": [
+          {
+           "en": "is"
+          },
+          {
+           "en": "is not"
           }
          ]
         }
@@ -1929,6 +2065,13 @@
            }
           },
           {
+           "text": "一日",
+           "reading": "いちにち",
+           "translation": {
+            "en": "one day (another word, same kanji)"
+           }
+          },
+          {
            "text": "二日",
            "reading": "ふつか",
            "translation": {
@@ -2019,7 +2162,7 @@
        "pages": [
         {
          "body": {
-          "en": "Hours are a number with 時: 一時, 二時, 三時. Three hours are special: 四時 よじ (not よんじ), 七時 しちじ, 九時 くじ. Half past is 半: 三時半. 午前 (ごぜん, a.m.) and 午後 (ごご, p.m.) come before the time.\n\n何時ですか asks what time it is."
+          "en": "Hours are a number with 時: 一時, 二時, 三時. Three hours are special: 四時 よじ (not よんじ), 七時 しちじ, 九時 くじ. Half past is 半: 三時半. ごぜん (a.m.) and ごご (p.m.) come before the time; their kanji come later. In everyday speech 七時 is often ななじ.\n\n何時ですか asks what time it is."
          },
          "examples": [
           {
@@ -2104,7 +2247,7 @@
        "pages": [
         {
          "body": {
-          "en": "毎 means every: 毎日 (まいにち) every day, 毎年 (まいとし) every year, 毎月 (まいつき) every month. 今 makes this: 今年 (ことし) this year, 今月 (こんげつ) this month. 来年 (らいねん) is next year, and 去年 (きょねん) last year; you will meet their kanji later."
+          "en": "毎 means every: 毎日 (まいにち) every day, 毎年 (まいとし or まいねん, both heard) every year, 毎月 (まいつき) every month. 今 makes this: 今月 (こんげつ) this month, and 今年, read ことし as a whole word like 今日. 来年 (らいねん) is next year, and 去年 (きょねん) last year; you will meet their kanji later."
          },
          "examples": [
           {
@@ -2209,7 +2352,7 @@
        "pages": [
         {
          "body": {
-          "en": "Japanese nouns have no plural: りんご is an apple or apples. To say how many, every counted thing takes a counter after the number, a little like English two cups of tea, but for everything. For things in general use the native numbers: りんごを三つください, three apples, please.\n\nPeople take 人: ひとり, ふたり, then さんにん, よにん (not よんにん), ごにん. At a restaurant: 何名様ですか (how many people?) 二人です (two)."
+          "en": "Japanese nouns have no plural: りんご is an apple or apples. To say how many, every counted thing takes a counter after the number, a little like English two cups of tea, but for everything. For things in general use the native numbers: りんごを三つください, three apples, please.\n\nPeople take 人: ひとり, ふたり, then さんにん, よにん (not よんにん), ごにん. At a restaurant the waiter asks politely with 名様, 何名様ですか (how many people?), and you answer with 人: 二人です (two)."
          },
          "examples": [
           {
@@ -2251,7 +2394,7 @@
         },
         {
          "body": {
-          "en": "Other counters change the number's sound. 本 counts long things (pens, bottles): いっぽん, にほん, さんぼん. まい counts flat things (paper, tickets): いちまい, にまい. Age is number + さい: はたち (20) is special.\n\nTo ask how many: いくつ (things), 何人 (なんにん, people), いくら (how much money)."
+          "en": "Other counters change the number's sound. 本 counts long things (pens, bottles): いっぽん, にほん, さんぼん. まい counts flat things (paper, tickets): いちまい, にまい. Age is number + さい, with the same sound changes as 本 (いっさい, はっさい, じゅっさい); はたち (20) is special. 二本 (にほん) sounds just like 日本, Japan.\n\nTo ask how many: いくつ (things), 何人 (なんにん, people), いくら (how much money)."
          },
          "examples": [
           {
@@ -2455,116 +2598,6 @@
      ],
      "notes": [
       {
-       "id": "desu",
-       "title": {
-        "en": "X は Y です"
-       },
-       "after": "script",
-       "pages": [
-        {
-         "body": {
-          "en": "The first sentence pattern is X は Y です: as for X, it is Y. は (read wa) marks what you talk about; です ends a polite sentence. To say is not, use じゃないです."
-         },
-         "examples": [
-          {
-           "text": "私はアンナです。",
-           "reading": "わたしは アンナです。",
-           "translation": {
-            "en": "I'm Anna."
-           }
-          },
-          {
-           "text": "今日は日曜日です。",
-           "reading": "きょうは にちようびです。",
-           "translation": {
-            "en": "Today is Sunday."
-           }
-          },
-          {
-           "text": "今日は日曜日じゃないです。",
-           "reading": "きょうは にちようびじゃないです。",
-           "translation": {
-            "en": "Today isn't Sunday."
-           }
-          }
-         ]
-        }
-       ],
-       "checks": [
-        {
-         "prompt": {
-          "en": "How do you say today isn't Sunday?"
-         },
-         "answer": {
-          "en": "今日は日曜日じゃないです。"
-         },
-         "wrong": [
-          {
-           "en": "今日は日曜日です。"
-          },
-          {
-           "en": "今日はじゃない日曜日です。"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "id": "questions",
-       "title": {
-        "en": "Questions with か"
-       },
-       "after": "script",
-       "pages": [
-        {
-         "body": {
-          "en": "Add か to the end of a sentence to make a question; the word order stays the same. Answer with はい (yes) or いいえ (no)."
-         },
-         "examples": [
-          {
-           "text": "明日は月曜日ですか。",
-           "reading": "あしたは げつようびですか。",
-           "translation": {
-            "en": "Is tomorrow Monday?"
-           }
-          },
-          {
-           "text": "はい、月曜日です。",
-           "reading": "はい、げつようびです。",
-           "translation": {
-            "en": "Yes, it's Monday."
-           }
-          },
-          {
-           "text": "いいえ、火曜日です。",
-           "reading": "いいえ、かようびです。",
-           "translation": {
-            "en": "No, it's Tuesday."
-           }
-          }
-         ]
-        }
-       ],
-       "checks": [
-        {
-         "prompt": {
-          "en": "How do you make a question?"
-         },
-         "answer": {
-          "en": "Add か at the end"
-         },
-         "wrong": [
-          {
-           "en": "Put か at the start"
-          },
-          {
-           "en": "Change the word order"
-          }
-         ]
-        }
-       ]
-      },
-      {
        "id": "order",
        "title": {
         "en": "The verb comes last"
@@ -2573,11 +2606,11 @@
        "pages": [
         {
          "body": {
-          "en": "A Japanese sentence ends with its verb: who, what, then the verb. Particles after each word say its role: は the topic, を the object. The subject is often left out when it is clear: 毎日コーヒーを飲みます means (I) drink coffee every day.\n\nJapanese also leaves out you. あなた (you) exists, but sounds odd or rude with people you know: use their name with さん. Never add さん to your own name."
+          "en": "A Japanese sentence ends with its verb: who, what, then the verb. Particles after each word say its role: は the topic, を the object. The subject is often left out when it is clear: 毎日コーヒーをのみます means (I) drink coffee every day.\n\nJapanese also leaves out you. あなた (you) exists, but sounds odd or rude with people you know: use their name with さん. Never add さん to your own name."
          },
          "examples": [
           {
-           "text": "毎日コーヒーを飲みます。",
+           "text": "毎日コーヒーをのみます。",
            "reading": "まいにち コーヒーを のみます。",
            "translation": {
             "en": "(I) drink coffee every day."
@@ -2637,7 +2670,7 @@
        "pages": [
         {
          "body": {
-          "en": "の joins two nouns: the first one owns or describes the second. 私の名前 is my name, 日本の山 a mountain of Japan, 日本語の本 a book in Japanese.\n\n私の名前はアンナです (my name is Anna) is correct, but stiff: people just say アンナです."
+          "en": "の joins two nouns: the first one owns or describes the second. 私の名前 is my name, 日本の山 a mountain of Japan, 山田さんの本 Yamada's book.\n\n私の名前はアンナです (my name is Anna) is correct but a little formal: in conversation people just say アンナです."
          },
          "examples": [
           {
@@ -2648,17 +2681,17 @@
            }
           },
           {
-           "text": "日本語の本",
-           "reading": "にほんごの ほん",
+           "text": "山田さんの本",
+           "reading": "やまださんの ほん",
            "translation": {
-            "en": "a book in Japanese"
+            "en": "Mr or Ms Yamada's book"
            }
           },
           {
            "text": "私の名前はアンナです。",
            "reading": "わたしの なまえは アンナです。",
            "translation": {
-            "en": "My name is Anna (stiff)."
+            "en": "My name is Anna (a little formal)."
            }
           }
          ]
@@ -2706,7 +2739,7 @@
            "text": "よろしくおねがいします。",
            "reading": "よろしく おねがいします。",
            "translation": {
-            "en": "Pleased to meet you."
+            "en": "I look forward to getting to know you."
            }
           },
           {
@@ -2762,16 +2795,14 @@
       },
       {
        "tiles": [
-        "私",
-        "の",
-        "名前",
+        "アンナさん",
         "は",
-        "アンナ",
-        "です"
+        "日本人",
+        "ですか"
        ],
-       "reading": "わたしの なまえは アンナです。",
+       "reading": "アンナさんは にほんじんですか。",
        "translation": {
-        "en": "My name is Anna."
+        "en": "Are you Japanese, Anna?"
        }
       },
       {

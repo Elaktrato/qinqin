@@ -103,3 +103,11 @@ server's placement of the level words is unchanged, checked with the bundled dat
 
 Not done, by design: the N5 grammar lessons stay in ≈ N5 (a section uses one grammar level fully); the start units have
 no reading texts. 曜 is for recognising only (the Scripts trainer draws kana, not kanji).
+2. **The section as built** reviewed by two new teachers: `ja-teacher-2` (Osaka, beginners online and JLPT N5
+   preparation, graded readers) and `ja-teacher-3` (Yokohama, adult beginners at a university language centre). Their
+   clear errors were fixed: hours are よじ, しちじ, くじ (not "the other reading"); a debatable counting check;
+   "every kana is one beat"; the devoicing rule; 090 rather than 〇九〇; パン is katakana; katakana kept in reading
+   lines; romaji readings before kana are taught; two half-right wrong options; a family name in the first
+   conversation. Their other suggestions were applied as the owner chose: です, でした, じゃありません and か taught in
+   the days unit where they first appear, numbers past ten with a counter, simpler examples, まいねん, まる, ななじ,
+   Kansai forms, more lookalikes and builds of short phrases instead of split words.
