@@ -30,6 +30,8 @@
 	} = $props();
 
 	const PART_LABEL = {
+		learn: 'courses.start.part.learn',
+		choose: 'courses.start.part.choose',
 		meet: 'courses.start.part.meet',
 		characters: 'courses.start.part.characters',
 		scripts: 'courses.start.part.scripts',

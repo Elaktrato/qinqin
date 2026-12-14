@@ -3,7 +3,7 @@
 // cards" for a skipped unit), the section exam, and the word-count milestones along the path (Ruling 26). Pure.
 
 import type { Course, CourseLesson, CourseTitle } from '#lib/api/courses.ts';
-import { t } from '#lib/i18n/index.ts';
+import { getLanguage, t } from '#lib/i18n/index.ts';
 import { NEXT_TEST, type CourseState, type LessonStatus, type Status } from '#lib/studycore/courseProgress.ts';
 import { courseHref } from './route';
 import { placementFirst } from './tests';
@@ -77,11 +77,13 @@ const KIND_LABEL = {
 	practice: 'courses.lesson.practice',
 	listening: 'courses.lesson.listening',
 	speaking: 'courses.lesson.speaking',
-	reading: 'courses.lesson.reading'
+	reading: 'courses.lesson.reading',
+	build: 'courses.lesson.build'
 } as const;
 
-/** lessonLabel: "New words 2", "Catch-up 1", "Grammar", … */
-export function lessonLabel(lesson: Pick<CourseLesson, 'id' | 'kind'>): string {
+/** lessonLabel: "New words 2", "Catch-up 1", "Grammar", a note's own title, … */
+export function lessonLabel(lesson: Pick<CourseLesson, 'id' | 'kind'> | CourseLesson): string {
+	if (lesson.kind === 'note') return 'title' in lesson ? titleText(lesson.title, getLanguage()) : lesson.id;
 	if (lesson.kind === 'words') {
 		const catchUp = /^catch-up-(\d+)$/.exec(lesson.id);
 		if (catchUp) return t('courses.lesson.catchUp', { n: Number(catchUp[1]) });

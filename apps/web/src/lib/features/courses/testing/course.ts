@@ -17,6 +17,7 @@ function unit(id: string, over: Partial<CourseUnit> = {}): CourseUnit {
 		text: null,
 		focus: null,
 		test: true,
+		for: null,
 		words: [],
 		lessons: [],
 		...over

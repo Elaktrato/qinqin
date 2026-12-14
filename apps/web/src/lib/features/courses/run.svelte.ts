@@ -41,7 +41,8 @@ export class FlowRun {
 	}
 
 	get canContinue(): boolean {
-		return this.step !== null && (this.step.kind !== 'question' || this.#chosen !== null);
+		const kind = this.step?.kind;
+		return kind !== undefined && ((kind !== 'question' && kind !== 'choose') || this.#chosen !== null);
 	}
 
 	get results(): Answer[] {
@@ -73,6 +74,11 @@ export class FlowRun {
 			this.#retries = [...this.#retries, true];
 		}
 		return right;
+	}
+
+	/** pick records the learner's pick on a set-up choice (not a question: it is not scored). */
+	pick(value: string): void {
+		if (this.step?.kind === 'choose') this.#chosen = value;
 	}
 
 	/** next moves on, when the current step allows it. */

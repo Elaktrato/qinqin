@@ -77,6 +77,12 @@
    "owner": "apps/web/src/lib/languages/romanisation.ts"
   },
   {
+   "key": "script",
+   "shape": "\"simplified\" | \"traditional\": the Chinese characters the course shows (anything else is simplified)",
+   "default": "simplified",
+   "owner": "apps/web/src/lib/languages/hanScript.ts"
+  },
+  {
    "key": "interfaceLanguage",
    "shape": "string: a language tag (i18n/language-tags.json, not empty)",
    "default": "absent: use the account's interface language; see settings/interface-language.json",

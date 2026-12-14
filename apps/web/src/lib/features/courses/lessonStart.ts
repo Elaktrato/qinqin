@@ -3,7 +3,7 @@
 // carries a time estimate (plan Ruling).
 import type { Step, WordInfo } from './flow';
 
-export type LessonPart = 'meet' | 'characters' | 'scripts' | 'grammar' | 'read' | 'say' | 'practise';
+export type LessonPart = 'learn' | 'choose' | 'meet' | 'characters' | 'scripts' | 'grammar' | 'read' | 'say' | 'practise';
 
 const PART: Record<Step['kind'], LessonPart> = {
 	intro: 'meet',
@@ -12,7 +12,9 @@ const PART: Record<Step['kind'], LessonPart> = {
 	grammar: 'grammar',
 	reading: 'read',
 	say: 'say',
-	question: 'practise'
+	question: 'practise',
+	page: 'learn',
+	choose: 'choose'
 };
 
 /** lessonParts: each part of the run once, in the order of its first step, with its number of steps. */

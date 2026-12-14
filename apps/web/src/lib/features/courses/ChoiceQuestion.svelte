@@ -36,17 +36,29 @@
 		listen: 'courses.question.listen',
 		reading: 'courses.question.reading',
 		grammar: 'courses.question.grammar',
-		text: 'courses.question.text'
+		text: 'courses.question.text',
+		check: 'courses.question.check',
+		build: 'courses.question.build'
 	} as const;
+	// A note's check asks its own question (in the interface language), sometimes about a text to hear.
+	const ask = $derived(question.type === 'check' ? question.prompt : t(ASK[question.type]));
 	// The choices are in the study language except a meaning question's glosses.
-	const choiceLang = $derived(question.type === 'meaning' ? undefined : lang);
+	const choiceLang = $derived(question.type === 'meaning' || question.type === 'check' ? undefined : lang);
 </script>
 
 <section class="question" aria-labelledby="question-{question.id}">
 	<p class="ask" id="question-{question.id}">
-		{t(ASK[question.type])}{#if retry}<span class="again">{t('courses.question.again')}</span>{/if}
+		{ask}{#if retry}<span class="again">{t('courses.question.again')}</span>{/if}
 	</p>
-	{#if question.type === 'listen'}
+	{#if question.type === 'check'}
+		{#if question.say}<PlayButton
+				clips={[]}
+				speakText={question.say}
+				lang={language}
+				{deviceVoice}
+				label={t('courses.question.play')}
+			/>{/if}
+	{:else if question.type === 'listen'}
 		<PlayButton
 			clips={[]}
 			speakText={question.prompt}
@@ -66,7 +78,7 @@
 	{/if}
 	{#if reading}<p class="reading">{word?.form} · {reading}</p>{/if}
 	<ChoiceList
-		label={t(ASK[question.type])}
+		label={ask}
 		choices={question.choices}
 		{answered}
 		right={question.answer}
