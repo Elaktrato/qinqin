@@ -167,6 +167,22 @@ describe('Settings -> Features in a workspace', () => {
 		await waitFor(() => expect(screen.queryByText('Saved')).toBeNull());
 	});
 
+	it('a save that fails after another workspace was chosen says nothing there and shows its switch', async () => {
+		let reject: (e: Error) => void = () => {};
+		vi.mocked(api).mockImplementationOnce((() => new Promise((_, r) => (reject = r))) as never);
+		render(FeatureSettings, { context: ctx.context });
+		const journal = screen.getByRole('checkbox', { name: /Journal/ }) as HTMLInputElement;
+		await fireEvent.click(journal);
+		const other: Workspace = { id: 8, language: 'ja', name: '', settings: {}, updatedAt: '' };
+		updateWorkspaces(ctx.session.workspaces, (st) => ({ list: [...st.list, other], current: other }));
+		reject(new Error('offline'));
+		await waitFor(() =>
+			expect((screen.getByRole('checkbox', { name: /Journal/ }) as HTMLInputElement).disabled).toBe(false)
+		);
+		expect(screen.queryByRole('alert')).toBeNull();
+		expect((screen.getByRole('checkbox', { name: /Journal/ }) as HTMLInputElement).checked).toBe(true);
+	});
+
 	it('All workspaces switches the account', async () => {
 		render(FeatureSettings, { context: ctx.context });
 		await fireEvent.click(screen.getByRole('radio', { name: 'All workspaces' }));

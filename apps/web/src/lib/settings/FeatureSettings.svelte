@@ -35,6 +35,9 @@
 	async function toggle(id: string, event: Event): Promise<void> {
 		const box = event.currentTarget as HTMLInputElement;
 		const enabled = box.checked;
+		// The shell may switch workspace while this saves: the answer then belongs to a row no longer shown.
+		const forWorkspace = workspace?.id ?? null;
+		const still = (): boolean => (workspace?.id ?? null) === forWorkspace;
 		saving = id;
 		saved = null;
 		error = '';
@@ -48,10 +51,11 @@
 					enabled
 				);
 			else await saveFeatureSwitch(session.features, id, enabled);
-			saved = id;
+			if (still()) saved = id;
 		} catch (err) {
-			box.checked = !enabled;
-			error = errorText(err, t('settings.features.saveFailed'));
+			// Back to what is in effect now (the checkbox may stand for another workspace's switch by now).
+			box.checked = switches.find((s) => s.id === id)?.enabled ?? !enabled;
+			if (still()) error = errorText(err, t('settings.features.saveFailed'));
 		} finally {
 			saving = null;
 		}
