@@ -12,7 +12,7 @@ The download is refused up front (`backup_too_large_to_restore`) if it could not
 
 ### Lookup history
 
-The [lookup history](Searching-and-entries#lookup-history) is in the download (with its words named, so a restore puts it on the same words on another server; words that server lacks are left out). **Clear history** deletes the history and the old search records of the workspace on the server, and filters it out of offline copies this browser saved earlier (offline study keeps working). It cannot reach copies you already downloaded, the safety exports a restore makes (kept at most seven days), backups your administrator made, or the database's free space until it is reused.
+The [lookup history](Searching-and-entries#lookup-history) is in the download (with its words named, so a restore puts it on the same words on another server; words that server lacks are left out). **Clear history** deletes the history and the old search records of the workspace on the server, and filters it out of offline copies this browser saved earlier (offline study keeps working). It cannot reach copies you already downloaded, the safety exports a restore makes (the newest three are kept), backups your administrator made, or the database's free space until it is reused.
 
 ## Restore from a backup
 
@@ -24,7 +24,7 @@ Restore **replaces all** your data with the backup's, in one transaction: if it 
 
 The profile picture is replaced too: a backup without one removes your current picture, and the backup's picture is checked and saved again like a new upload.
 
-Before anything changes the server saves your current data to a safety export (newest only, kept 7 days); the app links to it so you can undo a restore. Your other devices are signed out and reload. Your sign-in, password and two-step setup are never touched. What you share with other people stays: your shared journal entries with their comments, your published decks, the challenges you joined and the reactions to your milestones follow the restored workspace.
+Before anything changes the server saves your current data to a safety export (the newest three are kept); the app links to it so you can undo a restore. Your other devices are signed out and reload. Your sign-in, password and two-step setup are never touched. What you share with other people stays: your shared journal entries with their comments, your published decks, the challenges you joined and the reactions to your milestones follow the restored workspace.
 
 If your group's settings do not let you change the interface language or the theme, or upload books and texts, a
 restore follows them as the app does: your current interface language, own themes and theme choice stay, and the

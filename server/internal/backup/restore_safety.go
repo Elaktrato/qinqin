@@ -20,7 +20,7 @@ func SafetyDir(dataDir string, userID int64) string {
 
 // WriteSafetyExport writes the user's current data to <data>/backups/
 // pre-restore/<id>/<ts>.zip (temp file, then rename) and removes the older
-// ones: only the newest is kept.
+// ones (pruneSafetyDir).
 func WriteSafetyExport(ctx context.Context, d RestoreDeps, userID int64) (string, error) {
 	dir := SafetyDir(d.DataDir, userID)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
@@ -49,10 +49,11 @@ func WriteSafetyExport(ctx context.Context, d RestoreDeps, userID int64) (string
 	return final, nil
 }
 
-// pruneSafetyDir keeps the newest three safety exports and every one younger
-// than 7 days (whichever keeps more); the rest go. An older copy is never
-// dropped merely because a newer one was written: it needs three newer ones.
-func pruneSafetyDir(dir string, now time.Time) {
+// pruneSafetyDir keeps the newest three safety exports, however old, so the
+// last copy is never lost; the rest go. The count is fixed (#424): a copy
+// counts towards no quota, and "also every one younger than 7 days" let a
+// user fill the disk by restoring the same archive again and again.
+func pruneSafetyDir(dir string, _ time.Time) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return
@@ -64,17 +65,13 @@ func pruneSafetyDir(dir string, now time.Time) {
 		}
 	}
 	slices.Sort(names) // names are timestamps: oldest first
-	for i, n := range names {
-		if i >= len(names)-3 {
-			break // the newest three
-		}
-		info, err := os.Stat(filepath.Join(dir, n))
-		if err == nil && now.Sub(info.ModTime()) <= 7*24*time.Hour {
-			continue
-		}
+	for _, n := range names[:max(0, len(names)-safetyKept)] {
 		os.Remove(filepath.Join(dir, n))
 	}
 }
+
+// safetyKept is how many safety exports a user keeps at most.
+const safetyKept = 3
 
 // LatestSafetyExport returns the newest safety export of the user, if any.
 func LatestSafetyExport(dataDir string, userID int64) (string, bool) {
