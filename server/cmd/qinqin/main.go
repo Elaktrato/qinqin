@@ -54,7 +54,7 @@ var errUsage = errors.New("usage error")
 
 func main() {
 	setPrivateUmask()
-	backup.AppVersion = version // the manifests of personal backups name the release that wrote them
+	backup.AppVersion = version // every backup manifest (personal, server, off-site) names the release that wrote it
 	args := os.Args[1:]
 	cmd := "serve"
 	if len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' {
