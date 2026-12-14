@@ -115,8 +115,9 @@ func TestDeriveCountsNoEmptyPart(t *testing.T) {
 }
 
 // TestBundledCoursesServeNoEmptyPart (#488): the shipped courses, filled with and without words, serve no focus
-// lesson in a unit without words and no unit with nothing to do. Their start sections' sound units ("The sounds of
-// Japanese", "Sounds and tones") have a listening focus and, as start units, no words: they are not served.
+// lesson in a unit without words and no unit with nothing to do. The Japanese start section's sound unit ("The sounds
+// of Japanese") has a listening focus and, as a start unit, no words: it is not served. (The Chinese one has notes
+// since the start section was reworked, so it is served.)
 func TestBundledCoursesServeNoEmptyPart(t *testing.T) {
 	for _, b := range bundledCourseList {
 		t.Run(b.id, func(t *testing.T) {
@@ -142,7 +143,7 @@ func TestBundledCoursesServeNoEmptyPart(t *testing.T) {
 							t.Errorf("unit %s: a %s lesson without words", u.ID, l.Kind)
 						}
 					}
-					if u.ID == b.language+"-start-sounds" {
+					if b.language == "ja" && u.ID == "ja-start-sounds" {
 						t.Errorf("unit %s is served", u.ID)
 					}
 				}
