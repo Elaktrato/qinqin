@@ -408,3 +408,51 @@ func TestUpdateMaintenanceRefusedRetryKeepsItHeld(t *testing.T) {
 		t.Errorf("maintenance %+v, first %s, second %s/%s", st, a1.Maintenance, a2.State, a2.Maintenance)
 	}
 }
+
+// An administrator who ended a failed update's held maintenance checked the
+// server: a retry the provider then refuses ends its own maintenance and
+// does not hold it again (#380 review).
+func TestUpdateMaintenanceRefusedRetryAfterTheAdministratorEndedIt(t *testing.T) {
+	ctx := context.Background()
+	db := dbtest.Open(t)
+	now := t0
+	sw := &maintenance.Switch{DB: db, Now: func() time.Time { return now }}
+	first, err := RecordAttempt(ctx, db, newAttempt(0))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := StartMaintenance(ctx, db, sw, 0, first, now); err != nil {
+		t.Fatal(err)
+	}
+	now = t0.Add(WaitLimit + time.Minute)
+	if err := SettleAttempts(ctx, db, "0.9.0", now); err != nil {
+		t.Fatal(err)
+	}
+	if err := SettleMaintenance(ctx, db, sw); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{}); err != nil {
+		t.Fatal(err)
+	}
+	retry := newAttempt(0)
+	retry.Now = now
+	second, err := RecordAttempt(ctx, db, retry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := StartMaintenance(ctx, db, sw, 0, second, now); err != nil {
+		t.Fatal(err)
+	}
+	if err := MarkRejected(ctx, db, second.ID, "auth", now); err != nil {
+		t.Fatal(err)
+	}
+	if err := SettleMaintenance(ctx, db, sw); err != nil {
+		t.Fatal(err)
+	}
+	st, _ := sw.State(ctx)
+	a1, _ := getAttempt(ctx, db, first.ID)
+	a2, _ := getAttempt(ctx, db, second.ID)
+	if st.Active || a1.Maintenance != MaintEnded || a2.Maintenance != MaintEnded {
+		t.Errorf("maintenance %+v, first %s, second %s", st, a1.Maintenance, a2.Maintenance)
+	}
+}

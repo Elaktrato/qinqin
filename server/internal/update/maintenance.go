@@ -48,6 +48,13 @@ func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, a
 	}
 	start := maintenance.Change{Active: true, Message: StartMessage(a.Target), Until: now.Add(WaitLimit), OnlyIfOff: true}
 	_, err := sw.Set(ctx, maintenance.Actor{ID: actorID}, start)
+	if err == nil {
+		// Maintenance was off: an administrator ended what a failed
+		// attempt held, so that one is over and a refusal of this one
+		// must not hold it again (heldBefore).
+		_, err = db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE maintenance = ? AND id < ?`, MaintEnded, MaintHeld, a.ID)
+		return err
+	}
 	if errors.Is(err, maintenance.ErrAlreadyOn) && sw.Forced == nil {
 		// A failed update's held maintenance is the update's, not the
 		// administrator's: the next attempt takes it over, and its settle
