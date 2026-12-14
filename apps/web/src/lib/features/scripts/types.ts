@@ -52,6 +52,8 @@ export interface ScriptWord {
 export interface ScriptSystem {
 	id: SystemId;
 	language: string;
+	/** The language the voice speaks the system's sounds in (bopomofo: zh-TW, Taiwan's voice, #568). */
+	voice: string;
 	groups: string[];
 	items: ScriptItem[];
 	words: ScriptWord[];

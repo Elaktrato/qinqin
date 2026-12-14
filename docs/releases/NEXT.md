@@ -45,6 +45,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   workspaces, and the Reader's traditional view uses Taiwan's standard forms (吃, not 喫). For client authors: course
   lesson kinds `note` and `build`, a unit's `for`, the workspace setting `script` (contract 172)
   ([Courses](https://github.com/Elaktrato/qinqin/wiki/Courses)).
+- **Taiwan's Mandarin in the Chinese course (#567–#572).** Learners of **traditional** characters or of **bopomofo**
+  alone now learn Taiwan's readings: 星期 shows ㄒㄧㄥ ㄑㄧˊ (xīngqí), and the course's words show Taiwan's reading
+  where it differs (垃圾 lèsè, 危险 wéixiǎn). Words in course lessons now also show their **bopomofo**. Those learners
+  hear a **Taiwan voice** (zh-TW) when the device has one, and the Scripts trainer speaks bopomofo with it. The bopomofo
+  chart gains the **tone marks** with their keys (6 ˊ, 3 ˇ, 4 ˋ, 7 ˙; Space for the 1st tone). Without a voice, a
+  lesson now says how many listening checks it left out and links to **Settings → Sound**. New practice in the start
+  section: hearing initials and finals, two-syllable tone pairs, and numbers that sound alike (四/十, 七/吃, 两/六);
+  the strokes page notes that Taiwan's stroke order differs for a few characters. For client authors: `taiwan` and a
+  word's `bopomofo` in the filled course (contract 178).
 
 - **Feature switches per workspace.** **Settings → Features** gains **Applies to**: switch Decks, the Reader, the
   Journal, Grammar, Scripts, Practice, Courses or Stats on or off in the current workspace only, or in **All

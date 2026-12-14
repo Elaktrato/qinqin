@@ -7,6 +7,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Question, WordInfo } from './flow';
+	import { pinyinOf, taiwanFirst, voiceLangOf } from './taiwan';
 
 	let {
 		question,
@@ -32,7 +33,16 @@
 	const roman = useRomanisation();
 	const lang = $derived(studyLang(language, { variant }) ?? language);
 	const answered = $derived(chosen !== null);
-	const reading = $derived(answered && word ? roman.text(word.reading, language) : '');
+	// A Taiwan learner sees the word's Taiwan reading and hears a Taiwan voice (#567, #568).
+	const taiwan = $derived(taiwanFirst(language, variant, roman.prefs));
+	const voiceLang = $derived(voiceLangOf(language, taiwan));
+	const reading = $derived(
+		answered && word
+			? [roman.text(pinyinOf(word, taiwan), language), roman.text(word.bopomofo ?? '', language)]
+					.filter((r) => r !== '')
+					.join(' · ')
+			: ''
+	);
 	const ASK = {
 		meaning: 'courses.question.meaning',
 		form: 'courses.question.form',
@@ -57,7 +67,7 @@
 		{#if question.say}<PlayButton
 				clips={[]}
 				speakText={question.say}
-				lang={language}
+				lang={voiceLang}
 				{deviceVoice}
 				label={t('courses.question.play')}
 			/>{/if}
@@ -65,7 +75,8 @@
 		<PlayButton
 			clips={[]}
 			speakText={question.prompt}
-			lang={language}
+			lang={voiceLang}
+			reading={taiwan && word?.taiwan ? word.taiwan : undefined}
 			{deviceVoice}
 			label={t('courses.question.play')}
 		/>

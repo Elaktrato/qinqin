@@ -178,7 +178,7 @@
 				<PlayButton
 					clips={[]}
 					speakText={q.speak}
-					lang={system.language}
+					lang={system.voice}
 					{deviceVoice}
 					label={promptHidden ? t('scripts.run.playSound') : q.prompt}
 				/>

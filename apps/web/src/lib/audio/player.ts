@@ -40,16 +40,20 @@ export interface Player {
 }
 
 /**
- * deviceVoiceFor picks the voice for a language code ("zh", "ja"): any voice
- * whose language starts with it, preferring zh-CN and ja-JP; null when the
- * device has none.
+ * deviceVoiceFor picks the voice for a language code ("zh", "ja") or a language with a region ("zh-TW", #568): any
+ * voice whose language starts with the code, preferring one of the region asked for (zh-TW, zh-Hant-TW), then zh-CN
+ * and ja-JP; null when the device has none.
  */
 export function deviceVoiceFor(lang: string, voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-	const code = lang.toLowerCase().split(/[-_]/)[0];
-	const norm = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().replace('_', '-');
-	const matching = voices.filter((v) => norm(v).split('-')[0] === code);
-	const preferred = code === 'zh' ? 'zh-cn' : code === 'ja' ? 'ja-jp' : '';
-	return matching.find((v) => norm(v) === preferred) ?? matching[0] ?? null;
+	const parts = lang.toLowerCase().split(/[-_]/);
+	const code = parts[0];
+	const region = parts.slice(1).find((p) => /^([a-z]{2}|\d{3})$/.test(p));
+	const tags = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().split(/[-_]/);
+	const matching = voices.filter((v) => tags(v)[0] === code);
+	const preferred = code === 'zh' ? 'cn' : code === 'ja' ? 'jp' : '';
+	const inRegion = (r: string | undefined) => (v: SpeechSynthesisVoice) =>
+		r !== undefined && r !== '' && tags(v).slice(1).includes(r);
+	return matching.find(inRegion(region)) ?? matching.find(inRegion(preferred)) ?? matching[0] ?? null;
 }
 
 /**

@@ -48,6 +48,7 @@
 	"courses.lessonStatus.locked": "Locked",
 	"courses.lessonStatus.next": "Next",
 	"courses.lessonStatus.unlocked": "Open",
+	"courses.page.checksSkipped": "{count, plural, one {{n} listening check of this lesson is left out: it needs a voice for this language, either on this device or the AI voice.} other {{n} listening checks of this lesson are left out: they need a voice for this language, either on this device or the AI voice.}}",
 	"courses.page.count": "Page {n} of {of}",
 	"courses.page.play": "Listen",
 	"courses.placement.allPassed": "You passed every exam: the whole course is behind you.",

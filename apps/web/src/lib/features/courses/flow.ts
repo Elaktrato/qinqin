@@ -6,11 +6,16 @@ import type { Course, CourseChoice, CourseLesson, CoursePage, CourseTitle, Cours
 import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
 import { uiText } from './uiText';
 
-/** A word as a lesson shows it: its course word plus the first gloss of its dictionary entry (null: not loaded). */
+/**
+ * A word as a lesson shows it: its course word plus the first gloss of its dictionary entry (null: not loaded). A
+ * course word also has its Taiwan reading ('' when none) and bopomofo; a script lesson's character has neither.
+ */
 export interface WordInfo {
 	key: string;
 	form: string;
 	reading: string;
+	taiwan?: string;
+	bopomofo?: string;
 	entryId: number;
 	gloss: string | null;
 }
@@ -39,8 +44,8 @@ export interface Question {
 	say?: string;
 	/** A sentence to build: its tiles, shuffled (the answer is the tiles in order, joined by spaces). */
 	tiles?: string[];
-	/** A sentence to build: its reading and bopomofo, shown once answered. */
-	readings?: { reading: string; bopomofo: string };
+	/** A sentence to build: its reading, Taiwan reading ('' when none) and bopomofo, shown once answered. */
+	readings?: { reading: string; taiwan: string; bopomofo: string };
 }
 
 export type Step =
@@ -50,7 +55,8 @@ export type Step =
 	| { kind: 'grammar'; point: string; available: boolean }
 	| { kind: 'reading' }
 	| { kind: 'say'; word: string }
-	| { kind: 'page'; title: CourseTitle; page: CoursePage; n: number; of: number }
+	/** `skipped`: on a note's last page, the quick checks to hear that are left out for want of a voice (#570). */
+	| { kind: 'page'; title: CourseTitle; page: CoursePage; n: number; of: number; skipped?: number }
 	| { kind: 'choose'; choice: CourseChoice }
 	| { kind: 'question'; question: Question };
 
@@ -229,6 +235,10 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 				n: i + 1,
 				of: lesson.pages.length
 			}));
+			// Without a voice the checks to hear are left out, and the last page says so (#570).
+			const skipped = input.voice ? 0 : lesson.checks.filter((c) => c.say !== undefined).length;
+			const last = steps.at(-1);
+			if (skipped > 0 && last?.kind === 'page') last.skipped = skipped;
 			if (lesson.choice !== null) steps.push({ kind: 'choose', choice: lesson.choice });
 			lesson.checks.forEach((c, i) => {
 				if (c.say !== undefined && !input.voice) return;
@@ -269,7 +279,7 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 						answer,
 						choices: [],
 						tiles,
-						readings: { reading: item.reading, bopomofo: item.bopomofo }
+						readings: { reading: item.reading, taiwan: item.taiwan, bopomofo: item.bopomofo }
 					}
 				};
 			});

@@ -5,10 +5,12 @@
 		{
 			"id": "bopomofo",
 			"language": "zh",
+			"voice": "zh-TW",
 			"groups": [
 				"initial",
 				"medial",
-				"final"
+				"final",
+				"tone"
 			],
 			"items": [
 				{
@@ -291,6 +293,38 @@
 					"group": "final",
 					"sound": "二",
 					"key": "-"
+				},
+				{
+					"glyph": "ˊ",
+					"roman": "má",
+					"group": "tone",
+					"sound": "麻",
+					"key": "6",
+					"note": "Written after the syllable: ㄇㄚˊ is má. Typed after the syllable's symbols."
+				},
+				{
+					"glyph": "ˇ",
+					"roman": "mǎ",
+					"group": "tone",
+					"sound": "馬",
+					"key": "3",
+					"note": "Written after the syllable: ㄇㄚˇ is mǎ."
+				},
+				{
+					"glyph": "ˋ",
+					"roman": "mà",
+					"group": "tone",
+					"sound": "罵",
+					"key": "4",
+					"note": "Written after the syllable: ㄇㄚˋ is mà."
+				},
+				{
+					"glyph": "˙",
+					"roman": "ma",
+					"group": "tone",
+					"sound": "好嗎",
+					"key": "7",
+					"note": "Written before the syllable: ˙ㄇㄚ is ma. On the keyboard it is typed last, like the other tones."
 				}
 			],
 			"words": [

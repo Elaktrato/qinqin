@@ -12,6 +12,7 @@
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import type { WordInfo } from './flow';
 	import { titleText } from './roadmap';
+	import { taiwanFirst, wordReadings } from './taiwan';
 	import { courseHref } from './route';
 	import type { GapItem, Review } from './tests';
 	import { Row, SectionHeading } from '#lib/ui/index.ts';
@@ -34,6 +35,8 @@
 
 	const roman = useRomanisation();
 	const lang = $derived(studyLang(course.language, { variant }) ?? course.language);
+	// A Taiwan learner sees each word's Taiwan reading, as on its card (#567).
+	const taiwan = $derived(taiwanFirst(course.language, variant, roman.prefs));
 	const units = $derived(
 		review.units.map((id) => {
 			const unit = course.sections.flatMap((s) => s.units).find((u) => u.id === id);
@@ -60,7 +63,7 @@
 		<ul class="rows">
 			{#each review.words as key (key)}
 				{@const w = info.get(key)}
-				{@const reading = w ? roman.text(w.reading, course.language) : ''}
+				{@const reading = w ? wordReadings(w, taiwan, (r) => roman.text(r, course.language)) : ''}
 				<li>
 					<Row
 						label={w?.form ?? key}

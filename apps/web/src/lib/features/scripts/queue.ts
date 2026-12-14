@@ -73,12 +73,17 @@ function confusable(a: ScriptItem, b: ScriptItem): boolean {
 	return a.id === b.id || a.roman === b.roman || a.sounds.some((s) => b.sounds.includes(s));
 }
 
+/** Chart groups that are not letters (bopomofo's tone marks, #569): asked only among themselves. */
+const MARK_GROUPS: readonly string[] = ['tone'];
+
 /**
  * distractors: items that cannot be mistaken for the answer by their sound, preferring the same chart group
- * (the ones a learner mixes up). No two share a sound with each other either.
+ * (the ones a learner mixes up). No two share a sound with each other either. A mark (a tone) is never a distractor
+ * for a letter, nor a letter for a mark.
  */
 export function distractors(answer: ScriptItem, pool: readonly ScriptItem[], n: number, rng: Rng): ScriptItem[] {
-	const ok = pool.filter((p) => !confusable(answer, p));
+	const mark = MARK_GROUPS.includes(answer.group);
+	const ok = pool.filter((p) => !confusable(answer, p) && MARK_GROUPS.includes(p.group) === mark);
 	const same = shuffle(
 		ok.filter((p) => p.group === answer.group),
 		rng
@@ -120,6 +125,8 @@ export function itemQuestion(system: ScriptSystem, mode: Exclude<Mode, 'read'>, 
 	// Every glyph of the system that reads the same (じ and ぢ are both "ji") is a right answer to the prompt.
 	const twins = system.items.filter((i) => i.id !== item.id && i.roman === item.roman);
 	const accepts = [item, ...twins].flatMap((i) => (i.lower === undefined ? [i.glyph] : [i.glyph, i.lower]));
+	// An input method may not write a tone mark without a syllable before it: its key counts too (#569).
+	if (MARK_GROUPS.includes(item.group) && item.key !== undefined) accepts.push(item.key);
 	return {
 		...base,
 		prompt: item.roman,
