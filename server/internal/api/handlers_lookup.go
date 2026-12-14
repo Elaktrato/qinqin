@@ -91,6 +91,11 @@ type lookupResult struct {
 	Levels []lookupLevel `json:"levels"`
 }
 
+// lookupAnswer is GET /api/lookup's answer.
+type lookupAnswer struct {
+	Results []lookupResult `json:"results"`
+}
+
 // nonNil returns s, or an empty slice for nil, so it encodes as [].
 func nonNil(s []string) []string {
 	if s == nil {
@@ -196,7 +201,7 @@ func (s *dictAPI) handleLookup(w http.ResponseWriter, r *http.Request) {
 	for _, f := range found {
 		results = append(results, toLookupResult(f, labels))
 	}
-	writeJSON(w, http.StatusOK, map[string][]lookupResult{"results": results})
+	writeJSON(w, http.StatusOK, lookupAnswer{Results: results})
 }
 
 // lookupService is the lookup engine over the server's database.
