@@ -8,7 +8,7 @@
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button } from '#lib/ui/index.ts';
-	import type { Convert } from './courseScript';
+	import { scriptVariant, type Convert } from './courseScript';
 	import { BUILD_JOIN, type Question } from './flow';
 
 	let {
@@ -28,7 +28,7 @@
 	} = $props();
 
 	const roman = useRomanisation();
-	const lang = $derived(studyLang(language) ?? language);
+	const lang = $derived(studyLang(language, { variant: scriptVariant(convert) }) ?? language);
 	const tiles = $derived(question.tiles ?? []);
 	// The positions (in `tiles`) of the tiles placed, in the order placed.
 	let placed = $state<number[]>([]);

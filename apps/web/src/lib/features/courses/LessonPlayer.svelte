@@ -25,7 +25,7 @@
 	import BuildQuestion from './BuildQuestion.svelte';
 	import ChoiceQuestion from './ChoiceQuestion.svelte';
 	import ChooseStep from './ChooseStep.svelte';
-	import { convertGaps, convertInfo, scriptConverter, type Convert } from './courseScript';
+	import { convertGaps, convertInfo, scriptConverter, scriptVariant, type Convert } from './courseScript';
 	import NotePage from './NotePage.svelte';
 	import { CourseView } from './courseView.svelte';
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
@@ -432,7 +432,8 @@
 	);
 	const step = $derived(run?.step ?? null);
 	const isTest = $derived(route.view !== 'lesson');
-	const lang = $derived(studyLang(language) ?? language);
+	const variant = $derived(scriptVariant(convert));
+	const lang = $derived(studyLang(language, { variant }) ?? language);
 	const reached = $derived.by(() => {
 		const course = view?.course;
 		const state = view?.state;
@@ -530,6 +531,7 @@
 				title={found.title}
 				kicker={opening.kicker}
 				{back}
+				{variant}
 				{language}
 				words={opening.words}
 				grammar={opening.grammar}
@@ -539,6 +541,7 @@
 		{:else if summary}
 			<PlayerResult
 				bind:heading={stepHeading}
+				{variant}
 				kind={route.view}
 				title={found?.title ?? ''}
 				{summary}
@@ -570,9 +573,13 @@
 				</p>{/if}
 			{#if step.kind === 'intro'}
 				{@const w = info.get(step.word)}
-				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.newWord')} />{:else}<p
-						{lang}
-					>
+				{#if w}<WordCard
+						word={w}
+						{language}
+						{variant}
+						{deviceVoice}
+						heading={t('courses.player.newWord')}
+					/>{:else}<p {lang}>
 						{step.word}
 					</p>{/if}
 			{:else if step.kind === 'character'}
@@ -583,7 +590,7 @@
 					entryId: 0,
 					gloss: null
 				}}
-				<WordCard word={c} {language} {deviceVoice} heading={t('courses.player.newCharacter')} />
+				<WordCard word={c} {language} {variant} {deviceVoice} heading={t('courses.player.newCharacter')} />
 			{:else if step.kind === 'scripts'}
 				<p>{t('courses.player.scripts')}</p>
 				<ul class="links">
@@ -594,9 +601,15 @@
 			{:else if step.kind === 'say'}
 				{@const w = info.get(step.word)}
 				<p>{t('courses.player.say')}</p>
-				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.sayWord')} />{/if}
+				{#if w}<WordCard
+						word={w}
+						{language}
+						{variant}
+						{deviceVoice}
+						heading={t('courses.player.sayWord')}
+					/>{/if}
 			{:else if step.kind === 'reading'}
-				{#if unitText}<ReadingStep text={unitText} {language} {reached} />{:else}<p>
+				{#if unitText}<ReadingStep text={unitText} {language} {variant} {reached} />{:else}<p>
 						{t('courses.player.noText')}
 					</p>{/if}
 			{:else if step.kind === 'grammar' && view}
@@ -604,6 +617,7 @@
 					point={step.point}
 					available={step.available}
 					workspaceId={view.workspaceId}
+					{variant}
 					ondone={(s, n) => void grammarDone(s, n)}
 				/>
 			{:else if step.kind === 'page'}
@@ -634,6 +648,7 @@
 					question={step.question}
 					word={info.get(step.question.word) ?? characters.get(step.question.word)}
 					{language}
+					{variant}
 					{deviceVoice}
 					chosen={run.chosen}
 					retry={run.retrying}

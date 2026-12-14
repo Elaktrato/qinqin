@@ -7,16 +7,22 @@ import { convertText, prepareVariant } from '#lib/features/reader/variants.ts';
 import { hasHanScript, type HanScript } from '#lib/languages/hanScript.ts';
 import type { Step } from './flow';
 
-export type Convert = (text: string) => string;
+/** A conversion of the course's Chinese; `variant` names the script it converts to (none: as written). */
+export type Convert = ((text: string) => string) & { variant?: 'traditional' };
 
 const same: Convert = (text) => text;
+
+/** scriptVariant: the script a converter shows text in, for `studyLang` (undefined: as written, simplified). */
+export function scriptVariant(convert: Convert): 'traditional' | undefined {
+	return convert.variant;
+}
 
 /** scriptConverter: the conversion of the course's Chinese for the learner's script (identity for simplified). */
 export async function scriptConverter(language: string, script: HanScript): Promise<Convert> {
 	if (!hasHanScript(language) || script === 'simplified') return same;
 	try {
 		await prepareVariant('traditional');
-		return (text) => convertText(text, 'traditional');
+		return Object.assign((text: string) => convertText(text, 'traditional'), { variant: 'traditional' as const });
 	} catch {
 		return same;
 	}

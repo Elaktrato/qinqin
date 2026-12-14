@@ -6,7 +6,7 @@
 	import { getEntry } from '#lib/api/entries.ts';
 	import { segmentWithReadings } from '#lib/api/segment.ts';
 	import type { CourseText } from '#lib/api/courses.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button, SectionHeading, Skeleton } from '#lib/ui/index.ts';
@@ -14,10 +14,15 @@
 	import { readingParts, unreachedEntries, type ReadingPart } from './readingText';
 	import { titleText } from './roadmap';
 
-	let { text, language, reached }: { text: CourseText; language: string; reached: ReadonlySet<number> } = $props();
+	let {
+		text,
+		language,
+		reached,
+		variant
+	}: { text: CourseText; language: string; reached: ReadonlySet<number>; variant?: ScriptVariant } = $props();
 
 	const roman = useRomanisation();
-	const lang = $derived(studyLang(language) ?? language);
+	const lang = $derived(studyLang(language, { variant }) ?? language);
 	let parts = $state<ReadingPart[] | null>(null);
 	let glosses = $state<Record<number, string | null>>({});
 	let showTranslation = $state(false);

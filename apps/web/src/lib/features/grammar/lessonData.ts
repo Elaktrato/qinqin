@@ -17,12 +17,15 @@ export interface DisplayLesson {
 	textLang: string;
 }
 
-/** loadDisplayLesson is null for a lesson that does not exist (any more). */
-export async function loadDisplayLesson(pack: string, id: string): Promise<DisplayLesson | null> {
+/**
+ * loadDisplayLesson is null for a lesson that does not exist (any more). The script is the Reader's preference unless
+ * `script` names one (a course shows its grammar in the course's script).
+ */
+export async function loadDisplayLesson(pack: string, id: string, script?: Variant): Promise<DisplayLesson | null> {
 	const view = await loadLesson(pack, id);
 	if (view === null) return null;
 	const language = view.pack.language;
-	let variant: Variant = profileOf(language).variants ? loadPrefs(browserStorage()).variant : 'original';
+	let variant: Variant = !profileOf(language).variants ? 'original' : (script ?? loadPrefs(browserStorage()).variant);
 	try {
 		await prepareVariant(variant);
 	} catch {

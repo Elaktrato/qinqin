@@ -4,7 +4,7 @@
 	// as a row to the Grammar page), STEPS (its parts in order) and Start lesson as the one primary. The player shows
 	// it before a lesson's run; tests and exams start at once.
 	import { t } from '#lib/i18n/index.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { Button, PageHead, Row, SectionHeading } from '#lib/ui/index.ts';
 	import type { WordInfo } from './flow';
 	import type { LessonPart } from './lessonStart';
@@ -17,7 +17,8 @@
 		words,
 		grammar = null,
 		parts,
-		onstart
+		onstart,
+		variant
 	}: {
 		title: string;
 		kicker: string;
@@ -27,6 +28,7 @@
 		grammar?: string | null;
 		parts: readonly { part: LessonPart; count: number }[];
 		onstart: () => void;
+		variant?: ScriptVariant;
 	} = $props();
 
 	const PART_LABEL = {
@@ -41,7 +43,7 @@
 		practise: 'courses.start.part.practise'
 	} as const;
 
-	const lang = $derived(studyLang(language) ?? language);
+	const lang = $derived(studyLang(language, { variant }) ?? language);
 	const sub = $derived(
 		[
 			words.length > 0 ? t('courses.start.words', { count: words.length }) : '',

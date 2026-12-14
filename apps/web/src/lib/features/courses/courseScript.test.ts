@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { convertGaps } from './courseScript';
+import { convertGaps, scriptConverter, scriptVariant } from './courseScript';
 import type { Step } from './flow';
 
 const traditional = (text: string) => text.replaceAll('学', '學').replaceAll('个', '個');
@@ -27,5 +27,15 @@ describe('convertGaps', () => {
 			question: { answer: '學', choices: ['學', '個'], gap: { before: '我', after: '中文。', translation: null } }
 		});
 		expect(m).toBe(meaning);
+	});
+});
+
+describe('scriptConverter', () => {
+	it('names the script it converts to, for the lang attribute', async () => {
+		const traditional = await scriptConverter('zh', 'traditional');
+		expect(traditional('吃饭')).toBe('吃飯');
+		expect(scriptVariant(traditional)).toBe('traditional');
+		expect(scriptVariant(await scriptConverter('zh', 'simplified'))).toBeUndefined();
+		expect(scriptVariant(await scriptConverter('ja', 'traditional'))).toBeUndefined();
 	});
 });

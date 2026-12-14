@@ -8,7 +8,7 @@
 	import type { Course } from '#lib/api/courses.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { formatPercent } from '#lib/i18n/format.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { CourseState } from '#lib/studycore/courseProgress.ts';
 	import { Button, ResultHead, Row, SectionHeading } from '#lib/ui/index.ts';
@@ -46,7 +46,8 @@
 		back,
 		onretry,
 		onstarthere,
-		heading = $bindable()
+		heading = $bindable(),
+		variant
 	}: {
 		kind: 'lesson' | 'test' | 'exam' | 'placement';
 		title: string;
@@ -67,11 +68,12 @@
 		onretry: () => void;
 		onstarthere: (section: string) => void;
 		heading?: HTMLElement | null;
+		variant?: ScriptVariant;
 	} = $props();
 
 	const roman = useRomanisation();
 	const language = $derived(course?.language ?? '');
-	const lang = $derived(studyLang(language) ?? language);
+	const lang = $derived(studyLang(language, { variant }) ?? language);
 	const percent = $derived(
 		summary.total > 0 ? formatPercent(summary.score / summary.total, { maximumFractionDigits: 0 }) : ''
 	);
@@ -151,7 +153,7 @@
 	{/if}
 
 	{#if review && course && state}
-		<TestReview {review} {course} {state} {info} {grammar} />
+		<TestReview {review} {course} {state} {info} {grammar} {variant} />
 	{/if}
 
 	{#if sections.length > 0}

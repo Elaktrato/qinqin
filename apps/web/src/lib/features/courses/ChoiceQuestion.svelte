@@ -3,7 +3,7 @@
 	// the word of, a word to hear, a word to give the reading of, or a sentence with a gap to fill) and its choices. The run (run.svelte.ts) holds the answer; this shows it.
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { ChoiceList } from '#lib/ui/index.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Question, WordInfo } from './flow';
@@ -15,7 +15,8 @@
 		deviceVoice,
 		chosen,
 		retry,
-		onchoose
+		onchoose,
+		variant
 	}: {
 		question: Question;
 		word: WordInfo | undefined;
@@ -24,10 +25,12 @@
 		chosen: string | null;
 		retry: boolean;
 		onchoose: (choice: string) => void;
+		/** The script the course text is shown in (its lang attribute). */
+		variant?: ScriptVariant;
 	} = $props();
 
 	const roman = useRomanisation();
-	const lang = $derived(studyLang(language) ?? language);
+	const lang = $derived(studyLang(language, { variant }) ?? language);
 	const answered = $derived(chosen !== null);
 	const reading = $derived(answered && word ? roman.text(word.reading, language) : '');
 	const ASK = {

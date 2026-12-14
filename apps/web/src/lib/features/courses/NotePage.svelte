@@ -8,7 +8,7 @@
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { CoursePage, CourseTitle } from '#lib/api/courses.ts';
-	import type { Convert } from './courseScript';
+	import { scriptVariant, type Convert } from './courseScript';
 	import { uiText } from './uiText';
 
 	let {
@@ -33,7 +33,10 @@
 
 	const roman = useRomanisation();
 	const ui = getLanguage();
-	const lang = $derived(studyLang(language) ?? language);
+	// Examples in the learner's script carry its tag; a page that compares the scripts keeps the simplified one.
+	const lang = $derived(
+		studyLang(language, { variant: page.asWritten ? undefined : scriptVariant(convert) }) ?? language
+	);
 	const shown = (text: string) => (page.asWritten ? text : convert(text));
 	// The body in the learner's script unless the page compares the scripts (Japanese text stays as written).
 	const paragraphs = $derived(
