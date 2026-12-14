@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #381 — dictionary scope and correction labels in the lookup popup (contract 173)
+
+- **`GET /api/lookup`** (`dictionary/lookup.json`): a sense may carry `scope` (`group` or `personal`, absent for a
+  server dictionary) and `corrected` (`server` or `group`, when an approved correction changed or added it), as the
+  entry answer's sense groups already do. The popup labels both.
+- **`POST /api/segment`** with `readings: true`: a match's reading follows an approved reading correction the caller
+  sees, under the caller's own overlay (`corrections/README.md`).
+
 ## #380 — maintenance mode around an update (contract 172)
 
 - **An update attempt** (`updates/apply.json`, `GET` and `POST /api/admin/update/apply`) gains `maintenance`: `""` (the

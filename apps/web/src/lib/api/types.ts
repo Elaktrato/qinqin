@@ -412,6 +412,10 @@ export interface LookupResult {
 		xrefs: string[];
 		/** A Yomitan sense's rich column (docs/contracts/yomitan/); absent for other senses. */
 		rich?: unknown;
+		/** A group or personal dictionary's sense (#318, #381); absent for a server dictionary. */
+		scope?: 'group' | 'personal';
+		/** An approved dictionary correction changed or added this sense (#333, #381); absent otherwise. */
+		corrected?: 'server' | 'group';
 	}[];
 	pri: number;
 	/** The entry's lowest level in each installed levels scheme, scheme order. */

@@ -172,6 +172,31 @@ describe('shownSenses', () => {
 		expect(shownSenses(r)).toHaveLength(1);
 	});
 
+	it('labels a personal or group dictionary once and each corrected sense (#381)', () => {
+		const r = result({
+			senses: [
+				sense({ glosses: ['to do'], corrected: 'server' }),
+				sense({ glosses: ['to make'] }),
+				sense({ dictionaryId: 2, dictionaryName: 'Mine', glosses: ['to act'], scope: 'personal' }),
+				sense({
+					dictionaryId: 2,
+					dictionaryName: 'Mine',
+					glosses: ['to try'],
+					scope: 'personal',
+					corrected: 'group'
+				})
+			]
+		});
+		const shown = shownSenses(r);
+		expect(shown.map((s) => s.scopeKey)).toEqual([null, null, 'entry.page.scopePersonal', null]);
+		expect(shown.map((s) => s.correctedKey)).toEqual([
+			'entry.corrections.server',
+			null,
+			null,
+			'entry.corrections.correctedGroup'
+		]);
+	});
+
 	it('orders by the sense display rule: slang and vulgar units last, folded and marked (#345)', () => {
 		const r = result({
 			senses: [

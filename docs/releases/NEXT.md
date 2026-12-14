@@ -12,6 +12,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The lookup popup says where a meaning comes from (#381).** Meanings from a group or personal dictionary are
+  labelled "Group dictionary" or "Personal dictionary", and a meaning an approved correction changed says "Corrected
+  on this server" or "Corrected in your group", as on the word's page. Furigana in the reader follow an approved
+  reading correction too.
 - **Updates switch maintenance mode on and off by themselves (#380).** Pressing Update now puts the server into
   maintenance before the restart, so learners do not write while it is updated, and the new version ends it once it
   runs. A failed update leaves maintenance on, with a notice on the update page, until an administrator has checked

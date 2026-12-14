@@ -103,6 +103,10 @@ rule, `senses/`: a surname, variant, "used in", abbreviation or archaic line) co
 reading tag counts for every reading, ties go to the earlier reading; else the lookup's reading. 那 is nà (nā and nuó
 are surnames, nǎ a variant), 打 dǎ (not the loanword dá), 看 kàn. Clients show `reading` as sent.
 
+Then the layers, in the entry page's order: an approved reading correction the caller sees (`corrections/`, #381) and
+the caller's own overlay each replace the reading by one of their readings: the same one when it is still listed,
+else the first of the same type (any type when none has it).
+
 Chinese examples (`zh-cases.json`, HSK on the shipped data in `real_zh_test.go`): 那是我的书 is 那｜是｜我｜的*｜书
 (greedy: 那是 nà shi); 他看着我 is 他｜看 kàn｜着* zhe｜我 (greedy: kān, zhāo); 我有时间 is 我｜有｜时间 (greedy:
 有时｜间; 间 is listed only through 时间); 我在教室 is 我｜在｜教室 (greedy: 在教｜室); 他学得很好 is 他｜学｜得*｜很｜好
