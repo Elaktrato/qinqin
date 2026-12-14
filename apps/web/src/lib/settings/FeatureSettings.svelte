@@ -22,6 +22,15 @@
 	let saving = $state<string | null>(null);
 	let saved = $state<string | null>(null);
 	let error = $state('');
+	// Another workspace chosen in the shell: what was said about the last one no longer applies.
+	let shownFor: number | null = null;
+	$effect(() => {
+		const id = workspace?.id ?? null;
+		if (id === shownFor) return;
+		shownFor = id;
+		saved = null;
+		error = '';
+	});
 
 	async function toggle(id: string, event: Event): Promise<void> {
 		const box = event.currentTarget as HTMLInputElement;
@@ -78,6 +87,7 @@
 			<li class="feature">
 				<label class="inline">
 					<input
+						aria-describedby={feature.own ? `feature-own-${feature.id}` : undefined}
 						type="checkbox"
 						checked={feature.enabled}
 						disabled={saving === feature.id}
@@ -85,7 +95,9 @@
 					/>
 					<span class="title">{feature.title}</span>
 				</label>
-				{#if feature.own}<span class="own">{t('settings.features.own')}</span>{/if}
+				{#if feature.own}<span class="own" id="feature-own-{feature.id}">
+						{t('settings.features.own')}
+					</span>{/if}
 				{#if saved === feature.id}<span class="saved">{t('settings.features.saved')}</span>{/if}
 			</li>
 		{/each}

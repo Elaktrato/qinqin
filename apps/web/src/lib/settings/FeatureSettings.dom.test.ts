@@ -148,6 +148,25 @@ describe('Settings -> Features in a workspace', () => {
 		expect(screen.queryByText('Only in this workspace')).toBeNull();
 	});
 
+	it("marks a stored switch even when it matches the account's, and describes the checkbox with it", () => {
+		ws = { ...ws, settings: { features: { journal: false, reader: false } } };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		render(FeatureSettings, { context: ctx.context });
+		expect(screen.getAllByText('Only in this workspace')).toHaveLength(2);
+		const reader = screen.getByRole('checkbox', { name: /Reader/ });
+		expect(reader.getAttribute('aria-describedby')).toBe('feature-own-reader');
+		expect(screen.getByRole('checkbox', { name: /Decks/ }).getAttribute('aria-describedby')).toBeNull();
+	});
+
+	it('another workspace clears what was said about the last one', async () => {
+		render(FeatureSettings, { context: ctx.context });
+		await fireEvent.click(screen.getByRole('checkbox', { name: /Decks/ }));
+		await screen.findByText('Saved');
+		const other: Workspace = { id: 8, language: 'ja', name: '', settings: {}, updatedAt: '' };
+		updateWorkspaces(ctx.session.workspaces, (st) => ({ list: [...st.list, other], current: other }));
+		await waitFor(() => expect(screen.queryByText('Saved')).toBeNull());
+	});
+
 	it('All workspaces switches the account', async () => {
 		render(FeatureSettings, { context: ctx.context });
 		await fireEvent.click(screen.getByRole('radio', { name: 'All workspaces' }));

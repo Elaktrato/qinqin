@@ -12,7 +12,7 @@ export interface FeatureSwitch {
 	id: string;
 	title: string;
 	enabled: boolean;
-	/** The workspace sets its own switch, unlike the account's (only in the workspace scope). */
+	/** The workspace stores its own switch, so it does not follow the account's (only in the workspace scope). */
 	own: boolean;
 }
 
@@ -30,8 +30,8 @@ export function featureSwitches(
 	const own = scope === 'workspace' ? workspaceFeatures(settings) : {};
 	return coreFeatures.map((f) => {
 		const account = featureEnabled(f.id, states);
-		const enabled = typeof own[f.id] === 'boolean' ? own[f.id] : account;
-		return { id: f.id, title: f.title, enabled, own: enabled !== account };
+		const set = typeof own[f.id] === 'boolean';
+		return { id: f.id, title: f.title, enabled: set ? own[f.id] : account, own: set };
 	});
 }
 
