@@ -225,7 +225,7 @@ func (s *adminAPI) handleGetUpdateApply(w http.ResponseWriter, r *http.Request) 
 func (s *adminAPI) applyAnswer(r *http.Request) (applyView, error) {
 	ctx := r.Context()
 	now := s.now()
-	if err := update.SettleAttempts(ctx, s.db, s.buildVersion(), now); err != nil {
+	if err := s.settleUpdates(ctx, now); err != nil {
 		return applyView{}, err
 	}
 	cfg := s.providerConfig()
@@ -305,7 +305,7 @@ func (s *adminAPI) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	now := s.now()
-	if err := update.SettleAttempts(ctx, s.db, s.buildVersion(), now); err != nil {
+	if err := s.settleUpdates(ctx, now); err != nil {
 		writeInternal(w, r)
 		return
 	}
@@ -375,7 +375,40 @@ func (s *adminAPI) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	// #380: learners stop writing before the restart. A failure to switch
+	// maintenance on is logged; the update the administrator asked for goes
+	// on.
+	if err := update.StartMaintenance(ctx, s.db, s.maint.sw, admin.ID, a, now); err != nil {
+		log.Printf("update: switch maintenance on for attempt %d: %v", a.ID, err)
+	}
+	s.drainWrites(ctx)
 	s.sendToProvider(w, r, admin, a, target.Version, release)
+}
+
+// writeDrainLimit is how long an update waits for the writes in flight to
+// finish once maintenance is on, before it asks the provider anyway.
+var writeDrainLimit = 15 * time.Second
+
+// drainWrites waits until no write is in flight (maintenance refuses new
+// ones), at most writeDrainLimit.
+func (s *adminAPI) drainWrites(ctx context.Context) {
+	deadline := time.Now().Add(writeDrainLimit)
+	for s.maint.inFlight.Load() > 0 && time.Now().Before(deadline) {
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(25 * time.Millisecond):
+		}
+	}
+}
+
+// settleUpdates settles the update log against the running version, then
+// the maintenance the settled updates switched on (#380).
+func (s *adminAPI) settleUpdates(ctx context.Context, now time.Time) error {
+	if err := update.SettleAttempts(ctx, s.db, s.buildVersion(), now); err != nil {
+		return err
+	}
+	return update.SettleMaintenance(ctx, s.db, s.maint.sw)
 }
 
 // markSent records that the provider accepted attempt id. A failure is
@@ -418,6 +451,10 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 			log.Printf("update: record the provider's refusal of attempt %d: %v", a.ID, mErr)
 		}
 		log.Printf("update: the %s provider refused attempt %d: %s", s.providerConfig().Kind, a.ID, kind)
+		// Nothing was updated: the maintenance this update switched on ends.
+		if mErr := update.SettleMaintenance(dbctx, s.db, s.maint.sw); mErr != nil {
+			log.Printf("update: end maintenance after the refusal of attempt %d: %v", a.ID, mErr)
+		}
 	})
 	timer := time.NewTimer(providerAnswerWait)
 	defer timer.Stop()

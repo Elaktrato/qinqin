@@ -12,6 +12,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Updates switch maintenance mode on and off by themselves (#380).** Pressing Update now puts the server into
+  maintenance before the restart, so learners do not write while it is updated, and the new version ends it once it
+  runs. A failed update leaves maintenance on, with a notice on the update page, until an administrator has checked
+  the server. Maintenance you switched on yourself stays as you set it.
 - **Better short meanings on Japanese cards (#383).** The short English meanings shown first on Japanese cards and in
   the lookup popup (Waller's, via OpenJLPT) were reviewed: about a hundred that were wrong or misleading now say what
   the word means (掛ける was only "to call by phone", カンニング "cunning", 混ぜる "to be mixed", 書留 "writing down"),

@@ -1,0 +1,112 @@
+package update
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"fmt"
+	"time"
+
+	"qinqin/internal/maintenance"
+)
+
+// Maintenance around an update (#380): the apply switches maintenance on
+// before it asks the provider, and the settle switches it off again once the
+// new version runs, or keeps it on when the update failed.
+
+// What an update did with maintenance (update_attempts.maintenance, an
+// attempt's maintenance field; docs/contracts/updates/apply.json).
+const (
+	MaintUntouched = ""      // it was already on (or forced): the administrator's own
+	MaintOn        = "on"    // switched on by this update, not settled yet
+	MaintEnded     = "ended" // switched off again: the new version runs, or the provider refused
+	MaintHeld      = "held"  // the update failed: maintenance stays on for an administrator
+)
+
+// UpdateActor is the actor of the maintenance changes an update makes.
+var UpdateActor = maintenance.Actor{Name: "update"}
+
+// StartMessage is the maintenance message while an update to target runs.
+func StartMessage(target string) string {
+	return fmt.Sprintf("Updating to version %s. Changes are paused for a few minutes.", target)
+}
+
+// HeldMessage is the maintenance message after an update failed.
+const HeldMessage = "An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance."
+
+// StartMaintenance switches maintenance on for attempt a, by the
+// administrator actorID, with an expected end of WaitLimit from now. When it
+// is already on (the administrator's own, or forced) it is left alone and
+// the update will not end it.
+func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, actorID int64, a Attempt, now time.Time) error {
+	st, err := sw.State(ctx)
+	if err != nil {
+		return err
+	}
+	if st.Active {
+		return nil
+	}
+	if _, err := sw.Set(ctx, maintenance.Actor{ID: actorID}, maintenance.Change{Active: true, Message: StartMessage(a.Target),
+		Until: now.Add(WaitLimit)}); err != nil {
+		return err
+	}
+	return markMaintenance(ctx, db, a.ID, MaintOn)
+}
+
+func markMaintenance(ctx context.Context, db *sql.DB, id int64, state string) error {
+	_, err := db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE id = ?`, state, id)
+	return err
+}
+
+// SettleMaintenance decides the maintenance of the settled attempts that
+// switched it on: a completed or refused update ends it, a failed one (timed
+// out, or an older version came up) keeps it on with HeldMessage and no
+// expected end. Maintenance an administrator already ended stays off.
+// Run it after SettleAttempts.
+func SettleMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch) error {
+	rows, err := db.QueryContext(ctx, `SELECT id, state FROM update_attempts WHERE maintenance = ? AND state NOT IN (?, ?) ORDER BY id`,
+		MaintOn, AttemptRequested, AttemptSent)
+	if err != nil {
+		return err
+	}
+	type settled struct {
+		id    int64
+		state string
+	}
+	var list []settled
+	for rows.Next() {
+		var s settled
+		if err := rows.Scan(&s.id, &s.state); err != nil {
+			rows.Close()
+			return err
+		}
+		list = append(list, s)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	for _, s := range list {
+		st, err := sw.State(ctx)
+		if err != nil {
+			return err
+		}
+		next := MaintEnded
+		switch {
+		case !st.Active:
+		case s.state == AttemptCompleted || s.state == AttemptRejected:
+			if _, err := sw.Set(ctx, UpdateActor, maintenance.Change{}); err != nil && !errors.Is(err, maintenance.ErrForced) {
+				return err
+			}
+		default:
+			next = MaintHeld
+			if _, err := sw.Set(ctx, UpdateActor, maintenance.Change{Active: true, Message: HeldMessage}); err != nil {
+				return err
+			}
+		}
+		if err := markMaintenance(ctx, db, s.id, next); err != nil {
+			return err
+		}
+	}
+	return nil
+}

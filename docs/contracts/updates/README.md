@@ -3,7 +3,7 @@
 Plan: `docs/superpowers/plans/2026-12-01-153-155-updates.md`. The release check itself (installed version, the
 newest release, its notes) is [`version/`](../version/README.md) (#154).
 
-Fixture: `apply.json` — the provider kinds, problems, blocked reasons, failure kinds, attempt states, image
+Fixture: `apply.json` — the provider kinds, problems, blocked reasons, failure kinds, attempt states, what an attempt did with maintenance mode (#380), image
 pinning, the image parse, the host agent's tag, the limits, the answer of `GET /api/admin/update/apply`, the 202 of
 the apply, and the host agent's files (Go: `update/contract_test.go`, `api/handlers_update_apply_test.go`; web:
 `lib/admin/updateApplyView.test.ts`).
@@ -87,6 +87,16 @@ provider is called. An answer within 10 seconds decides: 2xx → `sent`, 202 `{a
 `{reason}`). No answer within 10 seconds counts as `sent` (Watchtower answers after its pull); a later refusal is
 still recorded, unless this server is shutting down meanwhile (the update itself stops it).
 
+**Maintenance (#380).** Right after the attempt is logged, maintenance mode goes on (`maintenance_started` by the
+administrator) with the message `Updating to version <target>. Changes are paused for a few minutes.` and an
+expected end `waitSeconds` ahead, and the apply waits up to 15 seconds for the writes in flight before it calls the
+provider. The attempt's `maintenance` is then `on`. Maintenance that was already on (the administrator's, or forced
+by `QINQIN_MAINTENANCE`) is left alone: `maintenance` stays `""`. Once the attempt settles, maintenance the update
+switched on ends (`maintenance_ended` by `update`; `maintenance: "ended"`) when the attempt is `completed` (the new
+version settles it as it starts) or `rejected`; when it is `timed_out` or `older` it stays on with the message `An
+update did not finish. …` and no expected end (`maintenance: "held"`) until an administrator ends it. Maintenance an
+administrator already ended stays off (`ended`).
+
 ### After the 202
 
 The client polls `GET /api/version` (public) for up to `waitSeconds`; once a different version answers it reloads
@@ -112,7 +122,7 @@ server has no seed roots.
 
 ## The attempt log
 
-Table `update_attempts` (migration 072): `apply.json` `answer.attempts` shows a row as an administrator sees it.
+Table `update_attempts` (migrations 072, 125): `apply.json` `answer.attempts` shows a row as an administrator sees it.
 `actor` is the username, `""` once that administrator was deleted. The newest 50 rows are kept. Not in a personal
 export; kept on a personal restore; in a server backup with the database. No URL, token or other secret is stored.
 

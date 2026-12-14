@@ -53,6 +53,7 @@ type Attempt struct {
 	Error         string  `json:"error,omitempty"`
 	FinishedAt    *string `json:"finishedAt"`
 	ResultVersion string  `json:"resultVersion,omitempty"`
+	Maintenance   string  `json:"maintenance"` // Maint*: what this update did with maintenance (#380)
 
 	nonce string
 }
@@ -221,14 +222,14 @@ func RunningAttempt(ctx context.Context, db *sql.DB, now time.Time) (*Attempt, e
 }
 
 const attemptColumns = `a.id, a.requested_at, COALESCE(u.username, ''), a.provider, a.from_version, a.target_version, a.image,
-	a.backup_at, a.backup_skipped, a.state, a.error, a.finished_at, a.result_version, a.nonce`
+	a.backup_at, a.backup_skipped, a.state, a.error, a.finished_at, a.result_version, a.nonce, a.maintenance`
 
 func scanAttempt(sc interface{ Scan(...any) error }) (Attempt, error) {
 	var a Attempt
 	var backup, finished sql.NullString
 	var skipped int
 	if err := sc.Scan(&a.ID, &a.RequestedAt, &a.Actor, &a.Provider, &a.From, &a.Target, &a.Image, &backup, &skipped, &a.State, &a.Error,
-		&finished, &a.ResultVersion, &a.nonce); err != nil {
+		&finished, &a.ResultVersion, &a.nonce, &a.Maintenance); err != nil {
 		return Attempt{}, err
 	}
 	if backup.Valid {

@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #380 — maintenance mode around an update (contract 172)
+
+- **An update attempt** (`updates/apply.json`, `GET` and `POST /api/admin/update/apply`) gains `maintenance`: `""` (the
+  update left maintenance alone: it was already on), `on` (the update switched it on and has not settled), `ended`
+  (switched off again: the new version runs, or the provider refused) or `held` (the update failed and maintenance
+  stays on until an administrator ends it). The fixture lists them as `maintenance`.
+- While an update switched it on, `GET /api/maintenance` answers `active: true` with the update's message, and writes
+  answer 503 `maintenance` as for any maintenance.
+
 ## #424 — confirming changes with an emailed code (contract 171)
 
 - **`POST /api/account/confirm/code`** (new, user session, no token): for an account whose sign-in asks for an emailed

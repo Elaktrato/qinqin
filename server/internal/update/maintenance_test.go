@@ -1,0 +1,123 @@
+package update
+
+import (
+	"context"
+	"testing"
+	"time"
+
+	"qinqin/internal/dbtest"
+	"qinqin/internal/maintenance"
+)
+
+// #380: an update switches maintenance on, and its settle ends it, keeps it
+// (failed update) or leaves an administrator's own maintenance alone.
+func TestUpdateMaintenanceLifecycle(t *testing.T) {
+	ctx := context.Background()
+	for _, c := range []struct {
+		name      string
+		already   bool   // the administrator had switched it on
+		running   string // the version that runs at the settle
+		at        time.Time
+		wantState string
+		wantMaint string
+		wantOn    bool
+		wantMsg   string
+	}{
+		{"completed", false, "0.10.0", t0.Add(time.Minute), AttemptCompleted, MaintEnded, false, ""},
+		{"timed out", false, "0.9.0", t0.Add(WaitLimit + time.Minute), AttemptTimedOut, MaintHeld, true, HeldMessage},
+		{"older came up", false, "0.8.0", t0.Add(time.Minute), AttemptOlder, MaintHeld, true, HeldMessage},
+		{"still running", false, "0.9.0", t0.Add(time.Minute), AttemptRequested, MaintOn, true, StartMessage("0.10.0")},
+		{"administrator's own", true, "0.10.0", t0.Add(time.Minute), AttemptCompleted, MaintUntouched, true, "mine"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			db := dbtest.Open(t)
+			now := t0
+			sw := &maintenance.Switch{DB: db, Now: func() time.Time { return now }}
+			if c.already {
+				if _, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{Active: true, Message: "mine"}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			a, err := RecordAttempt(ctx, db, newAttempt(0))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := StartMaintenance(ctx, db, sw, 0, a, t0); err != nil {
+				t.Fatal(err)
+			}
+			st, _ := sw.State(ctx)
+			if !st.Active || (!c.already && (st.Message != StartMessage("0.10.0") || !st.Until.Equal(t0.Add(WaitLimit)))) {
+				t.Fatalf("after start: %+v", st)
+			}
+			now = c.at
+			if err := SettleAttempts(ctx, db, c.running, c.at); err != nil {
+				t.Fatal(err)
+			}
+			if err := SettleMaintenance(ctx, db, sw); err != nil {
+				t.Fatal(err)
+			}
+			got, err := getAttempt(ctx, db, a.ID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			st, _ = sw.State(ctx)
+			if got.State != c.wantState || got.Maintenance != c.wantMaint || st.Active != c.wantOn || st.Message != c.wantMsg {
+				t.Errorf("attempt %s/%q, maintenance %+v", got.State, got.Maintenance, st)
+			}
+			if c.wantMaint == MaintHeld && !st.Until.IsZero() {
+				t.Errorf("a held maintenance has an expected end: %v", st.Until)
+			}
+			// A second settle changes nothing.
+			if err := SettleMaintenance(ctx, db, sw); err != nil {
+				t.Fatal(err)
+			}
+			if again, _ := sw.State(ctx); again.Active != st.Active || again.Message != st.Message {
+				t.Errorf("second settle: %+v", again)
+			}
+		})
+	}
+}
+
+// A refused update ends the maintenance it switched on; one the
+// administrator ended meanwhile stays off.
+func TestUpdateMaintenanceRefusedOrEndedByHand(t *testing.T) {
+	ctx := context.Background()
+	db := dbtest.Open(t)
+	sw := &maintenance.Switch{DB: db, Now: func() time.Time { return t0 }}
+	a, _ := RecordAttempt(ctx, db, newAttempt(0))
+	if err := StartMaintenance(ctx, db, sw, 0, a, t0); err != nil {
+		t.Fatal(err)
+	}
+	if err := MarkRejected(ctx, db, a.ID, FailUnauthorized, t0); err != nil {
+		t.Fatal(err)
+	}
+	if err := SettleMaintenance(ctx, db, sw); err != nil {
+		t.Fatal(err)
+	}
+	if st, _ := sw.State(ctx); st.Active {
+		t.Errorf("still on after a refusal: %+v", st)
+	}
+	var actor string
+	db.QueryRow(`SELECT actor_name FROM auth_audit WHERE action = 'maintenance_ended'`).Scan(&actor)
+	if actor != "update" {
+		t.Errorf("maintenance_ended actor %q", actor)
+	}
+
+	b, _ := RecordAttempt(ctx, db, newAttempt(0))
+	if err := StartMaintenance(ctx, db, sw, 0, b, t0); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := SettleAttempts(ctx, db, "0.9.0", t0.Add(WaitLimit+time.Minute)); err != nil {
+		t.Fatal(err)
+	}
+	if err := SettleMaintenance(ctx, db, sw); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := getAttempt(ctx, db, b.ID)
+	if st, _ := sw.State(ctx); st.Active || got.Maintenance != MaintEnded {
+		t.Errorf("ended by hand: %+v, attempt %q", st, got.Maintenance)
+	}
+}
