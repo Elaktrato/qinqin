@@ -1,11 +1,13 @@
 // One open course for a page (#222): the workspace's installed courses, the chosen (or named) course and the
 // learner's path state, shown from what is held at once and refreshed behind (#290, Rulings 6–8). The roadmap and the
 // player create one for their lifetime (record 0009); an answer that lands after the session ended changes nothing.
-// `course` is the course as this device shows it (shown.ts, #488): with no voice its listening lessons are left out.
+// `course` is the course as this device shows it (shown.ts, #488): with no voice its listening lessons are left out,
+// and so are the units for a reading notation the learner does not see.
 
 import type { Course, CourseInfo, CourseLesson } from '#lib/api/courses.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 import type { CourseState } from '#lib/studycore/courseProgress.ts';
+import { readRomanisation } from '#lib/languages/romanisation.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
 import { chosenCourse, heldCourse, heldCourseList, refreshCourse, refreshCourseList } from './courseData';
@@ -109,7 +111,10 @@ export class CourseView {
 			this.voice ?? courseVoice(this.#session, filled.language).catch(() => false)
 		]);
 		if (!this.#alive()) return;
-		const course = shownCourse(filled, voice);
+		// The learner's reading notation as it is now (a choice lesson may just have set it).
+		const current = this.#session.workspaces.current;
+		const prefs = readRomanisation(current?.id === this.#workspace.id ? current.settings : null);
+		const course = shownCourse(filled, voice, prefs);
 		this.#filled = filled;
 		this.voice = voice;
 		this.listeningHidden = hidesListening(filled, voice);

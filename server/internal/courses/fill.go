@@ -30,6 +30,8 @@ const (
 	KindListening = "listening"
 	KindSpeaking  = "speaking"
 	KindReading   = "reading"
+	KindNote      = "note"
+	KindBuild     = "build"
 )
 
 // Unplaced reasons.
@@ -119,6 +121,7 @@ type FilledUnit struct {
 	Text       *Text        `json:"text"`
 	Focus      *string      `json:"focus"`
 	Test       bool         `json:"test"`
+	For        *string      `json:"for"`
 	Words      []UnitWord   `json:"words"`
 	Lessons    []LessonSpec `json:"lessons"`
 }
@@ -140,6 +143,39 @@ type LessonSpec struct {
 	Scripts    []string
 	Point      string
 	Available  bool
+	Note       *FilledNote
+	Build      []FilledBuild
+}
+
+// FilledNote is a note lesson's content as served: the note with each example's bopomofo worked out.
+type FilledNote struct {
+	Title  Title        `json:"title"`
+	Choice *string      `json:"choice"`
+	Pages  []FilledPage `json:"pages"`
+	Checks []Check      `json:"checks"`
+}
+
+// FilledPage is a page as served.
+type FilledPage struct {
+	Body      Title           `json:"body"`
+	Examples  []FilledExample `json:"examples"`
+	AsWritten bool            `json:"asWritten"`
+}
+
+// FilledExample is an example as served: Bopomofo is the reading in bopomofo (Chinese; else empty).
+type FilledExample struct {
+	Text        string `json:"text"`
+	Reading     string `json:"reading"`
+	Bopomofo    string `json:"bopomofo"`
+	Translation Title  `json:"translation"`
+}
+
+// FilledBuild is a sentence to build as served.
+type FilledBuild struct {
+	Tiles       []string `json:"tiles"`
+	Reading     string   `json:"reading"`
+	Bopomofo    string   `json:"bopomofo"`
+	Translation Title    `json:"translation"`
 }
 
 // MarshalJSON writes {id, kind} and the kind's own members, in this order.
@@ -165,6 +201,29 @@ func (l LessonSpec) MarshalJSON() ([]byte, error) {
 			Point     string `json:"point"`
 			Available bool   `json:"available"`
 		}{l.ID, l.Kind, l.Point, l.Available})
+	case KindNote:
+		n := l.Note
+		if n == nil {
+			n = &FilledNote{}
+		}
+		return json.Marshal(struct {
+			ID     string       `json:"id"`
+			Kind   string       `json:"kind"`
+			Title  Title        `json:"title"`
+			Choice *string      `json:"choice"`
+			Pages  []FilledPage `json:"pages"`
+			Checks []Check      `json:"checks"`
+		}{l.ID, l.Kind, n.Title, n.Choice, n.Pages, n.Checks})
+	case KindBuild:
+		items := l.Build
+		if items == nil {
+			items = []FilledBuild{}
+		}
+		return json.Marshal(struct {
+			ID    string        `json:"id"`
+			Kind  string        `json:"kind"`
+			Items []FilledBuild `json:"items"`
+		}{l.ID, l.Kind, items})
 	}
 	return json.Marshal(struct {
 		ID   string `json:"id"`
@@ -239,7 +298,7 @@ func Fill(c *Course, in Input) Filled {
 				uw = words[i]
 			}
 			f.Counts.Placed += len(uw)
-			fu := fillUnit(u, uw, in.Grammar)
+			fu := fillUnit(u, uw, in.Grammar, c.Language)
 			if len(fu.Lessons) == 0 && !fu.Test {
 				continue // nothing to do in it: not served (#488)
 			}
@@ -454,7 +513,7 @@ func orEmpty(l []string) []string {
 }
 
 // fillUnit builds a unit's words and lessons in path order (README "Lessons").
-func fillUnit(u Unit, words []candidate, grammar map[string]bool) FilledUnit {
+func fillUnit(u Unit, words []candidate, grammar map[string]bool, language string) FilledUnit {
 	fu := FilledUnit{ID: u.ID, Title: u.Title, Topics: orEmpty(u.Topics), Grammar: orEmpty(u.Grammar),
 		Characters: orEmpty(u.Characters), Scripts: orEmpty(u.Scripts), Text: u.Text, Test: u.HasTest(),
 		Words: []UnitWord{}, Lessons: []LessonSpec{}}
@@ -462,14 +521,27 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool) FilledUnit {
 		focus := u.Focus
 		fu.Focus = &focus
 	}
+	if u.For != "" {
+		f := u.For
+		fu.For = &f
+	}
 	keys := make([]string, 0, len(words))
 	for _, w := range words {
 		fu.Words = append(fu.Words, UnitWord{ListWord: w.w, Rank: w.rank, Topics: w.topics})
 		keys = append(keys, w.w.Key)
 	}
+	notes := func(after string) {
+		for _, n := range u.Notes {
+			if n.After == after {
+				fu.Lessons = append(fu.Lessons, noteLesson(n, language))
+			}
+		}
+	}
+	notes("")
 	if len(u.Characters) > 0 || len(u.Scripts) > 0 {
 		fu.Lessons = append(fu.Lessons, LessonSpec{ID: "script", Kind: KindScript, Characters: orEmpty(u.Characters), Scripts: orEmpty(u.Scripts)})
 	}
+	notes(KindScript)
 	grammarLesson := func(point string) LessonSpec {
 		return LessonSpec{ID: "grammar-" + grammarLessonID(point), Kind: KindGrammar, Point: point, Available: grammar[point]}
 	}
@@ -488,6 +560,13 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool) FilledUnit {
 			}
 		}
 	}
+	if len(u.Build) > 0 {
+		items := make([]FilledBuild, len(u.Build))
+		for i, b := range u.Build {
+			items[i] = FilledBuild{Tiles: slices.Clone(b.Tiles), Reading: b.Reading, Bopomofo: bopomofoOf(b.Reading, language), Translation: b.Translation}
+		}
+		fu.Lessons = append(fu.Lessons, LessonSpec{ID: KindBuild, Kind: KindBuild, Build: items})
+	}
 	if len(words) > 0 {
 		fu.Lessons = append(fu.Lessons, LessonSpec{ID: "practice", Kind: KindPractice})
 	}
@@ -499,4 +578,22 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool) FilledUnit {
 		fu.Lessons = append(fu.Lessons, LessonSpec{ID: "reading", Kind: KindReading})
 	}
 	return fu
+}
+
+// noteLesson is a note as its lesson, note-<id>, with each example's bopomofo.
+func noteLesson(n Note, language string) LessonSpec {
+	fn := &FilledNote{Title: n.Title, Pages: make([]FilledPage, len(n.Pages)), Checks: []Check{}}
+	if n.Choice != "" {
+		c := n.Choice
+		fn.Choice = &c
+	}
+	for i, p := range n.Pages {
+		fp := FilledPage{Body: p.Body, Examples: make([]FilledExample, len(p.Examples)), AsWritten: p.AsWritten}
+		for j, e := range p.Examples {
+			fp.Examples[j] = FilledExample{Text: e.Text, Reading: e.Reading, Bopomofo: bopomofoOf(e.Reading, language), Translation: e.Translation}
+		}
+		fn.Pages[i] = fp
+	}
+	fn.Checks = append(fn.Checks, n.Checks...)
+	return LessonSpec{ID: "note-" + n.ID, Kind: KindNote, Note: fn}
 }

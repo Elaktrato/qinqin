@@ -36,6 +36,7 @@
 	import LeechSettings from '#lib/settings/LeechSettings.svelte';
 	import NotificationSettings from '#lib/settings/NotificationSettings.svelte';
 	import RomanisationSettings from '#lib/settings/RomanisationSettings.svelte';
+	import ScriptSettings from '#lib/settings/ScriptSettings.svelte';
 	import SettingsAbout from '#lib/settings/SettingsAbout.svelte';
 	import SettingsList from '#lib/settings/SettingsList.svelte';
 	import ShortcutSettings from '#lib/settings/ShortcutSettings.svelte';
@@ -149,6 +150,7 @@
 						<ConjugationSettings />
 						<StarterSettings />
 					{:else if screen === 'display'}
+						<ScriptSettings />
 						<RomanisationSettings />
 						<ToneSettings />
 						<Section>

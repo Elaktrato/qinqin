@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Chinese beginner course — notes, set-up choices, sentences to build (contract 172)
+
+- **`courses/pack.json`, `courses/fill.json`**: a unit may hold `notes` (explanation lessons: pages with examples,
+  quick checks, an optional set-up `choice` of `script` or `reading`, placed first or `after: "script"`), `build`
+  (sentences to put together from tiles) and `for` (`pinyin` or `bopomofo`: shown only to learners who see that
+  notation; `for` and `choice` are for a Chinese course only, a note id is at most 59 bytes). The fill serves them as lessons `note-<id>` (kind `note`) and `build` (kind `build`), each example and
+  sentence with its `bopomofo` worked out from its pinyin (a neutral-tone syllable with ˙ before it), and every filled unit gains `for` (null when absent). A
+  client skips the kinds it does not know, as before.
+- **`settings/workspace-settings.json`**: a new key `script`, `"simplified"` (the default) or `"traditional"`: the
+  Chinese characters the course shows.
+- **`languages/profiles.json`**: Chinese gains the writing system `bopomofo` (the Scripts trainer).
+
 ## Feature switches per workspace (contract 171)
 
 - **New workspace-settings key `features`** (`settings/README.md`, `settings/workspace-settings.json`): core feature id

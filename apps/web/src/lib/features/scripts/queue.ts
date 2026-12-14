@@ -153,7 +153,7 @@ export function wordQuestion(system: ScriptSystem, word: ScriptWord, rng: Rng): 
 		system: system.id,
 		itemId: wordId(system, word),
 		prompt: word.text,
-		speak: word.text,
+		speak: word.sound,
 		options: shuffle([word.roman, ...options], rng),
 		answer: word.roman,
 		accepts: [word.roman],

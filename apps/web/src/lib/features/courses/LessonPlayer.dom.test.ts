@@ -19,6 +19,10 @@ vi.mock('./cards', async (importOriginal) => ({
 	]),
 	recordFirstReviews: vi.fn(async () => undefined)
 }));
+vi.mock('./courseScript', async (importOriginal) => {
+	const real = await importOriginal<typeof import('./courseScript')>();
+	return { ...real, scriptConverter: vi.fn(real.scriptConverter) };
+});
 vi.mock('./lessonData', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./lessonData')>()),
 	loadWordInfo: vi.fn(),
@@ -33,6 +37,7 @@ import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { history } from '#lib/testing/study.ts';
 import { addCourseCards, recordFirstReviews } from './cards';
+import { scriptConverter } from './courseScript';
 import { loadGrammarItems, loadWordInfo } from './lessonData';
 import LessonPlayer from './LessonPlayer.svelte';
 import { testCourse } from './testing/course';
@@ -58,6 +63,45 @@ const READING: Record<string, string> = {
 	银行: 'yín háng',
 	中国: 'zhōng guó'
 };
+
+/** The start units done and the script lesson of hello finished: the word lessons are open. */
+const scriptDone = () =>
+	history({
+		courseEvents: [
+			{
+				id: 'a',
+				workspaceId: 7,
+				device: 'web',
+				ts: '2026-11-28T08:00:00Z',
+				type: 'course',
+				payload: {
+					kind: 'lesson-finished',
+					course: 'zh-test',
+					unit: 'sounds',
+					lesson: 'listening',
+					score: 0,
+					total: 0,
+					words: []
+				}
+			},
+			{
+				id: 'b',
+				workspaceId: 7,
+				device: 'web',
+				ts: '2026-11-28T08:01:00Z',
+				type: 'course',
+				payload: {
+					kind: 'lesson-finished',
+					course: 'zh-test',
+					unit: 'hello',
+					lesson: 'script',
+					score: 0,
+					total: 0,
+					words: []
+				}
+			}
+		]
+	});
 
 beforeEach(() => {
 	ctx = testContext();
@@ -129,44 +173,7 @@ const grammarItems = () =>
 
 describe('the lesson player (#222)', () => {
 	it('a word lesson of the current unit runs through and ends in a summary', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({
-				courseEvents: [
-					{
-						id: 'a',
-						workspaceId: 7,
-						device: 'web',
-						ts: '2026-11-28T08:00:00Z',
-						type: 'course',
-						payload: {
-							kind: 'lesson-finished',
-							course: 'zh-test',
-							unit: 'sounds',
-							lesson: 'listening',
-							score: 0,
-							total: 0,
-							words: []
-						}
-					},
-					{
-						id: 'b',
-						workspaceId: 7,
-						device: 'web',
-						ts: '2026-11-28T08:01:00Z',
-						type: 'course',
-						payload: {
-							kind: 'lesson-finished',
-							course: 'zh-test',
-							unit: 'hello',
-							lesson: 'script',
-							score: 0,
-							total: 0,
-							words: []
-						}
-					}
-				]
-			})
-		);
+		vi.mocked(loadStudyHistory).mockResolvedValue(scriptDone());
 		render(LessonPlayer, {
 			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
 			context: ctx.context
@@ -214,6 +221,24 @@ describe('the lesson player (#222)', () => {
 				[102, 3]
 			])
 		);
+	});
+
+	it('a learner of traditional characters sees them, but the cards keep the words as stored', async () => {
+		vi.mocked(scriptConverter).mockResolvedValueOnce((text: string) => text.replaceAll('谢', '謝'));
+		vi.mocked(loadStudyHistory).mockResolvedValue(scriptDone());
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
+			context: ctx.context
+		});
+		const learn = await screen.findByRole('region', { name: "You'll learn" });
+		expect(learn.textContent).toContain('謝謝');
+		await fireEvent.click(await screen.findByRole('button', { name: 'Start lesson' }));
+		await screen.findByLabelText('New word');
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await answerAll({ right: false }); // the prompts show 謝謝, which the helper's glosses do not know
+		await screen.findByRole('heading', { level: 1, name: 'Lesson done' });
+		expect(vi.mocked(addCourseCards).mock.calls[0][3].map((w) => w.form)).toEqual(['你好', '谢谢']);
 	});
 
 	it('a locked lesson says so and offers the way back', async () => {

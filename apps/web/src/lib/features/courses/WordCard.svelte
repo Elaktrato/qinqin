@@ -4,7 +4,7 @@
 	// device voice; a single character also shows its origin (#230), without links out of the lesson.
 	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { WordInfo } from './flow';
@@ -13,8 +13,9 @@
 		word,
 		language,
 		deviceVoice,
-		heading
-	}: { word: WordInfo; language: string; deviceVoice: boolean; heading: string } = $props();
+		heading,
+		variant
+	}: { word: WordInfo; language: string; deviceVoice: boolean; heading: string; variant?: ScriptVariant } = $props();
 
 	const roman = useRomanisation();
 	const reading = $derived(roman.text(word.reading, language));
@@ -24,7 +25,7 @@
 	<p class="kicker">{heading}</p>
 	<div class="card">
 		{#if reading}<p class="reading">{reading}</p>{/if}
-		<p class="form" lang={studyLang(language) ?? language}>{word.form}</p>
+		<p class="form" lang={studyLang(language, { variant }) ?? language}>{word.form}</p>
 		<p class="gloss">{word.gloss ?? t('courses.player.noGloss')}</p>
 		<PlayButton clips={[]} speakText={word.form} lang={language} {deviceVoice} label={word.form} />
 	</div>

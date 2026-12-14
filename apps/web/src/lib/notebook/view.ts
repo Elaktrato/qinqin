@@ -92,7 +92,16 @@ function lessonKind(id: string): Parameters<typeof lessonLabel>[0]['kind'] {
 	if (/^(words|catch-up)-\d+$/.test(id)) return 'words';
 	if (id.startsWith('grammar-')) return 'grammar';
 	if (id === 'script' || id === 'practice' || id === 'listening' || id === 'speaking' || id === 'reading') return id;
+	if (id === 'build') return 'build';
+	if (id.startsWith('note-')) return 'note';
 	return 'words';
+}
+
+/** The lesson as the course serves it (a note's own title), else its kind from the id. */
+function courseLesson(course: Course | undefined, unit: string, id: string): Parameters<typeof lessonLabel>[0] {
+	for (const s of course?.sections ?? [])
+		for (const u of s.units) if (u.id === unit) for (const l of u.lessons) if (l.id === id) return l;
+	return { id, kind: lessonKind(id) };
 }
 
 function unitTitle(course: Course | undefined, unit: string, language: string): string {
@@ -164,7 +173,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 					...common,
 					title: t('study.notebook.course.lesson', {
 						unit: unitTitle(course, ref.unit, ctx.language),
-						lesson: lessonLabel({ id: ref.lesson, kind: lessonKind(ref.lesson) })
+						lesson: lessonLabel(courseLesson(course, ref.unit, ref.lesson))
 					}),
 					...inCourse,
 					source,

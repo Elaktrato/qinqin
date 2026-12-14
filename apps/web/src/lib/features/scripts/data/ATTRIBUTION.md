@@ -1,6 +1,6 @@
 # Script data: attribution and licence
 
-Files: `kana.json` (hiragana and katakana), `hangul.json`, `cyrillic.json`.
+Files: `kana.json` (hiragana and katakana), `hangul.json`, `cyrillic.json`, `bopomofo.json`.
 
 **Licence: CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/), credit "qinqin contributors, CC BY 4.0 —
 https://github.com/Elaktrato/qinqin". The full legal code is `plugins/data/ja-lemma/LICENSE`; see `NOTICE` here.
@@ -14,13 +14,15 @@ All of it was written by the qinqin project; no third-party data file was downlo
 - **Charts** (the glyphs, their order, groups and romanisation): the kana of the standard gojūon, dakuten,
   handakuten and yōon tables in modified Hepburn; the 24 basic Hangul jamo plus the five tense consonants and
   eleven compound vowels in the Revised Romanization of Korean; the 33 letters of the Russian alphabet in a
-  plain Latin transliteration. These are facts about writing systems (the characters themselves are not
-  copyrightable); the selection and the notes are the project's own text.
+  plain Latin transliteration; the 37 bopomofo (zhuyin) symbols in their standard order with their Hanyu Pinyin
+  spelling (the character the voice says for each is its traditional name, 玻 for ㄅ …). These are facts about
+  writing systems (the characters themselves are not copyrightable); the selection and the notes are the project's own text.
 - **Katakana** is generated from the hiragana table by the Unicode offset (U+0060) and checked by a test.
 - **Example words** (20 to 30 per system) are common everyday words chosen by the project, with an English gloss.
   They are not copied from a dictionary or a word list.
 - **Keyboard keys**: the QWERTY key of each Hangul jamo on the Korean 2-set layout and of each Cyrillic letter on
-  the Russian ЙЦУКЕН layout. Layout facts, written down by the project.
+  the Russian ЙЦУКЕН layout, and of each bopomofo symbol on the standard (Dai-Chien) bopomofo layout. Layout facts,
+  written down by the project.
 - **Notes** (look-alike letters, italic and handwriting forms, soft and hard sign) are the project's own sentences.
 
 ## What is not here

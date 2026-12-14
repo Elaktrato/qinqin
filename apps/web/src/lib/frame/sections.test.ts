@@ -145,7 +145,7 @@ describe('frameSections', () => {
 		]);
 		expect(ids('ko')).toContain('scripts');
 		expect(ids('ru-RU')).toContain('scripts');
-		expect(ids('zh')).not.toContain('scripts');
+		expect(ids('zh')).toContain('scripts');
 		expect(ids('es')).not.toContain('scripts');
 		expect(ids(null)).not.toContain('scripts');
 		expect(frameSections(ready([...all.list, state('scripts', false)]), 'ja').map((s) => s.id)).not.toContain(

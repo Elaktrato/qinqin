@@ -2,8 +2,9 @@
 // the questions of its short check; how a finished run is scored and graded. The unit tests and section exams are
 // tests.ts (#224), built from the same questions. Pure and deterministic for a seed: the components only show the steps.
 
-import type { Course, CourseLesson, CourseUnit } from '#lib/api/courses.ts';
+import type { Course, CourseChoice, CourseLesson, CoursePage, CourseTitle, CourseUnit } from '#lib/api/courses.ts';
 import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
+import { uiText } from './uiText';
 
 /** A word as a lesson shows it: its course word plus the first gloss of its dictionary entry (null: not loaded). */
 export interface WordInfo {
@@ -14,7 +15,7 @@ export interface WordInfo {
 	gloss: string | null;
 }
 
-export type QuestionType = 'meaning' | 'form' | 'listen' | 'reading' | 'grammar' | 'text';
+export type QuestionType = 'meaning' | 'form' | 'listen' | 'reading' | 'grammar' | 'text' | 'check' | 'build';
 
 export interface Question {
 	id: string;
@@ -34,6 +35,12 @@ export interface Question {
 	point?: string;
 	/** The unit the question is about (tests, #224). */
 	unit?: string;
+	/** A note's check: a text the voice says instead of a shown prompt. */
+	say?: string;
+	/** A sentence to build: its tiles, shuffled (the answer is the tiles in order, joined by spaces). */
+	tiles?: string[];
+	/** A sentence to build: its reading and bopomofo, shown once answered. */
+	readings?: { reading: string; bopomofo: string };
 }
 
 export type Step =
@@ -43,6 +50,8 @@ export type Step =
 	| { kind: 'grammar'; point: string; available: boolean }
 	| { kind: 'reading' }
 	| { kind: 'say'; word: string }
+	| { kind: 'page'; title: CourseTitle; page: CoursePage; n: number; of: number }
+	| { kind: 'choose'; choice: CourseChoice }
 	| { kind: 'question'; question: Question };
 
 export interface LessonFlow {
@@ -66,6 +75,17 @@ export interface FlowInput {
 	seed: string;
 	/** The script lesson's characters, as dictionary entries where found. */
 	characters?: ReadonlyMap<string, WordInfo>;
+	/** The interface language: a note's checks and a sentence's translation are in it (default `en`). */
+	uiLanguage?: string;
+	/** The course's Chinese in the learner's script (a note's checks); default as written. */
+	convert?: (text: string) => string;
+}
+
+/** BUILD_JOIN joins a sentence's tiles into a build question's answer. */
+export const BUILD_JOIN = ' ';
+
+function inLanguage(title: CourseTitle, language: string): string {
+	return title[language] ?? title.en;
 }
 
 /** The most choices a question shows. */
@@ -197,6 +217,64 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 		}
 		case 'grammar':
 			return { ...none, steps: [{ kind: 'grammar', point: lesson.point, available: lesson.available }] };
+		case 'note': {
+			// The pages, the set-up choice, then the quick checks (in the learner's script; `say` is only spoken, as
+			// written); a check to hear needs a voice.
+			const ui = input.uiLanguage ?? 'en';
+			const convert = input.convert ?? ((text: string) => text);
+			const steps: Step[] = lesson.pages.map((page, i) => ({
+				kind: 'page',
+				title: lesson.title,
+				page,
+				n: i + 1,
+				of: lesson.pages.length
+			}));
+			if (lesson.choice !== null) steps.push({ kind: 'choose', choice: lesson.choice });
+			lesson.checks.forEach((c, i) => {
+				if (c.say !== undefined && !input.voice) return;
+				const answer = uiText(c.answer, ui, convert);
+				const wrong = [...new Set(c.wrong.map((w) => uiText(w, ui, convert)))].filter((w) => w !== answer);
+				const id = `check:${lesson.id}:${i}`;
+				steps.push({
+					kind: 'question',
+					question: {
+						id,
+						type: 'check',
+						word: id,
+						prompt: uiText(c.prompt, ui, convert),
+						answer,
+						choices: shuffleTokens([answer, ...wrong], `${seed}:${id}`),
+						...(c.say === undefined ? {} : { say: c.say })
+					}
+				});
+			});
+			return { ...none, steps };
+		}
+		case 'build': {
+			const ui = input.uiLanguage ?? 'en';
+			const steps: Step[] = lesson.items.map((item, i) => {
+				const id = `build:${lesson.id}:${i}`;
+				const answer = item.tiles.join(BUILD_JOIN);
+				let tiles = shuffleTokens([...item.tiles], `${seed}:${id}`);
+				// Never handed over already in order, when another order exists.
+				if (tiles.join(BUILD_JOIN) === answer && new Set(item.tiles).size > 1)
+					tiles = [...tiles.slice(1), tiles[0]];
+				return {
+					kind: 'question',
+					question: {
+						id,
+						type: 'build',
+						word: id,
+						prompt: inLanguage(item.translation, ui),
+						answer,
+						choices: [],
+						tiles,
+						readings: { reading: item.reading, bopomofo: item.bopomofo }
+					}
+				};
+			});
+			return { ...none, steps };
+		}
 		case 'reading':
 			return { ...none, steps: [{ kind: 'reading' }] };
 		case 'practice': {

@@ -5,7 +5,7 @@
 	// lesson while that lesson is open.
 	import type { Course } from '#lib/api/courses.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { CourseState } from '#lib/studycore/courseProgress.ts';
 	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
@@ -21,17 +21,19 @@
 		course,
 		state,
 		info,
-		grammar
+		grammar,
+		variant
 	}: {
 		review: Review;
 		course: Course;
 		state: CourseState;
 		info: ReadonlyMap<string, WordInfo>;
 		grammar: ReadonlyMap<string, readonly GapItem[]>;
+		variant?: ScriptVariant;
 	} = $props();
 
 	const roman = useRomanisation();
-	const lang = $derived(studyLang(course.language) ?? course.language);
+	const lang = $derived(studyLang(course.language, { variant }) ?? course.language);
 	const units = $derived(
 		review.units.map((id) => {
 			const unit = course.sections.flatMap((s) => s.units).find((u) => u.id === id);

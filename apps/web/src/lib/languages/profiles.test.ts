@@ -29,7 +29,7 @@ describe('docs/contracts/languages/profiles.json', () => {
 			writingSystemsOf('zh'),
 			writingSystemsOf('es'),
 			writingSystemsOf('')
-		]).toEqual([['hiragana', 'katakana'], ['hangul'], ['cyrillic'], [], [], []]);
+		]).toEqual([['hiragana', 'katakana'], ['hangul'], ['cyrillic'], ['bopomofo'], [], []]);
 	});
 
 	it('hasCharacterMap follows practiceModes, hasReadings follows readings (#199 fix wave)', () => {
