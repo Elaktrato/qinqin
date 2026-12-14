@@ -144,13 +144,22 @@
 		}
 	}
 
-	async function enableEmail(event?: SubmitEvent) {
+	// Adding emailed codes beside an authenticator or a passkey asks for that step too (#424 review).
+	const emailOnCode = $derived(!forced && ownCodeKind(app.auth.user) !== 'none');
+
+	async function enableEmail(event?: SubmitEvent | null, passkeyConfirmation?: string) {
 		event?.preventDefault();
 		if (busy) return;
 		busy = true;
 		error = '';
+		const proof = forced
+			? undefined
+			: passkeyConfirmation
+				? { passkeyConfirmation }
+				: { password, ...(emailOnCode ? { code: recoveryCode.trim() } : {}) };
 		try {
-			const res = await setEmailMethod(true, forced ? undefined : password);
+			const res = await setEmailMethod(true, proof);
+			password = recoveryCode = '';
 			// An enrolment session must first prove the mailbox with a code.
 			if (res.confirm) confirming = true;
 			else await finish();
@@ -263,6 +272,10 @@
 						bind:value={password}
 						required
 					/>
+					{#if emailOnCode}
+						<OwnCodeField disabled={busy} bind:value={recoveryCode} />
+					{/if}
+					<PasskeyConfirm disabled={busy} onconfirmed={(c) => enableEmail(null, c)} />
 				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
 				<Button type="submit" variant="primary" {busy} disabled={!forced && !password}>

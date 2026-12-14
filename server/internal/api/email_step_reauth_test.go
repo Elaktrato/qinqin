@@ -96,8 +96,13 @@ func TestPasskeyConfirmationTurnsTheEmailedStepOff(t *testing.T) {
 	if _, err := e.db.Exec(`UPDATE users SET email = 'bob@example.org', email_norm = 'bob@example.org', email_verified_at = 't' WHERE username = 'bobby'`); err != nil {
 		t.Fatal(err)
 	}
-	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/email", bob, map[string]any{"enabled": true, "password": pw}); r.StatusCode != 200 {
-		t.Fatal(r.StatusCode)
+	// Turning emailed codes on beside a passkey asks for it too (#424
+	// review): the password alone is refused.
+	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/email", bob, map[string]any{"enabled": true, "password": pw}); r.StatusCode != http.StatusForbidden {
+		t.Fatalf("on with the password alone = %d, want 403", r.StatusCode)
+	}
+	if st, b := callJSON(t, e.ts, "POST", "/api/account/mfa/email", bob, map[string]any{"enabled": true, "passkeyConfirmation": confirmWith(t, e.ts.URL, bob, k)}); st != 200 {
+		t.Fatalf("on with a passkey = %d %v", st, b)
 	}
 	if st, b := callJSON(t, e.ts, "POST", "/api/account/mfa/email", bob, map[string]any{"enabled": false, "passkeyConfirmation": confirmWith(t, e.ts.URL, bob, k)}); st != 200 {
 		t.Errorf("turning off with a passkey = %d %v, want 200", st, b)

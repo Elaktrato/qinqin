@@ -1,9 +1,11 @@
 package api_test
 
 import (
+	"context"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"qinqin/internal/api"
 )
@@ -69,5 +71,37 @@ func TestUpdateApplyKeepsTheAdministratorsMaintenance(t *testing.T) {
 	getMap(t, ts2, "GET", "/api/admin/update/apply", e.admin, nil)
 	if _, pub := getMap(t, ts2, "GET", "/api/maintenance", "", nil); pub["active"] != true || pub["message"] != "Moving house" {
 		t.Errorf("maintenance after the update = %v", pub)
+	}
+}
+
+// The new version settles the update as it starts, with no one opening the
+// update page: learners can write again at once (#380 review).
+func TestUpdateSettlesAtStartWithoutARequest(t *testing.T) {
+	e := newApplyEnv(t, "ghcr.io/elaktrato/qinqin:latest", portainerEnv())
+	e.backupNow(t, true)
+	if st, m := getMap(t, e.ts, "POST", "/api/admin/update/apply", e.admin, applyBody(nil)); st != 202 {
+		t.Fatalf("apply = %d %v", st, m)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	var jobs api.Jobs
+	ts2 := httptest.NewServer(api.New(e.db, e.data, nil, api.WithBuild(api.Build{Version: "0.7.0"}),
+		api.WithStageSweeper(ctx, time.Hour), api.WithBackgroundGroup(&jobs)))
+	t.Cleanup(func() { cancel(); jobs.Wait(); ts2.Close() })
+	for tries := 0; ; tries++ {
+		var active int
+		if err := e.db.QueryRow(`SELECT active FROM maintenance_state WHERE id = 1`).Scan(&active); err != nil {
+			t.Fatal(err)
+		}
+		if active == 0 {
+			break
+		}
+		if tries == 500 {
+			t.Fatal("maintenance still on after the new version started")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	var state, maint string
+	if err := e.db.QueryRow(`SELECT state, maintenance FROM update_attempts ORDER BY id DESC LIMIT 1`).Scan(&state, &maint); err != nil || state != "completed" || maint != "ended" {
+		t.Errorf("attempt %s/%s (%v)", state, maint, err)
 	}
 }

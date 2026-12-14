@@ -38,15 +38,32 @@ const HeldMessage = "An update did not finish. Changes stay paused until an admi
 // StartMaintenance switches maintenance on for attempt a, by the
 // administrator actorID, with an expected end of WaitLimit from now. When it
 // is already on (the administrator's own, or forced) it is left alone and
-// the update will not end it.
+// the update will not end it; a failed update's held maintenance is taken
+// over, and the failed attempt's marked ended.
 func StartMaintenance(ctx context.Context, db *sql.DB, sw *maintenance.Switch, actorID int64, a Attempt, now time.Time) error {
 	// Marked first: maintenance switched on with no mark would never be
 	// ended by a settle. A mark with maintenance still off settles as ended.
 	if err := markMaintenance(ctx, db, a.ID, MaintOn); err != nil {
 		return err
 	}
-	if _, err := sw.Set(ctx, maintenance.Actor{ID: actorID}, maintenance.Change{Active: true, Message: StartMessage(a.Target),
-		Until: now.Add(WaitLimit), OnlyIfOff: true}); err != nil {
+	start := maintenance.Change{Active: true, Message: StartMessage(a.Target), Until: now.Add(WaitLimit), OnlyIfOff: true}
+	_, err := sw.Set(ctx, maintenance.Actor{ID: actorID}, start)
+	if errors.Is(err, maintenance.ErrAlreadyOn) && sw.Forced == nil {
+		// A failed update's held maintenance is the update's, not the
+		// administrator's: the next attempt takes it over, and its settle
+		// ends it (#380 review). Otherwise it stayed on after a retry that
+		// worked.
+		start.OnlyIfOff = false
+		start.OnlyIf = func(cur maintenance.State) bool { return cur.Active && cur.Message == HeldMessage }
+		if _, err = sw.Set(ctx, maintenance.Actor{ID: actorID}, start); err == nil {
+			_, err = db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE maintenance = ? AND id <> ?`, MaintEnded, MaintHeld, a.ID)
+			return err
+		}
+		if errors.Is(err, maintenance.ErrChanged) {
+			err = maintenance.ErrAlreadyOn
+		}
+	}
+	if err != nil {
 		if errors.Is(err, maintenance.ErrAlreadyOn) {
 			err = nil // the administrator's own (or forced): left alone
 		}

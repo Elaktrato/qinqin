@@ -44,8 +44,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **The own-account changes that ask for the second step** (`ownProof` with a code: an access token, adding a passkey
   or an authenticator, removing a passkey, recovery codes, linking a provider, changing the email address, deleting
   the account, applying a personal restore) ask such an account for that code as `code` (a recovery code of an account that still holds one works too): without it 403
-  `code_required` (new in `auth/errors.json`), a wrong one 403 `code_invalid`. **`POST /api/account/mfa/email`
-  `{enabled: false}`** takes `code` too and asks for the account's second step, whatever it is (or a
+  `code_required` (new in `auth/errors.json`), a wrong one 403 `code_invalid`. **`POST /api/account/mfa/email`**
+  takes `code` too and asks for the account's second step, whatever it is, to turn emailed codes off or on (or a
   `passkeyConfirmation` instead, as every own-account change). While mail does not work, an account whose second step
   would be email cannot sign in (503 `mail_outage`), and these changes answer 503 `mail_outage` too.
 - **`GET /api/auth/me`** gains `emailStep` (`auth/me.json`, `auth/avatar.json`): whether the forms ask for a mailed code.

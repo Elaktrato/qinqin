@@ -20,7 +20,7 @@ Restore **replaces all** your data with the backup's, in one transaction: if it 
 
 1. Choose the zip (at most 128 MiB). The server checks it.
 2. Read the report of what is replaced and what comes back.
-3. Confirm with your password (plus an authenticator or recovery code if you have one) and by typing your username.
+3. Confirm with your password and your second step if you have one (an authenticator code, a recovery code with passkeys only, or with emailed codes a code from **Email me a code**), or with a passkey instead of both, and by typing your username.
 
 The profile picture is replaced too: a backup without one removes your current picture, and the backup's picture is checked and saved again like a new upload.
 

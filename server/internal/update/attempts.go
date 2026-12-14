@@ -209,20 +209,25 @@ func SettleAttempts(ctx context.Context, db *sql.DB, running string, now time.Ti
 // review). Before, nothing ended it and every learner's change waited.
 func settleLateArrival(ctx context.Context, db *sql.DB, running string, now time.Time) error {
 	var id int64
-	var from string
-	err := db.QueryRowContext(ctx, `SELECT id, from_version FROM update_attempts
-		WHERE id = (SELECT MAX(id) FROM update_attempts) AND state = ? AND maintenance = ?`, AttemptTimedOut, MaintHeld).Scan(&id, &from)
+	var from, state string
+	err := db.QueryRowContext(ctx, `SELECT id, from_version, state FROM update_attempts
+		WHERE id = (SELECT MAX(id) FROM update_attempts) AND state IN (?, ?) AND maintenance = ?`,
+		AttemptTimedOut, AttemptCompleted, MaintHeld).Scan(&id, &from, &state)
 	if err == sql.ErrNoRows {
 		return nil
 	}
 	if err != nil {
 		return err
 	}
-	if running == from || Relation(from, running) == RelAhead || Relation(from, running) == RelCurrent {
-		return nil
-	}
-	if err := finish(ctx, db, id, []string{AttemptTimedOut}, AttemptCompleted, "", running, now); err != nil {
-		return err
+	// completed and held: a settle stopped between the two writes below
+	// (only this function completes a held attempt).
+	if state == AttemptTimedOut {
+		if running == from || Relation(from, running) == RelAhead || Relation(from, running) == RelCurrent {
+			return nil
+		}
+		if err := finish(ctx, db, id, []string{AttemptTimedOut}, AttemptCompleted, "", running, now); err != nil {
+			return err
+		}
 	}
 	_, err = db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE id = ? AND maintenance = ? AND state = ?`,
 		MaintOn, id, MaintHeld, AttemptCompleted)

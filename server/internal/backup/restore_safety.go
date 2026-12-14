@@ -66,8 +66,8 @@ func pruneSafetyDir(dir string, now time.Time) {
 			names = append(names, e.Name())
 		}
 	}
-	slices.Sort(names) // names are timestamps: oldest first
-	week := now.AddDate(0, 0, -7).Format(safetyLayout) + ".zip"
+	slices.Sort(names) // names are timestamps (UTC): oldest first
+	week := now.UTC().AddDate(0, 0, -7).Format(safetyLayout) + ".zip"
 	keptWeek := false
 	for _, n := range names[:max(0, len(names)-safetyKept)] {
 		if !keptWeek && n >= week {

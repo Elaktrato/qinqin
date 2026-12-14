@@ -334,16 +334,11 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "mfa_required", "Two-step sign-in is required here: set up an authenticator before you turn off email codes.")
 		return
 	}
-	switch {
-	case p.Restriction() != "":
-	case req.Enabled:
-		if !s.verifyOwnPassword(w, r, p.User.ID, req.Password) {
-			return
-		}
-	default:
-		if !s.confirmOwn(w, r, p, req.ownProof, true) {
-			return
-		}
+	// Either way the account's own second step (#424): turning emailed codes
+	// on beside an authenticator or a passkey adds a way to sign in without
+	// them, so it asks for them as adding a passkey does (#424 review).
+	if p.Restriction() == "" && !s.confirmOwn(w, r, p, req.ownProof, true) {
+		return
 	}
 	if req.Enabled && p.Level == auth.LevelEnroll {
 		s.startEmailMethodConfirm(w, r, p.User)
