@@ -32,6 +32,7 @@ while Tesseract reads it, `server/internal/journal/ocr.go`).
 | Study data | Workspaces, cards, review events, notes, own sentences, stats, the search index of own texts | Private by default; personal exports and restores move all of it (a restore applies the group permissions the routes apply, #330 review authz-1) |
 | Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
 | AI keys and provider credentials | `ai_keys.ciphertext` (sealed, bound to user, provider and a custom endpoint's address); admin-registered custom endpoints | Cost and access at a third party in the user's name; a custom endpoint is an outbound target an admin chooses |
+| Release signing | The Android release keystore, on the owner's machine only (GitHub holds no signing secret); the image is signed keyless by the release workflow | A stolen keystore signs an APK that updates every installed shell |
 | Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential and the VAPID private key (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host |
 | Device-side data | The Android shell's saved server and widget counts (`SharedPreferences`, private to the app), its WebView's session cookie and session key; the add-on's settings, its access token among them (`storage.local`, never sent to a page's content script) | A token on a device is the account until revoked |
 | Server-made content | The natural voice's clip cache (keys are an HMAC under `QINQIN_SECRET`), AI voice clips per user (`server/internal/aispeech`), client error reports (scrubbed, at most 2 KB, `server/internal/clienterror`), announcements | Clips and reports must not leak who asked for what; announcements reach every user's screen |
@@ -141,7 +142,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | S | Cross-site request forgery with the session cookie | `SameSite=Strict`; the cookie counts only with its key in `X-Qinqin-Csrf`, never with `Authorization` or on a request marked same-site or cross-site | none |
 | S | A stolen personal access token | Stored as SHA-256; `read` or `write` scope and an optional workspace limit; refused on account, admin, backup, AI and journal routes; revocable | Its scope until revoked (accepted) |
 | T | Changing another user's object through an id in the path or body | The route table's `owner`, 404 for another user's object, `TestAuthorizationMatrix` | Routes the matrix does not walk (focus area 1) |
-| R | An admin or group admin denies a change | The audit log (`auth_audit`, `server/internal/auth/audit.go`): actor, action and target, with a detail vocabulary that cannot hold a secret | Pack installs and group book removals are not recorded yet (#583); an administrator with database access can edit the log (accepted) |
+| R | An admin or group admin denies a change | The audit log (`auth_audit`, `server/internal/auth/audit.go`): actor, action and target, with a detail vocabulary that cannot hold a secret | Some admin and group-admin changes are not recorded yet (#583); an administrator with database access can edit the log (accepted) |
 | I | Script in another user's browser through shared content (stored XSS) | No HTML sink for user content, strict CSP, Trusted Types, SVG rebuilt from an allowlist | Focus area 4 |
 | S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from the public address in the mail settings (`server/internal/mail/settings.go`), never from the request | none |
 | S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token is used only by the add-on's own pages (background and frame), is never sent to the content script, and sits in `storage.local`, which pages cannot read; frame keys on the add-on's own frames | Focus area 4 |
@@ -236,6 +237,8 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | T | A workflow is turned against the repository (script injection, broad tokens) | No `${{ }}` inside `run:`, `permissions:` on every job (`scripts/workflows.test.mjs`) | Focus area 5 |
 | I | A known vulnerability ships | `govulncheck`, `npm audit` and Trivy gate CI; exceptions are dated (`.github/vulnerability-exceptions.json`) | A finding with no fix yet, under a dated exception (accepted) |
 | R | Nobody can tell what went into a release | SBOMs and provenance on release images | none |
+| S | A tampered Android APK | Built and signed with the release key on the owner's machine, uploaded to a draft release and published by hand ([`docs/release-checklist.md`](../release-checklist.md)) | One machine holds the key (accepted) |
+| S | A tampered add-on zip | Built by CI and attached with `SHA256SUMS` in the same release | The checksums prove integrity, not authorship (accepted) |
 | S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | The update agent pulls by tag without verifying (accepted; #582) |
 
 ## Accepted risks
@@ -276,6 +279,9 @@ Decisions the project made on purpose. A change to one of them is a change to th
 - **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the update provider's webhook at
   a LAN address without TLS, and may send mail without TLS to any mail server (only sign-in credentials need TLS);
   mail then carries reset links and codes in clear.
+- **The Android release key lives on one machine.** It never reaches GitHub, so CI cannot leak it; losing or leaking
+  that machine's keystore is the owner's risk to manage.
+- **Add-on checksums are not signatures.** `SHA256SUMS` sits in the same release as the zips it describes.
 - **Updates pull by tag.** The host update agent pulls the compose file's tag and does not check the cosign signature;
   the hardening guide shows how to verify an image by hand. Verification in the agent is planned (#582).
 - **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
@@ -315,7 +321,8 @@ this page names (one that starts at a top-level folder) pointing at a file that 
   (`apps/android`) as far as it exposes native features to web content.
 - Every file format the server accepts or fetches, bundled packs included: a pack is untrusted input even when an
   administrator installs it.
-- The CI workflows in `.github/workflows` and the release path to `ghcr.io/elaktrato/qinqin`.
+- The CI workflows in `.github/workflows` and the release path: the image on `ghcr.io/elaktrato/qinqin`, the Android
+  APK and the add-on zips.
 - The defaults an instance gets from the compose file and the documented configuration.
 
 ## Out of scope
@@ -403,7 +410,8 @@ Can content reach script, or a token leave the browser?
 - The Android bridge: `apps/android/android/app/src/main/java/qinqin/shell/` (`ShellPlugin.java`, `FilesPlugin.java`,
   `SharePlugin.java`, `ShellWebViewClient.java`, `MainActivity.java`), `apps/android/src/firstrun/`,
   `docs/architecture/0010-android-shell-and-native-bridge.md`.
-- The browser add-on and CORS: `apps/extension/src/background.ts`, `server/internal/api/cors.go`.
+- The browser add-on and CORS: `apps/extension/src/background.ts`, `apps/web/src/lib/features/reader/addon/`
+  (`pageAgent.ts`, `worker.ts`, `frameHost.svelte.ts`), `server/internal/api/cors.go`.
 
 ### 5. Infrastructure
 

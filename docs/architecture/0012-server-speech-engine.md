@@ -83,8 +83,10 @@ The rules that follow:
 
 - The Go build, the development setup and the end-to-end stack are unchanged: CI runs the feature with a fake engine
   (`server/cmd/qinqin-speech-fake`), never a model.
-- A crash, leak or exploit in ONNX Runtime or the model parser stays in the sidecar; the server answers 502
-  `speech_failed` and starts a fresh process on the next request.
+- A crash or leak in ONNX Runtime or the model parser stays in the sidecar; the server answers 502 `speech_failed` and
+  starts a fresh process on the next request. An exploit does not reach the server's memory, but the sidecar runs as
+  the server's user, so it reaches the server's files and environment (an accepted risk in
+  `docs/security/threat-model.md`; a separate user is planned, #574).
 - The image grows by about 57.7 MB (Alpine's `onnxruntime` and its libraries, about 21 MB to download) unless built with
   `WITH_SPEECH=0`, and the image scan now covers those packages. A non-Docker install needs Rust to build the engine
   (`make speech-engine`) and a system ONNX Runtime 1.30.
