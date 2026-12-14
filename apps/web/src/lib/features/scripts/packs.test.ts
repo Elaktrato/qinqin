@@ -4,8 +4,8 @@ import { composeSyllable, decompose, INITIALS, MEDIALS } from './hangul';
 import { romanSyllable } from './hangul';
 
 describe('the script data', () => {
-	it('has the four systems, each with unique ids and glyphs', () => {
-		expect(allSystems().map((s) => s.id)).toEqual(['hiragana', 'katakana', 'hangul', 'cyrillic']);
+	it('has the five systems, each with unique ids and glyphs', () => {
+		expect(allSystems().map((s) => s.id)).toEqual(['hiragana', 'katakana', 'hangul', 'cyrillic', 'bopomofo']);
 		for (const s of allSystems()) {
 			expect(new Set(s.items.map((i) => i.id)).size).toBe(s.items.length);
 			expect(new Set(s.items.map((i) => i.glyph)).size).toBe(s.items.length);
@@ -74,6 +74,8 @@ describe('the script data', () => {
 	it('uses only the letters of its own system in example words', () => {
 		for (const s of allSystems()) {
 			const glyphs = new Set(s.items.flatMap((i) => [i.glyph, i.lower ?? i.glyph]));
+			// Bopomofo words carry their tone marks (the 1st tone is unmarked).
+			if (s.id === 'bopomofo') for (const mark of ['ˊ', 'ˇ', 'ˋ', '˙']) glyphs.add(mark);
 			expect(s.words.length).toBeGreaterThanOrEqual(20);
 			if (s.id === 'hangul') continue;
 			for (const w of s.words) {
@@ -90,5 +92,15 @@ describe('the script data', () => {
 		expect(systemsFor(['hiragana', 'katakana']).map((s) => s.id)).toEqual(['hiragana', 'katakana']);
 		expect(systemsFor(['klingon', 'hangul']).map((s) => s.id)).toEqual(['hangul']);
 		expect(systemsFor([])).toEqual([]);
+	});
+
+	it('has the 37 bopomofo symbols: 21 initials, 3 medials, 13 finals, each with its key and pinyin', () => {
+		const b = systemById('bopomofo')!;
+		expect(b.language).toBe('zh');
+		const count = (g: string) => b.items.filter((i) => i.group === g).length;
+		expect([count('initial'), count('medial'), count('final')]).toEqual([21, 3, 13]);
+		expect(b.items.map((i) => i.glyph).join('')).toBe('ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ');
+		expect(new Set(b.items.map((i) => i.key)).size).toBe(37);
+		expect(b.items.find((i) => i.glyph === 'ㄩ')?.sounds).toEqual(['ü', 'v', 'yu']);
 	});
 });
