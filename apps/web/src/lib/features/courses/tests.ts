@@ -33,8 +33,11 @@ export interface TestInput {
 	index: KnownIndex;
 	/** A device voice can speak the language. */
 	voice: boolean;
-	/** Whether the learner's romanisation setting shows this reading (#284). */
-	readingShown: (reading: string) => boolean;
+	/**
+	 * The reading a reading question asks of a word: the one the learner is taught (its Taiwan reading for a Taiwan
+	 * learner, #567), or '' when the learner's romanisation setting hides it (#284). courseScript.ts testReading.
+	 */
+	readingOf: (w: WordInfo) => string;
 	/** The gap items of the installed grammar lessons, by point. */
 	grammar: ReadonlyMap<string, readonly GapItem[]>;
 	seed: string;
@@ -207,19 +210,20 @@ function readingQuestion(
 	others: readonly (readonly WordInfo[])[],
 	seed: string,
 	n: number,
-	shown: (r: string) => boolean
+	readingOf: (w: WordInfo) => string
 ): Question | null {
-	if (w.reading === '' || !shown(w.reading)) return null;
+	const reading = readingOf(w);
+	if (reading === '') return null;
 	let answer: string;
 	let wrong: string[];
 	if (course.language === 'zh') {
-		const tones = toneVariants(w.reading);
+		const tones = toneVariants(reading);
 		if (tones.answer === null) return null;
 		answer = tones.answer;
 		wrong = shuffleTokens(tones.variants, `${seed}:${w.key}:reading:${n}`).slice(0, CHOICES - 1);
 	} else if (course.language === 'ja') {
-		if (!hasHan(w.form) || w.reading === w.form) return null;
-		answer = w.reading;
+		if (!hasHan(w.form) || reading === w.form) return null;
+		answer = reading;
 		const ordered = others.flatMap((tier, i) => shuffleTokens([...tier], `${seed}:${w.key}:reading:${n}:${i}`));
 		wrong = [
 			...new Set(
@@ -246,7 +250,7 @@ function wordQuestion(input: TestInput, w: WordInfo, others: readonly (readonly 
 		const type = types[(n + k) % types.length];
 		if (type === 'listen' && !input.voice) continue;
 		if (type === 'reading') {
-			const q = readingQuestion(input.course, w, others, input.seed, n, input.readingShown);
+			const q = readingQuestion(input.course, w, others, input.seed, n, input.readingOf);
 			if (q !== null) return q;
 			continue;
 		}

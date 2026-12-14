@@ -5,7 +5,9 @@
 
 import { convertText, prepareVariant } from '#lib/features/reader/variants.ts';
 import { hasHanScript, type HanScript } from '#lib/languages/hanScript.ts';
-import type { Step } from './flow';
+import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
+import type { Step, WordInfo } from './flow';
+import { pinyinOf, taiwanFirst } from './taiwan';
 
 /** A conversion of the course's Chinese; `variant` names the script it converts to (none: as written). */
 export type Convert = ((text: string) => string) & { variant?: 'traditional' };
@@ -61,4 +63,12 @@ export function convertGaps(steps: Step[], convert: Convert): Step[] {
 			}
 		};
 	});
+}
+
+/**
+ * testReading: the reading a test asks of a word (tests.ts TestInput.readingOf): the one the learner is taught, its
+ * Taiwan reading for a Taiwan learner (#567), or '' when the learner's romanisation setting hides it (#284).
+ */
+export function testReading(w: WordInfo, language: string, convert: Convert, roman: RomanisationView): string {
+	return roman.text(pinyinOf(w, taiwanFirst(language, scriptVariant(convert), roman.prefs)), language);
 }

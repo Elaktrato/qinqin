@@ -503,7 +503,7 @@
         },
         {
          "body": {
-          "en": "Three families of initials sound alike inside the family:\n\nj ㄐ, q ㄑ and x ㄒ: 鸡 jī, 七 qī, 西 xī\nzh ㄓ, ch ㄔ and sh ㄕ: 知 zhī, 吃 chī, 师 shī\nz ㄗ, c ㄘ and s ㄙ: 字 zì, 次 cì, 四 sì\n\nListen to each family."
+          "en": "Three families of initials sound alike inside the family. The first two:\n\nj ㄐ, q ㄑ and x ㄒ: 鸡 jī, 七 qī, 西 xī\nzh ㄓ, ch ㄔ and sh ㄕ: 知 zhī, 吃 chī, 师 shī\n\nListen to each family."
          },
          "examples": [
           {
@@ -547,7 +547,14 @@
            "translation": {
             "en": "teacher (sh)"
            }
-          },
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The third family:\n\nz ㄗ, c ㄘ and s ㄙ: 字 zì, 次 cì, 四 sì\n\nListen to all three."
+         },
+         "examples": [
           {
            "text": "字",
            "reading": "zì",
@@ -560,6 +567,13 @@
            "reading": "cì",
            "translation": {
             "en": "time, occurrence (c)"
+           }
+          },
+          {
+           "text": "四",
+           "reading": "sì",
+           "translation": {
+            "en": "four (s)"
            }
           }
          ]
@@ -5339,6 +5353,6 @@
   "理发": "lǐ fǎ",
   "差不多": "chā bù duō",
   "差点儿": "chā diǎn r",
-  "一会儿": "yì huǐ r"
+  "一会儿": "yī huǐ r"
  }
 }

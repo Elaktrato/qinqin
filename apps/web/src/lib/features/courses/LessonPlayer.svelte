@@ -25,7 +25,14 @@
 	import BuildQuestion from './BuildQuestion.svelte';
 	import ChoiceQuestion from './ChoiceQuestion.svelte';
 	import ChooseStep from './ChooseStep.svelte';
-	import { convertGaps, convertInfo, scriptConverter, scriptVariant, type Convert } from './courseScript';
+	import {
+		convertGaps,
+		convertInfo,
+		scriptConverter,
+		scriptVariant,
+		testReading,
+		type Convert
+	} from './courseScript';
 	import NotePage from './NotePage.svelte';
 	import { CourseView } from './courseView.svelte';
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
@@ -179,7 +186,7 @@
 				info,
 				index,
 				voice,
-				readingShown: (r: string) => roman.showsText(r, course.language),
+				readingOf: (w: WordInfo) => testReading(w, course.language, convert, roman),
 				grammar: grammarItems,
 				seed: testSeed
 			};
