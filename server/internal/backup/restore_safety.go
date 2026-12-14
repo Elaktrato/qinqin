@@ -27,7 +27,7 @@ func WriteSafetyExport(ctx context.Context, d RestoreDeps, userID int64) (string
 		return "", fmt.Errorf("backup: safety export dir: %w", err)
 	}
 	now := d.now().UTC()
-	final := filepath.Join(dir, now.Format("20060102-150405.000")+".zip")
+	final := filepath.Join(dir, now.Format(safetyLayout)+".zip")
 	tmp := final + ".part"
 	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
 	if err != nil {
@@ -50,10 +50,12 @@ func WriteSafetyExport(ctx context.Context, d RestoreDeps, userID int64) (string
 }
 
 // pruneSafetyDir keeps the newest three safety exports, however old, so the
-// last copy is never lost; the rest go. The count is fixed (#424): a copy
-// counts towards no quota, and "also every one younger than 7 days" let a
-// user fill the disk by restoring the same archive again and again.
-func pruneSafetyDir(dir string, _ time.Time) {
+// last copy is never lost, and the oldest one younger than 7 days, so a burst
+// of restores cannot push out the copy taken before it; the rest go. The
+// count is fixed (#424): a copy counts towards no quota, and "also every one
+// younger than 7 days" let a user fill the disk by restoring the same
+// archive again and again.
+func pruneSafetyDir(dir string, now time.Time) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return
@@ -65,13 +67,22 @@ func pruneSafetyDir(dir string, _ time.Time) {
 		}
 	}
 	slices.Sort(names) // names are timestamps: oldest first
+	week := now.AddDate(0, 0, -7).Format(safetyLayout) + ".zip"
+	keptWeek := false
 	for _, n := range names[:max(0, len(names)-safetyKept)] {
+		if !keptWeek && n >= week {
+			keptWeek = true
+			continue
+		}
 		os.Remove(filepath.Join(dir, n))
 	}
 }
 
-// safetyKept is how many safety exports a user keeps at most.
+// safetyKept is how many of the newest safety exports a user keeps.
 const safetyKept = 3
+
+// safetyLayout names a safety export by when it was taken.
+const safetyLayout = "20060102-150405.000"
 
 // LatestSafetyExport returns the newest safety export of the user, if any.
 func LatestSafetyExport(dataDir string, userID int64) (string, bool) {
@@ -91,7 +102,7 @@ func LatestSafetyExport(dataDir string, userID int64) (string, bool) {
 	return filepath.Join(SafetyDir(dataDir, userID), best), true
 }
 
-// SweepSafetyExports applies the retention rule (the newest three, however old) to every user.
+// SweepSafetyExports applies the retention rule (the newest three, however old, and the oldest of the last 7 days) to every user.
 func SweepSafetyExports(dataDir string, _ time.Duration, now time.Time) {
 	root := filepath.Join(dataDir, "backups", "pre-restore")
 	users, _ := os.ReadDir(root)

@@ -36,7 +36,6 @@
 	"account.confirmCode.sent": "送信しました。メールを確認してください。コードは10分間、1回だけ使えます。",
 	"account.data.backupTitle": "バックアップ",
 	"account.data.checking": "バックアップを確認中…",
-	"account.data.code": "認証アプリのコードまたはリカバリーコード",
 	"account.data.download": "データをダウンロード",
 	"account.data.downloadBefore": "復元前のデータをダウンロード",
 	"account.data.downloadCurrent": "先に現在のデータのバックアップをダウンロード",

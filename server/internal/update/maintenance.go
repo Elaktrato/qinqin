@@ -74,7 +74,9 @@ func changedMeanwhile(st maintenance.State) string {
 // administrator who ended it and switched it on again, or changed its
 // message, made it their own.
 func ownedBy(st maintenance.State, target string, requested time.Time) bool {
-	if st.Message != StartMessage(target) {
+	// HeldMessage: a timed-out attempt whose version came up later
+	// (settleLateArrival); only the newest attempt gets there.
+	if st.Message != StartMessage(target) && st.Message != HeldMessage {
 		return false
 	}
 	return st.Since.IsZero() || !st.Since.After(requested.Add(time.Minute))

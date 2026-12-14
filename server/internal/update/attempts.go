@@ -199,7 +199,34 @@ func SettleAttempts(ctx context.Context, db *sql.DB, running string, now time.Ti
 			return err
 		}
 	}
-	return nil
+	return settleLateArrival(ctx, db, running, now)
+}
+
+// settleLateArrival completes the newest attempt when it timed out and held
+// maintenance but its new version came up after all (a slow provider): the
+// attempt is completed, and its maintenance goes back to "on" so that
+// SettleMaintenance ends it while it is still the update's own (#380
+// review). Before, nothing ended it and every learner's change waited.
+func settleLateArrival(ctx context.Context, db *sql.DB, running string, now time.Time) error {
+	var id int64
+	var from string
+	err := db.QueryRowContext(ctx, `SELECT id, from_version FROM update_attempts
+		WHERE id = (SELECT MAX(id) FROM update_attempts) AND state = ? AND maintenance = ?`, AttemptTimedOut, MaintHeld).Scan(&id, &from)
+	if err == sql.ErrNoRows {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if running == from || Relation(from, running) == RelAhead || Relation(from, running) == RelCurrent {
+		return nil
+	}
+	if err := finish(ctx, db, id, []string{AttemptTimedOut}, AttemptCompleted, "", running, now); err != nil {
+		return err
+	}
+	_, err = db.ExecContext(ctx, `UPDATE update_attempts SET maintenance = ? WHERE id = ? AND maintenance = ? AND state = ?`,
+		MaintOn, id, MaintHeld, AttemptCompleted)
+	return err
 }
 
 // RunningAttempt is the newest attempt still under way within WaitLimit, or

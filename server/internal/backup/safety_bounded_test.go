@@ -31,7 +31,12 @@ func TestRepeatedRestoresKeepThreeSafetyExports(t *testing.T) {
 	files := storage.UserFiles(w.Data, uid)
 	t.Logf("safety exports kept: %d, bytes %d; quota total counts %d bytes (books %d)",
 		len(ents), files[storage.CatBackups].Bytes, used[storage.QuotaTotal], used[storage.CatBooks])
-	if len(ents) > 3 {
+	if len(ents) > 4 {
 		t.Errorf("%d pre-restore exports kept after %d restores in five hours; (#424: none of them counts towards a quota)", len(ents), restores)
+	}
+	// The copy taken before the first restore of the burst stays (#424
+	// review): restoring again and again cannot push it out within a week.
+	if len(ents) == 0 || ents[0].Name() != "20261214-120000.000.zip" {
+		t.Errorf("oldest kept export %v, want the one before the first restore", ents)
 	}
 }

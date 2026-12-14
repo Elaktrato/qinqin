@@ -43,13 +43,16 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   repeat resends within the send limits.
 - **The own-account changes that ask for the second step** (`ownProof` with a code: an access token, adding a passkey
   or an authenticator, removing a passkey, recovery codes, linking a provider, changing the email address, deleting
-  the account) ask such an account for that code as `code` (a recovery code of an account that still holds one works too): without it 403
+  the account, applying a personal restore) ask such an account for that code as `code` (a recovery code of an account that still holds one works too): without it 403
   `code_required` (new in `auth/errors.json`), a wrong one 403 `code_invalid`. **`POST /api/account/mfa/email`
   `{enabled: false}`** takes `code` too and asks for the account's second step, whatever it is (or a
   `passkeyConfirmation` instead, as every own-account change). While mail does not work, an account whose second step
   would be email cannot sign in (503 `mail_outage`), and these changes answer 503 `mail_outage` too.
 - **`GET /api/auth/me`** gains `emailStep` (`auth/me.json`, `auth/avatar.json`): whether the forms ask for a mailed code.
 - **`POST /api/account/email/verify`** spends the per-user code budget: 429 after too many wrong codes.
+- **`POST /api/account/restore/{token}`** asks for the account's own second step like the changes above (before, only an
+  authenticator code), or takes a `passkeyConfirmation` instead of the password and the code. Safety exports: the
+  newest three and the oldest of the last 7 days.
 - **Journal shares** (`journal-sharing/`): a chosen person reaches a share only while still the author's friend, and a
   chosen group only while the author is still an active member of it; otherwise 404, like an unknown id.
 

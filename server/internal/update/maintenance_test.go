@@ -225,3 +225,54 @@ func TestUpdateMaintenanceSettleChecksOwnershipAtTheWrite(t *testing.T) {
 		t.Errorf("state %+v", st)
 	}
 }
+
+// A slow update: the old version times the attempt out and holds
+// maintenance, then the new version comes up after all. Its start
+// completes the attempt and ends the held maintenance (#380 review); an
+// administrator's message in the meantime is theirs and stays.
+func TestUpdateMaintenanceEndsWhenTheVersionArrivesLate(t *testing.T) {
+	ctx := context.Background()
+	for _, takenOver := range []bool{false, true} {
+		db := dbtest.Open(t)
+		now := t0
+		sw := &maintenance.Switch{DB: db, Now: func() time.Time { return now }}
+		a, err := RecordAttempt(ctx, db, newAttempt(0))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := StartMaintenance(ctx, db, sw, 0, a, t0); err != nil {
+			t.Fatal(err)
+		}
+		now = t0.Add(WaitLimit + time.Minute)
+		if err := SettleAttempts(ctx, db, "0.9.0", now); err != nil {
+			t.Fatal(err)
+		}
+		if err := SettleMaintenance(ctx, db, sw); err != nil {
+			t.Fatal(err)
+		}
+		if takenOver {
+			if _, err := sw.Set(ctx, maintenance.Actor{Name: "cli"}, maintenance.Change{Active: true, Message: "mine"}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		now = now.Add(5 * time.Minute)
+		if err := SettleAttempts(ctx, db, "0.10.0", now); err != nil {
+			t.Fatal(err)
+		}
+		if err := SettleMaintenance(ctx, db, sw); err != nil {
+			t.Fatal(err)
+		}
+		got, err := getAttempt(ctx, db, a.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		st, _ := sw.State(ctx)
+		wantMaint := MaintEnded
+		if takenOver {
+			wantMaint = MaintUntouched
+		}
+		if got.State != AttemptCompleted || got.Maintenance != wantMaint || st.Active != takenOver {
+			t.Errorf("taken over %v: attempt %s/%s, maintenance %+v; want completed/%s", takenOver, got.State, got.Maintenance, st, wantMaint)
+		}
+	}
+}

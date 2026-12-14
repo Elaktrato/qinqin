@@ -234,7 +234,7 @@ ids) is restored unchanged. Cases: the `lookups:` rows of `remap.json`; the samp
 At most 2,000,000 events (`backup_too_many_events`), one restore applied at a time server-wide
 (`restore_busy`, Retry-After 30), event `ts` normalised to UTC whole seconds like a normal push, a card
 id collision after remapping makes the stage invalid (never fails at apply), safety exports: the newest
-three, however old. The archive's books go through the user's `books` storage quota (`storage/README.md`) as an upload
+three, however old, and the oldest of the last 7 days. The archive's books go through the user's `books` storage quota (`storage/README.md`) as an upload
 does, counted by the book files' sizes, with the user's current books not counted (the restore replaces them):
 over it, the apply ends with the stage error **`quota_exceeded`** and nothing changes (#330 review uploads-2).
 

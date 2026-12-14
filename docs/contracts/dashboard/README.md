@@ -37,6 +37,8 @@ person's days, so the usage chart:
   window's last days: `usage` starts at the first of them, and is empty (`[]`) when there is none;
 - hides a day on which fewer than four members studied, or only one to three of them reviewed (`hidden: true`, with
   `activeUsers` and `reviews` 0): with the viewer's own numbers known, the rest would be one or two people's day;
+- keeps a closed day the first time the dashboard is opened after it ended: study a device sends later (made offline,
+  or queued during maintenance) stays out of that day, so a kept day can count a little less than the server dashboard;
 - works out and keeps no new day while maintenance is on (a read stores nothing): such a day shows as hidden until
   it can be kept.
 

@@ -209,7 +209,7 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
   - *Medium:* a journal entry shared with a group stops reaching that group when its author leaves it.
   - *Medium:* importing a text (an epub or a web page) counts what is stored towards the books quota.
   - *Medium:* the code that confirms an email address has the same attempt limit as the sign-in code.
-  - *Medium:* a personal restore keeps the newest three safety exports, no more.
+  - *Medium:* a personal restore keeps the newest three safety exports and the oldest of the last 7 days, no more.
   - *Low:* unfriending ends the pair's journal shares with each other; journal photos and text recognition refuse
     pictures too large once decoded; signing out no longer leaves a copy of a read that was still loading in the
     browser's offline cache; web pages can no longer start the browser add-on's lookups; other apps on an Android phone can no longer make the app forget its server; the image no longer believes

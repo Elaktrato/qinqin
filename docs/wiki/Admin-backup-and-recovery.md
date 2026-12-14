@@ -6,7 +6,7 @@
 - **Whole server**, administrators only: Server admin → Backups, or `qinqin backup` from cron.
 - **Off-site, on a schedule**: the whole-server backup, encrypted and sent to S3-compatible storage, WebDAV or a mounted directory ([below](#off-site-backups)).
 
-Before a personal restore the server keeps a copy of the person's data in `backups/pre-restore/` (the newest three). Server admin → [Storage](Admin-storage) shows their size and can remove all but each person's newest, the one they can download.
+Before a personal restore the server keeps a copy of the person's data in `backups/pre-restore/` (the newest three, and the oldest of the last 7 days). Server admin → [Storage](Admin-storage) shows their size and can remove all but each person's newest, the one they can download.
 
 ### Server backup in the app
 

@@ -507,6 +507,14 @@ func (s *adminAPI) settleAfterTheWait(delay time.Duration) {
 // the server starts (it restarted on the same version within the wait).
 func (s *adminAPI) settleRunningUpdate() {
 	now := s.now()
+	// Settled now too: the version that starts may be the one a slow
+	// update brought up after its attempt timed out and held maintenance
+	// (#380 review); learners should not wait for the update page.
+	s.goBackground(func() {
+		if err := s.settleUpdates(s.bg, now); err != nil && s.bg.Err() == nil {
+			log.Printf("update: settle at start: %v", err)
+		}
+	})
 	a, err := update.RunningAttempt(s.bg, s.db, now)
 	if err != nil || a == nil {
 		return

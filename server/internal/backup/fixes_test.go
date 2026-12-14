@@ -31,7 +31,7 @@ func worldCounts(over map[string]int) func(m map[string]any) {
 	}
 }
 
-func TestSafetyExportsKeepTheLastThree(t *testing.T) {
+func TestSafetyExportsKeepTheLastThreeAndTheWeeksOldest(t *testing.T) {
 	dir := t.TempDir()
 	now := time.Date(2026, 11, 16, 12, 0, 0, 0, time.UTC)
 	mk := func(name string, age time.Duration) {
@@ -42,13 +42,15 @@ func TestSafetyExportsKeepTheLastThree(t *testing.T) {
 	mk("20260101-000000.000.zip", 40*24*time.Hour)
 	mk("20260301-000000.000.zip", 30*24*time.Hour)
 	mk("20261101-000000.000.zip", 15*24*time.Hour)
-	mk("20261110-000000.000.zip", 6*24*time.Hour) // within a week, but not one of the newest three (#424)
+	mk("20261108-000000.000.zip", 8*24*time.Hour)
+	mk("20261110-000000.000.zip", 6*24*time.Hour) // the oldest within a week stays (#424 review)
+	mk("20261112-000000.000.zip", 4*24*time.Hour) // within a week, neither the oldest nor one of the newest three
 	mk("20261114-000000.000.zip", 2*24*time.Hour)
 	mk("20261115-000000.000.zip", 1*24*time.Hour)
 	mk("20261116-000000.000.zip", time.Hour)
 	pruneSafetyDir(dir, now)
 	got := dirNames(dir)
-	want := []string{"20261114-000000.000.zip", "20261115-000000.000.zip", "20261116-000000.000.zip"}
+	want := []string{"20261110-000000.000.zip", "20261114-000000.000.zip", "20261115-000000.000.zip", "20261116-000000.000.zip"}
 	if strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Errorf("kept %v, want %v", got, want)
 	}

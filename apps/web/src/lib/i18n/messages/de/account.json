@@ -36,7 +36,6 @@
 	"account.confirmCode.sent": "Gesendet. Schau in dein Postfach: Der Code gilt einmal, 10 Minuten lang.",
 	"account.data.backupTitle": "Sichern",
 	"account.data.checking": "Sicherung wird geprüft…",
-	"account.data.code": "Authenticator- oder Wiederherstellungscode",
 	"account.data.download": "Meine Daten herunterladen",
 	"account.data.downloadBefore": "Meine vorherigen Daten herunterladen",
 	"account.data.downloadCurrent": "Erst meine aktuellen Daten sichern",
