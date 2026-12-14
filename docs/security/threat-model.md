@@ -34,7 +34,7 @@ while Tesseract reads it, `server/internal/journal/ocr.go`).
 | AI keys and provider credentials | `ai_keys.ciphertext` (sealed, bound to user, provider and a custom endpoint's address); admin-registered custom endpoints | Cost and access at a third party in the user's name; a custom endpoint is an outbound target an admin chooses |
 | Release signing | The Android release keystore, on the owner's machine only (GitHub holds no signing secret); the image is signed keyless by the release workflow | A stolen keystore signs an APK that updates every installed shell |
 | Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential and the VAPID private key (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host |
-| Device-side data | The Android shell's saved server and widget counts (`SharedPreferences`, private to the app), its WebView's session cookie and session key; the add-on's settings, its access token among them (`storage.local`, never sent to a page's content script) | A token on a device is the account until revoked |
+| Device-side data | The Android shell's saved server and widget counts (`SharedPreferences`, private to the app), its WebView's session cookie and session key; the add-on's settings, its access token among them (`storage.local`, which web pages cannot read; never sent to the content script) | A token on a device is the account until revoked |
 | Server-made content | The natural voice's clip cache (keys are an HMAC under `QINQIN_SECRET`), AI voice clips per user (`server/internal/aispeech`), client error reports (scrubbed, at most 2 KB, `server/internal/clienterror`), announcements | Clips and reports must not leak who asked for what; announcements reach every user's screen |
 | Backups | Server archives (database with hashes and sealed values, avatars, books, packs, audio), `qinqin backup` output, off-site `.age` archives and their wrapped key, personal exports, `backups/pre-restore/` | A server archive plus `QINQIN_SECRET` is everything |
 | The server host | The container (the image runs as root inside it), the data volume, the network position (LAN, cloud metadata), CPU, memory and disk | SSRF, resource exhaustion and code execution all end here |
@@ -145,7 +145,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | R | An admin or group admin denies a change | The audit log (`auth_audit`, `server/internal/auth/audit.go`): actor, action and target, with a detail vocabulary that cannot hold a secret | Some admin and group-admin changes are not recorded yet (#583); an administrator with database access can edit the log (accepted) |
 | I | Script in another user's browser through shared content (stored XSS) | No HTML sink for user content, strict CSP, Trusted Types, SVG rebuilt from an allowlist | Focus area 4 |
 | S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from the public address in the mail settings (`server/internal/mail/settings.go`), never from the request | none |
-| S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token is used only by the add-on's own pages (background and frame), is never sent to the content script, and sits in `storage.local`, which pages cannot read; frame keys on the add-on's own frames | Focus area 4 |
+| S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token is used only by the add-on's own pages (background and frame), is never sent to the content script, and sits in `storage.local`, which web pages cannot read (content scripts could; ours never does); frame keys on the add-on's own frames | Focus area 4 |
 | I | Enumerating accounts through sign-in, registration, reset or address change | The same answer for known and unknown addresses | Registration says when a username is taken (accepted) |
 | D | Exhausting CPU or disk through sign-in, uploads, AI or speech | Rate limits, the hash gate, quotas, per-user AI and speech budgets, the speech queue | Volumetric DoS (out of scope) |
 | E | A plain member reaching admin or group-admin routes; a token reaching account routes | Access levels in the route table, `tokengate.go`, re-authentication for changes that lower protection | none |
@@ -266,9 +266,9 @@ Decisions the project made on purpose. A change to one of them is a change to th
   email addresses are never revealed.
 - **Offline data on a signed-in device.** The service worker cache stays until sign-out.
 - **Native helpers run as the server's user.** Tesseract and the speech engine share the server's user, files and
-  network, so code execution in a helper reaches what the server holds, the database and `QINQIN_SECRET` in its
-  environment included. Their input is narrowed instead (a re-encoded JPEG, short normalised text). #574 plans a
-  non-root image and a separate user for the helpers.
+  network, so code execution in a helper reaches what the server holds (its memory too where the host allows same-user
+  `ptrace`), the database and `QINQIN_SECRET` in its environment included. Their input is narrowed instead (a
+  re-encoded JPEG, short normalised text). #574 plans a non-root image and a separate user for the helpers.
 - **Private reach is the admin's choice.** `QINQIN_*_ALLOW_PRIVATE` lets one feature's outbound requests reach the LAN.
 - **An identity provider the admin trusts for the second step.** When the admin trusts a service's own second step,
   that service's sign-in is enough.
