@@ -136,6 +136,23 @@ describe('UpdateApply', () => {
 		);
 	});
 
+	it('keeps saying so after a refused retry held it again (#380 review)', async () => {
+		show({
+			...base,
+			attempts: [
+				{
+					...base.attempts[0],
+					state: 'rejected',
+					error: 'unreachable',
+					resultVersion: undefined,
+					maintenance: 'held'
+				}
+			]
+		});
+		expect(await screen.findByText('If the update failed')).toBeTruthy();
+		expect(screen.getByRole('alert').textContent).toContain('Maintenance mode stays on');
+	});
+
 	it('tests the provider without updating', async () => {
 		vi.mocked(api.testUpdateProvider).mockResolvedValue({ ok: false, reason: 'unreachable' });
 		show(base);

@@ -62,7 +62,10 @@
 				status.blocked === 'image_pinned')
 	);
 	const last = $derived<UpdateAttempt | null>(status?.attempts[0] ?? null);
-	const failed = $derived(phase === 'timeout' || last?.state === 'timed_out' || last?.state === 'older');
+	// held: also a refused retry of a failed update, which changed nothing (#380 review).
+	const failed = $derived(
+		phase === 'timeout' || last?.state === 'timed_out' || last?.state === 'older' || last?.maintenance === 'held'
+	);
 
 	async function load(): Promise<void> {
 		try {
