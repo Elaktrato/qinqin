@@ -3,6 +3,7 @@
 	// sentence as the learner puts it together. A tile tapped goes to the end of the sentence; a tile tapped in the
 	// sentence goes back. Once every tile is placed the order is the answer (run.svelte.ts judges it); then the
 	// right sentence shows with its reading.
+	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
@@ -36,15 +37,29 @@
 	const reading = $derived(answered ? roman.text(question.readings?.reading ?? '', language) : '');
 	const bopomofo = $derived(answered ? roman.text(question.readings?.bopomofo ?? '', language) : '');
 
+	let pool = $state<HTMLElement | null>(null);
+	let sentence = $state<HTMLElement | null>(null);
+
+	// The tile used goes away or is disabled, so focus moves on rather than falling to the page (keyboard users).
+	async function focusAfter(): Promise<void> {
+		await tick();
+		const next =
+			pool?.querySelector<HTMLButtonElement>('button:not(:disabled)') ??
+			sentence?.querySelector<HTMLButtonElement>('button:last-of-type');
+		next?.focus();
+	}
+
 	function place(i: number): void {
 		if (answered || placed.includes(i)) return;
 		placed = [...placed, i];
 		if (placed.length === tiles.length) onchoose(placed.map((p) => tiles[p]).join(BUILD_JOIN));
+		else void focusAfter();
 	}
 
 	function unplace(i: number): void {
 		if (answered) return;
 		placed = placed.filter((p) => p !== i);
+		void focusAfter();
 	}
 </script>
 
@@ -57,7 +72,9 @@
 		class="sentence"
 		class:right={answered && right}
 		class:wrong={answered && !right}
+		role="group"
 		aria-label={t('courses.build.sentence')}
+		bind:this={sentence}
 	>
 		{#each placed as i (i)}
 			<button type="button" class="tile" {lang} disabled={answered} onclick={() => unplace(i)}>
@@ -67,13 +84,14 @@
 			<span class="empty">{t('courses.build.empty')}</span>
 		{/each}
 	</div>
-	<div class="pool" role="group" aria-label={t('courses.build.tiles')}>
+	<div class="pool" role="group" aria-label={t('courses.build.tiles')} bind:this={pool}>
 		{#each tiles as tile, i (i)}
 			<button
 				type="button"
 				class="tile"
 				{lang}
 				disabled={answered || placed.includes(i)}
+				aria-hidden={placed.includes(i) ? 'true' : undefined}
 				onclick={() => place(i)}
 			>
 				{convert(tile)}

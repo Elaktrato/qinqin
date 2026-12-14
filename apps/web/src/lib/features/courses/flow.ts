@@ -4,6 +4,7 @@
 
 import type { Course, CourseChoice, CourseLesson, CoursePage, CourseTitle, CourseUnit } from '#lib/api/courses.ts';
 import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
+import { uiText } from './uiText';
 
 /** A word as a lesson shows it: its course word plus the first gloss of its dictionary entry (null: not loaded). */
 export interface WordInfo {
@@ -76,6 +77,8 @@ export interface FlowInput {
 	characters?: ReadonlyMap<string, WordInfo>;
 	/** The interface language: a note's checks and a sentence's translation are in it (default `en`). */
 	uiLanguage?: string;
+	/** The course's Chinese in the learner's script (a note's checks); default as written. */
+	convert?: (text: string) => string;
 }
 
 /** BUILD_JOIN joins a sentence's tiles into a build question's answer. */
@@ -215,8 +218,10 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 		case 'grammar':
 			return { ...none, steps: [{ kind: 'grammar', point: lesson.point, available: lesson.available }] };
 		case 'note': {
-			// The pages, the set-up choice, then the quick checks; a check to hear needs a voice.
+			// The pages, the set-up choice, then the quick checks (in the learner's script; `say` is only spoken, as
+			// written); a check to hear needs a voice.
 			const ui = input.uiLanguage ?? 'en';
+			const convert = input.convert ?? ((text: string) => text);
 			const steps: Step[] = lesson.pages.map((page, i) => ({
 				kind: 'page',
 				title: lesson.title,
@@ -227,8 +232,8 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 			if (lesson.choice !== null) steps.push({ kind: 'choose', choice: lesson.choice });
 			lesson.checks.forEach((c, i) => {
 				if (c.say !== undefined && !input.voice) return;
-				const answer = inLanguage(c.answer, ui);
-				const wrong = [...new Set(c.wrong.map((w) => inLanguage(w, ui)))].filter((w) => w !== answer);
+				const answer = uiText(c.answer, ui, convert);
+				const wrong = [...new Set(c.wrong.map((w) => uiText(w, ui, convert)))].filter((w) => w !== answer);
 				const id = `check:${lesson.id}:${i}`;
 				steps.push({
 					kind: 'question',
@@ -236,7 +241,7 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 						id,
 						type: 'check',
 						word: id,
-						prompt: inLanguage(c.prompt, ui),
+						prompt: uiText(c.prompt, ui, convert),
 						answer,
 						choices: shuffleTokens([answer, ...wrong], `${seed}:${id}`),
 						...(c.say === undefined ? {} : { say: c.say })

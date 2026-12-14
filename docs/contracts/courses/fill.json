@@ -2216,7 +2216,7 @@
   },
   {
    "name": "notes, a set-up choice and sentences to build; a unit for one reading notation",
-   "note": "A start section gets no words, so its units hold only their own lessons. welcome: its notes come first, in course order; the note with a choice serves it (`choice`), the other `null`; a page with no examples serves `[]`, `asWritten` false unless set; a note with no checks serves `[]`. numbers: the note without `after` before the script lesson, the note with `after: script` right after it, then the sentences to build as one lesson `build` (after grammar lessons, before practice and reading). Every Chinese reading is served with its bopomofo, one space between syllables, punctuation and hyphens dropped. zhuyin is for learners who see bopomofo (`for`); every other unit serves `for: null`.",
+   "note": "A start section gets no words, so its units hold only their own lessons. welcome: its notes come first, in course order; the note with a choice serves it (`choice`), the other `null`; a page with no examples serves `[]`, `asWritten` false unless set; a note with no checks serves `[]`. numbers: the note without `after` before the script lesson, the note with `after: script` right after it, then the sentences to build as one lesson `build` (after grammar lessons, before practice and reading). Every Chinese reading is served with its bopomofo, one space between syllables, a neutral-tone syllable with ˙ before it (吗), punctuation and hyphens dropped. zhuyin is for learners who see bopomofo (`for`); every other unit serves `for: null`.",
    "course": {
     "version": 1,
     "language": "zh",
@@ -2381,6 +2381,17 @@
           "reading": "jīntiān xīngqī-yī.",
           "translation": {
            "en": "Today is Monday."
+          }
+         },
+         {
+          "tiles": [
+           "你",
+           "好",
+           "吗"
+          ],
+          "reading": "nǐ hǎo ma?",
+          "translation": {
+           "en": "How are you?"
           }
          }
         ]
@@ -2617,6 +2628,18 @@
             "bopomofo": "ㄐㄧㄣ ㄊㄧㄢ ㄒㄧㄥ ㄑㄧ ㄧ",
             "translation": {
              "en": "Today is Monday."
+            }
+           },
+           {
+            "tiles": [
+             "你",
+             "好",
+             "吗"
+            ],
+            "reading": "nǐ hǎo ma?",
+            "bopomofo": "ㄋㄧˇ ㄏㄠˇ ˙ㄇㄚ",
+            "translation": {
+             "en": "How are you?"
             }
            }
           ]

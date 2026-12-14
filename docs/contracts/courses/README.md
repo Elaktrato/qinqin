@@ -64,14 +64,14 @@ Unknown members are refused (so is a `words` list).
 - **`for`**: `pinyin` or `bopomofo`: the unit is for learners who see that reading notation (a client leaves it out of
   the course it shows while the learner's romanisation setting hides it; `settings/romanisation.json`). Absent: every
   learner.
-- **`notes`** (at most 8): explanation lessons. A note has an id (unique in the unit), a title, 1–8 **pages** and up
+- **`notes`** (at most 8): explanation lessons. A note has an id (unique in the unit, at most 59 bytes: its lesson is `note-<id>`, and a lesson id is at most 64), a title, 1–8 **pages** and up
   to 8 **checks**. A page's `body` is text in the interface languages (`en` required, each at most 8000 bytes;
   paragraphs split by a blank line) with up to 8 **examples** in the course's language (`text` and `reading` at most
   400 bytes each, a `translation` like a title); `asWritten` keeps its Chinese as written (a page that compares the
   scripts) rather than shown in the learner's script. A check has a `prompt`, an optional `say` (a text the voice
-  says; without a voice the check is left out), an `answer` and 1–3 `wrong` answers (titles; none equal to the
-  answer in English). **`choice`** ends the note with a set-up choice: `script` (simplified or traditional, the
-  workspace setting `script`) or `reading` (pinyin, bopomofo or both, the workspace's romanisation switches). **`after:
+  says, at most 400 bytes; without a voice the check is left out), an `answer` and 1–3 `wrong` answers (titles; none
+  equal to the answer or to each other in English). **`choice`** ends the note with a set-up choice: `script` (simplified or traditional, the
+  workspace setting `script`) or `reading` (pinyin, bopomofo or both, the workspace's romanisation switches). `for` and `choice` are for a Chinese course only. **`after:
   "script"`** places the note right after the script lesson. In a Chinese course every example's and every sentence's
   reading is pinyin that converts to bopomofo.
 - **`build`** (at most 12): sentences to build, each 2–12 `tiles` in the right order, an optional `reading` and a
@@ -112,8 +112,8 @@ A unit's words are in teaching order. `counts.byTopic` counts pass-1 placements.
 
 **Lessons.** In path order: the notes without `after`, in the unit's order (`note-<id>`: `{title, choice, pages:
 [{body, examples: [{text, reading, bopomofo, translation}], asWritten}], checks}`, `choice` null when none; `bopomofo`
-is the reading in bopomofo for a Chinese course, one space between syllables, punctuation and hyphens dropped, else
-`""`), `script` (if the unit has characters or scripts: `{characters, scripts}`), the notes with `after: "script"`, the word
+is the reading in bopomofo for a Chinese course, one space between syllables, a neutral-tone syllable with ˙ before it, punctuation and hyphens
+dropped, else `""`), `script` (if the unit has characters or scripts: `{characters, scripts}`), the notes with `after: "script"`, the word
 lessons `words-1` … (`ceil(n/7)` lessons, sizes differing by at most one, the larger first: 5–7 words from 10 words
 on, one lesson of 1–7, two of 4–5 for 8 or 9), each grammar lesson `grammar-<lessonId>` (`{point, available}`) after
 word lesson `ceil(j·W/G)` (`j` its 1-based place, `W` word lessons, `G` grammar lessons; right after the script when

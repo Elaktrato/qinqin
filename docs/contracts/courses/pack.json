@@ -2262,6 +2262,299 @@
     ]
    },
    "error": "is not pinyin"
+  },
+  {
+   "name": "a check with the same wrong answer twice is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             },
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is there twice"
+  },
+  {
+   "name": "a note id longer than 59 bytes is refused (its lesson is note-<id>)",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is longer than 59 bytes"
+  },
+  {
+   "name": "a unit for a reading notation is for a Chinese course only",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "for": "bopomofo"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "for a Chinese course only"
+  },
+  {
+   "name": "a set-up choice is for a Chinese course only",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ],
+          "choice": "script"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "for a Chinese course only"
   }
  ]
 }

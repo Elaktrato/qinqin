@@ -9,7 +9,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { CoursePage, CourseTitle } from '#lib/api/courses.ts';
 	import type { Convert } from './courseScript';
-	import { titleText } from './roadmap';
+	import { uiText } from './uiText';
 
 	let {
 		title,
@@ -35,8 +35,9 @@
 	const ui = getLanguage();
 	const lang = $derived(studyLang(language) ?? language);
 	const shown = (text: string) => (page.asWritten ? text : convert(text));
+	// The body in the learner's script unless the page compares the scripts (Japanese text stays as written).
 	const paragraphs = $derived(
-		titleText(page.body, ui)
+		uiText(page.body, ui, shown)
 			.split(/\n\s*\n/)
 			.map((p) => p.trim())
 			.filter((p) => p !== '')
@@ -44,9 +45,9 @@
 </script>
 
 <article class="note-page">
-	<h2 tabindex="-1" bind:this={heading}>{titleText(title, ui)}</h2>
+	<h2 tabindex="-1" bind:this={heading}>{uiText(title, ui, convert)}</h2>
 	{#if of > 1}<p class="count">{t('courses.page.count', { n, of })}</p>{/if}
-	{#each paragraphs as p, i (i)}<p class="body">{shown(p)}</p>{/each}
+	{#each paragraphs as p, i (i)}<p class="body">{p}</p>{/each}
 	{#if page.examples.length > 0}
 		<ul class="examples">
 			{#each page.examples as e, i (i)}
@@ -65,7 +66,7 @@
 					</div>
 					{#if reading}<span class="reading" lang={readingLang('pinyin', language)}>{reading}</span>{/if}
 					{#if bopomofo}<span class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</span>{/if}
-					<span class="translation">{titleText(e.translation, ui)}</span>
+					<span class="translation">{uiText(e.translation, ui, shown)}</span>
 				</li>
 			{/each}
 		</ul>

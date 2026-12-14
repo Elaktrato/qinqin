@@ -13,7 +13,7 @@
 	"courses.choose.reading.pinyin": "Option: pinyin.",
 	"courses.choose.reading.pinyinNote": "What pinyin is.",
 	"courses.choose.reading.title": "Set-up choice in the Chinese course: pinyin, bopomofo or both.",
-	"courses.choose.saveFailed": "Error when saving the set-up choice failed.",
+	"courses.choose.saveFailed": "Error when saving the set-up choice failed; the lesson goes on anyway (offline), so it points to the settings screen (settings.screens.display).",
 	"courses.choose.script.simplified": "Option: simplified Chinese characters. Keep the Chinese in brackets.",
 	"courses.choose.script.simplifiedNote": "Where simplified characters are used.",
 	"courses.choose.script.title": "Set-up choice in the Chinese course: simplified or traditional characters.",

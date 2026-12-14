@@ -3,7 +3,6 @@
 	// workspace's `script` setting) or how to see the sounds (pinyin, bopomofo or both, the workspace's romanisation
 	// setting). The pick is saved at once and can be changed later in Settings → Reading aids; the lesson goes on once
 	// a pick is saved.
-	import { errorText } from '#lib/api/apiErrors.ts';
 	import type { CourseChoice } from '#lib/api/courses.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -73,8 +72,11 @@
 			await session.workspaces.setSettings(workspaceId, patch);
 			saved = true;
 			onpick(next);
-		} catch (err) {
-			error = errorText(err, t('courses.choose.saveFailed'));
+		} catch {
+			// Offline or a server error: the lesson goes on (the learner can set it in Settings later), and picking
+			// another option tries again.
+			error = t('courses.choose.saveFailed');
+			onpick(next);
 		}
 	}
 

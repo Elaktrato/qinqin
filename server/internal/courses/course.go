@@ -26,6 +26,7 @@ const (
 	maxTitleBytes  = 200
 	maxTextBytes   = 8000
 	maxIDBytes     = 64
+	maxNoteIDBytes = maxIDBytes - len("note-") // a note is served as the lesson note-<id>
 	maxQuestions   = 200
 	maxEstimate    = 100000
 	maxNotes       = 8
@@ -440,6 +441,10 @@ func (u Unit) checkLessons() error {
 		if err := checkID(n.ID, ids); err != nil {
 			return fmt.Errorf("note id %q%w", n.ID, err)
 		}
+		if len(n.ID) > maxNoteIDBytes {
+			// The lesson is served as note-<id>, and a progress event's lesson id is at most maxIDBytes.
+			return fmt.Errorf("note id %q is longer than %d bytes", n.ID, maxNoteIDBytes)
+		}
 		if err := n.check(); err != nil {
 			return fmt.Errorf("note %s: %w", n.ID, err)
 		}
@@ -466,10 +471,19 @@ func (u Unit) checkLessons() error {
 	return nil
 }
 
-// checkReadings: in a Chinese course, every reading of a note's examples and of the sentences to build is pinyin that
+// checkReadings: for and a note's choice are for a Chinese course only; in a Chinese course, every reading of a note's examples and of the sentences to build is pinyin that
 // converts to bopomofo.
 func (u Unit) checkReadings(language string) error {
 	if language != "zh" {
+		// Reading notations and the script choice are Chinese settings.
+		if u.For != "" {
+			return fmt.Errorf("for %q is for a Chinese course only", u.For)
+		}
+		for _, n := range u.Notes {
+			if n.Choice != "" {
+				return fmt.Errorf("note %s: choice %q is for a Chinese course only", n.ID, n.Choice)
+			}
+		}
 		return nil
 	}
 	bad := func(r string) bool { return r != "" && bopomofoOf(r, language) == "" }
@@ -548,6 +562,7 @@ func (c Check) check() error {
 	if len(c.Wrong) == 0 || len(c.Wrong) > 3 {
 		return fmt.Errorf("%d wrong answers, 1 to 3", len(c.Wrong))
 	}
+	seen := map[string]bool{}
 	for _, w := range c.Wrong {
 		if err := w.check(); err != nil {
 			return fmt.Errorf("wrong answer: %w", err)
@@ -555,6 +570,10 @@ func (c Check) check() error {
 		if w["en"] == c.Answer["en"] {
 			return errors.New("a wrong answer is the answer")
 		}
+		if seen[w["en"]] {
+			return fmt.Errorf("the wrong answer %q is there twice", w["en"])
+		}
+		seen[w["en"]] = true
 	}
 	return nil
 }

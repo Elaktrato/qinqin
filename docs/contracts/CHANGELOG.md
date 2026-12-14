@@ -10,8 +10,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`courses/pack.json`, `courses/fill.json`**: a unit may hold `notes` (explanation lessons: pages with examples,
   quick checks, an optional set-up `choice` of `script` or `reading`, placed first or `after: "script"`), `build`
   (sentences to put together from tiles) and `for` (`pinyin` or `bopomofo`: shown only to learners who see that
-  notation). The fill serves them as lessons `note-<id>` (kind `note`) and `build` (kind `build`), each example and
-  sentence with its `bopomofo` worked out from its pinyin, and every filled unit gains `for` (null when absent). A
+  notation; `for` and `choice` are for a Chinese course only, a note id is at most 59 bytes). The fill serves them as lessons `note-<id>` (kind `note`) and `build` (kind `build`), each example and
+  sentence with its `bopomofo` worked out from its pinyin (a neutral-tone syllable with ˙ before it), and every filled unit gains `for` (null when absent). A
   client skips the kinds it does not know, as before.
 - **`settings/workspace-settings.json`**: a new key `script`, `"simplified"` (the default) or `"traditional"`: the
   Chinese characters the course shows.

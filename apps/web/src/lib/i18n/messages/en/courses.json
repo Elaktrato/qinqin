@@ -13,7 +13,7 @@
 	"courses.choose.reading.pinyin": "Pinyin (mā)",
 	"courses.choose.reading.pinyinNote": "Latin letters with tone marks; used for typing and in most dictionaries",
 	"courses.choose.reading.title": "How do you want to see the sounds?",
-	"courses.choose.saveFailed": "Your choice could not be saved. Try again.",
+	"courses.choose.saveFailed": "Your choice could not be saved. You can go on, and set it later in Settings → Reading aids.",
 	"courses.choose.script.simplified": "Simplified (简体字)",
 	"courses.choose.script.simplifiedNote": "Mainland China, Singapore, Malaysia; the HSK exam",
 	"courses.choose.script.title": "Which characters do you want to learn?",

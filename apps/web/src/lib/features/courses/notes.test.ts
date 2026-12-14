@@ -44,6 +44,22 @@ describe('note lessons', () => {
 		const flow = buildLessonFlow({ ...base, voice: false, lesson: note })!;
 		expect(questions(flow.steps).map((q) => q.prompt)).toEqual(['Where?']);
 	});
+
+	it('ask the checks in the learner script; what the voice says stays as written', () => {
+		const counted: CourseLesson = {
+			...note,
+			checks: [
+				{ prompt: { en: 'Which means two people?' }, answer: { en: '两个人' }, wrong: [{ en: '二个人' }] },
+				{ prompt: { en: 'Which tone?' }, say: '两', answer: { en: '3rd' }, wrong: [{ en: '1st' }] }
+			]
+		};
+		const convert = (text: string) => text.replaceAll('两', '兩').replaceAll('个', '個');
+		const flow = buildLessonFlow({ ...base, voice: true, convert, lesson: counted })!;
+		const [two, tone] = questions(flow.steps);
+		expect(two).toMatchObject({ answer: '兩個人' });
+		expect([...two.choices].sort()).toEqual(['二個人', '兩個人']);
+		expect(tone).toMatchObject({ say: '两' });
+	});
 });
 
 describe('sentences to build', () => {
