@@ -297,152 +297,182 @@
 				{
 					"text": "ㄇㄚ",
 					"roman": "mā",
-					"gloss": "mum (媽)"
+					"gloss": "mum (媽)",
+					"sound": "媽"
 				},
 				{
 					"text": "ㄅㄚ",
 					"roman": "bā",
-					"gloss": "eight (八)"
+					"gloss": "eight (八)",
+					"sound": "八"
 				},
 				{
 					"text": "ㄉㄚˋ",
 					"roman": "dà",
-					"gloss": "big (大)"
+					"gloss": "big (大)",
+					"sound": "大"
 				},
 				{
 					"text": "ㄏㄠˇ",
 					"roman": "hǎo",
-					"gloss": "good (好)"
+					"gloss": "good (好)",
+					"sound": "好"
 				},
 				{
 					"text": "ㄋㄧˇ",
 					"roman": "nǐ",
-					"gloss": "you (你)"
+					"gloss": "you (你)",
+					"sound": "你"
 				},
 				{
 					"text": "ㄨㄛˇ",
 					"roman": "wǒ",
-					"gloss": "I, me (我)"
+					"gloss": "I, me (我)",
+					"sound": "我"
 				},
 				{
 					"text": "ㄊㄚ",
 					"roman": "tā",
-					"gloss": "he, she (他, 她)"
+					"gloss": "he, she (他, 她)",
+					"sound": "他"
 				},
 				{
 					"text": "ㄕˋ",
 					"roman": "shì",
-					"gloss": "to be (是)"
+					"gloss": "to be (是)",
+					"sound": "是"
 				},
 				{
 					"text": "ㄅㄨˋ",
 					"roman": "bù",
-					"gloss": "not (不)"
+					"gloss": "not (不)",
+					"sound": "不"
 				},
 				{
 					"text": "ㄖㄣˊ",
 					"roman": "rén",
-					"gloss": "person (人)"
+					"gloss": "person (人)",
+					"sound": "人"
 				},
 				{
 					"text": "ㄕˊ",
 					"roman": "shí",
-					"gloss": "ten (十)"
+					"gloss": "ten (十)",
+					"sound": "十"
 				},
 				{
 					"text": "ㄙˋ",
 					"roman": "sì",
-					"gloss": "four (四)"
+					"gloss": "four (四)",
+					"sound": "四"
 				},
 				{
 					"text": "ㄌㄧㄡˋ",
 					"roman": "liù",
-					"gloss": "six (六)"
+					"gloss": "six (六)",
+					"sound": "六"
 				},
 				{
 					"text": "ㄑㄧ",
 					"roman": "qī",
-					"gloss": "seven (七)"
+					"gloss": "seven (七)",
+					"sound": "七"
 				},
 				{
 					"text": "ㄐㄧㄡˇ",
 					"roman": "jiǔ",
-					"gloss": "nine (九)"
+					"gloss": "nine (九)",
+					"sound": "九"
 				},
 				{
 					"text": "ㄩˇ",
 					"roman": "yǔ",
-					"gloss": "rain (雨)"
+					"gloss": "rain (雨)",
+					"sound": "雨"
 				},
 				{
 					"text": "ㄒㄩㄝˊ",
 					"roman": "xué",
-					"gloss": "to study (學)"
+					"gloss": "to study (學)",
+					"sound": "學"
 				},
 				{
 					"text": "ㄔ",
 					"roman": "chī",
-					"gloss": "to eat (吃)"
+					"gloss": "to eat (吃)",
+					"sound": "吃"
 				},
 				{
 					"text": "ㄏㄜ",
 					"roman": "hē",
-					"gloss": "to drink (喝)"
+					"gloss": "to drink (喝)",
+					"sound": "喝"
 				},
 				{
 					"text": "ㄕㄨ",
 					"roman": "shū",
-					"gloss": "book (書)"
+					"gloss": "book (書)",
+					"sound": "書"
 				},
 				{
 					"text": "ㄕㄢ",
 					"roman": "shān",
-					"gloss": "mountain (山)"
+					"gloss": "mountain (山)",
+					"sound": "山"
 				},
 				{
 					"text": "ㄖˋ",
 					"roman": "rì",
-					"gloss": "sun, day (日)"
+					"gloss": "sun, day (日)",
+					"sound": "日"
 				},
 				{
 					"text": "ㄩㄝˋ",
 					"roman": "yuè",
-					"gloss": "moon, month (月)"
+					"gloss": "moon, month (月)",
+					"sound": "月"
 				},
 				{
 					"text": "ㄋㄧㄢˊ",
 					"roman": "nián",
-					"gloss": "year (年)"
+					"gloss": "year (年)",
+					"sound": "年"
 				},
 				{
 					"text": "ㄊㄧㄢ",
 					"roman": "tiān",
-					"gloss": "day, sky (天)"
+					"gloss": "day, sky (天)",
+					"sound": "天"
 				},
 				{
 					"text": "ㄍㄜ",
 					"roman": "gē",
-					"gloss": "older brother (哥)"
+					"gloss": "older brother (哥)",
+					"sound": "哥"
 				},
 				{
 					"text": "ㄉㄧˋ",
 					"roman": "dì",
-					"gloss": "younger brother (弟)"
+					"gloss": "younger brother (弟)",
+					"sound": "弟"
 				},
 				{
 					"text": "ㄓㄨㄥ",
 					"roman": "zhōng",
-					"gloss": "middle (中)"
+					"gloss": "middle (中)",
+					"sound": "中"
 				},
 				{
 					"text": "ㄦˋ",
 					"roman": "èr",
-					"gloss": "two (二)"
+					"gloss": "two (二)",
+					"sound": "二"
 				},
 				{
 					"text": "ㄈㄢˋ",
 					"roman": "fàn",
-					"gloss": "meal, rice (飯)"
+					"gloss": "meal, rice (飯)",
+					"sound": "飯"
 				}
 			]
 		}

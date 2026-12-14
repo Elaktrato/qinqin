@@ -45,6 +45,8 @@ export interface ScriptWord {
 	roman: string;
 	/** English gloss (content, not interface text). */
 	gloss: string;
+	/** What the voice says: the word itself, or the characters a notation spells (bopomofo). */
+	sound: string;
 }
 
 export interface ScriptSystem {

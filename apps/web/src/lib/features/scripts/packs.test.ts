@@ -105,4 +105,9 @@ describe('the script data', () => {
 		expect(new Set(b.items.map((i) => i.key)).size).toBe(37);
 		expect(b.items.find((i) => i.glyph === 'ㄩ')?.sounds).toEqual(['ü', 'v', 'yu']);
 	});
+
+	it('gives the voice the characters a bopomofo word spells, and other words as written', () => {
+		for (const w of systemById('bopomofo')!.words) expect(w.sound).toMatch(/^\p{Script=Han}+$/u);
+		for (const w of systemById('hangul')!.words) expect(w.sound).toBe(w.text);
+	});
 });
