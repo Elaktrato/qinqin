@@ -336,7 +336,7 @@ this page names (one that starts at a top-level folder) pointing at a file that 
 - A compromised client device or browser; physical access to an unlocked phone.
 - Volumetric denial of service; resource caps the self-hoster leaves off (`mem_limit`, `cpus`).
 - Licence questions of data packs (`docs/sources.md`).
-- Self-builds with changed code or build arguments, and forks.
+- Self-builds with changed code or with build arguments other than the documented `WITH_*` switches, and forks.
 
 ## Focus areas for the review
 
