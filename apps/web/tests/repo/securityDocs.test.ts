@@ -3,10 +3,10 @@ import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { mdAnchors } from '#lib/testing/mdAnchors.ts';
 
-// The security pages stay true (#424 follow-up): the threat model (docs/security/threat-model.md) points reviewers at code, so a path it
-// names that was renamed or deleted sends the next review to the wrong place. Every relative link of SECURITY.md and
-// docs/security/*.md resolves (its #anchor too), every backticked repository path exists, and the threat model keeps
-// the sections a review starts from.
+// The security pages stay true (#424 follow-up): the threat model (docs/security/threat-model.md) points reviewers at
+// code, so a path it names that was renamed or deleted sends the next review to the wrong place. Every relative link of
+// SECURITY.md and docs/security/*.md resolves (its #anchor too), every backticked full repository path (one that starts
+// at a top-level folder) exists, and the threat model keeps the sections a review starts from.
 const root = resolve(__dirname, '../../../..');
 const dir = resolve(root, 'docs/security');
 

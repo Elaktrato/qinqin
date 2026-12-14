@@ -195,7 +195,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| I | Shared text stays readable after its author leaves the group or unfriends | A group share counts only while the author is an active member (`journalshare`); unfriending ends direct shares | none |
+| I | Shared text stays readable after its author leaves the group or unfriends | A group share counts only while the author is an active member (`journalshare`); unfriending ends direct shares | A deck published to the group stays (accepted) |
 | I | A former member keeps reading a group's shares | A viewer sees a group's shares and decks only while an active member | Copies of a shared deck a member already imported (accepted) |
 | E | A group admin reaches members' private data or another group | Group routes 404 to non-members; group-admin scope limited to the group; hides scoped to the group | none |
 | D | Harassment past a block | Two-way silent blocks, `safety.CanInteract` before every contact, reports and per-feature budgets | none |
@@ -273,8 +273,9 @@ Decisions the project made on purpose. A change to one of them is a change to th
   bound to a device.
 - **Supply-chain zero-days.** Dependabot updates below a major version are merged automatically after a cooldown when
   CI passes; a malicious release nobody has flagged yet can get in. Unfixable findings ship under dated exceptions.
-- **Outbound targets without TLS.** An administrator may point a custom AI endpoint, the mail server or the update
-  provider's webhook at a LAN address without TLS.
+- **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the update provider's webhook at
+  a LAN address without TLS, and may send mail without TLS to any mail server (only sign-in credentials need TLS);
+  mail then carries reset links and codes in clear.
 - **Updates pull by tag.** The host update agent pulls the compose file's tag and does not check the cosign signature;
   the hardening guide shows how to verify an image by hand. Verification in the agent is planned (#582).
 - **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
