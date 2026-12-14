@@ -516,3 +516,36 @@ func TestTwoUploadsOfOneUserNeverBothSurvive(t *testing.T) {
 		t.Errorf("the surviving stage: %d %s", st, v.Status)
 	}
 }
+
+// A restore replaces all of the user's data: an account whose sign-in asks
+// for an emailed code confirms it with one too, never the password alone
+// (#424 review).
+func TestRestoreAsksAnEmailStepAccountForTheMailedCode(t *testing.T) {
+	done := make(chan int64, 16)
+	e := newMailEnv(t, mailOpts{configure: true, apiOpts: []api.Option{api.WithStageDone(done)}})
+	setAuthSetting(t, e.db, "email_policy", "optional")
+	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
+	if _, err := e.db.Exec(`UPDATE users SET email = 'bob@example.org', email_norm = 'bob@example.org', email_verified_at = 't' WHERE username = 'bobby'`); err != nil {
+		t.Fatal(err)
+	}
+	const pw = "Secret-pass-1-bobby"
+	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/email", bob, map[string]any{"enabled": true, "password": pw}); r.StatusCode != 200 {
+		t.Fatal(r.StatusCode)
+	}
+	be := &backupEnv{ts: e.ts, db: e.db, done: done}
+	archive := be.export(t, bob)
+	_, rt, _ := be.upload(t, bob, archive)
+	be.wait(t)
+	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": pw}); c != 403 || eb.Error != "code_required" {
+		t.Errorf("with the password alone = %d %+v, want 403 code_required", c, eb)
+	}
+	before := len(e.inbox())
+	if r := doJSON(t, "POST", e.ts.URL, "/api/account/confirm/code", bob, nil); r.StatusCode != 202 {
+		t.Fatalf("confirm/code = %d", r.StatusCode)
+	}
+	code := codeIn(t, e.waitMails(t, before+1)[before])
+	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": pw, "code": code}); c != 202 {
+		t.Fatalf("with the mailed code = %d %+v", c, eb)
+	}
+	be.wait(t)
+}

@@ -5,6 +5,8 @@
 	import type { Chapter } from '#lib/api/types.ts';
 	import { IconButton } from '#lib/ui/index.ts';
 	import BookPhoto from './BookPhoto.svelte';
+	import ComprehensionCheck from './ComprehensionCheck.svelte';
+	import { passageOf } from './comprehension';
 	import ChapterText from './ChapterText.svelte';
 	import ReadingRuler from './ReadingRuler.svelte';
 	import { wordCountsSupported } from './wordsPanel';
@@ -96,6 +98,16 @@
 		enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler}
 	/>
 </article>
+{#if reader.book?.language && !reader.display.vertical}
+	<!-- #235: comprehension questions about this chapter, with the learner's own AI key. -->
+	{#key content.n}
+		<ComprehensionCheck
+			language={reader.book.language}
+			text={passageOf(content.data.paragraphs)}
+			textLang={reader.textLang}
+		/>
+	{/key}
+{/if}
 {@render chapterNav()}
 {#if reader.display.vertical && reader.lookup.info !== null}
 	<!-- Room under the column, so the phone sheet can lift a word at its foot (keepWordAbove). -->

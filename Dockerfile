@@ -213,6 +213,9 @@ COPY --from=images /out /opt/qinqin/images
 # The Japanese stroke-order pack (CC BY-SA 3.0, about 7 MB), when built with WITH_KANJIVG=1
 # (the default); its own root, after the Hanzi Writer pack.
 COPY --from=kanjivg /out /opt/qinqin/kanjivg
+# Forwarded client addresses are not believed unless set (#424): the same default
+# as docker-compose.yml, also for `docker run` and other orchestrators.
+ENV QINQIN_TRUSTED_PROXIES=none
 ENV QINQIN_DATA=/data QINQIN_PACKS=/opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/images,/opt/qinqin/kanjivg
 VOLUME /data
 EXPOSE 8080

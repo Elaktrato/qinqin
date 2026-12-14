@@ -26,7 +26,7 @@ user's point of view, is on [Import formats](Import-formats).
   server instead ([Data packs](Admin-data-packs)).
 - **File names** the user's device sends are only shown, never used to store anything: control and bidi characters
   are removed. Files are stored under names the server makes, in the data directory, readable only by the server.
-- **Pictures** are decoded only after their size is checked (at most 25 megapixels) and are always stored as fresh
+- **Pictures** are decoded only after their size is checked (at most 25 megapixels, and 100 MiB once decoded: a 16-bit picture of more than 12.5 megapixels is refused) and are always stored as fresh
   JPEGs, which removes EXIF data, GPS locations and anything else hidden in the original file.
 
 ## Zip files

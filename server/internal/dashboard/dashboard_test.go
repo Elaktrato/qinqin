@@ -164,3 +164,44 @@ func TestComputeStatementsDoNotGrowWithUsers(t *testing.T) {
 		t.Errorf("statements %d for 3 users, %d for 120", a, b)
 	}
 }
+
+// A day on which four members studied but only one to three reviewed is
+// hidden: its reviews would be one or two people's (#382 review). Two
+// requests working out the same day answer the one kept row.
+func TestGroupUsageHidesADayWithFewReviewers(t *testing.T) {
+	db := dbtest.Open(t)
+	exec(t, db, `INSERT INTO user_groups (id, name, name_norm, created_at, updated_at) VALUES (1, 'g', 'g', ?, ?)`, stamp(now), stamp(now))
+	day := time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC)
+	var ids []int64
+	for i, name := range []string{"ann", "ben", "cat", "dan"} {
+		id := user(t, db, name, now.Add(-10*24*time.Hour))
+		exec(t, db, `INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES (1, ?, 'member', 'active', ?, ?, ?)`,
+			id, i+1, stamp(now.Add(-5*24*time.Hour)), stamp(now))
+		ids = append(ids, id)
+		event(t, db, id, day, "lesson", `{}`)
+	}
+	event(t, db, ids[1], day, "review", `{"cardId":"c1","grade":3}`)
+	for range 2 {
+		g, err := dashboard.ComputeGroup(ctx, db, 1, now, 2, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(g.Days) != 2 || g.Days[1].Day != "2026-12-01" || !g.Days[1].Hidden || g.Days[1].Reviews != 0 {
+			t.Fatalf("days %+v, want 2026-12-01 hidden", g.Days)
+		}
+	}
+	var reviews, reviewers int
+	if err := db.QueryRow(`SELECT reviews, reviewers FROM group_usage_days WHERE day = '2026-12-01'`).Scan(&reviews, &reviewers); err != nil || reviews != 1 || reviewers != 1 {
+		t.Errorf("kept row %d reviews by %d (%v), want 1 by 1", reviews, reviewers, err)
+	}
+	// With four reviewers the day shows.
+	for _, id := range ids[1:] {
+		event(t, db, id, day.Add(time.Hour), "review", `{"cardId":"c2","grade":3}`)
+	}
+	event(t, db, ids[0], day.Add(time.Hour), "review", `{"cardId":"c2","grade":3}`)
+	exec(t, db, `DELETE FROM group_usage_days`)
+	g, err := dashboard.ComputeGroup(ctx, db, 1, now, 2, true)
+	if err != nil || g.Days[1].Hidden || g.Days[1].Reviews != 5 || g.Days[1].ActiveUsers != 4 {
+		t.Errorf("days %+v (%v), want 2026-12-01 shown with 5 reviews", g.Days, err)
+	}
+}

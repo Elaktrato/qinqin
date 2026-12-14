@@ -6,6 +6,7 @@ import {
 	MAINTENANCE_POLL_ON_MS,
 	MaintenanceState,
 	maintenanceEndText,
+	maintenanceMessageText,
 	parseMaintenance
 } from './state.svelte';
 
@@ -109,5 +110,26 @@ describe('maintenanceEndText', () => {
 		expect(maintenanceEndText(null)).toBeNull();
 		expect(maintenanceEndText('not a time')).toBeNull();
 		expect(maintenanceEndText('2026-12-02T12:00:00Z')).toMatch(/\d/);
+	});
+});
+
+describe('maintenanceMessageText', () => {
+	it("shows an update's own messages in the interface's language, and the administrator's as written", async () => {
+		const { readFileSync } = await import('node:fs');
+		const go = readFileSync(
+			new URL('../../../../../server/internal/update/maintenance.go', import.meta.url),
+			'utf8'
+		);
+		// The Go strings this file recognises (#380).
+		expect(go).toContain('"Updating to version %s. Changes are paused for a few minutes."');
+		const held = /const HeldMessage = "([^"]+)"/.exec(go)?.[1] ?? '';
+		expect(maintenanceMessageText(held)).toBe(
+			'An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance.'
+		);
+		expect(held).not.toBe('');
+		expect(maintenanceMessageText('Updating to version 0.13.0. Changes are paused for a few minutes.')).toBe(
+			'Updating to version 0.13.0. Changes are paused for a few minutes.'
+		);
+		expect(maintenanceMessageText('Back at noon')).toBe('Back at noon');
 	});
 });

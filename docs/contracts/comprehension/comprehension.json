@@ -1,0 +1,16 @@
+{
+  "doc": "Comprehension questions for a chapter or text (#235), with the learner's own AI provider and key. limits: the server's caps (Go: server/internal/comprehension/comprehension_test.go; web: apps/web/src/lib/features/reader/comprehension.test.ts). kinds: the question kinds. levels: as the examples and the conversation partner. questions and verdict: an answer of each route.",
+  "routes": ["POST /api/reader/comprehension", "POST /api/reader/comprehension/judge"],
+  "kinds": ["choice", "short"],
+  "levels": ["beginner", "elementary", "intermediate", "advanced"],
+  "limits": { "passageRunes": 6000, "answerRunes": 300, "questionRunes": 300, "optionRunes": 200, "minOptions": 2, "maxOptions": 5, "maxQuestions": 5, "minQuestions": 2, "explanationRunes": 400, "quoteRunes": 400 },
+  "questions": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "questions": [
+      { "kind": "choice", "question": "他去哪儿了？", "translation": "Where did he go?", "options": ["北京", "上海", "广州"], "correct": 0, "answer": "", "quote": "他昨天去了北京。" },
+      { "kind": "short", "question": "他高兴吗？", "translation": "Was he happy?", "options": [], "correct": null, "answer": "很高兴", "quote": "他很高兴。" }
+    ]
+  },
+  "verdict": { "correct": true, "explanation": "Yes: he was very happy.", "quote": "他很高兴。" }
+}

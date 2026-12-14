@@ -105,6 +105,14 @@ describe('the app shortcuts', () => {
 			'qinqin.shell.CHANGE_SERVER'
 		]);
 	});
+	it('Change server goes through an activity no other app can start (#424 review)', () => {
+		const target = /android:shortcutId="change_server"[\s\S]*?android:targetClass="([^"]+)"/.exec(shortcuts)?.[1];
+		expect(target).toBe('qinqin.shell.ChangeServerActivity');
+		const decl = /<activity\s[^>]*android:name="\.ChangeServerActivity"[^>]*>/.exec(manifest)?.[0] ?? '';
+		expect(decl).toContain('android:exported="false"');
+		// MainActivity is exported: it must not act on the shortcut's action itself.
+		expect(read('java/qinqin/shell/MainActivity.java')).not.toContain('CHANGE_SERVER');
+	});
 	it('every shortcut has an icon but Change server, and every label exists', () => {
 		expect([...shortcuts.matchAll(/android:icon="@drawable\/(ic_shortcut_[a-z_]+)"/g)].map((m) => m[1])).toEqual([
 			'ic_shortcut_study',

@@ -31,8 +31,10 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `recipient_required` | 422 | A test mail needs a recipient and the account has no email address. |
 | `secret_unavailable` | 409 | QINQIN_SECRET is missing or invalid, so a secret (mail password, two-factor secret, off-site backup credential) cannot be stored. |
 | `smtp_test_failed` | 502 | The test mail failed. The body carries category (connect, blocked, tls, auth, sender, recipient, timeout, protocol) and smtpCode when the server gave a reply code; never the server's text. |
-| `code_invalid` | 403 | A one-time code (email code, authenticator code, recovery code) is wrong. The emailed-code and sign-in second steps carry attemptsLeft; the re-authentication checks before an account or administrator action do not (their budget is per user). 403 on routes with a session, 401 on the anonymous sign-in steps (login/mfa, email-login/verify), so the client never mistakes it for a lost session. |
-| `challenge_expired` | 403 | The code challenge is gone: expired (10 minutes), spent, or tried 5 times. Start again (401 on the anonymous sign-in steps, 403 with a session). |
+| `code_invalid` | 403 | A one-time code (email code, authenticator code, recovery code) is wrong. The emailed-code and sign-in second steps carry attemptsLeft, and so does the code mailed by POST /api/account/confirm/code (#424; after its 5th wrong try the challenge is spent, challenge_expired); the other re-authentication checks before an account or administrator action do not (their budget is per user). 403 on routes with a session, 401 on the anonymous sign-in steps (login/mfa, email-login/verify), so the client never mistakes it for a lost session. |
+| `code_required` | 403 | An own-account change that asks for the account's second step came without code, and that second step is an emailed code (#424): POST /api/account/confirm/code mails one; send it as code (a recovery code of an account that still holds one works too). Accounts with an authenticator or a passkey get code_invalid for a missing code, as before. |
+| `no_email_step` | 409 | POST /api/account/confirm/code for an account whose sign-in does not ask for an emailed code (it has an authenticator or a passkey, no email second step, or mail cannot reach its address): there is no code to mail. |
+| `challenge_expired` | 403 | The code challenge is gone: expired (10 minutes), spent, or tried 5 times (also the code mailed to confirm an own-account change, #424: ask for a new one). Start again (401 on the anonymous sign-in steps, 403 with a session). |
 | `nothing_to_verify` | 409 | Resend asked for a code but the account has no unverified email address and no pending change waiting for its new address's code (#378). |
 | `setup_expired` | 409 | The authenticator setup (10 minutes) expired before its first code was confirmed. Start the setup again. |
 | `not_enabled` | 409 | The method the request changes is not on (disable or regenerate without an authenticator). |
@@ -66,7 +68,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone (or a sign-in provider whose two-step sign-in is not trusted, #337, when the second step is email) cannot sign in: use the password. |
 | `maintenance` | 503 | The server is in maintenance (#340, maintenance/): every write is refused before it runs, and a sign-in that is not an administrator's. The body carries maintenance {active, message, until}; Retry-After is the seconds to the expected end when one is set. Nothing was stored: a client keeps what it queued (the review outbox, the lookup buffer) and sends it after maintenance. |
 | `maintenance_forced` | 409 | PUT /api/admin/maintenance tried to end a maintenance that QINQIN_MAINTENANCE forces on: remove the variable and restart the server. |
-| `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |
+| `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. The same account's own-account changes that ask for the second step (an access token, a passkey or an authenticator, linking a provider, the email address, applying a personal restore, deleting the account, turning emailed codes off) are refused the same way (#424). Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
 | `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
@@ -164,12 +166,12 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `refused` | 422 | The AI declined to answer. |
 | `truncated` | 422 | The AI answer was cut off (too long). |
 | `bad_reply` | 422 | The AI answer could not be parsed. |
-| `too_long` | 413 | Journal review: the text is longer than 5,000 characters. Conversation partner and follow-up questions: the message or question is over its limit. |
-| `empty` | 422 | Journal review or ideas: there is no text to work with. Conversation partner and follow-up questions: the message or question is blank. |
+| `too_long` | 413 | Journal review: the text is longer than 5,000 characters. Conversation partner and follow-up questions: the message or question is over its limit. Comprehension questions: the passage is over 6,000 code points, or the answer judged over 300. |
+| `empty` | 422 | Journal review or ideas: there is no text to work with. Conversation partner and follow-up questions: the message or question is blank. Comprehension questions: the passage, or the answer judged, is blank. |
 | `photo_too_large` | 413 | POST /api/journal/photos: the photo is larger than 10 MB. POST /api/account/avatar: the picture is larger than 5 MB. |
 | `unsupported_image` | 415 | POST /api/journal/photos and POST /api/account/avatar: not a JPEG, PNG or WebP image (judged by the content; SVG and GIF are not). |
 | `animated_image` | 415 | POST /api/account/avatar: an animated picture (APNG or animated WebP); only still pictures can be a profile picture. |
-| `image_too_large` | 422 | POST /api/journal/photos: the photo has more than 25 megapixels. POST /api/account/avatar: more than 25 megapixels, more than 8192 pixels a side or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). |
+| `image_too_large` | 422 | POST /api/journal/photos and POST /api/recognize: the picture has more than 25 megapixels or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). POST /api/account/avatar: more than 25 megapixels, more than 8192 pixels a side or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). |
 | `conversation_full` | 409 | Journal conversation partner: the conversation holds the maximum of 50 messages; save it or start a new one. |
 | `wrong_language` | 422 | Journal conversation partner: the AI's reply was not (mostly) in the workspace language; nothing was stored, send again. |
 | `examples_full` | 409 | AI example sentences: the word has the maximum of 10 kept AI examples; delete one first. |

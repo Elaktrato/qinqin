@@ -246,6 +246,16 @@ func scopeWhere(sc Scope) (string, []any) {
 	return "r.group_id = ? AND r.target_id <> ?", []any{sc.GroupID, sc.Viewer}
 }
 
+// CountOpen is how many open reports a scope's queue holds: the same
+// condition as List, so a group admin's count never includes a report
+// about themselves (the group dashboard, #382).
+func (s *Store) CountOpen(ctx context.Context, sc Scope) (int64, error) {
+	where, args := scopeWhere(sc)
+	var n int64
+	err := s.DB.QueryRowContext(ctx, `SELECT COUNT(*) FROM reports r WHERE `+where+` AND r.status = ?`, append(args, StatusOpen)...).Scan(&n)
+	return n, err
+}
+
 // MaxList is how many reports a queue lists at most (newest first).
 const MaxList = 200
 

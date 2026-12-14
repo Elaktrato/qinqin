@@ -5,10 +5,36 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- **Docker without the compose file:** the image now sets `QINQIN_TRUSTED_PROXIES=none`, as `docker-compose.yml`
+  already did. If you run the image some other way behind a reverse proxy and left the variable empty, set it to your
+  proxy's address or `private`, or everyone shares one sign-in limit
+  ([Reverse proxy and trusted proxies](https://github.com/Elaktrato/qinqin/wiki/Admin-proxy-and-rate-limiting#trusted-proxies-and-client-addresses)).
 
 ## Changed
 
+- **Check my understanding (#235).** With your own AI key, the end of a chapter in the reader offers up to five
+  questions about it at your level, in the text's language with English on tap. Multiple choice is graded on the
+  spot; a short answer gets a short, kind explanation from the AI with the sentence that answers it. Only the
+  chapter's text is sent.
+- **Group admins get a dashboard for their group (#382).** The group's Activity page starts with the group's totals:
+  members, how many studied in the last 7 and 30 days, a daily chart of active members or reviews, open reports and
+  waiting dictionary corrections. Like the server dashboard, it shows numbers only, never a member's own.
+- **The lookup popup says where a meaning comes from (#381).** Meanings from a group or personal dictionary are
+  labelled "Group dictionary" or "Personal dictionary", and a meaning an approved correction changed says "Corrected
+  on this server" or "Corrected in your group", as on the word's page. Furigana in the reader follow an approved
+  reading correction too.
+- **Updates switch maintenance mode on and off by themselves (#380).** Pressing Update now puts the server into
+  maintenance before the restart, so learners do not write while it is updated, and the new version ends it once it
+  runs. A failed update leaves maintenance on, with a notice on the update page, until an administrator has checked
+  the server. Maintenance you switched on yourself stays as you set it.
+- **Better short meanings on Japanese cards (#383).** The short English meanings shown first on Japanese cards and in
+  the lookup popup (Waller's, via OpenJLPT) were reviewed: about a hundred that were wrong or misleading now say what
+  the word means (掛ける was only "to call by phone", カンニング "cunning", 混ぜる "to be mixed", 書留 "writing down"),
+  Waller's notation such as "(abbreviation)" is gone, a word has at most five short meanings, and a word read two ways
+  no longer shows the other reading's meaning (汚す よごす showed "to disgrace" first). The full JMdict meanings are a
+  tap away as before. For administrators: the updated pack
+  (`ja-glosses-openjlpt`, version `openjlpt@0d1d341+fixes@7e43b6c`) comes in with **Settings → Admin → Updates → Run seed**
+  ([Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences)).
 - **A new start for the Chinese course.** The course no longer opens with characters. Its first units ask which
   characters you want to learn (**simplified** or **traditional**) and how you want to see the sounds (**pinyin**,
   **bopomofo** or both), with what each is and where it is used, then explain the sounds and the tones, pinyin spelling
@@ -178,3 +204,21 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
 - **Speech engine:** siphasher 1.0.5 (`ort` 2.0.0-rc.15 and jpreprocess 0.17.0 are already the newest).
 - **Image:** Node 26.15.0 for the web build stage; the Go build stage moves to `golang:1.27-alpine3.25`.
 - **CI:** govulncheck v1.11.0. Every action was already at its newest release.
+
+## Security
+
+- **Found by the second independent security review (#424) and fixed**, each with a test that failed first; the report
+  is [`docs/security/review-v0.13.md`](../security/review-v0.13.md):
+  - *Medium:* with emailed codes as the only second step, adding a passkey or an authenticator app, a new access
+    token, linking an account, changing the email address, deleting the account and turning emailed codes off ask for
+    a code mailed for that change (**Email me a code** under the field), not the password alone. This closes the
+    v0.10.0 known issue about turning emailed codes off. For client authors: `POST /api/account/confirm/code`,
+    `emailStep` on `/api/auth/me`, the error `code_required` (contract 173, migration 124).
+  - *Medium:* a journal entry shared with a group stops reaching that group when its author leaves it.
+  - *Medium:* importing a text (an epub or a web page) counts what is stored towards the books quota.
+  - *Medium:* the code that confirms an email address has the same attempt limit as the sign-in code.
+  - *Medium:* a personal restore keeps the newest three safety exports and the oldest of the last 7 days, no more.
+  - *Low:* unfriending ends the pair's journal shares with each other; journal photos and text recognition refuse
+    pictures too large once decoded; signing out no longer leaves a copy of a read that was still loading in the
+    browser's offline cache; web pages can no longer start the browser add-on's lookups; other apps on an Android phone can no longer make the app forget its server; the image no longer believes
+    forwarded client addresses by default.

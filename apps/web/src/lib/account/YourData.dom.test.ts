@@ -202,7 +202,9 @@ describe('YourData', () => {
 		expect(restore.disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('switch', { name: /Drop them and restore the rest/ }));
 		expect(restore.disabled).toBe(true);
-		await fireEvent.input(screen.getByLabelText(/Authenticator or recovery code/), { target: { value: '123456' } });
+		await fireEvent.input(screen.getByLabelText(/Code from your app, or a recovery code/), {
+			target: { value: '123456' }
+		});
 		expect(restore.disabled).toBe(false);
 	});
 

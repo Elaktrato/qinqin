@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -166,6 +167,17 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// The quota counts what is stored (#424, as #330 uploads-3 did for
+	// /api/library/upload): an epub's chapters may be far larger than the
+	// upload, and a fetched page arrives as no upload at all.
+	stored, err := json.Marshal(res.Chapters)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if int64(len(stored)) > up.Size && s.refuseOverQuota(w, r, u.ID, intake.TextImport, int64(len(stored))) {
+		return
+	}
 	// Create checks the workspace's language against the book's: a text
 	// that is clearly another language is a language_mismatch.
 	book, err := store.Create(r.Context(), library.Book{

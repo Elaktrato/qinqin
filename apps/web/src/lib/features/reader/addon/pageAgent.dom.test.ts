@@ -48,7 +48,7 @@ function browser(): AddonBrowser {
 }
 
 function move(
-	opts: { shift?: boolean; alt?: boolean; ctrl?: boolean; type?: string; x?: number; y?: number } = {}
+	opts: { shift?: boolean; alt?: boolean; ctrl?: boolean; type?: string; x?: number; y?: number; page?: boolean } = {}
 ): void {
 	const e = new MouseEvent('pointermove', {
 		clientX: opts.x ?? 50,
@@ -59,8 +59,47 @@ function move(
 		bubbles: true
 	});
 	Object.defineProperty(e, 'pointerType', { value: opts.type ?? 'mouse' });
-	window.dispatchEvent(e);
+	// A page dispatching its own event: untrusted, as jsdom makes every dispatched event.
+	if (opts.page) {
+		window.dispatchEvent(e);
+		return;
+	}
+	// The person's pointer: jsdom cannot dispatch a trusted event, so the agent's own listener gets the event with
+	// isTrusted read as true.
+	const trusted = new Proxy(e, {
+		get: (target, prop) => {
+			if (prop === 'isTrusted') return true;
+			const v: unknown = Reflect.get(target, prop, target);
+			return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+		}
+	});
+	for (const listener of moveListeners) listener(trusted);
 }
+
+/** The agent's pointermove listeners, so move() can hand them a trusted event. */
+let moveListeners: ((e: Event) => void)[] = [];
+
+beforeEach(() => {
+	moveListeners = [];
+	const add = window.addEventListener.bind(window);
+	const remove = window.removeEventListener.bind(window);
+	vi.spyOn(window, 'addEventListener').mockImplementation(((
+		type: string,
+		listener: EventListenerOrEventListenerObject,
+		options?: boolean | AddEventListenerOptions
+	) => {
+		if (type === 'pointermove' && typeof listener === 'function') moveListeners.push(listener);
+		add(type, listener, options);
+	}) as typeof window.addEventListener);
+	vi.spyOn(window, 'removeEventListener').mockImplementation(((
+		type: string,
+		listener: EventListenerOrEventListenerObject,
+		options?: boolean | EventListenerOptions
+	) => {
+		moveListeners = moveListeners.filter((l) => l !== listener);
+		remove(type, listener, options);
+	}) as typeof window.removeEventListener);
+});
 
 describe('PageAgent', () => {
 	let iframes: HTMLIFrameElement[];
@@ -179,6 +218,15 @@ describe('PageAgent', () => {
 		move({ shift: true, type: 'touch' });
 		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS * 2);
 		expect(iframes).toHaveLength(0);
+	});
+
+	it('ignores a pointer event the page dispatched itself (#424)', () => {
+		start();
+		move({ shift: true, page: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS * 2);
+		expect(iframes).toHaveLength(0);
+		expect(document.querySelector('qinqin-addon')).toBeNull();
+		expect(registered).toHaveLength(0);
 	});
 
 	it('sends the frame the hovered sentence and offset only, after the hover debounce', async () => {

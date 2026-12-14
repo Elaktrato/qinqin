@@ -113,7 +113,8 @@ export interface ApplyForm {
 	report: Report | null;
 	ackDrop: boolean;
 	password: string;
-	hasTotp: boolean;
+	/** The account has a second step (`ownCodeKind` not none): the server asks for its code. */
+	needsCode: boolean;
 	code: string;
 	typed: string;
 	username: string;
@@ -125,7 +126,7 @@ export function canApply(f: ApplyForm): boolean {
 	if (f.busy || f.status !== 'ready' || !f.report || f.report.blocking.length > 0) return false;
 	if (needsDropAck(f.report) && !f.ackDrop) return false;
 	if (f.password === '' || f.typed !== f.username) return false;
-	if (f.hasTotp && f.code.trim() === '') return false;
+	if (f.needsCode && f.code.trim() === '') return false;
 	return true;
 }
 

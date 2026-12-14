@@ -102,6 +102,7 @@ var maintenanceClasses = map[string]maintClass{
 	"PATCH /api/groups/{id}":                mWrite,
 	"GET /api/groups/{id}/members":          mRead,
 	"GET /api/groups/{id}/overview":         mRead, // #315: numbers only
+	"GET /api/groups/{id}/dashboard":        mRead, // #382: totals only
 	// Classes (#187).
 	"GET /api/groups/{id}/assignments":                     mRead,
 	"POST /api/groups/{id}/assignments":                    mWrite,
@@ -198,6 +199,7 @@ var maintenanceClasses = map[string]maintClass{
 	"DELETE /api/account/mfa/totp":                                 mWrite,
 	"POST /api/account/mfa/recovery-codes":                         mWrite,
 	"POST /api/account/mfa/email":                                  mWrite,
+	"POST /api/account/confirm/code":                               mWrite,
 	"POST /api/account/mfa/email/confirm":                          mWrite,
 	"GET /api/auth/me":                                             mRead,
 	"POST /api/account/export":                                     mWrite,
@@ -364,6 +366,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/translation/prompts":                          mRead,
 	"GET /api/translation/prompts/ai":                       mRead,
 	"POST /api/translation/prompts/ai":                      mWrite,
+	"POST /api/reader/comprehension":                        mWrite, // an AI call writes its usage row (#235)
+	"POST /api/reader/comprehension/judge":                  mWrite,
 	"GET /api/translation/exercises":                        mRead,
 	"POST /api/translation/exercises":                       mWrite,
 	"GET /api/translation/exercises/{id}":                   mRead,

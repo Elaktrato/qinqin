@@ -28,7 +28,7 @@ the AI said there is no readable text or the text is empty; `truncated` when the
 ## Rules
 
 - **The photo is not kept.** It is received in memory (`uploads/intake.json` rule `recognize`: 10 MiB, JPEG, PNG or
-  WebP by content), decoded in one of the server's decode slots like a journal photo (at most 25 megapixels; EXIF
+  WebP by content), decoded in one of the server's decode slots like a journal photo (at most 25 megapixels and 100 MiB decoded; EXIF
   rotation applied, all metadata dropped, re-encoded as a JPEG of at most 2576 px), read, and dropped with the
   request. Nothing is written to the data directory and no journal photo row is made; the offline engine reads a
   temporary copy in the system's temporary folder that is removed when Tesseract is done.

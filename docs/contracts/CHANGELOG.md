@@ -5,6 +5,57 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #235 — comprehension questions (contract 177)
+
+- **`POST /api/reader/comprehension`** and **`POST /api/reader/comprehension/judge`** (new, signed in, no token):
+  questions about a passage written by the learner's own AI provider, and the verdict on a short answer
+  (`comprehension/`).
+
+## #382 — a group's dashboard (contract 176)
+
+- **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals
+  (`dashboard/group.json`): members, daily active members and reviews, open reports and waiting corrections, the
+  size of the group's dictionaries. Never a member's own number or name: the daily chart covers closed days only, counts a member from
+  when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end and four studied on it, with none or at least four reviewing (`hidden` otherwise).
+
+## #381 — dictionary scope and correction labels in the lookup popup (contract 175)
+
+- **`GET /api/lookup`** (`dictionary/lookup.json`): a sense may carry `scope` (`group` or `personal`, absent for a
+  server dictionary) and `corrected` (`server` or `group`, when an approved correction changed or added it), as the
+  entry answer's sense groups already do. The popup labels both.
+- **`POST /api/segment`** with `readings: true`: a match's reading follows an approved reading correction the caller
+  sees, under the caller's own overlay (`corrections/README.md`).
+
+## #380 — maintenance mode around an update (contract 174)
+
+- **An update attempt** (`updates/apply.json`, `GET` and `POST /api/admin/update/apply`) gains `maintenance`: `""` (the
+  update left maintenance alone: it was already on), `on` (the update switched it on and has not settled), `ended`
+  (switched off again: the new version runs, or the provider refused) or `held` (the update failed and maintenance
+  stays on until an administrator ends it). The fixture lists them as `maintenance`.
+- While an update switched it on, `GET /api/maintenance` answers `active: true` with the update's message, and writes
+  answer 503 `maintenance` as for any maintenance.
+
+## #424 — confirming changes with an emailed code (contract 173)
+
+- **`POST /api/account/confirm/code`** (new, user session, no token): for an account whose sign-in asks for an emailed
+  code (no authenticator, no passkey; the email method on, or two-step sign-in enforced, with an address mail can
+  reach) it mails a code and answers 202 `{confirm, resendAfter}`; 409 `no_email_step` for any other account. A
+  repeat resends within the send limits.
+- **The own-account changes that ask for the second step** (`ownProof` with a code: an access token, adding a passkey
+  or an authenticator, removing a passkey, recovery codes, linking a provider, changing the email address, deleting
+  the account, applying a personal restore) ask such an account for that code as `code` (a recovery code of an account that still holds one works too): without it 403
+  `code_required` (new in `auth/errors.json`), a wrong one 403 `code_invalid`. **`POST /api/account/mfa/email`**
+  takes `code` too and asks for the account's second step, whatever it is, to turn emailed codes off or on (or a
+  `passkeyConfirmation` instead, as every own-account change). While mail does not work, an account whose second step
+  would be email cannot sign in (503 `mail_outage`), and these changes answer 503 `mail_outage` too.
+- **`GET /api/auth/me`** gains `emailStep` (`auth/me.json`, `auth/avatar.json`): whether the forms ask for a mailed code.
+- **`POST /api/account/email/verify`** spends the per-user code budget: 429 after too many wrong codes.
+- **`POST /api/account/restore/{token}`** asks for the account's own second step like the changes above (before, only an
+  authenticator code), or takes a `passkeyConfirmation` instead of the password and the code. Safety exports: the
+  newest three and the oldest of the last 7 days.
+- **Journal shares** (`journal-sharing/`): a chosen person reaches a share only while still the author's friend, and a
+  chosen group only while the author is still an active member of it; otherwise 404, like an unknown id.
+
 ## Chinese beginner course — notes, set-up choices, sentences to build (contract 172)
 
 - **`courses/pack.json`, `courses/fill.json`**: a unit may hold `notes` (explanation lessons: pages with examples,

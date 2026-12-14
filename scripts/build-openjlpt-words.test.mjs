@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { buildPacks, fileUnder, glossLine, parseSkip, sentenceGroup } from './build-openjlpt-words.mjs';
+import { MAX_SHORT, buildPacks, fileUnder, glossLine, parseGlossFixes, parseSkip, sentenceGroup, shortMeanings, tidyGloss } from './build-openjlpt-words.mjs';
 import { jmdictIndex, parseJMdict } from './prepare-jlpt-words.mjs';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
@@ -173,4 +173,57 @@ test('buildPacks files the sentences and meanings under the JMdict word', async 
 	const g = JSON.parse(await readFile(join(f.out, 'ja-glosses-openjlpt', 'glosses.json'), 'utf8'));
 	assert.deepEqual(g.entries, [{ word: '浴びる', reading: 'あびる', glosses: ['to bathe'] }]);
 	assert.match(await readFile(join(f.out, 'ja-sentences-openjlpt', 'sentences.json'), 'utf8'), /\{"word":"浴びる","reading":"あびる"/);
+});
+
+test('tidyGloss rewrites Waller\'s notation for a learner (#383)', () => {
+	assert.equal(tidyGloss('(abbreviation) Friday'), 'Friday');
+	assert.equal(tidyGloss('Sunday (abbreviation)'), 'Sunday');
+	assert.equal(tidyGloss('good day (daytime greeting, id)'), 'good day (daytime greeting)');
+	assert.equal(tidyGloss('as yet (id)'), 'as yet');
+	assert.equal(tidyGloss('neither (neg)'), 'neither (with a negative)');
+	// Anything else is Waller's text as it stands.
+	assert.equal(tidyGloss('I (fem)'), 'I (fem)');
+	assert.equal(tidyGloss('(male) (vulgar) to eat'), '(male) (vulgar) to eat');
+});
+
+test('shortMeanings keeps each meaning once, in order, at most MAX_SHORT', () => {
+	assert.deepEqual(shortMeanings(['to open', 'To open', '(abbreviation) to open', 'to become open']), ['to open', 'to become open']);
+	const many = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+	assert.deepEqual(shortMeanings(many), many.slice(0, MAX_SHORT));
+	assert.deepEqual(glossLine(word({ meanings: ['(abbreviation) Friday', 'Friday'] }), 'n5.json').glosses, ['Friday']);
+	assert.throws(() => glossLine(word({ meanings: ['(abbreviation)'] }), 'n5.json'), /nothing left/);
+});
+
+test('parseGlossFixes reads the reviewed corrections and refuses mistakes', () => {
+	const fixes = parseGlossFixes('# a comment\n掛ける\tかける\tto hang | to put on\tone use of many\n佚\tいつ\t-\tnot a word\n');
+	assert.deepEqual(fixes.get('掛ける\u0000かける'), { word: '掛ける', reading: 'かける', glosses: ['to hang', 'to put on'], why: 'one use of many' });
+	assert.equal(fixes.get('佚\u0000いつ').glosses, null);
+	assert.throws(() => parseGlossFixes('掛ける\tかける\tto hang\n'), /line 1: want/);
+	assert.throws(() => parseGlossFixes('掛ける\tかける\tto hang\tx\n掛ける\tかける\tto put\ty\n'), /listed twice/);
+	assert.throws(() => parseGlossFixes('掛ける\tかける\ta | b | c | d | e | f\tx\n'), /at most 5/);
+	assert.throws(() => parseGlossFixes('掛ける\tかける\ta |  | c\tx\n'), /meaning 2: is required/);
+});
+
+test('buildPacks keeps one short meaning per word and reading as filed, and applies the reviewed fixes', async () => {
+	const f = await fixture({
+		n5: [word({ id: 'a', meanings: ['to meet'] }), word({ id: 'b', word: '青', reading: 'あお', meanings: ['dumb'], examples: [] })],
+		// Another OpenJLPT word, filed under the same JMdict word and reading as N5's 会う: N5's line stays.
+		n1: [word({ id: 'c', word: '逢う', reading: 'あう', level: 'N1', meanings: ['to encounter'], examples: [] })]
+	});
+	const opts = { openjlptDir: f.oj, outDir: f.out, pins: f.pins, commit: 'c'.repeat(40), release: '0', jmdict: jmdictIndex(parseJMdict(JMDICT)) };
+	const fixes = parseGlossFixes('青\tあお\tblue\tdumb is another word\n');
+	const r = await buildPacks({ ...opts, fixes });
+	assert.equal(r.repeats, 1);
+	assert.equal(r.fixed, 1);
+	const g = JSON.parse(await readFile(join(f.out, 'ja-glosses-openjlpt', 'glosses.json'), 'utf8'));
+	assert.deepEqual(g.entries, [
+		{ word: '会う', reading: 'あう', glosses: ['to meet'] },
+		{ word: '青', reading: 'あお', glosses: ['blue'] }
+	]);
+	assert.match(await readFile(join(f.out, 'ja-glosses-openjlpt', 'ATTRIBUTION.md'), 'utf8'), /1 lines a review found wrong/);
+
+	const drop = await buildPacks({ ...opts, fixes: parseGlossFixes('青\tあお\t-\tx\n') });
+	assert.equal(drop.dropped, 1);
+	assert.equal(drop.glosses, 1);
+	await assert.rejects(buildPacks({ ...opts, fixes: parseGlossFixes('赤\tあか\tred\tx\n') }), /赤 あか has no short meaning/);
 });
