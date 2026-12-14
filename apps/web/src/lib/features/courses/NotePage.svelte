@@ -117,7 +117,8 @@
 		flex-direction: column;
 		gap: var(--space-1);
 		padding: var(--space-2) var(--space-3);
-		border-inline-start: 3px solid var(--accent);
+		border: 1px solid var(--hair);
+		border-radius: var(--radius);
 		background: var(--panel);
 	}
 

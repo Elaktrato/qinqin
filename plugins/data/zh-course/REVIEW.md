@@ -67,3 +67,28 @@ owner reviews and corrects it later, in use, as with the grammar lessons. Licenc
 
 The full review outputs are summarised here; the builder's plan (`docs/superpowers/plans/2026-11-28-223-course-content.md`)
 records the rulings.
+
+## The start section, reworked (2026-12-14)
+
+The owner asked for a start section that begins before the characters: choose simplified or traditional, choose
+pinyin or bopomofo (with what each is and where it is used), then numbers to ten and counting, dates and time, a first
+look at measure words and simple sentences. It is nine units of explanation pages, quick checks, sentences to build and
+41 characters moved forward from ≈ HSK 1 (each character is still introduced once; the server still fills every
+≈ HSK 1 unit with 20 words, checked with the bundled data).
+
+1. **Draft 1** by the builder, reviewed by `zh-teacher-3` (a native Mandarin teacher born in Taipei who has also taught
+   in Beijing, 15+ years with adult beginners). The owner chose to apply every must and should point (19 of 22):
+   practice for the chosen notation (bopomofo symbols in the Scripts trainer, a pinyin spelling unit), tone checks to
+   hear, nǐ hǎo written as such, 一 kept yī in dates and ordinals, a fairer account of traditional characters (an
+   everyday standard, 正體字 in Taiwan; simplified 1956–64), no character used before its unit where it can be
+   avoided, 口 rather than 本 as the second measure word, numbers before the pictographs.
+2. **The section as built** reviewed by two new teachers: `zh-teacher-4` (Beijing, 12 years at a university language
+   centre) and `zh-teacher-5` (Taipei, zhuyin and traditional characters at a Mandarin Training Center). Their clear
+   errors were fixed: the half-third-tone example (很好吃 is hén hǎochī), traditional conversion to Taiwan's standard
+   forms (吃, not 喫), 雨 ㄩˇ in the bopomofo chart, aspiration (b/p, d/t …) added, 吗 a particle, two checks whose
+   wrong answer was also right, and several overstatements. Their other suggestions went to the owner
+   (kept with the owner).
+
+Not done, by design: grammar lessons stay in ≈ HSK 1 (a section uses one grammar level fully); the closing dialogue is
+an explanation page (start units have no reading texts). Bopomofo is converted from mainland pinyin, so 期 shows ㄑㄧ
+although Taiwan reads ㄑㄧˊ (the page says so); a Taiwan reading override is a follow-up.

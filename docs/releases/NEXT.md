@@ -9,6 +9,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A new start for the Chinese course.** The course no longer opens with characters. Its first units ask which
+  characters you want to learn (**simplified** or **traditional**) and how you want to see the sounds (**pinyin**,
+  **bopomofo** or both), with what each is and where it is used, then explain the sounds and the tones, pinyin spelling
+  or the bopomofo symbols (whichever you chose), and teach numbers and counting, the first characters and stroke order,
+  dates and time, measure words and first sentences, with short explanation pages, quick checks and sentences to build
+  from tiles. With **traditional** chosen, the course shows its characters, words and texts in traditional characters
+  (Settings → Reading aids → **Chinese characters**). The **Scripts** trainer now teaches **bopomofo** in Chinese
+  workspaces, and the Reader's traditional view uses Taiwan's standard forms (吃, not 喫). For client authors: course
+  lesson kinds `note` and `build`, a unit's `for`, the workspace setting `script` (contract 171)
+  ([Courses](https://github.com/Elaktrato/qinqin/wiki/Courses)).
 - **PDFs in the Reader (#469).** **Add your own text → File** now takes a PDF (up to 20 MB and 2,000 pages): a
   textbook, a graded reader, a worksheet. It is read **on your device** (pdf.js, loaded only then, in a worker that
   runs no script or form of the PDF) and becomes one chapter per page, titled **p. 12**, read with the usual lookup,

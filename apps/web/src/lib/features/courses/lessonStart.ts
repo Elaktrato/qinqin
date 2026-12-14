@@ -3,7 +3,8 @@
 // carries a time estimate (plan Ruling).
 import type { Step, WordInfo } from './flow';
 
-export type LessonPart = 'learn' | 'choose' | 'meet' | 'characters' | 'scripts' | 'grammar' | 'read' | 'say' | 'practise';
+export type LessonPart =
+	'learn' | 'choose' | 'meet' | 'characters' | 'scripts' | 'grammar' | 'read' | 'say' | 'practise';
 
 const PART: Record<Step['kind'], LessonPart> = {
 	intro: 'meet',

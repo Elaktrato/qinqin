@@ -22,7 +22,10 @@ export async function scriptConverter(language: string, script: HanScript): Prom
 }
 
 /** convertInfo: a word map with each form shown in the script; the keys (the words' ids) stay as they are. */
-export function convertInfo<T extends { form: string }>(info: ReadonlyMap<string, T>, convert: Convert): Map<string, T> {
+export function convertInfo<T extends { form: string }>(
+	info: ReadonlyMap<string, T>,
+	convert: Convert
+): Map<string, T> {
 	if (convert === same) return new Map(info);
 	return new Map([...info].map(([k, w]) => [k, { ...w, form: convert(w.form) }]));
 }

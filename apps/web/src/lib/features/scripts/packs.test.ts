@@ -99,7 +99,9 @@ describe('the script data', () => {
 		expect(b.language).toBe('zh');
 		const count = (g: string) => b.items.filter((i) => i.group === g).length;
 		expect([count('initial'), count('medial'), count('final')]).toEqual([21, 3, 13]);
-		expect(b.items.map((i) => i.glyph).join('')).toBe('ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ');
+		expect(b.items.map((i) => i.glyph).join('')).toBe(
+			'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'
+		);
 		expect(new Set(b.items.map((i) => i.key)).size).toBe(37);
 		expect(b.items.find((i) => i.glyph === 'ㄩ')?.sounds).toEqual(['ü', 'v', 'yu']);
 	});

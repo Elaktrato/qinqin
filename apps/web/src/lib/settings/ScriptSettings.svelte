@@ -5,7 +5,13 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { HAN_SCRIPTS, hanScriptPatch, hasHanScript, readHanScript, type HanScript } from '#lib/languages/hanScript.ts';
+	import {
+		HAN_SCRIPTS,
+		hanScriptPatch,
+		hasHanScript,
+		readHanScript,
+		type HanScript
+	} from '#lib/languages/hanScript.ts';
 	import Section from '#lib/ui/Section.svelte';
 
 	const session = useSession();

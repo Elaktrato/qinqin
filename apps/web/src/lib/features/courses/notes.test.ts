@@ -51,7 +51,12 @@ describe('sentences to build', () => {
 		id: 'build',
 		kind: 'build',
 		items: [
-			{ tiles: ['今天', '星期一'], reading: 'jīntiān xīngqīyī', bopomofo: 'x', translation: { en: 'Today is Monday.' } },
+			{
+				tiles: ['今天', '星期一'],
+				reading: 'jīntiān xīngqīyī',
+				bopomofo: 'x',
+				translation: { en: 'Today is Monday.' }
+			},
 			{ tiles: ['我', '有', '两', '个'], reading: '', bopomofo: '', translation: { en: 'I have two.' } }
 		]
 	};

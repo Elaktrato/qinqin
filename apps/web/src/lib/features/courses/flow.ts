@@ -252,7 +252,8 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 				const answer = item.tiles.join(BUILD_JOIN);
 				let tiles = shuffleTokens([...item.tiles], `${seed}:${id}`);
 				// Never handed over already in order, when another order exists.
-				if (tiles.join(BUILD_JOIN) === answer && new Set(item.tiles).size > 1) tiles = [...tiles.slice(1), tiles[0]];
+				if (tiles.join(BUILD_JOIN) === answer && new Set(item.tiles).size > 1)
+					tiles = [...tiles.slice(1), tiles[0]];
 				return {
 					kind: 'question',
 					question: {

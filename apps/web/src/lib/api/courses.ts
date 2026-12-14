@@ -275,7 +275,10 @@ function decodeUnit(v: unknown): CourseUnit {
 		text: decodeText(v.text),
 		focus: v.focus as CourseUnit['focus'],
 		test: v.test,
-		for: v.for === 'pinyin' || v.for === 'bopomofo' || v.for === undefined || v.for === null ? (v.for ?? null) : null,
+		for:
+			v.for === 'pinyin' || v.for === 'bopomofo' || v.for === undefined || v.for === null
+				? (v.for ?? null)
+				: null,
 		words: v.words.map(decodeWord),
 		lessons
 	};

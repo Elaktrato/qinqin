@@ -46,7 +46,9 @@ export function buildSystem(raw: RawSystem): ScriptSystem {
 	return { id, language: raw.language, groups: raw.groups, items, words: raw.words };
 }
 
-const ALL: readonly ScriptSystem[] = [...kana.systems, ...hangul.systems, ...cyrillic.systems, ...bopomofo.systems].map(buildSystem);
+const ALL: readonly ScriptSystem[] = [...kana.systems, ...hangul.systems, ...cyrillic.systems, ...bopomofo.systems].map(
+	buildSystem
+);
 
 /** The writing systems of a language by the language profile's list (`writingSystems`), in that order. */
 export function systemsFor(ids: readonly string[]): ScriptSystem[] {

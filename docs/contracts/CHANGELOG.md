@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Chinese beginner course — notes, set-up choices, sentences to build (contract 171)
+
+- **`courses/pack.json`, `courses/fill.json`**: a unit may hold `notes` (explanation lessons: pages with examples,
+  quick checks, an optional set-up `choice` of `script` or `reading`, placed first or `after: "script"`), `build`
+  (sentences to put together from tiles) and `for` (`pinyin` or `bopomofo`: shown only to learners who see that
+  notation). The fill serves them as lessons `note-<id>` (kind `note`) and `build` (kind `build`), each example and
+  sentence with its `bopomofo` worked out from its pinyin, and every filled unit gains `for` (null when absent). A
+  client skips the kinds it does not know, as before.
+- **`settings/workspace-settings.json`**: a new key `script`, `"simplified"` (the default) or `"traditional"`: the
+  Chinese characters the course shows.
+- **`languages/profiles.json`**: Chinese gains the writing system `bopomofo` (the Scripts trainer).
+
 ## #554 — links to the video (contract 170)
 
 - **`reader/sentence-sources.json` `link`**: a source with a `time` (a line saved on the video page) links to the video

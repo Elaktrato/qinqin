@@ -224,7 +224,17 @@
 			info = convertInfo(info, convert);
 			characters = convertInfo(characters, convert);
 			const uiLanguage = getLanguage();
-			const flow = buildLessonFlow({ course, info, met, voice, seed, characters, uiLanguage, unit: unit.id, lesson })!;
+			const flow = buildLessonFlow({
+				course,
+				info,
+				met,
+				voice,
+				seed,
+				characters,
+				uiLanguage,
+				unit: unit.id,
+				lesson
+			})!;
 			// Nothing to practise (a unit without words, a voice gone since): never an empty lesson (#488).
 			if (flow.steps.length === 0) return void (await moveOn());
 			steps = flow.steps;

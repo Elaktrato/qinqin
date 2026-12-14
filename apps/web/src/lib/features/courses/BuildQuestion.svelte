@@ -53,16 +53,29 @@
 		{t('courses.question.build')}{#if retry}<span class="again">{t('courses.question.again')}</span>{/if}
 	</p>
 	<p class="prompt">{question.prompt}</p>
-	<div class="sentence" class:right={answered && right} class:wrong={answered && !right} aria-label={t('courses.build.sentence')}>
+	<div
+		class="sentence"
+		class:right={answered && right}
+		class:wrong={answered && !right}
+		aria-label={t('courses.build.sentence')}
+	>
 		{#each placed as i (i)}
-			<button type="button" class="tile" {lang} disabled={answered} onclick={() => unplace(i)}>{convert(tiles[i])}</button>
+			<button type="button" class="tile" {lang} disabled={answered} onclick={() => unplace(i)}>
+				{convert(tiles[i])}
+			</button>
 		{:else}
 			<span class="empty">{t('courses.build.empty')}</span>
 		{/each}
 	</div>
 	<div class="pool" role="group" aria-label={t('courses.build.tiles')}>
 		{#each tiles as tile, i (i)}
-			<button type="button" class="tile" {lang} disabled={answered || placed.includes(i)} onclick={() => place(i)}>
+			<button
+				type="button"
+				class="tile"
+				{lang}
+				disabled={answered || placed.includes(i)}
+				onclick={() => place(i)}
+			>
 				{convert(tile)}
 			</button>
 		{/each}
@@ -119,7 +132,7 @@
 
 	.sentence {
 		padding: var(--space-2);
-		border-block-end: 2px solid var(--hair);
+		border-block-end: 1px solid var(--hair);
 	}
 
 	.sentence.right {

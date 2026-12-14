@@ -43,13 +43,21 @@
 					}
 				]
 			: [
-					{ value: 'pinyin', label: t('courses.choose.reading.pinyin'), sub: t('courses.choose.reading.pinyinNote') },
+					{
+						value: 'pinyin',
+						label: t('courses.choose.reading.pinyin'),
+						sub: t('courses.choose.reading.pinyinNote')
+					},
 					{
 						value: 'bopomofo',
 						label: t('courses.choose.reading.bopomofo'),
 						sub: t('courses.choose.reading.bopomofoNote')
 					},
-					{ value: 'both', label: t('courses.choose.reading.both'), sub: t('courses.choose.reading.bothNote') }
+					{
+						value: 'both',
+						label: t('courses.choose.reading.both'),
+						sub: t('courses.choose.reading.bothNote')
+					}
 				]
 	);
 
@@ -75,12 +83,7 @@
 
 <section class="choose">
 	<h2 tabindex="-1" bind:this={heading}>{t(TITLE[choice])}</h2>
-	<RadioList
-		label={t(TITLE[choice])}
-		bind:value
-		{options}
-		onchange={(v) => void pick(v)}
-	/>
+	<RadioList label={t(TITLE[choice])} bind:value {options} onchange={(v) => void pick(v)} />
 	{#if saved}<p class="note">{t('courses.choose.later')}</p>{/if}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 </section>
