@@ -426,11 +426,11 @@ Is the shipped deployment safe by default, and can the server be turned against 
   moves the request out of the shared directory before reading it and never follows a name the container controls,
   `scripts/update-agent.test.mjs`).
 - Backups: `server/internal/backup`, `server/internal/offsite`, `server/cmd/qinqin/backup.go`, `backup_decrypt.go`.
-- Outbound requests: `server/internal/netguard` and every client on it (AI `server/internal/ai/netguard.go`, push
-  `server/internal/webpush/send.go`, mail `server/internal/mail/send.go`, OIDC `server/internal/api/oidc_client.go`,
-  off-site `server/internal/offsite/target.go`, URL import `server/internal/library/textimport/fetch.go`, the sources
-  client `server/internal/library/sources/sources.go`, the update provider `server/internal/update/trigger.go`, speech
-  pack downloads `server/internal/fetchpack`), and the switches, read once by `server/internal/config` and used by
-  `server/cmd/qinqin/*_env.go`.
+- Outbound requests and their size caps and deadlines: `server/internal/netguard` and every client on it (AI
+  `server/internal/ai/netguard.go`, push `server/internal/webpush/send.go`, mail `server/internal/mail/send.go`, OIDC
+  `server/internal/api/oidc_client.go`, off-site `server/internal/offsite/target.go`, URL import
+  `server/internal/library/textimport/fetch.go`, the sources client `server/internal/library/sources/sources.go`, the
+  update provider `server/internal/update/trigger.go`, speech pack downloads `server/internal/fetchpack`), and the
+  switches, read once by `server/internal/config` and used by `server/cmd/qinqin/*_env.go`.
 - Listeners and exposure: `server/cmd/qinqin/main.go` (server timeouts), `metrics_env.go`, `/healthz`,
   `/api/version`, `perms.go` (umask and data directory modes).

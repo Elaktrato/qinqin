@@ -52,7 +52,7 @@ location / {
 
 [The Android app](Android) loads your server's web app in a WebView, so what works in a browser works there. In addition:
 
-- **A certificate chain Android trusts** (a public CA such as Let's Encrypt). The app uses the phone's system trust store and the certificates installed on the phone; a private CA must be installed on the phone, and a self-signed certificate is refused with a "not trusted" message. Serve the full chain.
+- **A certificate chain Android trusts** (a public CA such as Let's Encrypt). The app uses the phone's system trust store and the certificates installed on the phone; a private CA must be installed on the phone, and a self-signed certificate is refused with a "not trusted" message unless it is installed on the phone. Serve the full chain.
 - **`GET /api/version` must stay reachable without a sign-in** and without a redirect to another host: the app checks an address with it. A redirect to another host (for example `www.`) is reported and the new address offered.
 - **Do not add framing or content-security headers of your own.** qinqin sets its own `Content-Security-Policy` and
   browser headers ([Security headers](#security-headers)); the shell injects its bridge through the WebView, not
