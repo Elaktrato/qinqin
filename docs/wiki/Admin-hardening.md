@@ -23,7 +23,7 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
   Passkeys and sign-in services (OpenID Connect) need it too, and Server admin → Health check warns when the address a
   request arrived at differs from it ([Health checks](Admin-health)).
 - **Redirect HTTP to HTTPS at the proxy** and use a certificate chain phones trust (the [Android app](Android) uses the
-  system trust store only).
+  system trust store and certificates the person installed on the phone).
 
 ## The reverse proxy
 
@@ -209,7 +209,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   and any bind-mounted backup directory unreadable to other host users.
 - **The speech engine** (the natural voice, [record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md))
   runs as a separate process, never inside the server: the native code (ONNX Runtime, the model parser) cannot touch
-  the server's memory or its database. The server starts it only when a learner asks for a clip, with an empty
+  the server's memory. It runs as the server's user, so it could reach the data directory if exploited (a non-root
+  image, #574, would narrow that). The server starts it only when a learner asks for a clip, with an empty
   environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
   files. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server

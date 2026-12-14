@@ -82,6 +82,13 @@ describe('the security pages', () => {
 describe('docs/security/threat-model.md', () => {
 	const md = existsSync(resolve(dir, 'threat-model.md')) ? readFileSync(resolve(dir, 'threat-model.md'), 'utf8') : '';
 	const sections = [...md.matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]);
+	/** The body of one `## name` section ('' when missing). */
+	const section = (title: string): string => {
+		const from = md.indexOf(`\n## ${title}\n`);
+		if (from < 0) return '';
+		const end = md.indexOf('\n## ', from + 1);
+		return md.slice(from, end < 0 ? undefined : end);
+	};
 
 	it('keeps the sections a review starts from', () => {
 		for (const s of [
@@ -100,10 +107,8 @@ describe('docs/security/threat-model.md', () => {
 	});
 
 	it('has a threat table for every trust boundary', () => {
-		const boundaries = [...md.matchAll(/^(\d+)\. \*\*(.+?)\.\*\*/gm)].map((m) => Number(m[1]));
-		const from = md.indexOf('\n## Threats by boundary\n');
-		const threats = from < 0 ? '' : md.slice(from, md.indexOf('\n## ', from + 1));
-		const tables = [...threats.matchAll(/^### (\d+)\. /gm)].map((m) => Number(m[1]));
+		const boundaries = [...section('Trust boundaries').matchAll(/^(\d+)\. \*\*/gm)].map((m) => Number(m[1]));
+		const tables = [...section('Threats by boundary').matchAll(/^### (\d+)\. /gm)].map((m) => Number(m[1]));
 		expect(boundaries.length).toBeGreaterThan(0);
 		for (const n of boundaries) expect(tables, `### ${n}. under Threats by boundary`).toContain(n);
 	});
