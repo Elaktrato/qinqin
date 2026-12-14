@@ -2413,14 +2413,12 @@
           },
           {
            "text": "いくつですか。",
-           "reading": "いくつですか。",
            "translation": {
             "en": "How many?"
            }
           },
           {
            "text": "いくらですか。",
-           "reading": "いくらですか。",
            "translation": {
             "en": "How much is it?"
            }
@@ -2618,7 +2616,6 @@
           },
           {
            "text": "アンナさんは？",
-           "reading": "アンナさんは？",
            "translation": {
             "en": "And you, Anna? (to Anna)"
            }
@@ -2730,7 +2727,6 @@
          "examples": [
           {
            "text": "はじめまして。アンナです。",
-           "reading": "はじめまして。アンナです。",
            "translation": {
             "en": "Nice to meet you. I'm Anna."
            }
