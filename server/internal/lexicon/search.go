@@ -190,10 +190,10 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 // A text of at least three characters first finds its candidate senses in
 // the trigram index sense_glosses_fts (#588) and the senses queued for it
 // (IndexGlosses), so the tier reads only senses holding the text instead
-// of every entry of the language. The index's LIKE takes no ESCAPE clause,
-// so it runs on the pattern unescaped: a % or _ in the text then matches
-// more, never less, and the two checks above still decide each match. A
-// shorter text has no trigram to look up and scans as before.
+// of every entry of the language. The index finds the senses holding every
+// trigram of the JSON-escaped text (trigramQuery), more than hold the text
+// itself, and the two checks above still decide each match. A shorter text
+// has no trigram to look up and scans as before.
 func glossTier(filter string, with func(...any) []any, text, local string) searchTier {
 	encoded, _ := json.Marshal(text) // a string always marshals
 	column := string(encoded[1 : len(encoded)-1])
@@ -214,14 +214,33 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 	// CROSS JOIN keeps the candidates the outer loop.
 	return searchTier{
 		query: `SELECT e.id, 'gloss' FROM (
-				SELECT rowid AS id FROM sense_glosses_fts WHERE glosses LIKE ?
+				SELECT rowid AS id FROM sense_glosses_fts WHERE sense_glosses_fts MATCH ?
 				UNION ALL SELECT id FROM sense_glosses_pending) x
 			CROSS JOIN senses s ON s.id = x.id AND s.deleted_at IS NULL
 			JOIN entries e ON e.id = s.entry_id
 			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter + `
 			GROUP BY e.id` + rankOrder,
-		args: with("%"+column+"%", inColumn, inGloss),
+		args: with(trigramQuery(column), inColumn, inGloss),
 	}
+}
+
+// trigramQuery is the FTS5 query that finds the glosses holding every
+// trigram of text: each a quoted string, so FTS5 reads none of the text as
+// syntax. Every row holding text holds its trigrams, so it never misses a
+// match; MATCH, unlike the index's LIKE, does not read each candidate's
+// glosses again (the gloss tier's own checks do).
+func trigramQuery(text string) string {
+	r := []rune(text)
+	seen := map[string]bool{}
+	var terms []string
+	for i := 0; i+trigram <= len(r); i++ {
+		t := `"` + strings.ReplaceAll(string(r[i:i+trigram]), `"`, `""`) + `"`
+		if !seen[t] {
+			seen[t] = true
+			terms = append(terms, t)
+		}
+	}
+	return strings.Join(terms, " ")
 }
 
 // trigram is the shortest text the trigram index can look up.
