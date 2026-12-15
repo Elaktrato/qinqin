@@ -205,14 +205,16 @@ func switchTo(getenv func(string) string, uid, gid int) error {
 // rootDatabaseAfterHandOver reports an error when uid owns the data directory
 // data but the database (or its write-ahead log) in it belongs to someone
 // else, as after a pre-update server backup is restored as root on the way
-// back from an update: the server could not open it as uid.
+// back from an update: the server could not open it as uid. Other files an
+// older image wrote as root (books, pictures) are not looked for: the
+// directory is not walked, and the docs ask for a chown -R after running one.
 func rootDatabaseAfterHandOver(data string, uid, gid int) error {
 	if real, err := filepath.EvalSymlinks(data); err == nil {
 		data = real
 	}
 	for _, name := range []string{"qinqin.db", "qinqin.db-wal", "qinqin.db-shm"} {
 		if o, ok := ownerOf(filepath.Join(data, name)); ok && o != uid {
-			return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory %s, but %s in it belongs to uid %d (written as root after the server moved to uid %d: a restored backup, or an older image run on it); give the files back with chown -R %d:%d on the data directory (with the compose file: docker compose run --rm --no-deps --entrypoint chown qinqin -R %d:%d %s)", uid, data, name, o, uid, uid, gid, uid, gid, data)
+			return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory %s, but %s in it belongs to uid %d (written as root after the server moved to uid %d, by a restored backup for example); give the files back with chown -R %d:%d on the data directory (with the compose file: docker compose run --rm --no-deps --entrypoint chown qinqin -R %d:%d %s)", uid, data, name, o, uid, uid, gid, uid, gid, data)
 		}
 	}
 	return nil

@@ -749,7 +749,7 @@ func TestRootDatabaseAfterTheHandOverAsRoot(t *testing.T) {
 				return string(out), err
 			}
 			out, err := run()
-			if err == nil || !strings.Contains(out, c.rootFile+" in it belongs to uid 0") || !strings.Contains(out, "chown -R 10001:10001") {
+			if err == nil || !strings.Contains(out, "data directory "+data+", but "+c.rootFile+" in it belongs to uid 0") || !strings.Contains(out, "chown -R 10001:10001") {
 				t.Fatalf("%v: %s", err, out)
 			}
 			root := filepath.Join(data, c.rootFile)
