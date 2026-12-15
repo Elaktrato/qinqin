@@ -85,3 +85,30 @@ edited with the smallest change that keeps their grammar point:
 - The translations follow.
 
 Checked by two Japanese teacher agents (`claude -p --effort high`, no tools: a Tokyo teacher of N5–N2 adult courses and a Sendai teacher of beginner courses and graded readers), only the changed sentences: every new sentence natural and at N4; both found 「本の絵」 unclear, and teacher B's 「本に出てくる人や動物の絵」 was applied.
+
+## The start section, reworked (2026-12-14)
+
+The owner asked for the same start as the Chinese course: begin before the kanji, explain how Japanese is written and
+said, then teach numbers, the first kanji, dates and time, counters and first sentences. It is ten units of explanation
+pages, quick checks and sentences to build, with 42 kanji moved forward from ≈ N5 (each still introduced once; the
+server's placement of the level words is unchanged, checked with the bundled data).
+
+1. **Draft 1** by the builder, reviewed by `ja-teacher-1` (a native Japanese teacher from Tokyo, 15 years with adult
+   beginners; Genki, Minna no Nihongo, Marugoto): 26 suggestions, all applied as the owner chose. Among them: the
+   romaji question moved to the end of katakana, numbers between hiragana and katakana, the first phrases as kana
+   reading practice, the dates unit split in two, the chart's rows and columns put right, 14日 じゅうよっか and the other
+   irregular days, 百 and 千 taught before prices, よにん, とお, the long-vowel spellings, on and kun readings with 人,
+   kana and kanji lookalikes (ニ/二, ハ/八, ロ/口), no plural and counters, 本 in the first kanji, 子 instead of 川,
+   a lighter pitch-accent page, and あなた, さん and the dropped subject.
+
+2. **The section as built** reviewed by two new teachers: `ja-teacher-2` (Osaka, beginners online and JLPT N5
+   preparation, graded readers) and `ja-teacher-3` (Yokohama, adult beginners at a university language centre). Their
+   clear errors were fixed: hours are よじ, しちじ, くじ (not "the other reading"); a debatable counting check;
+   "every kana is one beat"; the devoicing rule; 090 rather than 〇九〇; パン is katakana; katakana kept in reading
+   lines; romaji readings before kana are taught; two half-right wrong options; a family name in the first
+   conversation. Their other suggestions were applied: です, でした, じゃありません and か taught in
+   the days unit where they first appear, numbers past ten with a counter, simpler examples, まいねん, まる, ななじ,
+   Kansai forms, more lookalikes and builds of short phrases instead of split words.
+
+Not done, by design: the N5 grammar lessons stay in ≈ N5 (a section uses one grammar level fully); the start units have
+no reading texts. 曜 is for recognising only (the Scripts trainer draws kana, not kanji).

@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Japanese beginner course — a romaji set-up choice (contract 179)
+
+- **`courses/pack.json`**: a Japanese course may ask the set-up `choice: "reading"` (romaji shown or kana only: the
+  workspace's `romanisation.romaji` switch); `script` and `for` stay Chinese only. The refusal for another choice now
+  reads `choice "<choice>" is not for a <language> course`.
+
 ## Chinese course — Taiwan readings, a word's bopomofo (contract 178)
 
 - **`courses/pack.json`, `courses/fill.json`** (#567): an example or a sentence to build may carry `taiwan`, its Taiwan

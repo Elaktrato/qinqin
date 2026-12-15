@@ -72,7 +72,9 @@ Unknown members are refused (so is a `words` list).
   scripts) rather than shown in the learner's script. A check has a `prompt`, an optional `say` (a text the voice
   says, at most 400 bytes; without a voice the check is left out), an `answer` and 1–3 `wrong` answers (titles; none
   equal to the answer or to each other in English). **`choice`** ends the note with a set-up choice: `script` (simplified or traditional, the
-  workspace setting `script`) or `reading` (pinyin, bopomofo or both, the workspace's romanisation switches). `for` and `choice` are for a Chinese course only. **`after:
+  workspace setting `script`) or `reading` (pinyin, bopomofo or both, the workspace's romanisation switches; in a
+  Japanese course romaji shown or kana only, the `romaji` switch). `for` and `script` are for a Chinese course only,
+  and a choice for a Chinese or Japanese course. **`after:
   "script"`** places the note right after the script lesson. In a Chinese course every example's and every sentence's
   reading is pinyin that converts to bopomofo.
 - **Taiwan readings** (a Chinese course only): an example or a sentence to build may carry `taiwan`, its Taiwan reading

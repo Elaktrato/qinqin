@@ -42,6 +42,7 @@
 	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
 	import ReadingStep from './ReadingStep.svelte';
+	import { reachedEntries } from './readingText';
 	import { lessonLabel, roadmap, titleText } from './roadmap';
 	import { courseHref, type CourseRoute } from './route';
 	import { FlowRun } from './run.svelte';
@@ -441,16 +442,7 @@
 	const isTest = $derived(route.view !== 'lesson');
 	const variant = $derived(scriptVariant(convert));
 	const lang = $derived(studyLang(language, { variant }) ?? language);
-	const reached = $derived.by(() => {
-		const course = view?.course;
-		const state = view?.state;
-		if (!course || !state) return new Set<number>();
-		const keys = new Set([...state.met]);
-		const ids = new Set(view?.history?.known ?? []);
-		for (const s of course.sections)
-			for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
-		return ids;
-	});
+	const reached = $derived(reachedEntries(view?.course, view?.state?.met, view?.history?.known));
 	const unitText = $derived.by(() => {
 		const text = found?.unit?.text ?? null;
 		return text === null ? null : { ...text, title: convert(text.title), body: convert(text.body) };
@@ -630,7 +622,12 @@
 			{:else if step.kind === 'page'}
 				<NotePage {step} {language} {deviceVoice} {convert} />
 			{:else if step.kind === 'choose' && view}
-				<ChooseStep choice={step.choice} workspaceId={view.workspaceId} onpick={(v) => run?.pick(v)} />
+				<ChooseStep
+					choice={step.choice}
+					{language}
+					workspaceId={view.workspaceId}
+					onpick={(v) => run?.pick(v)}
+				/>
 			{:else if step.kind === 'question' && step.question.type === 'build'}
 				{#key step.question.id + String(run.retrying)}
 					<BuildQuestion

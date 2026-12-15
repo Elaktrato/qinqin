@@ -28,6 +28,7 @@ const (
 	maxTextBytes   = 8000
 	maxIDBytes     = 64
 	maxNoteIDBytes = maxIDBytes - len("note-") // a note is served as the lesson note-<id>
+	choiceReading  = "reading"                 // how the sounds are shown: pinyin/bopomofo, or romaji in Japanese
 	maxQuestions   = 200
 	maxEstimate    = 100000
 	maxNotes       = 8
@@ -50,7 +51,7 @@ var (
 	titleLanguage  = regexp.MustCompile(`^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$`)
 	focusValues    = []string{"listening", "speaking"}
 	forValues      = []string{"pinyin", "bopomofo"}
-	choiceValues   = []string{"script", "reading"}
+	choiceValues   = []string{"script", choiceReading}
 	errNoEnglish   = errors.New("no English title")
 	errEmptyTitle  = errors.New("an empty title")
 	errLongTitle   = errors.New("a title longer than 200 bytes")
@@ -485,11 +486,12 @@ func (u Unit) checkLessons() error {
 	return nil
 }
 
-// checkReadings: for and a note's choice are for a Chinese course only; in a Chinese course, every reading of a note's examples and of the sentences to build is pinyin that
+// checkReadings: for and a note's choice are for a Chinese course only (a Japanese course may ask reading); in a Chinese course, every reading of a note's examples and of the sentences to build is pinyin that
 // converts to bopomofo.
 func (u Unit) checkReadings(language string) error {
 	if language != "zh" {
-		// Reading notations, the script choice and Taiwan readings are Chinese settings.
+		// Reading notations, the script choice and Taiwan readings are Chinese settings; a Japanese course may ask
+		// about romaji (choice reading).
 		if u.hasTaiwan() {
 			return errors.New("a Taiwan reading is for a Chinese course only")
 		}
@@ -497,8 +499,8 @@ func (u Unit) checkReadings(language string) error {
 			return fmt.Errorf("for %q is for a Chinese course only", u.For)
 		}
 		for _, n := range u.Notes {
-			if n.Choice != "" {
-				return fmt.Errorf("note %s: choice %q is for a Chinese course only", n.ID, n.Choice)
+			if n.Choice != "" && (language != "ja" || n.Choice != choiceReading) {
+				return fmt.Errorf("note %s: choice %q is not for a %s course", n.ID, n.Choice, language)
 			}
 		}
 		return nil

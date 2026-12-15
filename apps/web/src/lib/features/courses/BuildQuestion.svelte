@@ -11,6 +11,7 @@
 	import { scriptVariant, type Convert } from './courseScript';
 	import { BUILD_JOIN, type Question } from './flow';
 	import { pinyinOf, taiwanFirst } from './taiwan';
+	import { readingTag } from './uiText';
 
 	let {
 		question,
@@ -111,7 +112,7 @@
 			{right ? t('courses.build.right') : t('courses.build.wrong')}
 		</p>
 		{#if !right}<p class="answer" {lang}>{question.answer.split(BUILD_JOIN).map(convert).join('')}</p>{/if}
-		{#if reading}<p class="reading" lang={readingLang('pinyin', language)}>{reading}</p>{/if}
+		{#if reading}<p class="reading" lang={readingTag(reading, language)}>{reading}</p>{/if}
 		{#if bopomofo}<p class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</p>{/if}
 	{/if}
 </section>

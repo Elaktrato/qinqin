@@ -35,6 +35,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   tap away as before. For administrators: the updated pack
   (`ja-glosses-openjlpt`, version `openjlpt@0d1d341+fixes@7e43b6c`) comes in with **Settings → Admin → Updates → Run seed**
   ([Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences)).
+- **A new start for the Japanese course.** It no longer jumps into kanji: its first units explain how Japanese is
+  written (hiragana, katakana and kanji in one sentence, no spaces) and how it sounds (the beat, long vowels, っ and
+  ん, pitch), then teach hiragana with the first phrases, numbers and counting, katakana (then ask whether to keep
+  showing **romaji** or read **kana only**), the first kanji with their on and kun readings, days, dates and time,
+  counters and prices, and first sentences, with short explanation pages, quick checks and sentences to build. For
+  client authors: a Japanese course may ask `choice: "reading"` (contract 179)
+  ([Courses](https://github.com/Elaktrato/qinqin/wiki/Courses)).
 - **A new start for the Chinese course.** The course no longer opens with characters. Its first units ask which
   characters you want to learn (**simplified** or **traditional**) and how you want to see the sounds (**pinyin**,
   **bopomofo** or both), with what each is and where it is used, then explain the sounds and the tones, pinyin spelling

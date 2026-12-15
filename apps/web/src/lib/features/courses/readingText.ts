@@ -3,6 +3,7 @@
 // list of those words for their glosses. A function word (`function`, #348) never gets a reading. Offsets are code
 // points, as the segmenter counts them. Pure.
 
+import type { Course } from '#lib/api/courses.ts';
 import type { SegmentMatch } from '#lib/api/types.ts';
 
 export interface ReadingPart {
@@ -52,4 +53,18 @@ export function unreachedEntries(
 		out.push({ entryId: p.entryId, text: p.text, reading: p.reading });
 	}
 	return out;
+}
+
+/** reachedEntries: the entries the learner has reached: the course words met in a lesson, and those marked known. */
+export function reachedEntries(
+	course: Course | null | undefined,
+	met: Iterable<string> | undefined,
+	known: readonly number[] | undefined
+): Set<number> {
+	if (!course || !met) return new Set<number>();
+	const keys = new Set(met);
+	const ids = new Set(known ?? []);
+	for (const s of course.sections)
+		for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
+	return ids;
 }

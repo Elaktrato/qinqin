@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { uiText } from './uiText';
+import { readingTag, uiText } from './uiText';
 
 const traditional = (text: string) => text.replaceAll('两个', '兩個').replaceAll('会', '會');
 
@@ -15,5 +15,13 @@ describe('uiText', () => {
 
 	it('leaves Japanese text as written', () => {
 		expect(uiText({ en: 'meet', ja: '会う' }, 'ja', traditional)).toBe('会う');
+	});
+});
+
+describe('readingTag', () => {
+	it('tags pinyin, romaji and kana readings by their script', () => {
+		expect(readingTag('nǐ hǎo', 'zh')).toBe('zh-Latn-pinyin');
+		expect(readingTag('konnichiwa', 'ja')).toBe('ja-Latn');
+		expect(readingTag('やま', 'ja')).toBe('ja');
 	});
 });
