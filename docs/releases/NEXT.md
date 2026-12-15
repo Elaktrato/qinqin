@@ -260,6 +260,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every call between the web app and the phone (and its answer) to the system log, which also meant copying large
   answers such as read-aloud audio and backup files once more just to log them. Before the page appears, the app's
   view now shows qinqin's Day or Night colour instead of white.
+- **Faster database reads (#585).** The server now keeps the database statements it runs most often ready on each
+  connection instead of preparing them again for every request. Small reads, which most requests are, take about a
+  quarter of the time they did.
 - **A faster friends page (#589).** The "new cards today" number a friend shares no longer reads their whole review
   history (about 160 ms at 100,000 reviews, now under 1 ms), and the friends list asks the database about a third
   less per friend. The update adds one database index, built once at the first start (it can take a few seconds on
