@@ -7,6 +7,9 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
+- **v0.13.0** — photo lookup, PDFs and videos with subtitles in the Reader, the Android widget and Android 17,
+  new starts for the Chinese and Japanese courses, the group dashboard, maintenance around updates, comprehension
+  questions and the fixes of the second security review (#424) ([notes](releases/v0.13.0.md)).
 - **v0.12.1** — v0.12.0 built with Go 1.27.5 and golang.org/x/net v0.64.0 (six security fixes)
   ([notes](releases/v0.12.1.md)).
 - **v0.12.0** — the natural voice (the server speaks Japanese and Chinese with the Kokoro models from packs an
@@ -77,10 +80,6 @@ is not a commitment.
 Technical debt and docs from the survey of 2026-12-04, worked through between the owner's own fixes while daily
 driving, before v1.0:
 
-- Checks: lint, format and race checks in CI (#410); the add-on and Android unit tests and a coverage report (#416).
-- Docs: an architecture overview (#412), this roadmap and the contributor files (#414).
-- Security and platform: a second independent security review (#424); Capacitor 9 and Gradle 9 for Android (#426).
-- Data: review the short card meanings from JMdict (#383) and OpenJLPT's JMdict corrections (#374).
 - The owner's drawings: lotus stages, level badges and day markers (#107).
 - Privacy clean-up (no issue yet; found while building the natural voice): the lexicon errors that still quote a
   form or a search text (`server/internal/lexicon`: `search.go`, the best-entry lookups in `lexicon.go`,
@@ -101,10 +100,9 @@ Planned, not scheduled; each issue holds the detail.
 - New study languages (#201: Russian, Lithuanian, Spanish, European Portuguese, Korean, Malay), frequency lists and
   CEFR estimates (#203), gender and case colours (#429).
 - Interface languages: Chinese (#143, #146).
-- Study and reading: pronunciation feedback stages 3 and 4 (#430), AI comprehension questions (#235), ancient script
+- Study and reading: pronunciation feedback stages 3 and 4 (#430), ancient script
   forms (#312), Mandarin recordings (#237).
-- Accounts and administration: more sign-in providers (#343), OIDC group mapping (#379), maintenance mode around an
-  update (#380), a group dashboard (#382), branding and legal pages (#339), dictionary scope follow-ups (#381),
+- Accounts and administration: more sign-in providers (#343), OIDC group mapping (#379), branding and legal pages (#339),
   admin-provided AI (#342, an idea).
 - Code: split the API package and the large screens (#417, #418), contract checks and generated types (#419), one
   server config (#420), bundled data out of the git history (#421), post-quantum signatures (#423).
