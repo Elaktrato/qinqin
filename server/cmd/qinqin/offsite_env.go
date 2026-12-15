@@ -36,6 +36,9 @@ func newOffsiteRunner(ctx context.Context, sqlDB *sql.DB, data string, sec confi
 	} else if n > 0 {
 		logf("rotated the off-site backup credential to the new QINQIN_SECRET")
 	}
+	if paused, err := store.PausedByRestore(ctx); err == nil && paused {
+		logf("off-site backups: this server was restored from a server backup, so scheduled off-site backups are off; turn them on again in Server admin → Backups once the server it was copied from no longer writes to the same target")
+	}
 	if n, err := store.MarkInterrupted(ctx); err != nil {
 		logf("off-site backups: %v", err)
 	} else if n > 0 {

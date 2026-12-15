@@ -145,6 +145,7 @@ The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqi
 - Create a deck and a flashcard.
 - If you set `QINQIN_SECRET`, the container log shows `AI: QINQIN_SECRET ok`. With `QINQIN_AI_PROVIDER` unset, Settings → AI lists the providers and shows a key as storable; saving a key makes it the active provider, and a journal review works.
 - Over HTTPS, `curl -sI https://<host>/service-worker.js` shows `Cache-Control: no-cache` and a JavaScript content type, and `/manifest.webmanifest` is `application/manifest+json`. A proxy that caches or rewrites them breaks installing the app and updates.
+- Make a first server backup (Server admin → Backups) or set up [off-site backups](Admin-backup-and-recovery#off-site-backups); until then Server admin → Health warns that no backup is recorded. With `QINQIN_SECRET` and `QINQIN_PUBLIC_URL` set and that backup made, the Health page of a fresh server is green.
 - Server admin → Packs lists the installed packs, each with its data package ("revision …, ready"); right after the first start it may say "Packages are being built" for about a minute.
 
 ## Next

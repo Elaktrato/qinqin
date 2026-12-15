@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -20,6 +21,8 @@ import (
 	"time"
 
 	"qinqin/internal/randx"
+
+	_ "modernc.org/sqlite" // the snapshot is opened once more to pause the off-site schedule (#579)
 )
 
 // ServerFormat names the whole-server archive.
@@ -120,7 +123,10 @@ type ServerInfo struct {
 }
 
 // SnapshotDB writes a consistent copy of the database with VACUUM INTO to a
-// new file under <data>/tmp and returns its path. The caller removes it.
+// new file under <data>/tmp and returns its path. The caller removes it. The
+// copy is made for a server backup and is changed for a restore: scheduled
+// off-site backups are off in it and runs still running are left out
+// (pauseOffsite, #579), so it is not an exact copy for any other use.
 func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error) {
 	dir := filepath.Join(dataDir, "tmp")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
@@ -136,7 +142,76 @@ func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error)
 		os.Remove(path)
 		return "", fmt.Errorf("backup: snapshot: %w", err)
 	}
+	if err := pauseOffsite(ctx, path); err != nil {
+		os.Remove(path)
+		return "", fmt.Errorf("backup: snapshot: %w", err)
+	}
 	return path, nil
+}
+
+// pauseOffsite changes the snapshot (never the live database) so that a
+// server restored from it does not take over the off-site schedule of the
+// server it was copied from (#579): both would write to the same target and
+// prune each other's backups. Scheduled off-site backups are turned off and
+// the settings, when there are any, are marked paused_by_restore, also when
+// only manual runs were used (Server admin → Backups says so, and a manual
+// run prunes nothing, until an admin saves the settings again), and the runs that were still
+// running when the snapshot was taken (the off-site run that makes this very
+// backup among them) are left out: their outcome is the old server's, and the
+// restored one would otherwise count them as interrupted by its last stop.
+// The SQL stays here, not in internal/offsite, which imports this package.
+func pauseOffsite(ctx context.Context, path string) error {
+	abs, err := filepath.Abs(path) // a relative path would read as the URI's authority
+	if err != nil {
+		return err
+	}
+	u := url.URL{Scheme: "file", Path: filepath.ToSlash(abs)}
+	snap, err := sql.Open("sqlite", u.String()+"?mode=rw&_pragma=busy_timeout(5000)&_pragma=journal_mode(DELETE)")
+	if err != nil {
+		return err
+	}
+	defer snap.Close()
+	snap.SetMaxOpenConns(1)
+	tx, err := snap.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	// qinqin backup never migrates (db.OpenReadOnly): an older database may
+	// lack the off-site tables (before 071) or the flag (before 127).
+	has := func(table, column string) (bool, error) {
+		var n int
+		err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM pragma_table_info(?) WHERE name = ?`, table, column).Scan(&n)
+		return n > 0, err
+	}
+	switch flag, err := has("offsite_backup_settings", "paused_by_restore"); {
+	case err != nil:
+		return err
+	case flag:
+		_, err = tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0, paused_by_restore = 1`)
+		if err != nil {
+			return err
+		}
+	default:
+		if on, err := has("offsite_backup_settings", "enabled"); err != nil {
+			return err
+		} else if on {
+			if _, err := tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0`); err != nil {
+				return err
+			}
+		}
+	}
+	if runs, err := has("offsite_backup_runs", "status"); err != nil {
+		return err
+	} else if runs {
+		if _, err := tx.ExecContext(ctx, `DELETE FROM offsite_backup_runs WHERE status = 'running'`); err != nil {
+			return err
+		}
+	}
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	return snap.Close()
 }
 
 func quoteSQL(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }

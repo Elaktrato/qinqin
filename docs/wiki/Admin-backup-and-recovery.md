@@ -59,6 +59,16 @@ Copying the whole volume of a stopped container also works, without the app. A b
 Restoring without the same secret loses the sealed values (the start log counts them; see [Restoring with a
 different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secret)): users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Server admin → Accounts).
 
+**Off-site backups stay off after a restore** (#579). Every server backup turns scheduled off-site backups off in its
+own copy of the database (the running server keeps its schedule), so a restored server, a restore test on a second
+machine or a staging copy does not write to the same target as the server it came from, where both would delete each
+other's backups. The start log and Server admin → Backups → Off-site backups say so, and until the off-site settings are saved there, **Back up now** deletes no older backup on the target. When the restored server replaces
+the old one, turn the schedule on there and save; on a copy that runs beside the old server, leave it off or point it
+at another target. A backup made by an older version carries the schedule as it was: turn it off on such a copy
+yourself. A `qinqin backup` of a database the server has not yet migrated to this version turns the schedule off but
+cannot mark it, so the page shows no notice and **Back up now** still deletes older backups on the target: on such a
+copy, point the off-site settings at another target before you back up by hand.
+
 A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Server admin → Accounts choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
 
 ## Off-site backups

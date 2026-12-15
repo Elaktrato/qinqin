@@ -66,7 +66,7 @@ func TestRotateSecretsReSealsMailAndTOTP(t *testing.T) {
 	cur := get(b64seed(50), b64seed(1))
 	var logs []string
 	logf := func(f string, a ...any) { logs = append(logs, fmt.Sprintf(f, a...)) }
-	svc := newMailService(sqlDB, cur, false, logf)
+	svc := newMailService(sqlDB, cur, false, "", logf)
 	rotateSecrets(ctx, sqlDB, cur, svc, logf)
 	joined := strings.Join(logs, "\n")
 	if !strings.Contains(joined, "rotated 2 two-factor secrets and 1 mail passwords") {
