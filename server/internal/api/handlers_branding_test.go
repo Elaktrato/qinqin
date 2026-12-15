@@ -281,6 +281,12 @@ func TestHeldAtTheTermsCanExportAndDelete(t *testing.T) {
 	if got := e.want("POST", "/api/account/confirm/code", e.ben, nil, 409); !strings.Contains(got, `"no_email_step"`) {
 		t.Errorf("confirm/code = %s", got)
 	}
+	// So does a passkey confirmation (409 here for want of a passkey setup, not the restriction's 403).
+	for _, path := range []string{"/api/account/passkeys/confirm/begin", "/api/account/passkeys/confirm/finish"} {
+		if got := e.want("POST", path, e.ben, map[string]any{}, 409); strings.Contains(got, "terms_acceptance_required") {
+			t.Errorf("%s = %s", path, got)
+		}
+	}
 	if got := e.want("POST", "/api/account/export", e.ben, nil, 200); !strings.Contains(got, `"url":"/api/account/export/`) {
 		t.Errorf("export = %s", got)
 	}
