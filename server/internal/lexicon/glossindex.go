@@ -14,7 +14,9 @@ import (
 // queue beside the index, so a queued sense is found at once and this
 // only keeps the queue short. A writer of senses calls it once, after its
 // last sense, inside its transaction. With nothing queued it writes
-// nothing.
+// nothing. Never write senses with REPLACE (INSERT OR REPLACE, REPLACE
+// INTO): the row it replaces leaves without its delete trigger, so the
+// index would keep it and gain the id a second time.
 func IndexGlosses(ctx context.Context, tx *sql.Tx) error {
 	for _, q := range []string{
 		`INSERT INTO sense_glosses_fts (rowid, glosses)
