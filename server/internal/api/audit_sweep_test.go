@@ -103,6 +103,10 @@ type auditGraph struct {
 	ifaces map[string][]*types.Func
 	// methods: every concrete method of server/internal by name.
 	methods map[string][]*types.Func
+	// closures counts the closures that start on each line: the runtime
+	// names a closure by its line only, so a handler written on a line with
+	// another closure cannot be told apart from it.
+	closures map[string]int
 }
 
 // internalPackage is one package of server/internal as go list sees it.
@@ -166,7 +170,7 @@ func buildAuditGraph(t *testing.T) *auditGraph {
 		}
 		return os.Open(f)
 	})}
-	g := &auditGraph{edges: map[string]map[string]bool{}, ifaces: map[string][]*types.Func{}, methods: map[string][]*types.Func{}}
+	g := &auditGraph{edges: map[string]map[string]bool{}, ifaces: map[string][]*types.Func{}, methods: map[string][]*types.Func{}, closures: map[string]int{}}
 	for _, ip := range internal {
 		var files []*ast.File
 		for _, name := range ip.files {
@@ -223,6 +227,7 @@ func (g *auditGraph) walk(fset *token.FileSet, info *types.Info, n ast.Node, own
 		case *ast.FuncLit:
 			pos := fset.Position(x.Type.Func)
 			key := litKey(pos.Filename, pos.Line)
+			g.closures[key]++
 			g.edge(key, key)
 			if !kept[x] {
 				g.edge(owner, key)
@@ -352,6 +357,10 @@ func TestAdminWritesAreAudited(t *testing.T) {
 		}
 		seen = append(seen, rt.pattern)
 		key := handlerKey(rt.handler)
+		if g.closures[key] > 1 {
+			t.Errorf("%s: its handler shares %s with another closure: put it on a line of its own", rt.pattern, key)
+			continue
+		}
 		if _, ok := g.edges[key]; !ok {
 			t.Errorf("%s: handler %s is not in the call graph", rt.pattern, key)
 			continue

@@ -206,20 +206,25 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 		writePackError(w, r, err, u.stage, s.dataDir)
 		return
 	}
+	// The import committed: what follows runs to the end whether or not the
+	// request is still open. A group admin's dictionary reaches every
+	// member: audited first (#583); a failed row is a 500 once the rest is
+	// done, as for the uninstall. A personal one is the person's own data,
+	// like their other uploads.
+	ctx = context.WithoutCancel(ctx)
+	var auditErr error
+	if sc.Scope == pack.ScopeGroup {
+		auditErr = s.auditGroupDictionary(ctx, "group_dictionary_added", sc.InstalledBy, sc.GroupID, pk.Manifest.ID)
+	}
 	d, err := dict.ScopedByPack(ctx, s.db, pk.Manifest.ID)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
 	s.offlineScopedChanged(ctx, d.ID) // a re-import of a kept dictionary: its offline file again (#455)
-	// A group admin's dictionary reaches every member: audited (#583) once
-	// the import committed, whether or not the request is still open. A
-	// personal one is the person's own data, like their other uploads.
-	if sc.Scope == pack.ScopeGroup {
-		if err := s.auditGroupDictionary(context.WithoutCancel(ctx), "group_dictionary_added", sc.InstalledBy, sc.GroupID, pk.Manifest.ID); err != nil {
-			writeInternal(w, r, err)
-			return
-		}
+	if auditErr != nil {
+		writeInternal(w, r, auditErr)
+		return
 	}
 	writeJSON(w, http.StatusCreated, d)
 }

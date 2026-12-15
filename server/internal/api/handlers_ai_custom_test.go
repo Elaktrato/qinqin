@@ -174,6 +174,12 @@ func TestCustomPatchImmutableFields(t *testing.T) {
 	// The change is audited with the members it changed; the refused PATCHes above wrote nothing (#583).
 	wantAudit(t, e.db, "ai_endpoint_changed", auditRow{Actor: "root",
 		Detail: `{"field":"defaultModel,maxOutputTokens,structured,vision","provider":"` + sp.ID + `"}`})
+	if r := doJSON(t, http.MethodPatch, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, map[string]any{}); r.StatusCode != 200 {
+		t.Errorf("empty PATCH = %d", r.StatusCode)
+	}
+	if n := len(auditRowsOf(t, e.db, "ai_endpoint_changed")); n != 1 {
+		t.Errorf("an empty PATCH wrote a row (%d rows)", n)
+	}
 	if r := doJSON(t, http.MethodPatch, e.ts.URL, "/api/ai/custom-providers/custom-aaaaaaaaaa", e.admin, map[string]any{"vision": true}); r.StatusCode != http.StatusNotFound {
 		t.Errorf("PATCH unknown: %d", r.StatusCode)
 	}

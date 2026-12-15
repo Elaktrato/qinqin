@@ -163,9 +163,11 @@ func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Requ
 		writeCustomError(w, r, err)
 		return
 	}
-	if err := s.auditEndpoint(context.WithoutCancel(r.Context()), userOf(r).ID, "ai_endpoint_changed", sp.ID, changedFields(fields)); err != nil {
-		writeInternal(w, r, err)
-		return
+	if len(fields) > 0 { // an empty PATCH changed nothing
+		if err := s.auditEndpoint(context.WithoutCancel(r.Context()), userOf(r).ID, "ai_endpoint_changed", sp.ID, changedFields(fields)); err != nil {
+			writeInternal(w, r, err)
+			return
+		}
 	}
 	writeJSON(w, http.StatusOK, sp)
 }

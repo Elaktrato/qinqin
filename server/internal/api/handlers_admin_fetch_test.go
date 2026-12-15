@@ -645,6 +645,13 @@ func TestSpeechAdmin(t *testing.T) {
 	if n := len(audited); n < 2 || audited[n-1] != `gate-admin {"enabled":true,"field":"speech"}` || audited[n-2] != `gate-admin {"enabled":false,"field":"speech"}` {
 		t.Errorf("speech audit rows = %v, want the switch off and on by gate-admin", audited)
 	}
+	// Switching on what is on changes nothing and writes no row.
+	call(t, h, http.MethodPut, "/api/admin/speech", a.admin, `{"enabled":true}`)
+	var after int
+	s.db.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE action = 'settings_changed'`).Scan(&after)
+	if after != len(audited) {
+		t.Errorf("an unchanged switch wrote a row: %d rows, want %d", after, len(audited))
+	}
 	if status, _ := call(t, h, http.MethodDelete, "/api/admin/speech/cache", a.admin, ""); status != http.StatusNoContent || cache.cleared != 1 {
 		t.Errorf("DELETE cache = %d, cleared %d times", status, cache.cleared)
 	}

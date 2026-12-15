@@ -283,7 +283,8 @@ upload, a staged upload or a fetched catalogue pack, for the administrator who c
 speech switch (`settings_changed`, `field: "speech"`, `enabled`), a group admin removing a shared book from the group
 (`group_book_removed`, the book's owner as the target, `groupId`, `bookId`) and adding or removing a group dictionary
 (`group_dictionary_added`, `group_dictionary_removed`, `groupId`, `packId`, which for a Yomitan file is made from its title). `server/internal/api/audit_sweep_test.go`
-holds every admin and group-admin write route to a row, or to a reason it needs none.
+holds every write route declared admin or group-admin in the route table to a row, or to a reason it needs none (a
+group admin's power inside a plain user route, such as removing a member's challenge, is not swept).
 
 The proof is checked before the action: a missing or wrong proof leaves nothing changed (an unknown pack or language
 is still `404` after the proof). The conditional rules are pinned as cases in `admin-reauth.json`; its `routes` lists

@@ -89,7 +89,11 @@ func (s *server) auditUninstall(r *http.Request, adminID int64, kind, packID str
 
 // auditInstall writes the pack_installed row of an install (#583): an
 // upload, a staged upload or a fetched catalogue pack. packID is the
-// registry id, the one an uninstall names.
+// registry id, the one an uninstall names. It runs once the import
+// committed; when the row fails the pack stays installed, and the caller
+// says so where it can: the upload route answers 500 (as the uninstall
+// does), a staged install shows a warning, a fetch logs it (its progress
+// has no place for one).
 func (s *server) auditInstall(ctx context.Context, adminID int64, kind, packID string) error {
 	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: "pack_installed", ActorID: adminID,
 		Detail: map[string]any{"kind": kind, "packId": auditPackID(packID)}})

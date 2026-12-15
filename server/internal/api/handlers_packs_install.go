@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/debug"
+	"strings"
 	"time"
 
 	"qinqin/internal/metrics"
@@ -80,6 +81,17 @@ const filesWarning = "Installed, but the pack files could not be moved into plac
 // could not be written (#583).
 const auditWarning = "Installed, but the audit log could not be written — see the server log"
 
+// joinWarning adds next to the warnings so far, once each.
+func joinWarning(so, next string) string {
+	switch {
+	case so == "":
+		return next
+	case strings.Contains(so, next):
+		return so
+	}
+	return so + "; " + next
+}
+
 // runStagedImport imports the staged pack under the pack mutex, moves its
 // files into <data>/packs/<type>/<id>/<version>/ and records the outcome.
 // Whatever happens — an error, a panic — the pack mutex is released, the
@@ -137,12 +149,12 @@ func (s *dictAPI) runStagedImport(ctx context.Context, token string, userID int6
 		}
 		if err := placePack(filepath.Join(s.dataDir, "packs"), st.pack.Manifest, st.root, token); err != nil {
 			log.Printf("pack %s: move files into place: %v", st.pack.ID, err)
-			warning = filesWarning
+			warning = joinWarning(warning, filesWarning)
 		}
 		found, err := packs.Find(ctx, s.db, st.pack.Type, st.registryID)
 		if err != nil {
 			log.Printf("pack %s: read back registry row: %v", st.pack.ID, err)
-			warning = filesWarning
+			warning = joinWarning(warning, filesWarning)
 			return
 		}
 		installed = &found

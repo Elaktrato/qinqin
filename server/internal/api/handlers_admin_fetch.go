@@ -480,11 +480,20 @@ func (s *adminFetchAPI) handlePutSpeechAdmin(w http.ResponseWriter, r *http.Requ
 		writeError(w, http.StatusBadRequest, "bad_request", "Send enabled, true or false.")
 		return
 	}
+	was, err := speech.Enabled(r.Context(), s.db)
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
 	if err := speech.SetEnabled(r.Context(), s.db, *req.Enabled); err != nil {
 		writeInternal(w, r, err)
 		return
 	}
-	// Audited like the other server settings (#583).
+	// Audited like the other server settings when it changed (#583).
+	if was == *req.Enabled {
+		s.writeSpeechAdmin(w, r)
+		return
+	}
 	if err := auth.Audit(context.WithoutCancel(r.Context()), s.db, auth.AuditEvent{Action: "settings_changed", ActorID: userOf(r).ID,
 		Detail: map[string]any{"field": "speech", "enabled": *req.Enabled}}); err != nil {
 		writeInternal(w, r, err)
