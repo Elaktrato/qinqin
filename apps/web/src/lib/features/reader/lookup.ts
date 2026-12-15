@@ -1,5 +1,8 @@
 export type LookupKind = 'character' | 'word';
 
+/** How long the pointer rests before a hover looks up: the reader, its nested popups and the add-on's page. */
+export const HOVER_DEBOUNCE_MS = 80;
+
 function clamp(n: number, lo: number, hi: number): number {
 	return Math.min(Math.max(n, lo), hi);
 }

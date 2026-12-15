@@ -114,7 +114,9 @@ over `runtime.sendMessage`, which no web page can call:
   message to every tab when the settings or the `enabled` switch change. A message without `enabled` (a background
   older than #372) reads as on; an `enabled` that is not a boolean makes the message invalid.
 
-A key is `^[0-9a-f]{32}$`; any other message is not the background's and gets no answer. Chromium also marks the
+A key is `^[0-9a-f]{32}$`; any other message is not the background's and gets no answer. `parseWorkerMessage` and
+`parsePageSettingsMessage` (`addon/workerProtocol.ts`) decode these messages; the add-on builds the ones it sends with
+`workerMessage` from the same file. Chromium also marks the
 web-accessible resources `use_dynamic_url`, so a page cannot load `frame.html` by the add-on's published id at all
 (the content script's own frame still loads). Firefox has no such option (its origin is per installation); the key
 check above is the guard there, and it holds alone in Chromium too.

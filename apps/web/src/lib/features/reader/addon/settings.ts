@@ -113,6 +113,14 @@ export function readSettings(raw: unknown): AddonSettings {
 }
 
 /**
+ * sameConnection: whether two settings reach the same server with the same token and workspace. The frame keeps its
+ * session while they do: a change of the trigger key alone does not reload it.
+ */
+export function sameConnection(a: AddonSettings, b: AddonSettings): boolean {
+	return a.server === b.server && a.token === b.token && a.workspaceId === b.workspaceId;
+}
+
+/**
  * readEnabled: the toolbar panel's on/off switch (#372), stored apart from the settings as `enabled` in
  * `storage.local`. Only a stored `false` is off: nothing stored (an add-on set up before the switch existed) is on.
  */
