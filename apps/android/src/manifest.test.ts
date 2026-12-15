@@ -34,3 +34,40 @@ describe('Android manifest permissions', () => {
 		expect(permissions.filter((p) => /STORAGE|MEDIA_/.test(p))).toEqual([]);
 	});
 });
+
+// Backups and device-to-device transfer (#581): from Android 12, android:allowBackup="false" only turns off cloud
+// backup; device transfer still copies the app's data (saved server, widget counts, the WebView's session) unless the
+// data extraction rules exclude it. Below Android 12 allowBackup="false" covers both.
+describe('Android manifest backups', () => {
+	const rules = readFileSync(
+		new URL('../android/app/src/main/res/xml/data_extraction_rules.xml', import.meta.url),
+		'utf8'
+	).replace(/<!--[\s\S]*?-->/g, '');
+	const domains = [
+		'root',
+		'file',
+		'database',
+		'sharedpref',
+		'external',
+		'device_root',
+		'device_file',
+		'device_database',
+		'device_sharedpref'
+	];
+	const section = (name: string) => new RegExp(`<${name}>([\\s\\S]*?)</${name}>`).exec(rules)?.[1] ?? '';
+
+	it('keeps cloud backup off for older Android', () => {
+		expect(xml).toMatch(/<application[^>]*android:allowBackup="false"/);
+	});
+	it('points at the data extraction rules', () => {
+		expect(xml).toMatch(/<application[^>]*android:dataExtractionRules="@xml\/data_extraction_rules"/);
+	});
+	for (const name of ['cloud-backup', 'device-transfer']) {
+		it(`excludes every domain from ${name} and includes nothing`, () => {
+			const body = section(name);
+			expect(body).not.toContain('<include');
+			const excluded = [...body.matchAll(/<exclude domain="([a-z_]+)" path="\." \/>/g)].map((m) => m[1]);
+			expect(excluded.sort()).toEqual([...domains].sort());
+		});
+	}
+});
