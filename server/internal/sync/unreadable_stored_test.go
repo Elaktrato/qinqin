@@ -120,12 +120,16 @@ func TestPushToAnUnreadableStoredRowIsRefusedWhole(t *testing.T) {
 		t.Fatalf("push err = %v, want ErrStoredUnreadable", err)
 	}
 	var stored int
-	w.db.QueryRow(`SELECT (SELECT COUNT(*) FROM study_events WHERE user_id = ?1) + (SELECT COUNT(*) FROM keyed_rows WHERE user_id = ?1)`, uid).Scan(&stored)
+	if err := w.db.QueryRow(`SELECT (SELECT COUNT(*) FROM study_events WHERE user_id = ?1) + (SELECT COUNT(*) FROM keyed_rows WHERE user_id = ?1)`, uid).Scan(&stored); err != nil {
+		t.Fatal(err)
+	}
 	if stored != 0 {
 		t.Errorf("%d events or keyed rows stored: nothing in a refused push may apply", stored)
 	}
 	var name string
-	w.db.QueryRow(`SELECT name FROM study_decks WHERE id = 'd1'`).Scan(&name)
+	if err := w.db.QueryRow(`SELECT name FROM study_decks WHERE id = 'd1'`).Scan(&name); err != nil {
+		t.Fatal(err)
+	}
 	if name != "d1" {
 		t.Errorf("d1 renamed to %q: nothing in a refused push may apply", name)
 	}

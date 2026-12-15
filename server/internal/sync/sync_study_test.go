@@ -298,7 +298,9 @@ func TestPushFailingWhileApplyingAppliesNothing(t *testing.T) {
 		t.Fatalf("push err = %v, want the trigger's", err)
 	}
 	var n int
-	sqlDB.QueryRow(`SELECT (SELECT COUNT(*) FROM study_events) + (SELECT COUNT(*) FROM keyed_rows) + (SELECT COUNT(*) FROM study_decks)`).Scan(&n)
+	if err := sqlDB.QueryRow(`SELECT (SELECT COUNT(*) FROM study_events) + (SELECT COUNT(*) FROM keyed_rows) + (SELECT COUNT(*) FROM study_decks)`).Scan(&n); err != nil {
+		t.Fatal(err)
+	}
 	if n != 0 {
 		t.Errorf("%d rows stored by a failed push, want none", n)
 	}
