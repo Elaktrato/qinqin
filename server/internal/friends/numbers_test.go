@@ -96,3 +96,39 @@ func TestNumbersOnlyWhatIsShared(t *testing.T) {
 		t.Errorf("days with at least a minute = %d %v (today only: 91 s)", n, err)
 	}
 }
+
+// New cards today (#589): a card is new today when its first valid review
+// is today. An earlier review that is not valid (no grade, grade 0, a
+// payload that is not JSON) does not make it old; a valid one does, in
+// this workspace only.
+func TestNewCardsTodayEdges(t *testing.T) {
+	w := newWorld(t)
+	ws := dbtest.Workspace(t, w.db, w.ben, "zh")
+	other := dbtest.Workspace(t, w.db, w.ben, "ja")
+	review := func(id string, ws int64, ts, payload string) { event(t, w, w.ben, ws, id, ts, "review", payload) }
+	// Before today.
+	review("p1", ws, "2026-11-20T09:00:00Z", `{"cardId":"old","grade":3}`)
+	review("p2", ws, "2026-11-20T09:01:00Z", `{"cardId":"ungraded"}`)
+	review("p3", ws, "2026-11-20T09:02:00Z", `{"cardId":"zero","grade":0}`)
+	review("p4", ws, "2026-11-20T09:03:00Z", `not json`)
+	review("p5", other, "2026-11-20T09:04:00Z", `{"cardId":"elsewhere","grade":3}`)
+	event(t, w, w.ben, ws, "p6", "2026-11-20T09:05:00Z", "practice", `{"cardId":"practised","grade":3}`)
+	// Today (Wed 2 Dec, UTC).
+	for i, c := range []string{"old", "ungraded", "zero", "elsewhere", "practised", "fresh", "fresh"} {
+		review(fmt.Sprintf("t%d", i), ws, fmt.Sprintf("2026-12-02T08:%02d:00Z", i), fmt.Sprintf(`{"cardId":%q,"grade":2}`, c))
+	}
+	review("t9", ws, "2026-12-02T09:00:00Z", `{"cardId":"","grade":3}`)
+	review("t10", ws, "2026-12-02T09:01:00Z", `{"cardId":"bad","grade":5}`)
+	review("t11", ws, "2026-12-02T09:02:00Z", `still not json`)
+	w.db.Exec(`INSERT INTO keyed_rows (user_id, workspace_id, key, data, version, updated_at, modified_at) VALUES (?, ?, 'goals:workspace', ?, 1, 't', 't')`,
+		w.ben, ws, `{"version":1,"history":[{"from":"2026-11-01","metric":"flashcards:new","target":10}]}`)
+	got, err := friends.Numbers(ctx, w.db, w.ben, friends.Sharing{Goal: true}, w.now)
+	must(t, err)
+	if got.Goal == nil || len(got.Goal.Workspaces) != 1 {
+		t.Fatalf("goal %+v", got.Goal)
+	}
+	// ungraded, zero, elsewhere, practised, fresh: 5 (old is old; "", bad and the broken payload are not valid).
+	if n := got.Goal.Workspaces[0].Amount; n != 5 {
+		t.Errorf("new cards today = %d, want 5", n)
+	}
+}

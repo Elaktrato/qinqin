@@ -5,12 +5,14 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"maps"
 	"strings"
 	"time"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/dbx"
 	"qinqin/internal/groups"
+	"qinqin/internal/reqmemo"
 )
 
 var (
@@ -37,8 +39,22 @@ func (s *Store) now() string {
 	return f().UTC().Format(time.RFC3339)
 }
 
-// Defaults returns every key's server default.
+// defaultsKey is Defaults' entry in a request's memo, per database.
+type defaultsKey struct{ db *sql.DB }
+
+// Defaults returns every key's server default. Read through the database
+// handle (not a transaction), it is read once per request (reqmemo): a gated
+// list asks it for every item (#586).
 func Defaults(ctx context.Context, q dbx.Querier) (map[Key]bool, error) {
+	db, ok := q.(*sql.DB)
+	if !ok {
+		return loadDefaults(ctx, q)
+	}
+	m, err := reqmemo.Get(ctx, defaultsKey{db}, func() (map[Key]bool, error) { return loadDefaults(ctx, db) })
+	return maps.Clone(m), err
+}
+
+func loadDefaults(ctx context.Context, q dbx.Querier) (map[Key]bool, error) {
 	out := make(map[Key]bool, len(keys))
 	for _, k := range keys {
 		out[k] = BuiltinDefault(k)
@@ -91,7 +107,7 @@ func (s *Store) SetDefaults(ctx context.Context, actorID int64, change map[Key]b
 		return fmt.Errorf("begin permission defaults: %w", err)
 	}
 	defer tx.Rollback()
-	cur, err := Defaults(ctx, tx)
+	cur, err := loadDefaults(ctx, tx)
 	if err != nil {
 		return err
 	}
@@ -110,7 +126,11 @@ func (s *Store) SetDefaults(ctx context.Context, actorID int64, change map[Key]b
 			return err
 		}
 	}
-	return tx.Commit()
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	reqmemo.Forget(ctx, defaultsKey{s.DB})
+	return nil
 }
 
 // GroupSettings returns every key's setting in a group (inherit, not

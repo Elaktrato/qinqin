@@ -262,3 +262,48 @@ func TestActivityReplacedTargetOfAnotherUser(t *testing.T) {
 		t.Errorf("alice counts %d reviews, want 2 (her reference to bob's id dangles)", n)
 	}
 }
+
+// The plain count rules share one statement (#589): asking for all of them
+// at once gives exactly the cells each gives alone, across types,
+// workspaces, days and the workspace filter.
+func TestActivityCountRulesTogetherMatchAlone(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	u, other := newUser(t, sqlDB, "a"), newUser(t, sqlDB, "b")
+	var counts []stats.Rule
+	for _, r := range stats.Rules {
+		if r.Kind() == stats.KindCount && r.Type != "review" && r.Type != "practice" {
+			counts = append(counts, r)
+		}
+	}
+	if len(counts) < 3 {
+		t.Fatalf("only %d plain count rules: the test needs several", len(counts))
+	}
+	for i, r := range counts {
+		for j := 0; j <= i%3; j++ {
+			add(t, sqlDB, u, int64(1+j%2), fmt.Sprintf("2026-11-%02dT0%d:00:00Z", 10+i%4, j), r.Type, "")
+		}
+		add(t, sqlDB, other, 1, "2026-11-12T08:00:00Z", r.Type, "")
+	}
+	add(t, sqlDB, u, 1, "2026-11-12T08:00:00Z", "review", "")
+	ws := int64(2)
+	for _, filter := range []*int64{nil, &ws} {
+		var alone []stats.Cell
+		for _, r := range counts {
+			alone = append(alone, run(t, sqlDB, u, "2026-11-01", "2026-11-20", filter, []stats.Rule{r})...)
+		}
+		together := run(t, sqlDB, u, "2026-11-01", "2026-11-20", filter, counts)
+		key := func(c stats.Cell) string { return c.Day + "|" + fmt.Sprint(c.Workspace) + "|" + c.Type }
+		want := map[string]stats.Cell{}
+		for _, c := range alone {
+			want[key(c)] = c
+		}
+		if len(together) != len(want) || len(want) == 0 {
+			t.Fatalf("filter %v: %d cells together, %d alone", filter, len(together), len(want))
+		}
+		for _, c := range together {
+			if want[key(c)] != c {
+				t.Errorf("filter %v: together %+v, alone %+v", filter, c, want[key(c)])
+			}
+		}
+	}
+}
