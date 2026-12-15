@@ -91,15 +91,21 @@ describe('loadSessionApp', () => {
 			routes: { 'GET /api/workspaces': () => new Promise<Workspace[]>((resolve) => (answer = resolve)) }
 		});
 		const session = ctx.session;
+		// A list already in (the saved one of #485): only the session's end stops the copy.
+		session.workspaces.set({ list: [ws], current: ws }, true);
 		vi.spyOn(session.outbox, 'start').mockImplementation(() => {});
 		vi.spyOn(session.features, 'load').mockResolvedValue();
 		vi.spyOn(session.permissions, 'load').mockResolvedValue();
+		const load = session.workspaces.load.bind(session.workspaces);
+		let settled = false;
+		vi.spyOn(session.workspaces, 'load').mockImplementation(() => load().finally(() => (settled = true)));
 		const { deps } = fakes();
 		loadSessionApp(session, deps);
 		newSession(ctx);
 		answer([ws]);
-		await vi.waitFor(() => expect(ctx.deps.api).toHaveBeenCalled());
-		await Promise.resolve();
+		// vi.waitFor checks again from a timer, so once it sees the load settled every promise callback chained
+		// on it (the copy's decision) has run.
+		await vi.waitFor(() => expect(settled).toBe(true));
 		expect(deps.copyDefaultDecks).not.toHaveBeenCalled();
 	});
 });

@@ -37,7 +37,7 @@
 	import { existingApp, provideApp } from '#lib/context/context.ts';
 	import { createAppContext } from '#lib/context/app.svelte.ts';
 	import { browserDeps } from '#lib/context/deps.ts';
-	import { useShellServices } from '#lib/context/shellEffects.svelte.ts';
+	import { useSessionFeeds, useShellServices } from '#lib/context/shellEffects.svelte.ts';
 	import { loadShellWorkspaces } from '#lib/context/shellServices.ts';
 
 	// The tab's app context (record 0009): a test may provide one; otherwise
@@ -136,10 +136,8 @@
 	});
 	// The bell (#365) loads the unread count again after each navigation.
 	afterNavigate(() => void app.session?.inbox.refresh());
-	// The services of the app context and its session (lib/context/shellServices.ts): the announcements, the bell,
-	// the warnings, the app's load once per session, the interface language, the offline preparation, the waiting
-	// script answers, reminders, the phone widget, the account's appearance, the time zone and the session event.
-	useShellServices(app, () => booted);
+	// The feeds of a full session (lib/context/shellServices.ts): the announcements, the bell and the warnings.
+	useSessionFeeds(app);
 
 	onMount(async () => {
 		// Installable app: a no-op outside secure contexts (see lib/pwa/register.ts).
@@ -156,6 +154,12 @@
 		}
 		booted = true;
 	});
+
+	// The other services of the app context and its session (lib/context/shellServices.ts), after the boot above
+	// (the theme starts first): the app's load once per session, the interface language, the offline preparation,
+	// the waiting script answers, reminders, the phone widget, the account's appearance, the time zone and the
+	// session event.
+	useShellServices(app, () => booted);
 
 	// A guard redirect replaces the history entry it leaves: Back from
 	// home after signing in must not land on /login only to be sent home
