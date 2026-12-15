@@ -161,16 +161,28 @@ func TestWriteServerPausesTheOffsiteScheduleInTheCopy(t *testing.T) {
 		t.Fatal(err)
 	}
 	files, _ := untar(t, buf.Bytes())
-	p := filepath.Join(t.TempDir(), "c.db")
-	os.WriteFile(p, files["qinqin.db"], 0o600)
-	c, _ := sql.Open("sqlite", p)
-	defer c.Close()
+	open := func(name string, b []byte) *sql.DB {
+		t.Helper()
+		p := filepath.Join(t.TempDir(), name)
+		if err := os.WriteFile(p, b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		db, err := sql.Open("sqlite", p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { db.Close() })
+		return db
+	}
+	c := open("c.db", files["qinqin.db"])
 	state := func(db *sql.DB) (enabled, paused, running, all int) {
 		t.Helper()
 		if err := db.QueryRow(`SELECT enabled, paused_by_restore FROM offsite_backup_settings`).Scan(&enabled, &paused); err != nil {
 			t.Fatal(err)
 		}
-		db.QueryRow(`SELECT COUNT(*) FILTER (WHERE status = 'running'), COUNT(*) FROM offsite_backup_runs`).Scan(&running, &all)
+		if err := db.QueryRow(`SELECT COUNT(*) FILTER (WHERE status = 'running'), COUNT(*) FROM offsite_backup_runs`).Scan(&running, &all); err != nil {
+			t.Fatal(err)
+		}
 		return
 	}
 	if e, p, r, n := state(c); e != 0 || p != 1 || r != 0 || n != 1 {
@@ -180,9 +192,8 @@ func TestWriteServerPausesTheOffsiteScheduleInTheCopy(t *testing.T) {
 		t.Errorf("live: enabled %d paused %d running %d runs %d, want it unchanged", e, p, r, n)
 	}
 	var mode string
-	c.QueryRow(`PRAGMA journal_mode`).Scan(&mode)
-	if mode != "delete" {
-		t.Errorf("the copy's journal mode is %q", mode)
+	if err := c.QueryRow(`PRAGMA journal_mode`).Scan(&mode); err != nil || mode != "delete" { // no WAL file to carry along
+		t.Errorf("the copy's journal mode is %q (%v)", mode, err)
 	}
 
 	// A schedule that was off stays off and is not marked.
@@ -192,10 +203,7 @@ func TestWriteServerPausesTheOffsiteScheduleInTheCopy(t *testing.T) {
 		t.Fatal(err)
 	}
 	files, _ = untar(t, buf.Bytes())
-	p2 := filepath.Join(t.TempDir(), "c2.db")
-	os.WriteFile(p2, files["qinqin.db"], 0o600)
-	c2, _ := sql.Open("sqlite", p2)
-	defer c2.Close()
+	c2 := open("c2.db", files["qinqin.db"])
 	if e, p, _, _ := state(c2); e != 0 || p != 0 {
 		t.Errorf("off: enabled %d paused %d, want 0 0", e, p)
 	}

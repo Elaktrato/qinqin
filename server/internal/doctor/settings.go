@@ -99,6 +99,10 @@ func fingerprints(ctx context.Context, db *sql.DB, s secrets) (current, previous
 	return current, previous, none, nil
 }
 
+// PublicURLDocs is the wiki page of QINQIN_PUBLIC_URL, the fix of a public
+// URL that is missing or comes from the variable (#578).
+const PublicURLDocs = "Admin-environment-variables"
+
 func checkSettings(ctx context.Context, env Env, r *Report) {
 	sec := parseSecrets(env.Settings)
 	check(r, CheckSecret, "", nil, func(c *collector) error {
@@ -186,17 +190,17 @@ func checkSettings(ctx context.Context, env Env, r *Report) {
 		// passkeys and the links in mails and push reminders (#578).
 		public := publicAddress(env, stored)
 		if public == "" {
-			c.add("missing", Warning, nil, &Fix{Command: "QINQIN_PUBLIC_URL=https://<your address>"},
-				"No public URL is set: links in mails and push reminders cannot be built. Set QINQIN_PUBLIC_URL (or the public URL in the email settings) and restart.")
+			c.add("missing", Warning, nil, &Fix{Docs: PublicURLDocs},
+				"No public URL is set: links in mails and push reminders cannot be built. Set QINQIN_PUBLIC_URL (or the public URL in the email settings) and recreate the container.")
 			return nil
 		}
 		if env.Request != nil && env.Request.Origin != "" && !strings.EqualFold(strings.TrimSuffix(env.Request.Origin, "/"), public) {
 			fix := &Fix{Settings: "email"}
 			if publicAddress(env, "") != "" { // it came from QINQIN_PUBLIC_URL
-				fix = &Fix{Command: "QINQIN_PUBLIC_URL=" + strings.TrimSuffix(env.Request.Origin, "/")}
+				fix = &Fix{Docs: PublicURLDocs}
 			}
 			c.add("mismatch", Warning, map[string]any{"configured": public, "seen": env.Request.Origin}, fix,
-				"This page reached the server as %s, but the public URL is %s. If users reach it the way you do, correct QINQIN_PUBLIC_URL (or the public URL in the email settings); check the proxy's forwarded headers.", env.Request.Origin, public)
+				"This page reached the server as %s, but the public URL is %s. If users reach it the way you do, correct the public URL (QINQIN_PUBLIC_URL when it is set, else the one in the email settings); check the proxy's forwarded headers.", env.Request.Origin, public)
 			return nil
 		}
 		c.add("ok", OK, map[string]any{"configured": public}, nil, "The public URL is %s.", public)

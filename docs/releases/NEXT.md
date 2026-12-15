@@ -20,7 +20,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Health page's public URL check, now use `QINQIN_PUBLIC_URL` when it is set, as passkeys already did; the public URL
   of the email settings is the fallback. A fresh server with `QINQIN_SECRET`, `QINQIN_PUBLIC_URL` and a first backup
   now shows a green Health page.
-
 - **Check my understanding (#235).** With your own AI key, the end of a chapter in the reader offers up to five
   questions about it at your level, in the text's language with English on tap. Multiple choice is graded on the
   spot; a short answer gets a short, kind explanation from the AI with the sentence that answers it. Only the

@@ -76,6 +76,7 @@ func (s *Service) SendReminder(ctx context.Context, userID int64, to string, d R
 	if err != nil || cfg == nil {
 		return ErrNotConfigured
 	}
+	cfg = s.withAddress(cfg)
 	if !s.underCap(KindReminder) {
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", KindReminder, userID)
 		return ErrCapped

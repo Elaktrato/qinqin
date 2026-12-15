@@ -445,8 +445,8 @@ func TestPublicURLFromEnvironment(t *testing.T) {
 	in.req = &doctor.RequestView{Origin: "https://qq.example.org", Forwarded: true, PeerTrusted: true}
 	r = in.run()
 	expect(t, r, doctor.CheckPublicURL, "mismatch:warning")
-	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Command != "QINQIN_PUBLIC_URL=https://qq.example.org" {
-		t.Errorf("fix = %+v, want the QINQIN_PUBLIC_URL command", f.Fix)
+	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Docs != doctor.PublicURLDocs {
+		t.Errorf("fix = %+v, want the QINQIN_PUBLIC_URL wiki page", f.Fix)
 	}
 	in.req = &doctor.RequestView{Origin: "http://localhost:8080"}
 	expect(t, in.run(), doctor.CheckPublicURL, "ok:ok")
@@ -456,7 +456,7 @@ func TestPublicURLFromEnvironment(t *testing.T) {
 	delete(in.env, "QINQIN_PUBLIC_URL")
 	r = in.run()
 	expect(t, r, doctor.CheckPublicURL, "mismatch:warning")
-	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Settings != "email" || f.Fix.Command != "" {
+	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Settings != "email" || f.Fix.Docs != "" {
 		t.Errorf("fix = %+v, want the email settings", f.Fix)
 	}
 }

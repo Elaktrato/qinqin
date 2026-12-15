@@ -240,8 +240,22 @@ func TestAddressWinsOverTheStoredPublicURL(t *testing.T) {
 		seen <- c.PublicURL
 		return TemplateData{Link: c.PublicURL + "/reset#t=abc"}, true
 	}})
-	if base := <-seen; base != "https://qq.example.net" {
-		t.Errorf("the build hook saw %q, want Address", base)
+	select {
+	case base := <-seen:
+		if base != "https://qq.example.net" {
+			t.Errorf("the build hook saw %q, want Address", base)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("the job was not built")
+	}
+	wait(t, func() bool { return len(fake.Messages()) == 1 })
+
+	// A reminder names the site of Address, not of the email settings.
+	if err := s.SendReminder(context.Background(), 0, "ann@example.org", ReminderData{Items: []ReminderItem{{Kind: "due", Count: 3}}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := fake.Messages()[1].Data; !strings.Contains(got, "qq.example.net") || strings.Contains(got, "words.example.org") {
+		t.Errorf("the reminder names another site: %s", got)
 	}
 
 	bare := &Service{Address: "http://localhost:8080"}

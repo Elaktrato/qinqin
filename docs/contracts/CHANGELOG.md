@@ -12,6 +12,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   copy does not write to (and prune) the old server's target. Saving the settings clears it. A client reads a missing
   member as `false` (a server before 180).
 
+## #578 — the public URL check reads `QINQIN_PUBLIC_URL` (contract 180)
+
+- **`GET /api/admin/health`** (`health/`): `settings.publicUrl` checks `QINQIN_PUBLIC_URL`, else the public URL of the
+  email settings. Its `missing` finding, and a `mismatch` with the variable, answer `fix.docs`
+  `Admin-environment-variables` instead of `fix.settings` `email`.
+
 ## Japanese beginner course — a romaji set-up choice (contract 179)
 
 - **`courses/pack.json`**: a Japanese course may ask the set-up `choice: "reading"` (romaji shown or kana only: the

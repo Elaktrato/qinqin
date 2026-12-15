@@ -39,6 +39,17 @@ type Service struct {
 	Timeout  time.Duration
 }
 
+// withAddress is cfg with Address as its public URL when Address is set
+// (#578): the links and the site name of every mail come from it.
+func (s *Service) withAddress(cfg *Config) *Config {
+	if s.Address == "" || cfg == nil {
+		return cfg
+	}
+	c := *cfg
+	c.PublicURL = s.Address
+	return &c
+}
+
 // Configured reports whether mail can be sent. Safe on a nil Service.
 func (s *Service) Configured(ctx context.Context) bool {
 	return s != nil && s.Store != nil && s.Store.Configured(ctx)
@@ -242,11 +253,7 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 		metrics.MailDelivered("failed")
 		return
 	}
-	if s.Address != "" {
-		c := *cfg
-		c.PublicURL = s.Address
-		cfg = &c
-	}
+	cfg = s.withAddress(cfg)
 	data := j.Data
 	if j.Build != nil {
 		var ok bool
