@@ -16,6 +16,7 @@ export const SAMPLE_DRILL = 'sample';
 export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => boolean>> = Object.freeze({
 	'tone-pairs': hasToneSettings,
 	conjugation: japanese,
+	// The Chinese languages (zh, zh-Hant): the languages with tones, as the tone settings.
 	'measure-words': hasToneSettings,
 	counters: japanese,
 	'counter-readings': japanese,

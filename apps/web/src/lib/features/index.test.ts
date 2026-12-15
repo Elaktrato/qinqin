@@ -102,6 +102,10 @@ describe('feature widgets', () => {
 		expect(widgetOffFeature(wordStates, [state(FLASHCARDS_ID), state(STATS_ID)])).toBeNull();
 	});
 
+	it('every core feature has a definition (defs.ts)', () => {
+		for (const f of coreFeatures) expect(featureDef(f.id), f.id).toBeDefined();
+	});
+
 	it('are owned by the feature id', () => {
 		expect(coreFeatures.flatMap((f) => (featureDef(f.id).widgets ?? []).map((w) => [w.id, w.owner]))).toEqual([
 			['flashcards-summary', FLASHCARDS_ID],

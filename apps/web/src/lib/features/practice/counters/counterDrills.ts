@@ -29,7 +29,6 @@ export const measureWordsDrill: DrillDef = {
 	get description() {
 		return t('practice.measureWords.description');
 	},
-	// The Chinese languages (zh, zh-Hant): the languages with tones, as the tone settings.
 	appliesTo: drillAppliesTo(MEASURE_WORDS_DRILL),
 	items: async ({ session, history }): Promise<DrillItem[]> => {
 		// CC-CEDICT keeps a one-hanzi word (书) as a character entry: character cards count.
