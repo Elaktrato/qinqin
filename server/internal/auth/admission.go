@@ -29,9 +29,10 @@ type Admission struct {
 // Anyone else: an instance without users is closed whatever its stored mode
 // (#211); closed refuses (ErrRegistrationClosed), with or without an
 // invite; invite mode needs an invite (ErrInviteInvalid without one); open
-// and approval take anyone. An invite supplied is spent and must be valid
-// (ErrInviteInvalid). In approval mode the sign-up is queued unless its
-// invite is a server admin's (InviteQueues).
+// and approval take anyone. Their invite, when supplied, is spent and must
+// be valid (ErrInviteInvalid); an administrator's is ignored. In approval
+// mode the sign-up is queued unless its invite is a server admin's
+// (InviteQueues).
 func Admit(ctx context.Context, sqlDB *sql.DB, byAdmin bool, invite string) (Admission, error) {
 	set, err := LoadSettings(ctx, sqlDB)
 	if err != nil {

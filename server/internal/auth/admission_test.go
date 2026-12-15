@@ -16,8 +16,16 @@ func TestAdmitByModeAndInvite(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 
 	// No user yet: closed whatever the mode, except for an administrator.
-	if _, err := auth.Admit(ctx, sqlDB, false, ""); !errors.Is(err, auth.ErrRegistrationClosed) {
-		t.Errorf("empty instance: %v, want ErrRegistrationClosed", err)
+	for _, mode := range []string{"closed", "open", "invite", "approval"} {
+		if _, err := sqlDB.Exec(`UPDATE auth_settings SET registration = ?`, mode); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := auth.Admit(ctx, sqlDB, false, ""); !errors.Is(err, auth.ErrRegistrationClosed) {
+			t.Errorf("empty instance, %s: %v, want ErrRegistrationClosed", mode, err)
+		}
+		if _, err := auth.Admit(ctx, sqlDB, true, ""); err != nil {
+			t.Errorf("empty instance, %s, by an administrator: %v", mode, err)
+		}
 	}
 
 	admin, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)

@@ -16,18 +16,18 @@ import (
 
 func TestCheckUploadType(t *testing.T) {
 	for _, c := range []struct {
-		typ string
-		ok  bool
+		typ  string
+		says string // "" for an uploadable type
 	}{
-		{pack.TypeTheme, true},
-		{pack.TypeFont, true},
-		{pack.TypeAudio, false},
-		{pack.TypeSpeech, false},
-		{"nope", false},
+		{pack.TypeTheme, ""},
+		{pack.TypeFont, ""},
+		{pack.TypeAudio, "scripts/fetch-audio"},
+		{pack.TypeSpeech, "qinqin packs fetch"},
+		{"nope", "Unsupported pack type: nope."},
 	} {
 		err := packs.CheckUploadType(c.typ)
 		var nu *packs.NotUploadableError
-		if c.ok != (err == nil) || (err != nil && (!errors.As(err, &nu) || nu.Reason == "")) {
+		if (c.says == "") != (err == nil) || (err != nil && (!errors.As(err, &nu) || !strings.Contains(nu.Reason, c.says))) {
 			t.Errorf("CheckUploadType(%q) = %v", c.typ, err)
 		}
 	}
@@ -54,13 +54,25 @@ func TestReviewUploadMeasuresThemesAndNamesTheReplacedPack(t *testing.T) {
 	}
 }
 
+// A broken theme, font or images pack is refused before the licence review.
 func TestReviewUploadRefusesBrokenContent(t *testing.T) {
-	p := themePack(t)
-	if err := os.WriteFile(filepath.Join(p.Dir, "themes.json"), []byte(`[{"id":"x"}]`), 0o644); err != nil {
+	sqlDB := dbtest.Open(t)
+	theme := themePack(t)
+	if err := os.WriteFile(filepath.Join(theme.Dir, "themes.json"), []byte(`[{"id":"x"}]`), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := packs.ReviewUpload(context.Background(), dbtest.Open(t), p); !errors.Is(err, pack.ErrInvalidPack) {
-		t.Fatalf("ReviewUpload = %v, want an invalid pack", err)
+	font, sha := fontPack(t)
+	if err := os.Remove(filepath.Join(font.Dir, "slices", sha+".woff2")); err != nil {
+		t.Fatal(err)
+	}
+	pictures := imagesPack(t)
+	if err := os.Remove(filepath.Join(pictures.Dir, "pictures", "1F415.svg")); err != nil {
+		t.Fatal(err)
+	}
+	for name, p := range map[string]pack.Pack{"theme": theme, "font": font, "images": pictures} {
+		if _, err := packs.ReviewUpload(context.Background(), sqlDB, p); !errors.Is(err, pack.ErrInvalidPack) {
+			t.Errorf("%s: ReviewUpload = %v, want an invalid pack", name, err)
+		}
 	}
 }
 

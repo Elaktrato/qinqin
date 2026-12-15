@@ -16,8 +16,11 @@ func TestOIDCSignUpAdmitByModeAndProvider(t *testing.T) {
 	ctx := context.Background()
 	sqlDB := dbtest.Open(t)
 	su := auth.OIDCSignUp{AllowSignup: true, Subject: "sub", Email: "Taken@Example.org"}
+	if _, err := sqlDB.Exec(`UPDATE auth_settings SET registration = 'open'`); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := auth.OIDCSignUpAdmit(ctx, sqlDB, su); !errors.Is(err, auth.ErrOIDCNotLinked) {
-		t.Errorf("empty instance: %v, want ErrOIDCNotLinked", err)
+		t.Errorf("empty open instance: %v, want ErrOIDCNotLinked", err)
 	}
 	admin, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)
 	if err != nil {
@@ -80,7 +83,11 @@ func TestCreateOIDCSignUp(t *testing.T) {
 	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "required"}, su); !errors.Is(err, auth.ErrOIDCEmailRequired) {
 		t.Errorf("required policy without an email: %v", err)
 	}
-	su.Invite = "nope"
+	su.Email = "not-an-address"
+	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "required"}, su); !errors.Is(err, auth.ErrOIDCEmailRequired) {
+		t.Errorf("required policy with an unusable email: %v", err)
+	}
+	su.Email, su.Invite = "", "nope"
 	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "optional"}, su); !errors.Is(err, auth.ErrInviteInvalid) {
 		t.Errorf("bad invite: %v", err)
 	}
