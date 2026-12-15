@@ -11,11 +11,17 @@ import { followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 import { InboxState } from '#lib/notifications/inbox.svelte.ts';
 import { Warnings } from '#lib/safety/warnings.svelte.ts';
 import { ReviewOutbox } from '#lib/studycore/events.ts';
-import { newSession, testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
+import {
+	newSession,
+	testContext,
+	updateWorkspaces,
+	type ManualTimers,
+	type TestContext
+} from '#lib/testing/context.ts';
 import { StudyDays } from '#lib/time/studyDays.ts';
 import { useSessionFeeds, useShellServices } from './shellEffects.svelte';
 import type { Session } from './session.svelte';
-import type { ShellServiceDeps } from './shellServices';
+import { PREPARE_DELAY_MS, type ShellServiceDeps } from './shellServices';
 
 // The language follow would reload the page; the test sees what it is asked to follow.
 vi.mock('#lib/i18n/interfaceLanguage.ts', async (importOriginal) => ({
@@ -100,6 +106,22 @@ async function boot(): Promise<Session> {
 const sessionsOf = (fn: ReturnType<typeof vi.fn>): unknown[] => fn.mock.calls.map(([s]) => s);
 const workspaceCalls = (): number =>
 	vi.mocked(ctx.deps.api).mock.calls.filter(([path]) => path === '/api/workspaces').length;
+const goOnline = (): void => (ctx.deps.window as unknown as { dispatch(e: Event): void }).dispatch(new Event('online'));
+const advance = (ms: number): void => (ctx.deps.timers as ManualTimers).advance(ms);
+
+/** Expects the session services that `boot` started to have stopped, once each, and none to have started again. */
+function expectStopped(): void {
+	expect(stopReminders).toHaveBeenCalledOnce();
+	expect(widgets).toHaveLength(1);
+	expect(widgets[0].stop).toHaveBeenCalledOnce();
+	// The workspace services: `online` no longer flushes and the prepare timer is gone.
+	goOnline();
+	expect(deps.flushPending).toHaveBeenCalledOnce();
+	advance(PREPARE_DELAY_MS);
+	expect(deps.prepareActiveWorkspace).not.toHaveBeenCalled();
+	expect(deps.startReminders).toHaveBeenCalledOnce();
+	expect(deps.startPhoneWidget).toHaveBeenCalledOnce();
+}
 
 describe('useShellServices', () => {
 	it('starts the feeds at once and the session services once booted and loaded', async () => {
@@ -114,12 +136,36 @@ describe('useShellServices', () => {
 
 	it('stops the services when the layout unmounts', async () => {
 		await boot();
+		goOnline();
+		expect(deps.flushPending).toHaveBeenCalledTimes(2);
 		stopRoot();
 		stopRoot = () => {};
 		expect(stopReminders).toHaveBeenCalledOnce();
 		expect(widgets[0].stop).toHaveBeenCalledOnce();
-		(ctx.deps.window as unknown as { dispatch(e: Event): void }).dispatch(new Event('online'));
-		expect(deps.flushPending).toHaveBeenCalledOnce();
+		goOnline();
+		expect(deps.flushPending).toHaveBeenCalledTimes(2);
+	});
+
+	it('stops the services when a restriction comes mid-session', async () => {
+		const session = await boot();
+		const { token, user } = ctx.app.auth.state;
+		ctx.app.auth.set({ token, user: { ...user!, restriction: 'password_change' } });
+		flushSync();
+		expect(ctx.session).toBe(session);
+		expectStopped();
+	});
+
+	it('stops the services at a sign-out and starts nothing again', async () => {
+		await boot();
+		await vi.waitFor(() => expect(deps.copyDefaultDecks).toHaveBeenCalledOnce());
+		ctx.app.auth.set({ token: null, user: null }, 'signOut');
+		flushSync();
+		expect(ctx.app.session).toBeNull();
+		expectStopped();
+		for (const spy of feeds) expect(spy).toHaveBeenCalledOnce();
+		expect(outbox).toHaveBeenCalledOnce();
+		expect(workspaceCalls()).toBe(1);
+		expect(deps.copyDefaultDecks).toHaveBeenCalledOnce();
 	});
 
 	it('stops at the end of a session and starts a clean set for the next one', async () => {
