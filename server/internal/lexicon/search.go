@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"qinqin/internal/lang"
 	"qinqin/internal/pack"
@@ -137,8 +138,7 @@ type searchTier struct {
 // forms / readings text indexes: CROSS JOIN fixes the child table
 // as the outer loop so the planner cannot switch to scanning every entry
 // of the language (see byFormQuery). The gloss tier is a substring match
-// and so a scan; it walks the language's entries and their senses by
-// index.
+// driven from the trigram index of glosses (see glossTier).
 func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 	filter, base := candidateFilter(q)
 	// A caller finds no headword of a local pack they may not see (#299,
@@ -186,20 +186,81 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 // within one gloss, not across the array's punctuation.
 // local is the local-pack condition over the dictionaries alias d
 // (pack.LocalCondition).
+//
+// A text of at least three characters first finds its candidate senses in
+// the trigram index sense_glosses_fts (#588) and the senses queued for it
+// (IndexGlosses), so the tier reads only senses holding the text instead
+// of every entry of the language. The index finds the senses holding every
+// trigram of the JSON-escaped text (trigramQuery), more than hold the text
+// itself, and the two checks above still decide each match. A shorter text
+// has no trigram to look up and scans as before.
 func glossTier(filter string, with func(...any) []any, text, local string) searchTier {
 	encoded, _ := json.Marshal(text) // a string always marshals
-	inColumn := "%" + likeEscape(string(encoded[1:len(encoded)-1])) + "%"
+	column := string(encoded[1 : len(encoded)-1])
+	inColumn := "%" + likeEscape(column) + "%"
 	inGloss := "%" + likeEscape(text) + "%"
-	return searchTier{
-		query: `SELECT e.id, 'gloss' FROM entries e
-			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
-			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + `
+	const match = `
 			WHERE s.glosses LIKE ? ESCAPE '\'
-			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')` + filter + `
+			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')`
+	if utf8.RuneCountInString(column) < trigram {
+		return searchTier{
+			query: `SELECT e.id, 'gloss' FROM entries e
+			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter + `
 			GROUP BY e.id` + rankOrder,
-		args: with(inColumn, inGloss),
+			args: with(inColumn, inGloss),
+		}
+	}
+	// CROSS JOIN keeps the candidates the outer loop.
+	return searchTier{
+		query: `SELECT e.id, 'gloss' FROM (
+				SELECT rowid AS id FROM sense_glosses_fts WHERE sense_glosses_fts MATCH ?
+				UNION ALL SELECT id FROM sense_glosses_pending) x
+			CROSS JOIN senses s ON s.id = x.id AND s.deleted_at IS NULL
+			JOIN entries e ON e.id = s.entry_id
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter + `
+			GROUP BY e.id` + rankOrder,
+		args: with(trigramQuery(column), inColumn, inGloss),
 	}
 }
+
+// trigramQuery is the FTS5 query that finds the glosses holding a set of
+// trigrams of text: each a quoted string, so FTS5 reads none of the text
+// as syntax. Every row holding text holds all its trigrams, so any of them
+// find every match; MATCH, unlike the index's LIKE, does not read each
+// candidate's glosses again (the gloss tier's own checks do). The
+// trigrams are taken side by side (and the last one) and at most
+// maxTrigramTerms of them: FTS5's work grows with the square of the terms,
+// and a search text on a public route can be long.
+func trigramQuery(text string) string {
+	r := []rune(text)
+	starts := []int{}
+	for i := 0; i+trigram <= len(r); i += trigram {
+		starts = append(starts, i)
+	}
+	if last := len(r) - trigram; starts[len(starts)-1] != last {
+		starts = append(starts, last)
+	}
+	seen := map[string]bool{}
+	var terms []string
+	for _, i := range starts {
+		t := `"` + strings.ReplaceAll(string(r[i:i+trigram]), `"`, `""`) + `"`
+		if !seen[t] {
+			seen[t] = true
+			terms = append(terms, t)
+		}
+		if len(terms) == maxTrigramTerms {
+			break
+		}
+	}
+	return strings.Join(terms, " ")
+}
+
+// maxTrigramTerms caps the terms of trigramQuery.
+const maxTrigramTerms = 16
+
+// trigram is the shortest text the trigram index can look up.
+const trigram = 3
 
 // candidateFilter returns the conditions (each starting with AND, over
 // alias e) and their arguments that scope candidates to q's language,

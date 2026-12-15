@@ -221,6 +221,9 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		return Result{}, fmt.Errorf("import dictionary %s: %w", m.ID, err)
 	}
 	result.Entries = len(entries)
+	if err := lexicon.IndexGlosses(ctx, tx.Tx); err != nil {
+		return Result{}, fmt.Errorf("import dictionary %s: %w", m.ID, err)
+	}
 
 	fm := m
 	fm.Type, fm.Format = pack.TypeFrequency, pack.FormatYomitanFreq
