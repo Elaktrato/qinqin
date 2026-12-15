@@ -8,7 +8,7 @@ Set them in a `.env` file next to `docker-compose.yml`, in the shell, or (Portai
 |---|---|
 | `QINQIN_IMAGE` | The image to run. Default `ghcr.io/elaktrato/qinqin:latest`; for production pin a release such as `ghcr.io/elaktrato/qinqin:v0.6.0` ([Deploying](Admin-deploying#release-images-and-versions)). The compose file also passes it into the container, so Server admin → Updates knows which tag runs |
 | `QINQIN_PORT` | The published host port. Default 8080 (the container always listens on 8080); `127.0.0.1:8080` publishes it on loopback only |
-| `QINQIN_DATA_VOLUME` | Default `qinqin-data`, a named volume that works everywhere, Portainer included. A value starting with `./` or `/` bind-mounts that host directory instead: `./data` (next to the compose file; plain compose only, a relative path is unreliable in Portainer; also the way to keep an old quick-start install) or an absolute path such as `/srv/qinqin/data`. The directory must be writable by root, the user the image runs as |
+| `QINQIN_DATA_VOLUME` | Default `qinqin-data`, a named volume that works everywhere, Portainer included. A value starting with `./` or `/` bind-mounts that host directory instead: `./data` (next to the compose file; plain compose only, a relative path is unreliable in Portainer; also the way to keep an old quick-start install) or an absolute path such as `/srv/qinqin/data`. The container gives it to its own user (uid 10001) at the first start; a directory another non-root user owns is not taken over and the server runs as that user ([The server's user](Admin-hardening#the-container-and-the-host)) |
 
 ## Server variables
 
@@ -59,6 +59,7 @@ You normally leave these alone.
 | Variable | Meaning |
 |---|---|
 | `QINQIN_DATA` | The data directory: `/data` in the image and the compose file. It is also the default of every command's `--data`; without it the default is `./data` |
+| `QINQIN_RUN_AS` | `uid:gid` the server drops to when it starts as root: `10001:10001` in the image (the user `qinqin`). At that start it first gives root's files in the data directory (`QINQIN_DATA`, not a `--data` flag), and the directories `QINQIN_BACKUP_LOCAL_DIR` (with its `qinqin-backup-*` archives) and, with `QINQIN_UPDATE_PROVIDER=agent`, the host agent's directory, to that user. Empty: stay root. Ignored when the container already runs as another user ([The server's user](Admin-hardening#the-container-and-the-host)) |
 | `QINQIN_PACKS` | The pack roots `qinqin seed` reads, comma-separated. The image sets `/opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes`; the server also reads them at start (to install the stroke data when none is installed, and to compare stored pack terms with the manifests). Without it the default is `plugins/data` plus `plugins/data-audio`, `plugins/data-strokes` and `plugins/data-local`, each when it exists |
 
 ## Command-line only

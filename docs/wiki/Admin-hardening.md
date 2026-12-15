@@ -200,10 +200,39 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 
 ## The container and the host
 
-- **Root.** The image has no `USER`: the server runs as root inside the container. The compose file sets
-  `no-new-privileges` and mounts no Docker socket. A `user:` override is not tested (the data directory must stay
-  writable). For an unprivileged process on the host, run the container under Docker's user-namespace remapping or
-  rootless Docker or Podman; with rootless networking keep `QINQIN_TRUSTED_PROXIES` at `none` or your proxy's exact address,
+- **The server's user.** The server runs as the unprivileged user `qinqin` (uid and gid 10001) inside the container
+  (#574). The container starts as root only so that the binary can give root's files in the data directory to that
+  user (an install from before v1.0; no link is followed, no mount point below it changed or entered, no file with a
+  hard link outside it changed), and of
+  `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory only the directory itself and the `qinqin-backup-*`
+  archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
+  <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
+  readable by uid 10001; the log names one that is not. A mount point below
+  `/data` is not changed; the log names each one root owns. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
+  empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them a first start stays on uid 0
+  and says so, and a start after the hand-over refuses to run). The data directory must have only root's directories
+  above it (`/data` in the image), and a backup or agent directory must not hold it. A `user:` override works if the data volume belongs to that user. A data directory that another
+  non-root user owns (a bind mount owned by your own account, or one handed to an earlier `QINQIN_RUN_AS`) is not
+  taken over: the server runs as that user (and its group) instead, and the log says so; it refuses to start, naming
+  the file, while its database (written by root before v1.0) belongs to another user, until you `chown -R` the
+  directory on the host; other entries another user owns in it (a mount such as `backups/`) are only logged. A backup or agent directory
+  that another non-root user owns is not taken over either, and neither is a directory named
+  through a link or below a directory root does not own; the log says which `chown` moves it. The hand-over
+  runs only while root owns the data directory (the first start): such a case, an unreadable secret or a hand-over
+  that failed halfway keeps the server on uid 0 so that the install keeps working, and the next start tries again
+  (a `docker compose exec` beside a server still on uid 0 stays on uid 0 too: restart the container to hand over).
+  Once uid 10001 owns the data directory (a fresh volume starts that way), no root start walks it again (a file
+  created as root later needs a `chown` by hand); a root-owned backup or agent directory outside `/data` that you add
+  later is still given to that user, the directory itself (old `qinqin-backup-*` archives in it stay root's; the log
+  counts them and names the `chown` that makes them readable for a restore). Mount the host agent's share outside `/data`, as its
+  README does. Every start then drops to that user, because root working in a directory that user controls could be
+  steered by it. On the host, a bind-mounted data
+  directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS` before the first start (changing it later
+  needs a `chown -R` of the data directory on the host; until then the server runs as the directory's owner).
+  Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted
+  directories to one of your subordinate uids; set `QINQIN_RUN_AS=` there to keep them yours. The compose file sets `no-new-privileges` (dropping a user needs no
+  new privilege) and mounts no Docker socket. For an unprivileged process on the host, run the container under
+  Docker's user-namespace remapping or rootless Docker or Podman; with rootless networking keep `QINQIN_TRUSTED_PROXIES` at `none` or your proxy's exact address,
   since client addresses can then look private.
 - **Files.** The server creates its files for its own user only and removes group and other access from the data
   directory, the database and `backups/` at start ([Files on disk](Admin-secrets#files-on-disk)). Keep the data volume
@@ -211,7 +240,7 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 - **The speech engine** (the natural voice, [record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md))
   runs its native code (ONNX Runtime, the model parser) as a separate process, never inside the server. It runs as
   the server's user, so an exploit in it could reach what the server holds, the data directory and `QINQIN_SECRET`
-  included; a separate user for it is planned (#574). The server starts it only when a learner asks for a clip, with
+  included; a separate user for it is planned (#574). It no longer runs as root. The server starts it only when a learner asks for a clip, with
   an empty environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
   files. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server

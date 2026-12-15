@@ -201,3 +201,17 @@ test('the image builds the speech engine in its own stage and installs it with W
 	assert.ok(scanBuild, 'security.yml builds the image it scans');
 	assert.doesNotMatch(scanBuild[1], /WITH_SPEECH/, 'the scanned image keeps the WITH_SPEECH default');
 });
+
+// #574: the image starts as root only to hand old data to its own user, and the binary drops to that user
+// (server/cmd/qinqin/runas.go). The user, its uid and QINQIN_RUN_AS must agree, and /data must belong to it so a
+// new volume starts out right.
+test('the image names an unprivileged user the server drops to, and /data belongs to it', () => {
+	const df = readFileSync(join(root, 'Dockerfile'), 'utf8');
+	assert.match(df, /addgroup -S -g 10001 qinqin/);
+	assert.match(df, /adduser -S -D -H -u 10001 -G qinqin /);
+	assert.match(df, /chown 10001:10001 \/data && chmod 0700 \/data/);
+	assert.match(df, /^ENV QINQIN_RUN_AS=10001:10001$/m);
+	assert.doesNotMatch(df, /^USER /m, 'a USER would start the container without the root it needs to hand old data over');
+	const env = /ENV QINQIN_RUN_AS=.*\n(?:.*\n)*?VOLUME \/data/.exec(df);
+	assert.ok(env, 'QINQIN_RUN_AS is set before the volume is declared');
+});

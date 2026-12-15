@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"os"
 	"strconv"
 	"strings"
 
@@ -271,4 +272,19 @@ func loopbackHost(host string) bool {
 	}
 	ip := net.ParseIP(host)
 	return ip != nil && ip.IsLoopback()
+}
+
+// HostDirs are the directories the server writes that the host may have
+// mounted: a local backup directory (empty when unset) and, with the agent
+// update provider, the host agent's shared directory (its default
+// <dataDir>/updates when unset; empty for another provider). cmd/qinqin hands
+// them to the server's user at a root start (#574), before Load runs.
+func HostDirs(getenv func(string) string, dataDir string) (backupLocal, agentDir string) {
+	backupLocal = strings.TrimSpace(getenv("QINQIN_BACKUP_LOCAL_DIR"))
+	s := update.ProviderSettings{Provider: getenv("QINQIN_UPDATE_PROVIDER"), AgentDir: getenv("QINQIN_UPDATE_AGENT_DIR")}
+	if strings.ToLower(strings.TrimSpace(s.Provider)) == update.KindAgent {
+		noFile := func(string) ([]byte, error) { return nil, os.ErrNotExist }
+		agentDir = update.NewProviderConfig(s, noFile, dataDir).AgentDir()
+	}
+	return backupLocal, agentDir
 }

@@ -54,6 +54,9 @@ var errUsage = errors.New("usage error")
 
 func main() {
 	setPrivateUmask()
+	if err := dropRoot(os.Getenv); err != nil {
+		log.Fatalf("qinqin: %v", err)
+	}
 	backup.AppVersion = version // every backup manifest (personal, server, off-site) names the release that wrote it
 	args := os.Args[1:]
 	cmd := "serve"

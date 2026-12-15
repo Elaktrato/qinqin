@@ -40,8 +40,9 @@
 #                    bind mount of a host directory instead: ./data (next to
 #                    this file; plain compose only, a relative path is
 #                    unreliable in Portainer) or an absolute path such as
-#                    /srv/qinqin/data. The directory must be writable by root,
-#                    the user the image runs as.
+#                    /srv/qinqin/data. The container gives it to its own
+#                    user (uid 10001) at the first start; one another non-root
+#                    user owns must be chowned to 10001:10001 first.
 #   QINQIN_SECRET_PREVIOUS  only while rotating: the OLD secret, for one restart
 #                    or `qinqin secret rotate` (docs/wiki/Admin-secrets.md).
 #   QINQIN_TOKEN_DAYS       default lifetime of a personal access token (90).
@@ -209,8 +210,10 @@ services:
       start_period: 600s
     security_opt:
       - no-new-privileges:true
-    # No `user:` and no `read_only:`: the image has no USER (runs as root) and
-    # OCR, pack uploads and pack staging write temp files under /tmp.
+    # No `user:` and no `read_only:`: the image starts as root only to hand an
+    # older data volume to its own user (uid 10001) and then drops to it (#574),
+    # and OCR, pack uploads and pack staging write temp files under /tmp. Keep
+    # CHOWN, SETUID and SETGID if you add a cap_drop.
     # Optional resource caps. Deliberately off: the first-run seed (JMdict,
     # CEDICT, Unihan) and OCR can need more than a guessed limit, and an
     # out-of-memory kill during setup is worse than none. Measure first.

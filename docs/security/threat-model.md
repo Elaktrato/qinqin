@@ -37,7 +37,7 @@ while Tesseract reads it, `server/internal/journal/ocr.go`).
 | Device-side data | The Android shell's saved server and widget counts (`SharedPreferences`, private to the app), its WebView's session cookie and session key; the add-on's settings, its access token among them (`storage.local`, which web pages cannot read; never sent to the content script) | A token on a device is the account until revoked |
 | Server-made content | The natural voice's clip cache (keys are an HMAC under `QINQIN_SECRET`), AI voice clips per user (`server/internal/aispeech`), client error reports (scrubbed, at most 2 KB, `server/internal/clienterror`), announcements | Clips and reports must not leak who asked for what; announcements reach every user's screen |
 | Backups | Server archives (database with hashes and sealed values, avatars, books, packs, audio), `qinqin backup` output, off-site `.age` archives and their wrapped key, personal exports, `backups/pre-restore/` | A server archive plus `QINQIN_SECRET` is everything |
-| The server host | The container (the image runs as root inside it), the data volume, the network position (LAN, cloud metadata), CPU, memory and disk | SSRF, resource exhaustion and code execution all end here |
+| The server host | The container (the server runs as the unprivileged uid 10001 inside it, #574), the data volume, the network position (LAN, cloud metadata), CPU, memory and disk | SSRF, resource exhaustion and code execution all end here |
 
 ## Actors
 
@@ -212,7 +212,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| E | A code execution in the server takes the host | No Docker socket, `no-new-privileges`, no published metrics port | The process runs as root inside the container (accepted, see below) |
+| E | A code execution in the server takes the host | The server drops from root to uid 10001 before any command runs (`server/cmd/qinqin/runas.go`); no Docker socket, `no-new-privileges`, no published metrics port | A container the admin keeps on root (an empty `QINQIN_RUN_AS`), and the container's root while the entry step hands the data over (accepted, see below) |
 | I | Other host users read the data volume | umask 077, the data directory and backups tightened at start | The self-hoster's host (out of scope) |
 
 ### 9. Server ↔ native helpers
@@ -246,9 +246,23 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 Decisions the project made on purpose. A change to one of them is a change to this model.
 
-- **Root inside the container.** The image has no `USER`; `no-new-privileges` and the missing Docker socket limit what
-  root can reach, and the [hardening guide](../wiki/Admin-hardening.md) recommends user-namespace remapping or rootless
-  Docker. A non-root default is planned hardening (#574), not a fix.
+- **The container starts as root.** The image has no `USER`, so that the binary can hand an older install's data
+  directory to uid 10001 (#574); it does that, then drops to that user for good before it parses a flag or reads a
+  request, `docker compose exec` commands too. Until then it reads only its environment, `/proc/self/mountinfo` and
+  `status`, the mode bits of the `QINQIN_*_FILE` files (links followed), and the listings and owners of the directories it hands over, each held open as an `os.Root` (no link is
+  followed, even one swapped in mid-walk; no entry on another mount (by statx mount id, per entry through the directory's handle; by mountinfo path and
+  device on kernels before 5.8) is changed or entered; a file with several hard links is changed only when all of them are inside; a backup or agent directory is
+  changed only when neither it nor a directory above it is a link or another user's, and inside the data directory
+  only through an `os.Root` on it). A data directory below a directory that is a link or not root's stops the command. An empty `QINQIN_RUN_AS`
+  keeps uid 0, and so does a container without CAP_SETUID until uid 10001 owns the data directory (then it stops); the hand-over runs only while root owns the data
+  directory (no process of the new user has run), and a reason to stop it then keeps uid 0; once uid 10001 owns the
+  data directory no root start walks it again, and every start drops (or, without the capabilities, refuses).
+  Files a host keeps in the backup directory stay root's, but uid 10001 owns that directory and can rename or
+  delete them. A root-owned file a running uid 10001 process swaps for a hard link between the
+  check and the chown is handed over; hosts keep `fs.protected_hardlinks=1` (the default), which stops that user from
+  linking a file it does not own.
+  `docker compose exec qinqin sh` is still a root shell. The [hardening guide](../wiki/Admin-hardening.md) still
+  recommends user-namespace remapping or rootless Docker, which also make the start step's root unprivileged.
 - **Script on the origin acts as the user.** The session key in `localStorage` means a script running on the origin can
   make requests while the page is open, and in the Android shell call the native bridge, though it cannot carry the
   session away. The CSP, Trusted Types and the rule of no HTML sinks for user content are what keep script off the
@@ -269,7 +283,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
 - **Native helpers run as the server's user.** Tesseract and the speech engine share the server's user, files and
   network, so code execution in a helper reaches what the server holds (its memory too where the host allows same-user
   `ptrace`), the database and `QINQIN_SECRET` in its environment included. Their input is narrowed instead (a
-  re-encoded JPEG, short normalised text). #574 plans a non-root image and a separate user for the helpers.
+  re-encoded JPEG, short normalised text). The server and its helpers no longer run as root (#574); a separate user for
+  the helpers is the remaining part of #574.
 - **Private reach is the admin's choice.** `QINQIN_*_ALLOW_PRIVATE` lets one feature's outbound requests reach the LAN.
 - **An identity provider the admin trusts for the second step.** When the admin trusts a service's own second step,
   that service's sign-in is enough.
@@ -422,7 +437,7 @@ Can content reach script, or a token leave the browser?
 
 Is the shipped deployment safe by default, and can the server be turned against its own network?
 
-- Image and compose: `Dockerfile` (runs as root; `apk upgrade`; pinned digests), `docker-compose.yml`
+- Image and compose: `Dockerfile` (starts as root and drops to uid 10001, `server/cmd/qinqin/runas.go`; `apk upgrade`; pinned digests), `docker-compose.yml`
   (`no-new-privileges`, no metrics port published, no Docker socket), `scripts/dockerfile.test.mjs`.
 - CI and release: `.github/workflows/*.yml`, `.github/dependabot.yml`, `.github/vulnerability-exceptions.json`,
   `scripts/workflows.test.mjs`, `scripts/vuln-gate.test.mjs`.

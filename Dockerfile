@@ -213,6 +213,15 @@ COPY --from=images /out /opt/qinqin/images
 # The Japanese stroke-order pack (CC BY-SA 3.0, about 7 MB), when built with WITH_KANJIVG=1
 # (the default); its own root, after the Hanzi Writer pack.
 COPY --from=kanjivg /out /opt/qinqin/kanjivg
+# The server's user (#574). The container starts as root only so that the binary can hand the data directory (and
+# a local backup directory and the host agent's shared directory) to this user where root still owns them, an install
+# from before #574; then every command drops to it for good before it does anything else
+# (server/cmd/qinqin/runas.go). A container started as another user (`user:`) is left as it is; an empty
+# QINQIN_RUN_AS keeps root (rootless Docker and Podman want that: their root is the host user). /data belongs to the user already, so a new volume starts out right.
+RUN addgroup -S -g 10001 qinqin \
+    && adduser -S -D -H -u 10001 -G qinqin -h /data -s /sbin/nologin qinqin \
+    && mkdir -p /data && chown 10001:10001 /data && chmod 0700 /data
+ENV QINQIN_RUN_AS=10001:10001
 # Forwarded client addresses are not believed unless set (#424): the same default
 # as docker-compose.yml, also for `docker run` and other orchestrators.
 ENV QINQIN_TRUSTED_PROXIES=none

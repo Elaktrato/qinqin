@@ -314,3 +314,17 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     starts the digest it checked (#582). `VERIFY_SIGNATURE=require` in `/etc/qinqin-update.conf` refuses updates without cosign.
     **Upgrading:** copy the new `qinqin-update.sh` to `/usr/local/sbin/`; with cosign installed the agent no longer
     goes back to a release before v0.11.0, which was not signed.
+  - *Non-root server:* the server no longer runs as root in the container but as the user `qinqin` (uid 10001, #574).
+    **Upgrading:** nothing to do for the data volume: at the first start the container gives `/data` to that user
+    (and the directories `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory, with the `qinqin-backup-*`
+    archives in the first), then drops to it; the log says how many entries it changed. Files you mount for the
+    server, such as a `QINQIN_*_FILE` secret, must be readable by uid 10001 (on the first start the server stays on
+    uid 0 until it is; the log names it). A directory mounted below `/data` is not changed; the log names it with the `chown` to run.
+    `docker compose exec qinqin qinqin …` commands run as that user too. A `cap_drop` must keep `CHOWN`, `SETUID`
+    and `SETGID`. Under rootless Docker or Podman set `QINQIN_RUN_AS=` (empty) before the first start of the new image, which keeps
+    the old behaviour. A
+    bind-mounted data directory that another non-root user owns (your own account, say) is left alone and the server
+    runs as that user, so files the old root server wrote in it need `chown -R` to that user (or to `10001:10001`)
+    on the host before the first start of the new image; the log names the first one; a
+    backup or agent directory another user owns is left alone and the first start stays on uid 0; the log says which
+    `chown` moves it to the new user.
