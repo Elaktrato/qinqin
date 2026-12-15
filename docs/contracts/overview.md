@@ -225,9 +225,11 @@ Study-day inputs are not rows: the learner's zone history is `GET/PUT /api/me/ti
   `{error, message}` bodies, never the message. Every route answers every error in this shape (no text bodies
   since #168; unknown paths 404 `not_found`); the one catalogue for all routes: `auth/errors.json`, and its
   changelog in `auth/README.md`.
-- Restricted sessions: `GET /api/auth/me` returns `restriction` `""|"password_change"|"mfa_enrollment"`. A
-  restricted token may call only `me`, `logout` and the route that lifts the restriction; all else is 403
-  `password_change_required` / `mfa_enrollment_required` and the token stays valid.
+- Restricted sessions: `GET /api/auth/me` returns `restriction`
+  `""|"password_change"|"mfa_enrollment"|"terms_acceptance"`. A restricted token may call only `me`, `logout` and
+  the route that lifts the restriction (held at the terms: also the data export and the account deletion,
+  [`branding/README.md`](branding/README.md)); all else is 403 `password_change_required` /
+  `mfa_enrollment_required` / `terms_acceptance_required` and the token stays valid.
 - Two-step sign-in state machine: `auth/mfa-login.json` (`mfa_required` -> `POST /api/auth/login/mfa`,
   `mfa_enrollment_required`, sign-in by emailed code); setup: `auth/mfa-setup.json`; throttling
   (429 `Retry-After`, never retry automatically): `auth/throttling.md`, `auth/throttle-responses.json`.

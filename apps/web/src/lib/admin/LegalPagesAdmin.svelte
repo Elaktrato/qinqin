@@ -54,8 +54,9 @@
 		e.preventDefault();
 		const tag = newLang.trim();
 		if (tag === '') return;
+		const added = texts.length;
 		edit([...texts, { lang: tag, body: '' }]);
-		lang = texts.length;
+		lang = added;
 		newLang = '';
 	}
 
