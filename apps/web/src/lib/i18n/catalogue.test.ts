@@ -1,4 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import retired from '../../../../../docs/contracts/i18n/retired-keys.json';
@@ -81,9 +82,25 @@ describe('the catalogue folders (#477)', () => {
 		const merged = indexes[`./messages/${lang}/index.ts`];
 		expect(Object.keys(merged).length).toBeGreaterThan(1000);
 		expect(merged).toEqual(readCatalogue(join(dir, lang)));
+		const english = readCatalogue(join(dir, 'en'));
+		const missing = Object.keys(english).filter((k) => !(k in merged)).length;
 		expect(catalogueModule(join(dir, lang))).toBe(
-			`export default ${JSON.stringify(readCatalogue(join(dir, lang)))};\n`
+			`export default ${JSON.stringify(readCatalogue(join(dir, lang)))};\nexport const missing = ${missing};\n`
 		);
+	});
+
+	it('the build counts the English keys a catalogue lacks: English loads only for a language that lacks some (#592)', () => {
+		const root = mkdtempSync(join(tmpdir(), 'catalogue-'));
+		try {
+			mkdirSync(join(root, 'en'));
+			mkdirSync(join(root, 'xx'));
+			writeFileSync(join(root, 'en', 'app.json'), JSON.stringify({ 'app.a': 'A', 'app.b': 'B' }));
+			writeFileSync(join(root, 'xx', 'app.json'), JSON.stringify({ 'app.a': 'Ä' }));
+			expect(catalogueModule(join(root, 'en'))).toMatch(/export const missing = 0;\n$/);
+			expect(catalogueModule(join(root, 'xx'))).toMatch(/export const missing = 1;\n$/);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
 	});
 
 	it('en/index.ts imports exactly the area files of en/ (MessageKey and the main bundle come from it)', () => {
