@@ -310,3 +310,26 @@ func TestCustomPatchClearsMaxOutputTokens(t *testing.T) {
 		t.Errorf("stored = %d", got.MaxOutputTokens)
 	}
 }
+
+// An endpoint removed between Update's read and its write changes nothing
+// and records nothing (#583): the write skips the row, as a concurrent
+// DELETE would leave it.
+func TestCustomUpdateOfARemovedEndpointIsNotAudited(t *testing.T) {
+	cs, sqlDB := newCustom(t)
+	ctx := context.Background()
+	sp, err := cs.Create(ctx, 1, validInput())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sqlDB.Exec(`CREATE TRIGGER gone BEFORE UPDATE ON ai_custom_providers BEGIN SELECT RAISE(IGNORE); END`); err != nil {
+		t.Fatal(err)
+	}
+	v := false
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{Vision: &v}); !errors.Is(err, ErrUnknownProvider) {
+		t.Errorf("update = %v, want ErrUnknownProvider", err)
+	}
+	var n int
+	if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE action = 'ai_endpoint_changed'`).Scan(&n); err != nil || n != 0 {
+		t.Errorf("ai_endpoint_changed rows = %d %v, want 0", n, err)
+	}
+}
