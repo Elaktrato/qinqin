@@ -53,7 +53,8 @@ When `termsRequired` is on:
   recorded at approval with the time of the request, if the version is still current.
 - **Everyone else, administrators too**: a session whose person has not accepted the current version is restricted
   (`terms_acceptance`, 403 `terms_acceptance_required`, home `/account/terms`), after a forced password change and
-  two-step enrolment. It may only sign out, read `/api/auth/me`, `POST /api/account/terms {version}` (204; 409
+  two-step enrolment. It may only sign out, read `/api/auth/me`, move its session to the cookie
+  (`POST /api/auth/session/cookie`), `POST /api/account/terms {version}` (204; 409
   `terms_changed` for an old version, 409 `terms_not_required` when nothing is asked), and, for a person who declines,
   download their data (`POST /api/account/export`) and delete their account (`GET /api/account/deletion-preview`,
   `DELETE /api/account`, the passkey confirmation routes, `POST /api/account/confirm/code` for an emailed second step). Access tokens are refused while the acceptance is open.

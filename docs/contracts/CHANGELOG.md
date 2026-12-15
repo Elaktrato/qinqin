@@ -12,7 +12,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `PUT /api/admin/legal/{kind}` (admin); `POST /api/account/terms`. Clients draw a legal page with the Markdown subset
   of `branding.json` "markdown", never as HTML.
 - **New restriction `terms_acceptance`** (403 `terms_acceptance_required`, home `/account/terms`), after
-  `password_change` and `mfa_enrollment`; the session may only sign out, read `/api/auth/me`, accept the terms, export its data
+  `password_change` and `mfa_enrollment`; the session may only sign out, read `/api/auth/me`, move to the cookie
+  (`POST /api/auth/session/cookie`), accept the terms, export its data
   (`POST /api/account/export`) and delete the account (`GET /api/account/deletion-preview`, `DELETE /api/account`,
   `POST /api/account/passkeys/confirm/{begin,finish}`, `POST /api/account/confirm/code`).
 - **`POST /api/auth/register`** takes `acceptTerms` (the current terms version); 422 `terms_not_accepted` when the
