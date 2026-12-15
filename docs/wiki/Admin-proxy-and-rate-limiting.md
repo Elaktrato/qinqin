@@ -11,6 +11,8 @@ The app speaks plain HTTP on port 8080. Serve it over HTTPS through a reverse pr
 - qinqin closes a connection that takes more than 10 s to send its request headers and a keep-alive connection idle for **125 seconds**. Keep the proxy's idle keep-alive towards qinqin shorter than that (Caddy's default is 2 minutes; nginx `keepalive_timeout` in an `upstream` block defaults to 60 s), so the proxy closes idle connections first.
 - No WebSocket is used.
 
+**Compression** needs no proxy setting. The server sends the web app's files (the pages, scripts, styles and service worker) brotli- or gzip-compressed itself, whichever the browser accepts, with `Vary: Accept-Encoding` and a strong `ETag` (a reload gets `304 Not Modified`). It does not compress API answers. A proxy that compresses on its own (Caddy's `encode`, nginx `gzip on`) passes an already compressed answer through unchanged; let it keep `ETag` and `Vary`. Browsers ask for brotli only over HTTPS, so on plain HTTP they get gzip.
+
 **Caddy** (its defaults are fine: no body limit, no response timeout):
 
 ```

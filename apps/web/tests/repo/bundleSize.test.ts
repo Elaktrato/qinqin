@@ -30,14 +30,31 @@ describe('stroke data is not bundled', () => {
 	});
 	// Runs over the output of `npm run build` (skipped when there is none).
 	const build = join(web, 'build');
+	// The precompressed copies (name.br, name.gz, vite.config.ts) are not counted: they are what is sent, not more
+	// to ship.
 	it.skipIf(!existsSync(build))('the build output has no hanzi directory and stays small', () => {
 		expect(existsSync(join(build, 'hanzi'))).toBe(false);
 		const size = (dir: string): number =>
 			readdirSync(dir, { withFileTypes: true }).reduce(
-				(n, e) => n + (e.isDirectory() ? size(join(dir, e.name)) : statSync(join(dir, e.name)).size),
+				(n, e) =>
+					n +
+					(e.isDirectory()
+						? size(join(dir, e.name))
+						: /\.(br|gz)$/.test(e.name)
+							? 0
+							: statSync(join(dir, e.name)).size),
 				0
 			);
 		expect(size(build)).toBeLessThan(20 * 1024 * 1024);
+	});
+	// The Go server sends these copies when the browser accepts them (server/internal/webdist/files.go).
+	it.skipIf(!existsSync(build))('the entry document, the worker and the scripts have br and gz copies', () => {
+		const immutable = join(build, '_app', 'immutable', 'entry');
+		const entry = readdirSync(immutable).find((n) => n.endsWith('.js'));
+		for (const name of ['index.html', 'service-worker.js', join('_app', 'immutable', 'entry', entry ?? 'none')]) {
+			expect(existsSync(join(build, `${name}.br`)), `${name}.br`).toBe(true);
+			expect(existsSync(join(build, `${name}.gz`)), `${name}.gz`).toBe(true);
+		}
 	});
 	// go:embed rejects some non-Latin file names, so no built file may be named after source text. SvelteKit names
 	// the assets itself ([name].[hash]; a Vite assetFileNames is overridden), so this checks the output (#428).
