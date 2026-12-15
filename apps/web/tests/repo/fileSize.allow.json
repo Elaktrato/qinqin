@@ -7,7 +7,6 @@
 	"server/internal/api/oidc.go": 891,
 	"server/internal/backup/archive.go": 847,
 	"server/internal/backup/export.go": 819,
-	"server/internal/datapkg/registry.go": 820,
 	"server/internal/dict/lexicon_import.go": 862,
 	"server/internal/groups/groups.go": 978,
 	"server/internal/lexicon/lexicon.go": 954,
