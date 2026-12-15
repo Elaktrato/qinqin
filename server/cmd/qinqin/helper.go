@@ -61,6 +61,11 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 	}
 	tools := map[string]string{}
 	if path, err := exec.LookPath(config.TesseractPath(getenv)); err == nil {
+		// The launcher runs the binary as checked below: where a link
+		// leads, not through it.
+		if real, err := filepath.EvalSymlinks(path); err == nil {
+			path = real
+		}
 		if abs, err := filepath.Abs(path); err == nil {
 			tools["tesseract"] = abs
 		}

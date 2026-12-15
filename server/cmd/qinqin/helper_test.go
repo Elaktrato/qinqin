@@ -202,4 +202,13 @@ func TestAccessibleByFollowsLinksAsRoot(t *testing.T) {
 	if !accessibleBy(link, 10002, 10002, 0o1) {
 		t.Fatal("a binary the helper user can run counted as unusable")
 	}
+	// A link inside a directory it cannot enter, to a binary it could run.
+	hidden := filepath.Join(base, "hidden")
+	must(t, os.Mkdir(hidden, 0o700))
+	must(t, os.Chown(hidden, 10001, 10001))
+	inner := filepath.Join(hidden, "tesseract")
+	must(t, os.Symlink(bin, inner))
+	if accessibleBy(inner, 10002, 10002, 0o1) {
+		t.Fatal("a link the helper user cannot reach counted as usable")
+	}
 }

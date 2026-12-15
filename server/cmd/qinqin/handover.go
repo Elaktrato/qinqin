@@ -460,16 +460,21 @@ func readableBy(path string, uid, gid int) bool {
 // accessibleBy is readableBy for any access bit (4 read, 1 execute or
 // search).
 func accessibleBy(path string, uid, gid int, bit fs.FileMode) bool {
-	// The directories that count are those above where a link leads.
-	if real, err := filepath.EvalSymlinks(path); err == nil {
-		path = real
-	}
 	st, err := os.Stat(path)
 	if err != nil {
 		return true
 	}
-	// Every directory above it must let the user through.
-	if abs, err := filepath.Abs(path); err == nil {
+	// Every directory above it must let the user through: those on the
+	// path as written and, through a link, those above where it leads.
+	paths := []string{path}
+	if real, err := filepath.EvalSymlinks(path); err == nil && real != path {
+		paths = append(paths, real)
+	}
+	for _, p := range paths {
+		abs, err := filepath.Abs(p)
+		if err != nil {
+			continue
+		}
 		for d := filepath.Dir(abs); ; d = filepath.Dir(d) {
 			ds, err := os.Stat(d)
 			if err == nil && !allows(ds, uid, gid, 0o1) {
