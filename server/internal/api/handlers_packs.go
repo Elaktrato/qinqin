@@ -13,10 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"qinqin/internal/fonts"
-	"qinqin/internal/images"
 	"qinqin/internal/intake"
-	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 	"qinqin/internal/randx"
@@ -289,79 +286,28 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	m := pk.Manifest
-	if m.Type == pack.TypeAudio {
-		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", "Audio packs cannot be uploaded: install them with scripts/fetch-audio-kanjialive.sh (or the Commons tool) and `qinqin seed`.")
-		return
-	}
-	if m.Type == pack.TypeSpeech {
-		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", "Speech packs cannot be uploaded: install it from Available to install (Server admin → Packs), or with `qinqin packs fetch` and `qinqin seed` on a server without internet.")
-		return
-	}
-	if !packs.Installable(m.Type) {
-		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", "Unsupported pack type: "+m.Type+".")
+	if err := packs.CheckUploadType(m.Type); err != nil {
+		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", err.Error())
 		return
 	}
 	if _, err := packDir(packsDir, m); err != nil {
 		writeError(w, http.StatusBadRequest, "pack_invalid", "Invalid pack: the id and version must be plain names.")
 		return
 	}
-	// A theme pack's themes.json is validated now and every theme measured,
-	// so the admin reviews the contrast with the licence.
-	var review []stagedTheme
-	if m.Type == pack.TypeTheme {
-		list, err := themes.CheckPack(pk)
-		if err != nil {
-			writePackError(w, r, err, dir, s.dataDir)
-			return
-		}
-		for _, t := range list {
-			checks := themes.Review(t)
-			review = append(review, stagedTheme{ID: t.ID, Name: t.Name, Family: t.Family, Scheme: t.Scheme,
-				Checks: checks, Failing: themes.Failing(checks)})
-		}
-	}
-	// A font pack's faces.json and every slice file are checked now: a
-	// broken pack is refused before the licence review, not after it.
-	if m.Type == pack.TypeFont {
-		if _, err := fonts.CheckPack(pk); err != nil {
-			writePackError(w, r, err, dir, s.dataDir)
-			return
-		}
-	}
-	// An images pack's lists and every picture (a drawing, no active content)
-	// are checked now: a broken pack is refused before the licence review.
-	if m.Type == pack.TypeImages {
-		if _, err := images.CheckPack(pk); err != nil {
-			writePackError(w, r, err, dir, s.dataDir)
-			return
-		}
-	}
-	// A lemma-rules pack's table is parsed and bounded now, and a language
-	// keeps one live pack: a broken or conflicting table is refused before
-	// the licence review.
-	if m.Type == pack.TypeLemmaRules {
-		_, _, err := lemmapack.CheckPack(pk)
-		if err == nil {
-			err = lemmapack.CheckLanguage(r.Context(), s.db, m.ID, m.Language)
-		}
-		if err != nil {
-			writePackError(w, r, err, dir, s.dataDir)
-			return
-		}
-	}
-	// The registry row a pack's import writes can differ from its manifest
-	// (KANJIDIC2 stores its fixed terms under a fixed id): review and echo
-	// what will actually be stored.
-	registryID, license, attribution := packs.RegistryTerms(m)
-	resp := stagedResponse{Token: token, Manifest: stagedManifest{ID: m.ID, Name: m.Name, Version: m.Version,
-		Type: m.Type, Language: m.Language, Languages: m.Languages, License: license, Attribution: attribution, Notice: m.Notice, Format: m.Format},
-		Themes: review}
-	switch old, err := packs.Find(r.Context(), s.db, m.Type, registryID); {
-	case err == nil:
-		resp.Replaces = &stagedReplaces{Version: old.Version, License: old.License, Attribution: old.Attribution}
-	case !errors.Is(err, packs.ErrNotFound):
-		writeInternal(w, r, err)
+	rv, err := packs.ReviewUpload(r.Context(), s.db, pk)
+	if err != nil {
+		writePackError(w, r, err, dir, s.dataDir)
 		return
+	}
+	registryID, license := rv.RegistryID, rv.License
+	resp := stagedResponse{Token: token, Manifest: stagedManifest{ID: m.ID, Name: m.Name, Version: m.Version,
+		Type: m.Type, Language: m.Language, Languages: m.Languages, License: license, Attribution: rv.Attribution, Notice: m.Notice, Format: m.Format}}
+	for _, t := range rv.Themes {
+		resp.Themes = append(resp.Themes, stagedTheme{ID: t.ID, Name: t.Name, Family: t.Family, Scheme: t.Scheme,
+			Checks: t.Checks, Failing: t.Failing})
+	}
+	if old := rv.Replaces; old != nil {
+		resp.Replaces = &stagedReplaces{Version: old.Version, License: old.License, Attribution: old.Attribution}
 	}
 	// The walk skips what it cannot read (the callback never fails), so it has no error to give.
 	_ = filepath.WalkDir(pk.Dir, func(_ string, d fs.DirEntry, err error) error {
