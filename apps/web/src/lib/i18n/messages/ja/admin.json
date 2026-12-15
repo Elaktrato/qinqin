@@ -672,7 +672,7 @@
 	"admin.offsite.status.never": "成功したバックアップはまだありません。",
 	"admin.offsite.status.next": "次回のバックアップ予定：{time}",
 	"admin.offsite.status.off": "定期バックアップはオフです。",
-	"admin.offsite.status.pausedByRestore": "このサーバーはサーバーバックアップから復元されたため、定期バックアップはオフになりました。コピー元のサーバーがまだ同じ保存先にバックアップしている可能性があり、両方が互いのバックアップを削除してしまいます。コピー元がそこにバックアップしなくなったら、オンにして保存してください。",
+	"admin.offsite.status.pausedByRestore": "このサーバーはサーバーバックアップから復元されたため、定期バックアップはオフになりました。コピー元のサーバーがまだ同じ保存先にバックアップしている可能性があり、両方が互いのバックアップを削除してしまいます。この設定を保存するまで、「今すぐバックアップ」は古いバックアップを削除しません。コピー元がそこにバックアップしなくなったら、スケジュールをオンにして保存してください。",
 	"admin.offsite.status.runningBackup": "{time}からバックアップを実行中です。",
 	"admin.offsite.status.runningTest": "{time}から復元テストを実行中です。",
 	"admin.offsite.status.testFailed": "最後の復元テスト（{time}）は失敗しました。{reason}",

@@ -672,7 +672,7 @@
 	"admin.offsite.status.never": "Bisher ist keine Sicherung gelungen.",
 	"admin.offsite.status.next": "Nächste geplante Sicherung: {time}.",
 	"admin.offsite.status.off": "Geplante Sicherungen sind ausgeschaltet.",
-	"admin.offsite.status.pausedByRestore": "Dieser Server wurde aus einer Serversicherung wiederhergestellt, daher wurden geplante Sicherungen ausgeschaltet: Der Server, von dem er kopiert wurde, sichert vielleicht noch in dasselbe Ziel, und beide würden die Sicherungen des anderen löschen. Schalte sie ein und speichere, sobald jener Server dort nicht mehr sichert.",
+	"admin.offsite.status.pausedByRestore": "Dieser Server wurde aus einer Serversicherung wiederhergestellt, daher wurden geplante Sicherungen ausgeschaltet: Der Server, von dem er kopiert wurde, sichert vielleicht noch in dasselbe Ziel, und beide würden die Sicherungen des anderen löschen. Bis du diese Einstellungen speicherst, löscht „Jetzt sichern“ keine ältere Sicherung. Schalte den Zeitplan ein und speichere, sobald jener Server dort nicht mehr sichert.",
 	"admin.offsite.status.runningBackup": "Seit {time} läuft eine Sicherung.",
 	"admin.offsite.status.runningTest": "Seit {time} läuft ein Wiederherstellungstest.",
 	"admin.offsite.status.testFailed": "Der letzte Wiederherstellungstest am {time} ist fehlgeschlagen. {reason}",

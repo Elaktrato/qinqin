@@ -71,7 +71,7 @@ at start is marked `failed` / `interrupted`.
 database, never the live one: scheduled off-site backups are turned off (`enabled` false) and, when they were on,
 marked paused by the restore, and runs still `running` at the snapshot (the off-site run that makes the backup among
 them) are left out. A server restored from it answers `status.pausedByRestore: true` and logs it at start, so it does
-not write to and prune the target of the server it was copied from; saving the settings (`PUT`) clears it.
+not write to and prune the target of the server it was copied from; until saving the settings (`PUT`) clears it, a manual backup applies no retention (deletes nothing).
 
 A failed **scheduled** backup (also one that could not start) mails every active administrator with a confirmed address
 (mail kind `offsite_failed`, no reason in the mail) when mail is configured, and is logged with its code.

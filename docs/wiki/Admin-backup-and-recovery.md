@@ -62,7 +62,7 @@ different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secre
 **Off-site backups stay off after a restore** (#579). Every server backup turns scheduled off-site backups off in its
 own copy of the database (the running server keeps its schedule), so a restored server, a restore test on a second
 machine or a staging copy does not write to the same target as the server it came from, where both would delete each
-other's backups. The start log and Server admin → Backups → Off-site backups say so. When the restored server replaces
+other's backups. The start log and Server admin → Backups → Off-site backups say so, and until the off-site settings are saved there, **Back up now** deletes no older backup on the target. When the restored server replaces
 the old one, turn the schedule on there and save; on a copy that runs beside the old server, leave it off or point it
 at another target. A backup made by an older version carries the schedule as it was: turn it off on such a copy
 yourself.

@@ -123,7 +123,10 @@ type ServerInfo struct {
 }
 
 // SnapshotDB writes a consistent copy of the database with VACUUM INTO to a
-// new file under <data>/tmp and returns its path. The caller removes it.
+// new file under <data>/tmp and returns its path. The caller removes it. The
+// copy is made for a server backup and is changed for a restore: scheduled
+// off-site backups are off in it and runs still running are left out
+// (pauseOffsite, #579), so it is not an exact copy for any other use.
 func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error) {
 	dir := filepath.Join(dataDir, "tmp")
 	if err := os.MkdirAll(dir, 0o700); err != nil {

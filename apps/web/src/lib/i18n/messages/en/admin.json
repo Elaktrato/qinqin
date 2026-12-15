@@ -672,7 +672,7 @@
 	"admin.offsite.status.never": "No backup has succeeded yet.",
 	"admin.offsite.status.next": "Next scheduled backup: {time}.",
 	"admin.offsite.status.off": "Scheduled backups are off.",
-	"admin.offsite.status.pausedByRestore": "This server was restored from a server backup, so scheduled backups were turned off: the server it was copied from may still write to the same target, and both would delete each other's backups. Turn them on and save once that server no longer backs up there.",
+	"admin.offsite.status.pausedByRestore": "This server was restored from a server backup, so scheduled backups were turned off: the server it was copied from may still write to the same target, and both would delete each other's backups. Until you save these settings, Back up now deletes no older backup. Turn the schedule on and save once that server no longer backs up there.",
 	"admin.offsite.status.runningBackup": "A backup has been running since {time}.",
 	"admin.offsite.status.runningTest": "A restore test has been running since {time}.",
 	"admin.offsite.status.testFailed": "Last restore test on {time} failed. {reason}",
