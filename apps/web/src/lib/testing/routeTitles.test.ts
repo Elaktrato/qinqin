@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { featurePageImports, setsTitle } from './routeTitles';
+import { featurePageImport, setsTitle } from './routeTitles';
 
 describe('setsTitle', () => {
 	it('accepts a head title built with pageTitle', () => {
@@ -23,20 +23,24 @@ describe('setsTitle', () => {
 	});
 });
 
-describe('featurePageImports', () => {
-	const index = `import APage from '#lib/features/a/APage.svelte';
-import BPage from '#lib/features/b/BPage.svelte';
-import W from '#lib/features/a/Widget.svelte';
-export const coreFeatures = [
-	feature(A_ID, 'features.a.title', aDef, APage),
-	feature(B_ID, 'features.b.title', bDef, BPage)
-];`;
+describe('featurePageImport', () => {
+	const route = `<script lang="ts">
+	import FeaturePage from '#lib/features/FeaturePage.svelte';
+	import APage from '#lib/features/a/APage.svelte';
+	import W from '#lib/features/a/Widget.svelte';
+</script>
 
-	it('resolves the components registered as core feature pages to paths under src/lib', () => {
-		expect(featurePageImports(index)).toEqual(['features/a/APage.svelte', 'features/b/BPage.svelte']);
+<FeaturePage {feature} page={APage} rest={page.params.rest ?? ''} />`;
+
+	it('resolves the component a feature route shows as its page to a path under src/lib', () => {
+		expect(featurePageImport(route)).toBe('features/a/APage.svelte');
+	});
+
+	it('is null for a route without FeaturePage', () => {
+		expect(featurePageImport('<script lang="ts">\n</script>\n\n<p>x</p>')).toBeNull();
 	});
 
 	it('fails loudly when a page component has no #lib import', () => {
-		expect(() => featurePageImports("\tfeature(X_ID, 'x', xDef, Missing)")).toThrow(/Missing/);
+		expect(() => featurePageImport('<FeaturePage {feature} page={Missing} rest="" />')).toThrow(/Missing/);
 	});
 });

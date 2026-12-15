@@ -10,7 +10,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
-	import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
+	import { availableDrillIds, deviceStorage } from '#lib/features/practice/applies.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { drillsDue, studyAllSub, studyTiles } from '#lib/home/studyHub.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -53,7 +53,7 @@
 				if (mine !== seq) return;
 				const now = Date.now();
 				const ctx = contextForData(session.zone, history, ws.id, now);
-				const ids = availableDrills(ws.language, deviceStorage()).map((d) => d.id);
+				const ids = availableDrillIds(ws.language, deviceStorage());
 				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);
 				mistakes = notebookItems(history).length;
 			},

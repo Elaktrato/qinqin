@@ -7,7 +7,8 @@
 	import { useSession } from '#lib/context/context.ts';
 	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { answerEvent } from './answer';
-	import { availableDrills, deviceStorage } from './drills';
+	import { deviceStorage } from './applies';
+	import { availableDrills } from './drills';
 	import { loadPractice, type PracticeData } from './load';
 	import { drillSummary, roundOf, weakestRound } from './overview';
 	import PracticeList from './PracticeList.svelte';

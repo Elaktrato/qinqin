@@ -78,6 +78,10 @@ jobs:
       - name: Build web
         working-directory: apps/web
         run: npm run build
+      # The tests over the build output (the first-load budget, file names, size) skip without a build: run them on it.
+      - name: Test the web build
+        working-directory: apps/web
+        run: npx vitest run tests/repo/firstLoad.test.ts tests/repo/bundleSize.test.ts
       # The browser add-on (#58): built with apps/web's toolchain, installed above. The script tests run again so the
       # build test (two builds, byte-identical zips) is not skipped. A v* tag names the zips after the tag; other
       # builds use apps/web/package.json's version. The release job attaches the zips and SHA256SUMS.

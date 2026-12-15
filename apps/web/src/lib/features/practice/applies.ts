@@ -1,0 +1,59 @@
+// Which language each drill applies to, apart from the drills themselves (drills.ts): the navigation shows Practice
+// only while a drill applies (lib/features/index.ts), and the frame reads that on every page, so it must not load the
+// drills' questions, items and words. Each drill's definition takes its `appliesTo` from here (a test checks it).
+
+import { hasToneSettings } from '#lib/exercises/toneSettings.ts';
+import { DRILL_IDS } from '#lib/studycore/drills.ts';
+
+const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0];
+const japanese = (language: string) => language === 'ja';
+const chineseOrJapanese = (language: string) => primary(language) === 'zh' || primary(language) === 'ja';
+
+/** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
+export const SAMPLE_DRILL = 'sample';
+
+/** The languages of each drill, by drill id (the registered ones and the sample harness). */
+export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => boolean>> = Object.freeze({
+	'tone-pairs': hasToneSettings,
+	conjugation: japanese,
+	// The Chinese languages (zh, zh-Hant): the languages with tones, as the tone settings.
+	'measure-words': hasToneSettings,
+	counters: japanese,
+	'counter-readings': japanese,
+	'look-alikes': chineseOrJapanese,
+	translation: chineseOrJapanese,
+	[SAMPLE_DRILL]: () => true
+});
+
+/** drillAppliesTo: the language rule of a drill id; a drill without one is a programming error. */
+export function drillAppliesTo(id: string): (language: string) => boolean {
+	const rule = DRILL_LANGUAGES[id];
+	if (rule === undefined) throw new Error(`no language rule for drill: ${id}`);
+	return rule;
+}
+
+/** The developer flag: `localStorage["qinqin.dev.drills"] = "sample"` offers the sample drill on this device. */
+export const DEV_DRILLS_KEY = 'qinqin.dev.drills';
+
+/** devDrillIds: the harness drills this device's developer flag names. */
+export function devDrillIds(storage: Pick<Storage, 'getItem'> | null): string[] {
+	try {
+		return storage?.getItem(DEV_DRILLS_KEY) === SAMPLE_DRILL ? [SAMPLE_DRILL] : [];
+	} catch {
+		return [];
+	}
+}
+
+/** availableDrillIds: the ids of the drills that apply to a language (registered ones, then the flagged harness). */
+export function availableDrillIds(language: string, storage: Pick<Storage, 'getItem'> | null): string[] {
+	return [...DRILL_IDS, ...devDrillIds(storage)].filter((id) => drillAppliesTo(id)(language));
+}
+
+/** deviceStorage: the device's local storage, or null where it cannot be read. */
+export function deviceStorage(): Storage | null {
+	try {
+		return typeof localStorage === 'undefined' ? null : localStorage;
+	} catch {
+		return null;
+	}
+}

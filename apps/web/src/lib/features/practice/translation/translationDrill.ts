@@ -4,6 +4,7 @@
 // (TranslatePage). The items come from the server's exercise list; offline the drill has none.
 
 import { t } from '#lib/i18n/index.ts';
+import { drillAppliesTo } from '../applies';
 import type { DrillDef, DrillItem } from '../types';
 import { practiceHref } from '../route';
 import { listExercises } from './api';
@@ -14,8 +15,6 @@ export interface TranslationItemData {
 	/** The prompt's latest exercise (its prompt and model translations). */
 	exercise: Exercise;
 }
-
-const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0];
 
 /** translationItems: the drill's candidates with their latest exercise. */
 export function translationItems(exercises: readonly Exercise[]): DrillItem<TranslationItemData>[] {
@@ -37,7 +36,7 @@ export const translationDrill: DrillDef = {
 	get description() {
 		return t('practice.translation.description');
 	},
-	appliesTo: (language) => primary(language) === 'zh' || primary(language) === 'ja',
+	appliesTo: drillAppliesTo(TRANSLATION_DRILL),
 	items: async ({ workspace }) => {
 		try {
 			return translationItems(await listExercises(workspace.id));

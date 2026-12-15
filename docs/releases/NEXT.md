@@ -230,6 +230,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every row: ranking 500 words for "most frequent first" study takes about half the time, and segmenting long texts
   spends less on frequencies. Pinyin conversion is about three times faster and allocates about a sixth of the memory
   per call.
+- **The app opens faster.** The first page no longer loads every feature: the decks, the reader, the journal, grammar,
+  scripts, Practice and courses load when you open them, the Home and Stats widgets with Home and Stats, and each
+  Settings screen (the server admin's included) when you open it. The first load is about 40% smaller (1.6 MB
+  instead of 2.8 MB of scripts and styles). Everything is still kept for offline use once the app is installed.
 
 ## Dependencies
 
