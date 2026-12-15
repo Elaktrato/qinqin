@@ -73,6 +73,9 @@ type Service struct {
 	Lookup lookup.Service
 	// WithReadings fills Match.Reading.
 	WithReadings bool
+	// unbatched skips Segment's prefetch: every position reads the store
+	// on its own (the tests compare both paths).
+	unbatched bool
 }
 
 // MatchAt returns the longest dictionary match starting at the code-point
@@ -100,6 +103,13 @@ func (s Service) Segment(ctx context.Context, language, text string) ([]Match, e
 	l.Budget = lookup.NewBudget(lookup.MaxRequestWork)
 	// And one memo of the store reads: the same prefixes recur.
 	l.Cache = lookup.NewCache()
+	// Which is filled up front, in a few batched reads, with everything
+	// the lookups of every position will ask for.
+	if !s.unbatched {
+		if err := s.Lookup.Prefetch(ctx, l, text); err != nil {
+			return nil, fmt.Errorf("segment: %w", err)
+		}
+	}
 	if r := rulesFor(language); r != nil {
 		return s.lattice(ctx, l, runes, r)
 	}
