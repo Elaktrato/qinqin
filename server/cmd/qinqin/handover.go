@@ -528,4 +528,3 @@ func capsAllowDrop(status string) bool {
 	}
 	return true
 }
-
