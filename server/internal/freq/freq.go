@@ -676,45 +676,6 @@ func (s Store) Rows(ctx context.Context, terms []string) ([]Row, error) {
 	return out, nil
 }
 
-// BestHits returns at most one Hit per pack, in the order packs first
-// appear in rows (the Rows order: pack priority): the best — lowest —
-// rank among the rows of any of terms. As in Yomitan, a row that carries
-// a reading applies only to headwords with that reading: with readings
-// non-empty only rows whose reading is listed, or empty (an empty
-// reading matches any), count, and a pack with no such row gives no
-// hit. With no readings the best row overall counts. Reading comparison
-// is exact. On equal ranks the earlier row wins.
-func BestHits(rows []Row, terms, readings []string) []Hit {
-	var (
-		order []int64
-		best  = map[int64]*Row{}
-		seen  = map[int64]bool{}
-	)
-	for i := range rows {
-		r := &rows[i]
-		if !contains(terms, r.Term) {
-			continue
-		}
-		if !seen[r.PackID] {
-			seen[r.PackID] = true
-			order = append(order, r.PackID)
-		}
-		if len(readings) > 0 && r.Reading != "" && !contains(readings, r.Reading) {
-			continue // the row names another reading
-		}
-		if b := best[r.PackID]; b == nil || r.Rank < b.Rank {
-			best[r.PackID] = r
-		}
-	}
-	var out []Hit
-	for _, id := range order {
-		if b := best[id]; b != nil {
-			out = append(out, Hit{PackID: b.PackID, PackName: b.PackName, Rank: b.Rank, Display: b.Display})
-		}
-	}
-	return out
-}
-
 // Lookup returns, for each requested term that has data, at most one Hit
 // per pack, in pack order (see Packs): BestHits of the term's rows with
 // readings[term]. As in Yomitan, a row that carries a reading applies
@@ -741,13 +702,4 @@ func (s Store) Lookup(ctx context.Context, terms []string, readings map[string][
 		}
 	}
 	return out, nil
-}
-
-func contains(l []string, s string) bool {
-	for _, x := range l {
-		if x == s {
-			return true
-		}
-	}
-	return false
 }

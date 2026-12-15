@@ -278,6 +278,14 @@ func zeroInitialFinal(s string) string {
 	return s
 }
 
+// The two spellings of ü: toUmlaut writes u: and v as ü (parse), toV
+// writes u: and ü as v (Plain). A Replacer is safe for concurrent use, so
+// both are built once.
+var (
+	toUmlaut = strings.NewReplacer("u:", "ü", "v", "ü")
+	toV      = strings.NewReplacer("u:", "v", "ü", "v")
+)
+
 func parse(token string) (syllable, error) { return parseSyllable(token, true) }
 
 // parseSyllable parses one syllable; allowSpecial admits the specials, which
@@ -296,7 +304,7 @@ func parseSyllable(token string, allowSpecial bool) (syllable, error) {
 			runes[i] = m.base
 		}
 	}
-	spelled := strings.NewReplacer("u:", "ü", "v", "ü").Replace(string(runes))
+	spelled := toUmlaut.Replace(string(runes))
 	if spelled == "eh" {
 		spelled = "ê"
 	}
@@ -461,7 +469,7 @@ func Plain(s string) string {
 		base.WriteRune(r)
 	}
 	var b strings.Builder
-	for _, r := range strings.NewReplacer("u:", "v", "ü", "v").Replace(base.String()) {
+	for _, r := range toV.Replace(base.String()) {
 		if r >= 'a' && r <= 'z' {
 			b.WriteRune(r)
 		}

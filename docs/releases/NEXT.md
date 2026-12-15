@@ -226,6 +226,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   `route="unmatched"` instead of `/api/`, as requests without the cookie already did. The browser add-on's preflight
   requests (`OPTIONS`) count under the route they ask about instead of `/api/`. Dashboards that grouped by `route` see
   the browser traffic spread over the API's routes from this release ([Metrics](https://github.com/Elaktrato/qinqin/wiki/Admin-metrics)).
+- **Faster frequency ranks and pinyin.** Matching words to frequency-pack rows no longer compares every word with
+  every row: ranking 500 words for "most frequent first" study takes about half the time, and segmenting long texts
+  spends less on frequencies. Pinyin conversion is about three times faster and allocates about a sixth of the memory
+  per call.
 
 ## Dependencies
 

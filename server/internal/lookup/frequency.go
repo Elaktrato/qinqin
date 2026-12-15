@@ -74,7 +74,8 @@ func variants(r lexicon.Reading) []string {
 // groups only for packs with no hit for the others), in pack priority
 // order — and those packs' ids in priority order. The
 // rows of every entry's terms come from ONE freq.Store.Rows call and are
-// matched per entry with freq.BestHits, Lookup's own semantics.
+// matched per entry with freq.BestHits (through a RowIndex), Lookup's
+// own semantics.
 //
 // Frequency data only ranks and decorates: when it cannot be read the
 // lookup goes on without it, so the error is logged, not returned.
@@ -154,11 +155,12 @@ func (s Service) packFrequencies(ctx context.Context, language string, es []lexi
 		return nil, err
 	}
 
+	index := freq.IndexRows(rows)
 	for i := range es {
 		best := map[int64]freq.Hit{}
 		var fallback []freq.Hit
 		for _, g := range groups[i] {
-			hits := freq.BestHits(rows, g.terms, g.readings)
+			hits := index.BestHits(g.terms, g.readings)
 			if g.kana {
 				fallback = append(fallback, hits...)
 				continue
