@@ -16,7 +16,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   115 Japanese texts now use the same terms as the rest of the app (two-factor sign-in, sign-in services, „Deck“,
   ログイン, インポート and others), and a few that were wrong or clumsy were fixed, among them the PDF and photo
   lookup texts, the natural voice and the e-mail that confirms an account change. **Check my understanding** in the
-  Reader now shows its translations and explanations in the journal's explanation language (Settings → AI → journal
+  Reader now shows its translations and explanations in the journal's explanation language (the Journal page's
   settings) instead of always in English.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the

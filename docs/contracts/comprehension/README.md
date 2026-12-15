@@ -21,7 +21,7 @@ row), the per-user AI limits of every AI call (`rate_limited`, `in_flight`), and
   line, cut at `passageRunes`.
 - `explanationLanguage` (optional, contract 182) is the language of every `translation` and of the verdict's
   `explanation`: one of the journal's `explanationLanguages` (`../journal/entries.json`); missing or `""` is `en`, an
-  unlisted one 400. The web sends the workspace's journal explanation language (Settings → AI → journal settings).
+  unlisted one 400. The web sends the workspace's journal explanation language (the Journal page's settings).
 - **Only the passage is sent** to the provider, with the level, the language and the explanation language: no study
   data, no name.
 - **Questions** (`kinds`): in the passage's language, with `translation` in the explanation language. A `choice` question has

@@ -11,7 +11,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   the journal's `explanationLanguages`, `journal/entries.json`; missing or `""` is `en`, an unlisted one 400) names the
   language of the questions' `translation` and of the verdict's `explanation`. The web sends the workspace's journal
   explanation language, so a German or Japanese learner who chose it there no longer reads English. A server before
-  182 rejects the unknown member (400 `malformed`), so the web leaves it out for English.
+  182 rejects the unknown member (400 `bad_request`), so the web leaves it out for English.
 
 ## #583 — audit gaps (contract 181)
 

@@ -43,6 +43,8 @@ After the first PR review: the account state „gesperrt“ also in `admin.dashb
 `.suspendWhat`, `safety.resolution.suspend`; „Dienste“ in `admin.security.providersSub`;
 `apiError.insufficientStorage` as `admin.backup.error.insufficientStorage`. The inactivity steps keep „deaktiviert“ (a
 decision for that whole feature).
+After the second PR review: „Konten“ (the section's name) in `admin.overview.detail.manage`, `admin.email.dependents`
+and the path of `safety.queue.suspendWhat`; the English source says Accounts there too.
 Not taken: `stats.overview.donutLabel`, `stats.map.sheet.label` („Zeichenübersicht“ was chosen on purpose, see below);
 „API-Schlüssel“ → „KI-Schlüssel“ in `settings.audio.ai.lede`, `.noKey` (the AI settings' field says „API-Schlüssel“;
 the glossary and the catalogue disagree here, a decision for the whole catalogue).
