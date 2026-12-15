@@ -11,9 +11,16 @@ vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 
 import { goto } from '$app/navigation';
 import { api } from '#lib/api/client.ts';
-import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { page, setUrl } from '#lib/testing/appState.svelte.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
+import { load } from './+page.ts';
+
+// What SvelteKit does on a navigation: the route's load (the open screen's chunk), then the page with its data.
+async function renderPage(): Promise<ReturnType<typeof render>> {
+	const data = await load({ url: page.url } as Parameters<typeof load>[0]);
+	return render(Page, { context: ctx.context, props: { data: data as never, params: {} } });
+}
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -55,11 +62,11 @@ afterEach(() => {
 describe('the Settings list (#366)', () => {
 	afterEach(() => ctx.app.auth.set({ token: null, user: null }));
 
-	it('is the account row, three sections of rows and Sign out; no tab row', () => {
+	it('is the account row, three sections of rows and Sign out; no tab row', async () => {
 		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'mei', admin: false } as never });
 		const ws = { id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' } as never;
 		ctx.session.workspaces.set({ list: [ws], current: ws });
-		render(Page, { context: ctx.context });
+		await renderPage();
 		expect(screen.queryByRole('tablist')).toBeNull();
 		expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: /mei/ }).getAttribute('href')).toBe('/settings?tab=account');
@@ -74,15 +81,15 @@ describe('the Settings list (#366)', () => {
 		expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy();
 	});
 
-	it('an admin also has Server admin', () => {
+	it('an admin also has Server admin', async () => {
 		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true } as never });
-		render(Page, { context: ctx.context });
+		await renderPage();
 		expect(screen.getByRole('link', { name: /Server admin/ }).getAttribute('href')).toBe('/settings?tab=admin');
 	});
 
-	it('a sub-screen has its head with a back link to its parent; the list stays beside it, marking it', () => {
+	it('a sub-screen has its head with a back link to its parent; the list stays beside it, marking it', async () => {
 		setUrl('/settings?tab=privacy');
-		render(Page, { context: ctx.context });
+		await renderPage();
 		expect(screen.getByRole('heading', { level: 1, name: 'Privacy and blocked people' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Back' }).getAttribute('href')).toBe('/settings?tab=account');
 		const list = screen.getByRole('navigation', { name: 'Settings' });
@@ -98,15 +105,15 @@ describe('the Settings list (#366)', () => {
 		] as const) {
 			vi.mocked(goto).mockClear();
 			setUrl(url);
-			const { unmount } = render(Page, { context: ctx.context });
+			const { unmount } = await renderPage();
 			await waitFor(() => expect(goto).toHaveBeenCalledWith(to, { replace: true }));
 			unmount();
 		}
 	});
 
-	it('Server admin is not opened for a member: the list', () => {
+	it('Server admin is not opened for a member: the list', async () => {
 		setUrl('/settings?tab=admin');
-		render(Page, { context: ctx.context });
+		await renderPage();
 		expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
 	});
 });
@@ -119,8 +126,8 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		const ja = { id: 2, language: 'ja', name: '', settings: {}, updatedAt: '' } as never;
 		ctx.session.workspaces.set({ list: [zh, ja], current: zh });
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
-		render(Page, { context: ctx.context });
-		const list = await screen.findByRole('list', { name: 'Workspaces' });
+		await renderPage();
+		const list = screen.getByRole('list', { name: 'Workspaces' });
 		expect(within(list).getByRole('button', { name: 'Move Japanese up' })).toBeTruthy();
 		expect((within(list).getByRole('button', { name: 'Move Chinese up' }) as HTMLButtonElement).disabled).toBe(
 			true
@@ -136,14 +143,14 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		ctx.session.workspaces.set({ list: [zh, ja], current: zh });
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
 		const moveTo = vi.spyOn(ctx.session.workspaces, 'moveTo').mockResolvedValue();
-		render(Page, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Move Japanese up' }));
+		await renderPage();
+		await fireEvent.click(screen.getByRole('button', { name: 'Move Japanese up' }));
 		expect(moveTo).toHaveBeenCalledWith(2, 0);
 	});
 
 	it('shows a loading note, not "No workspaces yet.", until the list has arrived', async () => {
-		render(Page, { context: ctx.context });
-		expect(await screen.findByText('Loading workspaces…')).toBeTruthy();
+		await renderPage();
+		expect(screen.getByText('Loading workspaces…')).toBeTruthy();
 		expect(screen.queryByText('No workspaces yet.')).toBeNull();
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
 		await waitFor(() => expect(screen.getByText('No workspaces yet.')).toBeTruthy());
@@ -151,9 +158,8 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 	});
 
 	it("the drawer's + lands on the New workspace heading (#new-workspace, focusable by script)", async () => {
-		render(Page, { context: ctx.context });
-		// The screen loads on demand (Lazy): wait for it.
-		await waitFor(() => expect(document.getElementById('new-workspace')).not.toBeNull());
+		// The route's load brought the screen: it is in the page when SvelteKit moves to the fragment.
+		await renderPage();
 		const heading = document.getElementById('new-workspace');
 		expect(heading?.textContent).toBe('New workspace');
 		expect(heading?.getAttribute('tabindex')).toBe('-1');
@@ -161,8 +167,8 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 
 	it('after a failed shell load: the error with Try again, and it recovers', async () => {
 		ctx.session.workspaces.loadError = 'Could not load workspaces.';
-		render(Page, { context: ctx.context });
-		expect(await screen.findByText('Could not load workspaces.')).toBeTruthy();
+		await renderPage();
+		expect(screen.getByText('Could not load workspaces.')).toBeTruthy();
 		vi.mocked(api).mockImplementation((async (url: string) =>
 			url === '/api/workspaces'
 				? [{ id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' }]
@@ -183,7 +189,7 @@ describe('settings page titles', () => {
 	it('names the Admin section in the document title', async () => {
 		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true } as never });
 		setUrl('/settings?tab=admin&section=email');
-		render(Page, { context: ctx.context });
+		await renderPage();
 		await waitFor(() => expect(document.title).toBe('Email · Server admin · Settings · qinqin'));
 	});
 });
