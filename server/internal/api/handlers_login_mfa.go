@@ -14,20 +14,20 @@ import (
 	"qinqin/internal/model"
 )
 
-// signInPlan is what follows a proven password (or a proven emailed code):
+// signInPlan is what follows a proven first factor (auth.SignInPlan):
 // nothing, a second step, or a restricted enrolment session.
 type signInPlan struct {
-	kind    string // "" none, "challenge", "enroll"
+	kind    string // auth.Plan*
 	methods []string
 }
 
-func (p signInPlan) challenge() bool { return p.kind == "challenge" }
+func (p signInPlan) challenge() bool { return p.kind == auth.PlanChallenge }
 
 func (p signInPlan) sessionPlan() auth.SessionPlan {
 	switch p.kind {
-	case "challenge":
+	case auth.PlanChallenge:
 		return auth.SessionPlan{Defer: true}
-	case "enroll":
+	case auth.PlanEnroll:
 		return auth.SessionPlan{Level: auth.LevelEnroll}
 	}
 	return auth.SessionPlan{}
@@ -42,22 +42,18 @@ func (p signInPlan) has(method string) bool {
 	return false
 }
 
-// First factors: what proved the person before the second step.
+// First factors: what proved the person before the second step (auth.Factor*).
 const (
-	factorPassword  = "password"
-	factorEmailCode = "email_code" // an emailed sign-in code
-	factorReset     = "reset"      // a reset link
-	factorPasskey   = "passkey"    // a passkey with user verification: both factors at once (#156)
-	factorProvider  = "provider"   // a sign-in provider (#337): one factor unless the admin trusts its two-step sign-in
+	factorPassword  = auth.FactorPassword
+	factorEmailCode = auth.FactorEmailCode
+	factorReset     = auth.FactorReset
+	factorPasskey   = auth.FactorPasskey
+	factorProvider  = auth.FactorProvider
 )
 
 var (
-	// errPasswordRequired: an emailed code alone is one factor, so a user whose
-	// only second step is email must use the password.
-	errPasswordRequired = errors.New("password required")
-	// errMailUnavailable: the account's second step is an emailed code and mail
-	// does not work. Sign-in fails closed instead of skipping the step.
-	errMailUnavailable = errors.New("mail unavailable")
+	errPasswordRequired = auth.ErrPasswordRequired
+	errMailUnavailable  = auth.ErrMailUnavailable
 )
 
 // emailMethodUsable: the address is verified, the policy uses addresses and
@@ -66,26 +62,10 @@ func (s *authAPI) emailMethodUsable(ctx context.Context, u model.User, set auth.
 	return u.Email != nil && u.EmailVerified && set.EmailPolicy != "off" && s.mailConfigured(ctx)
 }
 
-// planSignIn applies the rules of the smtp-mfa spec section 5 after a first
-// factor was proven:
-//  1. an authenticator or a passkey -> second step (totp and/or passkey,
-//     recovery, + email when that method is on and usable);
-//  2. the email method on and usable -> email;
-//  3. enforced (and mail works) with a verified address -> email;
-//  4. enforced -> an enrolment session;
-//  5. nothing.
-//
-// The email method is offered only after a PASSWORD: a reset link or an
-// emailed sign-in code already proved the mailbox, and the mailbox must not
-// also be the second factor. After those, an authenticator is asked for; a
-// user without one whose second step is email gets no session (a reset answers
-// "changed": sign in with the new password; an emailed code answers
-// errPasswordRequired). A user whose only second step is email is
-// mailbox-only by construction and fails closed (errMailUnavailable) while
-// mail is down.
+// planSignIn decides what follows a proven first factor (auth.PlanSignIn,
+// the smtp-mfa spec section 5). Maintenance (#340) comes first: only an
+// administrator signs in, refused before any challenge or mail.
 func (s *authAPI) planSignIn(ctx context.Context, u model.User, factor string) (signInPlan, error) {
-	// Maintenance (#340): only an administrator signs in; refused before any
-	// challenge or mail.
 	if refused, err := s.signInRefused(ctx, u); err != nil {
 		return signInPlan{}, err
 	} else if refused {
@@ -99,78 +79,10 @@ func (s *authAPI) planSignIn(ctx context.Context, u model.User, factor string) (
 	if err != nil {
 		return signInPlan{}, err
 	}
-	enforced := s.mfaEnforcedEffective(ctx, set)
-	usable := s.emailMethodUsable(ctx, u, set)
-	addr := u.Email != nil && u.EmailVerified && set.EmailPolicy != "off"
-	// Would this account have an email second step if mail worked?
-	dependent := !st.SecondStep() && (st.Email || (set.MFAEnforced && addr))
-	switch {
-	case st.SecondStep():
-		// An authenticator or a passkey (#156): either answers, as does a
-		// recovery code.
-		var methods []string
-		if st.TOTP {
-			methods = append(methods, "totp")
-		}
-		if st.Passkeys > 0 {
-			methods = append(methods, "passkey")
-		}
-		methods = append(methods, "recovery")
-		if factor == factorPassword && st.Email && usable {
-			methods = append(methods, "email")
-		}
-		return signInPlan{kind: "challenge", methods: methods}, nil
-	case factor == factorProvider:
-		// Like an emailed code, a provider is not followed by an emailed
-		// code (the mailbox may be the provider's own account): an account
-		// whose second step is email signs in with its password; one
-		// without a password (made through a provider) enrols instead.
-		if dependent {
-			has, err := auth.HasPassword(ctx, s.db, u.ID)
-			if err != nil {
-				return signInPlan{}, err
-			}
-			if has {
-				return signInPlan{}, errPasswordRequired
-			}
-			return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
-		}
-		if enforced {
-			return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
-		}
-		return signInPlan{}, nil
-	case factor == factorEmailCode:
-		if dependent || enforced {
-			return signInPlan{}, errPasswordRequired
-		}
-		return signInPlan{}, nil
-	case factor == factorReset:
-		switch {
-		case dependent:
-			return signInPlan{kind: "changed"}, nil
-		case enforced:
-			return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
-		}
-		return signInPlan{}, nil
-	case dependent && !usable:
-		return signInPlan{}, errMailUnavailable
-	case st.Email && usable, enforced && usable:
-		return signInPlan{kind: "challenge", methods: []string{"email"}}, nil
-	case enforced:
-		return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
-	}
-	return signInPlan{}, nil
-}
-
-func (s *authAPI) enrolMethods(ctx context.Context, set auth.Settings) []string {
-	var methods []string
-	if s.mfa.Available() {
-		methods = append(methods, "totp")
-	}
-	if s.mailConfigured(ctx) && set.EmailPolicy != "off" {
-		methods = append(methods, "email")
-	}
-	return methods
+	p, err := auth.PlanSignIn(auth.SignInFacts{Factor: factor, MFA: st, Settings: set,
+		VerifiedEmail: u.Email != nil && u.EmailVerified, MailWorks: s.mailConfigured(ctx), TOTPAvailable: s.mfa.Available(),
+		HasPassword: func() (bool, error) { return auth.HasPassword(ctx, s.db, u.ID) }})
+	return signInPlan{kind: p.Kind, methods: p.Methods}, err
 }
 
 // writeMailOutage answers a sign-in that fails closed, and logs the condition
@@ -205,7 +117,7 @@ func maskEmail(addr string) string {
 // respondSignIn writes the answer of a proven password: a session, the
 // second-step challenge, or the enrolment session.
 func (s *authAPI) respondSignIn(w http.ResponseWriter, r *http.Request, u model.User, plan signInPlan, token, device, factor string) {
-	if plan.kind == "changed" {
+	if plan.kind == auth.PlanChanged {
 		writeJSON(w, http.StatusOK, map[string]any{"status": "password_changed"})
 		return
 	}
@@ -241,13 +153,13 @@ func (s *authAPI) respondSignIn(w http.ResponseWriter, r *http.Request, u model.
 	switch {
 	case u.MustChangePassword:
 		status = "password_change_required"
-	case plan.kind == "enroll":
+	case plan.kind == auth.PlanEnroll:
 		status = "mfa_enrollment_required"
 	}
 	s.hideEmailWhenOff(r, &u)
 	body := map[string]any{"status": status, "user": u}
 	s.sessionAnswer(w, r, body, token)
-	if plan.kind == "enroll" {
+	if plan.kind == auth.PlanEnroll {
 		body["methods"] = plan.methods
 	}
 	writeJSON(w, http.StatusOK, body)
