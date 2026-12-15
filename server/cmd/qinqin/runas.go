@@ -91,6 +91,9 @@ func handOverReport(dir string, from, uid, gid int, mounts map[string]bool) (cha
 		}
 		for _, name := range ls.names {
 			st, err := root.Lstat(name)
+			if errors.Is(err, fs.ErrNotExist) {
+				continue
+			}
 			if err != nil || !os.SameFile(st, ls.first) {
 				w.keep(fmt.Errorf("%s changed while it was walked", filepath.Join(dir, name)))
 				break
@@ -127,6 +130,11 @@ type linkSet struct {
 }
 
 func (w *walker) keep(err error) {
+	// The running server (a `docker compose exec` beside it) creates and
+	// removes files all the time: one gone meanwhile is no error.
+	if errors.Is(err, fs.ErrNotExist) {
+		return
+	}
 	if w.err == nil {
 		w.err = err
 	}
@@ -291,8 +299,12 @@ func openOwned(dir string, from, to int) (*os.Root, bool, error) {
 }
 
 // handOne changes one entry inside root when from still owns it.
+// An entry the running server removed meanwhile is no error.
 func handOne(root *os.Root, name string, from, uid, gid int) (int, error) {
 	st, err := root.Lstat(name)
+	if errors.Is(err, fs.ErrNotExist) {
+		return 0, nil
+	}
 	if err != nil {
 		return 0, err
 	}
@@ -300,6 +312,9 @@ func handOne(root *os.Root, name string, from, uid, gid int) (int, error) {
 		return 0, nil
 	}
 	if err := root.Lchown(name, uid, gid); err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			return 0, nil
+		}
 		return 0, err
 	}
 	return 1, nil
@@ -310,6 +325,67 @@ func owner(st fs.FileInfo) int {
 		return int(sys.Uid)
 	}
 	return -1
+}
+
+// hostDir checks a directory outside the data directory before root changes
+// its owner: every directory above it must be root's and no link, and it no
+// link, so that nothing uid 10001 can write (the data directory, a directory
+// handed over before) can point root's chown somewhere else.
+func hostDir(abs string) error {
+	clean := filepath.Clean(abs)
+	if !filepath.IsAbs(clean) || clean == "/" {
+		return fmt.Errorf("%s is not an absolute directory", abs)
+	}
+	for p := filepath.Dir(clean); ; p = filepath.Dir(p) {
+		st, err := os.Lstat(p)
+		if err != nil {
+			return err
+		}
+		if st.Mode()&fs.ModeSymlink != 0 || !st.IsDir() || owner(st) != 0 {
+			return fmt.Errorf("%s is a link or not root's", p)
+		}
+		if p == "/" {
+			break
+		}
+	}
+	st, err := os.Lstat(clean)
+	if err == nil && st.Mode()&fs.ModeSymlink != 0 {
+		return fmt.Errorf("%s is a link", clean)
+	}
+	return nil
+}
+
+// insideDir reports whether p is dir or below it, as paths.
+func insideDir(p, dir string) (string, bool) {
+	rel, err := filepath.Rel(dir, p)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		return "", false
+	}
+	return rel, true
+}
+
+// handOverInside gives the directory rel inside the data directory (the
+// agent's default <data>/updates, often a mount point the walk leaves) to
+// uid:gid through an os.Root on the data directory, so no link inside leads
+// out, and only when it is a directory, not a link.
+func handOverInside(data, rel string, from, uid, gid int) error {
+	root, err := os.OpenRoot(data)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	st, err := root.Lstat(rel)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if st.Mode()&fs.ModeSymlink != 0 || !st.IsDir() {
+		return fmt.Errorf("%s is not a directory", filepath.Join(data, rel))
+	}
+	_, err = handOne(root, rel, from, uid, gid)
+	return err
 }
 
 // readableBy reports whether the file at path (links followed, as the server
@@ -434,17 +510,45 @@ func dropRoot(getenv func(string) string) error {
 		data = "./data"
 	}
 	backupLocal, agentDir := config.HostDirs(getenv, data)
-	// A link the admin set up (QINQIN_DATA or the backup directory may be
-	// one) is resolved once; what it names is checked and handed over.
-	for _, p := range []*string{&data, &backupLocal, &agentDir} {
+	// QINQIN_DATA may be a link the admin set up; uid 10001 cannot change
+	// it (its parents are not handed over), so it is resolved once. The
+	// backup and agent directories are not resolved: inside the data
+	// directory, which uid 10001 owns, a link could name any directory.
+	if abs, err := filepath.Abs(data); err == nil {
+		data = abs
+	}
+	if real, err := filepath.EvalSymlinks(data); err == nil {
+		data = real
+	}
+	agentRel := ""
+	for _, p := range []*string{&backupLocal, &agentDir} {
 		if *p == "" {
 			continue
 		}
 		if abs, err := filepath.Abs(*p); err == nil {
-			*p = abs
+			*p = filepath.Clean(abs)
 		}
-		if real, err := filepath.EvalSymlinks(*p); err == nil {
-			*p = real
+	}
+	if backupLocal != "" {
+		if _, in := insideDir(backupLocal, data); in {
+			backupLocal = "" // refused by the server's own check (offsite.CheckLocalDir)
+		}
+	}
+	if agentDir != "" {
+		if rel, in := insideDir(agentDir, data); in {
+			agentRel, agentDir = rel, ""
+		}
+	}
+	for _, dir := range []string{backupLocal, agentDir} {
+		if dir == "" {
+			continue
+		}
+		if o, ok := ownerOf(dir); ok && o == uid {
+			continue // already this user's: nothing to change
+		}
+		if err := hostDir(dir); err != nil {
+			log.Printf("QINQIN_RUN_AS: %s is not handed over (%v), so the server stays on uid 0; name it by a path without links, or run chown %d:%d on it on the host", dir, err, uid, gid)
+			return nil
 		}
 	}
 	for _, dir := range []string{data, backupLocal, agentDir} {
@@ -483,6 +587,12 @@ func dropRoot(getenv func(string) string) error {
 	if agentDir != "" {
 		if _, err := handOverDirOnly(agentDir, 0, uid, gid); err != nil {
 			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v), so the server stays on uid 0", agentDir, uid, err)
+			return nil
+		}
+	}
+	if agentRel != "" && agentRel != "." {
+		if err := handOverInside(data, agentRel, 0, uid, gid); err != nil {
+			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v), so the server stays on uid 0", filepath.Join(data, agentRel), uid, err)
 			return nil
 		}
 	}

@@ -212,7 +212,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them the server stays on uid 0
   and says so). A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
   non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a hand-over that
-  failed halfway: the server then stays on uid 0 and the log says which `chown` moves it. On the host, a bind-mounted data
+  failed halfway, or a backup or agent directory named through a link or below a directory root does not own: the
+  server then stays on uid 0 and the log says which `chown` moves it. On the host, a bind-mounted data
   directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS`.
   Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted
   directories to one of your subordinate uids; set `QINQIN_RUN_AS=` there to keep them yours. The compose file sets `no-new-privileges` (dropping a user needs no

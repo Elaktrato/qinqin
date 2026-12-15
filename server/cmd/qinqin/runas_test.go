@@ -364,3 +364,96 @@ func TestHandOverAgainAsRoot(t *testing.T) {
 		t.Fatal("root's new file was left")
 	}
 }
+
+func TestHandOneSkipsAnEntryRemovedMeanwhile(t *testing.T) {
+	root, err := os.OpenRoot(t.TempDir())
+	must(t, err)
+	defer root.Close()
+	uid, gid := me()
+	if n, err := handOne(root, "gone", uid, uid, gid); n != 0 || err != nil {
+		t.Fatalf("n=%d err=%v", n, err)
+	}
+	w := walker{}
+	w.keep(os.ErrNotExist)
+	if w.err != nil {
+		t.Fatal("a file removed meanwhile kept the process on uid 0")
+	}
+}
+
+func TestInsideDir(t *testing.T) {
+	for p, want := range map[string]bool{"/data": true, "/data/updates": true, "/data2": false, "/srv/updates": false, "/": false} {
+		if _, got := insideDir(p, "/data"); got != want {
+			t.Errorf("%s: %v", p, got)
+		}
+	}
+}
+
+// TestAgentDirLinkedOutOfTheDataDirectoryAsRoot: uid 10001 owns /data, so it
+// could make <data>/updates a link to a root directory; the next root start
+// must not hand that directory over.
+func TestAgentDirLinkedOutOfTheDataDirectoryAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "4" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	data := filepath.Join(base, "data")
+	target := filepath.Join(base, "bin")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.MkdirAll(target, 0o755))
+	must(t, os.Chown(data, 10001, 10001))
+	must(t, os.Symlink(target, filepath.Join(data, "updates")))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestAgentDirLinkedOutOfTheDataDirectoryAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=4", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_UPDATE_PROVIDER=agent")
+	out, err := cmd.Output()
+	if err != nil || string(out) != "uid=0" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err := os.Lstat(target)
+	must(t, err)
+	if owner(st) != 0 {
+		t.Fatal("root handed over a directory a link in the data directory named")
+	}
+	// The same link named outright as the agent's directory.
+	cmd = exec.Command(os.Args[0], "-test.run=^TestAgentDirLinkedOutOfTheDataDirectoryAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=4", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_UPDATE_PROVIDER=agent", "QINQIN_UPDATE_AGENT_DIR="+filepath.Join(data, "updates", "."))
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=0" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err = os.Lstat(target)
+	must(t, err)
+	if owner(st) != 0 {
+		t.Fatal("root handed over a directory a link in the data directory named")
+	}
+}
+
+func TestHostDirAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root: the directories above must be root's")
+	}
+	base := t.TempDir()
+	plain := filepath.Join(base, "backups")
+	must(t, os.Mkdir(plain, 0o700))
+	if err := hostDir(plain); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(base, "link")
+	must(t, os.Symlink(plain, link))
+	if hostDir(link) == nil {
+		t.Fatal("a link was accepted")
+	}
+	theirs := filepath.Join(base, "theirs")
+	must(t, os.Mkdir(theirs, 0o755))
+	must(t, os.Chown(theirs, 10001, 10001))
+	must(t, os.Mkdir(filepath.Join(theirs, "sub"), 0o700))
+	if hostDir(filepath.Join(theirs, "sub")) == nil {
+		t.Fatal("a directory below one uid 10001 owns was accepted")
+	}
+}
