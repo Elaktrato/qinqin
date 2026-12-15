@@ -54,8 +54,19 @@ func readManifest(dir string) (manifestInfo, error) {
 	return m, nil
 }
 
+// osMetadata reports the names file managers leave in folders, which no pack
+// holds (internal/pack's isOSMetadata skips the same names).
+func osMetadata(name string) bool {
+	switch name {
+	case "__MACOSX", ".DS_Store", "Thumbs.db", "desktop.ini":
+		return true
+	}
+	return strings.HasPrefix(name, "._")
+}
+
 // packFiles lists the files of the pack directory dir as slash paths, sorted.
-// Only regular files are allowed, and no name may start with a dot.
+// Only regular files are allowed, and no other name may start with a dot;
+// file-manager metadata (osMetadata) is left out.
 func packFiles(dir string) ([]string, error) {
 	var files []string
 	err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
@@ -63,6 +74,13 @@ func packFiles(dir string) ([]string, error) {
 			return err
 		}
 		if p == dir {
+			return nil
+		}
+		if osMetadata(d.Name()) {
+			// What a file manager leaves (as the server's pack loader skips it).
+			if d.IsDir() {
+				return filepath.SkipDir
+			}
 			return nil
 		}
 		if strings.HasPrefix(d.Name(), ".") {

@@ -28,6 +28,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"syscall"
 )
@@ -94,6 +95,9 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 		if err := fs.Parse(rest); err != nil {
 			return err
 		}
+		if err := sameGo(*root); err != nil {
+			return err
+		}
 		if !releaseRe.MatchString(*release) {
 			return fmt.Errorf("pack: --release must be a tag like data-2026-12-15 (got %q)", *release)
 		}
@@ -110,6 +114,24 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 		return checkCmd(packsDir(), zipDir(*root, *outDir), entries, out)
 	}
 	return fmt.Errorf("unknown command %q\n%s", cmd, usage)
+}
+
+// sameGo refuses to pin with another Go than server/go.mod names: the pins
+// rely on that Go's compression, which the data-release workflow uses to
+// rebuild them. Without a go.mod under root (a test), it checks nothing.
+func sameGo(root string) error {
+	raw, err := os.ReadFile(filepath.Join(root, "server", "go.mod"))
+	if err != nil {
+		return nil
+	}
+	m := regexp.MustCompile(`(?m)^go ([0-9.]+)\s*$`).FindSubmatch(raw)
+	if m == nil {
+		return nil
+	}
+	if want := "go" + string(m[1]); runtime.Version() != want {
+		return fmt.Errorf("pack: this is %s, server/go.mod names %s; the pins depend on its compression: run with GOTOOLCHAIN=%s", runtime.Version(), want, want)
+	}
+	return nil
 }
 
 func zipDir(root, outDir string) string {

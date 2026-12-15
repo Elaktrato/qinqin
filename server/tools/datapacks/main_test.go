@@ -120,7 +120,7 @@ func TestPackDirMustBeComplete(t *testing.T) {
 	if _, err := checkPackDir(dir, "demo"); err == nil || !strings.Contains(err.Error(), "ATTRIBUTION.md") {
 		t.Errorf("missing ATTRIBUTION.md: err = %v", err)
 	}
-	dir2 := writePack(t, root, "demo2", "1", map[string]string{".DS_Store": "x"})
+	dir2 := writePack(t, root, "demo2", "1", map[string]string{".env": "x"})
 	if err := writeZip(io.Discard, dir2, "demo2"); err == nil {
 		t.Error("a hidden file was packed")
 	}
@@ -536,5 +536,24 @@ func TestFetchAdoptsByFilesWhenTheZipDiffers(t *testing.T) {
 	}
 	if rel.requests.Load() != 1 || readState(packs, "demo").Archive != e2.SHA256 {
 		t.Errorf("requests %d, state %+v", rel.requests.Load(), readState(packs, "demo"))
+	}
+}
+
+func TestFileManagerMetadataIsLeftOut(t *testing.T) {
+	root := t.TempDir()
+	dir := writePack(t, root, "demo", "1", nil)
+	a := zipOf(t, dir, "demo")
+	d1, err := contentDigest(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(filepath.Join(dir, ".DS_Store"), []byte("x"), 0o644)
+	os.MkdirAll(filepath.Join(dir, "__MACOSX"), 0o755)
+	os.WriteFile(filepath.Join(dir, "__MACOSX", "f"), []byte("x"), 0o644)
+	if b := zipOf(t, dir, "demo"); !bytes.Equal(a, b) {
+		t.Error("metadata changed the zip")
+	}
+	if d2, err := contentDigest(dir); err != nil || d2 != d1 {
+		t.Errorf("metadata changed the digest (%v)", err)
 	}
 }
