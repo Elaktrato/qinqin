@@ -9,6 +9,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/config"
+	"qinqin/internal/periodic"
 )
 
 // newAIService builds the AI service from the configuration (QINQIN_SECRET,
@@ -99,15 +100,5 @@ func aiJanitor(ctx context.Context, svc *ai.Service, every time.Duration, logf f
 			logf("AI janitor: %v", err)
 		}
 	}
-	sweep()
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-			sweep()
-		}
-	}
+	periodic.Job{Name: "AI janitor", Every: every, Logf: logf, Pass: func(context.Context) { sweep() }}.Run(ctx)
 }

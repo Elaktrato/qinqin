@@ -28,6 +28,7 @@ import (
 	"qinqin/internal/notify"
 	"qinqin/internal/offsite"
 	"qinqin/internal/packs"
+	"qinqin/internal/periodic"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
 	"qinqin/internal/speech"
@@ -69,12 +70,14 @@ type instance struct {
 	apiJobs     api.Jobs // the API's background jobs (stage sweeper, staged imports, restores)
 }
 
-// runJanitor runs fn as one of the janitors.
+// runJanitor runs fn as one of the janitors. A panic that escapes fn (the
+// periodic jobs already recover each pass) stops that janitor with a log
+// line, not the server.
 func (in *instance) runJanitor(fn func()) {
 	in.janitors.Add(1)
 	go func() {
 		defer in.janitors.Done()
-		fn()
+		periodic.Recover("janitor", log.Printf, fn)
 	}()
 }
 

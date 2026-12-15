@@ -26,6 +26,7 @@ import (
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
 	"qinqin/internal/pack"
+	"qinqin/internal/periodic"
 	"qinqin/internal/secheaders"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/update"
@@ -163,7 +164,7 @@ func (j *Jobs) start(fn func()) bool {
 	j.wg.Add(1)
 	go func() {
 		defer j.wg.Done()
-		fn()
+		periodic.Recover("background job", log.Printf, fn)
 	}()
 	return true
 }
@@ -189,7 +190,7 @@ func WithInactivity(every time.Duration) Option {
 // there is one; a closed group (shutdown) refuses it (false).
 func (s *server) goBackground(fn func()) bool {
 	if s.bgGroup == nil {
-		go fn()
+		go func() { periodic.Recover("background job", log.Printf, fn) }()
 		return true
 	}
 	if !s.bgGroup.start(fn) {
