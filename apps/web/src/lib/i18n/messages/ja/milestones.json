@@ -11,7 +11,7 @@
 	"milestones.next.left": "あと{n}",
 	"milestones.next.timeLeft": "あと{time}",
 	"milestones.none": "なし",
-	"milestones.page.count": "{count, plural, other {{n}個達成}}",
+	"milestones.page.count": "{count, plural, other {{n}件達成}}",
 	"milestones.page.emptyText": "少し学習すれば、最初のマイルストーンはすぐに達成できます。",
 	"milestones.page.emptyTitle": "マイルストーンはまだありません",
 	"milestones.page.next": "次のマイルストーン",

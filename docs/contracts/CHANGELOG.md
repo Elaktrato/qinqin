@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Comprehension in the explanation language (contract 182)
+
+- **`POST /api/reader/comprehension`** and **`/judge`** (`comprehension/`): an optional `explanationLanguage` (one of
+  the journal's `explanationLanguages`, `journal/entries.json`; missing or `""` is `en`, an unlisted one 400) names the
+  language of the questions' `translation` and of the verdict's `explanation`. The web sends the workspace's journal
+  explanation language, so a German or Japanese learner who chose it there no longer reads English. A server before
+  182 ignores the member and answers in English.
+
 ## #583 — audit gaps (contract 181)
 
 - **Activity log:** new actions `pack_installed` (`kind`, `packId`: an uploaded, staged or fetched pack, for the
