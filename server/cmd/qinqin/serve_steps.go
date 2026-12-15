@@ -112,8 +112,8 @@ func (in *instance) startServices(ctx context.Context) {
 	rotateSecrets(ctx, sqlDB, sec, mailSvc, log.Printf)
 	in.mailDone = make(chan struct{})
 	go func() {
-		mailSvc.Run(bg)
-		close(in.mailDone)
+		defer close(in.mailDone)
+		periodic.Recover("mail queue", log.Printf, func() { mailSvc.Run(bg) })
 	}()
 	in.runJanitor(func() { auth.RunJanitor(bg, sqlDB, time.Hour, log.Printf) })
 	// Study reminders by email and web push (#138, #139): one pass every few

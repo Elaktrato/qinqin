@@ -10,6 +10,7 @@ import (
 
 	"qinqin/internal/datapkg"
 	"qinqin/internal/offlinedict"
+	"qinqin/internal/periodic"
 )
 
 // packageBuilder is the data package builder of a data directory: files in
@@ -42,8 +43,8 @@ func startPackages(ctx context.Context, sqlDB *sql.DB, dataDir string, logf func
 	}
 	stopped := make(chan struct{})
 	go func() {
-		b.Run(ctx)
-		close(stopped)
+		defer close(stopped)
+		periodic.Recover("package builder", logf, func() { b.Run(ctx) })
 	}()
 	b.KickReconcile()
 	return b, stopped

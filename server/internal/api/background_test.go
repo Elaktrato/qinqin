@@ -127,3 +127,31 @@ func TestClosedJobsRefuseNewJobs(t *testing.T) {
 	case <-time.After(200 * time.Millisecond):
 	}
 }
+
+// A background job that panics is logged and leaves the group: the server
+// keeps running and shutdown does not wait for it forever (#596).
+func TestPanickingJobLeavesTheGroup(t *testing.T) {
+	var jobs api.Jobs
+	called := make(chan struct{}, 1)
+	importer := func(ctx context.Context, _ *sql.DB, _ pack.Pack) (string, error) {
+		called <- struct{}{}
+		panic("importer exploded")
+	}
+	e := newPackEnv(t, api.WithBackgroundGroup(&jobs), api.WithImporter(importer))
+	s := stageZip(t, e, esPackZip(t, packTestDictManifest))
+	if code, body := e.install(t, s.Token, "CC0-1.0"); code != http.StatusAccepted {
+		t.Fatalf("install = %d %s", code, body)
+	}
+	select {
+	case <-called:
+	case <-time.After(10 * time.Second):
+		t.Fatal("import did not start")
+	}
+	done := make(chan struct{})
+	go func() { jobs.Wait(); close(done) }()
+	select {
+	case <-done:
+	case <-time.After(10 * time.Second):
+		t.Fatal("the panicking job never left the group")
+	}
+}

@@ -35,7 +35,10 @@ func TestRunFirstPassAtOnceAndKeepsGoingAfterAPanic(t *testing.T) {
 	n := 0
 	job := Job{Name: "test job", Every: time.Millisecond, Logf: rec.logf, Pass: func(context.Context) {
 		n++
-		passes <- n
+		select {
+		case passes <- n:
+		default: // the test stopped reading: never block the loop
+		}
 		if n == 1 {
 			panic("boom")
 		}
