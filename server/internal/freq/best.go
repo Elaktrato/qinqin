@@ -16,7 +16,7 @@ import (
 func BestHits(rows []Row, terms, readings []string) []Hit {
 	var b bestPerPack
 	for i := range rows {
-		if contains(terms, rows[i].Term) {
+		if slices.Contains(terms, rows[i].Term) {
 			b.add(&rows[i], readings)
 		}
 	}
@@ -58,7 +58,7 @@ func (x RowIndex) BestHits(terms, readings []string) []Hit {
 	var (
 		at     []int
 		merged bool
-		buf    [32]int // the merged positions of a few terms stay on the stack
+		buf    [32]int // avoids an allocation for a few terms
 	)
 	for i, t := range terms {
 		if slices.Contains(terms[:i], t) {
@@ -103,7 +103,7 @@ func (b *bestPerPack) add(r *Row, readings []string) {
 		i = len(*b)
 		*b = append(*b, packBest{id: r.PackID})
 	}
-	if len(readings) > 0 && r.Reading != "" && !contains(readings, r.Reading) {
+	if len(readings) > 0 && r.Reading != "" && !slices.Contains(readings, r.Reading) {
 		return // the row names another reading
 	}
 	if cur := (*b)[i].row; cur == nil || r.Rank < cur.Rank {
@@ -119,13 +119,4 @@ func (b bestPerPack) hits() []Hit {
 		}
 	}
 	return out
-}
-
-func contains(l []string, s string) bool {
-	for _, x := range l {
-		if x == s {
-			return true
-		}
-	}
-	return false
 }
