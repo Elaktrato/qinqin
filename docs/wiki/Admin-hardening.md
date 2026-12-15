@@ -159,7 +159,8 @@ workflow from a release tag, so do not deploy it. To pin one release, name its t
 `--certificate-identity https://github.com/Elaktrato/qinqin/.github/workflows/build.yml@refs/tags/v<version>`.
 Images built from `main` (`latest`) are signed too, with `@refs/heads/main` in place of the tag. Then deploy that
 digest (`QINQIN_IMAGE=ghcr.io/elaktrato/qinqin@sha256:<digest>`), so what runs is what you checked; Server admin →
-Updates treats a digest as a fixed pin, so you update by hand ([Updates and the release check](Admin-updates)).
+Updates treats a digest as a fixed pin, so you update by hand ([Updates and the release check](Admin-updates)). The
+host update agent makes this check itself when cosign is installed on the host ([The host agent](Admin-updates#the-host-agent)).
 
 The image's SPDX and CycloneDX SBOMs (also attached to the GitHub release) are attached to the same digest as signed
 attestations: `cosign verify-attestation --type spdxjson` (or `--type cyclonedx`) with the same two certificate

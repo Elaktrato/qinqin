@@ -12,3 +12,16 @@ IMAGE_REPO=ghcr.io/elaktrato/qinqin
 #SERVICE=qinqin
 # Where the agent remembers the requests it applied (outside the shared directory).
 #STATE_DIR=/var/lib/qinqin-update
+
+# The signature check (#582): the agent verifies the pulled image with Sigstore
+# cosign (version 3 or newer) before it recreates the container. auto: check
+# when cosign is installed (the default); require: refuse every update without
+# cosign; off: never check.
+#VERIFY_SIGNATURE=auto
+# The cosign binary.
+#COSIGN=cosign
+# Who must have signed the image: the workflow (a release tag must be signed by
+# its own tag's run, latest by a run on main) and the sign-in service. Change
+# them only for an image you build yourself.
+#SIGNER_WORKFLOW=https://github.com/Elaktrato/qinqin/.github/workflows/build.yml
+#SIGNER_ISSUER=https://token.actions.githubusercontent.com

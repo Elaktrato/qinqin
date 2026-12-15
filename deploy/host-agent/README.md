@@ -33,3 +33,8 @@ shared directory is writable by the container, so the agent treats every name in
 into `STATE_DIR` (root-only, outside the share) before reading it, refuses anything but a plain file, and writes
 `status.json` by renaming a file from `STATE_DIR` over it, never by following a link. Keep `STATE_DIR` outside the
 shared directory.
+
+Install [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (version 3 or newer) on the host and the
+agent checks the signature of every image it pulls before it changes anything, and starts the image by the verified
+digest; set `VERIFY_SIGNATURE=require` in the configuration to refuse updates on a host without cosign. Details:
+[The signature check](../../docs/wiki/Admin-updates.md#the-host-agent).

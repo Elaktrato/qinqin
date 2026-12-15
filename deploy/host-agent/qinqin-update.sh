@@ -11,7 +11,10 @@
 # Configuration (default /etc/qinqin-update.conf, or $QINQIN_AGENT_CONF), shell
 # assignments: COMPOSE_DIR, UPDATES_DIR, IMAGE_REPO; optional SERVICE
 # (default qinqin), STATE_DIR (default /var/lib/qinqin-update), DOCKER
-# (default docker). See qinqin-update.conf.example.
+# (default docker); the signature check (#582): VERIFY_SIGNATURE (auto,
+# require or off; default auto), COSIGN (default cosign), SIGNER_WORKFLOW and
+# SIGNER_ISSUER (default qinqin's release workflow and GitHub's sign-in
+# service). See qinqin-update.conf.example.
 set -eu
 
 CONF=${QINQIN_AGENT_CONF:-/etc/qinqin-update.conf}
@@ -23,6 +26,10 @@ CONF=${QINQIN_AGENT_CONF:-/etc/qinqin-update.conf}
 SERVICE=${SERVICE:-qinqin}
 STATE_DIR=${STATE_DIR:-/var/lib/qinqin-update}
 DOCKER=${DOCKER:-docker}
+VERIFY_SIGNATURE=${VERIFY_SIGNATURE:-auto}
+COSIGN=${COSIGN:-cosign}
+SIGNER_WORKFLOW=${SIGNER_WORKFLOW:-https://github.com/Elaktrato/qinqin/.github/workflows/build.yml}
+SIGNER_ISSUER=${SIGNER_ISSUER:-https://token.actions.githubusercontent.com}
 
 # The shared directory is writable by the container, so every name in it may be
 # a symlink, a FIFO or a directory the container planted (#330 review infra-1).
@@ -79,7 +86,84 @@ fi
 printf '%s\n' "$nonce" >>"$seen"
 
 image="$IMAGE_REPO:$tag"
+
+# The signature check (#582). The release workflow signs every image it
+# publishes, keyless, by digest: a release tag from that tag's own run, latest
+# from main's. So the signer the agent asks for is the one that must have
+# built this tag, which also refuses an older signed image moved onto a newer
+# tag. auto checks when cosign is installed, require refuses an update without
+# it, off never checks.
+case "$VERIFY_SIGNATURE" in
+auto)
+	if command -v "$COSIGN" >/dev/null 2>&1; then verify=yes; else verify=no; fi
+	;;
+require)
+	if ! command -v "$COSIGN" >/dev/null 2>&1; then
+		status failed "VERIFY_SIGNATURE=require but cosign is not installed"
+		exit 1
+	fi
+	verify=yes
+	;;
+off) verify=no ;;
+*)
+	status failed "VERIFY_SIGNATURE must be auto, require or off"
+	exit 1
+	;;
+esac
+if [ "$tag" = latest ]; then
+	signer="$SIGNER_WORKFLOW@refs/heads/main"
+else
+	signer="$SIGNER_WORKFLOW@refs/tags/$tag"
+fi
+
 status running "pulling $image"
+
+# The image the tag names on this host before the pull, so that a refused
+# update leaves the tag where it was: a later compose up (or a restart that
+# recreates the container) must not start the image that failed the check.
+old_id=$("$DOCKER" image inspect --format '{{.Id}}' "$image" 2>/dev/null || true)
+put_back() {
+	if [ -n "$old_id" ]; then
+		"$DOCKER" tag "$old_id" "$image" >/dev/null 2>&1 || true
+	else
+		"$DOCKER" image rm "$image" >/dev/null 2>&1 || true
+	fi
+}
+
+# Pulled by name, not through compose, so .env changes only after the check.
+if ! "$DOCKER" pull "$image"; then
+	status failed "docker pull failed"
+	exit 1
+fi
+
+note=""
+if [ "$verify" = yes ]; then
+	digest=$("$DOCKER" image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$image" 2>/dev/null |
+		grep -Ex "$(printf '%s' "$IMAGE_REPO" | sed 's/[.]/\\./g')@sha256:[0-9a-f]{64}" | head -n 1 || true)
+	if [ -z "$digest" ]; then
+		put_back
+		status failed "the pulled image has no digest from $IMAGE_REPO; nothing was changed"
+		exit 1
+	fi
+	status running "verifying the signature of $digest"
+	if ! "$COSIGN" verify "$digest" --certificate-identity "$signer" \
+		--certificate-oidc-issuer "$SIGNER_ISSUER" >/dev/null; then
+		put_back
+		status failed "the signature of $image did not verify; nothing was changed"
+		exit 1
+	fi
+	# What starts is what was checked: the tag is set to the verified digest
+	# right before compose, which does not pull an image it already has.
+	if ! "$DOCKER" tag "$digest" "$image"; then
+		status failed "docker tag failed"
+		exit 1
+	fi
+	note=", signature verified"
+elif [ "$VERIFY_SIGNATURE" = auto ]; then
+	note=", signature not checked: cosign is not installed"
+else
+	note=", signature not checked: VERIFY_SIGNATURE=off"
+fi
 
 env_file="$COMPOSE_DIR/.env"
 touch "$env_file"
@@ -93,12 +177,8 @@ else
 fi
 
 cd "$COMPOSE_DIR"
-if ! "$DOCKER" compose pull "$SERVICE"; then
-	status failed "docker compose pull failed"
-	exit 1
-fi
 if ! "$DOCKER" compose up -d "$SERVICE"; then
 	status failed "docker compose up failed"
 	exit 1
 fi
-status done "recreated $SERVICE with $image"
+status done "recreated $SERVICE with $image$note"
