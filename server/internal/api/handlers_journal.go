@@ -150,10 +150,10 @@ func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 	text := entry.Text
 	switch {
 	case utf8.RuneCountInString(text) > maxReviewRunes:
-		writeAIError(w, errTooLong)
+		writeAIError(w, r, errTooLong)
 		return
 	case strings.TrimSpace(text) == "":
-		writeAIError(w, errEmptyEntry)
+		writeAIError(w, r, errEmptyEntry)
 		return
 	}
 
@@ -167,7 +167,7 @@ func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 		return ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}, err
 	})
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	anns, drop := journal.ResolveAnnotations(text, t.language, reply.Annotations)
@@ -222,7 +222,7 @@ func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Reque
 		return ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}, err
 	})
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	doc := journal.Suggestions{

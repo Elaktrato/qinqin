@@ -29,7 +29,7 @@ func (s *studyAPI) handleListBookmarks(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := s.library().ListBookmarks(r.Context(), u.ID, id)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -55,7 +55,7 @@ func (s *studyAPI) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
 	}
 	m, created, err := s.library().AddBookmark(r.Context(), u.ID, id, in.Position, in.Label)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	status := http.StatusOK
@@ -89,7 +89,7 @@ func (s *studyAPI) handleRenameBookmark(w http.ResponseWriter, r *http.Request) 
 	}
 	m, err := s.library().RenameBookmark(r.Context(), u.ID, id, bid, *in.Label)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, m)
@@ -107,7 +107,7 @@ func (s *studyAPI) handleDeleteBookmark(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	if err := s.library().DeleteBookmark(r.Context(), u.ID, id, bid); err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

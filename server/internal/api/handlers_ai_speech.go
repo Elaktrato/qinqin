@@ -58,16 +58,16 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.aiUsable(); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	spec, err := s.ai.Lookup(r.Context(), *in.Provider)
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if spec.Speech == nil {
-		writeAIError(w, ai.ErrNoSpeech)
+		writeAIError(w, r, ai.ErrNoSpeech)
 		return
 	}
 	model, voice := in.Model, in.Voice
@@ -93,18 +93,18 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 	}
 	release, err := s.ai.Limiter.AcquireSpeech(r.Context(), u.ID)
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	defer release()
 	// Only a call that may run decrypts the key.
 	if err := s.permissionError(r.Context(), u.ID, permissions.AIOwnKey); err != nil { // #319, as runAI
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	speaker, spec, creds, err := s.ai.SpeakerFor(r.Context(), u.ID, spec.ID)
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	creds.Model = model
@@ -118,7 +118,7 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		// Never err.Error(): provider errors can carry request details.
 		log.Printf("ai speak failed: provider=%s code=%q", spec.ID, ai.Code(err))
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	clip := aispeech.Clip{Key: key, Provider: spec.ID, Model: model, Voice: voice, Lang: lang, MediaType: reply.MediaType, Ext: reply.Ext}

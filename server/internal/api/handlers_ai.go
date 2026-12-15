@@ -77,7 +77,7 @@ var aiMessages = map[string]string{
 
 // writeAIError is the single mapping from AI errors to HTTP. It never
 // answers 401: the web client logs the user out on any 401.
-func writeAIError(w http.ResponseWriter, err error) {
+func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	var ae *apiError
 	var rl *ai.RateLimitedError
 	var busy *ai.BusyError
@@ -97,7 +97,7 @@ func writeAIError(w http.ResponseWriter, err error) {
 		code = ai.Code(err)
 	}
 	if code == "" {
-		writeError(w, http.StatusInternalServerError, "internal", "Internal server error.")
+		writeInternal(w, r, err)
 		return
 	}
 	status := http.StatusUnprocessableEntity
@@ -232,12 +232,12 @@ func (s *studyAPI) handleAIProviders(w http.ResponseWriter, r *http.Request) {
 // the AI error when it is unknown or turned off.
 func (s *server) aiProvider(w http.ResponseWriter, r *http.Request) (ai.ProviderSpec, bool) {
 	if err := s.aiUsable(); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return ai.ProviderSpec{}, false
 	}
 	spec, err := s.ai.Lookup(r.Context(), r.PathValue("provider"))
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return ai.ProviderSpec{}, false
 	}
 	return spec, true
@@ -296,7 +296,7 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if req.Model != "" && !ai.ValidModelID(req.Model) {
-		writeAIError(w, errInvalidModel)
+		writeAIError(w, r, errInvalidModel)
 		return
 	}
 	ctx := context.WithoutCancel(r.Context())
@@ -310,18 +310,18 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 	if key == "" && (spec.KeyRequired || hasKey) {
 		// Model only.
 		if req.Model == "" {
-			writeAIError(w, errInvalidModel)
+			writeAIError(w, r, errInvalidModel)
 			return
 		}
 		if err := s.ai.Keys.SetModel(ctx, u.ID, spec.ID, req.Model); err != nil {
-			writeAIError(w, err)
+			writeAIError(w, r, err)
 			return
 		}
 		s.writeAIStatus(w, r, u.ID)
 		return
 	}
 	if key != "" && (len(key) < 20 || len(key) > 400 || strings.IndexFunc(key, unicode.IsSpace) >= 0) {
-		writeAIError(w, errInvalidKey)
+		writeAIError(w, r, errInvalidKey)
 		return
 	}
 	model := req.Model
@@ -332,7 +332,7 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if err := s.validateAIKey(ctx, u.ID, spec, key, model); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if err := s.ai.Keys.Put(ctx, u.ID, spec.ID, key, model, ai.PutOptions{AllowEmptyKey: !spec.KeyRequired}); err != nil {
@@ -358,11 +358,11 @@ func (s *studyAPI) handleTestAIKey(w http.ResponseWriter, r *http.Request) {
 	ctx := context.WithoutCancel(r.Context())
 	creds, err := s.ai.Keys.Credentials(ctx, u.ID, spec.ID)
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if err := s.validateAIKey(ctx, u.ID, spec, creds.APIKey, creds.Model); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	s.writeAIStatus(w, r, u.ID)
@@ -382,16 +382,16 @@ func (s *studyAPI) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.aiUsable(); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	spec, err := s.ai.Lookup(r.Context(), req.Provider)
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if err := s.ai.Selection.SetActive(context.WithoutCancel(r.Context()), u.ID, spec.ID); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	s.writeAIStatus(w, r, u.ID)

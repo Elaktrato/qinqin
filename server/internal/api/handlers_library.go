@@ -22,7 +22,7 @@ func (s *server) library() library.Store {
 
 // libraryError maps a store error to a response; internal errors never
 // leak details.
-func libraryError(w http.ResponseWriter, err error) {
+func libraryError(w http.ResponseWriter, r *http.Request, err error) {
 	var mismatch *library.LanguageMismatchError
 	switch {
 	case errors.Is(err, library.ErrNotFound):
@@ -43,7 +43,7 @@ func libraryError(w http.ResponseWriter, err error) {
 	case errors.Is(err, library.ErrTooMany):
 		writeError(w, http.StatusConflict, "bookmark_limit", "This book already has 200 bookmarks.")
 	default:
-		writeError(w, http.StatusInternalServerError, "internal", "Internal server error.")
+		writeInternal(w, r, err)
 	}
 }
 
@@ -100,7 +100,7 @@ func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 	store := s.library()
 	// Unknown or foreign workspaces are refused before the epub is parsed.
 	if _, err := store.WorkspaceLanguage(r.Context(), u.ID, workspaceID); err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	data := up.Data
@@ -157,7 +157,7 @@ func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		SourceID:    hex.EncodeToString(sum[:]),
 	}, chapters)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, book)
@@ -177,14 +177,14 @@ func (s *studyAPI) handleListBooks(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if _, err := store.WorkspaceLanguage(r.Context(), u.ID, id); err != nil {
-			libraryError(w, err)
+			libraryError(w, r, err)
 			return
 		}
 		workspaceID = id
 	}
 	books, err := store.List(r.Context(), u.ID, workspaceID)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	if books == nil {
@@ -202,7 +202,7 @@ func (s *studyAPI) handleGetBook(w http.ResponseWriter, r *http.Request) {
 	}
 	book, err := s.library().Get(r.Context(), u.ID, id)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, book)
@@ -222,7 +222,7 @@ func (s *studyAPI) handleGetChapter(w http.ResponseWriter, r *http.Request) {
 	}
 	ch, err := s.library().Chapter(r.Context(), u.ID, id, n)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, ch)
@@ -244,7 +244,7 @@ func (s *studyAPI) handleSetBookPosition(w http.ResponseWriter, r *http.Request)
 	}
 	// The store refuses a position over the cap (413).
 	if err := s.library().SetPosition(r.Context(), u.ID, id, in.Position); err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -258,7 +258,7 @@ func (s *studyAPI) handleDeleteBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.library().Delete(r.Context(), u.ID, id); err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	s.pruneCopies(r.Context(), id) // #322: the members' copies of a shared book go with it

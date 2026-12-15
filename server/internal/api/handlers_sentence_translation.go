@@ -115,7 +115,7 @@ func (s *dictAPI) handleAITranslateSentence(w http.ResponseWriter, r *http.Reque
 	case errors.Is(err, errNoProviderCall):
 		answerExamplesError(w, r, err)
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case errors.Is(storeErr, sentences.ErrSentenceNotFound):
 		// Deleted while the call ran: the translation has nowhere to go.
 		answerExamplesError(w, r, storeErr)

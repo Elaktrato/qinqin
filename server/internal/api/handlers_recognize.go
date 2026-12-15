@@ -129,7 +129,7 @@ func normalizeForRead(w http.ResponseWriter, r *http.Request, data []byte) ([]by
 func (s *studyAPI) recognizeAI(w http.ResponseWriter, r *http.Request, userID int64, lang string, data []byte) {
 	// A model that cannot see photos is refused before any decode or call.
 	if spec, model, err := s.ai.ActiveSpec(r.Context(), userID); err == nil && !spec.VisionFor(model) {
-		writeAIError(w, errNoVision(model, spec.Name))
+		writeAIError(w, r, errNoVision(model, spec.Name))
 		return
 	}
 	jpegData, ok := normalizeForRead(w, r, data)
@@ -143,7 +143,7 @@ func (s *studyAPI) recognizeAI(w http.ResponseWriter, r *http.Request, userID in
 		return ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}, err
 	})
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	writeRecognized(w, recognize.Answer{Result: recognize.Clean(reply.Text), Engine: recognize.EngineAI, Model: reply.Model, Unreadable: reply.Unreadable})

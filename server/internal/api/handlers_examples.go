@@ -180,7 +180,7 @@ func (s *dictAPI) handleGenerateExamples(w http.ResponseWriter, r *http.Request)
 		// The cause is wrapped beside errNoProviderCall; the mapper matches it with errors.Is.
 		answerExamplesError(w, r, err)
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case storeErr != nil:
 		writeInternal(w, r, storeErr)
 	default:

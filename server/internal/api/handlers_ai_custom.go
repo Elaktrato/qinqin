@@ -29,7 +29,7 @@ func (s *server) requireCustomAdmin(w http.ResponseWriter, r *http.Request) (*au
 		return nil, false
 	}
 	if !p.User.Admin {
-		writeAIError(w, errForbidden)
+		writeAIError(w, r, errForbidden)
 		return nil, false
 	}
 	return p, true
@@ -37,9 +37,9 @@ func (s *server) requireCustomAdmin(w http.ResponseWriter, r *http.Request) (*au
 
 // customEndpointsOn answers 409 provider_disabled when the operator turned
 // custom endpoints off; false means it wrote that.
-func (s *server) customEndpointsOn(w http.ResponseWriter) bool {
+func (s *server) customEndpointsOn(w http.ResponseWriter, r *http.Request) bool {
 	if s.ai == nil || s.ai.Registry == nil || s.ai.Registry.Custom == nil || !s.ai.CustomEnabled() {
-		writeAIError(w, ai.ErrProviderDisabled)
+		writeAIError(w, r, ai.ErrProviderDisabled)
 		return false
 	}
 	return true
@@ -47,14 +47,14 @@ func (s *server) customEndpointsOn(w http.ResponseWriter) bool {
 
 // writeCustomError maps the store's refusals; a blocked URL says which rule
 // refused it, without echoing the URL.
-func writeCustomError(w http.ResponseWriter, err error) {
+func writeCustomError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, ai.ErrEndpointBlocked):
-		writeAIError(w, &apiError{"endpoint_blocked", blockedMessage(err)})
+		writeAIError(w, r, &apiError{"endpoint_blocked", blockedMessage(err)})
 	case errors.Is(err, ai.ErrInvalidEndpoint):
-		writeAIError(w, errInvalidEndpoint(strings.TrimPrefix(err.Error(), "ai: invalid custom endpoint: ")))
+		writeAIError(w, r, errInvalidEndpoint(strings.TrimPrefix(err.Error(), "ai: invalid custom endpoint: ")))
 	default:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	}
 }
 
@@ -84,7 +84,7 @@ func privateOrNever(raw string, err error) error {
 
 // handleCreateCustomProvider serves POST /api/ai/custom-providers.
 func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Request) {
-	if !s.customEndpointsOn(w) {
+	if !s.customEndpointsOn(w, r) {
 		return
 	}
 	u := userOf(r)
@@ -106,11 +106,11 @@ func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Req
 	if err != nil {
 		if errors.Is(err, ai.ErrEndpointBlocked) {
 			if perr := privateOrNever(req.BaseURL, err); perr != err {
-				writeAIError(w, perr)
+				writeAIError(w, r, perr)
 				return
 			}
 		}
-		writeCustomError(w, err)
+		writeCustomError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, sp)
@@ -119,7 +119,7 @@ func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Req
 // handlePatchCustomProvider serves PATCH /api/ai/custom-providers/{id}: the
 // default model, vision flag, structured mode and token cap only.
 func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Request) {
-	if !s.customEndpointsOn(w) {
+	if !s.customEndpointsOn(w, r) {
 		return
 	}
 	// Ruling (#411): an unknown member is not the generic 400 here but the
@@ -133,7 +133,7 @@ func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Requ
 		switch f {
 		case "defaultModel", "vision", "structured", "maxOutputTokens":
 		default:
-			writeAIError(w, errInvalidEndpoint("Only the default model, photo reading, structured mode and token limit can be changed. Delete and re-add the endpoint to change anything else."))
+			writeAIError(w, r, errInvalidEndpoint("Only the default model, photo reading, structured mode and token limit can be changed. Delete and re-add the endpoint to change anything else."))
 			return
 		}
 	}
@@ -153,7 +153,7 @@ func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Requ
 		DefaultModel: req.DefaultModel, Vision: req.Vision, Structured: req.Structured, MaxOutputTokens: req.MaxOutputTokens,
 		ClearMaxOutputTokens: clear})
 	if err != nil {
-		writeCustomError(w, err)
+		writeCustomError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, sp)
@@ -164,7 +164,7 @@ func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Requ
 // The acting administrator re-authenticates; audited ai_endpoint_removed with
 // the endpoint's server-made id (#367).
 func (s *studyAPI) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Request) {
-	if !s.customEndpointsOn(w) {
+	if !s.customEndpointsOn(w, r) {
 		return
 	}
 	u := userOf(r)
@@ -175,7 +175,7 @@ func (s *studyAPI) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Req
 	ctx := context.WithoutCancel(r.Context())
 	err := ai.DeleteCustomProvider(ctx, s.db, id)
 	if errors.Is(err, ai.ErrUnknownProvider) {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if err != nil {

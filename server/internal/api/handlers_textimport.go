@@ -93,7 +93,7 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 	// or fetched.
 	wsLang, err := store.WorkspaceLanguage(r.Context(), u.ID, workspaceID)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	in := textimport.Input{
@@ -192,7 +192,7 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		Video:       res.Video,
 	}, res.Chapters)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, book)

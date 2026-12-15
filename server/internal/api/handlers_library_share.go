@@ -66,7 +66,7 @@ func libraryShareFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, libraryshare.ErrInput):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", err.Error())
 	case errors.Is(err, library.ErrWorkspaceNotFound), errors.As(err, &mismatch):
-		libraryError(w, err)
+		libraryError(w, r, err)
 	default:
 		writeInternal(w, r, err)
 	}

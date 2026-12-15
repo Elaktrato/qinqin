@@ -119,9 +119,9 @@ func (s *studyAPI) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Requ
 	})
 	switch {
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case empty != nil:
-		writeAIError(w, empty)
+		writeAIError(w, r, empty)
 	case storeErr != nil:
 		writeInternal(w, r, storeErr)
 	default:
@@ -214,10 +214,10 @@ func (s *studyAPI) handleCreateExercise(w http.ResponseWriter, r *http.Request) 
 	var inv *journal.InvalidError
 	switch err := journal.CheckAnswer(in.Answer); {
 	case errors.Is(err, journal.ErrEmptyAnswer):
-		writeAIError(w, errEmptyAnswer)
+		writeAIError(w, r, errEmptyAnswer)
 		return
 	case errors.Is(err, journal.ErrAnswerTooLong):
-		writeAIError(w, errAnswerTooLong)
+		writeAIError(w, r, errAnswerTooLong)
 		return
 	case errors.As(err, &inv):
 		writeError(w, http.StatusBadRequest, "bad_request", inv.Msg)
@@ -280,9 +280,9 @@ func (s *studyAPI) handleCreateExercise(w http.ResponseWriter, r *http.Request) 
 		}
 		writeJSON(w, http.StatusOK, stored)
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case replyErr != nil:
-		writeAIError(w, replyErr)
+		writeAIError(w, r, replyErr)
 	case storeErr != nil:
 		writeInternal(w, r, storeErr)
 	default:

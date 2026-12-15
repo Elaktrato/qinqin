@@ -182,3 +182,26 @@ func TestWriteInternalLogsPatternNotPath(t *testing.T) {
 		t.Errorf("client gone: status %d body %q log %q, want 499, no body, no log", w.Code, w.Body.String(), logs.String())
 	}
 }
+
+// The library, AI and journal photo mappers answer an unexpected error
+// through writeInternal, so each one leaves a log line with the route.
+func TestMapperDefaultsLogTheCause(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	for name, write := range map[string]func(http.ResponseWriter, *http.Request, error){
+		"library": libraryError, "ai": writeAIError, "photo": photoNotFound,
+	} {
+		logs.Reset()
+		r := httptest.NewRequest(http.MethodPost, "/api/x/1", nil)
+		r.Pattern = "POST /api/x/{id}"
+		w := httptest.NewRecorder()
+		write(w, r, errors.New("disk full"))
+		if w.Code != http.StatusInternalServerError {
+			t.Errorf("%s: status %d, want 500", name, w.Code)
+		}
+		if !strings.Contains(logs.String(), `api: internal error on POST "POST /api/x/{id}": disk full`) {
+			t.Errorf("%s: log %q, want the route and the cause", name, logs.String())
+		}
+	}
+}
