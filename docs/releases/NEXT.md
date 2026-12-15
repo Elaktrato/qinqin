@@ -12,6 +12,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A restored server no longer takes over the old server's off-site backups (#579).** A server backup now turns
+  scheduled off-site backups off in its copy of the database, so a restore on a second machine does not write to the
+  same storage and delete the old server's backups. Server admin → Backups says so; turn the schedule on again there
+  when the restored server replaces the old one.
+- **`QINQIN_PUBLIC_URL` is the public address for everything (#578).** Links in mails and push reminders, and the
+  Health page's public URL check, now use `QINQIN_PUBLIC_URL` when it is set, as passkeys already did; the public URL
+  of the email settings is the fallback. A fresh server with `QINQIN_SECRET`, `QINQIN_PUBLIC_URL` and a first backup
+  now shows a green Health page.
 - **Check my understanding (#235).** With your own AI key, the end of a chapter in the reader offers up to five
   questions about it at your level, in the text's language with English on tap. Multiple choice is graded on the
   spot; a short answer gets a short, kind explanation from the AI with the sentence that answers it. Only the

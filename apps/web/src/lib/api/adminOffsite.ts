@@ -60,6 +60,8 @@ export interface OffsiteAnswer {
 		lastFailure: OffsiteRun | null;
 		lastRestoreTest: OffsiteRun | null;
 		nextRunAt: string | null;
+		/** A restore turned the schedule off (#579); absent before contract 180. */
+		pausedByRestore?: boolean;
 	};
 	runs: OffsiteRun[];
 }
@@ -130,6 +132,7 @@ export function parseOffsite(raw: unknown): OffsiteAnswer | null {
 	if (runs.some((r) => r === null)) return null;
 	const recs = [st.running, st.lastSuccess, st.lastFailure, st.lastRestoreTest].map(optRun);
 	if (recs.some((r) => r === undefined) || !(st.nextRunAt === null || str(st.nextRunAt))) return null;
+	if (!(st.pausedByRestore === undefined || typeof st.pausedByRestore === 'boolean')) return null;
 	return raw as unknown as OffsiteAnswer;
 }
 

@@ -427,6 +427,40 @@ func TestEveryFingerprintColumnIsChecked(t *testing.T) {
 	}
 }
 
+// TestPublicURLFromEnvironment (#578): QINQIN_PUBLIC_URL alone clears the
+// check on a server without mail, wins over the email settings' address, and
+// a mismatch with it names the variable as the fix.
+func TestPublicURLFromEnvironment(t *testing.T) {
+	in := newInstance(t)
+	in.env["QINQIN_PUBLIC_URL"] = "http://localhost:8080/"
+	r := in.run()
+	expect(t, r, doctor.CheckMail, "notConfigured:ok")
+	expect(t, r, doctor.CheckPublicURL, "ok:ok")
+	if f := find(r, doctor.CheckPublicURL); f.Params["configured"] != "http://localhost:8080" {
+		t.Errorf("configured = %v, want the normalised QINQIN_PUBLIC_URL", f.Params["configured"])
+	}
+
+	in.exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
+		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', ?)`, stamp)
+	in.req = &doctor.RequestView{Origin: "https://qq.example.org", Forwarded: true, PeerTrusted: true}
+	r = in.run()
+	expect(t, r, doctor.CheckPublicURL, "mismatch:warning")
+	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Docs != doctor.PublicURLDocs {
+		t.Errorf("fix = %+v, want the QINQIN_PUBLIC_URL wiki page", f.Fix)
+	}
+	in.req = &doctor.RequestView{Origin: "http://localhost:8080"}
+	expect(t, in.run(), doctor.CheckPublicURL, "ok:ok")
+
+	// Without the variable the email settings' address is used, and a
+	// mismatch points to the email settings.
+	delete(in.env, "QINQIN_PUBLIC_URL")
+	r = in.run()
+	expect(t, r, doctor.CheckPublicURL, "mismatch:warning")
+	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Settings != "email" || f.Fix.Docs != "" {
+		t.Errorf("fix = %+v, want the email settings", f.Fix)
+	}
+}
+
 func TestMailPublicURLAndProxy(t *testing.T) {
 	in := newInstance(t)
 	r := in.run()
@@ -524,3 +558,13 @@ func TestManyFindingsAreCapped(t *testing.T) {
 }
 
 func fingerprintOf(raw []byte) string { return secretbox.NewSealer(raw).Fingerprint() }
+
+// find is the first finding of a check.
+func find(r *doctor.Report, check string) doctor.Finding {
+	for _, f := range r.Findings {
+		if f.Check == check {
+			return f
+		}
+	}
+	return doctor.Finding{}
+}

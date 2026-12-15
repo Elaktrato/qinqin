@@ -176,10 +176,14 @@ function runError(code: string): string {
 	return Object.hasOwn(RUN_ERROR_TEXT, code) ? RUN_ERROR_TEXT[code] : code;
 }
 
-/** The status sentences: a running job, the last success, a newer failure, the last restore test, the next run. */
+/**
+ * The status sentences: a schedule paused by a restore, a running job, the last success, a newer failure, the last
+ * restore test, the next run.
+ */
 export function statusLines(a: OffsiteAnswer): string[] {
 	const out: string[] = [];
 	const st = a.status;
+	if (st.pausedByRestore === true) out.push(t('admin.offsite.status.pausedByRestore'));
 	if (st.running) {
 		const key =
 			st.running.kind === 'backup' ? 'admin.offsite.status.runningBackup' : 'admin.offsite.status.runningTest';

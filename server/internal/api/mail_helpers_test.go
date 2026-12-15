@@ -58,7 +58,8 @@ type mailOpts struct {
 	smtp       mailtest.Options
 	noSecret   bool
 	authPolicy *api.AuthPolicy
-	configure  bool // save settings through the admin route
+	configure  bool   // save settings through the admin route
+	address    string // QINQIN_PUBLIC_URL (mail.Service.Address)
 	apiOpts    []api.Option
 	// apiOptsDB adds options that need the database (an AI service).
 	apiOptsDB func(*sql.DB) []api.Option
@@ -82,7 +83,7 @@ func newMailEnv(t *testing.T, o mailOpts) *mailEnv {
 		store.Current = testSealer()
 		state = secretbox.SecretOK
 	}
-	svc := &mail.Service{Store: store, Secret: state, Policy: policy, RootCAs: fake.RootCAs(), Timeout: 5 * time.Second}
+	svc := &mail.Service{Store: store, Secret: state, Policy: policy, RootCAs: fake.RootCAs(), Timeout: 5 * time.Second, Address: o.address}
 	workerCtx, stopWorker := context.WithCancel(context.Background())
 	workerDone := make(chan struct{})
 	go func() { defer close(workerDone); svc.Run(workerCtx) }()

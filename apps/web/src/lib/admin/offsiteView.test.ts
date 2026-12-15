@@ -128,6 +128,23 @@ describe('the status', () => {
 		expect(statusLines(off)).toContain('Scheduled backups are off.');
 	});
 
+	it('leads with a schedule a restore paused (#579)', () => {
+		expect(statusLines(answer).some((l) => l.includes('restored from a server backup'))).toBe(false);
+		const paused: OffsiteAnswer = {
+			...answer,
+			status: { ...answer.status, pausedByRestore: true, nextRunAt: null }
+		};
+		expect(statusLines(paused)[0]).toContain('restored from a server backup');
+		const { pausedByRestore: _, ...older } = answer.status; // a server before contract 180
+		expect(statusLines({ ...answer, status: older }).some((l) => l.includes('restored from a server backup'))).toBe(
+			false
+		);
+		expect(parseOffsite({ ...fixture.answer, status: older })).not.toBeNull();
+		expect(
+			parseOffsite({ ...fixture.answer, status: { ...fixture.answer.status, pausedByRestore: 'yes' } })
+		).toBeNull();
+	});
+
 	it('words a run', () => {
 		const run = answer.runs[2] as OffsiteRun;
 		const line = runLine(run);

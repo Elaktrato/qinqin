@@ -90,6 +90,7 @@ func (s *Service) SendInactivity(ctx context.Context, kind Kind, userID int64, t
 	if err != nil || cfg == nil {
 		return ErrNotConfigured
 	}
+	cfg = s.withAddress(cfg)
 	if !s.underCap(kind) {
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", kind, userID)
 		return ErrCapped

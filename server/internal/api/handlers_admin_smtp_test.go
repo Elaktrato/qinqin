@@ -230,6 +230,19 @@ func TestSMTPTestMailSendsExactlyOne(t *testing.T) {
 	}
 }
 
+// TestSMTPTestMailNamesTheSiteOfThePublicURL (#578): with QINQIN_PUBLIC_URL
+// set, the test mail names its host, as every other mail does.
+func TestSMTPTestMailNamesTheSiteOfThePublicURL(t *testing.T) {
+	e := newMailEnv(t, mailOpts{configure: true, address: "https://qq.example.net"})
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/settings/smtp/test", e.owner, map[string]any{"to": "bob@example.com"}); r.StatusCode != 200 {
+		t.Fatalf("test = %d", r.StatusCode)
+	}
+	m := e.smtp.Messages()
+	if len(m) != 1 || !strings.Contains(m[0].Data, "qq.example.net") || strings.Contains(m[0].Data, "words.example.org") {
+		t.Fatalf("messages = %+v", m)
+	}
+}
+
 func TestSMTPTestFailureCategoriesAndSecrecy(t *testing.T) {
 	e := newMailEnv(t, mailOpts{smtp: smtpWith(func(o *mailOptsAlias) { o.RejectRcpt = true; o.GreetingText = "internal-banner.corp" })})
 	e.configure(t)

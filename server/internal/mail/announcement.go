@@ -20,6 +20,7 @@ func (s *Service) SendAnnouncement(ctx context.Context, userID int64, to, link s
 	if err != nil || cfg == nil {
 		return ErrNotConfigured
 	}
+	cfg = s.withAddress(cfg)
 	if !s.underCap(KindAnnouncement) {
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", KindAnnouncement, userID)
 		return ErrCapped
