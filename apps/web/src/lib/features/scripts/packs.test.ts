@@ -94,16 +94,31 @@ describe('the script data', () => {
 		expect(systemsFor([])).toEqual([]);
 	});
 
-	it('has the 37 bopomofo symbols: 21 initials, 3 medials, 13 finals, each with its key and pinyin', () => {
+	it('has the 37 bopomofo symbols (21 initials, 3 medials, 13 finals) and 4 tone marks, each with its key', () => {
 		const b = systemById('bopomofo')!;
 		expect(b.language).toBe('zh');
+		expect(b.voice).toBe('zh-TW');
 		const count = (g: string) => b.items.filter((i) => i.group === g).length;
-		expect([count('initial'), count('medial'), count('final')]).toEqual([21, 3, 13]);
+		expect([count('initial'), count('medial'), count('final'), count('tone')]).toEqual([21, 3, 13, 4]);
 		expect(b.items.map((i) => i.glyph).join('')).toBe(
-			'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'
+			'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦˊˇˋ˙'
 		);
-		expect(new Set(b.items.map((i) => i.key)).size).toBe(37);
+		expect(new Set(b.items.map((i) => i.key)).size).toBe(41);
+		// The Dai-Chien tone keys (#569); the 1st tone has no mark and is typed with Space (the keyboard note).
+		expect(b.items.filter((i) => i.group === 'tone').map((i) => `${i.glyph}${i.key}`)).toEqual([
+			'ˊ6',
+			'ˇ3',
+			'ˋ4',
+			'˙7'
+		]);
 		expect(b.items.find((i) => i.glyph === 'ㄩ')?.sounds).toEqual(['ü', 'v', 'yu']);
+	});
+
+	it('speaks every other system in its own language (#568)', () => {
+		for (const id of ['hiragana', 'katakana', 'hangul', 'cyrillic']) {
+			const s = systemById(id)!;
+			expect(s.voice).toBe(s.language);
+		}
 	});
 
 	it('gives the voice the characters a bopomofo word spells, and other words as written', () => {

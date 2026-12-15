@@ -56,6 +56,8 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	provider_has_links: 'apiError.providerHasLinks',
 	smtp_test_failed: 'apiError.smtpTestFailed',
 	code_invalid: 'apiError.codeInvalid',
+	code_required: 'apiError.codeRequired',
+	no_email_step: 'apiError.noEmailStep',
 	challenge_expired: 'apiError.challengeExpired',
 	nothing_to_verify: 'apiError.nothingToVerify',
 	setup_expired: 'apiError.setupExpired',

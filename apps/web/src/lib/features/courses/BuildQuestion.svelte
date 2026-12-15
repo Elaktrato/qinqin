@@ -10,6 +10,7 @@
 	import { Button } from '#lib/ui/index.ts';
 	import { scriptVariant, type Convert } from './courseScript';
 	import { BUILD_JOIN, type Question } from './flow';
+	import { pinyinOf, taiwanFirst } from './taiwan';
 	import { readingTag } from './uiText';
 
 	let {
@@ -35,7 +36,11 @@
 	let placed = $state<number[]>([]);
 	const answered = $derived(chosen !== null);
 	const right = $derived(chosen === question.answer);
-	const reading = $derived(answered ? roman.text(question.readings?.reading ?? '', language) : '');
+	// A Taiwan learner sees the sentence's Taiwan reading (#567).
+	const taiwan = $derived(taiwanFirst(language, scriptVariant(convert), roman.prefs));
+	const reading = $derived(
+		answered && question.readings ? roman.text(pinyinOf(question.readings, taiwan), language) : ''
+	);
 	const bopomofo = $derived(answered ? roman.text(question.readings?.bopomofo ?? '', language) : '');
 
 	let pool = $state<HTMLElement | null>(null);

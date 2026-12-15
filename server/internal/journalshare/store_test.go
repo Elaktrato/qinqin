@@ -39,6 +39,13 @@ func newWorld(t *testing.T) *world {
 	w.root = dbtest.User(t, db, "root")
 	w.ann, w.ben, w.cat = dbtest.User(t, db, "ann"), dbtest.User(t, db, "ben"), dbtest.User(t, db, "cat")
 	w.ws = dbtest.Workspace(t, db, w.ann, "de")
+	// The contract's chosen people are the author's friends (the API checks it; a share reaches them only while
+	// they still are, liveTargetSQL).
+	for _, u := range []int64{w.root, w.ben, w.cat} {
+		if _, err := db.Exec(`INSERT INTO friends (user_id, target_id, created_at) VALUES (?, ?, 't'), (?, ?, 't')`, w.ann, u, u, w.ann); err != nil {
+			t.Fatal(err)
+		}
+	}
 	if _, err := journal.PutEntry(ctx, db, w.ann, w.ws, journal.Entry{ID: "e1", Date: "2026-12-01", Title: "Kino", Text: text, Source: "typed"}); err != nil {
 		t.Fatal(err)
 	}

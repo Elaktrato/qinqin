@@ -140,7 +140,7 @@ The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqi
 ## Checklist after deploying
 
 - `curl http://<host>:<port>/healthz` answers `ok`; Portainer shows the container `healthy` (the compose healthcheck runs `wget` against `/healthz` every 30 s, with a 600 s start period that covers the first start's auto-seed).
-- Sign in as the admin from step 4.
+- Sign in as the bootstrap administrator ([above](#the-bootstrap-administrator)) and choose your own password.
 - Search `好`: results appear (the first-start seed ran).
 - Create a deck and a flashcard.
 - If you set `QINQIN_SECRET`, the container log shows `AI: QINQIN_SECRET ok`. With `QINQIN_AI_PROVIDER` unset, Settings → AI lists the providers and shows a key as storable; saving a key makes it the active provider, and a journal review works.

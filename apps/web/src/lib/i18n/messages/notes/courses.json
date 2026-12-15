@@ -25,6 +25,7 @@
 	"courses.choose.script.traditional": "Option: traditional Chinese characters. Keep the Chinese in brackets.",
 	"courses.choose.script.traditionalNote": "Where traditional characters are used.",
 	"courses.lesson.build": "Roadmap label of a lesson of sentences to build from word tiles (Chinese start section).",
+	"courses.page.checksSkipped": "Shown at the end of a lesson's explanation pages when its listening checks are left out because no voice can speak the language; followed by a link to the Sound settings. {n} is the number of checks.",
 	"courses.page.count": "Counter on an explanation page of a lesson.",
 	"courses.page.play": "Button: hear an example sentence of an explanation page.",
 	"courses.placement.startAt": "{section} is a section's title.",

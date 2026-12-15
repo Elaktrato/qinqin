@@ -13,6 +13,7 @@ type applyContract struct {
 	Problems  []string `json:"problems"`
 	Failures  []string `json:"failures"`
 	States    []string `json:"states"`
+	Maint     []string `json:"maintenance"`
 	Pinning   []string `json:"pinning"`
 	Images    []struct {
 		Env, Repo, Tag, Pinning string
@@ -53,6 +54,7 @@ func TestApplyContractMatchesTheServer(t *testing.T) {
 		"states":    {c.States, {AttemptRequested, AttemptSent, AttemptRejected, AttemptCompleted, AttemptOlder, AttemptTimedOut}},
 		"pinning":   {c.Pinning, {PinUnknown, PinMoving, PinRelease, PinOther}},
 		"agent":     {c.AgentStates, {AgentRunning, AgentDone, AgentFailed}},
+		"maint":     {c.Maint, {MaintUntouched, MaintOn, MaintEnded, MaintHeld}},
 	} {
 		if !slices.Equal(pair[0], pair[1]) {
 			t.Errorf("%s: contract %v, server %v", name, pair[0], pair[1])

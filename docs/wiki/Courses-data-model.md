@@ -17,7 +17,9 @@ Japanese courses (#223, `plugins/data/zh-course`, `plugins/data/ja-course`). The
    pack), placed into units by theme first, then by frequency, each unit getting a fair share, and never before the
    unit that introduces their characters. Each unit gets its lessons: its notes (`note-<id>`, before the script
    lesson or right after it), script, word lessons of at most 7 words, grammar, sentences to build (`build`),
-   practice, listening or speaking (only with words), reading. Each example's bopomofo is worked out from its pinyin. A unit with nothing to do (no lesson, no
+   practice, listening or speaking (only with words), reading. Each example's bopomofo is worked out from its pinyin,
+   or from its Taiwan reading (`taiwan`) when it has one; a word's Taiwan reading comes from the course's `taiwan`
+   table or the dictionary's "Taiwan pr." note, and its bopomofo from that. A unit with nothing to do (no lesson, no
    test) is not served, nor a section left empty. Words the rule cannot place are listed and logged. The result
    is kept in memory until a pack changes and is served at `GET /api/courses/{id}`.
 3. **Progress** is study events of type `course` in the event log, like reviews: a lesson started or finished (with

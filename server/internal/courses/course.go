@@ -8,6 +8,7 @@ import (
 	"io"
 	"regexp"
 	"slices"
+	"strings"
 	"unicode"
 	"unicode/utf8"
 
@@ -37,6 +38,7 @@ const (
 	maxBuild       = 12
 	maxTiles       = 12
 	maxLineBytes   = 400
+	maxTaiwan      = 2000
 	defaultUnit    = 80
 	defaultSection = 75
 )
@@ -67,6 +69,9 @@ type Course struct {
 	Levels      *Levels     `json:"levels,omitempty"`
 	Checkpoints Checkpoints `json:"checkpoints"`
 	Sections    []Section   `json:"sections"`
+	// Taiwan gives a word's Taiwan reading where it differs from the dictionary's mainland one and the dictionary
+	// does not say it (a Chinese course only): dictionary key → pinyin, as "xīng qí".
+	Taiwan map[string]string `json:"taiwan,omitempty"`
 }
 
 // Levels names where the words come from: the levels pack (Scheme, a pack id) and, when it is not installed, the
@@ -143,10 +148,12 @@ type Page struct {
 	AsWritten bool      `json:"asWritten,omitempty"`
 }
 
-// Example is a line in the course's language with its reading and translation.
+// Example is a line in the course's language with its reading and translation. Taiwan is the line's Taiwan
+// reading where it differs from Reading (星期 is xīngqī on the mainland, xīngqí in Taiwan); empty: the same.
 type Example struct {
 	Text        string `json:"text"`
 	Reading     string `json:"reading"`
+	Taiwan      string `json:"taiwan,omitempty"`
 	Translation Title  `json:"translation"`
 }
 
@@ -159,10 +166,11 @@ type Check struct {
 	Wrong  []Title `json:"wrong"`
 }
 
-// BuildItem is a sentence to put together from its tiles, given in the right order.
+// BuildItem is a sentence to put together from its tiles, given in the right order. Taiwan: as an example's.
 type BuildItem struct {
 	Tiles       []string `json:"tiles"`
 	Reading     string   `json:"reading"`
+	Taiwan      string   `json:"taiwan,omitempty"`
 	Translation Title    `json:"translation"`
 }
 
@@ -216,6 +224,9 @@ func (c *Course) check() error {
 		return err
 	}
 	if err := c.Checkpoints.check(); err != nil {
+		return err
+	}
+	if err := c.checkTaiwan(); err != nil {
 		return err
 	}
 	if len(c.Sections) == 0 {
@@ -465,6 +476,9 @@ func (u Unit) checkLessons() error {
 		if err := checkLine(b.Reading, true); err != nil {
 			return fmt.Errorf("sentence %d to build: %w", i+1, err)
 		}
+		if err := checkTaiwanLine(b.Reading, b.Taiwan); err != nil {
+			return fmt.Errorf("sentence %d to build: %w", i+1, err)
+		}
 		if err := b.Translation.check(); err != nil {
 			return fmt.Errorf("sentence %d to build: translation: %w", i+1, err)
 		}
@@ -476,8 +490,11 @@ func (u Unit) checkLessons() error {
 // converts to bopomofo.
 func (u Unit) checkReadings(language string) error {
 	if language != "zh" {
-		// The reading notations and the script choice are Chinese settings; a Japanese course may ask about romaji
-		// (choice reading).
+		// Reading notations, the script choice and Taiwan readings are Chinese settings; a Japanese course may ask
+		// about romaji (choice reading).
+		if u.hasTaiwan() {
+			return errors.New("a Taiwan reading is for a Chinese course only")
+		}
 		if u.For != "" {
 			return fmt.Errorf("for %q is for a Chinese course only", u.For)
 		}
@@ -495,12 +512,72 @@ func (u Unit) checkReadings(language string) error {
 				if bad(e.Reading) {
 					return fmt.Errorf("note %s: the reading %q is not pinyin", n.ID, e.Reading)
 				}
+				if bad(e.Taiwan) {
+					return fmt.Errorf("note %s: the Taiwan reading %q is not pinyin", n.ID, e.Taiwan)
+				}
 			}
 		}
 	}
 	for _, b := range u.Build {
 		if bad(b.Reading) {
 			return fmt.Errorf("the reading %q is not pinyin", b.Reading)
+		}
+		if bad(b.Taiwan) {
+			return fmt.Errorf("the Taiwan reading %q is not pinyin", b.Taiwan)
+		}
+	}
+	return nil
+}
+
+// hasTaiwan reports whether a unit holds a Taiwan reading (a Chinese course's only).
+func (u Unit) hasTaiwan() bool {
+	for _, n := range u.Notes {
+		for _, p := range n.Pages {
+			for _, e := range p.Examples {
+				if e.Taiwan != "" {
+					return true
+				}
+			}
+		}
+	}
+	return slices.ContainsFunc(u.Build, func(b BuildItem) bool { return b.Taiwan != "" })
+}
+
+// checkTaiwanLine: a Taiwan reading goes with a reading, within the line limit, and differs from it.
+func checkTaiwanLine(reading, taiwan string) error {
+	if taiwan == "" {
+		return nil
+	}
+	if reading == "" {
+		return errors.New("a Taiwan reading without a reading")
+	}
+	if err := checkLine(taiwan, false); err != nil {
+		return err
+	}
+	if taiwan == reading {
+		return fmt.Errorf("the Taiwan reading %q is the reading", taiwan)
+	}
+	return nil
+}
+
+// checkTaiwan checks the course's Taiwan word readings: a Chinese course's, at most 2000, each key a word of at most
+// 64 bytes and each reading pinyin that converts to bopomofo.
+func (c *Course) checkTaiwan() error {
+	if len(c.Taiwan) == 0 {
+		return nil
+	}
+	if c.Language != "zh" {
+		return errors.New("taiwan is for a Chinese course only")
+	}
+	if len(c.Taiwan) > maxTaiwan {
+		return fmt.Errorf("taiwan: %d words, at most %d", len(c.Taiwan), maxTaiwan)
+	}
+	for k, v := range c.Taiwan {
+		if k == "" || len(k) > maxIDBytes || !utf8.ValidString(k) || strings.ContainsFunc(k, unicode.IsSpace) {
+			return fmt.Errorf("taiwan: the word %q is empty, long or has a space", k)
+		}
+		if checkLine(v, false) != nil || bopomofoOf(v, c.Language) == "" {
+			return fmt.Errorf("taiwan: the reading %q of %s is not pinyin", v, k)
 		}
 	}
 	return nil
@@ -531,6 +608,9 @@ func (n Note) check() error {
 				return fmt.Errorf("page %d, example %d: %w", i+1, j+1, err)
 			}
 			if err := checkLine(e.Reading, true); err != nil {
+				return fmt.Errorf("page %d, example %d: %w", i+1, j+1, err)
+			}
+			if err := checkTaiwanLine(e.Reading, e.Taiwan); err != nil {
 				return fmt.Errorf("page %d, example %d: %w", i+1, j+1, err)
 			}
 			if err := e.Translation.check(); err != nil {

@@ -94,8 +94,11 @@
 			const body = await passkeySignIn(deps, { conditional: true, signal: autofill.signal });
 			await settled(await app.auth.completeLogin(body));
 		} catch (err) {
-			// Cancelled or aborted: nothing to say; a refusal is said like the button's.
-			if (!(err instanceof PasskeyCancelled) && autofill && !autofill.signal.aborted) {
+			// Cancelled or aborted: nothing to say; a refusal is said like the button's. A browser that announces
+			// conditional UI but has no authenticator for it (NotSupportedError, as headless Chromium) is quiet too:
+			// nobody asked for a passkey, and the button still says what is wrong when they do.
+			const unsupported = err instanceof DOMException && err.name === 'NotSupportedError';
+			if (!(err instanceof PasskeyCancelled) && !unsupported && autofill && !autofill.signal.aborted) {
 				error = authErrorMessage(err, t('auth.signIn.passkeyFailed'));
 			}
 		} finally {

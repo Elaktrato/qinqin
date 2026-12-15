@@ -58,6 +58,41 @@ describe('decodeCourse', () => {
 		expect(decodeCourse(c)).toBeNull();
 	});
 
+	it('reads a missing Taiwan reading or bopomofo as empty (a server before contract 178)', () => {
+		// Case 7 has Taiwan readings on a word, a note example and a build item.
+		const b = structuredClone({ ...META, ...fixture.cases[6]!.expect }) as Record<string, unknown>;
+		const start = sectionsOf(b)[0]!.units as Record<string, unknown>[];
+		const lessons = start[0]!.lessons as Record<string, unknown>[];
+		const example = (lessons[0]!.pages as Record<string, unknown>[])[0]!.examples as Record<string, unknown>[];
+		const item = (lessons[1]!.items as Record<string, unknown>[])[0]!;
+		const word = (
+			(sectionsOf(b)[1]!.units as Record<string, unknown>[])[0]!.words as Record<string, unknown>[]
+		)[0]!;
+		delete example[0]!.taiwan;
+		delete item.taiwan;
+		delete word.taiwan;
+		delete word.bopomofo;
+		const course = decodeCourse(b);
+		expect(course).not.toBeNull();
+		const lessonsOut = course!.sections[0]!.units[0]!.lessons;
+		const pageOut = lessonsOut[0] as unknown as { pages: { examples: { taiwan: string }[] }[] };
+		const buildOut = lessonsOut[1] as unknown as { items: { taiwan: string }[] };
+		expect(pageOut.pages[0]!.examples[0]!.taiwan).toBe('');
+		expect(buildOut.items[0]!.taiwan).toBe('');
+		const wordOut = course!.sections[1]!.units[0]!.words[0]!;
+		expect(wordOut.taiwan).toBe('');
+		expect(wordOut.bopomofo).toBe('');
+	});
+
+	it('refuses a Taiwan reading that is not a string', () => {
+		const b = structuredClone({ ...META, ...fixture.cases[6]!.expect }) as Record<string, unknown>;
+		const word = (
+			(sectionsOf(b)[1]!.units as Record<string, unknown>[])[0]!.words as Record<string, unknown>[]
+		)[0]!;
+		word.taiwan = 7;
+		expect(decodeCourse(b)).toBeNull();
+	});
+
 	it('skips a lesson of a kind it does not know, keeping the rest', () => {
 		const b = good();
 		const lessons = unitsOf(b)[0]!.lessons as Record<string, unknown>[];

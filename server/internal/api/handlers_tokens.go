@@ -115,7 +115,7 @@ func (s *authAPI) handleCreateToken(w http.ResponseWriter, r *http.Request) {
 	// the password must not mint one without the second factor (#325): an
 	// authenticator code, or a recovery code when the second step is a
 	// passkey (#156). A passkey confirmation above stands for both.
-	if !s.ownSecondStep(w, r, p.User.ID, req.Code) {
+	if !s.ownSecondStep(w, r, p.User, req.Code) {
 		return
 	}
 	s.createToken(w, r, p, treq)

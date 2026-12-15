@@ -88,8 +88,8 @@ Let them pass unchanged and do not add a second copy of any of them:
 
 Sign-in and registration are limited per client address, so the server must see the real address. It believes `X-Forwarded-For` only when the TCP peer is a trusted proxy, named by `QINQIN_TRUSTED_PROXIES`:
 
-- **`docker-compose.yml` sets `none` unless you set the variable**: the header is ignored. Right for an install with no reverse proxy.
-- **`private`**: the private networks a Docker or LAN proxy connects from (127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10). This is also what the server trusts when it runs without the compose file and the variable is empty.
+- **The image and `docker-compose.yml` set `none` unless you set the variable**: the header is ignored. Right for an install with no reverse proxy.
+- **`private`**: the private networks a Docker or LAN proxy connects from (127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10). This is also what the server trusts when it runs outside the image (the binary on its own) and the variable is empty.
 - **A comma list** of CIDRs or addresses (your proxy's address, a CDN's ranges in front of it), which may include `private`. A bad value stops the server at startup.
 
 **Behind a reverse proxy, set it**, or every person counts as the proxy's one address and shares one sign-in limit:

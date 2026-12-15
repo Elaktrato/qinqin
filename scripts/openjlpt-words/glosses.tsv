@@ -1,0 +1,108 @@
+# Short meanings of ja-glosses-openjlpt corrected after the review of #383 (2026-12-14, an agent, not yet reviewed by a
+# person): every line whose meanings share no word with the JMdict senses of the word (332) or whose first meaning is
+# not in JMdict's first sense (815), and a random sample of 158 others. Kept: Waller's meanings that are incomplete but
+# not wrong (JMdict is one tap away). Corrected: a meaning of another word or reading (工夫 こうふ for くふう), a false
+# friend (カンニング "cunning"), the wrong voice (混ぜる "to be mixed"), a misleading first meaning (掛ける "to call by
+# phone"), junk (弁償 "next word"). The new meanings follow JMdict (EDRDG, CC BY-SA 4.0).
+# <word>\t<reading>\t<meanings, " | " between them, or "-" to leave the word without a short meaning>\t<why>
+掛ける	かける	to hang | to put on | to sit down | to call (on the phone)	"to call by phone" alone is one use of many
+ご馳走様	ごちそうさま	thank you for the meal	"feast" is not what the phrase says
+では	では	well then | so | in that case	"with that..." is not a meaning
+分かる	わかる	to understand | to be clear | to be known	"to be understood" reads oddly for the everyday verb
+お出でになる	おいでになる	to be (honorific) | to come (honorific) | to go (honorific)	only "to be" was given
+家内	かない	(my) wife | one's family	"housewife" is not what 家内 means
+怪我	けが	injury | wound	a noun, not "to injure"
+届ける	とどける	to deliver | to send | to report (to the authorities)	"to reach" is 届く
+支える	ささえる	to support | to prop up | to sustain	the meanings were those of つかえる
+能	のう	ability | talent | Noh (theatre)	"being skilled in / nicely / properly" is not the noun
+陸	りく	land | shore	"six (used in legal documents)" is 陸 ろく
+佚	いつ	-	the meanings are a list of kanji senses, not a word
+工夫	くふう	device | idea | contriving a way	"labourer / worker" is 工夫 こうふ
+熱中	ねっちゅう	enthusiasm | being absorbed (in) | mania	"nuts!" first
+臭い	くさい	smelly | stinking | suspicious	"odour / smell" is 臭い におい
+ダム	ダム	dam	"dumb" is another English word
+統計	とうけい	statistics	"scattering / dispersion" is not 統計
+隔てる	へだてる	to separate | to partition | to put distance between	"to be shut out" is the wrong voice
+混ぜる	まぜる	to mix | to stir | to blend	"to be mixed" is 混ざる
+あら	あら	oh | ah	a fish name came with the interjection
+霰	あられ	hail (small hailstones) | arare (rice crackers)	"kind of cookie / cartoon character"
+会	え	-	"understanding" is no sense of 会 え (a Buddhist gathering)
+予て	かねて	previously | already | for some time	"simultaneously" is wrong
+カンニング	カンニング	cheating (on an exam)	"cunning" is a false friend
+細やか	こまやか	tender | warm | meticulous | detailed	"friendly" alone misleads
+然も	さも	really (seem) | as if | truly	"with gusto / with satisfaction" is not the adverb
+ソース	ソース	sauce | source	"source" first; the everyday word is sauce
+給う	たまう	to give | to grant | (honorific auxiliary)	"to receive" is the opposite
+努めて	つとめて	as much as possible | to the best of one's ability	not an imperative
+出直し	でなおし	fresh start | starting over | calling again	"adjustment / touch up" is wrong
+と	と	if | when | and | with	the shogi abbreviation came first after "if"
+熱量	ねつりょう	quantity of heat | calories | enthusiasm	"temperature" is wrong
+番目	ばんめ	-th (ordinal suffix: the nth)	"cardinal number suffix" is wrong: it makes ordinals
+閉口	へいこう	being at a loss | being fed up	"shut mouth" is the characters, not the meaning
+没収	ぼっしゅう	confiscation | seizure	"forfeited" misleads
+本格	ほんかく	the real thing | genuine (way of doing something)	"propriety / fundamental rules" is wrong
+ルーズ	ルーズ	careless (esp. about time) | lax | sloppy | loose-fitting	"loose" alone is a false friend
+震わせる	ふるわせる	to make (something) tremble | to shake | to quiver	"to be shaking" is the wrong voice
+導く	みちびく	to guide | to lead | to show the way	"to be guided" is the wrong voice
+放る	ほうる	to throw | to fling | to neglect	"to let go" misleads
+染まる	そまる	to be dyed | to be tainted	"to dye" is 染める
+その他	そのほか	the rest | others | besides	"otherwise" misleads
+出社	しゅっしゃ	going to work | coming to the office	"arrival (in a country...)" is wrong
+日にち	ひにち	date | (number of) days	"every day / daily" is 日々
+受付	うけつけ	reception (desk) | receipt | acceptance	"receipt" first
+厚い	あつい	thick | deep | warm (feelings)	"kind" first
+先	さき	tip | ahead | future | previous	"the future / previous" only
+其れでは	それでは	well then | in that case	"in that situation" misleads
+上手い	うまい	skilful | good at | delicious	"delicious" alone (the teacher sample of #373)
+瓦斯	ガス	gas (fuel) | gas	"petrol" is ガソリン
+倒れる	たおれる	to fall (down) | to collapse | to break down	"to break down" alone
+熱	ねつ	heat | fever | enthusiasm	"fever" alone
+命	いのち	life | lifetime	"command / decree" first is 命 めい
+円	えん	yen | circle	"circle / money" for the currency
+帯	おび	obi (kimono sash) | belt | band	"band (e.g. conduction, valence)" first
+加減	かげん	degree | extent | state (of health) | adjustment	"addition and subtraction" first
+グランド	グランド	sports ground | playing field | grand	"gland" first
+見当	けんとう	estimate | guess | aim | direction	"be found" first
+候補	こうほ	candidate | candidacy	the person first
+少女	しょうじょ	girl | young lady	"daughter / virgin" first
+ダイヤ	ダイヤ	diamond | (train) timetable	"dyer" first
+例え	たとえ	example | simile | metaphor	"example" missing
+束	たば	bundle | bunch	"handbreadth" first
+飛ばす	とばす	to make fly | to skip (over) | to drive fast	"to skip over" alone
+パス	パス	pass (an exam, a ball) | path	"path" first
+まあ	まあ	well | oh (surprise) | fairly	"(female) you might say"
+ロケット	ロケット	rocket | locket	"locket" first
+有無	うむ	existence or nonexistence | yes or no	"flag indicator (comp)"
+お陰様で	おかげさまで	thankfully | thanks to you	"Thanks to god" first
+書留	かきとめ	registered mail	the meanings were those of 書き留め
+火口	かこう	(volcanic) crater	"a burner / origin of a fire" is 火口 ほくち
+カラー	カラー	colour | collar	"collar" first
+削る	けずる	to shave | to sharpen | to cut down (costs) | to delete	"to take a percentage"
+高層	こうそう	high-rise | multistory	"upper" alone
+流石	さすが	as one would expect | indeed	"clever / adept" first
+ずらす	ずらす	to shift | to move | to put off	"to put off / to delay" only
+千切る	ちぎる	to tear to pieces | to pick (fruit)	"to cut up fine" first
+チョーク	チョーク	chalk	"chock" first
+努める	つとめる	to endeavour | to try hard	the meanings were those of 勤める
+発想	はっそう	idea | way of thinking | conception	"expression (music)" first
+嵌める	はめる	to fit (into) | to insert | to put on (a ring, gloves) | to trick	"(colloquial) … to make love"
+ブラシ	ブラシ	brush	"brushy" first
+汚す	よごす	to make dirty | to soil | to stain | to pollute	the meanings of 汚す けがす ("to disgrace") came first
+依る	よる	to be due to | to depend on | to be based on	"to come from"
+ランチ	ランチ	lunch | launch (boat)	"launch" first
+湧く	わく	to well up | to gush out | to spring up	"to boil / to grow hot" is 沸く
+当て	あて	aim | object | expectations | (addressed) to	"addressed to" alone
+いい加減	いいかげん	irresponsible | careless | half-hearted | moderate	"moderate / right" first
+一気	いっき	in one go | at a stretch | drink up! (a party cheer)	the party cheer alone
+気品	きひん	elegance | refinement | grace	"aroma" alone
+首輪	くびわ	(animal) collar | necklace	"necklace / choker" first
+控除	こうじょ	deduction (e.g. of tax)	"subsidy" first
+蕩ける	とろける	to melt | to be enchanted	"to be enchanted with" alone
+倍率	ばいりつ	magnification | (competition) ratio	"diameter" first
+ハンガー	ハンガー	(coat) hanger	"hangar" first
+一息	ひといき	a breath | a pause | a short rest	"puffy" first
+弁償	べんしょう	compensation | reparation	"next word" first
+緩やか	ゆるやか	gentle (slope, curve) | slow | loose | lenient	"lenient" alone
+レバー	レバー	liver | lever	"lever" first
+引き返す	ひきかえす	to turn back | to go back	"to repeat / to send back"
+玉	ぎょく	jade | precious stone | king (shogi)	"king (shogi)" alone

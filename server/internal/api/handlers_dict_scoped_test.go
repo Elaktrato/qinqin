@@ -118,7 +118,11 @@ func TestPersonalDictionaryIsOnlyItsOwners(t *testing.T) {
 
 	// Lookups, search and the entry page: the owner only.
 	if l, s, en := e.sees(t, e.cat, entryID); !l || !s || !en {
-		t.Errorf("cat sees her own: lookup %v search %v entry %v", l, s, en)
+		t.Errorf("cat sees their own: lookup %v search %v entry %v", l, s, en)
+	}
+	// The popup labels its senses as personal (#381).
+	if _, b := e.get(t, "/api/lookup?lang=ja&offset=0&text="+url.QueryEscape("猫又"), e.cat); !strings.Contains(b, `"scope":"personal"`) || strings.Contains(b, `"scope":"server"`) {
+		t.Errorf("lookup labels %s", b)
 	}
 	for name, tok := range map[string]string{"ann": e.ann, "admin": e.admin, "anonymous": ""} {
 		if l, s, en := e.sees(t, tok, entryID); l || s || en {

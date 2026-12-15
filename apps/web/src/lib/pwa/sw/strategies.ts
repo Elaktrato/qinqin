@@ -4,7 +4,7 @@
 
 import { normalizeUrl, type Kind } from './classify';
 import { scrubForCache } from './scrub';
-import { requestCredential } from './partition';
+import { REVOKED_CACHE, requestCredential, revokedKey } from './partition';
 
 export const HANZI_CACHE = 'qinqin-hanzi-v1';
 export const HANZI_CAP = 4000;
@@ -100,6 +100,13 @@ async function networkFirst(
 	return response;
 }
 
+/** revoked: whether the page marked partition `name` as signed out (REVOKED_CACHE). */
+async function revoked(d: Deps, name: string): Promise<boolean> {
+	if (!(await d.caches.keys()).includes(REVOKED_CACHE)) return false;
+	const marks = await d.caches.open(REVOKED_CACHE);
+	return (await marks.match(revokedKey(name))) !== undefined;
+}
+
 function marked(hit: Response): Response {
 	const headers = new Headers(hit.headers);
 	headers.set(OFFLINE_HEADER, '1');
@@ -112,6 +119,8 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 	if (credential === null) return d.fetch(req);
 	const name = await d.digest(credential);
 	const key = new URL(normalizeUrl(req.url), d.origin).href;
+	// A session signed out on this device: open() would re-create its partition.
+	if (await revoked(d, name)) return d.fetch(req);
 	const cache = await d.caches.open(name);
 	return networkFirst(
 		req,
@@ -137,6 +146,11 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 				// The lookup history never reaches Cache Storage (scrub.ts).
 				const body = scrubForCache(new URL(key).pathname, await copy.text());
 				if (body === null) return;
+				// Signed out while this read was answered: drop the partition the read may have re-created.
+				if (await revoked(d, name)) {
+					await d.caches.delete(name);
+					return;
+				}
 				headers.delete('content-length');
 				await cache.put(key, new Response(body, { status: 200, statusText: copy.statusText, headers }));
 			} catch {

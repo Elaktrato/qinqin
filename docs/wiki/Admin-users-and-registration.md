@@ -70,6 +70,12 @@ numbers. Members are told this when they accept an invitation or join with a lin
 `GET /api/admin/user-overview/{id}`, `GET /api/groups/{id}/overview`
 ([docs/contracts/user-overview](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/user-overview)).
 
+Above the list, the **group's dashboard** (#382) shows the group's totals for its group admins: members, group admins
+and open invitations, how many members studied in the last 7 and 30 days, a chart of active members or reviews per
+UTC day (30 or 90 days), open reports about the group's content, dictionary corrections waiting for the group, and the
+size of the group's own dictionaries. Totals only, never a member's own number. So that no total shows one person's days, the daily chart ends yesterday, a past day never changes (someone leaving changes nothing), a member counts only from when they joined, the chart starts on the first day by whose end four members had joined, and a day on which fewer than four studied, or only one to three reviewed, is left blank. API: `GET /api/groups/{id}/dashboard`
+([docs/contracts/dashboard](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/dashboard)).
+
 ## Groups (Admin → Groups)
 
 Groups bring people on one server together: a family, a class, a book club, a team (#313). A person can be in several groups. Later features build on them: permissions per group, defaults for new members, the [user overview](#the-user-overview-admin--overview), classes and sharing.

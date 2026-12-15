@@ -44,7 +44,7 @@ seeds offline (`qinqin seed`):
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
 | **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
-| **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
+| **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,697 JLPT words (99 corrected by qinqin, #383), shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word, each credited with its Tatoeba id; furigana readings from OpenJLPT where it gives them | CC BY-SA 4.0 (OpenJLPT: the choice and the furigana); the sentences CC BY 2.0 FR (Tatoeba) | https://github.com/evanclan/OpenJLPT, https://tatoeba.org |
 | **KanjiVG components** (`kanjivg-components`), derived from KanjiVG r20260714 | The parts each kanji is drawn from (6,312 kanji), for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence | https://kanjivg.tagaini.net |
 | **UniDic accent types** (`unidic-pitch`), extracted from UniDic 2.1.2 | Japanese pitch accents (the downstep of 213,356 written forms and readings) for the entry page and cards | BSD 3-clause (© The UniDic Consortium; UniDic is offered under GPL, LGPL or BSD) | https://clrd.ninjal.ac.jp/unidic/, `scripts/fetch-unidic-pitch.sh` |
@@ -372,6 +372,15 @@ kept outside the repository (the clone commands are in `scripts/prepare-level-pa
 gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674, N4 630, N3 1,659, N2 1,778, N1
 3,070; `data/json/meta.json`), 7,245 of them with examples. Romaji is never read.
 
+OpenJLPT's own corrections of Waller's cards (`sources/corrections/vocab.json` at the pinned commit: 47 entries, 43 fixes of
+a reading, a headword, the meanings or the level, and 4 cards dropped) were checked against qinqin's packs on
+2026-12-14 (#374): OpenJLPT applies them in the vocabulary files qinqin reads, so all 47 already reach
+`jlpt-words`, `ja-glosses-openjlpt` and `ja-sentences-openjlpt` (the greetings at ≈ N5, 賛成 さんせい, 一筋 ひとすじ,
+the meanings of コンセント and 焦げ茶, none of the dropped cards). None is a JMdict error: JMdict has the right reading
+and meanings for every corrected word, so nothing goes to qinqin's correction layer (#333) or upstream to the EDRDG.
+The check found two words OpenJLPT lists under a second reading (汚す けがす, 未だ いまだ) filed under JMdict's first
+reading of the same entry; the short meanings now keep one line per word and reading (below, #383).
+
 - **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`, type `sentences`; bundled): 13,714 of the
   13,718 example sentences OpenJLPT gives the words (up to two each), found by OpenJLPT through Tatoeba's Japanese word index
   (the Tanaka Corpus "B lines"). **Sentences and translations: Tatoeba, CC BY 2.0 FR**, written by Tatoeba's
@@ -392,17 +401,26 @@ gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674,
   (`scripts/openjlpt-words/skip.tsv`, CC BY 4.0, ids and reasons only, `scripts/openjlpt-words/NOTICE`); no text is
   changed.
 - **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`, type `dictionary`, format
-  `glosses-json`; bundled): OpenJLPT's `meanings` of the 7,811 words — **Jonathan Waller's English glosses (CC BY,
+  `glosses-json`; bundled): OpenJLPT's `meanings` of its 7,811 words, one line per word and reading (7,697) — **Jonathan Waller's English glosses (CC BY,
   credit tanos.co.uk**, his statement is quoted under "Level lists"), most important first, which OpenJLPT cleaned up
   and in part repaired from JMdict (EDRDG, CC BY-SA 4.0) — read from OpenJLPT (CC BY-SA 4.0), so the pack is **CC BY-SA
   4.0** (`LICENSE`, OpenJLPT's legal code). Credit: "Short English meanings of JLPT words from Jonathan Waller's JLPT
   Resources (tanos.co.uk), CC BY, as read from OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors,
   CC BY-SA 4.0". Each line is filed under the JMdict word OpenJLPT means, like the sentences, and becomes one sense
-  tagged `short` on it (never a new entry; on a full seed 7,800 lines attach to 7,687 words and 11 find none); the sense display rule shows it first on cards and in the lookup popup with JMdict behind "more", and
+  tagged `short` on it (never a new entry; the 13 words JMdict lacks find none); the sense display rule shows it first on cards and in the lookup popup with JMdict behind "more", and
   the entry page keeps every dictionary in full (`docs/contracts/senses/`). Hiding the dictionary in a workspace's
   settings brings the full popup back. Seeding imports it after the other dictionaries.
 
-Not reviewed by a native speaker for qinqin; OpenJLPT's text is unchanged.
+  The short meanings are tidied for a card (#383): where two OpenJLPT words are filed under one JMdict word and
+  reading (未だ いまだ under 未だ まだ), the easier level's line is kept; Waller's notation ("(abbreviation)", the idiom
+  mark "id", "(neg)") is rewritten; a meaning given twice is kept once; at most five are kept. A review of every line
+  whose meanings share no word with JMdict's senses or whose first meaning is not in JMdict's first sense (1,147
+  lines) and of a random sample of 158 others found about 120 wrong or misleading (another word's or reading's
+  meaning, a false friend, the wrong voice, junk first); 99 carry qinqin's own meanings, following JMdict, and 2 are
+  left out (`scripts/openjlpt-words/glosses.tsv`, CC BY-SA 4.0 with the pack). In the random sample 2 of 158 were
+  weak, so the short meanings stay folded in front of JMdict on cards.
+
+Not reviewed by a native speaker for qinqin.
 
 ## Character origins (Wiktionary)
 

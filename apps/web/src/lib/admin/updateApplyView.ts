@@ -124,6 +124,7 @@ export function attemptLine(a: UpdateAttempt): string {
 	if (a.backupSkipped) parts.push(t('admin.update.apply.log.backupSkipped'));
 	const reason = a.state === 'rejected' ? failureText(a.error) : '';
 	parts.push(t(STATE_TEXT[a.state] ?? 'admin.update.apply.state.sent', { version: a.resultVersion ?? '', reason }));
+	if (a.maintenance === 'held') parts.push(t('admin.update.apply.log.maintenanceHeld'));
 	return t('admin.update.apply.log.line', {
 		when: formatDateTime(a.requestedAt),
 		from: a.from,

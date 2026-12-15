@@ -107,6 +107,8 @@
 	"app.maintenance.reading": "引き続き読んだり調べたりできます。メンテナンス中に行った復習は、終了後に送信されます。",
 	"app.maintenance.readingUntil": "{time}ごろに終了する予定です。引き続き読んだり調べたりできます。メンテナンス中に行った復習は、終了後に送信されます。",
 	"app.maintenance.title": "メンテナンス中：変更は一時停止しています",
+	"app.maintenance.updateHeld": "アップデートが完了しませんでした。管理者がサーバーを確認してメンテナンスを終了するまで、変更は一時停止されます。",
+	"app.maintenance.updating": "バージョン {version} にアップデート中です。数分間、変更は一時停止されます。",
 	"app.name": "qinqin",
 	"app.notice.dismiss": "閉じる",
 	"app.setup.failed": "操作に失敗しました。接続を確認して、もう一度お試しください。",

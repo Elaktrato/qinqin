@@ -70,6 +70,7 @@ var serverTables = []string{
 	// #320: announcements, their translations and audiences; dismissals are user data
 	"announcements", "announcement_texts", "announcement_groups",
 	"inactivity_policy", "inactivity_exempt_groups", // #341: the policy and its exempt groups; the per-account state is user data
+	"group_usage_days",                         // #382: a group dashboard's kept closed days, totals only; no user column
 	"user_groups",                              // #313: the groups themselves; their memberships are user data
 	"oidc_providers",                           // #337: the sign-in providers an administrator configured; the links are user data
 	"user_groups",                              // #313: the groups themselves; their memberships are user data

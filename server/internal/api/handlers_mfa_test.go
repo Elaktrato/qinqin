@@ -395,11 +395,12 @@ func TestAdminMFAResetRemovesPendingSetupChallengesAndTokens(t *testing.T) {
 	if r := doJSON(t, "GET", e.ts.URL, "/api/workspaces", tk.Token, nil); r.StatusCode != 200 {
 		t.Fatalf("token before reset = %d", r.StatusCode)
 	}
-	// emailed codes as the second step, and an authenticator setup begun but not confirmed
-	e.db.Exec(`UPDATE users SET email = 'bobby@example.org', email_norm = 'bobby@example.org', email_verified_at = 't', mfa_email = 1 WHERE username = 'bobby'`)
+	// an authenticator setup begun but not confirmed, then emailed codes as
+	// the second step (begun after, the setup would ask for an emailed code: #424)
 	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "Secret-pass-1-bobby"}); r.StatusCode != 200 {
 		t.Fatalf("setup = %d", r.StatusCode)
 	}
+	e.db.Exec(`UPDATE users SET email = 'bobby@example.org', email_norm = 'bobby@example.org', email_verified_at = 't', mfa_email = 1 WHERE username = 'bobby'`)
 	if st, body := e.loginAs(t, "bobby"); st != 200 || body["status"] != "mfa_required" {
 		t.Fatalf("login = %d %v", st, body)
 	}

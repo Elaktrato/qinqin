@@ -132,9 +132,10 @@ func (s *adminAPI) handleRestoreDiscard(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleRestoreApply serves POST /api/account/restore/{token}
-// {confirm, password, code?, unresolved?}: the restore replaces all of the
-// user's data, so it needs the username typed, the password again and, for a
-// user with an authenticator, a current code (like PUT /api/account/email).
+// {confirm, password, code?, passkeyConfirmation?, unresolved?}: the restore
+// replaces all of the user's data, so it needs the username typed, the
+// password again and the account's own second step, or a passkey instead
+// (confirmOwn, like PUT /api/account/email).
 func (s *adminAPI) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	u := &p.User
@@ -143,6 +144,9 @@ func (s *adminAPI) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
 		Password   string `json:"password"`
 		Code       string `json:"code"`
 		Unresolved string `json:"unresolved"`
+		// PasskeyConfirmation stands for the password and the second step,
+		// as for a new access token.
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -179,13 +183,10 @@ func (s *adminAPI) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
 		writeRestoreBusy(w)
 		return
 	}
-	if !s.verifyOwnPassword(w, r, u.ID, req.Password) {
-		return
-	}
-	if has, herr := auth.HasTOTP(r.Context(), s.db, u.ID); herr != nil {
-		writeInternal(w, r)
-		return
-	} else if has && !s.secondFactorOK(w, r, u.ID, req.Code) {
+	// A restore replaces all of the user's data: the password and the
+	// account's own second step (an authenticator code, a recovery code
+	// with passkeys only, or an emailed code, #424), or a passkey.
+	if !s.authArea.confirmOwn(w, r, p, ownProof{Password: req.Password, Code: req.Code, PasskeyConfirmation: req.PasskeyConfirmation}, true) {
 		return
 	}
 	// One restore per user, never beside an export of that user, and only one

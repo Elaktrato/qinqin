@@ -30,7 +30,8 @@ const GROUPS: Readonly<Record<string, string>> = labelRecord({
 	signs: 'scripts.group.signs',
 	initial: 'scripts.group.initial',
 	medial: 'scripts.group.medial',
-	final: 'scripts.group.final'
+	final: 'scripts.group.final',
+	tone: 'scripts.group.tone'
 } as const);
 
 const MODES = labelRecord({

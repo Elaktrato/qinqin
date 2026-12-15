@@ -9,16 +9,24 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
+	"unicode"
 
 	"qinqin/internal/freq"
 	"qinqin/internal/grammar"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
+	"qinqin/internal/pinyin"
 	"qinqin/internal/topics"
 )
+
+// fillFormat changes whenever the filled course gains or changes a member (contract 178: Taiwan readings, a word's
+// bopomofo).
+const fillFormat = "fill:178"
 
 // maxEstimateWords caps the frequency rows a level estimate resolves (the last cut-off, at most this many).
 const maxEstimateWords = 20000
@@ -31,7 +39,8 @@ type gathered struct {
 	in Input
 }
 
-// wordOf is the course word of an entry: its key, display form and first pinyin or kana reading.
+// wordOf is the course word of an entry: its key, display form, first pinyin or kana reading and, for a pinyin
+// reading, the Taiwan reading its dictionary lines give.
 func wordOf(e lexicon.Entry) ListWord {
 	w := ListWord{Key: e.Key, Form: e.Headword(), EntryID: e.ID}
 	rs := append([]lexicon.Reading(nil), e.Readings...)
@@ -40,6 +49,9 @@ func wordOf(e lexicon.Entry) ListWord {
 		for _, r := range rs {
 			if r.Type == typ {
 				w.Reading = r.Value
+				if typ == "pinyin" {
+					w.Taiwan = taiwanReading(e.Senses, r.Value)
+				}
 				return w
 			}
 		}
@@ -48,6 +60,70 @@ func wordOf(e lexicon.Entry) ListWord {
 		w.Reading = rs[0].Value
 	}
 	return w
+}
+
+// taiwanOf is a "Taiwan pr." note's pinyin (tone numbers, syllables spaced or written together: "le4 se4",
+// "bu4fen4") tone-marked and spaced syllable by syllable, like the dictionary's readings; empty when it does not
+// convert, has another number of syllables than the reading, or is the reading. Its first letter is a capital exactly
+// where the reading's is.
+func taiwanOf(note, reading string) string {
+	var syls []string
+	count := 0
+	for _, tok := range strings.Fields(note) {
+		if tok == "r" || tok == "r5" { // an erhua r stays r (CC-CEDICT's "r5")
+			syls = append(syls, "r")
+			count++
+			continue
+		}
+		ns, err := pinyin.ToNumbered(tok)
+		if err != nil {
+			return ""
+		}
+		for _, n := range ns {
+			m, err := pinyin.ToMarked(n)
+			if err != nil {
+				return ""
+			}
+			syls = append(syls, m)
+		}
+		count += len(ns)
+	}
+	if want, err := pinyin.ToNumbered(reading); err != nil || len(want) != count {
+		return ""
+	}
+	tw := strings.Join(syls, " ")
+	if tw == "" || strings.EqualFold(tw, reading) {
+		return ""
+	}
+	r := []rune(tw)
+	if reading != "" && unicode.IsUpper([]rune(reading)[0]) {
+		r[0] = unicode.ToUpper(r[0])
+	} else {
+		r[0] = unicode.ToLower(r[0])
+	}
+	return string(r)
+}
+
+// taiwanPr finds CC-CEDICT's note of a Taiwan pronunciation in a gloss: "Taiwan pr. [le4 se4]".
+var taiwanPr = regexp.MustCompile(`\bTaiwan pr\. \[([A-Za-z1-5: ]+)\]`)
+
+// taiwanReading is the Taiwan reading (tone-marked, as the dictionary's readings are) that the first sense of the
+// reading notes (CC-CEDICT: "Taiwan pr. [qi2]"); empty when none does, when it does not convert or when it is the
+// reading itself. A sense tagged with another reading of the entry does not count.
+func taiwanReading(senses []lexicon.Sense, reading string) string {
+	for _, s := range senses {
+		if tagged := lexicon.SenseReadings(s); len(tagged) > 0 && !slices.Contains(tagged, reading) {
+			continue
+		}
+		for _, g := range s.Glosses {
+			m := taiwanPr.FindStringSubmatch(g)
+			if m == nil {
+				continue
+			}
+			return taiwanOf(m[1], reading)
+		}
+	}
+	return ""
 }
 
 // entries loads entries by id, in the order of ids, skipping ids no live entry has.
@@ -190,7 +266,9 @@ func fingerprintOf(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (strin
 	if err != nil {
 		return "", err
 	}
-	fp := []string{"course:" + p.hash, p.Name, p.Version, p.License, p.Attribution, p.Notice, "lexicon:" + lexVersion}
+	// fillFormat names the shape of a fill: a server that serves another shape fills again rather than serve a cached
+	// fill without the members its clients now read.
+	fp := []string{fillFormat, "course:" + p.hash, p.Name, p.Version, p.License, p.Attribution, p.Notice, "lexicon:" + lexVersion}
 	fpack, err := firstFrequencyPack(ctx, freq.Store{DB: sqlDB}, c.Language)
 	if err != nil {
 		return "", err

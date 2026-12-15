@@ -26,7 +26,9 @@ const isLinted = (rel: string): boolean =>
 	/\.(svelte|ts)$/.test(rel) &&
 	!/\.test\.(ts|svelte)$/.test(rel) &&
 	!rel.endsWith('.d.ts') &&
-	!/(^|\/)testing\//.test(rel);
+	!/(^|\/)testing\//.test(rel) &&
+	// Generated from the Go route table (#458): route patterns, not interface text.
+	!rel.startsWith('lib/api/generated/');
 
 function walk(dir: string): string[] {
 	const out: string[] = [];

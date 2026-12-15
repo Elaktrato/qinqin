@@ -37,7 +37,7 @@
 </div>
 <p class="roman">
 	<span>{t('scripts.build.result', { roman })}</span>
-	<PlayButton clips={[]} speakText={block} lang={system.language} {deviceVoice} label={block} />
+	<PlayButton clips={[]} speakText={block} lang={system.voice} {deviceVoice} label={block} />
 </p>
 
 <SectionHeading text={t('scripts.build.initial')} />

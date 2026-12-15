@@ -40,9 +40,14 @@ describe('note lessons', () => {
 		expect(lessonParts(flow.steps).map((p) => p.part)).toEqual(['learn', 'choose', 'practise']);
 	});
 
-	it('leave out a check to hear without a voice', () => {
+	it('leave out a check to hear without a voice, and say so on the last page (#570)', () => {
 		const flow = buildLessonFlow({ ...base, voice: false, lesson: note })!;
 		expect(questions(flow.steps).map((q) => q.prompt)).toEqual(['Where?']);
+		expect(flow.steps[0]).not.toHaveProperty('skipped');
+		expect(flow.steps[1]).toMatchObject({ kind: 'page', n: 2, skipped: 1 });
+		// With a voice nothing is left out and nothing is said.
+		const heard = buildLessonFlow({ ...base, voice: true, lesson: note })!;
+		expect(heard.steps.filter((s) => s.kind === 'page' && s.skipped !== undefined)).toEqual([]);
 	});
 
 	it('ask the checks in the learner script; what the voice says stays as written', () => {
@@ -70,10 +75,17 @@ describe('sentences to build', () => {
 			{
 				tiles: ['今天', '星期一'],
 				reading: 'jīntiān xīngqīyī',
+				taiwan: 'jīntiān xīngqíyī',
 				bopomofo: 'x',
 				translation: { en: 'Today is Monday.' }
 			},
-			{ tiles: ['我', '有', '两', '个'], reading: '', bopomofo: '', translation: { en: 'I have two.' } }
+			{
+				tiles: ['我', '有', '两', '个'],
+				reading: '',
+				taiwan: '',
+				bopomofo: '',
+				translation: { en: 'I have two.' }
+			}
 		]
 	};
 

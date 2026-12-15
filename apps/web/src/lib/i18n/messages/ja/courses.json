@@ -53,6 +53,7 @@
 	"courses.lessonStatus.locked": "ロック中",
 	"courses.lessonStatus.next": "次",
 	"courses.lessonStatus.unlocked": "受講可能",
+	"courses.page.checksSkipped": "{count, plural, other {このレッスンの聞き取り問題{n}問は省かれます。この言語を話せる音声（この端末の音声または AI 音声）が必要です。}}",
 	"courses.page.count": "{of}ページ中{n}ページ目",
 	"courses.page.play": "聞く",
 	"courses.placement.allPassed": "すべての試験に合格しました。コース全体を修了済みです。",
