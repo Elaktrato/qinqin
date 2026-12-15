@@ -163,9 +163,11 @@ func (t *trackWriter) Write(p []byte) (int, error) {
 	return t.ResponseWriter.Write(p)
 }
 
+// Flush passes a flush on; like recorded.Flush, any flush but one the
+// writer cannot do counts as having reached the client.
 func (t *trackWriter) Flush() {
-	if f, ok := t.ResponseWriter.(http.Flusher); ok {
-		f.Flush()
+	if err := http.NewResponseController(t.ResponseWriter).Flush(); !errors.Is(err, http.ErrNotSupported) {
+		t.wrote = true
 	}
 }
 
