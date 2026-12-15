@@ -68,58 +68,21 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Username and password are required.")
 		return
 	}
-	set, err := auth.LoadSettings(r.Context(), s.db)
-	if err != nil {
-		internal(err)
-		return
-	}
-	users, err := auth.CountUsers(r.Context(), s.db)
-	if err != nil {
-		internal(err)
-		return
-	}
 	// Who may register decides before any policy or taken check, so an
 	// outsider learns nothing about usernames or emails.
-	useInvite := false
+	adm, err := auth.Admit(r.Context(), s.db, isAdmin, req.Invite)
 	switch {
-	case isAdmin:
-	case users == 0:
-		// No administrator yet: closed whatever the stored mode (#211).
+	case errors.Is(err, auth.ErrRegistrationClosed):
 		writeError(w, http.StatusForbidden, "registration_closed", registrationClosedMessage)
 		return
-	case req.Invite != "":
-		if set.Registration == "closed" {
-			writeError(w, http.StatusForbidden, "registration_closed", registrationClosedMessage)
-			return
-		}
-		useInvite = true
-	case set.Registration == "closed":
-		writeError(w, http.StatusForbidden, "registration_closed", registrationClosedMessage)
-		return
-	case set.Registration == "invite":
+	case errors.Is(err, auth.ErrInviteInvalid):
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 		return
+	case err != nil:
+		internal(err)
+		return
 	}
-	queue := !isAdmin && set.Registration == "approval"
-	if queue && useInvite {
-		q, err := auth.InviteQueues(r.Context(), s.db, req.Invite)
-		if errors.Is(err, auth.ErrInviteInvalid) {
-			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
-			return
-		} else if err != nil {
-			internal(err)
-			return
-		}
-		queue = q
-	} else if useInvite {
-		if _, err := auth.CheckInvite(r.Context(), s.db, req.Invite); errors.Is(err, auth.ErrInviteInvalid) {
-			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
-			return
-		} else if err != nil {
-			internal(err)
-			return
-		}
-	}
+	set, useInvite, queue := adm.Settings, adm.UseInvite, adm.Queue
 	if err := auth.CheckNewUsername(r.Context(), s.db, req.Username); err != nil {
 		switch {
 		case errors.Is(err, auth.ErrInvalidUsername):
