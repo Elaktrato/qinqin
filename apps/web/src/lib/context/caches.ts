@@ -6,6 +6,7 @@
 // the class as a type, so a test that mocks that module still gets a session.
 
 import { PictureCache } from '../aids/pictures';
+import { Loader } from './loader';
 import { PitchCache } from '../pitch/cache';
 import type { AudioResolution } from '../api/audio';
 import type { CharacterList, Pending } from '../api/characters';
@@ -80,28 +81,10 @@ export class CharacterCache {
 }
 
 /** ComponentsCache: a per-session cache (record 0009). */
-export class ComponentsCache {
-	readonly loaded = new Map<string, ComponentIndex>();
-	readonly inFlight = new Map<string, Promise<ComponentIndex>>();
-
-	/** clear forgets everything (the session end). */
-	clear(): void {
-		this.loaded.clear();
-		this.inFlight.clear();
-	}
-}
+export class ComponentsCache extends Loader<string, ComponentIndex> {}
 
 /** StrokeShapesCache: the handwriting lookup's candidates per language (api/strokeShapes.ts), per session (record 0009). */
-export class StrokeShapesCache {
-	readonly loaded = new Map<string, StrokeShapes>();
-	readonly inFlight = new Map<string, Promise<StrokeShapes>>();
-
-	/** clear forgets everything (the session end). */
-	clear(): void {
-		this.loaded.clear();
-		this.inFlight.clear();
-	}
-}
+export class StrokeShapesCache extends Loader<string, StrokeShapes> {}
 
 /** EntryBasesCache: a per-session cache (record 0009). */
 export class EntryBasesCache {
@@ -116,16 +99,7 @@ export class EntryBasesCache {
 }
 
 /** SchemeCache: a per-session cache (record 0009). */
-export class SchemeCache {
-	readonly loadedSchemes = new Map<number, SchemeLevelMembers[]>();
-	readonly pendingSchemes = new Map<number, Promise<SchemeLevelMembers[]>>();
-
-	/** clear forgets everything (the session end). */
-	clear(): void {
-		this.loadedSchemes.clear();
-		this.pendingSchemes.clear();
-	}
-}
+export class SchemeCache extends Loader<number, SchemeLevelMembers[]> {}
 
 /** ClipCache: the session's fetched clips (record 0009); its end revokes their object URLs. */
 export class ClipCache {
