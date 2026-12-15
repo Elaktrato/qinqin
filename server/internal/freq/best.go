@@ -33,7 +33,7 @@ type RowIndex struct {
 // IndexRows indexes rows by term. rows is kept, not copied.
 func IndexRows(rows []Row) RowIndex {
 	// One position slice, grouped by term and ascending within a term;
-	// each term's entry is its run of it.
+	// each term maps to its run of positions.
 	at := make([]int, len(rows))
 	for i := range at {
 		at[i] = i
