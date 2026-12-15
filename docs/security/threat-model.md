@@ -123,7 +123,7 @@ while Tesseract reads it, `server/internal/journal/ocr.go`).
 | Outbound request guard | `netguard`: link-local, metadata, unspecified and multicast never; loopback and private only with the feature's `QINQIN_*_ALLOW_PRIVATE`; the dialled address checked after DNS; redirects checked or not followed; no environment proxy where it would bypass the check; push always on the strict policy | `server/internal/netguard`, `server/internal/ai/netguard.go`, `server/internal/library/textimport/fetch.go`, `server/internal/library/sources`, `server/internal/webpush/send.go`, `server/internal/offsite/target.go`, `server/internal/update/trigger.go`, `server/internal/mail/send.go`, `server/internal/api/oidc_client.go`, `server/internal/fetchpack`, `server/cmd/qinqin/*_env.go` |
 | Client addresses | `X-Forwarded-For` believed only from trusted proxies (`QINQIN_TRUSTED_PROXIES`; the compose file trusts none by default, because Docker's userland proxy makes outside clients look private), walked from the right; addresses only as hashed in-memory limiter keys | `server/internal/api/client_ip.go` |
 | Metrics | A separate listener, off by default, a token required off loopback, no labels a request can choose freely | `server/internal/metrics`, `server/internal/config/config.go` (the checks), `server/cmd/qinqin/metrics_env.go` |
-| Update path | The container never gets the Docker socket; the host agent treats the shared directory as hostile (no symlink is followed, the request is moved into a root-only directory first); provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
+| Update path | The container never gets the Docker socket; the host agent treats the shared directory as hostile (no symlink is followed, the request is moved into a root-only directory first) and verifies the image's cosign signature before it changes anything, when cosign is installed (#582); provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
 | Maintenance | A read-only mode that still lets sign-out, revocation, blocks and moderation through | `server/internal/maintenance`, `docs/contracts/maintenance/` |
 | Service worker | The API cache partitioned by SHA-256 of the request's credential (the `Authorization` value or the session key); other partitions deleted at sign-in, all at sign-out after marking them so the worker refills none, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
 
@@ -240,7 +240,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | R | Nobody can tell what went into a release | SBOMs and provenance on release images | none |
 | S | A tampered Android APK | Built and signed with the release key on the owner's machine, uploaded to a draft release and published by hand ([`docs/release-checklist.md`](../release-checklist.md)) | One machine holds the key (accepted) |
 | S | A tampered add-on zip | Built by CI and attached with `SHA256SUMS` in the same release | The checksums prove integrity, not authorship (accepted) |
-| S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | The update agent pulls by tag without verifying (accepted; #582) |
+| S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | Portainer, Watchtower and a host agent without cosign update by tag, unverified (accepted) |
 
 ## Accepted risks
 
@@ -283,8 +283,12 @@ Decisions the project made on purpose. A change to one of them is a change to th
 - **The Android release key lives on one machine.** It never reaches GitHub, so CI cannot leak it; losing or leaking
   that machine's keystore is the owner's risk to manage.
 - **Add-on checksums are not signatures.** `SHA256SUMS` sits in the same release as the zips it describes.
-- **Updates pull by tag.** The host update agent pulls the compose file's tag and does not check the cosign signature;
-  the hardening guide shows how to verify an image by hand. Verification in the agent is planned (#582).
+- **Updates by tag are verified only by the host agent with cosign.** The host agent checks the cosign signature of the
+  image it updates to (the release workflow at that tag, or main for `latest`) when cosign is installed on the host,
+  then pulls and starts the verified digest; without cosign it updates unverified unless `VERIFY_SIGNATURE=require`.
+  `latest` accepts any signed build of `main`, so a moved `latest` can go back to an older one, and a request (which
+  the container writes) may name any older signed release. Portainer, Watchtower
+  and a `docker compose pull` by hand take the tag without a check. The hardening guide shows how to verify an image by hand.
 - **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
   sealed secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
 - **A user-installed CA on Android.** The shell trusts CAs the person installed, so a server with a home-lab CA can be
