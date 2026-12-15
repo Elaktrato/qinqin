@@ -142,7 +142,10 @@ which are retired, their frequencies and the dictionary names in batched stateme
 lookups then read the memo, and their results are unchanged (`TestPrefetchSegmentsAlike` compares both paths byte for
 byte). On 1,000 runes of Tatoeba sentences with readings, on the whole shipped dictionaries: Japanese 3,562
 statements and 0.50–0.64 s before, 52 statements and 0.32–0.42 s after; Chinese 3,024 statements and 0.24–0.27 s
-before, 32 statements and 0.07–0.08 s after (`BenchmarkSegment`).
+before, 32 statements and 0.07–0.08 s after (`BenchmarkSegment`). On the 5,000 runes above (`TestBenchLongChapter`,
+`TestBenchLongChapterZh`, six runs each on one machine): Japanese 1.65–1.99 s before, 0.97–1.08 s after; Chinese
+0.76–1.08 s before, 0.26–0.51 s after. A lookup takes the probes Prefetch built for its window out of the memo, so a
+long text's probes do not stay alive for the whole request.
 
 ## Android notes
 
