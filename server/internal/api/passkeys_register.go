@@ -130,15 +130,17 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 	writeJSON(w, http.StatusCreated, body)
 }
 
-// passkeyCredentialParameters lists ML-DSA-44, -65 and -87 first, so an
+// passkeyCredentialParameters lists ML-DSA-44 and ML-DSA-65 first, so an
 // authenticator that has one makes a post-quantum passkey, then the
 // library's default list unchanged (ES256 first), so every authenticator
-// that registered before still does (#423).
+// that registered before still does (#423). ML-DSA-87 is left out: its
+// public key (2,592 bytes) is over the passkeys table's 2,048-byte bound,
+// so a device that picked it could never register.
 func passkeyCredentialParameters() []protocol.CredentialParameter {
 	pq := []protocol.CredentialParameter{}
 	for _, p := range webauthn.CredentialParametersPQCRecommendedL3() {
 		switch p.Algorithm {
-		case webauthncose.AlgMLDSA44, webauthncose.AlgMLDSA65, webauthncose.AlgMLDSA87:
+		case webauthncose.AlgMLDSA44, webauthncose.AlgMLDSA65:
 			pq = append(pq, p)
 		}
 	}

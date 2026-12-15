@@ -1,13 +1,16 @@
 package api_test
 
 import (
+	"crypto/mldsa"
 	"encoding/json"
 	"testing"
+
+	"github.com/go-webauthn/webauthn/protocol/webauthncose"
 )
 
-// Registration offers the post-quantum ML-DSA parameter sets first and the
-// classical algorithms after them as before (#423), and an ML-DSA passkey registers
-// and signs in.
+// Registration offers the post-quantum ML-DSA-44 and ML-DSA-65 first and the
+// classical algorithms after them as before (#423), and an ML-DSA passkey of
+// either set registers and signs in; a signature from another key does not.
 func TestPasskeyOffersAndAcceptsMLDSA(t *testing.T) {
 	url, owner := newPasskeyEnv(t)
 	alice := registerUser(t, url, "alice", owner)
@@ -15,8 +18,7 @@ func TestPasskeyOffersAndAcceptsMLDSA(t *testing.T) {
 	b := begin(t, url, "/api/account/passkeys/register/begin", alice, map[string]any{"name": "Laptop", "password": "Secret-pass-1-alice"})
 	var opts struct {
 		Params []struct {
-			Type string `json:"type"`
-			Alg  int    `json:"alg"`
+			Alg int `json:"alg"`
 		} `json:"pubKeyCredParams"`
 	}
 	if err := json.Unmarshal(b.PublicKey, &opts); err != nil {
@@ -26,8 +28,8 @@ func TestPasskeyOffersAndAcceptsMLDSA(t *testing.T) {
 	for _, p := range opts.Params {
 		algs = append(algs, p.Alg)
 	}
-	// ML-DSA-44, -65, -87, then the library's default list as before.
-	want := []int{-48, -49, -50, -7, -35, -36, -257, -258, -259, -37, -38, -39, -8}
+	// ML-DSA-44, ML-DSA-65, then the library's default list as before.
+	want := []int{-48, -49, -7, -35, -36, -257, -258, -259, -37, -38, -39, -8}
 	if len(algs) != len(want) {
 		t.Fatalf("pubKeyCredParams algorithms = %v, want %v", algs, want)
 	}
@@ -37,20 +39,39 @@ func TestPasskeyOffersAndAcceptsMLDSA(t *testing.T) {
 		}
 	}
 
-	k := newPostQuantumKey(t, pkRPID, pkOrigin)
-	r := doJSON(t, "POST", url, "/api/account/passkeys/register/finish", alice, map[string]any{"ceremony": b.Ceremony, "credential": k.create(t, b.PublicKey)})
-	if r.StatusCode != 201 {
-		t.Fatalf("ML-DSA registration = %d %s", r.StatusCode, readBody(t, r.Body))
-	}
-	r.Body.Close()
-	r, out := passkeyLogin(t, url, k)
-	if r.StatusCode != 200 || out["status"] != "ok" {
-		t.Fatalf("ML-DSA sign-in = %d %v", r.StatusCode, out)
-	}
-	// A signature from another ML-DSA key is refused.
-	other := newPostQuantumKey(t, pkRPID, pkOrigin)
-	other.credID, other.handle = k.credID, k.handle
-	if r, _ := passkeyLogin(t, url, other); r.StatusCode == 200 {
-		t.Fatal("a wrong ML-DSA signature signed in")
+	for i, set := range []struct {
+		user   string
+		name   string
+		params mldsa.Parameters
+		alg    webauthncose.COSEAlgorithmIdentifier
+	}{
+		{"alice", "ML-DSA-44", mldsa.MLDSA44(), webauthncose.AlgMLDSA44},
+		{"bob", "ML-DSA-65", mldsa.MLDSA65(), webauthncose.AlgMLDSA65},
+	} {
+		k := newPostQuantumKey(t, pkRPID, pkOrigin, set.params, set.alg)
+		token := alice
+		if i > 0 { // one passkey per account: a second would need the first as its second step
+			token = registerUser(t, url, set.user, owner)
+			b = begin(t, url, "/api/account/passkeys/register/begin", token, map[string]any{"name": set.name, "password": "Secret-pass-1-" + set.user})
+		}
+		r := doJSON(t, "POST", url, "/api/account/passkeys/register/finish", token, map[string]any{"ceremony": b.Ceremony, "credential": k.create(t, b.PublicKey)})
+		if r.StatusCode != 201 {
+			t.Fatalf("%s registration = %d %s", set.name, r.StatusCode, readBody(t, r.Body))
+		}
+		r.Body.Close()
+		if r, out := passkeyLogin(t, url, k); r.StatusCode != 200 || out["status"] != "ok" {
+			t.Fatalf("%s sign-in = %d %v", set.name, r.StatusCode, out)
+		}
+		// Another key's signature, with the right credential, handle and
+		// counter, so only the signature check can refuse it.
+		other := newPostQuantumKey(t, pkRPID, pkOrigin, set.params, set.alg)
+		other.credID, other.handle, other.count = k.credID, k.handle, k.count
+		if r, _ := passkeyLogin(t, url, other); r.StatusCode == 200 {
+			t.Fatalf("%s: a wrong signature signed in", set.name)
+		}
+		// The right key still signs in after the refusal.
+		if r, _ := passkeyLogin(t, url, k); r.StatusCode != 200 {
+			t.Fatalf("%s: the right key no longer signs in: %d", set.name, r.StatusCode)
+		}
 	}
 }

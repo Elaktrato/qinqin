@@ -21,7 +21,8 @@ import (
 // signature, counter) runs against real WebAuthn data.
 type softKey struct {
 	priv   *ecdsa.PrivateKey
-	pq     *mldsa.PrivateKey // set: an ML-DSA-44 key (COSE AKP, alg -48) instead of priv
+	pq     *mldsa.PrivateKey // set: an ML-DSA key (COSE AKP, pqAlg) instead of priv
+	pqAlg  webauthncose.COSEAlgorithmIdentifier
 	credID []byte
 	handle []byte // the user handle the server gave at registration
 	rpID   string
@@ -43,15 +44,16 @@ func newSoftKey(t *testing.T, rpID, origin string) *softKey {
 	return &softKey{priv: priv, credID: id, rpID: rpID, origin: origin, be: true, bs: true}
 }
 
-// newPostQuantumKey is a software authenticator with an ML-DSA-44 key (#423).
-func newPostQuantumKey(t *testing.T, rpID, origin string) *softKey {
+// newPostQuantumKey is a software authenticator with an ML-DSA key of the
+// given parameter set and its COSE algorithm (#423).
+func newPostQuantumKey(t *testing.T, rpID, origin string, params mldsa.Parameters, alg webauthncose.COSEAlgorithmIdentifier) *softKey {
 	t.Helper()
 	k := newSoftKey(t, rpID, origin)
-	pq, err := mldsa.GenerateKey(mldsa.MLDSA44())
+	pq, err := mldsa.GenerateKey(params)
 	if err != nil {
 		t.Fatal(err)
 	}
-	k.priv, k.pq = nil, pq
+	k.priv, k.pq, k.pqAlg = nil, pq, alg
 	return k
 }
 
@@ -85,7 +87,7 @@ func (k *softKey) authData(rpID string, attested bool) []byte {
 		out = append(out, k.credID...)
 		var cose []byte
 		if k.pq != nil {
-			cose, _ = cbor.Marshal(map[int]any{1: int(webauthncose.AKP), 3: int(webauthncose.AlgMLDSA44), -1: k.pq.PublicKey().Bytes()})
+			cose, _ = cbor.Marshal(map[int]any{1: int(webauthncose.AKP), 3: int(k.pqAlg), -1: k.pq.PublicKey().Bytes()})
 		} else {
 			// The uncompressed point: 0x04, then X and Y of 32 bytes each.
 			point, _ := k.priv.PublicKey.Bytes()
