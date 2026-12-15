@@ -9,11 +9,9 @@ import (
 	"log"
 	"net/http"
 	"net/url"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
-	"unicode"
 
 	"github.com/coreos/go-oidc/v3/oidc"
 	"golang.org/x/oauth2"
@@ -745,48 +743,24 @@ func (s *authAPI) newAccountHold(ctx context.Context, source string) (bool, erro
 }
 
 // oidcSignUp creates an account for an unlinked provider subject when the
-// instance and the provider allow new accounts.
+// instance and the provider allow new accounts (auth.OIDCSignUpAdmit).
 func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, h oidcEntry, device string) {
 	notLinked := func() {
 		writeError(w, http.StatusForbidden, "oidc_not_linked", "No qinqin account is linked to this provider account. Sign in another way and link it under Settings, Account.")
 	}
-	set, err := auth.LoadSettings(r.Context(), s.db)
-	if err != nil {
-		writeInternal(w, r, err)
-		return
-	}
-	users, err := auth.CountUsers(r.Context(), s.db)
-	if err != nil {
-		writeInternal(w, r, err)
-		return
-	}
+	su := auth.OIDCSignUp{ProviderID: prov.ID, AllowSignup: prov.AllowSignup, Subject: h.subject,
+		Username: h.username, Email: h.email, EmailVerified: h.emailVerified, Invite: h.invite}
+	set, err := auth.OIDCSignUpAdmit(r.Context(), s.db, su)
 	switch {
-	case users == 0, !prov.AllowSignup, set.Registration == "closed":
+	case errors.Is(err, auth.ErrOIDCNotLinked):
 		notLinked()
 		return
-	case set.Registration == "invite" && h.invite == "":
-		notLinked()
+	case errors.Is(err, auth.ErrOIDCAccountExists):
+		writeError(w, http.StatusConflict, "provider_account_exists", "An account with this email address already exists. Sign in to it and link this provider under Settings, Account.")
 		return
-	case set.Registration != "invite" && set.Registration != "open":
-		notLinked()
+	case err != nil:
+		writeInternal(w, r, err)
 		return
-	}
-	// The verified-email case (plan Ruling): told, never linked. Only where a
-	// new account could be made (#330 accounts review): elsewhere the answer
-	// is the same oidc_not_linked as for any unlinked provider account, so a
-	// provider that marks unproven addresses verified cannot probe them.
-	if h.emailVerified && h.email != "" {
-		if _, norm, err := auth.ApplyEmailPolicy("optional", &h.email); err == nil && norm != nil {
-			taken, err := auth.EmailTaken(r.Context(), s.db, *norm, 0)
-			if err != nil {
-				writeInternal(w, r, err)
-				return
-			}
-			if taken {
-				writeError(w, http.StatusConflict, "provider_account_exists", "An account with this email address already exists. Sign in to it and link this provider under Settings, Account.")
-				return
-			}
-		}
 	}
 	// No new account during maintenance (#340): it would be a write.
 	if refused, err := s.signInRefused(r.Context(), model.User{}); err != nil {
@@ -803,40 +777,11 @@ func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.O
 		notLinked()
 		return
 	}
-	nu := auth.NewUser{}
-	if set.EmailPolicy != "off" && h.email != "" {
-		if disp, norm, err := auth.ApplyEmailPolicy(set.EmailPolicy, &h.email); err == nil {
-			nu.Email, nu.EmailNorm = disp, norm
-		}
-	}
-	if set.EmailPolicy == "required" && nu.Email == nil {
+	u, err := auth.CreateOIDCSignUp(r.Context(), s.db, set, su)
+	switch {
+	case errors.Is(err, auth.ErrOIDCEmailRequired):
 		writeError(w, http.StatusUnprocessableEntity, "email_required", "An email address is required, and the provider did not send a usable one.")
 		return
-	}
-	var email *string
-	if h.email != "" {
-		email = &h.email
-	}
-	invite := ""
-	if set.Registration == "invite" || h.invite != "" {
-		invite = h.invite
-	}
-	var u model.User
-	for i, name := range oidcUsernames(h.username, h.email) {
-		if i >= 20 {
-			break
-		}
-		if err := auth.CheckNewUsername(r.Context(), s.db, name); err != nil {
-			continue
-		}
-		nu.Username = name
-		u, err = auth.CreateOIDCUser(r.Context(), s.db, invite, nu, prov.ID, h.subject, email)
-		if errors.Is(err, auth.ErrUsernameTaken) {
-			continue
-		}
-		break
-	}
-	switch {
 	case errors.Is(err, auth.ErrInviteInvalid):
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 		return
@@ -846,46 +791,8 @@ func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.O
 	case err != nil:
 		writeInternal(w, r, err)
 		return
-	case u.ID == 0:
-		writeInternal(w, r, errors.New("oidc: the sign-in resolved no account"))
-		return
 	}
 	// The administrator's defaults for new accounts (#314).
 	s.applyNewAccountDefaults(r.Context(), u.ID)
 	s.oidcSession(w, r, prov, u, device)
-}
-
-// oidcUsernames proposes usernames for a new provider account: the
-// preferred username, else the email's local part, else "user", cleaned to
-// the username alphabet, then numbered variants.
-func oidcUsernames(preferred, email string) []string {
-	clean := func(s string) string {
-		var b strings.Builder
-		for _, r := range strings.TrimSpace(s) {
-			switch {
-			case r < 0x80 && (unicode.IsLetter(r) || unicode.IsDigit(r)), r == '.', r == '_', r == '-':
-				b.WriteRune(unicode.ToLower(r))
-			case unicode.IsLetter(r) || unicode.IsDigit(r):
-				b.WriteRune(r)
-			}
-		}
-		out := []rune(strings.Trim(b.String(), ".-_"))
-		if len(out) > 24 {
-			out = out[:24]
-		}
-		return string(out)
-	}
-	base := clean(preferred)
-	if len([]rune(base)) < 3 {
-		local, _, _ := strings.Cut(email, "@")
-		base = clean(local)
-	}
-	if len([]rune(base)) < 3 {
-		base = "user"
-	}
-	out := []string{base}
-	for i := 2; i <= 20; i++ {
-		out = append(out, base+strconv.Itoa(i))
-	}
-	return out
 }
