@@ -235,9 +235,15 @@ func extractZip(zipFile, id, dest string) error {
 		if err != nil {
 			return fmt.Errorf("%s: %w", zipFile, err)
 		}
+		// memberPath refused every escape already; the target is checked
+		// against dest once more where it is built.
+		target, err := inside(dest, strings.TrimSuffix(rel, "/"))
+		if err != nil {
+			return fmt.Errorf("%s: %w", zipFile, err)
+		}
 		mode := f.Mode()
 		if mode.IsDir() {
-			if err := os.MkdirAll(filepath.Join(dest, filepath.FromSlash(strings.TrimSuffix(rel, "/"))), 0o755); err != nil {
+			if err := os.MkdirAll(target, 0o755); err != nil {
 				return err
 			}
 			continue
@@ -249,11 +255,22 @@ func extractZip(zipFile, id, dest string) error {
 		if total > maxUnpacked {
 			return fmt.Errorf("%s: more than %d bytes unpacked", zipFile, maxUnpacked)
 		}
-		if err := extractMember(f, filepath.Join(dest, filepath.FromSlash(rel))); err != nil {
+		if err := extractMember(f, target); err != nil {
 			return fmt.Errorf("%s: %s: %w", zipFile, f.Name, err)
 		}
 	}
 	return nil
+}
+
+// inside joins the slash path rel to dest and fails unless the result lies
+// strictly inside dest.
+func inside(dest, rel string) (string, error) {
+	target := filepath.Join(dest, filepath.FromSlash(rel))
+	base := filepath.Clean(dest) + string(os.PathSeparator)
+	if !strings.HasPrefix(filepath.Clean(target), base) {
+		return "", fmt.Errorf("member %q is outside the pack folder", rel)
+	}
+	return target, nil
 }
 
 func extractMember(f *zip.File, target string) error {

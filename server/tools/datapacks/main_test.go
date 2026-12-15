@@ -563,3 +563,15 @@ func TestFileManagerMetadataIsLeftOut(t *testing.T) {
 		t.Errorf("metadata changed the digest (%v)", err)
 	}
 }
+
+func TestInsideRefusesEscapes(t *testing.T) {
+	dest := t.TempDir()
+	for _, rel := range []string{"../x", "a/../../x", ""} {
+		if _, err := inside(dest, rel); err == nil {
+			t.Errorf("inside(%q) passed", rel)
+		}
+	}
+	if _, err := inside(dest, "a/b"); err != nil {
+		t.Error(err)
+	}
+}
