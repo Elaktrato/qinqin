@@ -161,8 +161,8 @@ func (r *refSet) noteCardID(id string) {
 // It reads from ONE read-only transaction (a WAL snapshot: events and cards
 // agree; no write lock), row by row, so memory is O(references), not
 // O(events). A slow client holds the snapshot, and with it the WAL
-// checkpoint, for the download's duration. Tables whose registry decision is not ExportRows
-// are never read.
+// checkpoint, for the download's duration. Tables whose registry decision
+// is not ExportRows are never read.
 func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w io.Writer, meta Meta) (Manifest, error) {
 	var man Manifest
 	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})

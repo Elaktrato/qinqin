@@ -60,8 +60,10 @@ func IdleConns() int {
 // server is quiet.
 const ConnIdleTime = 5 * time.Minute
 
-// ConfigurePool sets the idle limits of a read-write handle: IdleConns idle
-// connections, each closed after ConnIdleTime unused.
+// ConfigurePool sets the idle limits of a long-lived read-write handle:
+// IdleConns idle connections, each closed after ConnIdleTime unused. The
+// handles of one-shot commands (OpenReadOnly, OpenExisting) keep
+// database/sql's defaults.
 func ConfigurePool(sqlDB *sql.DB) {
 	sqlDB.SetMaxIdleConns(IdleConns())
 	sqlDB.SetConnMaxIdleTime(ConnIdleTime)
