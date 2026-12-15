@@ -12,6 +12,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `server/internal/lookup`, `segment` | The lookup engine and the tokenizer |
 | `server/internal/datapkg`, `sync` | Data packages (ids, writers, builder, registry) and the paged sync pull |
 | `server/internal/auth`, `ratelimit`, `secretbox`, `netguard` | Accounts, sessions, two-step sign-in and tokens; throttling; sealing with `QINQIN_SECRET`; the outbound address guard |
+| `server/internal/reqmemo` | Values a request reads over and over (the permission defaults), read once per request and forgotten when it ends |
 | `server/internal/periodic` | The one loop every background job on a timer runs in (janitors, reminders, watches): its schedule, its stop, and panic recovery per pass |
 | `server/internal/ai`, `journal`, `mail`, `i18n` | AI providers, the journal's storage, photos and OCR, the mail queue and its catalogue (`mail/messages/`), the Go message formatter |
 | `server/internal/features`, `keyed`, `grammar` | The feature switches, the keyed rows store, grammar packs and the `grammar` lesson-run event |

@@ -96,16 +96,39 @@ func Today(ctx context.Context, db *sql.DB, userID int64, now time.Time) (studyd
 	return hist, hist.DayOf(now), nil
 }
 
+// Day is a person's learner-day history and their date today, read once
+// and handed to every number computed for them in one request (#589).
+type Day struct {
+	Hist  studyday.History
+	Today studyday.Date
+}
+
+// DayOf reads the person's Day at now.
+func DayOf(ctx context.Context, db *sql.DB, userID int64, now time.Time) (Day, error) {
+	hist, today, err := Today(ctx, db, userID, now)
+	return Day{Hist: hist, Today: today}, err
+}
+
 // Numbers computes the items of sh for userID at now.
 func Numbers(ctx context.Context, db *sql.DB, userID int64, sh Sharing, now time.Time) (Shared, error) {
+	if !sh.Any() {
+		return Shared{}, nil
+	}
+	d, err := DayOf(ctx, db, userID, now)
+	if err != nil {
+		return Shared{}, err
+	}
+	return NumbersOn(ctx, db, userID, sh, d)
+}
+
+// NumbersOn is Numbers for a Day already read.
+func NumbersOn(ctx context.Context, db *sql.DB, userID int64, sh Sharing, d Day) (Shared, error) {
 	var out Shared
 	if !sh.Any() {
 		return out, nil
 	}
-	hist, today, err := Today(ctx, db, userID, now)
-	if err != nil {
-		return out, err
-	}
+	hist, today := d.Hist, d.Today
+	var err error
 	if sh.Streak {
 		if out.Streak, err = streakOf(ctx, db, userID, hist, today); err != nil {
 			return out, err
@@ -208,10 +231,16 @@ func studyTime(ctx context.Context, db *sql.DB, userID int64, hist studyday.Hist
 // DaysReached counts the learner days of the ISO week starting at monday
 // (up to today) on which the person studied at least minutes.
 func DaysReached(ctx context.Context, db *sql.DB, userID int64, monday studyday.Date, minutes int, now time.Time) (int, error) {
-	hist, today, err := Today(ctx, db, userID, now)
+	d, err := DayOf(ctx, db, userID, now)
 	if err != nil {
 		return 0, err
 	}
+	return DaysReachedOn(ctx, db, userID, d, monday, minutes)
+}
+
+// DaysReachedOn is DaysReached for a Day already read.
+func DaysReachedOn(ctx context.Context, db *sql.DB, userID int64, d Day, monday studyday.Date, minutes int) (int, error) {
+	hist, today := d.Hist, d.Today
 	to := monday.AddDays(6)
 	if today.Before(to) {
 		to = today
@@ -369,20 +398,27 @@ func goalsOf(ctx context.Context, db *sql.DB, userID int64, hist studyday.Histor
 	return out, nil
 }
 
-// newCards counts the cards whose first valid review is on today.
+// newCards counts the cards whose first valid review is on today: the cards
+// with a valid review today and none before it. Each card reviewed today is
+// one probe of idx_study_events_review_card (migration 128), so the cost
+// follows today's reviews, not the whole history (#589).
 func newCards(ctx context.Context, db *sql.DB, userID, ws int64, hist studyday.History, today studyday.Date) (int, error) {
 	win := hist.Windows(today, today)
 	if len(win) == 0 {
 		return 0, nil
 	}
 	const layout = "2006-01-02T15:04:05Z"
+	// card is the indexed expression; valid is the goals contract's valid
+	// review (a text card id that is not empty, an integer grade 1 to 4).
+	const card = `(CASE WHEN json_valid(payload) THEN json_extract(payload, '$.cardId') END)`
+	const valid = `json_valid(payload) AND json_type(payload, '$.cardId') = 'text' AND json_extract(payload, '$.cardId') <> ''
+		AND json_type(payload, '$.grade') = 'integer' AND json_extract(payload, '$.grade') BETWEEN 1 AND 4`
 	var n int
 	err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM (
-		SELECT json_extract(payload, '$.cardId') AS c, MIN(ts) AS first FROM study_events
-		WHERE user_id = ? AND workspace_id = ? AND type = 'review' AND json_valid(payload)
-		AND json_type(payload, '$.cardId') = 'text' AND json_extract(payload, '$.cardId') <> ''
-		AND json_type(payload, '$.grade') = 'integer' AND json_extract(payload, '$.grade') BETWEEN 1 AND 4
-		GROUP BY c) WHERE first >= ? AND first < ?`,
+		SELECT DISTINCT `+card+` AS c FROM study_events
+		WHERE user_id = ?1 AND workspace_id = ?2 AND type = 'review' AND ts >= ?3 AND ts < ?4 AND `+valid+`) today
+		WHERE NOT EXISTS (SELECT 1 FROM study_events INDEXED BY idx_study_events_review_card
+			WHERE user_id = ?1 AND workspace_id = ?2 AND type = 'review' AND `+card+` = today.c AND ts < ?3 AND `+valid+`)`,
 		userID, ws, win[0].Start.UTC().Format(layout), win[0].End.UTC().Format(layout)).Scan(&n)
 	if err != nil {
 		return 0, fmt.Errorf("friends: new cards: %w", err)

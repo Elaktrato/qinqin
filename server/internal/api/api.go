@@ -27,6 +27,7 @@ import (
 	"qinqin/internal/maintenance"
 	"qinqin/internal/pack"
 	"qinqin/internal/periodic"
+	"qinqin/internal/reqmemo"
 	"qinqin/internal/secheaders"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/update"
@@ -351,7 +352,15 @@ func (s *server) handler() http.Handler {
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 		rules[rt.pattern] = rt.token
 	}
-	return recoverPanics(s.cookieGate(s.cors(mux, rules, codedUnmatched(mux))))
+	return recoverPanics(withRequestMemo(s.cookieGate(s.cors(mux, rules, codedUnmatched(mux)))))
+}
+
+// withRequestMemo gives every request its own reqmemo: data a request reads
+// over and over (the permission defaults) is read once per request (#586).
+func withRequestMemo(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		next.ServeHTTP(w, r.WithContext(reqmemo.With(r.Context())))
+	})
 }
 
 // withRevokeHook lets every credential revocation a request causes also drop
