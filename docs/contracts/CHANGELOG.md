@@ -15,7 +15,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/admin/registrations`** (`auth/registrations.json`): each request gains `provider` (`{id, name}` or
   null), `providerGroups` (`[{id, name}]`, pre-selected on approval) and `providerAdmin`. Approving a provider sign-up
   makes an account without a password linked to the provider account (409 `oidc_subject_taken` when another account
-  linked it meanwhile, 409 `provider_disabled` while the provider is turned off); it never gives the admin
+  linked it meanwhile, 409 `oidc_provider_disabled` while the provider is turned off); it never gives the admin
   role. A client reads missing members as null, `[]` and false.
 - **`/api/admin/oidc/providers`** (`auth/oidc.json`): a provider gains `groupsClaim` and `groupRules`
   (`[{value, group: {id, name} | null, admin}]`); POST and PUT take `groupsClaim` and `groupRules`

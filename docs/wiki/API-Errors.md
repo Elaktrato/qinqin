@@ -62,7 +62,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_provider` | 422 | A sign-in provider's settings are not valid; field names the slug, name, issuer (https without query or fragment; it cannot change), clientId or scopes. |
 | `provider_slug_taken` | 409 | Another sign-in provider already uses this short name. |
 | `provider_discovery_failed` | 422 | Saving an enabled provider: its issuer could not be discovered over HTTPS with the same issuer, an HTTPS token endpoint and keys, and S256 PKCE when it lists methods; reason is a word (issuer_mismatch, insecure, blocked, timeout, document, no_pkce, failed). Save it disabled to keep the settings. |
-| `provider_disabled` | 409 | AI routes: the chosen provider is turned off on this server (QINQIN_AI_PROVIDERS). |
+| `oidc_provider_disabled` | 409 | Approving a sign-up through a sign-in provider that is turned off now (#379, registrations.json): the account could not sign in. Turn the provider on again, or deny the sign-up. |
 | `provider_has_links` | 409 | A sign-in provider with linked accounts cannot be deleted (links counts them); disable it instead. |
 | `confirmation_invalid` | 403 | The passkeyConfirmation or providerConfirmation (#337) of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |
@@ -149,6 +149,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_token_request` | 422 | Name (1-64 characters), scope (read or write) or expiry (1-365 days) out of range; the message names the field. |
 | `no_key` | 409 | AI routes: no API key is stored for the active provider. Add one in Settings → AI. |
 | `no_selection` | 409 | AI routes: no provider is chosen (several keys, none active). |
+| `provider_disabled` | 409 | AI routes: the chosen provider is turned off on this server (QINQIN_AI_PROVIDERS). |
 | `ai_disabled` | 409 | AI routes: QINQIN_SECRET is missing or invalid, or the server's AI provider setting is invalid; no key can be stored or used. |
 | `key_undecryptable` | 409 | AI routes: the stored key was sealed with another QINQIN_SECRET and cannot be read; enter it again. |
 | `in_flight` | 409 | AI routes: another AI request of this user is still running. |
