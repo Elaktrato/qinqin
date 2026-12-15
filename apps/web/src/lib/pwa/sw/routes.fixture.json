@@ -44,6 +44,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/admin/ai/server",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "DELETE /api/admin/announcements/{id}",
 		"access": "admin"
 	},
@@ -322,6 +326,14 @@
 	{
 		"pattern": "GET /api/activity/sharing",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/admin/ai/budgets",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/ai/server",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "GET /api/admin/announcements",
@@ -1806,6 +1818,26 @@
 	{
 		"pattern": "PUT /api/activity/sharing",
 		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/admin/ai/budgets/groups/{id}",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/ai/budgets/server",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/ai/budgets/total",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/ai/budgets/users/{id}",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/ai/server",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "PUT /api/admin/defaults",

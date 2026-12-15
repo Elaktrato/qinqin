@@ -70,6 +70,10 @@ var auditKeys = map[string]bool{
 	// Group books (#583): the shared book's row id (never its title); the
 	// group goes in "groupId".
 	"bookId": true,
+	// AI budgets (#342): the monthly limit of calls a change set ("tokens"
+	// is its token limit; a key left out is not set). The server's key
+	// uses "field" and "to", and "provider" (a provider id).
+	"calls": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

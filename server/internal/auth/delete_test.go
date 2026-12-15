@@ -80,6 +80,9 @@ var seedSQL = map[string][]string{
 	"dictionaries": {`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, scope, owner_user_id, installed_by, local)
 		VALUES ('~u' || ?1 || '.seed', 'd', '1', 'CC0', 'a', 't', 'personal', ?1, ?1, 1)`},
 	"user_storage_quotas": {`INSERT INTO user_storage_quotas (user_id, total_bytes, updated_at) VALUES (?1, 100, 't')`},
+	// #342: an AI budget for the account and its use of the server's key.
+	"user_ai_budgets": {`INSERT INTO user_ai_budgets (user_id, calls, updated_at) VALUES (?1, 10, 't')`},
+	"ai_server_usage": {`INSERT INTO ai_server_usage (user_id, month, calls) VALUES (?1, '2026-12', 1)`},
 	// #320: an announcement the user wrote (kept, author cleared) and the
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,

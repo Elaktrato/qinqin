@@ -46,6 +46,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "DELETE /api/admin/ai/server",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/admin/announcements/{id}",
 			"class": "write"
 		},
@@ -323,6 +327,14 @@
 		},
 		{
 			"pattern": "GET /api/activity/sharing",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/ai/budgets",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/ai/server",
 			"class": "read"
 		},
 		{
@@ -1807,6 +1819,26 @@
 		},
 		{
 			"pattern": "PUT /api/activity/sharing",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/server",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/total",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/users/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/server",
 			"class": "write"
 		},
 		{

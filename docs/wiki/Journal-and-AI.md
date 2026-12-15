@@ -94,6 +94,12 @@ Settings → AI shows, where you type a key, "Your journal text, conversation me
 
 A custom endpoint shows "Added by your admin · <host>" wherever you type a key for it, and may not need a key at all. Proton's Lumo has no public API today, so it is not built in; an administrator can add it as a custom endpoint if Proton ships an OpenAI-compatible API.
 
+### AI from your server
+
+Your administrator may provide AI for your group (#342). Then Settings → AI says **"AI is provided by your server"** with the provider and model, and you need no key: every AI button works with the server's key. Below it is your **budget for this month** (calls and tokens, if your administrator set limits) and when it starts again. Your text goes to that provider through your server's account, and the provider's terms apply.
+
+When your budget is used up, AI buttons say so until the first of the next month. If you are allowed your own key, you can add one at any time: your own key is used from then on and never counts toward the budget. Remove it to go back to the server's AI.
+
 ## What is sent, and when
 
 Only when you press an AI button, and only to the active provider: the entry text (up to 5,000 characters) with your guidance for a review; recently studied words and the openings of your last entries for topic ideas; for each conversation turn your new message, the last 12 messages, the topic, your level, your guidance and up to 40 of your most recently studied words (never your whole deck); one re-encoded photo for a transcription; for a [translation exercise](Practice-and-drills#translation-chinese-and-japanese), the sentence, its original (Tatoeba or course) and your answer, or for new AI sentences the level and up to 40 recently studied words; for [comprehension questions](Reader#check-my-understanding), the chapter's text (up to 6,000 characters) and your level, and to judge a short answer the same text, the question, its model answer and your answer; or, for [AI examples](Searching-and-entries#ai-examples), the word, its first reading, up to five of its meanings, up to ten of its existing examples (your own saved sentences among them) and your level. Nothing is sent when you open the page or pick a photo. If a reply is not valid in the expected shape, the server asks once more (a second counted call), and otherwise reports a bad reply; nothing from a malformed reply reaches the page.

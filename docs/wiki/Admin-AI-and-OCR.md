@@ -1,6 +1,6 @@
 # AI providers and offline OCR
 
-The AI features (the Journal's review with corrections, topic ideas, the conversation partner and reading a photo of a page, Search's photo lookup, and AI example sentences on a dictionary entry) use **each user's own API key** for a provider they choose; qinqin ships none. How people use them is on [Journal and AI providers](Journal-and-AI). This page is what the server owner decides.
+The AI features (the Journal's review with corrections, topic ideas, the conversation partner and reading a photo of a page, Search's photo lookup, and AI example sentences on a dictionary entry) use **each user's own API key** for a provider they choose, or [a key you provide for the server](#ai-provided-by-the-server) to the groups you choose; qinqin ships none. How people use them is on [Journal and AI providers](Journal-and-AI). This page is what the server owner decides.
 
 > **Status.** The provider integrations are tested against fake providers only; the project owner has not yet tried them with real keys. Some provider details are marked `UNVERIFIED 2026-11-15` in `server/internal/ai/registry.go` (see "Provider notes").
 
@@ -47,6 +47,20 @@ Because any user can trigger calls to it, the server treats the address as a thr
 - The address actually dialled is checked after DNS, so a host name that resolves to a blocked address is refused, DNS rebinding included. Redirects are not followed, so a key never travels to another host. Custom endpoints never use an HTTP proxy (the check needs the dialled address).
 - A name may not look like a built-in provider, so an endpoint cannot pose as "OpenAI" to collect keys.
 - With `custom` missing from `QINQIN_AI_PROVIDERS` the routes answer 409 `provider_disabled`.
+
+## AI provided by the server
+
+You can pay for AI for some of your users, for example a class, instead of each bringing their own key (#342). In **Server admin → AI → AI for your users**:
+
+1. **Server key**: pick a provider (a built-in one or one of your custom endpoints), enter your API key and a model, and save. The key is checked with one call to the provider (on your own hourly limit), sealed with `QINQIN_SECRET` like users' keys, and only its last four characters are shown again. Saving, changing and removing it ask for your password. Learners cannot change the model, so choose a cheap one.
+2. **Who may use it**: the group permission **AI with the server's key** (`aiServerKey`) is **off by default**, unlike every other permission. Allow it for the groups whose AI you pay for in Server admin → Groups → a group → Permissions, or turn its default on for everyone. Server admins may always use it.
+3. **Budgets** (optional): a monthly limit of **calls** and of **tokens** (input and output together), counted per calendar month in UTC. Set a **default per person**, a budget per **group** (for each member, not one pot; a person in several groups gets the most generous one), an **override** for one person, and a **total** for everyone together. Empty means "not set here", 0 means "no limit". Nothing set means only the hourly limit applies.
+
+Who uses which key: a person who has a key of their own selected keeps using it, and it never counts toward a budget. Otherwise, if their groups allow it, their AI requests (journal reviews, conversations, follow-up questions, examples, translations, photo reading, comprehension questions, and AI voices when your key's provider speaks) go with your key. If a person's own key is not allowed (`aiOwnKey` denied), your key stands in for it.
+
+When a budget is used up, requests are refused ("You have used your AI budget for this month") until the first of the next month; the person can still add a key of their own if they are allowed to. A request that crosses a limit is finished, so a month can end slightly over it. The page lists this month's spending in total, per person and per group. Spending is kept for 13 months.
+
+**Privacy.** Requests with your key go through your account with the provider, which sees them as yours, and your provider's terms apply. Settings → AI tells every person whose AI comes from the server that their text goes to that provider through the server's account. The server stores the same call records as for users' own keys (kind, model, tokens; never the text) and a monthly sum per person.
 
 ## Limits
 

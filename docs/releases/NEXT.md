@@ -12,6 +12,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
+  Server admin → AI and let chosen groups use it (the new group permission "AI with the server's key", off by
+  default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per
+  group and for the whole server, and the page shows this month's spending. Learners see in Settings → AI that their
+  AI comes from the server, their budget, and that their text goes to the provider through the server's account. A
+  learner's own key still comes first and never counts toward a budget.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.

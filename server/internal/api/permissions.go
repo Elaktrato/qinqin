@@ -25,8 +25,8 @@ import (
 //     handler reads the body. keys.json lists the same routes (tested).
 //   - Parts of routes call requirePermission (or permitted) themselves: a
 //     workspace's interfaceLanguage, the appearance row, and every AI call
-//     (runAI, SpeakerFor), so an AI route missing from the table still
-//     cannot reach the provider.
+//     (runAI and the speech handler through aiSource: aiOwnKey for the
+//     person's own key, aiServerKey for the server's, #342).
 
 // gatedRoutes maps each wholly gated route pattern to its key.
 var gatedRoutes = map[string]permissions.Key{
@@ -38,20 +38,12 @@ var gatedRoutes = map[string]permissions.Key{
 
 	"POST /api/shared-decks": permissions.PublishDecks,
 
-	"PUT /api/ai/keys/{provider}":                                  permissions.AIOwnKey,
-	"POST /api/ai/keys/{provider}/test":                            permissions.AIOwnKey,
-	"PUT /api/ai/active":                                           permissions.AIOwnKey,
-	"POST /api/ai/speech":                                          permissions.AIOwnKey,
-	"POST /api/entries/{id}/examples":                              permissions.AIOwnKey,
-	"POST /api/entries/{id}/sentences/{sentenceId}/translation/ai": permissions.AIOwnKey,
-	"POST /api/journal/review":                                     permissions.AIOwnKey,
-	"POST /api/journal/suggestions":                                permissions.AIOwnKey,
-	"POST /api/journal/conversations/{id}/turn":                    permissions.AIOwnKey,
-	"POST /api/journal/entries/{id}/followups/ask":                 permissions.AIOwnKey,
-	"POST /api/journal/conversations/{id}/followups/ask":           permissions.AIOwnKey,
-	"POST /api/translation/prompts/ai":                             permissions.AIOwnKey,
-	"POST /api/translation/exercises":                              permissions.AIOwnKey,
-	"POST /api/translation/exercises/{id}/followups/ask":           permissions.AIOwnKey,
+	"PUT /api/ai/keys/{provider}":       permissions.AIOwnKey,
+	"POST /api/ai/keys/{provider}/test": permissions.AIOwnKey,
+	"PUT /api/ai/active":                permissions.AIOwnKey,
+	// The AI calls themselves are gated in runAI and the speech handler,
+	// not here: a person may send them with the server's key instead
+	// (aiServerKey, #342; aiSource).
 
 	// Group challenges (#334): every route but the group admins' switch.
 	"GET /api/challenges":              permissions.Social,

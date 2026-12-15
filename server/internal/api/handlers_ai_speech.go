@@ -10,7 +10,6 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/aispeech"
-	"qinqin/internal/permissions"
 )
 
 // AI voices (#301, docs/contracts/audio/): the audio of a text spoken by the
@@ -97,12 +96,22 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer release()
-	// Only a call that may run decrypts the key.
-	if err := s.permissionError(r.Context(), u.ID, permissions.AIOwnKey); err != nil { // #319, as runAI
+	// Only a call that may run decrypts the key. #319 and #342, as runAI:
+	// the person's own key for the voice's provider, else the server's.
+	source, err := s.speechSource(r.Context(), u.ID, spec.ID)
+	if err != nil {
 		writeAIError(w, r, err)
 		return
 	}
-	speaker, spec, creds, err := s.ai.SpeakerFor(r.Context(), u.ID, spec.ID)
+	var speaker ai.Speaker
+	var creds ai.Credentials
+	if source == ai.SourceServer {
+		if err = s.checkBudget(r.Context(), u.ID); err == nil {
+			speaker, spec, creds, err = s.ai.ServerSpeakerFor(r.Context(), spec.ID)
+		}
+	} else {
+		speaker, spec, creds, err = s.ai.SpeakerFor(r.Context(), u.ID, spec.ID)
+	}
 	if err != nil {
 		writeAIError(w, r, err)
 		return
@@ -114,7 +123,7 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 	if err == nil && (len(reply.Audio) == 0 || len(reply.Audio) > ai.MaxSpeechBytes || (reply.Ext != "mp3" && reply.Ext != "wav")) {
 		err = ai.ErrBadReply
 	}
-	s.recordAICalls(ctx, u.ID, ai.KindSpeak, spec.ID, model, ai.CallResult{Model: reply.Model, Usage: reply.Usage}, err)
+	s.recordAICalls(ctx, u.ID, ai.KindSpeak, spec.ID, model, source, ai.CallResult{Model: reply.Model, Usage: reply.Usage}, err)
 	if err != nil {
 		// Never err.Error(): provider errors can carry request details.
 		log.Printf("ai speak failed: provider=%s code=%q", spec.ID, ai.Code(err))

@@ -1,0 +1,226 @@
+package api
+
+import (
+	"context"
+	"errors"
+	"log"
+	"time"
+
+	"qinqin/internal/ai"
+	"qinqin/internal/aibudget"
+	"qinqin/internal/permissions"
+)
+
+// Admin-provided AI (#342, docs/contracts/ai-server/): whose key a person's
+// AI request goes with, the budget check before it is sent and the
+// spending recorded after it.
+
+// aiSource decides whose key a person's AI requests go with. A person who
+// may use their own key (aiOwnKey) and has one selected uses it. Otherwise,
+// a person whose groups allow aiServerKey uses the server's key when one
+// is stored and usable. Otherwise their own key is tried as before #342:
+// 403 permission_denied (aiOwnKey) when it is denied, else the usual
+// no_key or no_selection.
+func (s *server) aiSource(ctx context.Context, userID int64) (ai.Source, error) {
+	own, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIOwnKey)
+	if err != nil {
+		return "", err
+	}
+	if own.Allowed && s.ai != nil && s.ai.Selection != nil {
+		_, err := s.ai.Selection.Active(ctx, userID)
+		if err == nil {
+			return ai.SourceOwn, nil
+		}
+		if !errors.Is(err, ai.ErrNoSelection) {
+			return "", err
+		}
+	}
+	server, err := s.serverAIAllowed(ctx, userID)
+	if err != nil {
+		return "", err
+	}
+	if server {
+		return ai.SourceServer, nil
+	}
+	if !own.Allowed {
+		return "", &errPermissionDenied{key: permissions.AIOwnKey}
+	}
+	return ai.SourceOwn, nil
+}
+
+// speechSource is aiSource for an AI voice (#301), which speaks with the
+// voice's provider rather than the selected one: the person's own key for
+// that provider when aiOwnKey allows it, else the server's key when
+// aiServerKey allows it and the server's key is for that provider.
+func (s *server) speechSource(ctx context.Context, userID int64, provider string) (ai.Source, error) {
+	own, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIOwnKey)
+	if err != nil {
+		return "", err
+	}
+	if own.Allowed {
+		_, err := s.ai.Keys.Info(ctx, userID, provider)
+		if err == nil {
+			return ai.SourceOwn, nil
+		}
+		if !errors.Is(err, ai.ErrNoKey) {
+			return "", err
+		}
+	}
+	server, err := s.serverAIAllowed(ctx, userID)
+	if err != nil {
+		return "", err
+	}
+	if server {
+		desc, _, err := s.ai.ServerDescription(ctx)
+		if err != nil {
+			return "", err
+		}
+		if desc.Provider == provider {
+			return ai.SourceServer, nil
+		}
+	}
+	if !own.Allowed {
+		return "", &errPermissionDenied{key: permissions.AIOwnKey}
+	}
+	return ai.SourceOwn, nil
+}
+
+// serverAIAllowed reports whether the person may use the server's key and
+// one is stored and usable now.
+func (s *server) serverAIAllowed(ctx context.Context, userID int64) (bool, error) {
+	d, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIServerKey)
+	if err != nil || !d.Allowed {
+		return false, err
+	}
+	_, ok, err := s.ai.ServerDescription(ctx)
+	return ok, err
+}
+
+// budgetNow reads what a budget check needs: the person's and the total
+// limits, and what the person and everyone spent this month.
+type budgetNow struct {
+	now           time.Time
+	person, total aibudget.Effective
+	spent, all    aibudget.Spent
+}
+
+func (s *server) readBudget(ctx context.Context, userID int64) (budgetNow, error) {
+	b := budgetNow{now: s.now()}
+	month := aibudget.Month(b.now)
+	var err error
+	if b.person, b.total, err = aibudget.EffectiveFor(ctx, s.db, userID); err != nil {
+		return b, err
+	}
+	if b.spent, err = aibudget.SpentBy(ctx, s.db, userID, month); err != nil {
+		return b, err
+	}
+	b.all, err = aibudget.SpentTotal(ctx, s.db, month)
+	return b, err
+}
+
+func (b budgetNow) check() error { return aibudget.Check(b.person, b.spent, b.total, b.all, b.now) }
+
+// budgetStatus is the person's monthly budget of the server's key now.
+func (s *server) budgetStatus(ctx context.Context, userID int64) (*ai.BudgetStatus, error) {
+	b, err := s.readBudget(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+	st := &ai.BudgetStatus{
+		Month: aibudget.Month(b.now), ResetsAt: aibudget.NextMonth(b.now),
+		Calls:  ai.BudgetMeter{Used: b.spent.Calls, Limit: b.person.Calls},
+		Tokens: ai.BudgetMeter{Used: b.spent.Tokens(), Limit: b.person.Tokens},
+	}
+	var ex *aibudget.ExhaustedError
+	if errors.As(b.check(), &ex) {
+		st.Exhausted = ex.Scope
+	}
+	return st, nil
+}
+
+// checkBudget refuses a request with the server's key when a budget is
+// used up (an *aibudget.ExhaustedError, 429 budget_exhausted).
+func (s *server) checkBudget(ctx context.Context, userID int64) error {
+	b, err := s.readBudget(ctx, userID)
+	if err != nil {
+		return err
+	}
+	return b.check()
+}
+
+// recordServerSpend adds the provider calls a request made with the
+// server's key to the person's month. A row that cannot be written is
+// logged, not returned: the answer was paid for already (#408).
+func (s *server) recordServerSpend(ctx context.Context, userID int64, calls []ai.CallUsage) {
+	month := aibudget.Month(s.now())
+	for _, c := range calls {
+		if err := aibudget.Record(ctx, s.db, userID, month, c.Usage.InputTokens, c.Usage.OutputTokens); err != nil {
+			log.Printf("ai: record a call with the server's key: %v", err)
+		}
+	}
+}
+
+// resolveAI resolves the provider, spec and credentials of one call for a
+// source: the person's own (ai.Service.For) or the server's, after the
+// budget check.
+func (s *server) resolveAI(ctx context.Context, userID int64, source ai.Source) (ai.Provider, ai.ProviderSpec, ai.Credentials, error) {
+	if source != ai.SourceServer {
+		return s.ai.For(ctx, userID)
+	}
+	if err := s.checkBudget(ctx, userID); err != nil {
+		return nil, ai.ProviderSpec{}, ai.Credentials{}, err
+	}
+	return s.ai.ServerFor(ctx)
+}
+
+// aiStatus is the caller's AI status. #319: without aiOwnKey the person's
+// own key is not available (reason permission_denied). #342: a person
+// without a key of their own selected, or without aiOwnKey, whose groups
+// allow aiServerKey sees the server's key as their source, with their
+// budget; it is available while the budget lasts.
+func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) {
+	st, err := s.ai.Status(ctx, userID)
+	if err != nil {
+		return st, err
+	}
+	d, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIOwnKey)
+	if err != nil {
+		return st, err
+	}
+	if !d.Allowed {
+		st.Available, st.Reason = false, "permission_denied"
+	}
+	if st.Available {
+		st.Source = ai.SourceOwn
+		return st, nil
+	}
+	// The server's key stands in only where aiSource would send a request
+	// with it: no own selection, or aiOwnKey denied.
+	if d.Allowed && st.Reason != "no_key" && st.Reason != "no_selection" {
+		return st, nil
+	}
+	allowed, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIServerKey)
+	if err != nil || !allowed.Allowed {
+		return st, err
+	}
+	desc, ok, err := s.ai.ServerDescription(ctx)
+	if err != nil || !ok {
+		return st, err
+	}
+	budget, err := s.budgetStatus(ctx, userID)
+	if err != nil {
+		return st, err
+	}
+	st.Source, st.Server, st.Budget = ai.SourceServer, &desc, budget
+	st.Provider = desc.Provider
+	if s.ai.Fake {
+		st.Provider = "fake"
+	}
+	st.Active = &ai.ActiveInfo{Provider: desc.Provider, Name: desc.Name, Model: desc.Model, Vision: desc.Vision, Structured: desc.Structured}
+	st.Models = []ai.ModelInfo{}
+	st.Available, st.Reason = true, ""
+	if budget.Exhausted != "" {
+		st.Available, st.Reason = false, "budget_exhausted"
+	}
+	return st, nil
+}

@@ -5,6 +5,25 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #342 — admin-provided AI with monthly budgets (contract 182)
+
+- **New folder `ai-server/`** (`README.md`, `budget.json`, `api.json`): the server's own AI key, whose key a request
+  uses, and monthly budgets per person (server default, groups, an override) and for the server in total.
+- **New permission key `aiServerKey`** (`group-permissions/keys.json`, `api.json`), the first one **off** by default.
+  The AI call routes are no longer gated as whole routes by `aiOwnKey`: every AI call checks `aiOwnKey` for the
+  person's own key and `aiServerKey` for the server's (`keys.json` parts). A person with neither still gets 403
+  `permission_denied` with `permission: "aiOwnKey"`. Saving, testing and choosing one's own key stay gated by
+  `aiOwnKey` as before.
+- **`GET /api/ai/status`** (and the journal and photo-reading capabilities) gain `source` (`own`, `server` or `""`),
+  and while the source is the server `server` and `budget`; `active` then describes the server's provider and model,
+  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 182).
+- **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key`, `used`, `limit`, `resetsAt`.
+- **New routes** `GET|PUT|DELETE /api/admin/ai/server` (PUT and DELETE re-authenticate: `auth/admin-reauth.json`),
+  `GET /api/admin/ai/budgets`, `PUT /api/admin/ai/budgets/{server,total}`, `/groups/{id}` and `/users/{id}`.
+- **Activity log:** `settings_changed` with `field: "aiServerKey"` (`to` saved or removed, `provider`) and the new
+  action `ai_budget_changed` (`scope`, `groupId` or the target, `calls`, `tokens`); the detail vocabulary gains
+  `calls`.
+
 ## #583 — audit gaps (contract 181)
 
 - **Activity log:** new actions `pack_installed` (`kind`, `packId`: an uploaded, staged or fetched pack, for the

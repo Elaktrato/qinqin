@@ -12,10 +12,13 @@ type Service struct {
 	// Adapters maps a provider family to its adapter.
 	Adapters map[Kind]Provider
 	// Fake replaces every adapter with ai.Fake (QINQIN_AI_PROVIDER=fake).
-	Fake      bool
-	Registry  *Registry
-	Secret    SecretState
-	Keys      *KeyStore
+	Fake     bool
+	Registry *Registry
+	Secret   SecretState
+	Keys     *KeyStore
+	// ServerKey is the administrator's key for the server (#342); nil
+	// without a usable QINQIN_SECRET.
+	ServerKey *ServerKeyStore
 	Selection *Selection
 	Limiter   *Limiter
 }
@@ -54,6 +57,14 @@ type Status struct {
 	Reason string `json:"reason"`
 	// Disabled lists the stored keys' providers the server turned off.
 	Disabled []string `json:"disabledProviders,omitempty"`
+	// Source is whose key requests go with (#342): "own", "server", or ""
+	// while none can be used. The API fills it, with Server and Budget.
+	Source Source `json:"source"`
+	// Server is the server's key when the person may use it (aiServerKey)
+	// and has no key of their own selected.
+	Server *ServerAI `json:"server,omitempty"`
+	// Budget is the person's monthly budget while Source is "server".
+	Budget *BudgetStatus `json:"budget,omitempty"`
 }
 
 func (s *Service) registry() *Registry {
