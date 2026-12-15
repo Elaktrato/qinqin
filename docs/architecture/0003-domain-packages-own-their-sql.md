@@ -99,7 +99,7 @@ Not allowed:
   account deletion: every table with a user reference column, `workspace_id` included, must be in the deletion
   registry.
 - `TestEveryGroupTableHasADeleteRule` (`server/internal/groups/delete_rules_test.go`) does it for the group
-  delete (#591): every table with a `group_id` or `owner_group_id` column or a foreign key to `user_groups` needs
+  delete (#591): every table with a `group_id`, `owner_group_id` or `scope_group` column or a foreign key to `user_groups` needs
   a rule in `groups.Rules` (its rows go, or stay without the group for a stated reason), and a rule needs such a
   table. The group delete tests also check that no such column still names the deleted group.
 - `TestMovedRoutesAnswerAsBefore` (`server/internal/api/domain_pins_test.go`) compares the answers of the moved

@@ -10,13 +10,13 @@ import (
 )
 
 // groupColumns lists every (table, column) of the migrated schema that
-// refers to a group: a group_id or owner_group_id column, or a foreign key
-// to user_groups.
+// refers to a group: a group_id, owner_group_id or scope_group column, or a
+// foreign key to user_groups.
 func groupColumns(t *testing.T, db *sql.DB) [][2]string {
 	t.Helper()
 	rows, err := db.Query(`
 		SELECT m.name, p.name FROM sqlite_master m, pragma_table_info(m.name) p
-		WHERE m.type = 'table' AND m.name NOT LIKE 'sqlite_%' AND p.name IN ('group_id', 'owner_group_id')
+		WHERE m.type = 'table' AND m.name NOT LIKE 'sqlite_%' AND p.name IN ('group_id', 'owner_group_id', 'scope_group')
 		UNION
 		SELECT m.name, f."from" FROM sqlite_master m, pragma_foreign_key_list(m.name) f
 		WHERE m.type = 'table' AND m.name NOT LIKE 'sqlite_%' AND f."table" = 'user_groups'
@@ -75,6 +75,9 @@ func TestEveryGroupTableHasADeleteRule(t *testing.T) {
 func noGroupRefs(t *testing.T, db *sql.DB, gid int64) {
 	t.Helper()
 	for _, c := range groupColumns(t, db) {
+		if c == [2]string{"hidden_content", "scope_group"} { // kept (see its rule)
+			continue
+		}
 		var n int
 		if err := db.QueryRow(`SELECT COUNT(*) FROM "`+c[0]+`" WHERE "`+c[1]+`" = ?`, gid).Scan(&n); err != nil {
 			t.Fatal(err)

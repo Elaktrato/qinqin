@@ -13,8 +13,8 @@ import (
 	"qinqin/internal/pack"
 )
 
-// Rule is what Delete does with one table that refers to groups (a group_id
-// or owner_group_id column, or a foreign key to user_groups). Keep is empty
+// Rule is what Delete does with one table that refers to groups (a group_id,
+// owner_group_id or scope_group column, or a foreign key to user_groups). Keep is empty
 // when the group's rows go, else why they stay (without the group). Also
 // names the other group tables the same rule handles. TestEveryGroupTable
 // HasADeleteRule fails for a table with no rule.
@@ -55,6 +55,9 @@ var deleteRules = []rule{
 		sql: []string{`UPDATE reports SET group_id = NULL WHERE group_id = ?1`}},
 	{Rule: Rule{Table: "safety_warnings", Keep: "moderation records stay with the server, without the group (#329)"},
 		sql: []string{`UPDATE safety_warnings SET group_id = NULL WHERE group_id = ?1`}},
+	// A group admin's hide (#329, migration 103: hidden_content.scope_group)
+	// applies to that group's queue only, which is gone; it is left as is.
+	{Rule: Rule{Table: "hidden_content", Keep: "a hide scoped to the group (scope_group) applies to no queue once the group is gone"}},
 	gone("inactivity_exempt_groups"), // its exemption from the inactive account policy (#341)
 	gone("group_usage_days"),         // the dashboard's kept days (#382)
 	// Its shared decks (#142, migration 098) go with it, never widened to
