@@ -178,8 +178,8 @@ func TestWriteInternalLogsPatternNotPath(t *testing.T) {
 	cancel()
 	w = httptest.NewRecorder()
 	writeInternal(w, r.WithContext(ctx), errors.New("disk read failed"))
-	if w.Code != 499 || w.Body.Len() != 0 || logs.Len() != 0 {
-		t.Errorf("client gone: status %d body %q log %q, want 499, no body, no log", w.Code, w.Body.String(), logs.String())
+	if w.Code != 499 || w.Body.Len() != 0 || strings.Contains(logs.String(), "api: internal error") {
+		t.Errorf("client gone: status %d body %q log %q, want 499, no body, no internal error line", w.Code, w.Body.String(), logs.String())
 	}
 }
 

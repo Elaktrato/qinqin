@@ -166,7 +166,7 @@ func decodeHash(encoded string) (salt, key []byte, p argonParams, err error) {
 		return nil, nil, p, fmt.Errorf("malformed argon2id key: %w", err)
 	}
 	if len(salt) == 0 || len(key) == 0 {
-		return nil, nil, p, fmt.Errorf("empty salt or key in %q", encoded)
+		return nil, nil, p, errors.New("empty salt or key")
 	}
 	return salt, key, p, nil
 }

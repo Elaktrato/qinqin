@@ -3,6 +3,7 @@ package api
 import (
 	"cmp"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"slices"
@@ -229,7 +230,7 @@ func (s *adminAPI) handleAdminRemoveStorageOrphans(w http.ResponseWriter, r *htt
 	})
 	if aerr := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "storage_orphans_removed", ActorID: admin.ID,
 		Detail: map[string]any{"count": files, "bytes": bytes}}); aerr != nil || err != nil {
-		writeInternal(w, r, errors.Join(err, aerr))
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, aerr))
 		return
 	}
 	s.markStorageStale()

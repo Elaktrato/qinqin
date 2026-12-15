@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/url"
 	"time"
@@ -242,7 +243,7 @@ func (s *authAPI) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r, errors.Join(err, serr))
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	if !st.TOTP {
@@ -318,7 +319,7 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r, errors.Join(err, serr))
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	if req.Enabled {

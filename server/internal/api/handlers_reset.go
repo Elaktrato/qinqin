@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"time"
@@ -221,7 +222,7 @@ func (s *authAPI) handleResetRequest(w http.ResponseWriter, r *http.Request) {
 	target, err := auth.FindMailTarget(r.Context(), s.db, login)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r, errors.Join(err, serr))
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	// With the email policy off the stored addresses are dormant.

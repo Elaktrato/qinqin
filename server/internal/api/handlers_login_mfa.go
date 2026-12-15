@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"strings"
@@ -305,7 +306,7 @@ func (s *authAPI) handleLoginMFAEmail(w http.ResponseWriter, r *http.Request) {
 	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r, errors.Join(err, serr))
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	// The email method is on offer exactly when the plan said so.
@@ -473,7 +474,7 @@ func (s *authAPI) handleEmailLoginStart(w http.ResponseWriter, r *http.Request) 
 	target, err := auth.FindMailTarget(r.Context(), s.db, login)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r, errors.Join(err, serr))
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	eligible := target.UserID != 0 && target.Eligible && set.EmailPolicy != "off"
