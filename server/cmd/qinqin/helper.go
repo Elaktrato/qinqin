@@ -120,6 +120,13 @@ func helperLauncherCmd(args []string) error {
 	if os.Getuid() == 0 || os.Geteuid() == 0 {
 		return fmt.Errorf("%s does not run as root", helperLauncherArg)
 	}
+	// A tool it starts runs as the same user: it must not inherit the
+	// server's socket (fd 3 came without close-on-exec), nor attach to this
+	// process to take it (ptrace, /proc/<pid>/fd).
+	if err := unix.Prctl(unix.PR_SET_DUMPABLE, 0, 0, 0, 0); err != nil {
+		return fmt.Errorf("%s: %w", helperLauncherArg, err)
+	}
+	unix.CloseOnExec(3)
 	tools := map[string]string{}
 	for _, a := range args {
 		name, path, ok := strings.Cut(a, "=")

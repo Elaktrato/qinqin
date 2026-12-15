@@ -250,7 +250,7 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   `QINQIN_HELPER_AS`): before the server drops to its user, a launcher starts as that user and runs Tesseract for it,
   so a photo that exploits Tesseract cannot reach the data directory, the server's process or its environment. The
   photo goes in on standard input (no temporary file) and the text comes back on standard output; the launcher runs
-  only that binary, with an empty environment but for `TESSDATA_PREFIX`. A `TESSDATA_PREFIX` you set must be readable
+  only that binary, with an empty environment but for `OMP_THREAD_LIMIT` and `TESSDATA_PREFIX`, and no descriptor but its standard input and output. A `TESSDATA_PREFIX` you set must be readable
   by uid 10002 (the image's own models are). Without a root start, or with `QINQIN_HELPER_AS=` empty, Tesseract runs as
   the server's user. It reads only a JPEG the server has decoded and encoded again itself.
 - **Resource caps** (`mem_limit`, `cpus` in the compose file) are commented out on purpose; set them once you know

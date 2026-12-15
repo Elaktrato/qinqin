@@ -71,12 +71,14 @@ func TestHelperLauncherRunsAsTheHelperUserAsRoot(t *testing.T) {
 		f.Close()
 	}()
 	var out bytes.Buffer
-	err = helperproc.Run(context.Background(), helperproc.Cmd{Tool: "sh", Args: []string{"-c", `id -u; id -G; cat "$0" 2>/dev/null || echo denied; cat`, secret},
+	err = helperproc.Run(context.Background(), helperproc.Cmd{Tool: "sh", Args: []string{"-c", `id -u; id -G; cat "$0" 2>/dev/null || echo denied; ls /proc/self/fd | tr '\n' ' '; echo; cat`, secret},
 		Stdin: strings.NewReader("photo"), Stdout: &out})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := out.String(); got != "10002\n10002\ndenied\nphoto" {
+	// Only its stdio (and the descriptor ls reads the list through): not
+	// the launcher's socket to the server.
+	if got := out.String(); got != "10002\n10002\ndenied\n0 1 2 3 \nphoto" {
 		t.Fatalf("the helper ran as %q", got)
 	}
 }
