@@ -3,6 +3,7 @@ package sync_test
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -15,6 +16,7 @@ import (
 
 	"qinqin/internal/api"
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	chinsync "qinqin/internal/sync"
 )
@@ -318,6 +320,10 @@ func TestPushWithNothingToWrite(t *testing.T) {
 	ctx := context.Background()
 	sqlDB := dbtest.Open(t)
 	alice := newUser(t, sqlDB, "alice")
+	ws := newWorkspace(t, sqlDB, alice)
+	begins := 0
+	restore := dbx.SetAfterBeginForTests(func(*sql.Tx) { begins++ })
+	defer restore()
 	res, err := chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{})
 	if err != nil || res.DataRefused != 0 || res.Skipped == nil {
 		t.Fatalf("empty push = %+v, %v", res, err)
@@ -325,5 +331,11 @@ func TestPushWithNothingToWrite(t *testing.T) {
 	res, err = chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{Rows: []model.KeyedRow{{Key: "card:x", Data: json.RawMessage(`{}`), UpdatedAt: time.Now()}}})
 	if err != nil || res.DataRefused != 1 || res.DataAccepted != 0 || res.Skipped == nil {
 		t.Fatalf("refused-only push = %+v, %v", res, err)
+	}
+	if begins != 0 {
+		t.Errorf("%d write transactions for pushes with nothing to write", begins)
+	}
+	if _, err := chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{Events: []model.StudyEvent{eventItem("01J00000000000000000000001", ws)}}); err != nil || begins != 1 {
+		t.Errorf("a push that writes: %v, %d write transactions, want 1", err, begins)
 	}
 }
