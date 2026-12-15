@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"compress/gzip"
 	"io"
+	"io/fs"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -152,6 +153,17 @@ func TestCompressedRevalidation(t *testing.T) {
 	if got := rec.Header().Get("Cache-Control"); got != "no-store" {
 		t.Errorf("index 304 Cache-Control = %q, want no-store", got)
 	}
+	// A client holding the plain file's ETag that now accepts br gets the br
+	// copy: the copy has its own validator, so the plain one does not match.
+	plain := do(h, http.MethodGet, "/", nil).Header().Get("ETag")
+	if plain == etag {
+		t.Fatalf("plain and br ETags are both %s", plain)
+	}
+	rec = do(h, http.MethodGet, "/", map[string]string{"Accept-Encoding": "br", "If-None-Match": plain})
+	if rec.Code != http.StatusOK || rec.Header().Get("Content-Encoding") != "br" || rec.Header().Get("ETag") != etag ||
+		rec.Body.String() != string(fsys["index.html.br"].Data) {
+		t.Errorf("plain ETag with br = %d %v, want 200 with the br copy", rec.Code, rec.Header())
+	}
 }
 
 func TestHeadOfCompressedCopy(t *testing.T) {
@@ -232,6 +244,32 @@ func TestCopiesAreNotServedAtTheirOwnPath(t *testing.T) {
 	rec := do(h, http.MethodGet, "/release.tar.gz", nil)
 	if rec.Body.String() != string(fsys["release.tar.gz"].Data) {
 		t.Errorf("release.tar.gz body = %q", rec.Body.String())
+	}
+}
+
+// noSeekFS hides Seek from the files of a MapFS.
+type noSeekFS struct{ fstest.MapFS }
+
+type noSeekFile struct{ fs.File }
+
+func (f noSeekFS) Open(name string) (fs.File, error) {
+	file, err := f.MapFS.Open(name)
+	if err != nil {
+		return nil, err
+	}
+	return noSeekFile{file}, nil
+}
+
+func TestFileThatCannotSeekIsAnError(t *testing.T) {
+	fsys, _ := compressedFS(t)
+	rec := do(webdist.Handler(noSeekFS{fsys}), http.MethodGet, "/"+appJS, map[string]string{"Accept-Encoding": "br"})
+	hd := rec.Header()
+	if rec.Code != http.StatusInternalServerError {
+		t.Fatalf("status = %d, want 500", rec.Code)
+	}
+	// The failed file's headers are not left on the error answer.
+	if hd.Get("Cache-Control") != "no-store" || hd.Get("Vary") != "" || hd.Get("ETag") != "" || hd.Get("Content-Encoding") != "" {
+		t.Errorf("500 headers = %v", hd)
 	}
 }
 

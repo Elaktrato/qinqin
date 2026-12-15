@@ -165,21 +165,13 @@ func (s *server) serveFile(w http.ResponseWriter, r *http.Request, name string) 
 		}
 		return false, err
 	}
-	h := w.Header()
 	ctype := contentType(name)
-	if ctype != "" {
-		h.Set("Content-Type", ctype)
-	}
-	if cc := cacheControl(name); cc != "" {
-		h.Set("Cache-Control", cc)
-	}
 	rep := f.identity
-	if len(f.variants) > 0 {
-		h.Add("Vary", "Accept-Encoding")
-		if v := f.negotiate(r, ctype); v != nil {
-			rep = *v
-		}
+	if v := f.negotiate(r, ctype); v != nil {
+		rep = *v
 	}
+	// Open before writing any header, so the index or the error page that
+	// answers a failed open carries only its own headers.
 	body, err := s.open(rep.name)
 	if err != nil {
 		if absent(err) {
@@ -188,6 +180,16 @@ func (s *server) serveFile(w http.ResponseWriter, r *http.Request, name string) 
 		return false, err
 	}
 	defer body.Close()
+	h := w.Header()
+	if ctype != "" {
+		h.Set("Content-Type", ctype)
+	}
+	if cc := cacheControl(name); cc != "" {
+		h.Set("Cache-Control", cc)
+	}
+	if len(f.variants) > 0 {
+		h.Add("Vary", "Accept-Encoding")
+	}
 	h.Set("ETag", rep.etag)
 	if rep.coding != "" {
 		h.Set("Content-Encoding", rep.coding)

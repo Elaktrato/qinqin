@@ -1,9 +1,9 @@
 package webdist
 
 import (
-	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"io"
 	"io/fs"
 	"net/http"
@@ -140,9 +140,9 @@ type readSeekCloser interface {
 	io.Closer
 }
 
-// open opens name for ServeContent. Embedded files (and os files) can seek,
-// so their bytes are read straight from the binary; a file system whose
-// files cannot is read into memory first.
+// open opens name for ServeContent, which seeks to find the size and to
+// answer ranges. Embedded files, os files and fstest files can seek, so the
+// bytes are read straight from the binary; a file that cannot is an error.
 func (s *server) open(name string) (readSeekCloser, error) {
 	f, err := s.fsys.Open(name)
 	if err != nil {
@@ -151,14 +151,6 @@ func (s *server) open(name string) (readSeekCloser, error) {
 	if rs, ok := f.(readSeekCloser); ok {
 		return rs, nil
 	}
-	defer f.Close()
-	data, err := io.ReadAll(f)
-	if err != nil {
-		return nil, err
-	}
-	return nopCloser{bytes.NewReader(data)}, nil
+	_ = f.Close()
+	return nil, fmt.Errorf("%s: file cannot seek", name)
 }
-
-type nopCloser struct{ *bytes.Reader }
-
-func (nopCloser) Close() error { return nil }
