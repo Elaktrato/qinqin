@@ -44,59 +44,113 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 }
 
 // handOver gives every entry under dir that the user from owns to uid:gid.
-// It works through an os.Root opened on dir, so no path it walks or changes
-// can lead outside dir, even if a link replaces a directory halfway (a
-// process of the new user may already run: a `docker compose exec` next to
-// the server); a link itself is changed, never followed. It enters no mount
-// point below dir (mounts lists them): a bind mount keeps its owners. dir
-// itself goes last, so an interrupted run is redone at the next start; a dir
-// that from no longer owns is taken as done and not walked. It returns how
-// many entries it changed and the first error.
-func handOver(dir string, from, uid, gid int, mounts map[string]bool) (int, error) {
+// It holds each directory open as an os.Root and descends only into a
+// subdirectory it opened itself and found to be the same directory it listed
+// (os.SameFile), so a link swapped in for a directory halfway (a process of
+// the new user may already run: a `docker compose exec` next to the server)
+// is never followed; a link itself is changed, never followed. It enters and
+// changes no mount point below dir (mounts lists them; an entry on another
+// device counts as one), so a bind mount keeps its owners, and it changes no
+// file with a second hard link, which may name a file outside dir. dir itself
+// goes last, so an interrupted run is redone at the next start; a dir that
+// from no longer owns is taken as done and not walked. It returns how many
+// entries it changed, how many it skipped as hard links, and the first error.
+func handOver(dir string, from, uid, gid int, mounts map[string]bool) (changed, linked int, err error) {
 	if abs, err := filepath.Abs(dir); err == nil {
 		dir = abs
 	}
+	if real, err := filepath.EvalSymlinks(dir); err == nil {
+		dir = real
+	}
 	root, ok, err := openOwned(dir, from)
 	if err != nil || !ok {
-		return 0, err
+		return 0, 0, err
 	}
 	defer root.Close()
-	changed := 0
-	var first error
-	keep := func(err error) {
-		if first == nil {
-			first = err
-		}
+	top, err := root.Lstat(".")
+	if err != nil {
+		return 0, 0, err
 	}
-	walkErr := fs.WalkDir(root.FS(), ".", func(p string, d fs.DirEntry, err error) error {
-		if err != nil {
-			keep(err)
-			if d != nil && d.IsDir() && p != "." {
-				return fs.SkipDir
-			}
-			return nil
-		}
-		if p == "." {
-			return nil
-		}
-		if d.IsDir() && mounts[filepath.Join(dir, p)] {
-			return fs.SkipDir
-		}
-		n, err := handOne(root, p, from, uid, gid)
-		if err != nil {
-			keep(err)
-		}
-		changed += n
-		return nil
-	})
-	if walkErr != nil {
-		keep(walkErr)
-	}
-	if first != nil {
-		return changed, first
+	w := walker{from: from, uid: uid, gid: gid, mounts: mounts, dev: device(top)}
+	w.dir(root, dir)
+	if w.err != nil {
+		return w.changed, w.linked, w.err
 	}
 	n, err := handOne(root, ".", from, uid, gid)
-	return changed + n, err
+	return w.changed + n, w.linked, err
+}
+
+type walker struct {
+	from, uid, gid  int
+	mounts          map[string]bool
+	dev             uint64
+	changed, linked int
+	err             error
+}
+
+func (w *walker) keep(err error) {
+	if w.err == nil {
+		w.err = err
+	}
+}
+
+// dir hands over what is in the directory r (at path p), depth first.
+func (w *walker) dir(r *os.Root, p string) {
+	entries, err := fs.ReadDir(r.FS(), ".")
+	if err != nil {
+		w.keep(err)
+		return
+	}
+	for _, e := range entries {
+		name := e.Name()
+		full := filepath.Join(p, name)
+		st, err := r.Lstat(name)
+		if err != nil {
+			w.keep(err)
+			continue
+		}
+		if w.mounts[full] || device(st) != w.dev {
+			continue
+		}
+		if st.IsDir() {
+			sub, err := r.OpenRoot(name)
+			if err != nil {
+				w.keep(err)
+				continue
+			}
+			if st2, err := sub.Lstat("."); err != nil || !os.SameFile(st, st2) {
+				sub.Close()
+				w.keep(fmt.Errorf("%s changed while it was walked", full))
+				continue
+			}
+			w.dir(sub, full)
+			sub.Close()
+		} else if links(st) > 1 {
+			if owner(st) == w.from {
+				w.linked++
+			}
+			continue
+		}
+		n, err := handOne(r, name, w.from, w.uid, w.gid)
+		if err != nil {
+			w.keep(err)
+		}
+		w.changed += n
+	}
+}
+
+func device(st fs.FileInfo) uint64 {
+	if sys, ok := st.Sys().(*syscall.Stat_t); ok {
+		return uint64(sys.Dev)
+	}
+	return 0
+}
+
+func links(st fs.FileInfo) uint64 {
+	if sys, ok := st.Sys().(*syscall.Stat_t); ok {
+		return uint64(sys.Nlink)
+	}
+	return 1
 }
 
 // handOverBackups gives the local backup directory itself, and the archives
@@ -116,6 +170,9 @@ func handOverBackups(dir string, from, uid, gid int) (int, error) {
 	for _, e := range entries {
 		name := e.Name()
 		if !e.Type().IsRegular() || !(strings.HasPrefix(name, "qinqin-backup-") || strings.HasPrefix(name, ".part-")) {
+			continue
+		}
+		if st, err := root.Lstat(name); err != nil || links(st) > 1 {
 			continue
 		}
 		n, err := handOne(root, name, from, uid, gid)
@@ -192,6 +249,16 @@ func owner(st fs.FileInfo) int {
 	return -1
 }
 
+// ownerOf is the owner of path (not following a last link); ok is false when
+// it cannot be read (it does not exist yet).
+func ownerOf(path string) (int, bool) {
+	st, err := os.Lstat(path)
+	if err != nil {
+		return 0, false
+	}
+	return owner(st), true
+}
+
 // mountPoints lists the mount points of this process's mount namespace
 // (/proc/self/mountinfo), so that the hand-over enters none: a bind mount from
 // the host keeps its owners.
@@ -243,7 +310,12 @@ func hasDropCaps() bool {
 	if err != nil {
 		return true
 	}
-	for _, line := range strings.Split(string(b), "\n") {
+	return capsAllowDrop(string(b))
+}
+
+// capsAllowDrop reads CapEff from a /proc/<pid>/status text.
+func capsAllowDrop(status string) bool {
+	for _, line := range strings.Split(status, "\n") {
 		if v, ok := strings.CutPrefix(line, "CapEff:"); ok {
 			caps, err := strconv.ParseUint(strings.TrimSpace(v), 16, 64)
 			if err != nil {
@@ -277,9 +349,18 @@ func dropRoot(getenv func(string) string) error {
 	}
 	backupLocal, agentDir := config.HostDirs(getenv)
 	backupLocal, agentDir = strings.TrimSpace(backupLocal), strings.TrimSpace(agentDir)
-	n, err := handOver(data, 0, uid, gid, mountPoints())
+	if o, ok := ownerOf(data); ok && o != 0 && o != uid {
+		// A host directory another user owns, which root could use anyway:
+		// handing it over is the host's call, so this start stays on uid 0.
+		log.Printf("QINQIN_RUN_AS: %s belongs to uid %d, so the server stays on uid 0; to run it as uid %d, run chown -R %d:%d on that directory on the host, or set QINQIN_RUN_AS=%d:<gid>", data, o, uid, uid, gid, o)
+		return nil
+	}
+	n, linked, err := handOver(data, 0, uid, gid, mountPoints())
 	if n > 0 {
 		log.Printf("gave %d entries in %s to uid %d (#574: the server no longer runs as root)", n, data, uid)
+	}
+	if linked > 0 {
+		log.Printf("left %d files in %s with a second hard link to root; chown them to %d:%d on the host if the server needs them", linked, data, uid, gid)
 	}
 	if err != nil {
 		log.Printf("could not give everything in %s to uid %d: %v; fix it with chown -R %d:%d on the host", data, uid, err, uid, gid)

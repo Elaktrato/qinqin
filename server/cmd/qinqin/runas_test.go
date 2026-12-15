@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -46,19 +47,33 @@ func TestHandOverWalksEverythingButMountsAndLinks(t *testing.T) {
 	must(t, os.WriteFile(filepath.Join(outside, "host-file"), nil, 0o600))
 	must(t, os.Symlink(outside, filepath.Join(dir, "link")))
 	uid, gid := me()
-	// ., backups, backups/old, backups/old/a.tar, link (itself), mnt (the
-	// mount point itself is not entered), qinqin.db.
-	n, err := handOver(dir, uid, uid, gid, map[string]bool{filepath.Join(dir, "mnt"): true})
-	if err != nil || n != 6 {
-		t.Fatalf("n=%d err=%v, want 6 entries", n, err)
+	// ., backups, backups/old, backups/old/a.tar, link (itself), qinqin.db;
+	// not mnt and mounted-file (mount points), not linked and linked-too.
+	// A file mount point is neither changed nor a problem.
+	must(t, os.WriteFile(filepath.Join(dir, "mounted-file"), nil, 0o600))
+	// A file with a second hard link is skipped and counted.
+	must(t, os.WriteFile(filepath.Join(dir, "linked"), nil, 0o600))
+	must(t, os.Link(filepath.Join(dir, "linked"), filepath.Join(dir, "backups", "linked-too")))
+	mounts := map[string]bool{filepath.Join(dir, "mnt"): true, filepath.Join(dir, "mounted-file"): true}
+	n, linked, err := handOver(dir, uid, uid, gid, mounts)
+	if err != nil || n != 6 || linked != 2 {
+		t.Fatalf("n=%d linked=%d err=%v, want 6 entries and 2 hard links", n, linked, err)
 	}
 	// A relative directory is matched against absolute mount points.
 	wd, _ := os.Getwd()
 	must(t, os.Chdir(filepath.Dir(dir)))
 	defer os.Chdir(wd)
-	n, err = handOver(filepath.Base(dir), uid, uid, gid, map[string]bool{filepath.Join(dir, "mnt"): true})
+	n, _, err = handOver(filepath.Base(dir), uid, uid, gid, mounts)
 	if err != nil || n != 6 {
 		t.Fatalf("relative: n=%d err=%v", n, err)
+	}
+	// A directory reached through a linked parent is matched against the
+	// mount points by its real path.
+	alias := filepath.Join(t.TempDir(), "alias")
+	must(t, os.Symlink(filepath.Dir(dir), alias))
+	n, _, err = handOver(filepath.Join(alias, filepath.Base(dir)), uid, uid, gid, mounts)
+	if err != nil || n != 6 {
+		t.Fatalf("through a linked parent: n=%d err=%v", n, err)
 	}
 }
 
@@ -66,7 +81,7 @@ func TestHandOverLeavesADirectoryAnotherUserOwns(t *testing.T) {
 	dir := t.TempDir()
 	must(t, os.WriteFile(filepath.Join(dir, "qinqin.db"), nil, 0o600))
 	uid, gid := me()
-	n, err := handOver(dir, uid+1, uid, gid, nil)
+	n, _, err := handOver(dir, uid+1, uid, gid, nil)
 	if err != nil || n != 0 {
 		t.Fatalf("n=%d err=%v: an install already handed over is not walked again", n, err)
 	}
@@ -74,27 +89,24 @@ func TestHandOverLeavesADirectoryAnotherUserOwns(t *testing.T) {
 
 func TestHandOverMissingAndNotADirectory(t *testing.T) {
 	uid, gid := me()
-	if n, err := handOver(filepath.Join(t.TempDir(), "none"), uid, uid, gid, nil); n != 0 || err != nil {
+	if n, _, err := handOver(filepath.Join(t.TempDir(), "none"), uid, uid, gid, nil); n != 0 || err != nil {
 		t.Fatalf("missing: n=%d err=%v", n, err)
 	}
 	f := filepath.Join(t.TempDir(), "file")
 	must(t, os.WriteFile(f, nil, 0o600))
-	if _, err := handOver(f, uid, uid, gid, nil); err == nil {
+	if _, _, err := handOver(f, uid, uid, gid, nil); err == nil {
 		t.Fatal("a file was taken for the data directory")
-	}
-	link := filepath.Join(t.TempDir(), "link")
-	must(t, os.Symlink(t.TempDir(), link))
-	if _, err := handOver(link, uid, uid, gid, nil); err == nil {
-		t.Fatal("a link was followed")
 	}
 }
 
 func TestHandOverBackupsTakesOnlyQinqinArchives(t *testing.T) {
 	dir := t.TempDir()
-	for _, name := range []string{"qinqin-backup-2026-12-01.tar.gz.age", ".part-abc", "host-notes.txt"} {
+	for _, name := range []string{"qinqin-backup-2026-12-01.tar.gz.age", ".part-abc", "host-notes.txt", "qinqin-backup-linked.age"} {
 		must(t, os.WriteFile(filepath.Join(dir, name), nil, 0o600))
 	}
+	must(t, os.Link(filepath.Join(dir, "qinqin-backup-linked.age"), filepath.Join(t.TempDir(), "elsewhere")))
 	must(t, os.Mkdir(filepath.Join(dir, "qinqin-backup-dir"), 0o700))
+	must(t, os.Symlink("/", filepath.Join(dir, "qinqin-backup-link")))
 	uid, gid := me()
 	n, err := handOverBackups(dir, uid, uid, gid)
 	if err != nil || n != 3 {
@@ -114,6 +126,19 @@ func TestHandOverDirOnly(t *testing.T) {
 	must(t, os.Symlink(dir, link))
 	if _, err := handOverDirOnly(link, uid, uid, gid); err == nil {
 		t.Fatal("a link was followed")
+	}
+}
+
+func TestCapsAllowDrop(t *testing.T) {
+	for status, want := range map[string]bool{
+		"Name:\tqinqin\nCapEff:\t00000000a80425fb\n": true,  // Docker's default set
+		"CapEff:\t0000000000000000\n":                false, // cap_drop: [ALL]
+		"CapEff:\t00000000000000c0\n":                false, // SETUID, SETGID, no CHOWN
+		"CapEff:\t00000000000000c1\n":                true,
+	} {
+		if got := capsAllowDrop(status); got != want {
+			t.Errorf("%q: %v, want %v", status, got, want)
+		}
 	}
 }
 
@@ -146,7 +171,7 @@ func TestHandOverAsRoot(t *testing.T) {
 	must(t, os.WriteFile(filepath.Join(dir, "theirs"), nil, 0o600))
 	must(t, os.Chown(filepath.Join(dir, "theirs"), 4242, 4242))
 	must(t, os.WriteFile(filepath.Join(dir, "qinqin.db"), nil, 0o600))
-	if _, err := handOver(dir, 0, 10001, 10001, nil); err != nil {
+	if _, _, err := handOver(dir, 0, 10001, 10001, nil); err != nil {
 		t.Fatal(err)
 	}
 	for name, want := range map[string]int{dir: 10001, filepath.Join(dir, "qinqin.db"): 10001, filepath.Join(dir, "link"): 10001, filepath.Join(dir, "theirs"): 4242, outside: 0} {
@@ -155,6 +180,37 @@ func TestHandOverAsRoot(t *testing.T) {
 		if owner(st) != want {
 			t.Errorf("%s belongs to %d, want %d", name, owner(st), want)
 		}
+	}
+}
+
+// TestDropRootStaysRootOnAnotherUsersDirectory: a host directory uid 1000
+// owns, which root used before #574, is not taken over and the server stays
+// on uid 0 rather than lose its data.
+func TestDropRootStaysRootOnAnotherUsersDirectory(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "2" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	data := filepath.Join(t.TempDir(), "data")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.Chown(data, 1000, 1000))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestDropRootStaysRootOnAnotherUsersDirectory$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=2", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
+	out, err := cmd.Output()
+	if err != nil || string(out) != "uid=0" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err := os.Lstat(data)
+	must(t, err)
+	if owner(st) != 1000 {
+		t.Fatalf("the directory now belongs to %d", owner(st))
 	}
 }
 
