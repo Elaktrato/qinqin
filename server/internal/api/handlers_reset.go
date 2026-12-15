@@ -153,7 +153,7 @@ func (s *authAPI) handleReset(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		token := ""
-		if !plan.challenge() && plan.kind != "changed" {
+		if !plan.challenge() && plan.kind != auth.PlanChanged {
 			if token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
 				writeInternal(w, r, err)
 				return
