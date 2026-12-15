@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Integrity of the committed seed bundle: every .gz/.zip under plugins/data is
+# Integrity of the seed bundle: every .gz/.zip under plugins/data is
 # readable (gzip -t / unzip -t) and the upstream files match the committed
 # SHA-256 manifest (plugins/data/UPSTREAM.sha256, written by fetch-seeds.sh).
+# Most of them are in the remote packs (#421): run `make data` first.
 # Fast (about 25 MB of archives), no network. Run from anywhere:
 #   scripts/check-archives.sh [data-dir]      # default plugins/data
 set -euo pipefail

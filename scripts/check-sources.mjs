@@ -443,6 +443,16 @@ export function noticeProblems(raw) {
 const codePoint = (c) => `U+${c.toString(16).toUpperCase().padStart(4, '0')}`;
 
 /** packDirs lists the subdirectories of dir (none when dir is missing). */
+/** remotePackIds lists the packs plugins/data/remote-packs.tsv pins (#421); none without the file. */
+export function remotePackIds(root) {
+	const file = join(root, 'plugins/data/remote-packs.tsv');
+	if (!existsSync(file)) return [];
+	return readFileSync(file, 'utf8')
+		.split('\n')
+		.filter((l) => l.trim() !== '' && !l.startsWith('#'))
+		.map((l) => l.split('\t')[0]);
+}
+
 function packDirs(dir) {
 	if (!existsSync(dir)) return [];
 	// A dot-folder is a tool's state, not a pack (plugins/data/.fetched, server/tools/datapacks, #421).
@@ -622,6 +632,14 @@ export function checkSources(root) {
 				}
 			}
 		}
+	}
+
+	// The remote packs (#421) are checked like the others once `make data` put them in place; an absent one is one
+	// problem that says so, not a problem for every rule that needs it.
+	const missingRemote = remotePackIds(root).filter((id) => !versions.has(id));
+	if (missingRemote.length > 0) {
+		problems.push(`plugins/data: the remote packs ${missingRemote.join(', ')} are missing; run make data`);
+		return problems;
 	}
 
 	problems.push(...generatedProblems(root, versions));

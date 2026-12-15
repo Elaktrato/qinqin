@@ -30,6 +30,8 @@ jobs:
           persist-credentials: false
       # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416).
       - uses: ./.github/actions/web-browser-setup
+      # The README gallery's server seeds CC-CEDICT and Unihan, remote packs (#421).
+      - uses: ./.github/actions/data-packs
       - name: Build web
         working-directory: apps/web
         run: npm run build

@@ -17,9 +17,11 @@ Manifest fields:
 | `attribution` | yes | who made it, with a link where there is one |
 | `notice` | no | longer caveats shown on the Sources page, for dictionary, frequency, levels and sentences packs: plain text, paragraphs separated by a blank line, links only as `[text](https://…)` (https only), no bidi embedding, override or isolate characters, at most 4,000 bytes. The server rejects a pack whose notice breaks these rules, and `node scripts/check-sources.mjs` checks the committed manifests. A sentences pack's notice is validated the same way, stored with the pack's registry row (migration 027) and shown in the Sources page's Sentences section |
 
-The large packs built from upstream data are also published as zips on `data-*` releases and pinned in
-`remote-packs.tsv` (#421): `make data` downloads and checks them (`server/tools/datapacks`;
-[Data and licences](../../docs/wiki/Data-and-licences.md#remote-packs-release-assets)).
+**Remote packs (#421).** The large packs built from upstream data are not in git: each is a zip on a `data-*` release,
+pinned in `remote-packs.tsv` by size and SHA-256. Run `make data` (from the repository root) before seeding or
+testing: it downloads and checks them into this directory, where they are gitignored (`server/tools/datapacks`;
+[Data and licences](../../docs/wiki/Data-and-licences.md#remote-packs-release-assets)). A pack's tool still writes
+its pack here; publishing a rebuilt one is described there. `seed` warns when a pinned pack is missing.
 
 `license` and `attribution` are checked for every pack here and in
 `plugins/samples/`, and every pack in this directory must be named in
@@ -49,7 +51,7 @@ directory. A reverse proxy in front of qinqin may cap request bodies lower
 import; the import itself keeps running on the server, and the list shows
 the pack once it is done.
 
-Committed (hand-written; the demo is a CC0 sample, the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"):
+Committed (hand-written; the demo is a CC0 sample, the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"; `ja-sentences-openjlpt` and `ja-glosses-openjlpt` in this table are generated remote packs, not in git):
 
 | Pack | Type | Language | Shows |
 |------|------|----------|-------|
@@ -122,9 +124,10 @@ JLPT kanji and word lists; the map hides them even when seeded. Seed them explic
 `qinqin seed --packs plugins/samples` (or `--packs plugins/data,plugins/samples`).
 The seed tests use them as small fixtures.
 
-Committed too (the starter bundle: compressed upstream files as shipped, and
+Remote packs (the starter bundle: compressed upstream files as shipped, and
 the converted Jiten list, with `LICENSE` and `ATTRIBUTION.md` in each
-directory):
+directory; `kanjivg-components`, `unidic-pitch`, and the sentence, glosses and
+Wiktionary pitch packs are remote packs too):
 
 | Pack | Type | Language | Contents |
 |------|------|----------|----------|

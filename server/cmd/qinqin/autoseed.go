@@ -99,6 +99,9 @@ func autoSeed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string
 		if info, err := os.Stat(root); err != nil || !info.IsDir() {
 			continue
 		}
+		if w := remotePacksWarning(root); w != "" {
+			logf("auto-%s", w)
+		}
 		in, err := findPacksIn(root)
 		if err != nil {
 			return fmt.Errorf("auto-seed: %w", err)

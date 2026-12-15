@@ -1,0 +1,15 @@
+name: data-packs
+description: >-
+  The remote packs (#421): downloads the large bundled packs plugins/data/remote-packs.tsv pins (zips on `data-*`
+  releases, about 43 MB) into plugins/data and checks each by size and SHA-256, as `make data` does. The caller checks
+  the repository out and sets up Go (server/go.mod) first.
+
+# Composite actions are checked by scripts/workflows.test.mjs like the workflows: actions pinned to a commit SHA,
+# no `${{ }}` inside a `run:` script, npm ci only.
+runs:
+  using: composite
+  steps:
+    - name: Download and check the remote packs
+      shell: bash
+      working-directory: server
+      run: go run ./tools/datapacks fetch
