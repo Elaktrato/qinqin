@@ -176,6 +176,16 @@ func dropToOwner(getenv func(string) string, data string, owner, runAsGid int) e
 	if !hasDropCaps() {
 		return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory %s but the container has no CAP_SETUID, CAP_SETGID or CAP_CHOWN (cap_drop) to switch to it; keep those three, or start it with user: \"%d:%d\"", owner, data, owner, gid)
 	}
+	// Files root wrote there before #574 (the database, the secrets) would
+	// fail the server as that user: say which, rather than crash later.
+	if name, o, found := foreignEntry(data, owner); found {
+		return fmt.Errorf("QINQIN_RUN_AS: the data directory %s belongs to uid %d, so the server runs as that user, but %s in it belongs to uid %d; run chown -R %d:%d on the directory on the host (or chown -R 10001:10001 to run as the image's user)", data, owner, name, o, owner, gid)
+	}
+	for _, name := range []string{"QINQIN_COMMON_PASSWORDS_FILE", "QINQIN_METRICS_TOKEN_FILE", "QINQIN_UPDATE_PROVIDER_TOKEN_FILE", "QINQIN_UPDATE_URL_FILE"} {
+		if p := strings.TrimSpace(getenv(name)); p != "" && !readableBy(p, owner, gid) {
+			return fmt.Errorf("QINQIN_RUN_AS: the server runs as uid %d, the owner of the data directory %s, but %s (%s) is not readable by it; make it readable by that user on the host", owner, data, name, p)
+		}
+	}
 	log.Printf("QINQIN_RUN_AS: the data directory %s belongs to uid %d, so the server runs as uid %d:%d; to run it as the QINQIN_RUN_AS user, run chown -R on it on the host", data, owner, owner, gid)
 	backupLocal, agentDir := config.HostDirs(getenv, data)
 	for _, dir := range []string{backupLocal, agentDir} {

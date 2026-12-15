@@ -460,6 +460,21 @@ func ownerOf(path string) (int, bool) {
 	return owner(st), true
 }
 
+// foreignEntry reports the first entry directly in dir (no walk, no link
+// followed) that uid does not own, with its owner.
+func foreignEntry(dir string, uid int) (string, int, bool) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return "", 0, false
+	}
+	for _, e := range entries {
+		if o, ok := ownerOf(filepath.Join(dir, e.Name())); ok && o != uid {
+			return e.Name(), o, true
+		}
+	}
+	return "", 0, false
+}
+
 // groupOf reports the group of path (not following a link).
 func groupOf(path string) (int, bool) {
 	st, err := os.Lstat(path)

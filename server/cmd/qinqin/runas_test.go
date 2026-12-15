@@ -637,6 +637,33 @@ func TestSecretInsideTheDataAsRoot(t *testing.T) {
 	}
 }
 
+// TestDropRootRefusesRootFilesInAnotherUsersDirectory: a host directory
+// uid 1000 owns with a database root wrote before #574 refuses to start,
+// naming the file, instead of running as 1000 and failing on it later.
+func TestDropRootRefusesRootFilesInAnotherUsersDirectory(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "12" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	data := filepath.Join(t.TempDir(), "data")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.WriteFile(filepath.Join(data, "qinqin.db"), nil, 0o600))
+	must(t, os.Chown(data, 1000, 1000))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestDropRootRefusesRootFilesInAnotherUsersDirectory$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=12", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
+	out, err := cmd.Output()
+	if err == nil || !strings.Contains(string(out), "qinqin.db in it belongs to uid 0") {
+		t.Fatalf("%v: %s", err, out)
+	}
+}
+
 // TestNoWalkAfterTheHandOverAsRoot: once uid 10001 owns the data directory, a
 // root file it moved in (from a handed-over backup directory on the same
 // mount, say) is not handed over by a later root start.

@@ -314,6 +314,8 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     `docker compose exec qinqin qinqin …` commands run as that user too. A `cap_drop` must keep `CHOWN`, `SETUID`
     and `SETGID`. Under rootless Docker or Podman set `QINQIN_RUN_AS=` (empty) before the first start of the new image, which keeps
     the old behaviour. A
-    bind-mounted data directory that another non-root user owns is left alone and the server runs as that user; a
+    bind-mounted data directory that another non-root user owns (your own account, say) is left alone and the server
+    runs as that user, so files the old root server wrote in it need `chown -R` to that user (or to `10001:10001`)
+    on the host before the first start of the new image; the log names the first one; a
     backup or agent directory another user owns is left alone and the first start stays on uid 0; the log says which
     `chown` moves it to the new user.
