@@ -267,3 +267,23 @@ func TestLogoIsDrawnAgainAndServedToEveryone(t *testing.T) {
 	e.want("DELETE", "/api/admin/branding/logo", e.root, nil, 200)
 	e.want("GET", "/api/branding/logo", "", nil, 404)
 }
+
+// A person who does not accept new terms can still take their data and leave:
+// the export, the deletion preview and the deletion pass the restriction.
+func TestHeldAtTheTermsCanExportAndDelete(t *testing.T) {
+	e := newBrandingEnv(t)
+	e.putTerms("Be kind.", false, 200)
+	e.want("PATCH", "/api/admin/branding", e.root, map[string]any{"termsRequired": true}, 200)
+	e.want("POST", "/api/account/terms", e.root, map[string]any{"version": 1}, 204)
+	e.want("GET", "/api/workspaces", e.ben, nil, 403)
+	e.want("GET", "/api/account/deletion-preview", e.ben, nil, 200)
+	if got := e.want("POST", "/api/account/export", e.ben, nil, 200); !strings.Contains(got, `"url":"/api/account/export/`) {
+		t.Errorf("export = %s", got)
+	}
+	e.want("DELETE", "/api/account", e.ben, map[string]any{"password": "Secret-pass-1-ben", "confirm": "ben"}, 204)
+	var n int
+	e.db.QueryRow(`SELECT COUNT(*) FROM users WHERE username = 'ben'`).Scan(&n)
+	if n != 0 {
+		t.Error("ben is still there")
+	}
+}

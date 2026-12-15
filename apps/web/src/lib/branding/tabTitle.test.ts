@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brandTitle } from './tabTitle';
+import { brandTitle, unbrandTitle } from './tabTitle';
 
 describe('brandTitle (#339)', () => {
 	it('puts the server name before qinqin', () => {
@@ -12,5 +12,12 @@ describe('brandTitle (#339)', () => {
 		expect(brandTitle('Acme · qinqin', 'Acme', 'qinqin')).toBe('Acme · qinqin');
 		expect(brandTitle('Something else', 'Acme', 'qinqin')).toBe('Something else');
 		expect(brandTitle('Stats · qinqin', '  ', 'qinqin')).toBe('Stats · qinqin');
+	});
+
+	it('unbrandTitle takes the name out again', () => {
+		expect(unbrandTitle('Stats · Acme · qinqin', 'Acme', 'qinqin')).toBe('Stats · qinqin');
+		expect(unbrandTitle('Acme · qinqin', 'Acme', 'qinqin')).toBe('qinqin');
+		expect(unbrandTitle('Stats · qinqin', 'Acme', 'qinqin')).toBe('Stats · qinqin');
+		expect(unbrandTitle('Stats · Acme · qinqin', '', 'qinqin')).toBe('Stats · Acme · qinqin');
 	});
 });

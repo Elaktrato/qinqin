@@ -1,7 +1,7 @@
 [
 	{
 		"pattern": "DELETE /api/account",
-		"access": "user"
+		"access": "session"
 	},
 	{
 		"pattern": "DELETE /api/account/avatar",
@@ -277,7 +277,7 @@
 	},
 	{
 		"pattern": "GET /api/account/deletion-preview",
-		"access": "user"
+		"access": "session"
 	},
 	{
 		"pattern": "GET /api/account/dictionaries",
@@ -1197,7 +1197,7 @@
 	},
 	{
 		"pattern": "POST /api/account/export",
-		"access": "user"
+		"access": "session"
 	},
 	{
 		"pattern": "POST /api/account/mfa/email",
@@ -1229,11 +1229,11 @@
 	},
 	{
 		"pattern": "POST /api/account/passkeys/confirm/begin",
-		"access": "user"
+		"access": "session"
 	},
 	{
 		"pattern": "POST /api/account/passkeys/confirm/finish",
-		"access": "user"
+		"access": "session"
 	},
 	{
 		"pattern": "POST /api/account/passkeys/register/begin",

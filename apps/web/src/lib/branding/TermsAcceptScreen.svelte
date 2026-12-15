@@ -1,7 +1,8 @@
 <script lang="ts">
 	// The terms of use to accept (#339): a session the server holds at its terms (restriction terms_acceptance) sees
 	// only this screen and the open pages. Accepting the version shown frees it; terms changed meanwhile are loaded
-	// again; signing out is the way out.
+	// again; signing out is the way out, and a person who declines can still download their data and delete the account
+	// (the server lets those routes through the restriction).
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
@@ -11,6 +12,7 @@
 	import { useApp } from '#lib/context/context.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { Button } from '#lib/ui/index.ts';
+	import DeleteAccountDialog from '#lib/settings/DeleteAccountDialog.svelte';
 	import Markdown from './Markdown.svelte';
 
 	const app = useApp();
@@ -18,6 +20,7 @@
 	let error = $state('');
 	let busy = $state(false);
 	let screenRef: AuthScreen | undefined = $state();
+	let deleting = $state(false);
 
 	async function load(): Promise<void> {
 		try {
@@ -70,8 +73,24 @@
 		<Button variant="plain" tone="muted" onclick={() => app.auth.logout()}>
 			{t('auth.forced.signOutInstead')}
 		</Button>
+		<Button variant="plain" tone="muted" onclick={() => (deleting = true)}>
+			{t('auth.terms.decline')}
+		</Button>
 	</div>
 </AuthScreen>
+
+{#if deleting && app.auth.user}
+	<DeleteAccountDialog
+		username={app.auth.user.username}
+		onclose={() => (deleting = false)}
+		ondone={() => {
+			deleting = false;
+			// The account is gone: its unsent reviews can never be sent.
+			if (app.auth.user) app.session?.outbox.clearPending(app.auth.user.id);
+			app.auth.logout();
+		}}
+	/>
+{/if}
 
 <style>
 	.terms {
@@ -81,7 +100,9 @@
 	}
 	.out {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: center;
+		gap: var(--space-2);
 	}
 	.error {
 		color: var(--readable-bad);

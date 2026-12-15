@@ -2,6 +2,7 @@
 // server makes them again) and the editable form of a legal page's languages.
 import type { LegalPageSet, LegalText } from '#lib/api/branding.ts';
 import { t } from '#lib/i18n/index.ts';
+import { isLanguageSetting } from '#lib/i18n/negotiate.ts';
 
 /** The limits of docs/contracts/branding/branding.json. */
 export const MAX_NAME = 60;
@@ -53,7 +54,9 @@ export function pageProblem(texts: readonly DraftText[]): string {
 	const seen = new Set<string>();
 	for (const x of texts) {
 		const key = x.lang.trim().toLowerCase();
-		if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/i.test(x.lang.trim())) return t('admin.branding.languageInvalid');
+		const lang = x.lang.trim();
+		// The server's own check: a canonical-case tag (en, zh-Hant, pt-BR).
+		if (lang === '' || !isLanguageSetting(lang)) return t('admin.branding.languageInvalid');
 		if (seen.has(key)) return t('admin.branding.languageTwice', { lang: x.lang });
 		seen.add(key);
 		const n = length(x.body.trim());

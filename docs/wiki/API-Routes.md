@@ -78,13 +78,12 @@ No session needed. A restricted session is treated as anonymous.
 | `POST` | `/api/csp-report` | — | server |
 | `POST` | `/api/reminders/unsubscribe` | — | ticket |
 
-## Signed-in user (280)
+## Signed-in user (275)
 
 A full session (`Authorization: Bearer <token>`).
 
 | Method | Path | Token | Owner |
 |---|---|---|---|
-| `DELETE` | `/api/account` | — | self |
 | `DELETE` | `/api/account/avatar` | — | self |
 | `DELETE` | `/api/account/dictionaries/{id}` | — | own object |
 | `DELETE` | `/api/account/mfa/totp` | — | self |
@@ -125,7 +124,6 @@ A full session (`Authorization: Bearer <token>`).
 | `DELETE` | `/api/translation/exercises/{id}` | — | own object |
 | `DELETE` | `/api/workspaces/{id}` | — | own object |
 | `GET` | `/api/account/default-decks` | — | self |
-| `GET` | `/api/account/deletion-preview` | — | self |
 | `GET` | `/api/account/dictionaries` | — | self |
 | `GET` | `/api/account/oidc` | — | self |
 | `GET` | `/api/account/passkeys` | — | self |
@@ -243,12 +241,9 @@ A full session (`Authorization: Bearer <token>`).
 | `POST` | `/api/account/default-decks/done` | — | own workspace |
 | `POST` | `/api/account/dictionaries` | — | self |
 | `POST` | `/api/account/dictionaries/check` | — | self |
-| `POST` | `/api/account/export` | — | self |
 | `POST` | `/api/account/mfa/recovery-codes` | — | self |
 | `POST` | `/api/account/oidc/{slug}/confirm` | — | self |
 | `POST` | `/api/account/oidc/{slug}/link` | — | self |
-| `POST` | `/api/account/passkeys/confirm/begin` | — | self |
-| `POST` | `/api/account/passkeys/confirm/finish` | — | self |
 | `POST` | `/api/account/passkeys/register/begin` | — | self |
 | `POST` | `/api/account/passkeys/register/finish` | — | self |
 | `POST` | `/api/account/restore` | — | self |
@@ -365,21 +360,26 @@ A full session (`Authorization: Bearer <token>`).
 | `PUT` | `/api/translation/exercises/{id}/followups/marks` | — | own object |
 | `PUT` | `/api/workspaces/{id}` | — | own object |
 
-## Any session (14)
+## Any session (19)
 
 Also open to a restricted session (forced password change, required two-step enrolment) where the route allows it.
 
 | Method | Path | Token | Owner |
 |---|---|---|---|
+| `DELETE` | `/api/account` | — | self |
 | `DELETE` | `/api/account/email/change` | — | self |
+| `GET` | `/api/account/deletion-preview` | — | self |
 | `GET` | `/api/account/email/change` | — | self |
 | `GET` | `/api/auth/me` | — | self |
 | `POST` | `/api/account/email/resend` | — | self |
 | `POST` | `/api/account/email/verify` | — | self |
+| `POST` | `/api/account/export` | — | self |
 | `POST` | `/api/account/mfa/email` | — | self |
 | `POST` | `/api/account/mfa/email/confirm` | — | self |
 | `POST` | `/api/account/mfa/totp/confirm` | — | self |
 | `POST` | `/api/account/mfa/totp/setup` | — | self |
+| `POST` | `/api/account/passkeys/confirm/begin` | — | self |
+| `POST` | `/api/account/passkeys/confirm/finish` | — | self |
 | `POST` | `/api/account/password` | — | self |
 | `POST` | `/api/account/terms` | — | self |
 | `POST` | `/api/auth/logout` | — | self |

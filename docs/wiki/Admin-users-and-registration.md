@@ -151,7 +151,8 @@ Your server's own name, logo and accent colour, and its legal pages (#339).
   else the first one written. Each page that has a text is linked from the sign-in screens and the account menu, and
   is open to anyone at `/legal/terms`, `/legal/privacy` and `/legal/imprint`.
 - **Require acceptance of the terms**: new users tick the terms when they sign up; everyone else, you included, is
-  asked to accept them at their next sign-in before they can use the app. When you change the terms, tick **New
+  asked to accept them at their next sign-in before they can use the app. A person who does not accept can still
+  download their data and delete their account from that screen. When you change the terms, tick **New
   version** to ask everyone again; a fix that changes nothing (a typo) keeps the version. Each acceptance is kept with
   its version and time, goes into the person's backup and is deleted with the account.
 - Every change is in the activity log (`branding_changed`, `legal_page_changed`).

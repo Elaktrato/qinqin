@@ -3,7 +3,10 @@
 	"routes": [
 		{
 			"pattern": "DELETE /api/account",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -432,7 +435,10 @@
 		},
 		{
 			"pattern": "GET /api/account/deletion-preview",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -1955,7 +1961,10 @@
 		},
 		{
 			"pattern": "POST /api/account/export",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -2015,13 +2024,19 @@
 		},
 		{
 			"pattern": "POST /api/account/passkeys/confirm/begin",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/account/passkeys/confirm/finish",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},

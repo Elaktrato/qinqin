@@ -130,7 +130,7 @@ func (s *adminAPI) routes() []route {
 		// The ticket routes are unauthenticated by design: the single-use
 		// ticket in the path is the credential, and anything but a live
 		// ticket is a 404 (a browser navigation cannot send a bearer token).
-		{"POST /api/account/export", s.handleExportStart, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/export", s.handleExportStart, accSession, []string{restrictionTerms}, noTok, ownSelf},
 		{"GET /api/account/export/{ticket}", s.handleExportDownload, accPublic, nil, noTok, ownTicket},
 		{"POST /api/account/restore", s.handleRestoreUpload, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/restore/safety-export", s.handleSafetyExportTicket, accUser, nil, noTok, ownSelf},

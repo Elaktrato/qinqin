@@ -47,8 +47,8 @@ func (s *authAPI) routes() []route {
 		{"POST /api/account/passkeys/register/finish", s.handlePasskeyRegisterFinish, accUser, nil, noTok, ownSelf},
 		{"PATCH /api/account/passkeys/{id}", s.handleRenamePasskey, accUser, nil, noTok, ownObject},
 		{"DELETE /api/account/passkeys/{id}", s.handleRemovePasskey, accUser, nil, noTok, ownObject},
-		{"POST /api/account/passkeys/confirm/begin", s.handlePasskeyConfirmBegin, accUser, nil, noTok, ownSelf},
-		{"POST /api/account/passkeys/confirm/finish", s.handlePasskeyConfirmFinish, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/passkeys/confirm/begin", s.handlePasskeyConfirmBegin, accSession, []string{restrictionTerms}, noTok, ownSelf},
+		{"POST /api/account/passkeys/confirm/finish", s.handlePasskeyConfirmFinish, accSession, []string{restrictionTerms}, noTok, ownSelf},
 		// Sign-in providers (#337, docs/contracts/auth/oidc.json): the flow,
 		// the caller's linked accounts (another user's link answers 404) and
 		// the administrator's provider settings.
@@ -89,8 +89,8 @@ func (s *authAPI) routes() []route {
 		{"DELETE /api/account/email/change", s.handleDeleteEmailChange, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/auth/email-change/confirm", s.handleEmailChangeConfirm, accPublic, nil, noTok, ownTicket},
 		{"POST /api/auth/email-change/cancel", s.handleEmailChangeCancel, accPublic, nil, noTok, ownTicket},
-		{"GET /api/account/deletion-preview", s.handleAccountDeletionPreview, accUser, nil, noTok, ownSelf},
-		{"DELETE /api/account", s.handleDeleteAccount, accUser, nil, noTok, ownSelf},
+		{"GET /api/account/deletion-preview", s.handleAccountDeletionPreview, accSession, []string{restrictionTerms}, noTok, ownSelf},
+		{"DELETE /api/account", s.handleDeleteAccount, accSession, []string{restrictionTerms}, noTok, ownSelf},
 		{"POST /api/account/mfa/totp/setup", s.handleTOTPSetup, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/mfa/totp/confirm", s.handleTOTPConfirm, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"DELETE /api/account/mfa/totp", s.handleTOTPDisable, accUser, nil, noTok, ownSelf},
