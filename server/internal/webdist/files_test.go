@@ -217,6 +217,24 @@ func TestMissingOrLargerCopyFallsBack(t *testing.T) {
 	}
 }
 
+func TestCopiesAreNotServedAtTheirOwnPath(t *testing.T) {
+	fsys, _ := compressedFS(t)
+	fsys["release.tar.gz"] = &fstest.MapFile{Data: []byte("an archive with no plain file beside it")}
+	h := webdist.Handler(fsys)
+	index := string(fsys["index.html"].Data)
+	for _, target := range []string{"/index.html.br", "/index.html.gz", "/" + appJS + ".br", "/service-worker.js.gz", "/_app/immutable/assets/a.css.gz"} {
+		rec := do(h, http.MethodGet, target, nil)
+		if rec.Code != http.StatusOK || rec.Body.String() != index || rec.Header().Get("Cache-Control") != "no-store" {
+			t.Errorf("%s = %d %q (Cache-Control %q), want the SPA index", target, rec.Code, rec.Body.String(), rec.Header().Get("Cache-Control"))
+		}
+	}
+	// A .gz file that is not a copy of another file is served as itself.
+	rec := do(h, http.MethodGet, "/release.tar.gz", nil)
+	if rec.Body.String() != string(fsys["release.tar.gz"].Data) {
+		t.Errorf("release.tar.gz body = %q", rec.Body.String())
+	}
+}
+
 // BenchmarkServeLargeChunk serves a 1.2 MB chunk (the size of the largest
 // file of the real build) to a discarding writer: the bytes come straight
 // from the file system, not from a per-request copy.

@@ -7,6 +7,7 @@ import (
 	"io"
 	"io/fs"
 	"net/http"
+	"strings"
 	"sync"
 
 	"qinqin/internal/httpcache"
@@ -75,6 +76,26 @@ func (s *server) file(name string, size int64) (*file, error) {
 	return actual.(*file), nil
 }
 
+// isCopy reports whether name is a precompressed copy: it ends in a copy's
+// suffix and the file it was made from exists as a regular file.
+func (s *server) isCopy(name string) (bool, error) {
+	for _, c := range codings {
+		stem, ok := strings.CutSuffix(name, c.suffix)
+		if !ok || stem == "" {
+			continue
+		}
+		info, err := fs.Stat(s.fsys, stem)
+		if err != nil {
+			if absent(err) {
+				return false, nil
+			}
+			return false, err
+		}
+		return info.Mode().IsRegular(), nil
+	}
+	return false, nil
+}
+
 // etag hashes the named file: a quoted hex SHA-256 prefix, like the API's.
 func (s *server) etag(name string) (string, error) {
 	r, err := s.fsys.Open(name)
@@ -94,7 +115,10 @@ func (s *server) etag(name string) (string, error) {
 // Range or an If-Match/If-Unmodified-Since precondition gets the file
 // itself, so ranges keep addressing the plain bytes and every answer from a
 // copy is a full 200 or a 304. A file whose type the extension does not
-// give is sent as is too (sniffing would read compressed bytes).
+// give is sent as is too (sniffing would read compressed bytes). A copy's
+// 200 still carries ServeContent's Accept-Ranges: bytes, which holds: a
+// Range request is answered from the plain file, and If-Range against the
+// copy's ETag fails, so the client gets the whole plain file.
 func (f *file) negotiate(r *http.Request, ctype string) *representation {
 	if ctype == "" || r.Header.Get("Range") != "" || r.Header.Get("If-Match") != "" || r.Header.Get("If-Unmodified-Since") != "" {
 		return nil

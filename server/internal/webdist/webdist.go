@@ -79,7 +79,10 @@ func absent(err error) bool {
 // the service worker, manifest and boot/ scripts are no-cache and icons are
 // cached a day. Every file carries a strong ETag, so a revalidation is a
 // 304; a file with a precompressed copy beside it (name.br, name.gz, written
-// by the web build) is sent in the coding the browser accepts (files.go).
+// by the web build) is sent in the coding the browser accepts (files.go),
+// and the copy itself is not served at its own path. ETags and copies are
+// worked out once per file and kept, so fsys must not change while the
+// handler serves it.
 func Handler(fsys fs.FS) http.Handler {
 	s := &server{fsys: fsys}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -135,7 +138,9 @@ func cacheControl(name string) string {
 }
 
 // serveFile writes the named regular file, reporting whether it existed. A
-// missing file or directory is (false, nil); any other failure is an error.
+// missing file or directory is (false, nil), and so is a precompressed copy
+// (name.br, name.gz beside name): copies are only sent in place of their
+// file; any other failure is an error.
 // http.ServeContent handles HEAD, ranges, If-None-Match and content length
 // over the open file (nothing is copied); the type is taken from the
 // extension because sniffing would label scripts and styles as text/plain.
@@ -149,6 +154,9 @@ func (s *server) serveFile(w http.ResponseWriter, r *http.Request, name string) 
 	}
 	if !info.Mode().IsRegular() {
 		return false, nil
+	}
+	if copied, err := s.isCopy(name); copied || err != nil {
+		return false, err
 	}
 	f, err := s.file(name, info.Size())
 	if err != nil {
