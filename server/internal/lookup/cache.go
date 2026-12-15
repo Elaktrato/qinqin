@@ -22,7 +22,8 @@ type Cache struct {
 	retired         map[int64]bool
 	names           map[int64]string
 	// probes holds the probes Prefetch built, by window and effective
-	// limit; LookupIn reads them, Prefetch alone writes them.
+	// limit; Prefetch alone writes them, LookupIn takes each out as it
+	// uses it.
 	probes map[probeKey]probed
 }
 

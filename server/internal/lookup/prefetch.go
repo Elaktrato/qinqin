@@ -32,7 +32,10 @@ func hintsOf(rules *lemma.Table) lemma.Hints {
 // their work on budget (the request's; nil: the window's own budgets
 // only). False when offset is outside runes or not at a word start. The
 // probes Prefetch remembered in c are taken as they are; with remember,
-// the probes built are remembered there (Prefetch).
+// the probes built are remembered there (Prefetch). Without remember (a
+// lookup), remembered probes are taken out of c once used, so a long
+// text's probes do not stay alive for the whole request; a window met
+// again builds its probes anew, which are the same.
 func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, remember bool) ([]rune, []probe, bool) {
 	if offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset]) {
 		return nil, nil, false
@@ -46,6 +49,9 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	got, ok := probed{}, false
 	if c != nil {
 		got, ok = c.probes[key]
+		if ok && !remember {
+			delete(c.probes, key)
+		}
 	}
 	if !ok {
 		got.probes, got.work = buildProbes(l.Rules, window, limit)
@@ -123,6 +129,12 @@ func pick(l Lang, probes []probe, byForm, byReading map[string][]lexicon.Entry, 
 // The request budget is not spent: the probes are built on a copy of
 // l.Budget, drawn in text order the way lookups of every position, in
 // order, draw on it. Without a cache there is nothing to fill.
+//
+// Frequencies are read as the lookups read them: a failed frequency read
+// is logged, not returned, and ranks without frequencies; since Prefetch
+// reads those of the whole text up front, such a failure leaves the whole
+// text ranked without them, where the lookups alone would have read them
+// again position by position.
 func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	c := l.Cache
 	if c == nil {
@@ -196,7 +208,7 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	}
 	retired, err := s.retiredAmong(ctx, unknown)
 	if err != nil {
-		return err
+		return fmt.Errorf("lookup: prefetch: %w", err)
 	}
 	for _, id := range unknown {
 		c.retired[id] = retired[id]
@@ -215,7 +227,10 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 			}
 		}
 	}
-	return s.loadNames(ctx, c.names, dicts)
+	if err := s.loadNames(ctx, c.names, dicts); err != nil {
+		return fmt.Errorf("lookup: prefetch: %w", err)
+	}
+	return nil
 }
 
 // inList is n bound-variable placeholders.

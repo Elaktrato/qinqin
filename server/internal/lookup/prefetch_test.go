@@ -13,8 +13,10 @@ import (
 
 // lookupEach looks up every position of text in order, the way
 // segmentation does: one request budget of budget units (< 0: none), one
-// cache, Prefetch first when prefetch.
-func lookupEach(t *testing.T, s lookup.Service, language, text string, budget int, prefetch bool) [][]lookup.Result {
+// cache, Prefetch first when prefetch. left is what is left of the budget
+// at the end (-1: none). Every probe Prefetch remembered is taken out of
+// the cache by the lookup that uses it.
+func lookupEach(t *testing.T, s lookup.Service, language, text string, budget int, prefetch bool) (out [][]lookup.Result, left int) {
 	t.Helper()
 	ctx := context.Background()
 	l := lookup.LangOf(language)
@@ -28,7 +30,7 @@ func lookupEach(t *testing.T, s lookup.Service, language, text string, budget in
 		}
 	}
 	runes := []rune(text)
-	out := make([][]lookup.Result, len(runes))
+	out = make([][]lookup.Result, len(runes))
 	for i := range runes {
 		rs, err := s.LookupIn(ctx, l, string(runes[i:min(i+lookup.MaxWindowRunes, len(runes))]), 0, nil)
 		if err != nil {
@@ -36,7 +38,14 @@ func lookupEach(t *testing.T, s lookup.Service, language, text string, budget in
 		}
 		out[i] = rs
 	}
-	return out
+	if n := lookup.RememberedProbes(l.Cache); n != 0 {
+		t.Errorf("%d windows' probes still remembered after every position was looked up, want 0", n)
+	}
+	left = -1
+	if l.Budget != nil {
+		left = l.Budget.Left()
+	}
+	return out, left
 }
 
 // Prefetch changes no lookup, whatever is left of the request budget: it
@@ -48,10 +57,21 @@ func TestPrefetchKeepsEveryLookup(t *testing.T) {
 	// The whole text takes about 30,000 units: the budgets run out at the
 	// start, a third of the way, two thirds of the way, near the end, never.
 	for _, budget := range []int{-1, 0, 1, 40, 1000, 10_000, 20_000, 29_000, lookup.MaxRequestWork} {
-		want := lookupEach(t, s, "ja", text, budget, false)
-		got := lookupEach(t, s, "ja", text, budget, true)
+		want, wantLeft := lookupEach(t, s, "ja", text, budget, false)
+		got, gotLeft := lookupEach(t, s, "ja", text, budget, true)
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("budget %d: the prefetched lookups differ", budget)
+		}
+		if gotLeft != wantLeft {
+			t.Errorf("budget %d: %d units left after the prefetched lookups, want %d", budget, gotLeft, wantLeft)
+		}
+		// The budgets in between really run out midway; the whole request
+		// budget does not.
+		if budget == 10_000 && wantLeft != 0 {
+			t.Errorf("budget 10,000: %d units left, want it spent midway", wantLeft)
+		}
+		if budget == lookup.MaxRequestWork && wantLeft <= 0 {
+			t.Errorf("request budget: %d units left, want some", wantLeft)
 		}
 	}
 }
@@ -77,13 +97,50 @@ func TestPrefetchKeepsRetiredEntriesOut(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := service(sqlDB)
+	// The fixture has a retired entry the text meets: 你好, now without
+	// an active sense.
+	hits, err := s.Lexicon.ByForm(context.Background(), "zh", []string{"你好"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(hits["你好"]) == 0 || len(hits["你好"][0].Senses) != 0 {
+		t.Fatalf("你好 = %+v, want an entry without an active sense", hits["你好"])
+	}
 	text := "你好，我学习汉字。學習"
-	want := lookupEach(t, s, "zh", text, lookup.MaxRequestWork, false)
-	got := lookupEach(t, s, "zh", text, lookup.MaxRequestWork, true)
+	want, _ := lookupEach(t, s, "zh", text, lookup.MaxRequestWork, false)
+	got, _ := lookupEach(t, s, "zh", text, lookup.MaxRequestWork, true)
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("the prefetched lookups differ:\n got %v\nwant %v", got, want)
 	}
 	if n := len(want[7]); n == 0 {
 		t.Errorf("字 has no result, want the Unihan character")
+	}
+	for _, r := range want[0] {
+		if r.Term == "你好" || r.Term == "你" {
+			t.Errorf("你好 results include the retired %s", r.Term)
+		}
+	}
+
+	// Past a statement's 500 keys: the retired entries and the dictionary
+	// names placed after unknown ids are still found.
+	ctx := context.Background()
+	var ids []int64
+	for i := range 1200 {
+		ids = append(ids, -int64(i)-1)
+	}
+	ids = append(ids, hits["你好"][0].ID)
+	retired, err := lookup.RetiredAmong(ctx, s, ids)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(retired) != 1 || !retired[hits["你好"][0].ID] {
+		t.Errorf("retired = %v, want only 你好 (%d)", retired, hits["你好"][0].ID)
+	}
+	names, err := lookup.LoadNames(ctx, s, append(ids[:1200:1200], cedictID))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(names) != 1 || names[cedictID] != "CC-CEDICT test" {
+		t.Errorf("names = %v, want only CC-CEDICT test (%d)", names, cedictID)
 	}
 }
