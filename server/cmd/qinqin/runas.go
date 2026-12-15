@@ -259,15 +259,15 @@ func lockData(data string, uid int) (f *os.File, owned, busy bool, err error) {
 
 // handOverHostDirsOnly gives a root-owned backup or agent directory outside
 // the data directory to uid:gid after the hand-over: the directory itself
-// (with qinqin's archives in a backup directory root still owns, which the
-// new user could not write to), checked like at the first start. Failures
-// are logged; the process drops anyway.
+// only (the new user may have renamed a file of the host's to an archive's
+// name in it while it was writable by others), checked like at the first
+// start. Failures are logged; the process drops anyway.
 func handOverHostDirsOnly(getenv func(string) string, data string, uid, gid int) {
 	if real, err := filepath.EvalSymlinks(data); err == nil {
 		data = real
 	}
 	backupLocal, agentDir := config.HostDirs(getenv, data)
-	for i, dir := range []string{backupLocal, agentDir} {
+	for _, dir := range []string{backupLocal, agentDir} {
 		if dir == "" {
 			continue
 		}
@@ -287,13 +287,7 @@ func handOverHostDirsOnly(getenv func(string) string, data string, uid, gid int)
 			log.Printf("QINQIN_RUN_AS: %s is not handed over (%v); run chown %d:%d on it on the host", dir, err, uid, gid)
 			continue
 		}
-		var err error
-		if i == 0 {
-			_, _, err = handOverBackups(dir, 0, uid, gid)
-		} else {
-			_, err = handOverDirOnly(dir, 0, uid, gid)
-		}
-		if err != nil {
+		if _, err := handOverDirOnly(dir, 0, uid, gid); err != nil {
 			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v); run chown %d:%d on it on the host", dir, uid, err, uid, gid)
 		} else {
 			log.Printf("gave %s to uid %d", dir, uid)

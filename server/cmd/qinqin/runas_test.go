@@ -698,8 +698,8 @@ func TestNoWalkAfterTheHandOverAsRoot(t *testing.T) {
 }
 
 // TestHostDirAddedAfterTheHandOverAsRoot: a fresh volume (the image gives
-// /data to 10001) with a root-owned agent directory mounted from the host:
-// the directory itself is handed over, the data directory is not walked.
+// /data to 10001) with root-owned agent and backup directories from the host:
+// the directories themselves are handed over, the data directory is not walked.
 func TestHostDirAddedAfterTheHandOverAsRoot(t *testing.T) {
 	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "10" {
 		if err := dropRoot(os.Getenv); err != nil {
@@ -719,12 +719,18 @@ func TestHostDirAddedAfterTheHandOverAsRoot(t *testing.T) {
 	must(t, os.Chown(data, 10001, 10001))
 	must(t, os.MkdirAll(agent, 0o755))
 	must(t, os.WriteFile(filepath.Join(agent, "status.json"), nil, 0o644))
+	backups := filepath.Join(base, "backups")
+	must(t, os.MkdirAll(backups, 0o777))
+	renamed := filepath.Join(backups, "qinqin-backup-renamed.tar")
+	must(t, os.WriteFile(renamed, nil, 0o600))
 	cmd := exec.Command(os.Args[0], "-test.run=^TestHostDirAddedAfterTheHandOverAsRoot$")
-	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=10", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_UPDATE_PROVIDER=agent", "QINQIN_UPDATE_AGENT_DIR="+agent)
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=10", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_UPDATE_PROVIDER=agent", "QINQIN_UPDATE_AGENT_DIR="+agent, "QINQIN_BACKUP_LOCAL_DIR="+backups)
 	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
 		t.Fatalf("%v: %s", err, out)
 	}
-	for p, want := range map[string]int{agent: 10001, filepath.Join(agent, "status.json"): 0} {
+	// Only the directories: an archive name in a backup directory others
+	// could write to may be a host file the new user renamed.
+	for p, want := range map[string]int{agent: 10001, filepath.Join(agent, "status.json"): 0, backups: 10001, renamed: 0} {
 		st, err := os.Lstat(p)
 		must(t, err)
 		if owner(st) != want {
