@@ -385,7 +385,7 @@ func (c *Cache) Get(ctx context.Context, sqlDB *sql.DB, packID string) (Served, 
 	if err != nil {
 		return Served{}, err
 	}
-	course, err := Parse([]byte(p.raw))
+	course, err := parsed.of(p.ID, p.hash, p.raw)
 	if err != nil {
 		return Served{}, fmt.Errorf("courses: stored course %s: %w", packID, err)
 	}

@@ -207,7 +207,7 @@ func init() {
 }
 
 // Deleting a group takes the inbox items about its challenges, announcements,
-// shared decks and shared notes with it (#365): they would open what no longer
+// shared decks, shared notes and accepted corrections with it (#365): they would open what no longer
 // exists and name a group that is gone.
 func TestDeletingAGroupForgetsItsInboxItems(t *testing.T) {
 	e := newGroupEnv(t)
@@ -220,6 +220,14 @@ func TestDeletingAGroupForgetsItsInboxItems(t *testing.T) {
 		t.Fatal(err)
 	}
 	e.db.Exec(`INSERT INTO announcement_groups (announcement_id, group_id) VALUES (42, ?)`, e.group)
+	// An accepted correction of the group's.
+	if _, err := e.db.Exec(`INSERT INTO dictionary_corrections (id, entry_id, group_id, user_id, kind, patch, reason, license, status, created_at)
+		VALUES (43, 1, ?, ?, 'meaning', '{}', 'r', 'CC0-1.0', 'approved', 't')`, e.group, e.benID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.db.Exec(`INSERT INTO notifications (user_id, kind, ref, dedupe, created_at) VALUES (?, 'correctionAccepted', 43, 'c43', 't')`, e.benID); err != nil {
+		t.Fatal(err)
+	}
 	in := inboxOf(t, e.url, e.ben)
 	if kindOf(in, "challenge") == nil {
 		t.Fatalf("no challenge item before %+v", in)
@@ -228,7 +236,7 @@ func TestDeletingAGroupForgetsItsInboxItems(t *testing.T) {
 	e.want("POST", "/api/friend-requests", e.cat, map[string]any{"name": "ben"}, 202)
 	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3B", "currentPassword": "Secret-pass-1-root"}, 204)
 	var left int
-	e.db.QueryRow(`SELECT COUNT(*) FROM notifications WHERE kind IN ('challenge', 'announcement') AND ref IN (41, 42)`).Scan(&left)
+	e.db.QueryRow(`SELECT COUNT(*) FROM notifications WHERE kind IN ('challenge', 'announcement', 'correctionAccepted') AND ref IN (41, 42, 43)`).Scan(&left)
 	if left != 0 {
 		t.Errorf("%d items about the deleted group are left", left)
 	}

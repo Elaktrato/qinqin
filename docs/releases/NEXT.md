@@ -277,6 +277,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   off-site backup schedule, the rule-table watch, the upload sweeper) now share one loop. If one pass of a job
   crashes, the server logs it with the details and the job runs again at its next interval, instead of the whole
   server exiting.
+- **Deleting a group clears its accepted-correction notices (#591).** A member's inbox no longer keeps "your
+  correction was accepted" items for a deleted group's corrections, which opened nothing and named the gone group.
 
 ## Dependencies
 

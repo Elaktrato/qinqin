@@ -447,17 +447,12 @@ func courseOf(ctx context.Context, db *sql.DB, userID int64) (*Course, error) {
 	}
 	rows.Close()
 	for _, p := range steps {
-		var raw string
-		err := db.QueryRowContext(ctx, `SELECT course_json FROM course_packs WHERE pack_id = ? AND deleted_at IS NULL`, p.Course).Scan(&raw)
-		if errors.Is(err, sql.ErrNoRows) {
+		c, err := courses.Load(ctx, db, p.Course)
+		if errors.Is(err, courses.ErrNotFound) || errors.Is(err, courses.ErrUnreadable) {
 			continue
 		}
 		if err != nil {
 			return nil, fmt.Errorf("friends: course pack: %w", err)
-		}
-		c, err := courses.Parse([]byte(raw))
-		if err != nil {
-			continue
 		}
 		for _, s := range c.Sections {
 			hit := s.ID == p.Section

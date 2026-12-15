@@ -116,14 +116,13 @@ func (r *resolver) resolve(ctx context.Context, groupID int64, kind, target stri
 		p, u := splitTarget(kind, target)
 		c, ok := r.courses[p]
 		if !ok {
-			var raw string
-			err = r.q.QueryRowContext(ctx, `SELECT course_json FROM course_packs WHERE pack_id = ? AND deleted_at IS NULL`, p).Scan(&raw)
-			if err == nil {
-				c, _ = courses.Parse([]byte(raw)) // a course a newer binary wrote: its units are unknown here
+			// An uninstalled course, or one a newer binary wrote: its units are unknown here.
+			c, err = courses.Load(ctx, r.q, p)
+			if errors.Is(err, courses.ErrNotFound) || errors.Is(err, courses.ErrUnreadable) {
+				c, err = nil, nil
 			}
-			if err == nil || errors.Is(err, sql.ErrNoRows) {
+			if err == nil {
 				r.courses[p] = c
-				err = nil
 			}
 		}
 		if err != nil {

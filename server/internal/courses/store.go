@@ -132,7 +132,7 @@ type Pack struct {
 
 // List returns the live course packs by pack id; language "" lists every language.
 func List(ctx context.Context, q dbx.Querier, language string) ([]Pack, error) {
-	rows, err := q.QueryContext(ctx, `SELECT pack_id, name, version, language, license, attribution, notice, content_hash, course_json
+	rows, err := q.QueryContext(ctx, `SELECT pack_id, name, version, language, license, attribution, notice, content_hash
 		FROM course_packs WHERE deleted_at IS NULL AND (? = '' OR language = ?) ORDER BY pack_id`, language, language)
 	if err != nil {
 		return nil, fmt.Errorf("courses: list: %w", err)
@@ -141,19 +141,34 @@ func List(ctx context.Context, q dbx.Querier, language string) ([]Pack, error) {
 	out := []Pack{}
 	for rows.Next() {
 		var p Pack
-		if err := rows.Scan(&p.ID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.hash, &p.raw); err != nil {
+		if err := rows.Scan(&p.ID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.hash); err != nil {
 			return nil, fmt.Errorf("courses: list: %w", err)
 		}
-		if c, err := Parse([]byte(p.raw)); err == nil {
-			p.Title = c.Title
-		} else {
-			p.Title = Title{"en": p.Name} // a stored course a newer binary wrote; Get refuses it
-		}
-		p.raw = ""
 		out = append(out, p)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("courses: list: %w", err)
+	}
+	rows.Close()
+	// The titles come from the parsed courses, each parsed once (Load).
+	for i, p := range out {
+		c, err, ok := parsed.kept(p.ID, p.hash)
+		if !ok {
+			var hash, raw string
+			err = q.QueryRowContext(ctx, `SELECT content_hash, course_json FROM course_packs WHERE pack_id = ? AND deleted_at IS NULL`, p.ID).
+				Scan(&hash, &raw)
+			if err == nil {
+				c, err = parsed.parse(p.ID, hash, raw)
+			}
+		}
+		switch {
+		case err == nil:
+			out[i].Title = c.Title
+		case errors.Is(err, ErrUnreadable) || errors.Is(err, sql.ErrNoRows):
+			out[i].Title = Title{"en": p.Name} // a stored course a newer binary wrote (Get refuses it), or one just removed
+		default:
+			return nil, fmt.Errorf("courses: list: %w", err)
+		}
 	}
 	return out, nil
 }
