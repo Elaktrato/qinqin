@@ -167,6 +167,7 @@ func stayRoot(f *os.File) {
 		return
 	}
 	rootHold = f
+	log.Printf("QINQIN_RUN_AS: %s stays locked for this process on uid 0, so no other start hands it over meanwhile", rootHold.Name())
 }
 
 // holdShared opens the data directory with a shared lock for a process that
