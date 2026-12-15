@@ -41,6 +41,19 @@ func (e *mailEnv) code(secret string, d time.Duration) string {
 	return c
 }
 
+// TestTOTPIssuerNamesTheSiteOfThePublicURL (#578): with QINQIN_PUBLIC_URL
+// set, the authenticator label names its host, not the email settings'.
+func TestTOTPIssuerNamesTheSiteOfThePublicURL(t *testing.T) {
+	e := newMailEnv(t, mailOpts{configure: true, address: "https://qq.example.net"})
+	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
+	var s setupResp
+	r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "Secret-pass-1-bobby"})
+	decodeJSON(t, r, &s)
+	if r.StatusCode != 200 || !strings.Contains(s.OtpauthURI, "qq.example.net") || strings.Contains(s.OtpauthURI, "words.example.org") {
+		t.Fatalf("setup = %d, uri %q", r.StatusCode, s.OtpauthURI)
+	}
+}
+
 func TestTOTPSetupAndConfirm(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
