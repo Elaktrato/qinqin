@@ -29,23 +29,12 @@ function release(cache: LevelItemsCache): void {
 
 /** loadLevelItems: the deck's items (unit filter applied); failures are not cached. */
 export function loadLevelItems(cache: LevelItemsCache, deck: LevelDeck): Promise<EntryBase[]> {
-	const key = keyOf(deck);
-	const cached = cache.loaded.get(key);
-	if (cached !== undefined) return Promise.resolve(cached);
-	const pending = cache.inflight.get(key);
-	if (pending !== undefined) return pending;
-	const load = async (): Promise<EntryBase[]> => {
+	return cache.load(keyOf(deck), async () => {
 		await slot(cache);
 		try {
-			const items = levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level));
-			cache.loaded.set(key, items);
-			return items;
+			return levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level));
 		} finally {
 			release(cache);
-			if (cache.inflight.get(key) === promise) cache.inflight.delete(key);
 		}
-	};
-	const promise = load();
-	cache.inflight.set(key, promise);
-	return promise;
+	});
 }

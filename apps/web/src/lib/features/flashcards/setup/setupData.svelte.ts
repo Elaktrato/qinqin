@@ -75,7 +75,7 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 
 	async function loadSchemes(mine: number, lang: string | null): Promise<void> {
 		try {
-			const list = await getSchemes();
+			const list = await getSchemes(session.caches.schemeList);
 			if (mine !== seq) return;
 			schemes = (Array.isArray(list) ? list : []).filter((scheme) => scheme.language === lang);
 		} catch (err) {

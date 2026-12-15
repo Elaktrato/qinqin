@@ -31,7 +31,7 @@
 			(l) => (dictionaries = l),
 			() => {}
 		);
-		getSchemes().then(
+		getSchemes(session.caches.schemeList).then(
 			(l) => (schemes = l),
 			() => {}
 		);

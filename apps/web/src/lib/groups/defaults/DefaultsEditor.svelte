@@ -70,7 +70,7 @@
 			},
 			() => undefined
 		);
-		getSchemes().then(
+		getSchemes(session.caches.schemeList).then(
 			(s) => (schemes = s),
 			() => undefined
 		);

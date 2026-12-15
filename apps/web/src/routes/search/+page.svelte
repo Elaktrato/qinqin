@@ -196,7 +196,7 @@
 			(list) => (installedCodes = new Set(list.filter((l) => l.installed).map((l) => l.code.toLowerCase()))),
 			() => {}
 		);
-		getSchemes().then(
+		getSchemes(session.caches.schemeList).then(
 			(list) => {
 				allSchemes = list;
 				schemesLoaded = true;

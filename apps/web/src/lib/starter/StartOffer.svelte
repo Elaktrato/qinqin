@@ -103,7 +103,7 @@
 					? quiet(shownWorkspaceCourse(session, { id: ws.id, language: ws.language }), null)
 					: Promise.resolve(null),
 				quiet(starterSets(), []),
-				quiet(getSchemes(), [])
+				quiet(getSchemes(session.caches.schemeList), [])
 			]);
 			if (mine !== seq || history === null) return;
 			let start: { start: string; placement: string | null } | null = null;

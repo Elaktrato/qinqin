@@ -63,7 +63,7 @@
 			const ws = workspace!;
 			const [view, schemes, history] = await Promise.all([
 				loadStudyPlan(session, ws, features),
-				getSchemes(),
+				getSchemes(session.caches.schemeList),
 				loadStudyHistory(session.study, ws.id)
 			]);
 			const today = session.zone.day().today();
