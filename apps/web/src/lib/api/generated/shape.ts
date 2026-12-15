@@ -1,11 +1,11 @@
 // Comparing a hand-written API type with the generated one (#458, apiTypes.ts): the same members at every depth,
 // arrays alike, the same members nullable (a Go pointer) and the same members optional (`omitempty`). A hand type
 // may narrow a string or a number to a union of literals (the Go type cannot say which values occur); that alone
-// does not count as a difference.
+// does not count as a difference. A boolean stays as written: `true` alone does not read a Go bool.
 
 /**
  * T with every string and number widened, keeping null, undefined, which members are optional and a tuple's length
- * (Go sends no tuples, so a tuple type does not fit a Go slice).
+ * (a Go array comes out as a tuple; a tuple type does not read a Go slice).
  */
 export type Shape<T> = T extends readonly (infer U)[]
 	? number extends T['length']
@@ -16,12 +16,14 @@ export type Shape<T> = T extends readonly (infer U)[]
 		: T extends number
 			? number
 			: T extends boolean
-				? boolean
+				? T
 				: unknown extends T
 					? unknown
-					: T extends object
-						? { [K in keyof T]: Shape<T[K]> }
-						: T;
+					: T extends (...args: never[]) => unknown
+						? never
+						: T extends object
+							? { [K in keyof T]: Shape<T[K]> }
+							: T;
 
 /** true when A and B are the same type (not merely assignable). */
 export type Same<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
@@ -47,7 +49,7 @@ export type LooseShape<T> = unknown extends T
 			: T extends number
 				? number
 				: T extends boolean
-					? boolean
+					? T
 					: T extends object
 						? { [K in keyof T]: LooseShape<T[K]> }
 						: T;
