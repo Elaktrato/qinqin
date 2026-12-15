@@ -61,6 +61,8 @@
   "refused": {
     "request": "POST /api/journal/review",
     "status": 429,
-    "answer": { "error": "budget_exhausted", "message": "You have used your AI budget for this month. It starts again next month.", "scope": "person", "key": "calls", "used": 100, "limit": 100, "resetsAt": "2027-01-01T00:00:00Z" }
+    "answer": { "error": "budget_exhausted", "message": "You have used your AI budget for this month. It starts again next month.", "scope": "person", "key": "calls", "used": 100, "limit": 100, "resetsAt": "2027-01-01T00:00:00Z" },
+    "total": { "error": "budget_exhausted", "message": "This server's AI budget for the month is used up. It starts again next month.", "scope": "total", "key": "calls", "resetsAt": "2027-01-01T00:00:00Z" },
+    "totalNote": "The server total's numbers are the administrator's: its refusal leaves out used and limit."
   }
 }

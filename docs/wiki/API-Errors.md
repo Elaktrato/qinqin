@@ -182,7 +182,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `annotation_not_found` | 404 | Journal follow-up questions: the correction is not in the entry's review or the conversation. |
 | `conversation_limit` | 409 | Journal conversation partner: 20 conversations are open in the workspace already; save or discard one first. |
 | `too_many_photos` | 409 | Journal photos: 10 photo drafts are open already; finish or discard one first. |
-| `budget_exhausted` | 429 | AI routes with the server's key (#342, ai-server/README.md): the person's monthly AI budget, or the server's monthly total, is used up; the answer adds scope (person or total), key (calls or tokens), used, limit and resetsAt (the start of the next month, UTC), and Retry-After counts the seconds to it. Never retry automatically. |
+| `budget_exhausted` | 429 | AI routes with the server's key (#342, ai-server/README.md): the person's monthly AI budget, or the server's monthly total, is used up; the answer adds scope (person or total), key (calls or tokens), used and limit (person only) and resetsAt (the start of the next month, UTC), and Retry-After counts the seconds to it. Never retry automatically. |
 | `quota_exceeded` | 413 | Uploads (#317): the upload does not fit the user's storage quota; the answer adds category, usedBytes and limitBytes (storage/quotas.json). Also a stage error code: a personal restore's books do not fit the books quota. |
 | `ocr_unavailable` | 409 | Journal photos: offline reading (OCR) is not installed on this server. |
 | `ocr_language_missing` | 409 | Journal photos: offline reading has no model for the entry's language; the message names it. |

@@ -110,6 +110,8 @@ var Inventory = []Entry{
 	{"ai_calls", "output_tokens", NotSecret, "AI usage count"},
 	{"ai_server_usage", "input_tokens", NotSecret, "AI usage count (#342)"},
 	{"ai_server_usage", "output_tokens", NotSecret, "AI usage count (#342)"},
+	{"ai_server_usage_total", "input_tokens", NotSecret, "AI usage count (#342)"},
+	{"ai_server_usage_total", "output_tokens", NotSecret, "AI usage count (#342)"},
 	{"ai_budgets", "tokens", NotSecret, "a monthly AI token budget (#342), a number"},
 	{"user_ai_budgets", "tokens", NotSecret, "a monthly AI token budget (#342), a number"},
 	{"ai_custom_providers", "max_output_tokens", NotSecret, "AI output limit"},

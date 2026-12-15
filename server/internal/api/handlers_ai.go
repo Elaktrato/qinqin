@@ -150,9 +150,13 @@ func writeBudgetExhausted(w http.ResponseWriter, ex *aibudget.ExhaustedError) {
 	if ex.Scope == aibudget.ScopeTotal {
 		msg = "This server's AI budget for the month is used up. It starts again next month."
 	}
-	writeError(w, http.StatusTooManyRequests, "budget_exhausted", msg, map[string]any{
-		"scope": ex.Scope, "key": ex.Key, "used": ex.Used, "limit": ex.Limit, "resetsAt": ex.ResetsAt.UTC().Format(time.RFC3339),
-	})
+	extra := map[string]any{"scope": ex.Scope, "key": ex.Key, "resetsAt": ex.ResetsAt.UTC().Format(time.RFC3339)}
+	// The total's numbers are the administrator's: a person learns only
+	// that it is used up.
+	if ex.Scope != aibudget.ScopeTotal {
+		extra["used"], extra["limit"] = ex.Used, ex.Limit
+	}
+	writeError(w, http.StatusTooManyRequests, "budget_exhausted", msg, extra)
 }
 
 func secondsCeil(d time.Duration) int { return max(1, int(math.Ceil(d.Seconds()))) }

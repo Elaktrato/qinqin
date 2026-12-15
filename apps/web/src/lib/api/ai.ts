@@ -118,10 +118,10 @@ export interface AiStatus {
 	disabledProviders?: string[];
 	/** Whose key AI calls use (#342): "own", "server" (the administrator's), "" (none). */
 	source: AiSource;
-	/** The administrator's key, when AI calls use it (source "server"). */
-	server: ServerAI | null;
+	/** The administrator's key, when this person may use it now (also beside an own key: AI voices may speak with it). */
+	server?: ServerAI | null;
 	/** This month's budget of the server's key, when source is "server". */
-	budget: BudgetStatus | null;
+	budget?: BudgetStatus | null;
 }
 
 export type AiSource = 'own' | 'server' | '';

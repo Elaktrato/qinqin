@@ -149,3 +149,25 @@ func TestSpendingIsCountedPerPersonAndMonth(t *testing.T) {
 		t.Errorf("%d months after the prune, want 1 (2026-12 kept, 2026-11 gone)", months)
 	}
 }
+
+// The server's total stays when an account's spending goes with the account:
+// deleting accounts must not reopen the everyone-together budget.
+func TestTotalOutlivesTheAccount(t *testing.T) {
+	db := dbtest.Open(t)
+	alice := dbtest.User(t, db, "alice")
+	for range 3 {
+		if err := aibudget.Record(ctx, db, alice, "2026-12", 100, 50); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := db.Exec(`DELETE FROM ai_server_usage WHERE user_id = ?`, alice); err != nil {
+		t.Fatal(err)
+	}
+	got, err := aibudget.SpentTotal(ctx, db, "2026-12")
+	if err != nil || got != (aibudget.Spent{Calls: 3, InputTokens: 300, OutputTokens: 150}) {
+		t.Errorf("SpentTotal = %+v %v, want 3 calls, 300 in, 150 out", got, err)
+	}
+	if got, err := aibudget.SpentTotal(ctx, db, "2026-11"); err != nil || got != (aibudget.Spent{}) {
+		t.Errorf("an empty month = %+v %v", got, err)
+	}
+}

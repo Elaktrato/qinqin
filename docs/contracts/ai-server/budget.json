@@ -5,7 +5,7 @@
   "keys": ["calls", "tokens"],
   "nearShare": 0.9,
   "keepMonths": 13,
-  "refusal": { "status": 429, "code": "budget_exhausted", "members": ["scope", "key", "used", "limit", "resetsAt"] },
+  "refusal": { "status": 429, "code": "budget_exhausted", "members": ["scope", "key", "used", "limit", "resetsAt"], "totalMembers": ["scope", "key", "resetsAt"], "_note": "scope total leaves out used and limit: they are the administrator's numbers" },
   "resolution": [
     { "name": "nothing set: no limit", "server": {}, "groups": [], "user": {}, "want": { "calls": 0, "tokens": 0 } },
     { "name": "the server default", "server": { "calls": 100 }, "groups": [], "user": {}, "want": { "calls": 100, "tokens": 0 } },

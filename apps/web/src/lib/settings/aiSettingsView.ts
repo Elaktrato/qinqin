@@ -116,8 +116,8 @@ export function aiBanner(status: AiStatus): string | null {
 /** The server panel of a status whose AI calls use the administrator's key; null otherwise. */
 export function serverPanel(status: AiStatus): ServerPanel | null {
 	const server = status.server;
-	if (status.source !== 'server' || server === null) return null;
-	const budget = status.budget;
+	if (status.source !== 'server' || !server) return null;
+	const budget = status.budget ?? null;
 	const all: ServerMeter[] = budget
 		? BUDGET_KEYS.map((key) => ({
 				key,

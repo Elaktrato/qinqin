@@ -323,24 +323,43 @@ func SpentBy(ctx context.Context, db *sql.DB, userID int64, month string) (Spent
 // SpentTotal answers what everyone spent of the server's key in a month.
 func SpentTotal(ctx context.Context, db *sql.DB, month string) (Spent, error) {
 	var s Spent
-	err := db.QueryRowContext(ctx, `SELECT COALESCE(SUM(calls), 0), COALESCE(SUM(input_tokens), 0), COALESCE(SUM(output_tokens), 0)
-		FROM ai_server_usage WHERE month = ?`, month).Scan(&s.Calls, &s.InputTokens, &s.OutputTokens)
+	err := db.QueryRowContext(ctx, `SELECT calls, input_tokens, output_tokens FROM ai_server_usage_total WHERE month = ?`,
+		month).Scan(&s.Calls, &s.InputTokens, &s.OutputTokens)
+	if errors.Is(err, sql.ErrNoRows) {
+		return Spent{}, nil
+	}
 	return s, err
 }
 
 // Record adds one provider call with the server's key to the person's
-// month.
+// month and to the server's total (which an account deletion leaves).
 func Record(ctx context.Context, db *sql.DB, userID int64, month string, input, output int64) error {
-	_, err := db.ExecContext(ctx, `INSERT INTO ai_server_usage (user_id, month, calls, input_tokens, output_tokens) VALUES (?, ?, 1, ?, ?)
+	input, output = max(input, 0), max(output, 0)
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+	if _, err := tx.ExecContext(ctx, `INSERT INTO ai_server_usage (user_id, month, calls, input_tokens, output_tokens) VALUES (?, ?, 1, ?, ?)
 		ON CONFLICT(user_id, month) DO UPDATE SET calls = calls + 1, input_tokens = input_tokens + excluded.input_tokens,
-			output_tokens = output_tokens + excluded.output_tokens`, userID, month, max(input, 0), max(output, 0))
-	return err
+			output_tokens = output_tokens + excluded.output_tokens`, userID, month, input, output); err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, `INSERT INTO ai_server_usage_total (month, calls, input_tokens, output_tokens) VALUES (?, 1, ?, ?)
+		ON CONFLICT(month) DO UPDATE SET calls = calls + 1, input_tokens = input_tokens + excluded.input_tokens,
+			output_tokens = output_tokens + excluded.output_tokens`, month, input, output); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 // Prune deletes the months before the KeepMonths kept at now.
 func Prune(ctx context.Context, db *sql.DB, now time.Time) error {
 	u := now.UTC()
 	first := time.Date(u.Year(), u.Month()-(KeepMonths-1), 1, 0, 0, 0, 0, time.UTC)
-	_, err := db.ExecContext(ctx, `DELETE FROM ai_server_usage WHERE month < ?`, Month(first))
+	if _, err := db.ExecContext(ctx, `DELETE FROM ai_server_usage WHERE month < ?`, Month(first)); err != nil {
+		return err
+	}
+	_, err := db.ExecContext(ctx, `DELETE FROM ai_server_usage_total WHERE month < ?`, Month(first))
 	return err
 }

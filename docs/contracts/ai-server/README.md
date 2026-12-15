@@ -61,17 +61,22 @@ is never counted.
 - **The server total** caps everyone's use of the key together.
 - Before a request is sent, the person's calls, then their tokens, then the total's calls and tokens are compared
   with what was spent this month (`check`): one used up refuses it with 429 `budget_exhausted` (`scope` person or
-  total, `key`, `used`, `limit`, `resetsAt`; `Retry-After` counts the seconds to the next month). The request that
+  total, `key`, `resetsAt`, and for `person` `used` and `limit`; the total's numbers stay the administrator's;
+  `Retry-After` counts the seconds to the next month). The request that
   crosses a limit is not cut short, so a month can end a little over it. A person who has used up their budget can
   still use a key of their own (when `aiOwnKey` allows it).
 - `GET /api/ai/status` reports `source: "server"`, `server` (provider, name, model, vision, structured, speech) and
   `budget` (the month, `resetsAt`, each meter's `used` and `limit`, and `exhausted`: `""`, `person` or `total`). While
   a budget is used up the status is `available: false`, `reason: "budget_exhausted"`. `active` mirrors `server`, so
-  every page reads one shape. A person never sees the total's numbers, only that it is used up.
+  every page reads one shape. A person never sees the total's numbers, only that it is used up. `server` is also
+  present beside `source: "own"` whenever the person may use the server's key and it can be used, because an AI voice
+  speaks with it when the person has no key of their own for the voice's provider.
 - Near a limit: from `nearShare` (90 %) of it (`meter`).
 
 Spending is kept per person and month (`ai_server_usage`) for `keepMonths` months (13, the current one included); the
-AI janitor prunes older months. It goes with the account, is never exported and is kept on a restore.
+AI janitor prunes older months. It goes with the account, is never exported and is kept on a restore. The server's
+monthly total (`ai_server_usage_total`, no user column) is counted beside it and read by the "everyone together" budget and
+the administrator's spending, so deleting an account does not lower what the month has already cost.
 
 | Budget | Route | Stored |
 | --- | --- | --- |

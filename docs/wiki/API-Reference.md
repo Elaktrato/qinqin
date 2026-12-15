@@ -128,7 +128,7 @@ What each route takes and answers, area by area. [API routes](API-Routes) is the
 
 ## Journal and AI
 
-All `/api/ai` errors are JSON `{error, message}` and never HTTP 401: 404 `unknown_provider`; 409 `ai_disabled`, `no_key`, `no_selection`, `no_vision`, `provider_disabled`, `key_undecryptable`, `in_flight`; 422 `key_rejected`, `quota`, `invalid_key`, `invalid_model`, `model_unavailable`, `bad_request`; 429 `rate_limited` and 503 `busy` with `Retry-After`; 429 `budget_exhausted` (with `scope`, `key`, `used`, `limit`, `resetsAt` and `Retry-After`) when the server's key serves the caller and their monthly budget or the server's total is used up (#342). Background: [AI providers and offline OCR](Admin-AI-and-OCR).
+All `/api/ai` errors are JSON `{error, message}` and never HTTP 401: 404 `unknown_provider`; 409 `ai_disabled`, `no_key`, `no_selection`, `no_vision`, `provider_disabled`, `key_undecryptable`, `in_flight`; 422 `key_rejected`, `quota`, `invalid_key`, `invalid_model`, `model_unavailable`, `bad_request`; 429 `rate_limited` and 503 `busy` with `Retry-After`; 429 `budget_exhausted` (with `scope`, `key`, `resetsAt`, `Retry-After`, and for the person's own budget `used` and `limit`) when the server's key serves the caller and their monthly budget or the server's total is used up (#342). Background: [AI providers and offline OCR](Admin-AI-and-OCR).
 
 | Route | Purpose |
 |---|---|

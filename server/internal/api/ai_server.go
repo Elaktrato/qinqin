@@ -48,6 +48,26 @@ func (s *server) aiSource(ctx context.Context, userID int64) (ai.Source, error) 
 	return ai.SourceOwn, nil
 }
 
+// activeSpec is the provider and model a person's next AI request goes to:
+// the server's key when aiSource picks it, else their own selection. Errors
+// are the ones the request itself would meet; callers that only check a
+// capability (photo reading) skip the check on any error and let runAI
+// answer it.
+func (s *server) activeSpec(ctx context.Context, userID int64) (ai.ProviderSpec, string, error) {
+	src, err := s.aiSource(ctx, userID)
+	if err != nil {
+		return ai.ProviderSpec{}, "", err
+	}
+	if src == ai.SourceServer {
+		spec, info, err := s.ai.ServerSpec(ctx)
+		if err != nil {
+			return ai.ProviderSpec{}, "", err
+		}
+		return spec, info.Model, nil
+	}
+	return s.ai.ActiveSpec(ctx, userID)
+}
+
 // speechSource is aiSource for an AI voice (#301), which speaks with the
 // voice's provider rather than the selected one: the person's own key for
 // that provider when aiOwnKey allows it, else the server's key when
@@ -190,28 +210,37 @@ func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) 
 	if !d.Allowed {
 		st.Available, st.Reason = false, "permission_denied"
 	}
+	allowed, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIServerKey)
+	if err != nil {
+		return st, err
+	}
+	var desc ai.ServerAI
+	if allowed.Allowed {
+		var ok bool
+		if desc, ok, err = s.ai.ServerDescription(ctx); err != nil {
+			return st, err
+		}
+		allowed.Allowed = ok
+	}
+	// An AI voice may speak with the server's key beside a key of one's own
+	// (speechSource), so server is shown whenever the person may use it.
+	if allowed.Allowed {
+		st.Server = &desc
+	}
 	if st.Available {
 		st.Source = ai.SourceOwn
 		return st, nil
 	}
 	// The server's key stands in only where aiSource would send a request
 	// with it: no own selection, or aiOwnKey denied.
-	if d.Allowed && st.Reason != "no_key" && st.Reason != "no_selection" {
+	if (d.Allowed && st.Reason != "no_key" && st.Reason != "no_selection") || !allowed.Allowed {
 		return st, nil
-	}
-	allowed, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIServerKey)
-	if err != nil || !allowed.Allowed {
-		return st, err
-	}
-	desc, ok, err := s.ai.ServerDescription(ctx)
-	if err != nil || !ok {
-		return st, err
 	}
 	budget, err := s.budgetStatus(ctx, userID)
 	if err != nil {
 		return st, err
 	}
-	st.Source, st.Server, st.Budget = ai.SourceServer, &desc, budget
+	st.Source, st.Budget = ai.SourceServer, budget
 	st.Provider = desc.Provider
 	if s.ai.Fake {
 		st.Provider = "fake"

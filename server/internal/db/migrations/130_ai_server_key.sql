@@ -1,5 +1,5 @@
 -- AI provided by the administrator, with monthly budgets (#342,
--- docs/contracts/ai-server/). Additive: four new tables.
+-- docs/contracts/ai-server/). Additive: five new tables.
 --
 -- ai_server_key: the server's own provider key, at most one row. Sealed with
 -- QINQIN_SECRET like a user's key (ciphertext, nonce, secret_fp), bound to
@@ -60,3 +60,14 @@ CREATE TABLE ai_server_usage (
     PRIMARY KEY (user_id, month)
 );
 CREATE INDEX idx_ai_server_usage_month ON ai_server_usage (month);
+
+-- The server's own monthly total of the same calls and tokens, over
+-- everyone: the "everyone together" budget and the administrator's
+-- spending read it. It has no user column, so deleting an account does not
+-- lower what the month has already cost. Pruned with ai_server_usage.
+CREATE TABLE ai_server_usage_total (
+    month TEXT PRIMARY KEY,
+    calls INTEGER NOT NULL DEFAULT 0,
+    input_tokens INTEGER NOT NULL DEFAULT 0,
+    output_tokens INTEGER NOT NULL DEFAULT 0
+);

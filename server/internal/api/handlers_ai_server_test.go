@@ -187,8 +187,8 @@ func TestServerKeyServesMembersWithinTheirBudget(t *testing.T) {
 	}
 	e.want(t, "PUT", "/api/admin/ai/budgets/total", e.token, map[string]any{"limits": map[string]any{"calls": 2}}, 200)
 	r, b = e.bobReview(t)
-	if r.StatusCode != 429 || !strings.Contains(b, `"scope":"total"`) {
-		t.Errorf("total used up: %d %s", r.StatusCode, b)
+	if r.StatusCode != 429 || !strings.Contains(b, `"scope":"total"`) || strings.Contains(b, `"used"`) || strings.Contains(b, `"limit"`) {
+		t.Errorf("total used up (without the total's numbers): %d %s", r.StatusCode, b)
 	}
 	if st := e.bobStatus(t); st.Budget == nil || st.Budget.Exhausted != "total" {
 		t.Errorf("status with the total used up: %+v", st.Budget)
@@ -197,7 +197,7 @@ func TestServerKeyServesMembersWithinTheirBudget(t *testing.T) {
 	if r := putKey2(t, e.url, e.bob, "gemini", map[string]string{"key": "sk-fake-bob-gemini-0001x"}); r.StatusCode != 200 {
 		t.Fatalf("bob key: %d", r.StatusCode)
 	}
-	if st := e.bobStatus(t); st.Source != ai.SourceOwn || st.Budget != nil || st.Server != nil {
+	if st := e.bobStatus(t); st.Source != ai.SourceOwn || st.Budget != nil || st.Server == nil || st.Server.Provider != "openai" {
 		t.Errorf("own key: %+v", st)
 	}
 	r, b = e.bobReview(t)
@@ -304,5 +304,22 @@ func TestServerKeySpeaks(t *testing.T) {
 	e.want(t, "PUT", "/api/admin/ai/budgets/server", e.token, map[string]any{"limits": map[string]any{"calls": 1}}, 200)
 	if status, b := speak("openai", "谢谢"); status != 429 || !strings.Contains(b, "budget_exhausted") {
 		t.Errorf("a voice over the budget: %d %s", status, b)
+	}
+}
+
+// A photo is judged by the server key's model when the server's key serves
+// the person: a model that cannot see photos is refused before any call.
+func TestServerKeyPhotoNeedsVision(t *testing.T) {
+	e := newServerAIEnv(t)
+	e.storeServerKey(t, "deepseek")
+	e.want(t, "PUT", "/api/admin/ai/server", e.token, map[string]any{"provider": "deepseek", "model": "deepseek-v4-pro", "currentPassword": "Secret-pass-1-root"}, 200)
+	e.allow(t, "aiServerKey", "allow")
+	photo := e.uploadOK(t, e.bob, e.bobWS)
+	status, out := e.transcribe(t, e.bob, e.bobWS, photo, "ai")
+	if status != 409 || out["error"] != "no_vision" {
+		t.Fatalf("transcribe = %d %v, want 409 no_vision", status, out)
+	}
+	if calls, _ := e.spent(t); calls != 0 {
+		t.Errorf("%d calls spent, want 0", calls)
 	}
 }

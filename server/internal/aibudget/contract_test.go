@@ -17,9 +17,10 @@ type budgetFixture struct {
 	NearShare  float64  `json:"nearShare"`
 	KeepMonths int      `json:"keepMonths"`
 	Refusal    struct {
-		Status  int      `json:"status"`
-		Code    string   `json:"code"`
-		Members []string `json:"members"`
+		Status       int      `json:"status"`
+		Code         string   `json:"code"`
+		Members      []string `json:"members"`
+		TotalMembers []string `json:"totalMembers"`
 	} `json:"refusal"`
 	Resolution []struct {
 		Name   string             `json:"name"`
@@ -73,7 +74,7 @@ func TestConstantsMatchTheContract(t *testing.T) {
 	if len(f.Keys) != 2 || f.Keys[0] != aibudget.KeyCalls || f.Keys[1] != aibudget.KeyTokens {
 		t.Errorf("keys %v", f.Keys)
 	}
-	if f.Refusal.Status != 429 || f.Refusal.Code != "budget_exhausted" || len(f.Refusal.Members) != 5 {
+	if f.Refusal.Status != 429 || f.Refusal.Code != "budget_exhausted" || len(f.Refusal.Members) != 5 || len(f.Refusal.TotalMembers) != 3 {
 		t.Errorf("refusal %+v", f.Refusal)
 	}
 }

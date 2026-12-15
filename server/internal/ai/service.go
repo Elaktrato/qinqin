@@ -61,7 +61,8 @@ type Status struct {
 	// while none can be used. The API fills it, with Server and Budget.
 	Source Source `json:"source"`
 	// Server is the server's key when the person may use it (aiServerKey)
-	// and has no key of their own selected.
+	// and it can be used now, also beside a key of their own: an AI voice
+	// may speak with it (speechSource).
 	Server *ServerAI `json:"server,omitempty"`
 	// Budget is the person's monthly budget while Source is "server".
 	Budget *BudgetStatus `json:"budget,omitempty"`
