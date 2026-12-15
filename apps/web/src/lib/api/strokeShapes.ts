@@ -34,13 +34,9 @@ export function decodeStrokeShapes(body: Partial<StrokeShapesBody> | null): Stro
 /** fetchStrokeShapes loads the candidates of a language's primary subtag (`zh-TW` asks for `zh`). Public. */
 export function fetchStrokeShapes(cache: StrokeShapesCache, code: string): Promise<StrokeShapes> {
 	const language = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-	const cached = cache.loaded.get(language);
-	if (cached !== undefined) return Promise.resolve(cached);
-	const pending = cache.inFlight.get(language);
-	if (pending !== undefined) return pending;
 	const params = new URLSearchParams({ language });
-	const promise = api<Partial<StrokeShapesBody> | null>(`/api/stroke-shapes?${params}`, { auth: false }).then(
-		(body) => {
+	return cache.load(language, () =>
+		api<Partial<StrokeShapesBody> | null>(`/api/stroke-shapes?${params}`, { auth: false }).then((body) => {
 			const started = performance.now();
 			const shapes = decodeStrokeShapes(body);
 			try {
@@ -48,17 +44,7 @@ export function fetchStrokeShapes(cache: StrokeShapesCache, code: string): Promi
 			} catch {
 				// No User Timing (an old WebView): nothing to record.
 			}
-			if (cache.inFlight.get(language) === promise) {
-				cache.inFlight.delete(language);
-				cache.loaded.set(language, shapes);
-			}
 			return shapes;
-		},
-		(error: unknown) => {
-			if (cache.inFlight.get(language) === promise) cache.inFlight.delete(language);
-			throw error;
-		}
+		})
 	);
-	cache.inFlight.set(language, promise);
-	return promise;
 }
