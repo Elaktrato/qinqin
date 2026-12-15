@@ -197,9 +197,12 @@ func TestOIDCSignUpWaitsAndApprovalLinks(t *testing.T) {
 		t.Errorf("second request = %+v", list[1])
 	}
 
-	u, _, err := auth.ApproveRegistration(ctx, ps.DB, admin, r.ID, []int64{class}, false)
+	u, dec, err := auth.ApproveRegistration(ctx, ps.DB, admin, r.ID, []int64{class}, false)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if dec.Provider != "Keycloak kc" {
+		t.Errorf("decision provider = %q, want the provider's name for the mail", dec.Provider)
 	}
 	if u.Admin {
 		t.Error("an approval gave the admin role")

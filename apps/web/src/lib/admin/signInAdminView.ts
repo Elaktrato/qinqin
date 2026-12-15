@@ -57,6 +57,11 @@ function sameRules(cur: readonly OidcGroupRule[], next: readonly OidcGroupRuleIn
 	);
 }
 
+/** A rule with a value but nothing picked for it to give: the form refuses to save it. */
+export function incompleteRule(rules: readonly RuleDraft[]): boolean {
+	return rules.some((r) => r.value.trim() !== '' && r.target === '');
+}
+
 /** Whether any rule gives the server admin role (the form warns). */
 export function grantsAdmin(rules: readonly RuleDraft[]): boolean {
 	return rules.some((r) => r.target === ADMIN_TARGET && r.value.trim() !== '');

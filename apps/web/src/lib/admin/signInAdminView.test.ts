@@ -7,6 +7,7 @@ import {
 	blankDraft,
 	draftOf,
 	grantsAdmin,
+	incompleteRule,
 	rulesInput,
 	providerReauthNeeded,
 	providerUpdate,
@@ -104,5 +105,7 @@ describe('group rules (#379)', () => {
 		expect(draftOf(old)).toMatchObject({ groupsClaim: '', rules: [] });
 		expect(providerUpdate(old, draftOf(old))).toEqual({});
 		expect(rulesInput([{ value: 'x', target: '' }])).toEqual([]);
+		expect(incompleteRule([{ value: 'x', target: '' }])).toBe(true);
+		expect(incompleteRule([{ value: '', target: '' }])).toBe(false);
 	});
 });

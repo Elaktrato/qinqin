@@ -13,17 +13,20 @@
 	let {
 		claim = $bindable(''),
 		rules = $bindable([]),
-		groups
-	}: { claim: string; rules: RuleDraft[]; groups: readonly AdminGroup[] } = $props();
+		groups,
+		groupsFailed = false
+	}: { claim: string; rules: RuleDraft[]; groups: readonly AdminGroup[]; groupsFailed?: boolean } = $props();
 
+	// Nothing is picked for a new rule: the most powerful target is never a default.
 	const targets = $derived([
+		{ value: '', label: t('admin.signin.rules.pick'), disabled: true },
 		...groups.map((g) => ({ value: String(g.id), label: g.name })),
 		{ value: ADMIN_TARGET, label: t('admin.signin.rules.admin') }
 	]);
 	const warnAdmin = $derived(grantsAdmin(rules));
 
 	function add(): void {
-		rules = [...rules, { value: '', target: groups[0] ? String(groups[0].id) : ADMIN_TARGET }];
+		rules = [...rules, { value: '', target: '' }];
 	}
 
 	function remove(i: number): void {
@@ -42,6 +45,7 @@
 <fieldset class="rules">
 	<legend>{t('admin.signin.rules.title')}</legend>
 	<p class="hint">{t('admin.signin.rules.hint')}</p>
+	{#if groupsFailed}<p class="warn" role="alert">{t('admin.signin.rules.groupsFailed')}</p>{/if}
 	{#if rules.length === 0}
 		<p class="hint">{t('admin.signin.rules.none')}</p>
 	{/if}

@@ -134,8 +134,11 @@ func (s *adminAPI) sendDecision(kind mail.Kind, userID int64, dec auth.Decision,
 	if !dec.Notified || dec.Email == nil {
 		return
 	}
+	if kind == mail.KindRegistrationApproved && dec.Provider != "" {
+		kind = mail.KindRegistrationApprovedProvider
+	}
 	s.mail.Enqueue(mail.Job{Kind: kind, UserID: userID, To: *dec.Email, AcceptLanguage: dec.Language,
-		Data: mail.TemplateData{Message: message}})
+		Data: mail.TemplateData{Message: message, Provider: dec.Provider}})
 }
 
 // handleApproveRegistration serves POST /api/admin/registrations/{id}/approve

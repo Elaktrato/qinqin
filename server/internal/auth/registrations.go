@@ -69,6 +69,9 @@ type Decision struct {
 	Email    *string
 	Language string
 	Notified bool
+	// Provider names the sign-in provider of an approved provider sign-up
+	// (#379), "" otherwise.
+	Provider string
 }
 
 // SubmitRegistration queues nu (its Hash already computed; the email
@@ -310,6 +313,11 @@ func ApproveRegistration(ctx context.Context, sqlDB *sql.DB, actorID, id int64, 
 		}
 	}
 	dec := Decision{Email: w.email, Language: w.language, Notified: mailOK && w.email != nil}
+	if w.oidcProvider.Valid {
+		if err := tx.QueryRowContext(ctx, `SELECT name FROM oidc_providers WHERE id = ?`, w.oidcProvider.Int64).Scan(&dec.Provider); err != nil {
+			return model.User{}, Decision{}, fmt.Errorf("read provider name: %w", err)
+		}
+	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "registration_approved", ActorID: actorID, TargetID: &u.ID,
 		Detail: map[string]any{"count": len(groups), "notified": dec.Notified}}); err != nil {
 		return model.User{}, Decision{}, err

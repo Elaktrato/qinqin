@@ -424,6 +424,7 @@
 	"admin.signin.providers": "Section heading in Server admin → Sign-in providers.",
 	"admin.signin.reauthText": "Confirm sheet text: adding or turning on a sign-in provider lets people sign in through it.",
 	"admin.signin.rules.admin": "An option in the list of what a group rule gives: the server administrator role instead of a group.",
+	"admin.signin.rules.pick": "Placeholder option of the select of a new group rule: nothing is picked yet.",
 	"admin.signin.rules.remove": "Accessible name of a remove button; {value} is the claim value the rule names.",
 	"admin.signin.rules.target": "Label of a select: what a group rule gives (a group, or the administrator role).",
 	"admin.signin.saveTitle": "Confirm sheet title when a change to a provider opens a way in; {provider} is its button name.",
