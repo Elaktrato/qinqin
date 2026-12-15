@@ -4,6 +4,10 @@ import { onActivate, onInstall, onMessage, shellCacheName } from './lifecycle';
 
 const ORIGIN = 'https://qinqin.example';
 
+/** A hashed file as the server answers it (webdist: cached for a year as immutable). */
+const hashed = (body: string) =>
+	new Response(body, { headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } });
+
 function okFetch() {
 	return vi.fn<(req: Request) => Promise<Response>>(
 		async (req) => new Response(`body of ${new URL(req.url).pathname}`)
@@ -57,7 +61,7 @@ describe('onInstall on an update (an older shell cache exists)', () => {
 
 	async function seedOld(caches: FakeCacheStorage, paths: readonly string[]) {
 		const old = await caches.open(OLD);
-		for (const p of paths) await old.put(`${ORIGIN}${p}`, new Response(`old ${p}`));
+		for (const p of paths) await old.put(`${ORIGIN}${p}`, hashed(`old ${p}`));
 		return old;
 	}
 
@@ -107,9 +111,9 @@ describe('onInstall on an update (an older shell cache exists)', () => {
 	it('does not copy from caches that are not shells, nor from its own leftover cache', async () => {
 		const caches = new FakeCacheStorage();
 		const stray = await caches.open('qinqin-api-v1-abc');
-		await stray.put(`${ORIGIN}/_app/immutable/a.js`, new Response('api copy'));
+		await stray.put(`${ORIGIN}/_app/immutable/a.js`, hashed('api copy'));
 		const own = await caches.open(NEW);
-		await own.put(`${ORIGIN}/_app/immutable/a.js`, new Response('half-filled'));
+		await own.put(`${ORIGIN}/_app/immutable/a.js`, hashed('half-filled'));
 		const fetchMock = okFetch();
 		await onInstall({ caches, fetch: fetchMock, origin: ORIGIN }, 'v2', ['/_app/immutable/a.js']);
 		expect(fetched(fetchMock)).toEqual(['/', '/_app/immutable/a.js']);
@@ -118,10 +122,10 @@ describe('onInstall on an update (an older shell cache exists)', () => {
 	it('prefers the newest older shell and falls through to earlier ones', async () => {
 		const caches = new FakeCacheStorage();
 		const oldest = await caches.open(shellCacheName('v0'));
-		await oldest.put(`${ORIGIN}/_app/immutable/a.js`, new Response('from v0'));
-		await oldest.put(`${ORIGIN}/_app/immutable/b.js`, new Response('from v0'));
+		await oldest.put(`${ORIGIN}/_app/immutable/a.js`, hashed('from v0'));
+		await oldest.put(`${ORIGIN}/_app/immutable/b.js`, hashed('from v0'));
 		const newer = await caches.open(OLD);
-		await newer.put(`${ORIGIN}/_app/immutable/a.js`, new Response('from v1'));
+		await newer.put(`${ORIGIN}/_app/immutable/a.js`, hashed('from v1'));
 		const fetchMock = okFetch();
 		await onInstall({ caches, fetch: fetchMock, origin: ORIGIN }, 'v2', [
 			'/_app/immutable/a.js',
@@ -131,6 +135,24 @@ describe('onInstall on an update (an older shell cache exists)', () => {
 		const cache = await caches.open(NEW);
 		expect(await (await cache.match(`${ORIGIN}/_app/immutable/a.js`))?.text()).toBe('from v1');
 		expect(await (await cache.match(`${ORIGIN}/_app/immutable/b.js`))?.text()).toBe('from v0');
+	});
+
+	it('refetches an old copy the server did not mark immutable (an unknown path answered with the SPA entry)', async () => {
+		const caches = new FakeCacheStorage();
+		const old = await caches.open(OLD);
+		await old.put(
+			`${ORIGIN}/_app/immutable/a.js`,
+			new Response('<!doctype html>', { headers: { 'Cache-Control': 'no-store' } })
+		);
+		await old.put(`${ORIGIN}/_app/immutable/b.js`, new Response('no header'));
+		const fetchMock = okFetch();
+		await onInstall({ caches, fetch: fetchMock, origin: ORIGIN }, 'v2', [
+			'/_app/immutable/a.js',
+			'/_app/immutable/b.js'
+		]);
+		expect(fetched(fetchMock)).toEqual(['/', '/_app/immutable/a.js', '/_app/immutable/b.js']);
+		const cache = await caches.open(NEW);
+		expect(await (await cache.match(`${ORIGIN}/_app/immutable/a.js`))?.text()).toBe('body of /_app/immutable/a.js');
 	});
 
 	it('treats an unreadable old cache as a miss and fetches', async () => {
