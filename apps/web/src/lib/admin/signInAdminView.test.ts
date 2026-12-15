@@ -6,6 +6,8 @@ import {
 	availabilityKey,
 	blankDraft,
 	draftOf,
+	grantsAdmin,
+	rulesInput,
 	providerReauthNeeded,
 	providerUpdate,
 	providerCreate
@@ -53,7 +55,9 @@ describe('providerCreate', () => {
 			scopes: '',
 			enabled: true,
 			allowSignup: false,
-			trustMfa: false
+			trustMfa: false,
+			groupsClaim: '',
+			groupRules: []
 		});
 		expect(providerCreate({ ...d, clientSecret: 's' }).clientSecret).toBe('s');
 	});
@@ -65,5 +69,40 @@ describe('availabilityKey', () => {
 		expect(availabilityKey({ available: false, reason: 'no_public_url' })).toBe('admin.signin.needsPublicUrl');
 		expect(availabilityKey({ available: false, reason: 'not_https' })).toBe('admin.signin.needsHttps');
 		expect(availabilityKey({ available: false, reason: 'ip_address' })).toBe('admin.signin.needsHttps');
+	});
+});
+
+describe('group rules (#379)', () => {
+	const withRules: AdminProvider = {
+		...stored,
+		groupsClaim: 'groups',
+		groupRules: [
+			{ value: 'staff', group: { id: 4, name: 'Staff' }, admin: false },
+			{ value: 'ops', group: null, admin: true }
+		]
+	};
+	it('drafts the stored rules and sends nothing when they are unchanged', () => {
+		const d = draftOf(withRules);
+		expect(d.groupsClaim).toBe('groups');
+		expect(d.rules).toEqual([
+			{ value: 'staff', target: '4' },
+			{ value: 'ops', target: 'admin' }
+		]);
+		expect(providerUpdate(withRules, d)).toEqual({});
+		expect(grantsAdmin(d.rules)).toBe(true);
+	});
+	it('sends the whole list when a rule changes, without empty rows', () => {
+		const d = draftOf(withRules);
+		const next = { ...d, rules: [d.rules[0], { value: '  ', target: 'admin' }] };
+		expect(providerUpdate(withRules, next)).toEqual({ groupRules: [{ value: 'staff', groupId: 4 }] });
+		expect(grantsAdmin(next.rules)).toBe(false);
+		expect(providerReauthNeeded(withRules, providerUpdate(withRules, next))).toBe(true);
+		expect(providerUpdate(withRules, { ...d, groupsClaim: ' roles ' })).toEqual({ groupsClaim: 'roles' });
+	});
+	it('reads a provider from a server before the rules as having none', () => {
+		const old = { ...stored, groupsClaim: undefined, groupRules: undefined };
+		expect(draftOf(old)).toMatchObject({ groupsClaim: '', rules: [] });
+		expect(providerUpdate(old, draftOf(old))).toEqual({});
+		expect(rulesInput([{ value: 'x', target: '' }])).toEqual([]);
 	});
 });

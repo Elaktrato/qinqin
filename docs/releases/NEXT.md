@@ -12,6 +12,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Sign-ups through a sign-in provider wait for approval, and provider groups can map to qinqin groups (#379).** With
+  registration set to “With approval”, signing up through a provider that allows sign-ups now puts the person in the
+  sign-up queue like a password sign-up, instead of refusing them; approving links the new account to the provider.
+  Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
+  group or the server administrator role when the account is made. Only the listed values do anything, and an approval
+  never makes an administrator.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.

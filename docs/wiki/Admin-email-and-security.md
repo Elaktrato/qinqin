@@ -69,9 +69,20 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
   Microsoft `https://login.microsoftonline.com/<tenant-id>/v2.0` (your tenant; the multi-tenant `common` endpoint is
   refused). The service must answer over HTTPS; one at a private address (your LAN) needs
   `QINQIN_OIDC_ALLOW_PRIVATE=1`. Saving an enabled service checks that it can be reached.
-- **New accounts** through a service need both the registration mode (open, or invite only with an invite link) and
-  the service's **Allow new accounts** switch (off by default). Such accounts have no password until the person sets
-  one, and their email address is stored unverified.
+- **New accounts** through a service need both the registration mode (open, invite only with an invite link, or with
+  approval) and the service's **Allow new accounts** switch (off by default). Such accounts have no password until
+  the person sets one, and their email address is stored unverified. With approval (#379), the sign-up waits in
+  **Sign-ups** like a password one ([Admin users and registration](Admin-users-and-registration#sign-ups-admin--sign-ups));
+  each later sign-in with the service says it still waits, and approving links the new account to the service.
+- **Groups from the service** (#379): name the service's **Groups claim** (the claim of its ID token that lists the
+  person's groups, often `groups`; Keycloak needs a group mapper that adds it, Authentik and Authelia send it with the
+  `groups` scope; an object of roles, as some services send, counts by its keys) and add **group rules**. A rule maps
+  one exact value to one qinqin group or to **Server administrator**. Only the values a rule lists do anything: a
+  service group called `admin` gives nothing without an administrator rule. The rules apply when an account is made
+  through the service (the person joins the groups, and becomes an administrator with such a rule), not at later
+  sign-ins. With approval, the mapped groups are pre-selected when you approve, and an administrator rule is only
+  shown: approving never makes an administrator, so promote the account under **Users** if that is meant. Changing
+  the claim or the rules asks for your own password (and code). Deleting a group deletes its rules.
 - **Two-step sign-in:** after a service, qinqin asks for its own second step (authenticator, passkey, recovery code;
   never an emailed code). **Trust this service's two-step sign-in** (off by default) skips it: turn it on only if
   the service always asks for a second step.
@@ -79,7 +90,7 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
   signed in. An address that matches an existing account never links or signs in; when the service vouches for it,
   the person is told to sign in and link it.
 - **Turning a service off** keeps the links; the list counts the people who can sign in only through it. A service
-  with links cannot be deleted. Creating or deleting a service, enabling it, allowing sign-ups, trusting its two-step
+  with links cannot be deleted; deleting one deletes the sign-ups through it that still wait. Creating or deleting a service, enabling it, allowing sign-ups, trusting its two-step
   sign-in and a new client ID or secret ask for your own password (and code).
 - **Not stored:** the service's tokens. A link holds the service's account id and the email it showed at linking.
 - **The Android app** does not offer these sign-ins yet (the service's page would open in the system browser); use a

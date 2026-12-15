@@ -10,7 +10,8 @@ import (
 )
 
 // A provider sign-up makes an account only in the open and invite modes
-// (invite mode with an invite), when the provider allows it, and tells of a
+// (invite mode with an invite) and queues it in the approval mode (#379),
+// when the provider allows it, and tells of a
 // verified email an account has only where an account could be made.
 func TestOIDCSignUpAdmitByModeAndProvider(t *testing.T) {
 	ctx := context.Background()
@@ -42,15 +43,18 @@ func TestOIDCSignUpAdmitByModeAndProvider(t *testing.T) {
 		{"invite", true, false, "tok", nil},
 		{"invite", true, true, "", auth.ErrOIDCNotLinked},
 		{"closed", true, true, "tok", auth.ErrOIDCNotLinked},
-		{"approval", true, true, "tok", auth.ErrOIDCNotLinked},
+		{"approval", false, false, "", auth.ErrOIDCNotLinked},
+		{"approval", true, false, "", nil},
+		{"approval", true, true, "", auth.ErrOIDCAccountExists},
+		{"approval", true, false, "tok", auth.ErrInviteInvalid},
 	} {
 		mode := c.mode
 		if _, err := auth.UpdateSettings(ctx, sqlDB, admin.ID, auth.SettingsPatch{Registration: &mode}); err != nil {
 			t.Fatal(err)
 		}
 		su.AllowSignup, su.EmailVerified, su.Invite = c.allow, c.verified, c.invite
-		set, err := auth.OIDCSignUpAdmit(ctx, sqlDB, su)
-		if !errors.Is(err, c.want) || (err == nil && set.Registration != c.mode) {
+		adm, err := auth.OIDCSignUpAdmit(ctx, sqlDB, su)
+		if !errors.Is(err, c.want) || (err == nil && (adm.Settings.Registration != c.mode || adm.Queue != (c.mode == "approval"))) {
 			t.Errorf("%+v: %v, want %v", c, err, c.want)
 		}
 	}

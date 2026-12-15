@@ -96,10 +96,27 @@ export interface AdminProvider {
 	enabled: boolean;
 	allowSignup: boolean;
 	trustMfa: boolean;
+	/** The ID token claim read for groupRules (#379); '' reads none. Missing before contract 182. */
+	groupsClaim?: string;
+	groupRules?: OidcGroupRule[];
 	createdAt: string;
 	updatedAt: string;
 	links: number;
 	onlyMethod: number;
+}
+
+/** A stored group rule (#379): an exact claim value and the group, or the admin role (group null), it gives. */
+export interface OidcGroupRule {
+	value: string;
+	group: { id: number; name: string } | null;
+	admin: boolean;
+}
+
+/** A group rule as sent: a group id, or admin true. */
+export interface OidcGroupRuleInput {
+	value: string;
+	groupId?: number;
+	admin?: boolean;
 }
 
 export interface AdminProviders {
@@ -121,6 +138,9 @@ export interface ProviderInput {
 	enabled?: boolean;
 	allowSignup?: boolean;
 	trustMfa?: boolean;
+	groupsClaim?: string;
+	/** Present: replaces every rule. */
+	groupRules?: OidcGroupRuleInput[];
 	currentPassword?: string;
 	code?: string;
 	passkeyConfirmation?: string;

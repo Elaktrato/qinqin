@@ -485,7 +485,13 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   with `QINQIN_SECRET` and never returned.
 - **Audit:** `oidc_provider_created`, `oidc_provider_updated`, `oidc_provider_deleted`, `oidc_linked`,
   `oidc_unlinked`, `oidc_user_created`, `oidc_sign_in`, detail `provider` (the slug). Never a subject, email or token.
-- **Stored:** the provider settings (server data, in the server backup) and the links (provider, subject, the email
+  An account made through a provider's group rules (#379) also logs `group_member_added` (`groupId`, `provider`) and
+  `admin_granted` (`provider`), the new account as actor and target.
+- **Group claims and the approval queue (#379):** `groupsClaim` and `groupRules` on each provider (an allow-list of
+  exact values, each giving a group or the admin role when an account is made through the provider); in the approval
+  mode a provider sign-up waits in the registration queue (`registrations.json`) and `complete` answers 403
+  `account_pending`. See `oidc.json`.
+- **Stored:** the provider settings and group rules (server data, in the server backup) and the links (provider, subject, the email
   shown at linking, dates; deleted with the account, counted as `linkedAccounts` in the deletion preview, never in a
   personal export).
 

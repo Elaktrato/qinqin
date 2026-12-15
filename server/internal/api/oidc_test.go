@@ -1015,10 +1015,11 @@ func TestOIDCAccountExistsIsToldOnlyWhereSignUpIsPossible(t *testing.T) {
 	e.setProvider(t, map[string]any{"allowSignup": true})
 	e.registration(t, "invite")
 	same("invite only, no invite")
-	e.registration(t, "approval")
-	same("approval")
-	e.registration(t, "open")
-	if r, out := e.signIn(t, vouched, nil); r.StatusCode != 409 || out["error"] != "provider_account_exists" {
-		t.Errorf("open with sign-ups = %d %v, want 409 provider_account_exists", r.StatusCode, out)
+	// Approval mode queues a provider sign-up (#379), so it is told there.
+	for _, mode := range []string{"approval", "open"} {
+		e.registration(t, mode)
+		if r, out := e.signIn(t, vouched, nil); r.StatusCode != 409 || out["error"] != "provider_account_exists" {
+			t.Errorf("%s with sign-ups = %d %v, want 409 provider_account_exists", mode, r.StatusCode, out)
+		}
 	}
 }

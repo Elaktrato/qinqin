@@ -8,6 +8,7 @@
 	// API: <SignInAdmin />
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
+	import { adminGroups, type AdminGroup } from '#lib/api/groups.ts';
 	import {
 		adminCreateProvider,
 		adminDeleteProvider,
@@ -20,6 +21,7 @@
 	import { Button, Field, Icon, Row, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
+	import ProviderGroupRules from './ProviderGroupRules.svelte';
 	import { AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
 	import { adminSectionHref } from './sections';
 	import {
@@ -37,6 +39,7 @@
 
 	type Mode = { kind: 'none' } | { kind: 'add' } | { kind: 'edit'; p: AdminProvider };
 	let list = $state<AdminProviders | null>(null);
+	let groups = $state<AdminGroup[]>([]);
 	let mode = $state<Mode>({ kind: 'none' });
 	let draft = $state<ProviderDraft>(blankDraft());
 	let error = $state('');
@@ -47,7 +50,7 @@
 
 	async function load() {
 		try {
-			list = await adminListProviders();
+			[list, groups] = await Promise.all([adminListProviders(), adminGroups().catch(() => [])]);
 		} catch (err) {
 			error = errorText(err, t('admin.signin.loadFailed'));
 		}
@@ -246,6 +249,7 @@
 					sub={t('admin.signin.field.trustMfaHint')}
 					bind:checked={draft.trustMfa}
 				/>
+				<ProviderGroupRules bind:claim={draft.groupsClaim} bind:rules={draft.rules} {groups} />
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
 				<Button type="submit" variant="primary" wide {busy}>
 					{busy ? t('common.state.saving') : t('common.action.save')}
