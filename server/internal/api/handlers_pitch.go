@@ -60,7 +60,7 @@ func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 	}
 	found, err := pitch.Lookup(r.Context(), s.db, word)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := pitchAnswer{Pitch: make([]pitchReading, 0, len(found))}
@@ -76,7 +76,7 @@ func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 func (s *dictAPI) handleListPitchPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := pitch.List(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]pitchPackBody, 0, len(list))

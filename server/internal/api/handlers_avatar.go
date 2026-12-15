@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"log"
 	"net/http"
 	"strconv"
 	"time"
@@ -57,8 +56,7 @@ func (s *socialAPI) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "image_too_large", "That picture is larger than 25 megapixels or 8192 pixels a side.")
 		return
 	case err != nil:
-		log.Printf("avatar: normalise: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if s.test.avatarHook != nil {
@@ -81,8 +79,7 @@ func (s *socialAPI) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		log.Printf("avatar: store: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"avatarUrl": avatar.URL(u.ID, hash)})
@@ -97,8 +94,7 @@ func (s *socialAPI) handleRemoveAvatar(w http.ResponseWriter, r *http.Request) {
 		return e
 	})
 	if err != nil {
-		log.Printf("avatar: remove: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -132,7 +128,7 @@ func (s *socialAPI) handleGetAvatar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()
@@ -162,7 +158,7 @@ func (s *socialAPI) handleAdminRemoveAvatar(w http.ResponseWriter, r *http.Reque
 		writeError(w, http.StatusNotFound, "not_found", "This user has no profile picture.")
 	case err != nil:
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 	default:
 		w.WriteHeader(http.StatusNoContent)

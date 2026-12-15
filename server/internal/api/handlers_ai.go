@@ -158,7 +158,7 @@ func (s *studyAPI) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	st, err := s.aiStatus(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, st)
@@ -208,7 +208,7 @@ func (s *studyAPI) handleAIProviders(w http.ResponseWriter, r *http.Request) {
 	}
 	all, err := s.ai.AllProviders(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, p := range all {
@@ -302,7 +302,7 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 	ctx := context.WithoutCancel(r.Context())
 	existing, ierr := s.ai.Keys.Info(ctx, u.ID, spec.ID)
 	if ierr != nil && !errors.Is(ierr, ai.ErrNoKey) {
-		writeInternal(w, r)
+		writeInternal(w, r, ierr)
 		return
 	}
 	hasKey := ierr == nil
@@ -336,7 +336,7 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.ai.Keys.Put(ctx, u.ID, spec.ID, key, model, ai.PutOptions{AllowEmptyKey: !spec.KeyRequired}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if _, err := s.ai.Selection.Active(ctx, u.ID); errors.Is(err, ai.ErrNoSelection) {
@@ -400,7 +400,7 @@ func (s *studyAPI) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 func (s *server) writeAIStatus(w http.ResponseWriter, r *http.Request, userID int64) {
 	st, err := s.aiStatus(r.Context(), userID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, st)
@@ -414,7 +414,7 @@ func (s *studyAPI) handleDeleteAIKey(w http.ResponseWriter, r *http.Request) {
 	// Straight on the tables (ai.DeleteUserKey): deleting must work without
 	// a usable secret and for a provider that no longer exists.
 	if err := ai.DeleteUserKey(r.Context(), s.db, u.ID, id); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

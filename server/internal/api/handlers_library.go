@@ -111,14 +111,14 @@ func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusUnprocessableEntity, "epub_unreadable", "Not a readable epub.")
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The quota counts what is stored (#330 review uploads-3): the chapters
 	// may be far larger than the compressed epub.
 	stored, err := json.Marshal(chapters)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if int64(len(stored)) > up.Size && s.refuseOverQuota(w, r, u.ID, intake.Epub, int64(len(stored))) {

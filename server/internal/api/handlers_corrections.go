@@ -34,7 +34,7 @@ func correctionFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, corrections.ErrState):
 		writeError(w, http.StatusConflict, "conflict", "The correction is not in a state this decision applies to.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -136,7 +136,7 @@ func (s *socialAPI) handleSuggestCorrection(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	if _, err := s.blockedPeers(r, u); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !s.socialBudget(w, u.ID, "suggest") {
@@ -183,7 +183,7 @@ func (s *socialAPI) handleWithdrawCorrection(w http.ResponseWriter, r *http.Requ
 func (s *server) correctionQueue(w http.ResponseWriter, r *http.Request, me *model.User, group *int64) {
 	blocked, err := s.blockedPeers(r, me)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := s.correctionsStore().Queue(r.Context(), group, r.URL.Query().Get("status"), func(author int64) bool { return !blocked[author] })

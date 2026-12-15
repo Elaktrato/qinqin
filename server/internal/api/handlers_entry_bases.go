@@ -72,23 +72,23 @@ func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 	store := lexicon.Store{DB: s.db}
 	es, err := store.GetMany(r.Context(), ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The dictionary corrections (#333) first, the caller's overlay on top.
 	es, _, err = s.correctEntries(r.Context(), es)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := entryBases(r.Context(), store, es)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for i := range list {
 		if err := overlay.Apply(r.Context(), s.db, u.ID, &list[i]); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
@@ -99,7 +99,7 @@ func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 			found[i] = e.ID
 		}
 		if lv, err = levels.LowestPerScheme(r.Context(), s.db, found); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}

@@ -76,8 +76,7 @@ func (s *studyAPI) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "image_too_large", "That photo is larger than 25 megapixels.")
 		return
 	case err != nil:
-		log.Printf("journal: normalise photo: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ph, err := s.photos().Create(r.Context(), u.ID, wsID, jpegData)
@@ -86,8 +85,7 @@ func (s *studyAPI) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "too_many_photos", "You have 10 photo drafts open. Finish or discard one first.")
 		return
 	case err != nil:
-		log.Printf("journal: store photo: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, map[string]string{"photoId": ph.ID})

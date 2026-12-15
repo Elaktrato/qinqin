@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"net/http"
 	"strconv"
 
@@ -61,7 +60,7 @@ func answerExamplesError(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, sentences.ErrNotReportable):
 		writeError(w, http.StatusBadRequest, "bad_request", "Only AI-written examples can be reported.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -74,7 +73,7 @@ func (s *dictAPI) handleGetExamples(w http.ResponseWriter, r *http.Request) {
 	}
 	v, err := sentences.Examples(r.Context(), s.db, u.ID, e.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, v)
@@ -121,7 +120,7 @@ func (s *dictAPI) handleGenerateExamples(w http.ResponseWriter, r *http.Request)
 	answerStored := func() {
 		stored, _, err := sentences.StoredGeneration(r.Context(), s.db, u.ID, e.ID, in.RequestID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		writeJSON(w, http.StatusOK, stored)
@@ -183,8 +182,7 @@ func (s *dictAPI) handleGenerateExamples(w http.ResponseWriter, r *http.Request)
 	case err != nil:
 		writeAIError(w, err)
 	case storeErr != nil:
-		log.Printf("ai examples: store: %v", storeErr)
-		writeInternal(w, r)
+		writeInternal(w, r, storeErr)
 	default:
 		writeJSON(w, http.StatusOK, res)
 	}

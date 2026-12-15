@@ -27,7 +27,7 @@ func (s *dictAPI) handleDictionaryMedia(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusNotFound, "not_found", "Picture not found.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()

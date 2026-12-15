@@ -64,10 +64,10 @@ type updateView struct {
 
 // updateAnswer builds the admin view; ask lets it contact GitHub (force: check
 // now). A disabled check never does.
-func (s *server) updateAnswer(r *http.Request, ask, force bool) (updateView, bool) {
+func (s *server) updateAnswer(r *http.Request, ask, force bool) (updateView, error) {
 	set, err := update.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		return updateView{}, false
+		return updateView{}, err
 	}
 	v := updateView{
 		Installed: installedView{s.buildVersion(), s.build.Commit, s.build.BuildDate},
@@ -78,7 +78,7 @@ func (s *server) updateAnswer(r *http.Request, ask, force bool) (updateView, boo
 		if set.Enabled {
 			v.Check.State = update.StateUnchecked
 		}
-		return v, true
+		return v, nil
 	}
 	var res update.Result
 	if ask {
@@ -94,15 +94,15 @@ func (s *server) updateAnswer(r *http.Request, ask, force bool) (updateView, boo
 	if res.Latest != nil {
 		v.Check.Update = update.Relation(v.Installed.Version, res.Latest.Version)
 	}
-	return v, true
+	return v, nil
 }
 
 // handleGetUpdate serves GET /api/admin/update: asks GitHub only when the
 // cache is stale (lazy; never in the background).
 func (s *adminAPI) handleGetUpdate(w http.ResponseWriter, r *http.Request) {
-	v, ok := s.updateAnswer(r, true, false)
-	if !ok {
-		writeInternal(w, r)
+	v, err := s.updateAnswer(r, true, false)
+	if err != nil {
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -120,12 +120,12 @@ func (s *adminAPI) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if _, err := update.SaveSettings(r.Context(), s.db, ap.User.ID, update.SettingsPatch{Enabled: req.Enabled, Prereleases: req.Prereleases}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
-	v, ok := s.updateAnswer(r, req.Enabled != nil || req.Prereleases != nil, false)
-	if !ok {
-		writeInternal(w, r)
+	v, err := s.updateAnswer(r, req.Enabled != nil || req.Prereleases != nil, false)
+	if err != nil {
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -135,9 +135,9 @@ func (s *adminAPI) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Requ
 // handleCheckUpdate serves POST /api/admin/update/check ("check now", at most
 // once per 30 s).
 func (s *adminAPI) handleCheckUpdate(w http.ResponseWriter, r *http.Request) {
-	v, ok := s.updateAnswer(r, true, true)
-	if !ok {
-		writeInternal(w, r)
+	v, err := s.updateAnswer(r, true, true)
+	if err != nil {
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")

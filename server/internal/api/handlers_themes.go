@@ -80,12 +80,12 @@ func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 	}
 	installed, err := themes.Installed(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	packs, err := themes.Packs(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	shown := map[string]bool{}
@@ -108,7 +108,7 @@ func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 	}
 	body, err := json.Marshal(out)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	sum := sha256.Sum256(body)

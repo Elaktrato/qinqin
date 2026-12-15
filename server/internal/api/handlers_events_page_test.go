@@ -1,15 +1,18 @@
 package api_test
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"strconv"
 	"strings"
 	"testing"
@@ -250,6 +253,37 @@ func TestLegacyEventStreamFailsBeforeFirstByte(t *testing.T) {
 	}
 	if h.Get("Deprecation") != "" || h.Get("Link") != "" {
 		t.Errorf("error answer carries Deprecation %q Link %q", h.Get("Deprecation"), h.Get("Link"))
+	}
+}
+
+// A handler's internal error is logged once with the method, the route
+// pattern and the error, never the path; the answer keeps the fixed body.
+func TestInternalErrorIsLoggedWithRoute(t *testing.T) {
+	ts, alice := legacyStreamServer(t, 0)
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	st, _, body := get(t, ts.URL, "/api/events?since=2026-01-01T00:00:00Z", alice)
+	if st != http.StatusInternalServerError {
+		t.Fatalf("status %d %s, want 500", st, body)
+	}
+	if want := `{"error":"internal","message":"Internal error."}`; string(body) != want {
+		t.Errorf("body %s, want %s", body, want)
+	}
+	var lines []string
+	for _, l := range strings.Split(strings.TrimSpace(logs.String()), "\n") {
+		if strings.Contains(l, "api: internal error") {
+			lines = append(lines, l)
+		}
+	}
+	if len(lines) != 1 {
+		t.Fatalf("internal error log lines %q, want one", lines)
+	}
+	if !strings.Contains(lines[0], `GET "GET /api/events"`) || !strings.Contains(lines[0], "disk read failed") {
+		t.Errorf("log line %q, want the method, the route pattern and the error", lines[0])
+	}
+	if strings.Contains(lines[0], "since=") {
+		t.Errorf("log line %q carries the request URL", lines[0])
 	}
 }
 

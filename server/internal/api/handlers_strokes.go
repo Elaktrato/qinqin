@@ -41,7 +41,7 @@ func (s *dictAPI) handleStrokeFile(w http.ResponseWriter, r *http.Request) {
 	}
 	data, ok, err := strokes.LookupFor(r.Context(), s.db, string(rune(cp)), lang)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !ok {
@@ -91,7 +91,7 @@ type strokePackBody struct {
 func (s *dictAPI) handleListStrokePacks(w http.ResponseWriter, r *http.Request) {
 	list, err := strokes.Packs(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]strokePackBody, 0, len(list))

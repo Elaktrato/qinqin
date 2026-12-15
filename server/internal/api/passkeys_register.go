@@ -39,7 +39,7 @@ func (s *authAPI) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if n, err := auth.CountPasskeys(r.Context(), s.db, p.User.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if n >= auth.MaxPasskeys {
 		writeError(w, http.StatusConflict, "passkey_limit", "You already have 20 passkeys. Remove one first.")
@@ -50,7 +50,7 @@ func (s *authAPI) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Requ
 	}
 	pu, err := s.loadPasskeyUser(r.Context(), p.User, true)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	creation, data, err := rp.wa.BeginRegistration(pu,
@@ -58,7 +58,7 @@ func (s *authAPI) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Requ
 		webauthn.WithResidentKeyRequirement(protocol.ResidentKeyRequirementRequired),
 		webauthn.WithConveyancePreference(protocol.PreferNoAttestation))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.beginAnswer(w, r, passkeyCeremony{kind: ceremonyRegister, userID: p.User.ID, sessionID: p.SessionID, name: name, data: *data}, creation.Response)
@@ -100,7 +100,7 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 	}
 	pu, err := s.loadPasskeyUser(r.Context(), p.User, true)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	cred, err := rp.wa.CreateCredential(pu, pc.data, parsed)
@@ -117,7 +117,7 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 		writeError(w, http.StatusConflict, "passkey_limit", "You already have 20 passkeys. Remove one first.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	body := map[string]any{"passkey": pk}

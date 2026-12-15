@@ -59,7 +59,7 @@ func (s *adminAPI) writeSpaceError(w http.ResponseWriter, r *http.Request, err e
 			"There is not enough free space on the data volume for a snapshot of the database. Free some space and try again.")
 		return
 	}
-	writeInternal(w, r)
+	writeInternal(w, r, err)
 }
 
 func (b *backupState) isServerRunning() bool {
@@ -124,7 +124,7 @@ func (s *adminAPI) handleAdminBackupDownload(w http.ResponseWriter, r *http.Requ
 		log.Printf("backup: server backup failed: %v", err)
 		if !tw.wrote {
 			w.Header().Del("Content-Disposition")
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		panic(http.ErrAbortHandler)

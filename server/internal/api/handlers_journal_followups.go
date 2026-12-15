@@ -59,7 +59,7 @@ func answerFollowupError(w http.ResponseWriter, r *http.Request, err error) {
 		}
 		writeError(w, http.StatusBadRequest, "bad_request", msg)
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 

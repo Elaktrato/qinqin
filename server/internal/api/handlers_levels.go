@@ -37,18 +37,18 @@ func (s *dictAPI) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	store := lexicon.Store{DB: s.db}
 	es, err := store.GetMany(r.Context(), ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := entryBases(r.Context(), store, es)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -59,7 +59,7 @@ func (s *dictAPI) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
 func (s *dictAPI) handleListSchemes(w http.ResponseWriter, r *http.Request) {
 	list, err := levels.List(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -90,12 +90,12 @@ func (s *dictAPI) handleUninstallScheme(w http.ResponseWriter, r *http.Request) 
 			writeError(w, http.StatusNotFound, "not_found", "Scheme not found.")
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.packChanged(pack.TypeLevels, packID, language)
 	if err := s.auditUninstall(r, u.ID, pack.TypeLevels, packID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -124,7 +124,7 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	sum := sha256.Sum256([]byte(version))
@@ -144,7 +144,7 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var raw bytes.Buffer
@@ -153,15 +153,19 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 	if err := enc.Encode(struct {
 		Levels []levels.LevelChars `json:"levels"`
 	}{list}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	body := bytes.TrimSuffix(raw.Bytes(), []byte("\n"))
 	if acceptsGzip(r.Header.Get("Accept-Encoding")) {
 		var gz bytes.Buffer
 		zw := gzip.NewWriter(&gz)
-		if _, err := zw.Write(body); err != nil || zw.Close() != nil {
-			writeInternal(w, r)
+		_, zerr := zw.Write(body)
+		if zerr == nil {
+			zerr = zw.Close()
+		}
+		if zerr != nil {
+			writeInternal(w, r, zerr)
 			return
 		}
 		h.Set("Content-Encoding", "gzip")

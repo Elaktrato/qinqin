@@ -132,7 +132,7 @@ func (s *server) requireAdminReauth(w http.ResponseWriter, r *http.Request, admi
 func (s *server) adminSecondStep(w http.ResponseWriter, r *http.Request, adminID int64, code string) bool {
 	st, err := auth.LoadMFAState(r.Context(), s.db, adminID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	switch {
@@ -147,7 +147,7 @@ func (s *server) adminSecondStep(w http.ResponseWriter, r *http.Request, adminID
 			if errors.Is(err, auth.ErrRecoveryInvalid) {
 				writeError(w, http.StatusForbidden, "code_invalid", "That code is not right.")
 			} else {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 			}
 			return false
 		}
@@ -182,7 +182,7 @@ func (s *server) requireAdminPassword(w http.ResponseWriter, r *http.Request, ad
 		return false
 	case err != nil:
 		refund()
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	case !good:
 		writeError(w, http.StatusForbidden, "wrong_password", "Your password is wrong.")
@@ -201,7 +201,7 @@ func (s *adminAPI) hideStoredEmail(r *http.Request) bool {
 func (s *adminAPI) handleAdminListUsers(w http.ResponseWriter, r *http.Request) {
 	list, err := s.users.ListUsers(r.Context(), s.hideStoredEmail(r))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"users": list})
@@ -216,7 +216,7 @@ func (s *adminAPI) handleAdminGetUser(w http.ResponseWriter, r *http.Request) {
 	u, err := s.users.GetUser(r.Context(), id, s.hideStoredEmail(r))
 	if err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -252,7 +252,7 @@ func (s *adminAPI) handleAdminCreateUser(w http.ResponseWriter, r *http.Request)
 		case errors.Is(err, auth.ErrUsernameTaken):
 			writeError(w, http.StatusConflict, "username_taken", "That username is taken.")
 		default:
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -264,7 +264,7 @@ func (s *adminAPI) handleAdminCreateUser(w http.ResponseWriter, r *http.Request)
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	nu := auth.NewUser{Username: req.Username, Admin: req.Admin, MustChange: true, EmailVerified: true}
@@ -288,12 +288,12 @@ func (s *adminAPI) handleAdminCreateUser(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusConflict, "username_taken", "That username is taken.")
 	case err != nil && writeUserError(w, err):
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		s.applyNewAccountDefaults(r.Context(), created.ID) // #314
 		u, gerr := s.users.GetUser(r.Context(), created.ID, false)
 		if gerr != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, gerr)
 			return
 		}
 		writeJSON(w, http.StatusCreated, u)
@@ -330,7 +330,7 @@ func (s *adminAPI) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) 
 	target, err := s.users.GetUser(ctx, id, false)
 	if err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -339,7 +339,7 @@ func (s *adminAPI) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) 
 	if setEmail {
 		set, err := auth.LoadSettings(ctx, s.db)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		var given *string
@@ -358,7 +358,7 @@ func (s *adminAPI) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) 
 	}
 	fail := func(err error) {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 	}
 	if userPatchNeedsReauth(target.Admin, id == admin.ID, userPatchChange{Admin: req.Admin, Disabled: req.Disabled, SetEmail: setEmail,
@@ -397,7 +397,7 @@ func (s *adminAPI) handleAdminRevokeSessions(w http.ResponseWriter, r *http.Requ
 	n, err := s.users.RevokeAllSessions(r.Context(), admin.ID, id)
 	if err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -433,7 +433,7 @@ func (s *adminAPI) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := s.users.ResetUserMFA(r.Context(), admin.ID, id); err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -454,7 +454,7 @@ func (s *server) writePreview(w http.ResponseWriter, r *http.Request, id int64) 
 	p, err := auth.DeletionPreview(r.Context(), s.db, id)
 	if err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -480,7 +480,7 @@ func (s *adminAPI) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request)
 	target, err := s.users.GetUser(r.Context(), id, false)
 	if err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -497,7 +497,7 @@ func (s *adminAPI) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request)
 	}
 	if err := s.users.DeleteUser(r.Context(), admin.ID, id, s.dataDir); err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}

@@ -66,7 +66,7 @@ func (s *authAPI) startEmailChange(w http.ResponseWriter, r *http.Request, userI
 	token, ch, err := auth.StartEmailChange(ctx, s.db, userID, newEmail, newNorm)
 	if err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -83,7 +83,7 @@ func (s *authAPI) startEmailChange(w http.ResponseWriter, r *http.Request, userI
 	verification := "none"
 	if newEmail != nil {
 		if err := s.startEmailVerification(ctx, userID, *newEmail, newNorm, lang); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		verification = "sent"
@@ -118,7 +118,7 @@ func (s *authAPI) handleGetEmailChange(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	v, err := s.loadEmailChangeView(r.Context(), p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"emailChange": v})
@@ -129,7 +129,7 @@ func (s *authAPI) handleGetEmailChange(w http.ResponseWriter, r *http.Request) {
 func (s *authAPI) handleDeleteEmailChange(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	if _, err := auth.CancelEmailChange(r.Context(), s.db, p.User.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -173,7 +173,7 @@ func (s *authAPI) handleEmailChangeConfirm(w http.ResponseWriter, r *http.Reques
 	case errors.Is(err, auth.ErrEmailRequired):
 		writeError(w, http.StatusUnprocessableEntity, "email_required", emailRemovalNowRequired)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	case out.Completed:
 		s.notifyEmailChanged(r, out)
 		writeJSON(w, http.StatusOK, map[string]string{"status": "changed"})
@@ -200,7 +200,7 @@ func (s *authAPI) handleEmailChangeCancel(w http.ResponseWriter, r *http.Request
 	case errors.Is(err, auth.ErrTokenInvalid):
 		writeError(w, http.StatusBadRequest, "token_invalid", emailChangeLinkInvalid)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		writeJSON(w, http.StatusOK, map[string]string{"status": "cancelled"})
 	}

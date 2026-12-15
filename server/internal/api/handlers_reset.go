@@ -59,7 +59,7 @@ func (s *authAPI) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", err.Error())
 	case err != nil && writeUserError(w, err):
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		writeJSON(w, http.StatusCreated, map[string]any{"path": "/reset#t=" + token, "expiresAt": expires.Format(time.RFC3339)})
 	}
@@ -81,7 +81,7 @@ func (s *authAPI) handleResetCheck(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrTokenInvalid):
 		writeError(w, http.StatusBadRequest, "token_invalid", tokenInvalidMessage)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		writeJSON(w, http.StatusOK, map[string]any{"username": username, "expiresAt": expires})
 	}
@@ -110,7 +110,7 @@ func (s *authAPI) handleReset(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !s.checkNewPassword(w, r, username, req.Password) {
@@ -133,7 +133,7 @@ func (s *authAPI) handleReset(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrTokenInvalid):
 		writeError(w, http.StatusBadRequest, "token_invalid", tokenInvalidMessage)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		device := req.DeviceName
 		if device == "" {
@@ -148,13 +148,13 @@ func (s *authAPI) handleReset(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		token := ""
 		if !plan.challenge() && plan.kind != "changed" {
 			if token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 		}
@@ -173,7 +173,7 @@ func (s *authAPI) handleAdminRevokeResetLink(w http.ResponseWriter, r *http.Requ
 	}
 	if err := s.users.RevokePendingResets(r.Context(), admin.ID, id); err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -221,7 +221,7 @@ func (s *authAPI) handleResetRequest(w http.ResponseWriter, r *http.Request) {
 	target, err := auth.FindMailTarget(r.Context(), s.db, login)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, errors.Join(err, serr))
 		return
 	}
 	// With the email policy off the stored addresses are dormant.

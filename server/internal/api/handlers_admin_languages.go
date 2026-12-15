@@ -29,7 +29,7 @@ func (s *adminAPI) handleRegisterLanguage(w http.ResponseWriter, r *http.Request
 	case errors.As(err, &builtIn):
 		writeError(w, http.StatusConflict, "language_built_in", builtIn.Error())
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	case created:
 		writeJSON(w, http.StatusCreated, toLanguageInfo(li))
 	default:
@@ -57,7 +57,7 @@ func (s *adminAPI) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) 
 	case err == nil:
 		if aerr := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "language_removed", ActorID: u.ID,
 			Detail: map[string]any{"language": auditPackID(strings.ToLower(r.PathValue("code")))}}); aerr != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, aerr)
 			return
 		}
 		w.WriteHeader(http.StatusNoContent)
@@ -69,7 +69,7 @@ func (s *adminAPI) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusConflict, "language_in_use", inUse.Error(),
 			map[string]any{"usage": inUse.Use.Counts()})
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -78,7 +78,7 @@ func (s *adminAPI) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) 
 func (s *adminAPI) handleLanguageUsage(w http.ResponseWriter, r *http.Request) {
 	counts, err := lang.WorkspaceCounts(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	type usageJSON struct {

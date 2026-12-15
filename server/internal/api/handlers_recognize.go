@@ -23,7 +23,7 @@ func (s *studyAPI) recognizeLanguage(w http.ResponseWriter, r *http.Request, use
 		return "", false
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return "", false
 	}
 	return lang, true
@@ -63,7 +63,7 @@ func (s *studyAPI) handleRecognizeCapabilities(w http.ResponseWriter, r *http.Re
 	}
 	caps, err := s.readingCapabilities(r.Context(), u.ID, lang)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, caps)
@@ -120,8 +120,7 @@ func normalizeForRead(w http.ResponseWriter, r *http.Request, data []byte) ([]by
 		writeError(w, http.StatusUnprocessableEntity, "image_too_large", "That photo is larger than 25 megapixels.")
 		return nil, false
 	case err != nil:
-		log.Printf("recognize: normalise photo: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil, false
 	}
 	return jpegData, true

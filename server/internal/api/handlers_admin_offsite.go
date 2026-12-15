@@ -121,7 +121,7 @@ func (s *adminAPI) offsiteView(ctx context.Context) (offsiteView, error) {
 func (s *adminAPI) writeOffsiteView(w http.ResponseWriter, r *http.Request) {
 	v, err := s.offsiteView(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -213,7 +213,7 @@ func (s *adminAPI) handlePutOffsite(w http.ResponseWriter, r *http.Request) {
 	in := req.input()
 	if err := s.offsite.Store.Validate(r.Context(), in); err != nil {
 		if !writeOffsiteInputError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -222,7 +222,7 @@ func (s *adminAPI) handlePutOffsite(w http.ResponseWriter, r *http.Request) {
 	}
 	if _, err := s.offsite.Store.Save(r.Context(), in, admin.ID); err != nil {
 		if !writeOffsiteInputError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -263,7 +263,7 @@ func (s *adminAPI) handleOffsiteKey(w http.ResponseWriter, r *http.Request) {
 		err = s.offsite.Store.SetKey(r.Context(), key, admin.ID)
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "offsite_backup_key_created", ActorID: admin.ID}); err != nil {
@@ -281,7 +281,7 @@ func writeOffsiteStartError(w http.ResponseWriter, r *http.Request, err error) {
 	}
 	var oe *offsite.Error
 	if !errors.As(err, &oe) {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeError(w, http.StatusConflict, "offsite_not_ready", "Off-site backups are not set up completely; reason names what is missing.",

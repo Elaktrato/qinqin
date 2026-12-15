@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"net/http"
 
 	"qinqin/internal/ai"
@@ -121,8 +120,7 @@ func (s *dictAPI) handleAITranslateSentence(w http.ResponseWriter, r *http.Reque
 		// Deleted while the call ran: the translation has nowhere to go.
 		answerExamplesError(w, r, storeErr)
 	case storeErr != nil:
-		log.Printf("ai translate: store: %v", storeErr)
-		writeInternal(w, r)
+		writeInternal(w, r, storeErr)
 	default:
 		writeJSON(w, http.StatusOK, stored)
 	}

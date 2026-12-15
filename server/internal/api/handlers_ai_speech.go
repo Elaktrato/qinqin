@@ -84,8 +84,7 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 	key := aispeech.Key(text, lang, spec.ID, model, voice, aispeech.GenerationSpeed)
 	audio, mediaType, hit, err := s.speech.Get(r.Context(), u.ID, key)
 	if err != nil {
-		log.Printf("ai speak: read the cache: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if hit {
@@ -145,7 +144,7 @@ func (s *studyAPI) handleAISpeechUsage(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	bytes, clips, err := s.speech.Usage(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"bytes": bytes, "clips": clips, "capBytes": aispeech.CapBytes})
@@ -157,7 +156,7 @@ func (s *studyAPI) handleAISpeechClear(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	if err := s.speech.Clear(r.Context(), u.ID); err != nil {
 		log.Printf("ai speech: clear the cache of user %d: %v", u.ID, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

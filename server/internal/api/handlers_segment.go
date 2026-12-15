@@ -50,7 +50,7 @@ func (s *dictAPI) handleSegmentAt(w http.ResponseWriter, r *http.Request) {
 	svc := s.segmenter()
 	m, err := svc.MatchAt(r.Context(), language, text, offset)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]*segment.Match{"match": m})
@@ -109,7 +109,7 @@ func (s *dictAPI) handleSegment(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string][]segment.Match{"matches": matches})

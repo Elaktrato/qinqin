@@ -237,7 +237,7 @@ func (s *authAPI) rp(w http.ResponseWriter, r *http.Request) (passkeyRP, bool) {
 		},
 	})
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return passkeyRP{}, false
 	}
 	return passkeyRP{wa: wa, origin: origin}, true
@@ -281,7 +281,7 @@ func (s *authAPI) beginAnswer(w http.ResponseWriter, r *http.Request, pc passkey
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -390,7 +390,7 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.
 	userID := u.ID
 	st, err := auth.LoadMFAState(r.Context(), s.db, userID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	switch {
@@ -401,7 +401,7 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.
 	}
 	emailed, err := s.emailSecondStep(r.Context(), u, st)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	if !emailed {
@@ -411,7 +411,7 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.
 		// they go with the last authenticator or passkey.)
 		outage, err := s.emailStepWithoutMail(r.Context(), u, st)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return false
 		}
 		if !outage {
@@ -433,7 +433,7 @@ func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, u model.
 	}
 	if _, err := auth.VerifyUserCode(r.Context(), s.db, userID, auth.ChallengeReauth, code); err != nil {
 		if !writeCodeError(w, err, true) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return false
 	}
@@ -485,7 +485,7 @@ func (s *authAPI) ownRecoveryCode(w http.ResponseWriter, r *http.Request, userID
 		if errors.Is(err, auth.ErrRecoveryInvalid) {
 			writeError(w, http.StatusForbidden, "code_invalid", "That code is not right.")
 		} else {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return false
 	}

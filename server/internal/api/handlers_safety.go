@@ -22,7 +22,7 @@ func (s *server) safetyFail(w http.ResponseWriter, r *http.Request, err error, w
 	case errors.Is(err, safety.ErrNotAllowed):
 		writeError(w, http.StatusForbidden, "forbidden", "Your role cannot take this action.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -34,7 +34,7 @@ func (s *socialAPI) handleListBlocks(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := s.safetyStore().Blocks(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"blocks": list})
@@ -66,7 +66,7 @@ func (s *socialAPI) handleUnblock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.safetyStore().Unblock(r.Context(), u.ID, id); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -102,7 +102,7 @@ func (s *socialAPI) handleListWarnings(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := s.safetyStore().Warnings(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"warnings": list})

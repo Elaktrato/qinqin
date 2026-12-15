@@ -215,7 +215,7 @@ func firstNonEmpty(a, b string) string {
 func (s *adminAPI) handleGetUpdateApply(w http.ResponseWriter, r *http.Request) {
 	v, err := s.applyAnswer(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -315,12 +315,12 @@ func (s *adminAPI) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	now := s.now()
 	if err := s.settleUpdates(ctx, now); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	target, blocked, err := s.applyTarget(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if blocked == "" && (target == nil || req.Target != target.Version) {
@@ -328,7 +328,7 @@ func (s *adminAPI) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	if blocked == "" {
 		if run, err := update.RunningAttempt(ctx, s.db, now); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		} else if run != nil {
 			blocked = blockRunning
@@ -344,7 +344,7 @@ func (s *adminAPI) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	bv, backupAt, err := s.backupGate(ctx, now)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !bv.Fresh && !req.SkipBackup {
@@ -381,7 +381,7 @@ func (s *adminAPI) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		Image: s.apply.image.Ref, BackupAt: backupAt, BackupSkipped: req.SkipBackup && !bv.Fresh, Nonce: nonce, Now: now})
 	if err != nil {
 		release()
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// #380: learners stop writing before the restart. A failure to switch
@@ -491,7 +491,10 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 	}
 	cur, err := update.ListAttempts(r.Context(), s.db, 1)
 	if err != nil || len(cur) == 0 || cur[0].ID != a.ID {
-		writeInternal(w, r)
+		if err == nil {
+			err = errors.New("update: the started attempt is not the latest")
+		}
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -582,7 +585,7 @@ func (s *adminAPI) handleRunSeed(w http.ResponseWriter, r *http.Request) {
 	s.apply.mu.Unlock()
 	due, err := s.apply.reseeder.Due(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if len(due) == 0 {

@@ -66,7 +66,7 @@ func (s *dictAPI) handleFrequencyRanks(w http.ResponseWriter, r *http.Request) {
 	}
 	es, err := lexicon.Store{DB: s.db}.GetMany(r.Context(), ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	mine := es[:0:0]
@@ -77,7 +77,7 @@ func (s *dictAPI) handleFrequencyRanks(w http.ResponseWriter, r *http.Request) {
 	}
 	pack, ranks, err := s.lookupService().EntryRanks(r.Context(), language, mine)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := struct {
@@ -136,7 +136,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	fs := freq.Store{DB: s.db}
 	packs, err := fs.Packs(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var pack *freq.PackInfo
@@ -154,7 +154,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	// entries' base fields: the lexicon version is part of every cache key.
 	version, err := store.CharactersVersion(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	key := starterBodyKey{pack.ID, pack.ContentHash, version, size}
@@ -164,7 +164,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	}
 	top, err := s.freqTop.Get(r.Context(), fs, freq.StarterResolver{Lexicon: store}, *pack, version, size)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ids := make([]int64, len(top))
@@ -177,12 +177,12 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	for start := 0; start < len(ids); start += maxEntryBasesIDs {
 		es, err := store.GetMany(r.Context(), ids[start:min(start+maxEntryBasesIDs, len(ids))])
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		bases, err := entryBases(r.Context(), store, es)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		for i, b := range bases {
@@ -199,7 +199,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 		Entries []starterEntryBody `json:"entries"`
 	}{pack.PackID, pack.Name, size, entries})
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.freqTopBodies.put(key, body)

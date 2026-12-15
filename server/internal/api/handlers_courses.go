@@ -12,7 +12,7 @@ import (
 func (s *studyAPI) handleListCourses(w http.ResponseWriter, r *http.Request) {
 	list, err := courses.List(r.Context(), s.db, r.URL.Query().Get("language"))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"courses": list})
@@ -28,7 +28,7 @@ func (s *studyAPI) handleCourse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	etag := `"` + served.Fill + `"`

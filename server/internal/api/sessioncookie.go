@@ -290,7 +290,7 @@ func (s *server) handleSessionCookie(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.setSessionCookie(w, r, fresh, created)

@@ -152,7 +152,7 @@ func (s *server) permitted(ctx context.Context, u *model.User, k permissions.Key
 func (s *server) requirePermission(w http.ResponseWriter, r *http.Request, u *model.User, k permissions.Key) bool {
 	ok, err := s.permitted(r.Context(), u, k)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	if !ok {
@@ -199,7 +199,7 @@ func (s *adminAPI) handleMyPermissions(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	all, err := permissions.For(r.Context(), s.db, u.ID, u.Admin)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"permissions": all})
@@ -254,7 +254,7 @@ type adminPermissionsOut struct {
 func (s *server) writeAdminPermissions(w http.ResponseWriter, r *http.Request) {
 	defs, err := permissions.Defaults(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, adminPermissionsOut{Keys: keyList(), Defaults: defs})
@@ -278,7 +278,7 @@ func (s *adminAPI) handleAdminPutPermissions(w http.ResponseWriter, r *http.Requ
 	}
 	if err := s.permissionStore().SetDefaults(r.Context(), u.ID, toKeys(in.Defaults)); err != nil {
 		if !writePermissionError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -303,12 +303,12 @@ type groupPermissionsOut struct {
 func (s *server) writeGroupPermissions(w http.ResponseWriter, r *http.Request, groupID int64) {
 	defs, err := permissions.Defaults(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	gs, err := permissions.GroupSettings(r.Context(), s.db, groupID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := groupPermissionsOut{Keys: keyList(), Permissions: map[permissions.Key]groupPermissionOut{}}
@@ -327,7 +327,7 @@ func (s *server) adminGroupID(w http.ResponseWriter, r *http.Request) (int64, bo
 	}
 	if _, err := s.groupStore().Get(r.Context(), id); err != nil {
 		if !writeGroupError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return 0, false
 	}
@@ -368,7 +368,7 @@ func (s *adminAPI) handleAdminPutGroupPermissions(w http.ResponseWriter, r *http
 	}
 	if err := s.permissionStore().SetGroup(r.Context(), u.ID, id, toKeys(in.Values), toKeys(in.Narrowed)); err != nil {
 		if !writePermissionError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -395,7 +395,7 @@ func (s *adminAPI) handlePutGroupPermissions(w http.ResponseWriter, r *http.Requ
 	}
 	if err := s.permissionStore().SetNarrowed(r.Context(), u.ID, id, toKeys(in.Narrowed)); err != nil {
 		if !writePermissionError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}

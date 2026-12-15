@@ -31,7 +31,7 @@ const (
 func (s *adminAPI) handleAdminStorageQuotas(w http.ResponseWriter, r *http.Request) {
 	def, groups, users, err := storage.AllQuotas(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"server": def, "groups": groups, "users": users,
@@ -88,7 +88,7 @@ func (s *adminAPI) handleAdminPutStorageQuota(scope string) http.HandlerFunc {
 			return
 		case err != nil:
 			log.Printf("storage: set a %s quota: %v", scope, err)
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		detail := map[string]any{"scope": scope}
@@ -105,7 +105,7 @@ func (s *adminAPI) handleAdminPutStorageQuota(scope string) http.HandlerFunc {
 			ev.TargetID = &id
 		}
 		if err := auth.Audit(ctx, s.db, ev); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"limits": l})
@@ -183,7 +183,7 @@ func (s *adminAPI) handleAdminStorageFiles(w http.ResponseWriter, r *http.Reques
 	}
 	names, err := usernames(r.Context(), s.db, ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]fileRow, 0, len(page))
@@ -198,8 +198,7 @@ func (s *adminAPI) handleAdminStorageFiles(w http.ResponseWriter, r *http.Reques
 func (s *adminAPI) handleAdminStorageOrphans(w http.ResponseWriter, r *http.Request) {
 	orphans, err := storage.FindOrphanFiles(r.Context(), s.db, s.dataDir, s.now())
 	if err != nil {
-		log.Printf("storage: list orphaned files: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if orphans == nil {
@@ -228,12 +227,9 @@ func (s *adminAPI) handleAdminRemoveStorageOrphans(w http.ResponseWriter, r *htt
 		files, bytes, err = storage.RemoveOrphanFiles(r.Context(), s.db, s.dataDir, s.now())
 		return err
 	})
-	if err != nil {
-		log.Printf("storage: remove orphaned files: %v", err)
-	}
 	if aerr := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "storage_orphans_removed", ActorID: admin.ID,
 		Detail: map[string]any{"count": files, "bytes": bytes}}); aerr != nil || err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, errors.Join(err, aerr))
 		return
 	}
 	s.markStorageStale()
@@ -247,14 +243,14 @@ func (s *adminAPI) handleMyStorage(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	limits, err := storage.EffectiveLimits(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	files := storage.UserFiles(s.dataDir, u.ID)
 	used := storage.QuotaUsed(files)
 	dicts, err := storage.DictionaryBytes(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	used[storage.QuotaTotal] += dicts

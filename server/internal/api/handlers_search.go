@@ -40,7 +40,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	es := make([]lexicon.Entry, len(hits))
@@ -49,7 +49,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 	}
 	bases, err := entryBases(r.Context(), store, es)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ids := make([]int64, len(hits))
@@ -58,7 +58,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 	}
 	lv, err := levels.LowestPerScheme(r.Context(), s.db, ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]searchHit, len(hits))

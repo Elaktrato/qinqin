@@ -36,7 +36,7 @@ func (s *dictAPI) handleConjugationWords(w http.ResponseWriter, r *http.Request)
 	}
 	words, err := conjugation.Words(r.Context(), s.db, u.ID, req.IDs)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string][]conjugation.DrillWord{"words": words})

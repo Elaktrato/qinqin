@@ -179,12 +179,12 @@ func (s *studyAPI) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Req
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := auth.Audit(ctx, s.db, auth.AuditEvent{Action: "ai_endpoint_removed", ActorID: u.ID,
 		Detail: map[string]any{"provider": auditPackID(id)}}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

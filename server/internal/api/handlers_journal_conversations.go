@@ -37,7 +37,7 @@ func answerConversationError(w http.ResponseWriter, r *http.Request, err error) 
 	case errors.As(err, &inv):
 		writeError(w, http.StatusBadRequest, "bad_request", inv.Msg)
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -49,7 +49,7 @@ func (s *studyAPI) handleListConversations(w http.ResponseWriter, r *http.Reques
 	}
 	list, err := journal.ListConversations(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -180,7 +180,7 @@ func (s *studyAPI) handleConversationTurn(w http.ResponseWriter, r *http.Request
 	}
 	words, err := journal.StudiedWords(r.Context(), s.db, userID, ws, time.Now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var out journal.Conversation

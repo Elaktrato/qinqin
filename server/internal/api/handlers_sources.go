@@ -146,7 +146,7 @@ func (s *studyAPI) handleBrowseSource(w http.ResponseWriter, r *http.Request) {
 	if seed == "" {
 		hist, _, err := studyday.Load(r.Context(), s.db, u.ID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		seed = hist.DayOf(s.now()).String()
@@ -308,7 +308,7 @@ func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	// The stored chapters must fit what is left of the quota.
 	stored, err := json.Marshal(imp.Chapters)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, int64(len(stored))) {

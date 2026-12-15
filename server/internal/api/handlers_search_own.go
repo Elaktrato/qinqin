@@ -58,13 +58,13 @@ func (s *dictAPI) handleSearchOwn(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ans, err := search.Run(r.Context(), s.db, s.lookupService(), s.booksDir(), search.Request{
 		UserID: u.ID, WorkspaceID: wsID, Language: language, Query: query, Source: source, Limit: limit, Offset: offset})
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")

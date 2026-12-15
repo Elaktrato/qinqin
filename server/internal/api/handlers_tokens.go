@@ -104,7 +104,7 @@ func (s *authAPI) handleCreateToken(w http.ResponseWriter, r *http.Request) {
 		return
 	case err != nil:
 		refund()
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	case !good:
 		writeError(w, http.StatusForbidden, "wrong_password", "The current password is wrong.")
@@ -135,7 +135,7 @@ func (s *authAPI) createToken(w http.ResponseWriter, r *http.Request, p *auth.Pr
 		writeTokenRequestError(w, err)
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -170,7 +170,7 @@ func (s *authAPI) handleListTokens(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := auth.ListTokens(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	life := s.tokenLifetime()
@@ -195,7 +195,7 @@ func (s *authAPI) handleRevokeToken(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "not_found", "No such access token.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -209,7 +209,7 @@ func (s *authAPI) handleRevokeAllTokens(w http.ResponseWriter, r *http.Request) 
 	}
 	n, err := auth.RevokeAllTokens(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]int64{"revoked": n})
