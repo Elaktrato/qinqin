@@ -206,6 +206,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
   commands to restore a server backup into the compose volume and to decrypt an off-site backup
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+- **Smaller app updates.** When a new version of the app installs itself for offline use, it keeps the files that
+  did not change instead of downloading the whole app again (about 2 MB instead of 7 MB after a small release).
 
 ## Dependencies
 

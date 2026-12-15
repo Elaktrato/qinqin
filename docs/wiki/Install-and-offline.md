@@ -66,7 +66,7 @@ If your session was revoked while you were offline (it expired, you ended it on 
 
 ## Updates
 
-A new version downloads in the background and a bar says "A new version of qinqin is available. Reload". Nothing changes under an open page until you press Reload.
+A new version downloads in the background (only the files that changed: the app keeps the ones the new version shares with the one you have) and a bar says "A new version of qinqin is available. Reload". Nothing changes under an open page until you press Reload.
 
 ## Settings → About and licences
 
