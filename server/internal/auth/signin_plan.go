@@ -49,7 +49,9 @@ type SignInFacts struct {
 	// TOTPAvailable: authenticators can be enrolled.
 	TOTPAvailable bool
 	// HasPassword reports whether the account has a password; asked only
-	// after a provider sign-in of an account whose second step is email.
+	// after a provider sign-in of an account whose second step is or would
+	// be an emailed code (its email method, or enforcement with a verified
+	// address).
 	HasPassword func() (bool, error)
 }
 

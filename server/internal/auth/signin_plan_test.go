@@ -8,7 +8,8 @@ import (
 	"qinqin/internal/auth"
 )
 
-// PlanSignIn follows the smtp-mfa spec section 5 for every first factor.
+// PlanSignIn follows the smtp-mfa spec section 5 for the password, emailed
+// code, reset and provider first factors (a passkey sign-in never asks).
 func TestPlanSignIn(t *testing.T) {
 	totp := auth.MFAState{TOTP: true, Email: true}
 	email := auth.MFAState{Email: true}
@@ -61,6 +62,15 @@ func TestPlanSignIn(t *testing.T) {
 		{"enforcement off while mail is down",
 			auth.SignInFacts{Factor: auth.FactorPassword, MFA: none, Settings: enforced},
 			auth.SignInPlan{}, nil},
+		{"enforced after a reset enrols",
+			auth.SignInFacts{Factor: auth.FactorReset, MFA: none, Settings: enforced, MailWorks: true, TOTPAvailable: true},
+			auth.SignInPlan{Kind: auth.PlanEnroll, Methods: []string{"totp", "email"}}, nil},
+		{"enforced after an emailed code needs the password",
+			auth.SignInFacts{Factor: auth.FactorEmailCode, MFA: none, Settings: enforced, MailWorks: true},
+			auth.SignInPlan{}, auth.ErrPasswordRequired},
+		{"enforced after a provider enrols",
+			auth.SignInFacts{Factor: auth.FactorProvider, MFA: none, Settings: enforced, MailWorks: true},
+			auth.SignInPlan{Kind: auth.PlanEnroll, Methods: []string{"email"}}, nil},
 		{"nothing set up",
 			auth.SignInFacts{Factor: auth.FactorPassword, MFA: none, Settings: on, VerifiedEmail: true, MailWorks: true},
 			auth.SignInPlan{}, nil},

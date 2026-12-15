@@ -93,7 +93,24 @@ func TestCreateOIDCSignUp(t *testing.T) {
 	if u, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "off"}, su); err != nil || u.Email != nil || u.Username != "carol3" {
 		t.Errorf("policy off = %+v, %v; want carol3 without an email", u, err)
 	}
-	su.Subject = "s1"
+	admin, err := auth.CreateUser(ctx, ps.DB, "admin", "secret-pass-1", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	days := 7
+	_, tok, err := auth.CreateInviteFor(ctx, ps.DB, admin.ID, auth.InviteRequest{MaxUses: 1, ExpiresInDays: &days})
+	if err != nil {
+		t.Fatal(err)
+	}
+	su.Subject, su.Invite = "s3", tok
+	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "off"}, su); err != nil {
+		t.Fatalf("with an invite: %v", err)
+	}
+	su.Subject = "s4"
+	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "off"}, su); !errors.Is(err, auth.ErrInviteInvalid) {
+		t.Errorf("spent invite: %v", err)
+	}
+	su.Subject, su.Invite = "s1", ""
 	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "off"}, su); !errors.Is(err, auth.ErrOIDCSubjectTaken) {
 		t.Errorf("linked subject: %v", err)
 	}

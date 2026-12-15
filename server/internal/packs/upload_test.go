@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/lemma"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 )
@@ -59,5 +60,29 @@ func TestReviewUploadRefusesBrokenContent(t *testing.T) {
 	}
 	if _, err := packs.ReviewUpload(context.Background(), dbtest.Open(t), p); !errors.Is(err, pack.ErrInvalidPack) {
 		t.Fatalf("ReviewUpload = %v, want an invalid pack", err)
+	}
+}
+
+// A lemma-rules pack is parsed and its language keeps one live pack; a
+// pack that is no theme has no theme review.
+func TestReviewUploadChecksLemmaRules(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	t.Cleanup(func() { lemma.SetInstalled(nil) })
+	ctx := context.Background()
+	first := buildPack(t, "lemma-rules", "es-rules", "Spanish rules", "CC0-1.0", "rules-json", map[string]string{"rules.json": xaRules})
+	rv, err := packs.ReviewUpload(ctx, sqlDB, first)
+	if err != nil || rv.Themes != nil || rv.Replaces != nil {
+		t.Fatalf("review = %+v, %v", rv, err)
+	}
+	if _, err := packs.Import(ctx, sqlDB, first); err != nil {
+		t.Fatal(err)
+	}
+	other := buildPack(t, "lemma-rules", "es-other", "Other rules", "CC0-1.0", "rules-json", map[string]string{"rules.json": xaRules})
+	if _, err := packs.ReviewUpload(ctx, sqlDB, other); !errors.Is(err, pack.ErrInvalidPack) {
+		t.Errorf("second pack for the language = %v, want an invalid pack", err)
+	}
+	broken := buildPack(t, "lemma-rules", "es-broken", "Broken rules", "CC0-1.0", "rules-json", map[string]string{"rules.json": `{"format": 2}`})
+	if _, err := packs.ReviewUpload(ctx, sqlDB, broken); !errors.Is(err, pack.ErrInvalidPack) {
+		t.Errorf("broken table = %v, want an invalid pack", err)
 	}
 }
