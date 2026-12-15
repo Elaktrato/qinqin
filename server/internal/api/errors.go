@@ -188,8 +188,9 @@ func serveContent(w http.ResponseWriter, r *http.Request, modtime time.Time, con
 func codedUnmatched(mux *http.ServeMux) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, pattern := mux.Handler(r)
-		// The mux writes pattern on r, which may be a copy (cookieGate):
-		// the metrics and the panic log read it from the route slot.
+		// The API mux's pattern lands on r, which cookieGate may have
+		// copied, so note it in the route slot for the metrics and the
+		// panic log.
 		metrics.NoteRoute(r.Context(), pattern)
 		if pattern != "" {
 			mux.ServeHTTP(w, r)
@@ -223,6 +224,13 @@ func (r *recorded) ReadFrom(src io.Reader) (int64, error) {
 		return rf.ReadFrom(src)
 	}
 	return io.Copy(struct{ io.Writer }{r.ResponseWriter}, src)
+}
+
+// Flush sends the headers and what is buffered: the answer has started.
+func (r *recorded) Flush() {
+	if http.NewResponseController(r.ResponseWriter).Flush() == nil {
+		r.wrote = true
+	}
 }
 
 func (r *recorded) Unwrap() http.ResponseWriter { return r.ResponseWriter }

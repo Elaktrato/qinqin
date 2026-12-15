@@ -5,6 +5,8 @@ import (
 	"net/http"
 	"regexp"
 	"strings"
+
+	"qinqin/internal/metrics"
 )
 
 // CORS for the browser add-on (#58, docs/contracts/addon/). The add-on's
@@ -85,10 +87,14 @@ func (s *server) cors(mux *http.ServeMux, rules map[string]tokenRule, next http.
 			allowed[o] = true
 		}
 	}
-	tokenRoute := func(r *http.Request) bool {
+	tokenPattern := func(r *http.Request) (string, bool) {
 		_, pattern := mux.Handler(r)
 		rule, ok := rules[pattern]
-		return ok && rule.scope != tokNone
+		return pattern, ok && rule.scope != tokNone
+	}
+	tokenRoute := func(r *http.Request) bool {
+		_, ok := tokenPattern(r)
+		return ok
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
@@ -101,10 +107,14 @@ func (s *server) cors(mux *http.ServeMux, rules map[string]tokenRule, next http.
 		if method := r.Header.Get("Access-Control-Request-Method"); r.Method == http.MethodOptions && method != "" {
 			probe := r.Clone(r.Context())
 			probe.Method = method
-			if !tokenRoute(probe) {
+			pattern, ok := tokenPattern(probe)
+			if !ok {
 				next.ServeHTTP(w, r)
 				return
 			}
+			// Answered here, before codedUnmatched: note the route the
+			// preflight asks about for the metrics.
+			metrics.NoteRoute(r.Context(), pattern)
 			h.Set("Access-Control-Allow-Origin", origin)
 			h.Set("Access-Control-Allow-Methods", method)
 			h.Set("Access-Control-Allow-Headers", corsAllowHeaders)

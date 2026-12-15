@@ -29,6 +29,13 @@ func routeTestRoutes(s *server) {
 			}
 			panic("test panic")
 		}, accUser, nil, noTok, ownSelf},
+		route{"GET /api/test-flush-panic/{id}", func(w http.ResponseWriter, r *http.Request) {
+			if s.requireUser(w, r) == nil {
+				return
+			}
+			w.(http.Flusher).Flush()
+			panic("test panic after flush")
+		}, accUser, nil, noTok, ownSelf},
 	)
 }
 
@@ -36,7 +43,7 @@ func routeTestRoutes(s *server) {
 // came with the session cookie or a bearer token: the cookie gate hands the
 // API mux a copy of the request, so the pattern travels in the route slot.
 func TestMetricsLabelCookieRequestsByTheirRoute(t *testing.T) {
-	w := newCookieWorld(t, routeTestRoutes)
+	w := newCookieWorld(t, routeTestRoutes, WithExtensionOrigins(DefaultExtensionOrigins))
 	c, key := w.loginCookie(t, nil)
 	bearer := w.legacyBearer(t)
 
@@ -62,9 +69,19 @@ func TestMetricsLabelCookieRequestsByTheirRoute(t *testing.T) {
 	if rec := serve("/api/no-such-route", withCookie(c, key)); rec.Code != 404 {
 		t.Fatalf("unknown route with cookie = %d", rec.Code)
 	}
-	rec := serve("/api/test-flush/7", withCookie(c, key))
-	if rec.Code != 200 || !rec.Flushed {
-		t.Errorf("flush with cookie: code %d, flushed %v; the flush must reach the connection", rec.Code, rec.Flushed)
+	for name, prep := range map[string]func(*http.Request){"cookie": withCookie(c, key), "bearer": asBearer(bearer)} {
+		rec := serve("/api/test-flush/7", prep)
+		if rec.Code != 200 || !rec.Flushed {
+			t.Errorf("flush with %s: code %d, flushed %v; the flush must reach the connection", name, rec.Code, rec.Flushed)
+		}
+	}
+	preflight := func(r *http.Request) {
+		r.Method = http.MethodOptions
+		r.Header.Set("Origin", DefaultExtensionOrigins[0])
+		r.Header.Set("Access-Control-Request-Method", http.MethodGet)
+	}
+	if rec := serve("/api/lookup", preflight); rec.Code != http.StatusNoContent {
+		t.Errorf("preflight = %d", rec.Code)
 	}
 
 	var logs bytes.Buffer
@@ -76,6 +93,13 @@ func TestMetricsLabelCookieRequestsByTheirRoute(t *testing.T) {
 	if !strings.Contains(logs.String(), `api: panic in "GET /api/test-panic/{id}"`) {
 		t.Errorf("the panic log names the route pattern:\n%s", logs.String())
 	}
+	// A panic after a flush: the answer has started, so no error is
+	// written into it.
+	for name, prep := range map[string]func(*http.Request){"cookie": withCookie(c, key), "bearer": asBearer(bearer)} {
+		if rec := serve("/api/test-flush-panic/7", prep); rec.Code != 200 || rec.Body.Len() != 0 {
+			t.Errorf("panic after flush with %s = %d %q, want 200 and no body", name, rec.Code, rec.Body)
+		}
+	}
 
 	scrape := httptest.NewRecorder()
 	reg.Handler("").ServeHTTP(scrape, httptest.NewRequest(http.MethodGet, "/metrics", nil))
@@ -83,7 +107,8 @@ func TestMetricsLabelCookieRequestsByTheirRoute(t *testing.T) {
 	for _, want := range []string{
 		`qinqin_http_requests_total{code="2xx",method="GET",route="/api/auth/me"} 2`,
 		`qinqin_http_requests_total{code="4xx",method="GET",route="unmatched"} 1`,
-		`qinqin_http_requests_total{code="2xx",method="GET",route="/api/test-flush/{id}"} 1`,
+		`qinqin_http_requests_total{code="2xx",method="GET",route="/api/test-flush/{id}"} 2`,
+		`qinqin_http_requests_total{code="2xx",method="OPTIONS",route="/api/lookup"} 1`,
 		`qinqin_http_requests_total{code="5xx",method="GET",route="/api/test-panic/{id}"} 1`,
 	} {
 		if !strings.Contains(body, want) {
@@ -113,6 +138,21 @@ func TestPanicLogNamesTheRouteOfACookieRequest(t *testing.T) {
 		t.Errorf("code %d, log:\n%s", rec.Code, logs.String())
 	}
 }
+
+// trackWriter passes a flush on through a wrapper that offers Flush only by
+// Unwrap.
+func TestTrackWriterFlushReachesTheConnection(t *testing.T) {
+	rec := httptest.NewRecorder()
+	tw := &trackWriter{ResponseWriter: &unwrapOnly{rec}}
+	tw.Flush()
+	if !rec.Flushed {
+		t.Error("the flush did not reach the connection")
+	}
+}
+
+type unwrapOnly struct{ http.ResponseWriter }
+
+func (u *unwrapOnly) Unwrap() http.ResponseWriter { return u.ResponseWriter }
 
 func grepLines(s, sub string) string {
 	var out []string

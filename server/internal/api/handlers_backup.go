@@ -164,9 +164,7 @@ func (t *trackWriter) Write(p []byte) (int, error) {
 }
 
 func (t *trackWriter) Flush() {
-	if f, ok := t.ResponseWriter.(http.Flusher); ok {
-		f.Flush()
-	}
+	_ = http.NewResponseController(t.ResponseWriter).Flush()
 }
 
 // handleExportDownload serves GET /api/account/export/{ticket}: the live

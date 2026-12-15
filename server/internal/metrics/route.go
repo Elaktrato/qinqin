@@ -54,7 +54,8 @@ func NoteRoute(ctx context.Context, pattern string) {
 }
 
 // RoutePattern is the pattern a nested router noted for r, else the one
-// the mux that served r wrote on it (r.Pattern).
+// the mux that served r wrote on it (r.Pattern): a request for which no
+// NoteRoute call was made is labelled with the outer mux's pattern.
 func RoutePattern(r *http.Request) string {
 	if s, ok := r.Context().Value(routeSlotKey{}).(*routeSlot); ok && s.noted {
 		return s.pattern
