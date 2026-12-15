@@ -60,26 +60,30 @@ export interface PageRuns {
 
 /**
  * pageRuns reads the text nodes of `hit`'s block in document order, at most READ_AROUND UTF-16 units on each side
- * of `hit`, leaving out scripts, form fields and ruby readings. Null when `hit` is itself left out.
+ * of `hit`, leaving out scripts, form fields and ruby readings. Null when `hit` is itself left out. The walk starts at
+ * `hit` and goes outward, so a probe costs the text it reads, not the size of the block.
  */
 export function pageRuns(hit: Text): PageRuns | null {
 	if (skipped(hit, null)) return null;
 	const block = blockOf(hit);
 	if (block === null) return null;
-	const doc = hit.ownerDocument;
-	const all: Text[] = [];
-	const walker = doc.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-	for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
-		if (n === hit || !skipped(n, block)) all.push(n as Text);
+	const walker = hit.ownerDocument.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+	const before: Text[] = [];
+	walker.currentNode = hit;
+	for (let n = walker.previousNode(), len = 0; n !== null && len < READ_AROUND; n = walker.previousNode()) {
+		if (skipped(n, block)) continue;
+		before.push(n as Text);
+		len += (n as Text).data.length;
 	}
-	const at = all.indexOf(hit);
-	if (at < 0) return null;
-	let from = at;
-	for (let before = 0; from > 0 && before < READ_AROUND;) before += all[--from].data.length;
-	let to = at + 1;
-	for (let after = 0; to < all.length && after < READ_AROUND;) after += all[to++].data.length;
-	const nodes = all.slice(from, to);
-	return { nodes, runs: nodes.map((n) => ({ text: n.data })), index: at - from };
+	const after: Text[] = [];
+	walker.currentNode = hit;
+	for (let n = walker.nextNode(), len = 0; n !== null && len < READ_AROUND; n = walker.nextNode()) {
+		if (skipped(n, block)) continue;
+		after.push(n as Text);
+		len += (n as Text).data.length;
+	}
+	const nodes = [...before.reverse(), hit, ...after];
+	return { nodes, runs: nodes.map((n) => ({ text: n.data })), index: before.length };
 }
 
 /** rangeOf: the DOM range of code points [start, end) of the runs' text, or null when the runs are empty. */
