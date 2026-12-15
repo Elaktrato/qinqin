@@ -456,14 +456,13 @@ func TestCancelledQueriesFreeTheirStatement(t *testing.T) {
 	sqlDB := cachedTestDB(t)
 	cacheOf(t, sqlDB, func(conn *sql.Conn, c *cachedConn) {
 		bg := context.Background()
-		if _, err := conn.ExecContext(bg, `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i < 5000)
-			INSERT INTO t (id, v) SELECT i, 'x' FROM n`); err != nil {
-			t.Fatal(err)
-		}
-		const q = `SELECT id FROM t ORDER BY id`
-		warm(t, conn, q)
+		// The cancelled run asks for more rows than it can read, so it ends
+		// only through the cancel: a bounded query could reach its last row
+		// before database/sql notices the cancel and end without an error.
+		const q = `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i < ?) SELECT i FROM n`
+		warm(t, conn, q, 5000)
 		ctx, cancel := context.WithCancel(bg)
-		r, err := conn.QueryContext(ctx, q)
+		r, err := conn.QueryContext(ctx, q, int64(1)<<62)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -486,7 +485,7 @@ func TestCancelledQueriesFreeTheirStatement(t *testing.T) {
 			t.Fatal("the cancelled query's statement is still busy")
 		}
 		var n, sum int
-		r, err = conn.QueryContext(bg, q)
+		r, err = conn.QueryContext(bg, q, 5000)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -502,6 +501,9 @@ func TestCancelledQueriesFreeTheirStatement(t *testing.T) {
 			t.Fatalf("the same SQL afterwards: %d rows, sum %d, %v", n, sum, r.Err())
 		}
 
+		if _, err := conn.ExecContext(bg, `INSERT INTO t (id, v) VALUES (1, 'x')`); err != nil {
+			t.Fatal(err)
+		}
 		const upd = `UPDATE t SET v = ? WHERE id = 1`
 		warm(t, conn, upd, "y")
 		expired, stop := context.WithDeadline(bg, time.Now().Add(-time.Second))
