@@ -212,10 +212,8 @@ func rootDatabaseAfterHandOver(data string, uid, gid int) error {
 	if real, err := filepath.EvalSymlinks(data); err == nil {
 		data = real
 	}
-	for _, name := range []string{"qinqin.db", "qinqin.db-wal", "qinqin.db-shm"} {
-		if o, ok := ownerOf(filepath.Join(data, name)); ok && o != uid {
-			return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory %s, but %s in it belongs to uid %d (written as root after the server moved to uid %d, by a restored backup for example); give the files back with chown -R %d:%d on the data directory (with the compose file: docker compose run --rm --no-deps --entrypoint chown qinqin -R %d:%d %s)", uid, data, name, o, uid, uid, gid, uid, gid, data)
-		}
+	if name, o, found := foreignDatabase(data, uid); found {
+		return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory %s, but %s in it belongs to uid %d (written as root after the server moved to uid %d, by a restored backup for example); give the files back with chown -R %d:%d on the data directory (with the compose file: docker compose run --rm --no-deps --entrypoint chown qinqin -R %d:%d %s)", uid, data, name, o, uid, uid, gid, uid, gid, data)
 	}
 	return nil
 }

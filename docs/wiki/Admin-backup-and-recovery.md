@@ -39,9 +39,9 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 
 1. Stop the container.
 2. Empty the data volume, then `tar xzf <file> -C /data`.
-3. Give the restored files to the data directory's owner (`chown -R`): `tar` run as root keeps the owners stored in
-   the archive, and a backup made before the server ran as uid 10001 (#574) holds root's files, which the server
-   cannot open (it refuses to start and names the `chown`).
+3. Give the restored files to the data directory's owner (`chown -R`): a server backup stores no owner (every entry
+   says root), and `tar` run as root gives the files to root, which the server, running as uid 10001 (#574), cannot
+   open (it refuses to start and names the `chown`). This holds for every server backup, old or new.
 4. Start with the **same `QINQIN_SECRET`** and the same or a newer image.
 
 With the compose file, in the folder that holds `docker-compose.yml` and its `.env` (the image's entry point is
