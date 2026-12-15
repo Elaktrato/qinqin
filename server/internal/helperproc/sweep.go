@@ -56,7 +56,15 @@ func (r *runs) end(group int) {
 		return
 	}
 	if r.active > 0 {
+		// Every process of this user but the launcher stops first (a
+		// signal sent to all at once, which a fork in progress cannot
+		// outrun), so that none can hop to a new pid while the scan runs;
+		// the active runs go on once it is done.
+		_ = syscall.Kill(-1, syscall.SIGSTOP)
 		sweepOthers(r.groups)
+		for g := range r.groups {
+			_ = syscall.Kill(-g, syscall.SIGCONT)
+		}
 		return
 	}
 	// Every process this user may signal but the launcher; then reap
@@ -75,8 +83,9 @@ func (r *runs) end(group int) {
 // parent of (it is their subreaper), so that a busy launcher never keeps
 // zombies against its user's process limit. It scans /proc again until a
 // scan finds nothing to kill or reap (a process may fork meanwhile), at
-// most a few times. A tool's pid is its group: keep's are never reaped
-// here (their run waits for them).
+// most a few times (the caller stopped them all, so one scan sees every
+// one). A tool's pid is its group: keep's are never reaped here (their run
+// waits for them).
 func sweepOthers(keep map[int]bool) {
 	self, uid := os.Getpid(), strconv.Itoa(os.Getuid())
 	for range 16 {

@@ -119,6 +119,7 @@ func helperTools(getenv func(string) string, uid, gid int) (tools map[string]str
 			log.Printf("QINQIN_HELPER_AS: uid %d cannot read TESSDATA_PREFIX (%s); OCR runs as the server's user", uid, prefix)
 		default:
 			tools["tesseract"] = abs
+			warnReadable(abs, uid, gid)
 		}
 	}
 	if abs, ok := found(config.SpeechEnginePath(getenv)); ok {
@@ -134,6 +135,7 @@ func helperTools(getenv func(string) string, uid, gid int) (tools map[string]str
 		default:
 			tools[engine.Tool] = abs
 			env[engine.Tool] = []string{"ORT_DYLIB_PATH=" + ort}
+			warnReadable(abs, uid, gid)
 		}
 	}
 	return tools, env
@@ -291,4 +293,14 @@ func helperLauncherCmd(args []string) error {
 		return fmt.Errorf("%s: fd 3 is not the server's socket", helperLauncherArg)
 	}
 	return helperproc.Serve(sock, tools, helperproc.Options{Sweep: true, Ready: true, Env: env})
+}
+
+// warnReadable logs a helper binary its user can read: a process running a
+// binary its user can read is dumpable, so the other helper, as the same
+// user, could attach to it or open its standard input. It still runs as the
+// helpers' user, which is better than the server's.
+func warnReadable(path string, uid, gid int) {
+	if accessibleBy(path, uid, gid, 0o4) {
+		log.Printf("QINQIN_HELPER_AS: uid %d can read %s; make it mode 0711 so that one helper cannot attach to another", uid, path)
+	}
 }

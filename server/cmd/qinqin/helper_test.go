@@ -455,6 +455,15 @@ func TestHelperLauncherSweepsBesideALongRunAsRoot(t *testing.T) {
 	if got := run(escaped); got != "0" {
 		t.Fatalf("%s processes of the last run outlived it beside a long run", got)
 	}
+	// A process that keeps moving to a new pid (every 50 ms each one starts
+	// the next in a new session and exits) is caught too. The first hop
+	// returns once the second runs.
+	if got := run(`export H=': hopmark; sleep 0.05; setsid sh -c "$H" </dev/null >/dev/null 2>&1 & exit'; sh -c "$H"; echo started`); got != "started" {
+		t.Fatalf("the hopping process did not start: %q", got)
+	}
+	if got := run(count("sh -c : hopmar[k]")); got != "0" {
+		t.Fatalf("%s hopping processes outlived their run", got)
+	}
 	if got := run(count("slee[p] 602")); got != "1" {
 		t.Fatalf("the long run was swept: %s left", got)
 	}

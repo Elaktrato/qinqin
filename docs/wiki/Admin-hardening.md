@@ -247,7 +247,9 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   data directory. For that the server gives others read access to those files (and search access to the dictionary's
   folder) while the pack's own folder stays its alone, so no one reaches them by path. The binary is unreadable to that
   user (mode 0711), as Tesseract's is. A `QINQIN_SPEECH_ENGINE` or `ORT_DYLIB_PATH` you set must be usable by uid 10002
-  (the image's own are); otherwise the log says so and the engine runs as the server's user. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
+  (the image's own are); otherwise the log says so and the engine runs as the server's user. Give a binary of your own
+  (engine or Tesseract) mode 0711, as the image does: the log warns about one that user can read, since the other
+  helper could then attach to it. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server
   kills every engine process when it stops. The text to speak never appears in a log, URL or error, and the clip cache
   holds no text and no account. Build with `--build-arg WITH_SPEECH=0` to leave the engine and its libraries out.
