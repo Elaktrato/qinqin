@@ -22,7 +22,8 @@ import (
 // good before anything else runs, every command alike (a `docker compose exec
 // qinqin qinqin seed` too). A process that is not root (a `user:` override, a
 // plain binary on a host), that has no QINQIN_RUN_AS or that lacks the
-// capabilities to switch (cap_drop) is left as it is. Only QINQIN_DATA is
+// capabilities to switch (cap_drop) is left as it is. A data directory another
+// non-root user owns is not handed over: the process runs as that user. Only QINQIN_DATA is
 // handed over, not a --data flag. Dropping a user needs no new privilege, so the compose file's
 // no-new-privileges holds.
 
@@ -82,6 +83,11 @@ func dropRoot(getenv func(string) string) error {
 		}
 		if o, ok := ownerOf(real); ok && o == uid {
 			handedBefore = true
+		} else if ok && o != 0 {
+			// Another non-root user owns it (a bind mount of a host
+			// account, an earlier QINQIN_RUN_AS): root working there could
+			// be steered by that user, so the process runs as that user.
+			return dropToOwner(getenv, real, o, gid)
 		}
 	}
 	if !hasDropCaps() {
@@ -132,6 +138,11 @@ func dropRoot(getenv func(string) string) error {
 		// root's only, so nothing the user controls can redirect it.
 		handOverHostDirsOnly(getenv, data, uid, gid)
 	}
+	return switchTo(getenv, uid, gid)
+}
+
+// switchTo drops the process to uid:gid for good.
+func switchTo(getenv func(string) string, uid, gid int) error {
 	if err := syscall.Setgroups([]int{}); err != nil {
 		return fmt.Errorf("drop supplementary groups: %w", err)
 	}
@@ -150,6 +161,32 @@ func dropRoot(getenv func(string) string) error {
 		_ = os.Setenv("HOME", "/")
 	}
 	return nil
+}
+
+// dropToOwner runs the process as owner, the non-root user that owns the
+// data directory data (resolved) instead of QINQIN_RUN_AS's uid: with its
+// group, or runAsGid when that is root's. Nothing is handed over; a start that
+// cannot switch refuses to run rather than stay root in that user's
+// directory.
+func dropToOwner(getenv func(string) string, data string, owner, runAsGid int) error {
+	gid := runAsGid
+	if g, ok := groupOf(data); ok && g != 0 {
+		gid = g
+	}
+	if !hasDropCaps() {
+		return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory %s but the container has no CAP_SETUID, CAP_SETGID or CAP_CHOWN (cap_drop) to switch to it; keep those three, or start it with user: \"%d:%d\"", owner, data, owner, gid)
+	}
+	log.Printf("QINQIN_RUN_AS: the data directory %s belongs to uid %d, so the server runs as uid %d:%d; to run it as the QINQIN_RUN_AS user, run chown -R on it on the host", data, owner, owner, gid)
+	backupLocal, agentDir := config.HostDirs(getenv, data)
+	for _, dir := range []string{backupLocal, agentDir} {
+		if dir == "" {
+			continue
+		}
+		if o, ok := ownerOf(dir); ok && o != owner {
+			log.Printf("QINQIN_RUN_AS: %s belongs to uid %d, not %d; run chown %d:%d on it on the host so the server can write there", dir, o, owner, owner, gid)
+		}
+	}
+	return switchTo(getenv, owner, gid)
 }
 
 // rootHold keeps the data directory open with a shared lock for the life of

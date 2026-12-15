@@ -210,16 +210,17 @@ func TestHandOverAsRoot(t *testing.T) {
 	}
 }
 
-// TestDropRootStaysRootOnAnotherUsersDirectory: a host directory uid 1000
-// owns, which root used before #574, is not taken over and the server stays
-// on uid 0 rather than lose its data.
-func TestDropRootStaysRootOnAnotherUsersDirectory(t *testing.T) {
+// TestDropRootRunsAsTheOwnerOfAnotherUsersDirectory: a host directory uid
+// 1000 owns (a bind mount, or an earlier QINQIN_RUN_AS) is not taken over,
+// and the server runs as its owner and group rather than stay root in a
+// directory that user controls.
+func TestDropRootRunsAsTheOwnerOfAnotherUsersDirectory(t *testing.T) {
 	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "2" {
 		if err := dropRoot(os.Getenv); err != nil {
 			os.Stdout.WriteString("error: " + err.Error())
 			os.Exit(1)
 		}
-		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()) + " gid=" + strconv.Itoa(os.Getegid()))
 		os.Exit(0)
 	}
 	if os.Getuid() != 0 {
@@ -227,11 +228,11 @@ func TestDropRootStaysRootOnAnotherUsersDirectory(t *testing.T) {
 	}
 	data := filepath.Join(t.TempDir(), "data")
 	must(t, os.MkdirAll(data, 0o700))
-	must(t, os.Chown(data, 1000, 1000))
-	cmd := exec.Command(os.Args[0], "-test.run=^TestDropRootStaysRootOnAnotherUsersDirectory$")
+	must(t, os.Chown(data, 1000, 1002))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestDropRootRunsAsTheOwnerOfAnotherUsersDirectory$")
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=2", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
 	out, err := cmd.Output()
-	if err != nil || string(out) != "uid=0" {
+	if err != nil || string(out) != "uid=1000 gid=1002" {
 		t.Fatalf("%v: %s", err, out)
 	}
 	st, err := os.Lstat(data)

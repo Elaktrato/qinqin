@@ -211,8 +211,10 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   `/data` is not changed; the log names each one root owns. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
   empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them a first start stays on uid 0
   and says so, and a start after the hand-over refuses to run). The data directory must have only root's directories
-  above it (`/data` in the image), and a backup or agent directory must not hold it. A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
-  non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a directory named
+  above it (`/data` in the image), and a backup or agent directory must not hold it. A `user:` override works if the data volume belongs to that user. A data directory that another
+  non-root user owns (a bind mount owned by your own account, or one handed to an earlier `QINQIN_RUN_AS`) is not
+  taken over: the server runs as that user (and its group) instead, and the log says so. A backup or agent directory
+  that another non-root user owns is not taken over either, and neither is a directory named
   through a link or below a directory root does not own; the log says which `chown` moves it. The hand-over
   runs only while root owns the data directory (the first start): such a case, an unreadable secret or a hand-over
   that failed halfway keeps the server on uid 0 so that the install keeps working, and the next start tries again
@@ -222,7 +224,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   later is still given to that user, the directory itself. Mount the host agent's share outside `/data`, as its
   README does. Every start then drops to that user, because root working in a directory that user controls could be
   steered by it. On the host, a bind-mounted data
-  directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS`.
+  directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS` before the first start (changing it later
+  needs a `chown -R` of the data directory on the host; until then the server runs as the directory's owner).
   Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted
   directories to one of your subordinate uids; set `QINQIN_RUN_AS=` there to keep them yours. The compose file sets `no-new-privileges` (dropping a user needs no
   new privilege) and mounts no Docker socket. For an unprivileged process on the host, run the container under

@@ -460,6 +460,18 @@ func ownerOf(path string) (int, bool) {
 	return owner(st), true
 }
 
+// groupOf reports the group of path (not following a link).
+func groupOf(path string) (int, bool) {
+	st, err := os.Lstat(path)
+	if err != nil {
+		return 0, false
+	}
+	if sys, ok := st.Sys().(*syscall.Stat_t); ok {
+		return int(sys.Gid), true
+	}
+	return 0, false
+}
+
 // mountPoints lists the mount points of this process's mount namespace
 // (/proc/self/mountinfo), so that the hand-over enters none: a bind mount from
 // the host keeps its owners.
