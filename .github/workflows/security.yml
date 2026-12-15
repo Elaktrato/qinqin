@@ -140,7 +140,10 @@ jobs:
         if: github.event_name == 'pull_request'
         with:
           persist-credentials: false
+          # The diff below needs the history to find the merge base, but only commits and trees: a blobless fetch
+          # leaves out every old version of the files, the bundled data packs included (#421).
           fetch-depth: 0
+          filter: blob:none
       - id: diff
         env:
           EVENT: ${{ github.event_name }}
