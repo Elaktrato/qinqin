@@ -210,7 +210,10 @@ test('the image names an unprivileged user the server drops to, and /data belong
 	assert.match(df, /addgroup -S -g 10001 qinqin/);
 	assert.match(df, /adduser -S -D -H -u 10001 -G qinqin /);
 	assert.match(df, /chown 10001:10001 \/data && chmod 0700 \/data/);
-	assert.match(df, /^ENV QINQIN_RUN_AS=10001:10001$/m);
+	assert.match(df, /^ENV QINQIN_RUN_AS=10001:10001 QINQIN_HELPER_AS=10002:10002$/m);
+	// The helpers' user (Tesseract), apart from the server's and without /data.
+	assert.match(df, /addgroup -S -g 10002 qinqin-helper/);
+	assert.match(df, /adduser -S -D -H -u 10002 -G qinqin-helper -h \/ /);
 	assert.doesNotMatch(df, /^USER /m, 'a USER would start the container without the root it needs to hand old data over');
 	const env = /ENV QINQIN_RUN_AS=.*\n(?:.*\n)*?VOLUME \/data/.exec(df);
 	assert.ok(env, 'QINQIN_RUN_AS is set before the volume is declared');

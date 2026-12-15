@@ -152,8 +152,10 @@ func dropRoot(getenv func(string) string) error {
 	return switchTo(getenv, uid, gid)
 }
 
-// switchTo drops the process to uid:gid for good.
+// switchTo drops the process to uid:gid for good, after starting the helper
+// launcher (helper.go).
 func switchTo(getenv func(string) string, uid, gid int) error {
+	startHelperLauncher(getenv, uid)
 	if err := syscall.Setgroups([]int{}); err != nil {
 		return fmt.Errorf("drop supplementary groups: %w", err)
 	}

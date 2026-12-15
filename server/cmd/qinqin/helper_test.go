@@ -1,0 +1,91 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"qinqin/internal/helperproc"
+)
+
+// TestMain lets the test binary stand in for qinqin when launchHelper
+// starts it as the launcher (os.Executable is the test binary).
+func TestMain(m *testing.M) {
+	if len(os.Args) > 1 && os.Args[1] == helperLauncherArg {
+		if err := helperLauncherCmd(os.Args[2:]); err != nil {
+			os.Stderr.WriteString(err.Error() + "\n")
+			os.Exit(1)
+		}
+		os.Exit(0)
+	}
+	os.Exit(m.Run())
+}
+
+func TestServing(t *testing.T) {
+	for args, want := range map[string]bool{
+		"qinqin":                   true,
+		"qinqin --addr :8080":      true,
+		"qinqin serve --data /d":   true,
+		"qinqin seed --packs /p":   false,
+		"qinqin helper-launcher x": false,
+	} {
+		if got := serving(strings.Fields(args)); got != want {
+			t.Errorf("serving(%q) = %v", args, got)
+		}
+	}
+}
+
+// TestHelperLauncherRunsAsTheHelperUserAsRoot: the launcher started as uid
+// 10002 runs its tools as that user, which cannot read the server's files.
+func TestHelperLauncherRunsAsTheHelperUserAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	// A directory the helper user can enter, with a copy of the test
+	// binary it can run.
+	dir, err := os.MkdirTemp("", "qinqin-helper-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	self, err := os.ReadFile(os.Args[0])
+	must(t, err)
+	exe := filepath.Join(dir, "qinqin.test")
+	must(t, os.WriteFile(exe, self, 0o755))
+	saved := helperExe
+	helperExe = func() (string, error) { return exe, nil }
+	defer func() { helperExe = saved }()
+	secret := filepath.Join(dir, "qinqin.db")
+	must(t, os.WriteFile(secret, []byte("server data"), 0o600))
+	must(t, os.Chown(secret, 10001, 10001))
+	tools := map[string]string{"sh": "/bin/sh"}
+	f, err := launchHelper(10002, 10002, tools)
+	if err != nil {
+		t.Fatal(err)
+	}
+	helperproc.SetLauncher(f)
+	defer func() {
+		helperproc.SetLauncher(nil)
+		f.Close()
+	}()
+	var out bytes.Buffer
+	err = helperproc.Run(context.Background(), helperproc.Cmd{Tool: "sh", Args: []string{"-c", `id -u; id -G; cat "$0" 2>/dev/null || echo denied; cat`, secret},
+		Stdin: strings.NewReader("photo"), Stdout: &out})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := out.String(); got != "10002\n10002\ndenied\nphoto" {
+		t.Fatalf("the helper ran as %q", got)
+	}
+}
+
+func TestHelperLauncherRefusesRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	if err := helperLauncherCmd([]string{"sh=/bin/sh"}); err == nil {
+		t.Fatal("the launcher ran as root")
+	}
+}

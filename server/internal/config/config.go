@@ -124,10 +124,7 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	c.VAPIDSubject = getenv("QINQIN_VAPID_SUBJECT")
 	c.Bootstrap = Bootstrap{Admin: getenv("QINQIN_BOOTSTRAP_ADMIN"), Password: getenv("QINQIN_BOOTSTRAP_PASSWORD")}
 	c.AutoSeed = !autoSeedOff(getenv("QINQIN_AUTO_SEED"))
-	c.Tesseract = Tesseract{Path: getenv("QINQIN_TESSERACT"), DataPrefix: getenv("TESSDATA_PREFIX")}
-	if c.Tesseract.Path == "" {
-		c.Tesseract.Path = DefaultTesseract
-	}
+	c.Tesseract = Tesseract{Path: TesseractPath(getenv), DataPrefix: getenv("TESSDATA_PREFIX")}
 	c.Speech = loadSpeech(getenv)
 	c.Update = Update{
 		Provider: update.ProviderSettings{
@@ -272,6 +269,15 @@ func loopbackHost(host string) bool {
 	}
 	ip := net.ParseIP(host)
 	return ip != nil && ip.IsLoopback()
+}
+
+// TesseractPath is the OCR binary: QINQIN_TESSERACT, or DefaultTesseract.
+// cmd/qinqin also reads it at a root start, for the helper launcher (#574).
+func TesseractPath(getenv func(string) string) string {
+	if p := getenv("QINQIN_TESSERACT"); p != "" {
+		return p
+	}
+	return DefaultTesseract
 }
 
 // HostDirs are the directories the server writes that the host may have

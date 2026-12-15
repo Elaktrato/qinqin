@@ -218,10 +218,15 @@ COPY --from=kanjivg /out /opt/qinqin/kanjivg
 # from before #574; then every command drops to it for good before it does anything else
 # (server/cmd/qinqin/runas.go). A container started as another user (`user:`) is left as it is; an empty
 # QINQIN_RUN_AS keeps root (rootless Docker and Podman want that: their root is the host user). /data belongs to the user already, so a new volume starts out right.
+# The helpers' user: before the drop, `serve` starts a launcher as this user, which runs Tesseract for the server
+# (server/cmd/qinqin/helper.go), so a photo that exploits it lands where /data and the server's process are out of
+# reach. An empty QINQIN_HELPER_AS runs the helpers as the server's user.
 RUN addgroup -S -g 10001 qinqin \
     && adduser -S -D -H -u 10001 -G qinqin -h /data -s /sbin/nologin qinqin \
+    && addgroup -S -g 10002 qinqin-helper \
+    && adduser -S -D -H -u 10002 -G qinqin-helper -h / -s /sbin/nologin qinqin-helper \
     && mkdir -p /data && chown 10001:10001 /data && chmod 0700 /data
-ENV QINQIN_RUN_AS=10001:10001
+ENV QINQIN_RUN_AS=10001:10001 QINQIN_HELPER_AS=10002:10002
 # Forwarded client addresses are not believed unless set (#424): the same default
 # as docker-compose.yml, also for `docker run` and other orchestrators.
 ENV QINQIN_TRUSTED_PROXIES=none
