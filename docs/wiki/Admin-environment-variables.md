@@ -59,6 +59,7 @@ You normally leave these alone.
 | Variable | Meaning |
 |---|---|
 | `QINQIN_DATA` | The data directory: `/data` in the image and the compose file. It is also the default of every command's `--data`; without it the default is `./data` |
+| `QINQIN_RUN_AS` | `uid:gid` the server drops to when it starts as root: `10001:10001` in the image (the user `qinqin`). At that start it first gives the data directory, `QINQIN_BACKUP_LOCAL_DIR` and the host agent's directory to that user where root owns them. Empty: stay root. Ignored when the container already runs as another user ([The server's user](Admin-hardening#the-container-and-the-host)) |
 | `QINQIN_PACKS` | The pack roots `qinqin seed` reads, comma-separated. The image sets `/opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes`; the server also reads them at start (to install the stroke data when none is installed, and to compare stored pack terms with the manifests). Without it the default is `plugins/data` plus `plugins/data-audio`, `plugins/data-strokes` and `plugins/data-local`, each when it exists |
 
 ## Command-line only

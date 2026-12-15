@@ -104,7 +104,7 @@ The image carries the speech engine (`WITH_SPEECH=1` is the default for as long 
 
 ## Deploying with Portainer
 
-Portainer needs no special file: `docker-compose.yml` is plain compose. It uses a named volume (relative bind mounts depend on where Portainer checks the stack out), rotates the logs (3 files of 10 MB) and sets `no-new-privileges`. It sets neither `user:` nor `read_only:`: the image has no `USER` (it runs as root) and the server writes temporary files to `/tmp` (OCR input, pack uploads and staging), so a read-only root filesystem is not enabled. Memory and CPU caps are in the file, commented out on purpose: the first seed and OCR can need more than a guessed limit, and an out-of-memory kill during setup is worse than none. Measure first.
+Portainer needs no special file: `docker-compose.yml` is plain compose. It uses a named volume (relative bind mounts depend on where Portainer checks the stack out), rotates the logs (3 files of 10 MB) and sets `no-new-privileges`. It sets neither `user:` nor `read_only:`: the image starts as root only to hand the data volume to its own user (uid 10001, [The server's user](Admin-hardening#the-container-and-the-host)) and then drops to it, and the server writes temporary files to `/tmp` (OCR input, pack uploads and staging), so a read-only root filesystem is not enabled. Memory and CPU caps are in the file, commented out on purpose: the first seed and OCR can need more than a guessed limit, and an out-of-memory kill during setup is worse than none. Measure first.
 
 **Upgrading an old stack:** a stack that used the compose path `deploy/portainer-stack.yml` must change it to `docker-compose.yml` (the old file no longer exists). The variables are the same, and `QINQIN_SECRET` is now optional.
 

@@ -299,3 +299,9 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
   - *Audit log:* installing a pack (uploaded, staged or fetched), adding a study language, adding or changing a shared
     AI endpoint, switching natural voices on or off, and a group admin removing a shared book or adding or removing a
     group dictionary are now in the audit log (#583). A test keeps every new admin route in it, or says why not.
+  - *Non-root server:* the server no longer runs as root in the container but as the user `qinqin` (uid 10001, #574).
+    **Upgrading:** nothing to do for the data volume: at the first start the container gives `/data` (and
+    `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory) to that user, then drops to it; the log says how
+    many entries it changed. Files you mount for the server, such as a `QINQIN_*_FILE` secret, must be readable by uid
+    10001 (the log names one that is not). `docker compose exec qinqin qinqin …` commands run as that user too.
+    `QINQIN_RUN_AS=` (empty) keeps the old behaviour.

@@ -272,3 +272,11 @@ func loopbackHost(host string) bool {
 	ip := net.ParseIP(host)
 	return ip != nil && ip.IsLoopback()
 }
+
+// HostDirs are the directories outside the data directory that the server
+// writes and the host may have mounted: a local backup directory and the host
+// agent's shared directory, as set (empty when unset). cmd/qinqin hands them to
+// the server's user at a root start (#574), before Load runs.
+func HostDirs(getenv func(string) string) (backupLocal, agentDir string) {
+	return getenv("QINQIN_BACKUP_LOCAL_DIR"), getenv("QINQIN_UPDATE_AGENT_DIR")
+}

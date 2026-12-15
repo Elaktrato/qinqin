@@ -199,10 +199,15 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 
 ## The container and the host
 
-- **Root.** The image has no `USER`: the server runs as root inside the container. The compose file sets
-  `no-new-privileges` and mounts no Docker socket. A `user:` override is not tested (the data directory must stay
-  writable). For an unprivileged process on the host, run the container under Docker's user-namespace remapping or
-  rootless Docker or Podman; with rootless networking keep `QINQIN_TRUSTED_PROXIES` at `none` or your proxy's exact address,
+- **The server's user.** The server runs as the unprivileged user `qinqin` (uid and gid 10001) inside the container
+  (#574). The container starts as root only so that the binary can give the data directory, `QINQIN_BACKUP_LOCAL_DIR`
+  and the host agent's shared directory to that user where root still owns them (an install from before v1.0), then
+  it drops to it for good before anything else; `docker compose exec qinqin qinqin <command>` drops too. Files you
+  mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be readable by uid 10001; the log says
+  which one is not. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user; empty keeps root. A `user:` override
+  works if the data volume belongs to that user. The compose file sets `no-new-privileges` (dropping a user needs no
+  new privilege) and mounts no Docker socket. For an unprivileged process on the host, run the container under
+  Docker's user-namespace remapping or rootless Docker or Podman; with rootless networking keep `QINQIN_TRUSTED_PROXIES` at `none` or your proxy's exact address,
   since client addresses can then look private.
 - **Files.** The server creates its files for its own user only and removes group and other access from the data
   directory, the database and `backups/` at start ([Files on disk](Admin-secrets#files-on-disk)). Keep the data volume
@@ -210,7 +215,7 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 - **The speech engine** (the natural voice, [record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md))
   runs its native code (ONNX Runtime, the model parser) as a separate process, never inside the server. It runs as
   the server's user, so an exploit in it could reach what the server holds, the data directory and `QINQIN_SECRET`
-  included; a separate user for it is planned (#574). The server starts it only when a learner asks for a clip, with
+  included; a separate user for it is planned (#574). It no longer runs as root. The server starts it only when a learner asks for a clip, with
   an empty environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
   files. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server
