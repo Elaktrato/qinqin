@@ -67,18 +67,25 @@ export function pageRuns(hit: Text): PageRuns | null {
 	if (skipped(hit, null)) return null;
 	const block = blockOf(hit);
 	if (block === null) return null;
-	const walker = hit.ownerDocument.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+	// Elements are shown only to be filtered: a left-out element is rejected with its whole subtree, others are passed
+	// through, so the walk steps over a skipped subtree at once and yields text nodes only.
+	const walker = hit.ownerDocument.createTreeWalker(block, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+		acceptNode: (n) =>
+			n.nodeType !== Node.ELEMENT_NODE
+				? NodeFilter.FILTER_ACCEPT
+				: SKIP.has((n as Element).tagName)
+					? NodeFilter.FILTER_REJECT
+					: NodeFilter.FILTER_SKIP
+	});
 	const before: Text[] = [];
 	walker.currentNode = hit;
 	for (let n = walker.previousNode(), len = 0; n !== null && len < READ_AROUND; n = walker.previousNode()) {
-		if (skipped(n, block)) continue;
 		before.push(n as Text);
 		len += (n as Text).data.length;
 	}
 	const after: Text[] = [];
 	walker.currentNode = hit;
 	for (let n = walker.nextNode(), len = 0; n !== null && len < READ_AROUND; n = walker.nextNode()) {
-		if (skipped(n, block)) continue;
 		after.push(n as Text);
 		len += (n as Text).data.length;
 	}
