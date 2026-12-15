@@ -53,7 +53,8 @@ export function cataloguePlugin() {
 			const file = id.split('?')[0];
 			if (!INDEX.test(file)) return null;
 			const dir = dirname(file);
-			for (const f of areaFiles(dir)) this.addWatchFile(f);
+			// `missing` counts against English too.
+			for (const f of [...areaFiles(dir), ...areaFiles(join(dirname(dir), 'en'))]) this.addWatchFile(f);
 			return catalogueModule(dir);
 		}
 	};

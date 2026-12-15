@@ -31,7 +31,8 @@ const loaders = import.meta.glob<{ default: Catalogue; missing?: number }>('./me
 
 /**
  * Outside a production build (the dev server, tests) English is there from the start, so a test may call `t` without
- * loading a catalogue. A build drops this import (`import.meta.env.PROD` is a constant there).
+ * loading a catalogue. A build drops this import (`import.meta.env.PROD` is a constant there; the add-on build marks the
+ * catalogues free of side effects for it). tests/repo/bundleSize.test.ts checks the web build.
  */
 const eagerEnglish = import.meta.glob<Catalogue>('./messages/en/index.ts', { eager: true, import: 'default' });
 

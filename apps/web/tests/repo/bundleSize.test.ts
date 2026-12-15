@@ -70,3 +70,23 @@ describe('stroke data is not bundled', () => {
 		expect(names(build).filter((n) => !/^[\x21-\x7e]+$/.test(n))).toEqual([]);
 	});
 });
+
+describe('interface languages', () => {
+	// English is a lazy chunk like every other language (#592): its texts are in exactly one script, which neither the
+	// entry nor the root layout is.
+	const build = join(web, 'build');
+	it.skipIf(!existsSync(build))('the English catalogue is one lazy chunk, outside the first load', () => {
+		const english = JSON.parse(readFileSync(join(web, 'src', 'lib', 'i18n', 'messages', 'en', 'app.json'), 'utf8'))[
+			'app.maintenance.updating'
+		] as string;
+		const scripts = (dir: string): string[] =>
+			readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+				e.isDirectory() ? scripts(join(dir, e.name)) : e.name.endsWith('.js') ? [join(dir, e.name)] : []
+			);
+		const holding = scripts(join(build, '_app', 'immutable')).filter((f) =>
+			readFileSync(f, 'utf8').includes(english)
+		);
+		expect(holding).toHaveLength(1);
+		expect(holding[0]).toContain(join('_app', 'immutable', 'chunks'));
+	});
+});

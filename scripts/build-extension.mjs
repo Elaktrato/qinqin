@@ -199,7 +199,10 @@ function common(svelte) {
  * bundles the popup's components).
  */
 export const ADDON_ENTRY = join(webRoot, 'src', 'lib', 'features', 'reader', 'addon', 'index.ts');
-const treeshake = { moduleSideEffects: (id) => resolve(id) !== ADDON_ENTRY };
+// The catalogues are plain data (one object literal each, cataloguePlugin), so they are free of side effects too: the
+// eager English import of lib/i18n/index.ts, unused in a build, is dropped and English stays a lazy chunk (#592).
+const MESSAGES = join(webRoot, 'src', 'lib', 'i18n', 'messages') + sep;
+const treeshake = { moduleSideEffects: (id) => resolve(id) !== ADDON_ENTRY && !resolve(id).startsWith(MESSAGES) };
 
 /** The names a build writes under its output directory (and nothing else is removed there). */
 const OUTPUTS = /^(chromium|firefox|\.stage|SHA256SUMS|qinqin-addon-(chromium|firefox)-.+\.zip)$/;
