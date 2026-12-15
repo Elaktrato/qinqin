@@ -248,16 +248,18 @@ func links(st fs.FileInfo) uint64 {
 // handOverBackups gives the local backup directory itself, and the archives
 // qinqin wrote into it (qinqin-backup-*, a left-over .part-*), to uid:gid;
 // anything else a host keeps there stays root's (the new user, owning the
-// directory, can still rename or delete it). Archives change hands only
-// at the first hand-over, while root still owns the directory: afterwards the
-// new user could rename a file of the host's to such a name.
+// directory, can still rename or delete it). It runs only while root owns
+// the data directory (no process of the new user has run yet): the directory
+// may already be uid's from a start that stopped short and stayed on uid 0,
+// whose archives are root's. Later starts never hand archives over: the new
+// user could rename a file of the host's to such a name.
 func handOverBackups(dir string, from, uid, gid int) (changed, linked int, err error) {
 	root, ok, err := openOwned(dir, from, uid)
 	if err != nil || !ok {
 		return 0, 0, err
 	}
 	defer root.Close()
-	if top, err := root.Lstat("."); err != nil || owner(top) != from {
+	if top, err := root.Lstat("."); err != nil || (owner(top) != from && owner(top) != uid) {
 		return 0, 0, err
 	}
 	entries, err := fs.ReadDir(root.FS(), ".")

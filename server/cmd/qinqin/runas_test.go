@@ -782,3 +782,66 @@ func TestRootServerHoldsTheDataAsRoot(t *testing.T) {
 		t.Fatalf("after the root server ended: %s", got)
 	}
 }
+
+// TestMissingDataDirectoryIsCreatedForTheUserAsRoot: a QINQIN_DATA with no
+// volume behind it is created for the new user, who could not create it.
+func TestMissingDataDirectoryIsCreatedForTheUserAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "13" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	data := filepath.Join(t.TempDir(), "data")
+	cmd := exec.Command(os.Args[0], "-test.run=^TestMissingDataDirectoryIsCreatedForTheUserAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=13", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err := os.Lstat(data)
+	must(t, err)
+	if owner(st) != 10001 || st.Mode().Perm() != 0o700 {
+		t.Fatalf("data directory: owner %d, mode %v", owner(st), st.Mode().Perm())
+	}
+}
+
+// TestArchivesOfAStartThatStayedRootAsRoot: a first start handed the backup
+// directory over but stopped short and stayed on uid 0, which then wrote
+// archives as root; the next start, while root still owns the data
+// directory, hands those archives over too.
+func TestArchivesOfAStartThatStayedRootAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "14" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	data := filepath.Join(base, "data")
+	backups := filepath.Join(base, "backups")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.MkdirAll(backups, 0o700))
+	must(t, os.Chown(backups, 10001, 10001))
+	archive := filepath.Join(backups, "qinqin-backup-2026-12-15.tar.gz.age")
+	must(t, os.WriteFile(archive, nil, 0o600))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestArchivesOfAStartThatStayedRootAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=14", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_BACKUP_LOCAL_DIR="+backups)
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err := os.Lstat(archive)
+	must(t, err)
+	if owner(st) != 10001 {
+		t.Fatalf("the archive still belongs to %d", owner(st))
+	}
+}

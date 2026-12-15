@@ -76,6 +76,17 @@ func dropRoot(getenv func(string) string) error {
 	if err := parentsRoots(data); err != nil {
 		return fmt.Errorf("QINQIN_RUN_AS: the data directory %s cannot be checked safely (%v); move it, or set QINQIN_RUN_AS= to run as root", data, err)
 	}
+	// A data directory that does not exist yet (a QINQIN_DATA with no
+	// volume) is created for the new user: as that user the server could not
+	// create it below root's directories.
+	if _, err := os.Lstat(data); errors.Is(err, fs.ErrNotExist) && hasDropCaps() {
+		if err := os.Mkdir(data, 0o700); err == nil {
+			if err := os.Lchown(data, uid, gid); err != nil {
+				return fmt.Errorf("QINQIN_RUN_AS: give the new data directory %s to uid %d: %w", data, uid, err)
+			}
+			log.Printf("created the data directory %s for uid %d", data, uid)
+		}
+	}
 	handedBefore := false
 	if real, err := filepath.EvalSymlinks(data); err == nil {
 		if err := parentsRoots(real); err != nil {
@@ -334,10 +345,15 @@ func handOverAll(getenv func(string) string, data string, uid, gid int) string {
 			// data, and with it the data directory's path.
 			return fmt.Sprintf("%s holds the data directory; give the backup or agent directory a place of its own", dir)
 		}
-		if o, ok := ownerOf(dir); ok && o == uid {
-			continue // already this user's: nothing to change
-		}
 		if err := hostDir(dir); err != nil {
+			if o, ok := ownerOf(dir); ok && o == uid {
+				// Already this user's: nothing to change, but no archives
+				// either, reached through a path root does not control.
+				if dir == backupLocal {
+					backupLocal = ""
+				}
+				continue
+			}
 			return fmt.Sprintf("%s is not handed over (%v); name it by a path without links, or run chown %d:%d on it on the host", dir, err, uid, gid)
 		}
 	}
