@@ -4,7 +4,6 @@
 	"apps/web/src/lib/features/journal/EntryEditor.svelte": 895,
 	"apps/web/src/lib/widgets/edit/HomeWidgets.svelte": 1191,
 	"server/internal/announcements/announcements.go": 838,
-	"server/internal/api/oidc.go": 891,
 	"server/internal/backup/archive.go": 847,
 	"server/internal/backup/export.go": 819,
 	"server/internal/groups/groups.go": 824,

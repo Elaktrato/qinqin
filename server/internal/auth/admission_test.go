@@ -20,10 +20,22 @@ func TestAdmitByModeAndInvite(t *testing.T) {
 		t.Errorf("empty instance: %v, want ErrRegistrationClosed", err)
 	}
 
-	admin, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)
-	teacher, _ := auth.CreateUser(ctx, sqlDB, "teacher", "secret-pass-1", false)
-	res, _ := sqlDB.Exec(`INSERT INTO user_groups (name, name_norm, allow_new_accounts, created_at, updated_at) VALUES ('Class', 'class', 1, 't', 't')`)
-	gid, _ := res.LastInsertId()
+	admin, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	teacher, err := auth.CreateUser(ctx, sqlDB, "teacher", "secret-pass-1", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := sqlDB.Exec(`INSERT INTO user_groups (name, name_norm, allow_new_accounts, created_at, updated_at) VALUES ('Class', 'class', 1, 't', 't')`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gid, err := res.LastInsertId()
+	if err != nil {
+		t.Fatal(err)
+	}
 	if err := auth.ActivateMembership(ctx, sqlDB, gid, teacher.ID, auth.RoleGroupAdmin); err != nil {
 		t.Fatal(err)
 	}

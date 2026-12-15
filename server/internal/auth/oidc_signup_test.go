@@ -19,7 +19,10 @@ func TestOIDCSignUpAdmitByModeAndProvider(t *testing.T) {
 	if _, err := auth.OIDCSignUpAdmit(ctx, sqlDB, su); !errors.Is(err, auth.ErrOIDCNotLinked) {
 		t.Errorf("empty instance: %v, want ErrOIDCNotLinked", err)
 	}
-	admin, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)
+	admin, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if _, err := sqlDB.Exec(`UPDATE users SET email = 'taken@example.org', email_norm = 'taken@example.org', email_verified_at = 't' WHERE id = ?`, admin.ID); err != nil {
 		t.Fatal(err)
 	}
@@ -61,5 +64,37 @@ func TestOIDCUsernames(t *testing.T) {
 		if len(got) != 20 || got[0] != c.want || got[1] != c.want+"2" {
 			t.Errorf("OIDCUsernames(%q, %q) = %v", c.preferred, c.email, got)
 		}
+	}
+}
+
+// CreateOIDCSignUp keeps the email as the policy allows, takes the first
+// free username and spends the invite.
+func TestCreateOIDCSignUp(t *testing.T) {
+	ctx := context.Background()
+	ps := oidcStore(t)
+	prov := mkProvider(t, ps, "kc")
+	if _, err := auth.CreateUser(ctx, ps.DB, "carol", "secret-pass-1", false); err != nil {
+		t.Fatal(err)
+	}
+	su := auth.OIDCSignUp{ProviderID: prov.ID, Subject: "s1", Username: "Carol"}
+	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "required"}, su); !errors.Is(err, auth.ErrOIDCEmailRequired) {
+		t.Errorf("required policy without an email: %v", err)
+	}
+	su.Invite = "nope"
+	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "optional"}, su); !errors.Is(err, auth.ErrInviteInvalid) {
+		t.Errorf("bad invite: %v", err)
+	}
+	su.Invite, su.Email = "", "carol@example.org"
+	u, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "optional"}, su)
+	if err != nil || u.Username != "carol2" || u.Email == nil || *u.Email != "carol@example.org" {
+		t.Fatalf("CreateOIDCSignUp = %+v, %v; want carol2 with the email", u, err)
+	}
+	su.Subject = "s2"
+	if u, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "off"}, su); err != nil || u.Email != nil || u.Username != "carol3" {
+		t.Errorf("policy off = %+v, %v; want carol3 without an email", u, err)
+	}
+	su.Subject = "s1"
+	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, auth.Settings{EmailPolicy: "off"}, su); !errors.Is(err, auth.ErrOIDCSubjectTaken) {
+		t.Errorf("linked subject: %v", err)
 	}
 }
