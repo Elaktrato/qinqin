@@ -1,5 +1,5 @@
-// What the first page loads: the root layout's static import graph is in every first load, so it must not reach a
-// core feature's page, the drills, the feature widgets or a Settings screen. Those load with their own route (a
+// What the first page loads: the static import graph of the root layout, the client hooks and the error page is in
+// every first load, so it must not reach a core feature's page, the drills, the feature widgets or a Settings screen. Those load with their own route (a
 // feature page, Home, Stats, Sources) or on demand (`import()`: a Settings screen in the Settings route's load). The
 // walk follows static imports only; a dynamic `import()` starts a chunk of its own. With a build, the first load (what
 // index.html preloads) also stays under a budget.
@@ -76,8 +76,11 @@ const NOT_FIRST_LOAD: ((path: string) => boolean)[] = [
 	(p) => SETTINGS_COMPONENT.test(p) && !FRAME_COMPONENTS.has(p)
 ];
 
+/** The modules every first page loads: the root layout, the client hooks and the error page. */
+const FIRST_LOAD_ENTRIES = ['routes/+layout.svelte', 'routes/+layout.ts', 'hooks.client.ts', 'routes/+error.svelte'];
+
 function firstLoadFindings(files: SourceFile[]): string[] {
-	const reached = staticReach(files, ['routes/+layout.svelte', 'routes/+layout.ts']);
+	const reached = staticReach(files, FIRST_LOAD_ENTRIES);
 	return [...reached].filter((p) => NOT_FIRST_LOAD.some((matches) => matches(p))).sort();
 }
 
@@ -85,7 +88,7 @@ const tree = sources();
 const file = (path: string, text = ''): SourceFile => ({ path, text });
 
 describe('the first load', () => {
-	it('the root layout reaches no feature page, drill, feature widget, Settings screen or admin screen', () => {
+	it('the root layout, the client hooks and the error page reach no feature page, drill, feature widget, Settings screen or admin screen', () => {
 		expect(firstLoadFindings(tree)).toEqual([]);
 	});
 

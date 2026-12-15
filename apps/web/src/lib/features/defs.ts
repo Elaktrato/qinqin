@@ -1,6 +1,7 @@
 // What each core feature ships besides its page: its widgets and its credits (FeatureDef, ./index.ts), by feature
-// id. Apart from the registry, which the frame reads on every page: the widgets load with the screens that show
-// them (Home, Stats, the Home editor) and the credits with the Sources page, not with the first page.
+// id. Kept apart from the feature list (./index.ts), which the frame reads on every page: the widgets load with the
+// screens that show them (Home, Stats, the Home editor) and the credits with the Sources page, not with the first
+// page.
 
 import { flashcardsDef } from '#lib/features/flashcards/manifest.ts';
 import { readerDef } from '#lib/features/reader/manifest.ts';

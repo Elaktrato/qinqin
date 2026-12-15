@@ -279,8 +279,10 @@ the record before changing the structure it covers; an issue that changes a rule
 There are no plugins ([record 0006](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0006-core-features-instead-of-code-plugins.md)).
 A feature is core code with a switch: its id in `server/internal/features/features.go` (the only list the server
 checks; `feature_switches` has no list of ids since migration 055), `docs/contracts/features/switches.json` and
-`apps/web/src/lib/features/index.ts`;
-its data gets typed storage in its own package with a contract. Content is a data pack
+`apps/web/src/lib/features/index.ts`, and its `DEFS` entry (widgets, credits) in `apps/web/src/lib/features/defs.ts`.
+A feature with a page gets its route `apps/web/src/routes/<slug>/[...rest]/+page.svelte`, which imports the page
+and passes it to `FeaturePage` (`page={XPage}`), so the page loads with its route and not with the first page.
+Its data gets typed storage in its own package with a contract. Content is a data pack
 ([Data pack format](Data-pack-format)).
 
 Web code goes in the folder of its owner ([record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md),
