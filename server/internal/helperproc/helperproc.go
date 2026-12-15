@@ -46,7 +46,7 @@ var (
 
 // stallWait bounds the wait for the launcher's answer after a cancelled
 // run (a test shortens it).
-var stallWait = 5 * time.Second
+var stallWait = 30 * time.Second
 
 // SetStalled names what happens when the launcher stops answering (a
 // helper of its user may have stopped it, out of reach of its sweep): the

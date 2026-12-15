@@ -89,6 +89,9 @@ func (c cancelOnRead) Read([]byte) (int, error) {
 
 func TestCancelKillsTheTool(t *testing.T) {
 	withLauncher(t, map[string]string{"sh": "/bin/sh"})
+	// A healthy launcher answers once it killed the tool.
+	SetStalled(func() { t.Error("a healthy launcher was reported stalled") })
+	defer SetStalled(nil)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	err := Run(ctx, Cmd{Tool: "sh", Args: []string{"-c", "sleep 600 & wait"}, Stdin: cancelOnRead{cancel}})
