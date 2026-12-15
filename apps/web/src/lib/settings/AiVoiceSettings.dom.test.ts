@@ -43,8 +43,11 @@ const prov = (id: string, name: string, withSpeech: boolean): ProviderInfo => ({
 	...(withSpeech ? { speech } : {})
 });
 
-function status(keys: string[]): AiStatus {
+function status(keys: string[], server: AiStatus['server'] = null): AiStatus {
 	return {
+		source: server ? 'server' : 'own',
+		server,
+		budget: null,
 		secret: 'ok',
 		provider: '',
 		fake: false,
@@ -130,6 +133,26 @@ describe('AiVoiceSettings', () => {
 			(screen.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' }) as HTMLInputElement)
 				.disabled
 		).toBe(true);
+	});
+
+	it('offers the provider of the server key when it can speak (#342), and no own key without aiOwnKey', async () => {
+		ctx.session.permissions.set({ aiOwnKey: { allowed: false, reason: 'group' } });
+		m.getAiStatus.mockResolvedValue(
+			status(['gemini'], {
+				provider: 'openai',
+				name: 'OpenAI',
+				model: 'm',
+				vision: true,
+				structured: 'json_schema',
+				speech: true
+			})
+		);
+		const onChange = vi.fn(async () => undefined);
+		render(AiVoiceSettings, { props: { settings: {}, language: 'zh', onChange }, context: ctx.context });
+		const box = await screen.findByRole('checkbox', { name: 'Use an AI voice where there is no recording' });
+		await waitFor(() => expect((box as HTMLInputElement).disabled).toBe(false));
+		await fireEvent.click(box);
+		expect(onChange).toHaveBeenCalledWith({ aiVoice: { enabled: true, provider: 'openai' } });
 	});
 
 	it('clears the AI audio and says so', async () => {

@@ -63,7 +63,10 @@
 	onMount(async () => {
 		try {
 			const [list, st] = await Promise.all([getAiProviders(), getAiStatus()]);
-			const keyed = new Set(st.keys.filter((k) => k.state === 'ok').map((k) => k.provider));
+			// #342: the server's key speaks too when its provider can; own keys only with aiOwnKey.
+			const own = session.permissions.can('aiOwnKey') ? st.keys.filter((k) => k.state === 'ok') : [];
+			const keyed = new Set(own.map((k) => k.provider));
+			if (st.server?.speech) keyed.add(st.server.provider);
 			// #319: the caller's groups do not allow AI: no provider can speak.
 			denied = st.reason === 'permission_denied';
 			providers = denied ? [] : list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));

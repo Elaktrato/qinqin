@@ -1,5 +1,7 @@
 {
 	"journal.ai.badRequest": "The provider refused the request.",
+	"journal.ai.budgetPerson": "You have used your AI budget for this month. It starts again on {date}.",
+	"journal.ai.budgetTotal": "This server's AI budget is used up for this month. It starts again on {date}.",
 	"journal.ai.busy": "The provider is busy. Try again in a moment.",
 	"journal.ai.busyWait": "The provider is busy. Try again in {wait}.",
 	"journal.ai.draftExpired": "This photo draft expired. Choose the photo again.",

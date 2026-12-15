@@ -24,6 +24,7 @@
 	"apiError.badRequest": "The request was not understood. Reload the page and try again.",
 	"apiError.bookExists": "This book is already in your library.",
 	"apiError.bookmarkLimit": "This book has the maximum number of bookmarks.",
+	"apiError.budgetExhausted": "The AI budget for this month is used up. It starts again next month.",
 	"apiError.busy": "The server is busy. Try again in a moment.",
 	"apiError.challengeExpired": "This code has expired or was tried too often. Ask for a new one.",
 	"apiError.challengeLimit": "This group already has 20 challenges that have not ended. Delete one first.",

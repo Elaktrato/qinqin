@@ -109,6 +109,7 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	ai_endpoint_created: 'admin.audit.action.aiEndpointCreated',
 	ai_endpoint_changed: 'admin.audit.action.aiEndpointChanged',
 	ai_endpoint_removed: 'admin.audit.action.aiEndpointRemoved',
+	ai_budget_changed: 'admin.audit.action.aiBudgetChanged',
 	group_book_removed: 'admin.audit.action.groupBookRemoved',
 	group_dictionary_added: 'admin.audit.action.groupDictionaryAdded',
 	group_dictionary_removed: 'admin.audit.action.groupDictionaryRemoved',

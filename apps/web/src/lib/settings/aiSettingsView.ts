@@ -3,6 +3,17 @@
 import type { AiStatus, ModelInfo, ProviderInfo, ProvidersResponse, Structured } from '#lib/api/ai.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
+import {
+	BUDGET_KEYS,
+	budgetNotice,
+	meterLevel,
+	meterShare,
+	meterText,
+	resetsText,
+	type BudgetKey,
+	type BudgetNotice,
+	type MeterLevel
+} from '#lib/admin/aiBudgetView.ts';
 
 export interface ProviderRow {
 	id: string;
@@ -21,9 +32,31 @@ export interface ProviderRow {
 	stateText: string | null;
 }
 
+/** One budget meter of the server's key. */
+export interface ServerMeter {
+	key: BudgetKey;
+	text: string;
+	level: MeterLevel;
+	/** 0..1, 0 without a limit. */
+	share: number;
+}
+
+/** The AI the administrator provides (#342), when AI calls use it. */
+export interface ServerPanel {
+	name: string;
+	model: string;
+	vision: boolean;
+	/** The meters that have a limit, or every meter when none has (the use so far). */
+	meters: ServerMeter[];
+	resets: string;
+	notice: BudgetNotice | null;
+	privacy: string;
+}
+
 export interface AiSettingsView {
 	banner: string | null;
 	canAddKey: boolean;
+	server: ServerPanel | null;
 	rows: ProviderRow[];
 	addable: { builtin: ProviderInfo[]; custom: ProviderInfo[] };
 	usageLine: string;
@@ -38,6 +71,8 @@ const BANNERS: Record<string, MessageKey> = {
 	no_provider: 'settings.ai.banner.noProvider',
 	no_selection: 'settings.ai.banner.noSelection',
 	provider_disabled: 'settings.ai.banner.providerDisabled',
+	// #342: the server's AI budget is used up (the person's or everyone's).
+	budget_exhausted: 'settings.ai.banner.budgetExhausted',
 	// #319: the caller's groups do not allow AI with their own key.
 	permission_denied: 'groups.permissions.off.aiOwnKey'
 };
@@ -78,10 +113,41 @@ export function aiBanner(status: AiStatus): string | null {
 	return Object.hasOwn(BANNERS, status.reason) ? t(BANNERS[status.reason]) : null;
 }
 
-export function aiSettingsView(status: AiStatus, providers: ProvidersResponse): AiSettingsView {
+/** The server panel of a status whose AI calls use the administrator's key; null otherwise. */
+export function serverPanel(status: AiStatus): ServerPanel | null {
+	const server = status.server;
+	if (status.source !== 'server' || server === null) return null;
+	const budget = status.budget;
+	const all: ServerMeter[] = budget
+		? BUDGET_KEYS.map((key) => ({
+				key,
+				text: meterText(key, budget[key]),
+				level: meterLevel(budget[key]),
+				share: meterShare(budget[key])
+			}))
+		: [];
+	const limited = all.filter((m) => m.level !== 'none');
+	return {
+		name: server.name,
+		model: server.model,
+		vision: server.vision,
+		meters: limited.length > 0 ? limited : all,
+		resets: budget ? resetsText(budget) : '',
+		notice: budget ? budgetNotice(budget) : null,
+		privacy: t('settings.ai.server.privacy', { name: server.name })
+	};
+}
+
+/**
+ * The Settings → AI tab. `ownKeyAllowed` is the caller's aiOwnKey permission (#319): without it no key of their own
+ * can be added, also while the server's key serves them (#342).
+ */
+export function aiSettingsView(status: AiStatus, providers: ProvidersResponse, ownKeyAllowed = true): AiSettingsView {
 	const byId = new Map(providers.providers.map((p) => [p.id, p]));
 	const disabled = new Set(status.disabledProviders ?? []);
-	const activeId = status.active?.provider ?? null;
+	// With the server's key, active names the server's provider, not a key of the person's.
+	const activeId = status.source === 'server' ? null : (status.active?.provider ?? null);
+	const server = serverPanel(status);
 
 	const rows: ProviderRow[] = status.keys.map((k) => {
 		const p = byId.get(k.provider);
@@ -118,8 +184,10 @@ export function aiSettingsView(status: AiStatus, providers: ProvidersResponse): 
 	const free = providers.providers.filter((p) => !configured.has(p.id));
 	const { callsLastHour, limitPerHour, inputTokens, outputTokens } = status.usage;
 	return {
-		banner: aiBanner(status),
-		canAddKey: !NO_KEY_STORE.has(status.reason),
+		// The server panel words a used-up budget itself.
+		banner: server ? null : aiBanner(status),
+		canAddKey: ownKeyAllowed && !NO_KEY_STORE.has(status.reason),
+		server,
 		rows,
 		addable: { builtin: free.filter((p) => !p.custom), custom: free.filter((p) => p.custom) },
 		usageLine: t('settings.ai.usage', {

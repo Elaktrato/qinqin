@@ -1,5 +1,7 @@
 {
+	"admin.aiServer.budget.key.tokens": "Tokens are the units AI providers count text in; usually kept as the English word.",
 	"admin.audit.action.aiAudioCleared": "Audit log; follows the admin's name; the target account follows.",
+	"admin.audit.action.aiBudgetChanged": "Audit log; follows the admin's name. A monthly limit of AI calls or tokens on the server's shared AI key; a target account follows when it is one person's.",
 	"admin.audit.action.aiEndpointChanged": "Audit log; follows the admin's name. The changed settings follow as a field list.",
 	"admin.audit.action.aiEndpointCreated": "Audit log; follows the admin's name. An AI service address the admin set up for everyone.",
 	"admin.audit.action.aiEndpointRemoved": "Audit log; follows the admin's name. An endpoint is an AI service address the admin set up for everyone.",

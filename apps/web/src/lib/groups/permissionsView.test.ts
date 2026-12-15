@@ -11,6 +11,7 @@ describe('permission views', () => {
 		expect(rows.map((r) => r.key)).toEqual([
 			'uploadTexts',
 			'aiOwnKey',
+			'aiServerKey',
 			'changeLanguage',
 			'changeTheme',
 			'importDictionaries',

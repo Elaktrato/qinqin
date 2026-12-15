@@ -179,6 +179,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	image_too_large: 'apiError.imageTooLarge',
 	too_many_photos: 'apiError.tooManyPhotos',
 	quota_exceeded: 'apiError.quotaExceeded',
+	budget_exhausted: 'apiError.budgetExhausted',
 	conversation_full: 'apiError.conversationFull',
 	conversation_limit: 'apiError.conversationLimit',
 	thread_full: 'apiError.threadFull',

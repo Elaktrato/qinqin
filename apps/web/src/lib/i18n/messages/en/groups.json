@@ -261,6 +261,8 @@
 	"groups.permissions.heading": "Permissions",
 	"groups.permissions.key.aiOwnKey.hint": "Save your own AI key and use it for journal reviews, conversations, example sentences, translations and AI voices.",
 	"groups.permissions.key.aiOwnKey.label": "AI features with your own key",
+	"groups.permissions.key.aiServerKey.hint": "Use the AI key the administrator stored for the server, within a monthly budget, for journal reviews, conversations, example sentences, translations and AI voices. Off unless a group or the defaults allow it.",
+	"groups.permissions.key.aiServerKey.label": "AI from the server",
 	"groups.permissions.key.changeLanguage.hint": "Choose the language of the app's menus and buttons, for the account or a workspace.",
 	"groups.permissions.key.changeLanguage.label": "Change the interface language",
 	"groups.permissions.key.changeTheme.hint": "Choose light or dark mode, the themes and the accent colour. Reading and accessibility settings always stay free.",

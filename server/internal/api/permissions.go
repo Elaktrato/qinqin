@@ -154,19 +154,6 @@ func (s *server) requirePermission(w http.ResponseWriter, r *http.Request, u *mo
 	return true
 }
 
-// permissionError is permitted for a call chain: an *errPermissionDenied
-// when u may not use k.
-func (s *server) permissionError(ctx context.Context, userID int64, k permissions.Key) error {
-	d, err := permissions.AllowedUser(ctx, s.db, userID, k)
-	if err != nil {
-		return err
-	}
-	if !d.Allowed {
-		return &errPermissionDenied{key: k}
-	}
-	return nil
-}
-
 // gatePermission wraps a wholly gated route: a caller with a full session
 // (or an access token) who may not use k gets 403 permission_denied before
 // the handler runs. Anonymous and restricted callers go on to the

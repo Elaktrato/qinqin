@@ -275,6 +275,7 @@ alone. Exactly these actions need it:
 | `DELETE /api/admin/shared-decks/{id}` | always (#367); logged `shared_deck_removed`, also for one's own deck |
 | `POST /api/admin/reports/{id}/actions` | `action: "suspend"` (#367), the proof beside `action` |
 | `DELETE /api/ai/custom-providers/{id}` | always (#367); logged `ai_endpoint_removed` (`provider`: the endpoint's id) |
+| `PUT /api/admin/ai/server`, `DELETE /api/admin/ai/server` | always (#342, contract 182); the proof beside `provider`, `key` and `model`; logged `settings_changed` (`field: "aiServerKey"`, `to`, `provider`) |
 
 Changes that need no proof are audited too (#583): installing a pack (`pack_installed`, `kind` and `packId`, from an
 upload, a staged upload or a fetched catalogue pack, for the administrator who confirmed it), a new data-only language
@@ -282,7 +283,7 @@ upload, a staged upload or a fetched catalogue pack, for the administrator who c
 `ai_endpoint_changed` with the changed members in `field`; `provider` is the endpoint's id, never its name or URL), the
 speech switch (`settings_changed`, `field: "speech"`, `enabled`), a group admin removing a shared book from the group
 (`group_book_removed`, the book's owner as the target, `groupId`, `bookId`) and adding or removing a group dictionary
-(`group_dictionary_added`, `group_dictionary_removed`, `groupId`, `packId`, which for a Yomitan file is made from its title). `server/internal/api/audit_sweep_test.go`
+(`group_dictionary_added`, `group_dictionary_removed`, `groupId`, `packId`, which for a Yomitan file is made from its title), and an AI budget (#342, `ai_budget_changed`, `scope`, `groupId` or the person as the target, `calls`, `tokens`). `server/internal/api/audit_sweep_test.go`
 holds every write route declared admin or group-admin in the route table to a row, or to a reason it needs none (a
 group admin's power inside a plain user route, such as removing a member's challenge, is not swept).
 
