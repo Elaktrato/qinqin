@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -74,15 +75,15 @@ func TestReviewUploadChecksLemmaRules(t *testing.T) {
 	if err != nil || rv.Themes != nil || rv.Replaces != nil {
 		t.Fatalf("review = %+v, %v", rv, err)
 	}
+	broken := buildPack(t, "lemma-rules", "es-broken", "Broken rules", "CC0-1.0", "rules-json", map[string]string{"rules.json": `{"format": 2}`})
+	if _, err := packs.ReviewUpload(ctx, sqlDB, broken); !errors.Is(err, pack.ErrInvalidPack) || strings.Contains(err.Error(), "already has") {
+		t.Errorf("broken table = %v, want an invalid table", err)
+	}
 	if _, err := packs.Import(ctx, sqlDB, first); err != nil {
 		t.Fatal(err)
 	}
 	other := buildPack(t, "lemma-rules", "es-other", "Other rules", "CC0-1.0", "rules-json", map[string]string{"rules.json": xaRules})
 	if _, err := packs.ReviewUpload(ctx, sqlDB, other); !errors.Is(err, pack.ErrInvalidPack) {
 		t.Errorf("second pack for the language = %v, want an invalid pack", err)
-	}
-	broken := buildPack(t, "lemma-rules", "es-broken", "Broken rules", "CC0-1.0", "rules-json", map[string]string{"rules.json": `{"format": 2}`})
-	if _, err := packs.ReviewUpload(ctx, sqlDB, broken); !errors.Is(err, pack.ErrInvalidPack) {
-		t.Errorf("broken table = %v, want an invalid pack", err)
 	}
 }
