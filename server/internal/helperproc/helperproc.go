@@ -248,26 +248,34 @@ func runThrough(ctx context.Context, sock *os.File, c Cmd) error {
 // launcher that stopped reading).
 const sendWait = 5 * time.Second
 
-// send writes one request to the launcher, giving up at ctx's end or after
-// sendWait; sock may be blocking (a test's) or non-blocking (pollable).
+// send writes one request to the launcher, giving up when ctx ends or after
+// sendWait. It polls the descriptor itself (no deadline on the shared file,
+// which another run's send would move).
 func send(ctx context.Context, sock *os.File, msg, rights []byte) error {
 	deadline := time.Now().Add(sendWait)
-	if d, ok := ctx.Deadline(); ok && d.Before(deadline) {
-		deadline = d
-	}
-	if err := sock.SetWriteDeadline(deadline); err != nil {
-		// Not pollable: a plain send.
-		return unix.Sendmsg(int(sock.Fd()), msg, rights, nil, 0)
-	}
-	defer func() { _ = sock.SetWriteDeadline(time.Time{}) }()
 	raw, err := sock.SyscallConn()
 	if err != nil {
 		return err
 	}
 	var sendErr error
-	err = raw.Write(func(fd uintptr) bool {
-		sendErr = unix.Sendmsg(int(fd), msg, rights, nil, unix.MSG_DONTWAIT)
-		return !errors.Is(sendErr, unix.EAGAIN)
+	err = raw.Control(func(fd uintptr) {
+		for {
+			sendErr = unix.Sendmsg(int(fd), msg, rights, nil, unix.MSG_DONTWAIT)
+			if !errors.Is(sendErr, unix.EAGAIN) && !errors.Is(sendErr, unix.EINTR) {
+				return
+			}
+			if ctx.Err() != nil {
+				sendErr = ctx.Err()
+				return
+			}
+			left := time.Until(deadline)
+			if left <= 0 {
+				sendErr = errors.New("the launcher takes no requests")
+				return
+			}
+			wait := min(left, 100*time.Millisecond)
+			_, _ = unix.Poll([]unix.PollFd{{Fd: int32(fd), Events: unix.POLLOUT}}, int(wait.Milliseconds())+1)
+		}
 	})
 	if err != nil {
 		return err

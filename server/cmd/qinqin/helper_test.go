@@ -177,3 +177,29 @@ func TestHelperLauncherRefusesRoot(t *testing.T) {
 		t.Fatal("the launcher ran as root")
 	}
 }
+
+// TestAccessibleByFollowsLinksAsRoot: a binary reached through a link into a
+// directory the helper user cannot enter is not usable by it.
+func TestAccessibleByFollowsLinksAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base, err := os.MkdirTemp("", "qinqin-access-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(base) })
+	must(t, os.Chmod(base, 0o755))
+	private := filepath.Join(base, "data")
+	must(t, os.Mkdir(private, 0o700))
+	must(t, os.Chown(private, 10001, 10001))
+	bin := filepath.Join(private, "tesseract")
+	must(t, os.WriteFile(bin, nil, 0o711))
+	link := filepath.Join(base, "tesseract")
+	must(t, os.Symlink(bin, link))
+	if accessibleBy(link, 10002, 10002, 0o1) {
+		t.Fatal("a link into the server's directory counted as usable")
+	}
+	must(t, os.Chmod(private, 0o711))
+	if !accessibleBy(link, 10002, 10002, 0o1) {
+		t.Fatal("a binary the helper user can run counted as unusable")
+	}
+}
