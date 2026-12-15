@@ -345,7 +345,7 @@ func (s *authAPI) handleLogin(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		l.pair.Abort(pair)
 		refund()
-		writeError(w, http.StatusInternalServerError, "internal", "Internal error.")
+		writeInternal(w, r, err)
 	default:
 		l.pair.Succeed(pair, s.now())
 		refund()

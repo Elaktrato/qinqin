@@ -66,10 +66,24 @@ func TestLogsNeverHoldSecrets(t *testing.T) {
 	r = doJSON(t, "POST", e.ts.URL, "/api/admin/invites", e.owner, map[string]any{"maxUses": 1, "expiresInDays": 1})
 	keep(linkSecret(t, r.Body)...)
 
+	// A sign-in that fails inside the server: the typed login name (which
+	// may be a mistyped password) stays out of the logged cause.
+	if err := e.db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	keep("canary-login-name-31")
+	if r := doJSON(t, "POST", e.ts.URL, "/api/auth/login", "", map[string]any{"username": "canary-login-name-31",
+		"password": "wrong-canary-password-77"}); r.StatusCode != 500 {
+		t.Fatalf("login on a closed database: status %d, want 500", r.StatusCode)
+	}
+
 	if len(secrets) < 15 {
 		t.Fatalf("only %d canaries were collected; a step of the test failed", len(secrets))
 	}
 	logged := buf.String()
+	if !strings.Contains(logged, `api: internal error on POST "POST /api/auth/login"`) {
+		t.Fatalf("the failed sign-in was not logged, so the test checks nothing there:\n%s", logged)
+	}
 	if !strings.Contains(logged, "mail: test failed") {
 		t.Fatalf("the mail failure was not logged, so the test checks nothing there:\n%s", logged)
 	}
