@@ -226,14 +226,20 @@ func (r *recorded) ReadFrom(src io.Reader) (int64, error) {
 	return io.Copy(struct{ io.Writer }{r.ResponseWriter}, src)
 }
 
-// Flush sends the headers and what is buffered: the answer has started,
-// also when the flush fails (the headers may be out already); only a writer
-// that cannot flush has sent nothing.
-func (r *recorded) Flush() {
-	if err := http.NewResponseController(r.ResponseWriter).Flush(); !errors.Is(err, http.ErrNotSupported) {
+// FlushError sends the headers and what is buffered and returns the flush's
+// error, so a http.ResponseController over recorded reports a failed flush.
+// The answer has started also when the flush fails (the headers may be out
+// already); only a writer that cannot flush has sent nothing.
+func (r *recorded) FlushError() error {
+	err := http.NewResponseController(r.ResponseWriter).Flush()
+	if !errors.Is(err, http.ErrNotSupported) {
 		r.wrote = true
 	}
+	return err
 }
+
+// Flush is FlushError for an http.Flusher, which has no error to return.
+func (r *recorded) Flush() { _ = r.FlushError() }
 
 func (r *recorded) Unwrap() http.ResponseWriter { return r.ResponseWriter }
 

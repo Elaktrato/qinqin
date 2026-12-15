@@ -177,6 +177,21 @@ func TestFlushMarksTheAnswerStarted(t *testing.T) {
 	}
 }
 
+// recorded hands the flush's error to a ResponseController over it.
+func TestRecordedFlushErrorReturnsTheFlushError(t *testing.T) {
+	rw := &recorded{ResponseWriter: &failingFlush{httptest.NewRecorder()}}
+	if err := http.NewResponseController(rw).Flush(); err == nil || err.Error() != "connection gone" {
+		t.Errorf("Flush through a ResponseController = %v, want the underlying error", err)
+	}
+	if !rw.wrote {
+		t.Error("a failed flush must count as having written")
+	}
+	rw = &recorded{ResponseWriter: struct{ http.ResponseWriter }{httptest.NewRecorder()}}
+	if err := rw.FlushError(); !errors.Is(err, http.ErrNotSupported) || rw.wrote {
+		t.Errorf("unsupported flush: err %v, wrote %v; want ErrNotSupported and false", err, rw.wrote)
+	}
+}
+
 type failingFlush struct{ http.ResponseWriter }
 
 func (f *failingFlush) FlushError() error { return errors.New("connection gone") }
