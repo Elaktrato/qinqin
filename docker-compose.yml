@@ -42,9 +42,9 @@
 #                    unreliable in Portainer) or an absolute path such as
 #                    /srv/qinqin/data. The container gives it to its own
 #                    user (uid 10001) at the first start. A directory another
-#                    non-root user owns is used as that user: chown -R what
-#                    an older root server wrote in it (to that user or to
-#                    10001:10001) before the first start.
+#                    non-root user owns is used as that user: before the
+#                    first start, chown -R the directory, with what an older
+#                    root server wrote in it, to that user or to 10001:10001.
 #   QINQIN_SECRET_PREVIOUS  only while rotating: the OLD secret, for one restart
 #                    or `qinqin secret rotate` (docs/wiki/Admin-secrets.md).
 #   QINQIN_TOKEN_DAYS       default lifetime of a personal access token (90).

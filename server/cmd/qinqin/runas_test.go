@@ -716,30 +716,54 @@ func TestRootDatabaseAfterTheHandOverAsRoot(t *testing.T) {
 	if os.Getuid() != 0 {
 		t.Skip("needs root")
 	}
-	data := filepath.Join(t.TempDir(), "data")
-	must(t, os.MkdirAll(data, 0o700))
-	must(t, os.Chown(data, 10001, 10001))
-	db := filepath.Join(data, "qinqin.db")
-	must(t, os.WriteFile(db, nil, 0o600))
-	run := func() (string, error) {
-		cmd := exec.Command(os.Args[0], "-test.run=^TestRootDatabaseAfterTheHandOverAsRoot$")
-		cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=15", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
-		out, err := cmd.Output()
-		return string(out), err
-	}
-	out, err := run()
-	if err == nil || !strings.Contains(out, "qinqin.db in it belongs to uid 0") || !strings.Contains(out, "chown -R 10001:10001") {
-		t.Fatalf("%v: %s", err, out)
-	}
-	st, err := os.Lstat(db)
-	must(t, err)
-	if owner(st) != 0 {
-		t.Fatal("the start handed the database over itself")
-	}
-	// Given back, the next start drops as before.
-	must(t, os.Chown(db, 10001, 10001))
-	if out, err := run(); err != nil || out != "uid=10001" {
-		t.Fatalf("%v: %s", err, out)
+	for _, c := range []struct {
+		name, rootFile string
+		viaLink        bool
+	}{
+		{"the database", "qinqin.db", false},
+		{"its write-ahead log", "qinqin.db-wal", false},
+		{"its shared memory", "qinqin.db-shm", false},
+		{"QINQIN_DATA through a link", "qinqin.db", true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			base := t.TempDir()
+			must(t, os.Chmod(base, 0o755))
+			data := filepath.Join(base, "data")
+			must(t, os.MkdirAll(data, 0o700))
+			must(t, os.Chown(data, 10001, 10001))
+			for _, name := range []string{"qinqin.db", "qinqin.db-wal", "qinqin.db-shm"} {
+				must(t, os.WriteFile(filepath.Join(data, name), nil, 0o600))
+				if name != c.rootFile {
+					must(t, os.Chown(filepath.Join(data, name), 10001, 10001))
+				}
+			}
+			env := data
+			if c.viaLink {
+				env = filepath.Join(base, "link")
+				must(t, os.Symlink(data, env))
+			}
+			run := func() (string, error) {
+				cmd := exec.Command(os.Args[0], "-test.run=^TestRootDatabaseAfterTheHandOverAsRoot$")
+				cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=15", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+env)
+				out, err := cmd.Output()
+				return string(out), err
+			}
+			out, err := run()
+			if err == nil || !strings.Contains(out, c.rootFile+" in it belongs to uid 0") || !strings.Contains(out, "chown -R 10001:10001") {
+				t.Fatalf("%v: %s", err, out)
+			}
+			root := filepath.Join(data, c.rootFile)
+			st, err := os.Lstat(root)
+			must(t, err)
+			if owner(st) != 0 {
+				t.Fatal("the start handed the file over itself")
+			}
+			// Given back, the next start drops as before.
+			must(t, os.Chown(root, 10001, 10001))
+			if out, err := run(); err != nil || out != "uid=10001" {
+				t.Fatalf("%v: %s", err, out)
+			}
+		})
 	}
 }
 

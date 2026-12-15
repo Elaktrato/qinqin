@@ -224,8 +224,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   (a `docker compose exec` beside a server still on uid 0 stays on uid 0 too: restart the container to hand over).
   Once uid 10001 owns the data directory (a fresh volume starts that way), no root start walks it again (a file
   created as root later needs a `chown` by hand, and while the database is one, as after a backup restored as root or
-  an older image run on it, the server refuses to start and names the `chown`); a root-owned backup or agent directory outside `/data` that you add
-  later is still given to that user, the directory itself (old `qinqin-backup-*` archives in it stay root's; the log
+  an older image run on it, the server refuses to start and names the `chown`); a root-owned backup or agent
+  directory outside `/data` that you add later is still given to that user, the directory itself (old `qinqin-backup-*` archives in it stay root's; the log
   counts them and names the `chown` that makes them readable for a restore). Mount the host agent's share outside `/data`, as its
   README does. Every start then drops to that user, because root working in a directory that user controls could be
   steered by it. On the host, a bind-mounted data
