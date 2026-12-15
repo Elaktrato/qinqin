@@ -135,6 +135,7 @@ func TestBackupNeverMigrates(t *testing.T) {
 // no off-site tables) instead of failing the backup.
 func TestBackupOfADatabaseBeforeTheOffsiteMigrations(t *testing.T) {
 	dir, closeDB := dataDirWithBooks(t)
+	// reopen: dataDirWithBooks wrote it
 	sqlDB, _ := db.Open(filepath.Join(dir, "qinqin.db"))
 	for _, q := range []string{`INSERT INTO offsite_backup_settings (id, enabled, target, updated_at) VALUES (1, 1, 'local', 't')`,
 		`ALTER TABLE offsite_backup_settings DROP COLUMN paused_by_restore`,
@@ -166,7 +167,7 @@ func TestBackupOfADatabaseBeforeTheOffsiteMigrations(t *testing.T) {
 		t.Errorf("before 127: the copy's schedule is %d (%v), want off", enabled, err)
 	}
 	cp.Close()
-	sqlDB, _ = db.Open(filepath.Join(dir, "qinqin.db"))
+	sqlDB, _ = db.Open(filepath.Join(dir, "qinqin.db")) // reopen
 	for _, q := range []string{`DROP TABLE offsite_backup_runs`, `DROP TABLE offsite_backup_settings`} {
 		if _, err := sqlDB.Exec(q); err != nil {
 			t.Fatal(err)
