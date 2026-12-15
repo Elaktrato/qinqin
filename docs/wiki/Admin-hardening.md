@@ -215,7 +215,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a directory named
   through a link or below a directory root does not own; the log says which `chown` moves it. The hand-over
   runs only while root owns the data directory (the first start): such a case, an unreadable secret or a hand-over
-  that failed halfway keeps the server on uid 0 so that the install keeps working, and the next start tries again.
+  that failed halfway keeps the server on uid 0 so that the install keeps working, and the next start tries again
+  (a `docker compose exec` beside a server still on uid 0 stays on uid 0 too: restart the container to hand over).
   Once uid 10001 owns the data directory (a fresh volume starts that way), no root start walks it again (a file
   created as root later needs a `chown` by hand); a root-owned backup or agent directory outside `/data` that you add
   later is still given to that user, the directory itself. Mount the host agent's share outside `/data`, as its

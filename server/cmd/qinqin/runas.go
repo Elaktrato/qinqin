@@ -89,6 +89,7 @@ func dropRoot(getenv func(string) string) error {
 			return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory but the container has no CAP_SETUID, CAP_SETGID or CAP_CHOWN (cap_drop) to switch to it; keep those three, or start it with user: \"%d:%d\"", uid, uid, gid)
 		}
 		log.Printf("QINQIN_RUN_AS: the container has no CAP_CHOWN, CAP_SETUID or CAP_SETGID (cap_drop), so the server stays on uid 0 without them; keep those three, or start it with user: \"%d:%d\" on a volume that user owns", uid, gid)
+		holdShared(data)
 		return nil
 	}
 	// The hand-over runs only while root owns the data directory, which
@@ -99,21 +100,29 @@ func dropRoot(getenv func(string) string) error {
 		// Two root starts at once (a restart and a cron `docker exec`):
 		// the second waits for the first and then sees its result, so no
 		// walk runs once the new user may already be running.
-		unlock, owned, err := lockData(data, uid)
-		if err != nil {
+		f, owned, busy, err := lockData(data, uid)
+		switch {
+		case err != nil:
 			log.Printf("QINQIN_RUN_AS: cannot lock %s (%v), so the server stays on uid 0", data, err)
+			holdShared(data)
 			return nil
-		}
-		handedBefore = owned
-		if !handedBefore {
+		case owned:
+			f.Close()
+			handedBefore = true
+		case busy:
+			log.Printf("QINQIN_RUN_AS: another process uses %s as root, so this one stays on uid 0 too; restart the container to hand it over", data)
+			stayRoot(f)
+			return nil
+		default:
 			why := handOverAll(getenv, data, uid, gid)
-			unlock()
 			if why != "" {
 				log.Printf("QINQIN_RUN_AS: %s, so the server stays on uid 0", why)
+				stayRoot(f)
 				return nil
 			}
-		} else {
-			unlock()
+			if f != nil {
+				f.Close()
+			}
 		}
 	}
 	if handedBefore {
@@ -143,30 +152,61 @@ func dropRoot(getenv func(string) string) error {
 	return nil
 }
 
-// lockData takes an exclusive lock on the data directory and reports whether
-// uid owns it by then. A missing directory needs no lock.
-func lockData(data string, uid int) (unlock func(), owned bool, err error) {
-	f, err := os.Open(data)
+// rootHold keeps the data directory open with a shared lock for the life of
+// a process that stays on uid 0, so that no other root start (a cron `docker
+// exec`) hands the directory over while this one still writes to it as root.
+var rootHold *os.File
+
+// stayRoot keeps f (the data directory, locked) as the process's shared lock.
+func stayRoot(f *os.File) {
+	if f == nil {
+		return
+	}
+	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_SH); err != nil {
+		f.Close()
+		return
+	}
+	rootHold = f
+}
+
+// holdShared opens the data directory with a shared lock for a process that
+// stays on uid 0 before any hand-over was tried.
+func holdShared(data string) {
+	if f, err := os.Open(data); err == nil {
+		stayRoot(f)
+	}
+}
+
+// lockData opens the data directory and takes an exclusive lock without
+// waiting. When another root process holds it (a root server that stayed on
+// uid 0, or another start handing over), it waits for a shared lock instead
+// and reports busy. owned reports whether uid owns the directory by then. A
+// missing directory needs no lock (f is nil).
+func lockData(data string, uid int) (f *os.File, owned, busy bool, err error) {
+	f, err = os.Open(data)
 	if errors.Is(err, fs.ErrNotExist) {
-		return func() {}, false, nil
+		return nil, false, false, nil
 	}
 	if err != nil {
-		return nil, false, err
+		return nil, false, false, err
 	}
-	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX); err != nil {
-		f.Close()
-		return nil, false, err
-	}
-	unlock = func() {
-		_ = syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
-		f.Close()
+	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		if !errors.Is(err, syscall.EWOULDBLOCK) {
+			f.Close()
+			return nil, false, false, err
+		}
+		busy = true
+		if err := syscall.Flock(int(f.Fd()), syscall.LOCK_SH); err != nil {
+			f.Close()
+			return nil, false, false, err
+		}
 	}
 	st, err := f.Stat()
 	if err != nil {
-		unlock()
-		return nil, false, err
+		f.Close()
+		return nil, false, false, err
 	}
-	return unlock, owner(st) == uid, nil
+	return f, owner(st) == uid, busy, nil
 }
 
 // handOverHostDirsOnly gives a root-owned backup or agent directory outside

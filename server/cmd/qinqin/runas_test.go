@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 )
 
@@ -701,5 +702,49 @@ func TestHostDirAddedAfterTheHandOverAsRoot(t *testing.T) {
 		if owner(st) != want {
 			t.Errorf("%s belongs to %d, want %d", p, owner(st), want)
 		}
+	}
+}
+
+// TestRootServerHoldsTheDataAsRoot: while a process that stayed on uid 0
+// holds the data directory (a shared lock), another root start does not hand
+// it over; once that process is gone, the next one does.
+func TestRootServerHoldsTheDataAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "11" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	data := filepath.Join(t.TempDir(), "data")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.WriteFile(filepath.Join(data, "qinqin.db"), nil, 0o600))
+	held, err := os.Open(data)
+	must(t, err)
+	must(t, syscall.Flock(int(held.Fd()), syscall.LOCK_SH))
+	run := func() string {
+		cmd := exec.Command(os.Args[0], "-test.run=^TestRootServerHoldsTheDataAsRoot$")
+		cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=11", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
+		out, err := cmd.Output()
+		if err != nil {
+			t.Fatalf("%v: %s", err, out)
+		}
+		return string(out)
+	}
+	if got := run(); got != "uid=0" {
+		t.Fatalf("with a root server holding the data: %s", got)
+	}
+	st, err := os.Lstat(filepath.Join(data, "qinqin.db"))
+	must(t, err)
+	if owner(st) != 0 {
+		t.Fatal("handed over under a running root server")
+	}
+	held.Close()
+	if got := run(); got != "uid=10001" {
+		t.Fatalf("after the root server ended: %s", got)
 	}
 }
