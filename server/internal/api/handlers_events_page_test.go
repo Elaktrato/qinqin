@@ -260,9 +260,13 @@ func TestLegacyEventStreamFailsBeforeFirstByte(t *testing.T) {
 // pattern and the error, never the path; the answer keeps the fixed body.
 func TestInternalErrorIsLoggedWithRoute(t *testing.T) {
 	ts, alice := legacyStreamServer(t, 0)
+	logMu.Lock()
 	var logs bytes.Buffer
 	log.SetOutput(&logs)
-	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	t.Cleanup(func() {
+		log.SetOutput(os.Stderr)
+		logMu.Unlock()
+	})
 	st, _, body := get(t, ts.URL, "/api/events?since=2026-01-01T00:00:00Z", alice)
 	if st != http.StatusInternalServerError {
 		t.Fatalf("status %d %s, want 500", st, body)

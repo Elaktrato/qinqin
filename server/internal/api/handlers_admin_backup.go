@@ -121,12 +121,12 @@ func (s *adminAPI) handleAdminBackupDownload(w http.ResponseWriter, r *http.Requ
 		Lock: s.users.WithUserLock}) // the pictures' files match the snapshot
 	metrics.BackupFinished("server", err == nil, time.Since(started))
 	if err != nil {
-		log.Printf("backup: server backup failed: %v", err)
 		if !tw.wrote {
 			w.Header().Del("Content-Disposition")
 			writeInternal(w, r, err)
 			return
 		}
+		log.Printf("backup: server backup failed: %v", err)
 		panic(http.ErrAbortHandler)
 	}
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "server_backup_created", ActorID: uid,
