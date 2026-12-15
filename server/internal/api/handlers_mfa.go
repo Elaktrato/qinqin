@@ -57,12 +57,11 @@ func (s *server) codeBudgetNamed(w http.ResponseWriter, key, short, day string) 
 }
 
 // totpIssuer is the label authenticator apps show: "qinqin", plus the site
-// host when a public URL is known.
+// host when a public URL is known (QINQIN_PUBLIC_URL, else the email
+// settings', #578).
 func (s *authAPI) totpIssuer(ctx context.Context) string {
-	if s.mail != nil && s.mail.Store != nil {
-		if c, err := s.mail.Store.Load(ctx); err == nil && c != nil && c.Site() != "" {
-			return "qinqin (" + c.Site() + ")"
-		}
+	if site := (mail.Config{PublicURL: s.mail.PublicURL(ctx)}).Site(); site != "" {
+		return "qinqin (" + site + ")"
 	}
 	return "qinqin"
 }

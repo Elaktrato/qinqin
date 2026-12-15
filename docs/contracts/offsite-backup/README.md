@@ -67,6 +67,12 @@ uploaded or the tested backup) and `bytes` (uploaded or downloaded). One job at 
 server backup download (`backup_running`). The server keeps the last 50 runs; GET answers 10. A run still `running`
 at start is marked `failed` / `interrupted`.
 
+**After a restore** (#579): every server backup (Settings, `qinqin backup`, off-site) changes its own copy of the
+database, never the live one: scheduled off-site backups are turned off (`enabled` false) and the settings, when
+there are any, marked paused by the restore (also with the schedule off: manual runs prune too), and runs still `running` at the snapshot (the off-site run that makes the backup among
+them) are left out. A server restored from it answers `status.pausedByRestore: true` and logs it at start, so it does
+not write to and prune the target of the server it was copied from; until saving the settings (`PUT`) clears it, a manual backup applies no retention (deletes nothing).
+
 A failed **scheduled** backup (also one that could not start) mails every active administrator with a confirmed address
 (mail kind `offsite_failed`, no reason in the mail) when mail is configured, and is logged with its code.
 

@@ -99,7 +99,8 @@ before it listens (about 2 minutes, once; `QINQIN_AUTO_SEED=0` turns that off). 
 - **`QINQIN_SECRET` is optional.** Without it the AI features, authenticator apps and a
   stored mail password are unavailable; everything else works. With it
   (`head -c 32 /dev/urandom | base64`) users' AI keys, the mail password and authenticator secrets are stored
-  encrypted. Back it up separately from the data volume; it is never written there.
+  encrypted. Back it up separately from the data volume; it is never written there. Until it is set, Server
+  admin → Health shows a warning for it.
 - For HTTPS (needed to install the app and study offline) put a proxy in front: Caddy, Traefik and nginx
   examples are in the wiki. **Behind a proxy, set `QINQIN_TRUSTED_PROXIES=private`** (or the proxy's address) and
   keep the port off the public interfaces (`QINQIN_PORT=127.0.0.1:8080`); the compose file trusts no forwarded

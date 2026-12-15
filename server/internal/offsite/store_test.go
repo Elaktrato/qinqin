@@ -191,3 +191,31 @@ func TestDefaultsAndKeyRow(t *testing.T) {
 		t.Fatalf("prepare without a target: %v", err)
 	}
 }
+
+// TestPausedByRestoreIsClearedBySaving (#579): the flag a server backup's
+// copy sets reads true until an admin saves the settings; a new key does not
+// clear it.
+func TestPausedByRestoreIsClearedBySaving(t *testing.T) {
+	w := newWorld(t)
+	ctx := context.Background()
+	if p, err := w.store.PausedByRestore(ctx); err != nil || p {
+		t.Fatalf("no settings: %v, %v", p, err)
+	}
+	w.key()
+	if _, err := w.store.DB.ExecContext(ctx, `UPDATE offsite_backup_settings SET paused_by_restore = 1`); err != nil {
+		t.Fatal(err)
+	}
+	if p, _ := w.store.PausedByRestore(ctx); !p {
+		t.Fatal("the flag of a restored copy does not read")
+	}
+	w.key()
+	if p, _ := w.store.PausedByRestore(ctx); !p {
+		t.Fatal("a new key cleared the flag")
+	}
+	if _, err := w.store.Save(ctx, s3Input(ptr("the-s3-secret")), 1); err != nil {
+		t.Fatal(err)
+	}
+	if p, _ := w.store.PausedByRestore(ctx); p {
+		t.Fatal("saving the settings did not clear the flag")
+	}
+}

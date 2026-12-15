@@ -69,6 +69,7 @@ type offsiteAnswer struct {
 		LastFailure     *offsite.RunRecord `json:"lastFailure"`
 		LastRestoreTest *offsite.RunRecord `json:"lastRestoreTest"`
 		NextRunAt       *string            `json:"nextRunAt"`
+		PausedByRestore bool               `json:"pausedByRestore"`
 	} `json:"status"`
 	Runs []offsite.RunRecord `json:"runs"`
 }
@@ -248,5 +249,31 @@ func TestOffsiteCredentialIsNeverAnswered(t *testing.T) {
 	_, all := e.get(t)
 	if strings.Contains(all, "very-secret-key") {
 		t.Fatal("GET answered the secret")
+	}
+}
+
+// TestOffsitePausedByRestore (#579): a server running from a backup's copy
+// (the snapshot set the flag and turned the schedule off) says so, has no
+// next run, and saving the settings with the schedule on clears it.
+func TestOffsitePausedByRestore(t *testing.T) {
+	e := newOffsiteEnv(t)
+	doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": "a passphrase for the test", "currentPassword": "Secret-pass-1-owner"})
+	if a, _ := e.get(t); a.Status.PausedByRestore {
+		t.Fatal("paused without a restore")
+	}
+	if _, err := e.db.Exec(`UPDATE offsite_backup_settings SET target = 'local', enabled = 0, paused_by_restore = 1`); err != nil {
+		t.Fatal(err)
+	}
+	if a, _ := e.get(t); !a.Status.PausedByRestore || a.Status.NextRunAt != nil || a.Settings.Enabled {
+		t.Fatalf("restored copy: %+v", a.Status)
+	}
+	r := doJSON(t, "PUT", e.ts.URL, "/api/admin/offsite-backup", e.owner, map[string]any{"enabled": true, "target": "local", "frequency": "daily", "time": "03:00",
+		"timeZone": "UTC", "keep": 7, "currentPassword": "Secret-pass-1-owner"})
+	if r.StatusCode != 200 {
+		t.Fatalf("PUT = %d", r.StatusCode)
+	}
+	r.Body.Close()
+	if a, _ := e.get(t); a.Status.PausedByRestore || a.Status.NextRunAt == nil {
+		t.Fatalf("after saving: %+v", a.Status)
 	}
 }
