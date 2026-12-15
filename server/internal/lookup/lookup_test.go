@@ -190,7 +190,7 @@ const jaFreq = `為る,する,15
 
 // importPack writes the manifest and one data file into a fresh pack
 // directory and imports it with the real importer of its type.
-func importPack(t *testing.T, sqlDB *sql.DB, m pack.Manifest, file, content string) {
+func importPack(t testing.TB, sqlDB *sql.DB, m pack.Manifest, file, content string) {
 	t.Helper()
 	dir := t.TempDir()
 	manifest, err := json.Marshal(m)
