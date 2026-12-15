@@ -26,7 +26,7 @@ type frequencyPackBody struct {
 func (s *dictAPI) handleListFrequencyPacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := freq.Store{DB: s.db}.Packs(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list := make([]frequencyPackBody, 0, len(packs))

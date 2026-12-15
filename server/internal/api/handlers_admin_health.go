@@ -116,7 +116,7 @@ func (s *adminAPI) handleAdminHealthRepair(w http.ResponseWriter, r *http.Reques
 	if in.Repair == doctor.RepairCheckpoint {
 		out, err := rp.Run(r.Context(), in.Repair)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"repair": out.Repair, "count": out.Count, "running": false})

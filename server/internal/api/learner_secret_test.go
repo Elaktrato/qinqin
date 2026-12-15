@@ -17,10 +17,14 @@ import (
 // off-site backup, sign-in providers) keep the name.
 func TestLearnerErrorsDoNotNameTheSecret(t *testing.T) {
 	cases := map[string]func(w http.ResponseWriter){
-		"ai no_secret":      func(w http.ResponseWriter) { writeAIError(w, errAIDisabled("no_secret")) },
-		"ai invalid_secret": func(w http.ResponseWriter) { writeAIError(w, errAIDisabled("invalid_secret")) },
+		"ai no_secret": func(w http.ResponseWriter) {
+			writeAIError(w, httptest.NewRequest("POST", "/", nil), errAIDisabled("no_secret"))
+		},
+		"ai invalid_secret": func(w http.ResponseWriter) {
+			writeAIError(w, httptest.NewRequest("POST", "/", nil), errAIDisabled("invalid_secret"))
+		},
 		"ai key_undecryptable": func(w http.ResponseWriter) {
-			writeAIError(w, ai.ErrKeyUndecryptable)
+			writeAIError(w, httptest.NewRequest("POST", "/", nil), ai.ErrKeyUndecryptable)
 		},
 		"push_unavailable": writePushUnavailable,
 		"mfa secret_unavailable": func(w http.ResponseWriter) {

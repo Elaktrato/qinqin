@@ -30,16 +30,16 @@ func BootstrapAdmin(ctx context.Context, sqlDB *sql.DB, username, password strin
 		WHERE NOT EXISTS (SELECT 1 FROM users)`,
 		username, hash, created, created, model.UsernameKey(username))
 	if err != nil {
-		return model.User{}, fmt.Errorf("insert bootstrap admin %q: %w", username, err)
+		return model.User{}, fmt.Errorf("insert bootstrap admin: %w", err)
 	}
 	if n, err := res.RowsAffected(); err != nil {
-		return model.User{}, fmt.Errorf("insert bootstrap admin %q: rows affected: %w", username, err)
+		return model.User{}, fmt.Errorf("insert bootstrap admin: rows affected: %w", err)
 	} else if n == 0 {
 		return model.User{}, ErrNotFirst
 	}
 	id, err := res.LastInsertId()
 	if err != nil {
-		return model.User{}, fmt.Errorf("insert bootstrap admin %q: last insert id: %w", username, err)
+		return model.User{}, fmt.Errorf("insert bootstrap admin: last insert id: %w", err)
 	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "bootstrap_admin_created", ActorName: "bootstrap", TargetID: &id,
 		Detail: map[string]any{"admin": true, "forced": true}}); err != nil {

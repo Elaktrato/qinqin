@@ -24,7 +24,7 @@ func toLanguageInfo(li lang.Info) languageInfo {
 func (s *dictAPI) handleListLanguages(w http.ResponseWriter, r *http.Request) {
 	known, err := lang.Known(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list := make([]languageInfo, 0, len(known))

@@ -37,7 +37,7 @@ func (s *dictAPI) handleMeasureWordsWords(w http.ResponseWriter, r *http.Request
 	}
 	answer, err := counters.Words(r.Context(), s.db, u.ID, req.IDs)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, answer)

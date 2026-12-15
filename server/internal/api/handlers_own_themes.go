@@ -3,7 +3,6 @@ package api
 import (
 	"encoding/json"
 	"errors"
-	"log"
 	"net/http"
 
 	"qinqin/internal/intake"
@@ -58,8 +57,7 @@ func (s *studyAPI) handleListOwnThemes(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := themes.ListOwn(r.Context(), s.db, u.ID)
 	if err != nil {
-		log.Printf("own themes: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := ownThemesBody{Themes: make([]ownThemeBody, 0, len(list)), Limit: themes.MaxOwn}
@@ -98,8 +96,7 @@ func (s *studyAPI) handlePutOwnTheme(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "theme_limit", "You already keep 32 themes; delete one first.")
 		return
 	case err != nil:
-		log.Printf("own themes: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	status := http.StatusOK
@@ -116,8 +113,7 @@ func (s *studyAPI) handleDeleteOwnTheme(w http.ResponseWriter, r *http.Request) 
 	case errors.Is(err, themes.ErrOwnNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "Theme not found.")
 	case err != nil:
-		log.Printf("own themes: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.WriteHeader(http.StatusNoContent)
 	}
@@ -144,7 +140,7 @@ func (s *studyAPI) handleImportOwnThemes(w http.ResponseWriter, r *http.Request)
 		checks := themes.Review(t)
 		raw, err := t.MarshalJSON()
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		out.Themes = append(out.Themes, importedTheme{Theme: raw, Checks: checks, Blocking: emptyChecks(themes.Blocking(checks))})
@@ -168,16 +164,14 @@ func (s *studyAPI) handleExportOwnTheme(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusNotFound, "not_found", "Theme not found.")
 		return
 	case err != nil:
-		log.Printf("own themes: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	id := themes.ExportID(t.ID) // [a-z0-9-] only: safe in a header
 	body, contentType, name := themes.ExportFile(t), "application/json", id+".json"
 	if as == "pack" {
 		if body, err = themes.ExportPack(t); err != nil {
-			log.Printf("own themes: %v", err)
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		contentType, name = "application/zip", "theme-"+id+".zip"

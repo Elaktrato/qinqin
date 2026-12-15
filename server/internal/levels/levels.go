@@ -349,7 +349,7 @@ func EntryIDs(ctx context.Context, sqlDB *sql.DB, schemeID int64, levelName stri
 		return nil, ErrNotFound
 	}
 	if err != nil {
-		return nil, fmt.Errorf("find level %q of scheme %d: %w", levelName, schemeID, err)
+		return nil, fmt.Errorf("find level of scheme %d: %w", schemeID, err)
 	}
 
 	rows, err := sqlDB.QueryContext(ctx, `
@@ -357,7 +357,7 @@ func EntryIDs(ctx context.Context, sqlDB *sql.DB, schemeID int64, levelName stri
 		WHERE level_id = ? AND deleted_at IS NULL
 		ORDER BY id`, levelID)
 	if err != nil {
-		return nil, fmt.Errorf("members of level %q of scheme %d: %w", levelName, schemeID, err)
+		return nil, fmt.Errorf("members of level %d: %w", levelID, err)
 	}
 	defer rows.Close()
 
@@ -365,12 +365,12 @@ func EntryIDs(ctx context.Context, sqlDB *sql.DB, schemeID int64, levelName stri
 	for rows.Next() {
 		var id int64
 		if err := rows.Scan(&id); err != nil {
-			return nil, fmt.Errorf("members of level %q of scheme %d: %w", levelName, schemeID, err)
+			return nil, fmt.Errorf("members of level %d: %w", levelID, err)
 		}
 		ids = append(ids, id)
 	}
 	if err := rows.Err(); err != nil {
-		return nil, fmt.Errorf("members of level %q of scheme %d: %w", levelName, schemeID, err)
+		return nil, fmt.Errorf("members of level %d: %w", levelID, err)
 	}
 	return ids, nil
 }

@@ -49,7 +49,7 @@ func writeWorkspaceError(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, workspaces.ErrUnknownLanguage):
 		writeError(w, http.StatusUnprocessableEntity, "language_unknown", "This language is not set up on the server: ask an administrator to add it.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -89,7 +89,7 @@ func (s *studyAPI) handleListWorkspaces(w http.ResponseWriter, r *http.Request) 
 	u := userOf(r)
 	list, err := workspaces.List(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]workspace, 0, len(list))
@@ -137,13 +137,13 @@ func (s *studyAPI) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request)
 		}
 		merged, err := json.Marshal(obj)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		// #319: changing the workspace's interface language needs changeLanguage.
 		changes, err := s.workspaceLanguageChanges(r.Context(), u.ID, id, merged)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if changes && !s.requirePermission(w, r, u, permissions.ChangeLanguage) {

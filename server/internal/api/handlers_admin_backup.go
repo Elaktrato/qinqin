@@ -59,7 +59,7 @@ func (s *adminAPI) writeSpaceError(w http.ResponseWriter, r *http.Request, err e
 			"There is not enough free space on the data volume for a snapshot of the database. Free some space and try again.")
 		return
 	}
-	writeInternal(w, r)
+	writeInternal(w, r, err)
 }
 
 func (b *backupState) isServerRunning() bool {
@@ -121,12 +121,16 @@ func (s *adminAPI) handleAdminBackupDownload(w http.ResponseWriter, r *http.Requ
 		Lock: s.users.WithUserLock}) // the pictures' files match the snapshot
 	metrics.BackupFinished("server", err == nil, time.Since(started))
 	if err != nil {
-		log.Printf("backup: server backup failed: %v", err)
 		if !tw.wrote {
+			if ctxErr := r.Context().Err(); ctxErr != nil && !errors.Is(err, ctxErr) {
+				// writeInternal logs nothing for a client that is gone.
+				log.Printf("backup: server backup failed: %v", err)
+			}
 			w.Header().Del("Content-Disposition")
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
+		log.Printf("backup: server backup failed: %v", err)
 		panic(http.ErrAbortHandler)
 	}
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "server_backup_created", ActorID: uid,

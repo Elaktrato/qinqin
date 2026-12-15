@@ -33,7 +33,7 @@ import (
 func (s *dictAPI) handleListPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := packs.List(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if list == nil {
@@ -67,10 +67,10 @@ func (s *dictAPI) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, packs.ErrNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "Pack not found.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		if err := s.auditUninstall(r, u.ID, r.PathValue("type"), r.PathValue("packId")); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		w.WriteHeader(http.StatusNoContent)
@@ -95,7 +95,7 @@ type sentencePackBody struct {
 func (s *dictAPI) handleListSentencePacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := sentences.ListPacks(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list := make([]sentencePackBody, 0, len(packs))
@@ -114,8 +114,7 @@ func (s *dictAPI) handleListSentencePacks(w http.ResponseWriter, r *http.Request
 // the cause in the log (spec Ruling: not the admin's pack to fix).
 func writePackError(w http.ResponseWriter, r *http.Request, err error, paths ...string) {
 	if !errors.Is(err, pack.ErrInvalidPack) {
-		log.Printf("pack: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeError(w, http.StatusBadRequest, "pack_invalid", packErrorText(err, paths...))
@@ -217,7 +216,7 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.sweepStages(packsDir)
@@ -251,12 +250,12 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	}
 	size, language := up.Size, strings.TrimSpace(up.Fields["language"])
 	if err := os.Mkdir(dir, 0o755); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	zf, err := os.Open(zipPath)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	defer zf.Close()
@@ -275,8 +274,7 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 		}
 	} else if err := pack.ExtractZipAt(zf, size, dir, pack.DefaultZipLimits); err != nil {
 		if !errors.Is(err, pack.ErrInvalidPack) {
-			log.Printf("pack: unpack upload: %v", err)
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		writePackError(w, r, err, dir, s.dataDir)
@@ -362,7 +360,7 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	case err == nil:
 		resp.Replaces = &stagedReplaces{Version: old.Version, License: old.License, Attribution: old.Attribution}
 	case !errors.Is(err, packs.ErrNotFound):
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The walk skips what it cannot read (the callback never fails), so it has no error to give.

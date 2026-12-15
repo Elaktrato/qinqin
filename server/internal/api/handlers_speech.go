@@ -94,8 +94,7 @@ type speechStatusBody struct {
 func (s *speechAPI) handleSpeechStatus(w http.ResponseWriter, r *http.Request) {
 	st, err := s.svc.Status(r.Context())
 	if err != nil {
-		log.Printf("speech: status: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := speechStatusBody{Enabled: st.Enabled, Languages: []speechStatusLanguage{}, MaxTextRunes: speech.MaxTextRunes}
@@ -141,7 +140,7 @@ func (s *speechAPI) handleSpeak(w http.ResponseWriter, r *http.Request) {
 		writeError(w, se.Status, se.Code, se.Message)
 	default:
 		// The service logged the failure with its codes and counts only.
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -167,13 +166,16 @@ func (s *speechAPI) handleSpeechClip(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	defer f.Close()
 	info, err := f.Stat()
 	if err != nil || !info.Mode().IsRegular() {
-		writeInternal(w, r)
+		if err == nil {
+			err = errors.New("speech clip is not a regular file")
+		}
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()

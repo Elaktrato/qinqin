@@ -49,7 +49,7 @@ func (s *studyAPI) handleReadNext(w http.ResponseWriter, r *http.Request) {
 	books := s.library()
 	language, err := books.WorkspaceLanguage(r.Context(), u.ID, req.Workspace)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	if !segmentable(language) {
@@ -60,11 +60,11 @@ func (s *studyAPI) handleReadNext(w http.ResponseWriter, r *http.Request) {
 		Build: s.build.Version + "+" + s.build.Commit, Budget: s.test.readNextBudget}
 	ans, err := svc.Suggest(r.Context(), u.ID, req.Workspace, known)
 	if errors.Is(err, library.ErrWorkspaceNotFound) {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")

@@ -37,7 +37,7 @@ func answerConversationError(w http.ResponseWriter, r *http.Request, err error) 
 	case errors.As(err, &inv):
 		writeError(w, http.StatusBadRequest, "bad_request", inv.Msg)
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -49,7 +49,7 @@ func (s *studyAPI) handleListConversations(w http.ResponseWriter, r *http.Reques
 	}
 	list, err := journal.ListConversations(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -127,9 +127,9 @@ func checkTurn(c journal.Conversation, text string) error {
 func answerTurnError(w http.ResponseWriter, r *http.Request, err error) {
 	switch journal.TurnTextCode(err) {
 	case "empty":
-		writeAIError(w, errEmptyEntry)
+		writeAIError(w, r, errEmptyEntry)
 	case "too_long":
-		writeAIError(w, errMessageTooLong)
+		writeAIError(w, r, errMessageTooLong)
 	default:
 		answerConversationError(w, r, err)
 	}
@@ -180,7 +180,7 @@ func (s *studyAPI) handleConversationTurn(w http.ResponseWriter, r *http.Request
 	}
 	words, err := journal.StudiedWords(r.Context(), s.db, userID, ws, time.Now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var out journal.Conversation
@@ -244,11 +244,11 @@ func (s *studyAPI) handleConversationTurn(w http.ResponseWriter, r *http.Request
 		// would give nil, the mappers match the cause with errors.Is/As.
 		answerTurnError(w, r, err)
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case errors.Is(replyErr, journal.ErrReplyLanguage):
 		writeError(w, http.StatusUnprocessableEntity, "wrong_language", "The AI did not answer in the workspace language.")
 	case replyErr != nil:
-		writeAIError(w, ai.ErrBadReply)
+		writeAIError(w, r, ai.ErrBadReply)
 	case storeErr != nil:
 		answerConversationError(w, r, storeErr)
 	default:

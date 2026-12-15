@@ -58,7 +58,7 @@ func TestEveryAICallNeedsAIOwnKey(t *testing.T) {
 		t.Fatalf("denied user: err %v, called %v", err, called)
 	}
 	rec := httptest.NewRecorder()
-	writeAIError(rec, err)
+	writeAIError(rec, req, err)
 	if rec.Code != 403 || !strings.Contains(rec.Body.String(), `"error":"permission_denied"`) || !strings.Contains(rec.Body.String(), `"permission":"aiOwnKey"`) {
 		t.Errorf("answer %d %s", rec.Code, rec.Body.String())
 	}

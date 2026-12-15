@@ -42,7 +42,7 @@ func (s *studyAPI) handleActivity(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	hist, _, err := studyday.Load(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	q := r.URL.Query()
@@ -81,7 +81,7 @@ func (s *studyAPI) handleActivity(w http.ResponseWriter, r *http.Request) {
 		}
 		ok, err := workspaces.Owned(r.Context(), s.db, u.ID, id)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !ok {
@@ -93,7 +93,7 @@ func (s *studyAPI) handleActivity(w http.ResponseWriter, r *http.Request) {
 	rules := stats.Rules
 	cells, err := stats.Activity(r.Context(), s.db, u.ID, hist.Windows(from, to), workspace, rules)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	sources := make([]sourceJSON, 0, len(rules))

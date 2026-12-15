@@ -15,7 +15,7 @@ func (s *studyAPI) handleListFeatures(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := features.List(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -41,7 +41,7 @@ func (s *studyAPI) handleSetFeature(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, sw)

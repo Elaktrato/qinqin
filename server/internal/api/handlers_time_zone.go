@@ -47,7 +47,7 @@ func (s *studyAPI) handleGetTimeZone(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	_, changes, err := studyday.Load(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, timeZoneBody(changes))
@@ -72,7 +72,7 @@ func (s *studyAPI) handlePutTimeZone(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, studyday.ErrTooManyChanges):
 		writeError(w, http.StatusConflict, "too_many_changes", "too many time zone changes")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		writeJSON(w, http.StatusOK, timeZoneBody(changes))
 	}

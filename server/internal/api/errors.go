@@ -178,6 +178,10 @@ func (c *codedErrors) answer() bool {
 func serveContent(w http.ResponseWriter, r *http.Request, modtime time.Time, content io.ReadSeeker) {
 	cw := &codedErrors{ResponseWriter: w}
 	http.ServeContent(cw, r, "", modtime, content)
+	if cw.status >= 500 && r.Context().Err() == nil {
+		// http.ServeContent keeps its cause in the swallowed body.
+		log.Printf("api: internal error on %s %q: serving the content failed (%d)", r.Method, r.Pattern, cw.status)
+	}
 	cw.answer()
 }
 

@@ -49,7 +49,7 @@ func (s *adminAPI) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if req.GroupID != nil {
@@ -66,12 +66,12 @@ func (s *adminAPI) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 func (s *adminAPI) handleListInvites(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := auth.ListInvites(r.Context(), s.db, set.Registration)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"invites": list})
@@ -88,7 +88,7 @@ func (s *adminAPI) handleRevokeInvite(w http.ResponseWriter, r *http.Request) {
 	ok, err := auth.RevokeInvite(r.Context(), s.db, admin.ID, id)
 	switch {
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	case !ok:
 		writeError(w, http.StatusNotFound, "not_found", "No such invite.")
 	default:
@@ -111,7 +111,7 @@ func (s *adminAPI) handleCheckInvite(w http.ResponseWriter, r *http.Request) {
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var expires *string
@@ -124,7 +124,7 @@ func (s *adminAPI) handleCheckInvite(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrInviteInvalid):
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		writeJSON(w, http.StatusOK, map[string]any{"expiresAt": expires, "emailPolicy": set.EmailPolicy})
 	}

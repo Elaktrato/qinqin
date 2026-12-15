@@ -210,6 +210,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   or other account change that ran while another request, a sync or a background job wrote to the database could fail
   with "Internal error."; such changes now wait their turn. Parallel requests also reuse their database connections
   instead of opening new ones, which makes busy moments a little faster.
+- **Every "internal error" leaves a line in the server log.** Before, most of these answers logged nothing. Each
+  one now writes `api: internal error on <method> "<route>": <cause>`, with the route pattern and never the
+  address, so an administrator can find what failed
+  ([Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting)).
 
 ## Dependencies
 

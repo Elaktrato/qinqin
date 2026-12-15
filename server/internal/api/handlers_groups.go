@@ -61,7 +61,7 @@ func (s *server) groupStanding(w http.ResponseWriter, r *http.Request, u *model.
 	}
 	st, err := groups.StandingOf(r.Context(), s.db, id, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return 0, groups.Standing{}, false
 	}
 	if st.Status == "" || (st.Status == groups.StatusPending && !allowPending) {
@@ -121,7 +121,7 @@ func writeGroupError(w http.ResponseWriter, err error) bool {
 
 func (s *server) groupFail(w http.ResponseWriter, r *http.Request, err error) {
 	if !writeGroupError(w, err) {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -147,7 +147,7 @@ func (s *socialAPI) handleListMyGroups(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := groups.MyGroups(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"groups": list})
@@ -184,7 +184,7 @@ func (s *socialAPI) handleCheckGroupInvite(w http.ResponseWriter, r *http.Reques
 	case errors.Is(err, auth.ErrInviteInvalid):
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		writeJSON(w, http.StatusOK, map[string]any{"group": g})
 	}
@@ -203,7 +203,7 @@ func (s *socialAPI) handleJoinGroup(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrInviteInvalid):
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		if joined {
 			s.applyJoinedDefaults(r.Context(), u.ID, g.GroupID) // #314
@@ -277,7 +277,7 @@ func (s *socialAPI) handleGroupMembers(w http.ResponseWriter, r *http.Request) {
 	id := groupOf(r)
 	list, err := s.groupStore().Members(r.Context(), id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"members": list})
@@ -331,12 +331,12 @@ func (s *socialAPI) handleGroupInvites(w http.ResponseWriter, r *http.Request) {
 	id := groupOf(r)
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := auth.ListGroupInvites(r.Context(), s.db, set.Registration, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"invites": list})
@@ -420,7 +420,7 @@ func (s *socialAPI) handleRevokeGroupInvite(w http.ResponseWriter, r *http.Reque
 	done, err := auth.RevokeGroupInvite(r.Context(), s.db, u.ID, id, inviteID)
 	switch {
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	case !done:
 		writeError(w, http.StatusNotFound, "not_found", "No such invite.")
 	default:
@@ -434,7 +434,7 @@ func (s *socialAPI) handleRevokeGroupInvite(w http.ResponseWriter, r *http.Reque
 func (s *socialAPI) handleAdminListGroups(w http.ResponseWriter, r *http.Request) {
 	list, err := s.groupStore().List(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"groups": list})
@@ -473,7 +473,7 @@ func (s *socialAPI) handleAdminGetGroup(w http.ResponseWriter, r *http.Request) 
 	}
 	members, err := st.Members(r.Context(), id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"group": g, "members": members})
@@ -640,13 +640,13 @@ func (s *socialAPI) handleAdminUserGroups(w http.ResponseWriter, r *http.Request
 	}
 	if _, err := s.users.GetUser(r.Context(), id, true); err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
 	list, err := groups.GroupsOfUser(r.Context(), s.db, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"groups": list})

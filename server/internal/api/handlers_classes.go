@@ -30,7 +30,7 @@ func classFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, classes.ErrTarget):
 		writeError(w, http.StatusUnprocessableEntity, "assignment_target_unknown", "This is not available to the group: an unknown deck, a book not shared with the group, or a lesson or unit that is not installed.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 

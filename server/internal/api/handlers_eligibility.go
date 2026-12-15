@@ -59,7 +59,7 @@ func (s *studyAPI) handleStudyEligibility(w http.ResponseWriter, r *http.Request
 	}
 	kinds, err := eligibility.ForEntries(r.Context(), s.db, segmenter, u.ID, ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make(map[string][]string, len(kinds))

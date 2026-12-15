@@ -46,7 +46,7 @@ func (s *adminAPI) handleAdminAudit(w http.ResponseWriter, r *http.Request) {
 	}
 	page, err := auth.AuditPage(r.Context(), s.db, before, limit)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	events := make([]auditEntry, 0, len(page.Records))

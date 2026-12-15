@@ -67,7 +67,7 @@ func (s *studyAPI) handlePutFacts(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, reminders.ErrNoWorkspace):
 		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")
 	case err != nil && strings.HasPrefix(fmt.Sprint(err), "reminders: save"):
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	case err != nil:
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid facts: "+err.Error()+".")
 	default:
@@ -102,17 +102,17 @@ func (s *studyAPI) handleGetPlan(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	set, err := reminders.LoadSettings(ctx, s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	history, _, err := studyday.Load(ctx, s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	facts, err := reminders.LoadFacts(ctx, s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	now := s.now()
@@ -145,7 +145,7 @@ func (s *studyAPI) handleListSubscriptions(w http.ResponseWriter, r *http.Reques
 	u := userOf(r)
 	list, err := reminders.ListSubscriptions(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -177,7 +177,7 @@ func (s *studyAPI) handleAddSubscription(w http.ResponseWriter, r *http.Request)
 	case errors.Is(err, reminders.ErrTooMany):
 		writeError(w, http.StatusConflict, "too_many_subscriptions", "This account already has the most push devices (10); remove one first.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		status := http.StatusOK
 		if created {
@@ -199,7 +199,7 @@ func (s *studyAPI) handleDeleteSubscription(w http.ResponseWriter, r *http.Reque
 	case errors.Is(err, reminders.ErrNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "No such subscription.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.WriteHeader(http.StatusNoContent)
 	}
@@ -257,7 +257,7 @@ func (s *studyAPI) handleReminderTest(w http.ResponseWriter, r *http.Request) {
 		}
 		var err error
 		if subs, err = reminders.HasSubscriptions(ctx, s.db, u.ID); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !subs {
@@ -290,7 +290,7 @@ func (s *studyAPI) handleReminderTest(w http.ResponseWriter, r *http.Request) {
 	}
 	delivered, total, err := reminders.SendTest(ctx, s.db, sender, u.ID, s.now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if total == 0 { // every subscription was gone
@@ -338,7 +338,7 @@ func (s *studyAPI) handleUnsubscribe(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := reminders.EmailOff(r.Context(), s.db, id); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.unsubscribePage(w, r, token, mail.PageDone)

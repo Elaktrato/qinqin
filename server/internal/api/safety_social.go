@@ -261,7 +261,7 @@ func (s *server) safetyStore() *safety.Store {
 func (s *server) requireInteract(w http.ResponseWriter, r *http.Request, me *model.User, other int64) bool {
 	ok, err := s.safetyStore().CanInteract(r.Context(), me.ID, other)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	markSocialChecked(r)

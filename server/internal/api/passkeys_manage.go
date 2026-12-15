@@ -3,6 +3,7 @@ package api
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strconv"
 	"time"
@@ -25,7 +26,7 @@ func (s *authAPI) handleListPasskeys(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := auth.ListPasskeys(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	origin, rpID, reason := passkeyOrigin(s.passkeyAddress(r.Context()))
@@ -72,7 +73,7 @@ func (s *authAPI) handleRenamePasskey(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrPasskeyNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "No such passkey.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.WriteHeader(http.StatusNoContent)
 	}
@@ -97,7 +98,7 @@ func (s *authAPI) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := auth.ListPasskeys(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	found := false
@@ -111,7 +112,7 @@ func (s *authAPI) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
 	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	after := st
@@ -127,7 +128,7 @@ func (s *authAPI) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrPasskeyNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "No such passkey.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.WriteHeader(http.StatusNoContent)
 	}
@@ -146,7 +147,7 @@ func (s *authAPI) handlePasskeyConfirmBegin(w http.ResponseWriter, r *http.Reque
 	}
 	pu, err := s.loadPasskeyUser(r.Context(), p.User, false)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if len(pu.creds) == 0 {
@@ -155,7 +156,7 @@ func (s *authAPI) handlePasskeyConfirmBegin(w http.ResponseWriter, r *http.Reque
 	}
 	assertion, data, err := rp.wa.BeginLogin(pu, webauthn.WithUserVerification(protocol.VerificationRequired))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.beginAnswer(w, r, passkeyCeremony{kind: ceremonyConfirm, userID: p.User.ID, sessionID: p.SessionID, data: *data}, assertion.Response)
@@ -194,7 +195,7 @@ func (s *authAPI) handlePasskeyConfirmFinish(w http.ResponseWriter, r *http.Requ
 	pu, err := s.loadPasskeyUser(r.Context(), p.User, false)
 	if err != nil {
 		refund()
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := s.verifyAssertion(r.Context(), rp, pu, p.User.ID, pc, req.Credential); err != nil {
@@ -202,7 +203,7 @@ func (s *authAPI) handlePasskeyConfirmFinish(w http.ResponseWriter, r *http.Requ
 			writeError(w, http.StatusForbidden, "passkey_rejected", "The passkey could not be verified. Try again.")
 		} else {
 			refund()
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -213,7 +214,7 @@ func (s *authAPI) handlePasskeyConfirmFinish(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")

@@ -524,6 +524,7 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	body, err := json.Marshal(v)
 	if err != nil {
 		// The error body is a constant: writeError itself goes through here.
+		log.Printf("api: encode answer: %v", err)
 		status, body = http.StatusInternalServerError, []byte(`{"error":"internal","message":"Internal server error."}`)
 	}
 	w.Header().Set("Content-Type", "application/json")

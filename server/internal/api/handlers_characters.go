@@ -208,7 +208,7 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 	}
 	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	servePayload(w, r, p)

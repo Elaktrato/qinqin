@@ -55,13 +55,13 @@ func (s *dictAPI) handlePackageCatalogue(w http.ResponseWriter, r *http.Request)
 	} else {
 		var err error
 		if languages, err = workspaces.Languages(r.Context(), s.db, p.User.ID); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
 	cat, err := s.packageRegistry().Catalogue(r.Context(), languages, catalogueAdmin(p))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()
@@ -139,7 +139,7 @@ func (s *dictAPI) handlePackageDownload(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusGone, "package_revision_gone", "That package revision was replaced. Read the catalogue and download the current one.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	defer f.Close()

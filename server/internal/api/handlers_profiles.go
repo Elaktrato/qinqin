@@ -28,7 +28,7 @@ func (s *server) profilesFail(w http.ResponseWriter, r *http.Request, err error)
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", err.Error())
 		return
 	}
-	writeInternal(w, r)
+	writeInternal(w, r, err)
 }
 
 // profileView builds owner's profile as a viewer with standing st sees it.
@@ -143,7 +143,7 @@ func (s *socialAPI) handleGetProfile(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	a, err := s.mineAnswer(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, a)
@@ -170,7 +170,7 @@ func (s *socialAPI) handlePutProfile(w http.ResponseWriter, r *http.Request) {
 	ctx, store := r.Context(), s.profilesStore()
 	langs, err := store.WorkspaceLanguages(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	f, err := profiles.Clean(profiles.Fields{Name: *in.Name, About: *in.About, Tint: in.Tint, Languages: *in.Languages}, langs)
@@ -179,12 +179,12 @@ func (s *socialAPI) handlePutProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := store.SetFields(ctx, u.ID, f); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	a, err := s.mineAnswer(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, a)
@@ -217,7 +217,7 @@ func (s *socialAPI) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Reque
 	if in.Shared == nil {
 		cur, err := s.profilesStore().PrivacyOf(r.Context(), u.ID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		p.Shared = cur.Shared
@@ -245,7 +245,7 @@ func (s *socialAPI) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Reque
 		*f.to = a
 	}
 	if err := s.profilesStore().SetPrivacy(r.Context(), u.ID, p); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"privacy": p})
@@ -263,7 +263,7 @@ func (s *socialAPI) handleProfilePreview(w http.ResponseWriter, r *http.Request)
 	}
 	v, err := s.profileView(r.Context(), u.ID, u.ID, profiles.Standing{Relation: rel}, false)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, profiles.PersonAnswer{Profile: v})
@@ -287,7 +287,7 @@ func (s *socialAPI) handleGetPerson(w http.ResponseWriter, r *http.Request) {
 	markSocialChecked(r)
 	st, err := s.profilesStore().RelationOf(ctx, u.ID, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if st.Relation == profiles.None {
@@ -300,7 +300,7 @@ func (s *socialAPI) handleGetPerson(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, profiles.PersonAnswer{Profile: v})

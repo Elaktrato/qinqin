@@ -67,7 +67,7 @@ func (s Store) MatchWordTx(ctx context.Context, tx *sql.Tx, language, written, p
 		return 0, "", false, nil
 	}
 	if err != nil {
-		return 0, "", false, fmt.Errorf("match %s/%s: %w", language, written, err)
+		return 0, "", false, fmt.Errorf("match %s: %w", language, err)
 	}
 	return id, key, true, nil
 }

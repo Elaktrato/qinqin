@@ -45,7 +45,7 @@ func shareFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, journalshare.ErrChanged):
 		writeError(w, http.StatusConflict, "entry_changed", "The entry changed. Reload it and mark the text again.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -92,14 +92,14 @@ func (s *server) openShare(w http.ResponseWriter, r *http.Request, u *model.User
 	}
 	if sh.OwnerID == u.ID {
 		if _, err := s.blockedPeers(r, u); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return journalshare.Share{}, false
 		}
 		return sh, true
 	}
 	ok, err = s.journalReach(r.Context(), u.ID, sh.OwnerID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return journalshare.Share{}, false
 	}
 	markSocialChecked(r)
@@ -184,7 +184,7 @@ func (s *socialAPI) handleGetEntryShare(w http.ResponseWriter, r *http.Request) 
 	}
 	sh, err := s.shareStore().ShareOf(r.Context(), u.ID, ws, r.PathValue("id"))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"share": sh})
@@ -217,7 +217,7 @@ func (s *socialAPI) handlePutEntryShare(w http.ResponseWriter, r *http.Request) 
 	entryID := r.PathValue("id")
 	before, err := st.ShareOf(ctx, u.ID, ws, entryID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	known := map[int64]bool{}
@@ -233,13 +233,13 @@ func (s *socialAPI) handlePutEntryShare(w http.ResponseWriter, r *http.Request) 
 		}
 		friend, err := s.friendsStore().AreFriends(ctx, u.ID, p)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		reach := false
 		if friend {
 			if reach, err = s.journalReach(ctx, u.ID, p); err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 		}
@@ -296,12 +296,12 @@ func (s *socialAPI) handleSharedJournal(w http.ResponseWriter, r *http.Request) 
 	u := userOf(r)
 	ctx, st := r.Context(), s.shareStore()
 	if err := st.Prune(ctx); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	all, err := st.SharedWith(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	leave := s.reachFilter(ctx, u.ID)
@@ -313,7 +313,7 @@ func (s *socialAPI) handleSharedJournal(w http.ResponseWriter, r *http.Request) 
 	}
 	mine, err := st.Mine(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	markSocialChecked(r)
@@ -341,12 +341,12 @@ func (s *server) writeSharedEntry(w http.ResponseWriter, r *http.Request, u *mod
 	}
 	owner, err := s.friendsStore().Username(ctx, sh.OwnerID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := st.CommentsWithout(ctx, sh.ID, u.ID, s.reachFilter(ctx, u.ID))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	corrections, comments := []journalshare.Comment{}, []journalshare.Comment{}
@@ -396,7 +396,7 @@ func (s *socialAPI) handleShareComment(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		parent = &p
@@ -526,7 +526,7 @@ func (s *socialAPI) handleShareNotices(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := s.shareStore().Notices(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	leave := s.reachFilter(r.Context(), u.ID)
@@ -555,7 +555,7 @@ func (s *socialAPI) handleSeeShareNotices(w http.ResponseWriter, r *http.Request
 		return
 	}
 	if err := s.shareStore().SeeNotices(r.Context(), u.ID, in.IDs); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

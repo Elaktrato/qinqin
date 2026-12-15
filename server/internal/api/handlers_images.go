@@ -68,12 +68,12 @@ func (s *dictAPI) handleEntryPicture(w http.ResponseWriter, r *http.Request) {
 	}
 	skip, err := images.ReportedOf(r.Context(), s.db, u.ID, e.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	f, found, err := images.Resolve(r.Context(), s.db, e.Language, pictureTargets(e), sense, skip)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !found {
@@ -97,7 +97,7 @@ func (s *dictAPI) handleEntryPicture(w http.ResponseWriter, r *http.Request) {
 func (s *dictAPI) handleListImagePacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := images.Packs(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	type packJSON struct {
@@ -144,7 +144,7 @@ func (s *dictAPI) handleReportPicture(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return
 	} else if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	switch err := images.Report(r.Context(), s.db, u.ID, in.EntryID, in.PackID, in.Concept, in.Reason); {
@@ -153,7 +153,7 @@ func (s *dictAPI) handleReportPicture(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, images.ErrNoSuchPicture):
 		writeError(w, http.StatusNotFound, "not_found", "Picture not found.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.WriteHeader(http.StatusNoContent)
 	}
@@ -166,7 +166,7 @@ func (s *dictAPI) handleReportedPictures(w http.ResponseWriter, r *http.Request)
 	u := userOf(r)
 	list, err := images.Reported(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	type reportJSON struct {

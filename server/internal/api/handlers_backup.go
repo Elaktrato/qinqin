@@ -126,7 +126,7 @@ func (s *adminAPI) handleExportStart(w http.ResponseWriter, r *http.Request) {
 		return
 	case err != nil:
 		log.Printf("backup: export check of user %d failed: %v", u.ID, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	token := s.tickets.issue(u.ID, ticketExport, ticketTTL, s.now())
@@ -206,7 +206,7 @@ func (s *adminAPI) handleExportDownload(w http.ResponseWriter, r *http.Request) 
 		}
 		if !tw.wrote {
 			w.Header().Del("Content-Disposition")
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		// Part of the file is out: end the connection so the download fails

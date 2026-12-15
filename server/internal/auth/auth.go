@@ -166,7 +166,7 @@ func decodeHash(encoded string) (salt, key []byte, p argonParams, err error) {
 		return nil, nil, p, fmt.Errorf("malformed argon2id key: %w", err)
 	}
 	if len(salt) == 0 || len(key) == 0 {
-		return nil, nil, p, fmt.Errorf("empty salt or key in %q", encoded)
+		return nil, nil, p, errors.New("empty salt or key")
 	}
 	return salt, key, p, nil
 }
@@ -182,11 +182,11 @@ func CreateUser(ctx context.Context, sqlDB *sql.DB, username, password string, a
 		if isUniqueViolation(err) {
 			return model.User{}, ErrUsernameTaken
 		}
-		return model.User{}, fmt.Errorf("insert user %q: %w", username, err)
+		return model.User{}, fmt.Errorf("insert user: %w", err)
 	}
 	id, err := res.LastInsertId()
 	if err != nil {
-		return model.User{}, fmt.Errorf("insert user %q: last insert id: %w", username, err)
+		return model.User{}, fmt.Errorf("insert user: last insert id: %w", err)
 	}
 	return model.User{ID: id, Username: username, Admin: admin, CreatedAt: created}, nil
 }
@@ -238,7 +238,7 @@ func LoginWith(ctx context.Context, sqlDB *sql.DB, username, password string, o 
 		return LoginResult{}, ErrBadCredentials
 	}
 	if err != nil {
-		return LoginResult{}, fmt.Errorf("select user %q: %w", username, err)
+		return LoginResult{}, fmt.Errorf("select user: %w", err)
 	}
 	if hash == "" {
 		// An account made through a sign-in provider has no password

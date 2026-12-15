@@ -232,7 +232,7 @@ func WithSocialTestRoutes() Option {
 				}
 				peers, err := s.blockedPeers(r, u)
 				if err != nil {
-					writeInternal(w, r)
+					writeInternal(w, r, err)
 					return
 				}
 				writeJSON(w, http.StatusOK, map[string]any{"blocked": len(peers)})

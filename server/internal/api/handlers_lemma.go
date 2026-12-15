@@ -1,7 +1,6 @@
 package api
 
 import (
-	"log"
 	"net/http"
 
 	"qinqin/internal/lemmapack"
@@ -25,8 +24,7 @@ type lemmaPackBody struct {
 func (s *dictAPI) handleListLemmaPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := lemmapack.List(r.Context(), s.db)
 	if err != nil {
-		log.Printf("lemma-packs: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]lemmaPackBody, 0, len(list))

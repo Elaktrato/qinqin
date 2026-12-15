@@ -85,12 +85,12 @@ func (s *adminAPI) handleAdminUserOverview(w http.ResponseWriter, r *http.Reques
 	}
 	acts, at, err := s.activities(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	users, err := overview.Users(r.Context(), s.db, s.now(), s.hideStoredEmail(r))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	sizes, storageAt := s.storageTotals()
@@ -117,13 +117,13 @@ func (s *adminAPI) handleAdminUserOverviewDetail(w http.ResponseWriter, r *http.
 	}
 	acts, at, err := s.activities(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	now := s.now()
 	users, err := overview.Users(r.Context(), s.db, now, s.hideStoredEmail(r))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var row *overview.User
@@ -143,17 +143,17 @@ func (s *adminAPI) handleAdminUserOverviewDetail(w http.ResponseWriter, r *http.
 	}
 	days, active, err := overview.Days(r.Context(), s.db, id, now)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	sessions, err := overview.Sessions(r.Context(), s.db, id, now)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	tokens, err := overview.Tokens(r.Context(), s.db, id, now)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
@@ -173,12 +173,12 @@ func (s *adminAPI) handleGroupOverview(w http.ResponseWriter, r *http.Request) {
 	}
 	members, err := overview.Members(r.Context(), s.db, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	acts, at, err := s.activities(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for i := range members {

@@ -378,7 +378,7 @@ func (s Store) bestID(ctx context.Context, language, kind, form string) (int64, 
 		return 0, ErrNotFound
 	}
 	if err != nil {
-		return 0, fmt.Errorf("best entry %s/%s/%q: %w", language, kind, form, err)
+		return 0, fmt.Errorf("best entry %s/%s: %w", language, kind, err)
 	}
 	return id, nil
 }
@@ -439,7 +439,7 @@ func (s Store) bestWordID(ctx context.Context, language, form string) (int64, er
 		return 0, ErrNotFound
 	}
 	if err != nil {
-		return 0, fmt.Errorf("best word %s/%q: %w", language, form, err)
+		return 0, fmt.Errorf("best word %s: %w", language, err)
 	}
 	return id, nil
 }
@@ -485,7 +485,7 @@ func (s Store) BestWordReadingID(ctx context.Context, language, form, reading st
 			return id, nil
 		}
 		if !errors.Is(err, sql.ErrNoRows) {
-			return 0, fmt.Errorf("best word %s/%q (%s): %w", language, form, reading, err)
+			return 0, fmt.Errorf("best word %s with reading: %w", language, err)
 		}
 	}
 	return s.bestWordID(ctx, language, form)
@@ -516,7 +516,7 @@ func (s Store) KanaOnlyWordID(ctx context.Context, language, kana string) (int64
 		return 0, ErrNotFound
 	}
 	if err != nil {
-		return 0, fmt.Errorf("kana-only word %s/%q: %w", language, kana, err)
+		return 0, fmt.Errorf("kana-only word %s: %w", language, err)
 	}
 	return id, nil
 }

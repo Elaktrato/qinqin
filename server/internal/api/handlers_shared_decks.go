@@ -90,7 +90,7 @@ func (s *server) sharedDecks() *shareddecks.Store {
 func (s *server) writeSharedPreview(w http.ResponseWriter, r *http.Request, view sharedDeckView, language string, words []shareddecks.Word, extra map[string]any) {
 	res, err := shareddecks.Resolve(r.Context(), starter.Lexicon{Store: lexicon.Store{DB: s.db, NoLocal: true}}, language, words)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]resolvedWord, len(res))
@@ -142,12 +142,12 @@ func (s *server) visibleSharedDeck(w http.ResponseWriter, r *http.Request, u *mo
 		return shareddecks.Deck{}, false
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return shareddecks.Deck{}, false
 	}
 	visible, err := shareddecks.VisibleTo(r.Context(), s.db, u.ID, d)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return shareddecks.Deck{}, false
 	}
 	if !visible {
@@ -178,7 +178,7 @@ func (s *socialAPI) handleListSharedDecks(w http.ResponseWriter, r *http.Request
 	}
 	decks, err := s.sharedDecks().List(r.Context(), u.ID, shareddecks.ListQuery{Language: lang, Text: q.Get("q"), Sort: sort})
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]sharedDeckView, 0, len(decks))
@@ -188,7 +188,7 @@ func (s *socialAPI) handleListSharedDecks(w http.ResponseWriter, r *http.Request
 		}
 	}
 	if reach.err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, reach.err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"decks": out})
@@ -203,7 +203,7 @@ func (s *socialAPI) handleGetSharedDeck(w http.ResponseWriter, r *http.Request) 
 	}
 	extra, err := s.standingOf(r, d.ID, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.writeSharedPreview(w, r, sharedDeckOf(d, u), d.Language, d.Words, extra)
@@ -224,23 +224,23 @@ func (s *socialAPI) handleImportSharedDeck(w http.ResponseWriter, r *http.Reques
 	}
 	st := s.sharedDecks()
 	if err := st.CountImport(r.Context(), d.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// #336: the record that lets the importer rate and comment (the
 	// author's own import too, which rates nothing).
 	if err := st.RecordImport(r.Context(), d.ID, u.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	d, err := st.Get(r.Context(), d.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	extra, err := s.standingOf(r, d.ID, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.writeSharedPreview(w, r, sharedDeckOf(d, u), d.Language, d.Words, extra)
@@ -319,7 +319,7 @@ func (s *socialAPI) handlePublishSharedDeck(w http.ResponseWriter, r *http.Reque
 	if in.GroupID != nil {
 		st, err := groups.StandingOf(r.Context(), s.db, *in.GroupID, u.ID)
 		if err != nil && !errors.Is(err, groups.ErrNotFound) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if err != nil || !st.Active() {
@@ -334,7 +334,7 @@ func (s *socialAPI) handlePublishSharedDeck(w http.ResponseWriter, r *http.Reque
 		writeError(w, http.StatusNotFound, "not_found", "No such deck.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	case len(words) == 0:
 		writeError(w, http.StatusUnprocessableEntity, "shared_deck_empty", "This deck has no words to share.")
@@ -353,7 +353,7 @@ func (s *socialAPI) handlePublishSharedDeck(w http.ResponseWriter, r *http.Reque
 	}
 	d, created, err := s.sharedDecks().Publish(r.Context(), p)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	status := http.StatusOK
@@ -405,18 +405,18 @@ func (s *server) deleteSharedDeck(w http.ResponseWriter, r *http.Request, u *mod
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := st.Delete(r.Context(), id); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if admin {
 		owner := d.UserID
 		if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "shared_deck_removed", ActorID: u.ID, TargetID: &owner,
 			Detail: map[string]any{"deckId": d.ID}}); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
@@ -429,12 +429,12 @@ func (s *socialAPI) handleAdminSharedDecks(w http.ResponseWriter, r *http.Reques
 	u := userOf(r)
 	on, err := shareddecks.RequireApproval(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	pending, err := s.sharedDecks().Pending(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]sharedDeckView, len(pending))
@@ -459,12 +459,12 @@ func (s *socialAPI) handlePutSharedDeckSettings(w http.ResponseWriter, r *http.R
 		return
 	}
 	if err := shareddecks.SetRequireApproval(r.Context(), s.db, *in.RequireApproval); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "shared_deck_approval_changed", ActorID: u.ID,
 		Detail: map[string]any{"enabled": *in.RequireApproval}}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"requireApproval": *in.RequireApproval})
@@ -484,13 +484,13 @@ func (s *socialAPI) handleApproveSharedDeck(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	owner := d.UserID
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "shared_deck_approved", ActorID: u.ID, TargetID: &owner,
 		Detail: map[string]any{"deckId": d.ID}}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"deck": sharedDeckOf(d, u)})

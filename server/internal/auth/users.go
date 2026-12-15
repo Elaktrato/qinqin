@@ -77,11 +77,11 @@ func CreateUserWith(ctx context.Context, ex dbx.Execer, nu NewUser) (model.User,
 			}
 			return model.User{}, ErrUsernameTaken
 		}
-		return model.User{}, fmt.Errorf("insert user %q: %w", nu.Username, err)
+		return model.User{}, fmt.Errorf("insert user: %w", err)
 	}
 	id, err := res.LastInsertId()
 	if err != nil {
-		return model.User{}, fmt.Errorf("insert user %q: last insert id: %w", nu.Username, err)
+		return model.User{}, fmt.Errorf("insert user: last insert id: %w", err)
 	}
 	return model.User{ID: id, Username: nu.Username, Admin: nu.Admin, Email: nu.Email,
 		EmailVerified: verified != nil, MustChangePassword: nu.MustChange, CreatedAt: created}, nil

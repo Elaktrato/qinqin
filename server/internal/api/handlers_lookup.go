@@ -194,7 +194,7 @@ func (s *dictAPI) handleLookup(w http.ResponseWriter, r *http.Request) {
 	}
 	if err != nil {
 		log.Printf("lookup %s: %v", language, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	results := make([]lookupResult, 0, len(found))

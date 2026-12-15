@@ -182,7 +182,7 @@ func (s *adminAPI) handleAdminStorage(w http.ResponseWriter, r *http.Request) {
 	}
 	top, err := namedUsers(r.Context(), s.db, rep.Users[:min(len(rep.Users), storageTopUsers)])
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ids := make([]int64, 0, len(rep.Largest))
@@ -191,7 +191,7 @@ func (s *adminAPI) handleAdminStorage(w http.ResponseWriter, r *http.Request) {
 	}
 	names, err := usernames(r.Context(), s.db, ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	items := make([]storageItem, 0, len(rep.Largest))
@@ -250,7 +250,7 @@ func (s *adminAPI) handleAdminStorageUsers(w http.ResponseWriter, r *http.Reques
 	page := rep.Users[min(offset, len(rep.Users)):min(offset+limit, len(rep.Users))]
 	users, err := namedUsers(r.Context(), s.db, page)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"computedAt": rep.ComputedAt, "total": len(rep.Users), "users": users})
@@ -299,7 +299,7 @@ func (s *adminAPI) handleAdminClearAIAudio(w http.ResponseWriter, r *http.Reques
 		return
 	case err != nil:
 		log.Printf("storage: clear the AI audio of user %d: %v", id, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.markStorageStale()
@@ -318,7 +318,7 @@ func (s *adminAPI) handleAdminPruneBackups(w http.ResponseWriter, r *http.Reques
 	files, bytes := pruneOlderSafetyExports(s.dataDir)
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "safety_exports_pruned", ActorID: admin.ID,
 		Detail: map[string]any{"count": files, "bytes": bytes}}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.markStorageStale()
