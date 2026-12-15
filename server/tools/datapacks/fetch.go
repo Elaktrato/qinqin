@@ -104,7 +104,10 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 			fmt.Fprintf(f.Log, "%-22s up to date (%s)\n", e.ID, e.Version)
 			return writeState(packs, e.ID, e.SHA256)
 		}
-		if state == "" && !force {
+		// A folder without a manifest holds no pack (leftovers of a pack git
+		// no longer tracks): it is replaced like an outdated one.
+		_, merr := os.Stat(filepath.Join(dir, "manifest.json"))
+		if state == "" && !force && merr == nil {
 			return fmt.Errorf("%s exists but was not fetched by this tool (a local build?): move it away, or pass --force to replace it", dir)
 		}
 	}

@@ -20,7 +20,7 @@ import (
 const lockName = "remote-packs.tsv"
 
 // lockHeader opens the written list. Lines starting with # are comments.
-const lockHeader = `# The bundled data packs that are not in git (#421): each is a zip on a GitHub release, pinned here by its
+const lockHeader = `# The large bundled data packs (#421): each is published as a zip on a GitHub release, pinned here by its
 # size and SHA-256. Written by ` + "`go run ./tools/datapacks pack`" + ` (from server/), never edited by hand.
 # Download and check them with ` + "`make data`" + ` (or ` + "`go run ./tools/datapacks fetch`" + `); docs/wiki/Data-and-licences.md.
 # id	version	bytes	sha256	url

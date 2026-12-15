@@ -81,13 +81,15 @@ any zip that does not match its pin. A pack folder that already matches its pin 
 ### Refreshing a remote pack
 
 1. Rebuild the pack into `plugins/data/<id>` with its tool (for example `go run ./tools/tatoeba build`).
-2. From `server/`, run `go run ./tools/datapacks pack --release data-YYYY-MM-DD <id>`: it writes `dist/data/<id>.zip`
-   (the same files always give the same bytes) and pins it in `remote-packs.tsv` under that release.
-3. Upload the zip: `gh release create data-YYYY-MM-DD --prerelease --latest=false dist/data/<id>.zip` (or
-   `gh release upload` to a release that exists), then commit the list. The `data-release` workflow checks every pinned
-   zip after the list changes on `develop` or `main`. Run by hand with `source_ref` set to a branch whose
-   `plugins/data/<id>` holds the pack, it rebuilds the zips that are not published yet, checks them against their pins
-   and uploads them itself.
+2. From `server/`, with the Go that `server/go.mod` names (`GOTOOLCHAIN=go1.27.5` if yours is newer: the pins rely on
+   that Go's compression), run `go run ./tools/datapacks pack --release data-YYYY-MM-DD <id>`. It writes
+   `dist/data/<id>.zip` at the repository root (the same files always give the same bytes) and pins it in
+   `remote-packs.tsv` under that release.
+3. Upload the zip from the repository root: `gh release create data-YYYY-MM-DD --prerelease --latest=false
+   dist/data/<id>.zip` (or `gh release upload` to a release that exists), then commit the list. Without upload rights,
+   the `data-release` workflow can do it: when the list changes on `develop` or `main`, it checks every published zip
+   and rebuilds, checks against its pin and uploads every zip that is not published yet whose pack folder is in that
+   commit; run by hand, `source_ref` names a branch whose `plugins/data/<id>` holds the pack instead.
 
 ## The HSK lists
 

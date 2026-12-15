@@ -9,7 +9,7 @@
 //	go run ./tools/datapacks check [id...]
 //
 // fetch downloads every pinned pack that is missing or out of date into
-// plugins/data (gitignored there), checks its size and SHA-256 and unpacks
+// plugins/data, checks its size and SHA-256 and unpacks
 // it; --from takes the zips from a folder instead (a manual download, for a
 // machine without internet). pack builds the zips of pack directories into
 // dist/data and pins them in the list under the release tag they will be

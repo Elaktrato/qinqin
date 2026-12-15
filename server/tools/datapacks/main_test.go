@@ -405,3 +405,17 @@ func TestCommittedListMatchesThePacks(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestFetchReplacesAFolderWithoutAPack(t *testing.T) {
+	_, srv, e := published(t, "demo", "1")
+	packs := t.TempDir()
+	os.MkdirAll(filepath.Join(packs, "demo"), 0o755)
+	os.WriteFile(filepath.Join(packs, "demo", "leftover.txt"), []byte("x"), 0o644)
+	f := &fetcher{Client: srv.Client(), Log: io.Discard}
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(packs, "demo", "leftover.txt")); err == nil {
+		t.Error("the leftover folder was not replaced")
+	}
+}

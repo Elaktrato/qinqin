@@ -62,30 +62,40 @@ jobs:
           if [ -d source/plugins/data ]; then packs="$PWD/source/plugins/data"; fi
           built="$RUNNER_TEMP/built"
           mkdir -p "$built"
-          while IFS="$(printf '\t')" read -r id version bytes sum url; do
+          # The list is read on descriptor 3, so no command in the loop can swallow it from stdin.
+          while IFS=$'\t' read -r -u 3 id version bytes sum url; do
             case "$id" in ''|'#'*) continue ;; esac
             tag="$(basename "$(dirname "$url")")"
             case "$url" in "https://github.com/$REPO/releases/download/$tag/$id.zip") ;; *)
               echo "::error::$id: $url is not an asset of this repository's releases"; exit 1 ;;
             esac
-            assets="$(gh api "repos/$REPO/releases/tags/$tag" --jq '.assets[].name' 2>/dev/null || true)"
-            if printf '%s\n' "$assets" | grep -qxF "$id.zip"; then
-              echo "$id: published in $tag"
-              continue
+            # Only "release not found" means not published; any other API failure stops the run.
+            if assets="$(gh release view "$tag" --repo "$REPO" --json assets --jq '.assets[].name' 2>"$RUNNER_TEMP/view.err")"; then
+              if grep -qxF "$id.zip" <<<"$assets"; then
+                echo "$id: published in $tag"
+                continue
+              fi
+              release_exists=1
+            elif grep -qi 'release not found' "$RUNNER_TEMP/view.err"; then
+              release_exists=0
+            else
+              cat "$RUNNER_TEMP/view.err" >&2
+              echo "::error::could not read release $tag"
+              exit 1
             fi
             if [ ! -d "$packs/$id" ]; then
               echo "::error::$id is pinned to $url, which is not published, and $packs/$id is missing: upload the zip by hand"
               exit 1
             fi
-            (cd server && go run ./tools/datapacks check --lock "$lock" --packs "$packs" --out "$built" "$id")
-            if ! gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            (cd server && go run ./tools/datapacks check --lock "$lock" --packs "$packs" --out "$built" "$id") </dev/null
+            if [ "$release_exists" = 0 ]; then
               gh release create "$tag" --repo "$REPO" --target "$SHA" --prerelease --latest=false \
                 --title "qinqin data $tag" \
-                --notes "Data packs for qinqin's seed (#421), pinned by size and SHA-256 in plugins/data/remote-packs.tsv. Each zip holds one pack folder with its manifest.json, LICENSE and ATTRIBUTION.md; the licences differ per pack (docs/sources.md). \`make data\` downloads and checks them; Settings → Data installs a zip as it is."
+                --notes "Data packs for qinqin's seed (#421), pinned by size and SHA-256 in plugins/data/remote-packs.tsv. Each zip holds one pack folder with its manifest.json, LICENSE and ATTRIBUTION.md; the licences differ per pack (docs/sources.md). \`make data\` downloads and checks them; Settings → Data installs a zip as it is." </dev/null
             fi
-            gh release upload "$tag" "$built/$id.zip" --repo "$REPO"
+            gh release upload "$tag" "$built/$id.zip" --repo "$REPO" </dev/null
             echo "$id: uploaded to $tag"
-          done < "$lock"
+          done 3< "$lock"
       # Every pinned zip, downloaded the way a checkout and the image get it, matches its pin.
       - name: Fetch every pinned pack
         working-directory: server
