@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 
@@ -65,6 +66,12 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 	if len(tools) == 0 {
 		return // nothing to run apart
 	}
+	// The launcher kills every process of its user between runs, so that
+	// user must have none (a uid shared with the host, pid: host).
+	if pid, found := processOf(uid); found {
+		log.Printf("QINQIN_HELPER_AS: uid %d already runs process %d; give the helpers a uid of their own (the launcher kills its user's processes); the helpers run as the server's user", uid, pid)
+		return
+	}
 	f, err := launchHelper(uid, gid, tools)
 	if err != nil {
 		log.Printf("QINQIN_HELPER_AS: the helper launcher did not start (%v); the helpers run as the server's user", err)
@@ -110,8 +117,45 @@ func launchHelper(uid, gid int, tools map[string]string) (*os.File, error) {
 		ours.Close()
 		return nil, err
 	}
-	go func() { _ = cmd.Wait() }() // reaped by the server, often pid 1
+	go func() {
+		// The launcher ends only once the server has (its socket closes)
+		// or when something killed it: a helper of its own user that
+		// escaped would then outlive every sweep. Stop, so that the
+		// container restarts with none left, rather than go on without.
+		launcherEnded(cmd.Wait())
+	}()
 	return ours, nil
+}
+
+// launcherEnded stops the server once its launcher is gone (a test that
+// closes its launcher replaces it).
+var launcherEnded = func(err error) {
+	log.Fatalf("QINQIN_HELPER_AS: the helper launcher ended (%v); stopping so that a restart clears its user's processes", err)
+}
+
+// processOf reports a process that runs as uid (its real uid), from /proc.
+func processOf(uid int) (int, bool) {
+	entries, err := os.ReadDir("/proc")
+	if err != nil {
+		return 0, false
+	}
+	want := strconv.Itoa(uid)
+	for _, e := range entries {
+		pid, err := strconv.Atoi(e.Name())
+		if err != nil {
+			continue
+		}
+		b, err := os.ReadFile(filepath.Join("/proc", e.Name(), "status"))
+		if err != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(b), "\n") {
+			if f := strings.Fields(line); len(f) > 1 && f[0] == "Uid:" && f[1] == want {
+				return pid, true
+			}
+		}
+	}
+	return 0, false
 }
 
 // helperLauncherCmd is `qinqin helper-launcher name=path...`, started by

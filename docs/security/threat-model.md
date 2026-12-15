@@ -220,7 +220,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| E | A crafted image or text exploits Tesseract or the speech engine | Separate processes; Tesseract runs as uid 10002 (unreadable binary, launcher kills its user's other processes between runs) and only sees a JPEG the server encoded itself; the speech engine gets input from at most 200 code points of normalised text and only the ONNX Runtime library path in its environment | The speech engine shares the server's user, file system and network inside the container; Tesseract shares the network, files everyone may read (a secret mounted world-readable) and, while runs overlap, the other run (accepted, #574) |
+| E | A crafted image or text exploits Tesseract or the speech engine | Separate processes; Tesseract runs as uid 10002 (unreadable binary, launcher kills its user's other processes between runs; the server stops if the launcher ends) and only sees a JPEG the server encoded itself; the speech engine gets input from at most 200 code points of normalised text and only the ONNX Runtime library path in its environment | The speech engine shares the server's user, file system and network inside the container; Tesseract shares the network, files everyone may read (a secret mounted world-readable) and, while runs overlap, the other run (accepted, #574) |
 | D | A helper hangs or eats memory | Timeouts, concurrency limits, the speech queue, idle unload | none |
 
 ### 10. AI providers as content

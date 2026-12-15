@@ -21,6 +21,9 @@ func TestMain(m *testing.M) {
 		}
 		os.Exit(0)
 	}
+	// The launchers the tests start end when the tests close them, which
+	// stops a real server; here it is expected.
+	launcherEnded = func(error) {}
 	os.Exit(m.Run())
 }
 
@@ -125,6 +128,17 @@ func TestHelperLauncherSweepsEscapedProcessesAsRoot(t *testing.T) {
 	}
 	if got := run(count); got != "0" {
 		t.Fatalf("%s processes of the last run outlived it", got)
+	}
+}
+
+// TestProcessOf finds this test's own process by its uid, and none of a uid
+// nobody runs as.
+func TestProcessOf(t *testing.T) {
+	if _, found := processOf(os.Getuid()); !found {
+		t.Fatal("no process of this test's own uid")
+	}
+	if pid, found := processOf(4093000); found {
+		t.Fatalf("process %d of an unused uid", pid)
 	}
 }
 
