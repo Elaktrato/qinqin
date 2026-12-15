@@ -15,7 +15,7 @@ export { AddonWorker } from './worker';
 // The background's runtime messages and the browser objects it reads, shared with the sender (browser.ts).
 export {
 	workerMessage,
-	type KeyStore,
+	type StorageArea,
 	type PageSettingsMessage,
 	type Sender,
 	type WorkerMessage,

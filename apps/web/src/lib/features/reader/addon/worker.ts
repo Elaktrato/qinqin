@@ -7,7 +7,7 @@
 // never enters a web page's process (docs/contracts/addon/README.md "The frame key").
 
 import { pageSettingsOf, readEnabled, readSettings } from './settings';
-import { parseWorkerMessage, type KeyStore, type PageSettingsMessage, type Sender } from './workerProtocol';
+import { parseWorkerMessage, type StorageArea, type PageSettingsMessage, type Sender } from './workerProtocol';
 
 /** How long a registered key waits for its frame's claim (the content script registers right before it connects). */
 export const FRAME_KEY_TTL_MS = 30_000;
@@ -17,7 +17,7 @@ export interface WorkerDeps {
 	/** The add-on's own id (`runtime.id`). */
 	extensionId: string;
 	/** Where the keys live (`storage.session`: the background's alone, gone when the browser closes). */
-	store: KeyStore;
+	store: StorageArea;
 	loadSettings: () => Promise<unknown>;
 	/** The stored on/off switch (`enabled`, #372), as stored. */
 	loadEnabled: () => Promise<unknown>;

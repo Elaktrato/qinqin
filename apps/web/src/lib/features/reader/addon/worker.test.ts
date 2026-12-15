@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AddonWorker, FRAME_KEY_TTL_MS } from './worker';
-import { parsePageSettingsMessage, parseWorkerMessage, type KeyStore, type Sender } from './workerProtocol';
+import { parsePageSettingsMessage, parseWorkerMessage, type StorageArea, type Sender } from './workerProtocol';
 
 // The add-on's background (#58): a frame key counts only when the add-on's own content script registered it, and
 // the frame page claims it once, in time, in the same tab. A page that embeds frame.html with a key it chose has no
@@ -12,7 +12,7 @@ const CONTENT: Sender = { id: ID, url: 'https://site.example/page', tab: { id: 7
 const FRAME: Sender = { id: ID, url: `chrome-extension://${ID}/frame.html#${KEY}`, tab: { id: 7 } };
 const SETTINGS = { server: 'https://qinqin.example', token: 'qq_fake_token_for_tests', workspaceId: 3, trigger: 'alt' };
 
-function memoryStore(): KeyStore & { data: Record<string, unknown> } {
+function memoryStore(): StorageArea & { data: Record<string, unknown> } {
 	const data: Record<string, unknown> = {};
 	return {
 		data,

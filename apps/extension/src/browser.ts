@@ -6,7 +6,7 @@ import {
 	dimPixels,
 	workerMessage,
 	type AddonBrowser,
-	type KeyStore,
+	type StorageArea,
 	type PageSettingsMessage,
 	type Sender,
 	type ToolbarAction,
@@ -21,8 +21,8 @@ const ENABLED = 'enabled';
 type OnMessage = (message: unknown, sender: Sender, sendResponse: (answer: unknown) => void) => boolean | undefined;
 export interface Ext {
 	storage: {
-		local: KeyStore;
-		session: KeyStore;
+		local: StorageArea;
+		session: StorageArea;
 		onChanged: {
 			addListener(fn: (changes: Record<string, unknown>, area: string) => void): void;
 			removeListener(fn: unknown): void;

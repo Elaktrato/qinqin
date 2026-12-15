@@ -27,7 +27,7 @@ export interface Sender {
 }
 
 /** A storage area (`storage.local`, `storage.session`), as far as the add-on uses one. */
-export interface KeyStore {
+export interface StorageArea {
 	get(key: string | null): Promise<Record<string, unknown>>;
 	set(items: Record<string, unknown>): Promise<void>;
 	remove(keys: string | string[]): Promise<void>;
