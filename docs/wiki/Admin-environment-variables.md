@@ -8,7 +8,7 @@ Set them in a `.env` file next to `docker-compose.yml`, in the shell, or (Portai
 |---|---|
 | `QINQIN_IMAGE` | The image to run. Default `ghcr.io/elaktrato/qinqin:latest`; for production pin a release such as `ghcr.io/elaktrato/qinqin:v0.6.0` ([Deploying](Admin-deploying#release-images-and-versions)). The compose file also passes it into the container, so Server admin → Updates knows which tag runs |
 | `QINQIN_PORT` | The published host port. Default 8080 (the container always listens on 8080); `127.0.0.1:8080` publishes it on loopback only |
-| `QINQIN_DATA_VOLUME` | Default `qinqin-data`, a named volume that works everywhere, Portainer included. A value starting with `./` or `/` bind-mounts that host directory instead: `./data` (next to the compose file; plain compose only, a relative path is unreliable in Portainer; also the way to keep an old quick-start install) or an absolute path such as `/srv/qinqin/data`. The directory must be writable by root, the user the image runs as |
+| `QINQIN_DATA_VOLUME` | Default `qinqin-data`, a named volume that works everywhere, Portainer included. A value starting with `./` or `/` bind-mounts that host directory instead: `./data` (next to the compose file; plain compose only, a relative path is unreliable in Portainer; also the way to keep an old quick-start install) or an absolute path such as `/srv/qinqin/data`. The container gives it to its own user (uid 10001) at the first start; a directory another non-root user owns must be given to `10001:10001` first ([The server's user](Admin-hardening#the-container-and-the-host)) |
 
 ## Server variables
 

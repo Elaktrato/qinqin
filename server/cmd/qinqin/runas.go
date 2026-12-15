@@ -49,7 +49,10 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 // (os.SameFile), so a link swapped in for a directory halfway (a process of
 // the new user may already run: a `docker compose exec` next to the server)
 // is never followed; a link itself is changed, never followed. It enters and
-// changes no mount point below dir (mounts lists them; an entry on another
+// changes no mount point below dir: an entry whose mount id (statx) differs
+// from dir's is left, decided per entry through the directory's handle, so a
+// renamed parent cannot lead into a mount; where the kernel reports no mount
+// id, mounts (by path) and the device decide (mounts lists them; an entry on another
 // device counts as one), so a bind mount keeps its owners, and it changes a
 // file with more than one hard link only when it found every one of its names
 // inside dir (a backup's staged copy of an avatar), since another name may be
@@ -82,6 +85,15 @@ func handOverReport(dir string, from, uid, gid int, mounts map[string]bool) (cha
 		return 0, 0, nil, err
 	}
 	w := walker{from: from, uid: uid, gid: gid, mounts: mounts, dev: device(top), multi: map[uint64]*linkSet{}}
+	if f, err := root.Open("."); err == nil {
+		w.mnt, w.hasMnt, err = mountIDOf(f, "")
+		f.Close()
+		if err != nil {
+			return 0, 0, nil, err
+		}
+	} else {
+		return 0, 0, nil, err
+	}
 	w.dir(root, dir, ".")
 	// Files whose every hard link is inside dir, through the top root.
 	for _, ls := range w.multi {
@@ -112,6 +124,9 @@ func handOverReport(dir string, from, uid, gid int, mounts map[string]bool) (cha
 	return w.changed + n, w.linked, w.mountsLeft, err
 }
 
+// mountIDOf is mountID; a test swaps it to check the fallback by path.
+var mountIDOf = mountID
+
 type walker struct {
 	from, uid, gid  int
 	mounts          map[string]bool
@@ -120,6 +135,23 @@ type walker struct {
 	err             error
 	multi           map[uint64]*linkSet // by inode: root-owned files with more than one link
 	mountsLeft      []string
+	mnt             uint64 // the top directory's mount id, when hasMnt
+	hasMnt          bool
+}
+
+// otherMount reports whether name in the directory d (open as f) is on
+// another mount than the top directory, or is a mount point listed by path.
+func (w *walker) otherMount(f *os.File, name, full string, st fs.FileInfo) (bool, error) {
+	if w.hasMnt {
+		id, ok, err := mountIDOf(f, name)
+		if err != nil {
+			return false, err
+		}
+		if ok {
+			return id != w.mnt, nil
+		}
+	}
+	return w.mounts[full] || device(st) != w.dev, nil
 }
 
 // linkSet is the names inside dir of one file with several hard links.
@@ -143,6 +175,12 @@ func (w *walker) keep(err error) {
 // dir hands over what is in the directory r (at path p, rel inside the top
 // directory), depth first.
 func (w *walker) dir(r *os.Root, p, rel string) {
+	f, err := r.Open(".")
+	if err != nil {
+		w.keep(err)
+		return
+	}
+	defer f.Close()
 	entries, err := fs.ReadDir(r.FS(), ".")
 	if err != nil {
 		w.keep(err)
@@ -157,7 +195,12 @@ func (w *walker) dir(r *os.Root, p, rel string) {
 			w.keep(err)
 			continue
 		}
-		if w.mounts[full] || device(st) != w.dev {
+		other, err := w.otherMount(f, name, full, st)
+		if err != nil {
+			w.keep(err)
+			continue
+		}
+		if other {
 			if owner(st) == w.from {
 				w.mountsLeft = append(w.mountsLeft, full)
 			}
@@ -173,6 +216,21 @@ func (w *walker) dir(r *os.Root, p, rel string) {
 				sub.Close()
 				w.keep(fmt.Errorf("%s changed while it was walked", full))
 				continue
+			}
+			if w.hasMnt {
+				sf, err := sub.Open(".")
+				if err != nil {
+					sub.Close()
+					w.keep(err)
+					continue
+				}
+				id, ok, err := mountIDOf(sf, "")
+				sf.Close()
+				if err != nil || (ok && id != w.mnt) {
+					sub.Close()
+					w.keep(fmt.Errorf("%s changed while it was walked", full))
+					continue
+				}
 			}
 			w.dir(sub, full, relName)
 			sub.Close()
@@ -613,7 +671,13 @@ func handOverAll(getenv func(string) string, data string, uid, gid int) string {
 		}
 	}
 	for _, name := range []string{"QINQIN_COMMON_PASSWORDS_FILE", "QINQIN_METRICS_TOKEN_FILE", "QINQIN_UPDATE_PROVIDER_TOKEN_FILE", "QINQIN_UPDATE_URL_FILE"} {
-		if p := strings.TrimSpace(getenv(name)); p != "" && !readableBy(p, uid, gid) {
+		p := strings.TrimSpace(getenv(name))
+		if abs, err := filepath.Abs(p); err == nil && p != "" {
+			if _, in := insideDir(filepath.Clean(abs), data); in {
+				continue // handed over with the data directory
+			}
+		}
+		if p != "" && !readableBy(p, uid, gid) {
 			return fmt.Sprintf("%s (%s) is not readable by uid %d; make it readable by that user on the host (e.g. chown %d)", name, p, uid, uid)
 		}
 	}

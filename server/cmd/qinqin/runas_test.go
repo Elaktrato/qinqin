@@ -38,6 +38,11 @@ func must(t *testing.T, err error) {
 func me() (int, int) { return os.Getuid(), os.Getgid() }
 
 func TestHandOverWalksEverythingButMountsAndLinks(t *testing.T) {
+	// Where the kernel reports no mount id, the mount points by path decide
+	// (these are not real mounts).
+	saved := mountIDOf
+	mountIDOf = func(*os.File, string) (uint64, bool, error) { return 0, false, nil }
+	defer func() { mountIDOf = saved }()
 	dir := t.TempDir()
 	must(t, os.MkdirAll(filepath.Join(dir, "backups", "old"), 0o700))
 	must(t, os.MkdirAll(filepath.Join(dir, "mnt", "inside"), 0o700))
@@ -560,5 +565,69 @@ func TestBackupDirAboveTheDataAsRoot(t *testing.T) {
 		if owner(st) != 0 {
 			t.Fatalf("%s was handed over", p)
 		}
+	}
+}
+
+// TestBindMountBelowARenamedParentAsRoot: a bind mount from the same file
+// system, nested below a directory, is left even when that directory has
+// another name than the mount table says (uid 10001 can rename it during a
+// root start). Mount ids decide, not paths.
+func TestBindMountBelowARenamedParentAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	host := filepath.Join(base, "host")
+	data := filepath.Join(base, "data")
+	must(t, os.MkdirAll(host, 0o755))
+	must(t, os.WriteFile(filepath.Join(host, "shadow"), nil, 0o600))
+	must(t, os.MkdirAll(filepath.Join(data, "a", "m"), 0o700))
+	if err := exec.Command("mount", "--bind", host, filepath.Join(data, "a", "m")).Run(); err != nil {
+		t.Skipf("cannot bind-mount here: %v", err)
+	}
+	defer exec.Command("umount", filepath.Join(data, "b", "m")).Run()
+	defer exec.Command("umount", filepath.Join(data, "a", "m")).Run()
+	must(t, os.Rename(filepath.Join(data, "a"), filepath.Join(data, "b")))
+	n, _, left, err := handOverReport(data, 0, 10001, 10001, mountPoints())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range []string{host, filepath.Join(host, "shadow")} {
+		st, err := os.Lstat(p)
+		must(t, err)
+		if owner(st) != 0 {
+			t.Fatalf("%s inside a bind mount was handed over (n=%d)", p, n)
+		}
+	}
+	if len(left) != 1 || left[0] != filepath.Join(data, "b", "m") {
+		t.Fatalf("left %v, want the mount point under its new name", left)
+	}
+}
+
+// TestSecretInsideTheDataAsRoot: a root-only secret under the data directory
+// (the compose file's example puts the common-passwords list there) is
+// handed over with it and does not keep root.
+func TestSecretInsideTheDataAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "8" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	must(t, os.Chmod(base, 0o755))
+	data := filepath.Join(base, "data")
+	must(t, os.MkdirAll(data, 0o700))
+	secret := filepath.Join(data, "common-passwords.txt.gz")
+	must(t, os.WriteFile(secret, []byte("x"), 0o600))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestSecretInsideTheDataAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=8", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_COMMON_PASSWORDS_FILE="+secret)
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
+		t.Fatalf("%v: %s", err, out)
 	}
 }

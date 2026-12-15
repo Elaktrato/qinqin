@@ -250,8 +250,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
   directory to uid 10001 (#574); it does that, then drops to that user for good before it parses a flag or reads a
   request, `docker compose exec` commands too. Until then it reads only its environment, `/proc/self/mountinfo` and
   `status`, the mode bits of the `QINQIN_*_FILE` files (links followed), and the listings and owners of the directories it hands over, each held open as an `os.Root` (no link is
-  followed, even one swapped in mid-walk; no mount point listed in mountinfo or entry on another device is changed or
-  entered; a file with several hard links is changed only when all of them are inside; a backup or agent directory is
+  followed, even one swapped in mid-walk; no entry on another mount (by statx mount id, per entry through the directory's handle; by mountinfo path and
+  device on kernels before 5.8) is changed or entered; a file with several hard links is changed only when all of them are inside; a backup or agent directory is
   changed only when neither it nor a directory above it is a link or another user's, and inside the data directory
   only through an `os.Root` on it). A data directory below a directory that is a link or not root's stops the command. An empty `QINQIN_RUN_AS`
   keeps uid 0, and so does a container without CAP_SETUID until uid 10001 owns the data directory (then it stops); a directory it may not hand over, an unreadable secret or a failed

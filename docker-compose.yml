@@ -40,8 +40,9 @@
 #                    bind mount of a host directory instead: ./data (next to
 #                    this file; plain compose only, a relative path is
 #                    unreliable in Portainer) or an absolute path such as
-#                    /srv/qinqin/data. The directory must be writable by root,
-#                    the user the image runs as.
+#                    /srv/qinqin/data. The container gives it to its own
+#                    user (uid 10001) at the first start; one another non-root
+#                    user owns must be chowned to 10001:10001 first.
 #   QINQIN_SECRET_PREVIOUS  only while rotating: the OLD secret, for one restart
 #                    or `qinqin secret rotate` (docs/wiki/Admin-secrets.md).
 #   QINQIN_TOKEN_DAYS       default lifetime of a personal access token (90).
