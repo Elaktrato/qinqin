@@ -120,7 +120,7 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		ctx.session.workspaces.set({ list: [zh, ja], current: zh });
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
 		render(Page, { context: ctx.context });
-		const list = screen.getByRole('list', { name: 'Workspaces' });
+		const list = await screen.findByRole('list', { name: 'Workspaces' });
 		expect(within(list).getByRole('button', { name: 'Move Japanese up' })).toBeTruthy();
 		expect((within(list).getByRole('button', { name: 'Move Chinese up' }) as HTMLButtonElement).disabled).toBe(
 			true
@@ -137,13 +137,13 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
 		const moveTo = vi.spyOn(ctx.session.workspaces, 'moveTo').mockResolvedValue();
 		render(Page, { context: ctx.context });
-		await fireEvent.click(screen.getByRole('button', { name: 'Move Japanese up' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Move Japanese up' }));
 		expect(moveTo).toHaveBeenCalledWith(2, 0);
 	});
 
 	it('shows a loading note, not "No workspaces yet.", until the list has arrived', async () => {
 		render(Page, { context: ctx.context });
-		expect(screen.getByText('Loading workspaces…')).toBeTruthy();
+		expect(await screen.findByText('Loading workspaces…')).toBeTruthy();
 		expect(screen.queryByText('No workspaces yet.')).toBeNull();
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
 		await waitFor(() => expect(screen.getByText('No workspaces yet.')).toBeTruthy());
@@ -152,6 +152,8 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 
 	it("the drawer's + lands on the New workspace heading (#new-workspace, focusable by script)", async () => {
 		render(Page, { context: ctx.context });
+		// The screen loads on demand (Lazy): wait for it.
+		await waitFor(() => expect(document.getElementById('new-workspace')).not.toBeNull());
 		const heading = document.getElementById('new-workspace');
 		expect(heading?.textContent).toBe('New workspace');
 		expect(heading?.getAttribute('tabindex')).toBe('-1');
@@ -160,7 +162,7 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 	it('after a failed shell load: the error with Try again, and it recovers', async () => {
 		ctx.session.workspaces.loadError = 'Could not load workspaces.';
 		render(Page, { context: ctx.context });
-		expect(screen.getByText('Could not load workspaces.')).toBeTruthy();
+		expect(await screen.findByText('Could not load workspaces.')).toBeTruthy();
 		vi.mocked(api).mockImplementation((async (url: string) =>
 			url === '/api/workspaces'
 				? [{ id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' }]

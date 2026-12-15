@@ -8,46 +8,8 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
-	import BlockedPeople from '#lib/safety/BlockedPeople.svelte';
-	import AccountSettings from '#lib/settings/AccountSettings.svelte';
-	import AccountDelete from '#lib/settings/AccountDelete.svelte';
-	import AccountEmail from '#lib/settings/AccountEmail.svelte';
-	import AccountPassword from '#lib/settings/AccountPassword.svelte';
-	import AccountStorage from '#lib/settings/AccountStorage.svelte';
-	import AccessTokens from '#lib/settings/AccessTokens.svelte';
-	import LinkedAccounts from '#lib/account/LinkedAccounts.svelte';
-	import Passkeys from '#lib/account/Passkeys.svelte';
-	import TwoFactorManage from '#lib/account/TwoFactorManage.svelte';
-	import YourData from '#lib/account/YourData.svelte';
-	import AdminSettings from '#lib/settings/AdminSettings.svelte';
-	import AiSettings from '#lib/settings/AiSettings.svelte';
-	import AiVoiceSettings from '#lib/settings/AiVoiceSettings.svelte';
-	import AppearanceSettings from '#lib/settings/AppearanceSettings.svelte';
-	import AudioSettings from '#lib/settings/AudioSettings.svelte';
-	import SpeakingSettings from '#lib/settings/SpeakingSettings.svelte';
-	import ConjugationSettings from '#lib/settings/ConjugationSettings.svelte';
-	import DictationSettings from '#lib/settings/DictationSettings.svelte';
-	import DictionaryAdd from '#lib/settings/DictionaryAdd.svelte';
-	import DictionaryDetail from '#lib/settings/DictionaryDetail.svelte';
-	import DictionarySettings from '#lib/settings/DictionarySettings.svelte';
-	import FeatureSettings from '#lib/settings/FeatureSettings.svelte';
-	import FeedbackSettings from '#lib/settings/FeedbackSettings.svelte';
-	import HintSettings from '#lib/settings/HintSettings.svelte';
-	import LeechSettings from '#lib/settings/LeechSettings.svelte';
-	import NotificationSettings from '#lib/settings/NotificationSettings.svelte';
-	import RomanisationSettings from '#lib/settings/RomanisationSettings.svelte';
-	import ScriptSettings from '#lib/settings/ScriptSettings.svelte';
-	import SettingsAbout from '#lib/settings/SettingsAbout.svelte';
 	import SettingsList from '#lib/settings/SettingsList.svelte';
-	import ShortcutSettings from '#lib/settings/ShortcutSettings.svelte';
-	import StudyDaySettings from '#lib/settings/StudyDaySettings.svelte';
-	import StudySettings from '#lib/settings/StudySettings.svelte';
-	import ToneSettings from '#lib/settings/ToneSettings.svelte';
-	import VisualAidsSettings from '#lib/settings/VisualAidsSettings.svelte';
-	import WorkspaceManage from '#lib/settings/WorkspaceManage.svelte';
-	import KnownSettings from '#lib/placement/KnownSettings.svelte';
-	import LevelCheck from '#lib/placement/LevelCheck.svelte';
-	import StarterSettings from '#lib/starter/StarterSettings.svelte';
+	import Lazy from '#lib/ui/Lazy.svelte';
 	import {
 		movedTabHref,
 		type SettingsScreen,
@@ -63,6 +25,66 @@
 	const admin = $derived(app.auth.user?.admin === true);
 	const screen = $derived(parseSettingsScreen(page.url.searchParams.get('tab'), admin));
 	const dictionaryId = $derived(Number(page.url.searchParams.get('id')) || 0);
+
+	// Each sub-screen is its own chunk, loaded when it opens (Lazy shows the loading lines meanwhile): opening
+	// Settings does not load every screen, the admin console included. A screen of several parts loads them at once.
+	const screens = {
+		account: () => import('#lib/settings/AccountSettings.svelte'),
+		password: () => import('#lib/settings/AccountPassword.svelte'),
+		twostep: () => import('#lib/account/TwoFactorManage.svelte'),
+		tokens: () => import('#lib/settings/AccessTokens.svelte'),
+		signin: () =>
+			Promise.all([
+				import('#lib/account/Passkeys.svelte'),
+				import('#lib/account/LinkedAccounts.svelte'),
+				import('#lib/settings/AccountEmail.svelte')
+			]),
+		files: () => import('#lib/settings/AccountStorage.svelte'),
+		yourdata: () =>
+			Promise.all([import('#lib/account/YourData.svelte'), import('#lib/settings/AccountDelete.svelte')]),
+		privacy: () => import('#lib/safety/BlockedPeople.svelte'),
+		study: () =>
+			Promise.all([
+				import('#lib/settings/StudySettings.svelte'),
+				import('#lib/settings/StudyDaySettings.svelte')
+			]),
+		known: () =>
+			Promise.all([import('#lib/placement/KnownSettings.svelte'), import('#lib/placement/LevelCheck.svelte')]),
+		timeoff: () => import('#lib/settings/StudySettings.svelte'),
+		scheduling: () => import('#lib/settings/LeechSettings.svelte'),
+		studymore: () =>
+			Promise.all([
+				import('#lib/settings/HintSettings.svelte'),
+				import('#lib/settings/FeedbackSettings.svelte'),
+				import('#lib/settings/DictationSettings.svelte'),
+				import('#lib/settings/ConjugationSettings.svelte'),
+				import('#lib/starter/StarterSettings.svelte')
+			]),
+		display: () =>
+			Promise.all([
+				import('#lib/settings/ScriptSettings.svelte'),
+				import('#lib/settings/RomanisationSettings.svelte'),
+				import('#lib/settings/ToneSettings.svelte')
+			]),
+		aids: () => import('#lib/settings/VisualAidsSettings.svelte'),
+		sound: () =>
+			Promise.all([
+				import('#lib/settings/AudioSettings.svelte'),
+				import('#lib/settings/AiVoiceSettings.svelte'),
+				import('#lib/settings/SpeakingSettings.svelte')
+			]),
+		features: () => import('#lib/settings/FeatureSettings.svelte'),
+		ai: () => import('#lib/settings/AiSettings.svelte'),
+		appearance: () => import('#lib/settings/AppearanceSettings.svelte'),
+		notifications: () => import('#lib/settings/NotificationSettings.svelte'),
+		keyboard: () => import('#lib/settings/ShortcutSettings.svelte'),
+		workspaces: () => import('#lib/settings/WorkspaceManage.svelte'),
+		data: () => import('#lib/settings/DictionarySettings.svelte'),
+		dictionary: () => import('#lib/settings/DictionaryDetail.svelte'),
+		'dictionary-add': () => import('#lib/settings/DictionaryAdd.svelte'),
+		admin: () => import('#lib/settings/AdminSettings.svelte'),
+		about: () => import('#lib/settings/SettingsAbout.svelte')
+	} satisfies Partial<Record<SettingsScreen, () => Promise<unknown>>>;
 
 	// The rows that open a screen under another one (Study → What you know, Scheduling, Time off and More; Reading
 	// aids → Visual aids); Account and Appearance list their own.
@@ -105,105 +127,199 @@
 			{#key screen}
 				<div class="body">
 					{#if screen === 'account'}
-						<AccountSettings />
+						<Lazy load={screens.account}>
+							{#snippet children({ default: AccountSettings })}<AccountSettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'password'}
-						<AccountPassword />
+						<Lazy load={screens.password}>
+							{#snippet children({ default: AccountPassword })}<AccountPassword />{/snippet}
+						</Lazy>
 					{:else if screen === 'twostep'}
-						<TwoFactorManage />
+						<Lazy load={screens.twostep}>
+							{#snippet children({ default: TwoFactorManage })}<TwoFactorManage />{/snippet}
+						</Lazy>
 					{:else if screen === 'tokens'}
-						<AccessTokens />
+						<Lazy load={screens.tokens}>
+							{#snippet children({ default: AccessTokens })}<AccessTokens />{/snippet}
+						</Lazy>
 					{:else if screen === 'signin'}
-						<Passkeys />
-						<LinkedAccounts />
-						<AccountEmail />
+						<Lazy load={screens.signin}>
+							{#snippet children([
+								{ default: Passkeys },
+								{ default: LinkedAccounts },
+								{ default: AccountEmail }
+							])}
+								<Passkeys />
+								<LinkedAccounts />
+								<AccountEmail />
+							{/snippet}
+						</Lazy>
 					{:else if screen === 'files'}
-						<AccountStorage />
+						<Lazy load={screens.files}>
+							{#snippet children({ default: AccountStorage })}<AccountStorage />{/snippet}
+						</Lazy>
 					{:else if screen === 'yourdata'}
-						<YourData />
-						<AccountDelete />
+						<Lazy load={screens.yourdata}>
+							{#snippet children([{ default: YourData }, { default: AccountDelete }])}
+								<YourData />
+								<AccountDelete />
+							{/snippet}
+						</Lazy>
 					{:else if screen === 'privacy'}
-						<BlockedPeople />
+						<Lazy load={screens.privacy}>
+							{#snippet children({ default: BlockedPeople })}<BlockedPeople />{/snippet}
+						</Lazy>
 					{:else if screen === 'study'}
-						<StudySettings part="study" />
-						<StudyDaySettings />
-						<Section>
-							<Row {...below.known} />
-							<Row {...below.scheduling} />
-							<Row {...below.timeoff} />
-							<Row {...below.studymore} />
-						</Section>
+						<Lazy load={screens.study}>
+							{#snippet children([{ default: StudySettings }, { default: StudyDaySettings }])}
+								<StudySettings part="study" />
+								<StudyDaySettings />
+								<Section>
+									<Row {...below.known} />
+									<Row {...below.scheduling} />
+									<Row {...below.timeoff} />
+									<Row {...below.studymore} />
+								</Section>
+							{/snippet}
+						</Lazy>
 					{:else if screen === 'known'}
-						<KnownSettings />
-						<LevelCheck />
+						<Lazy load={screens.known}>
+							{#snippet children([{ default: KnownSettings }, { default: LevelCheck }])}
+								<KnownSettings />
+								<LevelCheck />
+							{/snippet}
+						</Lazy>
 					{:else if screen === 'timeoff'}
-						<StudySettings part="timeoff" />
+						<Lazy load={screens.timeoff}>
+							{#snippet children({ default: StudySettings })}<StudySettings part="timeoff" />{/snippet}
+						</Lazy>
 					{:else if screen === 'scheduling'}
-						<LeechSettings />
+						<Lazy load={screens.scheduling}>
+							{#snippet children({ default: LeechSettings })}<LeechSettings />{/snippet}
+						</Lazy>
 						<Section title={t('settings.scheduling.fsrsTitle')}>
 							<p class="hint">{t('settings.scheduling.fsrsHint')}</p>
 							<Row label={t('settings.scheduling.fsrsOpen')} href="/study/scheduling" />
 						</Section>
 					{:else if screen === 'studymore'}
-						<HintSettings />
-						<FeedbackSettings />
-						<DictationSettings />
-						<ConjugationSettings />
-						<StarterSettings />
+						<Lazy load={screens.studymore}>
+							{#snippet children([
+								{ default: HintSettings },
+								{ default: FeedbackSettings },
+								{ default: DictationSettings },
+								{ default: ConjugationSettings },
+								{ default: StarterSettings }
+							])}
+								<HintSettings />
+								<FeedbackSettings />
+								<DictationSettings />
+								<ConjugationSettings />
+								<StarterSettings />
+							{/snippet}
+						</Lazy>
 					{:else if screen === 'display'}
-						<ScriptSettings />
-						<RomanisationSettings />
-						<ToneSettings />
-						<Section>
-							<Row {...below.aids} />
-						</Section>
+						<Lazy load={screens.display}>
+							{#snippet children([
+								{ default: ScriptSettings },
+								{ default: RomanisationSettings },
+								{ default: ToneSettings }
+							])}
+								<ScriptSettings />
+								<RomanisationSettings />
+								<ToneSettings />
+								<Section>
+									<Row {...below.aids} />
+								</Section>
+							{/snippet}
+						</Lazy>
 					{:else if screen === 'aids'}
-						<VisualAidsSettings />
+						<Lazy load={screens.aids}>
+							{#snippet children({ default: VisualAidsSettings })}<VisualAidsSettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'sound'}
-						{#if session.workspaces.current}
-							{@const active = session.workspaces.current}
-							<AudioSettings
-								settings={active.settings}
-								language={active.language}
-								natural={session.naturalVoice}
-								player={{ play: (clips, rate) => session.player.play(clips, rate) }}
-								onChange={async (patch) =>
-									void (await session.workspaces.setSettings(active.id, patch))}
-							/>
-							<AiVoiceSettings
-								settings={active.settings}
-								language={active.language}
-								onChange={async (patch) =>
-									void (await session.workspaces.setSettings(active.id, patch))}
-							/>
-						{:else}
-							<StateNote kind="no-workspace" layout="inline" />
-						{/if}
-						<!-- Speaking (#136): the microphone and Keep my recordings, settings of this device. -->
-						<SpeakingSettings />
+						<Lazy load={screens.sound}>
+							{#snippet children([
+								{ default: AudioSettings },
+								{ default: AiVoiceSettings },
+								{ default: SpeakingSettings }
+							])}
+								{#if session.workspaces.current}
+									{@const active = session.workspaces.current}
+									<AudioSettings
+										settings={active.settings}
+										language={active.language}
+										natural={session.naturalVoice}
+										player={{ play: (clips, rate) => session.player.play(clips, rate) }}
+										onChange={async (patch) =>
+											void (await session.workspaces.setSettings(active.id, patch))}
+									/>
+									<AiVoiceSettings
+										settings={active.settings}
+										language={active.language}
+										onChange={async (patch) =>
+											void (await session.workspaces.setSettings(active.id, patch))}
+									/>
+								{:else}
+									<StateNote kind="no-workspace" layout="inline" />
+								{/if}
+								<!-- Speaking (#136): the microphone and Keep my recordings, settings of this device. -->
+								<SpeakingSettings />
+							{/snippet}
+						</Lazy>
 					{:else if screen === 'features'}
-						<FeatureSettings />
+						<Lazy load={screens.features}>
+							{#snippet children({ default: FeatureSettings })}<FeatureSettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'ai'}
-						<AiSettings />
+						<Lazy load={screens.ai}>
+							{#snippet children({ default: AiSettings })}<AiSettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'appearance'}
-						<AppearanceSettings part="look" />
+						<Lazy load={screens.appearance}>
+							{#snippet children({ default: AppearanceSettings })}<AppearanceSettings
+									part="look"
+								/>{/snippet}
+						</Lazy>
 					{:else if screen === 'access'}
-						<AppearanceSettings part="reading" />
+						<Lazy load={screens.appearance}>
+							{#snippet children({ default: AppearanceSettings })}<AppearanceSettings
+									part="reading"
+								/>{/snippet}
+						</Lazy>
 					{:else if screen === 'notifications'}
-						<NotificationSettings />
+						<Lazy load={screens.notifications}>
+							{#snippet children({ default: NotificationSettings })}<NotificationSettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'keyboard'}
-						<ShortcutSettings />
+						<Lazy load={screens.keyboard}>
+							{#snippet children({ default: ShortcutSettings })}<ShortcutSettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'workspaces'}
-						<WorkspaceManage />
+						<Lazy load={screens.workspaces}>
+							{#snippet children({ default: WorkspaceManage })}<WorkspaceManage />{/snippet}
+						</Lazy>
 					{:else if screen === 'data'}
-						<DictionarySettings />
+						<Lazy load={screens.data}>
+							{#snippet children({ default: DictionarySettings })}<DictionarySettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'dictionary'}
-						<DictionaryDetail id={dictionaryId} />
+						<Lazy load={screens.dictionary}>
+							{#snippet children({ default: DictionaryDetail })}<DictionaryDetail
+									id={dictionaryId}
+								/>{/snippet}
+						</Lazy>
 					{:else if screen === 'dictionary-add'}
-						<DictionaryAdd />
+						<Lazy load={screens['dictionary-add']}>
+							{#snippet children({ default: DictionaryAdd })}<DictionaryAdd />{/snippet}
+						</Lazy>
 					{:else if screen === 'admin'}
-						<AdminSettings />
+						<Lazy load={screens.admin}>
+							{#snippet children({ default: AdminSettings })}<AdminSettings />{/snippet}
+						</Lazy>
 					{:else if screen === 'about'}
-						<SettingsAbout />
+						<Lazy load={screens.about}>
+							{#snippet children({ default: SettingsAbout })}<SettingsAbout />{/snippet}
+						</Lazy>
 					{/if}
 				</div>
 			{/key}
