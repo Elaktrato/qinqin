@@ -171,6 +171,9 @@ func (s *server) checkBudget(ctx context.Context, userID int64) error {
 // recordServerSpend adds the provider calls a request made with the
 // server's key to the person's month. A row that cannot be written is
 // logged, not returned: the answer was paid for already (#408).
+// recordTimeout bounds recording a call after its own context ended.
+const recordTimeout = 10 * time.Second
+
 func (s *server) recordServerSpend(ctx context.Context, userID int64, calls []ai.CallUsage) {
 	month := aibudget.Month(s.now())
 	for _, c := range calls {

@@ -138,7 +138,12 @@
 		<div class="add">
 			<Select
 				label={t('admin.aiServer.budget.addFor')}
-				bind:value={addScope}
+				value={addScope}
+				onchange={(e) => {
+					// A new scope starts with nobody chosen: an id of one scope never targets the other.
+					addScope = (e.currentTarget as HTMLSelectElement).value === 'user' ? 'user' : 'group';
+					addId = '';
+				}}
 				options={[
 					{ value: 'group', label: t('admin.aiServer.budget.group') },
 					{ value: 'user', label: t('admin.aiServer.budget.user') }

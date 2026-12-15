@@ -171,4 +171,13 @@ describe('Server admin → AI for everyone', () => {
 		);
 		expect(await screen.findByText('Budget saved.')).toBeTruthy();
 	});
+
+	it('a new scope for an added budget starts with nobody chosen', async () => {
+		show();
+		await fireEvent.change(await screen.findByLabelText('Which'), { target: { value: '2' } });
+		expect(screen.getByTestId('ai-budget-form-add')).toBeTruthy();
+		await fireEvent.change(screen.getByLabelText('Add a budget for'), { target: { value: 'user' } });
+		expect(screen.queryByTestId('ai-budget-form-add')).toBeNull();
+		expect((screen.getByLabelText('Which') as HTMLSelectElement).value).toBe('');
+	});
 });

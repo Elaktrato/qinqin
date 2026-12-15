@@ -108,6 +108,11 @@ func (s *server) runAI(r *http.Request, userID int64, kind string, call func(ctx
 // and adds them to the person's month when they went with the server's
 // key. An adapter that reports no Calls made one call.
 func (s *server) recordAICalls(ctx context.Context, userID int64, kind, provider, model string, source ai.Source, res ai.CallResult, callErr error) {
+	// The call's own context may have ended with its deadline: a call that
+	// was sent (and may be billed) is still counted, on the hour and on the
+	// server key's budget.
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), recordTimeout)
+	defer cancel()
 	if res.Model != "" {
 		model = res.Model
 	}

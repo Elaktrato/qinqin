@@ -13,7 +13,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## Changed
 
 - **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
-  Server admin → AI and let chosen groups use it (the new group permission "AI with the server's key", off by
+  Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
   default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per
   group and for the whole server, and the page shows this month's spending. Learners see in Settings → AI that their
   AI comes from the server, their budget, and that their text goes to the provider through the server's account. A
