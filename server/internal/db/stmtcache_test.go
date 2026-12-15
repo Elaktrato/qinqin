@@ -39,6 +39,17 @@ func cacheOf(t *testing.T, sqlDB *sql.DB, f func(conn *sql.Conn, c *cachedConn))
 	f(conn, c)
 }
 
+// warm runs q once and drops its rows, so its next run keeps the
+// statement (a statement is kept on its second run).
+func warm(t *testing.T, conn *sql.Conn, q string, args ...any) {
+	t.Helper()
+	r, err := conn.QueryContext(context.Background(), q, args...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.Close()
+}
+
 func TestCacheableStatements(t *testing.T) {
 	for q, want := range map[string]bool{
 		"SELECT 1": true, "  select v FROM t": true, "INSERT INTO t VALUES (1)": true, "update t SET v = 1": true,
@@ -101,9 +112,13 @@ func TestNestedQueryOfTheSameSQL(t *testing.T) {
 			}
 		}
 		const q = `SELECT id FROM t WHERE id >= ? ORDER BY id`
+		warm(t, conn, q, 0)
 		outer, err := conn.QueryContext(ctx, q, 0)
 		if err != nil {
 			t.Fatal(err)
+		}
+		if s := c.stmts[q]; s == nil || !s.busy {
+			t.Fatalf("the outer query does not run on a kept statement: %+v", s)
 		}
 		var seen []int
 		for outer.Next() {
@@ -153,6 +168,7 @@ func TestCacheIsBounded(t *testing.T) {
 			}
 		}
 		const q = `SELECT id, v FROM t ORDER BY id`
+		warm(t, conn, q)
 		open, err := conn.QueryContext(ctx, q)
 		if err != nil {
 			t.Fatal(err)
@@ -171,9 +187,11 @@ func TestCacheIsBounded(t *testing.T) {
 		}
 		readRow(0)
 		for i := 1; i <= StmtCacheSize+10; i++ {
-			var n int
-			if err := conn.QueryRowContext(ctx, fmt.Sprintf(`SELECT %d AS n`, i)).Scan(&n); err != nil || n != i {
-				t.Fatalf("%d: %d, %v", i, n, err)
+			for range 2 { // kept on the second run
+				var n int
+				if err := conn.QueryRowContext(ctx, fmt.Sprintf(`SELECT %d AS n`, i)).Scan(&n); err != nil || n != i {
+					t.Fatalf("%d: %d, %v", i, n, err)
+				}
 			}
 		}
 		if len(c.stmts) != StmtCacheSize || c.order.Len() != StmtCacheSize {
@@ -294,9 +312,11 @@ func TestCacheEvictsTheLeastRecentlyUsed(t *testing.T) {
 		ctx := context.Background()
 		one := func(q string) {
 			t.Helper()
-			var n int
-			if err := conn.QueryRowContext(ctx, q).Scan(&n); err != nil {
-				t.Fatal(err)
+			for range 2 { // kept on the second run
+				var n int
+				if err := conn.QueryRowContext(ctx, q).Scan(&n); err != nil {
+					t.Fatal(err)
+				}
 			}
 		}
 		one(`SELECT 1 AS hot`)
@@ -324,9 +344,11 @@ func TestConnectionCloseClosesItsStatements(t *testing.T) {
 	cacheOf(t, sqlDB, func(conn *sql.Conn, c *cachedConn) {
 		ctx := context.Background()
 		for i := range 3 {
-			var n int
-			if err := conn.QueryRowContext(ctx, fmt.Sprintf(`SELECT %d`, i)).Scan(&n); err != nil {
-				t.Fatal(err)
+			for range 2 { // kept on the second run
+				var n int
+				if err := conn.QueryRowContext(ctx, fmt.Sprintf(`SELECT %d`, i)).Scan(&n); err != nil {
+					t.Fatal(err)
+				}
 			}
 		}
 		for _, s := range c.stmts {
@@ -353,6 +375,7 @@ func TestFailingQueriesFreeTheirStatement(t *testing.T) {
 		ctx := context.Background()
 		// Fails on its first step: json_extract of text that is not JSON.
 		const bad = `SELECT json_extract(?, '$.a')`
+		warm(t, conn, bad, `{"a":0}`)
 		if _, err := conn.QueryContext(ctx, bad, "not json"); err == nil {
 			t.Fatal("the query did not fail")
 		}
@@ -368,11 +391,15 @@ func TestFailingQueriesFreeTheirStatement(t *testing.T) {
 			t.Fatal(err)
 		}
 		const q = `SELECT json_extract(v, '$.a') FROM t ORDER BY id DESC`
+		warm(t, conn, q) // its first row reads; its rows are dropped before the bad one
 		r, err := conn.QueryContext(ctx, q)
 		if err != nil {
 			t.Fatalf("the first row should read: %v", err)
 		}
 		s := c.stmts[q]
+		if s == nil {
+			t.Fatal("the query does not run on a kept statement")
+		}
 		for r.Next() {
 		}
 		if r.Err() == nil {
@@ -385,6 +412,38 @@ func TestFailingQueriesFreeTheirStatement(t *testing.T) {
 		var n int
 		if err := conn.QueryRowContext(ctx, `SELECT COUNT(*) FROM t`).Scan(&n); err != nil || n != 2 {
 			t.Fatalf("the connection after a failed query: %d, %v", n, err)
+		}
+	})
+}
+
+// A statement is kept only on its second run: SQL texts run once, such as
+// those carrying a viewer's id in their text, never push a kept statement
+// out, and the memory of texts run once is bounded.
+func TestStatementsAreKeptOnTheirSecondRun(t *testing.T) {
+	sqlDB := cachedTestDB(t)
+	cacheOf(t, sqlDB, func(conn *sql.Conn, c *cachedConn) {
+		const hot = `SELECT COUNT(*) FROM t`
+		warm(t, conn, hot)
+		if c.stmts[hot] != nil {
+			t.Fatal("kept on its first run")
+		}
+		warm(t, conn, hot)
+		if c.stmts[hot] == nil {
+			t.Fatal("not kept on its second run")
+		}
+		for i := range 2 * stmtSeenSize {
+			warm(t, conn, fmt.Sprintf(`SELECT %d AS once`, i))
+		}
+		if len(c.stmts) != 1 || c.stmts[hot] == nil {
+			t.Fatalf("%d statements kept after one-off texts, want only the hot one", len(c.stmts))
+		}
+		if len(c.seen) != stmtSeenSize || c.seenOrder.Len() != stmtSeenSize {
+			t.Fatalf("%d texts remembered, want %d", len(c.seen), stmtSeenSize)
+		}
+		// The oldest one-off texts were forgotten: a rerun is a first run again.
+		warm(t, conn, `SELECT 0 AS once`)
+		if c.stmts[`SELECT 0 AS once`] != nil {
+			t.Fatal("a forgotten text was kept on its next run")
 		}
 	})
 }

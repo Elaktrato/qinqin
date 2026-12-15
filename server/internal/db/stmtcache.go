@@ -26,6 +26,13 @@ const StmtCacheSize = 128
 // a statement of hundreds of parameters holds 100 KB or more.
 const StmtCacheMaxParams = 32
 
+// stmtSeenSize is how many SQL texts run once a connection remembers. A
+// statement is kept only on its second run within that window: some SQL
+// carries a value in its text (the viewer's id in the dictionary
+// conditions, pack.VisibleCondition), and kept on first sight each such
+// text would push a shared hot statement out of the cache.
+const stmtSeenSize = 4 * StmtCacheSize
+
 // openCached opens dsn through the statement cache. The connections come
 // from modernc's own connector, as sql.Open("sqlite", dsn) would make them.
 func openCached(dsn string) (*sql.DB, error) {
@@ -74,6 +81,10 @@ type cachedConn struct {
 	sqliteConn
 	stmts map[string]*cachedStmt
 	order *list.List // front: most recently used
+	// seen holds SQL texts run once and not kept yet (oldest at the front
+	// of seenOrder); a second run keeps the statement.
+	seen      map[string]*list.Element
+	seenOrder *list.List
 }
 
 type cachedStmt struct {
@@ -96,7 +107,8 @@ func (s *cachedStmt) close() {
 }
 
 func newCachedConn(inner sqliteConn) *cachedConn {
-	return &cachedConn{sqliteConn: inner, stmts: map[string]*cachedStmt{}, order: list.New()}
+	return &cachedConn{sqliteConn: inner, stmts: map[string]*cachedStmt{}, order: list.New(),
+		seen: map[string]*list.Element{}, seenOrder: list.New()}
 }
 
 // cacheable is a single statement that reads or writes rows with at most
@@ -119,8 +131,8 @@ func cacheable(q string) bool {
 	return len(t) >= 4 && strings.EqualFold(t[:4], "WITH") && (t[4] == ' ' || t[4] == '\n' || t[4] == '\t' || t[4] == '\r')
 }
 
-// acquire returns the cached statement of q, preparing it on first use, or
-// nil when q is not cached or its statement is busy.
+// acquire returns the cached statement of q, preparing it on its second
+// run, or nil when q is not cached (yet) or its statement is busy.
 func (c *cachedConn) acquire(ctx context.Context, q string) (*cachedStmt, error) {
 	if !cacheable(q) {
 		return nil, nil
@@ -133,6 +145,9 @@ func (c *cachedConn) acquire(ctx context.Context, q string) (*cachedStmt, error)
 		s.busy = true
 		return s, nil
 	}
+	if !c.admit(q) {
+		return nil, nil
+	}
 	st, err := c.sqliteConn.PrepareContext(ctx, q)
 	if err != nil {
 		return nil, err
@@ -144,6 +159,22 @@ func (c *cachedConn) acquire(ctx context.Context, q string) (*cachedStmt, error)
 		c.evict(c.order.Back().Value.(*cachedStmt))
 	}
 	return s, nil
+}
+
+// admit reports whether q ran recently (keep it now), and otherwise
+// remembers that it ran.
+func (c *cachedConn) admit(q string) bool {
+	if e, ok := c.seen[q]; ok {
+		c.seenOrder.Remove(e)
+		delete(c.seen, q)
+		return true
+	}
+	c.seen[q] = c.seenOrder.PushBack(q)
+	for c.seenOrder.Len() > stmtSeenSize {
+		old := c.seenOrder.Remove(c.seenOrder.Front()).(string)
+		delete(c.seen, old)
+	}
+	return false
 }
 
 // release ends a use of s. A statement that failed is dropped, so a broken
