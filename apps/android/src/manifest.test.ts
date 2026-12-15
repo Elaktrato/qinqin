@@ -35,14 +35,26 @@ describe('Android manifest permissions', () => {
 	});
 });
 
+/** The XML outside its comments: each comment runs from "<!--" to the first "-->" after it. */
+function withoutComments(xml: string): string {
+	let out = '';
+	let at = 0;
+	for (let open = xml.indexOf('<!--'); open !== -1; open = xml.indexOf('<!--', at)) {
+		out += xml.slice(at, open);
+		const close = xml.indexOf('-->', open + 4);
+		if (close === -1) return out;
+		at = close + 3;
+	}
+	return out + xml.slice(at);
+}
+
 // Backups and device-to-device transfer (#581): from Android 12, android:allowBackup="false" only turns off cloud
 // backup; device transfer still copies the app's data (saved server, widget counts, the WebView's session) unless the
 // data extraction rules exclude it. Below Android 12 allowBackup="false" covers both.
 describe('Android manifest backups', () => {
-	const rules = readFileSync(
-		new URL('../android/app/src/main/res/xml/data_extraction_rules.xml', import.meta.url),
-		'utf8'
-	).replace(/<!--[\s\S]*?-->/g, '');
+	const rules = withoutComments(
+		readFileSync(new URL('../android/app/src/main/res/xml/data_extraction_rules.xml', import.meta.url), 'utf8')
+	);
 	const domains = [
 		'root',
 		'file',
