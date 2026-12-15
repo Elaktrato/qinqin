@@ -2,6 +2,7 @@ package periodic
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"sync"
@@ -119,5 +120,20 @@ func TestRecoverLogsAndReturns(t *testing.T) {
 	Recover("fine", rec.logf, func() { ran = true })
 	if !ran || len(rec.all()) != 1 {
 		t.Fatal("Recover changed a normal call")
+	}
+}
+
+func TestCallTurnsAPanicIntoAnError(t *testing.T) {
+	rec := &recorder{}
+	err := Call("job", rec.logf, func() error { panic("bad") })
+	if !errors.Is(err, ErrPanicked) || !strings.Contains(err.Error(), "bad") {
+		t.Fatalf("err = %v", err)
+	}
+	if len(rec.all()) != 1 {
+		t.Fatalf("log lines = %q", rec.all())
+	}
+	want := errors.New("plain")
+	if err := Call("job", rec.logf, func() error { return want }); err != want {
+		t.Fatalf("err = %v, want the function's own error", err)
 	}
 }

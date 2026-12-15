@@ -6,6 +6,8 @@ package periodic
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log"
 	"runtime/debug"
 	"time"
@@ -68,6 +70,25 @@ func (j Job) Once(ctx context.Context) (ok bool) {
 	}()
 	j.Pass(ctx)
 	return true
+}
+
+// ErrPanicked is the error Call returns for a function that panicked.
+var ErrPanicked = errors.New("panicked")
+
+// Call runs fn and turns a panic in it into an error wrapping ErrPanicked,
+// after logging it with its stack under name: for a background job that
+// must clear its own busy flag whatever happens to its work.
+func Call(name string, logf func(string, ...any), fn func() error) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			if logf == nil {
+				logf = log.Printf
+			}
+			logf("%s: panicked: %v\n%s", name, r, debug.Stack())
+			err = fmt.Errorf("%s: %w: %v", name, ErrPanicked, r)
+		}
+	}()
+	return fn()
 }
 
 // Recover runs fn and recovers a panic in it, logging it under name, and

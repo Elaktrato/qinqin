@@ -12,6 +12,7 @@ import (
 	"sync"
 
 	"qinqin/internal/doctor"
+	"qinqin/internal/periodic"
 )
 
 // healthState serializes the health checks (one run at a time; a second
@@ -136,7 +137,11 @@ func (s *adminAPI) handleAdminHealthRepair(w http.ResponseWriter, r *http.Reques
 	st.mu.Unlock()
 	name := in.Repair
 	s.goBackground(func() {
-		if _, err := rp.Run(s.bg, name); err != nil && !errors.Is(err, context.Canceled) {
+		err := periodic.Call("health: repair "+name, log.Printf, func() error {
+			_, err := rp.Run(s.bg, name)
+			return err
+		})
+		if err != nil && !errors.Is(err, context.Canceled) {
 			log.Printf("health: repair %s: %v", name, err)
 		}
 		st.mu.Lock()

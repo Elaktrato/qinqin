@@ -11,6 +11,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
 	"qinqin/internal/offsite"
+	"qinqin/internal/periodic"
 	"qinqin/internal/randx"
 	"qinqin/internal/update"
 )
@@ -606,7 +607,11 @@ func (s *adminAPI) handleRunSeed(w http.ResponseWriter, r *http.Request) {
 	}
 	actor := admin.ID
 	s.goBackground(func() {
-		n, err := s.apply.reseeder.Run(parent)
+		var n int
+		err := periodic.Call("update: seed", log.Printf, func() (err error) {
+			n, err = s.apply.reseeder.Run(parent)
+			return err
+		})
 		if err != nil {
 			log.Printf("update: seed after the update: %v", err)
 		}
