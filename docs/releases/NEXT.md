@@ -234,6 +234,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   scripts, Practice and courses load when you open them, the Home and Stats widgets with Home and Stats, and each
   Settings screen (the server admin's included) when you open it. The first load is about 40% smaller (1.6 MB
   instead of 2.8 MB of scripts and styles). Everything is still kept for offline use once the app is installed.
+- **Faster word splitting in the reader.** Reading a Chinese or Japanese text into words now fetches the dictionary
+  data for the whole text up front in a few batched reads, instead of several reads for every character. A long
+  Japanese chapter (5,000 characters) is split in about 1 s instead of about 1.8 s, a Chinese one in about 0.3–0.5 s
+  instead of about 0.85 s; the words found are exactly the same.
 
 ## Dependencies
 
