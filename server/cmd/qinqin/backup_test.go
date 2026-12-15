@@ -130,6 +130,37 @@ func TestBackupNeverMigrates(t *testing.T) {
 	}
 }
 
+// TestBackupOfADatabaseBeforeTheOffsiteMigrations (#579): the snapshot's
+// off-site pause adapts to an older database (no paused_by_restore column,
+// no off-site tables) instead of failing the backup.
+func TestBackupOfADatabaseBeforeTheOffsiteMigrations(t *testing.T) {
+	dir, closeDB := dataDirWithBooks(t)
+	sqlDB, _ := db.Open(filepath.Join(dir, "qinqin.db"))
+	for _, q := range []string{`INSERT INTO offsite_backup_settings (id, enabled, target, updated_at) VALUES (1, 1, 'local', 't')`,
+		`ALTER TABLE offsite_backup_settings DROP COLUMN paused_by_restore`,
+		`DELETE FROM schema_migrations WHERE version = '127_offsite_paused_by_restore'`} {
+		if _, err := sqlDB.Exec(q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sqlDB.Close()
+	closeDB()
+	out := filepath.Join(t.TempDir(), "o.tar.gz")
+	if err := backupCmd([]string{"--data", dir, "--out", out}, io.Discard, io.Discard); err != nil {
+		t.Fatalf("before 127: %v", err)
+	}
+	sqlDB, _ = db.Open(filepath.Join(dir, "qinqin.db"))
+	for _, q := range []string{`DROP TABLE offsite_backup_runs`, `DROP TABLE offsite_backup_settings`} {
+		if _, err := sqlDB.Exec(q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sqlDB.Close()
+	if err := backupCmd([]string{"--data", dir, "--out", out}, io.Discard, io.Discard); err != nil {
+		t.Fatalf("before 071: %v", err)
+	}
+}
+
 func TestBackupBesideARunningServerIsConsistent(t *testing.T) {
 	dir, closeDB := dataDirWithBooks(t)
 	defer closeDB()

@@ -173,11 +173,36 @@ func pauseOffsite(ctx context.Context, path string) error {
 		return err
 	}
 	defer tx.Rollback()
-	if _, err := tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0, paused_by_restore = 1`); err != nil {
-		return err
+	// qinqin backup never migrates (db.OpenReadOnly): an older database may
+	// lack the off-site tables (before 071) or the flag (before 127).
+	has := func(table, column string) (bool, error) {
+		var n int
+		err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM pragma_table_info(?) WHERE name = ?`, table, column).Scan(&n)
+		return n > 0, err
 	}
-	if _, err := tx.ExecContext(ctx, `DELETE FROM offsite_backup_runs WHERE status = 'running'`); err != nil {
+	switch flag, err := has("offsite_backup_settings", "paused_by_restore"); {
+	case err != nil:
 		return err
+	case flag:
+		_, err = tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0, paused_by_restore = 1`)
+		if err != nil {
+			return err
+		}
+	default:
+		if on, err := has("offsite_backup_settings", "enabled"); err != nil {
+			return err
+		} else if on {
+			if _, err := tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0`); err != nil {
+				return err
+			}
+		}
+	}
+	if runs, err := has("offsite_backup_runs", "status"); err != nil {
+		return err
+	} else if runs {
+		if _, err := tx.ExecContext(ctx, `DELETE FROM offsite_backup_runs WHERE status = 'running'`); err != nil {
+			return err
+		}
 	}
 	if err := tx.Commit(); err != nil {
 		return err
