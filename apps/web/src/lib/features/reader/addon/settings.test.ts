@@ -6,6 +6,7 @@ import {
 	pageSettingsOf,
 	readEnabled,
 	readSettings,
+	sameConnection,
 	triggerHeld,
 	TRIGGER_KEYS
 } from './settings';
@@ -99,4 +100,17 @@ describe('the on/off switch (#372)', () => {
 		expect(lookupsActive({ configured: true, enabled: false, trigger: 'shift' })).toBe(false);
 		expect(lookupsActive({ configured: false, enabled: true, trigger: 'shift' })).toBe(false);
 	});
+});
+
+describe('sameConnection', () => {
+	const base = { server: 'https://qinqin.example', token: 'qq_fake', workspaceId: 3, trigger: 'shift' } as const;
+	it('ignores the trigger key', () => {
+		expect(sameConnection(base, { ...base, trigger: 'none' })).toBe(true);
+	});
+	it.each([{ server: 'https://other.example' }, { token: 'qq_other' }, { workspaceId: 4 }, { workspaceId: null }])(
+		'differs on %o',
+		(change) => {
+			expect(sameConnection(base, { ...base, ...change })).toBe(false);
+		}
+	);
 });

@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AddonBrowser } from './browserApi';
-import { acceptPort, frameKey, popupRects, startFrame } from './frame';
+import { acceptPort, frameKey, popupRects, startFrame, watchConnection } from './frame';
+import { FrameHost } from './frameHost.svelte';
+import { frameMessage, type FrameMessage } from './protocol';
+import { readSettings } from './settings';
 
 // The add-on frame's side of the connection (#58): it takes one MessagePort, only from its parent and only with the
 // key in its own URL (a page cannot read a cross-origin frame's URL, so it cannot forge the key).
@@ -82,6 +85,7 @@ describe('startFrame', () => {
 
 	afterEach(() => {
 		window.location.hash = '';
+		vi.restoreAllMocks();
 	});
 
 	it('a frame embedded by a page with its own key gets no session: no settings read, no token, no answer', async () => {
@@ -121,5 +125,218 @@ describe('startFrame', () => {
 		await vi.waitFor(() => expect(answers).toEqual([{ qinqin: 1, type: 'ready' }]));
 		await started.catch(() => undefined);
 		c.port1.close();
+	});
+
+	it('of the messages sent before the lookups are ready, only the last reaches them', async () => {
+		window.location.hash = '#earlykey';
+		const browser = fakeBrowser(true);
+		// The settings arrive only once the page has sent its messages.
+		let settingsArrive: () => void = () => undefined;
+		const settingsAsked = new Promise<void>((resolve) => (settingsArrive = resolve));
+		const load = browser.loadSettings.getMockImplementation() as () => Promise<unknown>;
+		browser.loadSettings.mockImplementation(async () => {
+			await settingsAsked;
+			return load();
+		});
+		const fetchBefore = window.fetch;
+		window.fetch = vi.fn(async (input: RequestInfo | URL) => {
+			const url = String(input instanceof Request ? input.url : input);
+			if (url.endsWith('/api/workspaces'))
+				return Response.json([{ id: 3, language: 'zh', name: '', settings: {}, updatedAt: '' }]);
+			return new Response('{}', { status: 404, headers: { 'Content-Type': 'application/json' } });
+		}) as typeof window.fetch;
+		const received: FrameMessage[] = [];
+		vi.spyOn(FrameHost.prototype, 'receive').mockImplementation((m) => void received.push(m));
+		try {
+			const started = startFrame(browser, document.createElement('div'), window);
+			const c = new MessageChannel();
+			const answers: unknown[] = [];
+			c.port1.onmessage = (e) => answers.push(e.data);
+			const anchor = { x: 1, y: 2, w: 3, h: 4 };
+			c.port1.postMessage(frameMessage({ type: 'point', sentence: '水を飲みます。', offset: 0, anchor }));
+			c.port1.postMessage(frameMessage({ type: 'point', sentence: '水を飲みます。', offset: 2, anchor }));
+			window.dispatchEvent(connectEvent({ qinqin: 1, type: 'connect', key: 'earlykey' }, window.parent, c.port2));
+			await vi.waitFor(() => expect(answers).toEqual([{ qinqin: 1, type: 'ready' }]));
+			settingsArrive();
+			await vi.waitFor(() => expect(received).toHaveLength(1));
+			expect(received).toEqual([expect.objectContaining({ type: 'point', offset: 2 })]);
+			await started.catch(() => undefined);
+			c.port1.close();
+		} finally {
+			window.fetch = fetchBefore;
+		}
+	});
+});
+
+describe('watchConnection', () => {
+	// Any write of the stored settings used to reload every tab's frame (and its session) at once; only a change of
+	// what the session was built from does now.
+	const booted = {
+		server: 'https://qinqin.example',
+		token: 'qq_fake_token_for_tests',
+		workspaceId: 3,
+		trigger: 'shift'
+	};
+
+	function fakeStore(initial: unknown) {
+		let stored: unknown = initial;
+		let listener: (() => void) | null = null;
+		const browser = {
+			loadSettings: vi.fn(async () => {
+				if (stored instanceof Error) throw stored;
+				return stored;
+			}),
+			onSettingsChange: (fn: () => void) => {
+				listener = fn;
+				return () => (listener = null);
+			}
+		};
+		return {
+			browser,
+			write(next: unknown) {
+				stored = next;
+				listener?.();
+			}
+		};
+	}
+
+	async function reloadsAfter(next: unknown): Promise<boolean> {
+		const store = fakeStore(booted);
+		const reload = vi.fn();
+		watchConnection(store.browser, readSettings(booted), () => true, reload);
+		store.write(next);
+		await vi.waitFor(() => expect(store.browser.loadSettings).toHaveBeenCalled());
+		await new Promise((r) => setTimeout(r, 0));
+		return reload.mock.calls.length > 0;
+	}
+
+	it('keeps the frame on a trigger-key change or a write of the same values', async () => {
+		expect(await reloadsAfter({ ...booted, trigger: 'alt' })).toBe(false);
+		expect(await reloadsAfter({ ...booted, trigger: 'none' })).toBe(false);
+		expect(await reloadsAfter({ ...booted })).toBe(false);
+		// The same server written another way reads the same.
+		expect(await reloadsAfter({ ...booted, server: 'https://qinqin.example/' })).toBe(false);
+	});
+
+	it('reloads when the server, the token or the workspace changes, or the settings cannot be read', async () => {
+		expect(await reloadsAfter({ ...booted, server: 'https://other.example' })).toBe(true);
+		expect(await reloadsAfter({ ...booted, token: 'qq_another_fake_token' })).toBe(true);
+		expect(await reloadsAfter({ ...booted, workspaceId: 4 })).toBe(true);
+		expect(await reloadsAfter({ ...booted, workspaceId: null })).toBe(true);
+		expect(await reloadsAfter(undefined)).toBe(true);
+		expect(await reloadsAfter(new Error('storage gone'))).toBe(true);
+	});
+
+	it('reloads on any write, the same values too, while the frame has not mounted', async () => {
+		// A frame that stopped before its popups (the server unreachable at boot) has only a reload to retry with.
+		const store = fakeStore(booted);
+		const reload = vi.fn();
+		watchConnection(store.browser, readSettings(booted), () => false, reload);
+		store.write({ ...booted });
+		expect(reload).toHaveBeenCalledTimes(1);
+		expect(store.browser.loadSettings).not.toHaveBeenCalled();
+	});
+
+	it('stops watching when removed', async () => {
+		const store = fakeStore(booted);
+		const reload = vi.fn();
+		const stop = watchConnection(store.browser, readSettings(booted), () => true, reload);
+		stop();
+		store.write({ ...booted, token: 'qq_another_fake_token' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(store.browser.loadSettings).not.toHaveBeenCalled();
+		expect(reload).not.toHaveBeenCalled();
+	});
+});
+
+describe('startFrame settings watch', () => {
+	// startFrame hands the settings it booted with to watchConnection, and tells it whether the popups mounted.
+	const stored = {
+		server: 'https://qinqin.example',
+		token: 'qq_fake_token_for_tests',
+		workspaceId: 3,
+		trigger: 'shift'
+	};
+
+	function fakeWindow(hash: string) {
+		const events = new EventTarget();
+		const reload = vi.fn();
+		const win = {
+			location: { hash, reload },
+			parent: window.parent,
+			navigator: window.navigator,
+			document,
+			fetch: vi.fn(async () => new Response('[]')),
+			open: vi.fn(),
+			addEventListener: events.addEventListener.bind(events),
+			removeEventListener: events.removeEventListener.bind(events),
+			dispatchEvent: events.dispatchEvent.bind(events)
+		};
+		return { win: win as unknown as Window, reload };
+	}
+
+	function fakeBrowser() {
+		let current: unknown = stored;
+		let listener: (() => void) | null = null;
+		const browser = {
+			loadSettings: vi.fn(async () => current),
+			saveSettings: vi.fn(async () => undefined),
+			onSettingsChange: vi.fn((fn: () => void) => {
+				listener = fn;
+				return () => (listener = null);
+			}),
+			url: (path: string) => `chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/${path}`,
+			claimFrame: vi.fn(async () => true)
+		} as unknown as AddonBrowser & { loadSettings: ReturnType<typeof vi.fn> };
+		return {
+			browser,
+			write(next: unknown) {
+				current = next;
+				listener?.();
+			}
+		};
+	}
+
+	async function boot(api: (path: string) => Response) {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (input: RequestInfo | URL) => api(String(input instanceof Request ? input.url : input)))
+		);
+		const { win, reload } = fakeWindow('#watchkey');
+		const store = fakeBrowser();
+		const started = startFrame(store.browser, document.createElement('div'), win);
+		const c = new MessageChannel();
+		win.dispatchEvent(connectEvent({ qinqin: 1, type: 'connect', key: 'watchkey' }, window.parent, c.port2));
+		await started;
+		c.port1.close();
+		return { store, reload };
+	}
+
+	async function settle(): Promise<void> {
+		for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0));
+	}
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it('a mounted frame keeps its session on a trigger-key change and reloads on another token', async () => {
+		const { store, reload } = await boot((path) =>
+			path.endsWith('/api/workspaces') ? Response.json([{ id: 3, language: 'zh', name: '' }]) : Response.json([])
+		);
+		expect(store.browser.onSettingsChange).toHaveBeenCalledTimes(1);
+		store.write({ ...stored, trigger: 'alt' });
+		await settle();
+		expect(reload).not.toHaveBeenCalled();
+		store.write({ ...stored, token: 'qq_another_fake_token' });
+		await vi.waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
+	});
+
+	it('a frame that could not reach its server reloads when the same settings are saved again', async () => {
+		const { store, reload } = await boot(() => {
+			throw new TypeError('Failed to fetch');
+		});
+		store.write({ ...stored });
+		expect(reload).toHaveBeenCalledTimes(1);
 	});
 });

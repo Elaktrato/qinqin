@@ -12,6 +12,15 @@ export type { AddonBrowser } from './browserApi';
 export { readEnabled } from './settings';
 export { ICON_PATH, ICON_SIZES, dimPixels, paintToolbar, type ToolbarAction } from './toolbarIcon';
 export { AddonWorker } from './worker';
+// The background's runtime messages and the browser objects it reads, shared with the sender (browser.ts).
+export {
+	workerMessage,
+	type StorageArea,
+	type PageSettingsMessage,
+	type Sender,
+	type WorkerMessage,
+	type WorkerRequest
+} from './workerProtocol';
 // The content script: the page side.
 export { startPage } from './pageAgent';
 // The three pages: the lookup frame, the options page and the toolbar panel.

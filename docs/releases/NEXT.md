@@ -174,6 +174,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **The browser add-on shows pitch accents (#504).** With the Pitch-accent lines aid on, the add-on's lookup popup
   now draws a Japanese word's pitch accent, as the reader does. The server lets an access token read an entry's
   pitch (`GET /api/entries/{id}/pitch`, read scope); nothing else an access token may do changed.
+- **The browser add-on is lighter on long pages and on settings changes.** Pointing at a word reads only the text
+  around it, so a page with one very long block (a chat log, an endless feed) no longer slows each lookup: on a block
+  of 100,000 short pieces of text a pointer rest took about 8 ms before and well under 1 ms now. Changing the trigger
+  key no longer reloads the lookup frame of every open tab; changing the server, the token or the workspace still does,
+  and saving the settings again still retries a frame that could not reach the server.
 - **Entry page: a wide parts tree widened the page.** A character with many parts (群) laid its parts out in one row
   that ran past the column and made the whole page scroll sideways. The tree now scrolls inside its own box, with
   its connector lines intact, and the page keeps its width on a desktop and a phone.
@@ -238,6 +243,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   data for the whole text up front in a few batched reads, instead of several reads for every character. A long
   Japanese chapter (5,000 characters) is split in about 1 s instead of about 1.8 s, a Chinese one in about 0.3–0.5 s
   instead of about 0.85 s; the words found are exactly the same.
+- **Browser add-on: no popup for a word you already left.** If the pointer left a word, or the trigger key was let go,
+  before the add-on's lookup frame was ready, the frame still opened a popup for that word once it connected. It now
+  only shows the word you are on.
 
 ## Dependencies
 
