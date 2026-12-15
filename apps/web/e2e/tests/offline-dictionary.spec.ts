@@ -80,6 +80,9 @@ test('offline: search, the entry, the Reader popup, add to a deck and study; bac
 
 	// The Reader popup matches the longest word on the device, and the word goes to a deck from there.
 	await reader.bringToFront();
+	// The tab was in the background when the connection went: its offline note can still be on its way, and it moves
+	// the text down. Point only once it shows, so the pointer lands on the word.
+	await expect(reader.locator('[data-offline-note]')).toContainText('You’re offline');
 	await pointAt(reader, paragraph, '银');
 	const popup = reader.getByRole('dialog', { name: /银行/ });
 	await expect(popup).toBeVisible();
@@ -138,6 +141,8 @@ test.describe('at phone width', () => {
 		const paragraph = page.getByText('私はパンを食べる。');
 		await expect(paragraph).toBeVisible();
 		await context.setOffline(true);
+		// The offline note moves the text down: tap once it shows.
+		await expect(page.locator('[data-offline-note]')).toContainText('You’re offline');
 
 		// A tap on 食 opens the sheet with the device's longest match.
 		await tapAt(paragraph, '食');
