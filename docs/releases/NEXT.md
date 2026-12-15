@@ -5,7 +5,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- **Docker:** the server now runs as a non-root user, and the host update agent can check image signatures. Both
+  have upgrade steps, under Security below (#574, #582).
+- **First start:** the update builds two database indexes once (#588, #589); on a large server it can take a few
+  seconds.
 
 ## Changed
 
