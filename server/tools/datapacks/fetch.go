@@ -89,9 +89,11 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 			return nil
 		}
 	}
-	// The work folder sits beside the pack root, on the same file system (the
-	// final rename), and outside it, so a seed of the root never sees a half
-	// written pack.
+	// The work folder sits beside the pack root, outside it, so a seed of the
+	// root never sees a half written pack. The final rename needs it on the
+	// same file system: the parent of the pack root must be writable and not
+	// on another mount (give --packs a folder inside a mounted volume, not the
+	// mount point itself).
 	work, err := os.MkdirTemp(filepath.Dir(filepath.Clean(packs)), ".datapacks-")
 	if err != nil {
 		return err
@@ -100,15 +102,23 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 	if _, err := os.Lstat(dir); err == nil {
 		// A directory that already is the pinned pack (a checkout from before
 		// #421, or a pack built here) is kept and recorded.
-		if _, sum, err := buildZip(dir, e.ID, filepath.Join(work, "current.zip")); err == nil && sum == e.SHA256 {
+		_, sum, zerr := buildZip(dir, e.ID, filepath.Join(work, "current.zip"))
+		if zerr == nil && sum == e.SHA256 {
 			fmt.Fprintf(f.Log, "%-22s up to date (%s)\n", e.ID, e.Version)
 			return writeState(packs, e.ID, e.SHA256)
 		}
-		// A folder without a manifest holds no pack (leftovers of a pack git
-		// no longer tracks): it is replaced like an outdated one.
-		_, merr := os.Stat(filepath.Join(dir, "manifest.json"))
-		if state == "" && !force && merr == nil {
-			return fmt.Errorf("%s exists but was not fetched by this tool (a local build?): move it away, or pass --force to replace it", dir)
+		// Only what this tool wrote, unchanged, is replaced: anything else may
+		// be a local build. A folder without a manifest holds no pack
+		// (leftovers of a pack git no longer tracks) and is replaced.
+		if _, merr := os.Stat(filepath.Join(dir, "manifest.json")); merr == nil && !force {
+			switch {
+			case zerr != nil:
+				return fmt.Errorf("%s cannot be compared with its pin (%v): fix it, move it away, or pass --force to replace it", dir, zerr)
+			case state == "":
+				return fmt.Errorf("%s exists but was not fetched by this tool (a local build?): move it away, or pass --force to replace it", dir)
+			case sum != state:
+				return fmt.Errorf("%s changed since it was fetched (a local rebuild?): pin it with `go run ./tools/datapacks pack`, move it away, or pass --force to replace it", dir)
+			}
 		}
 	}
 
@@ -234,7 +244,7 @@ func (f *fetcher) downloadOnce(ctx context.Context, e entry, dst string) (retry 
 	switch {
 	case resp.StatusCode == http.StatusNotFound:
 		return false, fmt.Errorf("download %s: %w", e.URL, errNotFound)
-	case resp.StatusCode >= 500:
+	case resp.StatusCode >= 500 || resp.StatusCode == http.StatusTooManyRequests:
 		return true, fmt.Errorf("download %s: %s", e.URL, resp.Status)
 	case resp.StatusCode != http.StatusOK:
 		return false, fmt.Errorf("download %s: %s", e.URL, resp.Status)

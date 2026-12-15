@@ -419,3 +419,23 @@ func TestFetchReplacesAFolderWithoutAPack(t *testing.T) {
 		t.Error("the leftover folder was not replaced")
 	}
 }
+
+func TestFetchKeepsALocalRebuild(t *testing.T) {
+	_, srv, e := published(t, "demo", "1")
+	packs := filepath.Join(t.TempDir(), "data")
+	f := &fetcher{Client: srv.Client(), Log: io.Discard}
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err != nil {
+		t.Fatal(err)
+	}
+	// A maintainer rebuilds the pack in place; the old state is still there,
+	// and the pin has moved on (another branch's list).
+	os.WriteFile(filepath.Join(packs, "demo", "data.json"), []byte("[4]"), 0o644)
+	moved := e
+	moved.SHA256 = strings.Repeat("1", 64)
+	if err := f.fetchAll(context.Background(), packs, "", []entry{moved}, false); err == nil || !strings.Contains(err.Error(), "changed since") {
+		t.Fatalf("err = %v, want a refusal", err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(packs, "demo", "data.json")); string(b) != "[4]" {
+		t.Error("the rebuild was replaced")
+	}
+}

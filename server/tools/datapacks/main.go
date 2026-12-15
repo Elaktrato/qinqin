@@ -5,7 +5,7 @@
 // with its manifest.json, LICENSE and ATTRIBUTION.md. Run it from server/:
 //
 //	go run ./tools/datapacks fetch [--from <dir>] [--force] [id...]
-//	go run ./tools/datapacks pack --release data-YYYY-MM-DD [id...]
+//	go run ./tools/datapacks pack --release data-YYYY-MM-DD id...
 //	go run ./tools/datapacks check [id...]
 //
 // fetch downloads every pinned pack that is missing or out of date into
@@ -43,7 +43,7 @@ func main() {
 
 const usage = `usage (from server/):
   go run ./tools/datapacks fetch [--packs <dir>] [--from <dir>] [--force] [id...]
-  go run ./tools/datapacks pack --release data-YYYY-MM-DD [--out <dir>] [--base-url <url>] [id...]
+  go run ./tools/datapacks pack --release data-YYYY-MM-DD [--out <dir>] [--base-url <url>] id...
   go run ./tools/datapacks check [--packs <dir>] [--out <dir>] [id...]
 common flags: --root (repository root, default ..), --lock (default <root>/plugins/data/remote-packs.tsv)`
 
@@ -130,20 +130,16 @@ func lockEntries(lock string, ids []string) ([]entry, error) {
 	return selectEntries(entries, ids)
 }
 
-// packCmd builds the zip of each named pack (every pinned pack when ids is
-// empty) into outDir and pins it under releaseURL in the list.
+// packCmd builds the zip of each named pack into outDir and pins it under releaseURL in the list.
 func packCmd(lock, packs, outDir, releaseURL string, ids []string, out io.Writer) error {
 	entries, err := readLock(lock)
 	if err != nil {
 		return err
 	}
+	// Ids are required: re-pinning an unchanged pack under a new release
+	// would only upload it again.
 	if len(ids) == 0 {
-		for _, e := range entries {
-			ids = append(ids, e.ID)
-		}
-	}
-	if len(ids) == 0 {
-		return errors.New("pack: name the packs to pin (the list is empty)")
+		return errors.New("pack: name the packs to pin (the ones you rebuilt)")
 	}
 	byID := map[string]int{}
 	for i, e := range entries {

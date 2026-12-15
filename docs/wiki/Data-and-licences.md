@@ -86,10 +86,15 @@ any zip that does not match its pin. A pack folder that already matches its pin 
    `dist/data/<id>.zip` at the repository root (the same files always give the same bytes) and pins it in
    `remote-packs.tsv` under that release.
 3. Upload the zip from the repository root: `gh release create data-YYYY-MM-DD --prerelease --latest=false
-   dist/data/<id>.zip` (or `gh release upload` to a release that exists), then commit the list. Without upload rights,
-   the `data-release` workflow can do it: when the list changes on `develop` or `main`, it checks every published zip
-   and rebuilds, checks against its pin and uploads every zip that is not published yet whose pack folder is in that
-   commit; run by hand, `source_ref` names a branch whose `plugins/data/<id>` holds the pack instead.
+   --title "qinqin data data-YYYY-MM-DD" --notes "Data packs for qinqin (#421)" dist/data/<id>.zip` (or `gh release
+   upload` to a release that exists), then commit the list. A pinned zip is never replaced: a rebuilt pack goes under
+   a new tag (`data-YYYY-MM-DD.2` on the same day). Without upload rights, the `data-release` workflow can do it: when
+   the list changes on `develop` or `main`, it checks every published zip and rebuilds, checks against its pin and
+   uploads every zip that is not published yet whose pack folder is in that commit; run by hand, `source_ref` names a
+   branch whose `plugins/data/<id>` holds the pack instead.
+
+`make data` never replaces a pack folder it did not write, or one changed since it wrote it (a local rebuild not
+pinned yet); `--force` does.
 
 ## The HSK lists
 
