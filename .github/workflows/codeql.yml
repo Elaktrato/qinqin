@@ -4,7 +4,7 @@ name: codeql
 # web side and the scripts, and the Android shell's Java. On every pull request and push to main or develop, weekly
 # (new queries arrive with new CodeQL releases) and by hand. Findings go to the repository's Security tab (code
 # scanning alerts) and show on the pull request.
-# - go: build-mode manual, `go build ./...` in server/ with the toolchain of server/go.mod.
+# - go: build-mode manual, `go build ./...` in server/ with the Go version of server/go.mod's go line.
 # - javascript-typescript and java-kotlin: build-mode none (no web build, no Android SDK).
 # Paths left out: .github/codeql/codeql-config.yml. Pull requests from forks get a read-only token; the action uploads
 # what that token allows. No secrets.
@@ -21,9 +21,10 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request cancels its run in progress; a push to main or develop never cancels a running one.
 concurrency:
   group: codeql-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   analyze:
@@ -62,9 +63,6 @@ jobs:
       - name: Build the server
         if: matrix.build-mode == 'manual'
         working-directory: server
-        env:
-          # As in security.yml: a toolchain line in go.mod wins over the go line setup-go reads.
-          GOTOOLCHAIN: auto
         run: |
           go version
           go build ./...
