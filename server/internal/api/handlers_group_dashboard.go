@@ -33,17 +33,17 @@ func (s *adminAPI) handleGroupDashboard(w http.ResponseWriter, r *http.Request) 
 	u, group := userOf(r), groupOf(r)
 	d, err := dashboard.ComputeGroup(r.Context(), s.db, group, now, days, !s.maint.sw.Active(r.Context()))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	queues, err := s.groupQueues(r, u, group)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	acts, _, err := s.activities(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, id := range d.MemberIDs {

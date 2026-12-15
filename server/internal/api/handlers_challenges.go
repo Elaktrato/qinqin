@@ -35,7 +35,7 @@ func (s *server) challengesFail(w http.ResponseWriter, r *http.Request, err erro
 	case errors.Is(err, challenges.ErrTooMany):
 		writeError(w, http.StatusConflict, "challenge_limit", "The group already has 20 challenges that have not ended.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -201,7 +201,7 @@ func (s *socialAPI) handleChallenges(w http.ResponseWriter, r *http.Request) {
 	ctx, st := r.Context(), s.challengeStore()
 	mine, err := groups.MyGroups(ctx, s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	gv := []challengeGroupView{}
@@ -213,7 +213,7 @@ func (s *socialAPI) handleChallenges(w http.ResponseWriter, r *http.Request) {
 		}
 		on, err := st.MembersCreate(ctx, g.ID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		isAdmin := g.Role == groups.RoleGroupAdmin
@@ -223,14 +223,14 @@ func (s *socialAPI) handleChallenges(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := st.ForGroups(ctx, ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := []challengeView{}
 	for _, c := range list {
 		v, err := s.viewOf(ctx, u, c, admin[c.GroupID])
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		out = append(out, v)
@@ -250,7 +250,7 @@ func (s *socialAPI) handleCreateChallenge(w http.ResponseWriter, r *http.Request
 	if !standing.GroupAdmin() {
 		on, err := st.MembersCreate(ctx, gid)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !on {
@@ -273,7 +273,7 @@ func (s *socialAPI) handleCreateChallenge(w http.ResponseWriter, r *http.Request
 	}
 	_, today, err := friends.Today(ctx, s.db, u.ID, s.now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	id, err := st.Create(ctx, u.ID, gid, challenges.New{Name: in.Name, Start: in.Start, End: in.End, Total: in.Total, Ranking: in.Ranking}, today)
@@ -283,12 +283,12 @@ func (s *socialAPI) handleCreateChallenge(w http.ResponseWriter, r *http.Request
 	}
 	c, err := st.Get(ctx, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	v, err := s.viewOf(ctx, u, c, standing.GroupAdmin())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, map[string]any{"challenge": v})
@@ -309,7 +309,7 @@ func (s *socialAPI) handlePutChallengeSettings(w http.ResponseWriter, r *http.Re
 		return
 	}
 	if err := s.challengeStore().SetMembersCreate(r.Context(), gid, *in.MembersCreate); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"membersCreate": *in.MembersCreate})
@@ -331,7 +331,7 @@ func (s *server) requireChallenge(w http.ResponseWriter, r *http.Request) (*mode
 	}
 	st, err := groups.StandingOf(r.Context(), s.db, c.GroupID, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil, challenges.Challenge{}, groups.Standing{}, false
 	}
 	if !st.Active() {
@@ -357,17 +357,17 @@ func (s *socialAPI) handleChallenge(w http.ResponseWriter, r *http.Request) {
 	reach := s.reachOf(r, u)
 	v, err := s.viewOf(ctx, u, c, standing.GroupAdmin())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ms, err := s.challengeStore().Members(ctx, c.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	start, end, err := challengeDates(c)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	people := []challengePerson{}
@@ -380,14 +380,14 @@ func (s *socialAPI) handleChallenge(w http.ResponseWriter, r *http.Request) {
 		if m.UserID != u.ID {
 			if !reach.ok(m.UserID) {
 				if reach.err != nil {
-					writeInternal(w, r)
+					writeInternal(w, r, reach.err)
 					return
 				}
 				continue
 			}
 			st, err := groups.StandingOf(ctx, s.db, c.GroupID, m.UserID)
 			if err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 			if !st.Active() {
@@ -395,7 +395,7 @@ func (s *socialAPI) handleChallenge(w http.ResponseWriter, r *http.Request) {
 			}
 			d, err := permissions.AllowedUser(ctx, s.db, m.UserID, permissions.Social)
 			if err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 			if !d.Allowed {
@@ -404,7 +404,7 @@ func (s *socialAPI) handleChallenge(w http.ResponseWriter, r *http.Request) {
 		}
 		amount, met, err := s.progressOf(ctx, c, m)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if total != nil {
@@ -412,7 +412,7 @@ func (s *socialAPI) handleChallenge(w http.ResponseWriter, r *http.Request) {
 			if m.Target.Kind != c.Total.Kind {
 				t := challenges.Target{Kind: c.Total.Kind, WorkspaceID: m.Target.WorkspaceID}
 				if n, err = challenges.Amount(ctx, s.db, m.UserID, t, start, end, s.now()); err != nil {
-					writeInternal(w, r)
+					writeInternal(w, r, err)
 					return
 				}
 			}
@@ -473,7 +473,7 @@ func (s *socialAPI) handleJoinChallenge(w http.ResponseWriter, r *http.Request) 
 	ctx := r.Context()
 	_, today, err := friends.Today(ctx, s.db, u.ID, s.now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if _, end, err := challengeDates(c); err != nil || end.Before(today) {

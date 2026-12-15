@@ -23,7 +23,7 @@ func (s *studyAPI) recognizeLanguage(w http.ResponseWriter, r *http.Request, use
 		return "", false
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return "", false
 	}
 	return lang, true
@@ -63,7 +63,7 @@ func (s *studyAPI) handleRecognizeCapabilities(w http.ResponseWriter, r *http.Re
 	}
 	caps, err := s.readingCapabilities(r.Context(), u.ID, lang)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, caps)
@@ -120,8 +120,7 @@ func normalizeForRead(w http.ResponseWriter, r *http.Request, data []byte) ([]by
 		writeError(w, http.StatusUnprocessableEntity, "image_too_large", "That photo is larger than 25 megapixels.")
 		return nil, false
 	case err != nil:
-		log.Printf("recognize: normalise photo: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil, false
 	}
 	return jpegData, true
@@ -130,7 +129,7 @@ func normalizeForRead(w http.ResponseWriter, r *http.Request, data []byte) ([]by
 func (s *studyAPI) recognizeAI(w http.ResponseWriter, r *http.Request, userID int64, lang string, data []byte) {
 	// A model that cannot see photos is refused before any decode or call.
 	if spec, model, err := s.ai.ActiveSpec(r.Context(), userID); err == nil && !spec.VisionFor(model) {
-		writeAIError(w, errNoVision(model, spec.Name))
+		writeAIError(w, r, errNoVision(model, spec.Name))
 		return
 	}
 	jpegData, ok := normalizeForRead(w, r, data)
@@ -144,7 +143,7 @@ func (s *studyAPI) recognizeAI(w http.ResponseWriter, r *http.Request, userID in
 		return ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}, err
 	})
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	writeRecognized(w, recognize.Answer{Result: recognize.Clean(reply.Text), Engine: recognize.EngineAI, Model: reply.Model, Unreadable: reply.Unreadable})

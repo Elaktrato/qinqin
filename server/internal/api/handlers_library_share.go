@@ -66,9 +66,9 @@ func libraryShareFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, libraryshare.ErrInput):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", err.Error())
 	case errors.Is(err, library.ErrWorkspaceNotFound), errors.As(err, &mismatch):
-		libraryError(w, err)
+		libraryError(w, r, err)
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -129,7 +129,7 @@ func (s *socialAPI) handlePutBookShare(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if _, err := s.blockedPeers(r, u); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	adds := slices.ContainsFunc(*in.Groups, func(c libraryshare.Choice) bool {
@@ -170,7 +170,7 @@ func (s *socialAPI) handleSharedBooks(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	ctx := r.Context()
 	if _, err := s.blockedPeers(r, u); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	memo := map[int64]bool{}
@@ -187,12 +187,12 @@ func (s *socialAPI) handleSharedBooks(w http.ResponseWriter, r *http.Request) {
 	}
 	st := s.libraryShareStore()
 	if err := st.PruneMine(ctx, u.ID, reach); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	all, err := st.SharedWith(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	withMe := []libraryshare.Listed{}
@@ -203,7 +203,7 @@ func (s *socialAPI) handleSharedBooks(w http.ResponseWriter, r *http.Request) {
 	}
 	mine, err := st.Mine(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"withMe": withMe, "mine": mine})
@@ -228,7 +228,7 @@ func (s *socialAPI) handleOpenSharedBook(w http.ResponseWriter, r *http.Request)
 	st := s.libraryShareStore()
 	owner, err := st.OwnerOf(ctx, id)
 	if err != nil && !errors.Is(err, libraryshare.ErrNotFound) {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err != nil || owner == u.ID {
@@ -237,7 +237,7 @@ func (s *socialAPI) handleOpenSharedBook(w http.ResponseWriter, r *http.Request)
 	}
 	reach, err := s.libraryReach(ctx, u.ID, owner)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	markSocialChecked(r)
@@ -282,7 +282,7 @@ func (s *socialAPI) handleSharedHighlights(w http.ResponseWriter, r *http.Reques
 // reach; false means 500 was written.
 func (s *server) filterHighlights(w http.ResponseWriter, r *http.Request, u *model.User, h *libraryshare.Highlights) bool {
 	if _, err := s.blockedPeers(r, u); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	memo := map[int64]bool{}
@@ -292,7 +292,7 @@ func (s *server) filterHighlights(w http.ResponseWriter, r *http.Request, u *mod
 		if !seen {
 			ok, err := s.libraryReach(r.Context(), u.ID, a.Author.UserID)
 			if err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return false
 			}
 			v, memo[a.Author.UserID] = ok, ok

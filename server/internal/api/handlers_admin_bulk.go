@@ -54,7 +54,7 @@ func (s *adminAPI) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request
 	p, err := auth.PreviewBulk(r.Context(), s.db, ap.User.ID, ap.SessionID, req.Scope.scope())
 	if err != nil {
 		if !writeBulkScopeError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -90,7 +90,7 @@ func (s *adminAPI) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 	scope := req.Scope.scope()
 	if _, err := auth.ResolveBulkTargets(r.Context(), s.db, scope); err != nil {
 		if !writeBulkScopeError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -107,7 +107,7 @@ func (s *adminAPI) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 		RequireChange: req.RequirePasswordChange, SignOut: req.SignOut || req.RequirePasswordChange, RevokeTokens: req.RevokeTokens})
 	if err != nil {
 		if !writeBulkScopeError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}

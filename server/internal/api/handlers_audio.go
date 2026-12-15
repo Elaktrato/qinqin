@@ -95,7 +95,7 @@ func (s *dictAPI) handleAudioEntry(w http.ResponseWriter, r *http.Request) {
 	}
 	out, err := s.resolveEntry(r, e)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, out)
@@ -123,12 +123,12 @@ func (s *dictAPI) handleAudioResolve(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		res, err := s.resolveEntry(r, e)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		out[strconv.FormatInt(id, 10)] = res
@@ -149,7 +149,7 @@ func (s *dictAPI) handleAudioClip(w http.ResponseWriter, r *http.Request) {
 	sha, ext := m[1], m[2]
 	active, err := audio.ClipActive(r.Context(), s.db, sha, ext)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !active {
@@ -164,7 +164,7 @@ func (s *dictAPI) handleAudioClip(w http.ResponseWriter, r *http.Request) {
 	defer f.Close()
 	info, err := f.Stat()
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()
@@ -179,7 +179,7 @@ func (s *dictAPI) handleAudioClip(w http.ResponseWriter, r *http.Request) {
 func (s *dictAPI) handleListAudioPacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := audio.Packs(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	type packJSON struct {
@@ -227,7 +227,7 @@ func (s *dictAPI) handleAudioCredits(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	type creditJSON struct {

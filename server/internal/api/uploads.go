@@ -2,7 +2,6 @@ package api
 
 import (
 	"errors"
-	"log"
 	"net/http"
 
 	"qinqin/internal/intake"
@@ -29,8 +28,7 @@ func (s *server) refuseOverQuota(w http.ResponseWriter, r *http.Request, userID 
 			map[string]any{"category": over.Category, "usedBytes": over.Used, "limitBytes": over.Limit})
 		return true
 	case err != nil:
-		log.Printf("upload %s: storage quota: %v", r.URL.Path, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return true
 	}
 	return false
@@ -48,8 +46,7 @@ func writeUploadError(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, intake.ErrClientGone):
 		writeClientGone(w)
 	default:
-		log.Printf("upload %s: %v", r.URL.Path, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 

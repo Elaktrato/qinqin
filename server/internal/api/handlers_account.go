@@ -61,7 +61,7 @@ func (s *authAPI) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 	}
 	hasPassword, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !hasPassword && !p.TemporarySession {
@@ -101,7 +101,7 @@ func (s *authAPI) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 			return
 		case err != nil:
 			refund()
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		case !good:
 			writeError(w, http.StatusForbidden, "wrong_password", "The current password is wrong.")
@@ -123,12 +123,12 @@ func (s *authAPI) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 		writeBusy(w)
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	revokeOthers := req.SignOutOthers == nil || *req.SignOutOthers
 	if err := auth.ChangePassword(r.Context(), s.db, p.User.ID, newHash, p.SessionID, revokeOthers); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
@@ -140,7 +140,7 @@ func (s *authAPI) handleListSessions(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	list, err := auth.ListSessions(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for i := range list {
@@ -160,7 +160,7 @@ func (s *authAPI) handleRevokeSession(w http.ResponseWriter, r *http.Request) {
 	}
 	ok, err := auth.RevokeSessionAudited(r.Context(), s.db, p.User.ID, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !ok {
@@ -191,7 +191,7 @@ func (s *authAPI) handleRevokeSessions(w http.ResponseWriter, r *http.Request) {
 	}
 	n, err := auth.RevokeOthersAudited(r.Context(), s.db, p.User.ID, except, req.Scope)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]int64{"revoked": n})
@@ -258,7 +258,7 @@ func (s *authAPI) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	case err != nil:
 		refund()
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	case !good:
 		writeError(w, http.StatusForbidden, "wrong_password", "The password is wrong.")
@@ -277,7 +277,7 @@ func (s *authAPI) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 func (s *authAPI) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *model.User) {
 	if err := s.users.DeleteUser(r.Context(), u.ID, u.ID, s.dataDir); err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -313,7 +313,7 @@ func (s *authAPI) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var nu auth.NewUser
@@ -333,7 +333,7 @@ func (s *authAPI) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 	}
 	cur, err := auth.LoadUser(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if cur.Email != nil && cur.EmailVerified && !sameNorm(nu.EmailNorm, storedNorm(cur.Email)) {
@@ -345,27 +345,30 @@ func (s *authAPI) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, auth.ErrEmailNeedsConsent) {
 			// Confirmed since the read above: it waits for both addresses too.
 			if cur, err = auth.LoadUser(r.Context(), s.db, p.User.ID); err != nil || cur.Email == nil {
-				writeInternal(w, r)
+				if err == nil {
+					err = errors.New("account: the email change needs consent but no address is stored")
+				}
+				writeInternal(w, r, err)
 				return
 			}
 			s.startEmailChange(w, r, p.User.ID, *cur.Email, nu.Email, nu.EmailNorm)
 			return
 		}
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
 	u, err := auth.LoadUser(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if changed := oldEmail != nil && (u.Email == nil || !strings.EqualFold(*oldEmail, *u.Email)); changed {
 		// Recovery links issued before the change must not outlive it, and the
 		// old address (whose owner may not be the one who changed it) is told.
 		if err := auth.DropPendingResets(r.Context(), s.db, p.User.ID); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		s.notifyOldAddress(r, p.User.ID, *oldEmail, u.Email == nil)
@@ -375,7 +378,7 @@ func (s *authAPI) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		verification = "unavailable"
 		if s.mailConfigured(r.Context()) {
 			if err := s.startEmailVerification(r.Context(), u.ID, *u.Email, nu.EmailNorm, r.Header.Get("Accept-Language")); err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 			verification = "sent"
@@ -383,7 +386,7 @@ func (s *authAPI) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 	}
 	pending, err := s.loadEmailChangeView(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"email": u.Email, "emailVerified": u.EmailVerified, "verification": verification, "emailChange": pending})
@@ -418,7 +421,7 @@ func (s *server) verifyOwnPassword(w http.ResponseWriter, r *http.Request, userI
 		return false
 	case err != nil:
 		refund()
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	case !good:
 		writeError(w, http.StatusForbidden, "wrong_password", "The current password is wrong.")
@@ -499,7 +502,7 @@ func (s *authAPI) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 	ch, err := auth.VerifyUserCode(r.Context(), s.db, p.User.ID, auth.ChallengeEmailVerify, req.Code)
 	if err != nil {
 		if !writeCodeError(w, err, true) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -516,25 +519,25 @@ func (s *authAPI) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusForbidden, "challenge_expired", "This code has expired or was tried too often. Ask for a new one.")
 			return
 		case err != nil:
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		s.notifyEmailChanged(r, out)
 		v, err := s.loadEmailChangeView(r.Context(), p.User.ID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"emailVerified": true, "emailChange": v})
 		return
 	} else if err != nil && !errors.Is(err, auth.ErrNoEmailChange) {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// A code for an address that is neither the pending change's nor the
 	// account's (the change was dropped meanwhile) proves nothing.
 	if u, err := auth.LoadUser(r.Context(), s.db, p.User.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if !sameNorm(storedNorm(u.Email), &ch.EmailNorm) {
 		writeError(w, http.StatusForbidden, "challenge_expired", "This code has expired or was tried too often. Ask for a new one.")
@@ -545,7 +548,7 @@ func (s *authAPI) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "email_taken", "That email address is already in use.")
 		return
 	} else if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"emailVerified": true, "emailChange": nil})
@@ -561,7 +564,7 @@ func (s *authAPI) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 	}
 	u, err := auth.LoadUser(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The address waiting for its code: a pending change's new address
@@ -571,7 +574,7 @@ func (s *authAPI) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 	case perr == nil && pending.NewEmail != nil && pending.NewNorm != nil && !pending.NewConfirmed:
 		target, norm = *pending.NewEmail, *pending.NewNorm
 	case perr != nil && !errors.Is(perr, auth.ErrNoEmailChange):
-		writeInternal(w, r)
+		writeInternal(w, r, perr)
 		return
 	case u.Email != nil && !u.EmailVerified:
 		target, norm = *u.Email, *storedNorm(u.Email)
@@ -585,14 +588,14 @@ func (s *authAPI) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 	}
 	if errors.Is(err, auth.ErrChallengeInvalid) {
 		if err := s.startEmailVerification(r.Context(), u.ID, target, &norm, r.Header.Get("Accept-Language")); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		writeJSON(w, http.StatusAccepted, map[string]int{"resendAfter": int(auth.ResendEvery.Seconds())})
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	code, err := auth.SetCode(r.Context(), s.db, ch.ID)
@@ -602,12 +605,12 @@ func (s *authAPI) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 		writeRateLimitedAs(w, ce.Retry, "code requests")
 	case errors.Is(err, auth.ErrChallengeInvalid):
 		if err := s.startEmailVerification(r.Context(), u.ID, target, &norm, r.Header.Get("Accept-Language")); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		writeJSON(w, http.StatusAccepted, map[string]int{"resendAfter": int(auth.ResendEvery.Seconds())})
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		s.mailCode(u.ID, mail.KindVerifyEmail, target, code, r.Header.Get("Accept-Language"))
 		writeJSON(w, http.StatusAccepted, map[string]int{"resendAfter": int(auth.ResendEvery.Seconds())})
@@ -625,7 +628,7 @@ func (s *server) checkNewPassword(w http.ResponseWriter, r *http.Request, userna
 	case errors.Is(err, auth.ErrWeakPassword):
 		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err), map[string]any{"rules": auth.PolicyRules(err)})
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 	return false
 }

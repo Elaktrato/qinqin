@@ -100,7 +100,7 @@ func query(ctx context.Context, sqlDB *sql.DB, kind, form, key string) ([]Clip, 
 		WHERE c.kind = ? AND c.form = ? AND c.reading_key IN (?, '') AND p.deleted_at IS NULL
 		ORDER BY (c.reading_key = ''), p.id, c.id`, kind, form, key)
 	if err != nil {
-		return nil, fmt.Errorf("audio: resolve %s %q: %w", kind, form, err)
+		return nil, fmt.Errorf("audio: resolve %s: %w", kind, err)
 	}
 	defer rows.Close()
 	var out []Clip

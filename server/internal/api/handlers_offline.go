@@ -57,7 +57,7 @@ func (s *server) offlineSweep() {
 func (s *dictAPI) handleOfflineCatalogue(w http.ResponseWriter, r *http.Request) {
 	cat, err := s.offlineStore().Catalogue(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()
@@ -102,7 +102,7 @@ func (s *dictAPI) handleOfflineDictionaryChunk(w http.ResponseWriter, r *http.Re
 	st := s.offlineStore()
 	visible, err := st.Visible(r.Context(), id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !visible {
@@ -135,7 +135,7 @@ func (s *dictAPI) serveOfflineChunk(w http.ResponseWriter, r *http.Request, f *o
 		writeError(w, http.StatusGone, "package_revision_gone", "That revision was replaced. Read the catalogue and download the current one.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	defer f.Close()
@@ -164,7 +164,7 @@ func (s *dictAPI) handleOfflineCorrections(w http.ResponseWriter, r *http.Reques
 	}
 	o, err := offlinedict.BuildOverlay(r.Context(), s.db, lang)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()

@@ -76,12 +76,12 @@ func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) 
 	now := s.now()
 	d, err := dashboard.Compute(ctx, s.db, now, days)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	acts, _, err := s.activities(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, a := range acts {
@@ -94,7 +94,7 @@ func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) 
 	}
 	policy, err := inactivity.Load(ctx, s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := dashboardAnswer{ComputedAt: overviewStamp(now), Days: days, Users: d.Users, Usage: d.Days, Queues: d.Queues,

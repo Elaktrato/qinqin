@@ -64,7 +64,7 @@ func importError(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, epub.ErrInvalid):
 		writeError(w, http.StatusUnprocessableEntity, "epub_unreadable", "Not a readable epub.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -93,7 +93,7 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 	// or fetched.
 	wsLang, err := store.WorkspaceLanguage(r.Context(), u.ID, workspaceID)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	in := textimport.Input{
@@ -172,7 +172,7 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 	// upload, and a fetched page arrives as no upload at all.
 	stored, err := json.Marshal(res.Chapters)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if int64(len(stored)) > up.Size && s.refuseOverQuota(w, r, u.ID, intake.TextImport, int64(len(stored))) {
@@ -192,7 +192,7 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		Video:       res.Video,
 	}, res.Chapters)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, book)

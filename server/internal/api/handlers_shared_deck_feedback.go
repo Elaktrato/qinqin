@@ -27,7 +27,7 @@ func deckFeedbackFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, shareddecks.ErrInput):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", strings.TrimPrefix(err.Error(), shareddecks.ErrInput.Error()+": "))
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -84,7 +84,7 @@ func (s *socialAPI) handleUnrateSharedDeck(w http.ResponseWriter, r *http.Reques
 	}
 	rating, err := st.Unrate(r.Context(), d.ID, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"rating": rating, "myRating": nil})
@@ -106,7 +106,7 @@ func (s *socialAPI) handleSharedDeckComments(w http.ResponseWriter, r *http.Requ
 		err = reach.err
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"comments": list})
@@ -135,7 +135,7 @@ func (s *socialAPI) handleAddSharedDeckComment(w http.ResponseWriter, r *http.Re
 		// The person replied to must be in reach too.
 		parent, err := s.sharedDecks().Comments(r.Context(), d.ID, u.ID, nil)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		for _, c := range parent {

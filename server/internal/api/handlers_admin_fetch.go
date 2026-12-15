@@ -218,14 +218,13 @@ func (s *adminFetchAPI) handleListAvailable(w http.ResponseWriter, r *http.Reque
 	}
 	recipes, err := fetchpack.Recipes()
 	if err != nil {
-		log.Printf("pack fetch: recipes: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, rc := range recipes {
 		installed, missing, err := s.speechPackState(r.Context(), rc)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		out.Packs = append(out.Packs, availableBody{
@@ -475,7 +474,7 @@ func (s *adminFetchAPI) handlePutSpeechAdmin(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if err := speech.SetEnabled(r.Context(), s.db, *req.Enabled); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.writeSpeechAdmin(w, r)
@@ -485,8 +484,7 @@ func (s *adminFetchAPI) handlePutSpeechAdmin(w http.ResponseWriter, r *http.Requ
 // is removed (204); the next request makes its clip again.
 func (s *adminFetchAPI) handleClearSpeechCache(w http.ResponseWriter, r *http.Request) {
 	if err := s.speechCache().Clear(r.Context()); err != nil {
-		log.Printf("speech cache: clear: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -497,7 +495,7 @@ func (s *adminFetchAPI) writeSpeechAdmin(w http.ResponseWriter, r *http.Request)
 	ctx := r.Context()
 	enabled, err := speech.Enabled(ctx, s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	st := engine.Status{Code: engine.ReasonMissing}
@@ -518,13 +516,12 @@ func (s *adminFetchAPI) writeSpeechAdmin(w http.ResponseWriter, r *http.Request)
 	}
 	langs, err := recipeLanguages()
 	if err != nil {
-		log.Printf("pack fetch: recipes: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ready, err := speechpack.ReadyLanguages(ctx, s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, lang := range langs {
@@ -535,8 +532,7 @@ func (s *adminFetchAPI) writeSpeechAdmin(w http.ResponseWriter, r *http.Request)
 		out.Languages = append(out.Languages, speechLanguageBody{Lang: lang, Installed: ready[lang], Engine: st.Available, Process: process})
 	}
 	if out.CacheBytes, err = s.speechCache().Bytes(ctx); err != nil {
-		log.Printf("speech cache: size: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, out)

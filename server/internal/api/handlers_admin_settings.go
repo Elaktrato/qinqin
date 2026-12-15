@@ -48,7 +48,7 @@ func (s *adminAPI) settingsView(ctx context.Context, set auth.Settings) authSett
 func (s *adminAPI) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, s.settingsView(r.Context(), set))
@@ -86,7 +86,7 @@ func (s *adminAPI) handlePatchAuthSettings(w http.ResponseWriter, r *http.Reques
 		PasswordMinLength: req.PasswordMinLength, PasswordMaxAgeDays: req.PasswordMaxAgeDays}
 	cur, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := auth.ValidatePasswordPatch(patch); err != nil {
@@ -101,11 +101,11 @@ func (s *adminAPI) handlePatchAuthSettings(w http.ResponseWriter, r *http.Reques
 	case errors.Is(err, auth.ErrInvalidSetting):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_setting", err.Error())
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		if req.SignOutOthers && req.MFAEnforced != nil && *req.MFAEnforced {
 			if _, rerr := auth.RevokeAllExcept(r.Context(), s.db, admin.ID, ap.SessionID); rerr != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, rerr)
 				return
 			}
 		}

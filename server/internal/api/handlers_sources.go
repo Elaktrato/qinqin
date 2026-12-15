@@ -146,7 +146,7 @@ func (s *studyAPI) handleBrowseSource(w http.ResponseWriter, r *http.Request) {
 	if seed == "" {
 		hist, _, err := studyday.Load(r.Context(), s.db, u.ID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		seed = hist.DayOf(s.now()).String()
@@ -247,7 +247,7 @@ func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	store := s.library()
 	wsLang, err := store.WorkspaceLanguage(r.Context(), u.ID, in.WorkspaceID)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	// A source without books of the workspace's language is refused
@@ -275,11 +275,11 @@ func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	// unique constraint below still decides races.
 	has, err := store.HasSource(ctx, u.ID, in.WorkspaceID, src.ID(), in.SourceID)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	if has {
-		libraryError(w, library.ErrDuplicate)
+		libraryError(w, r, library.ErrDuplicate)
 		return
 	}
 
@@ -293,7 +293,7 @@ func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if res.Language != "" && res.Language != wsLang {
-			libraryError(w, &library.LanguageMismatchError{Workspace: wsLang, Book: res.Language})
+			libraryError(w, r, &library.LanguageMismatchError{Workspace: wsLang, Book: res.Language})
 			return
 		}
 	}
@@ -308,7 +308,7 @@ func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	// The stored chapters must fit what is left of the quota.
 	stored, err := json.Marshal(imp.Chapters)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, int64(len(stored))) {
@@ -321,7 +321,7 @@ func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
 			sourceError(w, ctx.Err())
 			return
 		}
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, book)

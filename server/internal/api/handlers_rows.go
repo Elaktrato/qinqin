@@ -30,7 +30,7 @@ func (s *server) rowScope(w http.ResponseWriter, r *http.Request, userID int64) 
 	}
 	ok, err := workspaces.Owned(r.Context(), s.db, userID, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil, false
 	}
 	if !ok {
@@ -69,7 +69,7 @@ func (s *studyAPI) handleListRows(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := keyed.List(r.Context(), s.db, u.ID, ws, r.URL.Query().Get("prefix"))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -92,7 +92,7 @@ func (s *studyAPI) handleGetRow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, row)
@@ -122,7 +122,7 @@ func (s *studyAPI) handlePutRow(w http.ResponseWriter, r *http.Request) {
 	if key == appearanceKey {
 		changes, err := s.themeChoiceChanges(r.Context(), u.ID, body)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if changes && !s.requirePermission(w, r, u, permissions.ChangeTheme) {
@@ -131,7 +131,7 @@ func (s *studyAPI) handlePutRow(w http.ResponseWriter, r *http.Request) {
 	}
 	row, err := keyed.Put(r.Context(), s.db, u.ID, ws, key, json.RawMessage(body), nil)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, row)
@@ -158,7 +158,7 @@ func (s *studyAPI) handleDeleteRow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

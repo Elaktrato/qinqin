@@ -60,7 +60,7 @@ func TestAIErrorCodesAreCatalogued(t *testing.T) {
 	}
 	for name, err := range errs {
 		w := httptest.NewRecorder()
-		writeAIError(w, err)
+		writeAIError(w, httptest.NewRequest("POST", "/", nil), err)
 		mappedAnswer(t, cat, name, w)
 	}
 	// Every code ai.Code can return and every apiError literal of this

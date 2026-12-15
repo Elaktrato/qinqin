@@ -100,7 +100,7 @@ func readApply(w http.ResponseWriter, r *http.Request) ([]string, bool, bool) {
 func (s *studyAPI) handleAdminGetDefaults(w http.ResponseWriter, r *http.Request) {
 	p, err := defaults.Server(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeDefaults(w, p)
@@ -114,7 +114,7 @@ func (s *studyAPI) handleAdminPutDefaults(w http.ResponseWriter, r *http.Request
 		return
 	}
 	if err := s.defaultsStore().SetServer(r.Context(), u.ID, p); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeDefaults(w, p)
@@ -130,7 +130,7 @@ func (s *studyAPI) handleAdminApplyDefaults(w http.ResponseWriter, r *http.Reque
 	}
 	res, err := s.defaultsStore().ApplyExisting(r.Context(), u.ID, nil, fields, preview)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, res)
@@ -139,7 +139,7 @@ func (s *studyAPI) handleAdminApplyDefaults(w http.ResponseWriter, r *http.Reque
 func (s *server) writeGroupDefaults(w http.ResponseWriter, r *http.Request, groupID int64) {
 	p, err := defaults.Group(r.Context(), s.db, groupID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeDefaults(w, p)
@@ -155,7 +155,7 @@ func (s *server) putGroupDefaults(w http.ResponseWriter, r *http.Request, actorI
 			writeNoGroup(w)
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeDefaults(w, p)
@@ -172,7 +172,7 @@ func (s *server) applyGroupDefaults(w http.ResponseWriter, r *http.Request, acto
 			writeNoGroup(w)
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, res)
@@ -232,7 +232,7 @@ func (s *studyAPI) handleMyDefaultDecks(w http.ResponseWriter, r *http.Request) 
 	u := userOf(r)
 	list, err := defaults.PendingDecks(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"decks": list})
@@ -260,7 +260,7 @@ func (s *studyAPI) handleDefaultDeckDone(w http.ResponseWriter, r *http.Request)
 	case errors.Is(err, defaults.ErrNoGrant):
 		writeError(w, http.StatusNotFound, "not_found", "No such pending deck.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.WriteHeader(http.StatusNoContent)
 	}

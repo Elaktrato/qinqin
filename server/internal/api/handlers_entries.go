@@ -33,12 +33,12 @@ func (s *dictAPI) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 	}
 	resp, err := s.correctedEntryResponse(r.Context(), e, viewerID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if u != nil {
 		if err := overlay.Apply(r.Context(), s.db, u.ID, &resp.EntryBase); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
@@ -57,12 +57,12 @@ func (s *dictAPI) handleCharsUnderRadical(w http.ResponseWriter, r *http.Request
 	store := lexicon.Store{DB: s.db}
 	chars, err := store.CharsUnder(r.Context(), e.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := entryBases(r.Context(), store, chars)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -100,16 +100,16 @@ func (s *dictAPI) handlePutEntry(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := overlay.Put(r.Context(), s.db, u.ID, e.ID, patch); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	resp, err := s.correctedEntryResponse(r.Context(), e, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := overlay.Apply(r.Context(), s.db, u.ID, &resp.EntryBase); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, resp)
@@ -130,7 +130,7 @@ func (s *server) entryFromPath(w http.ResponseWriter, r *http.Request) (*lexicon
 		return nil, false
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil, false
 	}
 	return e, true

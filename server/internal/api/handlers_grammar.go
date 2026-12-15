@@ -14,7 +14,7 @@ import (
 func (s *dictAPI) handleListGrammar(w http.ResponseWriter, r *http.Request) {
 	packs, err := grammar.ListPacks(r.Context(), s.db, r.URL.Query().Get("language"))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, packs)
@@ -30,7 +30,7 @@ func (s *dictAPI) handleGrammarLesson(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, view)

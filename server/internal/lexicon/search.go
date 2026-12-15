@@ -93,7 +93,7 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 		// collected by earlier tiers that this tier may repeat.
 		rows, err := s.DB.QueryContext(ctx, t.query+` LIMIT ?`, append(t.args, limit+len(order))...)
 		if err != nil {
-			return nil, fmt.Errorf("search %q: %w", text, err)
+			return nil, fmt.Errorf("search: %w", err)
 		}
 		err = eachRow(rows, func() error {
 			var (
@@ -110,13 +110,13 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 			return nil
 		})
 		if err != nil {
-			return nil, fmt.Errorf("search %q: %w", text, err)
+			return nil, fmt.Errorf("search: %w", err)
 		}
 	}
 
 	found, err := s.GetMany(ctx, order)
 	if err != nil {
-		return nil, fmt.Errorf("search %q: %w", text, err)
+		return nil, fmt.Errorf("search: %w", err)
 	}
 	hits := make([]SearchHit, 0, len(found))
 	for _, e := range found {

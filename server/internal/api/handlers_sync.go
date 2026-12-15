@@ -55,7 +55,7 @@ func (s *server) handleSyncPullV2(w http.ResponseWriter, r *http.Request, p *aut
 		writeError(w, http.StatusGone, "sync_cursor_expired", "Discard local user data and pull again without since.")
 	default:
 		outcome = "error"
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -114,7 +114,7 @@ func (s *studyAPI) handleSyncPush(w http.ResponseWriter, r *http.Request) {
 	// row of an unknown key (dataRefused); the rest of the push applies.
 	refused, err := s.refuseUnpermittedRows(r.Context(), u, &body)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	res, err := chinsync.Push(r.Context(), s.db, u.ID, body)
@@ -128,7 +128,7 @@ func (s *studyAPI) handleSyncPush(w http.ResponseWriter, r *http.Request) {
 		writeStoredUnreadable(w)
 	case err != nil:
 		outcome = "error"
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		outcome, items = "ok", len(body.Events)+len(body.Rows)
 		for _, coll := range body.Typed() {

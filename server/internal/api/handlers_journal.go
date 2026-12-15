@@ -41,12 +41,12 @@ func (s *server) journalTarget(w http.ResponseWriter, r *http.Request, userID, w
 		return aiTarget{}, false
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return aiTarget{}, false
 	}
 	settings, err := journal.GetSettings(r.Context(), s.db, userID, workspaceID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return aiTarget{}, false
 	}
 	return aiTarget{userID: userID, ws: workspaceID, language: lang, settings: settings}, true
@@ -144,16 +144,16 @@ func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	text := entry.Text
 	switch {
 	case utf8.RuneCountInString(text) > maxReviewRunes:
-		writeAIError(w, errTooLong)
+		writeAIError(w, r, errTooLong)
 		return
 	case strings.TrimSpace(text) == "":
-		writeAIError(w, errEmptyEntry)
+		writeAIError(w, r, errEmptyEntry)
 		return
 	}
 
@@ -167,7 +167,7 @@ func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 		return ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}, err
 	})
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	anns, drop := journal.ResolveAnnotations(text, t.language, reply.Annotations)
@@ -189,8 +189,7 @@ func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return
 	} else if err != nil {
-		log.Printf("journal: store review: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, rev)
@@ -211,7 +210,7 @@ func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Reque
 	}
 	words, recent, err := journal.SuggestionInput(r.Context(), s.db, u.ID, t.ws, time.Now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var reply ai.SuggestReply
@@ -223,7 +222,7 @@ func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Reque
 		return ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}, err
 	})
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	doc := journal.Suggestions{
@@ -234,8 +233,7 @@ func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Reque
 		doc.Items = []ai.SuggestionItem{}
 	}
 	if err := journal.PutSuggestions(context.WithoutCancel(r.Context()), s.db, u.ID, t.ws, doc); err != nil {
-		log.Printf("journal: store suggestions: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, doc)
@@ -255,7 +253,7 @@ func (s *studyAPI) handleJournalCapabilities(w http.ResponseWriter, r *http.Requ
 	}
 	caps, err := s.readingCapabilities(r.Context(), u.ID, t.language)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, caps)

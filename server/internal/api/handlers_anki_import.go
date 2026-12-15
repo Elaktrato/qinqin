@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -51,7 +50,7 @@ func (s *studyAPI) ankiImport(w http.ResponseWriter, r *http.Request, write bool
 	defer release()
 	dir := s.ankiImportDir()
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	up, err := intake.Receive(w, r, intake.Anki, filepath.Join(dir, "upload-"+randx.Hex(12)))
@@ -73,7 +72,7 @@ func (s *studyAPI) ankiImport(w http.ResponseWriter, r *http.Request, write bool
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	o := ankiimport.Options{UserID: u.ID, WorkspaceID: ws, Language: language, Now: s.now().UTC(),
@@ -133,8 +132,7 @@ func writeAnkiImportError(w http.ResponseWriter, r *http.Request, err error) {
 		writeError(w, status, e.Code, e.Message)
 		return
 	}
-	log.Printf("anki import %s: %v", r.URL.Path, err)
-	writeInternal(w, r)
+	writeInternal(w, r, err)
 }
 
 // The preview answer (anki-import/preview.json).

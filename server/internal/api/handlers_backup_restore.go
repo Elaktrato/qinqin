@@ -35,7 +35,7 @@ func (s *adminAPI) handleRestoreUpload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := os.MkdirAll(s.restoreDir(), 0o700); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	token, hash := newRestoreToken()

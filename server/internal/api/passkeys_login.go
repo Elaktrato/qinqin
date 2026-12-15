@@ -35,7 +35,7 @@ func (s *authAPI) handlePasskeyLoginBegin(w http.ResponseWriter, r *http.Request
 	}
 	assertion, data, err := rp.wa.BeginDiscoverableLogin(webauthn.WithUserVerification(protocol.VerificationRequired))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.beginAnswer(w, r, passkeyCeremony{kind: ceremonyLogin, client: client, data: *data}, assertion.Response)
@@ -81,12 +81,12 @@ func (s *authAPI) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	u, err := auth.LoadUser(r.Context(), s.db, uid)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	l := s.limits
@@ -98,20 +98,20 @@ func (s *authAPI) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Reques
 	}
 	pu, err := s.loadPasskeyUser(r.Context(), u, false)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := s.verifyAssertion(r.Context(), rp, pu, u.ID, pc, req.Credential); err != nil {
 		if errors.Is(err, errPasskeyRejected) {
 			reject()
 		} else {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
 	l.account.Refund(account, s.now())
 	if disabled, err := auth.Disabled(r.Context(), s.db, u.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if disabled {
 		writeError(w, http.StatusForbidden, "account_disabled", "This account has been disabled. Ask an administrator.")
@@ -127,7 +127,7 @@ func (s *authAPI) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.respondSignIn(w, r, u, signInPlan{}, token, device, factorPasskey)
@@ -160,7 +160,7 @@ func (s *authAPI) handleLoginMFAPasskeyBegin(w http.ResponseWriter, r *http.Requ
 	}
 	pu, err := s.loadPasskeyUser(r.Context(), u, false)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if len(pu.creds) == 0 {
@@ -169,7 +169,7 @@ func (s *authAPI) handleLoginMFAPasskeyBegin(w http.ResponseWriter, r *http.Requ
 	}
 	assertion, data, err := rp.wa.BeginLogin(pu, webauthn.WithUserVerification(protocol.VerificationRequired))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.beginAnswer(w, r, passkeyCeremony{kind: ceremonyMFA, userID: u.ID, challengeID: ch.ID, data: *data}, assertion.Response)
@@ -215,18 +215,18 @@ func (s *authAPI) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Req
 	spent, err := auth.SpendAttempt(r.Context(), s.db, req.Challenge, auth.ChallengeMFA)
 	if err != nil {
 		if !writeCodeError(w, err, false) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
 	pu, err := s.loadPasskeyUser(r.Context(), u, false)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := s.verifyAssertion(r.Context(), rp, pu, u.ID, pc, req.Credential); err != nil {
 		if !errors.Is(err, errPasskeyRejected) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if spent.Attempts >= auth.MaxAttempts {
@@ -241,7 +241,7 @@ func (s *authAPI) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Req
 	}
 	refund()
 	if err := auth.DeleteChallenge(r.Context(), s.db, spent.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	token, err := s.newSession(r.Context(), u, auth.LoginOptions{Device: ch.Device})
@@ -250,7 +250,7 @@ func (s *authAPI) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Req
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.respondSignIn(w, r, u, signInPlan{}, token, ch.Device, factorPassword)

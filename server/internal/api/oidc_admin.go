@@ -19,22 +19,22 @@ func (s *authAPI) handleListOIDC(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	providers, err := s.publicProviders(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	links, err := auth.ListOIDCLinks(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	has, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	n, err := auth.CountPasskeys(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -67,7 +67,7 @@ func (s *authAPI) handleUnlinkOIDC(w http.ResponseWriter, r *http.Request) {
 	}
 	links, err := auth.ListOIDCLinks(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	found := false
@@ -80,12 +80,12 @@ func (s *authAPI) handleUnlinkOIDC(w http.ResponseWriter, r *http.Request) {
 	}
 	has, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	n, err := auth.CountPasskeys(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !has && n == 0 && len(links) == 1 {
@@ -101,7 +101,7 @@ func (s *authAPI) handleUnlinkOIDC(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrLastSignInMethod):
 		writeLastMethod(w)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.WriteHeader(http.StatusNoContent)
 	}
@@ -151,7 +151,7 @@ func oidcUpdateNeedsReauth(cur auth.OIDCProvider, b adminOIDCBody) bool {
 func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request, created bool) {
 	list, err := s.providers().List(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	body := map[string]any{"providers": list, "available": s.oidcAvailable(), "secretsAvailable": s.sealCur != nil}
@@ -194,7 +194,7 @@ func writeOIDCInputError(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, auth.ErrOIDCProviderNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "No such sign-in provider.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 

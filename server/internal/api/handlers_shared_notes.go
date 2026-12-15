@@ -46,7 +46,7 @@ func sharedNoteFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, sharednotes.ErrInput):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", err.Error())
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -112,7 +112,7 @@ func (s *socialAPI) handleSharedNotes(w http.ResponseWriter, r *http.Request) {
 	}
 	blocked, err := s.blockedPeers(r, u)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	authors := &noteAuthors{s: s.server, r: r, me: u.ID, blocked: blocked, seen: map[int64]bool{}}
@@ -141,7 +141,7 @@ func (s *socialAPI) handlePublishSharedNote(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	if _, err := s.blockedPeers(r, u); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !s.socialBudget(w, u.ID, "publish") {
@@ -219,7 +219,7 @@ func (s *socialAPI) handleVoteSharedNote(w http.ResponseWriter, r *http.Request)
 	} else {
 		ok, err := s.noteReach(r.Context(), u.ID, n.AuthorID()) // CanInteract and shareNotes for both
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		markSocialChecked(r)
@@ -261,12 +261,12 @@ func (s *socialAPI) handleNotesForWords(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")
 		return
 	} else if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	blocked, err := s.blockedPeers(r, u)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	authors := &noteAuthors{s: s.server, r: r, me: u.ID, blocked: blocked, seen: map[int64]bool{}}

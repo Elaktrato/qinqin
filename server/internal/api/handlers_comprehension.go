@@ -35,7 +35,7 @@ type comprehensionAnswer struct {
 
 // passageOf checks a request's language and passage (trimmed): 400 for a
 // bad language, 422 empty or too_long for the passage.
-func passageOf(w http.ResponseWriter, language, text string) (string, bool) {
+func passageOf(w http.ResponseWriter, r *http.Request, language, text string) (string, bool) {
 	if language == "" || !validLanguageParam(language) {
 		writeError(w, http.StatusBadRequest, "bad_request", "language must be a language code.")
 		return "", false
@@ -43,10 +43,10 @@ func passageOf(w http.ResponseWriter, language, text string) (string, bool) {
 	text = strings.TrimSpace(text)
 	switch {
 	case text == "":
-		writeAIError(w, errPassageEmpty)
+		writeAIError(w, r, errPassageEmpty)
 		return "", false
 	case utf8.RuneCountInString(text) > ai.MaxComprehensionTextRunes:
-		writeAIError(w, errPassageTooLong)
+		writeAIError(w, r, errPassageTooLong)
 		return "", false
 	}
 	return text, true
@@ -69,7 +69,7 @@ func (s *studyAPI) handleComprehension(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "level must be one of "+strings.Join(ai.Levels, ", ")+".")
 		return
 	}
-	text, ok := passageOf(w, in.Language, in.Text)
+	text, ok := passageOf(w, r, in.Language, in.Text)
 	if !ok {
 		return
 	}
@@ -90,9 +90,9 @@ func (s *studyAPI) handleComprehension(w http.ResponseWriter, r *http.Request) {
 	})
 	switch {
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case bad != nil:
-		writeAIError(w, bad)
+		writeAIError(w, r, bad)
 	default:
 		out.Provider = run.Spec.ID
 		writeJSON(w, http.StatusOK, out)
@@ -116,7 +116,7 @@ func (s *studyAPI) handleComprehensionJudge(w http.ResponseWriter, r *http.Reque
 	if !decodeBody(w, r, &in, maxComprehensionBody, true) {
 		return
 	}
-	text, ok := passageOf(w, in.Language, in.Text)
+	text, ok := passageOf(w, r, in.Language, in.Text)
 	if !ok {
 		return
 	}
@@ -130,10 +130,10 @@ func (s *studyAPI) handleComprehensionJudge(w http.ResponseWriter, r *http.Reque
 		writeError(w, http.StatusBadRequest, "bad_request", "question, expected or quote is too long.")
 		return
 	case in.Answer == "":
-		writeAIError(w, &apiError{"empty", "Write your answer first."})
+		writeAIError(w, r, &apiError{"empty", "Write your answer first."})
 		return
 	case utf8.RuneCountInString(in.Answer) > ai.MaxComprehensionAnswerRunes:
-		writeAIError(w, &apiError{"too_long", "The answer is too long."})
+		writeAIError(w, r, &apiError{"too_long", "The answer is too long."})
 		return
 	}
 	var out comprehension.Verdict
@@ -153,9 +153,9 @@ func (s *studyAPI) handleComprehensionJudge(w http.ResponseWriter, r *http.Reque
 	})
 	switch {
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case bad != nil:
-		writeAIError(w, bad)
+		writeAIError(w, r, bad)
 	default:
 		writeJSON(w, http.StatusOK, out)
 	}

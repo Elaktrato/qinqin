@@ -59,7 +59,7 @@ func (s *studyAPI) handleEventBatch(w http.ResponseWriter, r *http.Request) {
 		if !owned[ev.WorkspaceID] {
 			ok, err := workspaces.Owned(r.Context(), s.db, u.ID, ev.WorkspaceID)
 			if err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 			if !ok {
@@ -72,7 +72,7 @@ func (s *studyAPI) handleEventBatch(w http.ResponseWriter, r *http.Request) {
 	}
 	accepted, duplicates, err := events.Append(r.Context(), s.db, req.Events)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]int{"accepted": accepted, "duplicates": duplicates})
@@ -104,7 +104,7 @@ func (s *studyAPI) handleListEvents(w http.ResponseWriter, r *http.Request) {
 		}
 		ok, err := workspaces.Owned(r.Context(), s.db, u.ID, id)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !ok {
@@ -127,7 +127,7 @@ func (s *studyAPI) handleListEvents(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()
@@ -144,7 +144,7 @@ func (s *studyAPI) handleListEvents(w http.ResponseWriter, r *http.Request) {
 		if out.n == 0 {
 			h.Del("Deprecation")
 			h.Del("Link")
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		// The status and part of the body are out. Reset the connection
@@ -175,7 +175,7 @@ func (s *studyAPI) handleDeleteLookupEvents(w http.ResponseWriter, r *http.Reque
 	}
 	ok, err := workspaces.Owned(r.Context(), s.db, u.ID, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !ok {
@@ -184,7 +184,7 @@ func (s *studyAPI) handleDeleteLookupEvents(w http.ResponseWriter, r *http.Reque
 	}
 	n, err := events.DeleteLookups(r.Context(), s.db, u.ID, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]int64{"deleted": n})

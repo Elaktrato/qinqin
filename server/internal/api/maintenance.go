@@ -55,7 +55,7 @@ func (s *server) maintenanceGate(pattern string, next http.HandlerFunc) http.Han
 		defer s.maint.inFlight.Add(-1)
 		st, err := s.maint.sw.State(r.Context())
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if st.Active {
@@ -125,7 +125,7 @@ func (s *server) newSession(ctx context.Context, u model.User, o auth.LoginOptio
 func (s *server) writeSignInMaintenance(w http.ResponseWriter, r *http.Request) {
 	st, err := s.maint.sw.State(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.writeMaintenance(w, st)
@@ -136,7 +136,7 @@ func (s *server) writeSignInMaintenance(w http.ResponseWriter, r *http.Request) 
 func (s *adminAPI) handleGetMaintenance(w http.ResponseWriter, r *http.Request) {
 	st, err := s.maint.sw.State(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -163,7 +163,7 @@ func (s *server) adminMaintenance(st maintenance.State) adminMaintenanceView {
 func (s *adminAPI) handleGetAdminMaintenance(w http.ResponseWriter, r *http.Request) {
 	st, err := s.maint.sw.State(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -198,7 +198,7 @@ func (s *adminAPI) handlePutAdminMaintenance(w http.ResponseWriter, r *http.Requ
 	}
 	before, err := s.maint.sw.State(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	st, err := s.maint.sw.Set(r.Context(), maintenance.Actor{ID: admin.ID}, c)
@@ -210,7 +210,7 @@ func (s *adminAPI) handlePutAdminMaintenance(w http.ResponseWriter, r *http.Requ
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "The message must be at most 500 characters and the expected end within the next 30 days.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if before.Active && !st.Active && s.packages != nil {

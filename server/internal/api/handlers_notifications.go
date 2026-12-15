@@ -96,7 +96,7 @@ func (s *studyAPI) handleNotifications(w http.ResponseWriter, r *http.Request) {
 	s.sweepInbox(ctx, u)
 	blocked, err := s.blockedPeers(r, u)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	memo := map[int64]bool{}
@@ -114,7 +114,7 @@ func (s *studyAPI) handleNotifications(w http.ResponseWriter, r *http.Request) {
 	st := s.notifyStore()
 	items, err := st.List(ctx, u.ID, leave)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for i := range items {
@@ -127,7 +127,7 @@ func (s *studyAPI) handleNotifications(w http.ResponseWriter, r *http.Request) {
 	}
 	unread, err := st.Unread(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"items": items, "unread": unread})
@@ -140,7 +140,7 @@ func (s *studyAPI) handleNotificationsUnread(w http.ResponseWriter, r *http.Requ
 	s.sweepInbox(r.Context(), u)
 	n, err := s.notifyStore().Unread(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"unread": n})
@@ -167,7 +167,7 @@ func (s *studyAPI) handleReadNotifications(w http.ResponseWriter, r *http.Reques
 		ids = nil
 	}
 	if err := s.notifyStore().MarkRead(r.Context(), u.ID, ids); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
