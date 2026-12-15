@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -214,12 +215,20 @@ func TestLeavingTheGroupOrAGroupAdminsRemovalEndsAccess(t *testing.T) {
 	if left != 0 {
 		t.Errorf("ben's dead copy was not pruned (%d rows)", left)
 	}
-	must(t, w.s.RemoveFromGroup(ctx, w.club, w.book.ID))
+	must(t, w.s.RemoveFromGroup(ctx, w.ann, w.club, w.book.ID))
 	if l, _ := w.s.SharedWith(ctx, w.cat); len(l) != 0 {
 		t.Errorf("cat still sees the book removed from the club: %v", titles(l))
 	}
-	if err := w.s.RemoveFromGroup(ctx, w.club, w.book.ID); !errors.Is(err, libraryshare.ErrNotFound) {
+	if err := w.s.RemoveFromGroup(ctx, w.ann, w.club, w.book.ID); !errors.Is(err, libraryshare.ErrNotFound) {
 		t.Errorf("removing again: %v", err)
+	}
+	// Audited once (#583): the group admin, the book's owner, the group and the book by id.
+	var n int
+	var actor, target int64
+	var detail string
+	must(t, w.db.QueryRow(`SELECT COUNT(*), MAX(actor_id), MAX(target_id), MAX(detail) FROM auth_audit WHERE action = 'group_book_removed'`).Scan(&n, &actor, &target, &detail))
+	if want := fmt.Sprintf(`{"bookId":%d,"groupId":%d}`, w.book.ID, w.club); n != 1 || actor != w.ann || target != w.ann || detail != want {
+		t.Errorf("audit = %d rows, actor %d, target %d, %s; want 1, %d, %d, %s", n, actor, target, detail, w.ann, w.ann, want)
 	}
 }
 

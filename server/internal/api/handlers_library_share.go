@@ -342,14 +342,14 @@ func (s *socialAPI) handleShowSharedHighlights(w http.ResponseWriter, r *http.Re
 
 // handleRemoveGroupBook serves DELETE /api/groups/{id}/shared-books/{bookId}:
 // a group admin removes a book from their group (204); the members' copies
-// that lost it go.
+// that lost it go. Audited group_book_removed (#583).
 func (s *socialAPI) handleRemoveGroupBook(w http.ResponseWriter, r *http.Request) {
 	group := groupOf(r)
 	id, ok := groupPathID(w, r, "bookId", "book")
 	if !ok {
 		return
 	}
-	if err := s.libraryShareStore().RemoveFromGroup(r.Context(), group, id); err != nil {
+	if err := s.libraryShareStore().RemoveFromGroup(r.Context(), userOf(r).ID, group, id); err != nil {
 		libraryShareFail(w, r, err)
 		return
 	}

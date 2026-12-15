@@ -271,6 +271,28 @@ func TestGroupDictionaryIsForTheGroup(t *testing.T) {
 	}
 }
 
+// A group admin's dictionary reaches every member: adding and removing one
+// is audited with the group and the pack id (#583). A personal one is not.
+func TestGroupDictionaryChangesAreAudited(t *testing.T) {
+	e := newScopeEnv(t)
+	g := "/api/groups/" + e.group + "/dictionaries"
+	if code, b := e.upload(t, g, e.ann); code != 201 {
+		t.Fatalf("group admin import = %d %s", code, b)
+	}
+	packID := "~g" + e.group + ".yomitan-qinqin-fixture-yomitan-dictionary"
+	_, dictID := e.headword(t, packID)
+	detail := `{"groupId":` + e.group + `,"packId":"` + packID + `"}`
+	wantAudit(t, e.db, "group_dictionary_added", auditRow{Actor: "ann", Detail: detail})
+	e.want(t, "DELETE", g+"/"+itoa(dictID), e.ann, nil, 204)
+	wantAudit(t, e.db, "group_dictionary_removed", auditRow{Actor: "ann", Detail: detail})
+	if code, b := e.upload(t, "/api/account/dictionaries", e.ben); code != 201 {
+		t.Fatalf("personal import = %d %s", code, b)
+	}
+	if n := len(auditRowsOf(t, e.db, "group_dictionary_added")); n != 1 {
+		t.Errorf("a personal import wrote a group audit row (%d rows)", n)
+	}
+}
+
 func TestPersonalDictionaryQuotaAndPermission(t *testing.T) {
 	e := newScopeEnv(t)
 	e.want(t, "PUT", "/api/admin/storage/quotas/users/"+itoa(e.catID), e.admin, map[string]any{"limits": map[string]any{"total": 1000}}, 200)

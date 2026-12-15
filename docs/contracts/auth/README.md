@@ -276,6 +276,15 @@ alone. Exactly these actions need it:
 | `POST /api/admin/reports/{id}/actions` | `action: "suspend"` (#367), the proof beside `action` |
 | `DELETE /api/ai/custom-providers/{id}` | always (#367); logged `ai_endpoint_removed` (`provider`: the endpoint's id) |
 
+Changes that need no proof are audited too (#583): installing a pack (`pack_installed`, `kind` and `packId`, from an
+upload, a staged upload or a fetched catalogue pack, for the administrator who confirmed it), a new data-only language
+(`language_added`, `language`), creating and changing a shared AI endpoint (`ai_endpoint_created`,
+`ai_endpoint_changed` with the changed members in `field`; `provider` is the endpoint's id, never its name or URL), the
+speech switch (`settings_changed`, `field: "speech"`, `enabled`), a group admin removing a shared book from the group
+(`group_book_removed`, the book's owner as the target, `groupId`, `bookId`) and adding or removing a group dictionary
+(`group_dictionary_added`, `group_dictionary_removed`, `groupId`, `packId`). `server/internal/api/audit_sweep_test.go`
+holds every admin and group-admin write route to a row, or to a reason it needs none.
+
 The proof is checked before the action: a missing or wrong proof leaves nothing changed (an unknown pack or language
 is still `404` after the proof). The conditional rules are pinned as cases in `admin-reauth.json`; its `routes` lists
 every always-re-authenticated route.

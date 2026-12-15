@@ -39,7 +39,7 @@ func mustExec(t *testing.T, sqlDB *sql.DB, stmts ...string) {
 
 func TestAdminLanguageRoutes(t *testing.T) {
 	lang.Register(lang.Zh{})
-	ts, _ := newServer(t)
+	ts, sqlDB := newServer(t)
 	admin := registerUser(t, ts.URL, "admin", "")
 	bob := registerUser(t, ts.URL, "bob", admin)
 
@@ -65,6 +65,8 @@ func TestAdminLanguageRoutes(t *testing.T) {
 	if st, _ := adminLang(t, http.MethodPost, ts.URL, "/api/admin/languages", admin, map[string]string{"code": "pt-br"}); st != http.StatusOK {
 		t.Errorf("POST again = %d, want 200", st)
 	}
+	// A new language is audited once; registering it again changed nothing (#583).
+	wantAudit(t, sqlDB, "language_added", auditRow{Actor: "admin", Detail: `{"language":"pt-br"}`})
 	if st, msg := adminLang(t, http.MethodPost, ts.URL, "/api/admin/languages", admin, map[string]string{"code": "zh"}); st != http.StatusConflict || msg != "language_built_in: zh is built in." {
 		t.Errorf("POST zh = %d %q", st, msg)
 	}

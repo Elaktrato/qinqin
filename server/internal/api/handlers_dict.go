@@ -73,6 +73,7 @@ func (s *dictAPI) handleListDictionaries(w http.ResponseWriter, r *http.Request)
 // installed pack's files. Packs of other types (levels, sentences)
 // become installable through their own importers in later tasks.
 func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
 		writeInternal(w, r, err)
@@ -132,6 +133,12 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 			writeError(w, http.StatusBadRequest, "pack_invalid", "Invalid pack.")
 			return
 		}
+		writeInternal(w, r, err)
+		return
+	}
+	// Audited like the uninstall: after the import committed, and a failed
+	// row is a 500 although the dictionary is installed (#583).
+	if err := s.auditInstall(r.Context(), u.ID, pack.TypeDictionary, packs.RegistryID(pk.Manifest)); err != nil {
 		writeInternal(w, r, err)
 		return
 	}

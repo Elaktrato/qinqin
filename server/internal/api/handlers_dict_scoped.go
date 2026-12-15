@@ -2,6 +2,7 @@ package api
 
 import (
 	"archive/zip"
+	"context"
 	"errors"
 	"fmt"
 	"log"
@@ -11,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/dict"
 	"qinqin/internal/intake"
 	"qinqin/internal/pack"
@@ -204,6 +206,14 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 		writePackError(w, r, err, u.stage, s.dataDir)
 		return
 	}
+	// A group admin's dictionary reaches every member: audited (#583). A
+	// personal one is the person's own data, like their other uploads.
+	if sc.Scope == pack.ScopeGroup {
+		if err := s.auditGroupDictionary(ctx, "group_dictionary_added", sc.InstalledBy, sc.GroupID, pk.Manifest.ID); err != nil {
+			writeInternal(w, r, err)
+			return
+		}
+	}
 	d, err := dict.ScopedByPack(ctx, s.db, pk.Manifest.ID)
 	if err != nil {
 		writeInternal(w, r, err)
@@ -302,8 +312,21 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 		writeInternal(w, r, err)
 		return
 	}
+	if where == pack.PurgeGroup {
+		if err := s.auditGroupDictionary(r.Context(), "group_dictionary_removed", userOf(r).ID, owner, packID); err != nil {
+			writeInternal(w, r, err)
+			return
+		}
+	}
 	s.offlineSweep() // its offline files leave the disk (#455)
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// auditGroupDictionary writes a group dictionary's audit row (#583): the
+// group admin, the group and the dictionary's pack id (never its title).
+func (s *server) auditGroupDictionary(ctx context.Context, action string, actorID, groupID int64, packID string) error {
+	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: action, ActorID: actorID,
+		Detail: map[string]any{"groupId": groupID, "packId": auditPackID(packID)}})
 }
 
 // handleAdminScopedDictionaries serves GET /api/admin/dictionaries/scoped.

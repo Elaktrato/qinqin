@@ -31,6 +31,12 @@ func (s *adminAPI) handleRegisterLanguage(w http.ResponseWriter, r *http.Request
 	case err != nil:
 		writeInternal(w, r, err)
 	case created:
+		// A new language is audited like its removal (#583); an existing one changed nothing.
+		if aerr := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "language_added", ActorID: userOf(r).ID,
+			Detail: map[string]any{"language": auditPackID(li.Code)}}); aerr != nil {
+			writeInternal(w, r, aerr)
+			return
+		}
 		writeJSON(w, http.StatusCreated, toLanguageInfo(li))
 	default:
 		writeJSON(w, http.StatusOK, toLanguageInfo(li))

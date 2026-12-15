@@ -174,6 +174,9 @@ func TestAGroupAdminRemovesABookFromTheirGroup(t *testing.T) {
 		t.Errorf("still shared after the removal: %+v", l)
 	}
 	e.want("DELETE", "/api/groups/"+e.group+"/shared-books/"+itoa(book.ID), e.ann, nil, 404)
+	// The removal is audited once (#583): the group admin, the book's owner, the group and the book by id.
+	wantAudit(t, e.db, "group_book_removed", auditRow{Actor: "ann", Target: "ben",
+		Detail: `{"bookId":` + itoa(book.ID) + `,"groupId":` + e.group + `}`})
 }
 
 func TestShareTextsDeniedEndsReadingAndSharing(t *testing.T) {

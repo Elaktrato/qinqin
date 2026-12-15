@@ -20,6 +20,7 @@ import (
 	"strconv"
 	"time"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/library"
 )
 
@@ -216,7 +217,7 @@ func (s *Store) Unshare(ctx context.Context, owner, id int64) error {
 
 // RemoveFromGroup is a group admin's removal of book id from group (the
 // caller checked the role); ErrNotFound when it is not shared there.
-func (s *Store) RemoveFromGroup(ctx context.Context, group, id int64) error {
+func (s *Store) RemoveFromGroup(ctx context.Context, actorID, group, id int64) error {
 	tx, err := s.DB.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -228,6 +229,16 @@ func (s *Store) RemoveFromGroup(ctx context.Context, group, id int64) error {
 	}
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrNotFound
+	}
+	// Audited in the same transaction (#583): the group admin, the book's
+	// owner as the target, the group and the book by id (never the title).
+	var owner int64
+	if err := tx.QueryRowContext(ctx, `SELECT user_id FROM library_books WHERE id = ?`, id).Scan(&owner); err != nil {
+		return err
+	}
+	if err := auth.Audit(ctx, tx, auth.AuditEvent{Action: "group_book_removed", ActorID: actorID, TargetID: &owner,
+		Detail: map[string]any{"groupId": group, "bookId": id}}); err != nil {
+		return err
 	}
 	var left int
 	if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM library_shares WHERE book_id = ?`, id).Scan(&left); err != nil {

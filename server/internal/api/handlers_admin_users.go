@@ -2,6 +2,7 @@ package api
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -83,6 +84,14 @@ func auditPackID(id string) string {
 // auditUninstall writes the pack_uninstalled row of an uninstall (#367).
 func (s *server) auditUninstall(r *http.Request, adminID int64, kind, packID string) error {
 	return auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "pack_uninstalled", ActorID: adminID,
+		Detail: map[string]any{"kind": kind, "packId": auditPackID(packID)}})
+}
+
+// auditInstall writes the pack_installed row of an install (#583): an
+// upload, a staged upload or a fetched catalogue pack. packID is the
+// registry id, the one an uninstall names.
+func (s *server) auditInstall(ctx context.Context, adminID int64, kind, packID string) error {
+	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: "pack_installed", ActorID: adminID,
 		Detail: map[string]any{"kind": kind, "packId": auditPackID(packID)}})
 }
 

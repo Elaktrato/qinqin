@@ -5,7 +5,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"maps"
 	"net/http"
+	"slices"
 	"strings"
 
 	"qinqin/internal/ai"
@@ -113,6 +115,11 @@ func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Req
 		writeCustomError(w, r, err)
 		return
 	}
+	// Audited with the server-made id only, never the URL (#583).
+	if err := s.auditEndpoint(context.WithoutCancel(r.Context()), u.ID, "ai_endpoint_created", sp.ID, ""); err != nil {
+		writeInternal(w, r, err)
+		return
+	}
 	writeJSON(w, http.StatusCreated, sp)
 }
 
@@ -156,7 +163,29 @@ func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Requ
 		writeCustomError(w, r, err)
 		return
 	}
+	if err := s.auditEndpoint(context.WithoutCancel(r.Context()), userOf(r).ID, "ai_endpoint_changed", sp.ID, changedFields(fields)); err != nil {
+		writeInternal(w, r, err)
+		return
+	}
 	writeJSON(w, http.StatusOK, sp)
+}
+
+// auditEndpoint writes an AI endpoint's audit row (#583): the endpoint's
+// server-made id in "provider" (never its name or URL) and, for a change,
+// the members it changed in "field".
+func (s *studyAPI) auditEndpoint(ctx context.Context, adminID int64, action, id, field string) error {
+	d := map[string]any{"provider": auditPackID(id)}
+	if field != "" {
+		d["field"] = field
+	}
+	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: action, ActorID: adminID, Detail: d})
+}
+
+// changedFields names the members a PATCH sent, sorted, comma-separated
+// (at most the four the route accepts).
+func changedFields(fields map[string]json.RawMessage) string {
+	names := slices.Sorted(maps.Keys(fields))
+	return strings.Join(names, ",")
 }
 
 // handleDeleteCustomProvider serves DELETE /api/ai/custom-providers/{id}: the

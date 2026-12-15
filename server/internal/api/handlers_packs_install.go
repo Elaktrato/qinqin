@@ -76,6 +76,10 @@ const shutdownImportText = "The server shut down before the import finished; not
 // could not be moved into place.
 const filesWarning = "Installed, but the pack files could not be moved into place — see the server log"
 
+// auditWarning is shown when the pack was installed but its audit row
+// could not be written (#583).
+const auditWarning = "Installed, but the audit log could not be written — see the server log"
+
 // runStagedImport imports the staged pack under the pack mutex, moves its
 // files into <data>/packs/<type>/<id>/<version>/ and records the outcome.
 // Whatever happens — an error, a panic — the pack mutex is released, the
@@ -124,8 +128,13 @@ func (s *dictAPI) runStagedImport(ctx context.Context, token string, userID int6
 		}
 		// The import is committed. From here a problem is a warning, not a
 		// failure: the pack is installed, and a shutdown no longer stops the
-		// few steps left (moving its files, reading its row back).
+		// few steps left (the audit row, moving its files, reading its row
+		// back).
 		ctx = context.WithoutCancel(ctx)
+		if err := s.auditInstall(ctx, userID, st.pack.Type, st.registryID); err != nil {
+			log.Printf("pack %s: audit: %v", st.pack.ID, err)
+			warning = auditWarning
+		}
 		if err := placePack(filepath.Join(s.dataDir, "packs"), st.pack.Manifest, st.root, token); err != nil {
 			log.Printf("pack %s: move files into place: %v", st.pack.ID, err)
 			warning = filesWarning
