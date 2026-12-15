@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"qinqin/internal/helperproc"
 	"qinqin/internal/speech/engine"
@@ -418,14 +419,15 @@ func TestHelperLauncherSweepsBesideALongRunAsRoot(t *testing.T) {
 		helperproc.SetLauncher(nil)
 		f.Close()
 	}()
-	// The long run: up until killed.
+	// The long run: up until killed, echoing each line (it must still
+	// answer after the sweeps, which stop it meanwhile).
 	inR, inW, err := os.Pipe()
 	must(t, err)
 	outR, outW, err := os.Pipe()
 	must(t, err)
 	defer inW.Close()
 	defer outR.Close()
-	long, err := helperproc.Start(helperproc.Cmd{Tool: "sh", Args: []string{"-c", "echo up; exec sleep 602"}, Stdin: inR, Stdout: outW})
+	long, err := helperproc.Start(helperproc.Cmd{Tool: "sh", Args: []string{"-c", "echo up; while read -r l; do echo \"$l\"; done"}, Stdin: inR, Stdout: outW})
 	inR.Close()
 	outW.Close()
 	must(t, err)
@@ -464,8 +466,14 @@ func TestHelperLauncherSweepsBesideALongRunAsRoot(t *testing.T) {
 	if got := run(count("sh -c : hopmar[k]")); got != "0" {
 		t.Fatalf("%s hopping processes outlived their run", got)
 	}
-	if got := run(count("slee[p] 602")); got != "1" {
-		t.Fatalf("the long run was swept: %s left", got)
+	// The long run was resumed: it still answers.
+	if _, err := inW.Write([]byte("ping\n")); err != nil {
+		t.Fatal(err)
+	}
+	must(t, outR.SetReadDeadline(time.Now().Add(10*time.Second)))
+	pong := make([]byte, 5)
+	if _, err := io.ReadFull(outR, pong); err != nil || string(pong) != "ping\n" {
+		t.Fatalf("the long run does not answer after the sweeps: %v %q", err, pong)
 	}
 	select {
 	case <-long.Done():

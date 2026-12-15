@@ -208,7 +208,7 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
   <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
   readable by uid 10001; the log names one that is not. Make secrets readable by that user only (owner 10001, mode
-  0400), not by everyone: text recognition runs as another user (below), which can read what everyone can. A mount point below
+  0400), not by everyone: text recognition and the speech engine run as another user (below), which can read what everyone can. A mount point below
   `/data` is not changed; the log names each one root owns. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
   empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them a first start stays on uid 0
   and says so, and a start after the hand-over refuses to run). The data directory must have only root's directories
