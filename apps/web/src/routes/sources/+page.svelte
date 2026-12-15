@@ -17,7 +17,7 @@
 	import { getFonts, type FontList } from '#lib/api/fonts.ts';
 	import { audioSection, type AudioPackInfo } from '#lib/sources/audioSection.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { coreFeatures } from '#lib/features/index.ts';
+	import { definedFeatures } from '#lib/features/defs.ts';
 	import { listGrammar } from '#lib/features/grammar/api.ts';
 	import type { PackInfo } from '#lib/features/grammar/types.ts';
 	import { coreCredits, speechCredits } from '#lib/sources/coreCredits.ts';
@@ -44,7 +44,7 @@
 
 	// Credits declared in code: the app's own, and each core feature's.
 	const coreViews = coreCredits.map(creditView);
-	const features = featureCredits(coreFeatures, coreCredits);
+	const features = featureCredits(definedFeatures(), coreCredits);
 
 	let dictionaries = $state<Dictionary[]>([]);
 

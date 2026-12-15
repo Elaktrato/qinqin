@@ -2,8 +2,8 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { APP_NAME } from '#lib/frame/app.ts';
-import { coreFeatures } from '#lib/features/index.ts';
-import { featurePageImports, setsTitle } from '#lib/testing/routeTitles.ts';
+import { STATS_ID, coreFeatures } from '#lib/features/index.ts';
+import { featurePageImport, setsTitle } from '#lib/testing/routeTitles.ts';
 
 // Route-walk (#12): every page in the route tree sets a document title
 // with pageTitle(), itself or through an ancestor +layout.svelte, and so
@@ -65,14 +65,18 @@ describe('document titles on every route', () => {
 		]);
 	});
 
-	const featuresFile = resolve(web, 'src/lib/features/index.ts');
-	const featurePages = featurePageImports(readFileSync(featuresFile, 'utf8')).map((p) => resolve(web, 'src/lib', p));
+	// Each core feature with a page shows it from its route (`routes/<slug>/[...rest]`) through FeaturePage.
+	const featureRoutes = coreFeatures.map((f) => resolve(routes, f.slug, '[...rest]', '+page.svelte'));
+	const featurePages = featureRoutes
+		.filter((route) => existsSync(route))
+		.map((route) => featurePageImport(readFileSync(route, 'utf8')))
+		.filter((p): p is string => p !== null)
+		.map((p) => resolve(web, 'src/lib', p));
 
-	it('finds every registered core feature page', () => {
-		// The source scan must see exactly the pages coreFeatures registers, so a
-		// page registered in another form cannot slip past the title check.
-		// Stats has no page component: its pages are routes (#295), checked above.
-		expect(featurePages).toHaveLength(coreFeatures.filter((f) => f.component !== undefined).length);
+	it('finds every core feature page', () => {
+		// The source scan must see a page for every core feature but Stats, so a page shown in another form cannot
+		// slip past the title check. Stats has no page component: its pages are routes (#295), checked above.
+		expect(featurePages).toHaveLength(coreFeatures.filter((f) => f.id !== STATS_ID).length);
 	});
 
 	it.each(featurePages.map((p) => [relative(web, p), p]))('feature page %s sets a title', (_name, page) => {

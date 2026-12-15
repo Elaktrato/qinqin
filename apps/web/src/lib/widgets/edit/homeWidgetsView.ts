@@ -1,6 +1,7 @@
 // What Home's edit mode (HomeWidgets, #493) shows beside the grid: the widgets parked by a switched-off feature, the
 // default layout's titles for the reset confirmation, and the grid's order while a widget is dragged.
 import { coreFeatures, widgetOffFeature } from '#lib/features/index.ts';
+import { featureDef } from '#lib/features/defs.ts';
 import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
 import { t } from '#lib/i18n/index.ts';
 import { previewOrder } from '#lib/ui/sortList.ts';
@@ -60,7 +61,7 @@ export function parkedWidgets(
 	return editableLayout(stored).flatMap((id) => {
 		if (shown.has(id)) return [];
 		for (const feature of coreFeatures) {
-			const widget = feature.def.widgets?.find((w) => w.id === id);
+			const widget = featureDef(feature.id).widgets?.find((w) => w.id === id);
 			if (!widget) continue;
 			const off = widgetOffFeature(widget, states) ?? feature.id;
 			return [{ id, title: widget.title, feature: ownerLabel(off) }];
@@ -71,7 +72,7 @@ export function parkedWidgets(
 
 /** The default layout's titles, joined as a sentence, for the reset confirmation. */
 export function defaultLayoutTitles(): string {
-	const known = [...coreWidgets, ...coreFeatures.flatMap((f) => f.def.widgets ?? [])];
+	const known = [...coreWidgets, ...coreFeatures.flatMap((f) => featureDef(f.id).widgets ?? [])];
 	return DEFAULT_LAYOUT.map((id) => known.find((w) => w.id === id)?.title ?? id).reduce((before, after) =>
 		t('settings.home.thenJoin', { before, after })
 	);

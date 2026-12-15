@@ -71,6 +71,7 @@ export const PAGES: PageEntry[] = [
 		route: '/settings',
 		files: [
 			'routes/settings/+page.svelte',
+			'routes/settings/+page.ts',
 			'lib/settings/tabs.ts',
 			'lib/settings/SettingsList.svelte',
 			'lib/settings/WorkspaceManage.svelte',

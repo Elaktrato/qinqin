@@ -43,3 +43,21 @@ test('switching the workspace changes the language of search', async ({ page }) 
 	await page.reload();
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 });
+
+test('a link to #new-workspace lands on the New workspace heading of Settings, focused', async ({ page }) => {
+	await page.goto('/search');
+	await expect(page.getByRole('searchbox', { name: 'Search entries' })).toBeVisible();
+	// The drawer's + (NavDrawer, WorkspaceSwitch): an in-app link, which the router follows.
+	await page.evaluate(() => {
+		const a = document.createElement('a');
+		a.href = '/settings?tab=workspaces#new-workspace';
+		a.textContent = 'to new workspace';
+		document.body.append(a);
+	});
+	await page.getByRole('link', { name: 'to new workspace' }).click();
+	await expect(page).toHaveURL(/\/settings\?tab=workspaces#new-workspace$/);
+	// The screen loads with the route, so SvelteKit finds the fragment: focus and scroll go there.
+	const heading = page.getByRole('heading', { name: 'New workspace' });
+	await expect(heading).toBeFocused();
+	await expect(heading).toBeInViewport();
+});

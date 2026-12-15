@@ -4,6 +4,7 @@
 
 import { t } from '#lib/i18n/index.ts';
 import { enabledFamilies } from '#lib/exercises/conjugationSettings.ts';
+import { drillAppliesTo } from '../applies';
 import type { DrillDef, DrillItem } from '../types';
 import ConjugationQuestion from './ConjugationQuestion.svelte';
 import { CONJUGATION_DRILL, conjugationItems, studiedEntryIds, type ConjugationItemData } from './items';
@@ -19,7 +20,7 @@ export const conjugationDrill: DrillDef = {
 	get description() {
 		return t('practice.conjugation.description');
 	},
-	appliesTo: (language) => language === 'ja',
+	appliesTo: drillAppliesTo(CONJUGATION_DRILL),
 	items: async ({ session, workspace, history }): Promise<DrillItem[]> => {
 		const families = enabledFamilies(workspace.settings);
 		const ids = studiedEntryIds(history);

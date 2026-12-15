@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { coreFeatures } from '#lib/features/index.ts';
+import { definedFeatures, featureDef } from '#lib/features/defs.ts';
 import type { SourceCredit } from './credits';
 
 // The reader's credits as its v0.3.0 manifest declared them (licensing first:
@@ -201,7 +202,7 @@ describe('featureCredits', () => {
 		expect(coreCredits.map((credit) => credit.name)).toEqual(
 			expect.arrayContaining(['Aozora Bunko', 'Project Gutenberg', 'opencc-js'])
 		);
-		expect(coreFeatures.flatMap((f) => (f.id === 'reader' ? (f.def.sources ?? []) : []))).toEqual([]);
+		expect(featureDef('reader').sources ?? []).toEqual([]);
 		const opencc = coreCredits.find((credit) => credit.name === 'opencc-js')!;
 		expect(opencc.license).toBe('MIT AND Apache-2.0');
 		expect(opencc.licenseTexts).toEqual([
@@ -256,7 +257,7 @@ describe('featureCredits', () => {
 	});
 
 	it('credits the feature sources from the real features', () => {
-		const result = featureCredits(coreFeatures, coreCredits);
+		const result = featureCredits(definedFeatures(), coreCredits);
 		expect(result.map((feature) => feature.id)).toEqual(['journal', 'scripts', 'practice']);
 		expect(result[0].credits.map((credit) => credit.name)).toEqual([
 			'Tesseract OCR',
@@ -273,7 +274,7 @@ describe('featureCredits', () => {
 });
 
 describe('declared credits', () => {
-	const all = [...coreCredits, ...coreFeatures.flatMap((feature) => feature.def.sources ?? [])];
+	const all = [...coreCredits, ...coreFeatures.flatMap((feature) => featureDef(feature.id).sources ?? [])];
 
 	it('use only https upstream links and notices that parse to https links', () => {
 		for (const credit of all) {

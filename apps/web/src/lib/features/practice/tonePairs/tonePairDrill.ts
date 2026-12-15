@@ -4,7 +4,7 @@
 // pair's accuracy.
 
 import { t } from '#lib/i18n/index.ts';
-import { hasToneSettings } from '#lib/exercises/toneSettings.ts';
+import { drillAppliesTo } from '../applies';
 import type { DrillDef } from '../types';
 import TonePairGrid from './TonePairGrid.svelte';
 import TonePairQuestion from './TonePairQuestion.svelte';
@@ -20,7 +20,7 @@ export const tonePairDrill: DrillDef = {
 		return t('practice.tonePairs.description');
 	},
 	// The languages with tones (zh, zh-Hant), as the tone settings: the sandhi rules are Mandarin's.
-	appliesTo: (language) => hasToneSettings(language),
+	appliesTo: drillAppliesTo(TONE_PAIRS_DRILL),
 	items: ({ session, workspace, history }) =>
 		loadPairItems(session, workspace.language, history.cards, history.drillAnswers ?? []),
 	// The word asked and its pair by tone numbers (characters are no reading).

@@ -279,8 +279,10 @@ the record before changing the structure it covers; an issue that changes a rule
 There are no plugins ([record 0006](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0006-core-features-instead-of-code-plugins.md)).
 A feature is core code with a switch: its id in `server/internal/features/features.go` (the only list the server
 checks; `feature_switches` has no list of ids since migration 055), `docs/contracts/features/switches.json` and
-`apps/web/src/lib/features/index.ts`;
-its data gets typed storage in its own package with a contract. Content is a data pack
+`apps/web/src/lib/features/index.ts`, and its `DEFS` entry (widgets, credits) in `apps/web/src/lib/features/defs.ts`.
+A feature with a page gets its route `apps/web/src/routes/<slug>/[...rest]/+page.svelte`, which imports the page
+and passes it to `FeaturePage` (`page={XPage}`), so the page loads with its route and not with the first page.
+Its data gets typed storage in its own package with a contract. Content is a data pack
 ([Data pack format](Data-pack-format)).
 
 Web code goes in the folder of its owner ([record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md),
@@ -320,9 +322,10 @@ removes. The rule clients follow is "Serving held rows" in `docs/contracts/sync/
 A drill (the conjugation trainer, counters, tone pairs, look-alikes) plugs into the Practice feature
 (`apps/web/src/lib/features/practice/`): its definition (`DrillDef` in `types.ts`: title, description, the languages
 it applies to, its candidate items, a label per item, its question component, optionally an overview on the Practice
-list) goes into `DRILLS` in `drills.ts`; its
-id into `DRILL_IDS` (`apps/web/src/lib/studycore/drills.ts`), Go `drills.IDs` (`server/internal/drills/drills.go`) and
-the contract's `registry` (`docs/contracts/drills/drills.json`), and its activity words into `DRILL_WORDS` in
+list) goes into `DRILLS` in `drills.ts`, and its languages into `DRILL_LANGUAGES` in `applies.ts` (the navigation reads
+them without loading the drills; the definition takes `appliesTo` from there); its id into `DRILL_IDS`
+(`apps/web/src/lib/studycore/drills.ts`), Go `drills.IDs` (`server/internal/drills/drills.go`) and the contract's
+`registry` (`docs/contracts/drills/drills.json`), and its activity words into `DRILL_WORDS` in
 `apps/web/src/lib/activity/sources.ts` (checklist: `docs/contracts/drills/README.md`, "Adding a drill"). The framework
 does the rest: the list, the rounds and the weakest round, the `drill.<id>` events through the outbox, the FSRS
 schedule of each item, EXP, the streak and the activity rule. A question component is not remounted between items (a
