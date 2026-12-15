@@ -4,11 +4,13 @@ import (
 	"context"
 	"database/sql"
 	"database/sql/driver"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 )
 
 func cachedTestDB(t testing.TB) *sql.DB {
@@ -447,3 +449,74 @@ func TestStatementsAreKeptOnTheirSecondRun(t *testing.T) {
 		}
 	})
 }
+
+// A kept statement interrupted by its context is freed, and the same SQL
+// runs correctly afterwards on the same connection.
+func TestCancelledQueriesFreeTheirStatement(t *testing.T) {
+	sqlDB := cachedTestDB(t)
+	cacheOf(t, sqlDB, func(conn *sql.Conn, c *cachedConn) {
+		bg := context.Background()
+		if _, err := conn.ExecContext(bg, `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i < 5000)
+			INSERT INTO t (id, v) SELECT i, 'x' FROM n`); err != nil {
+			t.Fatal(err)
+		}
+		const q = `SELECT id FROM t ORDER BY id`
+		warm(t, conn, q)
+		ctx, cancel := context.WithCancel(bg)
+		r, err := conn.QueryContext(ctx, q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if c.stmts[q] == nil {
+			t.Fatal("the query does not run on a kept statement")
+		}
+		if !r.Next() {
+			t.Fatalf("no first row: %v", r.Err())
+		}
+		cancel()
+		for r.Next() {
+		}
+		r.Close()
+		if !errorsIs(r.Err(), context.Canceled) {
+			t.Fatalf("the read after cancel: %v, want context.Canceled", r.Err())
+		}
+		// Closing the rows resets the statement, so it may stay kept, but
+		// never busy.
+		if s := c.stmts[q]; s != nil && s.busy {
+			t.Fatal("the cancelled query's statement is still busy")
+		}
+		var n, sum int
+		r, err = conn.QueryContext(bg, q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for r.Next() {
+			var id int
+			if err := r.Scan(&id); err != nil {
+				t.Fatal(err)
+			}
+			n++
+			sum += id
+		}
+		if err := r.Close(); err != nil || r.Err() != nil || n != 5000 || sum != 5000*5001/2 {
+			t.Fatalf("the same SQL afterwards: %d rows, sum %d, %v", n, sum, r.Err())
+		}
+
+		const upd = `UPDATE t SET v = ? WHERE id = 1`
+		warm(t, conn, upd, "y")
+		expired, stop := context.WithDeadline(bg, time.Now().Add(-time.Second))
+		defer stop()
+		if _, err := conn.ExecContext(expired, upd, "z"); !errorsIs(err, context.DeadlineExceeded) {
+			t.Fatalf("the update under an expired context: %v, want context.DeadlineExceeded", err)
+		}
+		var v string
+		if _, err := conn.ExecContext(bg, upd, "w"); err != nil {
+			t.Fatal(err)
+		}
+		if err := conn.QueryRowContext(bg, `SELECT v FROM t WHERE id = 1`).Scan(&v); err != nil || v != "w" {
+			t.Fatalf("the update afterwards: %q, %v", v, err)
+		}
+	})
+}
+
+func errorsIs(err, target error) bool { return errors.Is(err, target) }
