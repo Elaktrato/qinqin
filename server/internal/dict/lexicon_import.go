@@ -172,6 +172,9 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 	if err != nil {
 		return Result{}, fmt.Errorf("import dictionary %s: %w", label, err)
 	}
+	if err := lexicon.IndexGlosses(ctx, tx.Tx); err != nil {
+		return Result{}, fmt.Errorf("import dictionary %s: %w", label, err)
+	}
 	if err := tx.Commit(); err != nil {
 		return Result{}, fmt.Errorf("import dictionary %s: %w", label, err)
 	}

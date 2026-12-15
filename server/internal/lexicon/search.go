@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"qinqin/internal/lang"
 	"qinqin/internal/pack"
@@ -137,8 +138,7 @@ type searchTier struct {
 // forms / readings text indexes: CROSS JOIN fixes the child table
 // as the outer loop so the planner cannot switch to scanning every entry
 // of the language (see byFormQuery). The gloss tier is a substring match
-// and so a scan; it walks the language's entries and their senses by
-// index.
+// driven from the trigram index of glosses (see glossTier).
 func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 	filter, base := candidateFilter(q)
 	// A caller finds no headword of a local pack they may not see (#299,
@@ -186,20 +186,46 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 // within one gloss, not across the array's punctuation.
 // local is the local-pack condition over the dictionaries alias d
 // (pack.LocalCondition).
+//
+// A text of at least three characters first finds its candidate senses in
+// the trigram index sense_glosses_fts (#588) and the senses queued for it
+// (IndexGlosses), so the tier reads only senses holding the text instead
+// of every entry of the language. The index's LIKE takes no ESCAPE clause,
+// so it runs on the pattern unescaped: a % or _ in the text then matches
+// more, never less, and the two checks above still decide each match. A
+// shorter text has no trigram to look up and scans as before.
 func glossTier(filter string, with func(...any) []any, text, local string) searchTier {
 	encoded, _ := json.Marshal(text) // a string always marshals
-	inColumn := "%" + likeEscape(string(encoded[1:len(encoded)-1])) + "%"
+	column := string(encoded[1 : len(encoded)-1])
+	inColumn := "%" + likeEscape(column) + "%"
 	inGloss := "%" + likeEscape(text) + "%"
-	return searchTier{
-		query: `SELECT e.id, 'gloss' FROM entries e
-			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
-			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + `
+	const match = `
 			WHERE s.glosses LIKE ? ESCAPE '\'
-			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')` + filter + `
+			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')`
+	if utf8.RuneCountInString(column) < trigram {
+		return searchTier{
+			query: `SELECT e.id, 'gloss' FROM entries e
+			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter + `
 			GROUP BY e.id` + rankOrder,
-		args: with(inColumn, inGloss),
+			args: with(inColumn, inGloss),
+		}
+	}
+	// CROSS JOIN keeps the candidates the outer loop.
+	return searchTier{
+		query: `SELECT e.id, 'gloss' FROM (
+				SELECT rowid AS id FROM sense_glosses_fts WHERE glosses LIKE ?
+				UNION ALL SELECT id FROM sense_glosses_pending) x
+			CROSS JOIN senses s ON s.id = x.id AND s.deleted_at IS NULL
+			JOIN entries e ON e.id = s.entry_id
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter + `
+			GROUP BY e.id` + rankOrder,
+		args: with("%"+column+"%", inColumn, inGloss),
 	}
 }
+
+// trigram is the shortest text the trigram index can look up.
+const trigram = 3
 
 // candidateFilter returns the conditions (each starting with AND, over
 // alias e) and their arguments that scope candidates to q's language,

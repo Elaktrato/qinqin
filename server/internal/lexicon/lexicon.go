@@ -101,6 +101,9 @@ func (s Store) Put(ctx context.Context, e *Entry, dictionaryID int64) (int64, er
 	if err != nil {
 		return 0, err
 	}
+	if err := IndexGlosses(ctx, tx); err != nil {
+		return 0, err
+	}
 	if err := tx.Commit(); err != nil {
 		return 0, fmt.Errorf("put entry %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
 	}
