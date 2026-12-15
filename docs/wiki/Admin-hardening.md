@@ -200,12 +200,17 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 ## The container and the host
 
 - **The server's user.** The server runs as the unprivileged user `qinqin` (uid and gid 10001) inside the container
-  (#574). The container starts as root only so that the binary can give the data directory, `QINQIN_BACKUP_LOCAL_DIR`
-  and the host agent's shared directory to that user where root still owns them (an install from before v1.0), then
-  it drops to it for good before anything else; `docker compose exec qinqin qinqin <command>` drops too. Files you
-  mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be readable by uid 10001; the log says
-  which one is not. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user; empty keeps root. A `user:` override
-  works if the data volume belongs to that user. The compose file sets `no-new-privileges` (dropping a user needs no
+  (#574). The container starts as root only so that the binary can give root's files in the data directory to that
+  user (an install from before v1.0; no link is followed and no mount point below it entered), and of
+  `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory only the directory itself and the `qinqin-backup-*`
+  archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
+  <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
+  readable by uid 10001; the log says which one is not. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
+  empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them the server stays on uid 0
+  and says so). A `user:` override works if the data volume belongs to that user. On the host, a bind-mounted data
+  directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS`.
+  Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted
+  directories to one of your subordinate uids; set `QINQIN_RUN_AS=` there to keep them yours. The compose file sets `no-new-privileges` (dropping a user needs no
   new privilege) and mounts no Docker socket. For an unprivileged process on the host, run the container under
   Docker's user-namespace remapping or rootless Docker or Podman; with rootless networking keep `QINQIN_TRUSTED_PROXIES` at `none` or your proxy's exact address,
   since client addresses can then look private.

@@ -249,7 +249,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
 - **The container starts as root.** The image has no `USER`, so that the binary can hand an older install's data
   directory to uid 10001 (#574); it does that, then drops to that user for good before it parses a flag or reads a
   request, `docker compose exec` commands too. Until then it reads only its environment and the owners of the
-  directories it hands over (no link is followed, no other file system entered). An empty `QINQIN_RUN_AS` keeps root.
+  entries it hands over, through an `os.Root` on each directory (no link is followed, even one swapped in mid-walk, and
+  no mount point below it is entered). An empty `QINQIN_RUN_AS`, or a container without CAP_SETUID, keeps uid 0.
   `docker compose exec qinqin sh` is still a root shell. The [hardening guide](../wiki/Admin-hardening.md) still
   recommends user-namespace remapping or rootless Docker, which also make the start step's root unprivileged.
 - **Script on the origin acts as the user.** The session key in `localStorage` means a script running on the origin can

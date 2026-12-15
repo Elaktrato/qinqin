@@ -209,8 +209,10 @@ services:
       start_period: 600s
     security_opt:
       - no-new-privileges:true
-    # No `user:` and no `read_only:`: the image has no USER (runs as root) and
-    # OCR, pack uploads and pack staging write temp files under /tmp.
+    # No `user:` and no `read_only:`: the image starts as root only to hand an
+    # older data volume to its own user (uid 10001) and then drops to it (#574),
+    # and OCR, pack uploads and pack staging write temp files under /tmp. Keep
+    # CHOWN, SETUID and SETGID if you add a cap_drop.
     # Optional resource caps. Deliberately off: the first-run seed (JMdict,
     # CEDICT, Unihan) and OCR can need more than a guessed limit, and an
     # out-of-memory kill during setup is worse than none. Measure first.
