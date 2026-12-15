@@ -203,15 +203,15 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 - **The server's user.** The server runs as the unprivileged user `qinqin` (uid and gid 10001) inside the container
   (#574). The container starts as root only so that the binary can give root's files in the data directory to that
   user (an install from before v1.0; no link is followed, no mount point below it changed or entered, no file with a
-  second hard link changed), and of
+  hard link outside it changed), and of
   `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory only the directory itself and the `qinqin-backup-*`
   archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
   <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
   readable by uid 10001; the log says which one is not. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
   empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them the server stays on uid 0
-  and says so). A `user:` override works if the data volume belongs to that user. A data directory that another non-root
-  user owns (a bind mount owned by your own account) is not taken over: the server stays on uid 0 and the log says
-  which `chown` moves it. On the host, a bind-mounted data
+  and says so). A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
+  non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a hand-over that
+  failed halfway: the server then stays on uid 0 and the log says which `chown` moves it. On the host, a bind-mounted data
   directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS`.
   Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted
   directories to one of your subordinate uids; set `QINQIN_RUN_AS=` there to keep them yours. The compose file sets `no-new-privileges` (dropping a user needs no

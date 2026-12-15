@@ -251,8 +251,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
   request, `docker compose exec` commands too. Until then it reads only its environment, `/proc/self/mountinfo` and
   `status`, and the listings and owners of the directories it hands over, each held open as an `os.Root` (no link is
   followed, even one swapped in mid-walk; no mount point listed in mountinfo or entry on another device is changed or
-  entered; no file with a second hard link is changed). An empty `QINQIN_RUN_AS`, a container without CAP_SETUID, or
-  a data directory another non-root user owns keeps uid 0.
+  entered; a file with several hard links is changed only when all of them are inside). An empty `QINQIN_RUN_AS`, a
+  container without CAP_SETUID, a directory another non-root user owns, or a hand-over that failed keeps uid 0.
   `docker compose exec qinqin sh` is still a root shell. The [hardening guide](../wiki/Admin-hardening.md) still
   recommends user-namespace remapping or rootless Docker, which also make the start step's root unprivileged.
 - **Script on the origin acts as the user.** The session key in `localStorage` means a script running on the origin can

@@ -50,8 +50,10 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 // the new user may already run: a `docker compose exec` next to the server)
 // is never followed; a link itself is changed, never followed. It enters and
 // changes no mount point below dir (mounts lists them; an entry on another
-// device counts as one), so a bind mount keeps its owners, and it changes no
-// file with a second hard link, which may name a file outside dir. dir itself
+// device counts as one), so a bind mount keeps its owners, and it changes a
+// file with more than one hard link only when it found every one of its names
+// inside dir (a backup's staged copy of an avatar), since another name may be
+// outside. dir itself
 // goes last, so an interrupted run is redone at the next start; a dir that
 // from no longer owns is taken as done and not walked. It returns how many
 // entries it changed, how many it skipped as hard links, and the first error.
@@ -71,8 +73,27 @@ func handOver(dir string, from, uid, gid int, mounts map[string]bool) (changed, 
 	if err != nil {
 		return 0, 0, err
 	}
-	w := walker{from: from, uid: uid, gid: gid, mounts: mounts, dev: device(top)}
-	w.dir(root, dir)
+	w := walker{from: from, uid: uid, gid: gid, mounts: mounts, dev: device(top), multi: map[uint64]*linkSet{}}
+	w.dir(root, dir, ".")
+	// Files whose every hard link is inside dir, through the top root.
+	for _, ls := range w.multi {
+		if uint64(len(ls.names)) != ls.nlink {
+			w.linked++
+			continue
+		}
+		for _, name := range ls.names {
+			st, err := root.Lstat(name)
+			if err != nil || !os.SameFile(st, ls.first) {
+				w.keep(fmt.Errorf("%s changed while it was walked", filepath.Join(dir, name)))
+				break
+			}
+			n, err := handOne(root, name, from, uid, gid)
+			if err != nil {
+				w.keep(err)
+			}
+			w.changed += n
+		}
+	}
 	if w.err != nil {
 		return w.changed, w.linked, w.err
 	}
@@ -86,6 +107,14 @@ type walker struct {
 	dev             uint64
 	changed, linked int
 	err             error
+	multi           map[uint64]*linkSet // by inode: root-owned files with more than one link
+}
+
+// linkSet is the names inside dir of one file with several hard links.
+type linkSet struct {
+	first fs.FileInfo
+	nlink uint64
+	names []string // relative to dir
 }
 
 func (w *walker) keep(err error) {
@@ -94,8 +123,9 @@ func (w *walker) keep(err error) {
 	}
 }
 
-// dir hands over what is in the directory r (at path p), depth first.
-func (w *walker) dir(r *os.Root, p string) {
+// dir hands over what is in the directory r (at path p, rel inside the top
+// directory), depth first.
+func (w *walker) dir(r *os.Root, p, rel string) {
 	entries, err := fs.ReadDir(r.FS(), ".")
 	if err != nil {
 		w.keep(err)
@@ -104,6 +134,7 @@ func (w *walker) dir(r *os.Root, p string) {
 	for _, e := range entries {
 		name := e.Name()
 		full := filepath.Join(p, name)
+		relName := filepath.Join(rel, name)
 		st, err := r.Lstat(name)
 		if err != nil {
 			w.keep(err)
@@ -123,11 +154,17 @@ func (w *walker) dir(r *os.Root, p string) {
 				w.keep(fmt.Errorf("%s changed while it was walked", full))
 				continue
 			}
-			w.dir(sub, full)
+			w.dir(sub, full, relName)
 			sub.Close()
 		} else if links(st) > 1 {
 			if owner(st) == w.from {
-				w.linked++
+				ino := inode(st)
+				ls := w.multi[ino]
+				if ls == nil {
+					ls = &linkSet{first: st, nlink: links(st)}
+					w.multi[ino] = ls
+				}
+				ls.names = append(ls.names, relName)
 			}
 			continue
 		}
@@ -146,6 +183,13 @@ func device(st fs.FileInfo) uint64 {
 	return 0
 }
 
+func inode(st fs.FileInfo) uint64 {
+	if sys, ok := st.Sys().(*syscall.Stat_t); ok {
+		return uint64(sys.Ino)
+	}
+	return 0
+}
+
 func links(st fs.FileInfo) uint64 {
 	if sys, ok := st.Sys().(*syscall.Stat_t); ok {
 		return uint64(sys.Nlink)
@@ -156,33 +200,39 @@ func links(st fs.FileInfo) uint64 {
 // handOverBackups gives the local backup directory itself, and the archives
 // qinqin wrote into it (qinqin-backup-*, a left-over .part-*), to uid:gid;
 // anything else a host keeps there stays as it is.
-func handOverBackups(dir string, from, uid, gid int) (int, error) {
+func handOverBackups(dir string, from, uid, gid int) (changed, linked int, err error) {
 	root, ok, err := openOwned(dir, from)
 	if err != nil || !ok {
-		return 0, err
+		return 0, 0, err
 	}
 	defer root.Close()
 	entries, err := fs.ReadDir(root.FS(), ".")
 	if err != nil {
-		return 0, err
+		return 0, 0, err
 	}
-	changed := 0
 	for _, e := range entries {
 		name := e.Name()
 		if !e.Type().IsRegular() || !(strings.HasPrefix(name, "qinqin-backup-") || strings.HasPrefix(name, ".part-")) {
 			continue
 		}
-		if st, err := root.Lstat(name); err != nil || links(st) > 1 {
+		st, err := root.Lstat(name)
+		if err != nil {
+			return changed, linked, err
+		}
+		if links(st) > 1 {
+			if owner(st) == from {
+				linked++
+			}
 			continue
 		}
 		n, err := handOne(root, name, from, uid, gid)
 		if err != nil {
-			return changed, err
+			return changed, linked, err
 		}
 		changed += n
 	}
 	n, err := handOne(root, ".", from, uid, gid)
-	return changed + n, err
+	return changed + n, linked, err
 }
 
 // handOverDirOnly gives dir itself, not what is in it, to uid:gid when from
@@ -349,32 +399,46 @@ func dropRoot(getenv func(string) string) error {
 	}
 	backupLocal, agentDir := config.HostDirs(getenv)
 	backupLocal, agentDir = strings.TrimSpace(backupLocal), strings.TrimSpace(agentDir)
-	if o, ok := ownerOf(data); ok && o != 0 && o != uid {
-		// A host directory another user owns, which root could use anyway:
-		// handing it over is the host's call, so this start stays on uid 0.
-		log.Printf("QINQIN_RUN_AS: %s belongs to uid %d, so the server stays on uid 0; to run it as uid %d, run chown -R %d:%d on that directory on the host, or set QINQIN_RUN_AS=%d:<gid>", data, o, uid, uid, gid, o)
-		return nil
+	for _, dir := range []string{data, backupLocal, agentDir} {
+		if dir == "" {
+			continue
+		}
+		if o, ok := ownerOf(dir); ok && o != 0 && o != uid {
+			// A host directory another user owns, which root could use
+			// anyway: handing it over is the host's call, so this start
+			// stays on uid 0.
+			log.Printf("QINQIN_RUN_AS: %s belongs to uid %d, so the server stays on uid 0; to run it as uid %d, run chown %d:%d on that directory on the host (chown -R for the data directory)", dir, o, uid, uid, gid)
+			return nil
+		}
 	}
 	n, linked, err := handOver(data, 0, uid, gid, mountPoints())
 	if n > 0 {
 		log.Printf("gave %d entries in %s to uid %d (#574: the server no longer runs as root)", n, data, uid)
 	}
 	if linked > 0 {
-		log.Printf("left %d files in %s with a second hard link to root; chown them to %d:%d on the host if the server needs them", linked, data, uid, gid)
+		log.Printf("left %d files in %s to root: each has a hard link outside it; chown them to %d:%d on the host if the server needs them", linked, data, uid, gid)
 	}
 	if err != nil {
-		log.Printf("could not give everything in %s to uid %d: %v; fix it with chown -R %d:%d on the host", data, uid, err, uid, gid)
+		log.Printf("QINQIN_RUN_AS: could not give everything in %s to uid %d (%v), so the server stays on uid 0 and tries again at the next start; or run chown -R %d:%d on it on the host", data, uid, err, uid, gid)
+		return nil
 	}
 	if backupLocal != "" {
-		if n, err := handOverBackups(backupLocal, 0, uid, gid); err != nil {
-			log.Printf("could not give %s and its qinqin-backup-* archives to uid %d: %v", backupLocal, uid, err)
-		} else if n > 0 {
+		n, linked, err := handOverBackups(backupLocal, 0, uid, gid)
+		if err != nil {
+			log.Printf("QINQIN_RUN_AS: could not give %s and its qinqin-backup-* archives to uid %d (%v), so the server stays on uid 0", backupLocal, uid, err)
+			return nil
+		}
+		if n > 0 {
 			log.Printf("gave %s and its qinqin-backup-* archives (%d entries) to uid %d", backupLocal, n, uid)
+		}
+		if linked > 0 {
+			log.Printf("left %d archives in %s to root: each has a second hard link", linked, backupLocal)
 		}
 	}
 	if agentDir != "" {
 		if _, err := handOverDirOnly(agentDir, 0, uid, gid); err != nil {
-			log.Printf("could not give %s to uid %d: %v; the host agent's requests will fail", agentDir, uid, err)
+			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v), so the server stays on uid 0", agentDir, uid, err)
+			return nil
 		}
 	}
 	if err := syscall.Setgroups([]int{}); err != nil {

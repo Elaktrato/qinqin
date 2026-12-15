@@ -47,24 +47,29 @@ func TestHandOverWalksEverythingButMountsAndLinks(t *testing.T) {
 	must(t, os.WriteFile(filepath.Join(outside, "host-file"), nil, 0o600))
 	must(t, os.Symlink(outside, filepath.Join(dir, "link")))
 	uid, gid := me()
-	// ., backups, backups/old, backups/old/a.tar, link (itself), qinqin.db;
-	// not mnt and mounted-file (mount points), not linked and linked-too.
+	// ., backups, backups/old, backups/old/a.tar, link (itself), qinqin.db,
+	// linked and backups/linked-too; not mnt and mounted-file (mount
+	// points), not shared (a link outside).
 	// A file mount point is neither changed nor a problem.
 	must(t, os.WriteFile(filepath.Join(dir, "mounted-file"), nil, 0o600))
-	// A file with a second hard link is skipped and counted.
+	// A file whose hard links are all inside (a backup's staged avatar) is
+	// handed over under both names; one with a link outside is skipped and
+	// counted.
 	must(t, os.WriteFile(filepath.Join(dir, "linked"), nil, 0o600))
 	must(t, os.Link(filepath.Join(dir, "linked"), filepath.Join(dir, "backups", "linked-too")))
+	must(t, os.WriteFile(filepath.Join(dir, "shared"), nil, 0o600))
+	must(t, os.Link(filepath.Join(dir, "shared"), filepath.Join(outside, "shared-outside")))
 	mounts := map[string]bool{filepath.Join(dir, "mnt"): true, filepath.Join(dir, "mounted-file"): true}
 	n, linked, err := handOver(dir, uid, uid, gid, mounts)
-	if err != nil || n != 6 || linked != 2 {
-		t.Fatalf("n=%d linked=%d err=%v, want 6 entries and 2 hard links", n, linked, err)
+	if err != nil || n != 8 || linked != 1 {
+		t.Fatalf("n=%d linked=%d err=%v, want 8 entries and 1 file linked outside", n, linked, err)
 	}
 	// A relative directory is matched against absolute mount points.
 	wd, _ := os.Getwd()
 	must(t, os.Chdir(filepath.Dir(dir)))
 	defer os.Chdir(wd)
 	n, _, err = handOver(filepath.Base(dir), uid, uid, gid, mounts)
-	if err != nil || n != 6 {
+	if err != nil || n != 8 {
 		t.Fatalf("relative: n=%d err=%v", n, err)
 	}
 	// A directory reached through a linked parent is matched against the
@@ -72,7 +77,7 @@ func TestHandOverWalksEverythingButMountsAndLinks(t *testing.T) {
 	alias := filepath.Join(t.TempDir(), "alias")
 	must(t, os.Symlink(filepath.Dir(dir), alias))
 	n, _, err = handOver(filepath.Join(alias, filepath.Base(dir)), uid, uid, gid, mounts)
-	if err != nil || n != 6 {
+	if err != nil || n != 8 {
 		t.Fatalf("through a linked parent: n=%d err=%v", n, err)
 	}
 }
@@ -108,8 +113,8 @@ func TestHandOverBackupsTakesOnlyQinqinArchives(t *testing.T) {
 	must(t, os.Mkdir(filepath.Join(dir, "qinqin-backup-dir"), 0o700))
 	must(t, os.Symlink("/", filepath.Join(dir, "qinqin-backup-link")))
 	uid, gid := me()
-	n, err := handOverBackups(dir, uid, uid, gid)
-	if err != nil || n != 3 {
+	n, linked, err := handOverBackups(dir, uid, uid, gid)
+	if err != nil || n != 3 || linked != 1 {
 		t.Fatalf("n=%d err=%v, want the two archives and the directory", n, err)
 	}
 }
@@ -171,10 +176,20 @@ func TestHandOverAsRoot(t *testing.T) {
 	must(t, os.WriteFile(filepath.Join(dir, "theirs"), nil, 0o600))
 	must(t, os.Chown(filepath.Join(dir, "theirs"), 4242, 4242))
 	must(t, os.WriteFile(filepath.Join(dir, "qinqin.db"), nil, 0o600))
+	// An avatar a cut-off backup left staged under tmp/, and a file with a
+	// link outside.
+	must(t, os.MkdirAll(filepath.Join(dir, "avatars"), 0o700))
+	must(t, os.MkdirAll(filepath.Join(dir, "tmp", "backup-1"), 0o700))
+	must(t, os.WriteFile(filepath.Join(dir, "avatars", "7.webp"), nil, 0o600))
+	must(t, os.Link(filepath.Join(dir, "avatars", "7.webp"), filepath.Join(dir, "tmp", "backup-1", "7.webp")))
+	must(t, os.WriteFile(filepath.Join(dir, "shared"), nil, 0o600))
+	elsewhere := filepath.Join(filepath.Dir(outside), "shared-outside")
+	must(t, os.Link(filepath.Join(dir, "shared"), elsewhere))
 	if _, _, err := handOver(dir, 0, 10001, 10001, nil); err != nil {
 		t.Fatal(err)
 	}
-	for name, want := range map[string]int{dir: 10001, filepath.Join(dir, "qinqin.db"): 10001, filepath.Join(dir, "link"): 10001, filepath.Join(dir, "theirs"): 4242, outside: 0} {
+	for name, want := range map[string]int{dir: 10001, filepath.Join(dir, "qinqin.db"): 10001, filepath.Join(dir, "link"): 10001, filepath.Join(dir, "theirs"): 4242, outside: 0,
+		filepath.Join(dir, "avatars", "7.webp"): 10001, filepath.Join(dir, "shared"): 0} {
 		st, err := os.Lstat(name)
 		must(t, err)
 		if owner(st) != want {
