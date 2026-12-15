@@ -149,6 +149,23 @@ func TestBackupOfADatabaseBeforeTheOffsiteMigrations(t *testing.T) {
 	if err := backupCmd([]string{"--data", dir, "--out", out}, io.Discard, io.Discard); err != nil {
 		t.Fatalf("before 127: %v", err)
 	}
+	raw, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	copyPath := filepath.Join(t.TempDir(), "copy.db")
+	if err := os.WriteFile(copyPath, tarList(t, raw)["qinqin.db"], 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cp, err := db.OpenReadOnly(copyPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var enabled int
+	if err := cp.QueryRow(`SELECT enabled FROM offsite_backup_settings`).Scan(&enabled); err != nil || enabled != 0 {
+		t.Errorf("before 127: the copy's schedule is %d (%v), want off", enabled, err)
+	}
+	cp.Close()
 	sqlDB, _ = db.Open(filepath.Join(dir, "qinqin.db"))
 	for _, q := range []string{`DROP TABLE offsite_backup_runs`, `DROP TABLE offsite_backup_settings`} {
 		if _, err := sqlDB.Exec(q); err != nil {
@@ -158,6 +175,18 @@ func TestBackupOfADatabaseBeforeTheOffsiteMigrations(t *testing.T) {
 	sqlDB.Close()
 	if err := backupCmd([]string{"--data", dir, "--out", out}, io.Discard, io.Discard); err != nil {
 		t.Fatalf("before 071: %v", err)
+	}
+}
+
+// TestBackupWithARelativeDataDirectory: the snapshot is opened again by a
+// file: URI, which must not read a relative path's first folder as its
+// authority (./data is the default).
+func TestBackupWithARelativeDataDirectory(t *testing.T) {
+	dir, closeDB := dataDirWithBooks(t)
+	closeDB()
+	t.Chdir(filepath.Dir(dir))
+	if err := backupCmd([]string{"--data", filepath.Base(dir), "--out", filepath.Join(t.TempDir(), "o.tar.gz")}, io.Discard, io.Discard); err != nil {
+		t.Fatal(err)
 	}
 }
 

@@ -161,7 +161,11 @@ func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error)
 // restored one would otherwise count them as interrupted by its last stop.
 // The SQL stays here, not in internal/offsite, which imports this package.
 func pauseOffsite(ctx context.Context, path string) error {
-	u := url.URL{Scheme: "file", Path: path}
+	abs, err := filepath.Abs(path) // a relative path would read as the URI's authority
+	if err != nil {
+		return err
+	}
+	u := url.URL{Scheme: "file", Path: filepath.ToSlash(abs)}
 	snap, err := sql.Open("sqlite", u.String()+"?mode=rw&_pragma=busy_timeout(5000)&_pragma=journal_mode(DELETE)")
 	if err != nil {
 		return err
