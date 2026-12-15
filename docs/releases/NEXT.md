@@ -47,9 +47,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
-- **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44 and ML-DSA-65
-  signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every other device makes
-  the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
+- **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44 and ML-DSA-65 signatures
+  first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every other device
+  makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
+
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session
     included (#581). From Android 12, turning off backups no longer covered device-to-device transfer. Sign in again
