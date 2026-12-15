@@ -197,7 +197,7 @@ func TestServerKeyServesMembersWithinTheirBudget(t *testing.T) {
 	if r := putKey2(t, e.url, e.bob, "gemini", map[string]string{"key": "sk-fake-bob-gemini-0001x"}); r.StatusCode != 200 {
 		t.Fatalf("bob key: %d", r.StatusCode)
 	}
-	if st := e.bobStatus(t); st.Source != ai.SourceOwn || st.Budget != nil || st.Server == nil || st.Server.Provider != "openai" {
+	if st := e.bobStatus(t); st.Source != ai.SourceOwn || st.Budget == nil || st.Server == nil || st.Server.Provider != "openai" {
 		t.Errorf("own key: %+v", st)
 	}
 	r, b = e.bobReview(t)
@@ -354,5 +354,30 @@ func TestServerKeyStandsInForAStaleSelection(t *testing.T) {
 	r, b := e.bobReview(t)
 	if err := json.Unmarshal([]byte(b), &rev); r.StatusCode != 200 || err != nil || rev.Provider != "openai" {
 		t.Errorf("review: %d %s", r.StatusCode, b)
+	}
+}
+
+// Unreadable keys (the secret changed): the administrator must enter the
+// server's key again, and a person's unreadable own key for a voice's
+// provider leaves the voice to the server's key.
+func TestServerKeyUnreadableKeys(t *testing.T) {
+	e := newServerAIEnv(t)
+	e.storeServerKey(t, "openai")
+	e.allow(t, "aiServerKey", "allow")
+	if r := putKey2(t, e.url, e.bob, "openai", map[string]string{"key": "sk-fake-bob-openai-0001x"}); r.StatusCode != 200 {
+		t.Fatalf("bob key: %d", r.StatusCode)
+	}
+	e.db.Exec(`UPDATE ai_keys SET secret_fp = 'gone' WHERE user_id = ?`, e.bobID)
+	r := doJSON(t, "POST", e.url, "/api/ai/speech", e.bob, map[string]any{"text": "你好", "lang": "zh", "provider": "openai"})
+	if b := readAll(t, r); r.StatusCode != 200 {
+		t.Fatalf("speak beside an unreadable own key: %d %s", r.StatusCode, b)
+	}
+	if calls, _ := e.spent(t); calls != 1 {
+		t.Errorf("spent %d calls with the server's key, want 1", calls)
+	}
+	e.db.Exec(`UPDATE ai_server_key SET secret_fp = 'gone'`)
+	r = doJSON(t, "PUT", e.url, "/api/admin/ai/server", e.token, map[string]any{"provider": "openai", "model": "gpt-x-mini", "currentPassword": "Secret-pass-1-root"})
+	if er := errOf(t, r); r.StatusCode != 422 || er.Error != "invalid_key" {
+		t.Errorf("model-only save of an unreadable key: %d %+v", r.StatusCode, er)
 	}
 }

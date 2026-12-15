@@ -27,7 +27,7 @@
 	"admin.aiServer.lastUsed": "最終使用 {date}",
 	"admin.aiServer.model": "モデル",
 	"admin.aiServer.none": "キーは保存されていません。各自が自分のキーを使います。",
-	"admin.aiServer.permissionHint": "グループまたは既定の権限で「サーバーの AI」を許可するまで、誰も使えません（グループ、既定）。",
+	"admin.aiServer.permissionHint": "グループまたは既定の権限で「サーバーの AI」を許可するまで、誰も使えません（グループ、ロール）。",
 	"admin.aiServer.provider": "プロバイダー",
 	"admin.aiServer.reason.invalidSecret": "AI 機能はオフです：サーバーのシークレット（QINQIN_SECRET）が無効です。",
 	"admin.aiServer.reason.keyUndecryptable": "保存済みのキーを読み取れなくなりました（サーバーのシークレットが変わりました）。もう一度入力してください。",

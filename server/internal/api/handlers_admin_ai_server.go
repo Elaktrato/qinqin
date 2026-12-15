@@ -57,7 +57,15 @@ func (s *adminAPI) serverAIView(ctx context.Context) (serverAIView, error) {
 		return v, err
 	}
 	if reason := s.aiOffReason(); reason != "" {
+		// AI is off, but a stored key is still shown (without opening it),
+		// so the administrator can see it and remove it.
 		v.Reason = reason
+		stored, err := (&ai.ServerKeyStore{DB: s.db}).Info(ctx)
+		if err == nil {
+			v.Key = stored
+		} else if !errors.Is(err, ai.ErrNoKey) {
+			return v, err
+		}
 		return v, nil
 	}
 	v.Key, err = s.ai.ServerKey.Info(ctx)
@@ -145,6 +153,9 @@ func (s *adminAPI) handlePutServerAI(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case modelOnly && !sameProvider:
 		writeAIError(w, r, errInvalidKey) // a new provider needs its key
+		return
+	case modelOnly && existing.State != ai.KeyOK:
+		writeAIError(w, r, errInvalidKey) // an unreadable key must be entered again
 		return
 	case key != "" && (len(key) < 20 || len(key) > 400 || strings.IndexFunc(key, unicode.IsSpace) >= 0):
 		writeAIError(w, r, errInvalidKey)

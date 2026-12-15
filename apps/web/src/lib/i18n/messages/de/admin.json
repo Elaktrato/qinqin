@@ -27,7 +27,7 @@
 	"admin.aiServer.lastUsed": "Zuletzt genutzt {date}",
 	"admin.aiServer.model": "Modell",
 	"admin.aiServer.none": "Kein Schlüssel hinterlegt. Alle nutzen ihre eigenen Schlüssel.",
-	"admin.aiServer.permissionHint": "Niemand kann ihn nutzen, bis eine Gruppe oder die Standardberechtigungen „KI vom Server“ erlauben (Gruppen, Standards).",
+	"admin.aiServer.permissionHint": "Niemand kann ihn nutzen, bis eine Gruppe oder die Standardberechtigungen „KI vom Server“ erlauben (Gruppen, Rollen).",
 	"admin.aiServer.provider": "Anbieter",
 	"admin.aiServer.reason.invalidSecret": "KI-Funktionen sind aus: Das Server-Geheimnis (QINQIN_SECRET) ist ungültig.",
 	"admin.aiServer.reason.keyUndecryptable": "Der gespeicherte Schlüssel lässt sich nicht mehr lesen (das Server-Geheimnis hat sich geändert). Gib ihn erneut ein.",

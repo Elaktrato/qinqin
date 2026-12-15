@@ -31,6 +31,11 @@ func (s *server) aiSource(ctx context.Context, userID int64) (ai.Source, error) 
 		// as none, as the status reports it (no_key).
 		id, err := s.ai.Selection.Active(ctx, userID)
 		if err == nil {
+			// A selection of a provider that is turned off or gone stays the
+			// person's (its own error), as the status reports it.
+			if _, lerr := s.ai.Lookup(ctx, id); lerr != nil {
+				return ai.SourceOwn, nil
+			}
 			_, err = s.ai.Keys.Info(ctx, userID, id)
 		}
 		if err == nil {
@@ -83,11 +88,14 @@ func (s *server) speechSource(ctx context.Context, userID int64, provider string
 		return "", err
 	}
 	if own.Allowed {
-		_, err := s.ai.Keys.Info(ctx, userID, provider)
-		if err == nil {
+		info, err := s.ai.Keys.Info(ctx, userID, provider)
+		switch {
+		case err == nil && info.State == ai.KeyOK:
 			return ai.SourceOwn, nil
-		}
-		if !errors.Is(err, ai.ErrNoKey) {
+		case err == nil:
+			// Unreadable: the server's key may stand in; else the own
+			// key's own error answers below.
+		case !errors.Is(err, ai.ErrNoKey):
 			return "", err
 		}
 	}
@@ -234,6 +242,10 @@ func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) 
 	// (speechSource), so server is shown whenever the person may use it.
 	if allowed.Allowed {
 		st.Server = &desc
+		// The budget too: AI voices may spend it beside an own key.
+		if st.Budget, err = s.budgetStatus(ctx, userID); err != nil {
+			return st, err
+		}
 	}
 	if st.Available {
 		st.Source = ai.SourceOwn
@@ -244,11 +256,8 @@ func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) 
 	if (d.Allowed && st.Reason != "no_key" && st.Reason != "no_selection") || !allowed.Allowed {
 		return st, nil
 	}
-	budget, err := s.budgetStatus(ctx, userID)
-	if err != nil {
-		return st, err
-	}
-	st.Source, st.Budget = ai.SourceServer, budget
+	budget := st.Budget
+	st.Source = ai.SourceServer
 	st.Provider = desc.Provider
 	if s.ai.Fake {
 		st.Provider = "fake"

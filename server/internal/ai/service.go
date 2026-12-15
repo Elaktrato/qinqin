@@ -64,7 +64,8 @@ type Status struct {
 	// and it can be used now, also beside a key of their own: an AI voice
 	// may speak with it (speechSource).
 	Server *ServerAI `json:"server,omitempty"`
-	// Budget is the person's monthly budget while Source is "server".
+	// Budget is the person's monthly budget of the server's key, beside
+	// Server.
 	Budget *BudgetStatus `json:"budget,omitempty"`
 }
 

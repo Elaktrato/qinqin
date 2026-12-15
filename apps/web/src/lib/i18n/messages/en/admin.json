@@ -27,7 +27,7 @@
 	"admin.aiServer.lastUsed": "Last used {date}",
 	"admin.aiServer.model": "Model",
 	"admin.aiServer.none": "No key stored. People use their own keys.",
-	"admin.aiServer.permissionHint": "Nobody can use it until a group, or the default permissions, allow “AI from the server” (Groups, Defaults).",
+	"admin.aiServer.permissionHint": "Nobody can use it until a group, or the default permissions, allow “AI from the server” (Groups, Roles).",
 	"admin.aiServer.provider": "Provider",
 	"admin.aiServer.reason.invalidSecret": "AI features are off: the server's secret (QINQIN_SECRET) is not valid.",
 	"admin.aiServer.reason.keyUndecryptable": "The stored key can no longer be read (the server secret changed). Enter it again.",

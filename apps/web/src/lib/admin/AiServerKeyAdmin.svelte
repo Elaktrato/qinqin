@@ -41,8 +41,10 @@
 	const stored = $derived(view?.key ?? null);
 	const sameProvider = $derived(stored !== null && stored.provider === provider);
 	// A new provider that needs a key needs it typed; the stored one may change only its model.
+	// An unreadable stored key (the secret changed) must be entered again.
+	const keepable = $derived(sameProvider && stored?.state === 'ok');
 	const canSave = $derived(
-		!confirm.busy && chosen !== undefined && (key.trim() !== '' || sameProvider || !chosen.keyRequired)
+		!confirm.busy && chosen !== undefined && (key.trim() !== '' || keepable || !chosen.keyRequired)
 	);
 	// AI is off on the whole server: nothing can be stored.
 	const off = $derived(view !== null && ['no_secret', 'invalid_secret', 'no_provider'].includes(view.reason));
@@ -164,7 +166,7 @@
 						type="password"
 						autocomplete="off"
 						bind:value={key}
-						hint={sameProvider ? t('admin.aiServer.keyKeep') : undefined}
+						hint={keepable ? t('admin.aiServer.keyKeep') : undefined}
 					/>
 					<Field label={t('admin.aiServer.model')} bind:value={model} placeholder={chosen.defaultModel} />
 				{/if}
@@ -178,6 +180,12 @@
 				</div>
 			</form>
 			<p class="hint">{t('admin.aiServer.permissionHint')}</p>
+		{:else if stored}
+			<div class="actions">
+				<Button variant="plain" tone="danger" disabled={confirm.busy} onclick={() => ask('remove')}>
+					{t('admin.aiServer.remove')}
+				</Button>
+			</div>
 		{/if}
 		<div class="live" role="status" aria-live="polite">{message}</div>
 	{/if}
