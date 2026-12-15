@@ -9,6 +9,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   already did. If you run the image some other way behind a reverse proxy and left the variable empty, set it to your
   proxy's address or `private`, or everyone shares one sign-in limit
   ([Reverse proxy and trusted proxies](https://github.com/Elaktrato/qinqin/wiki/Admin-proxy-and-rate-limiting#trusted-proxies-and-client-addresses)).
+- **From v0.12.x, tested end to end (#425):** an in-app update through the host agent and a manual one (new
+  `QINQIN_IMAGE`, same compose file) keep accounts, sessions, cards, reviews, books, profile pictures and the off-site
+  backups; the server then runs as uid 10001 (see *Non-root server* under Security). Nothing to do for a named volume
+  or a bind mount root owns. A bind-mounted data directory your own account owns needs `chown -R` of what the old
+  server wrote in it before the first start, or the container restarts with a log line naming the file and the `chown`.
+- **The way back after an update** (previous image, pre-update server backup) now ends with a `chown`
+  ([Backup, recovery and the command line](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery#restoring-a-server-backup-offline)):
+  a backup restored as root, or an older image run on the data, leaves root's database in the directory uid 10001
+  owns, and the new image then refuses to start with a log line that names the file and the `chown` to run.
+- **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
+  `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
+  the Updates page refreshes installed packs only.
 
 ## Changed
 

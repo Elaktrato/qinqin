@@ -39,7 +39,10 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 
 1. Stop the container.
 2. Empty the data volume, then `tar xzf <file> -C /data`.
-3. Start with the **same `QINQIN_SECRET`** and the same or a newer image.
+3. Give the restored files to the data directory's owner (`chown -R`): `tar` run as root keeps the owners stored in
+   the archive, and a backup made before the server ran as uid 10001 (#574) holds root's files, which the server
+   cannot open (it refuses to start and names the `chown`).
+4. Start with the **same `QINQIN_SECRET`** and the same or a newer image.
 
 With the compose file, in the folder that holds `docker-compose.yml` and its `.env` (the image's entry point is
 `qinqin`, so a shell needs `--entrypoint sh`; the archive is `qinqin-server-….tar.gz` in the current folder):
@@ -47,12 +50,14 @@ With the compose file, in the folder that holds `docker-compose.yml` and its `.e
 ```sh
 docker compose down                       # on a new machine: docker compose create, which makes the empty volume
 docker compose run --rm --no-deps -v "$PWD:/restore:ro" --entrypoint sh qinqin \
-  -c 'find /data -mindepth 1 -delete && tar xzf /restore/qinqin-server-<date>.tar.gz -C /data'
+  -c 'find /data -mindepth 1 -delete && tar xzf /restore/qinqin-server-<date>.tar.gz -C /data && chown -R "$(stat -c %u:%g /data)" /data'
 docker compose up -d
 ```
 
 `docker compose run` mounts the same data volume as the service, named volume or bind mount alike. With
-`QINQIN_DATA_VOLUME=./data` you can also empty `./data` and run `tar xzf <file> -C ./data` on the host.
+`QINQIN_DATA_VOLUME=./data` you can also empty `./data` and run `tar xzf <file> -C ./data` on the host, then
+`chown -R` its contents to the owner of `./data`. The `chown` gives the files to whoever owns the data directory: uid
+10001 on a volume the image made or handed over, root on one an older image still runs on.
 
 Copying the whole volume of a stopped container also works, without the app. A book added while the backup ran may be left as an orphan file, a book deleted during it may lack its text.
 
