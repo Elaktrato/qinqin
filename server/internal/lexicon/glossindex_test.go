@@ -211,3 +211,20 @@ func TestGlossSearchMatchesSubstrings(t *testing.T) {
 }
 
 func itoa(n int64) string { return strconv.FormatInt(n, 10) }
+
+// A long search text of distinct characters stays quick (its index query
+// takes a bounded number of trigrams) and still finds a gloss holding it.
+func TestGlossSearchLongText(t *testing.T) {
+	st := newStore(t)
+	d := addDictionary(t, st, "d")
+	var b strings.Builder
+	for i := range 15000 { // within SQLite's 50,000-byte LIKE pattern limit
+		b.WriteRune(rune(0x4e00 + i))
+	}
+	long := b.String()
+	id := mustPut(t, st, enWord("long", "x"+long+"y"), d)
+	mustPut(t, st, enWord("other", long[:len(long)/2]), d)
+	if got := glossIDs(t, st, long); !slices.Equal(got, []int64{id}) {
+		t.Errorf("the long text = %v, want [%d]", got, id)
+	}
+}

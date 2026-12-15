@@ -224,24 +224,40 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 	}
 }
 
-// trigramQuery is the FTS5 query that finds the glosses holding every
-// trigram of text: each a quoted string, so FTS5 reads none of the text as
-// syntax. Every row holding text holds its trigrams, so it never misses a
-// match; MATCH, unlike the index's LIKE, does not read each candidate's
-// glosses again (the gloss tier's own checks do).
+// trigramQuery is the FTS5 query that finds the glosses holding a set of
+// trigrams of text: each a quoted string, so FTS5 reads none of the text
+// as syntax. Every row holding text holds all its trigrams, so any of them
+// find every match; MATCH, unlike the index's LIKE, does not read each
+// candidate's glosses again (the gloss tier's own checks do). The
+// trigrams are taken side by side (and the last one) and at most
+// maxTrigramTerms of them: FTS5's work grows with the square of the terms,
+// and a search text on a public route can be long.
 func trigramQuery(text string) string {
 	r := []rune(text)
+	starts := []int{}
+	for i := 0; i+trigram <= len(r); i += trigram {
+		starts = append(starts, i)
+	}
+	if last := len(r) - trigram; starts[len(starts)-1] != last {
+		starts = append(starts, last)
+	}
 	seen := map[string]bool{}
 	var terms []string
-	for i := 0; i+trigram <= len(r); i++ {
+	for _, i := range starts {
 		t := `"` + strings.ReplaceAll(string(r[i:i+trigram]), `"`, `""`) + `"`
 		if !seen[t] {
 			seen[t] = true
 			terms = append(terms, t)
 		}
+		if len(terms) == maxTrigramTerms {
+			break
+		}
 	}
 	return strings.Join(terms, " ")
 }
+
+// maxTrigramTerms caps the terms of trigramQuery.
+const maxTrigramTerms = 16
 
 // trigram is the shortest text the trigram index can look up.
 const trigram = 3
