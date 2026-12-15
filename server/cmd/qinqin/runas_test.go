@@ -699,6 +699,50 @@ func TestNoWalkAfterTheHandOverAsRoot(t *testing.T) {
 	}
 }
 
+// TestRootDatabaseAfterTheHandOverAsRoot: the way back from an update restores
+// a pre-update server backup as root into the directory 10001 already owns; the
+// next start of the new image names the root-owned database and the chown that
+// fixes it instead of failing later on "unable to open database file", and
+// hands nothing over by itself.
+func TestRootDatabaseAfterTheHandOverAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "15" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	data := filepath.Join(t.TempDir(), "data")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.Chown(data, 10001, 10001))
+	db := filepath.Join(data, "qinqin.db")
+	must(t, os.WriteFile(db, nil, 0o600))
+	run := func() (string, error) {
+		cmd := exec.Command(os.Args[0], "-test.run=^TestRootDatabaseAfterTheHandOverAsRoot$")
+		cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=15", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
+		out, err := cmd.Output()
+		return string(out), err
+	}
+	out, err := run()
+	if err == nil || !strings.Contains(out, "qinqin.db in it belongs to uid 0") || !strings.Contains(out, "chown -R 10001:10001") {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err := os.Lstat(db)
+	must(t, err)
+	if owner(st) != 0 {
+		t.Fatal("the start handed the database over itself")
+	}
+	// Given back, the next start drops as before.
+	must(t, os.Chown(db, 10001, 10001))
+	if out, err := run(); err != nil || out != "uid=10001" {
+		t.Fatalf("%v: %s", err, out)
+	}
+}
+
 // TestHostDirAddedAfterTheHandOverAsRoot: a fresh volume (the image gives
 // /data to 10001) with root-owned agent and backup directories from the host:
 // the directories themselves are handed over, the data directory is not walked.

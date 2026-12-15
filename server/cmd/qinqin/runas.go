@@ -152,6 +152,14 @@ func dropRoot(getenv func(string) string) error {
 		}
 	}
 	if handedBefore {
+		// A database root wrote after the hand-over (a server backup
+		// restored with a root shell, or an older image run for the way
+		// back) would fail the server as uid: say which and how to give it
+		// back, rather than crash on "unable to open database file". The
+		// directory is not walked again (see above).
+		if err := rootDatabaseAfterHandOver(data, uid, gid); err != nil {
+			return err
+		}
 		// A backup or agent directory added after the hand-over (or a
 		// fresh volume, which the image gives to the user already): the
 		// directory itself, outside the data directory, on a path of
@@ -192,6 +200,21 @@ func switchTo(getenv func(string) string, uid, gid int) error {
 		_ = os.Setenv("HOME", "/")
 	}
 	return nil
+}
+
+// rootDatabaseAfterHandOver reports an error when uid owns the data directory
+// data but the database (or its write-ahead log) in it belongs to someone
+// else, as after a pre-update server backup is restored as root on the way
+// back from an update: the server could not open it as uid.
+func rootDatabaseAfterHandOver(data string, uid, gid int) error {
+	if real, err := filepath.EvalSymlinks(data); err == nil {
+		data = real
+	}
+	name, o, found := foreignEntry(data, uid)
+	if !found {
+		return nil
+	}
+	return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory %s, but %s in it belongs to uid %d (written as root after the server moved to uid %d: a restored backup, or an older image run on it); give the files back with chown -R %d:%d on the directory on the host, or with docker compose run --rm --no-deps --entrypoint chown qinqin -R %d:%d /data", uid, data, name, o, uid, uid, gid, uid, gid)
 }
 
 // dropToOwner runs the process as owner, the non-root user that owns the
