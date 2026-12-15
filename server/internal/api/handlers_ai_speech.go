@@ -60,6 +60,12 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 		writeAIError(w, r, err)
 		return
 	}
+	// #319 as before #342: without aiOwnKey and aiServerKey no AI voice is
+	// served, not even a cached clip.
+	if err := s.aiVoiceAllowed(r.Context(), u.ID); err != nil {
+		writeAIError(w, r, err)
+		return
+	}
 	spec, err := s.ai.Lookup(r.Context(), *in.Provider)
 	if err != nil {
 		writeAIError(w, r, err)

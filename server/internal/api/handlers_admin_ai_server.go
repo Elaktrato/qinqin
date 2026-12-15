@@ -149,7 +149,7 @@ func (s *adminAPI) handlePutServerAI(w http.ResponseWriter, r *http.Request) {
 	}
 	sameProvider := existing != nil && existing.Provider == spec.ID
 	key := strings.TrimSpace(req.Key)
-	modelOnly := key == "" && (spec.KeyRequired || sameProvider)
+	modelOnly := key == "" && (spec.KeyRequired || (sameProvider && existing.State == ai.KeyOK))
 	switch {
 	case modelOnly && !sameProvider:
 		writeAIError(w, r, errInvalidKey) // a new provider needs its key

@@ -31,12 +31,18 @@ func (s *server) aiSource(ctx context.Context, userID int64) (ai.Source, error) 
 		// as none, as the status reports it (no_key).
 		id, err := s.ai.Selection.Active(ctx, userID)
 		if err == nil {
-			// A selection of a provider that is turned off or gone stays the
-			// person's (its own error), as the status reports it.
-			if _, lerr := s.ai.Lookup(ctx, id); lerr != nil {
+			// A selection of a provider that is turned off stays the
+			// person's (its own error), as the status reports it; one of a
+			// provider that is gone counts as none.
+			_, err = s.ai.Lookup(ctx, id)
+			switch {
+			case errors.Is(err, ai.ErrUnknownProvider):
+				err = ai.ErrNoSelection // the status clears it: none
+			case err != nil:
 				return ai.SourceOwn, nil
+			default:
+				_, err = s.ai.Keys.Info(ctx, userID, id)
 			}
-			_, err = s.ai.Keys.Info(ctx, userID, id)
 		}
 		if err == nil {
 			return ai.SourceOwn, nil
@@ -116,6 +122,19 @@ func (s *server) speechSource(ctx context.Context, userID int64, provider string
 		return "", &errPermissionDenied{key: permissions.AIOwnKey}
 	}
 	return ai.SourceOwn, nil
+}
+
+// aiVoiceAllowed is nil when the person may hear AI voices at all: their
+// groups allow aiOwnKey or aiServerKey; else 403 permission_denied
+// (aiOwnKey), as the route answered before #342.
+func (s *server) aiVoiceAllowed(ctx context.Context, userID int64) error {
+	for _, k := range []permissions.Key{permissions.AIOwnKey, permissions.AIServerKey} {
+		d, err := permissions.AllowedUser(ctx, s.db, userID, k)
+		if err != nil || d.Allowed {
+			return err
+		}
+	}
+	return &errPermissionDenied{key: permissions.AIOwnKey}
 }
 
 // serverAIAllowed reports whether the person may use the server's key and

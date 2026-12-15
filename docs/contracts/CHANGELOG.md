@@ -15,9 +15,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `permission_denied` with `permission: "aiOwnKey"`. Saving, testing and choosing one's own key stay gated by
   `aiOwnKey` as before.
 - **`GET /api/ai/status`** (and the journal and photo-reading capabilities) gain `source` (`own`, `server` or `""`),
-  and while the source is the server `server` and `budget`; `active` then describes the server's provider and model,
+  and, whenever the person may use the server's key and it can be used (also beside `source: "own"`, for AI
+  voices), `server` and `budget`; while the source is the server `active` describes the server's provider and model,
   and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 182).
-- **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key`, `used`, `limit`, `resetsAt`.
+- **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key` and `resetsAt`, plus `used` and
+  `limit` for scope `person` (scope `total` leaves out the administrator's numbers).
 - **New routes** `GET|PUT|DELETE /api/admin/ai/server` (PUT and DELETE re-authenticate: `auth/admin-reauth.json`),
   `GET /api/admin/ai/budgets`, `PUT /api/admin/ai/budgets/{server,total}`, `/groups/{id}` and `/users/{id}`.
 - **Activity log:** `settings_changed` with `field: "aiServerKey"` (`to` saved or removed, `provider`) and the new

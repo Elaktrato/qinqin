@@ -27,7 +27,10 @@ export interface ServerAIAdmin {
 	key: ServerKeyInfo | null;
 	providerName: string;
 	usable: boolean;
-	/** Why the key cannot be used: "no_key", "undecryptable", "provider_disabled", "ai_disabled", ... */
+	/**
+	 * Why the key cannot be used: "no_key", "key_undecryptable", "unknown_provider", "provider_disabled", or AI is off on
+	 * the server: "no_secret", "invalid_secret", "no_provider".
+	 */
 	reason: string;
 	month: string;
 	spent: Spent;

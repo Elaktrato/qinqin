@@ -314,6 +314,15 @@ func TestServerKeySpeaks(t *testing.T) {
 	if status, b := speak("openai", "谢谢"); status != 429 || !strings.Contains(b, "budget_exhausted") {
 		t.Errorf("a voice over the budget: %d %s", status, b)
 	}
+	// Without aiOwnKey and aiServerKey not even a cached clip is served.
+	if status, _ := speak("openai", "你好"); status != 200 {
+		t.Errorf("a cached clip: %d", status)
+	}
+	e.allow(t, "aiServerKey", "deny")
+	e.allow(t, "aiOwnKey", "deny")
+	if status, b := speak("openai", "你好"); status != 403 || !strings.Contains(b, "aiOwnKey") {
+		t.Errorf("a cached clip with AI denied: %d %s", status, b)
+	}
 }
 
 // A photo is judged by the server key's model when the server's key serves
