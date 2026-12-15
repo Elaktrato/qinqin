@@ -192,25 +192,12 @@ func addRow(ctx context.Context, ex dbx.Execer, code string) (bool, error) {
 	return n > 0, nil
 }
 
-// AddData adds the data-only language raw (normalised by ValidCode) on
-// purpose, as an administrator does, and returns it with whether the row
-// is new. ErrInvalidCode for a malformed code, a BuiltInError for a
-// code-pack language.
-func AddData(ctx context.Context, ex dbx.Execer, raw string) (Info, bool, error) {
-	code, err := dataCode(raw)
-	if err != nil {
-		return Info{}, false, err
-	}
-	created, err := addRow(ctx, ex, code)
-	if err != nil {
-		return Info{}, false, err
-	}
-	return listed(ctx, ex, code, created)
-}
-
-// AddDataThen is AddData in a transaction that also runs onCreate when the
-// row is new, so a record of the addition (the audit row, #583) commits
-// with it or not at all.
+// AddDataThen adds the data-only language raw (normalised by ValidCode)
+// on purpose, as an administrator does, and returns it with whether the
+// row is new; onCreate runs in the same transaction when it is, so a
+// record of the addition (the audit row, #583) commits with it or not at
+// all. ErrInvalidCode for a malformed code, a BuiltInError for a code-pack
+// language.
 func AddDataThen(ctx context.Context, db *sql.DB, raw string, onCreate func(ctx context.Context, tx *sql.Tx, code string) error) (Info, bool, error) {
 	code, err := dataCode(raw)
 	if err != nil {

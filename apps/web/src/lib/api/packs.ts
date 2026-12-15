@@ -78,7 +78,7 @@ export interface StagedStatus {
 	pack?: InstalledPack;
 	summary?: string;
 	error?: string;
-	/** Set on a done import whose files could not be moved into place. */
+	/** Set on a done import that needs a look: its files could not be moved into place, or its audit row could not be written (both joined by "; "). */
 	warning?: string;
 }
 

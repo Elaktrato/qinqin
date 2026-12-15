@@ -303,9 +303,13 @@ func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in C
 		return ProviderSpec{}, err
 	}
 	defer tx.Rollback()
-	if _, err := tx.ExecContext(ctx, `UPDATE ai_custom_providers SET default_model = ?, vision = ?, structured = ?, max_output_tokens = ? WHERE id = ?`,
-		cur.DefaultModel, b2i(cur.Vision), string(cur.Structured), max, id); err != nil {
+	res, err := tx.ExecContext(ctx, `UPDATE ai_custom_providers SET default_model = ?, vision = ?, structured = ?, max_output_tokens = ? WHERE id = ?`,
+		cur.DefaultModel, b2i(cur.Vision), string(cur.Structured), max, id)
+	if err != nil {
 		return ProviderSpec{}, err
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		return ProviderSpec{}, ErrUnknownProvider // removed since it was read: nothing changed, nothing recorded
 	}
 	if fields := in.members(); fields != "" {
 		if err := auth.Audit(ctx, tx, auth.AuditEvent{Action: "ai_endpoint_changed", ActorID: adminID,
