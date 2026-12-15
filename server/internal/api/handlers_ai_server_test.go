@@ -332,3 +332,27 @@ func TestServerKeyPhotoNeedsVision(t *testing.T) {
 		t.Errorf("%d calls spent, want 0", calls)
 	}
 }
+
+// A selection left pointing at a key that is gone (a forgotten unreadable
+// key) counts as none: the status and the request agree on the server's key.
+func TestServerKeyStandsInForAStaleSelection(t *testing.T) {
+	e := newServerAIEnv(t)
+	e.storeServerKey(t, "openai")
+	e.allow(t, "aiServerKey", "allow")
+	if r := putKey2(t, e.url, e.bob, "gemini", map[string]string{"key": "sk-fake-bob-gemini-0001x"}); r.StatusCode != 200 {
+		t.Fatalf("bob key: %d", r.StatusCode)
+	}
+	if _, err := e.db.Exec(`DELETE FROM ai_keys WHERE user_id = ?`, e.bobID); err != nil {
+		t.Fatal(err)
+	}
+	if st := e.bobStatus(t); st.Source != ai.SourceServer || !st.Available {
+		t.Fatalf("status: source %q available %v reason %q", st.Source, st.Available, st.Reason)
+	}
+	var rev struct {
+		Provider string `json:"provider"`
+	}
+	r, b := e.bobReview(t)
+	if err := json.Unmarshal([]byte(b), &rev); r.StatusCode != 200 || err != nil || rev.Provider != "openai" {
+		t.Errorf("review: %d %s", r.StatusCode, b)
+	}
+}

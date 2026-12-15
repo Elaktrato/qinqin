@@ -38,11 +38,11 @@ type serverAIView struct {
 // "invalid_secret", "no_provider"), as aiUsable decides it; "" when it is on.
 func (s *adminAPI) aiOffReason() string {
 	switch {
-	case s.ai == nil || s.ai.ServerKey == nil || s.ai.Keys == nil:
+	case s.ai == nil:
 		return "no_secret"
 	case s.ai.Secret == ai.SecretInvalid:
 		return "invalid_secret"
-	case s.ai.Secret != ai.SecretOK:
+	case s.ai.Secret != ai.SecretOK || s.ai.ServerKey == nil || s.ai.Keys == nil:
 		return "no_secret"
 	case !s.ai.HasProviders():
 		return "no_provider"
@@ -145,9 +145,6 @@ func (s *adminAPI) handlePutServerAI(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case modelOnly && !sameProvider:
 		writeAIError(w, r, errInvalidKey) // a new provider needs its key
-		return
-	case modelOnly && req.Model == "":
-		writeAIError(w, r, errInvalidModel)
 		return
 	case key != "" && (len(key) < 20 || len(key) > 400 || strings.IndexFunc(key, unicode.IsSpace) >= 0):
 		writeAIError(w, r, errInvalidKey)

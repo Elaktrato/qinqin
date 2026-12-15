@@ -26,12 +26,17 @@ func (s *server) aiSource(ctx context.Context, userID int64) (ai.Source, error) 
 	if err != nil {
 		return "", err
 	}
-	if own.Allowed && s.ai != nil && s.ai.Selection != nil {
-		_, err := s.ai.Selection.Active(ctx, userID)
+	if own.Allowed && s.ai != nil && s.ai.Selection != nil && s.ai.Keys != nil {
+		// A selection whose key is gone (a forgotten unreadable key) counts
+		// as none, as the status reports it (no_key).
+		id, err := s.ai.Selection.Active(ctx, userID)
+		if err == nil {
+			_, err = s.ai.Keys.Info(ctx, userID, id)
+		}
 		if err == nil {
 			return ai.SourceOwn, nil
 		}
-		if !errors.Is(err, ai.ErrNoSelection) {
+		if !errors.Is(err, ai.ErrNoSelection) && !errors.Is(err, ai.ErrNoKey) {
 			return "", err
 		}
 	}
