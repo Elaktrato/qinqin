@@ -12,8 +12,11 @@ import (
 
 // takeWriteLock is a write statement that changes no row: run first in a
 // transaction it takes SQLite's write lock, as BEGIN IMMEDIATE does, while
-// the transaction stays a *sql.Tx. schema_migrations exists in every
-// migrated database (the migrations create it before their first one).
+// the transaction stays a *sql.Tx. On a handle from db.Open the BEGIN has
+// taken the lock already (its DSN sets _txlock=immediate) and the statement
+// is a no-op; it keeps BeginWrite's guarantee on any other handle.
+// schema_migrations exists in every migrated database (the migrations create
+// it before their first one).
 const takeWriteLock = `UPDATE schema_migrations SET version = version WHERE 0`
 
 // Tx is a write transaction begun by BeginWrite: a *sql.Tx on a connection
@@ -32,7 +35,14 @@ type Tx struct {
 // first write then fails at once with SQLITE_BUSY(_SNAPSHOT) when another
 // connection committed in between, and the busy timeout does not help.
 // With the lock taken first, the other writer waits instead, or this one
-// waits (busy_timeout) for it. Every write transaction begins here (#411).
+// waits (busy_timeout) for it (#411).
+//
+// A handle from db.Open begins every transaction that is not read-only with
+// BEGIN IMMEDIATE (db.Params), so a plain BeginTx(ctx, nil) on it holds the
+// lock from the start as well. BeginWrite adds two things: the lock on any
+// handle, whatever its DSN, and a connection that is closed instead of
+// reused when Commit or Rollback fails (Tx). Pack imports
+// (docs/architecture/0008) and other write paths begin here.
 func BeginWrite(ctx context.Context, db *sql.DB) (*Tx, error) {
 	conn, err := db.Conn(ctx)
 	if err != nil {
