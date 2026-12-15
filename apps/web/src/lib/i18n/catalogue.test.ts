@@ -103,7 +103,7 @@ describe('the catalogue folders (#477)', () => {
 		}
 	});
 
-	it('en/index.ts imports exactly the area files of en/ (MessageKey and the main bundle come from it)', () => {
+	it('en/index.ts imports exactly the area files of en/ (MessageKey comes from it)', () => {
 		const index = readFileSync(join(dir, 'en', 'index.ts'), 'utf8');
 		const imported = [...index.matchAll(/^import (\w+) from '\.\/(\w+)\.json';$/gm)];
 		expect(imported.map((m) => `${m[2]}.json`).sort()).toEqual(areaFiles('en'));

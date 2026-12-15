@@ -108,6 +108,15 @@ export function catalogueLanguage(lang: string): string {
 }
 
 /**
+ * Whether a language's catalogue needs English loaded as its fallback: when it lacks keys (`missing`, written by the
+ * build) and English is not loaded yet. `missing` is undefined where no build plugin counted it (the dev server, the
+ * tests): then English is loaded to be safe.
+ */
+export function needsEnglish(missing: number | undefined, englishLoaded: boolean): boolean {
+	return missing !== 0 && !englishLoaded;
+}
+
+/**
  * Installs the catalogue of a resolved interface language before the app mounts (root `+layout.ts`). A language
  * without a catalogue resolves to en. English comes along only as the fallback of a language that lacks keys.
  */
@@ -116,7 +125,7 @@ export async function loadCatalogue(lang: string, device: readonly string[] = de
 	const loaded = await loaders[`./messages/${chosen}/index.ts`]();
 	const next = loaded.default;
 	if (chosen === DEFAULT_LANGUAGE) english = next;
-	else if (loaded.missing !== 0 && Object.keys(english).length === 0)
+	else if (needsEnglish(loaded.missing, Object.keys(english).length > 0))
 		english = (await loaders[`./messages/${DEFAULT_LANGUAGE}/index.ts`]()).default;
 	language = chosen;
 	messages = next;

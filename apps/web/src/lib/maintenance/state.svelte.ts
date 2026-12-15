@@ -10,7 +10,6 @@
 import type { Api, EventSource, Timers, VisibilitySource } from '../context/deps';
 import { formatDateTime } from '../i18n/format';
 import { t } from '../i18n/index';
-import enApp from '../i18n/messages/en/app.json';
 
 export interface MaintenanceStatus {
 	active: boolean;
@@ -43,9 +42,11 @@ export function maintenanceEndText(until: string | null): string | null {
 // The messages an update writes (#380, server/internal/update/maintenance.go
 // StartMessage and HeldMessage; docs/contracts/updates/README.md): fixed
 // English the server stores, the same as the English catalogue's (a test
-// compares them), shown in the interface's language instead.
+// compares all three), shown in the interface's language instead. Literals, so
+// the first load carries no English catalogue (#592).
 const UPDATING = /^Updating to version (\S+)\. Changes are paused for a few minutes\.$/;
-const UPDATE_HELD = enApp['app.maintenance.updateHeld'];
+export const UPDATE_HELD =
+	'An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance.';
 
 /** maintenanceMessageText: the message to show; an update's own in the interface's language. */
 export function maintenanceMessageText(message: string): string {
