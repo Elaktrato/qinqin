@@ -10,6 +10,8 @@ import java.util.Locale;
  * - Bridge logging (each plugin call and its result written to logcat and the WebView console) only in a debuggable
  *   build. CapConfig.Builder turns it on for every build, where the JSON config would have meant debug builds only;
  *   a release build then stringified large plugin payloads (backup chunks, synthesized audio) just to log them.
+ *   The switch is Capacitor's Logger as a whole, so a release build also leaves out its error lines and the WebView
+ *   console messages it forwards to logcat (intended); the shell's own android.util.Log calls are not affected.
  * - WebView remote debugging: the Builder's own default (debuggable builds), stated here.
  * - No mixed content.
  * - The WebView's background is qinqin's Day / Night chrome (R.color.qq_chrome, the colour of the window behind it),

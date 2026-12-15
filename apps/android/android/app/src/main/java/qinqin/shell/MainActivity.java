@@ -63,6 +63,9 @@ public class MainActivity extends BridgeActivity {
             failure = "localNetwork";
         }
         boolean debuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        // The WebView background is the chrome colour of the theme in force now. The activity handles uiMode itself
+        // (configChanges), so a Day / Night switch keeps this colour until the next recreate; it only shows before the
+        // page's first paint.
         CapConfig.Builder b = ShellConfig.builder(this, debuggable, ContextCompat.getColor(this, R.color.qq_chrome));
         if (server != null && failure == null) {
             b.setServerUrl(server);
