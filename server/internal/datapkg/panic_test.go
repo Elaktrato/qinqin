@@ -3,6 +3,7 @@ package datapkg_test
 import (
 	"context"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -12,8 +13,9 @@ import (
 	"qinqin/internal/packs"
 )
 
-// A build that panics is logged and the builder goes on with its queue: a
-// later kick of the same package builds (#596).
+// A build that panics is recorded as the package's failed build and the
+// builder goes on with its queue: a later kick of the same package builds
+// (#596).
 func TestBuilderSurvivesAPanickingBuild(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	clock := &testClock{now: time.Date(2026, 12, 2, 10, 0, 0, 0, time.UTC)}
@@ -38,6 +40,16 @@ func TestBuilderSurvivesAPanickingBuild(t *testing.T) {
 	b.Kick("lexicon.zh")
 	if err := b.Wait(wctx); err != nil {
 		t.Fatal(err)
+	}
+	// The panic is the build's recorded failure, not a row left building.
+	cat, err := reg.Catalogue(ctx, []string{datapkg.AllLanguages}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range cat.Packages {
+		if p.ID == "lexicon.zh" && (p.State == "building" || !strings.Contains(p.Error, "panicked")) {
+			t.Fatalf("after the panic: %+v, want a failed build that says it panicked", p)
+		}
 	}
 	b.Kick("lexicon.zh")
 	if err := b.Wait(wctx); err != nil {
