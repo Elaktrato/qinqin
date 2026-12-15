@@ -35,6 +35,7 @@ func TestDeleteGroupTakesItsShares(t *testing.T) {
 	if err := w.s.Delete(ctx, w.root, gid); err != nil {
 		t.Fatal(err)
 	}
+	noGroupRefs(t, w.db, gid)
 	count := func(q string, args ...any) int {
 		t.Helper()
 		var n int

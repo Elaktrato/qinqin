@@ -308,17 +308,12 @@ type Target struct {
 // LoadCourse reads and parses an installed course pack; ErrNotFound when
 // it is not installed or no longer parses.
 func LoadCourse(ctx context.Context, db *sql.DB, packID string) (*courses.Course, error) {
-	var raw string
-	err := db.QueryRowContext(ctx, `SELECT course_json FROM course_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).Scan(&raw)
-	if errors.Is(err, sql.ErrNoRows) {
+	c, err := courses.Load(ctx, db, packID)
+	if errors.Is(err, courses.ErrNotFound) || errors.Is(err, courses.ErrUnreadable) {
 		return nil, ErrNotFound
 	}
 	if err != nil {
 		return nil, fmt.Errorf("challenges: course pack: %w", err)
-	}
-	c, err := courses.Parse([]byte(raw))
-	if err != nil {
-		return nil, ErrNotFound
 	}
 	return c, nil
 }
