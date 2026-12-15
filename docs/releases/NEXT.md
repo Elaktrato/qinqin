@@ -199,6 +199,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
   commands to restore a server backup into the compose volume and to decrypt an off-site backup
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+- **Faster frequency ranks and pinyin.** Matching words to frequency-pack rows no longer compares every word with
+  every row: ranking 500 words for "most frequent first" study takes about half the time, and segmenting long texts
+  spends less on frequencies. Pinyin conversion is about three times faster with a sixth of the memory, which also
+  halves the memory of loading a Chinese course.
 
 ## Dependencies
 

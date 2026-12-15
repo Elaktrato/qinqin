@@ -3,6 +3,7 @@ package pinyin
 import (
 	"os"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -342,4 +343,43 @@ func TestFetchScriptSyllablesAreInTheTable(t *testing.T) {
 			t.Errorf("script syllable %q is not accepted by the pinyin table", w)
 		}
 	}
+}
+
+// TestUmlautSpellingsAgreeConcurrently: ü, u: and v are one letter to
+// ToMarked, ToNumbered and Plain, and the shared replacers give the same
+// answers when many goroutines convert at once (run with -race).
+func TestUmlautSpellingsAgreeConcurrently(t *testing.T) {
+	cases := []struct {
+		spellings               []string
+		marked, numbered, plain string
+	}{
+		{[]string{"lǜ sè", "lu:4 se4", "lv4 se4", "Lü4 se4"}, "lǜ sè", "lv4 se4", "lvse"},
+		{[]string{"nǚ'ér", "nu:3'er2", "nv3'er2"}, "nǚ ér", "nv3 er2", "nver"},
+		{[]string{"lüè", "lu:e4", "lve4"}, "lüè", "lve4", "lve"},
+	}
+	var wg sync.WaitGroup
+	for range 8 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for range 50 {
+				for _, c := range cases {
+					for _, s := range c.spellings {
+						m, err := ToMarked(s)
+						if err != nil || strings.ToLower(m) != c.marked {
+							t.Errorf("ToMarked(%q) = %q, %v; want %q", s, m, err, c.marked)
+						}
+						n, err := ToNumbered(s)
+						if err != nil || strings.ToLower(strings.Join(n, " ")) != c.numbered {
+							t.Errorf("ToNumbered(%q) = %q, %v; want %q", s, n, err, c.numbered)
+						}
+						if p := Plain(s); p != c.plain {
+							t.Errorf("Plain(%q) = %q, want %q", s, p, c.plain)
+						}
+					}
+				}
+			}
+		}()
+	}
+	wg.Wait()
 }
