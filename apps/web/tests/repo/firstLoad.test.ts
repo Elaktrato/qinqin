@@ -1,8 +1,8 @@
-// What the first page loads: the root layout's static import graph is
-// in every first load, so it must not reach a core feature's page, the drills, the feature widgets or a Settings
-// screen. Those load with their own route (a feature page, Home, Stats, Sources) or on demand (`import()`: a Settings
-// screen in the Settings route's load). The walk follows static imports only; a dynamic `import()` starts a chunk of its own. With a
-// build, the first load (what index.html preloads) also stays under a budget.
+// What the first page loads: the root layout's static import graph is in every first load, so it must not reach a
+// core feature's page, the drills, the feature widgets or a Settings screen. Those load with their own route (a
+// feature page, Home, Stats, Sources) or on demand (`import()`: a Settings screen in the Settings route's load). The
+// walk follows static imports only; a dynamic `import()` starts a chunk of its own. With a build, the first load (what
+// index.html preloads) also stays under a budget.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -54,40 +54,50 @@ function staticReach(files: SourceFile[], entries: string[]): Set<string> {
 	return seen;
 }
 
-/** What only its own screens load: the feature pages, the drills, the feature widgets, the admin console. */
-const NOT_FIRST_LOAD: RegExp[] = [
-	/^lib\/features\/[^/]+\/[A-Z]\w*Page\.svelte$/,
-	/^lib\/features\/practice\/drills\.ts$/,
-	/^lib\/features\/[^/]+\/manifest\.ts$/,
-	/^lib\/stats\/manifest\.ts$/,
-	/^lib\/features\/defs\.ts$/,
-	/^lib\/admin\//
+/** A Settings screen's component: the folders the Settings list opens screens from. */
+const SETTINGS_COMPONENT = /^lib\/(settings|account|admin|placement|safety|starter)\/[A-Z]\w*\.svelte$/;
+/** The components of those folders the frame shows itself: the Settings list, sign-out, the first workspace. */
+const FRAME_COMPONENTS = new Set([
+	'lib/settings/SettingsList.svelte',
+	'lib/account/LogoutDialog.svelte',
+	'lib/starter/FirstWorkspace.svelte'
+]);
+
+/** What only its own screens load: the feature pages, the drills, the feature widgets, the Settings screens. */
+const NOT_FIRST_LOAD: ((path: string) => boolean)[] = [
+	...[
+		/^lib\/features\/[^/]+\/[A-Z]\w*Page\.svelte$/,
+		/^lib\/features\/practice\/drills\.ts$/,
+		/^lib\/features\/[^/]+\/manifest\.ts$/,
+		/^lib\/stats\/manifest\.ts$/,
+		/^lib\/features\/defs\.ts$/,
+		/^lib\/admin\//
+	].map((re) => (p: string) => re.test(p)),
+	(p) => SETTINGS_COMPONENT.test(p) && !FRAME_COMPONENTS.has(p)
 ];
 
 function firstLoadFindings(files: SourceFile[]): string[] {
 	const reached = staticReach(files, ['routes/+layout.svelte', 'routes/+layout.ts']);
-	return [...reached].filter((p) => NOT_FIRST_LOAD.some((re) => re.test(p))).sort();
+	return [...reached].filter((p) => NOT_FIRST_LOAD.some((matches) => matches(p))).sort();
 }
 
 const tree = sources();
 const file = (path: string, text = ''): SourceFile => ({ path, text });
 
 describe('the first load', () => {
-	it('the root layout reaches no feature page, drill, feature widget or admin screen', () => {
+	it('the root layout reaches no feature page, drill, feature widget, Settings screen or admin screen', () => {
 		expect(firstLoadFindings(tree)).toEqual([]);
 	});
 
 	it('Settings loads each screen on demand: the page reaches no screen of its list, the admin console included', () => {
 		const reached = staticReach(tree, ['routes/settings/+page.svelte', 'routes/settings/+page.ts']);
 		const screens = [...reached].filter(
-			(p) =>
-				/^lib\/(settings|account|admin|placement|safety|starter)\/[A-Z]\w*\.svelte$/.test(p) &&
-				p !== 'lib/settings/SettingsList.svelte'
+			(p) => SETTINGS_COMPONENT.test(p) && p !== 'lib/settings/SettingsList.svelte'
 		);
 		expect(screens).toEqual([]);
 	});
 
-	it('finds a page, the drills or a widget reached through static imports, and not through import()', () => {
+	it('finds a page, the drills, a widget or a Settings screen reached statically, and not through import()', () => {
 		const planted = [
 			file(
 				'routes/+layout.svelte',
@@ -99,6 +109,8 @@ describe('the first load', () => {
 					`import type { WidgetDef } from '#lib/features/a/manifest.ts';`,
 					`import APage from './a/APage.svelte';`,
 					`export { drills } from './practice/drills';`,
+					`import Study from '#lib/settings/StudySettings.svelte';`,
+					`import Logout from '#lib/account/LogoutDialog.svelte';`,
 					`const later = () => import('#lib/admin/Console.svelte');`,
 					`// import B from './b/BPage.svelte';`
 				].join('\n')
@@ -107,9 +119,15 @@ describe('the first load', () => {
 			file('lib/features/a/manifest.ts'),
 			file('lib/features/b/BPage.svelte'),
 			file('lib/features/practice/drills.ts'),
-			file('lib/admin/Console.svelte')
+			file('lib/admin/Console.svelte'),
+			file('lib/settings/StudySettings.svelte'),
+			file('lib/account/LogoutDialog.svelte')
 		];
-		expect(firstLoadFindings(planted)).toEqual(['lib/features/a/APage.svelte', 'lib/features/practice/drills.ts']);
+		expect(firstLoadFindings(planted)).toEqual([
+			'lib/features/a/APage.svelte',
+			'lib/features/practice/drills.ts',
+			'lib/settings/StudySettings.svelte'
+		]);
 	});
 });
 

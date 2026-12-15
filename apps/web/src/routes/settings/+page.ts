@@ -7,8 +7,8 @@
 import { parseSettingsScreen, type SettingsScreen } from '#lib/settings/tabs.ts';
 import type { PageLoad } from './$types';
 
-// A screen of several parts loads them at once. Admin-only screens are listed too: the page, which knows the viewer,
-// decides whether to show one (parseSettingsScreen with `admin`).
+// A screen of several parts loads them at once. Admin-only screens are listed too, so `?tab=admin` loads that chunk
+// for any viewer: the page, which knows the viewer, decides whether to show one (parseSettingsScreen with `admin`).
 const screens = {
 	account: () => import('#lib/settings/AccountSettings.svelte'),
 	password: () => import('#lib/settings/AccountPassword.svelte'),
