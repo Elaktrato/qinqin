@@ -68,8 +68,8 @@ server backup download (`backup_running`). The server keeps the last 50 runs; GE
 at start is marked `failed` / `interrupted`.
 
 **After a restore** (#579): every server backup (Settings, `qinqin backup`, off-site) changes its own copy of the
-database, never the live one: scheduled off-site backups are turned off (`enabled` false) and, when they were on,
-marked paused by the restore, and runs still `running` at the snapshot (the off-site run that makes the backup among
+database, never the live one: scheduled off-site backups are turned off (`enabled` false) and the settings, when
+there are any, marked paused by the restore (also with the schedule off: manual runs prune too), and runs still `running` at the snapshot (the off-site run that makes the backup among
 them) are left out. A server restored from it answers `status.pausedByRestore: true` and logs it at start, so it does
 not write to and prune the target of the server it was copied from; until saving the settings (`PUT`) clears it, a manual backup applies no retention (deletes nothing).
 

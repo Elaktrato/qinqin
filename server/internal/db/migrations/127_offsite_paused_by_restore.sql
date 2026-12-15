@@ -1,6 +1,6 @@
 -- Off-site backups paused by a restore (#579). A server backup's copy of the
 -- database has scheduled off-site backups turned off (enabled = 0) and this
--- flag set when they were on, so a server restored from it does not write to
+-- flag set (whenever off-site settings exist: manual runs prune too), so a server restored from it does not write to
 -- (and prune) the same target as the server it was copied from. Server admin
 -- → Backups says so until an admin saves the off-site settings again, which
 -- clears it.

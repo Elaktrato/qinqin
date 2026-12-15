@@ -76,8 +76,8 @@ type offsiteView struct {
 		LastRestoreTest *offsite.RunRecord `json:"lastRestoreTest"`
 		NextRunAt       *string            `json:"nextRunAt"`
 		// PausedByRestore: this server was restored from a server backup,
-		// which turned the schedule off (#579), and the settings have not
-		// been saved since.
+		// which turned the schedule off and stops manual runs pruning
+		// (#579), and the settings have not been saved since.
 		PausedByRestore bool `json:"pausedByRestore"`
 	} `json:"status"`
 	Runs []offsite.RunRecord `json:"runs"`

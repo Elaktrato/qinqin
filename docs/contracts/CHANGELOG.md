@@ -8,8 +8,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 ## #579 — off-site backups paused by a restore (contract 180)
 
 - **`GET /api/admin/offsite-backup`** (`offsite-backup/`): `status.pausedByRestore` is true on a server restored from
-  a server backup that had scheduled off-site backups on: the backup's copy of the database turns them off, so the
-  copy does not write to (and prune) the old server's target. Saving the settings clears it. A client reads a missing
+  a server backup that had off-site settings: the backup's copy of the database turns the schedule off, and a manual
+  run prunes nothing while it is true, so the copy does not prune the old server's target. Saving the settings clears it. A client reads a missing
   member as `false` (a server before 180).
 
 ## #578 — the public URL check reads `QINQIN_PUBLIC_URL` (contract 180)

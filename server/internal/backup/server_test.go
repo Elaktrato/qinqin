@@ -196,7 +196,8 @@ func TestWriteServerPausesTheOffsiteScheduleInTheCopy(t *testing.T) {
 		t.Errorf("the copy's journal mode is %q (%v)", mode, err)
 	}
 
-	// A schedule that was off stays off and is not marked.
+	// Settings with the schedule off are marked too: a manual run on the
+	// copy would otherwise prune the old server's target.
 	exec(t, w.DB, `UPDATE offsite_backup_settings SET enabled = 0`)
 	buf.Reset()
 	if err := WriteServer(context.Background(), w.DB, w.Data, Include{DB: true}, &buf, testMeta); err != nil {
@@ -204,8 +205,8 @@ func TestWriteServerPausesTheOffsiteScheduleInTheCopy(t *testing.T) {
 	}
 	files, _ = untar(t, buf.Bytes())
 	c2 := open("c2.db", files["qinqin.db"])
-	if e, p, _, _ := state(c2); e != 0 || p != 0 {
-		t.Errorf("off: enabled %d paused %d, want 0 0", e, p)
+	if e, p, _, _ := state(c2); e != 0 || p != 1 {
+		t.Errorf("off: enabled %d paused %d, want 0 1", e, p)
 	}
 }
 

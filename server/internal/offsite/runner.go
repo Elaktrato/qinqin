@@ -262,10 +262,13 @@ func (j *Job) Backup(ctx context.Context) (err error) {
 		return err
 	}
 	object = name
-	if paused, err := r.Store.PausedByRestore(ctx); err != nil || paused {
-		// A server restored from a backup may share the target with the
-		// server it was copied from (#579): a manual run then prunes nothing
-		// until an admin has saved the settings.
+	// A server restored from a backup may share the target with the server
+	// it was copied from (#579): a manual run then prunes nothing until an
+	// admin has saved the settings; nor when that cannot be read.
+	if paused, err := r.Store.PausedByRestore(ctx); err != nil {
+		r.logf("off-site backup: old backups kept: %v", err)
+		return nil
+	} else if paused {
 		r.logf("off-site backup: old backups kept: this server was restored from a backup and its off-site settings were not saved since")
 		return nil
 	}

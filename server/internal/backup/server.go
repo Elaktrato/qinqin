@@ -153,8 +153,9 @@ func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error)
 // server restored from it does not take over the off-site schedule of the
 // server it was copied from (#579): both would write to the same target and
 // prune each other's backups. Scheduled off-site backups are turned off and
-// marked paused_by_restore when they were on (Server admin → Backups says so
-// until an admin saves the settings again), and the runs that were still
+// the settings, when there are any, are marked paused_by_restore, also when
+// only manual runs were used (Server admin → Backups says so, and a manual
+// run prunes nothing, until an admin saves the settings again), and the runs that were still
 // running when the snapshot was taken (the off-site run that makes this very
 // backup among them) are left out: their outcome is the old server's, and the
 // restored one would otherwise count them as interrupted by its last stop.
@@ -172,7 +173,7 @@ func pauseOffsite(ctx context.Context, path string) error {
 		return err
 	}
 	defer tx.Rollback()
-	if _, err := tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0, paused_by_restore = 1 WHERE enabled = 1`); err != nil {
+	if _, err := tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0, paused_by_restore = 1`); err != nil {
 		return err
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM offsite_backup_runs WHERE status = 'running'`); err != nil {
