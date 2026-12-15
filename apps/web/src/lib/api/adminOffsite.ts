@@ -137,11 +137,11 @@ export function parseOffsite(raw: unknown): OffsiteAnswer | null {
 }
 
 export function getOffsite(): Promise<OffsiteAnswer> {
-	return api('/api/admin/offsite-backup');
+	return api<OffsiteAnswer, 'GET /api/admin/offsite-backup'>('/api/admin/offsite-backup');
 }
 
 export function putOffsite(body: OffsitePut): Promise<OffsiteAnswer> {
-	return api('/api/admin/offsite-backup', { method: 'PUT', body });
+	return api<OffsiteAnswer, 'PUT /api/admin/offsite-backup'>('/api/admin/offsite-backup', { method: 'PUT', body });
 }
 
 export function newOffsiteKey(body: {
@@ -150,13 +150,21 @@ export function newOffsiteKey(body: {
 	code?: string;
 	passkeyConfirmation?: string;
 }): Promise<OffsiteAnswer> {
-	return api('/api/admin/offsite-backup/key', { method: 'POST', body });
+	return api<OffsiteAnswer, 'POST /api/admin/offsite-backup/key'>('/api/admin/offsite-backup/key', {
+		method: 'POST',
+		body
+	});
 }
 
 export function runOffsite(): Promise<{ run: number }> {
-	return api('/api/admin/offsite-backup/run', { method: 'POST' });
+	return api<{ run: number }, 'POST /api/admin/offsite-backup/run'>('/api/admin/offsite-backup/run', {
+		method: 'POST'
+	});
 }
 
 export function testOffsiteRestore(passphrase: string): Promise<{ run: number }> {
-	return api('/api/admin/offsite-backup/restore-test', { method: 'POST', body: { passphrase } });
+	return api<{ run: number }, 'POST /api/admin/offsite-backup/restore-test'>(
+		'/api/admin/offsite-backup/restore-test',
+		{ method: 'POST', body: { passphrase } }
+	);
 }

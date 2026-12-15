@@ -86,7 +86,7 @@ export async function publicAnnouncements(): Promise<PublicAnnouncement[]> {
 }
 
 export function dismissAnnouncement(id: number): Promise<void> {
-	return api(`/api/announcements/${id}/dismiss`, { method: 'POST' });
+	return api<void, 'POST /api/announcements/{id}/dismiss'>(`/api/announcements/${id}/dismiss`, { method: 'POST' });
 }
 
 /** Where an editor manages announcements: the server administrator's routes, or one group's. */

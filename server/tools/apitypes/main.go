@@ -82,12 +82,13 @@ func generate(dir, pkg string, strict bool) (string, []string, error) {
 	return src, loose, nil
 }
 
-// render writes the file; loose lists the routes whose answer has an unknown part.
+// render writes the file; loose lists the routes whose answer has an unknown
+// part, also inside the named types it refers to.
 func render(routes []routeInfo, ld *loaded) (string, []string, *tsGen, error) {
 	g := newTSGen(ld.lookup)
 	g.funcAt = ld.funcAt
 	var answers, bodies, other strings.Builder
-	var loose []string
+	answerText := map[string]string{}
 	for _, r := range routes {
 		var parts []string
 		for _, a := range r.answers {
@@ -104,9 +105,7 @@ func render(routes []routeInfo, ld *loaded) (string, []string, *tsGen, error) {
 		case len(r.answers) > 0 || (r.noBody && !r.other):
 			u := union(parts)
 			fmt.Fprintf(&answers, "\t'%s': %s;\n", r.pattern, u)
-			if strings.Contains(u, "unknown") || strings.Contains(u, "Record<string, unknown>") {
-				loose = append(loose, r.pattern)
-			}
+			answerText[r.pattern] = u
 		default:
 			fmt.Fprintf(&other, "\n\t| '%s'", r.pattern)
 		}
@@ -124,6 +123,12 @@ func render(routes []routeInfo, ld *loaded) (string, []string, *tsGen, error) {
 	}
 	if err := g.drain(); err != nil {
 		return "", nil, nil, err
+	}
+	var loose []string
+	for p, u := range answerText {
+		if g.loose(u, map[string]bool{}) {
+			loose = append(loose, p)
+		}
 	}
 	if len(g.missing) > 0 {
 		m := slices.Sorted(maps.Keys(g.missing))

@@ -109,7 +109,7 @@ export async function publishDeck(input: PublishInput): Promise<SharedDeck> {
 }
 
 export function unpublishDeck(id: number): Promise<void> {
-	return api(`/api/shared-decks/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/shared-decks/{id}'>(`/api/shared-decks/${id}`, { method: 'DELETE' });
 }
 
 export interface SharedDecksAdmin {
@@ -123,16 +123,25 @@ export async function sharedDecksAdmin(): Promise<SharedDecksAdmin> {
 }
 
 export function setRequireApproval(requireApproval: boolean): Promise<{ requireApproval: boolean }> {
-	return api('/api/admin/shared-decks/settings', { method: 'PUT', body: { requireApproval } });
+	return api<{ requireApproval: boolean }, 'PUT /api/admin/shared-decks/settings'>(
+		'/api/admin/shared-decks/settings',
+		{ method: 'PUT', body: { requireApproval } }
+	);
 }
 
 export function approveSharedDeck(id: number): Promise<{ deck: SharedDeck }> {
-	return api(`/api/admin/shared-decks/${id}/approve`, { method: 'POST' });
+	return api<{ deck: SharedDeck }, 'POST /api/admin/shared-decks/{id}/approve'>(
+		`/api/admin/shared-decks/${id}/approve`,
+		{ method: 'POST' }
+	);
 }
 
 /** A server admin takes a deck down; re-authenticated (#367). */
 export function takeDownSharedDeck(id: number, reauth: Reauth): Promise<void> {
-	return api(`/api/admin/shared-decks/${id}`, { method: 'DELETE', body: { ...reauth } });
+	return api<void, 'DELETE /api/admin/shared-decks/{id}'>(`/api/admin/shared-decks/${id}`, {
+		method: 'DELETE',
+		body: { ...reauth }
+	});
 }
 
 // Ratings and comments (#336, docs/contracts/shared-decks/README.md): only people who imported a deck here rate
@@ -199,5 +208,8 @@ export async function editDeckComment(id: number, commentId: number, text: strin
 }
 
 export function deleteDeckComment(id: number, commentId: number): Promise<void> {
-	return api(`/api/shared-decks/${id}/comments/${commentId}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/shared-decks/{id}/comments/{commentId}'>(
+		`/api/shared-decks/${id}/comments/${commentId}`,
+		{ method: 'DELETE' }
+	);
 }

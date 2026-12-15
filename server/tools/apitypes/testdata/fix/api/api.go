@@ -50,6 +50,7 @@ func (s *server) routes() []route {
 		{"GET /status", s.handleStatus},
 		{"POST /signin", s.handleSignIn},
 		{"DELETE /wrapped", s.only(s.handleDelete)},
+		{"GET /either", s.handleEither},
 	}
 }
 
@@ -214,4 +215,12 @@ func (s *server) only(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		next(w, r)
 	}
+}
+
+func (s *server) handleEither(w http.ResponseWriter, r *http.Request) {
+	out := map[string]any{"ok": true}
+	if r.URL.Query().Get("x") != "" {
+		out = map[string]any{"ok": false, "reason": "x"}
+	}
+	writeJSON(w, http.StatusOK, out)
 }

@@ -46,7 +46,9 @@ export class Warnings {
 		const before = this.#list;
 		this.#list = this.#list.filter((w) => w.id !== id);
 		try {
-			await this.#deps.api(`/api/safety/warnings/${id}/seen`, { method: 'POST' });
+			await this.#deps.api<void, 'POST /api/safety/warnings/{id}/seen'>(`/api/safety/warnings/${id}/seen`, {
+				method: 'POST'
+			});
 		} catch (err) {
 			if (this.#deps.alive()) this.#list = before;
 			throw err;

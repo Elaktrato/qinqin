@@ -97,7 +97,7 @@ export function createUser(body: {
 	passkeyConfirmation?: string;
 	providerConfirmation?: string;
 }): Promise<AdminUserDto> {
-	return api('/api/admin/users', { method: 'POST', body });
+	return api<AdminUserDto, 'POST /api/admin/users'>('/api/admin/users', { method: 'POST', body });
 }
 
 export function patchUser(
@@ -114,12 +114,15 @@ export function patchUser(
 		providerConfirmation?: string;
 	}
 ): Promise<AdminUserDto> {
-	return api(`/api/admin/users/${id}`, { method: 'PATCH', body });
+	return api<AdminUserDto, 'PATCH /api/admin/users/{id}'>(`/api/admin/users/${id}`, { method: 'PATCH', body });
 }
 
 /** Signs an account out on every device; re-authenticated (#367, contract 146). */
 export function revokeUserSessions(id: number, reauth: Reauth): Promise<{ revoked: number }> {
-	return api(`/api/admin/users/${id}/sessions/revoke`, { method: 'POST', body: { ...reauth } });
+	return api<{ revoked: number }, 'POST /api/admin/users/{id}/sessions/revoke'>(
+		`/api/admin/users/${id}/sessions/revoke`,
+		{ method: 'POST', body: { ...reauth } }
+	);
 }
 
 export function issueResetLink(
@@ -127,22 +130,32 @@ export function issueResetLink(
 	reauth: Reauth,
 	expiresInHours?: number
 ): Promise<{ path: string; expiresAt: string }> {
-	return api(`/api/admin/users/${id}/reset-link`, {
-		method: 'POST',
-		body: expiresInHours === undefined ? { ...reauth } : { ...reauth, expiresInHours }
-	});
+	return api<{ path: string; expiresAt: string }, 'POST /api/admin/users/{id}/reset-link'>(
+		`/api/admin/users/${id}/reset-link`,
+		{
+			method: 'POST',
+			body: expiresInHours === undefined ? { ...reauth } : { ...reauth, expiresInHours }
+		}
+	);
 }
 
 export function revokeResetLink(id: number): Promise<void> {
-	return api(`/api/admin/users/${id}/reset-link`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/admin/users/{id}/reset-link'>(`/api/admin/users/${id}/reset-link`, {
+		method: 'DELETE'
+	});
 }
 
 export function deletionPreview(id: number): Promise<DeletionPreview> {
-	return api(`/api/admin/users/${id}/deletion-preview`);
+	return api<DeletionPreview, 'GET /api/admin/users/{id}/deletion-preview'>(
+		`/api/admin/users/${id}/deletion-preview`
+	);
 }
 
 export function deleteUser(id: number, confirm: string, reauth: Reauth): Promise<void> {
-	return api(`/api/admin/users/${id}`, { method: 'DELETE', body: { confirm, ...reauth } });
+	return api<void, 'DELETE /api/admin/users/{id}'>(`/api/admin/users/${id}`, {
+		method: 'DELETE',
+		body: { confirm, ...reauth }
+	});
 }
 
 /**
@@ -151,7 +164,10 @@ export function deleteUser(id: number, confirm: string, reauth: Reauth): Promise
  * when they have an authenticator, their code.
  */
 export function resetUserMfa(id: number, reauth: Reauth): Promise<void> {
-	return api(`/api/admin/users/${id}/mfa/reset`, { method: 'POST', body: { ...reauth } });
+	return api<void, 'POST /api/admin/users/{id}/mfa/reset'>(`/api/admin/users/${id}/mfa/reset`, {
+		method: 'POST',
+		body: { ...reauth }
+	});
 }
 
 /** The accounts of a bulk action (#316, docs/contracts/auth/admin-bulk.json): everyone, a selection or a group's active members. */
@@ -192,9 +208,12 @@ export interface BulkResult {
 }
 
 export function previewBulk(scope: BulkScope): Promise<BulkPreview> {
-	return api('/api/admin/users/bulk/preview', { method: 'POST', body: { scope } });
+	return api<BulkPreview, 'POST /api/admin/users/bulk/preview'>('/api/admin/users/bulk/preview', {
+		method: 'POST',
+		body: { scope }
+	});
 }
 
 export function runBulk(body: BulkRequest): Promise<BulkResult> {
-	return api('/api/admin/users/bulk', { method: 'POST', body });
+	return api<BulkResult, 'POST /api/admin/users/bulk'>('/api/admin/users/bulk', { method: 'POST', body });
 }

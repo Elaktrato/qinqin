@@ -89,7 +89,7 @@ export type Differences<H, G> =
 				? [G] extends [readonly (infer B)[]]
 					? { '[]': Differences<A, B> }
 					: { here: Shape<H>; go: Shape<G> }
-				: [H, G] extends [Record<string, unknown>, Record<string, unknown>]
+				: [H, G] extends [object, object]
 					? MemberDifferences<H, G>
 					: { here: Shape<H>; go: Shape<G> };
 

@@ -9,7 +9,10 @@ export function registerLanguage(code: string): Promise<Language> {
 
 /** removeLanguage deletes an unused data-only language by its stored code (admin, re-authenticated: #367). */
 export async function removeLanguage(code: string, reauth: Reauth): Promise<void> {
-	await api(`/api/admin/languages/${encodeURIComponent(code)}`, { method: 'DELETE', body: { ...reauth } });
+	await api<void, 'DELETE /api/admin/languages/{code}'>(`/api/admin/languages/${encodeURIComponent(code)}`, {
+		method: 'DELETE',
+		body: { ...reauth }
+	});
 }
 
 /** languageUsage counts the workspaces of all users per language (admin). */

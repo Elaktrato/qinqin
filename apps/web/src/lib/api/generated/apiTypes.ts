@@ -240,7 +240,7 @@ export interface ApiAnswers {
 	'GET /api/admin/groups/{id}/permissions': GroupPermissionsOut;
 	'PUT /api/admin/groups/{id}/permissions': GroupPermissionsOut;
 	'GET /api/admin/health': {
-		report: DoctorReport | null;
+		report: DoctorReport;
 		repairing: string[];
 	};
 	'POST /api/admin/health/repair': {
@@ -449,6 +449,8 @@ export interface ApiAnswers {
 	'POST /api/admin/update/check': UpdateView;
 	'POST /api/admin/update/provider/test': {
 		ok: boolean;
+	} | {
+		ok: boolean;
 		reason: string;
 	};
 	'POST /api/admin/update/seed': {
@@ -466,7 +468,7 @@ export interface ApiAnswers {
 	'GET /api/admin/user-overview/{id}': {
 		computedAt: string;
 		storageComputedAt: string | null;
-		user: OverviewUser | null;
+		user: OverviewUser;
 		days: OverviewDay[];
 		activeDays30: number;
 		sessions: Session[];

@@ -51,7 +51,7 @@ func (w *walker) collectLocals(f *ast.File) {
 					}
 					if cl, ok := ast.Unparen(s.Rhs[i]).(*ast.CompositeLit); ok && isMap(w.info.TypeOf(cl)) {
 						if v, ok := w.objectOf(l).(*types.Var); ok {
-							w.locals[v] = cl
+							w.locals[v] = append(w.locals[v], cl)
 						}
 					}
 				case *ast.IndexExpr:
@@ -86,7 +86,7 @@ func (w *walker) collectLocals(f *ast.File) {
 				if i < len(s.Values) {
 					if cl, ok := ast.Unparen(s.Values[i]).(*ast.CompositeLit); ok && isMap(w.info.TypeOf(cl)) {
 						if v, ok := w.info.Defs[name].(*types.Var); ok {
-							w.locals[v] = cl
+							w.locals[v] = append(w.locals[v], cl)
 						}
 					}
 				}

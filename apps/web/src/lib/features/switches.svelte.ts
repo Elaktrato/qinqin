@@ -109,7 +109,10 @@ export class FeatureSwitches implements FeatureSwitchesValue {
 
 	/** save stores one switch, then reloads the list (nav, widgets, pages); a failed write throws. */
 	async save(id: string, enabled: boolean): Promise<void> {
-		await this.#deps.api(`/api/features/${encodeURIComponent(id)}`, { method: 'PUT', body: { enabled } });
+		await this.#deps.api<void, 'PUT /api/features/{id}'>(`/api/features/${encodeURIComponent(id)}`, {
+			method: 'PUT',
+			body: { enabled }
+		});
 		await this.load();
 	}
 }

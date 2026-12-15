@@ -294,10 +294,16 @@ export type ApiRoute = keyof ApiAnswers;
 
 /**
  * The routes whose answer is one of several by what the request asks: the text import answers a preview, the book or
- * the lines (`preview`, `lines` in the form); the Anki routes share one handler. A call names the route and reads the
+ * the lines (`preview`, `lines` in the form); the Anki routes share one handler; an invite with a group answers the
+ * group's links; emailed codes turned on answer a confirmation, turned off the setting. A call names the route and reads the
  * alternative its request asks for (AnswerFitsOne); every other route's call reads every alternative.
  */
-export type AnswerByRequest = 'POST /api/library/import' | 'POST /api/import/anki' | 'POST /api/import/anki/preview';
+export type AnswerByRequest =
+	| 'POST /api/account/mfa/email'
+	| 'POST /api/admin/invites'
+	| 'POST /api/import/anki'
+	| 'POST /api/import/anki/preview'
+	| 'POST /api/library/import';
 
 /**
  * The path argument of api(): a string, and when the call names its route, only while the answer type has the

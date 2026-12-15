@@ -62,16 +62,16 @@ export async function listBlocks(): Promise<BlockedPerson[]> {
 }
 
 export function blockPerson(userId: number): Promise<void> {
-	return api('/api/safety/blocks', { method: 'POST', body: { userId } });
+	return api<void, 'POST /api/safety/blocks'>('/api/safety/blocks', { method: 'POST', body: { userId } });
 }
 
 export function unblockPerson(userId: number): Promise<void> {
-	return api(`/api/safety/blocks/${userId}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/safety/blocks/{userId}'>(`/api/safety/blocks/${userId}`, { method: 'DELETE' });
 }
 
 /** sendReport always answers alike, stored or not: the server never confirms that what was reported exists. */
 export async function sendReport(input: ReportInput): Promise<void> {
-	await api('/api/safety/reports', { method: 'POST', body: input });
+	await api<void, 'POST /api/safety/reports'>('/api/safety/reports', { method: 'POST', body: input });
 }
 
 export async function myWarnings(): Promise<Warning[]> {
@@ -80,7 +80,7 @@ export async function myWarnings(): Promise<Warning[]> {
 }
 
 export function seeWarning(id: number): Promise<void> {
-	return api(`/api/safety/warnings/${id}/seen`, { method: 'POST' });
+	return api<void, 'POST /api/safety/warnings/{id}/seen'>(`/api/safety/warnings/${id}/seen`, { method: 'POST' });
 }
 
 /** Whose queue: the server administrator's, or one group's (its group admins). */

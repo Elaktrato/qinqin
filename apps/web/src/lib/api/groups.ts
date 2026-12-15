@@ -66,11 +66,17 @@ export async function myGroups(): Promise<GroupView[]> {
 }
 
 export function checkJoin(invite: string): Promise<{ group: { id: number; name: string; description: string } }> {
-	return api('/api/groups/join/check', { method: 'POST', body: { invite } });
+	return api<{ group: { id: number; name: string; description: string } }, 'POST /api/groups/join/check'>(
+		'/api/groups/join/check',
+		{ method: 'POST', body: { invite } }
+	);
 }
 
 export function joinGroup(invite: string): Promise<{ group: GroupView; joined: boolean }> {
-	return api('/api/groups/join', { method: 'POST', body: { invite } });
+	return api<{ group: GroupView; joined: boolean }, 'POST /api/groups/join'>('/api/groups/join', {
+		method: 'POST',
+		body: { invite }
+	});
 }
 
 export function getGroup(id: number): Promise<{ group: GroupView }> {
@@ -131,7 +137,10 @@ export async function adminGroups(): Promise<AdminGroup[]> {
 }
 
 export function adminCreateGroup(name: string, description: string): Promise<{ group: AdminGroup }> {
-	return api('/api/admin/groups', { method: 'POST', body: { name, description } });
+	return api<{ group: AdminGroup }, 'POST /api/admin/groups'>('/api/admin/groups', {
+		method: 'POST',
+		body: { name, description }
+	});
 }
 
 export function adminGetGroup(id: number): Promise<{ group: AdminGroup; members: GroupMember[] }> {

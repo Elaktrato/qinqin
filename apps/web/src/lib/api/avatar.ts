@@ -19,12 +19,15 @@ export async function uploadAvatar(picture: Blob): Promise<string> {
 
 /** removeAvatar removes your own picture (204 also when there is none). */
 export async function removeAvatar(): Promise<void> {
-	await api('/api/account/avatar', { method: 'DELETE' });
+	await api<void, 'DELETE /api/account/avatar'>('/api/account/avatar', { method: 'DELETE' });
 }
 
 /** removeUserAvatar: an administrator removes user `id`'s picture (audited; re-authenticated, #367). */
 export async function removeUserAvatar(id: number, reauth: Reauth): Promise<void> {
-	await api(`/api/admin/users/${id}/avatar`, { method: 'DELETE', body: { ...reauth } });
+	await api<void, 'DELETE /api/admin/users/{id}/avatar'>(`/api/admin/users/${id}/avatar`, {
+		method: 'DELETE',
+		body: { ...reauth }
+	});
 }
 
 /** The picture a path names, without the size: `/api/avatars/{user}/{hash}`. */

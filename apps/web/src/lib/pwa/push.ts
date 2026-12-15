@@ -200,7 +200,7 @@ async function localSubscription(env: PushEnv): Promise<SubscriptionLike | null>
 
 async function deleteOnServer(api: PushDeps['api'], id: number): Promise<void> {
 	try {
-		await api(`/api/push/subscriptions/${id}`, { method: 'DELETE' });
+		await api<void, 'DELETE /api/push/subscriptions/{id}'>(`/api/push/subscriptions/${id}`, { method: 'DELETE' });
 	} catch (err) {
 		// Gone already (404) is done; anything else (offline) is for the caller.
 		if (!(err instanceof ApiError && err.status === 404)) throw err;

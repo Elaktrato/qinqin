@@ -21,7 +21,9 @@ function exerciseOf(value: unknown): Exercise {
 
 /** At most ten prompts of a source the workspace has not exercised. */
 export async function listPrompts(workspaceId: number, source: 'tatoeba' | 'course'): Promise<Prompt[]> {
-	const v = await api<{ prompts?: unknown }>(`/api/translation/prompts${q(workspaceId)}&source=${source}`);
+	const v = await api<{ prompts?: unknown }, 'GET /api/translation/prompts'>(
+		`/api/translation/prompts${q(workspaceId)}&source=${source}`
+	);
 	return list(v?.prompts, parseCandidate);
 }
 

@@ -170,19 +170,31 @@ export async function sharedEntry(id: number): Promise<SharedEntry> {
 }
 
 export function addComment(id: number, text: string, replyTo?: number): Promise<ShareComment> {
-	return api(`/api/journal/shared/${id}/comments`, { method: 'POST', body: replyTo ? { text, replyTo } : { text } });
+	return api<ShareComment, 'POST /api/journal/shared/{id}/comments'>(`/api/journal/shared/${id}/comments`, {
+		method: 'POST',
+		body: replyTo ? { text, replyTo } : { text }
+	});
 }
 
 export function addCorrection(id: number, input: CorrectionInput): Promise<ShareComment> {
-	return api(`/api/journal/shared/${id}/corrections`, { method: 'POST', body: input });
+	return api<ShareComment, 'POST /api/journal/shared/{id}/corrections'>(`/api/journal/shared/${id}/corrections`, {
+		method: 'POST',
+		body: input
+	});
 }
 
 export function decideCorrection(id: number, commentId: number, status: CorrectionStatus): Promise<ShareComment> {
-	return api(`/api/journal/shared/${id}/corrections/${commentId}`, { method: 'PUT', body: { status } });
+	return api<ShareComment, 'PUT /api/journal/shared/{id}/corrections/{commentId}'>(
+		`/api/journal/shared/${id}/corrections/${commentId}`,
+		{ method: 'PUT', body: { status } }
+	);
 }
 
 export function deleteComment(id: number, commentId: number): Promise<void> {
-	return api(`/api/journal/shared/${id}/comments/${commentId}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/journal/shared/{id}/comments/{commentId}'>(
+		`/api/journal/shared/${id}/comments/${commentId}`,
+		{ method: 'DELETE' }
+	);
 }
 
 export async function shareNotices(): Promise<ShareNotice[]> {
@@ -192,5 +204,8 @@ export async function shareNotices(): Promise<ShareNotice[]> {
 }
 
 export function seeShareNotices(ids?: number[]): Promise<void> {
-	return api('/api/journal/shared/notices/seen', { method: 'POST', body: ids ? { ids } : {} });
+	return api<void, 'POST /api/journal/shared/notices/seen'>('/api/journal/shared/notices/seen', {
+		method: 'POST',
+		body: ids ? { ids } : {}
+	});
 }

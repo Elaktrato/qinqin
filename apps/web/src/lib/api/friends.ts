@@ -132,27 +132,33 @@ export async function loadCandidates(): Promise<Candidate[]> {
 
 /** askFriend answers alike whether or not anyone was reached: the server never says whether an account exists. */
 export async function askFriend(to: { name: string } | { userId: number }): Promise<void> {
-	await api('/api/friend-requests', { method: 'POST', body: to });
+	await api<void, 'POST /api/friend-requests'>('/api/friend-requests', { method: 'POST', body: to });
 }
 
 export function acceptRequest(id: number): Promise<void> {
-	return api(`/api/friend-requests/${id}/accept`, { method: 'POST' });
+	return api<void, 'POST /api/friend-requests/{id}/accept'>(`/api/friend-requests/${id}/accept`, { method: 'POST' });
 }
 
 export function deleteRequest(id: number): Promise<void> {
-	return api(`/api/friend-requests/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/friend-requests/{id}'>(`/api/friend-requests/${id}`, { method: 'DELETE' });
 }
 
 export function removeFriend(userId: number): Promise<void> {
-	return api(`/api/friends/${userId}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/friends/{userId}'>(`/api/friends/${userId}`, { method: 'DELETE' });
 }
 
 export function muteFriend(userId: number, muted: boolean): Promise<void> {
-	return api(`/api/friends/${userId}/mute`, { method: 'PUT', body: { muted } });
+	return api<void, 'PUT /api/friends/{userId}/mute'>(`/api/friends/${userId}/mute`, {
+		method: 'PUT',
+		body: { muted }
+	});
 }
 
 export function nudgeFriend(userId: number, kind: NudgeKind): Promise<void> {
-	return api(`/api/friends/${userId}/nudges`, { method: 'POST', body: { kind } });
+	return api<void, 'POST /api/friends/{userId}/nudges'>(`/api/friends/${userId}/nudges`, {
+		method: 'POST',
+		body: { kind }
+	});
 }
 
 export async function myNudges(): Promise<Nudge[]> {
@@ -160,13 +166,16 @@ export async function myNudges(): Promise<Nudge[]> {
 }
 
 export function seeNudge(id: number): Promise<void> {
-	return api(`/api/friends/nudges/${id}/seen`, { method: 'POST' });
+	return api<void, 'POST /api/friends/nudges/{id}/seen'>(`/api/friends/nudges/${id}/seen`, { method: 'POST' });
 }
 
 export function setPairGoal(userId: number, minutes: number): Promise<void> {
-	return api(`/api/friends/${userId}/goal`, { method: 'PUT', body: { minutes } });
+	return api<void, 'PUT /api/friends/{userId}/goal'>(`/api/friends/${userId}/goal`, {
+		method: 'PUT',
+		body: { minutes }
+	});
 }
 
 export function endPairGoal(userId: number): Promise<void> {
-	return api(`/api/friends/${userId}/goal`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/friends/{userId}/goal'>(`/api/friends/${userId}/goal`, { method: 'DELETE' });
 }

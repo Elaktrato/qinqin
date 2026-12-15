@@ -101,6 +101,8 @@ func TestFixtureAnswers(t *testing.T) {
 		{"'POST /signin'", "'POST /signin': { status: string; token?: string; session?: number; };"},
 		// A wrapper calling its handler through a variable: the handler's answer.
 		{"'DELETE /wrapped'", "'DELETE /wrapped': void;"},
+		// A map variable given a second literal: either one.
+		{"'GET /either'", "'GET /either': { ok: boolean; } | { ok: boolean; reason: string; };"},
 	} {
 		if got := flat(entry(t, src, "\t"+c.start)); got != c.want {
 			t.Errorf("%s:\n got %s\nwant %s", c.start, got, c.want)

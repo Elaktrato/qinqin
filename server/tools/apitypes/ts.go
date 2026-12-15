@@ -159,6 +159,23 @@ func (g *tsGen) drain() error {
 	return nil
 }
 
+// loose reports whether rendered TS has an unknown part, following the named
+// types it refers to.
+func (g *tsGen) loose(ts string, seen map[string]bool) bool {
+	if strings.Contains(ts, "unknown") {
+		return true
+	}
+	for k, b := range g.body {
+		if !seen[k] && strings.Contains(ts, placeholder(k)) {
+			seen[k] = true
+			if g.loose(b, seen) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // shape renders a shape.
 func (g *tsGen) shape(s shape, indent string) (string, error) {
 	switch v := s.(type) {

@@ -80,7 +80,9 @@ export class Announcements {
 			(this.#list = this.#list.map((a) => (a.id === id ? { ...a, dismissed } : a)));
 		set(true);
 		try {
-			await this.#deps.api(`/api/announcements/${id}/dismiss`, { method: 'POST' });
+			await this.#deps.api<void, 'POST /api/announcements/{id}/dismiss'>(`/api/announcements/${id}/dismiss`, {
+				method: 'POST'
+			});
 		} catch (err) {
 			if (this.#deps.alive()) set(false);
 			throw err;

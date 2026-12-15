@@ -119,7 +119,10 @@ export function stagePack(
 
 /** installStaged starts the background import; it resolves when the server accepts (202). */
 export async function installStaged(token: string, license: string): Promise<void> {
-	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'POST', body: { license } });
+	await api<void, 'POST /api/admin/packs/staged/{token}'>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, {
+		method: 'POST',
+		body: { license }
+	});
 }
 
 export function stagedStatus(token: string, signal?: AbortSignal): Promise<StagedStatus> {
@@ -156,15 +159,20 @@ export async function waitForImport(
 }
 
 export async function discardStaged(token: string): Promise<void> {
-	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'DELETE' });
+	await api<void, 'DELETE /api/admin/packs/staged/{token}'>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, {
+		method: 'DELETE'
+	});
 }
 
 /** uninstallPack removes an installed pack; the administrator re-authenticates (#367, admin-reauth.json). */
 export async function uninstallPack(type: PackType, packId: string, reauth: Reauth): Promise<void> {
-	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, {
-		method: 'DELETE',
-		body: { ...reauth }
-	});
+	await api<void, 'DELETE /api/admin/packs/{type}/{packId}'>(
+		`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`,
+		{
+			method: 'DELETE',
+			body: { ...reauth }
+		}
+	);
 }
 
 /** listSentencePacks queries the public GET /api/sentence-packs for the Sources page. */

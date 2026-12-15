@@ -191,5 +191,8 @@ export function updateCustomProvider(id: string, patch: CustomPatch): Promise<Pr
 
 /** Every person's key for the endpoint goes with it: the administrator re-authenticates (#367). */
 export async function deleteCustomProvider(id: string, reauth: Reauth): Promise<void> {
-	await api(`/api/ai/custom-providers/${encodeURIComponent(id)}`, { method: 'DELETE', body: { ...reauth } });
+	await api<void, 'DELETE /api/ai/custom-providers/{id}'>(`/api/ai/custom-providers/${encodeURIComponent(id)}`, {
+		method: 'DELETE',
+		body: { ...reauth }
+	});
 }

@@ -122,7 +122,8 @@ export async function reportPicture(
 	entryId: number,
 	picture: Pick<EntryPicture, 'packId' | 'concept'>,
 	reason: PictureReportReason,
-	send: (body: unknown) => Promise<unknown> = (body) => api('/api/images/reports', { method: 'POST', body })
+	send: (body: unknown) => Promise<unknown> = (body) =>
+		api<void, 'POST /api/images/reports'>('/api/images/reports', { method: 'POST', body })
 ): Promise<void> {
 	await send({ entryId, packId: picture.packId, concept: picture.concept, reason });
 	cache.offline.noteReported(entryId, picture.packId, picture.concept);

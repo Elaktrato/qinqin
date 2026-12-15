@@ -53,10 +53,10 @@ type walker struct {
 	decls       map[*types.Func]*ast.FuncDecl
 	route       types.Type
 	respW       types.Type
-	locals      map[*types.Var]*ast.CompositeLit // map variables made from a literal
-	extra       map[*types.Var][]litField        // and the keys set on them afterwards
-	spreads     map[*ast.AssignStmt]bool         // the assignments of a range spread
-	ifaces      map[*types.Var][]ast.Expr        // the values set on an interface variable (nil: declared without one)
+	locals      map[*types.Var][]*ast.CompositeLit // map variables made from literals, in source order
+	extra       map[*types.Var][]litField          // and the keys set on them afterwards
+	spreads     map[*ast.AssignStmt]bool           // the assignments of a range spread
+	ifaces      map[*types.Var][]ast.Expr          // the values set on an interface variable (nil: declared without one)
 	visitingVar map[*types.Var]bool
 	calls       map[*types.Var][]*ast.CallExpr // the calls a map or interface variable is set from
 	marshals    map[*types.Var][]ast.Expr      // what json.Marshal made a variable's bytes from
@@ -86,7 +86,7 @@ func loadRoutes(dir, apiPkg string) ([]routeInfo, *loaded, error) {
 		pkg:         p,
 		info:        p.TypesInfo,
 		decls:       map[*types.Func]*ast.FuncDecl{},
-		locals:      map[*types.Var]*ast.CompositeLit{},
+		locals:      map[*types.Var][]*ast.CompositeLit{},
 		extra:       map[*types.Var][]litField{},
 		spreads:     map[*ast.AssignStmt]bool{},
 		ifaces:      map[*types.Var][]ast.Expr{},

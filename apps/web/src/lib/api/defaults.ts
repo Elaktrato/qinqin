@@ -50,5 +50,8 @@ export async function pendingDefaultDecks(): Promise<PendingDeck[]> {
 }
 
 export async function defaultDeckDone(workspaceId: number, key: string): Promise<void> {
-	await api('/api/account/default-decks/done', { method: 'POST', body: { workspaceId, key } });
+	await api<void, 'POST /api/account/default-decks/done'>('/api/account/default-decks/done', {
+		method: 'POST',
+		body: { workspaceId, key }
+	});
 }

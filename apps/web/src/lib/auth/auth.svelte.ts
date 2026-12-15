@@ -309,7 +309,9 @@ export class Auth {
 		// Best effort, and sent before the token is cleared (the request carries it).
 		const token = getToken();
 		if (token !== null) {
-			this.#deps.api('/api/auth/logout', { method: 'POST', body: {} }).catch(() => undefined);
+			this.#deps
+				.api<void, 'POST /api/auth/logout'>('/api/auth/logout', { method: 'POST', body: {} })
+				.catch(() => undefined);
 		}
 		// Named before the token is cleared: the partition is marked as signed out (#424).
 		const partition = token === null ? null : ownPartition(token).catch(() => '');

@@ -102,9 +102,23 @@ func (w *walker) shapeOf(x ast.Expr, e *env) shape {
 		}
 	case *ast.Ident:
 		if obj, ok := w.info.Uses[v].(*types.Var); ok {
-			if cl, ok := w.locals[obj]; ok {
-				if s := w.litShape(cl, w.extra[obj], e); s != nil {
-					return s
+			if cls := w.locals[obj]; len(cls) == 1 || len(cls) > 1 && len(w.calls[obj]) == 0 {
+				// One literal, or several (`m := map…{}; if x { m = map…{} }`):
+				// the answer is any of them, each with the keys set later.
+				var alts []shape
+				for _, cl := range cls {
+					s := w.litShape(cl, w.extra[obj], e)
+					if s == nil {
+						alts = nil
+						break
+					}
+					alts = append(alts, s)
+				}
+				if len(alts) == 1 {
+					return alts[0]
+				}
+				if len(alts) > 1 {
+					return &unionShape{alts}
 				}
 			}
 			if cs := w.calls[obj]; len(cs) > 0 && len(w.ifaces[obj]) == len(cs) || len(cs) > 0 && w.locals[obj] == nil && len(w.ifaces[obj]) == 0 {
@@ -243,10 +257,9 @@ func mergeFields(in []litField) []litField {
 	return out
 }
 
-// addAnswer and addBody record a shape; the emitter drops the ones that
-// come out the same.
 // objectFields is the members of an object shape, or of a union of them
-// (a member not in every one optional); nil when it is not one.
+// (a member missing from one, or optional in one, is optional); nil when it
+// is not one.
 func objectFields(s shape) []litField {
 	switch v := s.(type) {
 	case *litShape:
@@ -261,19 +274,24 @@ func objectFields(s shape) []litField {
 			all = append(all, f)
 		}
 		count := map[string]int{}
+		optional := map[string]bool{}
 		var out []litField
 		for _, fs := range all {
+			seen := map[string]bool{}
 			for _, f := range fs {
-				count[f.name]++
+				if !seen[f.name] {
+					seen[f.name] = true
+					count[f.name]++
+				}
+				optional[f.name] = optional[f.name] || f.optional
 				out = append(out, f)
 			}
 		}
+		out = mergeFields(out)
 		for i := range out {
-			if count[out[i].name] < len(all) {
-				out[i].optional = true
-			}
+			out[i].optional = optional[out[i].name] || count[out[i].name] < len(all)
 		}
-		return mergeFields(out)
+		return out
 	}
 	return nil
 }
@@ -283,9 +301,10 @@ func isNil(info *types.Info, x ast.Expr) bool {
 	return ok && tv.IsNil()
 }
 
-// A pointer written as a whole answer counts as the value it points to: a
-// handler answers what it found, and a nil answer would be a bug, not a
-// shape the clients should handle.
+// addAnswer and addBody record a shape; the emitter drops the ones that
+// come out the same. A pointer written as a whole answer counts as the value
+// it points to: a handler answers what it found, and a nil answer would be a
+// bug, not a shape the clients should handle.
 func (ri *routeInfo) addAnswer(s shape) {
 	if ts, ok := s.(typeShape); ok {
 		if p, ok := types.Unalias(ts.t).(*types.Pointer); ok {

@@ -136,22 +136,31 @@ export function blankComments(src: string): string {
 }
 
 /**
- * The api<...>(...) calls of one file, `deps.api<...>(...)` included (comments and the declaration of api itself
- * left out).
+ * The api(...) calls of one file, with or without type arguments, `deps.api(...)` included (comments and the
+ * declaration of api itself left out). A call without type arguments has the answer '' and typeStart = typeEnd at
+ * the place they would go.
  */
 export function apiCalls(file: string, text: string): ApiCall[] {
 	const out: ApiCall[] = [];
 	const src = blankComments(text);
-	const re = /(?<![\w$])api</g;
+	const re = /(?<![\w$#])api\s*(?=[<(])/g;
 	for (let m = re.exec(src); m; m = re.exec(src)) {
 		if (/function\s*$/.test(src.slice(Math.max(0, m.index - 12), m.index))) continue;
-		const lt = m.index + 3;
-		const gt = closing(src, lt);
-		if (gt < 0 || src[gt + 1] !== '(') continue;
-		const close = closing(src, gt + 1);
+		let open = m.index + m[0].length;
+		let types: string[] = [];
+		let typeStart = open;
+		let typeEnd = open;
+		if (src[open] === '<') {
+			const gt = closing(src, open);
+			if (gt < 0 || src[gt + 1] !== '(') continue;
+			types = topLevel(src.slice(open + 1, gt));
+			typeStart = open + 1;
+			typeEnd = gt;
+			open = gt + 1;
+		}
+		const close = closing(src, open);
 		if (close < 0) continue;
-		const types = topLevel(src.slice(lt + 1, gt));
-		const args = topLevel(src.slice(gt + 2, close));
+		const args = topLevel(src.slice(open + 1, close));
 		const route = types[1] ? (/^'([^']+)'$/.exec(types[1])?.[1] ?? types[1]) : null;
 		out.push({
 			file,
@@ -160,8 +169,8 @@ export function apiCalls(file: string, text: string): ApiCall[] {
 			route,
 			path: args[0] === undefined ? null : literalPath(args[0]),
 			method: methodOf(args[1]),
-			typeStart: lt + 1,
-			typeEnd: gt
+			typeStart,
+			typeEnd
 		});
 	}
 	return out;
@@ -180,12 +189,13 @@ export function patternKey(route: string): string {
 }
 
 /**
- * The routes a call's method and path match: the path as a pattern, or with a trailing `{}` that is the query
- * (`/api/shared-decks${qs}`) taken off.
+ * The routes a call's method and path match: the path as a pattern, or cut where a `{}` that is not a whole segment
+ * starts the query (`/api/shared-decks${qs}`).
  */
 export function matchingRoutes(routes: string[], method: string, path: string): string[] {
 	const want = new Set([patternKey(`${method} ${path}`)]);
-	// `/api/x${qs}` ends in the query; `/api/x/${id}` in a path segment.
-	if (path.endsWith('{}') && !path.endsWith('/{}')) want.add(patternKey(`${method} ${path.slice(0, -2)}`));
+	// `/api/x${qs}` or `/api/x${q}&a=${b}`: a `${...}` that is not a whole segment starts the query.
+	const query = /[^/]\{\}/.exec(path);
+	if (query) want.add(patternKey(`${method} ${path.slice(0, query.index + 1)}`));
 	return routes.filter((r) => want.has(patternKey(r)));
 }

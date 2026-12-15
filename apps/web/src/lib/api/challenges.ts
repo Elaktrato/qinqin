@@ -182,17 +182,20 @@ export async function setMembersCreate(groupId: number, membersCreate: boolean):
 }
 
 export function deleteChallenge(id: number): Promise<void> {
-	return api(`/api/challenges/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/challenges/{id}'>(`/api/challenges/${id}`, { method: 'DELETE' });
 }
 
 export function joinChallenge(id: number, target: TargetInput): Promise<void> {
-	return api(`/api/challenges/${id}/me`, { method: 'PUT', body: target });
+	return api<void, 'PUT /api/challenges/{id}/me'>(`/api/challenges/${id}/me`, { method: 'PUT', body: target });
 }
 
 export function leaveChallenge(id: number): Promise<void> {
-	return api(`/api/challenges/${id}/me`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/challenges/{id}/me'>(`/api/challenges/${id}/me`, { method: 'DELETE' });
 }
 
 export function seeChallengeNotice(id: number, notice: ChallengeNotice): Promise<void> {
-	return api(`/api/challenges/${id}/seen`, { method: 'POST', body: { notice } });
+	return api<void, 'POST /api/challenges/{id}/seen'>(`/api/challenges/${id}/seen`, {
+		method: 'POST',
+		body: { notice }
+	});
 }

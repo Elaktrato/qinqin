@@ -39,7 +39,9 @@ export async function photoObjectUrl(photoId: string): Promise<string> {
 /** Deletes a pending photo; one that is already gone counts as done. */
 export async function deletePhoto(photoId: string): Promise<void> {
 	try {
-		await api(`/api/journal/photos/${encodeURIComponent(photoId)}`, { method: 'DELETE' });
+		await api<void, 'DELETE /api/journal/photos/{id}'>(`/api/journal/photos/${encodeURIComponent(photoId)}`, {
+			method: 'DELETE'
+		});
 	} catch (err) {
 		if (err instanceof ApiError && err.status === 404) return;
 		throw err;
@@ -47,7 +49,10 @@ export async function deletePhoto(photoId: string): Promise<void> {
 }
 
 export async function keepPhotoAlive(photoId: string): Promise<void> {
-	await api(`/api/journal/photos/${encodeURIComponent(photoId)}/keepalive`, { method: 'PUT' });
+	await api<void, 'PUT /api/journal/photos/{id}/keepalive'>(
+		`/api/journal/photos/${encodeURIComponent(photoId)}/keepalive`,
+		{ method: 'PUT' }
+	);
 }
 
 export function transcribe(
@@ -56,5 +61,8 @@ export function transcribe(
 	engine: 'ai' | 'offline',
 	layout?: 'vertical'
 ): Promise<{ text: string; engine: string; unreadable: boolean }> {
-	return api('/api/journal/transcribe', { body: { workspaceId, photoId, engine, ...(layout ? { layout } : {}) } });
+	return api<{ text: string; engine: string; unreadable: boolean }, 'POST /api/journal/transcribe'>(
+		'/api/journal/transcribe',
+		{ body: { workspaceId, photoId, engine, ...(layout ? { layout } : {}) } }
+	);
 }
