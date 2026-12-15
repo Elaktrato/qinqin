@@ -20,6 +20,7 @@ import (
 	"slices"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/events"
 	"qinqin/internal/keyed"
 	"qinqin/internal/model"
@@ -35,7 +36,7 @@ var (
 	ErrInvalid = errors.New("sync: invalid")
 	// ErrStoredUnreadable reports a push item whose stored row this server
 	// cannot read back (study.ErrUnreadableStored): the push is refused
-	// whole, before anything applies, and the stored row is kept as it is.
+	// whole, nothing of it applies, and the stored row is kept as it is.
 	ErrStoredUnreadable = errors.New("sync: stored row unreadable")
 )
 
@@ -160,7 +161,9 @@ type typedItem struct {
 
 // Push applies body for userID. It validates the whole body first —
 // event ids and timestamps, workspace ownership, typed rows — and applies
-// nothing if any item fails (ErrInvalid or ErrNotFound).
+// nothing if any item fails (ErrInvalid or ErrNotFound). It then applies
+// the push in one transaction (#587): an error while applying, such as a
+// stored row it cannot read (ErrStoredUnreadable), applies nothing.
 //
 // Events append idempotently through events.Append. A keyed row applies
 // under last write wins (keyed.Apply): accepted when the server's row is
@@ -234,21 +237,18 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 	if err := attachConditions(body.BaseVersions, typed); err != nil {
 		return PushResult{}, err
 	}
-	// A typed item whose stored row this server cannot read back would
-	// replace data it does not understand: the push is refused whole, before
-	// anything applies, like a malformed item.
-	for _, it := range typed {
-		if _, _, err := study.Load(ctx, sqlDB, userID, it.row.M().WorkspaceID, it.row.Family(), it.row.Identity()); err != nil {
-			if errors.Is(err, study.ErrUnreadableStored) {
-				return PushResult{}, fmt.Errorf("%w: %s %q", ErrStoredUnreadable, it.row.Family(), it.row.Identity())
-			}
-			return PushResult{}, fmt.Errorf("sync push: %w", err)
-		}
+	// The push applies in one transaction (#587): all of it or, on any
+	// error, none of it. A typed item whose stored row this server cannot
+	// read back would replace data it does not understand: the push is
+	// refused whole, like a malformed item.
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
+	if err != nil {
+		return PushResult{}, fmt.Errorf("sync push: %w", err)
 	}
-
+	defer tx.Rollback()
 	res := PushResult{Skipped: []SkippedRow{}}
 	if len(evts) > 0 {
-		accepted, dups, err := events.Append(ctx, sqlDB, evts)
+		accepted, dups, err := events.AppendIn(ctx, tx, evts)
 		if err != nil {
 			return PushResult{}, fmt.Errorf("sync push: %w", err)
 		}
@@ -259,9 +259,9 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 			res.DataRefused++
 			continue
 		}
-		applied, err := keyed.Apply(ctx, sqlDB, userID, row)
+		applied, err := keyed.Apply(ctx, tx, userID, row)
 		if err != nil {
-			return res, fmt.Errorf("sync push: %w", err)
+			return PushResult{}, fmt.Errorf("sync push: %w", err)
 		}
 		if applied {
 			res.DataAccepted++
@@ -271,9 +271,12 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 		}
 	}
 	for _, it := range typed {
-		outcome, err := study.ApplyChecked(ctx, sqlDB, userID, it.row, it.edited, it.deleted, it.cond)
+		outcome, err := study.ApplyChecked(ctx, tx, userID, it.row, it.edited, it.deleted, it.cond)
+		if errors.Is(err, study.ErrUnreadableStored) {
+			return PushResult{}, fmt.Errorf("%w: %s %q", ErrStoredUnreadable, it.row.Family(), it.row.Identity())
+		}
 		if err != nil {
-			return res, fmt.Errorf("sync push: %w", err)
+			return PushResult{}, fmt.Errorf("sync push: %w", err)
 		}
 		if outcome == study.Skipped {
 			res.DataSkipped++
@@ -281,6 +284,9 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 		} else {
 			res.DataAccepted++ // applied, or equal content that needed no write
 		}
+	}
+	if err := tx.Commit(); err != nil {
+		return PushResult{}, fmt.Errorf("sync push: %w", err)
 	}
 	return res, nil
 }

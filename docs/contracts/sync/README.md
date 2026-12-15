@@ -180,6 +180,10 @@ travel as typed collections only (`study/README.md`). Keyed rows and typed rows 
 time (`docs/contracts/study/README.md`); a typed row equal to the stored one
 counts `dataAccepted` without a write.
 
+The push applies in one transaction (#587): an error while applying it (a 409 `study_row_unreadable`, or a 500)
+applies nothing, so a client that sends the same push again never finds half of it applied. Clients need no change:
+they already keep a push queued until it succeeds.
+
 ### Version-checked push (`push-versions.json`, contract 159, #455)
 
 Last write wins compares edit times to the second, so a write another device makes between a client's pull and its

@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 )
 
@@ -36,7 +37,7 @@ func scopeArgs(query string, args []any, workspace *int64) (string, []any) {
 // write is version 1. modifiedAt is when the edit happened (the clock last
 // write wins compares); nil or the zero time means now. It answers the row
 // this very statement wrote.
-func Put(ctx context.Context, sqlDB *sql.DB, userID int64, workspace *int64, key string, data json.RawMessage, modifiedAt *time.Time) (*model.KeyedRow, error) {
+func Put(ctx context.Context, sqlDB dbx.Execer, userID int64, workspace *int64, key string, data json.RawMessage, modifiedAt *time.Time) (*model.KeyedRow, error) {
 	if err := Check(key, workspace); err != nil {
 		return nil, err
 	}
@@ -133,7 +134,7 @@ func Each(ctx context.Context, sqlDB *sql.DB, userID int64, since time.Time, liv
 // Delete tombstones the live row of one key, stamping updated_at so a pull
 // since before sees the deletion; modifiedAt is when it happened (zero =
 // now). A missing or already deleted row is ErrNotFound.
-func Delete(ctx context.Context, sqlDB *sql.DB, userID int64, workspace *int64, key string, modifiedAt time.Time) error {
+func Delete(ctx context.Context, sqlDB dbx.Execer, userID int64, workspace *int64, key string, modifiedAt time.Time) error {
 	stamp := now()
 	modified := stamp
 	if !modifiedAt.IsZero() {
@@ -171,7 +172,7 @@ func EditTime(row model.KeyedRow) time.Time {
 // stored edit time (modified_at), at second precision: a same-second write
 // wins. A deletion of an absent or deleted row changes nothing. The caller
 // checks the key (Check) first.
-func Apply(ctx context.Context, sqlDB *sql.DB, userID int64, row model.KeyedRow) (bool, error) {
+func Apply(ctx context.Context, sqlDB dbx.Execer, userID int64, row model.KeyedRow) (bool, error) {
 	edited := EditTime(row)
 	if n := time.Now().UTC(); edited.After(n) {
 		edited = n

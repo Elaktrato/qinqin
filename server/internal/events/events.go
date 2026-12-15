@@ -13,6 +13,7 @@ import (
 	"io"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 
 	"github.com/oklog/ulid/v2"
@@ -40,7 +41,18 @@ func Append(ctx context.Context, sqlDB *sql.DB, evts []model.StudyEvent) (accept
 		return 0, 0, fmt.Errorf("append study events: %w", err)
 	}
 	defer tx.Rollback()
+	if accepted, duplicates, err = AppendIn(ctx, tx, evts); err != nil {
+		return 0, 0, err
+	}
+	if err := tx.Commit(); err != nil {
+		return 0, 0, fmt.Errorf("append study events: %w", err)
+	}
+	return accepted, duplicates, nil
+}
 
+// AppendIn is Append inside the caller's transaction q, which commits or
+// rolls back the events with the rest of its writes.
+func AppendIn(ctx context.Context, tx dbx.Execer, evts []model.StudyEvent) (accepted, duplicates int, err error) {
 	stamp := now()
 	for _, ev := range evts {
 		// ON CONFLICT (id) DO NOTHING turns a retried id into a no-op
@@ -69,9 +81,6 @@ func Append(ctx context.Context, sqlDB *sql.DB, evts []model.StudyEvent) (accept
 			}
 		}
 		accepted++
-	}
-	if err := tx.Commit(); err != nil {
-		return 0, 0, fmt.Errorf("append study events: %w", err)
 	}
 	return accepted, duplicates, nil
 }

@@ -278,3 +278,34 @@ func TestPushStoresEveryCardKind(t *testing.T) {
 		t.Fatalf("pull = %d cards, %v", len(d.Cards), err)
 	}
 }
+
+// A push that fails while applying, after its events and keyed rows went
+// in, applies nothing: the push is one transaction (#587).
+func TestPushFailingWhileApplyingAppliesNothing(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	alice := newUser(t, sqlDB, "alice")
+	ws := newWorkspace(t, sqlDB, alice)
+	now := time.Now().UTC()
+	if _, err := sqlDB.Exec(`CREATE TRIGGER boom BEFORE INSERT ON study_decks WHEN NEW.id = 'boom'
+		BEGIN SELECT RAISE(ABORT, 'boom'); END`); err != nil {
+		t.Fatal(err)
+	}
+	body := typedBody("decks", typedItem("decks", ws, "ok", now), typedItem("decks", ws, "boom", now))
+	body.Events = []model.StudyEvent{eventItem("01J00000000000000000000001", ws)}
+	body.Rows = []model.KeyedRow{{Key: "home-layout", Data: json.RawMessage(`{"a":1}`), UpdatedAt: now}}
+	if _, err := chinsync.Push(ctx, sqlDB, alice, body); err == nil || !strings.Contains(err.Error(), "boom") {
+		t.Fatalf("push err = %v, want the trigger's", err)
+	}
+	var n int
+	sqlDB.QueryRow(`SELECT (SELECT COUNT(*) FROM study_events) + (SELECT COUNT(*) FROM keyed_rows) + (SELECT COUNT(*) FROM study_decks)`).Scan(&n)
+	if n != 0 {
+		t.Errorf("%d rows stored by a failed push, want none", n)
+	}
+	// Without the failing item the same push applies whole.
+	body.Decks = body.Decks[:1]
+	res, err := chinsync.Push(ctx, sqlDB, alice, body)
+	if err != nil || res.EventsAccepted != 1 || res.DataAccepted != 2 {
+		t.Fatalf("push = %+v, %v", res, err)
+	}
+}
