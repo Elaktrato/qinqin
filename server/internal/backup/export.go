@@ -158,14 +158,14 @@ func (r *refSet) noteCardID(id string) {
 }
 
 // WriteUser streams the user's personal data as a format-v1 zip into w.
-// It reads from ONE read transaction (a WAL snapshot: events and cards
-// agree), row by row, so memory is O(references), not O(events). A slow
-// client holds the snapshot, and with it the WAL checkpoint, for the
-// download's duration. Tables whose registry decision is not ExportRows
+// It reads from ONE read-only transaction (a WAL snapshot: events and cards
+// agree; no write lock), row by row, so memory is O(references), not
+// O(events). A slow client holds the snapshot, and with it the WAL
+// checkpoint, for the download's duration. Tables whose registry decision is not ExportRows
 // are never read.
 func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w io.Writer, meta Meta) (Manifest, error) {
 	var man Manifest
-	tx, err := db.BeginTx(ctx, nil)
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 	if err != nil {
 		return man, fmt.Errorf("backup: begin: %w", err)
 	}

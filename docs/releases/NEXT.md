@@ -199,6 +199,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
   commands to restore a server backup into the compose volume and to decrypt an off-site backup
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+- **Sign-ins and account changes no longer fail while the server is busy writing.** A sign-in, password change, invite or other
+  account change that ran while another request, a sync or a background job wrote to the database could fail with
+  "Internal error."; such changes now wait their turn. Parallel requests also reuse their database connections
+  instead of opening new ones, which makes busy moments a little faster.
 
 ## Dependencies
 
