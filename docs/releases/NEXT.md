@@ -300,8 +300,8 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     AI endpoint, switching natural voices on or off, and a group admin removing a shared book or adding or removing a
     group dictionary are now in the audit log (#583). A test keeps every new admin route in it, or says why not.
   - *Host update agent:* with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) installed on the
-    host, the agent checks the signature of the image it pulls before it changes anything (a release tag must be signed
-    by qinqin's release workflow at that tag, `latest` by its run on `main`), refuses one that fails, and starts the
-    digest it checked (#582). `VERIFY_SIGNATURE=require` in `/etc/qinqin-update.conf` refuses updates without cosign.
+    host, the agent checks the image's signature in the registry before it changes anything (a release tag must be
+    signed by qinqin's release workflow at that tag, `latest` by a run on `main`), refuses one that fails, and pulls and
+    starts the digest it checked (#582). `VERIFY_SIGNATURE=require` in `/etc/qinqin-update.conf` refuses updates without cosign.
     **Upgrading:** copy the new `qinqin-update.sh` to `/usr/local/sbin/`; with cosign installed the agent no longer
     goes back to a release before v0.11.0, which was not signed.

@@ -284,9 +284,10 @@ Decisions the project made on purpose. A change to one of them is a change to th
   that machine's keystore is the owner's risk to manage.
 - **Add-on checksums are not signatures.** `SHA256SUMS` sits in the same release as the zips it describes.
 - **Updates by tag are verified only by the host agent with cosign.** The host agent checks the cosign signature of the
-  image it pulls (the release workflow at that tag, or main for `latest`) when cosign is installed on the host, and
-  starts the verified digest; without cosign it updates unverified unless `VERIFY_SIGNATURE=require`. Portainer and
-  Watchtower redeploy the tag without a check. The hardening guide shows how to verify an image by hand.
+  image it updates to (the release workflow at that tag, or main for `latest`) when cosign is installed on the host,
+  then pulls and starts the verified digest; without cosign it updates unverified unless `VERIFY_SIGNATURE=require`.
+  `latest` accepts any signed build of `main`, so a moved `latest` can go back to an older one. Portainer, Watchtower
+  and a `docker compose pull` by hand take the tag without a check. The hardening guide shows how to verify an image by hand.
 - **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
   sealed secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
 - **A user-installed CA on Android.** The shell trusts CAs the person installed, so a server with a home-lab CA can be

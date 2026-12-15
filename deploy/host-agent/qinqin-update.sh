@@ -90,9 +90,9 @@ image="$IMAGE_REPO:$tag"
 # The signature check (#582). The release workflow signs every image it
 # publishes, keyless, by digest: a release tag from that tag's own run, latest
 # from main's. So the signer the agent asks for is the one that must have
-# built this tag, which also refuses an older signed image moved onto a newer
-# tag. auto checks when cosign is installed, require refuses an update without
-# it, off never checks.
+# built this tag; for a release tag that also refuses an older signed image
+# moved onto it (latest accepts any build of main). auto checks when cosign is
+# installed, require refuses an update without it, off never checks.
 case "$VERIFY_SIGNATURE" in
 auto)
 	if command -v "$COSIGN" >/dev/null 2>&1; then verify=yes; else verify=no; fi
@@ -116,53 +116,62 @@ else
 	signer="$SIGNER_WORKFLOW@refs/tags/$tag"
 fi
 
-status running "pulling $image"
-
-# The image the tag names on this host before the pull, so that a refused
-# update leaves the tag where it was: a later compose up (or a restart that
-# recreates the container) must not start the image that failed the check.
-old_id=$("$DOCKER" image inspect --format '{{.Id}}' "$image" 2>/dev/null || true)
-put_back() {
-	if [ -n "$old_id" ]; then
-		"$DOCKER" tag "$old_id" "$image" >/dev/null 2>&1 || true
-	else
-		"$DOCKER" image rm "$image" >/dev/null 2>&1 || true
-	fi
-}
-
-# Pulled by name, not through compose, so .env changes only after the check.
-if ! "$DOCKER" pull "$image"; then
-	status failed "docker pull failed"
-	exit 1
+# cosign keeps Sigstore's trust root under $HOME, which a systemd service
+# without User= does not set.
+if [ -z "${HOME:-}" ]; then
+	HOME=$STATE_DIR
+	export HOME
 fi
 
 note=""
 if [ "$verify" = yes ]; then
-	digest=$("$DOCKER" image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$image" 2>/dev/null |
-		grep -Ex "$(printf '%s' "$IMAGE_REPO" | sed 's/[.]/\\./g')@sha256:[0-9a-f]{64}" | head -n 1 || true)
-	if [ -z "$digest" ]; then
-		put_back
-		status failed "the pulled image has no digest from $IMAGE_REPO; nothing was changed"
+	# cosign 2 cannot read the signatures cosign 3 makes; say so instead of
+	# reporting every release as unverifiable.
+	if "$COSIGN" version 2>&1 | grep -Eq 'GitVersion:[[:space:]]*v?[0-2]\.'; then
+		status failed "cosign 3 or newer is needed to verify the image"
 		exit 1
 	fi
-	status running "verifying the signature of $digest"
-	if ! "$COSIGN" verify "$digest" --certificate-identity "$signer" \
-		--certificate-oidc-issuer "$SIGNER_ISSUER" >/dev/null; then
-		put_back
-		status failed "the signature of $image did not verify; nothing was changed"
+	# Verified first, pulled after: cosign resolves the tag in the registry
+	# and checks the signature of that digest; the agent then pulls that
+	# digest, never the tag, so nothing on this host changes before the check
+	# and a tag moved in the registry meanwhile is not followed.
+	status running "verifying the signature of $image"
+	if ! out=$("$COSIGN" verify "$image" --certificate-identity "$signer" \
+		--certificate-oidc-issuer "$SIGNER_ISSUER"); then
+		status failed "the signature of $image could not be verified (see journalctl -u qinqin-update); nothing was changed"
 		exit 1
 	fi
-	# What starts is what was checked: the tag is set to the verified digest
-	# right before compose, which does not pull an image it already has.
-	if ! "$DOCKER" tag "$digest" "$image"; then
+	digests=$(printf '%s' "$out" | grep -o '"docker-manifest-digest"[[:space:]]*:[[:space:]]*"sha256:[0-9a-f]\{64\}"' |
+		grep -o 'sha256:[0-9a-f]*' | sort -u)
+	if [ -z "$digests" ] || [ "$(printf '%s\n' "$digests" | wc -l)" -ne 1 ]; then
+		status failed "cosign named no single verified digest for $image; nothing was changed"
+		exit 1
+	fi
+	pinned="$IMAGE_REPO@$digests"
+	status running "pulling $pinned"
+	if ! "$DOCKER" pull "$pinned"; then
+		status failed "docker pull failed"
+		exit 1
+	fi
+	# The tag on this host now names the verified image; compose starts it
+	# (it does not pull an image it has, and the compose file sets no
+	# pull_policy). A later manual pull of the tag is not checked.
+	if ! "$DOCKER" tag "$pinned" "$image"; then
 		status failed "docker tag failed"
 		exit 1
 	fi
-	note=", signature verified"
-elif [ "$VERIFY_SIGNATURE" = auto ]; then
-	note=", signature not checked: cosign is not installed"
+	note=", signature verified ($digests)"
 else
-	note=", signature not checked: VERIFY_SIGNATURE=off"
+	status running "pulling $image"
+	if ! "$DOCKER" pull "$image"; then
+		status failed "docker pull failed"
+		exit 1
+	fi
+	if [ "$VERIFY_SIGNATURE" = auto ]; then
+		note=", signature not checked: cosign is not installed"
+	else
+		note=", signature not checked: VERIFY_SIGNATURE=off"
+	fi
 fi
 
 env_file="$COMPOSE_DIR/.env"

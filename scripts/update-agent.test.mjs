@@ -14,11 +14,12 @@ const nonce = '0123456789abcdef0123456789abcdef';
 
 const digest = 'sha256:' + 'ab'.repeat(32);
 const repo = 'ghcr.io/elaktrato/qinqin';
+const signed = (...ds) => JSON.stringify(ds.map((d) => ({ critical: { identity: { 'docker-reference': repo }, image: { 'docker-manifest-digest': d }, type: 'cosign container image signature' }, optional: null })));
 
-// A fake docker that logs its calls; `image inspect` answers from files the
-// test writes (the tag's image ID before the pull, the pulled image's repo
-// digests). A fake cosign logs its calls and exits with cosignExit.
-function setup({ dockerFails = '', cosign = 'absent', cosignExit = 0, verify = '', digests = `${repo}@${digest}`, oldId = '' } = {}) {
+// A fake docker that logs its calls and fails the ones that contain
+// dockerFails. A fake cosign logs its verify calls, prints verifyOut and
+// exits with cosignExit; `cosign version` prints cosignVersion.
+function setup({ dockerFails = '', cosign = 'absent', cosignExit = 0, cosignVersion = 'v3.0.2', verifyOut = signed(digest), verify = '' } = {}) {
 	const dir = mkdtempSync(join(tmpdir(), '155-agent-'));
 	const compose = join(dir, 'compose');
 	const updates = join(dir, 'updates');
@@ -28,28 +29,26 @@ function setup({ dockerFails = '', cosign = 'absent', cosignExit = 0, verify = '
 	writeFileSync(join(compose, '.env'), 'QINQIN_PORT=8080\nQINQIN_IMAGE=ghcr.io/elaktrato/qinqin:v0.9.0\n');
 	const log = join(dir, 'docker.log');
 	const docker = join(dir, 'docker');
-	writeFileSync(join(dir, 'digests'), digests ? digests + '\n' : '');
-	if (oldId) writeFileSync(join(dir, 'old-id'), oldId + '\n');
 	writeFileSync(
 		docker,
-		`#!/bin/sh
-echo "$*" >> "${log}"
-if [ "$1 $2" = "image inspect" ]; then
-	case "$*" in
-	*RepoDigests*) cat "${join(dir, 'digests')}" ;;
-	*) [ -f "${join(dir, 'old-id')}" ] || exit 1; cat "${join(dir, 'old-id')}" ;;
-	esac
-	exit 0
-fi
-case "$*" in *"${dockerFails}"*) [ -n "${dockerFails}" ] && exit 1 ;; esac
-exit 0
-`
+		`#!/bin/sh\necho "$*" >> "${log}"\ncase "$*" in *"${dockerFails}"*) [ -n "${dockerFails}" ] && exit 1 ;; esac\nexit 0\n`
 	);
 	chmodSync(docker, 0o755);
 	const cosignLog = join(dir, 'cosign.log');
 	const cosignBin = join(dir, 'cosign');
+	const homeLog = join(dir, 'cosign.home');
 	if (cosign === 'present') {
-		writeFileSync(cosignBin, `#!/bin/sh\necho "$*" >> "${cosignLog}"\nexit ${cosignExit}\n`);
+		writeFileSync(join(dir, 'verify.out'), verifyOut);
+		writeFileSync(
+			cosignBin,
+			`#!/bin/sh
+if [ "$1" = version ]; then printf 'GitVersion:    %s\\n' "${cosignVersion}"; exit 0; fi
+echo "$*" >> "${cosignLog}"
+printf '%s' "$HOME" > "${homeLog}"
+cat "${join(dir, 'verify.out')}"
+exit ${cosignExit}
+`
+		);
 		chmodSync(cosignBin, 0o755);
 	}
 	const conf = join(dir, 'agent.conf');
@@ -63,12 +62,10 @@ exit 0
 	const status = () => JSON.parse(readFileSync(join(updates, 'status.json'), 'utf8'));
 	const calls = () => (existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : []);
 	const cosignCalls = () => (existsSync(cosignLog) ? readFileSync(cosignLog, 'utf8').trim().split('\n') : []);
+	const cosignHome = () => readFileSync(homeLog, 'utf8');
 	const env = () => readFileSync(join(compose, '.env'), 'utf8');
-	return { request, run, status, calls, cosignCalls, env, updates };
+	return { request, run, status, calls, cosignCalls, cosignHome, env, updates, state };
 }
-
-// The docker calls that change something (image inspect only reads).
-const changes = (calls) => calls.filter((c) => !c.startsWith('image inspect'));
 
 const good = { version: 1, id: 4, nonce, tag: 'v0.10.0', requestedAt: '2026-12-01T10:00:00Z' };
 
@@ -85,7 +82,7 @@ test('a request pins the tag, pulls and recreates the service, and reports done'
 	a.request(good);
 	const r = a.run();
 	assert.equal(r.status, 0, r.stderr);
-	assert.deepEqual(changes(a.calls()), ['pull ghcr.io/elaktrato/qinqin:v0.10.0', 'compose up -d qinqin']);
+	assert.deepEqual(a.calls(), ['pull ghcr.io/elaktrato/qinqin:v0.10.0', 'compose up -d qinqin']);
 	assert.match(a.env(), /^QINQIN_IMAGE=ghcr\.io\/elaktrato\/qinqin:v0\.10\.0$/m);
 	assert.match(a.env(), /^QINQIN_PORT=8080$/m);
 	const st = a.status();
@@ -104,7 +101,7 @@ test('the same nonce is refused the second time', () => {
 	const r = a.run();
 	assert.notEqual(r.status, 0);
 	assert.equal(a.status().state, 'failed');
-	assert.equal(changes(a.calls()).length, 2, 'docker ran again');
+	assert.equal(a.calls().length, 2, 'docker ran again');
 });
 
 test('the request cannot choose the repository or smuggle a command', () => {
@@ -146,7 +143,7 @@ test('a failing pull is reported', () => {
 	const st = a.status();
 	assert.equal(st.state, 'failed');
 	assert.match(st.message, /pull failed/);
-	assert.deepEqual(changes(a.calls()), ['pull ghcr.io/elaktrato/qinqin:v0.10.0']);
+	assert.deepEqual(a.calls(), ['pull ghcr.io/elaktrato/qinqin:v0.10.0']);
 	assert.match(a.env(), /QINQIN_IMAGE=ghcr\.io\/elaktrato\/qinqin:v0\.9\.0/, 'the compose file changed before the pull');
 });
 
@@ -214,58 +211,79 @@ test('the agent leaves no file of its own with a predictable name in the shared 
 	assert.deepEqual(readdirSync(a.updates).sort(), ['status.json']);
 });
 
-// #582: the agent checks the image's cosign signature before it recreates the
-// container.
-test('with cosign installed, the pulled digest is verified against the release workflow of its tag, then pinned', () => {
+// #582: the agent checks the image's cosign signature before it changes
+// anything, then pulls the digest it checked.
+const fixedOld = /QINQIN_IMAGE=ghcr\.io\/elaktrato\/qinqin:v0\.9\.0/;
+
+test('with cosign installed, the tag is verified against the release workflow of that tag, then its digest is pulled and tagged', () => {
 	const a = setup({ cosign: 'present' });
 	a.request(good);
 	const r = a.run();
 	assert.equal(r.status, 0, r.stderr);
 	assert.deepEqual(a.cosignCalls(), [
-		`verify ${repo}@${digest} --certificate-identity https://github.com/Elaktrato/qinqin/.github/workflows/build.yml@refs/tags/v0.10.0 --certificate-oidc-issuer https://token.actions.githubusercontent.com`
+		`verify ${repo}:v0.10.0 --certificate-identity https://github.com/Elaktrato/qinqin/.github/workflows/build.yml@refs/tags/v0.10.0 --certificate-oidc-issuer https://token.actions.githubusercontent.com`
 	]);
-	assert.deepEqual(changes(a.calls()), [`pull ${repo}:v0.10.0`, `tag ${repo}@${digest} ${repo}:v0.10.0`, 'compose up -d qinqin']);
+	assert.deepEqual(a.calls(), [`pull ${repo}@${digest}`, `tag ${repo}@${digest} ${repo}:v0.10.0`, 'compose up -d qinqin']);
 	assert.equal(a.status().state, 'done');
-	assert.match(a.status().message, /signature verified/);
+	assert.match(a.status().message, /signature verified \(sha256:ab/);
 	assert.match(a.env(), /^QINQIN_IMAGE=ghcr\.io\/elaktrato\/qinqin:v0\.10\.0$/m);
+});
+
+test('cosign gets a HOME under systemd, which sets none', () => {
+	const a = setup({ cosign: 'present' });
+	a.request(good);
+	assert.equal(a.run().status, 0);
+	assert.equal(a.cosignHome(), a.state);
 });
 
 test('latest must be signed by a run on main', () => {
 	const a = setup({ cosign: 'present' });
 	a.request({ ...good, tag: 'latest' });
 	assert.equal(a.run().status, 0);
-	assert.match(a.cosignCalls()[0], /--certificate-identity https:\/\/github\.com\/Elaktrato\/qinqin\/\.github\/workflows\/build\.yml@refs\/heads\/main /);
+	assert.match(a.cosignCalls()[0], /^verify ghcr\.io\/elaktrato\/qinqin:latest --certificate-identity https:\/\/github\.com\/Elaktrato\/qinqin\/\.github\/workflows\/build\.yml@refs\/heads\/main /);
 });
 
-test('a signature that does not verify refuses the update and puts the tag back', () => {
-	const a = setup({ cosign: 'present', cosignExit: 1, oldId: 'sha256:' + '11'.repeat(32) });
-	a.request({ ...good, tag: 'latest' });
-	writeFileSync(join(dirname(a.updates), 'compose', '.env'), 'QINQIN_IMAGE=ghcr.io/elaktrato/qinqin:latest\n');
+test('a signature that does not verify refuses the update before docker runs', () => {
+	const a = setup({ cosign: 'present', cosignExit: 1, verifyOut: '' });
+	a.request(good);
 	assert.notEqual(a.run().status, 0);
 	const st = a.status();
 	assert.equal(st.state, 'failed');
-	assert.match(st.message, /did not verify/);
-	assert.deepEqual(changes(a.calls()), [`pull ${repo}:latest`, `tag sha256:${'11'.repeat(32)} ${repo}:latest`]);
-	assert.equal(a.env(), 'QINQIN_IMAGE=ghcr.io/elaktrato/qinqin:latest\n');
+	assert.match(st.message, /could not be verified/);
+	assert.deepEqual(a.calls(), []);
+	assert.match(a.env(), fixedOld);
 });
 
-test('a refused image that was new to the host is untagged, and the compose file is unchanged', () => {
-	const a = setup({ cosign: 'present', cosignExit: 1 });
+test('cosign output without exactly one digest is refused', () => {
+	for (const verifyOut of ['', '[]', signed('sha256:short'), signed(digest, 'sha256:' + 'cd'.repeat(32))]) {
+		const a = setup({ cosign: 'present', verifyOut });
+		a.request(good);
+		assert.notEqual(a.run().status, 0, verifyOut);
+		assert.match(a.status().message, /no single verified digest/, verifyOut);
+		assert.deepEqual(a.calls(), [], verifyOut);
+	}
+	const a = setup({ cosign: 'present', verifyOut: signed(digest, digest) });
+	a.request(good);
+	assert.equal(a.run().status, 0, 'two signatures on one digest');
+});
+
+test('cosign older than version 3 is refused with its own message', () => {
+	const a = setup({ cosign: 'present', cosignVersion: 'v2.4.1' });
 	a.request(good);
 	assert.notEqual(a.run().status, 0);
-	assert.deepEqual(changes(a.calls()), [`pull ${repo}:v0.10.0`, `image rm ${repo}:v0.10.0`]);
-	assert.match(a.env(), /QINQIN_IMAGE=ghcr\.io\/elaktrato\/qinqin:v0\.9\.0/);
+	assert.match(a.status().message, /cosign 3 or newer/);
+	assert.deepEqual(a.cosignCalls(), []);
+	assert.deepEqual(a.calls(), []);
 });
 
-test('a pulled image with no digest from the configured repository is refused', () => {
-	for (const digests of ['', `evil.example.org/qinqin@${digest}`, `ghcrxio/elaktrato/qinqin@${digest}`, `${repo}@sha256:short`]) {
-		const a = setup({ cosign: 'present', digests });
+test('a failing pull or tag of the verified digest leaves the compose file alone', () => {
+	for (const dockerFails of ['pull', 'tag']) {
+		const a = setup({ cosign: 'present', dockerFails });
 		a.request(good);
-		assert.notEqual(a.run().status, 0, digests);
-		assert.equal(a.status().state, 'failed', digests);
-		assert.match(a.status().message, /no digest/, digests);
-		assert.deepEqual(a.cosignCalls(), [], digests);
-		assert.ok(!changes(a.calls()).includes('compose up -d qinqin'), digests);
+		assert.notEqual(a.run().status, 0, dockerFails);
+		assert.equal(a.status().state, 'failed', dockerFails);
+		assert.ok(!a.calls().includes('compose up -d qinqin'), dockerFails);
+		assert.match(a.env(), fixedOld, dockerFails);
 	}
 });
 
@@ -277,11 +295,12 @@ test('VERIFY_SIGNATURE=require refuses an update without cosign before pulling',
 	assert.deepEqual(a.calls(), []);
 });
 
-test('VERIFY_SIGNATURE=off never runs cosign, and says so', () => {
+test('VERIFY_SIGNATURE=off never runs cosign, pulls the tag, and says so', () => {
 	const a = setup({ verify: 'off', cosign: 'present', cosignExit: 1 });
 	a.request(good);
 	assert.equal(a.run().status, 0);
 	assert.deepEqual(a.cosignCalls(), []);
+	assert.deepEqual(a.calls(), [`pull ${repo}:v0.10.0`, 'compose up -d qinqin']);
 	assert.match(a.status().message, /signature not checked: VERIFY_SIGNATURE=off/);
 });
 

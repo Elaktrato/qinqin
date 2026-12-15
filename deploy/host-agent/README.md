@@ -35,6 +35,6 @@ into `STATE_DIR` (root-only, outside the share) before reading it, refuses anyth
 shared directory.
 
 Install [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (version 3 or newer) on the host and the
-agent checks the signature of every image it pulls before it changes anything, and starts the image by the verified
-digest; set `VERIFY_SIGNATURE=require` in the configuration to refuse updates on a host without cosign. Details:
+agent checks the signature of the requested image in the registry before it changes anything, then pulls and starts
+the digest it checked; set `VERIFY_SIGNATURE=require` in the configuration to refuse updates on a host without cosign. Details:
 [The signature check](../../docs/wiki/Admin-updates.md#the-host-agent).
