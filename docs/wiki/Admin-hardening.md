@@ -216,8 +216,10 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   through a link or below a directory root does not own; the log says which `chown` moves it. The hand-over
   runs only while root owns the data directory (the first start): such a case, an unreadable secret or a hand-over
   that failed halfway keeps the server on uid 0 so that the install keeps working, and the next start tries again.
-  Once uid 10001 owns the data directory, no root start walks it again (a file created as root later needs a `chown`
-  by hand) and every start drops to that user, because root working in a directory that user controls could be
+  Once uid 10001 owns the data directory (a fresh volume starts that way), no root start walks it again (a file
+  created as root later needs a `chown` by hand); a root-owned backup or agent directory outside `/data` that you add
+  later is still given to that user, the directory itself. Mount the host agent's share outside `/data`, as its
+  README does. Every start then drops to that user, because root working in a directory that user controls could be
   steered by it. On the host, a bind-mounted data
   directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS`.
   Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted

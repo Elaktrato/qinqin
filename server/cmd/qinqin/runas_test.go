@@ -360,9 +360,10 @@ func TestDropRootStaysRootForAnUnreadableSecret(t *testing.T) {
 	}
 }
 
-// TestHandOverAgainAsRoot: handOver itself also takes a top directory the
-// new user owns (dropRoot calls it only while root owns the top).
-func TestHandOverAgainAsRoot(t *testing.T) {
+// TestHandOverNotAgainAsRoot: handOver leaves a top directory the new user
+// owns (a hand-over finished; that user may be running), even with root files
+// in it.
+func TestHandOverNotAgainAsRoot(t *testing.T) {
 	if os.Getuid() != 0 {
 		t.Skip("needs root")
 	}
@@ -373,13 +374,8 @@ func TestHandOverAgainAsRoot(t *testing.T) {
 	}
 	must(t, os.WriteFile(filepath.Join(dir, "qinqin.db-wal"), nil, 0o600))
 	n, _, err := handOver(dir, 0, 10001, 10001, nil)
-	if err != nil || n != 1 {
-		t.Fatalf("n=%d err=%v, want the new file", n, err)
-	}
-	st, err := os.Lstat(filepath.Join(dir, "qinqin.db-wal"))
-	must(t, err)
-	if owner(st) != 10001 {
-		t.Fatal("root's new file was left")
+	if err != nil || n != 0 {
+		t.Fatalf("n=%d err=%v, want nothing", n, err)
 	}
 }
 
@@ -669,5 +665,41 @@ func TestNoWalkAfterTheHandOverAsRoot(t *testing.T) {
 	must(t, err)
 	if owner(st) != 0 {
 		t.Fatal("a later root start handed over a root file in the data directory")
+	}
+}
+
+// TestHostDirAddedAfterTheHandOverAsRoot: a fresh volume (the image gives
+// /data to 10001) with a root-owned agent directory mounted from the host:
+// the directory itself is handed over, the data directory is not walked.
+func TestHostDirAddedAfterTheHandOverAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "10" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	data := filepath.Join(base, "data")
+	agent := filepath.Join(base, "updates")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.Chown(data, 10001, 10001))
+	must(t, os.MkdirAll(agent, 0o755))
+	must(t, os.WriteFile(filepath.Join(agent, "status.json"), nil, 0o644))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestHostDirAddedAfterTheHandOverAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=10", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_UPDATE_PROVIDER=agent", "QINQIN_UPDATE_AGENT_DIR="+agent)
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	for p, want := range map[string]int{agent: 10001, filepath.Join(agent, "status.json"): 0} {
+		st, err := os.Lstat(p)
+		must(t, err)
+		if owner(st) != want {
+			t.Errorf("%s belongs to %d, want %d", p, owner(st), want)
+		}
 	}
 }

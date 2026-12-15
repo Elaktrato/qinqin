@@ -74,7 +74,7 @@ func handOverReport(dir string, from, uid, gid int, mounts map[string]bool) (cha
 	if real, err := filepath.EvalSymlinks(dir); err == nil {
 		dir = real
 	}
-	root, ok, err := openOwned(dir, from, uid)
+	root, ok, err := openOwned(dir, from, from)
 	if err != nil || !ok {
 		return 0, 0, nil, err
 	}
@@ -611,10 +611,32 @@ func dropRoot(getenv func(string) string) error {
 	// root start never walks what that user controls again (it could have
 	// moved root files of the host in, or race the walk).
 	if !handedBefore {
-		if why := handOverAll(getenv, data, uid, gid); why != "" {
-			log.Printf("QINQIN_RUN_AS: %s, so the server stays on uid 0", why)
+		// Two root starts at once (a restart and a cron `docker exec`):
+		// the second waits for the first and then sees its result, so no
+		// walk runs once the new user may already be running.
+		unlock, owned, err := lockData(data, uid)
+		if err != nil {
+			log.Printf("QINQIN_RUN_AS: cannot lock %s (%v), so the server stays on uid 0", data, err)
 			return nil
 		}
+		handedBefore = owned
+		if !handedBefore {
+			why := handOverAll(getenv, data, uid, gid)
+			unlock()
+			if why != "" {
+				log.Printf("QINQIN_RUN_AS: %s, so the server stays on uid 0", why)
+				return nil
+			}
+		} else {
+			unlock()
+		}
+	}
+	if handedBefore {
+		// A backup or agent directory added after the hand-over (or a
+		// fresh volume, which the image gives to the user already): the
+		// directory itself, outside the data directory, on a path of
+		// root's only, so nothing the user controls can redirect it.
+		handOverHostDirsOnly(getenv, data, uid, gid)
 	}
 	if err := syscall.Setgroups([]int{}); err != nil {
 		return fmt.Errorf("drop supplementary groups: %w", err)
@@ -634,6 +656,76 @@ func dropRoot(getenv func(string) string) error {
 		_ = os.Setenv("HOME", "/")
 	}
 	return nil
+}
+
+// lockData takes an exclusive lock on the data directory and reports whether
+// uid owns it by then. A missing directory needs no lock.
+func lockData(data string, uid int) (unlock func(), owned bool, err error) {
+	f, err := os.Open(data)
+	if errors.Is(err, fs.ErrNotExist) {
+		return func() {}, false, nil
+	}
+	if err != nil {
+		return nil, false, err
+	}
+	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX); err != nil {
+		f.Close()
+		return nil, false, err
+	}
+	unlock = func() {
+		_ = syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
+		f.Close()
+	}
+	st, err := f.Stat()
+	if err != nil {
+		unlock()
+		return nil, false, err
+	}
+	return unlock, owner(st) == uid, nil
+}
+
+// handOverHostDirsOnly gives a root-owned backup or agent directory outside
+// the data directory to uid:gid after the hand-over: the directory itself
+// (with qinqin's archives in a backup directory root still owns, which the
+// new user could not write to), checked like at the first start. Failures
+// are logged; the process drops anyway.
+func handOverHostDirsOnly(getenv func(string) string, data string, uid, gid int) {
+	if real, err := filepath.EvalSymlinks(data); err == nil {
+		data = real
+	}
+	backupLocal, agentDir := config.HostDirs(getenv, data)
+	for i, dir := range []string{backupLocal, agentDir} {
+		if dir == "" {
+			continue
+		}
+		if abs, err := filepath.Abs(dir); err == nil {
+			dir = filepath.Clean(abs)
+		}
+		if _, in := insideDir(dir, data); in {
+			continue // the data directory is not walked again
+		}
+		if _, in := insideDir(data, dir); in {
+			continue
+		}
+		if o, ok := ownerOf(dir); !ok || o != 0 {
+			continue
+		}
+		if err := hostDir(dir); err != nil {
+			log.Printf("QINQIN_RUN_AS: %s is not handed over (%v); run chown %d:%d on it on the host", dir, err, uid, gid)
+			continue
+		}
+		var err error
+		if i == 0 {
+			_, _, err = handOverBackups(dir, 0, uid, gid)
+		} else {
+			_, err = handOverDirOnly(dir, 0, uid, gid)
+		}
+		if err != nil {
+			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v); run chown %d:%d on it on the host", dir, uid, err, uid, gid)
+		} else {
+			log.Printf("gave %s to uid %d", dir, uid)
+		}
+	}
 }
 
 // handOverAll checks the directories and hands them over (data is absolute,
