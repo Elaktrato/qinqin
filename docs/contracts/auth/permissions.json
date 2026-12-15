@@ -77,6 +77,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/branding/logo",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/dictionaries/{id}",
 			"access": "admin",
 			"token": null,
@@ -524,6 +530,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "GET /api/admin/branding",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/corrections",
 			"access": "admin",
 			"token": null,
@@ -840,7 +852,8 @@
 			"access": "session",
 			"allow": [
 				"mfa_enrollment",
-				"password_change"
+				"password_change",
+				"terms_acceptance"
 			],
 			"token": null,
 			"owner": "self"
@@ -862,6 +875,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "shared"
+		},
+		{
+			"pattern": "GET /api/branding",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/branding/logo",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/challenges",
@@ -1305,6 +1330,12 @@
 				"scope": "read",
 				"workspace": "any"
 			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/legal/{kind}",
+			"access": "public",
+			"token": null,
 			"owner": "server"
 		},
 		{
@@ -1821,6 +1852,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "PATCH /api/admin/branding",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PATCH /api/admin/groups/{id}",
 			"access": "admin",
 			"token": null,
@@ -2034,6 +2071,15 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/account/terms",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/account/tokens",
 			"access": "user",
 			"token": null,
@@ -2047,6 +2093,12 @@
 		},
 		{
 			"pattern": "POST /api/admin/backup",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/branding/logo",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -2350,7 +2402,8 @@
 			"access": "session",
 			"allow": [
 				"mfa_enrollment",
-				"password_change"
+				"password_change",
+				"terms_acceptance"
 			],
 			"token": null,
 			"owner": "self"
@@ -2408,7 +2461,8 @@
 			"access": "session",
 			"allow": [
 				"mfa_enrollment",
-				"password_change"
+				"password_change",
+				"terms_acceptance"
 			],
 			"token": null,
 			"owner": "self"
@@ -2946,6 +3000,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/inactivity",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/legal/{kind}",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

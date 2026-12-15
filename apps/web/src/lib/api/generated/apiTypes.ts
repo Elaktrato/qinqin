@@ -3,10 +3,23 @@
 
 /** The answer of each covered route, by its pattern in the route table. */
 export interface ApiAnswers {
+	'GET /api/admin/branding': AdminBrandingView;
 	'GET /api/admin/dashboard': DashboardAnswer;
 	'GET /api/admin/update/apply': ApplyView;
+	'GET /api/branding': Branding;
 	'GET /api/groups/{id}/dashboard': GroupDashboardAnswer;
+	'GET /api/legal/{kind}': Page;
 	'GET /api/lookup': LookupAnswer;
+}
+
+export interface AdminBrandingView {
+	name: string;
+	accentColor: string;
+	logoUrl: string | null;
+	pages: string[];
+	termsRequired: boolean;
+	termsVersion: number;
+	legalPages: PageSet[];
 }
 
 export interface DashboardAnswer {
@@ -36,6 +49,15 @@ export interface ApplyView {
 	waitSeconds: number;
 }
 
+export interface Branding {
+	name: string;
+	accentColor: string;
+	logoUrl: string | null;
+	pages: string[];
+	termsRequired: boolean;
+	termsVersion: number;
+}
+
 export interface GroupDashboardAnswer {
 	computedAt: string;
 	days: number;
@@ -45,8 +67,24 @@ export interface GroupDashboardAnswer {
 	dictionaryBytes: number;
 }
 
+export interface Page {
+	kind: string;
+	lang: string;
+	body: string;
+	updatedAt: string;
+	langs: string[];
+	version: number;
+}
+
 export interface LookupAnswer {
 	results: LookupResult[];
+}
+
+export interface PageSet {
+	kind: string;
+	translations: Text[];
+	updatedAt: string | null;
+	version: number;
 }
 
 export interface Users {
@@ -205,6 +243,11 @@ export interface LookupResult {
 	senses: LookupSense[];
 	pri: number;
 	levels: LookupLevel[];
+}
+
+export interface Text {
+	lang: string;
+	body: string;
 }
 
 export interface DashboardCategory {

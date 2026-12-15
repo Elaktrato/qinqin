@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #339 — branding and legal pages (contract 182)
+
+- **New folder `branding/`** (`branding.json`): `GET /api/branding`, `GET /api/branding/logo`,
+  `GET /api/legal/{kind}` (public); `GET/PATCH /api/admin/branding`, `POST/DELETE /api/admin/branding/logo`,
+  `PUT /api/admin/legal/{kind}` (admin); `POST /api/account/terms`. Clients draw a legal page with the Markdown subset
+  of `branding.json` "markdown", never as HTML.
+- **New restriction `terms_acceptance`** (403 `terms_acceptance_required`, home `/account/terms`), after
+  `password_change` and `mfa_enrollment`; the session may only sign out, read `/api/auth/me` and accept the terms.
+- **`POST /api/auth/register`** takes `acceptTerms` (the current terms version); 422 `terms_not_accepted` when the
+  server requires its terms and it is missing or old. New error codes `invalid_branding`, `terms_missing`,
+  `terms_changed`, `terms_not_required`.
+- **Activity log:** `branding_changed` (`field`, `enabled`) and `legal_page_changed` (`kind`, `count`,
+  `termsVersion`); the detail vocabulary gains `termsVersion`.
+- **Backup:** `account.json` gains `termsAccepted` (`[{version, acceptedAt}]`, left out when empty).
+
 ## #583 — audit gaps (contract 181)
 
 - **Activity log:** new actions `pack_installed` (`kind`, `packId`: an uploaded, staged or fetched pack, for the

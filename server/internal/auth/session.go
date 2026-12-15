@@ -162,14 +162,15 @@ func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 	err := sqlDB.QueryRowContext(r.Context(), `
 		SELECT users.id, users.username, users.admin, users.email, users.email_verified_at,
 		       users.must_change_password, users.must_change_after, users.created_at,
-		       sessions.id, sessions.level, sessions.last_used_at, sessions.old_token_hash IS NOT NULL
+		       sessions.id, sessions.level, sessions.last_used_at, sessions.old_token_hash IS NOT NULL,
+		       `+termsPendingSQL+`
 		FROM sessions JOIN users ON users.id = sessions.user_id
 		WHERE (sessions.token_hash = ?1 OR (?4 AND sessions.old_token_hash = ?1))
 		  AND users.disabled_at IS NULL AND sessions.last_used_at > ?2
 		  AND sessions.created_at > ?3`,
 		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339), at.Add(-SessionMaxAge).Format(time.RFC3339), !fromCookie).Scan(
 		&p.User.ID, &p.User.Username, &admin, &email, &verified, &must, &mustAfter, &p.User.CreatedAt,
-		&p.SessionID, &p.Level, &lastUsed, &pending)
+		&p.SessionID, &p.Level, &lastUsed, &pending, &p.TermsPending)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}

@@ -12,6 +12,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Your server's own name, logo and legal pages (#339).** Server admin → Branding sets a name, a logo and an accent
+  colour for the sign-in screens, the browser tab (next to qinqin) and the mails, and holds the terms of use, privacy
+  policy and imprint, in each interface language. They are linked from the sign-in screens and the account menu. An
+  administrator can require acceptance of the terms: new users accept them when they sign up, everyone else at their
+  next sign-in, and again when the terms get a new version.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.

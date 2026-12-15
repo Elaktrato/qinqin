@@ -105,9 +105,9 @@ func SubmitRegistration(ctx context.Context, sqlDB *sql.DB, nu NewUser, language
 		}
 	}
 	_, err = tx.ExecContext(ctx, `
-		INSERT INTO registration_requests (username, username_key, hash, email, email_norm, language, group_id, created_at, expires_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		nu.Username, key, nu.Hash, nu.Email, nu.EmailNorm, language, group,
+		INSERT INTO registration_requests (username, username_key, hash, email, email_norm, language, group_id, terms_version, created_at, expires_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		nu.Username, key, nu.Hash, nu.Email, nu.EmailNorm, language, group, nu.TermsVersion,
 		at.Format(time.RFC3339), at.Add(RegistrationLifetime).Format(time.RFC3339))
 	if isUniqueViolation(err) {
 		return ErrUsernameTaken
@@ -172,6 +172,8 @@ func ListRegistrations(ctx context.Context, sqlDB *sql.DB) ([]RegistrationReques
 type waitingRequest struct {
 	username, hash, language string
 	email, emailNorm         *string
+	termsVersion             int    // the terms accepted when signing up (#339)
+	createdAt                string // when they were
 }
 
 func takeRequest(ctx context.Context, tx *sql.Tx, id int64) (waitingRequest, error) {
@@ -179,8 +181,8 @@ func takeRequest(ctx context.Context, tx *sql.Tx, id int64) (waitingRequest, err
 	var email, norm sql.NullString
 	err := tx.QueryRowContext(ctx, `
 		DELETE FROM registration_requests WHERE id = ? AND expires_at > ?
-		RETURNING username, hash, email, email_norm, language`, id, now()).
-		Scan(&w.username, &w.hash, &email, &norm, &w.language)
+		RETURNING username, hash, email, email_norm, language, terms_version, created_at`, id, now()).
+		Scan(&w.username, &w.hash, &email, &norm, &w.language, &w.termsVersion, &w.createdAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return w, ErrRequestNotFound
 	}
@@ -224,7 +226,8 @@ func ApproveRegistration(ctx context.Context, sqlDB *sql.DB, actorID, id int64, 
 			return model.User{}, Decision{}, fmt.Errorf("read group: %w", err)
 		}
 	}
-	u, err := CreateUserWith(ctx, tx, NewUser{Username: w.username, Hash: w.hash, Email: w.email, EmailNorm: w.emailNorm})
+	u, err := CreateUserWith(ctx, tx, NewUser{Username: w.username, Hash: w.hash, Email: w.email, EmailNorm: w.emailNorm,
+		TermsVersion: w.termsVersion, TermsAcceptedAt: w.createdAt})
 	if err != nil {
 		return model.User{}, Decision{}, err
 	}

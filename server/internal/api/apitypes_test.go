@@ -10,6 +10,8 @@ import (
 	"testing"
 	"time"
 	"unicode"
+
+	"qinqin/internal/branding"
 )
 
 // Generated API types (#458): the TypeScript form of the Go answers of the
@@ -29,9 +31,12 @@ var apiAnswers = []struct {
 	route  string
 	answer any
 }{
+	{"GET /api/admin/branding", adminBrandingView{}},
 	{"GET /api/admin/dashboard", dashboardAnswer{}},
 	{"GET /api/admin/update/apply", applyView{}},
+	{"GET /api/branding", branding.Branding{}},
 	{"GET /api/groups/{id}/dashboard", groupDashboardAnswer{}},
+	{"GET /api/legal/{kind}", branding.Page{}},
 	{"GET /api/lookup", lookupAnswer{}},
 }
 

@@ -30,6 +30,7 @@ export const ADMIN_SECTIONS = [
 	'reports',
 	'announcements',
 	'inactivity',
+	'branding',
 	'packs',
 	'languages',
 	'ai',
@@ -66,6 +67,7 @@ const LABEL_KEYS = {
 	reports: 'admin.section.reports',
 	announcements: 'admin.section.announcements',
 	inactivity: 'admin.section.inactivity',
+	branding: 'admin.section.branding',
 	packs: 'admin.home.tile.packs',
 	languages: 'admin.home.tile.languages',
 	ai: 'admin.home.tile.ai',
@@ -120,7 +122,7 @@ export const ADMIN_GROUPS: readonly AdminGroup[] = [
 		id: 'server',
 		tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health']
 	},
-	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'announcements', 'inactivity'] }
+	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'announcements', 'inactivity', 'branding'] }
 ];
 
 const GROUP_KEYS = {
@@ -149,7 +151,8 @@ const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	storage: 'database',
 	reports: 'flag',
 	announcements: 'announce',
-	inactivity: 'user-off'
+	inactivity: 'user-off',
+	branding: 'palette'
 };
 
 /** The server's totals the home shows (DashboardAnswer, docs/contracts/dashboard/): counts only. */

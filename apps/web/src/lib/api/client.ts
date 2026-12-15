@@ -98,12 +98,19 @@ export function isWorkspaceGoneResponse(status: number, code: string | undefined
 	return status === 404 && code === WORKSPACE_GONE_CODE;
 }
 
-/** True for the 403 body of a restricted session (`password_change_required`, `mfa_enrollment_required`). */
+/**
+ * True for the 403 body of a restricted session (`password_change_required`, `mfa_enrollment_required`,
+ * `terms_acceptance_required`).
+ */
 export function isRestrictionResponse(status: number, code: string | undefined): boolean {
 	return status === 403 && code !== undefined && RESTRICTION_CODES.has(code);
 }
 
-const RESTRICTION_CODES: ReadonlySet<string> = new Set(['password_change_required', 'mfa_enrollment_required']);
+const RESTRICTION_CODES: ReadonlySet<string> = new Set([
+	'password_change_required',
+	'mfa_enrollment_required',
+	'terms_acceptance_required'
+]);
 
 // Only used when storage refuses the write (blocked or private mode): the
 // session then lasts until the tab is closed instead of failing at once.

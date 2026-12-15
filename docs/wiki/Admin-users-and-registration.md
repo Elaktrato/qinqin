@@ -139,6 +139,23 @@ daily limits and card kinds, the daily goal).
   not chosen gets the group's default and keeps it; one who chose keeps theirs.
 - Deleting a group deletes its defaults; the server backup holds them.
 
+## Branding and legal pages (Server admin → Branding)
+
+Your server's own name, logo and accent colour, and its legal pages (#339).
+
+- **Name, logo, colour**: the name and logo show on the sign-in screens, the name also in the browser tab next to
+  qinqin and in mails (without a name, mails name the server by its web address). The logo is redrawn as a PNG of at
+  most 512 px; the colour (`#rrggbb`) draws a band across the top of the sign-in screens. The qinqin name and licences stay on About and Sources.
+- **Legal pages**: terms of use, privacy policy and imprint, in Markdown (headings, lists, bold, italics, links, quotes;
+  HTML shows as text), one text per interface language (at most 8). Readers get their own language, else English,
+  else the first one written. Each page that has a text is linked from the sign-in screens and the account menu, and
+  is open to anyone at `/legal/terms`, `/legal/privacy` and `/legal/imprint`.
+- **Require acceptance of the terms**: new users tick the terms when they sign up; everyone else, you included, is
+  asked to accept them at their next sign-in before they can use the app. When you change the terms, tick **New
+  version** to ask everyone again; a fix that changes nothing (a typo) keeps the version. Each acceptance is kept with
+  its version and time, goes into the person's backup and is deleted with the account.
+- Every change is in the activity log (`branding_changed`, `legal_page_changed`).
+
 ## Inactive accounts (Admin → Inactive accounts)
 
 Accounts that are not used for a long time can be warned by email, then disabled and/or deleted with all their data (#341). **Off by default.** The suggested timeline is a warning at 11 months and deletion at 12.

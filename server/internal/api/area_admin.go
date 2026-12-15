@@ -29,6 +29,17 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/maintenance", s.handleGetMaintenance, accPublic, nil, noTok, ownServer},
 		{"GET /api/admin/maintenance", s.handleGetAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/maintenance", s.handlePutAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
+		// Branding and legal pages (#339, docs/contracts/branding/): what
+		// the sign-in page and every client read before anyone signs in, and
+		// the administrator's settings.
+		{"GET /api/branding", s.handleGetBranding, accPublic, nil, noTok, ownServer},
+		{"GET /api/branding/logo", s.handleGetBrandingLogo, accPublic, nil, noTok, ownServer},
+		{"GET /api/legal/{kind}", s.handleGetLegalPage, accPublic, nil, noTok, ownServer},
+		{"GET /api/admin/branding", s.handleGetAdminBranding, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/branding", s.handlePatchAdminBranding, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/branding/logo", s.handleUploadBrandingLogo, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/branding/logo", s.handleRemoveBrandingLogo, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/legal/{kind}", s.handlePutLegalPage, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},

@@ -14,6 +14,7 @@ user's point of view, is on [Import formats](Import-formats).
 | Book (epub) | Library → Upload | 20 MiB | an epub (a zip) | 5 minutes |
 | Your own text | Library → Import | 20 MiB | text (UTF-8, UTF-16, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (srt, vtt, ass), an epub; a web page through the network guard | 5 minutes |
 | Profile picture | Account → Profile picture | 5 MiB | JPEG, PNG or WebP | 2 minutes |
+| Server logo | Server admin → Branding | 5 MiB | JPEG, PNG or WebP | 2 minutes |
 | Journal photo | Journal → Photo | 10 MiB | JPEG, PNG or WebP | 2 minutes |
 | Personal backup | Account → Restore | 128 MiB | a qinqin backup zip | 30 minutes |
 

@@ -48,6 +48,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/branding/logo",
+		"access": "admin"
+	},
+	{
 		"pattern": "DELETE /api/admin/dictionaries/{id}",
 		"access": "admin"
 	},
@@ -336,6 +340,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/admin/branding",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/corrections",
 		"access": "admin"
 	},
@@ -550,6 +558,14 @@
 	{
 		"pattern": "GET /api/avatars/{user}/{hash}",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/branding",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/branding/logo",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/challenges",
@@ -817,6 +833,10 @@
 	},
 	{
 		"pattern": "GET /api/languages",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/legal/{kind}",
 		"access": "public"
 	},
 	{
@@ -1112,6 +1132,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "PATCH /api/admin/branding",
+		"access": "admin"
+	},
+	{
 		"pattern": "PATCH /api/admin/groups/{id}",
 		"access": "admin"
 	},
@@ -1240,6 +1264,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/account/terms",
+		"access": "session"
+	},
+	{
 		"pattern": "POST /api/account/tokens",
 		"access": "user"
 	},
@@ -1249,6 +1277,10 @@
 	},
 	{
 		"pattern": "POST /api/admin/backup",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/branding/logo",
 		"access": "admin"
 	},
 	{
@@ -1825,6 +1857,10 @@
 	},
 	{
 		"pattern": "PUT /api/admin/inactivity",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/legal/{kind}",
 		"access": "admin"
 	},
 	{

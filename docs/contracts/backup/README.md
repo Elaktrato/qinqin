@@ -19,7 +19,7 @@ what its user could have made through the app (#330 review).
 manifest.json            written LAST: format, formatVersion (2), appVersion, schemaVersion, createdAt,
                          user {id, username}, counts, files [{name, bytes, sha256}]
 account.json             {username, timeZones [{zone, from, createdAt}], features [{id, enabled}],
-                         interfaceLanguage?, ownThemes?, groups?, blocks?, warnings?}  interfaceLanguage optional (#73): '' or a language tag
+                         interfaceLanguage?, ownThemes?, groups?, blocks?, warnings?, termsAccepted?}  interfaceLanguage optional (#73): '' or a language tag
                          (i18n/language-tags.json); ownThemes optional (#311): your themes, each in the theme file's form;
                          groups optional (#313): [{name, role member|groupAdmin, status active|pending, joinedAt|null}], for information only;
                          blocks optional (#329): [{username, blockedAt}]; warnings optional (#329): [{source server|group,
@@ -145,6 +145,10 @@ id given twice or one past the 32 is dropped (counted in `droppedRows`), never a
 `account.json` `blocks` and `warnings` (#329, `../safety/README.md`) list the people the user blocked (by username,
 never this server's id) and the moderators' warnings to the user, for information only: a restore never reads them
 (another server's ids are other people; a warning is this server's moderation record). Absent when empty.
+
+`account.json` `termsAccepted` (#339, `../branding/README.md`) lists the versions of this server's terms of use the
+user accepted, `[{version, acceptedAt}]`, newest first, for information only: a restore never reads it (what this
+server recorded does not change). Absent when there is none.
 
 ### Profile picture (#189)
 
