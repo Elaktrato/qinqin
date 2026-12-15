@@ -12,7 +12,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
-- **German and Japanese read more consistently.** Every string of both interfaces was checked again: 94 German and
+- **German and Japanese read more consistently.** Every string of both interfaces was checked again: 95 German and
   122 Japanese texts now use the same terms as the rest of the app (two-factor sign-in, sign-in services, „Deck“,
   ログイン, インポート and others), and a few that were wrong or clumsy were fixed, among them the PDF and photo
   lookup texts, the natural voice and the e-mail that confirms an account change. **Check my understanding** in the

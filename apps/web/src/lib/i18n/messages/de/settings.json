@@ -756,7 +756,7 @@
 	"settings.speaking.kept": "{count, plural, one {# aufbewahrt} other {# aufbewahrt}}",
 	"settings.speaking.mic.denied": "Nicht erlaubt: Ändere das in den Website-Einstellungen des Browsers",
 	"settings.speaking.mic.granted": "Erlaubt",
-	"settings.speaking.mic.insecure": "Sichere Verbindung (https) nötig",
+	"settings.speaking.mic.insecure": "Sichere Verbindung (HTTPS) nötig",
 	"settings.speaking.mic.prompt": "Wird bei der ersten Aufnahme abgefragt",
 	"settings.speaking.mic.unsupported": "In diesem Browser nicht verfügbar",
 	"settings.speaking.microphone": "Mikrofon",
