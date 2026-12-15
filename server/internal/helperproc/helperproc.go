@@ -42,7 +42,7 @@ const maxMsg = 64 * 1024
 const maxExtraFiles = 8
 
 // allowedEnv are the environment variables a run may set.
-var allowedEnv = map[string]bool{"OMP_THREAD_LIMIT": true, "TESSDATA_PREFIX": true, "ORT_DYLIB_PATH": true}
+var allowedEnv = map[string]bool{"OMP_THREAD_LIMIT": true, "TESSDATA_PREFIX": true}
 
 var (
 	mu       sync.Mutex
@@ -529,13 +529,19 @@ func waitOutput(wg *sync.WaitGroup, p *pipes, delay time.Duration) {
 // Options tune Serve.
 type Options struct {
 	// Sweep, for a launcher that has its user to itself (never in a test
-	// or as root): whenever no run is active it kills every other process
-	// of its user and reaps them (it is their subreaper), so a tool that
-	// escaped its process group never outlives its run to watch later ones.
+	// or as root): whenever a run ends it kills every other process of its
+	// user outside the active runs' process groups and reaps them (it is
+	// their subreaper), so a tool that escaped its process group never
+	// outlives its run to watch later ones.
 	Sweep bool
 	// Ready writes Ready on sock once the setup is done, before the first
 	// request is read.
 	Ready bool
+	// Env is what a tool's environment always holds ("KEY=value", by tool
+	// name), set when the launcher started: it replaces a request's value
+	// (the speech engine's ORT_DYLIB_PATH, a library it loads, so that the
+	// server cannot pick another).
+	Env map[string][]string
 }
 
 // Ready is what a launcher says once it serves.
@@ -582,7 +588,7 @@ func Serve(sock *os.File, tools map[string]string, opt Options) error {
 		active.begin()
 		go func() {
 			defer closeFiles(files)
-			r, group := start(req, tools, files, active)
+			r, group := start(req, tools, opt.Env[req.Tool], files, active)
 			// The sweep comes before the answer: the server's next run
 			// starts only once nothing this one left outside its process
 			// group is left.
@@ -632,16 +638,21 @@ func answer(ctl *os.File, r reply) {
 // the tool's process group (0 when it did not start): files are the
 // control socket, stdin, stdout, stderr and the tool's extra files (its fd
 // 3 on).
-func start(req request, tools map[string]string, files []*os.File, active *runs) (reply, int) {
+func start(req request, tools map[string]string, pinned []string, files []*os.File, active *runs) (reply, int) {
 	ctl := files[0]
 	path, ok := tools[req.Tool]
 	if !ok {
 		return reply{Error: "unknown tool"}, 0
 	}
-	var env []string
+	env := append([]string(nil), pinned...)
+	fixed := map[string]bool{}
+	for _, kv := range pinned {
+		k, _, _ := strings.Cut(kv, "=")
+		fixed[k] = true
+	}
 	for _, kv := range req.Env {
 		k, _, _ := strings.Cut(kv, "=")
-		if allowedEnv[k] {
+		if allowedEnv[k] && !fixed[k] {
 			env = append(env, kv)
 		}
 	}
@@ -650,7 +661,10 @@ func start(req request, tools map[string]string, files []*os.File, active *runs)
 	cmd.Dir = "/"
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = files[1], files[2], files[3]
 	cmd.ExtraFiles = files[4:]
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	// A session of its own (its process group too): a process of another
+	// run cannot join its group (setpgid works only within a session) to
+	// hide from the sweep.
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 	if err := active.launch(cmd); err != nil {
 		return reply{Error: "the tool could not start"}, 0
 	}

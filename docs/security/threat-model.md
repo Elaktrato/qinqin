@@ -287,8 +287,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
   with no access to `/data` or the server's process, but share the container's network and each other: a speech engine
   stays up between clips (until `QINQIN_SPEECH_IDLE`), so code execution in one can reach a run of the other while both
   are up (a photo's text, a clip's text, the speech pack's files). When a run ends the launcher kills its user's
-  processes outside the active runs' process groups; one that moved itself into such a group lives until that run
-  ends. Their binaries are unreadable to that user, so neither attaches to the other.
+  processes outside the active runs' process groups (each run is a session of its own, so no process of another run
+  can join one). Their binaries are unreadable to that user, so neither attaches to the other.
 - **Private reach is the admin's choice.** `QINQIN_*_ALLOW_PRIVATE` lets one feature's outbound requests reach the LAN.
 - **An identity provider the admin trusts for the second step.** When the admin trusts a service's own second step,
   that service's sign-in is enough.

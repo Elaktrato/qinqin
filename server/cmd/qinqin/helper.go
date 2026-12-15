@@ -61,7 +61,7 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 		log.Printf("QINQIN_HELPER_AS: uid %d is the server's own; the helpers run as the server's user", uid)
 		return
 	}
-	tools := helperTools(getenv, uid, gid)
+	tools, env := helperTools(getenv, uid, gid)
 	if len(tools) == 0 {
 		return // nothing to run apart
 	}
@@ -71,7 +71,7 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 		log.Printf("QINQIN_HELPER_AS: uid %d already runs process %d; give the helpers a uid of their own (the launcher kills its user's processes); the helpers run as the server's user", uid, pid)
 		return
 	}
-	f, err := launchHelper(uid, gid, tools)
+	f, err := launchHelper(uid, gid, tools, env)
 	if err != nil {
 		log.Printf("QINQIN_HELPER_AS: the helper launcher did not start (%v); the helpers run as the server's user", err)
 		return
@@ -97,9 +97,11 @@ var helperWhat = map[string]string{"tesseract": "OCR", engine.Tool: "the speech 
 // can read (Tesseract's models; ONNX Runtime for the speech engine, which
 // gets its packs as descriptors). What the helper user cannot run or read
 // (a binary or models of the server's user, under /data) stays with the
-// server.
-func helperTools(getenv func(string) string, uid, gid int) map[string]string {
-	tools := map[string]string{}
+// server. env is what each tool's environment always holds: the speech
+// engine's ORT_DYLIB_PATH, a library it loads, is fixed here so that the
+// server cannot make it load another.
+func helperTools(getenv func(string) string, uid, gid int) (tools map[string]string, env map[string][]string) {
+	tools, env = map[string]string{}, map[string][]string{}
 	found := func(name string) (string, bool) {
 		path, err := exec.LookPath(name)
 		if err != nil {
@@ -131,19 +133,21 @@ func helperTools(getenv func(string) string, uid, gid int) map[string]string {
 			log.Printf("QINQIN_HELPER_AS: uid %d cannot read ORT_DYLIB_PATH (%s); the speech engine runs as the server's user", uid, ort)
 		default:
 			tools[engine.Tool] = abs
+			env[engine.Tool] = []string{"ORT_DYLIB_PATH=" + ort}
 		}
 	}
-	return tools
+	return tools, env
 }
 
 // helperExe is the binary the launcher runs (a test points it at a copy the
 // helper user can run).
 var helperExe = os.Executable
 
-// launchHelper starts this binary as `helper-launcher name=path...` as
-// uid:gid, with no supplementary groups, in its own session, and returns the
-// server's end of its socket (the launcher's fd 3).
-func launchHelper(uid, gid int, tools map[string]string) (*os.File, error) {
+// launchHelper starts this binary as `helper-launcher name=path...
+// env:name:KEY=value...` as uid:gid, with no supplementary groups, in its
+// own session, and returns the server's end of its socket (the launcher's
+// fd 3). env is what a tool's environment always holds.
+func launchHelper(uid, gid int, tools map[string]string, env map[string][]string) (*os.File, error) {
 	self, err := helperExe()
 	if err != nil {
 		return nil, err
@@ -159,6 +163,11 @@ func launchHelper(uid, gid int, tools map[string]string) (*os.File, error) {
 	args := []string{helperLauncherArg}
 	for name, path := range tools {
 		args = append(args, name+"="+path)
+	}
+	for name, kvs := range env {
+		for _, kv := range kvs {
+			args = append(args, "env:"+name+":"+kv)
+		}
 	}
 	cmd := exec.Command(self, args...)
 	cmd.Env = []string{}
@@ -261,7 +270,16 @@ func helperLauncherCmd(args []string) error {
 	}
 	unix.CloseOnExec(3)
 	tools := map[string]string{}
+	env := map[string][]string{}
 	for _, a := range args {
+		if spec, ok := strings.CutPrefix(a, "env:"); ok {
+			name, kv, _ := strings.Cut(spec, ":")
+			if k, _, ok := strings.Cut(kv, "="); !ok || name == "" || k == "" {
+				return fmt.Errorf("%s: bad environment %q", helperLauncherArg, a)
+			}
+			env[name] = append(env[name], kv)
+			continue
+		}
 		name, path, ok := strings.Cut(a, "=")
 		if !ok || name == "" || !filepath.IsAbs(path) {
 			return fmt.Errorf("%s: bad tool %q", helperLauncherArg, a)
@@ -272,5 +290,5 @@ func helperLauncherCmd(args []string) error {
 	if typ, err := unix.GetsockoptInt(3, unix.SOL_SOCKET, unix.SO_TYPE); err != nil || typ != unix.SOCK_SEQPACKET {
 		return fmt.Errorf("%s: fd 3 is not the server's socket", helperLauncherArg)
 	}
-	return helperproc.Serve(sock, tools, helperproc.Options{Sweep: true, Ready: true})
+	return helperproc.Serve(sock, tools, helperproc.Options{Sweep: true, Ready: true, Env: env})
 }

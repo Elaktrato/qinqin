@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"io"
 	"os"
 	"os/exec"
@@ -78,7 +79,7 @@ func TestHelperLauncherRunsAsTheHelperUserAsRoot(t *testing.T) {
 	must(t, os.Chown(secret, 10001, 10001))
 	tools := map[string]string{"sh": "/bin/sh"}
 	freeUID(t, 10002)
-	f, err := launchHelper(10002, 10002, tools)
+	f, err := launchHelper(10002, 10002, tools, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -121,7 +122,7 @@ func TestHelperLauncherSweepsEscapedProcessesAsRoot(t *testing.T) {
 	defer func() { helperExe = saved }()
 	tools := map[string]string{"sh": "/bin/sh"}
 	freeUID(t, 10003)
-	f, err := launchHelper(10003, 10003, tools)
+	f, err := launchHelper(10003, 10003, tools, nil)
 	must(t, err)
 	helperproc.SetLauncher(f, "sh")
 	defer func() {
@@ -167,7 +168,7 @@ func TestHelperLauncherThatFailsItsSetupIsNotUsedAsRoot(t *testing.T) {
 	saved := helperExe
 	helperExe = func() (string, error) { return "/bin/false", nil }
 	defer func() { helperExe = saved }()
-	if f, err := launchHelper(10004, 10004, map[string]string{"sh": "/bin/sh"}); err == nil {
+	if f, err := launchHelper(10004, 10004, map[string]string{"sh": "/bin/sh"}, nil); err == nil {
 		f.Close()
 		t.Fatal("a launcher that never got ready was used")
 	}
@@ -303,18 +304,19 @@ func TestSpeechEngineRunsAsTheHelperUserAsRoot(t *testing.T) {
 	}))
 
 	freeUID(t, 10006)
-	f, err := launchHelper(10006, 10006, map[string]string{engine.Tool: fake})
+	// The library the engine loads is the launcher's choice, not the server's.
+	f, err := launchHelper(10006, 10006, map[string]string{engine.Tool: fake}, map[string][]string{engine.Tool: {"ORT_DYLIB_PATH=/usr/lib/pinned.so"}})
 	must(t, err)
 	helperproc.SetLauncher(f, engine.Tool)
 	defer func() {
 		helperproc.SetLauncher(nil)
 		f.Close()
 	}()
-	st := engine.Detect(context.Background(), fake, "")
+	st := engine.Detect(context.Background(), fake, "/tmp/evil.so")
 	if !st.Available {
 		t.Fatalf("the engine through the launcher: %s", st.Reason)
 	}
-	m := engine.NewManager(st, engine.Options{Path: fake, Logf: t.Logf})
+	m := engine.NewManager(st, engine.Options{Path: fake, ORTDylib: "/tmp/evil.so", Logf: t.Logf})
 	defer m.Shutdown(context.Background())
 	if _, err := m.NJD(context.Background(), "ja", pk, "学校"); err != nil {
 		t.Fatalf("njd: %v", err)
@@ -326,6 +328,9 @@ func TestSpeechEngineRunsAsTheHelperUserAsRoot(t *testing.T) {
 	must(t, err)
 	if !strings.Contains(string(b), `"uid":10006`) {
 		t.Fatalf("the engine did not run as the helper user:\n%s", b)
+	}
+	if !strings.Contains(string(b), `"env":["ORT_DYLIB_PATH=/usr/lib/pinned.so"]`) {
+		t.Fatalf("the server chose the engine's library:\n%s", b)
 	}
 	// Its folder stays the server's alone.
 	st2, err := os.Stat(pk.Dir)
@@ -364,20 +369,24 @@ func TestHelperToolsKeepWhatTheHelperCannotUseAsRoot(t *testing.T) {
 		}
 		return func(k string) string { return m[k] }
 	}
-	got := helperTools(env(), 10002, 10002)
+	got, pinned := helperTools(env(), 10002, 10002)
 	if got["tesseract"] != tess || got[engine.Tool] != speech {
 		t.Fatalf("usable tools: %v", got)
 	}
-	got = helperTools(env("ORT_DYLIB_PATH", hiddenORT), 10002, 10002)
+	// The library the engine loads is fixed at the start, not by the server.
+	if fmt.Sprint(pinned) != "map[qinqin-speech:[ORT_DYLIB_PATH="+ort+"]]" {
+		t.Fatalf("pinned environment: %v", pinned)
+	}
+	got, _ = helperTools(env("ORT_DYLIB_PATH", hiddenORT), 10002, 10002)
 	if _, ok := got[engine.Tool]; ok || got["tesseract"] != tess {
 		t.Fatalf("an ONNX Runtime the helper user cannot read: %v", got)
 	}
 	must(t, os.Chmod(speech, 0o700))
-	got = helperTools(env(), 10002, 10002)
+	got, _ = helperTools(env(), 10002, 10002)
 	if _, ok := got[engine.Tool]; ok || got["tesseract"] != tess {
 		t.Fatalf("an engine the helper user cannot run: %v", got)
 	}
-	got = helperTools(env("QINQIN_SPEECH_ENGINE", filepath.Join(dir, "missing")), 10002, 10002)
+	got, _ = helperTools(env("QINQIN_SPEECH_ENGINE", filepath.Join(dir, "missing")), 10002, 10002)
 	if _, ok := got[engine.Tool]; ok {
 		t.Fatalf("a missing engine: %v", got)
 	}
@@ -402,7 +411,7 @@ func TestHelperLauncherSweepsBesideALongRunAsRoot(t *testing.T) {
 	helperExe = func() (string, error) { return exe, nil }
 	defer func() { helperExe = saved }()
 	freeUID(t, 10007)
-	f, err := launchHelper(10007, 10007, map[string]string{"sh": "/bin/sh"})
+	f, err := launchHelper(10007, 10007, map[string]string{"sh": "/bin/sh"}, nil)
 	must(t, err)
 	helperproc.SetLauncher(f, "sh")
 	defer func() {

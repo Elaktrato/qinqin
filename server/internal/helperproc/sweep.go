@@ -71,10 +71,12 @@ func (r *runs) end(group int) {
 }
 
 // sweepOthers kills every live process of this user, the launcher aside,
-// whose process group is none of keep. It scans /proc again until a scan
-// kills nothing (a process may fork meanwhile), at most a few times. The
-// killed are reaped by the next sweep with no run active (the launcher is
-// their subreaper); reaping here could take an active run's child.
+// whose process group is none of keep, and reaps those the launcher is the
+// parent of (it is their subreaper), so that a busy launcher never keeps
+// zombies against its user's process limit. It scans /proc again until a
+// scan finds nothing to kill or reap (a process may fork meanwhile), at
+// most a few times. A tool's pid is its group: keep's are never reaped
+// here (their run waits for them).
 func sweepOthers(keep map[int]bool) {
 	self, uid := os.Getpid(), strconv.Itoa(os.Getuid())
 	for range 16 {
@@ -82,33 +84,46 @@ func sweepOthers(keep map[int]bool) {
 		if err != nil {
 			return
 		}
-		killed := false
+		busy := false
 		for _, e := range entries {
 			pid, err := strconv.Atoi(e.Name())
-			if err != nil || pid == self {
+			if err != nil || pid == self || keep[pid] {
 				continue
 			}
-			group, live, ok := procGroup(pid, uid)
-			if !ok || !live || keep[group] {
+			p, ok := procInfo(pid, uid)
+			if !ok || keep[p.group] {
 				continue
 			}
-			if syscall.Kill(pid, syscall.SIGKILL) == nil {
-				killed = true
+			if p.live && syscall.Kill(pid, syscall.SIGKILL) == nil {
+				busy = true
+			}
+			if p.parent == self {
+				// Killed now or before: reap it once it is gone.
+				var ws syscall.WaitStatus
+				if n, _ := syscall.Wait4(pid, &ws, syscall.WNOHANG, nil); n == 0 {
+					busy = true
+				}
 			}
 		}
-		if !killed {
+		if !busy {
 			return
 		}
 	}
 }
 
-// procGroup reads a process's group and whether it is still running (not
-// a zombie); ok is false when it is gone or not of real uid uid.
-func procGroup(pid int, uid string) (group int, live, ok bool) {
+// proc is what sweepOthers reads of a process.
+type proc struct {
+	group, parent int
+	live          bool // not a zombie
+}
+
+// procInfo reads a process's group, parent and state; ok is false when it
+// is gone or not of real uid uid.
+func procInfo(pid int, uid string) (proc, bool) {
 	dir := filepath.Join("/proc", strconv.Itoa(pid))
 	status, err := os.ReadFile(filepath.Join(dir, "status"))
 	if err != nil {
-		return 0, false, false
+		return proc{}, false
 	}
 	mine := false
 	for _, line := range strings.Split(string(status), "\n") {
@@ -118,24 +133,25 @@ func procGroup(pid int, uid string) (group int, live, ok bool) {
 		}
 	}
 	if !mine {
-		return 0, false, false
+		return proc{}, false
 	}
 	stat, err := os.ReadFile(filepath.Join(dir, "stat"))
 	if err != nil {
-		return 0, false, false
+		return proc{}, false
 	}
 	// pid (comm) state ppid pgrp ...: comm may hold spaces and parentheses.
 	i := strings.LastIndexByte(string(stat), ')')
 	if i < 0 {
-		return 0, false, false
+		return proc{}, false
 	}
 	f := strings.Fields(string(stat[i+1:]))
 	if len(f) < 3 {
-		return 0, false, false
+		return proc{}, false
 	}
-	group, err = strconv.Atoi(f[2])
-	if err != nil {
-		return 0, false, false
+	parent, err1 := strconv.Atoi(f[1])
+	group, err2 := strconv.Atoi(f[2])
+	if err1 != nil || err2 != nil {
+		return proc{}, false
 	}
-	return group, f[0] != "Z" && f[0] != "X", true
+	return proc{group: group, parent: parent, live: f[0] != "Z" && f[0] != "X"}, true
 }

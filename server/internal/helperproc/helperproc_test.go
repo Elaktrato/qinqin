@@ -273,3 +273,49 @@ func TestStartTakesFiles(t *testing.T) {
 		t.Fatal("Start took more extra files than a launcher receives")
 	}
 }
+
+// A tool runs in a session of its own (pid = session = group), so that a
+// process of another run cannot join its group to hide from the sweep.
+func TestToolsRunInASessionOfTheirOwn(t *testing.T) {
+	withLauncher(t, map[string]string{"sh": "/bin/sh"})
+	var out bytes.Buffer
+	// pid (comm) state ppid pgrp session: the shell's own line.
+	err := Run(context.Background(), Cmd{Tool: "sh", Args: []string{"-c", `read -r line < /proc/self/stat; echo "$$ ${line##*) }"`}, Stdout: &out})
+	if err != nil {
+		t.Fatal(err)
+	}
+	f := strings.Fields(out.String())
+	if len(f) < 5 || f[3] != f[0] || f[4] != f[0] {
+		t.Fatalf("pid, state, ppid, group, session: %q", out.String())
+	}
+}
+
+// The launcher's own environment for a tool replaces the request's.
+func TestPinnedEnvironment(t *testing.T) {
+	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_SEQPACKET|unix.SOCK_CLOEXEC, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := unix.SetNonblock(fds[0], true); err != nil {
+		t.Fatal(err)
+	}
+	ours := os.NewFile(uintptr(fds[0]), "server")
+	theirs := os.NewFile(uintptr(fds[1]), "launcher")
+	served := make(chan error, 1)
+	go func() {
+		served <- Serve(theirs, map[string]string{"sh": "/bin/sh"}, Options{Env: map[string][]string{"sh": {"TESSDATA_PREFIX=/pinned"}}})
+	}()
+	SetLauncher(ours, "sh")
+	defer func() {
+		SetLauncher(nil)
+		ours.Close()
+		<-served
+		theirs.Close()
+	}()
+	var out bytes.Buffer
+	err = Run(context.Background(), Cmd{Tool: "sh", Args: []string{"-c", `echo "$TESSDATA_PREFIX $ORT_DYLIB_PATH"`},
+		Env: []string{"TESSDATA_PREFIX=/chosen", "ORT_DYLIB_PATH=/tmp/evil.so"}, Stdout: &out})
+	if err != nil || strings.TrimSpace(out.String()) != "/pinned" {
+		t.Fatalf("%v %q", err, out.String())
+	}
+}

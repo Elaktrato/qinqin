@@ -256,7 +256,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   speech engine) for it,
   so a photo that exploits Tesseract cannot reach the data directory, the server's process or its environment. The
   photo goes in on standard input (no temporary file) and the text comes back on standard output; the launcher runs
-  only those binaries, with an empty environment but for `OMP_THREAD_LIMIT`, `TESSDATA_PREFIX` and `ORT_DYLIB_PATH`, and no
+  only those binaries, with an empty environment but for `OMP_THREAD_LIMIT`, `TESSDATA_PREFIX` and `ORT_DYLIB_PATH` (the last fixed when
+  the launcher starts, so the server cannot pick another library for the engine), each run in a session of its own, and no
   descriptor but its standard input and output (and, for the speech engine, the pack's files). The binary is unreadable to that user (mode 0711), so
   one run cannot attach to another, and when a run ends the launcher kills every other process of its user (outside
   the process groups of runs still active, such as a speech engine between clips), so nothing an exploited run left
