@@ -10,8 +10,8 @@ const xml = readFileSync(new URL('../android/app/src/main/res/xml/file_paths.xml
 
 describe('FileProvider paths', () => {
 	it('list only the camera capture folder', () => {
-		const paths = [...xml.matchAll(/<([a-z-]+-path)\s+name="[^"]*"\s+path="([^"]*)"/g)].map(
-			(m) => `${m[1]} ${m[2]}`
+		const paths = [...xml.matchAll(/<([a-z-]+-path)\b([^>]*)>/g)].map(
+			(m) => `${m[1]} ${/\bpath="([^"]*)"/.exec(m[2])?.[1] ?? ''}`
 		);
 		expect(paths).toEqual(['external-files-path Pictures/']);
 	});

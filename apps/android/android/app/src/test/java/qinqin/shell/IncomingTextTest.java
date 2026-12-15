@@ -65,6 +65,7 @@ public class IncomingTextTest {
         assertNull(IncomingText.route("/api"));
         assertNull(IncomingText.route("/api/me"));
         assertNull(IncomingText.route("/api?x=1"));
+        assertNull(IncomingText.route("/api#x"));
         assertEquals("/apiary", IncomingText.route("/apiary"));
         assertEquals("/search?q=/api/me", IncomingText.route("/search?q=/api/me"));
     }
