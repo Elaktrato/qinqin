@@ -209,8 +209,9 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
   readable by uid 10001; the log names one that is not. A mount point below
   `/data` is not changed; the log names each one root owns. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
-  empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them the server stays on uid 0
-  and says so). A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
+  empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them a first start stays on uid 0
+  and says so, and a start after the hand-over refuses to run). The data directory must have only root's directories
+  above it (`/data` in the image), and a backup or agent directory must not hold it. A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
   non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a directory named
   through a link or below a directory root does not own; the log says which `chown` moves it. While the data
   directory is still root's (the first start), such a case, an unreadable secret or a hand-over that failed halfway

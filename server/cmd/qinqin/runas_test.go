@@ -117,6 +117,12 @@ func TestHandOverBackupsTakesOnlyQinqinArchives(t *testing.T) {
 	if err != nil || n != 3 || linked != 1 {
 		t.Fatalf("n=%d err=%v, want the two archives and the directory", n, err)
 	}
+	// Handed over before (the new user owns it): no archive changes hands,
+	// since that user could have renamed a host file to such a name.
+	n, _, err = handOverBackups(dir, uid+1, uid, gid)
+	if err != nil || n != 0 {
+		t.Fatalf("again: n=%d err=%v", n, err)
+	}
 }
 
 func TestHandOverDirOnly(t *testing.T) {
@@ -461,7 +467,8 @@ func TestHostDirAsRoot(t *testing.T) {
 
 // TestDataBelowANewUsersDirectoryAsRoot: a data directory below one uid 10001
 // owns (QINQIN_DATA=/data/sub) could be swapped for a link to any directory;
-// it is not walked.
+// it is not walked, and the command refuses to run rather than go on as root
+// there.
 func TestDataBelowANewUsersDirectoryAsRoot(t *testing.T) {
 	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "5" {
 		if err := dropRoot(os.Getenv); err != nil {
@@ -485,7 +492,7 @@ func TestDataBelowANewUsersDirectoryAsRoot(t *testing.T) {
 	cmd := exec.Command(os.Args[0], "-test.run=^TestDataBelowANewUsersDirectoryAsRoot$")
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=5", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+filepath.Join(parent, "sub"))
 	out, err := cmd.Output()
-	if err != nil || string(out) != "uid=0" {
+	if err == nil || !strings.HasPrefix(string(out), "error: QINQIN_RUN_AS: the data directory") {
 		t.Fatalf("%v: %s", err, out)
 	}
 	for _, p := range []string{target, filepath.Join(target, "passwd")} {
@@ -521,5 +528,37 @@ func TestHandedOverDropsAnywayAsRoot(t *testing.T) {
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=6", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_METRICS_TOKEN_FILE="+secret)
 	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
 		t.Fatalf("%v: %s", err, out)
+	}
+}
+
+// TestBackupDirAboveTheDataAsRoot: a backup directory that holds the data
+// directory is not handed over (the new user would own the data's path).
+func TestBackupDirAboveTheDataAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "7" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	must(t, os.Chmod(base, 0o755))
+	data := filepath.Join(base, "data")
+	must(t, os.MkdirAll(data, 0o700))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestBackupDirAboveTheDataAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=7", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_BACKUP_LOCAL_DIR="+base)
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=0" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	for _, p := range []string{base, data} {
+		st, err := os.Lstat(p)
+		must(t, err)
+		if owner(st) != 0 {
+			t.Fatalf("%s was handed over", p)
+		}
 	}
 }

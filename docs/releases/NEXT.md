@@ -312,6 +312,7 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     server, such as a `QINQIN_*_FILE` secret, must be readable by uid 10001 (on the first start the server stays on
     uid 0 until it is; the log names it). A directory mounted below `/data` is not changed; the log names it with the `chown` to run.
     `docker compose exec qinqin qinqin …` commands run as that user too. A `cap_drop` must keep `CHOWN`, `SETUID`
-    and `SETGID`. Under rootless Docker or Podman set `QINQIN_RUN_AS=` (empty), which keeps the old behaviour. A
+    and `SETGID`. Under rootless Docker or Podman set `QINQIN_RUN_AS=` (empty) before the first start of the new image, which keeps
+    the old behaviour. A
     bind-mounted data, backup or agent directory that another user owns is left alone and the first start stays on uid 0;
     the log says which `chown` moves it to the new user.

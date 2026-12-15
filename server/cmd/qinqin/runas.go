@@ -219,13 +219,18 @@ func links(st fs.FileInfo) uint64 {
 
 // handOverBackups gives the local backup directory itself, and the archives
 // qinqin wrote into it (qinqin-backup-*, a left-over .part-*), to uid:gid;
-// anything else a host keeps there stays as it is.
+// anything else a host keeps there stays as it is. Archives change hands only
+// at the first hand-over, while root still owns the directory: afterwards the
+// new user could rename a file of the host's to such a name.
 func handOverBackups(dir string, from, uid, gid int) (changed, linked int, err error) {
 	root, ok, err := openOwned(dir, from, uid)
 	if err != nil || !ok {
 		return 0, 0, err
 	}
 	defer root.Close()
+	if top, err := root.Lstat("."); err != nil || owner(top) != from {
+		return 0, 0, err
+	}
 	entries, err := fs.ReadDir(root.FS(), ".")
 	if err != nil {
 		return 0, 0, err
@@ -494,10 +499,6 @@ func dropRoot(getenv func(string) string) error {
 	if err != nil || !ok {
 		return err
 	}
-	if !hasDropCaps() {
-		log.Printf("QINQIN_RUN_AS: the container has no CAP_CHOWN, CAP_SETUID or CAP_SETGID (cap_drop), so the server stays on uid 0 without them; keep those three, or start it with user: \"%d:%d\" on a volume that user owns", uid, gid)
-		return nil
-	}
 	data := getenv("QINQIN_DATA")
 	if data == "" {
 		data = "./data"
@@ -505,11 +506,28 @@ func dropRoot(getenv func(string) string) error {
 	if abs, err := filepath.Abs(data); err == nil {
 		data = abs
 	}
+	// The data directory's path, as set and as resolved, must have only
+	// root's directories above it: below one the new user owns, a link could
+	// point it anywhere, and neither handing over nor going on as root there
+	// is safe.
+	if err := parentsRoots(data); err != nil {
+		return fmt.Errorf("QINQIN_RUN_AS: the data directory %s cannot be checked safely (%v); move it, or set QINQIN_RUN_AS= to run as root", data, err)
+	}
 	handedBefore := false
 	if real, err := filepath.EvalSymlinks(data); err == nil {
+		if err := parentsRoots(real); err != nil {
+			return fmt.Errorf("QINQIN_RUN_AS: the data directory %s cannot be checked safely (%v); move it, or set QINQIN_RUN_AS= to run as root", real, err)
+		}
 		if o, ok := ownerOf(real); ok && o == uid {
 			handedBefore = true
 		}
+	}
+	if !hasDropCaps() {
+		if handedBefore {
+			return fmt.Errorf("QINQIN_RUN_AS: uid %d owns the data directory but the container has no CAP_SETUID, CAP_SETGID or CAP_CHOWN (cap_drop) to switch to it; keep those three, or start it with user: \"%d:%d\"", uid, uid, gid)
+		}
+		log.Printf("QINQIN_RUN_AS: the container has no CAP_CHOWN, CAP_SETUID or CAP_SETGID (cap_drop), so the server stays on uid 0 without them; keep those three, or start it with user: \"%d:%d\" on a volume that user owns", uid, gid)
+		return nil
 	}
 	if why := handOverAll(getenv, data, uid, gid); why != "" {
 		if !handedBefore {
@@ -541,18 +559,10 @@ func dropRoot(getenv func(string) string) error {
 // handOverAll checks the directories and hands them over (data is absolute,
 // not yet resolved). It returns why it stopped short, or "" when all is done.
 func handOverAll(getenv func(string) string, data string, uid, gid int) string {
-	// QINQIN_DATA may be a link the admin set up. Neither it nor what it
-	// names may sit below a directory that is a link or not root's: the new
-	// user owns /data in the image, so a data directory below it could be
-	// swapped for a link to any directory.
-	if err := parentsRoots(data); err != nil {
-		return fmt.Sprintf("the data directory %s is not handed over (%v)", data, err)
-	}
+	// QINQIN_DATA may be a link the admin set up (dropRoot checked the
+	// directories above it and above what it names).
 	if real, err := filepath.EvalSymlinks(data); err == nil {
 		data = real
-	}
-	if err := parentsRoots(data); err != nil {
-		return fmt.Sprintf("the data directory %s is not handed over (%v)", data, err)
 	}
 	backupLocal, agentDir := config.HostDirs(getenv, data)
 	// The backup and agent directories are not resolved: inside the data
@@ -579,6 +589,11 @@ func handOverAll(getenv func(string) string, data string, uid, gid int) string {
 	for _, dir := range []string{backupLocal, agentDir} {
 		if dir == "" {
 			continue
+		}
+		if _, in := insideDir(data, dir); in {
+			// Handing it over would give the new user a directory above its
+			// data, and with it the data directory's path.
+			return fmt.Sprintf("%s holds the data directory; give the backup or agent directory a place of its own", dir)
 		}
 		if o, ok := ownerOf(dir); ok && o == uid {
 			continue // already this user's: nothing to change
