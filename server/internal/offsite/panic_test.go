@@ -40,3 +40,28 @@ func TestPanickingBackupIsRecordedAsFailed(t *testing.T) {
 		t.Fatalf("the runner stayed busy after the panic: %v", err)
 	}
 }
+
+// A panic inside Begin frees the runner again before it goes on (#596).
+func TestPanicInBeginFreesTheRunner(t *testing.T) {
+	w := newWorld(t)
+	w.key()
+	w.store.LocalDir = t.TempDir()
+	if _, err := w.store.Save(context.Background(), Input{Settings: Settings{Enabled: true, Target: TargetLocal, Frequency: "daily", Time: "03:00", TimeZone: "UTC", Keep: 7}}, 1); err != nil {
+		t.Fatal(err)
+	}
+	w.runner.Exclusive = func() (func(), bool) { panic("slot exploded") }
+	func() {
+		defer func() {
+			if recover() == nil {
+				t.Error("the panic did not reach the caller")
+			}
+		}()
+		_, _ = w.runner.Begin(context.Background(), KindBackup, TriggerManual, 1)
+	}()
+	w.runner.Exclusive = nil
+	job, err := w.runner.Begin(context.Background(), KindBackup, TriggerManual, 1)
+	if err != nil {
+		t.Fatalf("the runner stayed busy after the panic: %v", err)
+	}
+	job.Abandon()
+}

@@ -446,7 +446,9 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 		defer release()
 		ctx, cancel := context.WithTimeout(parent, update.TriggerLimit)
 		defer cancel()
-		err := s.apply.provider.Trigger(ctx, treq)
+		// A panicking provider is a refused trigger, so the attempt is not
+		// recorded as sent (#596).
+		err := periodic.Call("update: trigger", log.Printf, func() error { return s.apply.provider.Trigger(ctx, treq) })
 		defer func() { done <- err }() // after the record, so the answer and the log agree
 		if parent.Err() != nil {
 			return // shutting down: most likely the update itself

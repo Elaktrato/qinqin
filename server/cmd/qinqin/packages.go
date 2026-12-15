@@ -65,6 +65,9 @@ func buildPackages(ctx context.Context, b *datapkg.Builder, out io.Writer) error
 	if err != nil {
 		return fmt.Errorf("seed: build data packages: %w", err)
 	}
+	if n := b.Panicked(); n > 0 {
+		return fmt.Errorf("seed: build data packages: %d reconcile or build pass(es) panicked (see the log)", n)
+	}
 	cat, err := b.Registry().Catalogue(ctx, []string{datapkg.AllLanguages}, true)
 	if err != nil {
 		return fmt.Errorf("seed: read data packages: %w", err)

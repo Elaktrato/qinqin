@@ -22,8 +22,10 @@ type Builder struct {
 	queued    map[string]bool
 	reconcile bool
 	running   bool
-	wake      chan struct{}
-	idle      []chan struct{}
+	// panicked counts the reconciles and builds that panicked (Panicked).
+	panicked int
+	wake     chan struct{}
+	idle     []chan struct{}
 
 	// paused holds the builds while it answers true (maintenance, #340);
 	// recheck is how often a paused builder looks again. nil: never.
@@ -205,7 +207,7 @@ func (b *Builder) Run(ctx context.Context) {
 		// (#596).
 		switch {
 		case reconcile:
-			periodic.Recover("packages: reconcile", b.logf, func() {
+			b.notePanic(periodic.Recover("packages: reconcile", b.logf, func() {
 				if err := b.reg.Reconcile(ctx); err != nil {
 					b.logf("packages: reconcile: %v", err)
 				}
@@ -214,13 +216,13 @@ func (b *Builder) Run(ctx context.Context) {
 						b.logf("offline: reconcile: %v", err)
 					}
 				}
-			})
+			}))
 		case id != "":
-			periodic.Recover("packages: build "+id, b.logf, func() {
+			b.notePanic(periodic.Recover("packages: build "+id, b.logf, func() {
 				if err := b.build(ctx, id); err != nil {
 					b.logf("packages: %v", err)
 				}
-			})
+			}))
 		default:
 			select {
 			case <-ctx.Done():
@@ -245,6 +247,24 @@ func (b *Builder) build(ctx context.Context, id string) error {
 		return extra.Build(ctx, id)
 	}
 	return b.reg.build(ctx, id)
+}
+
+// notePanic counts a reconcile or build that did not return normally.
+func (b *Builder) notePanic(ok bool) {
+	if ok {
+		return
+	}
+	b.mu.Lock()
+	b.panicked++
+	b.mu.Unlock()
+}
+
+// Panicked is how many reconciles and builds panicked since the builder
+// started: serve logs them and runs on, seed fails on any.
+func (b *Builder) Panicked() int {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.panicked
 }
 
 func (b *Builder) extraOf() Extra {
