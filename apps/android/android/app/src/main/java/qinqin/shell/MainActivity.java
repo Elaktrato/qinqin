@@ -1,10 +1,12 @@
 package qinqin.shell;
 
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.webkit.CookieManager;
 import androidx.activity.EdgeToEdge;
+import androidx.core.content.ContextCompat;
 import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 import androidx.webkit.WebViewFeature;
@@ -20,7 +22,7 @@ import com.getcapacitor.CapConfig;
  *   https://localhost, with the failure kind in its query;
  * - a saved server on the home network while Android 17's local network permission is missing (#459): the
  *   first-run screen with error=localNetwork, which says why and asks (the WebView would only time out).
- * Plugin options live in capacitor.config.ts; the ones that matter here are set below.
+ * Capacitor never reads capacitor.config.json here: the options the shell relies on are in ShellConfig.
  */
 public class MainActivity extends BridgeActivity {
     private String server;
@@ -60,7 +62,8 @@ public class MainActivity extends BridgeActivity {
         if (server != null && failure == null && LocalNetwork.mustAsk(Build.VERSION.SDK_INT, LocalNetwork.granted(this), server)) {
             failure = "localNetwork";
         }
-        CapConfig.Builder b = new CapConfig.Builder(this);
+        boolean debuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        CapConfig.Builder b = ShellConfig.builder(this, debuggable, ContextCompat.getColor(this, R.color.qq_chrome));
         if (server != null && failure == null) {
             b.setServerUrl(server);
         } else {

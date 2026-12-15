@@ -206,6 +206,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
   commands to restore a server backup into the compose volume and to decrypt an off-site backup
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+- **Android app: less work per native call, and no white frame in dark mode.** Release builds no longer write
+  every call between the web app and the phone (and its answer) to the system log, which also meant copying large
+  answers such as read-aloud audio and backup files once more just to log them. Before the page appears, the app's
+  view now shows qinqin's Day or Night colour instead of white.
 
 ## Dependencies
 
