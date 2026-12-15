@@ -72,8 +72,19 @@ detail.
 
 ## The road ahead
 
-The GitHub milestones are the plan; this section names their themes (checked 2026-12-07). Order inside a milestone
+The GitHub milestones are the plan; this section names their themes (checked 2026-12-15). Order inside a milestone
 is not a commitment.
+
+### v0.14.0
+
+Hardening and speed, already on develop: the server as a non-root user with text recognition and speech as a helper
+user (#574, #622), the host agent's signature check (#582), Android data kept out of device transfer (#581), the audit
+log gaps (#583), all-or-nothing sync (#587), `QINQIN_PUBLIC_URL` everywhere and restored backups that leave the old
+off-site schedule alone (#578, #579), and the refactors from the 2026-12-14 audit (#585–#596). Planned beside them
+(2026-12-15): provider sign-ups through the approval queue and OIDC group mapping (#379), branding and legal pages
+(#339), API types generated from the route table (#458), the web app inside the APK (#456), bundled data out of the
+repository (#421) and AI provided by the administrator (#342), with the v1.0 checks an agent can run (an update from
+the previous release, the German and Japanese interface, the licences page).
 
 ### Maintenance
 
@@ -100,12 +111,10 @@ Planned, not scheduled; each issue holds the detail.
 - New study languages (#201: Russian, Lithuanian, Spanish, European Portuguese, Korean, Malay), frequency lists and
   CEFR estimates (#203), gender and case colours (#429).
 - Interface languages: Chinese (#143, #146).
-- Study and reading: pronunciation feedback stages 3 and 4 (#430), ancient script
-  forms (#312), Mandarin recordings (#237).
-- Accounts and administration: more sign-in providers (#343), OIDC group mapping (#379), branding and legal pages (#339),
-  admin-provided AI (#342, an idea).
-- Code: split the API package and the large screens (#417, #418), contract checks and generated types (#419), one
-  server config (#420), bundled data out of the git history (#421), post-quantum signatures (#423).
+- Study and reading: pronunciation feedback stages 3 and 4 (#430), ancient script forms (#312), Mandarin recordings
+  (#237).
+- Accounts: more sign-in providers (#343).
+- Security: post-quantum signatures, a watch list (#423).
 - Store presence: Play Store and F-Droid (#149).
 
 Design documents: `docs/superpowers/specs/`; plans: `docs/superpowers/plans/`.
