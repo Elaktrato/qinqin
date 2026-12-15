@@ -50,7 +50,7 @@ func Append(ctx context.Context, sqlDB *sql.DB, evts []model.StudyEvent) (accept
 	return accepted, duplicates, nil
 }
 
-// AppendIn is Append inside the caller's transaction q, which commits or
+// AppendIn is Append inside the caller's transaction tx, which commits or
 // rolls back the events with the rest of its writes.
 func AppendIn(ctx context.Context, tx dbx.Execer, evts []model.StudyEvent) (accepted, duplicates int, err error) {
 	stamp := now()

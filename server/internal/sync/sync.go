@@ -165,10 +165,10 @@ type typedItem struct {
 // the push in one transaction (#587): an error while applying, such as a
 // stored row it cannot read (ErrStoredUnreadable), applies nothing.
 //
-// Events append idempotently through events.Append. A keyed row applies
-// under last write wins (keyed.Apply): accepted when the server's row is
-// absent or no newer, skipped otherwise, and a deletion of an absent or
-// deleted row is skipped. A keyed row of a key no family accepts, or in the
+// Events append idempotently through events.AppendIn, in the push's
+// transaction. A keyed row applies under last write wins (keyed.Apply):
+// accepted when the server's row is absent or no newer, skipped otherwise,
+// and a deletion of an absent or deleted row is skipped. A keyed row of a key no family accepts, or in the
 // wrong scope, is refused alone (DataRefused): the events and every other
 // row still apply.
 func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (PushResult, error) {
@@ -241,6 +241,17 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 	// error, none of it. A typed item whose stored row this server cannot
 	// read back would replace data it does not understand: the push is
 	// refused whole, like a malformed item.
+	// A push with nothing to write (empty, or only refused keyed rows) takes
+	// no write lock.
+	writes := len(evts) + len(typed)
+	for _, row := range body.Rows {
+		if keyed.Check(row.Key, row.WorkspaceID) == nil {
+			writes++
+		}
+	}
+	if writes == 0 {
+		return PushResult{DataRefused: len(body.Rows), Skipped: []SkippedRow{}}, nil
+	}
 	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return PushResult{}, fmt.Errorf("sync push: %w", err)

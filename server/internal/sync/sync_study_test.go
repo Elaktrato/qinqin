@@ -311,3 +311,19 @@ func TestPushFailingWhileApplyingAppliesNothing(t *testing.T) {
 		t.Fatalf("push = %+v, %v", res, err)
 	}
 }
+
+// A push with nothing to write answers without a transaction: only its
+// refused keyed rows are counted.
+func TestPushWithNothingToWrite(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	alice := newUser(t, sqlDB, "alice")
+	res, err := chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{})
+	if err != nil || res.DataRefused != 0 || res.Skipped == nil {
+		t.Fatalf("empty push = %+v, %v", res, err)
+	}
+	res, err = chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{Rows: []model.KeyedRow{{Key: "card:x", Data: json.RawMessage(`{}`), UpdatedAt: time.Now()}}})
+	if err != nil || res.DataRefused != 1 || res.DataAccepted != 0 || res.Skipped == nil {
+		t.Fatalf("refused-only push = %+v, %v", res, err)
+	}
+}
