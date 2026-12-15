@@ -17,14 +17,17 @@ export function getSchemes(cache: SchemeListCache): Promise<Scheme[]> {
 
 /**
  * forgetSchemes drops the session's scheme list and the schemes' level
- * characters and level items, after a pack was installed or removed: the
+ * characters, level items and tone-pair words, after a pack was installed or removed: the
  * next read asks the server again, so a new pack's levels show without a
  * reload.
  */
-export function forgetSchemes(caches: Pick<SessionCaches, 'schemeList' | 'schemes' | 'levelItems'>): void {
+export function forgetSchemes(
+	caches: Pick<SessionCaches, 'schemeList' | 'schemes' | 'levelItems' | 'tonePairWords'>
+): void {
 	caches.schemeList.clear();
 	caches.schemes.clear();
 	caches.levelItems.clear();
+	caches.tonePairWords.clear();
 }
 
 /**
