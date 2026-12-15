@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"time"
@@ -20,6 +21,53 @@ import (
 
 //go:embed migrations/*.sql
 var migrationsFS embed.FS
+
+// Params is the DSN query of every read-write handle on the qinqin database
+// (Open, OpenForSeed, OpenThrough, OpenExisting), with synchronous FULL or
+// NORMAL. Each setting applies per pooled connection:
+//
+//   - busy_timeout(5000): a statement or BEGIN that finds the write lock taken
+//     waits up to 5 s for it instead of failing at once with SQLITE_BUSY.
+//   - journal_mode(WAL): readers keep reading while one connection (or
+//     another process, such as qinqin seed) writes.
+//   - _txlock=immediate: every transaction not begun read-only
+//     (sql.TxOptions{ReadOnly: true}) starts with BEGIN IMMEDIATE, so it holds
+//     the write lock from its first statement. A deferred transaction that
+//     reads before it writes takes a WAL snapshot, and its first write then
+//     fails at once with SQLITE_BUSY(_SNAPSHOT) when another connection
+//     committed in between; busy_timeout cannot help it. With the lock taken
+//     at BEGIN, the transaction waits there instead (#411). Read-only
+//     transactions stay deferred and never wait for writers.
+func Params(synchronous string) string {
+	return "_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous(" + synchronous + ")&_txlock=immediate"
+}
+
+// IdleConns is how many idle connections a handle from Open keeps: at
+// least 8, and 2 per usable CPU on bigger machines. The database/sql default
+// of 2 closes every connection a burst of parallel requests opened beyond
+// it, and the next burst opens them again; a new SQLite connection applies
+// its pragmas and reads the schema, about 100 times the cost of a warm
+// query. An idle connection costs its page cache (up to 2 MiB, filled only
+// as it reads). The number of open connections stays unbounded, as before:
+// a transaction that waits for the write lock holds a connection, and a cap
+// would make the requests behind it wait for the pool as well.
+func IdleConns() int {
+	return max(8, 2*runtime.GOMAXPROCS(0))
+}
+
+// ConnIdleTime is how long a pooled connection may stay idle before the pool
+// closes it, so the connections of a past burst do not stay open while the
+// server is quiet.
+const ConnIdleTime = 5 * time.Minute
+
+// ConfigurePool sets the idle limits of every handle Open, OpenForSeed and
+// OpenThrough return: IdleConns idle connections, each closed after
+// ConnIdleTime unused. The handles of one-shot commands (OpenReadOnly,
+// OpenExisting) keep database/sql's defaults.
+func ConfigurePool(sqlDB *sql.DB) {
+	sqlDB.SetMaxIdleConns(IdleConns())
+	sqlDB.SetConnMaxIdleTime(ConnIdleTime)
+}
 
 // Open opens the SQLite database at path with synchronous=FULL, the
 // durable default for serving: committed transactions survive an OS or
@@ -42,7 +90,7 @@ func OpenForSeed(path string) (*sql.DB, error) {
 // way an older release left it before the next migration runs; serving code
 // always uses Open.
 func OpenThrough(path, last string) (*sql.DB, error) {
-	sqlDB, err := sql.Open("sqlite", path+"?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous(FULL)")
+	sqlDB, err := sql.Open("sqlite", path+"?"+Params("FULL"))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
@@ -50,6 +98,7 @@ func OpenThrough(path, last string) (*sql.DB, error) {
 		sqlDB.Close()
 		return nil, err
 	}
+	ConfigurePool(sqlDB)
 	return sqlDB, nil
 }
 
@@ -79,12 +128,7 @@ func OpenReadOnly(path string) (*sql.DB, error) {
 }
 
 func open(path, synchronous string) (*sql.DB, error) {
-	// busy_timeout(5000) makes concurrent writers wait for the lock instead
-	// of failing immediately with SQLITE_BUSY (applied per pooled connection).
-	// journal_mode(WAL) lets the server keep reading while another process
-	// (qinqin seed via docker compose exec) writes; with the default
-	// rollback journal those reads would block until the busy timeout.
-	sqlDB, err := sql.Open("sqlite", path+"?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous("+synchronous+")")
+	sqlDB, err := sql.Open("sqlite", path+"?"+Params(synchronous))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
@@ -92,6 +136,9 @@ func open(path, synchronous string) (*sql.DB, error) {
 		sqlDB.Close()
 		return nil, err
 	}
+	// After migrating: holding the pool to one connection there also
+	// lowered its idle limit to one.
+	ConfigurePool(sqlDB)
 	return sqlDB, nil
 }
 

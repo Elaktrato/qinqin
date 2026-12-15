@@ -72,7 +72,7 @@ func OpenExisting(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
 	u := url.URL{Scheme: "file", Path: abs}
-	sqlDB, err := sql.Open("sqlite", u.String()+"?mode=rw&_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous(FULL)")
+	sqlDB, err := sql.Open("sqlite", u.String()+"?mode=rw&"+Params("FULL"))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
