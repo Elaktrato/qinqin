@@ -206,6 +206,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
   commands to restore a server backup into the compose volume and to decrypt an off-site backup
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+- **Browser add-on: no popup for a word you already left.** If the pointer left a word, or the trigger key was let go,
+  before the add-on's lookup frame was ready, the frame still opened a popup for that word once it connected. It now
+  only shows the word you are on.
 
 ## Dependencies
 
