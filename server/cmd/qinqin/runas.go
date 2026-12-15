@@ -332,25 +332,12 @@ func owner(st fs.FileInfo) int {
 // link, so that nothing uid 10001 can write (the data directory, a directory
 // handed over before) can point root's chown somewhere else.
 func hostDir(abs string) error {
-	clean := filepath.Clean(abs)
-	if !filepath.IsAbs(clean) || clean == "/" {
-		return fmt.Errorf("%s is not an absolute directory", abs)
+	if err := parentsRoots(abs); err != nil {
+		return err
 	}
-	for p := filepath.Dir(clean); ; p = filepath.Dir(p) {
-		st, err := os.Lstat(p)
-		if err != nil {
-			return err
-		}
-		if st.Mode()&fs.ModeSymlink != 0 || !st.IsDir() || owner(st) != 0 {
-			return fmt.Errorf("%s is a link or not root's", p)
-		}
-		if p == "/" {
-			break
-		}
-	}
-	st, err := os.Lstat(clean)
+	st, err := os.Lstat(filepath.Clean(abs))
 	if err == nil && st.Mode()&fs.ModeSymlink != 0 {
-		return fmt.Errorf("%s is a link", clean)
+		return fmt.Errorf("%s is a link", abs)
 	}
 	return nil
 }
@@ -493,6 +480,12 @@ func capsAllowDrop(status string) bool {
 // dropRoot is the first step of every command: see the top of this file.
 // getenv is os.Getenv. It returns an error only when the process must not go
 // on as root (a QINQIN_RUN_AS it cannot read, or a failed drop).
+//
+// When the hand-over cannot be done safely or completely, the process stays
+// on uid 0 only while root still owns the data directory (no process of the
+// new user has run yet, so nothing in it can be the new user's doing). Once
+// the new user owns it, the process drops anyway: going on as root in a
+// directory that user controls would let it steer root's writes.
 func dropRoot(getenv func(string) string) error {
 	if os.Getuid() != 0 {
 		return nil
@@ -509,17 +502,61 @@ func dropRoot(getenv func(string) string) error {
 	if data == "" {
 		data = "./data"
 	}
-	backupLocal, agentDir := config.HostDirs(getenv, data)
-	// QINQIN_DATA may be a link the admin set up; uid 10001 cannot change
-	// it (its parents are not handed over), so it is resolved once. The
-	// backup and agent directories are not resolved: inside the data
-	// directory, which uid 10001 owns, a link could name any directory.
 	if abs, err := filepath.Abs(data); err == nil {
 		data = abs
+	}
+	handedBefore := false
+	if real, err := filepath.EvalSymlinks(data); err == nil {
+		if o, ok := ownerOf(real); ok && o == uid {
+			handedBefore = true
+		}
+	}
+	if why := handOverAll(getenv, data, uid, gid); why != "" {
+		if !handedBefore {
+			log.Printf("QINQIN_RUN_AS: %s, so the server stays on uid 0", why)
+			return nil
+		}
+		log.Printf("QINQIN_RUN_AS: %s; uid %d already owns the data directory, so the server drops to it anyway", why, uid)
+	}
+	if err := syscall.Setgroups([]int{}); err != nil {
+		return fmt.Errorf("drop supplementary groups: %w", err)
+	}
+	if err := syscall.Setgid(gid); err != nil {
+		return fmt.Errorf("switch to gid %d: %w", gid, err)
+	}
+	if err := syscall.Setuid(uid); err != nil {
+		return fmt.Errorf("switch to uid %d: %w", uid, err)
+	}
+	if os.Getuid() != uid || os.Geteuid() != uid {
+		return fmt.Errorf("still running as uid %d after switching to %d", os.Geteuid(), uid)
+	}
+	// root's home is not this user's: anything that looks there must not fail
+	// halfway through.
+	if getenv("HOME") == "/root" {
+		_ = os.Setenv("HOME", "/")
+	}
+	return nil
+}
+
+// handOverAll checks the directories and hands them over (data is absolute,
+// not yet resolved). It returns why it stopped short, or "" when all is done.
+func handOverAll(getenv func(string) string, data string, uid, gid int) string {
+	// QINQIN_DATA may be a link the admin set up. Neither it nor what it
+	// names may sit below a directory that is a link or not root's: the new
+	// user owns /data in the image, so a data directory below it could be
+	// swapped for a link to any directory.
+	if err := parentsRoots(data); err != nil {
+		return fmt.Sprintf("the data directory %s is not handed over (%v)", data, err)
 	}
 	if real, err := filepath.EvalSymlinks(data); err == nil {
 		data = real
 	}
+	if err := parentsRoots(data); err != nil {
+		return fmt.Sprintf("the data directory %s is not handed over (%v)", data, err)
+	}
+	backupLocal, agentDir := config.HostDirs(getenv, data)
+	// The backup and agent directories are not resolved: inside the data
+	// directory, which the new user owns, a link could name any directory.
 	agentRel := ""
 	for _, p := range []*string{&backupLocal, &agentDir} {
 		if *p == "" {
@@ -547,8 +584,7 @@ func dropRoot(getenv func(string) string) error {
 			continue // already this user's: nothing to change
 		}
 		if err := hostDir(dir); err != nil {
-			log.Printf("QINQIN_RUN_AS: %s is not handed over (%v), so the server stays on uid 0; name it by a path without links, or run chown %d:%d on it on the host", dir, err, uid, gid)
-			return nil
+			return fmt.Sprintf("%s is not handed over (%v); name it by a path without links, or run chown %d:%d on it on the host", dir, err, uid, gid)
 		}
 	}
 	for _, dir := range []string{data, backupLocal, agentDir} {
@@ -557,25 +593,21 @@ func dropRoot(getenv func(string) string) error {
 		}
 		if o, ok := ownerOf(dir); ok && o != 0 && o != uid {
 			// A host directory another user owns, which root could use
-			// anyway: handing it over is the host's call, so this start
-			// stays on uid 0.
-			log.Printf("QINQIN_RUN_AS: %s belongs to uid %d, so the server stays on uid 0; to run it as uid %d, run chown %d:%d on that directory on the host (chown -R for the data directory)", dir, o, uid, uid, gid)
-			return nil
+			// anyway: handing it over is the host's call.
+			return fmt.Sprintf("%s belongs to uid %d; to run the server as uid %d, run chown %d:%d on that directory on the host (chown -R for the data directory)", dir, o, uid, uid, gid)
 		}
 	}
 	for _, name := range []string{"QINQIN_COMMON_PASSWORDS_FILE", "QINQIN_METRICS_TOKEN_FILE", "QINQIN_UPDATE_PROVIDER_TOKEN_FILE", "QINQIN_UPDATE_URL_FILE"} {
 		if p := strings.TrimSpace(getenv(name)); p != "" && !readableBy(p, uid, gid) {
-			log.Printf("QINQIN_RUN_AS: %s (%s) is not readable by uid %d, so the server stays on uid 0; make it readable by that user on the host (e.g. chown %d)", name, p, uid, uid)
-			return nil
+			return fmt.Sprintf("%s (%s) is not readable by uid %d; make it readable by that user on the host (e.g. chown %d)", name, p, uid, uid)
 		}
 	}
-	// The backup and agent directories first: the data directory, which
-	// every later start checks first, changes hands only once they did.
+	// The backup and agent directories first: the data directory, whose
+	// owner says whether a hand-over happened, changes hands last.
 	if backupLocal != "" {
 		n, linked, err := handOverBackups(backupLocal, 0, uid, gid)
 		if err != nil {
-			log.Printf("QINQIN_RUN_AS: could not give %s and its qinqin-backup-* archives to uid %d (%v), so the server stays on uid 0", backupLocal, uid, err)
-			return nil
+			return fmt.Sprintf("could not give %s and its qinqin-backup-* archives to uid %d (%v)", backupLocal, uid, err)
 		}
 		if n > 0 {
 			log.Printf("gave %s and its qinqin-backup-* archives (%d entries) to uid %d", backupLocal, n, uid)
@@ -586,14 +618,12 @@ func dropRoot(getenv func(string) string) error {
 	}
 	if agentDir != "" {
 		if _, err := handOverDirOnly(agentDir, 0, uid, gid); err != nil {
-			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v), so the server stays on uid 0", agentDir, uid, err)
-			return nil
+			return fmt.Sprintf("could not give %s to uid %d (%v)", agentDir, uid, err)
 		}
 	}
 	if agentRel != "" && agentRel != "." {
 		if err := handOverInside(data, agentRel, 0, uid, gid); err != nil {
-			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v), so the server stays on uid 0", filepath.Join(data, agentRel), uid, err)
-			return nil
+			return fmt.Sprintf("could not give %s to uid %d (%v)", filepath.Join(data, agentRel), uid, err)
 		}
 	}
 	n, linked, mountsLeft, err := handOverReport(data, 0, uid, gid, mountPoints())
@@ -607,37 +637,38 @@ func dropRoot(getenv func(string) string) error {
 		log.Printf("left %d files in %s to root: each has a hard link outside it; chown them to %d:%d on the host if the server needs them", linked, data, uid, gid)
 	}
 	if err != nil {
-		log.Printf("QINQIN_RUN_AS: could not give everything in %s to uid %d (%v), so the server stays on uid 0 and tries again at the next start; or run chown -R %d:%d on it on the host", data, uid, err, uid, gid)
-		return nil
+		return fmt.Sprintf("could not give everything in %s to uid %d (%v); the next start tries again, or run chown -R %d:%d on it on the host", data, uid, err, uid, gid)
 	}
 	// A file system that accepts a chown and keeps the old owner (CIFS
-	// without unix extensions, some FUSE mounts) would leave uid 10001
+	// without unix extensions, some FUSE mounts) would leave the new user
 	// without its data.
 	for _, dir := range []string{data, backupLocal, agentDir} {
 		if dir == "" {
 			continue
 		}
 		if o, ok := ownerOf(dir); ok && o != uid {
-			log.Printf("QINQIN_RUN_AS: %s still belongs to uid %d after the hand-over (its file system keeps owners), so the server stays on uid 0; set QINQIN_RUN_AS= to keep root quietly", dir, o)
+			return fmt.Sprintf("%s still belongs to uid %d after the hand-over (its file system keeps owners); set QINQIN_RUN_AS= to keep root quietly", dir, o)
+		}
+	}
+	return ""
+}
+
+// parentsRoots checks that every directory above p is root's and no link.
+func parentsRoots(p string) error {
+	clean := filepath.Clean(p)
+	if !filepath.IsAbs(clean) || clean == "/" {
+		return fmt.Errorf("%s is not an absolute directory", p)
+	}
+	for d := filepath.Dir(clean); ; d = filepath.Dir(d) {
+		st, err := os.Lstat(d)
+		if err != nil {
+			return err
+		}
+		if st.Mode()&fs.ModeSymlink != 0 || !st.IsDir() || owner(st) != 0 {
+			return fmt.Errorf("%s is a link or not root's", d)
+		}
+		if d == "/" {
 			return nil
 		}
 	}
-	if err := syscall.Setgroups([]int{}); err != nil {
-		return fmt.Errorf("drop supplementary groups: %w", err)
-	}
-	if err := syscall.Setgid(gid); err != nil {
-		return fmt.Errorf("switch to gid %d: %w", gid, err)
-	}
-	if err := syscall.Setuid(uid); err != nil {
-		return fmt.Errorf("switch to uid %d: %w", uid, err)
-	}
-	if os.Getuid() != uid || os.Geteuid() != uid {
-		return fmt.Errorf("still running as uid %d after switching to %d", os.Geteuid(), uid)
-	}
-	// root's home is not this user's: anything that looks there must not fail
-	// halfway through.
-	if getenv("HOME") == "/root" {
-		_ = os.Setenv("HOME", "/")
-	}
-	return nil
 }

@@ -390,7 +390,8 @@ func TestInsideDir(t *testing.T) {
 
 // TestAgentDirLinkedOutOfTheDataDirectoryAsRoot: uid 10001 owns /data, so it
 // could make <data>/updates a link to a root directory; the next root start
-// must not hand that directory over.
+// must not hand that directory over, and, the data directory being 10001's
+// already, drops to it rather than go on as root.
 func TestAgentDirLinkedOutOfTheDataDirectoryAsRoot(t *testing.T) {
 	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "4" {
 		if err := dropRoot(os.Getenv); err != nil {
@@ -413,7 +414,7 @@ func TestAgentDirLinkedOutOfTheDataDirectoryAsRoot(t *testing.T) {
 	cmd := exec.Command(os.Args[0], "-test.run=^TestAgentDirLinkedOutOfTheDataDirectoryAsRoot$")
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=4", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_UPDATE_PROVIDER=agent")
 	out, err := cmd.Output()
-	if err != nil || string(out) != "uid=0" {
+	if err != nil || string(out) != "uid=10001" {
 		t.Fatalf("%v: %s", err, out)
 	}
 	st, err := os.Lstat(target)
@@ -424,7 +425,7 @@ func TestAgentDirLinkedOutOfTheDataDirectoryAsRoot(t *testing.T) {
 	// The same link named outright as the agent's directory.
 	cmd = exec.Command(os.Args[0], "-test.run=^TestAgentDirLinkedOutOfTheDataDirectoryAsRoot$")
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=4", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_UPDATE_PROVIDER=agent", "QINQIN_UPDATE_AGENT_DIR="+filepath.Join(data, "updates", "."))
-	if out, err := cmd.Output(); err != nil || string(out) != "uid=0" {
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
 		t.Fatalf("%v: %s", err, out)
 	}
 	st, err = os.Lstat(target)
@@ -455,5 +456,70 @@ func TestHostDirAsRoot(t *testing.T) {
 	must(t, os.Mkdir(filepath.Join(theirs, "sub"), 0o700))
 	if hostDir(filepath.Join(theirs, "sub")) == nil {
 		t.Fatal("a directory below one uid 10001 owns was accepted")
+	}
+}
+
+// TestDataBelowANewUsersDirectoryAsRoot: a data directory below one uid 10001
+// owns (QINQIN_DATA=/data/sub) could be swapped for a link to any directory;
+// it is not walked.
+func TestDataBelowANewUsersDirectoryAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "5" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	parent := filepath.Join(base, "data")
+	target := filepath.Join(base, "etc")
+	must(t, os.MkdirAll(parent, 0o700))
+	must(t, os.Chown(parent, 10001, 10001))
+	must(t, os.MkdirAll(target, 0o755))
+	must(t, os.WriteFile(filepath.Join(target, "passwd"), nil, 0o644))
+	must(t, os.Symlink(target, filepath.Join(parent, "sub")))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestDataBelowANewUsersDirectoryAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=5", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+filepath.Join(parent, "sub"))
+	out, err := cmd.Output()
+	if err != nil || string(out) != "uid=0" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	for _, p := range []string{target, filepath.Join(target, "passwd")} {
+		st, err := os.Lstat(p)
+		must(t, err)
+		if owner(st) != 0 {
+			t.Fatalf("%s was handed over through a link below the new user's directory", p)
+		}
+	}
+}
+
+// TestHandedOverDropsAnywayAsRoot: once uid 10001 owns the data directory, a
+// reason to stop (here a secret it cannot read) no longer keeps root.
+func TestHandedOverDropsAnywayAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "6" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	data := filepath.Join(base, "data")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.Chown(data, 10001, 10001))
+	secret := filepath.Join(base, "token")
+	must(t, os.WriteFile(secret, []byte("x"), 0o400))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestHandedOverDropsAnywayAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=6", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_METRICS_TOKEN_FILE="+secret)
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
+		t.Fatalf("%v: %s", err, out)
 	}
 }

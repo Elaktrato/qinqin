@@ -253,8 +253,12 @@ Decisions the project made on purpose. A change to one of them is a change to th
   followed, even one swapped in mid-walk; no mount point listed in mountinfo or entry on another device is changed or
   entered; a file with several hard links is changed only when all of them are inside; a backup or agent directory is
   changed only when neither it nor a directory above it is a link or another user's, and inside the data directory
-  only through an `os.Root` on it). An empty `QINQIN_RUN_AS`, a
-  container without CAP_SETUID, a directory another non-root user owns, or a hand-over that failed keeps uid 0.
+  only through an `os.Root` on it). An empty `QINQIN_RUN_AS` or a
+  container without CAP_SETUID keeps uid 0; a directory it may not hand over, an unreadable secret or a failed
+  hand-over keeps uid 0 only while root still owns the data directory (no process of the new user has run), and
+  drops anyway once uid 10001 owns it. A root-owned file a running uid 10001 process swaps for a hard link between the
+  check and the chown is handed over; hosts keep `fs.protected_hardlinks=1` (the default), which stops that user from
+  linking a file it does not own.
   `docker compose exec qinqin sh` is still a root shell. The [hardening guide](../wiki/Admin-hardening.md) still
   recommends user-namespace remapping or rootless Docker, which also make the start step's root unprivileged.
 - **Script on the origin acts as the user.** The session key in `localStorage` means a script running on the origin can

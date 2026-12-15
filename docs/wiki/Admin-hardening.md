@@ -207,13 +207,15 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory only the directory itself and the `qinqin-backup-*`
   archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
   <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
-  readable by uid 10001; while one is not, the server stays on uid 0 and the log names it. A mount point below
+  readable by uid 10001; the log names one that is not. A mount point below
   `/data` is not changed; the log names each one root owns. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
   empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them the server stays on uid 0
   and says so). A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
-  non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a hand-over that
-  failed halfway, or a backup or agent directory named through a link or below a directory root does not own: the
-  server then stays on uid 0 and the log says which `chown` moves it. On the host, a bind-mounted data
+  non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a directory named
+  through a link or below a directory root does not own; the log says which `chown` moves it. While the data
+  directory is still root's (the first start), such a case, an unreadable secret or a hand-over that failed halfway
+  keeps the server on uid 0 so that the install keeps working; once uid 10001 owns the data directory the server
+  always drops to it, because root working in a directory that user controls could be steered by it. On the host, a bind-mounted data
   directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS`.
   Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted
   directories to one of your subordinate uids; set `QINQIN_RUN_AS=` there to keep them yours. The compose file sets `no-new-privileges` (dropping a user needs no
