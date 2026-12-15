@@ -64,24 +64,7 @@ function toLevels(body: SchemeCharactersBody | null): SchemeLevelMembers[] {
  * (HTTP errors arrive as ApiError).
  */
 export function fetchSchemeCharacters(cache: SchemeCache, schemeId: number): Promise<SchemeLevelMembers[]> {
-	const cached = cache.loadedSchemes.get(schemeId);
-	if (cached !== undefined) return Promise.resolve(cached);
-	const inFlight = cache.pendingSchemes.get(schemeId);
-	if (inFlight !== undefined) return inFlight;
-	const promise = api<SchemeCharactersBody | null>(`/api/schemes/${schemeId}/characters`).then(
-		(body) => {
-			const levels = toLevels(body);
-			if (cache.pendingSchemes.get(schemeId) === promise) {
-				cache.pendingSchemes.delete(schemeId);
-				cache.loadedSchemes.set(schemeId, levels);
-			}
-			return levels;
-		},
-		(error: unknown) => {
-			if (cache.pendingSchemes.get(schemeId) === promise) cache.pendingSchemes.delete(schemeId);
-			throw error;
-		}
+	return cache.load(schemeId, () =>
+		api<SchemeCharactersBody | null>(`/api/schemes/${schemeId}/characters`).then(toLevels)
 	);
-	cache.pendingSchemes.set(schemeId, promise);
-	return promise;
 }
