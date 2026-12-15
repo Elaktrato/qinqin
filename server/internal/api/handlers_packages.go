@@ -11,6 +11,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/datapkg"
+	"qinqin/internal/httpcache"
 	"qinqin/internal/workspaces"
 )
 
@@ -67,7 +68,7 @@ func (s *dictAPI) handlePackageCatalogue(w http.ResponseWriter, r *http.Request)
 	h := w.Header()
 	h.Set("ETag", cat.ETag)
 	h.Set("Cache-Control", "no-cache")
-	if etagListed(r.Header.Get("If-None-Match"), cat.ETag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), cat.ETag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
@@ -98,17 +99,6 @@ func parseCatalogueLanguages(v string) ([]string, bool) {
 		}
 	}
 	return parts, true
-}
-
-// etagListed reports whether an If-None-Match header names etag (or *).
-func etagListed(header, etag string) bool {
-	for _, t := range strings.Split(header, ",") {
-		t = strings.TrimPrefix(strings.TrimSpace(t), "W/")
-		if t == "*" || (t != "" && t == etag) {
-			return true
-		}
-	}
-	return false
 }
 
 // handlePackageDownload serves GET /api/packages/{id}/{revision}: the

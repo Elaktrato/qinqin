@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"qinqin/internal/httpcache"
 	"qinqin/internal/themes"
 )
 
@@ -116,7 +117,7 @@ func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
 	h.Set("ETag", etag)
 	h.Set("Cache-Control", "no-cache")
-	if etagListed(r.Header.Get("If-None-Match"), etag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}

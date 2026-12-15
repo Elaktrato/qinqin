@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"qinqin/internal/httpcache"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/pack"
@@ -133,7 +134,7 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 	h.Set("Cache-Control", "private, max-age=0, must-revalidate")
 	h.Set("Vary", "Accept-Encoding")
 	h.Set("ETag", etag)
-	if etagMatches(r.Header.Get("If-None-Match"), etag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
@@ -157,7 +158,7 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	body := bytes.TrimSuffix(raw.Bytes(), []byte("\n"))
-	if acceptsGzip(r.Header.Get("Accept-Encoding")) {
+	if httpcache.Accepts(r.Header.Get("Accept-Encoding"), "gzip") {
 		var gz bytes.Buffer
 		zw := gzip.NewWriter(&gz)
 		if _, err := zw.Write(body); err != nil || zw.Close() != nil {
