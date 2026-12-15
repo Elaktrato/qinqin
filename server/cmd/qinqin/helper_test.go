@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"qinqin/internal/helperproc"
+	"qinqin/internal/speech/engine"
 )
 
 // freeUID skips a test whose launcher would sweep the processes of a uid
@@ -80,7 +81,7 @@ func TestHelperLauncherRunsAsTheHelperUserAsRoot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	helperproc.SetLauncher(f)
+	helperproc.SetLauncher(f, "sh")
 	defer func() {
 		helperproc.SetLauncher(nil)
 		f.Close()
@@ -121,7 +122,7 @@ func TestHelperLauncherSweepsEscapedProcessesAsRoot(t *testing.T) {
 	freeUID(t, 10003)
 	f, err := launchHelper(10003, 10003, tools)
 	must(t, err)
-	helperproc.SetLauncher(f)
+	helperproc.SetLauncher(f, "sh")
 	defer func() {
 		helperproc.SetLauncher(nil)
 		f.Close()
@@ -249,5 +250,134 @@ func TestHelpersApartFromARootServerAsRoot(t *testing.T) {
 	out, err := cmd.Output()
 	if err != nil || string(out) != "uid=0 helpers=true" {
 		t.Fatalf("%v: %s", err, out)
+	}
+}
+
+// TestSpeechEngineRunsAsTheHelperUserAsRoot: through the launcher the speech
+// engine runs as the helper user and loads a pack it could not reach by
+// path (a folder of the server's user, files its own): the server hands it
+// the files.
+func TestSpeechEngineRunsAsTheHelperUserAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir, err := os.MkdirTemp("", "qinqin-helper-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	self, err := os.ReadFile(os.Args[0])
+	must(t, err)
+	exe := filepath.Join(dir, "qinqin.test")
+	must(t, os.WriteFile(exe, self, 0o755))
+	saved := helperExe
+	helperExe = func() (string, error) { return exe, nil }
+	defer func() { helperExe = saved }()
+	// The fake engine, which the helper user can run, and a log it can write.
+	fake := filepath.Join(dir, "qinqin-speech")
+	build := exec.Command("go", "build", "-o", fake, "qinqin/cmd/qinqin-speech-fake")
+	build.Env = append(os.Environ(), "CGO_ENABLED=0")
+	if out, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build the fake engine: %v\n%s", err, out)
+	}
+	must(t, os.Chmod(fake, 0o711))
+	logs := filepath.Join(dir, "logs")
+	must(t, os.Mkdir(logs, 0o777))
+	must(t, os.Chmod(logs, 0o777))
+	logPath := filepath.Join(logs, "fake.log")
+	must(t, os.WriteFile(fake+".flags", []byte("--log\n"+logPath), 0o644))
+	// The pack, in a folder only the server's user enters, as the server's
+	// umask leaves it.
+	data := filepath.Join(dir, "data")
+	must(t, os.Mkdir(data, 0o700))
+	pk := engine.Pack{Dir: filepath.Join(data, "pack"), Model: "model.onnx", Female: "f.bin", Male: "m.bin", Dict: "naist-jdic"}
+	must(t, os.MkdirAll(filepath.Join(pk.Dir, pk.Dict), 0o700))
+	for _, name := range []string{"model.onnx", "f.bin", "m.bin", "naist-jdic/sys.dic"} {
+		must(t, os.WriteFile(filepath.Join(pk.Dir, name), []byte("x"), 0o600))
+	}
+	must(t, filepath.Walk(data, func(p string, _ os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		return os.Chown(p, 10001, 10001)
+	}))
+
+	freeUID(t, 10006)
+	f, err := launchHelper(10006, 10006, map[string]string{engine.Tool: fake})
+	must(t, err)
+	helperproc.SetLauncher(f, engine.Tool)
+	defer func() {
+		helperproc.SetLauncher(nil)
+		f.Close()
+	}()
+	st := engine.Detect(context.Background(), fake, "")
+	if !st.Available {
+		t.Fatalf("the engine through the launcher: %s", st.Reason)
+	}
+	m := engine.NewManager(st, engine.Options{Path: fake, Logf: t.Logf})
+	defer m.Shutdown(context.Background())
+	if _, err := m.NJD(context.Background(), "ja", pk, "学校"); err != nil {
+		t.Fatalf("njd: %v", err)
+	}
+	if _, err := m.Synth(context.Background(), "ja", pk, "female", []int{0, 92, 43, 0}, 1); err != nil {
+		t.Fatalf("synth: %v", err)
+	}
+	b, err := os.ReadFile(logPath)
+	must(t, err)
+	if !strings.Contains(string(b), `"uid":10006`) {
+		t.Fatalf("the engine did not run as the helper user:\n%s", b)
+	}
+	// Its folder stays the server's alone.
+	st2, err := os.Stat(pk.Dir)
+	must(t, err)
+	if st2.Mode().Perm() != 0o700 {
+		t.Fatalf("the pack's folder is %o", st2.Mode().Perm())
+	}
+}
+
+// TestHelperToolsKeepWhatTheHelperCannotUseAsRoot: a speech engine the
+// helper user cannot run, or whose ONNX Runtime it cannot read, stays with
+// the server; Tesseract is decided on its own.
+func TestHelperToolsKeepWhatTheHelperCannotUseAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir, err := os.MkdirTemp("", "qinqin-tools-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	tess := filepath.Join(dir, "tesseract")
+	speech := filepath.Join(dir, "qinqin-speech")
+	ort := filepath.Join(dir, "libonnxruntime.so")
+	must(t, os.WriteFile(tess, nil, 0o711))
+	must(t, os.WriteFile(speech, nil, 0o711))
+	must(t, os.WriteFile(ort, nil, 0o644))
+	private := filepath.Join(dir, "data")
+	must(t, os.Mkdir(private, 0o700))
+	must(t, os.Chown(private, 10001, 10001))
+	hiddenORT := filepath.Join(private, "libonnxruntime.so")
+	must(t, os.WriteFile(hiddenORT, nil, 0o644))
+	env := func(kv ...string) func(string) string {
+		m := map[string]string{"QINQIN_TESSERACT": tess, "QINQIN_SPEECH_ENGINE": speech, "ORT_DYLIB_PATH": ort}
+		for i := 0; i+1 < len(kv); i += 2 {
+			m[kv[i]] = kv[i+1]
+		}
+		return func(k string) string { return m[k] }
+	}
+	got := helperTools(env(), 10002, 10002)
+	if got["tesseract"] != tess || got[engine.Tool] != speech {
+		t.Fatalf("usable tools: %v", got)
+	}
+	got = helperTools(env("ORT_DYLIB_PATH", hiddenORT), 10002, 10002)
+	if _, ok := got[engine.Tool]; ok || got["tesseract"] != tess {
+		t.Fatalf("an ONNX Runtime the helper user cannot read: %v", got)
+	}
+	must(t, os.Chmod(speech, 0o700))
+	got = helperTools(env(), 10002, 10002)
+	if _, ok := got[engine.Tool]; ok || got["tesseract"] != tess {
+		t.Fatalf("an engine the helper user cannot run: %v", got)
+	}
+	got = helperTools(env("QINQIN_SPEECH_ENGINE", filepath.Join(dir, "missing")), 10002, 10002)
+	if _, ok := got[engine.Tool]; ok {
+		t.Fatalf("a missing engine: %v", got)
 	}
 }

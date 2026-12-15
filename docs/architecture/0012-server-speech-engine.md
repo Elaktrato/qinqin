@@ -64,8 +64,9 @@ The rules that follow:
   `server/internal/speech/frontend/`), Kokoro's tokens and voice style, the quality guard, WAV, the clip cache, the
   queue and the limits.
 - **The boundary is narrow.** The `Manager` (`NewManager`) starts one process per language on its first request, with
-  an empty environment except `ORT_DYLIB_PATH`, in `/`, with no arguments; it passes only absolute paths under the
-  pack's directory (`PackFromManifest`); frames are size-capped on both sides; a request is killed after 30 seconds, a
+  an empty environment except `ORT_DYLIB_PATH`, in `/`, with no arguments; it opens the pack's files itself
+  (`PackFromManifest`) and hands them over as descriptors from fd 3 on, which a load names `/proc/self/fd/N`, so the
+  process needs no access to the data directory and runs as the helpers' user (#622, `server/internal/helperproc`); frames are size-capped on both sides; a request is killed after 30 seconds, a
   process unloads after `QINQIN_SPEECH_IDLE` without use, and `Shutdown` kills every process when the server stops.
   The sidecar opens no socket, reads no other variable and writes nothing but its frames; its error messages are
   dropped and only codes are logged.

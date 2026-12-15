@@ -239,19 +239,25 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   directory, the database and `backups/` at start ([Files on disk](Admin-secrets#files-on-disk)). Keep the data volume
   and any bind-mounted backup directory unreadable to other host users.
 - **The speech engine** (the natural voice, [record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md))
-  runs its native code (ONNX Runtime, the model parser) as a separate process, never inside the server. It runs as
-  the server's user, so an exploit in it could reach what the server holds, the data directory and `QINQIN_SECRET`
-  included; a separate user for it is planned (#574). It no longer runs as root. The server starts it only when a learner asks for a clip, with
-  an empty environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
-  files. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
+  runs its native code (ONNX Runtime, the model parser) as a separate process, never inside the server. Like text
+  recognition below it runs as the helpers' user, `qinqin-helper` (uid 10002, `QINQIN_HELPER_AS`, #622), through the
+  same launcher, so an exploit in it cannot reach the data directory, the server's process or `QINQIN_SECRET`. The
+  server starts it only when a learner asks for a clip, with an empty environment (only the ONNX Runtime library path),
+  in `/`, and opens the installed pack's files for it: the engine gets them as open descriptors, never a path into the
+  data directory. For that the server gives others read access to those files (and search access to the dictionary's
+  folder) while the pack's own folder stays its alone, so no one reaches them by path. The binary is unreadable to that
+  user (mode 0711), as Tesseract's is. A `QINQIN_SPEECH_ENGINE` or `ORT_DYLIB_PATH` you set must be usable by uid 10002
+  (the image's own are); otherwise the log says so and the engine runs as the server's user. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server
   kills every engine process when it stops. The text to speak never appears in a log, URL or error, and the clip cache
   holds no text and no account. Build with `--build-arg WITH_SPEECH=0` to leave the engine and its libraries out.
 - **Text recognition** (Tesseract) is the other native helper. It runs as its own user, `qinqin-helper` (uid 10002,
-  `QINQIN_HELPER_AS`): before the server drops to its user, a launcher starts as that user and runs Tesseract for it,
+  `QINQIN_HELPER_AS`): before the server drops to its user, a launcher starts as that user and runs Tesseract (and the
+  speech engine) for it,
   so a photo that exploits Tesseract cannot reach the data directory, the server's process or its environment. The
   photo goes in on standard input (no temporary file) and the text comes back on standard output; the launcher runs
-  only that binary, with an empty environment but for `OMP_THREAD_LIMIT` and `TESSDATA_PREFIX`, and no descriptor but its standard input and output. The binary is unreadable to that user (mode 0711), so
+  only those binaries, with an empty environment but for `OMP_THREAD_LIMIT`, `TESSDATA_PREFIX` and `ORT_DYLIB_PATH`, and no
+  descriptor but its standard input and output (and, for the speech engine, the pack's files). The binary is unreadable to that user (mode 0711), so
   one run cannot attach to another, and whenever no run is active the launcher kills every other process of its user,
   so nothing an exploited run left behind outlives it. If the launcher itself ends (something of its user killed it) or
   stops answering (stopped by a signal: 30 seconds after a cancelled read, or 5 seconds for a request it does not

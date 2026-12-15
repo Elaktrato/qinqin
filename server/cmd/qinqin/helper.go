@@ -16,11 +16,13 @@ import (
 
 	"qinqin/internal/config"
 	"qinqin/internal/helperproc"
+	"qinqin/internal/speech/engine"
 )
 
-// The native helpers that parse untrusted input (Tesseract, for photos) run
-// as a second unprivileged user (#574, QINQIN_HELPER_AS, 10002:10002 in the
-// image), with no access to the data directory or the server's process.
+// The native helpers that parse untrusted input (Tesseract, for photos; the
+// speech engine, for learners' text and its packs, #622) run as a second
+// unprivileged user (#574, QINQIN_HELPER_AS, 10002:10002 in the image),
+// with no access to the data directory or the server's process.
 // While still root, a `serve` start launches `qinqin helper-launcher` as that
 // user and keeps one end of a socket pair to it; the server, once on its own
 // user, sends each run there (internal/helperproc). Without QINQIN_HELPER_AS,
@@ -59,25 +61,7 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 		log.Printf("QINQIN_HELPER_AS: uid %d is the server's own; the helpers run as the server's user", uid)
 		return
 	}
-	tools := map[string]string{}
-	if path, err := exec.LookPath(config.TesseractPath(getenv)); err == nil {
-		if abs, err := filepath.Abs(path); err == nil {
-			tools["tesseract"] = abs
-		}
-	}
-	// What the helper user cannot run or read (a binary or models of the
-	// server's user, under /data) keeps Tesseract with the server.
-	if abs, ok := tools["tesseract"]; ok {
-		prefix := getenv("TESSDATA_PREFIX")
-		switch {
-		case !accessibleBy(abs, uid, gid, 0o1):
-			log.Printf("QINQIN_HELPER_AS: uid %d cannot run %s; the helpers run as the server's user", uid, abs)
-			delete(tools, "tesseract")
-		case prefix != "" && !(accessibleBy(prefix, uid, gid, 0o4) && accessibleBy(prefix, uid, gid, 0o1)):
-			log.Printf("QINQIN_HELPER_AS: uid %d cannot read TESSDATA_PREFIX (%s); the helpers run as the server's user", uid, prefix)
-			delete(tools, "tesseract")
-		}
-	}
+	tools := helperTools(getenv, uid, gid)
 	if len(tools) == 0 {
 		return // nothing to run apart
 	}
@@ -92,9 +76,64 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 		log.Printf("QINQIN_HELPER_AS: the helper launcher did not start (%v); the helpers run as the server's user", err)
 		return
 	}
-	helperproc.SetLauncher(f)
+	names := make([]string, 0, len(tools))
+	for name := range tools {
+		names = append(names, name)
+	}
+	helperproc.SetLauncher(f, names...)
 	helperproc.SetStalled(func() { launcherEnded(errors.New("it stopped answering")) })
-	log.Printf("QINQIN_HELPER_AS: OCR runs as uid %d", uid)
+	for _, name := range []string{"tesseract", engine.Tool} {
+		if _, ok := tools[name]; ok {
+			log.Printf("QINQIN_HELPER_AS: %s runs as uid %d", helperWhat[name], uid)
+		}
+	}
+}
+
+// helperWhat names the helpers in the log.
+var helperWhat = map[string]string{"tesseract": "OCR", engine.Tool: "the speech engine"}
+
+// helperTools are the tools the launcher runs as uid:gid (name to absolute
+// path): each one found that the helper user can run and whose files it
+// can read (Tesseract's models; ONNX Runtime for the speech engine, which
+// gets its packs as descriptors). What the helper user cannot run or read
+// (a binary or models of the server's user, under /data) stays with the
+// server.
+func helperTools(getenv func(string) string, uid, gid int) map[string]string {
+	tools := map[string]string{}
+	found := func(name string) (string, bool) {
+		path, err := exec.LookPath(name)
+		if err != nil {
+			return "", false
+		}
+		abs, err := filepath.Abs(path)
+		return abs, err == nil
+	}
+	if abs, ok := found(config.TesseractPath(getenv)); ok {
+		prefix := getenv("TESSDATA_PREFIX")
+		switch {
+		case !accessibleBy(abs, uid, gid, 0o1):
+			log.Printf("QINQIN_HELPER_AS: uid %d cannot run %s; OCR runs as the server's user", uid, abs)
+		case prefix != "" && !(accessibleBy(prefix, uid, gid, 0o4) && accessibleBy(prefix, uid, gid, 0o1)):
+			log.Printf("QINQIN_HELPER_AS: uid %d cannot read TESSDATA_PREFIX (%s); OCR runs as the server's user", uid, prefix)
+		default:
+			tools["tesseract"] = abs
+		}
+	}
+	if abs, ok := found(config.SpeechEnginePath(getenv)); ok {
+		ort := strings.TrimSpace(getenv("ORT_DYLIB_PATH"))
+		if ort == "" {
+			ort = engine.DefaultORTDylib
+		}
+		switch {
+		case !accessibleBy(abs, uid, gid, 0o1):
+			log.Printf("QINQIN_HELPER_AS: uid %d cannot run %s; the speech engine runs as the server's user", uid, abs)
+		case !accessibleBy(ort, uid, gid, 0o4):
+			log.Printf("QINQIN_HELPER_AS: uid %d cannot read ORT_DYLIB_PATH (%s); the speech engine runs as the server's user", uid, ort)
+		default:
+			tools[engine.Tool] = abs
+		}
+	}
+	return tools
 }
 
 // helperExe is the binary the launcher runs (a test points it at a copy the
