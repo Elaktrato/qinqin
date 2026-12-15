@@ -42,6 +42,11 @@ type Fits = [
 	Holds<Not<AnswerFits<{ a: string }, { a?: string }>>>,
 	Holds<Not<AnswerFits<{ a: number }, { a: string }>>>,
 	Holds<Not<AnswerFits<{ a: { b: string }[] }, { a: { b: number }[] }>>>,
+	Holds<Not<AnswerFits<never, { a: string }>>>,
+	Holds<Not<AnswerFits<[number, number], number[]>>>,
+	Holds<AnswerFits<number[], number[]>>,
+	Holds<AnswerFits<[number, number][], [number, number][]>>,
+	Holds<AnswerFits<number[][], [number, number][]>>,
 	Holds<Same<Differences<{ a: string; c: number }, { a: string }>, { c: 'not in the Go answer' }>>,
 	Holds<Same<Differences<{ a: string }, { a?: string }>, { a: 'optional in Go' }>>,
 	Holds<Same<Differences<{ a: string }, { a: string | null }>, { a: 'Go can send null' }>>,
@@ -63,6 +68,11 @@ describe('generated API types', () => {
 
 	it('AnswerFits takes what a call may read the answer as (checked by the type check)', () => {
 		const checks: Fits = [
+			true,
+			true,
+			true,
+			true,
+			true,
 			true,
 			true,
 			true,

@@ -5076,7 +5076,7 @@ export interface SearchResult {
 	title: string;
 	subtitle: string;
 	snippet: string;
-	highlights: number[][];
+	highlights: [number, number][];
 	hits: number;
 	link: JournalLink | EntryLink | BookLink;
 }

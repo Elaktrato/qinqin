@@ -51,6 +51,9 @@ func (s *server) routes() []route {
 		{"POST /signin", s.handleSignIn},
 		{"DELETE /wrapped", s.only(s.handleDelete)},
 		{"GET /either", s.handleEither},
+		{"GET /mixed", s.handleMixed},
+		{"GET /pair", s.handlePair},
+		{"GET /commaok", s.handleCommaOK},
 	}
 }
 
@@ -72,6 +75,7 @@ type Thing struct {
 	Untagged bool
 	Opt      []*int `json:"opt"`
 	Big      *int64 `json:"big,string"`
+	Span     [2]int `json:"span"`
 }
 
 // Embedded's members sit in Thing's object.
@@ -223,4 +227,31 @@ func (s *server) handleEither(w http.ResponseWriter, r *http.Request) {
 		out = map[string]any{"ok": false, "reason": "x"}
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+// The walk sees only some of these assignments: the Go type stands.
+func (s *server) handleMixed(w http.ResponseWriter, r *http.Request) {
+	out := map[string]any{"ok": true}
+	if r.URL.Query().Get("x") != "" {
+		out, _ = s.build(r)
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+func pair() (any, error) { return Extra{}, nil }
+
+func (s *server) handlePair(w http.ResponseWriter, r *http.Request) {
+	var v any = "str"
+	if r.URL.Query().Get("x") != "" {
+		v, _ = pair()
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"v": v})
+}
+
+var cache = map[string]any{}
+
+func (s *server) handleCommaOK(w http.ResponseWriter, r *http.Request) {
+	var v any
+	v, _ = cache["k"]
+	writeJSON(w, http.StatusOK, map[string]any{"v": v})
 }

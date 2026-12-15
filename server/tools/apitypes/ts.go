@@ -307,7 +307,19 @@ func (g *tsGen) expr(t types.Type, indent string) (string, error) {
 		}
 		return g.array(u.Elem(), indent)
 	case *types.Array:
-		return g.array(u.Elem(), indent)
+		// A Go array always has its length: a tuple, unless it is long.
+		if u.Len() > 16 {
+			return g.array(u.Elem(), indent)
+		}
+		e, err := g.expr(u.Elem(), indent)
+		if err != nil {
+			return "", err
+		}
+		parts := make([]string, u.Len())
+		for i := range parts {
+			parts[i] = e
+		}
+		return "[" + strings.Join(parts, ", ") + "]", nil
 	case *types.Map:
 		e, err := g.expr(u.Elem(), indent)
 		if err != nil {

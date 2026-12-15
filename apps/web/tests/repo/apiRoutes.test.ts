@@ -40,7 +40,7 @@ export function routeFindings(calls: ApiCall[], routes: string[]): string[] {
 		}
 		if (c.answer.trim() === 'unknown' || c.path === null || c.method === null) continue;
 		const m = matchingRoutes(routes, c.method, c.path);
-		if (m.length === 1) out.push(`${at}: reaches ${m[0]}; name it: api<${c.answer}, '${m[0]}'>(...)`);
+		if (m.length === 1) out.push(`${at}: reaches ${m[0]}; name it: api<${c.answer || 'T'}, '${m[0]}'>(...)`);
 	}
 	return out;
 }
@@ -66,13 +66,17 @@ describe('api() route names', () => {
 			"api<A, 'GET /api/y'>('/api/z');",
 			"api<A>('/api/y?q=1');",
 			"api<unknown>('/api/y');",
-			"api<A, 'GET /api/x/{id}'>(path);"
+			"api<A, 'GET /api/x/{id}'>(path);",
+			"call<A>('/api/y'); this.#api<A>('/api/y'); deps.api('/api/y'); fn.call(this, '/api/y');"
 		].join('\n');
 		expect(routeFindings(apiCalls('f.ts', src), routesHere)).toEqual([
 			'f.ts:2: names GET /api/x/{id} but sends POST /api/x/{}',
 			'f.ts:3: names GET /api/y but sends GET /api/z',
 			"f.ts:4: reaches GET /api/y; name it: api<A, 'GET /api/y'>(...)",
-			'f.ts:6: names GET /api/x/{id} but its path or method is not a literal the guard can check'
+			'f.ts:6: names GET /api/x/{id} but its path or method is not a literal the guard can check',
+			"f.ts:7: reaches GET /api/y; name it: api<A, 'GET /api/y'>(...)",
+			"f.ts:7: reaches GET /api/y; name it: api<A, 'GET /api/y'>(...)",
+			"f.ts:7: reaches GET /api/y; name it: api<T, 'GET /api/y'>(...)"
 		]);
 	});
 

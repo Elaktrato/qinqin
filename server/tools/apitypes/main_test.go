@@ -103,6 +103,10 @@ func TestFixtureAnswers(t *testing.T) {
 		{"'DELETE /wrapped'", "'DELETE /wrapped': void;"},
 		// A map variable given a second literal: either one.
 		{"'GET /either'", "'GET /either': { ok: boolean; } | { ok: boolean; reason: string; };"},
+		// Assignments the walk can't read leave the Go type.
+		{"'GET /mixed'", "'GET /mixed': Record<string, unknown>;"},
+		{"'GET /pair'", "'GET /pair': { v: unknown; };"},
+		{"'GET /commaok'", "'GET /commaok': { v: unknown; };"},
 	} {
 		if got := flat(entry(t, src, "\t"+c.start)); got != c.want {
 			t.Errorf("%s:\n got %s\nwant %s", c.start, got, c.want)
@@ -136,6 +140,7 @@ func TestFixtureMembers(t *testing.T) {
 		Untagged: boolean;
 		opt: (number | null)[];
 		big: string | null;
+		span: [number, number];
 	}`)
 	if got != want {
 		t.Errorf("Thing:\n got %s\nwant %s", got, want)

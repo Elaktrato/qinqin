@@ -102,7 +102,10 @@ func (w *walker) shapeOf(x ast.Expr, e *env) shape {
 		}
 	case *ast.Ident:
 		if obj, ok := w.info.Uses[v].(*types.Var); ok {
-			if cls := w.locals[obj]; len(cls) == 1 || len(cls) > 1 && len(w.calls[obj]) == 0 {
+			// Each rule below holds only when it saw every assignment to the
+			// variable; otherwise its Go type is all the walk can say.
+			all := w.assigns[obj] + w.varDecls[obj]
+			if cls := w.locals[obj]; len(cls) > 0 && len(cls) == all {
 				// One literal, or several (`m := map…{}; if x { m = map…{} }`):
 				// the answer is any of them, each with the keys set later.
 				var alts []shape
@@ -121,7 +124,7 @@ func (w *walker) shapeOf(x ast.Expr, e *env) shape {
 					return &unionShape{alts}
 				}
 			}
-			if cs := w.calls[obj]; len(cs) > 0 && len(w.ifaces[obj]) == len(cs) || len(cs) > 0 && w.locals[obj] == nil && len(w.ifaces[obj]) == 0 {
+			if cs := w.calls[obj]; len(cs) > 0 && len(cs) == all {
 				// The variable only ever holds what these calls return.
 				var alts []shape
 				for _, c := range cs {
@@ -133,7 +136,7 @@ func (w *walker) shapeOf(x ast.Expr, e *env) shape {
 				}
 				return &unionShape{alts}
 			}
-			if vals, ok := w.ifaces[obj]; ok && isInterface(t) && !w.visitingVar[obj] {
+			if vals, ok := w.ifaces[obj]; ok && len(vals) == all && isInterface(t) && !w.visitingVar[obj] {
 				w.visitingVar[obj] = true
 				defer delete(w.visitingVar, obj)
 				var alts []shape

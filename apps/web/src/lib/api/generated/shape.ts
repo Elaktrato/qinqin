@@ -3,9 +3,14 @@
 // may narrow a string or a number to a union of literals (the Go type cannot say which values occur); that alone
 // does not count as a difference.
 
-/** T with every string and number widened, keeping null, undefined and which members are optional. */
+/**
+ * T with every string and number widened, keeping null, undefined, which members are optional and a tuple's length
+ * (Go sends no tuples, so a tuple type does not fit a Go slice).
+ */
 export type Shape<T> = T extends readonly (infer U)[]
-	? Shape<U>[]
+	? number extends T['length']
+		? Shape<U>[]
+		: { [K in keyof T]: Shape<T[K]> }
 	: T extends string
 		? string
 		: T extends number
@@ -34,7 +39,9 @@ export type SameShape<H, G> = Same<Shape<H>, Shape<G>>;
 export type LooseShape<T> = unknown extends T
 	? never
 	: T extends readonly (infer U)[]
-		? LooseShape<U>[]
+		? number extends T['length']
+			? LooseShape<U>[]
+			: { [K in keyof T]: LooseShape<T[K]> }
 		: T extends string
 			? string
 			: T extends number
@@ -48,28 +55,32 @@ export type LooseShape<T> = unknown extends T
 /**
  * true when a call may read the generated answer G as T: every answer Go can send is a T, literals widened (#458).
  * T may leave members out, make them optional or nullable, or be void (the call reads no answer) or unknown (it
- * decodes the answer itself); it may not need a member Go does not always send, nor a non-null value Go can send
- * as null. When G is a union, T reads every alternative (a 204 among them only if T allows void).
+ * decodes the answer itself), but not never; it may not need a member Go does not always send, nor a non-null value
+ * Go can send as null. When G is a union, T reads every alternative (a 204 among them only if T allows void).
  */
-export type AnswerFits<T, G> = unknown extends T
-	? true
-	: [T] extends [void]
+export type AnswerFits<T, G> = [T] extends [never]
+	? false
+	: unknown extends T
 		? true
-		: [LooseShape<G>] extends [Shape<T>]
+		: [T] extends [void]
 			? true
-			: false;
+			: [LooseShape<G>] extends [Shape<T>]
+				? true
+				: false;
 
 /**
  * AnswerFits for a route whose answer is one of several by what the request asks (a preview or an import): T reads
  * at least one alternative, the one the call's request asks for.
  */
-export type AnswerFitsOne<T, G> = unknown extends T
-	? true
-	: [T] extends [void]
+export type AnswerFitsOne<T, G> = [T] extends [never]
+	? false
+	: unknown extends T
 		? true
-		: true extends (G extends unknown ? ([LooseShape<G>] extends [Shape<T>] ? true : false) : never)
+		: [T] extends [void]
 			? true
-			: false;
+			: true extends (G extends unknown ? ([LooseShape<G>] extends [Shape<T>] ? true : false) : never)
+				? true
+				: false;
 
 /** The required members of T. */
 type RequiredKeys<T> = { [K in keyof T]-?: object extends Pick<T, K> ? never : K }[keyof T];

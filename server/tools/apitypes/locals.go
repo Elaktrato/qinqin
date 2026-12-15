@@ -76,6 +76,9 @@ func (w *walker) collectLocals(f *ast.File) {
 			}
 		case *ast.ValueSpec:
 			for i, name := range s.Names {
+				if v, ok := w.info.Defs[name].(*types.Var); ok {
+					w.varDecls[v]++
+				}
 				if v, ok := w.info.Defs[name].(*types.Var); ok && isInterface(v.Type()) {
 					if i < len(s.Values) {
 						w.ifaces[v] = append(w.ifaces[v], s.Values[i])

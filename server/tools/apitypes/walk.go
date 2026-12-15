@@ -61,6 +61,7 @@ type walker struct {
 	calls       map[*types.Var][]*ast.CallExpr // the calls a map or interface variable is set from
 	marshals    map[*types.Var][]ast.Expr      // what json.Marshal made a variable's bytes from
 	assigns     map[*types.Var]int             // how often each variable is assigned
+	varDecls    map[*types.Var]int             // how often each variable is declared with var
 	visited     map[ast.Node]bool
 }
 
@@ -94,6 +95,7 @@ func loadRoutes(dir, apiPkg string) ([]routeInfo, *loaded, error) {
 		calls:       map[*types.Var][]*ast.CallExpr{},
 		marshals:    map[*types.Var][]ast.Expr{},
 		assigns:     map[*types.Var]int{},
+		varDecls:    map[*types.Var]int{},
 	}
 	routeObj := p.Types.Scope().Lookup("route")
 	if routeObj == nil {

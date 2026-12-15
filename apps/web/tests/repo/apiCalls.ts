@@ -136,14 +136,14 @@ export function blankComments(src: string): string {
 }
 
 /**
- * The api(...) calls of one file, with or without type arguments, `deps.api(...)` included (comments and the
- * declaration of api itself left out). A call without type arguments has the answer '' and typeStart = typeEnd at
+ * The api(...) calls of one file, with or without type arguments: `deps.api(...)`, `this.#api(...)` and `call(...)`
+ * (the name the add-on clients and helpers give api) included, comments and the declaration of api itself left out. A call without type arguments has the answer '' and typeStart = typeEnd at
  * the place they would go.
  */
 export function apiCalls(file: string, text: string): ApiCall[] {
 	const out: ApiCall[] = [];
 	const src = blankComments(text);
-	const re = /(?<![\w$#])api\s*(?=[<(])/g;
+	const re = /(?<![\w$#])(?:#?api|(?<!\.)call)\s*(?=[<(])/g;
 	for (let m = re.exec(src); m; m = re.exec(src)) {
 		if (/function\s*$/.test(src.slice(Math.max(0, m.index - 12), m.index))) continue;
 		let open = m.index + m[0].length;
