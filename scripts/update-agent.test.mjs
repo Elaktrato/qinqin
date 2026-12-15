@@ -27,7 +27,7 @@ const signed = (...ds) =>
 // A fake docker that logs its calls and fails the ones that contain
 // dockerFails. A fake cosign logs its verify calls, prints verifyOut and
 // exits with cosignExit; `cosign version` prints cosignVersion.
-function setup({ dockerFails = '', cosign = 'absent', cosignExit = 0, cosignVersion = 'v3.0.2', verifyOut = signed(digest), verify = '' } = {}) {
+function setup({ composePull = true, dockerFails = '', cosign = 'absent', cosignExit = 0, cosignVersion = 'v3.0.2', verifyOut = signed(digest), verify = '' } = {}) {
 	const dir = mkdtempSync(join(tmpdir(), '155-agent-'));
 	const compose = join(dir, 'compose');
 	const updates = join(dir, 'updates');
@@ -39,7 +39,7 @@ function setup({ dockerFails = '', cosign = 'absent', cosignExit = 0, cosignVers
 	const docker = join(dir, 'docker');
 	writeFileSync(
 		docker,
-		`#!/bin/sh\necho "$*" >> "${log}"\ncase "$*" in *"${dockerFails}"*) [ -n "${dockerFails}" ] && exit 1 ;; esac\nexit 0\n`
+		`#!/bin/sh\nif [ "$*" = "compose up --help" ]; then ${composePull ? "echo '      --pull string   Pull image before running'" : 'echo'}; exit 0; fi\necho "$*" >> "${log}"\ncase "$*" in *"${dockerFails}"*) [ -n "${dockerFails}" ] && exit 1 ;; esac\nexit 0\n`
 	);
 	chmodSync(docker, 0o755);
 	const cosignLog = join(dir, 'cosign.log');
@@ -323,4 +323,23 @@ test('an unknown VERIFY_SIGNATURE is refused', () => {
 	assert.notEqual(a.run().status, 0);
 	assert.equal(a.status().state, 'failed');
 	assert.deepEqual(a.calls(), []);
+});
+
+test('output shaped like cosign 3 (a leading newline, the signature and SBOM attestations on one digest) gives that digest', () => {
+	const entry = (type) => ({ critical: { identity: { 'docker-reference': repo }, image: { 'docker-manifest-digest': digest }, type }, optional: {} });
+	const verifyOut = '\n' + JSON.stringify([entry('cosign container image signature'), entry('https://spdx.dev/Document'), entry('https://cyclonedx.org/bom')]) + '\n';
+	const a = setup({ cosign: 'present', verifyOut });
+	a.request(good);
+	const r = a.run();
+	assert.equal(r.status, 0, r.stderr);
+	assert.equal(a.calls()[0], `pull ${repo}@${digest}`);
+});
+
+test('a Compose without up --pull is refused before the host changes', () => {
+	const a = setup({ cosign: 'present', composePull: false });
+	a.request(good);
+	assert.notEqual(a.run().status, 0);
+	assert.match(a.status().message, /docker compose is too old/);
+	assert.deepEqual(a.calls(), []);
+	assert.match(a.env(), fixedOld);
 });

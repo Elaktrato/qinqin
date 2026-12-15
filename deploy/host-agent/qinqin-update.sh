@@ -116,8 +116,8 @@ else
 	signer="$SIGNER_WORKFLOW@refs/tags/$tag"
 fi
 
-# cosign keeps Sigstore's trust root under $HOME, which a systemd service
-# without User= does not set.
+# cosign keeps Sigstore's trust root under $HOME; a systemd service may run
+# without one.
 if [ -z "${HOME:-}" ]; then
 	HOME=$STATE_DIR
 	export HOME
@@ -148,6 +148,13 @@ if [ "$verify" = yes ]; then
 		exit 1
 	fi
 	pinned="$IMAGE_REPO@$digests"
+	# compose must start the verified image without pulling the tag again
+	# (up --pull never); an older Compose without the flag is refused here,
+	# before the host changes, not halfway through.
+	if ! "$DOCKER" compose up --help 2>/dev/null | grep -q -- '--pull'; then
+		status failed "docker compose is too old for a verified update (no up --pull); nothing was changed"
+		exit 1
+	fi
 	status running "pulling $pinned"
 	if ! "$DOCKER" pull "$pinned"; then
 		status failed "docker pull failed"

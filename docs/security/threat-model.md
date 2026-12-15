@@ -286,7 +286,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
 - **Updates by tag are verified only by the host agent with cosign.** The host agent checks the cosign signature of the
   image it updates to (the release workflow at that tag, or main for `latest`) when cosign is installed on the host,
   then pulls and starts the verified digest; without cosign it updates unverified unless `VERIFY_SIGNATURE=require`.
-  `latest` accepts any signed build of `main`, so a moved `latest` can go back to an older one. Portainer, Watchtower
+  `latest` accepts any signed build of `main`, so a moved `latest` can go back to an older one, and a request (which
+  the container writes) may name any older signed release. Portainer, Watchtower
   and a `docker compose pull` by hand take the tag without a check. The hardening guide shows how to verify an image by hand.
 - **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
   sealed secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
