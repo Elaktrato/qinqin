@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"log"
@@ -136,12 +137,6 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 		writeInternal(w, r, err)
 		return
 	}
-	// Audited like the uninstall: after the import committed, and a failed
-	// row is a 500 although the dictionary is installed (#583).
-	if err := s.auditInstall(r.Context(), u.ID, pack.TypeDictionary, packs.RegistryID(pk.Manifest)); err != nil {
-		writeInternal(w, r, err)
-		return
-	}
 	legacyToken := randx.Hex(16)
 	if err := placePack(packsDir, pk.Manifest, pk.Dir, legacyToken); err != nil {
 		// The import is committed: the dictionary is installed. The files
@@ -150,6 +145,14 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 	}
 	// pack.Dir is the stage itself or the one folder inside it; the
 	// deferred cleanup removes what is left of the stage.
+
+	// Audited like the uninstall (#583), once the import committed and its
+	// files are in place; a dropped request no longer stops it, and a failed
+	// row is a 500 although the dictionary is installed.
+	if err := s.auditInstall(context.WithoutCancel(r.Context()), u.ID, pack.TypeDictionary, packs.RegistryID(pk.Manifest)); err != nil {
+		writeInternal(w, r, err)
+		return
+	}
 
 	d, err := dict.ByPack(r.Context(), s.db, pk.Manifest.ID)
 	if err != nil {

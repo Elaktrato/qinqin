@@ -3,8 +3,8 @@ package api
 import (
 	"bufio"
 	"bytes"
+	"fmt"
 	"go/ast"
-	"go/build"
 	"go/importer"
 	"go/parser"
 	"go/token"
@@ -14,7 +14,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
-	"regexp"
 	"runtime"
 	"slices"
 	"strings"
@@ -28,11 +27,20 @@ import (
 // says why it does not.
 //
 // "Reaches" is a static call graph over the non-test sources of
-// server/internal, built with go/types: a call of, or a reference to, a
-// function or method is an edge (closures count as their enclosing
-// function); a call through an interface reaches every method of that name
-// in server/internal whose type implements the interface. A route still
-// needs its own test for the row it writes, as the #583 tests do.
+// server/internal, built with go/types (every internal package checked from
+// source, in dependency order, so a type is one object everywhere):
+//   - a call of, or a reference to, a function or method is an edge from
+//     the function (or closure) it is written in;
+//   - a closure is a node of its own, keyed by its file and line, reached
+//     from the function it is written in unless it is stored;
+//   - a closure or method value stored in a struct (a composite literal's
+//     field, or assigned to a field) is no edge: the struct's owner may call
+//     it later, from another route;
+//   - a call through an interface reaches every method of that name in
+//     server/internal whose type implements the interface.
+//
+// A route still needs its own test for the row it writes, as the #583
+// tests do.
 
 // unauditedAdminWrites are the admin and group-admin write routes that
 // write no audit row, each with the reason. Keep it short: a route that
@@ -84,6 +92,10 @@ func funcKey(fn *types.Func) string {
 	return fn.Pkg().Path() + "." + fn.Name()
 }
 
+// litKey names a closure by the absolute file and line of its func keyword,
+// which is where the runtime places the closure's entry.
+func litKey(file string, line int) string { return fmt.Sprintf("closure %s:%d", file, line) }
+
 // auditGraph is the static call graph of server/internal.
 type auditGraph struct {
 	edges map[string]map[string]bool
@@ -93,12 +105,18 @@ type auditGraph struct {
 	methods map[string][]*types.Func
 }
 
-// exportData maps every package that server/internal depends on to its
-// compiled export data in the build cache (go list -export), so each
-// package is type-checked from its own source with compiled imports.
-func exportData(t *testing.T) map[string]string {
+// internalPackage is one package of server/internal as go list sees it.
+type internalPackage struct {
+	path, dir string
+	files     []string // the Go files this platform builds, no tests
+}
+
+// listPackages runs go list once: the packages server/internal depends on
+// with their compiled export data (the build cache; standard library and
+// modules), and the internal packages themselves in dependency order.
+func listPackages(t *testing.T) (exports map[string]string, internal []internalPackage) {
 	t.Helper()
-	cmd := exec.Command("go", "list", "-export", "-deps", "-f", "{{.ImportPath}} {{.Export}}", "./...")
+	cmd := exec.Command("go", "list", "-export", "-deps", "-f", "{{.ImportPath}}\t{{.Export}}\t{{.Dir}}\t{{join .GoFiles \",\"}}", "./internal/...")
 	cmd.Dir = filepath.Join("..", "..")
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
@@ -106,65 +124,78 @@ func exportData(t *testing.T) map[string]string {
 	if err != nil {
 		t.Fatalf("go list -export: %v\n%s", err, stderr.String())
 	}
-	m := map[string]string{}
+	exports = map[string]string{}
 	sc := bufio.NewScanner(bytes.NewReader(out))
 	for sc.Scan() {
-		path, file, ok := strings.Cut(sc.Text(), " ")
-		if ok && file != "" {
-			m[path] = file
+		f := strings.Split(sc.Text(), "\t")
+		if len(f) != 4 {
+			t.Fatalf("go list line %q", sc.Text())
+		}
+		if f[1] != "" {
+			exports[f[0]] = f[1]
+		}
+		if strings.HasPrefix(f[0], "qinqin/internal/") && f[3] != "" {
+			internal = append(internal, internalPackage{path: f[0], dir: f[2], files: strings.Split(f[3], ",")})
 		}
 	}
-	return m
+	return exports, internal
+}
+
+// internalImporter gives the source-checked package for an internal path
+// and compiled export data for the rest.
+type internalImporter struct {
+	checked map[string]*types.Package
+	gc      types.Importer
+}
+
+func (im internalImporter) Import(path string) (*types.Package, error) {
+	if p, ok := im.checked[path]; ok {
+		return p, nil
+	}
+	return im.gc.Import(path)
 }
 
 func buildAuditGraph(t *testing.T) *auditGraph {
 	t.Helper()
-	exports := exportData(t)
+	exports, internal := listPackages(t)
 	fset := token.NewFileSet()
-	imp := importer.ForCompiler(fset, "gc", func(path string) (io.ReadCloser, error) {
+	im := internalImporter{checked: map[string]*types.Package{}, gc: importer.ForCompiler(fset, "gc", func(path string) (io.ReadCloser, error) {
 		f, ok := exports[path]
 		if !ok {
 			return nil, os.ErrNotExist
 		}
 		return os.Open(f)
-	})
+	})}
 	g := &auditGraph{edges: map[string]map[string]bool{}, ifaces: map[string][]*types.Func{}, methods: map[string][]*types.Func{}}
-	var dirs []string
-	err := filepath.Walk("..", func(path string, info os.FileInfo, err error) error {
-		if err == nil && info.IsDir() {
-			dirs = append(dirs, path)
-		}
-		return err
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, dir := range dirs {
-		bp, err := build.ImportDir(dir, 0) // the files this platform builds
-		if err != nil || bp.Name == "main" {
-			continue // no Go files, or a command
-		}
+	for _, ip := range internal {
 		var files []*ast.File
-		for _, name := range bp.GoFiles {
-			f, err := parser.ParseFile(fset, filepath.Join(dir, name), nil, parser.SkipObjectResolution)
+		for _, name := range ip.files {
+			f, err := parser.ParseFile(fset, filepath.Join(ip.dir, name), nil, parser.SkipObjectResolution)
 			if err != nil {
 				t.Fatal(err)
 			}
 			files = append(files, f)
 		}
-		rel, _ := filepath.Rel("..", dir)
-		path := "qinqin/internal/" + filepath.ToSlash(rel)
-		info := &types.Info{Uses: map[*ast.Ident]types.Object{}, Defs: map[*ast.Ident]types.Object{}, Selections: map[*ast.SelectorExpr]*types.Selection{}}
-		conf := types.Config{Importer: imp, Error: func(error) {}}
-		if _, err := conf.Check(path, fset, files, info); err != nil {
-			t.Fatalf("type-check %s: %v", path, err)
+		info := &types.Info{Uses: map[*ast.Ident]types.Object{}, Defs: map[*ast.Ident]types.Object{}}
+		pkg, err := (&types.Config{Importer: im}).Check(ip.path, fset, files, info)
+		if err != nil {
+			t.Fatalf("type-check %s: %v", ip.path, err)
 		}
-		g.addPackage(files, info)
+		im.checked[ip.path] = pkg
+		g.addPackage(fset, files, info)
 	}
+	g.resolveInterfaces()
 	return g
 }
 
-func (g *auditGraph) addPackage(files []*ast.File, info *types.Info) {
+func (g *auditGraph) edge(from, to string) {
+	if g.edges[from] == nil {
+		g.edges[from] = map[string]bool{}
+	}
+	g.edges[from][to] = true
+}
+
+func (g *auditGraph) addPackage(fset *token.FileSet, files []*ast.File, info *types.Info) {
 	for _, f := range files {
 		for _, decl := range f.Decls {
 			fd, ok := decl.(*ast.FuncDecl)
@@ -175,88 +206,78 @@ func (g *auditGraph) addPackage(files []*ast.File, info *types.Info) {
 			if self == nil {
 				continue
 			}
-			from := funcKey(self)
 			if fd.Recv != nil {
 				g.methods[self.Name()] = append(g.methods[self.Name()], self)
 			}
-			if g.edges[from] == nil {
-				g.edges[from] = map[string]bool{}
-			}
-			stored := storedFuncLits(fd.Body)
-			ast.Inspect(fd.Body, func(n ast.Node) bool {
-				if lit, ok := n.(*ast.FuncLit); ok && stored[lit] {
-					return false
-				}
-				call, ok := n.(*ast.CallExpr)
-				if !ok {
-					return true
-				}
-				id := calledIdent(call.Fun)
-				if id == nil {
-					return true
-				}
-				fn, ok := info.Uses[id].(*types.Func)
-				if !ok {
-					return true
-				}
-				to := funcKey(fn)
-				g.edges[from][to] = true
-				if sig, _ := fn.Type().(*types.Signature); sig != nil && sig.Recv() != nil && types.IsInterface(sig.Recv().Type()) {
-					g.ifaces[from] = append(g.ifaces[from], fn)
-				}
-				return true
-			})
+			key := funcKey(self)
+			g.edge(key, key) // every declared function is a node
+			g.walk(fset, info, fd.Body, key, stored(fd.Body))
 		}
 	}
 }
 
-// storedFuncLits are the closures a function stores in a struct (a field
-// of a composite literal, or assigned to a field) rather than calls or
-// passes on: the struct's owner may call them later, from another route,
-// so they are not part of this function's own calls. A route whose audit
-// row is written by such a stored callback lists the reason in
-// unauditedAdminWrites.
-func storedFuncLits(body *ast.BlockStmt) map[*ast.FuncLit]bool {
-	out := map[*ast.FuncLit]bool{}
+// walk adds the edges of the code in n, written in the function owner.
+func (g *auditGraph) walk(fset *token.FileSet, info *types.Info, n ast.Node, owner string, kept map[ast.Expr]bool) {
+	ast.Inspect(n, func(n ast.Node) bool {
+		switch x := n.(type) {
+		case *ast.FuncLit:
+			pos := fset.Position(x.Type.Func)
+			key := litKey(pos.Filename, pos.Line)
+			g.edge(key, key)
+			if !kept[x] {
+				g.edge(owner, key)
+			}
+			g.walk(fset, info, x.Body, key, kept)
+			return false
+		case ast.Expr:
+			if kept[x] {
+				return false // a method value kept in a struct
+			}
+			id, ok := x.(*ast.Ident)
+			if !ok {
+				return true
+			}
+			fn, ok := info.Uses[id].(*types.Func)
+			if !ok {
+				return true
+			}
+			g.edge(owner, funcKey(fn))
+			if sig, _ := fn.Type().(*types.Signature); sig != nil && sig.Recv() != nil && types.IsInterface(sig.Recv().Type()) {
+				g.ifaces[owner] = append(g.ifaces[owner], fn)
+			}
+		}
+		return true
+	})
+}
+
+// stored are the closures and method values a function keeps in a struct:
+// a composite literal's field value, or the value assigned to a field.
+func stored(body *ast.BlockStmt) map[ast.Expr]bool {
+	out := map[ast.Expr]bool{}
+	keep := func(e ast.Expr) {
+		switch e.(type) {
+		case *ast.FuncLit, *ast.SelectorExpr, *ast.Ident:
+			out[e] = true
+		}
+	}
 	ast.Inspect(body, func(n ast.Node) bool {
 		switch x := n.(type) {
 		case *ast.CompositeLit:
 			for _, e := range x.Elts {
 				if kv, ok := e.(*ast.KeyValueExpr); ok {
-					if lit, ok := kv.Value.(*ast.FuncLit); ok {
-						out[lit] = true
-					}
+					keep(kv.Value)
 				}
 			}
 		case *ast.AssignStmt:
 			for i, lhs := range x.Lhs {
-				if _, ok := lhs.(*ast.SelectorExpr); ok && i < len(x.Rhs) {
-					if lit, ok := x.Rhs[i].(*ast.FuncLit); ok {
-						out[lit] = true
-					}
+				if _, ok := lhs.(*ast.SelectorExpr); ok && len(x.Lhs) == len(x.Rhs) {
+					keep(x.Rhs[i])
 				}
 			}
 		}
 		return true
 	})
 	return out
-}
-
-// calledIdent is the name a call expression calls: f(), x.f(), f[T]().
-func calledIdent(fun ast.Expr) *ast.Ident {
-	switch x := fun.(type) {
-	case *ast.Ident:
-		return x
-	case *ast.SelectorExpr:
-		return x.Sel
-	case *ast.IndexExpr:
-		return calledIdent(x.X)
-	case *ast.IndexListExpr:
-		return calledIdent(x.X)
-	case *ast.ParenExpr:
-		return calledIdent(x.X)
-	}
-	return nil
 }
 
 // resolveInterfaces adds an edge from each interface method call to every
@@ -271,7 +292,7 @@ func (g *auditGraph) resolveInterfaces() {
 			for _, m := range g.methods[call.Name()] {
 				recv := m.Type().(*types.Signature).Recv().Type()
 				if types.Implements(recv, iface) || types.Implements(types.NewPointer(recv), iface) {
-					g.edges[from][funcKey(m)] = true
+					g.edge(from, funcKey(m))
 				}
 			}
 		}
@@ -299,23 +320,23 @@ func (g *auditGraph) reachesAudit(fn string) bool {
 	return false
 }
 
-// closureSuffix is the ".func1", ".func2.1" a closure adds to the runtime
-// name of the function it is declared in.
-var closureSuffix = regexp.MustCompile(`(\.func\d+(\.\d+)*)+$`)
-
-// handlerKey turns a handler's runtime name
-// ("qinqin/internal/api.(*dictAPI).handleX-fm", "...quotaRoute.func1") into
-// the funcKey of the declared function it comes from.
+// handlerKey is the graph node of a route's handler: the method of a method
+// value ("qinqin/internal/api.(*dictAPI).handleX-fm"), or the closure itself
+// (a factory's or an inline handler), by its file and line, never the
+// function it is written in.
 func handlerKey(h any) string {
-	name := runtime.FuncForPC(reflect.ValueOf(h).Pointer()).Name()
-	name = strings.TrimSuffix(name, "-fm")
-	name = closureSuffix.ReplaceAllString(name, "")
+	fn := runtime.FuncForPC(reflect.ValueOf(h).Pointer())
+	name := strings.TrimSuffix(fn.Name(), "-fm")
+	last := name[strings.LastIndex(name, ".")+1:]
+	if strings.HasPrefix(last, "func") || strings.Trim(last, "0123456789") == "" {
+		file, line := fn.FileLine(fn.Entry())
+		return litKey(file, line)
+	}
 	return strings.NewReplacer("(*", "", ")", "").Replace(name)
 }
 
 func TestAdminWritesAreAudited(t *testing.T) {
 	g := buildAuditGraph(t)
-	g.resolveInterfaces()
 	if !g.reachesAudit("qinqin/internal/auth.Users.Create") {
 		t.Fatal("the sweep does not see auth.Users.Create's audit row: the call graph is broken")
 	}

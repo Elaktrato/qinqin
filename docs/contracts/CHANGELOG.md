@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #583 — audit gaps (contract 180)
+
+- **Activity log:** new actions `pack_installed` (`kind`, `packId`: an uploaded, staged or fetched pack, for the
+  administrator who confirmed it), `language_added` (`language`), `ai_endpoint_created` and `ai_endpoint_changed`
+  (`provider`: the endpoint's server-made id; a change also `field`, the members it changed, comma-separated),
+  `group_book_removed` (the book's owner as the target, `groupId`, `bookId`), `group_dictionary_added` and
+  `group_dictionary_removed` (`groupId`, `packId`); switching natural voices is `settings_changed` with
+  `field: "speech"` and `enabled`. The detail vocabulary gains `bookId`. A client shows an action it does not know by
+  its name, as before.
+
 ## Japanese beginner course — a romaji set-up choice (contract 179)
 
 - **`courses/pack.json`**: a Japanese course may ask the set-up `choice: "reading"` (romaji shown or kana only: the
