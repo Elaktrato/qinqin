@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -9,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+	"time"
 
 	"golang.org/x/sys/unix"
 
@@ -63,6 +65,19 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 			tools["tesseract"] = abs
 		}
 	}
+	// What the helper user cannot run or read (a binary or models of the
+	// server's user, under /data) keeps Tesseract with the server.
+	if abs, ok := tools["tesseract"]; ok {
+		prefix := getenv("TESSDATA_PREFIX")
+		switch {
+		case !accessibleBy(abs, uid, gid, 0o1):
+			log.Printf("QINQIN_HELPER_AS: uid %d cannot run %s; the helpers run as the server's user", uid, abs)
+			delete(tools, "tesseract")
+		case prefix != "" && !(accessibleBy(prefix, uid, gid, 0o4) && accessibleBy(prefix, uid, gid, 0o1)):
+			log.Printf("QINQIN_HELPER_AS: uid %d cannot read TESSDATA_PREFIX (%s); the helpers run as the server's user", uid, prefix)
+			delete(tools, "tesseract")
+		}
+	}
 	if len(tools) == 0 {
 		return // nothing to run apart
 	}
@@ -97,9 +112,10 @@ func launchHelper(uid, gid int, tools map[string]string) (*os.File, error) {
 	if err != nil {
 		return nil, err
 	}
+	// Non-blocking: reads and sends on it honour deadlines.
+	_ = unix.SetNonblock(fds[0], true)
 	ours := os.NewFile(uintptr(fds[0]), "helper launcher")
 	theirs := os.NewFile(uintptr(fds[1]), "helper launcher (child)")
-	defer theirs.Close()
 	args := []string{helperLauncherArg}
 	for name, path := range tools {
 		args = append(args, name+"="+path)
@@ -113,7 +129,20 @@ func launchHelper(uid, gid int, tools map[string]string) (*os.File, error) {
 		Credential: &syscall.Credential{Uid: uint32(uid), Gid: uint32(gid), Groups: []uint32{}},
 		Setsid:     true,
 	}
-	if err := cmd.Start(); err != nil {
+	err = cmd.Start()
+	// The child has its copy: ours must go, so that a launcher that ends
+	// reads as the end of the socket.
+	theirs.Close()
+	if err != nil {
+		ours.Close()
+		return nil, err
+	}
+	// The launcher says it is ready once its setup is done; one that fails
+	// before that is not trusted with the helpers, and its end is no reason
+	// to stop.
+	if err := awaitReady(ours); err != nil {
+		_ = cmd.Process.Kill()
+		_ = cmd.Wait()
 		ours.Close()
 		return nil, err
 	}
@@ -125,6 +154,26 @@ func launchHelper(uid, gid int, tools map[string]string) (*os.File, error) {
 		launcherEnded(cmd.Wait())
 	}()
 	return ours, nil
+}
+
+// readyTimeout bounds the wait for a starting launcher.
+var readyTimeout = 10 * time.Second
+
+// awaitReady waits for the launcher's "ready".
+func awaitReady(f *os.File) error {
+	if err := f.SetReadDeadline(time.Now().Add(readyTimeout)); err != nil {
+		return err
+	}
+	defer func() { _ = f.SetReadDeadline(time.Time{}) }()
+	b := make([]byte, 16)
+	n, err := f.Read(b)
+	if err != nil {
+		return fmt.Errorf("no answer from the launcher: %w", err)
+	}
+	if string(b[:n]) != helperproc.Ready {
+		return errors.New("the launcher did not get ready")
+	}
+	return nil
 }
 
 // launcherEnded stops the server once its launcher is gone (a test that
@@ -183,5 +232,5 @@ func helperLauncherCmd(args []string) error {
 	if typ, err := unix.GetsockoptInt(3, unix.SOL_SOCKET, unix.SO_TYPE); err != nil || typ != unix.SOCK_SEQPACKET {
 		return fmt.Errorf("%s: fd 3 is not the server's socket", helperLauncherArg)
 	}
-	return helperproc.Serve(sock, tools, helperproc.Options{Sweep: true})
+	return helperproc.Serve(sock, tools, helperproc.Options{Sweep: true, Ready: true})
 }

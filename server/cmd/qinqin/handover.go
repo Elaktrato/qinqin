@@ -454,6 +454,12 @@ func handOverInside(data, rel string, from, uid, gid int) error {
 // opens it) grants uid:gid read access by its mode bits; a missing file counts
 // as readable (the server reports it itself).
 func readableBy(path string, uid, gid int) bool {
+	return accessibleBy(path, uid, gid, 0o4)
+}
+
+// accessibleBy is readableBy for any access bit (4 read, 1 execute or
+// search).
+func accessibleBy(path string, uid, gid int, bit fs.FileMode) bool {
 	st, err := os.Stat(path)
 	if err != nil {
 		return true
@@ -470,7 +476,7 @@ func readableBy(path string, uid, gid int) bool {
 			}
 		}
 	}
-	return allows(st, uid, gid, 0o4)
+	return allows(st, uid, gid, bit)
 }
 
 // allows reports whether st's mode bits grant uid:gid the access bit (4 read,

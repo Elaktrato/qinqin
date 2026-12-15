@@ -20,6 +20,10 @@ func withLauncher(t *testing.T, names map[string]string) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Pollable, as the server's end is: sends go through the deadline path.
+	if err := unix.SetNonblock(fds[0], true); err != nil {
+		t.Fatal(err)
+	}
 	ours := os.NewFile(uintptr(fds[0]), "server")
 	theirs := os.NewFile(uintptr(fds[1]), "launcher")
 	served := make(chan error, 1)

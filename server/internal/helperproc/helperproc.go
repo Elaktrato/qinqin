@@ -180,7 +180,7 @@ func runThrough(ctx context.Context, sock *os.File, c Cmd) error {
 		errFd = int(p.theirs[1].Fd())
 	}
 	rights := unix.UnixRights(int(ctlTheirs.Fd()), int(p.theirs[0].Fd()), int(p.theirs[1].Fd()), errFd)
-	err = unix.Sendmsg(int(sock.Fd()), msg, rights, nil, 0)
+	err = send(ctx, sock, msg, rights)
 	ctlTheirs.Close()
 	p.closeTheirs()
 	if err != nil {
@@ -244,6 +244,37 @@ func runThrough(ctx context.Context, sock *os.File, c Cmd) error {
 	return nil
 }
 
+// sendWait bounds a send to the launcher that its queue holds up (a
+// launcher that stopped reading).
+const sendWait = 5 * time.Second
+
+// send writes one request to the launcher, giving up at ctx's end or after
+// sendWait; sock may be blocking (a test's) or non-blocking (pollable).
+func send(ctx context.Context, sock *os.File, msg, rights []byte) error {
+	deadline := time.Now().Add(sendWait)
+	if d, ok := ctx.Deadline(); ok && d.Before(deadline) {
+		deadline = d
+	}
+	if err := sock.SetWriteDeadline(deadline); err != nil {
+		// Not pollable: a plain send.
+		return unix.Sendmsg(int(sock.Fd()), msg, rights, nil, 0)
+	}
+	defer func() { _ = sock.SetWriteDeadline(time.Time{}) }()
+	raw, err := sock.SyscallConn()
+	if err != nil {
+		return err
+	}
+	var sendErr error
+	err = raw.Write(func(fd uintptr) bool {
+		sendErr = unix.Sendmsg(int(fd), msg, rights, nil, unix.MSG_DONTWAIT)
+		return !errors.Is(sendErr, unix.EAGAIN)
+	})
+	if err != nil {
+		return err
+	}
+	return sendErr
+}
+
 // waitOutput waits for the output copies; past delay (a grandchild that
 // kept the pipes open) it closes our ends.
 func waitOutput(wg *sync.WaitGroup, p *pipes, delay time.Duration) {
@@ -273,7 +304,13 @@ type Options struct {
 	// of its user and reaps them (it is their subreaper), so a tool that
 	// escaped its process group never outlives its run to watch later ones.
 	Sweep bool
+	// Ready writes Ready on sock once the setup is done, before the first
+	// request is read.
+	Ready bool
 }
+
+// Ready is what a launcher says once it serves.
+const Ready = "ready"
 
 // runs counts the active runs; the sweep holds it while it kills and reaps,
 // so no run starts meanwhile.
@@ -313,6 +350,11 @@ func Serve(sock *os.File, tools map[string]string, opt Options) error {
 	active := &runs{sweep: opt.Sweep}
 	if opt.Sweep {
 		if err := unix.Prctl(unix.PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0); err != nil {
+			return err
+		}
+	}
+	if opt.Ready {
+		if _, err := sock.Write([]byte(Ready)); err != nil {
 			return err
 		}
 	}

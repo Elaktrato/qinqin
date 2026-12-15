@@ -11,6 +11,15 @@ import (
 	"qinqin/internal/helperproc"
 )
 
+// freeUID skips a test whose launcher would sweep the processes of a uid
+// something on this machine already runs as.
+func freeUID(t *testing.T, uid int) {
+	t.Helper()
+	if pid, found := processOf(uid); found {
+		t.Skipf("uid %d runs process %d here; its launcher would kill it", uid, pid)
+	}
+}
+
 // TestMain lets the test binary stand in for qinqin when launchHelper
 // starts it as the launcher (os.Executable is the test binary).
 func TestMain(m *testing.M) {
@@ -64,6 +73,7 @@ func TestHelperLauncherRunsAsTheHelperUserAsRoot(t *testing.T) {
 	must(t, os.WriteFile(secret, []byte("server data"), 0o600))
 	must(t, os.Chown(secret, 10001, 10001))
 	tools := map[string]string{"sh": "/bin/sh"}
+	freeUID(t, 10002)
 	f, err := launchHelper(10002, 10002, tools)
 	if err != nil {
 		t.Fatal(err)
@@ -106,6 +116,7 @@ func TestHelperLauncherSweepsEscapedProcessesAsRoot(t *testing.T) {
 	helperExe = func() (string, error) { return exe, nil }
 	defer func() { helperExe = saved }()
 	tools := map[string]string{"sh": "/bin/sh"}
+	freeUID(t, 10003)
 	f, err := launchHelper(10003, 10003, tools)
 	must(t, err)
 	helperproc.SetLauncher(f)
@@ -139,6 +150,22 @@ func TestProcessOf(t *testing.T) {
 	}
 	if pid, found := processOf(4093000); found {
 		t.Fatalf("process %d of an unused uid", pid)
+	}
+}
+
+// TestHelperLauncherThatFailsItsSetupIsNotUsedAsRoot: a launcher that ends
+// before it says it is ready (here: it cannot run the binary at all) is not
+// used, and its end does not stop the server.
+func TestHelperLauncherThatFailsItsSetupIsNotUsedAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	saved := helperExe
+	helperExe = func() (string, error) { return "/bin/false", nil }
+	defer func() { helperExe = saved }()
+	if f, err := launchHelper(10004, 10004, map[string]string{"sh": "/bin/sh"}); err == nil {
+		f.Close()
+		t.Fatal("a launcher that never got ready was used")
 	}
 }
 

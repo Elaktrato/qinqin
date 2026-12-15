@@ -255,8 +255,9 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   one run cannot attach to another, and whenever no run is active the launcher kills every other process of its user,
   so nothing an exploited run left behind outlives it. If the launcher itself ends (something of its user killed it),
   the server stops, so that the restart clears that user's processes. The helpers' uid must belong to nothing else:
-  the launcher does not start while any process runs as that uid (the log says so). A `TESSDATA_PREFIX` you set must be readable
-  by uid 10002 (the image's own models are). Without a root start, or with `QINQIN_HELPER_AS=` empty, Tesseract runs as
+  the launcher does not start while any process runs as that uid (the log says so). A `QINQIN_TESSERACT` or `TESSDATA_PREFIX` you set must be
+  usable by uid 10002 (the image's own are); otherwise the log says so and Tesseract runs as the server's user. A
+  launcher that fails to start is not used either. Without a root start, or with `QINQIN_HELPER_AS=` empty, Tesseract runs as
   the server's user. It reads only a JPEG the server has decoded and encoded again itself.
 - **Resource caps** (`mem_limit`, `cpus` in the compose file) are commented out on purpose; set them once you know
   your instance's needs, after the first seed. The natural voice needs about 400 MB per loaded language
