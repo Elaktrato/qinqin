@@ -59,8 +59,13 @@ func dropRoot(getenv func(string) string) error {
 		return nil
 	}
 	uid, gid, ok, err := runAs(getenv("QINQIN_RUN_AS"))
-	if err != nil || !ok {
+	if err != nil {
 		return err
+	}
+	if !ok {
+		// Root on purpose (rootless Docker): the helpers still need not be.
+		helpersApartFromRoot(getenv)
+		return nil
 	}
 	data := getenv("QINQIN_DATA")
 	if data == "" {
@@ -122,6 +127,7 @@ func dropRoot(getenv func(string) string) error {
 		case err != nil:
 			log.Printf("QINQIN_RUN_AS: cannot lock %s (%v), so the server stays on uid 0", data, err)
 			holdShared(data)
+			helpersApartFromRoot(getenv)
 			return nil
 		case owned:
 			f.Close()
@@ -129,12 +135,14 @@ func dropRoot(getenv func(string) string) error {
 		case busy:
 			log.Printf("QINQIN_RUN_AS: another process uses %s as root, so this one stays on uid 0 too; restart the container to hand it over", data)
 			stayRoot(f)
+			helpersApartFromRoot(getenv)
 			return nil
 		default:
 			why := handOverAll(getenv, data, uid, gid)
 			if why != "" {
 				log.Printf("QINQIN_RUN_AS: %s, so the server stays on uid 0", why)
 				stayRoot(f)
+				helpersApartFromRoot(getenv)
 				return nil
 			}
 			if f != nil {
@@ -150,6 +158,15 @@ func dropRoot(getenv func(string) string) error {
 		handOverHostDirsOnly(getenv, data, uid, gid)
 	}
 	return switchTo(getenv, uid, gid)
+}
+
+// helpersApartFromRoot starts the helper launcher for a process that stays
+// on uid 0 while it still could switch: Tesseract then runs as the helpers'
+// user rather than as root.
+func helpersApartFromRoot(getenv func(string) string) {
+	if hasDropCaps() {
+		startHelperLauncher(getenv, 0)
+	}
 }
 
 // switchTo drops the process to uid:gid for good, after starting the helper

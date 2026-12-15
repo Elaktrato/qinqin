@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -210,5 +212,42 @@ func TestAccessibleByFollowsLinksAsRoot(t *testing.T) {
 	must(t, os.Symlink(bin, inner))
 	if accessibleBy(inner, 10002, 10002, 0o1) {
 		t.Fatal("a link the helper user cannot reach counted as usable")
+	}
+}
+
+// TestHelpersApartFromARootServerAsRoot: a server that stays on uid 0 on
+// purpose (an empty QINQIN_RUN_AS) still runs Tesseract as the helpers' user.
+func TestHelpersApartFromARootServerAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "helpers" {
+		exe := os.Getenv("QINQIN_TEST_HELPER_BIN")
+		helperExe = func() (string, error) { return exe, nil }
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()) + " helpers=" + strconv.FormatBool(helperproc.Enabled()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	freeUID(t, 10005)
+	dir, err := os.MkdirTemp("", "qinqin-helper-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	self, err := os.ReadFile(os.Args[0])
+	must(t, err)
+	exe := filepath.Join(dir, "qinqin.test")
+	must(t, os.WriteFile(exe, self, 0o755))
+	// The launcher needs a tool: a stand-in tesseract it can run.
+	tess := filepath.Join(dir, "tesseract")
+	must(t, os.WriteFile(tess, []byte("#!/bin/sh\n"), 0o755))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestHelpersApartFromARootServerAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=helpers", "QINQIN_TEST_HELPER_BIN="+exe,
+		"QINQIN_RUN_AS=", "QINQIN_HELPER_AS=10005:10005", "QINQIN_TESSERACT="+tess, "QINQIN_DATA="+filepath.Join(dir, "data"))
+	out, err := cmd.Output()
+	if err != nil || string(out) != "uid=0 helpers=true" {
+		t.Fatalf("%v: %s", err, out)
 	}
 }
