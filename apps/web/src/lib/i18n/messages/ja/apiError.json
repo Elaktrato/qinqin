@@ -163,7 +163,7 @@
 	"apiError.photoTooLarge": "この写真は大きすぎます。",
 	"apiError.preconditionFailed": "サーバー上のファイルが変更されました。ダウンロードを最初からやり直してください。",
 	"apiError.providerAccountExists": "このメールアドレスのアカウントはすでにあります。そのアカウントにログインし、「設定」の「アカウント」でこのサービスを連携してください。",
-	"apiError.providerDisabled": "このプロバイダーはこのサーバーでオフになっています。「設定 → AI」で別のプロバイダーを選んでください。",
+	"apiError.providerDisabled": "この申請のサインインサービスはオフになっているため、アカウントはサインインできません。サービスをオンに戻すか、申請を却下してください。",
 	"apiError.providerDiscoveryFailed": "issuer URLからサービスの設定を読み取れませんでした。URLを確認するか、オフにして保存してください。",
 	"apiError.providerFailed": "アップデートのプロバイダーがアップデートを受け付けませんでした。",
 	"apiError.providerHasLinks": "このサービスにはまだ連携しているアカウントがあります。削除せずにオフにしてください。",

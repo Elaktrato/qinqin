@@ -163,7 +163,7 @@
 	"apiError.photoTooLarge": "Dieses Foto ist zu groß.",
 	"apiError.preconditionFailed": "Die Datei hat sich auf dem Server geändert. Starte den Download noch einmal.",
 	"apiError.providerAccountExists": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse. Melde dich mit diesem Konto an und verknüpfe dann diesen Dienst unter Einstellungen, Konto.",
-	"apiError.providerDisabled": "Dieser Anbieter ist auf diesem Server ausgeschaltet. Wähle unter Einstellungen → KI einen anderen.",
+	"apiError.providerDisabled": "Der Anmeldedienst dieser Registrierung ist ausgeschaltet, daher könnte sich das Konto nicht anmelden. Schalte den Dienst wieder ein oder lehne die Registrierung ab.",
 	"apiError.providerDiscoveryFailed": "Die Einstellungen des Dienstes ließen sich nicht über die Issuer-URL abrufen. Prüf die URL oder speichere den Dienst ausgeschaltet.",
 	"apiError.providerFailed": "Der Update-Dienst hat das Update nicht angenommen.",
 	"apiError.providerHasLinks": "Mit diesem Dienst sind noch Konten verknüpft. Schalte ihn stattdessen aus.",

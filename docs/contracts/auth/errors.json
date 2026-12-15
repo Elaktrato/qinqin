@@ -56,6 +56,7 @@
   "invalid_provider": {"status": 422, "meaning": "A sign-in provider's settings are not valid; field names the slug, name, issuer (https without query or fragment; it cannot change), clientId or scopes."},
   "provider_slug_taken": {"status": 409, "meaning": "Another sign-in provider already uses this short name."},
   "provider_discovery_failed": {"status": 422, "meaning": "Saving an enabled provider: its issuer could not be discovered over HTTPS with the same issuer, an HTTPS token endpoint and keys, and S256 PKCE when it lists methods; reason is a word (issuer_mismatch, insecure, blocked, timeout, document, no_pkce, failed). Save it disabled to keep the settings."},
+  "provider_disabled": {"status": 409, "meaning": "Approving a sign-up through a sign-in provider that is turned off now (#379, registrations.json): the account could not sign in. Turn the provider on again, or deny the sign-up."},
   "provider_has_links": {"status": 409, "meaning": "A sign-in provider with linked accounts cannot be deleted (links counts them); disable it instead."},
   "confirmation_invalid": {"status": 403, "meaning": "The passkeyConfirmation or providerConfirmation (#337) of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm again."},
   "email_login_unavailable": {"status": 409, "meaning": "Sign-in by emailed code is switched off (or the server has no mail): use the password."},

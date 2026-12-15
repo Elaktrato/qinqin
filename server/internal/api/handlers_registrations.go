@@ -168,6 +168,8 @@ func (s *adminAPI) handleApproveRegistration(w http.ResponseWriter, r *http.Requ
 		writeNoGroup(w)
 	case errors.Is(err, auth.ErrUsernameTaken):
 		writeError(w, http.StatusConflict, "username_taken", "That username is taken.")
+	case errors.Is(err, auth.ErrOIDCProviderDisabled):
+		writeError(w, http.StatusConflict, "provider_disabled", "The sign-in provider of this sign-up is turned off, so the account could not sign in. Turn it on again, or deny the sign-up.")
 	case errors.Is(err, auth.ErrOIDCProviderNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "No such sign-in provider.")
 	case errors.Is(err, auth.ErrOIDCSubjectTaken):

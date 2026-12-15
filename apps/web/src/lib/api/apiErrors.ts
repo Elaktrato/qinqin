@@ -53,6 +53,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	invalid_provider: 'apiError.invalidProvider',
 	provider_slug_taken: 'apiError.providerSlugTaken',
 	provider_discovery_failed: 'apiError.providerDiscoveryFailed',
+	provider_disabled: 'apiError.providerDisabled',
 	provider_has_links: 'apiError.providerHasLinks',
 	smtp_test_failed: 'apiError.smtpTestFailed',
 	code_invalid: 'apiError.codeInvalid',

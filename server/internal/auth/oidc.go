@@ -37,6 +37,9 @@ var (
 	ErrOIDCLinkNotFound     = errors.New("oidc link not found")
 	ErrOIDCSubjectTaken     = errors.New("oidc subject linked to another account")
 	ErrOIDCAlreadyLinked    = errors.New("account already linked to this provider")
+	// ErrOIDCProviderDisabled: a provider sign-up waits for a provider that
+	// is turned off now; its account could not sign in (#379).
+	ErrOIDCProviderDisabled = errors.New("oidc provider disabled")
 	ErrLastSignInMethod     = errors.New("last sign-in method")
 	// ErrNoSealer: a client secret cannot be stored without QINQIN_SECRET.
 	ErrNoSealer = errors.New("no QINQIN_SECRET to seal with")
@@ -747,10 +750,13 @@ func HasPassword(ctx context.Context, q dbx.Querier, userID int64) (bool, error)
 
 // CreateOIDCUser creates a password-less account linked to a provider's
 // subject in one transaction, spending invite when it is not "" (a group
-// invite joins the group). The email is stored unverified. grant is what
-// the provider's groups claim maps to (#379): its groups joined, the admin
-// role given when it says so. Audited oidc_user_created.
-func CreateOIDCUser(ctx context.Context, sqlDB *sql.DB, invite string, nu NewUser, providerID int64, subject string, email *string, grant OIDCGroupGrant) (model.User, error) {
+// invite joins the group). The email is stored unverified. groups are the
+// values of the provider's groups claim (#379): what the rules map them to
+// is read inside the transaction, after its first write (so a rule removed
+// meanwhile grants nothing), its groups joined and the admin role given
+// when a rule says so. ErrOIDCNotLinked when the provider was disabled or
+// closed to sign-ups meanwhile. Audited oidc_user_created.
+func CreateOIDCUser(ctx context.Context, sqlDB *sql.DB, invite string, nu NewUser, providerID int64, subject string, email *string, groups []string) (model.User, error) {
 	nu.Hash, nu.EmailVerified, nu.Admin, nu.MustChange = "", false, false, false
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -769,7 +775,14 @@ func CreateOIDCUser(ctx context.Context, sqlDB *sql.DB, invite string, nu NewUse
 	if _, err := addOIDCLink(ctx, tx, u.ID, providerID, subject, email); err != nil {
 		return model.User{}, err
 	}
-	slug, err := providerSlug(ctx, tx, providerID)
+	var slug string
+	switch err := tx.QueryRowContext(ctx, `SELECT slug FROM oidc_providers WHERE id = ? AND enabled = 1 AND allow_signup = 1`, providerID).Scan(&slug); {
+	case errors.Is(err, sql.ErrNoRows):
+		return model.User{}, ErrOIDCNotLinked
+	case err != nil:
+		return model.User{}, fmt.Errorf("check provider: %w", err)
+	}
+	grant, err := MapOIDCGroups(ctx, tx, providerID, groups)
 	if err != nil {
 		return model.User{}, err
 	}

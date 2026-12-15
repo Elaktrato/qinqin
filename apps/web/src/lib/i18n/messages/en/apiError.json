@@ -163,7 +163,7 @@
 	"apiError.photoTooLarge": "This photo is too large.",
 	"apiError.preconditionFailed": "The file changed on the server. Start the download again.",
 	"apiError.providerAccountExists": "An account with this email address already exists. Sign in to it and link this service under Settings, Account.",
-	"apiError.providerDisabled": "This provider is turned off on this server. Choose another one in Settings → AI.",
+	"apiError.providerDisabled": "This sign-up's sign-in service is turned off, so the account could not sign in. Turn the service on again, or deny the sign-up.",
 	"apiError.providerDiscoveryFailed": "The service’s settings could not be read from the issuer URL. Check it, or save the service turned off.",
 	"apiError.providerFailed": "The update provider did not accept the update.",
 	"apiError.providerHasLinks": "Accounts are still linked to this service. Turn it off instead.",

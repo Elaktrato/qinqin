@@ -180,15 +180,11 @@ func CreateOIDCSignUp(ctx context.Context, sqlDB *sql.DB, set Settings, su OIDCS
 	if su.Email != "" {
 		email = &su.Email
 	}
-	grant, err := MapOIDCGroups(ctx, sqlDB, su.ProviderID, su.Groups)
-	if err != nil {
-		return model.User{}, err
-	}
 	var u model.User
 	err = eachOIDCUsername(ctx, sqlDB, su, func(name string) error {
 		nu.Username = name
 		var e error
-		u, e = CreateOIDCUser(ctx, sqlDB, su.Invite, nu, su.ProviderID, su.Subject, email, grant)
+		u, e = CreateOIDCUser(ctx, sqlDB, su.Invite, nu, su.ProviderID, su.Subject, email, su.Groups)
 		return e
 	})
 	if err == nil && u.ID == 0 {

@@ -166,6 +166,10 @@ func TestOIDCSignUpWaitsAndApprovalLinks(t *testing.T) {
 	set := auth.Settings{EmailPolicy: "optional"}
 	// A provider closed to sign-ups since the sign-in began queues nothing.
 	closed := mkProvider(t, ps, "closed")
+	shut := false
+	if _, err := ps.Update(ctx, closed.ID, auth.OIDCProviderUpdate{AllowSignup: &shut}); err != nil {
+		t.Fatal(err)
+	}
 	if err := auth.SubmitOIDCRegistration(ctx, ps.DB, set, auth.OIDCSignUp{ProviderID: closed.ID, Subject: "x"}, ""); !errors.Is(err, auth.ErrOIDCNotLinked) {
 		t.Errorf("provider without sign-ups: %v, want ErrOIDCNotLinked", err)
 	}
@@ -245,6 +249,25 @@ func TestOIDCSignUpWaitsAndApprovalLinks(t *testing.T) {
 	ps.DB.QueryRow(`SELECT COUNT(*) FROM registration_requests WHERE oidc_provider_id = ?`, other2.ID).Scan(&waiting)
 	if waiting != 0 {
 		t.Errorf("requests of a deleted provider = %d", waiting)
+	}
+	// A provider turned off meanwhile: the approval is refused (the account
+	// could not sign in), and the direct sign-up makes nothing.
+	if err := auth.SubmitOIDCRegistration(ctx, ps.DB, set, auth.OIDCSignUp{ProviderID: prov.ID, Subject: "s6"}, ""); err != nil {
+		t.Fatal(err)
+	}
+	off := false
+	if _, err := ps.Update(ctx, prov.ID, auth.OIDCProviderUpdate{Enabled: &off}); err != nil {
+		t.Fatal(err)
+	}
+	all, _ := auth.ListRegistrations(ctx, ps.DB)
+	if _, _, err := auth.ApproveRegistration(ctx, ps.DB, admin, all[len(all)-1].ID, nil, false); !errors.Is(err, auth.ErrOIDCProviderDisabled) {
+		t.Errorf("approve with the provider off: %v, want ErrOIDCProviderDisabled", err)
+	}
+	if _, err := auth.CreateOIDCSignUp(ctx, ps.DB, set, auth.OIDCSignUp{ProviderID: prov.ID, Subject: "s7"}); !errors.Is(err, auth.ErrOIDCNotLinked) {
+		t.Errorf("direct sign-up with the provider off: %v, want ErrOIDCNotLinked", err)
+	}
+	if _, err := ps.Update(ctx, prov.ID, auth.OIDCProviderUpdate{Enabled: &on}); err != nil {
+		t.Fatal(err)
 	}
 	// The required email policy refuses a provider without a usable address.
 	if err := auth.SubmitOIDCRegistration(ctx, ps.DB, auth.Settings{EmailPolicy: "required"},

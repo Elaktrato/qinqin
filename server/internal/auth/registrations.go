@@ -280,7 +280,9 @@ func takeRequest(ctx context.Context, tx *sql.Tx, id int64) (waitingRequest, err
 // claim may map to is never given here. mailOK: mail is configured.
 // ErrRequestNotFound, ErrGroupNotFound, ErrUsernameTaken (an account took the
 // name meanwhile), ErrOIDCSubjectTaken (an account linked the provider
-// account meanwhile), ErrOIDCProviderNotFound (its provider is gone).
+// account meanwhile), ErrOIDCProviderNotFound (its provider is gone),
+// ErrOIDCProviderDisabled (its provider is turned off: the account could
+// not sign in).
 func ApproveRegistration(ctx context.Context, sqlDB *sql.DB, actorID, id int64, groupIDs []int64, mailOK bool) (model.User, Decision, error) {
 	groups := slices.Clone(groupIDs)
 	slices.Sort(groups)
@@ -341,9 +343,15 @@ func ApproveRegistration(ctx context.Context, sqlDB *sql.DB, actorID, id int64, 
 // linkApprovedOIDC links the account just made from a provider sign-up to
 // its provider account (audited oidc_user_created, like a sign-up).
 func linkApprovedOIDC(ctx context.Context, tx *sql.Tx, userID int64, w waitingRequest) error {
-	slug, err := providerSlug(ctx, tx, w.oidcProvider.Int64)
-	if err != nil {
-		return err
+	var slug string
+	var enabled bool
+	switch err := tx.QueryRowContext(ctx, `SELECT slug, enabled FROM oidc_providers WHERE id = ?`, w.oidcProvider.Int64).Scan(&slug, &enabled); {
+	case errors.Is(err, sql.ErrNoRows):
+		return ErrOIDCProviderNotFound
+	case err != nil:
+		return fmt.Errorf("read provider: %w", err)
+	case !enabled:
+		return ErrOIDCProviderDisabled
 	}
 	var other int64
 	switch err := tx.QueryRowContext(ctx, `SELECT user_id FROM oidc_links WHERE provider_id = ? AND subject = ?`,
