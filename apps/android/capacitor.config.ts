@@ -9,14 +9,13 @@ const identity = JSON.parse(readFileSync(join(__dirname, 'identity.json'), 'utf8
 };
 
 // No `server.url`: the server is the person's own and is entered at run time (MainActivity builds the
-// config from the saved address). webDir holds only the first-run screen (npm run build:web).
+// config from the saved address). webDir holds only the first-run screen (npm run build:web). The CLI reads this
+// file (cap sync); the app does not, so run-time options (logging, mixed content, the WebView's background) are
+// set in android/app/src/main/java/qinqin/shell/ShellConfig.java.
 const config: CapacitorConfig = {
 	appId: identity.appId,
 	appName: identity.appName,
-	webDir: 'www',
-	android: {
-		allowMixedContent: false
-	}
+	webDir: 'www'
 };
 
 export default config;
