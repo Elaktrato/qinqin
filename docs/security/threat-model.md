@@ -222,7 +222,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| E | A crafted image or text exploits Tesseract or the speech engine | Separate processes; both run as uid 10002 (unreadable binaries, launcher kills its user's other processes between runs; the server stops if the launcher ends); Tesseract only sees a JPEG the server encoded itself; the speech engine gets input from at most 200 code points of normalised text, only the ONNX Runtime library path in its environment and its pack as descriptors, never a path into `/data` | Both share the network, files everyone may read (a secret mounted world-readable) and, while runs overlap, each other's runs: a speech engine that runs for minutes beside a photo's Tesseract (accepted, #574) |
+| E | A crafted image or text exploits Tesseract or the speech engine | Separate processes; both run as uid 10002 (unreadable binaries, launcher kills its user's processes outside active runs whenever a run ends; the server stops if the launcher ends); Tesseract only sees a JPEG the server encoded itself; the speech engine gets input from at most 200 code points of normalised text, only the ONNX Runtime library path in its environment and its pack as descriptors, never a path into `/data` | Both share the network, files everyone may read (a secret mounted world-readable) and, while runs overlap, each other's runs: a speech engine that runs for minutes beside a photo's Tesseract (accepted, #574) |
 | D | A helper hangs or eats memory | Timeouts, concurrency limits, the speech queue, idle unload | none |
 
 ### 10. AI providers as content
@@ -284,10 +284,11 @@ Decisions the project made on purpose. A change to one of them is a change to th
   email addresses are never revealed.
 - **Offline data on a signed-in device.** The service worker cache stays until sign-out.
 - **The native helpers share one user.** Tesseract and the speech engine both run as uid 10002 (`QINQIN_HELPER_AS`)
-  with no access to `/data` or the server's process, but share the container's network and each other: the launcher
-  sweeps its user's processes only when no run is active, and a speech engine stays up between clips (until
-  `QINQIN_SPEECH_IDLE`), so code execution in one can reach a run of the other while both are up (a photo's text, a
-  clip's text, the speech pack's files). Their binaries are unreadable to that user, so neither attaches to the other.
+  with no access to `/data` or the server's process, but share the container's network and each other: a speech engine
+  stays up between clips (until `QINQIN_SPEECH_IDLE`), so code execution in one can reach a run of the other while both
+  are up (a photo's text, a clip's text, the speech pack's files). When a run ends the launcher kills its user's
+  processes outside the active runs' process groups; one that moved itself into such a group lives until that run
+  ends. Their binaries are unreadable to that user, so neither attaches to the other.
 - **Private reach is the admin's choice.** `QINQIN_*_ALLOW_PRIVATE` lets one feature's outbound requests reach the LAN.
 - **An identity provider the admin trusts for the second step.** When the admin trusts a service's own second step,
   that service's sign-in is enough.

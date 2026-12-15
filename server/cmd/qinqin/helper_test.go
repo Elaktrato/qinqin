@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -379,5 +380,78 @@ func TestHelperToolsKeepWhatTheHelperCannotUseAsRoot(t *testing.T) {
 	got = helperTools(env("QINQIN_SPEECH_ENGINE", filepath.Join(dir, "missing")), 10002, 10002)
 	if _, ok := got[engine.Tool]; ok {
 		t.Fatalf("a missing engine: %v", got)
+	}
+}
+
+// TestHelperLauncherSweepsBesideALongRunAsRoot: while a run stays up (a
+// speech engine between clips), what another run left outside its process
+// group still goes when that run ends; the long run is left alone.
+func TestHelperLauncherSweepsBesideALongRunAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir, err := os.MkdirTemp("", "qinqin-helper-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	self, err := os.ReadFile(os.Args[0])
+	must(t, err)
+	exe := filepath.Join(dir, "qinqin.test")
+	must(t, os.WriteFile(exe, self, 0o755))
+	saved := helperExe
+	helperExe = func() (string, error) { return exe, nil }
+	defer func() { helperExe = saved }()
+	freeUID(t, 10007)
+	f, err := launchHelper(10007, 10007, map[string]string{"sh": "/bin/sh"})
+	must(t, err)
+	helperproc.SetLauncher(f, "sh")
+	defer func() {
+		helperproc.SetLauncher(nil)
+		f.Close()
+	}()
+	// The long run: up until killed.
+	inR, inW, err := os.Pipe()
+	must(t, err)
+	outR, outW, err := os.Pipe()
+	must(t, err)
+	defer inW.Close()
+	defer outR.Close()
+	long, err := helperproc.Start(helperproc.Cmd{Tool: "sh", Args: []string{"-c", "echo up; exec sleep 602"}, Stdin: inR, Stdout: outW})
+	inR.Close()
+	outW.Close()
+	must(t, err)
+	defer func() {
+		long.Kill()
+		<-long.Done()
+	}()
+	up := make([]byte, 3)
+	if _, err := io.ReadFull(outR, up); err != nil {
+		t.Fatalf("the long run did not start: %v", err)
+	}
+	count := func(what string) string {
+		// The pattern is built so that the shell running it does not match.
+		return `n=0; for c in /proc/[0-9]*/cmdline; do tr '\0' ' ' < "$c" 2>/dev/null | grep -q "^` + what + `" && n=$((n+1)); done; echo $n`
+	}
+	run := func(script string) string {
+		var out bytes.Buffer
+		if err := helperproc.Run(context.Background(), helperproc.Cmd{Tool: "sh", Args: []string{"-c", script}, Stdout: &out}); err != nil {
+			t.Fatal(err)
+		}
+		return strings.TrimSpace(out.String())
+	}
+	escaped := count("slee[p] 601")
+	if got := run("setsid sleep 601 </dev/null >/dev/null 2>&1 & c() { " + escaped + "; }; while [ \"$(c)\" != 1 ]; do :; done; c"); got != "1" {
+		t.Fatalf("the escaped process did not start: %q", got)
+	}
+	if got := run(escaped); got != "0" {
+		t.Fatalf("%s processes of the last run outlived it beside a long run", got)
+	}
+	if got := run(count("slee[p] 602")); got != "1" {
+		t.Fatalf("the long run was swept: %s left", got)
+	}
+	select {
+	case <-long.Done():
+		t.Fatal("the long run ended")
+	default:
 	}
 }

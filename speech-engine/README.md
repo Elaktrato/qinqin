@@ -19,7 +19,9 @@ feature as a whole is [`docs/contracts/speech/README.md`](../docs/contracts/spee
 - No socket, no async runtime, no network code. stdin/stdout is the only channel.
 - The only environment variable it reads is `ORT_DYLIB_PATH` (the server starts it with an otherwise empty
   environment).
-- It opens only the absolute paths a `load` names (no `..` segment); the server passes the pack's files.
+- It opens only the absolute paths a `load` names (no `..` segment). The server opens the pack's files itself and
+  hands them over from fd 3 on, naming them `/proc/self/fd/N`, so the engine can run as the helpers' user (uid 10002,
+  #622), which cannot enter the data directory.
 - One model and one dictionary at a time: a second `load` replaces the first, and a failed load leaves nothing
   loaded. A `load` with only `dict` loads the dictionary alone, for `njd` without a model.
 - Every bad input gets an error frame (the release build also aborts rather than unwinding on a panic). The process

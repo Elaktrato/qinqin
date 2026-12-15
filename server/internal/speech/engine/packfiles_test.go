@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -68,5 +69,34 @@ func TestOpenPackSharesOnlyThePacksFiles(t *testing.T) {
 	}
 	if got := mode(t, outside); got != 0o600 {
 		t.Errorf("a link in the dictionary was followed: its target is %o", got)
+	}
+}
+
+// A pack file with a second hard link, or one that is a link, is never
+// widened: the start fails as a load of a missing file would.
+func TestOpenPackRefusesLinks(t *testing.T) {
+	pk := testPack(t, false)
+	full, err := pk.load(DefaultThreads)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other := filepath.Join(t.TempDir(), "other")
+	if err := os.Link(filepath.Join(pk.Dir, "f.bin"), other); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := openPack(full, true); !errors.Is(err, errNotShared) {
+		t.Fatalf("a hard-linked voice: %v", err)
+	}
+	if got := mode(t, other); got != 0o600 {
+		t.Fatalf("the other link became %o", got)
+	}
+	if err := os.Remove(filepath.Join(pk.Dir, "f.bin")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(other, filepath.Join(pk.Dir, "f.bin")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := openPack(full, false); err == nil {
+		t.Fatal("a voice that is a link was opened")
 	}
 }

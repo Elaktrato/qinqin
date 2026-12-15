@@ -449,17 +449,20 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 }
 
 // start starts s's sidecar with the files of full (refused once the
-// manager is closed).
+// manager is closed). The files are opened and the process started outside
+// m.mu (a send to the helper launcher may wait); one that started as the
+// manager closed is killed here.
 func (m *Manager) start(s *slot, full loadRequest) (*proc, error) {
 	m.mu.Lock()
-	defer m.mu.Unlock()
-	if m.closed {
+	closed := m.closed
+	m.mu.Unlock()
+	if closed {
 		return nil, ErrClosed
 	}
 	pf, err := openPack(full, helperproc.Through(Tool))
 	if err != nil {
 		// What the sidecar would answer to a load of a missing file.
-		m.opt.Logf("speech: %s engine not started: its pack files cannot be opened", s.lang)
+		m.opt.Logf("speech: %s engine not started: its pack files cannot be opened or shared with the helpers' user", s.lang)
 		return nil, &EngineError{Code: "load_failed"}
 	}
 	p, err := startProc(m.opt.Path, m.opt.ORTDylib, pf)
@@ -468,8 +471,16 @@ func (m *Manager) start(s *slot, full loadRequest) (*proc, error) {
 		m.opt.Logf("speech: %s engine did not start", s.lang)
 		return nil, fmt.Errorf("%w: start", ErrFailed)
 	}
+	m.mu.Lock()
+	if m.closed {
+		m.mu.Unlock()
+		p.kill()
+		p.reap()
+		return nil, ErrClosed
+	}
 	s.p = p
 	s.loaded, s.model = "", false
+	m.mu.Unlock()
 	m.opt.Logf("speech: %s engine started", s.lang)
 	return p, nil
 }

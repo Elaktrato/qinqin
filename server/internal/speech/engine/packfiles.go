@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"syscall"
 
 	"golang.org/x/sys/unix"
 )
@@ -42,7 +43,8 @@ func openPack(full loadRequest, share bool) (*packFiles, error) {
 		if name == "" {
 			continue
 		}
-		f, err := os.Open(name)
+		// Never through a link: the pack's files are the server's own.
+		f, err := os.OpenFile(name, os.O_RDONLY|syscall.O_NOFOLLOW, 0)
 		if err == nil && share {
 			err = shareFile(f, name == full.Dict)
 		}
@@ -78,8 +80,8 @@ var errNotShared = errors.New("speech engine: a pack file cannot be shared with 
 
 // shareFile adds read access for others to a regular file, or search
 // access to a folder and read access to the regular files in it. It never
-// follows a link: a folder's entries are opened with O_NOFOLLOW, and only
-// regular files are changed.
+// follows a link (every file is opened with O_NOFOLLOW), changes only
+// regular files and folders, and refuses a file with a second hard link.
 func shareFile(f *os.File, dir bool) error {
 	var st unix.Stat_t
 	if err := unix.Fstat(int(f.Fd()), &st); err != nil {
@@ -90,12 +92,12 @@ func shareFile(f *os.File, dir bool) error {
 		if kind != unix.S_IFREG {
 			return errNotShared
 		}
-		return widen(int(f.Fd()), st.Mode, 0o004)
+		return widen(int(f.Fd()), st, 0o004)
 	}
 	if kind != unix.S_IFDIR {
 		return errNotShared
 	}
-	if err := widen(int(f.Fd()), st.Mode, 0o001); err != nil {
+	if err := widen(int(f.Fd()), st, 0o001); err != nil {
 		return err
 	}
 	entries, err := f.ReadDir(-1)
@@ -113,7 +115,7 @@ func shareFile(f *os.File, dir bool) error {
 		var est unix.Stat_t
 		err = unix.Fstat(fd, &est)
 		if err == nil && est.Mode&unix.S_IFMT == unix.S_IFREG {
-			err = widen(fd, est.Mode, 0o004)
+			err = widen(fd, est, 0o004)
 		}
 		unix.Close(fd)
 		if err != nil {
@@ -123,11 +125,16 @@ func shareFile(f *os.File, dir bool) error {
 	return nil
 }
 
-// widen adds bits to a mode that lacks them.
-func widen(fd int, mode uint32, bits uint32) error {
-	perm := mode & 0o7777
+// widen adds bits to a mode that lacks them. A file with more than one
+// link is refused: the inode may also stand where the server's other data
+// is.
+func widen(fd int, st unix.Stat_t, bits uint32) error {
+	perm := st.Mode & 0o7777
 	if perm&bits == bits {
 		return nil
+	}
+	if st.Mode&unix.S_IFMT == unix.S_IFREG && st.Nlink != 1 {
+		return errNotShared
 	}
 	if err := unix.Fchmod(fd, perm|bits); err != nil {
 		return fmt.Errorf("%w: %v", errNotShared, err)

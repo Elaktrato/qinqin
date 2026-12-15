@@ -541,38 +541,6 @@ type Options struct {
 // Ready is what a launcher says once it serves.
 const Ready = "ready"
 
-// runs counts the active runs; the sweep holds it while it kills and reaps,
-// so no run starts meanwhile.
-type runs struct {
-	mu     sync.Mutex
-	active int
-	sweep  bool
-}
-
-func (r *runs) begin() {
-	r.mu.Lock()
-	r.active++
-	r.mu.Unlock()
-}
-
-func (r *runs) end() {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.active--
-	if r.active > 0 || !r.sweep {
-		return
-	}
-	// Every process this user may signal but the launcher; then reap
-	// what was reparented here (no run's child is left to wait for).
-	_ = syscall.Kill(-1, syscall.SIGKILL)
-	for {
-		var ws syscall.WaitStatus
-		if _, err := syscall.Wait4(-1, &ws, 0, nil); err != nil && !errors.Is(err, syscall.EINTR) {
-			return // ECHILD: none left
-		}
-	}
-}
-
 // Serve is the launcher: it reads runs from sock (its fd 3) until the
 // server closes it, starting only tools (name to path).
 func Serve(sock *os.File, tools map[string]string, opt Options) error {
@@ -614,10 +582,11 @@ func Serve(sock *os.File, tools map[string]string, opt Options) error {
 		active.begin()
 		go func() {
 			defer closeFiles(files)
-			r := start(req, tools, files)
+			r, group := start(req, tools, files, active)
 			// The sweep comes before the answer: the server's next run
-			// starts only once nothing of this one is left.
-			active.end()
+			// starts only once nothing this one left outside its process
+			// group is left.
+			active.end(group)
 			answer(files[0], r)
 		}()
 	}
@@ -659,14 +628,15 @@ func answer(ctl *os.File, r reply) {
 	}
 }
 
-// start runs one request until the tool ends and returns the answer: files
-// are the control socket, stdin, stdout, stderr and the tool's extra files
-// (its fd 3 on).
-func start(req request, tools map[string]string, files []*os.File) reply {
+// start runs one request until the tool ends and returns the answer and
+// the tool's process group (0 when it did not start): files are the
+// control socket, stdin, stdout, stderr and the tool's extra files (its fd
+// 3 on).
+func start(req request, tools map[string]string, files []*os.File, active *runs) (reply, int) {
 	ctl := files[0]
 	path, ok := tools[req.Tool]
 	if !ok {
-		return reply{Error: "unknown tool"}
+		return reply{Error: "unknown tool"}, 0
 	}
 	var env []string
 	for _, kv := range req.Env {
@@ -681,8 +651,8 @@ func start(req request, tools map[string]string, files []*os.File) reply {
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = files[1], files[2], files[3]
 	cmd.ExtraFiles = files[4:]
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	if err := cmd.Start(); err != nil {
-		return reply{Error: "the tool could not start"}
+	if err := active.launch(cmd); err != nil {
+		return reply{Error: "the tool could not start"}, 0
 	}
 	// Our copies of the stdio ends and the extra files are the child's now.
 	closeFiles(files[1:])
@@ -710,7 +680,7 @@ func start(req request, tools map[string]string, files []*os.File) reply {
 			code = 128 + int(syscall.SIGKILL)
 		}
 	} else if err != nil {
-		return reply{Error: "the tool failed"}
+		return reply{Error: "the tool failed"}, cmd.Process.Pid
 	}
-	return reply{Exit: &code}
+	return reply{Exit: &code}, cmd.Process.Pid
 }
