@@ -156,7 +156,7 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 		return fmt.Errorf("count group members: %w", err)
 	}
 	// The inbox items about the group's challenges, announcements, shared
-	// decks and notes (#365), before those rows go.
+	// decks, notes and accepted corrections (#365), before those rows go.
 	if err := notify.ForgetGroup(ctx, tx, id); err != nil {
 		return err
 	}
