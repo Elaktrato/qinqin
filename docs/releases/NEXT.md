@@ -248,6 +248,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   only shows the word you are on.
 - **Smaller app updates.** When a new version of the app installs itself for offline use, it keeps the files that
   did not change instead of downloading the whole app again (about 2 MB instead of 7 MB after a small release).
+- **Android app: less work per native call, and no white frame in dark mode.** Release builds no longer write
+  every call between the web app and the phone (and its answer) to the system log, which also meant copying large
+  answers such as read-aloud audio and backup files once more just to log them. Before the page appears, the app's
+  view now shows qinqin's Day or Night colour instead of white.
 
 ## Dependencies
 
