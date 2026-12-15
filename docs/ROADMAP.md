@@ -81,11 +81,12 @@ Hardening and speed, already on develop: the server as a non-root user with text
 the host agent's signature check (#582), Android data kept out of device transfer (#581), the audit log gaps (#583),
 all-or-nothing sync (#587), `QINQIN_PUBLIC_URL` everywhere and restored backups that leave the old off-site schedule
 alone (#578, #579), and the first refactors from the 2026-12-14 audit (#585, #588, #589, #591, #596). In progress or
-planned beside them (2026-12-15): the speech engine as the helper user (#622), the rest of the audit's refactors
-(#586, #590, #592–#595), provider sign-ups through the approval queue and OIDC group mapping (#379), branding and
-legal pages (#339), API types generated from the route table (#458), the web app inside the APK (#456), lighter data
-checkouts in CI (#421) and AI provided by the administrator (#342, first an idea), with the v1.0 checks an agent can
-run (an update from the previous release, the German and Japanese interface, the licences page).
+planned beside them (2026-12-15): the speech engine as the helper user (#622), the rest of the audit's refactors (#586,
+#590, #592–#595), provider sign-ups through the approval queue and OIDC group mapping (#379), branding and legal pages
+(#339), API types generated from the route table for the remaining routes (#458), the web app inside the APK (#456), the
+bundled data as release assets instead of in the repository (#421) and AI provided by the administrator (#342, first an
+idea), with the v1.0 checks an agent can run (an update from the previous release, the German and Japanese interface,
+the licences page).
 
 ### Maintenance
 
