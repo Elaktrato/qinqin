@@ -341,3 +341,26 @@ func TestDropRootStaysRootForAnUnreadableSecret(t *testing.T) {
 		t.Fatal("the data directory was handed over although the server stays root")
 	}
 }
+
+// TestHandOverAgainAsRoot: a start that stayed on uid 0 wrote root files into
+// a data directory handed over before; the next root start hands them over.
+func TestHandOverAgainAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir := t.TempDir()
+	must(t, os.WriteFile(filepath.Join(dir, "qinqin.db"), nil, 0o600))
+	if _, _, err := handOver(dir, 0, 10001, 10001, nil); err != nil {
+		t.Fatal(err)
+	}
+	must(t, os.WriteFile(filepath.Join(dir, "qinqin.db-wal"), nil, 0o600))
+	n, _, err := handOver(dir, 0, 10001, 10001, nil)
+	if err != nil || n != 1 {
+		t.Fatalf("n=%d err=%v, want the new file", n, err)
+	}
+	st, err := os.Lstat(filepath.Join(dir, "qinqin.db-wal"))
+	must(t, err)
+	if owner(st) != 10001 {
+		t.Fatal("root's new file was left")
+	}
+}

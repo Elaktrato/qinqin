@@ -54,8 +54,9 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 // file with more than one hard link only when it found every one of its names
 // inside dir (a backup's staged copy of an avatar), since another name may be
 // outside. dir itself
-// goes last, so an interrupted run is redone at the next start; a dir that
-// from no longer owns is taken as done and not walked. It returns how many
+// goes last. Every root start walks it again (an lstat per entry when there
+// is nothing to do), so files root wrote since, while a start stayed on uid 0,
+// are handed over too. It returns how many
 // entries it changed, how many it skipped as hard links, and the first error.
 func handOver(dir string, from, uid, gid int, mounts map[string]bool) (changed, linked int, err error) {
 	changed, linked, _, err = handOverReport(dir, from, uid, gid, mounts)
@@ -71,7 +72,7 @@ func handOverReport(dir string, from, uid, gid int, mounts map[string]bool) (cha
 	if real, err := filepath.EvalSymlinks(dir); err == nil {
 		dir = real
 	}
-	root, ok, err := openOwned(dir, from)
+	root, ok, err := openOwned(dir, from, uid)
 	if err != nil || !ok {
 		return 0, 0, nil, err
 	}
@@ -212,7 +213,7 @@ func links(st fs.FileInfo) uint64 {
 // qinqin wrote into it (qinqin-backup-*, a left-over .part-*), to uid:gid;
 // anything else a host keeps there stays as it is.
 func handOverBackups(dir string, from, uid, gid int) (changed, linked int, err error) {
-	root, ok, err := openOwned(dir, from)
+	root, ok, err := openOwned(dir, from, uid)
 	if err != nil || !ok {
 		return 0, 0, err
 	}
@@ -250,7 +251,7 @@ func handOverBackups(dir string, from, uid, gid int) (changed, linked int, err e
 // owns it: the host agent's shared directory, whose entries the agent treats
 // as the container's anyway (deploy/host-agent/README.md).
 func handOverDirOnly(dir string, from, uid, gid int) (bool, error) {
-	root, ok, err := openOwned(dir, from)
+	root, ok, err := openOwned(dir, from, uid)
 	if err != nil || !ok {
 		return false, err
 	}
@@ -260,9 +261,10 @@ func handOverDirOnly(dir string, from, uid, gid int) (bool, error) {
 }
 
 // openOwned opens dir as an os.Root when it is a directory (not a link) that
-// from owns; ok is false, with no error, when it is missing or another user
-// owns it.
-func openOwned(dir string, from int) (*os.Root, bool, error) {
+// from or to owns (to: handed over before, maybe with root's files written in
+// it since, by a start that stayed on uid 0); ok is false, with no error,
+// when it is missing or another user owns it.
+func openOwned(dir string, from, to int) (*os.Root, bool, error) {
 	st, err := os.Lstat(dir)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, false, nil
@@ -273,7 +275,7 @@ func openOwned(dir string, from int) (*os.Root, bool, error) {
 	if st.Mode()&fs.ModeSymlink != 0 || !st.IsDir() {
 		return nil, false, fmt.Errorf("%s is not a directory", dir)
 	}
-	if owner(st) != from {
+	if o := owner(st); o != from && o != to {
 		return nil, false, nil
 	}
 	root, err := os.OpenRoot(dir)
@@ -432,6 +434,19 @@ func dropRoot(getenv func(string) string) error {
 		data = "./data"
 	}
 	backupLocal, agentDir := config.HostDirs(getenv, data)
+	// A link the admin set up (QINQIN_DATA or the backup directory may be
+	// one) is resolved once; what it names is checked and handed over.
+	for _, p := range []*string{&data, &backupLocal, &agentDir} {
+		if *p == "" {
+			continue
+		}
+		if abs, err := filepath.Abs(*p); err == nil {
+			*p = abs
+		}
+		if real, err := filepath.EvalSymlinks(*p); err == nil {
+			*p = real
+		}
+	}
 	for _, dir := range []string{data, backupLocal, agentDir} {
 		if dir == "" {
 			continue
@@ -450,20 +465,8 @@ func dropRoot(getenv func(string) string) error {
 			return nil
 		}
 	}
-	n, linked, mountsLeft, err := handOverReport(data, 0, uid, gid, mountPoints())
-	for _, m := range mountsLeft {
-		log.Printf("left %s to root: it is a mount point; if the server writes there, run chown -R %d:%d on its host directory", m, uid, gid)
-	}
-	if n > 0 {
-		log.Printf("gave %d entries in %s to uid %d (#574: the server no longer runs as root)", n, data, uid)
-	}
-	if linked > 0 {
-		log.Printf("left %d files in %s to root: each has a hard link outside it; chown them to %d:%d on the host if the server needs them", linked, data, uid, gid)
-	}
-	if err != nil {
-		log.Printf("QINQIN_RUN_AS: could not give everything in %s to uid %d (%v), so the server stays on uid 0 and tries again at the next start; or run chown -R %d:%d on it on the host", data, uid, err, uid, gid)
-		return nil
-	}
+	// The backup and agent directories first: the data directory, which
+	// every later start checks first, changes hands only once they did.
 	if backupLocal != "" {
 		n, linked, err := handOverBackups(backupLocal, 0, uid, gid)
 		if err != nil {
@@ -480,6 +483,32 @@ func dropRoot(getenv func(string) string) error {
 	if agentDir != "" {
 		if _, err := handOverDirOnly(agentDir, 0, uid, gid); err != nil {
 			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v), so the server stays on uid 0", agentDir, uid, err)
+			return nil
+		}
+	}
+	n, linked, mountsLeft, err := handOverReport(data, 0, uid, gid, mountPoints())
+	for _, m := range mountsLeft {
+		log.Printf("left %s to root: it is a mount point; if the server writes there, run chown -R %d:%d on its host directory", m, uid, gid)
+	}
+	if n > 0 {
+		log.Printf("gave %d entries in %s to uid %d (#574: the server no longer runs as root)", n, data, uid)
+	}
+	if linked > 0 {
+		log.Printf("left %d files in %s to root: each has a hard link outside it; chown them to %d:%d on the host if the server needs them", linked, data, uid, gid)
+	}
+	if err != nil {
+		log.Printf("QINQIN_RUN_AS: could not give everything in %s to uid %d (%v), so the server stays on uid 0 and tries again at the next start; or run chown -R %d:%d on it on the host", data, uid, err, uid, gid)
+		return nil
+	}
+	// A file system that accepts a chown and keeps the old owner (CIFS
+	// without unix extensions, some FUSE mounts) would leave uid 10001
+	// without its data.
+	for _, dir := range []string{data, backupLocal, agentDir} {
+		if dir == "" {
+			continue
+		}
+		if o, ok := ownerOf(dir); ok && o != uid {
+			log.Printf("QINQIN_RUN_AS: %s still belongs to uid %d after the hand-over (its file system keeps owners), so the server stays on uid 0; set QINQIN_RUN_AS= to keep root quietly", dir, o)
 			return nil
 		}
 	}
