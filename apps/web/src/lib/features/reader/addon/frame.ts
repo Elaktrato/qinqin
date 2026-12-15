@@ -90,8 +90,9 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 		port.close();
 		return;
 	}
-	const early: FrameMessage[] = [];
-	let receive = (m: FrameMessage): void => void early.push(m);
+	// Until the lookups are ready, only the page's last message is kept: a newer one supersedes it.
+	const early: { last: FrameMessage | null } = { last: null };
+	let receive = (m: FrameMessage): void => void (early.last = m);
 	const post = (m: PageMessage): void => port.postMessage(pageMessage(m));
 	port.onmessage = (e) => {
 		const m = parseFrameMessage(e.data);
@@ -130,7 +131,7 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 		post
 	});
 	receive = (m) => host.receive(m);
-	for (const m of early.splice(0)) host.receive(m);
+	if (early.last !== null) host.receive(early.last);
 
 	win.addEventListener('keydown', (e) => {
 		if (e.key === 'Escape') host.closeTop();

@@ -25,7 +25,7 @@ import { apiErrorMessage } from './errors';
 import type { ParagraphSpan } from './highlightUi';
 import { HoverLookup, type HoverShown, type Span } from './hoverLookup';
 import { scrollDeltaAbove, scrollParent } from './keepAbove';
-import { hoverable } from './lookup';
+import { HOVER_DEBOUNCE_MS, hoverable } from './lookup';
 import { cachedLookup, type LookupFn } from './lookupCache';
 import { lookupOrOffline, type OfflineLookup } from '#lib/offline/fallback.ts';
 import { offsetFromRun, paragraphString, sliceCodePoints } from './paragraphText';
@@ -38,7 +38,6 @@ import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type Poin
 // The registry's `reader.close` (#306, a fixed key: Escape); a handled event is not ours.
 const isCloseKey = defaultMatcher('reader.close');
 
-const HOVER_DEBOUNCE_MS = 80;
 const SELECTION_DEBOUNCE_MS = 250;
 const HIGHLIGHT = 'reader-lookup';
 

@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AddonBrowser } from './browserApi';
 import { acceptPort, frameKey, popupRects, startFrame, watchConnection } from './frame';
+import { FrameHost } from './frameHost.svelte';
+import { frameMessage, type FrameMessage } from './protocol';
 import { readSettings } from './settings';
 
 // The add-on frame's side of the connection (#58): it takes one MessagePort, only from its parent and only with the
@@ -83,6 +85,7 @@ describe('startFrame', () => {
 
 	afterEach(() => {
 		window.location.hash = '';
+		vi.restoreAllMocks();
 	});
 
 	it('a frame embedded by a page with its own key gets no session: no settings read, no token, no answer', async () => {
@@ -122,6 +125,46 @@ describe('startFrame', () => {
 		await vi.waitFor(() => expect(answers).toEqual([{ qinqin: 1, type: 'ready' }]));
 		await started.catch(() => undefined);
 		c.port1.close();
+	});
+
+	it('of the messages sent before the lookups are ready, only the last reaches them', async () => {
+		window.location.hash = '#earlykey';
+		const browser = fakeBrowser(true);
+		// The settings arrive only once the page has sent its messages.
+		let settingsArrive: () => void = () => undefined;
+		const settingsAsked = new Promise<void>((resolve) => (settingsArrive = resolve));
+		const load = browser.loadSettings.getMockImplementation() as () => Promise<unknown>;
+		browser.loadSettings.mockImplementation(async () => {
+			await settingsAsked;
+			return load();
+		});
+		const fetchBefore = window.fetch;
+		window.fetch = vi.fn(async (input: RequestInfo | URL) => {
+			const url = String(input instanceof Request ? input.url : input);
+			if (url.endsWith('/api/workspaces'))
+				return Response.json([{ id: 3, language: 'zh', name: '', settings: {}, updatedAt: '' }]);
+			return new Response('{}', { status: 404, headers: { 'Content-Type': 'application/json' } });
+		}) as typeof window.fetch;
+		const received: FrameMessage[] = [];
+		vi.spyOn(FrameHost.prototype, 'receive').mockImplementation((m) => void received.push(m));
+		try {
+			const started = startFrame(browser, document.createElement('div'), window);
+			const c = new MessageChannel();
+			const answers: unknown[] = [];
+			c.port1.onmessage = (e) => answers.push(e.data);
+			const anchor = { x: 1, y: 2, w: 3, h: 4 };
+			c.port1.postMessage(frameMessage({ type: 'point', sentence: '水を飲みます。', offset: 0, anchor }));
+			c.port1.postMessage(frameMessage({ type: 'point', sentence: '水を飲みます。', offset: 2, anchor }));
+			window.dispatchEvent(connectEvent({ qinqin: 1, type: 'connect', key: 'earlykey' }, window.parent, c.port2));
+			await vi.waitFor(() => expect(answers).toEqual([{ qinqin: 1, type: 'ready' }]));
+			settingsArrive();
+			await vi.waitFor(() => expect(received).toHaveLength(1));
+			expect(received).toEqual([expect.objectContaining({ type: 'point', offset: 2 })]);
+			await started.catch(() => undefined);
+			c.port1.close();
+		} finally {
+			window.fetch = fetchBefore;
+		}
 	});
 });
 

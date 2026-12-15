@@ -1,0 +1,14 @@
+{
+	"extends": "../web/tsconfig.json",
+	"compilerOptions": {
+		"types": ["$app/types", "vite/client"],
+		"typeRoots": ["../web/node_modules"],
+		"paths": {
+			"#lib/*": ["../web/src/lib/*"],
+			"$app/navigation": ["./src/kit/navigation.ts"],
+			"$app/state": ["./src/kit/state.ts"]
+		}
+	},
+	"include": ["src/**/*.ts"],
+	"exclude": []
+}
