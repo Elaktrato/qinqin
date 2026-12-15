@@ -45,7 +45,7 @@
 	"safety.queue.reporterGone": "通報者：削除済みのアカウント",
 	"safety.queue.statusLabel": "状態別の通報",
 	"safety.queue.suspendTitle": "{name}のアカウントを無効にしますか？",
-	"safety.queue.suspendWhat": "すべての端末でログアウトされ、サーバー管理者がアカウントを再度有効にするまでログインできません（管理 → アカウント）。",
+	"safety.queue.suspendWhat": "すべての端末でログアウトされ、サーバー管理者がアカウントを再度有効にするまでログインできません（サーバー管理 → アカウント）。",
 	"safety.queue.title": "通報",
 	"safety.queue.warnTitle": "{name}に警告する",
 	"safety.queue.warnWhat": "相手には理由とメッセージがモデレーターからの警告として一度表示されます。通報者は表示されません。",

@@ -45,7 +45,7 @@
 	"safety.queue.reporterGone": "by a deleted account",
 	"safety.queue.statusLabel": "Reports by state",
 	"safety.queue.suspendTitle": "Disable {name}'s account?",
-	"safety.queue.suspendWhat": "They are signed out everywhere and can't sign in until an administrator enables the account again (Admin → Accounts).",
+	"safety.queue.suspendWhat": "They are signed out everywhere and can't sign in until an administrator enables the account again (Server admin → Accounts).",
 	"safety.queue.title": "Reports",
 	"safety.queue.warnTitle": "Warn {name}",
 	"safety.queue.warnWhat": "They see the reason and your message once, from the moderators. They never see who reported.",

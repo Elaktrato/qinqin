@@ -45,7 +45,7 @@
 	"safety.queue.reporterGone": "von einem gelöschten Konto",
 	"safety.queue.statusLabel": "Meldungen nach Status",
 	"safety.queue.suspendTitle": "Konto von {name} sperren?",
-	"safety.queue.suspendWhat": "Die Person wird überall abgemeldet und kann sich erst wieder anmelden, wenn die Administration das Konto wieder entsperrt (Admin → Konten).",
+	"safety.queue.suspendWhat": "Die Person wird überall abgemeldet und kann sich erst wieder anmelden, wenn die Administration das Konto wieder entsperrt (Serververwaltung → Konten).",
 	"safety.queue.title": "Meldungen",
 	"safety.queue.warnTitle": "{name} verwarnen",
 	"safety.queue.warnWhat": "Die Person sieht den Grund und deine Nachricht einmal, als Nachricht der Moderation. Wer sie gemeldet hat, erfährt sie nie.",
