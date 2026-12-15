@@ -72,9 +72,10 @@ func referenceBestHits(rows []freq.Row, terms, readings []string) []freq.Hit {
 }
 
 // TestRowIndexBestHitsMatchesBestHits: BestHits and matching through a
-// RowIndex both give exactly what the reference scan gives — the same packs in the same
-// order and, on equal ranks, the same (earlier) row — for random rows,
-// term groups with repeated and missing terms, and reading filters.
+// RowIndex both give exactly what the reference scan gives — the same
+// packs in the same order and, on equal ranks, the same (earlier) row —
+// for random rows, term groups with repeated and missing terms, and
+// reading filters.
 func TestRowIndexBestHitsMatchesBestHits(t *testing.T) {
 	rnd := rand.New(rand.NewPCG(1, 2))
 	for range 2000 {
@@ -106,9 +107,12 @@ func TestRowIndexBestHitsTies(t *testing.T) {
 		{PackID: 2, PackName: "B", Rank: 5, Display: "b first"},
 		{PackID: 1, PackName: "A", Rank: 3, Display: "a first"},
 	}
-	got := freq.IndexRows(rows).BestHits([]string{"a", "b", "a"}, []string{"y"})
-	if !reflect.DeepEqual(got, want) {
+	terms, readings := []string{"a", "b", "a"}, []string{"y"}
+	if got := freq.BestHits(rows, terms, readings); !reflect.DeepEqual(got, want) {
 		t.Errorf("BestHits = %+v, want %+v (pack order of first rows, earlier row on a tie, pack C with only another reading left out)", got, want)
+	}
+	if got := freq.IndexRows(rows).BestHits(terms, readings); !reflect.DeepEqual(got, want) {
+		t.Errorf("RowIndex.BestHits = %+v, want %+v (pack order of first rows, earlier row on a tie, pack C with only another reading left out)", got, want)
 	}
 }
 
