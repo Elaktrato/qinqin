@@ -9,7 +9,17 @@ import { FIRST_RUN_LANGUAGES, inlineLogo, inlineMessages, pickMessages, tokensCs
 // #405: the first-run screen's colours and words come from the web app at build time (build-first-run.mjs): the
 // CSS variables of the compiled-in qinqin Day and Night (the same derive rule as the web), and the messages of the
 // web catalogue. Nothing is declared by hand, so a token or a translation reaches the screen with the next build.
-const catalogue = (lang: string): Record<string, string> => readLanguage(lang);
+// Each language is read once per file: readLanguage merges every area file of the catalogue (tens of milliseconds),
+// and the key-by-key comparison below asks for it about 135 times.
+const catalogues = new Map<string, Record<string, string>>();
+const catalogue = (lang: string): Record<string, string> => {
+	let cat = catalogues.get(lang);
+	if (!cat) {
+		cat = readLanguage(lang);
+		catalogues.set(lang, cat);
+	}
+	return cat;
+};
 
 describe('tokensCss', () => {
 	const css = tokensCss();
