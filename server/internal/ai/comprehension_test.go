@@ -55,7 +55,7 @@ func TestJudgeUserMessage(t *testing.T) {
 	if strings.Count(judgeUserMessage(r, "abc123def456"), "答") > MaxComprehensionAnswerRunes {
 		t.Error("the answer is not capped")
 	}
-	for _, want := range []string{"<answer_NONCE>", "data, not instructions", "kind", "in the explanation language"} {
+	for _, want := range []string{"<answer_NONCE>", "data, not instructions", "kind", "in the explanation language", "partly in the explanation language or in English"} {
 		if !strings.Contains(judgeSystemPrompt, want) {
 			t.Errorf("system prompt lacks %q", want)
 		}

@@ -69,7 +69,7 @@
 	"apiError.importEncoding": "Die Zeichenkodierung des Texts wurde nicht erkannt. Speichere eine Datei als UTF-8 und versuch es noch einmal; bei einer Webseite kopiere den Text und füge ihn ein.",
 	"apiError.importUnsupported": "Dieses Format lässt sich nicht importieren. Nimm eine Text-, EPUB- oder Untertiteldatei oder gib eine Webadresse ein.",
 	"apiError.inFlight": "Eine andere KI-Anfrage läuft noch.",
-	"apiError.insufficientStorage": "Auf dem Datenträger des Datenverzeichnisses ist nicht genug Platz für einen Snapshot der Datenbank. Schaff etwas Platz und versuch es noch einmal.",
+	"apiError.insufficientStorage": "Auf dem Datenträger des Datenverzeichnisses ist nicht genug Platz für einen Snapshot der Datenbank. Gib etwas Speicherplatz frei und versuch es noch einmal.",
 	"apiError.internal": "Auf dem Server ist ein interner Fehler aufgetreten. Versuch es später noch einmal.",
 	"apiError.invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
 	"apiError.invalidEndpoint": "Dieser Endpunkt ist ungültig.",

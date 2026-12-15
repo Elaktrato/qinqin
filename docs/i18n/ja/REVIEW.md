@@ -46,6 +46,9 @@ Main lines: no spaces between Latin text or `{args}` and Japanese; no あなた 
 lines; サーバー管理者 beside グループ管理者; プロフィール画像; リセット用リンク; the theme colours of the contrast check as
 in the theme editor. `reader.comprehension.showEnglish`/`hideEnglish` were retired for `showTranslation` 「訳を表示」 and
 `hideTranslation` 「訳を隠す」: the translations follow the journal's explanation language now.
+After the first PR review: `reader.comprehension.intro` 「選んだ難易度に合わせてAIプロバイダーが作成します」; プロフィール画像 in
+`settings.account.storage.hint`; インポート in `apiError.ankiImportRunning`; 復習#回 in `study.outbox.queuedNotSaved`,
+`account.data.droppedReviews`. The stats separators keep ` · ` (recorded below as deliberate).
 Not taken: `admin.user.new.adminSub` (あなた自身 chosen on purpose on 2026-12-05) and `groups.page.youAdmin`
 (「自分はグループ管理者」 reads worse than the reviewed form).
 

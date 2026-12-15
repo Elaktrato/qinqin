@@ -32,7 +32,7 @@
 	/** Whether the learner can use their AI key here: the section shows only then (nothing happens without a key). */
 	let available = $state(false);
 	let level = $state<ExampleLevel>('beginner');
-	/** The journal's explanation language of the workspace: the translations and the verdicts are written in it. */
+	/** The explanation language the questions were asked in: their translations and the verdicts are written in it. */
 	let explanationLang = $state('en');
 	let set = $state<ComprehensionSet | null>(null);
 	let busy = $state(false);
@@ -69,18 +69,20 @@
 		);
 	});
 
-	$effect(() => {
-		if (workspaceId === null) return;
-		getJournalSettings(workspaceId).then(
-			(s) => (explanationLang = s.explanationLanguage),
-			() => {} // English, as before
+	/** The workspace's journal explanation language, read when the learner asks (English without one or on failure). */
+	async function explanationLanguageNow(): Promise<string> {
+		if (workspaceId === null) return 'en';
+		return getJournalSettings(workspaceId).then(
+			(s) => s.explanationLanguage,
+			() => 'en'
 		);
-	});
+	}
 
 	async function ask(): Promise<void> {
 		busy = true;
 		error = '';
 		try {
+			explanationLang = await explanationLanguageNow();
 			const s = await askQuestions(language, level, text, explanationLang);
 			const n = s.questions.length;
 			picked = Array(n).fill(null);

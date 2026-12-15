@@ -284,7 +284,7 @@
 	"study.outbox.items.newCards": "{count, plural, other {新しいカード#枚}}",
 	"study.outbox.items.reviews": "{count, plural, other {復習#回}}",
 	"study.outbox.notSaved": "この復習は保存されませんでした。ワークスペースが削除されています。",
-	"study.outbox.queuedNotSaved": "{count, plural, other {送信待ちの復習#件は保存されませんでした。ワークスペースが削除されています。}}",
+	"study.outbox.queuedNotSaved": "{count, plural, other {送信待ちの復習#回は保存されませんでした。ワークスペースが削除されています。}}",
 	"study.outbox.rowsDeleted": "{count, plural, other {カードの変更#件を破棄しました。別の端末でカードが削除されています。}}",
 	"study.outbox.rowsRefused": "{count, plural, other {カードの変更#件は保存されませんでした。サーバーが受け付けませんでした。}}",
 	"study.place.all": "すべて学習",

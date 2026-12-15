@@ -4,7 +4,7 @@
 	"apiError.aiDisabled": "このサーバーではAIが設定されていません。",
 	"apiError.animatedImage": "アニメーション画像は使えません。静止画を選んでください。",
 	"apiError.ankiImportEmpty": "ファイルにノートがありません。",
-	"apiError.ankiImportRunning": "すでに取り込みを実行中です。",
+	"apiError.ankiImportRunning": "すでにインポートを実行中です。",
 	"apiError.ankiImportTooLarge": "ファイルが大きすぎます。Ankiでデッキを一つずつ、メディアなしでエクスポートしてください。",
 	"apiError.ankiImportUnreadable": "このファイルはAnkiのエクスポートとして読み込めません。",
 	"apiError.ankiImportUnsupported": "Ankiのパッケージ（.apkg、.colpkg）か、CSV・テキストファイルを選んでください。",

@@ -91,7 +91,7 @@
 	"settings.account.sessions.title": "ログイン中の端末",
 	"settings.account.storage.dictionaries": "辞書",
 	"settings.account.storage.full": "ストレージの上限に達しました。{what}：{used}／{limit}。何かを削除するまで、新しいアップロードはできません。",
-	"settings.account.storage.hint": "サーバーで上限が設定されている場合、本、テキスト、日記の写真、プロフィール写真が上限の対象になります。上限によって何かが削除されることはありません。",
+	"settings.account.storage.hint": "サーバーで上限が設定されている場合、本、テキスト、日記の写真、プロフィール画像が上限の対象になります。上限によって何かが削除されることはありません。",
 	"settings.account.storage.loadError": "ストレージの情報を読み込めませんでした。",
 	"settings.account.storage.near": "ストレージの上限に近づいています。{what}：{used}／{limit}。",
 	"settings.account.storage.notCounted": "対象外",

@@ -38,6 +38,11 @@ Datenverzeichnisses“ (not „Datenvolume“); „die Administration“ (not �
 theme colours of the contrast check as in the theme editor; the mail's „Zugriffstoken“ (a „Zugangsschlüssel“ is a
 passkey). `reader.comprehension.showEnglish`/`hideEnglish` were retired for `showTranslation` „Übersetzung zeigen“ and
 `hideTranslation` „Übersetzung ausblenden“: the translations follow the journal's explanation language now.
+After the first PR review: the account state „gesperrt“ also in `admin.dashboard.disabled`,
+`admin.audit.action.userDisabled`, `.userEnabled`, `safety.action.suspend`, `safety.queue.suspendTitle`,
+`.suspendWhat`, `safety.resolution.suspend`; „Dienste“ in `admin.security.providersSub`;
+`apiError.insufficientStorage` as `admin.backup.error.insufficientStorage`. The inactivity steps keep „deaktiviert“ (a
+decision for that whole feature).
 Not taken: `stats.overview.donutLabel`, `stats.map.sheet.label` („Zeichenübersicht“ was chosen on purpose, see below);
 „API-Schlüssel“ → „KI-Schlüssel“ in `settings.audio.ai.lede`, `.noKey` (the AI settings' field says „API-Schlüssel“;
 the glossary and the catalogue disagree here, a decision for the whole catalogue).

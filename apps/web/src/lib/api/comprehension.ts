@@ -32,6 +32,11 @@ export interface ComprehensionVerdict {
 	quote: string;
 }
 
+/** The optional `explanationLanguage` member: left out for English, which a server before contract 182 rejects. */
+function explanationOf(language: string): { explanationLanguage?: string } {
+	return language === 'en' ? {} : { explanationLanguage: language };
+}
+
 /** POST /api/reader/comprehension. */
 export function askQuestions(
 	language: string,
@@ -39,7 +44,10 @@ export function askQuestions(
 	text: string,
 	explanationLanguage = 'en'
 ): Promise<ComprehensionSet> {
-	return api('/api/reader/comprehension', { method: 'POST', body: { language, level, text, explanationLanguage } });
+	return api('/api/reader/comprehension', {
+		method: 'POST',
+		body: { language, level, text, ...explanationOf(explanationLanguage) }
+	});
 }
 
 /** POST /api/reader/comprehension/judge: whether a short answer answers the question. */
@@ -52,6 +60,14 @@ export function judgeAnswer(
 ): Promise<ComprehensionVerdict> {
 	return api('/api/reader/comprehension/judge', {
 		method: 'POST',
-		body: { language, text, question: q.question, expected: q.answer, quote: q.quote, answer, explanationLanguage }
+		body: {
+			language,
+			text,
+			question: q.question,
+			expected: q.answer,
+			quote: q.quote,
+			answer,
+			...explanationOf(explanationLanguage)
+		}
 	});
 }

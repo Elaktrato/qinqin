@@ -137,7 +137,7 @@
 	"reader.comprehension.check": "答え合わせ",
 	"reader.comprehension.failed": "質問を作成できませんでした。",
 	"reader.comprehension.hideTranslation": "訳を隠す",
-	"reader.comprehension.intro": "この章についての質問を、AIプロバイダーが指定した難易度に合わせて作成します。送信されるのは章の本文だけです。",
+	"reader.comprehension.intro": "この章についての質問を、選んだ難易度に合わせてAIプロバイダーが作成します。送信されるのは章の本文だけです。",
 	"reader.comprehension.judgeFailed": "答えを確認できませんでした。",
 	"reader.comprehension.level": "難易度",
 	"reader.comprehension.notQuite": "不正解。",
