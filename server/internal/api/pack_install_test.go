@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -157,6 +158,19 @@ func TestStagedInstallOtherTypes(t *testing.T) {
 		if _, b := e.status(t, s.Token); b.Status != "done" || b.Summary != c.want {
 			t.Errorf("%s status = %+v, want %q", typ, b, c.want)
 		}
+	}
+	// Each install is audited for the administrator who confirmed it (#583).
+	var got []string
+	for _, r := range auditRowsOf(t, e.db, "pack_installed") {
+		if r.Actor != "admin" {
+			t.Errorf("pack_installed actor = %q, want admin", r.Actor)
+		}
+		got = append(got, r.Detail)
+	}
+	slices.Sort(got)
+	want := []string{`{"kind":"frequency","packId":"es-fq"}`, `{"kind":"levels","packId":"es-lv"}`, `{"kind":"sentences","packId":"es-s2"}`}
+	if !slices.Equal(got, want) {
+		t.Errorf("pack_installed details = %v, want %v", got, want)
 	}
 }
 

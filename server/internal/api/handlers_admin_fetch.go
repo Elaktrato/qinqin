@@ -281,7 +281,8 @@ func (s *adminFetchAPI) handleStartFetch(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusConflict, "fetch_busy", "A pack is being fetched already; try again when it has finished.")
 		return
 	}
-	if !s.goBackground(func() { s.runFetch(ctx, run, rc) }) {
+	admin := userOf(r).ID
+	if !s.goBackground(func() { s.runFetch(ctx, run, rc, admin) }) {
 		cancel()
 		s.fetch.abandon(run)
 		close(run.done)
@@ -296,7 +297,7 @@ func (s *adminFetchAPI) handleStartFetch(w http.ResponseWriter, r *http.Request)
 // the server's shutdown) leaves the state idle; a download, size or hash
 // failure is failed pack_fetch_failed. The stage is removed on every exit,
 // and the job counts as a write in flight for maintenance mode.
-func (s *adminFetchAPI) runFetch(ctx context.Context, run *fetchRun, rc fetchpack.Recipe) {
+func (s *adminFetchAPI) runFetch(ctx context.Context, run *fetchRun, rc fetchpack.Recipe, adminID int64) {
 	s.maint.inFlight.Add(1)
 	total := rc.Bytes()
 	final := fetchProgress{State: fetchpack.StateIdle}
@@ -353,7 +354,7 @@ func (s *adminFetchAPI) runFetch(ctx context.Context, run *fetchRun, rc fetchpac
 		return
 	}
 	s.fetch.update(run, func(p *fetchProgress) { p.State, p.Done, p.Total = fetchpack.StateInstalling, total, total })
-	if err := s.installFetched(ctx, out); err != nil {
+	if err := s.installFetched(ctx, out, adminID); err != nil {
 		fail("internal", err)
 		return
 	}
@@ -361,8 +362,10 @@ func (s *adminFetchAPI) runFetch(ctx context.Context, run *fetchRun, rc fetchpac
 }
 
 // installFetched imports the fetched pack in dir under the pack mutex; it
-// installs nothing while maintenance mode is on.
-func (s *adminFetchAPI) installFetched(ctx context.Context, dir string) error {
+// installs nothing while maintenance mode is on. The install is audited
+// pack_installed for the administrator who started the fetch (#583); a
+// failed row is logged, the pack being installed.
+func (s *adminFetchAPI) installFetched(ctx context.Context, dir string, adminID int64) error {
 	s.dictArea.packMu.Lock()
 	defer s.dictArea.packMu.Unlock()
 	if err := ctx.Err(); err != nil {
@@ -380,6 +383,9 @@ func (s *adminFetchAPI) installFetched(ctx context.Context, dir string) error {
 		return err
 	}
 	log.Printf("pack fetch %s: installed (%s)", pk.ID, line)
+	if err := s.auditInstall(context.WithoutCancel(ctx), adminID, pk.Type, packs.RegistryID(pk.Manifest)); err != nil {
+		log.Printf("pack fetch %s: audit: %v", pk.ID, err)
+	}
 	return nil
 }
 
@@ -473,7 +479,9 @@ func (s *adminFetchAPI) handlePutSpeechAdmin(w http.ResponseWriter, r *http.Requ
 		writeError(w, http.StatusBadRequest, "bad_request", "Send enabled, true or false.")
 		return
 	}
-	if err := speech.SetEnabled(r.Context(), s.db, *req.Enabled); err != nil {
+	// A change is audited in its own transaction (#583); the same value
+	// again changes and records nothing.
+	if _, err := speech.SetEnabled(context.WithoutCancel(r.Context()), s.db, *req.Enabled, userOf(r).ID); err != nil {
 		writeInternal(w, r, err)
 		return
 	}

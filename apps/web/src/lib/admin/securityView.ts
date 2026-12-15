@@ -102,9 +102,16 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	maintenance_started: 'admin.audit.action.maintenanceStarted',
 	maintenance_updated: 'admin.audit.action.maintenanceUpdated',
 	maintenance_ended: 'admin.audit.action.maintenanceEnded',
+	pack_installed: 'admin.audit.action.packInstalled',
 	pack_uninstalled: 'admin.audit.action.packUninstalled',
+	language_added: 'admin.audit.action.languageAdded',
 	language_removed: 'admin.audit.action.languageRemoved',
+	ai_endpoint_created: 'admin.audit.action.aiEndpointCreated',
+	ai_endpoint_changed: 'admin.audit.action.aiEndpointChanged',
 	ai_endpoint_removed: 'admin.audit.action.aiEndpointRemoved',
+	group_book_removed: 'admin.audit.action.groupBookRemoved',
+	group_dictionary_added: 'admin.audit.action.groupDictionaryAdded',
+	group_dictionary_removed: 'admin.audit.action.groupDictionaryRemoved',
 	shared_deck_removed: 'admin.audit.action.sharedDeckRemoved',
 	report_action: 'admin.audit.action.reportAction'
 };

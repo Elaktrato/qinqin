@@ -67,6 +67,9 @@ var auditKeys = map[string]bool{
 	// pack's maker; its type goes in "kind") and a language code. The AI
 	// endpoint removal uses "provider" (the endpoint's server-made id).
 	"packId": true, "language": true,
+	// Group books (#583): the shared book's row id (never its title); the
+	// group goes in "groupId".
+	"bookId": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

@@ -84,6 +84,8 @@ func TestCustomCreateShape(t *testing.T) {
 	if resp.StatusCode != http.StatusCreated || !sp.Custom || sp.BaseURL != "https://llm.example.com/v1" || sp.Name != "Company gateway" || !sp.Vision || !strings.HasPrefix(sp.ID, "custom-") {
 		t.Fatalf("create = %d %s", resp.StatusCode, body)
 	}
+	// Audited with the server-made id only, never the name or the URL (#583).
+	wantAudit(t, e.db, "ai_endpoint_created", auditRow{Actor: "root", Detail: `{"provider":"` + sp.ID + `"}`})
 	if r := doRaw(t, http.MethodPost, e.ts.URL, "/api/ai/custom-providers", e.admin, strings.Repeat("x", 5000)); r.StatusCode != http.StatusRequestEntityTooLarge {
 		t.Errorf("oversized body: %d", r.StatusCode)
 	}
@@ -168,6 +170,15 @@ func TestCustomPatchImmutableFields(t *testing.T) {
 	decodeJSON(t, resp, &up)
 	if resp.StatusCode != 200 || up.DefaultModel != "new-model" || up.Vision || up.Structured != ai.StructuredPrompt || up.MaxOutputTokens != 2000 || up.BaseURL != sp.BaseURL || up.Name != sp.Name {
 		t.Fatalf("PATCH = %d %+v", resp.StatusCode, up)
+	}
+	// The change is audited with the members it changed; the refused PATCHes above wrote nothing (#583).
+	wantAudit(t, e.db, "ai_endpoint_changed", auditRow{Actor: "root",
+		Detail: `{"field":"defaultModel,maxOutputTokens,structured,vision","provider":"` + sp.ID + `"}`})
+	if r := doJSON(t, http.MethodPatch, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, map[string]any{}); r.StatusCode != 200 {
+		t.Errorf("empty PATCH = %d", r.StatusCode)
+	}
+	if n := len(auditRowsOf(t, e.db, "ai_endpoint_changed")); n != 1 {
+		t.Errorf("an empty PATCH wrote a row (%d rows)", n)
 	}
 	if r := doJSON(t, http.MethodPatch, e.ts.URL, "/api/ai/custom-providers/custom-aaaaaaaaaa", e.admin, map[string]any{"vision": true}); r.StatusCode != http.StatusNotFound {
 		t.Errorf("PATCH unknown: %d", r.StatusCode)

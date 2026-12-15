@@ -2,6 +2,7 @@ package api
 
 import (
 	"archive/zip"
+	"context"
 	"errors"
 	"fmt"
 	"log"
@@ -11,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/dict"
 	"qinqin/internal/intake"
 	"qinqin/internal/pack"
@@ -204,12 +206,26 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 		writePackError(w, r, err, u.stage, s.dataDir)
 		return
 	}
+	// The import committed: what follows runs to the end whether or not the
+	// request is still open. A group admin's dictionary reaches every
+	// member: audited first (#583); a failed row is a 500 once the rest is
+	// done, as for the uninstall. A personal one is the person's own data,
+	// like their other uploads.
+	ctx = context.WithoutCancel(ctx)
+	var auditErr error
+	if sc.Scope == pack.ScopeGroup {
+		auditErr = s.auditGroupDictionary(ctx, "group_dictionary_added", sc.InstalledBy, sc.GroupID, pk.Manifest.ID)
+	}
 	d, err := dict.ScopedByPack(ctx, s.db, pk.Manifest.ID)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
 	s.offlineScopedChanged(ctx, d.ID) // a re-import of a kept dictionary: its offline file again (#455)
+	if auditErr != nil {
+		writeInternal(w, r, auditErr)
+		return
+	}
 	writeJSON(w, http.StatusCreated, d)
 }
 
@@ -303,7 +319,23 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 		return
 	}
 	s.offlineSweep() // its offline files leave the disk (#455)
+	if where == pack.PurgeGroup {
+		if err := s.auditGroupDictionary(context.WithoutCancel(r.Context()), "group_dictionary_removed", userOf(r).ID, owner, packID); err != nil {
+			writeInternal(w, r, err)
+			return
+		}
+	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// auditGroupDictionary writes a group dictionary's audit row (#583): the
+// group admin, the group and the dictionary's pack id. For a Yomitan file
+// that id is made from the file's title (pack.ScopedID, yomitan's slug),
+// cut to 64 bytes: administrators see a scoped dictionary's metadata
+// anyway.
+func (s *server) auditGroupDictionary(ctx context.Context, action string, actorID, groupID int64, packID string) error {
+	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: action, ActorID: actorID,
+		Detail: map[string]any{"groupId": groupID, "packId": auditPackID(packID)}})
 }
 
 // handleAdminScopedDictionaries serves GET /api/admin/dictionaries/scoped.

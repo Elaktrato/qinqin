@@ -292,3 +292,10 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     pictures too large once decoded; signing out no longer leaves a copy of a read that was still loading in the
     browser's offline cache; web pages can no longer start the browser add-on's lookups; other apps on an Android phone can no longer make the app forget its server; the image no longer believes
     forwarded client addresses by default.
+- **Hardening from the threat model:**
+  - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session
+    included (#581). From Android 12, turning off backups no longer covered device-to-device transfer. Sign in again
+    on the new phone.
+  - *Audit log:* installing a pack (uploaded, staged or fetched), adding a study language, adding or changing a shared
+    AI endpoint, switching natural voices on or off, and a group admin removing a shared book or adding or removing a
+    group dictionary are now in the audit log (#583). A test keeps every new admin route in it, or says why not.

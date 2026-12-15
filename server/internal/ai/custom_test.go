@@ -161,7 +161,7 @@ func TestCustomUpdateCannotChangeURL(t *testing.T) {
 		t.Fatal(err)
 	}
 	m, v, s, max := "new-model", false, StructuredObject, 2000
-	up, err := cs.Update(ctx, sp.ID, CustomPatch{DefaultModel: &m, Vision: &v, Structured: &s, MaxOutputTokens: &max})
+	up, err := cs.Update(ctx, 1, sp.ID, CustomPatch{DefaultModel: &m, Vision: &v, Structured: &s, MaxOutputTokens: &max})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -175,15 +175,33 @@ func TestCustomUpdateCannotChangeURL(t *testing.T) {
 	if got.BaseURL != sp.BaseURL || got.Name != sp.Name || got.DefaultModel != "new-model" {
 		t.Errorf("stored = %+v", got)
 	}
+	// Audited with what changed; a patch that sends the same values again records nothing (#583).
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{DefaultModel: &m, Vision: &v}); err != nil {
+		t.Fatal(err)
+	}
+	var details []string
+	rows, err := cs.DB.Query(`SELECT detail FROM auth_audit WHERE action = 'ai_endpoint_changed' ORDER BY id`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for rows.Next() {
+		var d string
+		rows.Scan(&d)
+		details = append(details, d)
+	}
+	rows.Close()
+	if want := `{"field":"defaultModel,maxOutputTokens,structured,vision","provider":"` + sp.ID + `"}`; len(details) != 1 || details[0] != want {
+		t.Errorf("ai_endpoint_changed = %v, want only %s", details, want)
+	}
 	// An empty patch changes nothing; bad values and unknown ids are refused.
-	if same, err := cs.Update(ctx, sp.ID, CustomPatch{}); err != nil || same.DefaultModel != "new-model" {
+	if same, err := cs.Update(ctx, 1, sp.ID, CustomPatch{}); err != nil || same.DefaultModel != "new-model" {
 		t.Errorf("empty patch = %+v, %v", same, err)
 	}
 	bad := "a b"
-	if _, err := cs.Update(ctx, sp.ID, CustomPatch{DefaultModel: &bad}); !errors.Is(err, ErrInvalidEndpoint) {
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{DefaultModel: &bad}); !errors.Is(err, ErrInvalidEndpoint) {
 		t.Errorf("bad model = %v", err)
 	}
-	if _, err := cs.Update(ctx, "custom-aaaaaaaaaa", CustomPatch{Vision: &v}); !errors.Is(err, ErrUnknownProvider) {
+	if _, err := cs.Update(ctx, 1, "custom-aaaaaaaaaa", CustomPatch{Vision: &v}); !errors.Is(err, ErrUnknownProvider) {
 		t.Errorf("unknown = %v", err)
 	}
 }
@@ -301,12 +319,61 @@ func TestCustomPatchClearsMaxOutputTokens(t *testing.T) {
 	if err != nil || sp.MaxOutputTokens != 4096 {
 		t.Fatalf("create = %+v, %v", sp, err)
 	}
-	up, err := cs.Update(ctx, sp.ID, CustomPatch{ClearMaxOutputTokens: true})
+	up, err := cs.Update(ctx, 1, sp.ID, CustomPatch{ClearMaxOutputTokens: true})
 	if err != nil || up.MaxOutputTokens != 0 {
 		t.Fatalf("clear = %+v, %v", up, err)
 	}
 	got, _ := cs.Get(ctx, sp.ID)
 	if got.MaxOutputTokens != 0 {
 		t.Errorf("stored = %d", got.MaxOutputTokens)
+	}
+}
+
+// An endpoint removed between Update's read and its write changes nothing
+// and records nothing (#583): the write skips the row, as a concurrent
+// DELETE would leave it.
+func TestCustomUpdateOfARemovedEndpointIsNotAudited(t *testing.T) {
+	cs, sqlDB := newCustom(t)
+	ctx := context.Background()
+	sp, err := cs.Create(ctx, 1, validInput())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sqlDB.Exec(`CREATE TRIGGER gone BEFORE UPDATE ON ai_custom_providers BEGIN SELECT RAISE(IGNORE); END`); err != nil {
+		t.Fatal(err)
+	}
+	v := false
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{Vision: &v}); !errors.Is(err, ErrUnknownProvider) {
+		t.Errorf("update = %v, want ErrUnknownProvider", err)
+	}
+	var n int
+	if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE action = 'ai_endpoint_changed'`).Scan(&n); err != nil || n != 0 {
+		t.Errorf("ai_endpoint_changed rows = %d %v, want 0", n, err)
+	}
+}
+
+// When the audit row cannot be written, nothing is created or changed (#583).
+func TestCustomChangesNeedTheirAuditRow(t *testing.T) {
+	cs, sqlDB := newCustom(t)
+	ctx := context.Background()
+	sp, err := cs.Create(ctx, 1, validInput())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sqlDB.Exec(`CREATE TRIGGER refuse_audit BEFORE INSERT ON auth_audit BEGIN SELECT RAISE(ABORT, 'audit refused'); END`); err != nil {
+		t.Fatal(err)
+	}
+	other := validInput()
+	other.Name = "Other gateway"
+	if _, err := cs.Create(ctx, 1, other); err == nil {
+		t.Error("create without its audit row succeeded")
+	}
+	v := false
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{Vision: &v}); err == nil {
+		t.Error("update without its audit row succeeded")
+	}
+	list, err := cs.List(ctx)
+	if err != nil || len(list) != 1 || !list[0].Vision {
+		t.Errorf("endpoints = %+v %v, want the first one unchanged", list, err)
 	}
 }

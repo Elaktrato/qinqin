@@ -2,6 +2,7 @@ package api
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -83,6 +84,20 @@ func auditPackID(id string) string {
 // auditUninstall writes the pack_uninstalled row of an uninstall (#367).
 func (s *server) auditUninstall(r *http.Request, adminID int64, kind, packID string) error {
 	return auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "pack_uninstalled", ActorID: adminID,
+		Detail: map[string]any{"kind": kind, "packId": auditPackID(packID)}})
+}
+
+// auditInstall writes the pack_installed row of an install (#583): an
+// upload, a staged upload or a fetched catalogue pack. packID is the
+// registry id, the one an uninstall names. It runs once the import
+// committed; when the row fails the pack stays installed, and the caller
+// says so where it can: the upload route answers 500 (as the uninstall
+// does), a staged install shows a warning, a fetch logs it (its progress
+// has no place for one). An import whose data committed but whose licence
+// texts failed (packs.Import's error after the commit) is reported as a
+// failure and not audited; the next install of the pack writes the row.
+func (s *server) auditInstall(ctx context.Context, adminID int64, kind, packID string) error {
+	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: "pack_installed", ActorID: adminID,
 		Detail: map[string]any{"kind": kind, "packId": auditPackID(packID)}})
 }
 

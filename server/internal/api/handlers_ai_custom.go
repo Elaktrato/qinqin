@@ -149,7 +149,7 @@ func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	clear := string(bytes.TrimSpace(fields["maxOutputTokens"])) == "null" // a JSON null removes the cap
-	sp, err := s.ai.Registry.Custom.Update(context.WithoutCancel(r.Context()), r.PathValue("id"), ai.CustomPatch{
+	sp, err := s.ai.Registry.Custom.Update(context.WithoutCancel(r.Context()), userOf(r).ID, r.PathValue("id"), ai.CustomPatch{
 		DefaultModel: req.DefaultModel, Vision: req.Vision, Structured: req.Structured, MaxOutputTokens: req.MaxOutputTokens,
 		ClearMaxOutputTokens: clear})
 	if err != nil {

@@ -127,22 +127,58 @@ func TestLanguageExists(t *testing.T) {
 	}
 }
 
+// none is an onCreate that records nothing.
+func none(context.Context, *sql.Tx, string) error { return nil }
+
+// A failing onCreate takes the new row back with it (#583): no language
+// without its audit row.
+func TestAddDataThenRollsBack(t *testing.T) {
+	db := dbtest.Open(t)
+	ctx := context.Background()
+	boom := errors.New("boom")
+	var got string
+	_, created, err := lang.AddDataThen(ctx, db, "eo", func(_ context.Context, _ *sql.Tx, code string) error {
+		got = code
+		return boom
+	})
+	if !errors.Is(err, boom) || created || got != "eo" {
+		t.Fatalf("AddDataThen = %v %v (onCreate saw %q), want boom", created, err, got)
+	}
+	list, err := lang.Known(ctx, db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, li := range list {
+		if li.Code == "eo" {
+			t.Errorf("eo is listed after its onCreate failed")
+		}
+	}
+	// Adding it again runs onCreate again: the first attempt left nothing.
+	calls := 0
+	if _, created, err := lang.AddDataThen(ctx, db, "eo", func(context.Context, *sql.Tx, string) error { calls++; return nil }); err != nil || !created || calls != 1 {
+		t.Errorf("again = %v %v, %d calls; want created once", created, err, calls)
+	}
+	if _, created, err := lang.AddDataThen(ctx, db, "eo", func(context.Context, *sql.Tx, string) error { calls++; return nil }); err != nil || created || calls != 1 {
+		t.Errorf("a third time = %v %v, %d calls; want not created, no call", created, err, calls)
+	}
+}
+
 func TestAddDataLanguage(t *testing.T) {
 	lang.Register(lang.Zh{})
 	db := dbtest.Open(t)
 	ctx := context.Background()
-	if _, _, err := lang.AddData(ctx, db, "e s"); !errors.Is(err, lang.ErrInvalidCode) {
+	if _, _, err := lang.AddDataThen(ctx, db, "e s", none); !errors.Is(err, lang.ErrInvalidCode) {
 		t.Errorf("bad code: %v, want ErrInvalidCode", err)
 	}
 	var builtIn *lang.BuiltInError
-	if _, _, err := lang.AddData(ctx, db, " ZH "); !errors.As(err, &builtIn) || builtIn.Code != "zh" || err.Error() != "zh is built in." {
+	if _, _, err := lang.AddDataThen(ctx, db, " ZH ", none); !errors.As(err, &builtIn) || builtIn.Code != "zh" || err.Error() != "zh is built in." {
 		t.Errorf("built in: %v, want BuiltInError zh", err)
 	}
-	li, created, err := lang.AddData(ctx, db, "PT_br")
+	li, created, err := lang.AddDataThen(ctx, db, "PT_br", none)
 	if err != nil || !created || li != (lang.Info{Code: "pt-br", Name: "pt-br", Kind: lang.KindData}) {
 		t.Errorf("new = %+v %v %v", li, created, err)
 	}
-	li, created, err = lang.AddData(ctx, db, "pt-br")
+	li, created, err = lang.AddDataThen(ctx, db, "pt-br", none)
 	if err != nil || created || li.Code != "pt-br" {
 		t.Errorf("again = %+v %v %v, want not created", li, created, err)
 	}

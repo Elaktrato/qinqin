@@ -26,7 +26,7 @@ with its Rulings is `docs/superpowers/plans/2026-11-24-domain-packages.md`.
     `workspace_id`, which empties it or keeps it for a stated reason (`library_deletions`, the sync log that
     tells other devices the workspace's books are gone).
   - `server/internal/lang` (`server/internal/lang/registry.go`): the language registry next to the language
-    rules: `Installed`, `Known`, `Exists`, `AddData`, `AddDataRow`, `Use` with `Usage`, `Remove`,
+    rules: `Installed`, `Known`, `Exists`, `AddDataThen`, `AddDataRow`, `Use` with `Usage`, `Remove`,
     `WorkspaceCounts`.
   - `server/internal/audio`: `ClipActive`, `Packs`, `Credits`; `server/internal/dict`: `List`, `ByPack`,
     `PackOf`, `Credits`; `server/internal/auth`: `CountUsers`, `ActiveUser`, `Username`, `Disabled`,

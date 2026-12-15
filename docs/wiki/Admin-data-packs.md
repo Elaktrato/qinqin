@@ -34,7 +34,7 @@ docker compose exec qinqin qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/aud
 
 ## Server admin → Packs and Languages (administrators)
 
-Packs and study languages have their own places in Server admin (#367): **Packs** lists the installed packs under tabs by type, with **Upload a pack** below, and **Languages** lists the study languages. Uninstalling a pack or removing a language asks for your own password again in the confirm sheet and is in the activity log.
+Packs and study languages have their own places in Server admin (#367): **Packs** lists the installed packs under tabs by type, with **Upload a pack** below, and **Languages** lists the study languages. Uninstalling a pack or removing a language asks for your own password again in the confirm sheet. Installing a pack (uploaded, staged or fetched from the catalogue), uninstalling one, and adding or removing a language are all in the activity log (#583).
 
 ### Installing a pack from the web
 
