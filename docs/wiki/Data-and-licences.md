@@ -65,6 +65,30 @@ The dictionary files are redistributed **unmodified**; the Jiten list is a conve
 
 **Credited on the Sources page as part of the app:** the stroke player `hanzi-writer`, the FSRS library `ts-fsrs`, the Reader's script converter `opencc-js` (MIT code with Apache-2.0 dictionary data; both licence texts ship as `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`), the interface font Figtree (SIL Open Font License 1.1, shipped unmodified with its licence text `/FIGTREE-OFL.TXT`, never loaded from another host), and the icon set. The Reader's PDF reading (#469) is **pdf.js** (Apache-2.0, `/PDFJS-LICENSE.TXT`) with the Adobe CMaps for Chinese and Japanese text (BSD-3-Clause, `/PDFJS-CMAPS-LICENSE.TXT`) and the JavaScript builds of its JBIG2 decoder from PDFium (BSD-3-Clause, `/PDFIUM-JBIG2-LICENSE.TXT`) and of OpenJPEG (BSD-2-Clause, `/OPENJPEG-LICENSE.TXT`, `/PDFJS-OPENJPEG-LICENSE.TXT`), all copied verbatim from the `pdfjs-dist` package; its WebAssembly builds, standard fonts (Foxit, Liberation), ICC profile and QuickJS are not shipped. pdf.js is loaded only when a PDF is opened, from its own folder of the build. Every data package a client downloads carries the licence texts of its packs ([Data packs on the server](Admin-data-packs#licence-texts-in-packages)).
 
+## Remote packs (release assets)
+
+The large packs built from upstream data (the dictionaries, the example sentences, the Jiten frequency list, the
+pitch accents and the KanjiVG parts) are published as zips on `data-*` releases of qinqin (#421), one zip a pack. Each
+zip holds the pack folder with its `manifest.json`, its `LICENSE` and its `ATTRIBUTION.md`, so the licence travels with
+the data. `plugins/data/remote-packs.tsv` pins every zip by its URL, size and SHA-256, and `make data` (that is,
+`go run ./tools/datapacks fetch` from `server/`) downloads the missing or outdated ones into `plugins/data` and refuses
+any zip that does not match its pin. A pack folder that already matches its pin is kept.
+
+**Without internet:** download the zips the list names on another machine and run
+`go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is from
+**Settings → Data** (the upload takes a zip with one pack folder).
+
+### Refreshing a remote pack
+
+1. Rebuild the pack into `plugins/data/<id>` with its tool (for example `go run ./tools/tatoeba build`).
+2. From `server/`, run `go run ./tools/datapacks pack --release data-YYYY-MM-DD <id>`: it writes `dist/data/<id>.zip`
+   (the same files always give the same bytes) and pins it in `remote-packs.tsv` under that release.
+3. Upload the zip: `gh release create data-YYYY-MM-DD --prerelease --latest=false dist/data/<id>.zip` (or
+   `gh release upload` to a release that exists), then commit the list. The `data-release` workflow checks every pinned
+   zip after the list changes on `develop` or `main`. Run by hand with `source_ref` set to a branch whose
+   `plugins/data/<id>` holds the pack, it rebuilds the zips that are not published yet, checks them against their pins
+   and uploads them itself.
+
 ## The HSK lists
 
 The official syllabus 《HSK 考试大纲》 (Syllabus for the Chinese Proficiency Test, published 2025-11, effective 2026-07) is issued by 中外语言交流合作中心 (CLEC) and distributed by Chinese Testing International (CTI) at [chinesetest.cn](https://www.chinesetest.cn). **No reuse licence is granted**: the site's [Legal Notice](https://www.chinesetest.cn/legal-notice) says its content is copyrighted by CTI or the content providers, requires the source to be indicated ("Source: www.chinesetest.cn"), and permits reproduction only as reasonable, good-faith quoting for informative public use; the PDF carries a copy-protection flag.

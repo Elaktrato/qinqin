@@ -56,3 +56,8 @@ test-results/
 
 # Trivy ignore file, generated in CI from .github/vulnerability-exceptions.json (scripts/vuln-gate.mjs)
 /.trivyignore.yaml
+
+# Pack state of `go run ./tools/datapacks` (#421): which pinned zip each fetched pack came from.
+/plugins/data/.fetched/
+# Its work folders, beside the pack root (removed when it ends; left behind only by a killed run).
+/plugins/.datapacks-*/

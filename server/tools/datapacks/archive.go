@@ -1,0 +1,263 @@
+package main
+
+import (
+	"archive/zip"
+	"compress/flate"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"os"
+	"path"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+)
+
+// required are the files every remote pack carries at its top: the manifest,
+// the licence text and the attribution notice travel inside the archive.
+var required = []string{"manifest.json", "LICENSE", "ATTRIBUTION.md"}
+
+// zipTime is every member's modification time, so one pack directory always
+// gives the same bytes (the zip format cannot store times before 1980).
+var zipTime = time.Date(1980, 1, 1, 0, 0, 0, 0, time.UTC)
+
+// stored are the extensions kept as they are: compressing them again gains
+// nothing.
+var stored = map[string]bool{".gz": true, ".zip": true, ".png": true, ".jpg": true, ".webp": true, ".woff2": true, ".ogg": true, ".mp3": true}
+
+// Extraction limits: no shipped pack comes near them.
+const (
+	maxMembers  = 10000
+	maxUnpacked = 1 << 30
+)
+
+// manifestInfo is what the tool reads from a pack's manifest.json.
+type manifestInfo struct {
+	ID      string `json:"id"`
+	Version string `json:"version"`
+}
+
+func readManifest(dir string) (manifestInfo, error) {
+	var m manifestInfo
+	raw, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
+	if err != nil {
+		return m, err
+	}
+	if err := json.Unmarshal(raw, &m); err != nil {
+		return m, fmt.Errorf("%s: %w", filepath.Join(dir, "manifest.json"), err)
+	}
+	return m, nil
+}
+
+// packFiles lists the files of the pack directory dir as slash paths, sorted.
+// Only regular files are allowed, and no name may start with a dot.
+func packFiles(dir string) ([]string, error) {
+	var files []string
+	err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if p == dir {
+			return nil
+		}
+		if strings.HasPrefix(d.Name(), ".") {
+			return fmt.Errorf("%s: hidden files are not packed; remove it", p)
+		}
+		if d.IsDir() {
+			return nil
+		}
+		if !d.Type().IsRegular() {
+			return fmt.Errorf("%s: only regular files are packed (no links)", p)
+		}
+		rel, err := filepath.Rel(dir, p)
+		if err != nil {
+			return err
+		}
+		files = append(files, filepath.ToSlash(rel))
+		return nil
+	})
+	sort.Strings(files)
+	return files, err
+}
+
+// checkPackDir checks that dir is the pack id: its manifest names id and
+// states a version, and it carries every required file.
+func checkPackDir(dir, id string) (manifestInfo, error) {
+	m, err := readManifest(dir)
+	if err != nil {
+		return m, err
+	}
+	if m.ID != id {
+		return m, fmt.Errorf("%s: manifest id %q, want the directory's name %q", dir, m.ID, id)
+	}
+	if m.Version == "" {
+		return m, fmt.Errorf("%s: manifest has no version", dir)
+	}
+	for _, f := range required {
+		if info, err := os.Stat(filepath.Join(dir, f)); err != nil || !info.Mode().IsRegular() {
+			return m, fmt.Errorf("%s: every remote pack carries %s (missing %s)", dir, strings.Join(required, ", "), f)
+		}
+	}
+	return m, nil
+}
+
+// writeZip writes the pack directory dir as a zip whose one top folder is id
+// to w. The same files always give the same bytes: members in path order,
+// one fixed time, mode 0644, maximum compression (already compressed files
+// stored).
+func writeZip(w io.Writer, dir, id string) error {
+	files, err := packFiles(dir)
+	if err != nil {
+		return err
+	}
+	zw := zip.NewWriter(w)
+	zw.RegisterCompressor(zip.Deflate, func(out io.Writer) (io.WriteCloser, error) {
+		return flate.NewWriter(out, flate.BestCompression)
+	})
+	for _, rel := range files {
+		h := &zip.FileHeader{Name: id + "/" + rel, Method: zip.Deflate, Modified: zipTime}
+		if stored[strings.ToLower(path.Ext(rel))] {
+			h.Method = zip.Store
+		}
+		h.SetMode(0o644)
+		dst, err := zw.CreateHeader(h)
+		if err != nil {
+			return err
+		}
+		src, err := os.Open(filepath.Join(dir, filepath.FromSlash(rel)))
+		if err != nil {
+			return err
+		}
+		_, err = io.Copy(dst, src)
+		src.Close()
+		if err != nil {
+			return err
+		}
+	}
+	return zw.Close()
+}
+
+// buildZip writes the pack directory dir as out (see writeZip) and returns
+// the archive's size and SHA-256.
+func buildZip(dir, id, out string) (int64, string, error) {
+	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+		return 0, "", err
+	}
+	f, err := os.Create(out)
+	if err != nil {
+		return 0, "", err
+	}
+	h := sha256.New()
+	cw := &countWriter{w: io.MultiWriter(f, h)}
+	if err := writeZip(cw, dir, id); err != nil {
+		f.Close()
+		os.Remove(out)
+		return 0, "", err
+	}
+	if err := f.Close(); err != nil {
+		return 0, "", err
+	}
+	return cw.n, hex.EncodeToString(h.Sum(nil)), nil
+}
+
+type countWriter struct {
+	w io.Writer
+	n int64
+}
+
+func (c *countWriter) Write(p []byte) (int, error) {
+	n, err := c.w.Write(p)
+	c.n += int64(n)
+	return n, err
+}
+
+// memberPath checks a zip member's name for the pack id and returns its path
+// below the pack's folder. The name must be <id>/<clean relative path>: no
+// absolute path, no "..", no backslash, no empty or dot segment.
+func memberPath(name, id string) (string, error) {
+	rest, ok := strings.CutPrefix(name, id+"/")
+	if !ok || rest == "" || strings.Contains(name, `\`) || path.IsAbs(rest) {
+		return "", fmt.Errorf("member %q is not inside %s/", name, id)
+	}
+	trimmed := strings.TrimSuffix(rest, "/")
+	if path.Clean(trimmed) != trimmed {
+		return "", fmt.Errorf("member %q is not a clean path", name)
+	}
+	for _, seg := range strings.Split(trimmed, "/") {
+		if seg == "" || seg == "." || seg == ".." || strings.HasPrefix(seg, ".") {
+			return "", fmt.Errorf("member %q has a refused segment %q", name, seg)
+		}
+	}
+	return rest, nil
+}
+
+// extractZip unpacks the archive zipFile, whose one top folder must be id,
+// into the new directory dest (dest becomes the pack directory). Only regular
+// files and folders are written, each inside dest.
+func extractZip(zipFile, id, dest string) error {
+	zr, err := zip.OpenReader(zipFile)
+	if err != nil {
+		return fmt.Errorf("%s: %w", zipFile, err)
+	}
+	defer zr.Close()
+	if len(zr.File) > maxMembers {
+		return fmt.Errorf("%s: %d members, at most %d", zipFile, len(zr.File), maxMembers)
+	}
+	if err := os.Mkdir(dest, 0o755); err != nil {
+		return err
+	}
+	var total uint64
+	for _, f := range zr.File {
+		rel, err := memberPath(f.Name, id)
+		if err != nil {
+			return fmt.Errorf("%s: %w", zipFile, err)
+		}
+		mode := f.Mode()
+		if mode.IsDir() {
+			if err := os.MkdirAll(filepath.Join(dest, filepath.FromSlash(strings.TrimSuffix(rel, "/"))), 0o755); err != nil {
+				return err
+			}
+			continue
+		}
+		if !mode.IsRegular() || strings.HasSuffix(rel, "/") {
+			return fmt.Errorf("%s: member %q is not a regular file", zipFile, f.Name)
+		}
+		total += f.UncompressedSize64
+		if total > maxUnpacked {
+			return fmt.Errorf("%s: more than %d bytes unpacked", zipFile, maxUnpacked)
+		}
+		if err := extractMember(f, filepath.Join(dest, filepath.FromSlash(rel))); err != nil {
+			return fmt.Errorf("%s: %s: %w", zipFile, f.Name, err)
+		}
+	}
+	return nil
+}
+
+func extractMember(f *zip.File, target string) error {
+	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+		return err
+	}
+	src, err := f.Open()
+	if err != nil {
+		return err
+	}
+	defer src.Close()
+	dst, err := os.OpenFile(target, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if err != nil {
+		return err
+	}
+	// The reader checks the CRC-32 and the size the header states at EOF.
+	n, err := io.Copy(dst, io.LimitReader(src, int64(f.UncompressedSize64)+1))
+	if cerr := dst.Close(); err == nil {
+		err = cerr
+	}
+	if err == nil && uint64(n) != f.UncompressedSize64 {
+		err = errors.New("size differs from the header")
+	}
+	return err
+}
