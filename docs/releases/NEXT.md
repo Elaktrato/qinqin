@@ -246,6 +246,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Browser add-on: no popup for a word you already left.** If the pointer left a word, or the trigger key was let go,
   before the add-on's lookup frame was ready, the frame still opened a popup for that word once it connected. It now
   only shows the word you are on.
+- **Smaller app updates.** When a new version of the app installs itself for offline use, it keeps the files that
+  did not change instead of downloading the whole app again (about 2 MB instead of 7 MB after a small release).
 
 ## Dependencies
 
