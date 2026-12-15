@@ -34,7 +34,7 @@ A running container cannot replace its own image: something outside it pulls the
 | empty or `manual` (default) | nothing: the page shows the steps (backup, release notes, the new `QINQIN_IMAGE`, redeploy) | — |
 | `portainer` | qinqin calls the stack's webhook; Portainer pulls and redeploys | `QINQIN_UPDATE_URL` (or `QINQIN_UPDATE_URL_FILE`) |
 | `watchtower` | qinqin asks a Watchtower sidecar to update the qinqin image | `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN` (or their `_FILE` forms) |
-| `agent` | qinqin writes a request file; a systemd unit on the host checks the image's signature, pulls it and runs `docker compose up -d` | `QINQIN_UPDATE_AGENT_DIR` and the unit files |
+| `agent` | qinqin writes a request file; a systemd unit on the host checks the image's signature (with cosign installed), pulls it and runs `docker compose up -d` | `QINQIN_UPDATE_AGENT_DIR` and the unit files |
 
 **Secrets.** A Portainer webhook URL contains its token, and the Watchtower token opens its API: treat both like passwords. They are never shown in the app, written to the log, the audit log or the database, or sent anywhere but the provider. Prefer the `_FILE` forms with a Docker or Portainer secret. To change them, change the environment and redeploy; nothing in the app can.
 

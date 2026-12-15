@@ -117,9 +117,11 @@ else
 fi
 
 # cosign keeps Sigstore's trust root under $HOME; a systemd service may run
-# without one.
+# without one. The account's own home, so that docker and cosign still find
+# the registry logins in ~/.docker.
 if [ -z "${HOME:-}" ]; then
-	HOME=$STATE_DIR
+	HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)
+	[ -n "$HOME" ] || HOME=$STATE_DIR
 	export HOME
 fi
 
@@ -151,7 +153,7 @@ if [ "$verify" = yes ]; then
 	# compose must start the verified image without pulling the tag again
 	# (up --pull never); an older Compose without the flag is refused here,
 	# before the host changes, not halfway through.
-	if ! "$DOCKER" compose up --help 2>/dev/null | grep -q -- '--pull'; then
+	if ! "$DOCKER" compose up --help 2>/dev/null | grep -Eq '^[[:space:]]*--pull[[:space:]]'; then
 		status failed "docker compose is too old for a verified update (no up --pull); nothing was changed"
 		exit 1
 	fi

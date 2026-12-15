@@ -242,7 +242,8 @@ test('cosign gets a HOME under systemd, which sets none', () => {
 	const a = setup({ cosign: 'present' });
 	a.request(good);
 	assert.equal(a.run().status, 0);
-	assert.equal(a.cosignHome(), a.state);
+	const own = spawnSync('sh', ['-c', 'getent passwd "$(id -u)" | cut -d: -f6'], { encoding: 'utf8' }).stdout.trim();
+	assert.equal(a.cosignHome(), own || a.state, "the account's own home, where the registry logins are");
 	const b = setup({ cosign: 'present' });
 	b.request(good);
 	assert.equal(b.run({ HOME: '/root' }).status, 0);
