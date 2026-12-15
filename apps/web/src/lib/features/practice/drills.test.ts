@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { DRILL_IDS, validDrillId } from '#lib/studycore/drills.ts';
 import { memoryStorage } from '#lib/testing/context.ts';
+import { DRILL_LANGUAGES, availableDrillIds } from './applies';
 import { DEV_DRILLS_KEY, DRILLS, availableDrills, devDrills } from './drills';
+import { sampleDrill } from './sample/sampleDrill';
 
 describe('the drill registry', () => {
 	it('offers exactly the registered drills, each a valid id with its own words', () => {
@@ -39,5 +41,19 @@ describe('the drill registry', () => {
 		expect(availableDrills('ja', memoryStorage()).map((d) => d.id)).toEqual(
 			DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id)
 		);
+	});
+
+	it('takes every drill language rule from the light table the navigation reads (applies.ts)', () => {
+		expect(Object.keys(DRILL_LANGUAGES)).toEqual([...DRILL_IDS, sampleDrill.id]);
+		for (const d of [...DRILLS, sampleDrill]) expect(d.appliesTo, d.id).toBe(DRILL_LANGUAGES[d.id]);
+		const store = memoryStorage();
+		store.setItem(DEV_DRILLS_KEY, 'sample');
+		for (const language of ['ja', 'zh', 'zh-TW', 'yue', 'ko', 'de', 'ar']) {
+			for (const storage of [store, memoryStorage(), null]) {
+				expect(availableDrillIds(language, storage)).toEqual(
+					availableDrills(language, storage).map((d) => d.id)
+				);
+			}
+		}
 	});
 });

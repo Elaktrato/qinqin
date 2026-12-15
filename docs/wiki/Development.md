@@ -320,8 +320,8 @@ removes. The rule clients follow is "Serving held rows" in `docs/contracts/sync/
 A drill (the conjugation trainer, counters, tone pairs, look-alikes) plugs into the Practice feature
 (`apps/web/src/lib/features/practice/`): its definition (`DrillDef` in `types.ts`: title, description, the languages
 it applies to, its candidate items, a label per item, its question component, optionally an overview on the Practice
-list) goes into `DRILLS` in `drills.ts`; its
-id into `DRILL_IDS` (`apps/web/src/lib/studycore/drills.ts`), Go `drills.IDs` (`server/internal/drills/drills.go`) and
+list) goes into `DRILLS` in `drills.ts`, and its languages into `DRILL_LANGUAGES` in `applies.ts` (the navigation reads
+them without loading the drills; the definition takes `appliesTo` from there); its id into `DRILL_IDS` (`apps/web/src/lib/studycore/drills.ts`), Go `drills.IDs` (`server/internal/drills/drills.go`) and
 the contract's `registry` (`docs/contracts/drills/drills.json`), and its activity words into `DRILL_WORDS` in
 `apps/web/src/lib/activity/sources.ts` (checklist: `docs/contracts/drills/README.md`, "Adding a drill"). The framework
 does the rest: the list, the rounds and the weakest round, the `drill.<id>` events through the outbox, the FSRS
