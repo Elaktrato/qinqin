@@ -78,7 +78,7 @@ No session needed. A restricted session is treated as anonymous.
 | `POST` | `/api/csp-report` | — | server |
 | `POST` | `/api/reminders/unsubscribe` | — | ticket |
 
-## Signed-in user (275)
+## Signed-in user (274)
 
 A full session (`Authorization: Bearer <token>`).
 
@@ -237,7 +237,6 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/workspaces` | read (all) | self |
 | `PATCH` | `/api/account/passkeys/{id}` | — | own object |
 | `POST` | `/api/account/avatar` | — | self |
-| `POST` | `/api/account/confirm/code` | — | self |
 | `POST` | `/api/account/default-decks/done` | — | own workspace |
 | `POST` | `/api/account/dictionaries` | — | self |
 | `POST` | `/api/account/dictionaries/check` | — | self |
@@ -360,7 +359,7 @@ A full session (`Authorization: Bearer <token>`).
 | `PUT` | `/api/translation/exercises/{id}/followups/marks` | — | own object |
 | `PUT` | `/api/workspaces/{id}` | — | own object |
 
-## Any session (19)
+## Any session (20)
 
 Also open to a restricted session (forced password change, required two-step enrolment) where the route allows it.
 
@@ -371,6 +370,7 @@ Also open to a restricted session (forced password change, required two-step enr
 | `GET` | `/api/account/deletion-preview` | — | self |
 | `GET` | `/api/account/email/change` | — | self |
 | `GET` | `/api/auth/me` | — | self |
+| `POST` | `/api/account/confirm/code` | — | self |
 | `POST` | `/api/account/email/resend` | — | self |
 | `POST` | `/api/account/email/verify` | — | self |
 | `POST` | `/api/account/export` | — | self |

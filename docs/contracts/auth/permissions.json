@@ -1919,7 +1919,10 @@
 		},
 		{
 			"pattern": "POST /api/account/confirm/code",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},

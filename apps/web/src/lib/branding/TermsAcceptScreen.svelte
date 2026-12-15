@@ -35,17 +35,25 @@
 		void load();
 	});
 
+	/** The session is a full one now; the layout guard lets it in. */
+	async function enter(): Promise<void> {
+		await app.auth.loadMe();
+		await goto('/', { replace: true });
+	}
+
 	async function accept(): Promise<void> {
 		if (busy || terms === null) return;
 		busy = true;
 		error = '';
 		try {
 			await acceptTerms(terms.version);
-			// The session is a full one now; the layout guard lets it in.
-			await app.auth.loadMe();
-			await goto('/', { replace: true });
+			await enter();
 		} catch (err) {
-			if (apiErrorBody(err)?.error === 'terms_changed') {
+			const code = apiErrorBody(err)?.error;
+			if (code === 'terms_not_required') {
+				// The administrator stopped asking meanwhile: the session is free already.
+				await enter();
+			} else if (code === 'terms_changed') {
 				error = t('auth.terms.changed');
 				await load();
 			} else {

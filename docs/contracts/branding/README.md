@@ -56,7 +56,7 @@ When `termsRequired` is on:
   two-step enrolment. It may only sign out, read `/api/auth/me`, `POST /api/account/terms {version}` (204; 409
   `terms_changed` for an old version, 409 `terms_not_required` when nothing is asked), and, for a person who declines,
   download their data (`POST /api/account/export`) and delete their account (`GET /api/account/deletion-preview`,
-  `DELETE /api/account`, the passkey confirmation routes). Access tokens are refused while the acceptance is open.
+  `DELETE /api/account`, the passkey confirmation routes, `POST /api/account/confirm/code` for an emailed second step). Access tokens are refused while the acceptance is open.
 
 Each acceptance is kept as `(user, version, time)`, is part of the person's backup (`account.json` `termsAccepted`)
 and is deleted with the account.

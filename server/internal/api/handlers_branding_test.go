@@ -277,6 +277,10 @@ func TestHeldAtTheTermsCanExportAndDelete(t *testing.T) {
 	e.want("POST", "/api/account/terms", e.root, map[string]any{"version": 1}, 204)
 	e.want("GET", "/api/workspaces", e.ben, nil, 403)
 	e.want("GET", "/api/account/deletion-preview", e.ben, nil, 200)
+	// The emailed code a deletion asks of an email-step account passes too (ben has no email step: 409, not 403).
+	if got := e.want("POST", "/api/account/confirm/code", e.ben, nil, 409); !strings.Contains(got, `"no_email_step"`) {
+		t.Errorf("confirm/code = %s", got)
+	}
 	if got := e.want("POST", "/api/account/export", e.ben, nil, 200); !strings.Contains(got, `"url":"/api/account/export/`) {
 		t.Errorf("export = %s", got)
 	}
