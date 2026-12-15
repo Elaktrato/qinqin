@@ -9,6 +9,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { WordInfo } from './flow';
 	import { pinyinOf, taiwanFirst, voiceLangOf } from './taiwan';
+	import { readingTag } from './uiText';
 
 	let {
 		word,
@@ -28,7 +29,7 @@
 <section class="word" aria-label={heading}>
 	<p class="kicker">{heading}</p>
 	<div class="card">
-		{#if reading}<p class="reading" lang={readingLang('pinyin', language)}>{reading}</p>{/if}
+		{#if reading}<p class="reading" lang={readingTag(reading, language)}>{reading}</p>{/if}
 		{#if bopomofo}<p class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</p>{/if}
 		<p class="form" lang={studyLang(language, { variant }) ?? language}>{word.form}</p>
 		<p class="gloss">{word.gloss ?? t('courses.player.noGloss')}</p>
