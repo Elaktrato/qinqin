@@ -53,14 +53,20 @@ export function popupRects(root: ParentNode): Rect[] {
 /**
  * watchConnection calls `reload` when the stored settings change to another server, token or workspace than
  * `booted` (or cannot be read); a change of the trigger key alone, which only the content script uses, keeps the
- * frame and its session. Returns the remover.
+ * frame and its session. While `mounted()` is false (the frame stopped before its popups, as when the server could
+ * not be reached at boot), any change reloads: saving the same settings again retries the boot. Returns the remover.
  */
 export function watchConnection(
 	browser: Pick<AddonBrowser, 'loadSettings' | 'onSettingsChange'>,
 	booted: AddonSettings,
+	mounted: () => boolean,
 	reload: () => void
 ): () => void {
 	return browser.onSettingsChange(() => {
+		if (!mounted()) {
+			reload();
+			return;
+		}
 		void browser
 			.loadSettings()
 			.then((raw) => sameConnection(booted, readSettings(raw)))
@@ -95,7 +101,13 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 
 	await language;
 	const settings = readSettings(await browser.loadSettings());
-	watchConnection(browser, settings, () => win.location.reload());
+	let mounted = false;
+	watchConnection(
+		browser,
+		settings,
+		() => mounted,
+		() => win.location.reload()
+	);
 	if (settings.server === '' || settings.token === '') return;
 	const credentials = { server: settings.server, token: settings.token };
 	win.fetch = addonFetch(win.fetch.bind(win), () => credentials);
@@ -138,4 +150,5 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 		if (href.startsWith('/') && !href.startsWith('//')) win.open(`${settings.server}${href}`, '_blank', 'noopener');
 	});
 	mount(AddonFrame, { target, props: { host, workspaceId: workspace.id }, context: contextOf(app) });
+	mounted = true;
 }

@@ -172,7 +172,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **The browser add-on is lighter on long pages and on settings changes.** Pointing at a word reads only the text
   around it, so a page with one very long block (a chat log, an endless feed) no longer slows each lookup: on a block
   of 100,000 short pieces of text a pointer rest took about 8 ms before and well under 1 ms now. Changing the trigger
-  key no longer reloads the lookup frame of every open tab; changing the server, the token or the workspace still does.
+  key no longer reloads the lookup frame of every open tab; changing the server, the token or the workspace still does,
+  and saving the settings again still retries a frame that could not reach the server.
 - **Entry page: a wide parts tree widened the page.** A character with many parts (群) laid its parts out in one row
   that ran past the column and made the whole page scroll sideways. The tree now scrolls inside its own box, with
   its connector lines intact, and the page keeps its width on a desktop and a phone.
