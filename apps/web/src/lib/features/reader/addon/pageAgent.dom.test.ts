@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AddonBrowser } from './browserApi';
 import { HOVER_DEBOUNCE_MS } from '../lookup';
-import { PageAgent, inRects, randomKey } from './pageAgent';
+import { PageAgent, inRects, randomKey, type CaretAt } from './pageAgent';
 import { pageMessage, type FrameMessage } from './protocol';
 import { UNCONFIGURED, type PageSettings } from './settings';
 
@@ -384,9 +384,11 @@ describe('PageAgent and the frame’s lifecycle', () => {
 		document.querySelectorAll('qinqin-addon').forEach((el) => el.remove());
 	});
 
-	async function opened(): Promise<{ iframe: HTMLIFrameElement; load: () => Promise<MessagePort | null> }> {
+	async function opened(
+		caretAt?: CaretAt
+	): Promise<{ iframe: HTMLIFrameElement; load: () => Promise<MessagePort | null> }> {
 		const caret = { node: document.querySelector('b')!.firstChild!, offset: 0 };
-		const agent = new PageAgent(browser(), window, SIGNED_IN, () => caret);
+		const agent = new PageAgent(browser(), window, SIGNED_IN, caretAt ?? (() => caret));
 		stop = agent.start();
 		move({ shift: true });
 		await new Promise((r) => setTimeout(r, HOVER_DEBOUNCE_MS + 10));
@@ -429,8 +431,26 @@ describe('PageAgent and the frame’s lifecycle', () => {
 		expect(port).not.toBeNull();
 		const received: unknown[] = [];
 		port!.onmessage = (e) => received.push(e.data);
-		await new Promise((r) => setTimeout(r, 20));
-		expect(received).toEqual([expect.objectContaining({ qinqin: 1, type: 'point', sentence: '水を飲みます。' })]);
+		await vi.waitFor(() =>
+			expect(received).toEqual([
+				expect.objectContaining({ qinqin: 1, type: 'point', sentence: '水を飲みます。' })
+			])
+		);
+	});
+
+	it('a word left before the frame connects is not sent to it when it does', async () => {
+		let caret = { node: document.querySelector('b')!.firstChild!, offset: 0 };
+		const { load } = await opened(() => caret);
+		// The trigger key is let go: the pointed word is gone before the frame is there to show it.
+		move();
+		caret = { node: document.querySelector('b')!.nextSibling!, offset: 1 };
+		const port = (await load())!;
+		const received: FrameMessage[] = [];
+		port.onmessage = (e) => received.push(e.data as FrameMessage);
+		// The next hover, at another word, is the only message the frame gets.
+		move({ shift: true });
+		await vi.waitFor(() => expect(received.at(-1)).toMatchObject({ type: 'point', offset: 2 }));
+		expect(received).toHaveLength(1);
 	});
 
 	it('connects only once the background took the key, and never reads the stored settings (they hold the token)', async () => {

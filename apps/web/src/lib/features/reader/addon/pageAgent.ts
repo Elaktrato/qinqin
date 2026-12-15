@@ -159,7 +159,9 @@ export class PageAgent {
 
 	#noWord(): void {
 		this.#pointing = false;
-		if (this.#port !== null) this.#send({ type: 'noWord' });
+		// Before the frame connects, the word that was pointed at no longer matters: nothing is left to send.
+		if (this.#port === null) this.#pending = null;
+		else this.#send({ type: 'noWord' });
 	}
 
 	#inOwnHost(node: Node): boolean {
