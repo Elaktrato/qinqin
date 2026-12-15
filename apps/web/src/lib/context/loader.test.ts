@@ -44,14 +44,37 @@ describe('Loader', () => {
 		expect(await loader.load('zh', async () => 3)).toBe(3);
 	});
 
-	it('does not keep an answer that arrives after clear', async () => {
+	it('does not keep an answer that arrives after clear, and a later load asks on its own', async () => {
 		const loader = new Loader<string, number>();
 		const d = deferred<number>();
+		const d2 = deferred<number>();
 		const before = loader.load('zh', () => d.promise);
 		loader.clear();
+		let asked = false;
+		const after = loader.load('zh', () => {
+			asked = true;
+			return d2.promise;
+		});
+		expect(asked).toBe(true);
 		d.resolve(1);
 		expect(await before).toBe(1);
 		expect(loader.peek('zh')).toBeUndefined();
-		expect(await loader.load('zh', async () => 2)).toBe(2);
+		d2.resolve(2);
+		expect(await after).toBe(2);
+		expect(loader.peek('zh')).toBe(2);
+	});
+
+	it('forget drops a key, loaded or under way', async () => {
+		const loader = new Loader<string, number>();
+		expect(await loader.load('a', async () => 1)).toBe(1);
+		loader.forget('a');
+		expect(loader.peek('a')).toBeUndefined();
+		const d = deferred<number>();
+		const pending = loader.load('a', () => d.promise);
+		loader.forget('a');
+		d.resolve(5);
+		expect(await pending).toBe(5);
+		expect(loader.peek('a')).toBeUndefined();
+		expect(await loader.load('a', async () => 6)).toBe(6);
 	});
 });
