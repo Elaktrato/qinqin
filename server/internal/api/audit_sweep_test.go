@@ -92,9 +92,28 @@ func funcKey(fn *types.Func) string {
 	return fn.Pkg().Path() + "." + fn.Name()
 }
 
-// litKey names a closure by the absolute file and line of its func keyword,
-// which is where the runtime places the closure's entry.
-func litKey(file string, line int) string { return fmt.Sprintf("closure %s:%d", file, line) }
+// litKey names a closure by its file, relative to server/ ("internal/api/x.go"),
+// and the line of its func keyword, which is where the runtime places the
+// closure's entry.
+func litKey(file string, line int) string {
+	return fmt.Sprintf("closure %s:%d", moduleFile(file), line)
+}
+
+// moduleFile is file relative to server/, whether it is absolute (the
+// parser's, a runtime name of a normal build) or module-relative (a runtime
+// name of a -trimpath build: "qinqin/internal/api/x.go").
+func moduleFile(file string) string {
+	file = filepath.ToSlash(file)
+	if rest, ok := strings.CutPrefix(file, "qinqin/"); ok {
+		return rest
+	}
+	if root, err := filepath.Abs(filepath.Join("..", "..")); err == nil {
+		if rel, err := filepath.Rel(root, filepath.FromSlash(file)); err == nil {
+			return filepath.ToSlash(rel)
+		}
+	}
+	return file
+}
 
 // auditGraph is the static call graph of server/internal.
 type auditGraph struct {

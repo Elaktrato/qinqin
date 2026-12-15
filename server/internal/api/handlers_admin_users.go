@@ -93,7 +93,9 @@ func (s *server) auditUninstall(r *http.Request, adminID int64, kind, packID str
 // committed; when the row fails the pack stays installed, and the caller
 // says so where it can: the upload route answers 500 (as the uninstall
 // does), a staged install shows a warning, a fetch logs it (its progress
-// has no place for one).
+// has no place for one). An import whose data committed but whose licence
+// texts failed (packs.Import's error after the commit) is reported as a
+// failure and not audited; the next install of the pack writes the row.
 func (s *server) auditInstall(ctx context.Context, adminID int64, kind, packID string) error {
 	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: "pack_installed", ActorID: adminID,
 		Detail: map[string]any{"kind": kind, "packId": auditPackID(packID)}})

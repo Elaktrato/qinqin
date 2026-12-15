@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"net/http"
 	"strings"
@@ -22,7 +23,12 @@ func (s *adminAPI) handleRegisterLanguage(w http.ResponseWriter, r *http.Request
 	if !decodeBody(w, r, &req, maxLanguageBody, true) {
 		return
 	}
-	li, created, err := lang.AddData(r.Context(), s.db, req.Code)
+	// A new language is audited with its row, in one transaction (#583); an
+	// existing one changed nothing.
+	li, created, err := lang.AddDataThen(context.WithoutCancel(r.Context()), s.db, req.Code, func(ctx context.Context, tx *sql.Tx, code string) error {
+		return auth.Audit(ctx, tx, auth.AuditEvent{Action: "language_added", ActorID: userOf(r).ID,
+			Detail: map[string]any{"language": auditPackID(code)}})
+	})
 	var builtIn *lang.BuiltInError
 	switch {
 	case errors.Is(err, lang.ErrInvalidCode):
@@ -32,12 +38,6 @@ func (s *adminAPI) handleRegisterLanguage(w http.ResponseWriter, r *http.Request
 	case err != nil:
 		writeInternal(w, r, err)
 	case created:
-		// A new language is audited like its removal (#583); an existing one changed nothing.
-		if aerr := auth.Audit(context.WithoutCancel(r.Context()), s.db, auth.AuditEvent{Action: "language_added", ActorID: userOf(r).ID,
-			Detail: map[string]any{"language": auditPackID(li.Code)}}); aerr != nil {
-			writeInternal(w, r, aerr)
-			return
-		}
 		writeJSON(w, http.StatusCreated, toLanguageInfo(li))
 	default:
 		writeJSON(w, http.StatusOK, toLanguageInfo(li))

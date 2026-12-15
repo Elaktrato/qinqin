@@ -161,7 +161,7 @@ func TestCustomUpdateCannotChangeURL(t *testing.T) {
 		t.Fatal(err)
 	}
 	m, v, s, max := "new-model", false, StructuredObject, 2000
-	up, err := cs.Update(ctx, sp.ID, CustomPatch{DefaultModel: &m, Vision: &v, Structured: &s, MaxOutputTokens: &max})
+	up, err := cs.Update(ctx, 1, sp.ID, CustomPatch{DefaultModel: &m, Vision: &v, Structured: &s, MaxOutputTokens: &max})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -176,14 +176,14 @@ func TestCustomUpdateCannotChangeURL(t *testing.T) {
 		t.Errorf("stored = %+v", got)
 	}
 	// An empty patch changes nothing; bad values and unknown ids are refused.
-	if same, err := cs.Update(ctx, sp.ID, CustomPatch{}); err != nil || same.DefaultModel != "new-model" {
+	if same, err := cs.Update(ctx, 1, sp.ID, CustomPatch{}); err != nil || same.DefaultModel != "new-model" {
 		t.Errorf("empty patch = %+v, %v", same, err)
 	}
 	bad := "a b"
-	if _, err := cs.Update(ctx, sp.ID, CustomPatch{DefaultModel: &bad}); !errors.Is(err, ErrInvalidEndpoint) {
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{DefaultModel: &bad}); !errors.Is(err, ErrInvalidEndpoint) {
 		t.Errorf("bad model = %v", err)
 	}
-	if _, err := cs.Update(ctx, "custom-aaaaaaaaaa", CustomPatch{Vision: &v}); !errors.Is(err, ErrUnknownProvider) {
+	if _, err := cs.Update(ctx, 1, "custom-aaaaaaaaaa", CustomPatch{Vision: &v}); !errors.Is(err, ErrUnknownProvider) {
 		t.Errorf("unknown = %v", err)
 	}
 }
@@ -301,7 +301,7 @@ func TestCustomPatchClearsMaxOutputTokens(t *testing.T) {
 	if err != nil || sp.MaxOutputTokens != 4096 {
 		t.Fatalf("create = %+v, %v", sp, err)
 	}
-	up, err := cs.Update(ctx, sp.ID, CustomPatch{ClearMaxOutputTokens: true})
+	up, err := cs.Update(ctx, 1, sp.ID, CustomPatch{ClearMaxOutputTokens: true})
 	if err != nil || up.MaxOutputTokens != 0 {
 		t.Fatalf("clear = %+v, %v", up, err)
 	}

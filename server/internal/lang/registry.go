@@ -197,17 +197,59 @@ func addRow(ctx context.Context, ex dbx.Execer, code string) (bool, error) {
 // is new. ErrInvalidCode for a malformed code, a BuiltInError for a
 // code-pack language.
 func AddData(ctx context.Context, ex dbx.Execer, raw string) (Info, bool, error) {
-	code, valid := ValidCode(raw)
-	if !valid {
-		return Info{}, false, ErrInvalidCode
-	}
-	if Registered(code) {
-		return Info{}, false, &BuiltInError{Code: code}
+	code, err := dataCode(raw)
+	if err != nil {
+		return Info{}, false, err
 	}
 	created, err := addRow(ctx, ex, code)
 	if err != nil {
 		return Info{}, false, err
 	}
+	return listed(ctx, ex, code, created)
+}
+
+// AddDataThen is AddData in a transaction that also runs onCreate when the
+// row is new, so a record of the addition (the audit row, #583) commits
+// with it or not at all.
+func AddDataThen(ctx context.Context, db *sql.DB, raw string, onCreate func(ctx context.Context, tx *sql.Tx, code string) error) (Info, bool, error) {
+	code, err := dataCode(raw)
+	if err != nil {
+		return Info{}, false, err
+	}
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return Info{}, false, err
+	}
+	defer tx.Rollback()
+	created, err := addRow(ctx, tx, code)
+	if err != nil {
+		return Info{}, false, err
+	}
+	if created {
+		if err := onCreate(ctx, tx, code); err != nil {
+			return Info{}, false, err
+		}
+	}
+	if err := tx.Commit(); err != nil {
+		return Info{}, false, err
+	}
+	return listed(ctx, db, code, created)
+}
+
+// dataCode is the normalised code of a data-only language to add.
+func dataCode(raw string) (string, error) {
+	code, valid := ValidCode(raw)
+	if !valid {
+		return "", ErrInvalidCode
+	}
+	if Registered(code) {
+		return "", &BuiltInError{Code: code}
+	}
+	return code, nil
+}
+
+// listed returns the added language as Known lists it.
+func listed(ctx context.Context, ex dbx.Execer, code string, created bool) (Info, bool, error) {
 	list, err := Known(ctx, ex)
 	if err != nil {
 		return Info{}, false, err
