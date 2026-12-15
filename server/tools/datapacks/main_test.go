@@ -319,7 +319,7 @@ func TestFetchAdoptsADirectoryThatIsThePinnedPack(t *testing.T) {
 		t.Fatal(err)
 	}
 	if rel.requests.Load() != 0 {
-		t.Error("downloaded a pack that was already in place")
+		t.Errorf("%d downloads of a pack already in place", rel.requests.Load())
 	}
 	if readState(packs, "demo").Archive != e.SHA256 {
 		t.Error("the pack was not recorded")
@@ -433,9 +433,9 @@ func TestFetchKeepsALocalRebuild(t *testing.T) {
 	// A maintainer rebuilds the pack in place; the old state is still there,
 	// and the pin has moved on (another branch's list).
 	os.WriteFile(filepath.Join(packs, "demo", "data.json"), []byte("[4]"), 0o644)
-	moved := e
-	moved.SHA256 = strings.Repeat("1", 64)
-	if err := f.fetchAll(context.Background(), packs, "", []entry{moved}, false); err == nil || !strings.Contains(err.Error(), "changed since") {
+	_, srv2, moved := published(t, "demo", "2")
+	f2 := &fetcher{Client: srv2.Client(), Log: io.Discard}
+	if err := f2.fetchAll(context.Background(), packs, "", []entry{moved}, false); err == nil || !strings.Contains(err.Error(), "changed since") {
 		t.Fatalf("err = %v, want a refusal", err)
 	}
 	if b, _ := os.ReadFile(filepath.Join(packs, "demo", "data.json")); string(b) != "[4]" {
@@ -495,5 +495,46 @@ func TestPackWritesNoStateWhenAPackFails(t *testing.T) {
 	}
 	if st := readState(packs, "aa"); st.Origin != "" {
 		t.Errorf("state written for aa: %+v", st)
+	}
+}
+
+func TestFetchKeepsAPackedBuildChangedAfterPinning(t *testing.T) {
+	root := t.TempDir()
+	packs := filepath.Join(root, "plugins", "data")
+	writePack(t, packs, "demo", "1", map[string]string{"data.json": "[]"})
+	if err := run(context.Background(), []string{"pack", "--root", root, "--release", "data-2026-12-16", "demo"}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(filepath.Join(packs, "demo", "data.json"), []byte("[7]"), 0o644)
+	var log bytes.Buffer
+	// The pin still names the build: fetch keeps it without downloading
+	// (the URL is the real release host, which this test never reaches).
+	if err := run(context.Background(), []string{"fetch", "--root", root}, &log); err != nil {
+		t.Fatalf("fetch: %v", err)
+	}
+	if !strings.Contains(log.String(), "changed locally since it was packed") {
+		t.Errorf("log = %q", log.String())
+	}
+}
+
+// When the local Go compresses differently, the files decide: the pinned zip
+// is downloaded and compared, and the directory is kept.
+func TestFetchAdoptsByFilesWhenTheZipDiffers(t *testing.T) {
+	packs := t.TempDir()
+	writePack(t, packs, "demo", "1", map[string]string{"data.json": "[1,2,3]"})
+	// A stand-in for another compressor: the pin names a zip with other bytes
+	// but the same files.
+	z := rawZip(t, []zip.FileHeader{{Name: "demo/ATTRIBUTION.md"}, {Name: "demo/LICENSE"}, {Name: "demo/data.json"}, {Name: "demo/manifest.json"}},
+		[]string{"# Attribution\n", "licence text\n", "[1,2,3]", `{"id": "demo", "version": "1", "type": "dictionary"}`})
+	rel := &release{files: map[string][]byte{"demo.zip": z}}
+	srv2 := httptest.NewTLSServer(rel)
+	defer srv2.Close()
+	e2 := entry{ID: "demo", Version: "1", Bytes: int64(len(z)), SHA256: sha(z), URL: srv2.URL + "/demo.zip"}
+	f := &fetcher{Client: srv2.Client(), Log: io.Discard}
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e2}, false); err != nil {
+		t.Fatal(err)
+	}
+	if rel.requests.Load() != 1 || readState(packs, "demo").Archive != e2.SHA256 {
+		t.Errorf("requests %d, state %+v", rel.requests.Load(), readState(packs, "demo"))
 	}
 }

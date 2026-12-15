@@ -132,11 +132,21 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 		exists = true
 	}
 	var digest string
-	var derr error
 	if exists {
-		digest, derr = contentDigest(dir)
-		if derr == nil && digest == st.Digest && st.Archive == e.SHA256 {
+		var err error
+		if digest, err = contentDigest(dir); err != nil {
+			if !force {
+				return fmt.Errorf("%s cannot be checked (%v): fix it, move it away, or pass --force to replace it", dir, err)
+			}
+			digest = ""
+		}
+		if digest != "" && digest == st.Digest && st.Archive == e.SHA256 {
 			fmt.Fprintf(f.Log, "%-22s up to date (%s)\n", e.ID, e.Version)
+			return nil
+		}
+		// A pack the list still pins, changed here since: someone's work.
+		if !force && st.Archive == e.SHA256 && (st.Origin == originFetched || st.Origin == originPacked) {
+			fmt.Fprintf(f.Log, "%-22s changed locally since it was %s, kept (--force replaces it)\n", e.ID, st.Origin)
 			return nil
 		}
 	}
@@ -150,30 +160,13 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 		return err
 	}
 	defer os.RemoveAll(work)
-	if exists {
-		// A directory that already is the pinned pack (a checkout from before
-		// #421, or a pack built here and pinned) is kept and recorded.
-		if _, sum, zerr := buildZip(dir, e.ID, filepath.Join(work, "current.zip")); zerr == nil && sum == e.SHA256 && derr == nil {
+	if exists && digest != "" {
+		// The cheap check first: a directory whose zip is the pinned one is
+		// kept without a download. (Another Go may compress differently; the
+		// file comparison below then decides.)
+		if _, sum, err := buildZip(dir, e.ID, filepath.Join(work, "current.zip")); err == nil && sum == e.SHA256 {
 			fmt.Fprintf(f.Log, "%-22s up to date (%s)\n", e.ID, e.Version)
 			return writeState(packs, e.ID, state{Origin: originFetched, Archive: e.SHA256, Digest: digest})
-		}
-		// Only a pack this tool unpacked, unchanged since, is replaced:
-		// anything else (a local build, a rebuild, other files) is someone's
-		// work.
-		if !force {
-			switch {
-			case derr != nil:
-				return fmt.Errorf("%s cannot be checked (%v): fix it, move it away, or pass --force to replace it", dir, derr)
-			case st.Origin == originFetched && st.Archive == e.SHA256:
-				fmt.Fprintf(f.Log, "%-22s changed locally since it was fetched, kept (--force replaces it)\n", e.ID)
-				return nil
-			case st.Origin == "":
-				return fmt.Errorf("%s exists but was not fetched by this tool (a local build?): move it away, or pass --force to replace it", dir)
-			case st.Origin == originPacked:
-				return fmt.Errorf("%s is a local build pinned with pack that the list no longer names: move it away, or pass --force to replace it", dir)
-			case digest != st.Digest:
-				return fmt.Errorf("%s changed since it was fetched (a local rebuild?): pin it with `go run ./tools/datapacks pack`, move it away, or pass --force to replace it", dir)
-			}
 		}
 	}
 
@@ -197,19 +190,42 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 	if m.Version != e.Version {
 		return fmt.Errorf("the archive's manifest says version %q, the pin %q", m.Version, e.Version)
 	}
-	if _, err := os.Lstat(dir); err == nil {
-		if err := os.Rename(dir, filepath.Join(work, "old")); err != nil {
-			return err
-		}
-	}
-	if err := os.Rename(stage, dir); err != nil {
-		return err
-	}
-	digest, err = contentDigest(dir)
+	pinned, err := contentDigest(stage)
 	if err != nil {
 		return err
 	}
-	if err := writeState(packs, e.ID, state{Origin: originFetched, Archive: e.SHA256, Digest: digest}); err != nil {
+	if exists {
+		// A directory that holds exactly the pinned files (a checkout from
+		// before #421, or a pack built here) is kept and recorded.
+		if digest == pinned {
+			fmt.Fprintf(f.Log, "%-22s up to date (%s)\n", e.ID, e.Version)
+			return writeState(packs, e.ID, state{Origin: originFetched, Archive: e.SHA256, Digest: pinned})
+		}
+		// Only a pack this tool unpacked, unchanged since, is replaced.
+		if !force {
+			switch {
+			case st.Origin == "":
+				return fmt.Errorf("%s exists but was not fetched by this tool (a local build?): move it away, or pass --force to replace it", dir)
+			case st.Origin == originPacked:
+				return fmt.Errorf("%s is a local build pinned with pack that the list no longer names: move it away, or pass --force to replace it", dir)
+			case digest != st.Digest:
+				return fmt.Errorf("%s changed since it was fetched (a local rebuild?): pin it with `go run ./tools/datapacks pack`, move it away, or pass --force to replace it", dir)
+			}
+		}
+		old := filepath.Join(work, "old")
+		if err := os.Rename(dir, old); err != nil {
+			return err
+		}
+		if err := os.Rename(stage, dir); err != nil {
+			if rerr := os.Rename(old, dir); rerr != nil {
+				return fmt.Errorf("%w; the old pack is left in %s: %v", err, old, rerr)
+			}
+			return err
+		}
+	} else if err := os.Rename(stage, dir); err != nil {
+		return err
+	}
+	if err := writeState(packs, e.ID, state{Origin: originFetched, Archive: e.SHA256, Digest: pinned}); err != nil {
 		return err
 	}
 	fmt.Fprintf(f.Log, "%-22s %s, %s\n", e.ID, e.Version, sizeText(e.Bytes))
