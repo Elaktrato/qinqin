@@ -83,6 +83,51 @@ func TestHelperLauncherRunsAsTheHelperUserAsRoot(t *testing.T) {
 	}
 }
 
+// TestHelperLauncherSweepsEscapedProcessesAsRoot: a run that leaves a
+// process in a session of its own (out of reach of the kill of its process
+// group) does not outlive it: the launcher kills its user's other processes
+// before the next run starts.
+func TestHelperLauncherSweepsEscapedProcessesAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir, err := os.MkdirTemp("", "qinqin-helper-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	self, err := os.ReadFile(os.Args[0])
+	must(t, err)
+	exe := filepath.Join(dir, "qinqin.test")
+	must(t, os.WriteFile(exe, self, 0o755))
+	saved := helperExe
+	helperExe = func() (string, error) { return exe, nil }
+	defer func() { helperExe = saved }()
+	tools := map[string]string{"sh": "/bin/sh"}
+	f, err := launchHelper(10003, 10003, tools)
+	must(t, err)
+	helperproc.SetLauncher(f)
+	defer func() {
+		helperproc.SetLauncher(nil)
+		f.Close()
+	}()
+	// The pattern is built so that the shell running it does not match.
+	const count = `n=0; for c in /proc/[0-9]*/cmdline; do tr '\0' ' ' < "$c" 2>/dev/null | grep -q "^slee[p] 600" && n=$((n+1)); done; echo $n`
+	run := func(script string) string {
+		var out bytes.Buffer
+		if err := helperproc.Run(context.Background(), helperproc.Cmd{Tool: "sh", Args: []string{"-c", script}, Stdout: &out}); err != nil {
+			t.Fatal(err)
+		}
+		return strings.TrimSpace(out.String())
+	}
+	// Waits (no fixed sleep) until the escaped process runs.
+	if got := run("setsid sleep 600 </dev/null >/dev/null 2>&1 & c() { " + count + "; }; while [ \"$(c)\" != 1 ]; do :; done; c"); got != "1" {
+		t.Fatalf("the escaped process did not start: %q", got)
+	}
+	if got := run(count); got != "0" {
+		t.Fatalf("%s processes of the last run outlived it", got)
+	}
+}
+
 func TestHelperLauncherRefusesRoot(t *testing.T) {
 	if os.Getuid() != 0 {
 		t.Skip("needs root")

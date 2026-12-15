@@ -266,9 +266,56 @@ func waitOutput(wg *sync.WaitGroup, p *pipes, delay time.Duration) {
 	}
 }
 
+// Options tune Serve.
+type Options struct {
+	// Sweep, for a launcher that has its user to itself (never in a test
+	// or as root): whenever no run is active it kills every other process
+	// of its user and reaps them (it is their subreaper), so a tool that
+	// escaped its process group never outlives its run to watch later ones.
+	Sweep bool
+}
+
+// runs counts the active runs; the sweep holds it while it kills and reaps,
+// so no run starts meanwhile.
+type runs struct {
+	mu     sync.Mutex
+	active int
+	sweep  bool
+}
+
+func (r *runs) begin() {
+	r.mu.Lock()
+	r.active++
+	r.mu.Unlock()
+}
+
+func (r *runs) end() {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.active--
+	if r.active > 0 || !r.sweep {
+		return
+	}
+	// Every process this user may signal but the launcher; then reap
+	// what was reparented here (no run's child is left to wait for).
+	_ = syscall.Kill(-1, syscall.SIGKILL)
+	for {
+		var ws syscall.WaitStatus
+		if _, err := syscall.Wait4(-1, &ws, 0, nil); err != nil && !errors.Is(err, syscall.EINTR) {
+			return // ECHILD: none left
+		}
+	}
+}
+
 // Serve is the launcher: it reads runs from sock (its fd 3) until the
 // server closes it, starting only tools (name to path).
-func Serve(sock *os.File, tools map[string]string) error {
+func Serve(sock *os.File, tools map[string]string, opt Options) error {
+	active := &runs{sweep: opt.Sweep}
+	if opt.Sweep {
+		if err := unix.Prctl(unix.PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0); err != nil {
+			return err
+		}
+	}
 	buf := make([]byte, maxMsg)
 	oob := make([]byte, unix.CmsgSpace(4*4))
 	for {
@@ -293,7 +340,11 @@ func Serve(sock *os.File, tools map[string]string) error {
 			closeFiles(files)
 			continue
 		}
-		go start(req, tools, files)
+		active.begin()
+		go func() {
+			defer active.end()
+			start(req, tools, files)
+		}()
 	}
 }
 

@@ -139,5 +139,5 @@ func helperLauncherCmd(args []string) error {
 	if typ, err := unix.GetsockoptInt(3, unix.SOL_SOCKET, unix.SO_TYPE); err != nil || typ != unix.SOCK_SEQPACKET {
 		return fmt.Errorf("%s: fd 3 is not the server's socket", helperLauncherArg)
 	}
-	return helperproc.Serve(sock, tools)
+	return helperproc.Serve(sock, tools, helperproc.Options{Sweep: true})
 }

@@ -23,7 +23,7 @@ func withLauncher(t *testing.T, names map[string]string) {
 	ours := os.NewFile(uintptr(fds[0]), "server")
 	theirs := os.NewFile(uintptr(fds[1]), "launcher")
 	served := make(chan error, 1)
-	go func() { served <- Serve(theirs, names) }()
+	go func() { served <- Serve(theirs, names, Options{}) }()
 	SetLauncher(ours)
 	t.Cleanup(func() {
 		SetLauncher(nil)
