@@ -27,14 +27,21 @@ func Load(ctx context.Context, q dbx.Querier, packID string) (*Course, error) {
 	if err != nil {
 		return nil, fmt.Errorf("courses: %s: %w", packID, err)
 	}
-	return parsed.get(packID+"\x00"+hash, func() (string, error) {
-		var raw string
-		err := q.QueryRowContext(ctx, `SELECT course_json FROM course_packs WHERE pack_id = ? AND content_hash = ?`, packID, hash).Scan(&raw)
-		if errors.Is(err, sql.ErrNoRows) { // replaced since the hash was read
-			return "", ErrNotFound
-		}
-		return raw, err
-	})
+	if c, err, ok := parsed.kept(packID, hash); ok {
+		return c, err
+	}
+	// Not parsed yet: the hash and the bytes in one read, so a re-import in
+	// between cannot pair them wrongly.
+	var raw string
+	err = q.QueryRowContext(ctx, `SELECT content_hash, course_json FROM course_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).
+		Scan(&hash, &raw)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
+	if err != nil {
+		return nil, fmt.Errorf("courses: %s: %w", packID, err)
+	}
+	return parsed.parse(packID, hash, raw)
 }
 
 // parsedCourses keeps the parsed course of each pack and content hash, so a
@@ -57,30 +64,35 @@ const maxParsed = 64
 
 var parsed parsedCourses
 
-// get returns the course of key, reading its course.json with read and
-// parsing it when it is not kept yet. A failed read is not kept.
-func (p *parsedCourses) get(key string, read func() (string, error)) (*Course, error) {
-	p.mu.Lock()
-	e, ok := p.byID[key]
-	p.mu.Unlock()
-	if !ok {
-		raw, err := read()
-		if err != nil {
-			if errors.Is(err, ErrNotFound) {
-				return nil, err
-			}
-			return nil, fmt.Errorf("courses: %w", err)
-		}
-		e.c, e.err = Parse([]byte(raw))
-		if e.err != nil {
-			e.err = fmt.Errorf("%w: %v", ErrUnreadable, e.err)
-		}
-		p.mu.Lock()
-		if p.byID == nil || len(p.byID) >= maxParsed {
-			p.byID = map[string]parsedCourse{}
-		}
-		p.byID[key] = e
-		p.mu.Unlock()
+// of returns the course of packID stored with hash and raw, parsing it once.
+func (p *parsedCourses) of(packID, hash, raw string) (*Course, error) {
+	if c, err, ok := p.kept(packID, hash); ok {
+		return c, err
 	}
+	return p.parse(packID, hash, raw)
+}
+
+// kept returns the course parsed for packID at hash, if any.
+func (p *parsedCourses) kept(packID, hash string) (*Course, error, bool) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	e, ok := p.byID[packID+"\x00"+hash]
+	return e.c, e.err, ok
+}
+
+// parse parses raw, the course.json of packID stored with hash, and keeps
+// the result.
+func (p *parsedCourses) parse(packID, hash, raw string) (*Course, error) {
+	var e parsedCourse
+	e.c, e.err = Parse([]byte(raw))
+	if e.err != nil {
+		e.c, e.err = nil, fmt.Errorf("%w: %v", ErrUnreadable, e.err)
+	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.byID == nil || len(p.byID) >= maxParsed {
+		p.byID = map[string]parsedCourse{}
+	}
+	p.byID[packID+"\x00"+hash] = e
 	return e.c, e.err
 }

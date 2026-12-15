@@ -152,11 +152,15 @@ func List(ctx context.Context, q dbx.Querier, language string) ([]Pack, error) {
 	rows.Close()
 	// The titles come from the parsed courses, each parsed once (Load).
 	for i, p := range out {
-		c, err := parsed.get(p.ID+"\x00"+p.hash, func() (string, error) {
-			var raw string
-			err := q.QueryRowContext(ctx, `SELECT course_json FROM course_packs WHERE pack_id = ? AND content_hash = ?`, p.ID, p.hash).Scan(&raw)
-			return raw, err
-		})
+		c, err, ok := parsed.kept(p.ID, p.hash)
+		if !ok {
+			var hash, raw string
+			err = q.QueryRowContext(ctx, `SELECT content_hash, course_json FROM course_packs WHERE pack_id = ? AND deleted_at IS NULL`, p.ID).
+				Scan(&hash, &raw)
+			if err == nil {
+				c, err = parsed.parse(p.ID, hash, raw)
+			}
+		}
 		switch {
 		case err == nil:
 			out[i].Title = c.Title

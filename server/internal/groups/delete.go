@@ -17,7 +17,9 @@ import (
 // owner_group_id or scope_group column, or a foreign key to user_groups). Keep is empty
 // when the group's rows go, else why they stay (without the group). Also
 // names the other group tables the same rule handles. TestEveryGroupTable
-// HasADeleteRule fails for a table with no rule.
+// HasADeleteRule fails for a table with no rule. Rows that name a group's
+// content only by id in a text column (the inbox's ref and dedupe) are not
+// found by that guard; notify.ForgetGroup clears them.
 type Rule struct {
 	Table string
 	Also  []string
@@ -56,8 +58,9 @@ var deleteRules = []rule{
 	{Rule: Rule{Table: "safety_warnings", Keep: "moderation records stay with the server, without the group (#329)"},
 		sql: []string{`UPDATE safety_warnings SET group_id = NULL WHERE group_id = ?1`}},
 	// A group admin's hide (#329, migration 103: hidden_content.scope_group)
-	// applies to that group's queue only, which is gone; it is left as is.
-	{Rule: Rule{Table: "hidden_content", Keep: "a hide scoped to the group (scope_group) applies to no queue once the group is gone"}},
+	// keeps hiding the item everywhere; a deleted group's hides stay until a
+	// server admin lifts them.
+	{Rule: Rule{Table: "hidden_content", Keep: "the item stays hidden: a deleted group's hide (scope_group) stays until a server admin lifts it (migration 103)"}},
 	gone("inactivity_exempt_groups"), // its exemption from the inactive account policy (#341)
 	gone("group_usage_days"),         // the dashboard's kept days (#382)
 	// Its shared decks (#142, migration 098) go with it, never widened to

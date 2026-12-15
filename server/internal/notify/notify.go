@@ -305,15 +305,16 @@ func Held(q *reminders.Quiet, local string) bool {
 }
 
 // ForgetGroup removes the items about a group that is being deleted: its
-// challenges, its announcements, its shared decks' comments and replies and
-// its shared notes' upvotes (they would open what is gone and name the
-// group). Call it inside the deletion, before those rows go.
+// challenges, its announcements, its shared decks' comments and replies,
+// its shared notes' upvotes and its accepted corrections (they would open
+// what is gone and name the group). Call it inside the deletion, before those rows go.
 func ForgetGroup(ctx context.Context, ex dbx.Execer, groupID int64) error {
 	for _, q := range []string{
 		`DELETE FROM notifications WHERE kind = 'challenge' AND ref IN (SELECT id FROM challenges WHERE group_id = ?1)`,
 		`DELETE FROM notifications WHERE kind = 'announcement' AND ref IN (SELECT id FROM announcements WHERE group_id = ?1)`,
 		`DELETE FROM notifications WHERE kind IN ('deckComment', 'deckReply') AND ref IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
 		`DELETE FROM notifications WHERE kind = 'upvote' AND dedupe IN (SELECT 'upvote:' || id FROM shared_notes WHERE group_id = ?1)`,
+		`DELETE FROM notifications WHERE kind = 'correctionAccepted' AND ref IN (SELECT id FROM dictionary_corrections WHERE group_id = ?1)`,
 	} {
 		if _, err := ex.ExecContext(ctx, q, groupID); err != nil {
 			return fmt.Errorf("notify: forget group: %w", err)
