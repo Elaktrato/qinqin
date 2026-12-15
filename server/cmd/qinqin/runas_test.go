@@ -299,6 +299,8 @@ func TestDropRootAsRoot(t *testing.T) {
 
 func TestReadableBy(t *testing.T) {
 	dir := t.TempDir()
+	must(t, os.Chmod(dir, 0o755))
+	must(t, os.Chmod(filepath.Dir(dir), 0o755))
 	f := filepath.Join(dir, "secret")
 	must(t, os.WriteFile(f, []byte("x"), 0o600))
 	uid, gid := me()
@@ -318,6 +320,11 @@ func TestReadableBy(t *testing.T) {
 	}
 	if !readableBy(filepath.Join(dir, "none"), uid, gid) {
 		t.Fatal("a missing file is the server's to report")
+	}
+	// A readable file in a directory the user cannot enter is unreadable.
+	must(t, os.Chmod(dir, 0o700))
+	if readableBy(f, uid+1, gid+1) {
+		t.Fatal("a file in a closed directory was taken for readable")
 	}
 }
 
@@ -353,8 +360,8 @@ func TestDropRootStaysRootForAnUnreadableSecret(t *testing.T) {
 	}
 }
 
-// TestHandOverAgainAsRoot: a start that stayed on uid 0 wrote root files into
-// a data directory handed over before; the next root start hands them over.
+// TestHandOverAgainAsRoot: handOver itself also takes a top directory the
+// new user owns (dropRoot calls it only while root owns the top).
 func TestHandOverAgainAsRoot(t *testing.T) {
 	if os.Getuid() != 0 {
 		t.Skip("needs root")
@@ -629,5 +636,38 @@ func TestSecretInsideTheDataAsRoot(t *testing.T) {
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=8", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_COMMON_PASSWORDS_FILE="+secret)
 	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
 		t.Fatalf("%v: %s", err, out)
+	}
+}
+
+// TestNoWalkAfterTheHandOverAsRoot: once uid 10001 owns the data directory, a
+// root file it moved in (from a handed-over backup directory on the same
+// mount, say) is not handed over by a later root start.
+func TestNoWalkAfterTheHandOverAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "9" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	data := filepath.Join(base, "data")
+	must(t, os.MkdirAll(data, 0o700))
+	must(t, os.Chown(data, 10001, 10001))
+	hostFile := filepath.Join(data, "moved-in-shadow")
+	must(t, os.WriteFile(hostFile, nil, 0o600))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestNoWalkAfterTheHandOverAsRoot$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=9", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)
+	if out, err := cmd.Output(); err != nil || string(out) != "uid=10001" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err := os.Lstat(hostFile)
+	must(t, err)
+	if owner(st) != 0 {
+		t.Fatal("a later root start handed over a root file in the data directory")
 	}
 }

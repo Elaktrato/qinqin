@@ -254,9 +254,11 @@ Decisions the project made on purpose. A change to one of them is a change to th
   device on kernels before 5.8) is changed or entered; a file with several hard links is changed only when all of them are inside; a backup or agent directory is
   changed only when neither it nor a directory above it is a link or another user's, and inside the data directory
   only through an `os.Root` on it). A data directory below a directory that is a link or not root's stops the command. An empty `QINQIN_RUN_AS`
-  keeps uid 0, and so does a container without CAP_SETUID until uid 10001 owns the data directory (then it stops); a directory it may not hand over, an unreadable secret or a failed
-  hand-over keeps uid 0 only while root still owns the data directory (no process of the new user has run), and
-  drops anyway once uid 10001 owns it. A root-owned file a running uid 10001 process swaps for a hard link between the
+  keeps uid 0, and so does a container without CAP_SETUID until uid 10001 owns the data directory (then it stops); the hand-over runs only while root owns the data
+  directory (no process of the new user has run), and a reason to stop it then keeps uid 0; once uid 10001 owns the
+  data directory no root start walks it again, and every start drops (or, without the capabilities, refuses).
+  Files a host keeps in the backup directory stay root's, but uid 10001 owns that directory and can rename or
+  delete them. A root-owned file a running uid 10001 process swaps for a hard link between the
   check and the chown is handed over; hosts keep `fs.protected_hardlinks=1` (the default), which stops that user from
   linking a file it does not own.
   `docker compose exec qinqin sh` is still a root shell. The [hardening guide](../wiki/Admin-hardening.md) still

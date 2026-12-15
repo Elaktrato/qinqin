@@ -213,10 +213,12 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   and says so, and a start after the hand-over refuses to run). The data directory must have only root's directories
   above it (`/data` in the image), and a backup or agent directory must not hold it. A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
   non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a directory named
-  through a link or below a directory root does not own; the log says which `chown` moves it. While the data
-  directory is still root's (the first start), such a case, an unreadable secret or a hand-over that failed halfway
-  keeps the server on uid 0 so that the install keeps working; once uid 10001 owns the data directory the server
-  always drops to it, because root working in a directory that user controls could be steered by it. On the host, a bind-mounted data
+  through a link or below a directory root does not own; the log says which `chown` moves it. The hand-over
+  runs only while root owns the data directory (the first start): such a case, an unreadable secret or a hand-over
+  that failed halfway keeps the server on uid 0 so that the install keeps working, and the next start tries again.
+  Once uid 10001 owns the data directory, no root start walks it again (a file created as root later needs a `chown`
+  by hand) and every start drops to that user, because root working in a directory that user controls could be
+  steered by it. On the host, a bind-mounted data
   directory now belongs to uid 10001: keep no host account on that uid, or pick a free one with `QINQIN_RUN_AS`.
   Under rootless Docker or Podman the container's root is your own user, so the hand-over gives bind-mounted
   directories to one of your subordinate uids; set `QINQIN_RUN_AS=` there to keep them yours. The compose file sets `no-new-privileges` (dropping a user needs no

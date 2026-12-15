@@ -57,9 +57,8 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 // file with more than one hard link only when it found every one of its names
 // inside dir (a backup's staged copy of an avatar), since another name may be
 // outside. dir itself
-// goes last. Every root start walks it again (an lstat per entry when there
-// is nothing to do), so files root wrote since, while a start stayed on uid 0,
-// are handed over too. It returns how many
+// goes last, so an interrupted run is redone at the next start (dropRoot walks
+// only while root owns dir). It returns how many
 // entries it changed, how many it skipped as hard links, and the first error.
 func handOver(dir string, from, uid, gid int, mounts map[string]bool) (changed, linked int, err error) {
 	changed, linked, _, err = handOverReport(dir, from, uid, gid, mounts)
@@ -277,7 +276,8 @@ func links(st fs.FileInfo) uint64 {
 
 // handOverBackups gives the local backup directory itself, and the archives
 // qinqin wrote into it (qinqin-backup-*, a left-over .part-*), to uid:gid;
-// anything else a host keeps there stays as it is. Archives change hands only
+// anything else a host keeps there stays root's (the new user, owning the
+// directory, can still rename or delete it). Archives change hands only
 // at the first hand-over, while root still owns the directory: afterwards the
 // new user could rename a file of the host's to such a name.
 func handOverBackups(dir string, from, uid, gid int) (changed, linked int, err error) {
@@ -446,6 +446,24 @@ func readableBy(path string, uid, gid int) bool {
 	if err != nil {
 		return true
 	}
+	// Every directory above it must let the user through.
+	if abs, err := filepath.Abs(path); err == nil {
+		for d := filepath.Dir(abs); ; d = filepath.Dir(d) {
+			ds, err := os.Stat(d)
+			if err == nil && !allows(ds, uid, gid, 0o1) {
+				return false
+			}
+			if d == "/" || d == "." {
+				break
+			}
+		}
+	}
+	return allows(st, uid, gid, 0o4)
+}
+
+// allows reports whether st's mode bits grant uid:gid the access bit (4 read,
+// 1 search) as owner, group or other.
+func allows(st fs.FileInfo, uid, gid int, bit fs.FileMode) bool {
 	sys, ok := st.Sys().(*syscall.Stat_t)
 	if !ok {
 		return true
@@ -453,11 +471,11 @@ func readableBy(path string, uid, gid int) bool {
 	perm := st.Mode().Perm()
 	switch {
 	case int(sys.Uid) == uid:
-		return perm&0o400 != 0
+		return perm&(bit<<6) != 0
 	case int(sys.Gid) == gid:
-		return perm&0o040 != 0
+		return perm&(bit<<3) != 0
 	default:
-		return perm&0o004 != 0
+		return perm&bit != 0
 	}
 }
 
@@ -544,11 +562,12 @@ func capsAllowDrop(status string) bool {
 // getenv is os.Getenv. It returns an error only when the process must not go
 // on as root (a QINQIN_RUN_AS it cannot read, or a failed drop).
 //
-// When the hand-over cannot be done safely or completely, the process stays
-// on uid 0 only while root still owns the data directory (no process of the
-// new user has run yet, so nothing in it can be the new user's doing). Once
-// the new user owns it, the process drops anyway: going on as root in a
-// directory that user controls would let it steer root's writes.
+// The hand-over happens only while root owns the data directory (no process
+// of the new user has run yet, so nothing in it can be that user's doing);
+// when it cannot be done safely or completely, the process stays on uid 0.
+// Once the new user owns the data directory, a root start does not walk it
+// again and always drops: going on as root in a directory that user controls
+// would let it steer root's writes.
 func dropRoot(getenv func(string) string) error {
 	if os.Getuid() != 0 {
 		return nil
@@ -587,12 +606,15 @@ func dropRoot(getenv func(string) string) error {
 		log.Printf("QINQIN_RUN_AS: the container has no CAP_CHOWN, CAP_SETUID or CAP_SETGID (cap_drop), so the server stays on uid 0 without them; keep those three, or start it with user: \"%d:%d\" on a volume that user owns", uid, gid)
 		return nil
 	}
-	if why := handOverAll(getenv, data, uid, gid); why != "" {
-		if !handedBefore {
+	// The hand-over runs only while root owns the data directory, which
+	// changes hands last: once uid owns it, a full hand-over finished, and a
+	// root start never walks what that user controls again (it could have
+	// moved root files of the host in, or race the walk).
+	if !handedBefore {
+		if why := handOverAll(getenv, data, uid, gid); why != "" {
 			log.Printf("QINQIN_RUN_AS: %s, so the server stays on uid 0", why)
 			return nil
 		}
-		log.Printf("QINQIN_RUN_AS: %s; uid %d already owns the data directory, so the server drops to it anyway", why, uid)
 	}
 	if err := syscall.Setgroups([]int{}); err != nil {
 		return fmt.Errorf("drop supplementary groups: %w", err)
