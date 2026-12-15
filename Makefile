@@ -46,8 +46,10 @@ test-race:
 lint: lint-web lint-go
 	scripts/check-archives.sh
 
-# Type checks, ESLint (apps/web/eslint.config.js; the add-on through apps/extension/eslint.config.mjs; the Android
-# shell's own apps/android/eslint.config.mjs) with no warnings allowed, and the Prettier check (#410).
+# Type checks (apps/web's `npm run check` covers the web app, its service worker and e2e suite, and the add-on through
+# apps/extension/tsconfig.json; apps/android's its own), ESLint (apps/web/eslint.config.js; the add-on through
+# apps/extension/eslint.config.mjs; the Android shell's own apps/android/eslint.config.mjs) with no warnings allowed,
+# and the Prettier check (#410).
 lint-web: format-check
 	cd apps/web && npm run check
 	cd apps/android && npm run check
