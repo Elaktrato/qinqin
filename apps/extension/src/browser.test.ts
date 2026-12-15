@@ -93,6 +93,16 @@ describe('webExtension messages to the background', () => {
 		expect(await browser.pageSettings()).toBeUndefined();
 	});
 
+	it('treats a send that throws at once (the add-on was updated under the page) as no, without rejecting', async () => {
+		const { fake, browser } = install();
+		fake.answerWith(() => {
+			throw new Error('Extension context invalidated.');
+		});
+		expect(await browser.registerFrame(KEY)).toBe(false);
+		expect(await browser.claimFrame(KEY)).toBe(false);
+		expect(await browser.pageSettings()).toBeUndefined();
+	});
+
 	it('asks for the page settings', async () => {
 		const { fake, browser } = install();
 		const answer = { qinqin: 1, type: 'pageSettings', configured: true, enabled: true, trigger: 'alt' };

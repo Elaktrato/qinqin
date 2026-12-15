@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AddonBrowser } from './browserApi';
-import { HOVER_DEBOUNCE_MS, PageAgent, inRects, randomKey } from './pageAgent';
+import { HOVER_DEBOUNCE_MS } from '../lookup';
+import { PageAgent, inRects, randomKey } from './pageAgent';
 import { pageMessage, type FrameMessage } from './protocol';
 import { UNCONFIGURED, type PageSettings } from './settings';
 
@@ -14,6 +15,8 @@ const SIGNED_IN: PageSettings = { configured: true, enabled: true, trigger: 'shi
 let registered: string[] = [];
 let settingsRead = false;
 let registerAnswer = true;
+/** A background the content script cannot reach any more (the add-on was updated under the page). */
+let registerFails = false;
 /** The background's settings push, as the content script listens for it. */
 let pushSettings: (message: unknown) => void = () => undefined;
 
@@ -36,6 +39,7 @@ function browser(): AddonBrowser {
 		url: (path) => `${FRAME_URL}${path}`,
 		registerFrame: async (key) => {
 			registered.push(key);
+			if (registerFails) throw new Error('Extension context invalidated.');
 			return registerAnswer;
 		},
 		claimFrame: async () => false,
@@ -111,6 +115,7 @@ describe('PageAgent', () => {
 		registered = [];
 		settingsRead = false;
 		registerAnswer = true;
+		registerFails = false;
 		iframes = [];
 		stop = null;
 		document.body.innerHTML =
@@ -251,6 +256,29 @@ describe('PageAgent', () => {
 		expect(JSON.stringify(received)).not.toContain('それから');
 	});
 
+	it('keeps only the last message while the frame is not connected: the frame gets the latest point alone', async () => {
+		start();
+		for (const [selector, offset] of [
+			['#a', 0],
+			['#a', 2],
+			['b', 0]
+		] as const) {
+			caret = { node: document.querySelector(selector)!.firstChild!, offset };
+			move({ shift: true });
+			vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		}
+		const { received } = await connect();
+		expect(received).toEqual([
+			{
+				qinqin: 1,
+				type: 'point',
+				sentence: '毎朝、水を飲みます。',
+				offset: 3,
+				anchor: { x: 0, y: 0, w: 0, h: 0 }
+			}
+		]);
+	});
+
 	it('the trigger key is the one set: Alt, or none for plain hover', async () => {
 		start({ configured: true, enabled: true, trigger: 'alt' });
 		move({ shift: true });
@@ -335,6 +363,7 @@ describe('PageAgent and the frame’s lifecycle', () => {
 		registered = [];
 		settingsRead = false;
 		registerAnswer = true;
+		registerFails = false;
 		iframes = [];
 		document.body.innerHTML = '<p><b>水</b>を飲みます。</p>';
 		const create = document.createElement.bind(document);
@@ -387,6 +416,21 @@ describe('PageAgent and the frame’s lifecycle', () => {
 		expect(await load()).not.toBeNull();
 		move({ x: 150, y: 150 });
 		expect(iframe.style.pointerEvents).toBe('none');
+	});
+
+	it('a background that cannot be reached is a refusal: no connect, no unhandled rejection', async () => {
+		registerFails = true;
+		const { load } = await opened();
+		expect(await load()).toBeNull();
+		expect(registered).toHaveLength(1);
+		// It answers again (the frame reloads): the latest point reaches the frame, once.
+		registerFails = false;
+		const port = await load();
+		expect(port).not.toBeNull();
+		const received: unknown[] = [];
+		port!.onmessage = (e) => received.push(e.data);
+		await new Promise((r) => setTimeout(r, 20));
+		expect(received).toEqual([expect.objectContaining({ qinqin: 1, type: 'point', sentence: '水を飲みます。' })]);
 	});
 
 	it('connects only once the background took the key, and never reads the stored settings (they hold the token)', async () => {

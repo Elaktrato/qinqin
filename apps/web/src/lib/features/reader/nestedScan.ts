@@ -9,13 +9,11 @@
 // scan region, or the parent popup closing aborts it, and a late result for
 // a closed parent opens nothing (the stack refuses an unknown parent too).
 import type { LookupResult } from '#lib/api/types.ts';
-import { hoverable } from './lookup';
+import { HOVER_DEBOUNCE_MS, hoverable } from './lookup';
 import type { LookupFn } from './lookupCache';
 import { sliceCodePoints } from './paragraphText';
 import type { PopupStack } from './popupStack.svelte';
 import { MAX_DEPTH, type PopupFrame } from './popupStackCore';
-
-export const SCAN_DEBOUNCE_MS = 80;
 
 export interface ScanRequest {
 	/** The frame whose popup holds the scanned text. */
@@ -82,7 +80,7 @@ export class NestedScan {
 			this.#pending = null;
 			this.#timer = undefined;
 			void this.#lookup(req);
-		}, SCAN_DEBOUNCE_MS);
+		}, HOVER_DEBOUNCE_MS);
 	}
 
 	/** Shift was released: a scan not yet sent is dropped; one in flight completes. */

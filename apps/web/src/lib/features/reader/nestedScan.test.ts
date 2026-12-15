@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LookupResult } from '#lib/api/types.ts';
-import { NestedScan, SCAN_DEBOUNCE_MS, type ScanRequest } from './nestedScan';
+import { HOVER_DEBOUNCE_MS } from './lookup';
+import { NestedScan, type ScanRequest } from './nestedScan';
 import { MAX_DEPTH, PopupStack } from './popupStack.svelte';
 
 interface Deferred {
@@ -68,7 +69,7 @@ describe('NestedScan', () => {
 	it('looks up the scanned text after the debounce and opens a child frame', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS - 1);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS - 1);
 		expect(t.lookup).not.toHaveBeenCalled();
 		await vi.advanceTimersByTimeAsync(1);
 		expect(t.calls[0]).toMatchObject({ lang: 'ja', text: 'see also 為さる', offset: 9 });
@@ -90,7 +91,7 @@ describe('NestedScan', () => {
 	it('a move without Shift cancels a pending scan but releasing Shift closes nothing', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.calls[0].resolve([result('為さる', 9)]);
 		await vi.advanceTimersByTimeAsync(0);
 		const frames = t.stack.frames;
@@ -105,7 +106,7 @@ describe('NestedScan', () => {
 	it('opens nothing for an empty result list', async () => {
 		const t = setup();
 		t.scan.move(t.req(0, t.root, '龘'));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		const frames = t.stack.frames;
 		t.calls[0].resolve([]);
 		await vi.advanceTimersByTimeAsync(0);
@@ -115,9 +116,9 @@ describe('NestedScan', () => {
 	it('a newer scan aborts the one in flight, whose late result is ignored', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.scan.move(t.req(0, t.root, '為る'));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		expect(t.calls[0].signal?.aborted).toBe(true);
 		t.calls[1].resolve([result('為る', 0)]);
 		t.calls[0].resolve([result('為さる', 9)]);
@@ -128,7 +129,7 @@ describe('NestedScan', () => {
 	it('does not refetch while the pointer stays inside the opened child word', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.calls[0].resolve([result('為さる', 9)]);
 		await vi.advanceTimersByTimeAsync(0);
 		t.scan.move(t.req(10));
@@ -140,27 +141,27 @@ describe('NestedScan', () => {
 	it('does not start a second request for the offset already in flight', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		expect(t.lookup).toHaveBeenCalledTimes(1);
 	});
 
 	it('a scan from a sibling region replaces the open child chain', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.calls[0].resolve([result('為さる', 9)]);
 		await vi.advanceTimersByTimeAsync(0);
 		const child = t.stack.frames[1].id;
 		t.scan.move(t.req(0, child, '為さる'));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.calls[1].resolve([result('為さる', 0)]);
 		await vi.advanceTimersByTimeAsync(0);
 		expect(t.stack.frames).toHaveLength(3);
 		// Back in the root popup, another word: depth 2 again.
 		t.scan.move(t.req(0, t.root, '為る'));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.calls[2].resolve([result('為る', 0)]);
 		await vi.advanceTimersByTimeAsync(0);
 		expect(t.stack.frames.map((f) => f.depth)).toEqual([1, 2]);
@@ -169,7 +170,7 @@ describe('NestedScan', () => {
 	it('aborts a lookup whose parent closed, and its late result changes nothing', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.stack.closeAll();
 		t.scan.prune();
 		expect(t.calls[0].signal?.aborted).toBe(true);
@@ -182,7 +183,7 @@ describe('NestedScan', () => {
 	it('ignores a late result for a closed parent even without prune', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.stack.closeAll();
 		const reopened = t.stack.open({ anchor, text: '下', offset: 0, results: [result('下', 0)] });
 		const frames = t.stack.frames;
@@ -204,7 +205,7 @@ describe('NestedScan', () => {
 	it('releasing Shift cancels a pending scan but lets one already sent complete', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		// Sent with Shift; then Shift moves on to another word and is released before its debounce ends.
 		t.scan.move(t.req(0, t.root, '為る'));
 		t.setShift(false);
@@ -214,7 +215,7 @@ describe('NestedScan', () => {
 
 		const u = setup();
 		u.scan.move(u.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		u.setShift(false);
 		u.scan.releaseShift();
 		expect(u.calls[0].signal?.aborted).toBe(false);
@@ -230,7 +231,7 @@ describe('NestedScan', () => {
 		await vi.advanceTimersByTimeAsync(1000);
 		expect(t.lookup).not.toHaveBeenCalled();
 		t.scan.move(t.req(11, t.root, gloss));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		expect(t.calls[0]).toMatchObject({ text: gloss, offset: 11 });
 	});
 
@@ -251,7 +252,7 @@ describe('NestedScan', () => {
 	it('moving off any scan region aborts the lookup in flight', async () => {
 		const t = setup();
 		t.scan.move(t.req(9));
-		await vi.advanceTimersByTimeAsync(SCAN_DEBOUNCE_MS);
+		await vi.advanceTimersByTimeAsync(HOVER_DEBOUNCE_MS);
 		t.scan.move(null);
 		expect(t.calls[0].signal?.aborted).toBe(true);
 	});

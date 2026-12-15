@@ -1,6 +1,7 @@
 // A WebExtension API in memory (#416), for the tests of browser.ts and background.ts: storage areas that fire
 // `storage.onChanged` like the browser does, message listeners the test can call, and every outgoing call recorded.
-import type { Ext, MessageSender } from './browser';
+import type { Sender } from '#lib/features/reader/addon/index.ts';
+import type { Ext } from './browser';
 
 type Listener<A extends unknown[], R = void> = (...args: A) => R;
 
@@ -35,7 +36,7 @@ export function fakeExt(id = 'keaehilnhkohflebpfgbkgehngcoecpg') {
 			}
 		};
 	};
-	const onMessage = event<[unknown, MessageSender, (answer: unknown) => void], boolean | undefined>();
+	const onMessage = event<[unknown, Sender, (answer: unknown) => void], boolean | undefined>();
 	const sent: unknown[] = [];
 	const tabMessages: { tab: number; message: unknown }[] = [];
 	const icons: unknown[] = [];
@@ -73,7 +74,7 @@ export function fakeExt(id = 'keaehilnhkohflebpfgbkgehngcoecpg') {
 			answer = fn;
 		},
 		/** deliver hands a message to every onMessage listener as the browser does; the answers they returned. */
-		deliver(message: unknown, sender: MessageSender, sendResponse: (answer: unknown) => void = () => {}) {
+		deliver(message: unknown, sender: Sender, sendResponse: (answer: unknown) => void = () => {}) {
 			return [...onMessage.listeners].map((fn) => fn(message, sender, sendResponse));
 		}
 	};

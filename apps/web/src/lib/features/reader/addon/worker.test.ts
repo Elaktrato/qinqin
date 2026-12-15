@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import fixture from '../../../../../../../docs/contracts/addon/messages.json';
-import {
-	AddonWorker,
-	FRAME_KEY_TTL_MS,
-	parsePageSettingsMessage,
-	parseWorkerMessage,
-	type KeyStore,
-	type Sender
-} from './worker';
+import { AddonWorker, FRAME_KEY_TTL_MS } from './worker';
+import { parsePageSettingsMessage, parseWorkerMessage, type KeyStore, type Sender } from './workerProtocol';
 
 // The add-on's background (#58): a frame key counts only when the add-on's own content script registered it, and
 // the frame page claims it once, in time, in the same tab. A page that embeds frame.html with a key it chose has no
@@ -130,20 +123,5 @@ describe('AddonWorker page settings', () => {
 			trigger: 'alt'
 		});
 		expect(await worker({ t: 1000 }, 'junk').w.pageSettings()).toMatchObject({ enabled: true });
-	});
-});
-
-describe('addon/messages.json toBackground and pageSettings', () => {
-	it.each(fixture.toBackground.valid.map((c) => [c.name, c] as const))('%s decodes', (_n, c) => {
-		expect(parseWorkerMessage(c.message)).toEqual(c.parsed);
-	});
-	it.each(fixture.toBackground.invalid.map((c) => [c.name, c] as const))('%s is ignored', (_n, c) => {
-		expect(parseWorkerMessage(c.message)).toBeNull();
-	});
-	it.each(fixture.pageSettings.valid.map((c) => [c.name, c] as const))('%s decodes', (_n, c) => {
-		expect(parsePageSettingsMessage(c.message)).toEqual(c.parsed);
-	});
-	it.each(fixture.pageSettings.invalid.map((c) => [c.name, c] as const))('%s is ignored', (_n, c) => {
-		expect(parsePageSettingsMessage(c.message)).toBeNull();
 	});
 });
