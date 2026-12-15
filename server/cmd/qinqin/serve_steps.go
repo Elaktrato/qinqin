@@ -103,7 +103,7 @@ func (in *instance) firstStart(ctx context.Context) error {
 func (in *instance) startServices(ctx context.Context) {
 	cfg, sqlDB, bg, sec := in.cfg, in.db, in.bg, in.cfg.Secrets
 	in.ai = newAIService(sqlDB, cfg.AI, sec, log.Printf)
-	in.mail = newMailService(sqlDB, sec, cfg.SMTPAllowPrivate, log.Printf)
+	in.mail = newMailService(sqlDB, sec, cfg.SMTPAllowPrivate, cfg.PublicURL, log.Printf)
 	aiSvc, mailSvc := in.ai, in.mail
 	in.runJanitor(func() { aiJanitor(bg, aiSvc, 15*time.Minute, log.Printf) })
 	rotateSecrets(ctx, sqlDB, sec, mailSvc, log.Printf)

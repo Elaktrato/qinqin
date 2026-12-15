@@ -44,7 +44,8 @@
       "lastSuccess": { "id": 3, "kind": "backup", "trigger": "schedule", "target": "s3", "status": "ok", "error": "", "object": "qinqin-backup-20261201T020000Z-0123456789abcdef.tar.gz.age", "bytes": 52428800, "startedAt": "2026-12-01T02:00:00Z", "finishedAt": "2026-12-01T02:03:10Z" },
       "lastFailure": { "id": 2, "kind": "backup", "trigger": "manual", "target": "s3", "status": "failed", "error": "target_denied", "object": "", "bytes": 52400000, "startedAt": "2026-11-30T20:05:00Z", "finishedAt": "2026-11-30T20:06:00Z" },
       "lastRestoreTest": { "id": 4, "kind": "restore_test", "trigger": "manual", "target": "s3", "status": "ok", "error": "", "object": "qinqin-backup-20261201T020000Z-0123456789abcdef.tar.gz.age", "bytes": 52428800, "startedAt": "2026-12-01T09:00:00Z", "finishedAt": "2026-12-01T09:01:30Z" },
-      "nextRunAt": "2026-12-02T02:00:00Z"
+      "nextRunAt": "2026-12-02T02:00:00Z",
+      "pausedByRestore": false
     },
     "runs": [
       { "id": 4, "kind": "restore_test", "trigger": "manual", "target": "s3", "status": "ok", "error": "", "object": "qinqin-backup-20261201T020000Z-0123456789abcdef.tar.gz.age", "bytes": 52428800, "startedAt": "2026-12-01T09:00:00Z", "finishedAt": "2026-12-01T09:01:30Z" },

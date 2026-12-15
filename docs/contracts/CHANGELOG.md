@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #579 — off-site backups paused by a restore (contract 180)
+
+- **`GET /api/admin/offsite-backup`** (`offsite-backup/`): `status.pausedByRestore` is true on a server restored from
+  a server backup that had scheduled off-site backups on: the backup's copy of the database turns them off, so the
+  copy does not write to (and prune) the old server's target. Saving the settings clears it. A client reads a missing
+  member as `false` (a server before 180).
+
 ## Japanese beginner course — a romaji set-up choice (contract 179)
 
 - **`courses/pack.json`**: a Japanese course may ask the set-up `choice: "reading"` (romaji shown or kana only: the

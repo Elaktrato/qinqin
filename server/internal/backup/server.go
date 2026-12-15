@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -20,6 +21,8 @@ import (
 	"time"
 
 	"qinqin/internal/randx"
+
+	_ "modernc.org/sqlite" // the snapshot is opened once more to pause the off-site schedule (#579)
 )
 
 // ServerFormat names the whole-server archive.
@@ -136,7 +139,46 @@ func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error)
 		os.Remove(path)
 		return "", fmt.Errorf("backup: snapshot: %w", err)
 	}
+	if err := pauseOffsite(ctx, path); err != nil {
+		os.Remove(path)
+		return "", fmt.Errorf("backup: snapshot: %w", err)
+	}
 	return path, nil
+}
+
+// pauseOffsite changes the snapshot (never the live database) so that a
+// server restored from it does not take over the off-site schedule of the
+// server it was copied from (#579): both would write to the same target and
+// prune each other's backups. Scheduled off-site backups are turned off and
+// marked paused_by_restore when they were on (Server admin → Backups says so
+// until an admin saves the settings again), and the runs that were still
+// running when the snapshot was taken (the off-site run that makes this very
+// backup among them) are left out: their outcome is the old server's, and the
+// restored one would otherwise count them as interrupted by its last stop.
+// The SQL stays here, not in internal/offsite, which imports this package.
+func pauseOffsite(ctx context.Context, path string) error {
+	u := url.URL{Scheme: "file", Path: path}
+	snap, err := sql.Open("sqlite", u.String()+"?mode=rw&_pragma=busy_timeout(5000)&_pragma=journal_mode(DELETE)")
+	if err != nil {
+		return err
+	}
+	defer snap.Close()
+	snap.SetMaxOpenConns(1)
+	tx, err := snap.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.ExecContext(ctx, `UPDATE offsite_backup_settings SET enabled = 0, paused_by_restore = 1 WHERE enabled = 1`); err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM offsite_backup_runs WHERE status = 'running'`); err != nil {
+		return err
+	}
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	return snap.Close()
 }
 
 func quoteSQL(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }

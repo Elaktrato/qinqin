@@ -217,3 +217,35 @@ func TestPendingCountsQueuedMails(t *testing.T) {
 		t.Fatal("a nil service has pending mail")
 	}
 }
+
+// TestAddressWinsOverTheStoredPublicURL (#578): QINQIN_PUBLIC_URL (Address)
+// is the base of every link, for queued mails as for push reminders, and is
+// there even without mail settings.
+func TestAddressWinsOverTheStoredPublicURL(t *testing.T) {
+	fake, _ := mailtest.New(mailtest.Options{})
+	defer fake.Close()
+	s := svcFor(t, fake, &logSink{})
+	if got := s.PublicURL(context.Background()); got != "https://words.example.org" {
+		t.Fatalf("without Address: %q, want the stored public URL", got)
+	}
+	s.Address = "https://qq.example.net"
+	if got := s.PublicURL(context.Background()); got != "https://qq.example.net" {
+		t.Fatalf("with Address: %q", got)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go s.Run(ctx)
+	seen := make(chan string, 1)
+	s.Enqueue(Job{Kind: KindReset, UserID: 1, To: "bob@example.com", Build: func(_ context.Context, c Config) (TemplateData, bool) {
+		seen <- c.PublicURL
+		return TemplateData{Link: c.PublicURL + "/reset#t=abc"}, true
+	}})
+	if base := <-seen; base != "https://qq.example.net" {
+		t.Errorf("the build hook saw %q, want Address", base)
+	}
+
+	bare := &Service{Address: "http://localhost:8080"}
+	if got := bare.PublicURL(context.Background()); got != "http://localhost:8080" {
+		t.Errorf("without mail settings: %q, want Address", got)
+	}
+}

@@ -22,6 +22,10 @@ type Service struct {
 	Store  *Store
 	Secret secretbox.SecretState // state of QINQIN_SECRET, for the admin form
 	Policy netguard.GuardPolicy
+	// Address is QINQIN_PUBLIC_URL, normalised (#578): when set it wins over
+	// the public URL of the email settings for every link a mail or a push
+	// reminder carries, as it does for passkeys.
+	Address string
 
 	Logf          func(string, ...any) // default log.Printf
 	GlobalPerHour int                  // default 200
@@ -237,6 +241,11 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 		s.logf("mail: failed kind=%s user=%d category=unconfigured", j.Kind, j.UserID)
 		metrics.MailDelivered("failed")
 		return
+	}
+	if s.Address != "" {
+		c := *cfg
+		c.PublicURL = s.Address
+		cfg = &c
 	}
 	data := j.Data
 	if j.Build != nil {

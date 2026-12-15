@@ -148,6 +148,59 @@ func TestWriteServerSnapshotIsConsistentAndIncludeNarrows(t *testing.T) {
 	}
 }
 
+// TestWriteServerPausesTheOffsiteScheduleInTheCopy (#579): the archive's
+// database has scheduled off-site backups off and marked paused by the
+// restore, and no run still running; the live database is unchanged.
+func TestWriteServerPausesTheOffsiteScheduleInTheCopy(t *testing.T) {
+	w := newWorld(t)
+	exec(t, w.DB, `INSERT INTO offsite_backup_settings (id, enabled, target, updated_at) VALUES (1, 1, 'local', 't')`)
+	exec(t, w.DB, `INSERT INTO offsite_backup_runs (kind, trigger, target, status, started_at) VALUES
+		('backup', 'schedule', 'local', 'ok', '2026-12-01T03:00:00Z'), ('backup', 'schedule', 'local', 'running', '2026-12-02T03:00:00Z')`)
+	var buf bytes.Buffer
+	if err := WriteServer(context.Background(), w.DB, w.Data, Include{DB: true}, &buf, testMeta); err != nil {
+		t.Fatal(err)
+	}
+	files, _ := untar(t, buf.Bytes())
+	p := filepath.Join(t.TempDir(), "c.db")
+	os.WriteFile(p, files["qinqin.db"], 0o600)
+	c, _ := sql.Open("sqlite", p)
+	defer c.Close()
+	state := func(db *sql.DB) (enabled, paused, running, all int) {
+		t.Helper()
+		if err := db.QueryRow(`SELECT enabled, paused_by_restore FROM offsite_backup_settings`).Scan(&enabled, &paused); err != nil {
+			t.Fatal(err)
+		}
+		db.QueryRow(`SELECT COUNT(*) FILTER (WHERE status = 'running'), COUNT(*) FROM offsite_backup_runs`).Scan(&running, &all)
+		return
+	}
+	if e, p, r, n := state(c); e != 0 || p != 1 || r != 0 || n != 1 {
+		t.Errorf("copy: enabled %d paused %d running %d runs %d, want 0 1 0 1", e, p, r, n)
+	}
+	if e, p, r, n := state(w.DB); e != 1 || p != 0 || r != 1 || n != 2 {
+		t.Errorf("live: enabled %d paused %d running %d runs %d, want it unchanged", e, p, r, n)
+	}
+	var mode string
+	c.QueryRow(`PRAGMA journal_mode`).Scan(&mode)
+	if mode != "delete" {
+		t.Errorf("the copy's journal mode is %q", mode)
+	}
+
+	// A schedule that was off stays off and is not marked.
+	exec(t, w.DB, `UPDATE offsite_backup_settings SET enabled = 0`)
+	buf.Reset()
+	if err := WriteServer(context.Background(), w.DB, w.Data, Include{DB: true}, &buf, testMeta); err != nil {
+		t.Fatal(err)
+	}
+	files, _ = untar(t, buf.Bytes())
+	p2 := filepath.Join(t.TempDir(), "c2.db")
+	os.WriteFile(p2, files["qinqin.db"], 0o600)
+	c2, _ := sql.Open("sqlite", p2)
+	defer c2.Close()
+	if e, p, _, _ := state(c2); e != 0 || p != 0 {
+		t.Errorf("off: enabled %d paused %d, want 0 0", e, p)
+	}
+}
+
 type failWriter struct{ n int }
 
 func (f *failWriter) Write(p []byte) (int, error) {

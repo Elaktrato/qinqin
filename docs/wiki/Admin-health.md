@@ -23,7 +23,7 @@ docker compose exec qinqin qinqin doctor --fix      # apply the safe repairs, th
 | Packs | each pack folder's manifest and whether the stored licence terms still match it, the licence files of every installed pack, the audio and font files of the packs, pack data of packs that are no longer installed |
 | Download packages | built, current format and up to date with their packs; each file passes the four verification steps a client follows (the web: its size) |
 | Search | journal entries and own sentences missing from the search index, the index's own consistency |
-| Settings | `QINQIN_SECRET` set and able to decrypt every stored secret (by fingerprint: nothing is decrypted), the saved email settings, the web push key, the public URL, from the web the reverse proxy's forwarded headers, and the key exchange your proxy offers at the public https address (post-quantum or classical, below) |
+| Settings | `QINQIN_SECRET` set and able to decrypt every stored secret (by fingerprint: nothing is decrypted), the saved email settings, the web push key, the public URL (`QINQIN_PUBLIC_URL`, else the public URL of the email settings), from the web the reverse proxy's forwarded headers, and the key exchange your proxy offers at the public https address (post-quantum or classical, below) |
 | Storage | free space on the data volume (warning below 10 % or 2 GiB, problem below 2 % or 500 MiB), folders of deleted accounts, the age of the last server backup made in Settings |
 | Bundled packs | packs this version ships that are not installed or are at another version (the case of the missing Japanese sentences after v0.8.0, #288), an unfinished first-start seed, the pinned checksums of the bundled files (`UPSTREAM.sha256`, command line only) |
 

@@ -132,10 +132,17 @@ func Line(lang string, k Kind) string {
 	return s
 }
 
-// PublicURL is the configured public address (no trailing slash), "" when
-// mail is not configured.
+// PublicURL is the public address links are built with (no trailing
+// slash): QINQIN_PUBLIC_URL (Address) when set, else the public URL of the
+// email settings; "" when neither is set (#578).
 func (s *Service) PublicURL(ctx context.Context) string {
-	if s == nil || s.Store == nil {
+	if s == nil {
+		return ""
+	}
+	if s.Address != "" {
+		return s.Address
+	}
+	if s.Store == nil {
 		return ""
 	}
 	_, cfg, err := s.Store.Stored(ctx)

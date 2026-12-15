@@ -75,6 +75,10 @@ type offsiteView struct {
 		LastFailure     *offsite.RunRecord `json:"lastFailure"`
 		LastRestoreTest *offsite.RunRecord `json:"lastRestoreTest"`
 		NextRunAt       *string            `json:"nextRunAt"`
+		// PausedByRestore: this server was restored from a server backup,
+		// which turned the schedule off (#579), and the settings have not
+		// been saved since.
+		PausedByRestore bool `json:"pausedByRestore"`
 	} `json:"status"`
 	Runs []offsite.RunRecord `json:"runs"`
 }
@@ -105,6 +109,9 @@ func (s *adminAPI) offsiteView(ctx context.Context) (offsiteView, error) {
 		return v, err
 	}
 	if v.Status.LastRestoreTest, err = st.Last(ctx, offsite.KindRestoreTest, ""); err != nil {
+		return v, err
+	}
+	if v.Status.PausedByRestore, err = st.PausedByRestore(ctx); err != nil {
 		return v, err
 	}
 	next, err := s.offsite.NextRun(ctx)
