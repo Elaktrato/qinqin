@@ -5,12 +5,7 @@
 		{
 			"id": "hangul",
 			"language": "ko",
-			"groups": [
-				"consonant",
-				"tense",
-				"vowel",
-				"compound"
-			],
+			"groups": ["consonant", "tense", "vowel", "compound"],
 			"items": [
 				{
 					"glyph": "ㄱ",

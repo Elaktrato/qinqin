@@ -69,7 +69,7 @@ export interface InviteDto {
 }
 
 export async function listInvites(): Promise<InviteDto[]> {
-	const out = await api<{ invites: InviteDto[] }>('/api/admin/invites');
+	const out = await api<{ invites: InviteDto[] }, 'GET /api/admin/invites'>('/api/admin/invites');
 	return Array.isArray(out?.invites) ? out.invites : [];
 }
 

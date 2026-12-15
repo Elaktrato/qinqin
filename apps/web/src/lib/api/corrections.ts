@@ -78,18 +78,21 @@ function base(scope: CorrectionScope): string {
 }
 
 export function suggestCorrection(entryId: number, input: CorrectionInput): Promise<Correction> {
-	return api<Correction>(`/api/entries/${entryId}/corrections`, {
+	return api<Correction, 'POST /api/entries/{id}/corrections'>(`/api/entries/${entryId}/corrections`, {
 		method: 'POST',
 		body: input
 	});
 }
 
 export async function myCorrections(): Promise<Correction[]> {
-	return (await api<{ corrections?: Correction[] }>('/api/corrections/mine')).corrections ?? [];
+	return (
+		(await api<{ corrections?: Correction[] }, 'GET /api/corrections/mine'>('/api/corrections/mine')).corrections ??
+		[]
+	);
 }
 
 export function withdrawCorrection(id: number): Promise<void> {
-	return api<void>(`/api/corrections/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/corrections/{id}'>(`/api/corrections/${id}`, { method: 'DELETE' });
 }
 
 export async function correctionQueue(scope: CorrectionScope, status: QueueStatus): Promise<Correction[]> {

@@ -21,5 +21,5 @@ export interface OriginPack {
 
 /** getOriginPacks lists the installed character origin packs (public). */
 export function getOriginPacks(): Promise<OriginPack[]> {
-	return api<OriginPack[]>('/api/origin-packs', { auth: false });
+	return api<OriginPack[], 'GET /api/origin-packs'>('/api/origin-packs', { auth: false });
 }

@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bridgeCompatibility, classifyFailure, SHELL_BRIDGE, verifyServer, type HttpFn } from './verify';
+import type { ApiAnswers } from '../../../web/src/lib/api/generated/apiTypes';
+import type { AnswerFits, Holds } from '../../../web/src/lib/api/generated/shape';
+import { bridgeCompatibility, classifyFailure, SHELL_BRIDGE, verifyServer, type Bridge, type HttpFn } from './verify';
+
+// #458: what parseAnswer reads of GET /api/version is in the Go answer, as server/tools/apitypes generates it; a Go
+// change that drops or renames a member fails the shell's type check (checked at compile time).
+export const versionAnswerFits: Holds<
+	AnswerFits<{ app: string; version: string; bridge: Bridge }, ApiAnswers['GET /api/version']>
+> = true;
 
 const fixture = JSON.parse(
 	readFileSync(new URL('../../../../docs/contracts/version/bridge-compat.json', import.meta.url), 'utf8')

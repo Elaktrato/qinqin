@@ -9,7 +9,7 @@ import type { SchemeCache } from '../context/caches';
  * page filters it by the current workspace's language.
  */
 export function getSchemes(): Promise<Scheme[]> {
-	return api<Scheme[]>('/api/schemes');
+	return api<Scheme[], 'GET /api/schemes'>('/api/schemes');
 }
 
 /**
@@ -22,7 +22,9 @@ export function getSchemeEntries(schemeId: number, level?: string): Promise<Entr
 	const params = new URLSearchParams();
 	if (level !== undefined) params.set('level', level);
 	const query = params.toString();
-	return api<EntryBase[]>(`/api/schemes/${schemeId}/entries${query ? `?${query}` : ''}`);
+	return api<EntryBase[], 'GET /api/schemes/{id}/entries'>(
+		`/api/schemes/${schemeId}/entries${query ? `?${query}` : ''}`
+	);
 }
 
 /** The body of GET /api/schemes/{id}/characters, as served. */

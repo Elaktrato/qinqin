@@ -74,12 +74,14 @@ export interface AnnouncementInput {
 }
 
 export async function myAnnouncements(): Promise<AnnouncementItem[]> {
-	const out = await api<{ announcements: AnnouncementItem[] }>('/api/announcements');
+	const out = await api<{ announcements: AnnouncementItem[] }, 'GET /api/announcements'>('/api/announcements');
 	return Array.isArray(out?.announcements) ? out.announcements : [];
 }
 
 export async function publicAnnouncements(): Promise<PublicAnnouncement[]> {
-	const out = await api<{ announcements: PublicAnnouncement[] }>('/api/announcements/public');
+	const out = await api<{ announcements: PublicAnnouncement[] }, 'GET /api/announcements/public'>(
+		'/api/announcements/public'
+	);
 	return Array.isArray(out?.announcements) ? out.announcements : [];
 }
 

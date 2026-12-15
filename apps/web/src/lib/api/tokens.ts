@@ -28,7 +28,10 @@ export interface TokenList {
 }
 
 export async function listTokens(): Promise<TokenList> {
-	const out = await api<{ accessTokens: TokenDto[]; defaultDays?: number; maxDays?: number }>('/api/account/tokens');
+	const out = await api<
+		{ accessTokens: TokenDto[]; defaultDays?: number; maxDays?: number },
+		'GET /api/account/tokens'
+	>('/api/account/tokens');
 	return { tokens: Array.isArray(out?.accessTokens) ? out.accessTokens : [], lifetime: lifetimeOf(out) };
 }
 

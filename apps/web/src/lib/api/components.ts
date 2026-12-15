@@ -53,10 +53,10 @@ export function fetchComponents(cache: ComponentsCache, code: string): Promise<C
 
 /** getLemmaPacks lists the installed lemmatizer rule-table packs (public). */
 export function getLemmaPacks(): Promise<LemmaPack[]> {
-	return api<LemmaPack[]>('/api/lemma-packs', { auth: false });
+	return api<LemmaPack[], 'GET /api/lemma-packs'>('/api/lemma-packs', { auth: false });
 }
 
 /** getComponentPacks lists the installed components packs (public). */
 export function getComponentPacks(): Promise<ComponentPack[]> {
-	return api<ComponentPack[]>('/api/component-packs', { auth: false });
+	return api<ComponentPack[], 'GET /api/component-packs'>('/api/component-packs', { auth: false });
 }

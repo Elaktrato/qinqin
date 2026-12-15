@@ -45,9 +45,10 @@ export interface GroupPermissions {
 }
 
 export async function myPermissions(): Promise<Partial<Record<PermissionKey, PermissionDecision>>> {
-	const out = await api<{ permissions: Partial<Record<PermissionKey, PermissionDecision>> }>(
-		'/api/account/permissions'
-	);
+	const out = await api<
+		{ permissions: Partial<Record<PermissionKey, PermissionDecision>> },
+		'GET /api/account/permissions'
+	>('/api/account/permissions');
 	return out?.permissions && typeof out.permissions === 'object' ? out.permissions : {};
 }
 

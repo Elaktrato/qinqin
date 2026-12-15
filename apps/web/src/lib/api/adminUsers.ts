@@ -82,7 +82,7 @@ export interface DeletionPreview {
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {
-	const out = await api<{ users: AdminUserDto[] }>('/api/admin/users');
+	const out = await api<{ users: AdminUserDto[] }, 'GET /api/admin/users'>('/api/admin/users');
 	return Array.isArray(out?.users) ? out.users : [];
 }
 

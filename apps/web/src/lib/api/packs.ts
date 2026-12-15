@@ -94,7 +94,7 @@ export interface SentencePack {
 
 /** listPacks queries GET /api/admin/packs: every installed pack (admin only). */
 export function listPacks(): Promise<InstalledPack[]> {
-	return api<InstalledPack[]>('/api/admin/packs');
+	return api<InstalledPack[], 'GET /api/admin/packs'>('/api/admin/packs');
 }
 
 /** stagePack uploads a pack zip; the server validates it and answers with the manifest it parsed. */
@@ -123,7 +123,10 @@ export async function installStaged(token: string, license: string): Promise<voi
 }
 
 export function stagedStatus(token: string, signal?: AbortSignal): Promise<StagedStatus> {
-	return api<StagedStatus>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { signal });
+	return api<StagedStatus, 'GET /api/admin/packs/staged/{token}'>(
+		`/api/admin/packs/staged/${encodeURIComponent(token)}`,
+		{ signal }
+	);
 }
 
 function abortError(): DOMException {
@@ -166,5 +169,5 @@ export async function uninstallPack(type: PackType, packId: string, reauth: Reau
 
 /** listSentencePacks queries the public GET /api/sentence-packs for the Sources page. */
 export function listSentencePacks(): Promise<SentencePack[]> {
-	return api<SentencePack[]>('/api/sentence-packs', { auth: false });
+	return api<SentencePack[], 'GET /api/sentence-packs'>('/api/sentence-packs', { auth: false });
 }

@@ -23,8 +23,12 @@ export function deviceOfflinePictures(): OfflinePictures {
 		},
 		entry: (id) => getEntry(id),
 		reported: async () =>
-			(await api<{ reports: { entryId: number; packId: string; concept: string }[] }>('/api/images/reports'))
-				.reports
+			(
+				await api<
+					{ reports: { entryId: number; packId: string; concept: string }[] },
+					'GET /api/images/reports'
+				>('/api/images/reports')
+			).reports
 	});
 }
 

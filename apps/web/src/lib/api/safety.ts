@@ -57,7 +57,7 @@ export interface Report {
 }
 
 export async function listBlocks(): Promise<BlockedPerson[]> {
-	const out = await api<{ blocks: BlockedPerson[] }>('/api/safety/blocks');
+	const out = await api<{ blocks: BlockedPerson[] }, 'GET /api/safety/blocks'>('/api/safety/blocks');
 	return Array.isArray(out?.blocks) ? out.blocks : [];
 }
 
@@ -75,7 +75,7 @@ export async function sendReport(input: ReportInput): Promise<void> {
 }
 
 export async function myWarnings(): Promise<Warning[]> {
-	const out = await api<{ warnings: Warning[] }>('/api/safety/warnings');
+	const out = await api<{ warnings: Warning[] }, 'GET /api/safety/warnings'>('/api/safety/warnings');
 	return Array.isArray(out?.warnings) ? out.warnings : [];
 }
 

@@ -75,11 +75,11 @@ export function fetchSpeech(req: SpeechRequest): Promise<Blob> {
 }
 
 export function getSpeechUsage(): Promise<SpeechUsage> {
-	return api<SpeechUsage>('/api/ai/speech');
+	return api<SpeechUsage, 'GET /api/ai/speech'>('/api/ai/speech');
 }
 
 export async function clearSpeech(): Promise<void> {
-	await api<void>('/api/ai/speech', { method: 'DELETE' });
+	await api<void, 'DELETE /api/ai/speech'>('/api/ai/speech', { method: 'DELETE' });
 }
 
 export interface ProvidersResponse {
@@ -138,11 +138,11 @@ export interface CustomPatch {
 const keyPath = (provider: string): string => `/api/ai/keys/${encodeURIComponent(provider)}`;
 
 export function getAiProviders(): Promise<ProvidersResponse> {
-	return api<ProvidersResponse>('/api/ai/providers');
+	return api<ProvidersResponse, 'GET /api/ai/providers'>('/api/ai/providers');
 }
 
 export function getAiStatus(): Promise<AiStatus> {
-	return api<AiStatus>('/api/ai/status');
+	return api<AiStatus, 'GET /api/ai/status'>('/api/ai/status');
 }
 
 /** Stores the key (when given) and model for a provider, then returns the fresh status. */
@@ -169,18 +169,24 @@ export async function deleteAiKey(provider: string): Promise<void> {
 }
 
 export function setActiveProvider(provider: string): Promise<AiStatus> {
-	return api<AiStatus>('/api/ai/active', { method: 'PUT', body: { provider } });
+	return api<AiStatus, 'PUT /api/ai/active'>('/api/ai/active', { method: 'PUT', body: { provider } });
 }
 
 export function createCustomProvider(input: CustomInput): Promise<ProviderInfo> {
-	return api<ProviderInfo>('/api/ai/custom-providers', { method: 'POST', body: input });
+	return api<ProviderInfo, 'POST /api/ai/custom-providers'>('/api/ai/custom-providers', {
+		method: 'POST',
+		body: input
+	});
 }
 
 export function updateCustomProvider(id: string, patch: CustomPatch): Promise<ProviderInfo> {
-	return api<ProviderInfo>(`/api/ai/custom-providers/${encodeURIComponent(id)}`, {
-		method: 'PATCH',
-		body: patch
-	});
+	return api<ProviderInfo, 'PATCH /api/ai/custom-providers/{id}'>(
+		`/api/ai/custom-providers/${encodeURIComponent(id)}`,
+		{
+			method: 'PATCH',
+			body: patch
+		}
+	);
 }
 
 /** Every person's key for the endpoint goes with it: the administrator re-authenticates (#367). */

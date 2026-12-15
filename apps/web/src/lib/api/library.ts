@@ -13,33 +13,36 @@ import type {
 
 /** listAllBooks lists the books of all the caller's workspaces (each carries its workspaceId). */
 export function listAllBooks(): Promise<Book[]> {
-	return api<Book[]>('/api/library/books');
+	return api<Book[], 'GET /api/library/books'>('/api/library/books');
 }
 
 /** listBooks lists the books of one workspace's library. */
 export function listBooks(workspaceId: number): Promise<Book[]> {
 	const query = new URLSearchParams({ workspace: String(workspaceId) });
-	return api<Book[]>(`/api/library/books?${query}`);
+	return api<Book[], 'GET /api/library/books'>(`/api/library/books?${query}`);
 }
 
 export function getBook(id: number): Promise<Book> {
-	return api<Book>(`/api/library/books/${id}`);
+	return api<Book, 'GET /api/library/books/{id}'>(`/api/library/books/${id}`);
 }
 
 export function getChapter(id: number, n: number): Promise<Chapter> {
-	return api<Chapter>(`/api/library/books/${id}/chapters/${n}`);
+	return api<Chapter, 'GET /api/library/books/{id}/chapters/{n}'>(`/api/library/books/${id}/chapters/${n}`);
 }
 
 export function setPosition(id: number, position: string): Promise<void> {
-	return api<void>(`/api/library/books/${id}/position`, { method: 'PUT', body: { position } });
+	return api<void, 'PUT /api/library/books/{id}/position'>(`/api/library/books/${id}/position`, {
+		method: 'PUT',
+		body: { position }
+	});
 }
 
 export function deleteBook(id: number): Promise<void> {
-	return api<void>(`/api/library/books/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/library/books/{id}'>(`/api/library/books/${id}`, { method: 'DELETE' });
 }
 
 export function listBookmarks(bookId: number): Promise<Bookmark[]> {
-	return api<Bookmark[]>(`/api/library/books/${bookId}/bookmarks`);
+	return api<Bookmark[], 'GET /api/library/books/{id}/bookmarks'>(`/api/library/books/${bookId}/bookmarks`);
 }
 
 /**
@@ -48,7 +51,7 @@ export function listBookmarks(bookId: number): Promise<Bookmark[]> {
  * one (201); at the cap of 200 per book it answers 409.
  */
 export function addBookmark(bookId: number, position: string, label: string): Promise<Bookmark> {
-	return api<Bookmark>(`/api/library/books/${bookId}/bookmarks`, {
+	return api<Bookmark, 'POST /api/library/books/{id}/bookmarks'>(`/api/library/books/${bookId}/bookmarks`, {
 		method: 'POST',
 		body: { position, label }
 	});
@@ -56,18 +59,23 @@ export function addBookmark(bookId: number, position: string, label: string): Pr
 
 /** renameBookmark sets the label; the server returns the bookmark with its cleaned label. */
 export function renameBookmark(bookId: number, id: number, label: string): Promise<Bookmark> {
-	return api<Bookmark>(`/api/library/books/${bookId}/bookmarks/${id}`, {
-		method: 'PUT',
-		body: { label }
-	});
+	return api<Bookmark, 'PUT /api/library/books/{id}/bookmarks/{bid}'>(
+		`/api/library/books/${bookId}/bookmarks/${id}`,
+		{
+			method: 'PUT',
+			body: { label }
+		}
+	);
 }
 
 export function deleteBookmark(bookId: number, id: number): Promise<void> {
-	return api<void>(`/api/library/books/${bookId}/bookmarks/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/library/books/{id}/bookmarks/{bid}'>(`/api/library/books/${bookId}/bookmarks/${id}`, {
+		method: 'DELETE'
+	});
 }
 
 export function listHighlights(bookId: number): Promise<Highlight[]> {
-	return api<Highlight[]>(`/api/library/books/${bookId}/highlights`);
+	return api<Highlight[], 'GET /api/library/books/{id}/highlights'>(`/api/library/books/${bookId}/highlights`);
 }
 
 /** NewHighlight is the body of addHighlight; `note` defaults to empty. */
@@ -119,7 +127,10 @@ export async function addHighlight(bookId: number, body: NewHighlight): Promise<
 	const payload: NewHighlight = { chapter, paragraph, start, end, text, color };
 	if (note !== undefined) payload.note = note;
 	try {
-		return await api<Highlight>(`/api/library/books/${bookId}/highlights`, { method: 'POST', body: payload });
+		return await api<Highlight, 'POST /api/library/books/{id}/highlights'>(
+			`/api/library/books/${bookId}/highlights`,
+			{ method: 'POST', body: payload }
+		);
 	} catch (err) {
 		throw conflictOf(err) ?? err;
 	}
@@ -134,11 +145,17 @@ export function updateHighlight(
 	const body: { color?: HighlightColor; note?: string } = {};
 	if (patch.color !== undefined) body.color = patch.color;
 	if (patch.note !== undefined) body.note = patch.note;
-	return api<Highlight>(`/api/library/books/${bookId}/highlights/${id}`, { method: 'PUT', body });
+	return api<Highlight, 'PUT /api/library/books/{id}/highlights/{hid}'>(
+		`/api/library/books/${bookId}/highlights/${id}`,
+		{ method: 'PUT', body }
+	);
 }
 
 export function deleteHighlight(bookId: number, id: number): Promise<void> {
-	return api<void>(`/api/library/books/${bookId}/highlights/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/library/books/{id}/highlights/{hid}'>(
+		`/api/library/books/${bookId}/highlights/${id}`,
+		{ method: 'DELETE' }
+	);
 }
 
 /**
@@ -152,7 +169,7 @@ export function uploadBook(file: File, workspaceId: number, language?: string): 
 	form.append('file', file);
 	form.append('workspace', String(workspaceId));
 	if (language) form.append('language', language);
-	return api<Book>('/api/library/upload', { method: 'POST', body: form });
+	return api<Book, 'POST /api/library/upload'>('/api/library/upload', { method: 'POST', body: form });
 }
 
 /** ImportKind is how a text comes in (docs/contracts/library/import.json `kinds`). */
@@ -231,7 +248,10 @@ export function readSubtitleLines(workspaceId: number, file: File): Promise<unkn
 
 /** previewImport reads a text without storing it: title, languages, format, encoding and chapters. */
 export function previewImport(input: ImportInput): Promise<ImportPreview> {
-	return api<ImportPreview>('/api/library/import', { method: 'POST', body: importForm(input, true) });
+	return api<ImportPreview, 'POST /api/library/import'>('/api/library/import', {
+		method: 'POST',
+		body: importForm(input, true)
+	});
 }
 
 /**
@@ -239,11 +259,14 @@ export function previewImport(input: ImportInput): Promise<ImportPreview> {
  * 422 language_mismatch, the same text again 409 book_exists.
  */
 export function importText(input: ImportInput): Promise<Book> {
-	return api<Book>('/api/library/import', { method: 'POST', body: importForm(input, false) });
+	return api<Book, 'POST /api/library/import'>('/api/library/import', {
+		method: 'POST',
+		body: importForm(input, false)
+	});
 }
 
 export function listSources(): Promise<SourceInfo[]> {
-	return api<SourceInfo[]>('/api/library/sources');
+	return api<SourceInfo[], 'GET /api/library/sources'>('/api/library/sources');
 }
 
 /** SOURCE_SEARCH_LIMIT is the most results a source search returns (the server max). */
@@ -251,15 +274,20 @@ export const SOURCE_SEARCH_LIMIT = 100;
 
 export function searchSource(source: string, q: string): Promise<SourceResult[]> {
 	const query = new URLSearchParams({ q, limit: String(SOURCE_SEARCH_LIMIT) });
-	return api<SourceResult[]>(`/api/library/sources/${encodeURIComponent(source)}/search?${query}`);
+	return api<SourceResult[], 'GET /api/library/sources/{source}/search'>(
+		`/api/library/sources/${encodeURIComponent(source)}/search?${query}`
+	);
 }
 
 /** importFromSource imports a work into a workspace's library (409 when it is already there). */
 export function importFromSource(source: string, sourceId: string, workspaceId: number): Promise<Book> {
-	return api<Book>(`/api/library/sources/${encodeURIComponent(source)}/import`, {
-		method: 'POST',
-		body: { sourceId, workspaceId }
-	});
+	return api<Book, 'POST /api/library/sources/{source}/import'>(
+		`/api/library/sources/${encodeURIComponent(source)}/import`,
+		{
+			method: 'POST',
+			body: { sourceId, workspaceId }
+		}
+	);
 }
 
 /** BROWSE_LIMIT is the size of the browse assortment ("Suggestions for today"). */
@@ -279,12 +307,14 @@ export function browseSource(
 	if (opts.language) query.set('language', opts.language);
 	if (opts.seed) query.set('seed', opts.seed);
 	query.set('limit', String(opts.limit ?? BROWSE_LIMIT));
-	return api<SourceResult[]>(`/api/library/sources/${encodeURIComponent(source)}/browse?${query}`);
+	return api<SourceResult[], 'GET /api/library/sources/{source}/browse'>(
+		`/api/library/sources/${encodeURIComponent(source)}/browse?${query}`
+	);
 }
 
 /** gradedCatalogue lists the graded readers of a language (every language without one), level by level. */
 export async function gradedCatalogue(language?: string): Promise<GradedText[]> {
 	const query = language ? `?${new URLSearchParams({ language })}` : '';
-	const res = await api<{ texts: GradedText[] }>(`/api/library/graded${query}`);
+	const res = await api<{ texts: GradedText[] }, 'GET /api/library/graded'>(`/api/library/graded${query}`);
 	return res.texts;
 }

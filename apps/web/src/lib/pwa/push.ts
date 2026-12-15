@@ -160,7 +160,7 @@ export async function enablePush(deps: PushDeps): Promise<EnableResult> {
 	if (permission !== 'granted') return { ok: false, reason: 'denied' };
 	let fresh: SubscriptionLike | null = null;
 	try {
-		const answer = await api<{ publicKey?: unknown }>('/api/push/vapid-key');
+		const answer = await api<{ publicKey?: unknown }, 'GET /api/push/vapid-key'>('/api/push/vapid-key');
 		if (typeof answer?.publicKey !== 'string') return { ok: false, reason: 'failed' };
 		const key = urlBase64ToBytes(answer.publicKey);
 		const { pushManager } = await env.registration();
@@ -173,7 +173,7 @@ export async function enablePush(deps: PushDeps): Promise<EnableResult> {
 			subscription = fresh = await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
 		}
 		const json = subscription.toJSON() as { endpoint?: string; keys?: { p256dh?: string; auth?: string } };
-		const saved = await api<{ id?: unknown }>('/api/push/subscriptions', {
+		const saved = await api<{ id?: unknown }, 'POST /api/push/subscriptions'>('/api/push/subscriptions', {
 			method: 'POST',
 			body: { endpoint: json.endpoint, keys: json.keys, label: env.deviceLabel() }
 		});

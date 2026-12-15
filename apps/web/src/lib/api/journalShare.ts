@@ -161,7 +161,7 @@ export function stopSharing(ws: number, entryId: string): Promise<void> {
 }
 
 export async function sharedJournal(): Promise<{ withMe: ListedShare[]; mine: ListedShare[] }> {
-	const out = await api<{ withMe?: unknown; mine?: unknown }>('/api/journal/shared');
+	const out = await api<{ withMe?: unknown; mine?: unknown }, 'GET /api/journal/shared'>('/api/journal/shared');
 	return { withMe: arr<ListedShare>(out?.withMe), mine: arr<ListedShare>(out?.mine) };
 }
 
@@ -186,7 +186,9 @@ export function deleteComment(id: number, commentId: number): Promise<void> {
 }
 
 export async function shareNotices(): Promise<ShareNotice[]> {
-	return arr<ShareNotice>((await api<{ notices: unknown }>('/api/journal/shared/notices'))?.notices);
+	return arr<ShareNotice>(
+		(await api<{ notices: unknown }, 'GET /api/journal/shared/notices'>('/api/journal/shared/notices'))?.notices
+	);
 }
 
 export function seeShareNotices(ids?: number[]): Promise<void> {

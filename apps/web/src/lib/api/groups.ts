@@ -61,7 +61,7 @@ export interface GroupInviteCreated {
 const g = (id: number) => `/api/groups/${id}`;
 
 export async function myGroups(): Promise<GroupView[]> {
-	const out = await api<{ groups: GroupView[] }>('/api/groups');
+	const out = await api<{ groups: GroupView[] }, 'GET /api/groups'>('/api/groups');
 	return Array.isArray(out?.groups) ? out.groups : [];
 }
 
@@ -126,7 +126,7 @@ export function revokeGroupInvite(id: number, inviteId: number): Promise<void> {
 const a = (id: number) => `/api/admin/groups/${id}`;
 
 export async function adminGroups(): Promise<AdminGroup[]> {
-	const out = await api<{ groups: AdminGroup[] }>('/api/admin/groups');
+	const out = await api<{ groups: AdminGroup[] }, 'GET /api/admin/groups'>('/api/admin/groups');
 	return Array.isArray(out?.groups) ? out.groups : [];
 }
 
@@ -168,6 +168,8 @@ export function adminRemoveMember(id: number, userId: number, reauth: Reauth): P
 }
 
 export async function adminUserGroups(userId: number): Promise<UserGroup[]> {
-	const out = await api<{ groups: UserGroup[] }>(`/api/admin/users/${userId}/groups`);
+	const out = await api<{ groups: UserGroup[] }, 'GET /api/admin/users/{id}/groups'>(
+		`/api/admin/users/${userId}/groups`
+	);
 	return Array.isArray(out?.groups) ? out.groups : [];
 }

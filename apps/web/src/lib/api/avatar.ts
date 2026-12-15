@@ -10,7 +10,10 @@ import type { Reauth } from '#lib/admin/reauth.ts';
 export async function uploadAvatar(picture: Blob): Promise<string> {
 	const form = new FormData();
 	form.set('file', picture, 'avatar.png');
-	const out = await api<{ avatarUrl: string }>('/api/account/avatar', { method: 'POST', body: form });
+	const out = await api<{ avatarUrl: string }, 'POST /api/account/avatar'>('/api/account/avatar', {
+		method: 'POST',
+		body: form
+	});
 	return out.avatarUrl;
 }
 

@@ -75,17 +75,19 @@ export async function listSharedDecks(
 	if (query.language) params.set('language', query.language);
 	if (query.sort && query.sort !== 'newest') params.set('sort', query.sort);
 	const qs = params.toString();
-	const out = await api<{ decks: SharedDeck[] }>(`/api/shared-decks${qs ? `?${qs}` : ''}`);
+	const out = await api<{ decks: SharedDeck[] }, 'GET /api/shared-decks'>(`/api/shared-decks${qs ? `?${qs}` : ''}`);
 	return Array.isArray(out?.decks) ? out.decks : [];
 }
 
 export function getSharedDeck(id: number): Promise<SharedPreview> {
-	return api<SharedPreview>(`/api/shared-decks/${id}`);
+	return api<SharedPreview, 'GET /api/shared-decks/{id}'>(`/api/shared-decks/${id}`);
 }
 
 /** importSharedDeck answers the preview again and counts the download; the copy is the caller's to write. */
 export function importSharedDeck(id: number): Promise<SharedPreview> {
-	return api<SharedPreview>(`/api/shared-decks/${id}/import`, { method: 'POST' });
+	return api<SharedPreview, 'POST /api/shared-decks/{id}/import'>(`/api/shared-decks/${id}/import`, {
+		method: 'POST'
+	});
 }
 
 /** sharedDeckFile is the deck file (docs/contracts/shared-decks/deck-file.json) as parsed JSON. */
@@ -95,11 +97,14 @@ export function sharedDeckFile(id: number): Promise<unknown> {
 
 /** resolveDeckFile reads a deck file on the server (nothing is stored) and answers its preview. */
 export function resolveDeckFile(file: unknown): Promise<SharedPreview> {
-	return api<SharedPreview>('/api/shared-decks/file', { method: 'POST', body: file });
+	return api<SharedPreview, 'POST /api/shared-decks/file'>('/api/shared-decks/file', { method: 'POST', body: file });
 }
 
 export async function publishDeck(input: PublishInput): Promise<SharedDeck> {
-	const out = await api<{ deck: SharedDeck }>('/api/shared-decks', { method: 'POST', body: input });
+	const out = await api<{ deck: SharedDeck }, 'POST /api/shared-decks'>('/api/shared-decks', {
+		method: 'POST',
+		body: input
+	});
 	return out.deck;
 }
 
@@ -113,7 +118,7 @@ export interface SharedDecksAdmin {
 }
 
 export async function sharedDecksAdmin(): Promise<SharedDecksAdmin> {
-	const out = await api<SharedDecksAdmin>('/api/admin/shared-decks');
+	const out = await api<SharedDecksAdmin, 'GET /api/admin/shared-decks'>('/api/admin/shared-decks');
 	return { requireApproval: out?.requireApproval === true, pending: Array.isArray(out?.pending) ? out.pending : [] };
 }
 
@@ -139,11 +144,16 @@ export interface RatingAnswer {
 }
 
 export function rateSharedDeck(id: number, stars: number): Promise<RatingAnswer> {
-	return api<RatingAnswer>(`/api/shared-decks/${id}/rating`, { method: 'PUT', body: { stars } });
+	return api<RatingAnswer, 'PUT /api/shared-decks/{id}/rating'>(`/api/shared-decks/${id}/rating`, {
+		method: 'PUT',
+		body: { stars }
+	});
 }
 
 export function unrateSharedDeck(id: number): Promise<RatingAnswer> {
-	return api<RatingAnswer>(`/api/shared-decks/${id}/rating`, { method: 'DELETE' });
+	return api<RatingAnswer, 'DELETE /api/shared-decks/{id}/rating'>(`/api/shared-decks/${id}/rating`, {
+		method: 'DELETE'
+	});
 }
 
 /** A comment on a shared deck, or (replyTo set) its author's reply; `hidden` only ever on the caller's own. */
@@ -160,23 +170,31 @@ export interface DeckComment {
 }
 
 export async function deckComments(id: number): Promise<DeckComment[]> {
-	const out = await api<{ comments: DeckComment[] }>(`/api/shared-decks/${id}/comments`);
+	const out = await api<{ comments: DeckComment[] }, 'GET /api/shared-decks/{id}/comments'>(
+		`/api/shared-decks/${id}/comments`
+	);
 	return Array.isArray(out?.comments) ? out.comments : [];
 }
 
 export async function addDeckComment(id: number, text: string, replyTo?: number): Promise<DeckComment> {
-	const out = await api<{ comment: DeckComment }>(`/api/shared-decks/${id}/comments`, {
-		method: 'POST',
-		body: replyTo === undefined ? { text } : { text, replyTo }
-	});
+	const out = await api<{ comment: DeckComment }, 'POST /api/shared-decks/{id}/comments'>(
+		`/api/shared-decks/${id}/comments`,
+		{
+			method: 'POST',
+			body: replyTo === undefined ? { text } : { text, replyTo }
+		}
+	);
 	return out.comment;
 }
 
 export async function editDeckComment(id: number, commentId: number, text: string): Promise<DeckComment> {
-	const out = await api<{ comment: DeckComment }>(`/api/shared-decks/${id}/comments/${commentId}`, {
-		method: 'PUT',
-		body: { text }
-	});
+	const out = await api<{ comment: DeckComment }, 'PUT /api/shared-decks/{id}/comments/{commentId}'>(
+		`/api/shared-decks/${id}/comments/${commentId}`,
+		{
+			method: 'PUT',
+			body: { text }
+		}
+	);
 	return out.comment;
 }
 

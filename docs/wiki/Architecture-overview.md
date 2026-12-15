@@ -115,6 +115,7 @@ The workflow `.github/workflows/build.yml` runs the checks that keep the docs tr
 - `node scripts/check-sources.mjs`: the pack manifests and `docs/sources.md` agree;
 - `node --test scripts/*.test.mjs`: the script tests, among them `scripts/workflows.test.mjs`, the supply-chain rules of the workflows themselves;
 - `npm test` in `apps/web`, which runs the repository checks in `apps/web/tests/repo/`: the wiki (every page in the sidebar, every link and anchor resolves, and `node scripts/gen-api-docs.mjs --check`, so [API routes](API-Routes) and [API errors](API-Errors) are current), the README, the architecture records (template, index, and that the paths and names a record cites exist), the contracts (a README row per folder, every fixture decoded by a test, every folder in the overview's read order), the shipped licence texts and the web folder rules;
-- `go test ./...`, which includes the route, permission and contract-version fixtures, and `go run ./tools/schemadoc --check`, so [Database schema](Database-schema) is current.
+- `go test ./...`, which includes the route, permission and contract-version fixtures, and `go run ./tools/schemadoc --check`, so [Database schema](Database-schema) is current;
+- `go run ./tools/apitypes --check`, so the TypeScript API types generated from the route table (`apps/web/src/lib/api/generated/apiTypes.ts`, #458) are current.
 
 `.github/workflows/security.yml` runs `node scripts/check-licences.mjs` on the npm and Go dependencies against the licence rule of `LICENSING.md`. The jobs are described on [Development](Development#ci).

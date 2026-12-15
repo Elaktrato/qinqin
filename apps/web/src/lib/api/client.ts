@@ -4,6 +4,9 @@
 // sends it as X-Qinqin-Csrf on every request to its own API; while signed out it sends "-", which asks a sign-in for
 // the cookie. TOKEN_KEY is where earlier versions kept the bearer token: a token found there is used as a bearer
 // until it moves to the cookie (POST /api/auth/session/cookie, Auth.loadMe).
+import type { ApiAnswers } from './generated/apiTypes';
+import type { AnswerFits, Differences } from './generated/shape';
+
 export const SESSION_KEY = 'qinqin.sessionKey';
 export const TOKEN_KEY = 'qinqin.token';
 export const CSRF_HEADER = 'x-qinqin-csrf';
@@ -286,8 +289,29 @@ export function isMaintenanceResponse(status: number, code: string | undefined):
 	return status === 503 && code === 'maintenance';
 }
 
-export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
-	const response = await request(path, options);
+/** A route of the server's route table, by its pattern ('GET /api/lookup'): what api() may name (#458). */
+export type ApiRoute = keyof ApiAnswers;
+
+/**
+ * The path argument of api(): a string, and when the call names its route, only while the answer type has the
+ * shape of the Go answer (generated/apiTypes.ts). A mismatch names the members that differ in the type error.
+ */
+export type ApiPath<T, R extends ApiRoute | undefined> = R extends ApiRoute
+	? AnswerFits<T, ApiAnswers[R]> extends true
+		? string
+		: { 'the answer type differs from the Go answer': Differences<T, ApiAnswers[R]> }
+	: string;
+
+/**
+ * api fetches path and parses its JSON answer as T. The second type argument names the route the call reaches
+ * (`api<Answer, 'GET /api/lookup'>(...)`); the type check then holds T to the Go handler's answer, so a Go
+ * change fails the build instead of the client (#458).
+ */
+export async function api<T, R extends ApiRoute | undefined = undefined>(
+	path: ApiPath<T, R>,
+	options: ApiOptions = {}
+): Promise<T> {
+	const response = await request(path as string, options);
 	if (response.status === 204) {
 		return undefined as T;
 	}

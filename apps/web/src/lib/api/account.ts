@@ -13,7 +13,7 @@ export function changePassword(body: ChangePasswordBody): Promise<{ status: 'ok'
 }
 
 export async function listSessions(): Promise<SessionDto[]> {
-	const out = await api<{ sessions: SessionDto[] }>('/api/account/sessions');
+	const out = await api<{ sessions: SessionDto[] }, 'GET /api/account/sessions'>('/api/account/sessions');
 	return Array.isArray(out?.sessions) ? out.sessions : [];
 }
 

@@ -172,5 +172,5 @@ export async function getCatalogue(): Promise<Catalogue> {
 
 /** getStrokePacks reads GET /api/stroke-packs: the installed stroke packs' credit lines (public). */
 export function getStrokePacks(): Promise<StrokePack[]> {
-	return api<StrokePack[]>('/api/stroke-packs', { auth: false });
+	return api<StrokePack[], 'GET /api/stroke-packs'>('/api/stroke-packs', { auth: false });
 }

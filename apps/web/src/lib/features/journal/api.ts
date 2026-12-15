@@ -13,18 +13,21 @@ export async function requestReview(workspaceId: number, entryId: string, signal
 }
 
 export function requestSuggestions(workspaceId: number, signal?: AbortSignal): Promise<Suggestions> {
-	return api<Suggestions>('/api/journal/suggestions', { body: { workspaceId }, signal });
+	return api<Suggestions, 'POST /api/journal/suggestions'>('/api/journal/suggestions', {
+		body: { workspaceId },
+		signal
+	});
 }
 
 export function getCapabilities(workspaceId: number): Promise<Capabilities> {
-	return api<Capabilities>(`/api/journal/capabilities?workspace=${workspaceId}`);
+	return api<Capabilities, 'GET /api/journal/capabilities'>(`/api/journal/capabilities?workspace=${workspaceId}`);
 }
 
 export function uploadPhoto(workspaceId: number, file: Blob): Promise<{ photoId: string }> {
 	const form = new FormData();
 	form.set('workspace', String(workspaceId));
 	form.set('file', file);
-	return api<{ photoId: string }>('/api/journal/photos', { body: form });
+	return api<{ photoId: string }, 'POST /api/journal/photos'>('/api/journal/photos', { body: form });
 }
 
 /** The photo as a blob URL (an <img> cannot send the bearer token); the caller revokes it. */
