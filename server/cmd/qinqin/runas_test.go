@@ -228,6 +228,8 @@ func TestDropRootRunsAsTheOwnerOfAnotherUsersDirectory(t *testing.T) {
 	}
 	data := filepath.Join(t.TempDir(), "data")
 	must(t, os.MkdirAll(data, 0o700))
+	// A mount point such as backups/ that root owns is only logged.
+	must(t, os.Mkdir(filepath.Join(data, "backups"), 0o755))
 	must(t, os.Chown(data, 1000, 1002))
 	cmd := exec.Command(os.Args[0], "-test.run=^TestDropRootRunsAsTheOwnerOfAnotherUsersDirectory$")
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=2", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data)

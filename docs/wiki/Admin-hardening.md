@@ -214,8 +214,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   above it (`/data` in the image), and a backup or agent directory must not hold it. A `user:` override works if the data volume belongs to that user. A data directory that another
   non-root user owns (a bind mount owned by your own account, or one handed to an earlier `QINQIN_RUN_AS`) is not
   taken over: the server runs as that user (and its group) instead, and the log says so; it refuses to start, naming
-  the file, while something directly in it (a database root wrote before v1.0) belongs to another user, until you
-  `chown -R` the directory on the host. A backup or agent directory
+  the file, while its database (written by root before v1.0) belongs to another user, until you `chown -R` the
+  directory on the host; other entries another user owns in it (a mount such as `backups/`) are only logged. A backup or agent directory
   that another non-root user owns is not taken over either, and neither is a directory named
   through a link or below a directory root does not own; the log says which `chown` moves it. The hand-over
   runs only while root owns the data directory (the first start): such a case, an unreadable secret or a hand-over

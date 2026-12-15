@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"log"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -271,24 +272,44 @@ func handOverBackups(dir string, from, uid, gid int) (changed, linked int, err e
 		if !e.Type().IsRegular() || !(strings.HasPrefix(name, "qinqin-backup-") || strings.HasPrefix(name, ".part-")) {
 			continue
 		}
-		st, err := root.Lstat(name)
-		if err != nil {
-			return changed, linked, err
-		}
-		if links(st) > 1 {
-			if owner(st) == from {
-				linked++
-			}
-			continue
-		}
-		n, err := handOne(root, name, from, uid, gid)
+		n, l, err := handArchive(root, name, from, uid, gid)
 		if err != nil {
 			return changed, linked, err
 		}
 		changed += n
+		linked += l
 	}
 	n, err := handOne(root, ".", from, uid, gid)
 	return changed + n, linked, err
+}
+
+// handArchive gives one archive in a backup directory to uid:gid through an
+// open file, not by name, so that whoever else can write the directory
+// cannot swap the name between the check and the change: a regular file
+// from owns with one link only (linked reports one with more).
+func handArchive(root *os.Root, name string, from, uid, gid int) (changed, linked int, err error) {
+	f, err := root.OpenFile(name, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_NOCTTY, 0)
+	if errors.Is(err, fs.ErrNotExist) || errors.Is(err, syscall.ELOOP) {
+		return 0, 0, nil
+	}
+	if err != nil {
+		return 0, 0, err
+	}
+	defer f.Close()
+	st, err := f.Stat()
+	if err != nil {
+		return 0, 0, err
+	}
+	if !st.Mode().IsRegular() || owner(st) != from {
+		return 0, 0, nil
+	}
+	if links(st) > 1 {
+		return 0, 1, nil
+	}
+	if err := f.Chown(uid, gid); err != nil {
+		return 0, 0, err
+	}
+	return 1, 0, nil
 }
 
 // handOverDirOnly gives dir itself, not what is in it, to uid:gid when from
@@ -462,17 +483,28 @@ func ownerOf(path string) (int, bool) {
 	return owner(st), true
 }
 
-// foreignEntry reports the first entry directly in dir (no walk, no link
-// followed) that uid does not own, with its owner.
+// foreignEntry reports the first database file directly in dir (no link
+// followed) that uid does not own, with its owner: the server cannot run
+// without writing those. Other entries another user owns (a mount point such
+// as backups/ or updates/, lost+found) are only logged.
 func foreignEntry(dir string, uid int) (string, int, bool) {
+	for _, name := range []string{"qinqin.db", "qinqin.db-wal", "qinqin.db-shm"} {
+		if o, ok := ownerOf(filepath.Join(dir, name)); ok && o != uid {
+			return name, o, true
+		}
+	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return "", 0, false
 	}
+	var others []string
 	for _, e := range entries {
 		if o, ok := ownerOf(filepath.Join(dir, e.Name())); ok && o != uid {
-			return e.Name(), o, true
+			others = append(others, e.Name())
 		}
+	}
+	if len(others) > 0 {
+		log.Printf("QINQIN_RUN_AS: %s in %s belong to another user; unless they are mounts or read-only, run chown -R %d on them on the host", strings.Join(others, ", "), dir, uid)
 	}
 	return "", 0, false
 }
