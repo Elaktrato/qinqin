@@ -345,6 +345,9 @@ func (s *authAPI) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, auth.ErrEmailNeedsConsent) {
 			// Confirmed since the read above: it waits for both addresses too.
 			if cur, err = auth.LoadUser(r.Context(), s.db, p.User.ID); err != nil || cur.Email == nil {
+				if err == nil {
+					err = errors.New("account: the email change needs consent but no address is stored")
+				}
 				writeInternal(w, r, err)
 				return
 			}
