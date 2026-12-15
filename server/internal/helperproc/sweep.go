@@ -55,20 +55,15 @@ func (r *runs) end(group int) {
 	if !r.sweep {
 		return
 	}
-	if r.active > 0 {
-		// Every process of this user but the launcher stops first (a
-		// signal sent to all at once, which a fork in progress cannot
-		// outrun), so that none can hop to a new pid while the scan runs;
-		// the active runs go on once it is done.
-		_ = syscall.Kill(-1, syscall.SIGSTOP)
-		sweepOthers(r.groups)
+	if r.active > 0 && sweepOthers(r.groups) {
 		for g := range r.groups {
 			_ = syscall.Kill(-g, syscall.SIGCONT)
 		}
 		return
 	}
-	// Every process this user may signal but the launcher; then reap
-	// what was reparented here (no run's child is left to wait for).
+	// No run is active, or a sweep beside the active ones did not settle:
+	// every process this user may signal but the launcher goes (the active
+	// runs fail); then reap what was reparented here.
 	_ = syscall.Kill(-1, syscall.SIGKILL)
 	for {
 		var ws syscall.WaitStatus
@@ -81,19 +76,23 @@ func (r *runs) end(group int) {
 // sweepOthers kills every live process of this user, the launcher aside,
 // whose process group is none of keep, and reaps those the launcher is the
 // parent of (it is their subreaper), so that a busy launcher never keeps
-// zombies against its user's process limit. It scans /proc again until a
-// scan finds nothing to kill or reap (a process may fork meanwhile), at
-// most a few times (the caller stopped them all, so one scan sees every
-// one). A tool's pid is its group: keep's are never reaped here (their run
-// waits for them).
-func sweepOthers(keep map[int]bool) {
+// zombies against its user's process limit. Each scan of /proc first stops
+// every process of this user (kill -1 SIGSTOP, sent to all at once), so
+// that none hops to a new pid during the scan; something may still wake
+// one (a SIGCONT it arranged), so it scans again until a scan finds no new
+// process to kill, at most a few times, and reports whether it got there.
+// The caller resumes keep's groups. A tool's pid is its group: keep's are
+// never reaped here (their run waits for them).
+func sweepOthers(keep map[int]bool) bool {
 	self, uid := os.Getpid(), strconv.Itoa(os.Getuid())
+	killed := map[int]bool{}
 	for range 16 {
+		_ = syscall.Kill(-1, syscall.SIGSTOP)
 		entries, err := os.ReadDir("/proc")
 		if err != nil {
-			return
+			return false
 		}
-		busy := false
+		found := false
 		for _, e := range entries {
 			pid, err := strconv.Atoi(e.Name())
 			if err != nil || pid == self || keep[pid] {
@@ -103,21 +102,22 @@ func sweepOthers(keep map[int]bool) {
 			if !ok || keep[p.group] {
 				continue
 			}
-			if p.live && syscall.Kill(pid, syscall.SIGKILL) == nil {
-				busy = true
+			if p.live && syscall.Kill(pid, syscall.SIGKILL) == nil && !killed[pid] {
+				killed[pid] = true
+				found = true
 			}
 			if p.parent == self {
-				// Killed now or before: reap it once it is gone.
+				// Killed now or before: reap it once it is gone (a later
+				// sweep takes one that is not yet).
 				var ws syscall.WaitStatus
-				if n, _ := syscall.Wait4(pid, &ws, syscall.WNOHANG, nil); n == 0 {
-					busy = true
-				}
+				_, _ = syscall.Wait4(pid, &ws, syscall.WNOHANG, nil)
 			}
 		}
-		if !busy {
-			return
+		if !found {
+			return true
 		}
 	}
+	return false
 }
 
 // proc is what sweepOthers reads of a process.

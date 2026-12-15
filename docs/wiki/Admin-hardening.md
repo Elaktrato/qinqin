@@ -262,8 +262,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   the launcher starts, so the server cannot pick another library for the engine), each run in a session of its own, and no
   descriptor but its standard input and output (and, for the speech engine, the pack's files). The binary is unreadable to that user (mode 0711), so
   one run cannot attach to another, and when a run ends the launcher kills every other process of its user (outside
-  the process groups of runs still active, such as a speech engine between clips), so nothing an exploited run left
-  behind outlives it. If the launcher itself ends (something of its user killed it) or
+  the process groups of runs still active, such as a speech engine between clips, which it stops meanwhile; a sweep that
+  does not settle ends those runs too), so nothing an exploited run left behind outlives it. If the launcher itself ends (something of its user killed it) or
   stops answering (stopped by a signal: 30 seconds after a cancelled read, or 5 seconds for a request it does not
   take), the server stops, so that the restart clears that user's processes. The helpers' uid must belong to nothing else:
   the launcher does not start while any process runs as that uid (the log says so). A `QINQIN_TESSERACT` or `TESSDATA_PREFIX` you set must be
