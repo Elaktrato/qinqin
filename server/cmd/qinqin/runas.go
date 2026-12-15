@@ -36,12 +36,13 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 	if !found {
 		return 0, 0, false, fmt.Errorf("QINQIN_RUN_AS must be uid:gid, got %q", v)
 	}
-	uid, err1 := strconv.Atoi(u)
-	gid, err2 := strconv.Atoi(g)
-	if err1 != nil || err2 != nil || uid <= 0 || gid <= 0 {
+	// Linux ids are 32 bits (and below 2^31 here, so they fit an int too).
+	u64, err1 := strconv.ParseUint(u, 10, 31)
+	g64, err2 := strconv.ParseUint(g, 10, 31)
+	if err1 != nil || err2 != nil || u64 == 0 || g64 == 0 {
 		return 0, 0, false, fmt.Errorf("QINQIN_RUN_AS must be two numbers above 0 (uid:gid), got %q", v)
 	}
-	return uid, gid, true, nil
+	return int(u64), int(g64), true, nil
 }
 
 // dropRoot is the first step of every command: see the top of this file.
