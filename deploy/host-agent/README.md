@@ -27,9 +27,16 @@ services:
       - /srv/qinqin/updates:/updates
 ```
 
-Edit `PathExists=` in `qinqin-update.path` if your directory differs. The agent takes only the tag from a request
+The qinqin container runs as uid 10001 and gives this directory (not what is in it) to that user when it starts, so it
+can write requests there (#574). Edit `PathExists=` in `qinqin-update.path` if your directory differs. The agent takes only the tag from a request
 (`latest` or a release tag), never an image repository, and refuses a request it has already applied. The
 shared directory is writable by the container, so the agent treats every name in it as hostile: it moves the request
 into `STATE_DIR` (root-only, outside the share) before reading it, refuses anything but a plain file, and writes
 `status.json` by renaming a file from `STATE_DIR` over it, never by following a link. Keep `STATE_DIR` outside the
 shared directory.
+
+Install [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (version 3 or newer) on the host and the
+agent checks the signature of the requested image in the registry before it changes anything, then pulls and starts
+the digest it checked; set `VERIFY_SIGNATURE=require` in the configuration to refuse updates on a host without cosign. Install it on the
+system path (`/usr/local/bin`), or set `COSIGN=` to its full path: the service does not see a cosign in a home directory. Details:
+[The signature check](../../docs/wiki/Admin-updates.md#the-host-agent).
