@@ -3,30 +3,19 @@ package db_test
 import (
 	"context"
 	"database/sql"
-	"path/filepath"
 	"sync"
 	"testing"
 
 	"qinqin/internal/db"
+	"qinqin/internal/dbtest"
 )
-
-func openTB(tb testing.TB) (*sql.DB, string) {
-	tb.Helper()
-	path := filepath.Join(tb.TempDir(), "test.db")
-	sqlDB, err := db.Open(path)
-	if err != nil {
-		tb.Fatalf("db.Open: %v", err)
-	}
-	tb.Cleanup(func() { sqlDB.Close() })
-	return sqlDB, path
-}
 
 // A transaction begun with plain BeginTx holds the write lock from its
 // first statement (BEGIN IMMEDIATE): another connection that does not wait
 // cannot write while it is open, even though it has only read. A read-only
 // transaction stays deferred and leaves writers alone.
 func TestWriteTransactionsTakeTheLockAtBegin(t *testing.T) {
-	sqlDB, path := openTB(t)
+	sqlDB, path := dbtest.OpenPath(t)
 	ctx := context.Background()
 	other, err := sql.Open("sqlite", path+"?_pragma=busy_timeout(0)&_pragma=journal_mode(WAL)")
 	if err != nil {
@@ -73,7 +62,7 @@ func TestWriteTransactionsTakeTheLockAtBegin(t *testing.T) {
 // The pool keeps IdleConns connections after a burst instead of closing all
 // but one (the idle limit migrating left behind) and opening them again.
 func TestPoolKeepsIdleConnections(t *testing.T) {
-	sqlDB, _ := openTB(t)
+	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
 	n := db.IdleConns()
 	if n < 8 {
@@ -117,7 +106,7 @@ func BenchmarkParallelQuery(b *testing.B) {
 		idle int
 	}{{"idle=1", 1}, {"idle=2", 2}, {"idle=IdleConns", db.IdleConns()}} {
 		b.Run(tc.name, func(b *testing.B) {
-			sqlDB, _ := openTB(b)
+			sqlDB := dbtest.Open(b)
 			sqlDB.SetMaxIdleConns(tc.idle)
 			if _, err := sqlDB.Exec(`INSERT INTO languages (code, name, updated_at) VALUES ('xx', 'x', 't')`); err != nil {
 				b.Fatal(err)
