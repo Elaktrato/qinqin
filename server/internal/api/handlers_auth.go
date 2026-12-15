@@ -104,8 +104,9 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 	nu := auth.NewUser{Username: req.Username, EmailVerified: isAdmin}
 	// The terms of use (#339): someone signing up accepts the current
 	// version on the form. An administrator creating an account accepts
-	// nothing for the person, who is asked at the first sign-in.
-	if !isAdmin {
+	// nothing for the person, who is asked at the first sign-in. A bot that
+	// filled the honeypot of a queued sign-up is answered as queued anyway.
+	if !isAdmin && (!queue || req.Website == "") {
 		version, ok := s.signUpTerms(w, r, req.AcceptTerms)
 		if !ok {
 			return

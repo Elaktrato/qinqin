@@ -418,6 +418,15 @@ func ReadPage(ctx context.Context, q dbx.Querier, kind, lang string) (Page, erro
 	if !ValidKind(kind) {
 		return Page{}, ErrNotFound
 	}
+	// The version is read before the text: a new version published between
+	// the two reads then pairs the new text with the old version, which the
+	// acceptance refuses (terms_changed), never the old text with the new one.
+	var version int
+	if kind == KindTerms {
+		if err := q.QueryRowContext(ctx, `SELECT COALESCE((SELECT terms_version FROM branding WHERE id = 1), 0)`).Scan(&version); err != nil {
+			return Page{}, err
+		}
+	}
 	set, err := pageSet(ctx, q, kind)
 	if err != nil {
 		return Page{}, err
@@ -430,13 +439,7 @@ func ReadPage(ctx context.Context, q dbx.Querier, kind, lang string) (Page, erro
 	for _, x := range set.Translations {
 		p.Langs = append(p.Langs, x.Lang)
 	}
-	if kind == KindTerms {
-		b, err := Load(ctx, q)
-		if err != nil {
-			return Page{}, err
-		}
-		p.Version = b.TermsVersion
-	}
+	p.Version = version
 	return p, nil
 }
 

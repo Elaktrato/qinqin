@@ -200,6 +200,16 @@ func TestSignUpAcceptsTheCurrentTerms(t *testing.T) {
 	e.db.QueryRow(`SELECT id FROM registration_requests WHERE username = 'fay'`).Scan(&id)
 	e.want("POST", "/api/admin/registrations/"+id+"/approve", e.root, map[string]any{}, 201)
 	e.want("GET", "/api/workspaces", login(t, e.url, "fay"), nil, 200)
+
+	// A bot that fills the honeypot is answered as queued, terms or not, and nothing is stored.
+	if got := e.want("POST", "/api/auth/register", "", map[string]any{"username": "bot", "password": "Secret-pass-1-bot", "website": "x"}, 202); !strings.Contains(got, `"pending"`) {
+		t.Errorf("honeypot = %s", got)
+	}
+	var n int
+	e.db.QueryRow(`SELECT COUNT(*) FROM registration_requests WHERE username = 'bot'`).Scan(&n)
+	if n != 0 {
+		t.Error("the honeypot sign-up was stored")
+	}
 }
 
 func uploadLogo(t *testing.T, url, token string, file []byte) *http.Response {
