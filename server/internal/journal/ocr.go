@@ -85,8 +85,8 @@ const (
 var modelName = regexp.MustCompile(`^[A-Za-z0-9_]+$`)
 
 // Tesseract runs the tesseract binary. There is no shell: the arguments are
-// fixed, only the temp file path and the model list (checked against the
-// installed models) vary. At most two processes run at once.
+// fixed, only the model list (checked against the installed models)
+// varies; the photo goes in on stdin. At most two processes run at once.
 type Tesseract struct {
 	path    string
 	langs   map[string]bool

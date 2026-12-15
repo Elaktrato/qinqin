@@ -92,8 +92,9 @@ the root entry step starts (`server/cmd/qinqin/helper.go`, `server/internal/help
 9. **Server ↔ native helpers.** Tesseract and the speech engine are native code that reads input a user chose: a photo
    the server has already decoded and re-encoded as JPEG (`server/internal/journal/image.go`), and text of at most 200
    code points. Each runs as its own process with a timeout and a concurrency limit and a minimal environment; the
-   speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Both run as the
-   server's user, with its file system and network.
+   speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Tesseract runs as its
+   own user (uid 10002) through a launcher, with no access to `/data` or the server's process; the speech engine runs
+   as the server's user, with its file system and network. Both share the container's network.
 10. **Server ↔ AI providers as content.** A provider's answer is untrusted data, and the text that goes into a prompt
    (the learner's own writing, a fetched page, a book) can steer it (prompt injection). The model has no tools and no
    actions: every text answer is decoded into a fixed shape (the provider's structured output, or the strict decoder

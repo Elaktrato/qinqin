@@ -8,6 +8,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"golang.org/x/sys/unix"
 )
@@ -107,5 +108,43 @@ func TestRunHereWithoutALauncher(t *testing.T) {
 	var exitErr *ExitError
 	if !errors.As(err, &exitErr) || exitErr.Code != 2 {
 		t.Fatalf("exit status: %v", err)
+	}
+}
+
+// TestStalledLauncherIsReported: a launcher that takes a request and then
+// never answers, even once the run is cancelled (one stopped by a signal),
+// is reported, so that the server stops.
+func TestStalledLauncherIsReported(t *testing.T) {
+	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_SEQPACKET|unix.SOCK_CLOEXEC, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := unix.SetNonblock(fds[0], true); err != nil {
+		t.Fatal(err)
+	}
+	ours := os.NewFile(uintptr(fds[0]), "server")
+	silent := os.NewFile(uintptr(fds[1]), "a launcher that never answers")
+	defer ours.Close()
+	defer silent.Close()
+	reported := make(chan struct{}, 1)
+	SetLauncher(ours)
+	SetStalled(func() { reported <- struct{}{} })
+	saved := stallWait
+	stallWait = time.Millisecond
+	defer func() {
+		SetLauncher(nil)
+		SetStalled(nil)
+		stallWait = saved
+	}()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	err = Run(ctx, Cmd{Tool: "sh", Stdin: cancelOnRead{cancel}, WaitDelay: time.Millisecond})
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("a cancelled run: %v", err)
+	}
+	select {
+	case <-reported:
+	default:
+		t.Fatal("a launcher that never answered was not reported")
 	}
 }

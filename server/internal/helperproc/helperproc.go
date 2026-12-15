@@ -41,7 +41,30 @@ var allowedEnv = map[string]bool{"OMP_THREAD_LIMIT": true, "TESSDATA_PREFIX": tr
 var (
 	mu       sync.Mutex
 	launcher *os.File // the server's end of the launcher's socket; nil without one
+	onStall  func()
 )
+
+// stallWait bounds the wait for the launcher's answer after a cancelled
+// run (a test shortens it).
+var stallWait = 5 * time.Second
+
+// SetStalled names what happens when the launcher stops answering (a
+// helper of its user may have stopped it, out of reach of its sweep): the
+// server stops.
+func SetStalled(f func()) {
+	mu.Lock()
+	defer mu.Unlock()
+	onStall = f
+}
+
+func stalled() {
+	mu.Lock()
+	f := onStall
+	mu.Unlock()
+	if f != nil {
+		f()
+	}
+}
 
 // SetLauncher hands Run the server's end of a launcher's socket (nil: run
 // the tools here).
@@ -224,10 +247,21 @@ func runThrough(ctx context.Context, sock *os.File, c Cmd) error {
 	select {
 	case r = <-done:
 	case <-ctx.Done():
-		// Closing our end of the control socket makes the launcher kill
-		// the tool's process group.
-		_ = unix.Shutdown(int(ctl.Fd()), unix.SHUT_RDWR)
-		<-done
+		// Shutting our side of the control socket makes the launcher kill
+		// the tool's process group; it still answers once the tool is gone.
+		// A launcher that does not (one stopped by a signal) is stalled.
+		if raw, err := ctl.SyscallConn(); err == nil {
+			_ = raw.Control(func(fd uintptr) { _ = unix.Shutdown(int(fd), unix.SHUT_WR) })
+		}
+		t := time.NewTimer(stallWait)
+		select {
+		case <-done:
+		case <-t.C:
+			stalled()
+			ctl.Close()
+			<-done
+		}
+		t.Stop()
 		r = reply{Error: ctx.Err().Error()}
 	}
 	waitOutput(&wg, p, c.WaitDelay)
@@ -271,6 +305,7 @@ func send(ctx context.Context, sock *os.File, msg, rights []byte) error {
 			left := time.Until(deadline)
 			if left <= 0 {
 				sendErr = errors.New("the launcher takes no requests")
+				stalled()
 				return
 			}
 			wait := min(left, 100*time.Millisecond)

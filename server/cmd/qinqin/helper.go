@@ -93,6 +93,7 @@ func startHelperLauncher(getenv func(string) string, serverUID int) {
 		return
 	}
 	helperproc.SetLauncher(f)
+	helperproc.SetStalled(func() { launcherEnded(errors.New("it stopped answering")) })
 	log.Printf("QINQIN_HELPER_AS: OCR runs as uid %d", uid)
 }
 
