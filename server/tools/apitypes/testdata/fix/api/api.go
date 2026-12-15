@@ -48,6 +48,8 @@ func (s *server) routes() []route {
 		{"PUT /wrapped", s.wrap("x")},
 		{"POST /body", s.handleBody},
 		{"GET /status", s.handleStatus},
+		{"POST /signin", s.handleSignIn},
+		{"DELETE /wrapped", s.only(s.handleDelete)},
 	}
 }
 
@@ -68,6 +70,7 @@ type Thing struct {
 	internal string
 	Untagged bool
 	Opt      []*int `json:"opt"`
+	Big      *int64 `json:"big,string"`
 }
 
 // Embedded's members sit in Thing's object.
@@ -187,4 +190,28 @@ func (s *server) handleStatus(w http.ResponseWriter, r *http.Request) {
 		status = http.StatusCreated
 	}
 	writeJSON(w, status, Extra{})
+}
+
+func (s *server) handleSignIn(w http.ResponseWriter, r *http.Request) {
+	body := map[string]any{"status": "ok"}
+	s.addSession(r, body, "t")
+	writeJSON(w, http.StatusOK, body)
+}
+
+// addSession sets keys on the caller's map, one from a call's second result.
+func (s *server) addSession(r *http.Request, body map[string]any, token string) {
+	if r.Header.Get("Cookie") == "" {
+		body["token"] = token
+		return
+	}
+	_, body["session"] = split(token)
+}
+
+func split(t string) (string, int) { return t, len(t) }
+
+// only wraps a handler; the wrapper calls it through a variable.
+func (s *server) only(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		next(w, r)
+	}
 }

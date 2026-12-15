@@ -56,7 +56,9 @@ export class Announcements {
 
 	async load(): Promise<void> {
 		try {
-			const list = await this.#deps.api<{ announcements: AnnouncementItem[] }>('/api/announcements');
+			const list = await this.#deps.api<{ announcements: AnnouncementItem[] }, 'GET /api/announcements'>(
+				'/api/announcements'
+			);
 			if (!this.#deps.alive()) return;
 			this.#list = Array.isArray(list?.announcements) ? list.announcements : [];
 			this.#failed = false;

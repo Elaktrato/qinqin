@@ -4,7 +4,8 @@
 // Go's rules, in TypeScript: a pointer is "| null", an omitempty/omitzero member is optional, []byte is a base64
 // string, time.Time a string, json.RawMessage and interfaces unknown. A nil slice encodes as null, but the types say
 // T[]: every answer the clients read sends [] (and the walk can't tell a nil slice from an empty one). A whole answer
-// written as a pointer is the value it points to. A union is the answers of one route for different requests.
+// written as a pointer is the value it points to. A union lists what one route can answer. ApiBodies uses the same
+// member rules, but the server also reads a body that leaves members out.
 
 /** The 2xx JSON answer of each route, by its pattern in the route table (void: no body). */
 export interface ApiAnswers {
@@ -575,6 +576,8 @@ export interface ApiAnswers {
 		status: string;
 		user: ModelUser;
 		methods?: string[];
+		token?: string;
+		session?: string;
 	};
 	'POST /api/auth/invite/check': {
 		expiresAt: string | null;
@@ -592,6 +595,8 @@ export interface ApiAnswers {
 		status: string;
 		user: ModelUser;
 		methods?: string[];
+		token?: string;
+		session?: string;
 	};
 	'POST /api/auth/login/mfa': {
 		status: string;
@@ -605,6 +610,8 @@ export interface ApiAnswers {
 		status: string;
 		user: ModelUser;
 		methods?: string[];
+		token?: string;
+		session?: string;
 	};
 	'POST /api/auth/login/mfa/email': {
 		resendAfter: number;
@@ -626,6 +633,8 @@ export interface ApiAnswers {
 		status: string;
 		user: ModelUser;
 		methods?: string[];
+		token?: string;
+		session?: string;
 	};
 	'POST /api/auth/logout': void;
 	'GET /api/auth/me': {
@@ -656,6 +665,8 @@ export interface ApiAnswers {
 		status: string;
 		user: ModelUser;
 		methods?: string[];
+		token?: string;
+		session?: string;
 	} | {
 		status: string;
 		link: OIDCLink;
@@ -698,6 +709,8 @@ export interface ApiAnswers {
 		status: string;
 		user: ModelUser;
 		methods?: string[];
+		token?: string;
+		session?: string;
 	};
 	'POST /api/auth/register': {
 		status: string;
@@ -714,6 +727,8 @@ export interface ApiAnswers {
 		status: string;
 		user: ModelUser;
 		methods?: string[];
+		token?: string;
+		session?: string;
 	};
 	'POST /api/auth/reset-request': Record<string, never>;
 	'POST /api/auth/reset/check': {

@@ -97,6 +97,10 @@ func TestFixtureAnswers(t *testing.T) {
 		{"'POST /body'", "'POST /body': void;"},
 		// A status in a variable counts.
 		{"'GET /status'", "'GET /status': Extra;"},
+		// Keys a helper sets on the caller's map (one from a call's second result) are optional members.
+		{"'POST /signin'", "'POST /signin': { status: string; token?: string; session?: number; };"},
+		// A wrapper calling its handler through a variable: the handler's answer.
+		{"'DELETE /wrapped'", "'DELETE /wrapped': void;"},
 	} {
 		if got := flat(entry(t, src, "\t"+c.start)); got != c.want {
 			t.Errorf("%s:\n got %s\nwant %s", c.start, got, c.want)
@@ -129,6 +133,7 @@ func TestFixtureMembers(t *testing.T) {
 		count: string;
 		Untagged: boolean;
 		opt: (number | null)[];
+		big: string | null;
 	}`)
 	if got != want {
 		t.Errorf("Thing:\n got %s\nwant %s", got, want)

@@ -4,7 +4,7 @@ import type { ApplyStatus } from '#lib/api/adminUpdate.ts';
 import type { DashboardAnswer, GroupDashboardAnswer } from '#lib/api/dashboard.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 import type { ApiAnswers } from './apiTypes';
-import type { AnswerFits, Differences, Holds, Same, SameShape } from './shape';
+import type { AnswerFits, AnswerFitsOne, Differences, Holds, Same, SameShape } from './shape';
 
 // #458: the web's answer types against the Go answers, as server/tools/apitypes generates them from the route table.
 // A Go struct change regenerates apiTypes.ts, and the type check (make lint-web) fails here, and at every api() call
@@ -30,7 +30,11 @@ type Fits = [
 	Holds<AnswerFits<{ a?: string; c?: number }, { a: string }>>,
 	Holds<AnswerFits<{ a: string | null }, { a: string }>>,
 	Holds<AnswerFits<{ a: Record<string, unknown> }, { a: unknown }>>,
-	Holds<AnswerFits<{ p: number }, { p: number } | { q: string }>>,
+	Holds<AnswerFits<{ p?: number; q?: string }, { p: number } | { q: string }>>,
+	Holds<Not<AnswerFits<{ p: number }, { p: number } | { q: string }>>>,
+	Holds<AnswerFitsOne<{ p: number }, { p: number } | { q: string }>>,
+	Holds<Not<AnswerFits<{ a: string }, { a: string } | void>>>,
+	Holds<AnswerFits<{ a: string } | void, { a: string } | void>>,
 	Holds<AnswerFits<void, { a: string }>>,
 	Holds<AnswerFits<unknown, { a: string }>>,
 	Holds<Not<AnswerFits<{ a: string; c: number }, { a: string }>>>,
@@ -59,6 +63,10 @@ describe('generated API types', () => {
 
 	it('AnswerFits takes what a call may read the answer as (checked by the type check)', () => {
 		const checks: Fits = [
+			true,
+			true,
+			true,
+			true,
 			true,
 			true,
 			true,

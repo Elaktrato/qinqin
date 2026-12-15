@@ -232,7 +232,9 @@ export interface PushDevice {
 
 /** listDevices: the account's subscribed devices (never their endpoints), this one marked. */
 export async function listDevices(deps: PushDeps): Promise<PushDevice[]> {
-	const answer = await deps.api<{ subscriptions?: unknown }>('/api/push/subscriptions');
+	const answer = await deps.api<{ subscriptions?: unknown }, 'GET /api/push/subscriptions'>(
+		'/api/push/subscriptions'
+	);
 	const mine = storedId(deps.env, deps.user);
 	const list = Array.isArray(answer?.subscriptions) ? (answer.subscriptions as unknown[]) : [];
 	return list.flatMap((raw) => {

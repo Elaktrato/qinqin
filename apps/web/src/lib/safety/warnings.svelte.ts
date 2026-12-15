@@ -31,7 +31,9 @@ export class Warnings {
 
 	async load(): Promise<void> {
 		try {
-			const out = await this.#deps.api<{ warnings: Warning[] }>('/api/safety/warnings');
+			const out = await this.#deps.api<{ warnings: Warning[] }, 'GET /api/safety/warnings'>(
+				'/api/safety/warnings'
+			);
 			if (!this.#deps.alive()) return;
 			this.#list = Array.isArray(out?.warnings) ? out.warnings : [];
 		} catch {

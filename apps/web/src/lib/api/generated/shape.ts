@@ -27,10 +27,12 @@ export type Holds<T extends true> = T;
 /** true when the hand type H has the shape of the generated type G. */
 export type SameShape<H, G> = Same<Shape<H>, Shape<G>>;
 
-/** Shape<T> with every unknown (a json.RawMessage or an interface on the Go side) read as any: it fits any type. */
+/**
+ * Shape<T> with every unknown (a json.RawMessage or an interface on the Go side) read as never: an untyped Go value
+ * fits whatever the web reads it as.
+ */
 export type LooseShape<T> = unknown extends T
-	? // eslint-disable-next-line @typescript-eslint/no-explicit-any -- an untyped Go value fits whatever the web reads it as
-		any
+	? never
 	: T extends readonly (infer U)[]
 		? LooseShape<U>[]
 		: T extends string
@@ -44,28 +46,30 @@ export type LooseShape<T> = unknown extends T
 						: T;
 
 /**
- * true when a call may read the generated answer G as T: the answer Go sends is a T, literals widened (#458).
+ * true when a call may read the generated answer G as T: every answer Go can send is a T, literals widened (#458).
  * T may leave members out, make them optional or nullable, or be void (the call reads no answer) or unknown (it
  * decodes the answer itself); it may not need a member Go does not always send, nor a non-null value Go can send
- * as null.
+ * as null. When G is a union, T reads every alternative (a 204 among them only if T allows void).
  */
 export type AnswerFits<T, G> = unknown extends T
 	? true
 	: [T] extends [void]
 		? true
-		: null extends G
-			? null extends T
-				? FitsSome<T, NonNullable<G>>
-				: false
-			: FitsSome<T, G>;
-
-type FitsSome<T, G> = true extends FitsOne<T, G> ? true : false;
+		: [LooseShape<G>] extends [Shape<T>]
+			? true
+			: false;
 
 /**
- * true for each alternative of G that T reads. A route whose Go answer is a union answers one alternative per kind
- * of request (a preview or an import), and a call reads the one its request asks for.
+ * AnswerFits for a route whose answer is one of several by what the request asks (a preview or an import): T reads
+ * at least one alternative, the one the call's request asks for.
  */
-type FitsOne<T, G> = G extends unknown ? ([LooseShape<G>] extends [Shape<T>] ? true : false) : never;
+export type AnswerFitsOne<T, G> = unknown extends T
+	? true
+	: [T] extends [void]
+		? true
+		: true extends (G extends unknown ? ([LooseShape<G>] extends [Shape<T>] ? true : false) : never)
+			? true
+			: false;
 
 /** The required members of T. */
 type RequiredKeys<T> = { [K in keyof T]-?: object extends Pick<T, K> ? never : K }[keyof T];

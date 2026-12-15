@@ -6,7 +6,12 @@
 			"id": "bopomofo",
 			"language": "zh",
 			"voice": "zh-TW",
-			"groups": ["initial", "medial", "final", "tone"],
+			"groups": [
+				"initial",
+				"medial",
+				"final",
+				"tone"
+			],
 			"items": [
 				{
 					"glyph": "ㄅ",
@@ -187,7 +192,10 @@
 					"group": "medial",
 					"sound": "迂",
 					"key": "M",
-					"alt": ["v", "yu"],
+					"alt": [
+						"v",
+						"yu"
+					],
 					"note": "Pinyin writes it yu at the start of a syllable and u after j, q and x: ㄐㄩ is ju."
 				},
 				{
@@ -218,7 +226,9 @@
 					"group": "final",
 					"sound": "欸",
 					"key": ",",
-					"alt": ["e"],
+					"alt": [
+						"e"
+					],
 					"note": "Mostly after ㄧ or ㄩ: ㄧㄝ is ye, ㄩㄝ is yue."
 				},
 				{

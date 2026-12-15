@@ -29,11 +29,12 @@ type litShape struct {
 
 type litField struct {
 	name     string
-	optional bool     // set on the map after the literal, maybe not on every path
-	val      shape    // the value's shape
-	alts     []shape  // and its other settings' shapes
-	expr     ast.Expr // the value expression, before it is read
-	spread   ast.Expr // or a map whose members are all copied in
+	optional bool       // set on the map after the literal, maybe not on every path
+	val      shape      // the value's shape
+	alts     []shape    // and its other settings' shapes
+	expr     ast.Expr   // the value expression, before it is read
+	spread   ast.Expr   // or a map whose members are all copied in
+	typ      types.Type // or the value's type (one result of a call set on the map)
 }
 
 // unionShape is one of several shapes.
@@ -429,6 +430,9 @@ func (g *tsGen) fields(st *types.Struct, indent string) (string, error) {
 		var e string
 		if f.asString && isScalar(ft) {
 			e = "string"
+			if _, ptr := ft.(*types.Pointer); ptr {
+				e = "string | null" // a nil pointer is null, ",string" or not
+			}
 		} else {
 			var err error
 			if e, err = g.expr(ft, indent); err != nil {

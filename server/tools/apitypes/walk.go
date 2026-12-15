@@ -27,7 +27,7 @@ const maxDepth = 6
 type routeInfo struct {
 	pattern string
 	answers []shape // 2xx JSON answers, one per distinct shape
-	noBody  bool    // a 2xx answer without a body (204, or a bare 200)
+	noBody  bool    // a 204: an answer without a body
 	bodies  []shape // request bodies the handler decodes
 	other   bool    // a 2xx answer the walk can't type (bytes, a stream, a file)
 }
@@ -115,6 +115,7 @@ func loadRoutes(dir, apiPkg string) ([]routeInfo, *loaded, error) {
 		}
 		w.collectLocals(f)
 	}
+	w.propagateKeys(p.Syntax)
 	var out []routeInfo
 	seen := map[string]bool{}
 	for _, f := range p.Syntax {
@@ -212,133 +213,6 @@ func findImport(p *types.Package, path string) *types.Package {
 		}
 	}
 	return nil
-}
-
-// collectLocals records the map variables a function makes from a literal,
-// and the constant keys it sets on them afterwards (`out["k"] = v`).
-func (w *walker) collectLocals(f *ast.File) {
-	ast.Inspect(f, func(n ast.Node) bool {
-		switch s := n.(type) {
-		case *ast.RangeStmt:
-			w.collectSpread(s)
-		case *ast.AssignStmt:
-			for _, l := range s.Lhs {
-				if id, ok := l.(*ast.Ident); ok {
-					if v, ok := w.objectOf(id).(*types.Var); ok {
-						w.assigns[v]++
-					}
-				}
-			}
-			if c, ok := ast.Unparen(s.Rhs[0]).(*ast.CallExpr); ok && len(s.Rhs) == 1 && len(c.Args) == 1 && calleeName(c.Fun) == "Marshal" && w.isPkgFunc(c.Fun, "encoding/json") {
-				if id, ok := s.Lhs[0].(*ast.Ident); ok {
-					if v, ok := w.objectOf(id).(*types.Var); ok {
-						w.marshals[v] = append(w.marshals[v], c.Args[0])
-					}
-				}
-			}
-			if c, ok := ast.Unparen(s.Rhs[0]).(*ast.CallExpr); ok && len(s.Rhs) == 1 {
-				if id, ok := s.Lhs[0].(*ast.Ident); ok {
-					if v, ok := w.objectOf(id).(*types.Var); ok && (isMap(v.Type()) || isInterface(v.Type())) {
-						w.calls[v] = append(w.calls[v], c)
-					}
-				}
-			}
-			if len(s.Lhs) != len(s.Rhs) {
-				return true
-			}
-			for i, lhs := range s.Lhs {
-				switch l := lhs.(type) {
-				case *ast.Ident:
-					if v, ok := w.objectOf(l).(*types.Var); ok && isInterface(v.Type()) && !v.IsField() {
-						w.ifaces[v] = append(w.ifaces[v], s.Rhs[i])
-					}
-					if cl, ok := ast.Unparen(s.Rhs[i]).(*ast.CompositeLit); ok && isMap(w.info.TypeOf(cl)) {
-						if v, ok := w.objectOf(l).(*types.Var); ok {
-							w.locals[v] = cl
-						}
-					}
-				case *ast.IndexExpr:
-					id, ok := l.X.(*ast.Ident)
-					if !ok {
-						continue
-					}
-					v, ok := w.objectOf(id).(*types.Var)
-					if !ok {
-						continue
-					}
-					kv := w.info.Types[l.Index].Value
-					if w.spreads[s] {
-						continue // collectSpread recorded it
-					}
-					if kv == nil || kv.Kind() != constant.String {
-						w.extra[v] = append(w.extra[v], litField{name: "", val: nil}) // a key the walk can't read
-						continue
-					}
-					w.extra[v] = append(w.extra[v], litField{name: constant.StringVal(kv), optional: true, expr: s.Rhs[i]})
-				}
-			}
-		case *ast.ValueSpec:
-			for i, name := range s.Names {
-				if v, ok := w.info.Defs[name].(*types.Var); ok && isInterface(v.Type()) {
-					if i < len(s.Values) {
-						w.ifaces[v] = append(w.ifaces[v], s.Values[i])
-					} else {
-						w.ifaces[v] = append(w.ifaces[v], nil) // the zero value: null
-					}
-				}
-				if i < len(s.Values) {
-					if cl, ok := ast.Unparen(s.Values[i]).(*ast.CompositeLit); ok && isMap(w.info.TypeOf(cl)) {
-						if v, ok := w.info.Defs[name].(*types.Var); ok {
-							w.locals[v] = cl
-						}
-					}
-				}
-			}
-		}
-		return true
-	})
-}
-
-// collectSpread records `for k, v := range src { m[k] = v }`: m gets src's
-// members.
-func (w *walker) collectSpread(r *ast.RangeStmt) {
-	k, ok1 := r.Key.(*ast.Ident)
-	v, ok2 := r.Value.(*ast.Ident)
-	if !ok1 || !ok2 || r.Body == nil {
-		return
-	}
-	for _, st := range r.Body.List {
-		a, ok := st.(*ast.AssignStmt)
-		if !ok || len(a.Lhs) != 1 || len(a.Rhs) != 1 {
-			continue
-		}
-		ix, ok := a.Lhs[0].(*ast.IndexExpr)
-		if !ok {
-			continue
-		}
-		m, ok := ix.X.(*ast.Ident)
-		ki, ok2 := ix.Index.(*ast.Ident)
-		vi, ok3 := a.Rhs[0].(*ast.Ident)
-		if !ok || !ok2 || !ok3 || w.objectOf(ki) != w.objectOf(k) || w.objectOf(vi) != w.objectOf(v) {
-			continue
-		}
-		if mv, ok := w.objectOf(m).(*types.Var); ok {
-			w.spreads[a] = true
-			w.extra[mv] = append(w.extra[mv], litField{spread: r.X})
-		}
-	}
-}
-
-func (w *walker) objectOf(id *ast.Ident) types.Object {
-	if o := w.info.Defs[id]; o != nil {
-		return o
-	}
-	return w.info.Uses[id]
-}
-
-func isMap(t types.Type) bool {
-	_, ok := types.Unalias(t).Underlying().(*types.Map)
-	return ok
 }
 
 // walkRoute resolves a row's handler and walks it.
@@ -482,7 +356,7 @@ func (w *walker) walkCall(ri *routeInfo, c *ast.CallExpr, e *env, depth int) {
 	// The ResponseWriter handed to another package (fmt.Fprintf, io.Copy,
 	// http.ServeContent, http.Redirect, a gzip writer): a body the walk
 	// can't type. A few calls only touch the headers or the request.
-	if w.passesWriter(c) && !w.isAPICallee(c.Fun) {
+	if w.passesWriter(c) && !w.isAPICallee(c.Fun) && !w.isFuncValue(c.Fun) {
 		if !writerOnlyReads[w.qualName(c.Fun)] {
 			ri.other = true
 		}
@@ -579,6 +453,17 @@ func (w *walker) qualName(f ast.Expr) string {
 	return fn.Pkg().Path() + "." + fn.Name()
 }
 
+// isFuncValue: the callee is a variable or parameter holding a function (a
+// wrapper's next handler), which the walk follows from the route row instead.
+func (w *walker) isFuncValue(f ast.Expr) bool {
+	id, ok := ast.Unparen(f).(*ast.Ident)
+	if !ok {
+		return false
+	}
+	_, ok = w.info.Uses[id].(*types.Var)
+	return ok
+}
+
 // isAPICallee: the callee is declared in the api package (a function, a
 // method, or a function literal there).
 func (w *walker) isAPICallee(f ast.Expr) bool {
@@ -653,259 +538,3 @@ func (w *walker) status(x ast.Expr, e *env) (int64, bool) {
 }
 
 func is2xx(s int64) bool { return s >= 200 && s < 300 }
-
-// pointee is the shape of what &v decodes into.
-func (w *walker) pointee(x ast.Expr, e *env) shape {
-	x = ast.Unparen(x)
-	if u, ok := x.(*ast.UnaryExpr); ok && u.Op == token.AND {
-		return w.shapeOf(u.X, e)
-	}
-	if id, ok := x.(*ast.Ident); ok {
-		if v, ok := w.info.Uses[id].(*types.Var); ok {
-			if arg, pe, ok := e.lookup(v); ok {
-				return w.pointee(arg, pe)
-			}
-		}
-	}
-	t := w.info.TypeOf(x)
-	if p, ok := types.Unalias(t).(*types.Pointer); ok {
-		return typeShape{p.Elem()}
-	}
-	return typeShape{t}
-}
-
-// marshalled is the shapes of the values json.Marshal made the bytes b
-// from, when b is a variable set only from json.Marshal; nil otherwise.
-func (w *walker) marshalled(b ast.Expr, e *env) []shape {
-	b, e = w.resolve(b, e)
-	id, ok := ast.Unparen(b).(*ast.Ident)
-	if !ok {
-		return nil
-	}
-	v, ok := w.info.Uses[id].(*types.Var)
-	if !ok || len(w.marshals[v]) == 0 || len(w.marshals[v]) != w.assigns[v] {
-		return nil
-	}
-	var out []shape
-	for _, x := range w.marshals[v] {
-		out = append(out, w.shapeOf(x, e))
-	}
-	return out
-}
-
-// resolve follows a helper's parameter to the caller's argument.
-func (w *walker) resolve(x ast.Expr, e *env) (ast.Expr, *env) {
-	for {
-		id, ok := ast.Unparen(x).(*ast.Ident)
-		if !ok {
-			return x, e
-		}
-		v, ok := w.info.Uses[id].(*types.Var)
-		if !ok {
-			return x, e
-		}
-		arg, pe, ok := e.lookup(v)
-		if !ok {
-			return x, e
-		}
-		x, e = arg, pe
-	}
-}
-
-// shapeOf is the shape an expression encodes as: a map literal with
-// constant keys becomes an object with those members; a local map made
-// from one, or an interface variable, the members or values set on it; a
-// same-package call answering a map or an interface, what it returns.
-func (w *walker) shapeOf(x ast.Expr, e *env) shape {
-	x, e = w.resolve(x, e)
-	x = ast.Unparen(x)
-	t := w.info.TypeOf(x)
-	switch v := x.(type) {
-	case *ast.CompositeLit:
-		if isMap(t) {
-			if s := w.litShape(v, nil, e); s != nil {
-				return s
-			}
-		}
-	case *ast.Ident:
-		if obj, ok := w.info.Uses[v].(*types.Var); ok {
-			if cl, ok := w.locals[obj]; ok {
-				if s := w.litShape(cl, w.extra[obj], e); s != nil {
-					return s
-				}
-			}
-			if cs := w.calls[obj]; len(cs) > 0 && len(w.ifaces[obj]) == len(cs) || len(cs) > 0 && w.locals[obj] == nil && len(w.ifaces[obj]) == 0 {
-				// The variable only ever holds what these calls return.
-				var alts []shape
-				for _, c := range cs {
-					s := w.returnShape(c, e)
-					if s == nil {
-						return typeShape{t}
-					}
-					alts = append(alts, s)
-				}
-				return &unionShape{alts}
-			}
-			if vals, ok := w.ifaces[obj]; ok && isInterface(t) && !w.visitingVar[obj] {
-				w.visitingVar[obj] = true
-				defer delete(w.visitingVar, obj)
-				var alts []shape
-				for _, val := range vals {
-					if val == nil {
-						alts = append(alts, typeShape{types.Typ[types.UntypedNil]})
-						continue
-					}
-					alts = append(alts, w.shapeOf(val, e))
-				}
-				return &unionShape{alts}
-			}
-		}
-	case *ast.CallExpr:
-		if isMap(t) || isInterface(t) {
-			if s := w.returnShape(v, e); s != nil {
-				return s
-			}
-		}
-	}
-	return typeShape{t}
-}
-
-// returnShape is the union of what a same-package function returns first,
-// its nil (error) returns left out; nil when it is not one.
-func (w *walker) returnShape(c *ast.CallExpr, e *env) shape {
-	fd := w.funcDecl(c.Fun)
-	if fd == nil || fd.Body == nil || w.visited[fd.Body] {
-		return nil
-	}
-	w.visited[fd.Body] = true
-	defer delete(w.visited, fd.Body)
-	ce := w.bind(fd.Type.Params, c, e)
-	var alts []shape
-	ast.Inspect(fd.Body, func(n ast.Node) bool {
-		switch r := n.(type) {
-		case *ast.FuncLit:
-			return false
-		case *ast.ReturnStmt:
-			if len(r.Results) > 0 && !isNil(w.info, r.Results[0]) {
-				alts = append(alts, w.shapeOf(r.Results[0], ce))
-			}
-		}
-		return true
-	})
-	if len(alts) == 0 {
-		return nil
-	}
-	return &unionShape{alts}
-}
-
-func isInterface(t types.Type) bool {
-	_, ok := types.Unalias(t).Underlying().(*types.Interface)
-	return ok && t != nil
-}
-
-// litShape is a map literal's object shape, nil when a key is not a constant.
-func (w *walker) litShape(cl *ast.CompositeLit, extra []litField, e *env) shape {
-	var fields []litField
-	for _, el := range cl.Elts {
-		kv, ok := el.(*ast.KeyValueExpr)
-		if !ok {
-			return nil
-		}
-		k := w.info.Types[kv.Key].Value
-		if k == nil || k.Kind() != constant.String {
-			return nil
-		}
-		fields = append(fields, litField{name: constant.StringVal(k), val: w.shapeOf(kv.Value, e)})
-	}
-	for _, f := range extra {
-		if f.spread != nil {
-			if sx, _ := w.resolve(f.spread, e); isNil(w.info, sx) {
-				continue
-			}
-			src := objectFields(w.shapeOf(f.spread, e))
-			if src == nil {
-				return nil
-			}
-			fields = append(fields, src...)
-			continue
-		}
-		if f.expr == nil {
-			return nil
-		}
-		f.val = w.shapeOf(f.expr, e)
-		fields = append(fields, f)
-	}
-	return &litShape{fields: mergeFields(fields), mapType: w.info.TypeOf(cl)}
-}
-
-// mergeFields joins fields of the same name (a key set in two branches):
-// required when any setting is, the value a union of the settings'.
-func mergeFields(in []litField) []litField {
-	var out []litField
-	idx := map[string]int{}
-	for _, f := range in {
-		if i, ok := idx[f.name]; ok {
-			out[i].optional = out[i].optional && f.optional
-			out[i].alts = append(out[i].alts, f.val)
-			continue
-		}
-		idx[f.name] = len(out)
-		f.alts = nil
-		out = append(out, f)
-	}
-	return out
-}
-
-// addAnswer and addBody record a shape; the emitter drops the ones that
-// come out the same.
-// objectFields is the members of an object shape, or of a union of them
-// (a member not in every one optional); nil when it is not one.
-func objectFields(s shape) []litField {
-	switch v := s.(type) {
-	case *litShape:
-		return v.fields
-	case *unionShape:
-		var all [][]litField
-		for _, a := range v.alts {
-			f := objectFields(a)
-			if f == nil {
-				return nil
-			}
-			all = append(all, f)
-		}
-		count := map[string]int{}
-		var out []litField
-		for _, fs := range all {
-			for _, f := range fs {
-				count[f.name]++
-				out = append(out, f)
-			}
-		}
-		for i := range out {
-			if count[out[i].name] < len(all) {
-				out[i].optional = true
-			}
-		}
-		return mergeFields(out)
-	}
-	return nil
-}
-
-func isNil(info *types.Info, x ast.Expr) bool {
-	tv, ok := info.Types[x]
-	return ok && tv.IsNil()
-}
-
-// A pointer written as a whole answer counts as the value it points to: a
-// handler answers what it found, and a nil answer would be a bug, not a
-// shape the clients should handle.
-func (ri *routeInfo) addAnswer(s shape) {
-	if ts, ok := s.(typeShape); ok {
-		if p, ok := types.Unalias(ts.t).(*types.Pointer); ok {
-			s = typeShape{p.Elem()}
-		}
-	}
-	ri.answers = append(ri.answers, s)
-}
-
-func (ri *routeInfo) addBody(s shape) { ri.bodies = append(ri.bodies, s) }

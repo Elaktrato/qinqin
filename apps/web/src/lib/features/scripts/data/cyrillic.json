@@ -5,7 +5,11 @@
 		{
 			"id": "cyrillic",
 			"language": "ru",
-			"groups": ["vowel", "consonant", "signs"],
+			"groups": [
+				"vowel",
+				"consonant",
+				"signs"
+			],
 			"items": [
 				{
 					"glyph": "А",

@@ -5,7 +5,7 @@
 // the cookie. TOKEN_KEY is where earlier versions kept the bearer token: a token found there is used as a bearer
 // until it moves to the cookie (POST /api/auth/session/cookie, Auth.loadMe).
 import type { ApiAnswers } from './generated/apiTypes';
-import type { AnswerFits, Differences } from './generated/shape';
+import type { AnswerFits, AnswerFitsOne, Differences } from './generated/shape';
 
 export const SESSION_KEY = 'qinqin.sessionKey';
 export const TOKEN_KEY = 'qinqin.token';
@@ -293,11 +293,18 @@ export function isMaintenanceResponse(status: number, code: string | undefined):
 export type ApiRoute = keyof ApiAnswers;
 
 /**
+ * The routes whose answer is one of several by what the request asks: the text import answers a preview, the book or
+ * the lines (`preview`, `lines` in the form); the Anki routes share one handler. A call names the route and reads the
+ * alternative its request asks for (AnswerFitsOne); every other route's call reads every alternative.
+ */
+export type AnswerByRequest = 'POST /api/library/import' | 'POST /api/import/anki' | 'POST /api/import/anki/preview';
+
+/**
  * The path argument of api(): a string, and when the call names its route, only while the answer type has the
  * shape of the Go answer (generated/apiTypes.ts). A mismatch names the members that differ in the type error.
  */
 export type ApiPath<T, R extends ApiRoute | undefined> = R extends ApiRoute
-	? AnswerFits<T, ApiAnswers[R]> extends true
+	? (R extends AnswerByRequest ? AnswerFitsOne<T, ApiAnswers[R]> : AnswerFits<T, ApiAnswers[R]>) extends true
 		? string
 		: { 'the answer type differs from the Go answer': Differences<T, ApiAnswers[R]> }
 	: string;

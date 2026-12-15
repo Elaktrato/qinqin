@@ -135,11 +135,14 @@ export function blankComments(src: string): string {
 	return out;
 }
 
-/** The api<...>(...) calls of one file (comments and the declaration of api itself left out). */
+/**
+ * The api<...>(...) calls of one file, `deps.api<...>(...)` included (comments and the declaration of api itself
+ * left out).
+ */
 export function apiCalls(file: string, text: string): ApiCall[] {
 	const out: ApiCall[] = [];
 	const src = blankComments(text);
-	const re = /(?<![\w.$])api</g;
+	const re = /(?<![\w$])api</g;
 	for (let m = re.exec(src); m; m = re.exec(src)) {
 		if (/function\s*$/.test(src.slice(Math.max(0, m.index - 12), m.index))) continue;
 		const lt = m.index + 3;
@@ -182,6 +185,7 @@ export function patternKey(route: string): string {
  */
 export function matchingRoutes(routes: string[], method: string, path: string): string[] {
 	const want = new Set([patternKey(`${method} ${path}`)]);
-	if (path.endsWith('{}')) want.add(patternKey(`${method} ${path.slice(0, -2)}`));
+	// `/api/x${qs}` ends in the query; `/api/x/${id}` in a path segment.
+	if (path.endsWith('{}') && !path.endsWith('/{}')) want.add(patternKey(`${method} ${path.slice(0, -2)}`));
 	return routes.filter((r) => want.has(patternKey(r)));
 }
