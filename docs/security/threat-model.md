@@ -15,7 +15,12 @@ that loads the server's own web app), the browser add-on (`apps/extension`) and 
 Authentication is a bearer token (`Authorization: Bearer`) for scripts, the add-on and API clients. Since #377 the web
 app's session is split: an `HttpOnly`, `SameSite=Strict` cookie holds one half of the token and the page keeps the
 other half, the session key, in `localStorage` (`qinqin.sessionKey`, `apps/web/src/lib/api/client.ts`); a token an
-earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/contracts/auth/session-cookie.json`).
+earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/contracts/auth/session-cookie.json`). Two
+optional native helpers run as child processes of the server, never inside it: Tesseract for text recognition
+(`server/internal/journal/ocr.go`) and the natural voice's speech engine (`speech-engine/`, record
+[0012](../architecture/0012-server-speech-engine.md)). PDFs and videos are opened in the browser and never uploaded; a
+photo or a scanned page sent for a lookup is kept only for the request (`server/internal/recognize`; a temporary file
+while Tesseract reads it, `server/internal/journal/ocr.go`).
 
 ## Assets
 
@@ -27,7 +32,10 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
 | Study data | Workspaces, cards, review events, notes, own sentences, stats, the search index of own texts | Private by default; personal exports and restores move all of it (a restore applies the group permissions the routes apply, #330 review authz-1) |
 | Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
 | AI keys and provider credentials | `ai_keys.ciphertext` (sealed, bound to user, provider and a custom endpoint's address); admin-registered custom endpoints | Cost and access at a third party in the user's name; a custom endpoint is an outbound target an admin chooses |
+| Release signing | The Android release keystore, on the owner's machine only (GitHub holds no signing secret); the image is signed keyless by the release workflow | A stolen keystore signs an APK that updates every installed shell |
 | Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential and the VAPID private key (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host |
+| Device-side data | The Android shell's saved server and widget counts (`SharedPreferences`, private to the app), its WebView's session cookie and session key; the add-on's settings, its access token among them (`storage.local`, which web pages cannot read; never sent to the content script) | A token on a device is the account until revoked |
+| Server-made content | The natural voice's clip cache (keys are an HMAC under `QINQIN_SECRET`), AI voice clips per user (`server/internal/aispeech`), client error reports (scrubbed, at most 2 KB, `server/internal/clienterror`), announcements | Clips and reports must not leak who asked for what; announcements reach every user's screen |
 | Backups | Server archives (database with hashes and sealed values, avatars, books, packs, audio), `qinqin backup` output, off-site `.age` archives and their wrapped key, personal exports, `backups/pre-restore/` | A server archive plus `QINQIN_SECRET` is everything |
 | The server host | The container (the image runs as root inside it), the data volume, the network position (LAN, cloud metadata), CPU, memory and disk | SSRF, resource exhaustion and code execution all end here |
 
@@ -41,6 +49,8 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
 | Server administrator | Admin routes: users, settings, packs and dictionaries, AI endpoints, SMTP, OIDC, off-site backup, updates, maintenance, the audit log | Trusted with the server, not with users' plain-text secrets (sealed) or the host (no Docker socket); a stolen admin session is the attacker this protects against |
 | A malicious file | A pack, a Yomitan dictionary, an epub, a text or subtitle file, a fetched web page, an image, an SVG picture in an images pack, a theme, a personal backup | Code execution, a zip bomb, path traversal, stored XSS (the v0.8.0 finding came through an images pack), memory or CPU exhaustion |
 | A malicious author of shared content | Writes a shared journal entry, comment, correction, shared note, book, deck, challenge, display name or avatar | Script in other readers' browsers, harassment past a block, reaching people the contact rule keeps away |
+| A malicious web page | Runs beside the browser add-on's content script on any page the learner visits | Drive the add-on to send text with the learner's token, read what it shows |
+| Another app on the phone | Sends intents to the shell's exported components (share, text selection, the launcher, widget updates) | Change the saved server, push content into the shell, read the widget's data |
 | A compromised dependency or image | Go modules, npm packages (web, add-on, Android shell), the Gradle wrapper, base images, GitHub Actions | Code in the build, the image or the browser |
 | A network attacker | Sees or alters traffic between client and proxy, or between the server and an outbound target | Tokens in transit, a downgrade to HTTP, a forged answer from a provider |
 | A malicious identity provider | An OIDC service an admin configured, or one that was compromised | Account takeover through a crafted ID token or an email claim matching another account, SSRF through discovery |
@@ -49,18 +59,26 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
 ## Trust boundaries
 
 1. **Browser ↔ server.** Everything under `/api/` is untrusted input, and every answer is rendered by a browser that
-   holds a bearer token in `localStorage`. XSS therefore equals session theft, which is why the CSP and Trusted Types
-   (#326) matter more here than in a cookie app. CORS is closed except for the add-on's origins
-   (`server/internal/api/cors.go`, `QINQIN_EXTENSION_ORIGINS`).
+   holds the session. Since #377 a script on the origin can read only the session key, not the cookie half, so XSS no
+   longer hands over a token to take away; it still acts as the user for as long as the page is open (and, in the
+   Android shell, reaches the native bridge), which is why the CSP and Trusted Types (#326) stay the main control. The
+   cookie counts only together with its key in the `X-Qinqin-Csrf` header, without `Authorization`, and never on a
+   request the browser marks same-site or cross-site (`server/internal/api/sessioncookie.go`).
+   CORS is closed except for the add-on's origins (`server/internal/api/cors.go`, `QINQIN_EXTENSION_ORIGINS`).
 2. **Android WebView shell bridge.** The shell loads the server's origin and exposes Capacitor plugins (`ShellPlugin`,
    `FilesPlugin`, `SharePlugin`, `SpeechPlugin`, `NotificationsPlugin` in
    `apps/android/android/app/src/main/java/qinqin/shell/`) to that origin and the bundled first-run page only; other
    hosts open in the system browser; `setServer` and `retry` work only from the first-run page
-   (`docs/architecture/0010-android-shell-and-native-bridge.md`). An XSS on the server's origin reaches the rest.
+   (`docs/architecture/0010-android-shell-and-native-bridge.md`). An XSS on the server's origin reaches the rest. Other
+   apps on the phone reach the shell only through its exported entry points (`AndroidManifest.xml`: the launcher, text
+   shared to it, the text-selection lookup and the home-screen widget provider); the widget keeps only
+   numbers, a workspace name and two instants (`WidgetStore.java`). On Android 17 a server on the home network needs
+   the local network permission (`LocalNetwork.java`, #459).
 3. **Server ↔ outbound.** AI providers and custom endpoints, web push services, the mail server, OIDC discovery, keys
    and token endpoints, S3/WebDAV off-site targets, the reader's URL import and the Aozora/Gutenberg sources, the
    update provider (Portainer webhook, Watchtower, the host agent's directory) and the release check against
-   `api.github.com`. There are no user-configurable webhooks.
+   `api.github.com`, and the speech packs an administrator asks the server to download (`server/internal/fetchpack`,
+   every file pinned by URL, size and SHA-256). There are no user-configurable webhooks.
 4. **Uploads and parsers.** Every byte of a file, an archive member or a fetched page until it has passed the intake
    and its parser.
 5. **Admin-only surfaces.** `admin` routes; the CLI inside the container (`qinqin secret`, `recover`, `adduser`,
@@ -70,6 +88,18 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
 7. **The service worker cache.** API answers cached in the browser, partitioned per credential; offline data on a
    shared device.
 8. **Server ↔ host.** The container, its data volume and its environment; the Docker socket is never mounted.
+9. **Server ↔ native helpers.** Tesseract and the speech engine are native code that reads input a user chose: a photo
+   the server has already decoded and re-encoded as JPEG (`server/internal/journal/image.go`), and text of at most 200
+   code points. Each runs as its own process with a timeout and a concurrency limit and a minimal environment; the
+   speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Both run as the
+   server's user, with its file system and network.
+10. **Server ↔ AI providers as content.** A provider's answer is untrusted data, and the text that goes into a prompt
+   (the learner's own writing, a fetched page, a book) can steer it (prompt injection). The model has no tools and no
+   actions: every text answer is decoded into a fixed shape (the provider's structured output, or the strict decoder
+   of `server/internal/ai/jsonreply.go` for the OpenAI-compatible and Gemini adapters) and shown as text; AI voice
+   answers are audio clips stored per user (`server/internal/aispeech`).
+11. **Build and release.** Dependencies, base images and GitHub Actions enter the build; CI publishes the image to
+   `ghcr.io/elaktrato/qinqin`.
 
 ## Existing controls
 
@@ -89,12 +119,199 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
 | Backups | The server backup download behind the password and second step, through a single-use ticket; personal exports hold no secrets (tested); off-site archives encrypted with age to a key only the admin's passphrase opens | `server/internal/backup`, `server/internal/offsite`, `server/internal/api/handlers_backup.go`, `handlers_admin_offsite.go` |
 | Social safety (#329) | Two-way silent blocks; `safety.CanInteract` before any person reaches another; the contact rule; reports and moderation; per-feature budgets | `server/internal/safety`, `server/internal/api/safety_social.go`, `handlers_safety.go`, `docs/contracts/safety/` |
 | Quotas (#317) | Per-user storage quotas by category, refused before writing, a personal restore's books included (#330 review uploads-2); orphan sweeps | `server/internal/storage`, `server/internal/api/handlers_storage_quotas.go`, `docs/contracts/storage/` |
-| Outbound request guard | `netguard`: link-local, metadata, unspecified and multicast never; loopback and private only with the feature's `QINQIN_*_ALLOW_PRIVATE`; the dialled address checked after DNS; redirects checked or not followed; no environment proxy where it would bypass the check; push always on the strict policy | `server/internal/netguard`, `server/internal/ai/netguard.go`, `server/internal/library/textimport/fetch.go`, `server/internal/library/sources`, `server/internal/webpush/send.go`, `server/internal/offsite/target.go`, `server/internal/update/trigger.go`, `server/cmd/qinqin/*_env.go` |
+| Outbound request guard | `netguard`: link-local, metadata, unspecified and multicast never; loopback and private only with the feature's `QINQIN_*_ALLOW_PRIVATE`; the dialled address checked after DNS; redirects checked or not followed; no environment proxy where it would bypass the check; push always on the strict policy | `server/internal/netguard`, `server/internal/ai/netguard.go`, `server/internal/library/textimport/fetch.go`, `server/internal/library/sources`, `server/internal/webpush/send.go`, `server/internal/offsite/target.go`, `server/internal/update/trigger.go`, `server/internal/mail/send.go`, `server/internal/api/oidc_client.go`, `server/internal/fetchpack`, `server/cmd/qinqin/*_env.go` |
 | Client addresses | `X-Forwarded-For` believed only from trusted proxies (`QINQIN_TRUSTED_PROXIES`; the compose file trusts none by default, because Docker's userland proxy makes outside clients look private), walked from the right; addresses only as hashed in-memory limiter keys | `server/internal/api/client_ip.go` |
 | Metrics | A separate listener, off by default, a token required off loopback, no labels a request can choose freely | `server/internal/metrics`, `server/internal/config/config.go` (the checks), `server/cmd/qinqin/metrics_env.go` |
 | Update path | The container never gets the Docker socket; the host agent treats the shared directory as hostile (no symlink is followed, the request is moved into a root-only directory first); provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
 | Maintenance | A read-only mode that still lets sign-out, revocation, blocks and moderation through | `server/internal/maintenance`, `docs/contracts/maintenance/` |
-| Service worker | The API cache partitioned by SHA-256 of the `Authorization` value; other partitions deleted at sign-in, all at sign-out, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
+| Service worker | The API cache partitioned by SHA-256 of the request's credential (the `Authorization` value or the session key); other partitions deleted at sign-in, all at sign-out after marking them so the worker refills none, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
+
+## Threats by boundary
+
+The threats each boundary has to stop, by STRIDE (**S**poofing, **T**ampering, **R**epudiation, **I**nformation
+disclosure, **D**enial of service, **E**levation of privilege), the control that stops each one, and what is left.
+"Left" is what remains: a risk the project accepts ([Accepted risks](#accepted-risks)), planned hardening with its
+issue, ground a review focus area covers, something [out of scope](#out-of-scope), or none. A threat that has no
+control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECURITY.md)), never added here.
+
+### 1. Browser ↔ server
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| S | Guessing or replaying a password, a second-step code or a reset link | argon2id, layered sign-in throttles, per-user code budgets, TOTP replay refusal, single-use hashed links | A reused password on an account without a second step (accepted) |
+| S | Cross-site request forgery with the session cookie | `SameSite=Strict`; the cookie counts only with its key in `X-Qinqin-Csrf`, never with `Authorization` or on a request marked same-site or cross-site | none |
+| S | A stolen personal access token | Stored as SHA-256; `read` or `write` scope and an optional workspace limit; refused on account, admin, backup, AI and journal routes; revocable | Its scope until revoked (accepted) |
+| T | Changing another user's object through an id in the path or body | The route table's `owner`, 404 for another user's object, `TestAuthorizationMatrix` | Routes the matrix does not walk (focus area 1) |
+| R | An admin or group admin denies a change | The audit log (`auth_audit`, `server/internal/auth/audit.go`): actor, action and target, with a detail vocabulary that cannot hold a secret | Some admin and group-admin changes are not recorded yet (#583); an administrator with database access can edit the log (accepted) |
+| I | Script in another user's browser through shared content (stored XSS) | No HTML sink for user content, strict CSP, Trusted Types, SVG rebuilt from an allowlist | Focus area 4 |
+| S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from the public address in the mail settings (`server/internal/mail/settings.go`), never from the request | none |
+| S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token is used only by the add-on's own pages (background and frame), is never sent to the content script, and sits in `storage.local`, which web pages cannot read (content scripts could; ours never does); frame keys on the add-on's own frames | Focus area 4 |
+| I | Enumerating accounts through sign-in, registration, reset or address change | The same answer for known and unknown addresses | Registration says when a username is taken (accepted) |
+| D | Exhausting CPU or disk through sign-in, uploads, AI or speech | Rate limits, the hash gate, quotas, per-user AI and speech budgets, the speech queue | Volumetric DoS (out of scope) |
+| E | A plain member reaching admin or group-admin routes; a token reaching account routes | Access levels in the route table, `tokengate.go`, re-authentication for changes that lower protection | none |
+
+### 2. Android shell and device
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| S | Another origin calls the native plugins | Plugins answer only the server's origin and the bundled first-run page; other hosts open in the system browser | What script on the origin can do once there (accepted) |
+| T | Another app changes the saved server or injects a route | Only the first-run page may `setServer`; the change-server shortcut targets an activity that is not exported; notification taps come only through the app's own `PendingIntent` | none |
+| I | Another app or a backup reads the widget, the saved server or the session | `SharedPreferences` private to the app, cloud backup off (`android:allowBackup="false"`); the widget holds no card, word or session | A rooted phone, or device-to-device transfer, session included, by someone with the unlocked phone (out of scope; #581) |
+| I | Plain HTTP to a server on the internet | Plain HTTP accepted only for a private host, on the first-run screen and again natively (`ServerStore.isAllowedOrigin`) | A hostile home network on plain HTTP (accepted: the self-hoster's TLS choice) |
+| S | A forged certificate for the server | The system trust store, and CAs the person installed on the phone (for a home-lab CA) | A CA the person installed is trusted (accepted) |
+| D | Shared text floods the shell | A short queue of shared items (`IncomingStore.java`), handed to the web app, which validates them like any input | none |
+
+### 3. Server ↔ outbound
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| S | A forged answer from a provider, the update source or a pack download | Pack downloads over HTTPS only and pinned by SHA-256; the strict OIDC issuer and ID token checks | A target an admin configures without TLS (accepted); a compromised third party itself (out of scope) |
+| I | SSRF into the LAN or cloud metadata through a URL import, AI endpoint, OIDC discovery, push or off-site target | `netguard` on every outbound client whose target a user or an admin chooses (the release check goes only to `api.github.com`), checked after DNS and on every redirect; private ranges only behind a per-feature switch | The private reach an admin turns on with `QINQIN_*_ALLOW_PRIVATE` (accepted) |
+| S | A malicious identity provider takes over an account (an email claim that matches another account) | No account is found or linked by email; a link is made only by the signed-in user; qinqin's own second step unless the admin trusts the service's | An identity provider the admin trusts for the second step (accepted) |
+| I | Prompts and a key reach a third party | Each user's key goes only to its own provider; a custom endpoint is registered by an admin and bound into the sealed key | Prompts sent to an endpoint the admin chose (accepted) |
+| I | Secrets echoed into logs or answers | Secrets sealed at rest and kept out of answers, the audit log and logs (tested) | none |
+| D | Huge or slow answers | Size caps and deadlines in each client | Focus area 5 |
+
+### 4. Uploads and parsers
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| T | Path traversal or links in an archive | The intake's zip checks, `O_EXCL` staging, display-only names | none |
+| E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9, accepted) |
+| E | A crafted PDF, epub or subtitle file runs script on the app's origin (in the browser, where the session key and the Android bridge are) | pdf.js without system fonts, font faces or XFA and with page and image caps (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`); the CSP with no eval; Trusted Types; no HTML sink for file content | Focus area 4 |
+| D | Zip bombs, decompression and pixel bombs | Caps while reading, decoded-byte caps for images (`server/internal/imaging`), deadlines | none |
+| I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | Focus area 2 |
+
+### 5. Admin-only surfaces
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| S | A stolen admin session performs destructive changes | Password and second step again for backups, updates and changes that lower protection | What needs no re-authentication, until the session is revoked (accepted) |
+| T | The container writes a request the host agent misreads | The host agent moves the request into a root-only directory first and follows no name the container controls | none |
+| I | The metrics listener leaks data | Off by default, token off loopback, no free-form labels | none |
+| I | A server archive is downloaded by someone else | Password and second step, then a single-use download ticket | none |
+| T | An off-site archive is replaced or rolled back in the bucket | The archive is encrypted with age to the admin's key; the target is trusted to keep what it stores | A party with write access to the bucket (accepted: age gives confidentiality, not authorship) |
+
+### 6. Group boundaries and social features
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| I | Shared text stays readable after its author leaves the group or unfriends | A group share counts only while the author is an active member (`journalshare`); unfriending ends direct shares | A deck published to the group stays (accepted) |
+| I | A former member keeps reading a group's shares | A viewer sees a group's shares and decks only while an active member | Copies of a shared deck a member already imported (accepted) |
+| E | A group admin reaches members' private data or another group | Group routes 404 to non-members; group-admin scope limited to the group; hides scoped to the group | none |
+| D | Harassment past a block | Two-way silent blocks, `safety.CanInteract` before every contact, reports and per-feature budgets | none |
+
+### 7. Service worker cache
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| I | The next user of a shared device reads the previous user's cached answers | The cache partitioned per credential, marked and deleted at sign-out, other partitions dropped at sign-in | Offline data until sign-out on a device the user leaves signed in (accepted) |
+
+### 8. Server ↔ host
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| E | A code execution in the server takes the host | No Docker socket, `no-new-privileges`, no published metrics port | The process runs as root inside the container (accepted, see below) |
+| I | Other host users read the data volume | umask 077, the data directory and backups tightened at start | The self-hoster's host (out of scope) |
+
+### 9. Server ↔ native helpers
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| E | A crafted image or text exploits Tesseract or the speech engine | Separate processes; Tesseract only sees a JPEG the server encoded itself; the speech engine gets input from at most 200 code points of normalised text and only the ONNX Runtime library path in its environment | The helpers share the server's user, file system and network inside the container (accepted, #574) |
+| D | A helper hangs or eats memory | Timeouts, concurrency limits, the speech queue, idle unload | none |
+
+### 10. AI providers as content
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| T | Prompt injection in a fetched page or a book steers the model's answer | No tools or actions; strict JSON decoding into fixed shapes; answers shown as text, never as HTML | A misleading explanation or correction for the learner who sent the text (accepted) |
+| I | A learner's key leaks or is used by another user | Keys sealed and bound to user, provider and endpoint; never in answers or logs; AI routes refuse access tokens | none |
+| D | Running up the key owner's bill | Per-user AI limits (`server/internal/ai/limiter.go`) | none |
+
+### 11. Build and release
+
+| | Threat | Control | Left |
+|---|---|---|---|
+| T | A compromised dependency, base image or action puts code in the image or the browser | Actions pinned to commits and base images to digests; `go mod verify`, `npm audit` with registry signatures, the Gradle wrapper check; Dependabot; `scripts/workflows.test.mjs` | A malicious release no scanner knows yet, past Dependabot's cooldown (accepted) |
+| T | A workflow is turned against the repository (script injection, broad tokens) | No `${{ }}` inside `run:`, `permissions:` on every job (`scripts/workflows.test.mjs`) | Focus area 5 |
+| I | A known vulnerability ships | `govulncheck`, `npm audit` and Trivy gate CI; exceptions are dated (`.github/vulnerability-exceptions.json`) | A finding with no fix yet, under a dated exception (accepted) |
+| R | Nobody can tell what went into a release | SBOMs and provenance on release images | none |
+| S | A tampered Android APK | Built and signed with the release key on the owner's machine, uploaded to a draft release and published by hand ([`docs/release-checklist.md`](../release-checklist.md)) | One machine holds the key (accepted) |
+| S | A tampered add-on zip | Built by CI and attached with `SHA256SUMS` in the same release | The checksums prove integrity, not authorship (accepted) |
+| S | A tampered image in the registry or a moved tag | Release images signed with Sigstore cosign by digest ([hardening guide](../wiki/Admin-hardening.md)) | The update agent pulls by tag without verifying (accepted; #582) |
+
+## Accepted risks
+
+Decisions the project made on purpose. A change to one of them is a change to this model.
+
+- **Root inside the container.** The image has no `USER`; `no-new-privileges` and the missing Docker socket limit what
+  root can reach, and the [hardening guide](../wiki/Admin-hardening.md) recommends user-namespace remapping or rootless
+  Docker. A non-root default is planned hardening (#574), not a fix.
+- **Script on the origin acts as the user.** The session key in `localStorage` means a script running on the origin can
+  make requests while the page is open, and in the Android shell call the native bridge, though it cannot carry the
+  session away. The CSP, Trusted Types and the rule of no HTML sinks for user content are what keep script off the
+  origin; getting script there is a vulnerability.
+- **Unkeyed manifest in personal exports.** The SHA-256 sums prove integrity, not authenticity; a restore re-validates
+  every entry under the routes' rules instead.
+- **Feature switches are not access control.** Account and workspace switches (`docs/contracts/features/`) only hide a
+  feature in the client; the server keeps accepting its data. Group permissions are the server-enforced control.
+- **Frozen shared decks.** A deck published to a group stays after its author leaves; it is a copy, not live text. A
+  copy a member imported stays theirs after they leave.
+- **The second step is optional.** An account without one falls to a reused password; the throttles slow guessing,
+  not a known password. An administrator can require a second step.
+- **Re-authentication covers changes that lower protection, not every change.** A stolen admin session can act until
+  it is revoked.
+- **Taken usernames are visible at registration.** Usernames must be unique, so registration says when one is taken;
+  email addresses are never revealed.
+- **Offline data on a signed-in device.** The service worker cache stays until sign-out.
+- **Native helpers run as the server's user.** Tesseract and the speech engine share the server's user, files and
+  network, so code execution in a helper reaches what the server holds (its memory too where the host allows same-user
+  `ptrace`), the database and `QINQIN_SECRET` in its environment included. Their input is narrowed instead (a
+  re-encoded JPEG, short normalised text). #574 plans a non-root image and a separate user for the helpers.
+- **Private reach is the admin's choice.** `QINQIN_*_ALLOW_PRIVATE` lets one feature's outbound requests reach the LAN.
+- **An identity provider the admin trusts for the second step.** When the admin trusts a service's own second step,
+  that service's sign-in is enough.
+- **An access token is good for its scope until revoked.** It is hashed, scoped and kept off sensitive routes, not
+  bound to a device.
+- **Supply-chain zero-days.** Dependabot updates below a major version are merged automatically after a cooldown when
+  CI passes; a malicious release nobody has flagged yet can get in. Unfixable findings ship under dated exceptions.
+- **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the update provider's webhook at
+  a LAN address without TLS, and may send mail without TLS to any mail server (only sign-in credentials need TLS);
+  mail then carries reset links and codes in clear.
+- **The Android release key lives on one machine.** It never reaches GitHub, so CI cannot leak it; losing or leaking
+  that machine's keystore is the owner's risk to manage.
+- **Add-on checksums are not signatures.** `SHA256SUMS` sits in the same release as the zips it describes.
+- **Updates pull by tag.** The host update agent pulls the compose file's tag and does not check the cosign signature;
+  the hardening guide shows how to verify an image by hand. Verification in the agent is planned (#582).
+- **The administrator is trusted with the server.** They can read and change the database and the audit log, but not
+  sealed secrets without `QINQIN_SECRET` or off-site archives without the passphrase.
+- **A user-installed CA on Android.** The shell trusts CAs the person installed, so a server with a home-lab CA can be
+  reached; such a CA is the person's own choice and needs a screen lock.
+- **Off-site storage is trusted to keep archives.** age keeps an archive secret from the bucket, not tamper-proof.
+- **Custom AI endpoints.** Prompts and the user's key go to the endpoint an administrator registered.
+- **Prompt injection changes only the answer.** With no tools and fixed answer shapes, steered output is limited to
+  wrong learning content for the person who sent the text.
+- **Plain HTTP behind the proxy.** The server listens on plain HTTP; TLS is the self-hoster's reverse proxy. HSTS is
+  sent when `QINQIN_PUBLIC_URL` is https. The Android shell allows plain HTTP to a server on a private network, where
+  a hostile home network can read it.
+
+## Keeping this model current
+
+This document is part of the code: a change that adds or moves a boundary updates it in the same pull request. That
+means a change that adds
+
+- an outbound client whose target a user or an admin chooses (it must go through `netguard` and be listed in boundary
+  3, the controls table and focus area 5),
+- a parser, an upload route or a native helper (boundary 4 or 9, and the intake's coverage test),
+- an exported Android component or a native plugin method (boundary 2),
+- a new kind of shared content or a social feature (boundary 6),
+- a new secret or credential (the assets table and `server/internal/atrest/inventory.go`),
+- or a new actor, such as a webhook or a public route that accepts content.
+
+The pull request template asks about it. `apps/web/tests/repo/securityDocs.test.ts` keeps every full repository path
+this page names (one that starts at a top-level folder) pointing at a file that exists. Each independent review (#330,
+#424) starts from this page and updates it with what it found.
 
 ## In scope
 
@@ -104,7 +321,8 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
   (`apps/android`) as far as it exposes native features to web content.
 - Every file format the server accepts or fetches, bundled packs included: a pack is untrusted input even when an
   administrator installs it.
-- The CI workflows in `.github/workflows` and the release path to `ghcr.io/elaktrato/qinqin`.
+- The CI workflows in `.github/workflows` and the release path: the image on `ghcr.io/elaktrato/qinqin`, the Android
+  APK and the add-on zips.
 - The defaults an instance gets from the compose file and the documented configuration.
 
 ## Out of scope
@@ -118,7 +336,7 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
 - A compromised client device or browser; physical access to an unlocked phone.
 - Volumetric denial of service; resource caps the self-hoster leaves off (`mem_limit`, `cpus`).
 - Licence questions of data packs (`docs/sources.md`).
-- Self-builds with changed code or build arguments, and forks.
+- Self-builds with changed code or with build arguments other than the documented `WITH_*` switches, and forks.
 
 ## Focus areas for the review
 
@@ -158,8 +376,8 @@ Can a file make the server crash, hang, write outside its directory, or serve sc
   untrusted input from its own user. The manifest's SHA-256 sums are unkeyed (integrity, not authenticity), which
   is accepted because the restore re-validates every entry and applies the routes' rules (group permissions, the
   books quota); there is no MAC (#330 review). Themes
-  (`server/internal/themes`), journal photos and OCR (`server/internal/journal/ocr.go`, the server's only
-  `exec.Command`).
+  (`server/internal/themes`), journal photos and OCR (`server/internal/journal/ocr.go`) and the
+  speech engine (`server/internal/speech/engine`), the server's only child processes (boundary 9).
 - Sync pushes as a parser of client data: `server/internal/sync`.
 
 ### 3. Accounts, sessions and cryptography
@@ -185,12 +403,15 @@ Can content reach script, or a token leave the browser?
   `apps/web/src/lib/security/trustedTypes.ts`, `apps/web/src/hooks.client.ts`, `docs/contracts/headers/policy.json`.
 - Rendering of shared and pack content: shared journal entries and comments, shared notes, corrections, books in the
   reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes.
-- The service worker: `apps/web/src/service-worker.ts`, `apps/web/src/lib/pwa/sw/` (`partition.ts`, `scrub.ts`,
+- Files parsed in the browser: PDFs (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`), videos and subtitles
+  (`apps/web/src/lib/features/reader/video/video.ts`), text imports (`apps/web/src/lib/features/reader/textImport.ts`).
+- The service worker: `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/` (`partition.ts`, `scrub.ts`,
   `strategies.ts`, `lifecycle.ts`); sign-out and account switches on a shared device.
 - The Android bridge: `apps/android/android/app/src/main/java/qinqin/shell/` (`ShellPlugin.java`, `FilesPlugin.java`,
   `SharePlugin.java`, `ShellWebViewClient.java`, `MainActivity.java`), `apps/android/src/firstrun/`,
   `docs/architecture/0010-android-shell-and-native-bridge.md`.
-- The browser add-on and CORS: `apps/extension/src/background.ts`, `server/internal/api/cors.go`.
+- The browser add-on and CORS: `apps/extension/src/background.ts`, `apps/web/src/lib/features/reader/addon/`
+  (`pageAgent.ts`, `worker.ts`, `frameHost.svelte.ts`), `server/internal/api/cors.go`.
 
 ### 5. Infrastructure
 
@@ -205,10 +426,11 @@ Is the shipped deployment safe by default, and can the server be turned against 
   moves the request out of the shared directory before reading it and never follows a name the container controls,
   `scripts/update-agent.test.mjs`).
 - Backups: `server/internal/backup`, `server/internal/offsite`, `server/cmd/qinqin/backup.go`, `backup_decrypt.go`.
-- Outbound requests: `server/internal/netguard` and every client on it (AI `server/internal/ai/netguard.go`, push
-  `server/internal/webpush/send.go`, mail `server/internal/mail/send.go`, OIDC `server/internal/api/oidc_client.go`,
-  off-site `server/internal/offsite/target.go`, URL import `server/internal/library/textimport/fetch.go`, the sources
-  client `server/internal/library/sources/sources.go`, the update provider `server/internal/update/trigger.go`), and
-  the switches, read once by `server/internal/config` and used by `server/cmd/qinqin/*_env.go`.
+- Outbound requests and their size caps and deadlines: `server/internal/netguard` and every client on it (AI
+  `server/internal/ai/netguard.go`, push `server/internal/webpush/send.go`, mail `server/internal/mail/send.go`, OIDC
+  `server/internal/api/oidc_client.go`, off-site `server/internal/offsite/target.go`, URL import
+  `server/internal/library/textimport/fetch.go`, the sources client `server/internal/library/sources/sources.go`, the
+  update provider `server/internal/update/trigger.go`, speech pack downloads `server/internal/fetchpack`), and the
+  switches, read once by `server/internal/config` and used by `server/cmd/qinqin/*_env.go`.
 - Listeners and exposure: `server/cmd/qinqin/main.go` (server timeouts), `metrics_env.go`, `/healthz`,
   `/api/version`, `perms.go` (umask and data directory modes).
