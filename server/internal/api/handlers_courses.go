@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"qinqin/internal/courses"
+	"qinqin/internal/httpcache"
 )
 
 // handleListCourses serves GET /api/courses[?language=<code>]: the installed course packs with their credits and
@@ -34,7 +35,7 @@ func (s *studyAPI) handleCourse(w http.ResponseWriter, r *http.Request) {
 	etag := `"` + served.Fill + `"`
 	w.Header().Set("ETag", etag)
 	w.Header().Set("Cache-Control", "private, no-cache")
-	if etagMatches(r.Header.Get("If-None-Match"), etag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}

@@ -158,6 +158,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   to start?** is listed too, above the widgets: × takes it off Home just like its **Not now** (for that workspace, on
   this device), with **Undo**, and the hidden widgets' list brings it back, after a **Not now** as well. See
   [Editing the home page](https://github.com/Elaktrato/qinqin/wiki/Finding-your-way#editing-the-home-page).
+- **The app loads faster without a compressing proxy.** The server now sends the web app brotli- or gzip-compressed
+  (copies made when the app is built), so the first visit to the sign-in page downloads about 1 MB instead of 3 MB,
+  and installing or updating the offline app costs about a third as much. A reload revalidates the service worker and
+  the start-up scripts instead of downloading them again. The binary grows by about 5 MB. A proxy that compresses
+  already keeps working as before.
 - **Natural voice wording.** Server admin's **Speech** tile is now called **Natural voice**, like its page, Settings and
   Sources (German „Natürliche Stimme", Japanese 「自然な音声」). After **Empty cache** the note reads "The clip cache has been
   emptied." In Japanese, Settings → Sound and speaking's section is now 「自然な音声（サーバーで作成）」; in German, Say it's

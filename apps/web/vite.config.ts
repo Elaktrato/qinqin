@@ -27,7 +27,11 @@ export default defineConfig({
 				pages: 'build',
 				assets: 'build',
 				fallback: 'index.html',
-				strict: false
+				strict: false,
+				// A .br and a .gz copy beside every text file (html, js, css, json, svg, txt): the Go server sends the one
+				// the browser accepts (server/internal/webdist), so self-hosters need no compressing proxy. The worker's
+				// precache lists come from the bundle, not from the folder, so the copies are never precached.
+				precompress: true
 			})
 		})
 	],

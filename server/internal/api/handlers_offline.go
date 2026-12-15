@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"time"
 
+	"qinqin/internal/httpcache"
 	"qinqin/internal/offlinedict"
 )
 
@@ -63,7 +64,7 @@ func (s *dictAPI) handleOfflineCatalogue(w http.ResponseWriter, r *http.Request)
 	h := w.Header()
 	h.Set("ETag", cat.ETag)
 	h.Set("Cache-Control", "private, no-cache")
-	if etagListed(r.Header.Get("If-None-Match"), cat.ETag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), cat.ETag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
@@ -170,7 +171,7 @@ func (s *dictAPI) handleOfflineCorrections(w http.ResponseWriter, r *http.Reques
 	h := w.Header()
 	h.Set("ETag", o.ETag)
 	h.Set("Cache-Control", "private, no-cache")
-	if etagListed(r.Header.Get("If-None-Match"), o.ETag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), o.ETag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
