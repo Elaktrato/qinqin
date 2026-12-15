@@ -31,6 +31,8 @@ type server struct {
 
 // representation is one stored form of a file: the file itself (coding "")
 // or a precompressed copy. etag is strong: a hash of exactly these bytes.
+// size is set for a copy only: it is the Content-Length of a coded answer,
+// and ServeContent works out the length of the file itself.
 type representation struct {
 	name, coding, etag string
 	size               int64
@@ -54,7 +56,7 @@ func (s *server) file(name string, size int64) (*file, error) {
 	if err != nil {
 		return nil, err
 	}
-	f := &file{identity: representation{name: name, etag: etag, size: size}}
+	f := &file{identity: representation{name: name, etag: etag}}
 	for _, c := range codings {
 		info, err := fs.Stat(s.fsys, name+c.suffix)
 		if err != nil {

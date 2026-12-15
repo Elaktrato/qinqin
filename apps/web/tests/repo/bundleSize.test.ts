@@ -30,17 +30,21 @@ describe('stroke data is not bundled', () => {
 	});
 	// Runs over the output of `npm run build` (skipped when there is none).
 	const build = join(web, 'build');
-	// The precompressed copies (name.br and name.gz, written by precompress in vite.config.ts) are not counted: they
-	// are what is sent, not more to ship.
+	// The precompressed copies (name.br and name.gz beside name, written by precompress in vite.config.ts) are not
+	// counted: they are what is sent, not more to ship. A .br or .gz file with no file of its stem beside it counts.
 	it.skipIf(!existsSync(build))('the build output has no hanzi directory and stays small', () => {
 		expect(existsSync(join(build, 'hanzi'))).toBe(false);
+		const isCopy = (dir: string, name: string): boolean => {
+			const stem = name.replace(/\.(br|gz)$/, '');
+			return stem !== name && stem !== '' && existsSync(join(dir, stem)) && statSync(join(dir, stem)).isFile();
+		};
 		const size = (dir: string): number =>
 			readdirSync(dir, { withFileTypes: true }).reduce(
 				(n, e) =>
 					n +
 					(e.isDirectory()
 						? size(join(dir, e.name))
-						: /\.(br|gz)$/.test(e.name)
+						: isCopy(dir, e.name)
 							? 0
 							: statSync(join(dir, e.name)).size),
 				0
