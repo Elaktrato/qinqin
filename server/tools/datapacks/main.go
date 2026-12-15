@@ -26,6 +26,7 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"path"
 	"path/filepath"
 	"regexp"
 	"runtime"
@@ -187,6 +188,9 @@ func packCmd(lock, packs, outDir, releaseURL string, ids []string, out io.Writer
 			return err
 		}
 		if i, ok := byID[id]; ok {
+			if old := entries[i]; old.URL == e.URL && old.SHA256 != e.SHA256 {
+				return fmt.Errorf("pack: %s is already pinned at %s with other bytes; a published zip is never replaced: use a new tag (such as %s.2)", id, e.URL, path.Base(path.Dir(e.URL)))
+			}
 			entries[i] = e
 		} else {
 			byID[id] = len(entries)

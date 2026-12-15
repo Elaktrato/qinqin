@@ -373,6 +373,12 @@ func TestPackPinsAndCheckVerifies(t *testing.T) {
 	if err := run(context.Background(), []string{"check", "--root", root}, &out); err == nil {
 		t.Error("check passed a changed pack")
 	}
+	if err := run(context.Background(), []string{"pack", "--root", root, "--release", "data-2026-12-15", "demo"}, &out); err == nil || !strings.Contains(err.Error(), "new tag") {
+		t.Errorf("re-pin under the same tag: err = %v", err)
+	}
+	if err := run(context.Background(), []string{"pack", "--root", root, "--release", "data-2026-12-15.2", "demo"}, &out); err != nil {
+		t.Errorf("re-pin under a new tag: %v", err)
+	}
 	if err := run(context.Background(), []string{"pack", "--root", root, "--release", "v1.0.0", "demo"}, &out); err == nil {
 		t.Error("pack took a release tag that is not data-YYYY-MM-DD")
 	}
