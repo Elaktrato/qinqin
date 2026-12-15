@@ -11,7 +11,14 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-const OFF = { enabled: false, warnMonths: 11, disableMonths: 0, deleteMonths: 12, exemptTokenHolders: true, exemptGroups: [] };
+const OFF = {
+	enabled: false,
+	warnMonths: 11,
+	disableMonths: 0,
+	deleteMonths: 12,
+	exemptTokenHolders: true,
+	exemptGroups: []
+};
 
 test('preview first, exempt a learner, switch on with the password', async ({ page, admin, learner }) => {
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
@@ -35,7 +42,9 @@ test('preview first, exempt a learner, switch on with the password', async ({ pa
 		await expectNoSidewaysScroll(page, 'Settings → Admin → Inactive accounts with a preview');
 
 		// Exempt the learner: listed under the exempt accounts.
-		await page.getByRole('button', { name: msg('admin.inactivity.exemptNamed', { name: learner.username }) }).click();
+		await page
+			.getByRole('button', { name: msg('admin.inactivity.exemptNamed', { name: learner.username }) })
+			.click();
 		await expect(page.getByTestId('inactivity-exempt')).toContainText(learner.username);
 
 		// Switch on, confirmed with the administrator's own password in the confirm sheet.
@@ -56,7 +65,11 @@ test('a learner cannot read or change the policy', async ({ learner, server }) =
 		['GET', '/api/admin/inactivity'],
 		['POST', '/api/admin/inactivity/preview']
 	] as const) {
-		const res = await fetch(`${server.url}${path}`, { method, headers: { Authorization: `Bearer ${learner.api.token}`, 'content-type': 'application/json' }, body: method === 'GET' ? undefined : '{}' });
+		const res = await fetch(`${server.url}${path}`, {
+			method,
+			headers: { Authorization: `Bearer ${learner.api.token}`, 'content-type': 'application/json' },
+			body: method === 'GET' ? undefined : '{}'
+		});
 		expect(res.status).toBe(403);
 	}
 });

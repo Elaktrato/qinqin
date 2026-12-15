@@ -53,7 +53,16 @@ async function addLeech(learner: Learner, language: string, written: string): Pr
 				deletedAt: null
 			}
 		],
-		events: [{ id: ulid(ts), workspaceId: ws, device: 'e2e', ts: new Date(ts).toISOString(), type: 'review', payload: { cardId: id, mode: 'vocab', grade: 1 } }]
+		events: [
+			{
+				id: ulid(ts),
+				workspaceId: ws,
+				device: 'e2e',
+				ts: new Date(ts).toISOString(),
+				type: 'review',
+				payload: { cardId: id, mode: 'vocab', grade: 1 }
+			}
+		]
 	});
 	await expect
 		.poll(async () => {
@@ -66,7 +75,10 @@ async function addLeech(learner: Learner, language: string, written: string): Pr
 	return id;
 }
 
-test('the mastery map starts a focus session of the weakest characters; its answers are reviews', async ({ page, learner }) => {
+test('the mastery map starts a focus session of the weakest characters; its answers are reviews', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'zh', [
 		{ kind: 'vocab', written: '你好', reviewedDaysAgo: 2 },
 		{ kind: 'vocab', written: '喝' }
@@ -113,6 +125,8 @@ test('the home widget opens the focus view; the leeches are a session of their o
 	await gradeGood(page);
 	await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 	await expect
-		.poll(async () => (await events(learner, ws)).filter((e) => e.type === 'review' && e.payload.cardId === id).length)
+		.poll(
+			async () => (await events(learner, ws)).filter((e) => e.type === 'review' && e.payload.cardId === id).length
+		)
 		.toBe(2);
 });

@@ -252,10 +252,6 @@ func appendMeasure(list []ChineseMeasure, m ChineseMeasure) []ChineseMeasure {
 	return append(list, m)
 }
 
-func hasMeasure(list []ChineseMeasure, simplified string) bool {
-	return slices.ContainsFunc(list, func(m ChineseMeasure) bool { return m.Simplified == simplified })
-}
-
 // ChineseNoun is a Chinese noun as the drill asks it: the derived measure
 // words (MeasuresOf) through the corrections (a noun left out, a list
 // replaced or extended), 个 added after a people word (AsPeople), each

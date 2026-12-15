@@ -10,7 +10,10 @@ import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 async function useWorkspace(page: Page, learner: Learner, language: string): Promise<void> {
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces[language]);
+	await page.addInitScript(
+		(id) => localStorage.setItem('qinqin.workspace', String(id)),
+		learner.workspaces[language]
+	);
 }
 
 test('a Chinese learner picks an HSK 2 text and reads it', async ({ page, learner }) => {

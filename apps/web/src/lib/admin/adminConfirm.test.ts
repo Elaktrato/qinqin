@@ -14,7 +14,11 @@ describe('adminPerson', () => {
 			hasPassword: false,
 			passkeys: 0
 		};
-		expect(adminPerson(linked, { totp: true })).toEqual({ hasPassword: false, mfa: { totp: true }, linked: [{ slug: 'google', name: 'Google' }] });
+		expect(adminPerson(linked, { totp: true })).toEqual({
+			hasPassword: false,
+			mfa: { totp: true },
+			linked: [{ slug: 'google', name: 'Google' }]
+		});
 	});
 	it('falls back to a password and no links when the list is unknown', () => {
 		expect(adminPerson(null, undefined)).toEqual({ hasPassword: true, mfa: undefined, linked: [] });
@@ -22,7 +26,8 @@ describe('adminPerson', () => {
 });
 
 describe('confirmRefusal', () => {
-	const err = (code: string, status = 403) => new ApiError(status, JSON.stringify({ error: code, message: 'server words' }));
+	const err = (code: string, status = 403) =>
+		new ApiError(status, JSON.stringify({ error: code, message: 'server words' }));
 	it('words a refused confirmation and says which field to fix', () => {
 		expect(confirmRefusal(err('wrong_password'))).toMatchObject({ reauth: true, focus: 'password' });
 		expect(confirmRefusal(err('code_invalid'))).toMatchObject({ reauth: true, focus: 'code' });

@@ -16,8 +16,26 @@
 	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { Button, CheckGrid, ConfirmSheet, PageHead, Row, SectionHeading, Skeleton, StateNote } from '#lib/ui/index.ts';
-	import { deleteCards, dropSiblingCards, moveCards, restoreCards, skipKind, suspendCards, unskipKind, unsuspendCards } from '../commands/cards';
+	import {
+		Button,
+		CheckGrid,
+		ConfirmSheet,
+		PageHead,
+		Row,
+		SectionHeading,
+		Skeleton,
+		StateNote
+	} from '#lib/ui/index.ts';
+	import {
+		deleteCards,
+		dropSiblingCards,
+		moveCards,
+		restoreCards,
+		skipKind,
+		suspendCards,
+		unskipKind,
+		unsuspendCards
+	} from '../commands/cards';
 	import { flashcardsHref } from '../route';
 	import { createCardActions, type CardActionsState } from './cardActions';
 	import { createDecksData } from './decksData.svelte';
@@ -45,7 +63,9 @@
 	});
 
 	const deckName = $derived(
-		deckId === GENERAL_DECK_ID ? t('flashcards.deck.general') : (data?.decks.find((d) => d.id === deckId)?.name ?? null)
+		deckId === GENERAL_DECK_ID
+			? t('flashcards.deck.general')
+			: (data?.decks.find((d) => d.id === deckId)?.name ?? null)
 	);
 	const row = $derived.by((): DeckRow | null => {
 		if (data === null) return null;
@@ -67,7 +87,8 @@
 		speaking: 'study.cardType.speaking'
 	};
 
-	const siblingIds = (r: DeckRow, k: StudyCardKind): string[] => r.siblings.filter((card) => card.kind === k).map((card) => card.id);
+	const siblingIds = (r: DeckRow, k: StudyCardKind): string[] =>
+		r.siblings.filter((card) => card.kind === k).map((card) => card.id);
 	// The kinds shown: the deck's opt-in kinds and any kind the word already has a card of (Read the sentence apart).
 	const kinds = $derived.by((): StudyCardKind[] => {
 		const r = row;
@@ -86,7 +107,11 @@
 		unskipKind: withStudy(session.study, unskipKind),
 		suspendCards: withStudy(session.study, suspendCards),
 		unsuspendCards: withStudy(session.study, unsuspendCards),
-		onchanged: () => store.load(untrack(() => workspaceId), true)
+		onchanged: () =>
+			store.load(
+				untrack(() => workspaceId),
+				true
+			)
 	});
 	let controller = $state<CardActionsState>({ busy: false, error: '', undo: null });
 	const unsubscribe = actions.state.subscribe((next) => (controller = next));
@@ -121,7 +146,9 @@
 		await goto(flashcardsHref({ view: 'deck', deckId }));
 	}
 
-	const reading = $derived(row === null ? '' : roman.text(readingBeside(row.written, base?.readings ?? []), language));
+	const reading = $derived(
+		row === null ? '' : roman.text(readingBeside(row.written, base?.readings ?? []), language)
+	);
 </script>
 
 <PageHead title={t('flashcards.word.title')} back={flashcardsHref({ view: 'deck', deckId })} />
@@ -131,9 +158,17 @@
 {:else if store.status === 'no-workspace'}
 	<StateNote kind="no-workspace" text={t('flashcards.deck.noWorkspace')} />
 {:else if store.status === 'error'}
-	<StateNote kind="error" text={store.error} action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }} />
+	<StateNote
+		kind="error"
+		text={store.error}
+		action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }}
+	/>
 {:else if row === null || deckName === null}
-	<StateNote kind="not-found" text={t('flashcards.word.gone')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
+	<StateNote
+		kind="not-found"
+		text={t('flashcards.word.gone')}
+		action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }}
+	/>
 {:else}
 	<div class="word-head">
 		<span class="word" lang={studyLang(language)}>{row.written}</span>
@@ -144,7 +179,12 @@
 	<section aria-labelledby="word-cards-make">
 		<SectionHeading id="word-cards-make" text={t('flashcards.word.make')} />
 		{#if kinds.length > 0}
-			<CheckGrid label={t('flashcards.word.make')} values={on} options={kinds.map((k) => ({ value: k, label: t(KIND_KEYS[k]), disabled: controller.busy }))} onchange={(v) => void changeKinds(v)} />
+			<CheckGrid
+				label={t('flashcards.word.make')}
+				values={on}
+				options={kinds.map((k) => ({ value: k, label: t(KIND_KEYS[k]), disabled: controller.busy }))}
+				onchange={(v) => void changeKinds(v)}
+			/>
 		{:else}
 			<p class="quiet">{t('flashcards.deck.optInHint')}</p>
 		{/if}
@@ -156,8 +196,10 @@
 					variant="plain"
 					disabled={controller.busy}
 					aria-label={t('flashcards.deck.removeNamed', { kind: t('study.cardType.read') })}
-					onclick={() => data && void actions.remove(data.workspaceId, readIds)}>{t('flashcards.deck.remove')}</Button
+					onclick={() => data && void actions.remove(data.workspaceId, readIds)}
 				>
+					{t('flashcards.deck.remove')}
+				</Button>
 			</p>
 		{/if}
 	</section>

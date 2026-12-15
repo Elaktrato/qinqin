@@ -73,8 +73,7 @@ export function sentenceEnds(cps: string[]): number[] {
 			if (!STRAIGHT_QUOTES.has(cps[j])) depth = Math.max(0, depth - 1);
 			j++;
 		}
-		const pause =
-			onlyEllipsis && afterRun !== undefined && !SPACE.test(afterRun) && !isCloser(afterRun);
+		const pause = onlyEllipsis && afterRun !== undefined && !SPACE.test(afterRun) && !isCloser(afterRun);
 		if (depth === 0 && !pause) ends.push(j);
 		i = j;
 	}

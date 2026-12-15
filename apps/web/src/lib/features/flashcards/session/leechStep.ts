@@ -17,7 +17,11 @@ export function cardLapses(reviews: readonly ReviewEvent[], cardId: string): num
 export type LeechAtAnswer = { due: false } | { due: true; lapses: number };
 
 /** leechAtAnswer: whether the answer just recorded makes the card a leech now. */
-export function leechAtAnswer(policy: LeechPolicy, card: StudyCard | undefined, reviews: readonly ReviewEvent[]): LeechAtAnswer {
+export function leechAtAnswer(
+	policy: LeechPolicy,
+	card: StudyCard | undefined,
+	reviews: readonly ReviewEvent[]
+): LeechAtAnswer {
 	if (card === undefined) return { due: false };
 	const lapses = cardLapses(reviews, card.id);
 	return leechDue(policy, card, lapses) ? { due: true, lapses } : { due: false };
@@ -28,12 +32,23 @@ export function leechAtAnswer(policy: LeechPolicy, card: StudyCard | undefined, 
  * mark (nothing is written: the next online start writes the tag and the rest;
  * the mark keeps the note from repeating at the next Again).
  */
-export function sessionCopy(policy: LeechPolicy, card: StudyCard, lapses: number, at: string, offline: boolean): StudyCard {
+export function sessionCopy(
+	policy: LeechPolicy,
+	card: StudyCard,
+	lapses: number,
+	at: string,
+	offline: boolean
+): StudyCard {
 	return offline ? { ...card, leech: { at, lapses } } : markedLeech(policy, card, lapses, at);
 }
 
 /** withMarks: the cards with the rule applied to the targets (after a catch-up). */
-export function withMarks(cards: readonly StudyCard[], targets: readonly LeechTarget[], policy: LeechPolicy, at: string): StudyCard[] {
+export function withMarks(
+	cards: readonly StudyCard[],
+	targets: readonly LeechTarget[],
+	policy: LeechPolicy,
+	at: string
+): StudyCard[] {
 	const lapses = new Map(targets.map((target) => [target.cardId, target.lapses]));
 	return cards.map((card) => {
 		const n = lapses.get(card.id);

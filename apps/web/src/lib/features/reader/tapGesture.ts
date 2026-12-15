@@ -72,7 +72,8 @@ export class TapTracker {
 
 	move(s: PointerSample): void {
 		const start = this.#start;
-		if (start && s.id === start.id && Math.hypot(s.x - start.x, s.y - start.y) > TAP_MAX_MOVE_PX) this.#start = null;
+		if (start && s.id === start.id && Math.hypot(s.x - start.x, s.y - start.y) > TAP_MAX_MOVE_PX)
+			this.#start = null;
 	}
 
 	/** The pointer lifted: the tap point when it was a tap, else null. */
@@ -114,6 +115,7 @@ export function touchClick(
  */
 export function tapProbes(x: number, y: number): { x: number; y: number }[] {
 	const out = [{ x, y }];
-	for (let d = TAP_SLACK_STEP_PX; d <= TAP_SLACK_PX; d += TAP_SLACK_STEP_PX) out.push({ x, y: y - d }, { x, y: y + d });
+	for (let d = TAP_SLACK_STEP_PX; d <= TAP_SLACK_PX; d += TAP_SLACK_STEP_PX)
+		out.push({ x, y: y - d }, { x, y: y + d });
 	return out;
 }

@@ -25,5 +25,21 @@
   {"name": "switch Courses off", "id": "courses", "body": {"enabled": false}, "status": 200},
   {"name": "an unknown feature", "id": "qinqin-journal", "body": {"enabled": false}, "status": 404},
   {"name": "no enabled", "id": "journal", "body": {}, "status": 400}
- ]
+ ],
+ "workspace": {
+  "note": "The workspace-settings key features: feature id -> boolean, each member alone. A workspace's switch applies there instead of the account's; a feature it does not name, or names with anything but a boolean, follows the account. Only features the account list has change. patch: the merge patch that sets a feature in a workspace (the account's own value removes the workspace's switch).",
+  "apply": [
+   {"name": "no key: the account's switches", "account": {"reader": true, "journal": false}, "settings": {}, "enabled": {"reader": true, "journal": false}},
+   {"name": "a workspace switches a feature off", "account": {"reader": true, "journal": true}, "settings": {"features": {"reader": false}}, "enabled": {"reader": false, "journal": true}},
+   {"name": "a workspace switches a feature on that the account has off", "account": {"stats": false}, "settings": {"features": {"stats": true}}, "enabled": {"stats": true}},
+   {"name": "anything but a boolean follows the account", "account": {"reader": false, "grammar": true}, "settings": {"features": {"reader": "on", "grammar": null}}, "enabled": {"reader": false, "grammar": true}},
+   {"name": "features that is not an object is ignored", "account": {"reader": true}, "settings": {"features": ["reader"]}, "enabled": {"reader": true}},
+   {"name": "null settings", "account": {"courses": false}, "settings": null, "enabled": {"courses": false}}
+  ],
+  "patch": [
+   {"name": "differs from the account: stored", "id": "reader", "enabled": false, "account": true, "patch": {"features": {"reader": false}}},
+   {"name": "same as the account: removed", "id": "reader", "enabled": true, "account": true, "patch": {"features": {"reader": null}}},
+   {"name": "on where the account is off", "id": "stats", "enabled": true, "account": false, "patch": {"features": {"stats": true}}}
+  ]
+ }
 }

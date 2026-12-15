@@ -26,7 +26,12 @@ const base = (id: number, written: string, pinyin: string | string[]): EntryBase
 	language: 'zh',
 	kind: 'word',
 	written,
-	readings: (Array.isArray(pinyin) ? pinyin : [pinyin]).map((value, ord) => ({ type: 'pinyin', value, plain: '', ord })),
+	readings: (Array.isArray(pinyin) ? pinyin : [pinyin]).map((value, ord) => ({
+		type: 'pinyin',
+		value,
+		plain: '',
+		ord
+	})),
 	attrs: {},
 	radicalId: null
 });
@@ -52,13 +57,32 @@ const card = (entryId: number, createdAt: string, written?: string): StudyCard =
 	createdAt
 });
 
-const answer = (item: string, drill = 'tone-pairs'): DrillAnswer => ({ id: item, workspaceId: 1, ts: '', at: 0, drill, item, mode: 'mark', grade: 3 });
+const answer = (item: string, drill = 'tone-pairs'): DrillAnswer => ({
+	id: item,
+	workspaceId: 1,
+	ts: '',
+	at: 0,
+	drill,
+	item,
+	mode: 'mark',
+	grade: 3
+});
 
 afterEach(() => vi.resetAllMocks());
 
 describe('addWords', () => {
 	it('sorts words into their pairs, in order, each entry once, leaving out words without a pair', () => {
-		const words = addWords(new Map(), [base(1, '你好', 'nǐ hǎo'), base(2, '东西', ['dōng xī', 'dōng xi']), base(3, '很好', 'hěn hǎo'), base(1, '你好', 'nǐ hǎo'), base(4, '好', 'hǎo')], true);
+		const words = addWords(
+			new Map(),
+			[
+				base(1, '你好', 'nǐ hǎo'),
+				base(2, '东西', ['dōng xī', 'dōng xi']),
+				base(3, '很好', 'hěn hǎo'),
+				base(1, '你好', 'nǐ hǎo'),
+				base(4, '好', 'hǎo')
+			],
+			true
+		);
 		expect([...words.keys()]).toEqual(['3-3']);
 		expect(words.get('3-3')!.map((w) => [w.entryId, w.written, w.fromDeck])).toEqual([
 			[1, '你好', true],
@@ -75,9 +99,19 @@ describe('addWords', () => {
 
 describe('wordScheme', () => {
 	it('prefers hsk-words, then an hsk- pack, then any word list of the language', () => {
-		const list = [scheme(1, 'mine'), scheme(2, 'hsk-old'), scheme(3, 'hsk-words'), scheme(4, 'hsk-chars', 'character')];
+		const list = [
+			scheme(1, 'mine'),
+			scheme(2, 'hsk-old'),
+			scheme(3, 'hsk-words'),
+			scheme(4, 'hsk-chars', 'character')
+		];
 		expect(wordScheme(list, 'zh')?.id).toBe(3);
-		expect(wordScheme(list.filter((s) => s.id !== 3), 'zh')?.id).toBe(2);
+		expect(
+			wordScheme(
+				list.filter((s) => s.id !== 3),
+				'zh'
+			)?.id
+		).toBe(2);
 		expect(wordScheme([scheme(1, 'mine'), scheme(4, 'hsk-chars', 'character')], 'zh')?.id).toBe(1);
 		expect(wordScheme([scheme(4, 'hsk-chars', 'character')], 'zh')).toBeNull();
 		expect(wordScheme(list, 'zh-Hant')).toBeNull();
@@ -86,7 +120,13 @@ describe('wordScheme', () => {
 
 describe('deckEntryIds', () => {
 	it('lists the entries in card order, once, skipping snapshots that are not two characters', () => {
-		const cards = [card(3, '2026-11-03', '很好'), card(1, '2026-11-01', '你好'), card(1, '2026-11-04', '你好'), card(2, '2026-11-02', '好'), card(4, '2026-11-05')];
+		const cards = [
+			card(3, '2026-11-03', '很好'),
+			card(1, '2026-11-01', '你好'),
+			card(1, '2026-11-04', '你好'),
+			card(2, '2026-11-02', '好'),
+			card(4, '2026-11-05')
+		];
 		expect(deckEntryIds(cards)).toEqual([1, 3, 4]);
 	});
 });
@@ -94,7 +134,11 @@ describe('deckEntryIds', () => {
 describe('pairItems', () => {
 	it('gives the pairs with words in grid order, deck words first, and the word after the answers so far', () => {
 		const deck: PairWords = addWords(new Map(), [base(1, '你好', 'nǐ hǎo')], true);
-		const level: PairWords = addWords(new Map(), [base(1, '你好', 'nǐ hǎo'), base(3, '很好', 'hěn hǎo'), base(5, '学习', 'xué xí')], false);
+		const level: PairWords = addWords(
+			new Map(),
+			[base(1, '你好', 'nǐ hǎo'), base(3, '很好', 'hěn hǎo'), base(5, '学习', 'xué xí')],
+			false
+		);
 		const items = pairItems(deck, level, [answer('3-3'), answer('3-3'), answer('3-3'), answer('3-3', 'other')]);
 		expect(items.map((i) => i.key)).toEqual(['2-2', '3-3']);
 		expect(items[1].data!.words.map((w) => [w.entryId, w.fromDeck])).toEqual([
@@ -111,7 +155,9 @@ describe('levelWords', () => {
 	it('reads the lowest levels until every pair is full or the levels end, once a session', async () => {
 		const ctx = testContext();
 		vi.mocked(getSchemes).mockResolvedValue([scheme(3, 'hsk-words')]);
-		vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) => (level === 'Level 1' ? [base(1, '你好', 'nǐ hǎo')] : [base(5, '学习', 'xué xí')]));
+		vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) =>
+			level === 'Level 1' ? [base(1, '你好', 'nǐ hǎo')] : [base(5, '学习', 'xué xí')]
+		);
 		const words = await levelWords(ctx.session, 'zh');
 		expect(vi.mocked(getSchemeEntries).mock.calls).toEqual([
 			[3, 'Level 1'],

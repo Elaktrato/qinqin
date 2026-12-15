@@ -37,7 +37,9 @@ describe('the forced password change in the lighter look (#106)', () => {
 		render(Page, { context: ctx.context });
 		await fireEvent.input(screen.getByLabelText('Current password'), { target: { value: 'old-password-1' } });
 		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'Brand-new-password1' } });
-		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'Brand-new-password1' } });
+		await fireEvent.input(screen.getByLabelText('Repeat the new password'), {
+			target: { value: 'Brand-new-password1' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		await waitFor(() =>
 			expect(api).toHaveBeenCalledWith('/api/account/password', {

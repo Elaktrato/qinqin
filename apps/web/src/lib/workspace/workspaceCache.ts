@@ -57,7 +57,14 @@ export function createWorkspaceCache<T>(
 	function slot(workspaceId: number): Slot<T> {
 		let found = slots.get(workspaceId);
 		if (!found) {
-			found = { generation: 0, cached: null, stale: false, inFlight: null, restoring: false, restoreTried: false };
+			found = {
+				generation: 0,
+				cached: null,
+				stale: false,
+				inFlight: null,
+				restoring: false,
+				restoreTried: false
+			};
 			slots.set(workspaceId, found);
 		}
 		return found;
@@ -86,7 +93,8 @@ export function createWorkspaceCache<T>(
 		if (revalidate !== undefined && held !== null) {
 			promise.then(
 				(data) => {
-					if (s.generation === generation && revalidate.changed(held.data, data)) revalidate.refreshed(workspaceId);
+					if (s.generation === generation && revalidate.changed(held.data, data))
+						revalidate.refreshed(workspaceId);
 				},
 				(err: unknown) => {
 					if (s.generation === generation) revalidate.failed(workspaceId, err);
@@ -97,7 +105,11 @@ export function createWorkspaceCache<T>(
 	}
 
 	/** The saved copy first (held as stale, the load behind it); without one, the load. */
-	function restore(workspaceId: number, s: Slot<T>, read: (workspaceId: number) => Promise<T | undefined>): Promise<T> {
+	function restore(
+		workspaceId: number,
+		s: Slot<T>,
+		read: (workspaceId: number) => Promise<T | undefined>
+	): Promise<T> {
 		const generation = s.generation;
 		const promise: Promise<T> = read(workspaceId)
 			.catch(() => undefined)
@@ -108,7 +120,8 @@ export function createWorkspaceCache<T>(
 					s.restoring = false;
 				}
 				// A forced load started meanwhile: the copy is not wanted any more.
-				if (copy === undefined || s.cached !== null || s.inFlight !== null) return s.inFlight ?? start(workspaceId, s);
+				if (copy === undefined || s.cached !== null || s.inFlight !== null)
+					return s.inFlight ?? start(workspaceId, s);
 				s.cached = { data: copy, at: Number.NEGATIVE_INFINITY };
 				s.stale = true;
 				start(workspaceId, s).catch(() => undefined);
@@ -135,7 +148,8 @@ export function createWorkspaceCache<T>(
 			// A load in flight started after the last invalidate: fresh enough
 			// even for `force` (not the saved copy's read).
 			if (s.inFlight && !(getOpts.force && s.restoring)) return s.inFlight;
-			if (!getOpts.force && saved !== undefined && !s.restoreTried && s.cached === null && s.inFlight === null) return restore(workspaceId, s, saved);
+			if (!getOpts.force && saved !== undefined && !s.restoreTried && s.cached === null && s.inFlight === null)
+				return restore(workspaceId, s, saved);
 			return start(workspaceId, s);
 		},
 		invalidate(workspaceId) {

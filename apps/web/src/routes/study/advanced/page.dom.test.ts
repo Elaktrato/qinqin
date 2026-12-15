@@ -52,7 +52,15 @@ beforeEach(() => {
 	saved = defaultSetup();
 	rowsGate = null;
 	// The real store of the session over a fake rows API: what the page saves is what it reads back.
-	const row = (ws: number) => ({ key: 'study-setup', userId: 1, workspaceId: ws, data: saved, version: 1, updatedAt: '2026-11-25T00:00:00Z', deletedAt: null });
+	const row = (ws: number) => ({
+		key: 'study-setup',
+		userId: 1,
+		workspaceId: ws,
+		data: saved,
+		version: 1,
+		updatedAt: '2026-11-25T00:00:00Z',
+		deletedAt: null
+	});
 	ctx = testContext({
 		user: { id: 1 },
 		routes: {
@@ -89,7 +97,14 @@ function setup(scheme: Scheme, cardTypes: StudySetup['cardTypes']): void {
 beforeEach(() => {
 	vi.mocked(currentStudyDay).mockReturnValue(studyDay([]));
 	vi.mocked(getSchemes).mockResolvedValue([]);
-	vi.mocked(loadStudyData).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+	vi.mocked(loadStudyData).mockResolvedValue({
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
+	});
 	vi.mocked(fetchSchemeCharacters).mockResolvedValue([]);
 	vi.mocked(fetchCharacters).mockResolvedValue({ count: 0, chars: [] });
 	vi.mocked(getSchemeEntries).mockImplementation(async () => {
@@ -156,7 +171,9 @@ describe('the advanced study setup', () => {
 		const field = (await screen.findByLabelText('New cards')) as HTMLInputElement;
 		await fireEvent.change(field, { target: { value: '7' } });
 		expect(update).toHaveBeenLastCalledWith(1, { newLimit: 7 });
-		await waitFor(() => expect(saved).toMatchObject({ decks: ['general'], reviewLimit: 33, typeOrder: 'grouped', newLimit: 7 }));
+		await waitFor(() =>
+			expect(saved).toMatchObject({ decks: ['general'], reviewLimit: 33, typeOrder: 'grouped', newLimit: 7 })
+		);
 	});
 
 	it('saves a limit when it is changed, and refuses one out of range', async () => {
@@ -171,7 +188,14 @@ describe('the advanced study setup', () => {
 	});
 
 	it('"All decks" is the live all; unticking a deck makes the list explicit', async () => {
-		vi.mocked(loadStudyData).mockResolvedValue({ decks: [VERBS], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+		vi.mocked(loadStudyData).mockResolvedValue({
+			decks: [VERBS],
+			cards: [],
+			reviews: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		});
 		render(Page, { context: ctx.context });
 		const all = (await screen.findByRole('checkbox', { name: 'All decks' })) as HTMLInputElement;
 		expect(all.checked).toBe(true);
@@ -179,7 +203,9 @@ describe('the advanced study setup', () => {
 		expect(verbs.checked).toBe(true);
 		await fireEvent.click(verbs);
 		expect(update).toHaveBeenLastCalledWith(1, expect.objectContaining({ decks: ['general'] }));
-		await waitFor(() => expect((screen.getByRole('checkbox', { name: 'All decks' }) as HTMLInputElement).checked).toBe(false));
+		await waitFor(() =>
+			expect((screen.getByRole('checkbox', { name: 'All decks' }) as HTMLInputElement).checked).toBe(false)
+		);
 		// The last ticked deck stays ticked.
 		expect((screen.getByRole('checkbox', { name: /^General/ }) as HTMLInputElement).disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'All decks' }));
@@ -190,7 +216,10 @@ describe('the advanced study setup', () => {
 		vi.mocked(getSchemes).mockResolvedValue([charScheme]);
 		render(Page, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('radio', { name: 'By level' }));
-		expect(update).toHaveBeenLastCalledWith(1, expect.objectContaining({ mode: 'levels', schemeId: 3, levelName: 'N5' }));
+		expect(update).toHaveBeenLastCalledWith(
+			1,
+			expect.objectContaining({ mode: 'levels', schemeId: 3, levelName: 'N5' })
+		);
 	});
 
 	it('a card type saves at once; the last one stays selected', async () => {
@@ -203,7 +232,9 @@ describe('the advanced study setup', () => {
 
 	it('links the scheduling page', async () => {
 		render(Page, { context: ctx.context });
-		expect((await screen.findByRole('link', { name: /^Scheduling:/ })).getAttribute('href')).toBe('/study/scheduling');
+		expect((await screen.findByRole('link', { name: /^Scheduling:/ })).getAttribute('href')).toBe(
+			'/study/scheduling'
+		);
 	});
 });
 
@@ -229,7 +260,9 @@ describe('levels', () => {
 		setup(wordScheme, ['writing']);
 		vi.mocked(getSchemeEntries).mockResolvedValue([{ id: 1, kind: 'word', written: '日本' }] as never);
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(screen.getAllByText(/Level sessions study vocab cards only/).length).toBeGreaterThan(0));
+		await waitFor(() =>
+			expect(screen.getAllByText(/Level sessions study vocab cards only/).length).toBeGreaterThan(0)
+		);
 	});
 
 	it('shows "L of N learned" per level in the picker', async () => {
@@ -238,12 +271,26 @@ describe('levels', () => {
 			{ levelId: 31, name: 'N5', chars: new Set(['日', '月', '火', '水']) },
 			{ levelId: 32, name: 'N4', chars: new Set(['木']) }
 		]);
-		vi.mocked(fetchCharacters).mockResolvedValue({ count: 5, chars: ['日', '月', '火', '水', '木'].map((c, i) => ({ i: i + 1, c })) });
+		vi.mocked(fetchCharacters).mockResolvedValue({
+			count: 5,
+			chars: ['日', '月', '火', '水', '木'].map((c, i) => ({ i: i + 1, c }))
+		});
 		vi.mocked(loadStudyData).mockResolvedValue({
 			decks: [],
-			cards: [build.card({ id: 'c-vocab-11', kind: 'vocab', entryId: 11, written: '日月', deckIds: ['general'], createdAt: '2025-01-01T00:00:00Z' })],
+			cards: [
+				build.card({
+					id: 'c-vocab-11',
+					kind: 'vocab',
+					entryId: 11,
+					written: '日月',
+					deckIds: ['general'],
+					createdAt: '2025-01-01T00:00:00Z'
+				})
+			],
 			reviews: build.strongReviews('c-vocab-11'),
-			merged: 0, grammarRuns: [], courseEvents: []
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
 		});
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('option', { name: 'N5 — 2 of 4 learned' })).toBeTruthy();
@@ -265,7 +312,10 @@ describe('levels', () => {
 		render(Page, { context: ctx.context });
 		const level = (await screen.findByLabelText('Level', { selector: 'select' })) as HTMLSelectElement;
 		await fireEvent.change(level, { target: { value: 'N4' } });
-		expect(update).toHaveBeenLastCalledWith(1, expect.objectContaining({ mode: 'levels', schemeId: 3, levelName: 'N4' }));
+		expect(update).toHaveBeenLastCalledWith(
+			1,
+			expect.objectContaining({ mode: 'levels', schemeId: 3, levelName: 'N4' })
+		);
 	});
 });
 
@@ -275,11 +325,14 @@ describe('reverse and cloze', () => {
 			decks: [],
 			cards: [],
 			reviews: [],
-			merged: 0, grammarRuns: [], courseEvents: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
 			deckSettings: { general: { deckId: 'general', cardTypes, extra: {} } }
 		} as never);
 	}
-	const box = (name: string) => document.querySelector(`.types input[aria-describedby="type-${name}-info"]`) as HTMLInputElement | null;
+	const box = (name: string) =>
+		document.querySelector(`.types input[aria-describedby="type-${name}-info"]`) as HTMLInputElement | null;
 
 	it('shows Reverse and Cloze even when no deck enables them', async () => {
 		render(Page, { context: ctx.context });
@@ -306,7 +359,9 @@ describe('reverse and cloze', () => {
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(box('reverse')).not.toBeNull());
 		await fireEvent.click(box('reverse')!);
-		await waitFor(() => expect(saveDeckCardTypesForDecks).toHaveBeenCalledWith(expect.anything(), 1, ['general'], 'reverse', true));
+		await waitFor(() =>
+			expect(saveDeckCardTypesForDecks).toHaveBeenCalledWith(expect.anything(), 1, ['general'], 'reverse', true)
+		);
 		expect(update).toHaveBeenCalledWith(1, expect.objectContaining({ unchecked: [] }));
 		await waitFor(() => expect(box('reverse')!.checked).toBe(true));
 	});
@@ -342,14 +397,26 @@ describe('the day', () => {
 	it('words the day with the limits applied', async () => {
 		setup(charScheme, ['vocab']);
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(screen.getByText(/^Today:/).textContent).toBe('Today: 0 reviews and 3 new (daily limits applied)'));
+		await waitFor(() =>
+			expect(screen.getByText(/^Today:/).textContent).toBe('Today: 0 reviews and 3 new (daily limits applied)')
+		);
 	});
 
 	it('caps the new cards by the workspace limit', async () => {
 		setup(charScheme, ['vocab']);
-		vi.mocked(loadStudyData).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [], limits: { workspace: { new: 2 }, decks: {} } });
+		vi.mocked(loadStudyData).mockResolvedValue({
+			decks: [],
+			cards: [],
+			reviews: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
+			limits: { workspace: { new: 2 }, decks: {} }
+		});
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(screen.getByText(/^Today:/).textContent).toBe('Today: 0 reviews and 2 new (daily limits applied)'));
+		await waitFor(() =>
+			expect(screen.getByText(/^Today:/).textContent).toBe('Today: 0 reviews and 2 new (daily limits applied)')
+		);
 	});
 
 	it('shows the vacation banner on a vacation day', async () => {
@@ -359,8 +426,20 @@ describe('the day', () => {
 			decks: [],
 			cards: [],
 			reviews: [],
-			merged: 0, grammarRuns: [], courseEvents: [],
-			vacations: [{ version: 1, id: 'V', start: today, end, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
+			vacations: [
+				{
+					version: 1,
+					id: 'V',
+					start: today,
+					end,
+					scope: 'all',
+					createdDay: today,
+					createdAt: `${today}T00:00:00Z`
+				}
+			]
 		});
 		render(Page, { context: ctx.context });
 		expect((await screen.findByText(/Vacation until/)).textContent).toMatch(/^Vacation until \d+ \w+/);
@@ -378,14 +457,26 @@ describe('the day', () => {
 });
 
 describe('orders', () => {
-	const jiten = { id: 3, packId: 'jiten-frequency', name: 'Jiten frequency list', version: '1', language: 'ja', license: 'CC BY-SA 4.0', attribution: 'Jiten' };
+	const jiten = {
+		id: 3,
+		packId: 'jiten-frequency',
+		name: 'Jiten frequency list',
+		version: '1',
+		language: 'ja',
+		license: 'CC BY-SA 4.0',
+		attribution: 'Jiten'
+	};
 	const orderSelect = () => screen.getByLabelText('Order of new cards') as HTMLSelectElement;
 	const typeOrderSelect = () => screen.getByLabelText('Order of card types') as HTMLSelectElement;
 
 	it('offers most frequent first with a pack and saves the choice', async () => {
 		vi.mocked(getFrequencyPacks).mockResolvedValue([jiten] as never);
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect([...orderSelect().options].map((o) => o.textContent)).toContain('Most frequent first (Jiten frequency list)'));
+		await waitFor(() =>
+			expect([...orderSelect().options].map((o) => o.textContent)).toContain(
+				'Most frequent first (Jiten frequency list)'
+			)
+		);
 		expect(orderSelect().value).toBe('random');
 		await fireEvent.change(orderSelect(), { target: { value: 'frequency' } });
 		expect(update).toHaveBeenLastCalledWith(1, expect.objectContaining({ newOrder: { by: 'frequency' } }));
@@ -397,7 +488,9 @@ describe('orders', () => {
 			decks: [],
 			cards: [],
 			reviews: [],
-			merged: 0, grammarRuns: [], courseEvents: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
 			deckSettings: { general: { deckId: 'general', cardTypes: [], newOrder: { by: 'frequency' }, extra: {} } }
 		} as never);
 		saved = { ...defaultSetup(), decks: ['general', 'gone'], newOrder: 'deck' };
@@ -409,7 +502,9 @@ describe('orders', () => {
 	it('without a pack: no frequency option and the hint, then the type order', async () => {
 		vi.mocked(getFrequencyPacks).mockResolvedValue([]);
 		render(Page, { context: ctx.context });
-		const hint = await screen.findByText('No frequency list is installed for Japanese. An administrator can add one in Settings, Data; see Data and licences.');
+		const hint = await screen.findByText(
+			'No frequency list is installed for Japanese. An administrator can add one in Settings, Data; see Data and licences.'
+		);
 		expect([...orderSelect().options].map((o) => o.value)).toEqual(['random', 'deck', 'added']);
 		expect(hint.compareDocumentPosition(typeOrderSelect()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 	});
@@ -431,7 +526,14 @@ describe('the study cache (#193)', () => {
 	it('reloads its counts when the rows of the shown workspace change, not for another workspace', async () => {
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(loadStudyData).toHaveBeenCalledTimes(1));
-		vi.mocked(loadStudyData).mockResolvedValue({ decks: [], cards: [build.card({ id: 'late', entryId: 9 })], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+		vi.mocked(loadStudyData).mockResolvedValue({
+			decks: [],
+			cards: [build.card({ id: 'late', entryId: 9 })],
+			reviews: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		});
 		ctx.session.study.cache.markStale(2);
 		await tick();
 		expect(loadStudyData).toHaveBeenCalledTimes(1);
@@ -448,7 +550,14 @@ describe('the study cache (#193)', () => {
 
 describe('per-deck switches', () => {
 	it('lists every deck with its own switches', async () => {
-		vi.mocked(loadStudyData).mockResolvedValue({ decks: [VERBS], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+		vi.mocked(loadStudyData).mockResolvedValue({
+			decks: [VERBS],
+			cards: [],
+			reviews: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		});
 		render(Page, { context: ctx.context });
 		const toggle = await screen.findByRole('button', { name: 'Per-deck card types' });
 		await fireEvent.click(toggle);

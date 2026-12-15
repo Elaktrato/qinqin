@@ -510,12 +510,15 @@
         },
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "是",
           "form": "是",
           "reading": "",
+          "taiwan": "",
           "entryId": 8,
+          "bopomofo": "",
           "rank": 2,
           "topics": [
            "function"
@@ -525,7 +528,9 @@
           "key": "一",
           "form": "一",
           "reading": "",
+          "taiwan": "",
           "entryId": 11,
+          "bopomofo": "",
           "rank": 3,
           "topics": [
            "numbers"
@@ -535,7 +540,9 @@
           "key": "好",
           "form": "好",
           "reading": "",
+          "taiwan": "",
           "entryId": 9,
+          "bopomofo": "",
           "rank": 4,
           "topics": [
            "qualities"
@@ -545,7 +552,9 @@
           "key": "你好",
           "form": "你好",
           "reading": "",
+          "taiwan": "",
           "entryId": 1,
+          "bopomofo": "",
           "rank": 10,
           "topics": [
            "greetings"
@@ -555,7 +564,9 @@
           "key": "谢谢",
           "form": "谢谢",
           "reading": "",
+          "taiwan": "",
           "entryId": 2,
+          "bopomofo": "",
           "rank": 20,
           "topics": [
            "greetings"
@@ -565,7 +576,9 @@
           "key": "二",
           "form": "二",
           "reading": "",
+          "taiwan": "",
           "entryId": 12,
+          "bopomofo": "",
           "rank": 25,
           "topics": [
            "numbers"
@@ -631,12 +644,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "的",
           "form": "的",
           "reading": "",
+          "taiwan": "",
           "entryId": 7,
+          "bopomofo": "",
           "rank": 1,
           "topics": [
            "function"
@@ -646,7 +662,9 @@
           "key": "吃",
           "form": "吃",
           "reading": "",
+          "taiwan": "",
           "entryId": 3,
+          "bopomofo": "",
           "rank": 12,
           "topics": [
            "food",
@@ -657,7 +675,9 @@
           "key": "喝",
           "form": "喝",
           "reading": "",
+          "taiwan": "",
           "entryId": 4,
+          "bopomofo": "",
           "rank": 15,
           "topics": [
            "drink",
@@ -668,7 +688,9 @@
           "key": "水",
           "form": "水",
           "reading": "",
+          "taiwan": "",
           "entryId": 5,
+          "bopomofo": "",
           "rank": 16,
           "topics": [
            "drink"
@@ -678,7 +700,9 @@
           "key": "茶",
           "form": "茶",
           "reading": "",
+          "taiwan": "",
           "entryId": 10,
+          "bopomofo": "",
           "rank": 40,
           "topics": [
            "drink",
@@ -689,7 +713,9 @@
           "key": "米饭",
           "form": "米饭",
           "reading": "",
+          "taiwan": "",
           "entryId": 6,
+          "bopomofo": "",
           "rank": null,
           "topics": [
            "food"
@@ -764,12 +790,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "银行",
           "form": "银行",
           "reading": "",
+          "taiwan": "",
           "entryId": 14,
+          "bopomofo": "",
           "rank": 50,
           "topics": [
            "money",
@@ -780,7 +809,9 @@
           "key": "医院",
           "form": "医院",
           "reading": "",
+          "taiwan": "",
           "entryId": 15,
+          "bopomofo": "",
           "rank": null,
           "topics": [
            "health"
@@ -1113,12 +1144,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "a01",
           "form": "a01",
           "reading": "",
+          "taiwan": "",
           "entryId": 1,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1126,7 +1160,9 @@
           "key": "a02",
           "form": "a02",
           "reading": "",
+          "taiwan": "",
           "entryId": 2,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1134,7 +1170,9 @@
           "key": "a03",
           "form": "a03",
           "reading": "",
+          "taiwan": "",
           "entryId": 3,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1142,7 +1180,9 @@
           "key": "a04",
           "form": "a04",
           "reading": "",
+          "taiwan": "",
           "entryId": 4,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1150,7 +1190,9 @@
           "key": "a05",
           "form": "a05",
           "reading": "",
+          "taiwan": "",
           "entryId": 5,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1158,7 +1200,9 @@
           "key": "a06",
           "form": "a06",
           "reading": "",
+          "taiwan": "",
           "entryId": 6,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1166,7 +1210,9 @@
           "key": "a07",
           "form": "a07",
           "reading": "",
+          "taiwan": "",
           "entryId": 7,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1174,7 +1220,9 @@
           "key": "a08",
           "form": "a08",
           "reading": "",
+          "taiwan": "",
           "entryId": 8,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1182,7 +1230,9 @@
           "key": "a09",
           "form": "a09",
           "reading": "",
+          "taiwan": "",
           "entryId": 9,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1190,7 +1240,9 @@
           "key": "a10",
           "form": "a10",
           "reading": "",
+          "taiwan": "",
           "entryId": 10,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1198,7 +1250,9 @@
           "key": "a11",
           "form": "a11",
           "reading": "",
+          "taiwan": "",
           "entryId": 11,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1206,7 +1260,9 @@
           "key": "a12",
           "form": "a12",
           "reading": "",
+          "taiwan": "",
           "entryId": 12,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1214,7 +1270,9 @@
           "key": "a13",
           "form": "a13",
           "reading": "",
+          "taiwan": "",
           "entryId": 13,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1222,7 +1280,9 @@
           "key": "a14",
           "form": "a14",
           "reading": "",
+          "taiwan": "",
           "entryId": 14,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1230,7 +1290,9 @@
           "key": "a15",
           "form": "a15",
           "reading": "",
+          "taiwan": "",
           "entryId": 15,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1238,7 +1300,9 @@
           "key": "a16",
           "form": "a16",
           "reading": "",
+          "taiwan": "",
           "entryId": 16,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1246,7 +1310,9 @@
           "key": "a17",
           "form": "a17",
           "reading": "",
+          "taiwan": "",
           "entryId": 17,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          }
@@ -1328,12 +1394,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "b01",
           "form": "b01",
           "reading": "",
+          "taiwan": "",
           "entryId": 100,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1341,7 +1410,9 @@
           "key": "b02",
           "form": "b02",
           "reading": "",
+          "taiwan": "",
           "entryId": 101,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1349,7 +1420,9 @@
           "key": "b03",
           "form": "b03",
           "reading": "",
+          "taiwan": "",
           "entryId": 102,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1357,7 +1430,9 @@
           "key": "b04",
           "form": "b04",
           "reading": "",
+          "taiwan": "",
           "entryId": 103,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1365,7 +1440,9 @@
           "key": "b05",
           "form": "b05",
           "reading": "",
+          "taiwan": "",
           "entryId": 104,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1373,7 +1450,9 @@
           "key": "b06",
           "form": "b06",
           "reading": "",
+          "taiwan": "",
           "entryId": 105,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1381,7 +1460,9 @@
           "key": "b07",
           "form": "b07",
           "reading": "",
+          "taiwan": "",
           "entryId": 106,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          },
@@ -1389,7 +1470,9 @@
           "key": "b08",
           "form": "b08",
           "reading": "",
+          "taiwan": "",
           "entryId": 107,
+          "bopomofo": "",
           "rank": null,
           "topics": []
          }
@@ -1636,12 +1719,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "f1",
           "form": "f1",
           "reading": "",
+          "taiwan": "",
           "entryId": 1,
+          "bopomofo": "",
           "rank": 1,
           "topics": [
            "food"
@@ -1651,7 +1737,9 @@
           "key": "f3",
           "form": "f3",
           "reading": "",
+          "taiwan": "",
           "entryId": 3,
+          "bopomofo": "",
           "rank": 3,
           "topics": [
            "food"
@@ -1687,12 +1775,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "f2",
           "form": "f2",
           "reading": "",
+          "taiwan": "",
           "entryId": 2,
+          "bopomofo": "",
           "rank": 2,
           "topics": [
            "food"
@@ -1725,12 +1816,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "f4",
           "form": "f4",
           "reading": "",
+          "taiwan": "",
           "entryId": 4,
+          "bopomofo": "",
           "rank": 4,
           "topics": [
            "food"
@@ -1924,12 +2018,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "j:1",
           "form": "水",
           "reading": "みず",
+          "taiwan": "",
           "entryId": 11,
+          "bopomofo": "",
           "rank": 1,
           "topics": []
          },
@@ -1937,7 +2034,9 @@
           "key": "j:3",
           "form": "猫",
           "reading": "ねこ",
+          "taiwan": "",
           "entryId": 13,
+          "bopomofo": "",
           "rank": 2,
           "topics": []
          },
@@ -1945,7 +2044,9 @@
           "key": "j:2",
           "form": "犬",
           "reading": "いぬ",
+          "taiwan": "",
           "entryId": 12,
+          "bopomofo": "",
           "rank": 3,
           "topics": []
          }
@@ -1991,12 +2092,15 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [
          {
           "key": "j:4",
           "form": "山",
           "reading": "やま",
+          "taiwan": "",
           "entryId": 14,
+          "bopomofo": "",
           "rank": 5,
           "topics": []
          }
@@ -2150,6 +2254,7 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [],
         "lessons": []
        }
@@ -2178,6 +2283,7 @@
         "text": null,
         "focus": null,
         "test": true,
+        "for": null,
         "words": [],
         "lessons": [
          {
@@ -2197,6 +2303,847 @@
     "counts": {
      "candidates": 0,
      "placed": 0,
+     "byTopic": 0,
+     "unplaced": 0
+    }
+   }
+  },
+  {
+   "name": "notes, a set-up choice and sentences to build; a unit for one reading notation",
+   "note": "A start section gets no words, so its units hold only their own lessons. welcome: its notes come first, in course order; the note with a choice serves it (`choice`), the other `null`; a page with no examples serves `[]`, `asWritten` false unless set; a note with no checks serves `[]`. numbers: the note without `after` before the script lesson, the note with `after: script` right after it, then the sentences to build as one lesson `build` (after grammar lessons, before practice and reading). Every Chinese reading is served with its bopomofo, one space between syllables, a neutral-tone syllable with ˙ before it (吗), punctuation and hyphens dropped. zhuyin is for learners who see bopomofo (`for`); every other unit serves `for: null`.",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "chinese",
+          "title": {
+           "en": "Chinese"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Mandarin is written with characters."
+            }
+           }
+          ]
+         },
+         {
+          "id": "script",
+          "title": {
+           "en": "Which characters?"
+          },
+          "choice": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "Simplified or traditional."
+            },
+            "examples": [
+             {
+              "text": "学习",
+              "reading": "xuéxí",
+              "translation": {
+               "en": "study"
+              }
+             }
+            ],
+            "asWritten": true
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "Where is traditional used?"
+            },
+            "answer": {
+             "en": "Taiwan"
+            },
+            "wrong": [
+             {
+              "en": "Beijing"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "numbers",
+        "title": {
+         "en": "Numbers"
+        },
+        "test": false,
+        "characters": [
+         "一",
+         "二"
+        ],
+        "notes": [
+         {
+          "id": "counting",
+          "title": {
+           "en": "Counting"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "Eleven is ten-one."
+            },
+            "examples": [
+             {
+              "text": "十一",
+              "reading": "shíyī",
+              "translation": {
+               "en": "eleven"
+              }
+             }
+            ]
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "Which tone?"
+            },
+            "say": "一",
+            "answer": {
+             "en": "1st"
+            },
+            "wrong": [
+             {
+              "en": "2nd"
+             },
+             {
+              "en": "4th"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "hands",
+          "title": {
+           "en": "Before"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Numbers come next."
+            }
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "今天",
+           "星期一"
+          ],
+          "reading": "jīntiān xīngqī-yī.",
+          "translation": {
+           "en": "Today is Monday."
+          }
+         },
+         {
+          "tiles": [
+           "你",
+           "好",
+           "吗"
+          ],
+          "reading": "nǐ hǎo ma?",
+          "translation": {
+           "en": "How are you?"
+          }
+         }
+        ]
+       },
+       {
+        "id": "zhuyin",
+        "title": {
+         "en": "Bopomofo"
+        },
+        "for": "bopomofo",
+        "test": false,
+        "scripts": [
+         "bopomofo"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "levels": null,
+    "frequency": null,
+    "labels": [],
+    "grammar": []
+   },
+   "expect": {
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "source": {
+     "kind": "none",
+     "pack": null
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Start"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": false,
+        "for": null,
+        "words": [],
+        "lessons": [
+         {
+          "id": "note-chinese",
+          "kind": "note",
+          "title": {
+           "en": "Chinese"
+          },
+          "choice": null,
+          "pages": [
+           {
+            "body": {
+             "en": "Mandarin is written with characters."
+            },
+            "examples": [],
+            "asWritten": false
+           }
+          ],
+          "checks": []
+         },
+         {
+          "id": "note-script",
+          "kind": "note",
+          "title": {
+           "en": "Which characters?"
+          },
+          "choice": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "Simplified or traditional."
+            },
+            "examples": [
+             {
+              "text": "学习",
+              "reading": "xuéxí",
+              "taiwan": "",
+              "bopomofo": "ㄒㄩㄝˊ ㄒㄧˊ",
+              "translation": {
+               "en": "study"
+              }
+             }
+            ],
+            "asWritten": true
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "Where is traditional used?"
+            },
+            "answer": {
+             "en": "Taiwan"
+            },
+            "wrong": [
+             {
+              "en": "Beijing"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "numbers",
+        "title": {
+         "en": "Numbers"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [
+         "一",
+         "二"
+        ],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": false,
+        "for": null,
+        "words": [],
+        "lessons": [
+         {
+          "id": "note-hands",
+          "kind": "note",
+          "title": {
+           "en": "Before"
+          },
+          "choice": null,
+          "pages": [
+           {
+            "body": {
+             "en": "Numbers come next."
+            },
+            "examples": [],
+            "asWritten": false
+           }
+          ],
+          "checks": []
+         },
+         {
+          "id": "script",
+          "kind": "script",
+          "characters": [
+           "一",
+           "二"
+          ],
+          "scripts": []
+         },
+         {
+          "id": "note-counting",
+          "kind": "note",
+          "title": {
+           "en": "Counting"
+          },
+          "choice": null,
+          "pages": [
+           {
+            "body": {
+             "en": "Eleven is ten-one."
+            },
+            "examples": [
+             {
+              "text": "十一",
+              "reading": "shíyī",
+              "taiwan": "",
+              "bopomofo": "ㄕˊ ㄧ",
+              "translation": {
+               "en": "eleven"
+              }
+             }
+            ],
+            "asWritten": false
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "Which tone?"
+            },
+            "say": "一",
+            "answer": {
+             "en": "1st"
+            },
+            "wrong": [
+             {
+              "en": "2nd"
+             },
+             {
+              "en": "4th"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "build",
+          "kind": "build",
+          "items": [
+           {
+            "tiles": [
+             "今天",
+             "星期一"
+            ],
+            "reading": "jīntiān xīngqī-yī.",
+            "taiwan": "",
+            "bopomofo": "ㄐㄧㄣ ㄊㄧㄢ ㄒㄧㄥ ㄑㄧ ㄧ",
+            "translation": {
+             "en": "Today is Monday."
+            }
+           },
+           {
+            "tiles": [
+             "你",
+             "好",
+             "吗"
+            ],
+            "reading": "nǐ hǎo ma?",
+            "taiwan": "",
+            "bopomofo": "ㄋㄧˇ ㄏㄠˇ ˙ㄇㄚ",
+            "translation": {
+             "en": "How are you?"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "zhuyin",
+        "title": {
+         "en": "Bopomofo"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [
+         "bopomofo"
+        ],
+        "text": null,
+        "focus": null,
+        "test": false,
+        "for": "bopomofo",
+        "words": [],
+        "lessons": [
+         {
+          "id": "script",
+          "kind": "script",
+          "characters": [],
+          "scripts": [
+           "bopomofo"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 0,
+     "placed": 0,
+     "byTopic": 0,
+     "unplaced": 0
+    }
+   }
+  },
+  {
+   "name": "Taiwan readings: the course's word table over the dictionary's; a line's Taiwan reading gives its bopomofo",
+   "note": "The level words carry the dictionary's Taiwan reading where it gives one (CC-CEDICT \"Taiwan pr.\": 垃圾 lè sè). The course's `taiwan` table names 星期 xīng qí, which the dictionary does not, and replaces the dictionary's for 微 (here wéi, the same as the dictionary). 你好 has none: its Taiwan reading is empty. A Taiwan reading equal to the reading is dropped (和 here). Every word's bopomofo is of its Taiwan reading, else of its reading. An example and a sentence to build with a `taiwan` line serve it and take their bopomofo from it; a line without one serves an empty `taiwan`.",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "levels": {
+     "scheme": "hsk-test"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "taiwan": {
+     "星期": "xīng qí",
+     "微": "wéi"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "week",
+          "title": {
+           "en": "The week"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Taiwan reads 期 as qí."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "xīngqīyī",
+              "taiwan": "xīngqíyī",
+              "translation": {
+               "en": "Monday"
+              }
+             },
+             {
+              "text": "今天",
+              "reading": "jīntiān",
+              "translation": {
+               "en": "today"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "今天",
+           "星期一"
+          ],
+          "reading": "Jīntiān xīngqīyī.",
+          "taiwan": "Jīntiān xīngqíyī.",
+          "translation": {
+           "en": "Today is Monday."
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "one",
+      "level": 1,
+      "title": {
+       "en": "One"
+      },
+      "units": [
+       {
+        "id": "words",
+        "title": {
+         "en": "Words"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "levels": {
+     "pack": "hsk-test",
+     "levels": [
+      {
+       "name": "HSK 1",
+       "words": [
+        {
+         "key": "星期",
+         "form": "星期",
+         "reading": "xīng qī",
+         "entryId": 1
+        },
+        {
+         "key": "垃圾",
+         "form": "垃圾",
+         "reading": "lā jī",
+         "taiwan": "lè sè",
+         "entryId": 2
+        },
+        {
+         "key": "微",
+         "form": "微",
+         "reading": "wēi",
+         "taiwan": "wéi",
+         "entryId": 3
+        },
+        {
+         "key": "和",
+         "form": "和",
+         "reading": "hé",
+         "taiwan": "hé",
+         "entryId": 4
+        },
+        {
+         "key": "你好",
+         "form": "你好",
+         "reading": "nǐ hǎo",
+         "entryId": 5
+        }
+       ]
+      }
+     ]
+    },
+    "frequency": null,
+    "labels": [],
+    "grammar": []
+   },
+   "expect": {
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "source": {
+     "kind": "levels",
+     "pack": "hsk-test"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Start"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": false,
+        "for": null,
+        "words": [],
+        "lessons": [
+         {
+          "id": "note-week",
+          "kind": "note",
+          "title": {
+           "en": "The week"
+          },
+          "choice": null,
+          "pages": [
+           {
+            "body": {
+             "en": "Taiwan reads 期 as qí."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "xīngqīyī",
+              "taiwan": "xīngqíyī",
+              "bopomofo": "ㄒㄧㄥ ㄑㄧˊ ㄧ",
+              "translation": {
+               "en": "Monday"
+              }
+             },
+             {
+              "text": "今天",
+              "reading": "jīntiān",
+              "taiwan": "",
+              "bopomofo": "ㄐㄧㄣ ㄊㄧㄢ",
+              "translation": {
+               "en": "today"
+              }
+             }
+            ],
+            "asWritten": false
+           }
+          ],
+          "checks": []
+         },
+         {
+          "id": "build",
+          "kind": "build",
+          "items": [
+           {
+            "tiles": [
+             "今天",
+             "星期一"
+            ],
+            "reading": "Jīntiān xīngqīyī.",
+            "taiwan": "Jīntiān xīngqíyī.",
+            "bopomofo": "ㄐㄧㄣ ㄊㄧㄢ ㄒㄧㄥ ㄑㄧˊ ㄧ",
+            "translation": {
+             "en": "Today is Monday."
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "one",
+      "level": 1,
+      "levelName": "HSK 1",
+      "title": {
+       "en": "One"
+      },
+      "exam": true,
+      "units": [
+       {
+        "id": "words",
+        "title": {
+         "en": "Words"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "星期",
+          "form": "星期",
+          "reading": "xīng qī",
+          "taiwan": "xīng qí",
+          "entryId": 1,
+          "bopomofo": "ㄒㄧㄥ ㄑㄧˊ",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "垃圾",
+          "form": "垃圾",
+          "reading": "lā jī",
+          "taiwan": "lè sè",
+          "entryId": 2,
+          "bopomofo": "ㄌㄜˋ ㄙㄜˋ",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "微",
+          "form": "微",
+          "reading": "wēi",
+          "taiwan": "wéi",
+          "entryId": 3,
+          "bopomofo": "ㄨㄟˊ",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "和",
+          "form": "和",
+          "reading": "hé",
+          "taiwan": "",
+          "entryId": 4,
+          "bopomofo": "ㄏㄜˊ",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "你好",
+          "form": "你好",
+          "reading": "nǐ hǎo",
+          "taiwan": "",
+          "entryId": 5,
+          "bopomofo": "ㄋㄧˇ ㄏㄠˇ",
+          "rank": null,
+          "topics": []
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "星期",
+           "垃圾",
+           "微",
+           "和",
+           "你好"
+          ]
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 5,
+     "placed": 5,
      "byTopic": 0,
      "unplaced": 0
     }

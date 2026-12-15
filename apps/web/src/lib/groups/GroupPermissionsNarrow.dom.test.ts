@@ -45,7 +45,11 @@ describe('GroupPermissionsNarrow (a group admin)', () => {
 	});
 	it('turning one off narrows it for the group', async () => {
 		const narrowed = answer();
-		narrowed.permissions.changeLanguage = { ...narrowed.permissions.changeLanguage, narrowed: true, effective: false };
+		narrowed.permissions.changeLanguage = {
+			...narrowed.permissions.changeLanguage,
+			narrowed: true,
+			effective: false
+		};
 		vi.mocked(api.narrowGroupPermissions).mockResolvedValue(narrowed);
 		render(GroupPermissionsNarrow, { props: { groupId: 3 }, context: ctx.context });
 		const lang = await screen.findByRole('switch', { name: /^Change the interface language/ });
@@ -57,7 +61,11 @@ describe('GroupPermissionsNarrow (a group admin)', () => {
 
 	it('a load that answers after a save never puts back the old state or clears "Saved." (#369)', async () => {
 		const narrowed = answer();
-		narrowed.permissions.changeLanguage = { ...narrowed.permissions.changeLanguage, narrowed: true, effective: false };
+		narrowed.permissions.changeLanguage = {
+			...narrowed.permissions.changeLanguage,
+			narrowed: true,
+			effective: false
+		};
 		vi.mocked(api.narrowGroupPermissions).mockResolvedValue(narrowed);
 		const { component, rerender } = render(GroupPermissionsNarrow, { props: { groupId: 3 }, context: ctx.context });
 		void component;
@@ -72,7 +80,9 @@ describe('GroupPermissionsNarrow (a group admin)', () => {
 		late(answer());
 		await new Promise((r) => setTimeout(r, 0));
 		expect(screen.getByText('Saved.')).toBeTruthy();
-		expect(screen.getByRole('switch', { name: /^Change the interface language/ }).getAttribute('aria-checked')).toBe('false');
+		expect(
+			screen.getByRole('switch', { name: /^Change the interface language/ }).getAttribute('aria-checked')
+		).toBe('false');
 	});
 	it('a refused save says so', async () => {
 		vi.mocked(api.narrowGroupPermissions).mockRejectedValue(new Error('offline'));

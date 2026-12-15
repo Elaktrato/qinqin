@@ -117,7 +117,7 @@ func (s *adminAPI) handleGetSMTP(w http.ResponseWriter, r *http.Request) {
 	}
 	v, err := s.smtpView(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -140,7 +140,7 @@ func (s *adminAPI) handlePutSMTP(w http.ResponseWriter, r *http.Request) {
 	p, err := s.mail.Store.Prepare(r.Context(), req.input())
 	if err != nil {
 		if !writeSMTPInputError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -148,13 +148,13 @@ func (s *adminAPI) handlePutSMTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.mail.Store.Save(r.Context(), p, admin.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.auditSMTP(r.Context(), admin.ID, "saved")
 	v, err := s.smtpView(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, v)
@@ -178,7 +178,7 @@ func (s *adminAPI) handleDeleteSMTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.mail.Store.Delete(r.Context()); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.auditSMTP(r.Context(), admin.ID, "removed")
@@ -236,24 +236,24 @@ func (s *adminAPI) handleTestSMTP(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, mail.ErrNotConfigured) {
 			writeError(w, http.StatusConflict, "mail_unavailable", "Save the email settings first.")
 		} else if !writeSMTPInputError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
 	setting, err := auth.InterfaceLanguage(r.Context(), s.db, admin.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	msg, err := mail.Render(mail.KindTest, mail.Language(setting, r.Header.Get("Accept-Language")), mail.TemplateData{Site: p.Site()})
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	msg.To = to
 	raw, err := mail.Compose(mail.Sender{Address: p.FromAddress, Name: p.FromName}, msg, time.Now(), rand.Reader)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	err = s.mail.TransportFor(p).Send(r.Context(), p.FromAddress, to, raw)
@@ -269,6 +269,6 @@ func (s *adminAPI) handleTestSMTP(w http.ResponseWriter, r *http.Request) {
 		}
 		writeError(w, http.StatusBadGateway, "smtp_test_failed", "The test mail could not be sent ("+se.Category+").", extra)
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }

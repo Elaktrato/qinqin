@@ -7,6 +7,11 @@ export const READING_FIELDS: readonly { name: string; pattern: RegExp }[] = [
 	{ name: 'a sentence or draft reading (.pinyin)', pattern: /\.pinyin\b/ },
 	{ name: 'a reading value (reading.value, readings[n].value)', pattern: /\breadings?(\[\d+\])?\??\.value\b/ },
 	{ name: 'a plain reading string (.reading)', pattern: /\.reading\b(?![-\w])/ },
+	{ name: 'a bopomofo or Taiwan reading (.bopomofo, .taiwan)', pattern: /\.(bopomofo|taiwan)\b(?![-\w])/ },
+	{
+		name: "a line's or a word's reading for the learner (pinyinOf, wordReadings)",
+		pattern: /\b(pinyinOf|wordReadings)\(/
+	},
 	{ name: 'the trainer romanisation (.roman)', pattern: /\.roman\b/ },
 	{ name: 'a reading beside a word (readingBeside)', pattern: /\breadingBeside\(/ },
 	{ name: 'the popup reading line (readingLine)', pattern: /\breadingLine\(/ },
@@ -64,13 +69,23 @@ export function romanisationFindings(
 		seen.add(path);
 		if (path in exempt) continue;
 		if (!renderers.includes(path)) {
-			out.push({ path, problem: `prints ${fields.join(', ')} but is not in RENDERERS: render through useRomanisation() or ReadingText (lib/languages/useRomanisation.ts) and list it` });
+			out.push({
+				path,
+				problem: `prints ${fields.join(', ')} but is not in RENDERERS: render through useRomanisation() or ReadingText (lib/languages/useRomanisation.ts) and list it`
+			});
 		} else if (!usesHelper(source)) {
-			out.push({ path, problem: `prints ${fields.join(', ')} without asking the hidden-romanisation rule (useRomanisation, ReadingText or ReadingTable)` });
+			out.push({
+				path,
+				problem: `prints ${fields.join(', ')} without asking the hidden-romanisation rule (useRomanisation, ReadingText or ReadingTable)`
+			});
 		}
 	}
 	for (const path of [...renderers, ...Object.keys(exempt)]) {
-		if (!seen.has(path)) out.push({ path, problem: 'listed but prints no reading field any more (or is gone): take it off the list' });
+		if (!seen.has(path))
+			out.push({
+				path,
+				problem: 'listed but prints no reading field any more (or is gone): take it off the list'
+			});
 	}
 	return out;
 }

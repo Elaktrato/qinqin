@@ -19,7 +19,11 @@ const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(reso
  * or abort. A failed load counts as "not yet". Time is counted in sleeps, so
  * a test with an injected sleep needs no clock.
  */
-export async function pollUntil<T>(load: () => Promise<T | null>, done: (value: T) => boolean, opts: PollOptions = {}): Promise<T | null> {
+export async function pollUntil<T>(
+	load: () => Promise<T | null>,
+	done: (value: T) => boolean,
+	opts: PollOptions = {}
+): Promise<T | null> {
 	const interval = opts.intervalMs ?? 5000;
 	const timeout = opts.timeoutMs ?? 180000;
 	const sleep = opts.sleep ?? realSleep;
@@ -55,7 +59,10 @@ export const IN_FLIGHT_BACKOFF_MS: readonly number[] = [2000, 4000, 8000, 16000]
  * IN_FLIGHT_BACKOFF_MS while the server answers `in_flight` (the request did
  * not run); the last `in_flight`, an abort or any other error is thrown.
  */
-export async function sendRetryingInFlight<T>(send: () => Promise<T>, opts: Pick<PollOptions, 'sleep' | 'signal'> = {}): Promise<T> {
+export async function sendRetryingInFlight<T>(
+	send: () => Promise<T>,
+	opts: Pick<PollOptions, 'sleep' | 'signal'> = {}
+): Promise<T> {
 	const sleep = opts.sleep ?? realSleep;
 	for (let attempt = 0; ; attempt++) {
 		try {

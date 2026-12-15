@@ -36,7 +36,10 @@ async function fallBack<T>(err: unknown, offline: (() => Promise<T | null>) | un
 }
 
 /** withOffline runs online(); when it fails because the server cannot be reached, offline() may answer instead. */
-export async function withOffline<T>(online: () => Promise<T>, offline: (() => Promise<T | null>) | undefined): Promise<{ value: T; offline: boolean }> {
+export async function withOffline<T>(
+	online: () => Promise<T>,
+	offline: (() => Promise<T | null>) | undefined
+): Promise<{ value: T; offline: boolean }> {
 	try {
 		return { value: await online(), offline: false };
 	} catch (err) {
@@ -48,7 +51,12 @@ export async function withOffline<T>(online: () => Promise<T>, offline: (() => P
 export type OfflineSearch = (lang: string, q: string, opts: SearchOptions) => Promise<SearchHit[] | null>;
 
 /** searchOrOffline: GET /api/search, else the kept dictionaries; `offline` says which answered. */
-export async function searchOrOffline(lang: string, q: string, opts: SearchOptions, offline?: OfflineSearch): Promise<{ hits: SearchHit[]; offline: boolean }> {
+export async function searchOrOffline(
+	lang: string,
+	q: string,
+	opts: SearchOptions,
+	offline?: OfflineSearch
+): Promise<{ hits: SearchHit[]; offline: boolean }> {
 	const out = await withOffline(() => search(lang, q, opts), offline && (() => offline(lang, q, opts)));
 	return { hits: out.value, offline: out.offline };
 }
@@ -59,7 +67,10 @@ export async function searchOrOffline(lang: string, q: string, opts: SearchOptio
  * session shows a card's frame first and its entry when this settles; a few turns later the frame stands alone for a
  * moment, which the session's DOM tests read as a missing entry.
  */
-export function getEntryOrOffline(id: number, offline?: (id: number) => Promise<OfflineMarked<Entry> | null>): Promise<Entry> {
+export function getEntryOrOffline(
+	id: number,
+	offline?: (id: number) => Promise<OfflineMarked<Entry> | null>
+): Promise<Entry> {
 	return getEntry(id).catch((err: unknown) => fallBack<Entry>(err, offline && (() => offline(id))));
 }
 
@@ -69,10 +80,21 @@ export function isOfflineCopy<T extends object>(v: T): v is OfflineMarked<T> {
 }
 
 /** The device's lookup (the session's offlineDictionaries.lookup): null when no kept dictionary of the language. */
-export type OfflineLookup = (lang: string, text: string, offset: number, kinds?: string[]) => Promise<LookupResult[] | null>;
+export type OfflineLookup = (
+	lang: string,
+	text: string,
+	offset: number,
+	kinds?: string[]
+) => Promise<LookupResult[] | null>;
 
 /** The shape of lookupAt (and of the reader's cached lookup). */
-export type LookupFunction = (lang: string, text: string, offset: number, kinds?: string[], signal?: AbortSignal) => Promise<LookupResult[]>;
+export type LookupFunction = (
+	lang: string,
+	text: string,
+	offset: number,
+	kinds?: string[],
+	signal?: AbortSignal
+) => Promise<LookupResult[]>;
 
 /**
  * lookupOrOffline: the lookup `online` (the reader's cached GET /api/lookup), else the kept dictionaries' match. The
@@ -81,7 +103,12 @@ export type LookupFunction = (lang: string, text: string, offset: number, kinds?
 export function lookupOrOffline(online: LookupFunction, offline: OfflineLookup | undefined): LookupFunction {
 	if (offline === undefined) return online;
 	return async (lang, text, offset, kinds, signal) =>
-		(await withOffline(() => online(lang, text, offset, kinds, signal), () => (signal?.aborted ? Promise.resolve(null) : offline(lang, text, offset, kinds)))).value;
+		(
+			await withOffline(
+				() => online(lang, text, offset, kinds, signal),
+				() => (signal?.aborted ? Promise.resolve(null) : offline(lang, text, offset, kinds))
+			)
+		).value;
 }
 
 /** isOfflineMatch: some result of a lookup was matched on the device. */

@@ -14,7 +14,17 @@ const bankOrder = shuffleTokens(solution, seed);
 const ROW_TOP = { answer: 0, bank: 100 } as const;
 function fakeLayout(this: HTMLElement): DOMRect {
 	const rect = (left: number, top: number, width: number, height: number) =>
-		({ left, top, right: left + width, bottom: top + height, width, height, x: left, y: top, toJSON() {} }) as DOMRect;
+		({
+			left,
+			top,
+			right: left + width,
+			bottom: top + height,
+			width,
+			height,
+			x: left,
+			y: top,
+			toJSON() {}
+		}) as DOMRect;
 	const list = this.closest('ol, ul');
 	const which = list?.classList.contains('bank') ? 'bank' : 'answer';
 	if (this.tagName === 'OL' || this.tagName === 'UL') return rect(0, ROW_TOP[which], 400, 40);
@@ -170,7 +180,8 @@ describe('WordSaladBoard drag and drop (#291)', () => {
 	it('every tile is a drag handle (touch-action: none in the styles)', () => {
 		setup();
 		expect(bankOrder).toHaveLength(4);
-		for (const tile of bankRow().querySelectorAll('button')) expect(tile.hasAttribute('data-salad-tile')).toBe(true);
+		for (const tile of bankRow().querySelectorAll('button'))
+			expect(tile.hasAttribute('data-salad-tile')).toBe(true);
 	});
 });
 

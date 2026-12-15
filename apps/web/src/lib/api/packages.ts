@@ -76,21 +76,41 @@ export const PACKAGE_TYPES: readonly PackageType[] = [
 const TYPES: readonly string[] = PACKAGE_TYPES;
 const STATES: readonly string[] = ['building', 'ready', 'failed', 'deleted'];
 /** The package id grammar (catalogue.json idPattern). */
-export const PACKAGE_ID = /^(lexicon\.[a-z]{2,3}(-[a-z0-9]+)*|(levels|sentences|frequency|components|audio|grammar|strokes|lemma-rules|images|pitch)\.[a-z][a-z0-9]*(-[a-z0-9]+)*)$/;
+export const PACKAGE_ID =
+	/^(lexicon\.[a-z]{2,3}(-[a-z0-9]+)*|(levels|sentences|frequency|components|audio|grammar|strokes|lemma-rules|images|pitch)\.[a-z][a-z0-9]*(-[a-z0-9]+)*)$/;
 const ID = PACKAGE_ID;
 const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 const TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
 const CONTENT_HASH = /^sha256:[0-9a-f]{64}$/;
 const SHA = /^[0-9a-f]{64}$/;
 const TOP_KEYS = ['format', 'instanceId', 'languages', 'building', 'packages'];
-const ROW_KEYS = ['id', 'type', 'languages', 'formatVersion', 'revision', 'contentHash', 'sha256', 'bytes', 'url', 'state', 'builtAt', 'requires', 'optional', 'licenseTexts', 'sources', 'updatedAt', 'deletedAt'];
+const ROW_KEYS = [
+	'id',
+	'type',
+	'languages',
+	'formatVersion',
+	'revision',
+	'contentHash',
+	'sha256',
+	'bytes',
+	'url',
+	'state',
+	'builtAt',
+	'requires',
+	'optional',
+	'licenseTexts',
+	'sources',
+	'updatedAt',
+	'deletedAt'
+];
 const SOURCE_KEYS = ['type', 'packId', 'name', 'version', 'license', 'attribution', 'notice'];
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isTime = (v: unknown): v is string => typeof v === 'string' && TIME.test(v);
 const isInt = (v: unknown, min: number): v is number => Number.isInteger(v) && (v as number) >= min;
 const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((s) => typeof s === 'string');
-const sorted = (list: string[], strict: boolean) => list.every((s, i) => i === 0 || (strict ? list[i - 1] < s : list[i - 1] <= s));
+const sorted = (list: string[], strict: boolean) =>
+	list.every((s, i) => i === 0 || (strict ? list[i - 1] < s : list[i - 1] <= s));
 const keysOk = (o: Record<string, unknown>, keys: readonly string[], extra: readonly string[] = []) => {
 	const have = Object.keys(o);
 	return keys.every((k) => k in o) && have.every((k) => keys.includes(k) || extra.includes(k));
@@ -103,7 +123,8 @@ function sourceOk(raw: unknown): raw is PackageSource {
 function rowOk(raw: unknown): raw is CatalogueRow {
 	if (!isRecord(raw) || !keysOk(raw, ROW_KEYS, ['error'])) return false;
 	const r = raw;
-	if (typeof r.id !== 'string' || !ID.test(r.id) || typeof r.type !== 'string' || !TYPES.includes(r.type)) return false;
+	if (typeof r.id !== 'string' || !ID.test(r.id) || typeof r.type !== 'string' || !TYPES.includes(r.type))
+		return false;
 	if (r.id.split('.')[0] !== r.type) return false;
 	if (!isStrings(r.languages) || r.languages.length === 0 || !sorted(r.languages, true)) return false;
 	if (!isInt(r.formatVersion, 1) || !isInt(r.revision, 0) || !isInt(r.bytes, 0)) return false;

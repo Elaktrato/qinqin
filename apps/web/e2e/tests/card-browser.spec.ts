@@ -21,10 +21,16 @@ async function pulledCards(learner: Learner, ws: number): Promise<PulledCard[]> 
 }
 
 async function tagged(learner: Learner, ws: number): Promise<string[]> {
-	return (await pulledCards(learner, ws)).filter((c) => (c.extra.tags ?? []).includes('verbs')).map((c) => c.id).sort();
+	return (await pulledCards(learner, ws))
+		.filter((c) => (c.extra.tags ?? []).includes('verbs'))
+		.map((c) => c.id)
+		.sort();
 }
 
-test('filters in the address, a saved filter, a bulk tag with undo, a reset and the card panel', async ({ page, learner }) => {
+test('filters in the address, a saved filter, a bulk tag with undo, a reset and the card panel', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'vocab', written: '水' },
@@ -49,7 +55,10 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	// Saved as a named filter in the workspace.
 	await page.getByRole('button', { name: msg('flashcards.browse.saved.save') }).click();
 	await page.getByLabel(msg('flashcards.browse.saved.name')).fill('New words');
-	await page.getByRole('dialog').getByRole('button', { name: msg('common.action.save') }).click();
+	await page
+		.getByRole('dialog')
+		.getByRole('button', { name: msg('common.action.save') })
+		.click();
 	await expect
 		// The row may not exist on the server yet (404 until the write lands): keep polling.
 		.poll(async () =>
@@ -66,7 +75,10 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	await page.getByLabel(msg('flashcards.browse.selectAll', { count: 3 })).check();
 	await page.getByRole('button', { name: msg('flashcards.browse.bulk.addTag') }).click();
 	await page.getByRole('dialog').getByLabel(msg('flashcards.browse.tag.label')).fill('verbs');
-	await page.getByRole('dialog').getByRole('button', { name: msg('flashcards.browse.tag.add') }).click();
+	await page
+		.getByRole('dialog')
+		.getByRole('button', { name: msg('flashcards.browse.tag.add') })
+		.click();
 	const toast = page.getByText(msg('flashcards.browse.done.tagged', { count: 3, tag: 'verbs' }));
 	await expect(toast).toBeVisible();
 	// The toast offers Undo for 10 s (UNDO_MS) unless the pointer rests on it; under load the server poll below can
@@ -81,7 +93,10 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	await page.getByLabel(msg('flashcards.browse.selectRow', { word: '学校' })).check();
 	await page.getByRole('button', { name: msg('flashcards.browse.bulk.reset') }).click();
 	await expect(page.getByRole('dialog').getByText(msg('flashcards.browse.reset.text', { count: 1 }))).toBeVisible();
-	await page.getByRole('dialog').getByRole('button', { name: msg('flashcards.browse.reset.confirm', { count: 1 }) }).click();
+	await page
+		.getByRole('dialog')
+		.getByRole('button', { name: msg('flashcards.browse.reset.confirm', { count: 1 }) })
+		.click();
 	await expect
 		.poll(async () => (await pulledCards(learner, ws)).find((c) => c.id === `c-vocab-${school}`)?.extra.reset)
 		.toEqual(expect.objectContaining({ at: expect.any(String) }));

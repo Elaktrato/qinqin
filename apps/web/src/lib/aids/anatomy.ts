@@ -29,7 +29,11 @@ export function anatomyOf(
 	for (const glyph of components[char] ?? []) {
 		if (glyph === char || seen.has(glyph)) continue;
 		seen.add(glyph);
-		out.push({ glyph, meaning: meanings.get(glyph) ?? null, isRadical: radical !== undefined && glyph === radical });
+		out.push({
+			glyph,
+			meaning: meanings.get(glyph) ?? null,
+			isRadical: radical !== undefined && glyph === radical
+		});
 		if (out.length === MAX_PARTS) break;
 	}
 	return out;

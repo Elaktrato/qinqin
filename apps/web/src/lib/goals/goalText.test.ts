@@ -11,7 +11,13 @@ const SOURCES: ActivitySource[] = [
 	{ type: 'journal', feature: 'journal', unit: 'count' }
 ];
 
-function day(metric: GoalMetric | null, target: number | null, amount: number, status: GoalDay['status'] = 'open', unavailable = false): GoalDay {
+function day(
+	metric: GoalMetric | null,
+	target: number | null,
+	amount: number,
+	status: GoalDay['status'] = 'open',
+	unavailable = false
+): GoalDay {
 	return { day: '2026-11-16', status, metric, target, amount, fraction: 0, unavailable };
 }
 
@@ -47,7 +53,9 @@ describe('progressText', () => {
 	it('has built-in texts for the flashcards metrics', () => {
 		expect(progressText(day('flashcards:new', 10, 3), SOURCES)).toBe('3 of 10 new cards today');
 		expect(progressText(day('flashcards:new', 1, 0), SOURCES)).toBe('0 of 1 new card today');
-		expect(progressText(day('flashcards:studyTime', 20, 5), SOURCES)).toBe('5 of 20 minutes of flashcard study today');
+		expect(progressText(day('flashcards:studyTime', 20, 5), SOURCES)).toBe(
+			'5 of 20 minutes of flashcard study today'
+		);
 		expect(progressText(day('flashcards:studyTime', 1, 0), SOURCES)).toBe('0 of 1 minute of flashcard study today');
 	});
 
@@ -67,7 +75,9 @@ describe('shortText and ariaText', () => {
 	});
 
 	it('ariaText prefixes a reached goal', () => {
-		expect(ariaText(day('activity:review', 50, 62, 'met'), SOURCES)).toBe('Goal reached: 62 of 50 flashcard reviews today');
+		expect(ariaText(day('activity:review', 50, 62, 'met'), SOURCES)).toBe(
+			'Goal reached: 62 of 50 flashcard reviews today'
+		);
 		expect(ariaText(day('activity:review', 50, 32), SOURCES)).toBe('32 of 50 flashcard reviews today');
 	});
 });

@@ -8,6 +8,8 @@ import (
 	"testing"
 
 	"modernc.org/sqlite"
+
+	"qinqin/internal/db"
 )
 
 // Counter counts what a Counting database handle sent to SQLite: the
@@ -33,10 +35,11 @@ func (c *Counter) Reset() { c.statements.Store(0); c.transactions.Store(0) }
 func Counting(t testing.TB, path string) (*sql.DB, *Counter) {
 	t.Helper()
 	c := &Counter{}
-	sqlDB := sql.OpenDB(connector{dsn: path + "?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous(FULL)", c: c})
+	sqlDB := sql.OpenDB(connector{dsn: path + "?" + db.Params("FULL"), c: c})
 	if err := sqlDB.Ping(); err != nil {
 		t.Fatalf("dbtest: open %s: %v", path, err)
 	}
+	db.ConfigurePool(sqlDB)
 	t.Cleanup(func() { sqlDB.Close() })
 	return sqlDB, c
 }

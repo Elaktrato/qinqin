@@ -4,20 +4,18 @@
 // on a phone in Japanese with an account in Japanese, where saving English must turn the interface English at once
 // (the language reload) and on every later start, and switching workspaces shows each one's language.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { readLanguage } from '../../scripts/catalogue.mjs';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 const LABEL = 'Interface language in this workspace';
 
-const catalogues = join(import.meta.dirname, '..', '..', 'src', 'lib', 'i18n', 'messages');
 /** A message of the `lang` catalogue (these tests choose the language themselves, not by project). */
 function text(lang: string, key: string): string {
-	const value = (JSON.parse(readFileSync(join(catalogues, `${lang}.json`), 'utf8')) as Record<string, string>)[key];
+	const value = readLanguage(lang)[key];
 	if (value === undefined) throw new Error(`no message ${key} in ${lang}`);
 	return value;
 }
@@ -25,7 +23,8 @@ function text(lang: string, key: string): string {
 /** A language's name as the app writes it in `locale` (lib/i18n/format.ts languageName). */
 function languageName(page: Page, code: string, locale: string): Promise<string> {
 	return page.evaluate(
-		([c, l]) => new Intl.DisplayNames([l], { type: 'language', fallback: 'code', languageDisplay: 'dialect' }).of(c) ?? c,
+		([c, l]) =>
+			new Intl.DisplayNames([l], { type: 'language', fallback: 'code', languageDisplay: 'dialect' }).of(c) ?? c,
 		[code, locale]
 	);
 }
@@ -50,7 +49,10 @@ async function expectInterface(page: Page, lang: string): Promise<void> {
 /** Switches the workspace with the header's switcher (the phone's sheet), in the interface language `lang`. */
 async function switchTo(page: Page, lang: string, code: string): Promise<void> {
 	const prefix = text(lang, 'app.workspaces.picker.current').split('{label}')[0];
-	await page.getByRole('button', { name: new RegExp(`^${prefix}`) }).first().click();
+	await page
+		.getByRole('button', { name: new RegExp(`^${prefix}`) })
+		.first()
+		.click();
 	const name = await languageName(page, code, lang);
 	await page
 		.getByRole('dialog', { name: text(lang, 'app.workspaces.picker.list') })
@@ -81,7 +83,9 @@ test('a workspace chooses its interface language and goes back to the account se
 	await page.getByRole('button', { name: 'Save language' }).first().click();
 	const body = (await put).request().postDataJSON();
 	expect(body).toEqual({ settings: { interfaceLanguage: 'en' } });
-	await expect.poll(() => page.evaluate((id) => localStorage.getItem(`qq.interfaceLanguage.workspace.${id}`), zh)).toBe('en');
+	await expect
+		.poll(() => page.evaluate((id) => localStorage.getItem(`qq.interfaceLanguage.workspace.${id}`), zh))
+		.toBe('en');
 	expect(navigations).toBe(0);
 	const list = await learner.api.get<{ id: number; settings: Record<string, unknown> }[]>('/api/workspaces');
 	expect(list.find((w) => w.id === zh)?.settings.interfaceLanguage).toBe('en');
@@ -96,7 +100,9 @@ test('a workspace chooses its interface language and goes back to the account se
 	const cleared = saved(page);
 	await page.getByRole('button', { name: 'Save language' }).first().click();
 	expect((await cleared).request().postDataJSON()).toEqual({ settings: { interfaceLanguage: null } });
-	await expect.poll(() => page.evaluate((id) => localStorage.getItem(`qq.interfaceLanguage.workspace.${id}`), zh)).toBeNull();
+	await expect
+		.poll(() => page.evaluate((id) => localStorage.getItem(`qq.interfaceLanguage.workspace.${id}`), zh))
+		.toBeNull();
 	const after = await learner.api.get<{ id: number; settings: Record<string, unknown> }[]>('/api/workspaces');
 	expect(after.find((w) => w.id === zh)?.settings).not.toHaveProperty('interfaceLanguage');
 });
@@ -104,7 +110,10 @@ test('a workspace chooses its interface language and goes back to the account se
 test.describe('#484: a phone in Japanese, an account in Japanese', () => {
 	test.use({ locale: 'ja-JP' });
 
-	test('saving English in the Chinese workspace turns the interface English at once and on every later start', async ({ page, learner }) => {
+	test('saving English in the Chinese workspace turns the interface English at once and on every later start', async ({
+		page,
+		learner
+	}) => {
 		await learner.api.call('PUT', '/api/me/interface-language', { language: 'ja' });
 		const zh = learner.workspaces['zh'];
 		await rememberFirst(page, zh);
@@ -116,7 +125,10 @@ test.describe('#484: a phone in Japanese, an account in Japanese', () => {
 		// 表示言語 → English → 言語を保存: the page reloads into English (the hint says so).
 		await select.selectOption('en');
 		const put = saved(page);
-		await page.getByRole('button', { name: text('ja', 'settings.workspaces.interfaceLanguage.save') }).first().click();
+		await page
+			.getByRole('button', { name: text('ja', 'settings.workspaces.interfaceLanguage.save') })
+			.first()
+			.click();
 		expect((await put).request().postDataJSON()).toEqual({ settings: { interfaceLanguage: 'en' } });
 		await expectInterface(page, 'en');
 		await expect(page.getByLabel(LABEL)).toHaveValue('en');
@@ -133,20 +145,45 @@ test.describe('#484: a phone in Japanese, an account in Japanese', () => {
 		await again.close();
 	});
 
-	test('switching between the Japanese and the Chinese workspace shows each one\'s language', async ({ page, learner }) => {
+	test("switching between the Japanese and the Chinese workspace shows each one's language", async ({
+		page,
+		learner
+	}) => {
 		await learner.api.call('PUT', '/api/me/interface-language', { language: 'ja' });
-		await learner.api.call('PUT', `/api/workspaces/${learner.workspaces['zh']}`, { settings: { interfaceLanguage: 'en' } });
+		await learner.api.call('PUT', `/api/workspaces/${learner.workspaces['zh']}`, {
+			settings: { interfaceLanguage: 'en' }
+		});
 		await rememberFirst(page, learner.workspaces['ja']);
 		await page.goto('/search');
 		await expectInterface(page, 'ja');
 
 		await switchTo(page, 'ja', 'zh');
 		await expectInterface(page, 'en');
-		await expect.poll(() => page.evaluate(() => localStorage.getItem('qinqin.workspace'))).toBe(String(learner.workspaces['zh']));
+		await expect
+			.poll(() => page.evaluate(() => localStorage.getItem('qinqin.workspace')))
+			.toBe(String(learner.workspaces['zh']));
 
 		await switchTo(page, 'en', 'ja');
 		await expectInterface(page, 'ja');
 		await page.reload();
 		await expectInterface(page, 'ja');
+	});
+});
+
+// #549: Chromium reports its own languages (en-US) to a page while it is being left, not the ones Playwright's locale
+// emulates. A page left as soon as it showed Japanese could still be following the account's language (`me` and the
+// workspace list arriving late): it mirrored English for the next start and set the language-reload marker, so the
+// next page started in English and, when it was a reload, stayed in English (the boot-retry spec's flake, CI run
+// 49006734621). A page load now decides with the browser languages its start read.
+test.describe('#549: a browser in Japanese and an account that follows it', () => {
+	test.use({ locale: 'ja-JP', serviceWorkers: 'block' });
+
+	test('pages left as soon as they show Japanese start the next page in Japanese too', async ({ page }) => {
+		for (const path of ['/stats', '/practice', '/sources']) {
+			await page.goto(path);
+			await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+			await page.reload();
+			await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+		}
 	});
 });

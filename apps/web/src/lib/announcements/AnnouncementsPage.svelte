@@ -14,7 +14,9 @@
 	const store = session.announcements;
 	const lang = getLanguage();
 	const now = session.deps.now();
-	const items = $derived(store.list.map((a) => ({ a, text: pickText(a, lang), current: a.active && isActive(a, now) })));
+	const items = $derived(
+		store.list.map((a) => ({ a, text: pickText(a, lang), current: a.active && isActive(a, now) }))
+	);
 	const current = $derived(items.filter((x) => x.current));
 	const earlier = $derived(items.filter((x) => !x.current));
 
@@ -26,7 +28,10 @@
 		{#each group as { a, text } (a.id)}
 			<li>
 				<p class="from">
-					{a.group ? t('announcements.from.group', { name: a.group.name }) : t('announcements.from.server')} · {formatRelativeFrom(a.startsAt, now)}{#if a.severity === 'important'}
+					{a.group ? t('announcements.from.group', { name: a.group.name }) : t('announcements.from.server')} · {formatRelativeFrom(
+						a.startsAt,
+						now
+					)}{#if a.severity === 'important'}
 						· <strong>{t('announcements.severity.important')}</strong>{/if}
 				</p>
 				<h3 lang={text.lang}>{text.title}</h3>
@@ -39,7 +44,11 @@
 <div class="announcements">
 	<PageHead title={t('announcements.title')} back="/community" />
 	{#if store.failed && store.list.length === 0}
-		<StateNote kind="error" text={t('announcements.error.load')} action={{ label: t('common.action.retry'), onclick: () => void store.load() }} />
+		<StateNote
+			kind="error"
+			text={t('announcements.error.load')}
+			action={{ label: t('common.action.retry'), onclick: () => void store.load() }}
+		/>
 	{:else if store.loaded && items.length === 0}
 		<StateNote kind="empty" title={t('announcements.none')} />
 	{:else}

@@ -15,7 +15,13 @@ import * as build from '#lib/testing/study.ts';
 import { createSetupData } from './setupData.svelte';
 
 let ctx: TestContext;
-const jaScheme = { id: 3, name: 'JLPT', unit: 'word', language: 'ja', levels: [{ id: 1, ord: 1, name: 'N5' }] } as Scheme;
+const jaScheme = {
+	id: 3,
+	name: 'JLPT',
+	unit: 'word',
+	language: 'ja',
+	levels: [{ id: 1, ord: 1, name: 'N5' }]
+} as Scheme;
 const zhScheme = { ...jaScheme, id: 4, language: 'zh' } as Scheme;
 
 function deferred<T>() {
@@ -28,7 +34,9 @@ beforeEach(() => {
 	ctx = testContext();
 	vi.mocked(getSchemes).mockResolvedValue([jaScheme, zhScheme]);
 	vi.mocked(getSchemeEntries).mockResolvedValue([{ id: 9, kind: 'word', written: '水' }] as never);
-	vi.mocked(loadStudyData).mockResolvedValue(build.history({ decks: [{ id: 'd1', name: 'D', createdAt: '2026-01-01T00:00:00Z' }] }));
+	vi.mocked(loadStudyData).mockResolvedValue(
+		build.history({ decks: [{ id: 'd1', name: 'D', createdAt: '2026-01-01T00:00:00Z' }] })
+	);
 	vi.mocked(loadStudyHistory).mockResolvedValue(build.history({}));
 });
 afterEach(() => vi.clearAllMocks());

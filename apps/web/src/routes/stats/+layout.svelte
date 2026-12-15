@@ -46,20 +46,20 @@
 		{@render panel()}
 	</div>
 {:else}
-<FeatureGate id={STATS_ID}>
-	<div class="page-body progress">
-		{#if tabbed}
-			<h1 class="visually-hidden">{t('nav.progress')}</h1>
-			{#if tabs.length > 1}
-				<Tabs label={t('stats.tabsLabel')} tabs={tabItems} selected={active ?? ''} fill />
+	<FeatureGate id={STATS_ID}>
+		<div class="page-body progress">
+			{#if tabbed}
+				<h1 class="visually-hidden">{t('nav.progress')}</h1>
+				{#if tabs.length > 1}
+					<Tabs label={t('stats.tabsLabel')} tabs={tabItems} selected={active ?? ''} fill />
+				{/if}
+			{:else}
+				<PageHead title={panelLabel} back="/stats" backLabel={t('stats.backToProgress')} />
 			{/if}
-		{:else}
-			<PageHead title={panelLabel} back="/stats" backLabel={t('stats.backToProgress')} />
-		{/if}
 
-		{@render panel()}
-	</div>
-</FeatureGate>
+			{@render panel()}
+		</div>
+	</FeatureGate>
 {/if}
 
 <style>

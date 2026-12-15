@@ -37,7 +37,13 @@ Unknown members are refused (so is a `words` list).
     {"id": "…", "title": {"en": "…"}, "topics": ["food"], "grammar": ["<packId>:<lessonId>"],
      "characters": ["你"], "scripts": ["hiragana"],
      "text": {"title": "…", "body": "…", "translation": {"en": "…"}},
-     "focus": "listening" | "speaking", "test": true } ] } ] }
+     "focus": "listening" | "speaking", "test": true, "for": "pinyin" | "bopomofo",
+     "notes": [{"id": "…", "title": {"en": "…"}, "after": "script", "choice": "script" | "reading",
+                "pages": [{"body": {"en": "…"}, "examples": [{"text": "…", "reading": "…", "taiwan": "…", "translation": {"en": "…"}}],
+                           "asWritten": true}],
+                "checks": [{"prompt": {"en": "…"}, "say": "…", "answer": {"en": "…"}, "wrong": [{"en": "…"}]}]}],
+     "build": [{"tiles": ["今天", "星期一"], "reading": "…", "taiwan": "…", "translation": {"en": "…"}}] } ] } ],
+  "taiwan": {"星期": "xīng qí"} }
 ```
 
 - **Ids** (sections and units): `^[a-z0-9]+(-[a-z0-9]+)*$`, at most 64 bytes, unique across the course's sections
@@ -56,6 +62,29 @@ Unknown members are refused (so is a `words` list).
   Words of the text the learner has not reached show a reading and a gloss (plan §4, #224); the client works that out
   from the dictionary and the state's `met` and `known`.
 - **`test`** (default true): a unit test closes the unit. A start unit may have none.
+- **`for`**: `pinyin` or `bopomofo`: the unit is for learners who see that reading notation (a client leaves it out of
+  the course it shows while the learner's romanisation setting hides it; `settings/romanisation.json`). Absent: every
+  learner.
+- **`notes`** (at most 8): explanation lessons. A note has an id (unique in the unit, at most 59 bytes: its lesson is `note-<id>`, and a lesson id is at most 64), a title, 1–8 **pages** and up
+  to 8 **checks**. A page's `body` is text in the interface languages (`en` required, each at most 8000 bytes;
+  paragraphs split by a blank line) with up to 8 **examples** in the course's language (`text` and `reading` at most
+  400 bytes each, a `translation` like a title); `asWritten` keeps its Chinese as written (a page that compares the
+  scripts) rather than shown in the learner's script. A check has a `prompt`, an optional `say` (a text the voice
+  says, at most 400 bytes; without a voice the check is left out), an `answer` and 1–3 `wrong` answers (titles; none
+  equal to the answer or to each other in English). **`choice`** ends the note with a set-up choice: `script` (simplified or traditional, the
+  workspace setting `script`) or `reading` (pinyin, bopomofo or both, the workspace's romanisation switches; in a
+  Japanese course romaji shown or kana only, the `romaji` switch). `for` and `script` are for a Chinese course only,
+  and a choice for a Chinese or Japanese course. **`after:
+  "script"`** places the note right after the script lesson. In a Chinese course every example's and every sentence's
+  reading is pinyin that converts to bopomofo.
+- **Taiwan readings** (a Chinese course only): an example or a sentence to build may carry `taiwan`, its Taiwan reading
+  where it differs from `reading` (星期 is xīngqī on the mainland, xīngqí in Taiwan): pinyin that converts, at most 400
+  bytes, never without a `reading` nor equal to it. The course's **`taiwan`** (at most 2000) maps a dictionary key
+  (no spaces, at most 64 bytes) to its Taiwan reading where the dictionary does not give it (pinyin that converts,
+  spelled like the dictionary's readings, one syllable group per space: `"xīng qí"`). A client shows the Taiwan
+  reading's pinyin to a learner who reads traditional characters, and the bopomofo is always worked out from it.
+- **`build`** (at most 12): sentences to build, each 2–12 `tiles` in the right order, an optional `reading` and a
+  `translation`.
 - **`checkpoints`**: questions 0–200; `passPercent` 50–100, default 80 (unit) and 75 (section); a lesson check has
   no pass mark.
 
@@ -64,10 +93,13 @@ Unknown members are refused (so is a `words` list).
 `Fill(course, input)` is pure and deterministic. The input (`fill.json` `input`):
 
 - `levels`: the course's level pack, if installed: its levels in order, each with its listed words (derived characters
-  left out), each word `{key, form, reading, entryId}` — `key` the dictionary entry key (zh: the simplified form; ja
-  `j:<ent_seq>`), the word's id in events.
+  left out), each word `{key, form, reading, taiwan, entryId}` — `key` the dictionary entry key (zh: the simplified
+  form; ja `j:<ent_seq>`), the word's id in events; `taiwan` (optional, default `""`) the Taiwan reading the dictionary
+  gives for the word's pinyin (CC-CEDICT "Taiwan pr. [le4 se4]" on a line of that reading, tone-marked like the
+  readings; empty when it gives none or the same).
 - `frequency`: the first live frequency pack of the language (priority order): `{pack, rows: [{key, form, reading,
-  entryId, rank}]}` — the level words' ranks, or, without a level pack, the pack's top words.
+  taiwan, entryId, rank}]}` — the level words' ranks, or, without a level pack, the pack's top words (`taiwan` as a
+  level word's).
 - `labels`: topic labels by key; a word's topics are every row of its key, the word row first, then the senses
   (`topics.File.TopicsForKey`).
 - `grammar`: the installed grammar points.
@@ -90,13 +122,23 @@ that topic's allowed unit with the fewest words (ties: the earlier). Pass 2, in 
 the earliest allowed unit with room; if none has room, to the allowed unit with the fewest words (ties: the earlier).
 A unit's words are in teaching order. `counts.byTopic` counts pass-1 placements.
 
-**Lessons.** In path order: `script` (if the unit has characters or scripts: `{characters, scripts}`), the word
+**Lessons.** In path order: the notes without `after`, in the unit's order (`note-<id>`: `{title, choice, pages:
+[{body, examples: [{text, reading, taiwan, bopomofo, translation}], asWritten}], checks}`, `choice` null when none;
+`taiwan` the example's Taiwan reading, `""` when it has none; `bopomofo` is the Taiwan reading, or else the reading,
+in bopomofo for a Chinese course, one space between syllables, a neutral-tone syllable with ˙ before it, punctuation
+and hyphens dropped, else `""`), `script` (if the unit has characters or scripts: `{characters, scripts}`), the notes with `after: "script"`, the word
 lessons `words-1` … (`ceil(n/7)` lessons, sizes differing by at most one, the larger first: 5–7 words from 10 words
 on, one lesson of 1–7, two of 4–5 for 8 or 9), each grammar lesson `grammar-<lessonId>` (`{point, available}`) after
 word lesson `ceil(j·W/G)` (`j` its 1-based place, `W` word lessons, `G` grammar lessons; right after the script when
-the unit has no words), `practice` (if the unit has words), `listening`/`speaking` (its focus, if the unit has words),
+the unit has no words), `build` (if the unit has sentences to build: `{items: [{tiles, reading, taiwan,
+bopomofo, translation}]}`, the readings as an example's), `practice` (if the unit has words), `listening`/`speaking` (its focus, if the unit has words),
 `reading` (if it has a text). A lesson's JSON carries `id`, `kind` and its kind's members only. A client skips a lesson
-kind it does not know.
+kind it does not know. A filled unit carries `for` (its reading notation, or null) after `test`.
+
+**Words.** A unit's word is `{key, form, reading, taiwan, entryId, bopomofo, rank, topics}`. `taiwan` is the course's
+`taiwan` reading of the key when the course names one, else the input's; `""` when it equals `reading` and in a course
+of another language. `bopomofo` is `taiwan`, or else `reading`, in bopomofo as an example's (`""` outside Chinese or
+when the reading does not convert).
 
 **Nothing to practise is not served (#488).** A unit with no lesson and no test (a start unit with only a focus, a unit
 whose level has no words) is left out of the filled course, and a section left with no unit with it. A unit with a test

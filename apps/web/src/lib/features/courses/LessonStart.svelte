@@ -4,7 +4,7 @@
 	// as a row to the Grammar page), STEPS (its parts in order) and Start lesson as the one primary. The player shows
 	// it before a lesson's run; tests and exams start at once.
 	import { t } from '#lib/i18n/index.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { Button, PageHead, Row, SectionHeading } from '#lib/ui/index.ts';
 	import type { WordInfo } from './flow';
 	import type { LessonPart } from './lessonStart';
@@ -17,7 +17,8 @@
 		words,
 		grammar = null,
 		parts,
-		onstart
+		onstart,
+		variant
 	}: {
 		title: string;
 		kicker: string;
@@ -27,9 +28,12 @@
 		grammar?: string | null;
 		parts: readonly { part: LessonPart; count: number }[];
 		onstart: () => void;
+		variant?: ScriptVariant;
 	} = $props();
 
 	const PART_LABEL = {
+		learn: 'courses.start.part.learn',
+		choose: 'courses.start.part.choose',
 		meet: 'courses.start.part.meet',
 		characters: 'courses.start.part.characters',
 		scripts: 'courses.start.part.scripts',
@@ -39,14 +43,27 @@
 		practise: 'courses.start.part.practise'
 	} as const;
 
-	const lang = $derived(studyLang(language) ?? language);
+	const lang = $derived(studyLang(language, { variant }) ?? language);
 	const sub = $derived(
-		[words.length > 0 ? t('courses.start.words', { count: words.length }) : '', grammar ? t('courses.start.grammar') : ''].filter(Boolean).join(' · ')
+		[
+			words.length > 0 ? t('courses.start.words', { count: words.length }) : '',
+			grammar ? t('courses.start.grammar') : ''
+		]
+			.filter(Boolean)
+			.join(' · ')
 	);
 </script>
 
 <div class="lesson-start">
-	<PageHead {title} {kicker} {back} backLabel={t('courses.player.backToCourse')} big sub={sub || undefined} focusable />
+	<PageHead
+		{title}
+		{kicker}
+		{back}
+		backLabel={t('courses.player.backToCourse')}
+		big
+		sub={sub || undefined}
+		focusable
+	/>
 
 	{#if words.length > 0 || grammar}
 		<section aria-labelledby="lesson-start-learn">
@@ -97,7 +114,7 @@
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--space-3) var(--space-2);
 		list-style: none;
-		margin: var(--space-3) 0;
+		margin: 0 0 var(--space-3);
 		padding: 0;
 	}
 	.words li {

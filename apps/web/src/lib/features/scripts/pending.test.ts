@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { deriveProgress } from './progress';
-import { MAX_PENDING, clearDropped, flushPending, mergeLog, readDropped, readPending, withoutSent, writePending } from './pending';
+import {
+	MAX_PENDING,
+	clearDropped,
+	flushPending,
+	mergeLog,
+	readDropped,
+	readPending,
+	withoutSent,
+	writePending
+} from './pending';
 import { scriptPayload } from './events';
 
 function memory(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> & { data: Map<string, string> } {
@@ -58,7 +67,11 @@ describe('pending answers', () => {
 		writePending(s, 3, [ev('a')]);
 		let release = () => {};
 		let calls = 0;
-		const post = () => new Promise<void>((r) => { calls += 1; release = r; });
+		const post = () =>
+			new Promise<void>((r) => {
+				calls += 1;
+				release = r;
+			});
 		const first = flushPending(s, 3, post);
 		await flushPending(s, 3, post);
 		release();
@@ -80,7 +93,17 @@ describe('pending answers', () => {
 		expect(readPending(s, 3)).toEqual([]);
 		s.setItem('qinqin.scripts.pending.3', JSON.stringify([ev('a'), { type: 'review' }, ev('b', true, 9), 7]));
 		expect(readPending(s, 3).map((e) => e.id)).toEqual(['a']);
-		const bad = { getItem: () => { throw new Error('x'); }, setItem: () => { throw new Error('x'); }, removeItem: () => { throw new Error('x'); } };
+		const bad = {
+			getItem: () => {
+				throw new Error('x');
+			},
+			setItem: () => {
+				throw new Error('x');
+			},
+			removeItem: () => {
+				throw new Error('x');
+			}
+		};
 		expect(readPending(bad, 3)).toEqual([]);
 		expect(() => writePending(bad, 3, [ev('a')])).not.toThrow();
 	});

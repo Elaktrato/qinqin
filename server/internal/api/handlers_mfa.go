@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/url"
 	"time"
@@ -79,9 +80,9 @@ func otpauthURI(issuer, username, secret string) string {
 func (s *authAPI) writeMFAError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, auth.ErrMFAUnavailable):
-		writeError(w, http.StatusConflict, "secret_unavailable", "Two-factor authentication needs QINQIN_SECRET to be set on the server.")
+		writeError(w, http.StatusConflict, "secret_unavailable", "Authenticator apps are not set up on this server. Ask your administrator.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -130,7 +131,7 @@ func (s *server) checkSecondFactor(w http.ResponseWriter, r *http.Request, userI
 		}
 		writeError(w, http.StatusForbidden, "code_invalid", "That code is not right.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 	return false
 }
@@ -160,7 +161,7 @@ func (s *authAPI) handleTOTPSetup(w http.ResponseWriter, r *http.Request) {
 	} else {
 		has, err := auth.HasTOTP(r.Context(), s.db, p.User.ID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if has && !s.secondFactorOK(w, r, p.User.ID, req.Code) {
@@ -210,7 +211,7 @@ func (s *authAPI) handleTOTPConfirm(w http.ResponseWriter, r *http.Request) {
 	refund()
 	if p.Level == auth.LevelEnroll {
 		if err := auth.PromoteSession(r.Context(), s.db, p.User.ID, p.SessionID); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
@@ -242,7 +243,7 @@ func (s *authAPI) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	if !st.TOTP {
@@ -257,7 +258,7 @@ func (s *authAPI) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := auth.DisableTOTP(r.Context(), s.db, u.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -276,7 +277,7 @@ func (s *authAPI) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
 	}
 	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !st.SecondStep() {
@@ -288,7 +289,7 @@ func (s *authAPI) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
 	}
 	codes, err := auth.NewRecoveryCodes(r.Context(), s.db, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -305,8 +306,12 @@ func (s *authAPI) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
 func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	var req struct {
-		Enabled  bool   `json:"enabled"`
-		Password string `json:"password"`
+		Enabled bool `json:"enabled"`
+		// Turning the method off confirms like any own-account change
+		// (confirmOwn): a passkey confirmation, or the password and the
+		// second step it is (ownSecondStep: a code mailed by
+		// /api/account/confirm/code), not the password alone (#424).
+		ownProof
 	}
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -314,7 +319,7 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	if req.Enabled {
@@ -330,7 +335,10 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "mfa_required", "Two-step sign-in is required here: set up an authenticator before you turn off email codes.")
 		return
 	}
-	if p.Restriction() == "" && !s.verifyOwnPassword(w, r, p.User.ID, req.Password) {
+	// Either way the account's own second step (#424): turning emailed codes
+	// on beside an authenticator or a passkey adds a way to sign in without
+	// them, so it asks for them as adding a passkey does (#424 review).
+	if p.Restriction() == "" && !s.confirmOwn(w, r, p, req.ownProof, true) {
 		return
 	}
 	if req.Enabled && p.Level == auth.LevelEnroll {
@@ -338,7 +346,7 @@ func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.setEmailMethod(r.Context(), p.User.ID, req.Enabled); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]bool{"email": req.Enabled})
@@ -358,12 +366,42 @@ func (s *authAPI) setEmailMethod(ctx context.Context, userID int64, on bool) err
 // startEmailMethodConfirm mails a code to the (verified) address of an
 // enrolment session; a repeated call resends within the send limits.
 func (s *authAPI) startEmailMethodConfirm(w http.ResponseWriter, r *http.Request, u model.User) {
-	ch, err := auth.LoadUserChallenge(r.Context(), s.db, u.ID, auth.ChallengeMFAEnable)
+	s.mailUserCode(w, r, u, auth.ChallengeMFAEnable, mail.KindVerifyEmail)
+}
+
+// handleConfirmCode serves POST /api/account/confirm/code (#424): for an
+// account whose sign-in asks for an emailed code, it mails the code that
+// confirms a sensitive change (ownSecondStep) in place of an authenticator's.
+// 409 no_email_step for any other account; a repeated call resends within the
+// send limits.
+func (s *authAPI) handleConfirmCode(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
+	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
+	emailed, err := s.emailSecondStep(r.Context(), p.User, st)
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
+	if !emailed {
+		writeError(w, http.StatusConflict, "no_email_step", "This account does not confirm changes with an emailed code.")
+		return
+	}
+	s.mailUserCode(w, r, p.User, auth.ChallengeReauth, mail.KindConfirmChange)
+}
+
+// mailUserCode mails a fresh code of the user's challenge of this kind (made
+// when there is none) to their verified address and answers 202.
+func (s *authAPI) mailUserCode(w http.ResponseWriter, r *http.Request, u model.User, kind string, mailKind mail.Kind) {
+	ch, err := auth.LoadUserChallenge(r.Context(), s.db, u.ID, kind)
 	if errors.Is(err, auth.ErrChallengeInvalid) {
-		_, ch, err = auth.NewChallenge(r.Context(), s.db, auth.ChallengeMFAEnable, &u.ID, "", "")
+		_, ch, err = auth.NewChallenge(r.Context(), s.db, kind, &u.ID, "", "")
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	code, err := auth.SetCode(r.Context(), s.db, ch.ID)
@@ -372,9 +410,9 @@ func (s *authAPI) startEmailMethodConfirm(w http.ResponseWriter, r *http.Request
 	case errors.As(err, &ce):
 		writeRateLimitedAs(w, ce.Retry, "code requests")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
-		s.mailCode(u.ID, mail.KindVerifyEmail, *u.Email, code, r.Header.Get("Accept-Language"))
+		s.mailCode(u.ID, mailKind, *u.Email, code, r.Header.Get("Accept-Language"))
 		writeJSON(w, http.StatusAccepted, map[string]any{"confirm": true, "resendAfter": int(auth.ResendEvery.Seconds())})
 	}
 }
@@ -392,7 +430,7 @@ func (s *authAPI) handleMFAEmailConfirm(w http.ResponseWriter, r *http.Request) 
 	}
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if serr != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, serr)
 		return
 	}
 	if !s.emailMethodUsable(r.Context(), p.User, set) {
@@ -405,18 +443,18 @@ func (s *authAPI) handleMFAEmailConfirm(w http.ResponseWriter, r *http.Request) 
 	}
 	if _, err := auth.VerifyUserCode(r.Context(), s.db, p.User.ID, auth.ChallengeMFAEnable, req.Code); err != nil {
 		if !writeCodeError(w, err, true) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
 	refund()
 	if err := s.setEmailMethod(r.Context(), p.User.ID, true); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if p.Level == auth.LevelEnroll {
 		if err := auth.PromoteSession(r.Context(), s.db, p.User.ID, p.SessionID); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}

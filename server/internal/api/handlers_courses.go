@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"qinqin/internal/courses"
+	"qinqin/internal/httpcache"
 )
 
 // handleListCourses serves GET /api/courses[?language=<code>]: the installed course packs with their credits and
@@ -12,7 +13,7 @@ import (
 func (s *studyAPI) handleListCourses(w http.ResponseWriter, r *http.Request) {
 	list, err := courses.List(r.Context(), s.db, r.URL.Query().Get("language"))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"courses": list})
@@ -28,17 +29,17 @@ func (s *studyAPI) handleCourse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	etag := `"` + served.Fill + `"`
 	w.Header().Set("ETag", etag)
 	w.Header().Set("Cache-Control", "private, no-cache")
-	if etagMatches(r.Header.Get("If-None-Match"), etag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
-	w.Write(served.Body)
+	_, _ = w.Write(served.Body)
 }

@@ -1,16 +1,18 @@
 {
  "version": 1,
  "rule": "library-import",
- "_doc": "Importing your own text into the reader library (#69): POST /api/library/import. maxBytes caps one file, a paste and a fetched page. kinds are the form field kind's values; extensions map a file name's extension (lower case) to its format, anything else is sniffed; sources name the book's source for each kind and format. chapters: input text -> the chapters (title, paragraphs as plain text; a case with repeat appends line, repeated times, as paragraphs after the input and gives the chapter titles and paragraph counts). subtitles: input in format -> chapters (10-minute windows of the cue start, one cue per paragraph). language: the detection rule and cases (detected '' = Han only, fits both; empty: true = no Han and no kana, 422 import_empty). encodings: text encoded by the test in encoding (with a byte order mark when bom) is detected as encoding in a workspace of language; refused cases are bytes (hex) that no candidate reads (422 import_encoding). titles: the title of a book for a kind, file name, text and confirmed title. errors: the codes the route answers besides the common ones (auth/errors.json). Decoded by server/internal/library/textimport/contract_test.go and apps/web/src/lib/features/reader/textImport.test.ts.",
+ "_doc": "Importing your own text into the reader library (#69): POST /api/library/import. maxBytes caps one file, a paste and a fetched page. kinds are the form field kind's values (pdf: a PDF read on the device, pdf.json); extensions map a file name's extension (lower case) to its format, anything else is sniffed; sources name the book's source for each kind and format. chapters: input text -> the chapters (title, paragraphs as plain text; a case with repeat appends line, repeated times, as paragraphs after the input and gives the chapter titles and paragraph counts). subtitles: input in format -> chapters (10-minute windows of the cue start, one cue per paragraph) and each chapter's cues, [start, end] in milliseconds, one per paragraph (cueMaxMs: a start or end from there on is unreadable). language: the detection rule and cases (detected '' = Han only, fits both; empty: true = no Han and no kana, 422 import_empty). encodings: text encoded by the test in encoding (with a byte order mark when bom) is detected as encoding in a workspace of language; refused cases are bytes (hex) that no candidate reads (422 import_encoding). titles: the title of a book for a kind, file name, text and confirmed title. errors: the codes the route answers besides the common ones (auth/errors.json). Decoded by server/internal/library/textimport/contract_test.go and apps/web/src/lib/features/reader/textImport.test.ts.",
  "maxBytes": 20971520,
  "previewChapters": 50,
  "chapterMaxChars": 10000,
  "headingMaxChars": 40,
  "titleMaxChars": 200,
+ "cueMaxMs": 360000000,
  "kinds": [
   "paste",
   "file",
-  "url"
+  "url",
+  "pdf"
  ],
  "extensions": {
   ".txt": "text",
@@ -29,7 +31,8 @@
   "file:vtt": "subtitles",
   "file:ass": "subtitles",
   "file:epub": "upload",
-  "url": "web"
+  "url": "web",
+  "pdf": "pdf"
  },
  "chapters": [
   {
@@ -195,7 +198,7 @@
  ],
  "subtitles": [
   {
-   "name": "SRT: tags removed, a repeated cue dropped, lines joined, 10-minute chapters",
+   "name": "SRT: tags removed, a repeated cue dropped (the one before ends at its end), lines joined, 10-minute chapters",
    "format": "srt",
    "input": "1\n00:00:01,000 --> 00:00:03,000\n<i>你好</i>\n\n2\n00:00:04,000 --> 00:00:06,000\n你好\n\n3\n00:10:05,000 --> 00:10:07,000\n我是\n小明\n\n4\n00:10:08.500 --> 00:10:09,000\nHello\nworld {\\an8}\n",
    "want": [
@@ -203,6 +206,12 @@
      "title": "0:00:00",
      "paragraphs": [
       "你好"
+     ],
+     "cues": [
+      [
+       1000,
+       6000
+      ]
      ]
     },
     {
@@ -210,6 +219,16 @@
      "paragraphs": [
       "我是小明",
       "Hello world"
+     ],
+     "cues": [
+      [
+       605000,
+       607000
+      ],
+      [
+       608500,
+       609000
+      ]
      ]
     }
    ]
@@ -224,12 +243,28 @@
      "paragraphs": [
       "こんにちは&さようなら",
       "元気ですか"
+     ],
+     "cues": [
+      [
+       1000,
+       2500
+      ],
+      [
+       3000,
+       4000
+      ]
      ]
     },
     {
      "title": "1:00:00",
      "paragraphs": [
       "また ね"
+     ],
+     "cues": [
+      [
+       3600000,
+       3601000
+      ]
      ]
     }
    ]
@@ -245,11 +280,171 @@
       "第一句下一行",
       "第二句,还有逗号",
       "Hi there"
+     ],
+     "cues": [
+      [
+       1000,
+       3000
+      ],
+      [
+       5000,
+       7000
+      ],
+      [
+       8000,
+       9000
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ASS: drawings left out, an end before the start or unreadable is the start, no End field is the start",
+   "format": "ass",
+   "input": "[Script Info]\nScriptType: v4.00+\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.50,Default,,0,0,0,,{\\p1}m 0 0 l 100 0 100 100{\\p0}你好{\\b1}世界\nDialogue: 0,0:00:02.00,0:00:02.20,Default,,0,0,0,,{\\an7\\p2}m 0 0 l 10 10\nDialogue: 0,0:00:03.00,0:00:02.00,Default,,0,0,0,,再见\nDialogue: 0,0:00:04.00,x,Default,,0,0,0,,明天\n\n[Events]\nFormat: Start, Text\nDialogue: 0:00:05.00,后天\n",
+   "want": [
+    {
+     "title": "0:00:00",
+     "paragraphs": [
+      "你好世界",
+      "再见",
+      "明天",
+      "后天"
+     ],
+     "cues": [
+      [
+       1000,
+       2500
+      ],
+      [
+       3000,
+       3000
+      ],
+      [
+       4000,
+       4000
+      ],
+      [
+       5000,
+       5000
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SRT: a time from cueMaxMs on is no cue",
+   "format": "srt",
+   "input": "1\n00:00:01,000 --> 00:00:02,000\n你好\n\n2\n100:00:00,000 --> 100:00:01,000\n太晚\n\n3\n00:00:03,000 --> 100:00:00,000\n结尾\n",
+   "want": [
+    {
+     "title": "0:00:00",
+     "paragraphs": [
+      "你好",
+      "结尾"
+     ],
+     "cues": [
+      [
+       1000,
+       2000
+      ],
+      [
+       3000,
+       3000
+      ]
      ]
     }
    ]
   }
  ],
+ "subtitleLines": {
+  "_doc": "POST /api/library/import with lines=1 (#554): a subtitle file (kind file) read into its lines and stored nowhere, for a video's second subtitle (a translation, say). The subtitle rules above hold (the same reader), but no language is required and none is detected. cases: a file name and its text -> the 200 answer, {format, encoding, lines: [{start, end, text}]} in time order. refused: the error code of input that is not subtitles or has no cue.",
+  "cases": [
+   {
+    "name": "An English SRT: tags removed, a cue's lines joined with a space, a repeated cue extends the one before",
+    "filename": "ep.en.srt",
+    "input": "1\n00:00:00,500 --> 00:00:02,500\n<i>Hello,</i>\nChina!\n\n2\n00:00:02,500 --> 00:00:03,000\nHello, China!\n\n3\n00:00:03,000 --> 00:00:05,000\nI study Chinese.\n",
+    "want": {
+     "format": "srt",
+     "encoding": "UTF-8",
+     "lines": [
+      {
+       "start": 500,
+       "end": 3000,
+       "text": "Hello, China!"
+      },
+      {
+       "start": 3000,
+       "end": 5000,
+       "text": "I study Chinese."
+      }
+     ]
+    }
+   },
+   {
+    "name": "A German VTT by its content, settings ignored, sorted by start, past the first 10 minutes",
+    "filename": "Folge 1",
+    "input": "WEBVTT\n\n00:10:01.000 --> 00:10:02.000 align:start\nSpäter &amp; weiter\n\n00:00:01.000 --> 00:00:02.000\n<v Anna>Guten Tag!</v>\n",
+    "want": {
+     "format": "vtt",
+     "encoding": "UTF-8",
+     "lines": [
+      {
+       "start": 1000,
+       "end": 2000,
+       "text": "Guten Tag!"
+      },
+      {
+       "start": 601000,
+       "end": 602000,
+       "text": "Später & weiter"
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese ASS: overrides dropped, a missing end is the start",
+    "filename": "ep.ja.ass",
+    "input": "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\\i1}私は\\N学生です。\nDialogue: 0,0:00:04.00,x,Default,,0,0,0,,はい\n",
+    "want": {
+     "format": "ass",
+     "encoding": "UTF-8",
+     "lines": [
+      {
+       "start": 1000,
+       "end": 3000,
+       "text": "私は学生です。"
+      },
+      {
+       "start": 4000,
+       "end": 4000,
+       "text": "はい"
+      }
+     ]
+    }
+   }
+  ],
+  "refused": [
+   {
+    "name": "a text file is not subtitles",
+    "filename": "notes.txt",
+    "input": "Hello.\n",
+    "error": "import_unsupported"
+   },
+   {
+    "name": "plain text by its content",
+    "filename": "notes",
+    "input": "Hello.\n",
+    "error": "import_unsupported"
+   },
+   {
+    "name": "subtitles without a cue",
+    "filename": "empty.vtt",
+    "input": "WEBVTT\n\nNOTE nothing here\n",
+    "error": "import_empty"
+   }
+  ]
+ },
  "language": {
   "kanaShare": 0.05,
   "markerShare": 0.01,

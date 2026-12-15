@@ -24,7 +24,11 @@ async function prepareOffline(page: Page, cards: number): Promise<void> {
 }
 
 test('reviews graded offline are sent once when the browser is back online', async ({ page, context, learner }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written }))
+	);
 	const ws = learner.workspaces.ja;
 	await prepareOffline(page, WORDS.length);
 
@@ -33,7 +37,9 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	await page.goto('/study');
 	// The note at the top says so: "You’re offline", or "Can’t reach the server"
 	// when the page noticed the failed requests before the browser's offline event.
-	await expect(page.locator('[data-offline-note]').filter({ hasText: /You’re offline|Can’t reach the server/ })).toBeVisible();
+	await expect(
+		page.locator('[data-offline-note]').filter({ hasText: /You’re offline|Can’t reach the server/ })
+	).toBeVisible();
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	await expect(modal).toContainText('All due · 4');
 	const sessionStart = Date.now();
@@ -49,7 +55,10 @@ test('reviews graded offline are sent once when the browser is back online', asy
 		await expect(done.or(showAnswer)).toBeVisible();
 		if (await done.isVisible()) break;
 		expect(shown, 'the session ends').toBeLessThan(10);
-		const word = await page.getByRole('article', { name: 'Recognise card' }).getByText(new RegExp(`^(${WORDS.join('|')})$`)).innerText();
+		const word = await page
+			.getByRole('article', { name: 'Recognise card' })
+			.getByText(new RegExp(`^(${WORDS.join('|')})$`))
+			.innerText();
 		const name = expected.has(word) ? 'Good' : GRADES[expected.size];
 		if (!expected.has(word)) expected.set(word, [GRADE_VALUE[name]]);
 		await showAnswer.click();
@@ -75,12 +84,19 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	expect(new Set(sent.map((r) => r.id)).size).toBe(total);
 	for (const word of WORDS) {
 		const cardId = `c-vocab-${await learner.entryId('ja', word)}`;
-		const mine = sent.filter((r) => r.payload.cardId === cardId).sort((a, b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id));
-		expect(mine.map((r) => r.payload.grade), word).toEqual(expected.get(word));
+		const mine = sent
+			.filter((r) => r.payload.cardId === cardId)
+			.sort((a, b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id));
+		expect(
+			mine.map((r) => r.payload.grade),
+			word
+		).toEqual(expected.get(word));
 	}
 	for (const r of sent) {
 		const ts = Date.parse(r.ts);
-		expect(ts, `${r.payload.cardId} graded at ${r.ts}`).toBeGreaterThanOrEqual(Math.floor(sessionStart / 1000) * 1000);
+		expect(ts, `${r.payload.cardId} graded at ${r.ts}`).toBeGreaterThanOrEqual(
+			Math.floor(sessionStart / 1000) * 1000
+		);
 		// At most the second of the last grade, which ended before the browser went online.
 		expect(ts, `${r.payload.cardId} graded at ${r.ts}`).toBeLessThanOrEqual(Math.floor(lastGrade / 1000) * 1000);
 	}
@@ -132,6 +148,11 @@ test('a reverse card the decks switch on is saved for offline study too', async 
 	await expect(page.getByText('Everything saved offline is sent.')).toBeVisible();
 	// The two new reviews, after 水's earlier one from the fixture.
 	await expect
-		.poll(async () => (await learner.api.reviews(learner.workspaces.ja)).slice(1).map((r) => r.payload.mode).sort())
+		.poll(async () =>
+			(await learner.api.reviews(learner.workspaces.ja))
+				.slice(1)
+				.map((r) => r.payload.mode)
+				.sort()
+		)
 		.toEqual(['reverse', 'vocab']);
 });

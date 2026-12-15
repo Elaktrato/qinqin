@@ -19,7 +19,13 @@ export const MAX_MARK_ITEM_LENGTH = 400;
 
 export type NotebookGroup = 'words' | 'characters' | 'tones' | 'grammar' | 'course';
 /** The groups in the order the notebook shows them. */
-export const NOTEBOOK_GROUPS: readonly NotebookGroup[] = Object.freeze<NotebookGroup[]>(['words', 'characters', 'tones', 'grammar', 'course']);
+export const NOTEBOOK_GROUPS: readonly NotebookGroup[] = Object.freeze<NotebookGroup[]>([
+	'words',
+	'characters',
+	'tones',
+	'grammar',
+	'course'
+]);
 
 /** The group of a drill's items; a drill not listed is in DEFAULT_DRILL_GROUP. */
 export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.freeze({
@@ -79,7 +85,9 @@ export interface NotebookItem {
 }
 
 /** A readable mark: a removal by hand of one item, or a clear of every item. */
-export type NotebookMark = { id: string; ts: string; at: number } & ({ action: 'remove'; item: string } | { action: 'clear' });
+export type NotebookMark = { id: string; ts: string; at: number } & (
+	{ action: 'remove'; item: string } | { action: 'clear' }
+);
 
 const NOT_IN_ITEM = /[\p{White_Space}\p{Cc}]/u;
 
@@ -149,18 +157,33 @@ function courseOutcomes(events: readonly StudyEvent[]): NotebookOutcome[] {
 		const prefix = `course:${c.course}`;
 		if (c.kind === 'lesson-finished') {
 			if (c.total <= 0) return;
-			out.push({ ...base, item: `${prefix}:lesson:${c.unit}:${c.lesson}`, wrong: !passes(c.score, c.total), ref: { source: 'course', course: c.course, check: 'lesson', unit: c.unit, lesson: c.lesson } });
+			out.push({
+				...base,
+				item: `${prefix}:lesson:${c.unit}:${c.lesson}`,
+				wrong: !passes(c.score, c.total),
+				ref: { source: 'course', course: c.course, check: 'lesson', unit: c.unit, lesson: c.lesson }
+			});
 		} else if (c.kind === 'unit-test') {
 			// A failed early test (taken to skip ahead) is no mistake: the unit was not studied yet.
 			if (!c.passed && c.early) return;
-			out.push({ ...base, item: `${prefix}:unit:${c.unit}`, wrong: !c.passed, ref: { source: 'course', course: c.course, check: 'unit', unit: c.unit } });
+			out.push({
+				...base,
+				item: `${prefix}:unit:${c.unit}`,
+				wrong: !c.passed,
+				ref: { source: 'course', course: c.course, check: 'unit', unit: c.unit }
+			});
 		} else if (c.kind === 'section-exam') {
 			if (!c.passed) {
 				// A placement step: the course's next event is a placement.
 				const next = parsed.slice(i + 1).find((x) => x.c.course === c.course);
 				if (next?.c.kind === 'placement') return;
 			}
-			out.push({ ...base, item: `${prefix}:section:${c.section}`, wrong: !c.passed, ref: { source: 'course', course: c.course, check: 'section', section: c.section } });
+			out.push({
+				...base,
+				item: `${prefix}:section:${c.section}`,
+				wrong: !c.passed,
+				ref: { source: 'course', course: c.course, check: 'section', section: c.section }
+			});
 		}
 	});
 	return out;
@@ -170,19 +193,45 @@ function courseOutcomes(events: readonly StudyEvent[]): NotebookOutcome[] {
  * notebookOutcomes: every answer of the history that says something about an item, in replay order (instant, then
  * id): reviews (live, on the surviving card), drill answers, grammar runs and course events.
  */
-export function notebookOutcomes(history: Pick<StudyHistory, 'reviews' | 'grammarRuns' | 'drillAnswers' | 'courseEvents'>): NotebookOutcome[] {
+export function notebookOutcomes(
+	history: Pick<StudyHistory, 'reviews' | 'grammarRuns' | 'drillAnswers' | 'courseEvents'>
+): NotebookOutcome[] {
 	const out: NotebookOutcome[] = [];
 	for (const r of history.reviews) {
 		if (!isValidReview(r)) continue;
 		const { cardId, grade, mode } = r.payload;
-		out.push({ id: r.id, ts: r.ts, at: Date.parse(r.ts), item: cardItemKey(cardId), wrong: grade === 1, ref: { source: 'card', cardId }, detail: { mode, grade } });
+		out.push({
+			id: r.id,
+			ts: r.ts,
+			at: Date.parse(r.ts),
+			item: cardItemKey(cardId),
+			wrong: grade === 1,
+			ref: { source: 'card', cardId },
+			detail: { mode, grade }
+		});
 	}
 	for (const a of history.drillAnswers ?? []) {
-		out.push({ id: a.id, ts: a.ts, at: a.at, item: drillItemKey(a.drill, a.item), wrong: a.grade === 1, ref: { source: 'drill', drill: a.drill, item: a.item }, detail: { mode: a.mode, grade: a.grade } });
+		out.push({
+			id: a.id,
+			ts: a.ts,
+			at: a.at,
+			item: drillItemKey(a.drill, a.item),
+			wrong: a.grade === 1,
+			ref: { source: 'drill', drill: a.drill, item: a.item },
+			detail: { mode: a.mode, grade: a.grade }
+		});
 	}
 	for (const g of history.grammarRuns ?? []) {
 		if (g.total <= 0) continue;
-		out.push({ id: g.id, ts: g.ts, at: g.at, item: grammarItemKey(g.point), wrong: !isLearned(g.score, g.total), ref: { source: 'grammar', point: g.point }, detail: { mode: g.mode, score: g.score, total: g.total } });
+		out.push({
+			id: g.id,
+			ts: g.ts,
+			at: g.at,
+			item: grammarItemKey(g.point),
+			wrong: !isLearned(g.score, g.total),
+			ref: { source: 'grammar', point: g.point },
+			detail: { mode: g.mode, score: g.score, total: g.total }
+		});
 	}
 	out.push(...courseOutcomes(history.courseEvents ?? []));
 	return out.sort((a, b) => a.at - b.at || compareById(a, b));
@@ -256,9 +305,24 @@ export function notebookItems(
 			full = ref;
 			group = refGroup(ref);
 		}
-		items.push({ key, group, since: entry.since, last: ts, mistakes: entry.mistakes, right: entry.right, ref: full, wrong: { ...detail }, lastAt: at });
+		items.push({
+			key,
+			group,
+			since: entry.since,
+			last: ts,
+			mistakes: entry.mistakes,
+			right: entry.right,
+			ref: full,
+			wrong: { ...detail },
+			lastAt: at
+		});
 	}
 	const groupIndex = (g: NotebookGroup) => NOTEBOOK_GROUPS.indexOf(g);
-	items.sort((a, b) => groupIndex(a.group) - groupIndex(b.group) || b.lastAt - a.lastAt || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+	items.sort(
+		(a, b) =>
+			groupIndex(a.group) - groupIndex(b.group) ||
+			b.lastAt - a.lastAt ||
+			(a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
+	);
 	return items.map(({ lastAt: _, ...item }) => item);
 }

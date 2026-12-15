@@ -3,7 +3,6 @@
 package webdist
 
 import (
-	"bytes"
 	"embed"
 	"errors"
 	"io"
@@ -12,6 +11,7 @@ import (
 	"mime"
 	"net/http"
 	"path"
+	"strconv"
 	"strings"
 )
 
@@ -77,8 +77,14 @@ func absent(err error) bool {
 // never a silent SPA fallback. Every response carries nosniff; index.html
 // is no-store, content-hashed _app/immutable files are cached for a year,
 // the service worker, manifest and boot/ scripts are no-cache and icons are
-// cached a day.
+// cached a day. Every file carries a strong ETag, so a revalidation is a
+// 304; a file with a precompressed copy beside it (name.br, name.gz, written
+// by the web build) is sent in the coding the browser accepts (files.go),
+// and the copy itself is not served at its own path. ETags and copies are
+// worked out once per file and kept, so fsys must not change while the
+// handler serves it.
 func Handler(fsys fs.FS) http.Handler {
+	s := &server{fsys: fsys}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			w.Header().Set("Allow", "GET, HEAD")
@@ -91,7 +97,7 @@ func Handler(fsys fs.FS) http.Handler {
 		if name == "" {
 			name = "index.html"
 		}
-		found, err := serveFile(w, r, fsys, name)
+		found, err := s.serveFile(w, r, name)
 		if err != nil {
 			serveFailure(w, name, err)
 			return
@@ -101,7 +107,7 @@ func Handler(fsys fs.FS) http.Handler {
 		}
 		// Unknown paths are SPA routes; unknown assets also get the index,
 		// which is what adapter-static's fallback promises.
-		serveIndex(w, r, fsys)
+		s.serveIndex(w, r)
 	})
 }
 
@@ -111,13 +117,35 @@ func serveFailure(w http.ResponseWriter, name string, err error) {
 	http.Error(w, "internal server error", http.StatusInternalServerError)
 }
 
+// cacheControl is the Cache-Control policy of a served file, "" for none.
+func cacheControl(name string) string {
+	switch {
+	case name == "index.html":
+		return cacheNoStore
+	case strings.HasPrefix(name, immutablePrefix):
+		return cacheImmutable
+	// The worker and the manifest are revalidated on every load so an update
+	// is seen at once; icons change rarely and may be reused for a day. The
+	// worker lives at the root, so its scope is "/" without extra headers.
+	// The first-paint scripts (boot/, #326: the policy allows no inline
+	// script) change with the app, so they are revalidated too.
+	case name == "service-worker.js" || name == "manifest.webmanifest" || strings.HasPrefix(name, "boot/"):
+		return cacheNoCache
+	case name == "favicon.svg" || strings.HasPrefix(name, "icons/"):
+		return cacheDay
+	}
+	return ""
+}
+
 // serveFile writes the named regular file, reporting whether it existed. A
-// missing file or directory is (false, nil); any other failure is an error.
-// http.ServeContent handles HEAD, ranges, and content length; the type is
-// taken from the extension because sniffing would label scripts and styles
-// as text/plain.
-func serveFile(w http.ResponseWriter, r *http.Request, fsys fs.FS, name string) (bool, error) {
-	info, err := fs.Stat(fsys, name)
+// missing file or directory is (false, nil), and so is a precompressed copy
+// (name.br, name.gz beside name): copies are only sent in place of their
+// file; any other failure is an error.
+// http.ServeContent handles HEAD, ranges, If-None-Match and content length
+// over the open file (nothing is copied); the type is taken from the
+// extension because sniffing would label scripts and styles as text/plain.
+func (s *server) serveFile(w http.ResponseWriter, r *http.Request, name string) (bool, error) {
+	info, err := fs.Stat(s.fsys, name)
 	if err != nil {
 		if absent(err) {
 			return false, nil
@@ -127,39 +155,56 @@ func serveFile(w http.ResponseWriter, r *http.Request, fsys fs.FS, name string) 
 	if !info.Mode().IsRegular() {
 		return false, nil
 	}
-	data, err := fs.ReadFile(fsys, name)
+	if copied, err := s.isCopy(name); copied || err != nil {
+		return false, err
+	}
+	f, err := s.file(name, info.Size())
 	if err != nil {
 		if absent(err) {
 			return false, nil
 		}
 		return false, err
 	}
-	if ctype := contentType(name); ctype != "" {
-		w.Header().Set("Content-Type", ctype)
+	ctype := contentType(name)
+	rep := f.identity
+	if v := f.negotiate(r, ctype); v != nil {
+		rep = *v
 	}
-	switch {
-	case name == "index.html":
-		w.Header().Set("Cache-Control", cacheNoStore)
-	case strings.HasPrefix(name, immutablePrefix):
-		w.Header().Set("Cache-Control", cacheImmutable)
-	// The worker and the manifest are revalidated on every load so an update
-	// is seen at once; icons change rarely and may be reused for a day. The
-	// worker lives at the root, so its scope is "/" without extra headers.
-	// The first-paint scripts (boot/, #326: the policy allows no inline
-	// script) change with the app, so they are revalidated too.
-	case name == "service-worker.js" || name == "manifest.webmanifest" || strings.HasPrefix(name, "boot/"):
-		w.Header().Set("Cache-Control", cacheNoCache)
-	case name == "favicon.svg" || strings.HasPrefix(name, "icons/"):
-		w.Header().Set("Cache-Control", cacheDay)
+	// Open before writing any header, so the index or the error page that
+	// answers a failed open carries only its own headers.
+	body, err := s.open(rep.name)
+	if err != nil {
+		if absent(err) {
+			return false, nil
+		}
+		return false, err
 	}
-	http.ServeContent(w, r, info.Name(), info.ModTime(), bytes.NewReader(data))
+	defer body.Close()
+	h := w.Header()
+	if ctype != "" {
+		h.Set("Content-Type", ctype)
+	}
+	if cc := cacheControl(name); cc != "" {
+		h.Set("Cache-Control", cc)
+	}
+	if len(f.variants) > 0 {
+		h.Add("Vary", "Accept-Encoding")
+	}
+	h.Set("ETag", rep.etag)
+	if rep.coding != "" {
+		h.Set("Content-Encoding", rep.coding)
+		// ServeContent leaves the length out when a coding is set; the
+		// stored copy's size is the length on the wire.
+		h.Set("Content-Length", strconv.FormatInt(rep.size, 10))
+	}
+	http.ServeContent(w, r, name, info.ModTime(), body)
 	return true, nil
 }
 
 // serveIndex serves the SPA entry point, or the placeholder when the build
 // does not contain one.
-func serveIndex(w http.ResponseWriter, r *http.Request, fsys fs.FS) {
-	found, err := serveFile(w, r, fsys, "index.html")
+func (s *server) serveIndex(w http.ResponseWriter, r *http.Request) {
+	found, err := s.serveFile(w, r, "index.html")
 	if err != nil {
 		serveFailure(w, "index.html", err)
 		return
@@ -170,5 +215,5 @@ func serveIndex(w http.ResponseWriter, r *http.Request, fsys fs.FS) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", cacheNoStore)
 	w.WriteHeader(http.StatusOK)
-	io.WriteString(w, placeholder)
+	_, _ = io.WriteString(w, placeholder)
 }

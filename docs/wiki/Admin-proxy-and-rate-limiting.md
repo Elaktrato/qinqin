@@ -11,6 +11,8 @@ The app speaks plain HTTP on port 8080. Serve it over HTTPS through a reverse pr
 - qinqin closes a connection that takes more than 10 s to send its request headers and a keep-alive connection idle for **125 seconds**. Keep the proxy's idle keep-alive towards qinqin shorter than that (Caddy's default is 2 minutes; nginx `keepalive_timeout` in an `upstream` block defaults to 60 s), so the proxy closes idle connections first.
 - No WebSocket is used.
 
+**Compression** needs no proxy setting. The server sends the web app's files (the pages, scripts, styles and service worker) brotli- or gzip-compressed itself, whichever the browser accepts, with `Vary: Accept-Encoding` and a strong `ETag` (a reload gets `304 Not Modified`). It compresses only the web app's files and the large character lists; other API answers are sent as is. A proxy that compresses on its own (Caddy's `encode`, nginx `gzip on`) passes an already compressed answer through unchanged; let it keep `ETag` and `Vary`. Browsers ask for brotli only over HTTPS, so on plain HTTP they get gzip.
+
 **Caddy** (its defaults are fine: no body limit, no response timeout):
 
 ```
@@ -52,7 +54,7 @@ location / {
 
 [The Android app](Android) loads your server's web app in a WebView, so what works in a browser works there. In addition:
 
-- **A certificate chain Android trusts** (a public CA such as Let's Encrypt). The app uses the phone's system trust store only; a private CA must be installed on the phone, and a self-signed certificate is refused with a "not trusted" message. Serve the full chain.
+- **A certificate chain Android trusts** (a public CA such as Let's Encrypt). The app uses the phone's system trust store and the certificates installed on the phone; a private CA must be installed on the phone, and a self-signed certificate is refused with a "not trusted" message unless it is installed on the phone. Serve the full chain.
 - **`GET /api/version` must stay reachable without a sign-in** and without a redirect to another host: the app checks an address with it. A redirect to another host (for example `www.`) is reported and the new address offered.
 - **Do not add framing or content-security headers of your own.** qinqin sets its own `Content-Security-Policy` and
   browser headers ([Security headers](#security-headers)); the shell injects its bridge through the WebView, not
@@ -88,8 +90,8 @@ Let them pass unchanged and do not add a second copy of any of them:
 
 Sign-in and registration are limited per client address, so the server must see the real address. It believes `X-Forwarded-For` only when the TCP peer is a trusted proxy, named by `QINQIN_TRUSTED_PROXIES`:
 
-- **`docker-compose.yml` sets `none` unless you set the variable**: the header is ignored. Right for an install with no reverse proxy.
-- **`private`**: the private networks a Docker or LAN proxy connects from (127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10). This is also what the server trusts when it runs without the compose file and the variable is empty.
+- **The image and `docker-compose.yml` set `none` unless you set the variable**: the header is ignored. Right for an install with no reverse proxy.
+- **`private`**: the private networks a Docker or LAN proxy connects from (127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10). This is also what the server trusts when it runs outside the image (the binary on its own) and the variable is empty.
 - **A comma list** of CIDRs or addresses (your proxy's address, a CDN's ranges in front of it), which may include `private`. A bad value stops the server at startup.
 
 **Behind a reverse proxy, set it**, or every person counts as the proxy's one address and shares one sign-in limit:

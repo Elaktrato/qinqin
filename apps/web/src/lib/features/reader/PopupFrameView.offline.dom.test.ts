@@ -45,10 +45,30 @@ const result = (over: Partial<LookupResult> = {}): LookupResult => ({
 });
 
 function mount(results: LookupResult[]) {
-	const lookup = { popups: { shiftHeld: false, enter() {}, leave() {}, move() {} }, hold() {}, closeFrame() {} } as unknown as LookupController;
-	const frame: PopupFrame = { id: 1, depth: 1, anchor: { x: 10, y: 10, w: 20, h: 20 }, text: '书店', offset: 0, results };
-	const info = { mode: 'selection', lang: 'zh', textLang: 'zh-Hans', note: '', paragraph: '书店' } as unknown as StackInfo;
-	render(PopupFrameView, { props: { frame, info, lookup, studyWorkspaceId: null, sheet: true }, context: ctx.context });
+	const lookup = {
+		popups: { shiftHeld: false, enter() {}, leave() {}, move() {} },
+		hold() {},
+		closeFrame() {}
+	} as unknown as LookupController;
+	const frame: PopupFrame = {
+		id: 1,
+		depth: 1,
+		anchor: { x: 10, y: 10, w: 20, h: 20 },
+		text: '书店',
+		offset: 0,
+		results
+	};
+	const info = {
+		mode: 'selection',
+		lang: 'zh',
+		textLang: 'zh-Hans',
+		note: '',
+		paragraph: '书店'
+	} as unknown as StackInfo;
+	render(PopupFrameView, {
+		props: { frame, info, lookup, studyWorkspaceId: null, sheet: true },
+		context: ctx.context
+	});
 }
 
 describe('PopupFrameView offline (#455)', () => {
@@ -60,7 +80,7 @@ describe('PopupFrameView offline (#455)', () => {
 		expect(screen.getByText('bookstore')).toBeTruthy();
 	});
 
-	it('shows no note for the server\'s answer', () => {
+	it("shows no note for the server's answer", () => {
 		mount([result()]);
 		expect(screen.queryByText('Offline match')).toBeNull();
 	});

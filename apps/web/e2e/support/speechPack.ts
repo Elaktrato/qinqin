@@ -19,7 +19,17 @@ export const FAKE_SPEECH_ATTRIBUTION = 'qinqin end-to-end tests (fake engine, no
 export const FAKE_SPEECH_LICENCE = 'CC0-1.0';
 
 /** The naist-jdic files a Japanese pack has (manifest.json dictFiles). */
-const DICT_FILES = ['metadata.json', 'char_def.bin', 'matrix.mtx', 'dict.trie', 'dict.vals', 'dict.valsidx', 'unk.bin', 'dict.wordsidx', 'dict.words'];
+const DICT_FILES = [
+	'metadata.json',
+	'char_def.bin',
+	'matrix.mtx',
+	'dict.trie',
+	'dict.vals',
+	'dict.valsidx',
+	'unk.bin',
+	'dict.wordsidx',
+	'dict.words'
+];
 
 interface PackFile {
 	name: string;
@@ -30,7 +40,9 @@ interface PackFile {
 
 /** The Japanese vocab of docs/contracts/speech/kokoro.json, as a tokenizer.json the server parses (model.vocab). */
 function tokenizer(): string {
-	const contract = JSON.parse(readFileSync(join(repoRoot, 'docs', 'contracts', 'speech', 'kokoro.json'), 'utf8')) as { jaVocab: Record<string, number> };
+	const contract = JSON.parse(readFileSync(join(repoRoot, 'docs', 'contracts', 'speech', 'kokoro.json'), 'utf8')) as {
+		jaVocab: Record<string, number>;
+	};
 	return `${JSON.stringify({ version: '1.0', model: { vocab: contract.jaVocab } })}\n`;
 }
 
@@ -40,14 +52,23 @@ function tokenizer(): string {
  */
 export function writeFakeSpeechPack(root: string): string {
 	const dir = join(root, FAKE_SPEECH_PACK_ID);
-	const placeholder = (what: string) => `Placeholder ${what} of the qinqin end-to-end tests. Not a model; the fake speech engine only checks it exists.\n`;
+	const placeholder = (what: string) =>
+		`Placeholder ${what} of the qinqin end-to-end tests. Not a model; the fake speech engine only checks it exists.\n`;
 	const files: PackFile[] = [
 		{ name: 'model.onnx.txt', role: 'model', body: placeholder('model') },
 		{ name: 'female.bin.txt', role: 'voice', voice: 'female', body: placeholder('female voice') },
 		{ name: 'male.bin.txt', role: 'voice', voice: 'male', body: placeholder('male voice') },
 		{ name: 'tokenizer.json', role: 'tokenizer', body: tokenizer() },
-		...DICT_FILES.map((f): PackFile => ({ name: `naist-jdic/${f}`, role: 'g2p-dict', body: placeholder(`dictionary file ${f}`) })),
-		{ name: 'LICENSE', role: 'licence', body: 'CC0-1.0: the placeholder files of this test pack are in the public domain.\n' }
+		...DICT_FILES.map((f): PackFile => ({
+			name: `naist-jdic/${f}`,
+			role: 'g2p-dict',
+			body: placeholder(`dictionary file ${f}`)
+		})),
+		{
+			name: 'LICENSE',
+			role: 'licence',
+			body: 'CC0-1.0: the placeholder files of this test pack are in the public domain.\n'
+		}
 	];
 	mkdirSync(join(dir, 'naist-jdic'), { recursive: true });
 	const listed = files.map((f) => {

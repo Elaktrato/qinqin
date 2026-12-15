@@ -27,11 +27,19 @@ import { forgetHomeCopies } from '#lib/widgets/homeData.ts';
 import { forgetCourseCopies } from '#lib/features/courses/courseData.ts';
 import { StudySetups } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 import { StudyModalState } from '#lib/features/flashcards/setup/studyModal.svelte.ts';
-import { EligibilityIndex, forgetKeptEligibility, keptEligibility } from '#lib/features/flashcards/session/eligibility.svelte.ts';
+import {
+	EligibilityIndex,
+	forgetKeptEligibility,
+	keptEligibility
+} from '#lib/features/flashcards/session/eligibility.svelte.ts';
 import { fetchEligibility } from '#lib/api/eligibility.ts';
 import { STUDY_SETUP_KEY } from '#lib/features/flashcards/setup/setup.ts';
 import { keyedData } from '../sync/keyed';
 import { KeptRecordings } from '#lib/speaking/kept.svelte.ts';
+import { forgetBookPhotos } from '#lib/features/reader/bookPhotos.ts';
+import { forgetBookPdfs } from '#lib/features/reader/pdf/bookPdfs.ts';
+import { forgetSecondSubtitles } from '#lib/features/reader/video/secondSubtitle.ts';
+import { forgetLineClips } from '#lib/features/reader/video/lineClips.ts';
 import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
@@ -118,7 +126,13 @@ export class Session {
 		// The study rows and the log are shown from the saved copies on Home only, whose widgets hear the refresh
 		// behind them; a page that reads them once (the card browser, an entry) waits for the server instead.
 		const savedFirst = (): boolean => (deps.path?.() ?? '/') === '/';
-		this.features = new FeatureSwitches({ api, alive: () => this.alive, saved });
+		this.features = new FeatureSwitches({
+			api,
+			alive: () => this.alive,
+			saved,
+			// The workspace's own switches (the settings key `features`); workspaces is set further down.
+			workspaceSettings: () => (this.workspaces as Workspaces | undefined)?.current?.settings
+		});
 		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
 		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
@@ -157,7 +171,14 @@ export class Session {
 			saved
 		});
 		this.onDispose((reason) => this.workspaces.dispose(reason));
-		this.recovery = new WorkspaceRecovery({ workspaces: this.workspaces, notices: this.notices, now, local, session, dropReviews: (id) => void this.outbox.dropWorkspace(id) });
+		this.recovery = new WorkspaceRecovery({
+			workspaces: this.workspaces,
+			notices: this.notices,
+			now,
+			local,
+			session,
+			dropReviews: (id) => void this.outbox.dropWorkspace(id)
+		});
 		this.outbox = new ReviewOutbox({
 			post: (events) => this.events.post(events),
 			local,
@@ -212,13 +233,20 @@ export class Session {
 			exists: (ws) => !this.workspaces.loaded || this.workspaces.list.some((w) => w.id === ws)
 		});
 		// The answers are kept on the device for the user (#485): a start plans Study all without asking first.
-		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now, kept: keptEligibility(local, () => this.#user) });
+		this.eligibility = new EligibilityIndex({
+			fetch: (ids) => fetchEligibility(api, ids),
+			now,
+			kept: keptEligibility(local, () => this.#user)
+		});
 		this.recordings = new KeptRecordings({ indexedDB: deps.indexedDB ?? null, local, user: () => this.#user });
 		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
 			clips: this.caches.clips,
-			notify: (device) => this.notices.show(t(device ? 'common.audio.aiVoiceUnavailableDevice' : 'common.audio.aiVoiceUnavailable'))
+			notify: (device) =>
+				this.notices.show(
+					t(device ? 'common.audio.aiVoiceUnavailableDevice' : 'common.audio.aiVoiceUnavailable')
+				)
 		});
 		this.naturalVoice = new NaturalVoice({
 			settings: () => this.workspaces.current?.settings,
@@ -246,6 +274,14 @@ export class Session {
 				this.setups.forget();
 				// Kept speaking takes never outlive an explicit sign-out on this device (#136).
 				void this.recordings.forget();
+				// Nor do the photos of Reader texts sent from a photo lookup (#467).
+				if (this.#user !== null) void forgetBookPhotos(deps.indexedDB ?? null, this.#user);
+				// Nor the PDFs Reader books were read from (#469).
+				if (this.#user !== null) void forgetBookPdfs(deps.indexedDB ?? null, this.#user);
+				// Nor the second subtitles of video texts (#554).
+				if (this.#user !== null) void forgetSecondSubtitles(deps.indexedDB ?? null, this.#user);
+				// Nor the clips of video lines kept for cards (#554).
+				if (this.#user !== null) void forgetLineClips(deps.indexedDB ?? null, this.#user);
 			}
 		});
 	}

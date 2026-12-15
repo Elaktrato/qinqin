@@ -5,7 +5,13 @@
 // dictionary. A cancel (the switch turned off) or a vanished record stops at the next chunk and deletes the rows.
 
 import { ApiError } from '#lib/api/client.ts';
-import { dictionaryChunkPath, getChunk, strokesChunkPath, type OfflineDictionaryRow, type OfflineStrokesRow } from '#lib/api/offline.ts';
+import {
+	dictionaryChunkPath,
+	getChunk,
+	strokesChunkPath,
+	type OfflineDictionaryRow,
+	type OfflineStrokesRow
+} from '#lib/api/offline.ts';
 import { processChunk, type Target } from './chunks';
 import type { DictionaryRecord, InstallingRevision, OfflineDB, StrokeFileRecord } from './db';
 import type { ChunkReply, ChunkRequest } from './install.worker';
@@ -94,7 +100,11 @@ interface FileAccess<R extends FileRecord> {
 
 type FileRow = Pick<OfflineDictionaryRow, 'revision' | 'contentHash' | 'formatVersion' | 'bytes' | 'chunks'>;
 
-async function install<R extends FileRecord>(io: FileAccess<R>, row: FileRow, deps: InstallDeps): Promise<InstallResult> {
+async function install<R extends FileRecord>(
+	io: FileAccess<R>,
+	row: FileRow,
+	deps: InstallDeps
+): Promise<InstallResult> {
 	const fetchChunk = deps.fetchChunk ?? getChunk;
 	const now = deps.now ?? (() => new Date());
 	let rec = await io.get();
@@ -104,12 +114,25 @@ async function install<R extends FileRecord>(io: FileAccess<R>, row: FileRow, de
 		return 'done';
 	}
 	let state: InstallingRevision;
-	if (rec.installing !== null && rec.installing.revision === row.revision && rec.installing.contentHash === row.contentHash) {
+	if (
+		rec.installing !== null &&
+		rec.installing.revision === row.revision &&
+		rec.installing.contentHash === row.contentHash
+	) {
 		state = rec.installing;
 	} else {
-		if (rec.installing !== null && rec.installing.revision !== rec.active?.revision) await io.deleteRev(rec.installing.revision);
+		if (rec.installing !== null && rec.installing.revision !== rec.active?.revision)
+			await io.deleteRev(rec.installing.revision);
 		await io.deleteRev(row.revision); // rows a cleared record may have left
-		state = { revision: row.revision, contentHash: row.contentHash, formatVersion: row.formatVersion, bytes: row.bytes, chunks: row.chunks, chunksDone: 0, items: 0 };
+		state = {
+			revision: row.revision,
+			contentHash: row.contentHash,
+			formatVersion: row.formatVersion,
+			bytes: row.bytes,
+			chunks: row.chunks,
+			chunksDone: 0,
+			items: 0
+		};
 		rec = { ...rec, installing: state, error: null };
 		await io.put(rec);
 	}
@@ -119,7 +142,8 @@ async function install<R extends FileRecord>(io: FileAccess<R>, row: FileRow, de
 	const cancel = async () => {
 		await io.deleteRev(state.revision);
 		const cur = await io.get();
-		if (cur !== undefined && cur.installing?.revision === state.revision) await io.put({ ...cur, installing: null });
+		if (cur !== undefined && cur.installing?.revision === state.revision)
+			await io.put({ ...cur, installing: null });
 		return 'cancelled' as const;
 	};
 	for (let i = state.chunksDone; i < state.chunks.length; i++) {

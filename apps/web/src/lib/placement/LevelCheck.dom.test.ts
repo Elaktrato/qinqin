@@ -7,7 +7,11 @@ vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('./knownIndexLoad', () => ({ loadKnownIndex: vi.fn() }));
 vi.mock('#lib/features/flashcards/decks/studyStart.ts', () => ({
 	loadedSetup: vi.fn(() => Promise.resolve({})),
-	levelSessionConfig: vi.fn((_setup: unknown, schemeId: number, levelName: string) => ({ mode: 'levels', schemeId, levelName }))
+	levelSessionConfig: vi.fn((_setup: unknown, schemeId: number, levelName: string) => ({
+		mode: 'levels',
+		schemeId,
+		levelName
+	}))
 }));
 vi.mock('#lib/features/flashcards/session/session.ts', () => ({ saveConfig: vi.fn() }));
 
@@ -18,7 +22,15 @@ import { saveConfig } from '#lib/features/flashcards/session/session.ts';
 import { loadKnownIndex } from './knownIndexLoad';
 import LevelCheck from './LevelCheck.svelte';
 
-const word = (id: number) => ({ id, language: 'zh', kind: 'word', written: `字${id}`, readings: [], attrs: {}, radicalId: null });
+const word = (id: number) => ({
+	id,
+	language: 'zh',
+	kind: 'word',
+	written: `字${id}`,
+	readings: [],
+	attrs: {},
+	radicalId: null
+});
 const LEVELS: Record<string, number[]> = { 'HSK 1': [1, 2, 3, 4], 'HSK 2': [5, 6], 'HSK 3': [7, 8] };
 
 let ctx: TestContext;

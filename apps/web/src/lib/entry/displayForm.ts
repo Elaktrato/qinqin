@@ -37,14 +37,9 @@ function firstSenseUK(entry: DisplayEntry): boolean {
 }
 
 /** listFormOf: listForm when it is written only in kana and is a kana reading not flagged sk (step 1). */
-function listFormOf(
-	readings: DisplayEntry['readings'],
-	listForm: string | undefined
-): string | null {
+function listFormOf(readings: DisplayEntry['readings'], listForm: string | undefined): string | null {
 	if (!listForm || !KANA.test(listForm)) return null;
-	const listed = readings.some(
-		(r) => r.type === 'kana' && r.value === listForm && !(r.flags ?? []).includes('sk')
-	);
+	const listed = readings.some((r) => r.type === 'kana' && r.value === listForm && !(r.flags ?? []).includes('sk'));
 	return listed ? listForm : null;
 }
 

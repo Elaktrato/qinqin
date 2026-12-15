@@ -6,7 +6,15 @@ import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from './schemes';
 import type { EntryBase, Level, Scheme } from './types';
 
 // docs/contracts/dictionary/schemes.json (compared with a live server by contract_dictionary_test.go).
-const BASE = { id: true, language: true, kind: true, written: true, readings: true, attrs: true, radicalId: true } as const;
+const BASE = {
+	id: true,
+	language: true,
+	kind: true,
+	written: true,
+	readings: true,
+	attrs: true,
+	radicalId: true
+} as const;
 
 describe('dictionary schemes.json', () => {
 	afterEach(() => {
@@ -21,11 +29,25 @@ describe('dictionary schemes.json', () => {
 		for (const s of fx.schemes.answer) {
 			expect(keys(s)).toEqual(
 				members<Scheme>(
-					{ id: true, name: true, unit: true, language: true, packId: true, version: true, license: true, attribution: true, notice: true, levels: true },
+					{
+						id: true,
+						name: true,
+						unit: true,
+						language: true,
+						packId: true,
+						version: true,
+						license: true,
+						attribution: true,
+						notice: true,
+						levels: true
+					},
 					['updatedAt', 'deletedAt']
 				)
 			);
-			for (const l of s.levels) expect(keys(l)).toEqual(members<Level>({ id: true, ord: true, name: true }, ['schemeId', 'updatedAt', 'deletedAt']));
+			for (const l of s.levels)
+				expect(keys(l)).toEqual(
+					members<Level>({ id: true, ord: true, name: true }, ['schemeId', 'updatedAt', 'deletedAt'])
+				);
 		}
 	});
 
@@ -46,8 +68,12 @@ describe('dictionary schemes.json', () => {
 		const fetchMock = answerWith(all, one);
 		expect(await getSchemeEntries(1)).toEqual(all);
 		expect(await getSchemeEntries(1, '1')).toEqual(one);
-		expect(requestOf(fetchMock, 0).url.pathname + requestOf(fetchMock, 0).url.search).toBe('/api/schemes/1/entries');
-		expect(requestOf(fetchMock, 1).url.pathname + requestOf(fetchMock, 1).url.search).toBe('/api/schemes/1/entries?level=1');
+		expect(requestOf(fetchMock, 0).url.pathname + requestOf(fetchMock, 0).url.search).toBe(
+			'/api/schemes/1/entries'
+		);
+		expect(requestOf(fetchMock, 1).url.pathname + requestOf(fetchMock, 1).url.search).toBe(
+			'/api/schemes/1/entries?level=1'
+		);
 		for (const b of [...all, ...one]) expect(keys(b)).toEqual(members<EntryBase>(BASE, ['updatedAt', 'deletedAt']));
 	});
 });

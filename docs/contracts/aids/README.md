@@ -189,6 +189,6 @@ up the layout).
   `study.aids.pitch.nameTag`. The kana of the drawing is not read out a second time.
 - **Readings**: only the served kana is drawn and named; the answer carries no romanisation, so hidden romaji stays
   hidden. The kind is named as an interface term (`study.aids.pitch.kind.*`).
-- **Credit**: each source pack once, as `study.aids.pitch.credit` ("Pitch accent: UniDic accent types, BSD-3-Clause"),
-  wherever lines are drawn.
+- **Credit**: each source pack once, as `study.aids.pitch.credit` ("Pitch accent from UniDic accent types (BSD-3-Clause)",
+  worded as a credit so it does not read as the accent's value, #504), wherever lines are drawn.
 - A client asks once per entry per session and remembers "none"; the service worker keeps no copy (contract 128).

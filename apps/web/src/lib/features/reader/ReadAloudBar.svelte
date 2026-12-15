@@ -33,7 +33,8 @@
 	// While the voice is being checked the button already reads Pause: focus lands on it and stays the same control.
 	const playing = $derived(['checking', 'speaking', 'turn', 'turning'].includes(player.state));
 	const canMove = $derived(player.state === 'speaking' || player.state === 'turn' || player.state === 'paused');
-	const rateLabel = (r: number): string => t('reader.aloud.rate', { rate: formatNumber(r, { maximumFractionDigits: 2 }) });
+	const rateLabel = (r: number): string =>
+		t('reader.aloud.rate', { rate: formatNumber(r, { maximumFractionDigits: 2 }) });
 	const problem = $derived(problemText(player.problem, language));
 	const stateText = $derived(
 		player.state === 'checking'
@@ -69,13 +70,22 @@
 					label={t('reader.aloud.bar')}
 					value={Math.min(player.index + 1, player.plan.length)}
 					max={player.plan.length}
-					text={t('reader.aloud.position', { n: Math.min(player.index + 1, player.plan.length), total: player.plan.length })}
+					text={t('reader.aloud.position', {
+						n: Math.min(player.index + 1, player.plan.length),
+						total: player.plan.length
+					})}
 					showText
 				/>
 			</div>
 		{/if}
 		<div class="controls">
-			<IconButton label={t('reader.aloud.previous')} icon="back" placement="above" disabled={!canMove} onclick={() => player.previous()} />
+			<IconButton
+				label={t('reader.aloud.previous')}
+				icon="back"
+				placement="above"
+				disabled={!canMove}
+				onclick={() => player.previous()}
+			/>
 			<IconButton
 				label={playing ? t('reader.aloud.pause') : t('reader.aloud.resume')}
 				icon={playing ? 'pause' : 'play'}
@@ -84,7 +94,13 @@
 				bind:element={pauseButton}
 				onclick={() => player.toggle()}
 			/>
-			<IconButton label={t('reader.aloud.next')} icon="forward" placement="above" disabled={!canMove} onclick={() => player.next()} />
+			<IconButton
+				label={t('reader.aloud.next')}
+				icon="forward"
+				placement="above"
+				disabled={!canMove}
+				onclick={() => player.next()}
+			/>
 			<IconButton label={t('reader.aloud.stop')} icon="close" placement="above" onclick={() => player.stop()} />
 		</div>
 		<div class="options">
@@ -111,7 +127,9 @@
 		{/if}
 		{#if player.state === 'turn'}
 			{#key `${player.index}:${player.turnMs}`}
-				<div class="turn" aria-hidden="true"><div class="turn-fill" style:animation-duration="{player.turnMs}ms"></div></div>
+				<div class="turn" aria-hidden="true">
+					<div class="turn-fill" style:animation-duration="{player.turnMs}ms"></div>
+				</div>
 			{/key}
 		{/if}
 	{/if}

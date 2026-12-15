@@ -11,7 +11,14 @@ export type ProfilePart = 'about' | 'streak' | 'goal' | 'week' | 'course' | 'sha
 export const AUDIENCES: readonly Audience[] = ['me', 'friends', 'groups', 'everyone'];
 export const RELATIONS: readonly Relation[] = ['self', 'friend', 'group', 'requester', 'none'];
 export const PROFILE_PARTS: readonly ProfilePart[] = ['about', 'streak', 'goal', 'week', 'course', 'shared'];
-export const PROFILE_LIMITS = { nameMax: 40, aboutMax: 160, tints: 4, languagesMax: 12, sharedDecksMax: 10, sharedNotesMax: 5 } as const;
+export const PROFILE_LIMITS = {
+	nameMax: 40,
+	aboutMax: 160,
+	tints: 4,
+	languagesMax: 12,
+	sharedDecksMax: 10,
+	sharedNotesMax: 5
+} as const;
 
 export interface Privacy {
 	about: Audience;
@@ -24,7 +31,15 @@ export interface Privacy {
 	groupRequests: boolean;
 }
 
-export const DEFAULT_PRIVACY: Privacy = { about: 'me', streak: 'me', goal: 'me', week: 'me', course: 'me', shared: 'me', groupRequests: true };
+export const DEFAULT_PRIVACY: Privacy = {
+	about: 'me',
+	streak: 'me',
+	goal: 'me',
+	week: 'me',
+	course: 'me',
+	shared: 'me',
+	groupRequests: true
+};
 
 /** A shared deck on a profile. */
 export interface SharedDeckRef {
@@ -91,7 +106,8 @@ export interface ProfileFields {
 
 const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
-const obj = (v: unknown): Record<string, unknown> => (v !== null && typeof v === 'object' ? (v as Record<string, unknown>) : {});
+const obj = (v: unknown): Record<string, unknown> =>
+	v !== null && typeof v === 'object' ? (v as Record<string, unknown>) : {};
 const orNull = <T>(v: unknown): T | null => (v !== null && typeof v === 'object' ? (v as T) : null);
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
@@ -112,7 +128,12 @@ function decodeSharedItems(raw: unknown): SharedItems | null {
 	const notes = arr<unknown>(o.notes)
 		.map(obj)
 		.filter((n) => num(n.id) && num(n.entryId))
-		.map((n) => ({ id: n.id as number, entryId: n.entryId as number, headword: str(n.headword), votes: num(n.votes) ? n.votes : 0 }));
+		.map((n) => ({
+			id: n.id as number,
+			entryId: n.entryId as number,
+			headword: str(n.headword),
+			votes: num(n.votes) ? n.votes : 0
+		}));
 	return { decks, notes, noteCount: num(o.noteCount) ? Math.max(o.noteCount, notes.length) : notes.length };
 }
 

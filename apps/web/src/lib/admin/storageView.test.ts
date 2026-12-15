@@ -49,7 +49,19 @@ describe('formatSize', () => {
 describe('categoryRows', () => {
 	it('lists the used categories largest first with their share', () => {
 		const rows = categoryRows(report.categories, report.totalBytes);
-		expect(rows.map((r) => r.id)).toEqual(['database', 'packs', 'dataPackages', 'books', 'journalPhotos', 'importedDictionaries', 'aiAudio', 'backups', 'avatars', 'cache', 'other']);
+		expect(rows.map((r) => r.id)).toEqual([
+			'database',
+			'packs',
+			'dataPackages',
+			'books',
+			'journalPhotos',
+			'importedDictionaries',
+			'aiAudio',
+			'backups',
+			'avatars',
+			'cache',
+			'other'
+		]);
 		expect(rows[0]).toMatchObject({ label: 'Database', size: '900 MB' });
 		expect(rows[0].share).toBeCloseTo(900 / 1771, 5);
 		expect(rows.find((r) => r.id === 'other')!.size).toBe('0 B');
@@ -61,14 +73,22 @@ describe('categoryRows', () => {
 
 describe('groupRows', () => {
 	it('lists the used groups largest first', () => {
-		expect(groupRows(report.database.groups, report.database.pageBytes).map((g) => g.id)).toEqual(['packContent', 'userData', 'searchIndex', 'free', 'server']);
+		expect(groupRows(report.database.groups, report.database.pageBytes).map((g) => g.id)).toEqual([
+			'packContent',
+			'userData',
+			'searchIndex',
+			'free',
+			'server'
+		]);
 	});
 });
 
 describe('scanLine', () => {
 	it('says what the scan is doing', () => {
 		expect(scanLine(running)).toBe('Measuring… 1,200 files, 52 MB so far.');
-		expect(scanLine({ ...running, scan: { ...running.scan, progress: { phase: 'database', files: 5, bytes: 9 } } })).toBe('Measuring the database…');
+		expect(
+			scanLine({ ...running, scan: { ...running.scan, progress: { phase: 'database', files: 5, bytes: 9 } } })
+		).toBe('Measuring the database…');
 		expect(scanLine(answer)).toMatch(/^Measured /);
 		expect(scanLine({ ...answer, scan: { ...answer.scan, failed: true } })).toContain('failed');
 		expect(scanLine({ ...answer, report: null, scan: { ...answer.scan, failed: true } })).toContain('failed');
@@ -78,7 +98,13 @@ describe('scanLine', () => {
 describe('users', () => {
 	const alice = report.users[0];
 	it('lists the parts of a user that hold anything, the database marked as an estimate', () => {
-		expect(userParts(alice).map((p) => p.label)).toEqual(['Books and texts', 'Database (estimate)', 'Search index (estimate)', 'Journal photos', 'Profile pictures']);
+		expect(userParts(alice).map((p) => p.label)).toEqual([
+			'Books and texts',
+			'Database (estimate)',
+			'Search index (estimate)',
+			'Journal photos',
+			'Profile pictures'
+		]);
 		expect(userParts(alice)[0].size).toBe('50 MB');
 	});
 	it('offers to clear the AI audio only when there is some', () => {

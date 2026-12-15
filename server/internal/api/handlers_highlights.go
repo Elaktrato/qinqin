@@ -29,7 +29,7 @@ func highlightID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 // highlightError maps a highlight store error to a response: an overlap
 // is 409 highlight_overlap with existingId, the cap 409 highlight_limit, an
 // invalid highlight a 422; anything else goes to libraryError.
-func highlightError(w http.ResponseWriter, err error) {
+func highlightError(w http.ResponseWriter, r *http.Request, err error) {
 	var overlap *library.OverlapError
 	switch {
 	case errors.As(err, &overlap):
@@ -46,7 +46,7 @@ func highlightError(w http.ResponseWriter, err error) {
 	case errors.Is(err, library.ErrNoteTooLong):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", fmt.Sprintf("note is longer than %d characters.", library.MaxNoteLen))
 	default:
-		libraryError(w, err)
+		libraryError(w, r, err)
 	}
 }
 
@@ -60,7 +60,7 @@ func (s *studyAPI) handleListHighlights(w http.ResponseWriter, r *http.Request) 
 	}
 	list, err := s.library().ListHighlights(r.Context(), u.ID, id)
 	if err != nil {
-		highlightError(w, err)
+		highlightError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -97,7 +97,7 @@ func (s *studyAPI) handleAddHighlight(w http.ResponseWriter, r *http.Request) {
 		Text: in.Text, Color: in.Color, Note: in.Note,
 	})
 	if err != nil {
-		highlightError(w, err)
+		highlightError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, h)
@@ -129,7 +129,7 @@ func (s *studyAPI) handleUpdateHighlight(w http.ResponseWriter, r *http.Request)
 	}
 	h, err := s.library().UpdateHighlight(r.Context(), u.ID, id, hid, in.Color, in.Note)
 	if err != nil {
-		highlightError(w, err)
+		highlightError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, h)
@@ -147,7 +147,7 @@ func (s *studyAPI) handleDeleteHighlight(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if err := s.library().DeleteHighlight(r.Context(), u.ID, id, hid); err != nil {
-		highlightError(w, err)
+		highlightError(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

@@ -21,7 +21,11 @@ interface Fixture {
 	repair: {
 		name: string;
 		row: unknown;
-		context: { decks: string[] | null; schemes: { id: number; language: string; levels: string[] }[] | null; language: string };
+		context: {
+			decks: string[] | null;
+			schemes: { id: number; language: string; levels: string[] }[] | null;
+			language: string;
+		};
 		expect: unknown;
 		notes: string[];
 	}[];
@@ -46,7 +50,11 @@ describe('docs/contracts/study/setup.json', () => {
 		const schemes =
 			context.schemes === null
 				? null
-				: context.schemes.map((s) => ({ id: s.id, language: s.language, levels: s.levels.map((name) => ({ name })) }));
+				: context.schemes.map((s) => ({
+						id: s.id,
+						language: s.language,
+						levels: s.levels.map((name) => ({ name }))
+					}));
 		const got = repairSetup(parseSetup(row), { deckIds: context.decks, schemes, language: context.language });
 		expect(got.setup).toEqual(want);
 		expect(got.notes).toEqual(notes);
@@ -83,11 +91,18 @@ describe('setupKinds', () => {
 		expect(setupKinds({ ...defaultSetup(), unchecked: ['cloze'] }, on, 'ja')).toEqual(['vocab', 'reverse', 'read']);
 	});
 	it('kinds the language lacks never count', () => {
-		expect(setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone', 'writing'], unchecked: ['read'] }, none, 'es')).toEqual(['vocab']);
-		expect(setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone'], unchecked: ['read'] }, none, 'zh')).toEqual(['vocab', 'tone']);
+		expect(
+			setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone', 'writing'], unchecked: ['read'] }, none, 'es')
+		).toEqual(['vocab']);
+		expect(
+			setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone'], unchecked: ['read'] }, none, 'zh')
+		).toEqual(['vocab', 'tone']);
 	});
 	it('a setup of opt-in kinds only never adds vocab', () => {
-		expect(setupKinds({ ...defaultSetup(), cardTypes: [] }, new Set<OptInKind>(['reverse']), 'ja')).toEqual(['reverse', 'read']);
+		expect(setupKinds({ ...defaultSetup(), cardTypes: [] }, new Set<OptInKind>(['reverse']), 'ja')).toEqual([
+			'reverse',
+			'read'
+		]);
 		expect(setupKinds({ ...defaultSetup(), cardTypes: [], unchecked: ['read'] }, none, 'ja')).toEqual([]);
 	});
 });
@@ -101,7 +116,9 @@ describe('setupSessionConfig', () => {
 			newOrder: { by: 'frequency' },
 			typeOrder: 'grouped'
 		};
-		expect(setupSessionConfig(setup, ['general', 'd1'], ['vocab', 'reverse'], { seed: 5, from: '/flashcards' })).toEqual({
+		expect(
+			setupSessionConfig(setup, ['general', 'd1'], ['vocab', 'reverse'], { seed: 5, from: '/flashcards' })
+		).toEqual({
 			mode: 'decks',
 			schemeId: null,
 			levelName: null,
@@ -116,13 +133,23 @@ describe('setupSessionConfig', () => {
 		});
 	});
 	it('Study all is marked', () => {
-		const config = setupSessionConfig(defaultSetup(), ['general'], ['vocab'], { seed: 1, from: '/', studyAll: true });
+		const config = setupSessionConfig(defaultSetup(), ['general'], ['vocab'], {
+			seed: 1,
+			from: '/',
+			studyAll: true
+		});
 		expect(config.studyAll).toBe(true);
 	});
 	it('includes grammar review only when the setup has it and the grammar feature is on (#181)', () => {
 		const on = { ...defaultSetup(), grammar: true };
-		expect(setupSessionConfig(on, ['general'], ['vocab'], { seed: 1, from: '/', grammar: true }).grammar).toBe(true);
-		expect(setupSessionConfig(on, ['general'], ['vocab'], { seed: 1, from: '/', grammar: false }).grammar).toBeUndefined();
-		expect(setupSessionConfig(defaultSetup(), ['general'], ['vocab'], { seed: 1, from: '/', grammar: true }).grammar).toBeUndefined();
+		expect(setupSessionConfig(on, ['general'], ['vocab'], { seed: 1, from: '/', grammar: true }).grammar).toBe(
+			true
+		);
+		expect(
+			setupSessionConfig(on, ['general'], ['vocab'], { seed: 1, from: '/', grammar: false }).grammar
+		).toBeUndefined();
+		expect(
+			setupSessionConfig(defaultSetup(), ['general'], ['vocab'], { seed: 1, from: '/', grammar: true }).grammar
+		).toBeUndefined();
 	});
 });

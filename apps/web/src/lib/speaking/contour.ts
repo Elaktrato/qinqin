@@ -50,9 +50,11 @@ export function voicing(frames: readonly PitchFrame[], options: VoicingOptions =
 	const o = { ...DEFAULTS, ...options };
 	const loudest = Math.max(0, ...frames.map((f) => f.energy));
 	const gate = loudest * 10 ** (o.floorDb / 20);
-	const v = frames.map((f) => f.hz !== null && f.energy > 0 && f.energy >= gate && f.aperiodicity <= o.maxAperiodicity);
+	const v = frames.map(
+		(f) => f.hz !== null && f.energy > 0 && f.energy >= gate && f.aperiodicity <= o.maxAperiodicity
+	);
 	// Drop voiced islands too short to be a syllable's voice (clicks, a noise frame that happened to look periodic).
-	for (let i = 0; i < v.length; ) {
+	for (let i = 0; i < v.length;) {
 		if (!v[i]) {
 			i++;
 			continue;

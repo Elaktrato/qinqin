@@ -41,7 +41,8 @@ export function masteryIndex(
 	const words = entries.filter((e) => e.kind !== 'character');
 	if (words.length === 0) return out;
 	const vocab = new Map<number, StudyCard>();
-	for (const card of history.cards) if (card.kind === 'vocab' && !vocab.has(card.entryId)) vocab.set(card.entryId, card);
+	for (const card of history.cards)
+		if (card.kind === 'vocab' && !vocab.has(card.entryId)) vocab.set(card.entryId, card);
 	for (const e of words) {
 		const card = vocab.get(e.id);
 		if (card === undefined) {

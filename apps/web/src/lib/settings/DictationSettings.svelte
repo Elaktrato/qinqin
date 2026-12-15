@@ -21,7 +21,10 @@
 	let pending = $state<Partial<DictationSettings>>({});
 	let error = $state('');
 
-	const REPLAY_OPTIONS = Array.from({ length: MAX_FREE_REPLAYS + 1 }, (_, n) => ({ value: String(n), label: formatNumber(n) }));
+	const REPLAY_OPTIONS = Array.from({ length: MAX_FREE_REPLAYS + 1 }, (_, n) => ({
+		value: String(n),
+		label: formatNumber(n)
+	}));
 
 	async function change<K extends keyof DictationSettings>(member: K, value: DictationSettings[K]): Promise<void> {
 		if (!workspace || value === settings[member]) return;
@@ -42,7 +45,11 @@
 		<p class="note">{t('settings.dictation.intro')}</p>
 		<div class="switch" data-dictation-setting="slow">
 			<label>
-				<input type="checkbox" checked={pending.slow ?? settings.slow} onchange={(e) => change('slow', e.currentTarget.checked)} />
+				<input
+					type="checkbox"
+					checked={pending.slow ?? settings.slow}
+					onchange={(e) => change('slow', e.currentTarget.checked)}
+				/>
 				{t('settings.dictation.slow')}
 			</label>
 			<p class="note">{t('settings.dictation.slowNote')}</p>

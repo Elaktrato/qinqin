@@ -16,7 +16,12 @@ async function reviewedEntry(learner: Learner, text: string): Promise<string> {
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
 	const id = ulid(Date.now());
 	const ws = learner.workspaces.ja;
-	await learner.api.call('PUT', `/api/journal/entries/${id}?workspace=${ws}`, { date: '2026-11-28', title: '', text, source: 'typed' });
+	await learner.api.call('PUT', `/api/journal/entries/${id}?workspace=${ws}`, {
+		date: '2026-11-28',
+		title: '',
+		text,
+		source: 'typed'
+	});
 	await learner.api.post('/api/journal/review', { workspaceId: ws, entryId: id });
 	return id;
 }
@@ -25,7 +30,10 @@ async function useJapanese(page: Page, learner: Learner): Promise<void> {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 }
 
-test('a question about a correction is answered, the mistake marked not a mistake, and the review asked about', async ({ page, learner }) => {
+test('a question about a correction is answered, the mistake marked not a mistake, and the review asked about', async ({
+	page,
+	learner
+}) => {
 	await useJapanese(page, learner);
 	const id = await reviewedEntry(learner, '私は学校に行きました。今日は雨です。');
 	await page.goto(`/journal/e/${id}`);
@@ -56,16 +64,24 @@ test('a question about a correction is answered, the mistake marked not a mistak
 	// Stored: a reload shows both threads and the mark.
 	await page.reload();
 	await expect(page.getByRole('complementary')).toContainText('1 not a mistake');
-	await expect(page.getByRole('group', { name: 'Questions about the review' })).toContainText('What should I practise?');
+	await expect(page.getByRole('group', { name: 'Questions about the review' })).toContainText(
+		'What should I practise?'
+	);
 });
 
 test('a conversation correction can be asked about', async ({ page, learner }) => {
 	await useJapanese(page, learner);
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
 	const ws = learner.workspaces.ja;
-	const c = await learner.api.post<{ id: string }>(`/api/journal/conversations?workspace=${ws}`, { topic: '学校', level: 'beginner' });
+	const c = await learner.api.post<{ id: string }>(`/api/journal/conversations?workspace=${ws}`, {
+		topic: '学校',
+		level: 'beginner'
+	});
 	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, { text: '', turnId: 'open1' });
-	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, { text: '私は学校に行きました。', turnId: 'turn1' });
+	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, {
+		text: '私は学校に行きました。',
+		turnId: 'turn1'
+	});
 	await page.goto(`/journal/talk/${c.id}`);
 	const margin = page.getByRole('complementary');
 	await margin.getByRole('button', { name: /^Mistake: .*私は/ }).click();
@@ -79,7 +95,10 @@ test('a conversation correction can be asked about', async ({ page, learner }) =
 test.describe('on a phone', () => {
 	test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-	test('the question is asked in the correction sheet, the field keeps the focus, nothing scrolls sideways', async ({ page, learner }) => {
+	test('the question is asked in the correction sheet, the field keeps the focus, nothing scrolls sideways', async ({
+		page,
+		learner
+	}) => {
 		await useJapanese(page, learner);
 		const id = await reviewedEntry(learner, `私は${'とても'.repeat(30)}学校に行きました。今日は雨です。`);
 		await page.goto(`/journal/e/${id}`);

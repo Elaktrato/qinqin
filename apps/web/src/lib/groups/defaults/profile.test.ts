@@ -7,7 +7,13 @@ import { mergeProfiles, parseProfile, type Profile } from './profile';
 
 describe('parseProfile (profile.json)', () => {
 	it('has the fixture', () => expect(profileFixture.cases.length).toBeGreaterThanOrEqual(20));
-	for (const c of profileFixture.cases as { name: string; raw: unknown; ok: boolean; expect?: unknown; error?: string }[]) {
+	for (const c of profileFixture.cases as {
+		name: string;
+		raw: unknown;
+		ok: boolean;
+		expect?: unknown;
+		error?: string;
+	}[]) {
 		it(c.name, () => {
 			const got = parseProfile(c.raw);
 			if (c.ok) expect(got).toEqual({ ok: true, profile: c.expect });

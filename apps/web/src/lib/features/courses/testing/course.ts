@@ -3,11 +3,25 @@
 import type { Course, CourseUnit, CourseWord } from '#lib/api/courses.ts';
 
 export function word(key: string, entryId: number, reading = '', topics: string[] = []): CourseWord {
-	return { key, form: key, reading, entryId, rank: null, topics };
+	return { key, form: key, reading, taiwan: '', bopomofo: '', entryId, rank: null, topics };
 }
 
 function unit(id: string, over: Partial<CourseUnit> = {}): CourseUnit {
-	return { id, title: { en: id }, topics: [], grammar: [], characters: [], scripts: [], text: null, focus: null, test: true, words: [], lessons: [], ...over };
+	return {
+		id,
+		title: { en: id },
+		topics: [],
+		grammar: [],
+		characters: [],
+		scripts: [],
+		text: null,
+		focus: null,
+		test: true,
+		for: null,
+		words: [],
+		lessons: [],
+		...over
+	};
 }
 
 export function testCourse(): Course {
@@ -22,7 +36,11 @@ export function testCourse(): Course {
 		language: 'zh',
 		title: { en: 'Test course' },
 		source: { kind: 'levels', pack: 'lv' },
-		checkpoints: { lesson: { questions: 5 }, unit: { questions: 10, passPercent: 80 }, section: { questions: 20, passPercent: 75 } },
+		checkpoints: {
+			lesson: { questions: 5 },
+			unit: { questions: 10, passPercent: 80 },
+			section: { questions: 20, passPercent: 75 }
+		},
 		sections: [
 			{
 				id: 'start',
@@ -30,7 +48,13 @@ export function testCourse(): Course {
 				levelName: null,
 				title: { en: 'Start' },
 				exam: false,
-				units: [unit('sounds', { focus: 'listening', test: false, lessons: [{ id: 'listening', kind: 'listening' }] })]
+				units: [
+					unit('sounds', {
+						focus: 'listening',
+						test: false,
+						lessons: [{ id: 'listening', kind: 'listening' }]
+					})
+				]
 			},
 			{
 				id: 'level-1',

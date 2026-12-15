@@ -18,7 +18,8 @@ export interface ApplyAnswer {
 }
 
 /** Where a profile lives: the server's, a group's as the server administrator sees it, or a group admin's group. */
-export type DefaultsScope = { kind: 'server' } | { kind: 'adminGroup'; groupId: number } | { kind: 'group'; groupId: number };
+export type DefaultsScope =
+	{ kind: 'server' } | { kind: 'adminGroup'; groupId: number } | { kind: 'group'; groupId: number };
 
 export function defaultsPath(scope: DefaultsScope): string {
 	switch (scope.kind) {

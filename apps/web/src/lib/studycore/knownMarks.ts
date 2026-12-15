@@ -66,6 +66,9 @@ export function knownMarkRow(
 	const data = { version: 1 as const, entryId, createdAt: now.toISOString() };
 	return {
 		key: knownMarkKey(entryId),
-		data: batch === undefined ? data : { ...data, batch: batch.id, source: batch.source, scope: batch.scope.slice(0, SCOPE_MAX) }
+		data:
+			batch === undefined
+				? data
+				: { ...data, batch: batch.id, source: batch.source, scope: batch.scope.slice(0, SCOPE_MAX) }
 	};
 }

@@ -9,12 +9,18 @@ import { PHONE } from '../support/layout';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
 
-test('a broken page shows the app error page, reloads on Reload and leaves one line in the server log', async ({ page, server, learner }) => {
+test('a broken page shows the app error page, reloads on Reload and leaves one line in the server log', async ({
+	page,
+	server,
+	learner
+}) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-app-started', '');
 	// Every page module requested from now on fails as a dropped connection would.
 	let broken = true;
-	await page.route(/\/_app\/immutable\/nodes\/[^/]+\.js$/, (route) => (broken ? route.abort('failed') : route.continue()));
+	await page.route(/\/_app\/immutable\/nodes\/[^/]+\.js$/, (route) =>
+		broken ? route.abort('failed') : route.continue()
+	);
 	await page.getByRole('navigation').getByRole('link', { name: 'Dictionary' }).first().tap();
 
 	await expect(page.getByRole('heading', { level: 1, name: 'Something went wrong on this page' })).toBeVisible();
@@ -23,9 +29,21 @@ test('a broken page shows the app error page, reloads on Reload and leaves one l
 	// The frame stays.
 	await expect(page.getByRole('banner').getByRole('link', { name: 'qinqin, home' })).toBeVisible();
 
-	await expect.poll(() => readFileSync(server.logFile, 'utf8').split('\n').filter((l) => l.includes('client error:')), { timeout: 10_000 }).toHaveLength(1);
-	const line = readFileSync(server.logFile, 'utf8').split('\n').find((l) => l.includes('client error:'))!;
-	expect(line).toMatch(/client error: TypeError on \/\S* \(web [A-Za-z0-9._+-]+\): "Failed to fetch dynamically imported module: <url>"$/);
+	await expect
+		.poll(
+			() =>
+				readFileSync(server.logFile, 'utf8')
+					.split('\n')
+					.filter((l) => l.includes('client error:')),
+			{ timeout: 10_000 }
+		)
+		.toHaveLength(1);
+	const line = readFileSync(server.logFile, 'utf8')
+		.split('\n')
+		.find((l) => l.includes('client error:'))!;
+	expect(line).toMatch(
+		/client error: TypeError on \/\S* \(web [A-Za-z0-9._+-]+\): "Failed to fetch dynamically imported module: <url>"$/
+	);
 	expect(line).not.toContain(learner.username);
 	expect(line).not.toContain('127.0.0.1');
 

@@ -12,7 +12,11 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ id: number; username: string; password: string; api: Api }> {
+async function account(
+	server: { url: string },
+	admin: Api,
+	prefix: string
+): Promise<{ id: number; username: string; password: string; api: Api }> {
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
@@ -27,7 +31,11 @@ async function account(server: { url: string }, admin: Api, prefix: string): Pro
 	return { id: me.id, username, password, api };
 }
 
-async function signedInPage(browser: Browser, baseURL: string, who: { username: string; password: string }): Promise<Page> {
+async function signedInPage(
+	browser: Browser,
+	baseURL: string,
+	who: { username: string; password: string }
+): Promise<Page> {
 	const ctx = await browser.newContext({
 		viewport: PHONE,
 		hasTouch: true,
@@ -42,12 +50,22 @@ async function journalOn(api: Api): Promise<boolean> {
 	return list.find((f) => f.id === 'journal')?.enabled ?? true;
 }
 
-test('a group admin sets a default; a new member gets it, existing members after a count', async ({ browser, baseURL, admin, server }) => {
-	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: `Class ${randomBytes(3).toString('hex')}` });
+test('a group admin sets a default; a new member gets it, existing members after a count', async ({
+	browser,
+	baseURL,
+	admin,
+	server
+}) => {
+	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', {
+		name: `Class ${randomBytes(3).toString('hex')}`
+	});
 	const kim = await account(server, admin, 'kim');
 	const lee = await account(server, admin, 'lee');
 	const ann = await account(server, admin, 'ann');
-	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${kim.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
+	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${kim.id}`, {
+		role: 'groupAdmin',
+		currentPassword: ADMIN.password
+	});
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${lee.id}`, { role: 'member' });
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${ann.id}`, { role: 'member' });
 	// Ann chose for herself before: the default never changes that.
@@ -56,7 +74,9 @@ test('a group admin sets a default; a new member gets it, existing members after
 	// The group admin: the group's page → Defaults for new members → Journal off → Save.
 	const kimPage = await signedInPage(browser, baseURL!, kim);
 	await kimPage.goto(`/groups/${group.id}/admin/defaults`);
-	await expect(kimPage.getByRole('heading', { name: msg('groups.defaults.heading.group'), exact: true })).toBeVisible();
+	await expect(
+		kimPage.getByRole('heading', { name: msg('groups.defaults.heading.group'), exact: true })
+	).toBeVisible();
 	await kimPage.getByRole('combobox', { name: msg('features.journal.title') }).selectOption('off');
 	await kimPage.getByRole('button', { name: msg('groups.defaults.save') }).click();
 	await expect(kimPage.getByRole('status').filter({ hasText: msg('groups.defaults.saved') })).toBeVisible();
@@ -72,7 +92,9 @@ test('a group admin sets a default; a new member gets it, existing members after
 	await expect(kimPage.getByText(msg('groups.defaults.apply.count', { count: 2 }))).toBeVisible();
 	expect(await journalOn(lee.api)).toBe(true);
 	await kimPage.getByRole('button', { name: msg('groups.defaults.apply.submit'), exact: true }).click();
-	await expect(kimPage.getByRole('status').filter({ hasText: msg('groups.defaults.apply.done', { count: 2 }) })).toBeVisible();
+	await expect(
+		kimPage.getByRole('status').filter({ hasText: msg('groups.defaults.apply.done', { count: 2 }) })
+	).toBeVisible();
 	expect(await journalOn(lee.api)).toBe(false);
 	expect(await journalOn(ann.api)).toBe(true);
 });

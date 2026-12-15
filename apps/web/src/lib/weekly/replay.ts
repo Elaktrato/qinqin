@@ -7,12 +7,7 @@ import type { CharRow } from '../api/types';
 import { cellStates, masteryGlyphs } from '#lib/studycore/charGroups.ts';
 import { weightsKey } from '#lib/studycore/fsrsParams.ts';
 import { MASTERY_THRESHOLD, masteryFromSchedules } from '#lib/studycore/mastery.ts';
-import {
-	isValidReview,
-	scheduleAt,
-	scheduleTimeline,
-	type TimelinePoint
-} from '#lib/studycore/scheduler.ts';
+import { isValidReview, scheduleAt, scheduleTimeline, type TimelinePoint } from '#lib/studycore/scheduler.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 import { isMatureOrBeyond, wordStage } from '#lib/stages/stages.ts';

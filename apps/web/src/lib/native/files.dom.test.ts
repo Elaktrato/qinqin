@@ -18,7 +18,9 @@ describe('saveFile in a normal browser', () => {
 		const created = vi.fn(() => 'blob:x');
 		const revoked = vi.fn();
 		vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: created, revokeObjectURL: revoked }));
-		const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+		const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+			this: HTMLAnchorElement
+		) {
 			expect(this.download).toBe('codes.txt');
 			expect(this.href).toBe('blob:x');
 		});
@@ -82,7 +84,15 @@ describe('saveFile in the shell', () => {
 		shell(files);
 		vi.stubGlobal(
 			'fetch',
-			vi.fn(async () => new Response('zipbytes', { headers: { 'Content-Disposition': 'attachment; filename="qinqin-me.zip"', 'Content-Type': 'application/zip' } }))
+			vi.fn(
+				async () =>
+					new Response('zipbytes', {
+						headers: {
+							'Content-Disposition': 'attachment; filename="qinqin-me.zip"',
+							'Content-Type': 'application/zip'
+						}
+					})
+			)
 		);
 		expect(await downloadUrl('/api/account/export/t', 'fallback.zip')).toBe('saved');
 		expect(files.begin).toHaveBeenCalledWith({ name: 'qinqin-me.zip', mime: 'application/zip' });
@@ -90,7 +100,10 @@ describe('saveFile in the shell', () => {
 
 	it('downloadUrl reports a failed fetch', async () => {
 		shell({ begin: vi.fn() });
-		vi.stubGlobal('fetch', vi.fn(async () => new Response('no', { status: 410 })));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('no', { status: 410 }))
+		);
 		expect(await downloadUrl('/x', 'f.zip')).toBe('failed');
 	});
 });

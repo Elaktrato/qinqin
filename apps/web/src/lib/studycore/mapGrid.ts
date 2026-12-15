@@ -12,7 +12,6 @@ import {
 	dataGap,
 	type CellState,
 	type GroupKey,
-	type GroupOption,
 	type Section,
 	type SchemeLevelMembers,
 	type Stage
@@ -27,13 +26,7 @@ export { STAGE_INFO };
  * shorter last row lands on the last cell), Home/End go to the row's
  * ends and, with Ctrl, to the section's. Null for keys it does not own.
  */
-export function gridMove(
-	index: number,
-	key: string,
-	count: number,
-	columns: number,
-	ctrl = false
-): number | null {
+export function gridMove(index: number, key: string, count: number, columns: number, ctrl = false): number | null {
 	if (count <= 0) return null;
 	const cols = Number.isFinite(columns) && columns >= 1 ? Math.floor(columns) : 1;
 	const at = Math.min(Math.max(0, index), count - 1);
@@ -87,10 +80,6 @@ export function learnedSummary(learned: number, total: number): string {
 	return t('stats.map.learnedSummary', { learned: formatCount(learned), total: formatCount(total), percent });
 }
 
-function primarySubtag(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /** filterAnnouncement is the live-region text after a filter changes. */
 export function filterAnnouncement(shown: number, total: number, filtering: boolean): string {
 	if (!filtering) return t('stats.map.showingAll', { total: formatCount(total) });
@@ -99,9 +88,7 @@ export function filterAnnouncement(shown: number, total: number, filtering: bool
 }
 
 /** stageSegments are the non-empty parts of a stacked stage bar, in percent. */
-export function stageSegments(
-	byStage: Record<Stage, number>
-): { stage: Stage; count: number; share: number }[] {
+export function stageSegments(byStage: Record<Stage, number>): { stage: Stage; count: number; share: number }[] {
 	const total = STAGE_INFO.reduce((sum, { stage }) => sum + byStage[stage], 0);
 	if (total === 0) return [];
 	return STAGE_INFO.filter(({ stage }) => byStage[stage] > 0).map(({ stage }) => ({
@@ -175,4 +162,3 @@ export function nextBatchOwner(waiting: readonly { order: number; urgent?: boole
 	}
 	return best;
 }
-

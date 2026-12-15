@@ -11,10 +11,11 @@ handlers with two users by `server/internal/api/contract_library_test.go`.
 
 | Row | Keys |
 | --- | --- |
-| book | `id`, `workspaceId`, `language`, `title`, `author`, `source`, `sourceId`, `sourceUrl`, `attribution`, `licenseNote`, `chapterCount`, `position`, `createdAt`, `updatedAt` |
+| book | `id`, `workspaceId`, `language`, `title`, `author`, `source`, `sourceId`, `sourceUrl`, `attribution`, `licenseNote`, `chapterCount`, `position`, `createdAt`, `updatedAt`, `video` |
 | bookmark | `id`, `bookId`, `position`, `label`, `createdAt`, `updatedAt` |
 | highlight | `id`, `bookId`, `chapter`, `paragraph`, `start`, `end`, `text`, `color`, `note`, `createdAt`, `updatedAt` |
 
+- `video` is `{name, durationMs}` for a video text (#470, below), `null` for every other book.
 - Times are RFC 3339 UTC seconds. `updatedAt` is the row's write stamp: creation, then a position `PUT`
   (book), a relabel (bookmark), a colour or note edit (highlight). A request that changes nothing (an
   existing bookmark at the same position, a highlight edit with no field) leaves it.
@@ -24,9 +25,12 @@ handlers with two users by `server/internal/api/contract_library_test.go`.
 
 ## Chapters
 
-`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?}`: `paragraphs` is a list of
-paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub that
-declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as false.
+`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?, page?, cues?}`: `paragraphs` is a
+list of paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub
+(or a PDF, #469) that declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as
+false. `page` is present only on the chapters of a PDF: the page (from 1) the chapter was read from. `cues` is present
+only on a chapter read from subtitles (#470): one `{start, end}` per paragraph, in milliseconds of the video
+(`import.json` `subtitles`); a client treats a missing key, or one whose length is not the paragraphs', as no times.
 
 ## Rules
 
@@ -70,6 +74,7 @@ sources, chapter, subtitle, language, encoding and title cases), decoded by `lib
 | `url` | for `url`: an absolute `http`/`https` address without login, at most 2048 bytes |
 | `title` | optional: the confirmed title (white space collapsed, at most `titleMaxChars`); empty = detected |
 | `preview` | `1`: parse only, 200 with the preview; otherwise store, 201 with the book row |
+| `lines` | `1`: a video's second subtitle (#554, below): read the subtitle file into its lines, 200, store nothing |
 
 **Preview** (every key always present): `title`, `author`, `language`, `detectedLanguage`, `format` (`text`, `epub`,
 `srt`, `vtt`, `ass`, `html`), `encoding` (`UTF-8`, `UTF-16LE`, `UTF-16BE`, `Shift_JIS`, `EUC-JP`, `GB18030`, `Big5`;
@@ -96,8 +101,26 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   code points is cut at paragraph boundaries, the later parts titled `<title> (2)`, `(3)`….
 - **Subtitles**: SRT, VTT (NOTE, STYLE, REGION skipped) and ASS/SSA (`[Events]`, `Format`, `Dialogue`; `Comment`
   skipped; `{…}` dropped, `\N` a line break, `\h` a space). Tags and entities removed; a cue's lines joined directly
-  next to a CJK character, else with a space; empty cues and a cue equal to the one before dropped; sorted by start.
-  One cue is one paragraph; chapters are 10-minute windows titled `H:MM:SS`.
+  next to a CJK character, else with a space; empty cues dropped; sorted by start; a cue equal to the one before is
+  dropped and the one before ends at the later end. One cue is one paragraph; chapters are 10-minute windows titled
+  `H:MM:SS`. Each chapter keeps its cues' times (`cues`, #470): the end is the timing line's second time (VTT's
+  settings after it ignored; ASS's `End` field); an end that is missing, unreadable or before the start is the
+  start. A time from `cueMaxMs` (100 hours) on is unreadable, so its cue is skipped when it is the start. ASS
+  drawings (the text after a `\p1` override, up to `\p0`) are left out with the overrides.
+- **Video texts** (#470): the video page sends a subtitle file (kind `file`) with `videoName` (the video file's name,
+  cleaned as a title is: control characters as spaces, bidi controls dropped, white space collapsed; 1 to 255 code
+  points) and `videoMs` (its length in whole milliseconds, 1 to under 100 hours). Both or neither; anything else is
+  400 `bad_request`, and with a file that is not SRT, VTT or ASS 415 `import_unsupported`. The book's `source` is
+  `video` (so the same file is a plain text and a video text once each) and `video` is `{name, durationMs}`. The video
+  itself never reaches the server. A video text is a library book like any other (bookmarks, highlights, backups,
+  sharing: a linked copy keeps `video`); its reading position is the line on screen.
+- **A second subtitle** (#554, contract 169, `import.json` `subtitleLines`): `lines=1` with kind `file` reads an SRT,
+  VTT or ASS file by the same subtitle reader and answers 200 `{format, encoding, lines: [{start, end, text}]}`
+  (`Cache-Control: no-store`), the lines in time order with their cue times in milliseconds. Nothing is stored and no
+  language is asked for (a translation may be in any language; the encoding is detected as for any file). `lines`
+  other than `1`, another kind, `videoName`/`videoMs` or `preview` with it are 400 `bad_request`; a file that is not
+  subtitles 415 `import_unsupported`, subtitles without a cue 422 `import_empty`. The video page keeps the lines on
+  the device (IndexedDB, beside the video text); the server never sees them again.
 - **Web page**: fetched under the network guard (`server/internal/netguard`): the address actually dialled is
   checked after DNS, each redirect (at most 5) before it is followed, no proxy; 20 s and `maxBytes`. Private
   addresses only with `QINQIN_IMPORT_ALLOW_PRIVATE`; link-local, metadata, unspecified and multicast never. A refused
@@ -117,3 +140,34 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   older `POST /api/library/upload` stored); `sourceUrl` the page's final address. An imported text is a library book
   like any other: bookmarks, highlights, read next, backups, restore, workspace and account delete and the deletion
   preview all treat it so.
+
+## A PDF (#469, contract 167)
+
+A PDF is read **on the device**: the Reader's import opens it with pdf.js in a worker and sends only the text of its
+pages; the PDF file and the pictures of its pages never reach the server (they stay in the device's IndexedDB,
+`apps/web/src/lib/features/reader/pdf/`). Fixture: `pdf.json`, decoded by `library/textimport/pdf_contract_test.go`
+(the server's reading of the pages) and `apps/web/src/lib/features/reader/pdf/pdfText.contract.test.ts` (the limits
+and the device's reflow of a page's lines).
+
+- **The request**: `POST /api/library/import` with `kind` `pdf` and `file` the JSON `{title, author, vertical, pages}`
+  (`payload`), each page `{page, label, text}`: its number from 1, its label (`iv`, `12`; the number when empty, cut
+  at `labelMaxChars`) and its text, one paragraph per line. `title` and `author` are the PDF's own (its document
+  information); the file part's name is the PDF's file name (the title when the PDF has none). The JSON counts toward
+  `maxBytes` and the caller's storage like any import; there is no other upload.
+- **Limits** (`limits`): the device refuses a PDF over `maxBytes` or `maxPages` before parsing it, and gives the parse
+  `parseSeconds` (the worker is stopped then). The server refuses more than `maxPages` pages or a page numbered over
+  it (413 `too_large`), pages out of order, numbered below 1 or anything that is not one such JSON object (415
+  `import_unsupported`), and pages without Chinese or Japanese text (422 `import_empty`).
+- **Chapters** (`pages`): one per page with text (a page whose lines are all empty is left out; the others keep their
+  numbers), titled `titlePrefix` + label (`p. 12`) and carrying `page`. The lines become paragraphs as in a pasted text
+  (control characters dropped, a tab a space, trimmed); a page over `chapterMaxChars` is cut like a chapter, every
+  part keeping its `page`. `format` and `source` are `pdf`, `encoding` `UTF-8`. The language rule is a text's; when
+  `vertical` is true and the book is Japanese every chapter is `vertical` (Chinese books stay horizontal).
+- **Title**: the confirmed one; the PDF's own; the file's name without `.pdf`; the first paragraph (never a page's
+  title).
+- **On the device** (`reflow`): pdf.js gives each page's text as runs on lines; the device joins a line to the one
+  before it unless that line is short (under 80 % of the page's longest line, in code points) or the line is indented,
+  drops spaces between CJK characters and before CJK punctuation and folds the vertical presentation forms (`︒` → `。`). A page whose text has no
+  CJK character and no letter is a scanned page: the device offers to read it with `POST /api/recognize`
+  (`recognize/README.md`), whose lines it reflows the same way. `vertical` is true when most of the text is set in
+  vertical fonts.

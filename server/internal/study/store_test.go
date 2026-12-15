@@ -98,10 +98,8 @@ func TestLWWFixture(t *testing.T) {
 		t.Run(c.Name, func(t *testing.T) {
 			sqlDB := openDB(t)
 			f := rows.Family(c.Collection)
-			var identity string
 			if c.Stored != nil {
 				r := decodeBody(t, f, c.Stored.Row, 7, c.Stored.UpdatedAt)
-				identity = r.Identity()
 				var del *string
 				if c.Stored.DeletedAt != nil {
 					del = c.Stored.DeletedAt
@@ -112,7 +110,7 @@ func TestLWWFixture(t *testing.T) {
 			}
 			defer clockAt(t, fx.Now)()
 			r := decodeBody(t, f, c.Push.Row, 7, c.Push.UpdatedAt)
-			identity = r.Identity()
+			identity := r.Identity()
 			var deletedAt *time.Time
 			if c.Push.DeletedAt != nil {
 				d := ts(t, *c.Push.DeletedAt)
@@ -281,23 +279,4 @@ func TestGetAndListCardsSkipTombstonesAndOtherUsers(t *testing.T) {
 	if list, _ := study.ListCards(ctx, sqlDB, 2, 7); len(list) != 0 {
 		t.Errorf("user 2 lists user 1's workspace: %v", list)
 	}
-}
-
-func del(t *time.Time) string {
-	if t != nil {
-		return "x"
-	}
-	return ""
-}
-
-func equal(a, b []string) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := range a {
-		if a[i] != b[i] {
-			return false
-		}
-	}
-	return true
 }

@@ -11,7 +11,14 @@
 	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 	import { languageName } from '#lib/i18n/format.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
-	import { getAuthOptions, getEmailChange, listSessions, revokeSession, revokeSessions, type AuthOptions } from '#lib/api/account.ts';
+	import {
+		getAuthOptions,
+		getEmailChange,
+		listSessions,
+		revokeSession,
+		revokeSessions,
+		type AuthOptions
+	} from '#lib/api/account.ts';
 	import { listTokens } from '#lib/api/tokens.ts';
 	import EmailBanner from '#lib/account/EmailBanner.svelte';
 	import { emailSection, maskEmail } from '#lib/account/emailView.ts';
@@ -31,7 +38,11 @@
 	let emailPending = $state(false);
 	const emailView = $derived(emailSection(emailPolicy, user?.email ?? null));
 	const emailValue = $derived(
-		emailPending ? t('settings.account.rows.emailPending') : user?.email ? maskEmail(user.email) : t('settings.account.rows.emailNone')
+		emailPending
+			? t('settings.account.rows.emailPending')
+			: user?.email
+				? maskEmail(user.email)
+				: t('settings.account.rows.emailNone')
 	);
 	const twoStepOn = $derived(!!user?.mfa?.totp || !!user?.mfa?.email);
 
@@ -120,7 +131,10 @@
 	// Interface language: '' follows the browser; each supported language is named in itself.
 	const browserLanguages = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
 	const languageChoices = SUPPORTED_LANGUAGES.map((code) => ({ code, label: languageName(code, code) }));
-	const browserDefault = languageName(resolveInterfaceLanguage('', browserLanguages), resolveInterfaceLanguage('', browserLanguages));
+	const browserDefault = languageName(
+		resolveInterfaceLanguage('', browserLanguages),
+		resolveInterfaceLanguage('', browserLanguages)
+	);
 	let languageDraft = $state(app.auth.user?.interfaceLanguage ?? '');
 	let languageBusy = $state(false);
 	let languageError = $state('');
@@ -155,7 +169,11 @@
 <EmailBanner link={false} />
 
 <Section>
-	<Row label={t('settings.account.rows.profile')} value={user ? `@${user.username}` : undefined} href="/profile/edit" />
+	<Row
+		label={t('settings.account.rows.profile')}
+		value={user ? `@${user.username}` : undefined}
+		href="/profile/edit"
+	/>
 	{#if emailView.visible}
 		<Row
 			label={t('settings.account.rows.email')}
@@ -173,10 +191,18 @@
 		value={twoStepOn ? t('settings.account.rows.on') : t('settings.account.rows.off')}
 		href={settingsHref('twostep')}
 	/>
-	<Row label={t('settings.screens.tokens')} value={tokenCount > 0 ? String(tokenCount) : undefined} href={settingsHref('tokens')} />
+	<Row
+		label={t('settings.screens.tokens')}
+		value={tokenCount > 0 ? String(tokenCount) : undefined}
+		href={settingsHref('tokens')}
+	/>
 	<Row label={t('settings.screens.files')} href={settingsHref('files')} />
 	<Row label={t('settings.screens.privacy')} href={settingsHref('privacy')} />
-	<Row label={t('settings.screens.signin')} sub={t('settings.account.rows.signinSub')} href={settingsHref('signin')} />
+	<Row
+		label={t('settings.screens.signin')}
+		sub={t('settings.account.rows.signinSub')}
+		href={settingsHref('signin')}
+	/>
 </Section>
 
 <Section title={t('settings.account.sessions.title')}>
@@ -196,8 +222,10 @@
 								variant="plain"
 								disabled={busy}
 								aria-label={t('settings.account.sessions.signOutNamed', { device: row.deviceLabel })}
-								onclick={() => revokeOne(row.id)}>{t('settings.account.sessions.signOut')}</Button
+								onclick={() => revokeOne(row.id)}
 							>
+								{t('settings.account.sessions.signOut')}
+							</Button>
 						{/if}
 					{/snippet}
 				</Row>
@@ -205,7 +233,12 @@
 		{/each}
 	</ul>
 	{#if hasOthers}
-		<Row label={t('settings.account.sessions.logoutOthers')} sub={tokenNote ?? undefined} onclick={revokeOthers} disabled={busy} />
+		<Row
+			label={t('settings.account.sessions.logoutOthers')}
+			sub={tokenNote ?? undefined}
+			onclick={revokeOthers}
+			disabled={busy}
+		/>
 	{/if}
 	<Row label={t('settings.account.sessions.logoutAll')} onclick={() => (confirmingAll = true)} disabled={busy} />
 </Section>
@@ -228,16 +261,22 @@
 			{#if languageError}<p class="error" role="alert">{languageError}</p>{/if}
 			{#if languageNotice}<p class="hint" role="status">{languageNotice}</p>{/if}
 			<div>
-				<Button type="submit" disabled={languageBusy}
-					>{languageBusy ? t('settings.account.interfaceLanguage.saving') : t('settings.account.interfaceLanguage.save')}</Button
-				>
+				<Button type="submit" disabled={languageBusy}>
+					{languageBusy
+						? t('settings.account.interfaceLanguage.saving')
+						: t('settings.account.interfaceLanguage.save')}
+				</Button>
 			</div>
 		</form>
 	{/if}
 </Section>
 
 <Section>
-	<Row label={t('settings.screens.yourdata')} sub={t('settings.account.rows.yourdataSub')} href={settingsHref('yourdata')} />
+	<Row
+		label={t('settings.screens.yourdata')}
+		sub={t('settings.account.rows.yourdataSub')}
+		href={settingsHref('yourdata')}
+	/>
 </Section>
 
 <ConfirmSheet

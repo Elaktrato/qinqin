@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { DRILL_IDS, validDrillId } from '#lib/studycore/drills.ts';
 import { memoryStorage } from '#lib/testing/context.ts';
-import { DEV_DRILLS_KEY, DRILLS, availableDrills, devDrills } from './drills';
+import { DEV_DRILLS_KEY, DRILL_LANGUAGES, availableDrillIds } from './applies';
+import { DRILLS, availableDrills, devDrills } from './drills';
+import { sampleDrill } from './sample/sampleDrill';
 
 describe('the drill registry', () => {
 	it('offers exactly the registered drills, each a valid id with its own words', () => {
@@ -21,14 +23,37 @@ describe('the drill registry', () => {
 		store.setItem(DEV_DRILLS_KEY, 'something-else');
 		expect(devDrills(store)).toEqual([]);
 		expect(devDrills(null)).toEqual([]);
-		const throwing = { getItem: () => { throw new Error('denied'); } } as unknown as Storage;
+		const throwing = {
+			getItem: () => {
+				throw new Error('denied');
+			}
+		} as unknown as Storage;
 		expect(devDrills(throwing)).toEqual([]);
 	});
 
 	it('keeps the drills that apply to the language', () => {
 		const store = memoryStorage();
 		store.setItem(DEV_DRILLS_KEY, 'sample');
-		expect(availableDrills('ja', store).map((d) => d.id)).toEqual([...DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id), 'sample']);
-		expect(availableDrills('ja', memoryStorage()).map((d) => d.id)).toEqual(DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id));
+		expect(availableDrills('ja', store).map((d) => d.id)).toEqual([
+			...DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id),
+			'sample'
+		]);
+		expect(availableDrills('ja', memoryStorage()).map((d) => d.id)).toEqual(
+			DRILLS.filter((d) => d.appliesTo('ja')).map((d) => d.id)
+		);
+	});
+
+	it('takes every drill language rule from the light table the navigation reads (applies.ts)', () => {
+		expect(Object.keys(DRILL_LANGUAGES)).toEqual([...DRILL_IDS, sampleDrill.id]);
+		for (const d of [...DRILLS, sampleDrill]) expect(d.appliesTo, d.id).toBe(DRILL_LANGUAGES[d.id]);
+		const store = memoryStorage();
+		store.setItem(DEV_DRILLS_KEY, 'sample');
+		for (const language of ['ja', 'zh', 'zh-TW', 'yue', 'ko', 'de', 'ar']) {
+			for (const storage of [store, memoryStorage(), null]) {
+				expect(availableDrillIds(language, storage)).toEqual(
+					availableDrills(language, storage).map((d) => d.id)
+				);
+			}
+		}
 	});
 });

@@ -4,9 +4,7 @@ import type { Pt } from './strokes';
 
 export type MissReason = 'direction' | 'shape' | 'placement' | 'order';
 export type MatchResult =
-	| { kind: 'match'; strokes: number[]; score: number }
-	| { kind: 'miss'; reason: MissReason }
-	| { kind: 'ignored' };
+	{ kind: 'match'; strokes: number[]; score: number } | { kind: 'miss'; reason: MissReason } | { kind: 'ignored' };
 
 type Judged = { ok: true; score: number } | { ok: false; reason: Exclude<MissReason, 'order'> };
 
@@ -111,13 +109,22 @@ function forms(path: readonly Pt[], strokes?: readonly (readonly Pt[])[]): Forms
 			bounds.push(at + lens[k] + gap / 2);
 			at += lens[k] + gap;
 		}
-		const h = endCut([...dense].reverse(), len, Math.min(MATCH.headMax * len, MATCH.maxCutShare * lens[0]), MATCH.headTurn);
+		const h = endCut(
+			[...dense].reverse(),
+			len,
+			Math.min(MATCH.headMax * len, MATCH.maxCutShare * lens[0]),
+			MATCH.headTurn
+		);
 		if (h > 0) head = DENSE - 1 - h;
 		tailLimit = Math.min(MATCH.tailMax * len, MATCH.maxCutShare * lens.at(-1)!);
 	}
 	let tail = endCut(dense, len, tailLimit, MATCH.tailTurn);
 	if (tail <= head) tail = -1;
-	const form = (i: number, j: number): Form => ({ pts: resample(dense.slice(i, j + 1), n), from: i * step, to: j * step });
+	const form = (i: number, j: number): Form => ({
+		pts: resample(dense.slice(i, j + 1), n),
+		from: i * step,
+		to: j * step
+	});
 	const full = form(0, DENSE - 1);
 	const body = head > 0 ? form(head, DENSE - 1) : full;
 	const hookless = tail > 0 ? form(head, tail) : null;
@@ -161,19 +168,28 @@ function compare(a: readonly Pt[], b: readonly Pt[], penalty: number, sections: 
 	const lenB = pathLength(b);
 	const last = a.length - 1;
 	// Direction: overall start→end, generous; reversed or crossways strokes fail here.
-	if (Math.hypot(...xy(chordOf(b, 0, last))) >= MATCH.minChord * lenB && cosine(chordOf(a, 0, last), chordOf(b, 0, last)) < MATCH.minCos) {
+	if (
+		Math.hypot(...xy(chordOf(b, 0, last))) >= MATCH.minChord * lenB &&
+		cosine(chordOf(a, 0, last), chordOf(b, 0, last)) < MATCH.minCos
+	) {
 		return { ok: false, reason: 'direction' };
 	}
 	// Each half on its own as well, and each stroke of a join, so a reversed or looping path
 	// cannot pass on its ends alone.
 	const h = a.length >> 1;
 	const cuts = [0, ...sections, last];
-	const pieces: [number, number][] = [[0, h], [h, last]];
+	const pieces: [number, number][] = [
+		[0, h],
+		[h, last]
+	];
 	if (sections.length) for (let k = 1; k < cuts.length; k++) pieces.push([cuts[k - 1], cuts[k]]);
 	for (const [i, j] of pieces) {
 		if (j - i < 1) continue;
 		const ub = chordOf(b, i, j);
-		if (Math.hypot(ub.x, ub.y) >= MATCH.minChord * pathLength(b.slice(i, j + 1)) && cosine(chordOf(a, i, j), ub) < MATCH.minHalfCos) {
+		if (
+			Math.hypot(ub.x, ub.y) >= MATCH.minChord * pathLength(b.slice(i, j + 1)) &&
+			cosine(chordOf(a, i, j), ub) < MATCH.minHalfCos
+		) {
 			return { ok: false, reason: 'direction' };
 		}
 	}
@@ -211,9 +227,7 @@ function sectionsOf(f: Form, bounds: readonly number[]): number[] {
 	const last = f.pts.length - 1;
 	const span = f.to - f.from;
 	if (!(span > 0)) return [];
-	return bounds
-		.map((b) => Math.round(((b - f.from) / span) * last))
-		.filter((i) => i > 0 && i < last);
+	return bounds.map((b) => Math.round(((b - f.from) / span) * last)).filter((i) => i > 0 && i < last);
 }
 
 /**

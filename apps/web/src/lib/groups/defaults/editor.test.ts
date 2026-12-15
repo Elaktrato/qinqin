@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { captureAppearance, captureStudy, fieldsSet, withDeck, withFeature, withWorkspace, withoutWorkspace } from './editor';
+import {
+	captureAppearance,
+	captureStudy,
+	fieldsSet,
+	withDeck,
+	withFeature,
+	withWorkspace,
+	withoutWorkspace
+} from './editor';
 import { parseProfile, type Profile } from './profile';
 
 // The default profile editor's pure steps (#314): every step keeps the profile valid (parseProfile accepts it).
@@ -21,7 +29,10 @@ describe('the editor steps', () => {
 		p = withDeck(p, 0, { type: 'starter' }, true);
 		p = withDeck(p, 0, { type: 'level', packId: 'hsk-words', level: 'HSK 1' }, true);
 		p = withDeck(p, 0, { type: 'starter' }, true);
-		expect(p.workspaces?.[0].decks).toEqual([{ type: 'starter' }, { type: 'level', packId: 'hsk-words', level: 'HSK 1' }]);
+		expect(p.workspaces?.[0].decks).toEqual([
+			{ type: 'starter' },
+			{ type: 'level', packId: 'hsk-words', level: 'HSK 1' }
+		]);
 		valid(p);
 		p = withDeck(p, 0, { type: 'starter' }, false);
 		p = withDeck(p, 0, { type: 'level', packId: 'hsk-words', level: 'HSK 1' }, false);
@@ -33,7 +44,14 @@ describe('the editor steps', () => {
 		const p: Profile = {
 			version: 1,
 			interfaceLanguage: 'de',
-			workspaces: [{ language: 'zh', name: '', goal: { metric: 'flashcards:new', target: 5 }, decks: [{ type: 'starter' }] }]
+			workspaces: [
+				{
+					language: 'zh',
+					name: '',
+					goal: { metric: 'flashcards:new', target: 5 },
+					decks: [{ type: 'starter' }]
+				}
+			]
 		};
 		expect(fieldsSet(p)).toEqual(['interfaceLanguage', 'workspaces', 'goal', 'decks']);
 		expect(fieldsSet({ version: 1 })).toEqual([]);
@@ -44,7 +62,13 @@ describe('capturing my own settings', () => {
 	it('keeps the appearance but never a personal theme', () => {
 		expect(captureAppearance(null)).toBeNull();
 		expect(captureAppearance({ mode: 'dark' })).toBeNull();
-		const row = { version: 1, mode: 'dark', light: { theme: 'own-sunrise', accent: null }, dark: { theme: 'qinqin-night', accent: 'cyan' }, uiSize: 115 };
+		const row = {
+			version: 1,
+			mode: 'dark',
+			light: { theme: 'own-sunrise', accent: null },
+			dark: { theme: 'qinqin-night', accent: 'cyan' },
+			uiSize: 115
+		};
 		expect(captureAppearance(row)).toEqual({
 			appearance: { version: 1, mode: 'dark', dark: { theme: 'qinqin-night', accent: 'cyan' }, uiSize: 115 },
 			droppedOwn: true
@@ -71,7 +95,9 @@ describe('capturing my own settings', () => {
 	});
 
 	it('takes no goal when none is in effect, and nothing that is not there', () => {
-		expect(captureStudy({}, null, { version: 1, history: [{ from: '2026-11-01', metric: null, target: null }] })).toEqual({});
+		expect(
+			captureStudy({}, null, { version: 1, history: [{ from: '2026-11-01', metric: null, target: null }] })
+		).toEqual({});
 		expect(captureStudy({}, { decks: 'all' }, 'x')).toEqual({});
 	});
 });

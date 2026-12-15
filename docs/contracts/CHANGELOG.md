@@ -5,6 +5,148 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Japanese beginner course — a romaji set-up choice (contract 179)
+
+- **`courses/pack.json`**: a Japanese course may ask the set-up `choice: "reading"` (romaji shown or kana only: the
+  workspace's `romanisation.romaji` switch); `script` and `for` stay Chinese only. The refusal for another choice now
+  reads `choice "<choice>" is not for a <language> course`.
+
+## Chinese course — Taiwan readings, a word's bopomofo (contract 178)
+
+- **`courses/pack.json`, `courses/fill.json`** (#567): an example or a sentence to build may carry `taiwan`, its Taiwan
+  reading where it differs, and a Chinese course may carry `taiwan`, a table of dictionary key → Taiwan reading. The
+  fill serves `taiwan` on every example and sentence (`""` when none) and takes `bopomofo` from it when present. A
+  unit's word gains `taiwan` (the course's table, else the dictionary's "Taiwan pr." note, `""` when none or the same)
+  and `bopomofo` (of the Taiwan reading, else of the reading; `""` outside Chinese). A client shows the Taiwan reading's
+  pinyin to a learner of traditional characters and reads a missing member as `""` (a server before 178).
+
+## #235 — comprehension questions (contract 177)
+
+- **`POST /api/reader/comprehension`** and **`POST /api/reader/comprehension/judge`** (new, signed in, no token):
+  questions about a passage written by the learner's own AI provider, and the verdict on a short answer
+  (`comprehension/`).
+
+## #382 — a group's dashboard (contract 176)
+
+- **`GET /api/groups/{id}/dashboard?days=30|90`** (new, group admins, no token): one group's totals
+  (`dashboard/group.json`): members, daily active members and reviews, open reports and waiting corrections, the
+  size of the group's dictionaries. Never a member's own number or name: the daily chart covers closed days only, counts a member from
+  when they joined, keeps each closed day once worked out, and shows a day only once four members had joined by its end and four studied on it, with none or at least four reviewing (`hidden` otherwise).
+
+## #381 — dictionary scope and correction labels in the lookup popup (contract 175)
+
+- **`GET /api/lookup`** (`dictionary/lookup.json`): a sense may carry `scope` (`group` or `personal`, absent for a
+  server dictionary) and `corrected` (`server` or `group`, when an approved correction changed or added it), as the
+  entry answer's sense groups already do. The popup labels both.
+- **`POST /api/segment`** with `readings: true`: a match's reading follows an approved reading correction the caller
+  sees, under the caller's own overlay (`corrections/README.md`).
+
+## #380 — maintenance mode around an update (contract 174)
+
+- **An update attempt** (`updates/apply.json`, `GET` and `POST /api/admin/update/apply`) gains `maintenance`: `""` (the
+  update left maintenance alone: it was already on), `on` (the update switched it on and has not settled), `ended`
+  (switched off again: the new version runs, or the provider refused) or `held` (the update failed and maintenance
+  stays on until an administrator ends it). The fixture lists them as `maintenance`.
+- While an update switched it on, `GET /api/maintenance` answers `active: true` with the update's message, and writes
+  answer 503 `maintenance` as for any maintenance.
+
+## #424 — confirming changes with an emailed code (contract 173)
+
+- **`POST /api/account/confirm/code`** (new, user session, no token): for an account whose sign-in asks for an emailed
+  code (no authenticator, no passkey; the email method on, or two-step sign-in enforced, with an address mail can
+  reach) it mails a code and answers 202 `{confirm, resendAfter}`; 409 `no_email_step` for any other account. A
+  repeat resends within the send limits.
+- **The own-account changes that ask for the second step** (`ownProof` with a code: an access token, adding a passkey
+  or an authenticator, removing a passkey, recovery codes, linking a provider, changing the email address, deleting
+  the account, applying a personal restore) ask such an account for that code as `code` (a recovery code of an account that still holds one works too): without it 403
+  `code_required` (new in `auth/errors.json`), a wrong one 403 `code_invalid`. **`POST /api/account/mfa/email`**
+  takes `code` too and asks for the account's second step, whatever it is, to turn emailed codes off or on (or a
+  `passkeyConfirmation` instead, as every own-account change). While mail does not work, an account whose second step
+  would be email cannot sign in (503 `mail_outage`), and these changes answer 503 `mail_outage` too.
+- **`GET /api/auth/me`** gains `emailStep` (`auth/me.json`, `auth/avatar.json`): whether the forms ask for a mailed code.
+- **`POST /api/account/email/verify`** spends the per-user code budget: 429 after too many wrong codes.
+- **`POST /api/account/restore/{token}`** asks for the account's own second step like the changes above (before, only an
+  authenticator code), or takes a `passkeyConfirmation` instead of the password and the code. Safety exports: the
+  newest three and the oldest of the last 7 days.
+- **Journal shares** (`journal-sharing/`): a chosen person reaches a share only while still the author's friend, and a
+  chosen group only while the author is still an active member of it; otherwise 404, like an unknown id.
+
+## Chinese beginner course — notes, set-up choices, sentences to build (contract 172)
+
+- **`courses/pack.json`, `courses/fill.json`**: a unit may hold `notes` (explanation lessons: pages with examples,
+  quick checks, an optional set-up `choice` of `script` or `reading`, placed first or `after: "script"`), `build`
+  (sentences to put together from tiles) and `for` (`pinyin` or `bopomofo`: shown only to learners who see that
+  notation; `for` and `choice` are for a Chinese course only, a note id is at most 59 bytes). The fill serves them as lessons `note-<id>` (kind `note`) and `build` (kind `build`), each example and
+  sentence with its `bopomofo` worked out from its pinyin (a neutral-tone syllable with ˙ before it), and every filled unit gains `for` (null when absent). A
+  client skips the kinds it does not know, as before.
+- **`settings/workspace-settings.json`**: a new key `script`, `"simplified"` (the default) or `"traditional"`: the
+  Chinese characters the course shows.
+- **`languages/profiles.json`**: Chinese gains the writing system `bopomofo` (the Scripts trainer).
+
+## Feature switches per workspace (contract 171)
+
+- **New workspace-settings key `features`** (`settings/README.md`, `settings/workspace-settings.json`): core feature id
+  → boolean. In that workspace it replaces the account's switch of each feature it names with a boolean; every other
+  feature follows the account (`GET /api/features`, unchanged). A client applies the current workspace's switches
+  wherever it applies the account's (navigation, pages, widgets) and writes one at a time by merge patch, the account's
+  own value as `null`. New section **`workspace`** in `features/switches.json` (`apply`, `patch`) and a merge case in
+  `settings/workspace-settings.json`. No server change.
+
+## #554 — links to the video (contract 170)
+
+- **`reader/sentence-sources.json` `link`**: a source with a `time` (a line saved on the video page) links to the video
+  page at that line, `/reader/video/{bookId}?at={chapter}:{paragraph}`, instead of the reader; without a book, no
+  link, as before. A source of a video text without a time keeps the reader link. New section **`videoAt`**: the
+  video page's `at` parameter, `^\d+:\d+$` with `paragraph ≤ 100000`, else ignored. No server change.
+
+## #554 — video study tools (contract 169)
+
+- **`POST /api/library/import` takes `lines=1`** with a subtitle file of kind `file` (`library/README.md` "A second
+  subtitle", `library/import.json` `subtitleLines`): the file is read by the same subtitle reader into
+  `{format, encoding, lines: [{start, end, text}]}` and nothing is stored; no language is required. `uploads/intake.json`
+  lists the field.
+- **`shortcuts/shortcuts.json`**: a new scope `video` (with `global`) and its shortcuts `video.play` (Space, K),
+  `video.previous` (`,`, ←), `video.next` (`.`, →), `video.replay` (R), `video.pauseAfter` (P), `video.second` (T),
+  `video.loop` (L), `video.speed` (S) and `video.fullScreen` (F). A learner's row may name them.
+
+## #470 — video with subtitles (contract 168)
+
+- **`library/import.json`**: subtitle chapters keep their cues' times, `cues: [{start, end}]` in milliseconds, one per
+  paragraph (a repeated cue extends the one before it; `cueMaxMs`; ASS drawings left out). New fixture cases.
+- **`POST /api/library/import`** takes `videoName` and `videoMs` with a subtitle file (`uploads/intake.json` lists the
+  two fields): the book is a video text, `source` `video`, and the book rows gain `video` (`{name, durationMs}` or
+  `null`; `library/rows.json`, `sync/pull-page.json` `shapes.books`). The video itself is never sent.
+- **`reader/sentence-sources.json`**: a source may carry `time` (milliseconds, only in a video text, at most
+  `limits.maxTime`); the label names the time instead of the chapter. The pull and backups ship it.
+
+## #469 — PDFs in the Reader (contract 167)
+
+- **`POST /api/library/import` takes kind `pdf`** (`library/pdf.json`, `library/README.md` "A PDF"): the device reads
+  the PDF with pdf.js in a worker and sends `file` as JSON `{title, author, vertical, pages: [{page, label, text}]}`
+  (at most 2,000 pages, numbered from 1 in order); the PDF itself never reaches the server. One chapter per page with
+  text, titled `p. <label>`; `format` and `source` are `pdf`; `vertical` marks every chapter of a Japanese book
+  vertical. `import.json` lists the kind and its source.
+- **A chapter carries `page`** (`GET /api/library/books/{id}/chapters/{n}`): the PDF page it was read from, present
+  only for a PDF's chapters; a client treats a missing key as no page.
+
+## #467 — reading the text of a photo for a lookup (contract 166)
+
+- **New folder `recognize/`**: `GET /api/recognize?workspace=` (what a read can use: the AI and the offline models,
+  the shape of `GET /api/journal/capabilities`) and `POST /api/recognize` (multipart `file`, `workspace`, `engine`
+  `offline`|`ai`, `layout` `horizontal`|`vertical`) → `{text, engine, model, unreadable, truncated}`. The photo is
+  read in memory and never stored; an offline read counts toward the 60 offline reads an hour the journal's
+  **Read offline** uses; the text is cleaned (`recognize.json` `clean`, at most 5,000 code points). Both routes join
+  `auth/permissions.json` and the service worker's route fixture (`bypass`).
+- **`uploads/intake.json`**: the rule `recognize` (10 MiB, JPEG/PNG/WebP, memory, no quota), appended last.
+
+## #504 — the browser add-on reads an entry's pitch (contract 165)
+
+- `GET /api/entries/{id}/pitch` takes a read access token (scope `read`, workspace `any`), as `GET /api/entries/{id}`
+  does (`auth/tokens-routes.json`, `auth/permissions.json`): the answer is the session's, the same for every user.
+  The entry's other session-only reads (`/origin`, `/compounds`, `/homophones`) still refuse tokens.
+- `addon/routes.json` lists it, so the add-on's transport sends it and CORS opens it (`addon/cors.json`: two
+  preflight cases); the lookup popup draws the pitch-accent lines as the reader does (`pitch/README.md`).
+
 ## Natural voice: speech packs synthesized on the server (contract 164)
 
 - **New folder `speech/`** (plan `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`): the server makes Kokoro

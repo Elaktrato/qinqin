@@ -45,11 +45,11 @@ func errInvalidEndpoint(why string) error { return &apiError{"invalid_endpoint",
 func errAIDisabled(reason string) error {
 	switch reason {
 	case "invalid_secret":
-		return &apiError{"ai_disabled", "QINQIN_SECRET is set but is not 32 bytes of base64."}
+		return &apiError{"ai_disabled", "AI is off because of a problem with the server's setup. Ask your administrator."}
 	case "no_provider":
 		return &apiError{"ai_disabled", "The AI provider is not configured on the server."}
 	}
-	return &apiError{"ai_disabled", "Set QINQIN_SECRET on the server to store an API key."}
+	return &apiError{"ai_disabled", "AI is not set up on this server. Ask your administrator."}
 }
 
 // aiMessages are the user-facing texts per code.
@@ -65,7 +65,7 @@ var aiMessages = map[string]string{
 	"bad_request":       "The provider refused the request.",
 	"in_flight":         "Another AI request is still running.",
 	"no_key":            "Add an API key in Settings → AI first.",
-	"key_undecryptable": "Your key was stored with a different QINQIN_SECRET. Enter it again.",
+	"key_undecryptable": "Your key can no longer be read. Enter it again.",
 	"no_selection":      "Choose which provider to use in Settings → AI.",
 	"unknown_provider":  "That provider does not exist.",
 	"provider_disabled": "This provider is turned off by the server.",
@@ -77,7 +77,7 @@ var aiMessages = map[string]string{
 
 // writeAIError is the single mapping from AI errors to HTTP. It never
 // answers 401: the web client logs the user out on any 401.
-func writeAIError(w http.ResponseWriter, err error) {
+func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	var ae *apiError
 	var rl *ai.RateLimitedError
 	var busy *ai.BusyError
@@ -97,7 +97,7 @@ func writeAIError(w http.ResponseWriter, err error) {
 		code = ai.Code(err)
 	}
 	if code == "" {
-		writeError(w, http.StatusInternalServerError, "internal", "Internal server error.")
+		writeInternal(w, r, err)
 		return
 	}
 	status := http.StatusUnprocessableEntity
@@ -158,7 +158,7 @@ func (s *studyAPI) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	st, err := s.aiStatus(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, st)
@@ -208,7 +208,7 @@ func (s *studyAPI) handleAIProviders(w http.ResponseWriter, r *http.Request) {
 	}
 	all, err := s.ai.AllProviders(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, p := range all {
@@ -232,12 +232,12 @@ func (s *studyAPI) handleAIProviders(w http.ResponseWriter, r *http.Request) {
 // the AI error when it is unknown or turned off.
 func (s *server) aiProvider(w http.ResponseWriter, r *http.Request) (ai.ProviderSpec, bool) {
 	if err := s.aiUsable(); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return ai.ProviderSpec{}, false
 	}
 	spec, err := s.ai.Lookup(r.Context(), r.PathValue("provider"))
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return ai.ProviderSpec{}, false
 	}
 	return spec, true
@@ -296,13 +296,13 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if req.Model != "" && !ai.ValidModelID(req.Model) {
-		writeAIError(w, errInvalidModel)
+		writeAIError(w, r, errInvalidModel)
 		return
 	}
 	ctx := context.WithoutCancel(r.Context())
 	existing, ierr := s.ai.Keys.Info(ctx, u.ID, spec.ID)
 	if ierr != nil && !errors.Is(ierr, ai.ErrNoKey) {
-		writeInternal(w, r)
+		writeInternal(w, r, ierr)
 		return
 	}
 	hasKey := ierr == nil
@@ -310,18 +310,18 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 	if key == "" && (spec.KeyRequired || hasKey) {
 		// Model only.
 		if req.Model == "" {
-			writeAIError(w, errInvalidModel)
+			writeAIError(w, r, errInvalidModel)
 			return
 		}
 		if err := s.ai.Keys.SetModel(ctx, u.ID, spec.ID, req.Model); err != nil {
-			writeAIError(w, err)
+			writeAIError(w, r, err)
 			return
 		}
 		s.writeAIStatus(w, r, u.ID)
 		return
 	}
 	if key != "" && (len(key) < 20 || len(key) > 400 || strings.IndexFunc(key, unicode.IsSpace) >= 0) {
-		writeAIError(w, errInvalidKey)
+		writeAIError(w, r, errInvalidKey)
 		return
 	}
 	model := req.Model
@@ -332,11 +332,11 @@ func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if err := s.validateAIKey(ctx, u.ID, spec, key, model); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if err := s.ai.Keys.Put(ctx, u.ID, spec.ID, key, model, ai.PutOptions{AllowEmptyKey: !spec.KeyRequired}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if _, err := s.ai.Selection.Active(ctx, u.ID); errors.Is(err, ai.ErrNoSelection) {
@@ -358,11 +358,11 @@ func (s *studyAPI) handleTestAIKey(w http.ResponseWriter, r *http.Request) {
 	ctx := context.WithoutCancel(r.Context())
 	creds, err := s.ai.Keys.Credentials(ctx, u.ID, spec.ID)
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if err := s.validateAIKey(ctx, u.ID, spec, creds.APIKey, creds.Model); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	s.writeAIStatus(w, r, u.ID)
@@ -382,16 +382,16 @@ func (s *studyAPI) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.aiUsable(); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	spec, err := s.ai.Lookup(r.Context(), req.Provider)
 	if err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	if err := s.ai.Selection.SetActive(context.WithoutCancel(r.Context()), u.ID, spec.ID); err != nil {
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 		return
 	}
 	s.writeAIStatus(w, r, u.ID)
@@ -400,7 +400,7 @@ func (s *studyAPI) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 func (s *server) writeAIStatus(w http.ResponseWriter, r *http.Request, userID int64) {
 	st, err := s.aiStatus(r.Context(), userID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, st)
@@ -414,7 +414,7 @@ func (s *studyAPI) handleDeleteAIKey(w http.ResponseWriter, r *http.Request) {
 	// Straight on the tables (ai.DeleteUserKey): deleting must work without
 	// a usable secret and for a provider that no longer exists.
 	if err := ai.DeleteUserKey(r.Context(), s.db, u.ID, id); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

@@ -50,7 +50,10 @@ describe('ToneText (#212)', () => {
 		expect(colourOnly.querySelector('.contour')).toBeNull();
 		expect((colourOnly.querySelector('.syl') as HTMLElement).style.color).toBe('var(--tone-3)');
 		cleanup();
-		const contourOnly = open({ value: 'nǐ hǎo' }, { visualAids: { toneColors: false, toneContour: true } }).container;
+		const contourOnly = open(
+			{ value: 'nǐ hǎo' },
+			{ visualAids: { toneColors: false, toneContour: true } }
+		).container;
 		expect(contourOnly.querySelectorAll('.contour')).toHaveLength(2);
 		expect((contourOnly.querySelector('.syl') as HTMLElement).style.color).toBe('');
 		expect(contourOnly.textContent).toBe('nǐ hǎo');
@@ -63,7 +66,10 @@ describe('ToneText (#212)', () => {
 	});
 
 	it('force draws the colours although the switch is off (the preview)', () => {
-		const { container } = open({ value: 'mā', force: true }, { visualAids: { toneColors: false, toneContour: false } });
+		const { container } = open(
+			{ value: 'mā', force: true },
+			{ visualAids: { toneColors: false, toneContour: false } }
+		);
 		expect(container.querySelectorAll('.syl')).toHaveLength(1);
 	});
 

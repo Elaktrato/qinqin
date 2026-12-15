@@ -51,7 +51,7 @@ beforeEach(() => {
 // The session's event log (record 0009): its methods, faked on the class.
 let loadWorkspaceEvents!: MockInstance<EventLog['load']>;
 beforeEach(() => {
-	loadWorkspaceEvents = vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	loadWorkspaceEvents = vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -64,21 +64,34 @@ const today = day.today();
 const later = (n: number) => new Date(Date.parse(`${today}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 function period(over: Partial<VacationPeriod>): VacationPeriod {
-	return { version: 1, id: 'P1', start: later(10), end: later(20), scope: 'all', createdDay: today, createdAt: `${today}T08:00:00Z`, ...over };
+	return {
+		version: 1,
+		id: 'P1',
+		start: later(10),
+		end: later(20),
+		scope: 'all',
+		createdDay: today,
+		createdAt: `${today}T08:00:00Z`,
+		...over
+	};
 }
 
 function setup(vacations: VacationPeriod[] = [], reviewTs: string[] = [], part: 'study' | 'timeoff' = 'timeoff') {
 	vi.mocked(currentStudyDay).mockReturnValue(day);
 	ctx.session.workspaces.set({
-		list: [
-			{ id: 1, language: 'zh', name: 'zh' } as never,
-			{ id: 2, language: 'ja', name: 'ja' } as never
-		],
+		list: [{ id: 1, language: 'zh', name: 'zh' } as never, { id: 2, language: 'ja', name: 'ja' } as never],
 		current: { id: 1, language: 'zh', name: 'zh' } as never
 	});
 	vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], vacations });
 	vi.mocked(loadWorkspaceEvents).mockResolvedValue(
-		reviewTs.map((ts, i) => ({ id: `e${i}`, workspaceId: 1, device: 'w', ts, type: 'review', payload: {} })) as never
+		reviewTs.map((ts, i) => ({
+			id: `e${i}`,
+			workspaceId: 1,
+			device: 'w',
+			ts,
+			type: 'review',
+			payload: {}
+		})) as never
 	);
 	return render(StudySettings, { props: { part }, context: ctx.context });
 }
@@ -205,7 +218,9 @@ describe('StudySettings daily limits', () => {
 		await fireEvent.input(newValue, { target: { value: '12' } });
 		await fireEvent.click(screen.getAllByLabelText('Unlimited')[1]);
 		await fireEvent.click(screen.getByRole('button', { name: 'Save limits' }));
-		await waitFor(() => expect(saveWorkspaceLimits).toHaveBeenCalledWith(expect.anything(), 1, { new: 12, reviews: null }));
+		await waitFor(() =>
+			expect(saveWorkspaceLimits).toHaveBeenCalledWith(expect.anything(), 1, { new: 12, reviews: null })
+		);
 	});
 
 	it('a workspace switch: a late answer of the old workspace never fills the form, and saving goes to the shown one (#174)', async () => {
@@ -222,14 +237,19 @@ describe('StudySettings daily limits', () => {
 		});
 		render(StudySettings, { context: ctx.context });
 		await waitFor(() => expect(lateOnes.length).toBeGreaterThan(0));
-		updateWorkspaces(ctx.session.workspaces, (w: WorkspacesState) => ({ ...w, current: { id: 2, language: 'ja', name: 'ja' } as never }));
+		updateWorkspaces(ctx.session.workspaces, (w: WorkspacesState) => ({
+			...w,
+			current: { id: 2, language: 'ja', name: 'ja' } as never
+		}));
 		const newValue = (await screen.findByLabelText('New cards per day value')) as HTMLInputElement;
 		await waitFor(() => expect(newValue.value).toBe('7'));
 		for (const r of lateOnes) r({ decks: [], cards: [], limits: { workspace: { new: 3 }, decks: {} } });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(newValue.value).toBe('7');
 		await fireEvent.click(screen.getByRole('button', { name: 'Save limits' }));
-		await waitFor(() => expect(saveWorkspaceLimits).toHaveBeenCalledWith(expect.anything(), 2, { new: 7, reviews: 200 }));
+		await waitFor(() =>
+			expect(saveWorkspaceLimits).toHaveBeenCalledWith(expect.anything(), 2, { new: 7, reviews: 200 })
+		);
 	});
 
 	it('saves to the workspace whose limits the form shows, not one selected since (#174)', async () => {
@@ -238,7 +258,10 @@ describe('StudySettings daily limits', () => {
 		await fireEvent.input(newValue, { target: { value: '12' } });
 		// Selected since, still loading: the form shows workspace 1.
 		vi.mocked(getStudyData).mockImplementation(() => new Promise(() => undefined));
-		updateWorkspaces(ctx.session.workspaces, (w: WorkspacesState) => ({ ...w, current: { id: 2, language: 'ja', name: 'ja' } as never }));
+		updateWorkspaces(ctx.session.workspaces, (w: WorkspacesState) => ({
+			...w,
+			current: { id: 2, language: 'ja', name: 'ja' } as never
+		}));
 		await fireEvent.click(screen.getByRole('button', { name: 'Save limits' }));
 		await waitFor(() => expect(saveWorkspaceLimits).toHaveBeenCalled());
 		expect(vi.mocked(saveWorkspaceLimits).mock.calls[0][1]).toBe(1);
@@ -257,7 +280,9 @@ describe('StudySettings daily limits', () => {
 describe('StudySettings limits wording', () => {
 	it('says the limits are per deck and the workspace value is the default', async () => {
 		setup([], [], 'study');
-		expect((await screen.findByText(/Each deck gets at most/)).textContent).toMatch(/workspace value is the default for every deck/);
+		expect((await screen.findByText(/Each deck gets at most/)).textContent).toMatch(
+			/workspace value is the default for every deck/
+		);
 	});
 });
 
@@ -288,7 +313,9 @@ describe('StudySettings note switch', () => {
 		await waitFor(() => expect(loadNoteCfg).toHaveBeenCalled());
 		await new Promise((r) => setTimeout(r, 0));
 		await fireEvent.click(box);
-		await waitFor(() => expect(saveNoteCfg).toHaveBeenCalledWith(1, false, { onAnswer: true, extra: { later: 1 } }));
+		await waitFor(() =>
+			expect(saveNoteCfg).toHaveBeenCalledWith(1, false, { onAnswer: true, extra: { later: 1 } })
+		);
 		expect(box.checked).toBe(false);
 	});
 
@@ -311,7 +338,9 @@ describe('StudySettings note switch', () => {
 		await waitFor(() => expect(box.disabled).toBe(false));
 		expect(box.checked).toBe(false);
 		await fireEvent.click(box);
-		await waitFor(() => expect(saveNoteCfg).toHaveBeenCalledWith(1, true, { onAnswer: false, extra: { later: 2 } }));
+		await waitFor(() =>
+			expect(saveNoteCfg).toHaveBeenCalledWith(1, true, { onAnswer: false, extra: { later: 2 } })
+		);
 		expect(box.checked).toBe(true);
 	});
 

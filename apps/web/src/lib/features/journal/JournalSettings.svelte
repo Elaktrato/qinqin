@@ -59,7 +59,12 @@
 
 <!-- #362 part 2 (JournalSettings board): the head, the guidance as an underline text area with its count, the
      explanation language, Save as the one primary, the AI provider as a row. -->
-<PageHead title={t('journal.settings.title', { name: workspace.name })} back={journalHref({ view: 'list' })} backLabel={t('journal.editor.back')} focusable />
+<PageHead
+	title={t('journal.settings.title', { name: workspace.name })}
+	back={journalHref({ view: 'list' })}
+	backLabel={t('journal.editor.back')}
+	focusable
+/>
 
 {#if loading}
 	<p role="status">{t('common.loading')}</p>

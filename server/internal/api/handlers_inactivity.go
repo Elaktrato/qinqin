@@ -57,17 +57,17 @@ type inactivityView struct {
 func (s *adminAPI) writeInactivity(w http.ResponseWriter, r *http.Request) {
 	p, err := inactivity.Load(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	exempt, err := inactivity.MarkedExempt(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	mailOK, err := inactivity.MailState(r.Context(), s.db, s.mailConfigured(r.Context()))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -102,7 +102,7 @@ func (s *adminAPI) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Requ
 	}
 	if _, err := inactivity.Save(r.Context(), s.db, ap.User.ID, p, time.Now()); err != nil {
 		if !writeInactivityError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -125,7 +125,7 @@ func (s *adminAPI) handleAdminInactivityPreview(w http.ResponseWriter, r *http.R
 	pv, err := inactivity.PreviewOf(r.Context(), s.db, p, s.mailConfigured(r.Context()), time.Now())
 	if err != nil {
 		if !writeInactivityError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -153,7 +153,7 @@ func (s *adminAPI) handleAdminInactivityExempt(w http.ResponseWriter, r *http.Re
 	}
 	if err := inactivity.SetExempt(r.Context(), s.db, ap.User.ID, id, *req.Exempt, time.Now()); err != nil {
 		if !writeUserError(w, err) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}

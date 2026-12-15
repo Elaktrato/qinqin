@@ -43,29 +43,48 @@
 	<p class="intro">{t('entry.corrections.mineIntro')}</p>
 	<LoadState resource={mine} errorText={loadErrorText} empty={{ title: t('entry.corrections.mineEmpty') }}>
 		{#snippet children(list)}
-			<Tabs label={t('entry.corrections.mine')} bind:selected={tab} tabs={[
-				{ id: 'all', label: t('entry.corrections.tab.all', { count: list.length }) },
-				{ id: 'waiting', label: t('entry.corrections.tab.waiting') },
-				{ id: 'decided', label: t('entry.corrections.tab.decided') }
-			]}>
+			<Tabs
+				label={t('entry.corrections.mine')}
+				bind:selected={tab}
+				tabs={[
+					{ id: 'all', label: t('entry.corrections.tab.all', { count: list.length }) },
+					{ id: 'waiting', label: t('entry.corrections.tab.waiting') },
+					{ id: 'decided', label: t('entry.corrections.tab.decided') }
+				]}
+			>
 				{#snippet panel(which)}
 					{@const shown = list.filter((c) => which === 'all' || (which === 'waiting') === waiting(c))}
 					<ul class="mine" aria-label={t('entry.corrections.mine')}>
 						{#each shown as c (c.id)}
 							<li>
 								<p class="head">
-									<a href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>{c.entry.written}</a>
+									<a href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>
+										{c.entry.written}
+									</a>
 									<span class="status {c.status}">{statusLabel(c.status)}</span>
 								</p>
 								<p class="value">{valueText(c.kind, c.after)}</p>
-								<p class="meta">{kindLabel(c.kind)} · {scopeLabel(c.group)} · {formatDate(c.createdAt)}</p>
+								<p class="meta">
+									{kindLabel(c.kind)} · {scopeLabel(c.group)} · {formatDate(c.createdAt)}
+								</p>
 								{#if c.note}<p class="note">{t('entry.corrections.note', { note: c.note })}</p>{/if}
 								{#if waiting(c)}
-									<span><Button variant="plain" tone="muted" disabled={busy} onclick={() => void withdraw(c)}>{t('entry.corrections.withdraw')}</Button></span>
+									<span>
+										<Button
+											variant="plain"
+											tone="muted"
+											disabled={busy}
+											onclick={() => void withdraw(c)}
+										>
+											{t('entry.corrections.withdraw')}
+										</Button>
+									</span>
 								{/if}
 							</li>
 						{:else}
-							<li class="none"><StateNote kind="empty" layout="inline" title={t('entry.corrections.tab.none')} /></li>
+							<li class="none">
+								<StateNote kind="empty" layout="inline" title={t('entry.corrections.tab.none')} />
+							</li>
 						{/each}
 					</ul>
 				{/snippet}

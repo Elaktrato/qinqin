@@ -139,11 +139,10 @@ func (s *Store) now() time.Time {
 }
 
 type row struct {
-	cfg     Settings
-	ct, nc  []byte
-	fp      string
-	key     Key
-	created string
+	cfg    Settings
+	ct, nc []byte
+	fp     string
+	key    Key
 }
 
 func (s *Store) load(ctx context.Context) (*row, error) {

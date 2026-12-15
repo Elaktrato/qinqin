@@ -46,7 +46,11 @@ export async function saveGoals(study: StudyState, workspaceId: number, row: Goa
  * saveStudyPlan stores one workspace's exam target row (#226) as given (unknown members included); the caller plans it
  * with planTargetEdit (studyplan/row.ts) on the row it read and passes that workspace, never "whatever is current now".
  */
-export async function saveStudyPlan(study: StudyState, workspaceId: number, row: Record<string, unknown>): Promise<void> {
+export async function saveStudyPlan(
+	study: StudyState,
+	workspaceId: number,
+	row: Record<string, unknown>
+): Promise<void> {
 	requireWorkspaceArg(workspaceId, 'saveStudyPlan');
 	await putData(study, workspaceId, STUDY_PLAN_KEY, row);
 }
@@ -62,7 +66,12 @@ export async function deleteStudyPlan(study: StudyState, workspaceId: number): P
  * known in the given workspace (the book's, never 'whatever is current').
  * Unmarking a mark the server does not hold is not an error.
  */
-export async function setKnownMark(study: StudyState, workspaceId: number, entryId: number, on: boolean): Promise<void> {
+export async function setKnownMark(
+	study: StudyState,
+	workspaceId: number,
+	entryId: number,
+	on: boolean
+): Promise<void> {
 	requireWorkspaceArg(workspaceId, 'setKnownMark');
 	if (on) {
 		const row = knownMarkRow(entryId, new Date());
@@ -86,7 +95,7 @@ export async function setKnownMarks(
 	workspaceId: number,
 	entryIds: readonly number[],
 	on: boolean,
-	opts: { onProgress?: (done: number, total: number) => void; batch?: KnownBatch } = {},
+	opts: { onProgress?: (done: number, total: number) => void; batch?: KnownBatch } = {}
 ): Promise<void> {
 	requireWorkspaceArg(workspaceId, 'setKnownMarks');
 	// Each row is stamped after the time the server holds for its key (a
@@ -116,7 +125,7 @@ export async function setKnownMarks(
 export async function saveSeenMilestones(
 	study: StudyState,
 	workspaceId: number,
-	rows: readonly { key: string; data: unknown; knownAt?: string }[],
+	rows: readonly { key: string; data: unknown; knownAt?: string }[]
 ): Promise<'done' | 'pending'> {
 	requireWorkspaceArg(workspaceId, 'saveSeenMilestones');
 	for (const row of rows) {
@@ -124,10 +133,15 @@ export async function saveSeenMilestones(
 	}
 	if (rows.length === 0) return 'done';
 	try {
-		await pushKeyedRows(study, 
+		await pushKeyedRows(
+			study,
 			workspaceId,
-			rows.map((row) => ({ key: row.key, data: row.data, ...(row.knownAt === undefined ? {} : { knownAt: row.knownAt }) })),
-			{ chunk: rows.length },
+			rows.map((row) => ({
+				key: row.key,
+				data: row.data,
+				...(row.knownAt === undefined ? {} : { knownAt: row.knownAt })
+			})),
+			{ chunk: rows.length }
 		);
 	} catch (err) {
 		if (err instanceof PartialPushError && err.skipped > 0) return 'pending';
@@ -135,4 +149,3 @@ export async function saveSeenMilestones(
 	}
 	return 'done';
 }
-

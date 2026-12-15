@@ -35,7 +35,7 @@
 		lang?: string;
 	} = $props();
 
-	const tintIndex = $derived(((tint ?? faceTint(name)) % 4 + 4) % 4);
+	const tintIndex = $derived((((tint ?? faceTint(name)) % 4) + 4) % 4);
 
 	// The first user-perceived character (a grapheme: a letter with its
 	// combining marks, a flag, a ZWJ emoji), else the first code point where
@@ -43,7 +43,8 @@
 	// character long (ß would become SS).
 	function firstGrapheme(text: string): string | undefined {
 		if (typeof Intl.Segmenter === 'function') {
-			for (const { segment } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) return segment;
+			for (const { segment } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text))
+				return segment;
 			return undefined;
 		}
 		return Array.from(text)[0];
@@ -66,8 +67,13 @@
 	aria-hidden={alt ? undefined : 'true'}
 	role={alt ? 'img' : undefined}
 	aria-label={alt || undefined}
-	>{#if picture && picture !== broken}<img src={picture} alt="" onerror={() => (broken = picture)} />{:else}{initial}{/if}</span
 >
+	{#if picture && picture !== broken}<img
+			src={picture}
+			alt=""
+			onerror={() => (broken = picture)}
+		/>{:else}{initial}{/if}
+</span>
 
 <style>
 	.avatar {

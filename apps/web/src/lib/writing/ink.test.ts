@@ -58,8 +58,14 @@ describe('appendInk', () => {
 });
 
 describe('morphPath', () => {
-	const a = [{ x: 0, y: 0 }, { x: 1, y: 0 }];
-	const b = [{ x: 0, y: 1 }, { x: 1, y: 1 }];
+	const a = [
+		{ x: 0, y: 0 },
+		{ x: 1, y: 0 }
+	];
+	const b = [
+		{ x: 0, y: 1 },
+		{ x: 1, y: 1 }
+	];
 	it('starts at the ink and ends at the target', () => {
 		expect(morphPath(a, b, 0)[0]).toEqual({ x: 0, y: 0 });
 		const end = morphPath(a, b, 1);

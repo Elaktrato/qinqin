@@ -24,7 +24,7 @@ type starterSetJSON struct {
 func (s *dictAPI) handleListStarterSets(w http.ResponseWriter, r *http.Request) {
 	sets, err := starter.Sets()
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]starterSetJSON, 0, len(sets))
@@ -53,7 +53,7 @@ type starterSetEntryBody struct {
 func (s *dictAPI) handleStarterSet(w http.ResponseWriter, r *http.Request) {
 	sets, err := starter.Sets()
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var set *starter.Set
@@ -69,7 +69,7 @@ func (s *dictAPI) handleStarterSet(w http.ResponseWriter, r *http.Request) {
 	store := lexicon.Store{DB: s.db}
 	resolved, err := starter.Resolve(r.Context(), starter.Lexicon{Store: store}, *set)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	entries := []starterSetEntryBody{}
@@ -81,12 +81,12 @@ func (s *dictAPI) handleStarterSet(w http.ResponseWriter, r *http.Request) {
 		}
 		es, err := store.GetMany(r.Context(), ids)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		bases, err := entryBases(r.Context(), store, es)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		byID := make(map[int64]starter.Word, len(chunk))

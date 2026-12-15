@@ -18,7 +18,12 @@ export interface WeekCell {
 }
 
 /** weekCells: Monday … Sunday of the plan's week; a day is studied with a review or an item started on it. */
-export function weekCells(input: { monday: string; today: string; studied: Readonly<Record<string, number>>; vacation: readonly Run[] }): WeekCell[] {
+export function weekCells(input: {
+	monday: string;
+	today: string;
+	studied: Readonly<Record<string, number>>;
+	vacation: readonly Run[];
+}): WeekCell[] {
 	return Array.from({ length: 7 }, (_, i) => {
 		const day = addDays(input.monday, i);
 		const future = day > input.today;

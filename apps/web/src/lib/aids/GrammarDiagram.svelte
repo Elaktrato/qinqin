@@ -45,9 +45,9 @@
 				</li>
 			{/each}
 		</ol>
-		<Button variant="plain" aria-expanded={asText} onclick={() => (asText = !asText)}
-			>{asText ? t('study.aids.diagram.hideText') : t('study.aids.diagram.showText')}</Button
-		>
+		<Button variant="plain" aria-expanded={asText} onclick={() => (asText = !asText)}>
+			{asText ? t('study.aids.diagram.hideText') : t('study.aids.diagram.showText')}
+		</Button>
 		{#if asText}<p class="text-alt">{diagramText(blocks, roleName)}</p>{/if}
 	</div>
 {/if}

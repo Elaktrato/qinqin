@@ -3,11 +3,14 @@ package api
 import (
 	"context"
 	"net/http"
+	"slices"
 	"strconv"
 	"unicode/utf8"
 
+	"qinqin/internal/corrections"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
+	"qinqin/internal/lexicon"
 	"qinqin/internal/overlay"
 	"qinqin/internal/segment"
 )
@@ -47,7 +50,7 @@ func (s *dictAPI) handleSegmentAt(w http.ResponseWriter, r *http.Request) {
 	svc := s.segmenter()
 	m, err := svc.MatchAt(r.Context(), language, text, offset)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]*segment.Match{"match": m})
@@ -98,10 +101,15 @@ func (s *dictAPI) handleSegment(w http.ResponseWriter, r *http.Request) {
 	svc.WithReadings = req.Readings
 	matches, err := svc.Segment(r.Context(), req.Lang, req.Text)
 	if err == nil && req.Readings {
-		err = s.overlayReadings(r.Context(), u.ID, matches)
+		// Layer order (#333): the approved corrections, then the
+		// caller's own overlay (#381: furigana follow corrections too).
+		err = s.correctReadings(r.Context(), matches)
+		if err == nil {
+			err = s.overlayReadings(r.Context(), u.ID, matches)
+		}
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string][]segment.Match{"matches": matches})
@@ -132,21 +140,77 @@ func (s *server) overlayReadings(ctx context.Context, userID int64, matches []se
 		if len(m.Entries) == 0 || m.Reading == nil {
 			continue
 		}
-		rs := patched[m.Entries[0].ID]
-		if len(rs) == 0 {
-			continue
+		rs := make([]segment.Reading, 0, len(patched[m.Entries[0].ID]))
+		for _, r := range patched[m.Entries[0].ID] {
+			rs = append(rs, segment.Reading{Type: r.Type, Value: r.Value})
 		}
-		pick := rs[0]
-		for _, r := range rs {
-			if r.Type == m.Reading.Type && r.Value == m.Reading.Value {
-				pick = r
-				break
-			}
-			if pick.Type != m.Reading.Type && r.Type == m.Reading.Type {
-				pick = r
-			}
+		repick(m, rs)
+	}
+	return nil
+}
+
+// repick replaces m's reading by one of rs: the matched reading when rs
+// still lists it, else the first of the same type (any type when none has
+// it). No readings leave it as it is.
+func repick(m *segment.Match, rs []segment.Reading) {
+	if len(rs) == 0 {
+		return
+	}
+	pick := rs[0]
+	for _, r := range rs {
+		if r == *m.Reading {
+			pick = r
+			break
 		}
-		m.Reading = &segment.Reading{Type: pick.Type, Value: pick.Value}
+		if pick.Type != m.Reading.Type && r.Type == m.Reading.Type {
+			pick = r
+		}
+	}
+	m.Reading = &segment.Reading{Type: pick.Type, Value: pick.Value}
+}
+
+// correctReadings applies the approved reading corrections the request's
+// viewer sees (#333) to each match's reading (#381): an entry whose
+// reading was corrected shows the corrected one, picked like an overlay.
+func (s *server) correctReadings(ctx context.Context, matches []segment.Match) error {
+	ids := make([]int64, 0, len(matches))
+	for _, m := range matches {
+		if len(m.Entries) > 0 && m.Reading != nil {
+			ids = append(ids, m.Entries[0].ID)
+		}
+	}
+	layer, err := s.correctionLayer(ctx, ids)
+	if err != nil {
+		return err
+	}
+	var touched []int64
+	for id, list := range layer {
+		if slices.ContainsFunc(list, func(c corrections.Correction) bool { return c.Kind == corrections.KindReading }) {
+			touched = append(touched, id)
+		}
+	}
+	if len(touched) == 0 {
+		return nil
+	}
+	entries, err := lexicon.Store{DB: s.db}.GetMany(ctx, touched)
+	if err != nil {
+		return err
+	}
+	fixed := map[int64][]segment.Reading{}
+	for _, e := range entries {
+		out, applied, _ := corrections.Apply(e, layer[e.ID])
+		if !slices.ContainsFunc(applied, func(a corrections.Applied) bool { return a.Kind == corrections.KindReading }) {
+			continue // a conflict: the pack's reading stays
+		}
+		for _, r := range out.Readings {
+			fixed[e.ID] = append(fixed[e.ID], segment.Reading{Type: r.Type, Value: r.Value})
+		}
+	}
+	for i := range matches {
+		m := &matches[i]
+		if len(m.Entries) > 0 && m.Reading != nil {
+			repick(m, fixed[m.Entries[0].ID])
+		}
 	}
 	return nil
 }

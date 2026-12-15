@@ -16,7 +16,12 @@
 		friends,
 		chosen = [],
 		onproposed
-	}: { open?: boolean; friends: readonly { userId: number; username: string }[]; chosen?: number[]; onproposed: (names: string[]) => void } = $props();
+	}: {
+		open?: boolean;
+		friends: readonly { userId: number; username: string }[];
+		chosen?: number[];
+		onproposed: (names: string[]) => void;
+	} = $props();
 
 	let values = $state<string[]>([]);
 	let minutes = $state(30);
@@ -57,11 +62,26 @@
 <Sheet bind:open label={t('friends.goal.sheetTitle')} title={t('friends.goal.sheetTitle')}>
 	<form class="goal" onsubmit={propose}>
 		<p class="quiet">{t('friends.goal.privacy')}</p>
-		<CheckGrid label={t('friends.goal.with')} bind:values columns={1} options={friends.map((f) => ({ value: String(f.userId), label: f.username }))} />
-		<Stepper label={t('friends.goal.perDay')} bind:value={minutes} min={GOAL_MINUTES.min} max={GOAL_MINUTES.max} step={5}
-			format={(v) => t('friends.goal.minutesValue', { count: v })} lessLabel={t('friends.goal.less')} moreLabel={t('friends.goal.more')} />
+		<CheckGrid
+			label={t('friends.goal.with')}
+			bind:values
+			columns={1}
+			options={friends.map((f) => ({ value: String(f.userId), label: f.username }))}
+		/>
+		<Stepper
+			label={t('friends.goal.perDay')}
+			bind:value={minutes}
+			min={GOAL_MINUTES.min}
+			max={GOAL_MINUTES.max}
+			step={5}
+			format={(v) => t('friends.goal.minutesValue', { count: v })}
+			lessLabel={t('friends.goal.less')}
+			moreLabel={t('friends.goal.more')}
+		/>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<Button type="submit" variant="primary" wide disabled={values.length === 0} {busy}>{t('friends.goal.propose')}</Button>
+		<Button type="submit" variant="primary" wide disabled={values.length === 0} {busy}>
+			{t('friends.goal.propose')}
+		</Button>
 	</form>
 </Sheet>
 

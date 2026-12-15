@@ -10,7 +10,12 @@
 // `always` and `hint` become `hint`, so asking for it always counts as a hint).
 
 import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '#lib/studycore/types.ts';
-import { ROMANISATION_DEFAULTS, hiddenReadings, shownReadings, type Romanisation } from '#lib/languages/romanisation.ts';
+import {
+	ROMANISATION_DEFAULTS,
+	hiddenReadings,
+	shownReadings,
+	type Romanisation
+} from '#lib/languages/romanisation.ts';
 
 export const HINT_KINDS = ['reading', 'picture', 'written', 'romanisation'] as const;
 export type HintKind = (typeof HINT_KINDS)[number];
@@ -59,7 +64,18 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasReading,
 		// The writing card has always shown the reading with the word.
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'always', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint', dictation: 'hint', speaking: 'always' }
+		defaults: {
+			vocab: 'hint',
+			sentence: 'hint',
+			writing: 'always',
+			tone: 'never',
+			reverse: 'hint',
+			cloze: 'hint',
+			read: 'never',
+			listening: 'hint',
+			dictation: 'hint',
+			speaking: 'always'
+		}
 	},
 	{
 		id: 'picture',
@@ -70,7 +86,18 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		applies: (cardKind) => cardKind !== 'read',
 		available: (entry) => entry.hasPicture,
 		// Listening (#135) is graded on the meaning: a picture would show it.
-		defaults: { vocab: 'hint', sentence: 'never', writing: 'hint', tone: 'hint', reverse: 'hint', cloze: 'never', read: 'never', listening: 'never', dictation: 'never', speaking: 'never' }
+		defaults: {
+			vocab: 'hint',
+			sentence: 'never',
+			writing: 'hint',
+			tone: 'hint',
+			reverse: 'hint',
+			cloze: 'never',
+			read: 'never',
+			listening: 'never',
+			dictation: 'never',
+			speaking: 'never'
+		}
 	},
 	{
 		id: 'written',
@@ -79,7 +106,18 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		ready: true,
 		applies: (cardKind) => cardKind === 'listening',
 		available: (entry) => entry.hasWritten === true,
-		defaults: { vocab: 'never', sentence: 'never', writing: 'never', tone: 'never', reverse: 'never', cloze: 'never', read: 'never', listening: 'hint', dictation: 'never', speaking: 'never' }
+		defaults: {
+			vocab: 'never',
+			sentence: 'never',
+			writing: 'never',
+			tone: 'never',
+			reverse: 'never',
+			cloze: 'never',
+			read: 'never',
+			listening: 'hint',
+			dictation: 'never',
+			speaking: 'never'
+		}
 	},
 	{
 		id: 'romanisation',
@@ -87,7 +125,18 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		ready: true,
 		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasRomanisation === true,
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'hint', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint', dictation: 'hint', speaking: 'hint' }
+		defaults: {
+			vocab: 'hint',
+			sentence: 'hint',
+			writing: 'hint',
+			tone: 'never',
+			reverse: 'hint',
+			cloze: 'hint',
+			read: 'never',
+			listening: 'hint',
+			dictation: 'hint',
+			speaking: 'hint'
+		}
 	}
 ];
 
@@ -126,7 +175,8 @@ export function readHintSettings(settings: Record<string, unknown> | null | unde
 		const followed = DERIVED[kind];
 		if (followed === undefined) continue;
 		const row = {} as Record<StudyCardKind, HintMode>;
-		for (const card of CARD_KINDS) row[card] = !hintApplies(kind, card) ? 'never' : derivedMode(out[followed][card]);
+		for (const card of CARD_KINDS)
+			row[card] = !hintApplies(kind, card) ? 'never' : derivedMode(out[followed][card]);
 		out[kind] = row;
 	}
 	return out;
@@ -184,7 +234,8 @@ export function resolveHints(args: {
 	for (const d of HINT_REGISTRY) {
 		if (!d.applies(args.cardKind) || !d.available(args.entry)) continue;
 		const followed = DERIVED[d.id];
-		const mode = followed === undefined || args.forced?.[d.id] !== undefined ? modeOf(d.id) : derivedMode(modeOf(followed));
+		const mode =
+			followed === undefined || args.forced?.[d.id] !== undefined ? modeOf(d.id) : derivedMode(modeOf(followed));
 		if (mode === 'always') plan.always.push(d.id);
 		else if (mode === 'hint') plan.onRequest.push(d.id);
 	}

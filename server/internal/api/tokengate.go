@@ -89,7 +89,7 @@ func (s *server) tokenGate(rt route) http.HandlerFunc {
 		}
 		p, err := auth.AuthenticateToken(r.Context(), s.db, raw)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if p == nil {
@@ -115,7 +115,7 @@ func (s *server) tokenGate(rt route) http.HandlerFunc {
 		}
 		// Only a request that passed every check is a use.
 		if err := auth.TouchToken(r.Context(), s.db, p); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		next(w, r.WithContext(context.WithValue(r.Context(), gatePrincipalKey{}, p)))

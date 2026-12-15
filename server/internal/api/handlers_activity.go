@@ -42,7 +42,7 @@ func activityFail(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, activityfeed.ErrInput):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", err.Error())
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -89,7 +89,7 @@ func (s *socialAPI) handleGroupActivity(w http.ResponseWriter, r *http.Request) 
 	}
 	blocked, err := s.blockedPeers(r, u)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var failed error
@@ -154,7 +154,7 @@ func (s *socialAPI) handleActivityReaction(w http.ResponseWriter, r *http.Reques
 	if *in.UserID != u.ID {
 		reach, err := s.activityReach(r.Context(), u.ID, *in.UserID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !reach {

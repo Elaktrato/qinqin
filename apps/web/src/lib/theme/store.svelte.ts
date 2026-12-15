@@ -355,4 +355,3 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 }
 
 export type ThemeStore = ReturnType<typeof createThemeStore>;
-

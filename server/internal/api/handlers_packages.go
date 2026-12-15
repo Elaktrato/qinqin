@@ -11,6 +11,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/datapkg"
+	"qinqin/internal/httpcache"
 	"qinqin/internal/workspaces"
 )
 
@@ -55,19 +56,19 @@ func (s *dictAPI) handlePackageCatalogue(w http.ResponseWriter, r *http.Request)
 	} else {
 		var err error
 		if languages, err = workspaces.Languages(r.Context(), s.db, p.User.ID); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
 	cat, err := s.packageRegistry().Catalogue(r.Context(), languages, catalogueAdmin(p))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()
 	h.Set("ETag", cat.ETag)
 	h.Set("Cache-Control", "no-cache")
-	if etagListed(r.Header.Get("If-None-Match"), cat.ETag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), cat.ETag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
@@ -100,17 +101,6 @@ func parseCatalogueLanguages(v string) ([]string, bool) {
 	return parts, true
 }
 
-// etagListed reports whether an If-None-Match header names etag (or *).
-func etagListed(header, etag string) bool {
-	for _, t := range strings.Split(header, ",") {
-		t = strings.TrimPrefix(strings.TrimSpace(t), "W/")
-		if t == "*" || (t != "" && t == etag) {
-			return true
-		}
-	}
-	return false
-}
-
 // handlePackageDownload serves GET /api/packages/{id}/{revision}: the
 // package file, resumable (Range, If-Range) through http.ServeContent on
 // the open file. The path is built by the registry from the validated id
@@ -139,7 +129,7 @@ func (s *dictAPI) handlePackageDownload(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusGone, "package_revision_gone", "That package revision was replaced. Read the catalogue and download the current one.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	defer f.Close()

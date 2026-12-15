@@ -45,7 +45,7 @@ export async function addCard(
 		entryKind?: 'character';
 		sentenceId?: number;
 		deckIds?: string[];
-	} = {},
+	} = {}
 ): Promise<StudyCard> {
 	requireWorkspaceArg(workspaceId, 'addCard');
 	const kind = opts.kind ?? 'vocab';
@@ -53,9 +53,7 @@ export async function addCard(
 		const wanted = cardKey(kind, entryId, opts.sentenceId);
 		// Several stored duplicates: answer with the one loadStudyData keeps.
 		const existing = cards
-			.filter(
-				(card) => cardKey(card.kind, card.entryId, card.sentenceId) === wanted,
-			)
+			.filter((card) => cardKey(card.kind, card.entryId, card.sentenceId) === wanted)
 			.sort(compareCanonical)[0];
 		if (existing !== undefined) return existing;
 		const deckIds = opts.deckIds ?? [GENERAL_DECK_ID];
@@ -65,7 +63,7 @@ export async function addCard(
 			kind,
 			entryId,
 			deckIds: chosen.length === 0 ? [GENERAL_DECK_ID] : chosen,
-			createdAt: new Date().toISOString(),
+			createdAt: new Date().toISOString()
 		};
 		if (typeof opts.written === 'string') {
 			card.written = opts.written;
@@ -92,23 +90,16 @@ export async function addCard(
  * Deleting or moving only the merged survivor would let a duplicate or a
  * companion resurface in the old place.
  */
-function rowsOfCards(
-	all: readonly StudyCard[],
-	ids: readonly string[],
-): StudyCard[] {
+function rowsOfCards(all: readonly StudyCard[], ids: readonly string[]): StudyCard[] {
 	const wanted = new Set(ids);
 	const picked = all.filter((card) => wanted.has(card.id));
-	const keys = new Set(
-		picked.map((card) => cardKey(card.kind, card.entryId, card.sentenceId)),
-	);
-	const vocabEntries = new Set(
-		picked.filter((card) => card.kind === 'vocab').map((card) => card.entryId),
-	);
+	const keys = new Set(picked.map((card) => cardKey(card.kind, card.entryId, card.sentenceId)));
+	const vocabEntries = new Set(picked.filter((card) => card.kind === 'vocab').map((card) => card.entryId));
 	return all.filter(
 		(card) =>
 			wanted.has(card.id) ||
 			keys.has(cardKey(card.kind, card.entryId, card.sentenceId)) ||
-			(card.kind !== 'vocab' && card.kind !== 'read' && vocabEntries.has(card.entryId)),
+			(card.kind !== 'vocab' && card.kind !== 'read' && vocabEntries.has(card.entryId))
 	);
 }
 
@@ -144,17 +135,17 @@ export class PartialCardsError extends ShownError {
 export async function deleteCards(
 	study: StudyState,
 	workspaceId: number,
-	ids: readonly string[],
+	ids: readonly string[]
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'deleteCards');
 	if (ids.length === 0) return [];
-	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const {
+		data: { cards },
+		snapshot: snap
+	} = await planningView(study, workspaceId);
 	const asked = new Set(ids);
 	const rows = rowsOfCards(cards, ids);
-	const ordered = [
-		...rows.filter((row) => !asked.has(row.id)),
-		...rows.filter((row) => asked.has(row.id)),
-	];
+	const ordered = [...rows.filter((row) => !asked.has(row.id)), ...rows.filter((row) => asked.has(row.id))];
 	const removed: StudyCard[] = [];
 	for (const row of ordered) {
 		const write = studyDelete(snap, 'cards', row.id);
@@ -163,11 +154,7 @@ export async function deleteCards(
 			// Skipped: another tab deleted (or rewrote) the row since the read.
 			if (await pushOptional(study, workspaceId, write)) removed.push(row);
 		} catch (err) {
-			throw new PartialCardsError(
-				errorText(err, t('study.store.deleteFailed')),
-				removed,
-				err,
-			);
+			throw new PartialCardsError(errorText(err, t('study.store.deleteFailed')), removed, err);
 		}
 	}
 	return removed;
@@ -186,7 +173,7 @@ export async function restoreCards(
 	study: StudyState,
 	workspaceId: number,
 	rows: readonly StudyCard[],
-	opts: { onlyLive?: boolean } = {},
+	opts: { onlyLive?: boolean } = {}
 ): Promise<void> {
 	requireWorkspaceArg(workspaceId, 'restoreCards');
 	let todo = [...rows].reverse();
@@ -201,11 +188,7 @@ export async function restoreCards(
 			todo = todo.filter((row) => live.has(row.id));
 		}
 	} catch (err) {
-		throw new PartialCardsError(
-			errorText(err, t('study.store.undoFailed')),
-			[...rows],
-			err,
-		);
+		throw new PartialCardsError(errorText(err, t('study.store.undoFailed')), [...rows], err);
 	}
 	for (let i = 0; i < todo.length; i++) {
 		try {
@@ -214,11 +197,7 @@ export async function restoreCards(
 			const revives = snap.stored.get(studyRowKey.card(todo[i].id))?.deletedAt != null;
 			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: revives ? 'add' : 'edit' });
 		} catch (err) {
-			throw new PartialCardsError(
-				errorText(err, t('study.store.undoFailed')),
-				todo.slice(i).reverse(),
-				err,
-			);
+			throw new PartialCardsError(errorText(err, t('study.store.undoFailed')), todo.slice(i).reverse(), err);
 		}
 	}
 }
@@ -234,35 +213,32 @@ export async function moveCards(
 	study: StudyState,
 	workspaceId: number,
 	ids: readonly string[],
-	deckId: string,
+	deckId: string
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'moveCards');
 	if (deckId === '') throw new Error('choose a deck to move the cards to');
 	if (ids.length === 0) return [];
-	const { data: { cards, decks }, snapshot: snap } = await planningView(study, workspaceId);
+	const {
+		data: { cards, decks },
+		snapshot: snap
+	} = await planningView(study, workspaceId);
 	if (deckId !== GENERAL_DECK_ID && !decks.some((deck) => deck.id === deckId)) {
 		// Only the general deck is implicit: any other target must exist.
 		throw new Error(`deck "${deckId}" not found`);
 	}
-	const changed = rowsOfCards(cards, ids).filter(
-		(row) => row.deckIds.length !== 1 || row.deckIds[0] !== deckId,
-	);
+	const changed = rowsOfCards(cards, ids).filter((row) => row.deckIds.length !== 1 || row.deckIds[0] !== deckId);
 	const moved: StudyCard[] = [];
 	for (const row of changed) {
 		try {
 			const write = studyWrite(
 				snap,
 				'cards',
-				cardRow({ ...row, deckIds: [deckId] }, extraOf(snap, 'cards', row.id)),
+				cardRow({ ...row, deckIds: [deckId] }, extraOf(snap, 'cards', row.id))
 			);
 			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			moved.push(row);
 		} catch (err) {
-			throw new PartialCardsError(
-				errorText(err, t('study.store.moveFailed')),
-				moved,
-				err,
-			);
+			throw new PartialCardsError(errorText(err, t('study.store.moveFailed')), moved, err);
 		}
 	}
 	return moved;
@@ -272,7 +248,7 @@ export async function moveCards(
 export function rowsOfKeys(all: readonly StudyCard[], ids: readonly string[]): StudyCard[] {
 	const wanted = new Set(ids);
 	const keys = new Set(
-		all.filter((card) => wanted.has(card.id)).map((card) => cardKey(card.kind, card.entryId, card.sentenceId)),
+		all.filter((card) => wanted.has(card.id)).map((card) => cardKey(card.kind, card.entryId, card.sentenceId))
 	);
 	return all.filter((card) => wanted.has(card.id) || keys.has(cardKey(card.kind, card.entryId, card.sentenceId)));
 }
@@ -290,10 +266,13 @@ async function setSuspension(
 	ids: readonly string[],
 	scope: SuspendScope,
 	suspended: boolean,
-	next: (row: StudyCard) => StudyCard,
+	next: (row: StudyCard) => StudyCard
 ): Promise<StudyCard[]> {
 	if (ids.length === 0) return [];
-	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const {
+		data: { cards },
+		snapshot: snap
+	} = await planningView(study, workspaceId);
 	const rows = (scope.word === true ? rowsOfCards : rowsOfKeys)(cards, ids);
 	const changed: StudyCard[] = [];
 	for (const row of rows.filter((candidate) => (candidate.suspended !== undefined) !== suspended)) {
@@ -322,7 +301,7 @@ export async function suspendCards(
 	study: StudyState,
 	workspaceId: number,
 	ids: readonly string[],
-	opts: SuspendScope & { reason?: SuspendReason; at?: string } = {},
+	opts: SuspendScope & { reason?: SuspendReason; at?: string } = {}
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'suspendCards');
 	const suspension = { at: opts.at ?? new Date().toISOString(), reason: opts.reason ?? 'manual' };
@@ -338,7 +317,7 @@ export async function unsuspendCards(
 	study: StudyState,
 	workspaceId: number,
 	ids: readonly string[],
-	opts: SuspendScope = {},
+	opts: SuspendScope = {}
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'unsuspendCards');
 	return setSuspension(study, workspaceId, ids, opts, false, (row) => withSuspension(row, null));
@@ -354,11 +333,14 @@ export async function buryCards(
 	study: StudyState,
 	workspaceId: number,
 	ids: readonly string[],
-	day: string | null,
+	day: string | null
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'buryCards');
 	if (ids.length === 0) return [];
-	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const {
+		data: { cards },
+		snapshot: snap
+	} = await planningView(study, workspaceId);
 	const changed: StudyCard[] = [];
 	for (const row of rowsOfKeys(cards, ids).filter((candidate) => (candidate.buried?.day ?? null) !== day)) {
 		try {
@@ -393,7 +375,7 @@ async function rewriteSkips(
 	workspaceId: number,
 	snap: StudySnapshot,
 	rows: readonly StudyCard[],
-	next: (row: StudyCard) => StudyCardKind[],
+	next: (row: StudyCard) => StudyCardKind[]
 ): Promise<StudyCard[]> {
 	const changed: StudyCard[] = [];
 	for (const row of rows) {
@@ -404,11 +386,7 @@ async function rewriteSkips(
 			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			changed.push(row);
 		} catch (err) {
-			throw new PartialCardsError(
-				errorText(err, t('study.store.updateFailed')),
-				changed,
-				err,
-			);
+			throw new PartialCardsError(errorText(err, t('study.store.updateFailed')), changed, err);
 		}
 	}
 	return changed;
@@ -429,11 +407,14 @@ export async function skipKind(
 	study: StudyState,
 	workspaceId: number,
 	entryId: number,
-	kind: StudyCardKind,
+	kind: StudyCardKind
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'skipKind');
 	assertSkippable(kind);
-	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const {
+		data: { cards },
+		snapshot: snap
+	} = await planningView(study, workspaceId);
 	const rows = vocabRowsOf(cards, entryId);
 	if (rows.length === 0) throw new Error('this word has no vocab card to hold the setting');
 	return rewriteSkips(study, workspaceId, snap, rows, (row) => [...(row.skipKinds ?? []), kind]);
@@ -444,15 +425,18 @@ export async function unskipKind(
 	study: StudyState,
 	workspaceId: number,
 	entryId: number,
-	kind: StudyCardKind,
+	kind: StudyCardKind
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'unskipKind');
 	assertSkippable(kind);
-	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const {
+		data: { cards },
+		snapshot: snap
+	} = await planningView(study, workspaceId);
 	const rows = vocabRowsOf(cards, entryId);
 	if (rows.length === 0) throw new Error('this word has no vocab card to hold the setting');
 	return rewriteSkips(study, workspaceId, snap, rows, (row) =>
-		(row.skipKinds ?? []).filter((skipped) => skipped !== kind),
+		(row.skipKinds ?? []).filter((skipped) => skipped !== kind)
 	);
 }
 
@@ -468,39 +452,32 @@ export async function unskipKind(
 export async function dropSiblingCards(
 	study: StudyState,
 	workspaceId: number,
-	ids: readonly string[],
+	ids: readonly string[]
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'dropSiblingCards');
 	if (ids.length === 0) return [];
-	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const {
+		data: { cards },
+		snapshot: snap
+	} = await planningView(study, workspaceId);
 	const asked = cards.filter((card) => ids.includes(card.id));
 	if (asked.some((card) => card.kind === 'vocab')) {
 		throw new Error('only the other cards of a word can be removed on their own');
 	}
-	const keys = new Set(
-		asked.map((card) => cardKey(card.kind, card.entryId, card.sentenceId)),
-	);
+	const keys = new Set(asked.map((card) => cardKey(card.kind, card.entryId, card.sentenceId)));
 	const siblings = cards.filter(
-		(card) =>
-			card.kind !== 'vocab' &&
-			keys.has(cardKey(card.kind, card.entryId, card.sentenceId)),
+		(card) => card.kind !== 'vocab' && keys.has(cardKey(card.kind, card.entryId, card.sentenceId))
 	);
 	const kindsByEntry = new Map<number, StudyCardKind[]>();
 	for (const sibling of siblings) {
-		kindsByEntry.set(sibling.entryId, [
-			...(kindsByEntry.get(sibling.entryId) ?? []),
-			sibling.kind,
-		]);
+		kindsByEntry.set(sibling.entryId, [...(kindsByEntry.get(sibling.entryId) ?? []), sibling.kind]);
 	}
 	const previous: StudyCard[] = [];
 	for (const [entryId, kinds] of kindsByEntry) {
 		const rows = vocabRowsOf(cards, entryId);
 		try {
 			previous.push(
-				...(await rewriteSkips(study, workspaceId, snap, rows, (row) => [
-					...(row.skipKinds ?? []),
-					...kinds,
-				])),
+				...(await rewriteSkips(study, workspaceId, snap, rows, (row) => [...(row.skipKinds ?? []), ...kinds]))
 			);
 		} catch (err) {
 			if (err instanceof PartialCardsError) {
@@ -515,13 +492,8 @@ export async function dropSiblingCards(
 		try {
 			if (await pushOptional(study, workspaceId, write)) previous.push(row);
 		} catch (err) {
-			throw new PartialCardsError(
-				errorText(err, t('study.store.removeFailed')),
-				previous,
-				err,
-			);
+			throw new PartialCardsError(errorText(err, t('study.store.removeFailed')), previous, err);
 		}
 	}
 	return previous;
 }
-

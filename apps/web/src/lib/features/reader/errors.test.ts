@@ -12,9 +12,7 @@ describe('apiErrorMessage', () => {
 		expect(apiErrorMessage(new ApiError(502, 'x'), 'search')).toMatch(
 			/source is unavailable right now, try again later/
 		);
-		expect(apiErrorMessage(new ApiError(404, 'x'), 'import')).toMatch(
-			/not available from the source/
-		);
+		expect(apiErrorMessage(new ApiError(404, 'x'), 'import')).toMatch(/not available from the source/);
 	});
 
 	it('never shows the server text (#168): a known code by its catalogue text, else the fallback', () => {
@@ -71,7 +69,9 @@ describe('apiErrorMessage', () => {
 		expect(apiErrorMessage(coded(422, 'import_empty'), 'textImport')).toMatch(/no Chinese or Japanese text/);
 		// Over 20 MB (413 too_large, review of #69): a file says the file is too large, a paste or a page the text.
 		expect(apiErrorMessage(coded(413, 'too_large'), 'fileImport')).toBe('This file is too large (max 20 MB).');
-		expect(apiErrorMessage(coded(413, 'too_large'), 'textImport')).toBe('This text is too large to import (max 20 MB). Import a pasted text in several parts.');
+		expect(apiErrorMessage(coded(413, 'too_large'), 'textImport')).toBe(
+			'This text is too large to import (max 20 MB). Import a pasted text in several parts.'
+		);
 		expect(apiErrorMessage(coded(422, 'import_encoding'), 'fileImport')).toMatch(/UTF-8/);
 		expect(apiErrorMessage('weird', 'fileImport')).toBe('Could not import the text.');
 		// A source import keeps its own status sentences.
@@ -82,9 +82,7 @@ describe('apiErrorMessage', () => {
 		expect(apiErrorMessage(new ApiError(501, 'x'), 'browse')).toBe(
 			'This source has no suggestions. Search it instead.'
 		);
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'browse')).toBe(
-			'Could not load suggestions.'
-		);
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'browse')).toBe('Could not load suggestions.');
 		expect(apiErrorMessage(new ApiError(502, 'x'), 'browse')).toMatch(/unavailable right now/);
 	});
 
@@ -96,17 +94,11 @@ describe('apiErrorMessage', () => {
 		// Book-scoped reads 404 only when the book itself is gone (deleted,
 		// or its workspace was deleted in another tab or on another device).
 		for (const context of ['book', 'chapter', 'bookmarks', 'highlights', 'bookmarkAdd', 'highlightAdd'] as const) {
-			expect(apiErrorMessage(new ApiError(404, 'not found'), context)).toBe(
-				'This book is no longer available.'
-			);
+			expect(apiErrorMessage(new ApiError(404, 'not found'), context)).toBe('This book is no longer available.');
 		}
 		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'book')).toBe('Could not load this book.');
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'chapter')).toBe(
-			'Could not load this chapter.'
-		);
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'lookup')).toBe(
-			'Could not look this up.'
-		);
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'chapter')).toBe('Could not load this chapter.');
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'lookup')).toBe('Could not look this up.');
 	});
 
 	it('explains the bookmark cap and has bookmark fallbacks', () => {
@@ -115,15 +107,9 @@ describe('apiErrorMessage', () => {
 		);
 		expect(apiErrorMessage(new ApiError(404, 'x'), 'bookmark')).toMatch(/bookmark no longer exists/);
 		expect(apiErrorMessage(new ApiError(409, 'too many bookmarks'), 'bookmarkAdd')).toMatch(/most bookmarks/);
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'bookmarkAdd')).toBe(
-			'Could not save the bookmark.'
-		);
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'bookmark')).toBe(
-			'Could not save the bookmark.'
-		);
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'bookmarks')).toBe(
-			'Could not load the bookmarks.'
-		);
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'bookmarkAdd')).toBe('Could not save the bookmark.');
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'bookmark')).toBe('Could not save the bookmark.');
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'bookmarks')).toBe('Could not load the bookmarks.');
 	});
 
 	it('explains the highlight cap and has highlight fallbacks', () => {
@@ -133,9 +119,7 @@ describe('apiErrorMessage', () => {
 		expect(apiErrorMessage(new ApiError(404, 'x'), 'highlight')).toBe('This highlight no longer exists.');
 		expect(apiErrorMessage(new ApiError(409, 'too many highlights'), 'highlightAdd')).toMatch(/most highlights/);
 		expect(apiErrorMessage(new ApiError(413, 'highlight too large'), 'highlightAdd')).toMatch(/too long/);
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlightAdd')).toBe(
-			'Could not save the highlight.'
-		);
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlightAdd')).toBe('Could not save the highlight.');
 		// A highlight body over the server cap is not a file upload.
 		for (const context of ['highlight', 'highlights'] as const) {
 			expect(apiErrorMessage(new ApiError(413, 'highlight too large'), context)).toBe(
@@ -144,11 +128,7 @@ describe('apiErrorMessage', () => {
 		}
 		expect(apiErrorMessage(new ApiError(413, 'x'), 'fileImport')).toBe('This file is too large (max 20 MB).');
 		expect(apiErrorMessage(new ApiError(422, 'note too long'), 'highlight')).toBe('Could not save the highlight.');
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlight')).toBe(
-			'Could not save the highlight.'
-		);
-		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlights')).toBe(
-			'Could not load the highlights.'
-		);
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlight')).toBe('Could not save the highlight.');
+		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlights')).toBe('Could not load the highlights.');
 	});
 });

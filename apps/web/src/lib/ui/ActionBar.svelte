@@ -10,15 +10,28 @@
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons/lucide';
 
-	type Action = { id: string; label: string; icon: IconName; onclick: () => void; danger?: boolean; disabled?: boolean };
+	type Action = {
+		id: string;
+		label: string;
+		icon: IconName;
+		onclick: () => void;
+		danger?: boolean;
+		disabled?: boolean;
+	};
 	let { label, actions }: { label: string; actions: Action[] } = $props();
 </script>
 
 <div class="action-bar" role="toolbar" aria-label={label}>
 	{#each actions as action (action.id)}
-		<button type="button" class="action" class:danger={action.danger} disabled={action.disabled} onclick={() => {
-			if (!action.disabled) action.onclick();
-		}}>
+		<button
+			type="button"
+			class="action"
+			class:danger={action.danger}
+			disabled={action.disabled}
+			onclick={() => {
+				if (!action.disabled) action.onclick();
+			}}
+		>
 			<Icon name={action.icon} size={22} />
 			<span class="label">{action.label}</span>
 		</button>

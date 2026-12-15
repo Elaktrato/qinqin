@@ -13,11 +13,7 @@
 	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
-	import {
-		acceptedReverseAnswers,
-		buildReverseFront,
-		suggestReverseGrade
-	} from './reverse';
+	import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
 	import type { ReviewMeta } from '#lib/studycore/types.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -49,7 +45,9 @@
 	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const prefs = $derived(
+		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+	);
 	const front = $derived(buildReverseFront(entry, item.card?.reading, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
 	const accepted = $derived(acceptedReverseAnswers(entry));
@@ -145,7 +143,11 @@
 		{#if roman.shown(faces.readings).length > 0 || audio}
 			<div class="fa-readings">
 				{#if roman.shown(faces.readings).length > 0}
-					<ReadingTable readings={faces.readings} language={entry.language} label={t('flashcards.card.readings')} />
+					<ReadingTable
+						readings={faces.readings}
+						language={entry.language}
+						label={t('flashcards.card.readings')}
+					/>
 				{/if}
 				{#if audio}
 					<span class="fa-play">

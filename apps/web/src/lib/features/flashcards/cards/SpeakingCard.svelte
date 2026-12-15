@@ -72,7 +72,9 @@
 	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const prefs = $derived(
+		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+	);
 	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
 
 	function finish(): void {

@@ -73,9 +73,14 @@ export function noticeText(c: Pick<Challenge, 'name' | 'notice'>): string {
 }
 
 /** splitChallenges: running and upcoming (in the server's order) apart from finished (the latest end first). */
-export function splitChallenges<T extends Pick<Challenge, 'start' | 'end'>>(list: readonly T[], today: string): { running: T[]; finished: T[] } {
+export function splitChallenges<T extends Pick<Challenge, 'start' | 'end'>>(
+	list: readonly T[],
+	today: string
+): { running: T[]; finished: T[] } {
 	const running = list.filter((c) => stateOn(c, today) !== 'ended');
-	const finished = list.filter((c) => stateOn(c, today) === 'ended').sort((a, b) => (a.end < b.end ? 1 : a.end > b.end ? -1 : 0));
+	const finished = list
+		.filter((c) => stateOn(c, today) === 'ended')
+		.sort((a, b) => (a.end < b.end ? 1 : a.end > b.end ? -1 : 0));
 	return { running, finished };
 }
 

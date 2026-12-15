@@ -150,6 +150,12 @@ export function totalQueued(counts: QueuedCounts): number {
 export function queuedAsRow(row: QueuedRow): { collection: StudyCollection; row: StudyRow } {
 	return {
 		collection: row.collection,
-		row: { ...row.body, workspaceId: row.workspaceId, version: 0, updatedAt: row.stamp, deletedAt: row.deleted === true ? row.stamp : null } as StudyRow
+		row: {
+			...row.body,
+			workspaceId: row.workspaceId,
+			version: 0,
+			updatedAt: row.stamp,
+			deletedAt: row.deleted === true ? row.stamp : null
+		} as StudyRow
 	};
 }

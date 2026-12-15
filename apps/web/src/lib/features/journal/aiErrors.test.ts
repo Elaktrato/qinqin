@@ -20,7 +20,10 @@ describe('aiErrorView for input errors', () => {
 
 describe('aiErrorView with several providers', () => {
 	it('no_vision offers offline reading and does not send the learner to settings', () => {
-		const v = aiErrorView(err(409, 'no_vision', 'deepseek-v4-pro on DeepSeek can\'t read photos. Read it offline instead.'), 'transcribe');
+		const v = aiErrorView(
+			err(409, 'no_vision', "deepseek-v4-pro on DeepSeek can't read photos. Read it offline instead."),
+			'transcribe'
+		);
 		expect(v.offlineInstead).toBe(true);
 		expect(v.settingsLink).toBe(false);
 		expect(v.text).toContain("can't read photos");
@@ -40,7 +43,9 @@ describe('aiErrorView with several providers', () => {
 	);
 
 	it('no_selection reads as the choose-a-provider message', () => {
-		expect(aiErrorView(err(409, 'no_selection'), 'ideas').text).toBe('Choose which provider to use in Settings → AI.');
+		expect(aiErrorView(err(409, 'no_selection'), 'ideas').text).toBe(
+			'Choose which provider to use in Settings → AI.'
+		);
 	});
 });
 
@@ -55,14 +60,21 @@ describe('aiErrorView', () => {
 		}
 	);
 
-	it.each(['busy', 'refused', 'truncated', 'bad_reply', 'bad_request', 'in_flight', 'too_long', 'empty', 'rate_limited'])(
-		'%s has no settings link and a fallback text',
-		(code) => {
-			const v = aiErrorView(err(422, code), 'review');
-			expect(v.settingsLink).toBe(false);
-			expect(v.text.length).toBeGreaterThan(5);
-		}
-	);
+	it.each([
+		'busy',
+		'refused',
+		'truncated',
+		'bad_reply',
+		'bad_request',
+		'in_flight',
+		'too_long',
+		'empty',
+		'rate_limited'
+	])('%s has no settings link and a fallback text', (code) => {
+		const v = aiErrorView(err(422, code), 'review');
+		expect(v.settingsLink).toBe(false);
+		expect(v.text.length).toBeGreaterThan(5);
+	});
 
 	it('passes Retry-After through', () => {
 		expect(aiErrorView(err(429, 'rate_limited', 'Wait.', 120), 'ideas').retryAfterSeconds).toBe(120);
@@ -105,7 +117,7 @@ describe('aiErrorView', () => {
 	});
 
 	it('never shows the server message of a known code', () => {
-		const v = aiErrorView(err(409, 'no_vision', 'deepseek-v4-pro on DeepSeek can\'t read photos.'), 'transcribe');
+		const v = aiErrorView(err(409, 'no_vision', "deepseek-v4-pro on DeepSeek can't read photos."), 'transcribe');
 		expect(v.text).toBe("This model can't read photos. Read it offline instead.");
 	});
 });
@@ -128,8 +140,9 @@ describe('plain-text 404', () => {
 	});
 
 	it('says the workspace is gone for the workspace 404', () => {
-		expect(aiErrorView(new ApiError(404, '{"error":"workspace_not_found","message":"No such workspace."}'), 'review').text).toBe(
-			'This workspace no longer exists.'
-		);
+		expect(
+			aiErrorView(new ApiError(404, '{"error":"workspace_not_found","message":"No such workspace."}'), 'review')
+				.text
+		).toBe('This workspace no longer exists.');
 	});
 });

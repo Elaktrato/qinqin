@@ -9,7 +9,12 @@
 // (about 56 dp) below that, so the check is: no title or action bar node in the app's package, and the WebView's
 // top at or above the status bar's bottom.
 
-const BAR_IDS = ['android:id/title', 'android:id/title_container', 'android:id/action_bar', 'android:id/action_bar_container'];
+const BAR_IDS = [
+	'android:id/title',
+	'android:id/title_container',
+	'android:id/action_bar',
+	'android:id/action_bar_container'
+];
 const BAR_CLASS = /(^|\.)(Toolbar|ActionBar[A-Za-z]*)$/;
 const BOUNDS = /^\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]$/;
 
@@ -36,7 +41,9 @@ export function statusBarBottom(dumpsys, xml = '') {
 	const take = (b) => {
 		if (b !== null && (best === null || b > best)) best = b;
 	};
-	for (const m of dumpsys.matchAll(/type=(?:statusBars|ITYPE_STATUS_BAR|displayCutout|ITYPE_TOP_DISPLAY_CUTOUT)\b[^\n]*?frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/g)) {
+	for (const m of dumpsys.matchAll(
+		/type=(?:statusBars|ITYPE_STATUS_BAR|displayCutout|ITYPE_TOP_DISPLAY_CUTOUT)\b[^\n]*?frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/g
+	)) {
 		take(topBand(+m[1], +m[2], +m[3], +m[4]));
 	}
 	for (const m of xml.matchAll(/<node\b[^>]*>/g)) {
@@ -70,7 +77,12 @@ export function windowChrome(xml, pkg, barBottom) {
 		if (a.package !== pkg) continue;
 		const id = a['resource-id'] || '';
 		const cls = a.class || '';
-		if (BAR_IDS.includes(id) || id === `${pkg}:id/action_bar` || id === `${pkg}:id/action_bar_container` || BAR_CLASS.test(cls)) {
+		if (
+			BAR_IDS.includes(id) ||
+			id === `${pkg}:id/action_bar` ||
+			id === `${pkg}:id/action_bar_container` ||
+			BAR_CLASS.test(cls)
+		) {
 			titles.push(`${id || cls} "${a.text || ''}" ${a.bounds || ''}`);
 		}
 		if (webViewTop === null && cls === 'android.webkit.WebView') {
@@ -93,7 +105,9 @@ export function windowChrome(xml, pkg, barBottom) {
  */
 export function navigationBarTop(dumpsys) {
 	let best = null;
-	for (const m of dumpsys.matchAll(/type=(?:navigationBars|ITYPE_NAVIGATION_BAR)\b[^\n]*?frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]([^\n]*)/g)) {
+	for (const m of dumpsys.matchAll(
+		/type=(?:navigationBars|ITYPE_NAVIGATION_BAR)\b[^\n]*?frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]([^\n]*)/g
+	)) {
 		const [left, top, right, bottom] = [+m[1], +m[2], +m[3], +m[4]];
 		if (/visible=false/.test(m[5])) continue;
 		if (top <= 0 || bottom <= top || right - left <= bottom - top) continue; // a band along the bottom edge only

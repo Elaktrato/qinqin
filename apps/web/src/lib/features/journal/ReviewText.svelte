@@ -59,18 +59,22 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="review-text" onkeydown={keydown}>
 	<!-- No whitespace between the runs: the paragraph is pre-wrap and must show the text exactly. -->
-	<p class="text" lang={studyLang}>{#each runs as run, i (i)}{#if run.annotationId}{@const id = run.annotationId}{@const kind = kindOf(id)}<button
-				type="button"
-				id={`mark-${id}`}
-				class="mark {kind}"
-				class:open={openId === id}
-				aria-expanded={openId === id}
-				aria-controls={openId === id ? `correction-${id}` : undefined}
-				bind:this={buttons[id]}
-				onclick={() => onopen(id)}>{run.text}<span class="visually-hidden"
-					> {t('journal.kind.markSuffix', { kind: kindLabel(id) })}</span
-				></button
-			>{:else}{run.text}{/if}{/each}</p>
+	<p class="text" lang={studyLang}>
+		{#each runs as run, i (i)}{#if run.annotationId}{@const id = run.annotationId}{@const kind = kindOf(id)}<button
+					type="button"
+					id={`mark-${id}`}
+					class="mark {kind}"
+					class:open={openId === id}
+					aria-expanded={openId === id}
+					aria-controls={openId === id ? `correction-${id}` : undefined}
+					bind:this={buttons[id]}
+					onclick={() => onopen(id)}
+				>
+					{run.text}<span class="visually-hidden">
+						{t('journal.kind.markSuffix', { kind: kindLabel(id) })}
+					</span>
+				</button>{:else}{run.text}{/if}{/each}
+	</p>
 </div>
 
 <style>

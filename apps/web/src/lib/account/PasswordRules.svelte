@@ -21,7 +21,9 @@
 	{#each rules as rule (rule.id)}
 		<li class:met={rule.met === true} class:later={rule.met === null}>
 			<span class="mark" aria-hidden="true">{rule.met === true ? '✓' : '·'}</span>
-			{#if rule.met !== null}<span class="visually-hidden">{rule.met ? t('account.password.rules.met') : t('account.password.rules.notMet')}</span>{/if}
+			{#if rule.met !== null}<span class="visually-hidden">
+					{rule.met ? t('account.password.rules.met') : t('account.password.rules.notMet')}
+				</span>{/if}
 			{rule.text}
 		</li>
 	{/each}

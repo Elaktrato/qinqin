@@ -1,6 +1,5 @@
 import 'fake-indexeddb/auto';
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -73,9 +72,9 @@ import EntryView from './EntryView.svelte';
 // an offline copy and what it lacks.
 
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 	vi.spyOn(EventLog.prototype, 'onChange').mockImplementation((() => () => {}) as never);
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -103,17 +102,28 @@ describe('EntryView offline (#455)', () => {
 		expect(screen.getByText('good')).toBeTruthy();
 	});
 
-	it('shows the server\'s entry without the note when it answers', async () => {
+	it("shows the server's entry without the note when it answers", async () => {
 		vi.mocked(getEntry).mockResolvedValue({
-			id: 5, language: 'zh', kind: 'word', written: '好', readings: [], attrs: {}, radicalId: null,
-			badges: [], variants: [], sentences: [], senses: [], forms: [], characters: []
+			id: 5,
+			language: 'zh',
+			kind: 'word',
+			written: '好',
+			readings: [],
+			attrs: {},
+			radicalId: null,
+			badges: [],
+			variants: [],
+			sentences: [],
+			senses: [],
+			forms: [],
+			characters: []
 		} as Entry);
 		render(EntryView, { props: { entryId: 5 }, context: ctx.context });
 		expect(await screen.findByRole('heading', { level: 1, name: '好' })).toBeTruthy();
 		expect(screen.queryByText('Offline copy')).toBeNull();
 	});
 
-	it('keeps the server\'s not-found and the error for an entry the device does not keep', async () => {
+	it("keeps the server's not-found and the error for an entry the device does not keep", async () => {
 		vi.mocked(getEntry).mockRejectedValue(new ApiError(404, '{"error":"not_found","message":"x"}'));
 		render(EntryView, { props: { entryId: 5 }, context: ctx.context });
 		await waitFor(() => expect(screen.getByText('Entry not found')).toBeTruthy());

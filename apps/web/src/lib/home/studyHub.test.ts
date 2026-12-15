@@ -4,21 +4,41 @@ import type { FrameSection } from '#lib/frame/sections.ts';
 import type { DrillItemState } from '#lib/studycore/drills.ts';
 import { drillsDue, studyAllSub, studyTiles } from './studyHub';
 
-const member = (id: string, label: string): FrameSection => ({ id, label, href: `/${id}`, icon: 'study', match: [`/${id}`], parent: 'study' });
+const member = (id: string, label: string): FrameSection => ({
+	id,
+	label,
+	href: `/${id}`,
+	icon: 'study',
+	match: [`/${id}`],
+	parent: 'study'
+});
 
 describe('studyTiles', () => {
 	it('the members that are on in the Study board order, then the mistakes, each count as a badge', () => {
-		const members = [member('flashcards', 'Cards'), member('journal', 'Journal'), member('grammar', 'Grammar'), member('practice', 'Drills'), member('courses', 'Course')];
+		const members = [
+			member('flashcards', 'Cards'),
+			member('journal', 'Journal'),
+			member('grammar', 'Grammar'),
+			member('practice', 'Drills'),
+			member('courses', 'Course')
+		];
 		const tiles = studyTiles(members, { cards: 48, drills: 6, grammar: 0, mistakes: 9 });
 		expect(tiles.map((t) => t.id)).toEqual(['courses', 'flashcards', 'practice', 'grammar', 'journal', 'notebook']);
 		expect(tiles.find((t) => t.id === 'flashcards')).toMatchObject({ badge: '48', badgeLabel: '48 due' });
 		expect(tiles.find((t) => t.id === 'practice')).toMatchObject({ badge: '6', badgeLabel: '6 due' });
 		expect(tiles.find((t) => t.id === 'grammar')?.badge).toBeUndefined();
-		expect(tiles.find((t) => t.id === 'notebook')).toMatchObject({ href: '/notebook', badge: '9', badgeLabel: '9 to practise' });
+		expect(tiles.find((t) => t.id === 'notebook')).toMatchObject({
+			href: '/notebook',
+			badge: '9',
+			badgeLabel: '9 to practise'
+		});
 	});
 
 	it('a hidden feature drops out; unknown counts show no badge; a member the board does not know keeps its place after', () => {
-		const tiles = studyTiles([member('scripts', 'Scripts'), member('plugin-x', 'X'), member('flashcards', 'Cards')], { cards: null, drills: null, grammar: null, mistakes: null });
+		const tiles = studyTiles(
+			[member('scripts', 'Scripts'), member('plugin-x', 'X'), member('flashcards', 'Cards')],
+			{ cards: null, drills: null, grammar: null, mistakes: null }
+		);
 		expect(tiles.map((t) => t.id)).toEqual(['flashcards', 'scripts', 'plugin-x', 'notebook']);
 		expect(tiles.every((t) => t.badge === undefined)).toBe(true);
 	});

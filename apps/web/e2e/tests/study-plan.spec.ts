@@ -39,7 +39,9 @@ test('a learner sets an exam target, adopts its pace as the daily goal and remov
 	await expect(takes.getByText('New words a day')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/plan with a target');
 
-	const row = await learner.api.get<{ data: { scheme: string; date: string } }>(`/api/rows/study-plan?workspace=${learner.workspaces.zh}`);
+	const row = await learner.api.get<{ data: { scheme: string; date: string } }>(
+		`/api/rows/study-plan?workspace=${learner.workspaces.zh}`
+	);
 	expect(row.data).toMatchObject({ scheme: 'e2e-zh-levels', date });
 
 	await page.getByRole('button', { name: 'Make 1 new card a day my daily goal' }).click();
@@ -47,7 +49,9 @@ test('a learner sets an exam target, adopts its pace as the daily goal and remov
 	await expect(dialog).toBeVisible();
 	await dialog.getByRole('button', { name: 'Change goal' }).click();
 	await expect(page.getByText('Your daily goal is now 1 new card a day.')).toBeVisible();
-	const goals = await learner.api.get<{ data: { history: { metric: string; target: number }[] } }>(`/api/rows/goals:workspace?workspace=${learner.workspaces.zh}`);
+	const goals = await learner.api.get<{ data: { history: { metric: string; target: number }[] } }>(
+		`/api/rows/goals:workspace?workspace=${learner.workspaces.zh}`
+	);
 	expect(goals.data.history.at(-1)).toMatchObject({ metric: 'flashcards:new', target: 1 });
 
 	await page.goto('/');

@@ -72,7 +72,9 @@ export function decideRow(queued: QueuedRow, server: StudyRow | null, nowMs: num
 	if (server === null) return wire(queued, queued.body, stamp);
 	if (!live) return queued.mode === 'add' ? wire(queued, queued.body, stamp) : { action: 'drop', note: 'deleted' };
 	const unchanged =
-		queued.knownAt !== undefined && serverStamp !== undefined && Date.parse(serverStamp) <= Date.parse(queued.knownAt);
+		queued.knownAt !== undefined &&
+		serverStamp !== undefined &&
+		Date.parse(serverStamp) <= Date.parse(queued.knownAt);
 	if (unchanged || queued.collection !== 'cards') return wire(queued, queued.body, stamp);
 	return wire(queued, mergeCards(bodyOf(server) as CardBody, queued.body as CardBody), stamp);
 }

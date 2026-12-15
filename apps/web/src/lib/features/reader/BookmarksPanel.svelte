@@ -48,7 +48,7 @@
 
 	const sorted = $derived(sortForPanel(list.items));
 	const draftRunes = $derived(Array.from(draft.trim()).length);
-	
+
 	// Another book: no rename or delete confirmation carries over.
 	$effect(() => {
 		void list.bookId;
@@ -68,7 +68,9 @@
 	function actionName(b: Bookmark): string {
 		if (b.label) return t('reader.bookmarks.actionName', { label: b.label });
 		const p = parsePosition(b.position);
-		return p ? t('reader.bookmarks.actionUntitledChapter', { n: p.chapter + 1 }) : t('reader.bookmarks.actionUntitled');
+		return p
+			? t('reader.bookmarks.actionUntitledChapter', { n: p.chapter + 1 })
+			: t('reader.bookmarks.actionUntitled');
 	}
 
 	function dateOf(b: Bookmark): string {
@@ -145,7 +147,10 @@
 </script>
 
 <section class="bookmarks" aria-labelledby="bookmarks-heading">
-	<SectionHeading id="bookmarks-heading" text={list.ready ? t('reader.bookmarks.titleCount', { count: list.items.length }) : t('reader.bookmarks.title')} />
+	<SectionHeading
+		id="bookmarks-heading"
+		text={list.ready ? t('reader.bookmarks.titleCount', { count: list.items.length }) : t('reader.bookmarks.title')}
+	/>
 
 	<Button
 		id="bookmark-here"
@@ -169,8 +174,11 @@
 		{failed ? t('reader.bookmarks.loadAgain') : here ? t('reader.bookmarks.remove') : t('reader.bookmarks.addHere')}
 	</Button>
 	<p id="bookmark-here-hint" class="hint">
-		{#if here}<Msg key="reader.bookmarks.hereHint">{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}</Msg
-			>{:else}<Msg key="reader.bookmarks.addHint">{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}</Msg>{/if}
+		{#if here}<Msg key="reader.bookmarks.hereHint">
+				{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}
+			</Msg>{:else}<Msg key="reader.bookmarks.addHint">
+				{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}
+			</Msg>{/if}
 	</p>
 
 	{#if failed}
@@ -194,7 +202,9 @@
 					<li>
 						{#if editingId === b.id}
 							<form class="rename" onsubmit={(e) => saveRename(e, b)}>
-								<label class="visually-hidden" for="bookmark-rename-{b.id}">{t('reader.bookmarks.name')}</label>
+								<label class="visually-hidden" for="bookmark-rename-{b.id}">
+									{t('reader.bookmarks.name')}
+								</label>
 								<input
 									id="bookmark-rename-{b.id}"
 									{lang}
@@ -203,11 +213,19 @@
 									aria-invalid={draftRunes > MAX_LABEL_RUNES}
 									aria-describedby="bookmark-count-{b.id}"
 								/>
-								<span id="bookmark-count-{b.id}" class="count" class:over={draftRunes > MAX_LABEL_RUNES}>
+								<span
+									id="bookmark-count-{b.id}"
+									class="count"
+									class:over={draftRunes > MAX_LABEL_RUNES}
+								>
 									{draftRunes}/{MAX_LABEL_RUNES}
 								</span>
-								<Button type="submit" variant="plain" disabled={draftRunes > MAX_LABEL_RUNES}>{t('reader.bookmarks.save')}</Button>
-								<Button variant="plain" tone="muted" onclick={() => cancelRename(b.id)}>{t('common.action.cancel')}</Button>
+								<Button type="submit" variant="plain" disabled={draftRunes > MAX_LABEL_RUNES}>
+									{t('reader.bookmarks.save')}
+								</Button>
+								<Button variant="plain" tone="muted" onclick={() => cancelRename(b.id)}>
+									{t('common.action.cancel')}
+								</Button>
 							</form>
 						{:else}
 							<button
@@ -218,12 +236,16 @@
 								disabled={b.id < 0}
 								aria-describedby="bookmark-meta-{b.id}"
 							>
-								<span class="label" lang={b.label ? lang : undefined}>{b.label || t('reader.bookmarks.untitled')}</span>
+								<span class="label" lang={b.label ? lang : undefined}>
+									{b.label || t('reader.bookmarks.untitled')}
+								</span>
 							</button>
 							<span class="meta" id="bookmark-meta-{b.id}">
 								{chapterOf(b)}{#if dateOf(b)}<span aria-hidden="true">{' · '}</span><span
-										class="visually-hidden">{`${t('reader.bookmarks.addedOn')} `}</span
-									>{dateOf(b)}{/if}
+										class="visually-hidden"
+									>
+										{`${t('reader.bookmarks.addedOn')} `}
+									</span>{dateOf(b)}{/if}
 							</span>
 							{#if confirmingId === b.id}
 								<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -234,10 +256,17 @@
 									onkeydown={(e) => confirmKey(e, b.id)}
 								>
 									{t('reader.bookmarks.deleteQuestion')}
-									<Button variant="plain" tone="danger" onclick={() => confirmDelete(b)}>{t('reader.editor.yesDelete')}</Button>
-									<Button id="bookmark-cancel-{b.id}" variant="plain" tone="muted" onclick={() => cancelDelete(b.id)}
-										>{t('common.action.cancel')}</Button
+									<Button variant="plain" tone="danger" onclick={() => confirmDelete(b)}>
+										{t('reader.editor.yesDelete')}
+									</Button>
+									<Button
+										id="bookmark-cancel-{b.id}"
+										variant="plain"
+										tone="muted"
+										onclick={() => cancelDelete(b.id)}
 									>
+										{t('common.action.cancel')}
+									</Button>
 								</span>
 							{:else}
 								<span class="actions">
@@ -256,8 +285,10 @@
 										tone="danger"
 										onclick={() => askDelete(b)}
 										disabled={list.busy(b.id)}
-										aria-label={t('reader.highlights.deleteNamed', { name: actionName(b) })}>{t('reader.editor.delete')}</Button
+										aria-label={t('reader.highlights.deleteNamed', { name: actionName(b) })}
 									>
+										{t('reader.editor.delete')}
+									</Button>
 								</span>
 							{/if}
 						{/if}

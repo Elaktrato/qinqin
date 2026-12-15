@@ -21,25 +21,43 @@ describe('ReadingText respects hidden romanisation (#284)', () => {
 	});
 
 	it('renders nothing for a hidden type', () => {
-		const { container } = open({ type: 'pinyin', value: 'xué', language: 'zh' }, { romanisation: { pinyin: 'never' } });
+		const { container } = open(
+			{ type: 'pinyin', value: 'xué', language: 'zh' },
+			{ romanisation: { pinyin: 'never' } }
+		);
 		expect(container.textContent?.trim()).toBe('');
 	});
 
 	it('keeps another type of the same language', () => {
-		const { container } = open({ type: 'bopomofo', value: 'ㄒㄩㄝˊ', language: 'zh' }, { romanisation: { pinyin: 'never' } });
+		const { container } = open(
+			{ type: 'bopomofo', value: 'ㄒㄩㄝˊ', language: 'zh' },
+			{ romanisation: { pinyin: 'never' } }
+		);
 		expect(container.textContent).toContain('ㄒㄩㄝˊ');
 	});
 
 	it('never hides kana', () => {
-		const { container } = open({ type: 'kana', value: 'ねこ', language: 'ja' }, { romanisation: { romaji: 'never' } });
+		const { container } = open(
+			{ type: 'kana', value: 'ねこ', language: 'ja' },
+			{ romanisation: { romaji: 'never' } }
+		);
 		expect(container.textContent).toContain('ねこ');
 	});
 
 	it('`reveal` shows a hidden reading (a hint the learner asked for)', () => {
 		const ctx = testContext();
-		const ws: Workspace = { id: 4, language: 'ja', name: '', settings: { romanisation: { romaji: 'never' } }, updatedAt: 't' };
+		const ws: Workspace = {
+			id: 4,
+			language: 'ja',
+			name: '',
+			settings: { romanisation: { romaji: 'never' } },
+			updatedAt: 't'
+		};
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
-		const { container } = render(ReadingText, { props: { type: 'romaji', value: 'neko', language: 'ja', reveal: true }, context: ctx.context });
+		const { container } = render(ReadingText, {
+			props: { type: 'romaji', value: 'neko', language: 'ja', reveal: true },
+			context: ctx.context
+		});
 		expect(container.textContent).toContain('neko');
 	});
 });

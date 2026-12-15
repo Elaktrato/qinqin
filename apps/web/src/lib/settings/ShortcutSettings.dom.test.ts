@@ -30,7 +30,16 @@ afterEach(cleanup);
 describe('Settings → Keyboard (#306)', () => {
 	it('lists every scope with its shortcuts and keys; fixed ones can’t be changed', async () => {
 		await setup();
-		for (const scope of ['global', 'study', 'study.flip', 'study.grade', 'study.tone', 'study.tiles', 'choice', 'reader']) {
+		for (const scope of [
+			'global',
+			'study',
+			'study.flip',
+			'study.grade',
+			'study.tone',
+			'study.tiles',
+			'choice',
+			'reader'
+		]) {
 			expect(document.querySelector(`[data-scope="${scope}"]`), scope).not.toBeNull();
 		}
 		expect(within(row('study.reveal')).getAllByText(/Space|Enter/).length).toBeGreaterThanOrEqual(2);
@@ -71,7 +80,9 @@ describe('Settings → Keyboard (#306)', () => {
 		const button = changeButton('study.grade.1');
 		await fireEvent.click(button);
 		await fireEvent.keyDown(button, { key: 'z', code: 'KeyZ' });
-		await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Z is already used by “Go back a card”.'));
+		await waitFor(() =>
+			expect(screen.getByRole('alert').textContent).toBe('Z is already used by “Go back a card”.')
+		);
 		expect(saveRow).not.toHaveBeenCalled();
 		// still listening: the next key may be a free one
 		expect(button.getAttribute('aria-pressed')).toBe('true');
@@ -82,7 +93,9 @@ describe('Settings → Keyboard (#306)', () => {
 		const button = changeButton('reader.bookmark');
 		await fireEvent.click(button);
 		await fireEvent.keyDown(button, { key: 'F5', code: 'F5' });
-		await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('F5 is kept for the browser or the system'));
+		await waitFor(() =>
+			expect(screen.getByRole('alert').textContent).toContain('F5 is kept for the browser or the system')
+		);
 		await fireEvent.keyDown(button, { key: 's', code: 'KeyS', ctrlKey: true });
 		await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Ctrl+S is kept'));
 		expect(saveRow).not.toHaveBeenCalled();

@@ -17,7 +17,23 @@ describe('friends view', () => {
 		expect(sharedLines(view.friends[1].shared)).toEqual(['No course yet.']);
 	});
 	it('a met goal and an empty goal list', () => {
-		const s = { streak: null, week: null, course: null, goal: { workspaces: [{ language: 'ja', metric: 'activity:review', target: 50, amount: 61, unit: 'count' as const, met: true }] } };
+		const s = {
+			streak: null,
+			week: null,
+			course: null,
+			goal: {
+				workspaces: [
+					{
+						language: 'ja',
+						metric: 'activity:review',
+						target: 50,
+						amount: 61,
+						unit: 'count' as const,
+						met: true
+					}
+				]
+			}
+		};
 		expect(sharedLines(s)).toEqual(['Japanese: 61 of 50, reached']);
 		expect(sharedLines({ ...s, goal: { workspaces: [] } })).toEqual(['No goal today.']);
 	});

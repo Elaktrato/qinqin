@@ -7,7 +7,9 @@ import (
 	"path/filepath"
 	"strconv"
 	"testing"
+	"time"
 
+	"qinqin/internal/api"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/library"
@@ -45,7 +47,9 @@ func readNextUser(t *testing.T, sqlDB *sql.DB, name string) int64 {
 // user's workspace and books stay out of reach.
 func TestReadNext(t *testing.T) {
 	lang.Register(lang.Zh{})
-	ts, sqlDB, dataDir := newSourcesServer(t)
+	// Every text is counted in this one request, however slow the machine (the race detector, a busy runner): the
+	// budget and the pending answer are readnext's own tests (TestBudget).
+	ts, sqlDB, dataDir := newSourcesServerWith(t, nil, api.WithReadNextBudget(time.Hour))
 	lookupImport(t, sqlDB, pack.Manifest{
 		ID: "cedict-test", Name: "CC-CEDICT test", Version: "1", Type: "dictionary", Language: "zh",
 		License: "CC BY-SA 4.0", Attribution: "CC-CEDICT", Format: "cedict",

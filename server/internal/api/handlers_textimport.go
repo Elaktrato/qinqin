@@ -2,8 +2,10 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
+	"strconv"
 	"time"
 	"unicode/utf8"
 
@@ -46,7 +48,7 @@ type importPreview struct {
 func importError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, textimport.ErrBadKind):
-		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"kind\" must be paste, file or url.")
+		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"kind\" must be paste, file, url or pdf.")
 	case errors.Is(err, textimport.ErrUnsupported):
 		writeError(w, http.StatusUnsupportedMediaType, "import_unsupported", "Not a text, epub, subtitle file or web page this import reads.")
 	case errors.Is(err, textimport.ErrEncoding):
@@ -62,13 +64,13 @@ func importError(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, epub.ErrInvalid):
 		writeError(w, http.StatusUnprocessableEntity, "epub_unreadable", "Not a readable epub.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
 // handleImportText serves POST /api/library/import (#69): a paste, a
-// text, epub or subtitle file, or a web page fetched through the network
-// guard, read into chapters and either previewed (preview=1: 200 with
+// text, epub or subtitle file, a web page fetched through the network
+// guard, or the pages' text of a PDF read on the device (#469), read into chapters and either previewed (preview=1: 200 with
 // the title, languages, format and chapters) or stored in the library of
 // the caller's workspace named by "workspace" (201 with the book).
 func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
@@ -91,7 +93,7 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 	// or fetched.
 	wsLang, err := store.WorkspaceLanguage(r.Context(), u.ID, workspaceID)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	in := textimport.Input{
@@ -100,8 +102,19 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		Title:             formField(up, r, "title"),
 		WorkspaceLanguage: wsLang,
 	}
+	video, ok := importVideo(formField(up, r, "videoName"), formField(up, r, "videoMs"), in.Kind)
+	if !ok {
+		writeError(w, http.StatusBadRequest, "bad_request",
+			"Form fields \"videoName\" and \"videoMs\" go together, with a subtitle file: a name of 1 to 255 characters and a length in milliseconds from 1 to under 100 hours.")
+		return
+	}
+	in.Video = video
+	if lines := formField(up, r, "lines"); lines != "" {
+		s.importSubtitleLines(w, r, up, in, lines)
+		return
+	}
 	switch in.Kind {
-	case textimport.KindPaste, textimport.KindFile:
+	case textimport.KindPaste, textimport.KindFile, textimport.KindPDF:
 		if !up.Present {
 			writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the text required.")
 			return
@@ -154,6 +167,17 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// The quota counts what is stored (#424, as #330 uploads-3 did for
+	// /api/library/upload): an epub's chapters may be far larger than the
+	// upload, and a fetched page arrives as no upload at all.
+	stored, err := json.Marshal(res.Chapters)
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
+	if int64(len(stored)) > up.Size && s.refuseOverQuota(w, r, u.ID, intake.TextImport, int64(len(stored))) {
+		return
+	}
 	// Create checks the workspace's language against the book's: a text
 	// that is clearly another language is a language_mismatch.
 	book, err := store.Create(r.Context(), library.Book{
@@ -165,12 +189,58 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		Source:      res.Source,
 		SourceID:    res.SourceID,
 		SourceURL:   res.SourceURL,
+		Video:       res.Video,
 	}, res.Chapters)
 	if err != nil {
-		libraryError(w, err)
+		libraryError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, book)
+}
+
+// importVideo reads a video text's form fields (#470): both absent is no
+// video; otherwise both must be there, with kind file, a name that is not
+// blank once cleaned and at most library.MaxVideoName code points, and a
+// length in whole milliseconds from 1 to library.MaxVideoMs.
+func importVideo(name, ms, kind string) (*library.Video, bool) {
+	if name == "" && ms == "" {
+		return nil, true
+	}
+	if kind != textimport.KindFile {
+		return nil, false
+	}
+	clean, ok := textimport.CleanVideoName(name)
+	if !ok {
+		return nil, false
+	}
+	n, err := strconv.ParseInt(ms, 10, 64)
+	if err != nil || n < 1 || n > library.MaxVideoMs {
+		return nil, false
+	}
+	return &library.Video{Name: clean, DurationMs: n}, true
+}
+
+// importSubtitleLines answers lines=1 (#554): a video's second subtitle, a
+// subtitle file of kind file read into its lines by the same reader and
+// stored nowhere. It goes with no video and no preview; no language is
+// asked for.
+func (s *studyAPI) importSubtitleLines(w http.ResponseWriter, r *http.Request, up *intake.Upload, in textimport.Input, lines string) {
+	if lines != "1" || in.Kind != textimport.KindFile || in.Video != nil || formField(up, r, "preview") != "" {
+		writeError(w, http.StatusBadRequest, "bad_request",
+			"Form field \"lines\" is 1, with kind file and a subtitle file, without a video or a preview.")
+		return
+	}
+	if !up.Present {
+		writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the subtitles required.")
+		return
+	}
+	res, err := textimport.ReadSubtitleLines(up.Name, up.Data, in.WorkspaceLanguage)
+	if err != nil {
+		importError(w, r, err)
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, res)
 }
 
 // importTimeoutSlack is the time the parse may take after a fetch.

@@ -7,7 +7,12 @@ import SessionDone from './SessionDone.svelte';
 afterEach(cleanup);
 
 function done(props: Record<string, unknown> = {}) {
-	const handlers = { onhome: vi.fn((e: MouseEvent) => e.preventDefault()), onmore: vi.fn(), onhard: vi.fn(), onback: vi.fn() };
+	const handlers = {
+		onhome: vi.fn((e: MouseEvent) => e.preventDefault()),
+		onmore: vi.fn(),
+		onhard: vi.fn(),
+		onback: vi.fn()
+	};
 	render(SessionDone, {
 		line: '20 cards in 14 minutes · day 24 of your streak',
 		xpLine: '+86 XP · level 10, 62 % to 11',
@@ -64,7 +69,9 @@ describe('SessionDone (#359)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: '10 more cards' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Practise the hard ones' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Change the last grade' }));
-		expect([handlers.onhome, handlers.onmore, handlers.onhard, handlers.onback].map((fn) => fn.mock.calls.length)).toEqual([1, 1, 1, 1]);
+		expect(
+			[handlers.onhome, handlers.onmore, handlers.onhard, handlers.onback].map((fn) => fn.mock.calls.length)
+		).toEqual([1, 1, 1, 1]);
 	});
 
 	it('nothing graded and no trouble: no sections, no hard ones, no Back', () => {

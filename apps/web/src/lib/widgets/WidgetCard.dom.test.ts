@@ -33,11 +33,22 @@ describe('WidgetCard (design §5: a box needs a reason)', () => {
 
 	it('keeps its states: loading, error with Try again, empty', async () => {
 		const retry = vi.fn();
-		const { unmount } = render(WidgetCard, { title: 'Activity', headingId: 'h', status: 'loading', loadingText: 'Loading activity…' });
+		const { unmount } = render(WidgetCard, {
+			title: 'Activity',
+			headingId: 'h',
+			status: 'loading',
+			loadingText: 'Loading activity…'
+		});
 		expect(screen.getByRole('region', { name: 'Activity' })).toBeTruthy();
 		expect(screen.getByText('Loading activity…')).toBeTruthy();
 		unmount();
-		const second = render(WidgetCard, { title: 'Activity', headingId: 'h', status: 'error', error: 'Boom', onretry: retry });
+		const second = render(WidgetCard, {
+			title: 'Activity',
+			headingId: 'h',
+			status: 'error',
+			error: 'Boom',
+			onretry: retry
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 		expect(retry).toHaveBeenCalled();
 		second.unmount();

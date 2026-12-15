@@ -82,7 +82,9 @@ const point = (packId: string, lessonId: string) => `${packId}:${lessonId}`;
 export function orderPacks(packs: readonly PackInfo[]): PackInfo[] {
 	const ids = new Set(packs.map((p) => p.packId));
 	const points = (p: PackInfo) =>
-		(p.lessons ?? []).some((l) => (l.sameAs ?? []).some((s) => ids.has(s.slice(0, s.indexOf(':'))) && !s.startsWith(`${p.packId}:`)));
+		(p.lessons ?? []).some((l) =>
+			(l.sameAs ?? []).some((s) => ids.has(s.slice(0, s.indexOf(':'))) && !s.startsWith(`${p.packId}:`))
+		);
 	return [...packs.filter((p) => !points(p)), ...packs.filter(points)];
 }
 
@@ -111,7 +113,11 @@ export function browseView(
 	for (const p of ordered) {
 		levelNames.set(p.packId, new Map(p.levels.map((l) => [l.id, l.name])));
 		for (const l of p.lessons ?? []) {
-			located.set(point(p.packId, l.id), { title: l.title, level: levelNames.get(p.packId)!.get(l.level) ?? l.level, levelId: l.level });
+			located.set(point(p.packId, l.id), {
+				title: l.title,
+				level: levelNames.get(p.packId)!.get(l.level) ?? l.level,
+				levelId: l.level
+			});
 		}
 	}
 
@@ -120,7 +126,14 @@ export function browseView(
 	for (const p of ordered) {
 		for (const level of p.levels) {
 			if (byId.has(level.id)) continue;
-			const entry = { id: level.id, name: level.name, badges: badgesFor(level, schemes), groups: [], learned: 0, total: 0 };
+			const entry = {
+				id: level.id,
+				name: level.name,
+				badges: badgesFor(level, schemes),
+				groups: [],
+				learned: 0,
+				total: 0
+			};
 			byId.set(level.id, entry);
 			levels.push(entry);
 		}
@@ -161,14 +174,16 @@ export function browseView(
 
 	if (topic !== '') {
 		for (const level of levels) {
-			for (const group of level.groups) group.lessons = group.lessons.filter((r) => (r.tags ?? []).includes(topic));
+			for (const group of level.groups)
+				group.lessons = group.lessons.filter((r) => (r.tags ?? []).includes(topic));
 			level.groups = level.groups.filter((g) => g.lessons.length > 0);
 		}
 	}
 
 	const q = search.trim().toLocaleLowerCase();
 	if (q !== '') {
-		const hit = (r: BrowseRow) => r.title.toLocaleLowerCase().includes(q) || r.summary.toLocaleLowerCase().includes(q);
+		const hit = (r: BrowseRow) =>
+			r.title.toLocaleLowerCase().includes(q) || r.summary.toLocaleLowerCase().includes(q);
 		for (const level of levels) {
 			for (const group of level.groups) group.lessons = group.lessons.filter(hit);
 			level.groups = level.groups.filter((g) => g.lessons.length > 0);
@@ -182,7 +197,13 @@ export function browseView(
 
 	return {
 		levels: levels.filter((l) => l.groups.length > 0),
-		credits: ordered.map((p) => ({ packId: p.packId, packName: p.name, license: p.license, attribution: p.attribution, version: p.version }))
+		credits: ordered.map((p) => ({
+			packId: p.packId,
+			packName: p.name,
+			license: p.license,
+			attribution: p.attribution,
+			version: p.version
+		}))
 	};
 }
 

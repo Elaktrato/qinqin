@@ -16,7 +16,9 @@ describe('auth/session-cookie.json', () => {
 	it('the worker partitions a key as the contract names it, and never a signed-out request', () => {
 		const key = fixture.split.examples[0].key;
 		const headers = (h: Record<string, string>) => ({ get: (n: string) => h[n.toLowerCase()] ?? null });
-		expect(requestCredential(headers({ 'x-qinqin-csrf': key }))).toBe(fixture.names.partitionCredential.replace('<key>', key));
+		expect(requestCredential(headers({ 'x-qinqin-csrf': key }))).toBe(
+			fixture.names.partitionCredential.replace('<key>', key)
+		);
 		expect(requestCredential(headers({ 'x-qinqin-csrf': fixture.names.signedOut }))).toBeNull();
 		expect(requestCredential(headers({}))).toBeNull();
 		// Neither the cookie half nor a whole token is a key.

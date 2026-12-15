@@ -1,9 +1,7 @@
 package dict_test
 
 import (
-	"encoding/json"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -27,28 +25,6 @@ var cedictManifest = pack.Manifest{
 	License:     "CC BY-SA 4.0",
 	Attribution: "CC-CEDICT contributors",
 	Format:      "cedict",
-}
-
-// loadCedictFixture builds the pack around the committed sample: its
-// manifest plus a dictionary.txt holding the fixture's lines verbatim.
-func loadCedictFixture(t *testing.T) pack.Pack {
-	t.Helper()
-	data, err := os.ReadFile(cedictFixture)
-	if err != nil {
-		t.Fatalf("read %s: %v", cedictFixture, err)
-	}
-	dir := t.TempDir()
-	manifest, err := json.Marshal(cedictManifest)
-	if err != nil {
-		t.Fatalf("marshal manifest: %v", err)
-	}
-	mustWriteFile(t, filepath.Join(dir, "manifest.json"), string(manifest))
-	mustWriteFile(t, filepath.Join(dir, "dictionary.txt"), string(data))
-	pk, err := pack.LoadPack(dir)
-	if err != nil {
-		t.Fatalf("LoadPack(cedict sample): %v", err)
-	}
-	return pk
 }
 
 // wantVariants asserts the entry's active variants are exactly want, by

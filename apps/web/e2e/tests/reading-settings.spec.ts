@@ -18,8 +18,11 @@ const test = base.extend<object, { server: RunningServer }>({
 		async ({}, use, workerInfo) => {
 			const packs = join(scratchDir('qinqin-e2e-reading-fonts-'), 'packs');
 			mkdirSync(packs, { recursive: true });
-			for (const id of ['atkinson-hyperlegible', 'opendyslexic']) cpSync(join(repoRoot, 'plugins/data', id), join(packs, id), { recursive: true });
-			const server = await startServer(workerInfo.project.outputDir, `reading-w${workerInfo.workerIndex}`, { seed: packs });
+			for (const id of ['atkinson-hyperlegible', 'opendyslexic'])
+				cpSync(join(repoRoot, 'plugins/data', id), join(packs, id), { recursive: true });
+			const server = await startServer(workerInfo.project.outputDir, `reading-w${workerInfo.workerIndex}`, {
+				seed: packs
+			});
 			await use(server);
 			await server.stop();
 		},
@@ -29,7 +32,10 @@ const test = base.extend<object, { server: RunningServer }>({
 
 /** A computed style property of the first element matching `selector`. */
 function computed(page: Page, selector: string, property: string): Promise<string> {
-	return page.locator(selector).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p).trim(), property);
+	return page
+		.locator(selector)
+		.first()
+		.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p).trim(), property);
 }
 
 async function pick(page: Page, group: string, option: string): Promise<void> {
@@ -53,12 +59,18 @@ test('the reading settings apply everywhere, follow the account and the next sta
 	await expect.poll(() => computed(page, 'body', 'font-family')).toContain('qq-dyslexic-Latn');
 	await expect.poll(() => page.evaluate(() => document.fonts.check('16px "qq-dyslexic-Latn"', 'Read'))).toBe(true);
 	const translation = '.study-sample .translation';
-	await expect.poll(() => computed(page, translation, 'letter-spacing')).toBe(`${(0.12 * 24).toFixed(2).replace(/0+$/, '')}px`);
-	await expect.poll(() => computed(page, '.study-sample [lang|="zh"]:not([lang|="zh-Latn"])', 'letter-spacing')).toBe('normal');
+	await expect
+		.poll(() => computed(page, translation, 'letter-spacing'))
+		.toBe(`${(0.12 * 24).toFixed(2).replace(/0+$/, '')}px`);
+	await expect
+		.poll(() => computed(page, '.study-sample [lang|="zh"]:not([lang|="zh-Latn"])', 'letter-spacing'))
+		.toBe('normal');
 	await expect.poll(() => computed(page, '.study-sample [lang|="zh-Latn"]', 'word-spacing')).not.toBe('0px');
 	// High contrast: the light high-contrast theme on this light device.
 	await expect.poll(() => computed(page, 'html', '--chrome')).toBe('#f2f2f2');
-	await expect(page.getByText('High contrast is on: the high-contrast theme replaces the theme you picked.')).toBeVisible();
+	await expect(
+		page.getByText('High contrast is on: the high-contrast theme replaces the theme you picked.')
+	).toBeVisible();
 
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByRole('status').filter({ hasText: /saved/i })).toBeVisible();
@@ -75,14 +87,25 @@ test('the reading settings apply everywhere, follow the account and the next sta
 });
 
 test('the reading ruler follows the line under the pointer in horizontal text', async ({ page, learner }) => {
-	await learner.api.call('PUT', '/api/rows/appearance', { version: 1, readingRuler: true, studySize: 150, lineSpacing: 'relaxed' });
-	const bookId = await addBook(learner, 'ja', '定規の本', ['私は学校に行きます。', '水を飲みます。', '学生は本を読みます。']);
+	await learner.api.call('PUT', '/api/rows/appearance', {
+		version: 1,
+		readingRuler: true,
+		studySize: 150,
+		lineSpacing: 'relaxed'
+	});
+	const bookId = await addBook(learner, 'ja', '定規の本', [
+		'私は学校に行きます。',
+		'水を飲みます。',
+		'学生は本を読みます。'
+	]);
 	await page.goto(`/reader/book/${bookId}/0`);
 	const column = page.locator('.chapter-text');
 	await expect(column.getByText('水を飲みます。')).toBeVisible();
 	// The study size and the line spacing reach the reading column: 1.25rem × 1.5, line height 2.2 × 1.2.
 	await expect.poll(() => computed(page, '.chapter-text', 'font-size')).toBe('30px');
-	await expect.poll(() => computed(page, '.chapter-text', 'line-height')).toBe(`${(30 * 2.2 * 1.2).toFixed(2).replace(/\.?0+$/, '')}px`);
+	await expect
+		.poll(() => computed(page, '.chapter-text', 'line-height'))
+		.toBe(`${(30 * 2.2 * 1.2).toFixed(2).replace(/\.?0+$/, '')}px`);
 
 	const ruler = page.getByTestId('reading-ruler');
 	await expect(ruler).toHaveCount(0);
@@ -107,11 +130,20 @@ test('the reading ruler follows the line under the pointer in horizontal text', 
 	await expect(ruler).toHaveCount(0);
 });
 
-test('in vertical text (#150) the ruler is a column one line wide, and it stays on its line when the column scrolls', async ({ page, learner }) => {
+test('in vertical text (#150) the ruler is a column one line wide, and it stays on its line when the column scrolls', async ({
+	page,
+	learner
+}) => {
 	await learner.api.call('PUT', '/api/rows/appearance', { version: 1, readingRuler: true });
 	const filler = Array.from({ length: 30 }, (_, i) => `${i + 1}番目の段落です。私は学校に行きます。`);
 	// A book that declares vertical text (spine page-progression-direction="rtl").
-	const bookId = await addBookChapters(learner, 'ja', '縦の定規', [['水を飲みます。', ...filler, '最後に本を読みます。']], { rtl: true });
+	const bookId = await addBookChapters(
+		learner,
+		'ja',
+		'縦の定規',
+		[['水を飲みます。', ...filler, '最後に本を読みます。']],
+		{ rtl: true }
+	);
 	await page.goto(`/reader/book/${bookId}/0`);
 	const article = page.locator('article.vertical');
 	const column = page.locator('.chapter-text');

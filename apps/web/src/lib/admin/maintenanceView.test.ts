@@ -25,13 +25,21 @@ describe('maintenanceView', () => {
 	});
 
 	it('builds the PUT body', () => {
-		expect(startChange({ message: '  Back soon. ', until: '' })).toEqual({ active: true, message: 'Back soon.', until: null });
-		expect(startChange({ message: '', until: localInputValue('2026-12-02T12:00:00Z') }).until).toBe('2026-12-02T12:00:00Z');
+		expect(startChange({ message: '  Back soon. ', until: '' })).toEqual({
+			active: true,
+			message: 'Back soon.',
+			until: null
+		});
+		expect(startChange({ message: '', until: localInputValue('2026-12-02T12:00:00Z') }).until).toBe(
+			'2026-12-02T12:00:00Z'
+		);
 	});
 
 	it('says whether it is on', () => {
 		const base = { message: '', until: null, forced: false, writesInFlight: 0 };
-		expect(statusLine({ ...base, active: false, since: null })).not.toBe(statusLine({ ...base, active: true, since: null }));
+		expect(statusLine({ ...base, active: false, since: null })).not.toBe(
+			statusLine({ ...base, active: true, since: null })
+		);
 		expect(statusLine({ ...base, active: true, since: '2026-12-02T10:00:00Z' })).toMatch(/\d/);
 	});
 });

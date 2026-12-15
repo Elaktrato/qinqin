@@ -51,7 +51,14 @@ describe('UserOverview', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Show' }));
 		await waitFor(() =>
 			expect(api.getUserOverview).toHaveBeenLastCalledWith(
-				expect.objectContaining({ sort: 'reviews7', order: 'desc', inactiveDays: 7, noTwoStep: true, offset: 0, limit: 50 })
+				expect.objectContaining({
+					sort: 'reviews7',
+					order: 'desc',
+					inactiveDays: 7,
+					noTwoStep: true,
+					offset: 0,
+					limit: 50
+				})
 			)
 		);
 	});
@@ -91,8 +98,13 @@ describe('GroupActivity', () => {
 		expect(list.textContent).toContain('ben');
 		expect(list.textContent).toContain('Reviews: 140 in 7 days, 512 in 30 days');
 		expect(list.textContent).toContain('Group admin');
-		expect(api.getGroupOverview).toHaveBeenCalledWith(5, expect.objectContaining({ sort: 'username', order: 'asc', offset: 0 }));
+		expect(api.getGroupOverview).toHaveBeenCalledWith(
+			5,
+			expect.objectContaining({ sort: 'username', order: 'asc', offset: 0 })
+		);
 		await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'reviews30' } });
-		await waitFor(() => expect(api.getGroupOverview).toHaveBeenLastCalledWith(5, expect.objectContaining({ sort: 'reviews30' })));
+		await waitFor(() =>
+			expect(api.getGroupOverview).toHaveBeenLastCalledWith(5, expect.objectContaining({ sort: 'reviews30' }))
+		);
 	});
 });

@@ -31,13 +31,30 @@ describe('scrubForCache (#72)', () => {
 	});
 
 	it('drops lookup events from a saved event log', () => {
-		const evs = [{ id: '1', type: 'review' }, { id: '2', type: 'lookup', payload: { query: 'ma' } }, { id: '3', type: 'view' }];
-		expect(JSON.parse(scrubForCache('/api/events', JSON.stringify(evs)) as string).map((e: { id: string }) => e.id)).toEqual(['1', '3']);
+		const evs = [
+			{ id: '1', type: 'review' },
+			{ id: '2', type: 'lookup', payload: { query: 'ma' } },
+			{ id: '3', type: 'view' }
+		];
+		expect(
+			JSON.parse(scrubForCache('/api/events', JSON.stringify(evs)) as string).map((e: { id: string }) => e.id)
+		).toEqual(['1', '3']);
 	});
 
 	it('drops lookup events from a saved page of the event log (#110)', () => {
-		const page = { events: [{ id: '1', type: 'review' }, { id: '2', type: 'lookup', payload: { query: 'ma' } }], more: true, next: 'e1.x' };
-		expect(JSON.parse(scrubForCache('/api/events', JSON.stringify(page)) as string)).toEqual({ events: [{ id: '1', type: 'review' }], more: true, next: 'e1.x' });
+		const page = {
+			events: [
+				{ id: '1', type: 'review' },
+				{ id: '2', type: 'lookup', payload: { query: 'ma' } }
+			],
+			more: true,
+			next: 'e1.x'
+		};
+		expect(JSON.parse(scrubForCache('/api/events', JSON.stringify(page)) as string)).toEqual({
+			events: [{ id: '1', type: 'review' }],
+			more: true,
+			next: 'e1.x'
+		});
 		const clean = JSON.stringify({ events: [{ id: '1', type: 'review' }], more: false, next: null });
 		expect(scrubForCache('/api/events', clean)).toBe(clean);
 		expect(scrubForCache('/api/events', JSON.stringify({ events: 'x', more: false, next: null }))).toBeNull();
@@ -54,8 +71,14 @@ describe('scrubForCache (#72)', () => {
 
 	it('matches the decoded path; row keys are values, not paths', () => {
 		const page = (rows: unknown[]) => JSON.stringify({ format: 2, collections: { rows } });
-		expect(JSON.parse(scrubForCache('/api/sync%2Fpull', page([row('lookups')])) as string).collections.rows).toEqual([]);
+		expect(
+			JSON.parse(scrubForCache('/api/sync%2Fpull', page([row('lookups')])) as string).collections.rows
+		).toEqual([]);
 		// any key starting with lookup goes, spelled as it is
-		expect(JSON.parse(scrubForCache('/api/sync/pull', page([row('lookup%73'), row('note:1')])) as string).collections.rows.map((r: { key: string }) => r.key)).toEqual(['note:1']);
+		expect(
+			JSON.parse(
+				scrubForCache('/api/sync/pull', page([row('lookup%73'), row('note:1')])) as string
+			).collections.rows.map((r: { key: string }) => r.key)
+		).toEqual(['note:1']);
 	});
 });

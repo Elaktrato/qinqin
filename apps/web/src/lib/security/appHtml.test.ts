@@ -32,7 +32,9 @@ describe('app.html under the content security policy', () => {
 	it('the boot scripts make no script from text', () => {
 		for (const name of ['theme', 'reading', 'retry']) {
 			const text = readFileSync(resolve(web, 'static/boot', `${name}.js`), 'utf8');
-			expect(text, name).not.toMatch(/\beval\s*\(|new Function|innerHTML|document\.write|setTimeout\s*\(\s*['"`]/);
+			expect(text, name).not.toMatch(
+				/\beval\s*\(|new Function|innerHTML|document\.write|setTimeout\s*\(\s*['"`]/
+			);
 		}
 	});
 });

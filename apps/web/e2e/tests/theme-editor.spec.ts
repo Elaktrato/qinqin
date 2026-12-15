@@ -14,7 +14,10 @@ async function setHex(page: import('@playwright/test').Page, label: string, valu
 	await field.blur();
 }
 
-test('a faint text colour blocks saving; a saved theme is yours, paints, exports and imports back', async ({ page, learner }) => {
+test('a faint text colour blocks saving; a saved theme is yours, paints, exports and imports back', async ({
+	page,
+	learner
+}) => {
 	await page.goto('/settings?tab=appearance');
 	await page.getByRole('link', { name: 'Make your own theme' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Theme editor' })).toBeVisible();
@@ -38,7 +41,9 @@ test('a faint text colour blocks saving; a saved theme is yours, paints, exports
 
 	await page.getByRole('button', { name: 'Use this theme' }).click();
 	await expect(page.locator('#main-content').getByRole('status')).toContainText('is now your light theme');
-	await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--text'))).toBe('#000000');
+	await expect
+		.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--text')))
+		.toBe('#000000');
 
 	const download = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Download theme file' }).click();

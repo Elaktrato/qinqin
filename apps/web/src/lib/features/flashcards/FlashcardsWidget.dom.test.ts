@@ -75,7 +75,14 @@ const text = (el: HTMLElement) => el.textContent?.replace(/\s+/g, ' ').trim();
 
 beforeEach(() => {
 	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
-	vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+	vi.mocked(loadStudyHistory).mockResolvedValue({
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -111,7 +118,14 @@ describe('FlashcardsWidget goal ring', () => {
 			type: 'review',
 			payload: { cardId: `c${i}`, mode: 'vocab', grade: 3 }
 		}));
-		vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [], reviews, merged: 0, grammarRuns: [], courseEvents: [] });
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			decks: [],
+			cards: [],
+			reviews,
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		});
 		vi.mocked(loadGoalStatus).mockResolvedValue(NO_GOAL);
 		const total = xpFromReviews(reviews, ctx.session.zone.day().dayOf);
 		const progress = levelProgress(total);
@@ -181,8 +195,26 @@ describe('FlashcardsWidget goal ring', () => {
 describe('FlashcardsWidget and the saved study setup', () => {
 	it('counts the kinds of the saved setup: a tone card counts only when the setup studies tone', async () => {
 		vi.mocked(loadGoalStatus).mockResolvedValue(NO_GOAL);
-		const tone = { id: 'c-tone-5', kind: 'tone', entryId: 5, written: '好', entryKind: null, sentenceId: null, skipKinds: [], deckIds: ['general'], createdAt: '2026-01-01T00:00:00Z', extra: {} };
-		vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [tone], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] } as never);
+		const tone = {
+			id: 'c-tone-5',
+			kind: 'tone',
+			entryId: 5,
+			written: '好',
+			entryKind: null,
+			sentenceId: null,
+			skipKinds: [],
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00Z',
+			extra: {}
+		};
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			decks: [],
+			cards: [tone],
+			reviews: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
+		} as never);
 		const container = await ready();
 		await waitFor(() => expect(text(container)).toContain('Nothing due today'));
 		cleanup();
@@ -198,25 +230,57 @@ describe('FlashcardsWidget counts what the session plans (#288)', () => {
 			routes: {
 				// The saved setup studies Vocab and Word Salad.
 				'GET /api/rows': [
-					{ key: 'study-setup', userId: 1, workspaceId: 1, data: { ...defaultSetup(), cardTypes: ['vocab', 'sentence'] }, version: 1, updatedAt: '2026-11-25T00:00:00Z', deletedAt: null }
+					{
+						key: 'study-setup',
+						userId: 1,
+						workspaceId: 1,
+						data: { ...defaultSetup(), cardTypes: ['vocab', 'sentence'] },
+						version: 1,
+						updatedAt: '2026-11-25T00:00:00Z',
+						deletedAt: null
+					}
 				],
 				'POST /api/study/eligibility': (body: unknown) => ({
-					entries: Object.fromEntries((body as { ids: number[] }).ids.map((id) => [String(id), id === 1 ? ['sentence'] : []]))
+					entries: Object.fromEntries(
+						(body as { ids: number[] }).ids.map((id) => [String(id), id === 1 ? ['sentence'] : []])
+					)
 				})
 			}
 		});
-		ctx.session.workspaces.set({ list: [{ id: 1, language: 'ja', name: 'ja' } as never], current: { id: 1, language: 'ja', name: 'ja' } as never });
+		ctx.session.workspaces.set({
+			list: [{ id: 1, language: 'ja', name: 'ja' } as never],
+			current: { id: 1, language: 'ja', name: 'ja' } as never
+		});
 		vi.mocked(loadGoalStatus).mockResolvedValue(NO_GOAL);
-		const card = (n: number, written: string) => ({ id: `c-vocab-${n}`, kind: 'vocab', entryId: n, written, deckIds: ['general'], createdAt: '2026-01-01T00:00:00Z' });
-		const studied = (n: number) => ({ id: `r${n}`, workspaceId: 1, device: 'web', ts: new Date().toISOString(), type: 'review', payload: { cardId: `c-vocab-${n}`, mode: 'vocab', grade: 4 } });
-		vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [card(1, '学校'), card(2, '水')], reviews: [studied(1), studied(2)], merged: 0 } as never);
+		const card = (n: number, written: string) => ({
+			id: `c-vocab-${n}`,
+			kind: 'vocab',
+			entryId: n,
+			written,
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00Z'
+		});
+		const studied = (n: number) => ({
+			id: `r${n}`,
+			workspaceId: 1,
+			device: 'web',
+			ts: new Date().toISOString(),
+			type: 'review',
+			payload: { cardId: `c-vocab-${n}`, mode: 'vocab', grade: 4 }
+		});
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			decks: [],
+			cards: [card(1, '学校'), card(2, '水')],
+			reviews: [studied(1), studied(2)],
+			merged: 0
+		} as never);
 		const { container } = render(FlashcardsWidget, { context: ctx.context });
 		await waitFor(() => expect(text(container)).toMatch(/0 reviews · 1 new left today/));
 	});
 });
 
 describe('FlashcardsWidget Study', () => {
-	it('has no Study button of its own: Home\'s Study all and the bar\'s Study place open the modal (#487)', async () => {
+	it("has no Study button of its own: Home's Study all and the bar's Study place open the modal (#487)", async () => {
 		vi.mocked(loadGoalStatus).mockResolvedValue(NO_GOAL);
 		await ready();
 		expect(screen.queryByRole('link', { name: 'Study' })).toBeNull();

@@ -147,7 +147,7 @@ func TestContractArchives(t *testing.T) {
 	}
 	for name, want := range a.Kinds {
 		got, ok := kinds[name]
-		if !ok || got != (ZipLimits{want.MaxEntries, want.MaxEntry, want.MaxTotal, want.MaxRatio}) {
+		if !ok || got != ZipLimits(want) {
 			t.Errorf("kind %s: Go %+v, fixture %+v", name, got, want)
 		}
 	}

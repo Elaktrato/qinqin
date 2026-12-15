@@ -518,3 +518,54 @@ func TestSumAddsMatchingSamples(t *testing.T) {
 		t.Errorf("unknown family = %v", got)
 	}
 }
+
+// A middleware between the outer mux and a nested one may hand the nested
+// one a copy of the request; the route the nested router notes still names
+// the request, and a nested router that matched nothing makes it unmatched.
+func TestInstrumentUsesTheNestedRouteThroughACopiedRequest(t *testing.T) {
+	reg, h := newTestRegistry(t)
+	inner := http.NewServeMux()
+	inner.HandleFunc("GET /api/items/{id}", func(w http.ResponseWriter, r *http.Request) {})
+	root := http.NewServeMux()
+	root.Handle("/api/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		r = r.WithContext(r.Context()) // a copy, as a gate that adds to the context makes
+		_, pattern := inner.Handler(r)
+		NoteRoute(r.Context(), pattern)
+		inner.ServeHTTP(w, r)
+	}))
+	srv := reg.Instrument(root)
+	for _, target := range []string{"/api/items/1", "/api/items/2", "/api/nothing"} {
+		srv.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, target, nil))
+	}
+	body, fams := scrape(t, h, "")
+	req := fams["qinqin_http_requests_total"]
+	if got := counterOf(req, map[string]string{"route": "/api/items/{id}", "method": "GET", "code": "2xx"}); got != 2 {
+		t.Errorf("nested route = %v, want 2\n%s", got, body)
+	}
+	if got := counterOf(req, map[string]string{"route": "unmatched", "method": "GET", "code": "4xx"}); got != 1 {
+		t.Errorf("nested unmatched = %v, want 1\n%s", got, body)
+	}
+	if strings.Contains(body, `route="/api/"`) {
+		t.Errorf("labelled with the outer mount point\n%s", body)
+	}
+}
+
+func TestRoutePatternWithoutASlotIsTheRequestPattern(t *testing.T) {
+	r := httptest.NewRequest(http.MethodGet, "/x", nil)
+	r.Pattern = "GET /x"
+	NoteRoute(r.Context(), "GET /y") // no slot: nothing to note
+	if got := RoutePattern(r); got != "GET /x" {
+		t.Errorf("RoutePattern = %q, want the request's own", got)
+	}
+	r2 := WithRouteSlot(r)
+	if WithRouteSlot(r2) != r2 {
+		t.Error("a request with a slot gets no second one")
+	}
+	if got := RoutePattern(r2); got != "GET /x" {
+		t.Errorf("before a note = %q, want the request's own", got)
+	}
+	NoteRoute(r2.WithContext(r2.Context()).Context(), "GET /y")
+	if got := RoutePattern(r2); got != "GET /y" {
+		t.Errorf("after a note on a copy = %q, want GET /y", got)
+	}
+}

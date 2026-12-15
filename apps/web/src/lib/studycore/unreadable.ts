@@ -45,7 +45,8 @@ export function rawIdentity(collection: StudyCollection, raw: unknown): string |
 
 /** unreadableNotice: the study page's text for the shown workspace, or null. */
 export function unreadableNotice(report: UnreadableReport | null, workspaceId: number | null): string | null {
-	if (report === null || workspaceId === null || report.workspaceId !== workspaceId || report.total === 0) return null;
+	if (report === null || workspaceId === null || report.workspaceId !== workspaceId || report.total === 0)
+		return null;
 	return t('study.unreadable.notice', { count: report.total });
 }
 

@@ -73,7 +73,11 @@ describe('widget-options store', () => {
 	});
 
 	it('saveHeatmapLayout re-reads the row and keeps keys written by another device since load', async () => {
-		find.mockResolvedValue({ version: 1, 'daily-goal': { x: 1 }, 'activity-heatmap': { layout: 'garden', size: 'l' } });
+		find.mockResolvedValue({
+			version: 1,
+			'daily-goal': { x: 1 },
+			'activity-heatmap': { layout: 'garden', size: 'l' }
+		});
 		put.mockResolvedValue(undefined);
 		await saveHeatmapLayout('month');
 		expect(find).toHaveBeenCalledWith('widget-options');

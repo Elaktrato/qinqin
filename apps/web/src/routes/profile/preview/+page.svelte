@@ -10,8 +10,14 @@
 	import { LoadState, resource } from '#lib/ui/index.ts';
 
 	type As = 'friend' | 'group' | 'requester';
-	const AS: Record<As, MessageKey> = { friend: 'profile.preview.friend', group: 'profile.preview.group', requester: 'profile.preview.requester' };
-	const as = $derived<As>(((v) => (v === 'group' || v === 'requester' ? v : 'friend'))(page.url.searchParams.get('as')));
+	const AS: Record<As, MessageKey> = {
+		friend: 'profile.preview.friend',
+		group: 'profile.preview.group',
+		requester: 'profile.preview.requester'
+	};
+	const as = $derived<As>(
+		((v) => (v === 'group' || v === 'requester' ? v : 'friend'))(page.url.searchParams.get('as'))
+	);
 	const who = $derived(t(AS[as]));
 	const view = resource(() => previewProfile(as), { empty: () => false, key: () => as });
 </script>

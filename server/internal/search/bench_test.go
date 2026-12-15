@@ -148,8 +148,8 @@ func benchLanguage(t *testing.T, language string) {
 }
 
 type score struct {
-	found, truth, correct, returned int
-	times                           []time.Duration
+	truth, correct, returned int
+	times                    []time.Duration
 }
 
 func (s *score) add(truth map[int]bool, got []int, d time.Duration) {

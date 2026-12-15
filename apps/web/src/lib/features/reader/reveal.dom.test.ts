@@ -116,7 +116,15 @@ describe('tap tracking through the container', () => {
 
 describe('revealKey', () => {
 	const key = (over: Partial<Parameters<typeof revealKey>[0]> = {}) => ({
-		key: 'r', ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, repeat: false, isComposing: false, defaultPrevented: false, ...over
+		key: 'r',
+		ctrlKey: false,
+		metaKey: false,
+		altKey: false,
+		shiftKey: false,
+		repeat: false,
+		isComposing: false,
+		defaultPrevented: false,
+		...over
 	});
 	it('R toggles in the reader', () => {
 		expect(revealKey(key(), { busy: false })).toBe(true);
@@ -124,7 +132,16 @@ describe('revealKey', () => {
 	});
 	it('does nothing in a field, with modifiers, repeated, composing or handled', () => {
 		expect(revealKey(key(), { busy: true })).toBe(false);
-		for (const over of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { shiftKey: true }, { repeat: true }, { isComposing: true }, { defaultPrevented: true }, { key: 'x' }]) {
+		for (const over of [
+			{ ctrlKey: true },
+			{ metaKey: true },
+			{ altKey: true },
+			{ shiftKey: true },
+			{ repeat: true },
+			{ isComposing: true },
+			{ defaultPrevented: true },
+			{ key: 'x' }
+		]) {
 			expect(revealKey(key(over), { busy: false })).toBe(false);
 		}
 	});

@@ -134,7 +134,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w := &authzWorld{dataDir: dataDir, db: sqlDB, done: make(chan int64, 16), ids: map[string]string{}}
 	srcs := []sources.Source{&fakeSource{id: "stub"}}
 	ts := newTestServer(sqlDB, api.New(sqlDB, dataDir, srcs, api.WithAI(svc), api.WithAuthPolicy(authzPolicy()),
-		api.WithStageDone(w.done), api.WithOCR(newOCR())))
+		api.WithStageDone(w.done), api.WithOCR(newOCR()), waitForJobs(t)))
 	t.Cleanup(ts.Close)
 	w.url = ts.URL
 	lookupImport(t, sqlDB, pack.Manifest{ID: "cedict-authz", Name: "CC-CEDICT test", Version: "1", Type: "dictionary", Language: "zh",
@@ -581,10 +581,10 @@ func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[stri
 // bob's objects as {name} (authzWorld.ids). form sends the body's fields as
 // multipart form fields instead of JSON. want is the answer (0: 404).
 type authzProbe struct {
-	method, path, body string
-	form               map[string]string
-	file               string // with form: "jpeg" or "epub" sends a valid file of that kind (the intake checks it first)
-	want               int
+	path, body string
+	form       map[string]string
+	file       string // with form: "jpeg" or "epub" sends a valid file of that kind (the intake checks it first)
+	want       int
 }
 
 // authzProbes are the requests that name another user's object or workspace,
@@ -678,6 +678,8 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/journal/capabilities":             {{path: "/api/journal/capabilities?workspace={wsB}"}},
 	"POST /api/journal/transcribe":              {{path: "/api/journal/transcribe", body: `{"workspaceId":{wsB},"photoId":"{photo}","engine":"offline"}`}, {path: "/api/journal/transcribe", body: `{"workspaceId":{wsA},"photoId":"{photo}","engine":"offline"}`}},
 	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}, file: "jpeg"}},
+	"GET /api/recognize":                        {{path: "/api/recognize?workspace={wsB}"}},
+	"POST /api/recognize":                       {{path: "/api/recognize", form: map[string]string{"workspace": "{wsB}", "engine": "offline"}, file: "jpeg"}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
 	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},
@@ -794,7 +796,8 @@ var authzProbes = map[string][]authzProbe{
 	// Permissions per group (#319): group admins only, like the members list.
 	"GET /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions"}, {path: "/api/groups/{grpC}/permissions", want: 403}},
 	// #315: a group admin of A gets 404 for B's members, a plain member 403.
-	"GET /api/groups/{id}/overview": {{path: "/api/groups/{grpB}/overview"}, {path: "/api/groups/{grpC}/overview", want: 403}},
+	"GET /api/groups/{id}/overview":  {{path: "/api/groups/{grpB}/overview"}, {path: "/api/groups/{grpC}/overview", want: 403}},
+	"GET /api/groups/{id}/dashboard": {{path: "/api/groups/{grpB}/dashboard"}, {path: "/api/groups/{grpC}/dashboard", want: 403}},
 	"PUT /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`},
 		{path: "/api/groups/{grpC}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`, want: 403}},
 	// Defaults (#314): group admins only, like the permissions; a deck grant

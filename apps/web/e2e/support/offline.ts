@@ -13,13 +13,17 @@ import { startServer, type RunningServer } from './server';
 export async function startOfflineDictionaryServer(workerInfo: WorkerInfo, name: string): Promise<RunningServer> {
 	mkdirSync(workerInfo.project.outputDir, { recursive: true });
 	const seed = mkdtempSync(join(workerInfo.project.outputDir, 'offline-dictionary-packs-'));
-	for (const pack of ['zh-mini', 'ja-mini']) cpSync(join(repoRoot, 'plugins', 'samples', pack), join(seed, pack), { recursive: true });
+	for (const pack of ['zh-mini', 'ja-mini'])
+		cpSync(join(repoRoot, 'plugins', 'samples', pack), join(seed, pack), { recursive: true });
 	return startServer(workerInfo.project.outputDir, name, { seed });
 }
 
 /** Every page of the context opens in the workspace of `language`. */
 export async function useWorkspace(context: BrowserContext, learner: Learner, language: string): Promise<void> {
-	await context.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces[language]);
+	await context.addInitScript(
+		(id) => localStorage.setItem('qinqin.workspace', String(id)),
+		learner.workspaces[language]
+	);
 }
 
 /** Online: the worker takes control after a reload, then the app prepares for offline use (no cards yet). */
@@ -55,7 +59,10 @@ export async function offlineCatalogueReady(learner: Learner): Promise<void> {
 	await expect
 		.poll(
 			async () => {
-				const catalogue = await learner.api.get<{ dictionaries: { state: string }[]; strokes: { state: string }[] }>('/api/offline/dictionaries');
+				const catalogue = await learner.api.get<{
+					dictionaries: { state: string }[];
+					strokes: { state: string }[];
+				}>('/api/offline/dictionaries');
 				const rows = [...catalogue.dictionaries, ...catalogue.strokes];
 				return catalogue.dictionaries.length > 0 && rows.every((r) => r.state === 'ready');
 			},

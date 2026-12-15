@@ -41,7 +41,10 @@ describe('ImportView (#362)', () => {
 		expect(screen.getByRole('button', { name: 'Next' })).toBeTruthy();
 		const libraries = await screen.findByRole('list', { name: 'Free libraries' });
 		const rows = within(libraries).getAllByRole('link');
-		expect(rows.map((r) => r.getAttribute('href'))).toEqual(['/reader/sources?source=graded', '/reader/sources?source=gutenberg']);
+		expect(rows.map((r) => r.getAttribute('href'))).toEqual([
+			'/reader/sources?source=graded',
+			'/reader/sources?source=gutenberg'
+		]);
 	});
 
 	it('without the upload permission the free libraries stay open', async () => {

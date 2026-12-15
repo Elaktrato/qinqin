@@ -36,10 +36,18 @@
 
 <Sheet bind:open label={t('groups.start')} title={t('groups.start')}>
 	<form class="new" onsubmit={submit}>
-		<Field label={t('groups.field.name')} placeholder={t('groups.new.placeholder')} bind:value={name} maxlength={80} {error} />
+		<Field
+			label={t('groups.field.name')}
+			placeholder={t('groups.new.placeholder')}
+			bind:value={name}
+			maxlength={80}
+			{error}
+		/>
 		<Field label={t('groups.field.description')} multiline bind:value={description} maxlength={500} />
 		<p class="quiet">{t('groups.new.next')}</p>
-		<Button type="submit" variant="primary" wide disabled={name.trim() === ''} {busy}>{t('groups.new.submit')}</Button>
+		<Button type="submit" variant="primary" wide disabled={name.trim() === ''} {busy}>
+			{t('groups.new.submit')}
+		</Button>
 	</form>
 </Sheet>
 

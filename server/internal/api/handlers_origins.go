@@ -76,7 +76,7 @@ func (s *dictAPI) handleEntryOrigin(w http.ResponseWriter, r *http.Request) {
 	chars := []string{written}
 	variants, err := store.Variants(ctx, e.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, v := range variants {
@@ -86,7 +86,7 @@ func (s *dictAPI) handleEntryOrigin(w http.ResponseWriter, r *http.Request) {
 	}
 	found, err := origins.Lookup(ctx, s.db, e.Language, chars)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var rec origins.Found
@@ -107,7 +107,7 @@ func (s *dictAPI) handleEntryOrigin(w http.ResponseWriter, r *http.Request) {
 	byForm := map[string][]lexicon.Entry{}
 	if len(forms) > 0 {
 		if byForm, err = store.ByForm(ctx, e.Language, forms); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
@@ -131,7 +131,7 @@ func (s *dictAPI) handleEntryOrigin(w http.ResponseWriter, r *http.Request) {
 func (s *dictAPI) handleListOriginPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := origins.List(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := make([]originPackBody, 0, len(list))

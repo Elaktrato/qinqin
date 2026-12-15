@@ -63,7 +63,12 @@ export interface PracticeInput {
 
 /** practicePayload: the payload a client writes, members in the contract's order. */
 export function practicePayload(input: PracticeInput): PracticePayload {
-	const payload: PracticePayload = { cardId: input.cardId, mode: input.mode, grade: input.grade, session: input.session };
+	const payload: PracticePayload = {
+		cardId: input.cardId,
+		mode: input.mode,
+		grade: input.grade,
+		session: input.session
+	};
 	if (input.meta !== undefined) payload.meta = input.meta;
 	if (input.replaces !== undefined) payload.replaces = input.replaces;
 	return payload;

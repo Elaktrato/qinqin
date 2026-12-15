@@ -44,7 +44,12 @@ function isManifest(raw: unknown): raw is PackageManifest {
 		typeof m.instanceId === 'string' &&
 		Array.isArray(m.files) &&
 		m.files.every(
-			(f) => typeof f === 'object' && f !== null && typeof (f as Record<string, unknown>).name === 'string' && typeof (f as Record<string, unknown>).bytes === 'number' && typeof (f as Record<string, unknown>).sha256 === 'string'
+			(f) =>
+				typeof f === 'object' &&
+				f !== null &&
+				typeof (f as Record<string, unknown>).name === 'string' &&
+				typeof (f as Record<string, unknown>).bytes === 'number' &&
+				typeof (f as Record<string, unknown>).sha256 === 'string'
 		)
 	);
 }
@@ -55,30 +60,41 @@ export async function checkPackage(
 	instanceId: string,
 	knownFormats: readonly number[]
 ): Promise<CheckedPackage> {
-	if ((await sha256Hex(bytes)) !== row.sha256) throw new PackageCheckError('the file is not the one the catalogue lists');
+	if ((await sha256Hex(bytes)) !== row.sha256)
+		throw new PackageCheckError('the file is not the one the catalogue lists');
 	try {
 		const members = readZip(bytes);
 		const manifestMember = members.get('manifest.json');
 		if (!manifestMember) throw new PackageCheckError('no manifest.json');
 		let manifest: unknown;
 		try {
-			manifest = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(await zipMember(bytes, manifestMember)));
+			manifest = JSON.parse(
+				new TextDecoder('utf-8', { fatal: true }).decode(await zipMember(bytes, manifestMember))
+			);
 		} catch {
 			throw new PackageCheckError('manifest.json is not JSON');
 		}
 		if (!isManifest(manifest)) throw new PackageCheckError('manifest.json is not a package manifest');
-		if (manifest.id !== row.id || manifest.revision !== row.revision || manifest.contentHash !== row.contentHash || manifest.instanceId !== instanceId) {
+		if (
+			manifest.id !== row.id ||
+			manifest.revision !== row.revision ||
+			manifest.contentHash !== row.contentHash ||
+			manifest.instanceId !== instanceId
+		) {
 			throw new PackageCheckError('the manifest names another package or server');
 		}
 		const files = new Map<string, Uint8Array>();
 		for (const f of manifest.files) {
 			const member = members.get(f.name);
-			if (!member || f.name === 'manifest.json' || files.has(f.name)) throw new PackageCheckError(`listed file ${f.name} is missing`);
+			if (!member || f.name === 'manifest.json' || files.has(f.name))
+				throw new PackageCheckError(`listed file ${f.name} is missing`);
 			const data = await zipMember(bytes, member);
-			if (data.length !== f.bytes || (await sha256Hex(data)) !== f.sha256) throw new PackageCheckError(`${f.name} does not match the manifest`);
+			if (data.length !== f.bytes || (await sha256Hex(data)) !== f.sha256)
+				throw new PackageCheckError(`${f.name} does not match the manifest`);
 			files.set(f.name, data);
 		}
-		if (!knownFormats.includes(manifest.formatVersion)) throw new PackageCheckError(`format version ${manifest.formatVersion} is not known`);
+		if (!knownFormats.includes(manifest.formatVersion))
+			throw new PackageCheckError(`format version ${manifest.formatVersion} is not known`);
 		return { manifest, files };
 	} catch (err) {
 		if (err instanceof ZipError) throw new PackageCheckError('the zip file cannot be read', { cause: err });

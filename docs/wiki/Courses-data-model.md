@@ -9,13 +9,17 @@ Japanese courses (#223, `plugins/data/zh-course`, `plugins/data/ja-course`). The
 1. **The course pack** (pack type `course`, see [Data pack format](Data-pack-format)) is written by the project
    under CC BY 4.0: sections that follow the levels (≈ HSK 1–4, ≈ N5–N3, plus a start section), units with a stable
    id, a title, themes (the [topic ids](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/topics)),
-   grammar lessons, the hanzi or kanji the unit introduces, a short reading text and an optional listening or speaking
-   focus, and the checkpoint rules (unit test 80 %, section exam 75 % by default). **It lists no words.**
+   grammar lessons, the hanzi or kanji the unit introduces, a short reading text, an optional listening or speaking
+   focus, explanation notes (pages with examples, quick checks and an optional set-up choice), sentences to build,
+   an optional reading notation the unit is for (`for`: pinyin or bopomofo), and the checkpoint rules (unit test 80 %, section exam 75 % by default). **It lists no words.**
 2. **The filled course** is made by the server from what it has installed: the words of each section's level (from
    the course's level pack, such as `hsk-words` or `jlpt-words`; without one, levels are estimated from the frequency
    pack), placed into units by theme first, then by frequency, each unit getting a fair share, and never before the
-   unit that introduces their characters. Each unit gets its lessons: script, word lessons of at most 7 words,
-   grammar, practice, listening or speaking (only with words), reading. A unit with nothing to do (no lesson, no
+   unit that introduces their characters. Each unit gets its lessons: its notes (`note-<id>`, before the script
+   lesson or right after it), script, word lessons of at most 7 words, grammar, sentences to build (`build`),
+   practice, listening or speaking (only with words), reading. Each example's bopomofo is worked out from its pinyin,
+   or from its Taiwan reading (`taiwan`) when it has one; a word's Taiwan reading comes from the course's `taiwan`
+   table or the dictionary's "Taiwan pr." note, and its bopomofo from that. A unit with nothing to do (no lesson, no
    test) is not served, nor a section left empty. Words the rule cannot place are listed and logged. The result
    is kept in memory until a pack changes and is served at `GET /api/courses/{id}`.
 3. **Progress** is study events of type `course` in the event log, like reviews: a lesson started or finished (with

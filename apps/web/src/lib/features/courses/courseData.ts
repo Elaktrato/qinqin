@@ -5,7 +5,14 @@
 // (localStorage `qinqin.course.v1.<user>.<key>`) is only ever read for its own user and is removed at sign-out
 // (context/session.svelte.ts); storage that is full or denied leaves the session's copy only.
 
-import { course as loadCourse, courses as loadCourses, decodeCourse, decodeCourseList, type Course, type CourseInfo } from '#lib/api/courses.ts';
+import {
+	course as loadCourse,
+	courses as loadCourses,
+	decodeCourse,
+	decodeCourseList,
+	type Course,
+	type CourseInfo
+} from '#lib/api/courses.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 
 export const COURSE_COPY_PREFIX = 'qinqin.course.v1.';
@@ -37,7 +44,8 @@ function write(session: Held, name: string, value: unknown): void {
 	}
 }
 
-const byId = (list: readonly CourseInfo[]): CourseInfo[] => [...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+const byId = (list: readonly CourseInfo[]): CourseInfo[] =>
+	[...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
 /** heldCourseList: the installed courses of a language this session (or this user's device) holds, or null. */
 export function heldCourseList(session: Held, language: string): CourseInfo[] | null {
@@ -105,7 +113,10 @@ export async function refreshCourse(session: Held, id: string): Promise<Course |
 /** pickCourse remembers the learner's course of a workspace on this device (Ruling 6). */
 export function pickCourse(session: Held, workspaceId: number, courseId: string): void {
 	const picks = read(session, 'picks');
-	const next = typeof picks === 'object' && picks !== null && !Array.isArray(picks) ? { ...(picks as Record<string, unknown>) } : {};
+	const next =
+		typeof picks === 'object' && picks !== null && !Array.isArray(picks)
+			? { ...(picks as Record<string, unknown>) }
+			: {};
 	next[String(workspaceId)] = courseId;
 	write(session, 'picks', next);
 }
@@ -113,7 +124,10 @@ export function pickCourse(session: Held, workspaceId: number, courseId: string)
 /** chosenCourse: the course of a workspace among the installed ones: the pick on this device, else the first by id. */
 export function chosenCourse(session: Held, workspaceId: number, list: readonly CourseInfo[]): CourseInfo | null {
 	const picks = read(session, 'picks');
-	const picked = typeof picks === 'object' && picks !== null ? (picks as Record<string, unknown>)[String(workspaceId)] : undefined;
+	const picked =
+		typeof picks === 'object' && picks !== null
+			? (picks as Record<string, unknown>)[String(workspaceId)]
+			: undefined;
 	return list.find((c) => c.id === picked) ?? byId(list)[0] ?? null;
 }
 
@@ -131,7 +145,10 @@ function behind(session: Held, key: string, refresh: () => Promise<unknown>): vo
  * without a course for the language or when it cannot be read. Never rejects: Home's widget and the milestones (#225)
  * show nothing rather than an error.
  */
-export async function workspaceCourse(session: Held, workspace: { id: number; language: string }): Promise<Course | null> {
+export async function workspaceCourse(
+	session: Held,
+	workspace: { id: number; language: string }
+): Promise<Course | null> {
 	try {
 		let list = heldCourseList(session, workspace.language);
 		if (list === null) list = await refreshCourseList(session, workspace.language);

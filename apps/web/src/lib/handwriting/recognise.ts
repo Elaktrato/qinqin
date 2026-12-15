@@ -82,7 +82,15 @@ export function buildCandidates(shapes: Readonly<Record<string, string>>, params
  * strokeCost: drawn stroke i (in `ink`) against candidate stroke j (in `xy`) over the point indices `ks`: the mean
  * point distance, forwards or backwards plus the penalty, whichever is cheaper.
  */
-function strokeCost(ink: Float32Array, i: number, xy: Float32Array, j: number, P: number, ks: readonly number[], rev: number): number {
+function strokeCost(
+	ink: Float32Array,
+	i: number,
+	xy: Float32Array,
+	j: number,
+	P: number,
+	ks: readonly number[],
+	rev: number
+): number {
 	const a = i * P * 2;
 	const b = j * P * 2;
 	let fwd = 0;
@@ -201,7 +209,11 @@ class MaxHeap {
 }
 
 /** recognise ranks `candidates` against `ink` (strokes of pad-unit points, in any order): at most params.results. */
-export function recognise(ink: readonly (readonly Pt[])[], candidates: Candidates, params: Params = HANDWRITING): Hit[] {
+export function recognise(
+	ink: readonly (readonly Pt[])[],
+	candidates: Candidates,
+	params: Params = HANDWRITING
+): Hit[] {
 	const P = params.points;
 	const drawn = ink.filter((s) => s.length > 0);
 	if (drawn.length === 0 || candidates.chars.length === 0) return [];

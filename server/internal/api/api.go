@@ -133,7 +133,9 @@ type testHooks struct {
 	routes      []route
 	social      map[string]bool
 	storageDone chan struct{} // receives once per finished storage scan
-	healthDone  chan string   // receives a repair's name when it ends
+	// readNextBudget is how long one read-next request counts; 0: readnext.DefaultBudget.
+	readNextBudget time.Duration
+	healthDone     chan string // receives a repair's name when it ends
 	// healthDial replaces the post-quantum check's connection to the public
 	// address; nil: the network guard's dialer.
 	healthDial func(ctx context.Context, network, addr string) (net.Conn, error)
@@ -314,6 +316,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	if s.sweepCtx != nil {
 		s.goBackground(s.drainSearchIndex)
+		s.adminArea.settleRunningUpdate() // #380: an update still under way at this start
 	}
 	if s.sweepCtx != nil && s.inactivityEvery > 0 {
 		// Maintenance mode (#340) pauses it, like the reminders and the
@@ -352,8 +355,7 @@ func (s *server) handler() http.Handler {
 
 // withRevokeHook lets every credential revocation a request causes also drop
 // the user's passkey ceremonies and confirmations held in memory (#156). It
-// wraps each route's handler (inside the mux, so the request the mux matched
-// keeps its pattern for the metrics).
+// wraps each route's handler.
 func (s *server) withRevokeHook(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		next(w, r.WithContext(auth.WithRevokeHook(r.Context(), s.dropInMemoryProofs)))
@@ -513,7 +515,7 @@ func readBodyErr(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, e
 }
 
 func handleHealthz(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("ok"))
+	_, _ = w.Write([]byte("ok"))
 }
 
 // writeJSON writes v as a JSON response body with the given status.
@@ -521,9 +523,10 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	body, err := json.Marshal(v)
 	if err != nil {
 		// The error body is a constant: writeError itself goes through here.
+		log.Printf("api: encode answer: %v", err)
 		status, body = http.StatusInternalServerError, []byte(`{"error":"internal","message":"Internal server error."}`)
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	w.Write(body)
+	_, _ = w.Write(body)
 }

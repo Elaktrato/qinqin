@@ -21,7 +21,9 @@ describe('paintToolbar', () => {
 	});
 	it('a browser that cannot draw the dimmed copy keeps the plain icon rather than failing', async () => {
 		const setIcon = vi.fn(async () => undefined);
-		await expect(paintToolbar({ setIcon }, false, async () => Promise.reject(new Error('no OffscreenCanvas')))).resolves.toBe(false);
+		await expect(
+			paintToolbar({ setIcon }, false, async () => Promise.reject(new Error('no OffscreenCanvas')))
+		).resolves.toBe(false);
 		expect(setIcon).not.toHaveBeenCalled();
 	});
 });

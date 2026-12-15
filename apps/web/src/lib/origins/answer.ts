@@ -35,7 +35,13 @@ function decodeSource(raw: unknown): OriginSource | null {
 	const r = raw as Record<string, unknown>;
 	if (!text(r.packId) || !text(r.license) || !text(r.section) || !text(r.language)) return null;
 	if (!/^[A-Za-z][A-Za-z ]*$/.test(r.section)) return null;
-	return { packId: r.packId, name: text(r.name) ? r.name : r.packId, language: r.language, license: r.license, section: r.section };
+	return {
+		packId: r.packId,
+		name: text(r.name) ? r.name : r.packId,
+		language: r.language,
+		license: r.license,
+		section: r.section
+	};
 }
 
 /** decodeOriginAnswer returns the answer's origin, or null for none or a malformed one. */
@@ -119,7 +125,8 @@ export function originView(
 		})),
 		text: origin.text,
 		shownFor: origin.char !== entry.written ? origin.char : null,
-		otherLanguage: primary(origin.source.language) !== primary(entry.language) ? primary(origin.source.language) : null,
+		otherLanguage:
+			primary(origin.source.language) !== primary(entry.language) ? primary(origin.source.language) : null,
 		page: originPageUrl(origin.char, origin.source.section),
 		license: origin.source.license
 	};

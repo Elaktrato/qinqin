@@ -129,7 +129,11 @@ export class StudyServer {
 		if (url.pathname === '/api/events') {
 			this.counts.events++;
 			const ws = url.searchParams.get('workspace');
-			return json(ws === null ? this.events : this.events.filter((e) => (e as { workspaceId?: number }).workspaceId === Number(ws)));
+			return json(
+				ws === null
+					? this.events
+					: this.events.filter((e) => (e as { workspaceId?: number }).workspaceId === Number(ws))
+			);
 		}
 		const m = /^\/api\/rows(?:\/(.+))?$/.exec(url.pathname);
 		if (m !== null) {
@@ -166,7 +170,8 @@ export class StudyServer {
 		const stored = this.data.get(id);
 		if (method === 'GET') {
 			this.counts.dataReads++;
-			if (stored === undefined || stored.deletedAt !== null) return json({ error: 'not_found', message: 'x' }, 404);
+			if (stored === undefined || stored.deletedAt !== null)
+				return json({ error: 'not_found', message: 'x' }, 404);
 			return json(this.wire(stored));
 		}
 		this.counts.dataWrites++;
@@ -186,14 +191,27 @@ export class StudyServer {
 			return json(this.wire(row));
 		}
 		if (method === 'DELETE') {
-			if (stored === undefined || stored.deletedAt !== null) return json({ error: 'not_found', message: 'x' }, 404);
-			this.data.set(id, { ...stored, deletedAt: now, updatedAt: now, editedAt: now, version: stored.version + 1 });
+			if (stored === undefined || stored.deletedAt !== null)
+				return json({ error: 'not_found', message: 'x' }, 404);
+			this.data.set(id, {
+				...stored,
+				deletedAt: now,
+				updatedAt: now,
+				editedAt: now,
+				version: stored.version + 1
+			});
 			return new Response(null, { status: 204 });
 		}
 		return json({ error: 'bad_request', message: 'x' }, 400);
 	}
 
-	private roundRows(collections: string[], workspace: number, since: number | null, until: number, tombstones: boolean): { collection: string; row: Obj; at: number }[] {
+	private roundRows(
+		collections: string[],
+		workspace: number,
+		since: number | null,
+		until: number,
+		tombstones: boolean
+	): { collection: string; row: Obj; at: number }[] {
 		const out: { collection: string; row: Obj; at: number }[] = [];
 		const inWindow = (stamp: string, deleted: boolean) => {
 			const at = Date.parse(stamp);
@@ -244,7 +262,13 @@ export class StudyServer {
 			};
 		}
 		const collections = state.collections as string[];
-		const all = this.roundRows(collections, state.workspace as number, state.since as number | null, state.until as number, state.tombstones as boolean);
+		const all = this.roundRows(
+			collections,
+			state.workspace as number,
+			state.since as number | null,
+			state.until as number,
+			state.tombstones as boolean
+		);
 		const offset = state.offset as number;
 		const slice = all.slice(offset, offset + this.pageSize);
 		const more = offset + this.pageSize < all.length;
@@ -252,14 +276,17 @@ export class StudyServer {
 			format: 2,
 			instanceId: ULID,
 			until: new Date(state.until as number).toISOString().replace('.000Z', 'Z'),
-			scope: state.first === true ? { workspaces: [{ id: state.workspace, language: 'zh' }], languages: ['zh'], catalogue: '"k"' } : null,
+			scope:
+				state.first === true
+					? { workspaces: [{ id: state.workspace, language: 'zh' }], languages: ['zh'], catalogue: '"k"' }
+					: null,
 			restarted: [],
-			collections: Object.fromEntries(collections.map((c) => [c, slice.filter((r) => r.collection === c).map((r) => r.row)])),
+			collections: Object.fromEntries(
+				collections.map((c) => [c, slice.filter((r) => r.collection === c).map((r) => r.row)])
+			),
 			more,
 			next: more ? `p2.${encode({ ...state, offset: offset + this.pageSize, first: false })}` : null,
-			cursor: more
-				? null
-				: `c2.${encode({ time: (state.until as number) - 30_000 })}`
+			cursor: more ? null : `c2.${encode({ time: (state.until as number) - 30_000 })}`
 		};
 		return json(body);
 	}
@@ -274,7 +301,10 @@ export class StudyServer {
 		// while the stored row is still that version (null: none stored). The 400s of a malformed check are not modelled.
 		const checks = new Map<string, number | null>();
 		for (const check of (body.baseVersions as Obj[] | undefined) ?? []) {
-			checks.set(`${check.collection as string}:${check.workspaceId as number}:${check.id as string}`, check.version as number | null);
+			checks.set(
+				`${check.collection as string}:${check.workspaceId as number}:${check.id as string}`,
+				check.version as number | null
+			);
 		}
 		for (const collection of STUDY_COLLECTIONS) {
 			for (const raw of (body[collection] as Obj[] | undefined) ?? []) {
@@ -340,6 +370,13 @@ export class StudyServer {
 			});
 			accepted++;
 		}
-		return json({ eventsAccepted: 0, eventDuplicates: 0, dataAccepted: accepted, dataSkipped: skipped, dataRefused: 0, skipped: skippedRows });
+		return json({
+			eventsAccepted: 0,
+			eventDuplicates: 0,
+			dataAccepted: accepted,
+			dataSkipped: skipped,
+			dataRefused: 0,
+			skipped: skippedRows
+		});
 	}
 }

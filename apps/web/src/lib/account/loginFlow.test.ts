@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { firstMethod, hasSession, otherMethods, parseMfaChallenge, stepFor } from './loginFlow';
 
-const body = { status: 'mfa_required', challenge: 'chal_example', methods: ['totp', 'recovery'], emailHint: null, expiresAt: '2026-11-15T12:10:00Z' };
+const body = {
+	status: 'mfa_required',
+	challenge: 'chal_example',
+	methods: ['totp', 'recovery'],
+	emailHint: null,
+	expiresAt: '2026-11-15T12:10:00Z'
+};
 
 describe('loginFlow', () => {
 	it('maps the status words', () => {
@@ -12,7 +18,12 @@ describe('loginFlow', () => {
 	it('reads an mfa_required body and nothing else as a challenge', () => {
 		expect(stepFor('mfa_required', body)).toEqual({
 			kind: 'mfa',
-			mfa: { challenge: 'chal_example', methods: ['totp', 'recovery'], emailHint: null, expiresAt: '2026-11-15T12:10:00Z' }
+			mfa: {
+				challenge: 'chal_example',
+				methods: ['totp', 'recovery'],
+				emailHint: null,
+				expiresAt: '2026-11-15T12:10:00Z'
+			}
 		});
 		expect(stepFor('mfa_required')).toEqual({ kind: 'credentials' });
 		expect(stepFor('mfa_required', { ...body, challenge: '' })).toEqual({ kind: 'credentials' });

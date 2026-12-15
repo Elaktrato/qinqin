@@ -27,10 +27,7 @@
 			{ id: 'shared', label: t('nav.community.shared') }
 		].filter((x): x is { id: TabId; label: string } => x !== null)
 	);
-	let selected = $state<string>('activity');
-	$effect(() => {
-		selected = tabs.some((x) => x.id === tab) ? tab : 'activity';
-	});
+	let selected = $derived<string>(tabs.some((x) => x.id === tab) ? tab : 'activity');
 
 	function select(id: string): void {
 		void goto(`/community?tab=${id}${location.hash}`, { replace: true, reset: false });

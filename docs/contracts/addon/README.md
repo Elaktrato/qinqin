@@ -16,7 +16,8 @@ The token is checked with `GET /api/workspaces` (`GET /api/auth/me` stays sessio
 
 The add-on calls only the routes in `routes.json`; its transport refuses any other `/api/` path before sending,
 and any URL that is not an `/api/` path of the configured server. Every route there takes an access token with the
-listed scope (the Go test fails otherwise). No route's token rule was changed for the add-on.
+listed scope (the Go test fails otherwise). One route's token rule was opened for the add-on:
+`GET /api/entries/{id}/pitch` takes a read token (#504), so the lookup popup draws the pitch-accent lines.
 
 ## What leaves the page
 
@@ -113,7 +114,9 @@ over `runtime.sendMessage`, which no web page can call:
   message to every tab when the settings or the `enabled` switch change. A message without `enabled` (a background
   older than #372) reads as on; an `enabled` that is not a boolean makes the message invalid.
 
-A key is `^[0-9a-f]{32}$`; any other message is not the background's and gets no answer. Chromium also marks the
+A key is `^[0-9a-f]{32}$`; any other message is not the background's and gets no answer. `parseWorkerMessage` and
+`parsePageSettingsMessage` (`addon/workerProtocol.ts`) decode these messages; the add-on builds the ones it sends with
+`workerMessage` from the same file. Chromium also marks the
 web-accessible resources `use_dynamic_url`, so a page cannot load `frame.html` by the add-on's published id at all
 (the content script's own frame still loads). Firefox has no such option (its origin is per installation); the key
 check above is the guard there, and it holds alone in Chromium too.

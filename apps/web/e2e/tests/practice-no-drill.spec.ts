@@ -11,7 +11,9 @@ import { startServer, type RunningServer } from '../support/server';
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `no-drill-w${workerInfo.workerIndex}`, { seed: fixtureNoDrill });
+			const server = await startServer(workerInfo.project.outputDir, `no-drill-w${workerInfo.workerIndex}`, {
+				seed: fixtureNoDrill
+			});
 			await use(server);
 			await server.stop();
 		},
@@ -21,7 +23,10 @@ const test = base.extend<object, { server: RunningServer }>({
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('without a drill for the language, /practice answers and Practice stays out of the navigation', async ({ page, learner }) => {
+test('without a drill for the language, /practice answers and Practice stays out of the navigation', async ({
+	page,
+	learner
+}) => {
 	expect(learner.workspaces.ko, 'a Korean workspace from the seeded pack').toBeDefined();
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ko);
 	await page.goto('/practice');

@@ -11,7 +11,13 @@ import { apiErrorBody } from '#lib/api/client.ts';
 import { listLinkedAccounts, startProviderConfirm, type LinkedAccounts } from '#lib/api/oidc.ts';
 import { flowStorage, goToProvider } from '#lib/account/oidcFlow.ts';
 import { browserPasskeys } from '#lib/account/passkeyFlow.ts';
-import { ADMIN_ROUTE, adminReauthBody, passkeyConfirmer, reauthOffer, type ReauthPerson } from '#lib/account/reauthOffer.ts';
+import {
+	ADMIN_ROUTE,
+	adminReauthBody,
+	passkeyConfirmer,
+	reauthOffer,
+	type ReauthPerson
+} from '#lib/account/reauthOffer.ts';
 import { t } from '#lib/i18n/index.ts';
 import { isShell } from '#lib/native/shell.ts';
 import type { ReauthOffer, ReauthProof } from '#lib/ui/reauth.ts';
@@ -22,7 +28,11 @@ import { takeAdminConfirmation } from './providerReturn';
 export function adminPerson(linked: LinkedAccounts | null, mfa: ReauthPerson['mfa']): ReauthPerson {
 	if (!linked) return { hasPassword: true, mfa, linked: [] };
 	const on = new Set(linked.providers.map((p) => p.slug));
-	return { hasPassword: linked.hasPassword, mfa, linked: linked.links.filter((l) => on.has(l.slug)).map((l) => ({ slug: l.slug, name: l.name })) };
+	return {
+		hasPassword: linked.hasPassword,
+		mfa,
+		linked: linked.links.filter((l) => on.has(l.slug)).map((l) => ({ slug: l.slug, name: l.name }))
+	};
 }
 
 const REAUTH_CODES: Record<string, 'password' | 'code' | null> = {
@@ -37,7 +47,8 @@ const REAUTH_CODES: Record<string, 'password' | 'code' | null> = {
 /** A refused confirmation: its sentence (never the server's words) and the field to fix; else not one. */
 export function confirmRefusal(err: unknown): { reauth: boolean; text: string; focus: 'password' | 'code' | null } {
 	const code = apiErrorBody(err)?.error;
-	if (code && Object.hasOwn(REAUTH_CODES, code)) return { reauth: true, text: reauthError(code), focus: REAUTH_CODES[code] };
+	if (code && Object.hasOwn(REAUTH_CODES, code))
+		return { reauth: true, text: reauthError(code), focus: REAUTH_CODES[code] };
 	return { reauth: false, text: '', focus: null };
 }
 
@@ -134,7 +145,12 @@ export class AdminConfirm {
 			return true;
 		} catch (err) {
 			const refused = confirmRefusal(err);
-			this.error = err instanceof ActionFailed ? err.sentence : refused.reauth ? refused.text : errorText(err, action.failed);
+			this.error =
+				err instanceof ActionFailed
+					? err.sentence
+					: refused.reauth
+						? refused.text
+						: errorText(err, action.failed);
 			if (proof?.kind === 'provider') this.providerConfirmed = null; // spent by the attempt
 			if (refused.focus) void this.sheet?.focusField(refused.focus);
 			return false;
@@ -149,10 +165,14 @@ export class AdminConfirm {
 		if (!action) return;
 		const name = this.person.linked.find((l) => l.slug === slug)?.name ?? slug;
 		try {
-			await goToProvider(() => startProviderConfirm(slug), { kind: 'confirm', then: 'admin', back: this.#here(), action: action.id, provider: name }, {
-				storage: flowStorage(),
-				assign: (url) => location.assign(url)
-			});
+			await goToProvider(
+				() => startProviderConfirm(slug),
+				{ kind: 'confirm', then: 'admin', back: this.#here(), action: action.id, provider: name },
+				{
+					storage: flowStorage(),
+					assign: (url) => location.assign(url)
+				}
+			);
 		} catch (err) {
 			this.error = errorText(err, t('account.linked.failed'));
 		}

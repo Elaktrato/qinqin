@@ -13,13 +13,30 @@ function place(stored: unknown = null, opts: { user?: number | null; offline?: b
 		if (options?.method === 'PUT') {
 			state.stored = options.body;
 			state.puts.push(options.body);
-			return { key: 'home-prompts', workspaceId: null, data: options.body, version: 1, updatedAt: '2026-12-08T00:00:00Z', deletedAt: null };
+			return {
+				key: 'home-prompts',
+				workspaceId: null,
+				data: options.body,
+				version: 1,
+				updatedAt: '2026-12-08T00:00:00Z',
+				deletedAt: null
+			};
 		}
 		state.reads++;
 		expect(path).toBe('/api/rows?prefix=home-prompts');
 		return state.stored === null
 			? []
-			: [{ key: 'home-prompts', userId: 1, workspaceId: null, data: state.stored, version: 1, updatedAt: '2026-12-08T00:00:00Z', deletedAt: null }];
+			: [
+					{
+						key: 'home-prompts',
+						userId: 1,
+						workspaceId: null,
+						data: state.stored,
+						version: 1,
+						updatedAt: '2026-12-08T00:00:00Z',
+						deletedAt: null
+					}
+				];
 	}) as unknown as Api;
 	let now = NOW;
 	const local = memoryStorage();
@@ -46,7 +63,11 @@ describe('homePromptsStore', () => {
 		const { p, state, local } = place({ version: 1, levelCheck: { ja: '2026-12-01T00:00:00Z' }, other: 1 });
 		await loadHomePrompts(p);
 		await dismissHomePrompt(p, { levelCheck: { zh: '2026-12-08T10:00:00.000Z' } });
-		expect(state.stored).toEqual({ version: 1, other: 1, levelCheck: { ja: '2026-12-01T00:00:00Z', zh: '2026-12-08T10:00:00.000Z' } });
+		expect(state.stored).toEqual({
+			version: 1,
+			other: 1,
+			levelCheck: { ja: '2026-12-01T00:00:00Z', zh: '2026-12-08T10:00:00.000Z' }
+		});
 		expect(JSON.parse(local.getItem(mirrorKey(1)) ?? 'null').levelCheck.zh).toBe('2026-12-08T10:00:00.000Z');
 		expect((await loadHomePrompts(p)).levelCheck.zh).toBe('2026-12-08T10:00:00.000Z');
 	});
@@ -58,7 +79,9 @@ describe('homePromptsStore', () => {
 		state.offline = false;
 		p.tick(61_000);
 		expect((await loadHomePrompts(p)).milestonesHiddenAt).toBe('2026-12-08T10:00:00.000Z');
-		await vi.waitFor(() => expect(state.stored).toEqual({ version: 1, milestonesHiddenAt: '2026-12-08T10:00:00.000Z' }));
+		await vi.waitFor(() =>
+			expect(state.stored).toEqual({ version: 1, milestonesHiddenAt: '2026-12-08T10:00:00.000Z' })
+		);
 	});
 
 	it('the mirror is per user, and no user is never dismissed', async () => {

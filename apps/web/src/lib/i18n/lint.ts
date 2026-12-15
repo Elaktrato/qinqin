@@ -392,8 +392,9 @@ export function langFindings(src: string): Finding[] {
 const INTL = /Intl\.(?:\w*Format|PluralRules)\(|toLocale\w*String\(/g;
 
 function blankComments(code: string): string {
-	return code.replace(/\/\*[\s\S]*?\*\/|(^|[^:'"`\\])\/\/[^\n]*/g, (m, pre: string | undefined) =>
-		(pre ?? '') + blank(m.slice((pre ?? '').length))
+	return code.replace(
+		/\/\*[\s\S]*?\*\/|(^|[^:'"`\\])\/\/[^\n]*/g,
+		(m, pre: string | undefined) => (pre ?? '') + blank(m.slice((pre ?? '').length))
 	);
 }
 

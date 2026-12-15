@@ -135,7 +135,11 @@ function decodeOne(c: Challenge): Challenge {
 /** decodeChallenges reads GET /api/challenges leniently: a missing list is empty. */
 export function decodeChallenges(raw: unknown): ChallengesView {
 	const o = (raw ?? {}) as Partial<ChallengesView>;
-	return { groups: arr<ChallengeGroup>(o.groups), challenges: arr<Challenge>(o.challenges).map(decodeOne), kinds: arr<KindSpec>(o.kinds) };
+	return {
+		groups: arr<ChallengeGroup>(o.groups),
+		challenges: arr<Challenge>(o.challenges).map(decodeOne),
+		kinds: arr<KindSpec>(o.kinds)
+	};
 }
 
 /** decodeChallenge reads GET /api/challenges/{id}; null without a challenge. */
@@ -164,7 +168,10 @@ export async function createChallenge(groupId: number, c: NewChallenge): Promise
 }
 
 export async function setMembersCreate(groupId: number, membersCreate: boolean): Promise<boolean> {
-	const out = await api<{ membersCreate: boolean }>(`/api/groups/${groupId}/challenge-settings`, { method: 'PUT', body: { membersCreate } });
+	const out = await api<{ membersCreate: boolean }>(`/api/groups/${groupId}/challenge-settings`, {
+		method: 'PUT',
+		body: { membersCreate }
+	});
 	return out.membersCreate;
 }
 

@@ -3,6 +3,7 @@
 // list of those words for their glosses. A function word (`function`, #348) never gets a reading. Offsets are code
 // points, as the segmenter counts them. Pure.
 
+import type { Course } from '#lib/api/courses.ts';
 import type { SegmentMatch } from '#lib/api/types.ts';
 
 export interface ReadingPart {
@@ -13,7 +14,11 @@ export interface ReadingPart {
 	reading: { type: string; value: string } | null;
 }
 
-export function readingParts(text: string, matches: readonly SegmentMatch[], reached: ReadonlySet<number>): ReadingPart[] {
+export function readingParts(
+	text: string,
+	matches: readonly SegmentMatch[],
+	reached: ReadonlySet<number>
+): ReadingPart[] {
 	const chars = [...text];
 	const out: ReadingPart[] = [];
 	let at = 0;
@@ -26,7 +31,9 @@ export function readingParts(text: string, matches: readonly SegmentMatch[], rea
 		plain(match.start);
 		// A function word (a particle, the copula) is never unreached (docs/contracts/segment/).
 		const reading =
-			!match.function && !reached.has(entry.id) && match.reading ? { type: match.reading.type, value: match.reading.value } : null;
+			!match.function && !reached.has(entry.id) && match.reading
+				? { type: match.reading.type, value: match.reading.value }
+				: null;
 		out.push({ text: chars.slice(match.start, match.end).join(''), entryId: entry.id, reading });
 		at = match.end;
 	}
@@ -35,7 +42,9 @@ export function readingParts(text: string, matches: readonly SegmentMatch[], rea
 }
 
 /** unreachedEntries: the words shown with a reading, each entry once, in text order. */
-export function unreachedEntries(parts: readonly ReadingPart[]): { entryId: number; text: string; reading: { type: string; value: string } }[] {
+export function unreachedEntries(
+	parts: readonly ReadingPart[]
+): { entryId: number; text: string; reading: { type: string; value: string } }[] {
 	const seen = new Set<number>();
 	const out: { entryId: number; text: string; reading: { type: string; value: string } }[] = [];
 	for (const p of parts) {
@@ -44,4 +53,18 @@ export function unreachedEntries(parts: readonly ReadingPart[]): { entryId: numb
 		out.push({ entryId: p.entryId, text: p.text, reading: p.reading });
 	}
 	return out;
+}
+
+/** reachedEntries: the entries the learner has reached: the course words met in a lesson, and those marked known. */
+export function reachedEntries(
+	course: Course | null | undefined,
+	met: Iterable<string> | undefined,
+	known: readonly number[] | undefined
+): Set<number> {
+	if (!course || !met) return new Set<number>();
+	const keys = new Set(met);
+	const ids = new Set(known ?? []);
+	for (const s of course.sections)
+		for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
+	return ids;
 }

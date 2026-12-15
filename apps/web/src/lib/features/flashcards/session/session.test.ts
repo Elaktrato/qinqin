@@ -69,7 +69,15 @@ describe('loadConfig', () => {
 	});
 
 	it('keeps grammar review on only when it is true (#181)', () => {
-		const base = { mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'] };
+		const base = {
+			mode: 'decks',
+			schemeId: null,
+			levelName: null,
+			deckIds: ['general'],
+			newLimit: 20,
+			reviewLimit: 100,
+			cardTypes: ['vocab']
+		};
 		sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify({ ...base, grammar: true }));
 		expect(loadConfig().grammar).toBe(true);
 		sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify({ ...base, grammar: 'yes' }));
@@ -77,7 +85,15 @@ describe('loadConfig', () => {
 	});
 
 	it('keeps the cards a session is limited to only as a list of card ids (#227)', () => {
-		const base = { mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'] };
+		const base = {
+			mode: 'decks',
+			schemeId: null,
+			levelName: null,
+			deckIds: ['general'],
+			newLimit: 20,
+			reviewLimit: 100,
+			cardTypes: ['vocab']
+		};
 		sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify({ ...base, cardIds: ['c-vocab-1', 'c-tone-2'] }));
 		expect(loadConfig().cardIds).toEqual(['c-vocab-1', 'c-tone-2']);
 		sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify({ ...base, cardIds: 'c-vocab-1' }));
@@ -87,10 +103,24 @@ describe('loadConfig', () => {
 	});
 
 	it('keeps the page a session was started from only when it is a path of this app (review)', () => {
-		const base = { mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab'] };
+		const base = {
+			mode: 'decks',
+			schemeId: null,
+			levelName: null,
+			deckIds: ['general'],
+			newLimit: 20,
+			reviewLimit: 100,
+			cardTypes: ['vocab']
+		};
 		sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify({ ...base, from: '/flashcards?x=1' }));
 		expect(loadConfig().from).toBe('/flashcards?x=1');
-		for (const from of ['/\t/evil.example', '/\n/evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)']) {
+		for (const from of [
+			'/\t/evil.example',
+			'/\n/evil.example',
+			'//evil.example',
+			'/\\evil.example',
+			'javascript:alert(1)'
+		]) {
 			sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify({ ...base, from }));
 			expect(loadConfig().from, from).toBeUndefined();
 		}
@@ -109,10 +139,7 @@ describe('loadConfig', () => {
 	});
 
 	it('returns defaults when the stored config is invalid', () => {
-		sessionStorage.setItem(
-			SESSION_CONFIG_KEY,
-			JSON.stringify(config({ deckIds: [], newLimit: 0 }))
-		);
+		sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify(config({ deckIds: [], newLimit: 0 })));
 		expect(loadConfig()).toEqual(DEFAULT_CONFIG);
 	});
 
@@ -212,44 +239,24 @@ describe('validateConfig', () => {
 	});
 
 	it('accepts a levels config without decks', () => {
-		expect(
-			validateConfig(
-				config({ mode: 'levels', schemeId: 1, levelName: 'N5', deckIds: [] })
-			)
-		).toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 1, levelName: 'N5', deckIds: [] }))).toEqual([]);
 	});
 
 	it('requires a scheme and a level in levels mode', () => {
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: null, levelName: 'N5' }))
-		).not.toEqual([]);
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: 0, levelName: 'N5' }))
-		).not.toEqual([]);
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: 1.5, levelName: 'N5' }))
-		).not.toEqual([]);
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: 1, levelName: null }))
-		).not.toEqual([]);
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: 1, levelName: '' }))
-		).not.toEqual([]);
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: 1, levelName: '  ' }))
-		).not.toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: null, levelName: 'N5' }))).not.toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 0, levelName: 'N5' }))).not.toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 1.5, levelName: 'N5' }))).not.toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 1, levelName: null }))).not.toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 1, levelName: '' }))).not.toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 1, levelName: '  ' }))).not.toEqual([]);
 	});
 
 	it('rejects an unknown mode', () => {
-		expect(
-			validateConfig(config({ mode: 'quiz' as StudySessionConfig['mode'] }))
-		).not.toEqual([]);
+		expect(validateConfig(config({ mode: 'quiz' as StudySessionConfig['mode'] }))).not.toEqual([]);
 	});
 
 	it('does not require decks in levels mode', () => {
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: 3, levelName: 'A1', deckIds: [] }))
-		).toEqual([]);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 3, levelName: 'A1', deckIds: [] }))).toEqual([]);
 	});
 
 	it('rejects non-positive limits', () => {
@@ -299,12 +306,10 @@ describe('validateConfig', () => {
 		expect(validateConfig(config({ newLimit: 0 })).join(' ')).toMatch(/new/i);
 		expect(validateConfig(config({ reviewLimit: 0 })).join(' ')).toMatch(/review/i);
 		expect(validateConfig(config({ cardTypes: [] })).join(' ')).toMatch(/card type/i);
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: null, levelName: 'N5' })).join(' ')
-		).toMatch(/scheme/i);
-		expect(
-			validateConfig(config({ mode: 'levels', schemeId: 1, levelName: null })).join(' ')
-		).toMatch(/level/i);
+		expect(validateConfig(config({ mode: 'levels', schemeId: null, levelName: 'N5' })).join(' ')).toMatch(
+			/scheme/i
+		);
+		expect(validateConfig(config({ mode: 'levels', schemeId: 1, levelName: null })).join(' ')).toMatch(/level/i);
 	});
 });
 
@@ -335,7 +340,7 @@ describe('newOrder in the setup (#75)', () => {
 		}
 	});
 
-	it("an old setup without the field still loads, as random", () => {
+	it('an old setup without the field still loads, as random', () => {
 		sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify(config()));
 		expect(loadConfig()).toEqual(config());
 		expect(sessionNewOrder(loadConfig())).toBe('random');
@@ -348,7 +353,7 @@ describe('newOrder in the setup (#75)', () => {
 		expect(loadConfig().seed).toBeUndefined();
 	});
 
-	it("a malformed order loads as random and keeps the setup", () => {
+	it('a malformed order loads as random and keeps the setup', () => {
 		for (const newOrder of [{ by: 'level' }, 'frequency', 7]) {
 			sessionStorage.setItem(SESSION_CONFIG_KEY, JSON.stringify({ ...config({ newLimit: 7 }), newOrder }));
 			const loaded = loadConfig();

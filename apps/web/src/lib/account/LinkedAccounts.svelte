@@ -23,6 +23,8 @@
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from './passwordRules';
 	import PasswordRules from './PasswordRules.svelte';
 	import { getAuthOptions } from '#lib/api/account.ts';
+	import OwnCodeField from './OwnCodeField.svelte';
+	import { ownCodeKind } from './ownCode';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	const app = useApp();
 
@@ -53,6 +55,8 @@
 	const rows = $derived(data ? linkedRows(data, new Date()) : []);
 	const hasPassword = $derived(data?.hasPassword ?? true);
 	const askCode = $derived(needsSecondStep(app.auth.user?.mfa));
+	// An account that signs in with an emailed code confirms with one mailed for the change (#424).
+	const emailCode = $derived(!askCode && ownCodeKind(app.auth.user) === 'email');
 	const linked = $derived(data?.links.filter((l) => data?.providers.some((p) => p.slug === l.slug)) ?? []);
 	// The first password follows the instance's password policy (#316).
 	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
@@ -95,11 +99,24 @@
 				notice = t('account.linked.linkedNotice', { provider: r.link.name });
 				return;
 			}
-			if (r.status === 'confirmed' && 'confirmation' in r && out.pending?.kind === 'confirm' && out.pending.then === 'admin') {
+			if (
+				r.status === 'confirmed' &&
+				'confirmation' in r &&
+				out.pending?.kind === 'confirm' &&
+				out.pending.then === 'admin'
+			) {
 				// An admin action (#367): its page reopens the confirm sheet with this confirmation.
 				const p = out.pending;
 				const back = safeAdminBack(p.back);
-				if (back && keepAdminConfirmation(flowStorage(), { back, action: p.action, provider: p.provider, confirmation: r.confirmation })) {
+				if (
+					back &&
+					keepAdminConfirmation(flowStorage(), {
+						back,
+						action: p.action,
+						provider: p.provider,
+						confirmation: r.confirmation
+					})
+				) {
 					await goto(back, { replace: true });
 				}
 				return;
@@ -109,7 +126,12 @@
 				const p = out.pending;
 				if (p.then === 'password') action = { kind: 'password' };
 				else if (p.then === 'link') action = { kind: 'link', slug: p.slug, name: nameOf(p.slug) };
-				else if (p.then === 'unlink') action = { kind: 'unlink', id: p.linkId, name: data?.links.find((l) => l.id === p.linkId)?.name ?? '' };
+				else if (p.then === 'unlink')
+					action = {
+						kind: 'unlink',
+						id: p.linkId,
+						name: data?.links.find((l) => l.id === p.linkId)?.name ?? ''
+					};
 				notice = t('account.linked.confirmedNotice');
 			}
 		});
@@ -140,7 +162,7 @@
 	}
 
 	function proof(passkeyConfirmation?: string): ProviderProof {
-		const c = askCode && code.trim() ? { code: code.trim() } : {};
+		const c = (askCode || emailCode) && code.trim() ? { code: code.trim() } : {};
 		if (passkeyConfirmation) return { passkeyConfirmation };
 		if (confirmation) return { providerConfirmation: confirmation, ...c };
 		return { password, ...c };
@@ -208,16 +230,21 @@
 											variant="plain"
 											tone="danger"
 											disabled={busy || !data || !canUnlink(data)}
-											onclick={() => row.link && open({ kind: 'unlink', id: row.link.id, name: row.name })}
-											aria-label={t('account.linked.unlinkOf', { provider: row.name })}>{t('account.linked.unlink')}</Button
+											onclick={() =>
+												row.link && open({ kind: 'unlink', id: row.link.id, name: row.name })}
+											aria-label={t('account.linked.unlinkOf', { provider: row.name })}
 										>
+											{t('account.linked.unlink')}
+										</Button>
 									{:else if row.canLink && data?.available}
 										<Button
 											variant="plain"
 											disabled={busy}
 											onclick={() => open({ kind: 'link', slug: row.slug, name: row.name })}
-											aria-label={t('account.linked.linkOf', { provider: row.name })}>{t('account.linked.link')}</Button
+											aria-label={t('account.linked.linkOf', { provider: row.name })}
 										>
+											{t('account.linked.link')}
+										</Button>
 									{/if}
 								{/if}
 							{/snippet}
@@ -248,8 +275,19 @@
 							bind:value={next}
 							required
 						/>
-						<PasswordRules id="linked-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
-						<Field label={t('settings.account.password.repeat')} type="password" autocomplete="new-password" bind:value={again} required />
+						<PasswordRules
+							id="linked-password-rules"
+							password={next}
+							username={app.auth.user?.username ?? ''}
+							{policy}
+						/>
+						<Field
+							label={t('settings.account.password.repeat')}
+							type="password"
+							autocomplete="new-password"
+							bind:value={again}
+							required
+						/>
 						{#if nextProblem}<p class="error">{nextProblem}</p>{/if}
 						{#if againProblem}<p class="error">{againProblem}</p>{/if}
 					{/if}
@@ -257,19 +295,40 @@
 					{#if confirmation}
 						<p class="hint" role="status">{t('account.linked.confirmedReady')}</p>
 						{#if askCode}
-							<Field label={t('account.mfa.codeOrRecovery')} name="code" autocomplete="one-time-code" bind:value={code} />
+							<Field
+								label={t('account.mfa.codeOrRecovery')}
+								name="code"
+								autocomplete="one-time-code"
+								bind:value={code}
+							/>
+						{:else if emailCode}
+							<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 						{/if}
 					{:else if hasPassword}
-						<Field label={t('account.field.yourPassword')} type="password" autocomplete="current-password" bind:value={password} />
+						<Field
+							label={t('account.field.yourPassword')}
+							type="password"
+							autocomplete="current-password"
+							bind:value={password}
+						/>
 						{#if askCode}
-							<Field label={t('account.mfa.codeOrRecovery')} name="code" autocomplete="one-time-code" bind:value={code} />
+							<Field
+								label={t('account.mfa.codeOrRecovery')}
+								name="code"
+								autocomplete="one-time-code"
+								bind:value={code}
+							/>
+						{:else if emailCode}
+							<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 						{/if}
 						<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(new SubmitEvent('submit'), c)} />
 					{:else}
 						<p class="hint">{t('account.linked.confirmIntro')}</p>
 						<div class="actions">
 							{#each linked as l (l.id)}
-								<Button disabled={busy} onclick={() => confirmWith(l.slug)}>{t('account.linked.confirmWith', { provider: l.name })}</Button>
+								<Button disabled={busy} onclick={() => confirmWith(l.slug)}>
+									{t('account.linked.confirmWith', { provider: l.name })}
+								</Button>
 							{/each}
 						</div>
 						<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(new SubmitEvent('submit'), c)} />
@@ -278,7 +337,13 @@
 					{#if error}<p class="error" role="alert">{error}</p>{/if}
 					<div class="actions">
 						{#if confirmation || hasPassword}
-							<Button type="submit" variant="primary" tone={action.kind === 'unlink' ? 'danger' : 'default'} {busy} disabled={busy}>
+							<Button
+								type="submit"
+								variant="primary"
+								tone={action.kind === 'unlink' ? 'danger' : 'default'}
+								{busy}
+								disabled={busy}
+							>
 								{action.kind === 'link'
 									? t('account.linked.linkSubmit', { provider: action.name })
 									: action.kind === 'unlink'
@@ -286,7 +351,9 @@
 										: t('account.linked.setPasswordSubmit')}
 							</Button>
 						{/if}
-						<Button variant="plain" tone="muted" onclick={() => open({ kind: 'none' })} disabled={busy}>{t('common.action.cancel')}</Button>
+						<Button variant="plain" tone="muted" onclick={() => open({ kind: 'none' })} disabled={busy}>
+							{t('common.action.cancel')}
+						</Button>
 					</div>
 				</form>
 			{/if}

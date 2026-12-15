@@ -23,7 +23,7 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
   Passkeys and sign-in services (OpenID Connect) need it too, and Server admin → Health check warns when the address a
   request arrived at differs from it ([Health checks](Admin-health)).
 - **Redirect HTTP to HTTPS at the proxy** and use a certificate chain phones trust (the [Android app](Android) uses the
-  system trust store only).
+  system trust store and certificates the person installed on the phone).
 
 ## The reverse proxy
 
@@ -208,13 +208,16 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   directory, the database and `backups/` at start ([Files on disk](Admin-secrets#files-on-disk)). Keep the data volume
   and any bind-mounted backup directory unreadable to other host users.
 - **The speech engine** (the natural voice, [record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md))
-  runs as a separate process, never inside the server: the native code (ONNX Runtime, the model parser) cannot touch
-  the server's memory or its database. The server starts it only when a learner asks for a clip, with an empty
-  environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
+  runs its native code (ONNX Runtime, the model parser) as a separate process, never inside the server. It runs as
+  the server's user, so an exploit in it could reach what the server holds, the data directory and `QINQIN_SECRET`
+  included; a separate user for it is planned (#574). The server starts it only when a learner asks for a clip, with
+  an empty environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
   files. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server
   kills every engine process when it stops. The text to speak never appears in a log, URL or error, and the clip cache
   holds no text and no account. Build with `--build-arg WITH_SPEECH=0` to leave the engine and its libraries out.
+- **Text recognition** (Tesseract) is the other native helper: a separate process under the server's user too, so the
+  same reach and the same plan (#574) apply. It reads only a JPEG the server has decoded and encoded again itself.
 - **Resource caps** (`mem_limit`, `cpus` in the compose file) are commented out on purpose; set them once you know
   your instance's needs, after the first seed. The natural voice needs about 400 MB per loaded language
   ([Deploying](Admin-deploying#the-natural-voice)).

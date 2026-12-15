@@ -4,7 +4,6 @@
 export const SHARED_NOTE_LIMITS = { maxChars: 1000, maxLanguage: 35 } as const;
 
 const LANGUAGE_RE = /^[a-z]{2,3}(-[a-z0-9]{1,8})*$/;
-// eslint-disable-next-line no-control-regex
 const CONTROL_RE = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/;
 
 /** validLanguage: a tag a note may carry. */

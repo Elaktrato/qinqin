@@ -31,7 +31,10 @@ function setup(hintPlan: HintPlan, settings: Record<string, unknown> = {}) {
 const rows = (table: HTMLElement) =>
 	within(table)
 		.getAllByRole('row')
-		.map((row) => [within(row).getByRole('rowheader').textContent, within(row).getByRole('cell').textContent?.trim()]);
+		.map((row) => [
+			within(row).getByRole('rowheader').textContent,
+			within(row).getByRole('cell').textContent?.trim()
+		]);
 
 describe('HintShown readings (#486)', () => {
 	it('the reading hint is a table: one row per reading system, label and value', () => {
@@ -50,7 +53,10 @@ describe('HintShown readings (#486)', () => {
 	});
 
 	it('with pinyin hidden the reading hint has no pinyin row, and the romanisation hint is a table of the hidden ones', async () => {
-		const { container } = setup({ always: [], onRequest: ['reading', 'romanisation'] }, { romanisation: { pinyin: 'never' } });
+		const { container } = setup(
+			{ always: [], onRequest: ['reading', 'romanisation'] },
+			{ romanisation: { pinyin: 'never' } }
+		);
 		expect(container.textContent).not.toContain('bān');
 		await fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
 		const reading = container.querySelector<HTMLElement>('[data-hint="reading"]')!;

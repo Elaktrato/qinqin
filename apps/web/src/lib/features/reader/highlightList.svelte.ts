@@ -36,9 +36,7 @@ export interface HighlightApi {
  * it is in `items` now (after one reload when it was not known locally), so
  * the caller can open its editor. Any other refusal sets `error`.
  */
-export type AddResult =
-	| { ok: true; highlight: Highlight }
-	| { ok: false; existingId?: number; available?: boolean };
+export type AddResult = { ok: true; highlight: Highlight } | { ok: false; existingId?: number; available?: boolean };
 
 interface Pending {
 	patch: HighlightPatch;

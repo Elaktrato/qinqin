@@ -1,7 +1,17 @@
 import { DEFAULT_POLICY, failedRules } from '#lib/account/passwordRules.ts';
 import { describe, expect, it } from 'vitest';
 import type { AdminUserDto } from '#lib/api/adminUsers.ts';
-import { USER_FILTERS, accountView, actionNeedsReauth, generateTempPassword, lastAdminReason, lastSeenLabel, sampleChars, userListRows, type UserFilter } from './usersView';
+import {
+	USER_FILTERS,
+	accountView,
+	actionNeedsReauth,
+	generateTempPassword,
+	lastAdminReason,
+	lastSeenLabel,
+	sampleChars,
+	userListRows,
+	type UserFilter
+} from './usersView';
 
 const u = (id: number, o: Partial<AdminUserDto> = {}): AdminUserDto => ({
 	id,
@@ -54,8 +64,18 @@ describe('userListRows (#367, AdminUsers)', () => {
 
 describe('accountView (#367, AdminUser)', () => {
 	it('keeps the own account out of disable, delete and the two-step reset', () => {
-		const v = accountView(u(1, { admin: true, mfa: { totp: true, email: false } }), [u(1, { admin: true }), u(2, { admin: true })], 1);
-		expect(v).toMatchObject({ self: true, canDisable: false, canDelete: false, canResetMfa: false, lastAdmin: false });
+		const v = accountView(
+			u(1, { admin: true, mfa: { totp: true, email: false } }),
+			[u(1, { admin: true }), u(2, { admin: true })],
+			1
+		);
+		expect(v).toMatchObject({
+			self: true,
+			canDisable: false,
+			canDelete: false,
+			canResetMfa: false,
+			lastAdmin: false
+		});
 	});
 
 	it('guards the last active administrator with the reason', () => {
@@ -92,7 +112,9 @@ describe('generateTempPassword', () => {
 	});
 	it('maps bytes with rejection sampling', () => {
 		// 255 and 228 are rejected (limit 228 = 4 x 57); 0 -> 'A', 1 -> 'B'
-		const bytes = [255, 228, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];
+		const bytes = [
+			255, 228, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1
+		];
 		const pw = sampleChars(16, (b) => {
 			b.set(bytes.slice(0, b.length));
 			return b;
@@ -119,7 +141,16 @@ describe('password-gated actions (admin-reauth.json, contract 146)', () => {
 		const admin = { admin: true, self: false };
 		const plain = { admin: false, self: false };
 		const own = { admin: true, self: true };
-		for (const id of ['makeAdmin', 'resetLink', 'delete', 'disable', 'requirePasswordChange', 'signOutEverywhere', 'removePicture', 'resetMfa'] as const) {
+		for (const id of [
+			'makeAdmin',
+			'resetLink',
+			'delete',
+			'disable',
+			'requirePasswordChange',
+			'signOutEverywhere',
+			'removePicture',
+			'resetMfa'
+		] as const) {
 			expect(actionNeedsReauth(id, plain)).toBe(true);
 		}
 		expect(actionNeedsReauth('removeAdmin', admin)).toBe(true);

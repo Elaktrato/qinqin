@@ -112,13 +112,26 @@ describe('Align: the shift that follows the DTW path', () => {
 	it('is the median of model time − take time over the voiced pairs', () => {
 		const model = contour(0.2, [0, 1, 2, 3]);
 		const take = contour(0.5, [0, 1, 2, 3]);
-		expect(pathOffset(model, take, [[0, 0], [1, 1], [2, 2], [3, 3]])).toBe(-0.3);
+		expect(
+			pathOffset(model, take, [
+				[0, 0],
+				[1, 1],
+				[2, 2],
+				[3, 3]
+			])
+		).toBe(-0.3);
 	});
 
 	it('leaves out pairs that are unvoiced on either side', () => {
 		const model = contour(0, [0, null, 2]);
 		const take = contour(0, [0, 1, 2]);
-		expect(pathOffset(model, take, [[0, 0], [1, 0], [2, 2]])).toBe(0);
+		expect(
+			pathOffset(model, take, [
+				[0, 0],
+				[1, 0],
+				[2, 2]
+			])
+		).toBe(0);
 	});
 
 	it('falls back to the voices’ starts when nothing pairs', () => {
@@ -144,8 +157,16 @@ describe('the announcement', () => {
 
 describe('playing lined up', () => {
 	it('plays one clip whole, as long as it is drawn', () => {
-		expect(playPlan('model', 0.3, 1, 2)).toEqual({ parts: [{ track: 'model', delay: 0, from: 0, length: 1 }], axisStart: 0, seconds: 1 });
-		expect(playPlan('take', 0.3, 1, 2)).toEqual({ parts: [{ track: 'take', delay: 0, from: 0, length: 2 }], axisStart: 0.3, seconds: 2 });
+		expect(playPlan('model', 0.3, 1, 2)).toEqual({
+			parts: [{ track: 'model', delay: 0, from: 0, length: 1 }],
+			axisStart: 0,
+			seconds: 1
+		});
+		expect(playPlan('take', 0.3, 1, 2)).toEqual({
+			parts: [{ track: 'take', delay: 0, from: 0, length: 2 }],
+			axisStart: 0.3,
+			seconds: 2
+		});
 	});
 
 	it('plays both from the model’s start, the take delayed by a later offset', () => {

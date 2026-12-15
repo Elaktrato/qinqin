@@ -67,15 +67,26 @@
 				<li>
 					<Row
 						label={row.username}
-						sub={[row.email, row.when, row.group ? t('admin.signups.groupChip', { group: row.group }) : ''].filter(Boolean).join(' · ')}
+						sub={[row.email, row.when, row.group ? t('admin.signups.groupChip', { group: row.group }) : '']
+							.filter(Boolean)
+							.join(' · ')}
 					/>
 					<div class="actions">
-						<Button variant="plain" aria-label={t('admin.signups.approveNamed', { username: row.username })} onclick={() => open('approve', row.id)}
-							>{t('admin.signups.approve')}</Button
+						<Button
+							variant="plain"
+							aria-label={t('admin.signups.approveNamed', { username: row.username })}
+							onclick={() => open('approve', row.id)}
 						>
-						<Button variant="plain" tone="muted" aria-label={t('admin.signups.denyNamed', { username: row.username })} onclick={() => open('deny', row.id)}
-							>{t('admin.signups.deny')}</Button
+							{t('admin.signups.approve')}
+						</Button>
+						<Button
+							variant="plain"
+							tone="muted"
+							aria-label={t('admin.signups.denyNamed', { username: row.username })}
+							onclick={() => open('deny', row.id)}
 						>
+							{t('admin.signups.deny')}
+						</Button>
 					</div>
 				</li>
 			{/each}

@@ -1,5 +1,4 @@
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { pagedPull } from '#lib/testing/legacyCodec.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
@@ -20,7 +19,11 @@ vi.mock('#lib/api/library.ts', () => ({
 	updateHighlight: vi.fn(),
 	deleteHighlight: vi.fn()
 }));
-vi.mock('#lib/api/segment.ts', () => ({ segmentWithReadings: vi.fn(), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
+vi.mock('#lib/api/segment.ts', () => ({
+	segmentWithReadings: vi.fn(),
+	segmentAt: vi.fn(async () => null),
+	segmentBatch: vi.fn()
+}));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(async () => ({
@@ -32,7 +35,15 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	invalidateStudyHistory: vi.fn()
 }));
 vi.mock('#lib/api/entryBases.ts', () => ({
-	loadEntryBases: vi.fn(async (_cache: unknown, ids: number[]) => new Map(ids.map((id) => [id, { id, language: 'zh', kind: 'word', written: `w${id}`, readings: [], attrs: {}, radicalId: null }])))
+	loadEntryBases: vi.fn(
+		async (_cache: unknown, ids: number[]) =>
+			new Map(
+				ids.map((id) => [
+					id,
+					{ id, language: 'zh', kind: 'word', written: `w${id}`, readings: [], attrs: {}, radicalId: null }
+				])
+			)
+	)
 }));
 vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: () => ({ clock: {} }) }));
 vi.mock('../flashcards/decks/deckStats', () => ({
@@ -46,9 +57,9 @@ import BookView from './BookView.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 	vi.spyOn(EventLog.prototype, 'onChange').mockImplementation((() => () => {}) as never);
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -70,14 +81,41 @@ beforeEach(() => {
 	vi.stubGlobal('IntersectionObserver', FakeObserver);
 	vi.stubGlobal('ResizeObserver', FakeObserver);
 	vi.mocked(getBook).mockResolvedValue({
-		id: 1, workspaceId: 7, language: 'zh', title: 'T', author: '', source: '', sourceId: '', sourceUrl: '',
-		attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
+		id: 1,
+		workspaceId: 7,
+		language: 'zh',
+		title: 'T',
+		author: '',
+		source: '',
+		sourceId: '',
+		sourceUrl: '',
+		attribution: '',
+		licenseNote: '',
+		chapterCount: 1,
+		position: '',
+		createdAt: ''
 	});
 	vi.mocked(getChapter).mockResolvedValue({ title: 'One', paragraphs: [[{ text: '你好世界' }]] });
 	vi.mocked(segmentWithReadings).mockReset();
 	vi.mocked(segmentWithReadings).mockResolvedValue([
-		{ surface: '你好', start: 0, end: 2, lemma: '你好', reason: '', entries: [{ id: 1, kind: 'word' }], reading: { type: 'pinyin', value: 'nǐ hǎo' } },
-		{ surface: '世界', start: 2, end: 4, lemma: '世界', reason: '', entries: [{ id: 2, kind: 'word' }], reading: { type: 'pinyin', value: 'shì jiè' } }
+		{
+			surface: '你好',
+			start: 0,
+			end: 2,
+			lemma: '你好',
+			reason: '',
+			entries: [{ id: 1, kind: 'word' }],
+			reading: { type: 'pinyin', value: 'nǐ hǎo' }
+		},
+		{
+			surface: '世界',
+			start: 2,
+			end: 4,
+			lemma: '世界',
+			reason: '',
+			entries: [{ id: 2, kind: 'word' }],
+			reading: { type: 'pinyin', value: 'shì jiè' }
+		}
 	]);
 	vi.mocked(ctx.session.workspaces.setSettings).mockClear();
 	setReader({ readings: 'smart', smartThreshold: 80 });
@@ -126,7 +164,9 @@ describe('BookView readings', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: /^Never/ }));
 		await waitFor(() => expect(document.querySelectorAll('ruby.gen')).toHaveLength(0));
 		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledTimes(1), { timeout: 2000 });
-		expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(7, { reader: { version: 1, readings: 'never', smartThreshold: 80 } });
+		expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(7, {
+			reader: { version: 1, readings: 'never', smartThreshold: 80 }
+		});
 		await tick();
 		expect(segmentWithReadings).toHaveBeenCalledTimes(1);
 	});
@@ -179,8 +219,19 @@ describe('BookView Words tab across books', () => {
 		await fireEvent.click(box);
 		expect(screen.getByRole('button', { name: 'Add selected (1)' })).toBeTruthy();
 		vi.mocked(getBook).mockResolvedValue({
-			id: 2, workspaceId: 7, language: 'zh', title: 'T2', author: '', source: '', sourceId: '', sourceUrl: '',
-			attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
+			id: 2,
+			workspaceId: 7,
+			language: 'zh',
+			title: 'T2',
+			author: '',
+			source: '',
+			sourceId: '',
+			sourceUrl: '',
+			attribution: '',
+			licenseNote: '',
+			chapterCount: 1,
+			position: '',
+			createdAt: ''
 		});
 		await r.rerender({ id: 2, chapter: 0 });
 		const again = (await screen.findByRole('checkbox', { name: /^世界 / })) as HTMLInputElement;
@@ -193,8 +244,19 @@ describe('BookView Words tab across books', () => {
 	it('nor does it survive a chapter change', async () => {
 		setReader({ readings: 'never', highlightWords: false });
 		vi.mocked(getBook).mockResolvedValue({
-			id: 1, workspaceId: 7, language: 'zh', title: 'T', author: '', source: '', sourceId: '', sourceUrl: '',
-			attribution: '', licenseNote: '', chapterCount: 2, position: '', createdAt: ''
+			id: 1,
+			workspaceId: 7,
+			language: 'zh',
+			title: 'T',
+			author: '',
+			source: '',
+			sourceId: '',
+			sourceUrl: '',
+			attribution: '',
+			licenseNote: '',
+			chapterCount: 2,
+			position: '',
+			createdAt: ''
 		});
 		const r = render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('tab', { name: /Words/ }));
@@ -229,7 +291,14 @@ describe('BookView Words tab and the known index', () => {
 		const text = Array.from({ length: 250 }, (_, i) => String.fromCodePoint(0x4e00 + 10 + i)).join('');
 		vi.mocked(getChapter).mockResolvedValue({ title: 'One', paragraphs: [[{ text }]] });
 		vi.mocked(segmentWithReadings).mockResolvedValue(
-			Array.from(text).map((c, i) => ({ surface: c, start: i, end: i + 1, lemma: c, reason: '', entries: [{ id: 100 + i, kind: 'word' as const }] }))
+			Array.from(text).map((c, i) => ({
+				surface: c,
+				start: i,
+				end: i + 1,
+				lemma: c,
+				reason: '',
+				entries: [{ id: 100 + i, kind: 'word' as const }]
+			}))
 		);
 		vi.stubGlobal(
 			'fetch',
@@ -237,7 +306,10 @@ describe('BookView Words tab and the known index', () => {
 				const body = String(url).startsWith('/api/sync/push')
 					? { dataAccepted: JSON.parse(String(init?.body)).cards.length, dataSkipped: 0, dataRefused: 0 }
 					: pagedPull({ rows: [] });
-				return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+				return new Response(JSON.stringify(body), {
+					status: 200,
+					headers: { 'content-type': 'application/json' }
+				});
 			})
 		);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
@@ -259,8 +331,19 @@ describe('BookView in another language', () => {
 		setReader({ readings: 'smart', highlightWords: true });
 		vi.mocked(loadStudyHistory).mockClear();
 		vi.mocked(getBook).mockResolvedValue({
-			id: 1, workspaceId: 7, language: 'en', title: 'T', author: '', source: '', sourceId: '', sourceUrl: '',
-			attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
+			id: 1,
+			workspaceId: 7,
+			language: 'en',
+			title: 'T',
+			author: '',
+			source: '',
+			sourceId: '',
+			sourceUrl: '',
+			attribution: '',
+			licenseNote: '',
+			chapterCount: 1,
+			position: '',
+			createdAt: ''
 		});
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await screen.findByText('你好世界');
@@ -300,13 +383,11 @@ describe('BookView rail (#102)', () => {
 		setWidth(1280);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		const list = await screen.findByRole('tablist', { name: 'Side panel' });
-		expect(within(list).getAllByRole('tab').map((tab) => tab.getAttribute('aria-label'))).toEqual([
-			'Contents',
-			'Bookmarks',
-			'Highlights',
-			'Words',
-			'Display'
-		]);
+		expect(
+			within(list)
+				.getAllByRole('tab')
+				.map((tab) => tab.getAttribute('aria-label'))
+		).toEqual(['Contents', 'Bookmarks', 'Highlights', 'Words', 'Display']);
 	});
 
 	it('the Display settings and script choice are not above the text any more', async () => {
@@ -324,8 +405,19 @@ describe('BookView rail (#102)', () => {
 	it('chapter navigation: Contents panel links and prev/next icon buttons at the chapter end', async () => {
 		setWidth(1280);
 		vi.mocked(getBook).mockResolvedValue({
-			id: 1, workspaceId: 7, language: 'zh', title: 'T', author: '', source: '', sourceId: '', sourceUrl: '',
-			attribution: '', licenseNote: '', chapterCount: 3, position: '', createdAt: ''
+			id: 1,
+			workspaceId: 7,
+			language: 'zh',
+			title: 'T',
+			author: '',
+			source: '',
+			sourceId: '',
+			sourceUrl: '',
+			attribution: '',
+			licenseNote: '',
+			chapterCount: 3,
+			position: '',
+			createdAt: ''
 		});
 		render(BookView, { props: { id: 1, chapter: 1 }, context: ctx.context });
 		await screen.findByText('你好世界');
@@ -336,11 +428,11 @@ describe('BookView rail (#102)', () => {
 		expect(next.getAttribute('href')).toBe('/reader/book/1/2');
 		await fireEvent.click(screen.getByRole('tab', { name: 'Contents' }));
 		const nav = screen.getByRole('navigation', { name: 'Contents' });
-		expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
-			'/reader/book/1/0',
-			'/reader/book/1/1',
-			'/reader/book/1/2'
-		]);
+		expect(
+			within(nav)
+				.getAllByRole('link')
+				.map((a) => a.getAttribute('href'))
+		).toEqual(['/reader/book/1/0', '/reader/book/1/1', '/reader/book/1/2']);
 		expect(within(nav).getByRole('link', { name: 'One (reading now)' }).getAttribute('aria-current')).toBe('page');
 	});
 
@@ -348,8 +440,19 @@ describe('BookView rail (#102)', () => {
 		setWidth(1280);
 		vi.stubGlobal('IntersectionObserver', VisibleObserver);
 		vi.mocked(getBook).mockResolvedValue({
-			id: 1, workspaceId: 7, language: 'zh', title: '故乡', author: '鲁迅', source: '', sourceId: '', sourceUrl: '',
-			attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
+			id: 1,
+			workspaceId: 7,
+			language: 'zh',
+			title: '故乡',
+			author: '鲁迅',
+			source: '',
+			sourceId: '',
+			sourceUrl: '',
+			attribution: '',
+			licenseNote: '',
+			chapterCount: 1,
+			position: '',
+			createdAt: ''
 		});
 		vi.mocked(listBookmarks).mockResolvedValueOnce([
 			{ id: 5, bookId: 1, position: '0:0', label: '你好', createdAt: '2026-11-16T10:00:00Z' }
@@ -382,13 +485,11 @@ describe('BookView rail (#102)', () => {
 		expect(buttons[0].getAttribute('aria-controls')).toBe('reader-rail-sheet');
 		await fireEvent.click(buttons[0]);
 		const sheet = screen.getByRole('dialog', { name: 'Book tools' });
-		expect(within(sheet).getAllByRole('tab').map((tab) => tab.textContent?.trim())).toEqual([
-			'Contents',
-			'Bookmarks',
-			'Highlights',
-			'Words',
-			'Display'
-		]);
+		expect(
+			within(sheet)
+				.getAllByRole('tab')
+				.map((tab) => tab.textContent?.trim())
+		).toEqual(['Contents', 'Bookmarks', 'Highlights', 'Words', 'Display']);
 	});
 
 	it('one rail button opens the sheet on a phone too, and it stays open across the phone breakpoint (#356)', async () => {
@@ -414,9 +515,12 @@ describe('BookView rail (#102)', () => {
 		const sheet = screen.getByRole('dialog', { name: 'Book tools' });
 		await fireEvent.click(within(sheet).getByRole('tab', { name: 'Display' }));
 		await fireEvent.click(within(sheet).getByRole('radio', { name: /^Always/ }));
-		await waitFor(() => expect(within(sheet).getByRole('alert').textContent).toBe('Could not save the display settings.'), {
-			timeout: 3000
-		});
+		await waitFor(
+			() => expect(within(sheet).getByRole('alert').textContent).toBe('Could not save the display settings.'),
+			{
+				timeout: 3000
+			}
+		);
 	});
 
 	it('jumping from a panel in the sheet closes it and moves to the place', async () => {
@@ -437,7 +541,19 @@ describe('BookView rail (#102)', () => {
 	it('editing a highlight from the sheet closes it and opens the editor', async () => {
 		setWidth(800);
 		vi.mocked(listHighlights).mockResolvedValueOnce([
-			{ id: 9, bookId: 1, chapter: 0, paragraph: 0, start: 0, end: 2, text: '你好', color: 'yellow', note: '', createdAt: '', updatedAt: '' }
+			{
+				id: 9,
+				bookId: 1,
+				chapter: 0,
+				paragraph: 0,
+				start: 0,
+				end: 2,
+				text: '你好',
+				color: 'yellow',
+				note: '',
+				createdAt: '',
+				updatedAt: ''
+			}
 		] as never);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await waitFor(() => expect(document.querySelector('mark[data-h="9"]')).toBeTruthy());
@@ -481,9 +597,17 @@ describe('BookView lookup sheet (#102)', () => {
 			removeEventListener() {}
 		}));
 		vi.mocked(addHighlight).mockReset();
-		vi.mocked(addHighlight).mockImplementation(async (bookId: number, h: object) => ({
-			id: 88, bookId, ...h, note: '', createdAt: '', updatedAt: ''
-		}) as never);
+		vi.mocked(addHighlight).mockImplementation(
+			async (bookId: number, h: object) =>
+				({
+					id: 88,
+					bookId,
+					...h,
+					note: '',
+					createdAt: '',
+					updatedAt: ''
+				}) as never
+		);
 		vi.mocked(addBookmark).mockClear();
 	});
 	afterEach(() => setWidth(1024));
@@ -541,13 +665,28 @@ describe('BookView shortcuts and focus across the new layout (#102)', () => {
 		Element.prototype.scrollIntoView ??= function () {};
 		vi.stubGlobal('IntersectionObserver', VisibleObserver);
 		vi.mocked(addBookmark).mockReset();
-		vi.mocked(addBookmark).mockImplementation(async (bookId: number, position: string, label: string) => ({
-			id: 77, bookId, position, label, createdAt: '2026-11-17T10:00:00Z'
-		}) as never);
+		vi.mocked(addBookmark).mockImplementation(
+			async (bookId: number, position: string, label: string) =>
+				({
+					id: 77,
+					bookId,
+					position,
+					label,
+					createdAt: '2026-11-17T10:00:00Z'
+				}) as never
+		);
 		vi.mocked(addHighlight).mockReset();
-		vi.mocked(addHighlight).mockImplementation(async (bookId: number, h: object) => ({
-			id: 88, bookId, ...h, note: '', createdAt: '', updatedAt: ''
-		}) as never);
+		vi.mocked(addHighlight).mockImplementation(
+			async (bookId: number, h: object) =>
+				({
+					id: 88,
+					bookId,
+					...h,
+					note: '',
+					createdAt: '',
+					updatedAt: ''
+				}) as never
+		);
 	});
 	afterEach(() => setWidth(1024));
 
@@ -708,10 +847,25 @@ describe('BookView shortcuts and focus across the new layout (#102)', () => {
 describe('BookView vertical text (#150)', () => {
 	function jaBook(reader: Record<string, unknown>, vertical: boolean | undefined): void {
 		vi.mocked(getBook).mockResolvedValue({
-			id: 5, workspaceId: 7, language: 'ja', title: '縦', author: '', source: '', sourceId: '', sourceUrl: '',
-			attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
+			id: 5,
+			workspaceId: 7,
+			language: 'ja',
+			title: '縦',
+			author: '',
+			source: '',
+			sourceId: '',
+			sourceUrl: '',
+			attribution: '',
+			licenseNote: '',
+			chapterCount: 1,
+			position: '',
+			createdAt: ''
 		});
-		vi.mocked(getChapter).mockResolvedValue({ title: '一', paragraphs: [[{ text: '第12章' }]], ...(vertical === undefined ? {} : { vertical }) });
+		vi.mocked(getChapter).mockResolvedValue({
+			title: '一',
+			paragraphs: [[{ text: '第12章' }]],
+			...(vertical === undefined ? {} : { vertical })
+		});
 		ctx.session.workspaces.set({
 			list: [{ id: 7, language: 'ja', name: '', settings: { reader }, updatedAt: '' }],
 			current: null
@@ -755,6 +909,8 @@ describe('BookView vertical text (#150)', () => {
 		const radio = await screen.findByRole('radio', { name: 'Vertical (top to bottom)' });
 		await fireEvent.click(radio);
 		await waitFor(() => expect(article()?.classList.contains('vertical')).toBe(true));
-		expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(7, { reader: { writingModes: { '5': 'vertical' } } });
+		expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(7, {
+			reader: { writingModes: { '5': 'vertical' } }
+		});
 	});
 });

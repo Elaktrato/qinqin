@@ -30,7 +30,10 @@ export function bridgeCompatibility(server: Bridge, shell: Bridge): BridgeCompat
  * warning. This copy and the web app's lib/api/version.ts are the same rule (bridge-compat.json pins both):
  * the first-run screen is a separate bundle in the APK and cannot import the web app's code.
  */
-export const SHELL_BRIDGE: Bridge = { level: 1, features: ['files', 'haptics', 'keep-awake', 'local-notifications', 'share', 'status-bar', 'tts'] };
+export const SHELL_BRIDGE: Bridge = {
+	level: 1,
+	features: ['files', 'haptics', 'keep-awake', 'local-notifications', 'share', 'status-bar', 'tts']
+};
 
 export interface HttpAnswer {
 	status: number;
@@ -71,7 +74,13 @@ function parseAnswer(data: unknown): { version: string; bridge: Bridge } | null 
 	const o = v as Record<string, unknown>;
 	if (o.app !== 'qinqin' || typeof o.version !== 'string') return null;
 	const b = o.bridge as Partial<Bridge> | null | undefined;
-	if (!b || typeof b.level !== 'number' || !Array.isArray(b.features) || !b.features.every((f) => typeof f === 'string')) return null;
+	if (
+		!b ||
+		typeof b.level !== 'number' ||
+		!Array.isArray(b.features) ||
+		!b.features.every((f) => typeof f === 'string')
+	)
+		return null;
 	return { version: o.version, bridge: { level: b.level, features: b.features } };
 }
 
@@ -92,7 +101,8 @@ export async function verifyServer(origin: string, http: HttpFn, shell: Bridge =
 		return { ok: false, kind: classifyFailure(e) };
 	}
 	const finalOrigin = originOf(answer.url);
-	if (finalOrigin !== null && finalOrigin !== originOf(origin)) return { ok: false, kind: 'redirect', target: finalOrigin };
+	if (finalOrigin !== null && finalOrigin !== originOf(origin))
+		return { ok: false, kind: 'redirect', target: finalOrigin };
 	// http to https is not followed by the native stack (a different protocol): the 3xx and its Location arrive here.
 	if (answer.status >= 300 && answer.status < 400) {
 		const location = Object.entries(answer.headers ?? {}).find(([k]) => k.toLowerCase() === 'location')?.[1];
@@ -108,5 +118,10 @@ export async function verifyServer(origin: string, http: HttpFn, shell: Bridge =
 	}
 	const parsed = answer.status === 200 ? parseAnswer(answer.data) : null;
 	if (!parsed) return { ok: false, kind: 'notQinqin' };
-	return { ok: true, version: parsed.version, bridge: parsed.bridge, compat: bridgeCompatibility(parsed.bridge, shell) };
+	return {
+		ok: true,
+		version: parsed.version,
+		bridge: parsed.bridge,
+		compat: bridgeCompatibility(parsed.bridge, shell)
+	};
 }

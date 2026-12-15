@@ -39,9 +39,13 @@
 		<li class="message" class:mine={m.mine}>
 			<span class="who">{m.who}</span>
 			{#if block}
-				<div class="text" lang={m.lang}>{#if body}{@render body(m)}{:else}{m.text}{/if}</div>
+				<div class="text" lang={m.lang}>
+					{#if body}{@render body(m)}{:else}{m.text}{/if}
+				</div>
 			{:else}
-				<p class="text" lang={m.lang}>{#if body}{@render body(m)}{:else}{m.text}{/if}</p>
+				<p class="text" lang={m.lang}>
+					{#if body}{@render body(m)}{:else}{m.text}{/if}
+				</p>
 			{/if}
 			{#if m.note}<span class="note {m.noteTone ?? 'muted'}">{m.note}</span>{/if}
 		</li>

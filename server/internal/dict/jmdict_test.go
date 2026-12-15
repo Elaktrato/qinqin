@@ -1,9 +1,7 @@
 package dict_test
 
 import (
-	"encoding/json"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -29,28 +27,6 @@ var jmdictManifest = pack.Manifest{
 	License:     "CC BY-SA 4.0",
 	Attribution: "Electronic Dictionary Research and Development Group (EDRDG)",
 	Format:      "jmdict",
-}
-
-// loadJmdictFixture builds the pack around the committed sample: its
-// manifest plus a jmdict.xml holding the fixture verbatim.
-func loadJmdictFixture(t *testing.T) pack.Pack {
-	t.Helper()
-	data, err := os.ReadFile(jmdictFixture)
-	if err != nil {
-		t.Fatalf("read %s: %v", jmdictFixture, err)
-	}
-	dir := t.TempDir()
-	manifest, err := json.Marshal(jmdictManifest)
-	if err != nil {
-		t.Fatalf("marshal manifest: %v", err)
-	}
-	mustWriteFile(t, filepath.Join(dir, "manifest.json"), string(manifest))
-	mustWriteFile(t, filepath.Join(dir, "jmdict.xml"), string(data))
-	pk, err := pack.LoadPack(dir)
-	if err != nil {
-		t.Fatalf("LoadPack(jmdict sample): %v", err)
-	}
-	return pk
 }
 
 func TestJmdictParse(t *testing.T) {

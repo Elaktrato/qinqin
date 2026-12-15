@@ -986,7 +986,10 @@
 		{
 			"pattern": "GET /api/entries/{id}/pitch",
 			"access": "user",
-			"token": null,
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
 			"owner": "server"
 		},
 		{
@@ -1129,6 +1132,12 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/corrections/export",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/dashboard",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1515,6 +1524,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/recognize",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/reminders/plan",
 			"access": "user",
 			"token": null,
@@ -1855,6 +1870,12 @@
 		},
 		{
 			"pattern": "POST /api/account/avatar",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/confirm/code",
 			"access": "user",
 			"token": null,
 			"owner": "self"
@@ -2751,6 +2772,24 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/comprehension/judge",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/recognize",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/reminders/test",

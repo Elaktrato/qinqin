@@ -108,8 +108,7 @@ export function readingTotals(
 		.map(([bookId, seconds]) => ({ bookId, seconds }))
 		.sort(
 			(a, b) =>
-				b.seconds - a.seconds ||
-				(a.bookId ?? Number.POSITIVE_INFINITY) - (b.bookId ?? Number.POSITIVE_INFINITY)
+				b.seconds - a.seconds || (a.bookId ?? Number.POSITIVE_INFINITY) - (b.bookId ?? Number.POSITIVE_INFINITY)
 		);
 
 	return { totalSeconds, last7Seconds, last30Seconds, books };
@@ -120,11 +119,7 @@ export function readingTotals(
  * titles from the library; a book not in it was removed. With `titles`
  * null (the library could not be loaded) books are numbered instead.
  */
-export function topBooks(
-	books: readonly BookTime[],
-	titles: ReadonlyMap<number, string> | null,
-	limit = 5
-): TopBook[] {
+export function topBooks(books: readonly BookTime[], titles: ReadonlyMap<number, string> | null, limit = 5): TopBook[] {
 	return books.slice(0, limit).map(({ bookId, seconds }) => {
 		const key = bookId === null ? 'unknown' : String(bookId);
 		if (bookId !== null && titles === null) {

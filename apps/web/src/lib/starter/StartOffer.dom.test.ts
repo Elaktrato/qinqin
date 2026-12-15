@@ -5,7 +5,11 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('#lib/api/starter.ts', () => ({ starterSets: vi.fn(), starterSet: vi.fn() }));
 vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn() }));
-vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/courses.ts')>()),
+	courses: vi.fn(),
+	course: vi.fn()
+}));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
@@ -27,7 +31,16 @@ import * as build from '#lib/testing/study.ts';
 import StartOffer from './StartOffer.svelte';
 
 let ctx: TestContext;
-const info = { id: 'zh-test', name: 'Test course', version: '1', language: 'zh', license: 'CC-BY-4.0', attribution: 'tests', notice: '', title: { en: 'Test course' } };
+const info = {
+	id: 'zh-test',
+	name: 'Test course',
+	version: '1',
+	language: 'zh',
+	license: 'CC-BY-4.0',
+	attribution: 'tests',
+	notice: '',
+	title: { en: 'Test course' }
+};
 
 beforeEach(() => {
 	vi.clearAllMocks();
@@ -39,7 +52,15 @@ beforeEach(() => {
 	});
 	ctx.session.features.set({ list: [{ id: 'courses', enabled: true }], status: 'ready' });
 	vi.mocked(starterSets).mockResolvedValue([
-		{ id: 'starter-zh', language: 'zh', name: 'Starter words (Chinese)', license: 'CC0-1.0', attribution: 'x', wordCount: 55, humanReviewed: false }
+		{
+			id: 'starter-zh',
+			language: 'zh',
+			name: 'Starter words (Chinese)',
+			license: 'CC0-1.0',
+			attribution: 'x',
+			wordCount: 55,
+			humanReviewed: false
+		}
 	]);
 	vi.mocked(courses).mockResolvedValue([info]);
 	vi.mocked(course).mockResolvedValue(testCourse());
@@ -56,13 +77,21 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 		expect(offer.textContent).toContain('Chinese · new workspace');
 		const group = await screen.findByRole('radiogroup', { name: 'How would you like to start?' });
 		await waitFor(() => expect(within(group).getAllByRole('radio')).toHaveLength(4));
-		expect(within(group).getAllByRole('radio').map((r) => r.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+		expect(
+			within(group)
+				.getAllByRole('radio')
+				.map((r) => r.textContent?.replace(/\s+/g, ' ').trim())
+		).toEqual([
 			'Follow the course Unit by unit, from the first sounds.',
 			'Start with the most useful words A small deck to get going, in Starter mode.',
 			'Find my level first A few short exams find your place in the course.',
 			'I know some already Mark a level as known.'
 		]);
-		expect(within(group).getByRole('radio', { name: /Follow the course/ }).getAttribute('aria-checked')).toBe('true');
+		expect(
+			within(group)
+				.getByRole('radio', { name: /Follow the course/ })
+				.getAttribute('aria-checked')
+		).toBe('true');
 		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
 		// The start unit has only a listening lesson and no words: the course starts at the first lesson with something to do (#488).
 		expect(goto).toHaveBeenLastCalledWith('/courses/play/zh-test/hello/script');
@@ -96,7 +125,9 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 	});
 
 	it('is not shown once the workspace has a card', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(history({ cards: [build.card({ id: 'c1', entryId: 1, createdAt: 't' })] }));
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({ cards: [build.card({ id: 'c1', entryId: 1, createdAt: 't' })] })
+		);
 		render(StartOffer, { context: ctx.context });
 		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
 		await Promise.resolve();
@@ -105,7 +136,9 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 
 	it('without a course: the Starter words, and the levels where the language has a list', async () => {
 		vi.mocked(courses).mockResolvedValue([]);
-		vi.mocked(getSchemes).mockResolvedValue([{ id: 1, name: 'HSK 3.0', language: 'zh', levels: [{ name: '1', ord: 1 }] } as never]);
+		vi.mocked(getSchemes).mockResolvedValue([
+			{ id: 1, name: 'HSK 3.0', language: 'zh', levels: [{ name: '1', ord: 1 }] } as never
+		]);
 		render(StartOffer, { context: ctx.context });
 		const group = await screen.findByRole('radiogroup', { name: 'How would you like to start?' });
 		await waitFor(() => expect(within(group).getAllByRole('radio')).toHaveLength(2));

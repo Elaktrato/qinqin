@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, lookupsActive, normalizeServer, pageSettingsOf, readEnabled, readSettings, triggerHeld, TRIGGER_KEYS } from './settings';
+import {
+	DEFAULT_SETTINGS,
+	lookupsActive,
+	normalizeServer,
+	pageSettingsOf,
+	readEnabled,
+	readSettings,
+	sameConnection,
+	triggerHeld,
+	TRIGGER_KEYS
+} from './settings';
 
 describe('normalizeServer', () => {
 	it.each([
@@ -12,12 +22,17 @@ describe('normalizeServer', () => {
 	])('%s -> %s', (input, want) => {
 		expect(normalizeServer(input)).toBe(want);
 	});
-	it.each(['', '   ', 'ftp://example.org', 'javascript:alert(1)', 'https://', 'https://user:pass@example.org', 'http://exa mple.org'])(
-		'refuses %s',
-		(input) => {
-			expect(normalizeServer(input)).toBeNull();
-		}
-	);
+	it.each([
+		'',
+		'   ',
+		'ftp://example.org',
+		'javascript:alert(1)',
+		'https://',
+		'https://user:pass@example.org',
+		'http://exa mple.org'
+	])('refuses %s', (input) => {
+		expect(normalizeServer(input)).toBeNull();
+	});
 });
 
 describe('readSettings', () => {
@@ -28,13 +43,17 @@ describe('readSettings', () => {
 		expect(DEFAULT_SETTINGS.trigger).toBe('shift');
 	});
 	it('keeps valid members and drops the rest one by one', () => {
-		expect(readSettings({ server: 'https://a.example/', token: ' qq_pat_x ', workspaceId: 3, trigger: 'alt' })).toEqual({
+		expect(
+			readSettings({ server: 'https://a.example/', token: ' qq_pat_x ', workspaceId: 3, trigger: 'alt' })
+		).toEqual({
 			server: 'https://a.example',
 			token: 'qq_pat_x',
 			workspaceId: 3,
 			trigger: 'alt'
 		});
-		expect(readSettings({ server: 'ftp://x', token: 5, workspaceId: -1, trigger: 'meta' })).toEqual(DEFAULT_SETTINGS);
+		expect(readSettings({ server: 'ftp://x', token: 5, workspaceId: -1, trigger: 'meta' })).toEqual(
+			DEFAULT_SETTINGS
+		);
 		expect(readSettings({ workspaceId: 2.5 }).workspaceId).toBeNull();
 	});
 });
@@ -81,4 +100,17 @@ describe('the on/off switch (#372)', () => {
 		expect(lookupsActive({ configured: true, enabled: false, trigger: 'shift' })).toBe(false);
 		expect(lookupsActive({ configured: false, enabled: true, trigger: 'shift' })).toBe(false);
 	});
+});
+
+describe('sameConnection', () => {
+	const base = { server: 'https://qinqin.example', token: 'qq_fake', workspaceId: 3, trigger: 'shift' } as const;
+	it('ignores the trigger key', () => {
+		expect(sameConnection(base, { ...base, trigger: 'none' })).toBe(true);
+	});
+	it.each([{ server: 'https://other.example' }, { token: 'qq_other' }, { workspaceId: 4 }, { workspaceId: null }])(
+		'differs on %o',
+		(change) => {
+			expect(sameConnection(base, { ...base, ...change })).toBe(false);
+		}
+	);
 });

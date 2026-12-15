@@ -5,7 +5,14 @@ import fx from '../../../../../docs/contracts/journal-sharing/api.json';
 
 vi.mock('#lib/api/journalShare.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/journalShare.ts')>();
-	return { ...real, sharedEntry: vi.fn(), addComment: vi.fn(), addCorrection: vi.fn(), decideCorrection: vi.fn(), deleteComment: vi.fn() };
+	return {
+		...real,
+		sharedEntry: vi.fn(),
+		addComment: vi.fn(),
+		addCorrection: vi.fn(),
+		decideCorrection: vi.fn(),
+		deleteComment: vi.fn()
+	};
 });
 
 import * as api from '#lib/api/journalShare.ts';
@@ -51,7 +58,14 @@ describe('SharedEntryPage', () => {
 		await fireEvent.input(screen.getByRole('textbox', { name: 'Correction' }), { target: { value: 'gegangen!' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Suggest' }));
 		await waitFor(() =>
-			expect(api.addCorrection).toHaveBeenCalledWith(14, { start: 26, end: 34, textHash: fx.entry.answer.textHash, correction: 'gegangen!', explanation: '', kind: 'mistake' })
+			expect(api.addCorrection).toHaveBeenCalledWith(14, {
+				start: 26,
+				end: 34,
+				textHash: fx.entry.answer.textHash,
+				correction: 'gegangen!',
+				explanation: '',
+				kind: 'mistake'
+			})
 		);
 	});
 

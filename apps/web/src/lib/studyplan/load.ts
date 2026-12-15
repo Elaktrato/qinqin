@@ -57,10 +57,19 @@ export type PlanView =
 function unitsDone(course: Course, history: StudyHistory, todayStart: number): Record<string, 'before' | 'today'> {
 	const known = knownKeys(course, history.known ?? []);
 	const events = history.courseEvents as readonly StudyEvent[];
-	const before = deriveCourseState(course, course.id, events.filter((event) => Date.parse(event.ts) < todayStart), known);
+	const before = deriveCourseState(
+		course,
+		course.id,
+		events.filter((event) => Date.parse(event.ts) < todayStart),
+		known
+	);
 	const now = deriveCourseState(course, course.id, events, known);
 	const doneIn = (state: CourseState): Set<string> =>
-		new Set(state.sections.flatMap((section) => section.units.filter((unit) => unit.status === 'done').map((unit) => unit.id)));
+		new Set(
+			state.sections.flatMap((section) =>
+				section.units.filter((unit) => unit.status === 'done').map((unit) => unit.id)
+			)
+		);
 	const earlier = doneIn(before);
 	const out: Record<string, 'before' | 'today'> = {};
 	for (const id of doneIn(now)) out[id] = earlier.has(id) ? 'before' : 'today';
@@ -68,7 +77,12 @@ function unitsDone(course: Course, history: StudyHistory, todayStart: number): R
 }
 
 function courseShape(course: Course): ProgressCourse {
-	return { sections: course.sections.map((section) => ({ level: section.level, units: section.units.map((unit) => ({ id: unit.id, grammar: unit.grammar })) })) };
+	return {
+		sections: course.sections.map((section) => ({
+			level: section.level,
+			units: section.units.map((unit) => ({ id: unit.id, grammar: unit.grammar }))
+		}))
+	};
 }
 
 /** targetScheme: the installed list a target names, among the workspace language's real lists. */
@@ -107,7 +121,9 @@ export async function loadStudyPlan(
 		levels: wanted.map((deck, i) => ({ ord: deck.ord, entries: lists[i].map((entry) => entry.id) })),
 		target: row.level,
 		cards: history.cards,
-		reviews: history.reviews.filter((review) => review.workspaceId === workspace.id).map((review) => ({ cardId: review.payload.cardId, grade: review.payload.grade, ts: review.ts })),
+		reviews: history.reviews
+			.filter((review) => review.workspaceId === workspace.id)
+			.map((review) => ({ cardId: review.payload.cardId, grade: review.payload.grade, ts: review.ts })),
 		marks: history.known ?? [],
 		course: course === null ? null : courseShape(course),
 		unitsDone: course === null ? {} : unitsDone(course, history, day.dayStart(today)),

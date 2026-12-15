@@ -79,7 +79,8 @@ A reading with no matching row is left out.
 
 ## `GET /api/entries/{id}/pitch`
 
-Signed-in users only (401 otherwise), no access tokens; the same answer for every user. An unknown entry is 404.
+Signed-in users only (401 otherwise), or a read access token (scope `read`, any workspace limit; #504, so the
+browser add-on draws the lines); the same answer for every user. An unknown entry is 404.
 The answer is `{"pitch": [...]}`, an empty list when nothing matches (any non-Japanese entry, no pack):
 
 ```json

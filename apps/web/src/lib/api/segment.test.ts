@@ -166,7 +166,15 @@ describe('segmentWithReadings', () => {
 
 	it('asks for readings and returns the matches', async () => {
 		const matches = [
-			{ surface: '你好', start: 0, end: 2, lemma: '你好', reason: '', entries: [{ id: 1, kind: 'word' }], reading: { type: 'pinyin', value: 'nǐ hǎo' } }
+			{
+				surface: '你好',
+				start: 0,
+				end: 2,
+				lemma: '你好',
+				reason: '',
+				entries: [{ id: 1, kind: 'word' }],
+				reading: { type: 'pinyin', value: 'nǐ hǎo' }
+			}
 		];
 		vi.mocked(fetch).mockResolvedValue(jsonResponse({ matches }));
 		const controller = new AbortController();

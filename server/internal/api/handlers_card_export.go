@@ -41,7 +41,7 @@ func (s *studyAPI) handleCardExportStart(w http.ResponseWriter, r *http.Request)
 	}
 	owned, err := workspaces.Owned(r.Context(), s.db, u.ID, req.WorkspaceID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !owned {
@@ -54,7 +54,7 @@ func (s *studyAPI) handleCardExportStart(w http.ResponseWriter, r *http.Request)
 	}
 	chosen, _, err := deckexport.SelectCards(r.Context(), s.db, u.ID, req)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if len(chosen) == 0 {
@@ -122,7 +122,7 @@ func (s *studyAPI) handleCardExportDownload(w http.ResponseWriter, r *http.Reque
 		return
 	case err != nil:
 		log.Printf("card export: user %d: %v", uid, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	tw := &trackWriter{ResponseWriter: w}
@@ -158,7 +158,7 @@ func (s *studyAPI) handleCardExportDownload(w http.ResponseWriter, r *http.Reque
 			writeClientGone(w)
 		default:
 			log.Printf("card export: user %d: %v", uid, err)
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}

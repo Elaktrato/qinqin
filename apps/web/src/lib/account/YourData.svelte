@@ -2,17 +2,35 @@
 	import { onDestroy, tick } from 'svelte';
 	import { apiErrorBody } from '#lib/api/client.ts';
 	import {
-		applyRestore, discardRestore, downloadMyData, restoreStatus, safetyExportTicket, uploadRestore
+		applyRestore,
+		discardRestore,
+		downloadMyData,
+		restoreStatus,
+		safetyExportTicket,
+		uploadRestore
 	} from '#lib/api/backup.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { downloadUrl } from '#lib/native/files.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import {
-		canApply, clearLocalAfterRestore, errorText, formatBytes, needsDropAck, nextPollDelay, replaceSentence,
-		restoreSentence, skippedKey, stageProblem, unresolvedLines, type StageView
+		canApply,
+		clearLocalAfterRestore,
+		errorText,
+		formatBytes,
+		needsDropAck,
+		nextPollDelay,
+		replaceSentence,
+		restoreSentence,
+		skippedKey,
+		stageProblem,
+		unresolvedLines,
+		type StageView
 	} from './backupView';
 	import { Button, Field, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
+	import OwnCodeField from './OwnCodeField.svelte';
+	import PasskeyConfirm from './PasskeyConfirm.svelte';
+	import { ownCodeKind } from './ownCode.ts';
 	const app = useApp();
 
 	/** A browser navigates to the ticket; the Android app fetches it and opens the save screen (lib/native). */
@@ -27,7 +45,11 @@
 		reload = () => location.reload(),
 		assign = saveBackup,
 		storage = typeof localStorage === 'undefined' ? null : localStorage
-	}: { reload?: () => void; assign?: (url: string) => void | Promise<void>; storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null } = $props();
+	}: {
+		reload?: () => void;
+		assign?: (url: string) => void | Promise<void>;
+		storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null;
+	} = $props();
 
 	let error = $state('');
 	let busy = $state(false);
@@ -43,9 +65,36 @@
 	let polls = 0;
 
 	const username = $derived(app.auth.user?.username ?? '');
-	const hasTotp = $derived(!!app.auth.user?.mfa?.totp);
+	// The account's own second step (#424): an authenticator, a recovery
+	// code with passkeys only, or an emailed code; a passkey stands for all.
+	const needsCode = $derived(ownCodeKind(app.auth.user) !== 'none');
 	const ok = $derived(
-		canApply({ status: view?.status ?? 'invalid', report: view?.report ?? null, ackDrop, password, hasTotp, code, typed, username, busy })
+		canApply({
+			status: view?.status ?? 'invalid',
+			report: view?.report ?? null,
+			ackDrop,
+			password,
+			needsCode,
+			code,
+			typed,
+			username,
+			busy
+		})
+	);
+
+	// A passkey stands for the password and the code; the rest still applies.
+	const okWithPasskey = $derived(
+		canApply({
+			status: view?.status ?? 'invalid',
+			report: view?.report ?? null,
+			ackDrop,
+			password: '-',
+			needsCode: false,
+			code,
+			typed,
+			username,
+			busy
+		})
 	);
 
 	async function focusHeading(): Promise<void> {
@@ -85,7 +134,9 @@
 			return;
 		}
 		if (view.status === 'done') {
-			droppedReviews = storage ? clearLocalAfterRestore(storage, app.session?.user ?? null, app.session?.outbox) : 0;
+			droppedReviews = storage
+				? clearLocalAfterRestore(storage, app.session?.user ?? null, app.session?.outbox)
+				: 0;
 			try {
 				if (typeof caches !== 'undefined') for (const k of await caches.keys()) await caches.delete(k);
 			} catch {
@@ -108,7 +159,10 @@
 		busy = true;
 		progress = 0;
 		try {
-			const out = await uploadRestore(file, (p) => (progress = p.total ? Math.round((p.loaded / p.total) * 100) : 0));
+			const out = await uploadRestore(
+				file,
+				(p) => (progress = p.total ? Math.round((p.loaded / p.total) * 100) : 0)
+			);
 			token = out.token;
 			polls = 0;
 			progress = null;
@@ -136,13 +190,23 @@
 		await download();
 	}
 
-	async function restore(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
-		if (!ok) return;
+	async function restore(event: SubmitEvent | null, passkeyConfirmation?: string): Promise<void> {
+		event?.preventDefault();
+		if (passkeyConfirmation ? !okWithPasskey : !ok) return;
 		busy = true;
 		error = '';
 		try {
-			await applyRestore(token, { confirm: typed, password, code: code.trim() || undefined, unresolved: ackDrop ? 'drop' : undefined });
+			await applyRestore(
+				token,
+				passkeyConfirmation
+					? { confirm: typed, passkeyConfirmation, unresolved: ackDrop ? 'drop' : undefined }
+					: {
+							confirm: typed,
+							password,
+							code: code.trim() || undefined,
+							unresolved: ackDrop ? 'drop' : undefined
+						}
+			);
 			password = '';
 			code = '';
 			polls = 0;
@@ -191,26 +255,42 @@
 		</label>
 	{/if}
 	{#if progress !== null}
-		<div role="progressbar" aria-label={t('account.data.upload')} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>{progress}%</div>
+		<div
+			role="progressbar"
+			aria-label={t('account.data.upload')}
+			aria-valuemin="0"
+			aria-valuemax="100"
+			aria-valuenow={progress}
+		>
+			{progress}%
+		</div>
 	{/if}
 	{#if view?.status === 'validating'}
 		<p role="status">{t('account.data.checking')}</p>
 	{/if}
 	{#if view?.status === 'invalid'}
 		<p role="alert">{stageProblem(view)}</p>
-		{#if view.report?.blocking.length}<ul>{#each view.report.blocking as b, i (i)}<li>{b}</li>{/each}</ul>{/if}
+		{#if view.report?.blocking.length}<ul>
+				{#each view.report.blocking as b, i (i)}<li>{b}</li>{/each}
+			</ul>{/if}
 	{/if}
 	{#if view?.status === 'ready' && view.report}
 		{@const r = view.report}
 		<p>{replaceSentence(r)}</p>
 		<p>{restoreSentence(r)}</p>
 		{#each r.warnings as w, i (i)}<p role="note">{w}</p>{/each}
-		{#if r.reidentifiedEvents}<p class="hint">{t('account.data.reidentified', { count: r.reidentifiedEvents })}</p>{/if}
+		{#if r.reidentifiedEvents}<p class="hint">
+				{t('account.data.reidentified', { count: r.reidentifiedEvents })}
+			</p>{/if}
 		{#if needsDropAck(r)}
 			<div role="group" aria-label={t('account.data.missingWords')}>
 				<p>{t('account.data.missingWordsText')}</p>
-				<ul>{#each unresolvedLines(r) as l, i (i)}<li>{l}</li>{/each}</ul>
-				{#if r.unresolved.sentences}<p>{t('account.data.missingSentences', { count: r.unresolved.sentences })}</p>{/if}
+				<ul>
+					{#each unresolvedLines(r) as l, i (i)}<li>{l}</li>{/each}
+				</ul>
+				{#if r.unresolved.sentences}<p>
+						{t('account.data.missingSentences', { count: r.unresolved.sentences })}
+					</p>{/if}
 				<SwitchRow label={t('account.data.dropAck')} bind:checked={ackDrop} />
 			</div>
 		{/if}
@@ -222,10 +302,11 @@
 				autocomplete="current-password"
 				bind:value={password}
 			/>
-			{#if hasTotp}
-				<Field label={t('account.data.code')} autocomplete="one-time-code" spellcheck="false" autocapitalize="off" bind:value={code} />
+			{#if needsCode}
+				<OwnCodeField disabled={busy} bind:value={code} />
 			{/if}
 			<Field label={t('account.data.typeUsername', { username })} autocomplete="off" bind:value={typed} />
+			<PasskeyConfirm disabled={busy || !okWithPasskey} onconfirmed={(c) => restore(null, c)} />
 			<div class="actions">
 				<Button type="submit" variant="primary" disabled={!ok}>{t('account.data.restore')}</Button>
 				<Button disabled={busy} onclick={cancel}>{t('common.action.cancel')}</Button>
@@ -251,7 +332,9 @@
 		</p>
 	{/if}
 	{#if view?.status === 'failed'}
-		<p role="alert">{t('account.data.nothingChanged', { problem: stageProblem(view) || t('account.data.failed') })}</p>
+		<p role="alert">
+			{t('account.data.nothingChanged', { problem: stageProblem(view) || t('account.data.failed') })}
+		</p>
 	{/if}
 	{#if error}<p role="alert">{error}</p>{/if}
 	{#if view?.report}<p class="hint">{t('account.data.size', { size: formatBytes(view.report.bytes) })}</p>{/if}

@@ -23,7 +23,7 @@ func (s *dictAPI) handleEntryHomophones(w http.ResponseWriter, r *http.Request) 
 	store := lexicon.Store{DB: s.db}
 	found, err := store.HomophoneCandidates(r.Context(), *e)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ids := make([]int64, len(found))
@@ -32,7 +32,7 @@ func (s *dictAPI) handleEntryHomophones(w http.ResponseWriter, r *http.Request) 
 	}
 	ords, err := levels.LowestOrd(r.Context(), s.db, ids)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for i := range found {
@@ -47,12 +47,12 @@ func (s *dictAPI) handleEntryHomophones(w http.ResponseWriter, r *http.Request) 
 	}
 	loaded, err := store.GetMany(r.Context(), pickedIDs)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	bases, err := entryBases(r.Context(), store, loaded)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	byID := map[int64]compoundWord{}

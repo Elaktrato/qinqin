@@ -50,7 +50,17 @@ export class OfflinePictures {
 				try {
 					const file = await store.read(kept.id);
 					if (file === null) continue;
-					const checked = await checkPackage(file.bytes, { id: kept.id, revision: kept.revision, contentHash: kept.contentHash, sha256: await sha256Hex(file.bytes) }, kept.instanceId, IMAGES_FORMATS);
+					const checked = await checkPackage(
+						file.bytes,
+						{
+							id: kept.id,
+							revision: kept.revision,
+							contentHash: kept.contentHash,
+							sha256: await sha256Hex(file.bytes)
+						},
+						kept.instanceId,
+						IMAGES_FORMATS
+					);
 					out.push(readImagesPackage(checked.files.get('data.sqlite') ?? new Uint8Array()));
 				} catch {
 					// A kept file that no longer reads: no offline pictures from it.
@@ -76,7 +86,9 @@ export class OfflinePictures {
 		} catch {
 			// No saved report list: only this session's reports are passed over.
 		}
-		const skip: PictureKey[] = [...reported, ...this.#reportedNow].filter((r) => r.entryId === entryId).map((r) => ({ packId: r.packId, concept: r.concept }));
+		const skip: PictureKey[] = [...reported, ...this.#reportedNow]
+			.filter((r) => r.entryId === entryId)
+			.map((r) => ({ packId: r.packId, concept: r.concept }));
 		const found = resolvePicture(indexes, entry.language, entry.pictureTargets ?? [], sense, skip);
 		if (found === null) return null;
 		const svg = safeSvg(found.svg);

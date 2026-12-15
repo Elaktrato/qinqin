@@ -40,11 +40,17 @@ async function savedPosition(learner: Learner, bookId: number): Promise<string> 
 }
 
 async function writingModes(learner: Learner): Promise<Record<string, string> | undefined> {
-	const list = await learner.api.get<{ id: number; settings: { reader?: { writingModes?: Record<string, string> } } | null }[]>('/api/workspaces');
+	const list =
+		await learner.api.get<
+			{ id: number; settings: { reader?: { writingModes?: Record<string, string> } } | null }[]
+		>('/api/workspaces');
 	return list.find((w) => w.id === learner.workspaces.ja)?.settings?.reader?.writingModes;
 }
 
-test('a declared vertical book: one column, upright digits, ruby on the right, lookup, highlights and the position', async ({ page, learner }) => {
+test('a declared vertical book: one column, upright digits, ruby on the right, lookup, highlights and the position', async ({
+	page,
+	learner
+}) => {
 	const bookId = await verticalBook(learner, '縦の本');
 	await page.goto(`/reader/book/${bookId}/0`);
 	const col = column(page);
@@ -86,7 +92,14 @@ test('a declared vertical book: one column, upright digits, ruby on the right, l
 	await expect(popup).toBeHidden();
 
 	// A highlight over the upright digits: one highlight, the digits still upright inside it.
-	await learner.api.post(`/api/library/books/${bookId}/highlights`, { chapter: 0, paragraph: 1, start: 0, end: 4, text: '第12章', color: 'green' });
+	await learner.api.post(`/api/library/books/${bookId}/highlights`, {
+		chapter: 0,
+		paragraph: 1,
+		start: 0,
+		end: 4,
+		text: '第12章',
+		color: 'green'
+	});
 	await page.reload();
 	await expect(page.locator('mark.hl')).toHaveCount(3);
 	await expect(page.locator('mark.hl.tcy')).toHaveText('12');
@@ -136,7 +149,10 @@ test('the switch is remembered per book; a Chinese book stays horizontal', async
 test.describe('on a phone', () => {
 	test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-	test('the sheet keeps a word at the foot of the column above it; read aloud follows the column', async ({ page, learner }) => {
+	test('the sheet keeps a word at the foot of the column above it; read aloud follows the column', async ({
+		page,
+		learner
+	}) => {
 		await fakeVoice(page, true);
 		const bookId = await verticalBook(learner, '電話の本');
 		await page.goto(`/reader/book/${bookId}/0`);
@@ -159,7 +175,13 @@ test.describe('on a phone', () => {
 		await page.evaluate(() => window.scrollTo(0, 0));
 		await page.getByRole('button', { name: 'Read aloud' }).click();
 		await expect
-			.poll(() => page.evaluate(() => (window as unknown as { __spoken: { text: string }[] }).__spoken.map((s) => s.text)), { timeout: 20_000 })
+			.poll(
+				() =>
+					page.evaluate(() =>
+						(window as unknown as { __spoken: { text: string }[] }).__spoken.map((s) => s.text)
+					),
+				{ timeout: 20_000 }
+			)
 			.toContain(`${FILLER.length}番目の段落です。`);
 		await expect.poll(() => inColumn(page, 3 + FILLER.length - 1), { timeout: 10_000 }).toBe(true);
 		expect(await col.evaluate((el) => el.scrollLeft)).toBeLessThan(-50);
@@ -179,5 +201,7 @@ async function expectAboveSheet(page: Page, sheet: Locator, paragraph: Locator, 
 			{ message: `${word} above the sheet and on the screen` }
 		)
 		.toEqual({ onScreen: true, above: true });
-	expect(await page.evaluate(() => CSS.highlights.has('reader-lookup')), 'the looked-up word stays marked').toBe(true);
+	expect(await page.evaluate(() => CSS.highlights.has('reader-lookup')), 'the looked-up word stays marked').toBe(
+		true
+	);
 }

@@ -44,7 +44,9 @@ test('a conversation with the partner is corrected, looked up and saved as an en
 	// Saved as a journal entry: the transcript, the partner's lines quoted.
 	await page.getByRole('button', { name: 'Save as journal entry' }).click();
 	await expect(page).toHaveURL(/\/journal\/e\/[^/]+$/);
-	await expect(page.getByRole('textbox', { name: 'Entry' })).toHaveValue(/^> こんにちは！今日は学校に行きましたか？\n\n私は学校に行きました。\n\n> /);
+	await expect(page.getByRole('textbox', { name: 'Entry' })).toHaveValue(
+		/^> こんにちは！今日は学校に行きましたか？\n\n私は学校に行きました。\n\n> /
+	);
 	const left = await learner.api.get<unknown[]>(`/api/journal/conversations?workspace=${learner.workspaces.ja}`);
 	expect(left).toEqual([]);
 });

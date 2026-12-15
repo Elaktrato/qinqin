@@ -3,15 +3,7 @@
 // known (Settings → Study → What you already know), the daily goal (Settings → Study → Daily goal), the reminder
 // (Settings → Notifications) and the feature switches (Settings → Features).
 import { describe, expect, it } from 'vitest';
-import {
-	PACES,
-	endTarget,
-	featureChoices,
-	parseSetupUrl,
-	setupHref,
-	stepWrites,
-	type SetupState
-} from './setup';
+import { PACES, endTarget, featureChoices, parseSetupUrl, setupHref, stepWrites, type SetupState } from './setup';
 
 const base: SetupState = { step: 1, workspaces: [], check: [] };
 
@@ -19,7 +11,11 @@ describe('the setup address', () => {
 	it('keeps the step, the workspaces it made and the ones to check across a reload (the app language)', () => {
 		const url = setupHref({ step: 3, workspaces: [12, 13], check: [13] });
 		expect(url).toBe('/setup?step=3&ws=12,13&check=13');
-		expect(parseSetupUrl(new URL(`https://q.example${url}`).searchParams)).toEqual({ step: 3, workspaces: [12, 13], check: [13] });
+		expect(parseSetupUrl(new URL(`https://q.example${url}`).searchParams)).toEqual({
+			step: 3,
+			workspaces: [12, 13],
+			check: [13]
+		});
 	});
 
 	it('a bad or missing step is step 1; steps past 1 need the workspaces Setup made', () => {
@@ -35,17 +31,25 @@ describe('the setup address', () => {
 
 describe('what each step writes', () => {
 	it('step 1: a workspace per chosen language not yet a workspace, then the app language when it changes', () => {
-		expect(stepWrites({ step: 1, languages: ['zh', 'ja', 'ko'], existing: ['ja'], appLanguage: 'de', currentAppLanguage: '' })).toEqual([
+		expect(
+			stepWrites({
+				step: 1,
+				languages: ['zh', 'ja', 'ko'],
+				existing: ['ja'],
+				appLanguage: 'de',
+				currentAppLanguage: ''
+			})
+		).toEqual([
 			{ kind: 'workspace', language: 'zh' },
 			{ kind: 'workspace', language: 'ko' },
 			{ kind: 'appLanguage', language: 'de' }
 		]);
-		expect(stepWrites({ step: 1, languages: ['zh'], existing: [], appLanguage: '', currentAppLanguage: '' })).toEqual([
-			{ kind: 'workspace', language: 'zh' }
-		]);
-		expect(stepWrites({ step: 1, languages: ['zh'], existing: [], appLanguage: 'en', currentAppLanguage: 'en' })).toEqual([
-			{ kind: 'workspace', language: 'zh' }
-		]);
+		expect(
+			stepWrites({ step: 1, languages: ['zh'], existing: [], appLanguage: '', currentAppLanguage: '' })
+		).toEqual([{ kind: 'workspace', language: 'zh' }]);
+		expect(
+			stepWrites({ step: 1, languages: ['zh'], existing: [], appLanguage: 'en', currentAppLanguage: 'en' })
+		).toEqual([{ kind: 'workspace', language: 'zh' }]);
 	});
 
 	it('step 2: "I know some" declares the levels up to the chosen one; brand new writes nothing; a check is remembered', () => {
@@ -68,7 +72,9 @@ describe('what each step writes', () => {
 			{ kind: 'goal', workspace: 13, minutes: 20 },
 			{ kind: 'reminder' }
 		]);
-		expect(stepWrites({ step: 3, workspaces: [12], minutes: 10, remind: false })).toEqual([{ kind: 'goal', workspace: 12, minutes: 10 }]);
+		expect(stepWrites({ step: 3, workspaces: [12], minutes: 10, remind: false })).toEqual([
+			{ kind: 'goal', workspace: 12, minutes: 10 }
+		]);
 	});
 
 	it('step 4: a switch for each feature turned off (no row means on, so on writes nothing)', () => {
@@ -87,8 +93,14 @@ describe('what each step writes', () => {
 
 describe('the end and the features offered', () => {
 	it('"Find my level" ends on the placement test of the first workspace to check, else Home', () => {
-		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [] })).toEqual({ href: '/', workspace: null });
-		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [13] })).toEqual({ href: '/settings?tab=known#known', workspace: 13 });
+		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [] })).toEqual({
+			href: '/',
+			workspace: null
+		});
+		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [13] })).toEqual({
+			href: '/settings?tab=known#known',
+			workspace: 13
+		});
 	});
 
 	it('offers every core feature but Flashcards, each only where one of the languages takes it', () => {

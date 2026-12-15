@@ -33,8 +33,20 @@ const me = {
 };
 const sessions = () => ({
 	sessions: [
-		{ id: 5, device: 'Firefox on Linux', createdAt: '2026-11-01T00:00:00Z', lastUsedAt: '2026-11-15T11:59:50Z', current: true },
-		{ id: 3, device: 'Safari on iOS', createdAt: '2026-10-01T00:00:00Z', lastUsedAt: '2026-11-14T12:00:00Z', current: false }
+		{
+			id: 5,
+			device: 'Firefox on Linux',
+			createdAt: '2026-11-01T00:00:00Z',
+			lastUsedAt: '2026-11-15T11:59:50Z',
+			current: true
+		},
+		{
+			id: 3,
+			device: 'Safari on iOS',
+			createdAt: '2026-10-01T00:00:00Z',
+			lastUsedAt: '2026-11-14T12:00:00Z',
+			current: false
+		}
 	]
 });
 
@@ -49,7 +61,8 @@ beforeEach(() => {
 		if (url === '/api/account/sessions' && !opts?.method) return list;
 		if (url === '/api/account/password') return { status: 'ok' };
 		if (url === '/api/auth/options') return { emailPolicy: 'off' };
-		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
+		if (url === '/api/account/storage')
+			return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 		if (url.startsWith('/api/account/sessions/') && opts?.method === 'DELETE') return undefined;
 		if (url === '/api/account/sessions/revoke') return { revoked: 1 };
 		if (url === '/api/account/email/change') return { emailChange: null };
@@ -72,10 +85,14 @@ async function fillPassword(current: string, next: string, confirm: string) {
 describe('Settings → Account: password', () => {
 	it('signs out other sessions by default', async () => {
 		render(AccountPassword, { context: ctx.context });
-		expect(screen.getByRole('switch', { name: /Sign out on other devices/ }).getAttribute('aria-checked')).toBe('true');
+		expect(screen.getByRole('switch', { name: /Sign out on other devices/ }).getAttribute('aria-checked')).toBe(
+			'true'
+		);
 		await fillPassword('secret-pass-alice', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
-		await waitFor(() => expect(screen.getAllByRole('status').some((s) => s.textContent?.includes('Password changed'))).toBe(true));
+		await waitFor(() =>
+			expect(screen.getAllByRole('status').some((s) => s.textContent?.includes('Password changed'))).toBe(true)
+		);
 		const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/password');
 		expect(call?.[1]).toMatchObject({
 			method: 'POST',
@@ -98,7 +115,8 @@ describe('Settings → Account: password', () => {
 			if (url === '/api/account/sessions') return list;
 			if (url === '/api/account/tokens') return { accessTokens: [] };
 			if (url === '/api/auth/options') return { emailPolicy: 'off' };
-			if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
+			if (url === '/api/account/storage')
+				return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 			throw new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }));
 		}) as never);
 		render(AccountPassword, { context: ctx.context });
@@ -118,7 +136,19 @@ describe('Settings → Account: password', () => {
 	});
 
 	it('has one primary and underline fields; says the access tokens go too when there are any', async () => {
-		tokens = [{ id: 1, name: 'cron', hint: 'abcdef', scope: 'read', workspaceId: null, createdAt: 't', expiresAt: null, lastUsedAt: null, expired: false }];
+		tokens = [
+			{
+				id: 1,
+				name: 'cron',
+				hint: 'abcdef',
+				scope: 'read',
+				workspaceId: null,
+				createdAt: 't',
+				expiresAt: null,
+				lastUsedAt: null,
+				expired: false
+			}
+		];
 		const { container } = render(AccountPassword, { context: ctx.context });
 		expect(primaryActions(container)).toHaveLength(1);
 		expect(screen.getByLabelText('Current password').closest('.field')).toBeTruthy();
@@ -142,7 +172,16 @@ describe('Settings → Account: the list (#366 SettingsAccount board)', () => {
 		expect(email.textContent).toContain('al…@example.org');
 		expect(email.textContent).not.toContain('alice@');
 		const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-		for (const h of ['/profile/edit', '/settings?tab=password', '/settings?tab=twostep', '/settings?tab=tokens', '/settings?tab=files', '/settings?tab=privacy', '/settings?tab=signin', '/settings?tab=yourdata'])
+		for (const h of [
+			'/profile/edit',
+			'/settings?tab=password',
+			'/settings?tab=twostep',
+			'/settings?tab=tokens',
+			'/settings?tab=files',
+			'/settings?tab=privacy',
+			'/settings?tab=signin',
+			'/settings?tab=yourdata'
+		])
 			expect(hrefs).toContain(h);
 	});
 });
@@ -162,7 +201,11 @@ describe('Settings → Account: signed in on', () => {
 		render(AccountSettings, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Sign out Safari on iOS' }));
 		await waitFor(() => expect(screen.queryByText('Safari on iOS')).toBeNull());
-		const del = vi.mocked(api).mock.calls.find(([u, o]) => u === '/api/account/sessions/3' && (o as { method?: string })?.method === 'DELETE');
+		const del = vi
+			.mocked(api)
+			.mock.calls.find(
+				([u, o]) => u === '/api/account/sessions/3' && (o as { method?: string })?.method === 'DELETE'
+			);
 		expect(del).toBeTruthy();
 	});
 
@@ -176,7 +219,19 @@ describe('Settings → Account: signed in on', () => {
 	});
 
 	it('"Sign out everywhere" confirms first, then signs this device out too; with tokens it says they go too', async () => {
-		tokens = [{ id: 1, name: 'cron', hint: 'abcdef', scope: 'read', workspaceId: null, createdAt: 't', expiresAt: null, lastUsedAt: null, expired: false }];
+		tokens = [
+			{
+				id: 1,
+				name: 'cron',
+				hint: 'abcdef',
+				scope: 'read',
+				workspaceId: null,
+				createdAt: 't',
+				expiresAt: null,
+				lastUsedAt: null,
+				expired: false
+			}
+		];
 		render(AccountSettings, { context: ctx.context });
 		await screen.findByText('1');
 		await fireEvent.click(await screen.findByRole('button', { name: 'Sign out everywhere' }));
@@ -212,7 +267,12 @@ describe('Settings → Account: interface language', () => {
 	it('offers the browser default and each supported language by its own name', async () => {
 		render(AccountSettings, { context: ctx.context });
 		const select = screen.getByLabelText('Interface language') as HTMLSelectElement;
-		expect([...select.options].map((o) => o.textContent?.trim())).toEqual(['Browser default (English)', 'English', 'Deutsch', '日本語']);
+		expect([...select.options].map((o) => o.textContent?.trim())).toEqual([
+			'Browser default (English)',
+			'English',
+			'Deutsch',
+			'日本語'
+		]);
 		expect(select.value).toBe('');
 	});
 
@@ -251,10 +311,12 @@ describe('Settings → Account: interface language', () => {
 
 	it('a refused save says so and does not reload', async () => {
 		vi.mocked(api).mockImplementation((async (url: string, opts?: { method?: string }) => {
-			if (url === '/api/me/interface-language') throw new ApiError(422, JSON.stringify({ error: 'invalid_language', message: 'x' }));
+			if (url === '/api/me/interface-language')
+				throw new ApiError(422, JSON.stringify({ error: 'invalid_language', message: 'x' }));
 			if (url === '/api/account/sessions') return list;
 			if (url === '/api/auth/options') return { emailPolicy: 'off' };
-		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
+			if (url === '/api/account/storage')
+				return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 			if (url === '/api/account/tokens') return { accessTokens: [] };
 			void opts;
 			throw new Error(`unexpected ${url}`);

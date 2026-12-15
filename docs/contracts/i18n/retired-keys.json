@@ -657,6 +657,24 @@
     "settings.workspaces.deleteOf",
     "flashcards.widget.study",
     "courses.player.noVoice",
-    "courses.player.noWords"
+    "courses.player.noWords",
+    "app.home.chooseWidgets",
+    "settings.home.hiddenHere",
+    "settings.home.hint",
+    "settings.home.ifAdded",
+    "settings.home.layout.gardenDescription",
+    "settings.home.layout.monthDescription",
+    "settings.home.layout.weekDescription",
+    "settings.home.loadFailed",
+    "settings.home.loading",
+    "settings.home.noWidgets",
+    "settings.home.notFor",
+    "settings.home.on",
+    "settings.home.preview",
+    "settings.home.previewEmpty",
+    "settings.home.previewHint",
+    "settings.home.previewHintLanguage",
+    "settings.home.title",
+    "settings.screens.layout"
   ]
 }

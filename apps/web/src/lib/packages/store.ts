@@ -96,7 +96,12 @@ export class PackageStore {
 	/** Keeps a checked package, replacing an older one of the same id. */
 	async put(meta: KeptPackage, bytes: Uint8Array): Promise<void> {
 		const cache = await this.#caches.open(PACKAGE_CACHE);
-		await cache.put(this.#key(meta.id), new Response(bytes as BodyInit, { headers: { [META_HEADER]: JSON.stringify(meta), 'Content-Type': 'application/zip' } }));
+		await cache.put(
+			this.#key(meta.id),
+			new Response(bytes as BodyInit, {
+				headers: { [META_HEADER]: JSON.stringify(meta), 'Content-Type': 'application/zip' }
+			})
+		);
 	}
 
 	async remove(id: string): Promise<void> {
@@ -111,7 +116,9 @@ export class PackageStore {
 }
 
 /** clearPackages: every kept package (sign-out, "Clear offline data"). Best effort, never throws. */
-export async function clearPackages(caches: Pick<PackageCaches, 'delete'> | undefined = platformCaches()): Promise<void> {
+export async function clearPackages(
+	caches: Pick<PackageCaches, 'delete'> | undefined = platformCaches()
+): Promise<void> {
 	try {
 		await caches?.delete(PACKAGE_CACHE);
 	} catch {

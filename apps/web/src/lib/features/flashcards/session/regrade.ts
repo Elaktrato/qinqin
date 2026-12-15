@@ -140,10 +140,6 @@ export function dropUpcoming(queue: readonly FlowItem[], frontier: number, cardI
 }
 
 /** replaceSessionReview puts the replacement where the review `oldId` was. */
-export function replaceSessionReview<E extends AnswerEvent>(
-	reviews: readonly E[],
-	oldId: string,
-	next: E
-): E[] {
+export function replaceSessionReview<E extends AnswerEvent>(reviews: readonly E[], oldId: string, next: E): E[] {
 	return reviews.map((review) => (review.id === oldId ? next : review));
 }

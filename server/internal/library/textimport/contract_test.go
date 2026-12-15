@@ -20,8 +20,9 @@ import (
 const fixturePath = "../../../../docs/contracts/library/import.json"
 
 type fxChapter struct {
-	Title      string   `json:"title"`
-	Paragraphs []string `json:"paragraphs"`
+	Title      string     `json:"title"`
+	Paragraphs []string   `json:"paragraphs"`
+	Cues       [][2]int64 `json:"cues,omitempty"`
 }
 
 type fixture struct {
@@ -30,6 +31,7 @@ type fixture struct {
 	ChapterMaxChars int               `json:"chapterMaxChars"`
 	HeadingMaxChars int               `json:"headingMaxChars"`
 	TitleMaxChars   int               `json:"titleMaxChars"`
+	CueMaxMs        int64             `json:"cueMaxMs"`
 	Kinds           []string          `json:"kinds"`
 	Extensions      map[string]string `json:"extensions"`
 	Sources         map[string]string `json:"sources"`
@@ -50,6 +52,20 @@ type fixture struct {
 		Input  string      `json:"input"`
 		Want   []fxChapter `json:"want"`
 	} `json:"subtitles"`
+	SubtitleLines struct {
+		Cases []struct {
+			Name     string          `json:"name"`
+			Filename string          `json:"filename"`
+			Input    string          `json:"input"`
+			Want     json.RawMessage `json:"want"`
+		} `json:"cases"`
+		Refused []struct {
+			Name     string `json:"name"`
+			Filename string `json:"filename"`
+			Input    string `json:"input"`
+			Error    string `json:"error"`
+		} `json:"refused"`
+	} `json:"subtitleLines"`
 	Language struct {
 		KanaShare         float64 `json:"kanaShare"`
 		MarkerShare       float64 `json:"markerShare"`
@@ -108,6 +124,9 @@ func plain(chs []library.Chapter) []fxChapter {
 			}
 			fc.Paragraphs = append(fc.Paragraphs, b.String())
 		}
+		for _, q := range c.Cues {
+			fc.Cues = append(fc.Cues, [2]int64{q.Start, q.End})
+		}
 		out = append(out, fc)
 	}
 	return out
@@ -125,7 +144,7 @@ func sameChapters(t *testing.T, name string, got []library.Chapter, want []fxCha
 func TestContractConstants(t *testing.T) {
 	fx := loadFixture(t)
 	if fx.MaxBytes != MaxBytes || fx.PreviewChapters != PreviewChapters || fx.ChapterMaxChars != chapterMaxChars ||
-		fx.HeadingMaxChars != headingMaxChars || fx.TitleMaxChars != titleMaxChars {
+		fx.HeadingMaxChars != headingMaxChars || fx.TitleMaxChars != titleMaxChars || fx.CueMaxMs != cueMaxMs {
 		t.Errorf("constants differ from the fixture: %+v", fx)
 	}
 	if fx.Language.KanaShare != kanaShare || fx.Language.MarkerShare != markerShare || fx.Language.SimplifiedMarkers != simplifiedMarkers {
@@ -134,7 +153,7 @@ func TestContractConstants(t *testing.T) {
 	if fx.Encodings.Threshold != encodingThreshold {
 		t.Error("encoding threshold differs from the fixture")
 	}
-	if len(fx.Kinds) != 3 || fx.Kinds[0] != KindPaste || fx.Kinds[1] != KindFile || fx.Kinds[2] != KindURL {
+	if len(fx.Kinds) != 4 || fx.Kinds[0] != KindPaste || fx.Kinds[1] != KindFile || fx.Kinds[2] != KindURL || fx.Kinds[3] != KindPDF {
 		t.Errorf("kinds %v", fx.Kinds)
 	}
 	if len(fx.Extensions) != len(extensions) {
@@ -196,6 +215,37 @@ func TestContractSubtitles(t *testing.T) {
 			continue
 		}
 		sameChapters(t, c.Name, got, c.Want)
+	}
+}
+
+// A second subtitle (#554): the same reader, its lines as the answer of lines=1, no language required.
+func TestContractSubtitleLines(t *testing.T) {
+	fx := loadFixture(t)
+	if len(fx.SubtitleLines.Cases) == 0 || len(fx.SubtitleLines.Refused) == 0 {
+		t.Fatal("no subtitleLines cases")
+	}
+	for _, c := range fx.SubtitleLines.Cases {
+		got, err := ReadSubtitleLines(c.Filename, []byte(c.Input), "zh")
+		if err != nil {
+			t.Errorf("%s: %v", c.Name, err)
+			continue
+		}
+		g, _ := json.Marshal(got)
+		var want, have any
+		json.Unmarshal(c.Want, &want)
+		json.Unmarshal(g, &have)
+		w, _ := json.Marshal(want)
+		h, _ := json.Marshal(have)
+		if string(w) != string(h) {
+			t.Errorf("%s:\n got %s\nwant %s", c.Name, h, w)
+		}
+	}
+	codes := map[error]string{ErrUnsupported: "import_unsupported", ErrEmpty: "import_empty"}
+	for _, c := range fx.SubtitleLines.Refused {
+		_, err := ReadSubtitleLines(c.Filename, []byte(c.Input), "zh")
+		if codes[err] != c.Error {
+			t.Errorf("%s: %v, want %s", c.Name, err, c.Error)
+		}
 	}
 }
 

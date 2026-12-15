@@ -18,7 +18,9 @@
 	import { adminSectionHref } from './sections';
 	import { PARTS, backupError, includeBody, restoreSteps, securityNote } from './serverBackupView';
 
-	let { assign = (u: string) => void downloadUrl(u, 'qinqin-server-backup.tar.gz') }: { assign?: (url: string) => void } = $props();
+	let {
+		assign = (u: string) => void downloadUrl(u, 'qinqin-server-backup.tar.gz')
+	}: { assign?: (url: string) => void } = $props();
 
 	const app = useApp();
 	const confirm = new AdminConfirm({ here: () => adminSectionHref('backup'), mfa: () => app.auth.user?.mfa });
@@ -46,13 +48,17 @@
 			failed: t('admin.backup.error'),
 			run: async (proof) => {
 				try {
-					const out = await createServerBackup({ ...(proof ?? { currentPassword: '' }), include: includeBody(selected) });
+					const out = await createServerBackup({
+						...(proof ?? { currentPassword: '' }),
+						include: includeBody(selected)
+					});
 					started = true;
 					assign(out.url);
 				} catch (err) {
 					const code = apiErrorBody(err)?.error;
 					// The proof's own refusals are the sheet's; the backup's are said here.
-					if (code === 'insufficient_storage' || code === 'backup_running' || code === 'forbidden') throw new ActionFailed(backupError(code, errorText(err, t('admin.backup.error'))));
+					if (code === 'insufficient_storage' || code === 'backup_running' || code === 'forbidden')
+						throw new ActionFailed(backupError(code, errorText(err, t('admin.backup.error'))));
 					throw err;
 				}
 			}
@@ -81,9 +87,13 @@
 <section aria-labelledby="backup-restore">
 	<SectionHeading text={t('admin.backup.restore.title')} id="backup-restore" />
 	<p class="hint">{t('admin.backup.restore.intro')}</p>
-	<ol>{#each restoreSteps() as s (s)}<li>{s}</li>{/each}</ol>
+	<ol>
+		{#each restoreSteps() as s (s)}<li>{s}</li>{/each}
+	</ol>
 	<p class="hint">
-		<Msg key="admin.backup.schedule" args={{ file: '<file>' }}>{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
+		<Msg key="admin.backup.schedule" args={{ file: '<file>' }}>
+			{#snippet code(text: string)}<code>{text}</code>{/snippet}
+		</Msg>
 	</p>
 </section>
 

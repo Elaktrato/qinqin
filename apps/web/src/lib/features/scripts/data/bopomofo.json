@@ -1,0 +1,514 @@
+{
+	"id": "bopomofo",
+	"license": "CC-BY-4.0",
+	"systems": [
+		{
+			"id": "bopomofo",
+			"language": "zh",
+			"voice": "zh-TW",
+			"groups": [
+				"initial",
+				"medial",
+				"final",
+				"tone"
+			],
+			"items": [
+				{
+					"glyph": "ㄅ",
+					"roman": "b",
+					"group": "initial",
+					"sound": "玻",
+					"key": "1"
+				},
+				{
+					"glyph": "ㄆ",
+					"roman": "p",
+					"group": "initial",
+					"sound": "坡",
+					"key": "Q"
+				},
+				{
+					"glyph": "ㄇ",
+					"roman": "m",
+					"group": "initial",
+					"sound": "摸",
+					"key": "A"
+				},
+				{
+					"glyph": "ㄈ",
+					"roman": "f",
+					"group": "initial",
+					"sound": "佛",
+					"key": "Z"
+				},
+				{
+					"glyph": "ㄉ",
+					"roman": "d",
+					"group": "initial",
+					"sound": "得",
+					"key": "2"
+				},
+				{
+					"glyph": "ㄊ",
+					"roman": "t",
+					"group": "initial",
+					"sound": "特",
+					"key": "W"
+				},
+				{
+					"glyph": "ㄋ",
+					"roman": "n",
+					"group": "initial",
+					"sound": "訥",
+					"key": "S"
+				},
+				{
+					"glyph": "ㄌ",
+					"roman": "l",
+					"group": "initial",
+					"sound": "勒",
+					"key": "X"
+				},
+				{
+					"glyph": "ㄍ",
+					"roman": "g",
+					"group": "initial",
+					"sound": "哥",
+					"key": "E"
+				},
+				{
+					"glyph": "ㄎ",
+					"roman": "k",
+					"group": "initial",
+					"sound": "科",
+					"key": "D"
+				},
+				{
+					"glyph": "ㄏ",
+					"roman": "h",
+					"group": "initial",
+					"sound": "喝",
+					"key": "C"
+				},
+				{
+					"glyph": "ㄐ",
+					"roman": "j",
+					"group": "initial",
+					"sound": "基",
+					"key": "R",
+					"note": "Always followed by ㄧ or ㄩ."
+				},
+				{
+					"glyph": "ㄑ",
+					"roman": "q",
+					"group": "initial",
+					"sound": "欺",
+					"key": "F",
+					"note": "Always followed by ㄧ or ㄩ."
+				},
+				{
+					"glyph": "ㄒ",
+					"roman": "x",
+					"group": "initial",
+					"sound": "希",
+					"key": "V",
+					"note": "Always followed by ㄧ or ㄩ."
+				},
+				{
+					"glyph": "ㄓ",
+					"roman": "zh",
+					"group": "initial",
+					"sound": "知",
+					"key": "5",
+					"note": "Can stand alone as a syllable: ㄓ is zhi."
+				},
+				{
+					"glyph": "ㄔ",
+					"roman": "ch",
+					"group": "initial",
+					"sound": "吃",
+					"key": "T",
+					"note": "Can stand alone as a syllable: ㄔ is chi."
+				},
+				{
+					"glyph": "ㄕ",
+					"roman": "sh",
+					"group": "initial",
+					"sound": "詩",
+					"key": "G",
+					"note": "Can stand alone as a syllable: ㄕ is shi."
+				},
+				{
+					"glyph": "ㄖ",
+					"roman": "r",
+					"group": "initial",
+					"sound": "日",
+					"key": "B",
+					"note": "Can stand alone as a syllable: ㄖ is ri."
+				},
+				{
+					"glyph": "ㄗ",
+					"roman": "z",
+					"group": "initial",
+					"sound": "資",
+					"key": "Y",
+					"note": "Can stand alone as a syllable: ㄗ is zi."
+				},
+				{
+					"glyph": "ㄘ",
+					"roman": "c",
+					"group": "initial",
+					"sound": "雌",
+					"key": "H",
+					"note": "Can stand alone as a syllable: ㄘ is ci."
+				},
+				{
+					"glyph": "ㄙ",
+					"roman": "s",
+					"group": "initial",
+					"sound": "思",
+					"key": "N",
+					"note": "Can stand alone as a syllable: ㄙ is si."
+				},
+				{
+					"glyph": "ㄧ",
+					"roman": "i",
+					"group": "medial",
+					"sound": "衣",
+					"key": "U",
+					"note": "Pinyin writes it y at the start of a syllable: ㄧ is yi, ㄧㄚ is ya."
+				},
+				{
+					"glyph": "ㄨ",
+					"roman": "u",
+					"group": "medial",
+					"sound": "烏",
+					"key": "J",
+					"note": "Pinyin writes it w at the start of a syllable: ㄨ is wu, ㄨㄛ is wo."
+				},
+				{
+					"glyph": "ㄩ",
+					"roman": "ü",
+					"group": "medial",
+					"sound": "迂",
+					"key": "M",
+					"alt": [
+						"v",
+						"yu"
+					],
+					"note": "Pinyin writes it yu at the start of a syllable and u after j, q and x: ㄐㄩ is ju."
+				},
+				{
+					"glyph": "ㄚ",
+					"roman": "a",
+					"group": "final",
+					"sound": "啊",
+					"key": "8"
+				},
+				{
+					"glyph": "ㄛ",
+					"roman": "o",
+					"group": "final",
+					"sound": "喔",
+					"key": "I"
+				},
+				{
+					"glyph": "ㄜ",
+					"roman": "e",
+					"group": "final",
+					"sound": "鵝",
+					"key": "K",
+					"note": "The e of 餓 è (hungry), not the e of English bed."
+				},
+				{
+					"glyph": "ㄝ",
+					"roman": "ê",
+					"group": "final",
+					"sound": "欸",
+					"key": ",",
+					"alt": [
+						"e"
+					],
+					"note": "Mostly after ㄧ or ㄩ: ㄧㄝ is ye, ㄩㄝ is yue."
+				},
+				{
+					"glyph": "ㄞ",
+					"roman": "ai",
+					"group": "final",
+					"sound": "哀",
+					"key": "9"
+				},
+				{
+					"glyph": "ㄟ",
+					"roman": "ei",
+					"group": "final",
+					"sound": "誒",
+					"key": "O"
+				},
+				{
+					"glyph": "ㄠ",
+					"roman": "ao",
+					"group": "final",
+					"sound": "熬",
+					"key": "L"
+				},
+				{
+					"glyph": "ㄡ",
+					"roman": "ou",
+					"group": "final",
+					"sound": "歐",
+					"key": "."
+				},
+				{
+					"glyph": "ㄢ",
+					"roman": "an",
+					"group": "final",
+					"sound": "安",
+					"key": "0"
+				},
+				{
+					"glyph": "ㄣ",
+					"roman": "en",
+					"group": "final",
+					"sound": "恩",
+					"key": "P"
+				},
+				{
+					"glyph": "ㄤ",
+					"roman": "ang",
+					"group": "final",
+					"sound": "昂",
+					"key": ";"
+				},
+				{
+					"glyph": "ㄥ",
+					"roman": "eng",
+					"group": "final",
+					"sound": "鞥",
+					"key": "/"
+				},
+				{
+					"glyph": "ㄦ",
+					"roman": "er",
+					"group": "final",
+					"sound": "二",
+					"key": "-"
+				},
+				{
+					"glyph": "ˊ",
+					"roman": "má",
+					"group": "tone",
+					"sound": "麻",
+					"key": "6",
+					"note": "Written after the syllable: ㄇㄚˊ is má. Typed after the syllable's symbols."
+				},
+				{
+					"glyph": "ˇ",
+					"roman": "mǎ",
+					"group": "tone",
+					"sound": "馬",
+					"key": "3",
+					"note": "Written after the syllable: ㄇㄚˇ is mǎ."
+				},
+				{
+					"glyph": "ˋ",
+					"roman": "mà",
+					"group": "tone",
+					"sound": "罵",
+					"key": "4",
+					"note": "Written after the syllable: ㄇㄚˋ is mà."
+				},
+				{
+					"glyph": "˙",
+					"roman": "ma",
+					"group": "tone",
+					"sound": "好嗎",
+					"key": "7",
+					"note": "Written before the syllable: ˙ㄇㄚ is ma. On the keyboard it is typed last, like the other tones."
+				}
+			],
+			"words": [
+				{
+					"text": "ㄇㄚ",
+					"roman": "mā",
+					"gloss": "mum (媽)",
+					"sound": "媽"
+				},
+				{
+					"text": "ㄅㄚ",
+					"roman": "bā",
+					"gloss": "eight (八)",
+					"sound": "八"
+				},
+				{
+					"text": "ㄉㄚˋ",
+					"roman": "dà",
+					"gloss": "big (大)",
+					"sound": "大"
+				},
+				{
+					"text": "ㄏㄠˇ",
+					"roman": "hǎo",
+					"gloss": "good (好)",
+					"sound": "好"
+				},
+				{
+					"text": "ㄋㄧˇ",
+					"roman": "nǐ",
+					"gloss": "you (你)",
+					"sound": "你"
+				},
+				{
+					"text": "ㄨㄛˇ",
+					"roman": "wǒ",
+					"gloss": "I, me (我)",
+					"sound": "我"
+				},
+				{
+					"text": "ㄊㄚ",
+					"roman": "tā",
+					"gloss": "he, she (他, 她)",
+					"sound": "他"
+				},
+				{
+					"text": "ㄕˋ",
+					"roman": "shì",
+					"gloss": "to be (是)",
+					"sound": "是"
+				},
+				{
+					"text": "ㄅㄨˋ",
+					"roman": "bù",
+					"gloss": "not (不)",
+					"sound": "不"
+				},
+				{
+					"text": "ㄖㄣˊ",
+					"roman": "rén",
+					"gloss": "person (人)",
+					"sound": "人"
+				},
+				{
+					"text": "ㄕˊ",
+					"roman": "shí",
+					"gloss": "ten (十)",
+					"sound": "十"
+				},
+				{
+					"text": "ㄙˋ",
+					"roman": "sì",
+					"gloss": "four (四)",
+					"sound": "四"
+				},
+				{
+					"text": "ㄌㄧㄡˋ",
+					"roman": "liù",
+					"gloss": "six (六)",
+					"sound": "六"
+				},
+				{
+					"text": "ㄑㄧ",
+					"roman": "qī",
+					"gloss": "seven (七)",
+					"sound": "七"
+				},
+				{
+					"text": "ㄐㄧㄡˇ",
+					"roman": "jiǔ",
+					"gloss": "nine (九)",
+					"sound": "九"
+				},
+				{
+					"text": "ㄩˇ",
+					"roman": "yǔ",
+					"gloss": "rain (雨)",
+					"sound": "雨"
+				},
+				{
+					"text": "ㄒㄩㄝˊ",
+					"roman": "xué",
+					"gloss": "to study (學)",
+					"sound": "學"
+				},
+				{
+					"text": "ㄔ",
+					"roman": "chī",
+					"gloss": "to eat (吃)",
+					"sound": "吃"
+				},
+				{
+					"text": "ㄏㄜ",
+					"roman": "hē",
+					"gloss": "to drink (喝)",
+					"sound": "喝"
+				},
+				{
+					"text": "ㄕㄨ",
+					"roman": "shū",
+					"gloss": "book (書)",
+					"sound": "書"
+				},
+				{
+					"text": "ㄕㄢ",
+					"roman": "shān",
+					"gloss": "mountain (山)",
+					"sound": "山"
+				},
+				{
+					"text": "ㄖˋ",
+					"roman": "rì",
+					"gloss": "sun, day (日)",
+					"sound": "日"
+				},
+				{
+					"text": "ㄩㄝˋ",
+					"roman": "yuè",
+					"gloss": "moon, month (月)",
+					"sound": "月"
+				},
+				{
+					"text": "ㄋㄧㄢˊ",
+					"roman": "nián",
+					"gloss": "year (年)",
+					"sound": "年"
+				},
+				{
+					"text": "ㄊㄧㄢ",
+					"roman": "tiān",
+					"gloss": "day, sky (天)",
+					"sound": "天"
+				},
+				{
+					"text": "ㄍㄜ",
+					"roman": "gē",
+					"gloss": "older brother (哥)",
+					"sound": "哥"
+				},
+				{
+					"text": "ㄉㄧˋ",
+					"roman": "dì",
+					"gloss": "younger brother (弟)",
+					"sound": "弟"
+				},
+				{
+					"text": "ㄓㄨㄥ",
+					"roman": "zhōng",
+					"gloss": "middle (中)",
+					"sound": "中"
+				},
+				{
+					"text": "ㄦˋ",
+					"roman": "èr",
+					"gloss": "two (二)",
+					"sound": "二"
+				},
+				{
+					"text": "ㄈㄢˋ",
+					"roman": "fàn",
+					"gloss": "meal, rice (飯)",
+					"sound": "飯"
+				}
+			]
+		}
+	]
+}

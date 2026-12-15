@@ -3,7 +3,17 @@
 import { t } from '#lib/i18n/index.ts';
 import type { Report, ReportScope } from '#lib/api/safety.ts';
 
-export const REASONS = ['spam', 'harassment', 'hate', 'sexual', 'violence', 'selfHarm', 'personalInfo', 'impersonation', 'other'] as const;
+export const REASONS = [
+	'spam',
+	'harassment',
+	'hate',
+	'sexual',
+	'violence',
+	'selfHarm',
+	'personalInfo',
+	'impersonation',
+	'other'
+] as const;
 export type Reason = (typeof REASONS)[number];
 
 export const ACTIONS = ['dismiss', 'hide', 'unhide', 'warn', 'suspend'] as const;
@@ -80,7 +90,10 @@ export function targetLabel(kind: string): string {
  * The actions a moderator may take on a report: suspending is the server administrator's; hiding is for content
  * (unhide only when hidden by a hide this queue may lift, hide only when not hidden); an open report can be dismissed.
  */
-export function actionsFor(scope: ReportScope, r: Pick<Report, 'target' | 'status' | 'hidden' | 'hiddenHere'>): Action[] {
+export function actionsFor(
+	scope: ReportScope,
+	r: Pick<Report, 'target' | 'status' | 'hidden' | 'hiddenHere'>
+): Action[] {
 	const allowed = scope.kind === 'server' ? ACTIONS : GROUP_ADMIN_ACTIONS;
 	return allowed.filter((a) => {
 		if (CONTENT_ONLY_ACTIONS.includes(a) && r.target.kind === 'user') return false;
@@ -93,7 +106,6 @@ export function actionsFor(scope: ReportScope, r: Pick<Report, 'target' | 'statu
 }
 
 // Control characters other than the line break and the tab, and the Unicode line and paragraph separators.
-// eslint-disable-next-line no-control-regex
 const CONTROL = new RegExp('[\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f\\u2028\\u2029]');
 
 /** textProblem says why a note or a message cannot be sent ('' when it can): too long, or a control character. */

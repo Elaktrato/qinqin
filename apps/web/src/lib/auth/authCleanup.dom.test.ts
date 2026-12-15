@@ -19,7 +19,10 @@ const empty = async () => (await fake.keys()).filter((n) => n.startsWith('qinqin
 beforeEach(() => {
 	fake = new FakeCacheStorage();
 	vi.stubGlobal('caches', fake);
-	vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 204 })));
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(async () => new Response('', { status: 204 }))
+	);
 	localStorage.clear();
 	app = createAppContext(fakeDeps(undefined, { local: () => localStorage, window: null }));
 	stop = app.start();

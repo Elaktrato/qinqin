@@ -209,7 +209,12 @@ describe('theme store', () => {
 		await store.setUser(1);
 		await store.save({ light: { theme: 'nord', accent: 'glacier' } });
 		expect(deps.saveRow).toHaveBeenCalledWith(
-			expect.objectContaining({ version: 1, mode: 'light', future: 1, light: { theme: 'nord', accent: 'glacier' } })
+			expect.objectContaining({
+				version: 1,
+				mode: 'light',
+				future: 1,
+				light: { theme: 'nord', accent: 'glacier' }
+			})
 		);
 		expect(panel()).toBe('#2e3440');
 		expect(store.appearance.light.theme).toBe('nord');
@@ -333,7 +338,13 @@ describe('theme store', () => {
 			const store = createThemeStore(deps);
 			await store.start();
 			await store.setUser(1);
-			expect(store.themes.map((t) => t.id)).toEqual(['qinqin-day', 'qinqin-night', 'nord', 'qinqin-contrast-dark', 'own-sunset']);
+			expect(store.themes.map((t) => t.id)).toEqual([
+				'qinqin-day',
+				'qinqin-night',
+				'nord',
+				'qinqin-contrast-dark',
+				'own-sunset'
+			]);
 			expect(store.ownThemes.map((t) => t.id)).toEqual(['own-sunset']);
 			expect(panel()).toBe('#202030');
 			expect(loadLastTokens(storage)!.dark.vars['--panel']).toBe('#202030');

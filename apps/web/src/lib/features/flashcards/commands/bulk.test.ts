@@ -29,7 +29,13 @@ beforeEach(() => {
 
 const AT = '2026-11-30T10:00:00Z';
 const vocab = card('c-vocab-42', 42, ['deck-1'], '2026-01-01T00:00:00Z', '你好');
-const companion: StudyCard = { id: 'c-writing-42', kind: 'writing', entryId: 42, deckIds: ['deck-1'], createdAt: '2026-01-03T00:00:00Z' };
+const companion: StudyCard = {
+	id: 'c-writing-42',
+	kind: 'writing',
+	entryId: 42,
+	deckIds: ['deck-1'],
+	createdAt: '2026-01-03T00:00:00Z'
+};
 const dupe = card('01DUPE', 42, ['deck-2'], '2026-01-02T00:00:00Z');
 const other = card('c-vocab-43', 43, ['deck-1']);
 
@@ -52,29 +58,44 @@ function serve(rows: StudyCard[], fail: (n: number) => boolean = () => false): v
 	});
 }
 
-const bodyOf = (key: string) => writtenRows().find((entry) => entry.key === key)?.body as Record<string, unknown> | undefined;
+const bodyOf = (key: string) =>
+	writtenRows().find((entry) => entry.key === key)?.body as Record<string, unknown> | undefined;
 
 describe('bulkCards (#305)', () => {
 	useStudyStoreMocks();
 
-	it('moves exactly the chosen cards and their stored duplicates, not the word\'s companions', async () => {
+	it("moves exactly the chosen cards and their stored duplicates, not the word's companions", async () => {
 		serve([vocab, companion, dupe, other]);
-		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], { type: 'move', deckId: 'deck-3' });
-		expect(writtenRows().map((e) => e.key).sort()).toEqual(['card:01DUPE', 'card:c-vocab-42']);
+		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], {
+			type: 'move',
+			deckId: 'deck-3'
+		});
+		expect(
+			writtenRows()
+				.map((e) => e.key)
+				.sort()
+		).toEqual(['card:01DUPE', 'card:c-vocab-42']);
 		expect(bodyOf('card:c-vocab-42')?.deckIds).toEqual(['deck-3']);
 		expect(before.map((row) => row.id).sort()).toEqual(['01DUPE', 'c-vocab-42']);
 	});
 
 	it('refuses a deck that does not exist', async () => {
 		serve([vocab]);
-		await expect(bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], { type: 'move', deckId: 'ghost' })).rejects.toThrow(/not found/);
+		await expect(
+			bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], { type: 'move', deckId: 'ghost' })
+		).rejects.toThrow(/not found/);
 		expect(writtenRows()).toEqual([]);
 	});
 
 	it('writes many cards in chunks of 200, not one request per card', async () => {
 		const many = Array.from({ length: 450 }, (_, i) => card(`c-vocab-${1000 + i}`, 1000 + i, ['deck-1']));
 		serve(many);
-		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, many.map((c) => c.id), { type: 'suspend', at: AT });
+		const before = await bulkCards(
+			ctx.session.study,
+			WORKSPACE_ID,
+			many.map((c) => c.id),
+			{ type: 'suspend', at: AT }
+		);
 		expect(before).toHaveLength(450);
 		expect(pushBodies()).toHaveLength(3);
 		expect(writtenRows()).toHaveLength(450);
@@ -83,7 +104,10 @@ describe('bulkCards (#305)', () => {
 	it('suspends and unsuspends, leaving cards already in that state alone', async () => {
 		const held = { ...other, suspended: { at: AT, reason: 'manual' } };
 		serve([vocab, held]);
-		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42', 'c-vocab-43'], { type: 'suspend', at: AT });
+		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42', 'c-vocab-43'], {
+			type: 'suspend',
+			at: AT
+		});
 		expect(before.map((row) => row.id)).toEqual(['c-vocab-42']);
 		expect(bodyOf('card:c-vocab-42')?.suspended).toEqual({ at: AT, reason: 'manual' });
 		vi.mocked(fetch).mockClear();
@@ -102,7 +126,10 @@ describe('bulkCards (#305)', () => {
 
 	it('adds a tag only where it is missing and removes it ignoring case', async () => {
 		serve([{ ...vocab, tags: ['Leech'] }, other]);
-		const added = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42', 'c-vocab-43'], { type: 'tag', tag: ' leech ' });
+		const added = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42', 'c-vocab-43'], {
+			type: 'tag',
+			tag: ' leech '
+		});
 		expect(added.map((row) => row.id)).toEqual(['c-vocab-43']);
 		expect(bodyOf('card:c-vocab-43')?.tags).toEqual(['leech']);
 		vi.mocked(fetch).mockClear();
@@ -115,13 +142,17 @@ describe('bulkCards (#305)', () => {
 
 	it('refuses a tag that is not one word', async () => {
 		serve([vocab]);
-		await expect(bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], { type: 'tag', tag: 'two words' })).rejects.toThrow();
+		await expect(
+			bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], { type: 'tag', tag: 'two words' })
+		).rejects.toThrow();
 		expect(writtenRows()).toEqual([]);
 	});
 
 	it('deletes exactly the chosen cards (and duplicates), in one push', async () => {
 		serve([vocab, companion, dupe, other]);
-		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42', 'c-vocab-43'], { type: 'delete' });
+		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42', 'c-vocab-43'], {
+			type: 'delete'
+		});
 		expect(deletedKeys().sort()).toEqual(['card:01DUPE', 'card:c-vocab-42', 'card:c-vocab-43']);
 		expect(pushBodies()).toHaveLength(1);
 		expect(before.map((row) => row.id).sort()).toEqual(['01DUPE', 'c-vocab-42', 'c-vocab-43']);
@@ -131,14 +162,25 @@ describe('bulkCards (#305)', () => {
 		const many = Array.from({ length: 250 }, (_, i) => card(`c-vocab-${1000 + i}`, 1000 + i, ['deck-1']));
 		serve(many);
 		const seen: number[] = [];
-		await bulkCards(ctx.session.study, WORKSPACE_ID, many.map((c) => c.id), { type: 'tag', tag: 'x' }, { onProgress: (done) => seen.push(done) });
+		await bulkCards(
+			ctx.session.study,
+			WORKSPACE_ID,
+			many.map((c) => c.id),
+			{ type: 'tag', tag: 'x' },
+			{ onProgress: (done) => seen.push(done) }
+		);
 		expect(seen).toEqual([200, 250]);
 	});
 
 	it('a failure half way keeps the part that landed undoable', async () => {
 		const many = Array.from({ length: 250 }, (_, i) => card(`c-vocab-${1000 + i}`, 1000 + i, ['deck-1']));
 		serve(many, (n) => n === 2);
-		const err = await bulkCards(ctx.session.study, WORKSPACE_ID, many.map((c) => c.id), { type: 'suspend', at: AT }).catch((e: unknown) => e);
+		const err = await bulkCards(
+			ctx.session.study,
+			WORKSPACE_ID,
+			many.map((c) => c.id),
+			{ type: 'suspend', at: AT }
+		).catch((e: unknown) => e);
 		expect(err).toBeInstanceOf(PartialCardsError);
 		expect((err as PartialCardsError).rows).toHaveLength(200);
 	});
@@ -156,7 +198,10 @@ describe('bulkRestore (#305 undo)', () => {
 
 	it('puts the old state back in one push (the reset and the tags too)', async () => {
 		const before = [vocab, other];
-		serve([{ ...vocab, reset: { at: AT }, tags: ['x'] }, { ...other, reset: { at: AT } }]);
+		serve([
+			{ ...vocab, reset: { at: AT }, tags: ['x'] },
+			{ ...other, reset: { at: AT } }
+		]);
 		await bulkRestore(ctx.session.study, WORKSPACE_ID, before, { revive: false });
 		expect(pushBodies()).toHaveLength(1);
 		expect(bodyOf('card:c-vocab-42')).toEqual(vocab);

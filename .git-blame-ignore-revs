@@ -1,0 +1,5 @@
+# Commits that `git blame` skips (GitHub reads this file; locally: git config blame.ignoreRevsFile .git-blame-ignore-revs).
+# Only whole-tree mechanical changes go here, one full SHA per line with a comment line above it.
+
+# style: format the tree with Prettier (#410)
+0f2c925101fb85c2f46e857dfad1da43c7377565

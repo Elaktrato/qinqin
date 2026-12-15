@@ -30,7 +30,11 @@ describe('t', () => {
 	});
 
 	it('formats arguments and plurals with the active format locale', () => {
-		installCatalogue('xx', { 'test.due': '{n, plural, one {# card} other {# cards}}', 'test.hi': 'Hi {name}' }, 'de');
+		installCatalogue(
+			'xx',
+			{ 'test.due': '{n, plural, one {# card} other {# cards}}', 'test.hi': 'Hi {name}' },
+			'de'
+		);
 		expect(t(k('test.due'), { n: 1234 })).toBe('1.234 cards');
 		expect(t(k('test.hi'), { name: 'Li' })).toBe('Hi Li');
 		expect(getLanguage()).toBe('xx');
@@ -80,9 +84,9 @@ describe('loadCatalogue', () => {
 });
 
 describe('catalogueLanguage', () => {
-	it('every supported language has a catalogue file (else its start would load en and never match)', () => {
+	it('every supported language has a catalogue folder (else its start would load en and never match)', () => {
 		for (const lang of SUPPORTED_LANGUAGES) {
-			expect(existsSync(resolve(__dirname, 'messages', `${lang}.json`)), lang).toBe(true);
+			expect(existsSync(resolve(__dirname, 'messages', lang, 'index.ts')), lang).toBe(true);
 			expect(catalogueLanguage(lang)).toBe(lang);
 		}
 	});

@@ -13,7 +13,9 @@ vi.mock('#lib/api/adminOffsite.ts', () => ({
 	testOffsiteRestore: vi.fn()
 }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 import * as api from '#lib/api/adminOffsite.ts';
@@ -61,7 +63,9 @@ describe('OffsiteBackup', () => {
 	it('asks for the secret again when the endpoint changes', async () => {
 		render(OffsiteBackup, { context: ctx.context });
 		await screen.findByTestId('offsite-status');
-		await fireEvent.input(screen.getByLabelText('Endpoint'), { target: { value: 'https://elsewhere.example.com' } });
+		await fireEvent.input(screen.getByLabelText('Endpoint'), {
+			target: { value: 'https://elsewhere.example.com' }
+		});
 		expect(await screen.findByText('The target changed: enter the key or password again.')).toBeTruthy();
 		expect(screen.getByLabelText('Secret access key')).toBeTruthy();
 	});
@@ -72,14 +76,23 @@ describe('OffsiteBackup', () => {
 		await fireEvent.input(screen.getByLabelText('New passphrase'), { target: { value: 'short' } });
 		await fireEvent.input(screen.getByLabelText('Repeat the passphrase'), { target: { value: 'short' } });
 		expect(screen.getByText('The passphrase needs at least 12 characters.')).toBeTruthy();
-		await fireEvent.input(screen.getByLabelText('New passphrase'), { target: { value: 'a long enough passphrase' } });
+		await fireEvent.input(screen.getByLabelText('New passphrase'), {
+			target: { value: 'a long enough passphrase' }
+		});
 		expect(screen.getByText('The two passphrases differ.')).toBeTruthy();
 		expect(screen.getByRole('button', { name: 'Set passphrase' })).toHaveProperty('disabled', true);
-		await fireEvent.input(screen.getByLabelText('Repeat the passphrase'), { target: { value: 'a long enough passphrase' } });
+		await fireEvent.input(screen.getByLabelText('Repeat the passphrase'), {
+			target: { value: 'a long enough passphrase' }
+		});
 		vi.mocked(api.newOffsiteKey).mockResolvedValue(answer());
 		await fireEvent.click(screen.getByRole('button', { name: 'Set passphrase' }));
 		await confirmWithPassword('Make a new backup key?', 'Set passphrase', 'own-pass');
-		await waitFor(() => expect(api.newOffsiteKey).toHaveBeenCalledWith({ passphrase: 'a long enough passphrase', currentPassword: 'own-pass' }));
+		await waitFor(() =>
+			expect(api.newOffsiteKey).toHaveBeenCalledWith({
+				passphrase: 'a long enough passphrase',
+				currentPassword: 'own-pass'
+			})
+		);
 		expect(await screen.findByText('The new passphrase is set.')).toBeTruthy();
 		expect(screen.getByLabelText<HTMLInputElement>('New passphrase').value).toBe('');
 	});
@@ -92,17 +105,25 @@ describe('OffsiteBackup', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Test restore' }));
 		await waitFor(() => expect(api.testOffsiteRestore).toHaveBeenCalledWith('my passphrase'));
 		expect(await screen.findByText('The restore test has started. This page shows when it is done.')).toBeTruthy();
-		vi.mocked(api.runOffsite).mockRejectedValue(new ApiError(409, JSON.stringify({ error: 'offsite_not_ready', message: 'x', reason: 'no_key' })));
+		vi.mocked(api.runOffsite).mockRejectedValue(
+			new ApiError(409, JSON.stringify({ error: 'offsite_not_ready', message: 'x', reason: 'no_key' }))
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Back up now' }));
-		expect(await screen.findByText('Off-site backups are not set up yet. No backup passphrase is set.')).toBeTruthy();
+		expect(
+			await screen.findByText('Off-site backups are not set up yet. No backup passphrase is set.')
+		).toBeTruthy();
 	});
 
 	it('names the field the server refused', async () => {
-		vi.mocked(api.putOffsite).mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'invalid_offsite_setting', message: 'x', field: 'bucket' })));
+		vi.mocked(api.putOffsite).mockRejectedValue(
+			new ApiError(422, JSON.stringify({ error: 'invalid_offsite_setting', message: 'x', field: 'bucket' }))
+		);
 		render(OffsiteBackup, { context: ctx.context });
 		await screen.findByTestId('offsite-status');
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		await confirmWithPassword('Save the off-site backup settings?', 'Save', 'own-pass');
-		expect(await screen.findByText('Enter the bucket name: 3 to 63 lower-case letters, digits, dots and hyphens.')).toBeTruthy();
+		expect(
+			await screen.findByText('Enter the bucket name: 3 to 63 lower-case letters, digits, dots and hyphens.')
+		).toBeTruthy();
 	});
 });

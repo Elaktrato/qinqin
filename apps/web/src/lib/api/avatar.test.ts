@@ -23,13 +23,16 @@ describe('docs/contracts/auth/avatar.json from the client', () => {
 		expect(form.get('file')).toBeInstanceOf(Blob);
 	});
 
-	it('removes your own picture and, for an administrator, another user\'s', async () => {
+	it("removes your own picture and, for an administrator, another user's", async () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 204 }));
 		await removeAvatar();
 		await removeUserAvatar(7, { currentPassword: 'pw' });
 		const calls = vi.mocked(fetch).mock.calls as [string, RequestInit][];
 		expect([calls[0][0], calls[0][1].method]).toEqual([fixture.remove.request.path, fixture.remove.request.method]);
-		expect([calls[1][0], calls[1][1].method]).toEqual([fixture.admin_remove.request.path.replace('{id}', '7'), 'DELETE']);
+		expect([calls[1][0], calls[1][1].method]).toEqual([
+			fixture.admin_remove.request.path.replace('{id}', '7'),
+			'DELETE'
+		]);
 		// re-authenticated since contract 146 (#367)
 		expect(JSON.parse(String(calls[1][1].body))).toEqual({ currentPassword: 'pw' });
 	});
@@ -48,8 +51,14 @@ describe('avatarObjectUrl', () => {
 	beforeEach(() => {
 		made = 0;
 		revoked.length = 0;
-		vi.stubGlobal('fetch', vi.fn(async () => new Response(new Blob(['jpg']), { status: 200 })));
-		vi.stubGlobal('URL', { createObjectURL: () => `blob:pic-${++made}`, revokeObjectURL: (u: string) => revoked.push(u) });
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response(new Blob(['jpg']), { status: 200 }))
+		);
+		vi.stubGlobal('URL', {
+			createObjectURL: () => `blob:pic-${++made}`,
+			revokeObjectURL: (u: string) => revoked.push(u)
+		});
 	});
 	afterEach(() => vi.unstubAllGlobals());
 
@@ -72,7 +81,7 @@ describe('avatarObjectUrl', () => {
 		expect(await avatarObjectUrl(cache, '/api/avatars/1/x')).toBe('blob:pic-1');
 	});
 
-	it('never fetches a path that is not this server\'s API', async () => {
+	it("never fetches a path that is not this server's API", async () => {
 		const cache = new AvatarCache();
 		await expect(avatarObjectUrl(cache, 'https://elsewhere.example/a.jpg')).rejects.toThrow();
 		await expect(avatarObjectUrl(cache, '//elsewhere.example/a.jpg')).rejects.toThrow();
@@ -86,13 +95,19 @@ describe('avatarObjectUrl: object URLs are never left behind', () => {
 	beforeEach(() => {
 		made = 0;
 		revoked.length = 0;
-		vi.stubGlobal('URL', { createObjectURL: () => `blob:pic-${++made}`, revokeObjectURL: (u: string) => revoked.push(u) });
+		vi.stubGlobal('URL', {
+			createObjectURL: () => `blob:pic-${++made}`,
+			revokeObjectURL: (u: string) => revoked.push(u)
+		});
 	});
 	afterEach(() => vi.unstubAllGlobals());
 
 	it('revokes a picture that arrives after the session cleared the cache', async () => {
 		let answer: (r: Response) => void = () => undefined;
-		vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((r) => (answer = r))));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(() => new Promise<Response>((r) => (answer = r)))
+		);
 		const cache = new AvatarCache();
 		const late = avatarObjectUrl(cache, '/api/avatars/1/aaaa');
 		cache.clear();
@@ -103,7 +118,10 @@ describe('avatarObjectUrl: object URLs are never left behind', () => {
 	});
 
 	it('revokes the old picture of a user when a new one is loaded, keeping both sizes of the new one', async () => {
-		vi.stubGlobal('fetch', vi.fn(async () => new Response('jpg', { status: 200 })));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('jpg', { status: 200 }))
+		);
 		const cache = new AvatarCache();
 		await avatarObjectUrl(cache, '/api/avatars/1/aaaa?size=64');
 		await avatarObjectUrl(cache, '/api/avatars/1/aaaa');

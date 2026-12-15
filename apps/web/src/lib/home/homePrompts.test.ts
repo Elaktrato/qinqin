@@ -21,7 +21,12 @@ const fixture = JSON.parse(
 	row: unknown;
 	snoozeDays: number;
 	parse: { name: string; value: unknown; expect: unknown }[];
-	write: { name: string; stored: unknown; change: { levelCheck?: Record<string, string>; milestonesHiddenAt?: string }; expect: unknown }[];
+	write: {
+		name: string;
+		stored: unknown;
+		change: { levelCheck?: Record<string, string>; milestonesHiddenAt?: string };
+		expect: unknown;
+	}[];
 	snooze: { name: string; levelCheck: Record<string, string>; language: string; now: string; snoozed: boolean }[];
 	card: { name: string; milestonesHiddenAt: string | null; reachedAt: string[]; expect: string[] }[];
 };
@@ -59,9 +64,15 @@ describe('mergeHomePrompts', () => {
 	it('keeps the later stamp of each member', () => {
 		expect(
 			mergeHomePrompts(
-				{ levelCheck: { zh: '2026-12-01T00:00:00Z', ja: '2026-12-05T00:00:00Z' }, milestonesHiddenAt: '2026-12-07T00:00:00Z' },
+				{
+					levelCheck: { zh: '2026-12-01T00:00:00Z', ja: '2026-12-05T00:00:00Z' },
+					milestonesHiddenAt: '2026-12-07T00:00:00Z'
+				},
 				{ levelCheck: { zh: '2026-12-03T00:00:00Z' }, milestonesHiddenAt: null }
 			)
-		).toEqual({ levelCheck: { zh: '2026-12-03T00:00:00Z', ja: '2026-12-05T00:00:00Z' }, milestonesHiddenAt: '2026-12-07T00:00:00Z' });
+		).toEqual({
+			levelCheck: { zh: '2026-12-03T00:00:00Z', ja: '2026-12-05T00:00:00Z' },
+			milestonesHiddenAt: '2026-12-07T00:00:00Z'
+		});
 	});
 });

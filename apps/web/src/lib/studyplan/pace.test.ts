@@ -3,7 +3,16 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/studyplan/pace.json';
-import { AHEAD_DAYS, HEAVY_REVIEWS_PER_DAY, HEAVY_WORDS_PER_DAY, MAX_PROJECTION_DAYS, RECENT_DAYS, REVIEWS_PER_NEW_WORD, planPace, type PaceInput } from './pace';
+import {
+	AHEAD_DAYS,
+	HEAVY_REVIEWS_PER_DAY,
+	HEAVY_WORDS_PER_DAY,
+	MAX_PROJECTION_DAYS,
+	RECENT_DAYS,
+	REVIEWS_PER_NEW_WORD,
+	planPace,
+	type PaceInput
+} from './pace';
 
 describe('studyplan/pace', () => {
 	it('uses the contract constants', () => {

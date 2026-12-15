@@ -6,7 +6,12 @@ import { concat, hz, mix, noise, silence, tone } from '#lib/testing/speechSignal
 const RATE = 16000;
 
 function frames(spec: Array<[number | null, number?]>): PitchFrame[] {
-	return spec.map(([f, ap], i) => ({ time: i * 0.01, hz: f, aperiodicity: ap ?? (f === null ? 1 : 0.05), energy: f === null ? 0 : 0.2 }));
+	return spec.map(([f, ap], i) => ({
+		time: i * 0.01,
+		hz: f,
+		aperiodicity: ap ?? (f === null ? 1 : 0.05),
+		energy: f === null ? 0 : 0.2
+	}));
 }
 
 describe('semitones', () => {
@@ -44,7 +49,7 @@ describe('toContour', () => {
 		expect(c.medianHz).toBeLessThan(206);
 	});
 
-	it('measures semitones from the speaker\'s median and trims the silence around the voice', () => {
+	it("measures semitones from the speaker's median and trims the silence around the voice", () => {
 		const x = concat(
 			silence(RATE, 0.2),
 			tone({ sampleRate: RATE, seconds: 0.3, f0: 200 }),
@@ -66,7 +71,11 @@ describe('toContour', () => {
 	});
 
 	it('leaves a noise burst unvoiced', () => {
-		const x = concat(noise(RATE, 0.3, 0.3, 3), tone({ sampleRate: RATE, seconds: 0.4, f0: 160 }), silence(RATE, 0.1));
+		const x = concat(
+			noise(RATE, 0.3, 0.3, 3),
+			tone({ sampleRate: RATE, seconds: 0.4, f0: 160 }),
+			silence(RATE, 0.1)
+		);
 		const c = toContour(trackPitch(x, RATE));
 		expect(c.start).toBeGreaterThan(0.26);
 		for (const p of c.points.filter((p) => p.time > 0.35 && p.time < 0.65)) expect(p.st).not.toBeNull();

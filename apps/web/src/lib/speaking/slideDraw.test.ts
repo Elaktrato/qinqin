@@ -41,19 +41,43 @@ describe('the voice-message bars (#492)', () => {
 
 	it('draws one rounded bar per level, as tall as its level, a silent one still visible', () => {
 		const r = recorder();
-		drawTrack(r.ctx, size, ink, { track: 'take', voice: { bars: new Float32Array([0, 0.5, 1]), contour: null }, step: 0.05, shift: 0, axis, top: null, head: null });
+		drawTrack(r.ctx, size, ink, {
+			track: 'take',
+			voice: { bars: new Float32Array([0, 0.5, 1]), contour: null },
+			step: 0.05,
+			shift: 0,
+			axis,
+			top: null,
+			head: null
+		});
 		expect(r.bars).toHaveLength(3);
 		expect(r.bars.map((b) => b.h)).toEqual([3, 17, 34]);
 		expect(r.bars.every((b) => b.paint === 'fill' && b.colour === 'teal' && b.alpha === 1)).toBe(true);
 		// Shifted by the offset: the same bars, further right on the time line.
 		const s = recorder();
-		drawTrack(s.ctx, size, ink, { track: 'take', voice: { bars: new Float32Array([0, 0.5, 1]), contour: null }, step: 0.05, shift: 0.2, axis, top: null, head: null });
+		drawTrack(s.ctx, size, ink, {
+			track: 'take',
+			voice: { bars: new Float32Array([0, 0.5, 1]), contour: null },
+			step: 0.05,
+			shift: 0.2,
+			axis,
+			top: null,
+			head: null
+		});
 		expect(s.bars[0].x - r.bars[0].x).toBeCloseTo(20, 6);
 	});
 
 	it('while it plays, fills in the bars heard and fades the rest', () => {
 		const r = recorder();
-		drawTrack(r.ctx, size, ink, { track: 'model', voice: { bars: new Float32Array([1, 1, 1, 1]), contour: null }, step: 0.25, shift: 0, axis, top: null, head: 0.5 });
+		drawTrack(r.ctx, size, ink, {
+			track: 'model',
+			voice: { bars: new Float32Array([1, 1, 1, 1]), contour: null },
+			step: 0.25,
+			shift: 0,
+			axis,
+			top: null,
+			head: 0.5
+		});
 		expect(r.bars.map((b) => b.alpha)).toEqual([1, 1, 0.35, 0.35]);
 		expect(r.lines).toContain(50);
 	});

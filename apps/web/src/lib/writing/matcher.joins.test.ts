@@ -15,10 +15,12 @@ const chars: Record<string, Pt[][]> = Object.fromEntries(
 	Object.entries(fixtures.chars as Record<string, number[][]>).map(([ch, ms]) => [ch, ms.map(unflat)])
 );
 const links = fixtures.links as Record<string, ('near' | 'flow' | null)[]>;
-const cases = (fixtures.cases as { name: string; char: string; next: number; ink: number[]; expect: Expect }[]).map((c) => ({
-	...c,
-	ink: unflat(c.ink)
-}));
+const cases = (fixtures.cases as { name: string; char: string; next: number; ink: number[]; expect: Expect }[]).map(
+	(c) => ({
+		...c,
+		ink: unflat(c.ink)
+	})
+);
 
 describe('which strokes the pen joins (joinLink)', () => {
 	for (const [ch, want] of Object.entries(links)) {
@@ -67,11 +69,17 @@ describe('a flow join covers two strokes, never three', () => {
 		const yi = chars['以'];
 		expect(matchStroke([...yi[0], ...yi[1]], yi, 0)).toMatchObject({ kind: 'match', strokes: [0, 1] });
 		expect(matchStroke([...yi[1], ...yi[2]], yi, 1)).toMatchObject({ kind: 'match', strokes: [1, 2] });
-		expect(matchStroke([...yi[0], ...yi[1], ...yi[2]], yi, 0)).not.toMatchObject({ kind: 'match', strokes: [0, 1, 2] });
+		expect(matchStroke([...yi[0], ...yi[1], ...yi[2]], yi, 0)).not.toMatchObject({
+			kind: 'match',
+			strokes: [0, 1, 2]
+		});
 	});
 	it('ふ: 2+3 and 3+4 by the flow rule, but 2+3+4 in one motion is not a join', () => {
 		const fu = chars['ふ'];
-		expect(matchStroke([...fu[1], ...fu[2], ...fu[3]], fu, 1)).not.toMatchObject({ kind: 'match', strokes: [1, 2, 3] });
+		expect(matchStroke([...fu[1], ...fu[2], ...fu[3]], fu, 1)).not.toMatchObject({
+			kind: 'match',
+			strokes: [1, 2, 3]
+		});
 		expect(matchStroke([...fu[2], ...fu[3]], fu, 2)).toMatchObject({ kind: 'match', strokes: [2, 3] });
 	});
 });

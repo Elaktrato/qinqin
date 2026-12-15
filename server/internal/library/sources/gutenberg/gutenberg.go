@@ -260,7 +260,7 @@ func (a *adapter) download(ctx context.Context) (*catalog, error) {
 	}
 	cat, err := parseCatalog(data)
 	if err != nil {
-		a.c.Invalidate(u) // do not let a bad body stick for the TTL
+		_ = a.c.Invalidate(u) // do not let a bad body stick for the TTL
 		return nil, err
 	}
 	a.indexPinyin(ctx, cat)
@@ -397,7 +397,7 @@ func (a *adapter) Fetch(ctx context.Context, sourceID string) (sources.Imported,
 	}
 	_, chapters, err := epub.Parse(bytes.NewReader(body), int64(len(body)))
 	if err != nil {
-		a.c.Invalidate(epubURL)
+		_ = a.c.Invalidate(epubURL)
 		return sources.Imported{}, err
 	}
 	attr := []string{"Project Gutenberg #" + w.id, w.title}

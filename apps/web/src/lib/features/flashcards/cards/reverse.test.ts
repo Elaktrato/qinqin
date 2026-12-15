@@ -2,11 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Entry } from '#lib/api/types.ts';
 import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
-import {
-	acceptedReverseAnswers,
-	buildReverseFront,
-	suggestReverseGrade
-} from './reverse';
+import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
 
 function sense(gloss: string, dictionaryName = 'CC-CEDICT') {
 	return { dictionaryId: 1, dictionaryName, packId: 'p', license: 'l', attribution: 'a', gloss };
@@ -41,9 +37,7 @@ describe('buildReverseFront', () => {
 	});
 
 	it('falls back to the flat senses, capped at three', () => {
-		const front = buildReverseFront(
-			entry({ senses: [sense('1'), sense('2'), sense('3'), sense('4')] })
-		);
+		const front = buildReverseFront(entry({ senses: [sense('1'), sense('2'), sense('3'), sense('4')] }));
 		expect(front).toEqual({ pos: [], glosses: ['1', '2', '3'] });
 	});
 
@@ -52,13 +46,21 @@ describe('buildReverseFront', () => {
 			{ pos: ['noun'], tags: [], glosses: ['(slang) prostitute'] },
 			{ pos: ['noun'], tags: [], glosses: ['fowl', 'chicken'] }
 		] as unknown as Entry['senseGroups'];
-		expect(buildReverseFront(entry({ senseGroups: groups }))).toEqual({ pos: ['noun'], glosses: ['fowl', 'chicken'] });
-		const mixed = [{ pos: ['noun'], tags: [], glosses: ['yellow', 'vulgar; lewd; pornographic'] }] as unknown as Entry['senseGroups'];
+		expect(buildReverseFront(entry({ senseGroups: groups }))).toEqual({
+			pos: ['noun'],
+			glosses: ['fowl', 'chicken']
+		});
+		const mixed = [
+			{ pos: ['noun'], tags: [], glosses: ['yellow', 'vulgar; lewd; pornographic'] }
+		] as unknown as Entry['senseGroups'];
 		expect(buildReverseFront(entry({ senseGroups: mixed }))).toEqual({ pos: ['noun'], glosses: ['yellow'] });
-		expect(buildReverseFront(entry({ senses: [sense('(slang) prostitute'), sense('fowl')] }))).toEqual({ pos: [], glosses: ['fowl'] });
+		expect(buildReverseFront(entry({ senses: [sense('(slang) prostitute'), sense('fowl')] }))).toEqual({
+			pos: [],
+			glosses: ['fowl']
+		});
 	});
 
-	it('prompts with the pinned reading\'s first meaning (#346)', () => {
+	it("prompts with the pinned reading's first meaning (#346)", () => {
 		const groups = [
 			{ pos: [], tags: ['reading:hē'], glosses: ['to drink'] },
 			{ pos: [], tags: ['reading:hè'], glosses: ['to shout'] }
@@ -66,7 +68,7 @@ describe('buildReverseFront', () => {
 		expect(buildReverseFront(entry({ senseGroups: groups }), 'hè')).toEqual({ pos: [], glosses: ['to shout'] });
 	});
 
-	it('prompts with the first dictionary of the person\'s order, never a hidden one (#503)', () => {
+	it("prompts with the first dictionary of the person's order, never a hidden one (#503)", () => {
 		const groups = [
 			{ dictionaryId: 1, dictionaryName: 'JMdict', pos: ['n'], tags: [], glosses: ['liked'] },
 			{ dictionaryId: 2, dictionaryName: 'Short', pos: [], tags: ['short'], glosses: ['likeable'] },
@@ -77,9 +79,19 @@ describe('buildReverseFront', () => {
 			hidden: new Set(hidden)
 		});
 		expect(buildReverseFront(entry({ senseGroups: groups }))).toEqual({ pos: ['n'], glosses: ['liked'] });
-		expect(buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [2, 1] }))).toEqual({ pos: [], glosses: ['likeable'] });
-		expect(buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [3, 2, 1] }, [3]))).toEqual({ pos: [], glosses: ['likeable'] });
-		expect(buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [3, 2, 1], lookupHiddenDictionaries: [3, 2] }))).toEqual({ pos: ['n'], glosses: ['liked'] });
+		expect(buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [2, 1] }))).toEqual(
+			{ pos: [], glosses: ['likeable'] }
+		);
+		expect(
+			buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [3, 2, 1] }, [3]))
+		).toEqual({ pos: [], glosses: ['likeable'] });
+		expect(
+			buildReverseFront(
+				entry({ senseGroups: groups }),
+				undefined,
+				view({ dictionaryOrder: [3, 2, 1], lookupHiddenDictionaries: [3, 2] })
+			)
+		).toEqual({ pos: ['n'], glosses: ['liked'] });
 	});
 
 	it('never contains the written form', () => {

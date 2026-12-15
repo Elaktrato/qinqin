@@ -1,4 +1,3 @@
-
 // The session (#377, docs/contracts/auth/session-cookie.json): the token's first half is an HttpOnly cookie the page
 // never sees. The page keeps the second half, the session key, under SESSION_KEY: half of the credential (useless
 // without the cookie, but never to be logged or put in a URL), and
@@ -99,18 +98,12 @@ export function isWorkspaceGoneResponse(status: number, code: string | undefined
 	return status === 404 && code === WORKSPACE_GONE_CODE;
 }
 
-
 /** True for the 403 body of a restricted session (`password_change_required`, `mfa_enrollment_required`). */
 export function isRestrictionResponse(status: number, code: string | undefined): boolean {
 	return status === 403 && code !== undefined && RESTRICTION_CODES.has(code);
 }
 
-
-const RESTRICTION_CODES: ReadonlySet<string> = new Set([
-	'password_change_required',
-	'mfa_enrollment_required'
-]);
-
+const RESTRICTION_CODES: ReadonlySet<string> = new Set(['password_change_required', 'mfa_enrollment_required']);
 
 // Only used when storage refuses the write (blocked or private mode): the
 // session then lasts until the tab is closed instead of failing at once.
@@ -203,7 +196,9 @@ export function sessionHeaders(path: string, auth = true): Record<string, string
 	const key = getSessionKey();
 	if (key !== null) return { [CSRF_HEADER]: key };
 	const legacy = getLegacyToken();
-	return legacy !== null ? { authorization: `Bearer ${legacy}`, [CSRF_HEADER]: NO_SESSION } : { [CSRF_HEADER]: NO_SESSION };
+	return legacy !== null
+		? { authorization: `Bearer ${legacy}`, [CSRF_HEADER]: NO_SESSION }
+		: { [CSRF_HEADER]: NO_SESSION };
 }
 
 // The bearer token goes only to this app's own API: a same-origin absolute
@@ -235,7 +230,10 @@ export function notifyUnauthorized(sentAs: string | null = getToken()): void {
  */
 async function request(path: string, options: ApiOptions): Promise<Response> {
 	const sentAs = getToken();
-	const headers: Record<string, string> = { accept: 'application/json', ...sessionHeaders(path, options.auth !== false) };
+	const headers: Record<string, string> = {
+		accept: 'application/json',
+		...sessionHeaders(path, options.auth !== false)
+	};
 
 	const hasBody = options.body !== undefined;
 	// FormData is passed through untouched: the browser must set the

@@ -38,7 +38,6 @@ const (
 )
 
 var (
-	idPattern       = regexp.MustCompile(`^[a-z][a-z0-9]{1,23}$`)
 	languagePattern = regexp.MustCompile(`^[a-z]{2,3}$`)
 	reviewerPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,39}$`)
 	bases           = []string{"agent", "picture", "owner"}

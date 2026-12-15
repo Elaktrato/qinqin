@@ -4,7 +4,14 @@
 // Good, anything wrong Again.
 
 import { parseTypedTones } from '#lib/exercises/tonePairs.ts';
-import { cleanReadings, pinyinReadings, tonePadLabels, toneVerdict, type Tone, type ToneVerdict } from '#lib/exercises/tones.ts';
+import {
+	cleanReadings,
+	pinyinReadings,
+	tonePadLabels,
+	toneVerdict,
+	type Tone,
+	type ToneVerdict
+} from '#lib/exercises/tones.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 import type { PairWord } from './words';
 

@@ -10,7 +10,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
-	import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
+	import { availableDrillIds, deviceStorage } from '#lib/features/practice/applies.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { drillsDue, studyAllSub, studyTiles } from '#lib/home/studyHub.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -53,7 +53,7 @@
 				if (mine !== seq) return;
 				const now = Date.now();
 				const ctx = contextForData(session.zone, history, ws.id, now);
-				const ids = availableDrills(ws.language, deviceStorage()).map((d) => d.id);
+				const ids = availableDrillIds(ws.language, deviceStorage());
 				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);
 				mistakes = notebookItems(history).length;
 			},
@@ -72,7 +72,9 @@
 	});
 
 	const grammar = $derived(planner.grammarOn && planner.setup?.grammar ? planner.grammarDue : null);
-	const tiles = $derived(studyTiles(members, { cards: planner.cardsToday, drills, grammar: planner.grammarDue, mistakes }));
+	const tiles = $derived(
+		studyTiles(members, { cards: planner.cardsToday, drills, grammar: planner.grammarDue, mistakes })
+	);
 	const sub = $derived(studyAllSub({ cards: planner.cardsToday, grammar }));
 
 	// A later navigation here: afterNavigate runs after the layout's, which closes the modal on every navigation.
@@ -104,11 +106,21 @@
 	{/if}
 	<ul class="tiles" aria-label={t('study.place.tools')}>
 		{#each tiles as tile (tile.id)}
-			<li><IconTile label={tile.label} href={tile.href} icon={tile.icon} badge={tile.badge} badgeLabel={tile.badgeLabel} /></li>
+			<li>
+				<IconTile
+					label={tile.label}
+					href={tile.href}
+					icon={tile.icon}
+					badge={tile.badge}
+					badgeLabel={tile.badgeLabel}
+				/>
+			</li>
 		{/each}
 	</ul>
 	{#if look.koi}
-		<div class="pond" aria-hidden="true"><KoiField seed={5} count={5} height={180} place="top" still={!look.waterMotion} /></div>
+		<div class="pond" aria-hidden="true">
+			<KoiField seed={5} count={5} height={180} place="top" still={!look.waterMotion} />
+		</div>
 	{/if}
 </div>
 

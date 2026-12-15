@@ -31,18 +31,24 @@ const reviewParseFixture: unknown = JSON.parse(
 const UTC = studyDay([]);
 const TOKYO = studyDay([{ zone: 'Asia/Tokyo', from: null }]);
 
-function ev(
-	n: number,
-	ts: string,
-	grade: ReviewGrade = 1,
-	mode: StudyCardKind = 'vocab'
-): ReviewEvent {
+function ev(n: number, ts: string, grade: ReviewGrade = 1, mode: StudyCardKind = 'vocab'): ReviewEvent {
 	return build.review({ id: build.eventId(n), cardId: `c${n}`, ts, grade, mode });
 }
 
 describe('BASE_XP', () => {
 	it('has the per-kind base values', () => {
-		expect(BASE_XP).toEqual({ vocab: 10, sentence: 15, writing: 20, tone: 8, reverse: 10, cloze: 15, read: 15, listening: 10, dictation: 10, speaking: 10 });
+		expect(BASE_XP).toEqual({
+			vocab: 10,
+			sentence: 15,
+			writing: 20,
+			tone: 8,
+			reverse: 10,
+			cloze: 15,
+			read: 15,
+			listening: 10,
+			dictation: 10,
+			speaking: 10
+		});
 	});
 });
 
@@ -104,7 +110,18 @@ describe('xpByKind', () => {
 			ev(3, '2026-01-02T01:00:00Z', 1, 'writing')
 		];
 		const by = xpByKind(r);
-		expect(by).toEqual({ vocab: 20, sentence: 0, writing: 45, tone: 0, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0, speaking: 0 });
+		expect(by).toEqual({
+			vocab: 20,
+			sentence: 0,
+			writing: 45,
+			tone: 0,
+			reverse: 0,
+			cloze: 0,
+			read: 0,
+			listening: 0,
+			dictation: 0,
+			speaking: 0
+		});
 		expect(xpFromReviews(r, UTC.dayOf) - (by.vocab + by.sentence + by.writing + by.tone)).toBe(20);
 	});
 });
@@ -141,11 +158,7 @@ describe('dailyStreak', () => {
 	});
 
 	it('counts consecutive days back from today', () => {
-		const r = [
-			ev(1, '2026-01-08T10:00:00Z'),
-			ev(2, '2026-01-09T10:00:00Z'),
-			ev(3, '2026-01-10T01:00:00Z')
-		];
+		const r = [ev(1, '2026-01-08T10:00:00Z'), ev(2, '2026-01-09T10:00:00Z'), ev(3, '2026-01-10T01:00:00Z')];
 		expect(dailyStreak(r, now, UTC)).toEqual({ current: 3, best: 3, todayDone: true });
 	});
 
@@ -198,39 +211,55 @@ describe('streakRuns', () => {
 	});
 });
 
-describe('the learner\'s day', () => {
+describe("the learner's day", () => {
 	it('counts a Tokyo evening and the next morning as two XP days and a streak of 2', () => {
 		// 14:00Z = 23:00 on the 9th in Tokyo, 15:30Z = 00:30 on the 10th.
 		const r = [ev(1, '2026-01-09T14:00:00Z'), ev(2, '2026-01-09T15:30:00Z')];
 		expect(xpFromReviews(r, UTC.dayOf)).toBe(10 + 10 + 10);
 		expect(xpFromReviews(r, TOKYO.dayOf)).toBe(10 + 10 + 10 + 10);
-		expect(dailyStreak(r, Date.parse('2026-01-09T16:00:00Z'), UTC)).toEqual({ current: 1, best: 1, todayDone: true });
-		expect(dailyStreak(r, Date.parse('2026-01-09T16:00:00Z'), TOKYO)).toEqual({ current: 2, best: 2, todayDone: true });
+		expect(dailyStreak(r, Date.parse('2026-01-09T16:00:00Z'), UTC)).toEqual({
+			current: 1,
+			best: 1,
+			todayDone: true
+		});
+		expect(dailyStreak(r, Date.parse('2026-01-09T16:00:00Z'), TOKYO)).toEqual({
+			current: 2,
+			best: 2,
+			todayDone: true
+		});
 	});
 
 	it('one local day that spans two UTC dates is one streak day', () => {
 		// Tokyo 2026-01-10 runs from 2026-01-09T15:00Z to 2026-01-10T15:00Z.
 		const r = [ev(1, '2026-01-09T16:00:00Z'), ev(2, '2026-01-10T10:00:00Z')];
-		expect(dailyStreak(r, Date.parse('2026-01-10T12:00:00Z'), TOKYO)).toEqual({ current: 1, best: 1, todayDone: true });
+		expect(dailyStreak(r, Date.parse('2026-01-10T12:00:00Z'), TOKYO)).toEqual({
+			current: 1,
+			best: 1,
+			todayDone: true
+		});
 		expect(xpFromReviews(r, TOKYO.dayOf)).toBe(10 + 10 + 10);
 		expect(xpFromReviews(r, UTC.dayOf)).toBe(10 + 10 + 20);
 	});
 
 	it('keeps a streak over the Berlin 23 and 25 hour days', () => {
 		const berlin = studyDay([{ zone: 'Europe/Berlin', from: null }]);
-		const spring = [
-			ev(1, '2025-03-29T10:00:00Z'),
-			ev(2, '2025-03-30T10:00:00Z'),
-			ev(3, '2025-03-31T10:00:00Z')
-		];
-		expect(dailyStreak(spring, Date.parse('2025-03-31T12:00:00Z'), berlin)).toEqual({ current: 3, best: 3, todayDone: true });
+		const spring = [ev(1, '2025-03-29T10:00:00Z'), ev(2, '2025-03-30T10:00:00Z'), ev(3, '2025-03-31T10:00:00Z')];
+		expect(dailyStreak(spring, Date.parse('2025-03-31T12:00:00Z'), berlin)).toEqual({
+			current: 3,
+			best: 3,
+			todayDone: true
+		});
 		const autumn = [
 			ev(1, '2025-10-25T10:00:00Z'),
 			ev(2, '2025-10-26T00:30:00Z'), // 02:30 CEST on the 26th
 			ev(3, '2025-10-26T22:59:59Z'), // 23:59:59 CET, the last second of the 25 hour day
 			ev(4, '2025-10-27T10:00:00Z')
 		];
-		expect(dailyStreak(autumn, Date.parse('2025-10-27T12:00:00Z'), berlin)).toEqual({ current: 3, best: 3, todayDone: true });
+		expect(dailyStreak(autumn, Date.parse('2025-10-27T12:00:00Z'), berlin)).toEqual({
+			current: 3,
+			best: 3,
+			todayDone: true
+		});
 	});
 
 	it('does not repeat a day after a westward zone change', () => {
@@ -239,12 +268,22 @@ describe('the learner\'s day', () => {
 			{ zone: 'America/Los_Angeles', from: '2026-11-10T16:00:00Z' }
 		]);
 		const r = [ev(1, '2026-11-10T15:30:00Z'), ev(2, '2026-11-11T20:00:00Z'), ev(3, '2026-11-12T09:00:00Z')];
-		expect(dailyStreak(r, Date.parse('2026-11-12T10:00:00Z'), trip)).toEqual({ current: 2, best: 2, todayDone: true });
+		expect(dailyStreak(r, Date.parse('2026-11-12T10:00:00Z'), trip)).toEqual({
+			current: 2,
+			best: 2,
+			todayDone: true
+		});
 	});
 });
 
 function lessonRun(n: number, ts: string): GrammarRun {
-	const run = parseGrammarRun({ id: `g${n}`, workspaceId: 1, ts, type: 'grammar', payload: grammarPayload('p', `l${n}`, 1, 1) });
+	const run = parseGrammarRun({
+		id: `g${n}`,
+		workspaceId: 1,
+		ts,
+		type: 'grammar',
+		payload: grammarPayload('p', `l${n}`, 1, 1)
+	});
 	if (run === null) throw new Error(`not a run: ${ts}`);
 	return run;
 }
@@ -278,10 +317,16 @@ describe('docs/contracts/scheduler/xp.json', () => {
 		dailyBonus: number;
 		lessonRunXp: number;
 		levelRule: string;
-		cases: { name: string; history: ZoneChange[]; events: ReviewEvent[]; expect: { xp: number; byKind: Record<StudyCardKind, number> } }[];
+		cases: {
+			name: string;
+			history: ZoneChange[];
+			events: ReviewEvent[];
+			expect: { xp: number; byKind: Record<StudyCardKind, number> };
+		}[];
 		levels: { xp: number | 'NaN' | 'Infinity'; expect: { level: number; xpInto: number; xpForNext: number } }[];
 	};
-	const num = (x: number | string): number => (x === 'NaN' ? Number.NaN : x === 'Infinity' ? Infinity : (x as number));
+	const num = (x: number | string): number =>
+		x === 'NaN' ? Number.NaN : x === 'Infinity' ? Infinity : (x as number);
 	it('has the base table', () => {
 		expect(fixture.rule).toBe('scheduler/xp');
 		expect(BASE_XP).toEqual(fixture.baseXp);

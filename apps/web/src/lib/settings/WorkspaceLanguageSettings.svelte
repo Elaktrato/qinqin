@@ -9,7 +9,7 @@
 	import { Button, Section, Select } from '#lib/ui/index.ts';
 
 	// Settings → Workspaces → Interface language (#297): the current workspace's own interface language, or "Use my
-	// account setting" (the default). One choice per catalogue in lib/i18n/messages (a new catalogue file is a new
+	// account setting" (the default). One choice per catalogue in lib/i18n/messages (a new catalogue folder is a new
 	// choice). Stored in the workspace's settings (synced, part of a backup). Saving changes the workspace; the root
 	// layout then reloads the page into the new language (lib/i18n/interfaceLanguage.ts followInterfaceLanguage).
 	let { label }: { label: string } = $props();
@@ -64,25 +64,32 @@
 			<!-- #319: the caller's groups fix the interface language; the server refuses a change. -->
 			<p class="hint">{t('groups.permissions.off.changeLanguage')}</p>
 		{:else}
-		<form onsubmit={save} class="stack">
-			<Select
-				label={t('settings.workspaces.interfaceLanguage.label')}
-				bind:value={draft}
-				aria-describedby="workspace-language-hint"
-				options={[
-					{ value: '', label: t('settings.workspaces.interfaceLanguage.account', { language: languageName(accountLanguage, accountLanguage) }) },
-					...choices
-				]}
-			/>
-			<p class="hint" id="workspace-language-hint">{t('settings.workspaces.interfaceLanguage.hint', { workspace: label })}</p>
-			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			{#if notice}<p class="hint" role="status">{notice}</p>{/if}
-			<div>
-				<Button type="submit" busy={busy}>
-					{busy ? t('common.state.saving') : t('settings.workspaces.interfaceLanguage.save')}
-				</Button>
-			</div>
-		</form>
+			<form onsubmit={save} class="stack">
+				<Select
+					label={t('settings.workspaces.interfaceLanguage.label')}
+					bind:value={draft}
+					aria-describedby="workspace-language-hint"
+					options={[
+						{
+							value: '',
+							label: t('settings.workspaces.interfaceLanguage.account', {
+								language: languageName(accountLanguage, accountLanguage)
+							})
+						},
+						...choices
+					]}
+				/>
+				<p class="hint" id="workspace-language-hint">
+					{t('settings.workspaces.interfaceLanguage.hint', { workspace: label })}
+				</p>
+				{#if error}<p class="error" role="alert">{error}</p>{/if}
+				{#if notice}<p class="hint" role="status">{notice}</p>{/if}
+				<div>
+					<Button type="submit" {busy}>
+						{busy ? t('common.state.saving') : t('settings.workspaces.interfaceLanguage.save')}
+					</Button>
+				</div>
+			</form>
 		{/if}
 	</Section>
 {/if}

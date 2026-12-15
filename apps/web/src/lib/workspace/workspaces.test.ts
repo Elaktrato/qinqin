@@ -257,7 +257,8 @@ describe('workspace store', () => {
 		const ja = workspace(2, 'ja');
 		workspaces.set({ list: [zh, ja], current: ja });
 		vi.mocked(fetch).mockImplementation(async (_input, init) => {
-			if (init?.method === 'DELETE') return new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 });
+			if (init?.method === 'DELETE')
+				return new Response('{"error":"workspace_not_found","message":"No such workspace."}', { status: 404 });
 			return jsonResponse([zh]);
 		});
 
@@ -297,7 +298,7 @@ describe('workspace store', () => {
 	});
 });
 
-describe('workspace store: the person\'s order (#398)', () => {
+describe("workspace store: the person's order (#398)", () => {
 	beforeEach(() => {
 		vi.stubGlobal('localStorage', fakeStorage());
 		vi.stubGlobal('fetch', vi.fn());
@@ -309,7 +310,13 @@ describe('workspace store: the person\'s order (#398)', () => {
 
 	function withOrder(stored: number[], save = vi.fn(async (order: readonly number[]) => [...order])) {
 		const load = vi.fn(async () => stored);
-		const store = new Workspaces({ api, local: () => localStorage, session: () => null, alive: () => true, order: { load, save } });
+		const store = new Workspaces({
+			api,
+			local: () => localStorage,
+			session: () => null,
+			alive: () => true,
+			order: { load, save }
+		});
 		return { store, load, save };
 	}
 
@@ -350,7 +357,10 @@ describe('workspace store: the person\'s order (#398)', () => {
 
 	it('a failed save puts the order back and rejects', async () => {
 		vi.mocked(fetch).mockResolvedValue(jsonResponse([workspace(1, 'zh'), workspace(2, 'ja')]));
-		const { store } = withOrder([], vi.fn(() => Promise.reject(new Error('offline'))));
+		const { store } = withOrder(
+			[],
+			vi.fn(() => Promise.reject(new Error('offline')))
+		);
 		await store.load();
 		await expect(store.move(2, -1)).rejects.toThrow('offline');
 		expect(store.list.map((w) => w.id)).toEqual([1, 2]);
@@ -359,7 +369,7 @@ describe('workspace store: the person\'s order (#398)', () => {
 
 /** A saved-copies reader answering every read with `read()` (#485). */
 function savedFrom(read: () => Promise<unknown>): Pick<SavedCopies, 'read'> {
-	return { read: <T,>() => read() as Promise<T | undefined> };
+	return { read: <T>() => read() as Promise<T | undefined> };
 }
 
 describe('workspace store: the saved list first (#485)', () => {
@@ -398,7 +408,13 @@ describe('workspace store: the saved list first (#485)', () => {
 		localStorage.setItem('qinqin.workspace', '1');
 		vi.mocked(fetch).mockResolvedValue(jsonResponse([workspace(1, 'zh', 'fresh')]));
 		let give: (v: unknown) => void = () => undefined;
-		const late = new Workspaces({ api, local: () => localStorage, session: () => null, alive: () => true, saved: savedFrom(() => new Promise((resolve) => (give = resolve))) });
+		const late = new Workspaces({
+			api,
+			local: () => localStorage,
+			session: () => null,
+			alive: () => true,
+			saved: savedFrom(() => new Promise((resolve) => (give = resolve)))
+		});
 		await late.load();
 		give([workspace(1, 'zh', 'stale')]);
 		await new Promise((resolve) => setTimeout(resolve, 0));

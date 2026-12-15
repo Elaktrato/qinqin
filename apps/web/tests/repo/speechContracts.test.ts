@@ -193,7 +193,8 @@ describe('audio/ai-voice.json order with the natural step', () => {
 		expect(all?.expect).toEqual(['clip', 'ai', 'natural', 'device']);
 	});
 	it('without the natural voice the steps are the ones before it', () => {
-		for (const c of aiVoice.order.cases.filter((x: Json) => !x.input.natural)) expect(c.expect, c.name).not.toContain('natural');
+		for (const c of aiVoice.order.cases.filter((x: Json) => !x.input.natural))
+			expect(c.expect, c.name).not.toContain('natural');
 	});
 	it.each(byName(aiVoice.order.cases))('%s', (_, c) => {
 		expect(voiceOrder(c.input)).toEqual(c.expect);
@@ -211,7 +212,8 @@ describe('ja-g2p.json', () => {
 	const hira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 	const readOf = (njd: string[]) => hira(njd.map((l) => l.split(',')[8]).join(''));
 	it.each(byName(jaG2p.cases))('%s', (_, c) => {
-		for (const line of [...c.njd, ...(c.readingNjd ?? [])]) expect(line.split(',')).toHaveLength(jaG2p.fields.length);
+		for (const line of [...c.njd, ...(c.readingNjd ?? [])])
+			expect(line.split(',')).toHaveLength(jaG2p.fields.length);
 		expect(c.phonemes).not.toBe('');
 		expect(c.phonemes).not.toMatch(/ {2}|^ | $/);
 		expect(c.phonemes).not.toMatch(/[’'ぁ-ゖァ-ヺ]/);
@@ -222,7 +224,14 @@ describe('ja-g2p.json', () => {
 	});
 	it('covers the spike sentences and the ん cases', () => {
 		const texts = jaG2p.cases.map((c: Json) => c.text);
-		for (const t of ['学校', '先生', 'ありがとうございます', '今日はいい天気ですね。', '日本語を勉強しています。', '二〇二六年'])
+		for (const t of [
+			'学校',
+			'先生',
+			'ありがとうございます',
+			'今日はいい天気ですね。',
+			'日本語を勉強しています。',
+			'二〇二六年'
+		])
 			expect(texts).toContain(t);
 		const phon = jaG2p.cases.map((c: Json) => c.phonemes).join(' ');
 		for (const n of ['mp', 'mb', 'ŋk', 'ŋɡ', 'nn', 'ɲʥ', 'ɴ ', 'ʔ', 'ː']) expect(phon).toContain(n);
@@ -251,7 +260,9 @@ describe('zh-g2p.json', () => {
 	it('agrees with tones/sandhi.json on every case both have', () => {
 		let shared = 0;
 		for (const c of zhG2p.cases) {
-			const other = sandhi.cases.find((s: Json) => s.written === c.hanzi && s.numbered === c.numbered && !s.words);
+			const other = sandhi.cases.find(
+				(s: Json) => s.written === c.hanzi && s.numbered === c.numbered && !s.words
+			);
 			if (!other) continue;
 			shared++;
 			expect(c.spoken, c.hanzi).toEqual(other.spoken);
@@ -295,10 +306,13 @@ describe('kokoro.json', () => {
 	const expand = (s: Json): number[] =>
 		Array.isArray(s)
 			? s.map(num)
-			: Array.from({ length: s.length }, (_, i) => ((s.nonFinite ?? s.zero).includes(i) ? (s.zero ? 0 : NaN) : s.fill));
+			: Array.from({ length: s.length }, (_, i) =>
+					(s.nonFinite ?? s.zero).includes(i) ? (s.zero ? 0 : NaN) : s.fill
+				);
 	function judge(samples: number[]): number[] | null {
 		const bad = samples.filter((x) => !Number.isFinite(x)).length;
-		if (samples.length === 0 || bad === samples.length || bad > kokoro.guard.maxNonFiniteShare * samples.length) return null;
+		if (samples.length === 0 || bad === samples.length || bad > kokoro.guard.maxNonFiniteShare * samples.length)
+			return null;
 		const fin = samples.filter(Number.isFinite);
 		const rms = Math.sqrt(fin.reduce((a, x) => a + x * x, 0) / fin.length);
 		if (rms < kokoro.guard.rmsMin) return null;
@@ -364,7 +378,9 @@ describe('cache.json', () => {
 		);
 		for (const h of c.hits ?? []) rows.get(h.key)!.usedAt = h.usedAt;
 		rows.set(c.new.key, { bytes: c.new.bytes, usedAt: c.new.usedAt });
-		const lru = [...rows.entries()].sort((a, b) => a[1].usedAt.localeCompare(b[1].usedAt) || a[0].localeCompare(b[0]));
+		const lru = [...rows.entries()].sort(
+			(a, b) => a[1].usedAt.localeCompare(b[1].usedAt) || a[0].localeCompare(b[0])
+		);
 		let total = lru.reduce((a, [, r]) => a + r.bytes, 0);
 		for (const [k, r] of lru) {
 			if (total <= c.cap) break;
@@ -395,7 +411,8 @@ function recipeProblems(r: Json): string[] {
 	for (const a of r.archives) {
 		url(a.url);
 		if (!HEX64.test(a.sha256) || !(a.bytes > 0)) out.push('archive');
-		for (const m of a.members) if (!HEX64.test(m.sha256) || !(m.bytes > 0) || !safe(m.name, true)) out.push(`member ${m.member}`);
+		for (const m of a.members)
+			if (!HEX64.test(m.sha256) || !(m.bytes > 0) || !safe(m.name, true)) out.push(`member ${m.member}`);
 	}
 	const known = ['APACHE-2.0.txt', 'JPREPROCESS-LICENSE.txt', 'NAIST-JDIC-NOTICE.txt', 'KOKORO-ATTRIBUTION.md'];
 	for (const l of r.licenceFiles) if (!known.includes(l)) out.push(`licence ${l}`);
@@ -414,13 +431,15 @@ describe('fetch.json', () => {
 	it('the recipes carry the pinned upstream inputs of the plan', () => {
 		const all = recipes.flatMap((r) => [...r.files, ...r.archives]);
 		const sha = (end: string) => all.find((f: Json) => f.url.endsWith(end))?.sha256;
-		expect(sha('Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx')).toBe(
-			'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478'
+		expect(
+			sha('Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx')
+		).toBe('fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478');
+		expect(
+			sha('Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx')
+		).toBe('a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8');
+		expect(sha('naist-jdic-jpreprocess.tar.gz')).toBe(
+			'd4eeca55d17830325c8d837f12dd003c60d9ccc2ed89dabbbe6fb02c1e275a74'
 		);
-		expect(sha('Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx')).toBe(
-			'a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8'
-		);
-		expect(sha('naist-jdic-jpreprocess.tar.gz')).toBe('d4eeca55d17830325c8d837f12dd003c60d9ccc2ed89dabbbe6fb02c1e275a74');
 		const members = recipes.find((r) => r.id === 'kokoro-ja').archives[0].members;
 		expect(members.map((m: Json) => m.member.replace('naist-jdic/', ''))).toEqual(manifest.dictFiles);
 		expect(members.reduce((a: number, m: Json) => a + m.bytes, 0)).toBe(44450262);
@@ -431,7 +450,13 @@ describe('fetch.json', () => {
 			expect(Object.keys(p)).toEqual(fetchFx.available.packKeys);
 			const r = recipes.find((x) => x.id === p.id);
 			const bytes = [...r.files, ...r.archives].reduce((a: number, f: Json) => a + f.bytes, 0);
-			expect([p.bytes, p.license, p.attribution, p.name, p.version]).toEqual([bytes, r.license, r.attribution, r.name, r.version]);
+			expect([p.bytes, p.license, p.attribution, p.name, p.version]).toEqual([
+				bytes,
+				r.license,
+				r.attribution,
+				r.name,
+				r.version
+			]);
 		}
 		expect(fetchFx.available.answers[1].answer).toEqual({ enabled: false, packs: [] });
 	});
@@ -463,7 +488,8 @@ function readFrame(hex: string): { fatal: boolean; error: string | null; header?
 	} catch {
 		return { fatal: false, error: 'bad_frame' };
 	}
-	if (header === null || typeof header !== 'object' || Array.isArray(header)) return { fatal: false, error: 'bad_frame' };
+	if (header === null || typeof header !== 'object' || Array.isArray(header))
+		return { fatal: false, error: 'bad_frame' };
 	const p = header.payload ?? 0;
 	return { fatal: false, error: null, header, payload: b.subarray(4 + n, 4 + n + p) };
 }
@@ -471,7 +497,11 @@ function readFrame(hex: string): { fatal: boolean; error: string | null; header?
 describe('engine.json', () => {
 	const requestTypes = engine.messages.map((m: Json) => m.request.type);
 	it('the caps', () => {
-		expect([engine.protocol, engine.maxHeaderBytes, engine.maxPayloadBytes]).toEqual([1, 64 * 1024, 32 * 1024 * 1024]);
+		expect([engine.protocol, engine.maxHeaderBytes, engine.maxPayloadBytes]).toEqual([
+			1,
+			64 * 1024,
+			32 * 1024 * 1024
+		]);
 	});
 	it.each(byName(engine.frames.valid))('valid: %s', (_, f) => {
 		const r = readFrame(f.hex);
@@ -495,7 +525,12 @@ describe('engine.json', () => {
 		for (const m of engine.messages) {
 			if (m.answer.type === 'error') expect(engine.errorCodes).toHaveProperty(m.answer.error);
 			if (m.request.type === 'load')
-				for (const p of [m.request.model, m.request.voices.female, m.request.voices.male, m.request.dict ?? '/'])
+				for (const p of [
+					m.request.model,
+					m.request.voices.female,
+					m.request.voices.male,
+					m.request.dict ?? '/'
+				])
 					expect(p.startsWith('/') && !p.split('/').includes('..'), p).toBe(true);
 		}
 		for (const r of engine.requests.invalid) expect(engine.errorCodes).toHaveProperty(r.error);
@@ -515,13 +550,17 @@ function manifestProblems(m: Json): string[] {
 		const segs = f.name.split('/');
 		if (segs.some((s: string) => s === '' || s === '.' || s === '..')) out.push(`name ${f.name}`);
 		if (segs.length > 1 && f.role !== 'g2p-dict') out.push(`folder ${f.name}`);
-		if ((f.role === 'voice') !== ('voice' in f)) out.push(`voice field ${f.name}`);
+		if ((f.role === 'voice') !== 'voice' in f) out.push(`voice field ${f.name}`);
 	}
 	if (role('model').length !== 1) out.push('model');
 	if (role('tokenizer').length !== 1) out.push('tokenizer');
-	const voices = role('voice').map((f) => f.voice).sort();
+	const voices = role('voice')
+		.map((f) => f.voice)
+		.sort();
 	if (voices.join() !== 'female,male') out.push('voices');
-	const dict = role('g2p-dict').map((f) => f.name).sort();
+	const dict = role('g2p-dict')
+		.map((f) => f.name)
+		.sort();
 	const want = m.language === 'ja' ? manifest.dictFiles.map((n: string) => `naist-jdic/${n}`).sort() : [];
 	if (dict.join() !== want.join()) out.push('g2p-dict');
 	return out;
@@ -538,9 +577,19 @@ describe('manifest.json', () => {
 	it('the manifests and the recipes agree', () => {
 		for (const r of fetchFx.recipe.valid) {
 			const m = manifest.valid.find((v: Json) => v.manifest.id === r.id).manifest;
-			expect([m.language, m.license, m.attribution, m.version, m.name]).toEqual([r.language, r.license, r.attribution, r.version, r.name]);
-			const fromRecipe = [...r.files, ...r.archives.flatMap((a: Json) => a.members)].map((f: Json) => `${f.name} ${f.sha256}`);
-			const fromManifest = m.files.filter((f: Json) => f.role !== 'licence').map((f: Json) => `${f.name} ${f.sha256}`);
+			expect([m.language, m.license, m.attribution, m.version, m.name]).toEqual([
+				r.language,
+				r.license,
+				r.attribution,
+				r.version,
+				r.name
+			]);
+			const fromRecipe = [...r.files, ...r.archives.flatMap((a: Json) => a.members)].map(
+				(f: Json) => `${f.name} ${f.sha256}`
+			);
+			const fromManifest = m.files
+				.filter((f: Json) => f.role !== 'licence')
+				.map((f: Json) => `${f.name} ${f.sha256}`);
 			expect(fromManifest.sort()).toEqual(fromRecipe.sort());
 		}
 	});

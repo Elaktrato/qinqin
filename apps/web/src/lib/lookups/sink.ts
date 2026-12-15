@@ -13,5 +13,8 @@ export function recordLookup(
 ): void {
 	if (ws === null || ws === undefined) return;
 	const { bookId, ...rest } = hit;
-	recorder.note(ws, typeof bookId === 'number' && Number.isSafeInteger(bookId) && bookId >= 1 ? { ...rest, bookId } : rest);
+	recorder.note(
+		ws,
+		typeof bookId === 'number' && Number.isSafeInteger(bookId) && bookId >= 1 ? { ...rest, bookId } : rest
+	);
 }

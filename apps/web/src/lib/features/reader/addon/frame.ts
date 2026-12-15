@@ -19,7 +19,7 @@ import type { AddonBrowser } from './browserApi';
 import { FrameHost } from './frameHost.svelte';
 import { useBrowserLanguage } from './language';
 import { CONNECT, pageMessage, parseFrameMessage, type FrameMessage, type PageMessage, type Rect } from './protocol';
-import { readSettings } from './settings';
+import { readSettings, sameConnection, type AddonSettings } from './settings';
 import { addonFetch } from './transport';
 
 /** frameKey: the key of the frame's URL (`frame.html#<key>`). */
@@ -31,7 +31,8 @@ export function frameKey(location: Pick<Location, 'hash'>): string {
 export function acceptPort(win: Window, key: string, onPort: (port: MessagePort) => void): () => void {
 	const listener = (e: MessageEvent): void => {
 		const data = e.data as { qinqin?: unknown; type?: unknown; key?: unknown } | null;
-		if (e.source !== win.parent || key === '' || data?.qinqin !== 1 || data.type !== CONNECT || data.key !== key) return;
+		if (e.source !== win.parent || key === '' || data?.qinqin !== 1 || data.type !== CONNECT || data.key !== key)
+			return;
 		const port = e.ports[0];
 		if (port === undefined) return;
 		win.removeEventListener('message', listener);
@@ -49,6 +50,33 @@ export function popupRects(root: ParentNode): Rect[] {
 	});
 }
 
+/**
+ * watchConnection calls `reload` when the stored settings change to another server, token or workspace than
+ * `booted` (or cannot be read); a change of the trigger key alone, which only the content script uses, keeps the
+ * frame and its session. While `mounted()` is false (the frame stopped before its popups, as when the server could
+ * not be reached at boot), any change reloads: saving the same settings again retries the boot. Returns the remover.
+ */
+export function watchConnection(
+	browser: Pick<AddonBrowser, 'loadSettings' | 'onSettingsChange'>,
+	booted: AddonSettings,
+	mounted: () => boolean,
+	reload: () => void
+): () => void {
+	return browser.onSettingsChange(() => {
+		if (!mounted()) {
+			reload();
+			return;
+		}
+		void browser
+			.loadSettings()
+			.then((raw) => sameConnection(booted, readSettings(raw)))
+			.catch(() => false)
+			.then((same) => {
+				if (!same) reload();
+			});
+	});
+}
+
 /** startFrame boots the frame page into `target`. */
 export async function startFrame(browser: AddonBrowser, target: HTMLElement, win: Window): Promise<void> {
 	applyStartupTheme(null);
@@ -62,8 +90,9 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 		port.close();
 		return;
 	}
-	const early: FrameMessage[] = [];
-	let receive = (m: FrameMessage): void => void early.push(m);
+	// Until the lookups are ready, only the page's last message is kept: a newer one supersedes it.
+	const early: { last: FrameMessage | null } = { last: null };
+	let receive = (m: FrameMessage): void => void (early.last = m);
 	const post = (m: PageMessage): void => port.postMessage(pageMessage(m));
 	port.onmessage = (e) => {
 		const m = parseFrameMessage(e.data);
@@ -73,7 +102,13 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 
 	await language;
 	const settings = readSettings(await browser.loadSettings());
-	browser.onSettingsChange(() => win.location.reload());
+	let mounted = false;
+	watchConnection(
+		browser,
+		settings,
+		() => mounted,
+		() => win.location.reload()
+	);
 	if (settings.server === '' || settings.token === '') return;
 	const credentials = { server: settings.server, token: settings.token };
 	win.fetch = addonFetch(win.fetch.bind(win), () => credentials);
@@ -96,7 +131,7 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 		post
 	});
 	receive = (m) => host.receive(m);
-	for (const m of early.splice(0)) host.receive(m);
+	if (early.last !== null) host.receive(early.last);
 
 	win.addEventListener('keydown', (e) => {
 		if (e.key === 'Escape') host.closeTop();
@@ -116,4 +151,5 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 		if (href.startsWith('/') && !href.startsWith('//')) win.open(`${settings.server}${href}`, '_blank', 'noopener');
 	});
 	mount(AddonFrame, { target, props: { host, workspaceId: workspace.id }, context: contextOf(app) });
+	mounted = true;
 }

@@ -22,7 +22,15 @@ const ws = (id: number, language: string, name = '') => ({ id, language, name, s
 function signIn(admin = false) {
 	ctx.app.auth.set({
 		token: 'tok',
-		user: { id: 1, username: 'mei', admin, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't' }
+		user: {
+			id: 1,
+			username: 'mei',
+			admin,
+			email: null,
+			emailVerified: false,
+			mustChangePassword: false,
+			createdAt: 't'
+		}
 	});
 }
 
@@ -38,7 +46,10 @@ async function openDrawer(current: string | null = 'reader') {
 beforeEach(() => {
 	localStorage.clear();
 	signIn();
-	ctx.session.workspaces.set({ list: [ws(1, 'zh'), ws(2, 'ja'), ws(3, 'zh', 'Novels')], current: ws(3, 'zh', 'Novels') });
+	ctx.session.workspaces.set({
+		list: [ws(1, 'zh'), ws(2, 'ja'), ws(3, 'zh', 'Novels')],
+		current: ws(3, 'zh', 'Novels')
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -57,7 +68,8 @@ describe('NavDrawer', () => {
 		]);
 		expect(flags.map((f) => f.getAttribute('aria-current'))).toEqual([null, null, 'true']);
 		// Tooltips open toward the end: the drawer clips at its start edge.
-		for (const f of flags) expect(f.parentElement?.querySelector('[role="tooltip"]')?.classList.contains('below-start')).toBe(true);
+		for (const f of flags)
+			expect(f.parentElement?.querySelector('[role="tooltip"]')?.classList.contains('below-start')).toBe(true);
 		await waitFor(() => expect(document.activeElement).toBe(flags[2]));
 	});
 
@@ -84,7 +96,15 @@ describe('NavDrawer', () => {
 		const { drawer } = await openDrawer('reader');
 		const nav = within(drawer).getByRole('navigation', { name: 'Main' });
 		const links = within(nav).getAllByRole('link');
-		expect(links.map((l) => l.textContent?.trim())).toEqual(['Home', 'Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Notifications']);
+		expect(links.map((l) => l.textContent?.trim())).toEqual([
+			'Home',
+			'Study',
+			'Read',
+			'Dictionary',
+			'Progress',
+			'Community',
+			'Notifications'
+		]);
 		expect(links[0].getAttribute('href')).toBe('/');
 		expect(links[6].getAttribute('href')).toBe('/announcements');
 		for (const link of links) expect(link.querySelector('svg')).not.toBeNull();

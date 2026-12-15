@@ -33,7 +33,8 @@ const ALLOWED: Record<string, Record<string, string>> = {
 		'/ DAY': 'FSRS elapsed-time arithmetic stays as ts-fsrs computes it (a non-goal of the study day)'
 	},
 	'/src/lib/studycore/drills.ts': {
-		'/ DAY': 'retrievability: FSRS elapsed time in 24 h units on the study clock, as ts-fsrs computes it (docs/contracts/drills/)'
+		'/ DAY':
+			'retrievability: FSRS elapsed time in 24 h units on the study clock, as ts-fsrs computes it (docs/contracts/drills/)'
 	},
 	'/src/lib/features/flashcards/fsrs/dataset.ts': {
 		'/ 86_400_000)': 'real UTC day numbers for the optimizer holdout split, not a learner day'
@@ -42,10 +43,12 @@ const ALLOWED: Record<string, Record<string, string>> = {
 		'toISOString().slice(0, 10)': "a pack's install date label, a calendar date of an instant"
 	},
 	'/src/lib/features/flashcards/session/intervalText.ts': {
-		'/ DAY': 'intervalParts: the length of a grade interval (a duration in 24 h units, docs/contracts/scheduler), not a day bucket'
+		'/ DAY':
+			'intervalParts: the length of a grade interval (a duration in 24 h units, docs/contracts/scheduler), not a day bucket'
 	},
 	'/src/lib/features/flashcards/browse/browseRows.ts': {
-		'/ DAY': 'intervalDays: the gap from the last review to the due time (a duration in 24 h units, #305), not a day bucket'
+		'/ DAY':
+			'intervalDays: the gap from the last review to the due time (a duration in 24 h units, #305), not a day bucket'
 	},
 	'/src/lib/features/flashcards/browse/cardHistory.ts': {
 		'/ DAY': 'intervalDays: the interval a review gave (a duration in 24 h units, #305), not a day bucket'

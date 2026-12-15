@@ -3,10 +3,10 @@
 	// does, and has the one button that finishes the card.
 	import { onMount } from 'svelte';
 
-	let { onDone }: { onDone: (result: { suggested: number; meta: Record<string, unknown> }) => void } & Record<
-		string,
-		unknown
-	> = $props();
+	let {
+		onDone
+	}: { onDone: (result: { suggested: number; meta: Record<string, unknown> }) => void } & Record<string, unknown> =
+		$props();
 	let field = $state<HTMLInputElement>();
 	onMount(() => field?.focus());
 </script>

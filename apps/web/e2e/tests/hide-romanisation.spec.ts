@@ -14,7 +14,10 @@ const PINYIN = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]|nǐ|hǎo|\bni
 const BOPOMOFO = /[㄀-ㄯ]/;
 
 async function useWorkspace(page: Page, learner: Learner, language: string): Promise<void> {
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces[language]);
+	await page.addInitScript(
+		(id) => localStorage.setItem('qinqin.workspace', String(id)),
+		learner.workspaces[language]
+	);
 }
 
 async function visibleText(page: Page): Promise<string> {
@@ -31,11 +34,17 @@ async function noHorizontalScroll(page: Page): Promise<void> {
 
 async function startStudying(page: Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 
-test('Chinese with pinyin and bopomofo hidden: none on the word page, the card or the reader sheet', async ({ page, learner }) => {
+test('Chinese with pinyin and bopomofo hidden: none on the word page, the card or the reader sheet', async ({
+	page,
+	learner
+}) => {
 	await useWorkspace(page, learner, 'zh');
 	const id = await learner.entryId('zh', '你好');
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '你好' }]);
@@ -48,7 +57,9 @@ test('Chinese with pinyin and bopomofo hidden: none on the word page, the card o
 	// Settings → Study → Romanisation: both Never, saved on the server.
 	await page.goto('/settings?tab=display');
 	for (const name of ['Show pinyin', 'Show bopomofo (zhuyin)']) {
-		const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
+		const saved = page.waitForResponse(
+			(r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url())
+		);
 		await page.getByRole('group', { name }).getByRole('radio', { name: 'Never' }).check();
 		await saved;
 	}
@@ -100,7 +111,9 @@ test('Chinese with pinyin and bopomofo hidden: none on the word page, the card o
 
 test('Japanese with romaji hidden: kana everywhere, the romaji only as the last hint', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'ja');
-	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.ja}`, { settings: { romanisation: { romaji: 'never' } } });
+	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.ja}`, {
+		settings: { romanisation: { romaji: 'never' } }
+	});
 	const id = await learner.entryId('ja', '学校');
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校' }]);
 

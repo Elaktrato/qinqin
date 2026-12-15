@@ -115,7 +115,15 @@ function segment(ls: Letter[]): QuerySyllable[] | null {
 			if (ls.slice(i, j - 1).some((l) => l.cut || l.digit !== null)) break;
 			const rest = best[j];
 			if (rest === null) continue;
-			if (!isSyllable(ls.slice(i, j).map((l) => l.ch).join(''))) continue;
+			if (
+				!isSyllable(
+					ls
+						.slice(i, j)
+						.map((l) => l.ch)
+						.join('')
+				)
+			)
+				continue;
 			if (best[i] === null || rest + 1 < (best[i] as number)) {
 				best[i] = rest + 1;
 				next[i] = j;

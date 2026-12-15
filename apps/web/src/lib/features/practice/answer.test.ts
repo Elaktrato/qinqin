@@ -6,15 +6,25 @@ describe('answerEvent', () => {
 	it('is a drill.<id> event the core reads back as the same answer', () => {
 		const now = Date.parse('2026-11-28T12:00:00.250Z');
 		const event = answerEvent(7, 'sample', 'sample-1', 'self', 3, now);
-		expect(event).toMatchObject({ workspaceId: 7, device: 'web', ts: '2026-11-28T12:00:00.250Z', type: 'drill.sample' });
+		expect(event).toMatchObject({
+			workspaceId: 7,
+			device: 'web',
+			ts: '2026-11-28T12:00:00.250Z',
+			type: 'drill.sample'
+		});
 		expect(JSON.stringify(event.payload)).toBe('{"item":"sample-1","mode":"self","grade":3}');
 		expect(event.id).toMatch(/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/);
 		expect(parseDrillAnswer(event)).toMatchObject({ drill: 'sample', item: 'sample-1', mode: 'self', grade: 3 });
 	});
 
 	it("adds a drill's own members after the grade (#228: asked and given)", () => {
-		const event = answerEvent(7, 'look-alikes', '未末', 'choose', 1, Date.parse('2026-11-28T12:00:00Z'), { asked: '未', given: '末' });
-		expect(JSON.stringify(event.payload)).toBe('{"item":"未末","mode":"choose","grade":1,"asked":"未","given":"末"}');
+		const event = answerEvent(7, 'look-alikes', '未末', 'choose', 1, Date.parse('2026-11-28T12:00:00Z'), {
+			asked: '未',
+			given: '末'
+		});
+		expect(JSON.stringify(event.payload)).toBe(
+			'{"item":"未末","mode":"choose","grade":1,"asked":"未","given":"末"}'
+		);
 		expect(parseDrillAnswer(event)).toMatchObject({ drill: 'look-alikes', item: '未末', mode: 'choose', grade: 1 });
 	});
 

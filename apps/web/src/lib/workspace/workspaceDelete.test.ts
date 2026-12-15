@@ -61,7 +61,7 @@ describe('labelMatches', () => {
 });
 
 describe('forgetWorkspace outbox v2', () => {
-	it('purges the deleted workspace from every user\'s v2 items only', () => {
+	it("purges the deleted workspace from every user's v2 items only", () => {
 		const item = (id: string, userId: number, ws: number) => ({
 			userId,
 			queuedAt: '2026-11-10T08:00:00.000Z',
@@ -89,8 +89,16 @@ describe('forgetWorkspace', () => {
 			'qinqin.study.setup.1.17': '{"raw":{"version":1},"dirty":false}',
 			'qinqin.study.setup.1.3': '{"raw":{"version":1},"dirty":false}',
 			'qinqin.study.pending.v2': JSON.stringify([
-				{ userId: 1, queuedAt: 't', event: { id: 'a', workspaceId: 7, ts: 't', type: 'review', device: 'web', payload: {} } },
-				{ userId: 2, queuedAt: 't', event: { id: 'b', workspaceId: 3, ts: 't', type: 'review', device: 'web', payload: {} } }
+				{
+					userId: 1,
+					queuedAt: 't',
+					event: { id: 'a', workspaceId: 7, ts: 't', type: 'review', device: 'web', payload: {} }
+				},
+				{
+					userId: 2,
+					queuedAt: 't',
+					event: { id: 'b', workspaceId: 3, ts: 't', type: 'review', device: 'web', payload: {} }
+				}
 			]),
 			'qinqin.reader.prefs': '{}',
 			'qq.interfaceLanguage': 'en',
@@ -107,7 +115,11 @@ describe('forgetWorkspace', () => {
 			'qinqin.study.setup.1.17': '{"raw":{"version":1},"dirty":false}',
 			'qinqin.study.setup.1.3': '{"raw":{"version":1},"dirty":false}',
 			'qinqin.study.pending.v2': JSON.stringify([
-				{ userId: 2, queuedAt: 't', event: { id: 'b', workspaceId: 3, ts: 't', type: 'review', device: 'web', payload: {} } }
+				{
+					userId: 2,
+					queuedAt: 't',
+					event: { id: 'b', workspaceId: 3, ts: 't', type: 'review', device: 'web', payload: {} }
+				}
 			]),
 			'qinqin.reader.prefs': '{}',
 			'qq.interfaceLanguage': 'en',
@@ -119,7 +131,11 @@ describe('forgetWorkspace', () => {
 		const local = fakeStorage({
 			'qinqin.study.setup.1.7': '{}',
 			'qinqin.study.pending.v2': JSON.stringify([
-				{ userId: 1, queuedAt: 't', event: { id: 'a', workspaceId: 7, ts: 't', type: 'review', device: 'web', payload: {} } }
+				{
+					userId: 1,
+					queuedAt: 't',
+					event: { id: 'a', workspaceId: 7, ts: 't', type: 'review', device: 'web', payload: {} }
+				}
 			])
 		});
 		forgetWorkspace(7, local);

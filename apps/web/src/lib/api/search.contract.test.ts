@@ -25,12 +25,25 @@ describe('dictionary search.json', () => {
 		for (const hit of fx.search.answer) {
 			expect(keys(hit)).toEqual(
 				members<SearchHit>(
-					{ id: true, language: true, kind: true, written: true, readings: true, attrs: true, radicalId: true, source: true, glosses: true, levels: true },
+					{
+						id: true,
+						language: true,
+						kind: true,
+						written: true,
+						readings: true,
+						attrs: true,
+						radicalId: true,
+						source: true,
+						glosses: true,
+						levels: true
+					},
 					HIT_UNREAD
 				)
 			);
-			for (const r of hit.readings) expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
-			for (const g of hit.glosses) expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true }));
+			for (const r of hit.readings)
+				expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
+			for (const g of hit.glosses)
+				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true }));
 			for (const l of hit.levels) expect(keys(l)).toEqual(members<SearchLevel>({ scheme: true, level: true }));
 		}
 	});

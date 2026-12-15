@@ -2,9 +2,20 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/schemes.ts')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
-vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/schemes.ts')>()),
+	getSchemes: vi.fn(),
+	getSchemeEntries: vi.fn()
+}));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/courses.ts')>()),
+	courses: vi.fn(),
+	course: vi.fn()
+}));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
+	loadStudyHistory: vi.fn()
+}));
 
 import { course, courses } from '#lib/api/courses.ts';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
@@ -20,8 +31,20 @@ import { parseStudyPlanRow, type StudyPlanRow } from './row';
 const NOW = Date.parse('2026-12-10T12:00:00Z');
 const WS = { id: 1, language: 'zh' };
 const ON = [{ id: 'courses', enabled: true }];
-const OFF = [{ id: 'courses', enabled: false }, { id: 'flashcards', enabled: false }];
-const info = { id: 'zh-test', name: 'Test course', version: '1', language: 'zh', license: 'CC-BY-4.0', attribution: 'tests', notice: '', title: { en: 'Test course' } };
+const OFF = [
+	{ id: 'courses', enabled: false },
+	{ id: 'flashcards', enabled: false }
+];
+const info = {
+	id: 'zh-test',
+	name: 'Test course',
+	version: '1',
+	language: 'zh',
+	license: 'CC-BY-4.0',
+	attribution: 'tests',
+	notice: '',
+	title: { en: 'Test course' }
+};
 
 const scheme: Scheme = {
 	id: 7,
@@ -37,11 +60,25 @@ const scheme: Scheme = {
 const members: Record<string, number[]> = { 'Level 1': [101, 102], 'Level 2': [104] };
 
 function target(over: Record<string, unknown> = {}): StudyPlanRow {
-	return parseStudyPlanRow({ version: 1, scheme: 'lv', level: 1, date: '2027-01-31', setOn: '2026-12-01', ...over }) as StudyPlanRow;
+	return parseStudyPlanRow({
+		version: 1,
+		scheme: 'lv',
+		level: 1,
+		date: '2027-01-31',
+		setOn: '2026-12-01',
+		...over
+	}) as StudyPlanRow;
 }
 
 function courseEvent(n: number, ts: string, payload: Record<string, unknown>): StudyEvent {
-	return { id: build.eventId(n), workspaceId: 1, device: 'web', ts, type: 'course', payload: { course: 'zh-test', ...payload } } as StudyEvent;
+	return {
+		id: build.eventId(n),
+		workspaceId: 1,
+		device: 'web',
+		ts,
+		type: 'course',
+		payload: { course: 'zh-test', ...payload }
+	} as StudyEvent;
 }
 
 let ctx: TestContext;
@@ -49,7 +86,9 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	ctx = testContext();
 	vi.mocked(getSchemes).mockResolvedValue([scheme]);
-	vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) => (members[level ?? ''] ?? []).map((id) => ({ id, kind: 'word' }) as EntryBase));
+	vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) =>
+		(members[level ?? ''] ?? []).map((id) => ({ id, kind: 'word' }) as EntryBase)
+	);
 	vi.mocked(courses).mockResolvedValue([info]);
 	vi.mocked(course).mockResolvedValue(testCourse());
 });
@@ -83,10 +122,28 @@ describe('loadStudyPlan', () => {
 					build.review({ cardId: 'c101', ts: '2026-12-09T10:00:00Z', workspaceId: 2 })
 				],
 				courseEvents: [
-					courseEvent(1, '2026-12-09T08:00:00Z', { kind: 'lesson-finished', unit: 'sounds', lesson: 'listening', score: 1, total: 1, words: [] }),
-					courseEvent(2, '2026-12-10T08:00:00Z', { kind: 'unit-test', unit: 'study', score: 5, total: 5, passed: true, early: false })
+					courseEvent(1, '2026-12-09T08:00:00Z', {
+						kind: 'lesson-finished',
+						unit: 'sounds',
+						lesson: 'listening',
+						score: 1,
+						total: 1,
+						words: []
+					}),
+					courseEvent(2, '2026-12-10T08:00:00Z', {
+						kind: 'unit-test',
+						unit: 'study',
+						score: 5,
+						total: 5,
+						passed: true,
+						early: false
+					})
 				],
-				goals: { version: 1, showStreak: true, history: [{ from: '2026-12-01', metric: 'activity:review', target: 50 }] },
+				goals: {
+					version: 1,
+					showStreak: true,
+					history: [{ from: '2026-12-01', metric: 'activity:review', target: 50 }]
+				},
 				limits: { workspace: { new: 5 }, decks: {} }
 			})
 		);

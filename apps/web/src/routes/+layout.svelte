@@ -8,7 +8,7 @@
 	import { setDevicePort } from '#lib/reminders/device/port.ts';
 	import { shellPort } from '#lib/reminders/device/shellPort.ts';
 	import { catalogueLanguage, getLanguage, t } from '#lib/i18n/index.ts';
-	import { followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
+	import { browserLanguages, followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
 	import FirstWorkspace from '#lib/starter/FirstWorkspace.svelte';
@@ -32,6 +32,7 @@
 	import { prepareActiveWorkspace } from '#lib/pwa/prepareRuntime.ts';
 	import { markAppStarted } from '#lib/pwa/bootRetry.ts';
 	import { startReminders } from '#lib/reminders/runtime.ts';
+	import { startPhoneWidget, type PhoneWidgetHandle } from '#lib/home/phoneWidget.ts';
 	import { flushPending } from '#lib/features/scripts/pending.ts';
 	import BrandLink from '#lib/frame/BrandLink.svelte';
 	import LogoutDialog from '#lib/account/LogoutDialog.svelte';
@@ -87,7 +88,9 @@
 	const path = $derived(normalizePath(page.url.pathname));
 	// The frame's sections (lib/frame/sections.ts): Search, the core features
 	// that are switched on, Stats.
-	const sections = $derived(frameSections(session?.features ?? { list: [], status: 'idle' }, session?.workspaces.current?.language ?? null));
+	const sections = $derived(
+		frameSections(session?.features ?? { list: [], status: 'idle' }, session?.workspaces.current?.language ?? null)
+	);
 	const current = $derived(currentSection(path, sections));
 	const signedIn = $derived(app.auth.token !== null);
 	// An open page (the Sources page) seen signed out gets a minimal
@@ -118,7 +121,13 @@
 		return () => document.documentElement.removeAttribute('data-bottom-bar');
 	});
 	const appReady = $derived(
-		booted && signedIn && !restricted && session !== null && session.workspaces.loaded && !workspaceError && session.workspaces.list.length > 0
+		booted &&
+			signedIn &&
+			!restricted &&
+			session !== null &&
+			session.workspaces.loaded &&
+			!workspaceError &&
+			session.workspaces.list.length > 0
 	);
 	$effect(() => {
 		if (appReady) incoming?.poke();
@@ -223,7 +232,9 @@
 		void loadShellWorkspaces().then(() => {
 			if (!current.alive || !current.workspaces.loaded) return;
 			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
-			void import('#lib/groups/defaults/sessionDecks.ts').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
+			void import('#lib/groups/defaults/sessionDecks.ts')
+				.then((m) => m.copyDefaultDecks(current))
+				.catch(() => undefined);
 		});
 	});
 
@@ -242,12 +253,15 @@
 		const storage = app.deps.local();
 		untrack(() =>
 			followInterfaceLanguage(
-				{ account: user.interfaceLanguage, workspace: current === null ? null : { id: current.id, settings: current.settings } },
+				{
+					account: user.interfaceLanguage,
+					workspace: current === null ? null : { id: current.id, settings: current.settings }
+				},
 				{
 					running: getLanguage(),
 					storage,
 					session: app.deps.session(),
-					browser: typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]),
+					browser: browserLanguages(),
 					catalogue: catalogueLanguage,
 					reload: reloadPage,
 					remembered: current === null ? rememberedWorkspace(storage) : null
@@ -260,7 +274,10 @@
 	// active workspace is up, and again whenever the app comes back to the
 	// front (throttled inside; a no-op without a controlling worker).
 	$effect(() => {
-		const id = session?.workspaces.loaded && app.auth.restriction === null ? (session.workspaces.current?.id ?? null) : null;
+		const id =
+			session?.workspaces.loaded && app.auth.restriction === null
+				? (session.workspaces.current?.id ?? null)
+				: null;
 		if (id === null) return;
 		const run = () => void prepareActiveWorkspace(app);
 		const timer = setTimeout(run, 4000);
@@ -278,7 +295,10 @@
 	// comes back online and when the app returns to the front, not only when /scripts opens.
 	$effect(() => {
 		const current = session;
-		const id = current?.workspaces.loaded && app.auth.restriction === null ? (current.workspaces.current?.id ?? null) : null;
+		const id =
+			current?.workspaces.loaded && app.auth.restriction === null
+				? (current.workspaces.current?.id ?? null)
+				: null;
 		if (current === null || id === null) return;
 		const run = () => void flushPending(localStorageOrNull(), id, (events) => current.events.post(events));
 		run();
@@ -307,6 +327,24 @@
 		const current = session;
 		if (current === null || !current.workspaces.loaded || app.auth.restriction !== null) return;
 		return untrack(() => startReminders(current));
+	});
+
+	// The Android home-screen widget (#468): the current workspace's counts handed to the shell (lib/home/phoneWidget),
+	// sent again when the workspace changes; the session's end (signing out) clears the widget.
+	let phoneWidget: PhoneWidgetHandle | null = null;
+	$effect(() => {
+		const current = session;
+		if (current === null || !current.workspaces.loaded || app.auth.restriction !== null) return;
+		const handle = untrack(() => startPhoneWidget(current, app.offline));
+		phoneWidget = handle;
+		return () => {
+			handle.stop();
+			if (phoneWidget === handle) phoneWidget = null;
+		};
+	});
+	$effect(() => {
+		void session?.workspaces.current?.id;
+		untrack(() => phoneWidget?.request());
 	});
 
 	// The person's appearance row: loaded once per signed-in user (not for a
@@ -406,99 +444,103 @@
 <!-- A new session mounts a new page tree: nothing a page held of the
      previous user survives a switch (record 0009). -->
 {#key app.session}
-{#if allowed}
-	<!-- First focusable element on every page: jumps past the bar. -->
-	<a class="skip-link" href="#main-content" onclick={skipToContent}>{t('nav.skipToContent')}</a>
-	<div class="frame" class:framed>
-		{#if signedIn && !restricted}
-			<!-- One banner landmark holding both bars (#99): the desktop bar
+	{#if allowed}
+		<!-- First focusable element on every page: jumps past the bar. -->
+		<a class="skip-link" href="#main-content" onclick={skipToContent}>{t('nav.skipToContent')}</a>
+		<div class="frame" class:framed>
+			{#if signedIn && !restricted}
+				<!-- One banner landmark holding both bars (#99): the desktop bar
 			     (frame A) at 720px and wider, the phone bar below. A CSS switch
 			     (no layout jump, follows zoom); the hidden one is display: none,
 			     so it is out of the accessibility tree and the tab order. -->
-			<header class="bar">
-				<div class="desktop" data-frame="desktop"><TopBar {sections} {current} /></div>
-				<div class="phone" data-frame="phone"><PhoneBar {sections} {current} mode={phoneMode} /></div>
-			</header>
-		{:else if framed}
-			<!-- A restricted session (forced password change, MFA enrolment)
+				<header class="bar">
+					<div class="desktop" data-frame="desktop"><TopBar {sections} {current} /></div>
+					<div class="phone" data-frame="phone"><PhoneBar {sections} {current} mode={phoneMode} /></div>
+				</header>
+			{:else if framed}
+				<!-- A restricted session (forced password change, MFA enrolment)
 			     and a signed-out visitor of an open page: the logo and the
 			     account menu (Sources and Sign out only) or a sign-in link; no sections,
 			     no workspace, nothing private. -->
-			<header class="bar">
-				<div class="minimal">
-					{#if signedIn}
-						<BrandLink />
-					{:else}
-						<BrandLink
-							href="/login"
-							label={t('nav.brand.signIn', { app: APP_NAME })}
-							title={t('nav.brand.signInTitle', { app: APP_NAME })}
-						/>
-					{/if}
-					{#if signedIn}
-						<AccountMenu restricted />
-					{:else}
-						<a class="sign-in" href="/login"><Icon name="sign-in" size="s" /><span>{t('nav.signIn')}</span></a>
-					{/if}
-				</div>
-			</header>
-		{/if}
-
-		<!-- The page: a raised panel on the window frame (desktop), the
-		     whole width on the phone. Notices about the page sit at its top. -->
-		<div class="panel">
-			<OfflineNote />
-			<!-- One notice at a time, the most important first (#365 Banners board). -->
-			<NoticeBanners session={signedIn && !restricted ? session : null} />
-			{#if workspaceError && signedIn && !restricted}
-				<p class="workspace-error" role="alert">
-					{workspaceError}
-					<button type="button" class="retry" onclick={() => void loadShellWorkspaces()}>
-						{t('app.workspaces.retry')}
-					</button>
-				</p>
+				<header class="bar">
+					<div class="minimal">
+						{#if signedIn}
+							<BrandLink />
+						{:else}
+							<BrandLink
+								href="/login"
+								label={t('nav.brand.signIn', { app: APP_NAME })}
+								title={t('nav.brand.signInTitle', { app: APP_NAME })}
+							/>
+						{/if}
+						{#if signedIn}
+							<AccountMenu restricted />
+						{:else}
+							<a class="sign-in" href="/login">
+								<Icon name="sign-in" size="s" /><span>{t('nav.signIn')}</span>
+							</a>
+						{/if}
+					</div>
+				</header>
 			{/if}
 
-			<!-- Always in the DOM, so screen readers announce what arrives. -->
-			<div class="notice-region" role="status">
-				{#if signedIn && session?.notices.text}
-					<p class="notice">
-						<span>{session.notices.text}</span>
-						<button type="button" class="notice-dismiss" onclick={() => session?.notices.dismiss()}>{t('app.notice.dismiss')}</button>
+			<!-- The page: a raised panel on the window frame (desktop), the
+		     whole width on the phone. Notices about the page sit at its top. -->
+			<div class="panel">
+				<OfflineNote />
+				<!-- One notice at a time, the most important first (#365 Banners board). -->
+				<NoticeBanners session={signedIn && !restricted ? session : null} />
+				{#if workspaceError && signedIn && !restricted}
+					<p class="workspace-error" role="alert">
+						{workspaceError}
+						<button type="button" class="retry" onclick={() => void loadShellWorkspaces()}>
+							{t('app.workspaces.retry')}
+						</button>
 					</p>
 				{/if}
+
+				<!-- Always in the DOM, so screen readers announce what arrives. -->
+				<div class="notice-region" role="status">
+					{#if signedIn && session?.notices.text}
+						<p class="notice">
+							<span>{session.notices.text}</span>
+							<button type="button" class="notice-dismiss" onclick={() => session?.notices.dismiss()}>
+								{t('app.notice.dismiss')}
+							</button>
+						</p>
+					{/if}
+				</div>
+
+				{#if app.logoutPrompt !== null}<LogoutDialog />{/if}
+				<!-- The study modal (one per session), opened by every Study button. -->
+				{#if signedIn && !restricted && session !== null}<StudyModal />{/if}
+				{#if signedIn && !restricted}<ShortcutsOverlay store={app.shortcuts} />{/if}
+
+				<!-- The one main landmark of every page (the skip link's target):
+			     pages bring plain containers, never their own <main>. -->
+				<main class="content" id="main-content" tabindex="-1">
+					<!-- No workspace yet (#368, FirstWorkspace board): Home is the way into Setup; other pages show their own
+				     no-workspace state. -->
+					{#if signedIn && !restricted && noWorkspaces && path === '/'}
+						<FirstWorkspace />
+					{:else}
+						{@render children()}
+					{/if}
+				</main>
 			</div>
 
-			{#if app.logoutPrompt !== null}<LogoutDialog />{/if}
-			<!-- The study modal (one per session), opened by every Study button. -->
-			{#if signedIn && !restricted && session !== null}<StudyModal />{/if}
-			{#if signedIn && !restricted}<ShortcutsOverlay store={app.shortcuts} />{/if}
-
-			<!-- The one main landmark of every page (the skip link's target):
-			     pages bring plain containers, never their own <main>. -->
-			<main class="content" id="main-content" tabindex="-1">
-				<!-- No workspace yet (#368, FirstWorkspace board): Home is the way into Setup; other pages show their own
-				     no-workspace state. -->
-				{#if signedIn && !restricted && noWorkspaces && path === '/'}
-					<FirstWorkspace />
-				{:else}
-					{@render children()}
-				{/if}
-			</main>
-		</div>
-
-		{#if bottomBar}
-			<!-- The phone bottom bar (#188), after the page in the reading order
+			{#if bottomBar}
+				<!-- The phone bottom bar (#188), after the page in the reading order
 			     (a nav landmark of its own). Phone only: the wrapper is display:
 			     none at 720px and wider. -->
-			<div class="phone" data-frame="phone-nav">
-				<BottomBar sections={barSections} bar={app.navLayout.bar} {current} />
-			</div>
-		{/if}
-	</div>
-{:else}
-	<p class="booting">{t('app.loading')}</p>
-{/if}
+				<div class="phone" data-frame="phone-nav">
+					<BottomBar sections={barSections} bar={app.navLayout.bar} {current} />
+				</div>
+			{/if}
+		</div>
+	{:else}
+		<p class="booting">{t('app.loading')}</p>
+	{/if}
 {/key}
 
 <style>

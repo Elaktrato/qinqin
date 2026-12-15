@@ -42,7 +42,11 @@ export interface WorkspacesDeps {
 	 * The person's workspace order (#398, lib/workspace/order.ts: the keyed row `workspace-order`). Absent: the
 	 * server's order, nothing read or written (tests that do not need it).
 	 */
-	order?: { load(): Promise<number[]>; save(order: readonly number[]): Promise<number[]>; saved?(): Promise<number[]> };
+	order?: {
+		load(): Promise<number[]>;
+		save(order: readonly number[]): Promise<number[]>;
+		saved?(): Promise<number[]>;
+	};
 	/**
 	 * The worker's saved copies (#485): the first load shows the saved list at once when it holds the workspace this
 	 * device selected, and the answer replaces it. Absent: the first load waits for the answer.
@@ -136,7 +140,8 @@ export class Workspaces {
 		const order = this.#readOrder();
 		if (persisted === null || !list.some((workspace) => workspace.id === persisted)) await order;
 		if (seq !== this.#loadSeq || !this.#deps.alive()) return list;
-		const current = list.find((workspace) => workspace.id === persisted) ?? applyWorkspaceOrder(list, this.#order)[0] ?? null;
+		const current =
+			list.find((workspace) => workspace.id === persisted) ?? applyWorkspaceOrder(list, this.#order)[0] ?? null;
 		this.#persistSelection(current?.id ?? null);
 		this.#state = { list, current };
 		this.#loaded = true;
@@ -163,12 +168,16 @@ export class Workspaces {
 
 	/** rename sets a workspace's display name ('' clears it) and holds the server's copy. */
 	async rename(id: number, name: string): Promise<Workspace> {
-		return this.#replace(await this.#deps.api<Workspace>(`/api/workspaces/${id}`, { method: 'PUT', body: { name: name.trim() } }));
+		return this.#replace(
+			await this.#deps.api<Workspace>(`/api/workspaces/${id}`, { method: 'PUT', body: { name: name.trim() } })
+		);
 	}
 
 	/** setSettings merges a settings patch into a workspace (PUT merges server-side) and holds the server's copy. */
 	async setSettings(id: number, patch: Record<string, unknown>): Promise<Workspace> {
-		return this.#replace(await this.#deps.api<Workspace>(`/api/workspaces/${id}`, { method: 'PUT', body: { settings: patch } }));
+		return this.#replace(
+			await this.#deps.api<Workspace>(`/api/workspaces/${id}`, { method: 'PUT', body: { settings: patch } })
+		);
 	}
 
 	/** reloadOrder re-reads the person's order (the app came back to the front: another device may have changed it). */
@@ -219,7 +228,9 @@ export class Workspaces {
 			this.#deps.order?.saved?.().catch(() => undefined)
 		]);
 		if (seq !== this.#loadSeq || this.#loaded || !this.#deps.alive() || !Array.isArray(list)) return;
-		const workspaces = list.filter((w): w is Workspace => typeof w === 'object' && w !== null && Number.isInteger((w as Workspace).id));
+		const workspaces = list.filter(
+			(w): w is Workspace => typeof w === 'object' && w !== null && Number.isInteger((w as Workspace).id)
+		);
 		const current = workspaces.find((workspace) => workspace.id === persisted) ?? null;
 		if (current === null) return;
 		if (order !== undefined && orderSeq === this.#orderSeq) this.#order = order;

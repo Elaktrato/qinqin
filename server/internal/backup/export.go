@@ -11,8 +11,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
-	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -160,14 +158,14 @@ func (r *refSet) noteCardID(id string) {
 }
 
 // WriteUser streams the user's personal data as a format-v1 zip into w.
-// It reads from ONE read transaction (a WAL snapshot: events and cards
-// agree), row by row, so memory is O(references), not O(events). A slow
-// client holds the snapshot, and with it the WAL checkpoint, for the
-// download's duration. Tables whose registry decision is not ExportRows
-// are never read.
+// It reads from ONE read-only transaction (a WAL snapshot: events and cards
+// agree; no write lock), row by row, so memory is O(references), not
+// O(events). A slow client holds the snapshot, and with it the WAL
+// checkpoint, for the download's duration. Tables whose registry decision
+// is not ExportRows are never read.
 func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w io.Writer, meta Meta) (Manifest, error) {
 	var man Manifest
-	tx, err := db.BeginTx(ctx, nil)
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 	if err != nil {
 		return man, fmt.Errorf("backup: begin: %w", err)
 	}
@@ -378,17 +376,18 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 		// no exported book would make the whole archive unrestorable.
 		`SELECT s.id, s.entry_id, s.hanzi, s.pinyin, s.translation, s.updated_at, s.ai_provider, s.ai_model, s.ai_level,
 			s.source_kind, b.id, s.source_title, s.source_chapter, s.source_paragraph, s.source_start, s.source_end,
-			s.translation_ai_provider, s.translation_ai_model
+			s.translation_ai_provider, s.translation_ai_model, s.source_time_ms
 			FROM sentences s LEFT JOIN library_books b ON b.id = s.source_book_id AND b.user_id = s.user_id
 			WHERE s.user_id = ? AND s.deleted_at IS NULL ORDER BY s.id`, []any{userID},
 		func(rs *sql.Rows) (any, error) {
 			var s OwnSentence
 			var aiProvider, aiModel, aiLevel string
 			var src SentenceSource
-			var srcBook sql.NullInt64
+			var srcBook, srcTime sql.NullInt64
 			var trProvider, trModel string
 			if err := rs.Scan(&s.ID, &s.EntryID, &s.Hanzi, &s.Pinyin, &s.Translation, &s.UpdatedAt, &aiProvider, &aiModel, &aiLevel,
-				&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End, &trProvider, &trModel); err != nil {
+				&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End, &trProvider, &trModel,
+				&srcTime); err != nil {
 				return nil, err
 			}
 			if trProvider != "" || trModel != "" { // a translation an AI wrote (#184)
@@ -398,6 +397,10 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 				if srcBook.Valid {
 					id := srcBook.Int64
 					src.BookID = &id
+				}
+				if srcTime.Valid { // a line of a video text (#470)
+					tm := srcTime.Int64
+					src.Time = &tm
 				}
 				s.Source = &src
 			}
@@ -651,62 +654,6 @@ func noteCard(refs *refSet, key string, data json.RawMessage) {
 	if c.SentenceID > 0 {
 		refs.sentences[c.SentenceID] = struct{}{}
 	}
-}
-
-// writeBooks writes library/books.json and every book's content file
-// (copied byte for byte), and returns the book ids.
-func writeBooks(ctx context.Context, tx *sql.Tx, a *archiveWriter, dataDir string, userID int64) ([]int64, error) {
-	books := []Book{}
-	rs, err := tx.QueryContext(ctx, `SELECT id, workspace_id, language, title, author, source, source_id, source_url,
-		attribution, license_note, chapter_count, position, created_at FROM library_books WHERE user_id = ? ORDER BY id`, userID)
-	if err != nil {
-		return nil, fmt.Errorf("backup: books: %w", err)
-	}
-	for rs.Next() {
-		var b Book
-		if err := rs.Scan(&b.ID, &b.WorkspaceID, &b.Language, &b.Title, &b.Author, &b.Source, &b.SourceID, &b.SourceURL,
-			&b.Attribution, &b.LicenseNote, &b.ChapterCount, &b.Position, &b.CreatedAt); err != nil {
-			rs.Close()
-			return nil, err
-		}
-		books = append(books, b)
-	}
-	if err := closeRows(rs); err != nil {
-		return nil, err
-	}
-	if err := a.jsonFile(NameBooks, books); err != nil {
-		return nil, err
-	}
-	ids := make([]int64, 0, len(books))
-	for _, b := range books {
-		ids = append(ids, b.ID)
-		// Only integer ids build the path.
-		f, err := os.Open(filepath.Join(dataDir, "books", strconv.FormatInt(userID, 10), strconv.FormatInt(b.ID, 10)+".json"))
-		if errors.Is(err, os.ErrNotExist) {
-			continue // the text is gone on the source too; the metadata still travels
-		}
-		if err != nil {
-			return nil, fmt.Errorf("backup: book %d: %w", b.ID, err)
-		}
-		if st, serr := f.Stat(); serr == nil && st.Size() > capBook {
-			f.Close()
-			return nil, ErrTooLargeToRestore
-		}
-		o, err := a.begin(BookName(b.ID))
-		if err != nil {
-			f.Close()
-			return nil, err
-		}
-		_, cerr := io.Copy(o.bw, f)
-		f.Close()
-		if cerr != nil {
-			return nil, fmt.Errorf("backup: book %d: %w", b.ID, cerr)
-		}
-		if err := o.finish(); err != nil {
-			return nil, err
-		}
-	}
-	return ids, nil
 }
 
 func writeRefs(ctx context.Context, tx *sql.Tx, a *archiveWriter, refs *refSet, userID int64) error {

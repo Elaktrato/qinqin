@@ -14,7 +14,10 @@ describe('studyplan/row', () => {
 		it(`parse: ${c.name}`, () => {
 			const parsed = parseStudyPlanRow(c.data);
 			if (parsed === null || parsed === 'newer') expect(parsed).toEqual(c.expect);
-			else expect({ scheme: parsed.scheme, level: parsed.level, date: parsed.date, setOn: parsed.setOn }).toEqual(c.expect);
+			else
+				expect({ scheme: parsed.scheme, level: parsed.level, date: parsed.date, setOn: parsed.setOn }).toEqual(
+					c.expect
+				);
 		});
 	}
 

@@ -10,9 +10,9 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
-	"strings"
 	"sync"
 
+	"qinqin/internal/httpcache"
 	"qinqin/internal/lexicon"
 )
 
@@ -208,7 +208,7 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 	}
 	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	servePayload(w, r, p)
@@ -222,61 +222,17 @@ func servePayload(w http.ResponseWriter, r *http.Request, p *charactersPayload) 
 	h.Set("Cache-Control", "private, max-age=0, must-revalidate")
 	h.Set("Vary", "Accept-Encoding")
 	h.Set("ETag", p.etag)
-	if etagMatches(r.Header.Get("If-None-Match"), p.etag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), p.etag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
 	body := p.raw
-	if acceptsGzip(r.Header.Get("Accept-Encoding")) {
+	if httpcache.Accepts(r.Header.Get("Accept-Encoding"), "gzip") {
 		h.Set("Content-Encoding", "gzip")
 		body = p.gz
 	}
 	h.Set("Content-Type", "application/json")
 	h.Set("Content-Length", strconv.Itoa(len(body)))
 	w.WriteHeader(http.StatusOK)
-	w.Write(body)
-}
-
-// etagMatches reports whether an If-None-Match header value matches etag
-// by weak comparison (RFC 9110 13.1.2): "*", or any listed tag whose
-// opaque part equals etag's, W/ prefixes ignored.
-func etagMatches(header, etag string) bool {
-	want := strings.TrimPrefix(etag, "W/")
-	for _, tag := range strings.Split(header, ",") {
-		tag = strings.TrimSpace(tag)
-		if tag == "*" || (tag != "" && strings.TrimPrefix(tag, "W/") == want) {
-			return true
-		}
-	}
-	return false
-}
-
-// acceptsGzip reports whether an Accept-Encoding header value allows
-// gzip: a gzip coding (or, absent one, "*") with a non-zero q value.
-func acceptsGzip(header string) bool {
-	gzipQ, starQ := -1.0, -1.0
-	for _, part := range strings.Split(header, ",") {
-		name, params, _ := strings.Cut(part, ";")
-		q := 1.0
-		for _, param := range strings.Split(params, ";") {
-			k, v, ok := strings.Cut(strings.TrimSpace(param), "=")
-			if ok && strings.EqualFold(strings.TrimSpace(k), "q") {
-				parsed, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
-				if err != nil {
-					parsed = 0
-				}
-				q = parsed
-			}
-		}
-		switch name = strings.TrimSpace(name); {
-		case strings.EqualFold(name, "gzip"):
-			gzipQ = q
-		case name == "*":
-			starQ = q
-		}
-	}
-	if gzipQ >= 0 {
-		return gzipQ > 0
-	}
-	return starQ > 0
+	_, _ = w.Write(body)
 }

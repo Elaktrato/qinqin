@@ -4,15 +4,23 @@
 // goes, or when another user signs in under this tab.
 
 import { UserError } from '#lib/api/userError.ts';
-import { resolveInterfaceLanguage, writeMirror } from '#lib/i18n/interfaceLanguage.ts';
+import { browserLanguages, resolveInterfaceLanguage, writeMirror } from '#lib/i18n/interfaceLanguage.ts';
 import { hasSession, stepFor, type LoginStep, type MfaChallenge } from '#lib/account/loginFlow.ts';
 import { emailLoginVerify, mfaStep, type LoginBody } from '#lib/api/mfa.ts';
-import { cleanupPartitions, ownPartition } from '#lib/pwa/partitions.ts';
+import { cleanupPartitions, forgetSession, ownPartition } from '#lib/pwa/partitions.ts';
 import { clearPackages } from '#lib/packages/store.ts';
 import { forgetPersonalOffline } from '#lib/offline/db.ts';
 import { clearReceipts } from '#lib/pwa/prepareOffline.ts';
 import { browserPushEnv, forgetThisDevice } from '#lib/pwa/push.ts';
-import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '#lib/api/client.ts';
+import {
+	ApiError,
+	SESSION_KEY,
+	TOKEN_KEY,
+	clearToken,
+	getLegacyToken,
+	getToken,
+	setSessionKey
+} from '#lib/api/client.ts';
 import type { AppDeps } from '#lib/context/deps.ts';
 import type { SessionEndReason } from '#lib/context/session.svelte.ts';
 
@@ -36,6 +44,11 @@ export interface User {
 	needsCurrentPassword?: boolean;
 	/** Only `me`: which second factors the account has. */
 	mfa?: { totp: boolean; email: boolean; recoveryCodesLeft: number; passkeys?: number };
+	/**
+	 * Only `me`: the account's sign-in asks for an emailed code, so a sensitive change is confirmed with one too
+	 * (#424, lib/account/ownCode.ts).
+	 */
+	emailStep?: boolean;
 	/** Only `me`: the interface language setting ('' = follow the browser; absent on older servers). */
 	interfaceLanguage?: string;
 	/** Only `me`: the profile picture's path, or null (docs/contracts/auth/avatar.json). */
@@ -50,9 +63,7 @@ export interface AuthState {
 }
 
 /** What a sign-in attempt came to: a session, or a second step to answer first. */
-export type SignInResult =
-	| { kind: 'session'; user: User; step: LoginStep }
-	| { kind: 'mfa'; mfa: MfaChallenge };
+export type SignInResult = { kind: 'session'; user: User; step: LoginStep } | { kind: 'mfa'; mfa: MfaChallenge };
 
 export type AuthDeps = Pick<AppDeps, 'api' | 'local' | 'session' | 'window' | 'saved'>;
 
@@ -190,7 +201,10 @@ export class Auth {
 		this.#followAccountLanguage(me);
 		// Offline copies of any other credential (another user on this device, an
 		// earlier login of this one) are not this session's: remove them.
-		void ownPartition(stored).then((own) => cleanupPartitions(undefined, own), () => undefined);
+		void ownPartition(stored).then(
+			(own) => cleanupPartitions(undefined, own),
+			() => undefined
+		);
 		return me;
 	}
 
@@ -267,7 +281,10 @@ export class Auth {
 		if (extra.email) body.email = extra.email;
 		if (extra.invite) body.invite = extra.invite;
 		if (extra.website) body.website = extra.website;
-		const created = await this.#deps.api<User | { status?: unknown }>('/api/auth/register', { method: 'POST', body });
+		const created = await this.#deps.api<User | { status?: unknown }>('/api/auth/register', {
+			method: 'POST',
+			body
+		});
 		if (created && (created as { status?: unknown }).status === 'pending') return { kind: 'pending' };
 		await this.login(username, password);
 		return { kind: 'created', user: created as User };
@@ -284,13 +301,16 @@ export class Auth {
 		// request still carries the token cleared next.
 		forgetThisDevice({ api: this.#deps.api, env: browserPushEnv(), user: this.user?.id ?? null });
 		// Best effort, and sent before the token is cleared (the request carries it).
-		if (getToken() !== null) {
+		const token = getToken();
+		if (token !== null) {
 			this.#deps.api('/api/auth/logout', { method: 'POST', body: {} }).catch(() => undefined);
 		}
+		// Named before the token is cleared: the partition is marked as signed out (#424).
+		const partition = token === null ? null : ownPartition(token).catch(() => '');
 		clearToken();
 		this.set(SIGNED_OUT, 'signOut');
 		// Device state that is not kept per user: offline API copies and receipts.
-		this.#forgetOfflineCopies();
+		this.#forgetOfflineCopies(partition);
 	}
 
 	/** Turns a login-shaped answer into a stored session or a second step. */
@@ -314,10 +334,14 @@ export class Auth {
 		const move = async () => {
 			if (getLegacyToken() === null) return;
 			try {
-				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', { method: 'POST', body: {} });
+				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', {
+					method: 'POST',
+					body: {}
+				});
 				if (typeof out?.session === 'string' && out.session !== '') setSessionKey(out.session);
 			} catch (err) {
-				if (!(err instanceof ApiError) || err.status !== 401) console.warn('session: the move to the cookie waits', err);
+				if (!(err instanceof ApiError) || err.status !== 401)
+					console.warn('session: the move to the cookie waits', err);
 			}
 		};
 		const locks = typeof navigator === 'undefined' ? undefined : navigator.locks;
@@ -330,8 +354,8 @@ export class Auth {
 	 * part of the offline dictionaries (#455, owner ruling 1: group and personal dictionaries and the overlay go, the
 	 * server-wide dictionaries stay for this instance). Best effort.
 	 */
-	#forgetOfflineCopies(): void {
-		void cleanupPartitions(undefined, null);
+	#forgetOfflineCopies(partition: Promise<string> | null = null): void {
+		void forgetSession(undefined, partition);
 		void clearPackages();
 		void forgetPersonalOffline();
 		try {
@@ -346,8 +370,7 @@ export class Auth {
 	 * another language is decided once the workspace is known too (routes/+layout.svelte, followInterfaceLanguage).
 	 */
 	#followAccountLanguage(me: User): void {
-		const browser = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
-		writeMirror(this.#deps.local(), resolveInterfaceLanguage(me.interfaceLanguage ?? '', browser));
+		writeMirror(this.#deps.local(), resolveInterfaceLanguage(me.interfaceLanguage ?? '', browserLanguages()));
 	}
 }
 

@@ -85,9 +85,7 @@ describe('compareWindowText', () => {
 		expect(compareWindowText(s(true, '2026-11-16'), L)).toBe('Compared with Monday last week');
 		expect(compareWindowText(s(true, '2026-11-22'), L)).toBe('Compared with last week');
 		expect(compareWindowText(s(false, '2026-11-18'), L)).toBe('Compared with the week before');
-		expect(compareWindowText(s(false, '2026-11-18', true), L)).toBe(
-			'Nothing in the week before to compare'
-		);
+		expect(compareWindowText(s(false, '2026-11-18', true), L)).toBe('Nothing in the week before to compare');
 		expect(compareWindowText(s(true, '2026-11-18', true), L)).toBe('Nothing last week to compare');
 	});
 });
@@ -202,9 +200,19 @@ describe('summaryLines', () => {
 			'Characters learned',
 			'Daily goal'
 		]);
-		expect(lines[0]).toEqual({ id: 'reviews', term: 'Reviews', value: '15', comparison: '7 more than the week before', trend: 'up' });
+		expect(lines[0]).toEqual({
+			id: 'reviews',
+			term: 'Reviews',
+			value: '15',
+			comparison: '7 more than the week before',
+			trend: 'up'
+		});
 		expect(lines[1].trend).toBe('same');
-		expect(lines[3]).toMatchObject({ value: '10 min', comparison: '5 min less than the week before', trend: 'down' });
+		expect(lines[3]).toMatchObject({
+			value: '10 min',
+			comparison: '5 min less than the week before',
+			trend: 'down'
+		});
 		expect(lines[6]).toMatchObject({ value: 'Active on 5 of 7 days', comparison: null, trend: null });
 		expect(lines[7].value).toBe('Study streak at the end of the week: 3 days');
 		expect(lines[8]).toMatchObject({ value: '2', comparison: '1 more than the week before' });
@@ -225,7 +233,9 @@ describe('summaryLines', () => {
 			['goal-b', 'Goal: 10 new cards', 'Met on 3 of 5 days'],
 			['goal-c', 'Goal: 4 drill', 'No goal days to count']
 		]);
-		expect(summaryLines({ ...s, inProgress: true }, [drill], null, false).at(-2)?.value).toBe('Met on 3 of 5 days so far');
+		expect(summaryLines({ ...s, inProgress: true }, [drill], null, false).at(-2)?.value).toBe(
+			'Met on 3 of 5 days so far'
+		);
 		expect(summaryLines(s, [drill], null, true).some((l) => l.id.startsWith('goal-'))).toBe(false);
 	});
 
@@ -250,30 +260,56 @@ describe('summaryLines', () => {
 	it('compact: reviews, new cards, study time with reading, days active and streak', () => {
 		const lines = summaryLines(summary({ inProgress: true }), [drill], { value: 1, previous: 0 }, true);
 		expect(lines.map((l) => l.id)).toEqual(['reviews', 'newCards', 'time', 'daysActive', 'streak']);
-		expect(lines[2]).toMatchObject({ term: 'Study time', value: '12 min', comparison: '4 min less than last week' });
+		expect(lines[2]).toMatchObject({
+			term: 'Study time',
+			value: '12 min',
+			comparison: '4 min less than last week'
+		});
 		const offline = summary({
 			rows: summary().rows.map((r) => (r.key === 'reading' ? { ...r, value: null, previous: null } : r))
 		});
-		expect(summaryLines(offline, [], null, true)[2]).toMatchObject({ value: '2 min (flashcards only)', comparison: null, trend: null });
+		expect(summaryLines(offline, [], null, true)[2]).toMatchObject({
+			value: '2 min (flashcards only)',
+			comparison: null,
+			trend: null
+		});
 	});
 });
 
 describe('characters unavailable', () => {
 	it('keeps the row with the offline text', () => {
 		const s = {
-			monday: '2026-11-09', today: '2026-11-18', inProgress: false, compareThrough: '2026-11-08', rows: [], days: [], previousDays: [],
-			daysActive: { active: 0, of: 7, localOnly: false }, streak: 0, mature: null, characters: null, goal: null, otherGoals: [],
-			allVacation: false, nothingToCompare: false
+			monday: '2026-11-09',
+			today: '2026-11-18',
+			inProgress: false,
+			compareThrough: '2026-11-08',
+			rows: [],
+			days: [],
+			previousDays: [],
+			daysActive: { active: 0, of: 7, localOnly: false },
+			streak: 0,
+			mature: null,
+			characters: null,
+			goal: null,
+			otherGoals: [],
+			allVacation: false,
+			nothingToCompare: false
 		} as WeekSummary;
 		expect(summaryLines(s, [], 'unavailable', false).find((l) => l.id === 'characters')).toEqual({
-			id: 'characters', term: 'Characters learned', value: 'Not available offline', comparison: null, trend: null
+			id: 'characters',
+			term: 'Characters learned',
+			value: 'Not available offline',
+			comparison: null,
+			trend: null
 		});
 	});
 
 	it('says what is missing offline', () => {
 		expect(offlineText(true, false)).toBe('Reviews, reading and journal numbers are not available offline.');
 		expect(offlineText(false, true)).toBe('Characters learned is not available offline.');
-		expect(offlineText(true, true)).toBe('Reviews, reading, journal and character numbers are not available offline.');
+		expect(offlineText(true, true)).toBe(
+			'Reviews, reading, journal and character numbers are not available offline.'
+		);
 		expect(offlineText(false, false)).toBeNull();
 	});
 });

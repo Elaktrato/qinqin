@@ -56,7 +56,11 @@ describe('Settings → Sound and speaking: Speaking (#136, SettingsSound)', () =
 
 	it('turning it off with takes kept asks first, then deletes them', async () => {
 		await ctx.session.recordings.setOn(true);
-		await ctx.session.recordings.store!.keep({ workspace: 1, entryId: 2 }, new Blob(['a']), new Date('2026-12-01T00:00:00Z'));
+		await ctx.session.recordings.store!.keep(
+			{ workspace: 1, entryId: 2 },
+			new Blob(['a']),
+			new Date('2026-12-01T00:00:00Z')
+		);
 		render(SpeakingSettings, { props: { permission: 'granted' }, context: ctx.context });
 		await waitFor(() => expect(keep().textContent).toContain('1 kept'));
 		await fireEvent.click(keep());

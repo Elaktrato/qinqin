@@ -12,12 +12,18 @@ import { addCards } from '../support/study';
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 async function useWorkspace(page: Page, learner: Learner, language: string): Promise<void> {
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces[language]);
+	await page.addInitScript(
+		(id) => localStorage.setItem('qinqin.workspace', String(id)),
+		learner.workspaces[language]
+	);
 }
 
 async function startStudying(page: Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+	await page
+		.getByRole('dialog', { name: msg('study.start.title') })
+		.getByRole('button', { name: startButton() })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 
@@ -33,7 +39,10 @@ async function expectOneTagLine(page: Page): Promise<void> {
 	expect(await head.locator('.face-tags > li').count(), 'at most three tags after the task').toBeLessThanOrEqual(3);
 }
 
-test('the tone card on a phone: pads side by side, no 1–5 row, a tone button per pad (#486)', async ({ page, learner }) => {
+test('the tone card on a phone: pads side by side, no 1–5 row, a tone button per pad (#486)', async ({
+	page,
+	learner
+}) => {
 	await useWorkspace(page, learner, 'zh');
 	// 你好 is in study (reviewed, not due today) and its tone card is new. Tone is not a deck opt-in (deckSettings
 	// cardTypes holds only the opt-in kinds): the study modal's Tone switch mixes it in.
@@ -50,7 +59,9 @@ test('the tone card on a phone: pads side by side, no 1–5 row, a tone button p
 	await modal.getByRole('button', { name: startButton() }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 
-	const card = page.getByRole('article', { name: msg('study.session.cardLabel', { kind: msg('study.session.kind.tone') }) });
+	const card = page.getByRole('article', {
+		name: msg('study.session.cardLabel', { kind: msg('study.session.kind.tone') })
+	});
 	await expect(card).toBeVisible();
 	const pads = card.locator('.pad[role="img"]');
 	await expect(pads).toHaveCount(2);
@@ -65,7 +76,11 @@ test('the tone card on a phone: pads side by side, no 1–5 row, a tone button p
 	expect(Math.abs(a!.width - a!.height), 'square').toBeLessThanOrEqual(1);
 
 	// No row of tone numbers under the pads.
-	await expect(card.getByRole('button', { name: msg('flashcards.tone.button', { tone: 1, name: msg('flashcards.tone.name1') }) })).toHaveCount(0);
+	await expect(
+		card.getByRole('button', {
+			name: msg('flashcards.tone.button', { tone: 1, name: msg('flashcards.tone.name1') })
+		})
+	).toHaveCount(0);
 
 	// The tone button of the first pad opens the five tones; a choice closes them and sets the pad.
 	const open = card.getByRole('button', { name: msg('flashcards.tone.toneForN', { n: 1 }) });
@@ -73,7 +88,9 @@ test('the tone card on a phone: pads side by side, no 1–5 row, a tone button p
 	const group = card.getByRole('group', { name: msg('flashcards.tone.toneForN', { n: 1 }) });
 	await expect(group.getByRole('button')).toHaveCount(5);
 	await expectNoSidewaysScroll(page, 'tone card with the tones open');
-	await group.getByRole('button', { name: msg('flashcards.tone.button', { tone: 3, name: msg('flashcards.tone.name3') }) }).click();
+	await group
+		.getByRole('button', { name: msg('flashcards.tone.button', { tone: 3, name: msg('flashcards.tone.name3') }) })
+		.click();
 	await expect(group).toHaveCount(0);
 	await expect(open).toBeFocused();
 	await expect(pads.nth(0)).toHaveAccessibleName(new RegExp(msg('flashcards.tone.name3')));

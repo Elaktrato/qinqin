@@ -10,7 +10,11 @@
 	//   label  the announced text (default "Loading…")
 	import { t } from '#lib/i18n/index.ts';
 
-	let { shape = 'rows', count = 3, label }: { shape?: 'rows' | 'text' | 'grid'; count?: number; label?: string } = $props();
+	let {
+		shape = 'rows',
+		count = 3,
+		label
+	}: { shape?: 'rows' | 'text' | 'grid'; count?: number; label?: string } = $props();
 
 	const items = $derived(Array.from({ length: Math.max(1, count) }, (_, i) => i));
 </script>

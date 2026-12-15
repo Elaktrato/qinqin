@@ -58,7 +58,11 @@ describe('LookupRecorder', () => {
 		expect(io.log).toEqual([]);
 		await vi.advanceTimersByTimeAsync(1);
 		expect(io.log).toEqual(['cfg', 'read 3', 'write 3']);
-		expect(items(io, 3).map((i) => i.entryId).sort()).toEqual([7, 8]);
+		expect(
+			items(io, 3)
+				.map((i) => i.entryId)
+				.sort()
+		).toEqual([7, 8]);
 	});
 
 	it('forces a flush 30 s after the first lookup', async () => {
@@ -79,11 +83,28 @@ describe('LookupRecorder', () => {
 		r.note(3, { entryId: 7, source: 'reader' });
 		await r.flush();
 		// another device writes meanwhile
-		io.rows.set(3, { version: 1, clearedAt: null, items: [{ entryId: 99, count: 1, firstAt: '2026-11-16T09:00:01Z', lastAt: '2026-11-16T09:00:01Z', sources: {}, books: [] }] });
+		io.rows.set(3, {
+			version: 1,
+			clearedAt: null,
+			items: [
+				{
+					entryId: 99,
+					count: 1,
+					firstAt: '2026-11-16T09:00:01Z',
+					lastAt: '2026-11-16T09:00:01Z',
+					sources: {},
+					books: []
+				}
+			]
+		});
 		r.note(3, { entryId: 8, source: 'search' });
 		await r.flush();
 		expect(io.log).toEqual(['cfg', 'read 3', 'write 3', 'cfg', 'read 3', 'write 3']);
-		expect(items(io, 3).map((i) => i.entryId).sort((a, b) => a - b)).toEqual([8, 99]);
+		expect(
+			items(io, 3)
+				.map((i) => i.entryId)
+				.sort((a, b) => a - b)
+		).toEqual([8, 99]);
 	});
 
 	it('flushes each workspace separately', async () => {
@@ -165,7 +186,20 @@ describe('LookupRecorder', () => {
 
 	it('countOf sums the last read copy and the buffer; reset drops both', async () => {
 		const io = fakeIO();
-		io.rows.set(3, { version: 1, clearedAt: null, items: [{ entryId: 7, count: 2, firstAt: '2026-11-01T09:00:00Z', lastAt: '2026-11-01T09:00:00Z', sources: { reader: 2 }, books: [] }] });
+		io.rows.set(3, {
+			version: 1,
+			clearedAt: null,
+			items: [
+				{
+					entryId: 7,
+					count: 2,
+					firstAt: '2026-11-01T09:00:00Z',
+					lastAt: '2026-11-01T09:00:00Z',
+					sources: { reader: 2 },
+					books: []
+				}
+			]
+		});
 		const r = new LookupRecorder(io);
 		await r.load(3);
 		expect(r.countOf(3, 7)).toBe(2);
@@ -180,7 +214,20 @@ describe('LookupRecorder', () => {
 
 	it('countOf is 0 while recording is off', async () => {
 		const io = fakeIO();
-		io.rows.set(3, { version: 1, clearedAt: null, items: [{ entryId: 7, count: 5, firstAt: '2026-11-01T09:00:00Z', lastAt: '2026-11-01T09:00:00Z', sources: {}, books: [] }] });
+		io.rows.set(3, {
+			version: 1,
+			clearedAt: null,
+			items: [
+				{
+					entryId: 7,
+					count: 5,
+					firstAt: '2026-11-01T09:00:00Z',
+					lastAt: '2026-11-01T09:00:00Z',
+					sources: {},
+					books: []
+				}
+			]
+		});
 		io.cfg = { version: 1, record: false };
 		const r = new LookupRecorder(io);
 		await r.load(3);
@@ -250,12 +297,29 @@ describe('LookupRecorder', () => {
 		release();
 		await first;
 		await r.flush();
-		expect(items(io, 3).map((i) => i.entryId).sort()).toEqual([7, 8]);
+		expect(
+			items(io, 3)
+				.map((i) => i.entryId)
+				.sort()
+		).toEqual([7, 8]);
 	});
 
 	it('exclusive waits for a flush in flight and blocks new ones, so a Clear is never undone (#72 review)', async () => {
 		const io = fakeIO();
-		const old = { version: 1, clearedAt: null, items: [{ entryId: 7, count: 2, firstAt: '2026-11-01T09:00:00Z', lastAt: '2026-11-01T09:00:00Z', sources: {}, books: [] }] };
+		const old = {
+			version: 1,
+			clearedAt: null,
+			items: [
+				{
+					entryId: 7,
+					count: 2,
+					firstAt: '2026-11-01T09:00:00Z',
+					lastAt: '2026-11-01T09:00:00Z',
+					sources: {},
+					books: []
+				}
+			]
+		};
 		io.rows.set(3, old);
 		let release!: () => void;
 		const gate = new Promise<void>((res) => (release = res));
@@ -302,7 +366,20 @@ describe('LookupRecorder', () => {
 
 	it('coming back to the tab re-reads the loaded copies (another tab or device may have counted or cleared)', async () => {
 		const io = fakeIO();
-		const row = (count: number) => ({ version: 1, clearedAt: null, items: [{ entryId: 7, count, firstAt: '2026-11-01T09:00:00Z', lastAt: '2026-11-01T09:00:00Z', sources: {}, books: [] }] });
+		const row = (count: number) => ({
+			version: 1,
+			clearedAt: null,
+			items: [
+				{
+					entryId: 7,
+					count,
+					firstAt: '2026-11-01T09:00:00Z',
+					lastAt: '2026-11-01T09:00:00Z',
+					sources: {},
+					books: []
+				}
+			]
+		});
 		io.rows.set(3, row(2));
 		const r = new LookupRecorder(io);
 		const detach = r.attach(document);

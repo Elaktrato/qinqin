@@ -7,7 +7,15 @@ import { memoryStorage } from '#lib/testing/context.ts';
 import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 
 const KEY = '0123456789abcdef0123456789abcdef';
-const user = { id: 4, username: 'ada', admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: '2026-01-01T00:00:00Z' };
+const user = {
+	id: 4,
+	username: 'ada',
+	admin: false,
+	email: null,
+	emailVerified: false,
+	mustChangePassword: false,
+	createdAt: '2026-01-01T00:00:00Z'
+};
 
 function savedWith(copies: Record<string, unknown>): SavedCopies {
 	return {
@@ -19,7 +27,9 @@ function savedWith(copies: Record<string, unknown>): SavedCopies {
 function auth(saved: SavedCopies | null, api = vi.fn(async () => ({ ...user, username: 'ada (fresh)' }))) {
 	const states: AuthState[] = [];
 	const local = memoryStorage();
-	const a = new Auth({ api: api as never, local: () => local, session: () => null, window: null, saved }, (state) => states.push(state));
+	const a = new Auth({ api: api as never, local: () => local, session: () => null, window: null, saved }, (state) =>
+		states.push(state)
+	);
 	return { a, states, api };
 }
 

@@ -19,7 +19,12 @@ const DAY = 86_400_000;
  * first), with `cardTypes` switched on for General, plus the earlier reviews
  * the specs ask for.
  */
-export async function addCards(learner: Learner, language: string, cards: CardSpec[], cardTypes: string[] = []): Promise<void> {
+export async function addCards(
+	learner: Learner,
+	language: string,
+	cards: CardSpec[],
+	cardTypes: string[] = []
+): Promise<void> {
 	const ws = learner.workspaces[language];
 	const now = Date.now();
 	const stamp = new Date(now).toISOString();
@@ -57,10 +62,25 @@ export async function addCards(learner: Learner, language: string, cards: CardSp
 	}
 	const deckSettings =
 		cardTypes.length > 0
-			? [{ workspaceId: ws, deckId: 'general', cardTypes, newOrder: null, extra: {}, updatedAt: stamp, deletedAt: null }]
+			? [
+					{
+						workspaceId: ws,
+						deckId: 'general',
+						cardTypes,
+						newOrder: null,
+						extra: {},
+						updatedAt: stamp,
+						deletedAt: null
+					}
+				]
 			: [];
 	await learner.api.post('/api/sync/push', { cards: rows, deckSettings, events });
-	await settled(learner, ws, rows.map((r) => r.id), deckSettings.length > 0);
+	await settled(
+		learner,
+		ws,
+		rows.map((r) => r.id),
+		deckSettings.length > 0
+	);
 }
 
 /**
@@ -78,7 +98,8 @@ export async function settled(learner: Learner, ws: number, cardIds: string[], d
 			more: boolean;
 		}>(`/api/sync/pull?v=2&collections=cards,deckSettings&limit=2000&workspace=${ws}`);
 		const shipped = new Set(page.collections.cards.map((c) => c.id));
-		const settingsShipped = !deckSettings || (page.collections.deckSettings ?? []).some((d) => d.deckId === 'general');
+		const settingsShipped =
+			!deckSettings || (page.collections.deckSettings ?? []).some((d) => d.deckId === 'general');
 		if (cardIds.every((id) => shipped.has(id)) && settingsShipped) return;
 		if (Date.now() > deadline) throw new Error('pushed cards or deck settings never appeared in a pull round');
 		await new Promise((r) => setTimeout(r, 100));
@@ -96,7 +117,9 @@ export async function putRow(learner: Learner, ws: number, key: string, data: un
 	const canon = (v: unknown): string =>
 		JSON.stringify(v, (_k, x: unknown) =>
 			x !== null && typeof x === 'object' && !Array.isArray(x)
-				? Object.fromEntries(Object.entries(x as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+				? Object.fromEntries(
+						Object.entries(x as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+					)
 				: x
 		);
 	const want = canon(data);
@@ -112,7 +135,12 @@ export async function putRow(learner: Learner, ws: number, key: string, data: un
 }
 
 /** Uploads a one-chapter epub to a workspace's library; returns the book id. */
-export async function addBook(learner: Learner, language: string, title: string, paragraphs: string[]): Promise<number> {
+export async function addBook(
+	learner: Learner,
+	language: string,
+	title: string,
+	paragraphs: string[]
+): Promise<number> {
 	return addBookChapters(learner, language, title, [paragraphs]);
 }
 

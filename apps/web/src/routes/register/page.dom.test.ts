@@ -76,7 +76,11 @@ describe('register page', () => {
 		await fireEvent.input(screen.getByLabelText('Password'), { target: { value: 'long-enough-pw' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
 		await waitFor(() =>
-			expect(register).toHaveBeenCalledWith('newcomer', 'long-enough-pw', { email: 'n@example.org', invite: 'tok-123', website: '' })
+			expect(register).toHaveBeenCalledWith('newcomer', 'long-enough-pw', {
+				email: 'n@example.org',
+				invite: 'tok-123',
+				website: ''
+			})
 		);
 	});
 
@@ -121,17 +125,36 @@ describe('the SignUp board (#368)', () => {
 		vi.mocked(getAuthOptions).mockResolvedValue(
 			opts({
 				registration: 'open',
-				passwordPolicy: { minLength: 16, maxLength: 128, digit: true, upper: false, lower: false, special: true, notUsername: false, notCommon: false }
+				passwordPolicy: {
+					minLength: 16,
+					maxLength: 128,
+					digit: true,
+					upper: false,
+					lower: false,
+					special: true,
+					notUsername: false,
+					notCommon: false
+				}
 			}) as never
 		);
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Username');
 		expect(screen.getByRole('heading', { level: 1, name: 'Create your account' })).toBeTruthy();
 		const rules = () =>
-			[...screen.getByRole('list', { name: 'Password rules' }).querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
-		expect(rules()).toEqual(['· Not yet: At least 16 characters', '· Not yet: A number', '· Not yet: A special character, such as ! or %']);
+			[...screen.getByRole('list', { name: 'Password rules' }).querySelectorAll('li')].map((li) =>
+				li.textContent?.replace(/\s+/g, ' ').trim()
+			);
+		expect(rules()).toEqual([
+			'· Not yet: At least 16 characters',
+			'· Not yet: A number',
+			'· Not yet: A special character, such as ! or %'
+		]);
 		await fireEvent.input(screen.getByLabelText('Password'), { target: { value: 'a1!' } });
-		expect(rules()).toEqual(['· Not yet: At least 16 characters', '✓ Met: A number', '✓ Met: A special character, such as ! or %']);
+		expect(rules()).toEqual([
+			'· Not yet: At least 16 characters',
+			'✓ Met: A number',
+			'✓ Met: A special character, such as ! or %'
+		]);
 		// The password field has its eye; the foot links back to sign in.
 		expect(screen.getByRole('button', { name: 'Show password' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Sign in' }).closest('.footer')).not.toBeNull();

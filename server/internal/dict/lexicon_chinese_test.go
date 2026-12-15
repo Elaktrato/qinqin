@@ -476,15 +476,6 @@ func TestLexiconMergeJSONDuplicateWrittenInOnePack(t *testing.T) {
 	}
 }
 
-func lexiconCounts(t *testing.T, sqlDB *sql.DB) map[string]int {
-	t.Helper()
-	m := map[string]int{}
-	for _, table := range []string{"entries", "forms", "readings", "senses", "entry_links"} {
-		m[table] = totalRows(t, sqlDB, table)
-	}
-	return m
-}
-
 func TestLexiconReimportsWriteNothing(t *testing.T) {
 	packs := map[string]func(*testing.T) *pack.Pack{
 		"cedict":    func(t *testing.T) *pack.Pack { return cedictLexPack(t, lexCedict+lexCedictChars) },

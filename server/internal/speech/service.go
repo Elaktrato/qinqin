@@ -256,7 +256,6 @@ var langCode = regexp.MustCompile(`^[a-z]{2,3}$`)
 
 // outcome is what a request's log line may say: never the text.
 type outcome struct {
-	lang string
 	ids  int  // the token ids without the pads (a count)
 	made bool // a synthesis ran for this request
 }

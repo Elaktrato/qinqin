@@ -32,7 +32,8 @@ function str(value: unknown): string {
 }
 
 function parseMessage(value: unknown): FollowupMessage | null {
-	if (!isRecord(value) || (value.role !== 'learner' && value.role !== 'tutor') || typeof value.text !== 'string') return null;
+	if (!isRecord(value) || (value.role !== 'learner' && value.role !== 'tutor') || typeof value.text !== 'string')
+		return null;
 	const m: FollowupMessage = {
 		seq: typeof value.seq === 'number' ? value.seq : 0,
 		role: value.role,
@@ -65,8 +66,11 @@ export function parseFollowups(value: unknown): Followups | null {
 		const th = parseThread(raw);
 		if (th) threads.push(th);
 	}
-	const marks = Array.isArray(value.notMistakes) ? value.notMistakes.filter((v): v is string => typeof v === 'string') : [];
-	const source: FollowupSource = value.source === 'conversation' || value.source === 'exercise' ? value.source : 'entry';
+	const marks = Array.isArray(value.notMistakes)
+		? value.notMistakes.filter((v): v is string => typeof v === 'string')
+		: [];
+	const source: FollowupSource =
+		value.source === 'conversation' || value.source === 'exercise' ? value.source : 'entry';
 	return {
 		source,
 		sourceId: str(value.sourceId),
@@ -117,14 +121,26 @@ export function askGate(input: {
 	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
 	if (!input.available) return { enabled: false, hint: input.banner ?? t('journal.gate.noKey'), settingsLink: true };
 	if (input.threadQuestions >= FOLLOWUP_LIMITS.questionsPerThread) {
-		return { enabled: false, hint: t('journal.followup.threadFull', { max: FOLLOWUP_LIMITS.questionsPerThread }), settingsLink: false };
+		return {
+			enabled: false,
+			hint: t('journal.followup.threadFull', { max: FOLLOWUP_LIMITS.questionsPerThread }),
+			settingsLink: false
+		};
 	}
 	if (input.documentQuestions >= FOLLOWUP_LIMITS.questionsPerDocument) {
-		return { enabled: false, hint: t('journal.followup.documentFull', { max: FOLLOWUP_LIMITS.questionsPerDocument }), settingsLink: false };
+		return {
+			enabled: false,
+			hint: t('journal.followup.documentFull', { max: FOLLOWUP_LIMITS.questionsPerDocument }),
+			settingsLink: false
+		};
 	}
 	const text = askableText(input.text);
 	if ([...text].length > FOLLOWUP_LIMITS.questionRunes) {
-		return { enabled: false, hint: t('journal.followup.tooLong', { max: formatNumber(FOLLOWUP_LIMITS.questionRunes) }), settingsLink: false };
+		return {
+			enabled: false,
+			hint: t('journal.followup.tooLong', { max: formatNumber(FOLLOWUP_LIMITS.questionRunes) }),
+			settingsLink: false
+		};
 	}
 	if (input.busy || text === '') return { enabled: false, hint: null, settingsLink: false };
 	return { enabled: true, hint: null, settingsLink: false };
@@ -143,7 +159,8 @@ export function threadIsOlder(thread: Thread, currentText: string): boolean {
 
 /** lastAnswer: the latest answer of a thread, or null. */
 export function lastAnswer(thread: Thread): FollowupMessage | null {
-	for (let i = thread.messages.length - 1; i >= 0; i--) if (thread.messages[i].role === 'tutor') return thread.messages[i];
+	for (let i = thread.messages.length - 1; i >= 0; i--)
+		if (thread.messages[i].role === 'tutor') return thread.messages[i];
 	return null;
 }
 

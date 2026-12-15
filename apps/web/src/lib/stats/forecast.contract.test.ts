@@ -10,12 +10,12 @@ import { forecastDays, joinSentences, type ForecastCard } from './forecast';
 
 describe('joinSentences (the forecast summary line)', () => {
 	it('separates sentences with a space, but none after a full-width full stop', () => {
-		expect(joinSentences(['7 reviews in the next 30 days, 3 of them today.', 'Plus 3 new cards at your daily limits.'])).toBe(
-			'7 reviews in the next 30 days, 3 of them today. Plus 3 new cards at your daily limits.'
-		);
-		expect(joinSentences(['今後30日間の復習は7回、うち今日は3回です。', 'ほかに、新規カードが3枚出題されます。'])).toBe(
-			'今後30日間の復習は7回、うち今日は3回です。ほかに、新規カードが3枚出題されます。'
-		);
+		expect(
+			joinSentences(['7 reviews in the next 30 days, 3 of them today.', 'Plus 3 new cards at your daily limits.'])
+		).toBe('7 reviews in the next 30 days, 3 of them today. Plus 3 new cards at your daily limits.');
+		expect(
+			joinSentences(['今後30日間の復習は7回、うち今日は3回です。', 'ほかに、新規カードが3枚出題されます。'])
+		).toBe('今後30日間の復習は7回、うち今日は3回です。ほかに、新規カードが3枚出題されます。');
 		expect(joinSentences(['Nur ein Satz.', ''])).toBe('Nur ein Satz.');
 	});
 });
@@ -69,7 +69,11 @@ describe('docs/contracts/stats/forecast.json', () => {
 				now: Date.parse(c.now),
 				day: studyDay([{ zone: c.zone, from: null }]),
 				vacation: c.vacation,
-				limits: { workspace: c.limits.workspace, decks: c.limits.decks, existingDecks: new Set(['general', ...c.decks]) },
+				limits: {
+					workspace: c.limits.workspace,
+					decks: c.limits.decks,
+					existingDecks: new Set(['general', ...c.decks])
+				},
 				newDone: new Map(Object.entries(c.newDone)),
 				buried: new Set(c.buried),
 				days: c.days

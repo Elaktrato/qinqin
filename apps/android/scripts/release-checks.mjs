@@ -11,14 +11,19 @@ import { fileURLToPath } from 'node:url';
 export class CheckError extends Error {}
 
 export function normalizeFingerprint(text) {
-	const fp = String(text ?? '').replace(/[:\s]/g, '').toLowerCase();
+	const fp = String(text ?? '')
+		.replace(/[:\s]/g, '')
+		.toLowerCase();
 	return /^[0-9a-f]{64}$/.test(fp) ? fp : null;
 }
 
 // The pinned fingerprint file: '#' comment lines and blank lines are ignored; exactly one fingerprint (hex, with or
 // without colons) must remain. Returns null when the file holds none.
 export function readPinned(text) {
-	const lines = String(text).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+	const lines = String(text)
+		.split(/\r?\n/)
+		.map((l) => l.trim())
+		.filter((l) => l && !l.startsWith('#'));
 	if (lines.length === 0) return null;
 	if (lines.length > 1) throw new CheckError('release-fingerprint.txt must hold exactly one SHA-256 fingerprint');
 	const fp = normalizeFingerprint(lines[0]);
@@ -35,7 +40,8 @@ export function parseApksigner(output) {
 	const m = /^Signer #1 certificate SHA-256 digest: *(.+)$/m.exec(output);
 	const fingerprint = m ? normalizeFingerprint(m[1]) : null;
 	if (!fingerprint) throw new CheckError('no signer certificate SHA-256 digest in the apksigner output');
-	if (/Android Debug/i.test(output)) throw new CheckError('the release APK is signed with the Android debug certificate');
+	if (/Android Debug/i.test(output))
+		throw new CheckError('the release APK is signed with the Android debug certificate');
 	return { fingerprint };
 }
 
@@ -49,8 +55,10 @@ export function parseBadging(output) {
 
 export function checkBadging(output, versionCode, versionName) {
 	const b = parseBadging(output);
-	if (b.versionCode !== String(versionCode)) throw new CheckError(`versionCode in the APK is ${b.versionCode}, expected ${versionCode}`);
-	if (b.versionName !== versionName) throw new CheckError(`versionName in the APK is ${b.versionName}, expected ${versionName}`);
+	if (b.versionCode !== String(versionCode))
+		throw new CheckError(`versionCode in the APK is ${b.versionCode}, expected ${versionCode}`);
+	if (b.versionName !== versionName)
+		throw new CheckError(`versionName in the APK is ${b.versionName}, expected ${versionName}`);
 	return b;
 }
 

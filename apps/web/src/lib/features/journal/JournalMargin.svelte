@@ -93,9 +93,13 @@
 	{:else if mode === 'corrections'}
 		<h3 class="heading">{t('journal.margin.corrections', { count: placed.length + listOnly.length })}</h3>
 		{#if corrections.length > 0}
-			<p class="counts">{t('journal.margin.mistakes', { count: counts.mistakes })} · {t('journal.margin.suggestions', { count: counts.suggestions })}{counts.notMistakes > 0
+			<p class="counts">
+				{t('journal.margin.mistakes', { count: counts.mistakes })} · {t('journal.margin.suggestions', {
+					count: counts.suggestions
+				})}{counts.notMistakes > 0
 					? ` · ${t('journal.margin.notMistakes', { count: counts.notMistakes })}`
-					: ''}</p>
+					: ''}
+			</p>
 		{:else}
 			<p class="hint">{t('journal.annotations.none')}</p>
 		{/if}
@@ -103,7 +107,7 @@
 			<div class="notes">
 				{#each placed as correction (correction.annotation.id)}
 					<CorrectionNote
-						correction={correction}
+						{correction}
 						open={openId === correction.annotation.id}
 						onopen={open}
 						{explanationLang}
@@ -122,7 +126,7 @@
 			<div class="notes">
 				{#each listOnly as correction (correction.annotation.id)}
 					<CorrectionNote
-						correction={correction}
+						{correction}
 						open={openId === correction.annotation.id}
 						onopen={open}
 						{explanationLang}

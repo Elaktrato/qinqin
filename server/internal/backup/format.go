@@ -355,6 +355,8 @@ type SentenceSource struct {
 	Paragraph int    `json:"paragraph"`
 	Start     int    `json:"start"`
 	End       int    `json:"end"`
+	// Time is a video line's time in milliseconds (#470); absent otherwise.
+	Time *int64 `json:"time,omitempty"`
 }
 
 // SentenceAI is the mark of a kept AI example: the provider id and the
@@ -381,6 +383,9 @@ type Book struct {
 	ChapterCount int    `json:"chapterCount"`
 	Position     string `json:"position"`
 	CreatedAt    string `json:"createdAt"`
+	// The video a video text was made for (#470): its file name and length; absent for other books.
+	VideoName string `json:"videoName,omitempty"`
+	VideoMs   int64  `json:"videoMs,omitempty"`
 }
 
 // Bookmark is a library bookmark.
@@ -407,8 +412,10 @@ type Highlight struct {
 	UpdatedAt string `json:"updatedAt"`
 }
 
-// AppVersion is written to manifests; informational only.
-const AppVersion = "0.3.0"
+// AppVersion is written to manifests; informational only. The binary sets it
+// to its own version at start (main.version: "dev" for a build that is not a
+// release).
+var AppVersion = "dev"
 
 var derivedCardID = regexp.MustCompile(`^c-(vocab|sentence|writing|tone|reverse|cloze|read)-(\d{1,18})$`)
 

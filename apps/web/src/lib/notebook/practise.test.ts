@@ -8,14 +8,25 @@ import { cardSessionConfig, dueCardIds } from './practise';
 import * as build from '#lib/testing/study.ts';
 
 function review(n: number, cardId: string, ts: string, grade: 1 | 3): ReviewEvent {
-	return { id: `01JREVIEW${String(n).padStart(17, '0')}`, workspaceId: 1, device: 'web', ts, type: 'review', payload: { cardId, mode: 'vocab', grade } };
+	return {
+		id: `01JREVIEW${String(n).padStart(17, '0')}`,
+		workspaceId: 1,
+		device: 'web',
+		ts,
+		type: 'review',
+		payload: { cardId, mode: 'vocab', grade }
+	};
 }
 
 const NOW = new Date('2026-06-01T12:00:00Z');
 
 describe("practising the notebook's cards", () => {
 	it('picks the cards that are due now, never one answered a moment ago or one without a review', () => {
-		const reviews = [review(1, 'a', '2026-01-02T00:00:00Z', 1), review(2, 'b', '2026-06-01T11:59:30Z', 1), review(3, 'x', '2026-01-02T00:00:00Z', 1)];
+		const reviews = [
+			review(1, 'a', '2026-01-02T00:00:00Z', 1),
+			review(2, 'b', '2026-06-01T11:59:30Z', 1),
+			review(3, 'x', '2026-01-02T00:00:00Z', 1)
+		];
 		expect(dueCardIds(['a', 'b', 'c'], reviews, NOW, DEFAULT_W, UTC_CONTEXT)).toEqual(['a']);
 	});
 
@@ -35,8 +46,26 @@ describe("practising the notebook's cards", () => {
 
 	it('the session is a valid deck session limited to the cards, over their decks, without daily limits', () => {
 		const config = cardSessionConfig(['general', 'd1'], ['a'], '/notebook', 7);
-		expect(config).toMatchObject({ mode: 'decks', deckIds: ['general', 'd1'], cardIds: ['a'], studyAll: true, seed: 7, from: '/notebook' });
-		expect(config.cardTypes).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking']);
+		expect(config).toMatchObject({
+			mode: 'decks',
+			deckIds: ['general', 'd1'],
+			cardIds: ['a'],
+			studyAll: true,
+			seed: 7,
+			from: '/notebook'
+		});
+		expect(config.cardTypes).toEqual([
+			'vocab',
+			'sentence',
+			'writing',
+			'tone',
+			'reverse',
+			'cloze',
+			'read',
+			'listening',
+			'dictation',
+			'speaking'
+		]);
 		expect(validateConfig(config)).toEqual([]);
 	});
 });

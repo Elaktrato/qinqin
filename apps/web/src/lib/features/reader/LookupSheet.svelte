@@ -32,7 +32,6 @@
 		stateLine?: ((entryId: number) => string) | null;
 	} = $props();
 
-
 	$effect(() => {
 		lookup.hold(true);
 		return () => lookup.hold(false);

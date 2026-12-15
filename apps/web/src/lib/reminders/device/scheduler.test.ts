@@ -9,18 +9,47 @@ import { createDeviceScheduler } from './scheduler';
 const NOW = Date.parse('2026-11-25T10:00:00Z');
 
 function plan(slots: ReminderPlan['slots']): ReminderPlan {
-	return { generatedAt: '', zone: 'UTC', enabled: true, channels: { email: false, push: false, device: true }, available: { email: false, push: true }, slots };
+	return {
+		generatedAt: '',
+		zone: 'UTC',
+		enabled: true,
+		channels: { email: false, push: false, device: true },
+		available: { email: false, push: true },
+		slots
+	};
 }
-const slot = (id: number, kind: 'due' | 'goal' | 'streak', at: string, count: number | null) => ({ id, kind, at, local: '', day: '', count });
+const slot = (id: number, kind: 'due' | 'goal' | 'streak', at: string, count: number | null) => ({
+	id,
+	kind,
+	at,
+	local: '',
+	day: '',
+	count
+});
 
 function on(): ReminderSettings {
 	return { ...defaultReminderSettings(), enabled: true, channels: { email: false, push: false, device: true } };
 }
 
-function setup(over: { settings?: ReminderSettings; permission?: 'granted' | 'denied' | 'prompt' | 'unsupported'; shell?: boolean; slots?: ReminderPlan['slots'] } = {}) {
+function setup(
+	over: {
+		settings?: ReminderSettings;
+		permission?: 'granted' | 'denied' | 'prompt' | 'unsupported';
+		shell?: boolean;
+		slots?: ReminderPlan['slots'];
+	} = {}
+) {
 	const port = fakePort(over.permission ?? 'granted');
 	const settings = { value: over.settings ?? on() };
-	const fetchPlan = vi.fn(async (_days: number) => plan(over.slots ?? [slot(1, 'due', '2026-11-25T17:00:00Z', 15), slot(2, 'goal', '2026-11-25T18:00:00Z', null), slot(3, 'streak', '2026-11-25T08:00:00Z', 4)]));
+	const fetchPlan = vi.fn(async (_days: number) =>
+		plan(
+			over.slots ?? [
+				slot(1, 'due', '2026-11-25T17:00:00Z', 15),
+				slot(2, 'goal', '2026-11-25T18:00:00Z', null),
+				slot(3, 'streak', '2026-11-25T08:00:00Z', 4)
+			]
+		)
+	);
 	const timers = manualTimers();
 	const scheduler = createDeviceScheduler({
 		port,
@@ -41,8 +70,20 @@ describe('replan', () => {
 		expect(fetchPlan).toHaveBeenCalledWith(7);
 		expect(port.calls).toEqual(['permissionStatus', 'cancelAll', 'schedule:2']);
 		expect(port.scheduled).toEqual([
-			{ id: 1, title: 'Time to study', body: '15 cards are due.', at: new Date('2026-11-25T17:00:00Z'), route: '/study' },
-			{ id: 2, title: 'Your daily goal', body: "Today's goal is still open.", at: new Date('2026-11-25T18:00:00Z'), route: '/study' }
+			{
+				id: 1,
+				title: 'Time to study',
+				body: '15 cards are due.',
+				at: new Date('2026-11-25T17:00:00Z'),
+				route: '/study'
+			},
+			{
+				id: 2,
+				title: 'Your daily goal',
+				body: "Today's goal is still open.",
+				at: new Date('2026-11-25T18:00:00Z'),
+				route: '/study'
+			}
 		]);
 	});
 	it('uses the singular for one card', async () => {
@@ -67,12 +108,15 @@ describe('replan', () => {
 		expect(port.scheduled).toEqual([]);
 		expect(fetchPlan).not.toHaveBeenCalled();
 	});
-	it.each(['denied', 'prompt', 'unsupported'] as const)('does not schedule when the permission is %s', async (permission) => {
-		const { port, fetchPlan, scheduler } = setup({ permission });
-		await scheduler.replan();
-		expect(fetchPlan).not.toHaveBeenCalled();
-		expect(port.scheduled).toEqual([]);
-	});
+	it.each(['denied', 'prompt', 'unsupported'] as const)(
+		'does not schedule when the permission is %s',
+		async (permission) => {
+			const { port, fetchPlan, scheduler } = setup({ permission });
+			await scheduler.replan();
+			expect(fetchPlan).not.toHaveBeenCalled();
+			expect(port.scheduled).toEqual([]);
+		}
+	);
 	it('keeps what is scheduled when the plan cannot be fetched, and never throws', async () => {
 		const { port, fetchPlan, scheduler } = setup();
 		fetchPlan.mockRejectedValueOnce(new Error('offline'));

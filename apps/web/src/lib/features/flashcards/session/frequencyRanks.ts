@@ -9,7 +9,6 @@ import { UserError } from '#lib/api/userError.ts';
 import { getEntryRanks } from '#lib/api/frequency.ts';
 import type { RanksCache } from '#lib/context/caches.ts';
 
-
 export const RANKS_CHUNK = 500;
 const CONCURRENCY = 2;
 
@@ -22,7 +21,6 @@ export interface LanguageRanks {
 	pack: { id: number; packId: string; name: string } | null | undefined; // undefined = not asked yet
 	ranks: Map<number, number | null>;
 }
-
 
 function stateOf(cache: RanksCache, language: string): LanguageRanks {
 	let state = cache.byLanguage.get(language);
@@ -62,8 +60,7 @@ async function loadOnce(cache: RanksCache, language: string, entryIds: readonly 
 	const state = stateOf(cache, language);
 	const missing = [...new Set(entryIds)].filter((id) => !state.ranks.has(id));
 	const parts: number[][] = [];
-	for (let i = 0; i < missing.length; i += RANKS_CHUNK)
-		parts.push(missing.slice(i, i + RANKS_CHUNK));
+	for (let i = 0; i < missing.length; i += RANKS_CHUNK) parts.push(missing.slice(i, i + RANKS_CHUNK));
 
 	let next = 0;
 	let failure: unknown = null;
@@ -75,17 +72,13 @@ async function loadOnce(cache: RanksCache, language: string, entryIds: readonly 
 			try {
 				const body = await getEntryRanks(language, part);
 				const pack =
-					body.pack === null
-						? null
-						: { id: body.pack.id, packId: body.pack.packId, name: body.pack.name };
+					body.pack === null ? null : { id: body.pack.id, packId: body.pack.packId, name: body.pack.name };
 				if (state.pack !== undefined && (state.pack?.id ?? null) !== (pack?.id ?? null)) {
 					state.ranks = new Map(); // another ranking pack: older ranks do not apply
 					switched = true;
 				}
 				state.pack = pack;
-				const got = new Map(
-					(Array.isArray(body.ranks) ? body.ranks : []).map((r) => [r.id, r.rank])
-				);
+				const got = new Map((Array.isArray(body.ranks) ? body.ranks : []).map((r) => [r.id, r.rank]));
 				for (const id of part) state.ranks.set(id, got.get(id) ?? null);
 			} catch (err) {
 				failure = err;

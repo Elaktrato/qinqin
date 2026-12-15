@@ -4,7 +4,15 @@
 // has the character, a diagram only on an annotated example, a word map only where related words exist, a pitch line
 // only on a Japanese word that an installed pitch pack has.
 
-export const AID_KEYS = ['pictures', 'toneColors', 'toneContour', 'anatomy', 'grammarDiagrams', 'wordMaps', 'pitchAccent'] as const;
+export const AID_KEYS = [
+	'pictures',
+	'toneColors',
+	'toneContour',
+	'anatomy',
+	'grammarDiagrams',
+	'wordMaps',
+	'pitchAccent'
+] as const;
 export type AidKey = (typeof AID_KEYS)[number];
 export type VisualAids = Record<AidKey, boolean>;
 

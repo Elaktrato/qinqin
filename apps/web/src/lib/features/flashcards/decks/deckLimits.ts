@@ -25,11 +25,7 @@ export interface LeftInput {
  * limits of every deck they are in (burying applied first, like a session).
  * A field whose own limit is unlimited is null: there is nothing to show.
  */
-export function deckLeftToday(
-	input: LeftInput,
-	deckId: string,
-	kinds: readonly StudyCardKind[]
-): LimitsLeftToday {
+export function deckLeftToday(input: LeftInput, deckId: string, kinds: readonly StudyCardKind[]): LimitsLeftToday {
 	const { cards, reviews, ctx, now } = input;
 	const left = leftToday({
 		cards,

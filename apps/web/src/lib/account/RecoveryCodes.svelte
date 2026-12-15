@@ -32,7 +32,8 @@
 		error = '';
 		const now = new Date();
 		const blob = new Blob([recoveryText(codes, site, now)], { type: 'text/plain' });
-		if ((await saveFile(recoveryFileName(now), 'text/plain', blob)) === 'failed') error = t('account.recovery.saveFailed');
+		if ((await saveFile(recoveryFileName(now), 'text/plain', blob)) === 'failed')
+			error = t('account.recovery.saveFailed');
 	}
 </script>
 

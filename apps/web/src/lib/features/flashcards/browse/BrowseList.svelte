@@ -49,7 +49,18 @@
 		onlongpress: (row: BrowseRow, index: number) => void;
 	} = $props();
 
-	const COLUMNS: readonly SortKey[] = ['written', 'reading', 'kind', 'deck', 'due', 'interval', 'lapses', 'last', 'level', 'tags'];
+	const COLUMNS: readonly SortKey[] = [
+		'written',
+		'reading',
+		'kind',
+		'deck',
+		'due',
+		'interval',
+		'lapses',
+		'last',
+		'level',
+		'tags'
+	];
 	const columns = $derived(COLUMNS.filter((c) => c !== 'reading' || showReading));
 	const WIDTHS: Record<SortKey, string> = {
 		added: '6rem',
@@ -108,7 +119,14 @@
 
 	// ---- long press: 500 ms without moving more than 10 px ----------------------------------------
 	const LONG_MS = 500;
-	let press: { id: number; x: number; y: number; timer: ReturnType<typeof setTimeout>; row: BrowseRow; index: number } | null = null;
+	let press: {
+		id: number;
+		x: number;
+		y: number;
+		timer: ReturnType<typeof setTimeout>;
+		row: BrowseRow;
+		index: number;
+	} | null = null;
 	let pressed = false;
 
 	function down(event: PointerEvent, row: BrowseRow, index: number): void {
@@ -152,7 +170,8 @@
 		return () => {
 			el.removeEventListener('pointerdown', downAt);
 			el.removeEventListener('pointermove', move);
-			for (const type of ['pointerup', 'pointercancel', 'pointerleave'] as const) el.removeEventListener(type, cancel);
+			for (const type of ['pointerup', 'pointercancel', 'pointerleave'] as const)
+				el.removeEventListener(type, cancel);
 			el.removeEventListener('contextmenu', menu);
 		};
 	});
@@ -189,7 +208,8 @@
 		if (!viewport) return;
 		const top = index * rowHeight;
 		if (top < viewport.scrollTop) viewport.scrollTop = top;
-		else if (top + rowHeight > viewport.scrollTop + viewport.clientHeight) viewport.scrollTop = top + rowHeight - viewport.clientHeight;
+		else if (top + rowHeight > viewport.scrollTop + viewport.clientHeight)
+			viewport.scrollTop = top + rowHeight - viewport.clientHeight;
 	}
 
 	function rowKey(event: KeyboardEvent, index: number): void {
@@ -203,17 +223,27 @@
 	}
 </script>
 
-<div class="table" class:wide role="table" aria-label={t('flashcards.browse.listLabel')} aria-rowcount={rows.length + 1}>
+<div
+	class="table"
+	class:wide
+	role="table"
+	aria-label={t('flashcards.browse.listLabel')}
+	aria-rowcount={rows.length + 1}
+>
 	<div class="scroller">
 		{#if wide}
 			<div role="rowgroup" class="head">
 				<div role="row" aria-rowindex={1} class="grid" class:selecting style:grid-template-columns={template}>
-					<span role="columnheader" class="check"><span class="sr-only">{t('flashcards.browse.col.select')}</span></span>
+					<span role="columnheader" class="check">
+						<span class="sr-only">{t('flashcards.browse.col.select')}</span>
+					</span>
 					{#each columns as key (key)}
 						<span role="columnheader" aria-sort={ariaSort(key)} class={`c-${key}`}>
 							<button type="button" class="sort" onclick={() => onsort(key)}>
 								{columnLabel(key)}
-								<span aria-hidden="true" class="arrow">{sort === key ? (dir === 'asc' ? '▲' : '▼') : ''}</span>
+								<span aria-hidden="true" class="arrow">
+									{sort === key ? (dir === 'asc' ? '▲' : '▼') : ''}
+								</span>
 							</button>
 						</span>
 					{/each}
@@ -258,13 +288,21 @@
 						</span>
 						{#if wide}
 							<span role="cell" class="c-written">
-								<button type="button" class="open word" lang={studyLang(language)} onclick={(e) => activate(e, row, index)} onkeydown={(e) => rowKey(e, index)}
-									>{row.written}</button
+								<button
+									type="button"
+									class="open word"
+									lang={studyLang(language)}
+									onclick={(e) => activate(e, row, index)}
+									onkeydown={(e) => rowKey(e, index)}
 								>
+									{row.written}
+								</button>
 								{#if row.suspended}<Tag>{t('flashcards.browse.state.suspended')}</Tag>{/if}
 							</span>
 							{#if showReading}
-								<span role="cell" class="c-reading muted" lang={wordReadingLang(language)}>{roman.text(row.reading, language)}</span>
+								<span role="cell" class="c-reading muted" lang={wordReadingLang(language)}>
+									{roman.text(row.reading, language)}
+								</span>
 							{/if}
 							<span role="cell" class="c-kind">{kindLabel(row.card.kind)}</span>
 							<span role="cell" class="c-deck muted">{decksOf(row)}</span>
@@ -272,22 +310,35 @@
 							<span role="cell" class="c-interval muted">{intervalText(row.intervalDays)}</span>
 							<span role="cell" class="c-lapses">{row.lapses}</span>
 							<span role="cell" class="c-last muted">{lastText(row, dayEnv)}</span>
-							<span role="cell" class="c-level muted">{row.levels.length > 0 ? levelLabel(row.levels[0]) : ''}</span>
+							<span role="cell" class="c-level muted">
+								{row.levels.length > 0 ? levelLabel(row.levels[0]) : ''}
+							</span>
 							<span role="cell" class="c-tags muted">{(row.card.tags ?? []).join(' ')}</span>
 						{:else}
 							<span role="cell" class="body">
-								<button type="button" class="open" onclick={(e) => activate(e, row, index)} onkeydown={(e) => rowKey(e, index)}>
+								<button
+									type="button"
+									class="open"
+									onclick={(e) => activate(e, row, index)}
+									onkeydown={(e) => rowKey(e, index)}
+								>
 									<span class="line">
 										<span class="word" lang={studyLang(language)}>{row.written}</span>
 										{#if showReading}
-											<span class="muted reading" lang={wordReadingLang(language)}>{roman.text(row.reading, language)}</span>
+											<span class="muted reading" lang={wordReadingLang(language)}>
+												{roman.text(row.reading, language)}
+											</span>
 										{/if}
 										<span class="due">{dueText(row, dayEnv)}</span>
 									</span>
 									<span class="line muted small">
 										<span class="meta">{kindLabel(row.card.kind)} · {decksOf(row)}</span>
-										{#if row.lapses > 0}<span class="nowrap">{t('flashcards.browse.lapsesShort', { count: row.lapses })}</span>{/if}
-										{#if row.suspended}<span class="flag">{t('flashcards.browse.state.suspended')}</span>{/if}
+										{#if row.lapses > 0}<span class="nowrap">
+												{t('flashcards.browse.lapsesShort', { count: row.lapses })}
+											</span>{/if}
+										{#if row.suspended}<span class="flag">
+												{t('flashcards.browse.state.suspended')}
+											</span>{/if}
 									</span>
 								</button>
 							</span>

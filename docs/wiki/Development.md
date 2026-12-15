@@ -4,7 +4,7 @@ Working on qinqin itself: running it from a checkout, the checks CI runs, branch
 
 ## Prerequisites
 
-Go 1.27.5 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js 26 (`.nvmrc`; the `engines` field of each `package.json` says the same, and CI and the Dockerfile use it). Optional: `tesseract` with its language models for offline photo reading, `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
+Go 1.27.5 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js 26 (`.nvmrc`; the `engines` field of each `package.json` says the same, and CI and the Dockerfile use it). Optional: `tesseract` with its language models for offline photo reading (the photo lookup's end-to-end specs need it, with `chi_sim`, `chi_tra`, `jpn` and `jpn_vert`), `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
 
 ## Running from a checkout
 
@@ -46,30 +46,50 @@ npm --prefix apps/web run build
 cd server && go vet ./... && go test ./... && go run ./tools/schemadoc --check
 node scripts/check-sources.mjs && node --test scripts/*.test.mjs
 npm --prefix apps/web run e2e
+make lint-web     # ESLint and the Prettier check besides the type checks
+make lint-go      # gofmt and golangci-lint besides go vet
+make test-race    # go test with the race detector
 ```
 
-- A slow opt-in test seeds the real bundled packs and checks lookups against them: `QINQIN_REAL_DATA_TESTS=1 go test ./cmd/qinqin -run RealPacks -v` (from `server/`). Other test-only switches: `QINQIN_REQUIRE_TESSERACT=1` (the OCR test fails instead of skipping when the binary is missing; CI sets it), `QINQIN_BIG_TESTS`, `QINQIN_PERF_BUDGET_MS`.
-- Repository checks, in `apps/web/tests/repo/` (the docs, the README, the wiki, the shipped licence texts, the bundle size, the web folder rules of [record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md) in `folderRules.test.ts`; `npm test` runs them with the unit tests): `cd apps/web && npx vitest run tests/repo/` and `node scripts/gen-api-docs.mjs --check` (every wiki page is in `_Sidebar.md`, every link resolves, the generated API pages are current; every wiki link in `README.md` points at an existing `docs/wiki` page and heading; every architecture record follows the template of `docs/architecture/README.md` and is in its index).
+Code style (#410): Prettier formats the web app, the browser add-on and the Android shell's TypeScript and scripts
+(`/.prettierrc.json`: tabs, single quotes, no trailing commas, width 120; `prettier-plugin-svelte` for `.svelte`;
+`/.prettierignore` leaves out JSON, Markdown, lockfiles, fixtures, screenshot baselines and generated files).
+`make format` writes it, `make format-check` checks it. ESLint runs the recommended rules of ESLint,
+typescript-eslint and eslint-plugin-svelte (`apps/web/eslint.config.js`, `apps/android/eslint.config.mjs`); the few
+left off are listed with their reasons in the config. Go is checked by `gofmt` and by golangci-lint at the version the
+`Makefile` pins with `server/.golangci.yml` (errcheck, ineffassign, staticcheck, unused; test files are left to
+errcheck's eye). `.editorconfig` sets the basics for every editor. The one commit that formatted the whole tree is in
+`.git-blame-ignore-revs`: `git config blame.ignoreRevsFile .git-blame-ignore-revs` makes a local `git blame` skip it.
+
+- A slow opt-in test seeds the real bundled packs and checks lookups against them: `QINQIN_REAL_DATA_TESTS=1 go test ./cmd/qinqin -run RealPacks -v` (from `server/`). Other test-only switches: `QINQIN_REQUIRE_TESSERACT=1` (the OCR test fails instead of skipping when the binary is missing; CI sets it), `QINQIN_BIG_TESTS`, `QINQIN_PERF_BUDGET_MS`. `QINQIN_SEGMENT_PREFETCH_DB` and `QINQIN_SEGMENT_PREFETCH_ZH_DB` name databases with the whole shipped Japanese or Chinese dictionaries (the ones `QINQIN_SEGMENT_BENCH_DB` / `_ZH_DB` keep) for the segmenter's batched-versus-unbatched comparison and `go test ./internal/segment -bench BenchmarkSegment`; without them both run on the dictionaries cut down to the text.
+- Repository checks, in `apps/web/tests/repo/` (the docs, the README, the wiki, the shipped licence texts, the bundle size, the web folder rules of [record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md) in `folderRules.test.ts`, `AGENTS.md` (every path, link and `make` target it names exists, `agentsDoc.test.ts`), the file-size budget of 800 lines per non-test source file in `fileSize.test.ts` (the files over it are allow-listed in `fileSize.allow.json` with a ceiling that may only go down); `npm test` runs them with the unit tests): `cd apps/web && npx vitest run tests/repo/` and `node scripts/gen-api-docs.mjs --check` (every wiki page is in `_Sidebar.md`, every link resolves, the generated API pages are current; every wiki link in `README.md` points at an existing `docs/wiki` page and heading; every architecture record follows the template of `docs/architecture/README.md` and is in its index).
 - Test helpers ([record 0005](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0005-test-conventions.md)): a Go test takes its database from `dbtest.Open(t)` (`server/internal/dbtest`; `OpenPath` also returns the file, `File` writes one where the code under test opens it), a copy of a template migrated once per test process; `dbtest.User`, `dbtest.Workspace` and `dbtest.DictPack` are the shared fixtures, and `dbtest.Counting` counts the SQL statements of a performance test. The api tests hash passwords at a lowered argon2id cost (`auth.SetHashCostForTests` in their `TestMain`). Web state lives in one app context per tab and one session per signed-in session ([record 0009](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0009-web-state-model.md), `apps/web/src/lib/context/`): components read it with `useApp()` / `useSession()`, and a web test builds a fresh context from fakes with `apps/web/src/lib/testing/context.ts` (`testContext()`, then `render(Component, { props, context: ctx.context })`); there are no global resets, and `stateModel.lint.test.ts` fails on a `svelte/store` import, an exported `…ForTests` or module-level state outside its allow-list. Web tests build cards, reviews and histories with `apps/web/src/lib/testing/study.ts`; the other test support (the legacy codec mirror, fake caches, DOM setup, a fake study server `studyServer.ts` that counts the requests a read or a write costs, wire keyed rows `keyed.ts`) is in `apps/web/src/lib/testing/` too. No unit test asserts a wall-clock time: performance tests count operations, and a guard test (`noWallClock.test.ts`) fails on a measured duration.
 - Concurrent builds in one worktree clobber `.svelte-kit`.
 
 ## The Makefile
 
 The root `Makefile` runs the gates above in groups; each target runs the same commands as CI and adds no check of
-its own (`make help` lists them):
+its own (`make help` lists them). `make quick` is the one target CI does not run: the fast loop while iterating.
 
 | Target | Runs |
 |---|---|
 | `make install` | `npm ci` in `apps/web`, `apps/android` and `scripts/fonts` |
 | `make test` | `node --test scripts/*.test.mjs`, the web and Android unit tests (`npm test`), the font pack script test, `go test ./...` |
-| `make lint` | `scripts/check-archives.sh`, `npm run check` in `apps/web` and `apps/android`, `go mod verify`, `go vet ./...` |
+| `make quick` | `scripts/quick.sh`: for the files changed against `origin/develop` (committed, uncommitted and new), `npx vitest related --run` on the changed `apps/web` files, `go vet` and `go test` for the packages holding a changed `.go` file, `node --test` for the changed `scripts/*.test.mjs` and the test beside each changed `scripts/*.mjs`; it says what it skipped (`QUICK_BASE=<ref>` compares with another ref) |
+| `make test-race` | `go test -race -timeout 60m ./...` (the nightly `race` workflow runs it, `.github/workflows/race.yml`, not every pull request; under the race detector the pure-Go SQLite engine is instrumented too, so the binaries that import whole dictionaries take far longer than the default 10 minutes, about 65 minutes in all) |
+| `make lint` | `scripts/check-archives.sh`, `make lint-web` and `make lint-go` |
+| `make lint-web` | `make format-check`, `npm run check` in `apps/web` (svelte-check, then `tsc` on the service worker, the e2e suite and the browser add-on's `apps/extension/tsconfig.json`) and `apps/android`, ESLint with no warnings allowed on `apps/web` and `apps/extension` (apps/web's install) and on `apps/android` |
+| `make lint-go` | `go mod verify`, `go vet ./...`, the toolchain's `gofmt -l` (fails on any file it lists), golangci-lint at the pinned version (`go run`, built with the toolchain of `server/go.mod`) |
+| `make format` / `make format-check` | Prettier writes or checks `apps/web` and `apps/extension` (apps/web's install, with the Svelte plugin) and `apps/android` |
 | `make docs-check` | `node scripts/check-sources.mjs`, `node scripts/gen-api-docs.mjs --check`, `go run ./tools/schemadoc --check`, the repository checks (`npx vitest run tests/repo/`) |
 | `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |
 | `make build` | The web build and the browser add-on (`node scripts/build-extension.mjs --out dist/addon`) |
 
-CI's `e2e` job calls `make e2e`; the other jobs run their steps directly, since they split the commands differently
-(the `test` job interleaves them with the installs, sets `QINQIN_REQUIRE_TESSERACT=1` for `go test`, and names the
-add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
+CI's `e2e` jobs call `make e2e E2E_ARGS="--shard=<n>/3 --grep-invert=axe.spec.ts"` (one shard each) and
+`make e2e E2E_ARGS=axe.spec.ts`; `E2E_ARGS` passes anything to Playwright, so
+`make e2e E2E_ARGS=study` runs one spec file. The `test` job calls `make lint-web` and the `go` job `make lint-go`; the
+nightly `race` workflow calls `make test-race` (with `QINQIN_REQUIRE_TESSERACT=1`); their other steps run directly, since they split the commands
+differently (the `test` job interleaves them with the installs and names the add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
 
 ## Browser end-to-end tests
 
@@ -150,7 +170,7 @@ screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings
 Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
 360 × 740 phone and at 1280 × 800, and compares each with its PNG in
 `apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's
-**e2e** job fails on a difference and uploads the expected, actual and diff images in `e2e-failure`.
+**e2e** jobs fail on a difference and upload the expected, actual and diff images in `e2e-failure-<shard>`.
 
 The shots are deterministic: one learner per worker named `mei`, the theme set through the appearance row, the page
 clock started at 2026-12-01 09:30 UTC, `Math.random` seeded, reduced motion, no service worker, the content security policy bypassed (Playwright's capture styles are inline;
@@ -207,7 +227,7 @@ no stale lookup) and from a selection (phone sheet), and on a phone a long entry
 inside, with the word above it; offline study after the service worker cached the app and
 today's cards (a deck's reverse cards included), and the sync of each review exactly once, with its grade and
 grading time, when back online and after a reload; the phone bottom bar at 360 px (the five places, the Study place and its tiles, on the bottom edge while a
-long page scrolls), the top bar's logo link to Home on every page in bottom-bar mode with the page's one h1, and the side menu option of Settings → Appearance and layout → Home and navigation, kept for the account, and back; a
+long page scrolls), the top bar's logo link to Home on every page in bottom-bar mode with the page's one h1, and the side menu option of the home page's edit mode (Bottom bar; the old Settings address leads there), kept for the account, and back; a
 journal conversation with the fake AI partner (its opening, the lookup popup on a reply, corrections in the
 margin, saving it as an entry); AI example sentences on an entry with the fake provider (generating them, the
 one without the word left out, keeping one, reporting one, the AI-written mark after a reload); no sideways
@@ -231,7 +251,7 @@ themes) beyond the screens the screenshot baselines cover.
 
 ## How the build fits together
 
-`npm --prefix apps/web run build` writes the SPA to `apps/web/build`; the Dockerfile copies that directory into the Go binary (`//go:embed` in `server/internal/webdist`) before compiling. The build also writes `build/service-worker.js` (hand-written, no Workbox; the logic lives in `apps/web/src/lib/pwa/sw/`; its version is `QINQIN_BUILD_ID` or the git hash plus the build time). The app icons are generated by `node apps/web/scripts/make-icons.mjs` and committed. Set the version, commit and build date the binary reports (`GET /api/version`, the text sources' user agent) with `go build -ldflags "-X main.version=1.2.3 -X main.commit=<sha> -X main.buildDate=<RFC 3339>" ./cmd/qinqin` (default `dev`; without the flags commit and date come from the Go VCS stamps when present). The Dockerfile takes them as `ARG VERSION`, `COMMIT`, `BUILD_DATE`; the image job passes the tag without its `v` (`dev` for a build that is not a tag), `github.sha` and the commit date in UTC. The release check reads the GitHub Releases the `release` job creates, so a tag must parse as a semantic version (`v0.7.0`, `v0.7.0-rc1`); the image job fails on a `v*` tag that does not (it would otherwise report `dev`). The Dockerfile quotes each `-X` value, so a value with spaces survives.
+`npm --prefix apps/web run build` writes the SPA to `apps/web/build`, with a brotli (`.br`) and a gzip (`.gz`) copy beside each text file (adapter-static's `precompress`) that the server sends to browsers accepting them (`server/internal/webdist/files.go`; the copies add about 5 MB to the binary); the Dockerfile copies that directory into the Go binary (`//go:embed` in `server/internal/webdist`) before compiling. The build also writes `build/service-worker.js` (hand-written, no Workbox; the logic lives in `apps/web/src/lib/pwa/sw/`; its version is `QINQIN_BUILD_ID` or the git hash plus the build time). The app icons are generated by `node apps/web/scripts/make-icons.mjs` and committed. Set the version, commit and build date the binary reports (`GET /api/version`, the text sources' user agent) with `go build -ldflags "-X main.version=1.2.3 -X main.commit=<sha> -X main.buildDate=<RFC 3339>" ./cmd/qinqin` (default `dev`; without the flags commit and date come from the Go VCS stamps when present). The Dockerfile takes them as `ARG VERSION`, `COMMIT`, `BUILD_DATE`; the image job passes the tag without its `v` (`dev` for a build that is not a tag), `github.sha` and the commit date in UTC. The release check reads the GitHub Releases the `release` job creates, so a tag must parse as a semantic version (`v0.7.0`, `v0.7.0-rc1`); the image job fails on a `v*` tag that does not (it would otherwise report `dev`). The Dockerfile quotes each `-X` value, so a value with spaces survives.
 
 The Dockerfile has eight stages: `web` (the SPA and the stroke pack), `build` (the static Go binary), `audio` (the Kanji alive pack; `--build-arg WITH_AUDIO=0` skips it, and `KANJIALIVE_*` build arguments override the pins in `scripts/fetch-audio-kanjialive.sh`), `images` (the picture packs), `kanjivg` (the Japanese stroke pack; `--build-arg WITH_KANJIVG=0` skips it), `tessdata` (the vertical Japanese OCR model; follows `WITH_OCR`), `speech` (the natural voice's speech engine `qinqin-speech`, built from `speech-engine/` with Alpine's Rust 1.100.1 and `cargo build --locked`; `--build-arg WITH_SPEECH=0` skips it) and the Alpine runtime (Tesseract unless `--build-arg WITH_OCR=0`; Alpine's `onnxruntime` and the speech engine at `/usr/libexec/qinqin/qinqin-speech`, with its licence texts in `/usr/share/licenses/qinqin-speech/`, unless `--build-arg WITH_SPEECH=0`; Alpine, not scratch, because the healthcheck needs `wget`). `WITH_SPEECH` is on by default as long as CI's image scan (`security.yml`, which builds with the default) finds no unfixed HIGH or CRITICAL issue in it. Outside Docker, `make speech-engine` builds the engine (Rust 1.100.1; running it needs a system ONNX Runtime 1.30, see `speech-engine/README.md`) and `QINQIN_SPEECH_ENGINE` points the server at it. The image has no `USER`, sets `QINQIN_DATA=/data` and `QINQIN_PACKS`, and runs `qinqin serve`.
 
@@ -251,15 +271,18 @@ the record before changing the structure it covers; an issue that changes a rule
 1. Register it in the route table in `server/internal/api/api.go` with its access class, token rule (`noTok` by default) and ownership (`ownSelf`, `ownObject`, `ownWorkspace`, …; the permission table, `docs/contracts/auth/README.md`). Another user's object or workspace answers 404, never 403.
 2. Regenerate the fixtures: `UPDATE_ROUTES_FIXTURE=1 go test -run 'RoutesFixture|PermissionsFixture' ./internal/api/` (from `server/`; it writes the service worker's route list and `docs/contracts/auth/permissions.json`); for token rules `UPDATE_TOKEN_ROUTES_FIXTURE=1 go test -run TokenRoutesFixture ./internal/api/` (it writes `docs/contracts/auth/tokens-routes.json`). A route that names an object or a workspace also needs a probe in `authzProbes` (`server/internal/api/authz_matrix_test.go`): a request that names another user's object, which must answer 404. A group route (`ownGroup`, `/api/groups/{id}…`, access `user` or `group-admin`; `requireGroup` / `requireGroupAdmin`) needs a probe at a group the caller is not in (404) and, for a `group-admin` route, one at a group the caller is a plain member of (403).
 3. Decide in `apps/web/src/lib/pwa/sw/classify.ts` whether the service worker may cache it offline (default: no).
-4. Run `node scripts/gen-api-docs.mjs` to refresh [API routes](API-Routes) and [API errors](API-Errors), and describe the route on [API reference](API-Reference). A new error code goes into `docs/contracts/auth/errors.json` and gets an `apiError.<code>` key in the catalogue.
+4. If the web reads the answer through a type of its own, you can cover it by the generated API types (#458): add the pattern and its Go answer type to `apiAnswers` in `server/internal/api/apitypes_test.go`, regenerate `apps/web/src/lib/api/generated/apiTypes.ts` with `UPDATE_API_TYPES=1 go test -run TestAPITypes ./internal/api/`, and add a `SameShape` line to `apps/web/src/lib/api/generated/shapes.test.ts`. From then on a change of the Go struct fails `go test` until the file is regenerated, and the web's type check until the web's type follows, including a member that becomes nullable (a Go pointer) or optional (`omitempty`).
+5. Run `node scripts/gen-api-docs.mjs` to refresh [API routes](API-Routes) and [API errors](API-Errors), and describe the route on [API reference](API-Reference). A new error code goes into `docs/contracts/auth/errors.json` and gets an `apiError.<code>` key in the catalogue.
 
 ## When you add a feature or a language
 
 There are no plugins ([record 0006](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0006-core-features-instead-of-code-plugins.md)).
 A feature is core code with a switch: its id in `server/internal/features/features.go` (the only list the server
 checks; `feature_switches` has no list of ids since migration 055), `docs/contracts/features/switches.json` and
-`apps/web/src/lib/features/index.ts`;
-its data gets typed storage in its own package with a contract. Content is a data pack
+`apps/web/src/lib/features/index.ts`, and its `DEFS` entry (widgets, credits) in `apps/web/src/lib/features/defs.ts`.
+A feature with a page gets its route `apps/web/src/routes/<slug>/[...rest]/+page.svelte`, which imports the page
+and passes it to `FeaturePage` (`page={XPage}`), so the page loads with its route and not with the first page.
+Its data gets typed storage in its own package with a contract. Content is a data pack
 ([Data pack format](Data-pack-format)).
 
 Web code goes in the folder of its owner ([record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md),
@@ -273,6 +296,14 @@ mastery and known words, the learner's day, EXP, vacations, levels) is the study
 tones, writing) are in `apps/web/src/lib/exercises/`. Flashcard-only code (sessions, queues, grading, hints, the
 setup, the optimizer, the card and deck commands) is in `apps/web/src/lib/features/flashcards/`. The core never
 imports flashcards (`studyCoreImportFindings`); a new feature such as a drill reads the core and adds its own folder.
+
+Interface text comes from the catalogue (`apps/web/src/lib/i18n/messages/`, [Translating qinqin](Translating-qinqin)),
+stored as one file per key area and language (#477): a new key `<area>.part.name` goes into `en/<area>.json`,
+`de/<area>.json` and `ja/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
+`notes/<area>.json`. A new key area is also added to the closed list in `docs/contracts/i18n/README.md` and
+`lib/i18n/keys.ts`, and its English file imported in `messages/en/index.ts`. `npx vitest run src/lib/i18n` checks the
+rest (the area of every key, parity with English, no retired key, every key used). Node tools read a whole language
+with `readLanguage` from `apps/web/scripts/catalogue.mjs`.
 
 Pages show held data first and refresh it behind (#290). The study cache (`lib/studycore/cache.ts`) answers a
 loaded workspace at once and reads a delta round in the background; only a first load, `force`, `full`, a slot
@@ -291,9 +322,10 @@ removes. The rule clients follow is "Serving held rows" in `docs/contracts/sync/
 A drill (the conjugation trainer, counters, tone pairs, look-alikes) plugs into the Practice feature
 (`apps/web/src/lib/features/practice/`): its definition (`DrillDef` in `types.ts`: title, description, the languages
 it applies to, its candidate items, a label per item, its question component, optionally an overview on the Practice
-list) goes into `DRILLS` in `drills.ts`; its
-id into `DRILL_IDS` (`apps/web/src/lib/studycore/drills.ts`), Go `drills.IDs` (`server/internal/drills/drills.go`) and
-the contract's `registry` (`docs/contracts/drills/drills.json`), and its activity words into `DRILL_WORDS` in
+list) goes into `DRILLS` in `drills.ts`, and its languages into `DRILL_LANGUAGES` in `applies.ts` (the navigation reads
+them without loading the drills; the definition takes `appliesTo` from there); its id into `DRILL_IDS`
+(`apps/web/src/lib/studycore/drills.ts`), Go `drills.IDs` (`server/internal/drills/drills.go`) and the contract's
+`registry` (`docs/contracts/drills/drills.json`), and its activity words into `DRILL_WORDS` in
 `apps/web/src/lib/activity/sources.ts` (checklist: `docs/contracts/drills/README.md`, "Adding a drill"). The framework
 does the rest: the list, the rounds and the weakest round, the `drill.<id>` events through the outbox, the FSRS
 schedule of each item, EXP, the streak and the activity rule. A question component is not remounted between items (a
@@ -329,27 +361,36 @@ switches.
 
 `.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main`, `develop` and the integration branches (`feature/**`):
 
-1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the schema page check (`go run ./tools/schemadoc --check`), the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
-2. **e2e** (beside `test`): installs Chromium (cached per Playwright version; its system libraries every run),
-   builds the web app and runs the browser end-to-end suite
-   (`make e2e`: `npm run build`, then `npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
+1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), `make lint-web` (type checks, ESLint, the Prettier check), the web tests with coverage (`vitest run --coverage`: a table by area in the job summary, no threshold, `scripts/coverage-summary.mjs`, #416), the Android first-run screen tests, the font pack script test, the web build, the browser add-on build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
+2. **go** (beside `test`): `make lint-go` (`go mod verify`, `go vet`, `gofmt`, golangci-lint) and `go test -coverprofile ./...` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1` (coverage by package in the job summary, no threshold, #416), and the schema page check (`go run ./tools/schemadoc --check`).
+3. **e2e (1/3, 2/3, 3/3, axe)** (beside `test`, four runners): each sets up with `.github/actions/web-browser-setup` (Node, Go, `npm ci`, Chromium cached per Playwright version and its system libraries every run, #416),
+   builds the web app and runs its part of the browser end-to-end suite (`npm run build`, then `npm run e2e`; above):
+   the three shards run Playwright's `--shard=<n>/3` of every spec but `axe.spec.ts`
+   (`make e2e E2E_ARGS="--shard=<n>/3 --grep-invert=axe.spec.ts"`), the screenshot baselines included, and **e2e (axe)**
+   runs `axe.spec.ts` alone (`make e2e E2E_ARGS=axe.spec.ts`). `--shard` splits by test count into consecutive runs,
+   and the axe spec's eleven tests (12.5 minutes, three of them about 3 minutes each) made whichever shard held them
+   twice as long as the others (#477). On a failure the traces, screenshots (and the
    baselines' expected, actual and diff images), videos, the HTML report and the server logs are uploaded as the
-   `e2e-failure` artifact, kept 7 days.
-3. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
-   unit tests and the folder rule that keeps `apps/extension` on `lib/features/reader/addon/index.ts`, the build
+   `e2e-failure-<n>` (or `e2e-failure-axe`) artifact, kept 7 days. The **e2e** check, the one develop's ruleset
+   requires, gathers the four: it passes only when all of them passed.
+4. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
+   unit tests (`lib/features/reader/addon`, and the vitest project `addon` for `apps/extension/src`'s own background
+   and WebExtension adapter, #416) and the folder rule that keeps `apps/extension` on `lib/features/reader/addon/index.ts`, the build
    test (it fails if it was skipped) and `browser-addon.spec.ts` with the unpacked add-on in Chromium. A redesign
    PR that breaks the add-on fails here by name.
-4. **image** (pushes to `main` and `v*` tags only, after `test`, `e2e` and `addon`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
-5. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
+5. **image** (pushes to `main` and `v*` tags only, after `test`, `go`, every `e2e` shard and `addon`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
+6. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
 
-The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
+The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`), and `android-unit.yml` runs the shell's Java unit tests (`./gradlew testDebugUnitTest`, no emulator, a few minutes) on every pull request that changes `apps/android/**` (#416).
 
-`.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`).
+`.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`), and the Chinese and Japanese models (`tesseract-ocr-chi-sim`, `-chi-tra`, `-jpn`) for the photo lookup's sign fixtures (#467); the e2e shards install the same, so the photo lookup's specs read the signs for real.
 
 `.github/workflows/render-screenshots.yml` runs on pushes to `render-screenshots/**` branches and renders the
 README gallery and the missing screenshot baselines as an artifact ([Screenshot baselines](#screenshot-baselines)).
 
 `.github/workflows/audio-stage.yml` builds only the Dockerfile's `audio` stage on pull requests that touch the Dockerfile, `.github/` or the audio scripts, weekly, and by hand, so a broken pin or an unreachable `media.kanjialive.com` shows before release day.
+
+`.github/workflows/race.yml` runs every Go test with the race detector (`make test-race`, with Tesseract and `QINQIN_REQUIRE_TESSERACT=1`) nightly and by hand; every run tests `develop`, whichever branch it is started from. It is not a pull request check: under `-race` it takes about 65 minutes. A red run there is a real data race (or a timing bound that needs the race build's slack) to fix on `develop`.
 
 ### Supply chain
 
@@ -358,15 +399,17 @@ README gallery and the missing screenshot baselines as an artifact ([Screenshot 
 - **go**: `go mod verify`, then `govulncheck`, which fails on any vulnerability with a call path from qinqin's code (the module and package-level findings are only listed), and the licences of every Go dependency (`go-licenses`).
 - **npm** (`apps/web`, which also builds the add-on, `apps/android` and `scripts/fonts`): `npm ci --ignore-scripts`, `npm audit signatures` (registry signatures and provenance), `npm audit` failing on high and critical advisories (dev dependencies included: they run in CI), and the licences in the lockfile.
 - **gradle-wrapper**: the committed `gradle-wrapper.jar` is an official Gradle release; the wrapper's `distributionSha256Sum` pins the Gradle download.
-- **image**: the Docker image (without the data downloads, which are data, not software) scanned by Trivy; HIGH and CRITICAL with a fix available fail.
+- **image**: the Docker image (without the data downloads, which are data, not software) scanned by Trivy; HIGH and CRITICAL with a fix available fail. On a pull request it runs only when the pull request changes what goes into the image (the `Dockerfile`, `.dockerignore`, `server/go.mod` or `go.sum`, `speech-engine/`, the accepted findings, `vuln-gate.mjs` or `security.yml`; the `changes` job decides, and a skipped check counts as passed, #416); pushes, the daily run and a run by hand always scan, so a new advisory against an unchanged image still shows within a day.
 
 The emulator workflow also writes the Maven dependencies the APK ships (`releaseRuntimeClasspath`) as Gradle lock state (a CI-only init script, `.github/gradle/`), checks that the lock state holds nothing else and is not empty (`vuln-gate.mjs lockfile`), and scans it with Trivy, after the emulator run so a finding never hides the test results. Gradle's own tooling (the Android Gradle plugin, lint, the unified test platform) is not scanned: it never reaches a phone, and its fixes come with plugin updates, which Dependabot proposes.
+
+`.github/workflows/codeql.yml` runs GitHub's CodeQL code scanning on the same pushes and pull requests, weekly and by hand, one job per language: **go** (`go build ./...` in `server/` with the Go version of `server/go.mod`'s go line), **javascript-typescript** (the web app, the add-on, the Android shell's web side and the scripts) and **java-kotlin** (the Android shell's Java); the last two are extracted without a build, so no web build or Android SDK is needed. `.github/codeql/codeql-config.yml` leaves out `docs/superpowers/`, the data packs and build output. Findings are code scanning alerts in the repository's Security tab and show on the pull request, where the code scanning check fails on new alerts at the severity set in the repository's code scanning settings. A newer push to a pull request cancels its run in progress; a push to `main` or `develop` never cancels a running one.
 
 **Accepting a finding.** Add it to `.github/vulnerability-exceptions.json`: the id (GHSA, CVE or GO id), the scope (`go`, `image`, `gradle` or `npm:<directory>`), the package, the severity, why it does not affect qinqin, the date added and a `review_by` date. Past that date the check fails until someone renews the entry with a fresh reason or removes it; an entry nothing needs any more is reported. `scripts/vuln-gate.mjs` applies the policy and turns the `image` and `gradle` entries into Trivy's ignore file.
 
 **Licences.** `scripts/check-licences.mjs` allows permissive licences (MIT, ISC, BSD, Apache-2.0, 0BSD, BlueOak, CC0, Unlicense, Zlib, CC-BY-4.0), MPL-2.0 and Python-2.0 only in development dependencies, and `hanzi-writer-data` (Arphic, a separate data pack) by name. A dependency with another licence, or none, fails ([Licensing](https://github.com/Elaktrato/qinqin/blob/develop/LICENSING.md)).
 
-**Pinning.** Every action is pinned to a full commit SHA with its version in a comment, every base image in the `Dockerfile` (and the `# syntax=` frontend) by digest, and the lockfiles are installed with `npm ci` and `go mod verify`. Every workflow declares least-privilege `permissions:` per job and a timeout; checkouts keep no credentials; nothing a pull request runs gets a secret; `pull_request_target` is not used. `scripts/workflows.test.mjs` (part of `node --test scripts/*.test.mjs`) fails a branch that breaks one of these rules.
+**Pinning.** Every action is pinned to a full commit SHA with its version in a comment, every base image in the `Dockerfile` (and the `# syntax=` frontend) by digest, and the lockfiles are installed with `npm ci` and `go mod verify`. The repository's composite actions (`.github/actions/`) follow the same rules. Every workflow declares least-privilege `permissions:` per job and a timeout; checkouts keep no credentials; nothing a pull request runs gets a secret; `pull_request_target` is not used. `scripts/workflows.test.mjs` (part of `node --test scripts/*.test.mjs`) fails a branch that breaks one of these rules.
 
 **Updates.** Dependabot (`.github/dependabot.yml`) opens grouped pull requests against `develop` every Monday for the Go modules, the three npm lockfiles, the Gradle build, the Dockerfile's base images and the actions: one for the minor and patch updates of each, majors one by one, after a cooldown of a few days (a hijacked release is usually pulled by then).
 
@@ -394,7 +437,7 @@ After adding a migration under `server/internal/db/migrations`, run `go run ./to
 
 ## Android app
 
-`apps/android` is a Capacitor project (the shell, [record 0010](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0010-android-shell-and-native-bridge.md)). It needs Node, JDK 21 and the Android SDK (platform 37, build-tools 36; `ANDROID_HOME` set, licences accepted; the Android Gradle Plugin installs a missing platform itself). Gradle comes with the project (`./gradlew`). The toolchain: Capacitor 9, the Android Gradle Plugin 9.4, Gradle 9.9; compileSdk 37, targetSdk 36, minSdk 26 (Android 8.0). targetSdk stays below Capacitor 9's 37 until the app asks for Android 17's local network permission: an app that targets 37 cannot reach a server on the home network without it. Android Studio 2026.1.4 or newer opens it (Capacitor 9 asks for that version).
+`apps/android` is a Capacitor project (the shell, [record 0010](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0010-android-shell-and-native-bridge.md)). It needs Node, JDK 21 and the Android SDK (platform 37, build-tools 36; `ANDROID_HOME` set, licences accepted; the Android Gradle Plugin installs a missing platform itself). Gradle comes with the project (`./gradlew`). The toolchain: Capacitor 9, the Android Gradle Plugin 9.5, Gradle 9.9; compileSdk 37, targetSdk 37 (Android 17, #459), minSdk 26 (Android 8.0). Targeting 37 means the shell must hold Android 17's local network permission (`ACCESS_LOCAL_NETWORK`) to reach a server on the home network, its WebView included: the first-run screen asks for it when the address is private (the same rule as plain http: `isPrivateHost` in `src/firstrun/address.ts` and `ServerStore.isPrivateHost` in Java), and `MainActivity` sends a saved private server to that screen while the permission is missing (`LocalNetwork.java`, `src/firstrun/localNetwork.ts`). Below Android 17 the permission does not exist and the shell reports it as granted, so the CI emulator (API 34) runs the old path; the emulator driver checks that answer. The permission itself is tested on an Android 17 phone or emulator by hand (allow, refuse, revoke later, a public https server with it refused). Android Studio 2026.1.4 or newer opens it (Capacitor 9 asks for that version).
 
 ```sh
 cd apps/android

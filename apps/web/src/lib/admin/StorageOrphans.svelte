@@ -56,9 +56,16 @@
 {#if error}<p class="error" role="alert">{error}</p>{/if}
 <p role="status" class="notice">{notice}</p>
 {#if found === null}
-	<Row label={t('admin.storage.orphanFiles.title')} sub={t('admin.storage.orphanFiles.intro')} onclick={() => void find()} disabled={busy} />
+	<Row
+		label={t('admin.storage.orphanFiles.title')}
+		sub={t('admin.storage.orphanFiles.intro')}
+		onclick={() => void find()}
+		disabled={busy}
+	/>
 {:else if found.orphans.length === 0}
-	<div data-testid="storage-orphans-none"><Row label={t('admin.storage.orphanFiles.title')} value={t('admin.storage.orphanFiles.none')} /></div>
+	<div data-testid="storage-orphans-none">
+		<Row label={t('admin.storage.orphanFiles.title')} value={t('admin.storage.orphanFiles.none')} />
+	</div>
 {:else}
 	<Row label={t('admin.storage.orphanFiles.title')} value={formatSize(found.bytes)} />
 	<ul data-testid="storage-orphans">
@@ -66,14 +73,18 @@
 			<li>
 				<Row
 					label={CATEGORY_LABELS[o.category]}
-					sub={o.userExists ? t('admin.storage.orphanFiles.strays') : t('admin.storage.orphanFiles.deletedAccount')}
+					sub={o.userExists
+						? t('admin.storage.orphanFiles.strays')
+						: t('admin.storage.orphanFiles.deletedAccount')}
 					value={`${formatSize(o.bytes)} · ${t('admin.storage.files', { count: o.files })}`}
 				/>
 			</li>
 		{/each}
 	</ul>
 	<div class="end">
-		<Button variant="plain" tone="danger" disabled={busy} onclick={remove}>{t('admin.storage.orphanFiles.removeAll')}</Button>
+		<Button variant="plain" tone="danger" disabled={busy} onclick={remove}>
+			{t('admin.storage.orphanFiles.removeAll')}
+		</Button>
 	</div>
 {/if}
 

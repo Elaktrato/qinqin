@@ -4,11 +4,20 @@ import { navigationBarTop, showsApp, statusBarBottom, underNavigationBar, window
 
 const PKG = 'io.github.elaktrato.qinqin';
 const node = (attrs) =>
-	`<node ${Object.entries({ text: '', 'resource-id': '', class: 'android.widget.FrameLayout', package: PKG, bounds: '[0,0][1080,2400]', ...attrs })
+	`<node ${Object.entries({
+		text: '',
+		'resource-id': '',
+		class: 'android.widget.FrameLayout',
+		package: PKG,
+		bounds: '[0,0][1080,2400]',
+		...attrs
+	})
 		.map(([k, v]) => `${k}="${v}"`)
 		.join(' ')}>`;
-const dump = (...nodes) => `<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0">${nodes.join('')}</hierarchy>`;
-const webView = (top) => node({ class: 'android.webkit.WebView', 'resource-id': `${PKG}:id/webview`, bounds: `[0,${top}][1080,2337]` });
+const dump = (...nodes) =>
+	`<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0">${nodes.join('')}</hierarchy>`;
+const webView = (top) =>
+	node({ class: 'android.webkit.WebView', 'resource-id': `${PKG}:id/webview`, bounds: `[0,${top}][1080,2337]` });
 const content = node({ class: 'android.widget.TextView', text: 'qinqin', bounds: '[40,300][400,360]' }); // the page's own heading
 
 // What `dumpsys window` prints on API 34 (Pixel 6, 2.625x, a top cutout): the status bar is 128 px.
@@ -27,7 +36,18 @@ describe('statusBarBottom', () => {
 		expect(statusBarBottom(DUMPSYS_30)).toBe(63);
 	});
 	it('falls back to the system UI status bar node of a dump', () => {
-		expect(statusBarBottom('', dump(node({ package: 'com.android.systemui', 'resource-id': 'com.android.systemui:id/status_bar', bounds: '[0,0][1080,136]' })))).toBe(136);
+		expect(
+			statusBarBottom(
+				'',
+				dump(
+					node({
+						package: 'com.android.systemui',
+						'resource-id': 'com.android.systemui:id/status_bar',
+						bounds: '[0,0][1080,136]'
+					})
+				)
+			)
+		).toBe(136);
 	});
 	it('is null when nothing says', () => {
 		expect(statusBarBottom('nothing here', dump(node({})))).toBeNull();
@@ -36,7 +56,10 @@ describe('statusBarBottom', () => {
 
 describe('showsApp', () => {
 	it('is false for a dump of the launcher: the app was killed (a Google Play services restart) or is not up yet', () => {
-		const launcher = node({ package: 'com.google.android.apps.nexuslauncher', 'resource-id': 'com.google.android.apps.nexuslauncher:id/launcher' });
+		const launcher = node({
+			package: 'com.google.android.apps.nexuslauncher',
+			'resource-id': 'com.google.android.apps.nexuslauncher:id/launcher'
+		});
 		expect(showsApp(dump(launcher), PKG)).toBe(false);
 		expect(showsApp('', PKG)).toBe(false);
 	});
@@ -48,10 +71,18 @@ describe('showsApp', () => {
 describe('windowChrome', () => {
 	const bar = statusBarBottom(DUMPSYS_34);
 	it('passes edge to edge: the WebView at 0, under the status bar (WebView 140+)', () => {
-		expect(windowChrome(dump(node({}), webView(0), content), PKG, bar)).toMatchObject({ ok: true, webViewTop: 0, statusBarBottom: 128, titles: [] });
+		expect(windowChrome(dump(node({}), webView(0), content), PKG, bar)).toMatchObject({
+			ok: true,
+			webViewTop: 0,
+			statusBarBottom: 128,
+			titles: []
+		});
 	});
 	it('passes the padded layout: the WebView right under the status bar (older WebView; the CI run of PR #344)', () => {
-		expect(windowChrome(dump(node({}), webView(128), content), PKG, bar)).toMatchObject({ ok: true, webViewTop: 128 });
+		expect(windowChrome(dump(node({}), webView(128), content), PKG, bar)).toMatchObject({
+			ok: true,
+			webViewTop: 128
+		});
 	});
 	it('fails on a title-height gap below the status bar, even without a title node', () => {
 		const r = windowChrome(dump(node({}), webView(128 + 147)), PKG, bar);
@@ -59,15 +90,40 @@ describe('windowChrome', () => {
 		expect(r.reason).toBe('the WebView starts 147 px below the status bar');
 	});
 	it('fails on the framework window title', () => {
-		const r = windowChrome(dump(node({ 'resource-id': 'android:id/title', class: 'android.widget.TextView', text: 'qinqin', bounds: '[0,128][1080,275]' }), webView(275)), PKG, bar);
+		const r = windowChrome(
+			dump(
+				node({
+					'resource-id': 'android:id/title',
+					class: 'android.widget.TextView',
+					text: 'qinqin',
+					bounds: '[0,128][1080,275]'
+				}),
+				webView(275)
+			),
+			PKG,
+			bar
+		);
 		expect(r.ok).toBe(false);
 		expect(r.titles).toEqual(['android:id/title "qinqin" [0,128][1080,275]']);
 	});
 	it('fails on a title node even when the WebView is at the top', () => {
-		expect(windowChrome(dump(node({ 'resource-id': 'android:id/title', text: 'qinqin', bounds: '[0,0][1080,147]' }), webView(0)), PKG, bar).ok).toBe(false);
+		expect(
+			windowChrome(
+				dump(
+					node({ 'resource-id': 'android:id/title', text: 'qinqin', bounds: '[0,0][1080,147]' }),
+					webView(0)
+				),
+				PKG,
+				bar
+			).ok
+		).toBe(false);
 	});
 	it('fails on an AppCompat action bar or a toolbar', () => {
-		for (const n of [node({ 'resource-id': `${PKG}:id/action_bar` }), node({ class: 'androidx.appcompat.widget.Toolbar' }), node({ 'resource-id': 'android:id/action_bar' })]) {
+		for (const n of [
+			node({ 'resource-id': `${PKG}:id/action_bar` }),
+			node({ class: 'androidx.appcompat.widget.Toolbar' }),
+			node({ 'resource-id': 'android:id/action_bar' })
+		]) {
 			expect(windowChrome(dump(n, webView(128)), PKG, bar).ok).toBe(false);
 		}
 	});
@@ -76,8 +132,15 @@ describe('windowChrome', () => {
 		expect(windowChrome(dump(sysui, webView(128)), PKG, bar).ok).toBe(true);
 	});
 	it('fails without a WebView, and when the status bar height is unknown', () => {
-		expect(windowChrome(dump(node({})), PKG, bar)).toMatchObject({ ok: false, webViewTop: null, reason: 'no WebView in the dump' });
-		expect(windowChrome(dump(webView(128)), PKG, null)).toMatchObject({ ok: false, reason: 'the status bar height is unknown' });
+		expect(windowChrome(dump(node({})), PKG, bar)).toMatchObject({
+			ok: false,
+			webViewTop: null,
+			reason: 'no WebView in the dump'
+		});
+		expect(windowChrome(dump(webView(128)), PKG, null)).toMatchObject({
+			ok: false,
+			reason: 'the status bar height is unknown'
+		});
 	});
 });
 
@@ -87,8 +150,12 @@ describe('navigationBarTop (#483)', () => {
 		expect(navigationBarTop(DUMPSYS_30)).toBe(2274);
 	});
 	it('ignores a hidden bar and one on the side (landscape)', () => {
-		expect(navigationBarTop('InsetsSource id=5 type=navigationBars frame=[0,2337][1080,2400] visible=false')).toBeNull();
-		expect(navigationBarTop('InsetsSource id=5 type=navigationBars frame=[2274,0][2400,1080] visible=true')).toBeNull();
+		expect(
+			navigationBarTop('InsetsSource id=5 type=navigationBars frame=[0,2337][1080,2400] visible=false')
+		).toBeNull();
+		expect(
+			navigationBarTop('InsetsSource id=5 type=navigationBars frame=[2274,0][2400,1080] visible=true')
+		).toBeNull();
 		expect(navigationBarTop('nothing here')).toBeNull();
 	});
 });
@@ -100,10 +167,14 @@ describe('underNavigationBar (#483)', () => {
 		expect(underNavigationBar([{ name: 'Continue', y: 820, h: 52 }], cal, 2337)).toEqual([]);
 	});
 	it('lists a button that reaches into the bar', () => {
-		expect(underNavigationBar([{ name: 'Continue', y: 860, h: 52 }], cal, 2337)).toEqual(['Continue: bottom 2394 > 2337']);
+		expect(underNavigationBar([{ name: 'Continue', y: 860, h: 52 }], cal, 2337)).toEqual([
+			'Continue: bottom 2394 > 2337'
+		]);
 	});
 	it('counts where the WebView starts (a WebView padded below the status bar)', () => {
 		expect(underNavigationBar([{ name: 'Good', y: 780, h: 52 }], { ...cal, oy: 128 }, 2337)).toEqual([]);
-		expect(underNavigationBar([{ name: 'Good', y: 840, h: 52 }], { ...cal, oy: 128 }, 2337)).toEqual(['Good: bottom 2470 > 2337']);
+		expect(underNavigationBar([{ name: 'Good', y: 840, h: 52 }], { ...cal, oy: 128 }, 2337)).toEqual([
+			'Good: bottom 2470 > 2337'
+		]);
 	});
 });

@@ -1,0 +1,9 @@
+{
+	"community.lately": "最近",
+	"community.shared.anonymous": "匿名",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "デッキ",
+	"community.shared.mnemonics": "自分の単語の覚え方",
+	"community.shared.noDecks": "この言語の共有デッキはまだありません。",
+	"community.shared.words": "{count, plural, other {#語}}"
+}

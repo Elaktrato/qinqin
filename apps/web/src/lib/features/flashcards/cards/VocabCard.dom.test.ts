@@ -27,9 +27,7 @@ function kanji(over: Partial<Entry> = {}): Entry {
 		],
 		badges: [],
 		variants: [],
-		sentences: [
-			{ id: 1, entryId: 11, sourcePack: 'p', userId: null, hanzi: '学校', pinyin: '', translation: '' }
-		],
+		sentences: [{ id: 1, entryId: 11, sourcePack: 'p', userId: null, hanzi: '学校', pinyin: '', translation: '' }],
 		senses: [
 			{
 				dictionaryId: 1,
@@ -144,13 +142,38 @@ describe('VocabCard on the open page (#101)', () => {
 	});
 });
 
-const aiSentence = (ai: Sentence['ai']): Sentence => ({ id: 9, entryId: 1, sourcePack: '', userId: 1, hanzi: '我喜欢学习。', pinyin: '', translation: 't', ai });
+const aiSentence = (ai: Sentence['ai']): Sentence => ({
+	id: 9,
+	entryId: 1,
+	sourcePack: '',
+	userId: 1,
+	hanzi: '我喜欢学习。',
+	pinyin: '',
+	translation: 't',
+	ai
+});
 const aiEntry = (s: Sentence): Entry =>
-	({ id: 1, language: 'zh', kind: 'word', written: '学习', readings: [], senses: [], senseGroups: [], variants: [], sentences: [s], badges: [] }) as unknown as Entry;
+	({
+		id: 1,
+		language: 'zh',
+		kind: 'word',
+		written: '学习',
+		readings: [],
+		senses: [],
+		senseGroups: [],
+		variants: [],
+		sentences: [s],
+		badges: []
+	}) as unknown as Entry;
 const aiItem: FlowItem = { cardId: 'level:1', kind: 'vocab', entryId: 1, virtual: true, card: null };
 
 function setupAi(s: Sentence) {
-	render(CardHarness, { card: VocabCard, cardProps: { item: aiItem, entry: aiEntry(s), revealed: true, onDone: vi.fn() }, kindLabel: 'Recognise', done: true });
+	render(CardHarness, {
+		card: VocabCard,
+		cardProps: { item: aiItem, entry: aiEntry(s), revealed: true, onDone: vi.fn() },
+		kindLabel: 'Recognise',
+		done: true
+	});
 }
 
 describe('VocabCard and an AI example (#186)', () => {
@@ -210,11 +233,38 @@ describe('VocabCard pinned to a reading', () => {
 		],
 		sentences: [],
 		senseGroups: [
-			{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', pos: [], tags: ['reading:hē'], glosses: ['to drink'], xrefs: [] },
-			{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', pos: [], tags: ['reading:hè'], glosses: ['to shout'], xrefs: [] }
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				packId: 'c',
+				license: 'x',
+				attribution: 'x',
+				pos: [],
+				tags: ['reading:hē'],
+				glosses: ['to drink'],
+				xrefs: []
+			},
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				packId: 'c',
+				license: 'x',
+				attribution: 'x',
+				pos: [],
+				tags: ['reading:hè'],
+				glosses: ['to shout'],
+				xrefs: []
+			}
 		]
 	});
-	const card = { id: 'c-vocab-11', kind: 'vocab' as const, entryId: 11, deckIds: ['d-starter-zh'], createdAt: '2026-11-01T00:00:00Z', reading: 'hē' };
+	const card = {
+		id: 'c-vocab-11',
+		kind: 'vocab' as const,
+		entryId: 11,
+		deckIds: ['d-starter-zh'],
+		createdAt: '2026-11-01T00:00:00Z',
+		reading: 'hē'
+	};
 
 	it('leaves the other reading out', () => {
 		renderCard({ item: { ...item, virtual: false, card }, entry: he, revealed: true, onDone: vi.fn() });
@@ -223,14 +273,19 @@ describe('VocabCard pinned to a reading', () => {
 	});
 
 	it('shows every reading without a pin', () => {
-		renderCard({ item: { ...item, virtual: false, card: { ...card, reading: undefined } }, entry: he, revealed: true, onDone: vi.fn() });
+		renderCard({
+			item: { ...item, virtual: false, card: { ...card, reading: undefined } },
+			entry: he,
+			revealed: true,
+			onDone: vi.fn()
+		});
 		expect(screen.getByText('to shout')).toBeTruthy();
 	});
 });
 
 // #503: the card's own workspace (the session's) decides the order and the dictionaries left out; every dictionary
 // shows open, under its name.
-describe('VocabCard in the card workspace\'s dictionary view (#503)', () => {
+describe("VocabCard in the card workspace's dictionary view (#503)", () => {
 	const group = (dictionaryId: number, dictionaryName: string, glosses: string[], tags: string[] = []) => ({
 		dictionaryId,
 		dictionaryName,
@@ -258,7 +313,13 @@ describe('VocabCard in the card workspace\'s dictionary view (#503)', () => {
 
 	function mount(workspaceId: number | undefined) {
 		const ctx = testContext();
-		const current = { id: 1, language: 'ja', name: '', settings: { dictionaryOrder: [2, 1, 3] }, updatedAt: 't' } as Workspace;
+		const current = {
+			id: 1,
+			language: 'ja',
+			name: '',
+			settings: { dictionaryOrder: [2, 1, 3] },
+			updatedAt: 't'
+		} as Workspace;
 		const own = {
 			id: 2,
 			language: 'ja',

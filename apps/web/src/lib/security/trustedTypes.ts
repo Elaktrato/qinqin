@@ -87,7 +87,9 @@ export function inertMarkupWith(tt: TrustedTypesLike | undefined): InertMarkup {
 	return (markup) => {
 		if (policy === undefined) {
 			try {
-				policy = tt ? (tt.createPolicy(INERT_POLICY_NAME, { createHTML: (s: string) => s }) as typeof policy) : null;
+				policy = tt
+					? (tt.createPolicy(INERT_POLICY_NAME, { createHTML: (s: string) => s }) as typeof policy)
+					: null;
 			} catch {
 				policy = null;
 			}
@@ -98,4 +100,6 @@ export function inertMarkupWith(tt: TrustedTypesLike | undefined): InertMarkup {
 }
 
 /** inertMarkup is inertMarkupWith on this page's Trusted Types. */
-export const inertMarkup: InertMarkup = inertMarkupWith((globalThis as { trustedTypes?: TrustedTypesLike }).trustedTypes);
+export const inertMarkup: InertMarkup = inertMarkupWith(
+	(globalThis as { trustedTypes?: TrustedTypesLike }).trustedTypes
+);

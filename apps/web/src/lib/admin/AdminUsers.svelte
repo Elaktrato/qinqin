@@ -53,15 +53,27 @@
 		{#if selecting}
 			<Button variant="plain" onclick={() => void stopSelecting()}>{t('common.action.cancel')}</Button>
 		{:else}
-			<Button variant="plain" bind:element={selectButton} onclick={() => (selecting = true)}>{t('admin.users.select')}</Button>
+			<Button variant="plain" bind:element={selectButton} onclick={() => (selecting = true)}>
+				{t('admin.users.select')}
+			</Button>
 			<Button variant="plain" href={adminSectionHref('user-new')}>{t('admin.users.new')}</Button>
 		{/if}
 	{/snippet}
 </PageHead>
 
-<SearchField label={t('admin.users.search')} placeholder={t('admin.users.search')} bind:value={query} autocomplete="off" />
+<SearchField
+	label={t('admin.users.search')}
+	placeholder={t('admin.users.search')}
+	bind:value={query}
+	autocomplete="off"
+/>
 
-<Tabs label={t('admin.users.filters')} tabs={USER_FILTERS.map((id) => ({ id, label: t(USER_FILTER_KEYS[id]) }))} bind:selected={filter} scroll />
+<Tabs
+	label={t('admin.users.filters')}
+	tabs={USER_FILTERS.map((id) => ({ id, label: t(USER_FILTER_KEYS[id]) }))}
+	bind:selected={filter}
+	scroll
+/>
 
 <p class="notice" role="status">{notice}</p>
 
@@ -75,9 +87,15 @@
 				{#each rows as row (row.id)}
 					<li>
 						<label>
-							<input type="checkbox" checked={selected.includes(row.id)} onchange={(e) => toggle(row.id, e.currentTarget.checked)} />
+							<input
+								type="checkbox"
+								checked={selected.includes(row.id)}
+								onchange={(e) => toggle(row.id, e.currentTarget.checked)}
+							/>
 							<Avatar name={row.username} src={row.avatarUrl} size="s" />
-							<span class="name">{row.self ? t('admin.users.you', { name: row.username }) : row.username}</span>
+							<span class="name">
+								{row.self ? t('admin.users.you', { name: row.username }) : row.username}
+							</span>
 						</label>
 					</li>
 				{/each}
@@ -108,7 +126,11 @@
 		actions={[{ id: 'bulk', label: t('admin.users.bulk'), icon: 'sign-out', onclick: () => (bulkOpen = true) }]}
 	/>
 {/if}
-{#if bulkOpen}<BulkActionsDialog scope={{ userIds: selected }} here={adminSectionHref('users')} onclose={closeBulk} />{/if}
+{#if bulkOpen}<BulkActionsDialog
+		scope={{ userIds: selected }}
+		here={adminSectionHref('users')}
+		onclose={closeBulk}
+	/>{/if}
 
 <style>
 	.rows,

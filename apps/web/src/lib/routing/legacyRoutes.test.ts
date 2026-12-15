@@ -3,12 +3,8 @@ import { legacyRedirect } from './legacyRoutes';
 
 describe('legacyRedirect', () => {
 	it('sends the old map URL to Stats → Characters', () => {
-		expect(legacyRedirect({ pathname: '/study/map', search: '', hash: '' })).toBe(
-			'/stats/characters'
-		);
-		expect(legacyRedirect({ pathname: '/study/map/', search: '', hash: '' })).toBe(
-			'/stats/characters'
-		);
+		expect(legacyRedirect({ pathname: '/study/map', search: '', hash: '' })).toBe('/stats/characters');
+		expect(legacyRedirect({ pathname: '/study/map/', search: '', hash: '' })).toBe('/stats/characters');
 	});
 
 	it('keeps the query and the fragment', () => {
@@ -21,7 +17,9 @@ describe('legacyRedirect', () => {
 		const at = (pathname: string, search = '', hash = '') => legacyRedirect({ pathname, search, hash });
 		expect(at('/p/flashcards')).toBe('/flashcards');
 		expect(at('/p/flashcards/')).toBe('/flashcards');
-		expect(at('/p/flashcards/deck/d-1/settings', '?from=home', '#cards')).toBe('/flashcards/deck/d-1/settings?from=home#cards');
+		expect(at('/p/flashcards/deck/d-1/settings', '?from=home', '#cards')).toBe(
+			'/flashcards/deck/d-1/settings?from=home#cards'
+		);
 		expect(at('/p/reader')).toBe('/reader');
 		expect(at('/p/reader/book/12/3', '', '#p-4')).toBe('/reader/book/12/3#p-4');
 		// The sub-path is kept as it is (still encoded).
@@ -36,7 +34,15 @@ describe('legacyRedirect', () => {
 	});
 
 	it('leaves lookalikes alone', () => {
-		for (const path of ['/p/notes', '/p/journalx', '/p/flashcardsx', '/p/readers/x', '/flashcards', '/reader', '/journal']) {
+		for (const path of [
+			'/p/notes',
+			'/p/journalx',
+			'/p/flashcardsx',
+			'/p/readers/x',
+			'/flashcards',
+			'/reader',
+			'/journal'
+		]) {
 			expect(legacyRedirect({ pathname: path, search: '', hash: '' }), path).toBeNull();
 		}
 	});

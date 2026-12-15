@@ -11,18 +11,30 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { createToken } from '#lib/api/tokens.ts';
+	import OwnCodeField from '#lib/account/OwnCodeField.svelte';
 	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
-	import { DEFAULT_LIFETIME, expiryChoices, exampleCommand, scopeText, validateTokenForm, type TokenDto, type TokenLifetime } from '#lib/account/tokensView.ts';
+	import {
+		DEFAULT_LIFETIME,
+		expiryChoices,
+		exampleCommand,
+		scopeText,
+		validateTokenForm,
+		type TokenDto,
+		type TokenLifetime
+	} from '#lib/account/tokensView.ts';
 
 	// "New token": the form, then a one-time view of the token. The token
 	// lives in this component's state only; closing drops it (it is never
 	// put in localStorage, the outbox or a cache).
 	// needsCode: the user has an authenticator, so the server also asks for a
-	// current code (or a recovery code) before it mints a token (#325).
+	// current code (or a recovery code) before it mints a token (#325);
+	// emailCode: the account signs in with an emailed code, so it asks for one
+	// mailed for this token (#424).
 	let {
 		workspaces,
 		lifetime = DEFAULT_LIFETIME,
 		needsCode = false,
+		emailCode = false,
 		oncreated,
 		onclose
 	}: {
@@ -30,6 +42,7 @@
 		/** The server's default and longest token lifetime (#328). */
 		lifetime?: TokenLifetime;
 		needsCode?: boolean;
+		emailCode?: boolean;
 		oncreated: (t: TokenDto) => void;
 		onclose: () => void;
 	} = $props();
@@ -83,7 +96,9 @@
 				scope,
 				workspaceId: workspace === '' ? null : Number(workspace),
 				expiresInDays: Number(days),
-				...(passkeyConfirmation ? { passkeyConfirmation } : { currentPassword: password, ...(needsCode ? { code: code.trim() } : {}) })
+				...(passkeyConfirmation
+					? { passkeyConfirmation }
+					: { currentPassword: password, ...(needsCode || emailCode ? { code: code.trim() } : {}) })
 			});
 			password = '';
 			code = '';
@@ -92,7 +107,7 @@
 		} catch (err) {
 			error = errorText(err, t('settings.tokens.create.error'));
 			busy = false;
-			const wrongCode = apiErrorBody(err)?.error === 'code_invalid';
+			const wrongCode = ['code_invalid', 'code_required'].includes(apiErrorBody(err)?.error ?? '');
 			if (wrongCode) code = '';
 			await tick();
 			(wrongCode && codeInput ? codeInput : passwordInput)?.focus();
@@ -134,7 +149,9 @@
 				</div>
 			</div>
 			<p class="warn">
-				<Msg key="settings.tokens.created.once">{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg>
+				<Msg key="settings.tokens.created.once">
+					{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
+				</Msg>
 			</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<p>{t('settings.tokens.created.tryIt')}</p>
@@ -192,6 +209,8 @@
 					bind:element={codeInput}
 					bind:value={code}
 				/>
+			{:else if emailCode}
+				<OwnCodeField kind="email" disabled={busy} bind:element={codeInput} bind:value={code} />
 			{/if}
 			<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(null, c)} />
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -202,9 +221,9 @@
 			<Button variant="primary" onclick={finish}>{t('settings.tokens.created.done')}</Button>
 		{:else}
 			<Button variant="plain" tone="muted" onclick={finish} disabled={busy}>{t('common.action.cancel')}</Button>
-			<Button type="submit" form="{uid}-form" variant="primary" {busy}
-				>{busy ? t('settings.tokens.create.creating') : t('settings.tokens.create.submit')}</Button
-			>
+			<Button type="submit" form="{uid}-form" variant="primary" {busy}>
+				{busy ? t('settings.tokens.create.creating') : t('settings.tokens.create.submit')}
+			</Button>
 		{/if}
 	{/snippet}
 </Dialog>

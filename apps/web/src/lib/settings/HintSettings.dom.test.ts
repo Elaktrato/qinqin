@@ -53,7 +53,9 @@ describe('Settings → Study → Hints (#215)', () => {
 		open();
 		await fireEvent.change(screen.getByLabelText('Reading on Recall cards'), { target: { value: 'always' } });
 		await waitFor(() =>
-			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { hints: { reading: { reverse: 'always' } } })
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, {
+				hints: { reading: { reverse: 'always' } }
+			})
 		);
 	});
 

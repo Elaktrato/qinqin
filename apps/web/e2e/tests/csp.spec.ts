@@ -49,7 +49,8 @@ test('the app, its files and the API carry the contract’s headers', async ({ p
 	for (const path of ['/api/version', '/healthz', '/api/no-such-route']) {
 		const res = await request.get(path);
 		expect(res.headers()['content-security-policy'], path).toBe(join2(policy.api));
-		for (const [k, v] of Object.entries(policy.every)) expect(res.headers()[k.toLowerCase()], `${path} ${k}`).toBe(v);
+		for (const [k, v] of Object.entries(policy.every))
+			expect(res.headers()[k.toLowerCase()], `${path} ${k}`).toBe(v);
 	}
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
@@ -57,7 +58,10 @@ test('the app, its files and the API carry the contract’s headers', async ({ p
 test.describe('what the policy refuses is reported', () => {
 	test.use({ expectCspViolations: true });
 
-	test('an injected script, HTML, style and foreign script URL are refused and reported', async ({ page, cspViolations }) => {
+	test('an injected script, HTML, style and foreign script URL are refused and reported', async ({
+		page,
+		cspViolations
+	}) => {
 		await page.goto('/');
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 		const outcome = await page.evaluate(() => {
@@ -91,7 +95,11 @@ test.describe('what the policy refuses is reported', () => {
 				st.appendChild(document.createTextNode('body { --qq-injected: yes; }'));
 				document.head.appendChild(st);
 			});
-			return { tried, ran: w.__qqRan === true, injected: getComputedStyle(document.body).getPropertyValue('--qq-injected') };
+			return {
+				tried,
+				ran: w.__qqRan === true,
+				injected: getComputedStyle(document.body).getPropertyValue('--qq-injected')
+			};
 		});
 		expect(outcome.ran, JSON.stringify(outcome.tried)).toBe(false);
 		expect(outcome.injected).toBe('');

@@ -23,8 +23,19 @@ function face(over: Partial<InstalledFontFace>): InstalledFontFace {
 
 const LIST: FontList = {
 	faces: [
-		face({ slices: [{ url: `/fonts/${SHA_A}.woff2`, unicodeRange: 'U+20-7E' }, { url: `/fonts/${SHA_B}.woff2`, unicodeRange: 'U+4E00' }] }),
-		face({ face: 'kai', script: 'Jpan', weight: '400', original: 'Klee One', slices: [{ url: `/fonts/${SHA_C}.woff2`, unicodeRange: 'U+3042' }] })
+		face({
+			slices: [
+				{ url: `/fonts/${SHA_A}.woff2`, unicodeRange: 'U+20-7E' },
+				{ url: `/fonts/${SHA_B}.woff2`, unicodeRange: 'U+4E00' }
+			]
+		}),
+		face({
+			face: 'kai',
+			script: 'Jpan',
+			weight: '400',
+			original: 'Klee One',
+			slices: [{ url: `/fonts/${SHA_C}.woff2`, unicodeRange: 'U+3042' }]
+		})
 	],
 	packs: []
 };
@@ -55,7 +66,8 @@ function setup(list: FontList | Error = LIST) {
 	const store = createPackFaces({
 		fetchFonts,
 		fontSet: () => set,
-		createFace: (family, source, descriptors) => new FakeFace(family, source, descriptors as Record<string, string>) as unknown as FontFace
+		createFace: (family, source, descriptors) =>
+			new FakeFace(family, source, descriptors as Record<string, string>) as unknown as FontFace
 	});
 	return { store, added, fetchFonts };
 }
@@ -75,7 +87,12 @@ describe('packFaces', () => {
 		const faces = [...added];
 		expect(faces.map((f) => f.family)).toEqual(['qq-sans-Hans', 'qq-sans-Hans']);
 		expect(faces[0].source).toBe(`url("/fonts/${SHA_A}.woff2") format("woff2")`);
-		expect(faces[0].descriptors).toEqual({ unicodeRange: 'U+20-7E', weight: '200 900', style: 'normal', display: 'swap' });
+		expect(faces[0].descriptors).toEqual({
+			unicodeRange: 'U+20-7E',
+			weight: '200 900',
+			style: 'normal',
+			display: 'swap'
+		});
 		expect(faces[1].descriptors.unicodeRange).toBe('U+4E00');
 	});
 
@@ -123,7 +140,10 @@ describe('packFaces', () => {
 	});
 
 	it('fails silently: a bad descriptor is skipped, a failed list keeps the system stacks', async () => {
-		const bad = setup({ faces: [face({ slices: [{ url: `/fonts/${SHA_A}.woff2`, unicodeRange: 'bad' }] })], packs: [] });
+		const bad = setup({
+			faces: [face({ slices: [{ url: `/fonts/${SHA_A}.woff2`, unicodeRange: 'bad' }] })],
+			packs: []
+		});
 		await bad.store.load();
 		expect(() => bad.store.need('app', ['sans'])).not.toThrow();
 		expect(bad.added.size).toBe(0);

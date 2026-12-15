@@ -17,7 +17,8 @@ async function load(to: Exclude<Variant, 'original'>): Promise<void> {
 	// Building a converter loads its dictionaries into a trie: once each.
 	if (to === 'traditional') {
 		const { Converter } = await import('opencc-js/cn2t');
-		converters.traditional = Converter({ from: 'cn', to: 't' });
+		// Taiwan's standard forms (`tw`): the plain OpenCC set (`t`) gives forms nobody writes today (吃 → 喫).
+		converters.traditional = Converter({ from: 'cn', to: 'tw' });
 	} else {
 		const { Converter } = await import('opencc-js/t2cn');
 		converters.simplified = Converter({ from: 't', to: 'cn' });

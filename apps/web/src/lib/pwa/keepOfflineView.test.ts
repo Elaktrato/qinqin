@@ -9,7 +9,10 @@ const withDevice = { ...ready, deviceBytes: 142_113_600 };
 
 function kept(revision: number | null): Pick<DictionaryRecord, 'active' | 'installing' | 'updateAvailable' | 'error'> {
 	return {
-		active: revision === null ? null : { revision, contentHash: 'sha256:x', formatVersion: 1, bytes: 7.2 * MB, items: 1, installedAt: 't' },
+		active:
+			revision === null
+				? null
+				: { revision, contentHash: 'sha256:x', formatVersion: 1, bytes: 7.2 * MB, items: 1, installedAt: 't' },
 		installing: null,
 		updateAvailable: null,
 		error: null

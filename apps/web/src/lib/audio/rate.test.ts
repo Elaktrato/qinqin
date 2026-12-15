@@ -5,7 +5,13 @@ import { createPlayer, type Player } from './player';
 
 // Slow playback (#229, docs/contracts/cards/dictation.json `rates`): every source plays at a rate the caller gives.
 
-const clip = (n: string): AudioClip => ({ url: `/c/${n}.opus`, packId: 'p', license: 'CC0', attribution: 'A', source: '' });
+const clip = (n: string): AudioClip => ({
+	url: `/c/${n}.opus`,
+	packId: 'p',
+	license: 'CC0',
+	attribution: 'A',
+	source: ''
+});
 
 class FakeAudio {
 	src = '';
@@ -79,7 +85,13 @@ describe('playback rate', () => {
 
 	it('the shell voice gets the rate', async () => {
 		const native = { state: () => 'ok' as const, speak: vi.fn(() => Promise.resolve(true)), stop: vi.fn() };
-		const p = createPlayer(() => new FakeAudio() as unknown as HTMLAudioElement, null, undefined, undefined, native);
+		const p = createPlayer(
+			() => new FakeAudio() as unknown as HTMLAudioElement,
+			null,
+			undefined,
+			undefined,
+			native
+		);
 		p.speak('公式', 'zh', undefined, 0.75);
 		await tick();
 		expect(native.speak).toHaveBeenCalledWith('公式', 'zh', 0.75);

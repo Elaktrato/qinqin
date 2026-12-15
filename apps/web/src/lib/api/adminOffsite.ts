@@ -87,7 +87,16 @@ const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinit
 
 function parseRun(v: unknown): OffsiteRun | null {
 	if (!obj(v)) return null;
-	if (!num(v.id) || !str(v.kind) || !str(v.trigger) || !str(v.target) || !str(v.status) || !str(v.error) || !str(v.object)) return null;
+	if (
+		!num(v.id) ||
+		!str(v.kind) ||
+		!str(v.trigger) ||
+		!str(v.target) ||
+		!str(v.status) ||
+		!str(v.error) ||
+		!str(v.object)
+	)
+		return null;
 	if (!num(v.bytes) || !str(v.startedAt) || !(v.finishedAt === null || str(v.finishedAt))) return null;
 	if (!['backup', 'restore_test'].includes(v.kind) || !['running', 'ok', 'failed'].includes(v.status)) return null;
 	return v as unknown as OffsiteRun;
@@ -99,11 +108,23 @@ function optRun(v: unknown): OffsiteRun | null | undefined {
 
 /** Checks the shape of a GET answer: null when it is not one. */
 export function parseOffsite(raw: unknown): OffsiteAnswer | null {
-	if (!obj(raw) || !obj(raw.settings) || !obj(raw.environment) || !obj(raw.status) || !Array.isArray(raw.runs)) return null;
+	if (!obj(raw) || !obj(raw.settings) || !obj(raw.environment) || !obj(raw.status) || !Array.isArray(raw.runs))
+		return null;
 	const s = raw.settings;
-	if (typeof s.enabled !== 'boolean' || !['s3', 'webdav', 'local'].includes(s.target as string) || !obj(s.s3) || !obj(s.webdav)) return null;
-	if (!['set', 'none', 'undecryptable'].includes(s.secret as string) || !['daily', 'weekly'].includes(s.frequency as string)) return null;
-	if (!num(s.weekday) || !str(s.time) || !str(s.timeZone) || !num(s.keep) || !(s.key === null || obj(s.key))) return null;
+	if (
+		typeof s.enabled !== 'boolean' ||
+		!['s3', 'webdav', 'local'].includes(s.target as string) ||
+		!obj(s.s3) ||
+		!obj(s.webdav)
+	)
+		return null;
+	if (
+		!['set', 'none', 'undecryptable'].includes(s.secret as string) ||
+		!['daily', 'weekly'].includes(s.frequency as string)
+	)
+		return null;
+	if (!num(s.weekday) || !str(s.time) || !str(s.timeZone) || !num(s.keep) || !(s.key === null || obj(s.key)))
+		return null;
 	const st = raw.status;
 	const runs = raw.runs.map(parseRun);
 	if (runs.some((r) => r === null)) return null;
@@ -120,7 +141,12 @@ export function putOffsite(body: OffsitePut): Promise<OffsiteAnswer> {
 	return api('/api/admin/offsite-backup', { method: 'PUT', body });
 }
 
-export function newOffsiteKey(body: { passphrase: string; currentPassword?: string; code?: string; passkeyConfirmation?: string }): Promise<OffsiteAnswer> {
+export function newOffsiteKey(body: {
+	passphrase: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+}): Promise<OffsiteAnswer> {
 	return api('/api/admin/offsite-backup/key', { method: 'POST', body });
 }
 

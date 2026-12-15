@@ -26,7 +26,14 @@ describe('ChoiceGrid', () => {
 	});
 
 	it('answered: disabled, the right one and a wrong pick say so in their names', () => {
-		render(ChoiceGrid, { label: 'Choices', choices, answered: true, right: '故乡', picked: '家乡', onpick: vi.fn() });
+		render(ChoiceGrid, {
+			label: 'Choices',
+			choices,
+			answered: true,
+			right: '故乡',
+			picked: '家乡',
+			onpick: vi.fn()
+		});
 		const buttons = screen.getAllByRole('button');
 		expect(buttons.every((b) => (b as HTMLButtonElement).disabled)).toBe(true);
 		expect(buttons[0].getAttribute('aria-label')).toBe('故乡, right answer');

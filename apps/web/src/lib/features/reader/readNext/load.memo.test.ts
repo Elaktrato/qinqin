@@ -29,7 +29,10 @@ describe('loadReadNext memo', () => {
 	});
 
 	it('a failed read is not kept', async () => {
-		vi.mocked(loadStudyHistory).mockReset().mockRejectedValueOnce(new Error('down')).mockResolvedValue({ cards: [], reviews: [], known: [] } as never);
+		vi.mocked(loadStudyHistory)
+			.mockReset()
+			.mockRejectedValueOnce(new Error('down'))
+			.mockResolvedValue({ cards: [], reviews: [], known: [] } as never);
 		const memo: LearnerMemo = {};
 		await expect(loadReadNext(session, ws, memo)).rejects.toThrow('down');
 		await loadReadNext(session, ws, memo);

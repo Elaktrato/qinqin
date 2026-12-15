@@ -41,7 +41,9 @@ describe('tokenRows', () => {
 	it('names a workspace that is gone and an unnamed one', () => {
 		const one = { ...list[0], workspaceId: 99 };
 		expect(tokenRows([one], [], now, 'UTC')[0].workspaceLabel).toBe('Deleted workspace');
-		expect(tokenRows([{ ...list[0], workspaceId: 3 }], [{ id: 3, name: '  ' }], now, 'UTC')[0].workspaceLabel).toBe('Workspace 3');
+		expect(tokenRows([{ ...list[0], workspaceId: 3 }], [{ id: 3, name: '  ' }], now, 'UTC')[0].workspaceLabel).toBe(
+			'Workspace 3'
+		);
 	});
 
 	it('marks expired tokens in words', () => {
@@ -88,7 +90,8 @@ describe('validateTokenForm', () => {
 			expect(r.message.length).toBeGreaterThan(0);
 		}
 	});
-	it('counts characters, not UTF-16 units', () => expect(validateTokenForm({ ...ok, name: '𠀀'.repeat(64) })).toEqual({ ok: true }));
+	it('counts characters, not UTF-16 units', () =>
+		expect(validateTokenForm({ ...ok, name: '𠀀'.repeat(64) })).toEqual({ ok: true }));
 });
 
 describe('choices', () => {
@@ -102,7 +105,9 @@ describe('choices', () => {
 		[14, 365, [7, 14, 30, 90, 365]],
 		[1, 1, [1]],
 		[0, 0, [7, 30, 90, 365]]
-	])('default %d, longest %d -> %j', (def, max, want) => expect(expiryChoices({ defaultDays: def, maxDays: max })).toEqual(want));
+	])('default %d, longest %d -> %j', (def, max, want) =>
+		expect(expiryChoices({ defaultDays: def, maxDays: max })).toEqual(want)
+	);
 });
 
 describe('expiry warning', () => {
@@ -140,7 +145,9 @@ describe('exampleCommand', () => {
 		);
 	});
 	it('drops a trailing slash of the origin', () => {
-		expect(exampleCommand('http://localhost:5173/', 't')).toBe(`curl -sS -H "Authorization: Bearer t" http://localhost:5173/api/workspaces`);
+		expect(exampleCommand('http://localhost:5173/', 't')).toBe(
+			`curl -sS -H "Authorization: Bearer t" http://localhost:5173/api/workspaces`
+		);
 	});
 });
 

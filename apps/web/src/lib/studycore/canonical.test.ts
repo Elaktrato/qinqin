@@ -6,12 +6,7 @@ import { cardKey } from './reviewParse';
 import type { ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from './types';
 import * as build from '#lib/testing/study.ts';
 
-function card(
-	id: string,
-	entryId: number,
-	createdAt: string,
-	extra: Partial<StudyCard> = {}
-): StudyCard {
+function card(id: string, entryId: number, createdAt: string, extra: Partial<StudyCard> = {}): StudyCard {
 	return build.card({ id, entryId, createdAt, ...extra });
 }
 
@@ -124,9 +119,7 @@ describe('canonicalCards', () => {
 
 		const result = canonicalCards([early, late], []);
 
-		expect(result.cards).toEqual([
-			{ ...early, deckIds: ['general', 'deck-a'], written: '猫', sentenceId: 9 }
-		]);
+		expect(result.cards).toEqual([{ ...early, deckIds: ['general', 'deck-a'], written: '猫', sentenceId: 9 }]);
 	});
 
 	it("keeps the survivor's own written snapshot over a duplicate's", () => {

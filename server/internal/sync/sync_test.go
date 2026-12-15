@@ -115,15 +115,6 @@ func appendTo[T any](list *[]T, raw json.RawMessage) error {
 	return nil
 }
 
-func mustPull(t *testing.T, sqlDB *sql.DB, userID int64) delta {
-	t.Helper()
-	d, err := pullDelta(context.Background(), sqlDB, userID, false, nil)
-	if err != nil {
-		t.Fatalf("pull: %v", err)
-	}
-	return d
-}
-
 func TestPushEventsAndLWW(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()

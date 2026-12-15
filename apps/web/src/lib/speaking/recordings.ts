@@ -142,7 +142,9 @@ export function createRecordingStore(deps: { indexedDB: IDBFactory | null; user:
 	const open = (): Promise<IDBDatabase> => (db ??= openDb(factory as IDBFactory));
 
 	async function mine(): Promise<StoredTake[]> {
-		const all = (await request((await open()).transaction(STORE, 'readonly').objectStore(STORE).getAll())) as StoredTake[];
+		const all = (await request(
+			(await open()).transaction(STORE, 'readonly').objectStore(STORE).getAll()
+		)) as StoredTake[];
 		return all.filter((t) => t.user === deps.user);
 	}
 
@@ -177,7 +179,9 @@ export function createRecordingStore(deps: { indexedDB: IDBFactory | null; user:
 		async first(word) {
 			if (!factory) return null;
 			try {
-				const takes = (await mine()).filter((t) => t.workspace === word.workspace && t.entryId === word.entryId).sort(byTime);
+				const takes = (await mine())
+					.filter((t) => t.workspace === word.workspace && t.entryId === word.entryId)
+					.sort(byTime);
 				const t = takes[0];
 				return t ? { blob: new Blob([t.data], { type: t.type }), at: t.at } : null;
 			} catch {

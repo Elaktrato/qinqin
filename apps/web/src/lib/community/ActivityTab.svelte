@@ -46,7 +46,14 @@
 		myGroups()
 			.then((groups) => {
 				const active = groups.filter((g) => g.status === 'active').slice(0, 8);
-				return Promise.all(active.map((g) => groupFeed(g.id).then((items) => ({ groupId: g.id, items }), () => ({ groupId: g.id, items: [] }))));
+				return Promise.all(
+					active.map((g) =>
+						groupFeed(g.id).then(
+							(items) => ({ groupId: g.id, items }),
+							() => ({ groupId: g.id, items: [] })
+						)
+					)
+				);
 			})
 			.then((feeds) => (lately = mergeFeeds(feeds, mine)))
 			.catch(() => (lately = []));
@@ -75,7 +82,12 @@
 	const rows = $derived(
 		[
 			social ? { label: t('challenges.title'), href: '/challenges', icon: 'milestone' } : null,
-			{ label: t('groups.class.mine.title'), href: '/assignments', icon: 'check', value: todo > 0 ? String(todo) : undefined },
+			{
+				label: t('groups.class.mine.title'),
+				href: '/assignments',
+				icon: 'check',
+				value: todo > 0 ? String(todo) : undefined
+			},
 			{ label: t('journalShare.title'), href: '/shared-journal', icon: 'journal' },
 			{ label: t('announcements.title'), href: '/announcements', icon: 'bell' }
 		].filter((r): r is { label: string; href: string; icon: IconName; value?: string } => r !== null)
@@ -89,7 +101,15 @@
 		<Section title={t('community.lately')}>
 			{#each lately as x (`${x.item.userId}:${x.item.id}`)}
 				{@const m = itemMessage(x.item, language)}
-				<FeedRow item={x.item} text={t(m.key, m.args)} {busy} {me} groupId={x.groupId} menu={false} onclap={() => void clap(x)} />
+				<FeedRow
+					item={x.item}
+					text={t(m.key, m.args)}
+					{busy}
+					{me}
+					groupId={x.groupId}
+					menu={false}
+					onclap={() => void clap(x)}
+				/>
 			{/each}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 		</Section>

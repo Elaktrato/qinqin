@@ -1,13 +1,20 @@
 package qinqin.shell;
 
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.WindowManager;
 import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.webkit.WebView;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
@@ -15,15 +22,22 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 
 /**
- * qinqin's own tiny Capacitor plugin ("QinqinShell"): the saved server address, "Change server", and the colour
- * behind the system bars, plus keep-awake and vibration. The other pieces of the shell are their own plugins
+ * qinqin's own tiny Capacitor plugin ("QinqinShell"): the saved server address, "Change server", Android 17's local
+ * network permission for a server on the home network (#459, LocalNetwork), the colour behind the system bars, the
+ * home-screen widget's counts (#468, StudyWidget) and the keyboard for a focused field, plus keep-awake and vibration. The other pieces of the shell are their own plugins
  * (SpeechPlugin, FilesPlugin, SharePlugin, NotificationsPlugin), registered in MainActivity; the rest is stock
  * Capacitor (App, ...).
  */
-@CapacitorPlugin(name = "QinqinShell")
+@CapacitorPlugin(
+    name = "QinqinShell",
+    permissions = {@Permission(strings = {LocalNetwork.PERMISSION}, alias = ShellPlugin.LOCAL_NETWORK)}
+)
 public class ShellPlugin extends Plugin {
+    static final String LOCAL_NETWORK = "localNetwork";
 
     @PluginMethod
     public void getServer(PluginCall call) {
@@ -70,6 +84,61 @@ public class ShellPlugin extends Plugin {
         }
         call.resolve();
         reload();
+    }
+
+    /** `{state}`: "granted" (always, below Android 17), "prompt" or "denied" (LocalNetwork.state). */
+    @PluginMethod
+    public void localNetwork(PluginCall call) {
+        call.resolve(localNetworkAnswer());
+    }
+
+    /**
+     * Shows Android's dialog for the local network permission when it can still be shown; resolves `{state}` after.
+     * Only the first-run screen asks: a server's page has no reason to.
+     */
+    @PluginMethod
+    public void requestLocalNetwork(PluginCall call) {
+        if (!onFirstRunScreen()) {
+            call.reject("only from the first-run screen");
+            return;
+        }
+        if (!LocalNetwork.enforced(Build.VERSION.SDK_INT) || !"prompt".equals(localNetworkState())) {
+            call.resolve(localNetworkAnswer());
+            return;
+        }
+        requestPermissionForAlias(LOCAL_NETWORK, call, "afterLocalNetwork");
+    }
+
+    @PermissionCallback
+    private void afterLocalNetwork(PluginCall call) {
+        LocalNetwork.markAsked(getContext());
+        call.resolve(localNetworkAnswer());
+    }
+
+    /** Opens the app's page in the system settings (Permissions, Nearby devices), from the first-run screen. */
+    @PluginMethod
+    public void openAppSettings(PluginCall call) {
+        if (!onFirstRunScreen()) {
+            call.reject("only from the first-run screen");
+            return;
+        }
+        Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null));
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getActivity().startActivity(i);
+        call.resolve();
+    }
+
+    private String localNetworkState() {
+        Context c = getContext();
+        boolean rationale = LocalNetwork.enforced(Build.VERSION.SDK_INT)
+            && getActivity().shouldShowRequestPermissionRationale(LocalNetwork.PERMISSION);
+        return LocalNetwork.state(Build.VERSION.SDK_INT, LocalNetwork.granted(c), LocalNetwork.asked(c), rationale);
+    }
+
+    private JSObject localNetworkAnswer() {
+        JSObject r = new JSObject();
+        r.put("state", localNetworkState());
+        return r;
     }
 
     /** The system bars: the colour behind them and whether their icons are dark (on a light colour). */
@@ -121,6 +190,91 @@ public class ShellPlugin extends Plugin {
         }
         r.put("vibrated", ok);
         call.resolve(r);
+    }
+
+    /**
+     * `{due, fresh, streak, workspace, takenAt, staleAt}`: the home-screen widget's counts (#468), computed by the web
+     * app (lib/home/phoneWidget.ts); stored on the device and drawn. Refused when a value is out of range
+     * (WidgetCounts.of).
+     */
+    @PluginMethod
+    public void setWidget(PluginCall call) {
+        JSObject d = call.getData();
+        Long due = ReminderSpec.asLong(d.opt("due"));
+        Long fresh = ReminderSpec.asLong(d.opt("fresh"));
+        Long streak = ReminderSpec.asLong(d.opt("streak"));
+        Long takenAt = ReminderSpec.asLong(d.opt("takenAt"));
+        Long staleAt = ReminderSpec.asLong(d.opt("staleAt"));
+        WidgetCounts counts = due == null || fresh == null || streak == null || takenAt == null || staleAt == null
+            ? null
+            : WidgetCounts.of(due, fresh, streak, call.getString("workspace", ""), takenAt, staleAt);
+        if (counts == null) {
+            call.reject("not valid widget counts");
+            return;
+        }
+        WidgetStore.put(getContext(), counts);
+        WidgetRender.refresh(getContext());
+        call.resolve();
+    }
+
+    /** Forgets the widget's counts (signing out): it says "Open to update". */
+    @PluginMethod
+    public void clearWidget(PluginCall call) {
+        WidgetRender.clear(getContext());
+        call.resolve();
+    }
+
+    /**
+     * `{counts, state, placed}`: what the widget draws (counts null when none; state "empty", "stale" or "fresh") and
+     * how many are on the home screen. For the emulator suite (apps/android/e2e), which cannot read a launcher's widget.
+     */
+    @PluginMethod
+    public void widgetState(PluginCall call) {
+        Context c = getContext();
+        WidgetCounts counts = WidgetStore.get(c);
+        JSObject r = new JSObject();
+        if (counts == null) {
+            r.put("counts", org.json.JSONObject.NULL);
+        } else {
+            JSObject o = new JSObject();
+            o.put("due", counts.due);
+            o.put("fresh", counts.fresh);
+            o.put("streak", counts.streak);
+            o.put("workspace", counts.workspace);
+            o.put("takenAt", counts.takenAt);
+            o.put("staleAt", counts.staleAt);
+            r.put("counts", o);
+        }
+        r.put("state", WidgetCounts.state(counts, System.currentTimeMillis()).name().toLowerCase(java.util.Locale.ROOT));
+        r.put("placed", WidgetRender.placed(c));
+        call.resolve(r);
+    }
+
+    /** Asks the launcher to place the widget (Android's own dialog); resolves `{asked}` (false: the launcher cannot). */
+    @PluginMethod
+    public void pinWidget(PluginCall call) {
+        AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+        boolean can = m != null && m.isRequestPinAppWidgetSupported();
+        if (can) m.requestPinAppWidget(new ComponentName(getContext(), StudyWidget.class), null, null);
+        JSObject r = new JSObject();
+        r.put("asked", can);
+        call.resolve(r);
+    }
+
+    /**
+     * Raises the keyboard for the page's focused field: the widget's Look up and Add a word open Search with it up
+     * (lib/search/start). A page can focus a field but cannot raise Android's keyboard without a tap.
+     */
+    @PluginMethod
+    public void showKeyboard(PluginCall call) {
+        final Activity activity = getActivity();
+        activity.runOnUiThread(() -> {
+            WebView web = getBridge().getWebView();
+            web.requestFocus();
+            InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) imm.showSoftInput(web, 0);
+            call.resolve();
+        });
     }
 
     /** The one colour form the web app sends (bars.ts): `#rrggbb`. Named colours and `#aarrggbb` are refused. */

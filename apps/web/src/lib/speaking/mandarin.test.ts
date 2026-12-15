@@ -78,7 +78,7 @@ describe('classifyTone', () => {
 		expect(classifyTone(st(SHAPES[4], 5)).sure).toBe(false);
 	});
 
-	it('tells high from low within the take\'s range when it is known', () => {
+	it("tells high from low within the take's range when it is known", () => {
 		expect(classifyTone(st([-3, -3]), { range: [-4, 4] }).low).toBe(true);
 		expect(classifyTone(st(SHAPES[1]), { range: [-4, 4] }).low).toBe(false);
 		expect(classifyTone(st([-3, -3])).low).toBeNull();
@@ -140,7 +140,17 @@ describe('judgeTones (stage 2)', () => {
 		const low = (shape: readonly number[]) =>
 			tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => path([...shape], 0.3)(t) * (110 / BASE) });
 		const gap = silence(RATE, 0.07);
-		const x = concat(silence(RATE, 0.1), low(SHAPES[1]), gap, low(SHAPES[2]), gap, low(SHAPES[3]), gap, low(SHAPES[4]), silence(RATE, 0.1));
+		const x = concat(
+			silence(RATE, 0.1),
+			low(SHAPES[1]),
+			gap,
+			low(SHAPES[2]),
+			gap,
+			low(SHAPES[3]),
+			gap,
+			low(SHAPES[4]),
+			silence(RATE, 0.1)
+		);
 		const noisy = mix(x, noise(RATE, x.length / RATE, 0.02, 11));
 		const f = judgeTones(toContour(trackPitch(noisy, RATE)), expectedTones('mā má mǎ mà'));
 		expect(f.syllables.map((s) => s.heard)).toEqual([1, 2, 3, 4]);

@@ -74,12 +74,7 @@ export function replay<T>(
 	const one = N.c(1);
 	const first = steps[0];
 	let s = N.max(w[first.g - 1], N.c(0.1));
-	let d = clamp(
-		N,
-		N.add(N.sub(w[4], N.exp(N.mul(N.c(first.g - 1), w[5]))), one),
-		1,
-		10
-	);
+	let d = clamp(N, N.add(N.sub(w[4], N.exp(N.mul(N.c(first.g - 1), w[5]))), one), 1, 10);
 	// D0(4) inside the mean reversion is not clamped (ts-fsrs does not either).
 	const d04 = N.add(N.sub(w[4], N.exp(N.mul(N.c(3), w[5]))), one);
 
@@ -97,10 +92,7 @@ export function replay<T>(
 			const fail = clamp(
 				N,
 				N.mul(
-					N.mul(
-						N.mul(w[11], N.pow(d, N.sub(N.c(0), w[12]))),
-						N.sub(N.pow(N.add(s, one), w[13]), one)
-					),
+					N.mul(N.mul(w[11], N.pow(d, N.sub(N.c(0), w[12]))), N.sub(N.pow(N.add(s, one), w[13]), one)),
 					N.exp(N.mul(N.sub(one, r), w[14]))
 				),
 				S_MIN,
@@ -120,12 +112,7 @@ export function replay<T>(
 
 		const delta = N.mul(N.sub(N.c(0), w[6]), N.c(g - 3));
 		const damped = N.add(d, N.div(N.mul(delta, N.sub(N.c(10), d)), N.c(9)));
-		d = clamp(
-			N,
-			N.add(N.mul(w[7], d04), N.mul(N.sub(one, w[7]), damped)),
-			1,
-			10
-		);
+		d = clamp(N, N.add(N.mul(w[7], d04), N.mul(N.sub(one, w[7]), damped)), 1, 10);
 		s = next;
 	}
 	return { s, d };

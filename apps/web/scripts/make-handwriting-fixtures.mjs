@@ -26,10 +26,49 @@ for (const ch of ['一', '十', '口', '好', '永']) {
 }
 for (const [name, medians] of [
 	['a stroke of one point is six copies of it', [[[512, 388]]]],
-	['a stroke of zero length (the same point twice) is six copies of it', [[[100, 800], [100, 800]]]],
-	['points outside the box are clamped after resampling', [[[-200, 1000], [1300, -300]]]],
-	['a straight stroke: evenly spaced along its length', [[[0, 900], [1024, 900]], [[512, 900], [512, 600], [512, -124]]]],
-	['uneven segments: arc length, not vertex count', [[[0, 0], [10, 0], [20, 0], [1000, 0]]]]
+	[
+		'a stroke of zero length (the same point twice) is six copies of it',
+		[
+			[
+				[100, 800],
+				[100, 800]
+			]
+		]
+	],
+	[
+		'points outside the box are clamped after resampling',
+		[
+			[
+				[-200, 1000],
+				[1300, -300]
+			]
+		]
+	],
+	[
+		'a straight stroke: evenly spaced along its length',
+		[
+			[
+				[0, 900],
+				[1024, 900]
+			],
+			[
+				[512, 900],
+				[512, 600],
+				[512, -124]
+			]
+		]
+	],
+	[
+		'uneven segments: arc length, not vertex count',
+		[
+			[
+				[0, 0],
+				[10, 0],
+				[20, 0],
+				[1000, 0]
+			]
+		]
+	]
 ]) {
 	shapeCases.push({ name, char: '', medians, shape: encodeShape(medians) });
 }
@@ -45,18 +84,38 @@ writeFileSync(
 
 // Two packs registered in this order: a shared Chinese-and-Japanese one and one made for Japanese alone. Synthetic
 // medians, so the chosen pack shows in the shape.
-const line = (x0, y0, x1, y1) => [[[x0, y0], [x1, y1]]];
+const line = (x0, y0, x1, y1) => [
+	[
+		[x0, y0],
+		[x1, y1]
+	]
+];
 const routePacks = [
-	{ id: 'shared-strokes', languages: ['zh', 'ja'], chars: { 一: line(100, 400, 900, 400), 人: [...line(500, 800, 150, 50), ...line(500, 500, 900, 50)], 口: line(200, 700, 200, 100) } },
+	{
+		id: 'shared-strokes',
+		languages: ['zh', 'ja'],
+		chars: {
+			一: line(100, 400, 900, 400),
+			人: [...line(500, 800, 150, 50), ...line(500, 500, 900, 50)],
+			口: line(200, 700, 200, 100)
+		}
+	},
 	{ id: 'ja-strokes', languages: ['ja'], chars: { 一: line(80, 420, 940, 380), あ: line(300, 700, 700, 700) } }
 ];
 const bodyFor = (language) => {
 	const listing = routePacks.filter((p) => p.languages.includes(language));
 	// The pack made for the language: fewest languages first, then registration order (strokes/README.md).
-	const order = listing.map((p, i) => ({ p, i })).sort((a, b) => a.p.languages.length - b.p.languages.length || a.i - b.i);
+	const order = listing
+		.map((p, i) => ({ p, i }))
+		.sort((a, b) => a.p.languages.length - b.p.languages.length || a.i - b.i);
 	const chars = {};
-	for (const { p } of order) for (const [ch, m] of Object.entries(p.chars)) if (!(ch in chars)) chars[ch] = encodeShape(m);
-	const sorted = Object.fromEntries(Object.keys(chars).sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).map((k) => [k, chars[k]]));
+	for (const { p } of order)
+		for (const [ch, m] of Object.entries(p.chars)) if (!(ch in chars)) chars[ch] = encodeShape(m);
+	const sorted = Object.fromEntries(
+		Object.keys(chars)
+			.sort((a, b) => a.codePointAt(0) - b.codePointAt(0))
+			.map((k) => [k, chars[k]])
+	);
 	return { language, format: 1, points: POINTS, count: Object.keys(sorted).length, chars: sorted };
 };
 const routeDoc =
@@ -107,22 +166,50 @@ for (const ch of ['十', '土', '士', '日', '目', '人', '入', '八', '未',
 }
 for (const ch of ['王', '田', '天', '永']) {
 	const m = unitMedians(data(ch));
-	add(`${ch}: clean, every stroke drawn backwards`, placed(m).map((s) => s.slice().reverse()), { first: ch });
+	add(
+		`${ch}: clean, every stroke drawn backwards`,
+		placed(m).map((s) => s.slice().reverse()),
+		{ first: ch }
+	);
 }
 let seed = 70;
-for (const ch of ['二', '干', '千', '玉', '白', '由', '申', '大', '犬', '夫', '本', '术', '巳', '中', '子', '力', '你', '我']) {
+for (const ch of [
+	'二',
+	'干',
+	'千',
+	'玉',
+	'白',
+	'由',
+	'申',
+	'大',
+	'犬',
+	'夫',
+	'本',
+	'术',
+	'巳',
+	'中',
+	'子',
+	'力',
+	'你',
+	'我'
+]) {
 	const m = unitMedians(data(ch));
 	add(`${ch}: a hand, order shuffled (seed ${seed})`, handChar(m, mulberry32(seed)), { within: 3, char: ch });
 	seed++;
 }
 for (const ch of ['口', '目', '好', '你']) {
 	const m = unitMedians(data(ch));
-	add(`${ch}: two strokes joined (seed ${seed})`, handChar(m, mulberry32(seed), { join: true, reverse: 0 }), { within: 5, char: ch });
+	add(`${ch}: two strokes joined (seed ${seed})`, handChar(m, mulberry32(seed), { join: true, reverse: 0 }), {
+		within: 5,
+		char: ch
+	});
 	seed++;
 }
 {
 	const m = unitMedians(data('看'));
-	add('看: the first three strokes only: no candidate below 1 or above 6 strokes', placed(m).slice(0, 3), { strokes: [1, 6] });
+	add('看: the first three strokes only: no candidate below 1 or above 6 strokes', placed(m).slice(0, 3), {
+		strokes: [1, 6]
+	});
 	add('看: one stroke: candidates of 1 to 4 strokes', placed(m).slice(0, 1), { strokes: [1, 4] });
 	add('a single tap is a dot stroke: candidates of 1 to 4 strokes', [[{ x: 0.5, y: 0.5 }]], { strokes: [1, 4] });
 }
@@ -134,4 +221,6 @@ writeFileSync(
 	join(out, 'match.json'),
 	`{"rule":"handwriting/match","doc":${JSON.stringify(matchDoc)},\n"params":${JSON.stringify(PARAMS)},\n"scale":${SCALE},\n"candidates":${JSON.stringify(candidates)},\n"cases":[\n${cases.map((c) => JSON.stringify(c)).join(',\n')}\n]}\n`
 );
-console.log(`shapes.json: ${shapeCases.length} cases; match.json: ${Object.keys(candidates).length} candidates, ${cases.length} cases`);
+console.log(
+	`shapes.json: ${shapeCases.length} cases; match.json: ${Object.keys(candidates).length} candidates, ${cases.length} cases`
+);

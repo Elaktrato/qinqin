@@ -30,7 +30,11 @@ const THEMES = [
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 try {
-	const ctx = await browser.newContext({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 1, reducedMotion: motion });
+	const ctx = await browser.newContext({
+		viewport: { width: 900, height: 900 },
+		deviceScaleFactor: 1,
+		reducedMotion: motion
+	});
 	const tab = await ctx.newPage();
 	await tab.goto(pathToFileURL(resolve(page)).href);
 	await tab.evaluate(() => document.fonts.ready);

@@ -22,7 +22,7 @@ import PlayButton from '#lib/components/PlayButton.svelte';
 
 afterEach(() => resetCatalogue());
 
-type Sample = { name: string; component: Component<any>; props: Record<string, unknown>; allow?: string[] };
+type Sample = { name: string; component: Component<never>; props: Record<string, unknown>; allow?: string[] };
 const SAMPLES: Sample[] = [
 	// shell (Task 9): jsdom is not a secure context, so the HTTPS note shows
 	{ name: 'AppSection', component: AppSection, props: {} },

@@ -3,7 +3,13 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { api, apiErrorBody } from '#lib/api/client.ts';
-	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import {
+		DEFAULT_POLICY,
+		confirmProblem,
+		loadPasswordPolicy,
+		passwordProblem,
+		type PasswordPolicy
+	} from '#lib/account/passwordRules.ts';
 	import PasswordRules from '#lib/account/PasswordRules.svelte';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -33,7 +39,8 @@
 		if (busy) return;
 		error = '';
 		const problem =
-			passwordProblem(app.auth.user?.username ?? '', next, policy) ?? confirmProblem(next, confirm) ??
+			passwordProblem(app.auth.user?.username ?? '', next, policy) ??
+			confirmProblem(next, confirm) ??
 			(confirm === '' ? t('auth.forced.repeatMissing') : null);
 		if (problem) {
 			error = problem;
@@ -80,7 +87,13 @@
 <AuthScreen bind:this={screenRef} title={t('auth.forced.passwordTitle')} sub={t('auth.forced.passwordIntro')} logo>
 	<form onsubmit={submit}>
 		{#if needCurrent}
-			<PasswordField label={t('auth.forced.current')} name="current" autocomplete="current-password" bind:value={current} required />
+			<PasswordField
+				label={t('auth.forced.current')}
+				name="current"
+				autocomplete="current-password"
+				bind:value={current}
+				required
+			/>
 		{/if}
 
 		<div class="password">
@@ -92,21 +105,34 @@
 				bind:value={next}
 				required
 			/>
-			<PasswordRules id="forced-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
+			<PasswordRules
+				id="forced-password-rules"
+				password={next}
+				username={app.auth.user?.username ?? ''}
+				{policy}
+			/>
 		</div>
 
-		<PasswordField label={t('auth.reset.repeat')} name="confirm" autocomplete="new-password" bind:value={confirm} required />
+		<PasswordField
+			label={t('auth.reset.repeat')}
+			name="confirm"
+			autocomplete="new-password"
+			bind:value={confirm}
+			required
+		/>
 
 		{#if error}
 			<p class="error" role="alert">{error}</p>
 		{/if}
 
-		<Button type="submit" variant="primary" wide busy={busy}
-			>{busy ? t('auth.forced.changing') : t('auth.forced.submit')}</Button
-		>
+		<Button type="submit" variant="primary" wide {busy}>
+			{busy ? t('auth.forced.changing') : t('auth.forced.submit')}
+		</Button>
 	</form>
 	<div class="out">
-		<Button variant="plain" tone="muted" onclick={() => app.auth.logout()}>{t('auth.forced.signOutInstead')}</Button>
+		<Button variant="plain" tone="muted" onclick={() => app.auth.logout()}>
+			{t('auth.forced.signOutInstead')}
+		</Button>
 	</div>
 </AuthScreen>
 

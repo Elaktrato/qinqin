@@ -95,9 +95,7 @@ const NO_CANDIDATES: LevelCandidates = { due: [], fresher: [] };
 
 /** The id of an item whose card does not exist yet. */
 export function virtualLevelId(kind: StudyCardKind, entryId: number): string {
-	return kind === 'vocab'
-		? `${VIRTUAL_CARD_PREFIX}${entryId}`
-		: `${VIRTUAL_CARD_PREFIX}${kind}:${entryId}`;
+	return kind === 'vocab' ? `${VIRTUAL_CARD_PREFIX}${entryId}` : `${VIRTUAL_CARD_PREFIX}${kind}:${entryId}`;
 }
 
 function instant(ts: string): number {
@@ -196,7 +194,10 @@ function ordered(options: BuildLevelQueueOptions, items: LevelQueueItem[]): Leve
  * (sessionQueue.ts): existing cards count against their own decks, virtual
  * items against `general`.
  */
-function levelEntries(options: BuildLevelQueueOptions, { due, fresher }: LevelCandidates): QueueEntry<LevelQueueItem>[] {
+function levelEntries(
+	options: BuildLevelQueueOptions,
+	{ due, fresher }: LevelCandidates
+): QueueEntry<LevelQueueItem>[] {
 	const { cards, reviews, ctx, now } = options;
 	const counts = dayCountsCached(cards, reviews, ctx, now);
 	const decksOf = new Map(cards.map((card) => [card.id, card.deckIds]));
@@ -323,9 +324,7 @@ export interface LevelPlanCounts {
  * review caps (the daily limits apply, or none with Study all): one plan with
  * no cap, split into due and new items.
  */
-export function levelPlanCounts(
-	options: Omit<BuildLevelQueueOptions, 'newLimit' | 'reviewLimit'>
-): LevelPlanCounts {
+export function levelPlanCounts(options: Omit<BuildLevelQueueOptions, 'newLimit' | 'reviewLimit'>): LevelPlanCounts {
 	const full = { ...options, newLimit: NO_LIMIT, reviewLimit: NO_LIMIT };
 	const candidates = levelCandidates(full);
 	const due = new Set(candidates.due.map((item) => item.cardId));
@@ -341,21 +340,15 @@ export function levelPlanCounts(
 
 /** Whether a unit studies at least one of the selected kinds. */
 export function levelUsable(unit: LevelUnit, kinds: readonly StudyCardKind[]): boolean {
-	return unit === 'character'
-		? kinds.some((kind) => CHARACTER_KINDS.includes(kind))
-		: kinds.includes('vocab');
+	return unit === 'character' ? kinds.some((kind) => CHARACTER_KINDS.includes(kind)) : kinds.includes('vocab');
 }
 
 /** Warnings for selected kinds a level session of this unit does not study. */
 export function levelTypeWarnings(unit: LevelUnit, kinds: readonly StudyCardKind[]): string[] {
 	if (unit === 'character') {
-		return kinds.some((kind) => !CHARACTER_KINDS.includes(kind))
-			? [t('study.level.characterTypes')]
-			: [];
+		return kinds.some((kind) => !CHARACTER_KINDS.includes(kind)) ? [t('study.level.characterTypes')] : [];
 	}
-	return kinds.some((kind) => kind !== 'vocab')
-		? [t('study.level.vocabOnly')]
-		: [];
+	return kinds.some((kind) => kind !== 'vocab') ? [t('study.level.vocabOnly')] : [];
 }
 
 /** How many entries of a level the unit studies (words, or characters). */

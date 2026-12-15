@@ -14,9 +14,17 @@
 	const preview = resource<SharedPreview>(() => getSharedDeck(id), { key: () => id });
 </script>
 
-<PageHead title={t('flashcards.title.sharedDeck')} back={flashcardsHref({ view: 'shared' })} backLabel={t('flashcards.title.shared')} />
+<PageHead
+	title={t('flashcards.title.sharedDeck')}
+	back={flashcardsHref({ view: 'shared' })}
+	backLabel={t('flashcards.title.shared')}
+/>
 <LoadState resource={preview} shape="text" count={4} errorText={loadErrorText}>
 	{#snippet children(deck)}
-		<SharedDeckPreview preview={deck} source={{ kind: 'server', id }} onremoved={() => void goto(flashcardsHref({ view: 'shared' }))} />
+		<SharedDeckPreview
+			preview={deck}
+			source={{ kind: 'server', id }}
+			onremoved={() => void goto(flashcardsHref({ view: 'shared' }))}
+		/>
 	{/snippet}
 </LoadState>

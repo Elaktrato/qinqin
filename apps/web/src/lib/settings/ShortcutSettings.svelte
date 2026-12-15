@@ -67,9 +67,14 @@
 				listening = null;
 				status = t('settings.keyboard.saved', { action: def.label(), key: keysText(store.keysOf(def.id)) });
 			} else if (result.reason === 'clash') {
-				error = t('settings.keyboard.clash', { key: keyLabel(key).text, other: shortcutDef(result.other ?? '')?.label() ?? '' });
+				error = t('settings.keyboard.clash', {
+					key: keyLabel(key).text,
+					other: shortcutDef(result.other ?? '')?.label() ?? ''
+				});
 			} else if (result.reason === 'reserved') {
-				error = t('settings.keyboard.reserved', { key: key === RESERVED_PRESS ? pressLabel(event) : keyLabel(key).text });
+				error = t('settings.keyboard.reserved', {
+					key: key === RESERVED_PRESS ? pressLabel(event) : keyLabel(key).text
+				});
 			} else {
 				error = t('settings.keyboard.saveFailed');
 			}
@@ -88,7 +93,9 @@
 		listening = null;
 		try {
 			await store.reset(def?.id ?? null);
-			status = def ? t('settings.keyboard.resetDone', { action: def.label() }) : t('settings.keyboard.resetAllDone');
+			status = def
+				? t('settings.keyboard.resetDone', { action: def.label() })
+				: t('settings.keyboard.resetAllDone');
 		} catch {
 			error = t('settings.keyboard.saveFailed');
 		} finally {
@@ -104,55 +111,72 @@
 	{#if touchOnly && !store.keyboardSeen}<p class="note">{t('settings.keyboard.needsKeyboard')}</p>{/if}
 	{#each sections as section (section.scope.id)}
 		<div class="scope" data-scope={section.scope.id}>
-		<Section title={section.scope.label()} level={3} headingId="{uid}-{section.scope.id}">
-			<ul>
-				{#each section.items as item (item.id)}
-					{@const fieldKey = item.hold ? null : fieldKeyLabel(item, store.keysOf(item.id))}
-					<li data-shortcut={item.id}>
-						<div class="what">
-							<span class="label">{item.label()}</span>
-							<ShortcutKeys def={item} keys={store.keysOf(item.id)} field={false} />
-							{#if fieldKey}<span class="field">{t('app.shortcuts.inField', { key: fieldKey.text })}</span>{/if}
-							{#if !item.fixed && isChanged(item)}<span class="default">{t('settings.keyboard.default', { keys: keysText(item.keys) })}</span>{/if}
-						</div>
-						<div class="actions">
-							{#if item.fixed}
-								<span class="note">{t('settings.keyboard.fixed')}</span>
-							{:else}
-								<Button
-									variant={listening === item.id ? 'filled' : 'plain'}
-									aria-label={listening === item.id
-										? t('settings.keyboard.listeningLabel', { action: item.label() })
-										: t('settings.keyboard.changeLabel', { action: item.label() })}
-									aria-pressed={listening === item.id ? 'true' : 'false'}
-									data-testid="shortcut-change"
-									onclick={(e: MouseEvent) => start(item, e)}
-									onkeydown={(e: KeyboardEvent) => void capture(item, e)}
-									onblur={() => {
-										if (listening === item.id && !busy) listening = null;
-									}}
-									>{listening === item.id ? t('settings.keyboard.listening') : t('settings.keyboard.change')}</Button
-								>
-								{#if Object.hasOwn(changed, item.id)}
+			<Section title={section.scope.label()} level={3} headingId="{uid}-{section.scope.id}">
+				<ul>
+					{#each section.items as item (item.id)}
+						{@const fieldKey = item.hold ? null : fieldKeyLabel(item, store.keysOf(item.id))}
+						<li data-shortcut={item.id}>
+							<div class="what">
+								<span class="label">{item.label()}</span>
+								<ShortcutKeys def={item} keys={store.keysOf(item.id)} field={false} />
+								{#if fieldKey}<span class="field">
+										{t('app.shortcuts.inField', { key: fieldKey.text })}
+									</span>{/if}
+								{#if !item.fixed && isChanged(item)}<span class="default">
+										{t('settings.keyboard.default', { keys: keysText(item.keys) })}
+									</span>{/if}
+							</div>
+							<div class="actions">
+								{#if item.fixed}
+									<span class="note">{t('settings.keyboard.fixed')}</span>
+								{:else}
 									<Button
-										variant="plain"
-										aria-label={t('settings.keyboard.resetLabel', { action: item.label() })}
-										data-testid="shortcut-reset"
-										onclick={() => void reset(item)}>{t('settings.keyboard.reset')}</Button
+										variant={listening === item.id ? 'filled' : 'plain'}
+										aria-label={listening === item.id
+											? t('settings.keyboard.listeningLabel', { action: item.label() })
+											: t('settings.keyboard.changeLabel', { action: item.label() })}
+										aria-pressed={listening === item.id ? 'true' : 'false'}
+										data-testid="shortcut-change"
+										onclick={(e: MouseEvent) => start(item, e)}
+										onkeydown={(e: KeyboardEvent) => void capture(item, e)}
+										onblur={() => {
+											if (listening === item.id && !busy) listening = null;
+										}}
 									>
+										{listening === item.id
+											? t('settings.keyboard.listening')
+											: t('settings.keyboard.change')}
+									</Button>
+									{#if Object.hasOwn(changed, item.id)}
+										<Button
+											variant="plain"
+											aria-label={t('settings.keyboard.resetLabel', { action: item.label() })}
+											data-testid="shortcut-reset"
+											onclick={() => void reset(item)}
+										>
+											{t('settings.keyboard.reset')}
+										</Button>
+									{/if}
 								{/if}
-							{/if}
-						</div>
-					</li>
-				{/each}
-			</ul>
-		</Section>
+							</div>
+						</li>
+					{/each}
+				</ul>
+			</Section>
 		</div>
 	{/each}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="status" role="status">{status}</p>
 	<div>
-		<Button variant="plain" tone="muted" disabled={!anyChanged || busy} onclick={() => void reset(null)} data-testid="shortcut-reset-all">{t('settings.keyboard.resetAll')}</Button>
+		<Button
+			variant="plain"
+			tone="muted"
+			disabled={!anyChanged || busy}
+			onclick={() => void reset(null)}
+			data-testid="shortcut-reset-all"
+		>
+			{t('settings.keyboard.resetAll')}
+		</Button>
 	</div>
 </Section>
 

@@ -94,7 +94,7 @@ func (s *dictAPI) handleListComponents(w http.ResponseWriter, r *http.Request) {
 	}
 	p, err := s.comps.get(r.Context(), s.db, language)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	servePayload(w, r, p)
@@ -105,7 +105,7 @@ func (s *dictAPI) handleListComponents(w http.ResponseWriter, r *http.Request) {
 func (s *dictAPI) handleListComponentPacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := components.List(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list := make([]componentPackBody, 0, len(packs))

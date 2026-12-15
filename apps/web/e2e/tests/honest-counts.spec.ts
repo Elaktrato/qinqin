@@ -36,7 +36,11 @@ async function noHorizontalScroll(page: Page): Promise<void> {
 }
 
 test('Word Salad is hidden with the reason while no word has a sentence', async ({ page, learner }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 })));
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 }))
+	);
 	const sheet = await openModal(page);
 	await expect(sheet).toContainText('Word Salad: no example sentences for these words yet.');
 	await expect(sheet.getByRole('switch', { name: /^Word Salad/ })).toHaveCount(0);
@@ -44,8 +48,15 @@ test('Word Salad is hidden with the reason while no word has a sentence', async 
 	await noHorizontalScroll(page);
 });
 
-test('half the words have a sentence: the modal count is the session length, and the counter holds', async ({ page, learner }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 })));
+test('half the words have a sentence: the modal count is the session length, and the counter holds', async ({
+	page,
+	learner
+}) => {
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 }))
+	);
 	await addSentence(learner, '学校', '学校に行く。');
 	await addSentence(learner, '水', '水を飲む。');
 	const sheet = await openModal(page);

@@ -23,12 +23,14 @@ describe('what a lesson holds, for its start page (#360, LessonStart)', () => {
 	});
 
 	it('a script lesson meets characters and the writing system; a grammar lesson explains, then practises in its step', () => {
-		expect(lessonParts([{ kind: 'character', char: '你' }, { kind: 'scripts', scripts: ['pinyin'] }, q('1')]).map((p) => p.part)).toEqual([
-			'characters',
-			'scripts',
-			'practise'
+		expect(
+			lessonParts([{ kind: 'character', char: '你' }, { kind: 'scripts', scripts: ['pinyin'] }, q('1')]).map(
+				(p) => p.part
+			)
+		).toEqual(['characters', 'scripts', 'practise']);
+		expect(lessonParts([{ kind: 'grammar', point: 'p:l', available: true }])).toEqual([
+			{ part: 'grammar', count: 1 }
 		]);
-		expect(lessonParts([{ kind: 'grammar', point: 'p:l', available: true }])).toEqual([{ part: 'grammar', count: 1 }]);
 		expect(lessonParts([])).toEqual([]);
 	});
 

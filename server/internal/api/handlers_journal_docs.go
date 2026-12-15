@@ -25,7 +25,7 @@ func (s *server) requiredWorkspace(w http.ResponseWriter, r *http.Request, userI
 	}
 	ok, err := workspaces.Owned(r.Context(), s.db, userID, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return 0, false
 	}
 	if !ok {
@@ -51,7 +51,7 @@ func answerJournalStoreError(w http.ResponseWriter, r *http.Request, err error) 
 	case errors.As(err, &inv):
 		writeError(w, http.StatusBadRequest, "bad_request", inv.Msg)
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -63,7 +63,7 @@ func (s *studyAPI) handleListJournalEntries(w http.ResponseWriter, r *http.Reque
 	}
 	list, err := journal.ListEntries(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -137,7 +137,7 @@ func (s *studyAPI) handleGetJournalReview(w http.ResponseWriter, r *http.Request
 	}
 	rev, err := journal.GetReview(r.Context(), s.db, userID, ws, r.PathValue("id"))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"review": rev})
@@ -152,7 +152,7 @@ func (s *studyAPI) handleGetJournalSuggestions(w http.ResponseWriter, r *http.Re
 	}
 	doc, err := journal.GetSuggestions(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"suggestions": doc})
@@ -166,7 +166,7 @@ func (s *studyAPI) handleGetJournalSettings(w http.ResponseWriter, r *http.Reque
 	}
 	st, err := journal.GetSettings(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, st)

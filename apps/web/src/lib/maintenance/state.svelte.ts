@@ -9,6 +9,8 @@
 
 import type { Api, EventSource, Timers, VisibilitySource } from '../context/deps';
 import { formatDateTime } from '../i18n/format';
+import { t } from '../i18n/index';
+import enApp from '../i18n/messages/en/app.json';
 
 export interface MaintenanceStatus {
 	active: boolean;
@@ -36,6 +38,21 @@ export function maintenanceEndText(until: string | null): string | null {
 	const at = new Date(until);
 	if (Number.isNaN(at.getTime())) return null;
 	return formatDateTime(at, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+// The messages an update writes (#380, server/internal/update/maintenance.go
+// StartMessage and HeldMessage; docs/contracts/updates/README.md): fixed
+// English the server stores, the same as the English catalogue's (a test
+// compares them), shown in the interface's language instead.
+const UPDATING = /^Updating to version (\S+)\. Changes are paused for a few minutes\.$/;
+const UPDATE_HELD = enApp['app.maintenance.updateHeld'];
+
+/** maintenanceMessageText: the message to show; an update's own in the interface's language. */
+export function maintenanceMessageText(message: string): string {
+	const m = UPDATING.exec(message);
+	if (m) return t('app.maintenance.updating', { version: m[1] });
+	if (message === UPDATE_HELD) return t('app.maintenance.updateHeld');
+	return message;
 }
 
 export interface MaintenanceDeps {

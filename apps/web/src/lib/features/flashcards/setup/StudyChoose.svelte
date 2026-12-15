@@ -29,7 +29,9 @@
 
 	const allDecks = $derived([
 		{ id: GENERAL_DECK_ID, name: t('flashcards.deck.general'), createdAt: '' },
-		...[...data.decks].filter((d) => d.id !== GENERAL_DECK_ID).sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
+		...[...data.decks]
+			.filter((d) => d.id !== GENERAL_DECK_ID)
+			.sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
 	]);
 	const due = $derived(
 		setup === null || !planner.ready
@@ -49,7 +51,16 @@
 						ctx: data.ctx,
 						language: planner.language,
 						skip: session.eligibility.skip(),
-						level: { scheme: null, levelName: null, schemesLoaded: false, schemeError: '', schemeCount: 0, entries: [], loading: false, error: '' }
+						level: {
+							scheme: null,
+							levelName: null,
+							schemesLoaded: false,
+							schemeError: '',
+							schemeCount: 0,
+							entries: [],
+							loading: false,
+							error: ''
+						}
 					},
 					allDecks.map((d) => d.id),
 					new Date()
@@ -58,12 +69,19 @@
 	const deckOptions = $derived(
 		allDecks.map((deck) => {
 			const n = (due as Record<string, number>)[deck.id];
-			const label = n === undefined ? deck.name : n > 0 ? t('study.choose.deckDue', { deck: deck.name, count: n }) : t('study.choose.deckNothing', { deck: deck.name });
+			const label =
+				n === undefined
+					? deck.name
+					: n > 0
+						? t('study.choose.deckDue', { deck: deck.name, count: n })
+						: t('study.choose.deckNothing', { deck: deck.name });
 			// The last ticked deck cannot be unticked: a session needs one.
 			return { value: deck.id, label, disabled: planner.deckIds.length === 1 && planner.deckIds[0] === deck.id };
 		})
 	);
-	const schemeLevels = $derived.by((): Level[] => (planner.scheme === null ? [] : [...planner.scheme.levels].sort((a, b) => a.ord - b.ord)));
+	const schemeLevels = $derived.by((): Level[] =>
+		planner.scheme === null ? [] : [...planner.scheme.levels].sort((a, b) => a.ord - b.ord)
+	);
 
 	function save(change: SetupPatch): void {
 		const ws = planner.workspaceId;
@@ -88,7 +106,12 @@
 
 	function selectDecks(values: string[]): void {
 		if (values.length === 0) return;
-		save({ decks: values.length === allDecks.length ? 'all' : allDecks.map((d) => d.id).filter((id) => values.includes(id)) });
+		save({
+			decks:
+				values.length === allDecks.length
+					? 'all'
+					: allDecks.map((d) => d.id).filter((id) => values.includes(id))
+		});
 	}
 
 	function selectScheme(id: string): void {
@@ -113,7 +136,13 @@
 			{#if !planner.ready}
 				<p class="line muted" role="status">{t('study.modal.loading')}</p>
 			{:else}
-				<CheckGrid label={t('study.decks.title')} columns={1} values={[...planner.deckIds]} options={deckOptions} onchange={selectDecks} />
+				<CheckGrid
+					label={t('study.decks.title')}
+					columns={1}
+					values={[...planner.deckIds]}
+					options={deckOptions}
+					onchange={selectDecks}
+				/>
 			{/if}
 		{:else if data.schemeError}
 			<p class="line error" role="alert">{data.schemeError}</p>

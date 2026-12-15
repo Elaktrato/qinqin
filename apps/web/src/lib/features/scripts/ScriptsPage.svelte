@@ -13,7 +13,15 @@
 	import { scriptPayload } from './events';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';
-	import { clearDropped, flushPending, mergeLog, readDropped, readPending, withoutSent, writePending } from './pending';
+	import {
+		clearDropped,
+		flushPending,
+		mergeLog,
+		readDropped,
+		readPending,
+		withoutSent,
+		writePending
+	} from './pending';
 	import { applyAnswer, deriveProgress, type ItemState } from './progress';
 	import { parseScriptsRoute, scriptsHref } from './route';
 	import ScriptsOverview from './ScriptsOverview.svelte';
@@ -26,7 +34,12 @@
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 	const systems = $derived(workspace === null ? [] : systemsFor(writingSystemsOf(workspace.language)));
-	const route = $derived(parseScriptsRoute(rest, systems.map((s) => s.id)));
+	const route = $derived(
+		parseScriptsRoute(
+			rest,
+			systems.map((s) => s.id)
+		)
+	);
 	const system = $derived(systems.find((s) => s.id === route.system));
 	const deviceVoice = $derived(readAudioSettings(workspace?.settings).deviceVoice);
 
@@ -62,7 +75,12 @@
 			try {
 				const log = await session.events.load(id, { force: true });
 				if (mine !== seq) return;
-				progress = deriveProgress(mergeLog(log.filter((e) => e.workspaceId === id), readPending(storage(), id)));
+				progress = deriveProgress(
+					mergeLog(
+						log.filter((e) => e.workspaceId === id),
+						readPending(storage(), id)
+					)
+				);
 				status = 'ready';
 			} catch {
 				if (mine === seq) {
@@ -99,9 +117,17 @@
 	const title = $derived(system === undefined ? '' : systemLabel(system.id));
 	// The head: Scripts on the chart; the system in a round (its modes are the tabs under it); the builder's own title.
 	const headTitle = $derived(
-		route.view === 'build' ? t('scripts.build.title') : route.view === 'practice' && system !== undefined ? systemLabel(system.id) : t('scripts.title')
+		route.view === 'build'
+			? t('scripts.build.title')
+			: route.view === 'practice' && system !== undefined
+				? systemLabel(system.id)
+				: t('scripts.title')
 	);
-	const headBack = $derived(route.view !== 'overview' && system !== undefined ? scriptsHref({ view: 'overview', system: system.id }) : '/study');
+	const headBack = $derived(
+		route.view !== 'overview' && system !== undefined
+			? scriptsHref({ view: 'overview', system: system.id })
+			: '/study'
+	);
 </script>
 
 <svelte:head>

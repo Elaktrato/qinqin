@@ -26,7 +26,12 @@ export function chartGroups(system: ScriptSystem, map: ReadonlyMap<string, ItemS
 				.filter((item) => item.group === id)
 				.map((item) => {
 					const state = map.get(item.id);
-					return { item, stage: scriptStage(state?.box ?? null), known: isKnown(state), due: isDue(state, now) };
+					return {
+						item,
+						stage: scriptStage(state?.box ?? null),
+						known: isKnown(state),
+						due: isDue(state, now)
+					};
 				})
 		}))
 		.filter((g) => g.cells.length > 0);

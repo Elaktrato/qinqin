@@ -53,7 +53,9 @@ function withTags(row: StudyCard, tags: string[]): StudyCard {
 function nextOf(change: BulkChange, row: StudyCard, now: string): StudyCard | null {
 	switch (change.type) {
 		case 'move':
-			return row.deckIds.length === 1 && row.deckIds[0] === change.deckId ? null : { ...row, deckIds: [change.deckId] };
+			return row.deckIds.length === 1 && row.deckIds[0] === change.deckId
+				? null
+				: { ...row, deckIds: [change.deckId] };
 		case 'suspend':
 			return row.suspended !== undefined ? null : withSuspension(row, { at: change.at ?? now, reason: 'manual' });
 		case 'unsuspend':

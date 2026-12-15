@@ -16,12 +16,22 @@ describe('the Anki import view helpers', () => {
 	});
 
 	it('shows the mapped field of the first sample, a cloze type its c1 text', () => {
-		const nt = { cloze: false, samples: [['学习', 'xuéxí'], ['水', 'shuǐ']] };
+		const nt = {
+			cloze: false,
+			samples: [
+				['学习', 'xuéxí'],
+				['水', 'shuǐ']
+			]
+		};
 		expect(sampleWord(nt, { written: 0, reading: 1 })).toBe('学习');
 		expect(sampleWord(nt, { written: 1, reading: -1 })).toBe('xuéxí');
-		expect(sampleWord({ cloze: true, samples: [['我{{c1::学习::study}}中文']] }, { written: 0, reading: -1 })).toBe('学习');
+		expect(sampleWord({ cloze: true, samples: [['我{{c1::学习::study}}中文']] }, { written: 0, reading: -1 })).toBe(
+			'学习'
+		);
 		expect(sampleWord({ cloze: false, samples: [] }, { written: 0, reading: -1 })).toBe('');
-		expect(sampleWord({ cloze: false, samples: [['x'.repeat(50)]] }, { written: 0, reading: -1 })).toBe('x'.repeat(40) + '…');
+		expect(sampleWord({ cloze: false, samples: [['x'.repeat(50)]] }, { written: 0, reading: -1 })).toBe(
+			'x'.repeat(40) + '…'
+		);
 	});
 
 	it('lists Anki decks first, then General and the learner decks', () => {

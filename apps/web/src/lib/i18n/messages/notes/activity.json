@@ -1,0 +1,7 @@
+{
+	"activity.source.drill.translation.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target). One translation exercise or one answer of the translation drill.",
+	"activity.source.drill.translation.label": "Activity source (heatmap tip, goals, weekly summary): translation exercises and the translation drill (#307).",
+	"activity.source.practice.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target). A practice answer is one card answered in a review-ahead or cram session, which does not change the schedule.",
+	"activity.source.practice.label": "Activity source (heatmap tip, goals, weekly summary): flashcard answers in review-ahead and cram sessions, counted apart from real reviews.",
+	"activity.source.review.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target)."
+}

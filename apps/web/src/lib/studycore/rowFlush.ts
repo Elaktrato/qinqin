@@ -83,7 +83,10 @@ async function pullNow(deps: RowFlushDeps, workspaceId: number, pulled: Pulled, 
 	if (!deps.study.deps.alive()) return false;
 	pulled.readAt = deps.now();
 	try {
-		await deps.study.cache.view(workspaceId, full ? { force: true, newRound: true, full: true } : { force: true, newRound: true });
+		await deps.study.cache.view(
+			workspaceId,
+			full ? { force: true, newRound: true, full: true } : { force: true, newRound: true }
+		);
 	} catch {
 		return false;
 	}
@@ -91,7 +94,12 @@ async function pullNow(deps: RowFlushDeps, workspaceId: number, pulled: Pulled, 
 }
 
 /** pullCovering makes the held rows cover `moment` (readDue), waiting first when needed. false: stop the flush. */
-async function pullCovering(deps: RowFlushDeps, workspaceId: number, pulled: Pulled, moment: number | null): Promise<boolean> {
+async function pullCovering(
+	deps: RowFlushDeps,
+	workspaceId: number,
+	pulled: Pulled,
+	moment: number | null
+): Promise<boolean> {
 	let due = readDue(pulled.readAt, moment, deps.now());
 	if (due === null) return true;
 	// Nothing pulled yet: a pull now first, so a server that cannot be reached stops the flush without a wait.
@@ -128,7 +136,12 @@ async function flushOne(deps: RowFlushDeps, item: RowItem, pulled: Pulled, start
 		if (decision.action === 'done') return 'done';
 		if (decision.action === 'drop') return 'deleted';
 		// The version check (contract 159): the push applies only while the server's row is still the one decided on.
-		const check = { collection: queued.collection, workspaceId: queued.workspaceId, id: identity, version: server === null ? null : server.version };
+		const check = {
+			collection: queued.collection,
+			workspaceId: queued.workspaceId,
+			id: identity,
+			version: server === null ? null : server.version
+		};
 		let result: PushResult;
 		try {
 			result = await deps.send({ [queued.collection]: [decision.row], baseVersions: [check] });
@@ -139,7 +152,11 @@ async function flushOne(deps: RowFlushDeps, item: RowItem, pulled: Pulled, start
 		const skippedHere = named ?? (result?.dataSkipped ?? 0) > 0;
 		if (!skippedHere && skippedOf(result) > 0) return 'refused';
 		if (!skippedHere) {
-			const landed = { ...decision.row, version: 0, deletedAt: decision.row.deletedAt ?? null } as unknown as StudyRow;
+			const landed = {
+				...decision.row,
+				version: 0,
+				deletedAt: decision.row.deletedAt ?? null
+			} as unknown as StudyRow;
 			if (study.deps.alive()) study.cache.applyTyped(queued.workspaceId, queued.collection, [landed]);
 			return 'sent';
 		}

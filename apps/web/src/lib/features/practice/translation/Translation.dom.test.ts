@@ -15,7 +15,10 @@ vi.mock('./api', async (importOriginal) => ({
 	getExercise: vi.fn(),
 	createExercise: vi.fn()
 }));
-vi.mock('#lib/api/ai.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/ai.ts')>()), getAiStatus: vi.fn() }));
+vi.mock('#lib/api/ai.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/ai.ts')>()),
+	getAiStatus: vi.fn()
+}));
 vi.mock('#lib/features/journal/store.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/features/journal/store.ts')>()),
 	getJournalSettings: vi.fn(async () => ({ guidance: '', explanationLanguage: 'de' }))
@@ -43,16 +46,44 @@ const EX_ID = '01J0000000000000000000000A';
 const EXERCISE = {
 	id: EX_ID,
 	promptKey: 'tatoeba:101',
-	prompt: { source: 'tatoeba', text: 'I am fine.', language: 'en', original: '我很好。', credit: { id: 101, owner: 'ann', translationId: 201, translationOwner: 'ben' } },
+	prompt: {
+		source: 'tatoeba',
+		text: 'I am fine.',
+		language: 'en',
+		original: '我很好。',
+		credit: { id: 101, owner: 'ann', translationId: 201, translationOwner: 'ben' }
+	},
 	answer: '我是很好。',
-	annotations: [{ id: 'a1', quote: '是很', prefix: '我', suffix: '好。', correction: '很', explanation: 'No 是 before an adjective.', category: 'grammar', kind: 'mistake' }],
+	annotations: [
+		{
+			id: 'a1',
+			quote: '是很',
+			prefix: '我',
+			suffix: '好。',
+			correction: '很',
+			explanation: 'No 是 before an adjective.',
+			category: 'grammar',
+			kind: 'mistake'
+		}
+	],
 	summary: 'Almost right.',
 	translations: ['我很好。', '我挺好的。'],
 	model: 'claude-opus-5-5',
 	provider: 'anthropic',
 	createdAt: '2026-12-01T10:00:00Z'
 };
-const AI_STATUS = { available: true, reason: '', secret: 'ok', provider: 'anthropic', fake: false, key: null, keys: [], active: null, models: [], usage: {} };
+const AI_STATUS = {
+	available: true,
+	reason: '',
+	secret: 'ok',
+	provider: 'anthropic',
+	fake: false,
+	key: null,
+	keys: [],
+	active: null,
+	models: [],
+	usage: {}
+};
 
 let ctx: TestContext = testContext();
 let recorded: StudyEventBody[] = [];
@@ -70,7 +101,13 @@ function open() {
 	vi.mocked(getExercise).mockResolvedValue(ex);
 	vi.mocked(listDrafts).mockResolvedValue([]);
 	vi.mocked(listPrompts).mockResolvedValue([
-		parseCandidate({ key: 'tatoeba:102', source: 'tatoeba', text: 'How are you?', language: 'en', credit: { id: 102, owner: 'cat', translationId: 202, translationOwner: 'dan' } }) as Prompt
+		parseCandidate({
+			key: 'tatoeba:102',
+			source: 'tatoeba',
+			text: 'How are you?',
+			language: 'en',
+			credit: { id: 102, owner: 'cat', translationId: 202, translationOwner: 'dan' }
+		}) as Prompt
 	]);
 	vi.mocked(createExercise).mockImplementation(async (_ws, body) => {
 		posted.push(body);
@@ -79,7 +116,15 @@ function open() {
 	vi.mocked(getAiStatus).mockResolvedValue(AI_STATUS as never);
 	const ws = { id: 1, language: 'zh', name: 'zh', settings: {}, updatedAt: 't' } as Workspace;
 	ctx.session.workspaces.set({ list: [ws], current: ws });
-	vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [], drillAnswers: [] } as never);
+	vi.mocked(loadStudyHistory).mockResolvedValue({
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: [],
+		drillAnswers: []
+	} as never);
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
 		return event;

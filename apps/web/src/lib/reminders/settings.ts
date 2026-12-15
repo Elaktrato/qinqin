@@ -81,11 +81,13 @@ export function parseReminderSettings(raw: unknown): ReminderSettings {
 	const out = defaultReminderSettings();
 	if (!isRecord(raw) || !validVersion(raw.version)) return out;
 	out.enabled = raw.enabled === true;
-	if (isRecord(raw.kinds)) for (const k of REMINDER_KINDS) out.kinds[k] = typeof raw.kinds[k] === 'boolean' ? raw.kinds[k] : true;
+	if (isRecord(raw.kinds))
+		for (const k of REMINDER_KINDS) out.kinds[k] = typeof raw.kinds[k] === 'boolean' ? raw.kinds[k] : true;
 	out.times = cleanTimes(raw.times);
 	if ('quiet' in raw) out.quiet = parseQuiet(raw.quiet, out.quiet);
 	if (isRecord(raw.channels)) for (const c of REMINDER_CHANNELS) out.channels[c] = raw.channels[c] === true;
-	if (isRecord(raw.people)) for (const p of PEOPLE_SWITCHES) out.people[p] = typeof raw.people[p] === 'boolean' ? raw.people[p] : true;
+	if (isRecord(raw.people))
+		for (const p of PEOPLE_SWITCHES) out.people[p] = typeof raw.people[p] === 'boolean' ? raw.people[p] : true;
 	return out;
 }
 
@@ -105,13 +107,15 @@ export function inQuietHours(quiet: QuietHours | null, at: string): boolean {
  */
 export function withReminderSettings(stored: unknown, change: ReminderChange): Record<string, unknown> {
 	const base = isRecord(stored) ? stored : {};
-	if (validVersion(base.version) && base.version > 1) throw new Error('reminders: the stored row is from a newer version');
+	if (validVersion(base.version) && base.version > 1)
+		throw new Error('reminders: the stored row is from a newer version');
 	const next: Record<string, unknown> = { ...base, version: validVersion(base.version) ? base.version : 1 };
 	if (change.enabled !== undefined) next.enabled = change.enabled;
 	if (change.kinds !== undefined) next.kinds = { ...(isRecord(base.kinds) ? base.kinds : {}), ...change.kinds };
 	if (change.times !== undefined) next.times = cleanTimes([...change.times]);
 	if (change.quiet !== undefined) next.quiet = change.quiet;
-	if (change.channels !== undefined) next.channels = { ...(isRecord(base.channels) ? base.channels : {}), ...change.channels };
+	if (change.channels !== undefined)
+		next.channels = { ...(isRecord(base.channels) ? base.channels : {}), ...change.channels };
 	if (change.people !== undefined) next.people = { ...(isRecord(base.people) ? base.people : {}), ...change.people };
 	return next;
 }
@@ -124,14 +128,22 @@ export async function loadReminderSettings(store: Store = keyedData(null)): Prom
 }
 
 /** saveReminderSettings re-reads the row, applies the change, writes it and returns what now reads. */
-export async function saveReminderSettings(change: ReminderChange, store: Store = keyedData(null)): Promise<ReminderSettings> {
+export async function saveReminderSettings(
+	change: ReminderChange,
+	store: Store = keyedData(null)
+): Promise<ReminderSettings> {
 	const next = withReminderSettings(await store.find(REMINDERS_KEY), change);
 	await store.put(REMINDERS_KEY, next);
 	return parseReminderSettings(next);
 }
 
 /** loadReminderRow: the settings and whether the stored row is from a newer version (then it is read, never written). */
-export async function loadReminderRow(store: Pick<KeyedScope, 'find'> = keyedData(null)): Promise<{ settings: ReminderSettings; newer: boolean }> {
+export async function loadReminderRow(
+	store: Pick<KeyedScope, 'find'> = keyedData(null)
+): Promise<{ settings: ReminderSettings; newer: boolean }> {
 	const raw = await store.find(REMINDERS_KEY);
-	return { settings: parseReminderSettings(raw), newer: isRecord(raw) && validVersion(raw.version) && raw.version > 1 };
+	return {
+		settings: parseReminderSettings(raw),
+		newer: isRecord(raw) && validVersion(raw.version) && raw.version > 1
+	};
 }

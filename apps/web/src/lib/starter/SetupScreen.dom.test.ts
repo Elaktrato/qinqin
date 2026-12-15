@@ -93,7 +93,11 @@ describe('Setup', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=3&ws=12,13&check=13'));
 		// HSK 1 and 2 minus the one already known; one batch with the scheme's scope.
-		expect(deps.setKnown).toHaveBeenCalledWith(12, [11, 20, 21], expect.objectContaining({ source: 'range', scope: 'HSK · HSK 2' }));
+		expect(deps.setKnown).toHaveBeenCalledWith(
+			12,
+			[11, 20, 21],
+			expect.objectContaining({ source: 'range', scope: 'HSK · HSK 2' })
+		);
 		expect(deps.setKnown).toHaveBeenCalledTimes(1);
 	});
 

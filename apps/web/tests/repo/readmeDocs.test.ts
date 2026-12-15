@@ -20,7 +20,14 @@ describe('README.md', () => {
 
 	it('links the main wiki pages', () => {
 		expect(wikiLinks.length).toBeGreaterThan(20);
-		for (const page of ['Getting-started', 'Admin-deploying', 'Admin-upgrading', 'Admin-backup-and-recovery', 'API-Reference', 'Development'])
+		for (const page of [
+			'Getting-started',
+			'Admin-deploying',
+			'Admin-upgrading',
+			'Admin-backup-and-recovery',
+			'API-Reference',
+			'Development'
+		])
 			expect(wikiLinks, page).toContain(`${WIKI}/${page}`);
 	});
 
@@ -47,7 +54,9 @@ describe('README.md', () => {
 	it('names the code licence state and points at the licence reference', () => {
 		expect(readme).toContain('docs/sources.md');
 		expect(readme).toMatch(/Sources\*\* page/);
-		const hasLicence = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING'].some((f) => existsSync(resolve(root, f)));
+		const hasLicence = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING'].some((f) =>
+			existsSync(resolve(root, f))
+		);
 		if (hasLicence) expect(readme).not.toMatch(/no licence file/);
 		else expect(readme).toMatch(/no licence file/);
 	});
@@ -55,7 +64,9 @@ describe('README.md', () => {
 
 describe('the anchor rule', () => {
 	it('follows GitHub for punctuation, code and repeats', () => {
-		const a = anchors('# A\n## Rotating `QINQIN_SECRET`\n## Users (Admin → Users)\n## A\n```\n# not a heading\n```');
+		const a = anchors(
+			'# A\n## Rotating `QINQIN_SECRET`\n## Users (Admin → Users)\n## A\n```\n# not a heading\n```'
+		);
 		expect([...a]).toEqual(['a', 'rotating-qinqin_secret', 'users-admin--users', 'a-1']);
 	});
 });

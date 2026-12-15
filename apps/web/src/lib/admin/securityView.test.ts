@@ -15,10 +15,22 @@ describe('security view', () => {
 		expect(switchStates({ mail: { configured: true } }).mfa.available).toBe(true);
 	});
 	it('words an audit line', () => {
-		const e = (o: Partial<AuditEvent>): AuditEvent => ({ id: 1, at: 't', action: 'user_created', actor: { id: 1, name: 'alice' }, target: { id: 2, name: 'bobby' }, detail: {}, ...o });
+		const e = (o: Partial<AuditEvent>): AuditEvent => ({
+			id: 1,
+			at: 't',
+			action: 'user_created',
+			actor: { id: 1, name: 'alice' },
+			target: { id: 2, name: 'bobby' },
+			detail: {},
+			...o
+		});
 		expect(auditLine(e({}))).toBe('alice created the account (bobby)');
-		expect(auditLine(e({ actor: null, action: 'settings_changed', target: null, detail: { field: 'registration' } }))).toBe('System changed a setting: registration');
-		expect(auditLine(e({ action: 'password_changed', target: { id: 1, name: 'alice' } }))).toBe('alice changed their password');
+		expect(
+			auditLine(e({ actor: null, action: 'settings_changed', target: null, detail: { field: 'registration' } }))
+		).toBe('System changed a setting: registration');
+		expect(auditLine(e({ action: 'password_changed', target: { id: 1, name: 'alice' } }))).toBe(
+			'alice changed their password'
+		);
 		expect(auditLine(e({ action: 'mfa_reset' }))).toBe('alice reset the two-step sign-in (bobby)');
 		expect(auditLine(e({ action: 'avatar_removed' }))).toBe('alice removed the profile picture (bobby)');
 		expect(auditLine(e({ action: 'something_new' }))).toContain('something new');

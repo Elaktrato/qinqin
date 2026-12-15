@@ -3,11 +3,19 @@ import { testContext, testUser } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/api/adminSettings.ts', () => ({ getAuthSettings: vi.fn(), patchAuthSettings: vi.fn(), listInvites: vi.fn(async () => []), createInvite: vi.fn(), revokeInvite: vi.fn() }));
+vi.mock('#lib/api/adminSettings.ts', () => ({
+	getAuthSettings: vi.fn(),
+	patchAuthSettings: vi.fn(),
+	listInvites: vi.fn(async () => []),
+	createInvite: vi.fn(),
+	revokeInvite: vi.fn()
+}));
 vi.mock('#lib/api/registrations.ts', () => ({ listRegistrations: vi.fn(async () => ({ requests: [] })) }));
 vi.mock('#lib/api/groups.ts', () => ({ adminGroups: vi.fn(async () => []) }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 
@@ -15,11 +23,21 @@ import * as api from '#lib/api/adminSettings.ts';
 import SignupAdmin from './SignupAdmin.svelte';
 import { confirmWithPassword } from './testing/confirm';
 
-const settings = (o: object = {}) => ({ registration: 'open', emailPolicy: 'off', mfaEnforced: false, emailCodeLogin: false, mail: { configured: false }, ...o });
+const settings = (o: object = {}) => ({
+	registration: 'open',
+	emailPolicy: 'off',
+	mfaEnforced: false,
+	emailCodeLogin: false,
+	mail: { configured: false },
+	...o
+});
 let ctx = testContext();
 beforeEach(() => {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -43,6 +61,8 @@ describe('SignupAdmin', () => {
 		await fireEvent.click(await screen.findByRole('radio', { name: /^Open/ }));
 		expect(api.patchAuthSettings).not.toHaveBeenCalled();
 		await confirmWithPassword('Confirm this change?', 'Confirm', 'pw-pw');
-		await waitFor(() => expect(api.patchAuthSettings).toHaveBeenCalledWith({ registration: 'open', currentPassword: 'pw-pw' }));
+		await waitFor(() =>
+			expect(api.patchAuthSettings).toHaveBeenCalledWith({ registration: 'open', currentPassword: 'pw-pw' })
+		);
 	});
 });

@@ -29,10 +29,7 @@ export interface LimitPair {
 export const DEFAULT_LIMITS: LimitPair = { new: 20, reviews: 200 };
 
 /** effectiveLimits: the deck's field if present, else the workspace's, else the default. */
-export function effectiveLimits(
-	workspace: Partial<LimitPair> | null,
-	deck: Partial<LimitPair> | null
-): LimitPair {
+export function effectiveLimits(workspace: Partial<LimitPair> | null, deck: Partial<LimitPair> | null): LimitPair {
 	const base = { ...DEFAULT_LIMITS, ...(workspace ?? {}) };
 	return { ...base, ...(deck ?? {}) };
 }
@@ -181,13 +178,7 @@ export function admit(
 	existingDecks: ReadonlySet<string>
 ): Admission {
 	const main = pass(candidates, limitsFor, counts, session, existingDecks);
-	const free = pass(
-		candidates,
-		limitsFor,
-		counts,
-		{ newLimit: Infinity, reviewLimit: Infinity },
-		existingDecks
-	);
+	const free = pass(candidates, limitsFor, counts, { newLimit: Infinity, reviewLimit: Infinity }, existingDecks);
 	const involved = new Set<string>();
 	for (const candidate of candidates) {
 		for (const id of candidate.deckIds) if (existingDecks.has(id)) involved.add(id);

@@ -100,7 +100,7 @@ func percent(n, of int) string {
 func gzipSize(data []byte) int64 {
 	var buf bytes.Buffer
 	w, _ := gzip.NewWriterLevel(&buf, gzip.BestCompression)
-	w.Write(data)
-	w.Close()
+	_, _ = w.Write(data) // into memory; Close reports nothing new
+	_ = w.Close()
 	return int64(buf.Len())
 }

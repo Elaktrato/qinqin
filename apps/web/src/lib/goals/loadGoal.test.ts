@@ -1,9 +1,8 @@
 import { StudyDays } from '#lib/time/studyDays.ts';
-import type { MockInstance } from 'vitest';
 import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { newSession, studyContext, testContext, type TestContext } from '#lib/testing/context.ts';
+import { studyContext, testContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
@@ -103,7 +102,13 @@ describe('loadGoalStatus', () => {
 			...goalRow(false),
 			history: [{ from: '2026-11-01', metric: 'flashcards:new' as const, target: 5 }],
 			others: [
-				{ id: 'gone', history: [{ from: '2026-11-01', metric: 'flashcards:studyTime', target: 5 }, { from: '2026-11-10', metric: null, target: null }] },
+				{
+					id: 'gone',
+					history: [
+						{ from: '2026-11-01', metric: 'flashcards:studyTime', target: 5 },
+						{ from: '2026-11-10', metric: null, target: null }
+					]
+				},
 				{ id: 'b', history: [{ from: '2026-11-02', metric: 'activity:review', target: 2 }] },
 				{ id: 'c', history: [{ from: '2026-11-16', metric: 'flashcards:studyTime', target: 10 }] }
 			]
@@ -143,7 +148,10 @@ describe('loadGoalStatus', () => {
 			build.review({ id: 'r1', ts: '2026-11-14T09:00:00Z', cardId: 'c1', workspaceId: 3 }),
 			build.review({ id: 'r2', ts: '2026-11-16T09:00:00Z', cardId: 'c2', workspaceId: 3 })
 		];
-		const row = { ...goalRow(false), history: [{ from: '2026-11-12', metric: 'flashcards:new' as const, target: 1 }] };
+		const row = {
+			...goalRow(false),
+			history: [{ from: '2026-11-12', metric: 'flashcards:new' as const, target: 1 }]
+		};
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ goals: row, reviews }));
 		const view = await loadGoalStatus(ctx.session, 3, { now: NOW });
 		expect(view.week.map((d) => [d.day, d.status])).toEqual([

@@ -15,7 +15,9 @@ import { addCards } from '../support/study';
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `conjugation-w${workerInfo.workerIndex}`, { seed: fixtureConjugation });
+			const server = await startServer(workerInfo.project.outputDir, `conjugation-w${workerInfo.workerIndex}`, {
+				seed: fixtureConjugation
+			});
 			await use(server);
 			await server.stop();
 		},
@@ -27,7 +29,10 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 const DAY = 86_400_000;
 
-test('a conjugation round: produce through the IME, recognise, the answers on the server', async ({ page, learner }) => {
+test('a conjugation round: produce through the IME, recognise, the answers on the server', async ({
+	page,
+	learner
+}) => {
 	const ws = learner.workspaces.ja;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await addCards(learner, 'ja', [
@@ -39,7 +44,16 @@ test('a conjugation round: produce through the IME, recognise, the answers on th
 	const ts = Date.now() - 30 * DAY;
 	const seeded = ulid(ts);
 	await learner.api.post('/api/sync/push', {
-		events: [{ id: seeded, workspaceId: ws, device: 'e2e', ts: new Date(ts).toISOString(), type: 'drill.conjugation', payload: { item: `${kaku}:past`, mode: 'recognise', grade: 3 } }]
+		events: [
+			{
+				id: seeded,
+				workspaceId: ws,
+				device: 'e2e',
+				ts: new Date(ts).toISOString(),
+				type: 'drill.conjugation',
+				payload: { item: `${kaku}:past`, mode: 'recognise', grade: 3 }
+			}
+		]
 	});
 
 	await page.goto('/practice');
@@ -51,8 +65,7 @@ test('a conjugation round: produce through the IME, recognise, the answers on th
 	await expectNoSidewaysScroll(page, '/practice with the conjugation drill');
 
 	// Japanese lists the counter drills too (#179): the conjugation drill's own entry.
-	await page.getByRole('link', { name: /^Conjugation/ })
-		.click();
+	await page.getByRole('link', { name: /^Conjugation/ }).click();
 	await expect(page).toHaveURL(/\/practice\/conjugation$/);
 	await expect(page.getByText('Question 1 of 10')).toBeVisible();
 	await expect(page.getByText('書く', { exact: true })).toBeVisible();
@@ -65,7 +78,9 @@ test('a conjugation round: produce through the IME, recognise, the answers on th
 	// Enter that commits an IME composition never checks the answer.
 	await field.evaluate((el) => {
 		el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
-		el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true }));
+		el.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true })
+		);
 		el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
 	});
 	const verdict = page.getByRole('status').filter({ hasText: /Right\.|Not quite/ });
@@ -109,7 +124,9 @@ test('Settings > Study > Conjugation switches a family on, and the drill offers 
 	await page.goto('/settings?tab=studymore');
 	const passive = page.getByRole('checkbox', { name: 'Passive' });
 	await expect(passive).not.toBeChecked();
-	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
+	const saved = page.waitForResponse(
+		(r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url())
+	);
 	await passive.check();
 	await saved;
 	await expectNoSidewaysScroll(page, '/settings?tab=studymore with Conjugation');

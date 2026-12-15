@@ -20,7 +20,13 @@ export interface HistoryLine {
 
 const DAY_MS = 86_400_000;
 
-function linesOf(cardId: string, reviews: readonly ReviewEvent[], w: readonly number[], clock: StudyClock, beforeReset: boolean): HistoryLine[] {
+function linesOf(
+	cardId: string,
+	reviews: readonly ReviewEvent[],
+	w: readonly number[],
+	clock: StudyClock,
+	beforeReset: boolean
+): HistoryLine[] {
 	const own = sortedReviews(reviews.filter((r) => isValidReview(r) && r.payload.cardId === cardId));
 	if (own.length === 0) return [];
 	const points = scheduleTimeline(cardId, own, w, clock);
@@ -37,8 +43,14 @@ function linesOf(cardId: string, reviews: readonly ReviewEvent[], w: readonly nu
 }
 
 /** cardHistory: the card's reviews and its detached ones (before a reset), newest first. */
-export function cardHistory(cardId: string, reviews: readonly ReviewEvent[], w: readonly number[], clock: StudyClock): HistoryLine[] {
-	return [...linesOf(resetReviewId(cardId), reviews, w, clock, true), ...linesOf(cardId, reviews, w, clock, false)].sort(
-		(a, b) => b.ms - a.ms || (a.id < b.id ? 1 : -1)
-	);
+export function cardHistory(
+	cardId: string,
+	reviews: readonly ReviewEvent[],
+	w: readonly number[],
+	clock: StudyClock
+): HistoryLine[] {
+	return [
+		...linesOf(resetReviewId(cardId), reviews, w, clock, true),
+		...linesOf(cardId, reviews, w, clock, false)
+	].sort((a, b) => b.ms - a.ms || (a.id < b.id ? 1 : -1));
 }

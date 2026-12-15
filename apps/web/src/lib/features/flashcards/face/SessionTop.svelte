@@ -44,7 +44,15 @@
 	</div>
 	<span class="count" aria-live="polite" aria-atomic="true">{countText}</span>
 	{#if onmenu}
-		<IconButton icon="more" label={t('study.menu.open')} placement="below-end" aria-haspopup="dialog" aria-expanded={menuOpen} disabled={menuDisabled} onclick={menuDisabled ? undefined : onmenu} />
+		<IconButton
+			icon="more"
+			label={t('study.menu.open')}
+			placement="below-end"
+			aria-haspopup="dialog"
+			aria-expanded={menuOpen}
+			disabled={menuDisabled}
+			onclick={menuDisabled ? undefined : onmenu}
+		/>
 	{/if}
 </div>
 

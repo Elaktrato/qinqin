@@ -6,15 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-	addCard,
-	deleteCards,
-	dropSiblingCards,
-	moveCards,
-	restoreCards,
-	skipKind,
-	unskipKind
-} from './cards';
+import { addCard, deleteCards, dropSiblingCards, moveCards, restoreCards, skipKind, unskipKind } from './cards';
 import {
 	createDeck,
 	deleteDeck,
@@ -42,26 +34,60 @@ const D1 = '01JDECK0000000000000000001';
 const D2 = '01JDECK0000000000000000002';
 const meta = { version: 1, updatedAt: '2026-11-12T10:00:00Z', deletedAt: null };
 const cardRow = (id: string, kind: string, entryId: number, deckIds: string[], skipKinds: string[] = []) => ({
-	workspaceId: A, id, kind, entryId, written: null, entryKind: null, sentenceId: null, skipKinds, deckIds,
-	createdAt: '2026-11-10T08:00:00Z', extra: {}, ...meta
+	workspaceId: A,
+	id,
+	kind,
+	entryId,
+	written: null,
+	entryKind: null,
+	sentenceId: null,
+	skipKinds,
+	deckIds,
+	createdAt: '2026-11-10T08:00:00Z',
+	extra: {},
+	...meta
 });
-const deckRow = (id: string) => ({ workspaceId: A, id, name: id, createdAt: '2026-11-10T08:00:00Z', source: null, extra: {}, ...meta });
+const deckRow = (id: string) => ({
+	workspaceId: A,
+	id,
+	name: id,
+	createdAt: '2026-11-10T08:00:00Z',
+	source: null,
+	extra: {},
+	...meta
+});
 
 function page(workspace: number) {
 	const own = workspace === A;
 	return {
-		format: 2, instanceId: '01JD8Z3Q4M5N6P7R8S9T0V1W2X', until: '2026-11-12T10:00:00Z',
-		scope: { workspaces: [{ id: A, language: 'zh' }, { id: B, language: 'zh' }], languages: ['zh'], catalogue: '"k"' },
+		format: 2,
+		instanceId: '01JD8Z3Q4M5N6P7R8S9T0V1W2X',
+		until: '2026-11-12T10:00:00Z',
+		scope: {
+			workspaces: [
+				{ id: A, language: 'zh' },
+				{ id: B, language: 'zh' }
+			],
+			languages: ['zh'],
+			catalogue: '"k"'
+		},
 		restarted: [],
 		collections: {
 			rows: [],
-			cards: own ? [cardRow('c-vocab-5', 'vocab', 5, [D1], ['tone']), cardRow('c-sentence-5', 'sentence', 5, [D1])] : [],
+			cards: own
+				? [cardRow('c-vocab-5', 'vocab', 5, [D1], ['tone']), cardRow('c-sentence-5', 'sentence', 5, [D1])]
+				: [],
 			decks: own ? [deckRow(D1), deckRow(D2)] : [],
-			deckSettings: own ? [{ workspaceId: A, deckId: D1, cardTypes: [], newOrder: null, extra: {}, ...meta }] : [],
+			deckSettings: own
+				? [{ workspaceId: A, deckId: D1, cardTypes: [], newOrder: null, extra: {}, ...meta }]
+				: [],
 			limits: own ? [{ workspaceId: A, deckId: D1, new: { limit: 3 }, reviews: null, extra: {}, ...meta }] : [],
-			fsrsSets: [], fsrsActive: []
+			fsrsSets: [],
+			fsrsActive: []
 		},
-		more: false, next: null, cursor: 'c2.x'
+		more: false,
+		next: null,
+		cursor: 'c2.x'
 	};
 }
 
@@ -70,7 +96,10 @@ const pulled: string[] = [];
 const pushed: Record<string, Record<string, unknown>[]>[] = [];
 
 function select(id: number): void {
-	ctx.session.workspaces.set({ list: [], current: { id, language: 'zh', name: '', settings: {}, updatedAt: '2026-01-01T00:00:00Z' } });
+	ctx.session.workspaces.set({
+		list: [],
+		current: { id, language: 'zh', name: '', settings: {}, updatedAt: '2026-01-01T00:00:00Z' }
+	});
 }
 
 beforeEach(() => {
@@ -91,7 +120,13 @@ beforeEach(() => {
 				const body = JSON.parse(String(init?.body)) as Record<string, Record<string, unknown>[]>;
 				pushed.push(body);
 				const n = Object.values(body).reduce((s, l) => s + l.length, 0);
-				return Response.json({ eventsAccepted: 0, eventDuplicates: 0, dataAccepted: n, dataSkipped: 0, dataRefused: 0 });
+				return Response.json({
+					eventsAccepted: 0,
+					eventDuplicates: 0,
+					dataAccepted: n,
+					dataSkipped: 0,
+					dataRefused: 0
+				});
 			}
 			if (url.startsWith('/api/events')) return Response.json({ events: [], more: false, next: null });
 			return new Response('unexpected', { status: 500 });
@@ -122,7 +157,13 @@ async function survivesSwitch(write: () => Promise<unknown>, opts: { pulls?: boo
 	for (const row of rows) expect(row.workspaceId).toBe(A);
 }
 
-const removed: StudyCard = { id: 'c-writing-5', kind: 'writing', entryId: 5, deckIds: [D1], createdAt: '2026-11-10T08:00:00Z' };
+const removed: StudyCard = {
+	id: 'c-writing-5',
+	kind: 'writing',
+	entryId: 5,
+	deckIds: [D1],
+	createdAt: '2026-11-10T08:00:00Z'
+};
 
 describe('a workspace switch during a study write (#174)', () => {
 	describe('decks', () => {
@@ -142,8 +183,10 @@ describe('a workspace switch during a study write (#174)', () => {
 	});
 	describe('deck settings', () => {
 		it('saveDeckCardTypes', () => survivesSwitch(() => saveDeckCardTypes(ctx.session.study, A, D1, ['reverse'])));
-		it('saveDeckCardTypesForDecks', () => survivesSwitch(() => saveDeckCardTypesForDecks(ctx.session.study, A, [D1, D2], 'cloze', true)));
-		it('saveDeckNewOrder', () => survivesSwitch(() => saveDeckNewOrder(ctx.session.study, A, D1, { by: 'frequency' })));
+		it('saveDeckCardTypesForDecks', () =>
+			survivesSwitch(() => saveDeckCardTypesForDecks(ctx.session.study, A, [D1, D2], 'cloze', true)));
+		it('saveDeckNewOrder', () =>
+			survivesSwitch(() => saveDeckNewOrder(ctx.session.study, A, D1, { by: 'frequency' })));
 	});
 	describe('limits', () => {
 		it('saveWorkspaceLimits', () => survivesSwitch(() => saveWorkspaceLimits(ctx.session.study, A, { new: 4 })));
@@ -162,12 +205,17 @@ describe('a workspace switch during a study write (#174)', () => {
 		expect(fetch).not.toHaveBeenCalled();
 	});
 
-	it.each(['../../../studycore/data.ts', '../../../studycore/cache.ts', '../../../studycore/commands/write.ts', './decks.ts', './cards.ts', './settings.ts', '../../../studycore/commands/keyed.ts'])(
-		'%s never reads the selected workspace itself',
-		(file) => {
-			const source = readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');
-			expect(source).not.toMatch(/from ["'](\.\.\/)+workspaces["']/);
-			expect(source).not.toContain('requireWorkspaceId');
-		}
-	);
+	it.each([
+		'../../../studycore/data.ts',
+		'../../../studycore/cache.ts',
+		'../../../studycore/commands/write.ts',
+		'./decks.ts',
+		'./cards.ts',
+		'./settings.ts',
+		'../../../studycore/commands/keyed.ts'
+	])('%s never reads the selected workspace itself', (file) => {
+		const source = readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');
+		expect(source).not.toMatch(/from ["'](\.\.\/)+workspaces["']/);
+		expect(source).not.toContain('requireWorkspaceId');
+	});
 });

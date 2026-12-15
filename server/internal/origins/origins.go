@@ -188,8 +188,9 @@ func Write(w io.Writer, recs []Record) error {
 		if len(line) > MaxLineBytes {
 			return fmt.Errorf("%w: %s: line of %d bytes, at most %d", ErrInvalid, r.Char, len(line), MaxLineBytes)
 		}
-		bw.Write(line)
-		bw.WriteByte('\n')
+		// bufio keeps the first error for Flush below.
+		_, _ = bw.Write(line)
+		_ = bw.WriteByte('\n')
 	}
 	return bw.Flush()
 }

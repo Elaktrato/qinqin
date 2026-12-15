@@ -62,7 +62,15 @@ function history(events: StudyEvent[] = []) {
 	return {
 		decks: [],
 		cards: [{ id: 'c7', kind: 'vocab', entryId: 7, deckIds: ['d'], createdAt: '2026-11-01T00:00:00Z' }],
-		reviews: [{ id: 'r1', workspaceId: 1, ts: '2026-11-02T00:00:00Z', type: 'review', payload: { cardId: 'c7', mode: 'vocab', grade: 3 } }],
+		reviews: [
+			{
+				id: 'r1',
+				workspaceId: 1,
+				ts: '2026-11-02T00:00:00Z',
+				type: 'review',
+				payload: { cardId: 'c7', mode: 'vocab', grade: 3 }
+			}
+		],
 		merged: 0,
 		grammarRuns: [],
 		courseEvents: [],
@@ -111,7 +119,11 @@ describe('the conjugation drill', () => {
 	});
 
 	it('asks a new item to be recognised; a right form name is Good', async () => {
-		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, potential: true } } });
+		open({
+			conjugation: {
+				families: { polite: false, 'polite-past': false, negative: false, past: false, potential: true }
+			}
+		});
 		show('conjugation');
 		expect(await screen.findByText('Which form is this?')).toBeTruthy();
 		expect(screen.getByText('食べる')).toBeTruthy();
@@ -131,7 +143,9 @@ describe('the conjugation drill', () => {
 	});
 
 	it('produce: Enter while composing never checks; a typed right answer is Good, the field keeps its focus', async () => {
-		open({ conjugation: { families: { polite: false, negative: false, past: false, 'te-form': false } } }, [answer(1, '7:polite-past', 3)]);
+		open({ conjugation: { families: { polite: false, negative: false, past: false, 'te-form': false } } }, [
+			answer(1, '7:polite-past', 3)
+		]);
 		show('conjugation');
 		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
 		expect(screen.getByText('polite past negative (〜ませんでした / 〜なかったです)')).toBeTruthy();
@@ -154,21 +168,47 @@ describe('the conjugation drill', () => {
 	});
 
 	it('produce: an accepted answer says the standard form; the choices are a right answer after a hint (Hard)', async () => {
-		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false, potential: true } } }, [
-			answer(1, '7:potential', 3)
-		]);
+		open(
+			{
+				conjugation: {
+					families: {
+						polite: false,
+						'polite-past': false,
+						negative: false,
+						past: false,
+						'te-form': false,
+						potential: true
+					}
+				}
+			},
+			[answer(1, '7:potential', 3)]
+		);
 		show('conjugation');
 		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
 		await fireEvent.input(field, { target: { value: 'タベレル' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Check' }));
-		expect((await screen.findByRole('status')).textContent).toContain('The standard form is 食べられる【たべられる】.');
+		expect((await screen.findByRole('status')).textContent).toContain(
+			'The standard form is 食べられる【たべられる】.'
+		);
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '7:potential', mode: 'produce', grade: 3 }));
 
 		cleanup();
 		recorded = [];
-		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false, potential: true } } }, [
-			answer(1, '7:potential', 3)
-		]);
+		open(
+			{
+				conjugation: {
+					families: {
+						polite: false,
+						'polite-past': false,
+						negative: false,
+						past: false,
+						'te-form': false,
+						potential: true
+					}
+				}
+			},
+			[answer(1, '7:potential', 3)]
+		);
 		show('conjugation');
 		await fireEvent.click(await screen.findByRole('button', { name: 'Show choices' }));
 		const choices = screen.getByRole('list', { name: 'Choose the form' });
@@ -178,9 +218,13 @@ describe('the conjugation drill', () => {
 	});
 
 	it('a wrong typed answer is Again and shows the answer; hidden romaji stays hidden', async () => {
-		open({ romanisation: { romaji: 'never' }, conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } } }, [
-			answer(1, '7:past', 3)
-		]);
+		open(
+			{
+				romanisation: { romaji: 'never' },
+				conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } }
+			},
+			[answer(1, '7:past', 3)]
+		);
 		show('conjugation');
 		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
 		expect(screen.queryByText('taberu')).toBeNull();
@@ -193,7 +237,10 @@ describe('the conjugation drill', () => {
 	});
 
 	it('an empty answer is refused, not graded: nothing is recorded and the field keeps its focus', async () => {
-		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } } }, [answer(1, '7:past', 3)]);
+		open(
+			{ conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } } },
+			[answer(1, '7:past', 3)]
+		);
 		show('conjugation');
 		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
 		await waitFor(() => expect(document.activeElement).toBe(field));
@@ -212,7 +259,10 @@ describe('the conjugation drill', () => {
 	});
 
 	it('a tap on Check leaves the focus in the field (the phone keyboard stays up)', async () => {
-		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } } }, [answer(1, '7:past', 3)]);
+		open(
+			{ conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } } },
+			[answer(1, '7:past', 3)]
+		);
 		show('conjugation');
 		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
 		await waitFor(() => expect(document.activeElement).toBe(field));
@@ -221,7 +271,11 @@ describe('the conjugation drill', () => {
 	});
 
 	it('has no items with every family off', async () => {
-		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false } } });
+		open({
+			conjugation: {
+				families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false }
+			}
+		});
 		show('');
 		const heading = await screen.findByRole('link', { name: /^Conjugation/ });
 		// Within the conjugation drill (the counter drills of #179 are listed too).

@@ -62,9 +62,18 @@
 {/snippet}
 
 {#if href !== undefined}
-	<a {...rest} bind:this={element} class="icon-tile" class:small={size === 'small'} class:muted={tone === 'muted'} {href} {onclick} aria-label={spoken}
-		>{@render inner()}</a
+	<a
+		{...rest}
+		bind:this={element}
+		class="icon-tile"
+		class:small={size === 'small'}
+		class:muted={tone === 'muted'}
+		{href}
+		{onclick}
+		aria-label={spoken}
 	>
+		{@render inner()}
+	</a>
 {:else}
 	<button
 		{...rest}
@@ -75,8 +84,10 @@
 		class:muted={tone === 'muted'}
 		aria-label={spoken}
 		{disabled}
-		{onclick}>{@render inner()}</button
+		{onclick}
 	>
+		{@render inner()}
+	</button>
 {/if}
 
 <style>

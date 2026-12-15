@@ -4,7 +4,13 @@ import type { AudioClip } from '../api/audio';
 
 // The player's AI voice path (#301) and the result of play.
 
-const clip = (n: string): AudioClip => ({ url: `/c/${n}.opus`, packId: 'p', license: 'CC0', attribution: 'A', source: '' });
+const clip = (n: string): AudioClip => ({
+	url: `/c/${n}.opus`,
+	packId: 'p',
+	license: 'CC0',
+	attribution: 'A',
+	source: ''
+});
 
 class FakeAudio {
 	src = '';
@@ -33,7 +39,11 @@ class FakeAudio {
 }
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
-const shell = (state: 'ok' | 'missing' = 'ok') => ({ state: () => state, speak: vi.fn(() => Promise.resolve(true)), stop: vi.fn() });
+const shell = (state: 'ok' | 'missing' = 'ok') => ({
+	state: () => state,
+	speak: vi.fn(() => Promise.resolve(true)),
+	stop: vi.fn()
+});
 const fakeAi = (over: Partial<{ usable: boolean; clip: () => Promise<string>; speed: number }> = {}) => ({
 	usable: vi.fn(() => over.usable ?? true),
 	clip: vi.fn(over.clip ?? (() => Promise.resolve('blob:ai-1'))),

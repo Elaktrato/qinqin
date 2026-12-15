@@ -29,7 +29,11 @@ interface Case {
 
 function history(c: Case) {
 	const cards = (c.cards ?? fixture.cards) as StudyCard[];
-	return historyOf(1, { decks: [], cards: cards.map((card) => ({ ...card, deckIds: [...card.deckIds] })) }, c.events as StudyEvent[]);
+	return historyOf(
+		1,
+		{ decks: [], cards: cards.map((card) => ({ ...card, deckIds: [...card.deckIds] })) },
+		c.events as StudyEvent[]
+	);
 }
 
 describe('notebook contract', () => {
@@ -55,13 +59,24 @@ describe('notebook contract', () => {
 		it(`parse: ${c.name}`, () => {
 			const parsed = parseNotebookMark(c.event as StudyEvent);
 			if (c.mark === null) expect(parsed).toBeNull();
-			else expect(parsed === null ? null : { action: parsed.action, ...(parsed.action === 'remove' ? { item: parsed.item } : {}) }).toEqual(c.mark);
+			else
+				expect(
+					parsed === null
+						? null
+						: { action: parsed.action, ...(parsed.action === 'remove' ? { item: parsed.item } : {}) }
+				).toEqual(c.mark);
 		});
 	}
 
 	for (const c of fixture.outcomes as Case[]) {
 		it(`outcomes: ${c.name}`, () => {
-			expect(notebookOutcomes(history(c)).map((o) => ({ id: o.id, item: o.item, outcome: o.wrong ? 'wrong' : 'right' }))).toEqual(c.expect);
+			expect(
+				notebookOutcomes(history(c)).map((o) => ({
+					id: o.id,
+					item: o.item,
+					outcome: o.wrong ? 'wrong' : 'right'
+				}))
+			).toEqual(c.expect);
 		});
 	}
 

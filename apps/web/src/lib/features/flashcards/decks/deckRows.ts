@@ -65,7 +65,9 @@ export function deckRows(
 		// The live display form, unless the snapshot is a kana reading of the
 		// entry (a starter deck's kana row): shownWritten, as on the card front.
 		const written =
-			base === undefined ? (snapshot ?? t('flashcards.deck.entryN', { id: entryId })) : shownWritten(base, snapshot);
+			base === undefined
+				? (snapshot ?? t('flashcards.deck.entryN', { id: entryId }))
+				: shownWritten(base, snapshot);
 		const schedule = vocab === null ? null : (index.get(vocab.id) ?? null);
 		let nextDue: string | null = null;
 		for (const card of group) {
@@ -98,7 +100,9 @@ export function deckRows(
  * leaves them). The deck page's "Suspended" chip shows only then.
  */
 export function wordSuspended(row: Pick<DeckRow, 'vocab' | 'siblings'>): boolean {
-	const cards = [row.vocab, ...row.siblings].filter((card): card is StudyCard => card !== null && card.kind !== 'read');
+	const cards = [row.vocab, ...row.siblings].filter(
+		(card): card is StudyCard => card !== null && card.kind !== 'read'
+	);
 	return cards.length > 0 && cards.every(isSuspended);
 }
 
@@ -149,9 +153,7 @@ export function filterRows(rows: readonly DeckRow[], q: RowQuery, now: Date): De
 				return instant(a.nextDue) - instant(b.nextDue) || byId(a, b);
 			});
 		case 'state':
-			return kept.sort(
-				(a, b) => (STATE_ORDER.get(a.state) ?? 0) - (STATE_ORDER.get(b.state) ?? 0) || byId(a, b)
-			);
+			return kept.sort((a, b) => (STATE_ORDER.get(a.state) ?? 0) - (STATE_ORDER.get(b.state) ?? 0) || byId(a, b));
 		default:
 			return kept.sort((a, b) => instant(a.addedAt) - instant(b.addedAt) || byId(a, b));
 	}

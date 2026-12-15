@@ -21,6 +21,6 @@
 	const shown = $derived(reveal || roman.shows(type));
 </script>
 
-{#if !shown}{:else if label !== null}<Msg key="entry.reading.labelled" args={{ label, value }}
-		>{#snippet reading(text: string)}<span {lang}><ToneText {type} value={text} /></span>{/snippet}</Msg
-	>{:else}<span {lang}><ToneText {type} {value} /></span>{/if}
+{#if !shown}{:else if label !== null}<Msg key="entry.reading.labelled" args={{ label, value }}>
+		{#snippet reading(text: string)}<span {lang}><ToneText {type} value={text} /></span>{/snippet}
+	</Msg>{:else}<span {lang}><ToneText {type} {value} /></span>{/if}

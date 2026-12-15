@@ -49,9 +49,20 @@ function storage(): Storage {
 
 function typedCard(tag: string) {
 	return {
-		workspaceId: WS, id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: tag, entryKind: null, sentenceId: null,
-		skipKinds: [], deckIds: ['general'], createdAt: '2026-11-10T08:00:00Z', extra: {}, version: 1,
-		updatedAt: '2026-11-12T10:00:00Z', deletedAt: null
+		workspaceId: WS,
+		id: 'c-vocab-1',
+		kind: 'vocab',
+		entryId: 1,
+		written: tag,
+		entryKind: null,
+		sentenceId: null,
+		skipKinds: [],
+		deckIds: ['general'],
+		createdAt: '2026-11-10T08:00:00Z',
+		extra: {},
+		version: 1,
+		updatedAt: '2026-11-12T10:00:00Z',
+		deletedAt: null
 	};
 }
 
@@ -68,17 +79,40 @@ function answer(path: string, method: string, tag: string): unknown {
 	if (path.startsWith('/api/ai/providers')) return { providers: [{ id: 'p', name: tag }] };
 	if (path.startsWith('/api/events')) {
 		return {
-			events: [{ id: `ev-${tag}`, userId: 1, workspaceId: WS, device: 'd', ts: '2026-11-01T00:00:00Z', type: 'read', payload: { tag } }],
+			events: [
+				{
+					id: `ev-${tag}`,
+					userId: 1,
+					workspaceId: WS,
+					device: 'd',
+					ts: '2026-11-01T00:00:00Z',
+					type: 'read',
+					payload: { tag }
+				}
+			],
 			more: false,
 			next: null
 		};
 	}
 	if (path.startsWith('/api/sync/pull')) {
 		return {
-			format: 2, instanceId: '01JD8Z3Q4M5N6P7R8S9T0V1W2X', until: '2026-11-12T10:00:00Z',
-			scope: { workspaces: [{ id: WS, language: 'zh' }], languages: ['zh'], catalogue: '"k"' }, restarted: [],
-			collections: { rows: [], cards: [typedCard(tag)], decks: [], deckSettings: [], limits: [], fsrsSets: [], fsrsActive: [] },
-			more: false, next: null, cursor: 'c2.x'
+			format: 2,
+			instanceId: '01JD8Z3Q4M5N6P7R8S9T0V1W2X',
+			until: '2026-11-12T10:00:00Z',
+			scope: { workspaces: [{ id: WS, language: 'zh' }], languages: ['zh'], catalogue: '"k"' },
+			restarted: [],
+			collections: {
+				rows: [],
+				cards: [typedCard(tag)],
+				decks: [],
+				deckSettings: [],
+				limits: [],
+				fsrsSets: [],
+				fsrsActive: []
+			},
+			more: false,
+			next: null,
+			cursor: 'c2.x'
 		};
 	}
 	throw new Error(`unexpected ${method} ${path}`);
@@ -117,11 +151,36 @@ afterEach(() => {
 
 function signIn(token: Token): void {
 	setToken(token);
-	app.auth.set({ token, user: { id: USERS[token].id, username: token, admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: '2026-01-01T00:00:00Z' } });
+	app.auth.set({
+		token,
+		user: {
+			id: USERS[token].id,
+			username: token,
+			admin: false,
+			email: null,
+			emailVerified: false,
+			mustChangePassword: false,
+			createdAt: '2026-01-01T00:00:00Z'
+		}
+	});
 }
 
-const legacyCard = (entryId: number): StudyCard => ({ id: `c-vocab-${entryId}`, kind: 'vocab', entryId, deckIds: ['general'], createdAt: '2026-11-10T08:00:00Z' });
-const level: LevelDeck = { kind: 'level', schemeId: 1, packId: 'p', schemeName: 's', unit: 'word', level: 'L1', ord: 1 };
+const legacyCard = (entryId: number): StudyCard => ({
+	id: `c-vocab-${entryId}`,
+	kind: 'vocab',
+	entryId,
+	deckIds: ['general'],
+	createdAt: '2026-11-10T08:00:00Z'
+});
+const level: LevelDeck = {
+	kind: 'level',
+	schemeId: 1,
+	packId: 'p',
+	schemeName: 's',
+	unit: 'word',
+	level: 'L1',
+	ord: 1
+};
 
 /** The current session's study state (read at each call: a new session is a new one). */
 const study = () => app.session!.study;
@@ -164,7 +223,7 @@ async function readAll(): Promise<Record<string, string>> {
 }
 
 describe('sign-out isolation (#173)', () => {
-	it('after A signs out and B signs in, every cache answers with B\'s data', async () => {
+	it("after A signs out and B signs in, every cache answers with B's data", async () => {
 		signIn('tok-A');
 		const asA = await readAll();
 		for (const [name, json] of Object.entries(asA)) expect(json, name).toContain('AAA');
@@ -188,7 +247,14 @@ describe('sign-out isolation (#173)', () => {
 
 	it('a load of A still in flight at sign-out never lands in a cache B reads', async () => {
 		signIn('tok-A');
-		holdForA = ['/api/entries/2', '/api/schemes/1/entries', '/api/entries/bases', '/api/audio/entries/', '/api/sync/pull', '/api/events'];
+		holdForA = [
+			'/api/entries/2',
+			'/api/schemes/1/entries',
+			'/api/entries/bases',
+			'/api/audio/entries/',
+			'/api/sync/pull',
+			'/api/events'
+		];
 		const lateA = [
 			fillMissingWritten(caches().written, [legacyCard(2)]),
 			loadLevelItems(caches().levelItems, level),

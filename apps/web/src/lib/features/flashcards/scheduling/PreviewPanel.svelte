@@ -66,7 +66,13 @@
 		{:else}
 			<ul>
 				{#each preview.moved as row (row.cardId)}
-					<li>{t('flashcards.sched.moved', { card: row.written || row.cardId, before: date(row.before), after: date(row.after) })}</li>
+					<li>
+						{t('flashcards.sched.moved', {
+							card: row.written || row.cardId,
+							before: date(row.before),
+							after: date(row.after)
+						})}
+					</li>
 				{/each}
 			</ul>
 		{/if}
@@ -77,9 +83,9 @@
 		<p role="status">{check.reason}</p>
 	{/if}
 	<div class="row">
-		<Button variant="primary" disabled={busy || !check.ok || pending || error !== ''} onclick={onApply}
-			>{t('flashcards.sched.apply')}</Button
-		>
+		<Button variant="primary" disabled={busy || !check.ok || pending || error !== ''} onclick={onApply}>
+			{t('flashcards.sched.apply')}
+		</Button>
 		<Button disabled={busy} onclick={onDiscard}>{t('flashcards.sched.discard')}</Button>
 	</div>
 </Section>

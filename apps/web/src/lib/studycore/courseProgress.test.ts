@@ -23,7 +23,8 @@ interface Fixture {
 const derive = deriveFixture as unknown as Fixture;
 const changes = changesFixture as unknown as Fixture;
 
-const asEvents = (events: DeriveCase['events']): StudyEvent[] => events.map((e) => ({ ...e, workspaceId: 1, device: 'web' }));
+const asEvents = (events: DeriveCase['events']): StudyEvent[] =>
+	events.map((e) => ({ ...e, workspaceId: 1, device: 'web' }));
 
 describe('docs/contracts/courses/derive.json build', () => {
 	for (const c of derive.build ?? []) {
@@ -32,7 +33,14 @@ describe('docs/contracts/courses/derive.json build', () => {
 			const built = coursePayload(...c.args);
 			// Member order is part of the shape: the server stores the JSON text as sent.
 			expect(JSON.stringify(built)).toBe(JSON.stringify(c.expect));
-			expect(parseCourseEvent({ id: '01JD0000000000000000000001', ts: '2026-11-28T10:00:00Z', type: COURSE_EVENT, payload: built })).not.toBeNull();
+			expect(
+				parseCourseEvent({
+					id: '01JD0000000000000000000001',
+					ts: '2026-11-28T10:00:00Z',
+					type: COURSE_EVENT,
+					payload: built
+				})
+			).not.toBeNull();
 		});
 	}
 });

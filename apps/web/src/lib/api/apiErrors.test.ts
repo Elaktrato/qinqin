@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ApiError } from '#lib/api/client.ts';
 import { API_ERROR_KEYS, apiErrorText, errorText, loadErrorText } from './apiErrors';
 import { authErrorMessage } from './authErrors';
-import en from '#lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en/index.ts';
 
 // API errors are shown by code from the catalogue (spec "Server-side text"): the server's `message` stays an
 // English sentence for developers and logs; the client never shows it. The code list is the contract's
@@ -65,7 +65,7 @@ describe('apiError catalogue', () => {
 		);
 	});
 
-	it('errorText: a known code from the catalogue, anything else the screen\'s fallback, never the message', () => {
+	it("errorText: a known code from the catalogue, anything else the screen's fallback, never the message", () => {
 		expect(errorText(new ApiError(401, json('wrong_password', 'server English')), 'Could not save.')).toBe(
 			'The password is wrong.'
 		);

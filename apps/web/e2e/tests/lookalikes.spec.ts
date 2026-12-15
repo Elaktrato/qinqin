@@ -12,7 +12,10 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 const MEANING: Record<string, string> = { 喝: 'to drink', 渴: 'thirsty' };
 
-test('a look-alike set: recognised, then chosen in a word with a gap; the answers on the server', async ({ page, learner }) => {
+test('a look-alike set: recognised, then chosen in a word with a gap; the answers on the server', async ({
+	page,
+	learner
+}) => {
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '喝', reviewedDaysAgo: 2 }]);
@@ -28,13 +31,19 @@ test('a look-alike set: recognised, then chosen in a word with a gap; the answer
 	const asked = (await page.locator('p.shown').textContent())?.trim() ?? '';
 	expect(Object.keys(MEANING)).toContain(asked);
 	await expectNoSidewaysScroll(page, '/practice/look-alikes (recognise)');
-	await page.getByRole('group', { name: 'Choose its meaning' }).getByRole('button').filter({ hasText: MEANING[asked] }).click();
+	await page
+		.getByRole('group', { name: 'Choose its meaning' })
+		.getByRole('button')
+		.filter({ hasText: MEANING[asked] })
+		.click();
 	await expect(page.getByRole('status').filter({ hasText: 'Right' })).toContainText(`Right: ${asked}.`);
 	await expect(page.getByRole('list', { name: 'The characters of the set' }).getByRole('listitem')).toHaveCount(2);
 	await expectNoSidewaysScroll(page, '/practice/look-alikes (answer)');
 
 	await expect
-		.poll(async () => (await learner.api.events(ws)).filter((e) => e.type === 'drill.look-alikes').map((e) => e.payload))
+		.poll(async () =>
+			(await learner.api.events(ws)).filter((e) => e.type === 'drill.look-alikes').map((e) => e.payload)
+		)
 		.toEqual([{ item: '喝渴', mode: 'recognise', grade: 3, asked, given: asked }]);
 
 	// The next round: the set has an answer, so it asks the word with a gap.
@@ -43,13 +52,24 @@ test('a look-alike set: recognised, then chosen in a word with a gap; the answer
 	const gap = (await page.locator('p.gap').textContent())?.trim() ?? '';
 	const right = gap === '＿茶' ? '喝' : '渴';
 	await expectNoSidewaysScroll(page, '/practice/look-alikes (choose)');
-	await page.getByRole('group', { name: 'Choose the character' }).getByRole('button', { name: right === '喝' ? '渴' : '喝' }).click();
+	await page
+		.getByRole('group', { name: 'Choose the character' })
+		.getByRole('button', { name: right === '喝' ? '渴' : '喝' })
+		.click();
 	await expect(page.getByRole('status').filter({ hasText: 'Not quite' })).toContainText(`it is ${right}`);
 	await expect
 		.poll(async () => (await learner.api.events(ws)).filter((e) => e.type === 'drill.look-alikes').length)
 		.toBe(2);
-	const last = (await learner.api.events(ws)).filter((e) => e.type === 'drill.look-alikes').map((e) => e.payload as Record<string, unknown>);
-	expect(last).toContainEqual({ item: '喝渴', mode: 'choose', grade: 1, asked: right, given: right === '喝' ? '渴' : '喝' });
+	const last = (await learner.api.events(ws))
+		.filter((e) => e.type === 'drill.look-alikes')
+		.map((e) => e.payload as Record<string, unknown>);
+	expect(last).toContainEqual({
+		item: '喝渴',
+		mode: 'choose',
+		grade: 1,
+		asked: right,
+		given: right === '喝' ? '渴' : '喝'
+	});
 
 	// The back button (the Android shell's too) leaves the round.
 	await page.goto('/practice');

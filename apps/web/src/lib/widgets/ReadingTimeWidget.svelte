@@ -9,7 +9,6 @@
 	import type { WidgetStatus } from './types';
 	import { useSession } from '#lib/context/context.ts';
 
-
 	const session = useSession();
 
 	// Reading time (the reader feature): tracked time in the active workspace,
@@ -139,7 +138,7 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
 		gap: 0.6rem 0.75rem;
-		margin: 0.9rem 0 0;
+		margin: 0;
 	}
 
 	.totals dt {

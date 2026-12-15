@@ -51,16 +51,28 @@ describe('browseView', () => {
 	it('keeps credits and omits empty levels', () => {
 		const v = browseView([{ ...pack, lessons: [pack.lessons![0]] }], [], new Map());
 		expect(v.levels.map((l) => l.id)).toEqual(['l1']);
-		expect(v.credits).toEqual([{ packId: 'p', packName: 'Pack', license: 'CC0-1.0', attribution: 'me', version: '1' }]);
+		expect(v.credits).toEqual([
+			{ packId: 'p', packName: 'Pack', license: 'CC0-1.0', attribution: 'me', version: '1' }
+		]);
 	});
 	it('groups a full seven-level pack of 350 lessons', () => {
 		const names = ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6', 'HSK 7–9'];
 		const full: PackInfo = {
 			...pack,
 			packId: 'zh-grammar',
-			levels: names.map((name, i) => ({ id: `hsk-${i + 1}`, name: `Level ${i + 1}`, schemeLevels: [{ scheme: 'hsk-words', level: name }] })),
+			levels: names.map((name, i) => ({
+				id: `hsk-${i + 1}`,
+				name: `Level ${i + 1}`,
+				schemeLevels: [{ scheme: 'hsk-words', level: name }]
+			})),
 			lessons: names.flatMap((_, i) =>
-				Array.from({ length: 50 }, (_, j) => ({ id: `l${i + 1}-${j}`, level: `hsk-${i + 1}`, title: `Lesson ${j}`, summary: '', examples: 5 }))
+				Array.from({ length: 50 }, (_, j) => ({
+					id: `l${i + 1}-${j}`,
+					level: `hsk-${i + 1}`,
+					title: `Lesson ${j}`,
+					summary: '',
+					examples: 5
+				}))
 			)
 		};
 		const v = browseView([full], [{ packId: 'hsk-words', levels: names.map((name) => ({ name })) }], new Map());
@@ -70,9 +82,26 @@ describe('browseView', () => {
 		expect(v.levels[6].badges).toEqual(['≈ HSK 7–9']);
 	});
 	it('gives each learned lesson its review status at now (#181)', () => {
-		const state = { point: 'p:a', learnedAt: '2026-01-01T00:00:00Z', reviews: 1, lastReviewed: '2026-01-02T00:00:00Z', firstReviewAt: 0, due: '2026-01-03T00:00:00Z', stability: 1, difficulty: 5, state: 2 };
-		const [a, b] = rowsOf(browseView([pack], [], new Map(), new Map([['p:a', state]]), Date.parse('2026-01-04T00:00:00Z')));
-		expect(a.review).toEqual({ due: true, dueAt: '2026-01-03T00:00:00Z', lastReviewed: '2026-01-02T00:00:00Z', learnedAt: '2026-01-01T00:00:00Z' });
+		const state = {
+			point: 'p:a',
+			learnedAt: '2026-01-01T00:00:00Z',
+			reviews: 1,
+			lastReviewed: '2026-01-02T00:00:00Z',
+			firstReviewAt: 0,
+			due: '2026-01-03T00:00:00Z',
+			stability: 1,
+			difficulty: 5,
+			state: 2
+		};
+		const [a, b] = rowsOf(
+			browseView([pack], [], new Map(), new Map([['p:a', state]]), Date.parse('2026-01-04T00:00:00Z'))
+		);
+		expect(a.review).toEqual({
+			due: true,
+			dueAt: '2026-01-03T00:00:00Z',
+			lastReviewed: '2026-01-02T00:00:00Z',
+			learnedAt: '2026-01-01T00:00:00Z'
+		});
 		expect(b.review).toBeNull();
 	});
 });
@@ -107,9 +136,30 @@ describe('browseView with a second pack that names the first (sameAs)', () => {
 			{ id: 'n3', name: 'N3', schemeLevels: [] }
 		],
 		lessons: [
-			{ id: 'mashou', level: 'n5', title: '〜ましょう', summary: '', examples: 3, sameAs: ['ja-grammar:n5-mashou'] },
-			{ id: 'masen-ka', level: 'n5', title: '〜ませんか', summary: '', examples: 3, sameAs: ['ja-grammar:n5-mashou'] },
-			{ id: 'deshou', level: 'n5', title: '〜でしょう', summary: '', examples: 3, sameAs: ['ja-grammar:n4-deshou'] },
+			{
+				id: 'mashou',
+				level: 'n5',
+				title: '〜ましょう',
+				summary: '',
+				examples: 3,
+				sameAs: ['ja-grammar:n5-mashou']
+			},
+			{
+				id: 'masen-ka',
+				level: 'n5',
+				title: '〜ませんか',
+				summary: '',
+				examples: 3,
+				sameAs: ['ja-grammar:n5-mashou']
+			},
+			{
+				id: 'deshou',
+				level: 'n5',
+				title: '〜でしょう',
+				summary: '',
+				examples: 3,
+				sameAs: ['ja-grammar:n4-deshou']
+			},
 			{ id: 'ya', level: 'n5', title: '〜や', summary: '', examples: 3 },
 			{ id: 'gone', level: 'n4', title: '〜x', summary: '', examples: 3, sameAs: ['ja-grammar:nope'] },
 			{ id: 'n3-only', level: 'n3', title: '〜わけ', summary: '', examples: 3 }
@@ -173,7 +223,14 @@ describe('the topic filter (#373)', () => {
 		language: 'ja',
 		levels: [{ id: 'n5', name: 'Level N5', schemeLevels: [] }],
 		lessons: [
-			{ id: 'n5-mashou', level: 'n5', title: 'ましょう', summary: '', examples: 6, tags: ['suggestion', 'invitation'] },
+			{
+				id: 'n5-mashou',
+				level: 'n5',
+				title: 'ましょう',
+				summary: '',
+				examples: 6,
+				tags: ['suggestion', 'invitation']
+			},
 			{ id: 'n5-wa-ga', level: 'n5', title: 'は and が', summary: '', examples: 6 }
 		]
 	};
@@ -187,7 +244,15 @@ describe('the topic filter (#373)', () => {
 			{ id: 'n3', name: 'N3', schemeLevels: [] }
 		],
 		lessons: [
-			{ id: 'mashou', level: 'n5', title: '〜ましょう', summary: '', examples: 3, sameAs: ['ja-grammar:n5-mashou'], tags: ['suggestion', 'invitation'] },
+			{
+				id: 'mashou',
+				level: 'n5',
+				title: '〜ましょう',
+				summary: '',
+				examples: 3,
+				sameAs: ['ja-grammar:n5-mashou'],
+				tags: ['suggestion', 'invitation']
+			},
 			{ id: 'ya', level: 'n5', title: '〜や', summary: '', examples: 3, tags: ['example', 'particle'] },
 			{ id: 'wake', level: 'n3', title: '〜わけ', summary: '', examples: 3, tags: ['reason'] }
 		]
@@ -204,9 +269,16 @@ describe('the topic filter (#373)', () => {
 		expect(rowsOf(v).map((r) => r.id)).toEqual(['n5-mashou']);
 		expect(rowsOf(v)[0].also.map((a) => a.id)).toEqual(['mashou']);
 		const reason = browseView([other, own], [], new Map(), new Map(), 0, 'reason');
-		expect(reason.levels.map((l) => [l.id, l.groups.map((g) => g.packId)])).toEqual([['n3', ['ja-grammar-openjlpt']]]);
+		expect(reason.levels.map((l) => [l.id, l.groups.map((g) => g.packId)])).toEqual([
+			['n3', ['ja-grammar-openjlpt']]
+		]);
 		// No topic: every row; the credits never change.
-		expect(rowsOf(browseView([other, own], [], new Map(), new Map(), 0, '')).map((r) => r.id)).toEqual(['n5-mashou', 'n5-wa-ga', 'ya', 'wake']);
+		expect(rowsOf(browseView([other, own], [], new Map(), new Map(), 0, '')).map((r) => r.id)).toEqual([
+			'n5-mashou',
+			'n5-wa-ga',
+			'ya',
+			'wake'
+		]);
 		expect(reason.credits.map((c) => c.packId)).toEqual(['ja-grammar', 'ja-grammar-openjlpt']);
 	});
 });
@@ -226,20 +298,39 @@ describe('pointGlyph (#360)', () => {
 	});
 	it('a title written wholly in the language is the glyph; the summary is the label', () => {
 		expect(pointGlyph('〜は', 'Topic marker')).toEqual({ glyph: '〜は', label: 'Topic marker' });
-		expect(pointGlyph('〜が（subject）', 'Subject marker')).toEqual({ glyph: '〜が（subject）', label: 'Subject marker' });
+		expect(pointGlyph('〜が（subject）', 'Subject marker')).toEqual({
+			glyph: '〜が（subject）',
+			label: 'Subject marker'
+		});
 	});
 	it('a title in the interface language has no glyph', () => {
-		expect(pointGlyph('Modal verbs: 会 能 想 要 可以')).toEqual({ glyph: null, label: 'Modal verbs: 会 能 想 要 可以' });
+		expect(pointGlyph('Modal verbs: 会 能 想 要 可以')).toEqual({
+			glyph: null,
+			label: 'Modal verbs: 会 能 想 要 可以'
+		});
 		expect(pointGlyph('Prefixes 小- and 第-')).toEqual({ glyph: null, label: 'Prefixes 小- and 第-' });
 		expect(pointGlyph('')).toEqual({ glyph: null, label: '' });
 	});
 	it('a long form before the colon is not a glyph', () => {
-		expect(pointGlyph('虽然……但是……还是……: although')).toEqual({ glyph: null, label: '虽然……但是……还是……: although' });
+		expect(pointGlyph('虽然……但是……还是……: although')).toEqual({
+			glyph: null,
+			label: '虽然……但是……还是……: although'
+		});
 	});
 });
 
 describe('browseView stages and counts (#360)', () => {
-	const learned = { point: 'p:a', due: '2026-01-10T00:00:00Z', stability: 30, difficulty: 5, state: 2, learnedAt: '', reviews: 2, lastReviewed: null, firstReviewAt: null };
+	const learned = {
+		point: 'p:a',
+		due: '2026-01-10T00:00:00Z',
+		stability: 30,
+		difficulty: 5,
+		state: 2,
+		learnedAt: '',
+		reviews: 2,
+		lastReviewed: null,
+		firstReviewAt: null
+	};
 	it('gives each row its stage from the shared module and each level its learned count', () => {
 		const progress = new Map([
 			['p:a', done],
@@ -254,7 +345,10 @@ describe('browseView stages and counts (#360)', () => {
 		expect(rowsOf(browseView([pack], [], new Map())).map((r) => r.stage)).toEqual(['none', 'none']);
 	});
 	it('searches the titles and summaries', () => {
-		const p = { ...pack, lessons: [{ ...pack.lessons![0], title: '了: done', summary: 'Completed action' }, pack.lessons![1]] };
+		const p = {
+			...pack,
+			lessons: [{ ...pack.lessons![0], title: '了: done', summary: 'Completed action' }, pack.lessons![1]]
+		};
 		expect(rowsOf(browseView([p], [], new Map(), new Map(), 0, '', '了')).map((r) => r.id)).toEqual(['a']);
 		expect(rowsOf(browseView([p], [], new Map(), new Map(), 0, '', 'COMPLETED')).map((r) => r.id)).toEqual(['a']);
 		expect(browseView([p], [], new Map(), new Map(), 0, '', 'zzz').levels).toEqual([]);

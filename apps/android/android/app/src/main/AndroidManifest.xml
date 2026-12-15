@@ -30,7 +30,8 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
 
-            <!-- Long-press the launcher icon: "Change server" (an escape hatch when the saved server is not qinqin). -->
+            <!-- Long-press the launcher icon: Study, Look up, Add a word (#468) and "Change server" (an escape hatch when
+                 the saved server is not qinqin). -->
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 
         </activity>
@@ -48,6 +49,15 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- The launcher shortcut "Change server" lands here (not exported: the launcher starts shortcuts as this app, no
+             other app reaches it) and tells MainActivity in-process (#424 review). -->
+        <activity
+            android:name=".ChangeServerActivity"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:exported="false" />
+
         <!-- A notification tap lands here (not exported: only our PendingIntent reaches it), hands its route to the app in-process and opens MainActivity. -->
         <activity
             android:name=".NotificationTapActivity"
@@ -63,6 +73,23 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
+        </receiver>
+
+        <!-- The home-screen widget (#468): exported, as a widget provider must be (the system's widget service sends it
+             APPWIDGET_UPDATE). Its own alarm and the clock and time zone changes only redraw it from the stored counts;
+             it never asks the server. -->
+        <receiver
+            android:name=".StudyWidget"
+            android:label="@string/widget_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_study" />
         </receiver>
 
         <provider
@@ -101,4 +128,9 @@
          WebView's audio capture. Recordings stay on the device: nothing is uploaded. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Android 17 (#459): an app that targets API 37 reaches nothing on the local network (its WebView included)
+         without this runtime permission, in the "Nearby devices" group. The first-run screen asks for it only when the
+         server is on a private address (the plain-http rule, LocalNetwork); a server on the internet never needs it.
+         Below Android 17 it does not exist and is never asked for. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 </manifest>

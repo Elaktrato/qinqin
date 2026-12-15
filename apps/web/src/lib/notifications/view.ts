@@ -11,7 +11,9 @@ export function itemText(it: NotificationItem): string {
 		case 'friendRequest':
 			return t('inbox.item.friendRequest', { name });
 		case 'cheer':
-			return it.phase === 'studyTogether' ? t('inbox.item.studyTogether', { name }) : t('inbox.item.cheer', { name });
+			return it.phase === 'studyTogether'
+				? t('inbox.item.studyTogether', { name })
+				: t('inbox.item.cheer', { name });
 		case 'upvote':
 			return t('inbox.item.upvote', { count: it.count, word: it.subject });
 		case 'deckComment':
@@ -23,8 +25,10 @@ export function itemText(it: NotificationItem): string {
 		case 'journalCorrection':
 			return t('inbox.item.journalCorrection', { count: it.count, name });
 		case 'challenge':
-			if (it.phase === 'lastDay') return t('inbox.item.challengeLastDay', { group: it.detail, challenge: it.subject });
-			if (it.phase === 'halfway') return t('inbox.item.challengeHalfway', { group: it.detail, challenge: it.subject });
+			if (it.phase === 'lastDay')
+				return t('inbox.item.challengeLastDay', { group: it.detail, challenge: it.subject });
+			if (it.phase === 'halfway')
+				return t('inbox.item.challengeHalfway', { group: it.detail, challenge: it.subject });
 			return t('inbox.item.challengeStart', { group: it.detail, challenge: it.subject });
 		case 'announcement':
 			return t('inbox.item.announcement', { title: it.subject });

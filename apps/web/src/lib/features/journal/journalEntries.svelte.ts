@@ -18,9 +18,7 @@ const BADGE_LIMIT = 40;
 const PARALLEL = 4;
 
 function sortEntries(entries: JournalEntry[]): JournalEntry[] {
-	return [...entries].sort(
-		(a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt)
-	);
+	return [...entries].sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
 }
 
 export class JournalEntries {
@@ -102,7 +100,6 @@ export class JournalEntries {
 		this.reviews = new Map([...this.reviews, [id, reviewSummary(review)]]);
 	}
 }
-
 
 /** journalEntriesFor: one store per workspace for the app's column. */
 export function journalEntriesFor(cache: JournalEntriesCache, workspaceId: number): JournalEntries {

@@ -108,7 +108,8 @@ describe('parseWeightString', () => {
 			expect(r.w).toHaveLength(21);
 			const stored = validWeights(JSON.parse(JSON.stringify(r.w)));
 			expect(stored).toEqual(r.w);
-			const set: ParamSet | null = stored === null ? null : { id: 'X', w: stored, createdAt: 'c', source: 'imported' };
+			const set: ParamSet | null =
+				stored === null ? null : { id: 'X', w: stored, createdAt: 'c', source: 'imported' };
 			expect(resolveState(set ? [set] : [], { setId: 'X' }).w).toEqual(r.w);
 		}
 	});
@@ -119,7 +120,9 @@ describe('parseWeightString', () => {
 	});
 
 	it('rejects a 17-number import whose converted weights leave the allowed range', () => {
-		const base = '0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61'.split(', ').map(Number);
+		const base = '0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61'
+			.split(', ')
+			.map(Number);
 		const high4 = [...base];
 		high4[4] = 9;
 		high4[5] = 1;
@@ -234,7 +237,11 @@ describe('docs/contracts/scheduler/fsrs.json: weights and the active set', () =>
 				expect(validWeights(c.w)).toEqual(c.expect.migrated);
 			} else {
 				expect(got.ok).toBe(false);
-				if (!got.ok) expect(reasonOf(got.error)).toEqual({ reason: c.expect.reason, ...(c.expect.position ? { position: c.expect.position } : {}) });
+				if (!got.ok)
+					expect(reasonOf(got.error)).toEqual({
+						reason: c.expect.reason,
+						...(c.expect.position ? { position: c.expect.position } : {})
+					});
 				expect(validWeights(c.w)).toBeNull();
 			}
 		});
@@ -244,7 +251,9 @@ describe('docs/contracts/scheduler/fsrs.json: weights and the active set', () =>
 			const state = resolveState(c.sets, c.active);
 			expect(state.sets.map((s) => s.id)).toEqual(c.expect.order);
 			expect(state.active?.id ?? null).toBe(c.expect.active);
-			expect(state.w).toEqual(c.expect.w === 'default' ? fixture.parameters.w : c.sets.find((s) => s.id === c.expect.w)!.w);
+			expect(state.w).toEqual(
+				c.expect.w === 'default' ? fixture.parameters.w : c.sets.find((s) => s.id === c.expect.w)!.w
+			);
 			expect(state.pointer).toBe(c.expect.pointer);
 		});
 	}

@@ -34,11 +34,25 @@ import {
 
 interface DrillsFixture {
 	rule: string;
-	constants: { eventPrefix: string; feature: string; maxIdLength: number; maxItemLength: number; reservedIds: string[] };
+	constants: {
+		eventPrefix: string;
+		feature: string;
+		maxIdLength: number;
+		maxItemLength: number;
+		reservedIds: string[];
+	};
 	registry: string[];
 	ids: { name: string; id: unknown; valid: boolean }[];
 	items: { name: string; item: unknown; valid: boolean }[];
-	build: { name: string; drill: string; item: string; mode: string; grade: 1 | 2 | 3 | 4; extra?: Record<string, string>; expect: { type: string; payload: unknown } }[];
+	build: {
+		name: string;
+		drill: string;
+		item: string;
+		mode: string;
+		grade: 1 | 2 | 3 | 4;
+		extra?: Record<string, string>;
+		expect: { type: string; payload: unknown };
+	}[];
 	parse: { name: string; event: StudyEvent; expect: Record<string, unknown> | null }[];
 }
 const drills = drillsFixture as unknown as DrillsFixture;
@@ -57,7 +71,16 @@ interface ScheduleFixture {
 		now: string;
 		clock: ClockCase[];
 		events: StudyEvent[];
-		items: { drill: string; item: string; due: string; stability: number; difficulty: number; state: number; answers: number; retrievability: number }[];
+		items: {
+			drill: string;
+			item: string;
+			due: string;
+			stability: number;
+			difficulty: number;
+			state: number;
+			answers: number;
+			retrievability: number;
+		}[];
 	}[];
 }
 const schedule = scheduleFixture as unknown as ScheduleFixture;
@@ -65,8 +88,21 @@ const schedule = scheduleFixture as unknown as ScheduleFixture;
 interface PickFixture {
 	rule: string;
 	constants: { roundSize: number; newPerRound: number };
-	round: { name: string; now: string; drill: string; items: string[]; events: StudyEvent[]; expect: { item: string; why: string }[] }[];
-	weakest: { name: string; now: string; candidates: { drill: string; items: string[] }[]; events: StudyEvent[]; expect: { drill: string; item: string }[] }[];
+	round: {
+		name: string;
+		now: string;
+		drill: string;
+		items: string[];
+		events: StudyEvent[];
+		expect: { item: string; why: string }[];
+	}[];
+	weakest: {
+		name: string;
+		now: string;
+		candidates: { drill: string; items: string[] }[];
+		events: StudyEvent[];
+		expect: { drill: string; item: string }[];
+	}[];
 }
 const pick = pickFixture as unknown as PickFixture;
 
@@ -94,7 +130,9 @@ describe('docs/contracts/drills/drills.json', () => {
 		it(`build: ${c.name}`, () => {
 			expect(drillEventType(c.drill)).toBe(c.expect.type);
 			// Member order is part of the shape: the server stores the JSON text as sent.
-			expect(JSON.stringify(drillPayload(c.item, c.mode, c.grade, c.extra))).toBe(JSON.stringify(c.expect.payload));
+			expect(JSON.stringify(drillPayload(c.item, c.mode, c.grade, c.extra))).toBe(
+				JSON.stringify(c.expect.payload)
+			);
 		});
 	}
 	for (const c of drills.parse) {
@@ -119,7 +157,10 @@ describe('the generated fixtures', () => {
 	it('schedule.json and pick.json are what the oracle writes', () => {
 		const repo = resolve(__dirname, '../../../../..');
 		// Exits 1 (and throws here) when a file differs from a fresh run.
-		execFileSync(process.execPath, [resolve(repo, 'scripts/contracts/gen-drills-fixtures.mjs'), '--check'], { cwd: repo, stdio: 'pipe' });
+		execFileSync(process.execPath, [resolve(repo, 'scripts/contracts/gen-drills-fixtures.mjs'), '--check'], {
+			cwd: repo,
+			stdio: 'pipe'
+		});
 	});
 });
 

@@ -12,4 +12,6 @@
 	<title>{pageTitle(t('challenges.title'))}</title>
 </svelte:head>
 
-<div class="page-body">{#key id}<ChallengePage {id} />{/key}</div>
+<div class="page-body">
+	{#key id}<ChallengePage {id} />{/key}
+</div>

@@ -19,7 +19,16 @@
 	import { markEvent } from './marks';
 	import { cardSessionConfig } from './practise';
 	import { LEAVE_AFTER } from '#lib/studycore/notebook.ts';
-	import { NOTEBOOK_HREF, PRACTISE_HREF, notebookSections, notebookTabs, parseNotebookRoute, practiseRound, tabRows, type NotebookTab } from './view';
+	import {
+		NOTEBOOK_HREF,
+		PRACTISE_HREF,
+		notebookSections,
+		notebookTabs,
+		parseNotebookRoute,
+		practiseRound,
+		tabRows,
+		type NotebookTab
+	} from './view';
 
 	let { rest }: { rest: string } = $props();
 
@@ -110,7 +119,9 @@
 	async function record(entry: RoundEntry, answer: DrillAnswerInput): Promise<boolean> {
 		const ws = workspace;
 		if (ws === null) return false;
-		const kept = await session.outbox.recordEvent(answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade, Date.now(), answer.extra));
+		const kept = await session.outbox.recordEvent(
+			answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade, Date.now(), answer.extra)
+		);
 		return kept !== null;
 	}
 </script>
@@ -125,13 +136,24 @@
 		<StateNote kind="no-workspace" text={t('study.notebook.chooseWorkspace')} />
 	{:else if error}
 		<PageHead {title} back={route.view === 'practise' ? NOTEBOOK_HREF : '/study'} />
-		<StateNote kind="error" text={error} action={{ label: t('common.action.retry'), onclick: () => (generation += 1) }} />
+		<StateNote
+			kind="error"
+			text={error}
+			action={{ label: t('common.action.retry'), onclick: () => (generation += 1) }}
+		/>
 	{:else if data === null}
 		<PageHead {title} back={route.view === 'practise' ? NOTEBOOK_HREF : '/study'} />
 		<Skeleton count={5} />
 	{:else if route.view === 'practise'}
 		{#key generation}
-			<RoundView {title} entries={round} drills={[...data.ctx.drills.values()]} {record} backHref={NOTEBOOK_HREF} onAgain={practiseAgain} />
+			<RoundView
+				{title}
+				entries={round}
+				drills={[...data.ctx.drills.values()]}
+				{record}
+				backHref={NOTEBOOK_HREF}
+				onAgain={practiseAgain}
+			/>
 		{/key}
 	{:else}
 		<PageHead {title} back="/study" />
@@ -142,7 +164,12 @@
 			<StateNote kind="empty" title={t('study.notebook.emptyTitle')} text={t('study.notebook.empty')} />
 		{:else}
 			{#if tabs.length > 2}
-				<Tabs label={t('study.notebook.tabs')} tabs={tabs.map((x) => ({ id: x.id, label: x.label }))} bind:selected={tab} scroll />
+				<Tabs
+					label={t('study.notebook.tabs')}
+					tabs={tabs.map((x) => ({ id: x.id, label: x.label }))}
+					bind:selected={tab}
+					scroll
+				/>
 			{/if}
 			<ul class="items">
 				{#each rows as row (row.key)}
@@ -156,23 +183,37 @@
 								tone="bad"
 								chevron={false}
 							>
-								{#snippet lead()}<span class="what" lang={row.inStudyLanguage ? workspace.language : undefined}>{row.title}</span>{/snippet}
+								{#snippet lead()}<span
+										class="what"
+										lang={row.inStudyLanguage ? workspace.language : undefined}
+									>
+										{row.title}
+									</span>{/snippet}
 							</Row>
 						</div>
-						<IconButton icon="close" disabled={busy} label={t('study.notebook.removeLabel', { item: row.title })} onclick={() => remove(row.key, row.title)} />
+						<IconButton
+							icon="close"
+							disabled={busy}
+							label={t('study.notebook.removeLabel', { item: row.title })}
+							onclick={() => remove(row.key, row.title)}
+						/>
 					</li>
 				{/each}
 			</ul>
 			<div class="actions">
 				{#if round.length > 0}
-					<Button variant="primary" wide href={PRACTISE_HREF}>{t('study.notebook.practise.button', { count: round.length })}</Button>
+					<Button variant="primary" wide href={PRACTISE_HREF}>
+						{t('study.notebook.practise.button', { count: round.length })}
+					</Button>
 				{/if}
 				{#if data.dueCards.length > 0}
-					<Button variant={round.length > 0 ? 'secondary' : 'primary'} wide onclick={reviewCards}
-						>{t('study.notebook.practise.reviewCardsCount', { count: data.dueCards.length })}</Button
-					>
+					<Button variant={round.length > 0 ? 'secondary' : 'primary'} wide onclick={reviewCards}>
+						{t('study.notebook.practise.reviewCardsCount', { count: data.dueCards.length })}
+					</Button>
 				{/if}
-				<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirmClear = true)}>{t('study.notebook.clear')}</Button>
+				<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirmClear = true)}>
+					{t('study.notebook.clear')}
+				</Button>
 			</div>
 		{/if}
 	{/if}

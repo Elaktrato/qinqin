@@ -80,15 +80,25 @@
 							<span class="title" lang={b.language}>{b.title}</span>
 							<span class="meta">
 								{#if b.author}<span lang={b.language}>{b.author}</span> ·
-								{/if}{t('reader.shared.by', { name: b.owner.username, groups: b.groups.map((g) => g.name).join(', ') })}
+								{/if}{t('reader.shared.by', {
+									name: b.owner.username,
+									groups: b.groups.map((g) => g.name).join(', ')
+								})}
 							</span>
 						</div>
 						<div class="actions">
-							<Button variant="primary" disabled={busy} aria-label={t('reader.shared.readNamed', { title: b.title })} onclick={() => read(b)}
-								>{t('reader.shared.read')}</Button
+							<Button
+								variant="primary"
+								disabled={busy}
+								aria-label={t('reader.shared.readNamed', { title: b.title })}
+								onclick={() => read(b)}
 							>
+								{t('reader.shared.read')}
+							</Button>
 							{#each b.groups.filter((g) => g.admin) as g (g.id)}
-								<Button tone="danger" disabled={busy} onclick={() => remove(b, g.id, g.name)}>{t('reader.shared.remove', { group: g.name })}</Button>
+								<Button tone="danger" disabled={busy} onclick={() => remove(b, g.id, g.name)}>
+									{t('reader.shared.remove', { group: g.name })}
+								</Button>
 							{/each}
 							<Button disabled={busy} onclick={() => (reporting = b)}>{t('reader.shared.report')}</Button>
 						</div>

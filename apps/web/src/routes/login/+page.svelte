@@ -7,7 +7,13 @@
 	import { apiErrorBody } from '#lib/api/client.ts';
 	import { getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
 	import { emailLoginStart, mfaSendEmail } from '#lib/api/mfa.ts';
-	import { firstMethod, otherMethods, usableMethods, type MfaChallenge, type MfaMethod } from '#lib/account/loginFlow.ts';
+	import {
+		firstMethod,
+		otherMethods,
+		usableMethods,
+		type MfaChallenge,
+		type MfaMethod
+	} from '#lib/account/loginFlow.ts';
 	import { browserPasskeys, PasskeyCancelled, passkeySecondStep, passkeySignIn } from '#lib/account/passkeyFlow.ts';
 	import { conditionalSupported, passkeysSupported } from '#lib/account/webauthn.ts';
 	import { codeFailure, otpAttrs, otpComplete, resendText, reconcileOtp } from '#lib/account/otpInput.ts';
@@ -88,8 +94,11 @@
 			const body = await passkeySignIn(deps, { conditional: true, signal: autofill.signal });
 			await settled(await app.auth.completeLogin(body));
 		} catch (err) {
-			// Cancelled or aborted: nothing to say; a refusal is said like the button's.
-			if (!(err instanceof PasskeyCancelled) && autofill && !autofill.signal.aborted) {
+			// Cancelled or aborted: nothing to say; a refusal is said like the button's. A browser that announces
+			// conditional UI but has no authenticator for it (NotSupportedError, as headless Chromium) is quiet too:
+			// nobody asked for a passkey, and the button still says what is wrong when they do.
+			const unsupported = err instanceof DOMException && err.name === 'NotSupportedError';
+			if (!(err instanceof PasskeyCancelled) && !unsupported && autofill && !autofill.signal.aborted) {
 				error = authErrorMessage(err, t('auth.signIn.passkeyFailed'));
 			}
 		} finally {
@@ -216,7 +225,10 @@
 	function submitCode(event: SubmitEvent) {
 		event.preventDefault();
 		if (!mfa || !otpComplete(code, method)) return;
-		void run(async () => settled(await app.auth.completeMfa(mfa!.challenge, method, code)), t('account.verify.checkFailed'));
+		void run(
+			async () => settled(await app.auth.completeMfa(mfa!.challenge, method, code)),
+			t('account.verify.checkFailed')
+		);
 	}
 
 	function pick(next: MfaMethod) {
@@ -251,10 +263,14 @@
 	function submitEmailLogin(event: SubmitEvent) {
 		event.preventDefault();
 		if (!otpComplete(code, 'email')) return;
-		void run(async () => settled(await app.auth.completeEmailLogin(codeChallenge, code)), t('account.verify.checkFailed'));
+		void run(
+			async () => settled(await app.auth.completeEmailLogin(codeChallenge, code)),
+			t('account.verify.checkFailed')
+		);
 	}
 
-	const cleanFor = (as: MfaMethod) => (input: HTMLInputElement, composing: boolean) => reconcileOtp(input, as, composing);
+	const cleanFor = (as: MfaMethod) => (input: HTMLInputElement, composing: boolean) =>
+		reconcileOtp(input, as, composing);
 
 	function otherLabel(other: MfaMethod): string {
 		if (other === 'recovery') return t('auth.mfa.useRecovery');
@@ -279,8 +295,16 @@
 		{#snippet under()}
 			{#if shellServer}
 				<p class="server">
-					{#if secure}<Icon name="lock" size="s" />{/if}<span>{shellServer}</span><span aria-hidden="true">·</span>
-					<Button variant="plain" onclick={() => void changeServer()} aria-label={t('nav.account.changeServer')}>{t('auth.signIn.changeServer')}</Button>
+					{#if secure}<Icon name="lock" size="s" />{/if}<span>{shellServer}</span><span aria-hidden="true">
+						·
+					</span>
+					<Button
+						variant="plain"
+						onclick={() => void changeServer()}
+						aria-label={t('nav.account.changeServer')}
+					>
+						{t('auth.signIn.changeServer')}
+					</Button>
 				</p>
 			{/if}
 		{/snippet}
@@ -315,30 +339,41 @@
 				<p class="error" role="alert">{error}</p>
 			{/if}
 
-			<Button type="submit" variant="primary" wide busy={busy}
-				>{busy ? t('auth.signIn.signingIn') : t('auth.signIn.submit')}</Button
-			>
+			<Button type="submit" variant="primary" wide {busy}>
+				{busy ? t('auth.signIn.signingIn') : t('auth.signIn.submit')}
+			</Button>
 		</form>
 
 		{#if options?.emailCodeLogin || canPasskey}
 			<div class="ways">
 				{#if options?.emailCodeLogin}
-					<Button variant="plain" onclick={() => enter('emailStart')}>{t('auth.signIn.emailCodeLink')}</Button>
+					<Button variant="plain" onclick={() => enter('emailStart')}>
+						{t('auth.signIn.emailCodeLink')}
+					</Button>
 				{/if}
 				{#if canPasskey}
-					<Button variant="plain" disabled={busy} onclick={signInWithPasskey}>{t('auth.signIn.passkey')}</Button>
+					<Button variant="plain" disabled={busy} onclick={signInWithPasskey}>
+						{t('auth.signIn.passkey')}
+					</Button>
 				{/if}
 			</div>
 		{/if}
 		{#if options && !options.passwordReset}
 			<p class="hint">{t('auth.signIn.forgotAsk')}</p>
 		{/if}
-		<ProviderButtons providers={options?.providers} disabled={busy} heading={t('auth.oidc.orSignInWith')} onstart={stopAutofill} />
+		<ProviderButtons
+			providers={options?.providers}
+			disabled={busy}
+			heading={t('auth.oidc.orSignInWith')}
+			onstart={stopAutofill}
+		/>
 
 		{#snippet footer()}
 			{#if options?.registration === 'open' || options?.registration === 'approval'}
 				<p>
-					<Msg key="auth.signIn.noAccount">{#snippet link(text: string)}<a href="/register">{text}</a>{/snippet}</Msg>
+					<Msg key="auth.signIn.noAccount">
+						{#snippet link(text: string)}<a href="/register">{text}</a>{/snippet}
+					</Msg>
 				</p>
 			{:else if options?.registration === 'invite'}
 				<p>{t('auth.signIn.invite')}</p>
@@ -349,21 +384,27 @@
 	<AuthScreen
 		bind:this={screenRef}
 		title={t('auth.mfa.title')}
-		sub={method === 'passkey' ? t('auth.mfa.passkeyIntro') : method === 'recovery' ? t('auth.mfa.recoveryIntro') : method === 'email' ? undefined : t('auth.mfa.appIntro')}
+		sub={method === 'passkey'
+			? t('auth.mfa.passkeyIntro')
+			: method === 'recovery'
+				? t('auth.mfa.recoveryIntro')
+				: method === 'email'
+					? undefined
+					: t('auth.mfa.appIntro')}
 		back={{ onclick: () => backToStart(''), label: t('auth.mfa.backToSignIn') }}
 	>
 		{#if method === 'passkey'}
 			{#if error}
 				<p class="error" role="alert">{error}</p>
 			{/if}
-			<Button variant="primary" wide busy={busy} onclick={answerWithPasskey}>{t('auth.mfa.passkeySubmit')}</Button>
+			<Button variant="primary" wide {busy} onclick={answerWithPasskey}>{t('auth.mfa.passkeySubmit')}</Button>
 		{:else}
 			<form onsubmit={submitCode}>
 				{#if method === 'email'}
 					<p class="intro">
-						<Msg key="auth.mfa.emailedTo" args={{ address: mfa.emailHint ?? t('auth.mfa.yourAddress') }}
-							>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg
-						>
+						<Msg key="auth.mfa.emailedTo" args={{ address: mfa.emailHint ?? t('auth.mfa.yourAddress') }}>
+							{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
+						</Msg>
 						{sentTo ? '' : t('auth.mfa.sending')}
 					</p>
 				{/if}
@@ -377,8 +418,14 @@
 						autocapitalize="characters"
 						spellcheck="false"
 						value={code}
-						oninput={(e) => (code = reconcileOtp(e.currentTarget as HTMLInputElement, 'recovery', (e as unknown as InputEvent).isComposing === true))}
-						oncompositionend={(e) => (code = reconcileOtp(e.currentTarget as HTMLInputElement, 'recovery', false))}
+						oninput={(e) =>
+							(code = reconcileOtp(
+								e.currentTarget as HTMLInputElement,
+								'recovery',
+								(e as unknown as InputEvent).isComposing === true
+							))}
+						oncompositionend={(e) =>
+							(code = reconcileOtp(e.currentTarget as HTMLInputElement, 'recovery', false))}
 						required
 					/>
 				{:else}
@@ -387,15 +434,17 @@
 				{#if error}
 					<p class="error" role="alert">{error}</p>
 				{/if}
-				<Button type="submit" variant="primary" wide busy={busy} disabled={!otpComplete(code, method)}
-					>{busy ? t('auth.mfa.checking') : t('common.action.continue')}</Button
-				>
+				<Button type="submit" variant="primary" wide {busy} disabled={!otpComplete(code, method)}>
+					{busy ? t('auth.mfa.checking') : t('common.action.continue')}
+				</Button>
 			</form>
 		{/if}
 		{#if method === 'email'}
 			<p class="resend">
 				<span class="hint">{resendText(resendLeft)}</span>
-				<Button variant="plain" disabled={busy || resendLeft > 0} onclick={sendMfaEmail}>{t('account.verify.sendNew')}</Button>
+				<Button variant="plain" disabled={busy || resendLeft > 0} onclick={sendMfaEmail}>
+					{t('account.verify.sendNew')}
+				</Button>
 			</p>
 		{/if}
 		{#if others.length > 0}
@@ -427,9 +476,9 @@
 			{#if error}
 				<p class="error" role="alert">{error}</p>
 			{/if}
-			<Button type="submit" variant="primary" wide busy={busy}
-				>{busy ? t('auth.emailLogin.sending') : t('auth.emailLogin.submit')}</Button
-			>
+			<Button type="submit" variant="primary" wide {busy}>
+				{busy ? t('auth.emailLogin.sending') : t('auth.emailLogin.submit')}
+			</Button>
 		</form>
 	</AuthScreen>
 {:else if view === 'emailCode'}
@@ -440,18 +489,28 @@
 		back={{ onclick: () => backToStart(''), label: t('auth.mfa.backToSignIn') }}
 	>
 		<form onsubmit={submitEmailLogin}>
-			<OtpField label={t('account.otp.emailCode')} name="code" bind:value={code} clean={cleanFor('email')} required />
+			<OtpField
+				label={t('account.otp.emailCode')}
+				name="code"
+				bind:value={code}
+				clean={cleanFor('email')}
+				required
+			/>
 			{#if error}
 				<p class="error" role="alert">{error}</p>
 			{/if}
-			<Button type="submit" variant="primary" wide busy={busy} disabled={!otpComplete(code, 'email')}
-				>{busy ? t('auth.mfa.checking') : t('auth.signIn.submit')}</Button
-			>
+			<Button type="submit" variant="primary" wide {busy} disabled={!otpComplete(code, 'email')}>
+				{busy ? t('auth.mfa.checking') : t('auth.signIn.submit')}
+			</Button>
 		</form>
 		<div class="quiet">
 			<span class="hint">{resendText(resendLeft)}</span>
-			<Button variant="plain" disabled={busy || resendLeft > 0} onclick={() => startEmailLogin()}>{t('account.verify.sendNew')}</Button>
-			<Button variant="plain" tone="muted" onclick={() => backToStart('')}>{t('auth.emailLogin.usePassword')}</Button>
+			<Button variant="plain" disabled={busy || resendLeft > 0} onclick={() => startEmailLogin()}>
+				{t('account.verify.sendNew')}
+			</Button>
+			<Button variant="plain" tone="muted" onclick={() => backToStart('')}>
+				{t('auth.emailLogin.usePassword')}
+			</Button>
 		</div>
 		<p class="sr-only" aria-live="polite">{live}</p>
 	</AuthScreen>

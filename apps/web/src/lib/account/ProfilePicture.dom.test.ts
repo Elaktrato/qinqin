@@ -2,7 +2,10 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 
-vi.mock('./avatarPicture', () => ({ OUTPUT_PX: 512, cropToBlob: vi.fn(async () => new Blob(['png'], { type: 'image/png' })) }));
+vi.mock('./avatarPicture', () => ({
+	OUTPUT_PX: 512,
+	cropToBlob: vi.fn(async () => new Blob(['png'], { type: 'image/png' }))
+}));
 
 import { cropToBlob } from './avatarPicture';
 import ProfilePicture from './ProfilePicture.svelte';
@@ -25,7 +28,10 @@ beforeEach(() => {
 			return answer ? answer() : new Response('jpg', { status: 200 });
 		})
 	);
-	Object.assign(URL, { createObjectURL: () => 'blob:chosen', revokeObjectURL: vi.fn() });
+	Object.assign(URL, {
+		createObjectURL: () => 'blob:chosen',
+		revokeObjectURL: vi.fn()
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -40,7 +46,10 @@ function fileInput(container: HTMLElement): HTMLInputElement {
 /** Chooses a picture and lets the browser "decode" it at w×h. */
 async function choose(container: HTMLElement, w = 800, h = 600): Promise<HTMLElement> {
 	const input = fileInput(container);
-	Object.defineProperty(input, 'files', { value: [new File(['x'], 'me.jpg', { type: 'image/jpeg' })], configurable: true });
+	Object.defineProperty(input, 'files', {
+		value: [new File(['x'], 'me.jpg', { type: 'image/jpeg' })],
+		configurable: true
+	});
 	await fireEvent.change(input);
 	const img = await waitFor(() => {
 		const el = container.querySelector('.crop img') as HTMLImageElement | null;
@@ -51,6 +60,42 @@ async function choose(container: HTMLElement, w = 800, h = 600): Promise<HTMLEle
 	Object.defineProperty(img, 'naturalHeight', { value: h, configurable: true });
 	await fireEvent.load(img);
 	return screen.getByRole('application', { name: 'Crop your picture' });
+}
+
+/**
+ * A touch screen with fingers on the crop area. jsdom 31.2 models one mouse (pointerId 1) and, as browsers do,
+ * refuses pointer capture for a pointer that is not active (NotFoundError "No active pointer with the given id");
+ * a dispatched pointerdown does not put a finger down. On a real touch screen a finger is an active pointer from
+ * touching until lifting, so the area's capture is checked against the fingers this screen has down.
+ */
+function touchScreen(area: HTMLElement) {
+	const down = new Set<number>();
+	const captured: number[] = [];
+	area.setPointerCapture = (pointerId: number) => {
+		if (!down.has(pointerId))
+			throw new DOMException(`No active pointer with the given id (${pointerId}) is found.`, 'NotFoundError');
+		captured.push(pointerId);
+	};
+	const at = (pointerId: number, clientX: number, clientY: number) => ({
+		pointerId,
+		pointerType: 'touch',
+		isPrimary: down.size === 0,
+		clientX,
+		clientY
+	});
+	return {
+		captured,
+		async down(pointerId: number, x: number, y: number) {
+			const init = at(pointerId, x, y);
+			down.add(pointerId);
+			await fireEvent.pointerDown(area, init);
+		},
+		move: (pointerId: number, x: number, y: number) => fireEvent.pointerMove(area, at(pointerId, x, y)),
+		async up(pointerId: number) {
+			await fireEvent.pointerUp(area, { pointerId, pointerType: 'touch' });
+			down.delete(pointerId);
+		}
+	};
 }
 
 describe('ProfilePicture', () => {
@@ -72,7 +117,9 @@ describe('ProfilePicture', () => {
 		const left = img.style.left;
 		await fireEvent.keyDown(area, { key: 'ArrowRight' });
 		expect(img.style.left).not.toBe(left);
-		const zoom = screen.getByRole('slider', { name: 'Zoom' }) as HTMLInputElement;
+		const zoom = screen.getByRole('slider', {
+			name: 'Zoom'
+		}) as HTMLInputElement;
 		expect(zoom.value).toBe('1');
 		await fireEvent.keyDown(area, { key: '+' });
 		expect(Number(zoom.value)).toBeGreaterThan(1);
@@ -82,23 +129,59 @@ describe('ProfilePicture', () => {
 		expect(parseFloat(img.style.width)).toBeCloseTo((240 / 600) * 3 * 800, 3);
 		await fireEvent.keyDown(area, { key: 'Escape' });
 		expect(container.querySelector('.crop')).toBeNull();
-		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Choose a picture' })));
+		await waitFor(() =>
+			expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Choose a picture' }))
+		);
 	});
 
 	it('drags with a pointer and pinches with two', async () => {
 		const { container } = render(ProfilePicture, { context: ctx.context });
 		const area = await choose(container);
+		const fingers = touchScreen(area);
 		const img = container.querySelector('.crop img') as HTMLImageElement;
 		const left = img.style.left;
-		await fireEvent.pointerDown(area, { pointerId: 1, clientX: 100, clientY: 100 });
-		await fireEvent.pointerMove(area, { pointerId: 1, clientX: 130, clientY: 100 });
+		await fingers.down(1, 100, 100);
+		await fingers.move(1, 130, 100);
 		expect(parseFloat(img.style.left)).toBeCloseTo(parseFloat(left) + 30, 5);
-		await fireEvent.pointerDown(area, { pointerId: 2, clientX: 150, clientY: 100 });
-		await fireEvent.pointerMove(area, { pointerId: 2, clientX: 170, clientY: 100 });
-		const zoom = screen.getByRole('slider', { name: 'Zoom' }) as HTMLInputElement;
+		await fingers.down(2, 150, 100);
+		await fingers.move(2, 170, 100);
+		const zoom = screen.getByRole('slider', {
+			name: 'Zoom'
+		}) as HTMLInputElement;
 		expect(Number(zoom.value)).toBeCloseTo(2, 5);
-		await fireEvent.pointerUp(area, { pointerId: 2 });
-		await fireEvent.pointerUp(area, { pointerId: 1 });
+		// Each finger is captured when it touches, so it keeps moving the picture when it slides off the area.
+		expect(fingers.captured).toEqual([1, 2]);
+		await fingers.up(2);
+		await fingers.up(1);
+	});
+
+	it('takes pointer capture with the mouse, the one pointer jsdom (like a desktop browser) has active', async () => {
+		const { container } = render(ProfilePicture, { context: ctx.context });
+		const area = await choose(container);
+		const img = container.querySelector('.crop img') as HTMLImageElement;
+		const left = img.style.left;
+		const capture = vi.spyOn(area, 'setPointerCapture');
+		await fireEvent.pointerDown(area, {
+			pointerId: 1,
+			pointerType: 'mouse',
+			isPrimary: true,
+			clientX: 100,
+			clientY: 100
+		});
+		await fireEvent.pointerMove(area, {
+			pointerId: 1,
+			pointerType: 'mouse',
+			isPrimary: true,
+			clientX: 130,
+			clientY: 100
+		});
+		expect(capture).toHaveBeenCalledWith(1);
+		expect(parseFloat(img.style.left)).toBeCloseTo(parseFloat(left) + 30, 5);
+		await fireEvent.pointerUp(area, {
+			pointerId: 1,
+			pointerType: 'mouse',
+			isPrimary: true
+		});
 	});
 
 	it('uploads the cropped square, reloads me and says so', async () => {
@@ -106,7 +189,11 @@ describe('ProfilePicture', () => {
 		await choose(container, 800, 600);
 		await fireEvent.click(screen.getByRole('button', { name: 'Save picture' }));
 		await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Profile picture saved.'));
-		expect(vi.mocked(cropToBlob).mock.calls[0][1]).toEqual({ sx: 100, sy: 0, size: 600 });
+		expect(vi.mocked(cropToBlob).mock.calls[0][1]).toEqual({
+			sx: 100,
+			sy: 0,
+			size: 600
+		});
 		const post = vi.mocked(fetch).mock.calls.find(([, init]) => (init as RequestInit)?.method === 'POST');
 		expect(post?.[0]).toBe('/api/account/avatar');
 		expect(((post?.[1] as RequestInit).body as FormData).get('file')).toBeInstanceOf(Blob);
@@ -116,45 +203,74 @@ describe('ProfilePicture', () => {
 
 	it('shows the refusal by its code and keeps the crop open', async () => {
 		answers['POST /api/account/avatar'] = () =>
-			new Response(JSON.stringify({ error: 'animated_image', message: 'x' }), { status: 415 });
+			new Response(JSON.stringify({ error: 'animated_image', message: 'x' }), {
+				status: 415
+			});
 		const { container } = render(ProfilePicture, { context: ctx.context });
 		await choose(container);
 		await fireEvent.click(screen.getByRole('button', { name: 'Save picture' }));
-		await waitFor(() => expect(screen.getByRole('alert').textContent).toBe("Animated pictures can't be used. Choose a still picture."));
+		await waitFor(() =>
+			expect(screen.getByRole('alert').textContent).toBe(
+				"Animated pictures can't be used. Choose a still picture."
+			)
+		);
 		expect(container.querySelector('.crop')).not.toBeNull();
 	});
 
 	it('says so when the browser cannot open the file', async () => {
 		const { container } = render(ProfilePicture, { context: ctx.context });
 		const input = fileInput(container);
-		Object.defineProperty(input, 'files', { value: [new File(['x'], 'broken.jpg', { type: 'image/jpeg' })], configurable: true });
+		Object.defineProperty(input, 'files', {
+			value: [new File(['x'], 'broken.jpg', { type: 'image/jpeg' })],
+			configurable: true
+		});
 		await fireEvent.change(input);
 		const img = await waitFor(() => container.querySelector('.crop img') as HTMLImageElement);
 		await fireEvent.error(img);
-		expect(screen.getByRole('alert').textContent).toBe('This picture cannot be opened here. Choose a JPEG, PNG or WebP photo.');
+		expect(screen.getByRole('alert').textContent).toBe(
+			'This picture cannot be opened here. Choose a JPEG, PNG or WebP photo.'
+		);
 		expect(container.querySelector('.crop')).toBeNull();
 	});
 
 	it('replaces and removes an existing picture', async () => {
-		ctx.app.auth.set({ token: 'tok', user: { ...ctx.app.auth.user!, avatarUrl: url } });
+		ctx.app.auth.set({
+			token: 'tok',
+			user: { ...ctx.app.auth.user!, avatarUrl: url }
+		});
 		render(ProfilePicture, { context: ctx.context });
 		expect(screen.getByRole('button', { name: 'Replace picture' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove picture' }));
 		await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Profile picture removed.'));
-		expect(vi.mocked(fetch).mock.calls.some(([p, init]) => p === '/api/account/avatar' && (init as RequestInit)?.method === 'DELETE')).toBe(true);
+		expect(
+			vi
+				.mocked(fetch)
+				.mock.calls.some(
+					([p, init]) => p === '/api/account/avatar' && (init as RequestInit)?.method === 'DELETE'
+				)
+		).toBe(true);
 		expect(ctx.app.auth.loadMe).toHaveBeenCalled();
 	});
 });
 
 describe('ProfilePicture: the fix wave', () => {
 	async function pick(input: HTMLInputElement, file: File): Promise<void> {
-		Object.defineProperty(input, 'files', { value: [file], configurable: true });
+		Object.defineProperty(input, 'files', {
+			value: [file],
+			configurable: true
+		});
 		await fireEvent.change(input);
 	}
 
 	it('refuses a file of another type before anything is opened (GIF, SVG, AVIF, BMP)', async () => {
 		const { container } = render(ProfilePicture, { context: ctx.context });
-		for (const [name, type] of [['a.gif', 'image/gif'], ['a.svg', 'image/svg+xml'], ['a.avif', 'image/avif'], ['a.bmp', 'image/bmp'], ['a.txt', '']]) {
+		for (const [name, type] of [
+			['a.gif', 'image/gif'],
+			['a.svg', 'image/svg+xml'],
+			['a.avif', 'image/avif'],
+			['a.bmp', 'image/bmp'],
+			['a.txt', '']
+		]) {
 			await pick(fileInput(container), new File(['x'], name, { type }));
 			expect(screen.getByRole('alert').textContent).toBe('Only JPEG, PNG and WebP pictures can be used.');
 			expect(container.querySelector('.crop')).toBeNull();
@@ -165,7 +281,11 @@ describe('ProfilePicture: the fix wave', () => {
 	});
 
 	it('offers Take a photo with the front camera on a touch screen, with the same type check', async () => {
-		const coarse = vi.fn((q: string) => ({ matches: q === '(pointer: coarse)', addEventListener() {}, removeEventListener() {} }));
+		const coarse = vi.fn((q: string) => ({
+			matches: q === '(pointer: coarse)',
+			addEventListener() {},
+			removeEventListener() {}
+		}));
 		vi.stubGlobal('matchMedia', coarse);
 		const { container } = render(ProfilePicture, { context: ctx.context });
 		expect(screen.getByRole('button', { name: 'Take a photo' })).toBeTruthy();
@@ -179,7 +299,11 @@ describe('ProfilePicture: the fix wave', () => {
 	});
 
 	it('offers no camera button with a mouse', () => {
-		vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+		vi.stubGlobal('matchMedia', () => ({
+			matches: false,
+			addEventListener() {},
+			removeEventListener() {}
+		}));
 		render(ProfilePicture, { context: ctx.context });
 		expect(screen.queryByRole('button', { name: 'Take a photo' })).toBeNull();
 	});

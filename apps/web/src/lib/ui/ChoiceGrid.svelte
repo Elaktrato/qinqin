@@ -68,7 +68,10 @@
 			>
 				{#if choice.key && !answered}<kbd aria-hidden="true">{choice.key.text}</kbd>{/if}
 				<span class="text">{choice.label ?? choice.value}</span>
-				{#if state === 'right'}<Icon name="check" size="s" />{:else if state === 'wrong'}<Icon name="close" size="s" />{/if}
+				{#if state === 'right'}<Icon name="check" size="s" />{:else if state === 'wrong'}<Icon
+						name="close"
+						size="s"
+					/>{/if}
 			</button>
 		</li>
 	{/each}

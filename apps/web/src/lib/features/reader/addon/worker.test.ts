@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import fixture from '../../../../../../../docs/contracts/addon/messages.json';
-import { AddonWorker, FRAME_KEY_TTL_MS, parsePageSettingsMessage, parseWorkerMessage, type KeyStore, type Sender } from './worker';
+import { AddonWorker, FRAME_KEY_TTL_MS } from './worker';
+import { parsePageSettingsMessage, parseWorkerMessage, type StorageArea, type Sender } from './workerProtocol';
 
 // The add-on's background (#58): a frame key counts only when the add-on's own content script registered it, and
 // the frame page claims it once, in time, in the same tab. A page that embeds frame.html with a key it chose has no
@@ -12,7 +12,7 @@ const CONTENT: Sender = { id: ID, url: 'https://site.example/page', tab: { id: 7
 const FRAME: Sender = { id: ID, url: `chrome-extension://${ID}/frame.html#${KEY}`, tab: { id: 7 } };
 const SETTINGS = { server: 'https://qinqin.example', token: 'qq_fake_token_for_tests', workspaceId: 3, trigger: 'alt' };
 
-function memoryStore(): KeyStore & { data: Record<string, unknown> } {
+function memoryStore(): StorageArea & { data: Record<string, unknown> } {
 	const data: Record<string, unknown> = {};
 	return {
 		data,
@@ -26,7 +26,13 @@ function memoryStore(): KeyStore & { data: Record<string, unknown> } {
 
 function worker(now = { t: 1000 }, enabled: unknown = undefined) {
 	const store = memoryStore();
-	const w = new AddonWorker({ extensionId: ID, store, loadSettings: async () => SETTINGS, loadEnabled: async () => enabled, now: () => now.t });
+	const w = new AddonWorker({
+		extensionId: ID,
+		store,
+		loadSettings: async () => SETTINGS,
+		loadEnabled: async () => enabled,
+		now: () => now.t
+	});
 	return { w, store, now };
 }
 
@@ -61,7 +67,12 @@ describe('AddonWorker frame keys', () => {
 	it('the frame in Firefox and behind Chromium’s dynamic URL claims too', async () => {
 		const { w } = worker();
 		await w.handle(register(), CONTENT);
-		expect(await w.handle(claim(), { ...FRAME, url: 'moz-extension://8a3c7f0e-1d2b-4c5d-9e6f-0a1b2c3d4e5f/frame.html' })).toBe(true);
+		expect(
+			await w.handle(claim(), {
+				...FRAME,
+				url: 'moz-extension://8a3c7f0e-1d2b-4c5d-9e6f-0a1b2c3d4e5f/frame.html'
+			})
+		).toBe(true);
 	});
 
 	it('only a content script in a tab on a web page registers, and only the add-on itself is heard', async () => {
@@ -98,7 +109,9 @@ describe('AddonWorker page settings', () => {
 		expect(JSON.stringify(answer)).not.toContain('qinqin.example');
 		expect(parsePageSettingsMessage(answer)).toEqual({ configured: true, enabled: true, trigger: 'alt' });
 		expect(parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: 'yes' })).toBeNull();
-		expect(parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: false, trigger: 'meta' })).toEqual({ configured: false, enabled: true, trigger: 'shift' });
+		expect(
+			parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: false, trigger: 'meta' })
+		).toEqual({ configured: false, enabled: true, trigger: 'shift' });
 	});
 
 	it('says whether lookups are switched off (#372); only a stored false is off', async () => {
@@ -110,20 +123,5 @@ describe('AddonWorker page settings', () => {
 			trigger: 'alt'
 		});
 		expect(await worker({ t: 1000 }, 'junk').w.pageSettings()).toMatchObject({ enabled: true });
-	});
-});
-
-describe('addon/messages.json toBackground and pageSettings', () => {
-	it.each(fixture.toBackground.valid.map((c) => [c.name, c] as const))('%s decodes', (_n, c) => {
-		expect(parseWorkerMessage(c.message)).toEqual(c.parsed);
-	});
-	it.each(fixture.toBackground.invalid.map((c) => [c.name, c] as const))('%s is ignored', (_n, c) => {
-		expect(parseWorkerMessage(c.message)).toBeNull();
-	});
-	it.each(fixture.pageSettings.valid.map((c) => [c.name, c] as const))('%s decodes', (_n, c) => {
-		expect(parsePageSettingsMessage(c.message)).toEqual(c.parsed);
-	});
-	it.each(fixture.pageSettings.invalid.map((c) => [c.name, c] as const))('%s is ignored', (_n, c) => {
-		expect(parsePageSettingsMessage(c.message)).toBeNull();
 	});
 });

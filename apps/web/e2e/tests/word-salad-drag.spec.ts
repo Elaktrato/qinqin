@@ -56,12 +56,19 @@ function solveFrom(left: string, tokens: string[]): string[] | null {
  * A finger's drag as touch events, in small steps: first into the answer row, then onto the point `to` gives
  * once the row has made room (the row is centred, so the tiles shift as the gap opens), then released.
  */
-async function touchDrag(page: Page, from: Point, via: Point, to: () => Promise<Point>, during?: (at: Point) => Promise<void>) {
+async function touchDrag(
+	page: Page,
+	from: Point,
+	via: Point,
+	to: () => Promise<Point>,
+	during?: (at: Point) => Promise<void>
+) {
 	const cdp = await page.context().newCDPSession(page);
 	const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', p?: Point) =>
 		cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p === undefined ? [] : [{ x: p.x, y: p.y }] });
 	const glide = async (a: Point, b: Point) => {
-		for (let i = 1; i <= 6; i++) await touch('touchMove', { x: a.x + ((b.x - a.x) * i) / 6, y: a.y + ((b.y - a.y) * i) / 6 });
+		for (let i = 1; i <= 6; i++)
+			await touch('touchMove', { x: a.x + ((b.x - a.x) * i) / 6, y: a.y + ((b.y - a.y) * i) / 6 });
 	};
 	await touch('touchStart', from);
 	await glide(from, via);
@@ -91,26 +98,37 @@ async function frontOfAnswer(page: Page): Promise<Point> {
 	return { x: first!.x + 2, y: first!.y + first!.height / 2 };
 }
 
-test('a finger drags tiles into place; the tile rides above the finger and the page stays put', async ({ page, learner }) => {
+test('a finger drags tiles into place; the tile rides above the finger and the page stays put', async ({
+	page,
+	learner
+}) => {
 	await openSaladCard(page, learner);
 	const tokens = await bank(page).getByRole('button').allTextContents();
 	expect(tokens.length).toBeGreaterThan(1);
 	const order = solve(tokens);
 
 	// The first tile by a quick tap, as before.
-	await bank(page).getByRole('button', { name: `Place ${order.at(-1)}` }).tap();
+	await bank(page)
+		.getByRole('button', { name: `Place ${order.at(-1)}` })
+		.tap();
 	expect(await answerWords(page)).toEqual([order.at(-1)]);
 
 	// Every other tile is dragged from the bank to the front of the answer, last word first.
 	for (const word of order.slice(0, -1).reverse()) {
 		const from = await centre(bank(page).getByRole('button', { name: `Place ${word}` }));
 		const scrolled = await page.evaluate(() => window.scrollY);
-		await touchDrag(page, from, await centre(answer(page)), () => frontOfAnswer(page), async (finger) => {
-			const ghost = await page.locator('[data-salad-ghost]').boundingBox();
-			expect(ghost, 'the lifted tile is shown').not.toBeNull();
-			expect(ghost!.y + ghost!.height, 'above the finger').toBeLessThan(finger.y);
-			await expect(answer(page).locator('li').first()).toHaveAttribute('data-salad-gap', '');
-		});
+		await touchDrag(
+			page,
+			from,
+			await centre(answer(page)),
+			() => frontOfAnswer(page),
+			async (finger) => {
+				const ghost = await page.locator('[data-salad-ghost]').boundingBox();
+				expect(ghost, 'the lifted tile is shown').not.toBeNull();
+				expect(ghost!.y + ghost!.height, 'above the finger').toBeLessThan(finger.y);
+				await expect(answer(page).locator('li').first()).toHaveAttribute('data-salad-gap', '');
+			}
+		);
 		expect(await page.evaluate(() => window.scrollY), 'the page did not scroll').toBe(scrolled);
 	}
 	expect(await answerWords(page)).toEqual(order);
@@ -121,7 +139,10 @@ test('a finger drags tiles into place; the tile rides above the finger and the p
 test('a mouse drags a placed tile to a new place and back to the bank', async ({ page, learner }) => {
 	await openSaladCard(page, learner);
 	const tokens = await bank(page).getByRole('button').allTextContents();
-	for (const word of tokens) await bank(page).getByRole('button', { name: `Place ${word}` }).click();
+	for (const word of tokens)
+		await bank(page)
+			.getByRole('button', { name: `Place ${word}` })
+			.click();
 	expect(await answerWords(page)).toEqual(tokens);
 
 	// The last tile to the front.
@@ -140,9 +161,14 @@ test('a mouse drags a placed tile to a new place and back to the bank', async ({
 test('Alt+Arrow moves a focused placed tile', async ({ page, learner }) => {
 	await openSaladCard(page, learner);
 	const tokens = await bank(page).getByRole('button').allTextContents();
-	for (const word of tokens) await bank(page).getByRole('button', { name: `Place ${word}` }).click();
+	for (const word of tokens)
+		await bank(page)
+			.getByRole('button', { name: `Place ${word}` })
+			.click();
 	const last = tokens.at(-1)!;
-	await answer(page).getByRole('button', { name: `Remove ${last}` }).focus();
+	await answer(page)
+		.getByRole('button', { name: `Remove ${last}` })
+		.focus();
 	await page.keyboard.press('Alt+ArrowLeft');
 	expect(await answerWords(page)).toEqual([...tokens.slice(0, -2), last, tokens.at(-2)!]);
 	await expect(answer(page).getByRole('button', { name: `Remove ${last}` })).toBeFocused();

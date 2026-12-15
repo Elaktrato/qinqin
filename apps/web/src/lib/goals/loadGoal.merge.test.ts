@@ -1,5 +1,4 @@
 import { StudyDays } from '#lib/time/studyDays.ts';
-import type { MockInstance } from 'vitest';
 import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
@@ -26,8 +25,7 @@ beforeEach(() => {
 });
 
 const NOW = Date.parse('2026-11-16T12:00:00Z');
-const json = (body: unknown) =>
-	new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } });
+const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } });
 const row = (key: string, data: unknown) => ({
 	key,
 	userId: 1,
@@ -63,18 +61,32 @@ describe('loadGoalStatus through the canonical merge', () => {
 			vi.fn(async (input: RequestInfo | URL) => {
 				const url = String(input);
 				if (url.startsWith('/api/sync/pull')) {
-					return json(pagedPull({
-						rows: [
-							row('goals:workspace', {
-								version: 1,
-								showStreak: false,
-								history: [{ from: '2026-11-01', metric: 'flashcards:new', target: 2 }]
-							}),
-							// Two stored rows of the same vocab card (pre-deterministic ids).
-							row('card:01JOLDCARD0000000000000001', { id: '01JOLDCARD0000000000000001', kind: 'vocab', entryId: 7, deckIds: ['general'], createdAt: '2026-01-01T00:00:00Z' }),
-							row('card:01JOLDCARD0000000000000002', { id: '01JOLDCARD0000000000000002', kind: 'vocab', entryId: 7, deckIds: ['general'], createdAt: '2026-01-02T00:00:00Z' })
-						]
-					}));
+					return json(
+						pagedPull({
+							rows: [
+								row('goals:workspace', {
+									version: 1,
+									showStreak: false,
+									history: [{ from: '2026-11-01', metric: 'flashcards:new', target: 2 }]
+								}),
+								// Two stored rows of the same vocab card (pre-deterministic ids).
+								row('card:01JOLDCARD0000000000000001', {
+									id: '01JOLDCARD0000000000000001',
+									kind: 'vocab',
+									entryId: 7,
+									deckIds: ['general'],
+									createdAt: '2026-01-01T00:00:00Z'
+								}),
+								row('card:01JOLDCARD0000000000000002', {
+									id: '01JOLDCARD0000000000000002',
+									kind: 'vocab',
+									entryId: 7,
+									deckIds: ['general'],
+									createdAt: '2026-01-02T00:00:00Z'
+								})
+							]
+						})
+					);
 				}
 				if (url.startsWith('/api/events')) {
 					return json([

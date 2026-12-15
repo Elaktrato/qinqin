@@ -41,4 +41,5 @@ export {
 	type NotificationPermission
 } from './notifications';
 export { canShare, shareText, type ShareResult } from './share';
+export { clearHomeWidget, homeWidgetAvailable, setHomeWidget, showKeyboard, type WidgetCounts } from './widget';
 export { nativeSpeech, openVoiceSettings, probeVoice, voiceState } from './speech';

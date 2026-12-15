@@ -19,12 +19,24 @@ async function homeShown(page: Page): Promise<void> {
 	const widgets = page.locator('[data-widget]:visible');
 	await expect(widgets).toHaveCount(4);
 	// The Flashcards widget's content, not its loading line (its own Study button went with #487).
-	await expect(page.getByRole('region', { name: 'Flashcards' }).getByRole('progressbar', { name: 'Progress to the next level' })).toBeVisible();
+	await expect(
+		page
+			.getByRole('region', { name: 'Flashcards' })
+			.getByRole('progressbar', { name: 'Progress to the next level' })
+	).toBeVisible();
 	await expect(page.locator('main [aria-busy="true"]')).toHaveCount(0);
 }
 
-test('a start shows Home from the saved data before any API answer, and the answers refresh it', async ({ page, context, learner }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 })));
+test('a start shows Home from the saved data before any API answer, and the answers refresh it', async ({
+	page,
+	context,
+	learner
+}) => {
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 }))
+	);
 	// An earlier visit: the worker takes control and saves this session's answers as they come.
 	await page.goto('/');
 	await page.evaluate(async () => void (await navigator.serviceWorker.ready));
@@ -46,7 +58,13 @@ test('a start shows Home from the saved data before any API answer, and the answ
 	expect(held.length, 'Home asked the server, and showed before any answer').toBeGreaterThan(0);
 	// Not even the worker's fallback to its saved copies (after 8 s without an answer) was needed: the note it brings
 	// ("Can't reach the server") is not there.
-	expect(await start.locator('[data-offline-note]').filter({ hasText: /Can’t reach the server|You’re offline/ }).count(), 'shown before the worker gave up on the server').toBe(0);
+	expect(
+		await start
+			.locator('[data-offline-note]')
+			.filter({ hasText: /Can’t reach the server|You’re offline/ })
+			.count(),
+		'shown before the worker gave up on the server'
+	).toBe(0);
 
 	// The answers arrive: Home stays, and the card added on another device meanwhile replaces the saved count.
 	await context.unroute('**/api/**');
@@ -57,5 +75,9 @@ test('a start shows Home from the saved data before any API answer, and the answ
 
 /** The number of flashcards in "What you're studying". */
 function flashcardsTotal(page: Page) {
-	return page.getByRole('region', { name: 'What you’re studying' }).getByRole('listitem').filter({ hasText: 'Flashcards' }).locator('.total');
+	return page
+		.getByRole('region', { name: 'What you’re studying' })
+		.getByRole('listitem')
+		.filter({ hasText: 'Flashcards' })
+		.locator('.total');
 }

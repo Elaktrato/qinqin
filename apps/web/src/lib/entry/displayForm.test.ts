@@ -14,7 +14,7 @@ describe('displayForm (frequency/display-form.json)', () => {
 		expect(displayForm(c as DisplayEntry, listForm)).toBe(c.expected);
 	});
 
-	it('uses the fixture\'s jōyō list (#350)', () => {
+	it("uses the fixture's jōyō list (#350)", () => {
 		expect(JOYO_KANJI).toBe(fixture.joyo);
 		expect([...JOYO_KANJI]).toHaveLength(2140);
 		expect(isJoyo('麗')).toBe(true);

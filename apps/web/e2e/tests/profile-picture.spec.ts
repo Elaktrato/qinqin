@@ -53,7 +53,9 @@ test('a learner uploads a profile picture and sees it in the top bar', async ({ 
 	await expect(accountMenu).toContainText(learner.username[0].toUpperCase());
 	await expect(accountMenu.locator('img')).toHaveCount(0);
 
-	await page.locator('input[type="file"][accept^="image/"]').setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: png(300, 200) });
+	await page
+		.locator('input[type="file"][accept^="image/"]')
+		.setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: png(300, 200) });
 	const crop = page.getByRole('application', { name: 'Crop your picture' });
 	await expect(crop).toBeFocused();
 	await crop.press('+');

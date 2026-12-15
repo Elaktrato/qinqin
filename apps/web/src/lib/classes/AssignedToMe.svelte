@@ -34,18 +34,34 @@
 
 <div class="assigned">
 	<PageHead title={t('groups.class.mine.title')} back="/community" />
-	<LoadState resource={mine} errorText={loadErrorText}
-		empty={{ title: t('groups.class.mine.none'), action: { label: t('groups.class.mine.groups'), href: '/community?tab=groups' } }}>
+	<LoadState
+		resource={mine}
+		errorText={loadErrorText}
+		empty={{
+			title: t('groups.class.mine.none'),
+			action: { label: t('groups.class.mine.groups'), href: '/community?tab=groups' }
+		}}
+	>
 		{#snippet children(list)}
 			{@const parts = splitDone(list)}
 			{#if parts.todo.length > 0}
 				<Section title={t('groups.class.mine.todo')}>
-					{#each parts.todo as a (a.id)}<AssignmentRow assignment={a} {busy} showGroup onmark={(d) => void mark(a, d)} />{/each}
+					{#each parts.todo as a (a.id)}<AssignmentRow
+							assignment={a}
+							{busy}
+							showGroup
+							onmark={(d) => void mark(a, d)}
+						/>{/each}
 				</Section>
 			{/if}
 			{#if parts.done.length > 0}
 				<Section title={t('groups.class.mine.done')}>
-					{#each parts.done as a (a.id)}<AssignmentRow assignment={a} {busy} showGroup onmark={(d) => void mark(a, d)} />{/each}
+					{#each parts.done as a (a.id)}<AssignmentRow
+							assignment={a}
+							{busy}
+							showGroup
+							onmark={(d) => void mark(a, d)}
+						/>{/each}
 				</Section>
 			{/if}
 			<p class="quiet">{t('groups.class.mine.privacy')}</p>

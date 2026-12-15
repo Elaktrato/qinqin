@@ -29,7 +29,8 @@ export const GROUP_LABELS: Record<'surfaces' | 'text' | 'states' | 'grades', Mes
 /** tokenLabel: the name of a colour token, `onAccent` or `accent:<key>` as the editor shows it. */
 export function tokenLabel(token: string): string {
 	if (token === 'onAccent') return t('settings.themeEditor.token.onAccent');
-	if (token.startsWith('accent:')) return t('settings.themeEditor.token.accentNamed', { name: token.slice('accent:'.length) });
+	if (token.startsWith('accent:'))
+		return t('settings.themeEditor.token.accentNamed', { name: token.slice('accent:'.length) });
 	const key = TOKEN_LABELS[token as ColorKey];
 	return key ? t(key) : token;
 }

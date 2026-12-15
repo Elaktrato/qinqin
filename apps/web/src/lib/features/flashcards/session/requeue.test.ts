@@ -62,9 +62,7 @@ describe('requeueAfterGrade', () => {
 
 	it('skips over re-shows already waiting at the target spot (FIFO)', () => {
 		const queue = [...many(5), item('z', { reshow: 1 }), item('c5')];
-		expect(ids(requeueAfterGrade(queue, 0, 1))).toEqual([
-			'c0', 'c1', 'c2', 'c3', 'c4', 'z*', 'c0*', 'c5'
-		]);
+		expect(ids(requeueAfterGrade(queue, 0, 1))).toEqual(['c0', 'c1', 'c2', 'c3', 'c4', 'z*', 'c0*', 'c5']);
 	});
 
 	it('carries the tier and uses the real card id', () => {
@@ -104,7 +102,15 @@ describe('requeueAfterGrade', () => {
 
 	it('marks the re-show as a real, non-virtual item of the same card', () => {
 		const queue = [item('v', { virtual: true, kind: 'sentence', sentenceId: 7 }), ...many(5)];
-		const real = { id: 'v', kind: 'sentence', entryId: 1, written: 'x', sentenceId: 7, deckIds: [], createdAt: '' } as never;
+		const real = {
+			id: 'v',
+			kind: 'sentence',
+			entryId: 1,
+			written: 'x',
+			sentenceId: 7,
+			deckIds: [],
+			createdAt: ''
+		} as never;
 		const again = requeueAfterGrade(queue, 0, 1, real).find((i) => i.reshow);
 		expect(again).toMatchObject({ cardId: 'v', kind: 'sentence', virtual: false, sentenceId: 7, card: real });
 	});

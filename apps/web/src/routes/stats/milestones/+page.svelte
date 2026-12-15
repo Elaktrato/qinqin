@@ -52,25 +52,42 @@
 
 	function left(n: NextUp): string {
 		if (n.family === 'reading-hours') return t('milestones.next.timeLeft', { time: formatDuration(n.left) });
-		if (n.family === 'streak' || n.family === 'days-active') return t('milestones.next.daysLeft', { count: n.left, n: formatNumber(n.left) });
+		if (n.family === 'streak' || n.family === 'days-active')
+			return t('milestones.next.daysLeft', { count: n.left, n: formatNumber(n.left) });
 		return t('milestones.next.left', { n: formatNumber(n.left) });
 	}
 </script>
 
-<LoadState resource={milestones} count={5} errorText={loadErrorText} noWorkspace={{ text: t('milestones.page.noWorkspace') }}>
+<LoadState
+	resource={milestones}
+	count={5}
+	errorText={loadErrorText}
+	noWorkspace={{ text: t('milestones.page.noWorkspace') }}
+>
 	{#snippet children(view: MilestonesView)}
 		{@const next = view.next ?? []}
 		<div class="milestones">
 			{#if view.history.length === 0 && next.length === 0}
-				<StateNote kind="empty" layout="inline" title={t('milestones.page.emptyTitle')} text={t('milestones.page.emptyText')} />
+				<StateNote
+					kind="empty"
+					layout="inline"
+					title={t('milestones.page.emptyTitle')}
+					text={t('milestones.page.emptyText')}
+				/>
 			{:else}
-				<p class="count">{t('milestones.page.count', { count: view.history.length, n: formatNumber(view.history.length) })}</p>
+				<p class="count">
+					{t('milestones.page.count', { count: view.history.length, n: formatNumber(view.history.length) })}
+				</p>
 
 				{#if next.length > 0}
 					<section aria-labelledby="next-up">
 						<SectionHeading id="next-up" text={t('milestones.page.next')} />
 						{#each next as item (item.id)}
-							<BarRow label={milestoneTitle(item.id, new Map()) ?? item.id} value={left(item)} share={item.share} />
+							<BarRow
+								label={milestoneTitle(item.id, new Map()) ?? item.id}
+								value={left(item)}
+								share={item.share}
+							/>
 						{/each}
 					</section>
 				{/if}

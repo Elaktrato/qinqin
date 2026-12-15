@@ -18,7 +18,9 @@ const mapSources: [string, string][] = [
 describe('mastery text contrast (the plan’s m0-m4 ≥ 4.5:1 check)', () => {
 	it('writes the glyph in --text on the page, its stage in the bar under it', () => {
 		const css = styleOf(grid);
-		expect(grid).toMatch(/<span class="glyph">\{cell\.char\.c\}<\/span><span class="bar" aria-hidden="true"><\/span>/);
+		expect(grid).toMatch(
+			/<span class="glyph">\{cell\.char\.c\}<\/span><span class="bar" aria-hidden="true"><\/span>/
+		);
 		expect(css).toMatch(/\.cell\s*\{[^}]*color:\s*var\(--text\)/);
 		expect(css).not.toMatch(/\.glyph\s*\{[^}]*background/);
 	});

@@ -2,7 +2,6 @@ package api
 
 import (
 	"errors"
-	"log"
 	"net/http"
 
 	"qinqin/internal/announcements"
@@ -41,10 +40,7 @@ func (s *server) announcementFail(w http.ResponseWriter, r *http.Request, err er
 	case errors.Is(err, announcements.ErrLimit):
 		writeError(w, http.StatusConflict, "announcement_limit", "There are as many announcements as can be kept; delete old ones first.")
 	default:
-		if r.Context().Err() == nil {
-			log.Printf("announcements %s %s: %v", r.Method, r.URL.Path, err)
-		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -66,7 +62,7 @@ func (s *socialAPI) handleListAnnouncements(w http.ResponseWriter, r *http.Reque
 	u := userOf(r)
 	list, err := announcements.Visible(r.Context(), s.db, u.ID, s.now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"announcements": list})
@@ -77,7 +73,7 @@ func (s *socialAPI) handleListAnnouncements(w http.ResponseWriter, r *http.Reque
 func (s *socialAPI) handlePublicAnnouncements(w http.ResponseWriter, r *http.Request) {
 	list, err := announcements.Public(r.Context(), s.db, s.now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -106,7 +102,7 @@ func (s *socialAPI) handleGroupAnnouncements(w http.ResponseWriter, r *http.Requ
 	gid := groupOf(r)
 	list, err := s.announcementStore().List(r.Context(), announcements.GroupScope(gid))
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"announcements": list})
@@ -170,7 +166,7 @@ func (s *socialAPI) handleDeleteGroupAnnouncement(w http.ResponseWriter, r *http
 func (s *socialAPI) handleAdminAnnouncements(w http.ResponseWriter, r *http.Request) {
 	list, err := s.announcementStore().List(r.Context(), announcements.ServerScope)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"announcements": list, "mail": s.mail.Configured(r.Context())})

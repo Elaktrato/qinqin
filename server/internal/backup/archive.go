@@ -673,27 +673,6 @@ func (a *Archive) checkWorkspaces() (map[int64]bool, error) {
 	return ids, nil
 }
 
-func (a *Archive) checkBooks(ws map[int64]bool) (map[int64]bool, error) {
-	ids := map[int64]bool{}
-	src := map[string]bool{}
-	for _, b := range a.Books {
-		k := strconv.FormatInt(b.WorkspaceID, 10) + "|" + b.Source + "|" + b.SourceID
-		if b.ID <= 0 || ids[b.ID] || !ws[b.WorkspaceID] || b.Title == "" || !okText(b.Title, 1024) || !okText(b.Author, 1024) ||
-			!okText(b.Source, 256) || !okText(b.SourceID, 512) || !okText(b.SourceURL, 2048) || !okText(b.Attribution, 4096) ||
-			!okText(b.LicenseNote, 4096) || !okText(b.Position, 64) || !okText(b.Language, 32) || b.ChapterCount < 0 {
-			return nil, invalid("library/books.json is malformed")
-		}
-		if b.SourceID != "" {
-			if src[k] {
-				return nil, invalid("library/books.json holds a book twice")
-			}
-			src[k] = true
-		}
-		ids[b.ID] = true
-	}
-	return ids, nil
-}
-
 func (a *Archive) checkRefs() error {
 	seen := map[int64]bool{}
 	for _, e := range a.Entries {
@@ -814,8 +793,9 @@ func ownSentenceLineOK(b []byte) bool {
 	}
 	if src := s.Source; src != nil && (src.Kind != sentences.SourceKindBook || len(src.Title) > 4096 ||
 		src.Chapter < 0 || src.Paragraph < 0 || src.Paragraph > sentences.MaxSourceParagraph ||
-		src.Start < 0 || src.Start >= src.End || src.End > sentences.MaxSourceOffset) {
-		return false // the live rule of a source (#280, reader/sentence-sources.json)
+		src.Start < 0 || src.Start >= src.End || src.End > sentences.MaxSourceOffset ||
+		src.Time != nil && (*src.Time < 0 || *src.Time > sentences.MaxSourceTime)) {
+		return false // the live rule of a source (#280, #470, reader/sentence-sources.json)
 	}
 	if m := s.TranslationAI; m != nil && (m.Provider == "" || m.Model == "" || len(m.Provider) > 64 || len(m.Model) > 200 ||
 		strings.TrimSpace(s.Translation) == "" || utf8.RuneCountInString(s.Translation) > sentences.MaxTranslationRunes) {

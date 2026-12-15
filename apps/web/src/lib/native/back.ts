@@ -32,7 +32,13 @@ export function onBack(canGoBack: boolean, deps: BackDeps): 'overlay' | 'escape'
  */
 export function pressEscape(doc: Document): boolean {
 	const target = doc.activeElement ?? doc.body;
-	const event = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true, composed: true });
+	const event = new KeyboardEvent('keydown', {
+		key: 'Escape',
+		code: 'Escape',
+		bubbles: true,
+		cancelable: true,
+		composed: true
+	});
 	target.dispatchEvent(event);
 	return event.defaultPrevented;
 }

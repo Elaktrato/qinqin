@@ -1,0 +1,9 @@
+{
+	"milestones.card.status": "Announced by screen readers: {heading} is milestones.card.*, {titles} a comma-separated list of milestone titles.",
+	"milestones.next.left": "What is left to the next milestone, e.g. \"60 to go\" (reviews, words, entries).",
+	"milestones.next.timeLeft": "{time} is reading time, e.g. \"2 h 15 min\".",
+	"milestones.page.count": "Under the Milestones title: how many milestones the learner has reached.",
+	"milestones.title.levelComplete": "{level} is the level's name (\"HSK Words · HSK 1\").",
+	"milestones.title.reviews": "{n} is the formatted threshold (\"1,000\"); the plural follows the same number. Keep in step with docs/contracts/milestones/catalogue.json titles.",
+	"milestones.titleWithDay": "{title} is a milestone title, {reached} is milestones.reachedOn (\"reached 3 November 2026\")."
+}

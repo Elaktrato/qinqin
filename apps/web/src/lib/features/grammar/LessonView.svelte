@@ -6,7 +6,16 @@
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
-	import { Button, PageHead, SectionHeading, Skeleton, StageBar, StateNote, TagList, type TagItem } from '#lib/ui/index.ts';
+	import {
+		Button,
+		PageHead,
+		SectionHeading,
+		Skeleton,
+		StageBar,
+		StateNote,
+		TagList,
+		type TagItem
+	} from '#lib/ui/index.ts';
 	import { grammarStage, stageLabel } from '#lib/stages/stages.ts';
 	import { formatDate } from '#lib/i18n/format.ts';
 	import { grammarPoint } from '#lib/studycore/grammarRuns.ts';
@@ -50,9 +59,7 @@
 	const lesson = $derived(data?.lesson ?? null);
 	// One lookup paragraph per pattern line, body paragraph and example text,
 	// in that order: data-p is the index into this list.
-	const texts = $derived(
-		lesson ? [...lesson.pattern, ...lesson.body, ...lesson.examples.map((e) => e.text)] : []
-	);
+	const texts = $derived(lesson ? [...lesson.pattern, ...lesson.body, ...lesson.examples.map((e) => e.text)] : []);
 	const bodyStart = $derived(lesson?.pattern.length ?? 0);
 	const exampleStart = $derived(bodyStart + (lesson?.body.length ?? 0));
 	const language = $derived(data?.view.pack.language ?? '');
@@ -62,7 +69,9 @@
 
 	// Words are added to study in the current workspace only when it is the lesson's language.
 	const studyWorkspaceId = $derived(
-		session.workspaces.current && session.workspaces.current.language === language ? session.workspaces.current.id : null
+		session.workspaces.current && session.workspaces.current.language === language
+			? session.workspaces.current.id
+			: null
 	);
 
 	const lookup = new LookupController({
@@ -110,7 +119,9 @@
 		};
 	});
 	const key = $derived(grammarPoint(pack, lessonId));
-	const stage = $derived(review === null ? null : grammarStage(review.progress.has(key), review.states.get(key) ?? null));
+	const stage = $derived(
+		review === null ? null : grammarStage(review.progress.has(key), review.states.get(key) ?? null)
+	);
 	const reviewStatus = $derived(review === null ? null : pointStatus(review.states.get(key), Date.now()));
 	const levelName = $derived(data?.view.pack.levels?.find((l) => l.id === lesson?.level)?.name ?? null);
 	const tags = $derived<TagItem[]>([
@@ -128,7 +139,11 @@
 	{:else if status === 'error'}
 		<StateNote kind="error" text={t('grammar.lesson.loadFailed')} />
 	{:else if status === 'missing' || lesson === null || data === null}
-		<StateNote kind="not-found" text={t('grammar.lesson.gone')} action={{ label: t('grammar.lesson.backToLessons'), href: grammarHref({ view: 'browse' }) }} />
+		<StateNote
+			kind="not-found"
+			text={t('grammar.lesson.gone')}
+			action={{ label: t('grammar.lesson.backToLessons'), href: grammarHref({ view: 'browse' }) }}
+		/>
 	{:else}
 		<div bind:this={container}>
 			{#if tags.length > 0}<div class="tags"><TagList {tags} label={t('grammar.lesson.topics')} /></div>{/if}
@@ -150,9 +165,13 @@
 			<SectionHeading text={t('grammar.lesson.examples')}>
 				{#snippet actions()}
 					{#if hasReadings}
-						<Button variant="plain" aria-pressed={!showReadings} onclick={() => (showReadings = !showReadings)}
-							>{showReadings ? t('grammar.lesson.hideReadings') : t('grammar.lesson.showReadings')}</Button
+						<Button
+							variant="plain"
+							aria-pressed={!showReadings}
+							onclick={() => (showReadings = !showReadings)}
 						>
+							{showReadings ? t('grammar.lesson.hideReadings') : t('grammar.lesson.showReadings')}
+						</Button>
 					{/if}
 				{/snippet}
 			</SectionHeading>
@@ -161,13 +180,15 @@
 					{@const at = example.focus ? example.text.indexOf(example.focus) : -1}
 					<li>
 						<p class="text" id="{uid}-ex-{i}" lang={textLang} data-p={exampleStart + i}>
-							<span data-r="0"
-								>{#if at >= 0}{example.text.slice(0, at)}<span class="target">{example.focus}</span>{example.text.slice(
-										at + example.focus.length
-									)}{:else}{example.text}{/if}</span
-							>
+							<span data-r="0">
+								{#if at >= 0}{example.text.slice(0, at)}<span class="target">
+										{example.focus}
+									</span>{example.text.slice(at + example.focus.length)}{:else}{example.text}{/if}
+							</span>
 						</p>
-						{#if showReadings && roman.text(example.reading, language)}<p class="reading">{example.reading}</p>{/if}
+						{#if showReadings && roman.text(example.reading, language)}<p class="reading">
+								{example.reading}
+							</p>{/if}
 						<p class="translation">{example.translation}</p>
 						<GrammarDiagram text={example.text} parts={example.diagram} lang={textLang} />
 						<!-- Say it (#136): shadow the example; the voice is the model, nothing kept, nothing counted. -->
@@ -186,9 +207,9 @@
 				<ul>
 					{#each related as other (other.pack + ':' + other.lesson)}
 						<li>
-							<a href={grammarHref({ view: 'lesson', pack: other.pack, lesson: other.lesson })}
-								><span lang={textLang}>{other.title}</span></a
-							>
+							<a href={grammarHref({ view: 'lesson', pack: other.pack, lesson: other.lesson })}>
+								<span lang={textLang}>{other.title}</span>
+							</a>
 							<span class="related-pack">{other.packName}</span>
 						</li>
 					{/each}
@@ -198,7 +219,9 @@
 
 		<nav class="neighbours" aria-label={t('grammar.lesson.lessons')}>
 			{#if data.view.prev}
-				<a href={grammarHref({ view: 'lesson', pack, lesson: data.view.prev })}>{t('grammar.lesson.previous')}</a>
+				<a href={grammarHref({ view: 'lesson', pack, lesson: data.view.prev })}>
+					{t('grammar.lesson.previous')}
+				</a>
 			{:else}<span></span>{/if}
 			{#if data.view.next}
 				<a href={grammarHref({ view: 'lesson', pack, lesson: data.view.next })}>{t('grammar.lesson.next')}</a>
@@ -212,10 +235,12 @@
 		<div class="dock">
 			{#if stage !== null && stage !== 'none'}
 				<p class="stage">
-					<span
-						>{stageLabel(stage)}{#if reviewStatus}
-							· {reviewStatus.due ? t('grammar.lesson.dueNow') : t('grammar.lesson.nextReview', { when: formatDate(reviewStatus.dueAt) })}{/if}</span
-					>
+					<span>
+						{stageLabel(stage)}{#if reviewStatus}
+							· {reviewStatus.due
+								? t('grammar.lesson.dueNow')
+								: t('grammar.lesson.nextReview', { when: formatDate(reviewStatus.dueAt) })}{/if}
+					</span>
 					<span class="stage-bar"><StageBar counts={{ [stage]: 1 }} label={stageLabel(stage)} /></span>
 				</p>
 			{:else}<span></span>{/if}

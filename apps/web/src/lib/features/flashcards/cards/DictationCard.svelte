@@ -72,7 +72,21 @@
 		workspaceId?: number | null;
 	}
 
-	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip, loadModel, workspaceId = null }: Props = $props();
+	let {
+		item,
+		entry,
+		revealed,
+		language,
+		onDone,
+		audio,
+		sound,
+		noSound = null,
+		settings,
+		onPlay,
+		onSkip,
+		loadModel,
+		workspaceId = null
+	}: Props = $props();
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings and accepts that reading only.
@@ -80,7 +94,9 @@
 	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const prefs = $derived(
+		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+	);
 	const front = $derived(buildReverseFront(entry, pinned, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
@@ -170,7 +186,8 @@
 		releaseView?.();
 		// Reduced motion (#369): the jump is instant.
 		const centre = () => {
-			if (document.activeElement === el) el.scrollIntoView?.({ block: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+			if (document.activeElement === el)
+				el.scrollIntoView?.({ block: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
 		};
 		const timer = setTimeout(centre, 300);
 		const vv = typeof window === 'undefined' ? undefined : window.visualViewport;
@@ -203,7 +220,9 @@
 			</div>
 			{#if !revealed}
 				<p class="fp-sub replays" role="status" data-testid="dictation-replays">
-					{counting ? t('flashcards.dictation.replayHint') : t('flashcards.dictation.freeLeft', { count: left })}
+					{counting
+						? t('flashcards.dictation.replayHint')
+						: t('flashcards.dictation.freeLeft', { count: left })}
 				</p>
 			{/if}
 			{#if sound === 'voice'}
@@ -211,12 +230,18 @@
 			{/if}
 		{:else}
 			<div class="no-sound" role="status" data-testid="dictation-no-sound">
-				<p class="no-sound-title"><Icon name="alert" size="s" /> <span>{t('flashcards.listening.noSound.title')}</span></p>
+				<p class="no-sound-title">
+					<Icon name="alert" size="s" /> <span>{t('flashcards.listening.noSound.title')}</span>
+				</p>
 				<!-- One paragraph; no space after a full-width full stop (ja). -->
 				<p>
 					{joinSentences([
-						noSound?.offline ? t('flashcards.listening.noSound.offline') : t('flashcards.listening.noSound.noClip'),
-						noSound?.voiceOff ? t('flashcards.listening.noSound.voiceOff') : t('flashcards.listening.noSound.noVoice')
+						noSound?.offline
+							? t('flashcards.listening.noSound.offline')
+							: t('flashcards.listening.noSound.noClip'),
+						noSound?.voiceOff
+							? t('flashcards.listening.noSound.voiceOff')
+							: t('flashcards.listening.noSound.noVoice')
 					])}
 				</p>
 				{#if !revealed && onSkip}
@@ -261,7 +286,9 @@
 		</div>
 		{#if !revealed && canWrite}
 			<div class="write">
-				<Button aria-pressed={writing} onclick={toggleWriting} data-testid="dictation-write">{t('flashcards.dictation.write')}</Button>
+				<Button aria-pressed={writing} onclick={toggleWriting} data-testid="dictation-write">
+					{t('flashcards.dictation.write')}
+				</Button>
 				{#if writing}
 					<HandwritingInput {language} onpick={written} limit={8} />
 				{/if}
@@ -276,7 +303,14 @@
 {#if revealed}
 	<FaceAnswer pitch={pitchOf}>
 		{#if check !== null}
-			<p class="feedback" class:bad={check.verdict === 'wrong'} class:near={check.verdict === 'reading'} role="status" aria-live="polite" data-testid="dictation-verdict">
+			<p
+				class="feedback"
+				class:bad={check.verdict === 'wrong'}
+				class:near={check.verdict === 'reading'}
+				role="status"
+				aria-live="polite"
+				data-testid="dictation-verdict"
+			>
 				<Icon name={check.verdict === 'wrong' ? 'close' : 'check'} size="s" />
 				<span>
 					{check.verdict === 'right'
@@ -297,7 +331,9 @@
 						{#each check.answerMarks as m, i (i)}<span class="ch {m.mark}">{m.char}</span>{/each}
 					</dd>
 				</dl>
-				<p class="fa-source summary">{t('flashcards.dictation.marks', { right: marksRight, total: check.answerMarks.length })}</p>
+				<p class="fa-source summary">
+					{t('flashcards.dictation.marks', { right: marksRight, total: check.answerMarks.length })}
+				</p>
 			{/if}
 		{/if}
 		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
@@ -305,7 +341,11 @@
 		{#if hasReadings || (audio && sound !== 'none')}
 			<div class="fa-readings">
 				{#if hasReadings}
-					<ReadingTable readings={faces.readings} language={entry.language} label={t('flashcards.card.readings')} />
+					<ReadingTable
+						readings={faces.readings}
+						language={entry.language}
+						label={t('flashcards.card.readings')}
+					/>
 				{/if}
 				{#if audio && sound !== 'none'}
 					<span class="fa-play">

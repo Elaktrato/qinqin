@@ -86,7 +86,9 @@ describe('StrokePlayer', () => {
 	});
 
 	it('offers Try again after a transient failure and recovers', async () => {
-		fetchMock.mockResolvedValueOnce({ kind: 'error', unreachable: false }).mockResolvedValueOnce({ kind: 'ok', data });
+		fetchMock
+			.mockResolvedValueOnce({ kind: 'error', unreachable: false })
+			.mockResolvedValueOnce({ kind: 'ok', data });
 		render(StrokePlayer, { props: { char: '好' }, context: ctx.context });
 		const retry = await screen.findByRole('button', { name: 'Try again' });
 		expect(screen.getByText('Stroke order could not be loaded.')).toBeTruthy();
@@ -121,7 +123,9 @@ describe('StrokePlayer', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Play' }));
 		await waitFor(() => expect(writer.animateStroke).toHaveBeenCalledTimes(13));
 		expect(writer.hideCharacter).toHaveBeenCalledTimes(1);
-		expect(writer.hideCharacter.mock.invocationCallOrder[0]).toBeLessThan(writer.animateStroke.mock.invocationCallOrder[0]);
+		expect(writer.hideCharacter.mock.invocationCallOrder[0]).toBeLessThan(
+			writer.animateStroke.mock.invocationCallOrder[0]
+		);
 	});
 
 	it('a rejected hideCharacter is handled and the strokes still play (#18)', async () => {

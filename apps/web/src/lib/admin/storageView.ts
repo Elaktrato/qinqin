@@ -64,10 +64,20 @@ export interface SizeRow<K extends string> {
 	share: number;
 }
 
-function rows<K extends string>(list: { id: K; bytes: number; files?: number }[], whole: number, labels: Readonly<Record<K, string>>): SizeRow<K>[] {
+function rows<K extends string>(
+	list: { id: K; bytes: number; files?: number }[],
+	whole: number,
+	labels: Readonly<Record<K, string>>
+): SizeRow<K>[] {
 	return list
 		.filter((c) => c.bytes > 0 || (c.files ?? 0) > 0)
-		.map((c) => ({ id: c.id, label: labels[c.id] ?? c.id, bytes: c.bytes, size: formatSize(c.bytes), share: whole > 0 ? c.bytes / whole : 0 }))
+		.map((c) => ({
+			id: c.id,
+			label: labels[c.id] ?? c.id,
+			bytes: c.bytes,
+			size: formatSize(c.bytes),
+			share: whole > 0 ? c.bytes / whole : 0
+		}))
 		.sort((a, b) => b.bytes - a.bytes);
 }
 
@@ -86,7 +96,10 @@ export function scanLine(a: StorageAnswer): string {
 	const s = a.scan;
 	if (s.running) {
 		if (s.progress?.phase === 'database') return t('admin.storage.scan.database');
-		return t('admin.storage.scan.files', { count: s.progress?.files ?? 0, size: formatSize(s.progress?.bytes ?? 0) });
+		return t('admin.storage.scan.files', {
+			count: s.progress?.files ?? 0,
+			size: formatSize(s.progress?.bytes ?? 0)
+		});
 	}
 	if (s.failed) return t('admin.storage.scan.failed');
 	if (!a.report) return t('admin.storage.scan.none');
@@ -95,7 +108,10 @@ export function scanLine(a: StorageAnswer): string {
 
 /** A user's parts that hold anything, largest first; database shares are marked as estimates. */
 export function userParts(u: StorageUser): { label: string; size: string; bytes: number }[] {
-	const parts: { label: string; bytes: number }[] = USER_CATEGORIES.map((c) => ({ label: CATEGORY_LABELS[c], bytes: u[c].bytes }));
+	const parts: { label: string; bytes: number }[] = USER_CATEGORIES.map((c) => ({
+		label: CATEGORY_LABELS[c],
+		bytes: u[c].bytes
+	}));
 	const share = (s: Share | undefined) => s?.bytes ?? 0;
 	parts.push({ label: t('admin.storage.user.database'), bytes: share(u.database) });
 	parts.push({ label: t('admin.storage.user.searchIndex'), bytes: share(u.searchIndex) });
@@ -117,7 +133,10 @@ export function packTitle(p: StoragePack): string {
 
 /** An item by its kind and owner: never more. */
 export function itemLine(it: StorageItem): string {
-	return t('admin.storage.item', { kind: CATEGORY_LABELS[it.category] ?? it.category, owner: it.username || t('admin.storage.deletedAccount') });
+	return t('admin.storage.item', {
+		kind: CATEGORY_LABELS[it.category] ?? it.category,
+		owner: it.username || t('admin.storage.deletedAccount')
+	});
 }
 
 /** Polling while a scan runs: every second at first, then every three. */

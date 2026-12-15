@@ -2,7 +2,6 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { getSchemes } from '#lib/api/schemes.ts';
-	import { languageLabel } from '#lib/languages/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { browseView, pointGlyph, topicsOf } from './browse';
@@ -10,7 +9,16 @@
 	import { grammarHref } from './route';
 	import { loadReview, type ReviewData } from './review/review';
 	import type { Scheme } from '#lib/api/types.ts';
-	import { Button, PageHead, PointRow, SearchField, SectionHeading, Select, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import {
+		Button,
+		PageHead,
+		PointRow,
+		SearchField,
+		SectionHeading,
+		Select,
+		Skeleton,
+		StateNote
+	} from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
@@ -53,7 +61,9 @@
 	});
 	// The search (#360, Grammar board): titles and summaries.
 	let search = $state('');
-	const view = $derived(data === null ? null : browseView(data.packs, schemes, data.progress, data.states, now, topic, search));
+	const view = $derived(
+		data === null ? null : browseView(data.packs, schemes, data.progress, data.states, now, topic, search)
+	);
 	const levels = $derived(view?.levels ?? []);
 	const anyLessons = $derived((data?.packs ?? []).some((p) => (p.lessons ?? []).length > 0));
 	const toReview = $derived(data === null ? 0 : data.round.due + data.round.new);
@@ -64,7 +74,9 @@
 	<PageHead title={t('grammar.title')} back="/study">
 		{#snippet actions()}
 			{#if toReview > 0}
-				<Button variant="plain" href={grammarHref({ view: 'review' })}>{t('grammar.browse.review', { count: toReview })}</Button>
+				<Button variant="plain" href={grammarHref({ view: 'review' })}>
+					{t('grammar.browse.review', { count: toReview })}
+				</Button>
 			{/if}
 		{/snippet}
 	</PageHead>
@@ -81,9 +93,15 @@
 		</StateNote>
 	{:else}
 		<div class="filters">
-			<SearchField label={t('grammar.browse.search')} placeholder={t('grammar.browse.searchPlaceholder')} bind:value={search} />
+			<SearchField
+				label={t('grammar.browse.search')}
+				placeholder={t('grammar.browse.searchPlaceholder')}
+				bind:value={search}
+			/>
 			{#if topicOptions.length > 1}
-				<div class="topic"><Select label={t('grammar.browse.topic')} bind:value={topic} options={topicOptions} /></div>
+				<div class="topic">
+					<Select label={t('grammar.browse.topic')} bind:value={topic} options={topicOptions} />
+				</div>
 			{/if}
 		</div>
 		{#if levels.length === 0}
@@ -95,7 +113,10 @@
 					{#snippet actions()}
 						<span class="count">
 							{#each level.badges as badge (badge)}<span class="badge">{badge}</span>{/each}
-							{t('grammar.browse.learned', { learned: formatNumber(level.learned), total: formatNumber(level.total) })}
+							{t('grammar.browse.learned', {
+								learned: formatNumber(level.learned),
+								total: formatNumber(level.total)
+							})}
 						</span>
 					{/snippet}
 				</SectionHeading>
@@ -111,7 +132,12 @@
 									pattern={mark.glyph ?? mark.label}
 									lang={mark.glyph ? lang : undefined}
 									meaning={mark.glyph ? mark.label : undefined}
-									note={lesson.samePoint ? t('grammar.browse.sameAs', { title: lesson.samePoint.title, level: lesson.samePoint.level }) : undefined}
+									note={lesson.samePoint
+										? t('grammar.browse.sameAs', {
+												title: lesson.samePoint.title,
+												level: lesson.samePoint.level
+											})
+										: undefined}
 									value={lesson.review?.due ? t('grammar.browse.due') : undefined}
 									tone="accent"
 									done={lesson.progress ? t('grammar.browse.lessonDone') : undefined}

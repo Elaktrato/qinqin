@@ -41,7 +41,13 @@ function scopeOk(raw: unknown): raw is PullScope {
 	if (typeof catalogue !== 'string' || !Array.isArray(workspaces) || !Array.isArray(languages)) return false;
 	let prev = -Infinity;
 	for (const w of workspaces) {
-		if (!isRecord(w) || !sameKeys(w, ['id', 'language']) || !Number.isInteger(w.id) || typeof w.language !== 'string') return false;
+		if (
+			!isRecord(w) ||
+			!sameKeys(w, ['id', 'language']) ||
+			!Number.isInteger(w.id) ||
+			typeof w.language !== 'string'
+		)
+			return false;
 		if ((w.id as number) <= prev) return false;
 		prev = w.id as number;
 	}
@@ -57,8 +63,13 @@ function scopeOk(raw: unknown): raw is PullScope {
  * set (every collection an array; rows not inspected), or null if it is off.
  */
 export function parsePullPage(raw: unknown, requested: readonly string[]): PullPage | null {
-	if (!isRecord(raw) || !sameKeys(raw, ['format', 'instanceId', 'until', 'scope', 'restarted', 'collections', 'more', 'next', 'cursor'])) return null;
-	if (raw.format !== 2 || typeof raw.instanceId !== 'string' || !ULID.test(raw.instanceId) || !isTime(raw.until)) return null;
+	if (
+		!isRecord(raw) ||
+		!sameKeys(raw, ['format', 'instanceId', 'until', 'scope', 'restarted', 'collections', 'more', 'next', 'cursor'])
+	)
+		return null;
+	if (raw.format !== 2 || typeof raw.instanceId !== 'string' || !ULID.test(raw.instanceId) || !isTime(raw.until))
+		return null;
 	if (raw.scope !== null && !scopeOk(raw.scope)) return null;
 	const restarted = raw.restarted;
 	if (!Array.isArray(restarted) || !restarted.every((r) => typeof r === 'string' && RESTARTABLE.has(r))) return null;
@@ -108,7 +119,10 @@ export function firstPageUrl(opts: {
 
 /** nextPageUrl: a continuation carries the token and nothing else. */
 export function nextPageUrl(next: string): string {
-	return build([['v', '2'], ['page', next]]);
+	return build([
+		['v', '2'],
+		['page', next]
+	]);
 }
 
 /** pullAll follows a round to its last page and merges the rows in page order. */
@@ -117,7 +131,14 @@ export async function pullAll(
 	first: string,
 	requested: readonly string[],
 	opts: { maxPages?: number } = {}
-): Promise<{ collections: Record<string, unknown[]>; scope: PullScope; cursor: string; instanceId: string; restarted: string[]; pages: number }> {
+): Promise<{
+	collections: Record<string, unknown[]>;
+	scope: PullScope;
+	cursor: string;
+	instanceId: string;
+	restarted: string[];
+	pages: number;
+}> {
 	const maxPages = opts.maxPages ?? 1000;
 	const collections: Record<string, unknown[]> = Object.fromEntries(requested.map((n) => [n, []]));
 	let scope: PullScope | null = null;
@@ -137,7 +158,15 @@ export async function pullAll(
 		}
 		restarted = [...new Set([...restarted, ...page.restarted])];
 		for (const name of requested) collections[name].push(...page.collections[name]);
-		if (!page.more) return { collections, scope: scope as PullScope, cursor: page.cursor as string, instanceId, restarted, pages: n };
+		if (!page.more)
+			return {
+				collections,
+				scope: scope as PullScope,
+				cursor: page.cursor as string,
+				instanceId,
+				restarted,
+				pages: n
+			};
 		path = nextPageUrl(page.next as string);
 	}
 }

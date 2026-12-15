@@ -11,10 +11,9 @@ import {
 	type FlowStorage
 } from './oidcFlow';
 
-const fixture = JSON.parse(readFileSync(join(__dirname, '../../../../../docs/contracts/auth/oidc.json'), 'utf8')) as Record<
-	string,
-	{ status: number; body?: Record<string, unknown> }
->;
+const fixture = JSON.parse(
+	readFileSync(join(__dirname, '../../../../../docs/contracts/auth/oidc.json'), 'utf8')
+) as Record<string, { status: number; body?: Record<string, unknown> }>;
 
 function memory(): FlowStorage & { data: Map<string, string> } {
 	const data = new Map<string, string>();
@@ -69,12 +68,19 @@ describe('goToProvider and finishProviderFlow', () => {
 		const assign = vi.fn();
 		await goToProvider(() => Promise.resolve(start), { kind: 'link', slug: 'kc' }, { storage, assign });
 		expect(assign).toHaveBeenCalledWith(start.url);
-		expect(JSON.parse(storage.data.get(OIDC_FLOW_KEY)!)).toEqual({ binding: start.binding, pending: { kind: 'link', slug: 'kc' } });
+		expect(JSON.parse(storage.data.get(OIDC_FLOW_KEY)!)).toEqual({
+			binding: start.binding,
+			pending: { kind: 'link', slug: 'kc' }
+		});
 
 		const complete = vi.fn().mockResolvedValue(fixture.complete_linked.body);
 		const out = await finishProviderFlow('#oidc=h1', storage, complete);
 		expect(complete).toHaveBeenCalledWith('h1', start.binding);
-		expect(out).toEqual({ kind: 'done', result: fixture.complete_linked.body, pending: { kind: 'link', slug: 'kc' } });
+		expect(out).toEqual({
+			kind: 'done',
+			result: fixture.complete_linked.body,
+			pending: { kind: 'link', slug: 'kc' }
+		});
 		expect(storage.data.has(OIDC_FLOW_KEY)).toBe(false);
 	});
 
@@ -82,14 +88,20 @@ describe('goToProvider and finishProviderFlow', () => {
 		const storage = memory();
 		const complete = vi.fn();
 		expect(await finishProviderFlow('', storage, complete)).toBeNull();
-		expect(await finishProviderFlow('#oidc=h1', storage, complete)).toEqual({ kind: 'error', key: 'auth.oidc.error.elsewhere' });
+		expect(await finishProviderFlow('#oidc=h1', storage, complete)).toEqual({
+			kind: 'error',
+			key: 'auth.oidc.error.elsewhere'
+		});
 		expect(complete).not.toHaveBeenCalled();
 	});
 
 	it('turns a callback error into its text and forgets the flow', async () => {
 		const storage = memory();
 		storage.setItem(OIDC_FLOW_KEY, JSON.stringify({ binding: 'b' }));
-		expect(await finishProviderFlow('#oidc-error=cancelled', storage, vi.fn())).toEqual({ kind: 'error', key: 'auth.oidc.error.cancelled' });
+		expect(await finishProviderFlow('#oidc-error=cancelled', storage, vi.fn())).toEqual({
+			kind: 'error',
+			key: 'auth.oidc.error.cancelled'
+		});
 		expect(storage.data.has(OIDC_FLOW_KEY)).toBe(false);
 	});
 
@@ -104,8 +116,16 @@ describe('goToProvider and finishProviderFlow', () => {
 			removeItem: () => undefined
 		};
 		const assign = vi.fn();
-		await expect(goToProvider(() => Promise.resolve({ url: 'u', binding: 'b', expiresAt: '' }), null, { storage: broken, assign })).rejects.toThrow();
+		await expect(
+			goToProvider(() => Promise.resolve({ url: 'u', binding: 'b', expiresAt: '' }), null, {
+				storage: broken,
+				assign
+			})
+		).rejects.toThrow();
 		expect(assign).not.toHaveBeenCalled();
-		expect(await finishProviderFlow('#oidc=h', broken, vi.fn())).toEqual({ kind: 'error', key: 'auth.oidc.error.elsewhere' });
+		expect(await finishProviderFlow('#oidc=h', broken, vi.fn())).toEqual({
+			kind: 'error',
+			key: 'auth.oidc.error.elsewhere'
+		});
 	});
 });

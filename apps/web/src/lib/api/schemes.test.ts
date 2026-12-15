@@ -62,9 +62,7 @@ describe('fetchSchemeCharacters', () => {
 	});
 
 	it('caches per scheme and shares a request between concurrent callers', async () => {
-		vi.mocked(fetch).mockImplementation(async () =>
-			jsonResponse({ levels: [{ id: 1, name: '1', chars: '一' }] })
-		);
+		vi.mocked(fetch).mockImplementation(async () => jsonResponse({ levels: [{ id: 1, name: '1', chars: '一' }] }));
 		const [a, b] = await Promise.all([fetchSchemeCharacters(cache, 1), fetchSchemeCharacters(cache, 1)]);
 		expect(a).toBe(b);
 		expect(await fetchSchemeCharacters(cache, 1)).toBe(a);

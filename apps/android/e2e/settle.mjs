@@ -32,7 +32,14 @@ export function describeElement(el) {
 		const v = attr(n);
 		if (v) out += `[${n}=${v}]`;
 	}
-	const label = (attr('aria-label') || [...(el.labels || [])].map((l) => l.textContent).join(' ') || el.textContent || '').replace(/\s+/g, ' ').trim();
+	const label = (
+		attr('aria-label') ||
+		[...(el.labels || [])].map((l) => l.textContent).join(' ') ||
+		el.textContent ||
+		''
+	)
+		.replace(/\s+/g, ' ')
+		.trim();
 	if (label) out += ` "${label.length > 40 ? `${label.slice(0, 40)}…` : label}"`;
 	return out;
 }
@@ -73,7 +80,9 @@ const round = (n) => (typeof n === 'number' ? Math.round(n) : n);
 export function layoutKey(s) {
 	if (!s) return null;
 	const { box, view } = s;
-	return JSON.stringify([box.x, box.y, box.w, box.h, view.w, view.h, view.vw, view.vh, view.top, view.sx, view.sy].map(round));
+	return JSON.stringify(
+		[box.x, box.y, box.w, box.h, view.w, view.h, view.vw, view.vh, view.top, view.sx, view.sy].map(round)
+	);
 }
 
 /** settled: the last `n` samples exist, all hit the target, and agree on the box and the viewport. */
@@ -96,7 +105,8 @@ export function readyToClick(samples, { now, settleBy, n = SETTLE_SAMPLES }) {
 }
 
 const box = (b) => (b ? `${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.w)}x${Math.round(b.h)}` : 'none');
-const view = (v) => (v ? `${round(v.w)}x${round(v.h)} (visual ${round(v.vw)}x${round(v.vh)}, scroll ${round(v.sy)})` : 'unknown');
+const view = (v) =>
+	v ? `${round(v.w)}x${round(v.h)} (visual ${round(v.vw)}x${round(v.vh)}, scroll ${round(v.sy)})` : 'unknown';
 
 /** clickFailure: why a click never happened — the target stayed absent, or something else stayed over it. */
 export function clickFailure(what, last, timeout, error) {
@@ -109,10 +119,16 @@ export function clickFailure(what, last, timeout, error) {
  * point it clicked now, and whether the field or the viewport moved since the click.
  */
 export function focusFailure(what, { clicked, now, active, hasFocus }, timeout) {
-	const parts = [`timeout (${timeout} ms) waiting for ${what} to be focused`, `focus is on ${active || 'nothing'}${hasFocus === false ? ' (the page itself has no focus)' : ''}`];
+	const parts = [
+		`timeout (${timeout} ms) waiting for ${what} to be focused`,
+		`focus is on ${active || 'nothing'}${hasFocus === false ? ' (the page itself has no focus)' : ''}`
+	];
 	if (!now) parts.push('the field is gone');
 	else {
-		if (clicked && layoutKey(clicked) !== layoutKey(now)) parts.push(`it moved since the click: box ${box(clicked.box)} → ${box(now.box)}, viewport ${view(clicked.view)} → ${view(now.view)}`);
+		if (clicked && layoutKey(clicked) !== layoutKey(now))
+			parts.push(
+				`it moved since the click: box ${box(clicked.box)} → ${box(now.box)}, viewport ${view(clicked.view)} → ${view(now.view)}`
+			);
 		else parts.push(`box ${box(now.box)}, viewport ${view(now.view)}`);
 		parts.push(now.hit ? 'the field is under its centre' : `${now.at} is over its centre`);
 	}

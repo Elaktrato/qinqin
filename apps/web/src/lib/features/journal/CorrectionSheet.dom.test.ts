@@ -41,7 +41,10 @@ describe('CorrectionSheet (#103)', () => {
 	});
 
 	it('is a dialog named "Correction 2 of 3" holding the expanded note', () => {
-		render(CorrectionSheet, { props: { ...props, mode: 'corrections', openId: 'b', ...{ workspaceId: 1, gate, onstart: vi.fn() } }, context: ctx.context });
+		render(CorrectionSheet, {
+			props: { ...props, mode: 'corrections', openId: 'b', ...{ workspaceId: 1, gate, onstart: vi.fn() } },
+			context: ctx.context
+		});
 		const dialog = screen.getByRole('dialog', { name: 'Correction 2 of 3' });
 		expect(dialog.textContent).toContain('bfixed');
 		expect(dialog.textContent).toContain('b why');
@@ -50,7 +53,16 @@ describe('CorrectionSheet (#103)', () => {
 
 	it('pages with onnext/onprev and the arrow keys, updating the name', async () => {
 		const onopen = vi.fn();
-		render(CorrectionSheet, { props: { ...props, onopen, mode: 'corrections', openId: 'a', ...{ workspaceId: 1, gate, onstart: vi.fn() } }, context: ctx.context });
+		render(CorrectionSheet, {
+			props: {
+				...props,
+				onopen,
+				mode: 'corrections',
+				openId: 'a',
+				...{ workspaceId: 1, gate, onstart: vi.fn() }
+			},
+			context: ctx.context
+		});
 		const dialog = screen.getByRole('dialog', { name: 'Correction 1 of 3' });
 		await fireEvent.keyDown(dialog, { key: 'ArrowRight' });
 		expect(onopen).toHaveBeenCalledWith('b');
@@ -60,7 +72,16 @@ describe('CorrectionSheet (#103)', () => {
 
 	it('at the last correction next does nothing', async () => {
 		const onopen = vi.fn();
-		render(CorrectionSheet, { props: { ...props, onopen, mode: 'corrections', openId: 'c', ...{ workspaceId: 1, gate, onstart: vi.fn() } }, context: ctx.context });
+		render(CorrectionSheet, {
+			props: {
+				...props,
+				onopen,
+				mode: 'corrections',
+				openId: 'c',
+				...{ workspaceId: 1, gate, onstart: vi.fn() }
+			},
+			context: ctx.context
+		});
 		await fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowRight' });
 		expect(onopen).not.toHaveBeenCalled();
 	});
@@ -70,14 +91,26 @@ describe('CorrectionSheet (#103)', () => {
 		mark.id = 'mark-b';
 		document.body.append(mark);
 		const onclose = vi.fn();
-		render(CorrectionSheet, { props: { ...props, onclose, mode: 'corrections', openId: 'b', ...{ workspaceId: 1, gate, onstart: vi.fn() } }, context: ctx.context });
+		render(CorrectionSheet, {
+			props: {
+				...props,
+				onclose,
+				mode: 'corrections',
+				openId: 'b',
+				...{ workspaceId: 1, gate, onstart: vi.fn() }
+			},
+			context: ctx.context
+		});
 		await fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 		expect(onclose).toHaveBeenCalled();
 		expect(document.activeElement).toBe(mark);
 	});
 
 	it('the ideas variant is a dialog named "Ideas for today"', () => {
-		render(CorrectionSheet, { props: { ...props, mode: 'ideas', openId: null, workspaceId: 1, gate, onstart: vi.fn() }, context: ctx.context });
+		render(CorrectionSheet, {
+			props: { ...props, mode: 'ideas', openId: null, workspaceId: 1, gate, onstart: vi.fn() },
+			context: ctx.context
+		});
 		expect(screen.getByRole('dialog', { name: 'Ideas for today' })).toBeTruthy();
 	});
 });

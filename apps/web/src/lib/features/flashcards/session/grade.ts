@@ -7,7 +7,14 @@
 
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
-import { GENERAL_DECK_ID, type AnswerEvent, type ReviewGrade, type ReviewMeta, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
+import {
+	GENERAL_DECK_ID,
+	type AnswerEvent,
+	type ReviewGrade,
+	type ReviewMeta,
+	type StudyCard,
+	type StudyCardKind
+} from '#lib/studycore/types.ts';
 
 /** One queue item as both session modes represent it. */
 export interface GradeableItem {
@@ -80,7 +87,6 @@ export type GradeItemResult =
 			review?: AnswerEvent;
 	  }
 	| { ok: false; error: string };
-
 
 /**
  * gradeItem performs one grade transaction:

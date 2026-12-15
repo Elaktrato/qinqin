@@ -32,7 +32,10 @@ describe('usageBars', () => {
 	});
 
 	it('an empty window draws flat bars, never NaN', () => {
-		const bars = usageBars([{ day: '2026-12-02', activeUsers: 0, reviews: 0, signUps: 0, journalEntries: 0 }], 'signUps');
+		const bars = usageBars(
+			[{ day: '2026-12-02', activeUsers: 0, reviews: 0, signUps: 0, journalEntries: 0 }],
+			'signUps'
+		);
 		expect(bars[0].height).toBe(0);
 	});
 });

@@ -70,13 +70,25 @@
 	const BODY = 'M0 -32C10 -30 13 -14 11 0C9 12 5 20 0 26C-5 20 -9 12 -11 0C-13 -14 -10 -30 0 -32Z';
 </script>
 
-<div class="koi-field {place}" class:on-accent={tone === 'on-accent'} class:swim aria-hidden="true" data-koi-seed={seed} style:height="{height}px" bind:this={box}>
+<div
+	class="koi-field {place}"
+	class:on-accent={tone === 'on-accent'}
+	class:swim
+	aria-hidden="true"
+	data-koi-seed={seed}
+	style:height="{height}px"
+	bind:this={box}
+>
 	<svg viewBox="0 0 {w} {height}" preserveAspectRatio="xMidYMid slice" focusable="false">
 		{#each field.rings as ring, i (i)}
 			<circle class="pond-ring" cx={ring.x} cy={ring.y} r={ring.d / 2} opacity={ring.opacity} />
 		{/each}
 		{#each field.koi as k, i (i)}
-			<g class="koi kind-{k.kind}" transform="translate({k.x} {k.y}) rotate({k.rotate}) scale({k.scale}) translate(0 -8)" opacity={k.opacity}>
+			<g
+				class="koi kind-{k.kind}"
+				transform="translate({k.x} {k.y}) rotate({k.rotate}) scale({k.scale}) translate(0 -8)"
+				opacity={k.opacity}
+			>
 				<g class="body" style:--swim-duration="{k.swim.duration}s" style:--swim-delay="{k.swim.delay}s">
 					{#if art && art.length > 0}
 						<image href={art[k.kind % art.length]} x="-32" y="-40" width="64" height="96" />

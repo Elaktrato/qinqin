@@ -11,7 +11,12 @@ import SwitchRow from './SwitchRow.svelte';
 describe('StudyAllButton', () => {
 	it('is one button named by its words, with the koi inside its fill', async () => {
 		const onclick = vi.fn();
-		const { container } = render(StudyAllButton, { label: 'Study all', count: '64', name: 'Study all, 64 cards', onclick });
+		const { container } = render(StudyAllButton, {
+			label: 'Study all',
+			count: '64',
+			name: 'Study all, 64 cards',
+			onclick
+		});
 		const button = screen.getByRole('button', { name: 'Study all, 64 cards' });
 		expect(button.textContent).toContain('64');
 		const pond = container.querySelector('.koi-field');
@@ -22,7 +27,14 @@ describe('StudyAllButton', () => {
 	});
 
 	it('hub: the sub line; koi off leaves the pond out; still keeps them still', () => {
-		const { container, unmount } = render(StudyAllButton, { label: 'Study all', size: 'hub', sub: '48 cards · 3 grammar', onclick: vi.fn(), still: true, logo: 'M0 0h10v10z' });
+		const { container, unmount } = render(StudyAllButton, {
+			label: 'Study all',
+			size: 'hub',
+			sub: '48 cards · 3 grammar',
+			onclick: vi.fn(),
+			still: true,
+			logo: 'M0 0h10v10z'
+		});
 		expect(screen.getByRole('button').textContent).toContain('48 cards · 3 grammar');
 		expect(container.querySelector('.logo path')?.getAttribute('d')).toBe('M0 0h10v10z');
 		expect(container.querySelector('.koi-field.swim')).toBeNull();
@@ -43,7 +55,10 @@ describe('KoiField tone', () => {
 
 describe('StageTotals', () => {
 	it('lists the five stages with their totals and names, in order', () => {
-		render(StageTotals, { label: "What you're studying", counts: { new: 1, learning: 2, young: 3, mature: 1234, mastered: 0 } });
+		render(StageTotals, {
+			label: "What you're studying",
+			counts: { new: 1, learning: 2, young: 3, mature: 1234, mastered: 0 }
+		});
 		const list = screen.getByRole('list', { name: "What you're studying" });
 		const items = [...list.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
 		expect(items).toEqual(['1 New', '2 Learning', '3 Young', '1,234 Mature', '0 Mastered']);

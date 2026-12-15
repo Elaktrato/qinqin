@@ -13,11 +13,16 @@ function textNode(selector: string): Text {
 
 describe('pageRuns', () => {
 	it('reads the block around the hovered node, inline elements included', () => {
-		document.body.innerHTML = '<div><p id="p">昨日は<a href="#">東京</a>に<b>行きました</b>。</p><p>次の段落。</p></div>';
+		document.body.innerHTML =
+			'<div><p id="p">昨日は<a href="#">東京</a>に<b>行きました</b>。</p><p>次の段落。</p></div>';
 		const page = pageRuns(textNode('a'))!;
 		expect(page.runs.map((r) => r.text)).toEqual(['昨日は', '東京', 'に', '行きました', '。']);
 		expect(page.index).toBe(1);
-		expect(cutSentence(page.runs, page.index, 0)).toEqual({ sentence: '昨日は東京に行きました。', offset: 3, start: 0 });
+		expect(cutSentence(page.runs, page.index, 0)).toEqual({
+			sentence: '昨日は東京に行きました。',
+			offset: 3,
+			start: 0
+		});
 	});
 
 	it('leaves ruby readings, scripts and styles out', () => {

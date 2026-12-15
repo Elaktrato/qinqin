@@ -7,7 +7,11 @@ import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('$app/navigation', () => ({
+	goto: vi.fn(() => Promise.resolve()),
+	afterNavigate: vi.fn(),
+	beforeNavigate: vi.fn()
+}));
 vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
@@ -29,7 +33,12 @@ import type { Workspace } from '#lib/api/types.ts';
 import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
 import { contextOf } from '#lib/context/context.ts';
 import { EventLog } from '#lib/events/index.ts';
-import { RELOAD_MARKER_KEY, workspaceMirrorKey } from '#lib/i18n/interfaceLanguage.ts';
+import {
+	RELOAD_MARKER_KEY,
+	browserLanguages,
+	forgetBrowserLanguages,
+	workspaceMirrorKey
+} from '#lib/i18n/interfaceLanguage.ts';
 import { fakeDeps } from '#lib/testing/context.ts';
 import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Layout from './+layout.svelte';
@@ -52,6 +61,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+	forgetBrowserLanguages();
 	cleanup();
 	app?.dispose();
 	vi.clearAllMocks();
@@ -82,7 +92,7 @@ async function loaded(): Promise<NonNullable<AppContext['session']>> {
 	});
 }
 
-describe('the layout follows the current workspace\'s interface language (#297)', () => {
+describe("the layout follows the current workspace's interface language (#297)", () => {
 	it('a workspace without its own language and an account in en: no reload', async () => {
 		mount({ workspaces: [ws(1), ws(2, { interfaceLanguage: 'xx' })] });
 		await loaded();
@@ -118,7 +128,7 @@ describe('the layout follows the current workspace\'s interface language (#297)'
 		expect(sessionStorage.getItem(RELOAD_MARKER_KEY)).toBeNull();
 	});
 
-	it('the workspace list does not load (offline): the start\'s language stays, no reload into the account\'s', async () => {
+	it("the workspace list does not load (offline): the start's language stays, no reload into the account's", async () => {
 		localStorage.setItem('qinqin.workspace', '2');
 		localStorage.setItem(workspaceMirrorKey(2), 'xx');
 		mount({ workspaces: new Error('offline'), account: 'en' });
@@ -128,11 +138,29 @@ describe('the layout follows the current workspace\'s interface language (#297)'
 		expect(localStorage.getItem(workspaceMirrorKey(2))).toBe('xx');
 	});
 
-	it('a workspace following an account in another language reloads into the account\'s', async () => {
+	it("a workspace following an account in another language reloads into the account's", async () => {
 		mount({ workspaces: [ws(1)], account: 'xx' });
 		await loaded();
 		await waitFor(() => expect(reloadPage).toHaveBeenCalledTimes(1));
 		expect(localStorage.getItem('qq.interfaceLanguage')).toBe('xx');
 		expect(localStorage.getItem(workspaceMirrorKey(1))).toBeNull();
+	});
+
+	// #549: Chromium reports the browser's own languages to a page that is being left, not the ones an emulated
+	// locale gives it (Playwright's `locale`); a follow that ran there mirrored English for a Japanese browser and
+	// set the reload marker, so the next page started in English and, after a reload, stayed in it.
+	it('browser languages reported after the start change nothing: the start decided with its own', async () => {
+		browserLanguages(); // the root layout's load: the browser reads en-US
+		const reported = vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['xx']);
+		try {
+			mount({ workspaces: [ws(1)] });
+			await loaded();
+			await new Promise((r) => setTimeout(r, 20));
+			expect(reloadPage).not.toHaveBeenCalled();
+			expect(localStorage.getItem('qq.interfaceLanguage')).toBe('en');
+			expect(sessionStorage.getItem(RELOAD_MARKER_KEY)).toBeNull();
+		} finally {
+			reported.mockRestore();
+		}
 	});
 });

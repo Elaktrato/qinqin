@@ -23,7 +23,12 @@
 	{#if notFound}
 		<StateNote kind="not-found" level={1} action={{ label: t('nav.home'), href: '/' }} />
 	{:else}
-		<StateNote kind="error" level={1} title={t('common.errorPage.title')} action={{ label: t('common.errorPage.reload'), onclick: () => reloadPage() }}>
+		<StateNote
+			kind="error"
+			level={1}
+			title={t('common.errorPage.title')}
+			action={{ label: t('common.errorPage.reload'), onclick: () => reloadPage() }}
+		>
 			<Msg key="common.errorPage.text">{#snippet link(text: string)}<a href="/">{text}</a>{/snippet}</Msg>
 		</StateNote>
 	{/if}

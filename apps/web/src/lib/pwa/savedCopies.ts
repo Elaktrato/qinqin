@@ -52,7 +52,10 @@ export function savedCopies(env: SavedCopiesEnv): SavedCopies {
 		if (opened?.token !== token) {
 			const caches = env.caches;
 			// has() first: open() would create an empty partition for a session the worker never saved anything for.
-			const cache = caches === null ? Promise.resolve(null) : partitionOf(token).then(async (name) => ((await caches.has(name)) ? caches.open(name) : null));
+			const cache =
+				caches === null
+					? Promise.resolve(null)
+					: partitionOf(token).then(async (name) => ((await caches.has(name)) ? caches.open(name) : null));
 			opened = { token, cache: cache.catch(() => null) };
 		}
 		return opened.cache;

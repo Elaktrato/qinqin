@@ -220,7 +220,7 @@ func (s *authAPI) enabledProvider(w http.ResponseWriter, r *http.Request) (auth.
 		return auth.OIDCProvider{}, false
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return auth.OIDCProvider{}, false
 	}
 	if !s.oidcAvailable() {
@@ -251,7 +251,7 @@ func (s *authAPI) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCP
 		writeBusy(w)
 		return
 	} else if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	opts := []oauth2.AuthCodeOption{oauth2.S256ChallengeOption(e.verifier), oidc.Nonce(e.nonce)}
@@ -293,7 +293,7 @@ func (s *authAPI) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 			return
 		} else if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
@@ -327,7 +327,7 @@ func (s *authAPI) handleOIDCLinkStart(w http.ResponseWriter, r *http.Request) {
 	}
 	links, err := auth.ListOIDCLinks(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	for _, l := range links {
@@ -361,7 +361,7 @@ func (s *authAPI) handleOIDCConfirmStart(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusForbidden, "oidc_not_linked", "Your account is not linked to this provider.")
 		return
 	} else if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.beginFlow(w, r, prov, oidcEntry{purpose: oidcConfirm, userID: p.User.ID, sessionID: p.SessionID})
@@ -559,7 +559,7 @@ func (s *authAPI) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	switch h.purpose {
@@ -587,7 +587,7 @@ func (s *authAPI) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
 func (s *authAPI) completeLink(w http.ResponseWriter, r *http.Request, p *auth.Principal, prov auth.OIDCProvider, h oidcEntry) {
 	// complete is a sign-in step for maintenance (#340); a link is a write.
 	if refused, err := s.signInRefused(r.Context(), p.User); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if refused {
 		s.writeSignInMaintenance(w, r)
@@ -604,7 +604,7 @@ func (s *authAPI) completeLink(w http.ResponseWriter, r *http.Request, p *auth.P
 	case errors.Is(err, auth.ErrOIDCAlreadyLinked):
 		writeError(w, http.StatusConflict, "oidc_already_linked", "Your account is already linked to this provider.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		w.Header().Set("Cache-Control", "no-store")
 		writeJSON(w, http.StatusOK, map[string]any{"status": "linked", "link": link})
@@ -618,7 +618,7 @@ func (s *authAPI) completeConfirm(w http.ResponseWriter, r *http.Request, p *aut
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	token := auth.NewOpaqueToken()
@@ -627,7 +627,7 @@ func (s *authAPI) completeConfirm(w http.ResponseWriter, r *http.Request, p *aut
 		writeBusy(w)
 		return
 	} else if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -661,12 +661,12 @@ func (s *authAPI) completeLogin(w http.ResponseWriter, r *http.Request, prov aut
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	u, err := auth.LoadUser(r.Context(), s.db, uid)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	l := s.limits
@@ -678,14 +678,14 @@ func (s *authAPI) completeLogin(w http.ResponseWriter, r *http.Request, prov aut
 	}
 	l.account.Refund(account, s.now()) // the provider proved the first factor
 	if disabled, err := auth.Disabled(r.Context(), s.db, u.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if disabled {
 		writeError(w, http.StatusForbidden, "account_disabled", "This account has been disabled. Ask an administrator.")
 		return
 	}
 	if err := auth.TouchOIDCLink(r.Context(), s.db, linkID, s.now()); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.oidcSession(w, r, prov, u, device)
@@ -706,13 +706,13 @@ func (s *authAPI) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.
 			s.writeMailOutage(w)
 			return
 		case err != nil:
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "oidc_sign_in", ActorID: u.ID, TargetID: &u.ID,
 		Detail: map[string]any{"provider": prov.Slug}}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	token := ""
@@ -725,7 +725,7 @@ func (s *authAPI) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.
 			return
 		}
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
@@ -752,12 +752,12 @@ func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.O
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	users, err := auth.CountUsers(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	switch {
@@ -779,7 +779,7 @@ func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.O
 		if _, norm, err := auth.ApplyEmailPolicy("optional", &h.email); err == nil && norm != nil {
 			taken, err := auth.EmailTaken(r.Context(), s.db, *norm, 0)
 			if err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 			if taken {
@@ -790,14 +790,14 @@ func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.O
 	}
 	// No new account during maintenance (#340): it would be a write.
 	if refused, err := s.signInRefused(r.Context(), model.User{}); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if refused {
 		s.writeSignInMaintenance(w, r)
 		return
 	}
 	if held, err := s.newAccountHold(r.Context(), "oidc"); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if held {
 		notLinked()
@@ -844,10 +844,10 @@ func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.O
 		writeError(w, http.StatusConflict, "oidc_subject_taken", "This provider account is already linked to another qinqin account.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	case u.ID == 0:
-		writeInternal(w, r)
+		writeInternal(w, r, errors.New("oidc: the sign-in resolved no account"))
 		return
 	}
 	// The administrator's defaults for new accounts (#314).

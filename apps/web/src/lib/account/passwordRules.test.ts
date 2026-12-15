@@ -29,18 +29,24 @@ describe('passwordProblem', () => {
 	it('names the first failed rule', () => {
 		expect(passwordProblem('alice', 'Short-1a')).toBe('Use at least 12 characters.');
 		expect(passwordProblem('alice', 'alllowercase-123')).toBe('Use at least one uppercase letter.');
-		expect(passwordProblem('alice', 'NoSpecial1234abc')).toBe('Use at least one special character, such as ! or %.');
+		expect(passwordProblem('alice', 'NoSpecial1234abc')).toBe(
+			'Use at least one special character, such as ! or %.'
+		);
 		expect(passwordProblem('alice', 'Aa1!' + 'x'.repeat(253))).toBe('Use at most 256 characters.');
 		expect(passwordProblem('Bob_Smith-2024', 'BOB_smith-2024')).toBe('The password must differ from the username.');
 		expect(passwordProblem('alice', 'Correct-Horse-7')).toBeNull();
 	});
 
 	it('follows a raised minimum', () => {
-		expect(passwordProblem('alice', 'Correct-Horse-7', { ...DEFAULT_POLICY, minLength: 16 })).toBe('Use at least 16 characters.');
+		expect(passwordProblem('alice', 'Correct-Horse-7', { ...DEFAULT_POLICY, minLength: 16 })).toBe(
+			'Use at least 16 characters.'
+		);
 	});
 
 	it('never goes below the floor, whatever the policy says', () => {
-		expect(passwordProblem('alice', 'Short-Pw1!', { ...DEFAULT_POLICY, minLength: 8 })).toBe('Use at least 12 characters.');
+		expect(passwordProblem('alice', 'Short-Pw1!', { ...DEFAULT_POLICY, minLength: 8 })).toBe(
+			'Use at least 12 characters.'
+		);
 	});
 
 	it('counts characters, not UTF-16 units', () => {

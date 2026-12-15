@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Language, Workspace } from '#lib/api/types.ts';
 import { flagFor, languageLabel, languageOptions, usesHan, workspaceDisplay } from '#lib/languages/index.ts';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import en from '#lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en/index.ts';
 
 function ws(id: number, language: string, name = ''): Workspace {
 	return { id, language, name, settings: {}, updatedAt: '2026-01-01T00:00:00Z' };

@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { studyContext, type TestContext } from '#lib/testing/context.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({

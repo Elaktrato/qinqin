@@ -13,7 +13,19 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-const entry = { id: 7, language: 'zh', kind: 'word', written: '苹果', readings: [], attrs: {}, radicalId: null, badges: [], variants: [], sentences: [], senses: [] } as Entry;
+const entry = {
+	id: 7,
+	language: 'zh',
+	kind: 'word',
+	written: '苹果',
+	readings: [],
+	attrs: {},
+	radicalId: null,
+	badges: [],
+	variants: [],
+	sentences: [],
+	senses: []
+} as Entry;
 
 function menu(props: Record<string, unknown> = {}) {
 	const handlers = { onundo: vi.fn(), onbury: vi.fn(), onsuspend: vi.fn(), onreported: vi.fn() };
@@ -41,7 +53,9 @@ describe('CardMenu (#359)', () => {
 		expect(screen.getByRole('dialog', { name: 'Options for 苹果' })).toBeTruthy();
 		expect(document.querySelector('.card-menu .word')?.getAttribute('lang')).toBe('zh');
 		expect(screen.getByText('Recognise · seen 9 times')).toBeTruthy();
-		const rows = [...document.querySelectorAll('.card-menu .items > *')].map((el) => el.textContent?.replace(/\s+/g, ' ').trim());
+		const rows = [...document.querySelectorAll('.card-menu .items > *')].map((el) =>
+			el.textContent?.replace(/\s+/g, ' ').trim()
+		);
 		expect(rows).toEqual([
 			'Undo the last grade Good on 香蕉',
 			'Edit this card Meaning, reading, example',
@@ -57,7 +71,9 @@ describe('CardMenu (#359)', () => {
 
 	it('a new card offline: no undo, edit, bury, suspend or report — only the entry', () => {
 		menu({ undo: null, editHref: null, canBury: false, canSuspend: false, canReport: false });
-		const rows = [...document.querySelectorAll('.card-menu .items > *')].map((el) => el.textContent?.replace(/\s+/g, ' ').trim());
+		const rows = [...document.querySelectorAll('.card-menu .items > *')].map((el) =>
+			el.textContent?.replace(/\s+/g, ' ').trim()
+		);
 		expect(rows).toEqual(['Open the entry The dictionary page for 苹果']);
 	});
 
@@ -109,7 +125,13 @@ describe('opening the menu from the card (#359)', () => {
 		expect(button.closest('.session-top')).not.toBeNull();
 		await fireEvent.click(button);
 		const card = screen.getByLabelText('Recognise card');
-		await fireEvent.pointerDown(card, { pointerType: 'touch', button: 0, clientX: 10, clientY: 10, isPrimary: true });
+		await fireEvent.pointerDown(card, {
+			pointerType: 'touch',
+			button: 0,
+			clientX: 10,
+			clientY: 10,
+			isPrimary: true
+		});
 		vi.advanceTimersByTime(LONG_PRESS_MS);
 		await fireEvent.pointerUp(card, { pointerType: 'touch', button: 0, clientX: 10, clientY: 10, isPrimary: true });
 		await fireEvent.keyDown(card, { key: 'ContextMenu' });

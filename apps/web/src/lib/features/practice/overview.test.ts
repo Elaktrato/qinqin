@@ -7,7 +7,14 @@ import { drillSummary, roundOf, weakestRound } from './overview';
 let n = 0;
 function answer(drill: string, item: string, grade: number, ts: string): StudyEvent {
 	n++;
-	return { id: `01KB0000000000000000000${String(n).padStart(3, '0')}`, workspaceId: 7, device: 'web', ts, type: `drill.${drill}`, payload: { item, mode: 'produce', grade } };
+	return {
+		id: `01KB0000000000000000000${String(n).padStart(3, '0')}`,
+		workspaceId: 7,
+		device: 'web',
+		ts,
+		type: `drill.${drill}`,
+		payload: { item, mode: 'produce', grade }
+	};
 }
 const NOW = Date.parse('2026-11-28T12:00:00Z');
 const states = drillStates(
@@ -22,7 +29,12 @@ const states = drillStates(
 
 describe('drillSummary', () => {
 	it('counts the candidate items by their state', () => {
-		expect(drillSummary('sample', ['a', 'b', 'c', 'd'], states, NOW)).toEqual({ total: 4, due: 1, seen: 2, fresh: 2 });
+		expect(drillSummary('sample', ['a', 'b', 'c', 'd'], states, NOW)).toEqual({
+			total: 4,
+			due: 1,
+			seen: 2,
+			fresh: 2
+		});
 	});
 
 	it('counts nothing for a drill without items', () => {

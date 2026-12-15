@@ -15,7 +15,10 @@
 		class: className = '',
 		children,
 		...rest
-	}: { raised?: boolean; children: Snippet; class?: string } & Omit<HTMLAttributes<HTMLDivElement>, 'children'> = $props();
+	}: { raised?: boolean; children: Snippet; class?: string } & Omit<
+		HTMLAttributes<HTMLDivElement>,
+		'children'
+	> = $props();
 </script>
 
 <div class="panel {className}" class:raised {...rest}>{@render children()}</div>

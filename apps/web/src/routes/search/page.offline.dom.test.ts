@@ -1,11 +1,9 @@
 import 'fake-indexeddb/auto';
 import { EventLog } from '#lib/events/index.ts';
-import type { MockInstance } from 'vitest';
-import { testContext, type TestContext, workspacesState } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
-import { tick } from 'svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, SearchHit } from '#lib/api/types.ts';
+import type { SearchHit } from '#lib/api/types.ts';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
@@ -62,9 +60,9 @@ import Page from './+page.svelte';
 // offline the same way.
 
 beforeEach(() => {
-	vi.spyOn(EventLog.prototype, 'load').mockImplementation(((async () => [])) as never);
+	vi.spyOn(EventLog.prototype, 'load').mockImplementation((async () => []) as never);
 	vi.spyOn(EventLog.prototype, 'onChange').mockImplementation((() => () => {}) as never);
-	vi.spyOn(EventLog.prototype, 'record').mockImplementation(((async () => {})) as never);
+	vi.spyOn(EventLog.prototype, 'record').mockImplementation((async () => {}) as never);
 });
 
 let ctx: TestContext = testContext();
@@ -83,7 +81,8 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-const offlineNote = () => screen.queryAllByRole('status').find((n) => n.textContent?.includes('Offline results')) ?? null;
+const offlineNote = () =>
+	screen.queryAllByRole('status').find((n) => n.textContent?.includes('Offline results')) ?? null;
 
 describe('search page offline (#455)', () => {
 	it('answers from the kept dictionaries with the Offline results note when the server cannot be reached', async () => {
@@ -97,7 +96,9 @@ describe('search page offline (#455)', () => {
 	});
 
 	it('shows no note when the server answers', async () => {
-		vi.mocked(search).mockResolvedValue([{ id: 8, written: '书', readings: [], source: 'written' } as unknown as SearchHit]);
+		vi.mocked(search).mockResolvedValue([
+			{ id: 8, written: '书', readings: [], source: 'written' } as unknown as SearchHit
+		]);
 		setUrl('/search?q=shu');
 		render(Page, { context: ctx.context });
 		expect((await screen.findAllByText('书')).length).toBeGreaterThan(0);

@@ -30,19 +30,32 @@ async function forget(learner: Learner, language: string, written: string, lapse
 	const start = Date.now() - 30 * DAY;
 	const events = Array.from({ length: lapses + 1 }, (_, i) => {
 		const ts = start + i * DAY;
-		return { id: ulid(ts), workspaceId: ws, device: 'e2e', ts: new Date(ts).toISOString(), type: 'review', payload: { cardId: id, mode: 'vocab', grade: i === 0 ? 3 : 1 } };
+		return {
+			id: ulid(ts),
+			workspaceId: ws,
+			device: 'e2e',
+			ts: new Date(ts).toISOString(),
+			type: 'review',
+			payload: { cardId: id, mode: 'vocab', grade: i === 0 ? 3 : 1 }
+		};
 	});
 	await learner.api.post('/api/sync/push', { events });
 	return id;
 }
 
-test('the eighth lapse makes a leech: tagged, said in the session, listed in the Leeches view', async ({ page, learner }) => {
+test('the eighth lapse makes a leech: tagged, said in the session, listed in the Leeches view', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
 	const ws = learner.workspaces.ja;
 	const id = await forget(learner, 'ja', '水', 7);
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+	await page
+		.getByRole('dialog', { name: msg('study.start.title') })
+		.getByRole('button', { name: startButton() })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	// Seven lapses: not a leech yet.
 	expect((await pulledCard(learner, ws, id))?.extra.tags).toBeUndefined();
@@ -63,7 +76,10 @@ test('the eighth lapse makes a leech: tagged, said in the session, listed in the
 	await expect(page.getByText(msg('flashcards.browse.count', { count: 1, shown: '1' }))).toBeVisible();
 });
 
-test('Settings → Leeches: a lowered threshold with suspend applies at the next session start', async ({ page, learner }) => {
+test('Settings → Leeches: a lowered threshold with suspend applies at the next session start', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
 	const ws = learner.workspaces.ja;
 	const id = await forget(learner, 'ja', '水', 4);
@@ -76,16 +92,19 @@ test('Settings → Leeches: a lowered threshold with suspend applies at the next
 	// Stored, and in a pull round (a round ships rows of the seconds before it): the next page load reads it.
 	await expect
 		.poll(async () => {
-			const pulled = await learner.api.get<{ collections: { rows: { key: string; workspaceId: number | null; data: unknown }[] } }>(
-				`/api/sync/pull?v=2&collections=rows&limit=2000&workspace=${ws}`
-			);
+			const pulled = await learner.api.get<{
+				collections: { rows: { key: string; workspaceId: number | null; data: unknown }[] };
+			}>(`/api/sync/pull?v=2&collections=rows&limit=2000&workspace=${ws}`);
 			return pulled.collections.rows.find((r) => r.key === 'leech-policy' && r.workspaceId === null)?.data;
 		})
 		.toMatchObject({ version: 1, threshold: 4, action: 'suspend' });
 
 	// The session start suspends the card as a leech before planning: nothing is left to study.
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+	await page
+		.getByRole('dialog', { name: msg('study.start.title') })
+		.getByRole('button', { name: startButton() })
+		.click();
 	await expect.poll(async () => (await pulledCard(learner, ws, id))?.extra.suspended?.reason).toBe('leech');
 	const row = await pulledCard(learner, ws, id);
 	expect(row?.extra.tags).toEqual(['leech']);

@@ -16,11 +16,10 @@
 	);
 </script>
 
-<span class="credit"
-	><a href={credit.url} target="_blank" rel="noopener noreferrer">{who}</a
-	>{#if translation}
-		· <a href={credit.translationUrl} target="_blank" rel="noopener noreferrer">{translation}</a>{/if}</span
->
+<span class="credit">
+	<a href={credit.url} target="_blank" rel="noopener noreferrer">{who}</a>{#if translation}
+		· <a href={credit.translationUrl} target="_blank" rel="noopener noreferrer">{translation}</a>{/if}
+</span>
 
 <style>
 	.credit {

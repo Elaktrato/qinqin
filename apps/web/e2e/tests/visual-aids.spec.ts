@@ -17,7 +17,9 @@ test('tone colours show on a word page and switch off in Settings', async ({ pag
 	await expect(page.getByLabel('Readings')).toContainText('nǐ hǎo');
 
 	await page.goto('/settings?tab=aids');
-	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
+	const saved = page.waitForResponse(
+		(r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url())
+	);
 	await page.getByRole('checkbox', { name: 'Tone colours' }).uncheck();
 	const response = await saved;
 	const workspace = (await response.json()) as { settings: { visualAids?: Record<string, boolean> } };

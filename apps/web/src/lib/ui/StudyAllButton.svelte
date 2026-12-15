@@ -38,11 +38,16 @@
 		disabled?: boolean;
 		logo?: string;
 	} = $props();
-
 </script>
 
 <button type="button" class="study-all {size}" aria-label={name} {disabled} {onclick}>
-	{#if koi}<KoiField seed={3} count={size === 'hub' ? 3 : 2} height={size === 'hub' ? 76 : 52} tone="on-accent" {still} />{/if}
+	{#if koi}<KoiField
+			seed={3}
+			count={size === 'hub' ? 3 : 2}
+			height={size === 'hub' ? 76 : 52}
+			tone="on-accent"
+			{still}
+		/>{/if}
 	{#if size === 'hub' && logo}
 		<svg class="logo" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path d={logo} /></svg>
 	{/if}

@@ -25,7 +25,12 @@ const RFC3339 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})
 export interface DeriveCourse {
 	sections: readonly {
 		id: string;
-		units: readonly { id: string; test: boolean; words: readonly { key: string }[]; lessons: readonly { id: string }[] }[];
+		units: readonly {
+			id: string;
+			test: boolean;
+			words: readonly { key: string }[];
+			lessons: readonly { id: string }[];
+		}[];
 	}[];
 }
 
@@ -143,7 +148,8 @@ export function parseCourseEvent(event: Pick<StudyEvent, 'id' | 'ts' | 'type' | 
 			return out;
 		}
 		case 'unit-test':
-			if (!isId(r.unit) || !scored() || typeof r.passed !== 'boolean' || typeof r.early !== 'boolean') return null;
+			if (!isId(r.unit) || !scored() || typeof r.passed !== 'boolean' || typeof r.early !== 'boolean')
+				return null;
 			return { ...out, kind: r.kind, unit: r.unit, passed: r.passed, early: r.early };
 		case 'section-exam':
 			if (!isId(r.section) || !scored() || typeof r.passed !== 'boolean') return null;
@@ -294,7 +300,12 @@ export class CourseReplay {
  * "Derivation"). `known` is the words the learner has marked known. The result depends on the events' (ts, id) order,
  * never on their arrival.
  */
-export function deriveCourseState(course: DeriveCourse, courseId: string, events: readonly StudyEvent[], known: readonly string[]): CourseState {
+export function deriveCourseState(
+	course: DeriveCourse,
+	courseId: string,
+	events: readonly StudyEvent[],
+	known: readonly string[]
+): CourseState {
 	const replay = new CourseReplay(course);
 	for (const p of courseEventsOf(courseId, events)) replay.apply(p);
 	const { order, unitAt, finished, started, met, metSet, passed, testPassed, examPassed } = replay;
@@ -332,13 +343,23 @@ export function deriveCourseState(course: DeriveCourse, courseId: string, events
 		const units: UnitState[] = [];
 		for (const u of s.units) {
 			const i = unitAt.get(u.id)!;
-			const us: UnitState = { id: u.id, status: 'locked', skipped: false, testPassed: testPassed[i]!, next: null, lessons: [], catchUp: [] };
+			const us: UnitState = {
+				id: u.id,
+				status: 'locked',
+				skipped: false,
+				testPassed: testPassed[i]!,
+				next: null,
+				lessons: [],
+				catchUp: []
+			};
 			if (done[i]) {
 				us.status = 'done';
 				us.skipped = passed[i] === 2;
 				us.lessons = u.lessons.map((l) => ({ id: l.id, status: 'done', started: false }));
 				if (passed[i] !== 2) {
-					const keys = u.words.map((w) => w.key).filter((k) => !metSet.has(k) && !knownIn.has(k) && !knownOut.has(k));
+					const keys = u.words
+						.map((w) => w.key)
+						.filter((k) => !metSet.has(k) && !knownIn.has(k) && !knownOut.has(k));
 					us.catchUp = catchUpLessons(keys);
 				}
 			} else if (i === current || i < position) {
@@ -349,7 +370,11 @@ export function deriveCourseState(course: DeriveCourse, courseId: string, events
 				us.next = next === '' ? null : next;
 				if (i === current) state.current = { section: s.id, unit: u.id, next };
 			} else {
-				us.lessons = u.lessons.map((l) => ({ id: l.id, status: finished.has(pair(u.id, l.id)) ? 'done' : 'locked', started: false }));
+				us.lessons = u.lessons.map((l) => ({
+					id: l.id,
+					status: finished.has(pair(u.id, l.id)) ? 'done' : 'locked',
+					started: false
+				}));
 			}
 			allDone &&= done[i]!;
 			units.push(us);
@@ -367,7 +392,12 @@ export function deriveCourseState(course: DeriveCourse, courseId: string, events
  * before it are unlocked; later ones locked. With none after it, the test is next, or, for a unit without a test,
  * its first unfinished lesson.
  */
-function openLessons(u: DeriveCourse['sections'][number]['units'][number], finished: Set<string>, started: Set<string>, us: UnitState): string {
+function openLessons(
+	u: DeriveCourse['sections'][number]['units'][number],
+	finished: Set<string>,
+	started: Set<string>,
+	us: UnitState
+): string {
 	const isDone = (id: string) => finished.has(pair(u.id, id));
 	let pos = -1;
 	u.lessons.forEach((l, li) => {

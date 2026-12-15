@@ -66,10 +66,10 @@ describe('readingLine', () => {
 			term: '行',
 			reading: 'xíng',
 			readings: [
-				{ type: 'pinyin', value: 'xíng', plain: 'xing2' },
-				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: '' },
-				{ type: 'pinyin', value: 'háng', plain: 'hang2' },
-				{ type: 'pinyin', value: 'xíng', plain: 'xing2' }
+				{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] },
+				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: '', flags: [] },
+				{ type: 'pinyin', value: 'háng', plain: 'hang2', flags: [] },
+				{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] }
 			]
 		});
 		expect(readingLine(r, 'zh')).toBe('xíng · háng');
@@ -85,9 +85,9 @@ describe('readingLine', () => {
 			term: '下',
 			reading: 'カ',
 			readings: [
-				{ type: 'on', value: 'カ', plain: 'か' },
-				{ type: 'on', value: 'ゲ', plain: 'げ' },
-				{ type: 'kun', value: 'した', plain: 'した' }
+				{ type: 'on', value: 'カ', plain: 'か', flags: [] },
+				{ type: 'on', value: 'ゲ', plain: 'げ', flags: [] },
+				{ type: 'kun', value: 'した', plain: 'した', flags: [] }
 			]
 		});
 		expect(readingLine(r, 'ja')).toBe('On: カ, ゲ · Kun: した');
@@ -99,14 +99,18 @@ describe('readingLine', () => {
 
 	it('leaves out a hidden romanisation (#284), the untyped fallback included', () => {
 		const hidden = (type: string) => type !== 'pinyin' && type !== 'romaji';
-		const r = result({ term: '行', reading: 'xíng', readings: [{ type: 'pinyin', value: 'xíng', plain: 'xing2' }] });
+		const r = result({
+			term: '行',
+			reading: 'xíng',
+			readings: [{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] }]
+		});
 		expect(readingLine(r, 'zh', hidden)).toBe('');
 		expect(readingLine(result({ term: '学', reading: 'xué' }), 'zh', hidden)).toBe('');
 		const both = result({
 			term: '行',
 			readings: [
-				{ type: 'pinyin', value: 'xíng', plain: 'xing2' },
-				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: 'ㄒㄧㄥˊ' }
+				{ type: 'pinyin', value: 'xíng', plain: 'xing2', flags: [] },
+				{ type: 'bopomofo', value: 'ㄒㄧㄥˊ', plain: 'ㄒㄧㄥˊ', flags: [] }
 			]
 		});
 		expect(readingLine(both, 'zh', hidden)).toBe('ㄒㄧㄥˊ');
@@ -115,8 +119,8 @@ describe('readingLine', () => {
 			kind: 'character',
 			term: '下',
 			readings: [
-				{ type: 'on', value: 'カ', plain: 'か' },
-				{ type: 'romaji', value: 'ka', plain: 'ka' }
+				{ type: 'on', value: 'カ', plain: 'か', flags: [] },
+				{ type: 'romaji', value: 'ka', plain: 'ka', flags: [] }
 			]
 		});
 		expect(readingLine(ja, 'ja', hidden)).toBe('On: カ');
@@ -125,7 +129,7 @@ describe('readingLine', () => {
 
 describe('otherForms', () => {
 	it('lists the written forms other than the term, at most four', () => {
-		const forms = ['學習', '学习', 'a', 'b', 'c', 'd'].map((text) => ({ text }));
+		const forms = ['學習', '学习', 'a', 'b', 'c', 'd'].map((text) => ({ text, flags: [] }));
 		expect(otherForms(result({ term: '学习', forms }))).toEqual(['學習', 'a', 'b', 'c']);
 	});
 
@@ -135,7 +139,7 @@ describe('otherForms', () => {
 			{ text: '此', flags: ['sK'] },
 			{ text: '是れ', flags: ['sK'] },
 			{ text: '之', flags: ['iK'] },
-			{ text: '維' }
+			{ text: '維', flags: [] }
 		];
 		expect(otherForms(result({ term: 'これ', forms }))).toEqual(['此れ', '之', '維']);
 	});
@@ -168,10 +172,39 @@ describe('shownSenses', () => {
 		expect(shownSenses(r)).toHaveLength(1);
 	});
 
+	it('labels a personal or group dictionary once and each corrected sense (#381)', () => {
+		const r = result({
+			senses: [
+				sense({ glosses: ['to do'], corrected: 'server' }),
+				sense({ glosses: ['to make'] }),
+				sense({ dictionaryId: 2, dictionaryName: 'Mine', glosses: ['to act'], scope: 'personal' }),
+				sense({
+					dictionaryId: 2,
+					dictionaryName: 'Mine',
+					glosses: ['to try'],
+					scope: 'personal',
+					corrected: 'group'
+				})
+			]
+		});
+		const shown = shownSenses(r);
+		expect(shown.map((s) => s.scopeKey)).toEqual([null, null, 'entry.page.scopePersonal', null]);
+		expect(shown.map((s) => s.correctedKey)).toEqual([
+			'entry.corrections.server',
+			null,
+			null,
+			'entry.corrections.correctedGroup'
+		]);
+	});
+
 	it('orders by the sense display rule: slang and vulgar units last, folded and marked (#345)', () => {
 		const r = result({
 			senses: [
-				sense({ dictionaryName: 'CC-CEDICT', glosses: ['fowl', 'chicken', '(slang) prostitute'], xrefs: ['雞'] }),
+				sense({
+					dictionaryName: 'CC-CEDICT',
+					glosses: ['fowl', 'chicken', '(slang) prostitute'],
+					xrefs: ['雞']
+				}),
 				sense({ dictionaryName: 'CC-CEDICT', glosses: ['variant of 雞|鸡[ji1]'] })
 			]
 		});
@@ -188,7 +221,12 @@ describe('shownSenses with a short sense (#373, #503)', () => {
 		senses: [
 			sense({ glosses: ['to meet', 'to encounter'] }),
 			sense({ glosses: ['to have (an accident)'] }),
-			sense({ dictionaryId: 2, dictionaryName: 'Short meanings', tags: ['short', 'reading:あう'], glosses: ['to meet'] })
+			sense({
+				dictionaryId: 2,
+				dictionaryName: 'Short meanings',
+				tags: ['short', 'reading:あう'],
+				glosses: ['to meet']
+			})
 		]
 	});
 
@@ -227,7 +265,12 @@ describe('shownSenses: the dictionary order wins (#503)', () => {
 	});
 
 	it('lists every unit in the order, a minor unit inside its own dictionary', () => {
-		expect(shownSenses(r).map((s) => s.glosses[0])).toEqual(['心がひかれること。', 'liked', 'old meaning', 'likeable']);
+		expect(shownSenses(r).map((s) => s.glosses[0])).toEqual([
+			'心がひかれること。',
+			'liked',
+			'old meaning',
+			'likeable'
+		]);
 	});
 
 	it('shows only the top dictionary before "more"', () => {
@@ -279,7 +322,9 @@ describe('senseChips', () => {
 	});
 
 	it('leaves out the tags a mark chip says (#345)', () => {
-		expect(senseChips(sense({ pos: ['n'], tags: ['sl', 'uk', 'derog', 'vulg', 'net-sl', 'm-sl', 'arch'] }))).toEqual(['n', 'arch']);
+		expect(
+			senseChips(sense({ pos: ['n'], tags: ['sl', 'uk', 'derog', 'vulg', 'net-sl', 'm-sl', 'arch'] }))
+		).toEqual(['n', 'arch']);
 	});
 });
 
@@ -316,12 +361,21 @@ describe('moreLabel', () => {
 
 describe('levelChips (#102)', () => {
 	it('one chip per scheme, in result order, none for []', () => {
-		const r = { levels: [{ scheme: 'HSK', level: '3' }, { scheme: 'TOCFL', level: 'B1' }] } as LookupResult;
+		const r = {
+			levels: [
+				{ scheme: 'HSK', level: '3' },
+				{ scheme: 'TOCFL', level: 'B1' }
+			]
+		} as LookupResult;
 		expect(levelChips(r)).toEqual(['HSK 3', 'TOCFL B1']);
 		expect(levelChips({ levels: [] } as unknown as LookupResult)).toEqual([]);
 		// A level named with its scheme's word (the bundled "HSK 3.0 (words)" has levels "HSK 1"…) is not repeated.
-		expect(levelChips({ levels: [{ scheme: 'HSK 3.0 (words)', level: 'HSK 6' }] } as LookupResult)).toEqual(['HSK 6']);
-		expect(levelChips({ levels: [{ scheme: 'JLPT kanji', level: 'N3' }] } as LookupResult)).toEqual(['JLPT kanji N3']);
+		expect(levelChips({ levels: [{ scheme: 'HSK 3.0 (words)', level: 'HSK 6' }] } as LookupResult)).toEqual([
+			'HSK 6'
+		]);
+		expect(levelChips({ levels: [{ scheme: 'JLPT kanji', level: 'N3' }] } as LookupResult)).toEqual([
+			'JLPT kanji N3'
+		]);
 		// An older server sends no levels.
 		expect(levelChips({} as LookupResult)).toEqual([]);
 	});

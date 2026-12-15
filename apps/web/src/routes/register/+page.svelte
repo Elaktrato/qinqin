@@ -114,13 +114,13 @@
 		{:else if inviteProblem}
 			<p class="error" role="alert">{inviteProblem}</p>
 			<p class="hint">
-				<Msg key="auth.register.askNewInvite">{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}</Msg>
+				<Msg key="auth.register.askNewInvite">
+					{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}
+				</Msg>
 			</p>
 		{:else if closed}
 			<p role="status">
-				{options?.registration === 'invite'
-					? t('auth.register.needInvite')
-					: t('auth.register.closed')}
+				{options?.registration === 'invite' ? t('auth.register.needInvite') : t('auth.register.closed')}
 			</p>
 		{:else}
 			{#if approval && !invite}
@@ -129,7 +129,13 @@
 			<form onsubmit={submit}>
 				<!-- The honeypot (#321): off screen and out of the tab order and the accessibility tree. -->
 				<div class="hp" aria-hidden="true">
-					<Field label={t('auth.register.website')} name="website" autocomplete="off" tabindex={-1} bind:value={website} />
+					<Field
+						label={t('auth.register.website')}
+						name="website"
+						autocomplete="off"
+						tabindex={-1}
+						bind:value={website}
+					/>
 				</div>
 				<Field
 					label={t('auth.signIn.username')}
@@ -169,16 +175,18 @@
 					<p class="error" role="alert">{error}</p>
 				{/if}
 
-				<Button type="submit" variant="primary" wide busy={busy}
-					>{busy ? t('auth.register.creating') : t('auth.register.submit')}</Button
-				>
+				<Button type="submit" variant="primary" wide {busy}>
+					{busy ? t('auth.register.creating') : t('auth.register.submit')}
+				</Button>
 			</form>
 
 			<ProviderButtons providers={options?.providers} {invite} heading={t('auth.oidc.orSignUpWith')} />
 		{/if}
 		{#snippet footer()}
 			<p>
-				<Msg key="auth.register.haveAccount">{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}</Msg>
+				<Msg key="auth.register.haveAccount">
+					{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}
+				</Msg>
 			</p>
 		{/snippet}
 	</AuthScreen>

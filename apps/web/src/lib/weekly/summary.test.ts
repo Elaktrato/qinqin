@@ -113,7 +113,8 @@ describe('weekSummary', () => {
 
 	it('counts each other goal of the week apart, the main goal line unchanged (#162)', () => {
 		const input = inputsOf(base);
-		const days = (s: ReturnType<typeof weekSummary>) => s.days.filter((d) => d.state !== 'upcoming').map((d) => d.date);
+		const days = (s: ReturnType<typeof weekSummary>) =>
+			s.days.filter((d) => d.state !== 'upcoming').map((d) => d.date);
 		const plain = weekSummary(new Map() as WeekPasses, input);
 		const [first, second] = days(plain);
 		const row = parseGoalsRow({
@@ -121,13 +122,28 @@ describe('weekSummary', () => {
 			history: [{ from: '2026-01-01', metric: 'flashcards:new', target: 1 }],
 			others: [
 				// A goal no review can miss: every counted day of the week is met.
-				{ id: 'easy', history: [{ from: '2026-01-01', metric: 'flashcards:studyTime', target: 1440 }, { from: second, metric: 'flashcards:new', target: 1 }] },
+				{
+					id: 'easy',
+					history: [
+						{ from: '2026-01-01', metric: 'flashcards:studyTime', target: 1440 },
+						{ from: second, metric: 'flashcards:new', target: 1 }
+					]
+				},
 				// Retired before the week: not listed.
-				{ id: 'gone', history: [{ from: '2026-01-01', metric: 'flashcards:new', target: 5 }, { from: '2026-02-01', metric: null, target: null }] }
+				{
+					id: 'gone',
+					history: [
+						{ from: '2026-01-01', metric: 'flashcards:new', target: 5 },
+						{ from: '2026-02-01', metric: null, target: null }
+					]
+				}
 			]
 		}) as GoalsRow;
 		const summary = weekSummary(new Map() as WeekPasses, { ...input, goals: row });
-		const main = weekSummary(new Map() as WeekPasses, { ...input, goals: parseGoalsRow({ version: 1, history: row.history }) as GoalsRow });
+		const main = weekSummary(new Map() as WeekPasses, {
+			...input,
+			goals: parseGoalsRow({ version: 1, history: row.history }) as GoalsRow
+		});
 		expect(summary.goal).toEqual(main.goal);
 		expect(summary.otherGoals.map((g) => g.id)).toEqual(['easy']);
 		// The goal of its last day in the week names it; the days count as the main line counts them.
@@ -141,14 +157,33 @@ describe('weekSummary', () => {
 		const input = inputsOf(base);
 		const plain = weekSummary(weekPasses, input).streak;
 		const answerAt = (id: string, ws: number, ts: string): DrillAnswer => {
-			const a = parseDrillAnswer({ id, workspaceId: ws, ts, type: 'drill.counters', payload: drillPayload('5678', 'produce', 3) });
+			const a = parseDrillAnswer({
+				id,
+				workspaceId: ws,
+				ts,
+				type: 'drill.counters',
+				payload: drillPayload('5678', 'produce', 3)
+			});
 			if (a === null) throw new Error('no answer');
 			return a;
 		};
 		const answers = (ws: number) =>
-			Array.from({ length: 7 }, (_, i) => answerAt(`d${ws}-${i}`, ws, new Date(input.day.dayStart(addDays(input.monday, i)) + 60_000).toISOString()));
-		const withAnswers = weekSummary(new Map() as WeekPasses, { ...input, vacation: [], drillAnswers: answers(input.workspaceId) }).streak;
-		const foreign = weekSummary(new Map() as WeekPasses, { ...input, drillAnswers: answers(input.workspaceId + 1) }).streak;
+			Array.from({ length: 7 }, (_, i) =>
+				answerAt(
+					`d${ws}-${i}`,
+					ws,
+					new Date(input.day.dayStart(addDays(input.monday, i)) + 60_000).toISOString()
+				)
+			);
+		const withAnswers = weekSummary(new Map() as WeekPasses, {
+			...input,
+			vacation: [],
+			drillAnswers: answers(input.workspaceId)
+		}).streak;
+		const foreign = weekSummary(new Map() as WeekPasses, {
+			...input,
+			drillAnswers: answers(input.workspaceId + 1)
+		}).streak;
 		expect(plain).toBeLessThan(7);
 		expect(withAnswers).toBeGreaterThanOrEqual(7);
 		expect(foreign).toBe(plain);
@@ -158,15 +193,32 @@ describe('weekSummary', () => {
 		const input = inputsOf(base);
 		const plain = weekSummary(weekPasses, input).streak;
 		const stepAt = (id: string, ws: number, ts: string): CourseStep => {
-			const payload = { kind: 'unit-test', course: 'c', unit: 'u', score: 1, total: 2, passed: false, early: false };
+			const payload = {
+				kind: 'unit-test',
+				course: 'c',
+				unit: 'u',
+				score: 1,
+				total: 2,
+				passed: false,
+				early: false
+			};
 			const s = courseStepOf({ id, workspaceId: ws, ts, type: 'course', payload });
 			if (s === null) throw new Error('no step');
 			return s;
 		};
 		const steps = (ws: number) =>
-			Array.from({ length: 7 }, (_, i) => stepAt(`k${ws}-${i}`, ws, new Date(input.day.dayStart(addDays(input.monday, i)) + 60_000).toISOString()));
-		const withSteps = weekSummary(new Map() as WeekPasses, { ...input, vacation: [], courseSteps: steps(input.workspaceId) }).streak;
-		const foreign = weekSummary(new Map() as WeekPasses, { ...input, courseSteps: steps(input.workspaceId + 1) }).streak;
+			Array.from({ length: 7 }, (_, i) =>
+				stepAt(`k${ws}-${i}`, ws, new Date(input.day.dayStart(addDays(input.monday, i)) + 60_000).toISOString())
+			);
+		const withSteps = weekSummary(new Map() as WeekPasses, {
+			...input,
+			vacation: [],
+			courseSteps: steps(input.workspaceId)
+		}).streak;
+		const foreign = weekSummary(new Map() as WeekPasses, {
+			...input,
+			courseSteps: steps(input.workspaceId + 1)
+		}).streak;
 		expect(plain).toBeLessThan(7);
 		expect(withSteps).toBeGreaterThanOrEqual(7);
 		expect(foreign).toBe(plain);
@@ -176,15 +228,30 @@ describe('weekSummary', () => {
 		const input = inputsOf(base);
 		const plain = weekSummary(weekPasses, input).streak;
 		const runAt = (id: string, ws: number, ts: string): GrammarRun => {
-			const r = parseGrammarRun({ id, workspaceId: ws, ts, type: 'grammar', payload: grammarPayload('p', 'a', 1, 1) });
+			const r = parseGrammarRun({
+				id,
+				workspaceId: ws,
+				ts,
+				type: 'grammar',
+				payload: grammarPayload('p', 'a', 1, 1)
+			});
 			if (r === null) throw new Error('no run');
 			return r;
 		};
 		// A run on each day of the (completed) week: a seven-day run at least.
 		const runs = (ws: number) =>
-			Array.from({ length: 7 }, (_, i) => runAt(`g${ws}-${i}`, ws, new Date(input.day.dayStart(addDays(input.monday, i)) + 60_000).toISOString()));
-		const withRun = weekSummary(new Map() as WeekPasses, { ...input, vacation: [], grammarRuns: runs(input.workspaceId) }).streak;
-		const foreign = weekSummary(new Map() as WeekPasses, { ...input, grammarRuns: runs(input.workspaceId + 1) }).streak;
+			Array.from({ length: 7 }, (_, i) =>
+				runAt(`g${ws}-${i}`, ws, new Date(input.day.dayStart(addDays(input.monday, i)) + 60_000).toISOString())
+			);
+		const withRun = weekSummary(new Map() as WeekPasses, {
+			...input,
+			vacation: [],
+			grammarRuns: runs(input.workspaceId)
+		}).streak;
+		const foreign = weekSummary(new Map() as WeekPasses, {
+			...input,
+			grammarRuns: runs(input.workspaceId + 1)
+		}).streak;
 		expect(plain).toBeLessThan(7);
 		expect(withRun).toBeGreaterThanOrEqual(7);
 		expect(foreign).toBe(plain);
@@ -222,7 +289,10 @@ describe('weekSummary', () => {
 	});
 
 	it('a review on a vacation date counts in new cards and not in days active', () => {
-		const out = weekSummary(weekPasses, { ...inputsOf(base), vacation: [{ start: '2026-11-09', end: '2026-11-09' }] });
+		const out = weekSummary(weekPasses, {
+			...inputsOf(base),
+			vacation: [{ start: '2026-11-09', end: '2026-11-09' }]
+		});
 		expect(out.rows.find((r) => r.key === 'newCards')?.value).toBe(2);
 		expect(out.days[0].state).toBe('vacation');
 		expect(out.daysActive).toEqual({ active: 4, of: 6, localOnly: false });

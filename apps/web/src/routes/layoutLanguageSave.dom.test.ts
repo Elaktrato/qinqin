@@ -8,7 +8,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // A fake second catalogue `xx` stands for the browser's and the account's Japanese, en for the chosen English; the
 // catalogue loader is mocked so a start "runs" in the language it installed.
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('$app/navigation', () => ({
+	goto: vi.fn(() => Promise.resolve()),
+	afterNavigate: vi.fn(),
+	beforeNavigate: vi.fn()
+}));
 vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
@@ -70,7 +74,10 @@ beforeEach(() => {
 	vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['xx']);
 	lang.running = 'en';
 	lang.installed = [];
-	vi.mocked(api).mockImplementation((async (url: string, opts?: { method?: string; body?: { settings?: Record<string, unknown> } }) => {
+	vi.mocked(api).mockImplementation((async (
+		url: string,
+		opts?: { method?: string; body?: { settings?: Record<string, unknown> } }
+	) => {
 		if (url === '/api/auth/me') return { id: 1, username: 'u', admin: false, interfaceLanguage: server.account };
 		if (url === '/api/workspaces') return server.workspaces;
 		const put = /^\/api\/workspaces\/(\d+)$/.exec(url);
@@ -131,7 +138,7 @@ function signIn(remembered: number): void {
 	localStorage.setItem('qinqin.workspace', String(remembered));
 }
 
-describe('#484: a workspace\'s interface language with a cookie session', () => {
+describe("#484: a workspace's interface language with a cookie session", () => {
 	it('saving English in a workspace of an account in another language shows English at once and on the next start', async () => {
 		server = { account: 'xx', workspaces: [ws(JA), ws(ZH)] };
 		signIn(ZH);
@@ -161,7 +168,7 @@ describe('#484: a workspace\'s interface language with a cookie session', () => 
 		expect(reloadPage).not.toHaveBeenCalled();
 	});
 
-	it('switching between a ja and a zh workspace with different languages shows each one\'s language', async () => {
+	it("switching between a ja and a zh workspace with different languages shows each one's language", async () => {
 		server = { account: 'xx', workspaces: [ws(JA), ws(ZH, { interfaceLanguage: 'en' })] };
 		signIn(JA);
 		let current = await start();
@@ -193,7 +200,9 @@ describe('#484: a workspace\'s interface language with a cookie session', () => 
 		}) as never);
 		await load();
 		setUrl('/settings');
-		app = createAppContext(fakeDeps(undefined, { local: () => localStorage, session: () => sessionStorage, window }));
+		app = createAppContext(
+			fakeDeps(undefined, { local: () => localStorage, session: () => sessionStorage, window })
+		);
 		render(Layout, { props: { children }, context: contextOf(app) });
 		const offline = app;
 		await waitFor(() => expect(offline.session?.workspaces.loadError).not.toBe(''));
@@ -213,7 +222,9 @@ describe('#484: a workspace\'s interface language with a cookie session', () => 
 
 	it('a language reload that never ran (another address was opened first) does not stop the next page from reloading', async () => {
 		const howLoaded = (type: string) =>
-			vi.spyOn(performance, 'getEntriesByType').mockImplementation(((kind: string) => (kind === 'navigation' ? [{ type }] : [])) as never);
+			vi
+				.spyOn(performance, 'getEntriesByType')
+				.mockImplementation(((kind: string) => (kind === 'navigation' ? [{ type }] : [])) as never);
 		// The account is in English; the first page starts in the browser's language and decides on a language reload,
 		// but the person opens another address before it runs (the e2e's page.goto right after the first page).
 		server = { account: 'en', workspaces: [ws(JA), ws(ZH)] };

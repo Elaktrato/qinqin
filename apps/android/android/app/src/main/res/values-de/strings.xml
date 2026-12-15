@@ -4,4 +4,35 @@
     <string name="title_activity_main">qinqin</string>
     <string name="shortcut_change_server">Server wechseln</string>
     <string name="lookup_in_qinqin">In qinqin nachschlagen</string>
+    <!-- The home-screen widget and the app shortcuts (#468). -->
+    <string name="shortcut_study">Lernen</string>
+    <string name="shortcut_look_up">Nachschlagen</string>
+    <string name="shortcut_add_word">Wort hinzufügen</string>
+    <string name="widget_label">Heute lernen</string>
+    <string name="widget_description">Fällige Karten, neue Karten für heute und deine Serie, dazu „Nachschlagen“ und „Wort hinzufügen“.</string>
+    <string name="widget_due">fällig</string>
+    <string name="widget_new">neu</string>
+    <string name="widget_streak_preview">Tage in Folge</string>
+    <string name="widget_open_to_update">Zum Aktualisieren öffnen</string>
+    <string name="widget_updated">Stand: %1$s</string>
+    <string name="widget_look_up">Nachschlagen</string>
+    <string name="widget_add_word">Wort hinzufügen</string>
+    <string name="widget_a11y_counts">%1$s: %2$s, %3$s, %4$s. %5$s. Öffnet „Lernen“.</string>
+    <string name="widget_a11y_stale">%1$s: zum Aktualisieren öffnen. Öffnet „Lernen“.</string>
+    <plurals name="widget_streak">
+        <item quantity="one">Tag in Folge</item>
+        <item quantity="other">Tage in Folge</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="one">%d Karte fällig</item>
+        <item quantity="other">%d Karten fällig</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="one">heute noch %d neue Karte</item>
+        <item quantity="other">heute noch %d neue Karten</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">Serie: %d Tag</item>
+        <item quantity="other">Serie: %d Tage</item>
+    </plurals>
 </resources>

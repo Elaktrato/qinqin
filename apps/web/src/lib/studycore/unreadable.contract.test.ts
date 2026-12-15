@@ -27,7 +27,9 @@ const page = {
 	...fixture.envelope,
 	collections: Object.fromEntries(Object.entries(rows).map(([name, list]) => [name, list.map((r) => r.row)]))
 };
-const protectedKeys = Object.entries(fixture.expect.protected).flatMap(([c, ids]) => (ids as string[]).map((id) => `${c}:${id}`));
+const protectedKeys = Object.entries(fixture.expect.protected).flatMap(([c, ids]) =>
+	(ids as string[]).map((id) => `${c}:${id}`)
+);
 
 function pushes(): Record<string, Record<string, unknown>[]>[] {
 	return vi
@@ -60,10 +62,17 @@ beforeEach(() => {
 			if (url === '/api/sync/push') {
 				const body = JSON.parse(String(init?.body)) as Record<string, unknown[]>;
 				const n = Object.values(body).reduce((sum, list) => sum + list.length, 0);
-				return Response.json({ eventsAccepted: 0, eventDuplicates: 0, dataAccepted: n, dataSkipped: 0, dataRefused: 0 });
+				return Response.json({
+					eventsAccepted: 0,
+					eventDuplicates: 0,
+					dataAccepted: n,
+					dataSkipped: 0,
+					dataRefused: 0
+				});
 			}
 			if (url.startsWith('/api/sync/pull')) return Response.json(page);
-			if (url.startsWith('/api/rows/') && (init?.method === 'PUT' || init?.method === 'DELETE')) return Response.json({ version: 2 });
+			if (url.startsWith('/api/rows/') && (init?.method === 'PUT' || init?.method === 'DELETE'))
+				return Response.json({ version: 2 });
 			return new Response('unexpected', { status: 500 });
 		})
 	);
@@ -77,7 +86,7 @@ afterEach(() => {
 });
 
 describe('docs/contracts/sync/unreadable-rows.json', () => {
-	it('the page envelope decodes (rows are not the pager\'s)', () => {
+	it("the page envelope decodes (rows are not the pager's)", () => {
 		expect(parsePullPage(page, fixture.requested)).not.toBeNull();
 	});
 
@@ -111,20 +120,32 @@ describe('docs/contracts/sync/unreadable-rows.json', () => {
 
 	it('refuses writes that would replace an unreadable row, before any push', async () => {
 		const deck = fixture.expect.protected.deckSettings[0];
-		await expect(saveDeckCardTypes(ctx.session.study, WS, deck, ['reverse'])).rejects.toBeInstanceOf(UnreadableRowError);
+		await expect(saveDeckCardTypes(ctx.session.study, WS, deck, ['reverse'])).rejects.toBeInstanceOf(
+			UnreadableRowError
+		);
 		await expect(saveWorkspaceLimits(ctx.session.study, WS, { new: 3 })).rejects.toBeInstanceOf(UnreadableRowError);
-		await expect(setActiveSet(ctx.session.study, WS, fixture.expect.readable.fsrsSets[0])).rejects.toBeInstanceOf(UnreadableRowError);
+		await expect(setActiveSet(ctx.session.study, WS, fixture.expect.readable.fsrsSets[0])).rejects.toBeInstanceOf(
+			UnreadableRowError
+		);
 		expect(pushes()).toEqual([]);
 	});
 
 	it('refuses keyed writes over an unreadable keyed row (goals, known marks)', async () => {
 		await loadStudyData(ctx.session.study, WS);
-		await expect(saveGoals(ctx.session.study, WS, { version: 1, showStreak: true, history: [] } as never)).rejects.toBeInstanceOf(UnreadableRowError);
+		await expect(
+			saveGoals(ctx.session.study, WS, { version: 1, showStreak: true, history: [] } as never)
+		).rejects.toBeInstanceOf(UnreadableRowError);
 		await expect(setKnownMark(ctx.session.study, WS, 1202, true)).rejects.toBeInstanceOf(UnreadableRowError);
-		expect(vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'PUT' || init?.method === 'DELETE')).toEqual([]);
+		expect(
+			vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'PUT' || init?.method === 'DELETE')
+		).toEqual([]);
 		// A readable keyed row is written as before.
 		await setKnownMark(ctx.session.study, WS, 1201, true);
-		expect(vi.mocked(fetch).mock.calls.some(([url, init]) => init?.method === 'PUT' && String(url).includes('known:1201'))).toBe(true);
+		expect(
+			vi
+				.mocked(fetch)
+				.mock.calls.some(([url, init]) => init?.method === 'PUT' && String(url).includes('known:1201'))
+		).toBe(true);
 	});
 
 	it('a batch switch skips the unreadable deck settings and reports them, writing the others', async () => {
@@ -165,7 +186,7 @@ describe('docs/contracts/sync/unreadable-rows.json', () => {
 		await expect(addCard(ctx.session.study, WS, 1202)).resolves.toBeDefined();
 	});
 
-	it('writes a newer client\'s kinds back unchanged when a vocab card or a deck is edited (contract 61)', async () => {
+	it("writes a newer client's kinds back unchanged when a vocab card or a deck is edited (contract 61)", async () => {
 		const [cardId, keptSkips] = Object.entries(fixture.expect.kept.cards)[0];
 		const [deckId, keptTypes] = Object.entries(fixture.expect.kept.deckSettings)[0];
 		const data = await loadStudyData(ctx.session.study, WS);
@@ -178,7 +199,10 @@ describe('docs/contracts/sync/unreadable-rows.json', () => {
 		const items = pushes().flatMap((body) => [...(body.cards ?? []), ...(body.deckSettings ?? [])]);
 		const pushedCard = items.find((item) => item.id === cardId)!;
 		// tone leaves; the known kinds stay, then the newer client's ones, unchanged.
-		expect(pushedCard.skipKinds).toEqual([...(card.skipKinds ?? []).filter((kind) => kind !== 'tone'), ...keptSkips]);
+		expect(pushedCard.skipKinds).toEqual([
+			...(card.skipKinds ?? []).filter((kind) => kind !== 'tone'),
+			...keptSkips
+		]);
 		const pushedDeck = items.find((item) => item.deckId === deckId)!;
 		expect(pushedDeck.cardTypes).toEqual(['cloze', ...keptTypes]);
 	});

@@ -4,12 +4,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Workspace } from '#lib/api/types.ts';
 
 const { fetchComponents, fetchCharacters } = vi.hoisted(() => ({ fetchComponents: vi.fn(), fetchCharacters: vi.fn() }));
-vi.mock('#lib/api/components.ts', async (original) => ({ ...(await original<typeof import('#lib/api/components.ts')>()), fetchComponents }));
-vi.mock('#lib/api/characters.ts', async (original) => ({ ...(await original<typeof import('#lib/api/characters.ts')>()), fetchCharacters }));
+vi.mock('#lib/api/components.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/components.ts')>()),
+	fetchComponents
+}));
+vi.mock('#lib/api/characters.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/characters.ts')>()),
+	fetchCharacters
+}));
 
 import Anatomy from './Anatomy.svelte';
 
-function open(props: { char: string; radical?: string; heading?: 2 | 3 | null }, settings: Record<string, unknown> = {}) {
+function open(
+	props: { char: string; radical?: string; heading?: 2 | 3 | null },
+	settings: Record<string, unknown> = {}
+) {
 	const ctx: TestContext = testContext();
 	const ws: Workspace = { id: 4, language: 'ja', name: '', settings, updatedAt: 't' };
 	updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
@@ -17,8 +26,16 @@ function open(props: { char: string; radical?: string; heading?: 2 | 3 | null },
 }
 
 beforeEach(() => {
-	fetchComponents.mockReset().mockResolvedValue({ packs: [], parts: [], chars: { 語: ['言', '口', '吾'], 明: ['日', '月'] } });
-	fetchCharacters.mockReset().mockResolvedValue({ chars: [{ i: 1, c: '言', m: 'say' }, { i: 2, c: '口', m: 'mouth' }], count: 2 });
+	fetchComponents
+		.mockReset()
+		.mockResolvedValue({ packs: [], parts: [], chars: { 語: ['言', '口', '吾'], 明: ['日', '月'] } });
+	fetchCharacters.mockReset().mockResolvedValue({
+		chars: [
+			{ i: 1, c: '言', m: 'say' },
+			{ i: 2, c: '口', m: 'mouth' }
+		],
+		count: 2
+	});
 });
 afterEach(cleanup);
 

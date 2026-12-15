@@ -56,12 +56,13 @@ function entry(overrides: Partial<Entry> = {}): Entry {
 	};
 }
 
-function draft(original: Entry, overrides: Partial<{ written: string; readings: { type: string; value: string }[] }> = {}) {
+function draft(
+	original: Entry,
+	overrides: Partial<{ written: string; readings: { type: string; value: string }[] }> = {}
+) {
 	return {
 		written: original.written,
-		readings: [...original.readings]
-			.sort((a, b) => a.ord - b.ord)
-			.map(({ type, value }) => ({ type, value })),
+		readings: [...original.readings].sort((a, b) => a.ord - b.ord).map(({ type, value }) => ({ type, value })),
 		...overrides
 	};
 }

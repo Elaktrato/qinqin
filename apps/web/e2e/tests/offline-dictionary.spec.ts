@@ -23,17 +23,28 @@ const test = base.extend<object, { server: RunningServer }>({
 });
 
 /** The server's cards of `entryId` in the workspace, and its reviews of that card. */
-async function serverState(learner: Learner, language: string, entryId: number): Promise<{ cards: string[]; reviews: number }> {
+async function serverState(
+	learner: Learner,
+	language: string,
+	entryId: number
+): Promise<{ cards: string[]; reviews: number }> {
 	const ws = learner.workspaces[language];
 	const pull = await learner.api.get<{ collections: { cards: { id: string; deletedAt: string | null }[] } }>(
 		`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`
 	);
 	const cardId = `c-vocab-${entryId}`;
 	const reviews = (await learner.api.reviews(ws)).filter((r) => r.payload.cardId === cardId);
-	return { cards: pull.collections.cards.filter((c) => c.id === cardId && c.deletedAt === null).map((c) => c.id), reviews: reviews.length };
+	return {
+		cards: pull.collections.cards.filter((c) => c.id === cardId && c.deletedAt === null).map((c) => c.id),
+		reviews: reviews.length
+	};
 }
 
-test('offline: search, the entry, the Reader popup, add to a deck and study; back online the server holds each once', async ({ page, context, learner }) => {
+test('offline: search, the entry, the Reader popup, add to a deck and study; back online the server holds each once', async ({
+	page,
+	context,
+	learner
+}) => {
 	await useWorkspace(context, learner, 'zh');
 	const id = await learner.entryId('zh', '银行');
 	const bookId = await addBook(learner, 'zh', '银行的书', ['谢谢你。我去银行。']);
@@ -107,7 +118,11 @@ test('offline: search, the entry, the Reader popup, add to a deck and study; bac
 test.describe('at phone width', () => {
 	test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-	test('the bottom sheet, search and the entry offline, without sideways scrolling; the card lands once', async ({ page, context, learner }) => {
+	test('the bottom sheet, search and the entry offline, without sideways scrolling; the card lands once', async ({
+		page,
+		context,
+		learner
+	}) => {
 		await useWorkspace(context, learner, 'ja');
 		const id = await learner.entryId('ja', '食べる');
 		const bookId = await addBook(learner, 'ja', 'パンの本', ['私はパンを食べる。']);
@@ -136,7 +151,9 @@ test.describe('at phone width', () => {
 
 		await page.goto(`/search?q=${encodeURIComponent('食べる')}`);
 		await expect(page.getByText('Offline results')).toBeVisible();
-		await expect(page.getByRole('list', { name: 'Words' }).getByRole('link', { name: /^食べる/ })).toContainText('to eat');
+		await expect(page.getByRole('list', { name: 'Words' }).getByRole('link', { name: /^食べる/ })).toContainText(
+			'to eat'
+		);
 		await expectNoSidewaysScroll(page, '/search offline');
 
 		await page.goto(`/entry/${id}`);

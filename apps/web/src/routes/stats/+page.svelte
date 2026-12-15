@@ -37,7 +37,12 @@
 			return loadOverview(session, { id: ws.id, language: ws.language, settings: ws.settings }, { flashcards });
 		},
 		{
-			key: () => [workspace?.id, workspace?.language, flashcards, JSON.stringify(workspace?.settings?.masteryMap ?? null)],
+			key: () => [
+				workspace?.id,
+				workspace?.language,
+				flashcards,
+				JSON.stringify(workspace?.settings?.masteryMap ?? null)
+			],
 			gate: () => (workspace === null ? 'no-workspace' : null),
 			empty: () => false
 		}
@@ -62,7 +67,10 @@
 
 	function reviewTip(day: ReviewDay): string {
 		const date = formatDay(day.day, { day: 'numeric', month: 'short' });
-		return t(day.today ? 'stats.reviewsPerDay.dayToday' : 'stats.reviewsPerDay.day', { day: date, count: day.count });
+		return t(day.today ? 'stats.reviewsPerDay.dayToday' : 'stats.reviewsPerDay.day', {
+			day: date,
+			count: day.count
+		});
 	}
 
 	function dayTip(cell: MonthCell, goal: boolean): string {
@@ -102,19 +110,39 @@
 							value={formatNumber(down)}
 							caption={t('stats.overview.of', { total: formatNumber(donut.stats.total) })}
 							total={donut.stats.total}
-							label={t('stats.overview.donutLabel', { down: formatNumber(down), total: formatNumber(donut.stats.total), set: donut.label })}
-							segments={DONUT_ORDER.map((stage) => ({ label: stageLabel(stage), value: donut.stats.byStage[stage], tone: stage }))}
+							label={t('stats.overview.donutLabel', {
+								down: formatNumber(down),
+								total: formatNumber(donut.stats.total),
+								set: donut.label
+							})}
+							segments={DONUT_ORDER.map((stage) => ({
+								label: stageLabel(stage),
+								value: donut.stats.byStage[stage],
+								tone: stage
+							}))}
 						/>
 					{/if}
 					<div class="numbers">
-						{#if donut !== null}<p class="kicker">{t('stats.overview.charactersOf', { set: donut.label })}</p>{/if}
+						{#if donut !== null}<p class="kicker">
+								{t('stats.overview.charactersOf', { set: donut.label })}
+							</p>{/if}
 						{#if view.numbers !== null}
 							<dl>
-								<div><dt>{t('stats.summary.streak')}</dt><dd>{t('stats.overview.streakDays', { count: view.numbers.streak })}</dd></div>
-								<div><dt>{t('stats.summary.wordsKnown')}</dt><dd>{formatNumber(view.numbers.wordsKnown)}</dd></div>
+								<div>
+									<dt>{t('stats.summary.streak')}</dt>
+									<dd>{t('stats.overview.streakDays', { count: view.numbers.streak })}</dd>
+								</div>
+								<div>
+									<dt>{t('stats.summary.wordsKnown')}</dt>
+									<dd>{formatNumber(view.numbers.wordsKnown)}</dd>
+								</div>
 								<div>
 									<dt>{t('stats.summary.recall')}</dt>
-									<dd>{view.numbers.recall.share === null ? t('stats.overview.noValue') : formatPercent(view.numbers.recall.share)}</dd>
+									<dd>
+										{view.numbers.recall.share === null
+											? t('stats.overview.noValue')
+											: formatPercent(view.numbers.recall.share)}
+									</dd>
 								</div>
 							</dl>
 						{/if}
@@ -127,7 +155,9 @@
 				{@const counts = series.map((d) => d.count)}
 				<section aria-labelledby="reviews-heading">
 					<SectionHeading id="reviews-heading" text={t('stats.overview.reviews')}>
-						{#snippet actions()}<span class="meta">{t('stats.overview.reviewsMeta', { average: formatNumber(view.reviews!.average) })}</span>{/snippet}
+						{#snippet actions()}<span class="meta">
+								{t('stats.overview.reviewsMeta', { average: formatNumber(view.reviews!.average) })}
+							</span>{/snippet}
 					</SectionHeading>
 					{#if counts.every((n) => n === 0)}
 						<StateNote kind="empty" layout="inline" title={t('stats.overview.reviewsNone')} />
@@ -148,7 +178,9 @@
 			<section aria-labelledby="week-heading">
 				<SectionHeading id="week-heading" text={t('stats.overview.week')}>
 					{#snippet actions()}
-						<a class="link" href="/stats/week">{t('stats.overview.weekLink', { time: formatDuration(view.week.total) })}</a>
+						<a class="link" href="/stats/week">
+							{t('stats.overview.weekLink', { time: formatDuration(view.week.total) })}
+						</a>
 					{/snippet}
 				</SectionHeading>
 				{#if view.week.areas.length === 0}
@@ -157,7 +189,10 @@
 					<ShareBar
 						label={t('stats.overview.weekLabel')}
 						parts={view.week.areas.map((a) => ({
-							label: a.area === 'flashcards' ? t('stats.overview.area.flashcards') : t('stats.overview.area.reading'),
+							label:
+								a.area === 'flashcards'
+									? t('stats.overview.area.flashcards')
+									: t('stats.overview.area.reading'),
 							value: a.seconds,
 							text: formatDuration(a.seconds)
 						}))}
@@ -167,7 +202,9 @@
 
 			<section aria-labelledby="month-heading">
 				<SectionHeading id="month-heading" text={monthName}>
-					{#snippet actions()}<a class="link" href="/stats/milestones">{t('stats.overview.monthLink', { line })}</a>{/snippet}
+					{#snippet actions()}<a class="link" href="/stats/milestones">
+							{t('stats.overview.monthLink', { line })}
+						</a>{/snippet}
 				</SectionHeading>
 				<MonthDots
 					label={t('stats.overview.monthLabel', { month: monthName, line })}

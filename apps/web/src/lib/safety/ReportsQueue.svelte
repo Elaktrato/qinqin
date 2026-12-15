@@ -54,9 +54,19 @@
 		void load();
 	});
 
-	async function take(r: Report, action: Action, message = '', proof?: Parameters<typeof actOnReport>[4]): Promise<void> {
-		const updated = proof ? await actOnReport(scope, r.id, action, message, proof) : await actOnReport(scope, r.id, action, message);
-		list = status === 'open' && updated.status === 'closed' ? list.filter((x) => x.id !== r.id) : list.map((x) => (x.id === r.id ? updated : x));
+	async function take(
+		r: Report,
+		action: Action,
+		message = '',
+		proof?: Parameters<typeof actOnReport>[4]
+	): Promise<void> {
+		const updated = proof
+			? await actOnReport(scope, r.id, action, message, proof)
+			: await actOnReport(scope, r.id, action, message);
+		list =
+			status === 'open' && updated.status === 'closed'
+				? list.filter((x) => x.id !== r.id)
+				: list.map((x) => (x.id === r.id ? updated : x));
 		notice = t('safety.queue.done', { action: actionLabel(action), name: r.subject.name });
 	}
 
@@ -114,7 +124,12 @@
 			{#if phase === 'loading'}
 				<Skeleton count={2} />
 			{:else if phase === 'error'}
-				<StateNote kind="error" layout="inline" text={error} action={{ label: t('common.action.retry'), onclick: () => ((phase = 'loading'), void load()) }} />
+				<StateNote
+					kind="error"
+					layout="inline"
+					text={error}
+					action={{ label: t('common.action.retry'), onclick: () => ((phase = 'loading'), void load()) }}
+				/>
 			{:else}
 				{#if list.length === 0}
 					<StateNote kind="empty" layout="inline" level={level === 2 ? 3 : 4} title={emptyTitle} />
@@ -134,7 +149,9 @@
 									{t('safety.queue.reportedOn', { date: formatDate(r.createdAt) })}
 									{#if r.group}· {t('safety.queue.inGroup', { name: r.group.name })}{/if}
 									{#if scope.kind === 'server'}
-										· {r.reporter ? t('safety.queue.reportedBy', { name: r.reporter.name }) : t('safety.queue.reporterGone')}
+										· {r.reporter
+											? t('safety.queue.reportedBy', { name: r.reporter.name })
+											: t('safety.queue.reporterGone')}
 									{/if}
 								</p>
 								<div class="actions">
@@ -143,9 +160,14 @@
 											variant="plain"
 											disabled={busy}
 											tone={a === 'suspend' ? 'danger' : undefined}
-											aria-label={t('safety.queue.actionNamed', { action: actionLabel(a), name: r.subject.name })}
-											onclick={() => void act(r, a)}>{actionLabel(a)}</Button
+											aria-label={t('safety.queue.actionNamed', {
+												action: actionLabel(a),
+												name: r.subject.name
+											})}
+											onclick={() => void act(r, a)}
 										>
+											{actionLabel(a)}
+										</Button>
 									{/each}
 								</div>
 							</li>

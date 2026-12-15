@@ -41,11 +41,7 @@ export async function segmentAt(
  * segmentBatch segments a whole text. The server rejects texts over 5000
  * runes with 413; callers keep their text within that cap (no chunking here).
  */
-export async function segmentBatch(
-	lang: string,
-	text: string,
-	signal?: AbortSignal
-): Promise<SegmentMatch[]> {
+export async function segmentBatch(lang: string, text: string, signal?: AbortSignal): Promise<SegmentMatch[]> {
 	const { matches } = await api<{ matches: SegmentMatch[] }>('/api/segment', {
 		method: 'POST',
 		body: { lang, text },
@@ -58,11 +54,7 @@ export async function segmentBatch(
  * segmentWithReadings is segmentBatch with `readings: true`: each match
  * carries the best candidate's reading, the caller's overlay applied.
  */
-export async function segmentWithReadings(
-	lang: string,
-	text: string,
-	signal?: AbortSignal
-): Promise<SegmentMatch[]> {
+export async function segmentWithReadings(lang: string, text: string, signal?: AbortSignal): Promise<SegmentMatch[]> {
 	const { matches } = await api<{ matches: SegmentMatch[] }>('/api/segment', {
 		method: 'POST',
 		body: { lang, text, readings: true },

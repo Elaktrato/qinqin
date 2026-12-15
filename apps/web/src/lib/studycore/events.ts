@@ -178,7 +178,12 @@ export class ReviewOutbox {
 		if (rows.length === 0) return;
 		const userId = this.#deps.user();
 		const queuedAt = new Date(this.#deps.now()).toISOString();
-		const held = new Map(this.#store.items().filter(isRowItem).map((item) => [item.row.key, item]));
+		const held = new Map(
+			this.#store
+				.items()
+				.filter(isRowItem)
+				.map((item) => [item.row.key, item])
+		);
 		const puts = rows.map((row) => {
 			const item = replaceQueued(held.get(row.key), { userId, queuedAt, row });
 			held.set(row.key, item);
@@ -305,7 +310,14 @@ export class ReviewOutbox {
 				device: DEVICE,
 				ts: target.ts,
 				type: PRACTICE_EVENT,
-				payload: practicePayload({ cardId: p.cardId, mode: p.mode, grade, session: p.session, meta: p.meta, replaces: target.id })
+				payload: practicePayload({
+					cardId: p.cardId,
+					mode: p.mode,
+					grade,
+					session: p.session,
+					meta: p.meta,
+					replaces: target.id
+				})
 			} as E);
 		}
 		const payload: ReviewPayload = { cardId: target.payload.cardId, mode: target.payload.mode, grade };
@@ -442,7 +454,10 @@ export class ReviewOutbox {
 		}
 	}
 
-	async #record<E extends StudyEventBody>(event: E, goneNotice: string | null = t('study.outbox.notSaved')): Promise<E | null> {
+	async #record<E extends StudyEventBody>(
+		event: E,
+		goneNotice: string | null = t('study.outbox.notSaved')
+	): Promise<E | null> {
 		// Write-ahead: the review is committed to the outbox before anything is
 		// sent, so a kill or a hanging request cannot lose what the UI shows as saved.
 		this.#inFlight.add(event.id);

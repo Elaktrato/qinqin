@@ -36,7 +36,12 @@
 		if (app.offline.prepared !== null && partition !== null) return app.offline.prepared;
 		const ws = session.workspaces.current;
 		if (!app.auth.user || !ws || cleared) return null;
-		return readReceipt(typeof localStorage === 'undefined' ? null : localStorage, app.auth.user.id, ws.id, partition);
+		return readReceipt(
+			typeof localStorage === 'undefined' ? null : localStorage,
+			app.auth.user.id,
+			ws.id,
+			partition
+		);
 	});
 
 	// What the device keeps (#455): the kept dictionaries and stroke files (the session's offline store), and the
@@ -49,7 +54,11 @@
 	const device = $derived(
 		pictures === null
 			? undefined
-			: { dictionaries: heldOf(session.offlineDictionaries.kept), strokes: heldOf(session.offlineDictionaries.strokes), pictures }
+			: {
+					dictionaries: heldOf(session.offlineDictionaries.kept),
+					strokes: heldOf(session.offlineDictionaries.strokes),
+					pictures
+				}
 	);
 
 	async function readPictures(): Promise<void> {
@@ -89,7 +98,10 @@
 
 	async function clear(): Promise<void> {
 		busy = true;
-		await clearOfflineData(typeof caches === 'undefined' ? undefined : caches, typeof localStorage === 'undefined' ? null : localStorage);
+		await clearOfflineData(
+			typeof caches === 'undefined' ? undefined : caches,
+			typeof localStorage === 'undefined' ? null : localStorage
+		);
 		app.offline.setPrepared(null);
 		await session.offlineDictionaries.load();
 		cleared = true;
@@ -132,7 +144,9 @@
 				{:else}
 					<ul class="device" data-testid="offline-device">
 						{#each view.deviceLines as line (line.text)}
-							<li>{line.text}{#if line.size}<span class="hint"> · {line.size}</span>{/if}</li>
+							<li>
+								{line.text}{#if line.size}<span class="hint"> · {line.size}</span>{/if}
+							</li>
 						{/each}
 					</ul>
 				{/if}
@@ -142,7 +156,9 @@
 		<OfflineDictionariesSection />
 		{#if view.showClear}
 			<p>
-				<Button variant="plain" tone="danger" onclick={() => void clear()} disabled={busy}>{t('pwa.app.clear')}</Button>
+				<Button variant="plain" tone="danger" onclick={() => void clear()} disabled={busy}>
+					{t('pwa.app.clear')}
+				</Button>
 			</p>
 			<p class="hint" role="status">
 				{cleared ? t('pwa.app.cleared') : ''}

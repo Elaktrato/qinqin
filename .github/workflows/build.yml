@@ -44,19 +44,25 @@ jobs:
       - name: Install web dependencies
         working-directory: apps/web
         run: npm ci
-      - name: Check and test web
-        working-directory: apps/web
-        run: |
-          npm run check
-          npm test
-      # The Android shell's first-run screen (TypeScript, jsdom): cheap, no Android SDK needed. Its Java unit tests
-      # run in the android-emulator workflow (./gradlew testDebugUnitTest).
-      - name: Check and test the Android first-run screen
+      - name: Install the Android shell's dependencies
         working-directory: apps/android
-        run: |
-          npm ci
-          npm test
-          npm run check
+        run: npm ci
+      # `make lint-web` (#410): the type checks (svelte-check, tsc), ESLint with no warnings allowed and the Prettier
+      # check, for the web app, the browser add-on and the Android shell.
+      - name: Lint web, add-on and Android
+        run: make lint-web
+      # With coverage (#416): a report in the job summary, no threshold (scripts/coverage-summary.mjs).
+      - name: Test web
+        working-directory: apps/web
+        run: npx vitest run --coverage
+      - name: Web coverage summary
+        if: ${{ !cancelled() && hashFiles('apps/web/coverage/coverage-summary.json') != '' }}
+        run: node scripts/coverage-summary.mjs vitest apps/web/coverage/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
+      # The Android shell's first-run screen (TypeScript, jsdom): cheap, no Android SDK needed. Its Java unit tests
+      # run in android-unit.yml on shell changes and in the android-emulator workflow (./gradlew testDebugUnitTest).
+      - name: Test the Android first-run screen
+        working-directory: apps/android
+        run: npm test
       # The font pack script's build test needs its subsetter (a build-time
       # tool of the script only) and opencc-js from the web install above;
       # without them the first script test run skips it.
@@ -64,27 +70,18 @@ jobs:
         run: |
           npm --prefix scripts/fonts ci
           node --test scripts/prepare-font-pack.test.mjs
+      # Go is only needed here for the embed smoke test's binary; go vet and go test run in the `go` job beside this one.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      # The journal's offline OCR test must run for real in CI: with
-      # QINQIN_REQUIRE_TESSERACT=1 a missing binary fails it instead of skipping.
-      # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152).
-      - name: Install Tesseract
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
-      - name: Vet and test Go
-        working-directory: server
-        env:
-          QINQIN_REQUIRE_TESSERACT: "1"
-        run: |
-          go mod verify
-          go vet ./...
-          go test ./...
-          go run ./tools/schemadoc --check
       - name: Build web
         working-directory: apps/web
         run: npm run build
+      # The tests over the build output (the first-load budget, file names, size) skip without a build: run them on it.
+      - name: Test the web build
+        working-directory: apps/web
+        run: npx vitest run tests/repo/firstLoad.test.ts tests/repo/bundleSize.test.ts
       # The browser add-on (#58): built with apps/web's toolchain, installed above. The script tests run again so the
       # build test (two builds, byte-identical zips) is not skipped. A v* tag names the zips after the tag; other
       # builds use apps/web/package.json's version. The release job attaches the zips and SHA256SUMS.
@@ -112,55 +109,91 @@ jobs:
       - name: Embed smoke test
         run: scripts/smoke-embed.sh
 
-  # Browser end-to-end tests (#157, apps/web/e2e): the real binary with the
-  # built SPA embedded, one throw-away data directory and port per worker,
-  # Chromium only. Runs beside `test`; a failure blocks like a unit test.
-  # Traces, screenshots, videos, the HTML report and the server logs are
-  # uploaded only when it fails, for 7 days.
-  e2e:
+  # The Go server's gate, beside `test` so the two run at the same time (about 4 minutes each when they ran in one job).
+  # The race detector runs nightly in race.yml, not here: with it this job took about 65 minutes (owner, 2026-12-12).
+  go:
     runs-on: ubuntu-latest
-    # 373 tests since #369 (axe on every route, 200 % text): about 19 minutes on a runner. 446 tests by
-    # 2026-12-09: 23 to 30 minutes, and a run that passed every test was cancelled at the old 30-minute limit.
-    # The limit only stops a hung run; it checks nothing.
-    timeout-minutes: 45
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      - name: Install web dependencies
-        working-directory: apps/web
-        run: npm ci
-      # The browser of the pinned @playwright/test version: cached per version;
-      # its system libraries are installed every time (they are not cached).
-      - name: Playwright version
-        id: playwright
-        working-directory: apps/web
-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-      - name: Install Chromium
-        working-directory: apps/web
+      # The journal's offline OCR test must run for real in CI: with
+      # QINQIN_REQUIRE_TESSERACT=1 a missing binary fails it instead of skipping.
+      # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152); the Chinese and Japanese models for the photo
+      # lookup's sign fixtures (#467).
+      - name: Install Tesseract
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
+      # `make lint-go` (#410): go mod verify, go vet, the gofmt check and golangci-lint (server/.golangci.yml, the
+      # version the Makefile pins).
+      - name: Lint Go
+        run: make lint-go
+      # With a cover profile (#416): a report in the job summary, no threshold (scripts/coverage-summary.mjs).
+      - name: Test Go
+        working-directory: server
+        env:
+          QINQIN_REQUIRE_TESSERACT: "1"
+        run: go test -coverprofile="$RUNNER_TEMP/cover.out" ./...
+      - name: Go coverage summary
+        # The runner image's Node: the script needs nothing newer.
+        if: ${{ !cancelled() }}
         run: |
-          npx playwright install chromium
-          npx playwright install-deps chromium
+          test -f "$RUNNER_TEMP/cover.out" || exit 0
+          node scripts/coverage-summary.mjs go "$RUNNER_TEMP/cover.out" >> "$GITHUB_STEP_SUMMARY"
+      - name: Schema page
+        working-directory: server
+        run: go run ./tools/schemadoc --check
+
+  # Browser end-to-end tests (#157, apps/web/e2e): the real binary with the
+  # built SPA embedded, one throw-away data directory and port per worker,
+  # Chromium only. Runs beside `test`; a failure blocks like a unit test.
+  # Traces, screenshots, videos, the HTML report and the server logs are
+  # uploaded only when it fails, for 7 days.
+  # The suite is split over four runners: 373 tests since #369 (axe on every route, 200 % text) took about 19 minutes
+  # on one. Three run Playwright's --shard of every spec but axe.spec.ts, one runs axe.spec.ts alone (#477 item 6):
+  # --shard splits by test count into consecutive runs, and the axe spec's eleven tests (three of them 3 minutes each,
+  # 12.5 minutes in all) always fell into shard 1, which took 11 to 16 minutes while shard 3 took 5 to 6.
+  # Each runner builds the web app and the binary itself. The `e2e` job below gathers them into the one `e2e` check
+  # that develop's ruleset requires.
+  e2e-shard:
+    name: e2e (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    # The unsharded suite took 23 to 30 minutes by 2026-12-09 (446 tests), so its limit was 45 minutes. A shard runs a
+    # third of it plus the two builds. The limit only stops a hung run; it checks nothing.
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # The same pattern on both sides (a regular expression on the spec's path), so every test runs exactly once.
+        include:
+          - { shard: '1', part: 1/3, args: --shard=1/3 --grep-invert=axe.spec.ts }
+          - { shard: '2', part: 2/3, args: --shard=2/3 --grep-invert=axe.spec.ts }
+          - { shard: '3', part: 3/3, args: --shard=3/3 --grep-invert=axe.spec.ts }
+          - { shard: axe, part: axe, args: axe.spec.ts }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416).
+      - uses: ./.github/actions/web-browser-setup
+      # The photo lookup (#467) reads its sign fixtures with the server's Tesseract, as the published image does.
+      - name: Install Tesseract
+        run: sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
       # `make e2e` (the Makefile): the web build (`npm run build` in apps/web), then `npm run e2e` with
       # QINQIN_E2E_REUSE_BUILD=1, so the global setup builds the binary from server/ with that build embedded
       # instead of building the web app a second time.
       - name: Build web and run the end-to-end tests
-        run: make e2e
+        env:
+          PLAYWRIGHT_ARGS: ${{ matrix.args }}
+        run: make e2e E2E_ARGS="$PLAYWRIGHT_ARGS"
       - name: Where the screenshot baselines differ
         if: failure()
         working-directory: apps/web
@@ -173,17 +206,34 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: e2e-failure
+          name: e2e-failure-${{ matrix.shard }}
           path: |
             apps/web/e2e/test-results/
             apps/web/e2e/playwright-report/
           retention-days: 7
           if-no-files-found: ignore
 
+  # The required `e2e` check (develop's ruleset names it): green only when every shard passed. It runs even when a
+  # shard failed or was cancelled, so it fails then instead of being skipped (a skipped check counts as passed).
+  e2e:
+    needs: e2e-shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every shard passed
+        env:
+          RESULT: ${{ needs.e2e-shard.result }}
+        run: |
+          echo "e2e shards: $RESULT"
+          test "$RESULT" = success
+
   # The browser add-on's gate (#406): a named check of its own on every PR, so a redesign PR that breaks the add-on
   # (a renamed lib/ui part, a token, a module behind lib/features/reader/addon/index.ts) fails here by name. The
-  # add-on's unit tests and the folder rule that keeps it on its entry point, the build test (two builds,
-  # byte-identical zips; it must run, not skip), and the end-to-end spec with the unpacked add-on in Chromium.
+  # add-on's unit tests (lib/features/reader/addon, and apps/extension/src's own glue in the `addon` vitest project,
+  # #416) and the folder rule that keeps it on its entry point, the build test (two builds, byte-identical zips; it
+  # must run, not skip), and the end-to-end spec with the unpacked add-on in Chromium.
   addon:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -193,40 +243,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: server/go.mod
-          cache-dependency-path: server/go.sum
-      - name: Install web dependencies
+      # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416).
+      - uses: ./.github/actions/web-browser-setup
+      - name: SvelteKit's generated files
         working-directory: apps/web
-        run: |
-          npm ci
-          npx svelte-kit sync
+        run: npx svelte-kit sync
       - name: Add-on unit tests and its entry point rule
         working-directory: apps/web
-        run: npx vitest run src/lib/features/reader/addon tests/repo/folderRules.test.ts
+        run: |
+          npx vitest run src/lib/features/reader/addon tests/repo/folderRules.test.ts
+          npx vitest run --project addon
       - name: Add-on build test
         run: |
           node --test --test-reporter=spec scripts/build-extension.test.mjs | tee addon-build-test.log
           grep -q 'skipped 0' addon-build-test.log || { echo "::error::the add-on build test was skipped"; exit 1; }
-      - name: Playwright version
-        id: playwright
-        working-directory: apps/web
-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-      - name: Install Chromium
-        working-directory: apps/web
-        run: |
-          npx playwright install chromium
-          npx playwright install-deps chromium
       - name: Build web
         working-directory: apps/web
         run: npm run build
@@ -247,7 +277,7 @@ jobs:
           if-no-files-found: ignore
 
   image:
-    needs: [test, e2e, addon]
+    needs: [test, go, e2e, addon]
     # Develop pushes are test-only; images publish from main and release tags.
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest

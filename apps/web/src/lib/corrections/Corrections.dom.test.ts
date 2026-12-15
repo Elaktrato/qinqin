@@ -124,7 +124,9 @@ describe('EntryCorrections', () => {
 		expect(li[1].textContent).toContain('Example · Corrected in Class 3B');
 		expect(li[1].textContent).toContain('我家有一只猫。');
 		expect(within(li[0]).getByRole('button', { name: 'Report' })).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Your correction suggestions' }).getAttribute('href')).toBe('/corrections');
+		expect(screen.getByRole('link', { name: 'Your correction suggestions' }).getAttribute('href')).toBe(
+			'/corrections'
+		);
 	});
 
 	it('sends a reading suggestion for a group, starting from the readings shown, and says the licence', async () => {
@@ -184,7 +186,9 @@ describe('CorrectionQueue', () => {
 		await fireEvent.input(within(li).getByLabelText('Meanings, one per line'), {
 			target: { value: 'a better sense' }
 		});
-		await fireEvent.input(within(li).getByLabelText('Note to the author (optional)'), { target: { value: 'thanks' } });
+		await fireEvent.input(within(li).getByLabelText('Note to the author (optional)'), {
+			target: { value: 'thanks' }
+		});
 		await fireEvent.click(within(li).getByRole('button', { name: 'Approve edited' }));
 		await waitFor(() =>
 			expect(api.decideCorrection).toHaveBeenCalledWith({ kind: 'server' }, 31, {
@@ -221,9 +225,21 @@ describe('CorrectionQueue', () => {
 		expect(li.textContent).toContain('upstream sense');
 		expect(within(li).getByRole('button', { name: 'Keep' })).toBeTruthy();
 		await fireEvent.click(within(li).getByRole('button', { name: 'Revert' }));
-		await waitFor(() => expect(api.decideCorrection).toHaveBeenCalledWith({ kind: 'group', groupId: 3 }, 31, { action: 'revert', patch: undefined, note: '' }));
+		await waitFor(() =>
+			expect(api.decideCorrection).toHaveBeenCalledWith({ kind: 'group', groupId: 3 }, 31, {
+				action: 'revert',
+				patch: undefined,
+				note: ''
+			})
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Export approved' }));
-		await waitFor(() => expect(saveFile).toHaveBeenCalledWith('qinqin-group-3-corrections.json', 'application/json', expect.any(Blob)));
+		await waitFor(() =>
+			expect(saveFile).toHaveBeenCalledWith(
+				'qinqin-group-3-corrections.json',
+				'application/json',
+				expect.any(Blob)
+			)
+		);
 	});
 });
 
@@ -233,7 +249,9 @@ describe('MyCorrections', () => {
 		render(MyCorrections);
 		const empty = await screen.findByRole('heading', { name: 'You have not suggested a correction yet.' });
 		const title = screen.getByRole('heading', { level: 1 });
-		const intro = screen.getByText("Corrections you suggested on entry pages, with the decision and the reviewer's note.");
+		const intro = screen.getByText(
+			"Corrections you suggested on entry pages, with the decision and the reviewer's note."
+		);
 		expect(title.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(intro.compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 	});

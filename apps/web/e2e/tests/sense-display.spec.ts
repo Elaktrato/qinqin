@@ -13,14 +13,20 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 const SLANG = '(slang) prostitute';
 
 async function useWorkspace(page: Page, learner: Learner, language: string): Promise<void> {
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces[language]);
+	await page.addInitScript(
+		(id) => localStorage.setItem('qinqin.workspace', String(id)),
+		learner.workspaces[language]
+	);
 }
 
 test('the card back folds the slang meaning behind a button', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '鸡' }]);
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await page.getByRole('button', { name: 'Show answer' }).click();
 

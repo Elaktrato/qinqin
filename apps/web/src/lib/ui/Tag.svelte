@@ -19,9 +19,9 @@
 	}: { tone?: 'neutral' | 'accent'; lang?: string; label?: string; children: Snippet } = $props();
 </script>
 
-<span class="tag {tone}" data-tag={tone} {lang} role={label ? 'img' : undefined} aria-label={label}
-	>{@render children()}</span
->
+<span class="tag {tone}" data-tag={tone} {lang} role={label ? 'img' : undefined} aria-label={label}>
+	{@render children()}
+</span>
 
 <style>
 	/* A block of text, not a flex box: the ellipsis of a tag cut short needs one. */

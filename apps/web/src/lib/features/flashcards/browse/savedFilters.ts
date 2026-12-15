@@ -83,5 +83,11 @@ export function withoutSavedFilter(filters: readonly SavedFilter[], id: string):
 export function newFilterId(): string {
 	const bytes = new Uint8Array(12);
 	crypto.getRandomValues(bytes);
-	return 'f' + [...bytes].map((b) => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
+	return (
+		'f' +
+		[...bytes]
+			.map((b) => b.toString(36).padStart(2, '0'))
+			.join('')
+			.slice(0, 20)
+	);
 }

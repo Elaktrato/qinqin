@@ -57,8 +57,9 @@ func autoInstallStrokes(ctx context.Context, sqlDB *sql.DB, roots []string, logf
 // server offers the reading fonts without a re-seed. A font pack in the roots
 // whose every face is a Latin reading face (legible, dyslexic) is imported
 // when font_packs has no row of its id; an installed one is left alone (a
-// re-seed updates it) and an administrator's uninstall keeps its row, so it
-// stays uninstalled. CJK font packs in a root are the administrator's to
+// re-seed updates it) unless files of it are missing from the store, as after
+// a server backup is restored, when it is imported again to write them back;
+// an administrator's uninstall keeps its row, so it stays uninstalled. CJK font packs in a root are the administrator's to
 // install. One log line per installed pack; a pack that fails is returned as
 // an error after the others ran.
 func autoInstallReadingFonts(ctx context.Context, sqlDB *sql.DB, storeDir string, roots []string, logf func(string, ...any)) error {
@@ -80,15 +81,30 @@ func autoInstallReadingFonts(ctx context.Context, sqlDB *sql.DB, storeDir string
 			if err != nil || !allLatin(faces) {
 				continue // a CJK pack, or a broken one: `qinqin seed` reports it
 			}
-			if known, err := fonts.Known(ctx, sqlDB, p.pack.ID); err != nil || known {
-				if err != nil {
-					errs = append(errs, err)
-				}
+			known, err := fonts.Known(ctx, sqlDB, p.pack.ID)
+			if err != nil {
+				errs = append(errs, err)
 				continue
+			}
+			missing := 0
+			if known {
+				// Installed (or uninstalled) already: only an installed pack whose files are gone, as after a
+				// server backup is restored (it does not hold fonts/), is imported again to write them back.
+				if missing, err = fonts.MissingFiles(ctx, sqlDB, p.pack.ID, storeDir); err != nil {
+					errs = append(errs, err)
+					continue
+				}
+				if missing == 0 {
+					continue
+				}
 			}
 			line, err := packs.Import(ctx, sqlDB, p.pack, packs.WithFontStore(storeDir))
 			if err != nil {
 				errs = append(errs, fmt.Errorf("reading fonts: installing %s (%s): %w", p.pack.ID, p.dir, err))
+				continue
+			}
+			if known {
+				logf("fonts: wrote back %d missing file(s) of the bundled reading font %s from %s (%s)", missing, p.pack.ID, p.dir, line)
 				continue
 			}
 			logf("fonts: installed the bundled reading font %s from %s (%s)", p.pack.ID, p.dir, line)

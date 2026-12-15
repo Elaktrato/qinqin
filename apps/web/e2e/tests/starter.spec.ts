@@ -9,17 +9,24 @@ import { addCards } from '../support/study';
 
 async function openSession(page: import('@playwright/test').Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 
-test('a new word shows romaji first, and switching Starter mode off shows the normal card', async ({ page, learner }) => {
+test('a new word shows romaji first, and switching Starter mode off shows the normal card', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '私' }]);
 	await seedRandom(page, 214);
 
 	// Settings → Study → Starter mode: on, for every vocabulary card.
 	await page.goto('/settings?tab=studymore');
-	const saved = () => page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
+	const saved = () =>
+		page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 	let wait = saved();
 	await page.getByTestId('starter-enabled').check();
 	await wait;
@@ -59,7 +66,10 @@ test.describe('at phone width', () => {
 	test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 	test('Starter mode offers the full set of about 150 words (#275)', async ({ page, learner }) => {
-		const sets = await learner.api.get<{ language: string; wordCount: number; humanReviewed: boolean }[]>('/api/starter-sets');
+		const sets =
+			await learner.api.get<{ language: string; wordCount: number; humanReviewed: boolean }[]>(
+				'/api/starter-sets'
+			);
 		for (const language of ['ja', 'zh']) {
 			const set = sets.find((s) => s.language === language);
 			expect(set?.wordCount, language).toBeGreaterThanOrEqual(140);
@@ -70,7 +80,10 @@ test.describe('at phone width', () => {
 		// Home's start offer (#358) offers it to the brand-new workspace, saying how large it is.
 		await page.goto('/');
 		const offer = page.getByTestId('start-offer');
-		await expect(offer.getByRole('radio', { name: /^Start with the most useful words/ })).toHaveAttribute('aria-checked', 'true');
+		await expect(offer.getByRole('radio', { name: /^Start with the most useful words/ })).toHaveAttribute(
+			'aria-checked',
+			'true'
+		);
 		await expect(offer.getByTestId('starter-set-note')).toHaveText(note);
 		await expectNoSidewaysScroll(page, 'Home with the start offer');
 

@@ -17,7 +17,12 @@
 
 	let { mine }: { mine: MineView } = $props();
 
-	const COLOURS: MessageKey[] = ['profile.edit.colour0', 'profile.edit.colour1', 'profile.edit.colour2', 'profile.edit.colour3'];
+	const COLOURS: MessageKey[] = [
+		'profile.edit.colour0',
+		'profile.edit.colour1',
+		'profile.edit.colour2',
+		'profile.edit.colour3'
+	];
 
 	// The form starts from the loaded profile once; the page remounts it on a new load.
 	const initial = untrack(() => $state.snapshot(mine.profile));
@@ -25,7 +30,9 @@
 	let name = $state(initial.name);
 	let about = $state(initial.about);
 	let tint = $state(initial.tint === null ? 'auto' : String(initial.tint));
-	let shown = $state<Record<string, boolean>>(Object.fromEntries(languagesOf.map((l) => [l, initial.languages.includes(l)])));
+	let shown = $state<Record<string, boolean>>(
+		Object.fromEntries(languagesOf.map((l) => [l, initial.languages.includes(l)]))
+	);
 	let busy = $state(false);
 	let error = $state('');
 
@@ -101,7 +108,9 @@
 	<Row label={t('profile.edit.audience')} value={audienceLabel(mine.privacy.about)} href="/profile/privacy" />
 
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	<Button variant="primary" type="submit" wide busy={busy} disabled={tooLong || nameTooLong}>{t('profile.edit.save')}</Button>
+	<Button variant="primary" type="submit" wide {busy} disabled={tooLong || nameTooLong}>
+		{t('profile.edit.save')}
+	</Button>
 </form>
 
 <style>

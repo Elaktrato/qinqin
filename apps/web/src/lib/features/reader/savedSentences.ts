@@ -11,12 +11,38 @@ import { adoptSource, wantsSource, type SourcedSentence } from './sentence';
 
 /** The contract's whitespace: a run of these is one space in a sentence's text. */
 export const SENTENCE_SPACE: readonly string[] = [
-	'\t', '\n', '\v', '\f', '\r', ' ', '\u0085', ' ', ' ',
-	' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ',
-	' ', ' ', ' ', ' ', '　', '﻿'
+	'\t',
+	'\n',
+	'\v',
+	'\f',
+	'\r',
+	' ',
+	'\u0085',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	' ',
+	'　',
+	'﻿'
 ];
 
-const SPACE_RUN = new RegExp(`[${SENTENCE_SPACE.map((ch) => `\\u{${ch.codePointAt(0)!.toString(16)}}`).join('')}]+`, 'gu');
+const SPACE_RUN = new RegExp(
+	`[${SENTENCE_SPACE.map((ch) => `\\u{${ch.codePointAt(0)!.toString(16)}}`).join('')}]+`,
+	'gu'
+);
 
 /** normalizeSentence turns each whitespace run into one space and trims; nothing else is folded. */
 export function normalizeSentence(text: string): string {
@@ -136,7 +162,14 @@ export type SaveOutcome =
  */
 export async function saveBookSentence(
 	deps: SaveDeps,
-	req: { workspaceId: number; entryId: number; entryKind: string; text: string; source?: SentenceSourceRequest; kind?: SentenceCardKind }
+	req: {
+		workspaceId: number;
+		entryId: number;
+		entryKind: string;
+		text: string;
+		source?: SentenceSourceRequest;
+		kind?: SentenceCardKind;
+	}
 ): Promise<SaveOutcome> {
 	const kind = req.kind ?? 'sentence';
 	if (req.entryKind === 'character' || normalizeSentence(req.text) === '') return { outcome: 'none' };
@@ -148,7 +181,8 @@ export async function saveBookSentence(
 	// The same text already on the entry: an own sentence without a source takes this one (#280).
 	if ((plan.action === 'card' || plan.action === 'already') && req.source) {
 		const same = (entry.sentences ?? []).find((s) => s.id === plan.sentenceId);
-		if (same && wantsSource(same, req.source)) await adoptSource(deps, req.entryId, normalizeSentence(req.text), req.source);
+		if (same && wantsSource(same, req.source))
+			await adoptSource(deps, req.entryId, normalizeSentence(req.text), req.source);
 	}
 	switch (plan.action) {
 		case 'none':

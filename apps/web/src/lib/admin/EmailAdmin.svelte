@@ -16,7 +16,16 @@
 	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
 	import { ActionFailed, AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
 	import { adminSectionHref } from './sections';
-	import { plainWarning, draftFrom, passwordNote, payloadFrom, portForMode, testFailure, type SmtpDraft, type TlsMode } from './smtpForm';
+	import {
+		plainWarning,
+		draftFrom,
+		passwordNote,
+		payloadFrom,
+		portForMode,
+		testFailure,
+		type SmtpDraft,
+		type TlsMode
+	} from './smtpForm';
 
 	const app = useApp();
 	const confirm = new AdminConfirm({ here: () => adminSectionHref('email'), mfa: () => app.auth.user?.mfa });
@@ -61,7 +70,8 @@
 					saved = await putSmtp({ ...payloadFrom(draft!), ...(proof ?? { currentPassword: '' }) });
 				} catch (err) {
 					// The own proof was sent, so this is about the mail account: a user name needs a password.
-					if (apiErrorBody(err)?.error === 'password_required' && proof) throw new ActionFailed(t('admin.email.error.usernameNeedsPassword'));
+					if (apiErrorBody(err)?.error === 'password_required' && proof)
+						throw new ActionFailed(t('admin.email.error.usernameNeedsPassword'));
 					throw err;
 				}
 				draft = draftFrom(saved);
@@ -99,7 +109,10 @@
 		} catch (err) {
 			if (apiErrorBody(err)?.error === 'smtp_test_failed') {
 				const raw = err instanceof ApiError ? (err.body ?? {}) : {};
-				error = testFailure(typeof raw.category === 'string' ? raw.category : '', typeof raw.smtpCode === 'number' ? raw.smtpCode : undefined);
+				error = testFailure(
+					typeof raw.category === 'string' ? raw.category : '',
+					typeof raw.smtpCode === 'number' ? raw.smtpCode : undefined
+				);
 			} else {
 				error = errorText(err, t('admin.email.error.test'));
 			}
@@ -120,7 +133,14 @@
 		<p class="error" role="alert">{t('admin.email.dependents', { count: saved.usersDependOnMail ?? 0 })}</p>
 	{/if}
 	<form onsubmit={save} class="stack">
-		<Field label={t('admin.email.server')} name="host" bind:value={draft.host} required autocapitalize="off" spellcheck="false" />
+		<Field
+			label={t('admin.email.server')}
+			name="host"
+			bind:value={draft.host}
+			required
+			autocapitalize="off"
+			spellcheck="false"
+		/>
 		<Field
 			label={t('admin.email.port')}
 			name="port"
@@ -143,16 +163,35 @@
 			]}
 		/>
 		{#if draft.tls === 'none'}<p class="warn" role="note">{plainWarning()}</p>{/if}
-		<Field label={t('admin.email.username')} name="username" autocomplete="off" autocapitalize="off" spellcheck="false" bind:value={draft.username} />
+		<Field
+			label={t('admin.email.username')}
+			name="username"
+			autocomplete="off"
+			autocapitalize="off"
+			spellcheck="false"
+			bind:value={draft.username}
+		/>
 		{#if saved.password !== 'none' && draft.passwordChoice === 'keep'}
 			<Row label={t('admin.email.password')} sub={passwordNote(saved.password)} />
 			<div class="inline">
-				<Button variant="plain" onclick={() => (draft!.passwordChoice = 'replace')}>{t('admin.email.password.replace')}</Button>
-				<Button variant="plain" tone="danger" onclick={() => ((draft!.passwordChoice = 'remove'), (draft!.password = ''))}>{t('admin.email.password.remove')}</Button>
+				<Button variant="plain" onclick={() => (draft!.passwordChoice = 'replace')}>
+					{t('admin.email.password.replace')}
+				</Button>
+				<Button
+					variant="plain"
+					tone="danger"
+					onclick={() => ((draft!.passwordChoice = 'remove'), (draft!.password = ''))}
+				>
+					{t('admin.email.password.remove')}
+				</Button>
 			</div>
 		{:else if draft.passwordChoice === 'remove'}
 			<Row label={t('admin.email.password')} sub={t('admin.email.password.willRemove')} />
-			<div class="inline"><Button variant="plain" onclick={() => (draft!.passwordChoice = 'keep')}>{t('admin.email.password.keep')}</Button></div>
+			<div class="inline">
+				<Button variant="plain" onclick={() => (draft!.passwordChoice = 'keep')}>
+					{t('admin.email.password.keep')}
+				</Button>
+			</div>
 		{:else}
 			<Field
 				label={t('admin.email.password.new')}
@@ -164,16 +203,31 @@
 				oninput={() => (draft!.passwordChoice = 'replace')}
 			/>
 		{/if}
-		<Field label={t('admin.email.senderAddress')} name="from" type="email" bind:value={draft.fromAddress} required />
+		<Field
+			label={t('admin.email.senderAddress')}
+			name="from"
+			type="email"
+			bind:value={draft.fromAddress}
+			required
+		/>
 		<Field label={t('admin.email.senderName')} name="fromName" bind:value={draft.fromName} />
-		<Field label={t('admin.email.siteAddress')} name="publicUrl" type="url" placeholder="https://qinqin.example.org" bind:value={draft.publicUrl} required />
+		<Field
+			label={t('admin.email.siteAddress')}
+			name="publicUrl"
+			type="url"
+			placeholder="https://qinqin.example.org"
+			bind:value={draft.publicUrl}
+			required
+		/>
 		<Button type="submit" variant="primary" wide disabled={busy}>{t('admin.email.save')}</Button>
 	</form>
 
 	<section aria-labelledby="email-test">
 		<SectionHeading text={t('admin.email.test.title')} id="email-test" />
 		<Field label={t('admin.email.test.to')} name="to" type="email" bind:value={testTo} />
-		<div><Button disabled={busy || !draft.host} {busy} onclick={sendTest}>{t('admin.email.test.send')}</Button></div>
+		<div>
+			<Button disabled={busy || !draft.host} {busy} onclick={sendTest}>{t('admin.email.test.send')}</Button>
+		</div>
 	</section>
 
 	{#if saved.configured}
@@ -184,8 +238,10 @@
 				onclick={() => {
 					const a = removeAction('remove');
 					if (a) confirm.ask(a);
-				}}>{t('admin.email.remove.open')}</Button
+				}}
 			>
+				{t('admin.email.remove.open')}
+			</Button>
 		</div>
 	{/if}
 {/if}

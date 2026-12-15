@@ -115,7 +115,11 @@ describe('pollUntil', () => {
 
 	it('gives up after the timeout, counted in sleeps', async () => {
 		let sleeps = 0;
-		const got = await pollUntil(async () => 0, () => false, { intervalMs: 10, timeoutMs: 30, sleep: async () => void sleeps++ });
+		const got = await pollUntil(
+			async () => 0,
+			() => false,
+			{ intervalMs: 10, timeoutMs: 30, sleep: async () => void sleeps++ }
+		);
 		expect([got, sleeps]).toEqual([null, 3]);
 	});
 });
@@ -151,7 +155,11 @@ describe('sendRetryingInFlight', () => {
 		expect(n).toBe(IN_FLIGHT_BACKOFF_MS.length + 1);
 		expect(sleeps).toEqual([...IN_FLIGHT_BACKOFF_MS]);
 		const lost = new TypeError('network');
-		expect(await sendRetryingInFlight(async () => Promise.reject(lost), { sleep: async () => {} }).catch((e: unknown) => e)).toBe(lost);
+		expect(
+			await sendRetryingInFlight(async () => Promise.reject(lost), { sleep: async () => {} }).catch(
+				(e: unknown) => e
+			)
+		).toBe(lost);
 	});
 
 	it('stops on abort', async () => {

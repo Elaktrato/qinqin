@@ -5,6 +5,7 @@
 
 import { t } from '#lib/i18n/index.ts';
 import { hasToneSettings } from '#lib/exercises/toneSettings.ts';
+import { drillAppliesTo } from '../applies';
 import type { DrillDef, DrillItem } from '../types';
 import MeasureQuestion from './MeasureQuestion.svelte';
 import ReadingQuestion from './ReadingQuestion.svelte';
@@ -28,8 +29,7 @@ export const measureWordsDrill: DrillDef = {
 	get description() {
 		return t('practice.measureWords.description');
 	},
-	// The Chinese languages (zh, zh-Hant): the languages with tones, as the tone settings.
-	appliesTo: (language) => hasToneSettings(language),
+	appliesTo: drillAppliesTo(MEASURE_WORDS_DRILL),
 	items: async ({ session, history }): Promise<DrillItem[]> => {
 		// CC-CEDICT keeps a one-hanzi word (书) as a character entry: character cards count.
 		const ids = studiedNounIds(history, true);
@@ -49,7 +49,7 @@ export const countersDrill: DrillDef = {
 	get description() {
 		return t('practice.counters.description');
 	},
-	appliesTo: isJapanese,
+	appliesTo: drillAppliesTo(COUNTERS_DRILL),
 	items: async ({ session, history }): Promise<DrillItem[]> => {
 		const ids = studiedNounIds(history, false);
 		if (ids.length === 0) return [];
@@ -68,7 +68,7 @@ export const counterReadingsDrill: DrillDef = {
 	get description() {
 		return t('practice.counterReadings.description');
 	},
-	appliesTo: isJapanese,
+	appliesTo: drillAppliesTo(READINGS_DRILL),
 	items: async ({ session }): Promise<DrillItem[]> => readingItems(await loadCounterReadings(session.deps.api)),
 	label: (item) => (item.data as ReadingItemData | undefined)?.number.prompt ?? item.key,
 	question: ReadingQuestion

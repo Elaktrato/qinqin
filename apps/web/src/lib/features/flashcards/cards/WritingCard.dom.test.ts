@@ -9,7 +9,15 @@ const { stub } = vi.hoisted(() => ({
 }));
 vi.mock('./WritingPad.svelte', stub);
 vi.mock('#lib/writing/strokeData.ts', () => ({
-	loadStrokeData: vi.fn(async () => ({ strokes: ['M 0 0 L 1 1'], medians: [[[0, 0], [100, 100]]] }))
+	loadStrokeData: vi.fn(async () => ({
+		strokes: ['M 0 0 L 1 1'],
+		medians: [
+			[
+				[0, 0],
+				[100, 100]
+			]
+		]
+	}))
 }));
 
 import WritingCard from './WritingCard.svelte';
@@ -29,7 +37,9 @@ const entry = {
 	kind: 'word',
 	written: '你好',
 	readings: [{ type: 'pinyin', value: 'nǐ hǎo', plain: 'ni3hao3', ord: 0 }],
-	senses: [{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'hello' }],
+	senses: [
+		{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'hello' }
+	],
 	variants: [],
 	sentences: [],
 	badges: []
@@ -41,7 +51,15 @@ afterEach(cleanup);
 async function setup(over: Record<string, unknown> = {}) {
 	const onDone = vi.fn();
 	const props = { item, entry, chars: ['你', '好'], done: false, onDone, ...over };
-	const view = render(CardHarness, { props: { card: WritingCard, cardProps: props, kindLabel: 'Write', hintPlan: { always: ['reading'], onRequest: [] } }, context: ctx.context });
+	const view = render(CardHarness, {
+		props: {
+			card: WritingCard,
+			cardProps: props,
+			kindLabel: 'Write',
+			hintPlan: { always: ['reading'], onRequest: [] }
+		},
+		context: ctx.context
+	});
 	await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
 	return { onDone, props, ...view };
 }
@@ -81,7 +99,15 @@ describe('WritingCard on the open page (#101)', () => {
 
 	it('the Hint button and the character dots share one row above the pad, so the pad gets the height (#486)', async () => {
 		const props = { item, entry, chars: ['你', '好'], done: false, onDone: vi.fn() };
-		render(CardHarness, { props: { card: WritingCard, cardProps: props, kindLabel: 'Write', hintPlan: { always: [], onRequest: ['reading'] } }, context: ctx.context });
+		render(CardHarness, {
+			props: {
+				card: WritingCard,
+				cardProps: props,
+				kindLabel: 'Write',
+				hintPlan: { always: [], onRequest: ['reading'] }
+			},
+			context: ctx.context
+		});
 		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
 		const hint = screen.getByRole('button', { name: 'Hint' });
 		const dots = screen.getByRole('list', { name: 'Characters' });
@@ -96,7 +122,9 @@ describe('WritingCard on the open page (#101)', () => {
 		expect(source).toMatch(/:global\(\.fc\.fc:has\(\.pad-wrap\)\)\s*\{[^}]*gap:\s*var\(--space-2\)/);
 		expect(source).toMatch(/\.face-prompt\.face-prompt\)\s*\{[^}]*gap:\s*var\(--space-1\)/);
 		// The pad refits when the face's tags change size (lib/writing/padSize.ts `watch`).
-		expect(source).toMatch(/watch:\s*\(node: HTMLElement\) => \[node\.closest\('\.study-face'\)\?\.querySelector\('\.face-head'\)\]/);
+		expect(source).toMatch(
+			/watch:\s*\(node: HTMLElement\) => \[node\.closest\('\.study-face'\)\?\.querySelector\('\.face-head'\)\]/
+		);
 	});
 
 	it('the stroke hint is a secondary button in the work area', async () => {
@@ -137,9 +165,14 @@ describe('WritingCard without stroke data (#101, prep-run item 2)', () => {
 	it('keeps the fail path with its words and offers no Show strokes', async () => {
 		vi.mocked(loadStrokeData).mockResolvedValueOnce(null);
 		const onDone = vi.fn();
-		render(CardHarness, { props: { card: WritingCard, cardProps: { item, entry, chars: ['你'], done: false, onDone } }, context: ctx.context });
+		render(CardHarness, {
+			props: { card: WritingCard, cardProps: { item, entry, chars: ['你'], done: false, onDone } },
+			context: ctx.context
+		});
 		const alert = await screen.findByRole('alert');
-		expect(alert.textContent).toBe('The writing pad could not load this character. Continue and grade this card yourself.');
+		expect(alert.textContent).toBe(
+			'The writing pad could not load this character. Continue and grade this card yourself.'
+		);
 		expect(screen.queryByRole('button', { name: 'Show strokes' })).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		expect(onDone.mock.calls[0][0].suggested).toBe(1);
@@ -147,7 +180,10 @@ describe('WritingCard without stroke data (#101, prep-run item 2)', () => {
 
 	it('offers no Show strokes while the data is loading', () => {
 		vi.mocked(loadStrokeData).mockReturnValueOnce(new Promise(() => {}));
-		render(CardHarness, { props: { card: WritingCard, cardProps: { item, entry, chars: ['你'], done: false, onDone: vi.fn() } }, context: ctx.context });
+		render(CardHarness, {
+			props: { card: WritingCard, cardProps: { item, entry, chars: ['你'], done: false, onDone: vi.fn() } },
+			context: ctx.context
+		});
 		expect(screen.queryByRole('button', { name: 'Show strokes' })).toBeNull();
 	});
 });
@@ -155,14 +191,41 @@ describe('WritingCard without stroke data (#101, prep-run item 2)', () => {
 // #503: the prompt's meaning follows the card workspace's dictionary order and leaves its hidden dictionaries out.
 describe('WritingCard prompt in the dictionary order (#503)', () => {
 	it('takes the meaning from the first dictionary of the order', async () => {
-		const ws = { id: 7, language: 'zh', name: '', settings: { dictionaryOrder: [2, 1], hiddenDictionaries: [3] }, updatedAt: 't' } as never;
+		const ws = {
+			id: 7,
+			language: 'zh',
+			name: '',
+			settings: { dictionaryOrder: [2, 1], hiddenDictionaries: [3] },
+			updatedAt: 't'
+		} as never;
 		ctx.session.workspaces.set({ list: [ws], current: ws });
 		const ordered = {
 			...entry,
 			senses: [
-				{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'hello' },
-				{ dictionaryId: 2, dictionaryName: 'Mine', packId: 'm', license: 'x', attribution: 'x', gloss: 'hi there' },
-				{ dictionaryId: 3, dictionaryName: 'Hidden', packId: 'h', license: 'x', attribution: 'x', gloss: 'secret' }
+				{
+					dictionaryId: 1,
+					dictionaryName: 'CC-CEDICT',
+					packId: 'c',
+					license: 'x',
+					attribution: 'x',
+					gloss: 'hello'
+				},
+				{
+					dictionaryId: 2,
+					dictionaryName: 'Mine',
+					packId: 'm',
+					license: 'x',
+					attribution: 'x',
+					gloss: 'hi there'
+				},
+				{
+					dictionaryId: 3,
+					dictionaryName: 'Hidden',
+					packId: 'h',
+					license: 'x',
+					attribution: 'x',
+					gloss: 'secret'
+				}
 			]
 		} as unknown as Entry;
 		await setup({ entry: ordered, workspaceId: 7 });

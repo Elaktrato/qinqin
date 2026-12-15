@@ -30,19 +30,34 @@ export function knownKeys(course: Course, knownEntryIds: readonly number[]): str
 
 /** courseState: the path state of the course from a workspace's study history. */
 export function courseState(course: Course, history: Pick<StudyHistory, 'courseEvents' | 'known'>): CourseState {
-	return deriveCourseState(course, course.id, history.courseEvents as readonly StudyEvent[], knownKeys(course, history.known ?? []));
+	return deriveCourseState(
+		course,
+		course.id,
+		history.courseEvents as readonly StudyEvent[],
+		knownKeys(course, history.known ?? [])
+	);
 }
 
 /** courseEvent builds one course event of a workspace, stamped `now`. */
 export function courseEvent(workspaceId: number, payload: CoursePayload, now: number = Date.now()): StudyEventBody {
-	return { id: newUlid(now), workspaceId, device: 'web', ts: new Date(now).toISOString(), type: COURSE_EVENT, payload: coursePayload(payload) };
+	return {
+		id: newUlid(now),
+		workspaceId,
+		device: 'web',
+		ts: new Date(now).toISOString(),
+		type: COURSE_EVENT,
+		payload: coursePayload(payload)
+	};
 }
 
 /**
  * recordCourseEvent records an event write-ahead in the outbox (one that cannot be sent now is sent later). Throws
  * when it was not kept: its workspace was deleted.
  */
-export async function recordCourseEvent(session: { outbox: Pick<Session['outbox'], 'recordEvent'> }, event: StudyEventBody): Promise<StudyEventBody> {
+export async function recordCourseEvent(
+	session: { outbox: Pick<Session['outbox'], 'recordEvent'> },
+	event: StudyEventBody
+): Promise<StudyEventBody> {
 	const kept = await session.outbox.recordEvent(event);
 	if (kept === null) throw new Error('courses: the event was not saved, its workspace is gone');
 	return kept;

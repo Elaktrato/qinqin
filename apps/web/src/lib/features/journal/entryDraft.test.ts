@@ -69,7 +69,9 @@ describe('docs/contracts/events/payloads.json: when a journal event is emitted',
 			const day = studyDay(c.history!);
 			const sent = new Map<string, string>();
 			for (const s of c.steps!) {
-				expect(journalEventDue(s.entryId, s.textChanged, new Date(s.now), sent, day.dayOf), s.now).toBe(s.expect);
+				expect(journalEventDue(s.entryId, s.textChanged, new Date(s.now), sent, day.dayOf), s.now).toBe(
+					s.expect
+				);
 			}
 		});
 	}

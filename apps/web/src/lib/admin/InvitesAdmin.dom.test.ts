@@ -13,8 +13,15 @@ import { primaryActions } from '#lib/ui/testing/primary.ts';
 import InvitesAdmin from './InvitesAdmin.svelte';
 
 const invite = (o: object = {}) => ({
-	id: 1, note: 'class', maxUses: 5, uses: 2, expiresAt: null, createdAt: 't',
-	createdBy: { id: 1, name: 'a' }, state: 'active', ...o
+	id: 1,
+	note: 'class',
+	maxUses: 5,
+	uses: 2,
+	expiresAt: null,
+	createdAt: 't',
+	createdBy: { id: 1, name: 'a' },
+	state: 'active',
+	...o
 });
 
 beforeEach(() => {
@@ -39,14 +46,20 @@ describe('InvitesAdmin', () => {
 	});
 
 	it('sends the chosen uses and expiry and shows the link once', async () => {
-		vi.mocked(api.createInvite).mockResolvedValue({ invite: invite() as never, token: 'tok', path: '/register#invite=tok' });
+		vi.mocked(api.createInvite).mockResolvedValue({
+			invite: invite() as never,
+			token: 'tok',
+			path: '/register#invite=tok'
+		});
 		render(InvitesAdmin);
 		await screen.findByRole('list', { name: 'Invites' });
 		await fireEvent.input(screen.getByLabelText('Uses (1 to 100)'), { target: { value: '3' } });
 		await fireEvent.change(screen.getByLabelText('Expires'), { target: { value: '30' } });
 		await fireEvent.input(screen.getByLabelText('Note (optional)'), { target: { value: 'friends' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Create invite link' }));
-		await waitFor(() => expect(api.createInvite).toHaveBeenCalledWith({ maxUses: 3, expiresInDays: 30, note: 'friends' }));
+		await waitFor(() =>
+			expect(api.createInvite).toHaveBeenCalledWith({ maxUses: 3, expiresInDays: 30, note: 'friends' })
+		);
 		const field = (await screen.findByLabelText('Invite link')) as HTMLInputElement;
 		expect(field.value).toBe(`${location.origin}/register#invite=tok`);
 		expect(screen.getByText(/shown once/)).toBeTruthy();
@@ -55,7 +68,11 @@ describe('InvitesAdmin', () => {
 	});
 
 	it('sends the chosen days and offers no "never" (#321)', async () => {
-		vi.mocked(api.createInvite).mockResolvedValue({ invite: invite() as never, token: 't', path: '/register#invite=t' });
+		vi.mocked(api.createInvite).mockResolvedValue({
+			invite: invite() as never,
+			token: 't',
+			path: '/register#invite=t'
+		});
 		render(InvitesAdmin);
 		await screen.findByRole('list', { name: 'Invites' });
 		const select = screen.getByLabelText('Expires') as HTMLSelectElement;

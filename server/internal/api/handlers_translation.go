@@ -48,7 +48,7 @@ func (s *studyAPI) handleTranslationPrompts(w http.ResponseWriter, r *http.Reque
 	}
 	list, err := journal.CandidatePrompts(r.Context(), s.db, userID, ws, t.language, source)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"prompts": list})
@@ -62,7 +62,7 @@ func (s *studyAPI) handleTranslationDrafts(w http.ResponseWriter, r *http.Reques
 	}
 	list, err := journal.ListDrafts(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"drafts": list})
@@ -93,7 +93,7 @@ func (s *studyAPI) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Requ
 	}
 	words, err := journal.StudiedWords(r.Context(), s.db, userID, ws, time.Now())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	promptLang := t.settings.ExplanationLanguage
@@ -119,12 +119,11 @@ func (s *studyAPI) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Requ
 	})
 	switch {
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case empty != nil:
-		writeAIError(w, empty)
+		writeAIError(w, r, empty)
 	case storeErr != nil:
-		log.Printf("translation: store drafts: %v", storeErr)
-		writeInternal(w, r)
+		writeInternal(w, r, storeErr)
 	default:
 		writeJSON(w, http.StatusOK, map[string]any{"drafts": drafts})
 	}
@@ -138,7 +137,7 @@ func (s *studyAPI) handleListExercises(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := journal.ListExercises(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -156,7 +155,7 @@ func (s *studyAPI) handleGetExercise(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, e)
@@ -174,7 +173,7 @@ func (s *studyAPI) handleDeleteExercise(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -209,16 +208,16 @@ func (s *studyAPI) handleCreateExercise(w http.ResponseWriter, r *http.Request) 
 		writeJSON(w, http.StatusOK, stored)
 		return
 	} else if !errors.Is(err, journal.ErrNotFound) {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var inv *journal.InvalidError
 	switch err := journal.CheckAnswer(in.Answer); {
 	case errors.Is(err, journal.ErrEmptyAnswer):
-		writeAIError(w, errEmptyAnswer)
+		writeAIError(w, r, errEmptyAnswer)
 		return
 	case errors.Is(err, journal.ErrAnswerTooLong):
-		writeAIError(w, errAnswerTooLong)
+		writeAIError(w, r, errAnswerTooLong)
 		return
 	case errors.As(err, &inv):
 		writeError(w, http.StatusBadRequest, "bad_request", inv.Msg)
@@ -235,7 +234,7 @@ func (s *studyAPI) handleCreateExercise(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var out journal.Exercise
@@ -276,17 +275,16 @@ func (s *studyAPI) handleCreateExercise(w http.ResponseWriter, r *http.Request) 
 	case errors.Is(err, errExerciseStored):
 		stored, gerr := journal.GetExercise(r.Context(), s.db, userID, ws, in.ID)
 		if gerr != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, gerr)
 			return
 		}
 		writeJSON(w, http.StatusOK, stored)
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case replyErr != nil:
-		writeAIError(w, replyErr)
+		writeAIError(w, r, replyErr)
 	case storeErr != nil:
-		log.Printf("translation: store exercise: %v", storeErr)
-		writeInternal(w, r)
+		writeInternal(w, r, storeErr)
 	default:
 		writeJSON(w, http.StatusOK, out)
 	}

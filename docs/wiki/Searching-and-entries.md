@@ -41,6 +41,20 @@ In a Chinese or Japanese workspace, **Draw a character** (the icon next to **By 
 
 For the rules (the shape encoding, the matcher and its constants) see the [handwriting contract](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/handwriting).
 
+## Look up from a photo
+
+In a Chinese or Japanese workspace, **Look up from a photo** (the camera icon in the search field) opens `/search/photo`, for a sign, a menu, a manga page or a textbook you cannot type (#467).
+
+- **Take a photo** opens the camera on a phone (in the Android app through the system camera, so the app asks for no camera permission of its own); **Choose a photo** picks a saved one (JPEG, PNG or WebP). A desktop browser opens its file dialog for either.
+- **The box.** Drag across the photo to draw a box around the text; only what is inside is read, which also helps the reading when the text is small or the photo busy. Without a box the whole photo is read. With a keyboard, the arrow keys place and move the box, Shift with an arrow key resizes it and Escape removes it; **Read the whole photo** removes it too.
+- **Read it with** **This server** (the default: the server's text recognition, Tesseract, with the simplified and the traditional Chinese models together, or the Japanese one) or **Your AI** (your own AI provider and key, as in the journal's [photo to entry](Journal-and-AI#photo-to-entry): "Sends the photo (only the part in the box) to your AI provider with your own key"). There is no fallback from one to the other. **Vertical Japanese** reads text written top to bottom, right to left on the server (as in the journal; the AI reads both directions).
+- **The words.** The text is shown beside the photo (above it on a phone), one line per line of the photo (a vertical read: one per column, right to left), cut into words by the server's segmenter. A line above says what read it ("Read by this server's text recognition" or "Read by <model> with your AI key") and that it can misread: check the words against the photo. Tapping a word opens the Reader's lookup (the bottom sheet on a phone, the popup on a desktop; a mouse also gets the hover lookup), with **Add to deck**, and the lookup counts in your [lookup history](#lookup-history) as one from Search. A photo without readable text says "No text found" and offers to draw a box. At most 5,000 characters are read; a longer text says so.
+- **Send to Reader** keeps the read text as a text in your [Reader](Reader) (titled by its first line) and the read photo **on this device only**: the Reader shows it on the text's first page behind **Show the photo**. The photo is never uploaded with the text, synced or backed up; deleting the text from this device's library deletes its photo, and signing out deletes every such photo on the device.
+
+**Privacy.** The photo stays on your device until you press **Read the text**. Then only the boxed part goes to your server, re-encoded on the device without its metadata (where it was taken, the camera); the server keeps it only for the request (offline reading holds it in a temporary file while it runs) and deletes it right away, keeping nothing (the page says so). Each read on the server counts toward your 60 reads an hour, shared with the journal's offline reading; a read by your AI counts as one of your AI calls. **Offline:** reading needs the server, so a device that cannot reach it says "Reading a photo needs your server"; the rest of the dictionary keeps working offline. Reading on the device itself is a possible later addition.
+
+For the rules (the route, the engines, the limits, the cleaning of the text) see the [recognize contract](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/recognize); for the server's side, [AI providers and offline OCR](Admin-AI-and-OCR#photo-lookup).
+
 ## Entries
 
 An entry is one dictionary headword, either a **word** or a **character** (kanji or hanzi).
@@ -126,7 +140,7 @@ Press **+** (Add to deck, its name on hover) next to an entry's title. The card 
 What counts as a lookup:
 
 - In the reader and in grammar lessons: a hover popup that stays open for a second, or that you move the pointer into, and every tap or selection popup that finds something. The word recorded is the popup's first entry. Moving the mouse across a line records nothing, and popups opened from inside a popup never count.
-- In search: opening a result (a click, Enter or a middle click; opening it from the right-click menu is not noticed). Typing a query records nothing.
+- In search: opening a result (a click, Enter or a middle click; opening it from the right-click menu is not noticed), and a word tapped in [a photo](#look-up-from-a-photo) (it is recorded as a search lookup). Typing a query records nothing.
 - Looking the same word up again within ten minutes only updates "last" (rereading a paragraph does not inflate the count). Visiting an entry page from a link is not a lookup.
 
 Tap rows to select them; while something is selected, **Add 3 to a deck** opens a sheet with your decks (General first) and adds the words there, and **Forget them** removes them from the history (not from the dictionary or your decks). **Select the 2 you keep looking up** ticks the words you looked up at least three times that have no card and are not marked known. **No card yet** beside the count keeps only the words without a card (the count above the list, "3 of 12 words with no card yet", is read out by screen readers when you change it). Adding twice creates nothing new; added words stay in the history. The reader popup says "You've looked this up 4 times." under the buttons of a word you looked up at least three times without a card.

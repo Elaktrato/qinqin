@@ -1,6 +1,6 @@
 // The natural voice (plan 2026-12-09-kokoro-speech-pack.md, task F3), on a 360 px phone, against a server with the
 // fake speech engine and the fake Japanese speech pack (support/speech.ts; no model, every clip a 0.5 s sine).
-// Server admin → Speech shows the engine it found, the Japanese voice installed and the switch on, and Packs lists
+// Server admin → Natural voice shows the engine it found, the Japanese voice installed and the switch on, and Packs lists
 // it as installed under Available to install. In Settings → Sound and speaking the learner picks Male and plays a
 // sample in it. A speaking card plays the model in the natural voice (one POST /api/speech, the clip fetched and
 // played to its end), and Say it draws that clip as the model's wave, "Model · natural voice", without asking
@@ -55,7 +55,9 @@ async function expectNoAxeViolations(page: Page, where: string): Promise<void> {
 		}
 	});
 	const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-	const serious = result.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
+	const serious = result.violations
+		.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+		.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
 	expect(serious, `serious or critical axe violations on ${where}`).toEqual([]);
 }
 
@@ -94,45 +96,120 @@ async function startSpeakingCard(page: Page, learner: Learner): Promise<ReturnTy
 	return card;
 }
 
-test('Server admin → Speech shows the engine and the Japanese voice; Packs lists it as installed', async ({ page, admin }) => {
+test('Server admin → Natural voice shows the engine and the Japanese voice; Packs lists it as installed', async ({
+	page,
+	admin
+}) => {
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=speech');
-	await expect(page.getByRole('heading', { name: msg('admin.speech.title') })).toBeVisible();
-	await expect(page.getByText(msg('admin.speech.engineFound', { protocol: 1, ort: '1.30.0', jpreprocess: '0.17.0' }))).toBeVisible();
-	await expect(page.getByRole('switch', { name: new RegExp(`^${escape(msg('admin.speech.offer'))}`) })).toHaveAttribute('aria-checked', 'true');
-	const languages = page.getByRole('list', { name: msg('admin.speech.languages') });
+	await expect(
+		page.getByRole('heading', {
+			level: 1,
+			name: msg('admin.home.tile.speech')
+		})
+	).toBeVisible();
+	await expect(
+		page
+			.getByRole('region', { name: msg('admin.speech.title') })
+			.getByRole('heading', { level: 2, name: msg('admin.speech.title') })
+	).toBeVisible();
+	await expect(
+		page.getByText(
+			msg('admin.speech.engineFound', {
+				protocol: 1,
+				ort: '1.30.0',
+				jpreprocess: '0.17.0'
+			})
+		)
+	).toBeVisible();
+	await expect(
+		page.getByRole('switch', {
+			name: new RegExp(`^${escape(msg('admin.speech.offer'))}`)
+		})
+	).toHaveAttribute('aria-checked', 'true');
+	const languages = page.getByRole('list', {
+		name: msg('admin.speech.languages')
+	});
 	await expect(languages.getByRole('listitem')).toHaveCount(2);
 	await expect(languages).toContainText(`${msg('admin.speech.lang.installed')} · ${msg('admin.speech.lang.engine')}`);
-	await expect(languages).toContainText(`${msg('admin.speech.lang.notInstalled')} · ${msg('admin.speech.lang.engine')}`);
-	await expectNoSidewaysScroll(page, 'Server admin → Speech with the engine');
-	await expectNoAxeViolations(page, 'Server admin → Speech with the engine');
+	await expect(languages).toContainText(
+		`${msg('admin.speech.lang.notInstalled')} · ${msg('admin.speech.lang.engine')}`
+	);
+	await expectNoSidewaysScroll(page, 'Server admin → Natural voice with the engine');
+	await expectNoAxeViolations(page, 'Server admin → Natural voice with the engine');
 
 	// Listed, never fetched here: a fetch would leave this machine.
 	await page.goto('/settings?tab=admin&section=packs');
-	const available = page.getByRole('region', { name: msg('packs.available.title') });
+	const available = page.getByRole('region', {
+		name: msg('packs.available.title')
+	});
 	await expect(available.getByText('Kokoro Japanese voice', { exact: true })).toBeVisible();
 	await expect(available.getByText(msg('packs.available.isInstalled'), { exact: true })).toHaveCount(1);
-	await expect(available.getByRole('button', { name: msg('packs.available.installNamed', { name: 'Kokoro Chinese voice' }) })).toBeEnabled();
-	await expect(available.getByRole('button', { name: msg('packs.available.installNamed', { name: 'Kokoro Japanese voice' }) })).toHaveCount(0);
+	await expect(
+		available.getByRole('button', {
+			name: msg('packs.available.installNamed', {
+				name: 'Kokoro Chinese voice'
+			})
+		})
+	).toBeEnabled();
+	await expect(
+		available.getByRole('button', {
+			name: msg('packs.available.installNamed', {
+				name: 'Kokoro Japanese voice'
+			})
+		})
+	).toHaveCount(0);
 	await expectNoSidewaysScroll(page, 'Server admin → Packs with Available to install');
 });
 
-test('Settings → Sound and speaking: the learner picks Male and plays a sample in the natural voice', async ({ page, learner }) => {
+test('Settings → Sound and speaking: the learner picks Male and plays a sample in the natural voice', async ({
+	page,
+	learner
+}) => {
 	await japanese(page, learner);
 	await watchAudio(page);
 	const traffic = watchSpeech(page);
 	await page.goto('/settings?tab=sound');
-	const section = page.getByRole('region', { name: msg('settings.audio.natural.title') });
-	const voices = section.getByRole('radiogroup', { name: msg('settings.audio.natural.title') });
-	await expect(voices.getByRole('radio', { name: msg('settings.audio.natural.female'), exact: true })).toBeChecked();
+	const section = page.getByRole('region', {
+		name: msg('settings.audio.natural.title')
+	});
+	const voices = section.getByRole('radiogroup', {
+		name: msg('settings.audio.natural.title')
+	});
+	await expect(
+		voices.getByRole('radio', {
+			name: msg('settings.audio.natural.female'),
+			exact: true
+		})
+	).toBeChecked();
 	await expect(section.getByText(msg('settings.audio.natural.needsServer'))).toBeVisible();
-	await expect(section.getByText(msg('settings.audio.natural.credit', { attribution: FAKE_SPEECH_ATTRIBUTION, licence: FAKE_SPEECH_LICENCE }))).toBeVisible();
-	await expect(section.getByRole('link', { name: msg('settings.audio.natural.sources') })).toHaveAttribute('href', '/sources#sources-speech');
+	await expect(
+		section.getByText(
+			msg('settings.audio.natural.credit', {
+				attribution: FAKE_SPEECH_ATTRIBUTION,
+				licence: FAKE_SPEECH_LICENCE
+			})
+		)
+	).toBeVisible();
+	await expect(section.getByRole('link', { name: msg('settings.audio.natural.sources') })).toHaveAttribute(
+		'href',
+		'/sources#sources-speech'
+	);
 	// Nothing is spoken on its own: opening Settings asks the status only.
 	expect(traffic.posts).toEqual([]);
 
-	await voices.getByRole('radio', { name: msg('settings.audio.natural.male'), exact: true }).click();
-	await expect(voices.getByRole('radio', { name: msg('settings.audio.natural.male'), exact: true })).toBeChecked();
+	await voices
+		.getByRole('radio', {
+			name: msg('settings.audio.natural.male'),
+			exact: true
+		})
+		.click();
+	await expect(
+		voices.getByRole('radio', {
+			name: msg('settings.audio.natural.male'),
+			exact: true
+		})
+	).toBeChecked();
 	await expect.poll(() => naturalVoiceSetting(learner)).toBe('male');
 
 	await section.getByRole('button', { name: msg('settings.audio.natural.sample') }).click();
@@ -146,7 +223,10 @@ test('Settings → Sound and speaking: the learner picks Male and plays a sample
 	await expectNoAxeViolations(page, 'Settings → Sound and speaking with the natural voice');
 });
 
-test('a speaking card plays the model in the natural voice, and Say it draws its wave from the same clip', async ({ page, learner }) => {
+test('a speaking card plays the model in the natural voice, and Say it draws its wave from the same clip', async ({
+	page,
+	learner
+}) => {
 	await fakeVoice(page, false);
 	await fakeRecorder(page);
 	await watchAudio(page);
@@ -155,7 +235,9 @@ test('a speaking card plays the model in the natural voice, and Say it draws its
 	const card = await startSpeakingCard(page, learner);
 
 	// No device voice: the natural voice is the model.
-	const playModel = card.getByRole('button', { name: msg('study.speaking.playModel') });
+	const playModel = card.getByRole('button', {
+		name: msg('study.speaking.playModel')
+	});
 	await expect(playModel).toBeEnabled();
 	await expect(card.getByText(msg('study.speaking.noModel'))).toHaveCount(0);
 	expect(traffic.posts).toEqual([]);
@@ -173,8 +255,18 @@ test('a speaking card plays the model in the natural voice, and Say it draws its
 	await expect(card.getByRole('img', { name: msg('study.speaking.slide.modelWave') })).toBeVisible();
 	await expect(card.getByRole('slider', { name: msg('study.speaking.slide.position') })).toBeVisible();
 	const compare = card.getByTestId('slide-compare');
-	await expect(compare.getByText(msg('study.speaking.slide.modelNatural'), { exact: true })).toBeVisible();
-	await expect(compare.getByText(msg('study.speaking.slide.durationLong', { seconds: String(FAKE_CLIP_SECONDS) }))).toHaveCount(1);
+	await expect(
+		compare.getByText(msg('study.speaking.slide.modelNatural'), {
+			exact: true
+		})
+	).toBeVisible();
+	await expect(
+		compare.getByText(
+			msg('study.speaking.slide.durationLong', {
+				seconds: String(FAKE_CLIP_SECONDS)
+			})
+		)
+	).toHaveCount(1);
 	await expect(card.getByTestId('speak-privacy-natural')).toHaveText(msg('study.speaking.privacy.natural'));
 	await expect(card.getByTestId('speak-wave-note')).toHaveCount(0);
 
@@ -193,8 +285,12 @@ test('offline, the device voice speaks the model and Settings says why', async (
 	const traffic = watchSpeech(page);
 
 	await page.goto('/settings?tab=sound');
-	const section = page.getByRole('region', { name: msg('settings.audio.natural.title') });
-	const sample = section.getByRole('button', { name: msg('settings.audio.natural.sample') });
+	const section = page.getByRole('region', {
+		name: msg('settings.audio.natural.title')
+	});
+	const sample = section.getByRole('button', {
+		name: msg('settings.audio.natural.sample')
+	});
 	await expect(sample).toBeEnabled();
 	await context.setOffline(true);
 	await expect(section.getByText(msg('settings.audio.natural.offlineNow'))).toBeVisible();
@@ -212,12 +308,25 @@ test('offline, the device voice speaks the model and Settings says why', async (
 	expect(traffic.clips).toHaveLength(fetched);
 });
 
-test('switched off by the administrator, the learner’s next load has the device voice only', async ({ browser, page, server, admin, learner }) => {
-	const adminContext = await browser.newContext({ viewport: PHONE, isMobile: true, hasTouch: true, storageState: await sessionState(server.url, ADMIN.username, ADMIN.password) });
+test('switched off by the administrator, the learner’s next load has the device voice only', async ({
+	browser,
+	page,
+	server,
+	admin,
+	learner
+}) => {
+	const adminContext = await browser.newContext({
+		viewport: PHONE,
+		isMobile: true,
+		hasTouch: true,
+		storageState: await sessionState(server.url, ADMIN.username, ADMIN.password)
+	});
 	try {
 		const adminPage = await adminContext.newPage();
 		await adminPage.goto('/settings?tab=admin&section=speech');
-		const offer = adminPage.getByRole('switch', { name: new RegExp(`^${escape(msg('admin.speech.offer'))}`) });
+		const offer = adminPage.getByRole('switch', {
+			name: new RegExp(`^${escape(msg('admin.speech.offer'))}`)
+		});
 		await expect(offer).toHaveAttribute('aria-checked', 'true');
 		await offer.click();
 		await expect(adminPage.getByRole('status').filter({ hasText: msg('admin.speech.switchedOff') })).toBeVisible();
@@ -228,7 +337,11 @@ test('switched off by the administrator, the learner’s next load has the devic
 		await japanese(page, learner);
 		const traffic = watchSpeech(page);
 		await page.goto('/settings?tab=sound');
-		await expect(page.getByRole('radiogroup', { name: msg('settings.speaking.strict.label') })).toBeVisible();
+		await expect(
+			page.getByRole('radiogroup', {
+				name: msg('settings.speaking.strict.label')
+			})
+		).toBeVisible();
 		await expect(page.getByRole('region', { name: msg('settings.audio.natural.title') })).toHaveCount(0);
 
 		const card = await startSpeakingCard(page, learner);

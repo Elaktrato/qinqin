@@ -30,7 +30,9 @@ export interface EntrySense {
 export type DictionaryScope = 'server' | 'group' | 'personal';
 
 /** The label key of a group or personal dictionary, null for a server one (the page shows no label). */
-export function scopeLabelKey(scope: DictionaryScope | undefined): 'entry.page.scopePersonal' | 'entry.page.scopeGroup' | null {
+export function scopeLabelKey(
+	scope: DictionaryScope | undefined
+): 'entry.page.scopePersonal' | 'entry.page.scopeGroup' | null {
 	if (scope === 'personal') return 'entry.page.scopePersonal';
 	if (scope === 'group') return 'entry.page.scopeGroup';
 	return null;

@@ -21,8 +21,15 @@
 		label,
 		href,
 		size = 96
-	}: { segments: Segment[]; total?: number; value?: string; caption?: string; label: string; href?: string; size?: number } =
-		$props();
+	}: {
+		segments: Segment[];
+		total?: number;
+		value?: string;
+		caption?: string;
+		label: string;
+		href?: string;
+		size?: number;
+	} = $props();
 
 	const R = 38;
 	const C = 2 * Math.PI * R;
@@ -52,8 +59,10 @@
 				r={R}
 				stroke-dasharray={arc.dash}
 				stroke-dashoffset={arc.offset}
-				transform="rotate(-90 48 48)"><title>{arc.label}</title></circle
+				transform="rotate(-90 48 48)"
 			>
+				<title>{arc.label}</title>
+			</circle>
 		{/each}
 	</svg>
 	{#if value || caption}
@@ -67,7 +76,9 @@
 {#if href}
 	<a class="donut" {href} aria-label={label} style:width="{size}px" style:height="{size}px">{@render inner()}</a>
 {:else}
-	<span class="donut" role="img" aria-label={label} style:width="{size}px" style:height="{size}px">{@render inner()}</span>
+	<span class="donut" role="img" aria-label={label} style:width="{size}px" style:height="{size}px">
+		{@render inner()}
+	</span>
 {/if}
 
 <style>

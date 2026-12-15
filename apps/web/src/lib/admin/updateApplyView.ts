@@ -101,13 +101,7 @@ export interface ApplyForm {
 
 /** Whether "Update now" may be pressed; the server checks everything again. */
 export function canSubmit(s: ApplyStatus, f: ApplyForm): boolean {
-	return (
-		s.blocked === '' &&
-		s.target !== null &&
-		f.confirm &&
-		!f.busy &&
-		(s.backup.fresh || f.skipBackup)
-	);
+	return s.blocked === '' && s.target !== null && f.confirm && !f.busy && (s.backup.fresh || f.skipBackup);
 }
 
 function repoOf(image: ApplyStatus['image']): string {
@@ -130,6 +124,7 @@ export function attemptLine(a: UpdateAttempt): string {
 	if (a.backupSkipped) parts.push(t('admin.update.apply.log.backupSkipped'));
 	const reason = a.state === 'rejected' ? failureText(a.error) : '';
 	parts.push(t(STATE_TEXT[a.state] ?? 'admin.update.apply.state.sent', { version: a.resultVersion ?? '', reason }));
+	if (a.maintenance === 'held') parts.push(t('admin.update.apply.log.maintenanceHeld'));
 	return t('admin.update.apply.log.line', {
 		when: formatDateTime(a.requestedAt),
 		from: a.from,

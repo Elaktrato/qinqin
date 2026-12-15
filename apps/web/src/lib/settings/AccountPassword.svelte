@@ -8,7 +8,12 @@
 	import { changePassword, getAuthOptions } from '#lib/api/account.ts';
 	import { listTokens } from '#lib/api/tokens.ts';
 	import { mailAvailable } from '#lib/account/mfaView.ts';
-	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import {
+		DEFAULT_POLICY,
+		confirmProblem,
+		passwordProblem,
+		type PasswordPolicy
+	} from '#lib/account/passwordRules.ts';
 	import PasswordRules from '#lib/account/PasswordRules.svelte';
 	import { containmentNote } from '#lib/account/tokensView.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -53,7 +58,9 @@
 		try {
 			await changePassword({ currentPassword: current, newPassword: next, signOutOthers });
 			done =
-				(signOutOthers ? t('settings.account.password.changedOthersOut') : t('settings.account.password.changed')) +
+				(signOutOthers
+					? t('settings.account.password.changedOthersOut')
+					: t('settings.account.password.changed')) +
 				(tokenNote ? ` ${t('settings.account.password.tokensRevoked')}` : '');
 			current = next = confirm = '';
 			tokenCount = 0;
@@ -70,7 +77,13 @@
 </script>
 
 <form onsubmit={submit} class="password">
-	<Field label={t('settings.account.password.current')} type="password" autocomplete="current-password" bind:value={current} required />
+	<Field
+		label={t('settings.account.password.current')}
+		type="password"
+		autocomplete="current-password"
+		bind:value={current}
+		required
+	/>
 	<Field
 		label={t('settings.account.password.new')}
 		type="password"
@@ -80,15 +93,27 @@
 		required
 	/>
 	<PasswordRules id="account-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
-	<Field label={t('settings.account.password.repeat')} type="password" autocomplete="new-password" bind:value={confirm} required />
-	<SwitchRow label={t('settings.account.password.signOutOthers')} sub={t('settings.account.password.signOutOthersSub')} bind:checked={signOutOthers} />
+	<Field
+		label={t('settings.account.password.repeat')}
+		type="password"
+		autocomplete="new-password"
+		bind:value={confirm}
+		required
+	/>
+	<SwitchRow
+		label={t('settings.account.password.signOutOthers')}
+		sub={t('settings.account.password.signOutOthersSub')}
+		bind:checked={signOutOthers}
+	/>
 	{#if tokenNote}<p class="hint">{tokenNote}</p>{/if}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="ok" role="status">{done}</p>
-	<Button type="submit" variant="primary" wide disabled={busy}
-		>{busy ? t('settings.account.password.changing') : t('settings.account.password.change')}</Button
-	>
-	{#if canReset}<div class="forgot"><Button variant="plain" href="/reset">{t('settings.account.password.forgot')}</Button></div>{/if}
+	<Button type="submit" variant="primary" wide disabled={busy}>
+		{busy ? t('settings.account.password.changing') : t('settings.account.password.change')}
+	</Button>
+	{#if canReset}<div class="forgot">
+			<Button variant="plain" href="/reset">{t('settings.account.password.forgot')}</Button>
+		</div>{/if}
 </form>
 
 <style>

@@ -26,7 +26,13 @@ describe('mismatch', () => {
 });
 
 describe('zoneOptions', () => {
-	const supported = ['Africa/Cairo', 'America/New_York', 'America/Argentina/Buenos_Aires', 'Asia/Tokyo', 'Europe/Berlin'];
+	const supported = [
+		'Africa/Cairo',
+		'America/New_York',
+		'America/Argentina/Buenos_Aires',
+		'Asia/Tokyo',
+		'Europe/Berlin'
+	];
 	it('lists everything for an empty query with the current zone first', () => {
 		const out = zoneOptions(supported, 'Asia/Tokyo', '');
 		expect(out[0]).toBe('Asia/Tokyo');
@@ -34,7 +40,10 @@ describe('zoneOptions', () => {
 	});
 	it('filters case-insensitively and treats / and _ as spaces', () => {
 		expect(zoneOptions(supported, 'Europe/Berlin', 'new york')).toEqual(['Europe/Berlin', 'America/New_York']);
-		expect(zoneOptions(supported, 'Europe/Berlin', 'AMERICA/ARG')).toEqual(['Europe/Berlin', 'America/Argentina/Buenos_Aires']);
+		expect(zoneOptions(supported, 'Europe/Berlin', 'AMERICA/ARG')).toEqual([
+			'Europe/Berlin',
+			'America/Argentina/Buenos_Aires'
+		]);
 		expect(zoneOptions(supported, 'Europe/Berlin', 'buenos aires')).toContain('America/Argentina/Buenos_Aires');
 	});
 	it('keeps the current zone even when it does not match or is not supported', () => {

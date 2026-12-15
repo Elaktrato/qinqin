@@ -33,13 +33,103 @@ export const HOMETOWN = [
 
 /** The words the learner studies, in the order they were added (each in CC-CEDICT). */
 const WORDS = [
-	'你好', '谢谢', '学习', '中国', '朋友', '老师', '学生', '学校', '喜欢', '吃饭', '喝茶', '咖啡', '米饭', '面条',
-	'水果', '苹果', '天气', '今天', '明天', '昨天', '早上', '晚上', '时间', '工作', '医生', '医院', '商店', '东西',
-	'衣服', '漂亮', '高兴', '认识', '知道', '觉得', '希望', '准备', '开始', '已经', '一起', '每天', '经常', '可能',
-	'因为', '所以', '但是', '虽然', '如果', '还是', '或者', '电脑', '手机', '电影', '音乐', '运动', '跑步', '游泳',
-	'旅游', '飞机', '火车', '出租车', '地铁', '公园', '房间', '厨房', '椅子', '桌子', '帮助', '问题', '回答', '考试',
-	'作业', '汉字', '句子', '意思', '容易', '简单', '重要', '健康', '生日', '礼物', '照片', '鸡蛋', '牛奶', '面包',
-	'饺子', '爬山', '风景', '故乡', '美丽', '心情', '严寒', '悲凉', '萧索', '荒村', '期限', '异地', '好'
+	'你好',
+	'谢谢',
+	'学习',
+	'中国',
+	'朋友',
+	'老师',
+	'学生',
+	'学校',
+	'喜欢',
+	'吃饭',
+	'喝茶',
+	'咖啡',
+	'米饭',
+	'面条',
+	'水果',
+	'苹果',
+	'天气',
+	'今天',
+	'明天',
+	'昨天',
+	'早上',
+	'晚上',
+	'时间',
+	'工作',
+	'医生',
+	'医院',
+	'商店',
+	'东西',
+	'衣服',
+	'漂亮',
+	'高兴',
+	'认识',
+	'知道',
+	'觉得',
+	'希望',
+	'准备',
+	'开始',
+	'已经',
+	'一起',
+	'每天',
+	'经常',
+	'可能',
+	'因为',
+	'所以',
+	'但是',
+	'虽然',
+	'如果',
+	'还是',
+	'或者',
+	'电脑',
+	'手机',
+	'电影',
+	'音乐',
+	'运动',
+	'跑步',
+	'游泳',
+	'旅游',
+	'飞机',
+	'火车',
+	'出租车',
+	'地铁',
+	'公园',
+	'房间',
+	'厨房',
+	'椅子',
+	'桌子',
+	'帮助',
+	'问题',
+	'回答',
+	'考试',
+	'作业',
+	'汉字',
+	'句子',
+	'意思',
+	'容易',
+	'简单',
+	'重要',
+	'健康',
+	'生日',
+	'礼物',
+	'照片',
+	'鸡蛋',
+	'牛奶',
+	'面包',
+	'饺子',
+	'爬山',
+	'风景',
+	'故乡',
+	'美丽',
+	'心情',
+	'严寒',
+	'悲凉',
+	'萧索',
+	'荒村',
+	'期限',
+	'异地',
+	'好'
 ];
 
 /** The journal: two drafts and the newest entry, reviewed. */
@@ -56,11 +146,41 @@ const ENTRIES = [
 /** The review of the newest entry: what a teacher would mark, three mistakes and two suggestions. */
 const REVIEW = {
 	annotations: [
-		{ quote: '爬山了三个小时', correction: '爬了三个小时山', kind: 'mistake', category: 'grammar', explanation: 'A duration comes after the verb and before its object.' },
-		{ quote: '一个很漂亮的风景', correction: '很漂亮的风景', kind: 'mistake', category: 'grammar', explanation: '风景 is not counted with 个; leave the measure word out.' },
-		{ quote: '非常累可是', correction: '很累，但是', kind: 'suggestion', category: 'style', explanation: '但是 reads more naturally in writing, and a comma marks the turn.' },
-		{ quote: '扭伤了他的脚', correction: '把脚扭伤了', kind: 'suggestion', category: 'style', explanation: 'With 把 the result comes last, as people usually say it.' },
-		{ quote: '就睡觉', correction: '就睡觉了', kind: 'mistake', category: 'grammar', explanation: 'The action is finished: add 了.' }
+		{
+			quote: '爬山了三个小时',
+			correction: '爬了三个小时山',
+			kind: 'mistake',
+			category: 'grammar',
+			explanation: 'A duration comes after the verb and before its object.'
+		},
+		{
+			quote: '一个很漂亮的风景',
+			correction: '很漂亮的风景',
+			kind: 'mistake',
+			category: 'grammar',
+			explanation: '风景 is not counted with 个; leave the measure word out.'
+		},
+		{
+			quote: '非常累可是',
+			correction: '很累，但是',
+			kind: 'suggestion',
+			category: 'style',
+			explanation: '但是 reads more naturally in writing, and a comma marks the turn.'
+		},
+		{
+			quote: '扭伤了他的脚',
+			correction: '把脚扭伤了',
+			kind: 'suggestion',
+			category: 'style',
+			explanation: 'With 把 the result comes last, as people usually say it.'
+		},
+		{
+			quote: '就睡觉',
+			correction: '就睡觉了',
+			kind: 'mistake',
+			category: 'grammar',
+			explanation: 'The action is finished: add 了.'
+		}
 	],
 	overall: {
 		summary: 'A clear, lively account of the hike that is easy to follow.',
@@ -110,18 +230,33 @@ function textHash(text: string): string {
 function demoArchive(username: string): Buffer {
 	const ws = 1;
 	const rows: unknown[] = [];
-	let reviewed = '';
 	for (const [i, e] of ENTRIES.entries()) {
 		const written = NOW - e.daysAgo * DAY - 4 * HOUR + i;
 		const id = ulid(written);
-		const entry = { id, date: iso(written).slice(0, 10), title: e.title, text: e.text, source: 'typed', createdAt: iso(written), updatedAt: iso(written) };
-		rows.push({ workspaceId: ws, key: `journal:entry:${id}`, data: entry, version: 1, updatedAt: iso(written), modifiedAt: iso(written) });
+		const entry = {
+			id,
+			date: iso(written).slice(0, 10),
+			title: e.title,
+			text: e.text,
+			source: 'typed',
+			createdAt: iso(written),
+			updatedAt: iso(written)
+		};
+		rows.push({
+			workspaceId: ws,
+			key: `journal:entry:${id}`,
+			data: entry,
+			version: 1,
+			updatedAt: iso(written),
+			modifiedAt: iso(written)
+		});
 		if (i !== ENTRIES.length - 1) continue;
-		reviewed = iso(written + HOUR);
+		const reviewed = iso(written + HOUR);
 		const runes = [...e.text];
 		const annotations = REVIEW.annotations.map((a, k) => {
 			const at = [...e.text.slice(0, e.text.indexOf(a.quote))].length;
-			if (e.text.indexOf(a.quote) < 0) throw new Error(`the review quotes ${a.quote}, which the entry does not hold`);
+			if (e.text.indexOf(a.quote) < 0)
+				throw new Error(`the review quotes ${a.quote}, which the entry does not hold`);
 			const end = at + [...a.quote].length;
 			return {
 				id: `a${k + 1}`,
@@ -143,7 +278,14 @@ function demoArchive(username: string): Buffer {
 			dropped: { notFound: 0, wrongScript: 0, noChange: 0, overlap: 0, empty: 0, tooMany: 0 },
 			createdAt: reviewed
 		};
-		rows.push({ workspaceId: ws, key: `journal:review:${id}`, data: review, version: 1, updatedAt: reviewed, modifiedAt: reviewed });
+		rows.push({
+			workspaceId: ws,
+			key: `journal:review:${id}`,
+			data: review,
+			version: 1,
+			updatedAt: reviewed,
+			modifiedAt: reviewed
+		});
 	}
 	const added = iso(NOW - 40 * DAY);
 	const books = [
@@ -166,7 +308,10 @@ function demoArchive(username: string): Buffer {
 	const chapters = [{ title: '故乡', paragraphs: HOMETOWN.map((text) => [{ text }]) }];
 	const json = (v: unknown) => Buffer.from(JSON.stringify(v), 'utf8');
 	const files = [
-		{ name: 'account.json', data: json({ username, timeZones: [{ zone: 'UTC', from: null, createdAt: added }], features: [] }) },
+		{
+			name: 'account.json',
+			data: json({ username, timeZones: [{ zone: 'UTC', from: null, createdAt: added }], features: [] })
+		},
 		{ name: 'workspaces.json', data: json([{ id: ws, language: 'zh', name: '', settings: {}, updatedAt: added }]) },
 		{ name: 'refs/entries.json', data: json([]) },
 		{ name: 'refs/dictionaries.json', data: json([]) },
@@ -183,7 +328,11 @@ function demoArchive(username: string): Buffer {
 		createdAt: iso(NOW),
 		user: { id: 1, username },
 		counts: { workspaces: 1, books: 1, rows: rows.length },
-		files: files.map((f) => ({ name: f.name, bytes: f.data.length, sha256: createHash('sha256').update(f.data).digest('hex') }))
+		files: files.map((f) => ({
+			name: f.name,
+			bytes: f.data.length,
+			sha256: createHash('sha256').update(f.data).digest('hex')
+		}))
 	};
 	return zip([...files, { name: 'manifest.json', data: json(manifest) }]);
 }
@@ -229,19 +378,28 @@ export interface DemoData {
  * seedDemo gives the account its history: the archive first (a restore replaces everything), then qinqin Night,
  * the cards and ten weeks of reviews and reading, today's included.
  */
-export async function seedDemo(base: string, username: string, password: string, theme: { id: string; scheme: string }): Promise<DemoData> {
+export async function seedDemo(
+	base: string,
+	username: string,
+	password: string,
+	theme: { id: string; scheme: string }
+): Promise<DemoData> {
 	await restoreArchive(new Api(base, await login(base, username, password)), username, password);
 	const api = new Api(base, await login(base, username, password));
 	const list = await api.get<{ id: number; language: string }[]>('/api/workspaces');
 	const workspaces = Object.fromEntries(list.map((w) => [w.language, w.id]));
 	const ws = workspaces.zh;
 	const entryId = async (language: string, written: string) => {
-		const hits = await api.get<{ id: number; written: string }[]>(`/api/search?q=${encodeURIComponent(written)}&lang=${language}`);
+		const hits = await api.get<{ id: number; written: string }[]>(
+			`/api/search?q=${encodeURIComponent(written)}&lang=${language}`
+		);
 		const hit = hits.find((h) => h.written === written);
 		if (!hit) throw new Error(`no ${language} entry ${written} in the packs`);
 		return hit.id;
 	};
-	const books = await api.get<{ id: number; title: string }[] | { books: { id: number; title: string }[] }>(`/api/library/books?workspace=${ws}`);
+	const books = await api.get<{ id: number; title: string }[] | { books: { id: number; title: string }[] }>(
+		`/api/library/books?workspace=${ws}`
+	);
 	const book = (Array.isArray(books) ? books : books.books).find((b) => b.title === '故乡');
 	if (!book) throw new Error('the restored book is missing');
 	const journal = await api.get<{ id: string; title: string }[]>(`/api/journal/entries?workspace=${ws}`);
@@ -249,14 +407,25 @@ export async function seedDemo(base: string, username: string, password: string,
 	if (!reviewed) throw new Error('the restored journal entry is missing');
 
 	// qinqin Night in the dark slot, accent null: the theme's own default, cyan.
-	await api.call('PUT', '/api/rows/appearance', { version: 1, mode: theme.scheme, [theme.scheme]: { theme: theme.id, accent: null } });
+	await api.call('PUT', '/api/rows/appearance', {
+		version: 1,
+		mode: theme.scheme,
+		[theme.scheme]: { theme: theme.id, accent: null }
+	});
 
 	// Three sentences of 故乡 saved from the reader on the word 故乡, as a learner keeps them (the entry page lists
 	// them with the book as their source).
 	const hometown = await entryId('zh', '故乡');
-	for (const [paragraph, hanzi] of [[0, HOMETOWN[0]], [2, HOMETOWN[2]], [3, '我所记得的故乡全不如此。']] as const) {
+	for (const [paragraph, hanzi] of [
+		[0, HOMETOWN[0]],
+		[2, HOMETOWN[2]],
+		[3, '我所记得的故乡全不如此。']
+	] as const) {
 		const start = [...HOMETOWN[paragraph].slice(0, HOMETOWN[paragraph].indexOf('故乡'))].length;
-		await api.post(`/api/entries/${hometown}/sentences`, { hanzi, source: { bookId: book.id, chapter: 0, paragraph, start, end: start + 2 } });
+		await api.post(`/api/entries/${hometown}/sentences`, {
+			hanzi,
+			source: { bookId: book.id, chapter: 0, paragraph, start, end: start + 2 }
+		});
 	}
 
 	const random = generator(402);
@@ -278,7 +447,16 @@ export async function seedDemo(base: string, username: string, password: string,
 	// The words from 故乡 at the end of the list have a deck of their own beside the general one, made the day the
 	// first of them was added.
 	const storyFrom = WORDS.indexOf('故乡');
-	const storyDeck = { workspaceId: ws, id: ulid(NOW - 20 * DAY), name: '故乡 · Lu Xun', createdAt: '', source: null, extra: {}, updatedAt: iso(NOW), deletedAt: null };
+	const storyDeck = {
+		workspaceId: ws,
+		id: ulid(NOW - 20 * DAY),
+		name: '故乡 · Lu Xun',
+		createdAt: '',
+		source: null,
+		extra: {},
+		updatedAt: iso(NOW),
+		deletedAt: null
+	};
 
 	const cards = [];
 	const stamp = iso(NOW);
@@ -321,7 +499,12 @@ export async function seedDemo(base: string, username: string, password: string,
 			perDay.set(d, n + 1);
 			const ts = startOf(d) + n * 25_000;
 			if (ts >= NOW) break;
-			event(ts, 'review', { cardId: id, mode: 'vocab', grade: again ? 1 : random() < 0.15 ? 4 : 3, meta: { durationMs: 3000 + Math.floor(random() * 9000) } });
+			event(ts, 'review', {
+				cardId: id,
+				mode: 'vocab',
+				grade: again ? 1 : random() < 0.15 ? 4 : 3,
+				meta: { durationMs: 3000 + Math.floor(random() * 9000) }
+			});
 			if (forgotten) break;
 			interval = again ? 1 : Math.max(1, Math.round(interval * (1.6 + random() * 0.8)));
 			d -= interval;
@@ -335,6 +518,11 @@ export async function seedDemo(base: string, username: string, password: string,
 		event(ts, 'read', { bookId: book.id, seconds: 600 + Math.floor(random() * 1500) });
 	}
 	await api.post('/api/sync/push', { cards, decks: [storyDeck], events });
-	await settled({ api, workspaces } as unknown as Learner, ws, cards.map((c) => c.id), false);
+	await settled(
+		{ api, workspaces } as unknown as Learner,
+		ws,
+		cards.map((c) => c.id),
+		false
+	);
 	return { api, workspaces, entryId, bookId: book.id, journalId: reviewed.id };
 }

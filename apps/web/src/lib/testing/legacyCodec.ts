@@ -62,7 +62,8 @@ function take(o: Obj, name: string): { has: boolean; v: unknown } {
 function source(raw: unknown): Obj | null {
 	if (!isRecord(raw)) return null;
 	const s = (k: string) => typeof raw[k] === 'string';
-	if (raw.type === 'level' && s('packId') && s('level')) return { type: 'level', packId: raw.packId, level: raw.level };
+	if (raw.type === 'level' && s('packId') && s('level'))
+		return { type: 'level', packId: raw.packId, level: raw.level };
 	if (raw.type === 'frequency' && s('packId') && entryInt(raw.size) !== null) {
 		return { type: 'frequency', packId: raw.packId, size: raw.size };
 	}
@@ -72,7 +73,8 @@ function source(raw: unknown): Obj | null {
 function order(raw: unknown): Obj | null {
 	if (!isRecord(raw)) return null;
 	if (raw.by === 'added' || raw.by === 'frequency') return { by: raw.by };
-	if (raw.by === 'level' && typeof raw.packId === 'string' && raw.packId !== '') return { by: 'level', packId: raw.packId };
+	if (raw.by === 'level' && typeof raw.packId === 'string' && raw.packId !== '')
+		return { by: 'level', packId: raw.packId };
 	return null;
 }
 
@@ -98,7 +100,17 @@ export function fromLegacy(key: string, data: unknown): { collection: StudyColle
 			if (entryId === null || !Array.isArray(o.deckIds)) return null;
 			const deckIds = [...new Set(o.deckIds.filter((d): d is string => typeof d === 'string'))];
 			for (const n of ['id', 'kind', 'createdAt', 'entryId', 'deckIds']) delete o[n];
-			const body: Obj = { id, kind, entryId, written: null, entryKind: null, sentenceId: null, skipKinds: [], deckIds, createdAt };
+			const body: Obj = {
+				id,
+				kind,
+				entryId,
+				written: null,
+				entryKind: null,
+				sentenceId: null,
+				skipKinds: [],
+				deckIds,
+				createdAt
+			};
 			const w = take(o, 'written');
 			if (w.has) {
 				if (typeof w.v === 'string') body.written = w.v;
@@ -175,7 +187,15 @@ export function fromLegacy(key: string, data: unknown): { collection: StudyColle
 			if (id === null || createdAt === null || (src !== 'optimized' && src !== 'imported')) return null;
 			if (key !== `fsrs:set:${id}`) return null;
 			if (!Array.isArray(o.w) || o.w.length !== 21 || !o.w.every((x) => typeof x === 'number')) return null;
-			const body: Obj = { id, w: o.w, createdAt, source: src, labelled: null, logLoss: null, baselineLogLoss: null };
+			const body: Obj = {
+				id,
+				w: o.w,
+				createdAt,
+				source: src,
+				labelled: null,
+				logLoss: null,
+				baselineLogLoss: null
+			};
 			for (const n of ['id', 'createdAt', 'source', 'w']) delete o[n];
 			for (const n of ['labelled', 'logLoss', 'baselineLogLoss']) {
 				const f = take(o, n);
@@ -226,7 +246,13 @@ export function toLegacy(c: StudyCollection, body: StudyRowBody, modifiedAt?: st
 	};
 	switch (c) {
 		case 'cards':
-			Object.assign(o, { id: b.id, kind: b.kind, entryId: b.entryId, deckIds: b.deckIds, createdAt: b.createdAt });
+			Object.assign(o, {
+				id: b.id,
+				kind: b.kind,
+				entryId: b.entryId,
+				deckIds: b.deckIds,
+				createdAt: b.createdAt
+			});
 			setIfNotNull(['written', 'entryKind', 'sentenceId']);
 			if ((b.skipKinds as unknown[]).length > 0) o.skipKinds = b.skipKinds;
 			break;

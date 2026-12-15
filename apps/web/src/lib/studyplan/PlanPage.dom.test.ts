@@ -19,7 +19,11 @@ vi.mock('#lib/features/flashcards/commands/settings.ts', async (importOriginal) 
 	...(await importOriginal<typeof import('#lib/features/flashcards/commands/settings.ts')>()),
 	saveWorkspaceLimits: vi.fn(async () => {})
 }));
-vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/schemes.ts')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/schemes.ts')>()),
+	getSchemes: vi.fn(),
+	getSchemeEntries: vi.fn()
+}));
 
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { EntryBase, Scheme } from '#lib/api/types.ts';
@@ -45,16 +49,28 @@ const scheme: Scheme = {
 	] as Scheme['levels']
 };
 // 40 words in Level 1, 40 in Level 2.
-const members: Record<string, number[]> = { 'Level 1': Array.from({ length: 40 }, (_, i) => 100 + i), 'Level 2': Array.from({ length: 40 }, (_, i) => 200 + i) };
+const members: Record<string, number[]> = {
+	'Level 1': Array.from({ length: 40 }, (_, i) => 100 + i),
+	'Level 2': Array.from({ length: 40 }, (_, i) => 200 + i)
+};
 
 function target(over: Record<string, unknown> = {}): StudyPlanRow {
-	return parseStudyPlanRow({ version: 1, scheme: 'lv', level: 2, date: '2026-12-29', setOn: '2026-12-01', ...over }) as StudyPlanRow;
+	return parseStudyPlanRow({
+		version: 1,
+		scheme: 'lv',
+		level: 2,
+		date: '2026-12-29',
+		setOn: '2026-12-01',
+		...over
+	}) as StudyPlanRow;
 }
 
 /** 14 words started a day apart before today: a recent pace of 1 a day. */
 function startedHistory(over: Parameters<typeof build.history>[0] = {}) {
 	const cards = Array.from({ length: 14 }, (_, i) => build.card({ id: `c${i}`, entryId: 100 + i }));
-	const reviews = cards.map((c, i) => build.review({ cardId: c.id, ts: new Date(NOW - (i + 1) * 86_400_000).toISOString() }));
+	const reviews = cards.map((c, i) =>
+		build.review({ cardId: c.id, ts: new Date(NOW - (i + 1) * 86_400_000).toISOString() })
+	);
 	return build.history({ cards, reviews, ...over });
 }
 
@@ -66,7 +82,9 @@ beforeEach(() => {
 	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh', settings: {} } as never });
 	ctx.session.features.set({ list: [{ id: 'courses', enabled: false }], status: 'ready' });
 	vi.mocked(getSchemes).mockResolvedValue([scheme]);
-	vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) => (members[level ?? ''] ?? []).map((id) => ({ id, kind: 'word' }) as EntryBase));
+	vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) =>
+		(members[level ?? ''] ?? []).map((id) => ({ id, kind: 'word' }) as EntryBase)
+	);
 	vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [] });
 });
 
@@ -95,7 +113,15 @@ describe('the study plan page (#226, #363 StudyPlan board)', () => {
 
 		await fireEvent.input(within(sheet).getByLabelText('Date'), { target: { value: '2027-06-30' } });
 		await fireEvent.submit(within(sheet).getByRole('button', { name: 'Save target' }).closest('form')!);
-		await waitFor(() => expect(saveStudyPlan).toHaveBeenCalledWith(ctx.session.study, 1, { version: 1, scheme: 'lv', level: 2, date: '2027-06-30', setOn: '2026-12-10' }));
+		await waitFor(() =>
+			expect(saveStudyPlan).toHaveBeenCalledWith(ctx.session.study, 1, {
+				version: 1,
+				scheme: 'lv',
+				level: 2,
+				date: '2027-06-30',
+				setOn: '2026-12-10'
+			})
+		);
 		expect(await screen.findByText('Target saved.')).toBeTruthy();
 		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Set a target' })).toBeNull());
 	});
@@ -108,7 +134,9 @@ describe('the study plan page (#226, #363 StudyPlan board)', () => {
 		expect(summary.querySelector('h2')?.textContent).toBe('Level 2 by 29 Dec 2026');
 		// 14 of 80 started: 18%; 20 study days to the date.
 		expect(summary.textContent).toContain('20 days left · 18% of the way');
-		expect(screen.getByRole('progressbar', { name: 'Share of the target started' }).getAttribute('aria-valuetext')).toBe('18%');
+		expect(
+			screen.getByRole('progressbar', { name: 'Share of the target started' }).getAttribute('aria-valuetext')
+		).toBe('18%');
 		// 66 left over 20 days: 4 a day; 66 at 1 a day is far beyond the date.
 		expect(summary.textContent).toContain('Behind plan');
 		const takes = screen.getByRole('heading', { name: 'What it takes' }).closest('section')!;
@@ -133,22 +161,34 @@ describe('the study plan page (#226, #363 StudyPlan board)', () => {
 	});
 
 	it('offers the words a day as the daily goal and a higher new-card limit, each only after asking', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(startedHistory({ studyPlan: target(), limits: { workspace: { new: 3, reviews: 150 }, decks: {} } }));
-		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], limits: { workspace: { new: 3, reviews: 150 }, decks: {} } });
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			startedHistory({ studyPlan: target(), limits: { workspace: { new: 3, reviews: 150 }, decks: {} } })
+		);
+		vi.mocked(getStudyData).mockResolvedValue({
+			decks: [],
+			cards: [],
+			limits: { workspace: { new: 3, reviews: 150 }, decks: {} }
+		});
 		show();
 		await fireEvent.click(await screen.findByRole('button', { name: 'Make 4 new cards a day my daily goal' }));
 		const goalSheet = await screen.findByRole('dialog', { name: 'Change your daily goal?' });
 		expect(saveGoals).not.toHaveBeenCalled();
 		await fireEvent.click(within(goalSheet).getByRole('button', { name: 'Change goal' }));
 		await waitFor(() =>
-			expect(saveGoals).toHaveBeenCalledWith(ctx.session.study, 1, { version: 1, showStreak: true, history: [{ from: '2026-12-10', metric: 'flashcards:new', target: 4 }] })
+			expect(saveGoals).toHaveBeenCalledWith(ctx.session.study, 1, {
+				version: 1,
+				showStreak: true,
+				history: [{ from: '2026-12-10', metric: 'flashcards:new', target: 4 }]
+			})
 		);
 		expect(await screen.findByText('Your daily goal is now 4 new cards a day.')).toBeTruthy();
 
 		await fireEvent.click(screen.getByRole('button', { name: 'Raise the daily new-card limit to 4' }));
 		const limitSheet = await screen.findByRole('dialog', { name: 'Raise the new-card limit?' });
 		await fireEvent.click(within(limitSheet).getByRole('button', { name: 'Raise limit' }));
-		await waitFor(() => expect(saveWorkspaceLimits).toHaveBeenCalledWith(ctx.session.study, 1, { new: 4, reviews: 150 }));
+		await waitFor(() =>
+			expect(saveWorkspaceLimits).toHaveBeenCalledWith(ctx.session.study, 1, { new: 4, reviews: 150 })
+		);
 	});
 
 	it('cancelling an offer writes nothing', async () => {

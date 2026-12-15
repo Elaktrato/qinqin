@@ -19,7 +19,15 @@
 </script>
 
 <button type="button" onclick={() => (open = true)}>Open</button>
-<Dialog bind:open title="Delete deck" description="This cannot be undone." {onclose} {initialFocus} {dismissible} {describedBy}>
+<Dialog
+	bind:open
+	title="Delete deck"
+	description="This cannot be undone."
+	{onclose}
+	{initialFocus}
+	{dismissible}
+	{describedBy}
+>
 	<p id="harness-what">Three decks go.</p>
 	<input aria-label="Type the name" />
 	{#snippet actions()}

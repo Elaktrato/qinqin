@@ -14,7 +14,12 @@ const NEW_CARD = { 1: MIN, 2: 6 * MIN, 3: 10 * MIN, 4: 8 * DAY };
 
 describe('GradeBar (#101)', () => {
 	it('four buttons in grade order named with grade, next review and key', () => {
-		render(GradeBar, { intervals: { 1: MIN, 2: 6 * MIN, 3: DAY, 4: 4 * DAY }, suggested: null, busy: false, ongrade: vi.fn() });
+		render(GradeBar, {
+			intervals: { 1: MIN, 2: 6 * MIN, 3: DAY, 4: 4 * DAY },
+			suggested: null,
+			busy: false,
+			ongrade: vi.fn()
+		});
 		const names = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
 		expect(names).toEqual([
 			'Again, next review in 1 minute, key 1',
@@ -99,11 +104,22 @@ describe('GradeBar (#101)', () => {
 
 	it('names the learner’s keys, and leaves the key out when a grade has none (#306)', async () => {
 		// study.back took 1 (a learner's key wins over a default), so Again has no key; Good is J.
-		const store = new ShortcutStore({ loadRow: async () => ({ version: 1, keys: { 'study.back': '1', 'study.grade.3': 'J' } }), saveRow: async () => {} });
+		const store = new ShortcutStore({
+			loadRow: async () => ({ version: 1, keys: { 'study.back': '1', 'study.grade.3': 'J' } }),
+			saveRow: async () => {}
+		});
 		await store.setUser(1);
 		const ctx = testContext({ user: { id: 1 } });
 		Object.defineProperty(ctx.app, 'shortcuts', { value: store });
-		render(GradeBar, { props: { intervals: { 1: MIN, 2: 6 * MIN, 3: DAY, 4: 4 * DAY }, suggested: 1, busy: false, ongrade: vi.fn() }, context: ctx.context });
+		render(GradeBar, {
+			props: {
+				intervals: { 1: MIN, 2: 6 * MIN, 3: DAY, 4: 4 * DAY },
+				suggested: 1,
+				busy: false,
+				ongrade: vi.fn()
+			},
+			context: ctx.context
+		});
 		const names = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
 		expect(names).toEqual([
 			'Again (suggested), next review in 1 minute',
@@ -112,7 +128,10 @@ describe('GradeBar (#101)', () => {
 			'Easy, next review in 4 days, key 4'
 		]);
 		cleanup();
-		render(GradeBar, { props: { intervals: null, suggested: null, busy: false, ongrade: vi.fn() }, context: ctx.context });
+		render(GradeBar, {
+			props: { intervals: null, suggested: null, busy: false, ongrade: vi.fn() },
+			context: ctx.context
+		});
 		expect(screen.getAllByRole('button')[0].getAttribute('aria-label')).toBe('Again, practice only');
 	});
 });

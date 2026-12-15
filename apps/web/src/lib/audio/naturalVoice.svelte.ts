@@ -80,7 +80,12 @@ function languageOf(status: SpeechStatus | null, lang: string): SpeechLanguage |
 /** The answers that say the voice is off or busy: worth a cool-down (contract: Retry-After of a 429 or 503, else cooldownMs). */
 function coolsDown(err: unknown): boolean {
 	if (!(err instanceof ApiError)) return true; // a network failure, a bad answer
-	return err.status === 429 || err.status === 503 || err.status === 502 || (err.status === 404 && err.code === 'speech_clip_gone');
+	return (
+		err.status === 429 ||
+		err.status === 503 ||
+		err.status === 502 ||
+		(err.status === 404 && err.code === 'speech_clip_gone')
+	);
 }
 
 export class NaturalVoice implements NaturalSpeech {
@@ -189,7 +194,8 @@ export class NaturalVoice implements NaturalSpeech {
 
 	/** failed cools the voice down: Retry-After of a 429 or 503, else a minute. */
 	failed(err: unknown): void {
-		const retry = err instanceof ApiError && (err.status === 429 || err.status === 503) ? err.retryAfterSeconds : undefined;
+		const retry =
+			err instanceof ApiError && (err.status === 429 || err.status === 503) ? err.retryAfterSeconds : undefined;
 		this.#coolUntil = this.#now() + (retry !== undefined ? retry * 1000 : NATURAL_VOICE_COOLDOWN_MS);
 	}
 
@@ -211,7 +217,8 @@ export class NaturalVoice implements NaturalSpeech {
 		const status = await this.getSpeechStatus();
 		const language = languageOf(status, req.lang);
 		if (language === null || !language.voices.includes(voice)) return null;
-		if (body.text !== undefined && [...body.text].length > (status?.maxTextRunes ?? SPEECH_MAX_TEXT_RUNES)) return null;
+		if (body.text !== undefined && [...body.text].length > (status?.maxTextRunes ?? SPEECH_MAX_TEXT_RUNES))
+			return null;
 		for (let attempt = 0; attempt < 2; attempt++) {
 			try {
 				const answer = await requestSpeech(body, this.#api);
@@ -219,7 +226,8 @@ export class NaturalVoice implements NaturalSpeech {
 				const load = this.#deps.clip ?? fetchSpeechClip;
 				return await clipObjectUrl(this.#deps.clips, answer.clip, () => load(answer.clip));
 			} catch (err) {
-				if (attempt === 0 && err instanceof ApiError && err.status === 404 && err.code === 'speech_clip_gone') continue;
+				if (attempt === 0 && err instanceof ApiError && err.status === 404 && err.code === 'speech_clip_gone')
+					continue;
 				this.#refused(err);
 				return null;
 			}
@@ -243,7 +251,10 @@ export class NaturalVoice implements NaturalSpeech {
 		const text = typeof req.text === 'string' ? req.text.normalize('NFC').trim().replace(/\s+/g, ' ') : '';
 		const hasEntry = req.entryId !== undefined;
 		if (hasEntry === (text !== '')) return null;
-		if (hasEntry) return Number.isInteger(req.entryId) && (req.entryId as number) > 0 ? { lang, entryId: req.entryId, voice } : null;
+		if (hasEntry)
+			return Number.isInteger(req.entryId) && (req.entryId as number) > 0
+				? { lang, entryId: req.entryId, voice }
+				: null;
 		const reading = typeof req.reading === 'string' ? req.reading.trim() : '';
 		return reading === '' ? { lang, text, voice } : { lang, text, reading, voice };
 	}

@@ -17,11 +17,19 @@ async function widgetsShown(page: Page): Promise<void> {
 	const widgets = page.locator('[data-widget]:visible');
 	await expect(widgets).toHaveCount(4);
 	await expect(widgets.filter({ hasText: /Loading/ })).toHaveCount(0);
-	await expect(page.getByRole('region', { name: 'Flashcards' }).getByRole('progressbar', { name: 'Progress to the next level' })).toBeVisible();
+	await expect(
+		page
+			.getByRole('region', { name: 'Flashcards' })
+			.getByRole('progressbar', { name: 'Progress to the next level' })
+	).toBeVisible();
 }
 
 test('Home revisited shows its widgets at once and refreshes them behind', async ({ page, learner }) => {
-	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 })));
+	await addCards(
+		learner,
+		'ja',
+		WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 }))
+	);
 	await page.clock.install();
 	await page.goto('/');
 	await widgetsShown(page);
@@ -57,5 +65,8 @@ test('Home revisited shows its widgets at once and refreshes them behind', async
 	await widgetsShown(page);
 	await expect.poll(() => pulls.length, { message: 'the refresh behind the held rows went out' }).toBeGreaterThan(0);
 	await widgetsShown(page);
-	expect(await page.evaluate(() => (window as unknown as { sawLoading: number }).sawLoading), 'loading lines on the revisit').toBe(0);
+	expect(
+		await page.evaluate(() => (window as unknown as { sawLoading: number }).sawLoading),
+		'loading lines on the revisit'
+	).toBe(0);
 });

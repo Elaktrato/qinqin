@@ -7,5 +7,7 @@ import { keyLabel } from '#lib/shortcuts/labels.ts';
 /** suspendedNote: the note for the learner's Back keys (written form; may be empty). */
 export function suspendedNote(backKeys: readonly string[]): string {
 	const key = backKeys[0];
-	return key === undefined ? t('study.session.suspendedNoteNoKey') : t('study.session.suspendedNote', { key: keyLabel(key).text });
+	return key === undefined
+		? t('study.session.suspendedNoteNoKey')
+		: t('study.session.suspendedNote', { key: keyLabel(key).text });
 }

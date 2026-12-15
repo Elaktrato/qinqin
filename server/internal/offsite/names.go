@@ -17,7 +17,6 @@ const (
 
 var (
 	backupPattern = regexp.MustCompile(`^qinqin-backup-(\d{8}T\d{6}Z)-([0-9a-f]{16})\.tar\.gz\.age$`)
-	keyIDPattern  = regexp.MustCompile(`^[0-9a-f]{16}$`)
 )
 
 // BackupName is the object name of a backup made at t with key keyID.

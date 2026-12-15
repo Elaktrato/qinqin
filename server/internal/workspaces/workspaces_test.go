@@ -17,8 +17,8 @@ func TestValidName(t *testing.T) {
 		"  Main  ":                       "Main",
 		"":                               "",
 		strings.Repeat("x", 40):          strings.Repeat("x", 40),
-		"a‍b":                            "a‍b",                            // ZWJ builds visible text
-		"a‌b":                            "a‌b",                            // ZWNJ
+		"a\u200db":                       "a\u200db",                       // ZWJ builds visible text
+		"a\u200cb":                       "a\u200cb",                       // ZWNJ
 		"\U0001F3F4\U000E0067\U000E007F": "\U0001F3F4\U000E0067\U000E007F", // tag characters
 	} {
 		if got, err := workspaces.ValidName(raw); err != nil || got != want {
@@ -28,9 +28,9 @@ func TestValidName(t *testing.T) {
 	for raw, reason := range map[string]string{
 		strings.Repeat("x", 41): "name is longer than 40 characters",
 		"a\tb":                  "name contains control or invisible characters",
-		"a​b":                   "name contains control or invisible characters",
-		"a­b":                   "name contains control or invisible characters",
-		"a‮b":                   "name contains control or invisible characters",
+		"a\u200bb":              "name contains control or invisible characters",
+		"a\u00adb":              "name contains control or invisible characters",
+		"a\u202eb":              "name contains control or invisible characters",
 	} {
 		_, err := workspaces.ValidName(raw)
 		var ne *workspaces.NameError

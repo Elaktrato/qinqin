@@ -32,11 +32,18 @@ describe('AdminHome', () => {
 		const totals = await screen.findByRole('region', { name: 'Server totals' });
 		expect(await within(totals).findByText('14')).toBeTruthy();
 		expect(within(totals).getByText('active this week')).toBeTruthy();
-		for (const group of ['People', 'Server', 'Content']) expect(screen.getByRole('heading', { name: group })).toBeTruthy();
+		for (const group of ['People', 'Server', 'Content'])
+			expect(screen.getByRole('heading', { name: group })).toBeTruthy();
 		expect(screen.getByRole('link', { name: /^Sign-up/ }).textContent).toContain('2');
-		expect(screen.getByRole('link', { name: /^Moderation/ }).getAttribute('href')).toBe('/settings?tab=admin&section=reports');
-		expect(screen.getByRole('link', { name: /^Packs/ }).getAttribute('href')).toBe('/settings?tab=admin&section=packs');
-		expect(screen.getByRole('link', { name: 'Log' }).getAttribute('href')).toBe('/settings?tab=admin&section=audit');
+		expect(screen.getByRole('link', { name: /^Moderation/ }).getAttribute('href')).toBe(
+			'/settings?tab=admin&section=reports'
+		);
+		expect(screen.getByRole('link', { name: /^Packs/ }).getAttribute('href')).toBe(
+			'/settings?tab=admin&section=packs'
+		);
+		expect(screen.getByRole('link', { name: 'Log' }).getAttribute('href')).toBe(
+			'/settings?tab=admin&section=audit'
+		);
 	});
 
 	it('keeps the grid when the totals cannot be loaded', async () => {

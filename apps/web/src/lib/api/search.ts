@@ -12,11 +12,7 @@ export interface SearchOptions {
  * the options the caller provides are sent; the API defaults the rest.
  * Search is public, so no bearer token is attached.
  */
-export async function search(
-	lang: string,
-	q: string,
-	opts: SearchOptions = {}
-): Promise<SearchHit[]> {
+export async function search(lang: string, q: string, opts: SearchOptions = {}): Promise<SearchHit[]> {
 	const params = new URLSearchParams();
 	params.set('q', q);
 	params.set('lang', lang);

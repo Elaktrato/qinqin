@@ -61,7 +61,9 @@
 
 	const answer = $derived(view?.answer ?? null);
 	const shown = $derived(
-		answer === null || workspace === null ? null : shownCandidates(rankCandidates(answer.candidates, readTarget(workspace.settings)), SHOWN)
+		answer === null || workspace === null
+			? null
+			: shownCandidates(rankCandidates(answer.candidates, readTarget(workspace.settings)), SHOWN)
 	);
 	const status = $derived<WidgetStatus>(
 		workspace === null
@@ -108,7 +110,9 @@
 			<ReadNextRows items={shown.items} {busy} onread={(c) => void read(c)} />
 		{/if}
 		{#if (answer?.pending ?? 0) > 0}
-			<p class="note" role="status" aria-live="polite">{t('reader.readNext.counting', { count: answer?.pending ?? 0 })}</p>
+			<p class="note" role="status" aria-live="polite">
+				{t('reader.readNext.counting', { count: answer?.pending ?? 0 })}
+			</p>
 		{/if}
 		{#if actionError}<p class="note" role="alert">{actionError}</p>{/if}
 	{/if}

@@ -30,15 +30,26 @@ afterEach(cleanup);
 describe('OwnResults', () => {
 	it('shows the counts, the groups, the marked hits and the links', async () => {
 		searchMock.mockResolvedValue({ ...answer, query: '学习', expanded: [] });
-		const { container } = render(OwnResults, { props: { query: '学习', workspaceId: 4, language: 'zh' }, context: withWorkspace({}) });
+		const { container } = render(OwnResults, {
+			props: { query: '学习', workspaceId: 4, language: 'zh' },
+			context: withWorkspace({})
+		});
 		await screen.findByRole('heading', { name: 'Journal' });
 		expect(searchMock).toHaveBeenCalledWith(4, '学习', { source: undefined, limit: 20, offset: 0 });
-		const chips = screen.getAllByRole('button', { pressed: false }).map((b) => b.textContent?.replace(/\s+/g, ' ').trim());
+		const chips = screen
+			.getAllByRole('button', { pressed: false })
+			.map((b) => b.textContent?.replace(/\s+/g, ' ').trim());
 		expect(chips).toEqual(['Journal 1', 'Books 1', 'Notes 1', 'Sentences 2']);
 		expect(screen.getByRole('button', { pressed: true }).textContent?.replace(/\s+/g, ' ').trim()).toBe('All 5');
 		const hrefs = [...container.querySelectorAll('a.result')].map((a) => a.getAttribute('href'));
 		expect(hrefs).toEqual(fixture.answers[0].hrefs);
-		expect([...container.querySelectorAll('mark')].map((m) => m.textContent)).toEqual(['学习', '学习', '学习', '学习', '学习']);
+		expect([...container.querySelectorAll('mark')].map((m) => m.textContent)).toEqual([
+			'学习',
+			'学习',
+			'学习',
+			'学习',
+			'学习'
+		]);
 		expect(screen.getByText('3 matches')).toBeTruthy();
 		// 5 results of 5: nothing more to load.
 		expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
@@ -48,9 +59,13 @@ describe('OwnResults', () => {
 		searchMock.mockResolvedValue({ ...answer, total: 7 });
 		render(OwnResults, { props: { query: '学习', workspaceId: 4, language: 'zh' }, context: withWorkspace({}) });
 		await fireEvent.click(await screen.findByRole('button', { name: /^Books/ }));
-		await waitFor(() => expect(searchMock).toHaveBeenLastCalledWith(4, '学习', { source: 'book', limit: 20, offset: 0 }));
+		await waitFor(() =>
+			expect(searchMock).toHaveBeenLastCalledWith(4, '学习', { source: 'book', limit: 20, offset: 0 })
+		);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Show more' }));
-		await waitFor(() => expect(searchMock).toHaveBeenLastCalledWith(4, '学习', { source: 'book', limit: 20, offset: 5 }));
+		await waitFor(() =>
+			expect(searchMock).toHaveBeenLastCalledWith(4, '学习', { source: 'book', limit: 20, offset: 5 })
+		);
 	});
 
 	it('names what the query also stood for, without hidden romanisation', async () => {
@@ -67,7 +82,13 @@ describe('OwnResults', () => {
 	});
 
 	it('says when nothing matches, and shows an error with a retry', async () => {
-		searchMock.mockResolvedValueOnce({ query: '猫', expanded: [], counts: { journal: 0, book: 0, note: 0, sentence: 0 }, total: 0, results: [] });
+		searchMock.mockResolvedValueOnce({
+			query: '猫',
+			expanded: [],
+			counts: { journal: 0, book: 0, note: 0, sentence: 0 },
+			total: 0,
+			results: []
+		});
 		render(OwnResults, { props: { query: '猫', workspaceId: 4, language: 'zh' }, context: withWorkspace({}) });
 		expect(await screen.findByText('Your journal, books, notes and sentences do not contain “猫”.')).toBeTruthy();
 		cleanup();
@@ -80,7 +101,10 @@ describe('OwnResults', () => {
 	});
 
 	it('renders nothing without a query or a workspace', () => {
-		const { container } = render(OwnResults, { props: { query: '', workspaceId: 4, language: 'zh' }, context: withWorkspace({}) });
+		const { container } = render(OwnResults, {
+			props: { query: '', workspaceId: 4, language: 'zh' },
+			context: withWorkspace({})
+		});
 		expect(container.querySelector('[data-testid="own-results"]')).toBeNull();
 		expect(searchMock).not.toHaveBeenCalled();
 	});

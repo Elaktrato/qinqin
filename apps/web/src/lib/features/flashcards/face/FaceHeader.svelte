@@ -29,7 +29,9 @@
 </script>
 
 <header class="face-head">
-	<h1 class="kind" tabindex="-1" aria-label={headingLabel} bind:this={heading}><Tag tone="accent">{kindLabel}</Tag></h1>
+	<h1 class="kind" tabindex="-1" aria-label={headingLabel} bind:this={heading}>
+		<Tag tone="accent">{kindLabel}</Tag>
+	</h1>
 	{#if out.shown.length > 0}
 		<ul class="face-tags">
 			{#each out.shown as tag, i (i)}

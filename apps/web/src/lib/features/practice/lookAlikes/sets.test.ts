@@ -6,7 +6,17 @@ import checkFixture from '../../../../../../../docs/contracts/lookalikes/check.j
 import zhFile from './data/look-alikes-zh.json';
 import jaFile from './data/look-alikes-ja.json';
 import { validItemKey } from '#lib/studycore/drills.ts';
-import { LOOK_ALIKES_DRILL, answerOf, candidateSets, gapPrompt, modeFor, parseSetsFile, setsProblem, validSetKey, type SetsFile } from './sets';
+import {
+	LOOK_ALIKES_DRILL,
+	answerOf,
+	candidateSets,
+	gapPrompt,
+	modeFor,
+	parseSetsFile,
+	setsProblem,
+	validSetKey,
+	type SetsFile
+} from './sets';
 
 const fileOf = setsFixture.fileOf as unknown as Record<string, unknown>;
 const parsed = (name: string): SetsFile => {
@@ -58,7 +68,8 @@ describe('questions and answers (docs/contracts/lookalikes/check.json)', () => {
 			const answer = answerOf(c.item, c.mode, c.asked, c.given);
 			expect(answer).toEqual(c.expect);
 			// Member order is part of the event's shape.
-			if (answer !== null && c.expect !== null) expect(JSON.stringify(answer.payload)).toBe(JSON.stringify(c.expect.payload));
+			if (answer !== null && c.expect !== null)
+				expect(JSON.stringify(answer.payload)).toBe(JSON.stringify(c.expect.payload));
 		});
 	}
 });
@@ -80,7 +91,9 @@ describe('the committed sets (lookAlikes/data)', () => {
 
 describe('the committed sets against the bundled stroke data (Hanzi Writer data, a dev dependency)', () => {
 	// The stroke files of the characters in the sets; the highlight checks the served data's count at run time too.
-	const strokeFiles = import.meta.glob<{ strokes: string[] }>('/node_modules/hanzi-writer-data/*.json', { import: 'default' });
+	const strokeFiles = import.meta.glob<{ strokes: string[] }>('/node_modules/hanzi-writer-data/*.json', {
+		import: 'default'
+	});
 	for (const [name, file] of [
 		['look-alikes-zh.json', zhFile],
 		['look-alikes-ja.json', jaFile]

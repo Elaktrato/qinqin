@@ -16,11 +16,13 @@
 	let busy = $state(false);
 	let error = $state('');
 
-	onMount(() => session.zone.onChange((next) => {
-		day = next;
-		history = [...session.zone.known()];
-		picked = '';
-	}));
+	onMount(() =>
+		session.zone.onChange((next) => {
+			day = next;
+			history = [...session.zone.known()];
+			picked = '';
+		})
+	);
 
 	const supported: readonly string[] | undefined =
 		typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : undefined;
@@ -58,9 +60,9 @@
 <Section title={t('settings.studyDay.title')}>
 	<p class="hint">{t('settings.studyDay.hint')}</p>
 	<p class="current">
-		<Msg key="settings.studyDay.current" args={{ zone: zoneLabel(current, now) }}
-			>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg
-		>
+		<Msg key="settings.studyDay.current" args={{ zone: zoneLabel(current, now) }}>
+			{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
+		</Msg>
 	</p>
 	<p class="hint">{t('settings.studyDay.fromNow')}</p>
 
@@ -73,9 +75,9 @@
 	{#if device}
 		<div class="notice">
 			<p>{t('settings.studyDay.device', { zone: device })}</p>
-			<Button disabled={busy} onclick={() => apply(device)}
-				>{t('settings.studyDay.useDevice', { zone: device })}</Button
-			>
+			<Button disabled={busy} onclick={() => apply(device)}>
+				{t('settings.studyDay.useDevice', { zone: device })}
+			</Button>
 		</div>
 	{/if}
 
@@ -91,9 +93,9 @@
 				onchange={(e) => (picked = e.currentTarget.value)}
 			/>
 		</div>
-		<Button disabled={busy || selected === current} onclick={() => apply(selected)}
-			>{t('settings.studyDay.change')}</Button
-		>
+		<Button disabled={busy || selected === current} onclick={() => apply(selected)}>
+			{t('settings.studyDay.change')}
+		</Button>
 	</div>
 
 	<p class="sr-only" aria-live="polite">{matchText}</p>

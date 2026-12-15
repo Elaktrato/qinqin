@@ -4,17 +4,26 @@
 
 import { MODES, type Mode } from './types';
 
-export type ScriptsRoute = { view: 'overview'; system: string } | { view: 'practice'; system: string; mode: Mode } | { view: 'build'; system: string };
+export type ScriptsRoute =
+	| { view: 'overview'; system: string }
+	| { view: 'practice'; system: string; mode: Mode }
+	| { view: 'build'; system: string };
 
 /** parseScriptsRoute reads the path after `/scripts/`; `available` are the system ids of the workspace's language. */
 export function parseScriptsRoute(rest: string, available: readonly string[]): ScriptsRoute {
 	const parts = rest.split('/').filter((p) => p !== '');
 	const first = available[0] ?? '';
 	const system = parts[0] !== undefined && available.includes(parts[0]) ? parts[0] : first;
-	if (parts.length === 3 && parts[0] === system && parts[1] === 'practice' && (MODES as readonly string[]).includes(parts[2])) {
+	if (
+		parts.length === 3 &&
+		parts[0] === system &&
+		parts[1] === 'practice' &&
+		(MODES as readonly string[]).includes(parts[2])
+	) {
 		return { view: 'practice', system, mode: parts[2] as Mode };
 	}
-	if (parts.length === 2 && parts[0] === system && system === 'hangul' && parts[1] === 'build') return { view: 'build', system };
+	if (parts.length === 2 && parts[0] === system && system === 'hangul' && parts[1] === 'build')
+		return { view: 'build', system };
 	return { view: 'overview', system };
 }
 

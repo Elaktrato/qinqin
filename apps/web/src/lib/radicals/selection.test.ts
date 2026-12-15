@@ -64,7 +64,10 @@ describe('entryRadicalLinks', () => {
 
 	it('a radical entry gets "browse by stroke count"', () => {
 		expect(entryRadicalLinks('水', 'character', '')).toEqual({ browse: '/search/parts?r=85' });
-		expect(entryRadicalLinks('水', 'character', '水')).toEqual({ withRadical: '/search/parts?r=85', browse: '/search/parts?r=85' });
+		expect(entryRadicalLinks('水', 'character', '水')).toEqual({
+			withRadical: '/search/parts?r=85',
+			browse: '/search/parts?r=85'
+		});
 	});
 
 	it('nothing for words, forms that are no table character, or an unknown radical', () => {
@@ -97,7 +100,10 @@ describe('typedOptions', () => {
 			['part ⻏', { p: ['⻏'] }],
 			['part ⻖', { p: ['⻖'] }]
 		]);
-		expect(typedOptions({ p: [] }, '阝', () => false).map((o) => o.name)).toEqual(['radical 邑 (163)', 'radical 阜 (170)']);
+		expect(typedOptions({ p: [] }, '阝', () => false).map((o) => o.name)).toEqual([
+			'radical 邑 (163)',
+			'radical 阜 (170)'
+		]);
 	});
 	it('anything else is the one typedSelection result', () => {
 		expect(typedOptions({ p: [] }, '氵', isPart).map((o) => o.next)).toEqual([{ r: 85, p: [] }]);

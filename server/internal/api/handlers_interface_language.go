@@ -31,7 +31,7 @@ func (s *studyAPI) handlePutInterfaceLanguage(w http.ResponseWriter, r *http.Req
 		return
 	}
 	if err := auth.SetInterfaceLanguage(r.Context(), s.db, u.ID, *req.Language); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]string{"language": *req.Language})

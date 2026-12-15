@@ -18,7 +18,8 @@ describe('milestones/show-plan.json', () => {
 		const want = c.expect as Record<string, unknown>;
 		const got: Record<string, unknown> = { kind: plan.kind, ids: plan.kind === 'none' ? [] : plan.ids };
 		if (plan.kind === 'recent') got.items = plan.items.map((r) => r.id);
-		if (plan.kind === 'summary') Object.assign(got, { count: plan.count, named: plan.named.map((r) => r.id), more: plan.more });
+		if (plan.kind === 'summary')
+			Object.assign(got, { count: plan.count, named: plan.named.map((r) => r.id), more: plan.more });
 		expect(got).toEqual(want);
 	});
 
@@ -38,7 +39,11 @@ describe('milestones/show-plan.json', () => {
 });
 
 describe('card plan', () => {
-	const r = (id: string, day: string, hour = 9): Reached => ({ id, at: Date.parse(`${day}T${String(hour).padStart(2, '0')}:00:00Z`), day });
+	const r = (id: string, day: string, hour = 9): Reached => ({
+		id,
+		at: Date.parse(`${day}T${String(hour).padStart(2, '0')}:00:00Z`),
+		day
+	});
 	const ids = ['reviews:100', 'reviews:500', 'streak:3', 'streak:7', 'days-active:10', 'journal-entries:1'];
 
 	it('ids always equal every unseen id; recent only with at most 3, all on or after today - 6', () => {
@@ -81,13 +86,19 @@ describe('history', () => {
 	});
 
 	it('the live row wins over a pending entry of the same id', () => {
-		const live = parseSeenRows([{ key: 'milestone:streak:3', data: { reachedDay: '2026-11-05' }, deletedAt: null }]);
+		const live = parseSeenRows([
+			{ key: 'milestone:streak:3', data: { reachedDay: '2026-11-05' }, deletedAt: null }
+		]);
 		const items = milestoneHistory([], live, [{ id: 'streak:3', seenAt: null, reachedDay: '2026-11-06' }], day);
 		expect(items).toEqual([{ id: 'streak:3', day: '2026-11-05', isNew: false }]);
 	});
 
 	it('week items by civil date: Monday and Sunday included, the next Monday not', () => {
-		const items: HistoryItem[] = ['2026-11-08', '2026-11-09', '2026-11-15', '2026-11-16'].map((d, i) => ({ id: `x${i}`, day: d, isNew: false }));
+		const items: HistoryItem[] = ['2026-11-08', '2026-11-09', '2026-11-15', '2026-11-16'].map((d, i) => ({
+			id: `x${i}`,
+			day: d,
+			isNew: false
+		}));
 		expect(milestonesInWeek(items, '2026-11-09').map((i) => i.day)).toEqual(['2026-11-09', '2026-11-15']);
 	});
 });

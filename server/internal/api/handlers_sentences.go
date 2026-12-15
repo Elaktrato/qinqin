@@ -72,7 +72,7 @@ func (s *dictAPI) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	var source *model.SentenceSource
@@ -81,9 +81,9 @@ func (s *dictAPI) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 		b, err := s.library().Get(r.Context(), u.ID, req.Source.BookID)
 		switch {
 		case err == nil:
-			book = &sentences.SourceBook{Language: b.Language, ChapterCount: b.ChapterCount, Title: b.Title}
+			book = &sentences.SourceBook{Language: b.Language, ChapterCount: b.ChapterCount, Title: b.Title, Video: b.Video != nil}
 		case !errors.Is(err, library.ErrNotFound):
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if err := sentences.CheckSource(*req.Source, book, entry.Language); err != nil {
@@ -98,19 +98,19 @@ func (s *dictAPI) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 	// second tab or the reader's automatic mode never makes two rows.
 	same, found, err := sentences.FindSame(r.Context(), s.db, id, u.ID, req.Hanzi)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if found {
 		if source != nil && same.UserID != nil && same.Source == nil {
 			adopted, err := sentences.AdoptSource(r.Context(), s.db, u.ID, same.ID, *source)
 			if err != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, err)
 				return
 			}
 			if adopted {
 				if same, err = sentences.Get(r.Context(), s.db, same.ID, u.ID); err != nil {
-					writeInternal(w, r)
+					writeInternal(w, r, err)
 					return
 				}
 			}
@@ -122,14 +122,14 @@ func (s *dictAPI) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 		Hanzi: req.Hanzi, Pinyin: req.Pinyin, Translation: req.Translation, Source: source,
 	})
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The stored row is read back by id so the response carries the
 	// sentence exactly as persisted, timestamps included.
 	stored, err := sentences.Get(r.Context(), s.db, sid, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, stored)
@@ -153,12 +153,12 @@ func (s *dictAPI) handleUninstallSentences(w http.ResponseWriter, r *http.Reques
 			writeError(w, http.StatusNotFound, "not_found", "Sentence pack not found.")
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.packChanged(pack.TypeSentences, r.PathValue("pack"), "")
 	if err := s.auditUninstall(r, u.ID, pack.TypeSentences, r.PathValue("pack")); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

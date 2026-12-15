@@ -20,10 +20,13 @@ describe('knownIndex scores (contract)', () => {
 			const cards = c.cards.map((x) => ({ id: x.id, kind: x.kind, entryId: x.entryId }) as StudyCard);
 			const schedules = new Map<string, Schedule>();
 			for (const x of c.cards) {
-				if (x.stability !== null) schedules.set(x.id, { due: '', stability: x.stability, difficulty: 5, state: 2 });
+				if (x.stability !== null)
+					schedules.set(x.id, { due: '', stability: x.stability, difficulty: 5, state: 2 });
 			}
 			const got = knownIndex(cards, (id) => schedules.get(id) ?? null).scores;
-			expect(Object.fromEntries(got)).toEqual(Object.fromEntries(Object.entries(c.expect).map(([k, v]) => [Number(k), v])));
+			expect(Object.fromEntries(got)).toEqual(
+				Object.fromEntries(Object.entries(c.expect).map(([k, v]) => [Number(k), v]))
+			);
 		});
 	}
 });
@@ -53,7 +56,15 @@ describe('annotateParagraph (contract)', () => {
 				c.runs,
 				c.matches.map(toMatch),
 				index,
-				{ bookRuby: c.bookRuby, readings: c.readings as 'never', smartThreshold: c.smartThreshold, rubyScale: 0.55, font: 'default', highlightWords: false, saveSentences: false },
+				{
+					bookRuby: c.bookRuby,
+					readings: c.readings as 'never',
+					smartThreshold: c.smartThreshold,
+					rubyScale: 0.55,
+					font: 'default',
+					highlightWords: false,
+					saveSentences: false
+				},
 				c.lang
 			);
 			expect(got).toEqual(c.expect);

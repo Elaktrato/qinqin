@@ -56,8 +56,7 @@ function resample(ps, n) {
 function centroid(ps) {
 	return { x: ps.reduce((s, p) => s + p.x, 0) / ps.length, y: ps.reduce((s, p) => s + p.y, 0) / ps.length };
 }
-const draw = (median, amp = 0) =>
-	resample(median, 24).map((p) => pt(p.x + noise(amp), p.y + noise(amp)));
+const draw = (median, amp = 0) => resample(median, 24).map((p) => pt(p.x + noise(amp), p.y + noise(amp)));
 const shift = (ps, dx, dy) => ps.map((p) => pt(p.x + dx, p.y + dy));
 function scale(ps, f) {
 	const c = centroid(ps);
@@ -107,10 +106,24 @@ for (const ch of CHARS) {
 		add(`${tag} scaled x0.6`, ch, i, scale(draw(m, 0.005), 0.6), { kind: 'match', strokes: [i] });
 		add(`${tag} scaled x1.6`, ch, i, scale(draw(m, 0.005), 1.6), { kind: 'match', strokes: [i] });
 		add(`${tag} reversed`, ch, i, draw(m).reverse(), { kind: 'miss', reason: 'direction' });
-		if (i + 1 < ms.length) add(`${tag} next-but-one drawn`, ch, i, draw(ms[i + 1], 0.005), { kind: 'miss', reason: 'order' });
+		if (i + 1 < ms.length)
+			add(`${tag} next-but-one drawn`, ch, i, draw(ms[i + 1], 0.005), { kind: 'miss', reason: 'order' });
 		if (length(m) > 0.3) {
 			const c = centroid(m);
-			add(`${tag} dot for a long stroke`, ch, i, shift(draw([{ x: 0, y: 0 }, { x: 0.05, y: 0.02 }]), c.x, c.y), { kind: 'miss' });
+			add(
+				`${tag} dot for a long stroke`,
+				ch,
+				i,
+				shift(
+					draw([
+						{ x: 0, y: 0 },
+						{ x: 0.05, y: 0.02 }
+					]),
+					c.x,
+					c.y
+				),
+				{ kind: 'miss' }
+			);
 		}
 		const c = centroid(m);
 		const d = 0.45;
@@ -120,7 +133,13 @@ for (const ch of CHARS) {
 		});
 		const zig = [];
 		for (let k = 0; k < 8; k++) zig.push(pt(0.1 + rnd() * 0.8, 0.1 + rnd() * 0.8));
-		add(`${tag} scribble`, ch, i, resample(zig, 24).map((p) => pt(p.x, p.y)), { kind: 'miss' });
+		add(
+			`${tag} scribble`,
+			ch,
+			i,
+			resample(zig, 24).map((p) => pt(p.x, p.y)),
+			{ kind: 'miss' }
+		);
 	});
 	if (PARALLEL.includes(ch)) {
 		ms.forEach((m, i) => {
@@ -185,18 +204,30 @@ for (const ch of HAND) {
 		}
 		add(`${tag}: reversed`, ch, i, round(ink.hand(m, hr).reverse()), { kind: 'miss', reason: 'direction' });
 		for (let j = i + 1; j < ms.length; j++) {
-			add(`${tag}: later stroke #${j} drawn`, ch, i, round(ink.hand(ms[j], hr)), { kind: 'miss', reason: 'order' });
+			add(`${tag}: later stroke #${j} drawn`, ch, i, round(ink.hand(ms[j], hr)), {
+				kind: 'miss',
+				reason: 'order'
+			});
 		}
 		if (i > 0) {
-			add(`${tag}: earlier stroke #${i - 1} drawn again`, ch, i, round(ink.hand(ms[i - 1], hr)), { kind: 'miss', reason: 'order' });
+			add(`${tag}: earlier stroke #${i - 1} drawn again`, ch, i, round(ink.hand(ms[i - 1], hr)), {
+				kind: 'miss',
+				reason: 'order'
+			});
 		}
 	});
 }
 const hz = handChars['好'];
-add('好 #3+#4 hand: 子 top joined in one motion', '好', 3, round(ink.hand([...hz[3], ...hz[4]], hr, { amp: 0.02, endFrac: 0.08, rotDeg: 5 })), {
-	kind: 'match',
-	strokes: [3, 4]
-});
+add(
+	'好 #3+#4 hand: 子 top joined in one motion',
+	'好',
+	3,
+	round(ink.hand([...hz[3], ...hz[4]], hr, { amp: 0.02, endFrac: 0.08, rotDeg: 5 })),
+	{
+		kind: 'match',
+		strokes: [3, 4]
+	}
+);
 
 const SCALE = 10000;
 const flat = (ps) => ps.flatMap((p) => [Math.round(p.x * SCALE), Math.round(p.y * SCALE)]);
@@ -209,7 +240,9 @@ const lines = [
 	'{"format":' + JSON.stringify(FORMAT) + ',"scale":' + SCALE + ',',
 	'"chars":' + JSON.stringify(Object.fromEntries(Object.entries(chars).map(([ch, ms]) => [ch, ms.map(flat)]))) + ',',
 	'"cases":[',
-	cases.map((c) => JSON.stringify({ name: c.name, char: c.char, next: c.next, ink: flat(c.ink), expect: c.expect })).join(',\n'),
+	cases
+		.map((c) => JSON.stringify({ name: c.name, char: c.char, next: c.next, ink: flat(c.ink), expect: c.expect }))
+		.join(',\n'),
 	']}'
 ];
 writeFileSync(join(root, 'src/lib/writing/fixtures/strokes.json'), lines.join('\n') + '\n');

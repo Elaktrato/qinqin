@@ -67,13 +67,10 @@
 		partHeading?.focus();
 	}
 
-	let draft = $state('');
+	// A new selection starts from its stored name.
+	let draft = $derived(selected?.name ?? '');
 	let saving = $state(false);
 	let renameError = $state('');
-	$effect(() => {
-		// A new selection starts from its stored name.
-		draft = selected?.name ?? '';
-	});
 
 	async function rename(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
@@ -84,7 +81,9 @@
 			await session.workspaces.rename(selected.id, draft);
 		} catch (err) {
 			renameError =
-				err instanceof ApiError && err.status === 409 ? t('settings.workspaces.nameTaken') : errorText(err, t('settings.workspaces.renameFailed'));
+				err instanceof ApiError && err.status === 409
+					? t('settings.workspaces.nameTaken')
+					: errorText(err, t('settings.workspaces.renameFailed'));
 		} finally {
 			saving = false;
 		}
@@ -101,14 +100,21 @@
 
 	function retry(): void {
 		session.workspaces.loadError = '';
-		session.workspaces.load().catch((err) => (session.workspaces.loadError = errorText(err, t('app.workspaces.loadFailed'))));
+		session.workspaces
+			.load()
+			.catch((err) => (session.workspaces.loadError = errorText(err, t('app.workspaces.loadFailed'))));
 	}
 </script>
 
 <p class="hint">{t('settings.workspaces.hint')}</p>
 
 {#if list.length === 0 && !session.workspaces.loaded && session.workspaces.loadError}
-	<StateNote kind="error" layout="inline" text={session.workspaces.loadError} action={{ label: t('common.action.retry'), onclick: retry }} />
+	<StateNote
+		kind="error"
+		layout="inline"
+		text={session.workspaces.loadError}
+		action={{ label: t('common.action.retry'), onclick: retry }}
+	/>
 {:else if list.length === 0 && !session.workspaces.loaded}
 	<p class="hint" aria-live="polite">{t('settings.workspaces.loading')}</p>
 {:else if list.length === 0}
@@ -123,7 +129,12 @@
 		onmove={(id, index) => session.workspaces.moveTo(Number(id), index)}
 	>
 		{#snippet row(workspace)}
-			<Row label={workspaceName(workspace)} sub={sub(workspace)} onclick={() => void select(workspace)} current={selected?.id === workspace.id}>
+			<Row
+				label={workspaceName(workspace)}
+				sub={sub(workspace)}
+				onclick={() => void select(workspace)}
+				current={selected?.id === workspace.id}
+			>
 				{#snippet lead()}<WorkspaceLabel {workspace} {list} size={20} />{/snippet}
 			</Row>
 		{/snippet}
@@ -142,7 +153,9 @@
 					placeholder={t('settings.workspaces.noName')}
 					error={renameError || undefined}
 				/>
-				<Button type="submit" busy={saving}>{saving ? t('common.state.saving') : t('settings.workspaces.rename')}</Button>
+				<Button type="submit" busy={saving}>
+					{saving ? t('common.state.saving') : t('settings.workspaces.rename')}
+				</Button>
 			</form>
 			{#if session.workspaces.current?.id === ws.id}
 				<!-- The interface language of the workspace you are in (#297). -->

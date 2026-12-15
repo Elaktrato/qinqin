@@ -18,8 +18,22 @@ test('the notebook gathers mistakes, practises them and takes one out by hand', 
 	const now = Date.now();
 	await learner.api.post('/api/events/batch', {
 		events: [
-			{ id: ulid(now - 2 * DAY), workspaceId: ws, device: 'e2e', ts: new Date(now - 2 * DAY).toISOString(), type: 'review', payload: { cardId: `c-vocab-${entry}`, mode: 'vocab', grade: 1 } },
-			{ id: ulid(now - DAY), workspaceId: ws, device: 'e2e', ts: new Date(now - DAY).toISOString(), type: 'drill.tone-pairs', payload: { item: '2-2', mode: 'mark', grade: 1 } }
+			{
+				id: ulid(now - 2 * DAY),
+				workspaceId: ws,
+				device: 'e2e',
+				ts: new Date(now - 2 * DAY).toISOString(),
+				type: 'review',
+				payload: { cardId: `c-vocab-${entry}`, mode: 'vocab', grade: 1 }
+			},
+			{
+				id: ulid(now - DAY),
+				workspaceId: ws,
+				device: 'e2e',
+				ts: new Date(now - DAY).toISOString(),
+				type: 'drill.tone-pairs',
+				payload: { item: '2-2', mode: 'mark', grade: 1 }
+			}
 		]
 	});
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
@@ -49,7 +63,11 @@ test('the notebook gathers mistakes, practises them and takes one out by hand', 
 	// page load below would cut that short under load (the notebook then still counts no right answer), so wait until
 	// the right answer reached the server, as counters.spec.ts does.
 	await expect
-		.poll(async () => (await learner.api.events(ws)).some((e) => e.type === 'drill.tone-pairs' && (e.payload as { grade: number }).grade !== 1))
+		.poll(async () =>
+			(await learner.api.events(ws)).some(
+				(e) => e.type === 'drill.tone-pairs' && (e.payload as { grade: number }).grade !== 1
+			)
+		)
 		.toBe(true);
 
 	await page.goto('/notebook');

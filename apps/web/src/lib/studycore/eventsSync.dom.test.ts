@@ -19,8 +19,14 @@ beforeEach(() => {
 	localStorage.clear();
 	localStorage.setItem('qinqin.token', 'tok');
 	// The session's outbox with the browser's window, document, clock and (fake) timers.
-	ctx = testContext({ token: 'tok', deps: { local: () => localStorage, timers: browserTimers, window, document, now: () => Date.now() } });
-	vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('offline'))));
+	ctx = testContext({
+		token: 'tok',
+		deps: { local: () => localStorage, timers: browserTimers, window, document, now: () => Date.now() }
+	});
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(() => Promise.reject(new TypeError('offline')))
+	);
 	vi.spyOn(console, 'warn').mockImplementation(() => {});
 	setVisibility('visible');
 });

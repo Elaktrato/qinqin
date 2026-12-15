@@ -17,7 +17,10 @@ vi.mock('#lib/api/adminUsers.ts', () => ({
 	deletionPreview: vi.fn(),
 	deleteUser: vi.fn()
 }));
-vi.mock('#lib/api/avatar.ts', () => ({ removeUserAvatar: vi.fn(), avatarObjectUrl: vi.fn(() => new Promise(() => {})) }));
+vi.mock('#lib/api/avatar.ts', () => ({
+	removeUserAvatar: vi.fn(),
+	avatarObjectUrl: vi.fn(() => new Promise(() => {}))
+}));
 vi.mock('#lib/api/groups.ts', () => ({
 	adminUserGroups: vi.fn().mockResolvedValue([{ id: 5, name: 'Book club', role: 'member', status: 'active' }]),
 	adminGroups: vi.fn().mockResolvedValue([{ id: 5, name: 'Book club' }]),
@@ -25,7 +28,9 @@ vi.mock('#lib/api/groups.ts', () => ({
 	adminSetMember: vi.fn()
 }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 
@@ -52,9 +57,22 @@ const u = (id: number, o: Partial<AdminUserDto> = {}): AdminUserDto => ({
 let ctx = testContext();
 beforeEach(() => {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
-	vi.mocked(users.listUsers).mockResolvedValue([u(1, { username: 'owner', admin: true }), u(2, { username: 'jonas' })]);
-	for (const fn of [users.patchUser, users.revokeUserSessions, users.resetUserMfa, users.deleteUser, removeUserAvatar, groups.adminRemoveMember]) {
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
+	vi.mocked(users.listUsers).mockResolvedValue([
+		u(1, { username: 'owner', admin: true }),
+		u(2, { username: 'jonas' })
+	]);
+	for (const fn of [
+		users.patchUser,
+		users.revokeUserSessions,
+		users.resetUserMfa,
+		users.deleteUser,
+		removeUserAvatar,
+		groups.adminRemoveMember
+	]) {
 		vi.mocked(fn).mockResolvedValue({ revoked: 2 } as never);
 	}
 });
@@ -68,7 +86,9 @@ async function confirmWithPassword(title: string, confirm: string): Promise<HTML
 	expect(within(sheet).getByText('It’s noted in the activity log.')).toBeTruthy();
 	const button = within(sheet).getByRole('button', { name: confirm }) as HTMLButtonElement;
 	expect(button.disabled).toBe(true);
-	await fireEvent.input(within(sheet).getByLabelText('Your own password, to confirm'), { target: { value: 'own-pw' } });
+	await fireEvent.input(within(sheet).getByLabelText('Your own password, to confirm'), {
+		target: { value: 'own-pw' }
+	});
 	await fireEvent.click(button);
 	return sheet;
 }
@@ -77,18 +97,51 @@ describe('AdminUser', () => {
 	it('shows who it is and every action the server has', async () => {
 		render(AdminUser, { props: { id: 2 }, context: ctx.context });
 		expect(await screen.findByRole('heading', { name: 'jonas', level: 1 })).toBeTruthy();
-		for (const name of [/^Make them choose a new password/, /^Make a password reset link/, /^Reset two-step sign-in/, /^Sign out everywhere/, /^Remove profile picture/, /^Disable account/]) {
+		for (const name of [
+			/^Make them choose a new password/,
+			/^Make a password reset link/,
+			/^Reset two-step sign-in/,
+			/^Sign out everywhere/,
+			/^Remove profile picture/,
+			/^Disable account/
+		]) {
 			expect(screen.getByRole('button', { name })).toBeTruthy();
 		}
 		expect(screen.getByRole('button', { name: 'Delete account and data' })).toBeTruthy();
 	});
 
 	it.each([
-		['Disable account', 'Disable jonas?', 'Disable', () => expect(users.patchUser).toHaveBeenCalledWith(2, { disabled: true, currentPassword: 'own-pw' })],
-		['Make them choose a new password', 'Make jonas choose a new password?', 'Confirm', () => expect(users.patchUser).toHaveBeenCalledWith(2, { mustChangePassword: true, currentPassword: 'own-pw' })],
-		['Sign out everywhere', 'Sign jonas out everywhere?', 'Sign out', () => expect(users.revokeUserSessions).toHaveBeenCalledWith(2, { currentPassword: 'own-pw' })],
-		['Remove profile picture', 'Remove the profile picture of jonas?', 'Remove', () => expect(removeUserAvatar).toHaveBeenCalledWith(2, { currentPassword: 'own-pw' })],
-		['Reset two-step sign-in', 'Reset two-step sign-in for jonas?', 'Reset', () => expect(users.resetUserMfa).toHaveBeenCalledWith(2, { currentPassword: 'own-pw' })]
+		[
+			'Disable account',
+			'Disable jonas?',
+			'Disable',
+			() => expect(users.patchUser).toHaveBeenCalledWith(2, { disabled: true, currentPassword: 'own-pw' })
+		],
+		[
+			'Make them choose a new password',
+			'Make jonas choose a new password?',
+			'Confirm',
+			() =>
+				expect(users.patchUser).toHaveBeenCalledWith(2, { mustChangePassword: true, currentPassword: 'own-pw' })
+		],
+		[
+			'Sign out everywhere',
+			'Sign jonas out everywhere?',
+			'Sign out',
+			() => expect(users.revokeUserSessions).toHaveBeenCalledWith(2, { currentPassword: 'own-pw' })
+		],
+		[
+			'Remove profile picture',
+			'Remove the profile picture of jonas?',
+			'Remove',
+			() => expect(removeUserAvatar).toHaveBeenCalledWith(2, { currentPassword: 'own-pw' })
+		],
+		[
+			'Reset two-step sign-in',
+			'Reset two-step sign-in for jonas?',
+			'Reset',
+			() => expect(users.resetUserMfa).toHaveBeenCalledWith(2, { currentPassword: 'own-pw' })
+		]
 	])('%s re-authenticates through the confirm sheet', async (row, title, confirm, sent) => {
 		render(AdminUser, { props: { id: 2 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: new RegExp(`^${row}`) }));
@@ -106,7 +159,9 @@ describe('AdminUser', () => {
 
 	it('keeps the sheet open on a wrong password, with a fixed sentence', async () => {
 		const { ApiError } = await import('#lib/api/client.ts');
-		vi.mocked(users.revokeUserSessions).mockRejectedValueOnce(new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'server words' })));
+		vi.mocked(users.revokeUserSessions).mockRejectedValueOnce(
+			new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'server words' }))
+		);
 		render(AdminUser, { props: { id: 2 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: /^Sign out everywhere/ }));
 		const sheet = await confirmWithPassword('Sign jonas out everywhere?', 'Sign out');
@@ -115,11 +170,23 @@ describe('AdminUser', () => {
 	});
 
 	it('deletes only after the user name is typed and the password given', async () => {
-		vi.mocked(users.deletionPreview).mockResolvedValue({ workspaces: 3, studyEvents: 0, keyedRows: 0, books: 0, journalPhotos: 0, aiKeys: 0, sessions: 1, overlays: 0, sentences: 0 });
+		vi.mocked(users.deletionPreview).mockResolvedValue({
+			workspaces: 3,
+			studyEvents: 0,
+			keyedRows: 0,
+			books: 0,
+			journalPhotos: 0,
+			aiKeys: 0,
+			sessions: 1,
+			overlays: 0,
+			sentences: 0
+		});
 		render(AdminUser, { props: { id: 2 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Delete account and data' }));
 		const sheet = await screen.findByRole('dialog', { name: 'Delete jonas and all their data?' });
-		await fireEvent.input(within(sheet).getByLabelText('Your own password, to confirm'), { target: { value: 'own-pw' } });
+		await fireEvent.input(within(sheet).getByLabelText('Your own password, to confirm'), {
+			target: { value: 'own-pw' }
+		});
 		const del = within(sheet).getByRole('button', { name: 'Delete' }) as HTMLButtonElement;
 		expect(del.disabled).toBe(true);
 		await fireEvent.input(within(sheet).getByLabelText('Type jonas to confirm'), { target: { value: 'jonas' } });
@@ -129,7 +196,10 @@ describe('AdminUser', () => {
 	});
 
 	it('enables a disabled account at once (it protects nothing away)', async () => {
-		vi.mocked(users.listUsers).mockResolvedValue([u(1, { username: 'owner', admin: true }), u(2, { username: 'jonas', disabled: true })]);
+		vi.mocked(users.listUsers).mockResolvedValue([
+			u(1, { username: 'owner', admin: true }),
+			u(2, { username: 'jonas', disabled: true })
+		]);
 		render(AdminUser, { props: { id: 2 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Enable account' }));
 		await waitFor(() => expect(users.patchUser).toHaveBeenCalledWith(2, { disabled: false }));

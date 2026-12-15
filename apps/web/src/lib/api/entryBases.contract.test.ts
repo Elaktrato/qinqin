@@ -6,7 +6,15 @@ import { BASE_EXTRAS, loadEntryBases } from './entryBases';
 import type { EntryBaseRow, SearchLevel } from './types';
 
 // docs/contracts/dictionary/entry-bases.json (compared with a live server by contract_dictionary_test.go).
-const BASE = { id: true, language: true, kind: true, written: true, readings: true, attrs: true, radicalId: true } as const;
+const BASE = {
+	id: true,
+	language: true,
+	kind: true,
+	written: true,
+	readings: true,
+	attrs: true,
+	radicalId: true
+} as const;
 const UNREAD = ['updatedAt', 'deletedAt'];
 
 describe('dictionary entry-bases.json', () => {
@@ -30,6 +38,7 @@ describe('dictionary entry-bases.json', () => {
 			for (const l of b.levels) expect(keys(l)).toEqual(members<SearchLevel>({ scheme: true, level: true }));
 		}
 		const plain: Wire<EntryBaseRow[]> = fx.plain.answer;
-		for (const b of plain) expect(keys(b)).toEqual(members<EntryBaseRow>({ ...BASE, glosses: false, levels: false }, UNREAD));
+		for (const b of plain)
+			expect(keys(b)).toEqual(members<EntryBaseRow>({ ...BASE, glosses: false, levels: false }, UNREAD));
 	});
 });

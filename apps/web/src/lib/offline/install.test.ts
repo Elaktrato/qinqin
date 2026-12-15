@@ -35,12 +35,18 @@ const chunk = (lines: string[]) => {
 	return { bytes, sha256: createHash('sha256').update(bytes).digest('hex') };
 };
 
-const entry = (id: number, form: string, plain: string) => JSON.stringify(['e', id, 'word', 0, false, {}, [[form, [], 0]], [['pinyin', plain, plain, [], 0]]]);
+const entry = (id: number, form: string, plain: string) =>
+	JSON.stringify(['e', id, 'word', 0, false, {}, [[form, [], 0]], [['pinyin', plain, plain, [], 0]]]);
 const sense = (id: number, ord: number, glosses: string[]) => JSON.stringify(['s', id, ord, [], [], glosses, [], '']);
 
 /** A two-chunk file: the second chunk starts with a sense continuing the first chunk's last entry. */
 function file(rev: number, extra = 'extra') {
-	const a = chunk([entry(1, '学习', 'xue2xi2'), sense(1, 0, ['to learn']), entry(2, '你好', 'ni3hao3'), sense(2, 0, ['hello'])]);
+	const a = chunk([
+		entry(1, '学习', 'xue2xi2'),
+		sense(1, 0, ['to learn']),
+		entry(2, '你好', 'ni3hao3'),
+		sense(2, 0, ['hello'])
+	]);
 	const b = chunk([sense(2, 1, [`${extra} greeting`]), entry(3, '好', 'hao3'), sense(3, 0, ['good'])]);
 	const row: OfflineDictionaryRow = {
 		id: 7,
@@ -94,7 +100,13 @@ describe('installDictionary', () => {
 		await db.putDictionary(keepRecord(row, 5));
 		const progress: number[] = [];
 		const s = served(bodies);
-		expect(await installDictionary(db, row, { sink: inThreadSink(db), fetchChunk: s.fetchChunk, onProgress: (d) => progress.push(d) })).toBe('done');
+		expect(
+			await installDictionary(db, row, {
+				sink: inThreadSink(db),
+				fetchChunk: s.fetchChunk,
+				onProgress: (d) => progress.push(d)
+			})
+		).toBe('done');
 		const rec = await db.dictionary(7);
 		expect(rec?.active).toMatchObject({ revision: 1, items: 3, bytes: row.bytes });
 		expect(rec?.installing).toBeNull();
@@ -113,7 +125,9 @@ describe('installDictionary', () => {
 		await db.putDictionary(keepRecord(one.row, 5));
 		await installDictionary(db, one.row, { sink: inThreadSink(db), fetchChunk: served(one.bodies).fetchChunk });
 		const two = file(2, 'other');
-		expect(await installDictionary(db, two.row, { sink: inThreadSink(db), fetchChunk: served(two.bodies).fetchChunk })).toBe('done');
+		expect(
+			await installDictionary(db, two.row, { sink: inThreadSink(db), fetchChunk: served(two.bodies).fetchChunk })
+		).toBe('done');
 		expect((await db.dictionary(7))?.active?.revision).toBe(2);
 		expect(await db.sensesOf(7, 1, 2)).toEqual([]);
 		expect((await db.entriesByGlossWord('other')).map((e) => e.rev)).toEqual([2]);
@@ -125,7 +139,9 @@ describe('installDictionary', () => {
 		const { row, bodies } = file(1);
 		await db.putDictionary(keepRecord(row, 5));
 		const broken = served(bodies, (n) => (n === 1 ? new TypeError('Failed to fetch') : null));
-		await expect(installDictionary(db, row, { sink: inThreadSink(db), fetchChunk: broken.fetchChunk })).rejects.toThrow('Failed to fetch');
+		await expect(
+			installDictionary(db, row, { sink: inThreadSink(db), fetchChunk: broken.fetchChunk })
+		).rejects.toThrow('Failed to fetch');
 		const half = await db.dictionary(7);
 		expect(half?.active).toBeNull();
 		expect(half?.installing?.chunksDone).toBe(1);
@@ -141,7 +157,9 @@ describe('installDictionary', () => {
 		const { row, bodies } = file(1);
 		await db.putDictionary(keepRecord(row, 5));
 		const bad = { ...row, chunks: [{ ...row.chunks[0], sha256: '0'.repeat(64) }, row.chunks[1]] };
-		await expect(installDictionary(db, bad, { sink: inThreadSink(db), fetchChunk: served(bodies).fetchChunk })).rejects.toThrow('checksum');
+		await expect(
+			installDictionary(db, bad, { sink: inThreadSink(db), fetchChunk: served(bodies).fetchChunk })
+		).rejects.toThrow('checksum');
 		const raw = await db.db();
 		const count = await new Promise<number>((r) => {
 			const q = raw.transaction('entries').objectStore('entries').count();
@@ -184,7 +202,11 @@ describe('installDictionary', () => {
 	it('a group or personal dictionary names its owner', () => {
 		const { row } = file(1);
 		expect(keepRecord({ ...row, scope: 'personal' }, 5).userId).toBe(5);
-		expect(keepRecord({ ...row, scope: 'group', groupId: 3, groupName: 'Class' }, 5)).toMatchObject({ userId: 5, groupId: 3, groupName: 'Class' });
+		expect(keepRecord({ ...row, scope: 'group', groupId: 3, groupName: 'Class' }, 5)).toMatchObject({
+			userId: 5,
+			groupId: 3,
+			groupName: 'Class'
+		});
 	});
 });
 
@@ -193,7 +215,9 @@ describe('processChunk', () => {
 		const db = await fresh();
 		const bytes = new Uint8Array(gzipSync(entry(1, 'a', 'a')));
 		const sha = createHash('sha256').update(bytes).digest('hex');
-		await expect(processChunk(await db.db(), { kind: 'dictionary', id: 1, rev: 1 }, bytes, sha, 0)).rejects.toThrow('whole line');
+		await expect(processChunk(await db.db(), { kind: 'dictionary', id: 1, rev: 1 }, bytes, sha, 0)).rejects.toThrow(
+			'whole line'
+		);
 	});
 	it('accepts an empty chunk (a dictionary without entries)', async () => {
 		const db = await fresh();

@@ -75,7 +75,8 @@ export function charStats(
 			sum += cardStrength(s.stability);
 			count += 1;
 		}
-		if (count > 0) memory.push({ ts: r.ts, value: Math.round((100 * sum) / count), lapse: r.payload.grade === AGAIN });
+		if (count > 0)
+			memory.push({ ts: r.ts, value: Math.round((100 * sum) / count), lapse: r.payload.grade === AGAIN });
 	}
 
 	const byKind: CharStats['byKind'] = [];
@@ -94,7 +95,12 @@ export function charStats(
 	for (const c of cards) {
 		if (c.kind !== 'vocab' || c.written === char || words.some((x) => x.entryId === c.entryId)) continue;
 		const s = schedules.get(c.id) ?? null;
-		words.push({ entryId: c.entryId, written: c.written as string, value: s === null ? 0 : cardScore(s.stability), stage: wordStage(s) });
+		words.push({
+			entryId: c.entryId,
+			written: c.written as string,
+			value: s === null ? 0 : cardScore(s.stability),
+			stage: wordStage(s)
+		});
 	}
 
 	const lapses = own.filter((r) => r.payload.grade === AGAIN).length;

@@ -8,10 +8,20 @@
 import { getAuthOptions, type PasswordPolicy } from '#lib/api/account.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 
-export type PasswordRuleId = 'length' | 'maxLength' | 'digit' | 'upper' | 'lower' | 'special' | 'notUsername' | 'notCommon';
+export type PasswordRuleId =
+	'length' | 'maxLength' | 'digit' | 'upper' | 'lower' | 'special' | 'notUsername' | 'notCommon';
 
 /** The rules in the order the server lists them and a form shows them. */
-export const RULE_ORDER: readonly PasswordRuleId[] = ['length', 'maxLength', 'digit', 'upper', 'lower', 'special', 'notUsername', 'notCommon'];
+export const RULE_ORDER: readonly PasswordRuleId[] = [
+	'length',
+	'maxLength',
+	'digit',
+	'upper',
+	'lower',
+	'special',
+	'notUsername',
+	'notCommon'
+];
 
 export type { PasswordPolicy };
 
@@ -45,7 +55,8 @@ export function failedRules(policy: PasswordPolicy, username: string, password: 
 	if (policy.upper && !UPPER.test(password)) failed.push('upper');
 	if (policy.lower && !LOWER.test(password)) failed.push('lower');
 	if (policy.special && !SPECIAL.test(password)) failed.push('special');
-	if (policy.notUsername && password !== '' && password.toLowerCase() === username.toLowerCase()) failed.push('notUsername');
+	if (policy.notUsername && password !== '' && password.toLowerCase() === username.toLowerCase())
+		failed.push('notUsername');
 	return failed;
 }
 
@@ -97,9 +108,18 @@ const PROBLEM_TEXT: Partial<Record<PasswordRuleId, MessageKey>> = {
 };
 
 /** The sentence for a password the policy rejects (the first failed rule), or null when it passes here. */
-export function passwordProblem(username: string, password: string, policy: PasswordPolicy = DEFAULT_POLICY): string | null {
+export function passwordProblem(
+	username: string,
+	password: string,
+	policy: PasswordPolicy = DEFAULT_POLICY
+): string | null {
 	const first = failedRules(policy, username, password)[0];
-	return first ? t(PROBLEM_TEXT[first] as MessageKey, { min: Math.max(policy.minLength, DEFAULT_POLICY.minLength), max: policy.maxLength }) : null;
+	return first
+		? t(PROBLEM_TEXT[first] as MessageKey, {
+				min: Math.max(policy.minLength, DEFAULT_POLICY.minLength),
+				max: policy.maxLength
+			})
+		: null;
 }
 
 /** The sentence for a confirmation that differs; silent until one is typed. */
@@ -115,7 +135,12 @@ export function confirmProblem(password: string, confirm: string): string | null
 export async function loadPasswordPolicy(): Promise<PasswordPolicy> {
 	try {
 		const o = await getAuthOptions();
-		return o.passwordPolicy ?? { ...DEFAULT_POLICY, minLength: Math.max(o.passwordMinLength ?? 0, DEFAULT_POLICY.minLength) };
+		return (
+			o.passwordPolicy ?? {
+				...DEFAULT_POLICY,
+				minLength: Math.max(o.passwordMinLength ?? 0, DEFAULT_POLICY.minLength)
+			}
+		);
 	} catch {
 		return DEFAULT_POLICY;
 	}

@@ -171,7 +171,9 @@
 		<p class="figure">{coverageText(c, scope)}</p>
 	{:else}
 		<Stat value={formatPercent(c.percent / 100)} label={coverageText(c, scope)} />
-		<div class="coverage-bar" aria-hidden="true"><i style:width="{Math.max(0, Math.min(100, c.percent))}%"></i></div>
+		<div class="coverage-bar" aria-hidden="true">
+			<i style:width="{Math.max(0, Math.min(100, c.percent))}%"></i>
+		</div>
 	{/if}
 {/snippet}
 
@@ -191,7 +193,9 @@
 		{#if chapter !== null}
 			{@render figure(chapter.coverage, 'chapter')}
 			<p class="hint">{figuresText(chapter.coverage)}</p>
-			{#if unmatchedText(chapter.coverage.unmatched)}<p class="hint">{unmatchedText(chapter.coverage.unmatched)}</p>{/if}
+			{#if unmatchedText(chapter.coverage.unmatched)}<p class="hint">
+					{unmatchedText(chapter.coverage.unmatched)}
+				</p>{/if}
 		{:else if failed > 0}
 			<p class="error">
 				{t('reader.words.partsFailed')}
@@ -235,18 +239,27 @@
 			<CheckGrid
 				label={t('reader.words.list')}
 				columns={1}
-				bind:values={() => page.shown.filter((w) => selected.has(w.entryId)).map((w) => String(w.entryId)), (v) => pickShown(v)}
+				bind:values={
+					() => page.shown.filter((w) => selected.has(w.entryId)).map((w) => String(w.entryId)),
+					(v) => pickShown(v)
+				}
 				options={page.shown.map((w) => ({
 					value: String(w.entryId),
 					label: w.lemma,
 					lang,
-					sub: [roman.text(w.reading, lang) ? w.reading : '', `×${w.count}`, w.state === 'new' ? t('reader.words.stateNew') : t('reader.words.stateLearning')]
+					sub: [
+						roman.text(w.reading, lang) ? w.reading : '',
+						`×${w.count}`,
+						w.state === 'new' ? t('reader.words.stateNew') : t('reader.words.stateLearning')
+					]
 						.filter((x) => x !== '')
 						.join(' · ')
 				}))}
 			/>
 		</div>
-		{#if page.more}<Button variant="plain" onclick={() => (pages += 1)}>{t('reader.words.showMore', { count: PAGE_SIZE })}</Button>{/if}
+		{#if page.more}<Button variant="plain" onclick={() => (pages += 1)}>
+				{t('reader.words.showMore', { count: PAGE_SIZE })}
+			</Button>{/if}
 
 		<div class="actions">
 			<Select
@@ -254,9 +267,13 @@
 				bind:value={deckId}
 				options={options.map((d) => ({ value: d.id, label: d.name }))}
 			/>
-			<Button variant="primary" wide disabled={busy || chosen.length === 0} onclick={() => add(chosen)}>{labels.addSelected}</Button>
+			<Button variant="primary" wide disabled={busy || chosen.length === 0} onclick={() => add(chosen)}>
+				{labels.addSelected}
+			</Button>
 			<div class="quiet">
-				<Button variant="plain" disabled={busy || newIds.length === 0} onclick={() => add(newIds)}>{labels.addAll}</Button>
+				<Button variant="plain" disabled={busy || newIds.length === 0} onclick={() => add(newIds)}>
+					{labels.addAll}
+				</Button>
 				<Button variant="plain" disabled={busy || chosen.length === 0} onclick={mark}>{labels.know}</Button>
 			</div>
 		</div>

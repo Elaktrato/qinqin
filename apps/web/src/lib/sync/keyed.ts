@@ -53,7 +53,10 @@ export const ROW_FAMILIES: readonly RowFamily[] = [
 /** rowFamilyOf: the family of a key, or null when no family accepts it (keys are 1 to 512 bytes). */
 export function rowFamilyOf(key: string): RowFamily | null {
 	if (key === '' || new TextEncoder().encode(key).length > 512) return null;
-	return ROW_FAMILIES.find((f) => (f.prefix ? key.startsWith(f.key) && key.length > f.key.length : key === f.key)) ?? null;
+	return (
+		ROW_FAMILIES.find((f) => (f.prefix ? key.startsWith(f.key) && key.length > f.key.length : key === f.key)) ??
+		null
+	);
 }
 
 /** A keyed row as the list route and the pull send it, its data decoded. */

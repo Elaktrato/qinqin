@@ -80,12 +80,18 @@ const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter(isString)
 
 function parseReadings(v: unknown): Reading[] {
 	if (!Array.isArray(v)) return [];
-	return v.filter((r): r is Reading => isObject(r) && isString(r.type) && isString(r.value)).map((r) => ({ type: r.type, value: r.value }));
+	return v
+		.filter((r): r is Reading => isObject(r) && isString(r.type) && isString(r.value))
+		.map((r) => ({ type: r.type, value: r.value }));
 }
 
 function parseMeasure(v: unknown): CounterMeasure | null {
 	if (!isObject(v) || !isString(v.written) || v.written === '') return null;
-	const m: CounterMeasure = { written: v.written, variants: strings(v.variants), readings: parseReadings(v.readings) };
+	const m: CounterMeasure = {
+		written: v.written,
+		variants: strings(v.variants),
+		readings: parseReadings(v.readings)
+	};
 	if (isString(v.counter)) m.counter = v.counter;
 	if (isString(v.counts)) m.counts = v.counts;
 	return m;
@@ -116,7 +122,8 @@ export function parseWords(body: unknown): WordsAnswer {
 			traditional: w.traditional === true
 		});
 	}
-	if (isObject(body.pools)) for (const [lang, pool] of Object.entries(body.pools)) out.pools[lang] = parseMeasures(pool);
+	if (isObject(body.pools))
+		for (const [lang, pool] of Object.entries(body.pools)) out.pools[lang] = parseMeasures(pool);
 	return out;
 }
 
@@ -132,12 +139,26 @@ export function parseCounters(body: unknown): CounterReadings[] {
 	if (!isObject(body) || !Array.isArray(body.counters)) return [];
 	const out: CounterReadings[] = [];
 	for (const c of body.counters) {
-		if (!isObject(c) || !isString(c.id) || !isString(c.written) || !isString(c.reading) || !Array.isArray(c.numbers)) continue;
+		if (
+			!isObject(c) ||
+			!isString(c.id) ||
+			!isString(c.written) ||
+			!isString(c.reading) ||
+			!Array.isArray(c.numbers)
+		)
+			continue;
 		const numbers: NumberReadings[] = [];
 		for (const n of c.numbers) {
 			if (!isObject(n) || !isString(n.number) || !isString(n.prompt) || !isString(n.written)) continue;
 			const answers = parseAnswers(n.answers);
-			if (answers.length > 0) numbers.push({ number: n.number, prompt: n.prompt, written: n.written, answers, mistakes: parseAnswers(n.mistakes) });
+			if (answers.length > 0)
+				numbers.push({
+					number: n.number,
+					prompt: n.prompt,
+					written: n.written,
+					answers,
+					mistakes: parseAnswers(n.mistakes)
+				});
 		}
 		if (numbers.length > 0) {
 			out.push({
@@ -158,7 +179,12 @@ export function parseCounters(body: unknown): CounterReadings[] {
 export async function loadCounterNouns(api: Api, ids: readonly number[]): Promise<WordsAnswer> {
 	const out: WordsAnswer = { words: [], pools: {} };
 	for (let i = 0; i < ids.length; i += WORDS_CHUNK) {
-		const part = parseWords(await api<unknown>('/api/drills/measure-words/words', { method: 'POST', body: { ids: ids.slice(i, i + WORDS_CHUNK) } }));
+		const part = parseWords(
+			await api<unknown>('/api/drills/measure-words/words', {
+				method: 'POST',
+				body: { ids: ids.slice(i, i + WORDS_CHUNK) }
+			})
+		);
 		out.words.push(...part.words);
 		Object.assign(out.pools, part.pools);
 	}

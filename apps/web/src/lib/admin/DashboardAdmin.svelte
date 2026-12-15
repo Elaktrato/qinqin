@@ -8,7 +8,15 @@
 	import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
 	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
 	import { Button, Section, SectionHeading, Select, Stat } from '#lib/ui/index.ts';
-	import { METRIC_LABELS, USAGE_METRICS, runResult, updateResult, usageBars, usageTotal, type UsageMetric } from './dashboardView';
+	import {
+		METRIC_LABELS,
+		USAGE_METRICS,
+		runResult,
+		updateResult,
+		usageBars,
+		usageTotal,
+		type UsageMetric
+	} from './dashboardView';
 	import { LEVEL_LABELS } from './healthView';
 	import { CATEGORY_LABELS, formatSize } from './storageView';
 	import { auditActionText } from './securityView';
@@ -21,7 +29,12 @@
 
 	const bars = $derived(answer ? usageBars(answer.usage, metric as UsageMetric) : []);
 	const topCategories = $derived(
-		answer?.storage ? [...answer.storage.categories].filter((c) => c.bytes > 0).sort((a, b) => b.bytes - a.bytes).slice(0, 4) : []
+		answer?.storage
+			? [...answer.storage.categories]
+					.filter((c) => c.bytes > 0)
+					.sort((a, b) => b.bytes - a.bytes)
+					.slice(0, 4)
+			: []
 	);
 
 	async function load(): Promise<void> {
@@ -37,7 +50,10 @@
 	}
 
 	function open(section: AdminSection): { href: string; text: string } {
-		return { href: adminSectionHref(section), text: t('admin.dashboard.open', { section: ADMIN_SECTION_LABELS[section] }) };
+		return {
+			href: adminSectionHref(section),
+			text: t('admin.dashboard.open', { section: ADMIN_SECTION_LABELS[section] })
+		};
 	}
 
 	const n = (v: number) => formatNumber(v);
@@ -83,7 +99,8 @@
 					<Stat value={n(answer.queues.waitingSignUps)} label={t('admin.dashboard.waitingSignUps')} />
 				</div>
 				<p class="more">
-					<a href={open('reports').href}>{open('reports').text}</a> · <a href={open('signups').href}>{open('signups').text}</a>
+					<a href={open('reports').href}>{open('reports').text}</a> ·
+					<a href={open('signups').href}>{open('signups').text}</a>
 				</p>
 			</section>
 
@@ -109,10 +126,16 @@
 					/>
 				</div>
 				<p data-testid="dashboard-total">{usageTotal(answer.usage, metric as UsageMetric)}</p>
-				<ol class="chart" style:--days={bars.length} data-testid="dashboard-chart" aria-label={METRIC_LABELS[metric as UsageMetric]}>
+				<ol
+					class="chart"
+					style:--days={bars.length}
+					data-testid="dashboard-chart"
+					aria-label={METRIC_LABELS[metric as UsageMetric]}
+				>
 					{#each bars as b (b.day)}
 						<li title={b.label}>
-							<span class="bar" class:some={b.value > 0} style:height="{Math.max(b.height * 100, 1)}%"></span>
+							<span class="bar" class:some={b.value > 0} style:height="{Math.max(b.height * 100, 1)}%"
+							></span>
 							<span class="visually-hidden">{b.label}</span>
 						</li>
 					{/each}
@@ -125,7 +148,10 @@
 				{#if answer.storage}
 					<div class="stats">
 						<Stat value={formatSize(answer.storage.totalBytes)} label={t('admin.dashboard.storageTotal')} />
-						<Stat value={formatSize(answer.storage.databaseBytes + answer.storage.walBytes)} label={t('admin.dashboard.storageDatabase')} />
+						<Stat
+							value={formatSize(answer.storage.databaseBytes + answer.storage.walBytes)}
+							label={t('admin.dashboard.storageDatabase')}
+						/>
 					</div>
 					<ul class="plain">
 						{#each topCategories as c (c.id)}
@@ -157,38 +183,40 @@
 					<dd><a href={adminSectionHref('inactivity')}>{onOff(answer.jobs.inactivityPolicy)}</a></dd>
 					<dt>{t('admin.dashboard.mailQueue')}</dt>
 					<dd>
-						<a href={adminSectionHref('email')}
-							>{answer.jobs.mailQueue === null ? t('admin.dashboard.mailOff') : n(answer.jobs.mailQueue)}</a
-						>
+						<a href={adminSectionHref('email')}>
+							{answer.jobs.mailQueue === null ? t('admin.dashboard.mailOff') : n(answer.jobs.mailQueue)}
+						</a>
 					</dd>
 					<dt>{t('admin.dashboard.offsite')}</dt>
 					<dd>
-						<a href={adminSectionHref('backup')}
-							>{answer.jobs.offsite
+						<a href={adminSectionHref('backup')}>
+							{answer.jobs.offsite
 								? t('admin.dashboard.runLine', {
 										result: t(runResult(answer.jobs.offsite.status)),
 										time: formatDateTime(answer.jobs.offsite.startedAt)
 									})
-								: t('admin.dashboard.never')}</a
-						>
+								: t('admin.dashboard.never')}
+						</a>
 					</dd>
 					<dt>{t('admin.dashboard.update')}</dt>
 					<dd>
-						<a href={adminSectionHref('updates')}
-							>{answer.jobs.update
+						<a href={adminSectionHref('updates')}>
+							{answer.jobs.update
 								? t('admin.dashboard.runLine', {
 										result: t(updateResult(answer.jobs.update.state)),
 										time: formatDateTime(answer.jobs.update.requestedAt)
 									})
-								: t('admin.dashboard.never')}</a
-						>
+								: t('admin.dashboard.never')}
+						</a>
 					</dd>
 				</dl>
 			</section>
 
 			<section class="part" aria-labelledby="dash-since">
 				<SectionHeading text={t('admin.dashboard.sinceStart')} level={3} id="dash-since" />
-				<p class="hint">{t('admin.dashboard.startedAt', { time: formatDateTime(answer.sinceStart.startedAt) })}</p>
+				<p class="hint">
+					{t('admin.dashboard.startedAt', { time: formatDateTime(answer.sinceStart.startedAt) })}
+				</p>
 				<dl class="pairs" data-testid="dashboard-since">
 					<dt>{t('admin.dashboard.mailSent')}</dt>
 					<dd>{n(answer.sinceStart.mailSent)}</dd>

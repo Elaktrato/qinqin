@@ -8,7 +8,7 @@
 	import { useSession } from '#lib/context/context.ts';
 
 	// The activity heatmap on the home page: the layout the person chose in
-	// Settings → Home (the `widget-options` row). The heatmap mounts only once
+	// Home's edit mode (the `widget-options` row, #493). The heatmap mounts only once
 	// the row has settled, so a month or week user never gets the 13-week
 	// request and a flash of the garden first (#100 review); the garden
 	// shows when the row cannot be read. Stats keeps the garden. Options this

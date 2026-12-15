@@ -127,7 +127,7 @@ Rules behind it:
 
 **Without internet on the server:** on a machine that has it, run `qinqin packs fetch kokoro-ja` (it writes a checked pack folder to `plugins/data-speech/kokoro-ja`, or `--out <dir>`; `--print-hashes` lists every file's size and SHA-256), copy the folder over and install it with `qinqin seed --packs plugins/data-speech` ([the command line](Admin-backup-and-recovery#the-command-line)).
 
-### Server admin → Speech
+### Server admin → Natural voice
 
 **Offer the natural voice** switches it on or off for everyone (on by default once a pack and the engine are there). The page shows each language (installed or not, engine present or missing, running or idle), the engine found (its protocol, ONNX Runtime and jpreprocess versions) or why there is none, whether `QINQIN_SECRET` is usable (the clip cache's keys come from it; without it the voice is off), and the clip cache's size with **Empty cache**.
 

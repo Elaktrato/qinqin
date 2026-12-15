@@ -28,7 +28,11 @@ const plan = (over: Partial<ReminderPlan['available']> = {}): ReminderPlan => ({
 
 function pushEnv(over: Partial<PushEnv> = {}, permission: NotificationPermission = 'default') {
 	const local = memoryStorage();
-	const sub = { endpoint: 'https://p/1', toJSON: () => ({ endpoint: 'https://p/1', keys: { p256dh: 'P', auth: 'A' } }), unsubscribe: vi.fn(async () => true) };
+	const sub = {
+		endpoint: 'https://p/1',
+		toJSON: () => ({ endpoint: 'https://p/1', keys: { p256dh: 'P', auth: 'A' } }),
+		unsubscribe: vi.fn(async () => true)
+	};
 	const state: { sub: typeof sub | null } = { sub: null };
 	const requestPermission = vi.fn(async (): Promise<NotificationPermission> => {
 		permission = 'granted';
@@ -44,7 +48,9 @@ function pushEnv(over: Partial<PushEnv> = {}, permission: NotificationPermission
 		ios: false,
 		permission: () => permission,
 		requestPermission,
-		registration: async () => ({ pushManager: { getSubscription: async () => state.sub, subscribe: async () => (state.sub = sub) } }),
+		registration: async () => ({
+			pushManager: { getSubscription: async () => state.sub, subscribe: async () => (state.sub = sub) }
+		}),
 		local: () => local,
 		deviceLabel: () => 'Browser on Linux',
 		...over
@@ -174,9 +180,18 @@ describe('NotificationSettings', () => {
 
 	it('email is usable when available, and the test reports the coded errors as plain messages', async () => {
 		const { api } = setup({
-			settings: { ...defaultReminderSettings(), enabled: true, channels: { email: true, push: false, device: false } },
+			settings: {
+				...defaultReminderSettings(),
+				enabled: true,
+				channels: { email: true, push: false, device: false }
+			},
 			available: { email: true },
-			routes: { 'POST /api/reminders/test': new ApiError(409, JSON.stringify({ error: 'email_unverified', message: 'x' })) }
+			routes: {
+				'POST /api/reminders/test': new ApiError(
+					409,
+					JSON.stringify({ error: 'email_unverified', message: 'x' })
+				)
+			}
 		});
 		await fireEvent.click(await screen.findByRole('button', { name: 'Send test' }));
 		expect(await screen.findByText('Confirm your email address first (Account settings).')).toBeTruthy();
@@ -188,7 +203,12 @@ describe('NotificationSettings', () => {
 		setup({
 			settings: { ...defaultReminderSettings(), channels: { email: true, push: false, device: false } },
 			available: { email: true },
-			routes: { 'POST /api/reminders/test': () => { if (answer instanceof Error) throw answer; return answer; } }
+			routes: {
+				'POST /api/reminders/test': () => {
+					if (answer instanceof Error) throw answer;
+					return answer;
+				}
+			}
 		});
 		const button = await screen.findByRole('button', { name: 'Send test' });
 		await fireEvent.click(button);
@@ -206,7 +226,10 @@ describe('NotificationSettings', () => {
 				available: { push: true },
 				routes: {
 					'GET /api/push/subscriptions': { subscriptions: [] },
-					'GET /api/push/vapid-key': { publicKey: 'BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+					'GET /api/push/vapid-key': {
+						publicKey:
+							'BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+					},
 					'POST /api/push/subscriptions': { id: 4 }
 				}
 			});
@@ -220,7 +243,11 @@ describe('NotificationSettings', () => {
 		it('a denied permission is explained and nothing is saved', async () => {
 			const p = pushEnv();
 			p.requestPermission.mockResolvedValue('denied');
-			const { save } = setup({ env: p.env, available: { push: true }, routes: { 'GET /api/push/subscriptions': { subscriptions: [] } } });
+			const { save } = setup({
+				env: p.env,
+				available: { push: true },
+				routes: { 'GET /api/push/subscriptions': { subscriptions: [] } }
+			});
 			await fireEvent.click(await screen.findByRole('switch', { name: 'Web push' }));
 			expect(await screen.findByText(/Notifications are blocked for this site/)).toBeTruthy();
 			expect(save).not.toHaveBeenCalled();
@@ -249,7 +276,12 @@ describe('NotificationSettings', () => {
 				available: { push: true },
 				settings: { ...defaultReminderSettings(), channels: { email: false, push: true, device: false } },
 				routes: {
-					'GET /api/push/subscriptions': { subscriptions: [{ id: 1, label: 'Phone', createdAt: 'x', lastSuccessAt: null }, { id: 2, label: 'Laptop', createdAt: 'x', lastSuccessAt: null }] },
+					'GET /api/push/subscriptions': {
+						subscriptions: [
+							{ id: 1, label: 'Phone', createdAt: 'x', lastSuccessAt: null },
+							{ id: 2, label: 'Laptop', createdAt: 'x', lastSuccessAt: null }
+						]
+					},
 					'DELETE /api/push/subscriptions/1': undefined
 				}
 			});
@@ -305,7 +337,17 @@ describe('NotificationSettings', () => {
 	});
 
 	it('says so when the settings cannot be loaded', async () => {
-		render(NotificationSettings, { context: ctx.context, props: { load: async () => { throw new Error('x'); }, loadPlan: async () => plan(), env: pushEnv().env, shell: false } });
+		render(NotificationSettings, {
+			context: ctx.context,
+			props: {
+				load: async () => {
+					throw new Error('x');
+				},
+				loadPlan: async () => plan(),
+				env: pushEnv().env,
+				shell: false
+			}
+		});
 		expect((await screen.findByRole('alert')).textContent).toBe('Could not load your reminder settings.');
 	});
 });

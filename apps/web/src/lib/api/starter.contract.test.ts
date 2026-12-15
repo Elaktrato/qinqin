@@ -4,7 +4,15 @@ import { answerWith, keys, members, requestOf, type Wire } from '#lib/testing/co
 import { starterSet, starterSets, type StarterSetBody, type StarterSetEntry, type StarterSetInfo } from './starter';
 
 // docs/contracts/starter/api.json (compared with a live server by contract_dictionary_test.go).
-const INFO = { id: true, language: true, name: true, license: true, attribution: true, wordCount: true, humanReviewed: true } as const;
+const INFO = {
+	id: true,
+	language: true,
+	name: true,
+	license: true,
+	attribution: true,
+	wordCount: true,
+	humanReviewed: true
+} as const;
 
 describe('starter api.json', () => {
 	afterEach(() => {
@@ -24,12 +32,31 @@ describe('starter api.json', () => {
 		for (const s of fx.sets.answer) expect(keys(s)).toEqual(members<StarterSetInfo>(INFO));
 		// The set answer carries the list element's members but wordCount (README.md), plus entries.
 		expect(keys(fx.set.answer)).toEqual(
-			members<StarterSetBody>({ id: true, language: true, name: true, license: true, attribution: true, humanReviewed: true, entries: true })
+			members<StarterSetBody>({
+				id: true,
+				language: true,
+				name: true,
+				license: true,
+				attribution: true,
+				humanReviewed: true,
+				entries: true
+			})
 		);
 		for (const e of fx.set.answer.entries) {
 			expect(keys(e)).toEqual(
 				members<StarterSetEntry>(
-					{ id: true, language: true, kind: true, written: true, readings: true, attrs: true, radicalId: true, reading: true, gloss: true, pictureConcept: true },
+					{
+						id: true,
+						language: true,
+						kind: true,
+						written: true,
+						readings: true,
+						attrs: true,
+						radicalId: true,
+						reading: true,
+						gloss: true,
+						pictureConcept: true
+					},
 					['updatedAt', 'deletedAt']
 				)
 			);

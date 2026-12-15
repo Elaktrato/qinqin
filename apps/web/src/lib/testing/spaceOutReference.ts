@@ -22,9 +22,7 @@ export function spaceOutReference<T extends { entryId: number }>(
 	const leads = options.leads;
 	// A word's other items wait until none of its lead items is left.
 	const eligible = (item: T): boolean =>
-		leads === undefined ||
-		leads(item) ||
-		!rest.some((other) => other.entryId === item.entryId && leads(other));
+		leads === undefined || leads(item) || !rest.some((other) => other.entryId === item.entryId && leads(other));
 	while (rest.length > 0) {
 		const remaining = rest.length;
 		const left = (entryId: number) => rest.filter((item) => item.entryId === entryId).length;

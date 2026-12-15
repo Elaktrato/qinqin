@@ -148,8 +148,7 @@ type annotationWire struct {
 func (w translationReviewWire) reply(model string, usage Usage, calls []CallUsage) TranslationReviewReply {
 	out := TranslationReviewReply{Summary: w.Summary, Translations: w.Translations, Model: model, Usage: usage, Calls: calls}
 	for _, a := range w.Annotations {
-		out.Annotations = append(out.Annotations, RawAnnotation{Quote: a.Quote, ContextBefore: a.ContextBefore, Correction: a.Correction,
-			Explanation: a.Explanation, Category: a.Category, Kind: a.Kind})
+		out.Annotations = append(out.Annotations, RawAnnotation(a))
 	}
 	return out
 }

@@ -51,7 +51,7 @@ Tick Day and Night for each. "CI" = covered by the crawl for the invariants abov
 | Stats, characters | `/stats/characters` | [ ] | [ ] | yes | the map, filters |
 | Stats, week | `/stats/week` | [ ] | [ ] | yes | the week chart |
 | Settings, Workspaces | `/settings?tab=workspaces` | [ ] | [ ] | yes | add and delete workspace dialogs |
-| Settings, Layout | `?tab=layout` | [ ] | [ ] | yes | bottom bar vs side menu, drag to reorder with a finger (not tested by CI) |
+| Home, edit mode | `/?edit`, `/?edit=bar` (was Settings → Layout) | [ ] | [ ] | partly | Edit home page and Done; long press a card and drag it with a finger, the page does not scroll meanwhile (not tested by CI); Add widget sheet; Undo strip above the bar; bottom bar vs side menu |
 | Settings, Appearance | `?tab=appearance` | [ ] | [ ] | yes | switching the mode repaints at once, system bars follow |
 | Settings, Study | `?tab=study` | [ ] | [ ] | yes | all controls reachable |
 | Settings, Features | `?tab=features` | [ ] | [ ] | yes | switches |

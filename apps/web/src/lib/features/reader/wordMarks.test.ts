@@ -55,9 +55,13 @@ describe('reader word marks', () => {
 
 describe('the looked-up word and highlights', () => {
 	it('the looked-up word uses --selected-wash, and Highlight/HighlightText in forced colours', () => {
-		expect(chapterCss).toMatch(/::highlight\(reader-lookup\)\)\s*\{[^}]*background-color:\s*var\(--selected-wash\)/);
+		expect(chapterCss).toMatch(
+			/::highlight\(reader-lookup\)\)\s*\{[^}]*background-color:\s*var\(--selected-wash\)/
+		);
 		const block = forced(chapterCss);
-		expect(block).toMatch(/::highlight\(reader-lookup\)\)\s*\{[^}]*background-color:\s*Highlight;[^}]*color:\s*HighlightText/);
+		expect(block).toMatch(
+			/::highlight\(reader-lookup\)\)\s*\{[^}]*background-color:\s*Highlight;[^}]*color:\s*HighlightText/
+		);
 	});
 
 	it('yellow highlights use --highlight-wash, and Mark/MarkText in forced colours', () => {

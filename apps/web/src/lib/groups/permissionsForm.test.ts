@@ -56,7 +56,7 @@ describe('PermissionsForm', () => {
 		expect(calls).toBe(1);
 		expect(form.data).toBe('first');
 	});
-	it('after a group change, the old group\'s late load, save and refusal are all dropped', async () => {
+	it("after a group change, the old group's late load, save and refusal are all dropped", async () => {
 		const form = new PermissionsForm<string, boolean>();
 		const oldLoad = deferred<string>();
 		const oldSave = deferred<string>();

@@ -20,7 +20,9 @@ import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 export const EVENT_WRITE_TIMEOUT_MS = 20_000;
 
 function timeoutSignal(ms: number): AbortSignal | undefined {
-	return typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined;
+	return typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+		? AbortSignal.timeout(ms)
+		: undefined;
 }
 
 export type EventType = 'session' | 'view' | 'lookup' | 'review' | 'read' | 'journal' | 'script' | 'grammar' | 'course';
@@ -94,7 +96,10 @@ export interface EventLogDeps {
 }
 
 /** savedLog: the whole saved log of a workspace, or undefined when a page of it is not saved. */
-export async function savedLog(saved: Pick<SavedCopies, 'get'>, workspaceId: number): Promise<StudyEvent[] | undefined> {
+export async function savedLog(
+	saved: Pick<SavedCopies, 'get'>,
+	workspaceId: number
+): Promise<StudyEvent[] | undefined> {
 	try {
 		const log = await readEventLog((path) => saved.get(path), { since: EPOCH, workspace: workspaceId });
 		return log.complete ? log.events : undefined;
@@ -135,7 +140,8 @@ export class EventLog {
 			{
 				// A held log answers at once after its TTL or a post, and reloads behind (#290).
 				revalidate: {
-					changed: (held, fresh) => held.length !== fresh.length || held.some((event, i) => event.id !== fresh[i]?.id),
+					changed: (held, fresh) =>
+						held.length !== fresh.length || held.some((event, i) => event.id !== fresh[i]?.id),
 					refreshed: (workspaceId) => {
 						if (!this.#disposed) this.#tell(workspaceId);
 					},
@@ -149,7 +155,9 @@ export class EventLog {
 				...(saved
 					? {
 							saved: async (workspaceId: number) =>
-								deps.savedFirst === undefined || deps.savedFirst() ? savedLog(saved, workspaceId) : undefined
+								deps.savedFirst === undefined || deps.savedFirst()
+									? savedLog(saved, workspaceId)
+									: undefined
 						}
 					: {})
 			}
@@ -167,7 +175,11 @@ export class EventLog {
 		try {
 			// A request that never answers would pin a review that is only in memory
 			// (or in flight in the outbox) for good: give up and let the retry take it.
-			await this.#deps.api('/api/events/batch', { method: 'POST', body: { events }, signal: timeoutSignal(EVENT_WRITE_TIMEOUT_MS) });
+			await this.#deps.api('/api/events/batch', {
+				method: 'POST',
+				body: { events },
+				signal: timeoutSignal(EVENT_WRITE_TIMEOUT_MS)
+			});
 		} finally {
 			// A failed POST may still have landed: drop what may be stale either way.
 			this.#changed(events);
@@ -231,7 +243,11 @@ export class EventLog {
 	 * (or a reload) cannot double-count the day; with storage unavailable the
 	 * session is recorded every time, which is the safe direction.
 	 */
-	recordSessionOnce(workspaceId: number, day: StudyDay = this.#deps.studyDay(), now: number = this.#deps.now()): void {
+	recordSessionOnce(
+		workspaceId: number,
+		day: StudyDay = this.#deps.studyDay(),
+		now: number = this.#deps.now()
+	): void {
 		if (this.#disposed) return;
 		const key = sessionKey(workspaceId, day.today(now));
 		try {

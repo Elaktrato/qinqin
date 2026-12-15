@@ -33,11 +33,7 @@ function words(value: string): string {
  * `/` and `_` match as spaces). Without `Intl.supportedValuesOf` only the
  * current zone is offered.
  */
-export function zoneOptions(
-	supported: readonly string[] | undefined,
-	current: string,
-	query: string
-): string[] {
+export function zoneOptions(supported: readonly string[] | undefined, current: string, query: string): string[] {
 	if (!supported) return [current];
 	const q = words(query.trim());
 	const all = supported.includes('UTC') ? supported : [...supported, 'UTC'];

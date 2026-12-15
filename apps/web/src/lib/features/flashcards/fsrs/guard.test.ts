@@ -23,9 +23,7 @@ describe('shouldRestorePointer', () => {
 
 describe('activeProblem', () => {
 	it('says so when the pointer names a set that cannot be read', () => {
-		expect(activeProblem({ sets: [], active: null, w: DEFAULT_W, pointer: 'GONE' })).toMatch(
-			/could not be read/
-		);
+		expect(activeProblem({ sets: [], active: null, w: DEFAULT_W, pointer: 'GONE' })).toMatch(/could not be read/);
 	});
 
 	it('is silent for defaults and for a readable set', () => {

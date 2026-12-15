@@ -2,7 +2,9 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/api/tokens.ts', () => ({ createToken: vi.fn() }));
+vi.mock('#lib/api/mfa.ts', () => ({ confirmCodeSend: vi.fn() }));
 
+import { confirmCodeSend } from '#lib/api/mfa.ts';
 import { createToken } from '#lib/api/tokens.ts';
 import { ApiError } from '#lib/api/client.ts';
 import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
@@ -11,10 +13,10 @@ import CreateTokenDialog from './CreateTokenDialog.svelte';
 
 const created = { token: 'qq_secret', accessToken: { id: 3 } };
 
-function setup(needsCode = false) {
+function setup(needsCode = false, emailCode = false) {
 	const oncreated = vi.fn();
 	const onclose = vi.fn();
-	render(CreateTokenDialog, { workspaces: [{ id: 1, name: 'Work' }], needsCode, oncreated, onclose });
+	render(CreateTokenDialog, { workspaces: [{ id: 1, name: 'Work' }], needsCode, emailCode, oncreated, onclose });
 	const dialog = screen.getByRole('dialog', { name: 'New access token' });
 	const name = screen.getByLabelText('Name') as HTMLInputElement;
 	const password = screen.getByLabelText('Your password') as HTMLInputElement;
@@ -84,7 +86,9 @@ describe('CreateTokenDialog', () => {
 			currentPassword: 'pw'
 		});
 		expect(f.oncreated).toHaveBeenCalledWith(created.accessToken);
-		expect((screen.getByLabelText('Your new access token', { selector: 'input' }) as HTMLInputElement).value).toBe('qq_secret');
+		expect((screen.getByLabelText('Your new access token', { selector: 'input' }) as HTMLInputElement).value).toBe(
+			'qq_secret'
+		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
 		expect(f.onclose).toHaveBeenCalledTimes(1);
 	});
@@ -108,7 +112,9 @@ describe('CreateTokenDialog', () => {
 	});
 
 	it('a refusal shows a fixed sentence and puts focus back in the password field', async () => {
-		vi.mocked(createToken).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'server words' })));
+		vi.mocked(createToken).mockRejectedValue(
+			new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'server words' }))
+		);
 		const f = setup();
 		await fireEvent.input(f.name, { target: { value: 'ci' } });
 		await fireEvent.input(f.password, { target: { value: 'pw' } });
@@ -139,8 +145,26 @@ describe('CreateTokenDialog', () => {
 		expect(createToken).toHaveBeenCalledWith(expect.objectContaining({ currentPassword: 'pw', code: '123456' }));
 	});
 
+	it('an account that signs in with an emailed code mails one for the token and sends it (#424)', async () => {
+		vi.mocked(confirmCodeSend).mockResolvedValue({ confirm: true, resendAfter: 60 });
+		vi.mocked(createToken).mockResolvedValue(created as never);
+		const f = setup(false, true);
+		await fireEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+		expect(confirmCodeSend).toHaveBeenCalledOnce();
+		await screen.findByText('Sent. Check your email: the code works once, for 10 minutes.');
+		const code = screen.getByLabelText('Code from the email we send you') as HTMLInputElement;
+		await fireEvent.input(f.name, { target: { value: 'ci' } });
+		await fireEvent.input(f.password, { target: { value: 'pw' } });
+		await fireEvent.input(code, { target: { value: '654321' } });
+		await fireEvent.click(f.submit);
+		await screen.findByRole('dialog', { name: 'Your new access token' });
+		expect(createToken).toHaveBeenCalledWith(expect.objectContaining({ currentPassword: 'pw', code: '654321' }));
+	});
+
 	it('a wrong code clears the code field and puts focus there', async () => {
-		vi.mocked(createToken).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'code_invalid', message: 'x' })));
+		vi.mocked(createToken).mockRejectedValue(
+			new ApiError(403, JSON.stringify({ error: 'code_invalid', message: 'x' }))
+		);
 		const f = setup(true);
 		const code = screen.getByLabelText('Code from your authenticator app (or a recovery code)') as HTMLInputElement;
 		await fireEvent.input(f.name, { target: { value: 'ci' } });

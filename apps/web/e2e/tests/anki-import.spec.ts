@@ -14,7 +14,9 @@ test('import a text export from Anki into a deck, then again without duplicates'
 
 	const file = { name: 'my words.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) };
 	await page.getByLabel(msg('flashcards.anki.file')).setInputFiles(file);
-	await expect(page.getByRole('heading', { name: msg('flashcards.anki.found', { matched: 2, notes: 3 }) })).toBeVisible();
+	await expect(
+		page.getByRole('heading', { name: msg('flashcards.anki.found', { matched: 2, notes: 3 }) })
+	).toBeVisible();
 	await expect(page.getByText(msg('flashcards.anki.sample', { word: '学校' }))).toBeVisible();
 	await page.getByText(msg('flashcards.anki.notFound', { count: 1 })).click();
 	await expect(page.getByText('龘')).toBeVisible();

@@ -26,9 +26,8 @@ const (
 	MaxBytes  = 5 << 20    // an upload, counted while it is read
 	MaxSide   = 8192       // px, either side, from the header
 	MaxPixels = 25_000_000 // from the header, before any pixel is decoded
-	// MaxDecodedBytes caps the decoded picture: 25 MP at 4 bytes a pixel,
-	// so a 16-bit picture (8 bytes a pixel) may have half as many pixels.
-	MaxDecodedBytes = 100 << 20
+	// MaxDecodedBytes caps the decoded picture (imaging.MaxDecodedBytes).
+	MaxDecodedBytes = imaging.MaxDecodedBytes
 	quality         = 85
 )
 
@@ -105,25 +104,6 @@ func webpAnimated(b []byte) bool {
 	return false
 }
 
-// bytesPerPixel is what the standard decoders allocate per pixel for a
-// colour model (YCbCr counted as 4:4:4, the largest).
-func bytesPerPixel(m color.Model) int64 {
-	switch m {
-	case color.RGBA64Model, color.NRGBA64Model:
-		return 8
-	case color.Gray16Model:
-		return 2
-	case color.GrayModel, color.AlphaModel:
-		return 1
-	case color.YCbCrModel:
-		return 3
-	}
-	if _, ok := m.(color.Palette); ok {
-		return 1
-	}
-	return 4
-}
-
 // Normalize turns an upload into the two stored files: the type sniffed
 // from the content (JPEG, PNG, WebP; anything else, SVG and GIF included, is
 // ErrUnsupported), animation refused (ErrAnimated), the size checked from
@@ -150,7 +130,7 @@ func Normalize(ctx context.Context, data []byte) (Images, error) {
 		return Images{}, ErrUnsupported
 	}
 	px := int64(cfg.Width) * int64(cfg.Height)
-	if cfg.Width > MaxSide || cfg.Height > MaxSide || px > MaxPixels || px*bytesPerPixel(cfg.ColorModel) > MaxDecodedBytes {
+	if cfg.Width > MaxSide || cfg.Height > MaxSide || px > MaxPixels || px*imaging.BytesPerPixel(cfg.ColorModel) > MaxDecodedBytes {
 		return Images{}, ErrTooLarge
 	}
 	release, err := imaging.AcquireDecode(ctx)
@@ -175,7 +155,7 @@ func Normalize(ctx context.Context, data []byte) (Images, error) {
 	// Halve the square (a 2×2 average each time) while it is at least twice
 	// the large size, so CatmullRom, whose buffer is the target's width times
 	// the source's height, works on at most about 512 px.
-	var from image.Image = src
+	from := src
 	fromRect := square
 	for fromRect.Dx() >= 2*LargeSize {
 		half := image.NewRGBA(image.Rect(0, 0, fromRect.Dx()/2, fromRect.Dy()/2))

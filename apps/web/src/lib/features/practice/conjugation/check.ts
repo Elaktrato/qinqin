@@ -26,7 +26,9 @@ export function normaliseAnswer(text: string): string {
 export function checkTyped(input: string, answers: readonly ConjugationAnswer[]): Verdict {
 	const typed = normaliseAnswer(input);
 	if (typed === '') return 'wrong';
-	const index = answers.findIndex((a) => normaliseAnswer(a.written) === typed || normaliseAnswer(a.reading) === typed);
+	const index = answers.findIndex(
+		(a) => normaliseAnswer(a.written) === typed || normaliseAnswer(a.reading) === typed
+	);
 	return index < 0 ? 'wrong' : index === 0 ? 'canonical' : 'accepted';
 }
 
@@ -70,7 +72,11 @@ export function produceChoices(word: ConjugationWord, form: string, rng: Rng): s
 }
 
 /** recogniseChoices: up to four form ids (the asked form among them) and every form id that is right. */
-export function recogniseChoices(word: ConjugationWord, form: string, rng: Rng): { options: string[]; right: string[] } {
+export function recogniseChoices(
+	word: ConjugationWord,
+	form: string,
+	rng: Rng
+): { options: string[]; right: string[] } {
 	const shown = keys([shownAnswer(word.forms[form] ?? [])]);
 	const right = Object.keys(word.forms).filter((id) => [...keys(word.forms[id])].some((k) => shown.has(k)));
 	const wrong = shuffled(

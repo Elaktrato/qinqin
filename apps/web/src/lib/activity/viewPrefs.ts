@@ -33,9 +33,7 @@ export function parseActivityView(value: unknown): StoredActivityView {
 /** loadActivityView reads the user's view; any failure reads as the default. */
 export async function loadActivityView(): Promise<StoredActivityView> {
 	try {
-		return parseActivityView(
-			await keyedData(null).find(ACTIVITY_VIEW_KEY)
-		);
+		return parseActivityView(await keyedData(null).find(ACTIVITY_VIEW_KEY));
 	} catch {
 		return { ...DEFAULT_ACTIVITY_VIEW, hidden: [] };
 	}

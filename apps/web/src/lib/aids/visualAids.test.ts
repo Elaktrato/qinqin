@@ -3,7 +3,15 @@ import { AID_DEFAULTS, AID_KEYS, VISUAL_AIDS_KEY, readVisualAids, visualAidPatch
 
 describe('visual aids setting (#212)', () => {
 	it('has the pinned defaults: every aid on (#212, #276, #281)', () => {
-		expect([...AID_KEYS]).toEqual(['pictures', 'toneColors', 'toneContour', 'anatomy', 'grammarDiagrams', 'wordMaps', 'pitchAccent']);
+		expect([...AID_KEYS]).toEqual([
+			'pictures',
+			'toneColors',
+			'toneContour',
+			'anatomy',
+			'grammarDiagrams',
+			'wordMaps',
+			'pitchAccent'
+		]);
 		expect(AID_DEFAULTS).toEqual({
 			pictures: true,
 			toneColors: true,
@@ -23,19 +31,24 @@ describe('visual aids setting (#212)', () => {
 	});
 
 	it('reads each switch alone; a non-boolean is the default; unknown members are ignored', () => {
-		expect(readVisualAids({ visualAids: { toneColors: false, pictures: 'no', anatomy: 0, extra: false } })).toEqual({
-			pictures: true,
-			toneColors: false,
-			toneContour: false,
-			anatomy: true,
-			grammarDiagrams: true,
-			wordMaps: true,
-			pitchAccent: true
-		});
+		expect(readVisualAids({ visualAids: { toneColors: false, pictures: 'no', anatomy: 0, extra: false } })).toEqual(
+			{
+				pictures: true,
+				toneColors: false,
+				toneContour: false,
+				anatomy: true,
+				grammarDiagrams: true,
+				wordMaps: true,
+				pitchAccent: true
+			}
+		);
 	});
 
 	it('keeps the contour on when it is stored on beside tone colours off', () => {
-		expect(readVisualAids({ visualAids: { toneColors: false, toneContour: true } })).toMatchObject({ toneColors: false, toneContour: true });
+		expect(readVisualAids({ visualAids: { toneColors: false, toneContour: true } })).toMatchObject({
+			toneColors: false,
+			toneContour: true
+		});
 	});
 
 	it('writes one switch as a merge patch', () => {

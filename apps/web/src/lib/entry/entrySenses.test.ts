@@ -40,7 +40,12 @@ describe('entrySenses', () => {
 
 	it('falls back to one sense per flat gloss for an answer without groups', () => {
 		const senses = entrySenses({ senses: flat(ji) });
-		expect(senses.map((s) => s.glosses)).toEqual([['fowl'], ['chicken'], ['(slang) prostitute'], ['variant of 雞|鸡[ji1]']]);
+		expect(senses.map((s) => s.glosses)).toEqual([
+			['fowl'],
+			['chicken'],
+			['(slang) prostitute'],
+			['variant of 雞|鸡[ji1]']
+		]);
 		expect(senses[0]).toMatchObject({ dictionaryName: 'Dict 1', license: 'CC-BY-SA-4.0', tags: [], pos: [] });
 	});
 });
@@ -69,7 +74,7 @@ describe('shownGlosses', () => {
 });
 
 describe('dictionaryGroups', () => {
-	it('groups units by dictionary, in the order of each dictionary\'s first sense (#503)', () => {
+	it("groups units by dictionary, in the order of each dictionary's first sense (#503)", () => {
 		const senses = [group(1, ['(slang) prostitute']), group(2, ['hen']), group(1, ['fowl'])];
 		const groups = dictionaryGroups(unitsOf(senses));
 		expect(groups.map((g) => [g.dictionaryId, g.units.map((u) => u.glosses[0])])).toEqual([

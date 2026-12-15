@@ -10,8 +10,8 @@ describe('notes for your words', () => {
 	});
 	it('leaves out what is broken', () => {
 		expect(decodeWordNotes(null)).toEqual([]);
-		expect(decodeWordNotes({ notes: [{ id: 'x' }, null, { ...api.forWords.answer.notes[0], headword: 3 }] })).toEqual([
-			{ ...api.forWords.answer.notes[0], headword: '' }
-		]);
+		expect(
+			decodeWordNotes({ notes: [{ id: 'x' }, null, { ...api.forWords.answer.notes[0], headword: 3 }] })
+		).toEqual([{ ...api.forWords.answer.notes[0], headword: '' }]);
 	});
 });

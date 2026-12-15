@@ -36,7 +36,7 @@ describe('compareContours (stage 1)', () => {
 		expect(c.distance!).toBeGreaterThan(2);
 	});
 
-	it('puts the learner on the model\'s time line, one point per model point', () => {
+	it("puts the learner on the model's time line, one point per model point", () => {
 		const model = take(riseFall(220, 0.5), 0.5);
 		const c = compareContours(model, take(riseFall(200, 0.6), 0.6, 0.4));
 		expect(c.model.length).toBe(model.points.length);

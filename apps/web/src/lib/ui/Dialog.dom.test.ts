@@ -25,7 +25,9 @@ describe('Dialog', () => {
 
 	it('focuses the first focusable element, or the one named by initialFocus', async () => {
 		await open();
-		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Type the name' })));
+		await waitFor(() =>
+			expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Type the name' }))
+		);
 	});
 
 	it('initialFocus picks the element', async () => {

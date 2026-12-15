@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { Warnings } from './warnings.svelte';
 import type { Api } from '#lib/context/deps.ts';
 
-const warning = { id: 1, source: 'server' as const, group: null, reason: 'spam', message: '', createdAt: '2026-12-02T10:00:00Z' };
+const warning = {
+	id: 1,
+	source: 'server' as const,
+	group: null,
+	reason: 'spam',
+	message: '',
+	createdAt: '2026-12-02T10:00:00Z'
+};
 
 function fake(fail = false): { api: Api; calls: string[] } {
 	const calls: string[] = [];
@@ -25,7 +32,11 @@ describe('Warnings', () => {
 		expect(w.list).toHaveLength(1);
 		await w.seen(1);
 		expect(w.list).toHaveLength(0);
-		expect(calls).toEqual(['GET /api/safety/warnings', 'GET /api/safety/warnings', 'POST /api/safety/warnings/1/seen']);
+		expect(calls).toEqual([
+			'GET /api/safety/warnings',
+			'GET /api/safety/warnings',
+			'POST /api/safety/warnings/1/seen'
+		]);
 	});
 	it('a failed seen brings the warning back', async () => {
 		const { api } = fake(true);

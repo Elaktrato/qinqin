@@ -24,6 +24,10 @@ const (
 	// MaxSourceOffset caps a source's end offset, in code points of the
 	// paragraph's plain text (the highlights' cap).
 	MaxSourceOffset = 100000
+	// MaxSourceTime caps a video line's time (#470): the longest video,
+	// library.MaxVideoMs (library imports this package, so the value is
+	// repeated; source_contract_test.go holds the two equal).
+	MaxSourceTime = 100*60*60*1000 - 1
 )
 
 // ErrBadSource reports a source that is not a place in one of the caller's
@@ -39,6 +43,9 @@ type SourceRequest struct {
 	Paragraph int   `json:"paragraph"`
 	Start     int   `json:"start"`
 	End       int   `json:"end"`
+	// Time is the line's time on the video of a video text (#470), in
+	// milliseconds; nil elsewhere.
+	Time *int64 `json:"time,omitempty"`
 }
 
 // SourceBook is what CheckSource needs of the named book; nil when it is not
@@ -47,19 +54,22 @@ type SourceBook struct {
 	Language     string
 	ChapterCount int
 	Title        string
+	// Video: the book is a video text (#470), whose lines may carry a time.
+	Video bool
 }
 
 // CheckSource is the request rule (contract `check`): one of the caller's
 // books, of the entry's language, a chapter it has, a paragraph within
-// MaxSourceParagraph and 0 <= Start < End <= MaxSourceOffset. Anything else
-// is ErrBadSource.
+// MaxSourceParagraph and 0 <= Start < End <= MaxSourceOffset; a time only
+// in a video text, 0 <= Time <= MaxSourceTime. Anything else is ErrBadSource.
 func CheckSource(src SourceRequest, book *SourceBook, entryLanguage string) error {
 	switch {
 	case book == nil,
 		!strings.EqualFold(book.Language, entryLanguage),
 		src.Chapter < 0 || src.Chapter >= book.ChapterCount,
 		src.Paragraph < 0 || src.Paragraph > MaxSourceParagraph,
-		src.Start < 0 || src.Start >= src.End || src.End > MaxSourceOffset:
+		src.Start < 0 || src.Start >= src.End || src.End > MaxSourceOffset,
+		src.Time != nil && (!book.Video || *src.Time < 0 || *src.Time > MaxSourceTime):
 		return ErrBadSource
 	}
 	return nil
@@ -68,21 +78,29 @@ func CheckSource(src SourceRequest, book *SourceBook, entryLanguage string) erro
 // BookSource is the stored source of a checked request, with the book's title.
 func BookSource(src SourceRequest, title string) model.SentenceSource {
 	id := src.BookID
-	return model.SentenceSource{Kind: SourceKindBook, BookID: &id, Title: title,
+	out := model.SentenceSource{Kind: SourceKindBook, BookID: &id, Title: title,
 		Chapter: src.Chapter, Paragraph: src.Paragraph, Start: src.Start, End: src.End}
+	if src.Time != nil {
+		t := *src.Time
+		out.Time = &t
+	}
+	return out
 }
 
-// sourceColumns are the column values of a source (none: the zero values and
-// a NULL book).
-func sourceColumns(src *model.SentenceSource) (model.SentenceSource, any) {
+// sourceColumns are the column values of a source (none: the zero values, a
+// NULL book and a NULL time).
+func sourceColumns(src *model.SentenceSource) (model.SentenceSource, any, any) {
 	if src == nil {
-		return model.SentenceSource{}, nil
+		return model.SentenceSource{}, nil, nil
 	}
-	var book any
+	var book, tm any
 	if src.BookID != nil {
 		book = *src.BookID
 	}
-	return *src, book
+	if src.Time != nil {
+		tm = *src.Time
+	}
+	return *src, book, tm
 }
 
 // ownBook is the stored source_book_id of a source: the book (first
@@ -99,12 +117,12 @@ const ownBook = `(SELECT id FROM library_books WHERE id = ? AND user_id = ?)`
 // It reports whether the row changed; a change moves updated_at, so the pull
 // ships it.
 func AdoptSource(ctx context.Context, sqlDB *sql.DB, userID, sentenceID int64, src model.SentenceSource) (bool, error) {
-	cols, book := sourceColumns(&src)
+	cols, book, tm := sourceColumns(&src)
 	res, err := sqlDB.ExecContext(ctx, `
 		UPDATE sentences SET source_kind = ?, source_book_id = `+ownBook+`, source_title = ?, source_chapter = ?,
-			source_paragraph = ?, source_start = ?, source_end = ?, updated_at = ?
+			source_paragraph = ?, source_start = ?, source_end = ?, source_time_ms = ?, updated_at = ?
 		WHERE id = ? AND user_id = ? AND deleted_at IS NULL AND source_kind = ''`,
-		cols.Kind, book, userID, cols.Title, cols.Chapter, cols.Paragraph, cols.Start, cols.End, pack.Now(), sentenceID, userID)
+		cols.Kind, book, userID, cols.Title, cols.Chapter, cols.Paragraph, cols.Start, cols.End, tm, pack.Now(), sentenceID, userID)
 	if err != nil {
 		return false, fmt.Errorf("adopt source of sentence %d: %w", sentenceID, err)
 	}

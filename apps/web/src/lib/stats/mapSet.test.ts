@@ -31,7 +31,9 @@ const glyphs = (rows: CharRow[] | null) => rows?.map((r) => r.c) ?? null;
 
 describe('mapSet', () => {
 	it('a pack grading: the study set of levels, outside characters only when included', () => {
-		const settings = readMasteryMap({ masteryMap: { grading: 'pack:hsk-chars', levels: { 'hsk-chars': [0, 1, 2] } } });
+		const settings = readMasteryMap({
+			masteryMap: { grading: 'pack:hsk-chars', levels: { 'hsk-chars': [0, 1, 2] } }
+		});
 		const set = mapSet({ language: 'zh', chars: CHARS, schemes: [HSK], settings, members: MEMBERS });
 		expect(set.grading).toBe('pack:hsk-chars');
 		expect(set.scheme?.id).toBe(7);
@@ -39,12 +41,24 @@ describe('mapSet', () => {
 		expect(glyphs(set.chars)).toEqual(['一', '二', '三', '四']);
 		expect(set.label).toBe('HSK 1–3');
 
-		const outside = mapSet({ language: 'zh', chars: CHARS, schemes: [HSK], settings: { ...settings, includeOutside: true }, members: MEMBERS });
+		const outside = mapSet({
+			language: 'zh',
+			chars: CHARS,
+			schemes: [HSK],
+			settings: { ...settings, includeOutside: true },
+			members: MEMBERS
+		});
 		expect(glyphs(outside.chars)).toEqual(['一', '二', '三', '四', '五']);
 	});
 
 	it('a pack grading whose members are still loading has no characters yet', () => {
-		const set = mapSet({ language: 'zh', chars: CHARS, schemes: [HSK], settings: readMasteryMap({}), members: null });
+		const set = mapSet({
+			language: 'zh',
+			chars: CHARS,
+			schemes: [HSK],
+			settings: readMasteryMap({}),
+			members: null
+		});
 		expect(set.grading).toBe('pack:hsk-chars');
 		expect(set.chars).toBeNull();
 		expect(set.levels).toBeNull();

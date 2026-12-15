@@ -39,9 +39,9 @@
 				<span>{active(label(set), set.id === activeId)}</span>
 				{#if set.id !== activeId}
 					<Button disabled={busy} onclick={() => onUse(set.id)}>{t('flashcards.sched.use')}</Button>
-					<Button tone="danger" disabled={busy} onclick={() => onDelete(set.id)}
-						>{t('flashcards.sched.delete')}</Button
-					>
+					<Button tone="danger" disabled={busy} onclick={() => onDelete(set.id)}>
+						{t('flashcards.sched.delete')}
+					</Button>
 				{/if}
 			</li>
 		{/each}

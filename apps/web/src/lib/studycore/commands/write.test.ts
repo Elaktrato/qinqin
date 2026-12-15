@@ -23,7 +23,13 @@ const AHEAD = 60_000;
 let server: StudyServer;
 
 function deckAt(name: string, at: string) {
-	return { ...deckRow({ id: 'd1', name, createdAt: '2026-01-01T00:00:00Z' }), workspaceId: WS, version: 1, updatedAt: at, deletedAt: null };
+	return {
+		...deckRow({ id: 'd1', name, createdAt: '2026-01-01T00:00:00Z' }),
+		workspaceId: WS,
+		version: 1,
+		updatedAt: at,
+		deletedAt: null
+	};
 }
 
 beforeEach(() => {
@@ -71,7 +77,13 @@ describe('a write the server skips', () => {
 
 	it('keyed batch rows re-plan the same way', async () => {
 		await getStudyData(ctx.session.study, WS);
-		server.putData({ key: 'known:5', workspaceId: WS, data: { version: 1, entryId: 5, createdAt: '2026-01-01T00:00:00Z' }, updatedAt: new Date(Date.now() + AHEAD - 1_000).toISOString(), deletedAt: null });
+		server.putData({
+			key: 'known:5',
+			workspaceId: WS,
+			data: { version: 1, entryId: 5, createdAt: '2026-01-01T00:00:00Z' },
+			updatedAt: new Date(Date.now() + AHEAD - 1_000).toISOString(),
+			deletedAt: null
+		});
 		server.resetCounts();
 		await setKnownMarks(ctx.session.study, WS, [5], false);
 		expect(server.counts).toMatchObject({ pushes: 2, pullPages: 1 });
@@ -81,7 +93,13 @@ describe('a write the server skips', () => {
 
 describe('held keyed writes (review fixes)', () => {
 	it("a deleted keyed row is held stamped just after what the server held, not by this device's clock", async () => {
-		server.putData({ key: 'known:5', workspaceId: WS, data: { version: 1, entryId: 5, createdAt: '2026-01-01T00:00:00Z' }, updatedAt: '2026-01-02T00:00:00Z', deletedAt: null });
+		server.putData({
+			key: 'known:5',
+			workspaceId: WS,
+			data: { version: 1, entryId: 5, createdAt: '2026-01-01T00:00:00Z' },
+			updatedAt: '2026-01-02T00:00:00Z',
+			deletedAt: null
+		});
 		await getStudyData(ctx.session.study, WS);
 		await setKnownMark(ctx.session.study, WS, 5, false);
 		expect(ctx.session.study.cache.peek(WS)?.snapshot.knownAt.get('known:5')).toBe('2026-01-02T00:00:00.001Z');
@@ -101,7 +119,15 @@ describe('held keyed writes (review fixes)', () => {
 			return serverB.fetch(input, init);
 		});
 		await getStudyData(ctx.session.study, WS);
-		const period = { version: 1 as const, id: 'v1', start: '2026-02-01', end: '2026-02-03', scope: 'all' as const, createdDay: '2026-02-01', createdAt: '2026-02-01T10:00:00Z' };
+		const period = {
+			version: 1 as const,
+			id: 'v1',
+			start: '2026-02-01',
+			end: '2026-02-03',
+			scope: 'all' as const,
+			createdDay: '2026-02-01',
+			createdAt: '2026-02-01T10:00:00Z'
+		};
 		const writing = saveVacation(ctx.session.study, period);
 		await new Promise((resolve) => setTimeout(resolve, 0));
 		newSession(ctx);

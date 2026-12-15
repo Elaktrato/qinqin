@@ -18,7 +18,9 @@ function say(levels: string, base = 200): ReturnType<typeof toContour> {
 		if (k > 0 && into < GLIDE) return hz(base, st[k - 1] + ((st[k] - st[k - 1]) * into) / GLIDE);
 		return hz(base, st[k]);
 	};
-	return toContour(trackPitch(concat(silence(RATE, 0.1), tone({ sampleRate: RATE, seconds, f0 }), silence(RATE, 0.1)), RATE));
+	return toContour(
+		trackPitch(concat(silence(RATE, 0.1), tone({ sampleRate: RATE, seconds, f0 }), silence(RATE, 0.1)), RATE)
+	);
 }
 
 describe('countMorae', () => {

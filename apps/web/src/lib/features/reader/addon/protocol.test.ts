@@ -24,9 +24,23 @@ describe('addon/messages.json', () => {
 		});
 	});
 	it('the builders write what the parsers read back', () => {
-		const point = frameMessage({ type: 'point', sentence: '猫です。', offset: 0, anchor: { x: 1, y: 2, w: 3, h: 4 } });
+		const point = frameMessage({
+			type: 'point',
+			sentence: '猫です。',
+			offset: 0,
+			anchor: { x: 1, y: 2, w: 3, h: 4 }
+		});
 		expect(point.qinqin).toBe(1);
-		expect(parseFrameMessage(point)).toEqual({ type: 'point', sentence: '猫です。', offset: 0, anchor: { x: 1, y: 2, w: 3, h: 4 } });
-		expect(parsePageMessage(pageMessage({ type: 'shown', start: 0, end: 1 }))).toEqual({ type: 'shown', start: 0, end: 1 });
+		expect(parseFrameMessage(point)).toEqual({
+			type: 'point',
+			sentence: '猫です。',
+			offset: 0,
+			anchor: { x: 1, y: 2, w: 3, h: 4 }
+		});
+		expect(parsePageMessage(pageMessage({ type: 'shown', start: 0, end: 1 }))).toEqual({
+			type: 'shown',
+			start: 0,
+			end: 1
+		});
 	});
 });

@@ -59,7 +59,7 @@ func answerFollowupError(w http.ResponseWriter, r *http.Request, err error) {
 		}
 		writeError(w, http.StatusBadRequest, "bad_request", msg)
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -219,9 +219,9 @@ func (s *studyAPI) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, errNoProviderCall):
 		answerFollowupError(w, r, err)
 	case err != nil:
-		writeAIError(w, err)
+		writeAIError(w, r, err)
 	case answerErr != nil:
-		writeAIError(w, ai.ErrBadReply)
+		writeAIError(w, r, ai.ErrBadReply)
 	case storeErr != nil:
 		answerFollowupError(w, r, storeErr)
 	default:

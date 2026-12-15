@@ -46,6 +46,21 @@ the features the user switched; `sync/pull-page.json`) and in a personal backup'
 [{id, enabled}]` (`backup/README.md`). The web reads them through the route; its study pull does not ask for
 them.
 
+## Per workspace
+
+A workspace may switch a feature for itself: the workspace-settings key `features` (`settings/README.md`), an object
+feature id → boolean, each member read alone. In a workspace, a feature it names with a boolean is on or off as that
+says; a feature it does not name, or names with anything but a boolean, follows the account's switch above. So the
+account's switches (`GET /api/features`) are the default of every workspace, and a new workspace has none of its own.
+Anything but an object reads as none. Only the features of the account's list change; an id that is no core feature
+changes nothing.
+
+A client writes one switch at a time by merge patch (`PUT /api/workspaces/{id}` `{"settings": {"features": {id:
+value}}}`): the account's own value is written as `null`, which removes the workspace's switch so that it follows the
+account again; any other value is stored. The same rules apply (navigation, pages, widgets): what the client hides is
+what the current workspace's switches say. The server keeps every route, event and statistic as it is, in every
+workspace. The key travels with the workspace's settings (pull, backup); default profiles do not set it.
+
 | File | Rule | Decoded by |
 | --- | --- | --- |
-| `switches.json` | the order, the list of a fresh and a switched user, how a client reads a list, the PUT answers | `server/internal/api/handlers_features_test.go` (`TestFeaturesContract`), `apps/web/src/lib/features/switches.test.ts` |
+| `switches.json` | the order, the list of a fresh and a switched user, how a client reads a list, the PUT answers; `workspace`: a workspace's switches over the account's (`apply`) and the patch of one switch (`patch`) | `server/internal/api/handlers_features_test.go` (`TestFeaturesContract`), `apps/web/src/lib/features/switches.test.ts`, `apps/web/src/lib/features/workspaceSwitches.test.ts` |

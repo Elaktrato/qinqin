@@ -28,7 +28,10 @@ test('own texts are found by a kana query, filtered, and opened at their place (
 	await page.goto(`/search?q=${encodeURIComponent('たべる')}&kind=notes`);
 	const own = page.getByTestId('own-results');
 	await expect(own.getByRole('heading', { name: msg('search.own.heading') })).toBeVisible();
-	await expect(own.getByRole('button', { name: new RegExp(`^${msg('search.own.all')}\\s*3$`) })).toHaveAttribute('aria-pressed', 'true');
+	await expect(own.getByRole('button', { name: new RegExp(`^${msg('search.own.all')}\\s*3$`) })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
 	await expect(own.locator('a.result')).toHaveCount(3);
 	await expect(own.locator('mark')).toHaveText(['食べる', '食べる', '食べる']);
 	await expect(own.locator('a.result').first()).toHaveAttribute('href', '/journal/e/j1');
@@ -51,14 +54,25 @@ test("another learner's texts are never in the results (#308)", async ({ page, l
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
 	const other = new Api(server.url, await login(server.url, username, password));
-	const theirs = (await other.get<{ id: number; language: string }[]>('/api/workspaces')).find((w) => w.language === 'zh')!.id;
-	await other.call('PUT', `/api/journal/entries/s1?workspace=${theirs}`, { date: '2026-11-30', title: '', text: '我的秘密日记', source: 'typed' });
+	const theirs = (await other.get<{ id: number; language: string }[]>('/api/workspaces')).find(
+		(w) => w.language === 'zh'
+	)!.id;
+	await other.call('PUT', `/api/journal/entries/s1?workspace=${theirs}`, {
+		date: '2026-11-30',
+		title: '',
+		text: '我的秘密日记',
+		source: 'typed'
+	});
 
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await page.goto(`/search?q=${encodeURIComponent('秘密日记')}&kind=notes`);
-	await expect(page.getByTestId('own-results').getByText(msg('search.own.none', { query: '秘密日记' }))).toBeVisible();
+	await expect(
+		page.getByTestId('own-results').getByText(msg('search.own.none', { query: '秘密日记' }))
+	).toBeVisible();
 	// The other learner finds it.
-	const theirAnswer = await other.get<{ total: number }>(`/api/search/own?workspace=${theirs}&q=${encodeURIComponent('秘密日记')}`);
+	const theirAnswer = await other.get<{ total: number }>(
+		`/api/search/own?workspace=${theirs}&q=${encodeURIComponent('秘密日记')}`
+	);
 	expect(theirAnswer.total).toBe(1);
 });

@@ -7,8 +7,16 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/') } }));
 vi.mock('#lib/api/account.ts', async (orig) => ({ ...(await orig<object>()), getAuthOptions: vi.fn() }));
 vi.mock('#lib/api/friends.ts', async (orig) => ({ ...(await orig<object>()), myNudges: vi.fn(), seeNudge: vi.fn() }));
-vi.mock('#lib/api/challenges.ts', async (orig) => ({ ...(await orig<object>()), loadChallenges: vi.fn(), seeChallengeNotice: vi.fn() }));
-vi.mock('#lib/api/journalShare.ts', async (orig) => ({ ...(await orig<object>()), shareNotices: vi.fn(), seeShareNotices: vi.fn() }));
+vi.mock('#lib/api/challenges.ts', async (orig) => ({
+	...(await orig<object>()),
+	loadChallenges: vi.fn(),
+	seeChallengeNotice: vi.fn()
+}));
+vi.mock('#lib/api/journalShare.ts', async (orig) => ({
+	...(await orig<object>()),
+	shareNotices: vi.fn(),
+	seeShareNotices: vi.fn()
+}));
 
 import * as account from '#lib/api/account.ts';
 import * as challenges from '#lib/api/challenges.ts';
@@ -22,14 +30,26 @@ beforeEach(() => {
 		routes: {
 			'GET /api/announcements': { announcements: [] },
 			'GET /api/safety/warnings': {
-				warnings: [{ id: 4, source: 'server', group: null, reason: 'spam', message: 'Please keep comments kind.', createdAt: 't', seenAt: null }]
+				warnings: [
+					{
+						id: 4,
+						source: 'server',
+						group: null,
+						reason: 'spam',
+						message: 'Please keep comments kind.',
+						createdAt: 't',
+						seenAt: null
+					}
+				]
 			},
 			'POST /api/safety/warnings/4/seen': {}
 		}
 	});
 	ctx.session.warnings.start();
 	vi.mocked(account.getAuthOptions).mockResolvedValue({ emailPolicy: 'optional' } as never);
-	vi.mocked(friends.myNudges).mockResolvedValue([{ id: 9, userId: 7, username: 'mei', kind: 'keepGoing', createdAt: 't' }]);
+	vi.mocked(friends.myNudges).mockResolvedValue([
+		{ id: 9, userId: 7, username: 'mei', kind: 'keepGoing', createdAt: 't' }
+	]);
 	vi.mocked(friends.seeNudge).mockResolvedValue();
 	vi.mocked(challenges.loadChallenges).mockResolvedValue({ groups: [], challenges: [], kinds: [] });
 	vi.mocked(journal.shareNotices).mockResolvedValue([]);

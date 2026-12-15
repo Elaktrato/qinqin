@@ -6,7 +6,13 @@
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { myGroups, type GroupView } from '#lib/api/groups.ts';
-	import { getBookShare, putBookShare, stopSharingBook, type BookShare, type ShareChoice } from '#lib/api/libraryShare.ts';
+	import {
+		getBookShare,
+		putBookShare,
+		stopSharingBook,
+		type BookShare,
+		type ShareChoice
+	} from '#lib/api/libraryShare.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, CheckGrid, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 
@@ -88,7 +94,11 @@
 			{#each groups as g (g.id)}
 				{@const c = choiceOf(g.id)}
 				{#if c}
-					<SwitchRow label={t('reader.share.highlights', { group: g.name })} checked={c.highlights} onchange={(on) => setHighlights(g.id, on)} />
+					<SwitchRow
+						label={t('reader.share.highlights', { group: g.name })}
+						checked={c.highlights}
+						onchange={(on) => setHighlights(g.id, on)}
+					/>
 				{/if}
 			{/each}
 		{:else}
@@ -97,7 +107,9 @@
 		<p class="hint copyright">{t('reader.share.copyright')}</p>
 		<div class="actions">
 			<Button variant="primary" wide disabled={busy} onclick={save}>{t('reader.share.save')}</Button>
-			{#if share}<Button variant="plain" tone="danger" disabled={busy} onclick={stop}>{t('reader.share.stop')}</Button>{/if}
+			{#if share}<Button variant="plain" tone="danger" disabled={busy} onclick={stop}>
+					{t('reader.share.stop')}
+				</Button>{/if}
 		</div>
 	{/if}
 </section>

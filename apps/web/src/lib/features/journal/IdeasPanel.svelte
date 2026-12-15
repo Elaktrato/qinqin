@@ -32,6 +32,9 @@
 	} = $props();
 
 	const ws = untrack(() => workspaceId);
+	// The gate's hint (AI off on the server, no key) describes the disabled Get ideas, as the editor's buttons do.
+	const uid = $props.id();
+	const hintId = `${uid}-hint`;
 	const aborter = new AbortController();
 	onDestroy(() => aborter.abort());
 
@@ -96,13 +99,18 @@
 <section class="ideas" aria-labelledby="ideas-heading">
 	<SectionHeading id="ideas-heading" text={title}>
 		{#snippet actions()}
-			<Button variant="plain" onclick={ask} disabled={busy || !gate.enabled}>
+			<Button
+				variant="plain"
+				onclick={ask}
+				disabled={busy || !gate.enabled}
+				aria-describedby={gate.hint ? hintId : undefined}
+			>
 				{busy ? t('journal.ideas.working') : t('journal.ideas.get')}
 			</Button>
 		{/snippet}
 	</SectionHeading>
 	{#if gate.hint}
-		<p class="hint">
+		<p id={hintId} class="hint">
 			{gate.hint}{#if gate.settingsLink}
 				{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
 		</p>

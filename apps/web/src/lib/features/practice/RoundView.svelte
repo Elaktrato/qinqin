@@ -8,7 +8,17 @@
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
-	import { Button, IconButton, PageHead, ProgressLine, ResultHead, Row, SectionHeading, StateNote, Tag } from '#lib/ui/index.ts';
+	import {
+		Button,
+		IconButton,
+		PageHead,
+		ProgressLine,
+		ResultHead,
+		Row,
+		SectionHeading,
+		StateNote,
+		Tag
+	} from '#lib/ui/index.ts';
 	import { PracticeRound, type RecordAnswer } from './round.svelte';
 	import type { DrillAnswerInput, DrillDef, RoundEntry } from './types';
 
@@ -60,22 +70,42 @@
 </script>
 
 {#if round.entries.length === 0}
-	<PageHead title={title} back={backHref} backLabel={t('practice.round.back')} />
-	<StateNote kind="empty" title={t('practice.round.emptyTitle')} text={t('practice.round.empty')} action={{ label: t('practice.round.back'), href: backHref }} />
+	<PageHead {title} back={backHref} backLabel={t('practice.round.back')} />
+	<StateNote
+		kind="empty"
+		title={t('practice.round.emptyTitle')}
+		text={t('practice.round.empty')}
+		action={{ label: t('practice.round.back'), href: backHref }}
+	/>
 {:else if round.done}
 	{@const result = round.result}
 	<div class="result">
-		<div class="back"><IconButton href={backHref} icon="back" label={t('practice.round.back')} tooltip={false} /></div>
+		<div class="back">
+			<IconButton href={backHref} icon="back" label={t('practice.round.back')} tooltip={false} />
+		</div>
 		<ResultHead
 			title={t('practice.result.title')}
-			line={t('practice.result.line', { drill: title, right: formatNumber(result.right), total: formatNumber(result.total) })}
-			score={{ value: result.right, max: result.total, text: t('practice.result.score', { right: String(result.right), total: String(result.total) }) }}
+			line={t('practice.result.line', {
+				drill: title,
+				right: formatNumber(result.right),
+				total: formatNumber(result.total)
+			})}
+			score={{
+				value: result.right,
+				max: result.total,
+				text: t('practice.result.score', { right: String(result.right), total: String(result.total) })
+			}}
 		/>
 		{#if result.missed.length > 0}
 			<SectionHeading id="practice-result" text={t('practice.result.missed')} />
 			<ul class="missed">
 				{#each result.missed as entry (`${entry.drill}:${entry.item.key}`)}
-					<li><Row label={labelOf(entry)} sub={drills.length > 1 ? drills.find((d) => d.id === entry.drill)?.title : undefined} /></li>
+					<li>
+						<Row
+							label={labelOf(entry)}
+							sub={drills.length > 1 ? drills.find((d) => d.id === entry.drill)?.title : undefined}
+						/>
+					</li>
 				{/each}
 			</ul>
 		{/if}
@@ -91,12 +121,20 @@
 		<div class="top">
 			<IconButton href={backHref} icon="close" label={t('practice.round.back')} />
 			<div class="line">
-				<ProgressLine label={t('practice.round.position', { n: String(round.position.n), of: String(round.position.of) })} value={round.position.n - 1} max={round.position.of} />
+				<ProgressLine
+					label={t('practice.round.position', { n: String(round.position.n), of: String(round.position.of) })}
+					value={round.position.n - 1}
+					max={round.position.of}
+				/>
 			</div>
-			<span class="count" aria-hidden="true">{formatNumber(round.position.n)} / {formatNumber(round.position.of)}</span>
+			<span class="count" aria-hidden="true">
+				{formatNumber(round.position.n)} / {formatNumber(round.position.of)}
+			</span>
 		</div>
 		<h1 class="kind"><Tag tone="accent">{title}</Tag></h1>
-		<p class="position visually-hidden">{t('practice.round.position', { n: String(round.position.n), of: String(round.position.of) })}</p>
+		<p class="position visually-hidden">
+			{t('practice.round.position', { n: String(round.position.n), of: String(round.position.of) })}
+		</p>
 		<div class="question">
 			<Question item={current.item} answered={round.answered} onAnswer={(a) => void answer(a)} onNext={next} />
 		</div>
@@ -184,5 +222,4 @@
 	.error {
 		color: var(--readable-bad);
 	}
-
 </style>

@@ -80,7 +80,8 @@ export async function getBookShare(bookId: number): Promise<BookShare | null> {
 /** putBookShare shares the book with exactly these groups; an empty list stops sharing (null). */
 export async function putBookShare(bookId: number, groups: ShareChoice[]): Promise<BookShare | null> {
 	const body = { groups: groups.map(({ id, highlights }) => ({ id, highlights })) };
-	return (await api<{ share: BookShare | null }>(`/api/library/books/${bookId}/share`, { method: 'PUT', body })).share;
+	return (await api<{ share: BookShare | null }>(`/api/library/books/${bookId}/share`, { method: 'PUT', body }))
+		.share;
 }
 
 export function stopSharingBook(bookId: number): Promise<void> {

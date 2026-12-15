@@ -6,71 +6,22 @@
 // content script also asks here whether the add-on is set up, switched on (#372), and for the trigger key, so the personal access token
 // never enters a web page's process (docs/contracts/addon/README.md "The frame key").
 
-import { pageSettingsOf, readEnabled, readSettings, type PageSettings } from './settings';
+import { pageSettingsOf, readEnabled, readSettings } from './settings';
+import { parseWorkerMessage, type StorageArea, type PageSettingsMessage, type Sender } from './workerProtocol';
 
 /** How long a registered key waits for its frame's claim (the content script registers right before it connects). */
 export const FRAME_KEY_TTL_MS = 30_000;
 const PREFIX = 'frameKey:';
 
-/** The messages to the background (`runtime.sendMessage`). */
-export type WorkerMessage =
-	| { qinqin: 1; type: 'registerFrame'; key: string }
-	| { qinqin: 1; type: 'claimFrame'; key: string }
-	| { qinqin: 1; type: 'pageSettings' };
-
-/** The message the background sends every tab when the settings change (`tabs.sendMessage`). */
-export interface PageSettingsMessage extends PageSettings {
-	qinqin: 1;
-	type: 'pageSettings';
-}
-
-/** What the browser says about a message's sender (`runtime.MessageSender`), as far as the checks need it. */
-export interface Sender {
-	id?: string;
-	url?: string;
-	tab?: { id?: number };
-}
-
-/** The session storage the keys live in (`storage.session`: the background's alone, gone when the browser closes). */
-export interface KeyStore {
-	get(key: string | null): Promise<Record<string, unknown>>;
-	set(items: Record<string, unknown>): Promise<void>;
-	remove(keys: string | string[]): Promise<void>;
-}
-
 export interface WorkerDeps {
 	/** The add-on's own id (`runtime.id`). */
 	extensionId: string;
-	store: KeyStore;
+	/** Where the keys live (`storage.session`: the background's alone, gone when the browser closes). */
+	store: StorageArea;
 	loadSettings: () => Promise<unknown>;
 	/** The stored on/off switch (`enabled`, #372), as stored. */
 	loadEnabled: () => Promise<unknown>;
 	now?: () => number;
-}
-
-/** isFrameKey: a key as the content script makes it (pageAgent.ts randomKey: 16 bytes, hex). */
-export function isFrameKey(v: unknown): v is string {
-	return typeof v === 'string' && /^[0-9a-f]{32}$/.test(v);
-}
-
-/** parseWorkerMessage: the message, or null when it is not one. */
-export function parseWorkerMessage(data: unknown): WorkerMessage | null {
-	if (typeof data !== 'object' || data === null) return null;
-	const m = data as Record<string, unknown>;
-	if (m.qinqin !== 1) return null;
-	if ((m.type === 'registerFrame' || m.type === 'claimFrame') && isFrameKey(m.key)) return { qinqin: 1, type: m.type, key: m.key };
-	if (m.type === 'pageSettings') return { qinqin: 1, type: 'pageSettings' };
-	return null;
-}
-
-/** parsePageSettingsMessage: the page settings a `pageSettings` message carries, or null. */
-export function parsePageSettingsMessage(data: unknown): PageSettings | null {
-	if (typeof data !== 'object' || data === null) return null;
-	const m = data as Record<string, unknown>;
-	if (m.qinqin !== 1 || m.type !== 'pageSettings' || typeof m.configured !== 'boolean') return null;
-	// An older background sent no `enabled`: on, as before the switch existed.
-	if (m.enabled !== undefined && typeof m.enabled !== 'boolean') return null;
-	return { configured: m.configured, enabled: m.enabled !== false, trigger: readSettings({ trigger: m.trigger }).trigger };
 }
 
 /** The add-on's frame page, in either browser (and Chromium's dynamic URL), without its key. */
@@ -141,7 +92,14 @@ export class AddonWorker {
 	async #prune(): Promise<void> {
 		const all = await this.#deps.store.get(null);
 		const stale = Object.entries(all)
-			.filter(([k, v]) => k.startsWith(PREFIX) && !(typeof (v as { at?: unknown })?.at === 'number' && this.#now() - (v as { at: number }).at <= FRAME_KEY_TTL_MS))
+			.filter(
+				([k, v]) =>
+					k.startsWith(PREFIX) &&
+					!(
+						typeof (v as { at?: unknown })?.at === 'number' &&
+						this.#now() - (v as { at: number }).at <= FRAME_KEY_TTL_MS
+					)
+			)
 			.map(([k]) => k);
 		if (stale.length > 0) await this.#deps.store.remove(stale);
 	}

@@ -9,7 +9,10 @@ import { addCards } from '../support/study';
 
 async function startSession(page: import('@playwright/test').Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	// The card is resolved once its Hint button is there.
 	await expect(page.getByRole('button', { name: 'Hint' })).toBeVisible();
@@ -49,7 +52,9 @@ test('a key changed in Settings is saved, refused on a clash, and grades a card'
 	await good.getByRole('button', { name: /Change the key for/ }).click();
 	await page.keyboard.press('z');
 	await expect(page.getByRole('alert')).toHaveText('Z is already used by “Go back a card”.');
-	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && r.url().includes('/api/rows/shortcuts'));
+	const saved = page.waitForResponse(
+		(r) => r.request().method() === 'PUT' && r.url().includes('/api/rows/shortcuts')
+	);
 	await page.keyboard.press('j');
 	await saved;
 	await expect(good).toContainText('Default: 3');

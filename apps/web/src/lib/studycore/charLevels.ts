@@ -33,10 +33,7 @@ export function parseLevelValue(value: string): LevelChoice | null {
  * rule: its own glyph first, then a variant form, in level order (the first
  * level wins). Null when no level holds it.
  */
-export function levelOf(
-	row: CharRow,
-	levels: readonly SchemeLevelMembers[]
-): SchemeLevelMembers | null {
+export function levelOf(row: CharRow, levels: readonly SchemeLevelMembers[]): SchemeLevelMembers | null {
 	for (const level of levels) if (level.chars.has(row.c)) return level;
 	for (const form of row.v ?? []) {
 		for (const level of levels) if (level.chars.has(form)) return level;

@@ -72,7 +72,8 @@ export interface OverviewMembersPage {
 	members: OverviewMember[];
 }
 
-export type AdminSort = 'username' | 'daysSinceActive' | 'reviews7' | 'reviews30' | 'createdAt' | 'storage' | 'lastSignInAt' | 'lastSeenAt';
+export type AdminSort =
+	'username' | 'daysSinceActive' | 'reviews7' | 'reviews30' | 'createdAt' | 'storage' | 'lastSignInAt' | 'lastSeenAt';
 export type GroupSort = 'username' | 'daysSinceActive' | 'reviews7' | 'reviews30' | 'joinedAt';
 
 export interface OverviewQuery {
@@ -111,5 +112,7 @@ export function getUserOverviewDetail(id: number): Promise<OverviewDetail> {
 }
 
 export function getGroupOverview(groupId: number, q: OverviewQuery): Promise<OverviewMembersPage> {
-	return api(`/api/groups/${groupId}/overview${overviewSearch({ ...q, group: undefined, noTwoStep: undefined, q: undefined })}`);
+	return api(
+		`/api/groups/${groupId}/overview${overviewSearch({ ...q, group: undefined, noTwoStep: undefined, q: undefined })}`
+	);
 }

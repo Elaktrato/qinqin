@@ -24,11 +24,33 @@ import EntrySharePanel from './EntrySharePanel.svelte';
 let ctx: TestContext = testContext();
 beforeEach(() => {
 	ctx = testContext();
-	vi.mocked(friends.loadFriends).mockResolvedValue({ friends: [] } as unknown as Awaited<ReturnType<typeof friends.loadFriends>>);
+	vi.mocked(friends.loadFriends).mockResolvedValue({ friends: [] } as unknown as Awaited<
+		ReturnType<typeof friends.loadFriends>
+	>);
 	vi.mocked(api.getEntryShare).mockResolvedValue(null);
 	vi.mocked(groups.myGroups).mockResolvedValue([
-		{ id: 3, name: 'Class 3B', description: '', locked: false, memberCount: 9, admins: [], role: 'member', status: 'active', joinedAt: null },
-		{ id: 5, name: 'Asked', description: '', locked: false, memberCount: 2, admins: [], role: 'member', status: 'pending', joinedAt: null }
+		{
+			id: 3,
+			name: 'Class 3B',
+			description: '',
+			locked: false,
+			memberCount: 9,
+			admins: [],
+			role: 'member',
+			status: 'active',
+			joinedAt: null
+		},
+		{
+			id: 5,
+			name: 'Asked',
+			description: '',
+			locked: false,
+			memberCount: 2,
+			admins: [],
+			role: 'member',
+			status: 'pending',
+			joinedAt: null
+		}
 	]);
 	vi.mocked(api.putEntryShare).mockResolvedValue(structuredClone(fx.share.answer.share));
 	vi.mocked(api.stopSharing).mockResolvedValue();

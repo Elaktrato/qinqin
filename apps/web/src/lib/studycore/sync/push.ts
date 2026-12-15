@@ -7,7 +7,12 @@ import { pushChunks, sendPush, skippedOf, stampOf, type ChunkOptions } from '#li
 import type { StudyWrite } from '../plan';
 
 /** typedBody: the push body of `writes`, each stamped at `nowMs` or just after what the server holds. */
-export function typedBody(workspaceId: number, writes: readonly StudyWrite[], nowMs: number, stamps?: string[]): Record<string, unknown[]> {
+export function typedBody(
+	workspaceId: number,
+	writes: readonly StudyWrite[],
+	nowMs: number,
+	stamps?: string[]
+): Record<string, unknown[]> {
 	const body: Record<string, unknown[]> = {};
 	for (const write of writes) {
 		const stamp = stampOf(nowMs, write.knownAt);
@@ -35,7 +40,9 @@ export async function pushTyped(
 	/** Filled with each write's stamp as its chunk is built (readable in `opts.after`). */
 	stamps: string[] = []
 ): Promise<string[]> {
-	await pushChunks(writes.length, opts, (from, to, nowMs) => typedBody(workspaceId, writes.slice(from, to), nowMs, stamps));
+	await pushChunks(writes.length, opts, (from, to, nowMs) =>
+		typedBody(workspaceId, writes.slice(from, to), nowMs, stamps)
+	);
 	return stamps;
 }
 
@@ -43,7 +50,11 @@ export async function pushTyped(
  * pushTypedOne writes one row whose loss is fine (a tombstone another tab may
  * have written already): `ok` is false when the server skipped it.
  */
-export async function pushTypedOne(workspaceId: number, write: StudyWrite, nowMs: number): Promise<{ ok: boolean; stamp: string }> {
+export async function pushTypedOne(
+	workspaceId: number,
+	write: StudyWrite,
+	nowMs: number
+): Promise<{ ok: boolean; stamp: string }> {
 	const stamps: string[] = [];
 	const result = await sendPush(typedBody(workspaceId, [write], nowMs, stamps));
 	return { ok: skippedOf(result) === 0, stamp: stamps[0] };

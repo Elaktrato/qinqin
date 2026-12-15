@@ -1,7 +1,7 @@
 {
   "id": "ja-course",
   "name": "Japanese course (≈ JLPT N5–N3)",
-  "version": "1.0",
+  "version": "1.1",
   "type": "course",
   "language": "ja",
   "license": "CC-BY-4.0",

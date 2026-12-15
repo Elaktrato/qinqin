@@ -2,7 +2,9 @@
 // hear, so with no voice for the language (no device voice, the AI voice off or offline) it is left out, and so is a
 // listening or speaking lesson of a unit without words (a fill held from before the server stopped serving them);
 // then a unit with no lesson and no test, and a section with no unit. The path is derived from the shown course, so a
-// unit without a test is done once its shown lessons are, and every count matches what shows.
+// unit without a test is done once its shown lessons are, and every count matches what shows. A unit for one reading
+// notation (`for`: the pinyin or bopomofo lessons of the Chinese start) shows only while the learner sees that
+// notation (Settings → Reading aids, or the course's own choice).
 // docs/contracts/courses/README.md "Nothing to practise is not served".
 
 import type { Course, CourseUnit } from '#lib/api/courses.ts';
@@ -10,6 +12,7 @@ import { hasDeviceVoice } from '#lib/audio/player.ts';
 import { readAudioSettings } from '#lib/audio/settings.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 import { probeVoice } from '#lib/native/speech.ts';
+import { ROMANISATION_DEFAULTS, readRomanisation, type Romanisation } from '#lib/languages/romanisation.ts';
 import { workspaceCourse } from './courseData';
 
 function shownLessons(unit: CourseUnit, voice: boolean): CourseUnit['lessons'] {
@@ -22,13 +25,29 @@ function shownLessons(unit: CourseUnit, voice: boolean): CourseUnit['lessons'] {
 	});
 }
 
-/** shownCourse: the course without the lessons, units and sections this device has nothing to practise in. */
-export function shownCourse(course: Course, voice: boolean): Course {
+/** forLearner: the unit is for every learner, or for a reading notation the learner sees. */
+export function forLearner(unit: Pick<CourseUnit, 'for'>, prefs: Readonly<Romanisation>): boolean {
+	return unit.for === null || prefs[unit.for] !== 'never';
+}
+
+/**
+ * shownCourse: the course without the lessons, units and sections this device has nothing to practise in, and
+ * without the units for a reading notation the learner does not see.
+ */
+export function shownCourse(
+	course: Course,
+	voice: boolean,
+	prefs: Readonly<Romanisation> = ROMANISATION_DEFAULTS
+): Course {
 	let changed = false;
 	const sections: Course['sections'] = [];
 	for (const section of course.sections) {
 		const units: CourseUnit[] = [];
 		for (const unit of section.units) {
+			if (!forLearner(unit, prefs)) {
+				changed = true;
+				continue;
+			}
 			const lessons = shownLessons(unit, voice);
 			if (lessons.length === unit.lessons.length) units.push(unit);
 			else {
@@ -36,17 +55,29 @@ export function shownCourse(course: Course, voice: boolean): Course {
 				if (lessons.length > 0 || unit.test) units.push({ ...unit, lessons });
 			}
 		}
-		if (units.length > 0) sections.push(units.every((u, i) => u === section.units[i]) && units.length === section.units.length ? section : { ...section, units });
+		if (units.length > 0)
+			sections.push(
+				units.every((u, i) => u === section.units[i]) && units.length === section.units.length
+					? section
+					: { ...section, units }
+			);
 	}
 	return changed ? { ...course, sections } : course;
 }
 
 /** hidesListening: a listening lesson of the course is left out for want of a voice (the course page says so once). */
 export function hidesListening(course: Course, voice: boolean): boolean {
-	return !voice && course.sections.some((s) => s.units.some((u) => u.words.length > 0 && u.lessons.some((l) => l.kind === 'listening')));
+	return (
+		!voice &&
+		course.sections.some((s) =>
+			s.units.some((u) => u.words.length > 0 && u.lessons.some((l) => l.kind === 'listening'))
+		)
+	);
 }
 
-type VoiceSession = Pick<Session, 'aiVoice' | 'workspaces'> & { naturalVoice?: Pick<Session['naturalVoice'], 'usable'> };
+type VoiceSession = Pick<Session, 'aiVoice' | 'workspaces'> & {
+	naturalVoice?: Pick<Session['naturalVoice'], 'usable'>;
+};
 
 /**
  * courseVoice: a voice can speak the course's language here: the AI voice (#301) while it is on and the device is
@@ -67,5 +98,7 @@ export async function shownWorkspaceCourse(
 	workspace: { id: number; language: string }
 ): Promise<Course | null> {
 	const course = await workspaceCourse(session, workspace);
-	return course === null ? null : shownCourse(course, await courseVoice(session, course.language));
+	if (course === null) return null;
+	const settings = session.workspaces.current?.id === workspace.id ? session.workspaces.current.settings : null;
+	return shownCourse(course, await courseVoice(session, course.language), readRomanisation(settings));
 }

@@ -47,7 +47,7 @@ The first start of a fresh instance installs the bundled packs by itself before 
 
 It installs the bundled packs from the image (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten frequency list, the HSK 3.0 character and word lists, the jōyō grades, the 通用规范汉字表, the approximate JLPT kanji levels, the KanjiVG components, a small Spanish demo dictionary and a Chinese grammar demo, the Kanji alive audio when the image has it, and the stroke-order data), then builds their data packages before it returns. The whole bundle takes under a minute (about 45 s measured). It is idempotent: running it again replaces each pack's own rows and touches nothing else (an unchanged dictionary writes no rows; frequency rows are replaced).
 
-Run it while the server is idle: each pack is one write transaction, JMdict holds the database write lock for about 20 s, and the server waits at most 5 s (`busy_timeout`) before a write fails. Packages it builds and those the running server builds take turns through a lock file, so a seed next to a running server is safe; the second one waits.
+Run it while the server is idle: each pack is one write transaction, JMdict holds the database write lock for about 20 s, and the server waits at most 5 s (`busy_timeout`) before a write, or any transaction not begun read-only, fails. Packages it builds and those the running server builds take turns through a lock file, so a seed next to a running server is safe; the second one waits.
 
 Options: `--data <dir>` (default `$QINQIN_DATA`, else `./data`) and `--packs <dir>[,<dir>...]` (pack roots, comma-separated or repeated; default `$QINQIN_PACKS`, which the image sets to its own packs). Under Docker the command sees only the image's packs, not a host folder such as `plugins/data-local`: mount it (for example `./plugins/data-local:/opt/qinqin/local:ro`) and run `qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/local`. More on packs: [Data packs on the server](Admin-data-packs).
 
@@ -94,7 +94,7 @@ The project's package `ghcr.io/elaktrato/qinqin` is public: `docker pull` needs 
 
 ### The natural voice
 
-The image carries the speech engine (`WITH_SPEECH=1` is the default for as long as CI's image scan finds no unfixed HIGH or CRITICAL issue in its packages), but no voice: it is inert until an administrator installs a speech pack (Server admin → Packs → Available to install; the server downloads about 110 MB for Japanese, 128 MB for Chinese) and the switch in Server admin → Speech is on. Until a learner asks for a clip no process runs and no port opens. Plan for it before you install a pack:
+The image carries the speech engine (`WITH_SPEECH=1` is the default for as long as CI's image scan finds no unfixed HIGH or CRITICAL issue in its packages), but no voice: it is inert until an administrator installs a speech pack (Server admin → Packs → Available to install; the server downloads about 110 MB for Japanese, 128 MB for Chinese) and the switch in Server admin → Natural voice is on. Until a learner asks for a clip no process runs and no port opens. Plan for it before you install a pack:
 
 - **Memory:** about 400 MB per language while its model is loaded (0.3 to 0.4 GB measured); a language unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`). With both languages in use at once, allow about 0.8 GB on top of the server. If you set `mem_limit` in the compose file, leave room for it.
 - **CPU:** about a second of CPU per new word at the default two threads (`QINQIN_SPEECH_THREADS`); a word played before comes from the clip cache. The queue and the per-user limits keep a busy server from being swamped ([the natural voice](Admin-data-packs#the-natural-voice-speech-packs)).
@@ -140,7 +140,7 @@ The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqi
 ## Checklist after deploying
 
 - `curl http://<host>:<port>/healthz` answers `ok`; Portainer shows the container `healthy` (the compose healthcheck runs `wget` against `/healthz` every 30 s, with a 600 s start period that covers the first start's auto-seed).
-- Sign in as the admin from step 4.
+- Sign in as the bootstrap administrator ([above](#the-bootstrap-administrator)) and choose your own password.
 - Search `好`: results appear (the first-start seed ran).
 - Create a deck and a flashcard.
 - If you set `QINQIN_SECRET`, the container log shows `AI: QINQIN_SECRET ok`. With `QINQIN_AI_PROVIDER` unset, Settings → AI lists the providers and shows a key as storable; saving a key makes it the active provider, and a journal review works.

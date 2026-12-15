@@ -47,7 +47,9 @@
 
 	const usesDays = $derived(type === 'ahead' || source === 'failed');
 	const daysLabel = $derived(type === 'ahead' ? t('study.practice.daysAhead') : t('study.practice.daysBack'));
-	const days = $derived(dayChoice === 'other' ? (/^\d+$/.test(otherDays.trim()) ? Number(otherDays.trim()) : null) : dayChoice);
+	const days = $derived(
+		dayChoice === 'other' ? (/^\d+$/.test(otherDays.trim()) ? Number(otherDays.trim()) : null) : dayChoice
+	);
 	const daysValid = $derived(validPracticeDays(days));
 	const realAllowed = $derived(!ctx.vacationToday);
 
@@ -109,7 +111,10 @@
 			label={daysLabel}
 			value={String(dayChoice)}
 			options={[
-				...PRACTICE_DAY_CHOICES.map((n) => ({ value: String(n), label: t('study.practice.days', { count: n }) })),
+				...PRACTICE_DAY_CHOICES.map((n) => ({
+					value: String(n),
+					label: t('study.practice.days', { count: n })
+				})),
 				{ value: 'other', label: t('study.practice.otherDays') }
 			]}
 			onchange={(v) => (dayChoice = v === 'other' ? 'other' : Number(v))}
@@ -126,7 +131,8 @@
 					step="1"
 					value={otherDays}
 					aria-invalid={!daysValid}
-					oninput={(event: Event & { currentTarget: HTMLInputElement }) => (otherDays = event.currentTarget.value)}
+					oninput={(event: Event & { currentTarget: HTMLInputElement }) =>
+						(otherDays = event.currentTarget.value)}
 				/>
 			</div>
 		{/if}
@@ -135,7 +141,10 @@
 	<InlineChoice
 		label={t('study.practice.size')}
 		value={size === null ? 'all' : String(size)}
-		options={PRACTICE_SIZES.map((n) => ({ value: n === null ? 'all' : String(n), label: n === null ? t('study.practice.sizeAll') : String(n) }))}
+		options={PRACTICE_SIZES.map((n) => ({
+			value: n === null ? 'all' : String(n),
+			label: n === null ? t('study.practice.sizeAll') : String(n)
+		}))}
 		onchange={(v) => (size = v === 'all' ? null : Number(v))}
 	/>
 
@@ -149,11 +158,15 @@
 	{/if}
 
 	<p class="line" role="status" data-practice-count>
-		{#if covered !== null}{t('study.practice.count', { count: covered })} · {t('study.modal.session', { count: sessionCount })}{/if}
+		{#if covered !== null}{t('study.practice.count', { count: covered })} · {t('study.modal.session', {
+				count: sessionCount
+			})}{/if}
 	</p>
 	<p class="line muted note">{t('study.practice.fromSetup')}</p>
 
-	<Button variant="primary" wide data-practice-start disabled={sessionCount === 0} onclick={start}>{t('study.practice.start')}</Button>
+	<Button variant="primary" wide data-practice-start disabled={sessionCount === 0} onclick={start}>
+		{t('study.practice.start')}
+	</Button>
 </div>
 
 <style>

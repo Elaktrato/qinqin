@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"strings"
@@ -211,11 +212,11 @@ func (s *authAPI) respondSignIn(w http.ResponseWriter, r *http.Request, u model.
 	if plan.challenge() {
 		ctok, ch, err := auth.NewChallenge(r.Context(), s.db, auth.ChallengeMFA, &u.ID, "", device)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if err := auth.SetChallengeFactor(r.Context(), s.db, ch.ID, factor, plan.methods); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		var hint any
@@ -233,7 +234,7 @@ func (s *authAPI) respondSignIn(w http.ResponseWriter, r *http.Request, u model.
 	case err == nil:
 		u.MustChangePassword = must
 	case !errors.Is(err, auth.ErrUserNotFound):
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	status := "ok"
@@ -274,7 +275,7 @@ func (s *authAPI) mfaChallenge(w http.ResponseWriter, r *http.Request, token str
 		writeCodeError(w, auth.ErrChallengeInvalid, false)
 		return auth.Challenge{}, model.User{}, false
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return auth.Challenge{}, model.User{}, false
 	}
 	return ch, u, true
@@ -305,7 +306,7 @@ func (s *authAPI) handleLoginMFAEmail(w http.ResponseWriter, r *http.Request) {
 	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	// The email method is on offer exactly when the plan said so.
@@ -322,7 +323,7 @@ func (s *authAPI) handleLoginMFAEmail(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrChallengeInvalid):
 		writeCodeError(w, err, false)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		s.mailCode(u.ID, mail.KindMFACode, *u.Email, code, r.Header.Get("Accept-Language"))
 		writeJSON(w, http.StatusAccepted, map[string]int{"resendAfter": int(auth.ResendEvery.Seconds())})
@@ -382,19 +383,21 @@ func (s *authAPI) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 			checkErr = auth.UseRecoveryCode(r.Context(), s.db, u.ID, req.Code)
 			if checkErr == nil {
 				if aerr := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "recovery_code_used", ActorID: u.ID, TargetID: &u.ID}); aerr != nil {
-					writeInternal(w, r)
+					writeInternal(w, r, aerr)
 					return
 				}
 			}
 		}
 		if checkErr == nil {
 			if derr := auth.DeleteChallenge(r.Context(), s.db, spent.ID); derr != nil {
-				writeInternal(w, r)
+				writeInternal(w, r, derr)
 				return
 			}
 		} else if errors.Is(checkErr, auth.ErrTOTPCodeInvalid) || errors.Is(checkErr, auth.ErrRecoveryInvalid) || errors.Is(checkErr, auth.ErrNoTOTP) || errors.Is(checkErr, auth.ErrMFAUnavailable) {
 			if spent.Attempts >= auth.MaxAttempts {
-				auth.ExhaustIfSpent(r.Context(), s.db, spent)
+				if err := auth.ExhaustIfSpent(r.Context(), s.db, spent); err != nil {
+					log.Printf("api: mark a spent sign-in challenge: %v", err)
+				}
 				checkErr = auth.ErrChallengeInvalid
 			} else {
 				checkErr = &auth.CodeError{Err: auth.ErrCodeWrong, AttemptsLeft: attemptsLeft}
@@ -403,7 +406,7 @@ func (s *authAPI) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 	}
 	if checkErr != nil {
 		if !writeCodeError(w, checkErr, false) {
-			writeInternal(w, r)
+			writeInternal(w, r, checkErr)
 		}
 		return
 	}
@@ -414,7 +417,7 @@ func (s *authAPI) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.respondSignIn(w, r, u, signInPlan{}, token, ch.Device, factorPassword)
@@ -424,7 +427,7 @@ func (s *authAPI) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 func (s *authAPI) emailLoginAvailable(w http.ResponseWriter, r *http.Request) bool {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	if !set.EmailCodeLogin || !s.mailConfigured(r.Context()) {
@@ -471,7 +474,7 @@ func (s *authAPI) handleEmailLoginStart(w http.ResponseWriter, r *http.Request) 
 	target, err := auth.FindMailTarget(r.Context(), s.db, login)
 	set, serr := auth.LoadSettings(r.Context(), s.db)
 	if err != nil || serr != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, fmt.Errorf("%w; %w", err, serr))
 		return
 	}
 	eligible := target.UserID != 0 && target.Eligible && set.EmailPolicy != "off"
@@ -486,12 +489,12 @@ func (s *authAPI) handleEmailLoginStart(w http.ResponseWriter, r *http.Request) 
 	}
 	token, ch, err := auth.NewChallenge(r.Context(), s.db, auth.ChallengeEmailLogin, uid, ident, device)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	code, err := auth.SetCode(r.Context(), s.db, ch.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The same mail-budget work for every identifier (a dummy key when unknown).
@@ -532,7 +535,7 @@ func (s *authAPI) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request)
 		if errors.Is(err, auth.ErrChallengeInvalid) {
 			writeCodeError(w, err, false)
 		} else {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -545,7 +548,7 @@ func (s *authAPI) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request)
 	}
 	if _, err := auth.VerifyCode(r.Context(), s.db, req.Challenge, req.Code); err != nil {
 		if !writeCodeError(w, err, false) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 		}
 		return
 	}
@@ -574,7 +577,7 @@ func (s *authAPI) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	token := ""
@@ -583,7 +586,7 @@ func (s *authAPI) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request)
 			s.writeSignInMaintenance(w, r)
 			return
 		} else if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}

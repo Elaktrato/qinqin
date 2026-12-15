@@ -18,7 +18,11 @@ describe('AI examples api (#186)', () => {
 
 	it('reads the drafts and the default level leniently', async () => {
 		vi.mocked(fetch).mockResolvedValue(
-			json({ drafts: [{ id: 3, entryId: 9, hanzi: '我喜欢学习。', translation: 't' }, { id: 'x' }], defaultLevel: 'advanced', lastRequest: { requestId: 'r9', dropped: 2 } })
+			json({
+				drafts: [{ id: 3, entryId: 9, hanzi: '我喜欢学习。', translation: 't' }, { id: 'x' }],
+				defaultLevel: 'advanced',
+				lastRequest: { requestId: 'r9', dropped: 2 }
+			})
 		);
 		const v = await getExamples(9);
 		expect(vi.mocked(fetch).mock.calls[0][0]).toBe('/api/entries/9/examples');
@@ -28,7 +32,9 @@ describe('AI examples api (#186)', () => {
 	});
 
 	it('generates with a level and a request id', async () => {
-		vi.mocked(fetch).mockResolvedValue(json({ drafts: [], dropped: 2, provider: 'openai', model: 'm', requestId: 'req-1' }));
+		vi.mocked(fetch).mockResolvedValue(
+			json({ drafts: [], dropped: 2, provider: 'openai', model: 'm', requestId: 'req-1' })
+		);
 		const g = await generateExamples(9, 'elementary', 'req-1');
 		const [url, init] = vi.mocked(fetch).mock.calls[0];
 		expect(url).toBe('/api/entries/9/examples');
@@ -39,7 +45,19 @@ describe('AI examples api (#186)', () => {
 
 	it('keeps a draft and answers the sentence with its mark', async () => {
 		vi.mocked(fetch).mockResolvedValue(
-			json({ id: 70, entryId: 9, sourcePack: '', userId: 1, hanzi: 'h', pinyin: '', translation: 't', ai: { provider: 'gemini', model: 'g' } }, 201)
+			json(
+				{
+					id: 70,
+					entryId: 9,
+					sourcePack: '',
+					userId: 1,
+					hanzi: 'h',
+					pinyin: '',
+					translation: 't',
+					ai: { provider: 'gemini', model: 'g' }
+				},
+				201
+			)
 		);
 		const s = await keepExample(9, 3);
 		const [url, init] = vi.mocked(fetch).mock.calls[0];

@@ -37,7 +37,9 @@ describe('originView', () => {
 	});
 
 	it('leaves links out when asked (a course card) and for a component without an entry', () => {
-		expect(originView(ma, { written: '媽', language: 'zh' }, { links: false }).components.every((c) => c.href === null)).toBe(true);
+		expect(
+			originView(ma, { written: '媽', language: 'zh' }, { links: false }).components.every((c) => c.href === null)
+		).toBe(true);
 		expect(originView(men, { written: '门', language: 'zh' }).components[0].href).toBeNull();
 		expect(originView(men, { written: '门', language: 'zh' }).kindKey).toBe('entry.origin.kind.simplified');
 	});

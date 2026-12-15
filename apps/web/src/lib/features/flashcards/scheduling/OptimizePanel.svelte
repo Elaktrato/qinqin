@@ -31,7 +31,9 @@
 	const missing = $derived(Math.max(0, MIN_LABELLED - labelled));
 	const percent = $derived(Math.round(progress * 100));
 	const pct = (x: number): string =>
-		t('flashcards.optimise.percent', { value: formatNumber(x * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+		t('flashcards.optimise.percent', {
+			value: formatNumber(x * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+		});
 	const loss = (n: number): string => formatNumber(n, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 </script>
 
@@ -46,11 +48,9 @@
 	</p>
 
 	<div class="row">
-		<Button
-			variant={primary ? 'primary' : 'secondary'}
-			disabled={running || missing > 0}
-			onclick={onOptimise}>{t('flashcards.optimise.run')}</Button
-		>
+		<Button variant={primary ? 'primary' : 'secondary'} disabled={running || missing > 0} onclick={onOptimise}>
+			{t('flashcards.optimise.run')}
+		</Button>
 		{#if running}
 			<label class="progress">
 				<span id="optimise-progress-label">{t('flashcards.optimise.training', { percent })}</span>
@@ -76,7 +76,10 @@
 						})}
 					</p>
 					<p class="hint">
-						{t('flashcards.optimise.trainSmall', { before: loss(activeFit.logLoss), after: loss(result.logLoss) })}
+						{t('flashcards.optimise.trainSmall', {
+							before: loss(activeFit.logLoss),
+							after: loss(result.logLoss)
+						})}
 					</p>
 				{:else}
 					<p>

@@ -12,7 +12,11 @@ export interface NounItemData {
 }
 
 /** nounItems: the nouns of `ids` (in that order) the answer has, of the languages the drill takes. */
-export function nounItems(ids: readonly number[], answer: WordsAnswer, language: (code: string) => boolean): DrillItem<NounItemData>[] {
+export function nounItems(
+	ids: readonly number[],
+	answer: WordsAnswer,
+	language: (code: string) => boolean
+): DrillItem<NounItemData>[] {
 	const byId = new Map(answer.words.filter((w) => language(w.language)).map((w) => [w.id, w]));
 	const out: DrillItem<NounItemData>[] = [];
 	for (const id of ids) {

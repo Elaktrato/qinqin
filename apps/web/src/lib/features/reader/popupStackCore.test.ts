@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	MAX_DEPTH,
-	closeAbove,
-	closeAll,
-	closeTop,
-	openFrame,
-	updateFrame,
-	type PopupFrame
-} from './popupStackCore';
+import { MAX_DEPTH, closeAbove, closeAll, closeTop, openFrame, updateFrame, type PopupFrame } from './popupStackCore';
 
 const base = { anchor: { x: 0, y: 0, w: 1, h: 1 }, text: 't', offset: 0, results: null };
 

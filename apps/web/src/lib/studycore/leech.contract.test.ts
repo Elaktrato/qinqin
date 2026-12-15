@@ -37,7 +37,8 @@ describe('leeches contract: header', () => {
 });
 
 describe('leeches contract: the policy', () => {
-	for (const c of fixture.policy.parse) it(`parse: ${c.name}`, () => expect(parseLeechPolicy(c.data)).toEqual(c.expect));
+	for (const c of fixture.policy.parse)
+		it(`parse: ${c.name}`, () => expect(parseLeechPolicy(c.data)).toEqual(c.expect));
 	for (const c of fixture.policy.write) {
 		it(`write: ${c.name}`, () => {
 			const written = writeLeechPolicy(c.base, c.policy as LeechPolicy);
@@ -61,7 +62,9 @@ describe('leeches contract: the mark', () => {
 describe('leeches contract: when the rule acts', () => {
 	it('acts again every half threshold, rounded up', () => expect(fixture.acts.refire).toBe('ceil(threshold / 2)'));
 	for (const c of fixture.acts.cases) {
-		it(c.name, () => expect(leechDue(c.policy as LeechPolicy, c.card as unknown as StudyCard, c.lapses)).toBe(c.expect));
+		it(c.name, () =>
+			expect(leechDue(c.policy as LeechPolicy, c.card as unknown as StudyCard, c.lapses)).toBe(c.expect)
+		);
 	}
 });
 

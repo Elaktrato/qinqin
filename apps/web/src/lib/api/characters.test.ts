@@ -108,9 +108,7 @@ describe('fetchCharacters', () => {
 		const stale = await fetchCharacters(cache, 'ja');
 		expect(stale.stale).toBe(true);
 
-		vi.mocked(fetch).mockResolvedValueOnce(
-			jsonResponse({ language: 'zh', count: 0, stale: 'yes', chars: [] })
-		);
+		vi.mocked(fetch).mockResolvedValueOnce(jsonResponse({ language: 'zh', count: 0, stale: 'yes', chars: [] }));
 		const odd = await fetchCharacters(cache, 'zh');
 		expect(odd.stale).toBeUndefined();
 		expect(odd).toEqual({ chars: [], count: 0 });
@@ -138,9 +136,7 @@ describe('fetchCharacters', () => {
 	it('aborts the request when its only caller aborts and does not cache it', async () => {
 		vi.mocked(fetch).mockImplementationOnce((_input, init) => {
 			return new Promise((_resolve, reject) => {
-				init?.signal?.addEventListener('abort', () =>
-					reject(new DOMException('aborted', 'AbortError'))
-				);
+				init?.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
 			});
 		});
 		const controller = new AbortController();
@@ -155,9 +151,7 @@ describe('fetchCharacters', () => {
 
 	it('an aborted caller does not abort another caller sharing the request', async () => {
 		let resolveFetch: (value: Response) => void = () => {};
-		vi.mocked(fetch).mockImplementationOnce(
-			() => new Promise<Response>((resolve) => (resolveFetch = resolve))
-		);
+		vi.mocked(fetch).mockImplementationOnce(() => new Promise<Response>((resolve) => (resolveFetch = resolve)));
 		const controller = new AbortController();
 		const aborted = fetchCharacters(cache, 'ja', controller.signal);
 		const kept = fetchCharacters(cache, 'ja');

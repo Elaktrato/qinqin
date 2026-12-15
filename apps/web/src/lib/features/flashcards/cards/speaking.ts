@@ -51,10 +51,12 @@ export function speakingFeedback(input: {
 	/** The voice's speech can be had as audio (#519): the AI voice, the natural voice, or the device voice in the Android app. */
 	voiceAudio?: boolean;
 }): SpeakingFeedback {
-	const compare: SpeakingCompare = input.model === 'clip' || (input.model === 'voice' && input.voiceAudio === true) ? 'model' : 'self';
+	const compare: SpeakingCompare =
+		input.model === 'clip' || (input.model === 'voice' && input.voiceAudio === true) ? 'model' : 'self';
 	const profile = profileOf(input.language);
 	let judge: SpeakingJudge = null;
-	if (eligibleForTone(input.language, pinyinReadings(input.readings)) && speakingPinyin(input.readings) !== null) judge = 'tones';
+	if (eligibleForTone(input.language, pinyinReadings(input.readings)) && speakingPinyin(input.readings) !== null)
+		judge = 'tones';
 	else if (profile.kana && input.accents > 0) judge = 'accent';
 	return { compare, judge };
 }

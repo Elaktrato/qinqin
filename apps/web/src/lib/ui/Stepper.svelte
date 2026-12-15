@@ -76,8 +76,10 @@
 		aria-label="{lessLabel}: {label}"
 		disabled={value <= min}
 		onclick={() => set(by(-1))}
-		{onkeydown}><Icon name="minus" size="m" /></button
+		{onkeydown}
 	>
+		<Icon name="minus" size="m" />
+	</button>
 	{#if big}
 		<span class="amount">
 			<output class="value" aria-live="polite" aria-atomic="true">{format(value)}</output>
@@ -92,8 +94,10 @@
 		aria-label="{moreLabel}: {label}"
 		disabled={value >= max}
 		onclick={() => set(by(1))}
-		{onkeydown}><Icon name="add" size="m" /></button
+		{onkeydown}
 	>
+		<Icon name="add" size="m" />
+	</button>
 </div>
 
 <style>

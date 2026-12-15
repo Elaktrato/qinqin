@@ -20,7 +20,15 @@ beforeEach(() => {
 	ctx = testContext();
 	vi.spyOn(ctx.session.workspaces, 'setSettings').mockResolvedValue({} as never);
 	vi.mocked(starterSets).mockResolvedValue([
-		{ id: 'starter-ja', language: 'ja', name: 'Starter words (Japanese)', license: 'CC0-1.0', attribution: 'x', wordCount: 55, humanReviewed: false }
+		{
+			id: 'starter-ja',
+			language: 'ja',
+			name: 'Starter words (Japanese)',
+			license: 'CC0-1.0',
+			attribution: 'x',
+			wordCount: 55,
+			humanReviewed: false
+		}
 	]);
 });
 afterEach(() => {
@@ -45,13 +53,17 @@ describe('Settings → Study → Starter mode (#214)', () => {
 	it('saves the switch as a merge patch', async () => {
 		open('ja');
 		await fireEvent.click(screen.getByTestId('starter-enabled'));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { starter: { enabled: true } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { starter: { enabled: true } })
+		);
 	});
 
 	it('saves the scope', async () => {
 		open('ja', { starter: { enabled: true } });
 		await fireEvent.change(screen.getByLabelText('Applies to'), { target: { value: 'all' } });
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { starter: { scope: 'all' } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { starter: { scope: 'all' } })
+		);
 	});
 
 	it('offers the Starter words to add when the language has a set', async () => {

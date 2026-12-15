@@ -17,7 +17,16 @@ describe('TwoFactorManage', () => {
 		const ctx = testContext();
 		ctx.app.auth.set({
 			token: 'tok',
-			user: { id: 1, username: 'alice', admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't', mfa: { totp: true, email: false, recoveryCodesLeft: 7, passkeys: 0 } } as never
+			user: {
+				id: 1,
+				username: 'alice',
+				admin: false,
+				email: null,
+				emailVerified: false,
+				mustChangePassword: false,
+				createdAt: 't',
+				mfa: { totp: true, email: false, recoveryCodesLeft: 7, passkeys: 0 }
+			} as never
 		});
 		render(TwoFactorManage, { props: { options }, context: ctx.context });
 		expect(screen.getByText('Authenticator app').closest('.row, div, li')?.textContent).toContain('On');

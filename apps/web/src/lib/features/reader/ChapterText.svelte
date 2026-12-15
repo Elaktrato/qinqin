@@ -69,7 +69,13 @@
 	} = $props();
 
 	type Span = { start: number; end: number };
-	function planOf(runs: Run[], drawn: Highlight[], list: readonly Piece[], ranges: readonly WordRange[], upright: readonly Span[]) {
+	function planOf(
+		runs: Run[],
+		drawn: Highlight[],
+		list: readonly Piece[],
+		ranges: readonly WordRange[],
+		upright: readonly Span[]
+	) {
 		return planParagraph(runs, drawn, list, display.bookRuby, ranges, upright);
 	}
 
@@ -152,7 +158,31 @@
 	});
 </script>
 
-{#snippet piece(s: PlanSeg)}{#if s.highlight}<mark data-o={s.startInRun} data-h={s.highlight.id} class="hl {s.highlight.color}" class:noted={s.noteMark} class:tcy={s.upright}>{s.text}</mark>{:else if s.rt !== undefined}<ruby data-o={s.startInRun} class="gen" class:w-new={s.word === 'new'} class:w-learning={s.word === 'learning'} class:w-end={s.wordEnd}>{s.text}<rt class:concealed={s.concealed}>{s.rt}</rt></ruby>{:else}<span data-o={s.startInRun} class:w-new={s.word === 'new'} class:w-learning={s.word === 'learning'} class:w-end={s.wordEnd} class:tcy={s.upright}>{s.text}</span>{/if}{/snippet}
+{#snippet piece(s: PlanSeg)}{#if s.highlight}<mark
+			data-o={s.startInRun}
+			data-h={s.highlight.id}
+			class="hl {s.highlight.color}"
+			class:noted={s.noteMark}
+			class:tcy={s.upright}
+		>
+			{s.text}
+		</mark>{:else if s.rt !== undefined}<ruby
+			data-o={s.startInRun}
+			class="gen"
+			class:w-new={s.word === 'new'}
+			class:w-learning={s.word === 'learning'}
+			class:w-end={s.wordEnd}
+		>
+			{s.text}<rt class:concealed={s.concealed}>{s.rt}</rt>
+		</ruby>{:else}<span
+			data-o={s.startInRun}
+			class:w-new={s.word === 'new'}
+			class:w-learning={s.word === 'learning'}
+			class:w-end={s.wordEnd}
+			class:tcy={s.upright}
+		>
+			{s.text}
+		</span>{/if}{/snippet}
 
 <div
 	class="chapter-text"
@@ -170,7 +200,28 @@
 		{@const ranges = words.get(p) ?? []}
 		{@const upright = uprightOf(runs)}
 		<!-- One <p> per paragraph whatever its content: the position observers watch these elements. -->
-		<p data-p={p} class:bookmarked={marked.has(p)}>{#if drawn.length > 0 || ranges.length > 0 || upright.length > 0 || list.some((x) => x.source === 'dict')}{#each planOf(runs, drawn, list, ranges, upright) as g (g.run)}{#if g.ruby}<ruby data-r={g.run}>{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}<rt class:concealed={g.bookConcealed}>{g.ruby}</rt></ruby>{:else}<span data-r={g.run}>{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}</span>{/if}{/each}{:else}{#each runs as run, r (r)}{#if run.ruby && display.bookRuby}<ruby data-r={r}>{run.text}<rt class:concealed={list.find((x) => x.source === 'book' && x.start === bookStart(runs, r))?.concealed}>{run.ruby}</rt></ruby>{:else}<span data-r={r}>{run.text}</span>{/if}{/each}{/if}</p>
+		<p data-p={p} class:bookmarked={marked.has(p)}>
+			{#if drawn.length > 0 || ranges.length > 0 || upright.length > 0 || list.some((x) => x.source === 'dict')}{#each planOf(runs, drawn, list, ranges, upright) as g (g.run)}{#if g.ruby}<ruby
+							data-r={g.run}
+						>
+							{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}<rt
+								class:concealed={g.bookConcealed}
+							>
+								{g.ruby}
+							</rt>
+						</ruby>{:else}<span data-r={g.run}>
+							{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}
+						</span>{/if}{/each}{:else}{#each runs as run, r (r)}{#if run.ruby && display.bookRuby}<ruby
+							data-r={r}
+						>
+							{run.text}<rt
+								class:concealed={list.find((x) => x.source === 'book' && x.start === bookStart(runs, r))
+									?.concealed}
+							>
+								{run.ruby}
+							</rt>
+						</ruby>{:else}<span data-r={r}>{run.text}</span>{/if}{/each}{/if}
+		</p>
 	{/each}
 </div>
 

@@ -71,7 +71,8 @@ export async function login(base: string, username: string, password: string): P
 		body: JSON.stringify({ username, password, deviceName: 'e2e' })
 	});
 	const body = (await res.json()) as { status?: string; token?: string };
-	if (!res.ok || body.status !== 'ok' || !body.token) throw new Error(`login ${username}: ${res.status} ${JSON.stringify(body)}`);
+	if (!res.ok || body.status !== 'ok' || !body.token)
+		throw new Error(`login ${username}: ${res.status} ${JSON.stringify(body)}`);
 	return body.token;
 }
 
@@ -111,7 +112,8 @@ export async function browserSession(base: string, username: string, password: s
 	const line = res.headers.get('set-cookie') ?? '';
 	const [pair] = line.split(';');
 	const eq = pair.indexOf('=');
-	if (!res.ok || !body.session || eq < 0) throw new Error(`browser sign-in ${username}: ${res.status} ${JSON.stringify(body)}`);
+	if (!res.ok || !body.session || eq < 0)
+		throw new Error(`browser sign-in ${username}: ${res.status} ${JSON.stringify(body)}`);
 	return { cookie: { name: pair.slice(0, eq), value: pair.slice(eq + 1) }, key: body.session };
 }
 
@@ -140,12 +142,18 @@ export async function sessionState(origin: string, username: string, password: s
 
 /** Signs a page's browser in as another user: its cookie replaces the context's, its key is set before every load. */
 export async function signInPage(
-	page: { context(): { addCookies(c: ReturnType<typeof sessionStorageState>['cookies']): Promise<void> }; addInitScript(fn: (key: string) => void, arg: string): Promise<unknown> },
+	page: {
+		context(): { addCookies(c: ReturnType<typeof sessionStorageState>['cookies']): Promise<void> };
+		addInitScript(fn: (key: string) => void, arg: string): Promise<unknown>;
+	},
 	origin: string,
 	username: string,
 	password: string
 ): Promise<void> {
 	const state = await sessionState(origin, username, password);
 	await page.context().addCookies(state.cookies);
-	await page.addInitScript((key) => localStorage.setItem('qinqin.sessionKey', key), state.origins[0].localStorage[0].value);
+	await page.addInitScript(
+		(key) => localStorage.setItem('qinqin.sessionKey', key),
+		state.origins[0].localStorage[0].value
+	);
 }

@@ -56,7 +56,8 @@ describe('pictureFor', () => {
 });
 
 describe('onlineOrKept (#274)', () => {
-	const kept = (answer: EntryPicture | null | undefined) => ({ lookup: vi.fn(async () => answer) }) as unknown as OfflinePictures;
+	const kept = (answer: EntryPicture | null | undefined) =>
+		({ lookup: vi.fn(async () => answer) }) as unknown as OfflinePictures;
 
 	it('asks the server first and does not look at the kept packages when it answers', async () => {
 		const offline = kept(null);
@@ -66,15 +67,23 @@ describe('onlineOrKept (#274)', () => {
 
 	it('answers from the kept packages when the server cannot be reached', async () => {
 		const pear = { ...apple, concept: '1F350' };
-		expect(await onlineOrKept(1, kept(pear), async () => Promise.reject(new TypeError('Failed to fetch')))).toBe(pear);
+		expect(await onlineOrKept(1, kept(pear), async () => Promise.reject(new TypeError('Failed to fetch')))).toBe(
+			pear
+		);
 		expect(await onlineOrKept(1, kept(pear), async () => Promise.reject(new ApiError(503, 'down')))).toBe(pear);
-		expect(await onlineOrKept(1, kept(null), async () => Promise.reject(new TypeError('Failed to fetch')))).toBeNull();
+		expect(
+			await onlineOrKept(1, kept(null), async () => Promise.reject(new TypeError('Failed to fetch')))
+		).toBeNull();
 	});
 
 	it('keeps the error when nothing is kept or the server refused', async () => {
-		await expect(onlineOrKept(1, kept(undefined), async () => Promise.reject(new TypeError('Failed to fetch')))).rejects.toThrow('Failed to fetch');
+		await expect(
+			onlineOrKept(1, kept(undefined), async () => Promise.reject(new TypeError('Failed to fetch')))
+		).rejects.toThrow('Failed to fetch');
 		const offline = kept(apple);
-		await expect(onlineOrKept(1, offline, async () => Promise.reject(new ApiError(404, 'gone')))).rejects.toBeInstanceOf(ApiError);
+		await expect(
+			onlineOrKept(1, offline, async () => Promise.reject(new ApiError(404, 'gone')))
+		).rejects.toBeInstanceOf(ApiError);
 		expect(offline.lookup).not.toHaveBeenCalled();
 	});
 });
@@ -94,7 +103,9 @@ describe('reportPicture (#274)', () => {
 	it('changes nothing when the report fails', async () => {
 		const cache = new PictureCache({ reset: vi.fn(), noteReported: vi.fn() } as unknown as OfflinePictures);
 		cache.loaded.set(7, apple);
-		await expect(reportPicture(cache, 7, apple, 'wrong', async () => Promise.reject(new Error('offline')))).rejects.toThrow();
+		await expect(
+			reportPicture(cache, 7, apple, 'wrong', async () => Promise.reject(new Error('offline')))
+		).rejects.toThrow();
 		expect(cache.peek(7)).toBe(apple);
 	});
 });

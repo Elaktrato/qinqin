@@ -91,7 +91,9 @@
 			onkeydown={onFieldKeydown}
 		/>
 		<div class="row">
-			<Button variant="primary" disabled={busy !== ''} aria-busy={busy === 'save'} onclick={() => void save()}>{t('common.action.save')}</Button>
+			<Button variant="primary" disabled={busy !== ''} aria-busy={busy === 'save'} onclick={() => void save()}>
+				{t('common.action.save')}
+			</Button>
 			<Button disabled={busy !== ''} onclick={() => (editing = false)}>{t('common.action.cancel')}</Button>
 		</div>
 	{:else}
@@ -102,12 +104,12 @@
 			<p class="none">{t('entry.translation.none')}</p>
 		{/if}
 		<div class="row">
-			<Button disabled={busy !== ''} onclick={() => void startEdit()}
-				>{sentence.translation ? t('entry.translation.edit') : t('entry.translation.add')}</Button
-			>
-			<Button disabled={busy !== ''} aria-busy={busy === 'ai'} onclick={() => void askAi()}
-				>{busy === 'ai' ? t('entry.translation.aiWorking') : t('entry.translation.ai')}</Button
-			>
+			<Button disabled={busy !== ''} onclick={() => void startEdit()}>
+				{sentence.translation ? t('entry.translation.edit') : t('entry.translation.add')}
+			</Button>
+			<Button disabled={busy !== ''} aria-busy={busy === 'ai'} onclick={() => void askAi()}>
+				{busy === 'ai' ? t('entry.translation.aiWorking') : t('entry.translation.ai')}
+			</Button>
 		</div>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{/if}

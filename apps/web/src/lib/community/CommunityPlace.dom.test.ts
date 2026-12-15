@@ -61,9 +61,18 @@ describe('CommunityPlace', () => {
 	it('four underline tabs; Activity lists the community pages', () => {
 		render(CommunityPlace, { context: ctxWith(true).context });
 		expect(screen.getByRole('heading', { level: 1, name: 'Community' })).toBeTruthy();
-		expect(screen.getAllByRole('tab').map((t) => t.textContent?.trim())).toEqual(['Activity', 'Groups', 'Friends', 'Shared']);
+		expect(screen.getAllByRole('tab').map((t) => t.textContent?.trim())).toEqual([
+			'Activity',
+			'Groups',
+			'Friends',
+			'Shared'
+		]);
 		const nav = screen.getByRole('navigation', { name: 'Activity' });
-		expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/challenges', '/assignments', '/shared-journal', '/announcements']);
+		expect(
+			within(nav)
+				.getAllByRole('link')
+				.map((a) => a.getAttribute('href'))
+		).toEqual(['/challenges', '/assignments', '/shared-journal', '/announcements']);
 	});
 
 	it('without social: no Friends tab and no Challenges', () => {
@@ -82,7 +91,9 @@ describe('CommunityPlace', () => {
 		render(CommunityPlace, { props: { tab: 'friends' }, context: ctxWith(true).context });
 		expect((await screen.findByRole('link', { name: /mei/ })).getAttribute('href')).toBe('/people/7');
 		expect(screen.getByRole('link', { name: /Add a friend/ }).getAttribute('href')).toBe('/community/add-friend');
-		expect(screen.getByRole('link', { name: 'Change what you share' }).getAttribute('href')).toBe('/community/sharing');
+		expect(screen.getByRole('link', { name: 'Change what you share' }).getAttribute('href')).toBe(
+			'/community/sharing'
+		);
 		await fireEvent.click(screen.getByRole('button', { name: "Accept ana's request" }));
 		await waitFor(() => expect(friends.acceptRequest).toHaveBeenCalledWith(31));
 		expect(await screen.findByText('You and ana are friends now.')).toBeTruthy();
@@ -92,13 +103,61 @@ describe('CommunityPlace', () => {
 		vi.useFakeTimers({ toFake: ['Date'] });
 		vi.setSystemTime(new Date(2026, 11, 5, 12));
 		try {
-			const me = { kind: 'reviews' as const, workspaceId: 1, language: 'zh', target: 80, course: '', unit: '', amount: 40, met: false };
-			const c = { id: 6, groupId: 4, groupName: 'Book club', name: 'Reach your unit', start: '2026-12-01', end: '2026-12-08', total: null, ranking: false,
-				mine: false, canDelete: false, participants: 3, me, notice: null };
+			const me = {
+				kind: 'reviews' as const,
+				workspaceId: 1,
+				language: 'zh',
+				target: 80,
+				course: '',
+				unit: '',
+				amount: 40,
+				met: false
+			};
+			const c = {
+				id: 6,
+				groupId: 4,
+				groupName: 'Book club',
+				name: 'Reach your unit',
+				start: '2026-12-01',
+				end: '2026-12-08',
+				total: null,
+				ranking: false,
+				mine: false,
+				canDelete: false,
+				participants: 3,
+				me,
+				notice: null
+			};
 			vi.mocked(challenges.loadChallenges).mockResolvedValue({ groups: [], challenges: [c], kinds: [] });
-			vi.mocked(groups.myGroups).mockResolvedValue([{ id: 4, name: 'Book club', description: '', locked: false, memberCount: 6, admins: [], role: 'member', status: 'active', joinedAt: null }]);
-			const item = { id: 'm:1:streak:30', userId: 7, username: 'mei', kind: 'streak' as const, day: '2026-12-04', language: 'zh', streak: 30, course: null, part: null,
-				level: null, scheme: null, deck: null, reactions: 2, reacted: false };
+			vi.mocked(groups.myGroups).mockResolvedValue([
+				{
+					id: 4,
+					name: 'Book club',
+					description: '',
+					locked: false,
+					memberCount: 6,
+					admins: [],
+					role: 'member',
+					status: 'active',
+					joinedAt: null
+				}
+			]);
+			const item = {
+				id: 'm:1:streak:30',
+				userId: 7,
+				username: 'mei',
+				kind: 'streak' as const,
+				day: '2026-12-04',
+				language: 'zh',
+				streak: 30,
+				course: null,
+				part: null,
+				level: null,
+				scheme: null,
+				deck: null,
+				reactions: 2,
+				reacted: false
+			};
 			vi.mocked(feed.groupFeed).mockResolvedValue([item]);
 			vi.mocked(feed.reactToItem).mockResolvedValue({ reactions: 3, reacted: true });
 			render(CommunityPlace, { context: ctxWith(true).context });
@@ -121,12 +180,43 @@ describe('CommunityPlace', () => {
 			return { list, current: list[0] };
 		});
 		vi.mocked(decks.listSharedDecks).mockResolvedValue([
-			{ id: 9, sourceId: 's', version: 1, name: 'Market words', description: '', language: 'zh', level: 'HSK 2', licence: 'CC0-1.0', author: 'ana',
-				cardTypes: [], wordCount: 84, group: null, status: 'published', mine: false, hidden: false, rating: { average: 4.8, count: 23 } }
+			{
+				id: 9,
+				sourceId: 's',
+				version: 1,
+				name: 'Market words',
+				description: '',
+				language: 'zh',
+				level: 'HSK 2',
+				licence: 'CC0-1.0',
+				author: 'ana',
+				cardTypes: [],
+				wordCount: 84,
+				group: null,
+				status: 'published',
+				mine: false,
+				hidden: false,
+				rating: { average: 4.8, count: 23 }
+			}
 		]);
 		vi.mocked(notes.loadNotesForWords).mockResolvedValue([
-			{ id: 3, entryId: 70, text: 'Sun and moon together: bright.', language: 'en', group: null, allGroups: false, anonymous: true, author: null, mine: false,
-				votes: 17, voted: false, hidden: false, createdAt: 't', updatedAt: 't', headword: '明' }
+			{
+				id: 3,
+				entryId: 70,
+				text: 'Sun and moon together: bright.',
+				language: 'en',
+				group: null,
+				allGroups: false,
+				anonymous: true,
+				author: null,
+				mine: false,
+				votes: 17,
+				voted: false,
+				hidden: false,
+				createdAt: 't',
+				updatedAt: 't',
+				headword: '明'
+			}
 		]);
 		render(CommunityPlace, { props: { tab: 'shared' }, context: ctx.context });
 		const deck = await screen.findByRole('link', { name: /Market words/ });

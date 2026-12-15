@@ -31,7 +31,12 @@ function review(id: string, grade: ReviewGrade = 3): ReviewEvent {
 	return build.review({ id, grade, workspaceId: 7, ts: '2026-11-22T09:00:00.000Z', cardId: 'c0' });
 }
 
-function step(pos: number, queue: readonly FlowItem[], grade: ReviewGrade, extra: Partial<GradedStep> = {}): GradedStep {
+function step(
+	pos: number,
+	queue: readonly FlowItem[],
+	grade: ReviewGrade,
+	extra: Partial<GradedStep> = {}
+): GradedStep {
 	return {
 		pos,
 		item: queue[pos],
@@ -157,7 +162,10 @@ describe('regradeQueue', () => {
 	});
 
 	it('keeps the tier and the cloze showing on the re-show', () => {
-		const queue = [item('c0', { kind: 'cloze', clozeSentenceId: 5, clozeMode: 'type', tier: 2 }), ...many(5).slice(1)];
+		const queue = [
+			item('c0', { kind: 'cloze', clozeSentenceId: 5, clozeMode: 'type', tier: 2 }),
+			...many(5).slice(1)
+		];
 		const next = regradeQueue(queue, 1, step(0, queue, 3), 1);
 		expect(next.find((i) => i.reshow === 1)).toMatchObject({ clozeSentenceId: 5, clozeMode: 'type', tier: 2 });
 	});
@@ -216,7 +224,7 @@ describe('suspending from a session (#302)', () => {
 });
 
 describe('a leech suspended at its answer (#66)', () => {
-	it('takes the card\'s showings at or after the frontier out; earlier ones stay', () => {
+	it("takes the card's showings at or after the frontier out; earlier ones stay", () => {
 		const queue = [item('b'), item('a'), item('c'), item('b', { reshow: 1 }), item('d')];
 		const next = dropUpcoming(queue, 2, 'b');
 		expect(ids(next)).toEqual(['b', 'a', 'c', 'd']);

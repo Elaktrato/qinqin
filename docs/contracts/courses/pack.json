@@ -1818,6 +1818,1377 @@
     ]
    },
    "error": "unknown field \"words\""
+  },
+  {
+   "name": "notes, a choice, checks and sentences to build are accepted",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "choice": "reading",
+          "checks": [
+           {
+            "prompt": {
+             "en": "Which?"
+            },
+            "say": "妈",
+            "answer": {
+             "en": "1st tone"
+            },
+            "wrong": [
+             {
+              "en": "3rd tone"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "我",
+           "是"
+          ],
+          "reading": "wǒ shì",
+          "translation": {
+           "en": "I am"
+          }
+         }
+        ],
+        "for": "pinyin"
+       }
+      ]
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "name": "a unit for an unknown notation is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "for": "wade-giles",
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "for \"wade-giles\""
+  },
+  {
+   "name": "an unknown set-up choice is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "choice": "font"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "choice \"font\""
+  },
+  {
+   "name": "a note without pages is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "0 pages"
+  },
+  {
+   "name": "a check whose wrong answer is the answer is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "a"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "a wrong answer is the answer"
+  },
+  {
+   "name": "a sentence to build needs two tiles",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "build": [
+         {
+          "tiles": [
+           "我"
+          ],
+          "translation": {
+           "en": "I"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "1 tiles"
+  },
+  {
+   "name": "a Chinese example's reading must be pinyin",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "你好",
+              "reading": "hello there",
+              "translation": {
+               "en": "hi"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is not pinyin"
+  },
+  {
+   "name": "a check with the same wrong answer twice is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             },
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is there twice"
+  },
+  {
+   "name": "a note id longer than 59 bytes is refused (its lesson is note-<id>)",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is longer than 59 bytes"
+  },
+  {
+   "name": "a unit for a reading notation is for a Chinese course only",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "for": "bopomofo"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "for a Chinese course only"
+  },
+  {
+   "name": "Taiwan readings: a line's taiwan and the course's word table are accepted",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "xīngqīyī",
+              "taiwan": "xīngqíyī",
+              "translation": {
+               "en": "Monday"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "今天",
+           "星期一"
+          ],
+          "reading": "Jīntiān xīngqīyī.",
+          "taiwan": "Jīntiān xīngqíyī.",
+          "translation": {
+           "en": "Today is Monday."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "taiwan": {
+     "星期": "xīng qí",
+     "垃圾": "lè sè"
+    }
+   },
+   "error": null
+  },
+  {
+   "name": "a Taiwan reading is for a Chinese course only",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "xīngqīyī",
+              "taiwan": "xīngqíyī",
+              "translation": {
+               "en": "Monday"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "for a Chinese course only"
+  },
+  {
+   "name": "the course's Taiwan table is for a Chinese course only",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "今日",
+              "reading": "kyō",
+              "translation": {
+               "en": "today"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "taiwan": {
+     "星期": "xīng qí"
+    }
+   },
+   "error": "taiwan is for a Chinese course only"
+  },
+  {
+   "name": "a Taiwan reading that is not pinyin is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "xīngqīyī",
+              "taiwan": "ㄒㄧㄥ",
+              "translation": {
+               "en": "Monday"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "Taiwan reading"
+  },
+  {
+   "name": "a Taiwan reading without a reading is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "",
+              "taiwan": "xīngqíyī",
+              "translation": {
+               "en": "Monday"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "a Taiwan reading without a reading"
+  },
+  {
+   "name": "a Taiwan reading equal to the reading is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "今天",
+              "reading": "jīntiān",
+              "taiwan": "jīntiān",
+              "translation": {
+               "en": "today"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is the reading"
+  },
+  {
+   "name": "a Taiwan table word with a space is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "xīngqīyī",
+              "taiwan": "xīngqíyī",
+              "translation": {
+               "en": "Monday"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "taiwan": {
+     "星 期": "xīng qí"
+    }
+   },
+   "error": "has a space"
+  },
+  {
+   "name": "a Taiwan table reading that is not pinyin is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "dates",
+        "title": {
+         "en": "Dates"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            },
+            "examples": [
+             {
+              "text": "星期一",
+              "reading": "xīngqīyī",
+              "taiwan": "xīngqíyī",
+              "translation": {
+               "en": "Monday"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "taiwan": {
+     "星期": "xing qx"
+    }
+   },
+   "error": "is not pinyin"
+  },
+  {
+   "name": "the script choice is for a Chinese course only",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ],
+          "choice": "script"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "choice \"script\" is not for a ja course"
+  },
+  {
+   "name": "a Japanese course may ask how to show the sounds (romaji)",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Chinese"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "welcome",
+        "title": {
+         "en": "Welcome"
+        },
+        "test": false,
+        "notes": [
+         {
+          "id": "n",
+          "title": {
+           "en": "Note"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Text."
+            }
+           }
+          ],
+          "checks": [
+           {
+            "prompt": {
+             "en": "?"
+            },
+            "answer": {
+             "en": "a"
+            },
+            "wrong": [
+             {
+              "en": "b"
+             }
+            ]
+           }
+          ],
+          "choice": "reading"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": null
   }
  ]
 }

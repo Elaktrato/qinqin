@@ -49,8 +49,11 @@ describe('tones/sandhi grading', () => {
 		const candidates = cleanReadings(g.readings);
 		const chars = tonePadLabels(g.written, g.chosen.length);
 		const verdict = toneVerdict(g.chosen, candidates, { chars, gradeSpoken: g.gradeSpoken });
-		expect({ correct: verdict.correct, wrong: verdict.wrong, marks: verdict.marks, spoken: verdict.spoken }).toEqual(
-			g.expect
-		);
+		expect({
+			correct: verdict.correct,
+			wrong: verdict.wrong,
+			marks: verdict.marks,
+			spoken: verdict.spoken
+		}).toEqual(g.expect);
 	});
 });

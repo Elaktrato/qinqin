@@ -55,7 +55,15 @@ describe('spacing', () => {
 	});
 
 	it('allows the tokens, zero and auto, and token-based sums', () => {
-		for (const v of ['0', '0 auto', 'var(--space-2)', '0 var(--space-3)', 'calc(var(--space-2) + 1px)', 'inherit', '0px']) {
+		for (const v of [
+			'0',
+			'0 auto',
+			'var(--space-2)',
+			'0 var(--space-3)',
+			'calc(var(--space-2) + 1px)',
+			'inherit',
+			'0px'
+		]) {
 			expect(rules(css(`.a{padding:${v}}`)), v).toEqual([]);
 		}
 		expect(rules(css('.a{margin:0 auto}'))).toEqual([]);
@@ -70,12 +78,15 @@ describe('spacing', () => {
 
 describe('the scan', () => {
 	it('reads only the style blocks of a Svelte file, and a CSS file whole, at the real line', () => {
-		const src = '<script>\nconst padding = "4px";\n</script>\n<p style="x">a</p>\n<style>\n\t.a {\n\t\tgap: 6px;\n\t\tfont-size: 12px;\n\t}\n</style>\n';
+		const src =
+			'<script>\nconst padding = "4px";\n</script>\n<p style="x">a</p>\n<style>\n\t.a {\n\t\tgap: 6px;\n\t\tfont-size: 12px;\n\t}\n</style>\n';
 		expect(sizeFindings(src, 'svelte')).toEqual([
 			{ rule: 'spacing', line: 7, text: 'gap: 6px' },
 			{ rule: 'font-size', line: 8, text: 'font-size: 12px' }
 		]);
-		expect(sizeFindings('.a {\n  border-radius: 3px;\n}\n', 'css')).toEqual([{ rule: 'radius', line: 2, text: 'border-radius: 3px' }]);
+		expect(sizeFindings('.a {\n  border-radius: 3px;\n}\n', 'css')).toEqual([
+			{ rule: 'radius', line: 2, text: 'border-radius: 3px' }
+		]);
 	});
 
 	it('skips comments, and reads rules inside media queries', () => {
@@ -86,7 +97,12 @@ describe('the scan', () => {
 
 describe('lowerBaseline', () => {
 	it('lowers a count, drops a clean file, and never raises or adds one', () => {
-		expect(lowerBaseline({ 'a.svelte': 3, 'b.svelte': 2, 'c.svelte': 1 }, { 'a.svelte': 1, 'b.svelte': 5, 'd.svelte': 4 })).toEqual({
+		expect(
+			lowerBaseline(
+				{ 'a.svelte': 3, 'b.svelte': 2, 'c.svelte': 1 },
+				{ 'a.svelte': 1, 'b.svelte': 5, 'd.svelte': 4 }
+			)
+		).toEqual({
 			'a.svelte': 1,
 			'b.svelte': 2
 		});

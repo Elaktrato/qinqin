@@ -342,3 +342,41 @@ func TestImportedTextsRoundTripThroughABackup(t *testing.T) {
 		t.Errorf("book files %d", len(ents))
 	}
 }
+
+// A PDF read on the device (#469, docs/contracts/library/pdf.json): its pages' text as JSON, previewed and stored as
+// one chapter per page; each chapter carries its page; a binary file sent as kind pdf is refused.
+func TestImportTextPDFPages(t *testing.T) {
+	ts, _ := newServer(t)
+	alice := registerUser(t, ts.URL, "alice", "")
+	ja := newWorkspace(t, ts.URL, alice, "ja", "")
+	payload := []byte(`{"title":"日本語の本","author":"","vertical":true,"pages":[` +
+		`{"page":1,"label":"1","text":"私は学校に行きます。\n水を飲みます。"},{"page":3,"label":"3","text":"学生は本を読みます。"}]}`)
+	fields := map[string]string{"workspace": ws(ja), "kind": "pdf", "preview": "1"}
+	r := importText(t, ts.URL, alice, fields, "本.pdf", payload)
+	var p previewBody
+	decodeJSON(t, r, &p)
+	if r.StatusCode != 200 || p.Title != "日本語の本" || p.Format != "pdf" || p.Source != "pdf" || p.Language != "ja" ||
+		p.ChapterCount != 2 || p.Chapters[1].Title != "p. 3" {
+		t.Fatalf("preview: %d %+v", r.StatusCode, p)
+	}
+	delete(fields, "preview")
+	r = importText(t, ts.URL, alice, fields, "本.pdf", payload)
+	var b libBook
+	decodeJSON(t, r, &b)
+	if r.StatusCode != 201 || b.Source != "pdf" || b.ChapterCount != 2 {
+		t.Fatalf("commit: %d %+v", r.StatusCode, b)
+	}
+	var ch struct {
+		Title    string `json:"title"`
+		Page     int    `json:"page"`
+		Vertical bool   `json:"vertical"`
+	}
+	decodeJSON(t, doJSON(t, "GET", ts.URL, fmt.Sprintf("/api/library/books/%d/chapters/1", b.ID), alice, nil), &ch)
+	if ch.Title != "p. 3" || ch.Page != 3 || !ch.Vertical {
+		t.Fatalf("chapter %+v", ch)
+	}
+	// The PDF file itself is never what kind pdf takes.
+	if r := importText(t, ts.URL, alice, fields, "a.pdf", []byte("%PDF-1.7\n%\xe2\xe3\xcf\xd3\n1 0 obj\n")); r.StatusCode != 415 || importErrCode(t, r) != "import_unsupported" {
+		t.Errorf("a PDF file as kind pdf: %d", r.StatusCode)
+	}
+}

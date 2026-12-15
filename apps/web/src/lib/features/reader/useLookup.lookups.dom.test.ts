@@ -34,7 +34,13 @@ vi.mock('./dom', async (orig) => ({
 import { LookupController } from './useLookup.svelte';
 
 const result = (entryId: number) => ({ entryId, term: 'x', matched: 'x', start: 0, end: 1 }) as unknown as LookupResult;
-const shown = (ids: number[]): HoverShown => ({ span: { p: 0, start: 0, end: 1 }, text: '马', offset: 0, results: ids.map(result), error: '' });
+const shown = (ids: number[]): HoverShown => ({
+	span: { p: 0, start: 0, end: 1 },
+	text: '马',
+	offset: 0,
+	results: ids.map(result),
+	error: ''
+});
 
 const mouse = { pointerType: 'mouse' } as PointerEvent;
 let onLookup: ReturnType<typeof vi.fn<(entryId: number, mode: 'hover' | 'selection') => void>>;
@@ -119,7 +125,12 @@ describe('LookupController lookup history hooks', () => {
 	});
 
 	it('without onLookup nothing breaks', () => {
-		const plain = new LookupController({ container: () => null, lang: () => 'zh', textLang: () => 'zh', runsOf: () => undefined });
+		const plain = new LookupController({
+			container: () => null,
+			lang: () => 'zh',
+			textLang: () => 'zh',
+			runsOf: () => undefined
+		});
 		expect(plain.stack.frames).toEqual([]);
 	});
 });

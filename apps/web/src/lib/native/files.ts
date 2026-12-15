@@ -81,7 +81,11 @@ export function fileNameFrom(header: string | null, fallback: string): string {
  * downloadUrl downloads a same-origin address (a one-time backup ticket, which needs no bearer token). A browser
  * navigates to it (`assign`, replaceable for tests); in the shell the page fetches it and saves the answer.
  */
-export async function downloadUrl(url: string, fallbackName: string, assign: (url: string) => void = (u) => location.assign(u)): Promise<SaveResult> {
+export async function downloadUrl(
+	url: string,
+	fallbackName: string,
+	assign: (url: string) => void = (u) => location.assign(u)
+): Promise<SaveResult> {
 	if (files() === null) {
 		assign(url);
 		return 'saved';

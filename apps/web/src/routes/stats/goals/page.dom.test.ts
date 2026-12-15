@@ -60,10 +60,18 @@ function view(extra: Partial<GoalView> = {}): GoalView {
 		newer: false,
 		today: day(TODAY, 'open', 0.68),
 		streak: { current: 12, todayMet: false, capped: false },
-		week: shares.map((s, i) => day(addDays(TODAY, i - 6), i === 6 ? 'open' : s >= 1 ? 'met' : i === 4 ? 'vacation' : 'missed', i === 4 ? 0 : s)),
+		week: shares.map((s, i) =>
+			day(
+				addDays(TODAY, i - 6),
+				i === 6 ? 'open' : s >= 1 ? 'met' : i === 4 ? 'vacation' : 'missed',
+				i === 4 ? 0 : s
+			)
+		),
 		sources: [REVIEW],
 		limitsNew: 20,
-		others: [{ id: 'b', day: { ...day(TODAY, 'open', 0.6), metric: 'flashcards:studyTime', target: 20, amount: 12 } }],
+		others: [
+			{ id: 'b', day: { ...day(TODAY, 'open', 0.6), metric: 'flashcards:studyTime', target: 20, amount: 12 } }
+		],
 		activityError: null,
 		...extra
 	};
@@ -71,9 +79,21 @@ function view(extra: Partial<GoalView> = {}): GoalView {
 
 beforeEach(() => {
 	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'w1' } as never });
-	ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }, { id: 'stats', enabled: true }], status: 'ready' });
+	ctx.session.features.set({
+		list: [
+			{ id: 'flashcards', enabled: true },
+			{ id: 'stats', enabled: true }
+		],
+		status: 'ready'
+	});
 	vi.mocked(loadGoalStatus).mockResolvedValue(view());
-	vi.mocked(fetchActivity).mockResolvedValue({ from: TODAY, to: TODAY, timeZone: 'UTC', sources: [REVIEW], cells: [] });
+	vi.mocked(fetchActivity).mockResolvedValue({
+		from: TODAY,
+		to: TODAY,
+		timeZone: 'UTC',
+		sources: [REVIEW],
+		cells: []
+	});
 	vi.mocked(loadStudyPlan).mockResolvedValue({ kind: 'none' });
 	vi.mocked(saveGoals).mockResolvedValue();
 });
@@ -100,7 +120,9 @@ describe('Progress → Goals (#363)', () => {
 	it('the last seven days as named rings, the met line with the streak and Plan a break', async () => {
 		await ready();
 		const week = screen.getByRole('list', { name: 'The last seven days' });
-		const names = within(week).getAllByRole('img').map((img) => img.getAttribute('aria-label'));
+		const names = within(week)
+			.getAllByRole('img')
+			.map((img) => img.getAttribute('aria-label'));
 		expect(names).toHaveLength(7);
 		expect(names[4]).toMatch(/: on a break$/);
 		expect(names[6]).toBe('Today: 68% of the main goal');
@@ -135,11 +157,16 @@ describe('Progress → Goals (#363)', () => {
 		const sheet = await screen.findByRole('dialog', { name: 'Goal' });
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Make main goal' }));
 		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(1));
-		expect(vi.mocked(saveGoals).mock.calls[0][2].history.at(-1)).toMatchObject({ metric: 'flashcards:studyTime', target: 20 });
+		expect(vi.mocked(saveGoals).mock.calls[0][2].history.at(-1)).toMatchObject({
+			metric: 'flashcards:studyTime',
+			target: 20
+		});
 	});
 
 	it('without a goal: the empty state sets one', async () => {
-		vi.mocked(loadGoalStatus).mockResolvedValue(view({ row: null, today: day(TODAY, 'none', 0), others: [], streak: null, week: [] }));
+		vi.mocked(loadGoalStatus).mockResolvedValue(
+			view({ row: null, today: day(TODAY, 'none', 0), others: [], streak: null, week: [] })
+		);
 		render(GoalsPage, { context: ctx.context });
 		await screen.findByRole('heading', { name: 'No daily goal yet' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set a daily goal' }));

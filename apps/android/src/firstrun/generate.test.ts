@@ -3,13 +3,23 @@ import { describe, expect, it } from 'vitest';
 import { cssVariables, derive } from '../../../web/src/lib/theme/derive';
 import { fallbackTheme } from '../../../web/src/lib/theme/fallback';
 import { FIRST_RUN_KEYS } from '../../../web/src/lib/native/firstRunKeys';
+import { readLanguage } from '../../../web/scripts/catalogue.mjs';
 import { FIRST_RUN_LANGUAGES, inlineLogo, inlineMessages, pickMessages, tokensCss } from './generate';
 
 // #405: the first-run screen's colours and words come from the web app at build time (build-first-run.mjs): the
 // CSS variables of the compiled-in qinqin Day and Night (the same derive rule as the web), and the messages of the
 // web catalogue. Nothing is declared by hand, so a token or a translation reaches the screen with the next build.
-const catalogue = (lang: string): Record<string, string> =>
-	JSON.parse(readFileSync(new URL(`../../../web/src/lib/i18n/messages/${lang}.json`, import.meta.url), 'utf8'));
+// Each language is read once per file: readLanguage merges every area file of the catalogue (tens of milliseconds),
+// and the key-by-key comparison below asks for it about 135 times.
+const catalogues = new Map<string, Record<string, string>>();
+const catalogue = (lang: string): Record<string, string> => {
+	let cat = catalogues.get(lang);
+	if (!cat) {
+		cat = readLanguage(lang);
+		catalogues.set(lang, cat);
+	}
+	return cat;
+};
 
 describe('tokensCss', () => {
 	const css = tokensCss();
@@ -52,7 +62,9 @@ describe('inlineMessages', () => {
 	it('fills the page’s JSON block, escaping what could end the script element', () => {
 		const html = '<head><script id="messages" type="application/json"></script></head>';
 		const out = inlineMessages(html, { en: { 'app.firstRun.title': 'a </script> b' } });
-		expect(out).toContain('<script id="messages" type="application/json">{"en":{"app.firstRun.title":"a \\u003c/script> b"}}</script>');
+		expect(out).toContain(
+			'<script id="messages" type="application/json">{"en":{"app.firstRun.title":"a \\u003c/script> b"}}</script>'
+		);
 		expect(() => inlineMessages('<head></head>', {})).toThrow(/messages/);
 	});
 });
@@ -61,7 +73,9 @@ describe('inlineLogo', () => {
 	it('draws the web app’s logo outline in the text colour, hidden from readers (the title names the app)', () => {
 		const svg = readFileSync(new URL('../../../web/src/lib/assets/qinqin-logo.svg', import.meta.url), 'utf8');
 		const out = inlineLogo('<span class="logo" id="logo"></span>', svg);
-		expect(out).toMatch(/^<span class="logo" id="logo"><svg viewBox="0 0 1080 1080" width="96" height="96" fill="currentColor" aria-hidden="true" focusable="false"><path d="M390/);
+		expect(out).toMatch(
+			/^<span class="logo" id="logo"><svg viewBox="0 0 1080 1080" width="96" height="96" fill="currentColor" aria-hidden="true" focusable="false"><path d="M390/
+		);
 		expect(out).not.toContain('#000000');
 		expect(() => inlineLogo('<span class="logo" id="logo"></span>', '<svg></svg>')).toThrow(/outline/);
 	});

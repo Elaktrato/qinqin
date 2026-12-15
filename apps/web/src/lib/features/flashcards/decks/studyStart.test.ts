@@ -27,7 +27,12 @@ describe('deckSessionConfig', () => {
 	});
 
 	it('is a deck session even when the saved setup studies a level', () => {
-		const config = deckSessionConfig({ ...SETUP, mode: 'levels', schemeId: 3, levelName: 'HSK 1' }, 'd1', ['vocab'], '/');
+		const config = deckSessionConfig(
+			{ ...SETUP, mode: 'levels', schemeId: 3, levelName: 'HSK 1' },
+			'd1',
+			['vocab'],
+			'/'
+		);
 		expect(config.mode).toBe('decks');
 	});
 });
@@ -35,7 +40,13 @@ describe('deckSessionConfig', () => {
 describe('levelSessionConfig', () => {
 	it('is a levels session whose kinds always contain vocab and never reverse or cloze', () => {
 		const config = levelSessionConfig({ ...SETUP, cardTypes: ['writing'] }, 5, 'HSK 2', '/flashcards/system/x');
-		expect(config).toMatchObject({ mode: 'levels', schemeId: 5, levelName: 'HSK 2', newLimit: 7, from: '/flashcards/system/x' });
+		expect(config).toMatchObject({
+			mode: 'levels',
+			schemeId: 5,
+			levelName: 'HSK 2',
+			newLimit: 7,
+			from: '/flashcards/system/x'
+		});
 		expect(config.cardTypes).toEqual(['vocab', 'writing']);
 	});
 	it('does not duplicate vocab', () => {
@@ -50,7 +61,10 @@ describe('a fresh seed per started session (#132 review)', () => {
 	});
 
 	it('draws a random seed when none is given', () => {
-		for (const config of [deckSessionConfig(defaultSetup(), 'd1', ['vocab'], '/'), levelSessionConfig(defaultSetup(), 5, 'HSK 2', '/')]) {
+		for (const config of [
+			deckSessionConfig(defaultSetup(), 'd1', ['vocab'], '/'),
+			levelSessionConfig(defaultSetup(), 5, 'HSK 2', '/')
+		]) {
 			expect(Number.isInteger(config.seed)).toBe(true);
 			expect(config.seed).toBeGreaterThanOrEqual(0);
 		}
@@ -66,9 +80,15 @@ describe('sessionKinds', () => {
 		expect(sessionKinds(defaultSetup(), ['d2'], settings, 'ja')).toEqual(['vocab', 'read']);
 	});
 	it('respects a kind the learner unchecked', () => {
-		expect(sessionKinds({ ...defaultSetup(), unchecked: ['reverse'] }, ['d1'], settings, 'ja')).toEqual(['vocab', 'read']);
+		expect(sessionKinds({ ...defaultSetup(), unchecked: ['reverse'] }, ['d1'], settings, 'ja')).toEqual([
+			'vocab',
+			'read'
+		]);
 	});
 	it('uses the saved kinds the language offers', () => {
-		expect(sessionKinds({ ...defaultSetup(), cardTypes: ['writing', 'tone'] }, ['d2'], settings, 'ja')).toEqual(['writing', 'read']);
+		expect(sessionKinds({ ...defaultSetup(), cardTypes: ['writing', 'tone'] }, ['d2'], settings, 'ja')).toEqual([
+			'writing',
+			'read'
+		]);
 	});
 });

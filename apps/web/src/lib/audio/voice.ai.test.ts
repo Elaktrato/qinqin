@@ -15,7 +15,9 @@ function fakeAi(over: Partial<{ usable: boolean; clip: (text: string) => Promise
 	};
 }
 
-function fakePlayer(result: Promise<boolean> | (() => Promise<boolean>) = Promise.resolve(true)): Player & { play: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> } {
+function fakePlayer(
+	result: Promise<boolean> | (() => Promise<boolean>) = Promise.resolve(true)
+): Player & { play: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> } {
 	return {
 		playing: false,
 		play: vi.fn(() => (typeof result === 'function' ? result() : result)),
@@ -24,7 +26,10 @@ function fakePlayer(result: Promise<boolean> | (() => Promise<boolean>) = Promis
 	} as never;
 }
 
-function fakeDevice(end: SpeakEnd = 'ended', check: 'ok' | 'missing' = 'ok'): VoiceSource & { speak: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> } {
+function fakeDevice(
+	end: SpeakEnd = 'ended',
+	check: 'ok' | 'missing' = 'ok'
+): VoiceSource & { speak: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> } {
 	return {
 		id: 'device',
 		canOpenSettings: true,
@@ -116,7 +121,10 @@ describe('withFallback', () => {
 		expect(await v.speak('一。', 'zh', 1)).toBe('ended');
 		expect(device.speak).not.toHaveBeenCalled();
 
-		const broken = withFallback(aiVoiceSource(fakeAi({ clip: () => Promise.reject(new Error('x')) }), fakePlayer()), device);
+		const broken = withFallback(
+			aiVoiceSource(fakeAi({ clip: () => Promise.reject(new Error('x')) }), fakePlayer()),
+			device
+		);
 		expect(await broken.speak('二。', 'zh', 0.9)).toBe('ended');
 		expect(device.speak).toHaveBeenCalledWith('二。', 'zh', 0.9);
 	});
@@ -132,7 +140,10 @@ describe('withFallback', () => {
 
 	it('a stop while the AI voice fails does not start the device voice', async () => {
 		let fail: (e: Error) => void = () => undefined;
-		const ai = aiVoiceSource(fakeAi({ clip: () => new Promise<string>((_, reject) => (fail = reject)) }), fakePlayer());
+		const ai = aiVoiceSource(
+			fakeAi({ clip: () => new Promise<string>((_, reject) => (fail = reject)) }),
+			fakePlayer()
+		);
 		const device = fakeDevice();
 		const v = withFallback(ai, device);
 		const spoken = v.speak('一。', 'zh', 1);

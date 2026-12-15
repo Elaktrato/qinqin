@@ -18,7 +18,10 @@ describe('ReadAloudPlayer: prepare', () => {
 			stop: vi.fn()
 		};
 		const player = new ReadAloudPlayer({ voice: () => voice, keepAwake: () => () => undefined });
-		await player.start(planRange(['一。二。', '三。'], { p: 0, offset: 0 }, null), { lang: 'zh', openEnded: false });
+		await player.start(planRange(['一。二。', '三。'], { p: 0, offset: 0 }, null), {
+			lang: 'zh',
+			openEnded: false
+		});
 		expect(prepared).toEqual(['二。']);
 		const flush = () => new Promise((r) => setTimeout(r, 0));
 		ends.at(-1)!('ended');

@@ -4,8 +4,15 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
-vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/schemes.ts')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
+	loadStudyHistory: vi.fn()
+}));
+vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/schemes.ts')>()),
+	getSchemes: vi.fn(),
+	getSchemeEntries: vi.fn()
+}));
 
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { EntryBase, Scheme } from '#lib/api/types.ts';
@@ -18,12 +25,31 @@ import StudyPlanWidget from './StudyPlanWidget.svelte';
 
 const NOW = Date.parse('2026-12-10T12:00:00Z');
 let ctx: TestContext;
-const scheme = { id: 7, name: 'Test levels', unit: 'word', language: 'zh', packId: 'lv', levels: [{ id: 71, name: 'Level 1', ord: 1 }] } as Scheme;
+const scheme = {
+	id: 7,
+	name: 'Test levels',
+	unit: 'word',
+	language: 'zh',
+	packId: 'lv',
+	levels: [{ id: 71, name: 'Level 1', ord: 1 }]
+} as Scheme;
 
 function withTarget() {
 	const cards = Array.from({ length: 14 }, (_, i) => build.card({ id: `c${i}`, entryId: 100 + i }));
-	const reviews = cards.map((c, i) => build.review({ cardId: c.id, ts: new Date(NOW - (i + 1) * 86_400_000).toISOString() }));
-	return build.history({ cards, reviews, studyPlan: parseStudyPlanRow({ version: 1, scheme: 'lv', level: 1, date: '2027-03-31', setOn: '2026-12-01' }) as never });
+	const reviews = cards.map((c, i) =>
+		build.review({ cardId: c.id, ts: new Date(NOW - (i + 1) * 86_400_000).toISOString() })
+	);
+	return build.history({
+		cards,
+		reviews,
+		studyPlan: parseStudyPlanRow({
+			version: 1,
+			scheme: 'lv',
+			level: 1,
+			date: '2027-03-31',
+			setOn: '2026-12-01'
+		}) as never
+	});
 }
 
 beforeEach(() => {
@@ -34,7 +60,9 @@ beforeEach(() => {
 	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh', settings: {} } as never });
 	ctx.session.features.set({ list: [{ id: 'courses', enabled: false }], status: 'ready' });
 	vi.mocked(getSchemes).mockResolvedValue([scheme]);
-	vi.mocked(getSchemeEntries).mockResolvedValue(Array.from({ length: 100 }, (_, i) => ({ id: 100 + i, kind: 'word' }) as EntryBase));
+	vi.mocked(getSchemeEntries).mockResolvedValue(
+		Array.from({ length: 100 }, (_, i) => ({ id: 100 + i, kind: 'word' }) as EntryBase)
+	);
 });
 afterEach(() => {
 	cleanup();

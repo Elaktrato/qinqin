@@ -5,7 +5,14 @@ import type { SharedNote } from '#lib/api/sharedNotes.ts';
 // The entry page's shared mnemonics (#332): order, anonymity, votes, copy into my note, sharing, withdrawing.
 vi.mock('#lib/api/sharedNotes.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/sharedNotes.ts')>();
-	return { ...real, loadSharedNotes: vi.fn(), publishSharedNote: vi.fn(), editSharedNote: vi.fn(), withdrawSharedNote: vi.fn(), voteSharedNote: vi.fn() };
+	return {
+		...real,
+		loadSharedNotes: vi.fn(),
+		publishSharedNote: vi.fn(),
+		editSharedNote: vi.fn(),
+		withdrawSharedNote: vi.fn(),
+		voteSharedNote: vi.fn()
+	};
 });
 vi.mock('#lib/api/groups.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/groups.ts')>();
@@ -38,13 +45,45 @@ const base: SharedNote = {
 	createdAt: '2026-12-02T09:00:00Z',
 	updatedAt: '2026-12-02T09:00:00Z'
 };
-const named: SharedNote = { ...base, id: 11, text: 'Frau <b>und</b> Kind', language: 'de', votes: 4, author: { userId: 9, username: 'tom' } };
-const anon: SharedNote = { ...base, id: 12, text: 'woman and child', language: 'en', votes: 1, anonymous: true, group: { id: 3, name: 'Class 3B' } };
-const mine: SharedNote = { ...base, id: 13, text: 'my own', mine: true, anonymous: true, author: { userId: 4, username: 'ana' } };
+const named: SharedNote = {
+	...base,
+	id: 11,
+	text: 'Frau <b>und</b> Kind',
+	language: 'de',
+	votes: 4,
+	author: { userId: 9, username: 'tom' }
+};
+const anon: SharedNote = {
+	...base,
+	id: 12,
+	text: 'woman and child',
+	language: 'en',
+	votes: 1,
+	anonymous: true,
+	group: { id: 3, name: 'Class 3B' }
+};
+const mine: SharedNote = {
+	...base,
+	id: 13,
+	text: 'my own',
+	mine: true,
+	anonymous: true,
+	author: { userId: 4, username: 'ana' }
+};
 
 beforeEach(() => {
 	vi.mocked(groups.myGroups).mockResolvedValue([
-		{ id: 3, name: 'Class 3B', description: '', locked: false, memberCount: 9, admins: [], role: 'member', status: 'active', joinedAt: null }
+		{
+			id: 3,
+			name: 'Class 3B',
+			description: '',
+			locked: false,
+			memberCount: 9,
+			admins: [],
+			role: 'member',
+			status: 'active',
+			joinedAt: null
+		}
 	]);
 	vi.mocked(api.loadSharedNotes).mockResolvedValue([named, anon, mine]);
 });
@@ -62,7 +101,11 @@ describe('SharedNotes', () => {
 	it('lists the interface language first, as text, and never names an anonymous author', async () => {
 		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
 		const li = await items();
-		expect(li.map((l) => l.querySelector('.text')?.textContent)).toEqual(['woman and child', 'my own', 'Frau <b>und</b> Kind']);
+		expect(li.map((l) => l.querySelector('.text')?.textContent)).toEqual([
+			'woman and child',
+			'my own',
+			'Frau <b>und</b> Kind'
+		]);
 		expect(li[2].querySelector('b')).toBeNull();
 		expect(within(li[0]).getByText(/Anonymous/)).toBeTruthy();
 		expect(within(li[0]).getByText(/Group Class 3B/)).toBeTruthy();
@@ -92,28 +135,44 @@ describe('SharedNotes', () => {
 		const li = (await items())[0];
 		await fireEvent.click(within(li).getByRole('button', { name: 'Copy into my note' }));
 		await waitFor(() => expect(oncopied).toHaveBeenCalled());
-		expect(saveNote).toHaveBeenCalledWith(3, 5, 'mine\n\nwoman and child', { entryId: 5, text: 'mine', extra: { pinned: true, copiedFrom: 12 } });
+		expect(saveNote).toHaveBeenCalledWith(3, 5, 'mine\n\nwoman and child', {
+			entryId: 5,
+			text: 'mine',
+			extra: { pinned: true, copiedFrom: 12 }
+		});
 		expect(screen.getByRole('status').textContent).toBe('Copied into your note.');
 	});
 
 	it('shares to a group anonymously and says who sees it', async () => {
-		vi.mocked(api.publishSharedNote).mockImplementation(async (_e, input) => ({ ...base, id: 20, text: input.text, mine: true }));
+		vi.mocked(api.publishSharedNote).mockImplementation(async (_e, input) => ({
+			...base,
+			id: 20,
+			text: input.text,
+			mine: true
+		}));
 		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
 		await items();
 		await fireEvent.click(screen.getByRole('button', { name: 'Share a mnemonic' }));
 		expect(screen.getByText(/Everyone on this server who uses shared mnemonics/)).toBeTruthy();
-		await fireEvent.input(screen.getByRole('textbox', { name: 'Your mnemonic' }), { target: { value: '  good = woman + child \r\n' } });
+		await fireEvent.input(screen.getByRole('textbox', { name: 'Your mnemonic' }), {
+			target: { value: '  good = woman + child \r\n' }
+		});
 		await fireEvent.click(screen.getByRole('radio', { name: /Class 3B/ }));
 		expect(screen.getByText('The members of Class 3B can see it, upvote it and copy it.')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Share anonymously' }));
 		expect(screen.getByText(/server administrators can see it if someone reports/)).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 		await waitFor(() => expect(api.publishSharedNote).toHaveBeenCalled());
-		expect(api.publishSharedNote).toHaveBeenCalledWith(5, { text: 'good = woman + child', language: 'en', anonymous: true, groupId: 3 });
+		expect(api.publishSharedNote).toHaveBeenCalledWith(5, {
+			text: 'good = woman + child',
+			language: 'en',
+			anonymous: true,
+			groupId: 3
+		});
 		expect(await screen.findByText('good = woman + child')).toBeTruthy();
 	});
 
-	it('withdraws one\'s own after confirming', async () => {
+	it("withdraws one's own after confirming", async () => {
 		vi.mocked(api.withdrawSharedNote).mockResolvedValue(undefined);
 		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
 		const li = (await items())[1];
@@ -136,7 +195,9 @@ describe('SharedNotes when the server cannot be reached (#455)', () => {
 	});
 
 	it('back online the mnemonics load', async () => {
-		vi.mocked(api.loadSharedNotes).mockRejectedValueOnce(new ApiError(504, 'timeout')).mockResolvedValueOnce([named]);
+		vi.mocked(api.loadSharedNotes)
+			.mockRejectedValueOnce(new ApiError(504, 'timeout'))
+			.mockResolvedValueOnce([named]);
 		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
 		await screen.findByText('Shared mnemonics need a connection.');
 		window.dispatchEvent(new Event('online'));
@@ -153,16 +214,29 @@ describe('SharedNotes when the server cannot be reached (#455)', () => {
 
 describe('SharedNotes to all my groups (#361, contract 142)', () => {
 	it('offers All my groups when you are in a group, says who sees it and publishes allGroups', async () => {
-		vi.mocked(api.publishSharedNote).mockImplementation(async (_e, input) => ({ ...base, id: 21, text: input.text, mine: true, allGroups: true }));
+		vi.mocked(api.publishSharedNote).mockImplementation(async (_e, input) => ({
+			...base,
+			id: 21,
+			text: input.text,
+			mine: true,
+			allGroups: true
+		}));
 		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
 		await items();
 		await fireEvent.click(screen.getByRole('button', { name: 'Share a mnemonic' }));
-		await fireEvent.input(screen.getByRole('textbox', { name: 'Your mnemonic' }), { target: { value: 'gu = old + tap' } });
+		await fireEvent.input(screen.getByRole('textbox', { name: 'Your mnemonic' }), {
+			target: { value: 'gu = old + tap' }
+		});
 		await fireEvent.click(screen.getByRole('radio', { name: 'All my groups' }));
 		expect(screen.getByText('The members of all your groups can see it, upvote it and copy it.')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 		await waitFor(() => expect(api.publishSharedNote).toHaveBeenCalled());
-		expect(api.publishSharedNote).toHaveBeenCalledWith(5, { text: 'gu = old + tap', language: 'en', anonymous: false, allGroups: true });
+		expect(api.publishSharedNote).toHaveBeenCalledWith(5, {
+			text: 'gu = old + tap',
+			language: 'en',
+			anonymous: false,
+			allGroups: true
+		});
 		const item = (await screen.findByText('gu = old + tap')).closest('li')!;
 		expect(within(item).getByText(/All my groups/)).toBeTruthy();
 	});

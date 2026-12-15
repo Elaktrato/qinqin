@@ -64,7 +64,7 @@ func forgetShares(ctx context.Context, tx *sql.Tx, books string, a, b int64) err
 func (s Store) CreateLinked(ctx context.Context, userID, workspaceID int64, orig Book) (Book, bool, error) {
 	b := Book{UserID: userID, WorkspaceID: workspaceID, Language: orig.Language, Title: orig.Title, Author: orig.Author,
 		Source: SourceShared, SourceID: fmt.Sprint(orig.ID), SourceURL: orig.SourceURL, Attribution: orig.Attribution,
-		LicenseNote: orig.LicenseNote, ChapterCount: orig.ChapterCount}
+		LicenseNote: orig.LicenseNote, ChapterCount: orig.ChapterCount, Video: orig.Video}
 	existing := func() (Book, error) {
 		return scan(s.DB.QueryRowContext(ctx, `SELECT `+columns+` FROM library_books
 			WHERE user_id = ? AND workspace_id = ? AND source = ? AND source_id = ?`, userID, workspaceID, SourceShared, b.SourceID))
@@ -76,13 +76,15 @@ func (s Store) CreateLinked(ctx context.Context, userID, workspaceID int64, orig
 	}
 	b.CreatedAt = time.Now().UTC().Truncate(time.Second)
 	b.UpdatedAt = b.CreatedAt
+	// A linked copy of a video text is one too (#470): the reader brings the video file of their own.
+	videoName, videoMs := videoColumns(b)
 	res, err := s.DB.ExecContext(ctx, `
 		INSERT INTO library_books (user_id, workspace_id, language, title, author, source, source_id,
-			source_url, attribution, license_note, chapter_count, position, created_at, updated_at)
-		SELECT ?1, w.id, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, '', ?12, ?12
+			source_url, attribution, license_note, chapter_count, position, created_at, updated_at, video_name, video_ms)
+		SELECT ?1, w.id, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, '', ?12, ?12, ?13, ?14
 		FROM workspaces w WHERE w.id = ?2 AND w.user_id = ?1 AND w.language = ?3`,
 		b.UserID, b.WorkspaceID, b.Language, b.Title, b.Author, b.Source, b.SourceID,
-		b.SourceURL, b.Attribution, b.LicenseNote, b.ChapterCount, b.CreatedAt.Format(time.RFC3339))
+		b.SourceURL, b.Attribution, b.LicenseNote, b.ChapterCount, b.CreatedAt.Format(time.RFC3339), videoName, videoMs)
 	if err != nil {
 		if isUniqueViolation(err) {
 			got, err := existing()

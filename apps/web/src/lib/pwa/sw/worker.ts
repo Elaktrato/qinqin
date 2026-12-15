@@ -34,7 +34,10 @@ export interface SwScope {
 		openWindow(url: string): Promise<unknown>;
 	};
 	registration: {
-		showNotification(title: string, options: { body: string; tag: string; icon: string; data: { route: string } }): Promise<void>;
+		showNotification(
+			title: string,
+			options: { body: string; tag: string; icon: string; data: { route: string } }
+		): Promise<void>;
 	};
 	caches: CacheStorageLike;
 	fetch(request: Request, init?: { signal?: AbortSignal }): Promise<Response>;
@@ -57,11 +60,17 @@ export interface ManifestFile {
 /** Licence texts are not part of the precached shell, and neither is a stray `.DS_Store`. */
 const NOT_IN_SHELL = /\.(txt|DS_Store)$/i;
 
+/**
+ * pdf.js (#469, scripts/pdfjs.mjs): about 3.5 MB the Reader loads only when a PDF is opened, so not every install
+ * downloads it. Reading a PDF needs the server anyway (its text is stored there).
+ */
+const NOT_IN_BUILD = /^_app\/immutable\/pdfjs-[0-9-]+\//;
+
 const rootRelative = (path: string): string => (path.startsWith('/') ? path : `/${path}`);
 
 /**
  * The worker's build lists from SvelteKit's `$app/manifest`: the hashed app files (`immutable`) and the static files
- * (`assets`), as root-relative URLs, the licence texts and `.DS_Store` files left out. (SvelteKit 2 filtered the
+ * (`assets`), as root-relative URLs, the licence texts, `.DS_Store` files and pdf.js's folder left out. (SvelteKit 2 filtered the
  * static files through `serviceWorker.files`, which SvelteKit 3 removed.)
  */
 export function shellLists(
@@ -69,8 +78,11 @@ export function shellLists(
 	assets: readonly ManifestFile[]
 ): { build: string[]; files: string[] } {
 	return {
-		build: immutable.map((f) => rootRelative(f.path)),
-		files: assets.map((f) => f.path).filter((p) => !NOT_IN_SHELL.test(p)).map(rootRelative)
+		build: immutable.filter((f) => !NOT_IN_BUILD.test(f.path)).map((f) => rootRelative(f.path)),
+		files: assets
+			.map((f) => f.path)
+			.filter((p) => !NOT_IN_SHELL.test(p))
+			.map(rootRelative)
 	};
 }
 
@@ -89,7 +101,9 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 	};
 
 	scope.addEventListener('install', (event) => {
-		event.waitUntil(onInstall({ caches: scope.caches, fetch: (r) => scope.fetch(r), origin }, config.version, shellUrls));
+		event.waitUntil(
+			onInstall({ caches: scope.caches, fetch: (r) => scope.fetch(r), origin }, config.version, shellUrls)
+		);
 	});
 	scope.addEventListener('activate', (event) => {
 		event.waitUntil(onActivate({ caches: scope.caches, claim: () => scope.clients.claim() }, config.version));

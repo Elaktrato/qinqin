@@ -64,14 +64,22 @@ export function usageNotice(mine: MyStorage): UsageNotice | null {
 	if (full) {
 		return {
 			level: 'full',
-			text: t('settings.account.storage.full', { what: QUOTA_KEY_LABELS[full.key], used: formatSize(full.usedBytes), limit: formatSize(full.limitBytes) })
+			text: t('settings.account.storage.full', {
+				what: QUOTA_KEY_LABELS[full.key],
+				used: formatSize(full.usedBytes),
+				limit: formatSize(full.limitBytes)
+			})
 		};
 	}
 	const near = mine.near[0];
 	if (near) {
 		return {
 			level: 'near',
-			text: t('settings.account.storage.near', { what: QUOTA_KEY_LABELS[near.key], used: formatSize(near.usedBytes), limit: formatSize(near.limitBytes) })
+			text: t('settings.account.storage.near', {
+				what: QUOTA_KEY_LABELS[near.key],
+				used: formatSize(near.usedBytes),
+				limit: formatSize(near.limitBytes)
+			})
 		};
 	}
 	return null;
@@ -79,7 +87,9 @@ export function usageNotice(mine: MyStorage): UsageNotice | null {
 
 /** One category's line for the user: "12 MB" or "12 MB of 50 MB". */
 export function usageLine(bytes: number, limitBytes: number): string {
-	return limitBytes > 0 ? t('settings.account.storage.of', { used: formatSize(bytes), limit: formatSize(limitBytes) }) : formatSize(bytes);
+	return limitBytes > 0
+		? t('settings.account.storage.of', { used: formatSize(bytes), limit: formatSize(limitBytes) })
+		: formatSize(bytes);
 }
 
 /** Where a user manages a category's files ('' when nowhere: a cache or a server copy). */

@@ -88,7 +88,13 @@ describe('IconButton', () => {
 	});
 
 	it('its own name and pressed state win over passed-through attributes', () => {
-		render(IconButton, { label: 'Bold', icon: 'display', pressed: true, 'aria-label': 'Other', 'aria-pressed': 'false' });
+		render(IconButton, {
+			label: 'Bold',
+			icon: 'display',
+			pressed: true,
+			'aria-label': 'Other',
+			'aria-pressed': 'false'
+		});
 		const button = screen.getByRole('button', { name: 'Bold' });
 		expect(button.getAttribute('aria-pressed')).toBe('true');
 		render(IconButton, { label: 'Home', icon: 'home', href: '/', 'aria-label': 'Other' });
@@ -103,7 +109,13 @@ describe('IconButton', () => {
 	});
 
 	it('passes other attributes through (aria-haspopup, aria-expanded) and keeps its own class', () => {
-		render(IconButton, { label: 'More', icon: 'more', 'aria-haspopup': 'menu', 'aria-expanded': false, class: 'extra' });
+		render(IconButton, {
+			label: 'More',
+			icon: 'more',
+			'aria-haspopup': 'menu',
+			'aria-expanded': false,
+			class: 'extra'
+		});
 		const button = screen.getByRole('button', { name: 'More' });
 		expect(button.className).toContain('icon-button');
 		expect(button.className).toContain('extra');
@@ -111,7 +123,7 @@ describe('IconButton', () => {
 		expect(button.getAttribute('aria-expanded')).toBe('false');
 	});
 
-	it('draws the card\'s round buttons (#136): a 52px soft fill and a 52px record ring, both from tokens', () => {
+	it("draws the card's round buttons (#136): a 52px soft fill and a 52px record ring, both from tokens", () => {
 		render(IconButton, { label: 'Play the model', icon: 'sound', tone: 'soft' });
 		render(IconButton, { label: 'Record', icon: 'mic', tone: 'record' });
 		expect(screen.getByRole('button', { name: 'Play the model' }).classList.contains('soft')).toBe(true);

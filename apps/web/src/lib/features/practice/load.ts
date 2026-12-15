@@ -19,7 +19,11 @@ export interface PracticeData {
 }
 
 /** loadPractice reads the history once and asks every drill for its items. */
-export async function loadPractice(session: Session, workspace: Workspace, drills: readonly DrillDef[]): Promise<PracticeData> {
+export async function loadPractice(
+	session: Session,
+	workspace: Workspace,
+	drills: readonly DrillDef[]
+): Promise<PracticeData> {
 	const history = await loadStudyHistory(session.study, workspace.id);
 	const clock = contextForData(session.zone, history, workspace.id).clock;
 	const lists = await Promise.all(drills.map((d) => d.items({ session, workspace, history })));

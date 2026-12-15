@@ -63,7 +63,10 @@
 	}
 
 	const save = () =>
-		run(async () => adopt(await putEntryShare(workspaceId, entryId, people, chosenGroups)), t('journalShare.panel.saved'));
+		run(
+			async () => adopt(await putEntryShare(workspaceId, entryId, people, chosenGroups)),
+			t('journalShare.panel.saved')
+		);
 	const stop = () =>
 		run(async () => {
 			await stopSharing(workspaceId, entryId);
@@ -106,7 +109,9 @@
 		<div class="actions">
 			<Button variant="primary" wide disabled={busy} onclick={save}>{t('journalShare.panel.save')}</Button>
 			{#if share}
-				<Button variant="plain" tone="danger" disabled={busy} onclick={stop}>{t('journalShare.panel.stop')}</Button>
+				<Button variant="plain" tone="danger" disabled={busy} onclick={stop}>
+					{t('journalShare.panel.stop')}
+				</Button>
 			{/if}
 		</div>
 	{/if}

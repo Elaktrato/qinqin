@@ -30,24 +30,17 @@ describe('graded catalogue (contract)', () => {
 			expect(t.level).toBeGreaterThanOrEqual(0);
 			expect(t.level).toBeLessThan(t.levels);
 			expect(Object.keys(KIND_KEYS)).toContain(t.kind);
-			for (const g of t.glosses)
-				expect(Object.keys(g).sort()).toEqual(['meaning', 'reading', 'word']);
+			for (const g of t.glosses) expect(Object.keys(g).sort()).toEqual(['meaning', 'reading', 'word']);
 		}
 	});
 
 	it('offers each level of a language once, lowest first, and filters by it', () => {
 		const zh = texts.filter((t) => t.language === 'zh');
 		const choices = levelChoices([...zh].reverse());
-		expect(choices.map((c) => c.level)).toEqual(
-			[...new Set(zh.map((t) => t.level))].sort((a, b) => a - b)
-		);
-		expect(choices[0].name).toBe(
-			zh.find((t) => t.level === choices[0].level)?.levelName
-		);
+		expect(choices.map((c) => c.level)).toEqual([...new Set(zh.map((t) => t.level))].sort((a, b) => a - b));
+		expect(choices[0].name).toBe(zh.find((t) => t.level === choices[0].level)?.levelName);
 		expect(textsAt(zh, null)).toEqual(zh);
-		expect(
-			textsAt(zh, choices[0].level).every((t) => t.level === choices[0].level)
-		).toBe(true);
+		expect(textsAt(zh, choices[0].level).every((t) => t.level === choices[0].level)).toBe(true);
 		expect(textsAt(zh, 99)).toEqual([]);
 	});
 });

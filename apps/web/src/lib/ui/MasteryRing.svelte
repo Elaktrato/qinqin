@@ -20,8 +20,14 @@
 		href,
 		onclick,
 		label
-	}: { value: number; stage?: Stage; size?: 'l' | 's'; href?: string; onclick?: (e: MouseEvent) => void; label?: string } =
-		$props();
+	}: {
+		value: number;
+		stage?: Stage;
+		size?: 'l' | 's';
+		href?: string;
+		onclick?: (e: MouseEvent) => void;
+		label?: string;
+	} = $props();
 
 	const pct = $derived(Math.max(0, Math.min(100, Math.round(Number.isFinite(value) ? value : 0))));
 	const st = $derived(stage ?? charStage(pct));

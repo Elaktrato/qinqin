@@ -22,7 +22,8 @@ function storageStub(): Storage {
 	} as Storage;
 }
 
-const ev = (id: string, ws = 7) => ({ id, workspaceId: ws, device: 'web', ts: '2026-03-01T00:00:00.000Z', type: 'review', payload: {} }) as never;
+const ev = (id: string, ws = 7) =>
+	({ id, workspaceId: ws, device: 'web', ts: '2026-03-01T00:00:00.000Z', type: 'review', payload: {} }) as never;
 const NOW = Date.parse('2026-03-01T12:00:00Z');
 
 let store: Storage;

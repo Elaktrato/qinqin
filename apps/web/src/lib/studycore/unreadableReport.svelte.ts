@@ -26,7 +26,12 @@ export class UnreadableRows {
 		if (signature === this.#lastWarned) return;
 		this.#lastWarned = signature;
 		const summary = Object.entries(counts).map(([collection, n]) => `${collection} ${n}`);
-		console.warn(`study: skipped ${total} unreadable row(s) in workspace ${workspaceId}`, summary, 'kept unchanged:', keys);
+		console.warn(
+			`study: skipped ${total} unreadable row(s) in workspace ${workspaceId}`,
+			summary,
+			'kept unchanged:',
+			keys
+		);
 	}
 
 	clear(): void {

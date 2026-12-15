@@ -44,7 +44,6 @@ export function aiButtonGate(input: {
 	return { enabled: true, hint: null, settingsLink: false };
 }
 
-
 /** Annotations that are in the text (placed or overlapping), in review order. */
 export function listedAnnotations(all: Annotation[], anchoring: Anchoring): Annotation[] {
 	const gone = new Set(anchoring.missing.map((a) => a.id));
@@ -107,9 +106,7 @@ export function isEntryGone(err: unknown): boolean {
 }
 
 export function tooLongHint(chars: number): string {
-	return chars > MAX_REVIEW_CHARS
-		? t('journal.tooLongHint', { max: formatNumber(MAX_REVIEW_CHARS) })
-		: '';
+	return chars > MAX_REVIEW_CHARS ? t('journal.tooLongHint', { max: formatNumber(MAX_REVIEW_CHARS) }) : '';
 }
 
 /** The server's title limit in code points (docs/contracts/journal/entries.json `limits`). */

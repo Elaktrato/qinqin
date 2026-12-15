@@ -147,20 +147,33 @@ export class StudySetups {
 				const left = this.#pending.get(workspaceId);
 				const rest = left === sending ? null : (left ?? null);
 				if (rest === null) this.#pending.delete(workspaceId);
-				this.#set(workspaceId, { setup: { ...parseSetup(data), ...(rest ?? {}) }, raw: data, loaded: true, known: true, saveError: null });
+				this.#set(workspaceId, {
+					setup: { ...parseSetup(data), ...(rest ?? {}) },
+					raw: data,
+					loaded: true,
+					known: true,
+					saveError: null
+				});
 				this.#writeCache(workspaceId, { raw: data, pending: rest });
 			} catch (err) {
 				if (!this.#deps.alive()) return;
 				const shown = untrack(() => this.of(workspaceId));
 				if (retryable(err)) {
-					if (mine === this.#writes.get(workspaceId)) this.#set(workspaceId, { ...shown, saveError: err ?? 'failed' });
+					if (mine === this.#writes.get(workspaceId))
+						this.#set(workspaceId, { ...shown, saveError: err ?? 'failed' });
 					return;
 				}
 				// Refused: the change can never be written; drop it and show the stored setup again
 				// (the row just read, when the read got that far).
 				const raw = fresh === undefined ? shown.raw : fresh;
 				this.#pending.delete(workspaceId);
-				this.#set(workspaceId, { ...shown, setup: parseSetup(raw), raw, loaded: shown.loaded || fresh !== undefined, saveError: err });
+				this.#set(workspaceId, {
+					...shown,
+					setup: parseSetup(raw),
+					raw,
+					loaded: shown.loaded || fresh !== undefined,
+					saveError: err
+				});
 				this.#writeCache(workspaceId, { raw, pending: null });
 			}
 		};

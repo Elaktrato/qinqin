@@ -103,8 +103,6 @@ describe('GoalRing', () => {
 		const source = readFileSync(resolve(__dirname, 'GoalRing.svelte'), 'utf8');
 		const style = source.slice(source.indexOf('<style>'));
 		expect(style).toMatch(/transition:\s*stroke-dashoffset/);
-		expect(style).toMatch(
-			/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.fill\s*\{\s*transition:\s*none;/
-		);
+		expect(style).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.fill\s*\{\s*transition:\s*none;/);
 	});
 });

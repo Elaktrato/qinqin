@@ -13,7 +13,14 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import { useVisualAids } from './useAids';
-	import { branchName, buildWordMap, wordMapText, type CompoundGroup, type MapBranch, type WordMapInput } from './wordMap';
+	import {
+		branchName,
+		buildWordMap,
+		wordMapText,
+		type CompoundGroup,
+		type MapBranch,
+		type WordMapInput
+	} from './wordMap';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 
 	let {
@@ -76,16 +83,27 @@
 						<span class="name"><span class="line" aria-hidden="true"></span>{branchName(branch.kind)}</span>
 						{#each branch.groups as group, g (g)}
 							<div class="group">
-								{#if group.char !== null}<span class="char">{t('study.aids.wordMap.charGroup', { char: group.char })}</span>{/if}
+								{#if group.char !== null}<span class="char">
+										{t('study.aids.wordMap.charGroup', { char: group.char })}
+									</span>{/if}
 								<ul class="words">
 									{#each group.words as word (word.text)}
 										<li>
-											<a href={hrefOf(word)}
-												><span class="word" {lang}>{word.text}</span
-												>{#if word.reading && roman.shows(word.reading.type)}<span class="reading" lang={readingLang(word.reading.type, entry.language)}
-														>{word.reading.value}</span
-													>{/if}{#if word.gloss}<span class="gloss" lang={glossLang(undefined)}>{word.gloss}</span>{/if}</a
-											>
+											<a href={hrefOf(word)}>
+												<span class="word" {lang}>
+													{word.text}
+												</span>{#if word.reading && roman.shows(word.reading.type)}<span
+														class="reading"
+														lang={readingLang(word.reading.type, entry.language)}
+													>
+														{word.reading.value}
+													</span>{/if}{#if word.gloss}<span
+														class="gloss"
+														lang={glossLang(undefined)}
+													>
+														{word.gloss}
+													</span>{/if}
+											</a>
 										</li>
 									{/each}
 								</ul>
@@ -95,9 +113,9 @@
 				{/each}
 			</ul>
 		</div>
-		<Button variant="plain" aria-expanded={asText} onclick={() => (asText = !asText)}
-			>{asText ? t('study.aids.wordMap.hideText') : t('study.aids.wordMap.showText')}</Button
-		>
+		<Button variant="plain" aria-expanded={asText} onclick={() => (asText = !asText)}>
+			{asText ? t('study.aids.wordMap.hideText') : t('study.aids.wordMap.showText')}
+		</Button>
 		{#if asText}
 			<ul class="text-alt">
 				{#each wordMapText(branches, roman.shows) as line, i (i)}<li>{line}</li>{/each}

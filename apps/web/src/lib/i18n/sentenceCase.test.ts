@@ -2,7 +2,7 @@
 // reviewed list; the English value changes, never the key. The ratchet (sentenceCasePending.json) may only shrink:
 // a listed key that is clean now fails.
 import { describe, expect, it } from 'vitest';
-import en from './messages/en.json';
+import en from './messages/en';
 import names from './sentenceCaseNames.json';
 import pending from './sentenceCasePending.json';
 import { isLabelKey, sentenceCaseFindings } from './sentenceCase';
@@ -38,7 +38,15 @@ describe('sentence case for label-like values', () => {
 	});
 
 	it('scans the label-like namespaces only', () => {
-		for (const key of ['a.title', 'a.label', 'a.heading', 'a.action.save', 'a.tabs.one', 'a.col.name', 'a.submit']) {
+		for (const key of [
+			'a.title',
+			'a.label',
+			'a.heading',
+			'a.action.save',
+			'a.tabs.one',
+			'a.col.name',
+			'a.submit'
+		]) {
 			expect(isLabelKey(key), key).toBe(true);
 		}
 		for (const key of ['a.hint', 'a.failed', 'auth.signIn.failed', 'settings.plugins.hint']) {

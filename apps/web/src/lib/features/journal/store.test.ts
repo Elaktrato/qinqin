@@ -45,7 +45,9 @@ describe('journal store', () => {
 	});
 
 	it('skips malformed entries', async () => {
-		vi.mocked(fetch).mockResolvedValue(json([{ ...entry('b', '2026-11-01', 'x'), text: 5 }, 'not an entry', null, entry('d', '2026-11-01', 'x')]));
+		vi.mocked(fetch).mockResolvedValue(
+			json([{ ...entry('b', '2026-11-01', 'x'), text: 5 }, 'not an entry', null, entry('d', '2026-11-01', 'x')])
+		);
 		expect((await listEntries(3)).map((e) => e.id)).toEqual(['d']);
 	});
 
@@ -67,7 +69,13 @@ describe('journal store', () => {
 		const [url, init] = vi.mocked(fetch).mock.calls[0];
 		expect(url).toBe('/api/journal/entries/a?workspace=3');
 		expect(init?.method).toBe('PUT');
-		expect(JSON.parse(init?.body as string)).toEqual({ date: '2026-11-01', title: 'a', text: 'text', source: 'typed', createdAt: '2020-01-01T00:00:00.000Z' });
+		expect(JSON.parse(init?.body as string)).toEqual({
+			date: '2026-11-01',
+			title: 'a',
+			text: 'text',
+			source: 'typed',
+			createdAt: '2020-01-01T00:00:00.000Z'
+		});
 	});
 
 	it("dates a new entry by the learner's day, not the browser's", () => {
@@ -99,7 +107,9 @@ describe('journal store', () => {
 	});
 
 	it('reads the review and suggestions, null when absent (no 404 requests)', async () => {
-		vi.mocked(fetch).mockResolvedValueOnce(json({ review: { entryId: 'a', annotations: [{ id: 'a1', quote: 'x', correction: 'y' }] } }));
+		vi.mocked(fetch).mockResolvedValueOnce(
+			json({ review: { entryId: 'a', annotations: [{ id: 'a1', quote: 'x', correction: 'y' }] } })
+		);
 		const review = await getReview(3, 'a');
 		expect(review?.entryId).toBe('a');
 		expect(review?.annotations[0].kind).toBe('mistake');

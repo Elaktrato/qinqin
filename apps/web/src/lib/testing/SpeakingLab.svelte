@@ -11,7 +11,13 @@
 	import type { Contour } from '#lib/speaking/contour.ts';
 	import { expectedTones, judgeTones, type ToneFeedback } from '#lib/speaking/mandarin.ts';
 	import { judgeAccent, type AccentFeedback } from '#lib/speaking/japanese.ts';
-	import { browserMicrophone, decodeTake, queryMicrophone, type Microphone, type MicrophoneState } from '#lib/speaking/microphone.ts';
+	import {
+		browserMicrophone,
+		decodeTake,
+		queryMicrophone,
+		type Microphone,
+		type MicrophoneState
+	} from '#lib/speaking/microphone.ts';
 	import { createAnalyser } from '#lib/speaking/worker.ts';
 
 	let { microphone }: { microphone?: Microphone } = $props();
@@ -43,7 +49,8 @@
 	function judge() {
 		comparison = model && take ? compareContours(model, take) : null;
 		tones = take && language === 'zh' ? judgeTones(take, expectedTones(pinyin, hanzi)) : null;
-		accent = take && language === 'ja' ? judgeAccent(take, { morae: Number(morae), downstep: Number(downstep) }) : null;
+		accent =
+			take && language === 'ja' ? judgeAccent(take, { morae: Number(morae), downstep: Number(downstep) }) : null;
 	}
 
 	async function loadModel(e: Event) {
@@ -75,9 +82,20 @@
 
 <main class="lab">
 	<h1>Speaking lab</h1>
-	<p>Microphone: <strong data-testid="mic-state">{micState.kind === 'problem' ? micState.problem : micState.kind}</strong>, permission {permission}.</p>
+	<p>
+		Microphone: <strong data-testid="mic-state">
+			{micState.kind === 'problem' ? micState.problem : micState.kind}
+		</strong>, permission {permission}.
+	</p>
 
-	<Select label="Language" bind:value={language} options={[{ value: 'zh', label: 'Mandarin' }, { value: 'ja', label: 'Japanese' }]} />
+	<Select
+		label="Language"
+		bind:value={language}
+		options={[
+			{ value: 'zh', label: 'Mandarin' },
+			{ value: 'ja', label: 'Japanese' }
+		]}
+	/>
 	{#if language === 'zh'}
 		<Field label="Pinyin" bind:value={pinyin} />
 		<Field label="Characters" bind:value={hanzi} />
@@ -91,7 +109,13 @@
 		{#if micState.kind === 'recording'}
 			<Button variant="primary" onclick={stop}>Stop</Button>
 		{:else}
-			<Button variant="primary" onclick={record} disabled={micState.kind === 'asking' || micState.kind === 'processing'}>Record</Button>
+			<Button
+				variant="primary"
+				onclick={record}
+				disabled={micState.kind === 'asking' || micState.kind === 'processing'}
+			>
+				Record
+			</Button>
 		{/if}
 	</div>
 
@@ -103,15 +127,30 @@
 		/>
 		{#if takeUrl}<audio controls src={takeUrl}></audio>{/if}
 		<p data-testid="analysis">Analysed in {millis} ms; median {take.medianHz?.toFixed(0) ?? '–'} Hz.</p>
-		{#if comparison}<p>Distance {comparison.distance?.toFixed(2) ?? '–'} st, coverage {(comparison.coverage * 100).toFixed(0)} %, {comparison.sure ? 'sure' : 'not sure'}.</p>{/if}
+		{#if comparison}<p>
+				Distance {comparison.distance?.toFixed(2) ?? '–'} st, coverage {(comparison.coverage * 100).toFixed(0)} %,
+				{comparison.sure ? 'sure' : 'not sure'}.
+			</p>{/if}
 		{#if tones}
 			<ol data-testid="tones">
 				{#each tones.syllables as s, i (i)}
-					<li>{s.text}: expected {s.expected}, heard {s.heard ?? '–'} ({s.shape ?? '–'}{s.low ? ', low' : ''}), {s.match === null ? 'not judged' : s.match ? 'right' : 'off'}{s.sure ? '' : ' (unsure)'}</li>
+					<li>
+						{s.text}: expected {s.expected}, heard {s.heard ?? '–'} ({s.shape ?? '–'}{s.low
+							? ', low'
+							: ''}), {s.match === null ? 'not judged' : s.match ? 'right' : 'off'}{s.sure
+							? ''
+							: ' (unsure)'}
+					</li>
 				{/each}
 			</ol>
 		{/if}
-		{#if accent}<p data-testid="accent">Downstep expected {accent.expected.downstep}, heard {accent.heard ?? '–'}: {accent.match === null ? 'not judged' : accent.match ? 'right' : 'off'}.</p>{/if}
+		{#if accent}<p data-testid="accent">
+				Downstep expected {accent.expected.downstep}, heard {accent.heard ?? '–'}: {accent.match === null
+					? 'not judged'
+					: accent.match
+						? 'right'
+						: 'off'}.
+			</p>{/if}
 	{/if}
 </main>
 

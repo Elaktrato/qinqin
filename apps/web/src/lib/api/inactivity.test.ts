@@ -4,10 +4,27 @@ import type { InactivityPolicy, InactivityPreview, InactivityPreviewItem, Inacti
 
 // docs/contracts/inactivity/inactivity.json (compared with live answers by contract_inactivity_test.go): every
 // answer has exactly the members the client's types read.
-const POLICY: (keyof InactivityPolicy)[] = ['enabled', 'warnMonths', 'disableMonths', 'deleteMonths', 'exemptTokenHolders', 'exemptGroups', 'enabledAt'];
+const POLICY: (keyof InactivityPolicy)[] = [
+	'enabled',
+	'warnMonths',
+	'disableMonths',
+	'deleteMonths',
+	'exemptTokenHolders',
+	'exemptGroups',
+	'enabledAt'
+];
 const VIEW: (keyof InactivityView)[] = ['policy', 'suggested', 'mail', 'exemptAccounts'];
 const PREVIEW: (keyof InactivityPreview)[] = ['accounts', 'exempt', 'counts', 'truncated', 'mail'];
-const ITEM: (keyof InactivityPreviewItem)[] = ['userId', 'username', 'lastActiveAt', 'stage', 'next', 'at', 'due', 'warnable'];
+const ITEM: (keyof InactivityPreviewItem)[] = [
+	'userId',
+	'username',
+	'lastActiveAt',
+	'stage',
+	'next',
+	'at',
+	'due',
+	'warnable'
+];
 const keys = (o: object) => Object.keys(o).sort();
 const sorted = (k: string[]) => [...k].sort();
 

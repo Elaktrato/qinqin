@@ -48,9 +48,13 @@ export interface PushDeps {
 
 /** A browser device label for the list (at most 80 characters). */
 function labelOfBrowser(): string {
-	const nav = typeof navigator === 'undefined' ? null : (navigator as Navigator & { userAgentData?: { platform?: string } });
+	const nav =
+		typeof navigator === 'undefined' ? null : (navigator as Navigator & { userAgentData?: { platform?: string } });
 	const platform = (nav?.userAgentData?.platform || nav?.platform || '').trim();
-	const label = platform === '' ? t('settings.reminders.push.deviceLabelPlain') : t('settings.reminders.push.deviceLabel', { platform });
+	const label =
+		platform === ''
+			? t('settings.reminders.push.deviceLabelPlain')
+			: t('settings.reminders.push.deviceLabel', { platform });
 	return label.slice(0, 80);
 }
 
@@ -58,7 +62,7 @@ export function browserPushEnv(): PushEnv {
 	const nav = typeof navigator === 'undefined' ? null : navigator;
 	const ua = nav?.userAgent ?? '';
 	const ios = /iPad|iPhone|iPod/.test(ua) || (nav?.platform === 'MacIntel' && (nav?.maxTouchPoints ?? 0) > 1);
-	let standalone = false;
+	let standalone: boolean;
 	try {
 		standalone =
 			(nav as (Navigator & { standalone?: boolean }) | null)?.standalone === true ||
@@ -92,7 +96,8 @@ export function browserPushEnv(): PushEnv {
 export function pushSupport(env: PushEnv = browserPushEnv()): PushSupport {
 	if (env.isShell()) return { ok: false, reason: 'shell' };
 	if (!env.isSecureContext) return { ok: false, reason: 'insecure' };
-	if (!env.hasServiceWorker || !env.hasPushManager || !env.hasNotification) return { ok: false, reason: 'unsupported' };
+	if (!env.hasServiceWorker || !env.hasPushManager || !env.hasNotification)
+		return { ok: false, reason: 'unsupported' };
 	if (env.ios && !env.standalone) return { ok: false, reason: 'iosInstall' };
 	return { ok: true };
 }
@@ -178,7 +183,8 @@ export async function enablePush(deps: PushDeps): Promise<EnableResult> {
 	} catch (err) {
 		// A subscription the server did not take is no use to anyone: give it back.
 		await fresh?.unsubscribe().catch(() => false);
-		if (err instanceof ApiError && err.code === 'push_unavailable') return { ok: false, reason: 'serverUnavailable' };
+		if (err instanceof ApiError && err.code === 'push_unavailable')
+			return { ok: false, reason: 'serverUnavailable' };
 		if (err instanceof ApiError && err.code === 'too_many_subscriptions') return { ok: false, reason: 'tooMany' };
 		return { ok: false, reason: 'failed' };
 	}

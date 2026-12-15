@@ -36,7 +36,9 @@ func Applied(ctx context.Context, q interface {
 		var n int
 		if r, qerr := q.QueryContext(ctx, `SELECT COUNT(*) FROM sqlite_master WHERE name = 'schema_migrations'`); qerr == nil {
 			if r.Next() {
-				r.Scan(&n)
+				if serr := r.Scan(&n); serr != nil {
+					n = -1 // unknown: the read error below is reported
+				}
 			}
 			r.Close()
 			if n == 0 {
@@ -70,7 +72,7 @@ func OpenExisting(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
 	u := url.URL{Scheme: "file", Path: abs}
-	sqlDB, err := sql.Open("sqlite", u.String()+"?mode=rw&_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous(FULL)")
+	sqlDB, err := sql.Open("sqlite", u.String()+"?mode=rw&"+Params("FULL"))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}

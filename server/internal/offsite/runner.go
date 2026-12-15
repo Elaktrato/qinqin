@@ -114,7 +114,7 @@ func (r *Runner) Begin(ctx context.Context, kind, trigger string, by int64) (*Jo
 				target = s.Target
 			}
 			if id, serr := r.Store.startRun(ctx, kind, trigger, target, 0); serr == nil {
-				r.Store.finishRun(id, StatusFailed, CodeOf(err), "", 0)
+				_ = r.Store.finishRun(id, StatusFailed, CodeOf(err), "", 0) // the log line below says it either way
 			}
 			r.logf("off-site backup: not started: %s", CodeOf(err))
 			if r.Notify != nil && kind == KindBackup {

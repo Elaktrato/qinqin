@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { parseGoalsRow, type GoalsRow } from '#lib/goals/goals.ts';
 import type { MetricOption } from '#lib/goals/goalText.ts';
-import { formFrom, limitHint, newGoalId, optionsFor, planForm, planOther, planOtherAction, validateForm } from './goalEdit';
+import {
+	formFrom,
+	limitHint,
+	newGoalId,
+	optionsFor,
+	planForm,
+	planOther,
+	planOtherAction,
+	validateForm
+} from './goalEdit';
 
 const OPTIONS: MetricOption[] = [
 	{ metric: 'activity:review', label: 'Flashcard reviews', unit: 'count' },
@@ -66,7 +75,11 @@ describe('validateForm', () => {
 
 describe('limitHint', () => {
 	it('warns only for new cards above a finite limit', () => {
-		const s = (metric: '' | 'flashcards:new' | 'activity:review', target: string) => ({ metric, target, showStreak: true });
+		const s = (metric: '' | 'flashcards:new' | 'activity:review', target: string) => ({
+			metric,
+			target,
+			showStreak: true
+		});
 		expect(limitHint(s('flashcards:new', '30'), 20)).toBe(
 			'Your daily new-card limit is 20; raise it to reach this goal'
 		);
@@ -109,7 +122,10 @@ describe('planForm', () => {
 		const row = parseGoalsRow({
 			version: 1,
 			showStreak: true,
-			history: [{ from: '2026-11-01', metric: 'activity:review', target: 50 }, { from: '2026-11-02', metric: 'weekly:x', target: 1 }]
+			history: [
+				{ from: '2026-11-01', metric: 'activity:review', target: 50 },
+				{ from: '2026-11-02', metric: 'weekly:x', target: 1 }
+			]
 		}) as GoalsRow;
 		const plan = planForm(row, { metric: 'activity:review', target: '60', showStreak: false }, OPTIONS, today);
 		expect(plan).toEqual({
@@ -144,7 +160,11 @@ describe('the other goals (#162)', () => {
 	it('removing the main goal promotes the first other goal and says which', () => {
 		const plan = planForm(MULTI, { metric: '', target: '', showStreak: true }, OPTIONS, today);
 		expect(plan).toMatchObject({ promoted: { metric: 'flashcards:new', target: 10 } });
-		expect((plan as { row: GoalsRow }).row.history.at(-1)).toEqual({ from: today, metric: 'flashcards:new', target: 10 });
+		expect((plan as { row: GoalsRow }).row.history.at(-1)).toEqual({
+			from: today,
+			metric: 'flashcards:new',
+			target: 10
+		});
 	});
 
 	it('refuses a main goal another goal already counts', () => {
@@ -156,14 +176,22 @@ describe('the other goals (#162)', () => {
 	it('offers each form only the metrics no other goal of today counts, its own included', () => {
 		const metrics = (own: string | null, metric: '' | 'flashcards:new' | 'activity:review') =>
 			optionsFor(OPTIONS, MULTI, today, own, metric).map((o) => o.metric);
-		expect(metrics('primary', 'activity:review')).toEqual(['activity:review', 'flashcards:studyTime', 'activity:read']);
+		expect(metrics('primary', 'activity:review')).toEqual([
+			'activity:review',
+			'flashcards:studyTime',
+			'activity:read'
+		]);
 		expect(metrics('b', 'flashcards:new')).toEqual(['flashcards:new', 'flashcards:studyTime', 'activity:read']);
 		expect(metrics(null, '')).toEqual(['flashcards:studyTime', 'activity:read']);
 	});
 
 	it('keeps a metric that is no longer a source selectable, in words', () => {
 		const list = optionsFor(OPTIONS, MULTI, today, 'x', 'activity:pomodoro');
-		expect(list.at(-1)).toEqual({ metric: 'activity:pomodoro', label: 'pomodoro (no longer counted)', unit: 'count' });
+		expect(list.at(-1)).toEqual({
+			metric: 'activity:pomodoro',
+			label: 'pomodoro (no longer counted)',
+			unit: 'count'
+		});
 	});
 
 	it('adds, edits, removes and promotes another goal', () => {
@@ -172,8 +200,12 @@ describe('the other goals (#162)', () => {
 			...(MULTI.others as unknown[]),
 			{ id: 'c', history: [{ from: today, metric: 'activity:read', target: 20 }] }
 		]);
-		expect(planOther(MULTI, { metric: '', target: '' }, OPTIONS, today, null, 'c')).toEqual({ error: 'Choose what to count' });
-		expect(planOther(MULTI, { metric: 'flashcards:new', target: '10' }, OPTIONS, today, 'b', 'x')).toEqual({ row: null });
+		expect(planOther(MULTI, { metric: '', target: '' }, OPTIONS, today, null, 'c')).toEqual({
+			error: 'Choose what to count'
+		});
+		expect(planOther(MULTI, { metric: 'flashcards:new', target: '10' }, OPTIONS, today, 'b', 'x')).toEqual({
+			row: null
+		});
 		expect(planOther(MULTI, { metric: 'flashcards:new', target: '10' }, OPTIONS, today, 'gone', 'x')).toEqual({
 			error: 'This goal was changed elsewhere; check your goals again.'
 		});
@@ -194,10 +226,25 @@ describe('the other goals (#162)', () => {
 			...MULTI,
 			others: ['b', 'c', 'd', 'e'].map((id, i) => ({
 				id,
-				history: [{ from: '2026-11-20', metric: ['flashcards:new', 'flashcards:studyTime', 'activity:read', 'activity:journal'][i], target: 1 }]
+				history: [
+					{
+						from: '2026-11-20',
+						metric: ['flashcards:new', 'flashcards:studyTime', 'activity:read', 'activity:journal'][i],
+						target: 1
+					}
+				]
 			}))
 		};
-		expect(planOther(full, { metric: 'activity:quiz', target: '1' }, [...OPTIONS, { metric: 'activity:quiz', label: 'Quiz', unit: 'count' }], today, null, 'f')).toEqual({
+		expect(
+			planOther(
+				full,
+				{ metric: 'activity:quiz', target: '1' },
+				[...OPTIONS, { metric: 'activity:quiz', label: 'Quiz', unit: 'count' }],
+				today,
+				null,
+				'f'
+			)
+		).toEqual({
 			error: 'You have 5 goals, the most a workspace can have.'
 		});
 	});

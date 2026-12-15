@@ -4,7 +4,7 @@
 	// avatar (the account menu: the profile's place until #364 builds the profile page). No page title (v0.9.0: just
 	// the logo); a page's own title is its h1.
 	//
-	// Side-menu mode (the person's `nav-layout`, Settings → Home and navigation): a menu button before the logo
+	// Side-menu mode (the person's `nav-layout`, chosen in Home's edit mode, #493): a menu button before the logo
 	// opens the side menu (NavDrawer in lib/ui Drawer), which closes itself when the page changes.
 	import { page } from '$app/state';
 	import { t } from '#lib/i18n/index.ts';

@@ -76,8 +76,7 @@ func (s *studyAPI) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "image_too_large", "That photo is larger than 25 megapixels.")
 		return
 	case err != nil:
-		log.Printf("journal: normalise photo: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	ph, err := s.photos().Create(r.Context(), u.ID, wsID, jpegData)
@@ -86,20 +85,18 @@ func (s *studyAPI) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "too_many_photos", "You have 10 photo drafts open. Finish or discard one first.")
 		return
 	case err != nil:
-		log.Printf("journal: store photo: %v", err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, map[string]string{"photoId": ph.ID})
 }
 
-func photoNotFound(w http.ResponseWriter, err error) {
+func photoNotFound(w http.ResponseWriter, r *http.Request, err error) {
 	if errors.Is(err, journal.ErrPhotoNotFound) {
 		writeError(w, http.StatusNotFound, "not_found", "Photo not found.")
 		return
 	}
-	log.Printf("journal: photo: %v", err)
-	writeError(w, http.StatusInternalServerError, "internal", "Internal server error.")
+	writeInternal(w, r, err)
 }
 
 // handleGetPhoto serves GET /api/journal/photos/{id}.
@@ -107,19 +104,19 @@ func (s *studyAPI) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	_, data, err := s.photos().Get(r.Context(), u.ID, r.PathValue("id"))
 	if err != nil {
-		photoNotFound(w, err)
+		photoNotFound(w, r, err)
 		return
 	}
 	setFileHeaders(w.Header(), "image/jpeg")
 	w.Header().Set("Cache-Control", "no-store")
-	w.Write(data)
+	_, _ = w.Write(data)
 }
 
 // handlePhotoKeepalive serves PUT /api/journal/photos/{id}/keepalive.
 func (s *studyAPI) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	if err := s.photos().Touch(r.Context(), u.ID, r.PathValue("id")); err != nil {
-		photoNotFound(w, err)
+		photoNotFound(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -129,7 +126,7 @@ func (s *studyAPI) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) 
 func (s *studyAPI) handleDeletePhoto(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	if err := s.photos().Delete(r.Context(), u.ID, r.PathValue("id")); err != nil {
-		photoNotFound(w, err)
+		photoNotFound(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -228,7 +225,7 @@ func (s *studyAPI) handleJournalTranscribe(w http.ResponseWriter, r *http.Reques
 		err = journal.ErrPhotoNotFound
 	}
 	if err != nil {
-		photoNotFound(w, err)
+		photoNotFound(w, r, err)
 		return
 	}
 
@@ -236,7 +233,7 @@ func (s *studyAPI) handleJournalTranscribe(w http.ResponseWriter, r *http.Reques
 		// A model that cannot see photos is refused before any provider call
 		// (a bad selection or key surfaces from runAI as usual).
 		if spec, model, err := s.ai.ActiveSpec(r.Context(), u.ID); err == nil && !spec.VisionFor(model) {
-			writeAIError(w, errNoVision(model, spec.Name))
+			writeAIError(w, r, errNoVision(model, spec.Name))
 			return
 		}
 		var reply ai.TranscribeReply
@@ -246,7 +243,7 @@ func (s *studyAPI) handleJournalTranscribe(w http.ResponseWriter, r *http.Reques
 			return ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}, err
 		})
 		if err != nil {
-			writeAIError(w, err)
+			writeAIError(w, r, err)
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"text": reply.Text, "engine": "ai", "unreadable": reply.Unreadable})

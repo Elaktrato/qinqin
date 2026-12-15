@@ -27,7 +27,9 @@ describe('Settings → Study → Leeches (#66)', () => {
 		const threshold = (await screen.findByLabelText('A card is a leech after')) as HTMLSelectElement;
 		expect(threshold.value).toBe('8');
 		expect((screen.getByLabelText('When a card becomes a leech') as HTMLSelectElement).value).toBe('tag');
-		expect(screen.getByRole('link', { name: 'Show leeches' }).getAttribute('href')).toBe('/flashcards/cards?leech=1');
+		expect(screen.getByRole('link', { name: 'Show leeches' }).getAttribute('href')).toBe(
+			'/flashcards/cards?leech=1'
+		);
 	});
 
 	it('saves a change on the row read fresh, keeping its other members', async () => {

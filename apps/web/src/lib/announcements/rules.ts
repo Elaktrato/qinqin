@@ -34,7 +34,10 @@ export function bannerOrder<T extends Timed & { id: number; severity: Severity }
  * pickText: the text for an interface language: the main text or a translation whose tag the language falls back
  * to (de-AT → de, zh-Hant-TW → zh-Hant → zh), else the main text.
  */
-export function pickText(a: { lang: string; title: string; body: string; translations: AnnouncementText[] }, want: string): AnnouncementText {
+export function pickText(
+	a: { lang: string; title: string; body: string; translations: AnnouncementText[] },
+	want: string
+): AnnouncementText {
 	const main = { lang: a.lang, title: a.title, body: a.body };
 	const parts = want.split('-');
 	for (let n = parts.length; n > 0 && want !== ''; n--) {

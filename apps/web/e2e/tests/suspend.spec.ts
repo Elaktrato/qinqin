@@ -21,7 +21,10 @@ async function pulledCards(learner: Learner, ws: number): Promise<PulledCard[]> 
 }
 
 async function suspendedIds(learner: Learner, ws: number): Promise<string[]> {
-	return (await pulledCards(learner, ws)).filter((card) => card.extra.suspended !== undefined).map((card) => card.id).sort();
+	return (await pulledCards(learner, ws))
+		.filter((card) => card.extra.suspended !== undefined)
+		.map((card) => card.id)
+		.sort();
 }
 
 test('suspend a card in a session, then undo it from Back', async ({ page, learner }) => {
@@ -32,7 +35,10 @@ test('suspend a card in a session, then undo it from Back', async ({ page, learn
 	const ws = learner.workspaces.ja;
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+	await page
+		.getByRole('dialog', { name: msg('study.start.title') })
+		.getByRole('button', { name: startButton() })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByRole('button', { name: msg('study.menu.open') })).toBeEnabled();
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
@@ -56,7 +62,10 @@ test('suspend a card in a session, then undo it from Back', async ({ page, learn
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
 });
 
-test('the entry page suspends a word, the deck page counts it, the card browser brings it back', async ({ page, learner }) => {
+test('the entry page suspends a word, the deck page counts it, the card browser brings it back', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'vocab', written: '水' }
@@ -84,7 +93,10 @@ test('the entry page suspends a word, the deck page counts it, the card browser 
 	await expect.poll(() => suspendedIds(learner, ws)).toEqual([`c-vocab-${entry}`]);
 });
 
-test('the card menu: Not today buries the card until tomorrow, Undo brings it back (#359)', async ({ page, learner }) => {
+test('the card menu: Not today buries the card until tomorrow, Undo brings it back (#359)', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '私' },
 		{ kind: 'vocab', written: '水' }
@@ -94,7 +106,10 @@ test('the card menu: Not today buries the card until tomorrow, Undo brings it ba
 		(await pulledCards(learner, ws)).filter((card) => card.extra.buried !== undefined).map((card) => card.id);
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+	await page
+		.getByRole('dialog', { name: msg('study.start.title') })
+		.getByRole('button', { name: startButton() })
+		.click();
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
 
 	// The options button opens the menu as a sheet; a new card offers no Undo.

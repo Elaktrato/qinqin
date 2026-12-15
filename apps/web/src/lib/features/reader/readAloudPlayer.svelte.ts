@@ -156,7 +156,8 @@ export class ReadAloudPlayer {
 		void voice.speak(u.text, this.#lang, this.rate).then((end) => {
 			if (mine !== this.#token) return;
 			if (end === 'ended') this.#afterSentence(this.#deps.now() - started);
-			else if (end === 'interrupted') this.#set('paused'); // another sound took the voice
+			else if (end === 'interrupted')
+				this.#set('paused'); // another sound took the voice
 			else this.#fail('failed');
 		});
 		// The next sentence gets ready while this one is spoken (an AI voice fetches its clip, #301).

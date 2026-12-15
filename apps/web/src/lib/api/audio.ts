@@ -1,7 +1,6 @@
 import { api } from './client';
 import type { AudioCache } from '../context/caches';
 
-
 /** One recording with its credit, as the API sends it. */
 export interface AudioClip {
 	url: string;

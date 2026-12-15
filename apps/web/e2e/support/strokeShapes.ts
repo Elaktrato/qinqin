@@ -33,13 +33,23 @@ function everyShape(): Record<string, string> {
 export async function serveStrokeShapes(page: Page, language: string): Promise<void> {
 	await page.route(/\/api\/stroke-shapes\?/, async (route) => {
 		const chars = everyShape();
-		await route.fulfill({ status: 200, contentType: 'application/json', json: { language, format: 1, points: 6, count: Object.keys(chars).length, chars } });
+		await route.fulfill({
+			status: 200,
+			contentType: 'application/json',
+			json: { language, format: 1, points: 6, count: Object.keys(chars).length, chars }
+		});
 	});
 }
 
 /** Draws a character's medians on the pad with the mouse (unit box, y down), in the given stroke order. */
-export async function drawCharacter(page: Page, pad: { x: number; y: number; width: number; height: number }, medians: [number, number][][], order: number[]): Promise<void> {
-	const at = ([x, y]: [number, number]) => [pad.x + (x / 1024) * pad.width, pad.y + ((900 - y) / 1024) * pad.height] as const;
+export async function drawCharacter(
+	page: Page,
+	pad: { x: number; y: number; width: number; height: number },
+	medians: [number, number][][],
+	order: number[]
+): Promise<void> {
+	const at = ([x, y]: [number, number]) =>
+		[pad.x + (x / 1024) * pad.width, pad.y + ((900 - y) / 1024) * pad.height] as const;
 	for (const i of order) {
 		const stroke = medians[i];
 		await page.mouse.move(...at(stroke[0]));

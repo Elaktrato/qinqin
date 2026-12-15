@@ -4,4 +4,31 @@
     <string name="title_activity_main">qinqin</string>
     <string name="shortcut_change_server">サーバーを変更</string>
     <string name="lookup_in_qinqin">qinqinで調べる</string>
+    <!-- The home-screen widget and the app shortcuts (#468). -->
+    <string name="shortcut_study">学習</string>
+    <string name="shortcut_look_up">調べる</string>
+    <string name="shortcut_add_word">単語を追加</string>
+    <string name="widget_label">今日の学習</string>
+    <string name="widget_description">復習するカード、今日の残りの新規カード、連続記録を表示します。「調べる」「単語を追加」もここから使えます。</string>
+    <string name="widget_due">復習</string>
+    <string name="widget_new">新規</string>
+    <string name="widget_streak_preview">日連続</string>
+    <string name="widget_open_to_update">アプリを開いて更新</string>
+    <string name="widget_updated">%1$s 更新</string>
+    <string name="widget_look_up">調べる</string>
+    <string name="widget_add_word">単語を追加</string>
+    <string name="widget_a11y_counts">%1$s：%2$s、%3$s、%4$s。%5$s。学習を開きます。</string>
+    <string name="widget_a11y_stale">%1$s：アプリを開いて更新してください。学習を開きます。</string>
+    <plurals name="widget_streak">
+        <item quantity="other">日連続</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="other">復習%d枚</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="other">今日の残りの新規カード%d枚</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="other">%d日連続</item>
+    </plurals>
 </resources>

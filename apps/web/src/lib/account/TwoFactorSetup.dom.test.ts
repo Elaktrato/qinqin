@@ -25,7 +25,8 @@ beforeEach(() => {
 	ctx = testContext({ user: bobby });
 	vi.spyOn(ctx.app.auth, 'loadMe').mockResolvedValue(null);
 });
-const setMe = (user: Record<string, unknown>) => ctx.app.auth.set({ token: 'test-token', user: { ...ctx.app.auth.user!, ...user } });
+const setMe = (user: Record<string, unknown>) =>
+	ctx.app.auth.set({ token: 'test-token', user: { ...ctx.app.auth.user!, ...user } });
 
 const options = (o: Partial<AuthOptions> = {}): AuthOptions => ({
 	registration: 'closed',
@@ -54,7 +55,10 @@ describe('forced enrolment with an authenticator app', () => {
 		vi.mocked(totpSetup).mockResolvedValue(setup);
 		vi.mocked(totpConfirm).mockResolvedValue({ recoveryCodes: ['AAAA-BBBB-CCCC-DDDD', 'EEEE-FFFF-GGGG-HHHH'] });
 		const onfinished = vi.fn();
-		render(TwoFactorSetup, { props: { options: options(), forced: true, site: 'words.example.org', onfinished }, context: ctx.context });
+		render(TwoFactorSetup, {
+			props: { options: options(), forced: true, site: 'words.example.org', onfinished },
+			context: ctx.context
+		});
 		// choosing a method has no primary action: both choices are equal
 		expect(primaryActions(document.body)).toHaveLength(0);
 		await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
@@ -73,11 +77,17 @@ describe('forced enrolment with an authenticator app', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
 		await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith(setup.secret));
 		// a wrong code shows the server sentence
-		vi.mocked(totpConfirm).mockRejectedValueOnce(new ApiError(403, JSON.stringify({ error: 'code_invalid', message: 'x' })));
-		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '000000' } });
+		vi.mocked(totpConfirm).mockRejectedValueOnce(
+			new ApiError(403, JSON.stringify({ error: 'code_invalid', message: 'x' }))
+		);
+		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), {
+			target: { value: '000000' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('That code is not right.');
-		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '123456' } });
+		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), {
+			target: { value: '123456' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
 		await screen.findByRole('heading', { name: 'Save these codes' });
 		expect(screen.getByText('AAAA-BBBB-CCCC-DDDD')).toBeTruthy();
@@ -92,13 +102,19 @@ describe('forced enrolment with an authenticator app', () => {
 	});
 
 	it('hides the secret and says why when the server has no usable secret', async () => {
-		render(TwoFactorSetup, { props: { options: options({ totpAvailable: false }), forced: true, onfinished: vi.fn() }, context: ctx.context });
+		render(TwoFactorSetup, {
+			props: { options: options({ totpAvailable: false }), forced: true, onfinished: vi.fn() },
+			context: ctx.context
+		});
 		expect(screen.queryByRole('button', { name: /^Authenticator app/ })).toBeNull();
-		expect(screen.getByText(/need QINQIN_SECRET/)).toBeTruthy();
+		expect(screen.getByText(/Authenticator apps are not set up on this server/)).toBeTruthy();
 	});
 
 	it('hides email codes without mail', async () => {
-		render(TwoFactorSetup, { props: { options: options({ passwordReset: false }), forced: true, onfinished: vi.fn() }, context: ctx.context });
+		render(TwoFactorSetup, {
+			props: { options: options({ passwordReset: false }), forced: true, onfinished: vi.fn() },
+			context: ctx.context
+		});
 		expect(screen.queryByRole('button', { name: /^Email codes/ })).toBeNull();
 		expect(screen.getByText(/Emailed codes need email to be set up/)).toBeTruthy();
 	});
@@ -119,8 +135,26 @@ describe('settings enrolment', () => {
 		expect(totpSetup).toHaveBeenCalledWith({ password: 'secret-pass-bobby' });
 	});
 
+	it('offers a passkey-only account its passkey or a recovery code (#424 review)', async () => {
+		setMe({ mfa: { passkeys: 1, totp: false } });
+		const credentials = { get: vi.fn() };
+		vi.stubGlobal('PublicKeyCredential', function PublicKeyCredential() {});
+		Object.defineProperty(navigator, 'credentials', { value: credentials, configurable: true });
+		try {
+			render(TwoFactorSetup, { props: { options: options(), onfinished: vi.fn() }, context: ctx.context });
+			await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
+			await screen.findByLabelText('Password');
+			expect(screen.getByLabelText('Recovery code')).not.toBeNull();
+			expect(screen.getByRole('button', { name: 'Confirm with a passkey instead' })).not.toBeNull();
+		} finally {
+			vi.unstubAllGlobals();
+		}
+	});
+
 	it('shows a wrong password sentence', async () => {
-		vi.mocked(totpSetup).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' })));
+		vi.mocked(totpSetup).mockRejectedValue(
+			new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }))
+		);
 		render(TwoFactorSetup, { props: { options: options(), onfinished: vi.fn() }, context: ctx.context });
 		await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
 		await fireEvent.input(await screen.findByLabelText('Password'), { target: { value: 'nope-nope-nope' } });
@@ -132,7 +166,12 @@ describe('settings enrolment', () => {
 describe('email method path', () => {
 	it('adds an address, confirms it with the code, then turns the method on', async () => {
 		const { verifyEmailCode } = await import('#lib/api/mfa.ts');
-		vi.mocked(putEmail).mockResolvedValue({ email: 'b@example.org', emailVerified: false, verification: 'sent', emailChange: null });
+		vi.mocked(putEmail).mockResolvedValue({
+			email: 'b@example.org',
+			emailVerified: false,
+			verification: 'sent',
+			emailChange: null
+		});
 		vi.mocked(verifyEmailCode).mockResolvedValue({ emailVerified: true, emailChange: null });
 		vi.mocked(setEmailMethod).mockResolvedValue({ email: true });
 		const onfinished = vi.fn();
@@ -161,6 +200,20 @@ describe('email method path', () => {
 		await fireEvent.click(screen.getByRole('button', { name: /^Email codes/ }));
 		expect(await screen.findByText('b@example.org')).toBeTruthy();
 		expect(putEmail).not.toHaveBeenCalled();
+	});
+
+	it('asks an account with an authenticator for its code to add email codes (#424 review)', async () => {
+		setMe({ id: 1, username: 'bobby', email: 'b@example.org', emailVerified: true, mfa: { totp: true } });
+		vi.mocked(setEmailMethod).mockResolvedValue({ email: true });
+		const onfinished = vi.fn();
+		render(TwoFactorSetup, { props: { options: options(), onfinished }, context: ctx.context });
+		await fireEvent.click(screen.getByRole('button', { name: /^Email codes/ }));
+		await fireEvent.input(await screen.findByLabelText('Password'), { target: { value: 'pw' } });
+		await fireEvent.input(screen.getByLabelText('Code from your app, or a recovery code'), {
+			target: { value: '123456' }
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Turn on email codes' }));
+		await waitFor(() => expect(setEmailMethod).toHaveBeenCalledWith(true, { password: 'pw', code: '123456' }));
 	});
 });
 

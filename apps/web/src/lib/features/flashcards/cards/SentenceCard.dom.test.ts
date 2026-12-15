@@ -14,8 +14,26 @@ vi.mock('#lib/api/segment.ts', () => ({
 import SentenceCard from './SentenceCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
 
-const entry = { id: 2, language: 'zh', kind: 'word', written: '喜欢', readings: [], senses: [], variants: [], sentences: [], badges: [] } as unknown as Entry;
-const sentence = { id: 5, entryId: 2, sourcePack: 'p', userId: null, hanzi: '我喜欢', pinyin: 'wo3 xi3huan5', translation: 'I like it' } as Sentence;
+const entry = {
+	id: 2,
+	language: 'zh',
+	kind: 'word',
+	written: '喜欢',
+	readings: [],
+	senses: [],
+	variants: [],
+	sentences: [],
+	badges: []
+} as unknown as Entry;
+const sentence = {
+	id: 5,
+	entryId: 2,
+	sourcePack: 'p',
+	userId: null,
+	hanzi: '我喜欢',
+	pinyin: 'wo3 xi3huan5',
+	translation: 'I like it'
+} as Sentence;
 const item: FlowItem = { cardId: 'c5', kind: 'sentence', entryId: 2, virtual: false, card: null };
 
 afterEach(cleanup);
@@ -48,7 +66,15 @@ describe('SentenceCard and an AI example (#186)', () => {
 
 describe('SentenceCard and the credit of a Tatoeba sentence', () => {
 	it('credits the author on the answer side only', async () => {
-		const credit = { source: 'Tatoeba', id: 4706, owner: 'bunbuku', url: 'https://tatoeba.org/sentences/show/4706', translationId: 1, translationOwner: 'CK', translationUrl: 'https://tatoeba.org/sentences/show/1' };
+		const credit = {
+			source: 'Tatoeba',
+			id: 4706,
+			owner: 'bunbuku',
+			url: 'https://tatoeba.org/sentences/show/4706',
+			translationId: 1,
+			translationOwner: 'CK',
+			translationUrl: 'https://tatoeba.org/sentences/show/1'
+		};
 		await setup({ sentence: { ...sentence, credit } });
 		expect(screen.queryByRole('link', { name: 'Tatoeba · bunbuku' })).toBeNull();
 		cleanup();

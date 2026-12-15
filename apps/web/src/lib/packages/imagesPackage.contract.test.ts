@@ -14,13 +14,23 @@ import { readZip, zipMember } from './zip';
 const file = new Uint8Array(readFileSync(join(__dirname, '../../../../../docs/contracts/images', fixture.file)));
 
 async function row() {
-	return { id: fixture.id, revision: fixture.revision, contentHash: fixture.contentHash, sha256: await sha256Hex(file) };
+	return {
+		id: fixture.id,
+		revision: fixture.revision,
+		contentHash: fixture.contentHash,
+		sha256: await sha256Hex(file)
+	};
 }
 
 describe('docs/contracts/images/package.qqpkg', () => {
 	it('reads the zip members', async () => {
 		const members = readZip(file);
-		expect([...members.keys()].sort()).toEqual(['LICENSES/pics-fixture/LICENSE', 'NOTICE.md', 'data.sqlite', 'manifest.json']);
+		expect([...members.keys()].sort()).toEqual([
+			'LICENSES/pics-fixture/LICENSE',
+			'NOTICE.md',
+			'data.sqlite',
+			'manifest.json'
+		]);
 		const data = await zipMember(file, members.get('data.sqlite')!);
 		expect(data.length).toBeGreaterThan(3 * 4096);
 	});
@@ -28,7 +38,9 @@ describe('docs/contracts/images/package.qqpkg', () => {
 	it('passes the four checks and reads the rows package.json lists', async () => {
 		const checked = await checkPackage(file, await row(), fixture.instanceId, IMAGES_FORMATS);
 		const db = openSqlite(checked.files.get('data.sqlite')!);
-		const pictures = db.rows('pictures').map((r) => ({ concept: r.concept, label: r.label, credit: r.credit, svg: r.svg }));
+		const pictures = db
+			.rows('pictures')
+			.map((r) => ({ concept: r.concept, label: r.label, credit: r.credit, svg: r.svg }));
 		expect(pictures).toEqual(fixture.pictures);
 		const map = db.rows('map').map((r) => [r.language, r.target, r.sense, r.concept, r.score, r.basis]);
 		const order = (a: unknown[], b: unknown[]) => {
@@ -48,9 +60,15 @@ describe('docs/contracts/images/package.qqpkg', () => {
 		const good = await row();
 		const bad = file.slice();
 		bad[bad.length - 30] ^= 1;
-		await expect(checkPackage(bad, good, fixture.instanceId, IMAGES_FORMATS)).rejects.toBeInstanceOf(PackageCheckError);
-		await expect(checkPackage(file, { ...good, revision: good.revision + 1 }, fixture.instanceId, IMAGES_FORMATS)).rejects.toBeInstanceOf(PackageCheckError);
-		await expect(checkPackage(file, good, '01JD8Z3Q4M5N6P7R8S9T0V1W2Y', IMAGES_FORMATS)).rejects.toBeInstanceOf(PackageCheckError);
+		await expect(checkPackage(bad, good, fixture.instanceId, IMAGES_FORMATS)).rejects.toBeInstanceOf(
+			PackageCheckError
+		);
+		await expect(
+			checkPackage(file, { ...good, revision: good.revision + 1 }, fixture.instanceId, IMAGES_FORMATS)
+		).rejects.toBeInstanceOf(PackageCheckError);
+		await expect(checkPackage(file, good, '01JD8Z3Q4M5N6P7R8S9T0V1W2Y', IMAGES_FORMATS)).rejects.toBeInstanceOf(
+			PackageCheckError
+		);
 		await expect(checkPackage(file, good, fixture.instanceId, [2])).rejects.toBeInstanceOf(PackageCheckError);
 	});
 });

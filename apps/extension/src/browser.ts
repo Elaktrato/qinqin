@@ -1,32 +1,38 @@
 // The add-on's browser calls (lib/features/reader/addon/browserApi.ts) over the WebExtension API: `browser.*` where
 // it exists (Firefox, promises), else `chrome.*` (Chromium; Manifest V3 returns promises too).
-import { ICON_PATH, ICON_SIZES, dimPixels, type AddonBrowser, type ToolbarAction } from '#lib/features/reader/addon/index.ts';
+import {
+	ICON_PATH,
+	ICON_SIZES,
+	dimPixels,
+	workerMessage,
+	type AddonBrowser,
+	type StorageArea,
+	type PageSettingsMessage,
+	type Sender,
+	type ToolbarAction,
+	type WorkerMessage,
+	type WorkerRequest
+} from '#lib/features/reader/addon/index.ts';
 
 const SETTINGS = 'settings';
 /** The toolbar panel's on/off switch (#372), apart from the settings: the options page writes those whole. */
 const ENABLED = 'enabled';
 
-interface StorageArea {
-	get(key: string | null): Promise<Record<string, unknown>>;
-	set(items: Record<string, unknown>): Promise<void>;
-	remove(keys: string | string[]): Promise<void>;
-}
-export interface MessageSender {
-	id?: string;
-	url?: string;
-	tab?: { id?: number };
-}
-type OnMessage = (message: unknown, sender: MessageSender, sendResponse: (answer: unknown) => void) => boolean | undefined;
+type OnMessage = (message: unknown, sender: Sender, sendResponse: (answer: unknown) => void) => boolean | undefined;
 export interface Ext {
 	storage: {
 		local: StorageArea;
 		session: StorageArea;
-		onChanged: { addListener(fn: (changes: Record<string, unknown>, area: string) => void): void; removeListener(fn: unknown): void };
+		onChanged: {
+			addListener(fn: (changes: Record<string, unknown>, area: string) => void): void;
+			removeListener(fn: unknown): void;
+		};
 	};
 	runtime: {
 		id: string;
 		getURL(path: string): string;
-		sendMessage(message: unknown): Promise<unknown>;
+		/** The add-on sends the background only its own messages (workerProtocol.ts). */
+		sendMessage(message: WorkerMessage): Promise<unknown>;
 		openOptionsPage(): Promise<void>;
 		onMessage: { addListener(fn: OnMessage): void; removeListener(fn: OnMessage): void };
 		onStartup: { addListener(fn: () => void): void };
@@ -34,7 +40,8 @@ export interface Ext {
 	};
 	tabs: {
 		query(q: object): Promise<{ id?: number }[]>;
-		sendMessage(tab: number, message: unknown): Promise<unknown>;
+		/** The background sends the tabs only the page's part of the settings. */
+		sendMessage(tab: number, message: PageSettingsMessage): Promise<unknown>;
 		create(props: { url: string }): Promise<unknown>;
 	};
 	action: ToolbarAction;
@@ -49,7 +56,15 @@ export function ext(): Ext {
 
 export function webExtension(): AddonBrowser {
 	const api = ext();
-	const ask = async (message: object): Promise<unknown> => api.runtime.sendMessage({ qinqin: 1, ...message }).catch(() => undefined);
+	// No answer when the background cannot be reached: a rejected send, or one that throws at once (the add-on was
+	// updated or removed under this page).
+	const ask = async (request: WorkerRequest): Promise<unknown> => {
+		try {
+			return await api.runtime.sendMessage(workerMessage(request));
+		} catch {
+			return undefined;
+		}
+	};
 	const onLocalChange = (name: string, fn: () => void): (() => void) => {
 		const listener = (changes: Record<string, unknown>, area: string): void => {
 			if (area === 'local' && name in changes) fn();

@@ -69,10 +69,13 @@ export class ReadNextView {
 			this.#status = 'ready';
 			if (answer.pending > 0 && this.#polls < MAX_POLLS) {
 				this.#polls++;
-				this.#timer = this.#deps.setTimer(() => {
-					this.#timer = null;
-					void this.#load();
-				}, Math.max(1, answer.retryAfter) * 1000);
+				this.#timer = this.#deps.setTimer(
+					() => {
+						this.#timer = null;
+						void this.#load();
+					},
+					Math.max(1, answer.retryAfter) * 1000
+				);
 			}
 		} catch (err) {
 			if (this.#disposed || seq !== this.#seq) return;

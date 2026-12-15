@@ -24,7 +24,9 @@ describe('aids/word-map contract: the map (#276)', () => {
 
 	for (const c of fixture.map.text) {
 		it(`text: ${c.name}`, () => {
-			expect(wordMapText(c.map as MapBranch[], (type) => !(c.hidden as string[]).includes(type))).toEqual(c.expect);
+			expect(wordMapText(c.map as MapBranch[], (type) => !(c.hidden as string[]).includes(type))).toEqual(
+				c.expect
+			);
 		});
 	}
 });
@@ -32,7 +34,11 @@ describe('aids/word-map contract: the map (#276)', () => {
 describe('buildWordMap beyond the fixture', () => {
 	it('drops an empty reference and keeps a malformed gloss plain', () => {
 		const got = buildWordMap({
-			entry: { written: '好', language: 'zh', senseGroups: [{ glosses: ['opposite:', 'see also []'], xrefs: [''], tags: ['ant:'] }] },
+			entry: {
+				written: '好',
+				language: 'zh',
+				senseGroups: [{ glosses: ['opposite:', 'see also []'], xrefs: [''], tags: ['ant:'] }]
+			},
 			compounds: [],
 			confusions: [],
 			hant: false

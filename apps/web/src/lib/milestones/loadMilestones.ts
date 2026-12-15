@@ -31,15 +31,7 @@ import { milestoneCard, milestoneHistory, unseenReached, type CardPlan, type His
 import { nextUp, type NextUp } from './nextUp';
 import { logTotals, reachedFromLog, type Reached } from './reached';
 import { reachedFromReplay, type LevelInput } from './replayReached';
-import {
-	addPending,
-	dropPending,
-	prunePending,
-	readPending,
-	seenIds,
-	seenWritePlan,
-	type SeenMilestone
-} from './seen';
+import { addPending, dropPending, prunePending, readPending, seenIds, seenWritePlan, type SeenMilestone } from './seen';
 
 export interface MilestonesView {
 	/** The workspace this view was loaded for: a dismiss writes there, never into another one. */
@@ -89,7 +81,11 @@ export async function flushOnOnline(session: Session): Promise<void> {
 	await flushPending(session, place.user, place.workspaceId, place.live, place.tombstones, session.deps.now());
 }
 
-function rowOf(m: SeenMilestone, now: number, tombstones: ReadonlyMap<string, string>): { key: string; data: unknown; knownAt?: string } {
+function rowOf(
+	m: SeenMilestone,
+	now: number,
+	tombstones: ReadonlyMap<string, string>
+): { key: string; data: unknown; knownAt?: string } {
 	const knownAt = tombstones.get(m.id);
 	return {
 		...(knownAt === undefined ? {} : { knownAt }),
@@ -126,7 +122,12 @@ async function flushPending(
 			pending.map((m) => rowOf(m, now, tombstones))
 		);
 		// 'pending': a row was skipped or refused; it stays pending until live in a pull.
-		if (result === 'done') dropPending(user, workspaceId, pending.map((m) => m.id));
+		if (result === 'done')
+			dropPending(
+				user,
+				workspaceId,
+				pending.map((m) => m.id)
+			);
 	} catch {
 		// Offline or refused as a whole: the ids stay pending (still seen here).
 	}
@@ -158,12 +159,19 @@ async function loadLevels(
 				}
 				const level = members.find((m) => m.name === deck.level);
 				if (level === undefined) continue;
-				const section = buildSections(chars, 'scheme:0', members).find((s) => s.id === `level-${level.levelId}`);
+				const section = buildSections(chars, 'scheme:0', members).find(
+					(s) => s.id === `level-${level.levelId}`
+				);
 				const cells = (section?.chars ?? []).map((row) => [row.c, ...(row.v ?? [])]);
 				levels.push({ packId: deck.packId, level: deck.level, unit: 'character', entryIds: [], cells });
 			} else {
 				const entries = levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level));
-				levels.push({ packId: deck.packId, level: deck.level, unit: 'word', entryIds: entries.map((e) => e.id) });
+				levels.push({
+					packId: deck.packId,
+					level: deck.level,
+					unit: 'word',
+					entryIds: entries.map((e) => e.id)
+				});
 			}
 			names.set(ownedLevelDeckId(deck.packId, deck.level), `${deck.schemeName} · ${deck.level}`);
 		} catch {
@@ -198,7 +206,10 @@ export async function loadMilestones(
 	const now = opts.now ?? Date.now();
 	const day = session.zone.day();
 	const today = day.today(now);
-	const [data, log] = await Promise.all([loadStudyHistory(session.study, workspaceId), session.events.load(workspaceId)]);
+	const [data, log] = await Promise.all([
+		loadStudyHistory(session.study, workspaceId),
+		session.events.load(workspaceId)
+	]);
 	const live = data.seenMilestones ?? new Map<string, SeenMilestone>();
 	const tombstones = data.milestoneTombstones ?? new Map<string, string>();
 
@@ -223,16 +234,31 @@ export async function loadMilestones(
 			courses: featureEnabled(COURSES_ID, states.list),
 			han: usesHan(opts.language)
 		});
-		const families = opts.scope === 'home' || opts.week === undefined ? new Set([...logFamilies(all), ...courseFamilies(all)]) : all;
+		const families =
+			opts.scope === 'home' || opts.week === undefined
+				? new Set([...logFamilies(all), ...courseFamilies(all)])
+				: all;
 		const deckIds = new Set([GENERAL_DECK_ID, ...data.decks.map((d) => d.id)]);
 		const vacation = vacationRuns(data.vacations ?? [], workspaceId, today);
 		// The log as loaded (filtered inside, keyed by content): a reload is a memo hit.
-		reached = reachedFromLog(session.caches.reached, { reviews: data.reviews, events: log, workspaceId, cards: data.cards, deckIds, day, vacation, now, families });
+		reached = reachedFromLog(session.caches.reached, {
+			reviews: data.reviews,
+			events: log,
+			workspaceId,
+			cards: data.cards,
+			deckIds,
+			day,
+			vacation,
+			now,
+			families
+		});
 		const totals = logTotals(reached);
 		if (totals !== null) next = nextUp(totals, families);
 		if (opts.scope === 'week' && opts.week !== undefined && families.has('words-mature')) {
 			const chars = families.has('characters-learned') ? opts.week.chars : null;
-			const loaded = families.has('level-complete') ? await loadLevels(session, opts.language, opts.week.chars) : null;
+			const loaded = families.has('level-complete')
+				? await loadLevels(session, opts.language, opts.week.chars)
+				: null;
 			names = loaded?.names ?? names;
 			const replayed = reachedFromReplay({
 				cards: opts.week.cards ?? data.cards,
@@ -250,12 +276,17 @@ export async function loadMilestones(
 			const course = await shownWorkspaceCourse(session, { id: workspaceId, language: opts.language });
 			if (course !== null) {
 				names = new Map([...names, ...courseNames(course, getLanguage())]);
-				reached = [...reached, ...reachedFromCourse(course, data.courseEvents, day, now)].sort((a, b) => a.at - b.at);
+				reached = [...reached, ...reachedFromCourse(course, data.courseEvents, day, now)].sort(
+					(a, b) => a.at - b.at
+				);
 			}
 		}
 	}
 
-	const unseen = shownAfterHide(unseenReached(reached, seenIds(live, pending)), { levelCheck: {}, milestonesHiddenAt: opts.hiddenAt ?? null });
+	const unseen = shownAfterHide(unseenReached(reached, seenIds(live, pending)), {
+		levelCheck: {},
+		milestonesHiddenAt: opts.hiddenAt ?? null
+	});
 	const plan = states.status === 'ready' ? milestoneCard(unseen, today) : { kind: 'none' as const };
 	const titles = new Map<string, string>();
 	const title = (id: string): string | null => {
@@ -291,7 +322,11 @@ export async function markSeen(session: Session, view: MilestonesView): Promise<
 	try {
 		// 'pending': a row was skipped or refused; its id stays pending until live in a pull.
 		if ((await saveSeenMilestones(study, workspaceId, rows)) === 'done' && user !== null) {
-			dropPending(user, workspaceId, items.map((m) => m.id));
+			dropPending(
+				user,
+				workspaceId,
+				items.map((m) => m.id)
+			);
 		}
 	} catch {
 		// Offline: the ids stay pending and the next load flushes them.

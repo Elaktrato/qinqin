@@ -114,7 +114,12 @@ describe('keyStep (keyboard)', () => {
 describe('sourceRect', () => {
 	it('is whole pixels inside the picture at every zoom and position', () => {
 		let c = initialCrop(1234, 777, 260);
-		for (const step of [() => zoomTo(c, 1.37), () => panBy(c, 13.3, -7.1), () => zoomTo(c, 3.91, { x: 17, y: 230 }), () => panBy(c, -999, 999)]) {
+		for (const step of [
+			() => zoomTo(c, 1.37),
+			() => panBy(c, 13.3, -7.1),
+			() => zoomTo(c, 3.91, { x: 17, y: 230 }),
+			() => panBy(c, -999, 999)
+		]) {
 			c = step();
 			const r = sourceRect(c);
 			for (const v of [r.sx, r.sy, r.size]) expect(Number.isInteger(v)).toBe(true);
@@ -129,7 +134,8 @@ describe('sourceRect', () => {
 
 describe('acceptedPicture', () => {
 	it('takes JPEG, PNG and WebP by type, and by name when there is no type', () => {
-		for (const type of ['image/jpeg', 'image/png', 'image/webp']) expect(acceptedPicture({ type, name: 'x' })).toBe(true);
+		for (const type of ['image/jpeg', 'image/png', 'image/webp'])
+			expect(acceptedPicture({ type, name: 'x' })).toBe(true);
 		for (const type of ['image/gif', 'image/svg+xml', 'image/avif', 'image/bmp', 'image/heic', 'text/plain'])
 			expect(acceptedPicture({ type, name: 'x.jpg' })).toBe(false);
 		expect(acceptedPicture({ type: '', name: 'IMG_1.JPEG' })).toBe(true);

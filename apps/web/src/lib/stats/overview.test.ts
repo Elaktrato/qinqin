@@ -26,7 +26,12 @@ describe('weekTime', () => {
 		]);
 		expect(time.total).toBe(2100);
 
-		const flashOnly = weekTime({ monday: '2026-11-30', today: '2026-11-30', flashSeconds: () => 60, readSeconds: () => 0 });
+		const flashOnly = weekTime({
+			monday: '2026-11-30',
+			today: '2026-11-30',
+			flashSeconds: () => 60,
+			readSeconds: () => 0
+		});
 		expect(flashOnly.areas).toEqual([{ area: 'flashcards', seconds: 60 }]);
 	});
 });
@@ -43,19 +48,43 @@ const goal = (status: GoalDay['status'], fraction: number): GoalDay => ({
 
 describe('dayMark', () => {
 	it('a goal day: its share of the goal; met only when met', () => {
-		expect(dayMark({ goal: goal('met', 1), points: 0, vacation: false })).toEqual({ vacation: false, share: 1, done: true });
-		expect(dayMark({ goal: goal('missed', 0.4), points: 9, vacation: false })).toEqual({ vacation: false, share: 0.4, done: false });
-		expect(dayMark({ goal: goal('open', 0.25), points: 9, vacation: false })).toEqual({ vacation: false, share: 0.25, done: false });
+		expect(dayMark({ goal: goal('met', 1), points: 0, vacation: false })).toEqual({
+			vacation: false,
+			share: 1,
+			done: true
+		});
+		expect(dayMark({ goal: goal('missed', 0.4), points: 9, vacation: false })).toEqual({
+			vacation: false,
+			share: 0.4,
+			done: false
+		});
+		expect(dayMark({ goal: goal('open', 0.25), points: 9, vacation: false })).toEqual({
+			vacation: false,
+			share: 0.25,
+			done: false
+		});
 	});
 
 	it('no goal that day: the activity level of its points, studied when it has any', () => {
-		expect(dayMark({ goal: goal('none', 0), points: 0, vacation: false })).toEqual({ vacation: false, share: 0, done: false });
-		expect(dayMark({ goal: null, points: 1, vacation: false })).toEqual({ vacation: false, share: 0.25, done: true });
+		expect(dayMark({ goal: goal('none', 0), points: 0, vacation: false })).toEqual({
+			vacation: false,
+			share: 0,
+			done: false
+		});
+		expect(dayMark({ goal: null, points: 1, vacation: false })).toEqual({
+			vacation: false,
+			share: 0.25,
+			done: true
+		});
 		expect(dayMark({ goal: null, points: 7, vacation: false })).toEqual({ vacation: false, share: 1, done: true });
 	});
 
 	it('a vacation day is neither studied nor missed', () => {
-		expect(dayMark({ goal: goal('vacation', 0), points: 0, vacation: true })).toEqual({ vacation: true, share: 0, done: false });
+		expect(dayMark({ goal: goal('vacation', 0), points: 0, vacation: true })).toEqual({
+			vacation: true,
+			share: 0,
+			done: false
+		});
 		expect(dayMark({ goal: null, points: 3, vacation: true })).toEqual({ vacation: true, share: 0, done: false });
 	});
 });

@@ -38,7 +38,12 @@ export function popupView(settings: AddonSettings, check: CheckResult | null): P
 		}
 	}
 	if (check.workspaces.length === 0) return { kind: 'notSetUp', reason: 'missing' };
-	return { kind: 'ready', workspaces: check.workspaces, workspaceId: pickWorkspace(check.workspaces, settings.workspaceId), problem: null };
+	return {
+		kind: 'ready',
+		workspaces: check.workspaces,
+		workspaceId: pickWorkspace(check.workspaces, settings.workspaceId),
+		problem: null
+	};
 }
 
 /** The line under the switch: hold the trigger key, plain hover, or lookups are off. */

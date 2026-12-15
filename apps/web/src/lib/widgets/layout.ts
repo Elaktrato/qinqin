@@ -15,7 +15,14 @@ const LAYOUT_VERSION = 1;
  * daily goal, the study plan (#226: it shows only with a target), then this week. A stored layout is never changed
  * by a new default.
  */
-export const DEFAULT_LAYOUT: readonly string[] = ['course-continue', 'activity-heatmap', 'flashcards-summary', 'daily-goal', 'study-plan', 'weekly-summary'];
+export const DEFAULT_LAYOUT: readonly string[] = [
+	'course-continue',
+	'activity-heatmap',
+	'flashcards-summary',
+	'daily-goal',
+	'study-plan',
+	'weekly-summary'
+];
 
 export interface StoredLayout {
 	version: typeof LAYOUT_VERSION;

@@ -32,7 +32,9 @@ test('an upload over a quota is refused and the learner sees why', async ({ page
 	expect(books, 'the first book stays, the second was not stored').toHaveLength(1);
 
 	await page.goto('/settings?tab=files');
-	await expect(page.getByRole('heading', { level: 1, name: msg('settings.screens.files'), exact: true })).toBeVisible();
+	await expect(
+		page.getByRole('heading', { level: 1, name: msg('settings.screens.files'), exact: true })
+	).toBeVisible();
 	await expect(page.getByTestId('storage-notice')).toHaveAttribute('role', 'alert');
 	await expect(page.getByTestId('storage-notice')).toContainText(msg('admin.storage.quota.key.total'));
 	await expectNoSidewaysScroll(page, 'Settings → Account → Your files over the quota');

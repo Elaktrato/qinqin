@@ -122,7 +122,9 @@
 						{@const reading = roman.shown([word.reading])[0]}
 						<li>
 							<span class="surface" lang={studyLang(language)}>{word.surface}</span>
-							{#if reading}<span class="word-reading" lang={readingLang(reading.type, language)}>{reading.value}</span>{/if}
+							{#if reading}<span class="word-reading" lang={readingLang(reading.type, language)}>
+									{reading.value}
+								</span>{/if}
 						</li>
 					{/each}
 				</ul>

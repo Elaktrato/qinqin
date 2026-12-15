@@ -8,7 +8,13 @@
 	// API: <SharedDeckReview />
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { approveSharedDeck, setRequireApproval, sharedDecksAdmin, takeDownSharedDeck, type SharedDecksAdmin } from '#lib/api/sharedDecks.ts';
+	import {
+		approveSharedDeck,
+		setRequireApproval,
+		sharedDecksAdmin,
+		takeDownSharedDeck,
+		type SharedDecksAdmin
+	} from '#lib/api/sharedDecks.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -106,12 +112,23 @@
 							variant="plain"
 							disabled={busy}
 							aria-label={t('admin.review.approveNamed', { name: d.name })}
-							onclick={() => void act(() => approveSharedDeck(d.id ?? 0), t('admin.review.approved', { name: d.name }))}
-							>{t('flashcards.shared.admin.approve')}</Button
+							onclick={() =>
+								void act(
+									() => approveSharedDeck(d.id ?? 0),
+									t('admin.review.approved', { name: d.name })
+								)}
 						>
-						<Button variant="plain" tone="danger" disabled={busy} aria-label={t('admin.review.declineNamed', { name: d.name })} onclick={() => decline(d.id)}
-							>{t('admin.review.decline')}</Button
+							{t('flashcards.shared.admin.approve')}
+						</Button>
+						<Button
+							variant="plain"
+							tone="danger"
+							disabled={busy}
+							aria-label={t('admin.review.declineNamed', { name: d.name })}
+							onclick={() => decline(d.id)}
 						>
+							{t('admin.review.decline')}
+						</Button>
 					</div>
 				</li>
 			{/each}

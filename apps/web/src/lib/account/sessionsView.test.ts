@@ -20,13 +20,31 @@ describe('relativeTime', () => {
 
 describe('sessionRows', () => {
 	const list = [
-		{ id: 5, device: 'Firefox on Linux', createdAt: '2026-11-01T00:00:00Z', lastUsedAt: '2026-11-15T11:59:50Z', current: true },
-		{ id: 3, device: 'qinqin Android · Pixel 8', createdAt: '2026-10-01T00:00:00Z', lastUsedAt: '2026-11-14T12:00:00Z', current: false }
+		{
+			id: 5,
+			device: 'Firefox on Linux',
+			createdAt: '2026-11-01T00:00:00Z',
+			lastUsedAt: '2026-11-15T11:59:50Z',
+			current: true
+		},
+		{
+			id: 3,
+			device: 'qinqin Android · Pixel 8',
+			createdAt: '2026-10-01T00:00:00Z',
+			lastUsedAt: '2026-11-14T12:00:00Z',
+			current: false
+		}
 	];
 
 	it('labels the current device and hides its revoke button', () => {
 		const rows = sessionRows(list, now, 'UTC');
-		expect(rows[0]).toMatchObject({ id: 5, current: true, canRevoke: false, deviceLabel: 'Firefox on Linux', badge: 'This device' });
+		expect(rows[0]).toMatchObject({
+			id: 5,
+			current: true,
+			canRevoke: false,
+			deviceLabel: 'Firefox on Linux',
+			badge: 'This device'
+		});
 		expect(rows[0].lastActive).toBe('just now');
 		expect(rows[1]).toMatchObject({ id: 3, current: false, canRevoke: true, badge: null });
 		expect(rows[1].lastActive).toBe('1 day ago');

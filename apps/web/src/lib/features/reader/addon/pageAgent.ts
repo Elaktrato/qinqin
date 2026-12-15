@@ -5,14 +5,13 @@
 // the page's DOM beyond the host element and one style rule).
 
 import { caretUnderPoint } from '../dom';
+import { HOVER_DEBOUNCE_MS } from '../lookup';
 import type { AddonBrowser } from './browserApi';
 import { cutSentence, pageRuns, rangeOf, type PageCut, type PageRuns } from './pageText';
 import { CONNECT, frameMessage, parsePageMessage, type FrameMessage, type Rect } from './protocol';
 import { UNCONFIGURED, lookupsActive, triggerHeld, type PageSettings } from './settings';
-import { parsePageSettingsMessage } from './worker';
+import { parsePageSettingsMessage } from './workerProtocol';
 
-/** The reader's hover debounce (useLookup.svelte.ts). */
-export const HOVER_DEBOUNCE_MS = 80;
 const HIGHLIGHT = 'qinqin-addon-lookup';
 
 /** inRects: whether a viewport point is inside one of the rectangles. */
@@ -47,8 +46,12 @@ export class PageAgent {
 	#hovered: Hovered | null = null;
 	#open = false;
 	#host: HTMLElement | null = null;
-	/** Messages sent before the frame's port is connected. */
-	#queue: FrameMessage[] = [];
+	/**
+	 * The last message sent before the frame's port is connected. Only it still matters: a newer `point`, `noWord` or
+	 * `close` supersedes the one before, so the frame gets one message when it connects, however long that takes (or
+	 * none, if it never does).
+	 */
+	#pending: FrameMessage | null = null;
 	#caretAt: CaretAt;
 
 	constructor(browser: AddonBrowser, win: Window, settings: PageSettings, caretAt: CaretAt = caretUnderPoint) {
@@ -113,7 +116,9 @@ export class PageAgent {
 	}
 
 	#move(e: PointerEvent): void {
-		if (e.pointerType !== 'mouse' || !this.active) return;
+		// Only the person's own pointer looks up (#424): an event the page dispatched would let any site choose
+		// text to send to the learner's server and where the popup opens.
+		if (!e.isTrusted || e.pointerType !== 'mouse' || !this.active) return;
 		// Over a popup the frame takes the pointer (nested lookups, buttons); elsewhere the page keeps it.
 		if (this.#open && inRects(this.#rects, e.clientX, e.clientY)) {
 			clearTimeout(this.#timer);
@@ -144,12 +149,19 @@ export class PageAgent {
 		const r = char.getBoundingClientRect();
 		this.#hovered = { page, cut };
 		this.#pointing = true;
-		this.#send({ type: 'point', sentence: cut.sentence, offset: cut.offset, anchor: { x: r.left, y: r.top, w: r.width, h: r.height } });
+		this.#send({
+			type: 'point',
+			sentence: cut.sentence,
+			offset: cut.offset,
+			anchor: { x: r.left, y: r.top, w: r.width, h: r.height }
+		});
 	}
 
 	#noWord(): void {
 		this.#pointing = false;
-		if (this.#port !== null) this.#send({ type: 'noWord' });
+		// Before the frame connects, the word that was pointed at no longer matters: nothing is left to send.
+		if (this.#port === null) this.#pending = null;
+		else this.#send({ type: 'noWord' });
 	}
 
 	#inOwnHost(node: Node): boolean {
@@ -158,8 +170,8 @@ export class PageAgent {
 
 	#send(m: FrameMessage): void {
 		this.#ensureFrame();
-		this.#port?.postMessage(frameMessage(m));
-		if (this.#port === null) this.#queue.push(m);
+		if (this.#port === null) this.#pending = m;
+		else this.#port.postMessage(frameMessage(m));
 	}
 
 	#capture(on: boolean): void {
@@ -193,14 +205,20 @@ export class PageAgent {
 			this.#port?.close();
 			this.#port = null;
 			this.#reset();
-			void this.#browser.registerFrame(key).then((registered) => {
-				if (!registered || this.#iframe !== iframe) return;
-				const channel = new MessageChannel();
-				channel.port1.onmessage = (e) => this.#receive(e.data);
-				iframe.contentWindow?.postMessage({ qinqin: 1, type: CONNECT, key }, target, [channel.port2]);
-				this.#port = channel.port1;
-				for (const m of this.#queue.splice(0)) this.#port.postMessage(frameMessage(m));
-			});
+			// A background that cannot be reached (the add-on was updated under this page) is a refusal too.
+			void this.#browser
+				.registerFrame(key)
+				.catch(() => false)
+				.then((registered) => {
+					if (!registered || this.#iframe !== iframe) return;
+					const channel = new MessageChannel();
+					channel.port1.onmessage = (e) => this.#receive(e.data);
+					iframe.contentWindow?.postMessage({ qinqin: 1, type: CONNECT, key }, target, [channel.port2]);
+					this.#port = channel.port1;
+					const pending = this.#pending;
+					this.#pending = null;
+					if (pending !== null) this.#port.postMessage(frameMessage(pending));
+				});
 		});
 		this.#ensureHighlightStyle();
 	}
@@ -237,7 +255,9 @@ export class PageAgent {
 			case 'shown': {
 				this.#open = true;
 				const hovered = this.#hovered;
-				this.#highlight(hovered ? rangeOf(hovered.page, hovered.cut.start + m.start, hovered.cut.start + m.end) : null);
+				this.#highlight(
+					hovered ? rangeOf(hovered.page, hovered.cut.start + m.start, hovered.cut.start + m.end) : null
+				);
 				return;
 			}
 			case 'popups':

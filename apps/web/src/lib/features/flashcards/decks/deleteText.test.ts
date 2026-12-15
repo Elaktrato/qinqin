@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { afterEach } from 'vitest';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import ja from '#lib/i18n/messages/ja.json';
+import ja from '#lib/i18n/messages/ja/index.ts';
 
 import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 import { deleteDeckText } from './deleteText';
@@ -16,11 +16,15 @@ describe('deleteDeckText', () => {
 
 	it('names General when the cards have no other deck', () => {
 		const cards = Array.from({ length: 12 }, (_, i) => card(i, ['d1']));
-		expect(deleteDeckText(target, cards, [target, verbs])).toBe('Delete “Greetings”? Its 12 cards move to General.');
+		expect(deleteDeckText(target, cards, [target, verbs])).toBe(
+			'Delete “Greetings”? Its 12 cards move to General.'
+		);
 	});
 
 	it('uses the singular', () => {
-		expect(deleteDeckText(target, [card(1, ['d1'])], [target])).toBe('Delete “Greetings”? Its 1 card moves to General.');
+		expect(deleteDeckText(target, [card(1, ['d1'])], [target])).toBe(
+			'Delete “Greetings”? Its 1 card moves to General.'
+		);
 	});
 
 	it('splits the cards by destination', () => {

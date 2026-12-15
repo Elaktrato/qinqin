@@ -55,7 +55,11 @@ describe('hanzi.css: study text by its lang', () => {
 		expect(rule('body [lang]')).toBe('font-family: var(--font-ui);');
 		expect(rule("body [lang|='zh'], body [lang|='ja']")).toBe('font-family: var(--font-hanzi);');
 		expect(rule("body [lang|='zh-Latn'], body [lang|='ja-Latn']")).toBe('font-family: var(--font-ui);');
-		const order = ['body [lang] {', "body [lang|='zh'], body [lang|='ja'] {", "body [lang|='zh-Latn']"].map((s) => css.indexOf(s));
+		// On the selectors with their line breaks folded, so a list split over lines is found as one.
+		const flat = css.replace(/\s+/g, ' ');
+		const order = ['body [lang] {', "body [lang|='zh'], body [lang|='ja'] {", "body [lang|='zh-Latn']"].map((s) =>
+			flat.indexOf(s)
+		);
 		expect(order).toEqual([...order].sort((a, b) => a - b));
 	});
 
@@ -87,14 +91,18 @@ describe('hanzi.css: study text by its lang', () => {
 
 describe('hanzi.css: Latin spacing (#234)', () => {
 	it('carries the spacing as custom properties: on in body, off in study text, on again in romanisations and other languages', () => {
-		const on = '--latin-letter-spacing: var(--reading-letter-spacing, 0em); --latin-word-spacing: var(--reading-word-spacing, 0em);';
+		const on =
+			'--latin-letter-spacing: var(--reading-letter-spacing, 0em); --latin-word-spacing: var(--reading-word-spacing, 0em);';
 		const off = '--latin-letter-spacing: normal; --latin-word-spacing: normal;';
 		expect(rule('body')).toBe(on);
 		expect(rule("html[lang|='ja'] body, body [lang|='zh'], body [lang|='ja']")).toBe(off);
-		expect(rule("body [lang|='zh-Latn'], body [lang|='ja-Latn'], body [lang]:not([lang|='zh'], [lang|='ja'])")).toBe(on);
-		expect(rule(':where(body, body *)')).toBe('letter-spacing: var(--latin-letter-spacing); word-spacing: var(--latin-word-spacing);');
+		expect(
+			rule("body [lang|='zh-Latn'], body [lang|='ja-Latn'], body [lang]:not([lang|='zh'], [lang|='ja'])")
+		).toBe(on);
+		expect(rule(':where(body, body *)')).toBe(
+			'letter-spacing: var(--latin-letter-spacing); word-spacing: var(--latin-word-spacing);'
+		);
 	});
 
 	// jsdom does not substitute var(); the computed spacing is checked in Chromium (e2e reading-settings.spec.ts).
 });
-

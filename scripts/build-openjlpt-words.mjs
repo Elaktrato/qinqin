@@ -22,7 +22,8 @@
 // bundled plugins/data/jmdict names the JMdict word each line is filed under
 // (fileUnder), as scripts/prepare-jlpt-words.mjs matches Waller's words.
 // scripts/openjlpt-words/skip.tsv lists the sentences the teacher review
-// leaves out. --out (default plugins/data) is where the two pack directories go. --check
+// leaves out; scripts/openjlpt-words/glosses.tsv the short meanings the review
+// of #383 corrects or leaves out. --out (default plugins/data) is where the two pack directories go. --check
 // builds in memory and fails when a committed file differs.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -117,13 +118,70 @@ export function fileUnder(v, index) {
 	return typeof item === 'string' ? { word: item, reading: item, by } : { word: item.form, reading: item.reading, by };
 }
 
-/** glossLine is the word's line of glosses.json: Waller's meanings, most important first. */
+/** glossLine is the word's line of glosses.json: Waller's meanings, most important first (shortMeanings). */
 export function glossLine(v, file) {
 	const { word, reading } = head(v, file);
 	if (!Array.isArray(v.meanings) || v.meanings.length < 1 || v.meanings.length > MAX_GLOSSES) {
 		fail(`${file}: ${word}.meanings: want 1 to ${MAX_GLOSSES}`);
 	}
-	return { word, reading, glosses: v.meanings.map((m, i) => text(`${file}: ${word}.meanings[${i}]`, m, MAX_GLOSS)) };
+	const glosses = shortMeanings(v.meanings.map((m, i) => text(`${file}: ${word}.meanings[${i}]`, m, MAX_GLOSS)));
+	if (glosses.length === 0) fail(`${file}: ${word}.meanings: nothing left after tidying`);
+	return { word, reading, glosses };
+}
+
+/** How many of Waller's meanings a short meaning keeps (#383): a card line, not the dictionary (JMdict is a tap away). */
+export const MAX_SHORT = 5;
+
+/**
+ * tidyGloss rewrites Waller's notation for a learner (#383): "(abbreviation) Friday" is "Friday" (the abbreviation
+ * note says only that 金曜 is short for 金曜日), the idiom mark "id" goes, and "(neg)" says what it means.
+ */
+export function tidyGloss(g) {
+	return g
+		.replace(/^\(abbreviation\)\s*/u, '')
+		.replace(/\s*\(abbreviation\)$/u, '')
+		.replace(/,\s*id\)/gu, ')')
+		.replace(/\s*\(id\)/gu, '')
+		.replace(/\(neg\)/gu, '(with a negative)')
+		.trim();
+}
+
+/** shortMeanings: the meanings tidied (tidyGloss), each once (case aside), at most MAX_SHORT, in Waller's order. */
+export function shortMeanings(glosses) {
+	const out = [];
+	const seen = new Set();
+	for (const g of glosses.map(tidyGloss)) {
+		const key = g.toLowerCase();
+		if (g === '' || seen.has(key)) continue;
+		seen.add(key);
+		out.push(g);
+	}
+	return out.slice(0, MAX_SHORT);
+}
+
+/**
+ * parseGlossFixes reads scripts/openjlpt-words/glosses.tsv: the short meanings a review found wrong or misleading
+ * (#383), by the word and reading the line is filed under, each with qinqin's own meanings (" | " between them) or
+ * "-" to leave the word without a short meaning (its card shows JMdict), and why. Returns key -> {word, reading,
+ * glosses (null to drop), why}.
+ */
+export function parseGlossFixes(tsv) {
+	const out = new Map();
+	tsv.split('\n').forEach((line, i) => {
+		if (line.trim() === '' || line.startsWith('#')) return;
+		const cols = line.split('\t').map((c) => c.trim());
+		if (cols.length !== 4 || cols.some((c) => c === '')) fail(`glosses.tsv line ${i + 1}: want <word>\t<reading>\t<meanings | …, or ->\t<why>`);
+		const [word, reading, meanings, why] = cols;
+		const key = `${word}\u0000${reading}`;
+		if (out.has(key)) fail(`glosses.tsv line ${i + 1}: ${word} ${reading} is listed twice`);
+		let glosses = null;
+		if (meanings !== '-') {
+			glosses = meanings.split(' | ').map((g, j) => text(`glosses.tsv line ${i + 1} meaning ${j + 1}`, g, MAX_GLOSS));
+			if (glosses.length > MAX_SHORT) fail(`glosses.tsv line ${i + 1}: ${glosses.length} meanings, at most ${MAX_SHORT}`);
+		}
+		out.set(key, { word, reading, glosses, why });
+	});
+	return out;
 }
 
 /**
@@ -144,6 +202,12 @@ export function parseSkip(tsv) {
 		out.set(id, { word: cols[1].trim(), why: cols[2].trim() });
 	});
 	return out;
+}
+
+/** fixesTagOf: the first 7 hex digits of the SHA-256 of the corrections, one `word\treading\tmeanings` line each. */
+export function fixesTagOf(fixes) {
+	const text = [...fixes.values()].map((f) => `${f.word}\t${f.reading}\t${f.glosses === null ? '-' : f.glosses.join(' | ')}\n`).join('');
+	return sha256(Buffer.from(text, 'utf8')).slice(0, 7);
 }
 
 function sha256(buf) {
@@ -170,19 +234,23 @@ export function sentencesManifest(commit, release) {
 	};
 }
 
-export function glossesManifest(commit, release) {
+/**
+ * glossesManifest: the pack's manifest. fixesTag names the reviewed corrections (#383, the first 7 hex digits of
+ * glosses.tsv's lines as read), so a change of them is a new version that reaches installed servers ('' without).
+ */
+export function glossesManifest(commit, release, fixesTag = '') {
 	const short = commit.slice(0, 7);
 	return {
 		id: GLOSSES_PACK,
 		name: 'Short meanings (JLPT words, Waller via OpenJLPT)',
-		version: `openjlpt@${short}`,
+		version: `openjlpt@${short}${fixesTag ? `+fixes@${fixesTag}` : ''}`,
 		type: 'dictionary',
 		language: 'ja',
 		format: 'glosses-json',
 		license: 'CC-BY-SA-4.0',
-		attribution: `Short English meanings of JLPT words from ${WALLER}, as read from ${OPENJLPT}, release ${release} (commit ${short}), which repaired some from JMdict (EDRDG, CC BY-SA 4.0). Converted for qinqin.`,
+		attribution: `Short English meanings of JLPT words from ${WALLER}, as read from ${OPENJLPT}, release ${release} (commit ${short}), which repaired some from JMdict (EDRDG, CC BY-SA 4.0). Converted for qinqin${fixesTag ? ', with its notation tidied and some meanings corrected after review (qinqin contributors, CC BY-SA 4.0)' : ''}.`,
 		notice:
-			`Short English meanings of the words on Jonathan Waller's JLPT lists ([tanos.co.uk](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/), CC BY: "use anything here however you like … but credit my site"), as [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release ${release}, commit ${short}) gives them under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), most important first; OpenJLPT repaired some from [JMdict](https://www.edrdg.org/) (EDRDG, CC BY-SA 4.0). This pack is shared under CC BY-SA 4.0.\n\n` +
+			`Short English meanings of the words on Jonathan Waller's JLPT lists ([tanos.co.uk](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/), CC BY: "use anything here however you like … but credit my site"), as [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release ${release}, commit ${short}) gives them under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), most important first; OpenJLPT repaired some from [JMdict](https://www.edrdg.org/) (EDRDG, CC BY-SA 4.0). This pack is shared under CC BY-SA 4.0.${fixesTag ? ' qinqin tidied the notation for cards and corrected meanings a review found wrong or misleading, following JMdict.' : ''}\n\n` +
 			`qinqin adds them to the dictionary word with the same form and reading and shows them first on cards and in the lookup popup, with the other dictionaries' meanings behind "more"; the entry page shows every dictionary in full. Hide this dictionary in a workspace's settings to see the full meanings in the popup again.`
 	};
 }
@@ -215,7 +283,7 @@ const lines = (key, list) => `{"${key}":[\n${list.map((x) => JSON.stringify(x)).
  * easier level already listed adds its unseen sentences to that group and no
  * second gloss line (repeats).
  */
-export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, commit = OPENJLPT_COMMIT, release = '0.3.0', skip = new Map(), jmdict = null, jmdictNote = '', check = false }) {
+export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, commit = OPENJLPT_COMMIT, release = '0.3.0', skip = new Map(), fixes = new Map(), jmdict = null, jmdictNote = '', check = false }) {
 	const sums = {};
 	const read = async (rel) => {
 		const buf = await readFile(join(openjlptDir, ...rel.split('/')));
@@ -258,8 +326,11 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 				g.word = at.word;
 				g.reading = at.reading;
 			}
-			if (glossLines.has(key)) repeats++;
-			else glossLines.set(key, line);
+			// One short meaning per word and reading as filed (#383): two OpenJLPT words filed under one JMdict word
+			// (未だ いまだ under 未だ まだ, 開ける "to dawn" under 開ける) keep the easier level's line.
+			const lineKey = `${line.word}\u0000${line.reading}`;
+			if (glossLines.has(lineKey)) repeats++;
+			else glossLines.set(lineKey, line);
 			if (g === null) continue;
 			withExamples++;
 			g.sentences = g.sentences.filter((x) => {
@@ -279,11 +350,24 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 	}
 	const license = await read('LICENSE');
 	for (const [id, { word }] of skip) if (!left.has(id)) fail(`skip.tsv: ${id} is not a sentence of ${word} (any more)`);
+	let fixed = 0;
+	let dropped = 0;
+	for (const [key, fix] of fixes) {
+		const line = glossLines.get(key);
+		if (!line) fail(`glosses.tsv: ${fix.word} ${fix.reading} has no short meaning (any more)`);
+		if (fix.glosses === null) {
+			glossLines.delete(key);
+			dropped++;
+		} else {
+			line.glosses = fix.glosses;
+			fixed++;
+		}
+	}
 
 	const sentenceGroups = [...groups.values()];
 	const sentences = sentenceGroups.reduce((n, g) => n + g.sentences.length, 0);
 	const withReading = sentenceGroups.reduce((n, g) => n + g.sentences.filter((s) => s.pinyin !== undefined).length, 0);
-	const result = { perLevel, words, withExamples, groups: sentenceGroups.length, sentences, withReading, glosses: glossLines.size, repeats, skipped: left.size, filed };
+	const result = { perLevel, words, withExamples, groups: sentenceGroups.length, sentences, withReading, glosses: glossLines.size, repeats, skipped: left.size, fixed, dropped, filed };
 	const levelCounts = LEVELS.map((l) => `${l} ${perLevel[l]}`).join(', ');
 	const short = commit.slice(0, 7);
 
@@ -326,7 +410,7 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 			})
 		},
 		[GLOSSES_PACK]: {
-			'manifest.json': json(glossesManifest(commit, release)),
+			'manifest.json': json(glossesManifest(commit, release, fixes.size > 0 ? fixesTagOf(fixes) : '')),
 			'glosses.json': lines('entries', [...glossLines.values()]),
 			LICENSE: license,
 			'ATTRIBUTION.md': attribution({
@@ -340,15 +424,18 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 					'  (commercial or non-commercial), but credit my site. (A link would be nice.)"',
 					`- Read from ${OPENJLPT} (\`LICENSE\`), which cleaned Waller's lists up and repaired truncated glosses from JMdict`,
 					'  (EDRDG, https://www.edrdg.org/, CC BY-SA 4.0).',
-					"- Changes: converted to qinqin's glosses-json format (word, reading, glosses); nothing of the text is changed.",
-					`  Each line names the JMdict word OpenJLPT means (by its jmdict_id, else its form and reading)${jmdictNote};`,
-					'  qinqin adds it as one sense to that word.',
+					"- Changes: converted to qinqin's glosses-json format (word, reading, glosses). Each line names the JMdict word",
+					`  OpenJLPT means (by its jmdict_id, else its form and reading)${jmdictNote}; qinqin adds it as one sense to that`,
+					`  word, one line per word and reading (the easiest level's). Waller's notation is tidied ("(abbreviation)" and the`,
+					`  idiom mark "id" dropped, "(neg)" spelled out), a meaning given twice is kept once, and at most ${MAX_SHORT} are kept.`,
+					`  ${fixed} lines a review found wrong or misleading carry qinqin's own meanings instead, and ${dropped} are left out`,
+					'  (`scripts/openjlpt-words/glosses.tsv`, CC BY-SA 4.0 with this pack).',
 					'- Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); credit tanos.co.uk and OpenJLPT.'
 				],
 				sums: { 'data/json/vocab/n5.json': sums['data/json/vocab/n5.json'], 'data/json/vocab/n4.json': sums['data/json/vocab/n4.json'], 'data/json/vocab/n3.json': sums['data/json/vocab/n3.json'], 'data/json/vocab/n2.json': sums['data/json/vocab/n2.json'], 'data/json/vocab/n1.json': sums['data/json/vocab/n1.json'], LICENSE: sums.LICENSE },
 				commit,
 				release,
-				counts: `${glossLines.size} words (${repeats} repeats of an easier level's word left out); OpenJLPT lists ${words} words (${levelCounts}).`
+				counts: `${glossLines.size} words (${repeats} repeats of an easier level's word left out, ${fixed} meanings corrected, ${dropped} left out after review); OpenJLPT lists ${words} words (${levelCounts}).`
 			})
 		}
 	};
@@ -390,16 +477,17 @@ async function main(argv) {
 	const root = fileURLToPath(new URL('..', import.meta.url));
 	const outDir = out ? resolve(out) : join(root, 'plugins', 'data');
 	const skip = parseSkip(await readFile(join(root, 'scripts', 'openjlpt-words', 'skip.tsv'), 'utf8'));
+	const fixes = parseGlossFixes(await readFile(join(root, 'scripts', 'openjlpt-words', 'glosses.tsv'), 'utf8'));
 	const jmdictDir = join(root, 'plugins', 'data', 'jmdict');
 	const gz = await readFile(join(jmdictDir, 'jmdict.xml.gz'));
 	const version = JSON.parse(await readFile(join(jmdictDir, 'manifest.json'), 'utf8')).version;
 	const jmdict = jmdictIndex(parseJMdict(gunzipSync(gz).toString('utf8')));
 	const jmdictNote = ` (JMdict ${version}, EDRDG, CC BY-SA 4.0, plugins/data/jmdict/jmdict.xml.gz SHA-256 ${sha256(gz)})`;
-	const r = await buildPacks({ openjlptDir: resolve(openjlpt), outDir, skip, jmdict, jmdictNote, check });
+	const r = await buildPacks({ openjlptDir: resolve(openjlpt), outDir, skip, fixes, jmdict, jmdictNote, check });
 	const levels = Object.entries(r.perLevel).map(([k, v]) => `${k} ${v}`).join(', ');
 	console.log(`${r.words} words (${levels}), ${r.withExamples} with examples`);
 	console.log(`${SENTENCES_PACK}: ${r.sentences} sentences (${r.withReading} with a reading) under ${r.groups} words, ${r.skipped} left out (skip.tsv)`);
-	console.log(`${GLOSSES_PACK}: ${r.glosses} words (${r.repeats} repeats left out)`);
+	console.log(`${GLOSSES_PACK}: ${r.glosses} words (${r.repeats} repeats left out, ${r.fixed} corrected, ${r.dropped} left out by glosses.tsv)`);
 	console.log(`filed under JMdict words: ${r.filed.id} by jmdict_id, ${r.filed.form} by form and reading, ${r.filed.none} as OpenJLPT writes them`);
 	console.log(check ? `${outDir} is current` : `wrote ${outDir}`);
 }

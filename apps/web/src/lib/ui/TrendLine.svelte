@@ -21,15 +21,20 @@
 	//   label    the accessible summary
 	import { formatNumber } from '#lib/i18n/format.ts';
 
-	let { points, label, average }: { points: { value: number; tip: string }[]; label: string; average?: number } = $props();
+	let { points, label, average }: { points: { value: number; tip: string }[]; label: string; average?: number } =
+		$props();
 
 	const max = $derived(niceMax(Math.max(0, ...points.map((p) => p.value))));
 	// The plot in a 100 × 100 box, stretched to the width; 10 % room on top for the values.
 	const y = (v: number): number => 100 - (Math.max(0, Math.min(v, max)) / max) * 90;
 	const x = (i: number): number => (points.length <= 1 ? 50 : (i / (points.length - 1)) * 100);
-	const line = $derived(points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)} ${y(p.value).toFixed(2)}`).join(' '));
+	const line = $derived(
+		points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)} ${y(p.value).toFixed(2)}`).join(' ')
+	);
 	const area = $derived(points.length > 1 ? `${line} L100 100 L0 100 Z` : '');
-	const last = $derived(points.length > 0 ? { x: x(points.length - 1), y: y(points[points.length - 1].value) } : null);
+	const last = $derived(
+		points.length > 0 ? { x: x(points.length - 1), y: y(points[points.length - 1].value) } : null
+	);
 	const width = $derived(points.length > 0 ? 100 / points.length : 100);
 </script>
 
@@ -42,7 +47,7 @@
 		{/if}
 		{#if points.length > 1}<path class="line" d={line} vector-effect="non-scaling-stroke" />{/if}
 		{#each points as p, i (i)}
-			<rect class="hit" x={Math.max(0, x(i) - width / 2)} y="0" width={width} height="100"><title>{p.tip}</title></rect>
+			<rect class="hit" x={Math.max(0, x(i) - width / 2)} y="0" {width} height="100"><title>{p.tip}</title></rect>
 		{/each}
 	</svg>
 	<span class="tick top" aria-hidden="true">{formatNumber(max)}</span>

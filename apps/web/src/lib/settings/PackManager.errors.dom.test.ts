@@ -14,10 +14,14 @@ vi.mock('#lib/api/packs.ts', () => ({
 	uninstallPack: vi.fn(),
 	waitForImport: vi.fn()
 }));
-vi.mock('#lib/api/packages.ts', () => ({ getCatalogue: vi.fn(async () => ({ format: 1, languages: [], building: false, packages: [] })) }));
+vi.mock('#lib/api/packages.ts', () => ({
+	getCatalogue: vi.fn(async () => ({ format: 1, languages: [], building: false, packages: [] }))
+}));
 
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 import PackManager from './PackManager.svelte';
@@ -25,7 +29,10 @@ import PackManager from './PackManager.svelte';
 let ctx = testContext();
 function show(): ReturnType<typeof render> {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 	return render(PackManager, { context: ctx.context });
 }
 
@@ -55,10 +62,15 @@ describe('PackManager upload errors', () => {
 
 	it('any other refusal: the catalogue text only', async () => {
 		stagePack.mockRejectedValue(
-			new ApiError(429, JSON.stringify({ error: 'pack_staged', message: 'Finish or discard a staged pack first.' }))
+			new ApiError(
+				429,
+				JSON.stringify({ error: 'pack_staged', message: 'Finish or discard a staged pack first.' })
+			)
 		);
 		await upload();
-		expect((await screen.findByRole('alert')).textContent).toBe('A pack is waiting for review. Install or discard it first.');
+		expect((await screen.findByRole('alert')).textContent).toBe(
+			'A pack is waiting for review. Install or discard it first.'
+		);
 		expect(document.querySelector('details.detail')).toBeNull();
 		expect(document.body.textContent).not.toContain('Finish or discard');
 	});

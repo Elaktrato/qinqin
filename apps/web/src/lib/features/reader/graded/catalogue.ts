@@ -14,17 +14,12 @@ export interface LevelChoice {
 /** levelChoices are the levels the texts have, lowest first, each once. */
 export function levelChoices(texts: readonly GradedText[]): LevelChoice[] {
 	const out: LevelChoice[] = [];
-	for (const t of texts)
-		if (!out.some((c) => c.level === t.level))
-			out.push({ level: t.level, name: t.levelName });
+	for (const t of texts) if (!out.some((c) => c.level === t.level)) out.push({ level: t.level, name: t.levelName });
 	return out.sort((a, b) => a.level - b.level);
 }
 
 /** textsAt are the texts of one level (all of them for null), in catalogue order. */
-export function textsAt(
-	texts: readonly GradedText[],
-	level: number | null
-): GradedText[] {
+export function textsAt(texts: readonly GradedText[], level: number | null): GradedText[] {
 	return level === null ? [...texts] : texts.filter((t) => t.level === level);
 }
 

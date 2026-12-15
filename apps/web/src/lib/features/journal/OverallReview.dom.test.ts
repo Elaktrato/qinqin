@@ -15,15 +15,25 @@ beforeEach(() => {
 });
 
 const review = (over: Partial<Review> = {}): Review => ({
-	entryId: 'e1', textHash: 'h', annotations: [],
+	entryId: 'e1',
+	textHash: 'h',
+	annotations: [],
 	overall: { summary: 'Fine.', strengths: [], focus: [] },
-	model: 'gpt-6-luna', provider: 'openai', dropped: {} as never, createdAt: 't', ...over
+	model: 'gpt-6-luna',
+	provider: 'openai',
+	dropped: {} as never,
+	createdAt: 't',
+	...over
 });
 
 beforeEach(() => {
 	vi.mocked(getAiProviders).mockResolvedValue({
-		providers: [{ id: 'openai', name: 'OpenAI' }, { id: 'anthropic', name: 'Anthropic' }] as never,
-		canManageCustom: false, privateAllowed: false
+		providers: [
+			{ id: 'openai', name: 'OpenAI' },
+			{ id: 'anthropic', name: 'Anthropic' }
+		] as never,
+		canManageCustom: false,
+		privateAllowed: false
 	});
 });
 afterEach(cleanup);
@@ -35,7 +45,12 @@ describe('OverallReview provenance', () => {
 	});
 
 	it('shows the fallback label for an Anthropic fallback', async () => {
-		render(OverallReview, { props: { review: review({ model: 'claude-opus-5', provider: 'anthropic', fallbackFrom: 'claude-opus-5-5' }) }, context: ctx.context });
+		render(OverallReview, {
+			props: {
+				review: review({ model: 'claude-opus-5', provider: 'anthropic', fallbackFrom: 'claude-opus-5-5' })
+			},
+			context: ctx.context
+		});
 		await waitFor(() => expect(screen.getByText('Answered by claude-opus-5 · Anthropic (fallback)')).toBeTruthy());
 	});
 

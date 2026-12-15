@@ -35,7 +35,9 @@ describe('Stats switched off (#295)', () => {
 	it('shows the switched-off notice with the link to Settings -> Features, and no tabs or view', () => {
 		mount('/stats/week', 'zh', false);
 		expect(screen.getByRole('heading', { level: 1, name: 'Stats are switched off' })).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Settings → Features' }).getAttribute('href')).toBe('/settings?tab=features');
+		expect(screen.getByRole('link', { name: 'Settings → Features' }).getAttribute('href')).toBe(
+			'/settings?tab=features'
+		);
 		expect(screen.queryByRole('navigation', { name: 'Progress views' })).toBeNull();
 		expect(screen.queryByText('the view')).toBeNull();
 	});
@@ -64,7 +66,12 @@ describe('Progress layout (#363)', () => {
 		const nav = screen.getByRole('navigation', { name: 'Progress views' });
 		const links = within(nav).getAllByRole('link');
 		expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Characters', 'Forecast', 'Goals']);
-		expect(links.map((link) => link.getAttribute('href'))).toEqual(['/stats', '/stats/characters', '/stats/forecast', '/stats/goals']);
+		expect(links.map((link) => link.getAttribute('href'))).toEqual([
+			'/stats',
+			'/stats/characters',
+			'/stats/forecast',
+			'/stats/goals'
+		]);
 		expect(links[0].getAttribute('aria-current')).toBe('page');
 		expect(links[1].getAttribute('aria-current')).toBeNull();
 		// A link that navigates is not an ARIA tab.
@@ -94,7 +101,11 @@ describe('Progress layout (#363)', () => {
 		mount('/stats/characters', 'es');
 
 		const nav = screen.getByRole('navigation', { name: 'Progress views' });
-		expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Overview', 'Forecast', 'Goals']);
+		expect(
+			within(nav)
+				.getAllByRole('link')
+				.map((link) => link.textContent)
+		).toEqual(['Overview', 'Forecast', 'Goals']);
 		expect(within(nav).queryByRole('link', { current: 'page' })).toBeNull();
 		expect(screen.getByRole('region', { name: 'Characters' })).toBeTruthy();
 	});
@@ -111,7 +122,11 @@ describe('Progress layout (#363)', () => {
 		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'w1' } as never });
 		const first = render(Layout, { props: { children: view }, context: ctx.context });
 		const nav = screen.getByRole('navigation', { name: 'Progress views' });
-		expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Overview', 'Characters', 'Goals']);
+		expect(
+			within(nav)
+				.getAllByRole('link')
+				.map((link) => link.textContent)
+		).toEqual(['Overview', 'Characters', 'Goals']);
 		first.unmount();
 
 		mount('/stats', null);

@@ -3,6 +3,7 @@ import type { Component } from 'svelte';
 import type { WidgetDef } from './types';
 import { DEFAULT_LAYOUT } from './layout';
 import {
+	addWidgetAt,
 	displayItems,
 	editableLayout,
 	moveWidget,
@@ -55,7 +56,13 @@ describe('toggleWidget', () => {
 
 	it('starts from the default layout when nothing is stored', () => {
 		expect(toggleWidget(null, 'c', true)).toEqual([...DEFAULT_LAYOUT, 'c']);
-		expect(toggleWidget(null, 'activity-heatmap', false)).toEqual(['course-continue', 'flashcards-summary', 'daily-goal', 'study-plan', 'weekly-summary']);
+		expect(toggleWidget(null, 'activity-heatmap', false)).toEqual([
+			'course-continue',
+			'flashcards-summary',
+			'daily-goal',
+			'study-plan',
+			'weekly-summary'
+		]);
 	});
 
 	it('keeps unknown ids and collapses duplicates', () => {
@@ -124,13 +131,7 @@ describe('moveWidgetTo', () => {
 	});
 
 	it('keeps unavailable ids in their slots', () => {
-		expect(moveWidgetTo(['x', 'a', 'y', 'b', 'c'], 'c', 0, ['a', 'b', 'c'])).toEqual([
-			'x',
-			'c',
-			'y',
-			'a',
-			'b'
-		]);
+		expect(moveWidgetTo(['x', 'a', 'y', 'b', 'c'], 'c', 0, ['a', 'b', 'c'])).toEqual(['x', 'c', 'y', 'a', 'b']);
 	});
 });
 
@@ -161,11 +162,7 @@ describe('displayItems', () => {
 
 	it('uses the default layout for null and skips stats-only widgets', () => {
 		const items = displayItems(null, all, 'zh');
-		expect(items.map((item) => item.widget.id)).toEqual([
-			'activity-heatmap',
-			'flashcards-summary',
-			'map'
-		]);
+		expect(items.map((item) => item.widget.id)).toEqual(['activity-heatmap', 'flashcards-summary', 'map']);
 		expect(items.map((item) => item.on)).toEqual([true, true, false]);
 	});
 
@@ -182,5 +179,23 @@ describe('displayItems', () => {
 			['flashcards-summary', 1]
 		]);
 		expect(items[0].onCount).toBe(1);
+	});
+});
+
+describe('addWidgetAt (#493: a widget dropped into the grid at a place)', () => {
+	it('puts a widget at a place among the listed ones; the other stored ids keep their slots', () => {
+		// x is stored but not listed (another language): it keeps its slot.
+		expect(addWidgetAt(['a', 'x', 'b'], 'c', 1, ['a', 'b'])).toEqual(['a', 'x', 'c', 'b']);
+		expect(addWidgetAt(['a', 'b'], 'c', 0, ['a', 'b'])).toEqual(['c', 'a', 'b']);
+	});
+
+	it('an index past the end, or none, puts it at the end', () => {
+		expect(addWidgetAt(['a', 'b'], 'c', 9, ['a', 'b'])).toEqual(['a', 'b', 'c']);
+		expect(addWidgetAt(['a', 'b'], 'c', undefined, ['a', 'b'])).toEqual(['a', 'b', 'c']);
+	});
+
+	it('null is the default layout; a widget already on Home moves', () => {
+		expect(addWidgetAt(null, 'z', 0, DEFAULT_LAYOUT)[0]).toBe('z');
+		expect(addWidgetAt(['a', 'b', 'c'], 'c', 0, ['a', 'b', 'c'])).toEqual(['c', 'a', 'b']);
 	});
 });

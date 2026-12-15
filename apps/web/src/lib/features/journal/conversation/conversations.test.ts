@@ -21,9 +21,23 @@ describe('conversation routes', () => {
 	it('lists summaries newest first and drops malformed rows', async () => {
 		vi.mocked(fetch).mockResolvedValue(
 			json([
-				{ id: 'old', topic: '', level: 'beginner', messageCount: 2, createdAt: 'a', updatedAt: '2026-11-01T00:00:00Z' },
+				{
+					id: 'old',
+					topic: '',
+					level: 'beginner',
+					messageCount: 2,
+					createdAt: 'a',
+					updatedAt: '2026-11-01T00:00:00Z'
+				},
 				{ topic: 'no id' },
-				{ id: 'new', topic: 'x', level: 'odd', messageCount: 'many', createdAt: 'a', updatedAt: '2026-11-24T00:00:00Z' }
+				{
+					id: 'new',
+					topic: 'x',
+					level: 'odd',
+					messageCount: 'many',
+					createdAt: 'a',
+					updatedAt: '2026-11-24T00:00:00Z'
+				}
 			])
 		);
 		const list = await listConversations(3);
@@ -36,7 +50,11 @@ describe('conversation routes', () => {
 
 	it('starts, reads, sends a turn, saves and discards', async () => {
 		vi.mocked(fetch).mockImplementation(async (url, init) =>
-			init?.method === 'DELETE' ? new Response(null, { status: 204 }) : String(url).includes('/save') ? json({ id: 'E1', text: 'x' }) : json(conv)
+			init?.method === 'DELETE'
+				? new Response(null, { status: 204 })
+				: String(url).includes('/save')
+					? json({ id: 'E1', text: 'x' })
+					: json(conv)
 		);
 		await startConversation(3, '周末', 'elementary');
 		let [url, init] = vi.mocked(fetch).mock.calls[0];
@@ -50,11 +68,18 @@ describe('conversation routes', () => {
 		const signal = new AbortController().signal;
 		await sendTurn(3, 'c1', '你好', 'T1', signal);
 		[url, init] = vi.mocked(fetch).mock.calls[2];
-		expect([url, JSON.parse(init?.body as string), init?.signal]).toEqual(['/api/journal/conversations/c1/turn?workspace=3', { text: '你好', turnId: 'T1' }, signal]);
+		expect([url, JSON.parse(init?.body as string), init?.signal]).toEqual([
+			'/api/journal/conversations/c1/turn?workspace=3',
+			{ text: '你好', turnId: 'T1' },
+			signal
+		]);
 		const entry = await saveConversation(3, 'c1', 'E1', '2026-11-24');
 		expect(entry?.id).toBe('E1');
 		[url, init] = vi.mocked(fetch).mock.calls[3];
-		expect([url, JSON.parse(init?.body as string)]).toEqual(['/api/journal/conversations/c1/save?workspace=3', { entryId: 'E1', date: '2026-11-24' }]);
+		expect([url, JSON.parse(init?.body as string)]).toEqual([
+			'/api/journal/conversations/c1/save?workspace=3',
+			{ entryId: 'E1', date: '2026-11-24' }
+		]);
 		await discardConversation(3, 'c1');
 		expect(vi.mocked(fetch).mock.calls[4][1]?.method).toBe('DELETE');
 	});

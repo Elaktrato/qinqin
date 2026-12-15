@@ -60,7 +60,9 @@ describe('fontStack', () => {
 		expect(fontStack('serif', 'zh-Hant')).toBe(hanziStack('serif', 'zh-Hant', installedFaces([])));
 	});
 	it('an installed pack face comes first', () => {
-		expect(fontStack('kai', 'zh-Hans', installedFaces([{ face: 'kai', script: 'Hans' }]))).toMatch(/^"qq-kai-Hans", /);
+		expect(fontStack('kai', 'zh-Hans', installedFaces([{ face: 'kai', script: 'Hans' }]))).toMatch(
+			/^"qq-kai-Hans", /
+		);
 	});
 	it('READER_FONTS lives with the settings (fonts.ts is gone)', () => {
 		expect(READER_FONTS).toEqual(['default', 'sans', 'serif', 'kai']);

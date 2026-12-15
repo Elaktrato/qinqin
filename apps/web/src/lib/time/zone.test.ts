@@ -44,10 +44,7 @@ describe('ensureStudyDay', () => {
 			.mockResolvedValueOnce(json({ zone: null, history: [] }))
 			.mockResolvedValueOnce(json({ zone: 'Asia/Tokyo', history: [{ zone: 'Asia/Tokyo', from: null }] }));
 		const day = await days.load(1);
-		expect(calls().map((c) => `${c.method} ${c.url}`)).toEqual([
-			'GET /api/me/time-zone',
-			'PUT /api/me/time-zone'
-		]);
+		expect(calls().map((c) => `${c.method} ${c.url}`)).toEqual(['GET /api/me/time-zone', 'PUT /api/me/time-zone']);
 		expect(JSON.parse(calls()[1].body!)).toEqual({ zone: 'Asia/Tokyo', ifUnset: true });
 		expect(day.zone).toBe('Asia/Tokyo');
 		expect(day.dayOf(Date.parse('2026-11-15T15:30:00Z'))).toBe('2026-11-16');
@@ -84,7 +81,13 @@ describe('ensureStudyDay', () => {
 	});
 
 	it('ignores a corrupt cache', async () => {
-		for (const bad of ['not json', '[]', '{"zone":1}', '[{"zone":1,"from":null}]', '[{"zone":"UTC","from":"2026-01-01T00:00:00Z"}]']) {
+		for (const bad of [
+			'not json',
+			'[]',
+			'{"zone":1}',
+			'[{"zone":1,"from":null}]',
+			'[{"zone":"UTC","from":"2026-01-01T00:00:00Z"}]'
+		]) {
 			store.set('qinqin.studyDay.1', bad);
 			vi.mocked(fetch).mockRejectedValue(new TypeError('offline'));
 			days.dispose();
@@ -151,9 +154,7 @@ describe('changeZone, listeners and logout', () => {
 			json({ zone: 'Asia/Tokyo', history: [{ zone: 'Asia/Tokyo', from: null }] })
 		);
 		await days.load(1);
-		vi.mocked(fetch).mockResolvedValueOnce(
-			json({ error: 'unknown_time_zone', message: 'unknown time zone' }, 400)
-		);
+		vi.mocked(fetch).mockResolvedValueOnce(json({ error: 'unknown_time_zone', message: 'unknown time zone' }, 400));
 		await expect(days.change('Mars/Base')).rejects.toThrow();
 		expect(days.day().zone).toBe('Asia/Tokyo');
 	});
@@ -221,7 +222,9 @@ describe('sign-out and sign-in without a reload', () => {
 describe('stale responses', () => {
 	it("drops user A's response when user B signed in meanwhile", async () => {
 		const a = deferred<Response>();
-		vi.mocked(fetch).mockImplementationOnce(() => a.promise).mockImplementation(async () => json(berlinBody));
+		vi.mocked(fetch)
+			.mockImplementationOnce(() => a.promise)
+			.mockImplementation(async () => json(berlinBody));
 		const pendingA = days.load(1);
 		days.dispose();
 		await days.load(2);
@@ -232,12 +235,14 @@ describe('stale responses', () => {
 		expect(JSON.parse(store.get('qinqin.studyDay.2')!)[0].zone).toBe('Europe/Berlin');
 	});
 
-	it("does not PUT the browser zone for a user who is gone", async () => {
+	it('does not PUT the browser zone for a user who is gone', async () => {
 		vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({
 			timeZone: 'Asia/Tokyo'
 		} as Intl.ResolvedDateTimeFormatOptions);
 		const a = deferred<Response>();
-		vi.mocked(fetch).mockImplementationOnce(() => a.promise).mockImplementation(async () => json(berlinBody));
+		vi.mocked(fetch)
+			.mockImplementationOnce(() => a.promise)
+			.mockImplementation(async () => json(berlinBody));
 		const pendingA = days.load(1);
 		days.dispose();
 		await days.load(2);

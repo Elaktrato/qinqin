@@ -8,7 +8,9 @@ import { build, RES } from '../scripts/make-icons.mjs';
 describe('launcher icon', () => {
 	const built = build() as Record<string, string | Buffer>;
 	it('has a vector foreground that matches the logo', () => {
-		expect(readFileSync(RES + 'drawable/ic_launcher_foreground.xml', 'utf8')).toBe(built['drawable/ic_launcher_foreground.xml']);
+		expect(readFileSync(RES + 'drawable/ic_launcher_foreground.xml', 'utf8')).toBe(
+			built['drawable/ic_launcher_foreground.xml']
+		);
 	});
 	it('has a status-bar icon for notifications that matches the logo', () => {
 		expect(readFileSync(RES + 'drawable/ic_stat_qinqin.xml', 'utf8')).toBe(built['drawable/ic_stat_qinqin.xml']);

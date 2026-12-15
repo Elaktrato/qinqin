@@ -57,7 +57,10 @@ export function answerWith(...bodies: unknown[]) {
 }
 
 /** The method and the parsed URL of request `n` of a fetch mock. */
-export function requestOf(fetchMock: ReturnType<typeof answerWith>, n = 0): { method: string; url: URL; body: unknown } {
+export function requestOf(
+	fetchMock: ReturnType<typeof answerWith>,
+	n = 0
+): { method: string; url: URL; body: unknown } {
 	const [input, init] = (fetchMock.mock.calls[n] ?? []) as unknown as [RequestInfo | URL, RequestInit | undefined];
 	const raw = init?.body;
 	return {

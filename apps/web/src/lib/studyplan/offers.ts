@@ -32,4 +32,3 @@ export function limitOffer(pace: Paced, limitNew: number | null): number | null 
 	const target = Math.min(n, MAX_LIMIT);
 	return limitNew < target ? target : null;
 }
-

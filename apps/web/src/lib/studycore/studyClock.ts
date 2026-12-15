@@ -46,9 +46,7 @@ export const IDENTITY_CLOCK: StudyClock = {
 };
 
 export function studyClock(runs: readonly Run[], day: StudyDay): StudyClock {
-	return clockFromRuns(
-		runs.map((r) => ({ a: day.dayStart(r.start), n: daysBetweenDates(r.start, r.end) + 1 }))
-	);
+	return clockFromRuns(runs.map((r) => ({ a: day.dayStart(r.start), n: daysBetweenDates(r.start, r.end) + 1 })));
 }
 
 /** The instants fed to ts-fsrs: `max(v(ts_i), f_{i-1})`. */

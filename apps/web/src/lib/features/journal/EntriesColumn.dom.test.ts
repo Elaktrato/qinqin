@@ -11,6 +11,7 @@ vi.mock('./api', () => ({ photoObjectUrl: vi.fn(async () => 'blob:x') }));
 import EntriesColumn from './EntriesColumn.svelte';
 import { textHash } from './textHash';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
+import columnSource from './EntriesColumn.svelte?raw';
 
 import { listEntries, getReview } from './store';
 import { loadDraft } from './photoDraftStore';
@@ -21,10 +22,16 @@ beforeEach(() => {
 });
 
 function entry(id: string, date: string, title: string): JournalEntry {
-	return { id, date, title, text: '', source: 'typed', createdAt: `${date}T10:00:00Z`, updatedAt: `${date}T10:00:00Z` };
+	return {
+		id,
+		date,
+		title,
+		text: '',
+		source: 'typed',
+		createdAt: `${date}T10:00:00Z`,
+		updatedAt: `${date}T10:00:00Z`
+	};
 }
-
-const gate = { enabled: true, hint: null, settingsLink: false };
 
 beforeEach(() => {
 	vi.mocked(listEntries).mockResolvedValue([entry('b', '2026-11-16', '週末'), entry('a', '2026-11-10', 'Dinner')]);
@@ -34,29 +41,41 @@ beforeEach(() => {
 afterEach(cleanup);
 
 function renderColumn(over: Record<string, unknown> = {}) {
-	return render(EntriesColumn, { props: {
-		workspaceId: 1,
-		workspaceName: 'Chinese',
-		language: 'zh',
-		currentId: null,
-		primaryNew: true,
-		onideas: vi.fn(),
-		...over
-	}, context: ctx.context });
+	return render(EntriesColumn, {
+		props: {
+			workspaceId: 1,
+			workspaceName: 'Chinese',
+			language: 'zh',
+			currentId: null,
+			primaryNew: true,
+			onideas: vi.fn(),
+			...over
+		},
+		context: ctx.context
+	});
 }
 
 describe('EntriesColumn in the JournalList look (#362)', () => {
-	it("opens with Today's idea and the one primary, Write today's entry; then Talk it through and From a photo", async () => {
+	it("opens with Ideas for today and the one primary, Write today's entry; then Talk it through and From a photo", async () => {
 		const onideas = vi.fn();
 		renderColumn({ onideas });
-		expect(screen.getByRole('heading', { name: "Today's idea" })).toBeTruthy();
+		// One ideas place: no extra section heading over the link (it said "Today's idea" beside "Ideas for today").
+		expect(screen.queryByRole('heading')).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Ideas for today' }));
 		expect(onideas).toHaveBeenCalled();
 		const write = screen.getByRole('link', { name: "Write today's entry" });
 		expect(write.getAttribute('href')).toBe('/journal/new');
 		expect(primaryActions(document.body)).toEqual([write]);
 		expect(screen.getByRole('link', { name: /Talk it through/ }).getAttribute('href')).toBe('/journal/talk');
-		expect(screen.getByRole('link', { name: /From a photo of a page/ }).getAttribute('href')).toBe('/journal/photo');
+		expect(screen.getByRole('link', { name: /From a photo of a page/ }).getAttribute('href')).toBe(
+			'/journal/photo'
+		);
+	});
+
+	it('the ideas link is phone-only (the margin holds the ideas from 45rem) and absent without onideas', () => {
+		expect(columnSource).toMatch(/@media \(min-width: 45rem\) \{\s*\.ideas \{\s*display: none;/);
+		renderColumn({ onideas: undefined });
+		expect(screen.queryByRole('button', { name: 'Ideas for today' })).toBeNull();
 	});
 
 	it('Write is secondary beside an open entry (primaryNew false)', async () => {
@@ -71,9 +90,15 @@ describe('EntriesColumn in the JournalList look (#362)', () => {
 			entry('c', '2026-11-09', 'Old')
 		]);
 		vi.mocked(getReview).mockImplementation(async (_ws, id) =>
-			id === 'b' ? ({ entryId: 'b', textHash: textHash('週末に'), annotations: [{ kind: 'mistake' }, { kind: 'mistake' }] } as Review)
-			: id === 'a' ? ({ entryId: 'a', textHash: textHash('other'), annotations: [] } as unknown as Review)
-			: null
+			id === 'b'
+				? ({
+						entryId: 'b',
+						textHash: textHash('週末に'),
+						annotations: [{ kind: 'mistake' }, { kind: 'mistake' }]
+					} as Review)
+				: id === 'a'
+					? ({ entryId: 'a', textHash: textHash('other'), annotations: [] } as unknown as Review)
+					: null
 		);
 		renderColumn({ currentId: 'a' });
 		const list = await screen.findByRole('list', { name: 'Entries' });

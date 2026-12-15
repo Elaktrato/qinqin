@@ -44,7 +44,11 @@ export function studiedEntryIds(history: Pick<StudyHistory, 'cards' | 'reviews'>
 }
 
 /** questionOf: the form and the direction of the next question of a word × family, from the item's answers. */
-export function questionOf(word: ConjugationWord, family: ConjugationFamily, answers: readonly DrillAnswer[]): { form: string; mode: ConjugationMode } {
+export function questionOf(
+	word: ConjugationWord,
+	family: ConjugationFamily,
+	answers: readonly DrillAnswer[]
+): { form: string; mode: ConjugationMode } {
 	const forms = FAMILY_FORMS[family].filter((f) => (word.forms[f]?.length ?? 0) > 0);
 	const key = itemKey(word.id, family);
 	const mine = answers.filter((a) => a.drill === CONJUGATION_DRILL && a.item === key);

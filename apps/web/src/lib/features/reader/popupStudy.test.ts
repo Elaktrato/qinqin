@@ -6,7 +6,13 @@ import type { Schedule } from '#lib/studycore/scheduler.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
 import { popupStudy, popupTags, reviewsOfCards } from './popupStudy';
 
-const card = (id: string, entryId: number, written: string, deckIds = ['general'], kind: StudyCard['kind'] = 'vocab'): StudyCard => ({
+const card = (
+	id: string,
+	entryId: number,
+	written: string,
+	deckIds = ['general'],
+	kind: StudyCard['kind'] = 'vocab'
+): StudyCard => ({
 	id,
 	kind,
 	entryId,
@@ -14,7 +20,12 @@ const card = (id: string, entryId: number, written: string, deckIds = ['general'
 	deckIds,
 	createdAt: '2026-11-01T00:00:00Z'
 });
-const sched = (state: number, stability: number): Schedule => ({ due: '2026-12-10T00:00:00Z', stability, difficulty: 5, state });
+const sched = (state: number, stability: number): Schedule => ({
+	due: '2026-12-10T00:00:00Z',
+	stability,
+	difficulty: 5,
+	state
+});
 
 const word = { entryId: 7, kind: 'word' as const, term: '故乡' };
 
@@ -59,7 +70,9 @@ describe('popupStudy', () => {
 	});
 
 	it('a character nobody studied has no ring', () => {
-		expect(popupStudy({ entryId: 30, kind: 'character', term: '乡' }, [card('c2', 9, '学习')], () => sched(2, 60))).toEqual({
+		expect(
+			popupStudy({ entryId: 30, kind: 'character', term: '乡' }, [card('c2', 9, '学习')], () => sched(2, 60))
+		).toEqual({
 			mastery: null,
 			decks: 0
 		});
@@ -69,10 +82,9 @@ describe('popupStudy', () => {
 describe('reviewsOfCards', () => {
 	it('keeps only the reviews of the given cards, in order', () => {
 		const r = (id: string, cardId: string) => ({ id, payload: { cardId } }) as never;
-		expect(reviewsOfCards([r('1', 'a'), r('2', 'b'), r('3', 'a')], new Set(['a'])).map((x: { id: string }) => x.id)).toEqual([
-			'1',
-			'3'
-		]);
+		expect(
+			reviewsOfCards([r('1', 'a'), r('2', 'b'), r('3', 'a')], new Set(['a'])).map((x: { id: string }) => x.id)
+		).toEqual(['1', '3']);
 	});
 });
 

@@ -19,15 +19,27 @@ function offenders(text: string): string[] {
 	const at = text.indexOf('<style');
 	if (at < 0) return [];
 	return [...text.slice(text.indexOf('>', at) + 1).matchAll(/([^{}]*)\{([^{}]*)\}/g)]
-		.filter((m) => /box-shadow\s*:[^;]*var\(--shadow-float\)/.test(m[2]) && /border(-[a-z-]+)?\s*:[^;]*var\(--hair\)/.test(m[2]))
+		.filter(
+			(m) =>
+				/box-shadow\s*:[^;]*var\(--shadow-float\)/.test(m[2]) &&
+				/border(-[a-z-]+)?\s*:[^;]*var\(--hair\)/.test(m[2])
+		)
 		.map((m) => m[1].trim());
 }
 
 describe('floating layer edges', () => {
 	it('finds a float-shadow rule with a --hair border', () => {
-		expect(offenders('<style>.menu { border: 1px solid var(--hair); box-shadow: var(--shadow-float); }</style>')).toEqual(['.menu']);
-		expect(offenders('<style>.d { border-inline-end: 1px solid var(--hair); box-shadow: var(--shadow-float); }</style>')).toEqual(['.d']);
-		expect(offenders('<style>.menu { border: 1px solid var(--float-edge); box-shadow: var(--shadow-float); }</style>')).toEqual([]);
+		expect(
+			offenders('<style>.menu { border: 1px solid var(--hair); box-shadow: var(--shadow-float); }</style>')
+		).toEqual(['.menu']);
+		expect(
+			offenders(
+				'<style>.d { border-inline-end: 1px solid var(--hair); box-shadow: var(--shadow-float); }</style>'
+			)
+		).toEqual(['.d']);
+		expect(
+			offenders('<style>.menu { border: 1px solid var(--float-edge); box-shadow: var(--shadow-float); }</style>')
+		).toEqual([]);
 		expect(offenders('<style>.row { border-bottom: 1px solid var(--hair); }</style>')).toEqual([]);
 	});
 
@@ -40,8 +52,15 @@ describe('floating layer edges', () => {
 	});
 
 	it('the shared floating layers use --float-edge', () => {
-		for (const rel of ['lib/ui/Menu.svelte', 'lib/ui/Dialog.svelte', 'lib/ui/Sheet.svelte', 'lib/ui/Drawer.svelte']) {
-			expect(readFileSync(join(src, rel), 'utf8'), rel).toMatch(/border(-inline-end)?: 1px solid var\(--float-edge\)/);
+		for (const rel of [
+			'lib/ui/Menu.svelte',
+			'lib/ui/Dialog.svelte',
+			'lib/ui/Sheet.svelte',
+			'lib/ui/Drawer.svelte'
+		]) {
+			expect(readFileSync(join(src, rel), 'utf8'), rel).toMatch(
+				/border(-inline-end)?: 1px solid var\(--float-edge\)/
+			);
 		}
 	});
 });

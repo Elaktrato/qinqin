@@ -104,7 +104,8 @@ function credit(value: unknown): PromptCredit | undefined {
 	if (!isRecord(value)) return undefined;
 	const id = num(value.id);
 	const tid = num(value.translationId);
-	if (id === null || tid === null || typeof value.owner !== 'string' || typeof value.translationOwner !== 'string') return undefined;
+	if (id === null || tid === null || typeof value.owner !== 'string' || typeof value.translationOwner !== 'string')
+		return undefined;
 	return { id, owner: value.owner, translationId: tid, translationOwner: value.translationOwner };
 }
 
@@ -141,9 +142,13 @@ export function parseExercise(value: unknown): Exercise | null {
 		promptKey: value.promptKey,
 		prompt: parsePrompt(value.prompt, source === '' ? 'ai' : source),
 		answer: str(value.answer),
-		annotations: Array.isArray(value.annotations) ? value.annotations.map(parseAnnotation).filter((a): a is Annotation => a !== null) : [],
+		annotations: Array.isArray(value.annotations)
+			? value.annotations.map(parseAnnotation).filter((a): a is Annotation => a !== null)
+			: [],
 		summary: str(value.summary),
-		translations: Array.isArray(value.translations) ? value.translations.filter((t): t is string => typeof t === 'string') : [],
+		translations: Array.isArray(value.translations)
+			? value.translations.filter((t): t is string => typeof t === 'string')
+			: [],
 		model: str(value.model),
 		provider: str(value.provider),
 		createdAt: str(value.createdAt)
@@ -162,7 +167,8 @@ export function parseCandidate(value: unknown): Prompt | null {
 
 /** parseDraft: one AI prompt draft; null without a valid key or a text. */
 export function parseDraft(value: unknown): Draft | null {
-	if (!isRecord(value) || promptSource(value.key) !== 'ai' || typeof value.text !== 'string' || value.text === '') return null;
+	if (!isRecord(value) || promptSource(value.key) !== 'ai' || typeof value.text !== 'string' || value.text === '')
+		return null;
 	return {
 		id: str(value.id),
 		key: value.key as string,

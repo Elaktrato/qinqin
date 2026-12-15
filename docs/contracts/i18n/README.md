@@ -10,10 +10,14 @@ and built-in manifest text (below).
 
 ## Catalogue files
 
-- One flat JSON object per language, keys sorted, values strings: `apps/web/src/lib/i18n/messages/<lang>.json`
-  (`en.json`, `de.json`, `ja.json`). The web catalogue is the source of truth for every client key; Android converts it
-  (below) and keeps Android-only keys under `android.*` in its own file.
-- Optional translator notes: `apps/web/src/lib/i18n/messages/notes.json` (`key → note`, English, never shown).
+- One flat catalogue per language, keys sorted, values strings, stored as one file per key area (#477):
+  `apps/web/src/lib/i18n/messages/<lang>/<area>.json` holds the keys whose first segment is `<area>`, fully qualified
+  (`messages/en/admin.json` holds `"admin.users.title": …`), and `messages/<lang>/index.ts` merges them (`en/`, `de/`,
+  `ja/`). A key always goes into its area's file; the catalogue test fails on a key in another area's file. The web
+  catalogue is the source of truth for every client key; Android converts it (below) and keeps Android-only keys under
+  `android.*` in its own file.
+- Optional translator notes: `apps/web/src/lib/i18n/messages/notes/<area>.json` (`key → note`, English, never shown),
+  split the same way.
 - The server's mails: `server/internal/mail/messages/<lang>.json`, same format, keys `mail.<kind>.subject` and
   `mail.<kind>.body` (`reset`, `loginCode`, `mfaCode`, `verifyEmail`, `test`, `emailChanged`, `emailRemoved`), arguments `site`,
   `link`, `code`, `minutes`, `hours`; a subject never names `code` or `link`. A mail's language: the recipient's
@@ -69,8 +73,9 @@ number (`pluralNotNumber`).
 
 ## Android conversion
 
-Reference implementation `apps/web/scripts/i18n-android.mjs` (`node scripts/i18n-android.mjs <lang.json>
-[en.json] [notes.json]` prints `strings.xml`); fixture `android-convert.json`.
+Reference implementation `apps/web/scripts/i18n-android.mjs` (`node scripts/i18n-android.mjs
+src/lib/i18n/messages/<lang> [src/lib/i18n/messages/en] [src/lib/i18n/messages/notes]` prints `strings.xml`; each
+argument is a catalogue folder, its area files merged, or a single `.json` catalogue); fixture `android-convert.json`.
 
 - Key → resource name: the segments joined by `_` (`settings.account.interfaceLanguage.label` →
   `settings_account_interfaceLanguage_label`); collision-free and reversible because segments have no `_`.
@@ -94,7 +99,7 @@ q-value (server). For each candidate in order: an exact match ignoring case in t
 `zh` candidate without a script the script is inserted (`zh-TW`, `zh-HK`, `zh-MO` → `zh-Hant`, every other `zh`
 → `zh-Hans`); then trailing subtags are dropped one at a time. First hit wins, spelled as the supported list
 spells it; no hit → `en`. The supported list is the catalogues that exist: on the web every
-`messages/<tag>.json` (`catalogueLanguages`), `en` first; today `["en", "de", "ja"]`.
+`messages/<tag>/index.ts` (`catalogueLanguages`), `en` first; today `["en", "de", "ja"]`.
 
 Formatting locale (web and Android; `negotiate.json` `formatLocale`): dates and numbers use the interface
 language plus the region of the first device language with the same primary subtag (`en` + `en-GB` → `en-GB`),
@@ -153,8 +158,8 @@ Copied from the design (`docs/superpowers/specs/2026-11-16-v040p-i18n-design.md`
 
 - Ruling: in-house formatter on `Intl.PluralRules`/`NumberFormat`/`DateTimeFormat`, no i18n dependency — the needed syntax is small, a library's richer syntax would be the part Android cannot share, and nothing new ships under a third-party licence — cost if wrong: we maintain ~300 lines (parser, formatter, negotiation, converter) and their fixtures; switching to a library later means converting syntax.
 - Ruling: no Sources-page credit is added because no i18n code ships; `thirdPartyLicenses.test.ts` stays unchanged and the Sources page gains no row — cost if wrong: none (if a library is adopted later, its credit and licence test are added then).
-- Ruling: one file per language, not per feature — a translator (and the Android converter) works on one file; per-feature files multiply by languages and break lazy loading of a language into many requests; sorted keys keep merge conflicts local — cost if wrong: a big `en.json` (~150 kB raw, ~35 kB gzip) in the main bundle; splitting later is a mechanical move because keys are already namespaced.
-- Ruling: the web catalogue is the source of truth for every client key; Android converts `en.json` (and later languages) with the documented converter and adds Android-only keys under `android.*` in its own file — cost if wrong: Android-only strings live elsewhere; acceptable, they have no web meaning.
+- Ruling: one catalogue per language, not per feature — a language loads as one chunk, never as many requests; sorted keys keep merge conflicts local. Superseded on disk by #477 (2026-12-12): at 8,000 keys and 550–660 kB a file, every feature branch touched the same three files and no agent could open one, so each language is stored as one file per key area (`messages/<lang>/<area>.json`, keys still fully qualified so a search finds them) and merged back into one catalogue: `messages/<lang>/index.ts` at run time, one object in the build (`apps/web/scripts/catalogue.mjs`), so English stays in the main bundle, every other language stays one lazy chunk, and the built chunks are byte for byte what the single files gave — cost if wrong: a new key area needs its file imported in `messages/en/index.ts` (the catalogue test says so).
+- Ruling: the web catalogue is the source of truth for every client key; Android converts the English catalogue (and later languages) with the documented converter and adds Android-only keys under `android.*` in its own file — cost if wrong: Android-only strings live elsewhere; acceptable, they have no web meaning.
 - Ruling: segments are camelCase without `_` so the Android name `segments.join('_')` (`settings_account_interfaceLanguage_label`, a valid resource name) is collision-free and reversible — cost if wrong: none found; a key that needs a digit-leading segment cannot exist.
 - Ruling: a key is **stable and never reused**: changing a message's meaning means a new key; a removed key is appended to `docs/contracts/i18n/retired-keys.json` and a test fails if a catalogue key is retired — so a stale Android or translation file can never show a wrong sentence — cost if wrong: a slowly growing retired list.
 - Ruling: `common.*` holds only context-free UI words (`common.action.save`, `.cancel`, `.close`, `.delete`, `.retry`); every sentence or label with context gets its own key even if the English text repeats — languages differ where English does not — cost if wrong: duplicate English values (a test does not flag duplicates).

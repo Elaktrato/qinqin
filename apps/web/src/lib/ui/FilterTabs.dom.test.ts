@@ -18,7 +18,17 @@ beforeEach(() => {
 	Object.defineProperty(HTMLElement.prototype, 'scrollBy', { value: scrollBy, configurable: true, writable: true });
 	vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
 		const i = this.parentElement ? [...this.parentElement.children].indexOf(this) : -1;
-		const box = (left: number, width: number) => ({ left, right: left + width, width, top: 0, bottom: 44, height: 44, x: left, y: 0, toJSON: () => ({}) });
+		const box = (left: number, width: number) => ({
+			left,
+			right: left + width,
+			width,
+			top: 0,
+			bottom: 44,
+			height: 44,
+			x: left,
+			y: 0,
+			toJSON: () => ({})
+		});
 		return (this.matches('button') ? box(i * 120, 100) : box(0, 300)) as DOMRect;
 	});
 });
@@ -29,11 +39,23 @@ afterEach(() => {
 
 describe('FilterTabs', () => {
 	it('is a named toolbar of toggle buttons with their counts, one row that does not wrap', () => {
-		render(FilterTabs, { label: 'Activity types', items: ITEMS, pressed: ['reviews', 'reading'], ontoggle: vi.fn() });
+		render(FilterTabs, {
+			label: 'Activity types',
+			items: ITEMS,
+			pressed: ['reviews', 'reading'],
+			ontoggle: vi.fn()
+		});
 		const bar = screen.getByRole('toolbar', { name: 'Activity types' });
 		expect(bar.classList.contains('scroll')).toBe(true);
 		const buttons = screen.getAllByRole('button');
-		expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'true', 'false', 'false', 'false']);
+		expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual([
+			'true',
+			'false',
+			'true',
+			'false',
+			'false',
+			'false'
+		]);
 		expect(buttons[0].getAttribute('aria-label')).toBe('Reviews, 4 points');
 		expect(buttons[0].textContent?.replace(/\s+/g, ' ').trim()).toBe('Reviews 4');
 		const css = source.slice(source.indexOf('<style>'));

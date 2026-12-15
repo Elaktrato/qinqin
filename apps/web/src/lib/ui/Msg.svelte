@@ -23,4 +23,6 @@
 	}
 </script>
 
-{#each parts as part, i (i)}{#if 'tag' in part}{@const s = snippetFor(part.tag)}{#if s}{@render s(part.text)}{:else}{part.text}{/if}{:else}{part.text}{/if}{/each}
+{#each parts as part, i (i)}{#if 'tag' in part}{@const s = snippetFor(part.tag)}{#if s}{@render s(
+				part.text
+			)}{:else}{part.text}{/if}{:else}{part.text}{/if}{/each}

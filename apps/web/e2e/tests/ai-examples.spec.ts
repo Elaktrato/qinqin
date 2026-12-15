@@ -37,12 +37,18 @@ test('a learner generates AI examples for a word, keeps one and reports one', as
 	await expect(panel.getByText('これは学校です。', { exact: true })).toHaveCount(0);
 
 	// The server stored the kept one as the learner's own sentence, marked.
-	const entry = await learner.api.get<{ sentences: { hanzi: string; ai: { provider: string; model: string } | null }[] }>(`/api/entries/${id}`);
-	expect(entry.sentences).toEqual([expect.objectContaining({ hanzi: '学校が好きです。', ai: expect.objectContaining({ provider: 'anthropic' }) })]);
+	const entry = await learner.api.get<{
+		sentences: { hanzi: string; ai: { provider: string; model: string } | null }[];
+	}>(`/api/entries/${id}`);
+	expect(entry.sentences).toEqual([
+		expect.objectContaining({ hanzi: '学校が好きです。', ai: expect.objectContaining({ provider: 'anthropic' }) })
+	]);
 	const left = await learner.api.get<{ drafts: { hanzi: string }[] }>(`/api/entries/${id}/examples`);
 	expect(left.drafts.map((d) => d.hanzi)).toEqual(['学校はとても大切です。', '今日は学校の話をしました。']);
 
 	// After a reload the mark is still there.
 	await page.reload();
-	await expect(page.getByRole('region', { name: 'Examples', exact: true }).getByText(/^AI-written · .+ · Anthropic$/)).toBeVisible();
+	await expect(
+		page.getByRole('region', { name: 'Examples', exact: true }).getByText(/^AI-written · .+ · Anthropic$/)
+	).toBeVisible();
 });

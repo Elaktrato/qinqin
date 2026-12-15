@@ -33,7 +33,8 @@ const expand = (v: unknown): unknown => {
 	const [, s = '', n = '0'] = /^\$repeat:(.*):(\d+)$/s.exec(v) ?? [];
 	return s.repeat(Number(n));
 };
-const expanded = (body: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(body).map(([k, v]) => [k, expand(v)]));
+const expanded = (body: Record<string, unknown>): Record<string, unknown> =>
+	Object.fromEntries(Object.entries(body).map(([k, v]) => [k, expand(v)]));
 
 interface Call {
 	method: string;
@@ -53,14 +54,19 @@ function serve(post: (body: unknown) => Response) {
 			calls.push(call);
 			if (url.pathname === '/api/speech' && call.method === 'POST') return post(call.body);
 			if (url.pathname === '/api/speech') return json(on);
-			if (isClipPath(url.pathname)) return new Response(new Uint8Array([82, 73, 70, 70]), { status: 200, headers: { 'content-type': 'audio/wav' } });
+			if (isClipPath(url.pathname))
+				return new Response(new Uint8Array([82, 73, 70, 70]), {
+					status: 200,
+					headers: { 'content-type': 'audio/wav' }
+				});
 			return json({ error: 'not_found', message: 'x' }, 404);
 		})
 	);
 	return calls;
 }
 
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const json = (body: unknown, status = 200) =>
+	new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 function voice(): NaturalVoice {
 	const v = new NaturalVoice({ settings: () => ({}), clips: new ClipCache(), online: () => true });
@@ -79,9 +85,15 @@ afterEach(() => {
 
 describe('speech api.json: the status', () => {
 	it('fetchSpeechStatus() reads both answers unchanged', async () => {
-		vi.stubGlobal('fetch', vi.fn(async () => json(on)));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => json(on))
+		);
 		expect(await fetchSpeechStatus()).toEqual(on);
-		vi.stubGlobal('fetch', vi.fn(async () => json(off)));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => json(off))
+		);
 		expect(await fetchSpeechStatus()).toEqual(off);
 		for (const a of [on, off]) {
 			expect(keys(a)).toEqual(members<SpeechStatus>(STATUS));
@@ -97,12 +109,20 @@ describe('speech api.json: the status', () => {
 		}
 	});
 
-	it('the client limit is the contract\'s', () => {
+	it("the client limit is the contract's", () => {
 		expect(SPEECH_MAX_TEXT_RUNES).toBe(fx.limits.maxTextRunes);
 	});
 
 	it('anything that is not a status offers nothing', () => {
-		for (const raw of [null, [], 'x', {}, { enabled: 'yes', languages: on.languages }, { enabled: true, languages: [] }, { enabled: true, languages: [{ lang: 'zh', voices: [] }] }])
+		for (const raw of [
+			null,
+			[],
+			'x',
+			{},
+			{ enabled: 'yes', languages: on.languages },
+			{ enabled: true, languages: [] },
+			{ enabled: true, languages: [{ lang: 'zh', voices: [] }] }
+		])
 			expect(readSpeechStatus(raw)).toEqual(off);
 	});
 });
@@ -181,14 +201,19 @@ describe('speech api.json: speak', () => {
 		expect(url).toBeNull();
 		if (local.has(name)) expect(posts).toEqual([]);
 		else expect(posts).toHaveLength(1);
-		for (const p of posts) expect(keys(p.body as object).every((k) => ['lang', 'text', 'entryId', 'reading', 'voice'].includes(k))).toBe(true);
+		for (const p of posts)
+			expect(
+				keys(p.body as object).every((k) => ['lang', 'text', 'entryId', 'reading', 'voice'].includes(k))
+			).toBe(true);
 	});
 
 	it('a member the contract does not know is never sent', async () => {
 		const c = fx.speak.invalid.find((x) => x.name === 'an unknown member')!;
 		const calls = serve(() => json({ clip: `/api/speech/clips/${'0'.repeat(64)}.wav`, seconds: 0.5 }));
 		await voice().speak({ ...(expanded(c.body) as { lang: string; text: string; voice: SpeechVoice }) });
-		expect(calls.filter((x) => x.method === 'POST').map((x) => keys(x.body as object))).toEqual([['lang', 'text', 'voice']]);
+		expect(calls.filter((x) => x.method === 'POST').map((x) => keys(x.body as object))).toEqual([
+			['lang', 'text', 'voice']
+		]);
 	});
 });
 

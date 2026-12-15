@@ -113,5 +113,7 @@ export function toGoText(
 	if (left <= 0) return null;
 	if (day.metric === 'flashcards:new') return t('widgets.activity.week.newCardsToGo', { count: left });
 	if (day.metric === 'flashcards:studyTime') return t('widgets.activity.week.minutesToGo', { count: left });
-	return t('widgets.activity.week.toGo', { amount: activityText(sourceOf(day.metric, sources), left, formatNumber(left)) });
+	return t('widgets.activity.week.toGo', {
+		amount: activityText(sourceOf(day.metric, sources), left, formatNumber(left))
+	});
 }

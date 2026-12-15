@@ -162,10 +162,16 @@ export interface PlayPlan {
 export function playPlan(which: Playback, offset: number, modelSeconds: number, takeSeconds: number): PlayPlan {
 	const model: PlayPart = { track: 'model', delay: 0, from: 0, length: modelSeconds };
 	if (which === 'model') return { parts: [model], axisStart: 0, seconds: modelSeconds };
-	if (which === 'take') return { parts: [{ track: 'take', delay: 0, from: 0, length: takeSeconds }], axisStart: offset, seconds: takeSeconds };
+	if (which === 'take')
+		return {
+			parts: [{ track: 'take', delay: 0, from: 0, length: takeSeconds }],
+			axisStart: offset,
+			seconds: takeSeconds
+		};
 	const from = offset >= 0 ? 0 : roundOffset(-offset);
 	const parts: PlayPart[] = [model];
-	if (from < takeSeconds) parts.push({ track: 'take', delay: Math.max(0, offset), from, length: roundOffset(takeSeconds - from) });
+	if (from < takeSeconds)
+		parts.push({ track: 'take', delay: Math.max(0, offset), from, length: roundOffset(takeSeconds - from) });
 	return { parts, axisStart: 0, seconds: Math.max(modelSeconds, offset + takeSeconds) };
 }
 

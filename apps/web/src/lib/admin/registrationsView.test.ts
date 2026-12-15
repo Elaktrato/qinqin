@@ -46,12 +46,24 @@ describe('registrations contract (docs/contracts/auth/registrations.json)', () =
 		const list = fixture.list.body as RegistrationList;
 		expect(list.max).toBe(200);
 		const [row] = registrationRows(list.requests);
-		expect(row).toMatchObject({ id: 1, username: 'newbie', email: 'newbie@example.org', hasEmail: true, group: null });
+		expect(row).toMatchObject({
+			id: 1,
+			username: 'newbie',
+			email: 'newbie@example.org',
+			hasEmail: true,
+			group: null
+		});
 	});
 	it('knows the pending answer and every refusal code', () => {
 		expect(fixture.submit.status).toBe(202);
 		expect(fixture.submit.body).toEqual({ status: 'pending' });
-		for (const c of [fixture.pending_login, fixture.queue_full, fixture.invalid_message, fixture.not_found, fixture.username_taken]) {
+		for (const c of [
+			fixture.pending_login,
+			fixture.queue_full,
+			fixture.invalid_message,
+			fixture.not_found,
+			fixture.username_taken
+		]) {
 			expect(Object.hasOwn(API_ERROR_KEYS, c.body.error)).toBe(true);
 		}
 		expect(typeof fixture.approve.body.notified).toBe('boolean');

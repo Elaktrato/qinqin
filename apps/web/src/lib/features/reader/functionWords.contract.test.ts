@@ -16,7 +16,14 @@ function matchesOf(c: FixtureCase): SegmentMatch[] {
 	return c.tokens.map((tok, i) => {
 		const len = [...tok.surface].length;
 		while (chars.slice(at, at + len).join('') !== tok.surface) at++;
-		const m: SegmentMatch = { surface: tok.surface, start: at, end: at + len, lemma: tok.lemma ?? tok.surface, reason: '', entries: [{ id: i + 1, kind: 'word' }] };
+		const m: SegmentMatch = {
+			surface: tok.surface,
+			start: at,
+			end: at + len,
+			lemma: tok.lemma ?? tok.surface,
+			reason: '',
+			entries: [{ id: i + 1, kind: 'word' }]
+		};
 		if ('function' in tok && tok.function) m.function = true;
 		at += len;
 		return m;
@@ -28,7 +35,9 @@ describe('function words are never new (segment/cases.json)', () => {
 		const matches = matchesOf(c);
 		const content = matches.filter((m) => !m.function);
 		// The reader draws no word state on a function word, even with nothing known.
-		expect(wordRanges(matches, EMPTY_KNOWN_INDEX, 80, 'ja').map((r) => r.start)).toEqual(content.map((m) => m.start));
+		expect(wordRanges(matches, EMPTY_KNOWN_INDEX, 80, 'ja').map((r) => r.start)).toEqual(
+			content.map((m) => m.start)
+		);
 		// Coverage counts only the other words as tokens and types.
 		const tally = tallyChapter(1, 'ja', [c.text], new Map([[0, matches]]));
 		expect(tally.tokens).toBe(content.length);
@@ -45,7 +54,9 @@ describe('Chinese function words are never new (segment/zh-cases.json)', () => {
 	it.each([...zhFixture.cases, ...zhFixture.withoutLevels])('$name', (c) => {
 		const matches = matchesOf(c);
 		const content = matches.filter((m) => !m.function);
-		expect(wordRanges(matches, EMPTY_KNOWN_INDEX, 80, 'zh').map((r) => r.start)).toEqual(content.map((m) => m.start));
+		expect(wordRanges(matches, EMPTY_KNOWN_INDEX, 80, 'zh').map((r) => r.start)).toEqual(
+			content.map((m) => m.start)
+		);
 		const tally = tallyChapter(1, 'zh', [c.text], new Map([[0, matches]]));
 		expect(tally.tokens).toBe(content.length);
 		expect([...tally.types.keys()].sort((a, b) => a - b)).toEqual(content.map((m) => m.entries[0].id));

@@ -9,7 +9,13 @@
 
 import type { Session } from '#lib/context/session.svelte.ts';
 import { loadLayout, parseLayout, serializeLayout } from './layout';
-import { loadWidgetOptions, parseWidgetOptions, withHeatmapLayout, type HeatmapLayout, type WidgetOptions } from './options';
+import {
+	loadWidgetOptions,
+	parseWidgetOptions,
+	withHeatmapLayout,
+	type HeatmapLayout,
+	type WidgetOptions
+} from './options';
 
 export const HOME_COPY_PREFIX = 'qinqin.home.v1.';
 
@@ -52,7 +58,8 @@ export function heldLayout(session: Session): { ids: string[] | null } | null {
 	if (home.layout === null) {
 		const copy = readCopy(session);
 		// The copy stores the row as written (null: no stored layout, the default).
-		if (copy !== null && 'layout' in copy) home.layout = { ids: copy.layout === null ? null : parseLayout(copy.layout) };
+		if (copy !== null && 'layout' in copy)
+			home.layout = { ids: copy.layout === null ? null : parseLayout(copy.layout) };
 	}
 	return home.layout;
 }
@@ -111,7 +118,9 @@ export function keptValue(session: Session, widget: string, scope: string): unkn
 /** keepValue keeps the value `widget` shows for `scope` on the device (one scope per widget: the last one). */
 export function keepValue(session: Session, widget: string, scope: string, value: unknown): void {
 	const held = readCopy(session)?.held;
-	writeCopy(session, { held: { ...(typeof held === 'object' && held !== null ? held : {}), [widget]: { scope, value } } });
+	writeCopy(session, {
+		held: { ...(typeof held === 'object' && held !== null ? held : {}), [widget]: { scope, value } }
+	});
 }
 
 /** forgetHomeCopies removes every device copy (the sign-out). */

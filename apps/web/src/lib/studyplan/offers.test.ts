@@ -13,8 +13,14 @@ function pace(perDay: number | null, status: PlanPace['status'] = 'on-track'): P
 describe('goalOffer', () => {
 	it('offers the words a day as a flashcards:new goal', () => {
 		expect(goalOffer(pace(12), null, true)).toEqual({ metric: 'flashcards:new', target: 12 });
-		expect(goalOffer(pace(12), { metric: 'activity:review', target: 50 }, true)).toEqual({ metric: 'flashcards:new', target: 12 });
-		expect(goalOffer(pace(12), { metric: 'flashcards:new', target: 10 }, true)).toEqual({ metric: 'flashcards:new', target: 12 });
+		expect(goalOffer(pace(12), { metric: 'activity:review', target: 50 }, true)).toEqual({
+			metric: 'flashcards:new',
+			target: 12
+		});
+		expect(goalOffer(pace(12), { metric: 'flashcards:new', target: 10 }, true)).toEqual({
+			metric: 'flashcards:new',
+			target: 12
+		});
 	});
 
 	it('offers nothing when the goal is already that, without flashcards, a newer goal row, or no pace', () => {

@@ -36,17 +36,31 @@ describe('rail state', () => {
 	});
 
 	it('an old stored state {open, tab} still loads, and the new tabs load too', () => {
-		expect(loadRailState(memoryStorage({ [KEY]: '{"open":false,"tab":"words"}' }))).toEqual({ open: false, tab: 'words' });
-		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"contents"}' }))).toEqual({ open: true, tab: 'contents' });
-		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"display"}' }))).toEqual({ open: true, tab: 'display' });
+		expect(loadRailState(memoryStorage({ [KEY]: '{"open":false,"tab":"words"}' }))).toEqual({
+			open: false,
+			tab: 'words'
+		});
+		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"contents"}' }))).toEqual({
+			open: true,
+			tab: 'contents'
+		});
+		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"display"}' }))).toEqual({
+			open: true,
+			tab: 'display'
+		});
 	});
 
 	it('an unknown tab falls back to the default', () => {
-		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"drawer"}' })).tab).toBe(DEFAULT_RAIL_STATE.tab);
+		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"drawer"}' })).tab).toBe(
+			DEFAULT_RAIL_STATE.tab
+		);
 	});
 
 	it('keeps a stored words tab', () => {
-		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"words"}' }))).toEqual({ open: true, tab: 'words' });
+		expect(loadRailState(memoryStorage({ [KEY]: '{"open":true,"tab":"words"}' }))).toEqual({
+			open: true,
+			tab: 'words'
+		});
 	});
 
 	it('defaults to an open rail on the bookmarks tab', () => {

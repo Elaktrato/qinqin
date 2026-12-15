@@ -15,7 +15,8 @@ export const TAP_SLOP_PX = 6;
 export function tapTarget(node: EventTarget | null): HTMLElement | null {
 	const el = node instanceof Element ? node.closest('ruby') : null;
 	if (!el) return null;
-	for (const child of el.children) if (child.tagName === 'RT' && child.classList.contains('concealed')) return el as HTMLElement;
+	for (const child of el.children)
+		if (child.tagName === 'RT' && child.classList.contains('concealed')) return el as HTMLElement;
 	return null;
 }
 
@@ -58,7 +59,10 @@ export function createReveal(opts: { onAll?: (shown: boolean) => void } = {}): R
 		tap(el) {
 			clearTimeout(timers.get(el));
 			el.classList.add('revealed');
-			timers.set(el, setTimeout(() => hide(el), REVEAL_MS));
+			timers.set(
+				el,
+				setTimeout(() => hide(el), REVEAL_MS)
+			);
 		},
 		toggleAll() {
 			setAll(!all);

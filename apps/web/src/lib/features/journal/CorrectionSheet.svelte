@@ -84,7 +84,17 @@
 		onprev={() => page(-1)}
 	>
 		{#if mode === 'ideas' && workspaceId !== undefined && gate !== undefined && onstart !== undefined}
-			<IdeasPanel {workspaceId} {gate} onstart={(title) => { onclose(); onstart?.(title); }} title={t('journal.list.ideasToday')} {studyLang} {explanationLang} />
+			<IdeasPanel
+				{workspaceId}
+				{gate}
+				onstart={(title) => {
+					onclose();
+					onstart?.(title);
+				}}
+				title={t('journal.list.ideasToday')}
+				{studyLang}
+				{explanationLang}
+			/>
 		{:else if current !== null}
 			<div class="correction" id={`correction-${current.annotation.id}`}>
 				<CorrectionNote

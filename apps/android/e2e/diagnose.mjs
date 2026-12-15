@@ -95,10 +95,12 @@ export function diagnose(state) {
 	const p = state.probes || {};
 	const error = errorPage({ href: state.href });
 	if (error) return error;
-	if (Array.isArray(state.targets) && state.targets.length > 1) return `${state.targets.length} page targets on the server origin: the driver may be attached to the wrong one`;
+	if (Array.isArray(state.targets) && state.targets.length > 1)
+		return `${state.targets.length} page targets on the server origin: the driver may be attached to the wrong one`;
 	if (!state.token || path === '/login') return 'not signed in (no token, or the sign-in page)';
 	if (silent(p.shell) || silent(p.api)) {
-		if (answered(p.bypass)) return 'the service worker does not answer (a request it handles timed out; one it does not handle answered)';
+		if (answered(p.bypass))
+			return 'the service worker does not answer (a request it handles timed out; one it does not handle answered)';
 		return 'nothing answers on the server origin (a request without the worker timed out too)';
 	}
 	if (state.controller === null) return 'the page is not controlled by the service worker';

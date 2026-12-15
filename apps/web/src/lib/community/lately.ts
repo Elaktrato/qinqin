@@ -19,7 +19,10 @@ export interface LatelyItem {
  * mergeFeeds: the items of several group feeds once each (an item shared with two groups is one milestone: the first
  * group it came from keeps it), without the person's own, newest day first, then by name and item, at most LATELY_MAX.
  */
-export function mergeFeeds(feeds: readonly { groupId: number; items: readonly FeedItem[] }[], me: number | null): LatelyItem[] {
+export function mergeFeeds(
+	feeds: readonly { groupId: number; items: readonly FeedItem[] }[],
+	me: number | null
+): LatelyItem[] {
 	const seen = new Set<string>();
 	const out: LatelyItem[] = [];
 	for (const f of feeds) {

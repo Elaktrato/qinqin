@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -105,10 +106,10 @@ func TestEntryPitchFollowsTheContract(t *testing.T) {
 	}
 }
 
-// The route is for signed-in users; two users get the same answer; an
-// unknown entry is 404.
-func TestEntryPitchAccess(t *testing.T) {
-	ts, sqlDB := newServer(t)
+// pitchEntry installs a pitch pack with 橋 はし and stores the entry 橋,
+// returning its id.
+func pitchEntry(t *testing.T, sqlDB *sql.DB) int64 {
+	t.Helper()
 	ctx := context.Background()
 	if _, err := packs.Import(ctx, sqlDB, writePitch(t, "p", "P", "ja", "CC0-1.0", []string{"橋\tはし\t2"})); err != nil {
 		t.Fatal(err)
@@ -124,6 +125,14 @@ func TestEntryPitchAccess(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	return id
+}
+
+// The route is for signed-in users; two users get the same answer; an
+// unknown entry is 404.
+func TestEntryPitchAccess(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	id := pitchEntry(t, sqlDB)
 	path := fmt.Sprintf("/api/entries/%d/pitch", id)
 	if code, _ := getStarter(t, ts.URL, path, ""); code != http.StatusUnauthorized {
 		t.Fatalf("anonymous = %d, want 401", code)
@@ -160,5 +169,41 @@ func TestPitchPacksList(t *testing.T) {
 	}
 	if _, raw := getStarter(t, ts.URL, "/api/pitch-packs", ""); strings.TrimSpace(string(raw)) != "[]" {
 		t.Fatalf("after uninstall = %s", raw)
+	}
+}
+
+// The browser add-on reads an entry's pitch with its access token (#504): a
+// read token, a write token (the add-on's) and a token limited to one
+// workspace all get the session's answer, and the entry's other session-only
+// reads still refuse tokens.
+func TestEntryPitchTakesAnAccessToken(t *testing.T) {
+	captureLog(t)
+	ts, sqlDB := newTokenServer(t)
+	id := pitchEntry(t, sqlDB)
+	alice := registerUser(t, ts.URL, "alice", "")
+	path := fmt.Sprintf("/api/entries/%d/pitch", id)
+	_, session := getStarter(t, ts.URL, path, alice)
+	ws := createWorkspace(t, ts.URL, alice, "ja", "Japanese")
+	for _, b := range []map[string]any{
+		tokenBody("read", "read", 30, nil, "Secret-pass-1-alice"),
+		tokenBody("write", "write", 30, nil, "Secret-pass-1-alice"),
+		tokenBody("limited", "read", 30, ws, "Secret-pass-1-alice"),
+	} {
+		st, c, e, _ := createTok(t, ts.URL, alice, b)
+		if st != http.StatusCreated {
+			t.Fatalf("create %v: %d %+v", b["name"], st, e)
+		}
+		if code, raw := getStarter(t, ts.URL, path, c.Token); code != http.StatusOK || string(raw) != string(session) {
+			t.Errorf("%v token: %d %s, want 200 %s", b["name"], code, raw, session)
+		}
+		if code, _ := getStarter(t, ts.URL, "/api/entries/999999/pitch", c.Token); code != http.StatusNotFound {
+			t.Errorf("%v token, unknown entry = %d, want 404", b["name"], code)
+		}
+		for _, other := range []string{"origin", "compounds", "homophones"} {
+			code, raw := getStarter(t, ts.URL, fmt.Sprintf("/api/entries/%d/%s", id, other), c.Token)
+			if code != http.StatusForbidden || !strings.Contains(string(raw), `"token_not_allowed"`) {
+				t.Errorf("%v token on %s = %d %s, want 403 token_not_allowed", b["name"], other, code, raw)
+			}
+		}
 	}
 }

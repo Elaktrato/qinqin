@@ -48,26 +48,30 @@
 
 <div class="milestone-status visually-hidden" role="status">{status}</div>
 {#if plan.kind !== 'none'}
-		<section class="milestone-card" aria-labelledby={headingId}>
-			<span class="icon" aria-hidden="true"><Icon name="milestone" size="l" /></span>
-			<div class="body">
-				<svelte:element this={`h${headingLevel}`} id={headingId} class="heading">{cardHeading(plan, locale)}</svelte:element>
-				<ul>
-					{#each named as item (item.id)}
-						<li>{line(item.id, item.day)}</li>
-					{/each}
-				</ul>
-				{#if plan.kind === 'summary'}
-					{#if plan.more > 0}<p class="more">{moreText(plan.more, locale)}</p>{/if}
-					{#if historyLink}
-						<p class="more"><a href="/stats/milestones" onclick={ondismiss}>{MILESTONE_TEXT.seeAll}</a></p>
-					{/if}
+	<section class="milestone-card" aria-labelledby={headingId}>
+		<span class="icon" aria-hidden="true"><Icon name="milestone" size="l" /></span>
+		<div class="body">
+			<svelte:element this={`h${headingLevel}`} id={headingId} class="heading">
+				{cardHeading(plan, locale)}
+			</svelte:element>
+			<ul>
+				{#each named as item (item.id)}
+					<li>{line(item.id, item.day)}</li>
+				{/each}
+			</ul>
+			{#if plan.kind === 'summary'}
+				{#if plan.more > 0}<p class="more">{moreText(plan.more, locale)}</p>{/if}
+				{#if historyLink}
+					<p class="more"><a href="/stats/milestones" onclick={ondismiss}>{MILESTONE_TEXT.seeAll}</a></p>
 				{/if}
-				<div class="dismiss">
-					<Button variant="secondary" aria-describedby={headingId} onclick={dismiss}>{MILESTONE_TEXT.dismiss}</Button>
-				</div>
+			{/if}
+			<div class="dismiss">
+				<Button variant="secondary" aria-describedby={headingId} onclick={dismiss}>
+					{MILESTONE_TEXT.dismiss}
+				</Button>
 			</div>
-		</section>
+		</div>
+	</section>
 {/if}
 
 <style>

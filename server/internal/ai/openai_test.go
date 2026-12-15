@@ -670,15 +670,6 @@ func TestRepairTurnIsTextOnly(t *testing.T) {
 	}
 }
 
-type countedProvider struct {
-	Fake
-	calls int
-}
-
-func (c *countedProvider) ValidateCounted(context.Context, Credentials) (int, error) {
-	return c.calls, nil
-}
-
 func TestValidateCountedReportsTheFallbackCall(t *testing.T) {
 	rig := newOARig(t, func(_ int, w http.ResponseWriter, r *http.Request, _ seenReq) {
 		if r.URL.Path == "/models" {

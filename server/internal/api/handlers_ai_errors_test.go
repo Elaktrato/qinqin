@@ -47,7 +47,7 @@ func TestWriteAIErrorTable(t *testing.T) {
 	}
 	for _, tc := range cases {
 		rec := httptest.NewRecorder()
-		writeAIError(rec, tc.err)
+		writeAIError(rec, httptest.NewRequest("POST", "/", nil), tc.err)
 		if rec.Code != tc.status || rec.Code == http.StatusUnauthorized {
 			t.Errorf("%v: status %d, want %d", tc.err, rec.Code, tc.status)
 		}
@@ -65,7 +65,7 @@ func TestWriteAIErrorTable(t *testing.T) {
 
 func TestInvalidModelMessageIsNotAboutAList(t *testing.T) {
 	rec := httptest.NewRecorder()
-	writeAIError(rec, errInvalidModel)
+	writeAIError(rec, httptest.NewRequest("POST", "/", nil), errInvalidModel)
 	var b struct{ Message string }
 	_ = json.Unmarshal(rec.Body.Bytes(), &b)
 	if b.Message == "" || strings.Contains(b.Message, "listed") {

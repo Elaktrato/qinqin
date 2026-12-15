@@ -11,7 +11,14 @@ import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 import type { ReviewEvent } from '#lib/studycore/types.ts';
 import { dictationHintEntry } from '#lib/features/flashcards/cards/dictation.ts';
 import type { CardHints } from '#lib/features/flashcards/face/cardHints.svelte.ts';
-import { EMPTY_PLAN, hintsForEntry, readHintSettings, resolveHints, type HintKind, type HintMode } from '#lib/features/flashcards/face/hints.ts';
+import {
+	EMPTY_PLAN,
+	hintsForEntry,
+	readHintSettings,
+	resolveHints,
+	type HintKind,
+	type HintMode
+} from '#lib/features/flashcards/face/hints.ts';
 import {
 	readStarterSettings,
 	replayStarter,
@@ -132,7 +139,10 @@ export class SessionHints {
 
 	// A dictation card (#229) offers no reading hint for a word whose written form is a reading: it would be the answer.
 	hintEntryOf = (current: HintCard) => {
-		const entry = hintsForEntry(current.entry, { hasPicture: this.hasPicture(current.entry.id), romanisation: this.#romanisation.prefs });
+		const entry = hintsForEntry(current.entry, {
+			hasPicture: this.hasPicture(current.entry.id),
+			romanisation: this.#romanisation.prefs
+		});
 		return current.item.kind === 'dictation' ? dictationHintEntry(entry) : entry;
 	};
 

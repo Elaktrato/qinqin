@@ -96,9 +96,7 @@
 		error={shown.error}
 		stale={shown.stale}
 		onretry={() => void load(workspaceId, language, true)}
-		emptyText={notHan
-			? t('widgets.characters.notHan')
-			: t('widgets.characters.noneInstalled')}
+		emptyText={notHan ? t('widgets.characters.notHan') : t('widgets.characters.noneInstalled')}
 	>
 		{#snippet actions()}
 			{#if status === 'ready'}
@@ -151,7 +149,7 @@
 	}
 
 	.total {
-		margin: 0.9rem 0 0.5rem;
+		margin: 0 0 0.5rem;
 		font-size: 0.95rem;
 	}
 

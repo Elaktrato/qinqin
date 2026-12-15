@@ -6,7 +6,15 @@
 import { untrack } from 'svelte';
 import { existingApp } from '#lib/context/context.ts';
 import { keyedData } from '#lib/sync/keyed.ts';
-import { checkRemap, matchShortcut, resolveBindings, writeReset, SHORTCUTS_KEY, type Bindings, type RemapResult } from './bindings';
+import {
+	checkRemap,
+	matchShortcut,
+	resolveBindings,
+	writeReset,
+	SHORTCUTS_KEY,
+	type Bindings,
+	type RemapResult
+} from './bindings';
 import { takesText, type KeyEventLike } from './keys';
 import { SCOPES, type ScopeId } from './registry';
 
@@ -60,7 +68,8 @@ export class ShortcutStore {
 
 	/** noteKey: a key press reached the window; one outside a text field marks a hardware keyboard. */
 	noteKey(e: KeyEventLike): void {
-		if (!this.keyboardSeen && !takesText(e.target) && e.key !== 'Unidentified' && e.key !== 'Process') this.keyboardSeen = true;
+		if (!this.keyboardSeen && !takesText(e.target) && e.key !== 'Unidentified' && e.key !== 'Process')
+			this.keyboardSeen = true;
 	}
 
 	/** enter: the mounted screen uses a scope until the returned leave runs. */

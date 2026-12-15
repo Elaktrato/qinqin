@@ -36,7 +36,9 @@ interface BootWindow {
 function boot(opts: { storage?: Storage; started?: boolean; now?: () => number } = {}) {
 	let listener: Listener | null = null;
 	const reload = vi.fn();
-	const win: BootWindow = { addEventListener: (type, fn) => (type === 'unhandledrejection' ? (listener = fn) : undefined) };
+	const win: BootWindow = {
+		addEventListener: (type, fn) => (type === 'unhandledrejection' ? (listener = fn) : undefined)
+	};
 	const attributes = new Set<string>(opts.started === true ? ['data-app-started'] : []);
 	const doc = {
 		documentElement: {
@@ -46,7 +48,13 @@ function boot(opts: { storage?: Storage; started?: boolean; now?: () => number }
 	};
 	const storage = opts.storage ?? memory();
 	const date = { now: opts.now ?? (() => 1_000_000) };
-	new Function('window', 'document', 'sessionStorage', 'location', 'Date', script!)(win, doc, storage, { reload }, date);
+	new Function('window', 'document', 'sessionStorage', 'location', 'Date', script!)(
+		win,
+		doc,
+		storage,
+		{ reload },
+		date
+	);
 	return {
 		reload,
 		storage,
@@ -68,7 +76,11 @@ describe('the boot retry (static/boot/retry.js)', () => {
 	});
 
 	it('reloads once when a first import fails (Chrome, Firefox and Safari wording)', () => {
-		for (const reason of [chrome, new TypeError('error loading dynamically imported module: http://x/_app/immutable/nodes/0.B.js'), new TypeError('Importing a module script failed.')]) {
+		for (const reason of [
+			chrome,
+			new TypeError('error loading dynamically imported module: http://x/_app/immutable/nodes/0.B.js'),
+			new TypeError('Importing a module script failed.')
+		]) {
 			const b = boot();
 			b.reject(reason);
 			expect(b.reload, String(reason)).toHaveBeenCalledTimes(1);

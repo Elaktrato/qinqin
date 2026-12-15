@@ -40,11 +40,11 @@ func TestImportRefusesContentTheNameDoesNotMatch(t *testing.T) {
 // it comes from (the confirmed title, the file's own metadata, the text).
 func TestTitlesDropBidiControls(t *testing.T) {
 	r, err := (Importer{}).Import(context.Background(), Input{Kind: KindPaste, Data: []byte("你好"),
-		Title: "a‮b⁦c⁩‏d", WorkspaceLanguage: "zh"})
+		Title: "a\u202eb\u2066c\u2069\u200fd", WorkspaceLanguage: "zh"})
 	if err != nil || r.Title != "abcd" {
 		t.Fatalf("title %q (%v), want abcd", r.Title, err)
 	}
-	r, err = (Importer{}).Import(context.Background(), Input{Kind: KindPaste, Data: []byte("‮你好世界"), WorkspaceLanguage: "zh"})
+	r, err = (Importer{}).Import(context.Background(), Input{Kind: KindPaste, Data: []byte("\u202e你好世界"), WorkspaceLanguage: "zh"})
 	if err != nil || r.Title != "你好世界" {
 		t.Fatalf("title %q (%v), want 你好世界", r.Title, err)
 	}

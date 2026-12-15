@@ -30,7 +30,9 @@ describe('release-local.sh prepares apps/web before the Android tests', () => {
 
 	test('after every signing input is unset, and before the Android install, tests and sync', () => {
 		const prep = webPrep();
-		expect(prep).toBeGreaterThan(indexOf(/^unset QINQIN_KEYSTORE_FILE QINQIN_KEY_ALIAS QINQIN_KEYSTORE_PASSWORD QINQIN_KEY_PASSWORD$/));
+		expect(prep).toBeGreaterThan(
+			indexOf(/^unset QINQIN_KEYSTORE_FILE QINQIN_KEY_ALIAS QINQIN_KEYSTORE_PASSWORD QINQIN_KEY_PASSWORD$/)
+		);
 		const androidDir = indexOf(/^cd "\$android_dir"$/);
 		expect(prep).toBeLessThan(androidDir);
 		expect(androidDir).toBeLessThan(indexOf(/^npm ci$/));

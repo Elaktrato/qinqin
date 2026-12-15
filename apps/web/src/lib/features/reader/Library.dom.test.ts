@@ -17,7 +17,7 @@ vi.mock('#lib/api/library.ts', () => ({
 
 import { deleteBook, listAllBooks, listBooks } from '#lib/api/library.ts';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import ja from '#lib/i18n/messages/ja.json';
+import ja from '#lib/i18n/messages/ja/index.ts';
 import type { Book } from '#lib/api/types.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Library from './Library.svelte';
@@ -149,7 +149,9 @@ describe('the empty library (#69 follow-up)', () => {
 		vi.mocked(listBooks).mockResolvedValue([]);
 		render(Library, { context: ctx.context });
 		const p = await screen.findByText(/library is empty/);
-		expect(p.textContent?.trim()).toBe("This workspace's library is empty. Add your own text, or take one from the free libraries.");
+		expect(p.textContent?.trim()).toBe(
+			"This workspace's library is empty. Add your own text, or take one from the free libraries."
+		);
 	});
 
 	it('joins them without a space after 。 in Japanese', async () => {

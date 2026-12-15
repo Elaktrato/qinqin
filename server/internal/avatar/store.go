@@ -96,7 +96,7 @@ func (s Store) Set(ctx context.Context, userID int64, img Images) (string, error
 	ctx = context.WithoutCancel(ctx)
 	if _, err := s.DB.ExecContext(ctx, `INSERT INTO user_avatars (user_id, hash, updated_at) VALUES (?, ?, ?)
 		ON CONFLICT (user_id) DO UPDATE SET hash = excluded.hash, updated_at = excluded.updated_at`, userID, hash, s.now()); err != nil {
-		s.Prune(ctx, userID)
+		_ = s.Prune(ctx, userID) // best effort: the save's error is the one to report
 		return "", fmt.Errorf("avatar: save: %w", err)
 	}
 	return hash, s.Prune(ctx, userID)

@@ -62,7 +62,14 @@ describe('readingVars', () => {
 
 	it('the largest values', () => {
 		const v = readingVars(
-			parseAppearance({ version: 1, uiSize: 150, studySize: 200, lineSpacing: 'loose', letterSpacing: 'wider', wordSpacing: 'wider' }),
+			parseAppearance({
+				version: 1,
+				uiSize: 150,
+				studySize: 200,
+				lineSpacing: 'loose',
+				letterSpacing: 'wider',
+				wordSpacing: 'wider'
+			}),
 			none
 		);
 		expect(v).toMatchObject({
@@ -79,7 +86,9 @@ describe('readingVars', () => {
 describe('latinStack', () => {
 	it('an installed pack face first, then the device copy, a fallback and the interface font', () => {
 		const installed = installedFaces([{ face: 'legible', script: 'Latn' }]);
-		expect(latinStack('legible', installed)).toBe(`"qq-legible-Latn", "Atkinson Hyperlegible", Verdana, ${UI_FONT_STACK}`);
+		expect(latinStack('legible', installed)).toBe(
+			`"qq-legible-Latn", "Atkinson Hyperlegible", Verdana, ${UI_FONT_STACK}`
+		);
 		expect(latinStack('legible', none)).toBe(`"Atkinson Hyperlegible", Verdana, ${UI_FONT_STACK}`);
 		expect(latinStack('dyslexic', installedFaces([{ face: 'dyslexic', script: 'Latn' }]))).toBe(
 			`"qq-dyslexic-Latn", OpenDyslexic, "Comic Sans MS", ${UI_FONT_STACK}`
@@ -130,7 +139,10 @@ describe('the last reading settings of this device', () => {
 		it('exists and applies exactly what applyReading applies', () => {
 			expect(script).toBeDefined();
 			for (const row of [fixture.row, { version: 1, uiSize: 150, latinFont: 'legible' }, null]) {
-				const v: ReadingVars = readingVars(parseAppearance(row), installedFaces([{ face: 'legible', script: 'Latn' }]));
+				const v: ReadingVars = readingVars(
+					parseAppearance(row),
+					installedFaces([{ face: 'legible', script: 'Latn' }])
+				);
 				root.removeAttribute('style');
 				applyReading(v, root);
 				const want = root.getAttribute('style');

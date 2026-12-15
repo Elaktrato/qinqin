@@ -14,7 +14,9 @@
 
 <ul class="grade-trail" aria-label={label}>
 	{#each reviews as review, i (i)}
-		<li class="dot {GRADES[review.grade - 1]}" title={review.name}><span class="visually-hidden">{review.name}</span></li>
+		<li class="dot {GRADES[review.grade - 1]}" title={review.name}>
+			<span class="visually-hidden">{review.name}</span>
+		</li>
 	{/each}
 </ul>
 

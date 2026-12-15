@@ -13,7 +13,9 @@ describe('entryShareText', () => {
 
 describe('sentenceShareText', () => {
 	it('lists the lines that exist and the origin', () => {
-		expect(sentenceShareText({ hanzi: '你好。', pinyin: 'Nǐ hǎo.', translation: 'Hello.' }, 'tatoeba')).toBe('你好。\nNǐ hǎo.\nHello.\n(tatoeba)');
+		expect(sentenceShareText({ hanzi: '你好。', pinyin: 'Nǐ hǎo.', translation: 'Hello.' }, 'tatoeba')).toBe(
+			'你好。\nNǐ hǎo.\nHello.\n(tatoeba)'
+		);
 		expect(sentenceShareText({ hanzi: '你好。', pinyin: '', translation: '' }, '')).toBe('你好。');
 	});
 });

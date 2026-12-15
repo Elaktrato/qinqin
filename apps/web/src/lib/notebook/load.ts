@@ -9,7 +9,8 @@ import type { Session } from '#lib/context/session.svelte.ts';
 import { getLanguage } from '#lib/i18n/index.ts';
 import { heldCourse, refreshCourse } from '#lib/features/courses/courseData.ts';
 import { listGrammar } from '#lib/features/grammar/api.ts';
-import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
+import { deviceStorage } from '#lib/features/practice/applies.ts';
+import { availableDrills } from '#lib/features/practice/drills.ts';
 import type { DrillDef, DrillItem } from '#lib/features/practice/types.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
@@ -28,8 +29,15 @@ export interface NotebookData {
 	cardDecks: string[];
 }
 
-async function drillItemsOf(defs: readonly DrillDef[], session: Session, workspace: Workspace, history: StudyHistory): Promise<Map<string, Map<string, DrillItem>>> {
-	const lists = await Promise.all(defs.map((d) => d.items({ session, workspace, history }).catch((): DrillItem[] => [])));
+async function drillItemsOf(
+	defs: readonly DrillDef[],
+	session: Session,
+	workspace: Workspace,
+	history: StudyHistory
+): Promise<Map<string, Map<string, DrillItem>>> {
+	const lists = await Promise.all(
+		defs.map((d) => d.items({ session, workspace, history }).catch((): DrillItem[] => []))
+	);
 	return new Map(defs.map((d, i) => [d.id, new Map(lists[i].map((item) => [item.key, item]))]));
 }
 
@@ -56,7 +64,11 @@ async function coursesOf(session: Session, items: readonly NotebookItem[]): Prom
 }
 
 /** loadNotebook reads the history once and the names the notebook's items need. */
-export async function loadNotebook(session: Session, workspace: Workspace, now: Date = new Date()): Promise<NotebookData> {
+export async function loadNotebook(
+	session: Session,
+	workspace: Workspace,
+	now: Date = new Date()
+): Promise<NotebookData> {
 	const history = await loadStudyHistory(session.study, workspace.id);
 	const items = notebookItems(history);
 	const named = new Set(drillsNamed(items));
@@ -73,7 +85,14 @@ export async function loadNotebook(session: Session, workspace: Workspace, now: 
 	const cardDecks = [...new Set(dueCards.flatMap((id) => cards.get(id)?.deckIds ?? []))];
 	return {
 		items,
-		ctx: { cards, drills: new Map(defs.map((d) => [d.id, d])), drillItems, grammarTitles, courses, language: getLanguage() },
+		ctx: {
+			cards,
+			drills: new Map(defs.map((d) => [d.id, d])),
+			drillItems,
+			grammarTitles,
+			courses,
+			language: getLanguage()
+		},
 		dueCards,
 		cardDecks
 	};

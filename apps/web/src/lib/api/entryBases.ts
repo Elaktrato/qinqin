@@ -8,7 +8,6 @@ import { api } from './client';
 import type { EntryBaseRow } from './types';
 import type { EntryBasesCache } from '../context/caches';
 
-
 export const BASES_CHUNK = 500;
 /** The optional members every base is asked for (#305: the card browser searches glosses and shows levels). */
 export const BASE_EXTRAS = ['glosses', 'levels'] as const;

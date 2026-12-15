@@ -1,6 +1,6 @@
 # Scripts: learn the writing system first
 
-**Scripts** (`/scripts`, the "Aa" icon in the top bar or the phone menu) teaches the writing system of the workspace's language before its words: **hiragana and katakana** for Japanese, **Hangul** for Korean and the **Cyrillic** alphabet for Russian. It is a core feature: it is on until you switch it off in [Settings → Features](Settings-tour#features). It appears **only** in a workspace whose language has a writing system to teach (the language profile decides; Chinese and Spanish workspaces do not show it).
+**Scripts** (`/scripts`, the "Aa" icon in the top bar or the phone menu) teaches the writing system of the workspace's language before its words: **hiragana and katakana** for Japanese, **bopomofo** (zhuyin, ㄅㄆㄇㄈ) for Chinese, **Hangul** for Korean and the **Cyrillic** alphabet for Russian. It is a core feature: it is on until you switch it off in [Settings → Features](Settings-tour#features). It appears **only** in a workspace whose language has a writing system to teach (the language profile decides; Spanish workspaces do not show it).
 
 It is **not a flashcard deck**. Nothing is added to your decks or the study queue, and the cards' scheduling never sees it. It keeps its own progress per workspace.
 
@@ -10,6 +10,7 @@ Each writing system has a chart grouped as the system is taught:
 
 - **Kana**: the basic 46, then dakuten (が, ざ, …), handakuten (ぱ, …) and the combinations (きゃ, …), for hiragana and katakana separately.
 - **Hangul**: consonants, tense consonants, vowels and compound vowels, plus **Build a syllable**: pick a first consonant, a vowel and an optional final consonant (batchim) and see the block and how it reads.
+- **Bopomofo**: the 37 symbols in three groups, the 21 initials, the 3 medials (ㄧ ㄨ ㄩ) and the 13 finals, each with its pinyin spelling, the character the voice says for it (its traditional name, 玻 for ㄅ) and its key on the standard (Dai-Chien) bopomofo keyboard; and the four tone marks, each shown as ma in its tone (ˊ má, key 6; ˇ mǎ, 3; ˋ mà, 4; ˙ ma, 7; Space types the 1st tone, which has no mark). The voice is a Taiwan one (zh-TW) when the device has it, else any Chinese voice. The Chinese course's start section sends learners who chose bopomofo here.
 - **Cyrillic**: vowels, consonants and the two signs. Letters that look like Latin letters but sound different (В, Н, Р, С, У, Х) are marked, and notes describe italic and handwriting forms (д, и, п, т).
 
 Each cell shows the letter and its romanisation; its frame says how well you know it (not seen, learning, known; a ✓ marks known, a dashed frame learning, a darker frame due for review). Tap a cell for its sound (the play button), the keyboard key that types it and notes.

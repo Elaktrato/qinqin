@@ -1,5 +1,6 @@
 // Flow 5: the phone bottom bar (#188; the five places of #356) at 360 px, and
-// Settings → Layout → Phone navigation switching to the side menu and back.
+// Home's edit mode → Bottom bar (#493; before, Settings → Layout) → Phone navigation switching to the side menu
+// and back. `/?edit=bar` opens it; the old `/settings?tab=layout#bottom-bar` leads there too.
 
 import type { Locator, Page } from '@playwright/test';
 import { expect, signedInState, test } from '../support/fixtures';
@@ -12,7 +13,9 @@ async function expectAtBottom(bar: Locator): Promise<void> {
 	await expect(bar).toBeInViewport();
 	const box = await bar.boundingBox();
 	expect(box, 'the bar is rendered').not.toBeNull();
-	expect(Math.abs(box!.y + box!.height - PHONE.height), `bar bottom at ${box!.y + box!.height}`).toBeLessThanOrEqual(1);
+	expect(Math.abs(box!.y + box!.height - PHONE.height), `bar bottom at ${box!.y + box!.height}`).toBeLessThanOrEqual(
+		1
+	);
 }
 
 /**
@@ -36,7 +39,12 @@ async function scrollPageTo(page: Page, fraction: number): Promise<void> {
 	expect(moved, 'the page is longer than the screen and scrolled').toBeGreaterThan(0);
 }
 
-test('the bottom bar navigates; the side menu option replaces it and the choice is kept', async ({ page, learner, browser, baseURL }) => {
+test('the bottom bar navigates; the side menu option replaces it and the choice is kept', async ({
+	page,
+	learner,
+	browser,
+	baseURL
+}) => {
 	await page.goto('/');
 	const bar = page.getByRole('navigation', { name: 'Main' });
 	await expect(bar).toBeVisible();
@@ -62,7 +70,10 @@ test('the bottom bar navigates; the side menu option replaces it and the choice 
 	await expect(bar.getByRole('link', { name: 'Study' })).toHaveAttribute('aria-current', 'page');
 	await expect(bar.getByRole('link', { name: 'Read' })).not.toHaveAttribute('aria-current', 'page');
 
+	// The old Settings address opens Home's edit mode at the bottom bar, and the address goes back to Home.
 	await page.goto('/settings?tab=layout#bottom-bar');
+	await expect(page.getByRole('heading', { level: 2, name: 'Edit home page' })).toBeVisible();
+	await expect(page).toHaveURL(/\/$/);
 	await expect(page.locator('[data-section="reader"]').getByRole('switch', { name: /^Read/ })).toBeVisible();
 
 	// A page longer than the screen: the bar stays on the bottom edge mid-page and at the end.
@@ -101,7 +112,7 @@ test('the bottom bar navigates; the side menu option replaces it and the choice 
 	}
 
 	// And back to the bottom bar.
-	await page.goto('/settings?tab=layout');
+	await page.goto('/?edit=bar');
 	await page.getByRole('radio', { name: /Bottom bar/ }).check();
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Open menu' })).toHaveCount(0);
@@ -132,7 +143,9 @@ test('in bottom-bar mode the top bar shows the logo, a link to Home, on every pa
 			if (path === '/') await expect(logo).toHaveAttribute('aria-current', 'page');
 			else await expect(logo).not.toHaveAttribute('aria-current', 'page');
 			// The logo is the bar's first focusable item; the bar names no section or page.
-			const first = await banner.evaluate((el) => el.querySelector('a[href], button, input, select, textarea, [tabindex]')?.getAttribute('aria-label'));
+			const first = await banner.evaluate((el) =>
+				el.querySelector('a[href], button, input, select, textarea, [tabindex]')?.getAttribute('aria-label')
+			);
 			expect(first).toBe('qinqin, home');
 			const text = (await banner.innerText()).trim();
 			for (const name of hidden) expect(text, `the bar on ${path}`).not.toContain(name);
@@ -148,7 +161,7 @@ test('in bottom-bar mode the top bar shows the logo, a link to Home, on every pa
 	await expect(banner.getByRole('link', { name: 'qinqin, home' })).toHaveAttribute('aria-current', 'page');
 
 	// Side menu: the menu button comes before the logo; still no page title (#356).
-	await page.goto('/settings?tab=layout');
+	await page.goto('/?edit=bar');
 	await page.getByRole('radio', { name: /Side menu/ }).check();
 	await expect(banner.getByRole('button', { name: 'Open menu' })).toBeVisible();
 	await expect(banner.getByRole('link', { name: 'qinqin, home' })).toBeVisible();

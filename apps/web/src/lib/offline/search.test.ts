@@ -6,7 +6,7 @@ import { offlineDbWith } from '#lib/testing/offlineDb.ts';
 import { offlineSearch, offlineSearchIds } from './search';
 import { searchPlain } from './searchPlain';
 
-describe('docs/contracts/offline/search.json plain (searchPlain = the Go packs\' SearchPlain)', () => {
+describe("docs/contracts/offline/search.json plain (searchPlain = the Go packs' SearchPlain)", () => {
 	for (const c of fixture.plain) {
 		it(`${c.lang}: ${JSON.stringify(c.query)}`, () => {
 			expect(searchPlain(c.lang, c.query)).toBe(c.plain);
@@ -16,7 +16,15 @@ describe('docs/contracts/offline/search.json plain (searchPlain = the Go packs\'
 
 describe('docs/contracts/offline/search.json cases (offlineSearchIds = lexicon.Store.Search)', () => {
 	const db = offlineDbWith(fixture.dictionaries);
-	for (const c of fixture.cases as { name: string; lang: string; query: string; kind?: string; limit?: number; expect: [number, string][]; offline?: [number, string][] }[]) {
+	for (const c of fixture.cases as {
+		name: string;
+		lang: string;
+		query: string;
+		kind?: string;
+		limit?: number;
+		expect: [number, string][];
+		offline?: [number, string][];
+	}[]) {
 		it(c.name, async () => {
 			const got = await offlineSearchIds(await db, { lang: c.lang, text: c.query, kind: c.kind, limit: c.limit });
 			expect(got?.map((h) => [h.id, h.source])).toEqual(c.offline ?? c.expect);
@@ -53,7 +61,7 @@ describe('offlineSearch', () => {
 		expect(hit.written).toBe('する');
 	});
 
-	it('answers null for a scheme or level filter (the level lists are the server\'s)', async () => {
+	it("answers null for a scheme or level filter (the level lists are the server's)", async () => {
 		const db = await offlineDbWith(fixture.dictionaries);
 		expect(await offlineSearch(db, { lang: 'zh', text: 'zhong', scheme: 'hsk' })).toBeNull();
 		expect(await offlineSearch(db, { lang: 'zh', text: 'zhong', level: '1' })).toBeNull();

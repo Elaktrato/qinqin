@@ -43,7 +43,10 @@ describe('otpInput', () => {
 		expect(resendText(0)).toBe('You can ask for a new code now.');
 	});
 	it('puts the attempts in the error and sends an expired challenge back to step one', () => {
-		expect(codeFailure({ error: 'code_invalid', attemptsLeft: 3 }, 'f')).toEqual({ text: 'That code is not right. 3 attempts left.', restart: false });
+		expect(codeFailure({ error: 'code_invalid', attemptsLeft: 3 }, 'f')).toEqual({
+			text: 'That code is not right. 3 attempts left.',
+			restart: false
+		});
 		expect(codeFailure({ error: 'code_invalid' }, 'f').text).toBe('That code is not right.');
 		const gone = codeFailure({ error: 'challenge_expired' }, 'f');
 		expect(gone.restart).toBe(true);

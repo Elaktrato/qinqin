@@ -7,7 +7,14 @@ import { StudyServer } from '#lib/testing/studyServer.ts';
 import { cardRow, type CardRow, type DeckRow } from '#lib/studycore/rows.ts';
 import { getStudyData } from '#lib/studycore/data.ts';
 import * as build from '#lib/testing/study.ts';
-import { addCourseCards, courseDeckId, markCourseKnown, planCourseCards, recordFirstReviews, uncardedMetWords } from './cards';
+import {
+	addCourseCards,
+	courseDeckId,
+	markCourseKnown,
+	planCourseCards,
+	recordFirstReviews,
+	uncardedMetWords
+} from './cards';
 import { testCourse } from './testing/course';
 
 const WS = 7;
@@ -36,16 +43,35 @@ describe('course cards (#222, Rulings 16–18)', () => {
 
 	it('planCourseCards: the deck when missing, a vocab card per word without one; a carded word is left alone', () => {
 		const existing = build.card({ id: 'c-vocab-102', entryId: 102, deckIds: ['general'] });
-		const plan = planCourseCards({ decks: [], cards: [existing] }, undefined, course, [
-			{ entryId: 101, form: '你好' },
-			{ entryId: 102, form: '谢谢' }
-		], new Date('2026-11-28T09:00:00Z'));
+		const plan = planCourseCards(
+			{ decks: [], cards: [existing] },
+			undefined,
+			course,
+			[
+				{ entryId: 101, form: '你好' },
+				{ entryId: 102, form: '谢谢' }
+			],
+			new Date('2026-11-28T09:00:00Z')
+		);
 		expect(plan.writes.map((w) => w.collection)).toEqual(['decks', 'cards']);
 		expect(plan.writes[0].row).toMatchObject({ id: 'd-course-zh-test', name: 'Test course' });
 		expect(plan.created).toEqual([
-			{ id: 'c-vocab-101', kind: 'vocab', entryId: 101, written: '你好', deckIds: ['d-course-zh-test'], createdAt: '2026-11-28T09:00:00.000Z' }
+			{
+				id: 'c-vocab-101',
+				kind: 'vocab',
+				entryId: 101,
+				written: '你好',
+				deckIds: ['d-course-zh-test'],
+				createdAt: '2026-11-28T09:00:00.000Z'
+			}
 		]);
-		const again = planCourseCards({ decks: [{ id: 'd-course-zh-test', name: 'x', createdAt: '' }], cards: [existing, ...plan.created] }, undefined, course, [{ entryId: 101, form: '你好' }], new Date());
+		const again = planCourseCards(
+			{ decks: [{ id: 'd-course-zh-test', name: 'x', createdAt: '' }], cards: [existing, ...plan.created] },
+			undefined,
+			course,
+			[{ entryId: 101, form: '你好' }],
+			new Date()
+		);
 		expect(again.writes).toEqual([]);
 		expect(again.created).toEqual([]);
 	});
@@ -77,7 +103,10 @@ describe('course cards (#222, Rulings 16–18)', () => {
 	it('recordFirstReviews records one vocab review per new card with its grade (Good without one)', async () => {
 		const reviews: unknown[][] = [];
 		const outbox = { recordReview: async (...args: unknown[]) => (reviews.push(args), null) };
-		const cards = [build.card({ id: 'c-vocab-101', entryId: 101 }), build.card({ id: 'c-vocab-103', entryId: 103 })];
+		const cards = [
+			build.card({ id: 'c-vocab-101', entryId: 101 }),
+			build.card({ id: 'c-vocab-103', entryId: 103 })
+		];
 		await recordFirstReviews({ outbox } as never, WS, cards, new Map([[101, 2]]));
 		expect(reviews).toEqual([
 			[WS, 'c-vocab-101', 2, 'vocab'],
@@ -86,7 +115,10 @@ describe('course cards (#222, Rulings 16–18)', () => {
 	});
 
 	it('uncardedMetWords: the course words met in lessons that have no vocab card (cards not written offline)', () => {
-		const cards = [build.card({ id: 'c-vocab-101', entryId: 101 }), build.card({ id: 'c-reverse-102', kind: 'reverse', entryId: 102 } as never)];
+		const cards = [
+			build.card({ id: 'c-vocab-101', entryId: 101 }),
+			build.card({ id: 'c-reverse-102', kind: 'reverse', entryId: 102 } as never)
+		];
 		expect(uncardedMetWords(course, ['你好', '谢谢', 'gone'], cards).map((w) => w.key)).toEqual(['谢谢']);
 	});
 });

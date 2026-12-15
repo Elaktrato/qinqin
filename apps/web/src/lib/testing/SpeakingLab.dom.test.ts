@@ -8,7 +8,11 @@ const RATE = 16000;
 
 describe('the speaking lab (#213, developer page)', () => {
 	it('records through the microphone, analyses the take and shows the tone verdicts', async () => {
-		const take = concat(silence(RATE, 0.1), tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => hz(200, 4 - (8 * t) / 0.3) }), silence(RATE, 0.1));
+		const take = concat(
+			silence(RATE, 0.1),
+			tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => hz(200, 4 - (8 * t) / 0.3) }),
+			silence(RATE, 0.1)
+		);
 		render(SpeakingLab, { microphone: fakeMicrophone({ samples: take, sampleRate: RATE }) });
 		await fireEvent.input(screen.getByLabelText('Pinyin'), { target: { value: 'mà' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));

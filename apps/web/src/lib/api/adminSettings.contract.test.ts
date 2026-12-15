@@ -18,17 +18,45 @@ import {
 
 // docs/contracts/auth/admin-settings-api.json (compared with a live server by contract_dictionary_test.go).
 const AUTH = {
-	registration: true, emailPolicy: true, mfaEnforced: true, mfaEnforcedEffective: true, emailCodeLogin: true, mail: true,
-	passwordMinLength: true, passwordMaxAgeDays: true, commonPasswords: true
+	registration: true,
+	emailPolicy: true,
+	mfaEnforced: true,
+	mfaEnforcedEffective: true,
+	emailCodeLogin: true,
+	mail: true,
+	passwordMinLength: true,
+	passwordMaxAgeDays: true,
+	commonPasswords: true
 } as const;
 const SMTP = {
-	configured: true, host: true, port: true, tls: true, username: true, password: true, fromAddress: true, fromName: true, publicUrl: true,
-	secret: true, allowPrivate: true, updatedAt: true, usersDependOnMail: true
+	configured: true,
+	host: true,
+	port: true,
+	tls: true,
+	username: true,
+	password: true,
+	fromAddress: true,
+	fromName: true,
+	publicUrl: true,
+	secret: true,
+	allowPrivate: true,
+	updatedAt: true,
+	usersDependOnMail: true
 } as const;
 
 function checkInvite(i: Wire<InviteDto>) {
 	expect(keys(i)).toEqual(
-		members<InviteDto>({ id: true, note: true, maxUses: true, uses: true, expiresAt: true, createdAt: true, createdBy: true, state: true, group: true })
+		members<InviteDto>({
+			id: true,
+			note: true,
+			maxUses: true,
+			uses: true,
+			expiresAt: true,
+			createdAt: true,
+			createdBy: true,
+			state: true,
+			group: true
+		})
 	);
 	expect(['active', 'expired', 'used_up', 'revoked', 'inactive']).toContain(i.state);
 	expect(keys(i.createdBy)).toEqual(['id', 'name']);
@@ -44,7 +72,9 @@ describe('auth admin-settings-api.json', () => {
 		const patched: Wire<AuthSettings> = fx.patchAuth.answer;
 		const fetchMock = answerWith(got, patched);
 		expect(await getAuthSettings()).toEqual(got);
-		expect(await patchAuthSettings({ registration: 'invite', currentPassword: 'example-password' })).toEqual(patched);
+		expect(await patchAuthSettings({ registration: 'invite', currentPassword: 'example-password' })).toEqual(
+			patched
+		);
 		expect(requestOf(fetchMock, 1)).toMatchObject({ method: 'PATCH', body: { registration: 'invite' } });
 		for (const a of [got, patched]) {
 			expect(keys(a)).toEqual(members<AuthSettings>(AUTH));
@@ -60,7 +90,15 @@ describe('auth admin-settings-api.json', () => {
 		const put: Wire<SmtpSettings> = fx.putSmtp.answer;
 		const fetchMock = answerWith(got, put, fx.testSmtp.answer);
 		expect(await getSmtp()).toEqual(got);
-		const payload = { host: 'mail.example.org', port: 587, tls: 'starttls', username: 'mailer', fromAddress: 'qinqin@example.org', fromName: 'qinqin', publicUrl: 'https://words.example.org' };
+		const payload = {
+			host: 'mail.example.org',
+			port: 587,
+			tls: 'starttls',
+			username: 'mailer',
+			fromAddress: 'qinqin@example.org',
+			fromName: 'qinqin',
+			publicUrl: 'https://words.example.org'
+		};
 		expect(await putSmtp({ ...payload, currentPassword: 'example-password' })).toEqual(put);
 		expect(await testSmtp({ to: 'a@example.com' })).toEqual({ sent: true });
 		expect(requestOf(fetchMock, 2).url.pathname).toBe('/api/admin/settings/smtp/test');
@@ -86,6 +124,9 @@ describe('auth admin-settings-api.json', () => {
 		checkInvite(created.invite);
 		for (const i of list.invites) checkInvite(i);
 		expect(keys(audit)).toEqual(['events', 'next']);
-		for (const e of audit.events) expect(keys(e)).toEqual(members<AuditEvent>({ id: true, at: true, action: true, actor: true, target: true, detail: true }));
+		for (const e of audit.events)
+			expect(keys(e)).toEqual(
+				members<AuditEvent>({ id: true, at: true, action: true, actor: true, target: true, detail: true })
+			);
 	});
 });

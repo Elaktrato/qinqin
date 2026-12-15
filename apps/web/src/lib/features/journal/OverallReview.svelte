@@ -8,10 +8,7 @@
 	import { SectionHeading } from '#lib/ui/index.ts';
 	const session = useSession();
 
-	let {
-		review,
-		explanationLang
-	}: { review: Review; explanationLang?: string } = $props();
+	let { review, explanationLang }: { review: Review; explanationLang?: string } = $props();
 
 	// null while the names load: the line then names the model alone.
 	let names = $state<Map<string, string> | null>(null);
@@ -49,6 +46,10 @@
 	.overall {
 		display: grid;
 		gap: var(--space-2);
+	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.overall > :global(.section-heading) {
+		margin-bottom: var(--space-2);
 	}
 
 	.summary {

@@ -20,7 +20,8 @@ import * as ink from './writing-ink-model.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCALE = 10000;
-const SOURCE = 'KanjiVG r20260714 (commit d95a976), © Ulrich Apel, CC BY-SA 3.0; medians as scripts/prepare-kanjivg-strokes.mjs makes them';
+const SOURCE =
+	'KanjiVG r20260714 (commit d95a976), © Ulrich Apel, CC BY-SA 3.0; medians as scripts/prepare-kanjivg-strokes.mjs makes them';
 
 /** The expected link of each consecutive stroke pair (stroke k to k+1, numbered from 1 in the comments). */
 const LINKS = {
@@ -70,7 +71,10 @@ function rounded(a, b) {
 	for (let i = 1; i < 8; i++) {
 		const t = i / 8;
 		const u = 1 - t;
-		bridge.push({ x: u * u * end.x + 2 * u * t * c.x + t * t * s.x, y: u * u * end.y + 2 * u * t * c.y + t * t * s.y });
+		bridge.push({
+			x: u * u * end.x + 2 * u * t * c.x + t * t * s.x,
+			y: u * u * end.y + 2 * u * t * c.y + t * t * s.y
+		});
 	}
 	return [...a, ...bridge, ...b];
 }
@@ -86,7 +90,8 @@ function report(dir) {
 		} catch {
 			continue;
 		}
-		for (let k = 0; k + 1 < ms.length; k++) rows.push(`${ch}\t${k + 1}+${k + 2}\t${gapOf(ms[k], ms[k + 1]).toFixed(3)}`);
+		for (let k = 0; k + 1 < ms.length; k++)
+			rows.push(`${ch}\t${k + 1}+${k + 2}\t${gapOf(ms[k], ms[k + 1]).toFixed(3)}`);
 	}
 	console.log(`kana stroke pairs: ${rows.length}; end-to-start gap in the unit box:`);
 	console.log(rows.join('\n'));
@@ -106,25 +111,70 @@ function main() {
 		const ms = medians(dir, ch);
 		if (links.length !== ms.length - 1) throw new Error(`${ch}: ${ms.length} strokes, ${links.length} links`);
 		chars[ch] = ms.map(flat);
-		ms.forEach((m, k) => cases.push({ name: `${ch} stroke ${k + 1} on its own`, char: ch, next: k, ink: flat(m), expect: { kind: 'match', strokes: [k] } }));
+		ms.forEach((m, k) =>
+			cases.push({
+				name: `${ch} stroke ${k + 1} on its own`,
+				char: ch,
+				next: k,
+				ink: flat(m),
+				expect: { kind: 'match', strokes: [k] }
+			})
+		);
 		links.forEach((link, k) => {
 			const a = ms[k];
 			const b = ms[k + 1];
 			const pair = `${ch} ${k + 1}+${k + 2}`;
 			if (link === null) {
-				cases.push({ name: `${pair} drawn in one motion: not a join`, char: ch, next: k, ink: flat(ink.resample([...a, ...b], 40)), expect: { kind: 'miss' } });
+				cases.push({
+					name: `${pair} drawn in one motion: not a join`,
+					char: ch,
+					next: k,
+					ink: flat(ink.resample([...a, ...b], 40)),
+					expect: { kind: 'miss' }
+				});
 				return;
 			}
 			const both = { kind: 'match', strokes: [k, k + 1] };
-			cases.push({ name: `${pair} in one motion, straight across`, char: ch, next: k, ink: flat(ink.resample([...a, ...b], 40)), expect: both });
-			cases.push({ name: `${pair} in one motion, curving on`, char: ch, next: k, ink: flat(ink.resample(rounded(a, b), 40)), expect: both });
+			cases.push({
+				name: `${pair} in one motion, straight across`,
+				char: ch,
+				next: k,
+				ink: flat(ink.resample([...a, ...b], 40)),
+				expect: both
+			});
+			cases.push({
+				name: `${pair} in one motion, curving on`,
+				char: ch,
+				next: k,
+				ink: flat(ink.resample(rounded(a, b), 40)),
+				expect: both
+			});
 			const hand = ink.hand(rounded(a, b), rnd, { amp: 0.01, endFrac: 0.03, rotDeg: 3, jitter: 0.003 });
 			cases.push({ name: `${pair} in one motion, by hand`, char: ch, next: k, ink: flat(hand), expect: both });
-			cases.push({ name: `${pair} in one motion, backwards`, char: ch, next: k, ink: flat(ink.resample([...a, ...b], 40).reverse()), expect: { kind: 'miss' } });
-			if (k > 0) cases.push({ name: `${pair} in one motion, before stroke ${k}`, char: ch, next: k - 1, ink: flat(ink.resample([...a, ...b], 40)), expect: { kind: 'miss' } });
+			cases.push({
+				name: `${pair} in one motion, backwards`,
+				char: ch,
+				next: k,
+				ink: flat(ink.resample([...a, ...b], 40).reverse()),
+				expect: { kind: 'miss' }
+			});
+			if (k > 0)
+				cases.push({
+					name: `${pair} in one motion, before stroke ${k}`,
+					char: ch,
+					next: k - 1,
+					ink: flat(ink.resample([...a, ...b], 40)),
+					expect: { kind: 'miss' }
+				});
 		});
 		for (const k of SKIPS[ch] ?? []) {
-			cases.push({ name: `${ch} ${k + 1}+${k + 3} in one motion (stroke ${k + 2} left out)`, char: ch, next: k, ink: flat(ink.resample([...ms[k], ...ms[k + 2]], 40)), expect: { kind: 'miss' } });
+			cases.push({
+				name: `${ch} ${k + 1}+${k + 3} in one motion (stroke ${k + 2} left out)`,
+				char: ch,
+				next: k,
+				ink: flat(ink.resample([...ms[k], ...ms[k + 2]], 40)),
+				expect: { kind: 'miss' }
+			});
 		}
 	}
 	const format =

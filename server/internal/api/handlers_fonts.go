@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"qinqin/internal/fonts"
+	"qinqin/internal/httpcache"
 )
 
 // fontSliceBody is one slice of GET /api/fonts.
@@ -54,12 +55,12 @@ type fontsBody struct {
 func (s *dictAPI) handleListFonts(w http.ResponseWriter, r *http.Request) {
 	faces, err := fonts.Faces(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	packs, err := fonts.Packs(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := fontsBody{Faces: []fontFaceBody{}, Packs: []fontPackBody{}}
@@ -77,7 +78,7 @@ func (s *dictAPI) handleListFonts(w http.ResponseWriter, r *http.Request) {
 	}
 	body, err := json.Marshal(out)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	sum := sha256.Sum256(body)
@@ -85,12 +86,12 @@ func (s *dictAPI) handleListFonts(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
 	h.Set("ETag", etag)
 	h.Set("Cache-Control", "no-cache")
-	if etagListed(r.Header.Get("If-None-Match"), etag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
 	h.Set("Content-Type", "application/json")
-	w.Write(body)
+	_, _ = w.Write(body)
 }
 
 // fontFile is the name of a slice: its sha256 in lower-case hex.
@@ -109,7 +110,7 @@ func (s *dictAPI) handleFontFile(w http.ResponseWriter, r *http.Request) {
 	}
 	ok, err := fonts.Installed(r.Context(), s.db, m[1])
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if !ok {

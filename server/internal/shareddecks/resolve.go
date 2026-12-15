@@ -34,7 +34,7 @@ type Resolved struct {
 func Resolve(ctx context.Context, r starter.Resolver, language string, words []Word) ([]Resolved, error) {
 	taken := map[int64]bool{}
 	out := make([]Resolved, 0, len(words))
-	for _, w := range words {
+	for i, w := range words {
 		res := Resolved{Word: w}
 		id, err := r.BestWordReadingID(ctx, language, w.Written, w.Reading)
 		character := false
@@ -45,7 +45,7 @@ func Resolve(ctx context.Context, r starter.Resolver, language string, words []W
 		switch {
 		case errors.Is(err, lexicon.ErrNotFound):
 		case err != nil:
-			return nil, fmt.Errorf("resolve %q: %w", w.Written, err)
+			return nil, fmt.Errorf("resolve word %d: %w", i, err)
 		case !taken[id]:
 			taken[id] = true
 			res.EntryID, res.Character = id, character

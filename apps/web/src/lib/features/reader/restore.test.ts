@@ -28,9 +28,7 @@ describe('restoreDecision', () => {
 	});
 
 	it('restores once the target chapter is loaded', () => {
-		expect(restoreDecision({ target, urlChapter: 2, loadedChapter: 2, loadFailed: false })).toBe(
-			'restore'
-		);
+		expect(restoreDecision({ target, urlChapter: 2, loadedChapter: 2, loadFailed: false })).toBe('restore');
 	});
 
 	it('skips when the reader navigated away before it loaded', () => {

@@ -10,7 +10,15 @@ import { ApiError } from '#lib/api/client.ts';
 import { aiErrorView } from '../aiErrors';
 import type { PollOptions } from '../reviewPoll';
 import { runAsk, type AskBody } from './api';
-import { askableText, emptyFollowups, followupErrorText, lastAnswer, questionCount, questionsIn, threadFor } from './followups';
+import {
+	askableText,
+	emptyFollowups,
+	followupErrorText,
+	lastAnswer,
+	questionCount,
+	questionsIn,
+	threadFor
+} from './followups';
 import type { Followups, FollowupSource, Thread } from './types';
 
 export interface FollowupsIo {

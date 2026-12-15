@@ -242,27 +242,34 @@
 			/>
 		</label>
 		<div class="actions">
-			<Button variant="primary" busy={busy} disabled={!crop} onclick={save}
-				>{busy ? t('settings.account.avatar.saving') : t('settings.account.avatar.save')}</Button
-			>
+			<Button variant="primary" {busy} disabled={!crop} onclick={save}>
+				{busy ? t('settings.account.avatar.saving') : t('settings.account.avatar.save')}
+			</Button>
 			<Button disabled={busy} onclick={back}>{t('common.action.cancel')}</Button>
 		</div>
 	{:else}
 		<div class="current">
-			<Avatar name={user?.username ?? ''} size="xxl" src={user?.avatarUrl ?? null} alt={t('settings.account.avatar.current')} />
+			<Avatar
+				name={user?.username ?? ''}
+				size="xxl"
+				src={user?.avatarUrl ?? null}
+				alt={t('settings.account.avatar.current')}
+			/>
 			<div class="stack">
 				<p class="hint">{t('settings.account.avatar.hint')}</p>
 				<div class="actions">
-					<Button bind:element={chooser} disabled={busy} onclick={() => input?.click()}
-						>{hasPicture ? t('settings.account.avatar.replace') : t('settings.account.avatar.choose')}</Button
-					>
+					<Button bind:element={chooser} disabled={busy} onclick={() => input?.click()}>
+						{hasPicture ? t('settings.account.avatar.replace') : t('settings.account.avatar.choose')}
+					</Button>
 					{#if touch}
-						<Button disabled={busy} onclick={() => camera?.click()}>{t('settings.account.avatar.camera')}</Button>
+						<Button disabled={busy} onclick={() => camera?.click()}>
+							{t('settings.account.avatar.camera')}
+						</Button>
 					{/if}
 					{#if hasPicture}
-						<Button tone="danger" busy={busy} onclick={remove}
-							>{busy ? t('settings.account.avatar.removing') : t('settings.account.avatar.remove')}</Button
-						>
+						<Button tone="danger" {busy} onclick={remove}>
+							{busy ? t('settings.account.avatar.removing') : t('settings.account.avatar.remove')}
+						</Button>
 					{/if}
 				</div>
 			</div>

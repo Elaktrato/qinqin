@@ -5,7 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import { confirmWithPassword } from '#lib/admin/testing/confirm.ts';
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 import PackManager from './PackManager.svelte';
@@ -13,19 +15,55 @@ import PackManager from './PackManager.svelte';
 let ctx = testContext();
 function show(): ReturnType<typeof render> {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 	return render(PackManager, { context: ctx.context });
 }
 
 const installed = [
-	{ type: 'dictionary', packId: 'cedict', name: 'CC-CEDICT', version: '1', language: 'zh', license: 'CC BY-SA 4.0', attribution: 'MDBG', notice: '', updatedAt: '2026-11-01T00:00:00Z' },
-	{ type: 'sentences', packId: 'zh-demo', name: 'Demo sentences', version: '1', language: 'zh', license: 'CC0-1.0', attribution: 'x', notice: '', updatedAt: '2026-11-01T00:00:00Z' }
+	{
+		type: 'dictionary',
+		packId: 'cedict',
+		name: 'CC-CEDICT',
+		version: '1',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'MDBG',
+		notice: '',
+		updatedAt: '2026-11-01T00:00:00Z'
+	},
+	{
+		type: 'sentences',
+		packId: 'zh-demo',
+		name: 'Demo sentences',
+		version: '1',
+		language: 'zh',
+		license: 'CC0-1.0',
+		attribution: 'x',
+		notice: '',
+		updatedAt: '2026-11-01T00:00:00Z'
+	}
 ];
 
-const source = (type: string, packId: string) => ({ type, packId, name: packId, version: '1', license: 'x', attribution: 'a', notice: '' });
+const source = (type: string, packId: string) => ({
+	type,
+	packId,
+	name: packId,
+	version: '1',
+	license: 'x',
+	attribution: 'a',
+	notice: ''
+});
 const baseRow = {
-	languages: ['zh'], formatVersion: 1, requires: [], optional: false, licenseTexts: true,
-	updatedAt: '2026-11-16T10:00:00Z', deletedAt: null
+	languages: ['zh'],
+	formatVersion: 1,
+	requires: [],
+	optional: false,
+	licenseTexts: true,
+	updatedAt: '2026-11-16T10:00:00Z',
+	deletedAt: null
 };
 function catalogue(building: boolean, withError = false) {
 	return {
@@ -34,14 +72,41 @@ function catalogue(building: boolean, withError = false) {
 		languages: ['zh'],
 		building,
 		packages: [
-			{ ...baseRow, id: 'lexicon.zh', type: 'lexicon', revision: 3, contentHash: `sha256:${'a'.repeat(64)}`, sha256: 'b'.repeat(64), bytes: 24117248, url: '/api/packages/lexicon.zh/3', state: 'ready', builtAt: '2026-11-16T10:00:00Z', sources: [source('dictionary', 'cedict')], ...(withError ? { error: 'disk full' } : {}) },
-			{ ...baseRow, id: 'sentences.zh-demo', type: 'sentences', requires: ['lexicon.zh'], revision: 0, contentHash: '', sha256: '', bytes: 0, url: null, state: 'building', builtAt: null, sources: [source('sentences', 'zh-demo')] }
+			{
+				...baseRow,
+				id: 'lexicon.zh',
+				type: 'lexicon',
+				revision: 3,
+				contentHash: `sha256:${'a'.repeat(64)}`,
+				sha256: 'b'.repeat(64),
+				bytes: 24117248,
+				url: '/api/packages/lexicon.zh/3',
+				state: 'ready',
+				builtAt: '2026-11-16T10:00:00Z',
+				sources: [source('dictionary', 'cedict')],
+				...(withError ? { error: 'disk full' } : {})
+			},
+			{
+				...baseRow,
+				id: 'sentences.zh-demo',
+				type: 'sentences',
+				requires: ['lexicon.zh'],
+				revision: 0,
+				contentHash: '',
+				sha256: '',
+				bytes: 0,
+				url: null,
+				state: 'building',
+				builtAt: null,
+				sources: [source('sentences', 'zh-demo')]
+			}
 		]
 	};
 }
 
 let cat: () => Response;
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const json = (body: unknown, status = 200) =>
+	new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 beforeEach(() => {
 	cat = () => json(catalogue(true));
@@ -98,7 +163,17 @@ describe('Settings > Data in the lighter look (#106)', () => {
 			if (url.pathname === '/api/admin/packs')
 				return json([
 					{ ...installed[0], type: 'theme', packId: 'paper', name: 'Paper themes' },
-					{ type: 'strokes', packId: 'hanzi-writer-strokes', name: 'Hanzi Writer stroke data', version: '1', language: 'zh', license: 'Arphic', attribution: 'x', notice: '', updatedAt: '2026-11-01T00:00:00Z' },
+					{
+						type: 'strokes',
+						packId: 'hanzi-writer-strokes',
+						name: 'Hanzi Writer stroke data',
+						version: '1',
+						language: 'zh',
+						license: 'Arphic',
+						attribution: 'x',
+						notice: '',
+						updatedAt: '2026-11-01T00:00:00Z'
+					},
 					installed[0],
 					installed[1]
 				]);
@@ -135,7 +210,11 @@ describe('Settings > Data in the lighter look (#106)', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ }));
 		await confirmWithPassword('Uninstall CC-CEDICT?', 'Uninstall');
 		await waitFor(() => {
-			const call = vi.mocked(fetch).mock.calls.find(([u, init]) => String(u).includes('/api/admin/packs/dictionary/cedict') && init?.method === 'DELETE');
+			const call = vi
+				.mocked(fetch)
+				.mock.calls.find(
+					([u, init]) => String(u).includes('/api/admin/packs/dictionary/cedict') && init?.method === 'DELETE'
+				);
 			expect(call).toBeDefined();
 			expect(JSON.parse(String(call?.[1]?.body))).toEqual({ currentPassword: 'own-pw' });
 		});
@@ -144,8 +223,30 @@ describe('Settings > Data in the lighter look (#106)', () => {
 
 describe('Settings > Data: a speech pack whose files are missing (speech/fetch.json)', () => {
 	it('says so in the installed list, under Natural voice, and Available to install offers the reinstall', async () => {
-		const speech = { type: 'speech', packId: 'kokoro-ja', name: 'Kokoro Japanese voice', version: '1.0-1939ad2a', language: 'ja', license: 'Apache-2.0 AND BSD-3-Clause', attribution: 'Kokoro-82M v1.0 by hexgrad', notice: '', updatedAt: '2026-12-09T00:00:00Z' };
-		const offered = { id: 'kokoro-ja', type: 'speech', language: 'ja', name: 'Kokoro Japanese voice', version: '1.0-1939ad2a', bytes: 109893156, license: 'Apache-2.0 AND BSD-3-Clause', attribution: 'Kokoro-82M v1.0 by hexgrad', installed: true, filesMissing: true, state: 'idle' };
+		const speech = {
+			type: 'speech',
+			packId: 'kokoro-ja',
+			name: 'Kokoro Japanese voice',
+			version: '1.0-1939ad2a',
+			language: 'ja',
+			license: 'Apache-2.0 AND BSD-3-Clause',
+			attribution: 'Kokoro-82M v1.0 by hexgrad',
+			notice: '',
+			updatedAt: '2026-12-09T00:00:00Z'
+		};
+		const offered = {
+			id: 'kokoro-ja',
+			type: 'speech',
+			language: 'ja',
+			name: 'Kokoro Japanese voice',
+			version: '1.0-1939ad2a',
+			bytes: 109893156,
+			license: 'Apache-2.0 AND BSD-3-Clause',
+			attribution: 'Kokoro-82M v1.0 by hexgrad',
+			installed: true,
+			filesMissing: true,
+			state: 'idle'
+		};
 		vi.mocked(fetch).mockImplementation((async (input: RequestInfo | URL) => {
 			const url = new URL(String(input), 'http://localhost');
 			if (url.pathname === '/api/admin/packs') return json([installed[0], speech]);
@@ -155,7 +256,9 @@ describe('Settings > Data: a speech pack whose files are missing (speech/fetch.j
 		}) as never);
 		show();
 		const group = (await screen.findByRole('heading', { name: 'Natural voice' })).closest('section')!;
-		await waitFor(() => expect(within(group).getByText('Files missing: reinstall it from Available to install')).toBeTruthy());
+		await waitFor(() =>
+			expect(within(group).getByText('Files missing: reinstall it from Available to install')).toBeTruthy()
+		);
 		const available = screen.getByRole('heading', { name: 'Available to install' }).closest('section')!;
 		expect(within(available).getByText('Files missing: reinstall')).toBeTruthy();
 		expect(within(available).getByRole('button', { name: 'Install Kokoro Japanese voice' })).toBeTruthy();

@@ -9,7 +9,6 @@ import type { LevelItemsCache } from '../../../context/caches';
 
 const CONCURRENCY = 2;
 
-
 function keyOf(deck: LevelDeck): string {
 	return `${deck.schemeId}\u0000${deck.level}\u0000${deck.unit === 'character' ? 'c' : 'w'}`;
 }
@@ -35,8 +34,7 @@ export function loadLevelItems(cache: LevelItemsCache, deck: LevelDeck): Promise
 	if (cached !== undefined) return Promise.resolve(cached);
 	const pending = cache.inflight.get(key);
 	if (pending !== undefined) return pending;
-	let promise: Promise<EntryBase[]> | undefined;
-	promise = (async () => {
+	const load = async (): Promise<EntryBase[]> => {
 		await slot(cache);
 		try {
 			const items = levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level));
@@ -46,7 +44,8 @@ export function loadLevelItems(cache: LevelItemsCache, deck: LevelDeck): Promise
 			release(cache);
 			if (cache.inflight.get(key) === promise) cache.inflight.delete(key);
 		}
-	})();
+	};
+	const promise = load();
 	cache.inflight.set(key, promise);
 	return promise;
 }

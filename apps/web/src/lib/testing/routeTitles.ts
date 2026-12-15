@@ -11,16 +11,15 @@ export function setsTitle(source: string): boolean {
 }
 
 /**
- * featurePageImports: the page components lib/features/index.ts registers
- * (`feature(ID, 'title key', def, X)` with `import X from '#lib/...'`), as
- * paths under src/lib.
+ * featurePageImport: the page component a core feature's route shows through FeaturePage
+ * (`<FeaturePage … page={X} …/>` with `import X from '#lib/...'`), as a path under src/lib; null for a route that
+ * shows no FeaturePage.
  */
-export function featurePageImports(featuresSource: string): string[] {
-	const imports = new Map<string, string>();
-	for (const m of featuresSource.matchAll(/^import\s+(\w+)\s+from\s+'([^']+)';/gm)) imports.set(m[1], m[2]);
-	return [...featuresSource.matchAll(/^\s*feature\(\s*\w+,\s*'[^']+',\s*\w+,\s*(\w+)\s*\),?\s*$/gm)].map((c) => {
-		const path = imports.get(c[1]);
-		if (!path?.startsWith('#lib/')) throw new Error(`feature page component ${c[1]} has no #lib default import`);
-		return path.slice('#lib/'.length);
-	});
+export function featurePageImport(routeSource: string): string | null {
+	const use = /<FeaturePage\b[^>]*\bpage=\{\s*(\w+)\s*\}/.exec(routeSource);
+	if (use === null) return null;
+	const imported = new RegExp(`^\\s*import\\s+${use[1]}\\s+from\\s+'([^']+)';`, 'm').exec(routeSource);
+	if (!imported?.[1].startsWith('#lib/'))
+		throw new Error(`feature page component ${use[1]} has no #lib default import`);
+	return imported[1].slice('#lib/'.length);
 }

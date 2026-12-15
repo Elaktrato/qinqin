@@ -201,7 +201,7 @@ describe('recordSessionOnce', () => {
 });
 
 describe('recordSessionWhenSettled', () => {
-	it("keys the receipt by the loaded zone, not the provisional browser zone", async () => {
+	it('keys the receipt by the loaded zone, not the provisional browser zone', async () => {
 		vi.stubGlobal('localStorage', fakeStorage());
 		localStorage.setItem('qinqin.token', 'tok');
 		vi.useFakeTimers({ toFake: ['Date'] });
@@ -245,7 +245,9 @@ describe('sinceDaysAgo', () => {
 });
 
 describe('loadWorkspaceEvents', () => {
-	const log = [{ id: 'e1', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }];
+	const log = [
+		{ id: 'e1', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }
+	];
 
 	function logReads(): string[] {
 		return vi
@@ -282,23 +284,45 @@ describe('loadWorkspaceEvents', () => {
 	});
 
 	it('follows the pages of the log (GET /api/events in pages, #110)', async () => {
-		const item = (id: string) => ({ id, userId: 1, workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null });
+		const item = (id: string) => ({
+			id,
+			userId: 1,
+			workspaceId: 7,
+			device: 'web',
+			ts: '2026-01-01T00:00:00Z',
+			type: 'review',
+			payload: null
+		});
 		vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
 			const url = String(input);
-			if (url === '/api/events?limit=2000&since=1970-01-01T00%3A00%3A00Z&workspace=7') return jsonResponse({ events: [item('a')], more: true, next: 'e1.x' });
-			if (url === '/api/events?page=e1.x&workspace=7') return jsonResponse({ events: [item('b')], more: false, next: null });
+			if (url === '/api/events?limit=2000&since=1970-01-01T00%3A00%3A00Z&workspace=7')
+				return jsonResponse({ events: [item('a')], more: true, next: 'e1.x' });
+			if (url === '/api/events?page=e1.x&workspace=7')
+				return jsonResponse({ events: [item('b')], more: false, next: null });
 			return jsonResponse({ error: 'unexpected' }, 500);
 		});
 		expect((await eventLog.load(7)).map((e) => e.id)).toEqual(['a', 'b']);
-		expect(logReads()).toEqual(['/api/events?limit=2000&since=1970-01-01T00%3A00%3A00Z&workspace=7', '/api/events?page=e1.x&workspace=7']);
+		expect(logReads()).toEqual([
+			'/api/events?limit=2000&since=1970-01-01T00%3A00%3A00Z&workspace=7',
+			'/api/events?page=e1.x&workspace=7'
+		]);
 	});
 
 	it('a walk cut offline gives the events read so far and is not kept (#110 review)', async () => {
-		const item = (id: string) => ({ id, userId: 1, workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null });
+		const item = (id: string) => ({
+			id,
+			userId: 1,
+			workspaceId: 7,
+			device: 'web',
+			ts: '2026-01-01T00:00:00Z',
+			type: 'review',
+			payload: null
+		});
 		let cut = true;
 		vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
 			const url = String(input);
-			if (url.startsWith('/api/events?limit=')) return jsonResponse({ events: [item('a')], more: true, next: 'e1.x' });
+			if (url.startsWith('/api/events?limit='))
+				return jsonResponse({ events: [item('a')], more: true, next: 'e1.x' });
 			if (url === '/api/events?page=e1.x&workspace=7') {
 				if (cut) throw new TypeError('Failed to fetch');
 				return jsonResponse({ events: [item('b')], more: false, next: null });
@@ -350,7 +374,9 @@ describe('loadWorkspaceEvents', () => {
 		const off = eventLog.onChange(changed);
 		await eventLog.load(7);
 		await eventLog.load(8);
-		await eventLog.post([{ id: 'x', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type, payload: null }]);
+		await eventLog.post([
+			{ id: 'x', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type, payload: null }
+		]);
 		await eventLog.load(7);
 		await eventLog.load(8);
 		off();
@@ -368,7 +394,9 @@ describe('loadWorkspaceEvents', () => {
 		vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) =>
 			String(input).startsWith('/api/events?') ? jsonResponse(more) : jsonResponse({ accepted: 1, duplicates: 0 })
 		);
-		await eventLog.post([{ id: 'e2', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }]);
+		await eventLog.post([
+			{ id: 'e2', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }
+		]);
 		expect(await eventLog.load(7)).toBe(held);
 		await new Promise((r) => setTimeout(r, 0));
 		off();
@@ -381,7 +409,9 @@ describe('loadWorkspaceEvents', () => {
 		const failed = vi.fn();
 		const own = new EventLog({ ...logDeps(), onRefresh: failed });
 		const held = await own.load(7);
-		await own.post([{ id: 'e2', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }]);
+		await own.post([
+			{ id: 'e2', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }
+		]);
 		vi.mocked(fetch).mockRejectedValueOnce(new TypeError('offline'));
 		expect(await own.load(7)).toBe(held);
 		await new Promise((r) => setTimeout(r, 0));
@@ -389,7 +419,15 @@ describe('loadWorkspaceEvents', () => {
 	});
 
 	it('the first read takes the saved log on Home and reads the server behind it; elsewhere it waits for the server (#485)', async () => {
-		const savedItem = { id: 'saved', userId: 1, workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null };
+		const savedItem = {
+			id: 'saved',
+			userId: 1,
+			workspaceId: 7,
+			device: 'web',
+			ts: '2026-01-01T00:00:00Z',
+			type: 'review',
+			payload: null
+		};
 		const reads: string[] = [];
 		const saved = {
 			get: async (path: string) => {
@@ -413,7 +451,9 @@ describe('loadWorkspaceEvents', () => {
 
 	it.each(['session', 'view', 'lookup'])('a posted %s event keeps the cached log', async (type) => {
 		await eventLog.load(7);
-		await eventLog.post([{ id: 'x', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type, payload: null }]);
+		await eventLog.post([
+			{ id: 'x', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type, payload: null }
+		]);
 		await eventLog.load(7);
 
 		expect(logReads()).toHaveLength(1);
@@ -423,7 +463,9 @@ describe('loadWorkspaceEvents', () => {
 		await eventLog.load(7);
 		vi.mocked(fetch).mockRejectedValueOnce(new TypeError('network'));
 		await expect(
-			eventLog.post([{ id: 'x', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }])
+			eventLog.post([
+				{ id: 'x', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null }
+			])
 		).rejects.toThrow();
 		await eventLog.load(7);
 
@@ -445,7 +487,9 @@ describe('post timeout', () => {
 			studyDay: () => days.day(),
 			whenStudyDaySettled: () => days.settled()
 		});
-		void hanging.post([{ id: 'A', workspaceId: 1, device: 'web', ts: '2026-11-25T08:00:00.000Z', type: 'view', payload: null }]);
+		void hanging.post([
+			{ id: 'A', workspaceId: 1, device: 'web', ts: '2026-11-25T08:00:00.000Z', type: 'view', payload: null }
+		]);
 		expect(signal).toBeInstanceOf(AbortSignal);
 		expect(signal!.aborted).toBe(false);
 		// AbortSignal.timeout runs on the runtime's own clock: assert the limit's size.

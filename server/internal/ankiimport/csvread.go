@@ -37,7 +37,7 @@ var headerNames = []string{"meaning", "meanings", "back", "english", "definition
 func ReadText(r io.Reader) (*Collection, error) {
 	br := bufio.NewReaderSize(r, 64<<10)
 	if b, err := br.Peek(3); err == nil && bytes.Equal(b, []byte("\xef\xbb\xbf")) {
-		br.Discard(3)
+		_, _ = br.Discard(3) // the three bytes Peek just read
 	}
 	h := textHeader{deckCol: -1, tagsCol: -1, guidC: -1, notetypeCol: -1}
 	for {

@@ -45,10 +45,10 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 	// An administrator's token is checked first (an equality lookup, no
 	// hash): bulk creation is then never counted against the client
 	// bucket, however many run in parallel. Everyone else pays one token.
-	internal := func() { writeInternal(w, r) }
+	internal := func(err error) { writeInternal(w, r, err) }
 	caller, cerr := s.authenticate(r)
 	if cerr != nil {
-		internal()
+		internal(cerr)
 		return
 	}
 	// A restricted admin session (forced password change) is no admin here;
@@ -70,12 +70,12 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		internal()
+		internal(err)
 		return
 	}
 	users, err := auth.CountUsers(r.Context(), s.db)
 	if err != nil {
-		internal()
+		internal(err)
 		return
 	}
 	// Who may register decides before any policy or taken check, so an
@@ -107,7 +107,7 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 			return
 		} else if err != nil {
-			internal()
+			internal(err)
 			return
 		}
 		queue = q
@@ -116,7 +116,7 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 			return
 		} else if err != nil {
-			internal()
+			internal(err)
 			return
 		}
 	}
@@ -127,7 +127,7 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 		case errors.Is(err, auth.ErrUsernameTaken):
 			writeError(w, http.StatusConflict, "username_taken", "That username is taken.")
 		default:
-			internal()
+			internal(err)
 		}
 		return
 	}
@@ -182,7 +182,7 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, errHashBusy):
 		writeBusy(w)
 	case err != nil:
-		internal()
+		internal(err)
 	default:
 		if isAdmin {
 			// The legacy administrator path creates users too: it is audited
@@ -221,7 +221,7 @@ func (s *server) applyEmailFormat(w http.ResponseWriter, r *http.Request, policy
 		writeError(w, http.StatusUnprocessableEntity, "invalid_email", "Enter a valid email address.")
 		return false
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	nu.Email, nu.EmailNorm = disp, norm
@@ -237,7 +237,7 @@ func (s *server) applyEmail(w http.ResponseWriter, r *http.Request, policy strin
 	if nu.EmailNorm != nil {
 		taken, err := auth.EmailTaken(r.Context(), s.db, *nu.EmailNorm, exceptID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return false
 		}
 		if taken {
@@ -345,7 +345,7 @@ func (s *authAPI) handleLogin(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		l.pair.Abort(pair)
 		refund()
-		writeError(w, http.StatusInternalServerError, "internal", "Internal error.")
+		writeInternal(w, r, err)
 	default:
 		l.pair.Succeed(pair, s.now())
 		refund()
@@ -371,13 +371,13 @@ func (s *authAPI) hideEmailWhenOff(r *http.Request, u *model.User) {
 func (s *authAPI) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	mail := s.mailConfigured(r.Context())
 	providers, err := s.publicProviders(r.Context())
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	set.Password.Common = s.common
@@ -402,7 +402,7 @@ func (s *authAPI) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 func (s *authAPI) handleLogout(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	if _, err := auth.RevokeSession(r.Context(), s.db, p.User.ID, p.SessionID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -416,28 +416,37 @@ func (s *authAPI) handleMe(w http.ResponseWriter, r *http.Request) {
 	// "", "password_change" or "mfa_enrollment".
 	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	lang, err := auth.InterfaceLanguage(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	avatarURL, err := s.avatarURLOf(r.Context(), p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	hasPassword, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
+		return
+	}
+	emailStep, err := s.emailSecondStep(r.Context(), p.User, st)
+	if err != nil {
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, struct {
 		model.User
 		MFA         auth.MFAState `json:"mfa"`
 		Restriction string        `json:"restriction"`
+		// EmailStep: the account's sign-in asks for an emailed code, so a
+		// sensitive change is confirmed with one too, mailed by POST
+		// /api/account/confirm/code (#424).
+		EmailStep bool `json:"emailStep"`
 		// NeedsCurrentPassword tells the change-password form whether to ask
 		// for the current password up front (everything but the session born
 		// from the temporary-password login).
@@ -450,7 +459,7 @@ func (s *authAPI) handleMe(w http.ResponseWriter, r *http.Request) {
 		// HasPassword is false for an account made through a sign-in
 		// provider until a password is set (#337).
 		HasPassword bool `json:"hasPassword"`
-	}{p.User, st, p.Restriction(), !p.TemporarySession && hasPassword, lang, avatarURL, hasPassword})
+	}{p.User, st, p.Restriction(), emailStep, !p.TemporarySession && hasPassword, lang, avatarURL, hasPassword})
 }
 
 // The access gate. Every handler reaches a session through one of the
@@ -472,11 +481,16 @@ func restrictionError(restriction string) (code, message string) {
 	return "mfa_enrollment_required", "You must set up two-factor authentication before you continue."
 }
 
-func writeInternal(w http.ResponseWriter, r *http.Request) {
+// writeInternal answers 500 internal and logs err once with the request's
+// method and route pattern. The pattern, never the path: some paths carry a
+// ticket or a name. err stays in the log; the body is the fixed sentence. A
+// request whose client is gone gets writeClientGone and no log line.
+func writeInternal(w http.ResponseWriter, r *http.Request, err error) {
 	if r.Context().Err() != nil {
 		writeClientGone(w)
 		return
 	}
+	log.Printf("api: internal error on %s %q: %v", r.Method, r.Pattern, err)
 	writeError(w, http.StatusInternalServerError, "internal", "Internal error.")
 }
 
@@ -511,7 +525,7 @@ func (s *server) resolvePrincipal(r *http.Request) (*auth.Principal, error) {
 func (s *server) requirePrincipal(w http.ResponseWriter, r *http.Request, allow ...string) *auth.Principal {
 	p, err := s.resolvePrincipal(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil
 	}
 	if p == nil {
@@ -554,7 +568,7 @@ func (s *server) requireAdmin(w http.ResponseWriter, r *http.Request) *model.Use
 func (s *server) requireAdminPrincipal(w http.ResponseWriter, r *http.Request) *auth.Principal {
 	p, err := s.resolvePrincipal(r)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil
 	}
 	// No admin route takes an access token, even if its row were marked.

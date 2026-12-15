@@ -3,7 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getEntry } from '#lib/api/entries.ts';
 import type { Entry } from '#lib/api/types.ts';
-import { fillMissingWritten, fillMissingWrittenProgressively, missingWrittenEntryIds, withWritten } from './entriesCache';
+import {
+	fillMissingWritten,
+	fillMissingWrittenProgressively,
+	missingWrittenEntryIds,
+	withWritten
+} from './entriesCache';
 import type { StudyCard } from './types';
 import * as build from '#lib/testing/study.ts';
 
@@ -32,12 +37,7 @@ function card(id: string, entryId: number, written?: string): StudyCard {
 
 describe('missingWrittenEntryIds', () => {
 	it('lists unique entry ids of cards without a snapshot', () => {
-		const cards = [
-			card('c1', 10, '猫'),
-			card('c2', 11),
-			card('c3', 11),
-			card('c4', 12, '')
-		];
+		const cards = [card('c1', 10, '猫'), card('c2', 11), card('c3', 11), card('c4', 12, '')];
 
 		expect(missingWrittenEntryIds(cards)).toEqual([11]);
 	});
@@ -106,18 +106,13 @@ describe('fillMissingWrittenProgressively', () => {
 	it('counts cards that could not be resolved', async () => {
 		getEntryMock.mockRejectedValue(new Error('offline'));
 
-		const result = await fillMissingWrittenProgressively(cache, 
-			[card('first', 10), card('second', 11)],
-			() => {}
-		);
+		const result = await fillMissingWrittenProgressively(cache, [card('first', 10), card('second', 11)], () => {});
 
 		expect(result.unresolvedCards).toBe(2);
 	});
 
 	it('does not cache a failed lookup and retries it next load', async () => {
-		getEntryMock
-			.mockRejectedValueOnce(new Error('offline'))
-			.mockResolvedValueOnce(entry('猫'));
+		getEntryMock.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(entry('猫'));
 
 		const first = await fillMissingWritten(cache, [card('legacy', 10)]);
 		const second = await fillMissingWritten(cache, [card('legacy', 10)]);
@@ -177,9 +172,8 @@ describe('backfill coalescing', () => {
 			(id) => new Promise<Entry>((resolve) => setTimeout(() => resolve(entry(`字${id}`)), 10 * id))
 		);
 		const snapshots: number[] = [];
-		const run = fillMissingWrittenProgressively(cache, 
-			legacyDeck(4),
-			(next) => snapshots.push(next.filter((c) => c.written !== undefined).length)
+		const run = fillMissingWrittenProgressively(cache, legacyDeck(4), (next) =>
+			snapshots.push(next.filter((c) => c.written !== undefined).length)
 		);
 		await vi.advanceTimersByTimeAsync(11);
 		expect(snapshots).toEqual([1]);
@@ -192,10 +186,7 @@ describe('backfill coalescing', () => {
 		vi.useFakeTimers();
 		getEntryMock.mockResolvedValue(entry('猫'));
 		let publishes = 0;
-		await fillMissingWrittenProgressively(cache, 
-			[card('a', 1), card('b', 2)],
-			() => (publishes += 1)
-		);
+		await fillMissingWrittenProgressively(cache, [card('a', 1), card('b', 2)], () => (publishes += 1));
 		const before = publishes;
 		await vi.advanceTimersByTimeAsync(1000);
 		expect(publishes).toBe(before);

@@ -32,7 +32,17 @@ const base: FeedItem = {
 	reactions: 2,
 	reacted: false
 };
-const mineUnit: FeedItem = { ...base, id: 'm:3:course-unit:c:u1', userId: 1, username: 'me', kind: 'unit', streak: null, course: { en: 'Path' }, part: { en: 'Greetings' }, reactions: 0 };
+const mineUnit: FeedItem = {
+	...base,
+	id: 'm:3:course-unit:c:u1',
+	userId: 1,
+	username: 'me',
+	kind: 'unit',
+	streak: null,
+	course: { en: 'Path' },
+	part: { en: 'Greetings' },
+	reactions: 0
+};
 const mineStreak: FeedItem = { ...base, id: 'm:3:streak:7', userId: 1, username: 'me', streak: 7, reactions: 0 };
 
 beforeEach(() => {
@@ -84,12 +94,19 @@ describe('GroupFeed (#335; #364 GroupFeed board)', () => {
 		await fireEvent.click(await screen.findByRole('switch', { name: 'Share my milestones with this group' }));
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Streaks of 7 days and more' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Save sharing' }));
-		await waitFor(() => expect(api.saveFeedSharing).toHaveBeenCalledWith({ kinds: { ...off, streak: true }, groups: [8, 3] }));
+		await waitFor(() =>
+			expect(api.saveFeedSharing).toHaveBeenCalledWith({ kinds: { ...off, streak: true }, groups: [8, 3] })
+		);
 		expect(await screen.findByText('Saved.')).toBeTruthy();
 	});
 
 	it('latest: the newest three with a way to all of them, nothing while there is none', async () => {
-		vi.mocked(api.groupFeed).mockResolvedValue([base, { ...base, id: 'b' }, { ...base, id: 'c' }, { ...base, id: 'd' }]);
+		vi.mocked(api.groupFeed).mockResolvedValue([
+			base,
+			{ ...base, id: 'b' },
+			{ ...base, id: 'c' },
+			{ ...base, id: 'd' }
+		]);
 		render(GroupFeed, { props: { groupId: 3, latest: true }, context: ctx.context });
 		expect(await screen.findByRole('heading', { name: 'Latest' })).toBeTruthy();
 		expect(screen.getAllByText('tom reached a 30-day streak')).toHaveLength(3);

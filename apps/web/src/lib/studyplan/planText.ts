@@ -47,7 +47,10 @@ export function projectedText(pace: Pick<PlanPace, 'status' | 'projected'>, loca
 
 /** wordsPerDayText: "12 new words a day" (characters for a character list). */
 export function wordsPerDayText(n: number, characters: boolean): string {
-	return t(characters ? 'study.plan.amount.charactersPerDay' : 'study.plan.amount.wordsPerDay', { count: n, n: formatNumber(n) });
+	return t(characters ? 'study.plan.amount.charactersPerDay' : 'study.plan.amount.wordsPerDay', {
+		count: n,
+		n: formatNumber(n)
+	});
 }
 
 export function grammarPerWeekText(n: number): string {
@@ -64,7 +67,11 @@ export function reviewsPerDayText(n: number): string {
 
 /** leftText: "640 of 1,200 words still to start". */
 export function leftText(remaining: number, total: number, characters: boolean): string {
-	return t(characters ? 'study.plan.left.characters' : 'study.plan.left.words', { count: total, left: formatNumber(remaining), total: formatNumber(total) });
+	return t(characters ? 'study.plan.left.characters' : 'study.plan.left.words', {
+		count: total,
+		left: formatNumber(remaining),
+		total: formatNumber(total)
+	});
 }
 
 /** recentText: "Your pace over the last two weeks: 8.5 new words a study day", or that there is none yet. */
@@ -81,5 +88,9 @@ export function daysLeftText(daysLeft: number): string {
 /** weekText: "This week: 15 of 40 new words", null once the date has passed. */
 export function weekText(week: PlanPace['week'], characters: boolean): string | null {
 	if (week.planned === null) return null;
-	return t(characters ? 'study.plan.week.characters' : 'study.plan.week.words', { done: formatNumber(week.done), count: week.planned, planned: formatNumber(week.planned) });
+	return t(characters ? 'study.plan.week.characters' : 'study.plan.week.words', {
+		done: formatNumber(week.done),
+		count: week.planned,
+		planned: formatNumber(week.planned)
+	});
 }

@@ -18,7 +18,9 @@
 		lang
 	}: { glyph: string; stage: Stage; href: string; reading?: string; readingLang?: string; lang?: string } = $props();
 
-	const name = $derived(t('common.stage.mark', { glyph: reading ? `${glyph}, ${reading}` : glyph, stage: stageLabel(stage) }));
+	const name = $derived(
+		t('common.stage.mark', { glyph: reading ? `${glyph}, ${reading}` : glyph, stage: stageLabel(stage) })
+	);
 	const bar = $derived(stage === 'none' ? null : stage === 'new' ? 'learning' : stage);
 </script>
 

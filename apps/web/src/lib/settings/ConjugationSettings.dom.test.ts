@@ -38,9 +38,17 @@ describe('Settings > Study > Conjugation (#178)', () => {
 		open({ conjugation: { families: { passive: true } } });
 		expect(box('Passive').checked).toBe(true);
 		await fireEvent.click(box('Causative (make, let)'));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { conjugation: { families: { causative: true } } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, {
+				conjugation: { families: { causative: true } }
+			})
+		);
 		await fireEvent.click(box('て-form'));
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { conjugation: { families: { 'te-form': false } } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, {
+				conjugation: { families: { 'te-form': false } }
+			})
+		);
 	});
 
 	it('a failed save says so', async () => {

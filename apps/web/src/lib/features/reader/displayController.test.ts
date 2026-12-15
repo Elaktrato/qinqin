@@ -34,7 +34,9 @@ describe('createDisplayController', () => {
 		c.change({ rubyScale: 0.75 });
 		await vi.advanceTimersByTimeAsync(SAVE_DELAY_MS);
 		expect(save).toHaveBeenCalledTimes(1);
-		expect(save).toHaveBeenCalledWith({ reader: { font: 'serif', keep: 1, version: 1, smartThreshold: 55, rubyScale: 0.75 } });
+		expect(save).toHaveBeenCalledWith({
+			reader: { font: 'serif', keep: 1, version: 1, smartThreshold: 55, rubyScale: 0.75 }
+		});
 	});
 
 	it('a failed save keeps the local state and reports', async () => {
@@ -59,7 +61,12 @@ describe('createDisplayController', () => {
 
 	it('adopts changed workspace settings only while nothing is pending', () => {
 		let settings: Record<string, unknown> | null = null;
-		const c = createDisplayController({ settings: () => settings, localFurigana: () => null, save: vi.fn(async () => {}), onError: vi.fn() });
+		const c = createDisplayController({
+			settings: () => settings,
+			localFurigana: () => null,
+			save: vi.fn(async () => {}),
+			onError: vi.fn()
+		});
 		settings = { reader: { readings: 'always' } };
 		c.adopt();
 		expect(c.display.readings).toBe('always');

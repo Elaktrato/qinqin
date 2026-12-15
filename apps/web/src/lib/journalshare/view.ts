@@ -25,11 +25,16 @@ export function codePointSpan(text: string, quote: string, from = 0): { start: n
  * earlier correction wins), `apart` lists the rest (overlapping, or whose quote is no longer in the text), never
  * dropped.
  */
-export function placeCorrections(text: string, corrections: ShareComment[]): { placed: Placed[]; apart: ShareComment[] } {
+export function placeCorrections(
+	text: string,
+	corrections: ShareComment[]
+): { placed: Placed[]; apart: ShareComment[] } {
 	const anns = corrections.flatMap((c) => (c.annotation ? [c.annotation] : []));
 	const anchored = anchorAnnotations(text, anns);
 	const placed: Placed[] = [];
-	for (const p of [...anchored.placed].sort((x, y) => Number(x.annotation.id.slice(1)) - Number(y.annotation.id.slice(1)))) {
+	for (const p of [...anchored.placed].sort(
+		(x, y) => Number(x.annotation.id.slice(1)) - Number(y.annotation.id.slice(1))
+	)) {
 		if (placed.some((q) => p.start < q.end && q.start < p.end)) continue;
 		placed.push(p);
 	}

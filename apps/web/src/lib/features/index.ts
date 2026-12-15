@@ -6,26 +6,10 @@
 // nav link, the widgets and the page; the server keeps accepting and
 // counting the feature's data and events.
 
-import type { Component } from 'svelte';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import type { SourceCredit } from '#lib/sources/credits.ts';
 import type { WidgetDef } from '#lib/widgets/types.ts';
-import FlashcardsPage from '#lib/features/flashcards/FlashcardsPage.svelte';
-import { flashcardsDef } from '#lib/features/flashcards/manifest.ts';
-import ReaderPage from '#lib/features/reader/ReaderPage.svelte';
-import { readerDef } from '#lib/features/reader/manifest.ts';
-import JournalPage from '#lib/features/journal/JournalPage.svelte';
-import { journalDef } from '#lib/features/journal/manifest.ts';
-import GrammarPage from '#lib/features/grammar/GrammarPage.svelte';
-import { grammarDef } from '#lib/features/grammar/manifest.ts';
-import ScriptsPage from '#lib/features/scripts/ScriptsPage.svelte';
-import { scriptsDef } from '#lib/features/scripts/manifest.ts';
-import PracticePage from '#lib/features/practice/PracticePage.svelte';
-import { practiceDef } from '#lib/features/practice/manifest.ts';
-import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
-import CoursesPage from '#lib/features/courses/CoursesPage.svelte';
-import { coursesDef } from '#lib/features/courses/manifest.ts';
-import { statsDef } from '#lib/stats/manifest.ts';
+import { availableDrillIds, deviceStorage } from '#lib/features/practice/applies.ts';
 import { writingSystemsOf } from '#lib/languages/profiles.ts';
 import type { FeatureSwitch, FeatureSwitchesValue } from './switches.svelte';
 
@@ -38,7 +22,7 @@ export const PRACTICE_ID = 'practice';
 export const COURSES_ID = 'courses';
 export const STATS_ID = 'stats';
 
-/** What the web build ships for a feature besides its page: widgets and third-party credits. */
+/** What the web build ships for a feature besides its page: widgets and third-party credits (by feature: ./defs.ts). */
 export interface FeatureDef {
 	/** Stats and home widgets; they exist only while the feature is on (lib/widgets/registry.ts). */
 	widgets?: WidgetDef[];
@@ -53,23 +37,16 @@ export interface CoreFeature {
 	/** The URL segment. */
 	slug: string;
 	href: string;
-	/** Widgets and credits. */
-	def: FeatureDef;
 	/** Shown only where this accepts the workspace's language (the language profile decides); absent: every language. */
 	appliesTo?: (language: string) => boolean;
-	/**
-	 * The page, which routes `rest` itself (FeaturePage). Absent: the feature's pages are routes of their own whose
-	 * layout guards them with FeatureGate (Stats: /stats and its views; /stats/goals stays open with Stats off, #363).
-	 */
-	component?: Component<{ rest: string }>;
 }
 
-function feature(
-	id: string,
-	title: MessageKey,
-	def: FeatureDef,
-	component?: Component<{ rest: string }>
-): CoreFeature {
+// The registry holds what the navigation needs only: the frame reads it on every page, so whatever it imports loads
+// with the first page. A feature's page is imported by its route (`routes/<slug>/[...rest]`, shown through
+// FeaturePage) and its widgets and credits by ./defs.ts, so each loads with the screens that show it. Stats has no
+// such page: its views are routes of their own whose layout guards them with FeatureGate (/stats/goals stays open
+// with Stats off, #363).
+function feature(id: string, title: MessageKey): CoreFeature {
 	return {
 		id,
 		get title() {
@@ -77,8 +54,6 @@ function feature(
 		},
 		slug: id,
 		href: `/${id}`,
-		def,
-		component,
 		appliesTo: APPLIES_TO[id]
 	};
 }
@@ -87,19 +62,19 @@ function feature(
 const APPLIES_TO: Readonly<Record<string, (language: string) => boolean>> = {
 	[SCRIPTS_ID]: (language) => writingSystemsOf(language).length > 0,
 	// Practice is in the navigation only while a drill applies to the language; /practice itself always answers.
-	[PRACTICE_ID]: (language) => availableDrills(language, deviceStorage()).length > 0
+	[PRACTICE_ID]: (language) => availableDrillIds(language, deviceStorage()).length > 0
 };
 
 /** The core features in the navigation order (docs/contracts/features/switches.json). */
 export const coreFeatures: readonly CoreFeature[] = [
-	feature(FLASHCARDS_ID, 'features.flashcards.title', flashcardsDef, FlashcardsPage),
-	feature(READER_ID, 'features.reader.title', readerDef, ReaderPage),
-	feature(JOURNAL_ID, 'features.journal.title', journalDef, JournalPage),
-	feature(GRAMMAR_ID, 'features.grammar.title', grammarDef, GrammarPage),
-	feature(SCRIPTS_ID, 'features.scripts.title', scriptsDef, ScriptsPage),
-	feature(PRACTICE_ID, 'features.practice.title', practiceDef, PracticePage),
-	feature(COURSES_ID, 'features.courses.title', coursesDef, CoursesPage),
-	feature(STATS_ID, 'features.stats.title', statsDef)
+	feature(FLASHCARDS_ID, 'features.flashcards.title'),
+	feature(READER_ID, 'features.reader.title'),
+	feature(JOURNAL_ID, 'features.journal.title'),
+	feature(GRAMMAR_ID, 'features.grammar.title'),
+	feature(SCRIPTS_ID, 'features.scripts.title'),
+	feature(PRACTICE_ID, 'features.practice.title'),
+	feature(COURSES_ID, 'features.courses.title'),
+	feature(STATS_ID, 'features.stats.title')
 ];
 
 /**
@@ -140,7 +115,10 @@ export function widgetFeatures(widget: Pick<WidgetDef, 'owner' | 'requires'>): s
  * widgetOffFeature: the first feature a widget needs that the server does not list as on (switched off, or no
  * row yet), or null when all are on.
  */
-export function widgetOffFeature(widget: Pick<WidgetDef, 'owner' | 'requires'>, states: readonly FeatureSwitch[]): string | null {
+export function widgetOffFeature(
+	widget: Pick<WidgetDef, 'owner' | 'requires'>,
+	states: readonly FeatureSwitch[]
+): string | null {
 	return widgetFeatures(widget).find((id) => stateOf(id, states)?.enabled !== true) ?? null;
 }
 
@@ -150,15 +128,6 @@ export function widgetOffFeature(widget: Pick<WidgetDef, 'owner' | 'requires'>, 
  */
 export function featureKnownOff(id: string, value: FeatureSwitchesValue): boolean {
 	return value.status === 'ready' && !featureEnabled(id, value.list);
-}
-
-/**
- * featureWidgets: the widgets of the features the server lists as on (and
- * every feature a widget requires). A feature without a row (no switches
- * loaded yet) shows none, so a switched-off feature's widget never flashes in.
- */
-export function featureWidgets(states: readonly FeatureSwitch[]): WidgetDef[] {
-	return coreFeatures.flatMap((f) => f.def.widgets ?? []).filter((widget) => widgetOffFeature(widget, states) === null);
 }
 
 /** featureById: the core feature of an id. */

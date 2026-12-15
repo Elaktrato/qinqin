@@ -9,16 +9,45 @@ import { loadSetsFile } from './data';
 import { parseSetsFile } from './sets';
 
 const card = (id: string, written: string | undefined, entryKind?: 'character'): StudyCard =>
-	({ id, kind: 'vocab', entryId: 1, written, entryKind, deckIds: [], createdAt: '2026-11-01T00:00:00Z' }) as StudyCard;
+	({
+		id,
+		kind: 'vocab',
+		entryId: 1,
+		written,
+		entryKind,
+		deckIds: [],
+		createdAt: '2026-11-01T00:00:00Z'
+	}) as StudyCard;
 const review = (cardId: string, ts: string): ReviewEvent =>
-	({ id: `r-${cardId}-${ts}`, workspaceId: 1, device: 'web', ts, type: 'review', payload: { cardId, grade: 3 } }) as unknown as ReviewEvent;
+	({
+		id: `r-${cardId}-${ts}`,
+		workspaceId: 1,
+		device: 'web',
+		ts,
+		type: 'review',
+		payload: { cardId, grade: 3 }
+	}) as unknown as ReviewEvent;
 const zh = parseSetsFile(setsFixture.fileOf.zh)!;
 const ja = parseSetsFile(setsFixture.fileOf.ja)!;
 
 describe('studiedWritten', () => {
 	it('lists the written forms of reviewed cards in the order of their first review, once', () => {
-		const cards = [card('a', '周末'), card('b', '未来'), card('c', '鸟', 'character'), card('d', '乌龟'), card('e', undefined), card('f', '未来')];
-		const reviews = [review('b', '2026-11-03T00:00:00Z'), review('a', '2026-11-02T00:00:00Z'), review('c', '2026-11-04T00:00:00Z'), review('a', '2026-11-01T00:00:00Z'), review('e', '2026-11-01T00:00:00Z'), review('f', '2026-11-05T00:00:00Z')];
+		const cards = [
+			card('a', '周末'),
+			card('b', '未来'),
+			card('c', '鸟', 'character'),
+			card('d', '乌龟'),
+			card('e', undefined),
+			card('f', '未来')
+		];
+		const reviews = [
+			review('b', '2026-11-03T00:00:00Z'),
+			review('a', '2026-11-02T00:00:00Z'),
+			review('c', '2026-11-04T00:00:00Z'),
+			review('a', '2026-11-01T00:00:00Z'),
+			review('e', '2026-11-01T00:00:00Z'),
+			review('f', '2026-11-05T00:00:00Z')
+		];
 		// 乌龟 has no review; e has no snapshot; f is 未来 again.
 		expect(studiedWritten({ cards, reviews })).toEqual(['周末', '未来', '鸟']);
 	});
@@ -30,9 +59,30 @@ describe('lookAlikeItems', () => {
 			cards: [card('a', '未来'), card('b', '小鸟')],
 			reviews: [review('a', '2026-11-01T00:00:00Z'), review('b', '2026-11-02T00:00:00Z')],
 			drillAnswers: drillAnswersOf(1, [
-				{ id: '01KB00000000000000000D0001', workspaceId: 1, device: 'web', ts: '2026-11-03T00:00:00Z', type: 'drill.look-alikes', payload: { item: '未末', mode: 'recognise', grade: 3 } },
-				{ id: '01KB00000000000000000D0002', workspaceId: 1, device: 'web', ts: '2026-11-04T00:00:00Z', type: 'drill.look-alikes', payload: { item: '未末', mode: 'choose', grade: 1 } },
-				{ id: '01KB00000000000000000D0003', workspaceId: 1, device: 'web', ts: '2026-11-04T00:00:00Z', type: 'drill.tone-pairs', payload: { item: '鸟乌', mode: 'x', grade: 1 } }
+				{
+					id: '01KB00000000000000000D0001',
+					workspaceId: 1,
+					device: 'web',
+					ts: '2026-11-03T00:00:00Z',
+					type: 'drill.look-alikes',
+					payload: { item: '未末', mode: 'recognise', grade: 3 }
+				},
+				{
+					id: '01KB00000000000000000D0002',
+					workspaceId: 1,
+					device: 'web',
+					ts: '2026-11-04T00:00:00Z',
+					type: 'drill.look-alikes',
+					payload: { item: '未末', mode: 'choose', grade: 1 }
+				},
+				{
+					id: '01KB00000000000000000D0003',
+					workspaceId: 1,
+					device: 'web',
+					ts: '2026-11-04T00:00:00Z',
+					type: 'drill.tone-pairs',
+					payload: { item: '鸟乌', mode: 'x', grade: 1 }
+				}
 			])
 		};
 		const items = lookAlikeItems(zh, 'zh', history);

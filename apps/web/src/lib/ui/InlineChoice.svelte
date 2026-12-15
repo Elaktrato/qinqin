@@ -17,8 +17,14 @@
 		hideLabel = false,
 		sub,
 		onchange
-	}: { label: string; value?: string; options: Option[]; hideLabel?: boolean; sub?: string; onchange?: (value: string) => void } =
-		$props();
+	}: {
+		label: string;
+		value?: string;
+		options: Option[];
+		hideLabel?: boolean;
+		sub?: string;
+		onchange?: (value: string) => void;
+	} = $props();
 
 	const uid = $props.id();
 	let buttons = $state<(HTMLButtonElement | null)[]>([]);
@@ -47,7 +53,9 @@
 <div class="inline-choice" class:bare={hideLabel}>
 	{#if !hideLabel}
 		{#if sub}
-			<span class="head"><span class="label" id="{uid}-l">{label}</span><span class="sub" id="{uid}-s">{sub}</span></span>
+			<span class="head">
+				<span class="label" id="{uid}-l">{label}</span><span class="sub" id="{uid}-s">{sub}</span>
+			</span>
 		{:else}
 			<span class="label" id="{uid}-l">{label}</span>
 		{/if}
@@ -69,8 +77,10 @@
 				aria-checked={option.value === value ? 'true' : 'false'}
 				tabindex={option.value === focusValue ? 0 : -1}
 				bind:this={buttons[i]}
-				onclick={() => pick(option.value)}>{option.label}</button
+				onclick={() => pick(option.value)}
 			>
+				{option.label}
+			</button>
 		{/each}
 	</div>
 </div>

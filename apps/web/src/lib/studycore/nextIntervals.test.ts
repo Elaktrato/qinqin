@@ -35,7 +35,7 @@ function review(cardId: string, grade: ReviewGrade, ts: string, n: number): Revi
 const GRADES: ReviewGrade[] = [1, 2, 3, 4];
 
 describe('nextIntervals (#101)', () => {
-	describe('decodes next-intervals.json: every case\'s four ms values', () => {
+	describe("decodes next-intervals.json: every case's four ms values", () => {
 		for (const c of fixture.cases) {
 			it(c.name, () => {
 				const w = c.w === 'default' ? DEFAULT_W : c.w;
@@ -49,7 +49,13 @@ describe('nextIntervals (#101)', () => {
 
 	it('null previews an empty card', () => {
 		const now = new Date('2026-01-05T09:00:00Z');
-		const got = nextIntervals(null, [review('other', 3, '2026-01-04T09:00:00Z', 1)], now, DEFAULT_W, IDENTITY_CLOCK);
+		const got = nextIntervals(
+			null,
+			[review('other', 3, '2026-01-04T09:00:00Z', 1)],
+			now,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect(got).toEqual(nextIntervals('never-reviewed', [], now, DEFAULT_W, IDENTITY_CLOCK));
 		expect(got[1]).toBe(60_000);
 	});
@@ -58,7 +64,13 @@ describe('nextIntervals (#101)', () => {
 		const w = [...DEFAULT_W];
 		w[0] = 0.3456;
 		vi.mocked(fsrs).mockClear();
-		nextIntervals('c1', [review('c1', 3, '2026-01-05T09:00:00Z', 1)], new Date('2026-01-05T09:10:00Z'), w, IDENTITY_CLOCK);
+		nextIntervals(
+			'c1',
+			[review('c1', 3, '2026-01-05T09:00:00Z', 1)],
+			new Date('2026-01-05T09:10:00Z'),
+			w,
+			IDENTITY_CLOCK
+		);
 		scheduleFor('c1', [review('c1', 3, '2026-01-05T09:00:00Z', 1)], new Date(0), w, IDENTITY_CLOCK);
 		expect(vi.mocked(fsrs).mock.calls).toEqual([[{ w }]]);
 	});

@@ -25,7 +25,8 @@ function walk(dir) {
 	for (const e of readdirSync(dir, { withFileTypes: true })) {
 		const p = join(dir, e.name);
 		if (e.isDirectory()) out.push(...walk(p));
-		else if (/\.(svelte|ts)$/.test(e.name) && !/\.test\.(ts|svelte)$/.test(e.name) && !e.name.endsWith('.d.ts')) out.push(p);
+		else if (/\.(svelte|ts)$/.test(e.name) && !/\.test\.(ts|svelte)$/.test(e.name) && !e.name.endsWith('.d.ts'))
+			out.push(p);
 	}
 	return out;
 }
@@ -38,7 +39,10 @@ for (const file of walk(src).sort()) {
 	const rel = relative(src, file);
 	const parts = rel.split('/');
 	const depth = parts[0] === 'lib' && (parts[1] === 'features' || parts[1] === 'plugins') ? 3 : 2;
-	const dir = parts.slice(0, depth).join('/').replace(/\.(svelte|ts)$/, '');
+	const dir = parts
+		.slice(0, depth)
+		.join('/')
+		.replace(/\.(svelte|ts)$/, '');
 	const text = readFileSync(file, 'utf8');
 	const svelte = file.endsWith('.svelte');
 	const markup = svelte ? markupFindings(text).length : 0;
@@ -58,7 +62,8 @@ for (const file of walk(src).sort()) {
 }
 
 if (process.argv.includes('--files')) {
-	for (const f of perFile) console.log(`${f.rel}\tmarkup ${f.markup}\ttsText ${f.tsText}\tplural ${f.plural}\tintl ${f.intl}`);
+	for (const f of perFile)
+		console.log(`${f.rel}\tmarkup ${f.markup}\ttsText ${f.tsText}\tplural ${f.plural}\tintl ${f.intl}`);
 } else {
 	const cols = ['files', 'markup', 'tsText', 'plural', 'intl', 'noLang'];
 	const total = Object.fromEntries(cols.map((c) => [c, 0]));

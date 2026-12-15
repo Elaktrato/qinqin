@@ -43,9 +43,13 @@ describe('Settings > Study > Dictation (#229)', () => {
 	it('saves one member at a time by merge patch', async () => {
 		open();
 		await fireEvent.click(slow());
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { dictation: { slow: true } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { dictation: { slow: true } })
+		);
 		await fireEvent.change(replays(), { target: { value: '5' } });
-		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { dictation: { freeReplays: 5 } }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { dictation: { freeReplays: 5 } })
+		);
 	});
 
 	it('a failed save says so', async () => {

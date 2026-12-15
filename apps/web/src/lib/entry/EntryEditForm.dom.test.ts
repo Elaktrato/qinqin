@@ -53,12 +53,16 @@ describe('EntryEditForm baseline and overlay', () => {
 	it('sends an untouched overlay field again when another field is edited', async () => {
 		// The caller's overlay changed the written form; the shared one is 發.
 		vi.mocked(getSharedEntry).mockResolvedValue(entry({ written: '發' }));
-		vi.mocked(updateEntry).mockResolvedValue(entry({ written: '发', readings: [{ type: 'pinyin', value: 'fa1', plain: 'fa', ord: 0 }] }));
+		vi.mocked(updateEntry).mockResolvedValue(
+			entry({ written: '发', readings: [{ type: 'pinyin', value: 'fa1', plain: 'fa', ord: 0 }] })
+		);
 		const onSaved = vi.fn();
 		render(EntryEditForm, { props: { entry: entry(), onSaved, onCancel: vi.fn() }, context: ctx.context });
 		const reading = screen.getByLabelText('Reading 1 value');
 		await fireEvent.input(reading, { target: { value: 'fa1' } });
-		await waitFor(() => expect((screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(false));
+		await waitFor(() =>
+			expect((screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(false)
+		);
 		await fireEvent.submit(screen.getByRole('form', { name: 'Edit entry' }));
 		await waitFor(() => expect(updateEntry).toHaveBeenCalled());
 		const [, id, patch] = vi.mocked(updateEntry).mock.calls[0];
@@ -95,7 +99,13 @@ describe('EntryEditForm baseline and overlay', () => {
 		vi.mocked(updateEntry).mockResolvedValue(
 			entry({ readings: [{ type: 'pinyin', value: 'fa1', plain: 'fa', ord: 0 }] })
 		);
-		ctx.session.caches.courses.glosses.set(3, { stamp: '[]', byEntry: new Map([[7, 'to send out'], [8, 'other']]) });
+		ctx.session.caches.courses.glosses.set(3, {
+			stamp: '[]',
+			byEntry: new Map([
+				[7, 'to send out'],
+				[8, 'other']
+			])
+		});
 		await fireEvent.submit(screen.getByRole('form', { name: 'Edit entry' }));
 		await screen.findByText('Saved.');
 		expect(saveButton().disabled).toBe(true);
@@ -145,10 +155,7 @@ describe('EntryEditForm baseline and overlay', () => {
 	});
 
 	it('blocks a blank written form when only readings are overlaid', async () => {
-		await ready(
-			entry(),
-			entry({ readings: [{ type: 'pinyin', value: 'fa1', plain: 'fa', ord: 0 }] })
-		);
+		await ready(entry(), entry({ readings: [{ type: 'pinyin', value: 'fa1', plain: 'fa', ord: 0 }] }));
 		await fireEvent.input(screen.getByLabelText('Written form'), { target: { value: ' ' } });
 		expect(saveButton().disabled).toBe(true);
 	});

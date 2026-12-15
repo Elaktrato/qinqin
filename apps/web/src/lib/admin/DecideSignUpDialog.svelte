@@ -24,7 +24,12 @@
 
 	let message = $state('');
 	// svelte-ignore state_referenced_locally (the pre-selection is read once, when the dialog opens)
-	let picked = $state<number[]>(preselectedGroups(request, groups.map((g) => g.id)));
+	let picked = $state<number[]>(
+		preselectedGroups(
+			request,
+			groups.map((g) => g.id)
+		)
+	);
 	let busy = $state(false);
 	let error = $state('');
 	let closed = false;
@@ -32,7 +37,9 @@
 	const noMail = $derived(noMailReason(request, mailConfigured));
 	const approving = $derived(kind === 'approve');
 	const title = $derived(
-		approving ? t('admin.signups.approveTitle', { username: request.username }) : t('admin.signups.denyTitle', { username: request.username })
+		approving
+			? t('admin.signups.approveTitle', { username: request.username })
+			: t('admin.signups.denyTitle', { username: request.username })
 	);
 
 	function finish(decided: { notified: boolean } | null): void {
@@ -52,10 +59,9 @@
 		error = '';
 		try {
 			const text = noMail ? '' : message.trim();
-			const out =
-				approving
-					? await approveRegistration(request.id, { groupIds: picked, message: text })
-					: await denyRegistration(request.id, text);
+			const out = approving
+				? await approveRegistration(request.id, { groupIds: picked, message: text })
+				: await denyRegistration(request.id, text);
 			finish({ notified: out.notified });
 		} catch (err) {
 			error = errorText(err, approving ? t('admin.signups.error.approve') : t('admin.signups.error.deny'));
@@ -93,7 +99,9 @@
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		{#if approving}
 			<Button type="submit" variant="primary" wide {busy}>{t('admin.signups.approve')}</Button>
-			<Button variant="plain" tone="muted" wide disabled={busy} onclick={() => finish(null)}>{t('common.action.cancel')}</Button>
+			<Button variant="plain" tone="muted" wide disabled={busy} onclick={() => finish(null)}>
+				{t('common.action.cancel')}
+			</Button>
 		{:else}
 			<ActionPair
 				quiet={{ label: t('common.action.cancel'), onclick: () => finish(null), disabled: busy }}

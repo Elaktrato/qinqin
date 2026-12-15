@@ -24,7 +24,12 @@ export function journalPayload(entryId: string): { entryId: string } {
 }
 
 /** `script`: one answer of the writing-system trainer (#204): the system, the item or word, the mode, right or wrong. */
-export function scriptPayload(system: string, item: string, mode: string, ok: boolean): { system: string; item: string; mode: string; ok: boolean } {
+export function scriptPayload(
+	system: string,
+	item: string,
+	mode: string,
+	ok: boolean
+): { system: string; item: string; mode: string; ok: boolean } {
 	return { system, item, mode, ok };
 }
 
@@ -45,7 +50,15 @@ export function grammarPayload<M extends 'lesson' | 'review' = 'lesson'>(
 /** The members of a `course` event, by kind (docs/contracts/courses/README.md "Progress events"). */
 export type CoursePayload =
 	| { kind: 'lesson-started'; course: string; unit: string; lesson: string }
-	| { kind: 'lesson-finished'; course: string; unit: string; lesson: string; score: number; total: number; words: readonly string[] }
+	| {
+			kind: 'lesson-finished';
+			course: string;
+			unit: string;
+			lesson: string;
+			score: number;
+			total: number;
+			words: readonly string[];
+	  }
 	| { kind: 'unit-test'; course: string; unit: string; score: number; total: number; passed: boolean; early: boolean }
 	| { kind: 'section-exam'; course: string; section: string; score: number; total: number; passed: boolean }
 	| { kind: 'placement'; course: string; section: string };
@@ -60,11 +73,34 @@ export function coursePayload(p: CoursePayload): CoursePayload {
 		case 'lesson-started':
 			return { kind: p.kind, course: p.course, unit: p.unit, lesson: p.lesson };
 		case 'lesson-finished':
-			return { kind: p.kind, course: p.course, unit: p.unit, lesson: p.lesson, score: p.score, total: p.total, words: [...p.words] };
+			return {
+				kind: p.kind,
+				course: p.course,
+				unit: p.unit,
+				lesson: p.lesson,
+				score: p.score,
+				total: p.total,
+				words: [...p.words]
+			};
 		case 'unit-test':
-			return { kind: p.kind, course: p.course, unit: p.unit, score: p.score, total: p.total, passed: p.passed, early: p.early };
+			return {
+				kind: p.kind,
+				course: p.course,
+				unit: p.unit,
+				score: p.score,
+				total: p.total,
+				passed: p.passed,
+				early: p.early
+			};
 		case 'section-exam':
-			return { kind: p.kind, course: p.course, section: p.section, score: p.score, total: p.total, passed: p.passed };
+			return {
+				kind: p.kind,
+				course: p.course,
+				section: p.section,
+				score: p.score,
+				total: p.total,
+				passed: p.passed
+			};
 		case 'placement':
 			return { kind: p.kind, course: p.course, section: p.section };
 	}
@@ -81,8 +117,13 @@ export function drillPayload(
 	grade: 1 | 2 | 3 | 4,
 	extra: Readonly<Record<string, string>> = {}
 ): { item: string; mode: string; grade: 1 | 2 | 3 | 4 } & Record<string, string | number> {
-	const payload: { item: string; mode: string; grade: 1 | 2 | 3 | 4 } & Record<string, string | number> = { item, mode, grade };
-	for (const [name, value] of Object.entries(extra)) if (name !== 'item' && name !== 'mode' && name !== 'grade') payload[name] = value;
+	const payload: { item: string; mode: string; grade: 1 | 2 | 3 | 4 } & Record<string, string | number> = {
+		item,
+		mode,
+		grade
+	};
+	for (const [name, value] of Object.entries(extra))
+		if (name !== 'item' && name !== 'mode' && name !== 'grade') payload[name] = value;
 	return payload;
 }
 

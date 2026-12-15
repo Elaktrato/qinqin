@@ -1,0 +1,71 @@
+name: codeql
+
+# CodeQL code scanning: the Go server, the TypeScript and JavaScript of the web app, the add-on, the Android shell's
+# web side and the scripts, and the Android shell's Java. On every pull request and push to main or develop, weekly
+# (new queries arrive with new CodeQL releases) and by hand. Findings go to the repository's Security tab (code
+# scanning alerts) and show on the pull request.
+# - go: build-mode manual, `go build ./...` in server/ with the Go version of server/go.mod's go line.
+# - javascript-typescript and java-kotlin: build-mode none (no web build, no Android SDK).
+# Paths left out: .github/codeql/codeql-config.yml. Pull requests from forks get a read-only token; the action uploads
+# what that token allows. No secrets.
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels its run in progress; a push to main or develop never cancels a running one.
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # security-events: write uploads the results; actions: read is only needed in private repositories.
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: go
+            build-mode: manual
+          - language: javascript-typescript
+            build-mode: none
+          - language: java-kotlin
+            build-mode: none
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No build cache: CodeQL extracts the Go packages that `go build` compiles, so every package is built fresh.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: matrix.language == 'go'
+        with:
+          go-version-file: server/go.mod
+          cache: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          config-file: ./.github/codeql/codeql-config.yml
+      - name: Build the server
+        if: matrix.build-mode == 'manual'
+        working-directory: server
+        run: |
+          go version
+          go build ./...
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}

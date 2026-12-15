@@ -120,10 +120,15 @@ export function parseSetup(raw: unknown): StudySetup {
 		version: validVersion(row.version) ? row.version : 1,
 		decks: parseDecks(row.decks),
 		mode: row.mode === 'levels' ? 'levels' : 'decks',
-		schemeId: typeof row.schemeId === 'number' && Number.isInteger(row.schemeId) && row.schemeId > 0 ? row.schemeId : null,
+		schemeId:
+			typeof row.schemeId === 'number' && Number.isInteger(row.schemeId) && row.schemeId > 0
+				? row.schemeId
+				: null,
 		levelName: typeof row.levelName === 'string' && row.levelName.trim() !== '' ? row.levelName : null,
 		cardTypes: parseKinds(row.cardTypes),
-		unchecked: Array.isArray(row.unchecked) ? UNCHECKABLE_KINDS.filter((kind) => (row.unchecked as unknown[]).includes(kind)) : [],
+		unchecked: Array.isArray(row.unchecked)
+			? UNCHECKABLE_KINDS.filter((kind) => (row.unchecked as unknown[]).includes(kind))
+			: [],
 		newLimit: limit(row.newLimit, defaults.newLimit),
 		reviewLimit: limit(row.reviewLimit, defaults.reviewLimit),
 		newOrder: parseOrder(row.newOrder),
@@ -155,7 +160,8 @@ export function repairSetup(setup: StudySetup, ctx: RepairContext): { setup: Stu
 	if (next.mode === 'levels') {
 		const unusable = next.schemeId === null || next.levelName === null;
 		const scheme = ctx.schemes?.find((s) => s.id === next.schemeId && s.language === ctx.language);
-		const gone = ctx.schemes !== null && (scheme === undefined || !scheme.levels.some((l) => l.name === next.levelName));
+		const gone =
+			ctx.schemes !== null && (scheme === undefined || !scheme.levels.some((l) => l.name === next.levelName));
 		if (unusable || gone) {
 			next = { ...next, mode: 'decks' };
 			notes.push('levelGone');

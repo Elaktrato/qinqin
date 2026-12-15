@@ -1,7 +1,18 @@
 // docs/contracts/pwa/outbox-v4.json: the row items of the outbox (#455), their order, counts and the flush decision.
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/pwa/outbox-v4.json';
-import { flushOrder, flushable, itemKey, queuedCounts, replaceQueued, rowKey, settle, type OutboxItem, type QueuedRow, type RowItem } from './outbox';
+import {
+	flushOrder,
+	flushable,
+	itemKey,
+	queuedCounts,
+	replaceQueued,
+	rowKey,
+	settle,
+	type OutboxItem,
+	type QueuedRow,
+	type RowItem
+} from './outbox';
 import { decideRow } from './rowMerge';
 import { SETTLE_MS, readDue } from './rowFlush';
 import type { StudyCollection, StudyRow } from './rows';
@@ -53,7 +64,11 @@ describe('outbox v4: row items', () => {
 
 	for (const c of fixture.flush) {
 		it(`flush: ${c.name}`, () => {
-			const decision = decideRow(c.queued as unknown as QueuedRow, c.server as unknown as StudyRow | null, Date.parse(c.now));
+			const decision = decideRow(
+				c.queued as unknown as QueuedRow,
+				c.server as unknown as StudyRow | null,
+				Date.parse(c.now)
+			);
 			if (c.expect.action === 'push') {
 				expect(decision.action).toBe('push');
 				if (decision.action === 'push') {

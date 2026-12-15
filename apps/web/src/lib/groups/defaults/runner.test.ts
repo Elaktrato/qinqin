@@ -28,7 +28,12 @@ describe('runDefaultDecks', () => {
 			{ workspaceId: 9, key: 'level:jlpt-kanji:N5', deck: { type: 'level', packId: 'jlpt-kanji', level: 'N5' } }
 		]);
 		expect(await runDefaultDecks(d)).toBe(2);
-		expect(calls).toEqual(['starter 7 zh', 'done 7 starter', 'level 9 ja jlpt-kanji/N5', 'done 9 level:jlpt-kanji:N5']);
+		expect(calls).toEqual([
+			'starter 7 zh',
+			'done 7 starter',
+			'level 9 ja jlpt-kanji/N5',
+			'done 9 level:jlpt-kanji:N5'
+		]);
 	});
 
 	it('gives up a deck that cannot exist here, and keeps one that failed for the next time', async () => {

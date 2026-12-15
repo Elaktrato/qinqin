@@ -39,7 +39,9 @@
 		{#if note}<span class="note">{note}</span>{/if}
 	</span>
 	{#if value}<span class="value {tone}">{value}</span>{/if}
-	<span class="slot">{#if done}<span class="check"><Icon name="check" size="m" label={done} /></span>{/if}</span>
+	<span class="slot">
+		{#if done}<span class="check"><Icon name="check" size="m" label={done} /></span>{/if}
+	</span>
 </a>
 
 <style>

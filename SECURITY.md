@@ -36,6 +36,8 @@ covered in the sense that the fix lands there first.
 - Volumetric denial of service, missing best-practice headers without a demonstrated impact, and reports from
   automated scanners without a working attack.
 - Third-party services qinqin talks to (AI providers, identity providers, mail, push, storage) themselves.
+- A compromised client device or browser, or physical access to an unlocked phone.
+- Self-builds with changed code or with build arguments other than the documented `WITH_*` switches, and forks.
 - Licence questions about data packs: open a normal issue.
 
 What qinqin protects, from whom, and where the boundaries are: [docs/security/threat-model.md](docs/security/threat-model.md).

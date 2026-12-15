@@ -50,7 +50,16 @@ function caretAt(i: number): void {
 
 function pointer(type: string, target: EventTarget, over: PointerEventInit = {}): void {
 	target.dispatchEvent(
-		new PointerEvent(type, { bubbles: true, pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0, clientX: 50, clientY: 610, ...over })
+		new PointerEvent(type, {
+			bubbles: true,
+			pointerId: 1,
+			pointerType: 'touch',
+			isPrimary: true,
+			button: 0,
+			clientX: 50,
+			clientY: 610,
+			...over
+		})
 	);
 }
 
@@ -249,7 +258,11 @@ describe('what is no tap', () => {
 	});
 
 	it('a press that left a selection (the selection lookup takes it)', async () => {
-		vi.spyOn(window, 'getSelection').mockReturnValue({ rangeCount: 1, isCollapsed: false, getRangeAt: () => document.createRange() } as unknown as Selection);
+		vi.spyOn(window, 'getSelection').mockReturnValue({
+			rangeCount: 1,
+			isCollapsed: false,
+			getRangeAt: () => document.createRange()
+		} as unknown as Selection);
 		await tap();
 		expect(ctl.tapped).toBe(false);
 		expect(server.calls).toBe(0);

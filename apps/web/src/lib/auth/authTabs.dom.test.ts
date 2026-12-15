@@ -2,7 +2,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
 import { fakeDeps } from '#lib/testing/context.ts';
 
-const user = (id: number) => ({ id, username: `u${id}`, admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't' });
+const user = (id: number) => ({
+	id,
+	username: `u${id}`,
+	admin: false,
+	email: null,
+	emailVerified: false,
+	mustChangePassword: false,
+	createdAt: 't'
+});
 
 function storageEvent(key: string | null): void {
 	window.dispatchEvent(new StorageEvent('storage', { key }));
@@ -17,7 +25,10 @@ beforeEach(() => {
 	app = createAppContext(fakeDeps(undefined, { window, local: () => localStorage }));
 	stop = app.start();
 	app.auth.set({ token: 'tokA', user: user(1) });
-	vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(user(2)), { status: 200 })));
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(async () => new Response(JSON.stringify(user(2)), { status: 200 }))
+	);
 });
 afterEach(() => {
 	vi.unstubAllGlobals();
@@ -28,10 +39,10 @@ afterEach(() => {
 describe('auth across tabs', () => {
 	it('a token written by another tab makes this tab see the new user at once', async () => {
 		const first = app.session;
-		expect((app.session?.user ?? null)).toBe(1);
+		expect(app.session?.user ?? null).toBe(1);
 		localStorage.setItem('qinqin.token', 'tokB');
 		storageEvent('qinqin.token');
-		await vi.waitFor(() => expect((app.session?.user ?? null)).toBe(2));
+		await vi.waitFor(() => expect(app.session?.user ?? null).toBe(2));
 		expect(app.auth.token).toBe('tokB');
 		expect(first?.alive).toBe(false);
 		expect(app.session?.user).toBe(2);
@@ -42,13 +53,13 @@ describe('auth across tabs', () => {
 		storageEvent('qinqin.token');
 		expect(app.auth.state).toEqual({ token: null, user: null });
 		expect(app.session).toBeNull();
-		expect((app.session?.user ?? null)).toBeNull();
+		expect(app.session?.user ?? null).toBeNull();
 	});
 
 	it('unrelated keys and an unchanged token do nothing', () => {
 		storageEvent('qinqin.reader.prefs');
 		storageEvent('qinqin.token');
-		expect((app.session?.user ?? null)).toBe(1);
+		expect(app.session?.user ?? null).toBe(1);
 		expect(fetch).not.toHaveBeenCalled();
 	});
 

@@ -18,7 +18,11 @@ describe('noun items', () => {
 		expect(zh.map((i) => i.key)).toEqual(['5', '1', '3']);
 		expect(zh[0].data?.noun.written).toBe('人');
 		expect(zh[0].data?.pool).toBe(answer.pools.zh);
-		expect(nounItems([2, 4, 6], answer, (l) => l === 'ja').map((i) => i.data?.noun.written)).toEqual(['紙', '本', '水']);
+		expect(nounItems([2, 4, 6], answer, (l) => l === 'ja').map((i) => i.data?.noun.written)).toEqual([
+			'紙',
+			'本',
+			'水'
+		]);
 	});
 
 	it('words an answer with its reading only where the romanisation shows', () => {

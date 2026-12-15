@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { allWidgets } from '#lib/widgets/registry.ts';
+import { featureDef } from './defs';
 import type { FeatureSwitch } from './switches.svelte';
-import { FLASHCARDS_ID, GRAMMAR_ID, JOURNAL_ID, READER_ID, STATS_ID, coreFeatures, featureById, featureEnabled, featureKnownOff, findFeature, widgetFeatures, widgetOffFeature } from './index';
+import {
+	FLASHCARDS_ID,
+	GRAMMAR_ID,
+	JOURNAL_ID,
+	READER_ID,
+	STATS_ID,
+	coreFeatures,
+	featureById,
+	featureEnabled,
+	featureKnownOff,
+	findFeature,
+	widgetFeatures,
+	widgetOffFeature
+} from './index';
 
 function state(id: string, enabled = true): FeatureSwitch {
 	return { id, enabled };
@@ -21,7 +35,16 @@ describe('core features', () => {
 			['courses', 'Courses'],
 			['stats', 'Stats']
 		]);
-		expect(coreFeatures.map((f) => f.href)).toEqual(['/flashcards', '/reader', '/journal', '/grammar', '/scripts', '/practice', '/courses', '/stats']);
+		expect(coreFeatures.map((f) => f.href)).toEqual([
+			'/flashcards',
+			'/reader',
+			'/journal',
+			'/grammar',
+			'/scripts',
+			'/practice',
+			'/courses',
+			'/stats'
+		]);
 	});
 
 	it('a feature without a switch row is on; its row switches it', () => {
@@ -34,7 +57,8 @@ describe('core features', () => {
 		expect(featureKnownOff(STATS_ID, { list: [state(STATS_ID, false)], status: 'ready' })).toBe(true);
 		expect(featureKnownOff(STATS_ID, { list: [state(STATS_ID)], status: 'ready' })).toBe(false);
 		expect(featureKnownOff(STATS_ID, { list: [], status: 'ready' })).toBe(false);
-		for (const status of ['idle', 'loading', 'error'] as const) expect(featureKnownOff(STATS_ID, { list: [], status })).toBe(false);
+		for (const status of ['idle', 'loading', 'error'] as const)
+			expect(featureKnownOff(STATS_ID, { list: [], status })).toBe(false);
 	});
 
 	it('findFeature resolves an enabled feature by its slug', () => {
@@ -43,11 +67,6 @@ describe('core features', () => {
 		expect(findFeature('flashcards', [state(FLASHCARDS_ID, false)])).toBeUndefined();
 		expect(findFeature('notes', [])).toBeUndefined();
 		expect(findFeature('stats', [state(STATS_ID, false)])).toBeUndefined();
-	});
-
-	it('Stats has no page component: its routes guard themselves (FeatureGate in routes/stats/+layout.svelte)', () => {
-		expect(featureById(STATS_ID).component).toBeUndefined();
-		expect(featureById(FLASHCARDS_ID).component).toBeDefined();
 	});
 
 	it('featureById refuses an id that is no core feature', () => {
@@ -73,7 +92,9 @@ describe('feature widgets', () => {
 	});
 
 	it('a widget that requires another feature needs it on too (word states: flashcards and Stats, #295)', () => {
-		const wordStates = coreFeatures.flatMap((f) => f.def.widgets ?? []).find((w) => w.id === 'word-states')!;
+		const wordStates = coreFeatures
+			.flatMap((f) => featureDef(f.id).widgets ?? [])
+			.find((w) => w.id === 'word-states')!;
 		expect(wordStates.requires).toEqual([STATS_ID]);
 		expect(widgetFeatures(wordStates)).toEqual([FLASHCARDS_ID, STATS_ID]);
 		expect(widgetOffFeature(wordStates, [state(FLASHCARDS_ID), state(STATS_ID, false)])).toBe(STATS_ID);
@@ -81,8 +102,12 @@ describe('feature widgets', () => {
 		expect(widgetOffFeature(wordStates, [state(FLASHCARDS_ID), state(STATS_ID)])).toBeNull();
 	});
 
+	it('every core feature has a definition (defs.ts)', () => {
+		for (const f of coreFeatures) expect(featureDef(f.id), f.id).toBeDefined();
+	});
+
 	it('are owned by the feature id', () => {
-		expect(coreFeatures.flatMap((f) => (f.def.widgets ?? []).map((w) => [w.id, w.owner]))).toEqual([
+		expect(coreFeatures.flatMap((f) => (featureDef(f.id).widgets ?? []).map((w) => [w.id, w.owner]))).toEqual([
 			['flashcards-summary', FLASHCARDS_ID],
 			['word-states', FLASHCARDS_ID],
 			['reading-time', READER_ID],

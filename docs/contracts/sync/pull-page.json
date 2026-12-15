@@ -75,6 +75,7 @@
    "position",
    "createdAt",
    "updatedAt",
+   "video",
    "deletedAt"
   ],
   "bookmarks": [
@@ -413,6 +414,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -1150,6 +1152,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -1296,6 +1299,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -1552,6 +1556,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -2884,7 +2889,8 @@
        "chapterCount": 3,
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
-       "updatedAt": "2026-11-12T09:10:00Z"
+       "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null
       }
      ],
      "bookmarks": [
@@ -3031,6 +3037,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -3179,6 +3186,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -3326,6 +3334,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -3474,6 +3483,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],
@@ -3621,6 +3631,7 @@
        "position": "1:4",
        "createdAt": "2026-11-05T08:00:00Z",
        "updatedAt": "2026-11-12T09:10:00Z",
+       "video": null,
        "deletedAt": null
       }
      ],

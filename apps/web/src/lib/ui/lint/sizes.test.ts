@@ -21,7 +21,7 @@ import { lowerBaseline, SIZE_RULES, sizeFindings, type SizeFinding, type SizeRul
 const SIZE_TOTAL: Record<SizeRule, number> = {
 	'font-size': 133,
 	radius: 37,
-	spacing: 190
+	spacing: 185
 };
 
 const src = resolve(__dirname, '../../..');
@@ -48,7 +48,10 @@ const base = baseline as Record<SizeRule, Record<string, number>>;
 
 const files = walk(src).filter(isScanned).sort();
 const found = new Map<string, SizeFinding[]>(
-	files.map((rel) => [rel, sizeFindings(readFileSync(join(src, rel), 'utf8'), rel.endsWith('.css') ? 'css' : 'svelte')])
+	files.map((rel) => [
+		rel,
+		sizeFindings(readFileSync(join(src, rel), 'utf8'), rel.endsWith('.css') ? 'css' : 'svelte')
+	])
 );
 const isJustified = (rel: string, f: SizeFinding): boolean =>
 	entries.some((e) => e.rule === f.rule && e.file === rel && e.text === f.text);

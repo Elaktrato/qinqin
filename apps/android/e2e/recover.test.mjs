@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { RelaunchCounter, SHELL_RETRY, looksDead, pickTarget, withRecovery } from './recover.mjs';
 
 describe('RelaunchCounter', () => {
-	it('with SHELL_RETRY counts the shell\'s first-page retries and nothing else', () => {
+	it("with SHELL_RETRY counts the shell's first-page retries and nothing else", () => {
 		const c = new RelaunchCounter(SHELL_RETRY);
 		c.feed(
 			[
@@ -71,7 +71,9 @@ describe('looksDead', () => {
 	it('recognises a closed or silent DevTools target and a timeout', () => {
 		expect(looksDead(new Error('DevTools socket closed'))).toBe(true);
 		expect(looksDead(new Error('Runtime.evaluate: no answer in 60 s'))).toBe(true);
-		expect(looksDead(new Error('timeout (60000 ms) waiting for the worker ready: Runtime.evaluate: no answer in 60 s'))).toBe(true);
+		expect(
+			looksDead(new Error('timeout (60000 ms) waiting for the worker ready: Runtime.evaluate: no answer in 60 s'))
+		).toBe(true);
 	});
 	it('does not take an ordinary failure for a dead page', () => {
 		expect(looksDead(new Error('unexpected notes: x'))).toBe(false);
@@ -243,7 +245,9 @@ describe('withRecovery', () => {
 			const fn = vi.fn(async () => {
 				throw new Error('unexpected notes: x');
 			});
-			await expect(withRecovery(fn, { counter, since: () => 0, recover: vi.fn(async () => {}) })).rejects.toThrow(/unexpected notes/);
+			await expect(withRecovery(fn, { counter, since: () => 0, recover: vi.fn(async () => {}) })).rejects.toThrow(
+				/unexpected notes/
+			);
 			expect(fn).toHaveBeenCalledTimes(1);
 		});
 
@@ -254,7 +258,9 @@ describe('withRecovery', () => {
 			const fn = vi.fn(async () => {
 				throw dead();
 			});
-			await expect(withRecovery(fn, { counter, since: () => 0, recover, enabled: false })).rejects.toThrow(/no answer/);
+			await expect(withRecovery(fn, { counter, since: () => 0, recover, enabled: false })).rejects.toThrow(
+				/no answer/
+			);
 			expect(recover).not.toHaveBeenCalled();
 		});
 	});
@@ -265,10 +271,17 @@ describe('pickTarget', () => {
 	it('takes the page of the first prefix that has one, in the given order', () => {
 		const targets = [t('http://localhost:8085/study'), t('https://localhost/')];
 		expect(pickTarget(targets, ['https://localhost/', 'http://localhost:8085/'])?.url).toBe('https://localhost/');
-		expect(pickTarget(targets, ['http://localhost:8085/', 'https://localhost/'])?.url).toBe('http://localhost:8085/study');
+		expect(pickTarget(targets, ['http://localhost:8085/', 'https://localhost/'])?.url).toBe(
+			'http://localhost:8085/study'
+		);
 	});
 	it('falls back to the next prefix, ignores other target types and answers null for none', () => {
-		expect(pickTarget([t('http://localhost:8085/'), t('https://localhost/', 'service_worker')], ['https://localhost/', 'http://localhost:8085/'])?.url).toBe('http://localhost:8085/');
+		expect(
+			pickTarget(
+				[t('http://localhost:8085/'), t('https://localhost/', 'service_worker')],
+				['https://localhost/', 'http://localhost:8085/']
+			)?.url
+		).toBe('http://localhost:8085/');
 		expect(pickTarget([t('about:blank')], ['https://localhost/'])).toBeNull();
 		expect(pickTarget(undefined, ['https://localhost/'])).toBeNull();
 	});

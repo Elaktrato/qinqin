@@ -37,16 +37,28 @@ describe('buttonState', () => {
 
 describe('creditLine', () => {
 	it('lists each distinct credit once, in order', () => {
-		expect(creditLine([clip('a'), clip('b'), clip('c', 'Ann', 'CC0')])).toBe('Audio: Kanji alive · CC BY 4.0; Ann · CC0');
+		expect(creditLine([clip('a'), clip('b'), clip('c', 'Ann', 'CC0')])).toBe(
+			'Audio: Kanji alive · CC BY 4.0; Ann · CC0'
+		);
 		expect(creditLine([])).toBe('');
 	});
 	it('does not repeat a licence the attribution already names', () => {
-		expect(creditLine([clip('a', 'Kanji alive (https://kanjialive.com), CC BY 4.0', 'CC BY 4.0')])).toBe('Audio: Kanji alive (https://kanjialive.com), CC BY 4.0');
+		expect(creditLine([clip('a', 'Kanji alive (https://kanjialive.com), CC BY 4.0', 'CC BY 4.0')])).toBe(
+			'Audio: Kanji alive (https://kanjialive.com), CC BY 4.0'
+		);
 	});
 });
 
-function fakePlayer(over: Partial<Player> = {}): Player & { play: ReturnType<typeof vi.fn>; speak: ReturnType<typeof vi.fn> } {
-	return { playing: false, stop: vi.fn(), play: vi.fn().mockResolvedValue(undefined), speak: vi.fn().mockReturnValue(true), ...over } as never;
+function fakePlayer(
+	over: Partial<Player> = {}
+): Player & { play: ReturnType<typeof vi.fn>; speak: ReturnType<typeof vi.fn> } {
+	return {
+		playing: false,
+		stop: vi.fn(),
+		play: vi.fn().mockResolvedValue(undefined),
+		speak: vi.fn().mockReturnValue(true),
+		...over
+	} as never;
 }
 
 describe('activate', () => {
@@ -117,7 +129,13 @@ describe('playLabel', () => {
 });
 
 describe('canSound', () => {
-	const audio = (over = {}) => ({ clips: [] as AudioClip[], speakText: '風', lang: 'ja', deviceVoice: true, ...over });
+	const audio = (over = {}) => ({
+		clips: [] as AudioClip[],
+		speakText: '風',
+		lang: 'ja',
+		deviceVoice: true,
+		...over
+	});
 	const voice = (lang: string) => ({ lang }) as SpeechSynthesisVoice;
 	it('is true with a clip, or with a usable device voice', () => {
 		expect(canSound(audio({ clips: [clip('a')], deviceVoice: false }), [])).toBe(true);

@@ -105,13 +105,6 @@ func (ss *stageStore) liveLocked(now time.Time) int {
 	return n
 }
 
-// live reports how many stages are live at now.
-func (ss *stageStore) live(now time.Time) int {
-	ss.mu.Lock()
-	defer ss.mu.Unlock()
-	return ss.liveLocked(now) + ss.pending
-}
-
 // with runs f on the live stage token belongs to userID, under the store's
 // lock, and reports whether there was one. A stage of another admin, an
 // unknown token and an expired stage are all "none".

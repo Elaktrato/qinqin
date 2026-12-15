@@ -64,7 +64,7 @@ func (s *dictAPI) handleStrokeShapes(w http.ResponseWriter, r *http.Request) {
 	}
 	p, err := s.shapes.get(r.Context(), s.db, primary)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	servePayload(w, r, p)

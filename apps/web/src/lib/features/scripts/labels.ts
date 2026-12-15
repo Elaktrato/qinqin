@@ -14,7 +14,8 @@ const SYSTEMS = labelRecord({
 	hiragana: 'scripts.system.hiragana',
 	katakana: 'scripts.system.katakana',
 	hangul: 'scripts.system.hangul',
-	cyrillic: 'scripts.system.cyrillic'
+	cyrillic: 'scripts.system.cyrillic',
+	bopomofo: 'scripts.system.bopomofo'
 } as const);
 
 const GROUPS: Readonly<Record<string, string>> = labelRecord({
@@ -26,7 +27,11 @@ const GROUPS: Readonly<Record<string, string>> = labelRecord({
 	tense: 'scripts.group.tense',
 	vowel: 'scripts.group.vowel',
 	compound: 'scripts.group.compound',
-	signs: 'scripts.group.signs'
+	signs: 'scripts.group.signs',
+	initial: 'scripts.group.initial',
+	medial: 'scripts.group.medial',
+	final: 'scripts.group.final',
+	tone: 'scripts.group.tone'
 } as const);
 
 const MODES = labelRecord({
@@ -57,5 +62,6 @@ const KEYBOARD = labelRecord({
 	hiragana: 'scripts.keyboard.hiragana',
 	katakana: 'scripts.keyboard.katakana',
 	hangul: 'scripts.keyboard.hangul',
-	cyrillic: 'scripts.keyboard.cyrillic'
+	cyrillic: 'scripts.keyboard.cyrillic',
+	bopomofo: 'scripts.keyboard.bopomofo'
 } as const);

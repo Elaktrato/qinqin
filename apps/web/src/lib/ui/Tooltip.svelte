@@ -106,8 +106,10 @@
 		role="tooltip"
 		class="tip {placement}"
 		data-open={open && !suppress ? 'true' : 'false'}
-		aria-hidden={describe ? undefined : 'true'}>{text}</span
+		aria-hidden={describe ? undefined : 'true'}
 	>
+		{text}
+	</span>
 </span>
 
 <style>

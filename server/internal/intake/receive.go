@@ -366,7 +366,7 @@ func (d *deadline) progress() {
 // stop clears the deadline: the handler's own work is not cut by it.
 func (d *deadline) stop() {
 	if d.active {
-		d.rc.SetReadDeadline(time.Time{})
+		_ = d.rc.SetReadDeadline(time.Time{}) // a connection without deadlines had none to clear
 	}
 }
 
@@ -375,7 +375,7 @@ const refusalGrace = time.Second
 
 // grace ends reading soon: an abandoned body is not waited for.
 func (d *deadline) grace(g time.Duration) {
-	d.rc.SetReadDeadline(time.Now().Add(g))
+	_ = d.rc.SetReadDeadline(time.Now().Add(g)) // without deadline support the body is read as it comes
 }
 
 // progressReader moves the deadline as bytes arrive.

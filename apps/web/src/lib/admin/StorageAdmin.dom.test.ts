@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/storage/storage.json';
 import quotas from '../../../../../docs/contracts/storage/quotas.json';
-import type { OrphansAnswer, QuotasAnswer, StorageAnswer, StorageFilesPage } from '#lib/api/adminStorage.ts';
+import type { StorageAnswer } from '#lib/api/adminStorage.ts';
 
 vi.mock('#lib/api/adminStorage.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/adminStorage.ts')>()),
@@ -19,18 +19,28 @@ vi.mock('#lib/api/adminStorage.ts', async (importOriginal) => ({
 	removeOrphans: vi.fn(async () => structuredClone(quotas.answers.removeOrphans.answer))
 }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 vi.mock('#lib/api/groups.ts', () => ({ adminGroups: vi.fn(async () => [{ id: 7, name: 'Family' }]) }));
-vi.mock('#lib/api/adminUsers.ts', () => ({ listUsers: vi.fn(async () => [{ id: 5, username: 'alice' }, { id: 6, username: 'carol' }]) }));
+vi.mock('#lib/api/adminUsers.ts', () => ({
+	listUsers: vi.fn(async () => [
+		{ id: 5, username: 'alice' },
+		{ id: 6, username: 'carol' }
+	])
+}));
 import * as api from '#lib/api/adminStorage.ts';
 import StorageAdmin from './StorageAdmin.svelte';
 import { confirmWithPassword } from './testing/confirm';
 
 function ctx() {
 	const c = testContext();
-	c.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	c.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 	return c.context;
 }
 
@@ -53,7 +63,9 @@ describe('StorageAdmin', () => {
 		expect(screen.getByTestId('storage-packs').textContent).toContain('CC-CEDICT');
 		expect(screen.getByTestId('storage-packs').textContent).toContain('Not installed');
 		expect(screen.getByTestId('storage-largest').textContent).toContain('Books and texts · alice');
-		expect(screen.getByRole('link', { name: 'Manage packs' }).getAttribute('href')).toBe('/settings?tab=admin&section=packs');
+		expect(screen.getByRole('link', { name: 'Manage packs' }).getAttribute('href')).toBe(
+			'/settings?tab=admin&section=packs'
+		);
 		expect(screen.getByText('Show all 3 people')).toBeTruthy();
 	});
 
@@ -87,7 +99,11 @@ describe('StorageAdmin', () => {
 
 	it('loads every person page by page', async () => {
 		vi.mocked(api.getStorage).mockResolvedValue(answer);
-		vi.mocked(api.getStorageUsers).mockResolvedValue({ computedAt: 'x', total: 3, users: [answer.report!.users[0], bob, { ...bob, id: 4, username: 'carla' }] });
+		vi.mocked(api.getStorageUsers).mockResolvedValue({
+			computedAt: 'x',
+			total: 3,
+			users: [answer.report!.users[0], bob, { ...bob, id: 4, username: 'carla' }]
+		});
 		render(StorageAdmin, { context: ctx() });
 		await fireEvent.click(await screen.findByText('Show all 3 people'));
 		await waitFor(() => expect(screen.getByTestId('storage-users').textContent).toContain('carla'));
@@ -128,7 +144,12 @@ describe('StorageAdmin', () => {
 		await fireEvent.input(total, { target: { value: '500' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Save quota' }));
 		await waitFor(() =>
-			expect(vi.mocked(api.putQuota)).toHaveBeenCalledWith('server', 0, { total: 500_000_000, books: null, journalPhotos: null, avatars: null })
+			expect(vi.mocked(api.putQuota)).toHaveBeenCalledWith('server', 0, {
+				total: 500_000_000,
+				books: null,
+				journalPhotos: null,
+				avatars: null
+			})
 		);
 	});
 });

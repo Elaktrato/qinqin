@@ -168,7 +168,8 @@ export function createAnnotationLoader(opts: {
 		const chunks = chunkParagraphs(todo, startIndex, max);
 
 		const remaining = new Map<number, number>();
-		for (const chunk of chunks) for (const part of chunk.parts) remaining.set(part.p, (remaining.get(part.p) ?? 0) + 1);
+		for (const chunk of chunks)
+			for (const part of chunk.parts) remaining.set(part.p, (remaining.get(part.p) ?? 0) + 1);
 		const gathered = new Map<number, SegmentMatch[]>();
 		const broken = new Set<number>();
 		let failed = 0;
@@ -200,7 +201,11 @@ export function createAnnotationLoader(opts: {
 						const list = gathered.get(part.p) ?? [];
 						for (const m of matches) {
 							if (m.start >= part.at && m.end <= part.at + part.len) {
-								list.push({ ...m, start: m.start - part.at + part.from, end: m.end - part.at + part.from });
+								list.push({
+									...m,
+									start: m.start - part.at + part.from,
+									end: m.end - part.at + part.from
+								});
 							}
 						}
 						gathered.set(part.p, list);

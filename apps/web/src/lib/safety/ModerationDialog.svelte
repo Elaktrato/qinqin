@@ -16,7 +16,12 @@
 		name,
 		onconfirm,
 		onclose
-	}: { action: 'warn' | 'suspend'; name: string; onconfirm: (message: string) => Promise<void>; onclose: () => void } = $props();
+	}: {
+		action: 'warn' | 'suspend';
+		name: string;
+		onconfirm: (message: string) => Promise<void>;
+		onclose: () => void;
+	} = $props();
 	let open = $state(true);
 	let message = $state('');
 	let busy = $state(false);
@@ -51,12 +56,18 @@
 				multiline
 				maxlength={MESSAGE_MAX}
 				bind:value={message}
-				error={problem === 'control' ? t('safety.report.noteControl') : problem === 'long' ? t('safety.report.noteLong', { max: MESSAGE_MAX }) : ''}
+				error={problem === 'control'
+					? t('safety.report.noteControl')
+					: problem === 'long'
+						? t('safety.report.noteLong', { max: MESSAGE_MAX })
+						: ''}
 			/>
 		{/if}
 		<p class="quiet">{t('safety.queue.logged')}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<Button type="submit" variant="primary" wide disabled={problem !== ''} {busy}>{isWarn ? t('safety.action.warn') : t('safety.action.suspend')}</Button>
+		<Button type="submit" variant="primary" wide disabled={problem !== ''} {busy}>
+			{isWarn ? t('safety.action.warn') : t('safety.action.suspend')}
+		</Button>
 	</form>
 </Sheet>
 

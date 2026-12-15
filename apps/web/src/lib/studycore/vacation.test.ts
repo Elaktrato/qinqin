@@ -48,8 +48,7 @@ describe('fixtures: ending and cancelling', () => {
 	for (const c of fixture.edit) {
 		it(c.name, () => {
 			const period = c.period as VacationPeriod;
-			const result =
-				c.op === 'endEarly' ? planEndEarly(period, c.today) : planCancel(period, c.today);
+			const result = c.op === 'endEarly' ? planEndEarly(period, c.today) : planCancel(period, c.today);
 			expect(result).toEqual(c.expect);
 		});
 	}
@@ -76,10 +75,16 @@ describe('run helpers', () => {
 describe('start messages', () => {
 	const o = { today: '2026-11-15', now: new Date('2026-11-15T10:00:00Z'), newId: () => 'N' };
 	it('says why an end today fails after studying today', () => {
-		expect(planCreate([], { start: 'now', end: '2026-11-15', scope: 'all' }, { ...o, reviewedToday: () => true })).toEqual({ error: 'end-before-start-tomorrow' });
-		expect(planCreate([], { start: 'now', end: '2026-11-15', scope: 'all' }, { ...o, reviewedToday: () => false })).toMatchObject({ writes: expect.any(Array) });
+		expect(
+			planCreate([], { start: 'now', end: '2026-11-15', scope: 'all' }, { ...o, reviewedToday: () => true })
+		).toEqual({ error: 'end-before-start-tomorrow' });
+		expect(
+			planCreate([], { start: 'now', end: '2026-11-15', scope: 'all' }, { ...o, reviewedToday: () => false })
+		).toMatchObject({ writes: expect.any(Array) });
 	});
 	it('asks for a start date', () => {
-		expect(planCreate([], { start: '', end: null, scope: 'all' }, { ...o, reviewedToday: () => false })).toEqual({ error: 'start-missing' });
+		expect(planCreate([], { start: '', end: null, scope: 'all' }, { ...o, reviewedToday: () => false })).toEqual({
+			error: 'start-missing'
+		});
 	});
 });

@@ -15,7 +15,13 @@ describe('the card browser at 20,000 cards', () => {
 	// A stand-in schedule per reviewed card (the decks data's index is the FSRS replay's).
 	const index = new Map<string, RowSchedule>();
 	cards.forEach((card, i) => {
-		if (i % 4 !== 3) index.set(card.id, { due: new Date(Date.parse('2026-11-25T00:00:00Z') + (i % 20) * 86_400_000).toISOString(), state: i % 5 === 0 ? 1 : 2, stability: 3, difficulty: 5 });
+		if (i % 4 !== 3)
+			index.set(card.id, {
+				due: new Date(Date.parse('2026-11-25T00:00:00Z') + (i % 20) * 86_400_000).toISOString(),
+				state: i % 5 === 0 ? 1 : 2,
+				stability: 3,
+				difficulty: 5
+			});
 	});
 
 	it('builds one row per card from one pass over the reviews', () => {

@@ -18,10 +18,30 @@ export interface GuideItem {
 }
 
 const GUIDE = [
-	{ feature: 'flashcards', href: '/flashcards', title: 'courses.graduation.decks.title', text: 'courses.graduation.decks.text' },
-	{ feature: 'flashcards', href: '/study', title: 'courses.graduation.levels.title', text: 'courses.graduation.levels.text' },
-	{ feature: 'reader', href: '/reader', title: 'courses.graduation.reader.title', text: 'courses.graduation.reader.text' },
-	{ feature: 'grammar', href: '/grammar', title: 'courses.graduation.grammar.title', text: 'courses.graduation.grammar.text' }
+	{
+		feature: 'flashcards',
+		href: '/flashcards',
+		title: 'courses.graduation.decks.title',
+		text: 'courses.graduation.decks.text'
+	},
+	{
+		feature: 'flashcards',
+		href: '/study',
+		title: 'courses.graduation.levels.title',
+		text: 'courses.graduation.levels.text'
+	},
+	{
+		feature: 'reader',
+		href: '/reader',
+		title: 'courses.graduation.reader.title',
+		text: 'courses.graduation.reader.text'
+	},
+	{
+		feature: 'grammar',
+		href: '/grammar',
+		title: 'courses.graduation.grammar.title',
+		text: 'courses.graduation.grammar.text'
+	}
 ] as const;
 
 /** freeStudyGuide: where to go next, each place while its feature is on (`on` says which are). */

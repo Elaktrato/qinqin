@@ -3,7 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { markAppStarted, retryFailedStart } from './bootRetry';
 import { handleError } from '../../hooks.client';
 
-const failedImport = new TypeError('Failed to fetch dynamically imported module: http://x/_app/immutable/chunks/ja.A1.js');
+const failedImport = new TypeError(
+	'Failed to fetch dynamically imported module: http://x/_app/immutable/chunks/ja.A1.js'
+);
 
 describe('the boot retry, app side', () => {
 	it('hands a caught error to the script and reports whether the page reloads', () => {
@@ -26,7 +28,10 @@ describe('the boot retry, app side', () => {
 
 	it('marks the app started, then ends the count', () => {
 		const order: string[] = [];
-		markAppStarted({ qqBootStarted: () => void order.push('count cleared') }, { setAttribute: (name) => void order.push(name) });
+		markAppStarted(
+			{ qqBootStarted: () => void order.push('count cleared') },
+			{ setAttribute: (name) => void order.push(name) }
+		);
 		expect(order).toEqual(['data-app-started', 'count cleared']);
 	});
 
@@ -43,7 +48,9 @@ describe('the client hook handleError (src/hooks.client.ts)', () => {
 		(window as unknown as { qqBootRetry?: unknown }).qqBootRetry = qqBootRetry;
 		try {
 			const event = { url: new URL('http://x/sources'), params: {}, route: { id: '/sources' } };
-			const out = await handleError({ kind: 'unknown', error: failedImport, event } as Parameters<typeof handleError>[0]);
+			const out = await handleError({ kind: 'unknown', error: failedImport, event } as Parameters<
+				typeof handleError
+			>[0]);
 			expect(qqBootRetry).toHaveBeenCalledWith(failedImport);
 			expect(out).toBeUndefined();
 		} finally {

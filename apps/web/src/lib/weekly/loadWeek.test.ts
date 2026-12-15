@@ -1,9 +1,8 @@
 import { StudyDays } from '#lib/time/studyDays.ts';
-import type { MockInstance } from 'vitest';
 import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
@@ -45,7 +44,8 @@ function rv(n: number, cardId: string, ts: string, grade = 4): ReviewEvent {
 	return build.review({ id: build.eventId(n, '01JLW'), workspaceId: 3, ts, cardId, grade });
 }
 
-const card = (id: string, written?: string): StudyCard => build.card({ id, createdAt: '2026-01-01T00:00:00Z', written });
+const card = (id: string, written?: string): StudyCard =>
+	build.card({ id, createdAt: '2026-01-01T00:00:00Z', written });
 
 // Easy every few days from September: mature well before November.
 const longReviews = [0, 3, 10, 30, 70].map((d, i) =>

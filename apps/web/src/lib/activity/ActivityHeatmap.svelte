@@ -20,7 +20,16 @@
 	import HeatmapGarden from '#lib/activity/HeatmapGarden.svelte';
 	import HeatmapMonth from '#lib/activity/HeatmapMonth.svelte';
 	import HeatmapWeek from '#lib/activity/HeatmapWeek.svelte';
-	import { earliestMonth, monthOf, monthWindow, nextMonth, prevMonth, weekDays, windowMonth, type Month } from '#lib/activity/calendar.ts';
+	import {
+		earliestMonth,
+		monthOf,
+		monthWindow,
+		nextMonth,
+		prevMonth,
+		weekDays,
+		windowMonth,
+		type Month
+	} from '#lib/activity/calendar.ts';
 	import { toGoText } from '#lib/goals/goalText.ts';
 	import { stageAmounts, stagesFor, type DayStage } from '#lib/activity/stages.ts';
 	import type { GoalsRow } from '#lib/goals/goals.ts';
@@ -41,11 +50,7 @@
 		prefsLoaded,
 		toggleHidden
 	} from '#lib/activity/heatmapState.ts';
-	import {
-		loadActivityView,
-		saveActivityView,
-		type StoredActivityView
-	} from '#lib/activity/viewPrefs.ts';
+	import { loadActivityView, saveActivityView, type StoredActivityView } from '#lib/activity/viewPrefs.ts';
 	import type { VacationPeriod } from '#lib/studycore/vacation.ts';
 	import { workspaceDisplay } from '#lib/languages/index.ts';
 	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
@@ -53,7 +58,6 @@
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import type { WidgetStatus } from '#lib/widgets/types.ts';
 	import { useSession } from '#lib/context/context.ts';
-
 
 	const session = useSession();
 	// The core home heatmap: the server-aggregated activity (one request
@@ -84,11 +88,21 @@
 	}
 	interface HeldDetail {
 		vacations: VacationPeriod[];
-		goals: { workspaceId: number; row: GoalsRow | null; reviews: readonly ReviewEvent[]; vacations: readonly VacationPeriod[] } | null;
+		goals: {
+			workspaceId: number;
+			row: GoalsRow | null;
+			reviews: readonly ReviewEvent[];
+			vacations: readonly VacationPeriod[];
+		} | null;
 	}
-	const held = heldValue<Held>(session, 'activity-heatmap', untrack(() => layout));
+	const held = heldValue<Held>(
+		session,
+		'activity-heatmap',
+		untrack(() => layout)
+	);
 	const heldWs = session.workspaces.current?.id ?? null;
-	const heldDetail = heldWs === null ? undefined : heldValue<HeldDetail>(session, 'activity-heatmap-workspace', heldWs);
+	const heldDetail =
+		heldWs === null ? undefined : heldValue<HeldDetail>(session, 'activity-heatmap-workspace', heldWs);
 
 	let response = $state<ActivityResponse | null>(held?.response ?? null);
 	// The window `response` covers (learner days, inclusive).
@@ -114,7 +128,8 @@
 
 	/** hold keeps what the heatmap shows for the next visit (#290). */
 	function hold(): void {
-		if (response !== null && range.from !== '') holdValue<Held>(session, 'activity-heatmap', layout, { response, range, stored: prefs.stored });
+		if (response !== null && range.from !== '')
+			holdValue<Held>(session, 'activity-heatmap', layout, { response, range, stored: prefs.stored });
 	}
 	function holdDetail(id: number): void {
 		holdValue<HeldDetail>(session, 'activity-heatmap-workspace', id, { vacations, goals });
@@ -123,9 +138,7 @@
 	// Guards against a slow earlier request overwriting a newer view.
 	const requests = createSequencer();
 	// Saves run one at a time; the last change wins.
-	const saves = createSaveQueue(saveActivityView, (err) =>
-		console.warn('activity view not saved', err)
-	);
+	const saves = createSaveQueue(saveActivityView, (err) => console.warn('activity view not saved', err));
 
 	const stored = $derived(prefs.stored);
 
@@ -162,13 +175,24 @@
 	const loaded = $derived(response !== null && range.from !== '');
 	const marks = $derived(
 		loaded
-			? vacationMarksRange(vacations, session.workspaces.list.map((w) => w.id), view.workspace, range.from, range.to, today)
+			? vacationMarksRange(
+					vacations,
+					session.workspaces.list.map((w) => w.id),
+					view.workspace,
+					range.from,
+					range.to,
+					today
+				)
 			: new Map()
 	);
-	const byDay = $derived(loaded ? foldRange(response ?? empty, view, range.from, range.to, marks) : new Map<string, DayActivity>());
+	const byDay = $derived(
+		loaded ? foldRange(response ?? empty, view, range.from, range.to, marks) : new Map<string, DayActivity>()
+	);
 	// Chip counts ignore the filter, so a hidden type shows what it would add.
 	const chipPoints = $derived(
-		sourcePoints(loaded ? foldRange(response ?? empty, { ...view, hidden: [] }, range.from, range.to, marks) : new Map())
+		sourcePoints(
+			loaded ? foldRange(response ?? empty, { ...view, hidden: [] }, range.from, range.to, marks) : new Map()
+		)
 	);
 	const allHidden = $derived(sources.length > 0 && sources.every((s) => stored.hidden.includes(s.type)));
 	const days = $derived([...byDay.values()]);
@@ -230,7 +254,16 @@
 		const byDay = new Map(cells.map((cell) => [cell.day, cell]));
 		return weekDays(today).map(
 			({ day, future }) =>
-				byDay.get(day) ?? { day, level: 0, vacation: false, today: false, future, label: '', stage: null, amountText: '' }
+				byDay.get(day) ?? {
+					day,
+					level: 0,
+					vacation: false,
+					today: false,
+					future,
+					label: '',
+					stage: null,
+					amountText: ''
+				}
 		);
 	});
 	const weekSummary = $derived.by((): string => {
@@ -400,23 +433,24 @@
 >
 	{#snippet actions()}
 		{#if status === 'ready'}
-		<div class="scope-toggle" role="group" aria-label={t('stats.activity.showFor')}>
-			<span class="scope-label" class:current={scope === 'workspace'} class:disabled={workspaceId === null}>
-				{t('stats.activity.thisWorkspace')}
-			</span>
-			<label class="switch">
-				<input
-					type="checkbox"
-					role="switch"
-					aria-label={t('stats.activity.allWorkspaces')}
-					checked={scope === 'all'}
-					disabled={workspaceId === null}
-					onchange={(event) => remember({ ...stored, scope: event.currentTarget.checked ? 'all' : 'workspace' })}
-				/>
-				<span class="track" aria-hidden="true"></span>
-			</label>
-			<span class="scope-label" class:current={scope === 'all'}>{t('stats.activity.allWorkspaces')}</span>
-		</div>
+			<div class="scope-toggle" role="group" aria-label={t('stats.activity.showFor')}>
+				<span class="scope-label" class:current={scope === 'workspace'} class:disabled={workspaceId === null}>
+					{t('stats.activity.thisWorkspace')}
+				</span>
+				<label class="switch">
+					<input
+						type="checkbox"
+						role="switch"
+						aria-label={t('stats.activity.allWorkspaces')}
+						checked={scope === 'all'}
+						disabled={workspaceId === null}
+						onchange={(event) =>
+							remember({ ...stored, scope: event.currentTarget.checked ? 'all' : 'workspace' })}
+					/>
+					<span class="track" aria-hidden="true"></span>
+				</label>
+				<span class="scope-label" class:current={scope === 'all'}>{t('stats.activity.allWorkspaces')}</span>
+			</div>
 		{/if}
 	{/snippet}
 
@@ -445,7 +479,9 @@
 			{#if monthError}
 				<p class="month-error" role="status">
 					{monthError}
-					<button type="button" class="retry" onclick={() => page(failedMonth ?? month)}>{t('common.action.retry')}</button>
+					<button type="button" class="retry" onclick={() => page(failedMonth ?? month)}>
+						{t('common.action.retry')}
+					</button>
 				</p>
 			{/if}
 			{#if shownMonth !== null}

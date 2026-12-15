@@ -59,7 +59,9 @@
 	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const prefs = $derived(
+		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+	);
 	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading, prefs));
 
 	// The prompt is the word alone; its readings and example sentence belong
@@ -88,10 +90,13 @@
 		word (furigana, pinyin), so a screen reader and a browser without ruby both get it. -->
 		<p class="fp-word starter-front" data-testid="starter-front" data-placement={front.placement ?? 'none'}>
 			{#if front.annotation !== null && front.placement === 'above'}
-				<ruby
-					><span lang={front.mainLang}>{front.main}</span><rp>(</rp><rt lang={front.annotationLang ?? undefined}>{front.annotation}</rt
-					><rp>)</rp></ruby
-				>
+				<ruby>
+					<span lang={front.mainLang}>{front.main}</span><rp>(</rp><rt
+						lang={front.annotationLang ?? undefined}
+					>
+						{front.annotation}
+					</rt><rp>)</rp>
+				</ruby>
 			{:else}
 				<span lang={front.mainLang}>{front.main}</span>
 			{/if}
@@ -123,13 +128,23 @@
 	<FaceAnswer pitch={pitchOf}>
 		{#snippet extras()}
 			<!-- Say it (#136, the FaceAnswer extras of #359): shadow the word; no grade changes, nothing kept. -->
-			<SayIt text={entry.written} language={entry.language} readings={entry.readings} entryId={entry.id} align="center" />
+			<SayIt
+				text={entry.written}
+				language={entry.language}
+				readings={entry.readings}
+				entryId={entry.id}
+				align="center"
+			/>
 		{/snippet}
 		<AnswerAids {entry} />
 		{#if hasReadings || audio}
 			<div class="fa-readings">
 				{#if hasReadings}
-					<ReadingTable readings={faces.back.readings} language={entry.language} label={t('flashcards.card.readings')} />
+					<ReadingTable
+						readings={faces.back.readings}
+						language={entry.language}
+						label={t('flashcards.card.readings')}
+					/>
 				{/if}
 				{#if audio}
 					<span class="fa-play">
@@ -148,7 +163,10 @@
 			<p class="sentence">{line}</p>
 		{/each}
 		{#if faces.back.sentenceLines.length > 0}<AiTag ai={shownSentence?.ai} />{/if}
-		{#if faces.back.sentenceLines.length > 0 && shownSentence?.source}<SentenceSource source={shownSentence.source} linked={false} />{/if}
+		{#if faces.back.sentenceLines.length > 0 && shownSentence?.source}<SentenceSource
+				source={shownSentence.source}
+				linked={false}
+			/>{/if}
 		{#if faces.back.glosses.length > 0}
 			{#key entry.id}<CardGlosses glosses={faces.back.glosses} folded={faces.back.folded} />{/key}
 		{:else if entry.kind !== 'character'}

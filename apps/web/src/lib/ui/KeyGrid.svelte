@@ -64,8 +64,10 @@
 			tabindex={option.value === focusValue ? 0 : -1}
 			{lang}
 			bind:this={keys[i]}
-			onclick={() => pick(option.value)}>{option.label}</button
+			onclick={() => pick(option.value)}
 		>
+			{option.label}
+		</button>
 	{/each}
 </div>
 
@@ -74,7 +76,6 @@
 		display: grid;
 		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
 		gap: var(--space-1);
-		padding-top: var(--space-2);
 	}
 	.key-grid:focus {
 		outline: none;

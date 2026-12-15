@@ -20,8 +20,15 @@ const MISSES_FOR_HINT = 3;
 
 export function startQuiz(total: number): QuizState {
 	return {
-		total, next: 0, done: [], mistakes: 0, mistakesOnStroke: 0,
-		autoHints: 0, trace: null, manualHints: 0, complete: total <= 0
+		total,
+		next: 0,
+		done: [],
+		mistakes: 0,
+		mistakesOnStroke: 0,
+		autoHints: 0,
+		trace: null,
+		manualHints: 0,
+		complete: total <= 0
 	};
 }
 

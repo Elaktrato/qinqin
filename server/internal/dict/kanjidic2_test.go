@@ -1,9 +1,7 @@
 package dict_test
 
 import (
-	"encoding/json"
 	"os"
-	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
@@ -31,28 +29,6 @@ var kanjidic2Manifest = pack.Manifest{
 	License:     "CC BY-SA 4.0",
 	Attribution: "Qinqin test fixtures",
 	Format:      "kanjidic2",
-}
-
-// loadKanjidic2Fixture builds the pack around the committed sample: its
-// manifest plus a kanjidic2.xml holding the fixture verbatim.
-func loadKanjidic2Fixture(t *testing.T) pack.Pack {
-	t.Helper()
-	data, err := os.ReadFile(kanjidic2Fixture)
-	if err != nil {
-		t.Fatalf("read %s: %v", kanjidic2Fixture, err)
-	}
-	dir := t.TempDir()
-	manifest, err := json.Marshal(kanjidic2Manifest)
-	if err != nil {
-		t.Fatalf("marshal manifest: %v", err)
-	}
-	mustWriteFile(t, filepath.Join(dir, "manifest.json"), string(manifest))
-	mustWriteFile(t, filepath.Join(dir, "kanjidic2.xml"), string(data))
-	pk, err := pack.LoadPack(dir)
-	if err != nil {
-		t.Fatalf("LoadPack(kanjidic2 sample): %v", err)
-	}
-	return pk
 }
 
 func TestKanjidic2Parse(t *testing.T) {

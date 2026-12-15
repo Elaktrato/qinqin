@@ -2,7 +2,17 @@ import { describe, expect, it } from 'vitest';
 import fx from '../../../../../docs/contracts/profiles/api.json';
 import aud from '../../../../../docs/contracts/profiles/audience.json';
 import { decodeMine, decodePerson, type Audience, type Relation } from '#lib/api/profiles.ts';
-import { audienceLabel, displayName, faceInitial, handleLine, languagesLine, personAction, profileLines, profileStats, visible } from './view.ts';
+import {
+	audienceLabel,
+	displayName,
+	faceInitial,
+	handleLine,
+	languagesLine,
+	personAction,
+	profileLines,
+	profileStats,
+	visible
+} from './view.ts';
 
 describe('the audience rule (audience.json)', () => {
 	for (const c of aud.cases) {
@@ -11,7 +21,12 @@ describe('the audience rule (audience.json)', () => {
 		});
 	}
 	it('every audience has a label', () => {
-		expect(aud.audiences.map((a) => audienceLabel(a as Audience))).toEqual(['Only me', 'Friends', 'Friends and groups', 'Everyone']);
+		expect(aud.audiences.map((a) => audienceLabel(a as Audience))).toEqual([
+			'Only me',
+			'Friends',
+			'Friends and groups',
+			'Everyone'
+		]);
 	});
 });
 
@@ -45,7 +60,10 @@ describe('profile view', () => {
 		expect(profileStats(lena.shared)).toEqual([]);
 	});
 	it('the lines: today’s goal and the course', () => {
-		expect(profileLines(mine.shared)).toEqual(['Chinese: 15 of 15 minutes, reached', 'Chinese from zero · First steps (level 1)']);
+		expect(profileLines(mine.shared)).toEqual([
+			'Chinese: 15 of 15 minutes, reached',
+			'Chinese from zero · First steps (level 1)'
+		]);
 		expect(profileLines(mei.shared)).toEqual([]);
 	});
 	it('what you can do on a person’s page', () => {

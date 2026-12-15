@@ -21,7 +21,11 @@ describe('appSectionView: what is on the device and what waits (#455)', () => {
 	};
 
 	it('lists the kept dictionaries, the cards, the stroke files and the pictures with their sizes; zero is left out', () => {
-		const v = appSectionView({ ...base, prepared: { workspaceId: 1, cards: 12, at: '2026-12-07T08:00:00Z' }, device: held });
+		const v = appSectionView({
+			...base,
+			prepared: { workspaceId: 1, cards: 12, at: '2026-12-07T08:00:00Z' },
+			device: held
+		});
 		expect(v.deviceLines).toEqual([
 			{ text: '2 dictionaries', size: '40.0 MB' },
 			{ text: '12 cards for offline study', size: null },
@@ -33,13 +37,22 @@ describe('appSectionView: what is on the device and what waits (#455)', () => {
 	});
 
 	it('says so when nothing is kept', () => {
-		const v = appSectionView({ ...base, device: { dictionaries: { count: 0, bytes: 0 }, strokes: { count: 0, bytes: 0 }, pictures: { count: 0, bytes: 0 } } });
+		const v = appSectionView({
+			...base,
+			device: {
+				dictionaries: { count: 0, bytes: 0 },
+				strokes: { count: 0, bytes: 0 },
+				pictures: { count: 0, bytes: 0 }
+			}
+		});
 		expect(v.deviceLines).toEqual([]);
 		expect(v.deviceNothing).toBe('Nothing is kept for offline use yet.');
 	});
 
 	it('says what waits to be sent, or that nothing does; over plain http too', () => {
-		expect(appSectionView({ ...base, queued: { reviews: 3, newCards: 2, changes: 0 } }).waitingLine).toBe('Waiting to be sent: 3 reviews and 2 new cards.');
+		expect(appSectionView({ ...base, queued: { reviews: 3, newCards: 2, changes: 0 } }).waitingLine).toBe(
+			'Waiting to be sent: 3 reviews and 2 new cards.'
+		);
 		expect(appSectionView({ ...base }).waitingLine).toBe('Nothing is waiting to be sent.');
 		const http = appSectionView({ ...base, secure: false, queued: { reviews: 0, newCards: 0, changes: 1 } });
 		expect(http.waitingLine).toBe('Waiting to be sent: 1 card change.');
@@ -79,14 +92,22 @@ describe('appSectionView', () => {
 	});
 
 	it('offline status from what was prepared', () => {
-		expect(appSectionView({ ...base }).offlineLine).toBe('Offline: not prepared yet. Open the app online and it saves today\'s cards.');
+		expect(appSectionView({ ...base }).offlineLine).toBe(
+			"Offline: not prepared yet. Open the app online and it saves today's cards."
+		);
 		const at = new Date(2026, 10, 16, 14, 2).toISOString();
-		expect(appSectionView({ ...base, prepared: { workspaceId: 1, cards: 120, at } }).offlineLine).toBe('Offline: ready - 120 cards saved at 14:02');
-		expect(appSectionView({ ...base, prepared: { workspaceId: 1, cards: 1, at } }).offlineLine).toBe('Offline: ready - 1 card saved at 14:02');
+		expect(appSectionView({ ...base, prepared: { workspaceId: 1, cards: 120, at } }).offlineLine).toBe(
+			'Offline: ready - 120 cards saved at 14:02'
+		);
+		expect(appSectionView({ ...base, prepared: { workspaceId: 1, cards: 1, at } }).offlineLine).toBe(
+			'Offline: ready - 1 card saved at 14:02'
+		);
 	});
 
 	it('storage use from the estimate', () => {
-		expect(appSectionView({ ...base, usage: { usage: 12.3 * 1024 * 1024, quota: 4.2 * 1024 ** 3 } }).storageLine).toBe('Storage used: 12.3 MB of 4.2 GB');
+		expect(
+			appSectionView({ ...base, usage: { usage: 12.3 * 1024 * 1024, quota: 4.2 * 1024 ** 3 } }).storageLine
+		).toBe('Storage used: 12.3 MB of 4.2 GB');
 		expect(appSectionView({ ...base }).storageLine).toBeNull();
 	});
 });
@@ -94,7 +115,15 @@ describe('appSectionView', () => {
 describe('clearOfflineData', () => {
 	it('deletes the API partitions, the kept packages (#274) and the receipts, never the review outbox', async () => {
 		const caches = new FakeCacheStorage();
-		for (const n of ['qinqin-api-v1-aaa', 'qinqin-api-v1-bbb', 'qinqin-shell-x', 'qinqin-hanzi-v1', 'qinqin-fonts-v1', 'qinqin-packages-v1']) await caches.open(n);
+		for (const n of [
+			'qinqin-api-v1-aaa',
+			'qinqin-api-v1-bbb',
+			'qinqin-shell-x',
+			'qinqin-hanzi-v1',
+			'qinqin-fonts-v1',
+			'qinqin-packages-v1'
+		])
+			await caches.open(n);
 		const data = new Map<string, string>([
 			['qinqin.pwa.prepared.1.7', '{}'],
 			['qinqin.pwa.prepared.2.3', '{}'],

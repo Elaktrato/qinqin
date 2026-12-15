@@ -48,7 +48,11 @@ describe('GrammarDiagram (#276)', () => {
 	});
 
 	it('shows nothing when the aid is off, without a diagram, or for one that does not fit the text', () => {
-		expect(open({ text: '我想去中国。', parts }, { visualAids: { grammarDiagrams: false } }).queryByTestId('grammar-diagram')).toBeNull();
+		expect(
+			open({ text: '我想去中国。', parts }, { visualAids: { grammarDiagrams: false } }).queryByTestId(
+				'grammar-diagram'
+			)
+		).toBeNull();
 		cleanup();
 		expect(open({ text: '我想去中国。' }).queryByTestId('grammar-diagram')).toBeNull();
 		cleanup();

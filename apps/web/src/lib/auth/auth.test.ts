@@ -9,6 +9,7 @@ vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage }));
 import { getToken, notifyUnauthorized } from '#lib/api/client.ts';
 import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
 import type { SessionEndReason } from '#lib/context/session.svelte.ts';
+import { browserLanguages, forgetBrowserLanguages } from '#lib/i18n/interfaceLanguage.ts';
 import { fakeDeps } from '#lib/testing/context.ts';
 
 let app: AppContext = createAppContext(fakeDeps());
@@ -78,10 +79,7 @@ describe('auth store', () => {
 
 		expect(localStorage.getItem('qinqin.sessionKey')).toBe('token-1');
 		expect(app.auth.state).toEqual({ token: 'token-1', user });
-		expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toEqual([
-			'/api/auth/login',
-			'/api/auth/me'
-		]);
+		expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toEqual(['/api/auth/login', '/api/auth/me']);
 	});
 
 	it('login keeps the token for a forced password change and exposes the restriction', async () => {
@@ -154,6 +152,20 @@ describe('auth store', () => {
 		await app.auth.loadMe();
 		expect(localStorage.getItem('qq.interfaceLanguage')).toBe('en');
 		expect(reloadPage).not.toHaveBeenCalled();
+	});
+
+	it('mirrors with the browser languages the start read, not ones the browser reports since (#549)', async () => {
+		localStorage.setItem('qinqin.token', 'stored');
+		browserLanguages(); // the root layout's load: the browser reads en-US
+		// Chromium, while a page is left, reports its own languages instead of an emulated locale's.
+		const reported = vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['ja-JP']);
+		try {
+			await app.auth.loadMe();
+			expect(localStorage.getItem('qq.interfaceLanguage')).toBe('en');
+		} finally {
+			reported.mockRestore();
+			forgetBrowserLanguages();
+		}
 	});
 
 	it('keeps the stored token when the user cannot be loaded', async () => {
@@ -260,7 +272,7 @@ describe('auth store', () => {
 		expect(app.auth.state).toEqual({ token: null, user: null });
 	});
 
-	it('logout deletes this device\'s web push subscription first, with the token still attached (#139)', async () => {
+	it("logout deletes this device's web push subscription first, with the token still attached (#139)", async () => {
 		localStorage.setItem('qinqin.token', 'stored');
 		localStorage.setItem('qinqin.push.device.1', '7');
 		app.auth.set({ token: 'stored', user });
@@ -309,7 +321,7 @@ describe('auth store', () => {
 			expect(localStorage.getItem('qinqin.workspace')).toBe('3');
 		});
 
-		it('a 401 also forgets this device\'s web push subscription (shared browser: no pushes for the old account)', async () => {
+		it("a 401 also forgets this device's web push subscription (shared browser: no pushes for the old account)", async () => {
 			signedIn();
 			localStorage.setItem('qinqin.push.device.1', '7');
 			vi.mocked(fetch).mockImplementation(async () => new Response(null, { status: 401 }));

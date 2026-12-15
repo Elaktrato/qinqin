@@ -34,7 +34,9 @@ export class ReaderDisplay {
 		const wsId = this.#r.studyWorkspaceId;
 		return wsId === null ? null : (parseWritingModes(this.#r.settingsOf(wsId))[String(book.id)] ?? null);
 	});
-	readonly writingMode = $derived.by(() => writingModeOf(this.#r.book?.language ?? '', this.declaredVertical, this.storedMode));
+	readonly writingMode = $derived.by(() =>
+		writingModeOf(this.#r.book?.language ?? '', this.declaredVertical, this.storedMode)
+	);
 	readonly vertical = $derived.by(() => this.writingMode === 'vertical');
 
 	// The column (the chapter's <article>) scrolls sideways in vertical text.
@@ -73,11 +75,12 @@ export class ReaderDisplay {
 			untrack(() => this.#controller?.adopt());
 		});
 		// As onDestroy (Svelte compiles it to this effect): the last change is saved.
-		$effect(() => () =>
-			untrack(() => {
-				void this.#controller?.flush();
-				this.#controller?.destroy();
-			})
+		$effect(
+			() => () =>
+				untrack(() => {
+					void this.#controller?.flush();
+					this.#controller?.destroy();
+				})
 		);
 
 		// Turning the direction keeps the first paragraph in view in view.

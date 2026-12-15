@@ -25,13 +25,21 @@ describe('milestones/course.json', () => {
 
 	it.each(cases)('$name', (c) => {
 		const got = reachedFromCourse(c.course, c.events, studyDay(c.history), Date.parse(c.now));
-		expect(got.map((r) => ({ id: r.id, reachedAt: new Date(r.at).toISOString().replace('.000Z', 'Z'), reachedDay: r.day }))).toEqual(c.expect);
+		expect(
+			got.map((r) => ({
+				id: r.id,
+				reachedAt: new Date(r.at).toISOString().replace('.000Z', 'Z'),
+				reachedDay: r.day
+			}))
+		).toEqual(c.expect);
 	});
 
 	it('the same events in another arrival order reach the same', () => {
 		const c = cases[0];
 		const day = studyDay(c.history);
-		expect(reachedFromCourse(c.course, [...c.events].reverse(), day, Date.parse(c.now))).toEqual(reachedFromCourse(c.course, c.events, day, Date.parse(c.now)));
+		expect(reachedFromCourse(c.course, [...c.events].reverse(), day, Date.parse(c.now))).toEqual(
+			reachedFromCourse(c.course, c.events, day, Date.parse(c.now))
+		);
 	});
 });
 
@@ -40,7 +48,9 @@ describe('courseNames', () => {
 		const course = {
 			id: 'c',
 			title: { en: 'Chinese', de: 'Chinesisch' },
-			sections: [{ id: 's', title: { en: 'Start' }, units: [{ id: 'u', title: { en: 'Kana' }, scripts: ['hiragana'] }] }]
+			sections: [
+				{ id: 's', title: { en: 'Start' }, units: [{ id: 'u', title: { en: 'Kana' }, scripts: ['hiragana'] }] }
+			]
 		};
 		const names = courseNames(course, 'de');
 		expect(names.get('course:c')).toBe('Chinesisch');

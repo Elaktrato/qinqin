@@ -25,39 +25,2794 @@
    "id": "ja-start",
    "level": null,
    "title": {
-    "en": "Start: sounds and kana"
+    "en": "Start: before the kanji"
    },
    "units": [
     {
+     "id": "ja-start-welcome",
+     "title": {
+      "en": "Welcome to Japanese"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "japanese",
+       "title": {
+        "en": "What you will learn"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "This course teaches standard Japanese (標準語), the Japanese of Tokyo, of the news and of textbooks. Every region has its own dialect, but everyone understands the standard. On TV you will hear others too, such as Kansai's ちゃう (isn't) and おおきに (thanks).\n\nYou start with polite speech, the です and ます forms that you use with people you don't know well. Casual speech among friends comes later."
+         },
+         "examples": [
+          {
+           "text": "日本語",
+           "reading": "nihongo",
+           "translation": {
+            "en": "Japanese (the language)"
+           }
+          },
+          {
+           "text": "こんにちは",
+           "reading": "konnichiwa",
+           "translation": {
+            "en": "hello"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which Japanese does the course teach first?"
+         },
+         "answer": {
+          "en": "Polite standard Japanese"
+         },
+         "wrong": [
+          {
+           "en": "Casual speech among friends"
+          },
+          {
+           "en": "The Osaka dialect"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "scripts",
+       "title": {
+        "en": "Three scripts in one sentence"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese is written with three scripts at once, and each has its own job.\n\nHiragana (ひらがな) writes the grammar: the particles that mark who does what, and the endings of verbs and adjectives. It also writes many native words.\nKatakana (カタカナ) writes words from other languages, foreign names and sounds, and is used for emphasis.\nKanji (漢字), characters that came from China, write the stems of most words. Each kanji carries a meaning."
+         },
+         "examples": [
+          {
+           "text": "私は日本語を勉強します。",
+           "reading": "watashi wa nihongo o benkyō shimasu.",
+           "translation": {
+            "en": "I study Japanese: 私, 日本語 and 勉強 are kanji, は, を and します hiragana."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Japanese is written without spaces between words. The switch from one script to another helps you see where a word ends: a kanji stem, then its hiragana ending or particle.\n\nYou will learn hiragana first, then numbers, then katakana, and then the first kanji. Each kanji comes with a reading in kana above or beside it (furigana) until you know it."
+         },
+         "examples": [
+          {
+           "text": "コーヒーを飲みます。",
+           "reading": "kōhī o nomimasu.",
+           "translation": {
+            "en": "I drink coffee: コーヒー katakana, を hiragana, 飲 kanji with its ending みます."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which script writes words from other languages?"
+         },
+         "answer": {
+          "en": "Katakana"
+         },
+         "wrong": [
+          {
+           "en": "Hiragana"
+          },
+          {
+           "en": "Kanji"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which script writes particles and verb endings?"
+         },
+         "answer": {
+          "en": "Hiragana"
+         },
+         "wrong": [
+          {
+           "en": "Katakana"
+          },
+          {
+           "en": "Kanji"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How are words separated in Japanese writing?"
+         },
+         "answer": {
+          "en": "They aren't: no spaces, the scripts help"
+         },
+         "wrong": [
+          {
+           "en": "With spaces, as in English"
+          },
+          {
+           "en": "With dots"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "ja-start-sounds",
      "title": {
-      "en": "The sounds of Japanese"
+      "en": "Sounds and rhythm"
      },
-     "focus": "listening",
      "test": false,
-     "characters": []
+     "notes": [
+      {
+       "id": "vowels",
+       "title": {
+        "en": "Five vowels and the beat"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese has five vowels, short and pure: a i u e o, as in Spanish or Italian. u is said without rounding the lips.\n\nEach full-size kana is one beat (a mora), and all beats are the same length; a small ゃ, ゅ or ょ joins the kana before it into one beat. Long vowels are two beats, and the difference changes the word: おばさん (aunt) has four beats, おばあさん (grandmother) five."
+         },
+         "examples": [
+          {
+           "text": "あいうえお",
+           "reading": "a i u e o",
+           "translation": {
+            "en": "the five vowels"
+           }
+          },
+          {
+           "text": "おばさん",
+           "reading": "obasan",
+           "translation": {
+            "en": "aunt (4 beats)"
+           }
+          },
+          {
+           "text": "おばあさん",
+           "reading": "obāsan",
+           "translation": {
+            "en": "grandmother (5 beats)"
+           }
+          },
+          {
+           "text": "ここ",
+           "reading": "koko",
+           "translation": {
+            "en": "here"
+           }
+          },
+          {
+           "text": "こうこう",
+           "reading": "kōkō",
+           "translation": {
+            "en": "high school"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two more sounds take a beat of their own. ん (n) is a whole beat: ほん, book, is two beats. Before b, p and m it sounds like m: しんぶん (shinbun, newspaper) is said shimbun.\n\nA small っ doubles the next consonant: hold a short silent pause, as long as one beat. きて (come) and きって (stamp) are different words."
+         },
+         "examples": [
+          {
+           "text": "ほん",
+           "reading": "hon",
+           "translation": {
+            "en": "book (2 beats)"
+           }
+          },
+          {
+           "text": "しんぶん",
+           "reading": "shinbun",
+           "translation": {
+            "en": "newspaper (said shimbun)"
+           }
+          },
+          {
+           "text": "さんぽ",
+           "reading": "sanpo",
+           "translation": {
+            "en": "a walk (said sampo)"
+           }
+          },
+          {
+           "text": "きて",
+           "reading": "kite",
+           "translation": {
+            "en": "come!"
+           }
+          },
+          {
+           "text": "きって",
+           "reading": "kitte",
+           "translation": {
+            "en": "stamp (a pause before t)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word do you hear?"
+         },
+         "say": "おばあさん",
+         "answer": {
+          "en": "obāsan (grandmother)"
+         },
+         "wrong": [
+          {
+           "en": "obasan (aunt)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word do you hear?"
+         },
+         "say": "きって",
+         "answer": {
+          "en": "kitte (stamp)"
+         },
+         "wrong": [
+          {
+           "en": "kite (come!)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How many beats is hon (book)?"
+         },
+         "answer": {
+          "en": "Two"
+         },
+         "wrong": [
+          {
+           "en": "One"
+          },
+          {
+           "en": "Three"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "new-sounds",
+       "title": {
+        "en": "Sounds new to English speakers"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "r is a light tap of the tongue, somewhere between English r, l and d: ら り る れ ろ.\nふ (fu) is between f and h: blow gently, the lips not touching the teeth.\nつ (tsu) is ts as in cats, at the start of a syllable.\n\ni and u between voiceless consonants (k, s, t, h, p), or at the end of a word after one, almost vanish: です sounds like des, します like shimas."
+         },
+         "examples": [
+          {
+           "text": "さくら",
+           "reading": "sakura",
+           "translation": {
+            "en": "cherry blossom (a light r)"
+           }
+          },
+          {
+           "text": "ふじさん",
+           "reading": "fujisan",
+           "translation": {
+            "en": "Mount Fuji"
+           }
+          },
+          {
+           "text": "つき",
+           "reading": "tsuki",
+           "translation": {
+            "en": "moon"
+           }
+          },
+          {
+           "text": "です",
+           "reading": "desu",
+           "translation": {
+            "en": "is (said des)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Japanese words have high and low pitch, not stress. Some words differ only in pitch: はし with a high first beat is chopsticks, with a high second beat a bridge. In a sentence, context nearly always tells them apart, so don't worry about pitch yet: copy what you hear."
+         },
+         "examples": [
+          {
+           "text": "はし",
+           "reading": "hashi",
+           "translation": {
+            "en": "chopsticks or bridge, told apart by pitch"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How does です usually sound?"
+         },
+         "answer": {
+          "en": "des"
+         },
+         "wrong": [
+          {
+           "en": "de-su, two clear beats"
+          },
+          {
+           "en": "dez"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What tells はし (chopsticks) from はし (bridge)?"
+         },
+         "answer": {
+          "en": "The pitch"
+         },
+         "wrong": [
+          {
+           "en": "The length"
+          },
+          {
+           "en": "Nothing: they sound the same"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "ja-start-hiragana",
      "title": {
       "en": "Hiragana"
      },
+     "test": false,
      "scripts": [
       "hiragana"
      ],
+     "characters": [],
+     "notes": [
+      {
+       "id": "chart",
+       "title": {
+        "en": "How the chart works"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Hiragana has 46 basic kana, set out in a chart. Each row shares a consonant: か き く け こ is the k row. Each column shares a vowel: あ か さ た な … all end in a. Learn it row by row: a, k, s, t, n, h, m, y, r, w, and ん on its own.\n\nA few kana don't follow the row's spelling: し shi, ち chi, つ tsu, ふ fu."
+         },
+         "examples": [
+          {
+           "text": "かきくけこ",
+           "reading": "ka ki ku ke ko",
+           "translation": {
+            "en": "the k row"
+           }
+          },
+          {
+           "text": "さしすせそ",
+           "reading": "sa shi su se so",
+           "translation": {
+            "en": "the s row: し is shi"
+           }
+          },
+          {
+           "text": "たちつてと",
+           "reading": "ta chi tsu te to",
+           "translation": {
+            "en": "the t row: ち chi, つ tsu"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do the kana of one row share?"
+         },
+         "answer": {
+          "en": "The consonant"
+         },
+         "wrong": [
+          {
+           "en": "The vowel"
+          },
+          {
+           "en": "Nothing"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is し read?"
+         },
+         "answer": {
+          "en": "shi"
+         },
+         "wrong": [
+          {
+           "en": "su"
+          },
+          {
+           "en": "chi"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "marks",
+       "title": {
+        "en": "Marks and small kana"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Two small marks change a kana's sound. ゛(dakuten) voices it: か→が, さ→ざ, た→だ, は→ば. ゜(handakuten) turns h into p: は→ぱ.\n\nSmall ゃ ゅ ょ after an i-kana make one beat: き + ゃ is きゃ (kya), し + ょ is しょ (sho). Compare びょういん (hospital) and びよういん (hair salon)."
+         },
+         "examples": [
+          {
+           "text": "がっこう",
+           "reading": "gakkō",
+           "translation": {
+            "en": "school"
+           }
+          },
+          {
+           "text": "さんぽ",
+           "reading": "sanpo",
+           "translation": {
+            "en": "a walk (゜ makes ほ ぽ)"
+           }
+          },
+          {
+           "text": "きゃく",
+           "reading": "kyaku",
+           "translation": {
+            "en": "guest"
+           }
+          },
+          {
+           "text": "びょういん",
+           "reading": "byōin",
+           "translation": {
+            "en": "hospital"
+           }
+          },
+          {
+           "text": "びよういん",
+           "reading": "biyōin",
+           "translation": {
+            "en": "hair salon"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Long vowels are written with a second vowel kana:\n\nああ, いい, うう: おかあさん (mother), おにいさん (older brother), くうき (air).\nえい is usually said ee: せんせい (teacher) is sensee; ええ is written in a few words, like おねえさん (older sister).\nLong o is usually おう: がっこう, おとうさん (father); おお only in a few words, like おおきい (big) and とおい (far)."
+         },
+         "examples": [
+          {
+           "text": "おかあさん",
+           "reading": "okāsan",
+           "translation": {
+            "en": "mother"
+           }
+          },
+          {
+           "text": "おにいさん",
+           "reading": "onīsan",
+           "translation": {
+            "en": "older brother"
+           }
+          },
+          {
+           "text": "せんせい",
+           "reading": "sensei",
+           "translation": {
+            "en": "teacher (said sensee)"
+           }
+          },
+          {
+           "text": "おとうさん",
+           "reading": "otōsan",
+           "translation": {
+            "en": "father"
+           }
+          },
+          {
+           "text": "おおきい",
+           "reading": "ōkii",
+           "translation": {
+            "en": "big"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does ゛ do to か?"
+         },
+         "answer": {
+          "en": "Makes it が"
+         },
+         "wrong": [
+          {
+           "en": "Makes it ぱ"
+          },
+          {
+           "en": "Makes it long"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How many beats is きゃ?"
+         },
+         "answer": {
+          "en": "One"
+         },
+         "wrong": [
+          {
+           "en": "Two"
+          },
+          {
+           "en": "Three"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is long o usually written?"
+         },
+         "answer": {
+          "en": "おう, as in がっこう"
+         },
+         "wrong": [
+          {
+           "en": "おお, as in がっこお"
+          },
+          {
+           "en": "おー"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "particles",
+       "title": {
+        "en": "Three particles read differently"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Three kana are read differently when they are particles: は is read wa, へ is read e, and を (only ever a particle) is read o. You see the first one in the greeting こんにちは, which ends in wa."
+         },
+         "examples": [
+          {
+           "text": "こんにちは",
+           "reading": "konnichiwa",
+           "translation": {
+            "en": "hello (は read wa)"
+           }
+          },
+          {
+           "text": "わたしは",
+           "reading": "watashi wa",
+           "translation": {
+            "en": "as for me (は read wa)"
+           }
+          },
+          {
+           "text": "がっこうへ",
+           "reading": "gakkō e",
+           "translation": {
+            "en": "to school (へ read e)"
+           }
+          },
+          {
+           "text": "みずを",
+           "reading": "mizu o",
+           "translation": {
+            "en": "water (as the object; を read o)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is the は of こんにちは read?"
+         },
+         "answer": {
+          "en": "wa"
+         },
+         "wrong": [
+          {
+           "en": "ha"
+          },
+          {
+           "en": "ga"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "phrases",
+       "title": {
+        "en": "First phrases"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "You can already read the phrases you need on day one. Read each, then listen."
+         },
+         "examples": [
+          {
+           "text": "おはようございます",
+           "reading": "ohayō gozaimasu",
+           "translation": {
+            "en": "good morning (polite)"
+           }
+          },
+          {
+           "text": "こんにちは",
+           "reading": "konnichiwa",
+           "translation": {
+            "en": "hello"
+           }
+          },
+          {
+           "text": "こんばんは",
+           "reading": "konbanwa",
+           "translation": {
+            "en": "good evening"
+           }
+          },
+          {
+           "text": "ありがとうございます",
+           "reading": "arigatō gozaimasu",
+           "translation": {
+            "en": "thank you (polite)"
+           }
+          },
+          {
+           "text": "すみません",
+           "reading": "sumimasen",
+           "translation": {
+            "en": "excuse me; sorry"
+           }
+          },
+          {
+           "text": "さようなら",
+           "reading": "sayōnara",
+           "translation": {
+            "en": "goodbye (for a long time)"
+           }
+          },
+          {
+           "text": "はい",
+           "reading": "hai",
+           "translation": {
+            "en": "yes"
+           }
+          },
+          {
+           "text": "いいえ",
+           "reading": "iie",
+           "translation": {
+            "en": "no"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do you say in the morning?"
+         },
+         "answer": {
+          "en": "おはようございます"
+         },
+         "wrong": [
+          {
+           "en": "こんばんは"
+          },
+          {
+           "en": "さようなら"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which says excuse me?"
+         },
+         "answer": {
+          "en": "すみません"
+         },
+         "wrong": [
+          {
+           "en": "ありがとうございます"
+          },
+          {
+           "en": "いいえ"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "がっこう",
+        "へ"
+       ],
+       "reading": "gakkō e",
+       "translation": {
+        "en": "to school"
+       }
+      },
+      {
+       "tiles": [
+        "ありがとう",
+        "ございます"
+       ],
+       "reading": "arigatō gozaimasu",
+       "translation": {
+        "en": "thank you (polite)"
+       }
+      },
+      {
+       "tiles": [
+        "みず",
+        "を",
+        "ください"
+       ],
+       "reading": "mizu o kudasai",
+       "translation": {
+        "en": "water, please"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ja-start-numbers",
+     "title": {
+      "en": "Numbers 1 to 10 and counting"
+     },
      "test": false,
-     "characters": []
+     "characters": [
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六",
+      "七",
+      "八",
+      "九",
+      "十"
+     ],
+     "notes": [
+      {
+       "id": "counting",
+       "title": {
+        "en": "Counting past ten"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese numbers say the tens, then the units. Eleven is ten-one, 十一; twenty is two-ten, 二十; thirty-five is three-ten-five, 三十五. With these ten kanji you can say every number up to 99."
+         },
+         "examples": [
+          {
+           "text": "十一",
+           "reading": "じゅういち",
+           "translation": {
+            "en": "11"
+           }
+          },
+          {
+           "text": "二十",
+           "reading": "にじゅう",
+           "translation": {
+            "en": "20"
+           }
+          },
+          {
+           "text": "三十五",
+           "reading": "さんじゅうご",
+           "translation": {
+            "en": "35"
+           }
+          },
+          {
+           "text": "九十九",
+           "reading": "きゅうじゅうきゅう",
+           "translation": {
+            "en": "99"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Zero is ゼロ (written in katakana, which comes soon) or れい. Phone numbers are written in digits and read digit by digit, with の between the groups: 090-1234-5678 is ゼロきゅうゼロ の いちにさんよん の ごろくななはち. People often say まる for 0 and stretch 2 and 5 to にー and ごー."
+         },
+         "examples": [
+          {
+           "text": "ゼロ",
+           "reading": "zero",
+           "translation": {
+            "en": "zero"
+           }
+          },
+          {
+           "text": "090",
+           "reading": "ゼロきゅうゼロ",
+           "translation": {
+            "en": "090 (a mobile number starts like this)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you write 68?"
+         },
+         "answer": {
+          "en": "六十八"
+         },
+         "wrong": [
+          {
+           "en": "八十六"
+          },
+          {
+           "en": "六八"
+          },
+          {
+           "en": "十六八"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 四十七?"
+         },
+         "answer": {
+          "en": "47"
+         },
+         "wrong": [
+          {
+           "en": "74"
+          },
+          {
+           "en": "407"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "four-seven-nine",
+       "title": {
+        "en": "Two readings for 4, 7 and 9"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "(In this unit 月 means month: 四月 is the fourth month, April. つ after a number counts things.)\n\nThree numbers have two readings: 4 is よん or し, 7 is なな or しち, 9 is きゅう or く. In numbers like 40, 47, 70 and 90, say よん, なな and きゅう (よんじゅう, ななじゅう). Months use し, しち and く (しがつ, しちがつ, くがつ); hours are special: よじ, しちじ, くじ."
+         },
+         "examples": [
+          {
+           "text": "四",
+           "reading": "よん",
+           "translation": {
+            "en": "4 when counting"
+           }
+          },
+          {
+           "text": "四月",
+           "reading": "しがつ",
+           "translation": {
+            "en": "April"
+           }
+          },
+          {
+           "text": "七月",
+           "reading": "しちがつ",
+           "translation": {
+            "en": "July"
+           }
+          },
+          {
+           "text": "九月",
+           "reading": "くがつ",
+           "translation": {
+            "en": "September"
+           }
+          },
+          {
+           "text": "九時",
+           "reading": "くじ",
+           "translation": {
+            "en": "9 o'clock"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 四十 (40) read?"
+         },
+         "answer": {
+          "en": "よんじゅう"
+         },
+         "wrong": [
+          {
+           "en": "しじゅう"
+          },
+          {
+           "en": "よじゅう"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 九月 (September) read?"
+         },
+         "answer": {
+          "en": "くがつ"
+         },
+         "wrong": [
+          {
+           "en": "きゅうがつ"
+          },
+          {
+           "en": "ここのつがつ"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "native",
+       "title": {
+        "en": "Two counting systems"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Next to いち, に, さん (from Chinese), Japanese has its own numbers, used to count things up to ten: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. Ten is とお, without つ. From eleven on, only the first system is used, with a counter: 十一こ (じゅういっこ), eleven things."
+         },
+         "examples": [
+          {
+           "text": "一つ",
+           "reading": "ひとつ",
+           "translation": {
+            "en": "one (thing)"
+           }
+          },
+          {
+           "text": "二つ",
+           "reading": "ふたつ",
+           "translation": {
+            "en": "two (things)"
+           }
+          },
+          {
+           "text": "三つ",
+           "reading": "みっつ",
+           "translation": {
+            "en": "three (things)"
+           }
+          },
+          {
+           "text": "九つ",
+           "reading": "ここのつ",
+           "translation": {
+            "en": "nine (things)"
+           }
+          },
+          {
+           "text": "十",
+           "reading": "とお",
+           "translation": {
+            "en": "ten (things)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say ten things?"
+         },
+         "answer": {
+          "en": "とお"
+         },
+         "wrong": [
+          {
+           "en": "とおつ"
+          },
+          {
+           "en": "じゅうつ"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "四",
+        "十",
+        "七"
+       ],
+       "reading": "よんじゅうなな",
+       "translation": {
+        "en": "47"
+       }
+      },
+      {
+       "tiles": [
+        "九",
+        "十",
+        "三"
+       ],
+       "reading": "きゅうじゅうさん",
+       "translation": {
+        "en": "93"
+       }
+      },
+      {
+       "tiles": [
+        "十",
+        "八"
+       ],
+       "reading": "じゅうはち",
+       "translation": {
+        "en": "18"
+       }
+      },
+      {
+       "tiles": [
+        "六",
+        "十",
+        "二"
+       ],
+       "reading": "ろくじゅうに",
+       "translation": {
+        "en": "62"
+       }
+      }
+     ]
     },
     {
      "id": "ja-start-katakana",
      "title": {
       "en": "Katakana"
      },
+     "test": false,
      "scripts": [
       "katakana"
      ],
+     "characters": [],
+     "notes": [
+      {
+       "id": "uses",
+       "title": {
+        "en": "What katakana is for"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Katakana has the same sounds as hiragana, in sharper, more angular shapes. It writes words from other languages (コーヒー, coffee; テレビ, television), foreign names (アンナ, ロンドン), the sounds of things (ワンワン, woof), and words someone wants to stand out, as italics do in English."
+         },
+         "examples": [
+          {
+           "text": "コーヒー",
+           "reading": "kōhī",
+           "translation": {
+            "en": "coffee"
+           }
+          },
+          {
+           "text": "テレビ",
+           "reading": "terebi",
+           "translation": {
+            "en": "television"
+           }
+          },
+          {
+           "text": "アンナ",
+           "reading": "anna",
+           "translation": {
+            "en": "Anna"
+           }
+          },
+          {
+           "text": "ロンドン",
+           "reading": "rondon",
+           "translation": {
+            "en": "London"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word would be written in katakana?"
+         },
+         "answer": {
+          "en": "テレビ (television)"
+         },
+         "wrong": [
+          {
+           "en": "ありがとう (thank you)"
+          },
+          {
+           "en": "すみません (excuse me)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "long-and-new",
+       "title": {
+        "en": "The long bar and new combinations"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "In katakana a long vowel is a bar, ー: コーヒー is ko-o-hi-i. Small vowels make sounds Japanese did not have: ティ (ti), ファ (fa), ウィ (wi). You only need to recognise these for now."
+         },
+         "examples": [
+          {
+           "text": "コーヒー",
+           "reading": "kōhī",
+           "translation": {
+            "en": "coffee: ー makes the vowel long"
+           }
+          },
+          {
+           "text": "パーティー",
+           "reading": "pātī",
+           "translation": {
+            "en": "party"
+           }
+          },
+          {
+           "text": "ファイル",
+           "reading": "fairu",
+           "translation": {
+            "en": "file"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does ー do?"
+         },
+         "answer": {
+          "en": "Makes the vowel before it long"
+         },
+         "wrong": [
+          {
+           "en": "Doubles the next consonant"
+          },
+          {
+           "en": "Marks a pause"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "lookalikes",
+       "title": {
+        "en": "Lookalikes"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Some katakana look alike: シ (shi) and ツ (tsu), ソ (so) and ン (n). In シ and ン the last stroke goes up from bottom left; in ツ and ソ the strokes come down from the top. Also: ク, ケ and タ; ワ, ウ and フ; ス and ヌ; チ and テ.\n\nSome katakana look like kanji: ニ (ni) and 二 (two), ハ (ha) and 八 (eight), which you know; ロ (ro) and 口 (mouth), in the next unit; and later エ (e) and 工 (craft), カ (ka) and 力 (power), タ (ta) and 夕 (evening). The kanji is usually a little larger and squarer."
+         },
+         "examples": [
+          {
+           "text": "シ ツ",
+           "reading": "shi tsu",
+           "translation": {
+            "en": "shi, tsu"
+           }
+          },
+          {
+           "text": "ソ ン",
+           "reading": "so n",
+           "translation": {
+            "en": "so, n"
+           }
+          },
+          {
+           "text": "ニ 二",
+           "reading": "ni ni",
+           "translation": {
+            "en": "the katakana ni and the kanji two"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which one is tsu?"
+         },
+         "answer": {
+          "en": "ツ"
+         },
+         "wrong": [
+          {
+           "en": "シ"
+          },
+          {
+           "en": "ソ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which one is n?"
+         },
+         "answer": {
+          "en": "ン"
+         },
+         "wrong": [
+          {
+           "en": "ソ"
+          },
+          {
+           "en": "シ"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "romaji",
+       "title": {
+        "en": "Keep romaji, or kana only?"
+       },
+       "after": "script",
+       "choice": "reading",
+       "pages": [
+        {
+         "body": {
+          "en": "Romaji is Japanese in Latin letters, in the Hepburn spelling: konnichiwa. Japanese people rarely read it: you see it on station signs and passports, and people type Japanese with it.\n\nYou can now read both kana sets, and learners who keep romaji longer read kana more slowly. Most textbooks drop it after the first chapters. Turn it off once reading kana feels possible, even if slow; you can turn it back on at any time in Settings."
+         },
+         "examples": [
+          {
+           "text": "こんにちは",
+           "reading": "konnichiwa",
+           "translation": {
+            "en": "hello: the romaji line goes away with kana only"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "コーヒー",
+        "を",
+        "ください"
+       ],
+       "reading": "kōhī o kudasai",
+       "translation": {
+        "en": "coffee, please"
+       }
+      },
+      {
+       "tiles": [
+        "アンナ",
+        "さん"
+       ],
+       "reading": "Anna-san",
+       "translation": {
+        "en": "Anna (another person's name, with さん)"
+       }
+      },
+      {
+       "tiles": [
+        "パーティー",
+        "へ"
+       ],
+       "reading": "pātī e",
+       "translation": {
+        "en": "to the party"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ja-start-kanji",
+     "title": {
+      "en": "Pictures and strokes: the first kanji"
+     },
      "test": false,
-     "characters": []
+     "characters": [
+      "人",
+      "口",
+      "日",
+      "月",
+      "山",
+      "木",
+      "本",
+      "子",
+      "大",
+      "小",
+      "中",
+      "上",
+      "下"
+     ],
+     "notes": [
+      {
+       "id": "built",
+       "title": {
+        "en": "How kanji are built"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Some kanji began as pictures: 山 a mountain, 木 a tree, 日 the sun, 月 the moon, 口 a mouth, 人 a person walking. Some show an idea: 上 above and 下 below, 中 a line through the middle, and 本 a tree with a mark at its root: origin; later also book.\n\nMost kanji are built from parts: one hints at the meaning, another often at the sound. You will see the same parts again and again."
+         },
+         "examples": [
+          {
+           "text": "山",
+           "reading": "やま",
+           "translation": {
+            "en": "mountain"
+           }
+          },
+          {
+           "text": "木",
+           "reading": "き",
+           "translation": {
+            "en": "tree"
+           }
+          },
+          {
+           "text": "本",
+           "reading": "ほん",
+           "translation": {
+            "en": "book; origin"
+           }
+          },
+          {
+           "text": "日本",
+           "reading": "にほん",
+           "translation": {
+            "en": "Japan (the origin of the sun)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which kanji began as a picture of a tree?"
+         },
+         "answer": {
+          "en": "木"
+         },
+         "wrong": [
+          {
+           "en": "本"
+          },
+          {
+           "en": "大"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "readings",
+       "title": {
+        "en": "On and kun readings"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Most kanji have more than one reading. On readings (音読み) came from Chinese and are used mostly in words of two or more kanji; kun readings (訓読み) are native Japanese words. A kanji usually has one or more of each, and some have only one kind.\n\n人 is ひと on its own (a person), じん after a country (日本人, a Japanese person) and にん when counting (三人, three people). Furigana, small kana beside the kanji, show which reading is meant; this course shows them until you know the word."
+         },
+         "examples": [
+          {
+           "text": "人",
+           "reading": "ひと",
+           "translation": {
+            "en": "person (kun)"
+           }
+          },
+          {
+           "text": "日本人",
+           "reading": "にほんじん",
+           "translation": {
+            "en": "a Japanese person (on)"
+           }
+          },
+          {
+           "text": "山",
+           "reading": "やま",
+           "translation": {
+            "en": "mountain (kun)"
+           }
+          },
+          {
+           "text": "大きい",
+           "reading": "おおきい",
+           "translation": {
+            "en": "big (kun)"
+           }
+          },
+          {
+           "text": "三人",
+           "reading": "さんにん",
+           "translation": {
+            "en": "three people (on, as a counter)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 人 read in 日本人?"
+         },
+         "answer": {
+          "en": "じん"
+         },
+         "wrong": [
+          {
+           "en": "ひと"
+          },
+          {
+           "en": "にん"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do furigana show?"
+         },
+         "answer": {
+          "en": "How a kanji is read"
+         },
+         "wrong": [
+          {
+           "en": "What it means"
+          },
+          {
+           "en": "Its stroke order"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "strokes",
+       "title": {
+        "en": "Stroke order"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Every kanji is written in a fixed stroke order. Four rules cover most of it: top before bottom; left before right; a horizontal stroke before a vertical one that crosses it; and a frame closes last (口, 日)."
+         },
+         "examples": [
+          {
+           "text": "十",
+           "reading": "じゅう",
+           "translation": {
+            "en": "ten: the horizontal first"
+           }
+          },
+          {
+           "text": "口",
+           "reading": "くち",
+           "translation": {
+            "en": "mouth: the bottom of the frame last"
+           }
+          },
+          {
+           "text": "三",
+           "reading": "さん",
+           "translation": {
+            "en": "three: top to bottom"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which stroke of 口 comes last?"
+         },
+         "answer": {
+          "en": "The bottom line"
+         },
+         "wrong": [
+          {
+           "en": "The left side"
+          },
+          {
+           "en": "The top line"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ja-start-days",
+     "title": {
+      "en": "Days and today"
+     },
+     "test": false,
+     "characters": [
+      "火",
+      "水",
+      "金",
+      "土",
+      "曜",
+      "今",
+      "明",
+      "昨",
+      "何"
+     ],
+     "notes": [
+      {
+       "id": "week",
+       "title": {
+        "en": "The days of the week"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "The days of the week are named after the moon, the sun and the five elements, each with 曜日 (day of the week): 月曜日 Monday (moon), 火曜日 Tuesday (fire), 水曜日 Wednesday (water), 木曜日 Thursday (wood), 金曜日 Friday (metal, gold), 土曜日 Saturday (earth), 日曜日 Sunday (sun).\n\n曜 has 18 strokes: for now, learn to recognise it."
+         },
+         "examples": [
+          {
+           "text": "月曜日",
+           "reading": "げつようび",
+           "translation": {
+            "en": "Monday"
+           }
+          },
+          {
+           "text": "火曜日",
+           "reading": "かようび",
+           "translation": {
+            "en": "Tuesday"
+           }
+          },
+          {
+           "text": "水曜日",
+           "reading": "すいようび",
+           "translation": {
+            "en": "Wednesday"
+           }
+          },
+          {
+           "text": "木曜日",
+           "reading": "もくようび",
+           "translation": {
+            "en": "Thursday"
+           }
+          },
+          {
+           "text": "金曜日",
+           "reading": "きんようび",
+           "translation": {
+            "en": "Friday"
+           }
+          },
+          {
+           "text": "土曜日",
+           "reading": "どようび",
+           "translation": {
+            "en": "Saturday"
+           }
+          },
+          {
+           "text": "日曜日",
+           "reading": "にちようび",
+           "translation": {
+            "en": "Sunday"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 水曜日?"
+         },
+         "answer": {
+          "en": "Wednesday"
+         },
+         "wrong": [
+          {
+           "en": "Tuesday"
+          },
+          {
+           "en": "Thursday"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which day is fire?"
+         },
+         "answer": {
+          "en": "火曜日 (Tuesday)"
+         },
+         "wrong": [
+          {
+           "en": "金曜日 (Friday)"
+          },
+          {
+           "en": "土曜日 (Saturday)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "desu",
+       "title": {
+        "en": "It is …: です and か"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "A polite sentence ends in です (is): 月曜日です, it's Monday. は (read wa) marks what you talk about: 明日は月曜日です, tomorrow is Monday. Past is でした (was). To say is not, use じゃないです, or the more formal じゃありません, which you will see in textbooks."
+         },
+         "examples": [
+          {
+           "text": "月曜日です。",
+           "reading": "げつようびです。",
+           "translation": {
+            "en": "It's Monday."
+           }
+          },
+          {
+           "text": "月曜日でした。",
+           "reading": "げつようびでした。",
+           "translation": {
+            "en": "It was Monday."
+           }
+          },
+          {
+           "text": "月曜日じゃないです。",
+           "reading": "げつようびじゃないです。",
+           "translation": {
+            "en": "It isn't Monday."
+           }
+          },
+          {
+           "text": "月曜日じゃありません。",
+           "reading": "げつようびじゃありません。",
+           "translation": {
+            "en": "It isn't Monday (more formal)."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Add か to the end to make a question; the word order stays the same. Answer with はい (yes) or いいえ (no)."
+         },
+         "examples": [
+          {
+           "text": "火曜日ですか。",
+           "reading": "かようびですか。",
+           "translation": {
+            "en": "Is it Tuesday?"
+           }
+          },
+          {
+           "text": "はい、火曜日です。",
+           "reading": "はい、かようびです。",
+           "translation": {
+            "en": "Yes, it's Tuesday."
+           }
+          },
+          {
+           "text": "いいえ、水曜日です。",
+           "reading": "いいえ、すいようびです。",
+           "translation": {
+            "en": "No, it's Wednesday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say it isn't Monday?"
+         },
+         "answer": {
+          "en": "月曜日じゃないです。"
+         },
+         "wrong": [
+          {
+           "en": "月曜日です。"
+          },
+          {
+           "en": "じゃない月曜日です。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you make a question?"
+         },
+         "answer": {
+          "en": "Add か at the end"
+         },
+         "wrong": [
+          {
+           "en": "Put か at the start"
+          },
+          {
+           "en": "Change the word order"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does でした mean?"
+         },
+         "answer": {
+          "en": "was"
+         },
+         "wrong": [
+          {
+           "en": "is"
+          },
+          {
+           "en": "is not"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "today",
+       "title": {
+        "en": "Today, tomorrow, yesterday"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Some words have a special reading of the whole word, not of each kanji: 今日 is きょう (today), 明日 is あした (tomorrow), 昨日 is きのう (yesterday).\n\nTo ask the day, use 何 (what): 今日は何曜日ですか, what day is it today?"
+         },
+         "examples": [
+          {
+           "text": "今日",
+           "reading": "きょう",
+           "translation": {
+            "en": "today"
+           }
+          },
+          {
+           "text": "明日",
+           "reading": "あした",
+           "translation": {
+            "en": "tomorrow"
+           }
+          },
+          {
+           "text": "昨日",
+           "reading": "きのう",
+           "translation": {
+            "en": "yesterday"
+           }
+          },
+          {
+           "text": "今日は何曜日ですか。",
+           "reading": "きょうは なんようびですか。",
+           "translation": {
+            "en": "What day is it today?"
+           }
+          },
+          {
+           "text": "今日は月曜日です。",
+           "reading": "きょうは げつようびです。",
+           "translation": {
+            "en": "Today is Monday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 明日 read?"
+         },
+         "answer": {
+          "en": "あした"
+         },
+         "wrong": [
+          {
+           "en": "めいにち"
+          },
+          {
+           "en": "あすび"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 昨日 mean?"
+         },
+         "answer": {
+          "en": "Yesterday"
+         },
+         "wrong": [
+          {
+           "en": "Tomorrow"
+          },
+          {
+           "en": "Today"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "今日",
+        "は",
+        "月曜日",
+        "です"
+       ],
+       "reading": "きょうは げつようびです。",
+       "translation": {
+        "en": "Today is Monday."
+       }
+      },
+      {
+       "tiles": [
+        "明日",
+        "は",
+        "何曜日",
+        "ですか"
+       ],
+       "reading": "あしたは なんようびですか。",
+       "translation": {
+        "en": "What day is it tomorrow?"
+       }
+      },
+      {
+       "tiles": [
+        "昨日",
+        "は",
+        "日曜日",
+        "でした"
+       ],
+       "reading": "きのうは にちようびでした。",
+       "translation": {
+        "en": "Yesterday was Sunday."
+       }
+      }
+     ]
+    },
+    {
+     "id": "ja-start-dates",
+     "title": {
+      "en": "Dates and time"
+     },
+     "test": false,
+     "characters": [
+      "年",
+      "時",
+      "半",
+      "毎"
+     ],
+     "notes": [
+      {
+       "id": "months",
+       "title": {
+        "en": "Months and dates"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Months are numbers with 月: 一月 is January, 十二月 December (remember 四月 しがつ, 七月 しちがつ, 九月 くがつ). Dates go from big to small: year, month, day. In horizontal writing the numbers are usually Arabic digits: 2026年12月14日."
+         },
+         "examples": [
+          {
+           "text": "一月",
+           "reading": "いちがつ",
+           "translation": {
+            "en": "January"
+           }
+          },
+          {
+           "text": "四月",
+           "reading": "しがつ",
+           "translation": {
+            "en": "April"
+           }
+          },
+          {
+           "text": "2026年12月14日",
+           "reading": "にせんにじゅうろくねん じゅうにがつ じゅうよっか",
+           "translation": {
+            "en": "14 December 2026"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Days of the month use 日, and the first ten have their own readings: ついたち (1st), ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか (10th). From 11 on it is number + にち (十一日 じゅういちにち), with しち and く for 7 and 9 (十七日 じゅうしちにち, 十九日 じゅうくにち), except 14 じゅうよっか, 20 はつか and 24 にじゅうよっか."
+         },
+         "examples": [
+          {
+           "text": "一日",
+           "reading": "ついたち",
+           "translation": {
+            "en": "the 1st"
+           }
+          },
+          {
+           "text": "一日",
+           "reading": "いちにち",
+           "translation": {
+            "en": "one day (another word, same kanji)"
+           }
+          },
+          {
+           "text": "二日",
+           "reading": "ふつか",
+           "translation": {
+            "en": "the 2nd"
+           }
+          },
+          {
+           "text": "十日",
+           "reading": "とおか",
+           "translation": {
+            "en": "the 10th"
+           }
+          },
+          {
+           "text": "十四日",
+           "reading": "じゅうよっか",
+           "translation": {
+            "en": "the 14th"
+           }
+          },
+          {
+           "text": "二十日",
+           "reading": "はつか",
+           "translation": {
+            "en": "the 20th"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 十四日 (the 14th) read?"
+         },
+         "answer": {
+          "en": "じゅうよっか"
+         },
+         "wrong": [
+          {
+           "en": "じゅうよんにち"
+          },
+          {
+           "en": "じゅうしにち"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 一日 (the 1st of the month) read?"
+         },
+         "answer": {
+          "en": "ついたち"
+         },
+         "wrong": [
+          {
+           "en": "いちにち"
+          },
+          {
+           "en": "ひとつび"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which order is right?"
+         },
+         "answer": {
+          "en": "Year, month, day"
+         },
+         "wrong": [
+          {
+           "en": "Day, month, year"
+          },
+          {
+           "en": "Month, day, year"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "clock",
+       "title": {
+        "en": "What time is it?"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Hours are a number with 時: 一時, 二時, 三時. Three hours are special: 四時 よじ (not よんじ), 七時 しちじ, 九時 くじ. Half past is 半: 三時半. ごぜん (a.m.) and ごご (p.m.) come before the time; their kanji come later. In everyday speech 七時 is often ななじ.\n\n何時ですか asks what time it is."
+         },
+         "examples": [
+          {
+           "text": "四時",
+           "reading": "よじ",
+           "translation": {
+            "en": "4 o'clock"
+           }
+          },
+          {
+           "text": "七時",
+           "reading": "しちじ",
+           "translation": {
+            "en": "7 o'clock"
+           }
+          },
+          {
+           "text": "九時",
+           "reading": "くじ",
+           "translation": {
+            "en": "9 o'clock"
+           }
+          },
+          {
+           "text": "三時半",
+           "reading": "さんじはん",
+           "translation": {
+            "en": "half past three"
+           }
+          },
+          {
+           "text": "何時ですか。",
+           "reading": "なんじですか。",
+           "translation": {
+            "en": "What time is it?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 四時 read?"
+         },
+         "answer": {
+          "en": "よじ"
+         },
+         "wrong": [
+          {
+           "en": "よんじ"
+          },
+          {
+           "en": "しじ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 二時半?"
+         },
+         "answer": {
+          "en": "Half past two"
+         },
+         "wrong": [
+          {
+           "en": "Half past twelve"
+          },
+          {
+           "en": "A quarter past two"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "timeframes",
+       "title": {
+        "en": "Every day, this year"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "毎 means every: 毎日 (まいにち) every day, 毎年 (まいとし or まいねん, both heard) every year, 毎月 (まいつき) every month. 今 makes this: 今月 (こんげつ) this month, and 今年, read ことし as a whole word like 今日. 来年 (らいねん) is next year, and 去年 (きょねん) last year; you will meet their kanji later."
+         },
+         "examples": [
+          {
+           "text": "毎日",
+           "reading": "まいにち",
+           "translation": {
+            "en": "every day"
+           }
+          },
+          {
+           "text": "今年",
+           "reading": "ことし",
+           "translation": {
+            "en": "this year"
+           }
+          },
+          {
+           "text": "今月",
+           "reading": "こんげつ",
+           "translation": {
+            "en": "this month"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 毎日 mean?"
+         },
+         "answer": {
+          "en": "Every day"
+         },
+         "wrong": [
+          {
+           "en": "Today"
+          },
+          {
+           "en": "One day"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "今",
+        "何時",
+        "ですか"
+       ],
+       "reading": "いま なんじですか。",
+       "translation": {
+        "en": "What time is it now?"
+       }
+      },
+      {
+       "tiles": [
+        "今日",
+        "は",
+        "十四日",
+        "です"
+       ],
+       "reading": "きょうは じゅうよっかです。",
+       "translation": {
+        "en": "Today is the 14th."
+       }
+      },
+      {
+       "tiles": [
+        "毎日",
+        "七時に",
+        "おきます"
+       ],
+       "reading": "まいにち しちじに おきます。",
+       "translation": {
+        "en": "I get up at seven every day."
+       }
+      }
+     ]
+    },
+    {
+     "id": "ja-start-counters",
+     "title": {
+      "en": "Counting things: counters"
+     },
+     "test": false,
+     "characters": [
+      "百",
+      "千",
+      "円"
+     ],
+     "notes": [
+      {
+       "id": "counters",
+       "title": {
+        "en": "Number and counter"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese nouns have no plural: りんご is an apple or apples. To say how many, every counted thing takes a counter after the number, a little like English two cups of tea, but for everything. For things in general use the native numbers: りんごを三つください, three apples, please.\n\nPeople take 人: ひとり, ふたり, then さんにん, よにん (not よんにん), ごにん. At a restaurant the waiter asks politely with 名様, 何名様ですか (how many people?), and you answer with 人: 二人です (two)."
+         },
+         "examples": [
+          {
+           "text": "りんごを三つください。",
+           "reading": "りんごを みっつ ください。",
+           "translation": {
+            "en": "Three apples, please."
+           }
+          },
+          {
+           "text": "一人",
+           "reading": "ひとり",
+           "translation": {
+            "en": "one person"
+           }
+          },
+          {
+           "text": "二人",
+           "reading": "ふたり",
+           "translation": {
+            "en": "two people"
+           }
+          },
+          {
+           "text": "四人",
+           "reading": "よにん",
+           "translation": {
+            "en": "four people"
+           }
+          },
+          {
+           "text": "何名様ですか。",
+           "reading": "なんめいさまですか。",
+           "translation": {
+            "en": "How many people? (restaurant)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Other counters change the number's sound. 本 counts long things (pens, bottles): いっぽん, にほん, さんぼん. まい counts flat things (paper, tickets): いちまい, にまい. Age is number + さい, with the same sound changes as 本 (いっさい, はっさい, じゅっさい); はたち (20) is special. 二本 (にほん) sounds just like 日本, Japan.\n\nTo ask how many: いくつ (things), 何人 (なんにん, people), いくら (how much money)."
+         },
+         "examples": [
+          {
+           "text": "一本",
+           "reading": "いっぽん",
+           "translation": {
+            "en": "one (long thing)"
+           }
+          },
+          {
+           "text": "三本",
+           "reading": "さんぼん",
+           "translation": {
+            "en": "three (long things)"
+           }
+          },
+          {
+           "text": "いくつですか。",
+           "translation": {
+            "en": "How many?"
+           }
+          },
+          {
+           "text": "いくらですか。",
+           "translation": {
+            "en": "How much is it?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say four people?"
+         },
+         "answer": {
+          "en": "よにん"
+         },
+         "wrong": [
+          {
+           "en": "よんにん"
+          },
+          {
+           "en": "よっつ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which means three apples, please?"
+         },
+         "answer": {
+          "en": "りんごを三つください。"
+         },
+         "wrong": [
+          {
+           "en": "りんごを三ください。"
+          },
+          {
+           "en": "三りんごください。"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "money",
+       "title": {
+        "en": "Hundreds, thousands and yen"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "百 is a hundred and 千 a thousand. Some change their sound: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく; 三千 さんぜん, 八千 はっせん. Prices are a number with 円 (yen, read えん): 百円, 五百円."
+         },
+         "examples": [
+          {
+           "text": "百円",
+           "reading": "ひゃくえん",
+           "translation": {
+            "en": "100 yen"
+           }
+          },
+          {
+           "text": "三百円",
+           "reading": "さんびゃくえん",
+           "translation": {
+            "en": "300 yen"
+           }
+          },
+          {
+           "text": "六百",
+           "reading": "ろっぴゃく",
+           "translation": {
+            "en": "600"
+           }
+          },
+          {
+           "text": "八百",
+           "reading": "はっぴゃく",
+           "translation": {
+            "en": "800"
+           }
+          },
+          {
+           "text": "三千円",
+           "reading": "さんぜんえん",
+           "translation": {
+            "en": "3,000 yen"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 三百 read?"
+         },
+         "answer": {
+          "en": "さんびゃく"
+         },
+         "wrong": [
+          {
+           "en": "さんひゃく"
+          },
+          {
+           "en": "さんぴゃく"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 五百円?"
+         },
+         "answer": {
+          "en": "500 yen"
+         },
+         "wrong": [
+          {
+           "en": "50 yen"
+          },
+          {
+           "en": "5,000 yen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "りんご",
+        "を",
+        "三つ",
+        "ください"
+       ],
+       "reading": "りんごを みっつ ください。",
+       "translation": {
+        "en": "Three apples, please."
+       }
+      },
+      {
+       "tiles": [
+        "二人",
+        "です"
+       ],
+       "reading": "ふたりです。",
+       "translation": {
+        "en": "Two people. (at a restaurant)"
+       }
+      },
+      {
+       "tiles": [
+        "三百",
+        "円",
+        "です"
+       ],
+       "reading": "さんびゃくえんです。",
+       "translation": {
+        "en": "It's 300 yen."
+       }
+      }
+     ]
+    },
+    {
+     "id": "ja-start-sentences",
+     "title": {
+      "en": "First sentences"
+     },
+     "test": false,
+     "characters": [
+      "私",
+      "名",
+      "前"
+     ],
+     "notes": [
+      {
+       "id": "order",
+       "title": {
+        "en": "The verb comes last"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "A Japanese sentence ends with its verb: who, what, then the verb. Particles after each word say its role: は the topic, を the object. The subject is often left out when it is clear: 毎日コーヒーをのみます means (I) drink coffee every day.\n\nJapanese also leaves out you. あなた (you) exists, but sounds odd or rude with people you know: use their name with さん. Never add さん to your own name."
+         },
+         "examples": [
+          {
+           "text": "毎日コーヒーをのみます。",
+           "reading": "まいにち コーヒーを のみます。",
+           "translation": {
+            "en": "(I) drink coffee every day."
+           }
+          },
+          {
+           "text": "アンナさんは？",
+           "translation": {
+            "en": "And you, Anna? (to Anna)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where does the verb go?"
+         },
+         "answer": {
+          "en": "At the end"
+         },
+         "wrong": [
+          {
+           "en": "Second, as in English"
+          },
+          {
+           "en": "At the start"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is right when you introduce yourself?"
+         },
+         "answer": {
+          "en": "アンナです。"
+         },
+         "wrong": [
+          {
+           "en": "アンナさんです。"
+          },
+          {
+           "en": "あなたはアンナです。"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "no",
+       "title": {
+        "en": "の: my, your, Japan's"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "の joins two nouns: the first one owns or describes the second. 私の名前 is my name, 日本の山 a mountain of Japan, 山田さんの本 Yamada's book.\n\n私の名前はアンナです (my name is Anna) is correct but a little formal: in conversation people just say アンナです."
+         },
+         "examples": [
+          {
+           "text": "私の名前",
+           "reading": "わたしの なまえ",
+           "translation": {
+            "en": "my name"
+           }
+          },
+          {
+           "text": "山田さんの本",
+           "reading": "やまださんの ほん",
+           "translation": {
+            "en": "Mr or Ms Yamada's book"
+           }
+          },
+          {
+           "text": "私の名前はアンナです。",
+           "reading": "わたしの なまえは アンナです。",
+           "translation": {
+            "en": "My name is Anna (a little formal)."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 私の本 mean?"
+         },
+         "answer": {
+          "en": "My book"
+         },
+         "wrong": [
+          {
+           "en": "I am a book"
+          },
+          {
+           "en": "A book and me"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dialogue",
+       "title": {
+        "en": "A first conversation"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Meeting someone for the first time. Listen to each line, then read it."
+         },
+         "examples": [
+          {
+           "text": "はじめまして。アンナです。",
+           "translation": {
+            "en": "Nice to meet you. I'm Anna."
+           }
+          },
+          {
+           "text": "よろしくおねがいします。",
+           "reading": "よろしく おねがいします。",
+           "translation": {
+            "en": "I look forward to getting to know you."
+           }
+          },
+          {
+           "text": "はじめまして。山田です。",
+           "reading": "はじめまして。やまだです。",
+           "translation": {
+            "en": "Nice to meet you. I'm Yamada."
+           }
+          },
+          {
+           "text": "アンナさんは日本人ですか。",
+           "reading": "アンナさんは にほんじんですか。",
+           "translation": {
+            "en": "Are you Japanese, Anna?"
+           }
+          },
+          {
+           "text": "いいえ、日本人じゃないです。",
+           "reading": "いいえ、にほんじんじゃないです。",
+           "translation": {
+            "en": "No, I'm not Japanese."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "私",
+        "は",
+        "アンナ",
+        "です"
+       ],
+       "reading": "わたしは アンナです。",
+       "translation": {
+        "en": "I'm Anna."
+       }
+      },
+      {
+       "tiles": [
+        "今日",
+        "は",
+        "何曜日",
+        "ですか"
+       ],
+       "reading": "きょうは なんようびですか。",
+       "translation": {
+        "en": "What day is it today?"
+       }
+      },
+      {
+       "tiles": [
+        "アンナさん",
+        "は",
+        "日本人",
+        "ですか"
+       ],
+       "reading": "アンナさんは にほんじんですか。",
+       "translation": {
+        "en": "Are you Japanese, Anna?"
+       }
+      },
+      {
+       "tiles": [
+        "はじめまして",
+        "山田",
+        "です"
+       ],
+       "reading": "はじめまして。やまだです。",
+       "translation": {
+        "en": "Nice to meet you. I'm Yamada."
+       }
+      }
+     ]
     }
    ]
   },
@@ -83,8 +2838,6 @@
       "ja-grammar:n5-ne-yo"
      ],
      "characters": [
-      "人",
-      "大",
       "夫",
       "女",
       "願",
@@ -117,9 +2870,7 @@
       "ja-grammar:n5-dewa-arimasen"
      ],
      "characters": [
-      "私",
       "見",
-      "何",
       "物",
       "知",
       "待",
@@ -128,25 +2879,18 @@
       "事",
       "言",
       "葉",
-      "名",
-      "前",
       "意",
       "味",
       "書",
       "読",
-      "子",
       "供",
       "生",
       "働",
-      "一",
       "忙",
-      "二",
       "会",
       "社",
       "英",
       "語",
-      "日",
-      "本",
       "漢",
       "字",
       "辞",
@@ -178,15 +2922,12 @@
       "ja-grammar:n5-masu"
      ],
      "characters": [
-      "中",
       "後",
       "家",
-      "上",
       "部",
       "屋",
       "外",
       "近",
-      "下",
       "住",
       "遠",
       "窓",
@@ -268,32 +3009,16 @@
       "ja-grammar:n5-counters"
      ],
      "characters": [
-      "今",
       "少",
-      "時",
       "間",
-      "年",
       "全",
       "多",
       "番",
       "遅",
-      "昨",
       "早",
-      "毎",
-      "三",
       "去",
-      "十",
-      "四",
-      "五",
-      "半",
-      "百",
-      "六",
-      "千",
-      "七",
       "万",
-      "八",
       "朝",
-      "明",
       "号",
       "度"
      ],
@@ -337,8 +3062,6 @@
       "計",
       "来",
       "週",
-      "曜",
-      "月",
       "晩",
       "先"
      ],
@@ -416,8 +3139,6 @@
       "危",
       "座",
       "難",
-      "水",
-      "小",
       "店",
       "売",
       "茶",
@@ -453,14 +3174,12 @@
       "高",
       "切",
       "着",
-      "金",
       "服",
       "借",
       "貸",
       "色",
       "赤",
       "白",
-      "円",
       "黒",
       "安",
       "青",
@@ -601,14 +3320,12 @@
       "空",
       "海",
       "冷",
-      "山",
       "花",
       "古",
       "有",
       "雨",
       "寒",
       "犬",
-      "木",
       "猫",
       "魚",
       "春",
@@ -653,7 +3370,6 @@
       "楽",
       "元",
       "痛",
-      "口",
       "足",
       "面",
       "重",
@@ -713,9 +3429,6 @@
       "音",
       "旅",
       "雑",
-      "九",
-      "土",
-      "火",
       "絵"
      ],
      "text": {

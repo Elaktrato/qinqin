@@ -108,7 +108,8 @@ describe('needsDownscale', () => {
 });
 
 describe('aiReadable', () => {
-	const st = (over: Record<string, unknown>) => ({ available: true, active: { vision: true, model: 'm' }, ...over }) as never;
+	const st = (over: Record<string, unknown>) =>
+		({ available: true, active: { vision: true, model: 'm' }, ...over }) as never;
 	it('needs a working AI that can see photos', () => {
 		expect(aiReadable(st({}))).toBe(true);
 		expect(aiReadable(st({ active: { vision: false, model: 'deepseek-v4-pro' } }))).toBe(false);
@@ -117,7 +118,9 @@ describe('aiReadable', () => {
 		expect(aiReadable(null)).toBe(false);
 	});
 	it('says which model cannot read photos', () => {
-		expect(noVisionText(st({ active: { vision: false, model: 'deepseek-v4-pro' } }))).toBe("deepseek-v4-pro can't read photos.");
+		expect(noVisionText(st({ active: { vision: false, model: 'deepseek-v4-pro' } }))).toBe(
+			"deepseek-v4-pro can't read photos."
+		);
 		expect(noVisionText(st({}))).toBeNull();
 		expect(noVisionText(st({ available: false, active: { vision: false, model: 'x' } }))).toBeNull();
 		expect(noVisionText(null)).toBeNull();
@@ -197,25 +200,34 @@ describe('offlineButtonLabel', () => {
 describe('verticalChoice (#152)', () => {
 	const ready = { available: true, languageReady: true, verticalReady: true };
 	it('is offered in a Japanese workspace only', () => {
-		expect(verticalChoice('ja', ready)).toEqual({ shown: true, disabled: false, note: expect.stringContaining('top to bottom') });
+		expect(verticalChoice('ja', ready)).toEqual({
+			shown: true,
+			disabled: false,
+			note: expect.stringContaining('top to bottom')
+		});
 		expect(verticalChoice('zh', ready).shown).toBe(false);
 		expect(verticalChoice('en', ready).shown).toBe(false);
 	});
 	it('is hidden while the capabilities load or without offline reading', () => {
 		expect(verticalChoice('ja', null).shown).toBe(false);
-		expect(verticalChoice('ja', { available: false, languageReady: false, verticalReady: false }).shown).toBe(false);
+		expect(verticalChoice('ja', { available: false, languageReady: false, verticalReady: false }).shown).toBe(
+			false
+		);
 	});
 	it('is disabled with the fallback when the server has no vertical model', () => {
 		const missing = verticalChoice('ja', { available: true, languageReady: true, verticalReady: false });
-		expect(missing).toEqual({ shown: true, disabled: true, note: expect.stringContaining('no model for vertical Japanese') });
+		expect(missing).toEqual({
+			shown: true,
+			disabled: true,
+			note: expect.stringContaining('no model for vertical Japanese')
+		});
 		// An older server without the field reads as no model.
 		expect(verticalChoice('ja', { available: true, languageReady: true }).disabled).toBe(true);
 	});
 });
 
 describe('transcribeErrorView (#152)', () => {
-	const missing = () =>
-		new ApiError(409, JSON.stringify({ error: 'ocr_language_missing', message: 'x' }));
+	const missing = () => new ApiError(409, JSON.stringify({ error: 'ocr_language_missing', message: 'x' }));
 	it('names the vertical model when a vertical read finds none', () => {
 		expect(transcribeErrorView(missing(), true).text).toMatch(/no model for vertical Japanese/);
 	});

@@ -17,10 +17,14 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 const SENTENCE = '私は水を飲みます。';
 
-async function readCards(learner: Learner): Promise<{ id: string; entryId: number; sentenceId: number | null; deletedAt: string | null }[]> {
-	const page = await learner.api.get<{ collections: { cards: { id: string; kind: string; entryId: number; sentenceId: number | null; deletedAt: string | null }[] } }>(
-		`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`
-	);
+async function readCards(
+	learner: Learner
+): Promise<{ id: string; entryId: number; sentenceId: number | null; deletedAt: string | null }[]> {
+	const page = await learner.api.get<{
+		collections: {
+			cards: { id: string; kind: string; entryId: number; sentenceId: number | null; deletedAt: string | null }[];
+		};
+	}>(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`);
 	return page.collections.cards.filter((c) => c.kind === 'read' && c.deletedAt === null);
 }
 
@@ -29,7 +33,10 @@ async function tapIn(page: Page, text: string, word: string): Promise<void> {
 	await page.touchscreen.tap(at.x, at.y);
 }
 
-test('a book sentence becomes a Read the sentence card, studied with its AI translation and its new words', async ({ page, learner }) => {
+test('a book sentence becomes a Read the sentence card, studied with its AI translation and its new words', async ({
+	page,
+	learner
+}) => {
 	// 水 is in study (reviewed, not due today): the session has only the new read card.
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 }]);
 	const entryId = await learner.entryId('ja', '水');
@@ -50,7 +57,10 @@ test('a book sentence becomes a Read the sentence card, studied with its AI tran
 	await expect.poll(async () => (await readCards(learner)).map((c) => c.entryId)).toEqual([entryId]);
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page
+		.getByRole('dialog', { name: 'Study' })
+		.getByRole('button', { name: /^Start · / })
+		.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	const card = page.getByRole('article', { name: /^Read the sentence card/ });
 	await expect(card.getByText(SENTENCE, { exact: true })).toBeVisible();
@@ -91,7 +101,9 @@ test('a book sentence becomes a Read the sentence card, studied with its AI tran
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('I drink water.', { exact: true })).toBeVisible();
 	await expect(page.getByText('Translated by AI')).toHaveCount(0);
-	const entry = await learner.api.get<{ sentences: { hanzi: string; translation: string; translationAi?: unknown }[] }>(`/api/entries/${entryId}`);
+	const entry = await learner.api.get<{
+		sentences: { hanzi: string; translation: string; translationAi?: unknown }[];
+	}>(`/api/entries/${entryId}`);
 	expect(entry.sentences.find((s) => s.hanzi === SENTENCE)).toMatchObject({ translation: 'I drink water.' });
 	expect(entry.sentences.find((s) => s.hanzi === SENTENCE)?.translationAi ?? null).toBeNull();
 });

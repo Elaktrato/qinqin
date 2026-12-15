@@ -24,7 +24,14 @@
 
 	const chapterTitleId = $props.id();
 
-	const reader = new BookReader({ session, app, shortcuts: useShortcuts(), id: () => id, chapter: () => chapter, at: () => at });
+	const reader = new BookReader({
+		session,
+		app,
+		shortcuts: useShortcuts(),
+		id: () => id,
+		chapter: () => chapter,
+		at: () => at
+	});
 </script>
 
 <div class="page-body book" class:column={reader.book !== null && reader.rail.mode === 'column'}>
@@ -52,13 +59,17 @@
 			{#if reader.readings.failed > 0}
 				<p role="status">
 					{t('reader.book.readingsFailed')}
-					<button type="button" onclick={() => reader.retryReadings(`${id}:${chapter}:${reader.variant}`)}>{t('reader.words.tryAgain')}</button>
+					<button type="button" onclick={() => reader.retryReadings(`${id}:${chapter}:${reader.variant}`)}>
+						{t('reader.words.tryAgain')}
+					</button>
 				</p>
 			{/if}
 
 			{#if reader.chapterError}
 				<p class="error" role="alert">{reader.chapterError}</p>
-				<button type="button" onclick={() => reader.loadChapter(id, chapter)}>{t('reader.library.retry')}</button>
+				<button type="button" onclick={() => reader.loadChapter(id, chapter)}>
+					{t('reader.library.retry')}
+				</button>
 			{:else if !reader.content || reader.content.n !== chapter}
 				<p aria-live="polite">{t('reader.book.loadingChapter')}</p>
 			{:else}
@@ -77,7 +88,12 @@
 
 			<BookCredits book={reader.book} sourceUrl={reader.sourceUrl} />
 
-			<PopupStackView lookup={reader.lookup} studyWorkspaceId={reader.studyWorkspaceId} highlighter={reader.marks.highlighter} stateLine={reader.words.wordStateLine} />
+			<PopupStackView
+				lookup={reader.lookup}
+				studyWorkspaceId={reader.studyWorkspaceId}
+				highlighter={reader.marks.highlighter}
+				stateLine={reader.words.wordStateLine}
+			/>
 			<!-- An each over at most one item: a new key is a fresh editor, and
 			     the closing one keeps its own values while it is torn down. -->
 			{#each reader.marks.editor ? [reader.marks.editor] : [] as open (open.key)}

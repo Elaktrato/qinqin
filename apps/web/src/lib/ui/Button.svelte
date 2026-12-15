@@ -9,7 +9,7 @@
 	//            filled: the same fill as primary at the secondary height, for a second filled action that is not
 	//            the view's primary (rare)
 	//   tone     'default' | 'danger' (destructive: --readable-bad text; secondary keeps a --bad outline) | 'muted'
-//            (a quiet text action beside a destructive one: --readable-muted, e.g. "Leave")
+	//            (a quiet text action beside a destructive one: --readable-muted, e.g. "Leave")
 	//   type     'button' (default) | 'submit' | 'reset'
 	//   form     the id of the form a submit button belongs to (a Dialog action outside its form)
 	//   href     renders a link styled as the button
@@ -59,9 +59,9 @@
 </script>
 
 {#if href}
-	<a bind:this={element} class={classes} {href} {onclick} {...rest}
-		>{#if icon}<Icon name={icon} size="s" />{/if}{@render children()}</a
-	>
+	<a bind:this={element} class={classes} {href} {onclick} {...rest}>
+		{#if icon}<Icon name={icon} size="s" />{/if}{@render children()}
+	</a>
 {:else}
 	<button
 		bind:this={element}
@@ -71,8 +71,10 @@
 		disabled={disabled || busy}
 		aria-busy={busy ? 'true' : undefined}
 		{onclick}
-		{...rest}>{#if icon}<Icon name={icon} size="s" />{/if}{@render children()}</button
+		{...rest}
 	>
+		{#if icon}<Icon name={icon} size="s" />{/if}{@render children()}
+	</button>
 {/if}
 
 <style>

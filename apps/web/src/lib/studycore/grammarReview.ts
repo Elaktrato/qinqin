@@ -118,7 +118,8 @@ export function grammarReviewRound(
 ): GrammarRound {
 	const today = day.dayOf(now);
 	let newToday = 0;
-	for (const s of states.values()) if (s.firstReviewAt !== null && day.dayOf(s.firstReviewAt) === today) newToday += 1;
+	for (const s of states.values())
+		if (s.firstReviewAt !== null && day.dayOf(s.firstReviewAt) === today) newToday += 1;
 	const due: { point: string; at: number }[] = [];
 	const fresh: { point: string; at: number }[] = [];
 	for (const point of new Set(candidates)) {
@@ -152,7 +153,10 @@ export type ReviewExerciseKind = 'cloze' | 'order';
  * `reviews + lap + k` is even (lap = ⌊3 · reviews / E⌋), else word order, and takes the other kind when the example
  * cannot be the preferred one; an example that can be neither is skipped.
  */
-export function reviewPick(examples: readonly ReviewExample[], reviews: number): { example: string; kind: ReviewExerciseKind }[] {
+export function reviewPick(
+	examples: readonly ReviewExample[],
+	reviews: number
+): { example: string; kind: ReviewExerciseKind }[] {
 	const out: { example: string; kind: ReviewExerciseKind }[] = [];
 	const size = examples.length;
 	if (size === 0) return out;

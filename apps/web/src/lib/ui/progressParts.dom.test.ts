@@ -56,13 +56,19 @@ describe('ShareBar', () => {
 			'Flashcards 1 h 58 min',
 			'Grammar 28 min'
 		]);
-		expect([...container.querySelectorAll('.bar .part')].map((p) => p.className.match(/c\d/)![0])).toEqual(['c1', 'c3']);
+		expect([...container.querySelectorAll('.bar .part')].map((p) => p.className.match(/c\d/)![0])).toEqual([
+			'c1',
+			'c3'
+		]);
 		expect(container.querySelector('.bar')!.getAttribute('aria-hidden')).toBe('true');
 	});
 });
 
 describe('MonthDots', () => {
-	const cell = (day: string | null, over: Partial<{ future: boolean; today: boolean; vacation: boolean; share: number }> = {}) => ({
+	const cell = (
+		day: string | null,
+		over: Partial<{ future: boolean; today: boolean; vacation: boolean; share: number }> = {}
+	) => ({
 		day,
 		future: false,
 		today: false,
@@ -133,7 +139,17 @@ describe('DayStack', () => {
 		expect(container.querySelector('.axis .today')!.textContent).toBe('d1');
 		expect(container.querySelectorAll('.column')[0].querySelectorAll('.part')).toHaveLength(3);
 		const key = screen.getByRole('list', { name: 'Key' });
-		expect([...key.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Mature', 'Young', 'Learning', 'New']);
-		expect([...key.querySelectorAll('.swatch')].map((s) => s.classList[1])).toEqual(['mature', 'young', 'learning', 'fresh']);
+		expect([...key.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
+			'Mature',
+			'Young',
+			'Learning',
+			'New'
+		]);
+		expect([...key.querySelectorAll('.swatch')].map((s) => s.classList[1])).toEqual([
+			'mature',
+			'young',
+			'learning',
+			'fresh'
+		]);
 	});
 });

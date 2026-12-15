@@ -27,7 +27,14 @@ const SCHEMES: Scheme[] = [
 			{ id: 13, ord: 3, name: 'HSK 3' }
 		]
 	},
-	{ id: 2, name: 'JLPT kanji', unit: 'character', language: 'ja', packId: 'jlpt-kanji', levels: [{ id: 21, ord: 1, name: 'N5' }] }
+	{
+		id: 2,
+		name: 'JLPT kanji',
+		unit: 'character',
+		language: 'ja',
+		packId: 'jlpt-kanji',
+		levels: [{ id: 21, ord: 1, name: 'N5' }]
+	}
 ];
 
 function entry(id: number): EntryBase {
@@ -46,7 +53,11 @@ beforeEach(() => {
 		maxActive = Math.max(maxActive, active);
 		await new Promise((r) => setTimeout(r, 5));
 		active -= 1;
-		return level === 'HSK 1' ? [entry(1), entry(2)] : level === 'HSK 2' ? [entry(3)] : [entry(4), entry(5), entry(6)];
+		return level === 'HSK 1'
+			? [entry(1), entry(2)]
+			: level === 'HSK 2'
+				? [entry(3)]
+				: [entry(4), entry(5), entry(6)];
 	});
 });
 afterEach(() => {

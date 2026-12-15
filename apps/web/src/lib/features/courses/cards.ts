@@ -51,7 +51,14 @@ export function planCourseCards(
 		});
 	}
 	if (created.length > 0 && !data.decks.some((d) => d.id === deckId)) {
-		const deck = studyWrite(snap, 'decks', deckRow({ id: deckId, name: titleText(course.title, 'en'), createdAt: now.toISOString() }, extraOf(snap, 'decks', deckId)));
+		const deck = studyWrite(
+			snap,
+			'decks',
+			deckRow(
+				{ id: deckId, name: titleText(course.title, 'en'), createdAt: now.toISOString() },
+				extraOf(snap, 'decks', deckId)
+			)
+		);
 		if (deck !== null) writes.push(deck);
 	}
 	for (const card of created) {
@@ -62,7 +69,12 @@ export function planCourseCards(
 }
 
 /** addCourseCards writes the course deck and the words' new cards; answers the cards it created. */
-export async function addCourseCards(study: StudyState, workspaceId: number, course: Pick<Course, 'id' | 'title'>, words: readonly CourseCardWord[]): Promise<StudyCard[]> {
+export async function addCourseCards(
+	study: StudyState,
+	workspaceId: number,
+	course: Pick<Course, 'id' | 'title'>,
+	words: readonly CourseCardWord[]
+): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'addCourseCards');
 	return replanned(study, workspaceId, async ({ data, snapshot }) => {
 		const plan = planCourseCards(data, snapshot, course, words, new Date());
@@ -81,7 +93,8 @@ export async function recordFirstReviews(
 	cards: readonly StudyCard[],
 	grades: ReadonlyMap<number, ReviewGrade>
 ): Promise<void> {
-	for (const card of cards) await session.outbox.recordReview(workspaceId, card.id, grades.get(card.entryId) ?? 3, 'vocab');
+	for (const card of cards)
+		await session.outbox.recordReview(workspaceId, card.id, grades.get(card.entryId) ?? 3, 'vocab');
 }
 
 /**
@@ -96,7 +109,12 @@ export function uncardedMetWords(course: Course, met: readonly string[], cards: 
 }
 
 /** markCourseKnown marks the entries of course word keys known, as one declaration of the course (Ruling 12). */
-export async function markCourseKnown(study: StudyState, workspaceId: number, course: Course, keys: readonly string[]): Promise<void> {
+export async function markCourseKnown(
+	study: StudyState,
+	workspaceId: number,
+	course: Course,
+	keys: readonly string[]
+): Promise<void> {
 	const words = wordsByKey(course);
 	const ids = keys.map((k) => words.get(k)?.entryId).filter((id): id is number => id !== undefined);
 	if (ids.length === 0) return;

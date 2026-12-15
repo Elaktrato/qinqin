@@ -39,7 +39,13 @@ function byKey(items: readonly DrillItem[]): Map<string, DrillItem> {
 }
 
 /** roundOf: a drill's round (due, new, ahead; pick.json `round`) as entries with the drill's items. */
-export function roundOf(drill: string, items: readonly DrillItem[], states: DrillStates, now: number, clock: StudyClock): RoundEntry[] {
+export function roundOf(
+	drill: string,
+	items: readonly DrillItem[],
+	states: DrillStates,
+	now: number,
+	clock: StudyClock
+): RoundEntry[] {
 	const map = byKey(items);
 	return pickRound(drill, [...map.keys()], states, now, clock).map(({ item }) => ({ drill, item: map.get(item)! }));
 }

@@ -25,11 +25,7 @@ describe('parseNotice', () => {
 		expect(parseNotice('From [Jiten](https://jiten.moe/frequency-dictionaries), CC BY-SA.')).toEqual([
 			{
 				type: 'p',
-				parts: [
-					text('From '),
-					link('Jiten', 'https://jiten.moe/frequency-dictionaries'),
-					text(', CC BY-SA.')
-				]
+				parts: [text('From '), link('Jiten', 'https://jiten.moe/frequency-dictionaries'), text(', CC BY-SA.')]
 			}
 		]);
 	});
@@ -60,8 +56,7 @@ describe('parseNotice', () => {
 	});
 
 	it('never yields HTML: markup in text and labels stays literal text', () => {
-		const parts = parseNotice('<img src=x onerror=alert(1)> [<b>bold</b>](https://a.example/"><script>)')[0]
-			.parts;
+		const parts = parseNotice('<img src=x onerror=alert(1)> [<b>bold</b>](https://a.example/"><script>)')[0].parts;
 		expect(parts[0]).toEqual(text('<img src=x onerror=alert(1)> '));
 		expect(parts[1]).toMatchObject({ type: 'link', text: '<b>bold</b>' });
 		// The URL parser percent-encodes quotes and angle brackets.

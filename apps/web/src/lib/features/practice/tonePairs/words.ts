@@ -125,7 +125,11 @@ export function levelWords(session: Session, language: string): Promise<PairWord
 }
 
 /** pairItems: the candidate items, in grid order, each pair with words: deck words first, then level words. */
-export function pairItems(deck: PairWords, level: PairWords, answers: readonly DrillAnswer[]): DrillItem<PairItemData>[] {
+export function pairItems(
+	deck: PairWords,
+	level: PairWords,
+	answers: readonly DrillAnswer[]
+): DrillItem<PairItemData>[] {
 	const count = new Map<string, number>();
 	for (const a of answers) if (a.drill === TONE_PAIRS_DRILL) count.set(a.item, (count.get(a.item) ?? 0) + 1);
 	const out: DrillItem<PairItemData>[] = [];

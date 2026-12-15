@@ -2,7 +2,16 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { leftText, projectedText, recentText, statusText, statusTone, targetTitle, weekText, wordsPerDayText } from './planText';
+import {
+	leftText,
+	projectedText,
+	recentText,
+	statusText,
+	statusTone,
+	targetTitle,
+	weekText,
+	wordsPerDayText
+} from './planText';
 
 describe('planText', () => {
 	it('names the target and its status', () => {
@@ -15,8 +24,12 @@ describe('planText', () => {
 	});
 
 	it('says when the words are all started at the recent pace, and nothing without a pace', () => {
-		expect(projectedText({ status: 'behind', projected: '2027-02-03' }, 'en-GB')).toBe('At your recent pace you get there on 3 Feb 2027.');
-		expect(projectedText({ status: 'behind', projected: null })).toBe('At your recent pace it would take more than ten years.');
+		expect(projectedText({ status: 'behind', projected: '2027-02-03' }, 'en-GB')).toBe(
+			'At your recent pace you get there on 3 Feb 2027.'
+		);
+		expect(projectedText({ status: 'behind', projected: null })).toBe(
+			'At your recent pace it would take more than ten years.'
+		);
 		expect(projectedText({ status: 'unknown', projected: null })).toBeNull();
 		expect(projectedText({ status: 'reached', projected: '2026-12-10' })).toBeNull();
 	});

@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { FLING_STOP_MS, TAP_MAX_MOVE_PX, TAP_MAX_MS, TOUCH_CLICK_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
+import {
+	FLING_STOP_MS,
+	TAP_MAX_MOVE_PX,
+	TAP_MAX_MS,
+	TOUCH_CLICK_MS,
+	TapTracker,
+	tapProbes,
+	touchClick,
+	type PointerSample
+} from './tapGesture';
 
 const at = (over: Partial<PointerSample> = {}): PointerSample => ({
 	id: 1,

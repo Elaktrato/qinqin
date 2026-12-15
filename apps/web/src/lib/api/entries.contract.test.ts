@@ -5,23 +5,54 @@ import { EntryBasesCache } from '#lib/context/caches.ts';
 import { updateEntry } from './edit';
 import { answerWith, keys, members, requestOf } from '#lib/testing/contract.ts';
 import { addSentence, getCharsUnderRadical, getEntry, putSentenceTranslation, removeSentence } from './entries';
-import type { Badge, Entry, EntryBase, EntryCharacter, Reading, SearchLevel, Sentence, SenseGroup, SenseView } from './types';
+import type {
+	Badge,
+	Entry,
+	EntryBase,
+	EntryCharacter,
+	Reading,
+	SearchLevel,
+	Sentence,
+	SenseGroup,
+	SenseView
+} from './types';
 
 // docs/contracts/dictionary/entry.json (compared with a live server by contract_dictionary_test.go): the entry
 // answers decode unchanged through entries.ts, and every member is one the client's types declare or named unread.
 const BASE_UNREAD = ['updatedAt', 'deletedAt'];
-const BASE = { id: true, language: true, kind: true, written: true, readings: true, attrs: true, radicalId: true } as const;
+const BASE = {
+	id: true,
+	language: true,
+	kind: true,
+	written: true,
+	readings: true,
+	attrs: true,
+	radicalId: true
+} as const;
 
 function checkBase(b: EntryBase) {
 	expect(keys(b)).toEqual(members<EntryBase>(BASE, BASE_UNREAD));
-	for (const r of b.readings) expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
+	for (const r of b.readings)
+		expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
 }
 
 function checkSentence(s: Sentence) {
 	// credit, source and translationAi: only when they apply (a pack sentence, a sentence from the reader, an AI translation).
 	expect(keys(s)).toEqual(
 		members<Sentence>(
-			{ id: true, entryId: true, sourcePack: true, userId: true, hanzi: true, pinyin: true, translation: true, ai: true, credit: false, source: false, translationAi: false },
+			{
+				id: true,
+				entryId: true,
+				sourcePack: true,
+				userId: true,
+				hanzi: true,
+				pinyin: true,
+				translation: true,
+				ai: true,
+				credit: false,
+				source: false,
+				translationAi: false
+			},
 			BASE_UNREAD
 		)
 	);
@@ -31,30 +62,70 @@ function checkEntry(e: Entry, pri: boolean) {
 	expect(keys(e)).toEqual(
 		members<Entry>(
 			{
-				...BASE, badges: true, variants: true, sentences: true, senses: true, forms: true, senseGroups: true, characters: true,
-				pictureTargets: true, corrections: false
+				...BASE,
+				badges: true,
+				variants: true,
+				sentences: true,
+				senses: true,
+				forms: true,
+				senseGroups: true,
+				characters: true,
+				pictureTargets: true,
+				corrections: false
 			},
 			BASE_UNREAD
 		)
 	);
-	for (const r of e.readings) expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
+	for (const r of e.readings)
+		expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
 	for (const f of e.forms ?? []) expect(keys(f)).toEqual(['flags', 'text', ...(pri ? ['pri'] : [])].sort());
 	for (const s of e.senses) {
-		expect(keys(s)).toEqual(members<SenseView>({ dictionaryId: true, dictionaryName: true, packId: true, license: true, attribution: true, gloss: true }));
+		expect(keys(s)).toEqual(
+			members<SenseView>({
+				dictionaryId: true,
+				dictionaryName: true,
+				packId: true,
+				license: true,
+				attribution: true,
+				gloss: true
+			})
+		);
 	}
 	for (const g of e.senseGroups ?? []) {
 		expect(keys(g)).toEqual(
 			members<SenseGroup>({
-				dictionaryId: true, dictionaryName: true, packId: true, license: true, attribution: true, pos: true, tags: true, glosses: true, xrefs: true,
-				rich: false, scope: false, corrected: false, correctionId: false
+				dictionaryId: true,
+				dictionaryName: true,
+				packId: true,
+				license: true,
+				attribution: true,
+				pos: true,
+				tags: true,
+				glosses: true,
+				xrefs: true,
+				rich: false,
+				scope: false,
+				corrected: false,
+				correctionId: false
 			})
 		);
 	}
-	for (const b of e.badges) expect(keys(b)).toEqual(members<Badge>({ schemeId: true, schemeName: true, levelName: true, derived: true }));
+	for (const b of e.badges)
+		expect(keys(b)).toEqual(members<Badge>({ schemeId: true, schemeName: true, levelName: true, derived: true }));
 	for (const v of e.variants) checkBase(v);
 	for (const s of e.sentences) checkSentence(s);
 	for (const c of e.characters ?? []) {
-		expect(keys(c)).toEqual(members<EntryCharacter>({ id: true, written: true, reading: true, gloss: true, radical: true, strokes: true, levels: true }));
+		expect(keys(c)).toEqual(
+			members<EntryCharacter>({
+				id: true,
+				written: true,
+				reading: true,
+				gloss: true,
+				radical: true,
+				strokes: true,
+				levels: true
+			})
+		);
 		for (const l of c.levels) expect(keys(l)).toEqual(members<SearchLevel>({ scheme: true, level: true }));
 	}
 }
@@ -98,7 +169,9 @@ describe('dictionary entry.json', () => {
 		expect(await addSentence(4, '你好。')).toEqual(added);
 		expect(await putSentenceTranslation(4, 1, 'Hello.')).toEqual(translated);
 		await removeSentence(4, 1);
-		expect([0, 1, 2].map((n) => `${requestOf(fetchMock, n).method} ${requestOf(fetchMock, n).url.pathname}`)).toEqual([
+		expect(
+			[0, 1, 2].map((n) => `${requestOf(fetchMock, n).method} ${requestOf(fetchMock, n).url.pathname}`)
+		).toEqual([
 			'POST /api/entries/4/sentences',
 			'PUT /api/entries/4/sentences/1/translation',
 			'DELETE /api/entries/4/sentences/1'

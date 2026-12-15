@@ -94,9 +94,7 @@ describe('login page throttling', () => {
 		const alert = await screen.findByRole('alert');
 		expect(alert.textContent).toBe('Too many sign-in attempts. Try again in 6 seconds.');
 		await waitFor(() =>
-			expect((screen.getByRole('button', { name: 'Sign in' }) as HTMLButtonElement).disabled).toBe(
-				false
-			)
+			expect((screen.getByRole('button', { name: 'Sign in' }) as HTMLButtonElement).disabled).toBe(false)
 		);
 		await new Promise((r) => setTimeout(r, 20));
 		expect(login).toHaveBeenCalledTimes(1);

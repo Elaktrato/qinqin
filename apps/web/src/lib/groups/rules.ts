@@ -52,7 +52,10 @@ export function leaveOffered(standing: Standing, locked: boolean): boolean {
 }
 
 /** Whether a group admin may remove this member from their group: plain members and requests, never a group admin or themselves. */
-export function removable(member: { id: number; role: GroupRole; status: GroupStatus }, selfId: number | undefined): boolean {
+export function removable(
+	member: { id: number; role: GroupRole; status: GroupStatus },
+	selfId: number | undefined
+): boolean {
 	if (member.id === selfId) return false;
 	return member.status === 'pending' || member.role !== 'groupAdmin';
 }

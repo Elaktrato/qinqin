@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import FeaturePage from '#lib/features/FeaturePage.svelte';
+	import PracticePage from '#lib/features/practice/PracticePage.svelte';
 	import { PRACTICE_ID, featureById } from '#lib/features/index.ts';
 
 	const feature = featureById(PRACTICE_ID);
@@ -13,4 +14,4 @@
 	<title>{pageTitle(feature.title)}</title>
 </svelte:head>
 
-<FeaturePage {feature} rest={page.params.rest ?? ''} />
+<FeaturePage {feature} page={PracticePage} rest={page.params.rest ?? ''} />

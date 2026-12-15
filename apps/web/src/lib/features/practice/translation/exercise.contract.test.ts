@@ -30,7 +30,10 @@ describe('translation contract', () => {
 	});
 
 	it.each(fixture.grade)('grade: $why', ({ kinds, grade }) => {
-		const ex = parseExercise({ ...fixture.event.exercise, annotations: kinds.map((kind, i) => ({ id: `a${i + 1}`, quote: 'x', kind })) });
+		const ex = parseExercise({
+			...fixture.event.exercise,
+			annotations: kinds.map((kind, i) => ({ id: `a${i + 1}`, quote: 'x', kind }))
+		});
 		expect(ex).not.toBeNull();
 		expect(exerciseGrade(ex!)).toBe(grade);
 	});
@@ -44,7 +47,9 @@ describe('translation contract', () => {
 	});
 
 	it.each(fixture.candidates)('candidates: $why', ({ exercises, expect: want }) => {
-		const list = exercises.map((e) => parseExercise({ ...e, prompt: { text: 'p' }, answer: 'x', translations: ['y'] })).filter((e): e is Exercise => e !== null);
+		const list = exercises
+			.map((e) => parseExercise({ ...e, prompt: { text: 'p' }, answer: 'x', translations: ['y'] }))
+			.filter((e): e is Exercise => e !== null);
 		expect(translationCandidates(list)).toEqual(want);
 	});
 

@@ -34,22 +34,17 @@ describe('Select', () => {
 				{
 					id: '7',
 					label: 'JLPT kanji',
-					options: [{ value: '7:70', label: 'N5' }, { value: '7:71', label: 'N4' }]
+					options: [
+						{ value: '7:70', label: 'N5' },
+						{ value: '7:71', label: 'N4' }
+					]
 				},
 				{ id: '8', label: 'HSK 3.0', options: [{ value: '8:80', label: 'HSK 1' }] }
 			]
 		});
 		const select = screen.getByLabelText('Level') as HTMLSelectElement;
-		expect([...select.querySelectorAll('optgroup')].map((group) => group.label)).toEqual([
-			'JLPT kanji',
-			'HSK 3.0'
-		]);
-		expect([...select.options].map((option) => option.textContent)).toEqual([
-			'All levels',
-			'N5',
-			'N4',
-			'HSK 1'
-		]);
+		expect([...select.querySelectorAll('optgroup')].map((group) => group.label)).toEqual(['JLPT kanji', 'HSK 3.0']);
+		expect([...select.options].map((option) => option.textContent)).toEqual(['All levels', 'N5', 'N4', 'HSK 1']);
 		expect(select.value).toBe('7:70');
 	});
 
@@ -74,9 +69,7 @@ describe('Select', () => {
 		});
 		const select = screen.getByLabelText('Group by');
 		expect(select.getAttribute('aria-invalid')).toBe('true');
-		expect(
-			screen.getByRole('combobox', { description: 'One grouping at a time Choose a grouping' })
-		).toBe(select);
+		expect(screen.getByRole('combobox', { description: 'One grouping at a time Choose a grouping' })).toBe(select);
 	});
 
 	it('renders option groups after the plain options', () => {

@@ -10,6 +10,8 @@ import (
 	"runtime/debug"
 	"strings"
 	"time"
+
+	"qinqin/internal/metrics"
 )
 
 // writeError is the one way the API answers an error (docs/contracts/auth/
@@ -178,6 +180,10 @@ func (c *codedErrors) answer() bool {
 func serveContent(w http.ResponseWriter, r *http.Request, modtime time.Time, content io.ReadSeeker) {
 	cw := &codedErrors{ResponseWriter: w}
 	http.ServeContent(cw, r, "", modtime, content)
+	if cw.status >= 500 && r.Context().Err() == nil {
+		// http.ServeContent keeps its cause in the swallowed body.
+		log.Printf("api: internal error on %s %q: serving the content failed (%d)", r.Method, r.Pattern, cw.status)
+	}
 	cw.answer()
 }
 
@@ -185,7 +191,12 @@ func serveContent(w http.ResponseWriter, r *http.Request, modtime time.Time, con
 // 405 method_not_allowed as JSON; matched requests go straight to the mux.
 func codedUnmatched(mux *http.ServeMux) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if _, pattern := mux.Handler(r); pattern != "" {
+		_, pattern := mux.Handler(r)
+		// The API mux's pattern lands on r, which cookieGate may have
+		// copied, so note it in the route slot for the metrics and the
+		// panic log.
+		metrics.NoteRoute(r.Context(), pattern)
+		if pattern != "" {
 			mux.ServeHTTP(w, r)
 			return
 		}
@@ -219,14 +230,31 @@ func (r *recorded) ReadFrom(src io.Reader) (int64, error) {
 	return io.Copy(struct{ io.Writer }{r.ResponseWriter}, src)
 }
 
+// FlushError sends the headers and what is buffered and returns the flush's
+// error, so a http.ResponseController over recorded reports a failed flush.
+// The answer has started also when the flush fails (the headers may be out
+// already); only a writer that cannot flush has sent nothing.
+func (r *recorded) FlushError() error {
+	err := http.NewResponseController(r.ResponseWriter).Flush()
+	if !errors.Is(err, http.ErrNotSupported) {
+		r.wrote = true
+	}
+	return err
+}
+
+// Flush is FlushError for an http.Flusher, which has no error to return.
+func (r *recorded) Flush() { _ = r.FlushError() }
+
 func (r *recorded) Unwrap() http.ResponseWriter { return r.ResponseWriter }
 
 // recoverPanics turns a handler panic into a coded 500 internal when
 // nothing was written yet (afterwards the answer is cut, as net/http
 // would). http.ErrAbortHandler keeps its meaning. The log names the route
-// pattern and the stack, never the path (download tickets live in it).
+// pattern (metrics.RoutePattern: the one the API mux matched) and the stack,
+// never the path (download tickets live in it).
 func recoverPanics(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		r = metrics.WithRouteSlot(r)
 		rw := &recorded{ResponseWriter: w}
 		defer func() {
 			p := recover()
@@ -236,7 +264,7 @@ func recoverPanics(next http.Handler) http.Handler {
 			if p == http.ErrAbortHandler {
 				panic(p)
 			}
-			log.Printf("api: panic in %q: %v\n%s", r.Pattern, p, debug.Stack())
+			log.Printf("api: panic in %q: %v\n%s", metrics.RoutePattern(r), p, debug.Stack())
 			if !rw.wrote {
 				writeError(w, http.StatusInternalServerError, "internal", "Internal server error.")
 			}

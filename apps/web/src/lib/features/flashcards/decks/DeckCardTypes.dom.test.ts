@@ -28,13 +28,16 @@ describe('DeckCardTypes', () => {
 			extra: {}
 		});
 		const onSaved = vi.fn();
-		render(DeckCardTypes, { props: {
-			workspaceId: 7,
-			deckId: 'general',
-			deckName: 'General',
-			cardTypes: ['reverse'],
-			onSaved
-		}, context: ctx.context });
+		render(DeckCardTypes, {
+			props: {
+				workspaceId: 7,
+				deckId: 'general',
+				deckName: 'General',
+				cardTypes: ['reverse'],
+				onSaved
+			},
+			context: ctx.context
+		});
 		const reverse = screen.getByLabelText(/Reverse/) as HTMLInputElement;
 		const cloze = screen.getByLabelText(/Cloze/) as HTMLInputElement;
 		expect(reverse.checked).toBe(true);
@@ -48,14 +51,20 @@ describe('DeckCardTypes', () => {
 
 	it('switching one off writes the rest', async () => {
 		vi.mocked(saveDeckCardTypes).mockResolvedValue({ deckId: 'd1', cardTypes: [], extra: {} });
-		render(DeckCardTypes, { props: { workspaceId: 7, deckId: 'd1', deckName: 'HSK', cardTypes: ['reverse'] }, context: ctx.context });
+		render(DeckCardTypes, {
+			props: { workspaceId: 7, deckId: 'd1', deckName: 'HSK', cardTypes: ['reverse'] },
+			context: ctx.context
+		});
 		await fireEvent.click(screen.getByLabelText(/Reverse/));
 		expect(saveDeckCardTypes).toHaveBeenCalledWith(expect.anything(), 7, 'd1', []);
 	});
 
 	it('shows an inline error when the write fails and keeps the old state', async () => {
 		vi.mocked(saveDeckCardTypes).mockRejectedValue(new Error('offline'));
-		render(DeckCardTypes, { props: { workspaceId: 7, deckId: 'd1', deckName: 'HSK', cardTypes: [] }, context: ctx.context });
+		render(DeckCardTypes, {
+			props: { workspaceId: 7, deckId: 'd1', deckName: 'HSK', cardTypes: [] },
+			context: ctx.context
+		});
 		const reverse = screen.getByLabelText(/Reverse/) as HTMLInputElement;
 		await fireEvent.click(reverse);
 		const alert = await screen.findByRole('alert');

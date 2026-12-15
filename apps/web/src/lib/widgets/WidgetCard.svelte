@@ -79,8 +79,9 @@
 		min-width: 0;
 	}
 
+	/* A state line sits right under the heading, whose margin is the 1rem step (SectionHeading). */
 	.hint {
-		margin: 0.9rem 0 0;
+		margin: 0;
 		font-size: 0.9rem;
 		color: var(--readable-muted);
 	}
@@ -90,6 +91,7 @@
 	}
 
 	.stale {
+		margin-top: 0.9rem;
 		font-size: var(--font-size-s);
 	}
 

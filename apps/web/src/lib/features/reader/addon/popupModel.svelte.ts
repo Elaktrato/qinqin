@@ -47,7 +47,10 @@ export class PopupModel {
 		const [raw, enabled] = await Promise.all([this.#deps.browser.loadSettings(), this.#deps.browser.loadEnabled()]);
 		if (round !== this.#round) return;
 		const settings = readSettings(raw);
-		const sameAccount = this.#check !== null && settings.server === this.#settings.server && settings.token === this.#settings.token;
+		const sameAccount =
+			this.#check !== null &&
+			settings.server === this.#settings.server &&
+			settings.token === this.#settings.token;
 		this.#settings = settings;
 		this.enabled = readEnabled(enabled);
 		this.#loaded = true;

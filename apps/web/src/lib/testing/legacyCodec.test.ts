@@ -27,7 +27,10 @@ describe('test-only legacy codec (docs/contracts/backup/study-rows.json)', () =>
 			if (foreignCard({ ...got!.body, ...meta })) {
 				// A foreign kind (contract 61): carried verbatim, though this version does not load it.
 				expect(got!.body).toEqual(c.expect.row);
-				expect(toLegacy('cards', got!.body as never, fixture.modifiedAt)).toEqual({ key: c.key, data: c.roundTrip });
+				expect(toLegacy('cards', got!.body as never, fixture.modifiedAt)).toEqual({
+					key: c.key,
+					data: c.roundTrip
+				});
 				return;
 			}
 			const row = parseRow(c.expect.collection, { ...got!.body, ...meta });
@@ -46,7 +49,14 @@ describe('test-only legacy codec (docs/contracts/backup/study-rows.json)', () =>
 		const card = { id: 'c1', kind: 'vocab', entryId: 1, deckIds: ['general'], createdAt: 'x' };
 		const pull = typedPull({
 			rows: [
-				{ key: 'card:c1', workspaceId: 7, data: card, version: 3, updatedAt: '2026-01-01T00:00:00Z', deletedAt: null },
+				{
+					key: 'card:c1',
+					workspaceId: 7,
+					data: card,
+					version: 3,
+					updatedAt: '2026-01-01T00:00:00Z',
+					deletedAt: null
+				},
 				{ key: 'card:c2', workspaceId: 7, data: { id: 'other' } },
 				{ key: 'known:5', workspaceId: 7, data: {} }
 			]

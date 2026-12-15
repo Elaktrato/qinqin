@@ -59,9 +59,15 @@ describe('docs/contracts/events/review-replace.json: generated families (review 
 			const reviews = parsed(c.events);
 			const live = liveReviews(reviews);
 			const kept = new Set(live.map((r) => r.id));
-			expect(sortedReviews(live.filter(isValidReview)).map((r) => r.id), `case ${n}`).toEqual(c.live);
 			expect(
-				reviews.filter((r) => isValidReview(r) && !kept.has(r.id)).map((r) => r.id).sort(),
+				sortedReviews(live.filter(isValidReview)).map((r) => r.id),
+				`case ${n}`
+			).toEqual(c.live);
+			expect(
+				reviews
+					.filter((r) => isValidReview(r) && !kept.has(r.id))
+					.map((r) => r.id)
+					.sort(),
 				`case ${n}`
 			).toEqual(c.replaced);
 		}

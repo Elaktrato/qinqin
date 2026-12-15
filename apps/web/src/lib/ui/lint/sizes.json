@@ -28,6 +28,9 @@
 		"lib/goals/GoalRing.svelte": 4,
 		"lib/placement/SelfAssessQuestion.svelte": 1,
 		"lib/settings/VisualAidsSettings.svelte": 2,
+		"lib/sources/CreditList.svelte": 3,
+		"lib/sources/PackNotes.svelte": 2,
+		"lib/sources/PackTableView.svelte": 1,
 		"lib/stats/map/CellTip.svelte": 3,
 		"lib/studyplan/StudyPlanWidget.svelte": 2,
 		"lib/ui/Banner.svelte": 2,
@@ -58,7 +61,7 @@
 		"lib/widgets/SummaryWidget.svelte": 1,
 		"lib/widgets/WidgetCard.svelte": 2,
 		"lib/widgets/WordStatesWidget.svelte": 6,
-		"routes/sources/+page.svelte": 9
+		"routes/sources/+page.svelte": 3
 	},
 	"radius": {
 		"lib/admin/DashboardAdmin.svelte": 1,
@@ -107,7 +110,7 @@
 		"lib/entry/RichGloss.svelte": 1,
 		"lib/entry/Senses.svelte": 3,
 		"lib/entry/StrokePlayer.svelte": 4,
-		"lib/features/flashcards/FlashcardsWidget.svelte": 7,
+		"lib/features/flashcards/FlashcardsWidget.svelte": 6,
 		"lib/features/flashcards/browse/BrowseList.svelte": 8,
 		"lib/features/flashcards/browse/CardBrowser.svelte": 8,
 		"lib/features/flashcards/cards/ClozeCard.svelte": 1,
@@ -127,8 +130,11 @@
 		"lib/milestones/MilestoneCard.svelte": 4,
 		"lib/settings/FeatureSettings.svelte": 1,
 		"lib/settings/NoteSettings.svelte": 2,
+		"lib/sources/CreditList.svelte": 5,
+		"lib/sources/NoticeParagraphs.svelte": 1,
+		"lib/sources/PackNotes.svelte": 3,
 		"lib/stats/map/CellTip.svelte": 4,
-		"lib/studyplan/StudyPlanWidget.svelte": 2,
+		"lib/studyplan/StudyPlanWidget.svelte": 1,
 		"lib/ui/Banner.svelte": 4,
 		"lib/ui/ChatThread.svelte": 2,
 		"lib/ui/CheckGrid.svelte": 1,
@@ -153,15 +159,15 @@
 		"lib/weekly/WeekStrip.svelte": 4,
 		"lib/weekly/WeekSummary.svelte": 5,
 		"lib/widgets/CharacterMapSummary.svelte": 5,
-		"lib/widgets/DailyGoalWidget.svelte": 8,
-		"lib/widgets/ReadingTimeWidget.svelte": 8,
+		"lib/widgets/DailyGoalWidget.svelte": 7,
+		"lib/widgets/ReadingTimeWidget.svelte": 7,
 		"lib/widgets/ReviewsPerDayWidget.svelte": 2,
 		"lib/widgets/WidgetCard.svelte": 3,
-		"lib/widgets/WordStatesWidget.svelte": 9,
+		"lib/widgets/WordStatesWidget.svelte": 8,
 		"lib/workspace/DeleteWorkspaceDialog.svelte": 3,
 		"lib/workspace/WorkspaceLabel.svelte": 1,
 		"routes/+layout.svelte": 4,
 		"routes/search/parts/+page.svelte": 1,
-		"routes/sources/+page.svelte": 13
+		"routes/sources/+page.svelte": 4
 	}
 }

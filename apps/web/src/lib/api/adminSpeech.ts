@@ -1,4 +1,4 @@
-// Server admin → Packs → Available to install and Server admin → Speech (docs/contracts/speech/fetch.json): the packs
+// Server admin → Packs → Available to install and Server admin → Natural voice (docs/contracts/speech/fetch.json): the packs
 // this server can fetch from its pinned recipes (one fetch at a time, its progress kept in memory on the server) and
 // the natural voice's switch, engine state and clip cache. Every route is an administrator's own session.
 import { api } from './client';
@@ -54,7 +54,7 @@ export interface SpeechAdminLanguage {
 	process: 'running' | 'idle';
 }
 
-/** GET/PUT /api/admin/speech: Server admin → Speech. */
+/** GET/PUT /api/admin/speech: Server admin → Natural voice. */
 export interface SpeechAdmin {
 	/** The switch "Offer the natural voice". */
 	enabled: boolean;
@@ -79,7 +79,8 @@ export function fetchRunning(state: FetchState): boolean {
 /** listAvailable reads Available to install; an answer that is not one lists nothing (fetching off). */
 export async function listAvailable(): Promise<AvailablePacks> {
 	const out = await api<AvailablePacks>('/api/admin/packs/available');
-	if (out === null || typeof out !== 'object' || Array.isArray(out) || !Array.isArray(out.packs)) return { enabled: false, packs: [] };
+	if (out === null || typeof out !== 'object' || Array.isArray(out) || !Array.isArray(out.packs))
+		return { enabled: false, packs: [] };
 	return { enabled: out.enabled === true, packs: out.enabled === true ? out.packs : [] };
 }
 

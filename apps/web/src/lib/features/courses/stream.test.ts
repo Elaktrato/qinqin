@@ -43,7 +43,19 @@ describe('streamSteps (#360, Course board)', () => {
 		expect(passed.at(-1)).toMatchObject({ state: 'done', href: null });
 		expect(streamSteps(unit({ test: null })).some((s) => s.key === 'test')).toBe(false);
 		const withCatchUp = streamSteps(
-			unit({ test: null, catchUp: [{ id: 'catch-up-1', kind: 'words', label: 'Catch-up 1', status: 'next', started: false, href: '/c/cu' }] })
+			unit({
+				test: null,
+				catchUp: [
+					{
+						id: 'catch-up-1',
+						kind: 'words',
+						label: 'Catch-up 1',
+						status: 'next',
+						started: false,
+						href: '/c/cu'
+					}
+				]
+			})
 		);
 		expect(withCatchUp.at(-1)).toMatchObject({ label: 'Catch-up 1', state: 'current', href: '/c/cu' });
 	});

@@ -23,7 +23,9 @@ describe('the gallery is not shipped', () => {
 		const app = files(src, (p) => /\.(svelte|ts)$/.test(p))
 			.map((p) => relative(src, p))
 			.filter((rel) => !/\.test\.(ts|svelte)$/.test(rel) && !/(^|\/)testing\//.test(rel));
-		const offenders = app.filter((rel) => /from ['"][^'"]*ui\/testing\//.test(readFileSync(join(src, rel), 'utf8')));
+		const offenders = app.filter((rel) =>
+			/from ['"][^'"]*ui\/testing\//.test(readFileSync(join(src, rel), 'utf8'))
+		);
 		expect(offenders).toEqual([]);
 	});
 

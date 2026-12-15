@@ -68,7 +68,11 @@ function dayDate(day: string): Date | null {
 }
 
 /** A learner day (`YYYY-MM-DD`) shown as a date, formatted in UTC so it never shifts; invalid days unchanged. */
-export function formatDay(day: string, opts: Intl.DateTimeFormatOptions = { dateStyle: 'medium' }, locale?: string): string {
+export function formatDay(
+	day: string,
+	opts: Intl.DateTimeFormatOptions = { dateStyle: 'medium' },
+	locale?: string
+): string {
 	const d = dayDate(day);
 	return d === null ? day : dateFormat({ ...opts, timeZone: 'UTC' }, locale).format(d);
 }
@@ -95,7 +99,11 @@ export function formatDayRange(
 }
 
 /** `5 minutes ago`, `in 2 days`. */
-export function formatRelative(value: number, unit: Intl.RelativeTimeFormatUnit, numeric: 'always' | 'auto' = 'always'): string {
+export function formatRelative(
+	value: number,
+	unit: Intl.RelativeTimeFormatUnit,
+	numeric: 'always' | 'auto' = 'always'
+): string {
 	const locale = getFormatLocale();
 	return cached('r', locale, { numeric }, () => new Intl.RelativeTimeFormat(locale, { numeric })).format(value, unit);
 }

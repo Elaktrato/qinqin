@@ -8,7 +8,10 @@ import { currentVacation, vacationRuns, type Run, type VacationPeriod } from '#l
 /** "3 Jan", or "3 Jan 2027" when the year is not today's (the format locale's short day). */
 function dateLabel(day: string, today: string): string {
 	const sameYear = day.slice(0, 4) === today.slice(0, 4);
-	return formatDay(day, sameYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
+	return formatDay(
+		day,
+		sameYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }
+	);
 }
 
 export interface NamedWorkspace {
@@ -24,14 +27,14 @@ function scopeLabel(scope: VacationPeriod['scope'], spaces: readonly NamedWorksp
 }
 
 /** describePeriod: "3 Jan – 17 Jan, all workspaces". */
-export function describePeriod(
-	period: VacationPeriod,
-	today: string,
-	spaces: readonly NamedWorkspace[]
-): string {
+export function describePeriod(period: VacationPeriod, today: string, spaces: readonly NamedWorkspace[]): string {
 	const where = scopeLabel(period.scope, spaces);
 	if (period.end === null) return t('settings.vacation.openPeriod', { start: dateLabel(period.start, today), where });
-	return t('settings.vacation.period', { start: dateLabel(period.start, today), end: dateLabel(period.end, today), where });
+	return t('settings.vacation.period', {
+		start: dateLabel(period.start, today),
+		end: dateLabel(period.end, today),
+		where
+	});
 }
 
 /** The first day a period freezes: the createdDay clamp applies. */
@@ -39,10 +42,7 @@ function firstDay(period: VacationPeriod): string {
 	return period.start > period.createdDay ? period.start : period.createdDay;
 }
 
-export function periodStatus(
-	period: VacationPeriod,
-	today: string
-): 'scheduled' | 'active' | 'past' {
+export function periodStatus(period: VacationPeriod, today: string): 'scheduled' | 'active' | 'past' {
 	if (firstDay(period) > today) return 'scheduled';
 	if (period.end !== null && period.end < today) return 'past';
 	return 'active';
@@ -63,10 +63,7 @@ export function vacationStatus(
 	const run = currentVacation(vacationRuns(periods, workspaceId, today), today);
 	if (run === null) return null;
 	const open = periods.some(
-		(p) =>
-			p.end === null &&
-			(p.scope === 'all' || p.scope.workspaces.includes(workspaceId)) &&
-			firstDay(p) <= today
+		(p) => p.end === null && (p.scope === 'all' || p.scope.workspaces.includes(workspaceId)) && firstDay(p) <= today
 	);
 	return { run, open };
 }
@@ -110,6 +107,5 @@ export function reviewedTodayIn(
 ): (workspaceId: number | 'all') => boolean {
 	const today = day.dayOf(now);
 	const has = (id: number): boolean => (stamps.get(id) ?? []).some((t) => day.dayOf(t) === today);
-	return (workspaceId) =>
-		workspaceId === 'all' ? [...stamps.keys()].some(has) : has(workspaceId);
+	return (workspaceId) => (workspaceId === 'all' ? [...stamps.keys()].some(has) : has(workspaceId));
 }

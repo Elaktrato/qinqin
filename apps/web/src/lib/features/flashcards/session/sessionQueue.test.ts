@@ -89,7 +89,11 @@ describe('skipKindsByEntry', () => {
 			createdAt: '2026-01-01T00:00:00Z',
 			...(skipKinds === undefined ? {} : { skipKinds })
 		});
-		const out = skipKindsByEntry([card('a', 'vocab', ['writing']), card('b', 'vocab', ['tone']), card('c', 'writing', ['sentence'])]);
+		const out = skipKindsByEntry([
+			card('a', 'vocab', ['writing']),
+			card('b', 'vocab', ['tone']),
+			card('c', 'writing', ['sentence'])
+		]);
 		expect([...(out.get(1) ?? [])].sort()).toEqual(['tone', 'writing']);
 	});
 });

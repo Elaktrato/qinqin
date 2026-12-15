@@ -22,7 +22,16 @@ function entry(over: Partial<Entry> = {}): Entry {
 		variants: [],
 		sentences: [],
 		forms: [],
-		senses: [{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'formula' }],
+		senses: [
+			{
+				dictionaryId: 1,
+				dictionaryName: 'CC-CEDICT',
+				packId: 'c',
+				license: 'x',
+				attribution: 'x',
+				gloss: 'formula'
+			}
+		],
 		...over
 	} as Entry;
 }
@@ -32,7 +41,13 @@ const card: FlowItem = {
 	kind: 'listening',
 	entryId: 1,
 	virtual: false,
-	card: { id: 'c-listening-1', kind: 'listening', entryId: 1, deckIds: ['general'], createdAt: '2026-11-30T00:00:00Z' }
+	card: {
+		id: 'c-listening-1',
+		kind: 'listening',
+		entryId: 1,
+		deckIds: ['general'],
+		createdAt: '2026-11-30T00:00:00Z'
+	}
 };
 const audio: CardAudio = { clips: [], speakText: '公式', lang: 'zh', deviceVoice: true };
 const HINTS: HintPlan = { always: [], onRequest: ['reading', 'written'] };
@@ -46,7 +61,17 @@ function setup(over: Record<string, unknown> = {}, hintPlan: HintPlan = HINTS) {
 	render(CardHarness, {
 		card: ListeningCard,
 		kindLabel: 'Listen',
-		cardProps: { item: card, entry: entry(), revealed: false, onDone, audio, sound: 'voice', onPlay, onSkip, ...over },
+		cardProps: {
+			item: card,
+			entry: entry(),
+			revealed: false,
+			onDone,
+			audio,
+			sound: 'voice',
+			onPlay,
+			onSkip,
+			...over
+		},
 		hintPlan
 	});
 	return { onDone, onPlay, onSkip };
@@ -117,7 +142,9 @@ describe('ListeningCard play controls (#134, CardListening)', () => {
 		expect(screen.getByRole('group', { name: 'Say it and compare' })).toBeTruthy();
 		expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
 		// Shadowing keeps nothing.
-		expect(screen.getByText('Your recording stays on this device and is gone when you leave the card.')).toBeTruthy();
+		expect(
+			screen.getByText('Your recording stays on this device and is gone when you leave the card.')
+		).toBeTruthy();
 	});
 
 	it('no Say it before the answer', () => {
@@ -150,7 +177,16 @@ describe('ListeningCard without a sound', () => {
 
 describe('ListeningCard answer', () => {
 	const homophones: Homophone[] = [
-		{ id: 2, language: 'zh', kind: 'word', written: '攻势', readings: [{ type: 'pinyin', value: 'gōng shì', plain: 'gongshi', ord: 0 }], attrs: {}, radicalId: null, glosses: [{ dictionaryId: 1, gloss: 'offensive' }] },
+		{
+			id: 2,
+			language: 'zh',
+			kind: 'word',
+			written: '攻势',
+			readings: [{ type: 'pinyin', value: 'gōng shì', plain: 'gongshi', ord: 0 }],
+			attrs: {},
+			radicalId: null,
+			glosses: [{ dictionaryId: 1, gloss: 'offensive' }]
+		},
 		{ id: 1, language: 'zh', kind: 'word', written: '公式', readings: [], attrs: {}, radicalId: null, glosses: [] }
 	];
 
@@ -179,8 +215,20 @@ describe('ListeningCard: hidden romanisation (#284, #359)', () => {
 		const ctx = testContext();
 		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
-		const props = { item: card, entry: entry(), revealed: true, onDone: vi.fn(), audio, sound: 'voice', onPlay: vi.fn(), onSkip: vi.fn() };
-		const hidden = render(CardHarness, { props: { card: ListeningCard, kindLabel: 'Card', cardProps: props, done: true }, context: ctx.context });
+		const props = {
+			item: card,
+			entry: entry(),
+			revealed: true,
+			onDone: vi.fn(),
+			audio,
+			sound: 'voice',
+			onPlay: vi.fn(),
+			onSkip: vi.fn()
+		};
+		const hidden = render(CardHarness, {
+			props: { card: ListeningCard, kindLabel: 'Card', cardProps: props, done: true },
+			context: ctx.context
+		});
 		expect(hidden.container.textContent).not.toContain('gōng shì');
 		cleanup();
 		const shown = render(CardHarness, { card: ListeningCard, kindLabel: 'Card', cardProps: props, done: true });

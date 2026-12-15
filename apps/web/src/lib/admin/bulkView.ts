@@ -23,12 +23,7 @@ export function canApply(o: BulkOptions): boolean {
 	return o.requireChange || o.signOut;
 }
 
-export function bulkRequest(
-	scope: BulkScope,
-	o: BulkOptions,
-	proof: Reauth,
-	mailConfigured: boolean
-): BulkRequest {
+export function bulkRequest(scope: BulkScope, o: BulkOptions, proof: Reauth, mailConfigured: boolean): BulkRequest {
 	const e = effectiveOptions(o);
 	return {
 		scope,
@@ -48,7 +43,8 @@ export function previewLines(p: BulkPreview): string[] {
 			sessions: t('admin.bulk.preview.sessions', { count: p.sessions })
 		})
 	];
-	if (p.tokens > 0) lines.push(t('admin.bulk.preview.tokenLine', { tokens: t('admin.bulk.preview.tokens', { count: p.tokens }) }));
+	if (p.tokens > 0)
+		lines.push(t('admin.bulk.preview.tokenLine', { tokens: t('admin.bulk.preview.tokens', { count: p.tokens }) }));
 	if (p.includesSelf) lines.push(t('admin.bulk.preview.includesSelf'));
 	// Accounts made through a sign-in provider have no password (#337).
 	if ((p.passwordless ?? 0) > 0) lines.push(t('admin.bulk.preview.passwordless', { count: p.passwordless! }));

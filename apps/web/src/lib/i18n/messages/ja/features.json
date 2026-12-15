@@ -1,0 +1,20 @@
+{
+	"features.courses.switchedOff": "コースはオフになっています",
+	"features.courses.title": "コース",
+	"features.flashcards.switchedOff": "単語カードはオフになっています",
+	"features.flashcards.title": "デッキ",
+	"features.grammar.switchedOff": "文法はオフになっています",
+	"features.grammar.title": "文法",
+	"features.journal.switchedOff": "日記はオフになっています",
+	"features.journal.title": "日記",
+	"features.practice.switchedOff": "練習はオフになっています",
+	"features.practice.title": "練習",
+	"features.reader.switchedOff": "リーダーはオフになっています",
+	"features.reader.title": "リーダー",
+	"features.scripts.switchedOff": "文字の練習はオフになっています",
+	"features.scripts.title": "文字",
+	"features.stats.switchedOff": "統計はオフになっています",
+	"features.stats.title": "統計",
+	"features.switchedOff.loadFailed": "設定を読み込めませんでした。ページを再読み込みして、もう一度お試しください。",
+	"features.switchedOff.text": "この機能はご自身でオフにしています。「<link>設定 → 機能</link>」でもう一度オンにできます。"
+}

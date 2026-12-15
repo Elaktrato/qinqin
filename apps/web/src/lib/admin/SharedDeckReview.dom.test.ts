@@ -12,7 +12,9 @@ vi.mock('#lib/api/sharedDecks.ts', () => ({
 	takeDownSharedDeck: vi.fn()
 }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 
@@ -25,7 +27,10 @@ const queued = { id: 9, name: 'Queued', author: 'ann', version: 1, status: 'pend
 let ctx = testContext();
 beforeEach(() => {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 	vi.mocked(api.sharedDecksAdmin).mockResolvedValue({ requireApproval: false, pending: [queued] });
 	vi.mocked(api.setRequireApproval).mockResolvedValue({ requireApproval: true });
 	vi.mocked(api.approveSharedDeck).mockResolvedValue({ deck: queued });

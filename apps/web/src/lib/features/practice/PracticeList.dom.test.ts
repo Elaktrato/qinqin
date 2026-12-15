@@ -29,7 +29,14 @@ describe('a drill overview on the Practice list', () => {
 		const drill: DrillDef = { ...sampleDrill, overview: OverviewStub };
 		render(PracticeList, {
 			props: {
-				summaries: [{ drill, summary: { total: 2, due: 0, seen: 1, fresh: 1 }, items: [{ key: 'sample-1' }, { key: 'sample-2' }], answers: answers.filter((a) => a.drill === 'sample') }],
+				summaries: [
+					{
+						drill,
+						summary: { total: 2, due: 0, seen: 1, fresh: 1 },
+						items: [{ key: 'sample-1' }, { key: 'sample-2' }],
+						answers: answers.filter((a) => a.drill === 'sample')
+					}
+				],
 				weakestCount: 1,
 				states,
 				now: NOW
@@ -41,7 +48,19 @@ describe('a drill overview on the Practice list', () => {
 
 	it('shows nothing for a drill without one', () => {
 		render(PracticeList, {
-			props: { summaries: [{ drill: sampleDrill, summary: { total: 1, due: 0, seen: 0, fresh: 1 }, items: [{ key: 'sample-1' }], answers: [] }], weakestCount: 0, states, now: NOW },
+			props: {
+				summaries: [
+					{
+						drill: sampleDrill,
+						summary: { total: 1, due: 0, seen: 0, fresh: 1 },
+						items: [{ key: 'sample-1' }],
+						answers: []
+					}
+				],
+				weakestCount: 0,
+				states,
+				now: NOW
+			},
 			context: testContext().context
 		});
 		expect(screen.queryByTestId('overview')).toBeNull();

@@ -17,7 +17,20 @@ differently, renamed or removed later.
   tests decode.
 - **The release notes** ([`docs/releases/`](../releases/)): what each version changed.
 
-When a document here and one of those disagree, the code, the contracts and the wiki are right.
+When a document here and one of those disagree, the code, the architecture records, the contracts and the wiki are
+right.
+
+## Searching
+
+The root [`.ignore`](../../.ignore) leaves this folder out of ripgrep and the search tools built on it (the coding
+agents' included), so a search for a name finds the code and the current docs, not a stale plan (#477). `git grep`
+and GitHub's search still find these files, and `rg --no-ignore-dot` searches them too. Do not follow a plan found
+here unless an issue points to it ([`AGENTS.md`](../../AGENTS.md)).
+
+## Writing here
+
+New specs, plans and handoffs may still be written here, under the folder and file names below. They are history from
+the day they are written: what stays true moves into the wiki, the architecture records or the contracts.
 
 ## What is in this folder
 
@@ -43,5 +56,6 @@ are the plans dated between its milestone plan and its final handoff.
 | v0.10.0 (daily use, your own material, community, administration and security) | None: the milestone had no design spec; its plans and the issues carry the decisions | [`2026-11-27-v0.10.0-plan.md`](plans/2026-11-27-v0.10.0-plan.md), and [`2026-11-27-v0.11.0-plan.md`](plans/2026-11-27-v0.11.0-plan.md), the former v0.11.0 milestone, folded into v0.10.0 on 2026-12-01 | [`2026-12-03-v0100.md`](handoffs/2026-12-03-v0100.md) (final); the run's progress record is [`2026-12-02-v0100-progress.md`](handoffs/2026-12-02-v0100-progress.md) |
 | v0.11.0 (the phone-first redesign, speaking and sound) | [`2026-11-30-v0.11.0-redesign-design.md`](specs/2026-11-30-v0.11.0-redesign-design.md), with its canvas in [`specs/assets/2026-11-30-v0.11.0-canvas/`](specs/assets/2026-11-30-v0.11.0-canvas/) | [`2026-11-30-v0.11.0-plan.md`](plans/2026-11-30-v0.11.0-plan.md) (written as v0.12.0, renumbered on 2026-12-01) | [`2026-12-08-v0110.md`](handoffs/2026-12-08-v0110.md) (final, the release prep); the run's record is [`2026-12-05-v0110.md`](handoffs/2026-12-05-v0110.md), with its addendum |
 | v0.12.0 (the natural voice, Say it's sound waves, fixes from daily use) | None: the decisions are in [record 0012](../architecture/0012-server-speech-engine.md) and the plan | [`2026-12-09-kokoro-speech-pack.md`](plans/2026-12-09-kokoro-speech-pack.md) (the natural voice); the fixes have per-issue plans dated 2026-12-08 | [`2026-12-10-v0120.md`](handoffs/2026-12-10-v0120.md) (final, the release prep) |
+| v0.13.0 (clean code, photo lookup, PDF, video and the widget) | None: the issues and the plan carry the decisions | [`2026-12-12-v0.13.0-plan.md`](plans/2026-12-12-v0.13.0-plan.md) | [`2026-12-13-v0130.md`](handoffs/2026-12-13-v0130.md) (the run) and [`2026-12-15-v0130-release.md`](handoffs/2026-12-15-v0130-release.md) (the release prep) |
 
 v0.10.1 is v0.10.0 with a build fix and has no documents of its own here ([release notes](../releases/v0.10.1.md)).

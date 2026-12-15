@@ -29,7 +29,10 @@ describe('slotThemeGroups', () => {
 			{ family: '', themes: [themes[2]] },
 			{ family: 'Rosé Pine', themes: [themes[4]] }
 		]);
-		expect(slotThemeGroups(themes, 'light', 'catppuccin-latte').map((g) => g.family)).toEqual(['Catppuccin', 'Rosé Pine']);
+		expect(slotThemeGroups(themes, 'light', 'catppuccin-latte').map((g) => g.family)).toEqual([
+			'Catppuccin',
+			'Rosé Pine'
+		]);
 	});
 
 	it('puts your themes in a group of their own, whatever family they name (#311)', () => {
@@ -45,7 +48,11 @@ describe('slotThemeGroups', () => {
 
 	it('keeps a chosen theme of the other scheme so the choice stays visible', () => {
 		const groups = slotThemeGroups(themes, 'light', 'nord');
-		expect(groups.flatMap((g) => g.themes.map((x) => x.id))).toEqual(['catppuccin-latte', 'nord', 'rose-pine-dawn']);
+		expect(groups.flatMap((g) => g.themes.map((x) => x.id))).toEqual([
+			'catppuccin-latte',
+			'nord',
+			'rose-pine-dawn'
+		]);
 	});
 
 	it('keeps the server list order, so the house family leads the picker', () => {
@@ -72,7 +79,12 @@ describe('accentOptions', () => {
 
 describe('changeFrom / isDirty / previewOf', () => {
 	it('writes every member of the draft', () => {
-		const a = parseAppearance({ version: 1, mode: 'dark', dark: { theme: 'nord', accent: null }, corners: 'round' });
+		const a = parseAppearance({
+			version: 1,
+			mode: 'dark',
+			dark: { theme: 'nord', accent: null },
+			corners: 'round'
+		});
 		expect(changeFrom(a)).toEqual({
 			mode: 'dark',
 			light: { theme: 'qinqin-day', accent: 'azure' },

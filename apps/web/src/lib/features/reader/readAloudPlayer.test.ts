@@ -158,7 +158,11 @@ describe('ReadAloudPlayer', () => {
 	it('no voice, no speech and nothing to read are problems; the settings screen is offered where it exists', async () => {
 		const missing = setup({ check: 'missing', settingsScreen: true });
 		await missing.player.start(plan, { lang: 'zh', openEnded: true });
-		expect([missing.player.state, missing.player.problem, missing.player.canOpenSettings]).toEqual(['problem', 'missing', true]);
+		expect([missing.player.state, missing.player.problem, missing.player.canOpenSettings]).toEqual([
+			'problem',
+			'missing',
+			true
+		]);
 		expect(missing.said).toEqual([]);
 		const none = setup({ check: 'unsupported' });
 		await none.player.start(plan, { lang: 'zh', openEnded: true });

@@ -23,10 +23,24 @@ const req = (o: object = {}) => ({
 	group: null,
 	...o
 });
-const group = (id: number, name: string) => ({ id, name, description: '', locked: false, allowNewAccounts: false, memberCount: 1, adminCount: 1, pendingCount: 0, createdAt: 't', updatedAt: 't' });
+const group = (id: number, name: string) => ({
+	id,
+	name,
+	description: '',
+	locked: false,
+	allowNewAccounts: false,
+	memberCount: 1,
+	adminCount: 1,
+	pendingCount: 0,
+	createdAt: 't',
+	updatedAt: 't'
+});
 
 beforeEach(() => {
-	vi.mocked(api.listRegistrations).mockResolvedValue({ requests: [req(), req({ id: 2, username: 'pupil', email: null, group: { id: 3, name: 'Class 3B' } })], max: 200 });
+	vi.mocked(api.listRegistrations).mockResolvedValue({
+		requests: [req(), req({ id: 2, username: 'pupil', email: null, group: { id: 3, name: 'Class 3B' } })],
+		max: 200
+	});
 	vi.mocked(getAuthSettings).mockResolvedValue({ registration: 'approval', mail: { configured: true } } as never);
 	vi.mocked(adminGroups).mockResolvedValue([group(3, 'Class 3B'), group(4, 'Book club')] as never);
 });
@@ -52,7 +66,11 @@ describe('RegistrationsAdmin (#321)', () => {
 		render(RegistrationsAdmin);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Approve pupil' }));
 		const dialog = await screen.findByRole('dialog', { name: 'Approve pupil?' });
-		expect(within(dialog).getByRole('switch', { name: /^Class 3B/ }).getAttribute('aria-checked')).toBe('true');
+		expect(
+			within(dialog)
+				.getByRole('switch', { name: /^Class 3B/ })
+				.getAttribute('aria-checked')
+		).toBe('true');
 		expect(within(dialog).getByRole('switch', { name: 'Book club' }).getAttribute('aria-checked')).toBe('false');
 		// no address: no message field, and it says why
 		expect(within(dialog).queryByLabelText(/Message/)).toBeNull();
@@ -68,7 +86,9 @@ describe('RegistrationsAdmin (#321)', () => {
 		render(RegistrationsAdmin);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Deny newbie' }));
 		const dialog = await screen.findByRole('dialog', { name: 'Deny newbie?' });
-		await fireEvent.input(within(dialog).getByLabelText(/Message/), { target: { value: '  Class members only.  ' } });
+		await fireEvent.input(within(dialog).getByLabelText(/Message/), {
+			target: { value: '  Class members only.  ' }
+		});
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Deny' }));
 		await waitFor(() => expect(api.denyRegistration).toHaveBeenCalledWith(1, 'Class members only.'));
 		expect((await screen.findByRole('status')).textContent).toMatch(/denied and deleted\. An email was sent\./);

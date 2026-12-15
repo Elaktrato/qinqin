@@ -42,7 +42,11 @@
 	const passkeys = typeof window !== 'undefined' && browserPasskeys(window) !== null;
 	// No provider way here (see above): the route takes it, this sheet does not offer it.
 	const offer = $derived(
-		reauthOffer({ hasPassword: true, mfa: app.auth.user?.mfa, linked: [] }, { password: true, passkey: true, provider: false }, { passkeysSupported: passkeys, inShell: false })
+		reauthOffer(
+			{ hasPassword: true, mfa: app.auth.user?.mfa, linked: [] },
+			{ password: true, passkey: true, provider: false },
+			{ passkeysSupported: passkeys, inShell: false }
+		)
 	);
 	const emailShown = $derived(emailPolicy !== 'off');
 	const emailRequired = $derived(emailPolicy === 'required');
@@ -104,7 +108,14 @@
 <PageHead title={t('admin.section.userNew')} back={adminSectionHref('users')} backLabel={t('admin.section.users')} />
 
 <form class="new" onsubmit={submit}>
-	<Field label={t('admin.users.create.username')} bind:value={username} autocomplete="off" autocapitalize="off" spellcheck="false" required />
+	<Field
+		label={t('admin.users.create.username')}
+		bind:value={username}
+		autocomplete="off"
+		autocapitalize="off"
+		spellcheck="false"
+		required
+	/>
 	{#if emailShown}
 		<Field
 			label={emailRequired ? t('admin.users.create.email') : t('admin.users.create.emailOptional')}
@@ -114,8 +125,17 @@
 		/>
 	{/if}
 	<div class="password">
-		<Field label={t('admin.users.create.tempPassword')} bind:value={password} autocomplete="off" spellcheck="false" required aria-describedby="admin-new-pw-rules" />
-		<Button variant="plain" onclick={() => (password = generateTempPassword())}>{t('admin.users.create.generate')}</Button>
+		<Field
+			label={t('admin.users.create.tempPassword')}
+			bind:value={password}
+			autocomplete="off"
+			spellcheck="false"
+			required
+			aria-describedby="admin-new-pw-rules"
+		/>
+		<Button variant="plain" onclick={() => (password = generateTempPassword())}>
+			{t('admin.users.create.generate')}
+		</Button>
 	</div>
 	<p class="hint">{t('admin.user.new.firstSignIn')}</p>
 	<PasswordRules id="admin-new-pw-rules" {password} {username} {policy} />
@@ -132,7 +152,12 @@
 
 	{#if groups.length > 0}
 		<SectionHeading text={t('admin.user.new.groups')} />
-		<CheckGrid label={t('admin.user.new.groups')} bind:values={inGroups} options={groups.map((g) => ({ value: String(g.id), label: g.name }))} columns={1} />
+		<CheckGrid
+			label={t('admin.user.new.groups')}
+			bind:values={inGroups}
+			options={groups.map((g) => ({ value: String(g.id), label: g.name }))}
+			columns={1}
+		/>
 	{/if}
 
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -159,6 +184,10 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
 		max-width: 32rem;
+	}
+	/* The gap and the heading's margin make its 1rem step to the choice below. */
+	.new > :global(.section-heading) {
+		margin-bottom: var(--space-1);
 	}
 	.password {
 		display: flex;

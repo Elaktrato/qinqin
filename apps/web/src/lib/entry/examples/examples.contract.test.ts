@@ -1,10 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { aiMark, EXAMPLE_LEVELS, EXAMPLE_LIMITS, parseDraft, parseExamples, REPORT_REASONS } from '#lib/api/examples.ts';
+import {
+	aiMark,
+	EXAMPLE_LEVELS,
+	EXAMPLE_LIMITS,
+	parseDraft,
+	parseExamples,
+	REPORT_REASONS
+} from '#lib/api/examples.ts';
 import { needsExamples } from './examples';
 
-const fixture = JSON.parse(readFileSync(resolve(__dirname, '../../../../../../docs/contracts/examples/examples.json'), 'utf8')) as {
+const fixture = JSON.parse(
+	readFileSync(resolve(__dirname, '../../../../../../docs/contracts/examples/examples.json'), 'utf8')
+) as {
 	levels: string[];
 	reasons: string[];
 	limits: Record<string, number>;

@@ -2,7 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { conversationCorrections, defaultLevel, lastAnswer, turnGate } from './talk';
 import type { Message } from './types';
 
-const ann = (id: string, quote: string, prefix: string, suffix: string, kind: 'mistake' | 'suggestion' = 'mistake') => ({
+const ann = (
+	id: string,
+	quote: string,
+	prefix: string,
+	suffix: string,
+	kind: 'mistake' | 'suggestion' = 'mistake'
+) => ({
 	id,
 	quote,
 	prefix,
@@ -14,10 +20,49 @@ const ann = (id: string, quote: string, prefix: string, suffix: string, kind: 'm
 });
 
 const messages: Message[] = [
-	{ seq: 1, role: 'partner', text: '你好！', annotations: [], model: 'm1', provider: 'anthropic', turnId: 'p', createdAt: '' },
-	{ seq: 2, role: 'learner', text: '我是很好。', annotations: [ann('m2a1', '是很', '我', '好。')], model: '', provider: '', turnId: 'p', createdAt: '' },
-	{ seq: 3, role: 'partner', text: '好。', annotations: [], model: 'm2', provider: 'openai', turnId: 'p', createdAt: '' },
-	{ seq: 4, role: 'learner', text: '我去公园了。我去公园。', annotations: [ann('m4a1', '公园', '我去', '了。我去公园。', 'suggestion'), ann('m4a2', '园了', '我去公', '。我去公园。')], model: '', provider: '', turnId: 'p', createdAt: '' }
+	{
+		seq: 1,
+		role: 'partner',
+		text: '你好！',
+		annotations: [],
+		model: 'm1',
+		provider: 'anthropic',
+		turnId: 'p',
+		createdAt: ''
+	},
+	{
+		seq: 2,
+		role: 'learner',
+		text: '我是很好。',
+		annotations: [ann('m2a1', '是很', '我', '好。')],
+		model: '',
+		provider: '',
+		turnId: 'p',
+		createdAt: ''
+	},
+	{
+		seq: 3,
+		role: 'partner',
+		text: '好。',
+		annotations: [],
+		model: 'm2',
+		provider: 'openai',
+		turnId: 'p',
+		createdAt: ''
+	},
+	{
+		seq: 4,
+		role: 'learner',
+		text: '我去公园了。我去公园。',
+		annotations: [
+			ann('m4a1', '公园', '我去', '了。我去公园。', 'suggestion'),
+			ann('m4a2', '园了', '我去公', '。我去公园。')
+		],
+		model: '',
+		provider: '',
+		turnId: 'p',
+		createdAt: ''
+	}
 ];
 
 describe('conversationCorrections', () => {
@@ -67,12 +112,22 @@ describe('turnGate', () => {
 		expect(turnGate({ ...ready, text: '你好' }).enabled).toBe(true);
 		expect(turnGate({ ...ready, text: '  ' }).enabled).toBe(false);
 		expect(turnGate({ ...ready, text: 'x', busy: true }).enabled).toBe(false);
-		expect(turnGate({ ...ready, text: '字'.repeat(1001) })).toMatchObject({ enabled: false, hint: expect.any(String) });
-		expect(turnGate({ ...ready, text: 'x', full: true })).toMatchObject({ enabled: false, hint: expect.any(String) });
+		expect(turnGate({ ...ready, text: '字'.repeat(1001) })).toMatchObject({
+			enabled: false,
+			hint: expect.any(String)
+		});
+		expect(turnGate({ ...ready, text: 'x', full: true })).toMatchObject({
+			enabled: false,
+			hint: expect.any(String)
+		});
 	});
 
 	it('says why the AI cannot answer and links the settings', () => {
-		expect(turnGate({ ...ready, text: 'x', available: false, banner: 'No key.' })).toEqual({ enabled: false, hint: 'No key.', settingsLink: true });
+		expect(turnGate({ ...ready, text: 'x', available: false, banner: 'No key.' })).toEqual({
+			enabled: false,
+			hint: 'No key.',
+			settingsLink: true
+		});
 		expect(turnGate({ ...ready, text: 'x', available: null }).enabled).toBe(false);
 	});
 
@@ -93,8 +148,7 @@ const conv = (n: number): Conversation => ({
 	updatedAt: '',
 	messages: messages.slice(0, n)
 });
-const apiError = (status: number, code: string) =>
-	new ApiError(status, JSON.stringify({ error: code, message: 'x' }));
+const apiError = (status: number, code: string) => new ApiError(status, JSON.stringify({ error: code, message: 'x' }));
 
 describe('runTurn', () => {
 	const noSleep = async () => {};
@@ -105,12 +159,20 @@ describe('runTurn', () => {
 
 	it('answers the stored conversation and sends the turn id', async () => {
 		const send = vi.fn(async () => conv(3));
-		expect(await runTurn({ send, reload: vi.fn() }, '我', 't1')).toEqual({ conversation: conv(3), error: null, gone: false });
+		expect(await runTurn({ send, reload: vi.fn() }, '我', 't1')).toEqual({
+			conversation: conv(3),
+			error: null,
+			gone: false
+		});
 		expect(send).toHaveBeenCalledWith('我', 't1');
 	});
 
 	it('reads a 404 as a conversation that is gone', async () => {
-		const r = await runTurn({ send: async () => Promise.reject(apiError(404, 'not_found')), reload: vi.fn() }, 'x', 't1');
+		const r = await runTurn(
+			{ send: async () => Promise.reject(apiError(404, 'not_found')), reload: vi.fn() },
+			'x',
+			't1'
+		);
 		expect(r.gone).toBe(true);
 	});
 
@@ -118,7 +180,10 @@ describe('runTurn', () => {
 		const reloads = [conv(1), conv(1), withTurn(3, 't1')];
 		const reload = vi.fn(async () => reloads.shift() ?? null);
 		const waiting = vi.fn();
-		const r = await runTurn({ send: async () => Promise.reject(new TypeError('network')), reload }, 'x', 't1', { sleep: noSleep, onWaiting: waiting });
+		const r = await runTurn({ send: async () => Promise.reject(new TypeError('network')), reload }, 'x', 't1', {
+			sleep: noSleep,
+			onWaiting: waiting
+		});
 		expect(r.conversation?.messages).toHaveLength(3);
 		expect(reload).toHaveBeenCalledTimes(3);
 		expect(waiting).toHaveBeenCalledOnce();
@@ -144,7 +209,11 @@ describe('runTurn', () => {
 	it('does not take growth from another tab for this turn', async () => {
 		const lost = new TypeError('network');
 		const reload = vi.fn(async () => withTurn(3, 'other'));
-		const r = await runTurn({ send: async () => Promise.reject(lost), reload }, 'x', 't1', { sleep: noSleep, timeoutMs: 20, intervalMs: 10 });
+		const r = await runTurn({ send: async () => Promise.reject(lost), reload }, 'x', 't1', {
+			sleep: noSleep,
+			timeoutMs: 20,
+			intervalMs: 10
+		});
 		expect(r).toEqual({ conversation: null, error: lost, gone: false });
 	});
 
@@ -160,7 +229,9 @@ describe('turnErrorText', () => {
 	it('words the turn refusals for a message, else as the journal does', () => {
 		expect(turnErrorText(apiError(413, 'too_long'))).toBe('A message has at most 1,000 characters.');
 		expect(turnErrorText(apiError(422, 'empty'))).toBe('Write a message first.');
-		expect(turnErrorText(apiError(409, 'conversation_limit'))).toBe('You have 20 open conversations. Save or discard one first.');
+		expect(turnErrorText(apiError(409, 'conversation_limit'))).toBe(
+			'You have 20 open conversations. Save or discard one first.'
+		);
 		expect(turnErrorText(apiError(422, 'wrong_language'))).toContain("this workspace's language");
 	});
 });
@@ -175,7 +246,15 @@ describe('startBody', () => {
 
 describe('saveAsEntry', () => {
 	it('saves, puts the entry in the column and records the journal day', async () => {
-		const entry = { id: 'E1', date: '2026-11-24', title: '', text: 'x', source: 'typed' as const, createdAt: '', updatedAt: '' };
+		const entry = {
+			id: 'E1',
+			date: '2026-11-24',
+			title: '',
+			text: 'x',
+			source: 'typed' as const,
+			createdAt: '',
+			updatedAt: ''
+		};
 		const upsert = vi.fn();
 		const record = vi.fn(async () => {});
 		expect(await saveAsEntry({ save: async () => entry, upsert, record })).toBe(entry);
@@ -184,7 +263,21 @@ describe('saveAsEntry', () => {
 	});
 
 	it('does not fail the save when the study event cannot be recorded', async () => {
-		const entry = { id: 'E1', date: '', title: '', text: '', source: 'typed' as const, createdAt: '', updatedAt: '' };
-		await expect(saveAsEntry({ save: async () => entry, upsert: vi.fn(), record: async () => Promise.reject(new Error('x')) })).resolves.toBe(entry);
+		const entry = {
+			id: 'E1',
+			date: '',
+			title: '',
+			text: '',
+			source: 'typed' as const,
+			createdAt: '',
+			updatedAt: ''
+		};
+		await expect(
+			saveAsEntry({
+				save: async () => entry,
+				upsert: vi.fn(),
+				record: async () => Promise.reject(new Error('x'))
+			})
+		).resolves.toBe(entry);
 	});
 });

@@ -66,7 +66,12 @@ export async function measureDevice(raw: IDBDatabase): Promise<{ sizes: Record<s
 				indexes += keyBytes(v.id) + pk;
 			}
 		}
-		sizes[store] = { values: valueBytes, keys: keys.reduce((n: number, k) => n + keyBytes(k), 0), indexes, rows: values.length };
+		sizes[store] = {
+			values: valueBytes,
+			keys: keys.reduce((n: number, k) => n + keyBytes(k), 0),
+			indexes,
+			rows: values.length
+		};
 	}
 	const total = Object.values(sizes).reduce((n, s) => n + s.values + s.keys + s.indexes, 0);
 	return { sizes, total };

@@ -172,7 +172,7 @@ Nothing about it is cached: the worker's cache never stores a push payload, `/ap
   plurals as in the catalogue) and its format locale as JSON in the Cache API: cache `qinqin-push-texts-v1`, entry
   `https://push-texts.invalid/v1` (never fetched). The worker formats them with the same message formatter. With no
   stored map it uses an English constant (`ENGLISH_FALLBACK`, `lib/pwa/sw/pushTexts.ts`); a test pins that constant
-  to `messages/en.json`, and another that the page's map holds exactly the worker's keys. The cache is neither a
+  to the English catalogue (`messages/en/`), and another that the page's map holds exactly the worker's keys. The cache is neither a
   shell cache nor an API partition, so `activate` and sign-out leave it alone (the page clears it when the session
   ends).
 - **`notificationclick`**: the notification is closed; an open window client is focused and, when it does not already

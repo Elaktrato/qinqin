@@ -5,7 +5,14 @@ import fx from '../../../../../docs/contracts/challenges/api.json';
 
 vi.mock('#lib/api/challenges.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/challenges.ts')>();
-	return { ...real, loadChallenge: vi.fn(), joinChallenge: vi.fn(), leaveChallenge: vi.fn(), deleteChallenge: vi.fn(), seeChallengeNotice: vi.fn() };
+	return {
+		...real,
+		loadChallenge: vi.fn(),
+		joinChallenge: vi.fn(),
+		leaveChallenge: vi.fn(),
+		deleteChallenge: vi.fn(),
+		seeChallengeNotice: vi.fn()
+	};
 });
 vi.mock('#lib/api/courses.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/courses.ts')>();
@@ -31,11 +38,15 @@ function detail(edit?: (d: api.ChallengeDetail) => void): api.ChallengeDetail {
 beforeEach(() => {
 	ctx = testContext();
 	updateWorkspaces(ctx.session.workspaces, () => {
-		const list = [{ id: 5, language: 'zh', name: '' }, { id: 6, language: 'ja', name: '' }] as Workspace[];
+		const list = [
+			{ id: 5, language: 'zh', name: '' },
+			{ id: 6, language: 'ja', name: '' }
+		] as Workspace[];
 		return { list, current: list[0] };
 	});
 	vi.mocked(api.loadChallenge).mockResolvedValue(detail());
-	for (const f of ['joinChallenge', 'leaveChallenge', 'deleteChallenge', 'seeChallengeNotice'] as const) vi.mocked(api[f]).mockResolvedValue();
+	for (const f of ['joinChallenge', 'leaveChallenge', 'deleteChallenge', 'seeChallengeNotice'] as const)
+		vi.mocked(api[f]).mockResolvedValue();
 	vi.mocked(coursesApi.courses).mockResolvedValue([]);
 });
 afterEach(() => {
@@ -48,8 +59,12 @@ describe('ChallengePage (#364 ChallengePage board)', () => {
 		render(ChallengePage, { props: { id: 12 }, context: ctx.context });
 		expect(await screen.findByRole('heading', { level: 1, name: 'December sprint' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'Everyone' })).toBeTruthy();
-		expect(screen.getByRole('progressbar', { name: 'Shared total' }).getAttribute('aria-valuetext')).toBe('790 of 2000 reviews');
-		expect(screen.getByRole('progressbar', { name: /^mei/ }).getAttribute('aria-valuetext')).toContain('480 of 500 reviews');
+		expect(screen.getByRole('progressbar', { name: 'Shared total' }).getAttribute('aria-valuetext')).toBe(
+			'790 of 2000 reviews'
+		);
+		expect(screen.getByRole('progressbar', { name: /^mei/ }).getAttribute('aria-valuetext')).toContain(
+			'480 of 500 reviews'
+		);
 		expect(screen.getByText(/^tom \(you\)/)).toBeTruthy();
 	});
 
@@ -65,7 +80,9 @@ describe('ChallengePage (#364 ChallengePage board)', () => {
 		expect(await screen.findByText("Join to see the other participants' progress.")).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: /^More/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Join' }));
-		await waitFor(() => expect(api.joinChallenge).toHaveBeenCalledWith(12, { workspaceId: 5, kind: 'reviews', amount: 20 }));
+		await waitFor(() =>
+			expect(api.joinChallenge).toHaveBeenCalledWith(12, { workspaceId: 5, kind: 'reviews', amount: 20 })
+		);
 	});
 
 	it('leaves, and deletes after a confirm sheet', async () => {
@@ -75,7 +92,10 @@ describe('ChallengePage (#364 ChallengePage board)', () => {
 		await waitFor(() => expect(api.leaveChallenge).toHaveBeenCalledWith(12));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Delete challenge' }));
 		const sheet = await screen.findByRole('dialog', { name: 'Delete “December sprint”?' });
-		await fireEvent.click(sheet.querySelector('button.danger, button[class*="danger"]') ?? screen.getAllByRole('button', { name: 'Delete challenge' }).at(-1)!);
+		await fireEvent.click(
+			sheet.querySelector('button.danger, button[class*="danger"]') ??
+				screen.getAllByRole('button', { name: 'Delete challenge' }).at(-1)!
+		);
 		await waitFor(() => expect(api.deleteChallenge).toHaveBeenCalledWith(12));
 		expect(await screen.findByText('The challenge was deleted.')).toBeTruthy();
 	});

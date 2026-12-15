@@ -79,7 +79,9 @@ describe('formatMessage', () => {
 	it('throws on a missing argument by default and keeps {name} in production mode', () => {
 		expect(kind(() => formatMessage('Hi {name}', 'en', {}))).toBe('missingArg');
 		expect(formatMessage('Hi {name}', 'en', {}, { missing: 'keep' })).toBe('Hi {name}');
-		expect(formatMessage('{n, plural, one {# x} other {# {y}}}', 'en', { n: 2 }, { missing: 'keep' })).toBe('2 {y}');
+		expect(formatMessage('{n, plural, one {# x} other {# {y}}}', 'en', { n: 2 }, { missing: 'keep' })).toBe(
+			'2 {y}'
+		);
 	});
 
 	it('an argument named like an Object.prototype member is missing unless passed (own properties only)', () => {
@@ -93,7 +95,9 @@ describe('formatMessage', () => {
 	});
 
 	it('in production mode a missing plural argument shows the other branch with {n}', () => {
-		expect(formatMessage('{n, plural, one {# day} other {# days}}', 'en', {}, { missing: 'keep' })).toBe('{n} days');
+		expect(formatMessage('{n, plural, one {# day} other {# days}}', 'en', {}, { missing: 'keep' })).toBe(
+			'{n} days'
+		);
 	});
 
 	it('formats # with the locale', () => {
@@ -111,7 +115,10 @@ describe('formatMessage', () => {
 
 describe('formatParts', () => {
 	it('merges adjacent text and drops empty text', () => {
-		expect(formatParts('{a}{b}<x>c</x>', 'en', { a: '1', b: '' })).toEqual([{ text: '1' }, { tag: 'x', text: 'c' }]);
+		expect(formatParts('{a}{b}<x>c</x>', 'en', { a: '1', b: '' })).toEqual([
+			{ text: '1' },
+			{ tag: 'x', text: 'c' }
+		]);
 	});
 	it('keeps an empty tag', () => {
 		expect(formatParts('a<x></x>', 'en', {})).toEqual([{ text: 'a' }, { tag: 'x', text: '' }]);

@@ -28,17 +28,34 @@ describe('fixtures: limits (defaults and the effective pair)', () => {
 });
 
 function toCards(cards: { id: string; deckIds: string[] }[]): StudyCard[] {
-	return cards.map((c, i) => ({ id: c.id, kind: 'vocab', entryId: i + 1, deckIds: c.deckIds, createdAt: '2026-01-01T00:00:00Z' }));
+	return cards.map((c, i) => ({
+		id: c.id,
+		kind: 'vocab',
+		entryId: i + 1,
+		deckIds: c.deckIds,
+		createdAt: '2026-01-01T00:00:00Z'
+	}));
 }
 function toReviews(rs: { id: string; ts: string; cardId: string; grade: number }[]): ReviewEvent[] {
-	return rs.map((r) => ({ id: r.id, workspaceId: 1, device: 'w', ts: r.ts, type: 'review', payload: { cardId: r.cardId, mode: 'vocab', grade: r.grade as 3 } }));
+	return rs.map((r) => ({
+		id: r.id,
+		workspaceId: 1,
+		device: 'w',
+		ts: r.ts,
+		type: 'review',
+		payload: { cardId: r.cardId, mode: 'vocab', grade: r.grade as 3 }
+	}));
 }
 const asObj = (m: Map<string, number>) => Object.fromEntries([...m].sort(([a], [b]) => (a < b ? -1 : 1)));
 
 describe('fixtures: day counts', () => {
 	for (const c of fixture.counts) {
 		it(c.name, () => {
-			const ctx = contextFor(studyDay(c.zone === 'UTC' ? [] : [{ zone: c.zone, from: null }]), [], Date.parse(c.now));
+			const ctx = contextFor(
+				studyDay(c.zone === 'UTC' ? [] : [{ zone: c.zone, from: null }]),
+				[],
+				Date.parse(c.now)
+			);
 			const got = dayCounts(toCards(c.cards), toReviews(c.reviews as never), ctx, new Date(c.now));
 			expect(asObj(got.newDone)).toEqual(c.expect.newDone);
 			expect(asObj(got.reviewDone)).toEqual(c.expect.reviewDone);

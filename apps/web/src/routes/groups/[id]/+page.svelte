@@ -18,7 +18,12 @@
 
 <div class="page-body">
 	{#if id === null}
-		<StateNote kind="not-found" title={t('groups.title')} text={t('groups.page.gone')} action={{ label: t('groups.page.back'), href: '/community?tab=groups' }} />
+		<StateNote
+			kind="not-found"
+			title={t('groups.title')}
+			text={t('groups.page.gone')}
+			action={{ label: t('groups.page.back'), href: '/community?tab=groups' }}
+		/>
 	{:else}
 		{#key id}
 			<GroupPage {id} onname={(n) => (name = { id, name: n })} />

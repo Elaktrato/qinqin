@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/httpcache"
 	"qinqin/internal/lexicon"
 )
 
@@ -35,7 +36,7 @@ func TestCharactersCacheLocksPerLanguage(t *testing.T) {
 		t.Fatal("ja waited for the zh lock")
 	}
 	zh.mu.Unlock()
-	if c.slot("ja") != c.slot("ja") || c.slot("ja") == zh {
+	if ja := c.slot("ja"); ja != c.slot("ja") || ja == zh {
 		t.Error("slots are not one per language")
 	}
 }
@@ -52,7 +53,7 @@ func TestCharactersETagOutlivesOldFormat(t *testing.T) {
 	}
 	sum := sha256.Sum256([]byte(p.version))
 	old := fmt.Sprintf(`W/"chars-%s-%d-%s"`, "ja", 0, hex.EncodeToString(sum[:8]))
-	if etagMatches(old, p.etag) {
+	if httpcache.ETagMatches(old, p.etag) {
 		t.Errorf("ETag %s still matches the old-format validator %s", p.etag, old)
 	}
 }

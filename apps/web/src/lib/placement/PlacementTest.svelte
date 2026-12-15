@@ -71,7 +71,7 @@
 		progress={t('settings.placement.progress', { n: result.answered + 1 })}
 		cancelLabel={t('settings.placement.cancel')}
 		onreply={reply}
-		oncancel={oncancel}
+		{oncancel}
 	/>
 {:else}
 	<div class="test" data-testid="placement-result">
@@ -89,10 +89,18 @@
 			onchange={(e) => (chosen = Number((e.currentTarget as HTMLSelectElement).value))}
 		/>
 		<p class="hint" aria-live="polite">
-			{position === 0 || fresh === 0 ? t('settings.known.nothingNew') : t('settings.known.preview', { count: fresh })}
+			{position === 0 || fresh === 0
+				? t('settings.known.nothingNew')
+				: t('settings.known.preview', { count: fresh })}
 		</p>
 		<div class="row">
-			<Button variant="primary" {busy} disabled={busy || fresh === 0} onclick={() => onconfirm(position)} data-testid="placement-confirm">
+			<Button
+				variant="primary"
+				{busy}
+				disabled={busy || fresh === 0}
+				onclick={() => onconfirm(position)}
+				data-testid="placement-confirm"
+			>
 				{t('settings.known.mark')}
 			</Button>
 			<Button onclick={again}>{t('settings.placement.retake')}</Button>

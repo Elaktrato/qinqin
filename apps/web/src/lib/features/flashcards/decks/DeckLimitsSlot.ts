@@ -23,5 +23,8 @@ export const deckLimitsEditor: Component<DeckLimitsEditorProps> | null = DeckLim
 
 /** What is left of today's limits for a deck (the decks snapshot and the deck's kinds). */
 export const limitsLeftToday:
-	| ((deckId: string, data: LeftInput, kinds: readonly StudyCardKind[]) => LimitsLeftToday)
-	| null = (deckId, data, kinds) => deckLeftToday(data, deckId, kinds);
+	((deckId: string, data: LeftInput, kinds: readonly StudyCardKind[]) => LimitsLeftToday) | null = (
+	deckId,
+	data,
+	kinds
+) => deckLeftToday(data, deckId, kinds);

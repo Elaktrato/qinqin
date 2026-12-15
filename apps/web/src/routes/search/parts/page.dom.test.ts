@@ -76,7 +76,11 @@ function workspace(language: string): void {
 
 function cells(): string[] {
 	const grid = screen.queryByRole('list', { name: 'Matching characters' });
-	return grid ? within(grid).queryAllByRole('link').map((a) => (a.textContent ?? '').trim()) : [];
+	return grid
+		? within(grid)
+				.queryAllByRole('link')
+				.map((a) => (a.textContent ?? '').trim())
+		: [];
 }
 
 beforeEach(() => {
@@ -141,7 +145,11 @@ describe('radical and part lookup page', () => {
 		expect(within(parts).getByRole('button', { name: '口' }).getAttribute('aria-pressed')).toBe('true');
 
 		const strokes = screen.getByRole('group', { name: 'Total strokes' });
-		expect(within(strokes).getAllByRole('button').map((b) => b.textContent?.trim())).toEqual(['8']);
+		expect(
+			within(strokes)
+				.getAllByRole('button')
+				.map((b) => b.textContent?.trim())
+		).toEqual(['8']);
 
 		await fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
 		expect(page.url.search).toBe('');
@@ -173,10 +181,11 @@ describe('radical and part lookup page', () => {
 		const parts = screen.getByRole('group', { name: 'Parts' });
 		expect(within(parts).queryByRole('button', { name: '可' })).toBeNull();
 		const chosen = screen.getByRole('group', { name: 'Selected' });
-		expect(within(chosen).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual([
-			'Remove radical 水 (85)',
-			'Remove part 可'
-		]);
+		expect(
+			within(chosen)
+				.getAllByRole('button')
+				.map((b) => b.getAttribute('aria-label'))
+		).toEqual(['Remove radical 水 (85)', 'Remove part 可']);
 		await fireEvent.click(within(chosen).getByRole('button', { name: 'Remove part 可' }));
 		expect(page.url.search).toBe('?r=85');
 		await waitFor(() => expect(cells()).toHaveLength(4));
@@ -208,12 +217,11 @@ describe('radical and part lookup page', () => {
 		await fireEvent.input(input, { target: { value: '阝' } });
 		await fireEvent.submit(input.closest('form')!);
 		const which = screen.getByRole('group', { name: 'Which one?' });
-		expect(within(which).getAllByRole('button').map((b) => b.textContent?.trim())).toEqual([
-			'radical 邑 (163)',
-			'radical 阜 (170)',
-			'part ⻏',
-			'part ⻖'
-		]);
+		expect(
+			within(which)
+				.getAllByRole('button')
+				.map((b) => b.textContent?.trim())
+		).toEqual(['radical 邑 (163)', 'radical 阜 (170)', 'part ⻏', 'part ⻖']);
 		await fireEvent.click(within(which).getByRole('button', { name: 'part ⻖' }));
 		expect(page.url.searchParams.getAll('p')).toEqual(['⻖']);
 		await waitFor(() => expect(cells()).toEqual(['陽']));
@@ -267,7 +275,12 @@ describe('radical and part lookup page', () => {
 	});
 
 	it('more than 300 results show "Show all N"', async () => {
-		const many: CharRow[] = Array.from({ length: 301 }, (_, j) => ({ i: 100 + j, c: String.fromCodePoint(0x4e00 + j), s: 1, k: 1 }));
+		const many: CharRow[] = Array.from({ length: 301 }, (_, j) => ({
+			i: 100 + j,
+			c: String.fromCodePoint(0x4e00 + j),
+			s: 1,
+			k: 1
+		}));
 		vi.mocked(fetchCharacters).mockResolvedValue({ chars: many, count: many.length });
 		setUrl('/search/parts?r=1');
 		render(Page, { context: ctx.context });

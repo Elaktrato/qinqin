@@ -72,7 +72,11 @@ export function typedOptions(sel: Selection, text: string, isPart: (x: string) =
 			for (const f of radicalForms(n)) {
 				const c = f.codePointAt(0) ?? 0;
 				if (c >= 0x2e80 && c <= 0x2eff && isPart(f) && !sel.p.includes(f)) {
-					options.push({ key: `p:${f}`, name: t('search.parts.partName', { char: f }), next: togglePart(sel, f) });
+					options.push({
+						key: `p:${f}`,
+						name: t('search.parts.partName', { char: f }),
+						next: togglePart(sel, f)
+					});
 				}
 			}
 		}
@@ -137,9 +141,20 @@ export function selectionChips(sel: Selection): SelectionChip[] {
 	const chips: SelectionChip[] = [];
 	if (sel.r !== undefined) {
 		const c = radicalChar(sel.r);
-		chips.push({ key: 'r', label: c, name: t('search.parts.radicalName', { char: c, n: sel.r }), next: toggleRadical(sel, sel.r) });
+		chips.push({
+			key: 'r',
+			label: c,
+			name: t('search.parts.radicalName', { char: c, n: sel.r }),
+			next: toggleRadical(sel, sel.r)
+		});
 	}
-	for (const x of sel.p) chips.push({ key: `p:${x}`, label: x, name: t('search.parts.partName', { char: x }), next: togglePart(sel, x) });
+	for (const x of sel.p)
+		chips.push({
+			key: `p:${x}`,
+			label: x,
+			name: t('search.parts.partName', { char: x }),
+			next: togglePart(sel, x)
+		});
 	if (sel.s !== undefined) {
 		const label = strokesLabel(sel.s);
 		chips.push({ key: 's', label, name: label, next: toggleStrokes(sel, sel.s) });

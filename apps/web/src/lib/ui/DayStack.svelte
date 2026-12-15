@@ -32,8 +32,14 @@
 		names,
 		keyLabel,
 		marker
-	}: { days: Day[]; label: string; offLabel: string; names: Names; keyLabel: string; marker?: { key: string; label: string } } =
-		$props();
+	}: {
+		days: Day[];
+		label: string;
+		offLabel: string;
+		names: Names;
+		keyLabel: string;
+		marker?: { key: string; label: string };
+	} = $props();
 	const KEY = ['mature', 'young', 'learning', 'fresh'] as const;
 
 	const total = (d: Day): number => (d.vacation ? 0 : d.mature + d.young + d.learning + d.fresh);

@@ -62,7 +62,10 @@ function compareChars(a: string, b: string): number {
  * weakCharacters: the characters of reviewed mastery-kind cards whose map
  * score is below the learned edge, weakest first (then by code point).
  */
-export function weakCharacters(cards: readonly StudyCard[], scheduleOf: (cardId: string) => Schedule | null): WeakCharacter[] {
+export function weakCharacters(
+	cards: readonly StudyCard[],
+	scheduleOf: (cardId: string) => Schedule | null
+): WeakCharacter[] {
 	const chars = new Set<string>();
 	for (const card of cards) {
 		if (!MASTERY_KINDS.includes(card.kind) || scheduleOf(card.id) === null) continue;
@@ -87,7 +90,12 @@ function byStrength(a: Eligible, b: Eligible): number {
 
 /** The cards a focus session may plan: reviewed, not suspended, not buried now, of the chosen kinds. */
 function eligible(input: FocusPlanInput): Eligible[] {
-	const buried = buriedNow({ cards: input.cards, reviews: input.reviews, now: input.now, studyDay: input.day }).cardIds;
+	const buried = buriedNow({
+		cards: input.cards,
+		reviews: input.reviews,
+		now: input.now,
+		studyDay: input.day
+	}).cardIds;
 	const out: Eligible[] = [];
 	for (const card of input.cards) {
 		if (isSuspended(card) || !input.request.kinds.includes(card.kind) || buried.has(card.id)) continue;
@@ -106,7 +114,10 @@ function eligible(input: FocusPlanInput): Eligible[] {
 export function focusCandidates(input: FocusPlanInput): StudyCard[] {
 	const pool = eligible(input);
 	if (input.request.source === 'leeches') {
-		return pool.filter((e) => isLeech(e.card)).sort(byStrength).map((e) => e.card);
+		return pool
+			.filter((e) => isLeech(e.card))
+			.sort(byStrength)
+			.map((e) => e.card);
 	}
 	const byChar = new Map<string, Eligible[]>();
 	for (const e of pool) {

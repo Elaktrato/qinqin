@@ -99,7 +99,8 @@ export function planPace(input: PaceInput): PlanPace {
 	const recentReviews = hasPace ? reviews / windowDays : 0;
 	const extra = words.perDay === null ? 0 : Math.max(0, words.perDay - (hasPace ? started / windowDays : 0));
 	const reviewsPerDay = Math.round(recentReviews + REVIEWS_PER_NEW_WORD * extra);
-	const heavy = words.perDay !== null && (words.perDay > HEAVY_WORDS_PER_DAY || reviewsPerDay > HEAVY_REVIEWS_PER_DAY);
+	const heavy =
+		words.perDay !== null && (words.perDay > HEAVY_WORDS_PER_DAY || reviewsPerDay > HEAVY_REVIEWS_PER_DAY);
 
 	const leftNow = input.words.remaining;
 	let projected: string | null = null;

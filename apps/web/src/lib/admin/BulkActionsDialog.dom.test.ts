@@ -6,7 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/api/adminUsers.ts', () => ({ previewBulk: vi.fn(), runBulk: vi.fn() }));
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 
@@ -23,13 +25,30 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-const preview = { users: 3, sessions: 4, tokens: 1, tokenOwners: 1, reachableByEmail: 1, includesSelf: true, mail: { configured: true } };
+const preview = {
+	users: 3,
+	sessions: 4,
+	tokens: 1,
+	tokenOwners: 1,
+	reachableByEmail: 1,
+	includesSelf: true,
+	mail: { configured: true }
+};
 
-async function setup(mfa: { totp: boolean; passkeys?: number } = { totp: false }, scope: { all: true } | { userIds: number[] } = { all: true }) {
-	ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true, mfa: { email: false, ...mfa } } as never });
+async function setup(
+	mfa: { totp: boolean; passkeys?: number } = { totp: false },
+	scope: { all: true } | { userIds: number[] } = { all: true }
+) {
+	ctx.app.auth.set({
+		token: 't',
+		user: { id: 1, username: 'root', admin: true, mfa: { email: false, ...mfa } } as never
+	});
 	vi.mocked(previewBulk).mockResolvedValue(preview);
 	const onclose = vi.fn();
-	render(BulkActionsDialog, { props: { scope, here: '/settings?tab=admin&section=security', onclose }, context: ctx.context });
+	render(BulkActionsDialog, {
+		props: { scope, here: '/settings?tab=admin&section=security', onclose },
+		context: ctx.context
+	});
 	await screen.findByText('This reaches 3 people with 4 active sessions.');
 	return { onclose, submit: screen.getByRole('button', { name: 'Apply to 3 people' }) as HTMLButtonElement };
 }
@@ -80,7 +99,9 @@ describe('BulkActionsDialog', () => {
 		const f = await setup();
 		await fireEvent.click(screen.getByRole('switch', { name: 'Sign out on every device' }));
 		await fireEvent.input(screen.getByLabelText('Your own password, to confirm'), { target: { value: 'pw' } });
-		vi.mocked(runBulk).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' })));
+		vi.mocked(runBulk).mockRejectedValue(
+			new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }))
+		);
 		await fireEvent.click(f.submit);
 		expect((await screen.findByRole('alert')).textContent).not.toContain('x');
 		expect(f.onclose).not.toHaveBeenCalled();

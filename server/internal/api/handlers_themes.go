@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"qinqin/internal/httpcache"
 	"qinqin/internal/themes"
 )
 
@@ -80,12 +81,12 @@ func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 	}
 	installed, err := themes.Installed(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	packs, err := themes.Packs(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	shown := map[string]bool{}
@@ -108,7 +109,7 @@ func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 	}
 	body, err := json.Marshal(out)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	sum := sha256.Sum256(body)
@@ -116,10 +117,10 @@ func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
 	h.Set("ETag", etag)
 	h.Set("Cache-Control", "no-cache")
-	if etagListed(r.Header.Get("If-None-Match"), etag) {
+	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
 	h.Set("Content-Type", "application/json")
-	w.Write(body)
+	_, _ = w.Write(body)
 }

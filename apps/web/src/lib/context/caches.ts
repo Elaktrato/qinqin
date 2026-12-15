@@ -38,7 +38,6 @@ export class AudioCache {
 	}
 }
 
-
 /** CourseCache: the installed courses by language and the filled courses by id (features/courses/courseData.ts). */
 export class CourseCache {
 	readonly lists = new Map<string, CourseInfo[]>();
@@ -80,7 +79,6 @@ export class CharacterCache {
 	}
 }
 
-
 /** ComponentsCache: a per-session cache (record 0009). */
 export class ComponentsCache {
 	readonly loaded = new Map<string, ComponentIndex>();
@@ -92,7 +90,6 @@ export class ComponentsCache {
 		this.inFlight.clear();
 	}
 }
-
 
 /** StrokeShapesCache: the handwriting lookup's candidates per language (api/strokeShapes.ts), per session (record 0009). */
 export class StrokeShapesCache {
@@ -118,7 +115,6 @@ export class EntryBasesCache {
 	}
 }
 
-
 /** SchemeCache: a per-session cache (record 0009). */
 export class SchemeCache {
 	readonly loadedSchemes = new Map<number, SchemeLevelMembers[]>();
@@ -131,7 +127,6 @@ export class SchemeCache {
 	}
 }
 
-
 /** ClipCache: the session's fetched clips (record 0009); its end revokes their object URLs. */
 export class ClipCache {
 	readonly slots = new Map<string, Slot>();
@@ -142,7 +137,6 @@ export class ClipCache {
 		this.slots.clear();
 	}
 }
-
 
 /** AvatarCache: the session's profile pictures by file path (record 0009); its end revokes their object URLs. */
 export class AvatarCache {
@@ -155,7 +149,6 @@ export class AvatarCache {
 	}
 }
 
-
 /** StarterCache: a per-session cache (record 0009). */
 export class StarterCache {
 	readonly cache = new Map<string, Promise<StarterEntry[]>>();
@@ -165,7 +158,6 @@ export class StarterCache {
 		this.cache.clear();
 	}
 }
-
 
 /** LevelItemsCache: the session's loaded levels and its request slots (record 0009). */
 export class LevelItemsCache {
@@ -180,7 +172,6 @@ export class LevelItemsCache {
 	}
 }
 
-
 /** JournalEntriesCache: the session's column stores, one per workspace (record 0009). */
 export class JournalEntriesCache {
 	readonly stores = new Map<number, JournalEntries>();
@@ -190,7 +181,6 @@ export class JournalEntriesCache {
 	}
 }
 
-
 /** ProviderNamesCache: the session's one answer (record 0009). */
 export class ProviderNamesCache {
 	names: Promise<Map<string, string>> | null = null;
@@ -199,7 +189,6 @@ export class ProviderNamesCache {
 		this.names = null;
 	}
 }
-
 
 /** WrittenCache: a per-session cache (record 0009). */
 export class WrittenCache {
@@ -211,7 +200,6 @@ export class WrittenCache {
 	}
 }
 
-
 /** RanksCache: a per-session cache (record 0009). */
 export class RanksCache {
 	readonly byLanguage = new Map<string, LanguageRanks>();
@@ -221,7 +209,6 @@ export class RanksCache {
 		this.byLanguage.clear();
 	}
 }
-
 
 /** StrokeCache: a per-session cache (record 0009). */
 export class StrokeCache {
@@ -240,7 +227,12 @@ export class StrokeCache {
  */
 export class MilestoneFlushes {
 	readonly last = new Map<string, number>();
-	place: { user: number; workspaceId: number; live: ReadonlyMap<string, SeenMilestone>; tombstones: ReadonlyMap<string, string> } | null = null;
+	place: {
+		user: number;
+		workspaceId: number;
+		live: ReadonlyMap<string, SeenMilestone>;
+		tombstones: ReadonlyMap<string, string>;
+	} | null = null;
 	hooked = false;
 
 	clear(): void {

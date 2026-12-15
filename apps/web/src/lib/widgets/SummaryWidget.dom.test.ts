@@ -65,7 +65,14 @@ function flashcards(enabled: boolean): void {
 beforeEach(() => {
 	select(1);
 	flashcards(true);
-	vi.mocked(loadStudyHistory).mockResolvedValue({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] });
+	vi.mocked(loadStudyHistory).mockResolvedValue({
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
+	});
 	vi.mocked(summaryNumbers).mockReturnValue(NUMBERS);
 });
 afterEach(() => {
@@ -170,7 +177,9 @@ describe('SummaryWidget', () => {
 			decks: [],
 			cards: [],
 			reviews: [],
-			merged: 0, grammarRuns: [], courseEvents: []
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: []
 		} as never);
 		await waitFor(() => expect(screen.getByText('30')).toBeTruthy());
 		first.resolve({ decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [] } as never);

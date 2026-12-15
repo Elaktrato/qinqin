@@ -16,7 +16,19 @@ export const BROWSE_STATES = ['new', 'learning', 'review', 'due', 'suspended', '
 export type BrowseState = (typeof BROWSE_STATES)[number];
 
 /** The sort columns. */
-export const SORT_KEYS = ['added', 'written', 'reading', 'kind', 'deck', 'due', 'interval', 'lapses', 'last', 'level', 'tags'] as const;
+export const SORT_KEYS = [
+	'added',
+	'written',
+	'reading',
+	'kind',
+	'deck',
+	'due',
+	'interval',
+	'lapses',
+	'last',
+	'level',
+	'tags'
+] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 export type SortDir = 'asc' | 'desc';
 
@@ -62,7 +74,19 @@ export const DEFAULT_SORT: SortKey = 'added';
 export const DEFAULT_DIR: SortDir = 'desc';
 
 export function emptyQuery(): BrowseQuery {
-	return { q: '', decks: [], kinds: [], states: [], due: null, lapses: null, leech: false, levels: [], tags: [], sort: DEFAULT_SORT, dir: DEFAULT_DIR };
+	return {
+		q: '',
+		decks: [],
+		kinds: [],
+		states: [],
+		due: null,
+		lapses: null,
+		leech: false,
+		levels: [],
+		tags: [],
+		sort: DEFAULT_SORT,
+		dir: DEFAULT_DIR
+	};
 }
 
 /** What matching needs beyond the rows: the moment, the learner's day and the deck names. */
@@ -120,7 +144,8 @@ function hasState(row: BrowseRow, state: BrowseState, env: QueryEnv): boolean {
 
 /** rowState: the one state the card panel names (suspended first, then buried, due, learning, review, new). */
 export function rowState(row: BrowseRow, env: QueryEnv): BrowseState {
-	for (const state of ['suspended', 'buried', 'due', 'learning', 'review'] as const) if (hasState(row, state, env)) return state;
+	for (const state of ['suspended', 'buried', 'due', 'learning', 'review'] as const)
+		if (hasState(row, state, env)) return state;
 	return 'new';
 }
 
@@ -243,7 +268,8 @@ const WRITE_ORDER = ['q', 'deck', 'kind', 'state', 'due', 'lapses', 'leech', 'le
 
 /** parseQuery reads an address query (with or without '?'); unknown parameters and values are dropped. */
 export function parseQuery(search: string | Pick<URLSearchParams, 'get' | 'getAll'>): BrowseQuery {
-	const params = typeof search === 'string' ? new URLSearchParams(search.startsWith('?') ? search.slice(1) : search) : search;
+	const params =
+		typeof search === 'string' ? new URLSearchParams(search.startsWith('?') ? search.slice(1) : search) : search;
 	const q = emptyQuery();
 	for (const filter of FILTERS) filter.read(params.getAll(filter.param), q);
 	const sort = params.get('sort');

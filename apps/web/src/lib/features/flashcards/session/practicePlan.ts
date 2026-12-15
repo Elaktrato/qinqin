@@ -19,7 +19,14 @@ export type CramSource = 'setup' | 'failed' | 'cards';
 export type PracticeRequest =
 	| { type: 'ahead'; days: number; scope: PracticeScope; kinds: readonly StudyCardKind[]; size: number | null }
 	| { type: 'cram'; source: 'setup'; scope: PracticeScope; kinds: readonly StudyCardKind[]; size: number | null }
-	| { type: 'cram'; source: 'failed'; days: number; scope: PracticeScope; kinds: readonly StudyCardKind[]; size: number | null }
+	| {
+			type: 'cram';
+			source: 'failed';
+			days: number;
+			scope: PracticeScope;
+			kinds: readonly StudyCardKind[];
+			size: number | null;
+	  }
 	| { type: 'cram'; source: 'cards'; cardIds: readonly string[]; size: number | null };
 
 /** The day choices of review ahead and "failed recently", and the bounds of a chosen number. */
@@ -33,7 +40,9 @@ export const DEFAULT_PRACTICE_SIZE = 20;
 
 /** validPracticeDays: a whole number of days in 1..365. */
 export function validPracticeDays(value: unknown): value is number {
-	return typeof value === 'number' && Number.isInteger(value) && value >= MIN_PRACTICE_DAYS && value <= MAX_PRACTICE_DAYS;
+	return (
+		typeof value === 'number' && Number.isInteger(value) && value >= MIN_PRACTICE_DAYS && value <= MAX_PRACTICE_DAYS
+	);
 }
 
 /** validPracticeSize: null (all) or a whole number 1..999. */

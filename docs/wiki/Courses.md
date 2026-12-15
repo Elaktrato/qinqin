@@ -10,16 +10,25 @@ for your language says so.
 
 qinqin ships two courses, installed with the other bundled packs (`zh-course`, `ja-course`):
 
-- **Chinese (≈ HSK 1–4):** a start section (sounds and tones, the first fifteen characters), then ≈ HSK 1 (15 units),
+- **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
+  learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
+  are, then teaches the sounds and tones, pinyin spelling or the bopomofo symbols (whichever you chose), numbers and
+  counting, the first characters and stroke order, dates and time, measure words and first sentences (41 characters);
+  then ≈ HSK 1 (15 units),
   ≈ HSK 2 (12), ≈ HSK 3 (16) and ≈ HSK 4 (20). The words come from the HSK 3.0 word list on your server.
-- **Japanese (≈ JLPT N5–N3):** a start section (the sounds of Japanese, hiragana, katakana), then ≈ N5 (14 units),
+- **Japanese (≈ JLPT N5–N3):** a start section that begins before the kanji: how Japanese is written (three scripts,
+  no spaces), its sounds and rhythm, hiragana with the first phrases, numbers and counting, katakana (then it asks
+  whether to keep showing romaji), the first kanji with on and kun readings and stroke order, days, dates and time,
+  counters and first sentences (42 kanji); then ≈ N5 (14 units),
   ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2 and
 ≈ N5–N4 each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
-were reviewed by agents acting as native-speaker teachers, not yet by a person.
+were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
+Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
+characters.
 
 ## The roadmap
 
@@ -50,6 +59,17 @@ time.
   lessons are left out of the path, its counts and the unit's progress (a unit is done without them), and the course
   page says so once; they appear as soon as a voice is there. A lesson or unit with nothing to practise is never on
   the path.
+- **Explanation lessons** (the start sections): a few short pages, each with examples in the course's
+  language (with their reading and a button to hear them), then quick checks; some end with a set-up choice
+  (simplified or traditional; pinyin, bopomofo or both; in Japanese, romaji or kana only), saved at once and changeable in Settings → Reading aids. With
+  bopomofo or pinyin only, the start section shows only that notation's unit. A check that plays a sound is left out
+  without a voice, and the lesson's last page says how many were left out, with a link to Settings → Sound.
+- **Taiwan's Mandarin:** with traditional characters or bopomofo alone, the course teaches Taiwan's readings (星期 is
+  xīngqí, ㄒㄧㄥ ㄑㄧˊ) where they differ from the mainland's, and its voice is a Taiwan one (zh-TW) when your device
+  has it. The server's natural voice keeps its own accent but is given the Taiwan reading of a word or line that has one. Bopomofo is always shown in Taiwan's reading. A word in a lesson shows its pinyin and its bopomofo, each as
+  your reading setting allows.
+- **Build sentences:** put the word tiles in order to make the sentence for a translation; the right sentence and its
+  reading show after.
 - **Reading:** the unit's text, with the reading over every word you have not met yet and their meanings below; the
   translation is a tap away.
 
@@ -126,6 +146,6 @@ units whose words were loaded while you were online (the current unit and the ne
 Android app shows the same pages.
 
 Courses is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. It is
-one of the Study place's tiles; you can also pin it to the bottom bar in Settings → Appearance and layout → Home and navigation.
+one of the Study place's tiles; you can also pin it to the bottom bar under **Bottom bar** in the home page's edit mode ([Editing the home page](Finding-your-way#editing-the-home-page)).
 
 For developers: [Courses data model](Courses-data-model).

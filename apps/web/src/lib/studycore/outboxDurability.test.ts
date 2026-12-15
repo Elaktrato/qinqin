@@ -119,7 +119,11 @@ describe('write-ahead', () => {
 		await vi.waitFor(async () => expect(await persisted()).toHaveLength(1));
 
 		post = async (events) => {
-			for (const e of events) if (!stored.has(e.id)) (stored.add(e.id), accepted++);
+			for (const e of events) {
+				if (stored.has(e.id)) continue;
+				stored.add(e.id);
+				accepted++;
+			}
 		};
 		const second = outboxOn(factory);
 		second.start();
@@ -174,7 +178,11 @@ describe('write-ahead', () => {
 		expect(await persisted()).toHaveLength(1);
 		expect(queued).toBe(1);
 		post = async (events) => {
-			for (const e of events) if (!stored.has(e.id)) (stored.add(e.id), accepted++);
+			for (const e of events) {
+				if (stored.has(e.id)) continue;
+				stored.add(e.id);
+				accepted++;
+			}
 		};
 		await outbox.flush();
 		expect(accepted).toBe(1);
@@ -206,7 +214,11 @@ describe('sign-out and a user switch (#173)', () => {
 		await a.recordReview(7, 'c1', 3);
 		a.dispose(); // sign-out: the session's mirror goes with it
 		post = async (events) => {
-			for (const e of events) if (!stored.has(e.id)) (stored.add(e.id), accepted++);
+			for (const e of events) {
+				if (stored.has(e.id)) continue;
+				stored.add(e.id);
+				accepted++;
+			}
 		};
 		const b = outboxOn(factory, 2);
 		await b.ready();
@@ -227,7 +239,11 @@ describe('migration and clearing', () => {
 	// here would make the test fail once the real clock passed it.
 	function v2Item(id: string, userId: number | null = 1): EventItem {
 		const at = new Date(Date.now() - 60_000).toISOString();
-		return { userId, queuedAt: at, event: { id, workspaceId: 7, device: 'web', ts: at, type: 'review', payload: {} } };
+		return {
+			userId,
+			queuedAt: at,
+			event: { id, workspaceId: 7, device: 'web', ts: at, type: 'review', payload: {} }
+		};
 	}
 
 	it('moves the v2 localStorage queue into the store once and sends it', async () => {

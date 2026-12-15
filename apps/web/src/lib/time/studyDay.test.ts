@@ -2,14 +2,7 @@ import { describe, expect, it } from 'vitest';
 import dayOfFixture from '../../../../../docs/contracts/study-day/day-of.json';
 import dayStartFixture from '../../../../../docs/contracts/study-day/day-start.json';
 import transitions from '../../../../../docs/contracts/study-day/day-of-transitions.json';
-import {
-	addDays,
-	daysBetweenDates,
-	isDay,
-	studyDay,
-	unusableZones,
-	type ZoneChange
-} from './studyDay';
+import { addDays, daysBetweenDates, isDay, studyDay, unusableZones, type ZoneChange } from './studyDay';
 
 const h = (...a: [string, string | null][]): ZoneChange[] => a.map(([zone, from]) => ({ zone, from }));
 const ms = (iso: string) => Date.parse(iso);
@@ -58,7 +51,11 @@ describe('fixtures: UTC offset transitions 2010-2030', () => {
 
 describe('monotone, no repeated date', () => {
 	const west = h(['Asia/Tokyo', null], ['America/Los_Angeles', '2026-11-10T16:00:00Z']);
-	const trip = h(['Asia/Tokyo', null], ['America/Los_Angeles', '2026-11-10T16:00:00Z'], ['Asia/Tokyo', '2026-11-11T20:00:00Z']);
+	const trip = h(
+		['Asia/Tokyo', null],
+		['America/Los_Angeles', '2026-11-10T16:00:00Z'],
+		['Asia/Tokyo', '2026-11-11T20:00:00Z']
+	);
 	const skip = h(['Etc/GMT+12', null], ['Pacific/Kiritimati', '2026-11-10T11:00:00Z']);
 	const cases: [string, ZoneChange[], string, string][] = [
 		['west', west, '2026-11-05T00:00:00Z', '2026-11-16T00:00:00Z'],
@@ -67,8 +64,18 @@ describe('monotone, no repeated date', () => {
 		['berlin dst', h(['Europe/Berlin', null]), '2025-03-25T00:00:00Z', '2025-11-05T00:00:00Z'],
 		['apia', h(['Pacific/Apia', null]), '2011-12-20T00:00:00Z', '2012-01-10T00:00:00Z'],
 		['lord howe', h(['Australia/Lord_Howe', null]), '2025-03-25T00:00:00Z', '2025-11-05T00:00:00Z'],
-		["st john's clock back across midnight", h(['America/St_Johns', null]), '2010-11-05T00:00:00Z', '2010-11-10T00:00:00Z'],
-		['casey 3 h back across midnight', h(['Antarctica/Casey', null]), '2010-03-02T00:00:00Z', '2010-03-08T00:00:00Z']
+		[
+			"st john's clock back across midnight",
+			h(['America/St_Johns', null]),
+			'2010-11-05T00:00:00Z',
+			'2010-11-10T00:00:00Z'
+		],
+		[
+			'casey 3 h back across midnight',
+			h(['Antarctica/Casey', null]),
+			'2010-03-02T00:00:00Z',
+			'2010-03-08T00:00:00Z'
+		]
 	];
 	for (const [name, hist, from, to] of cases) {
 		it(name, () => {

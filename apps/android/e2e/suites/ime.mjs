@@ -8,7 +8,20 @@
 // Japanese, handwriting) are in docs/superpowers/checklists/android-ime.md.
 import { screenshot, sleep, waitFor } from '../lib.mjs';
 import { addCards, setCardTypes, useLearner } from './common.mjs';
-import { bodyText, click, clickNamed, commit, compose, find, focusField, imeLog, press, waitText, watchIme, where } from '../page.mjs';
+import {
+	bodyText,
+	click,
+	clickNamed,
+	commit,
+	compose,
+	find,
+	focusField,
+	imeLog,
+	press,
+	waitText,
+	watchIme,
+	where
+} from '../page.mjs';
 
 const value = (cdp, finder) => cdp.eval(`(${finder}).value`);
 
@@ -24,48 +37,65 @@ export async function run(ctx) {
 	});
 	if (rec.suiteFailed()) return;
 
-	await rec.step('ime: search box - Enter during composition does not submit; commit then Enter searches', async () => {
-		await ctx.cdp.eval("location.assign('/search')");
-		const field = find.field('Search entries');
-		await waitFor('the search box', () => ctx.cdp.eval(`!!(${field}) && !(${field}).disabled`), { timeout: 30_000 });
-		await focusField(ctx.cdp, field);
-		await watchIme(ctx.cdp);
-		await compose(ctx.cdp, 'gakkou');
-		await sleep(1200); // the page reflows meanwhile (workspace, widgets): the pre-edit text must stay
-		const composing = await value(ctx.cdp, field);
-		await press(ctx.cdp, 'Enter', { vk: 229 });
-		await compose(ctx.cdp, 'がっこう');
-		await press(ctx.cdp, 'Enter', { vk: 229 });
-		await sleep(700);
-		const w = await where(ctx.cdp);
-		if (/q=/.test(w.search)) throw new Error(`Enter during composition submitted the search: ${w.href}`);
-		const midLog = await imeLog(ctx.cdp);
-		if (midLog.some((e) => e.t === 'compositionend')) {
-			// DevTools' synthetic composition may be committed by the emulator's busy event loop: record it and let the
-			// commit below start from an empty field (a real IME keeps the composition open until the person commits).
-			num.imeSearchEarlyEnd = midLog;
-			await ctx.cdp.eval(`(() => { const f = ${field}; f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+	await rec.step(
+		'ime: search box - Enter during composition does not submit; commit then Enter searches',
+		async () => {
+			await ctx.cdp.eval("location.assign('/search')");
+			const field = find.field('Search entries');
+			await waitFor('the search box', () => ctx.cdp.eval(`!!(${field}) && !(${field}).disabled`), {
+				timeout: 30_000
+			});
+			await focusField(ctx.cdp, field);
+			await watchIme(ctx.cdp);
+			await compose(ctx.cdp, 'gakkou');
+			await sleep(1200); // the page reflows meanwhile (workspace, widgets): the pre-edit text must stay
+			const composing = await value(ctx.cdp, field);
+			await press(ctx.cdp, 'Enter', { vk: 229 });
+			await compose(ctx.cdp, 'がっこう');
+			await press(ctx.cdp, 'Enter', { vk: 229 });
+			await sleep(700);
+			const w = await where(ctx.cdp);
+			if (/q=/.test(w.search)) throw new Error(`Enter during composition submitted the search: ${w.href}`);
+			const midLog = await imeLog(ctx.cdp);
+			if (midLog.some((e) => e.t === 'compositionend')) {
+				// DevTools' synthetic composition may be committed by the emulator's busy event loop: record it and let the
+				// commit below start from an empty field (a real IME keeps the composition open until the person commits).
+				num.imeSearchEarlyEnd = midLog;
+				await ctx.cdp.eval(
+					`(() => { const f = ${field}; f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); })()`
+				);
+			}
+			await commit(ctx.cdp, '学校');
+			await sleep(300);
+			const committed = await value(ctx.cdp, field);
+			if (committed !== '学校')
+				throw new Error(`committed text is "${committed}" (composing was "${composing}")`);
+			if (/q=/.test((await where(ctx.cdp)).search))
+				throw new Error('committing a candidate submitted the search');
+			await press(ctx.cdp, 'Enter');
+			await waitFor('the search URL', async () => /q=/.test((await where(ctx.cdp)).search), { timeout: 15_000 });
+			await waitText(ctx.cdp, /school/);
+			screenshot('ime-01-search');
+			// Enter immediately after a commit (no sleep): Gboard finishes a composition and sends a plain Enter within
+			// milliseconds, and that Enter (keyCode 13) must search, not be swallowed as part of the composition.
+			await ctx.cdp.eval(`(() => { const f = ${field}; f.focus(); f.select(); })()`);
+			await commit(ctx.cdp, '先生');
+			await press(ctx.cdp, 'Enter');
+			await waitFor(
+				'the search URL for the immediate Enter',
+				async () => decodeURIComponent((await where(ctx.cdp)).search).includes('先生'),
+				{ timeout: 15_000 }
+			);
+			num.imeSearchImmediateEnter = true;
+			const log = await imeLog(ctx.cdp);
+			num.imeSearch = {
+				composing,
+				committed,
+				events: log.map((e) => e.t + (e.isComposing === undefined ? '' : `:${e.isComposing}`))
+			};
+			return num.imeSearch;
 		}
-		await commit(ctx.cdp, '学校');
-		await sleep(300);
-		const committed = await value(ctx.cdp, field);
-		if (committed !== '学校') throw new Error(`committed text is "${committed}" (composing was "${composing}")`);
-		if (/q=/.test((await where(ctx.cdp)).search)) throw new Error('committing a candidate submitted the search');
-		await press(ctx.cdp, 'Enter');
-		await waitFor('the search URL', async () => /q=/.test((await where(ctx.cdp)).search), { timeout: 15_000 });
-		await waitText(ctx.cdp, /school/);
-		screenshot('ime-01-search');
-		// Enter immediately after a commit (no sleep): Gboard finishes a composition and sends a plain Enter within
-		// milliseconds, and that Enter (keyCode 13) must search, not be swallowed as part of the composition.
-		await ctx.cdp.eval(`(() => { const f = ${field}; f.focus(); f.select(); })()`);
-		await commit(ctx.cdp, '先生');
-		await press(ctx.cdp, 'Enter');
-		await waitFor('the search URL for the immediate Enter', async () => decodeURIComponent((await where(ctx.cdp)).search).includes('先生'), { timeout: 15_000 });
-		num.imeSearchImmediateEnter = true;
-		const log = await imeLog(ctx.cdp);
-		num.imeSearch = { composing, committed, events: log.map((e) => e.t + (e.isComposing === undefined ? '' : `:${e.isComposing}`)) };
-		return num.imeSearch;
-	});
+	);
 
 	await rec.step('ime: typing card - Enter during composition does not check; commit then Enter checks', async () => {
 		await ctx.cdp.eval("location.assign('/study')");
@@ -74,19 +104,30 @@ export async function run(ctx) {
 		// the session would serve the Recognise card. Put each chip in the wanted state instead of toggling blindly:
 		// Reverse on, Vocab off.
 		const chipScope = 'label.chip';
-		for (const [name, want] of [['Reverse', true], ['Vocab', false]]) {
+		for (const [name, want] of [
+			['Reverse', true],
+			['Vocab', false]
+		]) {
 			const chip = find.named(name, chipScope);
 			await waitFor(`the ${name} chip`, () => ctx.cdp.eval(`!!(${chip})`), { timeout: 40_000 });
 			const checked = () => ctx.cdp.eval(`!!(${chip}).querySelector('input').checked`);
 			if ((await checked()) !== want) {
 				await click(ctx.cdp, chip);
-				await waitFor(`the ${name} chip to be ${want ? 'checked' : 'unchecked'}`, async () => (await checked()) === want, { timeout: 10_000 });
+				await waitFor(
+					`the ${name} chip to be ${want ? 'checked' : 'unchecked'}`,
+					async () => (await checked()) === want,
+					{ timeout: 10_000 }
+				);
 			}
 		}
 		await clickNamed(ctx.cdp, 'Start · ', { timeout: 40_000 });
 		const field = find.field('Type the word');
 		// The step must really run: a missing typing field is a failure (it used to be recorded as ran:false and pass).
-		await waitFor('the typing card (a Reverse card with a "Type the word" field)', () => ctx.cdp.eval(`!!(${field})`), { timeout: 30_000 });
+		await waitFor(
+			'the typing card (a Reverse card with a "Type the word" field)',
+			() => ctx.cdp.eval(`!!(${field})`),
+			{ timeout: 30_000 }
+		);
 		await focusField(ctx.cdp, field);
 		await watchIme(ctx.cdp);
 		await compose(ctx.cdp, 'gakkou');
@@ -96,11 +137,14 @@ export async function run(ctx) {
 		await press(ctx.cdp, 'Enter', { vk: 229 });
 		await sleep(600);
 		let text = await bodyText(ctx.cdp);
-		if (/Correct|Not quite/.test(text)) throw new Error(`the card was checked during composition: ${text.slice(0, 200)}`);
+		if (/Correct|Not quite/.test(text))
+			throw new Error(`the card was checked during composition: ${text.slice(0, 200)}`);
 		if ((await imeLog(ctx.cdp)).some((e) => e.t === 'compositionend')) {
 			// As in the search step: the emulator may commit the synthetic composition early; start the commit from an empty field.
 			num.imeTypingEarlyEnd = true;
-			await ctx.cdp.eval(`(() => { const f = ${field}; f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+			await ctx.cdp.eval(
+				`(() => { const f = ${field}; f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); })()`
+			);
 		}
 		await commit(ctx.cdp, '学校');
 		const typed = await value(ctx.cdp, field);
@@ -112,38 +156,48 @@ export async function run(ctx) {
 		return { typed, imeEvents: (await imeLog(ctx.cdp)).length };
 	});
 
-	await rec.step('ime: journal editor - composition keeps its text, Enter during composition adds no line break, the text is saved whole', async () => {
-		await ctx.cdp.eval("location.assign('/journal/new')");
-		const field = find.field('Entry');
-		await waitFor('the editor', () => ctx.cdp.eval(`!!(${field})`), { timeout: 30_000 });
-		await focusField(ctx.cdp, field);
-		await watchIme(ctx.cdp);
-		await compose(ctx.cdp, 'jintian');
-		await sleep(1000);
-		await press(ctx.cdp, 'Enter', { vk: 229 });
-		await commit(ctx.cdp, '今天');
-		await sleep(400);
-		await compose(ctx.cdp, 'wo');
-		await sleep(1500); // the editor autosaves while the composition is open: it must not rewrite the field
-		const during = await value(ctx.cdp, field);
-		await press(ctx.cdp, 'Enter', { vk: 229 });
-		await commit(ctx.cdp, '我');
-		await sleep(400);
-		await compose(ctx.cdp, 'qu');
-		await commit(ctx.cdp, '去了学校。');
-		await sleep(400);
-		const text = await value(ctx.cdp, field);
-		if (text !== '今天我去了学校。') throw new Error(`the editor holds ${JSON.stringify(text)} (during composition: ${JSON.stringify(during)})`);
-		await waitText(ctx.cdp, /Saved/, { timeout: 20_000 });
-		const saved = await waitFor('the entry on the server', async () => {
-			for (const ws of Object.values(D.ws)) {
-				const list = await D.api(`/api/journal/entries?workspace=${ws}`);
-				const hit = list.find((e) => e.text === '今天我去了学校。');
-				if (hit) return hit;
-			}
-			return null;
-		}, { timeout: 30_000, interval: 1000 });
-		screenshot('ime-03-journal');
-		return { during, text, savedId: saved.id };
-	});
+	await rec.step(
+		'ime: journal editor - composition keeps its text, Enter during composition adds no line break, the text is saved whole',
+		async () => {
+			await ctx.cdp.eval("location.assign('/journal/new')");
+			const field = find.field('Entry');
+			await waitFor('the editor', () => ctx.cdp.eval(`!!(${field})`), { timeout: 30_000 });
+			await focusField(ctx.cdp, field);
+			await watchIme(ctx.cdp);
+			await compose(ctx.cdp, 'jintian');
+			await sleep(1000);
+			await press(ctx.cdp, 'Enter', { vk: 229 });
+			await commit(ctx.cdp, '今天');
+			await sleep(400);
+			await compose(ctx.cdp, 'wo');
+			await sleep(1500); // the editor autosaves while the composition is open: it must not rewrite the field
+			const during = await value(ctx.cdp, field);
+			await press(ctx.cdp, 'Enter', { vk: 229 });
+			await commit(ctx.cdp, '我');
+			await sleep(400);
+			await compose(ctx.cdp, 'qu');
+			await commit(ctx.cdp, '去了学校。');
+			await sleep(400);
+			const text = await value(ctx.cdp, field);
+			if (text !== '今天我去了学校。')
+				throw new Error(
+					`the editor holds ${JSON.stringify(text)} (during composition: ${JSON.stringify(during)})`
+				);
+			await waitText(ctx.cdp, /Saved/, { timeout: 20_000 });
+			const saved = await waitFor(
+				'the entry on the server',
+				async () => {
+					for (const ws of Object.values(D.ws)) {
+						const list = await D.api(`/api/journal/entries?workspace=${ws}`);
+						const hit = list.find((e) => e.text === '今天我去了学校。');
+						if (hit) return hit;
+					}
+					return null;
+				},
+				{ timeout: 30_000, interval: 1000 }
+			);
+			screenshot('ime-03-journal');
+			return { during, text, savedId: saved.id };
+		}
+	);
 }

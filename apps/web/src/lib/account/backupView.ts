@@ -113,7 +113,8 @@ export interface ApplyForm {
 	report: Report | null;
 	ackDrop: boolean;
 	password: string;
-	hasTotp: boolean;
+	/** The account has a second step (`ownCodeKind` not none): the server asks for its code. */
+	needsCode: boolean;
 	code: string;
 	typed: string;
 	username: string;
@@ -125,7 +126,7 @@ export function canApply(f: ApplyForm): boolean {
 	if (f.busy || f.status !== 'ready' || !f.report || f.report.blocking.length > 0) return false;
 	if (needsDropAck(f.report) && !f.ackDrop) return false;
 	if (f.password === '' || f.typed !== f.username) return false;
-	if (f.hasTotp && f.code.trim() === '') return false;
+	if (f.needsCode && f.code.trim() === '') return false;
 	return true;
 }
 
@@ -166,8 +167,11 @@ export function nextPollDelay(attempt: number): number {
 
 export function formatBytes(n: number): string {
 	if (n < 1024) return `${n} B`;
-	if (n < 1024 * 1024) return t('account.backup.sizeKib', { n: formatNumber(n / 1024, { maximumFractionDigits: 0 }) });
-	return t('account.backup.sizeMib', { n: formatNumber(n / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+	if (n < 1024 * 1024)
+		return t('account.backup.sizeKib', { n: formatNumber(n / 1024, { maximumFractionDigits: 0 }) });
+	return t('account.backup.sizeMib', {
+		n: formatNumber(n / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+	});
 }
 
 export const LOCAL_KEYS_AFTER_RESTORE = ['qinqin.workspace', 'qinqin.study.session'] as const;

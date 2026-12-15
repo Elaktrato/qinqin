@@ -60,7 +60,10 @@ func NormalizePhoto(data []byte) ([]byte, error) {
 	if cfg.Width <= 0 || cfg.Height <= 0 {
 		return nil, ErrUnsupportedImage
 	}
-	if int64(cfg.Width)*int64(cfg.Height) > maxMegapixels*1_000_000 {
+	// Pixels and decoded bytes (#424): a small 16-bit PNG decodes to 8 bytes
+	// a pixel, past what imaging.DecodeSlots budgets for.
+	px := int64(cfg.Width) * int64(cfg.Height)
+	if px > maxMegapixels*1_000_000 || px*imaging.BytesPerPixel(cfg.ColorModel) > imaging.MaxDecodedBytes {
 		return nil, ErrImageTooLarge
 	}
 	src, _, err := image.Decode(bytes.NewReader(data))

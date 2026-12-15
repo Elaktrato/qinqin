@@ -9,7 +9,8 @@ import { parseFollowups } from './followups';
 import type { Followups, FollowupSource } from './types';
 
 function path(workspaceId: number, source: FollowupSource, id: string, tail = ''): string {
-	if (source === 'exercise') return `/api/translation/exercises/${encodeURIComponent(id)}/followups${tail}?workspace=${workspaceId}`;
+	if (source === 'exercise')
+		return `/api/translation/exercises/${encodeURIComponent(id)}/followups${tail}?workspace=${workspaceId}`;
 	const base = source === 'conversation' ? 'conversations' : 'entries';
 	return `/api/journal/${base}/${encodeURIComponent(id)}/followups${tail}?workspace=${workspaceId}`;
 }
@@ -38,13 +39,30 @@ export interface AskBody {
 }
 
 /** One question (one AI call); a retry with the same turnId answers the stored document. */
-export async function askFollowup(workspaceId: number, source: FollowupSource, id: string, body: AskBody, signal?: AbortSignal): Promise<Followups> {
+export async function askFollowup(
+	workspaceId: number,
+	source: FollowupSource,
+	id: string,
+	body: AskBody,
+	signal?: AbortSignal
+): Promise<Followups> {
 	return documentOf(await api<unknown>(path(workspaceId, source, id, '/ask'), { body, signal }));
 }
 
 /** Marks a mistake as not a mistake, or clears the mark. */
-export async function markNotMistake(workspaceId: number, source: FollowupSource, id: string, annotationId: string, notMistake: boolean): Promise<Followups> {
-	return documentOf(await api<unknown>(path(workspaceId, source, id, '/marks'), { method: 'PUT', body: { annotationId, notMistake } }));
+export async function markNotMistake(
+	workspaceId: number,
+	source: FollowupSource,
+	id: string,
+	annotationId: string,
+	notMistake: boolean
+): Promise<Followups> {
+	return documentOf(
+		await api<unknown>(path(workspaceId, source, id, '/marks'), {
+			method: 'PUT',
+			body: { annotationId, notMistake }
+		})
+	);
 }
 
 /**
@@ -65,7 +83,11 @@ export async function runAsk(
 		const inFlight = err instanceof ApiError && err.code === 'in_flight';
 		if (inFlight || !aiErrorView(err, 'ideas').poll) return { doc: null, error: err };
 		opts.onWaiting?.();
-		const late = await pollUntil(io.reload, (doc) => doc.threads.some((th) => th.messages.some((m) => m.turnId === turnId)), opts);
+		const late = await pollUntil(
+			io.reload,
+			(doc) => doc.threads.some((th) => th.messages.some((m) => m.turnId === turnId)),
+			opts
+		);
 		return late ? { doc: late, error: null } : { doc: null, error: err };
 	}
 }

@@ -1,5 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import { onNotificationClick, onPush, parsePushPayload, safeRoute, type ClientLike, type PushEv, type ClickEv } from './push';
+import {
+	onNotificationClick,
+	onPush,
+	parsePushPayload,
+	safeRoute,
+	type ClientLike,
+	type PushEv,
+	type ClickEv
+} from './push';
 import type { PushTexts } from './pushTexts';
 
 const ORIGIN = 'https://qinqin.example';
@@ -9,31 +17,63 @@ describe('safeRoute', () => {
 		expect(safeRoute('/study')).toBe('/study');
 		expect(safeRoute('/settings?tab=notifications')).toBe('/settings?tab=notifications');
 	});
-	it.each([['//evil.example'], ['https://evil.example/study'], ['study'], ['\\\\evil'], ['/\\evil'], [''], [null], [7], [undefined], ['/a\nb']])(
-		'%s becomes /study',
-		(route) => expect(safeRoute(route)).toBe('/study')
-	);
+	it.each([
+		['//evil.example'],
+		['https://evil.example/study'],
+		['study'],
+		['\\\\evil'],
+		['/\\evil'],
+		[''],
+		[null],
+		[7],
+		[undefined],
+		['/a\nb']
+	])('%s becomes /study', (route) => expect(safeRoute(route)).toBe('/study'));
 });
 
 describe('parsePushPayload', () => {
 	const data = (json: () => unknown) => ({ json });
 	it('reads the documented payload', () => {
-		expect(parsePushPayload(data(() => ({ v: 1, kind: 'due', count: 15, route: '/study' })))).toEqual({ kind: 'due', count: 15, route: '/study' });
-		expect(parsePushPayload(data(() => ({ v: 1, kind: 'goal', count: null, route: '/study' })))).toEqual({ kind: 'goal', count: null, route: '/study' });
+		expect(parsePushPayload(data(() => ({ v: 1, kind: 'due', count: 15, route: '/study' })))).toEqual({
+			kind: 'due',
+			count: 15,
+			route: '/study'
+		});
+		expect(parsePushPayload(data(() => ({ v: 1, kind: 'goal', count: null, route: '/study' })))).toEqual({
+			kind: 'goal',
+			count: null,
+			route: '/study'
+		});
 		// Journal sharing (#59, docs/contracts/journal-sharing/api.json push.payload).
-		expect(parsePushPayload(data(() => ({ v: 1, kind: 'journal', count: null, route: '/shared-journal' })))).toEqual({ kind: 'journal', count: null, route: '/shared-journal' });
+		expect(
+			parsePushPayload(data(() => ({ v: 1, kind: 'journal', count: null, route: '/shared-journal' })))
+		).toEqual({ kind: 'journal', count: null, route: '/shared-journal' });
 		// The inbox (#365, docs/contracts/notifications/README.md "Push").
-		expect(parsePushPayload(data(() => ({ v: 1, kind: 'inbox', count: 3, route: '/notifications' })))).toEqual({ kind: 'inbox', count: 3, route: '/notifications' });
+		expect(parsePushPayload(data(() => ({ v: 1, kind: 'inbox', count: 3, route: '/notifications' })))).toEqual({
+			kind: 'inbox',
+			count: 3,
+			route: '/notifications'
+		});
 	});
 	it('is generic for no data, malformed JSON, a non-object or an unknown kind', () => {
 		const generic = { kind: 'generic', count: null, route: '/study' };
 		expect(parsePushPayload(null)).toEqual(generic);
-		expect(parsePushPayload(data(() => { throw new SyntaxError('bad'); }))).toEqual(generic);
+		expect(
+			parsePushPayload(
+				data(() => {
+					throw new SyntaxError('bad');
+				})
+			)
+		).toEqual(generic);
 		expect(parsePushPayload(data(() => 'x'))).toEqual(generic);
 		expect(parsePushPayload(data(() => ({ kind: 'party', count: 1 })))).toEqual(generic);
 	});
 	it('drops a count that is no non-negative integer and a hostile route', () => {
-		expect(parsePushPayload(data(() => ({ kind: 'due', count: -3, route: '//x' })))).toEqual({ kind: 'due', count: null, route: '/study' });
+		expect(parsePushPayload(data(() => ({ kind: 'due', count: -3, route: '//x' })))).toEqual({
+			kind: 'due',
+			count: null,
+			route: '/study'
+		});
 		expect(parsePushPayload(data(() => ({ kind: 'due', count: 2.5 })))).toMatchObject({ count: null });
 	});
 });
@@ -50,32 +90,59 @@ describe('onPush', () => {
 		const { ev, waited } = pushEvent({ json: () => ({ v: 1, kind: 'due', count: 15, route: '/study' }) });
 		onPush(ev, { show, texts: async () => texts });
 		await Promise.all(waited);
-		expect(show).toHaveBeenCalledWith('Time to study', expect.objectContaining({ body: '15 cards are due.', tag: 'due', data: { route: '/study' } }));
+		expect(show).toHaveBeenCalledWith(
+			'Time to study',
+			expect.objectContaining({ body: '15 cards are due.', tag: 'due', data: { route: '/study' } })
+		);
 	});
 	it('uses the stored texts', async () => {
 		const show = vi.fn(async () => undefined);
 		const { ev, waited } = pushEvent({ json: () => ({ kind: 'streak', count: 1 }) });
-		onPush(ev, { show, texts: async () => ({ locale: 'en', messages: { 'settings.reminders.notify.streak.title': 'Serie halten' } }) });
+		onPush(ev, {
+			show,
+			texts: async () => ({
+				locale: 'en',
+				messages: { 'settings.reminders.notify.streak.title': 'Serie halten' }
+			})
+		});
 		await Promise.all(waited);
-		expect(show).toHaveBeenCalledWith('Serie halten', expect.objectContaining({ tag: 'streak', body: '1 day in a row. Study today to keep it.' }));
+		expect(show).toHaveBeenCalledWith(
+			'Serie halten',
+			expect.objectContaining({ tag: 'streak', body: '1 day in a row. Study today to keep it.' })
+		);
 	});
 	it('a malformed payload still shows a generic notification and never throws', async () => {
 		const show = vi.fn(async () => undefined);
-		const { ev, waited } = pushEvent({ json: () => { throw new Error('x'); } });
+		const { ev, waited } = pushEvent({
+			json: () => {
+				throw new Error('x');
+			}
+		});
 		expect(() => onPush(ev, { show, texts: async () => null })).not.toThrow();
 		await Promise.all(waited);
-		expect(show).toHaveBeenCalledWith('qinqin', expect.objectContaining({ tag: 'generic', data: { route: '/study' } }));
+		expect(show).toHaveBeenCalledWith(
+			'qinqin',
+			expect.objectContaining({ tag: 'generic', data: { route: '/study' } })
+		);
 	});
 	it('shows a generic notification even when the text lookup fails', async () => {
 		const show = vi.fn(async () => undefined);
 		const { ev, waited } = pushEvent(null);
-		onPush(ev, { show, texts: async () => { throw new Error('cache'); } });
+		onPush(ev, {
+			show,
+			texts: async () => {
+				throw new Error('cache');
+			}
+		});
 		await Promise.all(waited);
 		expect(show).toHaveBeenCalledTimes(1);
 	});
 });
 
-function client(url: string, over: Partial<ClientLike> = {}): ClientLike & { focus: ReturnType<typeof vi.fn>; navigate: ReturnType<typeof vi.fn> } {
+function client(
+	url: string,
+	over: Partial<ClientLike> = {}
+): ClientLike & { focus: ReturnType<typeof vi.fn>; navigate: ReturnType<typeof vi.fn> } {
 	return { url, focus: vi.fn(async () => undefined), navigate: vi.fn(async () => undefined), ...over } as never;
 }
 
@@ -83,7 +150,10 @@ function click(route: unknown): { ev: ClickEv; closed: () => boolean; waited: Pr
 	let closed = false;
 	const waited: Promise<unknown>[] = [];
 	return {
-		ev: { notification: { close: () => (closed = true), data: route === undefined ? undefined : { route } }, waitUntil: (p) => void waited.push(p) },
+		ev: {
+			notification: { close: () => (closed = true), data: route === undefined ? undefined : { route } },
+			waitUntil: (p) => void waited.push(p)
+		},
 		closed: () => closed,
 		waited
 	};

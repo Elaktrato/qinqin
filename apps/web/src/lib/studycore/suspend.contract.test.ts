@@ -26,7 +26,9 @@ function studyCard(raw: FixtureCard): StudyCard {
 
 function reviewsOf(cards: FixtureCard[]): ReviewEvent[] {
 	return cards.flatMap((card) =>
-		(card.reviews ?? []).map((r, i) => build.review({ cardId: card.id, ts: r.ts, grade: r.grade, id: `${card.id}-${i}`, mode: card.kind }))
+		(card.reviews ?? []).map((r, i) =>
+			build.review({ cardId: card.id, ts: r.ts, grade: r.grade, id: `${card.id}-${i}`, mode: card.kind })
+		)
 	);
 }
 
@@ -118,7 +120,9 @@ describe('suspend contract: resume', () => {
 	for (const c of fixture.resume) {
 		it(c.name, () => {
 			const plain = c.card as unknown as StudyCard;
-			const reviews = c.reviews.map((r, i) => build.review({ cardId: plain.id, ts: r.ts, grade: r.grade, id: `r${i}` }));
+			const reviews = c.reviews.map((r, i) =>
+				build.review({ cardId: plain.id, ts: r.ts, grade: r.grade, id: `r${i}` })
+			);
 			const plan = (card: StudyCard) => {
 				const { candidates } = queueCandidates({
 					cards: [card],

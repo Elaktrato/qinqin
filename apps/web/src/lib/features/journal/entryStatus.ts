@@ -13,10 +13,7 @@ export interface ReviewSummary {
 }
 
 export type EntryStatus =
-	| { kind: 'draft' }
-	| { kind: 'corrections'; count: number }
-	| { kind: 'allCorrect' }
-	| { kind: 'changed' };
+	{ kind: 'draft' } | { kind: 'corrections'; count: number } | { kind: 'allCorrect' } | { kind: 'changed' };
 
 /** reviewSummary: what the list keeps of a review. A legacy note without a kind is a mistake (types.ts). */
 export function reviewSummary(review: Pick<Review, 'textHash' | 'annotations'>): ReviewSummary {
@@ -24,7 +21,10 @@ export function reviewSummary(review: Pick<Review, 'textHash' | 'annotations'>):
 }
 
 /** entryStatus: null while unknown, a draft without a review, else from the review. */
-export function entryStatus(entry: Pick<JournalEntry, 'text'>, summary: ReviewSummary | null | undefined): EntryStatus | null {
+export function entryStatus(
+	entry: Pick<JournalEntry, 'text'>,
+	summary: ReviewSummary | null | undefined
+): EntryStatus | null {
 	if (summary === undefined) return null;
 	if (summary === null) return { kind: 'draft' };
 	if (summary.textHash !== textHash(entry.text)) return { kind: 'changed' };

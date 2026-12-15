@@ -21,7 +21,10 @@ import type { Conversation, ConversationSummary, Level, Message } from './types'
  * placed marks of each learner message by its seq. Annotation ids are unique in
  * a conversation (m<seq>a<n>), so marks and notes never collide.
  */
-export function conversationCorrections(messages: readonly Message[]): { list: Correction[]; placed: Map<number, Placed[]> } {
+export function conversationCorrections(messages: readonly Message[]): {
+	list: Correction[];
+	placed: Map<number, Placed[]>;
+} {
 	const rows: { annotation: Annotation; state: CorrectionState }[] = [];
 	const placed = new Map<number, Placed[]>();
 	for (const m of messages) {
@@ -36,14 +39,22 @@ export function conversationCorrections(messages: readonly Message[]): { list: C
 		);
 	}
 	return {
-		list: rows.map(({ annotation, state }, index) => ({ annotation, kind: annotationKind(annotation), state, index })),
+		list: rows.map(({ annotation, state }, index) => ({
+			annotation,
+			kind: annotationKind(annotation),
+			state,
+			index
+		})),
 		placed
 	};
 }
 
 /** defaultLevel: the level of the most recently updated conversation, else beginner. */
 export function defaultLevel(list: readonly ConversationSummary[]): Level {
-	const latest = list.reduce<ConversationSummary | null>((best, s) => (best === null || s.updatedAt > best.updatedAt ? s : best), null);
+	const latest = list.reduce<ConversationSummary | null>(
+		(best, s) => (best === null || s.updatedAt > best.updatedAt ? s : best),
+		null
+	);
 	return latest?.level ?? 'beginner';
 }
 
@@ -51,7 +62,8 @@ export function defaultLevel(list: readonly ConversationSummary[]): Level {
 export function lastAnswer(messages: readonly Message[]): { model: string; provider?: string } | null {
 	for (let i = messages.length - 1; i >= 0; i--) {
 		const m = messages[i];
-		if (m.role === 'partner' && m.model) return m.provider ? { model: m.model, provider: m.provider } : { model: m.model };
+		if (m.role === 'partner' && m.model)
+			return m.provider ? { model: m.model, provider: m.provider } : { model: m.model };
 	}
 	return null;
 }
@@ -79,7 +91,11 @@ export function turnGate(input: {
 	if (input.full) return { enabled: false, hint: t('journal.talk.full'), settingsLink: false };
 	const text = sendableText(input.text);
 	if ([...text].length > LIMITS.messageRunes) {
-		return { enabled: false, hint: t('journal.talk.tooLong', { max: formatNumber(LIMITS.messageRunes) }), settingsLink: false };
+		return {
+			enabled: false,
+			hint: t('journal.talk.tooLong', { max: formatNumber(LIMITS.messageRunes) }),
+			settingsLink: false
+		};
 	}
 	if (input.busy || (input.opened && text === '')) return { enabled: false, hint: null, settingsLink: false };
 	return { enabled: true, hint: null, settingsLink: false };
@@ -115,7 +131,11 @@ export async function runTurn(
 	opts: PollOptions & { onWaiting?: () => void } = {}
 ): Promise<{ conversation: Conversation | null; error: unknown; gone: boolean }> {
 	try {
-		return { conversation: await sendRetryingInFlight(() => io.send(text, turnId), opts), error: null, gone: false };
+		return {
+			conversation: await sendRetryingInFlight(() => io.send(text, turnId), opts),
+			error: null,
+			gone: false
+		};
 	} catch (err) {
 		if (isGone(err)) return { conversation: null, error: null, gone: true };
 		// in_flight left after the backoff: the turn never ran, nothing to poll for (#186 fix wave).

@@ -64,9 +64,15 @@
 {/snippet}
 
 {#if kind === 'link'}
-	<a class="row link" {href} {onclick} aria-current={current ? 'page' : undefined} aria-disabled={disabled ? 'true' : undefined}
-		>{@render inner()}</a
+	<a
+		class="row link"
+		{href}
+		{onclick}
+		aria-current={current ? 'page' : undefined}
+		aria-disabled={disabled ? 'true' : undefined}
 	>
+		{@render inner()}
+	</a>
 {:else if kind === 'action'}
 	<button type="button" class="row action" class:danger {disabled} {onclick}>{@render inner()}</button>
 {:else}

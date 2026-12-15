@@ -8,7 +8,14 @@ import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
 const NOW = new Date('2026-03-01T12:00:00Z');
 
 function vocab(n: number, deckIds = ['general']) {
-	return build.card({ id: `c-vocab-${n}`, kind: 'vocab', entryId: n, written: `w${n}`, deckIds, createdAt: `2026-01-0${n}T00:00:00.000Z` });
+	return build.card({
+		id: `c-vocab-${n}`,
+		kind: 'vocab',
+		entryId: n,
+		written: `w${n}`,
+		deckIds,
+		createdAt: `2026-01-0${n}T00:00:00.000Z`
+	});
 }
 
 const charScheme = {
@@ -39,7 +46,16 @@ function input(over: Partial<SetupPlanInput> = {}): SetupPlanInput {
 		weights: DEFAULT_W,
 		ctx: UTC_CONTEXT,
 		language: 'ja',
-		level: { scheme: null, levelName: null, schemesLoaded: false, schemeError: '', schemeCount: 0, entries: [], loading: false, error: '' },
+		level: {
+			scheme: null,
+			levelName: null,
+			schemesLoaded: false,
+			schemeError: '',
+			schemeCount: 0,
+			entries: [],
+			loading: false,
+			error: ''
+		},
 		...over
 	};
 }
@@ -47,7 +63,10 @@ function input(over: Partial<SetupPlanInput> = {}): SetupPlanInput {
 describe('planSetup, decks', () => {
 	it('counts due and new cards of the selected decks', () => {
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: '2026-02-01T10:00:00Z', grade: 3 });
-		const plan = planSetup(input({ cards: [vocab(1), vocab(2), vocab(3), vocab(4, ['d9'])], reviews: [reviewed] }), NOW);
+		const plan = planSetup(
+			input({ cards: [vocab(1), vocab(2), vocab(3), vocab(4, ['d9'])], reviews: [reviewed] }),
+			NOW
+		);
 		expect(plan.counts).toEqual({ due: 1, fresh: 2 });
 		expect(plan.session).toBe(3);
 		expect(plan.guidance).toBe('');
@@ -75,9 +94,9 @@ describe('planSetup, decks', () => {
 		expect(planSetup(input(), NOW).guidance).toMatch(/^The selected decks have no cards yet/);
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: '2026-02-28T10:00:00Z', grade: 4 });
 		// The word makes no other card (the eligibility index): nothing at all is left.
-		expect(planSetup(input({ cards: [vocab(1)], reviews: [reviewed], skip: new Set(['sentence:1']) }), NOW).guidance).toBe(
-			'Nothing is due and no new cards are left in the selected decks.'
-		);
+		expect(
+			planSetup(input({ cards: [vocab(1)], reviews: [reviewed], skip: new Set(['sentence:1']) }), NOW).guidance
+		).toBe('Nothing is due and no new cards are left in the selected decks.');
 		// It could still make a word salad: another card type has something.
 		expect(planSetup(input({ cards: [vocab(1)], reviews: [reviewed] }), NOW).guidance).toBe(
 			'Nothing is left to study with the chosen card types. Choose another one.'
@@ -96,7 +115,16 @@ describe('planSetup, decks', () => {
 	});
 
 	it('offline (or from the saved copy) counts no companions, as the session plans none, and keeps the types offered', () => {
-		const cards = [1, 2, 3].map((n) => build.card({ id: `c-vocab-${n}`, kind: 'vocab', entryId: n, written: '你好', deckIds: ['general'], createdAt: `2026-01-0${n}T00:00:00.000Z` }));
+		const cards = [1, 2, 3].map((n) =>
+			build.card({
+				id: `c-vocab-${n}`,
+				kind: 'vocab',
+				entryId: n,
+				written: '你好',
+				deckIds: ['general'],
+				createdAt: `2026-01-0${n}T00:00:00.000Z`
+			})
+		);
 		const online = planSetup(input({ cards, kinds: ['vocab', 'tone'], language: 'zh' }), NOW);
 		expect(online.companions).toBeGreaterThan(0);
 		const offline = planSetup(input({ cards, kinds: ['vocab', 'tone'], language: 'zh', offline: true }), NOW);
@@ -109,7 +137,16 @@ describe('planSetup, decks', () => {
 });
 
 describe('planSetup, levels', () => {
-	const level = { scheme: charScheme, levelName: 'N5', schemesLoaded: true, schemeError: '', schemeCount: 1, entries: glyphs, loading: false, error: '' };
+	const level = {
+		scheme: charScheme,
+		levelName: 'N5',
+		schemesLoaded: true,
+		schemeError: '',
+		schemeCount: 1,
+		entries: glyphs,
+		loading: false,
+		error: ''
+	};
 
 	it('counts a character level', () => {
 		const plan = planSetup(input({ mode: 'levels', level }), NOW);
@@ -120,14 +157,18 @@ describe('planSetup, levels', () => {
 	});
 
 	it('a level not resolved yet or gone says so', () => {
-		expect(planSetup(input({ mode: 'levels', level: { ...level, schemesLoaded: false } }), NOW).guidance).toBe('Loading level schemes…');
-		expect(planSetup(input({ mode: 'levels', level: { ...level, scheme: null, schemeCount: 0 } }), NOW).guidance).toBe(
-			'No level schemes are installed for this workspace language.'
+		expect(planSetup(input({ mode: 'levels', level: { ...level, schemesLoaded: false } }), NOW).guidance).toBe(
+			'Loading level schemes…'
 		);
+		expect(
+			planSetup(input({ mode: 'levels', level: { ...level, scheme: null, schemeCount: 0 } }), NOW).guidance
+		).toBe('No level schemes are installed for this workspace language.');
 		expect(planSetup(input({ mode: 'levels', level: { ...level, levelName: 'N1' } }), NOW).guidance).toBe(
 			'Choose a scheme and a level to start.'
 		);
-		expect(planSetup(input({ mode: 'levels', level: { ...level, loading: true } }), NOW).guidance).toBe('Loading this level…');
+		expect(planSetup(input({ mode: 'levels', level: { ...level, loading: true } }), NOW).guidance).toBe(
+			'Loading this level…'
+		);
 	});
 
 	it('never counts reverse or cloze, and warns about other kinds', () => {
@@ -140,7 +181,11 @@ describe('planSetup on a vacation day', () => {
 	it('deckDue: each deck alone, due and new together; nothing before the data is ready (#358)', () => {
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: '2026-02-01T10:00:00Z', grade: 3 });
 		const cards = [vocab(1), vocab(2), vocab(3, ['d9']), vocab(4, ['d9', 'general'])];
-		expect(deckDue(input({ cards, reviews: [reviewed] }), ['general', 'd9', 'gone'], NOW)).toEqual({ general: 3, d9: 2, gone: 0 });
+		expect(deckDue(input({ cards, reviews: [reviewed] }), ['general', 'd9', 'gone'], NOW)).toEqual({
+			general: 3,
+			d9: 2,
+			gone: 0
+		});
 		expect(deckDue(input({ status: 'loading', cards }), ['general'], NOW)).toEqual({});
 	});
 
@@ -153,7 +198,14 @@ describe('planSetup on a vacation day', () => {
 
 describe('planSetup, the card types with something to study (#289)', () => {
 	const han = (n: number, written: string, deckIds = ['general']) =>
-		build.card({ id: `c-vocab-${n}`, kind: 'vocab', entryId: n, written, deckIds, createdAt: `2026-01-0${n}T00:00:00.000Z` });
+		build.card({
+			id: `c-vocab-${n}`,
+			kind: 'vocab',
+			entryId: n,
+			written,
+			deckIds,
+			createdAt: `2026-01-0${n}T00:00:00.000Z`
+		});
 	const reverseOn = { general: { deckId: 'general', cardTypes: ['reverse' as const, 'cloze' as const], extra: {} } };
 
 	it('offers the language kinds that have an item in the Study all plan; the rest are hidden with a reason', () => {
@@ -177,7 +229,10 @@ describe('planSetup, the card types with something to study (#289)', () => {
 		expect(without.hidden.map((h) => h.kind)).not.toContain('read');
 		expect(without.warnings.join(' ')).not.toMatch(/Read the sentence/);
 		const read = build.card({ id: 'c-read-1', kind: 'read', entryId: 1, sentenceId: 9 });
-		const withCard = planSetup(input({ cards: [...cards, read], kinds: ['vocab', 'read'], skip: new Set(['writing:1']) }), NOW);
+		const withCard = planSetup(
+			input({ cards: [...cards, read], kinds: ['vocab', 'read'], skip: new Set(['writing:1']) }),
+			NOW
+		);
 		expect(withCard.available).toContain('read');
 		expect(withCard.byKind.read).toBe(1);
 		expect(withCard.companions).toBe(withCard.byKind.sentence);
@@ -219,7 +274,7 @@ describe('planSetup, the card types with something to study (#289)', () => {
 		expect(loading.available).toEqual(['vocab', 'sentence', 'writing']);
 	});
 
-	it('counts what Study all holds of each offered kind, selected or not (Start\'s mix-in rows, #358)', () => {
+	it("counts what Study all holds of each offered kind, selected or not (Start's mix-in rows, #358)", () => {
 		const cards = [han(1, '学校'), han(2, '水')];
 		const skip = new Set(['sentence:1', 'sentence:2', 'cloze:1', 'cloze:2', 'writing:2']);
 		// Only Vocab is selected; Writing and Tone still count what they would add.
@@ -234,7 +289,16 @@ describe('planSetup, the card types with something to study (#289)', () => {
 	});
 
 	it('a level session counts each kind it offers', () => {
-		const level = { scheme: charScheme, levelName: 'N5', schemesLoaded: true, schemeError: '', schemeCount: 1, entries: glyphs, loading: false, error: '' };
+		const level = {
+			scheme: charScheme,
+			levelName: 'N5',
+			schemesLoaded: true,
+			schemeError: '',
+			schemeCount: 1,
+			entries: glyphs,
+			loading: false,
+			error: ''
+		};
 		const plan = planSetup(input({ mode: 'levels', level }), NOW);
 		expect(plan.kindCounts.vocab).toBe(3);
 		expect(plan.kindCounts.writing).toBeGreaterThan(0);
@@ -242,7 +306,16 @@ describe('planSetup, the card types with something to study (#289)', () => {
 	});
 
 	it('a level session offers only what its unit studies', () => {
-		const level = { scheme: charScheme, levelName: 'N5', schemesLoaded: true, schemeError: '', schemeCount: 1, entries: glyphs, loading: false, error: '' };
+		const level = {
+			scheme: charScheme,
+			levelName: 'N5',
+			schemesLoaded: true,
+			schemeError: '',
+			schemeCount: 1,
+			entries: glyphs,
+			loading: false,
+			error: ''
+		};
 		const plan = planSetup(input({ mode: 'levels', level }), NOW);
 		expect(plan.available).toEqual(['vocab', 'writing']);
 		expect(plan.hidden).toEqual([{ kind: 'sentence', reason: 'notInLevels' }]);

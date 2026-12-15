@@ -225,12 +225,24 @@
 		></canvas>
 	</div>
 	<div class="actions">
-		<Button variant="plain" tone="muted" disabled={strokes.length === 0} onclick={undo} data-testid="handwriting-undo"
-			>{t('search.handwriting.undo')}</Button
+		<Button
+			variant="plain"
+			tone="muted"
+			disabled={strokes.length === 0}
+			onclick={undo}
+			data-testid="handwriting-undo"
 		>
-		<Button variant="plain" tone="muted" disabled={strokes.length === 0} onclick={clear} data-testid="handwriting-clear"
-			>{t('search.handwriting.clear')}</Button
+			{t('search.handwriting.undo')}
+		</Button>
+		<Button
+			variant="plain"
+			tone="muted"
+			disabled={strokes.length === 0}
+			onclick={clear}
+			data-testid="handwriting-clear"
 		>
+			{t('search.handwriting.clear')}
+		</Button>
 	</div>
 
 	<p class="visually-hidden" role="status" aria-live="polite">{status}</p>
@@ -333,7 +345,7 @@
 	/* Five columns on a phone (the board), more on a wider screen. */
 	.results {
 		margin: 0;
-		padding: var(--space-2) 0 0;
+		padding: 0;
 		list-style: none;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(max(var(--hit), 18%), 1fr));

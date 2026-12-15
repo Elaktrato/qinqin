@@ -7,7 +7,15 @@ import { ApiError } from '#lib/api/client.ts';
 import { getEntry } from '#lib/api/entries.ts';
 import { search } from '#lib/api/search.ts';
 import type { Entry, LookupResult, OfflineMarked, SearchHit } from '#lib/api/types.ts';
-import { getEntryOrOffline, isOfflineCopy, isOfflineMatch, isUnreachable, lookupOrOffline, searchOrOffline, withOffline } from './fallback';
+import {
+	getEntryOrOffline,
+	isOfflineCopy,
+	isOfflineMatch,
+	isUnreachable,
+	lookupOrOffline,
+	searchOrOffline,
+	withOffline
+} from './fallback';
 
 const hit = { id: 1, written: '好', source: 'written' } as unknown as SearchHit;
 
@@ -23,22 +31,42 @@ describe('isUnreachable', () => {
 });
 
 describe('withOffline', () => {
-	it('keeps the server\'s answer and never asks the device then', async () => {
+	it("keeps the server's answer and never asks the device then", async () => {
 		const offline = vi.fn(async () => 2);
 		expect(await withOffline(async () => 1, offline)).toEqual({ value: 1, offline: false });
 		expect(offline).not.toHaveBeenCalled();
 	});
 
 	it('asks the device when the server cannot be reached', async () => {
-		expect(await withOffline(() => Promise.reject(new TypeError('offline')), async () => 2)).toEqual({ value: 2, offline: true });
+		expect(
+			await withOffline(
+				() => Promise.reject(new TypeError('offline')),
+				async () => 2
+			)
+		).toEqual({ value: 2, offline: true });
 	});
 
-	it('keeps the server\'s error for any other failure, a device that cannot answer or fails, or no device', async () => {
+	it("keeps the server's error for any other failure, a device that cannot answer or fails, or no device", async () => {
 		const notFound = new ApiError(404, '{"error":"not_found","message":"x"}');
-		await expect(withOffline(() => Promise.reject(notFound), async () => 2)).rejects.toBe(notFound);
+		await expect(
+			withOffline(
+				() => Promise.reject(notFound),
+				async () => 2
+			)
+		).rejects.toBe(notFound);
 		const down = new TypeError('offline');
-		await expect(withOffline(() => Promise.reject(down), async () => null)).rejects.toBe(down);
-		await expect(withOffline(() => Promise.reject(down), () => Promise.reject(new Error('idb')))).rejects.toBe(down);
+		await expect(
+			withOffline(
+				() => Promise.reject(down),
+				async () => null
+			)
+		).rejects.toBe(down);
+		await expect(
+			withOffline(
+				() => Promise.reject(down),
+				() => Promise.reject(new Error('idb'))
+			)
+		).rejects.toBe(down);
 		await expect(withOffline(() => Promise.reject(down), undefined)).rejects.toBe(down);
 	});
 });
@@ -91,8 +119,15 @@ describe('lookupOrOffline (#455)', () => {
 		const down = lookupOrOffline(async () => Promise.reject(new TypeError('Failed to fetch')), device);
 		expect(await down('ja', '水を', 0, ['word'])).toEqual([marked]);
 		expect(device).toHaveBeenCalledWith('ja', '水を', 0, ['word']);
-		await expect(lookupOrOffline(async () => Promise.reject(new TypeError('x')), async () => null)('ja', '水', 0)).rejects.toThrow('x');
-		await expect(lookupOrOffline(async () => Promise.reject(new ApiError(400, 'Bad')), device)('ja', '水', 0)).rejects.toBeInstanceOf(ApiError);
+		await expect(
+			lookupOrOffline(
+				async () => Promise.reject(new TypeError('x')),
+				async () => null
+			)('ja', '水', 0)
+		).rejects.toThrow('x');
+		await expect(
+			lookupOrOffline(async () => Promise.reject(new ApiError(400, 'Bad')), device)('ja', '水', 0)
+		).rejects.toBeInstanceOf(ApiError);
 		expect(await lookupOrOffline(async () => [served], device)('ja', '水', 0)).toEqual([served]);
 		expect(device).toHaveBeenCalledTimes(1);
 	});
@@ -101,7 +136,15 @@ describe('lookupOrOffline (#455)', () => {
 		const device = vi.fn(async () => [marked]);
 		const abort = new AbortController();
 		abort.abort();
-		await expect(lookupOrOffline(async () => Promise.reject(new TypeError('x')), device)('ja', '水', 0, undefined, abort.signal)).rejects.toThrow('x');
+		await expect(
+			lookupOrOffline(async () => Promise.reject(new TypeError('x')), device)(
+				'ja',
+				'水',
+				0,
+				undefined,
+				abort.signal
+			)
+		).rejects.toThrow('x');
 		expect(device).not.toHaveBeenCalled();
 	});
 

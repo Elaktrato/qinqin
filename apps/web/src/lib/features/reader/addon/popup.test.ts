@@ -7,35 +7,76 @@ import { readSettings } from './settings';
 // The add-on's toolbar panel (#372): what it shows for the stored settings and the server's answer, and what its
 // switch, select and buttons write. The token is only ever sent to the server, never shown.
 
-const ws = (id: number, language: string, name = '') => ({ id, language, name, settings: {}, updatedAt: '2026-11-01T00:00:00Z' });
+const ws = (id: number, language: string, name = '') => ({
+	id,
+	language,
+	name,
+	settings: {},
+	updatedAt: '2026-11-01T00:00:00Z'
+});
 const SET_UP = { server: 'https://q.example', token: 'qq_fake_token_for_tests', workspaceId: 5, trigger: 'shift' };
-const answer = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const answer = (status: number, body: unknown) =>
+	new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 describe('popupView', () => {
 	it('is not set up without a server or a token', () => {
 		expect(popupView(readSettings({}), null)).toEqual({ kind: 'notSetUp', reason: 'missing' });
-		expect(popupView(readSettings({ ...SET_UP, token: '' }), null)).toEqual({ kind: 'notSetUp', reason: 'missing' });
-		expect(popupView(readSettings({ ...SET_UP, server: '' }), null)).toEqual({ kind: 'notSetUp', reason: 'missing' });
+		expect(popupView(readSettings({ ...SET_UP, token: '' }), null)).toEqual({
+			kind: 'notSetUp',
+			reason: 'missing'
+		});
+		expect(popupView(readSettings({ ...SET_UP, server: '' }), null)).toEqual({
+			kind: 'notSetUp',
+			reason: 'missing'
+		});
 	});
 	it('is checking until the server answered', () => {
 		expect(popupView(readSettings(SET_UP), null)).toEqual({ kind: 'checking' });
 	});
 	it('a refused or workspace-limited token is not set up either', () => {
-		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'token' })).toEqual({ kind: 'notSetUp', reason: 'token' });
-		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'tokenWorkspace' })).toEqual({ kind: 'notSetUp', reason: 'tokenWorkspace' });
+		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'token' })).toEqual({
+			kind: 'notSetUp',
+			reason: 'token'
+		});
+		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'tokenWorkspace' })).toEqual({
+			kind: 'notSetUp',
+			reason: 'tokenWorkspace'
+		});
 	});
 	it('a server with no workspace for the token is not set up', () => {
-		expect(popupView(readSettings(SET_UP), { ok: true, workspaces: [] })).toEqual({ kind: 'notSetUp', reason: 'missing' });
+		expect(popupView(readSettings(SET_UP), { ok: true, workspaces: [] })).toEqual({
+			kind: 'notSetUp',
+			reason: 'missing'
+		});
 	});
 	it('an unreachable server keeps the switch, with the problem and no workspace list', () => {
-		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'unreachable' })).toEqual({ kind: 'ready', workspaces: [], workspaceId: 5, problem: 'unreachable' });
-		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'other' })).toEqual({ kind: 'ready', workspaces: [], workspaceId: 5, problem: 'other' });
+		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'unreachable' })).toEqual({
+			kind: 'ready',
+			workspaces: [],
+			workspaceId: 5,
+			problem: 'unreachable'
+		});
+		expect(popupView(readSettings(SET_UP), { ok: false, problem: 'other' })).toEqual({
+			kind: 'ready',
+			workspaces: [],
+			workspaceId: 5,
+			problem: 'other'
+		});
 	});
 	it('lists the workspaces with the stored one chosen, or the first when the stored one is gone or unset', () => {
 		const list = [ws(3, 'zh'), ws(5, 'ja')];
-		expect(popupView(readSettings(SET_UP), { ok: true, workspaces: list })).toEqual({ kind: 'ready', workspaces: list, workspaceId: 5, problem: null });
-		expect(popupView(readSettings({ ...SET_UP, workspaceId: 9 }), { ok: true, workspaces: list })).toMatchObject({ workspaceId: 3 });
-		expect(popupView(readSettings({ ...SET_UP, workspaceId: null }), { ok: true, workspaces: list })).toMatchObject({ workspaceId: 3 });
+		expect(popupView(readSettings(SET_UP), { ok: true, workspaces: list })).toEqual({
+			kind: 'ready',
+			workspaces: list,
+			workspaceId: 5,
+			problem: null
+		});
+		expect(popupView(readSettings({ ...SET_UP, workspaceId: 9 }), { ok: true, workspaces: list })).toMatchObject({
+			workspaceId: 3
+		});
+		expect(popupView(readSettings({ ...SET_UP, workspaceId: null }), { ok: true, workspaces: list })).toMatchObject(
+			{ workspaceId: 3 }
+		);
 	});
 });
 
@@ -131,21 +172,30 @@ describe('PopupModel', () => {
 
 	it('saves the first workspace when the stored one is gone', async () => {
 		const { browser, state } = fakeBrowser({ settings: { ...SET_UP, workspaceId: 9 } });
-		const model = new PopupModel({ browser, fetchFn: (async () => answer(200, [ws(3, 'zh')])) as unknown as typeof fetch });
+		const model = new PopupModel({
+			browser,
+			fetchFn: (async () => answer(200, [ws(3, 'zh')])) as unknown as typeof fetch
+		});
 		await model.load();
 		expect(state.settings).toEqual({ ...SET_UP, workspaceId: 3 });
 	});
 
 	it('a refused token is "not set up"', async () => {
 		const { browser } = fakeBrowser({ settings: SET_UP });
-		const model = new PopupModel({ browser, fetchFn: (async () => answer(401, { error: 'unauthorized' })) as unknown as typeof fetch });
+		const model = new PopupModel({
+			browser,
+			fetchFn: (async () => answer(401, { error: 'unauthorized' })) as unknown as typeof fetch
+		});
 		await model.load();
 		expect(model.view).toEqual({ kind: 'notSetUp', reason: 'token' });
 	});
 
 	it('the switch stores off and on, and reads the stored state', async () => {
 		const { browser, state } = fakeBrowser({ settings: SET_UP, enabled: false });
-		const model = new PopupModel({ browser, fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch });
+		const model = new PopupModel({
+			browser,
+			fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch
+		});
 		await model.load();
 		expect(model.enabled).toBe(false);
 		await model.toggle();
@@ -158,7 +208,10 @@ describe('PopupModel', () => {
 
 	it('choosing a workspace stores it with the rest of the settings', async () => {
 		const { browser, state } = fakeBrowser({ settings: SET_UP });
-		const model = new PopupModel({ browser, fetchFn: (async () => answer(200, [ws(3, 'zh'), ws(5, 'ja')])) as unknown as typeof fetch });
+		const model = new PopupModel({
+			browser,
+			fetchFn: (async () => answer(200, [ws(3, 'zh'), ws(5, 'ja')])) as unknown as typeof fetch
+		});
 		await model.load();
 		await model.selectWorkspace(3);
 		expect(state.settings).toEqual({ ...SET_UP, workspaceId: 3 });
@@ -167,7 +220,10 @@ describe('PopupModel', () => {
 
 	it('Search opens the server’s search in a new tab; Help opens the wiki', async () => {
 		const { browser } = fakeBrowser({ settings: SET_UP });
-		const model = new PopupModel({ browser, fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch });
+		const model = new PopupModel({
+			browser,
+			fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch
+		});
 		await model.load();
 		expect(await model.search('  ')).toBe(false);
 		expect(await model.search('水')).toBe(true);
@@ -177,13 +233,19 @@ describe('PopupModel', () => {
 
 	it('Open qinqin opens the stored server in a new tab, and nothing without one (#362 part 2)', async () => {
 		const { browser } = fakeBrowser({ settings: SET_UP });
-		const model = new PopupModel({ browser, fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch });
+		const model = new PopupModel({
+			browser,
+			fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch
+		});
 		await model.load();
 		expect(model.server).toBe('https://q.example');
 		expect(await model.openServer()).toBe(true);
 		expect(browser.openTab).toHaveBeenLastCalledWith('https://q.example/');
 		const bare = fakeBrowser({});
-		const none = new PopupModel({ browser: bare.browser, fetchFn: (async () => answer(200, [])) as unknown as typeof fetch });
+		const none = new PopupModel({
+			browser: bare.browser,
+			fetchFn: (async () => answer(200, [])) as unknown as typeof fetch
+		});
 		await none.load();
 		expect(await none.openServer()).toBe(false);
 		expect(bare.browser.openTab).not.toHaveBeenCalled();
@@ -191,7 +253,10 @@ describe('PopupModel', () => {
 
 	it('follows a change made elsewhere (the options page, another window) while open', async () => {
 		const { browser } = fakeBrowser({ settings: SET_UP });
-		const model = new PopupModel({ browser, fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch });
+		const model = new PopupModel({
+			browser,
+			fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch
+		});
 		const stop = model.start();
 		await vi.waitFor(() => expect(model.view.kind).toBe('ready'));
 		await browser.saveEnabled(false);

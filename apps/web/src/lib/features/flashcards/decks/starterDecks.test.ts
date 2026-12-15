@@ -15,12 +15,7 @@ import {
 	starterTarget
 } from './starterDecks';
 
-const pack = (
-	id: number,
-	packId: string,
-	language: string,
-	name = `Pack ${packId}`
-): FrequencyPack => ({
+const pack = (id: number, packId: string, language: string, name = `Pack ${packId}`): FrequencyPack => ({
 	id,
 	packId,
 	name,
@@ -102,9 +97,7 @@ describe('starterDecks', () => {
 			radicalId: null,
 			rank: e.rank
 		}));
-		expect(starterAddItems(entries).map((item) => item.written)).toEqual(
-			served.map((e) => e.written)
-		);
+		expect(starterAddItems(entries).map((item) => item.written)).toEqual(served.map((e) => e.written));
 		expect(served.map((e) => e.written)).toContain('の');
 	});
 });

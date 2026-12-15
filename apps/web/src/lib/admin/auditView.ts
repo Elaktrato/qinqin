@@ -18,7 +18,8 @@ export const AUDIT_FILTER_KEYS: Readonly<Record<AuditFilter, MessageKey>> = {
 };
 
 // A person's own sign-in and security events; everything else an administrator or the server did.
-const SIGNINS = /^(oidc_|password_(changed|reset|expired)$|mfa_(enabled|disabled)$|passkey_|recovery_code|token_|email_change|email_changed$|email_verified$|invite_used$)/;
+const SIGNINS =
+	/^(oidc_|password_(changed|reset|expired)$|mfa_(enabled|disabled)$|passkey_|recovery_code|token_|email_change|email_changed$|email_verified$|invite_used$)/;
 // Reports and moderation: reports, their actions, shared-deck takedowns and approvals, correction decisions.
 const REPORTS = /^(report_|shared_deck_(removed|approved|approval_changed)$|approve$|reject$|revert$)/;
 
@@ -57,11 +58,22 @@ export function auditDays(events: readonly AuditEvent[], filter: AuditFilter, no
 		const key = dayKey(at);
 		let day = days.at(-1);
 		if (!day || day.key !== key) {
-			const label = key === today ? t('admin.audit.today') : key === yesterday ? t('admin.audit.yesterday') : formatDate(at);
+			const label =
+				key === today
+					? t('admin.audit.today')
+					: key === yesterday
+						? t('admin.audit.yesterday')
+						: formatDate(at);
 			day = { key, label, items: [] };
 			days.push(day);
 		}
-		day.items.push({ id: e.id, who: e.actor?.name || t('admin.audit.system'), text: auditLine(e), time: formatTime(at), at: e.at });
+		day.items.push({
+			id: e.id,
+			who: e.actor?.name || t('admin.audit.system'),
+			text: auditLine(e),
+			time: formatTime(at),
+			at: e.at
+		});
 	}
 	return days;
 }

@@ -30,7 +30,12 @@ export interface PageData {
 /** loadStates: the familiarity of every entry in the workspace (#68's predicate). */
 async function loadStates(session: Session, ws: number): Promise<{ decks: Deck[]; index: KnownIndex }> {
 	const data = await loadStudyHistory(session.study, ws, { force: true });
-	const schedules = scheduleIndex(data.cards, data.reviews, activeWeights(data), contextForData(session.zone, data, ws).clock);
+	const schedules = scheduleIndex(
+		data.cards,
+		data.reviews,
+		activeWeights(data),
+		contextForData(session.zone, data, ws).clock
+	);
 	return { decks: data.decks, index: knownIndex(data.cards, (id) => schedules.get(id) ?? null, data.known) };
 }
 
@@ -41,7 +46,13 @@ export async function loadPage(session: Session, ws: number): Promise<PageData> 
 		listBooks(ws).catch(() => []),
 		loadStates(session, ws)
 	]);
-	const bases = history.items.length === 0 ? new Map<number, EntryBase>() : await loadEntryBases(session.caches.entryBases, history.items.map((i) => i.entryId));
+	const bases =
+		history.items.length === 0
+			? new Map<number, EntryBase>()
+			: await loadEntryBases(
+					session.caches.entryBases,
+					history.items.map((i) => i.entryId)
+				);
 	return {
 		history,
 		record: cfg.record,

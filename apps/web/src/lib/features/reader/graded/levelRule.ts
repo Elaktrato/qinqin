@@ -81,33 +81,22 @@ export function checkText(
 			continue;
 		}
 		let j = i;
-		while (
-			j < runes.length &&
-			!covered[j] &&
-			!inName[j] &&
-			LETTER.test(runes[j])
-		)
-			j++;
+		while (j < runes.length && !covered[j] && !inName[j] && LETTER.test(runes[j])) j++;
 		const run = runes.slice(i, j).join('');
 		items.push({ at: i, lemma: run, surface: run, level: null });
 		i = j;
 	}
 	items.sort((a, b) => a.at - b.at);
 
-	const within = (c: Counted, level: number) =>
-		c.level !== null && c.level <= level;
+	const within = (c: Counted, level: number) => c.level !== null && c.level <= level;
 	const above = (level: number): string[] => {
 		const out: string[] = [];
-		for (const c of items)
-			if (!within(c, level) && !out.includes(c.lemma)) out.push(c.lemma);
+		for (const c of items) if (!within(c, level) && !out.includes(c.lemma)) out.push(c.lemma);
 		return out;
 	};
 	const fits = (level: number): boolean => {
 		const n = items.filter((c) => within(c, level)).length;
-		return (
-			n * 100 >= MIN_COVERAGE_PERCENT * items.length &&
-			above(level).length <= MAX_ABOVE
-		);
+		return n * 100 >= MIN_COVERAGE_PERCENT * items.length && above(level).length <= MAX_ABOVE;
 	};
 
 	let computedLevel: number | null = null;

@@ -55,7 +55,12 @@ export interface DueCountsInput {
 	 * too (#288): the workspace language, the eligibility index's `skip`, and
 	 * offline (no companions then).
 	 */
-	companions?: { language: string; skip?: ReadonlySet<string>; offline?: boolean; offlineKnown?: (entryId: number) => boolean };
+	companions?: {
+		language: string;
+		skip?: ReadonlySet<string>;
+		offline?: boolean;
+		offlineKnown?: (entryId: number) => boolean;
+	};
 }
 
 /** The queue options of a count: buried and switched-off cards left out first. */
@@ -70,7 +75,8 @@ function prepare(input: DueCountsInput): BuildQueueOptions {
 			allowedReal(card, { sessionDecks: deckIds, deckSettings, skipByEntry, vocabEntries })
 	);
 	// Counting uses every card (all kinds), not only the ones shown.
-	const used = input.applyDailyLimits === true ? (input.counts ?? dayCountsCached(cards, reviews, input.ctx, now)) : undefined;
+	const used =
+		input.applyDailyLimits === true ? (input.counts ?? dayCountsCached(cards, reviews, input.ctx, now)) : undefined;
 	const ctx = input.applyDailyLimits === true ? input.ctx : { ...input.ctx, limits: NO_DAILY_LIMITS };
 	return {
 		cards: allowed,
@@ -130,7 +136,11 @@ export function leftToday(input: DueCountsInput): Admission['left'] {
 			offlineKnown: input.companions.offlineKnown
 		});
 		if (planned === null) return { reviews: 0, new: 0, unlimited: false, limitedOut: 0 };
-		return admitSession({ ...planned.admission, candidates: planned.entries, caps: { newLimit: NO_LIMIT, reviewLimit: NO_LIMIT } }).left;
+		return admitSession({
+			...planned.admission,
+			candidates: planned.entries,
+			caps: { newLimit: NO_LIMIT, reviewLimit: NO_LIMIT }
+		}).left;
 	}
 	const base = prepare({ ...input, applyDailyLimits: true });
 	const { candidates, counts } = queueCandidates(base);

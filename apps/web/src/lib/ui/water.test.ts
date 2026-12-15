@@ -144,7 +144,9 @@ describe('streamPath', () => {
 
 describe('prefersReducedMotion', () => {
 	it('reads the device setting, and is false where it cannot be read', () => {
-		const win = (matches: boolean) => ({ matchMedia: (q: string) => ({ matches: q === '(prefers-reduced-motion: reduce)' && matches }) });
+		const win = (matches: boolean) => ({
+			matchMedia: (q: string) => ({ matches: q === '(prefers-reduced-motion: reduce)' && matches })
+		});
 		expect(prefersReducedMotion(win(true) as never)).toBe(true);
 		expect(prefersReducedMotion(win(false) as never)).toBe(false);
 		expect(prefersReducedMotion({} as never)).toBe(false);

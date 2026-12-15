@@ -17,7 +17,7 @@ export async function createDeck(study: StudyState, workspaceId: number, name: s
 	const deck: Deck = {
 		id: newUlid(),
 		name,
-		createdAt: new Date().toISOString(),
+		createdAt: new Date().toISOString()
 	};
 	await pushStudy(study, workspaceId, [{ collection: 'decks', row: deckRow(deck) }]);
 	return deck;
@@ -85,7 +85,7 @@ export async function saveDeckCardTypes(
 	study: StudyState,
 	workspaceId: number,
 	deckId: string,
-	cardTypes: readonly OptInKind[],
+	cardTypes: readonly OptInKind[]
 ): Promise<DeckSettings> {
 	requireWorkspaceArg(workspaceId, 'saveDeckCardTypes');
 	return replanned(study, workspaceId, async ({ data: { deckSettings }, snapshot: snap }) => {
@@ -96,7 +96,7 @@ export async function saveDeckCardTypes(
 			...(stored?.newOrder ? { newOrder: stored.newOrder } : {}),
 			extra: stored?.extra ?? extraOf(snap, 'deckSettings', deckId),
 			// A newer client's card types stay switched on (contract 61).
-			...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {}),
+			...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {})
 		};
 		const write = studyWrite(snap, 'deckSettings', settingsRow(next));
 		if (write !== null) await pushStudy(study, workspaceId, [write]);
@@ -117,7 +117,7 @@ export async function saveDeckCardTypesForDecks(
 	workspaceId: number,
 	deckIds: readonly string[],
 	kind: OptInKind,
-	on: boolean,
+	on: boolean
 ): Promise<{ saved: Record<string, DeckSettings>; unreadable: string[] }> {
 	requireWorkspaceArg(workspaceId, 'saveDeckCardTypesForDecks');
 	if (deckIds.length === 0) return { saved: {}, unreadable: [] };
@@ -132,15 +132,13 @@ export async function saveDeckCardTypesForDecks(
 			}
 			const stored = deckSettings?.[deckId];
 			const current = cleanCardTypes(stored?.cardTypes ?? []);
-			const nextTypes = on
-				? cleanCardTypes([...current, kind])
-				: current.filter((value) => value !== kind);
+			const nextTypes = on ? cleanCardTypes([...current, kind]) : current.filter((value) => value !== kind);
 			const next: DeckSettings = {
 				deckId,
 				cardTypes: nextTypes,
 				...(stored?.newOrder ? { newOrder: stored.newOrder } : {}),
 				extra: stored?.extra ?? extraOf(snap, 'deckSettings', deckId),
-				...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {}),
+				...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {})
 			};
 			out[deckId] = next;
 			const write = studyWrite(snap, 'deckSettings', settingsRow(next));
@@ -166,7 +164,7 @@ export async function saveDeckNewOrder(
 	study: StudyState,
 	workspaceId: number,
 	deckId: string,
-	order: NewOrder,
+	order: NewOrder
 ): Promise<DeckSettings> {
 	requireWorkspaceArg(workspaceId, 'saveDeckNewOrder');
 	return replanned(study, workspaceId, async ({ data: { deckSettings }, snapshot: snap }) => {
@@ -177,11 +175,10 @@ export async function saveDeckNewOrder(
 			...(order.by === 'added' ? {} : { newOrder: order }),
 			// Choosing an order replaces an unreadable stored one too.
 			extra: withoutNewOrder(stored?.extra ?? extraOf(snap, 'deckSettings', deckId)),
-			...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {}),
+			...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {})
 		};
 		const write = studyWrite(snap, 'deckSettings', settingsRow(next));
 		if (write !== null) await pushStudy(study, workspaceId, [write]);
 		return next;
 	});
 }
-

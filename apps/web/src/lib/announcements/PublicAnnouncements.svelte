@@ -23,7 +23,11 @@
 {#if items.length > 0}
 	<div class="public-announcements">
 		{#each items as { a, text } (a.id)}
-			<Banner tone="important" heading={text.title} label={t('announcements.banner.label', { title: text.title })}>
+			<Banner
+				tone="important"
+				heading={text.title}
+				label={t('announcements.banner.label', { title: text.title })}
+			>
 				<span lang={text.lang}><AnnouncementBody text={text.body} /></span>
 			</Banner>
 		{/each}

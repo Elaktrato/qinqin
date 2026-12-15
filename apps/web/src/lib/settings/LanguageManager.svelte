@@ -125,7 +125,11 @@
 	<ul class="rows" aria-label={t('settings.languages.title')}>
 		{#each rows as row (row.code)}
 			<li>
-				<Row label={row.label} sub={sub(row)} value={t('settings.languages.workspaces', { count: row.workspaces })} />
+				<Row
+					label={row.label}
+					sub={sub(row)}
+					value={t('settings.languages.workspaces', { count: row.workspaces })}
+				/>
 				{#if row.removable}
 					<Button
 						variant="plain"
@@ -187,6 +191,10 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
 		margin-top: var(--space-5);
+	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	section > :global(.section-heading) {
+		margin-bottom: var(--space-2);
 	}
 	.add {
 		display: grid;

@@ -21,7 +21,8 @@ import type { BookReader } from './bookReader.svelte';
 export class ReaderWords {
 	readonly #r: BookReader;
 
-	readonly stateOf = (entryId: number) => familiarity(entryId, this.#r.index, this.#r.display.settings.smartThreshold);
+	readonly stateOf = (entryId: number) =>
+		familiarity(entryId, this.#r.index, this.#r.display.settings.smartThreshold);
 	// The popup's state line, only while words are highlighted.
 	readonly wordStateLine = $derived.by(() => {
 		const display = this.#r.display.settings;
@@ -39,10 +40,20 @@ export class ReaderWords {
 		const r = this.#r;
 		if (!r.rail.wordsPanelOpen || !r.book || !r.content || r.readings.key !== this.chapterKey) return null;
 		if (r.readings.progress.done < r.readings.progress.total) return null;
-		return tallyChapter(r.content.n, r.book.language, r.paragraphs.map((p) => paragraphString(p)), r.readings.matches);
+		return tallyChapter(
+			r.content.n,
+			r.book.language,
+			r.paragraphs.map((p) => paragraphString(p)),
+			r.readings.matches
+		);
 	});
 	readonly chapterCounted = $derived.by(() =>
-		this.chapterTally === null ? null : { coverage: coverageOf(this.chapterTally, this.stateOf), list: unknownList(this.chapterTally, this.stateOf) }
+		this.chapterTally === null
+			? null
+			: {
+					coverage: coverageOf(this.chapterTally, this.stateOf),
+					list: unknownList(this.chapterTally, this.stateOf)
+				}
 	);
 
 	// The whole-book count: on demand, per book and variant, memory only.
@@ -124,22 +135,30 @@ export class ReaderWords {
 	addFromPanel = (ids: number[], target: { id: string; name: string }) => {
 		const session = this.#r.session;
 		const wsId = this.bookWorkspace();
-		return this.#r.batched(() => addWords({
-			workspaceId: wsId,
-			entryIds: ids,
-			target,
-			now: new Date(),
-			bases: (x) => loadEntryBases(session.caches.entryBases, x),
-			raw: () => loadRawStudyData(session.study, wsId),
-			push: withStudy(session.study, pushStudy)
-		}));
+		return this.#r.batched(() =>
+			addWords({
+				workspaceId: wsId,
+				entryIds: ids,
+				target,
+				now: new Date(),
+				bases: (x) => loadEntryBases(session.caches.entryBases, x),
+				raw: () => loadRawStudyData(session.study, wsId),
+				push: withStudy(session.study, pushStudy)
+			})
+		);
 	};
 
 	markFromPanel = (ids: number[]) => {
 		const r = this.#r;
 		const wsId = this.bookWorkspace();
 		return r.batched(async () => {
-			const res = await markWords({ workspaceId: wsId, entryIds: ids, marked: r.index.marks, on: true, set: withStudy(r.session.study, setKnownMarks) });
+			const res = await markWords({
+				workspaceId: wsId,
+				entryIds: ids,
+				marked: r.index.marks,
+				on: true,
+				set: withStudy(r.session.study, setKnownMarks)
+			});
 			return { written: res.written, undo: () => r.batched(res.undo) };
 		});
 	};

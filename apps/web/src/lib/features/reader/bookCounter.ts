@@ -37,7 +37,10 @@ export function createBookCounter(opts: {
 		loader.abort();
 	}
 
-	async function count(chapters: number, onProgress: (done: number, total: number) => void): Promise<{ failed: number[] }> {
+	async function count(
+		chapters: number,
+		onProgress: (done: number, total: number) => void
+	): Promise<{ failed: number[] }> {
 		abort();
 		const mine = new AbortController();
 		controller = mine;

@@ -44,7 +44,13 @@ describe('CardGlosses (#503)', () => {
 			glosses: [
 				{
 					dictionaryName: '大辞林',
-					glosses: [{ text: '好きな人', mark: null, rich: [{ tag: 'span', style: ['bold'], content: ['好き'] }, 'な人'] }]
+					glosses: [
+						{
+							text: '好きな人',
+							mark: null,
+							rich: [{ tag: 'span', style: ['bold'], content: ['好き'] }, 'な人']
+						}
+					]
 				}
 			],
 			folded: []

@@ -8,7 +8,20 @@ const group = fx.group.answer as GroupPermissions;
 describe('permission views', () => {
 	it('lists the defaults in display order', () => {
 		const rows = defaultRows(fx.adminDefaults.answer as AdminPermissions);
-		expect(rows.map((r) => r.key)).toEqual(['uploadTexts', 'aiOwnKey', 'changeLanguage', 'changeTheme', 'importDictionaries', 'social', 'directContact', 'shareJournal', 'shareTexts', 'shareNotes', 'publishDecks', 'shareActivity']);
+		expect(rows.map((r) => r.key)).toEqual([
+			'uploadTexts',
+			'aiOwnKey',
+			'changeLanguage',
+			'changeTheme',
+			'importDictionaries',
+			'social',
+			'directContact',
+			'shareJournal',
+			'shareTexts',
+			'shareNotes',
+			'publishDecks',
+			'shareActivity'
+		]);
 		expect(rows.find((r) => r.key === 'aiOwnKey')?.allowed).toBe(false);
 		expect(rows.every((r) => r.label !== '' && r.hint !== '')).toBe(true);
 	});
@@ -31,7 +44,10 @@ describe('permission views', () => {
 		expect(by.changeLanguage).toMatchObject({ on: true, toggleable: true });
 	});
 	it('ignores keys this client does not know', () => {
-		const withUnknown = { keys: ['fromTheFuture', ...group.keys], permissions: group.permissions } as GroupPermissions;
+		const withUnknown = {
+			keys: ['fromTheFuture', ...group.keys],
+			permissions: group.permissions
+		} as GroupPermissions;
 		expect(narrowRows(withUnknown).map((r) => r.key)).toEqual(group.keys);
 	});
 });

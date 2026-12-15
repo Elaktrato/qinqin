@@ -4,6 +4,9 @@
 	import { t } from '#lib/i18n/index.ts';
 	import type { Chapter } from '#lib/api/types.ts';
 	import { IconButton } from '#lib/ui/index.ts';
+	import BookPhoto from './BookPhoto.svelte';
+	import ComprehensionCheck from './ComprehensionCheck.svelte';
+	import { passageOf } from './comprehension';
 	import ChapterText from './ChapterText.svelte';
 	import ReadingRuler from './ReadingRuler.svelte';
 	import { wordCountsSupported } from './wordsPanel';
@@ -17,19 +20,35 @@
 		chapter,
 		content,
 		chapterTitleId
-	}: { reader: BookReader; id: number; chapter: number; content: { n: number; data: Chapter }; chapterTitleId: string } = $props();
+	}: {
+		reader: BookReader;
+		id: number;
+		chapter: number;
+		content: { n: number; data: Chapter };
+		chapterTitleId: string;
+	} = $props();
 </script>
 
 {#snippet chapterNav()}
 	{#if reader.chapterCount > 1}
 		<nav class="chapters" aria-label={t('reader.book.chaptersEnd')}>
 			{#if chapter > 0}
-				<IconButton href={bookHref(id, chapter - 1)} label={t('reader.book.previousChapter')} icon="back" placement="above" />
+				<IconButton
+					href={bookHref(id, chapter - 1)}
+					label={t('reader.book.previousChapter')}
+					icon="back"
+					placement="above"
+				/>
 			{/if}
 			{#if chapter < reader.chapterCount - 1}
-				<span class="next"
-					><IconButton href={bookHref(id, chapter + 1)} label={t('reader.book.nextChapter')} icon="forward" placement="above" /></span
-				>
+				<span class="next">
+					<IconButton
+						href={bookHref(id, chapter + 1)}
+						label={t('reader.book.nextChapter')}
+						icon="forward"
+						placement="above"
+					/>
+				</span>
 			{/if}
 		</nav>
 	{/if}
@@ -39,6 +58,12 @@
 	{/if}
 {/snippet}
 
+<!-- A PDF's page (#469), above the article so it shows beside horizontal and vertical text alike. -->
+{#if reader.book?.source === 'pdf' && content.data.page}
+	{#await import('./pdf/PdfPage.svelte') then { default: PdfPage }}
+		<PdfPage bookId={id} page={content.data.page} />
+	{/await}
+{/if}
 <!-- Vertical text (#150): the article is the one column, scrolling sideways; a labelled, focusable region
      so the keyboard can scroll it (the page itself never scrolls sideways). -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -52,6 +77,7 @@
 	<h2 id={chapterTitleId} class="chapter-title" lang={content.data.title.trim() ? reader.textLang : undefined}>
 		{chapterTitle(content.data.title, content.n)}
 	</h2>
+	{#if content.n === 0 && !reader.display.vertical}<BookPhoto bookId={id} />{/if}
 	<ChapterText
 		paragraphs={reader.paragraphs}
 		display={reader.display.settings}
@@ -67,8 +93,21 @@
 		vertical={reader.display.vertical}
 		bind:container={reader.container}
 	/>
-	<ReadingRuler column={reader.container} enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler} />
+	<ReadingRuler
+		column={reader.container}
+		enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler}
+	/>
 </article>
+{#if reader.book?.language && !reader.display.vertical}
+	<!-- #235: comprehension questions about this chapter, with the learner's own AI key. -->
+	{#key content.n}
+		<ComprehensionCheck
+			language={reader.book.language}
+			text={passageOf(content.data.paragraphs)}
+			textLang={reader.textLang}
+		/>
+	{/key}
+{/if}
 {@render chapterNav()}
 {#if reader.display.vertical && reader.lookup.info !== null}
 	<!-- Room under the column, so the phone sheet can lift a word at its foot (keepWordAbove). -->

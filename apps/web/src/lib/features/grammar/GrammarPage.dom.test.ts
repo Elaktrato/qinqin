@@ -8,7 +8,7 @@ vi.mock('./PracticeRun.svelte', () => import('../FeatureStub.test.svelte'));
 vi.mock('./review/ReviewRound.svelte', () => import('../FeatureStub.test.svelte'));
 
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import de from '#lib/i18n/messages/de.json';
+import de from '#lib/i18n/messages/de/index.ts';
 import GrammarPage from './GrammarPage.svelte';
 
 afterEach(() => {

@@ -14,7 +14,9 @@
 </script>
 
 {#snippet kbd(label: { text: string; spoken: string })}
-	{#if label.spoken === label.text}<kbd>{label.text}</kbd>{:else}<kbd><span aria-hidden="true">{label.text}</span><span class="sr-only">{label.spoken}</span></kbd>{/if}
+	{#if label.spoken === label.text}<kbd>{label.text}</kbd>{:else}<kbd>
+			<span aria-hidden="true">{label.text}</span><span class="sr-only">{label.spoken}</span>
+		</kbd>{/if}
 {/snippet}
 
 <span class="keys">

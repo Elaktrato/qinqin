@@ -66,16 +66,27 @@
 			bind:value={format}
 			options={[
 				{ value: 'csv', label: t('flashcards.browse.export.csv'), sub: t('flashcards.browse.export.csvHint') },
-				{ value: 'apkg', label: t('flashcards.browse.export.apkg'), sub: t('flashcards.browse.export.apkgHint') }
+				{
+					value: 'apkg',
+					label: t('flashcards.browse.export.apkg'),
+					sub: t('flashcards.browse.export.apkgHint')
+				}
 			]}
 		/>
-		<SwitchRow label={t('flashcards.browse.export.scheduling')} sub={t('flashcards.browse.export.schedulingHint')} bind:checked={scheduling} />
+		<SwitchRow
+			label={t('flashcards.browse.export.scheduling')}
+			sub={t('flashcards.browse.export.schedulingHint')}
+			bind:checked={scheduling}
+		/>
 
 		{#if format === 'apkg' && ankiEmpty}
 			<p class="note warn" data-export-note>{t('flashcards.browse.export.noAnki')}</p>
 		{:else if format === 'apkg' && left.count > 0}
 			<p class="note warn" data-export-note>
-				{t('flashcards.browse.export.csvOnly', { count: left.count, kinds: formatList(left.kinds.map(kindLabel)) })}
+				{t('flashcards.browse.export.csvOnly', {
+					count: left.count,
+					kinds: formatList(left.kinds.map(kindLabel))
+				})}
 			</p>
 		{/if}
 		{#if tooMany}
@@ -89,9 +100,16 @@
 		{#if error}
 			<p class="error" role="alert">{error}</p>
 		{/if}
-		<Button variant="primary" wide type="submit" busy={busy} disabled={busy || ankiEmpty || tooMany || rows.length === 0} data-export-confirm
-			>{t('flashcards.browse.export.confirm')}</Button
+		<Button
+			variant="primary"
+			wide
+			type="submit"
+			{busy}
+			disabled={busy || ankiEmpty || tooMany || rows.length === 0}
+			data-export-confirm
 		>
+			{t('flashcards.browse.export.confirm')}
+		</Button>
 	</form>
 </Sheet>
 

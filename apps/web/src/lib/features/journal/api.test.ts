@@ -26,7 +26,9 @@ describe('journal api', () => {
 	});
 
 	it('requests a review and parses its kinds', async () => {
-		vi.mocked(fetch).mockResolvedValue(json({ entryId: 'e1', annotations: [{ id: 'a1', quote: 'x', correction: 'y', kind: 'suggestion' }] }));
+		vi.mocked(fetch).mockResolvedValue(
+			json({ entryId: 'e1', annotations: [{ id: 'a1', quote: 'x', correction: 'y', kind: 'suggestion' }] })
+		);
 		const controller = new AbortController();
 		const review = await requestReview(3, 'e1', controller.signal);
 		expect(review.annotations[0].kind).toBe('suggestion');
@@ -99,6 +101,11 @@ describe('journal api', () => {
 		vi.mocked(fetch).mockResolvedValue(json({ text: 't', engine: 'offline', unreadable: false }));
 		await transcribe(3, 'p1', 'offline', 'vertical');
 		const [, init] = vi.mocked(fetch).mock.calls[0];
-		expect(JSON.parse(init?.body as string)).toEqual({ workspaceId: 3, photoId: 'p1', engine: 'offline', layout: 'vertical' });
+		expect(JSON.parse(init?.body as string)).toEqual({
+			workspaceId: 3,
+			photoId: 'p1',
+			engine: 'offline',
+			layout: 'vertical'
+		});
 	});
 });

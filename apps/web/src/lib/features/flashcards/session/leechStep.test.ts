@@ -6,14 +6,22 @@ import * as build from '#lib/testing/study.ts';
 import { cardLapses, leechAtAnswer, sessionCopy, withMarks } from './leechStep';
 
 const AT = '2026-11-30T10:00:00Z';
-const card: StudyCard = { id: 'c-vocab-1', kind: 'vocab', entryId: 1, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' };
+const card: StudyCard = {
+	id: 'c-vocab-1',
+	kind: 'vocab',
+	entryId: 1,
+	deckIds: ['general'],
+	createdAt: '2026-11-01T00:00:00Z'
+};
 
 function graded(cardId: string, grades: number[]): ReviewEvent[] {
-	return grades.map((grade, i) => build.review({ id: `${cardId}-${i}`, cardId, grade, ts: new Date(Date.UTC(2026, 10, 1 + i, 8)).toISOString() }));
+	return grades.map((grade, i) =>
+		build.review({ id: `${cardId}-${i}`, cardId, grade, ts: new Date(Date.UTC(2026, 10, 1 + i, 8)).toISOString() })
+	);
 }
 
 describe('the leech rule at an answer (#66)', () => {
-	it('counts only the card\'s own lapses', () => {
+	it("counts only the card's own lapses", () => {
 		expect(cardLapses([...graded('c-vocab-1', [3, 1, 1]), ...graded('other', [3, 1, 1, 1])], 'c-vocab-1')).toBe(2);
 	});
 
@@ -35,7 +43,10 @@ describe('the leech rule at an answer (#66)', () => {
 	});
 
 	it('offline the copy only carries the mark; online the tag too', () => {
-		expect(sessionCopy({ threshold: 8, action: 'suspend' }, card, 8, AT, true)).toEqual({ ...card, leech: { at: AT, lapses: 8 } });
+		expect(sessionCopy({ threshold: 8, action: 'suspend' }, card, 8, AT, true)).toEqual({
+			...card,
+			leech: { at: AT, lapses: 8 }
+		});
 		expect(sessionCopy({ threshold: 8, action: 'suspend' }, card, 8, AT, false)).toEqual({
 			...card,
 			tags: ['leech'],
@@ -44,7 +55,7 @@ describe('the leech rule at an answer (#66)', () => {
 		});
 	});
 
-	it('applies a catch-up to the page\'s cards', () => {
+	it("applies a catch-up to the page's cards", () => {
 		const other = { ...card, id: 'c-vocab-2', entryId: 2 };
 		const out = withMarks([card, other], [{ cardId: 'c-vocab-2', lapses: 9 }], DEFAULT_LEECH_POLICY, AT);
 		expect(out[0]).toBe(card);

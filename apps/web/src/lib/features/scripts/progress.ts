@@ -39,7 +39,9 @@ export function applyAnswer(state: ItemState | undefined, ok: boolean, at: numbe
 }
 
 /** deriveProgress replays the `script` events in time order (the log's order is not trusted). */
-export function deriveProgress(events: readonly { type: string; ts: string; payload: unknown; id?: string }[]): Map<string, ItemState> {
+export function deriveProgress(
+	events: readonly { type: string; ts: string; payload: unknown; id?: string }[]
+): Map<string, ItemState> {
 	const answers = events.flatMap((e) => {
 		const a = parseScriptEvent(e);
 		return a === null ? [] : [{ a, id: e.id ?? '' }];

@@ -77,7 +77,13 @@ describe('pull-rounds.json requests are expressible by the client', () => {
 					continue;
 				}
 				const ws = typeof r.query.workspace === 'number' ? r.query.workspace : undefined;
-				const url = firstPageUrl({ collections: r.query.collections ?? [], workspace: ws, since: r.query.since === '$cursor' ? 'c2.x' : r.query.since, limit: r.query.limit, tombstones: r.query.tombstones === '1' });
+				const url = firstPageUrl({
+					collections: r.query.collections ?? [],
+					workspace: ws,
+					since: r.query.since === '$cursor' ? 'c2.x' : r.query.since,
+					limit: r.query.limit,
+					tombstones: r.query.tombstones === '1'
+				});
 				expect(url.startsWith('/api/sync/pull?')).toBe(true);
 				expect(url).toContain('v=2');
 				expect(url.includes('tombstones=1')).toBe(r.query.tombstones === '1');
@@ -104,7 +110,11 @@ describe('pullAll over the fixture round (first, middle, last)', () => {
 		expect(asked[1]).toBe(nextPageUrl((pages[0] as { next: string }).next));
 		expect(out.cursor).toBe((pages[2] as { cursor: string }).cursor);
 		expect(out.scope.languages).toEqual(['ja', 'zh']);
-		const total = (k: string) => pages.reduce((s, p) => s + ((p as { collections: Record<string, unknown[]> }).collections[k]?.length ?? 0), 0);
+		const total = (k: string) =>
+			pages.reduce(
+				(s, p) => s + ((p as { collections: Record<string, unknown[]> }).collections[k]?.length ?? 0),
+				0
+			);
 		for (const k of seq[0].requested) expect(out.collections[k]).toHaveLength(total(k));
 	});
 });

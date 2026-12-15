@@ -11,7 +11,14 @@ function setup(settings: Record<string, unknown> | null, over: { online?: boolea
 	const fetch = vi.fn(async () => new Blob(['RIFF']));
 	const notify = vi.fn();
 	vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:clip'), revokeObjectURL: vi.fn() }));
-	const voice = new AiVoice({ settings: () => settings, clips: new ClipCache(), online: () => online, now: () => now, fetch, notify });
+	const voice = new AiVoice({
+		settings: () => settings,
+		clips: new ClipCache(),
+		online: () => online,
+		now: () => now,
+		fetch,
+		notify
+	});
 	return {
 		voice,
 		fetch,
@@ -36,7 +43,13 @@ describe('AiVoice', () => {
 		expect(await s.voice.clip(' 你好 ', 'zh')).toBe('blob:clip');
 		await s.voice.clip('你好', 'zh');
 		expect(s.fetch).toHaveBeenCalledTimes(1);
-		expect(s.fetch).toHaveBeenCalledWith({ text: '你好', lang: 'zh', provider: 'openai', model: '', voice: 'nova' });
+		expect(s.fetch).toHaveBeenCalledWith({
+			text: '你好',
+			lang: 'zh',
+			provider: 'openai',
+			model: '',
+			voice: 'nova'
+		});
 	});
 
 	it('refuses an empty or over-long text without asking the server', async () => {

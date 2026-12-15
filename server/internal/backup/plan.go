@@ -253,7 +253,10 @@ func Plan(ctx context.Context, db *sql.DB, a *Archive, userID int64) (Report, *M
 		var ids []int64
 		for rs.Next() {
 			var id int64
-			rs.Scan(&id)
+			if err := rs.Scan(&id); err != nil {
+				rs.Close()
+				return rep, nil, err
+			}
 			ids = append(ids, id)
 		}
 		rs.Close()
@@ -452,7 +455,7 @@ func CurrentCounts(ctx context.Context, db *sql.DB, userID int64) (Counts, error
 }
 
 // planDrops reports whether the restore drops a row the maps kept, as
-// restore.go decides: a row no store takes, a typed study row the codec
+// restore_apply.go decides: a row no store takes, a typed study row the codec
 // cannot read, a journal row without a workspace, and an old grammar
 // progress row without a workspace or that does not convert to an event.
 func planDrops(nr Row) bool {

@@ -229,37 +229,12 @@ func (s Service) Lookup(ctx context.Context, language, text string, offset int, 
 // LookupIn is Lookup with the language's pack and table taken already.
 func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, kinds []string) ([]Result, error) {
 	language := l.Code
-	runes := []rune(text)
-	if offset < 0 || offset >= len(runes) || !wordStart(language, runes[offset]) {
+	window, probes, ok := windowProbes(l, []rune(text), offset, l.Budget, l.Cache, false)
+	if !ok {
 		return []Result{}, nil
 	}
-	window := runes[offset:min(offset+MaxWindowRunes, len(runes))]
-	pack, rules := l.Pack, l.Rules
-	limit := MaxWindowWork + MaxCompoundWork
-	if l.Budget != nil {
-		limit = l.Budget.left
-	}
-	probes, work := buildProbes(rules, window, limit)
-	if l.Budget != nil {
-		l.Budget.left = max(0, l.Budget.left-work)
-	}
-	var hints lemma.Hints
-	if rules != nil {
-		hints = rules.Hints
-	}
-
-	var forms, plains []string
-	seenForm, seenPlain := map[string]bool{}, map[string]bool{}
-	for _, p := range probes {
-		if !seenForm[p.term] {
-			seenForm[p.term] = true
-			forms = append(forms, p.term)
-		}
-		if pl, ok := readingPlain(pack, hints, p.term); ok && !seenPlain[pl] {
-			seenPlain[pl] = true
-			plains = append(plains, pl)
-		}
-	}
+	pack, hints := l.Pack, hintsOf(l.Rules)
+	forms, plains := probeKeys(pack, hints, probes)
 	byForm, err := s.byForm(ctx, l, forms)
 	if err != nil {
 		return nil, fmt.Errorf("lookup: %w", err)
@@ -274,35 +249,7 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 		}
 	}
 
-	// Keep each entry's best match: longest source text, then shortest
-	// chain; on a tie the first one found (probes run shortest prefix
-	// first, form hits before reading hits) stays.
-	best := map[int64]*match{}
-	var order []int64
-	consider := func(e lexicon.Entry, p probe, reading int) {
-		if len(kinds) > 0 && !slices.Contains(kinds, e.Kind) || !hasClass(rules, e, p.class) {
-			return
-		}
-		cur := best[e.ID]
-		if cur == nil {
-			order = append(order, e.ID)
-		} else if p.length < cur.probe.length || p.length == cur.probe.length && len(p.reasons) >= len(cur.probe.reasons) {
-			return
-		}
-		best[e.ID] = &match{entry: e, probe: p, reading: reading}
-	}
-	for _, p := range probes {
-		for _, e := range byForm[p.term] {
-			consider(e, p, -1)
-		}
-		pl, ok := readingPlain(pack, hints, p.term)
-		if !ok {
-			continue
-		}
-		for _, e := range byReading[pl] {
-			consider(e, p, slices.IndexFunc(e.Readings, func(r lexicon.Reading) bool { return r.Plain == pl }))
-		}
-	}
+	order, best := pick(l, probes, byForm, byReading, kinds)
 	if order, err = s.dropRetired(ctx, l.Cache, order, best); err != nil {
 		return nil, err
 	}
@@ -589,12 +536,13 @@ func sensesOut(senses []lexicon.Sense, names map[int64]string) []SenseOut {
 // (of an installed dictionary) but did have senses: the words of an
 // uninstalled dictionary, whose entries survive with tombstoned senses.
 // An entry that never had a sense — a character created only from
-// Unihan's or KANJIDIC2's character data — stays. One query, run only
-// when some entry has no active sense. It relies on sense tombstones not
+// Unihan's or KANJIDIC2's character data — stays. One query (per
+// batchKeys ids), run only when some entry has no active sense that the
+// cache does not know already. It relies on sense tombstones not
 // being purged: a purge of an uninstalled dictionary's senses would make
 // its words look like sense-less characters again.
 func (s Service) dropRetired(ctx context.Context, c *Cache, order []int64, best map[int64]*match) ([]int64, error) {
-	var ids []any
+	var ids []int64
 	retired := map[int64]bool{}
 	for _, id := range order {
 		if len(best[id].entry.Senses) > 0 {
@@ -606,42 +554,27 @@ func (s Service) dropRetired(ctx context.Context, c *Cache, order []int64, best 
 		}
 		ids = append(ids, id)
 	}
-	if len(ids) == 0 {
-		return slices.DeleteFunc(order, func(id int64) bool { return retired[id] }), nil
-	}
-	rows, err := s.DB.QueryContext(ctx, `SELECT DISTINCT entry_id FROM senses WHERE entry_id IN (`+
-		strings.TrimSuffix(strings.Repeat("?,", len(ids)), ",")+`)`, ids...)
-	if err != nil {
-		return nil, fmt.Errorf("lookup: retired entries: %w", err)
-	}
-	defer rows.Close()
-	// An entry without an active sense is retired when it has senses at all.
-	for _, id := range ids {
-		retired[id.(int64)] = false
-	}
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			return nil, fmt.Errorf("lookup: retired entries: %w", err)
+	if len(ids) > 0 {
+		got, err := s.retiredAmong(ctx, ids)
+		if err != nil {
+			return nil, err
 		}
-		retired[id] = true
-	}
-	if err := rows.Err(); err != nil {
-		return nil, fmt.Errorf("lookup: retired entries: %w", err)
-	}
-	if c != nil {
+		// An entry without an active sense is retired when it has senses at all.
 		for _, id := range ids {
-			c.retired[id.(int64)] = retired[id.(int64)]
+			retired[id] = got[id]
+			if c != nil {
+				c.retired[id] = got[id]
+			}
 		}
 	}
 	return slices.DeleteFunc(order, func(id int64) bool { return retired[id] }), nil
 }
 
 // dictionaryNames returns the names of the dictionaries the senses of
-// the ranked candidates come from, in one query; a dictionary without a
-// name is named by its pack id.
+// the ranked candidates come from, in one query for those the cache does
+// not know; a dictionary without a name is named by its pack id.
 func (s Service) dictionaryNames(ctx context.Context, cache *Cache, cands []candidate, matches []*match) (map[int64]string, error) {
-	var ids []any
+	var ids []int64
 	seen := map[int64]bool{}
 	names := map[int64]string{}
 	if cache != nil {
@@ -655,32 +588,8 @@ func (s Service) dictionaryNames(ctx context.Context, cache *Cache, cands []cand
 			}
 		}
 	}
-	if len(ids) == 0 {
-		return names, nil
-	}
-	// A handful of dictionaries: one IN list stays far below SQLite's
-	// variable limit.
-	rows, err := s.DB.QueryContext(ctx, `SELECT id, name, pack_id FROM dictionaries WHERE id IN (`+
-		strings.TrimSuffix(strings.Repeat("?,", len(ids)), ",")+`)`, ids...)
-	if err != nil {
-		return nil, fmt.Errorf("lookup: dictionary names: %w", err)
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var (
-			id           int64
-			name, packID string
-		)
-		if err := rows.Scan(&id, &name, &packID); err != nil {
-			return nil, fmt.Errorf("lookup: dictionary names: %w", err)
-		}
-		if name == "" {
-			name = packID
-		}
-		names[id] = name
-	}
-	if err := rows.Err(); err != nil {
-		return nil, fmt.Errorf("lookup: dictionary names: %w", err)
+	if err := s.loadNames(ctx, names, ids); err != nil {
+		return nil, err
 	}
 	return names, nil
 }

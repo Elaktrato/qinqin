@@ -39,7 +39,18 @@ export function fromLocalInput(v: string): string {
 }
 
 export function emptyForm(lang: string): AnnouncementForm {
-	return { audience: 'all', groupIds: [], severity: 'info', lang, title: '', body: '', translations: [], startsAt: '', endsAt: '', email: false };
+	return {
+		audience: 'all',
+		groupIds: [],
+		severity: 'info',
+		lang,
+		title: '',
+		body: '',
+		translations: [],
+		startsAt: '',
+		endsAt: '',
+		email: false
+	};
 }
 
 export function formOf(a: Announcement): AnnouncementForm {
@@ -89,7 +100,9 @@ export function formProblem(f: AnnouncementForm): MessageKey | null {
 	const end = f.endsAt === '' ? null : Date.parse(f.endsAt);
 	if (end !== null && start !== null && end <= start) return 'announcements.editor.problem.end';
 	const langs = [f.lang.trim(), ...f.translations.map((t) => t.lang.trim())];
-	if (langs.some((l) => l === '') || new Set(langs).size !== langs.length) return 'announcements.editor.problem.languages';
-	if (f.translations.some((t) => t.title.trim() === '' || t.body.trim() === '')) return 'announcements.editor.problem.text';
+	if (langs.some((l) => l === '') || new Set(langs).size !== langs.length)
+		return 'announcements.editor.problem.languages';
+	if (f.translations.some((t) => t.title.trim() === '' || t.body.trim() === ''))
+		return 'announcements.editor.problem.text';
 	return null;
 }

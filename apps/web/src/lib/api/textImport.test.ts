@@ -50,6 +50,17 @@ describe('text import (#69)', () => {
 		expect(form.has('preview')).toBe(false);
 	});
 
+	it('a video text sends the name and length of the video with its subtitles, never the video (#470)', async () => {
+		vi.mocked(fetch).mockResolvedValue(jsonResponse({ id: 3 }, 201));
+		const file = new File(['WEBVTT\n'], 'ep1.vtt');
+		await importText({ kind: 'file', workspaceId: 2, file, video: { name: 'ep1.webm', durationMs: 8000 } });
+		const { form } = lastForm();
+		expect(form.get('videoName')).toBe('ep1.webm');
+		expect(form.get('videoMs')).toBe('8000');
+		expect(form.getAll('file')).toHaveLength(1);
+		expect((form.get('file') as File).name).toBe('ep1.vtt');
+	});
+
 	it('a web address sends url and no file', async () => {
 		vi.mocked(fetch).mockResolvedValue(jsonResponse({ id: 1 }, 201));
 		await importText({ kind: 'url', workspaceId: 2, url: 'https://example.com/a' });
@@ -57,5 +68,18 @@ describe('text import (#69)', () => {
 		expect(form.get('kind')).toBe('url');
 		expect(form.get('url')).toBe('https://example.com/a');
 		expect(form.has('file')).toBe(false);
+	});
+
+	it('a PDF (#469) sends the pages read on the device as JSON named after it, never the PDF', async () => {
+		vi.mocked(fetch).mockResolvedValue(jsonResponse({ id: 3 }, 201));
+		const file = new File(['%PDF-1.7 the bytes'], '课本.pdf', { type: 'application/pdf' });
+		const pages = { title: '', author: '', vertical: false, pages: [{ page: 1, label: '1', text: '你好。' }] };
+		await importText({ kind: 'pdf', workspaceId: 2, file, pages });
+		const { form } = lastForm();
+		expect(form.get('kind')).toBe('pdf');
+		const part = form.get('file') as File;
+		expect(part.name).toBe('课本.pdf');
+		expect(part.type).toBe('application/json');
+		expect(JSON.parse(await part.text())).toEqual(pages);
 	});
 });

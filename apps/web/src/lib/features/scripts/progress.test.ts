@@ -22,12 +22,22 @@ describe('script events', () => {
 
 	it('parses an event and rejects the unreadable ones', () => {
 		const e = ev('hiragana:あ', true, T0);
-		expect(parseScriptEvent(e)).toEqual({ system: 'hiragana', item: 'hiragana:あ', mode: 'recognise', ok: true, at: T0 });
+		expect(parseScriptEvent(e)).toEqual({
+			system: 'hiragana',
+			item: 'hiragana:あ',
+			mode: 'recognise',
+			ok: true,
+			at: T0
+		});
 		expect(parseScriptEvent({ ...e, type: 'review' })).toBeNull();
 		expect(parseScriptEvent({ ...e, payload: null })).toBeNull();
-		expect(parseScriptEvent({ ...e, payload: { system: 'klingon', item: 'x', mode: 'recognise', ok: true } })).toBeNull();
+		expect(
+			parseScriptEvent({ ...e, payload: { system: 'klingon', item: 'x', mode: 'recognise', ok: true } })
+		).toBeNull();
 		expect(parseScriptEvent({ ...e, payload: { system: 'hangul', item: 'x', mode: 'fly', ok: true } })).toBeNull();
-		expect(parseScriptEvent({ ...e, payload: { system: 'hangul', item: 'x', mode: 'read', ok: 'yes' } })).toBeNull();
+		expect(
+			parseScriptEvent({ ...e, payload: { system: 'hangul', item: 'x', mode: 'read', ok: 'yes' } })
+		).toBeNull();
 		expect(parseScriptEvent({ ...e, ts: 'yesterday' })).toBeNull();
 	});
 });
@@ -65,7 +75,11 @@ describe('applyAnswer', () => {
 
 describe('deriveProgress', () => {
 	it('replays the events in time order whatever the order they arrive in', () => {
-		const events = [ev('hiragana:あ', false, T0 + 2 * DAY), ev('hiragana:あ', true, T0), ev('hiragana:あ', true, T0 + DAY)];
+		const events = [
+			ev('hiragana:あ', false, T0 + 2 * DAY),
+			ev('hiragana:あ', true, T0),
+			ev('hiragana:あ', true, T0 + DAY)
+		];
 		const map = deriveProgress(events);
 		expect(map.get('hiragana:あ')).toMatchObject({ box: 0, correct: 2, wrong: 1 });
 	});
@@ -83,7 +97,14 @@ describe('deriveProgress', () => {
 });
 
 describe('summarise and isKnown', () => {
-	const item = (g: string): ScriptItem => ({ id: `hiragana:${g}`, glyph: g, roman: g, sounds: [g], group: 'basic', sound: g });
+	const item = (g: string): ScriptItem => ({
+		id: `hiragana:${g}`,
+		glyph: g,
+		roman: g,
+		sounds: [g],
+		group: 'basic',
+		sound: g
+	});
 	it('counts unseen, learning, known and due', () => {
 		const items = ['あ', 'い', 'う', 'え'].map(item);
 		const map = new Map<string, ItemState>([

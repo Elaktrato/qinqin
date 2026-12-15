@@ -72,7 +72,10 @@ export function stripOrder(chars: readonly SearchHit[], mastery: (hit: SearchHit
 }
 
 function byKind(hits: readonly SearchHit[]): { words: SearchHit[]; characters: SearchHit[] } {
-	return { words: hits.filter((h) => h.kind !== 'character'), characters: hits.filter((h) => h.kind === 'character') };
+	return {
+		words: hits.filter((h) => h.kind !== 'character'),
+		characters: hits.filter((h) => h.kind === 'character')
+	};
 }
 
 /** dictionaryView: the sections of one search answer for the query's shape and the page's tab and tone. */
@@ -104,7 +107,17 @@ export function dictionaryView(hits: readonly SearchHit[], shape: QueryShape, op
 			characters.filter((h) => pinyinOf(h).length === 1),
 			opts.mastery
 		);
-		return { mode: 'syllable', words, characters: strip, strip, tones, tone, showWords, showCharacters: showChars, partOf: null };
+		return {
+			mode: 'syllable',
+			words,
+			characters: strip,
+			strip,
+			tones,
+			tone,
+			showWords,
+			showCharacters: showChars,
+			partOf: null
+		};
 	}
 
 	if (shape.kind === 'pinyinWord') {
@@ -114,7 +127,9 @@ export function dictionaryView(hits: readonly SearchHit[], shape: QueryShape, op
 			const read = pinyinOf(hit);
 			return (
 				read.length === shape.syllables.length &&
-				shape.syllables.every((s, i) => read[i].plain === s.plain && (s.tone === null || read[i].tone === s.tone))
+				shape.syllables.every(
+					(s, i) => read[i].plain === s.plain && (s.tone === null || read[i].tone === s.tone)
+				)
 			);
 		};
 		const narrowed = toned ? words.filter(fits) : words;
@@ -152,8 +167,10 @@ export function hitTags(hit: SearchHit, extras: HitExtras): TagItem[] {
 		const label = [level.scheme, level.level].filter(Boolean).join(' ');
 		if (label) tags.push({ kind: 'level', label });
 	}
-	if (typeof extras.rank === 'number' && extras.rank > 0) tags.push({ kind: 'frequency', label: `#${formatNumber(extras.rank)}` });
-	if ((extras.decks ?? 0) > 0) tags.push({ kind: 'own', label: t('search.tags.inDecks', { count: extras.decks ?? 0 }) });
+	if (typeof extras.rank === 'number' && extras.rank > 0)
+		tags.push({ kind: 'frequency', label: `#${formatNumber(extras.rank)}` });
+	if ((extras.decks ?? 0) > 0)
+		tags.push({ kind: 'own', label: t('search.tags.inDecks', { count: extras.decks ?? 0 }) });
 	if (extras.note) tags.push({ kind: 'own', label: t('search.tags.note') });
 	return tags;
 }
@@ -179,7 +196,8 @@ export function builtWith(
 	for (const row of universe) {
 		if (row.c === part || !(components[row.c] ?? []).includes(part)) continue;
 		total += 1;
-		if (chars.length < cap) chars.push(row.r ? { id: row.i, glyph: row.c, reading: row.r } : { id: row.i, glyph: row.c });
+		if (chars.length < cap)
+			chars.push(row.r ? { id: row.i, glyph: row.c, reading: row.r } : { id: row.i, glyph: row.c });
 	}
 	return { chars, total };
 }

@@ -28,7 +28,10 @@ import { type StudyWrite } from '#lib/studycore/plan.ts';
 
 /** The typed writes as the legacy rows they stand for (test codec). */
 function keyed(writes: readonly StudyWrite[]): { key: string; data: unknown; knownAt?: string }[] {
-	return writes.map((w) => ({ ...toLegacy(w.collection, w.row), ...(w.knownAt === undefined ? {} : { knownAt: w.knownAt }) }));
+	return writes.map((w) => ({
+		...toLegacy(w.collection, w.row),
+		...(w.knownAt === undefined ? {} : { knownAt: w.knownAt })
+	}));
 }
 import type { Deck, ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
@@ -80,9 +83,25 @@ beforeEach(() => {
 		current: { id: 1, language: 'zh', name: 'zh' } as never
 	});
 	decks = [verbs];
-	cards = [{ id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: '词1', deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' }];
+	cards = [
+		{
+			id: 'c-vocab-1',
+			kind: 'vocab',
+			entryId: 1,
+			written: '词1',
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00.000Z'
+		}
+	];
 	reviews = [
-		{ id: 'r1', workspaceId: 1, device: 'd', ts: '2026-01-01T09:00:00.000Z', type: 'review', payload: { cardId: 'c-vocab-1', mode: 'vocab', grade: 3 } }
+		{
+			id: 'r1',
+			workspaceId: 1,
+			device: 'd',
+			ts: '2026-01-01T09:00:00.000Z',
+			type: 'review',
+			payload: { cardId: 'c-vocab-1', mode: 'vocab', grade: 3 }
+		}
 	];
 	failAfter = null;
 	knownAt = new Map();
@@ -92,7 +111,9 @@ beforeEach(() => {
 		decks: structuredClone(decks),
 		cards: structuredClone(cards),
 		reviews,
-		merged: 0, grammarRuns: [], courseEvents: []
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: []
 	}));
 	vi.mocked(loadRawStudyData).mockImplementation(async () => ({
 		decks: structuredClone(decks),
@@ -118,13 +139,19 @@ afterEach(() => {
 });
 
 async function open(): Promise<void> {
-	render(SystemDeckDetail, { props: { route: { view: 'system-level', packId: 'hsk-words', level: 'HSK 1' } }, context: ctx.context });
+	render(SystemDeckDetail, {
+		props: { route: { view: 'system-level', packId: 'hsk-words', level: 'HSK 1' } },
+		context: ctx.context
+	});
 	await screen.findByRole('heading', { level: 1, name: 'HSK words · HSK 1' });
 }
 
 describe('SystemDeckDetail', () => {
 	it('has one primary Add to my decks; the target deck is a Select', async () => {
-		render(SystemDeckDetail, { props: { route: { view: 'system-level', packId: 'hsk-words', level: 'HSK 1' } }, context: ctx.context });
+		render(SystemDeckDetail, {
+			props: { route: { view: 'system-level', packId: 'hsk-words', level: 'HSK 1' } },
+			context: ctx.context
+		});
 		await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ });
 		expect(primaryActions(document.body)).toHaveLength(1);
 		expect(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }).className).toContain('primary');
@@ -132,10 +159,19 @@ describe('SystemDeckDetail', () => {
 	});
 
 	it('with every item in the decks, Study is the one primary, Add is secondary and a line says all are added', async () => {
-		cards = ITEMS.map((e) => ({ id: `c-vocab-${e.id}`, kind: 'vocab', entryId: e.id, written: e.written, deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' }));
+		cards = ITEMS.map((e) => ({
+			id: `c-vocab-${e.id}`,
+			kind: 'vocab',
+			entryId: e.id,
+			written: e.written,
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00.000Z'
+		}));
 		await open();
 		await screen.findByText('词3');
-		await waitFor(() => expect(screen.getByRole('button', { name: 'Study this level' }).className).toContain('primary'));
+		await waitFor(() =>
+			expect(screen.getByRole('button', { name: 'Study this level' }).className).toContain('primary')
+		);
 		expect(screen.getByRole('button', { name: 'Add to my decks' }).className).not.toContain('primary');
 		expect(primaryActions(document.body)).toHaveLength(1);
 		expect(screen.getByTestId('level-all-added').textContent).toBe('Everything on this level is in your decks.');
@@ -154,7 +190,9 @@ describe('SystemDeckDetail', () => {
 		const row1 = screen.getByText('词1').closest('li') as HTMLElement;
 		expect(row1.textContent).toContain('Learning');
 		expect(screen.getByRole('region', { name: 'In your decks' }).contains(row1)).toBe(true);
-		expect(screen.getByRole('region', { name: 'Not in your decks yet' }).contains(screen.getByText('词2'))).toBe(true);
+		expect(screen.getByRole('region', { name: 'Not in your decks yet' }).contains(screen.getByText('词2'))).toBe(
+			true
+		);
 		expect(screen.getByText('3 words · 1 in your decks · 2 not yet')).toBeTruthy();
 	});
 
@@ -217,7 +255,11 @@ describe('SystemDeckDetail', () => {
 	});
 
 	it('a push the server partly refused offers one retry that re-plans from a fresh pull', async () => {
-		const partly = new PartialPushError('2 rows were not written because the server holds newer data for them. Try again.', 1, 2);
+		const partly = new PartialPushError(
+			'2 rows were not written because the server holds newer data for them. Try again.',
+			1,
+			2
+		);
 		vi.mocked(pushStudy).mockRejectedValueOnce(partly);
 		await open();
 		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
@@ -229,7 +271,11 @@ describe('SystemDeckDetail', () => {
 	});
 
 	it('when the retry is skipped again it stops offering one that cannot help', async () => {
-		const partly = new PartialPushError('2 rows were not written because the server holds newer data for them. Try again.', 1, 2);
+		const partly = new PartialPushError(
+			'2 rows were not written because the server holds newer data for them. Try again.',
+			1,
+			2
+		);
 		vi.mocked(pushStudy).mockRejectedValue(partly);
 		await open();
 		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
@@ -292,7 +338,10 @@ describe('SystemDeckDetail', () => {
 	});
 
 	it('says when the level does not exist', async () => {
-		render(SystemDeckDetail, { props: { route: { view: 'system-level', packId: 'nope', level: 'x' } }, context: ctx.context });
+		render(SystemDeckDetail, {
+			props: { route: { view: 'system-level', packId: 'nope', level: 'x' } },
+			context: ctx.context
+		});
 		expect(await screen.findByText('Deck not found.')).toBeTruthy();
 	});
 });
@@ -303,7 +352,13 @@ describe('SystemDeckDetail Study and the saved setup (review)', () => {
 		let loaded = false;
 		let release!: () => void;
 		const gate = new Promise<void>((r) => (release = r));
-		vi.spyOn(ctx.session.setups, 'of').mockImplementation(() => ({ setup: loaded ? synced : defaultSetup(), raw: null, loaded, known: loaded, saveError: null }));
+		vi.spyOn(ctx.session.setups, 'of').mockImplementation(() => ({
+			setup: loaded ? synced : defaultSetup(),
+			raw: null,
+			loaded,
+			known: loaded,
+			saveError: null
+		}));
 		const refresh = vi.spyOn(ctx.session.setups, 'refresh').mockImplementation(async () => {
 			await gate;
 			loaded = true;
@@ -314,6 +369,9 @@ describe('SystemDeckDetail Study and the saved setup (review)', () => {
 		expect(goto).not.toHaveBeenCalledWith('/study/session');
 		release();
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({ mode: 'levels', newLimit: 7 });
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({
+			mode: 'levels',
+			newLimit: 7
+		});
 	});
 });

@@ -19,7 +19,14 @@ import {
 	type GrammarPointState,
 	type GrammarRound
 } from '#lib/studycore/grammarReview.ts';
-import { GRAMMAR_EVENT, grammarPoint, grammarProgress, parseGrammarRun, type GrammarProgress, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
+import {
+	GRAMMAR_EVENT,
+	grammarPoint,
+	grammarProgress,
+	parseGrammarRun,
+	type GrammarProgress,
+	type GrammarRun
+} from '#lib/studycore/grammarRuns.ts';
 import { listGrammar } from '../api';
 import { hasCloze, type Exercise } from '../exercises';
 import type { Lesson, PackInfo } from '../types';
@@ -51,7 +58,10 @@ export async function loadReview(
 	now: number = Date.now(),
 	opts: { force?: boolean } = {}
 ): Promise<ReviewData> {
-	const [history, packs] = await Promise.all([loadStudyHistory(session.study, workspace.id, opts), listGrammar(workspace.language)]);
+	const [history, packs] = await Promise.all([
+		loadStudyHistory(session.study, workspace.id, opts),
+		listGrammar(workspace.language)
+	]);
 	const ctx = contextForData(session.zone, history, workspace.id, now);
 	const states = grammarPointStates(history.grammarRuns, ctx.clock);
 	const titles = new Map<string, string>();
@@ -75,7 +85,11 @@ export function reviewExercises(lesson: Lesson, reviews: number): Exercise[] {
 	return picks.map(({ example: id, kind }) => {
 		const example = byId.get(id)!;
 		return kind === 'cloze'
-			? { kind, example, choices: shuffleTokens([example.focus, ...example.distractors], `${lesson.id}:${reviews}:${id}`) }
+			? {
+					kind,
+					example,
+					choices: shuffleTokens([example.focus, ...example.distractors], `${lesson.id}:${reviews}:${id}`)
+				}
 			: { kind, example };
 	});
 }
@@ -91,11 +105,23 @@ export interface PointStatus {
 /** pointStatus: null for a point that is not learned. */
 export function pointStatus(state: GrammarPointState | undefined, now: number): PointStatus | null {
 	if (state === undefined) return null;
-	return { due: isPointDue(state, now), dueAt: state.due, lastReviewed: state.lastReviewed, learnedAt: state.learnedAt };
+	return {
+		due: isPointDue(state, now),
+		dueAt: state.due,
+		lastReviewed: state.lastReviewed,
+		learnedAt: state.learnedAt
+	};
 }
 
 /** reviewEvent builds the event of one review run. */
-export function reviewEvent(workspaceId: number, packId: string, lessonId: string, score: number, total: number, now: number = Date.now()): StudyEventBody {
+export function reviewEvent(
+	workspaceId: number,
+	packId: string,
+	lessonId: string,
+	score: number,
+	total: number,
+	now: number = Date.now()
+): StudyEventBody {
 	return {
 		id: newUlid(now),
 		workspaceId,

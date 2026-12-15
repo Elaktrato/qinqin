@@ -22,7 +22,15 @@
 	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
 	import { AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
 	import { adminSectionHref } from './sections';
-	import { availabilityKey, blankDraft, draftOf, providerCreate, providerReauthNeeded, providerUpdate, type ProviderDraft } from './signInAdminView';
+	import {
+		availabilityKey,
+		blankDraft,
+		draftOf,
+		providerCreate,
+		providerReauthNeeded,
+		providerUpdate,
+		type ProviderDraft
+	} from './signInAdminView';
 
 	const app = useApp();
 	const confirm = new AdminConfirm({ here: () => adminSectionHref('signin'), mfa: () => app.auth.user?.mfa });
@@ -86,13 +94,15 @@
 		const run =
 			m.kind === 'add'
 				? async (proof: object) => void (await adminCreateProvider({ ...providerCreate(draft), ...proof }))
-				: async (proof: object) => void (await adminUpdateProvider(m.p.id, { ...providerUpdate(m.p, draft), ...proof }));
+				: async (proof: object) =>
+						void (await adminUpdateProvider(m.p.id, { ...providerUpdate(m.p, draft), ...proof }));
 		const saved = m.kind === 'add' ? t('admin.signin.added') : t('admin.signin.saved');
 		const needsReauth = m.kind === 'add' || providerReauthNeeded(m.p, providerUpdate(m.p, draft));
 		if (needsReauth) {
 			confirm.ask({
 				id: m.kind === 'add' ? 'add' : `edit:${m.p.id}`,
-				title: m.kind === 'add' ? t('admin.signin.addTitle') : t('admin.signin.saveTitle', { provider: m.p.name }),
+				title:
+					m.kind === 'add' ? t('admin.signin.addTitle') : t('admin.signin.saveTitle', { provider: m.p.name }),
 				text: t('admin.signin.reauthText'),
 				confirmLabel: t('common.action.save'),
 				reauth: true,
@@ -151,7 +161,10 @@
 							sub={stateLine(p)}
 							value={p.enabled ? t('admin.signin.enabled') : t('admin.signin.disabled')}
 							tone={p.enabled ? 'good' : 'muted'}
-							onclick={() => open(mode.kind === 'edit' && mode.p.id === p.id ? { kind: 'none' } : { kind: 'edit', p })}
+							onclick={() =>
+								open(
+									mode.kind === 'edit' && mode.p.id === p.id ? { kind: 'none' } : { kind: 'edit', p }
+								)}
 						/>
 					</li>
 				{/each}
@@ -169,7 +182,13 @@
 		<section aria-labelledby="signin-form">
 			<SectionHeading text={editing ? editing.name : t('admin.signin.new')} id="signin-form" />
 			<form class="stack" onsubmit={save}>
-				<Field label={t('admin.signin.field.name')} hint={t('admin.signin.field.nameHint')} maxlength={64} bind:value={draft.name} required />
+				<Field
+					label={t('admin.signin.field.name')}
+					hint={t('admin.signin.field.nameHint')}
+					maxlength={64}
+					bind:value={draft.name}
+					required
+				/>
 				{#if !editing}
 					<Field
 						label={t('admin.signin.field.slug')}
@@ -180,14 +199,29 @@
 						bind:value={draft.slug}
 						required
 					/>
-					<Field label={t('admin.signin.field.issuer')} hint={t('admin.signin.field.issuerHint')} type="url" spellcheck="false" bind:value={draft.issuer} required />
+					<Field
+						label={t('admin.signin.field.issuer')}
+						hint={t('admin.signin.field.issuerHint')}
+						type="url"
+						spellcheck="false"
+						bind:value={draft.issuer}
+						required
+					/>
 				{:else}
 					<Row label={t('admin.signin.field.issuer')} sub={editing.issuer} />
 				{/if}
-				<Field label={t('admin.signin.field.clientId')} spellcheck="false" autocapitalize="off" bind:value={draft.clientId} required />
+				<Field
+					label={t('admin.signin.field.clientId')}
+					spellcheck="false"
+					autocapitalize="off"
+					bind:value={draft.clientId}
+					required
+				/>
 				<Field
 					label={t('admin.signin.field.clientSecret')}
-					hint={editing && editing.secret !== 'none' ? t('admin.signin.field.secretKeep') : t('admin.signin.field.secretHint')}
+					hint={editing && editing.secret !== 'none'
+						? t('admin.signin.field.secretKeep')
+						: t('admin.signin.field.secretHint')}
 					type="password"
 					autocomplete="off"
 					bind:value={draft.clientSecret}
@@ -195,13 +229,30 @@
 				{#if editing && editing.secret !== 'none'}
 					<SwitchRow label={t('admin.signin.field.removeSecret')} bind:checked={draft.removeSecret} />
 				{/if}
-				<Field label={t('admin.signin.field.scopes')} hint={t('admin.signin.field.scopesHint')} spellcheck="false" bind:value={draft.scopes} />
+				<Field
+					label={t('admin.signin.field.scopes')}
+					hint={t('admin.signin.field.scopesHint')}
+					spellcheck="false"
+					bind:value={draft.scopes}
+				/>
 				<SwitchRow label={t('admin.signin.field.enabled')} bind:checked={draft.enabled} />
-				<SwitchRow label={t('admin.signin.field.allowSignup')} sub={t('admin.signin.field.allowSignupHint')} bind:checked={draft.allowSignup} />
-				<SwitchRow label={t('admin.signin.field.trustMfa')} sub={t('admin.signin.field.trustMfaHint')} bind:checked={draft.trustMfa} />
+				<SwitchRow
+					label={t('admin.signin.field.allowSignup')}
+					sub={t('admin.signin.field.allowSignupHint')}
+					bind:checked={draft.allowSignup}
+				/>
+				<SwitchRow
+					label={t('admin.signin.field.trustMfa')}
+					sub={t('admin.signin.field.trustMfaHint')}
+					bind:checked={draft.trustMfa}
+				/>
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
-				<Button type="submit" variant="primary" wide {busy}>{busy ? t('common.state.saving') : t('common.action.save')}</Button>
-				<Button variant="plain" tone="muted" wide disabled={busy} onclick={() => open({ kind: 'none' })}>{t('common.action.cancel')}</Button>
+				<Button type="submit" variant="primary" wide {busy}>
+					{busy ? t('common.state.saving') : t('common.action.save')}
+				</Button>
+				<Button variant="plain" tone="muted" wide disabled={busy} onclick={() => open({ kind: 'none' })}>
+					{t('common.action.cancel')}
+				</Button>
 			</form>
 			{#if editing}
 				<div class="end">
@@ -213,8 +264,10 @@
 							const a = deleteAction(`delete:${editing.id}`);
 							if (a) confirm.ask(a);
 						}}
-						aria-label={t('admin.signin.deleteOf', { provider: editing.name })}>{t('common.action.delete')}</Button
+						aria-label={t('admin.signin.deleteOf', { provider: editing.name })}
 					>
+						{t('common.action.delete')}
+					</Button>
 				</div>
 			{/if}
 		</section>

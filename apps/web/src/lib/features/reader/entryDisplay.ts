@@ -5,7 +5,7 @@ import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#l
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 import { formatReading } from '#lib/languages/format.ts';
-import { MARK_TAGS, unitsOf } from '#lib/entry/entrySenses.ts';
+import { MARK_TAGS, scopeLabelKey, unitsOf } from '#lib/entry/entrySenses.ts';
 import { TAG_ANTONYM, TAG_READING, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
 import { SENSES_VISIBLE } from './showMore';
 
@@ -95,6 +95,15 @@ export interface PopupSense extends Sense {
 	info: RichInfo[];
 	/** The first unit of its dictionary in the list (#503: the popup names the dictionary there when several show). */
 	dictionaryStart: boolean;
+	/** On the first unit of a group or personal dictionary: its label (#381); null otherwise. */
+	scopeKey: ReturnType<typeof scopeLabelKey>;
+	/** On the first unit of a corrected sense: its label (#381); null otherwise. */
+	correctedKey: 'entry.corrections.server' | 'entry.corrections.correctedGroup' | null;
+}
+
+function correctedKeyOf(corrected: Sense['corrected']): PopupSense['correctedKey'] {
+	if (corrected === 'group') return 'entry.corrections.correctedGroup';
+	return corrected === 'server' ? 'entry.corrections.server' : null;
 }
 
 /**
@@ -102,16 +111,21 @@ export interface PopupSense extends Sense {
  * (the person's, #503; a short meaning sits where its dictionary is), slang and vulgar units last.
  */
 export function shownSenses(r: LookupResult): PopupSense[] {
-	return unitsOf(r.senses).map((u, i, all) => ({
-		...u.of,
-		glosses: u.glosses,
-		xrefs: u.firstOfSense ? u.of.xrefs : [],
-		mark: u.mark,
-		folded: u.folded,
-		richGlosses: richGlossesFor(u.of, u.glosses),
-		info: u.firstOfSense ? parseSenseRich(u.of.rich).info : [],
-		dictionaryStart: i === 0 || all[i - 1].of.dictionaryId !== u.of.dictionaryId
-	}));
+	return unitsOf(r.senses).map((u, i, all) => {
+		const dictionaryStart = i === 0 || all[i - 1].of.dictionaryId !== u.of.dictionaryId;
+		return {
+			...u.of,
+			glosses: u.glosses,
+			xrefs: u.firstOfSense ? u.of.xrefs : [],
+			mark: u.mark,
+			folded: u.folded,
+			richGlosses: richGlossesFor(u.of, u.glosses),
+			info: u.firstOfSense ? parseSenseRich(u.of.rich).info : [],
+			dictionaryStart,
+			scopeKey: dictionaryStart ? scopeLabelKey(u.of.scope) : null,
+			correctedKey: u.firstOfSense ? correctedKeyOf(u.of.corrected) : null
+		};
+	});
 }
 
 /**
@@ -123,7 +137,13 @@ export function firstVisible(senses: readonly PopupSense[]): number {
 	const first = senses[0];
 	if (first === undefined) return 0;
 	let n = 0;
-	while (n < senses.length && n < SENSES_VISIBLE && !senses[n].folded && senses[n].dictionaryId === first.dictionaryId) n++;
+	while (
+		n < senses.length &&
+		n < SENSES_VISIBLE &&
+		!senses[n].folded &&
+		senses[n].dictionaryId === first.dictionaryId
+	)
+		n++;
 	return n;
 }
 
@@ -142,7 +162,12 @@ export function senseChips(s: Sense): string[] {
 	return [
 		...s.pos,
 		...s.tags.filter(
-			(t) => t !== 'uk' && t !== TAG_SHORT && !MARK_TAGS.includes(t) && !t.startsWith(TAG_READING) && !t.startsWith(TAG_ANTONYM)
+			(t) =>
+				t !== 'uk' &&
+				t !== TAG_SHORT &&
+				!MARK_TAGS.includes(t) &&
+				!t.startsWith(TAG_READING) &&
+				!t.startsWith(TAG_ANTONYM)
 		)
 	];
 }
@@ -179,7 +204,9 @@ export function parseXref(text: string): Xref {
 
 /** moreLabel words a "show more" button of hidden senses or entries. */
 export function moreLabel(hidden: number, kind: 'sense' | 'entry'): string {
-	return kind === 'sense' ? t('reader.entry.moreSenses', { count: hidden }) : t('reader.entry.moreEntries', { count: hidden });
+	return kind === 'sense'
+		? t('reader.entry.moreSenses', { count: hidden })
+		: t('reader.entry.moreEntries', { count: hidden });
 }
 
 /**
@@ -190,6 +217,8 @@ export function moreLabel(hidden: number, kind: 'sense' | 'entry'): string {
 export function levelChips(r: LookupResult): string[] {
 	return (r.levels ?? []).map((l) => {
 		const word = l.scheme.trim().split(/\s+/)[0] ?? '';
-		return word && l.level.startsWith(word) ? l.level : t('reader.entry.level', { scheme: l.scheme, level: l.level });
+		return word && l.level.startsWith(word)
+			? l.level
+			: t('reader.entry.level', { scheme: l.scheme, level: l.level });
 	});
 }

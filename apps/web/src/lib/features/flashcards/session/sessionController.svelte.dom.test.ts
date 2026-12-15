@@ -48,13 +48,23 @@ function word(id: number, written: string): Entry {
 		badges: [],
 		variants: [],
 		sentences: [],
-		senses: [{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', gloss: 'water' }]
+		senses: [
+			{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', gloss: 'water' }
+		]
 	} as unknown as Entry;
 }
 
-const card = (id: number): StudyCard => build.card({ id: `v${id}`, kind: 'vocab', entryId: id, written: '水', deckIds: ['general'] });
+const card = (id: number): StudyCard =>
+	build.card({ id: `v${id}`, kind: 'vocab', entryId: id, written: '水', deckIds: ['general'] });
 
-const decks: StudySessionConfig = { ...DEFAULT_CONFIG, mode: 'decks', deckIds: ['general'], cardTypes: ['vocab'], newLimit: 20, reviewLimit: 100 };
+const decks: StudySessionConfig = {
+	...DEFAULT_CONFIG,
+	mode: 'decks',
+	deckIds: ['general'],
+	cardTypes: ['vocab'],
+	newLimit: 20,
+	reviewLimit: 100
+};
 
 let ctx: TestContext;
 const roots: (() => void)[] = [];
@@ -66,12 +76,26 @@ function start(config: StudySessionConfig = decks, missingConfig = false) {
 	const destroy = $effect.root(() => {
 		hints = new SessionHints({
 			session: ctx.session,
-			romanisation: { prefs: {}, shows: () => true, showsText: () => true, text: (t: string) => t ?? '', shown: (r: unknown) => r, hidden: () => [] } as never,
+			romanisation: {
+				prefs: {},
+				shows: () => true,
+				showsText: () => true,
+				text: (t: string) => t ?? '',
+				shown: (r: unknown) => r,
+				hidden: () => []
+			} as never,
 			cardHints: () => null,
 			shownEntryId: () => ctl.shownCard?.entry.id,
 			history: () => [...ctl.reviews, ...ctl.sessionReviews]
 		});
-		ctl = new StudySessionController({ session: ctx.session, app: ctx.app, config, missingConfig, shortcuts: ctx.app.shortcuts, hints });
+		ctl = new StudySessionController({
+			session: ctx.session,
+			app: ctx.app,
+			config,
+			missingConfig,
+			shortcuts: ctx.app.shortcuts,
+			hints
+		});
 		summary = new SessionSummary(ctl);
 	});
 	roots.push(destroy);
@@ -100,7 +124,10 @@ beforeEach(() => {
 	vi.spyOn(ctx.session.eligibility, 'ensure').mockResolvedValue(undefined as never);
 	vi.mocked(getEntry).mockImplementation(async (id: number) => word(id, '水'));
 	vi.mocked(loadStudyData).mockResolvedValue(build.history({ cards: [card(11)], reviews: [] }));
-	ctx.session.workspaces.set({ list: [{ id: 1, language: 'ja', name: 'ja' } as never], current: { id: 1, language: 'ja', name: 'ja' } as never });
+	ctx.session.workspaces.set({
+		list: [{ id: 1, language: 'ja', name: 'ja' } as never],
+		current: { id: 1, language: 'ja', name: 'ja' } as never
+	});
 });
 
 afterEach(() => {
@@ -154,7 +181,9 @@ describe('StudySessionController: loading', () => {
 	});
 
 	it('a level of a scheme in another language is a workspace mismatch, not a load error', async () => {
-		vi.mocked(getSchemes).mockResolvedValue([{ id: 3, name: 'HSK', unit: 'word', language: 'zh', levels: [{ id: 1, ord: 1, name: '1' }] } as Scheme]);
+		vi.mocked(getSchemes).mockResolvedValue([
+			{ id: 3, name: 'HSK', unit: 'word', language: 'zh', levels: [{ id: 1, ord: 1, name: '1' }] } as Scheme
+		]);
 		const { ctl } = start({ ...decks, mode: 'levels', schemeId: 3, levelName: '1' });
 		await settle();
 		expect(ctl.workspaceMismatch).not.toBe('');
@@ -178,7 +207,10 @@ describe('StudySessionController: loading', () => {
 		start();
 		await settle();
 		expect(loadStudyData).toHaveBeenCalledTimes(1);
-		ctx.session.workspaces.set({ list: [{ id: 2, language: 'ja', name: 'b' } as never], current: { id: 2, language: 'ja', name: 'b' } as never });
+		ctx.session.workspaces.set({
+			list: [{ id: 2, language: 'ja', name: 'b' } as never],
+			current: { id: 2, language: 'ja', name: 'b' } as never
+		});
 		await settle();
 		expect(loadStudyData).toHaveBeenCalledTimes(2);
 		expect(vi.mocked(loadStudyData).mock.calls[1][1]).toBe(2);
@@ -218,10 +250,12 @@ describe('StudySessionController: answering', () => {
 		expect(ctl.canSuspend).toBe(true);
 	});
 
-	it('offline a word with no saved entry page shows the kept dictionaries\' copy; another failure keeps the error (#455)', async () => {
+	it("offline a word with no saved entry page shows the kept dictionaries' copy; another failure keeps the error (#455)", async () => {
 		ctx.app.offline.reportNetworkFailure();
 		vi.mocked(getEntry).mockRejectedValue(new TypeError('Failed to fetch'));
-		const kept = vi.spyOn(ctx.session.offlineDictionaries, 'entry').mockResolvedValue({ ...word(11, '水'), offline: true } as never);
+		const kept = vi
+			.spyOn(ctx.session.offlineDictionaries, 'entry')
+			.mockResolvedValue({ ...word(11, '水'), offline: true } as never);
 		const { ctl } = start();
 		await settle();
 		expect(kept).toHaveBeenCalledWith(11, ctx.session.user);
@@ -291,7 +325,10 @@ describe('StudySessionController: cleanup', () => {
 		await settle();
 		roots.splice(roots.indexOf(destroy), 1);
 		destroy();
-		ctx.session.workspaces.set({ list: [{ id: 2, language: 'ja', name: 'b' } as never], current: { id: 2, language: 'ja', name: 'b' } as never });
+		ctx.session.workspaces.set({
+			list: [{ id: 2, language: 'ja', name: 'b' } as never],
+			current: { id: 2, language: 'ja', name: 'b' } as never
+		});
 		await settle();
 		expect(loadStudyData).toHaveBeenCalledTimes(1);
 	});
@@ -302,7 +339,9 @@ describe('SessionHints', () => {
 		const { hints } = start();
 		const plan = hints.hintPlanOf(null);
 		expect(plan).toEqual(hints.hintPlanOf(null));
-		expect(hints.starterOf({ item: { kind: 'tone', cardId: 'x', entryId: 1 } as never, entry: word(1, '水') })).toBeNull();
+		expect(
+			hints.starterOf({ item: { kind: 'tone', cardId: 'x', entryId: 1 } as never, entry: word(1, '水') })
+		).toBeNull();
 		expect(hints.cardHints).toBeNull();
 	});
 });

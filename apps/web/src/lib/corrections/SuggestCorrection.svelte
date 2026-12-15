@@ -16,7 +16,11 @@
 	import { buildPatch, CORRECTION_LIMITS, entryLicense, senseChoices, type CorrectionForm } from './corrections';
 	import { kindLabel } from './labels';
 
-	let { entry, initialKind = 'reading', onclose }: { entry: Entry; initialKind?: CorrectionKind; onclose: (sent: boolean) => void } = $props();
+	let {
+		entry,
+		initialKind = 'reading',
+		onclose
+	}: { entry: Entry; initialKind?: CorrectionKind; onclose: (sent: boolean) => void } = $props();
 
 	// The initial kind is read once, when the form opens.
 	// svelte-ignore state_referenced_locally
@@ -59,7 +63,10 @@
 		form.pos = c.pos.join(', ');
 	}
 	$effect(() => {
-		if ((kind === 'meaning' || kind === 'partOfSpeech' || kind === 'measureWord') && !senseOptions.some((o) => o.value === form.sense)) {
+		if (
+			(kind === 'meaning' || kind === 'partOfSpeech' || kind === 'measureWord') &&
+			!senseOptions.some((o) => o.value === form.sense)
+		) {
 			pickSense(senseOptions[0]?.value ?? '');
 		}
 	});
@@ -106,10 +113,19 @@
 		/>
 		{#if kind === 'reading'}
 			{#each form.readings as reading, i (i)}
-				<Field label={t('entry.corrections.form.reading', { type: reading.type })} bind:value={form.readings[i].value} lang={studyLang(entry.language)} />
+				<Field
+					label={t('entry.corrections.form.reading', { type: reading.type })}
+					bind:value={form.readings[i].value}
+					lang={studyLang(entry.language)}
+				/>
 			{/each}
 		{:else if senseKind}
-			<Select label={t('entry.corrections.form.sense')} value={form.sense} options={senseOptions} onchange={(e) => pickSense((e.currentTarget as HTMLSelectElement).value)} />
+			<Select
+				label={t('entry.corrections.form.sense')}
+				value={form.sense}
+				options={senseOptions}
+				onchange={(e) => pickSense((e.currentTarget as HTMLSelectElement).value)}
+			/>
 			{#if kind === 'partOfSpeech'}
 				<Field label={t('entry.corrections.form.pos')} bind:value={form.pos} />
 			{/if}
@@ -120,19 +136,39 @@
 				hint={kind === 'measureWord' ? t('entry.corrections.form.measureHint') : undefined}
 			/>
 		{:else}
-			<Field label={t('entry.corrections.form.exampleText')} bind:value={form.exampleText} lang={studyLang(entry.language)} />
+			<Field
+				label={t('entry.corrections.form.exampleText')}
+				bind:value={form.exampleText}
+				lang={studyLang(entry.language)}
+			/>
 			<Field label={t('entry.corrections.form.exampleTranslation')} bind:value={form.exampleTranslation} />
 		{/if}
 		<Select
 			label={t('entry.corrections.form.scope')}
 			bind:value={scope}
-			options={[{ value: 'server', label: t('entry.corrections.form.everyone') }, ...groups.map((g) => ({ value: String(g.id), label: g.name }))]}
+			options={[
+				{ value: 'server', label: t('entry.corrections.form.everyone') },
+				...groups.map((g) => ({ value: String(g.id), label: g.name }))
+			]}
 		/>
-		<Field label={t('entry.corrections.form.reason')} bind:value={reason} multiline maxlength={CORRECTION_LIMITS.reason} required />
-		<Field label={t('entry.corrections.form.source')} bind:value={source} type="url" maxlength={CORRECTION_LIMITS.source} />
+		<Field
+			label={t('entry.corrections.form.reason')}
+			bind:value={reason}
+			multiline
+			maxlength={CORRECTION_LIMITS.reason}
+			required
+		/>
+		<Field
+			label={t('entry.corrections.form.source')}
+			bind:value={source}
+			type="url"
+			maxlength={CORRECTION_LIMITS.source}
+		/>
 		<p class="muted">
 			{t('entry.corrections.form.license', { license })}
-			{scope === 'server' ? t('entry.corrections.form.reviewed') : t('entry.corrections.form.reviewedGroup', { group: groupName })}
+			{scope === 'server'
+				? t('entry.corrections.form.reviewed')
+				: t('entry.corrections.form.reviewedGroup', { group: groupName })}
 		</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<div class="actions">

@@ -3,10 +3,25 @@ import { describe, expect, it } from 'vitest';
 import { SAMPLE, clickFailure, describeElement, focusFailure, layoutKey, readyToClick, settled } from './settle.mjs';
 
 const view = (h = 800) => ({ w: 412, h, vw: 412, vh: h, top: 0, sx: 0, sy: 0 });
-const sample = ({ y = 300, h = 800, hit = true, at = null } = {}) => ({ box: { x: 24, y, w: 364, h: 48 }, view: view(h), hit, at });
+const sample = ({ y = 300, h = 800, hit = true, at = null } = {}) => ({
+	box: { x: 24, y, w: 364, h: 48 },
+	view: view(h),
+	hit,
+	at
+});
 
 // A stub element: enough of the DOM for describeElement and SAMPLE.
-function el(tag, { id = '', attrs = {}, text = '', labels = [], rect = { left: 24, top: 300, width: 364, height: 48 }, children = [] } = {}) {
+function el(
+	tag,
+	{
+		id = '',
+		attrs = {},
+		text = '',
+		labels = [],
+		rect = { left: 24, top: 300, width: 364, height: 48 },
+		children = []
+	} = {}
+) {
 	const node = {
 		nodeType: 1,
 		tagName: tag.toUpperCase(),
@@ -83,9 +98,15 @@ describe('describeElement', () => {
 		expect(describeElement(null)).toBe('nothing');
 		expect(describeElement(el('body', { text: 'everything' }))).toBe('body');
 		const label = { textContent: 'Password' };
-		expect(describeElement(el('input', { attrs: { name: 'password', type: 'password' }, labels: [label] }))).toBe('input[name=password][type=password] "Password"');
-		expect(describeElement(el('button', { id: 'go', attrs: { type: 'submit' }, text: '  Sign\n in ' }))).toBe('button#go[type=submit] "Sign in"');
-		expect(describeElement(el('p', { attrs: { role: 'alert' }, text: 'x'.repeat(60) }))).toBe(`p[role=alert] "${'x'.repeat(40)}…"`);
+		expect(describeElement(el('input', { attrs: { name: 'password', type: 'password' }, labels: [label] }))).toBe(
+			'input[name=password][type=password] "Password"'
+		);
+		expect(describeElement(el('button', { id: 'go', attrs: { type: 'submit' }, text: '  Sign\n in ' }))).toBe(
+			'button#go[type=submit] "Sign in"'
+		);
+		expect(describeElement(el('p', { attrs: { role: 'alert' }, text: 'x'.repeat(60) }))).toBe(
+			`p[role=alert] "${'x'.repeat(40)}…"`
+		);
 	});
 
 	it('runs from its source alone (it is sent to the page)', () => {
@@ -133,7 +154,11 @@ describe('SAMPLE', () => {
 
 describe('failure messages', () => {
 	it('say what had focus and that the field moved under the click', () => {
-		const msg = focusFailure('the Password field', { clicked: sample({ y: 180, h: 520 }), now: sample({ y: 300, h: 800 }), active: 'body', hasFocus: true }, 5000);
+		const msg = focusFailure(
+			'the Password field',
+			{ clicked: sample({ y: 180, h: 520 }), now: sample({ y: 300, h: 800 }), active: 'body', hasFocus: true },
+			5000
+		);
 		expect(msg).toMatch(/^timeout \(5000 ms\) waiting for the Password field to be focused/);
 		expect(msg).toContain('focus is on body');
 		expect(msg).toContain('it moved since the click: box 24,180 364x48 → 24,300 364x48');
@@ -142,12 +167,24 @@ describe('failure messages', () => {
 	});
 
 	it('say when the field is covered, gone, or the page has no focus', () => {
-		expect(focusFailure('f', { clicked: sample(), now: sample({ hit: false, at: 'div.sheet' }), active: 'button "Sign in"' }, 5000)).toContain('div.sheet is over its centre');
-		expect(focusFailure('f', { clicked: sample(), now: null, active: 'body', hasFocus: false }, 5000)).toMatch(/focus is on body \(the page itself has no focus\); the field is gone/);
+		expect(
+			focusFailure(
+				'f',
+				{ clicked: sample(), now: sample({ hit: false, at: 'div.sheet' }), active: 'button "Sign in"' },
+				5000
+			)
+		).toContain('div.sheet is over its centre');
+		expect(focusFailure('f', { clicked: sample(), now: null, active: 'body', hasFocus: false }, 5000)).toMatch(
+			/focus is on body \(the page itself has no focus\); the field is gone/
+		);
 	});
 
 	it('keep the timeout wording the step recovery reads', () => {
-		expect(clickFailure('the button', null, 15000, 'socket closed')).toBe('timeout (15000 ms) waiting for an element to click: the button: socket closed');
-		expect(clickFailure('the button', sample({ hit: false, at: 'div.backdrop' }), 15000)).toMatch(/^timeout \(15000 ms\) waiting for the button to be clickable: div.backdrop is over its centre/);
+		expect(clickFailure('the button', null, 15000, 'socket closed')).toBe(
+			'timeout (15000 ms) waiting for an element to click: the button: socket closed'
+		);
+		expect(clickFailure('the button', sample({ hit: false, at: 'div.backdrop' }), 15000)).toMatch(
+			/^timeout \(15000 ms\) waiting for the button to be clickable: div.backdrop is over its centre/
+		);
 	});
 });

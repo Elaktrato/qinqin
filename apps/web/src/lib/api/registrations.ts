@@ -26,7 +26,10 @@ export async function listRegistrations(): Promise<RegistrationList> {
 }
 
 /** `notified`: a decision mail was queued (mail is set up and the sign-up gave an address). */
-export function approveRegistration(id: number, body: { groupIds: number[]; message: string }): Promise<{ user: User; notified: boolean }> {
+export function approveRegistration(
+	id: number,
+	body: { groupIds: number[]; message: string }
+): Promise<{ user: User; notified: boolean }> {
 	return api(`/api/admin/registrations/${id}/approve`, { method: 'POST', body });
 }
 

@@ -12,7 +12,6 @@ import type { AddItem, AddPlan } from './addToDeck';
 import { ownedStarterDeckId } from './systemDecks';
 import type { StarterCache } from '../../../context/caches';
 
-
 export const STARTER_SIZES = [500, 1000, 2000] as const;
 export type StarterSize = (typeof STARTER_SIZES)[number];
 
@@ -110,9 +109,7 @@ export function loadStarterEntries(cache: StarterCache, packNumId: number, size:
 	const key = `${packNumId}/${size}`;
 	let pending = cache.cache.get(key);
 	if (pending === undefined) {
-		pending = getStarterEntries(packNumId, size).then((body) =>
-			Array.isArray(body?.entries) ? body.entries : []
-		);
+		pending = getStarterEntries(packNumId, size).then((body) => (Array.isArray(body?.entries) ? body.entries : []));
 		cache.cache.set(key, pending);
 		const mine = pending;
 		mine.catch(() => {

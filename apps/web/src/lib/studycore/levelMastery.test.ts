@@ -24,7 +24,15 @@ const levels = [
 
 describe('levelMastery', () => {
 	it('counts a character of a strong card as learned', () => {
-		const result = levelMastery(levels, rows, [card('a', '日')], build.strongReviews('a'), NOW, DEFAULT_W, IDENTITY_CLOCK);
+		const result = levelMastery(
+			levels,
+			rows,
+			[card('a', '日')],
+			build.strongReviews('a'),
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect(result.get('N5')).toEqual({ learned: 1, total: 3 });
 	});
 
@@ -35,14 +43,23 @@ describe('levelMastery', () => {
 			[card('a', '日日')],
 			build.strongReviews('a'),
 			NOW,
-			DEFAULT_W
-		, IDENTITY_CLOCK);
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect(result.get('N5')).toEqual({ learned: 1, total: 3 });
 		expect(result.get('N3')).toEqual({ learned: 0, total: 0 });
 	});
 
 	it('counts a variant-only studied character like the Stats map does', () => {
-		const result = levelMastery(levels, rows, [card('a', '爱')], build.strongReviews('a'), NOW, DEFAULT_W, IDENTITY_CLOCK);
+		const result = levelMastery(
+			levels,
+			rows,
+			[card('a', '爱')],
+			build.strongReviews('a'),
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect(result.get('N4')).toEqual({ learned: 1, total: 2 });
 	});
 

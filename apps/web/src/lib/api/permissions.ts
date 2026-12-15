@@ -4,7 +4,19 @@
 import { api } from './client';
 
 /** A shipped permission key (keys.json, in display order: lib/groups/permissionKeys.ts). */
-export type PermissionKey = 'uploadTexts' | 'aiOwnKey' | 'changeLanguage' | 'changeTheme' | 'importDictionaries' | 'social' | 'directContact' | 'shareJournal' | 'shareTexts' | 'shareNotes' | 'publishDecks' | 'shareActivity';
+export type PermissionKey =
+	| 'uploadTexts'
+	| 'aiOwnKey'
+	| 'changeLanguage'
+	| 'changeTheme'
+	| 'importDictionaries'
+	| 'social'
+	| 'directContact'
+	| 'shareJournal'
+	| 'shareTexts'
+	| 'shareNotes'
+	| 'publishDecks'
+	| 'shareActivity';
 export type PermissionValue = 'inherit' | 'allow' | 'deny';
 export type PermissionReason = 'default' | 'group' | 'denied' | 'serverAdmin';
 
@@ -33,7 +45,9 @@ export interface GroupPermissions {
 }
 
 export async function myPermissions(): Promise<Partial<Record<PermissionKey, PermissionDecision>>> {
-	const out = await api<{ permissions: Partial<Record<PermissionKey, PermissionDecision>> }>('/api/account/permissions');
+	const out = await api<{ permissions: Partial<Record<PermissionKey, PermissionDecision>> }>(
+		'/api/account/permissions'
+	);
 	return out?.permissions && typeof out.permissions === 'object' ? out.permissions : {};
 }
 
@@ -52,7 +66,10 @@ export function adminGroupPermissions(groupId: number): Promise<GroupPermissions
 /** The server administrator sets values and may lift a group admin's narrowing (false only). */
 export function setAdminGroupPermissions(
 	groupId: number,
-	change: { values?: Partial<Record<PermissionKey, PermissionValue>>; narrowed?: Partial<Record<PermissionKey, false>> }
+	change: {
+		values?: Partial<Record<PermissionKey, PermissionValue>>;
+		narrowed?: Partial<Record<PermissionKey, false>>;
+	}
 ): Promise<GroupPermissions> {
 	return api(`/api/admin/groups/${groupId}/permissions`, { method: 'PUT', body: change });
 }
@@ -62,6 +79,9 @@ export function groupPermissions(groupId: number): Promise<GroupPermissions> {
 }
 
 /** A group admin narrows (or lifts their narrowing); they never widen. */
-export function narrowGroupPermissions(groupId: number, narrowed: Partial<Record<PermissionKey, boolean>>): Promise<GroupPermissions> {
+export function narrowGroupPermissions(
+	groupId: number,
+	narrowed: Partial<Record<PermissionKey, boolean>>
+): Promise<GroupPermissions> {
 	return api(`/api/groups/${groupId}/permissions`, { method: 'PUT', body: { narrowed } });
 }

@@ -39,7 +39,7 @@ func (s *dictAPI) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 	for i, c := range chars {
 		found, err := store.CompoundCandidates(r.Context(), e.Language, c, written, e.ID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		ids := make([]int64, len(found))
@@ -48,7 +48,7 @@ func (s *dictAPI) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 		}
 		ords, err := levels.LowestOrd(r.Context(), s.db, ids)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		for j := range found {
@@ -67,12 +67,12 @@ func (s *dictAPI) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 	}
 	loaded, err := store.GetMany(r.Context(), pickedIDs)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	bases, err := entryBases(r.Context(), store, loaded)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	byID := map[int64]compoundWord{}

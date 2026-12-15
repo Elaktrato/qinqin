@@ -68,16 +68,23 @@ function sized(text: string, bytes: number): DeviceLine {
 /** deviceLines: the non-empty holdings, in the order dictionaries, cards, strokes, pictures. */
 export function deviceLines(device: DeviceHoldings, cards: number | null): DeviceLine[] {
 	const lines: DeviceLine[] = [];
-	if (device.dictionaries.count > 0) lines.push(sized(t('pwa.device.dictionaries', { count: device.dictionaries.count }), device.dictionaries.bytes));
+	if (device.dictionaries.count > 0)
+		lines.push(
+			sized(t('pwa.device.dictionaries', { count: device.dictionaries.count }), device.dictionaries.bytes)
+		);
 	if (cards !== null && cards > 0) lines.push({ text: t('pwa.device.cards', { count: cards }), size: null });
-	if (device.strokes.count > 0) lines.push(sized(t('pwa.device.strokes', { count: device.strokes.count }), device.strokes.bytes));
-	if (device.pictures.count > 0) lines.push(sized(t('pwa.device.pictures', { count: device.pictures.count }), device.pictures.bytes));
+	if (device.strokes.count > 0)
+		lines.push(sized(t('pwa.device.strokes', { count: device.strokes.count }), device.strokes.bytes));
+	if (device.pictures.count > 0)
+		lines.push(sized(t('pwa.device.pictures', { count: device.pictures.count }), device.pictures.bytes));
 	return lines;
 }
 
 function waitingLine(queued: QueuedCounts | undefined): string {
 	const counts = queued ?? NO_QUEUED;
-	return totalQueued(counts) === 0 ? t('pwa.app.nothingWaiting') : t('pwa.app.waiting', { items: queuedItemsText(counts) });
+	return totalQueued(counts) === 0
+		? t('pwa.app.nothingWaiting')
+		: t('pwa.app.waiting', { items: queuedItemsText(counts) });
 }
 
 function clock(iso: string): string {
@@ -112,7 +119,10 @@ export function appSectionView(i: AppViewInput): AppView {
 			i.prepared === null
 				? t('pwa.app.offlineNotPrepared')
 				: t('pwa.app.offlineReady', { count: i.prepared.cards, time: clock(i.prepared.at) }),
-		storageLine: i.usage === null ? null : t('pwa.app.storageUsed', { used: formatBytes(i.usage.usage), quota: formatBytes(i.usage.quota) }),
+		storageLine:
+			i.usage === null
+				? null
+				: t('pwa.app.storageUsed', { used: formatBytes(i.usage.usage), quota: formatBytes(i.usage.quota) }),
 		showClear: true,
 		httpOffline: null,
 		deviceLines: lines,

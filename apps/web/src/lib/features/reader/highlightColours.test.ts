@@ -30,7 +30,9 @@ describe.each([
 		expect(found.length).toBeGreaterThan(0);
 		for (const body of found) {
 			expect(body).not.toMatch(/--accent|--good|--grade-|--warn\b/);
-			expect(body).toMatch(colour === 'yellow' ? /--highlight-(yellow|wash)/ : new RegExp(`--highlight-${colour}`));
+			expect(body).toMatch(
+				colour === 'yellow' ? /--highlight-(yellow|wash)/ : new RegExp(`--highlight-${colour}`)
+			);
 		}
 	});
 });

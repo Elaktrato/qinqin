@@ -43,12 +43,13 @@ describe('reader prefs', () => {
 
 	it('ignores malformed or invalid stored values field by field', () => {
 		expect(loadPrefs(memoryStorage({ 'qinqin.reader.prefs': '{nope' }))).toEqual(DEFAULT_PREFS);
-		expect(
-			loadPrefs(memoryStorage({ 'qinqin.reader.prefs': '{"furigana":"no","variant":"simplified"}' }))
-		).toEqual({ furigana: true, variant: 'simplified' });
-		expect(
-			loadPrefs(memoryStorage({ 'qinqin.reader.prefs': '{"furigana":false,"variant":"klingon"}' }))
-		).toEqual({ furigana: false, variant: 'original' });
+		expect(loadPrefs(memoryStorage({ 'qinqin.reader.prefs': '{"furigana":"no","variant":"simplified"}' }))).toEqual(
+			{ furigana: true, variant: 'simplified' }
+		);
+		expect(loadPrefs(memoryStorage({ 'qinqin.reader.prefs': '{"furigana":false,"variant":"klingon"}' }))).toEqual({
+			furigana: false,
+			variant: 'original'
+		});
 		expect(loadPrefs(memoryStorage({ 'qinqin.reader.prefs': 'null' }))).toEqual(DEFAULT_PREFS);
 	});
 

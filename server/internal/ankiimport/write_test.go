@@ -186,7 +186,7 @@ func TestWriteJoinsExistingCardsAndKeepsTheirHistory(t *testing.T) {
 
 func TestWriteIntoOneDeckAndOnlyForItsUser(t *testing.T) {
 	db := writeDB(t)
-	p, o := samplePlan(t, 1, 12)
+	_, o := samplePlan(t, 1, 12)
 	o.Deck = GeneralDeckID
 	p, err := Build(context.Background(), mustRead(t, legacyPackage(t, sampleCollection(), 0)), o, &fakeLexicon{words: map[string]int64{"学习": 101, "水": 102}})
 	if err != nil {

@@ -46,9 +46,15 @@ export class ReaderAloud {
 	readonly bookLanguage = $derived.by(() => (this.#r.book ? languageLabel(this.#r.book.language) : ''));
 	readonly live = $derived.by(() => liveText(this.player, this.bookLanguage));
 	// The voice of the book's script: traditional characters read best with a Taiwanese voice.
-	readonly speechLang = $derived.by(() => (this.#r.book?.language === 'zh' && this.#r.variant === 'traditional' ? 'zh-TW' : (this.#r.book?.language ?? '')));
+	readonly speechLang = $derived.by(() =>
+		this.#r.book?.language === 'zh' && this.#r.variant === 'traditional' ? 'zh-TW' : (this.#r.book?.language ?? '')
+	);
 	readonly canReadAloud = $derived.by(
-		() => this.#r.book !== null && this.#r.content !== null && this.#r.content.n === this.#r.chapter && this.#r.paragraphs.length > 0
+		() =>
+			this.#r.book !== null &&
+			this.#r.content !== null &&
+			this.#r.content.n === this.#r.chapter &&
+			this.#r.paragraphs.length > 0
 	);
 
 	// Speed and shadowing: the workspace's setting (another device's change arrives with the next pull), a change
@@ -56,7 +62,9 @@ export class ReaderAloud {
 	local = $state<ReadAloudSettings>({ rate: DEFAULT_RATE, shadowing: false });
 	pending = $state<Partial<ReadAloudSettings>>({});
 	readonly prefs = $derived.by<ReadAloudSettings>(() => ({
-		...(this.#r.studyWorkspaceId === null ? this.local : readAloudSettings(this.#r.settingsOf(this.#r.studyWorkspaceId))),
+		...(this.#r.studyWorkspaceId === null
+			? this.local
+			: readAloudSettings(this.#r.settingsOf(this.#r.studyWorkspaceId))),
 		...this.pending
 	}));
 	#wasOpen = false;
@@ -73,7 +81,9 @@ export class ReaderAloud {
 				const behindAi = session.naturalVoice.usable(this.speechLang)
 					? withFallback(naturalVoiceSource(session.naturalVoice, session.player), device)
 					: device;
-				return session.aiVoice.on ? withFallback(aiVoiceSource(session.aiVoice, session.player), behindAi) : behindAi;
+				return session.aiVoice.on
+					? withFallback(aiVoiceSource(session.aiVoice, session.player), behindAi)
+					: behindAi;
 			},
 			keepAwake,
 			onSentence: (u) => {
@@ -117,7 +127,15 @@ export class ReaderAloud {
 					} else if (loaded && loaded.n === n) {
 						this.#chapter = n;
 						this.#turnTo = null;
-						void tick().then(() => aloud.continueWith(planRange(r.paragraphs.map((p) => paragraphString(p)), { p: 0, offset: 0 }, null)));
+						void tick().then(() =>
+							aloud.continueWith(
+								planRange(
+									r.paragraphs.map((p) => paragraphString(p)),
+									{ p: 0, offset: 0 },
+									null
+								)
+							)
+						);
 					}
 					return;
 				}
@@ -139,11 +157,12 @@ export class ReaderAloud {
 			return () => document.removeEventListener('visibilitychange', onVisibility);
 		});
 		// As onDestroy (Svelte compiles it to this effect).
-		$effect(() => () =>
-			untrack(() => {
-				aloud.close();
-				this.draw(null, false);
-			})
+		$effect(
+			() => () =>
+				untrack(() => {
+					aloud.close();
+					this.draw(null, false);
+				})
 		);
 		// Focus: a problem replacing the controls takes focus into the bar; the bar closing gives it back to Read aloud.
 		$effect(() => {
@@ -154,7 +173,10 @@ export class ReaderAloud {
 				if (state === 'problem') {
 					void tick().then(() => {
 						const bar = this.bar;
-						if (bar && (lost || bar.contains(document.activeElement) || document.activeElement === document.body))
+						if (
+							bar &&
+							(lost || bar.contains(document.activeElement) || document.activeElement === document.body)
+						)
 							bar.querySelector<HTMLElement>('button')?.focus();
 					});
 				} else if (state === 'idle' && this.#wasOpen) {
@@ -173,7 +195,8 @@ export class ReaderAloud {
 				if (highlightKeyBusy(target, document, inPopup(e.target))) return;
 				let act: (() => void) | null = null;
 				const shortcuts = r.shortcuts;
-				if (shortcuts.matches('reader.aloud', e, false)) act = () => (aloud.open ? aloud.toggle() : this.start(this.selectionNow()));
+				if (shortcuts.matches('reader.aloud', e, false))
+					act = () => (aloud.open ? aloud.toggle() : this.start(this.selectionNow()));
 				else if (!aloud.open) return;
 				else if (shortcuts.matches('reader.aloud.stop', e, false)) act = () => aloud.stop();
 				else if (shortcuts.matches('reader.aloud.previous', e, false)) act = () => aloud.previous();
@@ -202,7 +225,8 @@ export class ReaderAloud {
 			r.display.notice = apiErrorMessage(err, 'display');
 		} finally {
 			const rest = { ...this.pending };
-			for (const k of Object.keys(change) as (keyof ReadAloudSettings)[]) if (rest[k] === change[k]) delete rest[k];
+			for (const k of Object.keys(change) as (keyof ReadAloudSettings)[])
+				if (rest[k] === change[k]) delete rest[k];
 			this.pending = rest;
 		}
 	};
@@ -258,14 +282,19 @@ export class ReaderAloud {
 		this.#turnTo = null;
 		// A word or recording playing now would talk over the voice.
 		r.session.player.stop();
-		void this.player.start(planRange(texts, from, range?.to ?? null), { lang: this.speechLang, openEnded: range === null });
+		void this.player.start(planRange(texts, from, range?.to ?? null), {
+			lang: this.speechLang,
+			openEnded: range === null
+		});
 		void tick().then(() => this.pause?.focus());
 	};
 
 	readSelectionAloud = (): void => {
 		const r = this.#r;
 		const span = r.marks.actionTarget();
-		const range = this.selectionNow() ?? (span ? { from: { p: span.p, offset: span.start }, to: { p: span.p, offset: span.end } } : null);
+		const range =
+			this.selectionNow() ??
+			(span ? { from: { p: span.p, offset: span.start }, to: { p: span.p, offset: span.end } } : null);
 		r.lookup.close();
 		window.getSelection()?.removeAllRanges();
 		this.start(range);

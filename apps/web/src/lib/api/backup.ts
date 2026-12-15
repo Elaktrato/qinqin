@@ -13,7 +13,9 @@ export function requestExport(): Promise<TicketReply> {
 }
 
 /** Starts the download: the ticket URL needs no bearer token. */
-export async function downloadMyData(assign: (url: string) => void | Promise<void> = (u) => location.assign(u)): Promise<void> {
+export async function downloadMyData(
+	assign: (url: string) => void | Promise<void> = (u) => location.assign(u)
+): Promise<void> {
 	const t = await requestExport();
 	await assign(t.url);
 }
@@ -28,8 +30,10 @@ export function restoreStatus(token: string): Promise<StageView> {
 
 export interface ApplyBody {
 	confirm: string;
-	password: string;
+	password?: string;
 	code?: string;
+	/** Stands for the password and the code (#424). */
+	passkeyConfirmation?: string;
 	unresolved?: 'drop';
 }
 

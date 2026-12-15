@@ -8,10 +8,14 @@
 	import type { Book } from '#lib/api/types.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { apiErrorMessage } from './errors';
+	import { bookPhotoStore, deviceIndexedDB } from './bookPhotos';
+	import { bookPdfStore } from './pdf/bookPdfs';
+	import { secondSubtitleStore } from './video/secondSubtitle';
+	import { lineClipStore } from './video/lineClips';
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
-	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref } from './route';
+	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref, videoHref } from './route';
 	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
@@ -48,7 +52,9 @@
 	let shareOpen = $state(false);
 	// The Journal tile shows while the journal is a visible member of Study (the frame's own rule).
 	const journalOn = $derived(
-		membersOf(STUDY_ID, frameSections(session.features, workspace?.language ?? null)).some((s) => s.id === 'journal')
+		membersOf(STUDY_ID, frameSections(session.features, workspace?.language ?? null)).some(
+			(s) => s.id === 'journal'
+		)
 	);
 	const canShare = $derived(session.permissions.can('shareTexts'));
 	// When this library is empty: the user's books in other workspaces
@@ -126,6 +132,13 @@
 		status = '';
 		try {
 			await deleteBook(book.id);
+			// A photo (#467), a PDF (#469), a second subtitle or line clips (#554) kept on this device for the book go with it.
+			if (session.user !== null) {
+				void bookPhotoStore({ indexedDB: deviceIndexedDB(), user: session.user }).delete(book.id);
+				void bookPdfStore({ indexedDB: deviceIndexedDB(), user: session.user }).delete(book.id);
+				void secondSubtitleStore({ indexedDB: deviceIndexedDB(), user: session.user }).delete(book.id);
+				void lineClipStore({ indexedDB: deviceIndexedDB(), user: session.user }).deleteBook(book.id);
+			}
 			const left = books.filter((b) => b.id !== book.id);
 			if (workspaceId === book.workspaceId) show(book.workspaceId, left);
 			else books = left;
@@ -138,8 +151,9 @@
 		}
 	}
 
-	/** "Chapter 2 of 3 · Lu Xun": the chapter a book row opens, of all, and the author. */
+	/** "Chapter 2 of 3 · Lu Xun": the chapter a book row opens, of all, and the author; a video text names its video. */
 	function bookSub(book: Book): string {
+		if (book.video) return t('reader.library.videoSub', { name: book.video.name });
 		const chapter = savedChapter(book.position, book.chapterCount) + 1;
 		return t('reader.library.bookSub', {
 			chapter,
@@ -193,14 +207,25 @@
 			<ul class="books">
 				{#each books as book (book.id)}
 					<li>
-						<Row label={book.title} lang={book.language} sub={bookSub(book)} href={bookHref(book.id, savedChapter(book.position, book.chapterCount))}>
+						<Row
+							label={book.title}
+							lang={book.language}
+							sub={bookSub(book)}
+							href={book.video
+								? videoHref(book.id)
+								: bookHref(book.id, savedChapter(book.position, book.chapterCount))}
+						>
 							{#snippet lead()}<Face name={book.title} shape="book" lang={book.language} />{/snippet}
 						</Row>
 						<Menu icon="more" label={t('reader.library.moreNamed', { title: book.title })}>
 							{#if canShare && !isLinkedCopy(book)}
-								<MenuItem icon="share" onselect={() => share(book)}>{t('reader.share.button')}</MenuItem>
+								<MenuItem icon="share" onselect={() => share(book)}>
+									{t('reader.share.button')}
+								</MenuItem>
 							{/if}
-							<MenuItem icon="delete" tone="bad" onselect={() => askDelete(book)}>{t('reader.editor.delete')}</MenuItem>
+							<MenuItem icon="delete" tone="bad" onselect={() => askDelete(book)}>
+								{t('reader.editor.delete')}
+							</MenuItem>
 						</Menu>
 					</li>
 				{/each}
@@ -222,7 +247,9 @@
 							{t('reader.library.booksIn', { count })}
 							<WorkspaceLabel workspace={other} list={session.workspaces.list} withLanguage />
 						</span>
-						<Button onclick={() => session.workspaces.select(other.id)}>{t('reader.library.switch')}</Button>
+						<Button onclick={() => session.workspaces.select(other.id)}>
+							{t('reader.library.switch')}
+						</Button>
 					</li>
 				{/each}
 			</ul>
@@ -249,7 +276,12 @@
 
 {#if sharingId !== null}
 	{@const id = sharingId}
-	<Sheet bind:open={shareOpen} title={t('reader.share.title')} label={t('reader.share.title')} onclose={() => (sharingId = null)}>
+	<Sheet
+		bind:open={shareOpen}
+		title={t('reader.share.title')}
+		label={t('reader.share.title')}
+		onclose={() => (sharingId = null)}
+	>
 		<BookSharePanel bookId={id} />
 	</Sheet>
 {/if}

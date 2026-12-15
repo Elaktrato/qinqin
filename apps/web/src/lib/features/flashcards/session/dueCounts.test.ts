@@ -34,7 +34,15 @@ describe('dueCounts equals the old widget computation without deck settings', ()
 	];
 	for (const limits of scenarios) {
 		it(`limits ${JSON.stringify(limits)}`, () => {
-			const base = { ctx: UTC_CONTEXT, cards, reviews, deckIds: ['general'], now: NOW, kinds: ['vocab'] as StudyCardKind[], w: DEFAULT_W };
+			const base = {
+				ctx: UTC_CONTEXT,
+				cards,
+				reviews,
+				deckIds: ['general'],
+				now: NOW,
+				kinds: ['vocab'] as StudyCardKind[],
+				w: DEFAULT_W
+			};
 			const old = {
 				due: buildQueue({ ...base, newLimit: 0, reviewLimit: limits.reviewLimit }).length,
 				fresh: buildQueue({ ...base, newLimit: limits.newLimit, reviewLimit: 0 }).length
@@ -44,7 +52,15 @@ describe('dueCounts equals the old widget computation without deck settings', ()
 	}
 
 	it('is unlimited by default', () => {
-		const out = dueCounts({ ctx: UTC_CONTEXT, cards, reviews, deckIds: ['general'], now: NOW, kinds: ['vocab'], w: DEFAULT_W });
+		const out = dueCounts({
+			ctx: UTC_CONTEXT,
+			cards,
+			reviews,
+			deckIds: ['general'],
+			now: NOW,
+			kinds: ['vocab'],
+			w: DEFAULT_W
+		});
 		expect(out).toEqual({ due: 2, fresh: 2 });
 	});
 });
@@ -59,7 +75,15 @@ describe('dueCounts with reverse and cloze', () => {
 		card('c-vocab-2', 'vocab', 2),
 		card('c-reverse-2', 'reverse', 2)
 	];
-	const base = { ctx: UTC_CONTEXT, cards, reviews: [] as ReviewEvent[], deckIds: ['general'], now: NOW, kinds: ['vocab', 'reverse'] as StudyCardKind[], w: DEFAULT_W };
+	const base = {
+		ctx: UTC_CONTEXT,
+		cards,
+		reviews: [] as ReviewEvent[],
+		deckIds: ['general'],
+		now: NOW,
+		kinds: ['vocab', 'reverse'] as StudyCardKind[],
+		w: DEFAULT_W
+	};
 
 	it('counts a real reverse card only where its deck enables it', () => {
 		expect(dueCounts({ ...base, deckSettings: settings }).fresh).toBe(4);
@@ -109,7 +133,10 @@ describe('daily limits in counts', () => {
 	});
 
 	it('leftToday is zero on a vacation day', () => {
-		expect(leftToday({ ...input, ctx: { ...UTC_CONTEXT, vacationToday: true } })).toMatchObject({ reviews: 0, new: 0 });
+		expect(leftToday({ ...input, ctx: { ...UTC_CONTEXT, vacationToday: true } })).toMatchObject({
+			reviews: 0,
+			new: 0
+		});
 	});
 });
 
@@ -117,7 +144,15 @@ describe('leftToday counts the companions the session plans (#288)', () => {
 	// Two words already studied (not due), a word salad selected: their companions are the new cards.
 	const cards = [1, 2, 3].map((n) => card(`c-vocab-${n}`, 'vocab', n, { written: '学校' }));
 	const reviews = cards.map((c) => review(c.id, '2026-02-28T00:00:00Z', 4));
-	const base = { cards, reviews, deckIds: ['general'], kinds: ['vocab', 'sentence'] as StudyCardKind[], now: NOW, w: DEFAULT_W, ctx: UTC_CONTEXT };
+	const base = {
+		cards,
+		reviews,
+		deckIds: ['general'],
+		kinds: ['vocab', 'sentence'] as StudyCardKind[],
+		now: NOW,
+		w: DEFAULT_W,
+		ctx: UTC_CONTEXT
+	};
 
 	it('real cards only without the companions option, as before', () => {
 		expect(leftToday(base)).toMatchObject({ reviews: 0, new: 0 });
@@ -126,7 +161,10 @@ describe('leftToday counts the companions the session plans (#288)', () => {
 	it('the companions the eligibility index allows are new cards left today, under the daily new limit', () => {
 		const companions = { language: 'ja', skip: new Set(['sentence:2']) };
 		expect(leftToday({ ...base, companions })).toMatchObject({ reviews: 0, new: 2 });
-		const ctx = { ...UTC_CONTEXT, limits: { workspace: { new: 1, reviews: null }, decks: {}, existingDecks: null } };
+		const ctx = {
+			...UTC_CONTEXT,
+			limits: { workspace: { new: 1, reviews: null }, decks: {}, existingDecks: null }
+		};
 		expect(leftToday({ ...base, ctx, companions })).toMatchObject({ new: 1 });
 		// Offline no companion is planned (planCompanions).
 		expect(leftToday({ ...base, companions: { ...companions, offline: true } })).toMatchObject({ new: 0 });

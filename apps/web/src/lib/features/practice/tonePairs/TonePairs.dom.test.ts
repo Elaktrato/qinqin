@@ -38,7 +38,12 @@ const base = (id: number, written: string, pinyin: string): EntryBase => ({
 	radicalId: null
 });
 // Level 1 of the word list: 你好 (3-3), 学习 (2-2), 中国 (1-2), 不是 (4-4).
-const LEVEL = [base(1, '你好', 'nǐ hǎo'), base(2, '学习', 'xué xí'), base(3, '中国', 'zhōng guó'), base(4, '不是', 'bù shì')];
+const LEVEL = [
+	base(1, '你好', 'nǐ hǎo'),
+	base(2, '学习', 'xué xí'),
+	base(3, '中国', 'zhōng guó'),
+	base(4, '不是', 'bù shì')
+];
 
 function answer(n: number, item: string, grade: number, minutesAgo: number): StudyEvent {
 	return {
@@ -52,7 +57,15 @@ function answer(n: number, item: string, grade: number, minutesAgo: number): Stu
 }
 
 function history(events: StudyEvent[] = []) {
-	return { decks: [], cards: [], reviews: [], merged: 0, grammarRuns: [], courseEvents: [], drillAnswers: drillAnswersOf(1, events) };
+	return {
+		decks: [],
+		cards: [],
+		reviews: [],
+		merged: 0,
+		grammarRuns: [],
+		courseEvents: [],
+		drillAnswers: drillAnswersOf(1, events)
+	};
 }
 
 function workspace(settings: Record<string, unknown> = {}): void {
@@ -75,7 +88,14 @@ beforeEach(() => {
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());
 	vi.mocked(loadEntryBases).mockResolvedValue(new Map());
 	vi.mocked(getSchemes).mockResolvedValue([
-		{ id: 9, name: 'HSK words', unit: 'word', language: 'zh', packId: 'hsk-words', levels: [{ id: 91, ord: 1, name: 'HSK 1' }] }
+		{
+			id: 9,
+			name: 'HSK words',
+			unit: 'word',
+			language: 'zh',
+			packId: 'hsk-words',
+			levels: [{ id: 91, ord: 1, name: 'HSK 1' }]
+		}
 	]);
 	vi.mocked(getSchemeEntries).mockResolvedValue(LEVEL);
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
@@ -107,14 +127,21 @@ describe('the tone-pair grid on the Practice list', () => {
 
 	it("shows each pair's accuracy and band, and offers its weakest round", async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history([answer(1, '3-3', 1, 60), answer(2, '3-3', 3, 50), answer(3, '3-3', 1, 40), answer(4, '2-2', 3, 30)])
+			history([
+				answer(1, '3-3', 1, 60),
+				answer(2, '3-3', 3, 50),
+				answer(3, '3-3', 1, 40),
+				answer(4, '2-2', 3, 30)
+			])
 		);
 		show('');
 		const grid = await screen.findByRole('region', { name: 'Your tone pairs' });
 		expect(within(grid).getByLabelText('3-3: 33% right in the last 3 answers, weak')).toBeTruthy();
 		expect(within(grid).getByLabelText('2-2: 100% right in the last answer, strong')).toBeTruthy();
 		expect(grid.querySelector('[data-pair="3-3"]')!.classList.contains('band-weak')).toBe(true);
-		expect(within(grid).getByRole('link', { name: 'Practise my weakest pairs' }).getAttribute('href')).toBe('/practice/tone-pairs/weakest');
+		expect(within(grid).getByRole('link', { name: 'Practise my weakest pairs' }).getAttribute('href')).toBe(
+			'/practice/tone-pairs/weakest'
+		);
 	});
 
 	it('is not offered in a Japanese workspace', async () => {
@@ -137,7 +164,11 @@ describe('a tone-pair round', () => {
 		await fireEvent.input(field(), { target: { value: '1 2' } });
 		await fireEvent.keyDown(field(), { key: 'Enter' });
 		await waitFor(() => expect(recorded).toHaveLength(1));
-		expect(recorded[0]).toMatchObject({ workspaceId: 1, type: 'drill.tone-pairs', payload: { item: '1-2', mode: 'mark', grade: 3 } });
+		expect(recorded[0]).toMatchObject({
+			workspaceId: 1,
+			type: 'drill.tone-pairs',
+			payload: { item: '1-2', mode: 'mark', grade: 3 }
+		});
 		expect(screen.getByRole('status', { name: '' }).textContent).toContain('Right: 1-2.');
 		expect(field().readOnly).toBe(true);
 		expect(document.activeElement).toBe(field());

@@ -10,7 +10,11 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('suggest a reading; an administrator rejects it with a note; the learner sees it', async ({ page, admin, learner }) => {
+test('suggest a reading; an administrator rejects it with a note; the learner sees it', async ({
+	page,
+	admin,
+	learner
+}) => {
 	const tag = randomBytes(3).toString('hex');
 	const entry = await learner.entryId('zh', '好');
 

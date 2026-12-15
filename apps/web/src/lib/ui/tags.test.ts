@@ -29,13 +29,23 @@ describe('orderTags', () => {
 	});
 
 	it('takes a smaller maximum', () => {
-		const out = orderTags(toTags([['level', 'HSK 1'], ['own', 'A'], ['own', 'B']]), 2);
+		const out = orderTags(
+			toTags([
+				['level', 'HSK 1'],
+				['own', 'A'],
+				['own', 'B']
+			]),
+			2
+		);
 		expect(out.shown.map((t) => t.label)).toEqual(['HSK 1']);
 		expect(out.more).toBe(2);
 	});
 
 	it('does not change its input', () => {
-		const input = toTags([['own', 'A'], ['level', 'HSK 1']]);
+		const input = toTags([
+			['own', 'A'],
+			['level', 'HSK 1']
+		]);
 		orderTags(input);
 		expect(input.map((t) => t.label)).toEqual(['A', 'HSK 1']);
 	});
@@ -43,7 +53,12 @@ describe('orderTags', () => {
 
 describe('duplicate tags (#486)', () => {
 	it('the deck named after the level shows once: the level tag stays, the deck goes', () => {
-		const out = orderTags(toTags([['own', 'HSK 3.0 (characters) · HSK 1'], ['level', 'HSK 3.0 (characters) HSK 1']]));
+		const out = orderTags(
+			toTags([
+				['own', 'HSK 3.0 (characters) · HSK 1'],
+				['level', 'HSK 3.0 (characters) HSK 1']
+			])
+		);
 		expect(out.shown.map((t) => [t.kind, t.label])).toEqual([['level', 'HSK 3.0 (characters) HSK 1']]);
 		expect(out.more).toBe(0);
 	});
@@ -60,13 +75,25 @@ describe('duplicate tags (#486)', () => {
 	});
 
 	it('a duplicate takes no place: the "+n" counts only different tags', () => {
-		const out = orderTags(toTags([['level', 'HSK 1'], ['own', 'HSK · 1'], ['own', 'Travel'], ['own', 'Food']]));
+		const out = orderTags(
+			toTags([
+				['level', 'HSK 1'],
+				['own', 'HSK · 1'],
+				['own', 'Travel'],
+				['own', 'Food']
+			])
+		);
 		expect(out.shown.map((t) => t.label)).toEqual(['HSK 1', 'Travel', 'Food']);
 		expect(out.more).toBe(0);
 	});
 
 	it('a label of punctuation only is kept as it is', () => {
-		const out = orderTags(toTags([['own', '·'], ['own', '–']]));
+		const out = orderTags(
+			toTags([
+				['own', '·'],
+				['own', '–']
+			])
+		);
 		expect(out.shown.map((t) => t.label)).toEqual(['·', '–']);
 	});
 });

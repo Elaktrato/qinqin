@@ -13,7 +13,9 @@
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 	const settings = $derived(readStarterSettings(workspace?.settings));
-	const supported = $derived(workspace !== null && workspace !== undefined && starterProfile(workspace.language) !== null);
+	const supported = $derived(
+		workspace !== null && workspace !== undefined && starterProfile(workspace.language) !== null
+	);
 	let error = $state('');
 
 	const SCOPE_OPTIONS = [

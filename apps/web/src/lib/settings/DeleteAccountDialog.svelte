@@ -10,6 +10,8 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { previewLines } from '#lib/admin/deleteView.ts';
+	import OwnCodeField from '#lib/account/OwnCodeField.svelte';
+	import { ownCodeKind } from '#lib/account/ownCode.ts';
 	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
 	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
@@ -86,13 +88,17 @@
 				<p role="status">{t('settings.account.delete.counting')}</p>
 			{/if}
 			<p>
-				<Msg key="settings.account.delete.cannotUndo"
-					>{#snippet download(text: string)}<Button
+				<Msg key="settings.account.delete.cannotUndo">
+					{#snippet download(text: string)}<Button
 							variant="plain"
-							onclick={() => void downloadMyData().catch(() => (error = t('settings.account.delete.downloadFailed')))}
-							>{text}</Button
-						>{/snippet}</Msg
-				>
+							onclick={() =>
+								void downloadMyData().catch(
+									() => (error = t('settings.account.delete.downloadFailed'))
+								)}
+						>
+							{text}
+						</Button>{/snippet}
+				</Msg>
 			</p>
 		</div>
 		<Field
@@ -108,16 +114,25 @@
 			autocomplete="off"
 		/>
 		{#if app.auth.user?.mfa?.totp || (app.auth.user?.mfa?.passkeys ?? 0) > 0}
-			<Field label={t('settings.account.email.code')} name="code" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" bind:value={code} />
+			<Field
+				label={t('settings.account.email.code')}
+				name="code"
+				autocomplete="one-time-code"
+				spellcheck="false"
+				autocapitalize="off"
+				bind:value={code}
+			/>
+		{:else if ownCodeKind(app.auth.user) === 'email'}
+			<OwnCodeField kind="email" disabled={busy} bind:value={code} />
 		{/if}
 		<PasskeyConfirm disabled={busy || typed !== username} onconfirmed={(c) => submit(null, c)} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</form>
 	{#snippet actions()}
 		<Button variant="plain" tone="muted" onclick={finish} disabled={busy}>{t('common.action.cancel')}</Button>
-		<Button type="submit" form="{uid}-form" variant="plain" tone="danger" disabled={!ready} {busy}
-			>{busy ? t('settings.account.delete.deleting') : t('settings.account.delete.submit')}</Button
-		>
+		<Button type="submit" form="{uid}-form" variant="plain" tone="danger" disabled={!ready} {busy}>
+			{busy ? t('settings.account.delete.deleting') : t('settings.account.delete.submit')}
+		</Button>
 	{/snippet}
 </Dialog>
 

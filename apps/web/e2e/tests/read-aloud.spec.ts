@@ -21,12 +21,21 @@ interface Said {
  */
 async function fakeVoice(page: Page, withVoice: boolean): Promise<void> {
 	await page.addInitScript((voice) => {
-		type U = { text: string; rate: number; voice: unknown; lang: string; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null };
+		type U = {
+			text: string;
+			rate: number;
+			voice: unknown;
+			lang: string;
+			onend: (() => void) | null;
+			onerror: ((e: { error: string }) => void) | null;
+		};
 		const w = window as unknown as { __said: { text: string; rate: number }[]; __endSpeech: () => void };
 		const said: { text: string; rate: number }[] = [];
 		w.__said = said;
 		let current: U | null = null;
-		const voices = voice ? [{ lang: 'ja-JP', name: 'Stand-in', voiceURI: 'stand-in', default: true, localService: true }] : [];
+		const voices = voice
+			? [{ lang: 'ja-JP', name: 'Stand-in', voiceURI: 'stand-in', default: true, localService: true }]
+			: [];
 		class Utterance {
 			text: string;
 			rate = 1;
@@ -78,9 +87,14 @@ const highlighted = (page: Page) =>
 		return h ? [...h].map((r) => (r as Range).toString()).join('') : null;
 	});
 
-test('reads from the paragraph in view with the sentence highlighted; pause, resume, next, speed and keys', async ({ page, learner }) => {
+test('reads from the paragraph in view with the sentence highlighted; pause, resume, next, speed and keys', async ({
+	page,
+	learner
+}) => {
 	await fakeVoice(page, true);
-	const bookId = await addBookChapters(learner, 'ja', '水の本', [['私は水を飲みます。学校に行きます。', '本を読みます。']]);
+	const bookId = await addBookChapters(learner, 'ja', '水の本', [
+		['私は水を飲みます。学校に行きます。', '本を読みます。']
+	]);
 	await page.goto(`/reader/book/${bookId}/0`);
 	await expect(page.getByText('本を読みます。')).toBeVisible();
 
@@ -110,7 +124,8 @@ test('reads from the paragraph in view with the sentence highlighted; pause, res
 	await expect.poll(() => lastRate(page)).toBe(1.25);
 	await expect
 		.poll(async () => {
-			const list = await learner.api.get<{ id: number; settings: { readAloud?: { rate?: number } } }[]>('/api/workspaces');
+			const list =
+				await learner.api.get<{ id: number; settings: { readAloud?: { rate?: number } } }[]>('/api/workspaces');
 			return list.find((w) => w.id === learner.workspaces.ja)?.settings.readAloud?.rate;
 		})
 		.toBe(1.25);

@@ -48,7 +48,9 @@
 		try {
 			if (accept) await acceptGroup(group.id);
 			else await leaveGroup(group.id);
-			notice = accept ? t('groups.request.accepted', { name: group.name }) : t('groups.request.declined', { name: group.name });
+			notice = accept
+				? t('groups.request.accepted', { name: group.name })
+				: t('groups.request.declined', { name: group.name });
 			await load();
 		} catch (err) {
 			error = errorText(err, t('groups.error.action'));
@@ -75,15 +77,35 @@
 	{#if invitations.length > 0}
 		<Section title={t('groups.requests.title')}>
 			{#each invitations as g (g.id)}
-				<Row label={g.name} sub={[t('groups.invite.youre'), g.admins.length > 0 ? t('groups.admins', { names: adminNames(g.admins) }) : '', t('groups.memberCount', { count: g.memberCount })].filter(Boolean).join(' · ')}
-					href={`/groups/${g.id}`} />
+				<Row
+					label={g.name}
+					sub={[
+						t('groups.invite.youre'),
+						g.admins.length > 0 ? t('groups.admins', { names: adminNames(g.admins) }) : '',
+						t('groups.memberCount', { count: g.memberCount })
+					]
+						.filter(Boolean)
+						.join(' · ')}
+					href={`/groups/${g.id}`}
+				/>
 				<div class="answer">
-					<Button variant="plain" tone="muted" disabled={busy} aria-label={t('groups.request.declineNamed', { name: g.name })} onclick={() => answer(g, false)}
-						>{t('groups.invite.noThanks')}</Button
+					<Button
+						variant="plain"
+						tone="muted"
+						disabled={busy}
+						aria-label={t('groups.request.declineNamed', { name: g.name })}
+						onclick={() => answer(g, false)}
 					>
-					<Button variant="filled" disabled={busy} aria-label={t('groups.request.acceptNamed', { name: g.name })} onclick={() => answer(g, true)}
-						>{t('groups.request.accept')}</Button
+						{t('groups.invite.noThanks')}
+					</Button>
+					<Button
+						variant="filled"
+						disabled={busy}
+						aria-label={t('groups.request.acceptNamed', { name: g.name })}
+						onclick={() => answer(g, true)}
 					>
+						{t('groups.request.accept')}
+					</Button>
 				</div>
 			{/each}
 		</Section>
@@ -91,14 +113,32 @@
 
 	<Section title={t('groups.mine.title')}>
 		{#each mine as g (g.id)}
-			<Row label={g.name} sub={[t('groups.memberCount', { count: g.memberCount }), g.role === 'groupAdmin' ? roleLabel(g.role) : '', g.locked ? t('groups.locked') : ''].filter(Boolean).join(' · ')}
-				href={`/groups/${g.id}`}>
+			<Row
+				label={g.name}
+				sub={[
+					t('groups.memberCount', { count: g.memberCount }),
+					g.role === 'groupAdmin' ? roleLabel(g.role) : '',
+					g.locked ? t('groups.locked') : ''
+				]
+					.filter(Boolean)
+					.join(' · ')}
+				href={`/groups/${g.id}`}
+			>
 				{#snippet trail()}
-					{#if g.admins.length > 0}<FaceStack people={g.admins.map((a) => ({ name: a.name }))} label={t('groups.admins', { names: adminNames(g.admins) })} max={3} />{/if}
+					{#if g.admins.length > 0}<FaceStack
+							people={g.admins.map((a) => ({ name: a.name }))}
+							label={t('groups.admins', { names: adminNames(g.admins) })}
+							max={3}
+						/>{/if}
 				{/snippet}
 			</Row>
 		{:else}
-			{#if loaded}<StateNote kind="empty" layout="inline" title={t('groups.mine.none')} text={t('groups.join.how')} />{/if}
+			{#if loaded}<StateNote
+					kind="empty"
+					layout="inline"
+					title={t('groups.mine.none')}
+					text={t('groups.join.how')}
+				/>{/if}
 		{/each}
 		<Row label={t('groups.join.title')} onclick={() => (joining = true)}>
 			{#snippet lead()}<Icon name="add" />{/snippet}
@@ -111,10 +151,14 @@
 	</Section>
 </div>
 
-<GroupJoin bind:open={joining} bind:code onjoined={(name) => {
-	notice = t('groups.join.done', { name });
-	void load();
-}} />
+<GroupJoin
+	bind:open={joining}
+	bind:code
+	onjoined={(name) => {
+		notice = t('groups.join.done', { name });
+		void load();
+	}}
+/>
 {#if admin}
 	<GroupNew bind:open={starting} oncreated={() => void goto(adminSectionHref('groups'))} />
 {/if}

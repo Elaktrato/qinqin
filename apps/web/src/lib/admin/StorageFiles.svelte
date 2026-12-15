@@ -22,7 +22,12 @@
 	async function load(more: boolean): Promise<void> {
 		busy = true;
 		try {
-			const page = await getStorageFiles({ category, sort, offset: more ? (files?.length ?? 0) : 0, limit: PAGE });
+			const page = await getStorageFiles({
+				category,
+				sort,
+				offset: more ? (files?.length ?? 0) : 0,
+				limit: PAGE
+			});
 			files = more && files ? [...files, ...page.files] : page.files;
 			total = page.total;
 			error = '';
@@ -43,44 +48,47 @@
 </script>
 
 <section aria-labelledby="storage-files-head">
-<SectionHeading text={t('admin.storage.browser.title')} id="storage-files-head" />
-<p class="hint">{t('admin.storage.browser.intro')}</p>
-<div class="filters">
-	<Select
-		label={t('admin.storage.browser.category')}
-		bind:value={category}
-		options={[{ value: '', label: t('admin.storage.browser.all') }, ...USER_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABELS[c] }))]}
-	/>
-	<Select
-		label={t('admin.storage.browser.sort')}
-		bind:value={sort}
-		options={[
-			{ value: 'size', label: t('admin.storage.browser.bySize') },
-			{ value: 'date', label: t('admin.storage.browser.byDate') }
-		]}
-	/>
-</div>
-{#if error}<p class="error" role="alert">{error}</p>{/if}
-{#if files}
-	{#if files.length === 0}
-		<p class="hint">{t('admin.storage.browser.none')}</p>
-	{:else}
-		<ul class="plain" data-testid="storage-files">
-			{#each files as f, i (i)}
-				<li>
-					<Row
-						label={f.username || t('admin.storage.browser.goneUser')}
-						sub={`${CATEGORY_LABELS[f.category]} · ${t('admin.storage.files', { count: f.files })} · ${formatDateTime(f.modifiedAt)}`}
-						value={formatSize(f.bytes)}
-					/>
-				</li>
-			{/each}
-		</ul>
-		{#if files.length < total}
-			<Button variant="plain" disabled={busy} onclick={() => load(true)}>{t('admin.storage.more')}</Button>
+	<SectionHeading text={t('admin.storage.browser.title')} id="storage-files-head" />
+	<p class="hint">{t('admin.storage.browser.intro')}</p>
+	<div class="filters">
+		<Select
+			label={t('admin.storage.browser.category')}
+			bind:value={category}
+			options={[
+				{ value: '', label: t('admin.storage.browser.all') },
+				...USER_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABELS[c] }))
+			]}
+		/>
+		<Select
+			label={t('admin.storage.browser.sort')}
+			bind:value={sort}
+			options={[
+				{ value: 'size', label: t('admin.storage.browser.bySize') },
+				{ value: 'date', label: t('admin.storage.browser.byDate') }
+			]}
+		/>
+	</div>
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	{#if files}
+		{#if files.length === 0}
+			<p class="hint">{t('admin.storage.browser.none')}</p>
+		{:else}
+			<ul class="plain" data-testid="storage-files">
+				{#each files as f, i (i)}
+					<li>
+						<Row
+							label={f.username || t('admin.storage.browser.goneUser')}
+							sub={`${CATEGORY_LABELS[f.category]} · ${t('admin.storage.files', { count: f.files })} · ${formatDateTime(f.modifiedAt)}`}
+							value={formatSize(f.bytes)}
+						/>
+					</li>
+				{/each}
+			</ul>
+			{#if files.length < total}
+				<Button variant="plain" disabled={busy} onclick={() => load(true)}>{t('admin.storage.more')}</Button>
+			{/if}
 		{/if}
 	{/if}
-{/if}
 </section>
 
 <style>

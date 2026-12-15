@@ -14,7 +14,7 @@ Fixtures:
 ## The topic list (`topics.json`)
 
 One list for every language, in display order: `{id, scope}`. An id is `[a-z][a-z0-9]{1,23}` (it is also a message-key
-segment). The name a learner sees is the message `topics.name.<id>` (`apps/web/src/lib/i18n/messages/en.json`);
+segment). The name a learner sees is the message `topics.name.<id>` (`apps/web/src/lib/i18n/messages/en/topics.json`);
 `scope` is English guidance for the people and agents who label words and is never shown. An id is **stable**: it is
 never renamed or reused; a topic that goes is retired, and a client that meets an id it does not know (from a newer
 list) ignores it. 49 topics today, including topics for words no theme owns: `function` (grammar words), `qualities`,

@@ -62,7 +62,10 @@ export function fnv1a32(text: string): string {
 
 /** slugId: lower case, every character outside [a-z0-9-] becomes '-'. */
 export function slugId(text: string): string {
-	return text.normalize('NFC').toLowerCase().replace(/[^a-z0-9-]/gu, '-');
+	return text
+		.normalize('NFC')
+		.toLowerCase()
+		.replace(/[^a-z0-9-]/gu, '-');
 }
 
 /** The id of the owned copy of a level deck: `d-lvl-<slug(packId)>-<fnv1a32(packId NUL level)>`. */

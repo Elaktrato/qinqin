@@ -46,7 +46,12 @@ function rowVersion(value: unknown): number | null {
 }
 
 function isThreshold(value: unknown): value is number {
-	return typeof value === 'number' && Number.isInteger(value) && value >= LEECH_THRESHOLD_MIN && value <= LEECH_THRESHOLD_MAX;
+	return (
+		typeof value === 'number' &&
+		Number.isInteger(value) &&
+		value >= LEECH_THRESHOLD_MIN &&
+		value <= LEECH_THRESHOLD_MAX
+	);
 }
 
 /**
@@ -57,7 +62,9 @@ export function parseLeechPolicy(value: unknown): LeechPolicy {
 	if (rowVersion(value) === null) return { ...DEFAULT_LEECH_POLICY };
 	const row = value as Record<string, unknown>;
 	const threshold = isThreshold(row.threshold) ? row.threshold : DEFAULT_LEECH_POLICY.threshold;
-	const action = (LEECH_ACTIONS as readonly unknown[]).includes(row.action) ? (row.action as LeechAction) : DEFAULT_LEECH_POLICY.action;
+	const action = (LEECH_ACTIONS as readonly unknown[]).includes(row.action)
+		? (row.action as LeechAction)
+		: DEFAULT_LEECH_POLICY.action;
 	return { threshold, action };
 }
 
@@ -140,7 +147,11 @@ export interface LeechTarget {
 }
 
 /** pendingLeeches: the cards the rule acts on now, given each card's lapses (absent: none). */
-export function pendingLeeches(policy: LeechPolicy, cards: readonly StudyCard[], lapses: ReadonlyMap<string, number>): LeechTarget[] {
+export function pendingLeeches(
+	policy: LeechPolicy,
+	cards: readonly StudyCard[],
+	lapses: ReadonlyMap<string, number>
+): LeechTarget[] {
 	if (policy.action === 'off') return [];
 	const out: LeechTarget[] = [];
 	for (const card of cards) {

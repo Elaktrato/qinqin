@@ -33,12 +33,16 @@ export function readDictationSettings(settings: Record<string, unknown> | null |
 	const out = { ...DICTATION_DEFAULTS };
 	if (typeof root.slow === 'boolean') out.slow = root.slow;
 	const n = root.freeReplays;
-	if (typeof n === 'number' && Number.isFinite(n)) out.freeReplays = Math.min(MAX_FREE_REPLAYS, Math.max(0, Math.floor(n + 0.5)));
+	if (typeof n === 'number' && Number.isFinite(n))
+		out.freeReplays = Math.min(MAX_FREE_REPLAYS, Math.max(0, Math.floor(n + 0.5)));
 	return out;
 }
 
 /** dictationPatch: the merge patch that changes one member (`PUT /api/workspaces/{id}` `{settings: patch}`). */
-export function dictationPatch<K extends keyof DictationSettings>(member: K, value: DictationSettings[K]): Record<string, unknown> {
+export function dictationPatch<K extends keyof DictationSettings>(
+	member: K,
+	value: DictationSettings[K]
+): Record<string, unknown> {
 	return { [DICTATION_SETTINGS_KEY]: { [member]: value } };
 }
 
@@ -108,7 +112,11 @@ export interface DictationEntry {
 /** The written forms a dictation accepts, in order (written, forms, variants), each once. */
 export function writtenForms(entry: DictationEntry): string[] {
 	const out: string[] = [];
-	for (const text of [entry.written, ...(entry.forms ?? []).map((f) => f.text), ...(entry.variants ?? []).map((v) => v.written)]) {
+	for (const text of [
+		entry.written,
+		...(entry.forms ?? []).map((f) => f.text),
+		...(entry.variants ?? []).map((v) => v.written)
+	]) {
 		if (text.trim() !== '' && !out.includes(text)) out.push(text);
 	}
 	return out;
@@ -171,7 +179,12 @@ const okCount = (marks: readonly MarkedChar[]): number => marks.filter((m) => m.
  * checkDictation: the verdict of a typed answer (right: a written form; reading: the sound without the characters;
  * wrong; empty), its grade, and the character marks against the closest written form.
  */
-export function checkDictation(args: { language: string; entry: DictationEntry; typed: string; pinned?: string }): DictationCheck {
+export function checkDictation(args: {
+	language: string;
+	entry: DictationEntry;
+	typed: string;
+	pinned?: string;
+}): DictationCheck {
 	const typed = normaliseDictation(args.typed);
 	const forms = writtenForms(args.entry);
 	const keyed = forms.map((form) => ({ form, key: normaliseDictation(form) }));
@@ -205,7 +218,10 @@ export function freeReplaysLeft(plays: number, freeReplays: number): number {
 }
 
 /** dictationResult: the check's grade with the replay hints applied by the hint rule (hints.json). */
-export function dictationResult(grade: ReviewGrade | null, hints: number): { suggested: ReviewGrade | null; meta: ReviewMeta } {
+export function dictationResult(
+	grade: ReviewGrade | null,
+	hints: number
+): { suggested: ReviewGrade | null; meta: ReviewMeta } {
 	const meta: ReviewMeta = {};
 	if (grade === 1) meta.mistakes = 1;
 	if (hints > 0) meta.hints = hints;

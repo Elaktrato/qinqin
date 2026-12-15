@@ -2,7 +2,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { revealIn, rowEdges, watchEdges } from './scrollRow';
 
-function row(opts: { scrollWidth: number; clientWidth: number; scrollLeft?: number; dir?: 'ltr' | 'rtl' }): HTMLElement {
+function row(opts: {
+	scrollWidth: number;
+	clientWidth: number;
+	scrollLeft?: number;
+	dir?: 'ltr' | 'rtl';
+}): HTMLElement {
 	const el = document.createElement('div');
 	el.dir = opts.dir ?? 'ltr';
 	el.style.direction = opts.dir ?? 'ltr';
@@ -14,7 +19,18 @@ function row(opts: { scrollWidth: number; clientWidth: number; scrollLeft?: numb
 	return el;
 }
 
-const rect = (left: number, width: number) => ({ left, right: left + width, width, top: 0, bottom: 44, height: 44, x: left, y: 0, toJSON: () => ({}) }) as DOMRect;
+const rect = (left: number, width: number) =>
+	({
+		left,
+		right: left + width,
+		width,
+		top: 0,
+		bottom: 44,
+		height: 44,
+		x: left,
+		y: 0,
+		toJSON: () => ({})
+	}) as DOMRect;
 
 afterEach(() => {
 	document.body.replaceChildren();
@@ -27,14 +43,29 @@ describe('rowEdges', () => {
 	});
 
 	it('at the start more lies to the right; in the middle on both sides; at the end to the left', () => {
-		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 0 }))).toEqual({ left: false, right: true });
-		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 200 }))).toEqual({ left: true, right: true });
-		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 600 }))).toEqual({ left: true, right: false });
+		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 0 }))).toEqual({
+			left: false,
+			right: true
+		});
+		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 200 }))).toEqual({
+			left: true,
+			right: true
+		});
+		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 600 }))).toEqual({
+			left: true,
+			right: false
+		});
 	});
 
 	it('right to left: the start is at the right (scrollLeft runs from 0 down to minus the overflow)', () => {
-		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 0, dir: 'rtl' }))).toEqual({ left: true, right: false });
-		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: -600, dir: 'rtl' }))).toEqual({ left: false, right: true });
+		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: 0, dir: 'rtl' }))).toEqual({
+			left: true,
+			right: false
+		});
+		expect(rowEdges(row({ scrollWidth: 900, clientWidth: 300, scrollLeft: -600, dir: 'rtl' }))).toEqual({
+			left: false,
+			right: true
+		});
 	});
 });
 

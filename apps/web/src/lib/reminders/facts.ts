@@ -104,7 +104,10 @@ export function factsOf(view: GoalView): Pick<ReminderFacts, 'goal' | 'streak'> 
 	const known = status === 'open' || status === 'met' || status === 'vacation';
 	return {
 		goal: known ? { set: true, status } : { set: false, status: 'none' },
-		streak: view.streak === null ? { current: 0, todayMet: false } : { current: view.streak.current, todayMet: view.streak.todayMet }
+		streak:
+			view.streak === null
+				? { current: 0, todayMet: false }
+				: { current: view.streak.current, todayMet: view.streak.todayMet }
 	};
 }
 
@@ -123,13 +126,26 @@ export async function computeFacts(session: Session, workspaceId: number, now: D
 	const deckIds = [GENERAL_DECK_ID, ...data.decks.map((d) => d.id)];
 	const language = session.workspaces.list.find((w) => w.id === workspaceId)?.language ?? '';
 	const kinds = sessionKinds(session.setups.of(workspaceId).setup, deckIds, deckSettings, language);
-	const { due } = deckNumbers({ deckId: null, cards: data.cards, decks: data.decks, reviews: data.reviews, index, kinds, deckSettings, now, w: weights, ctx, addDays });
+	const { due } = deckNumbers({
+		deckId: null,
+		cards: data.cards,
+		decks: data.decks,
+		reviews: data.reviews,
+		index,
+		kinds,
+		deckSettings,
+		now,
+		w: weights,
+		ctx,
+		addDays
+	});
 	const existing = new Set(deckIds);
 	const dues: string[] = [];
 	for (const card of data.cards) {
 		const schedule = index.get(card.id);
 		// A suspended card never comes due (#302).
-		if (schedule && !isSuspended(card) && kinds.includes(card.kind) && card.deckIds.some((id) => existing.has(id))) dues.push(schedule.due);
+		if (schedule && !isSuspended(card) && kinds.includes(card.kind) && card.deckIds.some((id) => existing.has(id)))
+			dues.push(schedule.due);
 	}
 	const today = ctx.day.today(now.getTime());
 	const goal = await loadGoalStatus(session, workspaceId, { now: now.getTime() });
@@ -144,7 +160,11 @@ export async function computeFacts(session: Session, workspaceId: number, now: D
 }
 
 /** publishFacts computes the workspace's facts and PUTs them. Errors reject (the publisher catches them). */
-export async function publishFacts(session: Session, workspaceId: number, deps: Partial<FactsDeps> = {}): Promise<void> {
+export async function publishFacts(
+	session: Session,
+	workspaceId: number,
+	deps: Partial<FactsDeps> = {}
+): Promise<void> {
 	const now = new Date((deps.now ?? Date.now)());
 	const facts = await computeFacts(session, workspaceId, now);
 	await (deps.api ?? defaultApi)('/api/reminders/facts', { method: 'PUT', body: facts });

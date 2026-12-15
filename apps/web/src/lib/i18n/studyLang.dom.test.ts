@@ -35,7 +35,14 @@ afterEach(() => {
 
 describe('the card browser list (the lang="zh" bug)', () => {
 	it('a Japanese workspace tags its words ja, and the interface text has no lang of its own', async () => {
-		const card: StudyCard = { id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: '食べる', deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' };
+		const card: StudyCard = {
+			id: 'c-vocab-1',
+			kind: 'vocab',
+			entryId: 1,
+			written: '食べる',
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00.000Z'
+		};
 		const row = makeRow({ card, base: null, schedule: null, lastMs: null, lapses: 0, reviews: 0, buried: false });
 		render(BrowseList, {
 			props: {
@@ -78,14 +85,20 @@ describe('ToneCard', () => {
 	it('follows a traditional-script workspace (zh-Hant), not a fixed zh', () => {
 		ctx.session.workspaces.set({ list: [workspace('zh-Hant')], current: workspace('zh-Hant') });
 		// A card renders inside the study face (#101).
-		render(CardHarness, { props: { card: ToneCard, cardProps: { item, entry, done: false, onDone: () => {} } }, context: ctx.context });
+		render(CardHarness, {
+			props: { card: ToneCard, cardProps: { item, entry, done: false, onDone: () => {} } },
+			context: ctx.context
+		});
 		expect(screen.getByText('你好').closest('[lang]')?.getAttribute('lang')).toBe('zh-Hant');
 	});
 
 	it('a simplified workspace reads zh-Hans', () => {
 		ctx.session.workspaces.set({ list: [workspace('zh')], current: workspace('zh') });
 		// A card renders inside the study face (#101).
-		render(CardHarness, { props: { card: ToneCard, cardProps: { item, entry, done: false, onDone: () => {} } }, context: ctx.context });
+		render(CardHarness, {
+			props: { card: ToneCard, cardProps: { item, entry, done: false, onDone: () => {} } },
+			context: ctx.context
+		});
 		expect(screen.getByText('你好').closest('[lang]')?.getAttribute('lang')).toBe('zh-Hans');
 	});
 });

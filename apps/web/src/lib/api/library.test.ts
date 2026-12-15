@@ -265,11 +265,19 @@ describe('library client', () => {
 
 	it('addHighlight surfaces an overlap (409 with existingId) as HighlightOverlapError', async () => {
 		vi.mocked(fetch).mockResolvedValue(
-			jsonResponse({ error: 'highlight_overlap', message: 'The text is already highlighted.', existingId: 12 }, 409)
+			jsonResponse(
+				{ error: 'highlight_overlap', message: 'The text is already highlighted.', existingId: 12 },
+				409
+			)
 		);
-		const err = await addHighlight(3, { chapter: 0, paragraph: 0, start: 0, end: 1, text: 'a', color: 'yellow' }).catch(
-			(e) => e
-		);
+		const err = await addHighlight(3, {
+			chapter: 0,
+			paragraph: 0,
+			start: 0,
+			end: 1,
+			text: 'a',
+			color: 'yellow'
+		}).catch((e) => e);
 		expect(err).toBeInstanceOf(HighlightOverlapError);
 		expect(err).toBeInstanceOf(ApiError);
 		expect(err.status).toBe(409);
@@ -278,10 +286,17 @@ describe('library client', () => {
 	});
 
 	it('addHighlight surfaces the cap (409 highlight_limit) as a plain ApiError with its code', async () => {
-		vi.mocked(fetch).mockResolvedValue(jsonResponse({ error: 'highlight_limit', message: 'This book already has 2000 highlights.' }, 409));
-		const err = await addHighlight(3, { chapter: 0, paragraph: 0, start: 0, end: 1, text: 'a', color: 'yellow' }).catch(
-			(e) => e
+		vi.mocked(fetch).mockResolvedValue(
+			jsonResponse({ error: 'highlight_limit', message: 'This book already has 2000 highlights.' }, 409)
 		);
+		const err = await addHighlight(3, {
+			chapter: 0,
+			paragraph: 0,
+			start: 0,
+			end: 1,
+			text: 'a',
+			color: 'yellow'
+		}).catch((e) => e);
 		expect(err).toBeInstanceOf(ApiError);
 		expect(err).not.toBeInstanceOf(HighlightOverlapError);
 		expect(err.status).toBe(409);

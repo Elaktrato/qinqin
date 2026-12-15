@@ -33,9 +33,7 @@ describe('parseReview', () => {
 
 	it('defaults a missing or unknown mode to vocab', () => {
 		expect(parseReview(event({ cardId: 'c', grade: 3 }))?.payload.mode).toBe('vocab');
-		expect(parseReview(event({ cardId: 'c', mode: 'bogus', grade: 3 }))?.payload.mode).toBe(
-			'vocab'
-		);
+		expect(parseReview(event({ cardId: 'c', mode: 'bogus', grade: 3 }))?.payload.mode).toBe('vocab');
 	});
 
 	it('rejects non-review events, bad grades and bad card ids', () => {
@@ -52,14 +50,7 @@ describe('parseReview', () => {
 	it('keeps valid meta and drops malformed meta', () => {
 		const meta = { tier: 2, mistakes: 1, hints: 0, durationMs: 1500 };
 		expect(parseReview(event({ cardId: 'c', grade: 3, meta }))?.payload.meta).toEqual(meta);
-		for (const bad of [
-			{ tier: 3 },
-			{ mistakes: -1 },
-			{ hints: 1.5 },
-			{ durationMs: 'x' },
-			'x',
-			[1]
-		]) {
+		for (const bad of [{ tier: 3 }, { mistakes: -1 }, { hints: 1.5 }, { durationMs: 'x' }, 'x', [1]]) {
 			const parsed = parseReview(event({ cardId: 'c', grade: 3, meta: bad }));
 			expect(parsed).not.toBeNull();
 			expect('meta' in (parsed?.payload ?? {})).toBe(false);

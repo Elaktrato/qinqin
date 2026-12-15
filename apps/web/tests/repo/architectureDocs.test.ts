@@ -70,7 +70,10 @@ function linkTargets(md: string): { path: string; anchor?: string }[] {
 }
 
 /** Relative link targets that name a file (no bare #anchor). */
-const relativeLinks = (md: string): string[] => linkTargets(md).map((t) => t.path).filter((p) => p !== '');
+const relativeLinks = (md: string): string[] =>
+	linkTargets(md)
+		.map((t) => t.path)
+		.filter((p) => p !== '');
 
 /** Every link of `md` (a file in `from`) with an #anchor into a Markdown file points at a heading there. */
 function expectAnchorsResolve(md: string, self: string): void {
@@ -129,7 +132,8 @@ describe('docs/architecture/README.md', () => {
 
 	it('describes the template and the status values', () => {
 		for (const s of [...SECTIONS, OPTIONAL]) expect(readme, s).toContain(`## ${s}`);
-		for (const s of ['Accepted', 'Accepted, being implemented by #', 'Superseded by']) expect(readme, s).toContain(s);
+		for (const s of ['Accepted', 'Accepted, being implemented by #', 'Superseded by'])
+			expect(readme, s).toContain(s);
 	});
 
 	it('links only files that exist', () => {
@@ -137,7 +141,7 @@ describe('docs/architecture/README.md', () => {
 		expectAnchorsResolve(readme, resolve(dir, 'README.md'));
 	});
 
-	it('says that a merge touching a record\'s area updates the record', () => {
+	it("says that a merge touching a record's area updates the record", () => {
 		expect(readme).toMatch(/Touched by/);
 	});
 });
@@ -148,7 +152,9 @@ describe('the architecture records', () => {
 	});
 
 	it('are numbered 0001, 0002, ... without gaps, with a kebab-case name', () => {
-		files.forEach((f, i) => expect(f).toMatch(new RegExp(`^${String(i + 1).padStart(4, '0')}-[a-z0-9]+(-[a-z0-9]+)*\\.md$`)));
+		files.forEach((f, i) =>
+			expect(f).toMatch(new RegExp(`^${String(i + 1).padStart(4, '0')}-[a-z0-9]+(-[a-z0-9]+)*\\.md$`))
+		);
 	});
 
 	it.each(records)('$file starts with "# NNNN. Title" matching its file name', (r) => {
@@ -184,7 +190,8 @@ describe('the architecture records', () => {
 	});
 
 	it.each(records)('$file links only files that exist', (r) => {
-		for (const t of relativeLinks(r.text)) expect(existsSync(resolve(dirname(resolve(dir, r.file)), t)), t).toBe(true);
+		for (const t of relativeLinks(r.text))
+			expect(existsSync(resolve(dirname(resolve(dir, r.file)), t)), t).toBe(true);
 	});
 
 	it.each(records)('$file links only headings that exist', (r) => {

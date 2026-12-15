@@ -4,8 +4,8 @@ import { composeSyllable, decompose, INITIALS, MEDIALS } from './hangul';
 import { romanSyllable } from './hangul';
 
 describe('the script data', () => {
-	it('has the four systems, each with unique ids and glyphs', () => {
-		expect(allSystems().map((s) => s.id)).toEqual(['hiragana', 'katakana', 'hangul', 'cyrillic']);
+	it('has the five systems, each with unique ids and glyphs', () => {
+		expect(allSystems().map((s) => s.id)).toEqual(['hiragana', 'katakana', 'hangul', 'cyrillic', 'bopomofo']);
 		for (const s of allSystems()) {
 			expect(new Set(s.items.map((i) => i.id)).size).toBe(s.items.length);
 			expect(new Set(s.items.map((i) => i.glyph)).size).toBe(s.items.length);
@@ -50,14 +50,22 @@ describe('the script data', () => {
 	it('has the 33 Russian letters, with the Latin look-alikes marked', () => {
 		const c = systemById('cyrillic')!;
 		expect(c.items).toHaveLength(33);
-		expect(c.items.filter((i) => i.lookalike).map((i) => i.glyph).sort()).toEqual(['В', 'Н', 'Р', 'С', 'У', 'Х']);
+		expect(
+			c.items
+				.filter((i) => i.lookalike)
+				.map((i) => i.glyph)
+				.sort()
+		).toEqual(['В', 'Н', 'Р', 'С', 'У', 'Х']);
 		expect(c.items.find((i) => i.glyph === 'Д')!.lower).toBe('д');
 	});
 
 	it('romanises every Hangul example word syllable by syllable, as written', () => {
 		for (const w of systemById('hangul')!.words) {
 			const parts = [...w.text].map((ch) => romanSyllable(ch));
-			expect(parts.every((p) => p !== null), w.text).toBe(true);
+			expect(
+				parts.every((p) => p !== null),
+				w.text
+			).toBe(true);
 		}
 		// every word is built only from blocks the learner can compose
 		expect(composeSyllable(INITIALS[0], MEDIALS[0])).toBe('가');
@@ -66,10 +74,16 @@ describe('the script data', () => {
 	it('uses only the letters of its own system in example words', () => {
 		for (const s of allSystems()) {
 			const glyphs = new Set(s.items.flatMap((i) => [i.glyph, i.lower ?? i.glyph]));
+			// Bopomofo words carry their tone marks (the 1st tone is unmarked).
+			if (s.id === 'bopomofo') for (const mark of ['ˊ', 'ˇ', 'ˋ', '˙']) glyphs.add(mark);
 			expect(s.words.length).toBeGreaterThanOrEqual(20);
 			if (s.id === 'hangul') continue;
 			for (const w of s.words) {
-				for (const ch of w.text) expect(glyphs.has(ch) || glyphs.has(ch.toUpperCase()) || [...glyphs].some((g) => [...g].includes(ch)), `${s.id}:${w.text}:${ch}`).toBe(true);
+				for (const ch of w.text)
+					expect(
+						glyphs.has(ch) || glyphs.has(ch.toUpperCase()) || [...glyphs].some((g) => [...g].includes(ch)),
+						`${s.id}:${w.text}:${ch}`
+					).toBe(true);
 			}
 		}
 	});
@@ -78,5 +92,37 @@ describe('the script data', () => {
 		expect(systemsFor(['hiragana', 'katakana']).map((s) => s.id)).toEqual(['hiragana', 'katakana']);
 		expect(systemsFor(['klingon', 'hangul']).map((s) => s.id)).toEqual(['hangul']);
 		expect(systemsFor([])).toEqual([]);
+	});
+
+	it('has the 37 bopomofo symbols (21 initials, 3 medials, 13 finals) and 4 tone marks, each with its key', () => {
+		const b = systemById('bopomofo')!;
+		expect(b.language).toBe('zh');
+		expect(b.voice).toBe('zh-TW');
+		const count = (g: string) => b.items.filter((i) => i.group === g).length;
+		expect([count('initial'), count('medial'), count('final'), count('tone')]).toEqual([21, 3, 13, 4]);
+		expect(b.items.map((i) => i.glyph).join('')).toBe(
+			'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦˊˇˋ˙'
+		);
+		expect(new Set(b.items.map((i) => i.key)).size).toBe(41);
+		// The Dai-Chien tone keys (#569); the 1st tone has no mark and is typed with Space (the keyboard note).
+		expect(b.items.filter((i) => i.group === 'tone').map((i) => `${i.glyph}${i.key}`)).toEqual([
+			'ˊ6',
+			'ˇ3',
+			'ˋ4',
+			'˙7'
+		]);
+		expect(b.items.find((i) => i.glyph === 'ㄩ')?.sounds).toEqual(['ü', 'v', 'yu']);
+	});
+
+	it('speaks every other system in its own language (#568)', () => {
+		for (const id of ['hiragana', 'katakana', 'hangul', 'cyrillic']) {
+			const s = systemById(id)!;
+			expect(s.voice).toBe(s.language);
+		}
+	});
+
+	it('gives the voice the characters a bopomofo word spells, and other words as written', () => {
+		for (const w of systemById('bopomofo')!.words) expect(w.sound).toMatch(/^\p{Script=Han}+$/u);
+		for (const w of systemById('hangul')!.words) expect(w.sound).toBe(w.text);
 	});
 });

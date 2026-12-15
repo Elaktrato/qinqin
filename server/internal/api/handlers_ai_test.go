@@ -492,7 +492,7 @@ func TestAIKeyNoSecret(t *testing.T) {
 	ts, _, tok := aiServer(t, ai.SecretMissing)
 	resp := putKey(t, ts, tok, "anthropic", map[string]string{"key": aiGoodKey})
 	e := errOf(t, resp)
-	if resp.StatusCode != http.StatusConflict || e.Error != "ai_disabled" || e.Message != "Set QINQIN_SECRET on the server to store an API key." {
+	if resp.StatusCode != http.StatusConflict || e.Error != "ai_disabled" || e.Message != "AI is not set up on this server. Ask your administrator." {
 		t.Fatalf("missing secret: %d %+v", resp.StatusCode, e)
 	}
 	if st := statusOf(t, ts, tok); st.Reason != "no_secret" || st.Available {
@@ -501,7 +501,7 @@ func TestAIKeyNoSecret(t *testing.T) {
 	ts, _, tok = aiServer(t, ai.SecretInvalid)
 	resp = putKey(t, ts, tok, "anthropic", map[string]string{"key": aiGoodKey})
 	e = errOf(t, resp)
-	if resp.StatusCode != http.StatusConflict || e.Error != "ai_disabled" || e.Message != "QINQIN_SECRET is set but is not 32 bytes of base64." {
+	if resp.StatusCode != http.StatusConflict || e.Error != "ai_disabled" || e.Message != "AI is off because of a problem with the server's setup. Ask your administrator." {
 		t.Fatalf("invalid secret: %d %+v", resp.StatusCode, e)
 	}
 	if st := statusOf(t, ts, tok); st.Reason != "invalid_secret" {

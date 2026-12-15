@@ -120,7 +120,7 @@ Alpine's `onnxruntime` package, loaded at run time (see `LICENSING.md`).
 | `serde_derive` | 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde |
 | `serde_json` | 1.0.157 | MIT OR Apache-2.0 | https://github.com/serde-rs/json |
 | `simdutf8` | 0.1.5 | MIT OR Apache-2.0 | https://github.com/rusticstuff/simdutf8 |
-| `siphasher` | 1.0.4 | MIT OR Apache-2.0 | https://github.com/jedisct1/rust-siphash |
+| `siphasher` | 1.0.5 | MIT OR Apache-2.0 | https://github.com/jedisct1/rust-siphash |
 | `slab` | 0.4.12 | MIT | https://github.com/tokio-rs/slab |
 | `smallvec` | 1.16.6 | MIT OR Apache-2.0 | https://github.com/smallvec/smallvec |
 | `stable_deref_trait` | 1.2.1 | MIT OR Apache-2.0 | https://github.com/storyyeller/stable_deref_trait |
@@ -1191,7 +1191,7 @@ Test code within encoding_rs is dedicated to the Public Domain when so
 designated (see the individual files for PD/CC0-dedicated sections).
 ```
 
-### `encoding_rs` 0.8.44 (LICENSE-APACHE), `multiversion_no_op` 1.0.0 (LICENSE-APACHE), `ort` 2.0.0-rc.15 (LICENSE-APACHE), `ort-sys` 2.0.0-rc.15 (LICENSE-APACHE), `siphasher` 1.0.4 (LICENSE-APACHE), `tinyvec` 1.13.3 (LICENSE-APACHE.md), `utf8_iter` 1.1.0 (LICENSE-APACHE), `utf_types` 1.0.0 (LICENSE-APACHE)
+### `encoding_rs` 0.8.44 (LICENSE-APACHE), `multiversion_no_op` 1.0.0 (LICENSE-APACHE), `ort` 2.0.0-rc.15 (LICENSE-APACHE), `ort-sys` 2.0.0-rc.15 (LICENSE-APACHE), `siphasher` 1.0.5 (LICENSE-APACHE), `tinyvec` 1.13.3 (LICENSE-APACHE.md), `utf8_iter` 1.1.0 (LICENSE-APACHE), `utf_types` 1.0.0 (LICENSE-APACHE)
 
 ```text
 
@@ -2870,7 +2870,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### `siphasher` 1.0.4 (COPYING)
+### `siphasher` 1.0.5 (COPYING)
 
 ```text
 Copyright 2012-2016 The Rust Project Developers.
@@ -2882,7 +2882,7 @@ http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 option.
 ```
 
-### `siphasher` 1.0.4 (LICENSE-MIT)
+### `siphasher` 1.0.5 (LICENSE-MIT)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy

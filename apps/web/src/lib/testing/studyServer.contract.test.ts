@@ -29,18 +29,25 @@ describe('docs/contracts/sync/push-versions.json: the test server', () => {
 		it(c.name, async () => {
 			const server = new StudyServer({ now: () => Date.parse('2026-12-07T13:00:00.000Z') });
 			const s = c.stored;
-			if (s !== null) server.putTyped('cards', card(s.deckIds, s.editedAt, s.deleted, s.version) as unknown as CardRow);
+			if (s !== null)
+				server.putTyped('cards', card(s.deckIds, s.editedAt, s.deleted, s.version) as unknown as CardRow);
 			const body: Record<string, unknown> = { cards: [card(c.push.deckIds, c.push.updatedAt, c.push.deleted)] };
 			if ('condition' in c && c.condition !== undefined) {
 				body.baseVersions = [{ collection: 'cards', workspaceId: WS, id: ID, version: c.condition.version }];
 			}
-			const answer = (await (await server.fetch('/api/sync/push', { method: 'POST', body: JSON.stringify(body) })).json()) as {
+			const answer = (await (
+				await server.fetch('/api/sync/push', { method: 'POST', body: JSON.stringify(body) })
+			).json()) as {
 				dataAccepted: number;
 				dataSkipped: number;
 				skipped: unknown[];
 			};
 			if (c.expect.skipped) {
-				expect(answer).toMatchObject({ dataAccepted: 0, dataSkipped: 1, skipped: [{ collection: 'cards', id: ID }] });
+				expect(answer).toMatchObject({
+					dataAccepted: 0,
+					dataSkipped: 1,
+					skipped: [{ collection: 'cards', id: ID }]
+				});
 			} else {
 				expect(answer).toMatchObject({ dataAccepted: 1, dataSkipped: 0, skipped: [] });
 			}
@@ -49,7 +56,11 @@ describe('docs/contracts/sync/push-versions.json: the test server', () => {
 			if (row === null) {
 				expect(stored).toBeUndefined();
 			} else {
-				expect({ version: stored?.version, deckIds: stored?.deckIds, deleted: stored?.deletedAt !== null }).toEqual(row);
+				expect({
+					version: stored?.version,
+					deckIds: stored?.deckIds,
+					deleted: stored?.deletedAt !== null
+				}).toEqual(row);
 			}
 		});
 	}

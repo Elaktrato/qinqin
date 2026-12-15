@@ -17,7 +17,13 @@
 		starLabel,
 		onchange,
 		disabled = false
-	}: { label: string; value: number; starLabel?: (n: number) => string; onchange?: (n: number) => void; disabled?: boolean } = $props();
+	}: {
+		label: string;
+		value: number;
+		starLabel?: (n: number) => string;
+		onchange?: (n: number) => void;
+		disabled?: boolean;
+	} = $props();
 
 	const STARS = [1, 2, 3, 4, 5];
 	const shown = $derived(Math.round(Math.max(0, Math.min(5, Number.isFinite(value) ? value : 0)) * 2) / 2);
@@ -26,7 +32,7 @@
 	function key(e: KeyboardEvent, n: number): void {
 		if (!onchange || disabled) return;
 		const rtl = group ? getComputedStyle(group).direction === 'rtl' : false;
-		let next = n;
+		let next: number;
 		if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = rtl && e.key === 'ArrowRight' ? n - 1 : n + 1;
 		else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = rtl && e.key === 'ArrowLeft' ? n + 1 : n - 1;
 		else if (e.key === 'Home') next = 1;
@@ -53,14 +59,18 @@
 				tabindex={value === n || (value < 1 && n === 1) ? 0 : -1}
 				{disabled}
 				onclick={() => onchange(n)}
-				onkeydown={(e) => key(e, n)}><Icon name="star" size={24} /></button
+				onkeydown={(e) => key(e, n)}
 			>
+				<Icon name="star" size={24} />
+			</button>
 		{/each}
 	</div>
 {:else}
 	<span class="stars display" role="img" aria-label={label}>
 		{#each STARS as n (n)}
-			<span class="mark" class:on={n <= shown} class:half={n - 0.5 === shown} aria-hidden="true"><Icon name="star" size={14} /></span>
+			<span class="mark" class:on={n <= shown} class:half={n - 0.5 === shown} aria-hidden="true">
+				<Icon name="star" size={14} />
+			</span>
 		{/each}
 	</span>
 {/if}

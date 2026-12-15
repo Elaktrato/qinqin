@@ -66,7 +66,7 @@
 			autocapitalize="off"
 		/>
 		<p class="quiet">{t('friends.add.privacy')}</p>
-		<Button variant="primary" type="submit" wide busy={busy}>{t('friends.add.send')}</Button>
+		<Button variant="primary" type="submit" wide {busy}>{t('friends.add.send')}</Button>
 	</form>
 	<p class="status" role="status">{notice}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -81,9 +81,14 @@
 						{#if sent[c.userId]}
 							<span class="sent">{t('profile.action.sent')}</span>
 						{:else}
-							<Button variant="plain" disabled={busy} aria-label={t('friends.add.askNamed', { name: c.username })} onclick={() => askCandidate(c.userId)}
-								>{t('friends.add.ask')}</Button
+							<Button
+								variant="plain"
+								disabled={busy}
+								aria-label={t('friends.add.askNamed', { name: c.username })}
+								onclick={() => askCandidate(c.userId)}
 							>
+								{t('friends.add.ask')}
+							</Button>
 						{/if}
 					{/snippet}
 				</Row>

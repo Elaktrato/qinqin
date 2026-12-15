@@ -56,7 +56,7 @@ func toDictionaryBody(d dict.Installed) dictionaryBody {
 func (s *dictAPI) handleListDictionaries(w http.ResponseWriter, r *http.Request) {
 	installed, err := dict.List(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list := make([]dictionaryBody, 0, len(installed))
@@ -75,7 +75,7 @@ func (s *dictAPI) handleListDictionaries(w http.ResponseWriter, r *http.Request)
 func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request) {
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The extraction stages inside packsDir, so moving the pack into its
@@ -83,7 +83,7 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 	// (both swept as .stage-* when a crash leaves them).
 	stage, err := os.MkdirTemp(packsDir, ".stage-")
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	zipPath := stage + ".zip"
@@ -100,7 +100,7 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 	}
 	zf, err := os.Open(up.Path)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	defer zf.Close()
@@ -132,7 +132,7 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 			writeError(w, http.StatusBadRequest, "pack_invalid", "Invalid pack.")
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	legacyToken := randx.Hex(16)
@@ -146,7 +146,7 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 
 	d, err := dict.ByPack(r.Context(), s.db, pk.Manifest.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, toDictionaryBody(d))
@@ -171,7 +171,7 @@ func (s *dictAPI) handleUninstallDictionary(w http.ResponseWriter, r *http.Reque
 	// (the dictionary, its licence texts, then the data packages).
 	packID, err := dict.PackOf(r.Context(), s.db, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if scopedPackID(packID) {
@@ -184,11 +184,11 @@ func (s *dictAPI) handleUninstallDictionary(w http.ResponseWriter, r *http.Reque
 			writeError(w, http.StatusNotFound, "not_found", "Dictionary not found.")
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err := s.auditUninstall(r, u.ID, pack.TypeDictionary, packID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -231,7 +231,9 @@ func placePack(packsDir string, m pack.Manifest, src, token string) error {
 	}
 	if err := os.Rename(src, dest); err != nil {
 		if aside != "" {
-			os.Rename(aside, dest)
+			if rerr := os.Rename(aside, dest); rerr != nil {
+				log.Printf("api: put back %s after a failed replace: %v", dest, rerr)
+			}
 		}
 		return err
 	}

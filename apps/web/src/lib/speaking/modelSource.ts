@@ -56,7 +56,10 @@ export function modelSources(i: ModelSourceInput): ModelSource[] {
 export type ModelLoaders = Partial<Record<ModelSource, () => Promise<Blob | null>>>;
 
 /** firstModelAudio: the first source in `order` that gives audio; null when none does. Never rejects. */
-export async function firstModelAudio(order: readonly ModelSource[], loaders: ModelLoaders): Promise<ModelAudio | null> {
+export async function firstModelAudio(
+	order: readonly ModelSource[],
+	loaders: ModelLoaders
+): Promise<ModelAudio | null> {
 	for (const source of order) {
 		const load = loaders[source];
 		if (!load) continue;
@@ -113,13 +116,17 @@ export function modelLoader(deps: ModelLoaderDeps): (() => Promise<ModelAudio | 
 	const deviceReady = deps.deviceReady ?? ((lang: string) => voiceState(lang) === 'ok');
 	const text = audio.speakText;
 	const clip = audio.clips[0];
-	const deviceAudio = (): boolean => text !== '' && audio.deviceVoice && (deps.canSynthesize ?? canSynthesizeAudio)() && deviceReady(audio.lang);
+	const deviceAudio = (): boolean =>
+		text !== '' && audio.deviceVoice && (deps.canSynthesize ?? canSynthesizeAudio)() && deviceReady(audio.lang);
 	const aiOn = (): boolean => text !== '' && audio.ai === true && ai !== null && ai.usable(text, audio.lang);
 	// Whether the server is asked is known only when it answered (GET /api/speech): until then it may be. A clip
 	// already fetched this session is in the slots and draws again, also offline.
 	const naturalOn = (): boolean =>
-		text !== '' && natural !== null && (natural.mayTry(audio.lang) || (natural.cached?.(naturalRequest(audio)) ?? false));
-	if (clip === undefined && !(text !== '' && audio.ai === true && ai !== null) && !naturalOn() && !deviceAudio()) return undefined;
+		text !== '' &&
+		natural !== null &&
+		(natural.mayTry(audio.lang) || (natural.cached?.(naturalRequest(audio)) ?? false));
+	if (clip === undefined && !(text !== '' && audio.ai === true && ai !== null) && !naturalOn() && !deviceAudio())
+		return undefined;
 	const loaders: ModelLoaders = {
 		clip: clip === undefined ? undefined : async () => read(await clipObjectUrl(clips, clip.url)),
 		ai:
@@ -147,7 +154,10 @@ export function modelLoader(deps: ModelLoaderDeps): (() => Promise<ModelAudio | 
 		device: () => synthesize(text, audio.lang)
 	};
 	return () =>
-		firstModelAudio(modelSources({ clip: clip !== undefined, ai: aiOn(), natural: naturalOn(), deviceAudio: deviceAudio() }), loaders);
+		firstModelAudio(
+			modelSources({ clip: clip !== undefined, ai: aiOn(), natural: naturalOn(), deviceAudio: deviceAudio() }),
+			loaders
+		);
 }
 
 /** The share of samples that may be non-finite before a clip counts as broken (speech/kokoro.json's guard: ≤ 1 %). */

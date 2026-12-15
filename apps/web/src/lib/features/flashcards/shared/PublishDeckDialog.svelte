@@ -87,23 +87,44 @@
 <Sheet bind:open label={t('flashcards.publish.title')} title={t('flashcards.publish.titleNamed', { name: deckName })}>
 	{#if published !== null}
 		<p role="status">
-			{published.status === 'pending' ? t('flashcards.publish.doneWaiting') : t('flashcards.publish.done', { version: published.version })}
+			{published.status === 'pending'
+				? t('flashcards.publish.doneWaiting')
+				: t('flashcards.publish.done', { version: published.version })}
 		</p>
 		{#if published.id !== undefined}
-			<p><a href={flashcardsHref({ view: 'shared-deck', id: published.id })}>{t('flashcards.publish.view')}</a></p>
+			<p>
+				<a href={flashcardsHref({ view: 'shared-deck', id: published.id })}>{t('flashcards.publish.view')}</a>
+			</p>
 		{/if}
 		<Button variant="primary" wide onclick={() => (open = false)}>{t('flashcards.publish.close')}</Button>
 	{:else}
 		<form class="form" onsubmit={(e) => void submit(e)}>
 			<Field label={t('flashcards.publish.name')} bind:value={name} maxlength={LIMITS.name} required />
-			<Field label={t('flashcards.publish.description')} bind:value={description} maxlength={LIMITS.description} />
-			<Field label={t('flashcards.publish.level')} placeholder={t('flashcards.publish.levelHint')} bind:value={level} maxlength={LIMITS.level} />
+			<Field
+				label={t('flashcards.publish.description')}
+				bind:value={description}
+				maxlength={LIMITS.description}
+			/>
+			<Field
+				label={t('flashcards.publish.level')}
+				placeholder={t('flashcards.publish.levelHint')}
+				bind:value={level}
+				maxlength={LIMITS.level}
+			/>
 			<Field label={t('flashcards.publish.author')} bind:value={author} maxlength={LIMITS.author} required />
-			<Select label={t('flashcards.publish.licence')} hint={t('flashcards.publish.licenceHint')} options={licenceOptions} bind:value={licence} required />
+			<Select
+				label={t('flashcards.publish.licence')}
+				hint={t('flashcards.publish.licenceHint')}
+				options={licenceOptions}
+				bind:value={licence}
+				required
+			/>
 			<RadioList label={t('flashcards.publish.audience')} bind:value={group} options={groupOptions} />
 			<p class="hint">{t('flashcards.publish.privacy')}</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<Button variant="primary" wide type="submit" disabled={!ready || busy} {busy}>{t('flashcards.publish.submit')}</Button>
+			<Button variant="primary" wide type="submit" disabled={!ready || busy} {busy}>
+				{t('flashcards.publish.submit')}
+			</Button>
 		</form>
 	{/if}
 </Sheet>

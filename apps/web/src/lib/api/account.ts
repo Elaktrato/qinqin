@@ -61,7 +61,9 @@ export function getAuthOptions(): Promise<AuthOptions> {
 	return api('/api/auth/options', { auth: false });
 }
 
-export function checkInvite(invite: string): Promise<{ expiresAt: string | null; emailPolicy: AuthOptions['emailPolicy'] }> {
+export function checkInvite(
+	invite: string
+): Promise<{ expiresAt: string | null; emailPolicy: AuthOptions['emailPolicy'] }> {
 	return api('/api/auth/invite/check', { method: 'POST', body: { invite }, auth: false });
 }
 
@@ -118,10 +120,20 @@ export function answerEmailChangeLink(action: 'confirm' | 'cancel', token: strin
 
 /** An enrolment session sends no password (the server skips it there). */
 /** `code`: the authenticator or recovery code, for accounts that have an authenticator. */
-export function putEmail(email: string | null, currentPassword?: string, code?: string, passkeyConfirmation?: string): Promise<PutEmailResult> {
+export function putEmail(
+	email: string | null,
+	currentPassword?: string,
+	code?: string,
+	passkeyConfirmation?: string
+): Promise<PutEmailResult> {
 	return api('/api/account/email', {
 		method: 'PUT',
-		body: { email, ...(currentPassword ? { currentPassword } : {}), ...(code ? { code } : {}), ...(passkeyConfirmation ? { passkeyConfirmation } : {}) }
+		body: {
+			email,
+			...(currentPassword ? { currentPassword } : {}),
+			...(code ? { code } : {}),
+			...(passkeyConfirmation ? { passkeyConfirmation } : {})
+		}
 	});
 }
 
@@ -177,7 +189,14 @@ export function accountDeletionPreview(): Promise<SelfDeletionPreview> {
 	return api('/api/account/deletion-preview');
 }
 
-export function deleteAccount(password: string, confirm: string, code?: string, passkeyConfirmation?: string): Promise<void> {
-	const body = passkeyConfirmation ? { confirm, passkeyConfirmation } : { password, confirm, ...(code ? { code } : {}) };
+export function deleteAccount(
+	password: string,
+	confirm: string,
+	code?: string,
+	passkeyConfirmation?: string
+): Promise<void> {
+	const body = passkeyConfirmation
+		? { confirm, passkeyConfirmation }
+		: { password, confirm, ...(code ? { code } : {}) };
 	return api('/api/account', { method: 'DELETE', body });
 }

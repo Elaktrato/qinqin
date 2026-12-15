@@ -34,7 +34,7 @@ func (s *server) friendsFail(w http.ResponseWriter, r *http.Request, err error) 
 	case errors.Is(err, friends.ErrTooMany):
 		writeError(w, http.StatusConflict, "friend_limit", "You already have 100 friends.")
 	default:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	}
 }
 
@@ -55,7 +55,7 @@ func (s *server) canReach(ctx context.Context, me, other int64) (bool, error) {
 func (s *server) requireReach(w http.ResponseWriter, r *http.Request, me *model.User, other int64) bool {
 	ok, err := s.canReach(r.Context(), me.ID, other)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return false
 	}
 	markSocialChecked(r)
@@ -93,24 +93,24 @@ func (s *socialAPI) handleFriends(w http.ResponseWriter, r *http.Request) {
 	ctx, st, now := r.Context(), s.friendsStore(), s.now()
 	sharing, err := st.SharingOf(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	list, err := st.Friends(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	_, myToday, err := friends.Today(ctx, s.db, u.ID, now)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := []friendView{}
 	for _, f := range list {
 		ok, err := s.canReach(ctx, u.ID, f.UserID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !ok {
@@ -118,21 +118,21 @@ func (s *socialAPI) handleFriends(w http.ResponseWriter, r *http.Request) {
 		}
 		view, err := s.friendViewOf(ctx, u.ID, f, myToday, now)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		out = append(out, view)
 	}
 	in, outgoing, err := st.Requests(ctx, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	incoming := []friends.Incoming{}
 	for _, q := range in {
 		ok, err := s.canReach(ctx, u.ID, q.UserID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if ok {
@@ -204,7 +204,7 @@ func (s *socialAPI) handlePutFriendSharing(w http.ResponseWriter, r *http.Reques
 	}
 	sh := friends.Sharing{Streak: *in.Streak, Goal: *in.Goal, Week: *in.Week, Course: *in.Course}
 	if err := s.friendsStore().SetSharing(r.Context(), u.ID, sh); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"sharing": sh})
@@ -217,14 +217,14 @@ func (s *socialAPI) handleFriendCandidates(w http.ResponseWriter, r *http.Reques
 	u := userOf(r)
 	list, err := s.friendsStore().Candidates(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := []friends.Candidate{}
 	for _, c := range list {
 		ok, err := s.canReach(r.Context(), u.ID, c.UserID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if ok {
@@ -261,7 +261,7 @@ func (s *socialAPI) handleFriendRequest(w http.ResponseWriter, r *http.Request) 
 		var err error
 		ok, err = st.IsCandidate(ctx, u.ID, *in.UserID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !ok {
@@ -289,12 +289,12 @@ func (s *socialAPI) handleFriendRequest(w http.ResponseWriter, r *http.Request) 
 			key = model.UsernameKey(name)
 		}
 		if target, err = st.FindByName(ctx, key, email); err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 	}
 	if n, err := st.Friends(ctx, u.ID); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	} else if len(n) >= friends.MaxFriends {
 		s.friendsFail(w, r, friends.ErrTooMany)
@@ -309,7 +309,7 @@ func (s *socialAPI) handleFriendRequest(w http.ResponseWriter, r *http.Request) 
 	if target != 0 {
 		ok, err := s.canReach(ctx, u.ID, target)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if !ok {
@@ -319,7 +319,7 @@ func (s *socialAPI) handleFriendRequest(w http.ResponseWriter, r *http.Request) 
 	markSocialChecked(r)
 	became, err := st.Request(ctx, u.ID, target, label)
 	if err != nil && !errors.Is(err, friends.ErrTooMany) {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if err == nil && target != 0 && !became {
@@ -381,6 +381,12 @@ func (s *socialAPI) handleUnfriend(w http.ResponseWriter, r *http.Request) {
 		s.friendsFail(w, r, err)
 		return
 	}
+	// Recipients of a journal share are friends (#424): the pair's direct
+	// shares with each other end with the friendship.
+	if err := s.shareStore().DropPeople(r.Context(), u.ID, id); err != nil {
+		writeInternal(w, r, err)
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -417,7 +423,7 @@ func (s *server) friendInReach(w http.ResponseWriter, r *http.Request, u *model.
 	}
 	yes, err := s.friendsStore().AreFriends(r.Context(), u.ID, id)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return 0, false
 	}
 	if !yes {
@@ -465,14 +471,14 @@ func (s *socialAPI) handleFriendNudges(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := s.friendsStore().Nudges(r.Context(), u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	out := []friends.NudgeView{}
 	for _, n := range list {
 		ok, err := s.canReach(r.Context(), u.ID, n.UserID)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		if ok {
@@ -516,14 +522,14 @@ func (s *socialAPI) handlePutFriendGoal(w http.ResponseWriter, r *http.Request) 
 	now := s.now()
 	_, today, err := friends.Today(r.Context(), s.db, u.ID, now)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	// The goal the list shows (the earlier of the two current weeks) is the
 	// one the same minutes accept, also across an ISO-week boundary.
 	_, theirToday, err := friends.Today(r.Context(), s.db, id, now)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	week := friends.Monday(today)

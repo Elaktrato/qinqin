@@ -24,23 +24,52 @@
 	});
 
 	const people = $derived(
-		detail?.canSeePeople ? [...detail.people].sort((a, b) => (a.me === b.me ? (b.amount / Math.max(1, b.target)) - (a.amount / Math.max(1, a.target)) : a.me ? -1 : 1)).slice(0, 4) : []
+		detail?.canSeePeople
+			? [...detail.people]
+					.sort((a, b) =>
+						a.me === b.me
+							? b.amount / Math.max(1, b.target) - a.amount / Math.max(1, a.target)
+							: a.me
+								? -1
+								: 1
+					)
+					.slice(0, 4)
+			: []
 	);
 	const today = isoDate(new Date());
 </script>
 
 <section class="card" aria-labelledby="{uid}-h">
 	<SectionHeading id="{uid}-h" text={c.name} />
-	<Row label={c.groupName} sub={leftText(c.end, today)} href={`/challenges/${c.id}`} value={t('challenges.card.open')} />
+	<Row
+		label={c.groupName}
+		sub={leftText(c.end, today)}
+		href={`/challenges/${c.id}`}
+		value={t('challenges.card.open')}
+	/>
 	{#each people as p (p.userId)}
-		<ProgressRow label={p.me ? t('challenges.people.me', { name: p.username }) : p.username} sub={progressLine(p.kind, p.amount, p.target)}
-			value={p.amount} max={p.target} done={p.met} valueText={p.met ? t('challenges.card.done') : `${Math.min(100, Math.round((p.amount / Math.max(1, p.target)) * 100))}%`}>
+		<ProgressRow
+			label={p.me ? t('challenges.people.me', { name: p.username }) : p.username}
+			sub={progressLine(p.kind, p.amount, p.target)}
+			value={p.amount}
+			max={p.target}
+			done={p.met}
+			valueText={p.met
+				? t('challenges.card.done')
+				: `${Math.min(100, Math.round((p.amount / Math.max(1, p.target)) * 100))}%`}
+		>
 			{#snippet lead()}<Avatar name={p.username} size="s" />{/snippet}
 		</ProgressRow>
 	{:else}
 		{#if c.me}
-			<ProgressRow label={t('challenges.card.yours')} sub={progressLine(c.me.kind, c.me.amount, c.me.target)} value={c.me.amount} max={c.me.target}
-				done={c.me.met} valueText={c.me.met ? t('challenges.card.done') : progressLine(c.me.kind, c.me.amount, c.me.target)} />
+			<ProgressRow
+				label={t('challenges.card.yours')}
+				sub={progressLine(c.me.kind, c.me.amount, c.me.target)}
+				value={c.me.amount}
+				max={c.me.target}
+				done={c.me.met}
+				valueText={c.me.met ? t('challenges.card.done') : progressLine(c.me.kind, c.me.amount, c.me.target)}
+			/>
 		{/if}
 	{/each}
 </section>

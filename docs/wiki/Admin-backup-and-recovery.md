@@ -6,7 +6,7 @@
 - **Whole server**, administrators only: Server admin → Backups, or `qinqin backup` from cron.
 - **Off-site, on a schedule**: the whole-server backup, encrypted and sent to S3-compatible storage, WebDAV or a mounted directory ([below](#off-site-backups)).
 
-Before a personal restore the server keeps a copy of the person's data in `backups/pre-restore/` (the newest three, and any younger than 7 days). Server admin → [Storage](Admin-storage) shows their size and can remove all but each person's newest, the one they can download.
+Before a personal restore the server keeps a copy of the person's data in `backups/pre-restore/` (the newest three, and the oldest of the last 7 days). Server admin → [Storage](Admin-storage) shows their size and can remove all but each person's newest, the one they can download.
 
 ### Server backup in the app
 
@@ -15,7 +15,7 @@ Under **Include** choose the database, books, packs and audio, enter **Your pass
 - **Natural voice packs are fetched again, not backed up**: after a restore, the server marks each installed speech pack "Files missing: reinstall" at start and does not fetch it on its own. Reinstall it from Server admin → Packs → Available to install (or `qinqin packs fetch` and `qinqin seed --packs` without internet). The clip cache starts empty; its rows without files are dropped at start.
 
 - **Data packages are rebuilt, not backed up**: after a restore the server builds them again at start, to the same revisions and content hashes, so clients keep the files they have.
-- **Font packs**: their slices live in `/data/fonts`, which the archive does not include. Copy that folder yourself, or install the font packs again after a restore ([Data packs on the server](Admin-data-packs)).
+- **Font packs**: their slices live in `/data/fonts`, which the archive does not include. The bundled reading fonts (Atkinson Hyperlegible, OpenDyslexic) are written back from the image at the first start after a restore. Every other font pack (uploaded, or installed with `qinqin seed --packs` from your own folder): copy that folder too, or install them again after a restore ([Data packs on the server](Admin-data-packs)).
 - The snapshot needs free space on the data volume of the database size plus 64 MiB. One backup at a time, at most one a minute.
 
 **The archive contains password hashes, hashed session tokens, and AI keys and the SMTP password sealed with `QINQIN_SECRET`; authenticator secrets are sealed with it too. Store it like the secret.**
@@ -33,7 +33,6 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 
 - `--out -` writes to standard output; `--only db,books` limits the parts (`db`, `books`, `packs`, `audio`); `--data <dir>` names the data directory.
 - When `--out` is on the data volume, the free-space check counts the archive as well as the snapshot (which is written to `/data/tmp` first).
-- Run `docker exec` as the image's own user: with `-u root` the files in `/data/backups` and `/data/tmp` become root-owned and the server cannot clean them up.
 - `/data/backups` is inside the data volume. Put it on a bind mount or its own volume if you want the archives outside it.
 
 ### Restoring a server backup (offline)
@@ -41,6 +40,19 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 1. Stop the container.
 2. Empty the data volume, then `tar xzf <file> -C /data`.
 3. Start with the **same `QINQIN_SECRET`** and the same or a newer image.
+
+With the compose file, in the folder that holds `docker-compose.yml` and its `.env` (the image's entry point is
+`qinqin`, so a shell needs `--entrypoint sh`; the archive is `qinqin-server-….tar.gz` in the current folder):
+
+```sh
+docker compose down                       # on a new machine: docker compose create, which makes the empty volume
+docker compose run --rm --no-deps -v "$PWD:/restore:ro" --entrypoint sh qinqin \
+  -c 'find /data -mindepth 1 -delete && tar xzf /restore/qinqin-server-<date>.tar.gz -C /data'
+docker compose up -d
+```
+
+`docker compose run` mounts the same data volume as the service, named volume or bind mount alike. With
+`QINQIN_DATA_VOLUME=./data` you can also empty `./data` and run `tar xzf <file> -C ./data` on the host.
 
 Copying the whole volume of a stopped container also works, without the app. A book added while the backup ran may be left as an orphan file, a book deleted during it may lack its text.
 
@@ -109,7 +121,7 @@ On any machine with the qinqin binary or image (or the `age` tool, version 1.3 o
    (with your provider's console, `rclone`, `aws s3 cp`, the Nextcloud web page…).
 2. Decrypt: `qinqin backup-decrypt --key qinqin-backup-key-<key>.age --in qinqin-backup-….tar.gz.age --out backup.tar.gz`
    (it asks for the passphrase; `QINQIN_BACKUP_PASSPHRASE` works for scripts). In Docker:
-   `docker run --rm -it -v "$PWD:/work" -w /work <image> qinqin backup-decrypt …`. Or with age:
+   `docker run --rm -it -v "$PWD:/work" -w /work <image> backup-decrypt …` (the image's entry point is already `qinqin`). Or with age:
    `age -d -o key.txt qinqin-backup-key-<key>.age` and `age -d -i key.txt -o backup.tar.gz qinqin-backup-….tar.gz.age`
    (delete `key.txt` afterwards).
 3. Restore `backup.tar.gz` as in [Restoring a server backup](#restoring-a-server-backup-offline), with the same

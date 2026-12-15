@@ -12,7 +12,17 @@
 	import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
 	import { decodeOrder, deckOrderControl } from '../session/newOrderView';
 	import { flashcardsHref } from '../route';
-	import { Button, ConfirmSheet, Field, PageHead, Row, SectionHeading, Select, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import {
+		Button,
+		ConfirmSheet,
+		Field,
+		PageHead,
+		Row,
+		SectionHeading,
+		Select,
+		Skeleton,
+		StateNote
+	} from '#lib/ui/index.ts';
 	import PublishDeckDialog from '../shared/PublishDeckDialog.svelte';
 	import { deleteDeckText } from './deleteText';
 	import { createDecksData } from './decksData.svelte';
@@ -83,7 +93,12 @@
 		if (ws === undefined) return;
 		busy = true;
 		try {
-			await saveDeckNewOrder(session.study, ws, deckId, order === 'deck' || order === 'random' ? { by: 'added' } : order);
+			await saveDeckNewOrder(
+				session.study,
+				ws,
+				deckId,
+				order === 'deck' || order === 'random' ? { by: 'added' } : order
+			);
 			message = t('flashcards.settings.saved');
 			await store.load(workspaceId, true);
 		} catch (err) {
@@ -149,17 +164,41 @@
 	{:else if store.status === 'no-workspace'}
 		<StateNote kind="no-workspace" level={1} text={t('flashcards.deck.noWorkspace')} />
 	{:else if store.status === 'error'}
-		<StateNote kind="error" level={1} text={store.error} action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }} />
+		<StateNote
+			kind="error"
+			level={1}
+			text={store.error}
+			action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }}
+		/>
 	{:else if deck === null || data === null}
-		<StateNote kind="not-found" level={1} text={t('flashcards.deck.notFound')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
+		<StateNote
+			kind="not-found"
+			level={1}
+			text={t('flashcards.deck.notFound')}
+			action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }}
+		/>
 	{:else}
-		<PageHead title={isGeneral ? t('flashcards.settings.generalTitle') : t('flashcards.settings.title', { name: deck.name })} back={flashcardsHref({ view: 'deck', deckId })} backLabel={deck.name} />
+		<PageHead
+			title={isGeneral
+				? t('flashcards.settings.generalTitle')
+				: t('flashcards.settings.title', { name: deck.name })}
+			back={flashcardsHref({ view: 'deck', deckId })}
+			backLabel={deck.name}
+		/>
 
 		{#if !isGeneral}
 			<form class="name" onsubmit={rename}>
-				<Field label={t('flashcards.settings.deckName')} bind:value={name} maxlength={80} autocomplete="off" enterkeyhint="done">
+				<Field
+					label={t('flashcards.settings.deckName')}
+					bind:value={name}
+					maxlength={80}
+					autocomplete="off"
+					enterkeyhint="done"
+				>
 					{#snippet end()}
-						{#if name.trim() !== deck.name}<Button variant="plain" type="submit" disabled={busy}>{t('flashcards.settings.saveName')}</Button>{/if}
+						{#if name.trim() !== deck.name}<Button variant="plain" type="submit" disabled={busy}>
+								{t('flashcards.settings.saveName')}
+							</Button>{/if}
 					{/snippet}
 				</Field>
 			</form>
@@ -206,7 +245,12 @@
 		{#if canPublish && data.workspaceId !== null}
 			<section aria-labelledby="deck-sharing">
 				<SectionHeading id="deck-sharing" text={t('flashcards.settings.sharing')} />
-				<Row label={t('flashcards.settings.publish')} sub={t('flashcards.settings.publishSub')} onclick={() => (publishing = true)} chevron />
+				<Row
+					label={t('flashcards.settings.publish')}
+					sub={t('flashcards.settings.publishSub')}
+					onclick={() => (publishing = true)}
+					chevron
+				/>
 			</section>
 			<PublishDeckDialog bind:open={publishing} workspaceId={data.workspaceId} {deckId} deckName={deck.name} />
 		{/if}
@@ -220,7 +264,9 @@
 
 		{#if !isGeneral}
 			<div class="danger">
-				<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirming = true)}>{t('flashcards.settings.deleteDeck')}</Button>
+				<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirming = true)}>
+					{t('flashcards.settings.deleteDeck')}
+				</Button>
 			</div>
 			<ConfirmSheet
 				bind:open={confirming}

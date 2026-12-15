@@ -171,6 +171,7 @@ func reauthPolicy(burst int) api.Option {
 func newPolicyServer(t *testing.T, opts ...api.Option) (*httptest.Server, *sql.DB) {
 	t.Helper()
 	sqlDB := dbtest.Open(t)
+	opts = append([]api.Option{waitForJobs(t)}, opts...)
 	ts := newTestServer(sqlDB, api.New(sqlDB, t.TempDir(), nil, opts...))
 	t.Cleanup(ts.Close)
 	return ts, sqlDB

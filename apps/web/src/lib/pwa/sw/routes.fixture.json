@@ -708,6 +708,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "GET /api/groups/{id}/dashboard",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "GET /api/groups/{id}/defaults",
 		"access": "group-admin"
 	},
@@ -940,6 +944,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/recognize",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/reminders/plan",
 		"access": "user"
 	},
@@ -1137,6 +1145,10 @@
 	},
 	{
 		"pattern": "POST /api/account/avatar",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/confirm/code",
 		"access": "user"
 	},
 	{
@@ -1701,6 +1713,18 @@
 	},
 	{
 		"pattern": "POST /api/push/subscriptions",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/reader/comprehension",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/reader/comprehension/judge",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/recognize",
 		"access": "user"
 	},
 	{

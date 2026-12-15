@@ -14,8 +14,12 @@ describe('docs/contracts/offline/device-size.json (deviceBytes = the measured de
 		it(f.name, async () => {
 			const db = new OfflineDB(new IDBFactory());
 			const raw = await db.db();
-			const target: Target = f.kind === 'strokes' ? { kind: 'strokes', id: String(f.id), rev: 1 } : { kind: 'dictionary', id: Number(f.id), rev: 1 };
-			for (let i = 0; i < f.chunks.length; i++) await writeLines(raw, target, decodeChunk(f.chunks[i].map((l) => l + '\n').join('')), i);
+			const target: Target =
+				f.kind === 'strokes'
+					? { kind: 'strokes', id: String(f.id), rev: 1 }
+					: { kind: 'dictionary', id: Number(f.id), rev: 1 };
+			for (let i = 0; i < f.chunks.length; i++)
+				await writeLines(raw, target, decodeChunk(f.chunks[i].map((l) => l + '\n').join('')), i);
 			const { total } = await measureDevice(raw);
 			await db.close();
 			expect(total).toBe(f.deviceBytes);

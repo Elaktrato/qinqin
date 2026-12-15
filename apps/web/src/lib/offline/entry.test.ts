@@ -37,12 +37,43 @@ describe('offlineEntry (lib/offline/entry.ts)', () => {
 			attrs: {},
 			radicalId: 102,
 			badges: [],
-			variants: [{ id: 101, language: 'zh', kind: 'word', written: '斈', readings: [{ type: 'pinyin', value: 'xué', plain: 'xue', ord: 0 }], attrs: {}, radicalId: null }],
+			variants: [
+				{
+					id: 101,
+					language: 'zh',
+					kind: 'word',
+					written: '斈',
+					readings: [{ type: 'pinyin', value: 'xué', plain: 'xue', ord: 0 }],
+					attrs: {},
+					radicalId: null
+				}
+			],
 			sentences: [],
 			senses: [
-				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', gloss: 'to learn' },
-				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', gloss: 'to study' },
-				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', gloss: '-ology' }
+				{
+					dictionaryId: 3,
+					dictionaryName: 'Personal list',
+					packId: 'zh-fixture',
+					license: 'CC0-1.0',
+					attribution: 'tests',
+					gloss: 'to learn'
+				},
+				{
+					dictionaryId: 3,
+					dictionaryName: 'Personal list',
+					packId: 'zh-fixture',
+					license: 'CC0-1.0',
+					attribution: 'tests',
+					gloss: 'to study'
+				},
+				{
+					dictionaryId: 3,
+					dictionaryName: 'Personal list',
+					packId: 'zh-fixture',
+					license: 'CC0-1.0',
+					attribution: 'tests',
+					gloss: '-ology'
+				}
 			],
 			forms: [
 				{ text: '学', flags: [] },
@@ -62,7 +93,18 @@ describe('offlineEntry (lib/offline/entry.ts)', () => {
 					rich: { content: 'x' },
 					scope: 'personal'
 				},
-				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', pos: [], tags: [], glosses: ['-ology'], xrefs: [], scope: 'personal' }
+				{
+					dictionaryId: 3,
+					dictionaryName: 'Personal list',
+					packId: 'zh-fixture',
+					license: 'CC0-1.0',
+					attribution: 'tests',
+					pos: [],
+					tags: [],
+					glosses: ['-ology'],
+					xrefs: [],
+					scope: 'personal'
+				}
 			],
 			characters: [],
 			pictureTargets: ['学', '學'],
@@ -70,11 +112,21 @@ describe('offlineEntry (lib/offline/entry.ts)', () => {
 		});
 	});
 
-	it('lists a word\'s characters from the kept character entries', async () => {
+	it("lists a word's characters from the kept character entries", async () => {
 		const db = await offlineDbWith(fixture.dictionaries);
 		const e = await offlineEntry(db, 1, null);
 		expect(e?.written).toBe('中国');
-		expect(e?.characters).toEqual([{ id: 2, written: '中', reading: { type: 'pinyin', value: 'zhōng' }, gloss: 'middle', radical: null, strokes: 0, levels: [] }]);
+		expect(e?.characters).toEqual([
+			{
+				id: 2,
+				written: '中',
+				reading: { type: 'pinyin', value: 'zhōng' },
+				gloss: 'middle',
+				radical: null,
+				strokes: 0,
+				levels: []
+			}
+		]);
 	});
 
 	it('is null for an entry no kept dictionary has', async () => {
@@ -82,14 +134,59 @@ describe('offlineEntry (lib/offline/entry.ts)', () => {
 		expect(await offlineEntry(db, 9999, 5)).toBeNull();
 	});
 
-	it('layers the signed-in person\'s overlay in order and labels what it changed', async () => {
+	it("layers the signed-in person's overlay in order and labels what it changed", async () => {
 		const db = await offlineDbWith(fixture.dictionaries);
 		const items: OverlayItem[] = [
-			{ id: 11, entryId: 5, kind: 'reading', groupId: null, groupName: null, patch: { readings: [{ type: 'pinyin', value: 'hǎo' }, { type: 'pinyin', value: 'hào' }] }, decidedAt: '' },
-			{ id: 12, entryId: 5, kind: 'meaning', groupId: 7, groupName: 'Class 2b', patch: { sense: { dictionaryId: 1, ord: 0, pos: ['adj'], glosses: ['fine'] } }, decidedAt: '' },
-			{ id: 13, entryId: 5, kind: 'meaning', groupId: null, groupName: null, patch: { sense: { dictionaryId: 1, ord: -1, pos: [], glosses: ['to like'] } }, decidedAt: '' },
-			{ id: 14, entryId: 5, kind: 'example', groupId: null, groupName: null, patch: { example: { text: '你好', translation: 'hello' } }, decidedAt: '' },
-			{ id: 15, entryId: 5, kind: 'meaning', groupId: null, groupName: null, patch: { sense: { dictionaryId: 99, ord: 0, pos: [], glosses: ['skipped'] } }, decidedAt: '' }
+			{
+				id: 11,
+				entryId: 5,
+				kind: 'reading',
+				groupId: null,
+				groupName: null,
+				patch: {
+					readings: [
+						{ type: 'pinyin', value: 'hǎo' },
+						{ type: 'pinyin', value: 'hào' }
+					]
+				},
+				decidedAt: ''
+			},
+			{
+				id: 12,
+				entryId: 5,
+				kind: 'meaning',
+				groupId: 7,
+				groupName: 'Class 2b',
+				patch: { sense: { dictionaryId: 1, ord: 0, pos: ['adj'], glosses: ['fine'] } },
+				decidedAt: ''
+			},
+			{
+				id: 13,
+				entryId: 5,
+				kind: 'meaning',
+				groupId: null,
+				groupName: null,
+				patch: { sense: { dictionaryId: 1, ord: -1, pos: [], glosses: ['to like'] } },
+				decidedAt: ''
+			},
+			{
+				id: 14,
+				entryId: 5,
+				kind: 'example',
+				groupId: null,
+				groupName: null,
+				patch: { example: { text: '你好', translation: 'hello' } },
+				decidedAt: ''
+			},
+			{
+				id: 15,
+				entryId: 5,
+				kind: 'meaning',
+				groupId: null,
+				groupName: null,
+				patch: { sense: { dictionaryId: 99, ord: 0, pos: [], glosses: ['skipped'] } },
+				decidedAt: ''
+			}
 		];
 		await db.putCorrections({ language: 'zh', userId: 5, body: JSON.stringify(items), items, fetchedAt: '' });
 		const e = (await offlineEntry(db, 5, 5))!;

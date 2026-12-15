@@ -189,7 +189,8 @@ func TestDeckLabelAndIDs(t *testing.T) {
 	if got := []rune(DeckLabel(long)); len(got) != 80 {
 		t.Errorf("%d runes", len(got))
 	}
-	if DeckID("Chinese") == DeckID("chinese") || DeckID("Chinese") != DeckID("Chinese") || len(DeckID("x")) != len("d-anki-")+16 {
+	first, again := DeckID("Chinese"), DeckID("Chinese")
+	if first == DeckID("chinese") || first != again || len(DeckID("x")) != len("d-anki-")+16 {
 		t.Errorf("deck ids %s %s", DeckID("Chinese"), DeckID("chinese"))
 	}
 }

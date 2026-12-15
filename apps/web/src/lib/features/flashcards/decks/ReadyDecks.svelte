@@ -23,7 +23,11 @@
 		const data = store.data;
 		if (data === null) return new Set<number>();
 		const ids = new Set(['general', ...data.decks.map((d) => d.id)]);
-		return new Set(data.cards.filter((card) => card.kind === 'vocab' && card.deckIds.some((id) => ids.has(id))).map((card) => card.entryId));
+		return new Set(
+			data.cards
+				.filter((card) => card.kind === 'vocab' && card.deckIds.some((id) => ids.has(id)))
+				.map((card) => card.entryId)
+		);
 	});
 	const reload = () => void store.load(workspaceId, true);
 </script>

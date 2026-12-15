@@ -34,7 +34,16 @@ describe('Assigned to me (#187; #364 Assigned board)', () => {
 	it('lists what is to do (overdue first) and what is done, each with its group, and marks one done', async () => {
 		vi.mocked(api.myAssignments).mockResolvedValue([
 			base,
-			{ ...base, id: 2, kind: 'courseUnit', target: 'zh-course-mini/hello', title: 'Hello', titles: { en: 'Hello' }, dueDate: null, done: 'auto' },
+			{
+				...base,
+				id: 2,
+				kind: 'courseUnit',
+				target: 'zh-course-mini/hello',
+				title: 'Hello',
+				titles: { en: 'Hello' },
+				dueDate: null,
+				done: 'auto'
+			},
 			{ ...base, id: 3, available: false, title: '', dueDate: null }
 		]);
 		vi.mocked(api.markAssignment).mockResolvedValue({ ...base, done: 'marked' });

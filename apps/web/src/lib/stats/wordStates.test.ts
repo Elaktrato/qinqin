@@ -4,13 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import type { Schedule } from '#lib/studycore/scheduler.ts';
 import type { Deck, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
-import {
-	WORD_STATES,
-	emptyCounts,
-	wordStateCounts,
-	wordStateShares,
-	wordStateSummary
-} from './wordStates';
+import { WORD_STATES, emptyCounts, wordStateCounts, wordStateShares, wordStateSummary } from './wordStates';
 import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-11-14T12:00:00.000Z');
@@ -47,10 +41,7 @@ describe('wordStateCounts', () => {
 
 	it('derives the state from the real FSRS replay', () => {
 		const cards = [card('fresh'), card('again'), card('good')];
-		const reviews = [
-			review('again', 1, '2026-11-14T10:00:00.000Z'),
-			review('good', 4, '2026-11-01T10:00:00.000Z')
-		];
+		const reviews = [review('again', 1, '2026-11-14T10:00:00.000Z'), review('good', 4, '2026-11-01T10:00:00.000Z')];
 		const result = wordStateCounts(cards, reviews, [], NOW, DEFAULT_W, IDENTITY_CLOCK);
 		expect(result.overall.new).toBe(1);
 		expect(result.overall.learning).toBe(1);
@@ -62,7 +53,9 @@ describe('wordStateCounts', () => {
 	it('uses the injected schedule for the 21- and 180-day boundaries (lib/stages)', () => {
 		const stabilities: Record<string, number> = { a: 20.99, b: 21, c: 179.99, d: 180 };
 		const cards = [card('a'), card('b'), card('c'), card('d')];
-		const result = wordStateCounts(cards, [], [], NOW, DEFAULT_W, IDENTITY_CLOCK, (id) => schedule(2, stabilities[id]));
+		const result = wordStateCounts(cards, [], [], NOW, DEFAULT_W, IDENTITY_CLOCK, (id) =>
+			schedule(2, stabilities[id])
+		);
 		expect(result.overall).toEqual({ new: 0, learning: 0, young: 1, mature: 2, mastered: 1, total: 4 });
 	});
 
@@ -77,7 +70,12 @@ describe('wordStateCounts', () => {
 	});
 
 	it('counts vocab cards only', () => {
-		const cards = [card('v'), card('s', ['general'], 'sentence'), card('w', ['general'], 'writing'), card('t', ['general'], 'tone')];
+		const cards = [
+			card('v'),
+			card('s', ['general'], 'sentence'),
+			card('w', ['general'], 'writing'),
+			card('t', ['general'], 'tone')
+		];
 		expect(wordStateCounts(cards, [], [], NOW, DEFAULT_W, IDENTITY_CLOCK).overall.total).toBe(1);
 	});
 
@@ -107,7 +105,14 @@ describe('wordStateCounts', () => {
 	});
 
 	it('ignores reviews of cards that no longer exist', () => {
-		const result = wordStateCounts([card('a')], [review('gone', 3, '2026-11-10T00:00:00.000Z')], [], NOW, DEFAULT_W, IDENTITY_CLOCK);
+		const result = wordStateCounts(
+			[card('a')],
+			[review('gone', 3, '2026-11-10T00:00:00.000Z')],
+			[],
+			NOW,
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		);
 		expect(result.overall).toEqual({ new: 1, learning: 0, young: 0, mature: 0, mastered: 0, total: 1 });
 	});
 });

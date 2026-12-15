@@ -12,6 +12,11 @@ import { activeWeights } from '#lib/studycore/readModel.ts';
 
 export async function loadKnownIndex(session: Session, workspaceId: number): Promise<KnownIndex> {
 	const data = await loadStudyHistory(session.study, workspaceId, { force: true });
-	const schedules = scheduleIndex(data.cards, data.reviews, activeWeights(data), contextForData(session.zone, data, workspaceId).clock);
+	const schedules = scheduleIndex(
+		data.cards,
+		data.reviews,
+		activeWeights(data),
+		contextForData(session.zone, data, workspaceId).clock
+	);
 	return knownIndex(data.cards, (id) => schedules.get(id) ?? null, data.known);
 }

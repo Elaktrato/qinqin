@@ -104,11 +104,20 @@
 		<ul class="rows" aria-label={t('admin.invites.title')}>
 			{#each rows as row (row.id)}
 				<li>
-					<Row label={row.note} sub={[row.group, row.state, row.uses, row.expires].filter(Boolean).join(' · ')} />
+					<Row
+						label={row.note}
+						sub={[row.group, row.state, row.uses, row.expires].filter(Boolean).join(' · ')}
+					/>
 					{#if row.canRevoke}
-						<Button variant="plain" tone="danger" disabled={busy} aria-label={t('admin.invites.revokeNamed', { note: row.note })} onclick={() => revoke(row.id)}
-							>{t('admin.invites.revoke')}</Button
+						<Button
+							variant="plain"
+							tone="danger"
+							disabled={busy}
+							aria-label={t('admin.invites.revokeNamed', { note: row.note })}
+							onclick={() => revoke(row.id)}
 						>
+							{t('admin.invites.revoke')}
+						</Button>
 					{/if}
 				</li>
 			{/each}
@@ -119,7 +128,12 @@
 		<div class="link" role="group" aria-label={t('admin.invites.newLink')}>
 			<Panel raised>
 				<p>{t('admin.invites.shownOnce')}</p>
-				<Field label={t('admin.invites.link')} readonly value={created} onfocus={(e) => e.currentTarget.select()} />
+				<Field
+					label={t('admin.invites.link')}
+					readonly
+					value={created}
+					onfocus={(e) => e.currentTarget.select()}
+				/>
 				<div class="actions">
 					<IconButton icon="copy" label={t('common.action.copy')} onclick={copy} />
 					<Button variant="plain" onclick={() => (created = null)}>{t('admin.invites.close')}</Button>
@@ -140,7 +154,11 @@
 			oninput={(event) => (maxUses = Number(event.currentTarget.value))}
 			required
 		/>
-		<Select label={t('admin.invites.expires')} bind:value={expiry} options={EXPIRY_CHOICES.map((c) => ({ value: String(c.days), label: c.label }))} />
+		<Select
+			label={t('admin.invites.expires')}
+			bind:value={expiry}
+			options={EXPIRY_CHOICES.map((c) => ({ value: String(c.days), label: c.label }))}
+		/>
 		<Field label={t('admin.invites.note')} bind:value={note} maxlength={100} autocomplete="off" />
 		<Button type="submit" disabled={busy}>{t('admin.invites.create')}</Button>
 	</form>

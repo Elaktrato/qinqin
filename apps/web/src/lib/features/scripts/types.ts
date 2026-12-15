@@ -1,8 +1,8 @@
 // The writing-system trainer (#204, kana #63): the shapes of the script data and of a practice question.
 // The data files are in ./data (CC BY 4.0, written by the project; data/ATTRIBUTION.md).
 
-export type SystemId = 'hiragana' | 'katakana' | 'hangul' | 'cyrillic';
-export const SYSTEM_IDS: readonly SystemId[] = ['hiragana', 'katakana', 'hangul', 'cyrillic'];
+export type SystemId = 'hiragana' | 'katakana' | 'hangul' | 'cyrillic' | 'bopomofo';
+export const SYSTEM_IDS: readonly SystemId[] = ['hiragana', 'katakana', 'hangul', 'cyrillic', 'bopomofo'];
 
 /**
  * recognise: glyph to sound. recall: sound to glyph. read: a syllable or word to its sound. type: sound to typed glyph.
@@ -45,11 +45,15 @@ export interface ScriptWord {
 	roman: string;
 	/** English gloss (content, not interface text). */
 	gloss: string;
+	/** What the voice says: the word itself, or the characters a notation spells (bopomofo). */
+	sound: string;
 }
 
 export interface ScriptSystem {
 	id: SystemId;
 	language: string;
+	/** The language the voice speaks the system's sounds in (bopomofo: zh-TW, Taiwan's voice, #568). */
+	voice: string;
 	groups: string[];
 	items: ScriptItem[];
 	words: ScriptWord[];

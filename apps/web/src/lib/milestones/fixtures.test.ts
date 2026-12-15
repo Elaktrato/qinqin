@@ -48,7 +48,8 @@ describe('docs/contracts/milestones fixtures', () => {
 			for (const e of c.expect) {
 				expect(wellFormed(e.id), `${c.name}: ${e.id}`).toBe(true);
 				expect(e.reachedDay).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-				if (e.id.startsWith('level-complete:')) expect(levelIds.has(e.id.slice('level-complete:'.length))).toBe(true);
+				if (e.id.startsWith('level-complete:'))
+					expect(levelIds.has(e.id.slice('level-complete:'.length))).toBe(true);
 			}
 		}
 	});
@@ -56,7 +57,9 @@ describe('docs/contracts/milestones fixtures', () => {
 	it('the level deck ids of reached.json agree with the decks contract where it pins them', () => {
 		for (const c of reached.cases) {
 			for (const level of c.levels as { packId: string; level: string; deckId: string }[]) {
-				const pinned = systemDeckIds.cases.find((d) => d.kind === 'level' && d.packId === level.packId && d.level === level.level);
+				const pinned = systemDeckIds.cases.find(
+					(d) => d.kind === 'level' && d.packId === level.packId && d.level === level.level
+				);
 				if (pinned !== undefined) expect(level.deckId, `${level.packId} ${level.level}`).toBe(pinned.id);
 				expect(wellFormed(`level-complete:${level.deckId}`)).toBe(true);
 			}

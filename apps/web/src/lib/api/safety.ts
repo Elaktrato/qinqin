@@ -94,7 +94,13 @@ export async function listReports(scope: ReportScope, status: 'open' | 'closed')
 }
 
 /** Acts on a report; a server admin's suspend carries the re-authentication (#367, admin-reauth.json). */
-export async function actOnReport(scope: ReportScope, id: number, action: string, message = '', reauth?: Reauth): Promise<Report> {
+export async function actOnReport(
+	scope: ReportScope,
+	id: number,
+	action: string,
+	message = '',
+	reauth?: Reauth
+): Promise<Report> {
 	const body = reauth && scope.kind === 'server' ? { action, message, ...reauth } : { action, message };
 	const out = await api<{ report: Report }>(`${queue(scope)}/${id}/actions`, { method: 'POST', body });
 	return out.report;

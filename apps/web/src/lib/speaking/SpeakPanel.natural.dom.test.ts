@@ -11,9 +11,11 @@ import { concat, hz, silence, tone } from '#lib/testing/speechSignals.ts';
 // of NaN or silence never shows as a flat model wave.
 
 const RATE = 16000;
-const fall = (s: number) => tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => hz(200, 4 - (8 * t) / s), amplitude: 0.5 });
+const fall = (s: number) =>
+	tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => hz(200, 4 - (8 * t) / s), amplitude: 0.5 });
 const level = (s: number) => tone({ sampleRate: RATE, seconds: s, f0: () => hz(200, 4), amplitude: 0.5 });
-const word = (second: Float32Array) => concat(silence(RATE, 0.1), fall(0.3), silence(RATE, 0.07), second, silence(RATE, 0.1));
+const word = (second: Float32Array) =>
+	concat(silence(RATE, 0.1), fall(0.3), silence(RATE, 0.07), second, silence(RATE, 0.1));
 
 function setup(take: FakeTake, extra: Record<string, unknown> = {}) {
 	render(SpeakPanel, {
@@ -45,7 +47,10 @@ describe('SpeakPanel with the natural voice as the model', () => {
 
 	it('both waves; the model’s row says natural voice and the privacy line says where the voice is made', async () => {
 		const model = word(level(0.3));
-		const loadModel = vi.fn(async () => ({ blob: new Blob(['RIFF'], { type: 'audio/wav' }), source: 'natural' as const }));
+		const loadModel = vi.fn(async () => ({
+			blob: new Blob(['RIFF'], { type: 'audio/wav' }),
+			source: 'natural' as const
+		}));
 		const decode = vi.fn(async () => ({ samples: model.slice(), sampleRate: RATE }));
 		setup({ samples: word(level(0.3)), sampleRate: RATE }, { loadModel, decode });
 		expect(screen.queryByTestId('speak-privacy-natural')).toBeNull();
@@ -60,7 +65,10 @@ describe('SpeakPanel with the natural voice as the model', () => {
 	});
 
 	it('a silent clip: the take’s wave alone with the note, no flat model wave', async () => {
-		const loadModel = vi.fn(async () => ({ blob: new Blob(['RIFF'], { type: 'audio/wav' }), source: 'natural' as const }));
+		const loadModel = vi.fn(async () => ({
+			blob: new Blob(['RIFF'], { type: 'audio/wav' }),
+			source: 'natural' as const
+		}));
 		const decode = vi.fn(async () => ({ samples: new Float32Array(RATE), sampleRate: RATE }));
 		setup({ samples: word(level(0.3)), sampleRate: RATE }, { loadModel, decode });
 		await recordOnce();
@@ -72,7 +80,10 @@ describe('SpeakPanel with the natural voice as the model', () => {
 	});
 
 	it('a clip of NaN: no flat model wave either', async () => {
-		const loadModel = vi.fn(async () => ({ blob: new Blob(['RIFF'], { type: 'audio/wav' }), source: 'natural' as const }));
+		const loadModel = vi.fn(async () => ({
+			blob: new Blob(['RIFF'], { type: 'audio/wav' }),
+			source: 'natural' as const
+		}));
 		const decode = vi.fn(async () => ({ samples: new Float32Array(RATE).fill(Number.NaN), sampleRate: RATE }));
 		setup({ samples: word(level(0.3)), sampleRate: RATE }, { loadModel, decode });
 		await recordOnce();

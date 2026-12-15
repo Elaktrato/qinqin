@@ -4,10 +4,9 @@ import { join } from 'node:path';
 import type { LinkedAccounts } from '#lib/api/oidc.ts';
 import { canUnlink, linkedRows, linkedSectionShown } from './linkedView';
 
-const fixture = JSON.parse(readFileSync(join(__dirname, '../../../../../docs/contracts/auth/oidc.json'), 'utf8')) as Record<
-	string,
-	{ body: unknown }
->;
+const fixture = JSON.parse(
+	readFileSync(join(__dirname, '../../../../../docs/contracts/auth/oidc.json'), 'utf8')
+) as Record<string, { body: unknown }>;
 const list = fixture.list.body as LinkedAccounts;
 
 describe('linkedRows', () => {
@@ -15,7 +14,18 @@ describe('linkedRows', () => {
 		const data: LinkedAccounts = {
 			...list,
 			providers: [...list.providers, { slug: 'google', name: 'Google' }],
-			links: [...list.links, { id: 9, providerId: 7, slug: 'old', name: 'Old SSO', email: null, createdAt: '2026-11-01T00:00:00Z', lastUsedAt: null }]
+			links: [
+				...list.links,
+				{
+					id: 9,
+					providerId: 7,
+					slug: 'old',
+					name: 'Old SSO',
+					email: null,
+					createdAt: '2026-11-01T00:00:00Z',
+					lastUsedAt: null
+				}
+			]
 		};
 		const rows = linkedRows(data, new Date('2026-12-02T13:00:00Z'), 'UTC');
 		expect(rows.map((r) => [r.slug, r.link?.id ?? null, r.canLink])).toEqual([

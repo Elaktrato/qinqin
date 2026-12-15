@@ -33,7 +33,10 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 }));
 vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: () => ({ clock: {} }) }));
 vi.mock('../flashcards/decks/deckStats', () => ({ scheduleIndex: vi.fn(() => new Map()) }));
-vi.mock('#lib/api/lookup.ts', async (orig) => ({ ...(await orig<typeof import('#lib/api/lookup.ts')>()), lookupAt: vi.fn() }));
+vi.mock('#lib/api/lookup.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/lookup.ts')>()),
+	lookupAt: vi.fn()
+}));
 
 import { goto } from '$app/navigation';
 import { addBookmark, getBook, getChapter, listBookmarks, listHighlights, setPosition } from '#lib/api/library.ts';
@@ -78,11 +81,21 @@ beforeEach(() => {
 	vi.stubGlobal('IntersectionObserver', FakeObserver);
 	ctx = testContext();
 	ctx.session.workspaces.set({
-		list: [{ id: 7, language: 'zh', name: '', settings: { reader: { readings: 'never', highlightWords: false } }, updatedAt: '' }],
+		list: [
+			{
+				id: 7,
+				language: 'zh',
+				name: '',
+				settings: { reader: { readings: 'never', highlightWords: false } },
+				updatedAt: ''
+			}
+		],
 		current: null
 	} as never);
 	vi.mocked(getBook).mockReset().mockResolvedValue(book());
-	vi.mocked(getChapter).mockReset().mockImplementation(async (_id, n) => ({ title: `Ch ${n}`, paragraphs: [[{ text: '你好世界' }]] }));
+	vi.mocked(getChapter)
+		.mockReset()
+		.mockImplementation(async (_id, n) => ({ title: `Ch ${n}`, paragraphs: [[{ text: '你好世界' }]] }));
 	vi.mocked(listBookmarks).mockClear();
 	vi.mocked(listHighlights).mockClear();
 	vi.mocked(setPosition).mockClear();
@@ -253,7 +266,13 @@ describe('BookReader rail', () => {
 
 describe('BookReader bookmarks', () => {
 	it('toggles the bookmark of the paragraph at the top of the screen', async () => {
-		vi.mocked(addBookmark).mockResolvedValue({ id: 5, bookId: 1, position: '0:0', label: '你好世界', createdAt: '' } as never);
+		vi.mocked(addBookmark).mockResolvedValue({
+			id: 5,
+			bookId: 1,
+			position: '0:0',
+			label: '你好世界',
+			createdAt: ''
+		} as never);
 		const { reader } = open();
 		await settle();
 		expect(reader.here).toBeNull();
@@ -289,7 +308,14 @@ describe('BookReader bookmarks', () => {
 });
 
 describe('BookReader lookup offline (#455)', () => {
-	const marked = { entryId: 5, term: '你好', matched: '你好', start: 0, end: 2, offline: true } as unknown as LookupResult;
+	const marked = {
+		entryId: 5,
+		term: '你好',
+		matched: '你好',
+		start: 0,
+		end: 2,
+		offline: true
+	} as unknown as LookupResult;
 
 	it('asks the kept dictionaries for the person signed in when the server cannot be reached', async () => {
 		vi.mocked(lookupAt).mockReset().mockRejectedValue(new TypeError('Failed to fetch'));
@@ -300,13 +326,15 @@ describe('BookReader lookup offline (#455)', () => {
 		expect(device).toHaveBeenCalledWith('zh', '你好世界', 0, undefined, ctx.session.user);
 	});
 
-	it('keeps the server\'s answer and its other errors', async () => {
+	it("keeps the server's answer and its other errors", async () => {
 		const device = vi.spyOn(ctx.session.offlineDictionaries, 'lookup').mockResolvedValue([marked]);
 		const { reader } = open();
 		await settle();
 		vi.mocked(lookupAt).mockReset().mockResolvedValue([]);
 		expect(await reader.lookup.find('zh', '世界', 0)).toEqual([]);
-		vi.mocked(lookupAt).mockReset().mockRejectedValue(Object.assign(new Error('nope'), { status: 400 }));
+		vi.mocked(lookupAt)
+			.mockReset()
+			.mockRejectedValue(Object.assign(new Error('nope'), { status: 400 }));
 		await expect(reader.lookup.find('zh', '你', 0)).rejects.toThrow('nope');
 		expect(device).not.toHaveBeenCalled();
 	});
@@ -325,7 +353,13 @@ describe('BookReader cleanup', () => {
 	});
 
 	it('the reader keys stop with the view', async () => {
-		vi.mocked(addBookmark).mockResolvedValue({ id: 5, bookId: 1, position: '0:0', label: '你好世界', createdAt: '' } as never);
+		vi.mocked(addBookmark).mockResolvedValue({
+			id: 5,
+			bookId: 1,
+			position: '0:0',
+			label: '你好世界',
+			createdAt: ''
+		} as never);
 		const { reader, destroy } = open();
 		await settle();
 		reader.topParagraph = 0;

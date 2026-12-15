@@ -25,7 +25,10 @@ async function answerAll(page: Page, testid: 'placement-know' | 'placement-unsur
 	}
 }
 
-test('the level check states its limits, estimates, writes nothing and starts a level session', async ({ page, learner }) => {
+test('the level check states its limits, estimates, writes nothing and starts a level session', async ({
+	page,
+	learner
+}) => {
 	await switchToChinese(page);
 	await page.goto('/settings?tab=known');
 	await expect(page.getByRole('heading', { name: 'Level check' })).toBeVisible();

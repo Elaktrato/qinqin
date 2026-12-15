@@ -83,4 +83,3 @@ export async function pruneSavedEventPages(
 		// A closed or denied cache: the stale pages only cost space.
 	}
 }
-

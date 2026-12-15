@@ -40,7 +40,10 @@
 			oninput={(event) => (state.value = event.currentTarget.value)}
 		/>
 	</div>
-	<label><input type="radio" {name} value="unlimited" bind:group={state.mode} /> {t('settings.limitField.unlimited')}</label>
+	<label>
+		<input type="radio" {name} value="unlimited" bind:group={state.mode} />
+		{t('settings.limitField.unlimited')}
+	</label>
 </fieldset>
 
 <style>

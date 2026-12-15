@@ -77,8 +77,8 @@ describe('credentialJSON', () => {
 			}
 		} as unknown as PublicKeyCredential;
 		const json = credentialJSON(cred) as Record<string, unknown>;
-		const want = (fixture.login_finish as unknown as { request: { body: { credential: Record<string, unknown> } } }).request.body
-			.credential;
+		const want = (fixture.login_finish as unknown as { request: { body: { credential: Record<string, unknown> } } })
+			.request.body.credential;
 		expect(json.rawId).toBe(want.rawId);
 		expect(json.response).toStrictEqual(want.response);
 		expect(json.clientExtensionResults).toStrictEqual({});
@@ -89,19 +89,32 @@ describe('credentialJSON', () => {
 			rawId: buf('cred'),
 			type: 'public-key',
 			getClientExtensionResults: () => ({}),
-			response: { clientDataJSON: buf('{}'), attestationObject: buf('att'), getTransports: () => ['internal', 'hybrid'] }
+			response: {
+				clientDataJSON: buf('{}'),
+				attestationObject: buf('att'),
+				getTransports: () => ['internal', 'hybrid']
+			}
 		} as unknown as PublicKeyCredential;
 		const json = credentialJSON(cred) as { response: Record<string, unknown> };
-		expect(json.response).toStrictEqual({ clientDataJSON: 'e30', attestationObject: 'YXR0', transports: ['internal', 'hybrid'] });
+		expect(json.response).toStrictEqual({
+			clientDataJSON: 'e30',
+			attestationObject: 'YXR0',
+			transports: ['internal', 'hybrid']
+		});
 	});
 });
 
 describe('passkeysSupported', () => {
 	it('needs PublicKeyCredential and navigator.credentials', () => {
 		expect(passkeysSupported({} as Window)).toBe(false);
-		expect(passkeysSupported({ PublicKeyCredential: function () {}, navigator: {} } as unknown as Window)).toBe(false);
+		expect(passkeysSupported({ PublicKeyCredential: function () {}, navigator: {} } as unknown as Window)).toBe(
+			false
+		);
 		expect(
-			passkeysSupported({ PublicKeyCredential: function () {}, navigator: { credentials: { get() {}, create() {} } } } as unknown as Window)
+			passkeysSupported({
+				PublicKeyCredential: function () {},
+				navigator: { credentials: { get() {}, create() {} } }
+			} as unknown as Window)
 		).toBe(true);
 	});
 });

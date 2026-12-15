@@ -59,19 +59,29 @@ describe('MilestoneCard', () => {
 		expect(container.querySelector('[role="status"]')?.textContent).toBe('You have reached 14 milestones');
 		const items = [r('streak:7', '2026-11-16'), r('reviews:1000', '2026-11-03')];
 		await rerender({ view: view({ kind: 'recent', items, ids: [] }), ondismiss: () => {} });
-		expect(container.querySelector('[role="status"]')?.textContent).toBe('2 milestones reached: 7-day streak, 1,000 reviews');
+		expect(container.querySelector('[role="status"]')?.textContent).toBe(
+			'2 milestones reached: 7-day streak, 1,000 reviews'
+		);
 	});
 
 	it('the heading level follows the page (h3 inside the Week section)', () => {
 		const items = [r('streak:7', '2026-11-16')];
-		render(MilestoneCard, { view: view({ kind: 'recent', items, ids: ['streak:7'] }), ondismiss: () => {}, headingLevel: 3 });
+		render(MilestoneCard, {
+			view: view({ kind: 'recent', items, ids: ['streak:7'] }),
+			ondismiss: () => {},
+			headingLevel: 3
+		});
 		const heading = screen.getByRole('heading', { level: 3, name: 'Milestone reached' });
 		expect(document.querySelector('section')?.getAttribute('aria-labelledby')).toBe(heading.id);
 	});
 
 	it('recent: names each milestone with its date, in a labelled section', () => {
 		const items = [r('streak:7', '2026-11-16'), r('reviews:1000', '2026-11-03')];
-		render(MilestoneCard, { view: view({ kind: 'recent', items, ids: items.map((i) => i.id) }), ondismiss: () => {}, locale: 'en-GB' });
+		render(MilestoneCard, {
+			view: view({ kind: 'recent', items, ids: items.map((i) => i.id) }),
+			ondismiss: () => {},
+			locale: 'en-GB'
+		});
 		const section = document.querySelector('section')!;
 		const heading = screen.getByRole('heading', { level: 2, name: '2 milestones reached' });
 		expect(section.getAttribute('aria-labelledby')).toBe(heading.id);
@@ -82,7 +92,11 @@ describe('MilestoneCard', () => {
 	});
 
 	it('summary: three names, "and N more" and the link to the history', () => {
-		const named = [r('journal-entries:1', '2026-11-15'), r('days-active:10', '2026-11-14'), r('streak:3', '2026-11-13')];
+		const named = [
+			r('journal-entries:1', '2026-11-15'),
+			r('days-active:10', '2026-11-14'),
+			r('streak:3', '2026-11-13')
+		];
 		render(MilestoneCard, {
 			view: view({ kind: 'summary', count: 14, named, more: 11, ids: [] }),
 			ondismiss: () => {},

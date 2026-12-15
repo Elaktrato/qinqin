@@ -61,7 +61,7 @@ export async function loadForecast(
 	}
 	const flash = flashcardAmounts(own, ctx.day.dayOf);
 
-	let plan: PlanView | null = null;
+	let plan: PlanView | null;
 	try {
 		plan = await loadStudyPlan(session, workspace, features, at);
 	} catch {

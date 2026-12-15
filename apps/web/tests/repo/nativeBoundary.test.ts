@@ -22,7 +22,9 @@ describe('the native shell boundary (record 0010)', () => {
 		.filter((f) => !f.path.startsWith('lib/native/') && !/\.test\.(ts|svelte)$/.test(f.path));
 
 	it('no file outside lib/native imports @capacitor/* or reads the Capacitor global', () => {
-		const offenders = files.filter((f) => /@capacitor\/|\bwindow\.Capacitor\b|\bglobalThis\.Capacitor\b/.test(f.text)).map((f) => f.path);
+		const offenders = files
+			.filter((f) => /@capacitor\/|\bwindow\.Capacitor\b|\bglobalThis\.Capacitor\b/.test(f.text))
+			.map((f) => f.path);
 		expect(offenders).toEqual([]);
 	});
 

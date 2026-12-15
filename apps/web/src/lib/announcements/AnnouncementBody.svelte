@@ -8,8 +8,9 @@
 </script>
 
 <p class="body">
-	{#each segments as s, i (i)}{#if 'link' in s}<a href={s.link} target="_blank" rel="noopener noreferrer nofollow">{s.link}</a
-			>{:else}{s.text}{/if}{/each}
+	{#each segments as s, i (i)}{#if 'link' in s}<a href={s.link} target="_blank" rel="noopener noreferrer nofollow">
+				{s.link}
+			</a>{:else}{s.text}{/if}{/each}
 </p>
 
 <style>

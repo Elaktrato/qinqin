@@ -87,10 +87,17 @@
 		}
 	}
 
-	const shownLanguage = $derived(back ? (language || back.language) : '');
+	const shownLanguage = $derived(back ? language || back.language : '');
 	const rows = $derived(back ? readBackRows({ ...back, language: shownLanguage }) : []);
 	const languageOptions = $derived([
-		...(back?.fileLanguage ? [{ value: '', label: t('settings.dictionaryAdd.fromFile', { language: languageLabel(back.fileLanguage) }) }] : [{ value: '', label: t('settings.dictionaryAdd.chooseLanguage') }]),
+		...(back?.fileLanguage
+			? [
+					{
+						value: '',
+						label: t('settings.dictionaryAdd.fromFile', { language: languageLabel(back.fileLanguage) })
+					}
+				]
+			: [{ value: '', label: t('settings.dictionaryAdd.chooseLanguage') }]),
 		...languages.map((code) => ({ value: code, label: languageLabel(code) }))
 	]);
 </script>
@@ -99,11 +106,23 @@
 	<StateNote kind="off" layout="inline" title={t('settings.screens.dictionaryAdd')} text={t('packs.scoped.denied')} />
 {:else}
 	<div class="add">
-		<input bind:this={input} class="visually-hidden" type="file" accept=".zip,application/zip" tabindex="-1" aria-hidden="true" onchange={choose} />
+		<input
+			bind:this={input}
+			class="visually-hidden"
+			type="file"
+			accept=".zip,application/zip"
+			tabindex="-1"
+			aria-hidden="true"
+			onchange={choose}
+		/>
 		<Section>
 			<Row
 				label={file ? file.name : t('settings.dictionaryAdd.choose')}
-				sub={reading ? t('settings.dictionaryAdd.reading') : file ? undefined : t('settings.dictionaryAdd.chooseSub')}
+				sub={reading
+					? t('settings.dictionaryAdd.reading')
+					: file
+						? undefined
+						: t('settings.dictionaryAdd.chooseSub')}
 				onclick={() => input?.click()}
 				disabled={reading || installing}
 			/>
@@ -111,16 +130,29 @@
 
 		{#if !file}
 			<Section title={t('settings.dictionaryAdd.formats')}>
-				<Row label={t('settings.dictionaryAdd.yomitan')} sub={t('settings.dictionaryAdd.yomitanSub')} value=".zip" />
+				<Row
+					label={t('settings.dictionaryAdd.yomitan')}
+					sub={t('settings.dictionaryAdd.yomitanSub')}
+					value=".zip"
+				/>
 				<Row label={t('settings.dictionaryAdd.pack')} sub={t('settings.dictionaryAdd.packSub')} value=".zip" />
-				{#if admin}<Row label={t('settings.dictionaryAdd.forEveryone')} sub={t('settings.dictionaryAdd.forEveryoneSub')} href="/settings?tab=admin&amp;section=packs" />{/if}
+				{#if admin}<Row
+						label={t('settings.dictionaryAdd.forEveryone')}
+						sub={t('settings.dictionaryAdd.forEveryoneSub')}
+						href="/settings?tab=admin&amp;section=packs"
+					/>{/if}
 			</Section>
 		{/if}
 
 		{#if needLanguage}
 			<Section>
 				<p class="note">{t('settings.dictionaryAdd.languageNeeded')}</p>
-				<Select label={t('packs.upload.language')} bind:value={language} options={languageOptions} onchange={() => language && void read()} />
+				<Select
+					label={t('packs.upload.language')}
+					bind:value={language}
+					options={languageOptions}
+					onchange={() => language && void read()}
+				/>
 			</Section>
 		{/if}
 
@@ -133,21 +165,27 @@
 					<Select label={t('packs.upload.language')} bind:value={language} options={languageOptions} />
 				{/if}
 				{#if scopes.length > 1}
-					<InlineChoice label={t('settings.dictionaryAdd.installFor')} bind:value={scope} options={scopes.map((s) => ({ value: s.value, label: s.label }))} />
+					<InlineChoice
+						label={t('settings.dictionaryAdd.installFor')}
+						bind:value={scope}
+						options={scopes.map((s) => ({ value: s.value, label: s.label }))}
+					/>
 				{:else if chosen}
 					<Row label={t('settings.dictionaryAdd.installFor')} value={chosen.label} />
 				{/if}
 			</Section>
 			{#if !back.fits}
-				<p class="error" role="alert">{t('settings.dictionaryAdd.noRoom', { size: formatBytes(back.bytes) })}</p>
+				<p class="error" role="alert">
+					{t('settings.dictionaryAdd.noRoom', { size: formatBytes(back.bytes) })}
+				</p>
 			{/if}
 		{/if}
 
 		<p class="note">{t('settings.dictionaryAdd.note')}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<Button variant="primary" wide disabled={!back || !back.fits || reading} busy={installing} onclick={install}
-			>{installing ? t('packs.scoped.adding') : t('settings.dictionaryAdd.install')}</Button
-		>
+		<Button variant="primary" wide disabled={!back || !back.fits || reading} busy={installing} onclick={install}>
+			{installing ? t('packs.scoped.adding') : t('settings.dictionaryAdd.install')}
+		</Button>
 	</div>
 {/if}
 

@@ -11,7 +11,10 @@ import GradedPanel from './GradedPanel.svelte';
 
 const ZH = (fixture.answer.texts as GradedText[]).filter((t) => t.language === 'zh');
 
-function open(props: { books?: Record<string, Book | null>; busy?: string | null; onread?: (t: GradedText) => void } = {}, settings: Record<string, unknown> = {}) {
+function open(
+	props: { books?: Record<string, Book | null>; busy?: string | null; onread?: (t: GradedText) => void } = {},
+	settings: Record<string, unknown> = {}
+) {
 	const ctx = testContext();
 	const ws: Workspace = { id: 1, language: 'zh', name: '', settings, updatedAt: 't' };
 	updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
@@ -36,7 +39,9 @@ describe('GradedPanel (#231)', () => {
 		open();
 		const list = await screen.findByTestId('graded-texts');
 		expect(gradedCatalogue).toHaveBeenCalledWith('zh');
-		const items = within(list).getAllByRole('listitem').filter((li) => li.parentElement === list);
+		const items = within(list)
+			.getAllByRole('listitem')
+			.filter((li) => li.parentElement === list);
 		expect(items).toHaveLength(ZH.length);
 		const first = items[0];
 		expect(first.textContent).toContain(ZH[0].title);
@@ -52,7 +57,11 @@ describe('GradedPanel (#231)', () => {
 		const group = screen.getByRole('radiogroup', { name: 'Level' });
 		const levels = [...new Set(ZH.map((t) => t.level))];
 		const names = levels.map((l) => ZH.find((t) => t.level === l)!.levelName);
-		expect(within(group).getAllByRole('radio').map((o) => o.textContent)).toEqual(['All levels', ...names]);
+		expect(
+			within(group)
+				.getAllByRole('radio')
+				.map((o) => o.textContent)
+		).toEqual(['All levels', ...names]);
 		await fireEvent.click(within(group).getByRole('radio', { name: names[1] }));
 		const list = screen.getByTestId('graded-texts');
 		const titles = within(list)

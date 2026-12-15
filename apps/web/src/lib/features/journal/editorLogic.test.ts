@@ -17,7 +17,16 @@ import {
 import type { Annotation } from './types';
 
 function ann(id: string): Annotation {
-	return { id, quote: id, prefix: '', suffix: '', correction: 'x', explanation: '', category: 'other', kind: 'mistake' };
+	return {
+		id,
+		quote: id,
+		prefix: '',
+		suffix: '',
+		correction: 'x',
+		explanation: '',
+		category: 'other',
+		kind: 'mistake'
+	};
 }
 
 describe('aiButtonGate', () => {
@@ -64,7 +73,6 @@ describe('aiButtonGate', () => {
 		expect(gate.hint).toBeNull();
 	});
 });
-
 
 describe('listedAnnotations', () => {
 	it('keeps the review order and leaves out missing ones', () => {
@@ -141,7 +149,6 @@ describe('tooLongHint', () => {
 		expect(tooLongHint(5001)).toMatch(/shorten|review/i);
 	});
 });
-
 
 describe('plain text for the server (#199 fix wave)', () => {
 	it('plainText strips the control characters the server refuses, keeping line breaks and tabs', () => {

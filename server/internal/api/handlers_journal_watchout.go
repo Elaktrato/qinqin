@@ -36,14 +36,14 @@ func (s *studyAPI) handleJournalWatchOut(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	point := view.Pack.PackID + ":" + view.Lesson.ID
 	answer := watchOutAnswer{Point: point, Items: []journal.GrammarMistake{}}
 	language, err := workspaces.Language(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if primarySubtag(language) != primarySubtag(view.Pack.Language) {
@@ -52,13 +52,13 @@ func (s *studyAPI) handleJournalWatchOut(w http.ResponseWriter, r *http.Request)
 	}
 	mistakes, err := journal.GrammarMistakes(r.Context(), s.db, userID, ws)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	if len(mistakes) > 0 {
 		ix, err := grammar.LoadFormIndex(r.Context(), s.db, view.Pack.Language)
 		if err != nil {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		for _, m := range mistakes {

@@ -5,7 +5,10 @@ import type { EntryPicture as Picture } from '#lib/api/images.ts';
 import type { Workspace } from '#lib/api/types.ts';
 
 const { entryPicture } = vi.hoisted(() => ({ entryPicture: vi.fn() }));
-vi.mock('#lib/api/images.ts', async (original) => ({ ...(await original<typeof import('#lib/api/images.ts')>()), entryPicture }));
+vi.mock('#lib/api/images.ts', async (original) => ({
+	...(await original<typeof import('#lib/api/images.ts')>()),
+	entryPicture
+}));
 
 import EntryPicture from './EntryPicture.svelte';
 

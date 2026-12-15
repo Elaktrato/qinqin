@@ -33,7 +33,7 @@ describe('root layout load in a workspace (#297)', () => {
 		fetchSpy.mockRestore();
 	});
 
-	it('a cookie session (#377: the session key, no legacy token) is signed in too: the workspace\'s language (#484)', async () => {
+	it("a cookie session (#377: the session key, no legacy token) is signed in too: the workspace's language (#484)", async () => {
 		localStorage.setItem('qinqin.sessionKey', 'key');
 		localStorage.setItem('qinqin.workspace', '7');
 		localStorage.setItem('qq.interfaceLanguage', 'en');

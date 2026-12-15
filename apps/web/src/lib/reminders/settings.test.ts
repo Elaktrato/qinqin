@@ -21,7 +21,8 @@ describe('docs/contracts/reminders/settings.json quietHours', () => {
 		it(`${JSON.stringify(c.quiet)} at ${c.at} is ${c.inside ? 'inside' : 'outside'}`, () =>
 			expect(inQuietHours(c.quiet, c.at)).toBe(c.inside));
 	}
-	it('a malformed time is never quiet', () => expect(inQuietHours({ start: '22:00', end: '08:00' }, 'x')).toBe(false));
+	it('a malformed time is never quiet', () =>
+		expect(inQuietHours({ start: '22:00', end: '08:00' }, 'x')).toBe(false));
 });
 
 describe('withReminderSettings', () => {
@@ -34,15 +35,21 @@ describe('withReminderSettings', () => {
 		expect(withReminderSettings({ version: 0, a: 1 }, {})).toEqual({ version: 1, a: 1 });
 	});
 	it('merges kinds and channels into what is stored', () => {
-		const next = withReminderSettings({ version: 1, kinds: { due: false, other: 1 }, channels: { email: true } }, {
-			kinds: { goal: false },
-			channels: { push: true }
-		});
+		const next = withReminderSettings(
+			{ version: 1, kinds: { due: false, other: 1 }, channels: { email: true } },
+			{
+				kinds: { goal: false },
+				channels: { push: true }
+			}
+		);
 		expect(next.kinds).toEqual({ due: false, other: 1, goal: false });
 		expect(next.channels).toEqual({ email: true, push: true });
 	});
 	it('merges the people switches (#365) into what is stored', () => {
-		const next = withReminderSettings({ version: 1, people: { cheers: false, later: true } }, { people: { social: false } });
+		const next = withReminderSettings(
+			{ version: 1, people: { cheers: false, later: true } },
+			{ people: { social: false } }
+		);
 		expect(next.people).toEqual({ cheers: false, later: true, social: false });
 	});
 	it('writes times cleaned and quiet as given (null is none)', () => {
@@ -84,8 +91,13 @@ describe('saveReminderSettings', () => {
 describe('loadReminderRow', () => {
 	it('reads the settings and whether the row is from a newer version', async () => {
 		const { loadReminderRow } = await import('./settings');
-		expect(await loadReminderRow({ find: (async () => null) as never })).toEqual({ settings: defaultReminderSettings(), newer: false });
-		expect((await loadReminderRow({ find: (async () => ({ version: 1, enabled: true })) as never })).settings.enabled).toBe(true);
+		expect(await loadReminderRow({ find: (async () => null) as never })).toEqual({
+			settings: defaultReminderSettings(),
+			newer: false
+		});
+		expect(
+			(await loadReminderRow({ find: (async () => ({ version: 1, enabled: true })) as never })).settings.enabled
+		).toBe(true);
 		const newer = await loadReminderRow({ find: (async () => ({ version: 2, enabled: true })) as never });
 		expect(newer).toMatchObject({ newer: true });
 		expect(newer.settings.enabled).toBe(true);

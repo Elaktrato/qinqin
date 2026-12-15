@@ -110,8 +110,15 @@
 			{#if view === 'loading'}
 				<Skeleton shape="text" count={2} label={t('notes.loading')} />
 			{:else if view === 'error'}
-				<StateNote kind="error" layout="inline" text={t('notes.loadFailed')}
-					action={{ label: t('common.action.retry'), onclick: () => workspaceId !== null && load(workspaceId, entryId) }} />
+				<StateNote
+					kind="error"
+					layout="inline"
+					text={t('notes.loadFailed')}
+					action={{
+						label: t('common.action.retry'),
+						onclick: () => workspaceId !== null && load(workspaceId, entryId)
+					}}
+				/>
 			{:else if view === 'offline'}
 				<p class="hint" role="status" data-offline>{t('notes.offline')}</p>
 			{:else if view === 'empty'}
@@ -128,8 +135,12 @@
 					onkeydown={onKey}
 				/>
 				<div class="buttons">
-					<Button variant="filled" onclick={save} disabled={busy || !canSave(draft, note?.text ?? null)}>{t('common.action.save')}</Button>
-					<Button variant="plain" tone="muted" onclick={cancel} disabled={busy}>{t('common.action.cancel')}</Button>
+					<Button variant="filled" onclick={save} disabled={busy || !canSave(draft, note?.text ?? null)}>
+						{t('common.action.save')}
+					</Button>
+					<Button variant="plain" tone="muted" onclick={cancel} disabled={busy}>
+						{t('common.action.cancel')}
+					</Button>
 				</div>
 			{:else if note}
 				<div class="shown">
@@ -140,7 +151,14 @@
 					<p class="hint"><a href="#shared-note-{copiedFrom(note)}">{t('notes.copiedFrom')}</a></p>
 				{/if}
 				<div class="buttons">
-					<Button variant="plain" tone="danger" aria-label={t('notes.delete')} onclick={() => (view = 'confirmDelete')}>{t('common.action.delete')}</Button>
+					<Button
+						variant="plain"
+						tone="danger"
+						aria-label={t('notes.delete')}
+						onclick={() => (view = 'confirmDelete')}
+					>
+						{t('common.action.delete')}
+					</Button>
 				</div>
 			{/if}
 			{#if actionError}
@@ -152,7 +170,7 @@
 		open={view === 'confirmDelete'}
 		title={t('notes.confirmDelete')}
 		confirmLabel={t('common.action.delete')}
-		busy={busy}
+		{busy}
 		oncancel={() => (view = 'show')}
 		onconfirm={() => void remove()}
 	/>

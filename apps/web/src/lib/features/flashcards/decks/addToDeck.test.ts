@@ -17,7 +17,14 @@ interface Case {
 	rawCards: StudyCard[];
 	unreadable?: string[];
 	settings?: { newOrder: { by: 'frequency' }; exists: boolean };
-	expected: { deck: Deck | null; writes: StudyCard[]; created: number; joined: number; skipped: number; unreadable?: number };
+	expected: {
+		deck: Deck | null;
+		writes: StudyCard[];
+		created: number;
+		joined: number;
+		skipped: number;
+		unreadable?: number;
+	};
 }
 
 const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
@@ -63,7 +70,11 @@ describe('add to deck contract', () => {
 });
 
 describe('add to deck idempotence', () => {
-	const target = { id: 'd-lvl-x-00000000', name: 'X · L1', source: { type: 'level' as const, packId: 'x', level: 'L1' } };
+	const target = {
+		id: 'd-lvl-x-00000000',
+		name: 'X · L1',
+		source: { type: 'level' as const, packId: 'x', level: 'L1' }
+	};
 	const items = [1, 2, 3].map((entryId) => ({ entryId, written: `w${entryId}` }));
 	const now = new Date('2026-03-10T12:00:00.000Z');
 
@@ -92,10 +103,18 @@ describe('add to deck idempotence', () => {
 	});
 
 	it('a joined word is skipped on the next add', () => {
-		const raw: StudyCard[] = [{ id: 'c-vocab-1', kind: 'vocab', entryId: 1, deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' }];
+		const raw: StudyCard[] = [
+			{ id: 'c-vocab-1', kind: 'vocab', entryId: 1, deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' }
+		];
 		const first = planAddToDeck({ items: [items[0]], target, existingDeck: null, rawCards: raw, now });
 		const state = apply(first, null, raw);
-		const second = planAddToDeck({ items: [items[0]], target, existingDeck: state.deck, rawCards: state.cards, now });
+		const second = planAddToDeck({
+			items: [items[0]],
+			target,
+			existingDeck: state.deck,
+			rawCards: state.cards,
+			now
+		});
 		expect(second.writes).toEqual([]);
 		expect(second.skipped).toBe(1);
 	});
@@ -118,11 +137,20 @@ describe('addPlanRows', () => {
 		expect(addPlanRows(plan).map(keyOf)).toEqual(['decks:d1', 'cards:c-vocab-1']);
 		expect(addPlanRows({ ...plan, deck: null }).map(keyOf)).toEqual(['cards:c-vocab-1']);
 		// Typed rows only, never a plugin-data row.
-		expect(addPlanRows(plan)[1]).toMatchObject({ collection: 'cards', row: { id: 'c-vocab-1', entryId: 1, written: 'a', extra: {} } });
+		expect(addPlanRows(plan)[1]).toMatchObject({
+			collection: 'cards',
+			row: { id: 'c-vocab-1', entryId: 1, written: 'a', extra: {} }
+		});
 	});
 
 	it('stamps after the stored row and echoes its extra (a joined card keeps a newer client member)', () => {
-		const card = { id: 'c-vocab-1', kind: 'vocab' as const, entryId: 1, deckIds: ['general'], createdAt: '2026-01-01T00:00:00Z' };
+		const card = {
+			id: 'c-vocab-1',
+			kind: 'vocab' as const,
+			entryId: 1,
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00Z'
+		};
 		const plan = planAddToDeck({
 			items: [{ entryId: 1, written: 'a' }],
 			target: { id: 'd1', name: 'D' },
@@ -162,7 +190,15 @@ describe('add with known words skipped and a deck setting (#75)', () => {
 	const settings = { newOrder: { by: 'frequency' as const }, exists: false };
 
 	it('leaves known entries out, counts them, and writes the deck setting', () => {
-		const plan = planAddToDeck({ items, target, existingDeck: null, rawCards: [], now, exclude: new Set([2]), settings });
+		const plan = planAddToDeck({
+			items,
+			target,
+			existingDeck: null,
+			rawCards: [],
+			now,
+			exclude: new Set([2]),
+			settings
+		});
 		expect(plan.writes.map((c) => c.entryId)).toEqual([1, 3, 4]);
 		expect(plan.writes.map((c) => c.createdAt)).toEqual([
 			'2026-11-16T12:00:00.000Z',
@@ -189,7 +225,15 @@ describe('add with known words skipped and a deck setting (#75)', () => {
 	});
 
 	it('writes no deck setting when a live one exists, and a re-add writes nothing', () => {
-		const first = planAddToDeck({ items, target, existingDeck: null, rawCards: [], now, exclude: new Set([2]), settings });
+		const first = planAddToDeck({
+			items,
+			target,
+			existingDeck: null,
+			rawCards: [],
+			now,
+			exclude: new Set([2]),
+			settings
+		});
 		const again = planAddToDeck({
 			items,
 			target,

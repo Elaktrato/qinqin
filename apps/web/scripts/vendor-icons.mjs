@@ -33,10 +33,14 @@ export function checkPackage(dir, licenceCopy) {
 	const problems = [];
 	const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
 	if (pkg.version !== PINNED_VERSION) {
-		problems.push(`lucide-static ${pkg.version} is not the pinned ${PINNED_VERSION}: change PINNED_VERSION on purpose`);
+		problems.push(
+			`lucide-static ${pkg.version} is not the pinned ${PINNED_VERSION}: change PINNED_VERSION on purpose`
+		);
 	}
 	if (!readFileSync(join(dir, 'LICENSE')).equals(readFileSync(licenceCopy))) {
-		problems.push(`the package LICENSE differs from ${licenceCopy}: copy it byte for byte and update its hash in lucide.test.ts`);
+		problems.push(
+			`the package LICENSE differs from ${licenceCopy}: copy it byte for byte and update its hash in lucide.test.ts`
+		);
 	}
 	return problems;
 }
@@ -78,6 +82,8 @@ export const WANTED = {
 	filters: 'sliders-horizontal',
 	flag: 'flag',
 	forward: 'chevron-right',
+	'full-screen': 'maximize',
+	'full-screen-exit': 'minimize',
 	graded: 'chart-no-axes-column-increasing',
 	grip: 'grip-vertical',
 	grammar: 'spell-check',
@@ -117,6 +123,7 @@ export const WANTED = {
 	reader: 'book-open',
 	refresh: 'refresh-cw',
 	repeat: 'repeat',
+	replay: 'repeat-1',
 	reset: 'rotate-ccw',
 	search: 'search',
 	select: 'square-check',
@@ -139,6 +146,7 @@ export const WANTED = {
 	user: 'circle-user',
 	'user-add': 'user-plus',
 	'user-off': 'user-x',
+	video: 'clapperboard',
 	web: 'globe',
 	words: 'case-sensitive',
 	workspace: 'languages'
@@ -170,8 +178,15 @@ function main() {
 		'/** Our name → the Lucide icon it draws (for the credits and the tests). */',
 		'export const LUCIDE_NAMES = {'
 	];
-	for (const [ours, theirs] of Object.entries(WANTED)) lines.push(`\t${JSON.stringify(ours)}: ${JSON.stringify(theirs)},`);
-	lines.push('} as const;', '', 'export type IconName = keyof typeof LUCIDE_NAMES;', '', 'export const ICONS: Record<IconName, IconElement[]> = {');
+	for (const [ours, theirs] of Object.entries(WANTED))
+		lines.push(`\t${JSON.stringify(ours)}: ${JSON.stringify(theirs)},`);
+	lines.push(
+		'} as const;',
+		'',
+		'export type IconName = keyof typeof LUCIDE_NAMES;',
+		'',
+		'export const ICONS: Record<IconName, IconElement[]> = {'
+	);
 	for (const [ours, theirs] of Object.entries(WANTED)) {
 		const icon = nodes[theirs];
 		if (!icon) throw new Error(`lucide-static ${pkg.version} has no icon ${theirs}`);

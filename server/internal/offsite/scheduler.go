@@ -45,7 +45,7 @@ func (r *Runner) Tick(ctx context.Context) {
 	if errors.Is(err, ErrRunning) || err != nil {
 		return
 	}
-	job.Backup(ctx)
+	_ = job.Backup(ctx) // the run log holds the outcome
 }
 
 // Run checks the schedule every interval until ctx ends.

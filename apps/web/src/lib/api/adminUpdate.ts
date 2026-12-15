@@ -64,6 +64,8 @@ export type ApplyBlocked =
 export type ProviderFailure = 'unreachable' | 'blocked' | 'timeout' | 'unauthorized' | 'rejected' | 'not_writable';
 export type AttemptState = 'requested' | 'sent' | 'rejected' | 'completed' | 'older' | 'timed_out';
 export type ImagePinning = 'unknown' | 'moving' | 'release' | 'other';
+/** What an update did with maintenance mode (#380): '' left it alone (it was already on). */
+export type AttemptMaintenance = '' | 'on' | 'ended' | 'held';
 
 export interface UpdateAttempt {
 	id: number;
@@ -81,6 +83,7 @@ export interface UpdateAttempt {
 	error?: string;
 	finishedAt: string | null;
 	resultVersion?: string;
+	maintenance: AttemptMaintenance;
 }
 
 export interface ApplyStatus {
@@ -94,7 +97,14 @@ export interface ApplyStatus {
 	running: UpdateAttempt | null;
 	agent: { nonce: string; state: 'running' | 'done' | 'failed'; at: string; message?: string } | null;
 	attempts: UpdateAttempt[];
-	seed: { available: boolean; due: string[]; running: boolean; lastRunAt: string | null; lastCount: number; failed: boolean };
+	seed: {
+		available: boolean;
+		due: string[];
+		running: boolean;
+		lastRunAt: string | null;
+		lastCount: number;
+		failed: boolean;
+	};
 	waitSeconds: number;
 }
 

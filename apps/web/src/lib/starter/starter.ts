@@ -85,7 +85,11 @@ function stageOfPoints(profile: StarterProfile, word: StarterWord, points: numbe
  * replayStarter derives a word's stage from its card's reviews (contract starter/stages): replayed in time
  * order; a review with an unreadable time or a grade outside 1-4 is skipped.
  */
-export function replayStarter(profile: StarterProfile, word: StarterWord, reviews: readonly StarterReview[]): StarterProgress {
+export function replayStarter(
+	profile: StarterProfile,
+	word: StarterWord,
+	reviews: readonly StarterReview[]
+): StarterProgress {
 	const rows = reviews
 		.map((r) => ({ ms: Date.parse(r.at), grade: r.grade }))
 		.filter((r) => Number.isFinite(r.ms) && (r.grade === 1 || r.grade === 2 || r.grade === 3 || r.grade === 4))
@@ -125,18 +129,60 @@ export interface StageSpec {
 }
 
 const JA_STAGES: readonly StageSpec[] = [
-	{ stage: 1, picture: 'shown', main: 'romanisation', annotation: 'none', forced: { picture: 'always', reading: 'never' } },
-	{ stage: 2, picture: 'shown', main: 'reading', annotation: 'romanisation', forced: { picture: 'always', reading: 'never' } },
-	{ stage: 3, picture: 'shown', main: 'reading', annotation: 'none', forced: { picture: 'always', reading: 'never' } },
+	{
+		stage: 1,
+		picture: 'shown',
+		main: 'romanisation',
+		annotation: 'none',
+		forced: { picture: 'always', reading: 'never' }
+	},
+	{
+		stage: 2,
+		picture: 'shown',
+		main: 'reading',
+		annotation: 'romanisation',
+		forced: { picture: 'always', reading: 'never' }
+	},
+	{
+		stage: 3,
+		picture: 'shown',
+		main: 'reading',
+		annotation: 'none',
+		forced: { picture: 'always', reading: 'never' }
+	},
 	{ stage: 4, picture: 'hint', main: 'reading', annotation: 'none', forced: { picture: 'hint', reading: 'never' } },
-	{ stage: 5, picture: 'hint', main: 'written', annotation: 'reading', forced: { picture: 'hint', reading: 'never' } },
+	{
+		stage: 5,
+		picture: 'hint',
+		main: 'written',
+		annotation: 'reading',
+		forced: { picture: 'hint', reading: 'never' }
+	},
 	{ stage: 6, picture: 'normal', main: 'written', annotation: 'none', forced: {} }
 ];
 
 const ZH_STAGES: readonly StageSpec[] = [
-	{ stage: 1, picture: 'shown', main: 'reading', annotation: 'none', forced: { picture: 'always', reading: 'never' } },
-	{ stage: 2, picture: 'shown', main: 'written', annotation: 'reading', forced: { picture: 'always', reading: 'never' } },
-	{ stage: 3, picture: 'hint', main: 'written', annotation: 'reading', forced: { picture: 'hint', reading: 'never' } },
+	{
+		stage: 1,
+		picture: 'shown',
+		main: 'reading',
+		annotation: 'none',
+		forced: { picture: 'always', reading: 'never' }
+	},
+	{
+		stage: 2,
+		picture: 'shown',
+		main: 'written',
+		annotation: 'reading',
+		forced: { picture: 'always', reading: 'never' }
+	},
+	{
+		stage: 3,
+		picture: 'hint',
+		main: 'written',
+		annotation: 'reading',
+		forced: { picture: 'hint', reading: 'never' }
+	},
 	{ stage: 4, picture: 'hint', main: 'written', annotation: 'none', forced: { picture: 'hint', reading: 'hint' } },
 	{ stage: 5, picture: 'normal', main: 'written', annotation: 'none', forced: {} }
 ];
@@ -157,7 +203,11 @@ export function isNormalStage(profile: StarterProfile, stage: number, word: Star
 }
 
 /** starterForcedHints: the hint modes a stage forces, for resolveHints. */
-export function starterForcedHints(profile: StarterProfile, stage: number, word: StarterWord): Partial<Record<HintKind, HintMode>> {
+export function starterForcedHints(
+	profile: StarterProfile,
+	stage: number,
+	word: StarterWord
+): Partial<Record<HintKind, HintMode>> {
 	return stageSpec(profile, stage, word).forced;
 }
 
@@ -190,7 +240,12 @@ function readingOf(entry: StarterEntryLike, type: string): Slot | null {
 type Shows = (type: string) => boolean;
 const SHOW_ALL: Shows = () => true;
 
-function slotFor(profile: StarterProfile, entry: StarterEntryLike, what: 'romanisation' | 'reading' | 'written', shows: Shows): Slot {
+function slotFor(
+	profile: StarterProfile,
+	entry: StarterEntryLike,
+	what: 'romanisation' | 'reading' | 'written',
+	shows: Shows
+): Slot {
 	const written: Slot = { text: entry.written, lang: studyLang(entry.language) };
 	if (what === 'written') return written;
 	// Japanese: the kana reading is shown as the dictionary stores it, so a loanword stays in katakana
@@ -249,7 +304,10 @@ export function stageNote(
 	let note: StageNote | null;
 	if (profile === 'ja') {
 		if (word.usuallyKana && s === final) return s === 4 ? 'normal' : null;
-		note = (['kana', 'noRomaji', 'pictureHint', 'kanji', 'normal'] as const).map((n) => (n === 'kana' && opts.katakana ? 'katakana' : n))[s - 2] ?? null;
+		note =
+			(['kana', 'noRomaji', 'pictureHint', 'kanji', 'normal'] as const).map((n) =>
+				n === 'kana' && opts.katakana ? 'katakana' : n
+			)[s - 2] ?? null;
 		// Hidden romaji (#284): the word started in kana, so neither change happened.
 		if (!shows('romaji') && (note === 'kana' || note === 'katakana' || note === 'noRomaji')) return null;
 		return note;

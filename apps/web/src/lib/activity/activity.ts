@@ -87,11 +87,7 @@ function windowLength(days: number): number {
  * windowStart is the first learner day `foldActivity` covers, so the
  * request can ask for exactly the window. An empty window starts today.
  */
-export function windowStart(
-	day: StudyDay,
-	now: Date = new Date(),
-	days: number = HEATMAP_DAYS
-): string {
+export function windowStart(day: StudyDay, now: Date = new Date(), days: number = HEATMAP_DAYS): string {
 	const windowDays = Math.max(1, windowLength(days));
 	return addDays(day.today(now.getTime()), -(windowDays - 1));
 }
@@ -187,7 +183,8 @@ export function sourcePoints(map: Map<string, DayActivity>): Record<string, numb
 /** The tooltip's vacation suffix: " · On vacation" or " · Vacation in 中文, 日本語". */
 function vacationNote(day: DayActivity, workspaceName: (id: number) => string): string {
 	if (day.vacation === 'all') return t('stats.activity.vacationAll');
-	if (day.vacation === 'some') return t('stats.activity.vacationIn', { workspaces: day.vacationIn.map(workspaceName).join(', ') });
+	if (day.vacation === 'some')
+		return t('stats.activity.vacationIn', { workspaces: day.vacationIn.map(workspaceName).join(', ') });
 	return '';
 }
 

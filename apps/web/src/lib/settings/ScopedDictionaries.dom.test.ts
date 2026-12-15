@@ -40,8 +40,12 @@ describe('ScopedDictionaries', () => {
 		const file = new File(['zip'], 'jitendex.zip', { type: 'application/zip' });
 		await fireEvent.change(input, { target: { files: [file] } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Add dictionary' }));
-		await vi.waitFor(() => expect(api.addScopedDictionary).toHaveBeenCalledWith('/api/account/dictionaries', file, ''));
-		expect((await screen.findByTestId('scoped-dictionaries')).textContent).toContain('Jitendex authors · CC BY-SA 4.0');
+		await vi.waitFor(() =>
+			expect(api.addScopedDictionary).toHaveBeenCalledWith('/api/account/dictionaries', file, '')
+		);
+		expect((await screen.findByTestId('scoped-dictionaries')).textContent).toContain(
+			'Jitendex authors · CC BY-SA 4.0'
+		);
 	});
 
 	it('removes a group dictionary only after the confirmation', async () => {
@@ -52,7 +56,9 @@ describe('ScopedDictionaries', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
 		expect(api.removeScopedDictionary).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove for good' }));
-		await vi.waitFor(() => expect(api.removeScopedDictionary).toHaveBeenCalledWith('/api/groups/7/dictionaries', 4));
+		await vi.waitFor(() =>
+			expect(api.removeScopedDictionary).toHaveBeenCalledWith('/api/groups/7/dictionaries', 4)
+		);
 		expect(await screen.findByTestId('scoped-dictionaries-empty')).toBeTruthy();
 		// Its senses are gone: course lessons read their glosses again.
 		expect(ctx.session.caches.courses.glosses.size).toBe(0);

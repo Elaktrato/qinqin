@@ -39,14 +39,21 @@
 	{#if kind === 'written' && entry.written}
 		<!-- The listening card's written form (#135): the word as it is written, asked for as a hint. -->
 		<!-- The label (with the interface's own colon) is read in the interface language; only the word is study text. -->
-		<p class="hint-written" data-hint="written"
-			><span class="visually-hidden">{writtenLabel[0]}</span><span lang={studyLang(entry.language)}>{entry.written}</span
-			><span class="visually-hidden">{writtenLabel[1]}</span></p
-		>
+		<p class="hint-written" data-hint="written">
+			<span class="visually-hidden">{writtenLabel[0]}</span><span lang={studyLang(entry.language)}>
+				{entry.written}
+			</span><span class="visually-hidden">{writtenLabel[1]}</span>
+		</p>
 	{/if}
 	{#if kind === 'romanisation' && hidden.length > 0}
 		<div class="hint-readings" data-hint="romanisation">
-			<ReadingTable readings={hidden} language={entry.language} label={t('flashcards.card.romanisation')} reveal compact />
+			<ReadingTable
+				readings={hidden}
+				language={entry.language}
+				label={t('flashcards.card.romanisation')}
+				reveal
+				compact
+			/>
 		</div>
 	{/if}
 {/each}

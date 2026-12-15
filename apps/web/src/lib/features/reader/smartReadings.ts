@@ -114,7 +114,9 @@ export function annotateParagraph(
  * hides (`keep`, useRomanisation().showsText typed by the script) is left out. The same list when none is.
  */
 export function shownPieces(pieces: Piece[], keep: (rt: string) => boolean): Piece[] {
-	return pieces.every((p) => p.rt === undefined || keep(p.rt)) ? pieces : pieces.filter((p) => p.rt === undefined || keep(p.rt));
+	return pieces.every((p) => p.rt === undefined || keep(p.rt))
+		? pieces
+		: pieces.filter((p) => p.rt === undefined || keep(p.rt));
 }
 
 /** shownRuns: a book's runs with the ruby of a hidden type taken off (the text stays). The same list when none is. */

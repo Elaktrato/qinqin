@@ -33,7 +33,10 @@ describe('Lately: the feeds of the person groups as one list (#364 part 2)', () 
 	});
 	it('orders a day by name, then the item, and stops at the cap', () => {
 		const many = Array.from({ length: LATELY_MAX + 4 }, (_, i) => item(10 + i, `m:${i}`, '2026-12-01'));
-		const out = mergeFeeds([{ groupId: 1, items: [item(5, 'x', '2026-12-01', 'Bo'), item(4, 'y', '2026-12-01', 'al'), ...many] }], 99);
+		const out = mergeFeeds(
+			[{ groupId: 1, items: [item(5, 'x', '2026-12-01', 'Bo'), item(4, 'y', '2026-12-01', 'al'), ...many] }],
+			99
+		);
 		expect(out).toHaveLength(LATELY_MAX);
 		expect(out.slice(0, 2).map((x) => x.item.username)).toEqual(['al', 'Bo']);
 	});
@@ -58,7 +61,16 @@ const ch = (over: Partial<Challenge>): Challenge => ({
 
 describe('the live challenge card', () => {
 	it('shows a running challenge the person takes part in, the one ending first', () => {
-		const me = { kind: 'reviews' as const, workspaceId: 1, language: 'zh', target: 80, course: '', unit: '', amount: 10, met: false };
+		const me = {
+			kind: 'reviews' as const,
+			workspaceId: 1,
+			language: 'zh',
+			target: 80,
+			course: '',
+			unit: '',
+			amount: 10,
+			met: false
+		};
 		const list = [
 			ch({ id: 1, end: '2026-12-20', me }),
 			ch({ id: 2, end: '2026-12-08', me }),
@@ -68,7 +80,9 @@ describe('the live challenge card', () => {
 		expect(liveChallenge(list, '2026-12-05')?.id).toBe(2);
 	});
 	it('else a running one of the person groups, else none', () => {
-		expect(liveChallenge([ch({ id: 3, end: '2026-12-06' }), ch({ id: 5, start: '2026-12-09' })], '2026-12-05')?.id).toBe(3);
+		expect(
+			liveChallenge([ch({ id: 3, end: '2026-12-06' }), ch({ id: 5, start: '2026-12-09' })], '2026-12-05')?.id
+		).toBe(3);
 		expect(liveChallenge([ch({ id: 5, start: '2026-12-09' })], '2026-12-05')).toBeNull();
 		expect(liveChallenge([], '2026-12-05')).toBeNull();
 	});

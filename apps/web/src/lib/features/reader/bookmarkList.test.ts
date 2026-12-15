@@ -1,13 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '#lib/api/client.ts';
 import type { Bookmark } from './bookmarks';
-import {
-	BookmarkList,
-	bookmarkKey,
-	inWidget,
-	isTextEntry,
-	type BookmarkApi
-} from './bookmarkList.svelte';
+import { BookmarkList, bookmarkKey, inWidget, isTextEntry, type BookmarkApi } from './bookmarkList.svelte';
 
 function mark(id: number, position: string, bookId = 1, label = `b${id}`): Bookmark {
 	return { id, bookId, position, label, createdAt: '2026-11-13T10:00:00Z' };
@@ -261,7 +255,11 @@ describe('bookmarkKey', () => {
 	});
 
 	it('treats only text-entry controls as typing', () => {
-		const el = (tagName: string, type?: string, isContentEditable = false) => ({ tagName, type, isContentEditable });
+		const el = (tagName: string, type?: string, isContentEditable = false) => ({
+			tagName,
+			type,
+			isContentEditable
+		});
 		for (const type of ['text', 'search', 'email', 'number', 'password', 'url', 'tel', 'date', undefined, '']) {
 			expect(isTextEntry(el('INPUT', type)), `input ${type}`).toBe(true);
 		}
@@ -301,16 +299,13 @@ describe('bookmarkKey', () => {
 	it('rejects while a listbox or menu is open anywhere, wherever focus is', () => {
 		const outside = { closest: () => null };
 		const openMenu = {
-			querySelector: (sel: string) =>
-				sel.split(',').some((s) => s.trim() === '[role="menu"]') ? {} : null
+			querySelector: (sel: string) => (sel.split(',').some((s) => s.trim() === '[role="menu"]') ? {} : null)
 		};
 		const openListbox = {
-			querySelector: (sel: string) =>
-				sel.split(',').some((s) => s.trim() === '[role="listbox"]') ? {} : null
+			querySelector: (sel: string) => (sel.split(',').some((s) => s.trim() === '[role="listbox"]') ? {} : null)
 		};
 		const openDialog = {
-			querySelector: (sel: string) =>
-				sel.split(',').some((s) => s.trim() === 'dialog[open]') ? {} : null
+			querySelector: (sel: string) => (sel.split(',').some((s) => s.trim() === 'dialog[open]') ? {} : null)
 		};
 		expect(inWidget(outside, openMenu)).toBe(true);
 		expect(inWidget(null, openListbox)).toBe(true);

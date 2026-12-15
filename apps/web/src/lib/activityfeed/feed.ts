@@ -23,7 +23,10 @@ export function titleIn(map: TitleMap | null, language: string): string {
 }
 
 /** itemMessage: the catalogue key and arguments an item reads as. */
-export function itemMessage(item: FeedItem, language: string): { key: MessageKey; args: Record<string, string | number> } {
+export function itemMessage(
+	item: FeedItem,
+	language: string
+): { key: MessageKey; args: Record<string, string | number> } {
 	const name = item.username;
 	const course = titleIn(item.course, language);
 	switch (item.kind) {
@@ -35,7 +38,10 @@ export function itemMessage(item: FeedItem, language: string): { key: MessageKey
 			if (item.part === null) return { key: 'groups.feed.item.graduated', args: { name, course } };
 			return { key: 'groups.feed.item.section', args: { name, part: titleIn(item.part, language), course } };
 		case 'level':
-			return { key: 'groups.feed.item.level', args: { name, level: item.level ?? '', scheme: item.scheme ?? '' } };
+			return {
+				key: 'groups.feed.item.level',
+				args: { name, level: item.level ?? '', scheme: item.scheme ?? '' }
+			};
 		case 'deck':
 			return { key: 'groups.feed.item.deck', args: { name, deck: item.deck?.name ?? '' } };
 	}

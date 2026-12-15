@@ -19,8 +19,22 @@ import { completeProvider, listLinkedAccounts, setFirstPassword, startProviderCo
 import { OIDC_FLOW_KEY } from './oidcFlow';
 import LinkedAccounts from './LinkedAccounts.svelte';
 
-const link = { id: 1, providerId: 1, slug: 'kc', name: 'Keycloak', email: 'carol@corp.example', createdAt: '2026-12-02T12:00:00Z', lastUsedAt: null };
-const passwordless = { available: true, providers: [{ slug: 'kc', name: 'Keycloak' }], links: [link], hasPassword: false, passkeys: 0 };
+const link = {
+	id: 1,
+	providerId: 1,
+	slug: 'kc',
+	name: 'Keycloak',
+	email: 'carol@corp.example',
+	createdAt: '2026-12-02T12:00:00Z',
+	lastUsedAt: null
+};
+const passwordless = {
+	available: true,
+	providers: [{ slug: 'kc', name: 'Keycloak' }],
+	links: [link],
+	hasPassword: false,
+	passkeys: 0
+};
 
 function ctx() {
 	const c = testContext({ user: { username: 'carol' } });
@@ -51,12 +65,19 @@ describe('Linked accounts', () => {
 		const assign = vi.fn();
 		const real = window.location;
 		vi.spyOn(window, 'location', 'get').mockReturnValue({ ...real, assign } as Location);
-		vi.mocked(startProviderConfirm).mockResolvedValue({ url: 'https://id.example.org/authorize?c', binding: 'b-1', expiresAt: '' });
+		vi.mocked(startProviderConfirm).mockResolvedValue({
+			url: 'https://id.example.org/authorize?c',
+			binding: 'b-1',
+			expiresAt: ''
+		});
 		render(LinkedAccounts, { context: ctx().context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Set a password' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Confirm with Keycloak' }));
 		await waitFor(() => expect(assign).toHaveBeenCalledWith('https://id.example.org/authorize?c'));
-		expect(JSON.parse(sessionStorage.getItem(OIDC_FLOW_KEY)!)).toEqual({ binding: 'b-1', pending: { kind: 'confirm', then: 'password' } });
+		expect(JSON.parse(sessionStorage.getItem(OIDC_FLOW_KEY)!)).toEqual({
+			binding: 'b-1',
+			pending: { kind: 'confirm', then: 'password' }
+		});
 		vi.restoreAllMocks();
 		cleanup();
 
@@ -72,9 +93,13 @@ describe('Linked accounts', () => {
 		expect(location.hash).toBe('');
 		expect(location.search).toBe('?tab=account');
 		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'A-long-new-pass-1!' } });
-		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'A-long-new-pass-1!' } });
+		await fireEvent.input(screen.getByLabelText('Repeat the new password'), {
+			target: { value: 'A-long-new-pass-1!' }
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password' }));
-		await waitFor(() => expect(setFirstPassword).toHaveBeenCalledWith('A-long-new-pass-1!', { providerConfirmation: 'conf-1' }));
+		await waitFor(() =>
+			expect(setFirstPassword).toHaveBeenCalledWith('A-long-new-pass-1!', { providerConfirmation: 'conf-1' })
+		);
 		expect(await screen.findByText('Your password is set. You can now sign in with it too.')).toBeTruthy();
 	});
 });

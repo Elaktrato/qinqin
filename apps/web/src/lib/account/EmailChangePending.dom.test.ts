@@ -28,8 +28,14 @@ const change = (o: Partial<EmailChange> = {}): EmailChange => ({
 describe('pending email change', () => {
 	it('says what it waits for and asks for the new address code', async () => {
 		const onchanged = vi.fn();
-		vi.mocked(verifyEmailCode).mockResolvedValue({ emailVerified: true, emailChange: change({ newConfirmed: true }) });
-		render(EmailChangePending, { context: ctx.context, props: { change: change(), current: 'old@example.org', onchanged } });
+		vi.mocked(verifyEmailCode).mockResolvedValue({
+			emailVerified: true,
+			emailChange: change({ newConfirmed: true })
+		});
+		render(EmailChangePending, {
+			context: ctx.context,
+			props: { change: change(), current: 'old@example.org', onchanged }
+		});
 		expect(screen.getByText(/new@example\.org/, { selector: '.title' })).toBeTruthy();
 		expect(screen.getByText(/link we sent to old@example\.org/)).toBeTruthy();
 		await fireEvent.input(screen.getByLabelText(/code/i), { target: { value: '123456' } });

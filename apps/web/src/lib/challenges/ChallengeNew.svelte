@@ -16,11 +16,28 @@
 		groups,
 		groupId,
 		oncreated
-	}: { open?: boolean; groups: readonly ChallengeGroup[]; groupId?: number; oncreated: (id: number) => void } = $props();
+	}: {
+		open?: boolean;
+		groups: readonly ChallengeGroup[];
+		groupId?: number;
+		oncreated: (id: number) => void;
+	} = $props();
 
 	const LENGTHS = { week: 7, twoWeeks: 14, month: 30 } as const;
-	const STEPS: Partial<Record<ChallengeKind, number>> = { reviews: 100, readingMinutes: 60, lessons: 5, grammarPoints: 5, journalEntries: 5 };
-	const START: Partial<Record<ChallengeKind, number>> = { reviews: 500, readingMinutes: 300, lessons: 20, grammarPoints: 10, journalEntries: 10 };
+	const STEPS: Partial<Record<ChallengeKind, number>> = {
+		reviews: 100,
+		readingMinutes: 60,
+		lessons: 5,
+		grammarPoints: 5,
+		journalEntries: 5
+	};
+	const START: Partial<Record<ChallengeKind, number>> = {
+		reviews: 500,
+		readingMinutes: 300,
+		lessons: 20,
+		grammarPoints: 10,
+		journalEntries: 10
+	};
 
 	let group = $state('');
 	let name = $state('');
@@ -41,7 +58,10 @@
 	});
 
 	const spec = $derived(KINDS.find((k) => k.kind === totalKind));
-	const totals = [{ value: '', label: t('challenges.create.noTotal') }, ...KINDS.filter((k) => k.count).map((k) => ({ value: k.kind, label: kindLabel(k.kind) }))];
+	const totals = [
+		{ value: '', label: t('challenges.create.noTotal') },
+		...KINDS.filter((k) => k.count).map((k) => ({ value: k.kind, label: kindLabel(k.kind) }))
+	];
 
 	async function submit(e: SubmitEvent): Promise<void> {
 		e.preventDefault();
@@ -72,21 +92,47 @@
 <Sheet bind:open label={t('challenges.create.title')} title={t('challenges.create.title')}>
 	<form class="new" onsubmit={submit}>
 		{#if groups.length > 1}
-			<Select label={t('challenges.create.group')} bind:value={group} options={groups.map((g) => ({ value: String(g.id), label: g.name }))} />
+			<Select
+				label={t('challenges.create.group')}
+				bind:value={group}
+				options={groups.map((g) => ({ value: String(g.id), label: g.name }))}
+			/>
 		{/if}
-		<Field label={t('challenges.create.name')} placeholder={t('challenges.create.placeholder')} bind:value={name} maxlength={80} error={nameError} autocomplete="off" />
-		<InlineChoice label={t('challenges.create.length')} bind:value={length}
+		<Field
+			label={t('challenges.create.name')}
+			placeholder={t('challenges.create.placeholder')}
+			bind:value={name}
+			maxlength={80}
+			error={nameError}
+			autocomplete="off"
+		/>
+		<InlineChoice
+			label={t('challenges.create.length')}
+			bind:value={length}
 			options={[
 				{ value: 'week', label: t('challenges.create.week') },
 				{ value: 'twoWeeks', label: t('challenges.create.twoWeeks') },
 				{ value: 'month', label: t('challenges.create.month') }
-			]} />
+			]}
+		/>
 		<RadioList label={t('challenges.create.total')} bind:value={totalKind} options={totals} />
 		{#if spec}
-			<Stepper label={t('challenges.create.totalAmount')} sub={kindLabel(spec.kind)} bind:value={amount} min={1} max={spec.max} step={STEPS[spec.kind] ?? 1}
-				lessLabel={t('challenges.create.less')} moreLabel={t('challenges.create.more')} />
+			<Stepper
+				label={t('challenges.create.totalAmount')}
+				sub={kindLabel(spec.kind)}
+				bind:value={amount}
+				min={1}
+				max={spec.max}
+				step={STEPS[spec.kind] ?? 1}
+				lessLabel={t('challenges.create.less')}
+				moreLabel={t('challenges.create.more')}
+			/>
 		{/if}
-		<SwitchRow label={t('challenges.create.rankingShort')} sub={t('challenges.create.rankingSub')} bind:checked={ranking} />
+		<SwitchRow
+			label={t('challenges.create.rankingShort')}
+			sub={t('challenges.create.rankingSub')}
+			bind:checked={ranking}
+		/>
 		<p class="quiet">{t('challenges.create.privacy')}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<Button type="submit" variant="primary" wide {busy}>{t('challenges.create.submit')}</Button>

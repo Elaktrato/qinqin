@@ -18,14 +18,18 @@ function parse(raw: unknown): Decisions {
 	const out: Decisions = {};
 	for (const [k, v] of Object.entries(perms as Record<string, unknown>)) {
 		const d = v as Partial<PermissionDecision> | null;
-		if (d && typeof d.allowed === 'boolean' && typeof d.reason === 'string') out[k as PermissionKey] = { allowed: d.allowed, reason: d.reason };
+		if (d && typeof d.allowed === 'boolean' && typeof d.reason === 'string')
+			out[k as PermissionKey] = { allowed: d.allowed, reason: d.reason };
 	}
 	return out;
 }
 
 export class Permissions {
 	readonly #deps: PermissionsDeps;
-	#value = $state.raw<{ decisions: Decisions; status: 'idle' | 'loading' | 'ready' | 'error' }>({ decisions: {}, status: 'idle' });
+	#value = $state.raw<{ decisions: Decisions; status: 'idle' | 'loading' | 'ready' | 'error' }>({
+		decisions: {},
+		status: 'idle'
+	});
 
 	constructor(deps: PermissionsDeps) {
 		this.#deps = deps;

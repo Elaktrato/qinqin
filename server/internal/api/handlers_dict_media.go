@@ -27,7 +27,7 @@ func (s *dictAPI) handleDictionaryMedia(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusNotFound, "not_found", "Picture not found.")
 		return
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	h := w.Header()
@@ -35,5 +35,5 @@ func (s *dictAPI) handleDictionaryMedia(w http.ResponseWriter, r *http.Request) 
 	h.Set("Cache-Control", "private, max-age=86400")
 	h.Set("Content-Length", strconv.Itoa(len(data)))
 	w.WriteHeader(http.StatusOK)
-	w.Write(data)
+	_, _ = w.Write(data)
 }

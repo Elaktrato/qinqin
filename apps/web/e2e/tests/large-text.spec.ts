@@ -11,7 +11,6 @@ import { addBook, addCards } from '../support/study';
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
 test.describe.configure({ timeout: 300_000 });
 
-
 async function findings(page: Page, path: string): Promise<string[]> {
 	await page.goto(path);
 	await expect(page.locator('h1').first()).toBeVisible();
@@ -19,10 +18,13 @@ async function findings(page: Page, path: string): Promise<string[]> {
 	// After the app has painted: its theme writes the root's inline style when it starts (the text-size setting).
 	await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
 	await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-	expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), 'the root font size').toBe('32px');
+	expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), 'the root font size').toBe(
+		'32px'
+	);
 	const report = await sidewaysOverflow(page);
 	const out = report.offenders.map((o) => `${path}: ${o}`);
-	if (report.innerWidth !== report.screenWidth) out.push(`${path}: the page widened the viewport to ${report.innerWidth}`);
+	if (report.innerWidth !== report.screenWidth)
+		out.push(`${path}: the page widened the viewport to ${report.innerWidth}`);
 	if (report.scrollWidth > report.innerWidth) out.push(`${path}: the page scrolls sideways (${report.scrollWidth})`);
 	return out;
 }
@@ -72,6 +74,6 @@ test('every place at 200 % text fits a 360 px phone', async ({ page, learner }) 
 test.describe('signed out', () => {
 	test.use({ signedIn: false });
 	test('the sign-in page at 200 % text fits a 360 px phone', async ({ page }) => {
-			expect(await findings(page, '/login')).toEqual([]);
+		expect(await findings(page, '/login')).toEqual([]);
 	});
 });

@@ -26,17 +26,20 @@ function mount(
 	const onchange = vi.fn();
 	const ontoggleAll = vi.fn();
 	const onscript = vi.fn();
-	render(DisplayPanel, { props: {
-		display: { ...DEFAULT_DISPLAY, ...over },
-		hasBookRuby: props.hasBookRuby ?? true,
-		showAll: props.showAll ?? false,
-		onchange,
-		ontoggleAll,
-		error: props.error,
-		notice: props.notice,
-		script: props.script ? { ...props.script, onchange: onscript } : undefined,
-		writing: props.writing
-	} as never, context: ctx.context });
+	render(DisplayPanel, {
+		props: {
+			display: { ...DEFAULT_DISPLAY, ...over },
+			hasBookRuby: props.hasBookRuby ?? true,
+			showAll: props.showAll ?? false,
+			onchange,
+			ontoggleAll,
+			error: props.error,
+			notice: props.notice,
+			script: props.script ? { ...props.script, onchange: onscript } : undefined,
+			writing: props.writing
+		} as never,
+		context: ctx.context
+	});
 	return { onchange, ontoggleAll, onscript };
 }
 
@@ -103,7 +106,9 @@ describe('DisplayPanel', () => {
 		expect(slider.max).toBe('100');
 		expect(slider.step).toBe('5');
 		expect(screen.getByText(/Hide readings of words with a memory score of 80 or more/)).toBeTruthy();
-		expect((screen.getByRole('link', { name: /score/i }) as HTMLAnchorElement).getAttribute('href')).toBe('/stats/characters');
+		expect((screen.getByRole('link', { name: /score/i }) as HTMLAnchorElement).getAttribute('href')).toBe(
+			'/stats/characters'
+		);
 		await fireEvent.input(slider, { target: { value: '70' } });
 		expect(smart.onchange).toHaveBeenLastCalledWith({ smartThreshold: 70 });
 		expect(onchange).not.toHaveBeenCalled();
@@ -129,7 +134,9 @@ describe('DisplayPanel', () => {
 		cleanup();
 		mount({ highlightWords: true });
 		await open();
-		expect(screen.getByRole('switch', { name: 'Mark words by how well I know them' }).getAttribute('aria-checked')).toBe('true');
+		expect(
+			screen.getByRole('switch', { name: 'Mark words by how well I know them' }).getAttribute('aria-checked')
+		).toBe('true');
 		expect(screen.getByText('New: solid underline')).toBeTruthy();
 		expect(screen.getByText('Learning: dotted underline')).toBeTruthy();
 		expect(screen.getByText(/Known words are not marked/)).toBeTruthy();
@@ -189,7 +196,9 @@ describe('DisplayPanel: saved sentences (#279)', () => {
 
 	it('shows the stored setting', () => {
 		mount({ saveSentences: true });
-		expect(screen.getByRole('switch', { name: /^Save new sentences of words in study/ }).getAttribute('aria-checked')).toBe('true');
+		expect(
+			screen.getByRole('switch', { name: /^Save new sentences of words in study/ }).getAttribute('aria-checked')
+		).toBe('true');
 	});
 });
 

@@ -11,8 +11,21 @@ type Case = { name: string; enabled: string[]; totals: Partial<LogTotals>; expec
 
 describe('milestones/next-up.json', () => {
 	it.each(fixture.cases as Case[])('$name', (c) => {
-		const totals: LogTotals = { reviews: 0, 'words-studied': 0, streak: 0, 'days-active': 0, 'reading-hours': 0, 'journal-entries': 0, ...c.totals };
-		const got = nextUp(totals, new Set(c.enabled as MilestoneFamily[])).map(({ id, value, threshold, left }) => ({ id, value, threshold, left }));
+		const totals: LogTotals = {
+			reviews: 0,
+			'words-studied': 0,
+			streak: 0,
+			'days-active': 0,
+			'reading-hours': 0,
+			'journal-entries': 0,
+			...c.totals
+		};
+		const got = nextUp(totals, new Set(c.enabled as MilestoneFamily[])).map(({ id, value, threshold, left }) => ({
+			id,
+			value,
+			threshold,
+			left
+		}));
 		expect(got).toEqual(c.expect);
 	});
 });
@@ -36,8 +49,18 @@ describe('logTotals', () => {
 
 	it('reads the running values of the log pass, the streak while it is alive', () => {
 		const memo = new Map<string, Reached[]>();
-		const reached = reachedFromLog(memo, input([at('2026-11-01'), at('2026-11-02'), at('2026-11-03'), at('2026-11-03', 10)], at('2026-11-04', 8)));
-		expect(logTotals(reached)).toEqual({ reviews: 4, 'words-studied': 1, streak: 3, 'days-active': 3, 'reading-hours': 0, 'journal-entries': 0 });
+		const reached = reachedFromLog(
+			memo,
+			input([at('2026-11-01'), at('2026-11-02'), at('2026-11-03'), at('2026-11-03', 10)], at('2026-11-04', 8))
+		);
+		expect(logTotals(reached)).toEqual({
+			reviews: 4,
+			'words-studied': 1,
+			streak: 3,
+			'days-active': 3,
+			'reading-hours': 0,
+			'journal-entries': 0
+		});
 	});
 
 	it('a run that ended before yesterday is no current streak', () => {
@@ -49,7 +72,10 @@ describe('logTotals', () => {
 	it('vacation days between keep the run alive', () => {
 		const memo = new Map<string, Reached[]>();
 		const vacation = [{ start: '2026-11-03', end: '2026-11-04' }];
-		const reached = reachedFromLog(memo, input([at('2026-11-01'), at('2026-11-02')], at('2026-11-05', 8), { vacation }));
+		const reached = reachedFromLog(
+			memo,
+			input([at('2026-11-01'), at('2026-11-02')], at('2026-11-05', 8), { vacation })
+		);
 		expect(logTotals(reached)?.streak).toBe(2);
 	});
 

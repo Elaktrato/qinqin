@@ -129,11 +129,11 @@ func scanIDs(rows *sql.Rows, err error) ([]int64, error) {
 func audienceOf(ctx context.Context, q dbx.Execer, shareID int64) ([]int64, error) {
 	return scanIDs(q.QueryContext(ctx, `
 		SELECT target_id FROM journal_share_targets t JOIN journal_shares s ON s.id = t.share_id
-			WHERE t.share_id = ?1 AND t.target_id IS NOT NULL AND t.target_id <> s.user_id
+			WHERE t.share_id = ?1 AND t.target_id IS NOT NULL AND t.target_id <> s.user_id AND `+liveTargetSQL+`
 		UNION
 		SELECT m.user_id FROM journal_share_targets t JOIN journal_shares s ON s.id = t.share_id
 			JOIN group_members m ON m.group_id = t.group_id AND m.status = 'active'
-			WHERE t.share_id = ?1 AND m.user_id <> s.user_id
+			WHERE t.share_id = ?1 AND m.user_id <> s.user_id AND `+liveTargetSQL+`
 		ORDER BY 1`, shareID))
 }
 
@@ -374,51 +374,6 @@ func (s *Store) Prune(ctx context.Context) error {
 		return err
 	}
 	return tx.Commit()
-}
-
-// viewerSQL is the condition that viewer ?1 sees share s: its owner, a
-// chosen person, or an active member of a chosen group (the entry must
-// still exist).
-const viewerSQL = `EXISTS (SELECT 1 FROM journal_entries e WHERE e.user_id = s.user_id AND e.workspace_id = s.workspace_id AND e.id = s.entry_id)
-	AND (s.user_id = ?1
-		OR EXISTS (SELECT 1 FROM journal_share_targets t WHERE t.share_id = s.id AND t.target_id = ?1)
-		OR EXISTS (SELECT 1 FROM journal_share_targets t JOIN group_members m ON m.group_id = t.group_id
-			WHERE t.share_id = s.id AND m.user_id = ?1 AND m.status = 'active'))`
-
-// Access is the share as viewer may see it, and the group through which
-// they see it (nil: the owner or a chosen person). ErrNotFound for a share
-// they are not in, or one a moderator hid (for everyone but its owner).
-func (s *Store) Access(ctx context.Context, viewer, id int64) (Share, *int64, error) {
-	var owner int64
-	err := s.DB.QueryRowContext(ctx, `SELECT s.user_id FROM journal_shares s WHERE s.id = ?2 AND `+viewerSQL+`
-		AND (s.user_id = ?1 OR `+safety.NotHiddenSQL(KindShare, "s.id")+`)`, viewer, id).Scan(&owner)
-	if errors.Is(err, sql.ErrNoRows) {
-		return Share{}, nil, ErrNotFound
-	}
-	if err != nil {
-		return Share{}, nil, fmt.Errorf("journalshare: access: %w", err)
-	}
-	sh, err := s.Get(ctx, id)
-	if err != nil {
-		return Share{}, nil, err
-	}
-	if owner == viewer {
-		return sh, nil, nil
-	}
-	var direct int
-	if err := s.DB.QueryRowContext(ctx, `SELECT COUNT(*) FROM journal_share_targets WHERE share_id = ? AND target_id = ?`, id, viewer).Scan(&direct); err != nil {
-		return Share{}, nil, err
-	}
-	if direct > 0 {
-		return sh, nil, nil
-	}
-	var g int64
-	err = s.DB.QueryRowContext(ctx, `SELECT t.group_id FROM journal_share_targets t JOIN group_members m ON m.group_id = t.group_id
-		WHERE t.share_id = ? AND m.user_id = ? AND m.status = 'active' ORDER BY t.group_id LIMIT 1`, id, viewer).Scan(&g)
-	if err != nil {
-		return Share{}, nil, err
-	}
-	return sh, &g, nil
 }
 
 // Entry is the shared entry as it is now.

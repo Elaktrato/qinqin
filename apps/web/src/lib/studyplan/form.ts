@@ -22,7 +22,9 @@ export function listOptions(schemes: readonly Scheme[], language: string): { val
 export function levelOptions(schemes: readonly Scheme[], packId: string): { value: string; label: string }[] {
 	const scheme = schemes.find((s) => s.packId === packId);
 	if (scheme === undefined) return [];
-	return [...scheme.levels].sort((a, b) => a.ord - b.ord || a.id - b.id).map((level) => ({ value: String(level.ord), label: level.name }));
+	return [...scheme.levels]
+		.sort((a, b) => a.ord - b.ord || a.id - b.id)
+		.map((level) => ({ value: String(level.ord), label: level.name }));
 }
 
 /** initialChoice: the stored target when its list is offered, else the first list and its first level; no date. */

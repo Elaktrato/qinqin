@@ -10,7 +10,9 @@ vi.mock('#lib/api/oidc.ts', () => ({
 	adminCreateProvider: vi.fn(),
 	adminUpdateProvider: vi.fn(),
 	adminDeleteProvider: vi.fn(),
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 import { adminListProviders, adminUpdateProvider } from '#lib/api/oidc.ts';
@@ -24,7 +26,10 @@ afterEach(() => {
 
 function show() {
 	const ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 	render(SignInAdmin, { context: ctx.context });
 }
 
@@ -43,7 +48,13 @@ describe('SignInAdmin', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		expect(adminUpdateProvider).not.toHaveBeenCalled();
 		await confirmWithPassword('Save Keycloak?', 'Save', 'pw');
-		await waitFor(() => expect(adminUpdateProvider).toHaveBeenCalledWith(1, { name: 'Corp SSO', trustMfa: true, currentPassword: 'pw' }));
+		await waitFor(() =>
+			expect(adminUpdateProvider).toHaveBeenCalledWith(1, {
+				name: 'Corp SSO',
+				trustMfa: true,
+				currentPassword: 'pw'
+			})
+		);
 	});
 
 	it('a rename alone needs no confirmation', async () => {

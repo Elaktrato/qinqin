@@ -22,8 +22,11 @@ export interface UsageBar {
 	label: string;
 }
 
+/** A day of a usage chart: the server's (DashboardDay) or a group's (#382), which has fewer metrics. */
+type UsageDay<M extends UsageMetric> = Pick<DashboardDay, 'day'> & Record<M, number>;
+
 /** One bar per day of the window for a metric, scaled to the largest day. */
-export function usageBars(days: DashboardDay[], metric: UsageMetric): UsageBar[] {
+export function usageBars<M extends UsageMetric, D extends UsageDay<M>>(days: readonly D[], metric: M): UsageBar[] {
 	const most = Math.max(1, ...days.map((d) => d[metric]));
 	return days.map((d) => ({
 		day: d.day,
@@ -37,9 +40,9 @@ export function usageBars(days: DashboardDay[], metric: UsageMetric): UsageBar[]
  * The window's total of a metric. Active users have no total (one person on
  * many days is one person): the busiest day stands in for it.
  */
-export function usageTotal(days: DashboardDay[], metric: UsageMetric): string {
+export function usageTotal<M extends UsageMetric, D extends UsageDay<M>>(days: readonly D[], metric: M): string {
 	if (metric === 'activeUsers') {
-		return t('admin.dashboard.busiestDay', { count: formatNumber(Math.max(0, ...days.map((d) => d.activeUsers))) });
+		return t('admin.dashboard.busiestDay', { count: formatNumber(Math.max(0, ...days.map((d) => d[metric]))) });
 	}
 	return t('admin.dashboard.windowTotal', { count: formatNumber(days.reduce((sum, d) => sum + d[metric], 0)) });
 }

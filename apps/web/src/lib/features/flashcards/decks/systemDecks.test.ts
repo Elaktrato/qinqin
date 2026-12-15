@@ -2,14 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/decks/system-deck-ids.json';
 import type { EntryBase, Scheme } from '#lib/api/types.ts';
-import {
-	copiedFrom,
-	fnv1a32,
-	levelDecks,
-	levelItems,
-	ownedLevelDeckId,
-	slugId
-} from './systemDecks';
+import { copiedFrom, fnv1a32, levelDecks, levelItems, ownedLevelDeckId, slugId } from './systemDecks';
 
 interface Case {
 	kind: 'level';
@@ -73,8 +66,21 @@ describe('levelDecks', () => {
 				{ id: 11, ord: 1, name: 'HSK 1' }
 			]
 		}),
-		scheme({ id: 2, language: 'ja', name: 'JLPT kanji', unit: 'character', levels: [{ id: 21, ord: 1, name: 'N5' }] }),
-		scheme({ id: 3, language: 'zh', name: 'TGH', unit: 'character', packId: 'tgh-chars', levels: [{ id: 31, ord: 1, name: 'Level 1' }] })
+		scheme({
+			id: 2,
+			language: 'ja',
+			name: 'JLPT kanji',
+			unit: 'character',
+			levels: [{ id: 21, ord: 1, name: 'N5' }]
+		}),
+		scheme({
+			id: 3,
+			language: 'zh',
+			name: 'TGH',
+			unit: 'character',
+			packId: 'tgh-chars',
+			levels: [{ id: 31, ord: 1, name: 'Level 1' }]
+		})
 	];
 
 	it('keeps the workspace language, in scheme order and level order', () => {
@@ -90,14 +96,31 @@ describe('levelDecks', () => {
 	});
 
 	it('falls back to a scheme id based pack id when the server sent none', () => {
-		const [deck] = levelDecks([scheme({ id: 9, language: 'zh', packId: undefined, levels: [{ id: 1, ord: 1, name: 'A' }] })], 'zh');
+		const [deck] = levelDecks(
+			[scheme({ id: 9, language: 'zh', packId: undefined, levels: [{ id: 1, ord: 1, name: 'A' }] })],
+			'zh'
+		);
 		expect(deck.packId).toBe('scheme-9');
 	});
 });
 
 describe('levelItems', () => {
-	const entries = [entry(1, 'word'), entry(2, 'character'), entry(3, 'word'), entry(1, 'word'), entry(4, 'character')];
-	const deck = (unit: string) => ({ kind: 'level' as const, schemeId: 1, packId: 'p', schemeName: 'S', unit, level: 'L', ord: 1 });
+	const entries = [
+		entry(1, 'word'),
+		entry(2, 'character'),
+		entry(3, 'word'),
+		entry(1, 'word'),
+		entry(4, 'character')
+	];
+	const deck = (unit: string) => ({
+		kind: 'level' as const,
+		schemeId: 1,
+		packId: 'p',
+		schemeName: 'S',
+		unit,
+		level: 'L',
+		ord: 1
+	});
 
 	it('a word scheme keeps words only, once each', () => {
 		expect(levelItems(deck('word'), entries).map((e) => e.id)).toEqual([1, 3]);
@@ -110,6 +133,8 @@ describe('levelItems', () => {
 describe('copiedFrom', () => {
 	it('names the system deck a copy came from', () => {
 		expect(copiedFrom({ type: 'level', packId: 'hsk-words', level: 'HSK 1' })).toBe('hsk-words · HSK 1');
-		expect(copiedFrom({ type: 'frequency', packId: 'jiten-frequency', size: 500 })).toBe('jiten-frequency · Top 500');
+		expect(copiedFrom({ type: 'frequency', packId: 'jiten-frequency', size: 500 })).toBe(
+			'jiten-frequency · Top 500'
+		);
 	});
 });

@@ -120,11 +120,18 @@ export function parseExamples(v: unknown): ExamplesView {
 
 export function parseGenerated(v: unknown): Generated {
 	const r = isRecord(v) ? v : {};
-	return { drafts: drafts(r.drafts), dropped: count(r.dropped), provider: str(r.provider), model: str(r.model), requestId: str(r.requestId) };
+	return {
+		drafts: drafts(r.drafts),
+		dropped: count(r.dropped),
+		provider: str(r.provider),
+		model: str(r.model),
+		requestId: str(r.requestId)
+	};
 }
 
 const base = (entryId: number) => `/api/entries/${entryId}`;
-const withReason = (path: string, reason?: ReportReason) => (reason ? `${path}?reason=${encodeURIComponent(reason)}` : path);
+const withReason = (path: string, reason?: ReportReason) =>
+	reason ? `${path}?reason=${encodeURIComponent(reason)}` : path;
 
 /** getExamples queries GET /api/entries/{id}/examples: the drafts and the default level. */
 export async function getExamples(entryId: number): Promise<ExamplesView> {

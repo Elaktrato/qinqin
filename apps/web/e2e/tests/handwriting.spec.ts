@@ -104,7 +104,9 @@ test('speed on a phone-class CPU (4× throttle)', async ({ page, learner }) => {
 		const order = medians.map((_, i) => i).reverse();
 		await drawCharacter(page, await padBox(page), medians, order);
 		drawn += medians.length;
-		await expect.poll(() => page.evaluate(() => performance.getEntriesByName('handwriting:recognise').length)).toBe(drawn);
+		await expect
+			.poll(() => page.evaluate(() => performance.getEntriesByName('handwriting:recognise').length))
+			.toBe(drawn);
 		await expect(page.getByRole('list', { name: 'Matching characters' }).getByRole('link').first()).toHaveText(ch);
 		await page.getByRole('button', { name: 'Clear' }).click();
 	}

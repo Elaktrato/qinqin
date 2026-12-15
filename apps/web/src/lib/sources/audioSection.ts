@@ -43,7 +43,15 @@ export function audioSection(packs: AudioPackInfo[]): AudioSection | null {
 	if (packs.length === 0) return null;
 	const table = packTable(
 		'audio',
-		packs.map((p, i) => ({ id: i + 1, name: p.name, language: p.language, version: p.version, license: p.license, attribution: p.attribution, notice: p.notice }))
+		packs.map((p, i) => ({
+			id: i + 1,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
 	);
 	const creditsPages: Record<number, CreditsLink[]> = {};
 	const licenses: Record<number, string> = {};
@@ -58,7 +66,10 @@ export function audioSection(packs: AudioPackInfo[]): AudioSection | null {
 			label:
 				pages === 1
 					? t('sources.audio.credits')
-					: t('sources.audio.creditsRange', { from: n * PAGE + 1, to: Math.min((n + 1) * PAGE, p.clipCount) }),
+					: t('sources.audio.creditsRange', {
+							from: n * PAGE + 1,
+							to: Math.min((n + 1) * PAGE, p.clipCount)
+						}),
 			href: n === 0 ? base : `${base}&offset=${n * PAGE}`
 		}));
 	});

@@ -204,6 +204,9 @@ type SentenceSource struct {
 	Paragraph int    `json:"paragraph"`
 	Start     int    `json:"start"`
 	End       int    `json:"end"`
+	// Time is where a line of a video text is on the video, in milliseconds
+	// (#470); absent for every other source.
+	Time *int64 `json:"time,omitempty"`
 }
 
 // SentenceCredit is the credit of a pack sentence: the source, the sentence's

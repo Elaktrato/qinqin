@@ -46,7 +46,8 @@ export function wallClockFindings(src: string): string[] {
 	const difference = (): RegExp =>
 		new RegExp(String.raw`(?:${timed()})\s*-\s*(?:${CLOCK}|${VARIABLE})|${VARIABLE}\s*-\s*(?:${timed()})`);
 	const durations = new Set<string>();
-	for (const m of text.matchAll(/\b([A-Za-z_$][\w$]*)\s*=([^;\n]*)/g)) if (difference().test(m[2])) durations.add(m[1]);
+	for (const m of text.matchAll(/\b([A-Za-z_$][\w$]*)\s*=([^;\n]*)/g))
+		if (difference().test(m[2])) durations.add(m[1]);
 
 	// An expectation on a difference, on a duration, or on the clock itself (a deadline).
 	const lines = text.split('\n');
@@ -55,7 +56,8 @@ export function wallClockFindings(src: string): string[] {
 		if (at < 0 || flaggedLines.has(i + 1)) return;
 		const arg = line.slice(at + 'expect('.length);
 		const onDuration = [...durations].some((d) => new RegExp(String.raw`\b${escape(d)}\b`).test(arg));
-		if (difference().test(arg) || onDuration || new RegExp(`^\\s*${CLOCK}`).test(arg)) out.push(line.slice(at).trim());
+		if (difference().test(arg) || onDuration || new RegExp(`^\\s*${CLOCK}`).test(arg))
+			out.push(line.slice(at).trim());
 	});
 	return out;
 }

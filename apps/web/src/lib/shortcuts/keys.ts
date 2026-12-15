@@ -47,7 +47,23 @@ export const NAMED = [
 ] as const;
 
 const NAMED_SET: ReadonlySet<string> = new Set(NAMED);
-const MODIFIERS: ReadonlySet<string> = new Set(['Shift', 'Alt', 'Control', 'Meta', 'AltGraph', 'CapsLock', 'NumLock', 'ScrollLock', 'Fn', 'OS', 'Hyper', 'Super', 'Symbol', 'FnLock', 'SymbolLock']);
+const MODIFIERS: ReadonlySet<string> = new Set([
+	'Shift',
+	'Alt',
+	'Control',
+	'Meta',
+	'AltGraph',
+	'CapsLock',
+	'NumLock',
+	'ScrollLock',
+	'Fn',
+	'OS',
+	'Hyper',
+	'Super',
+	'Symbol',
+	'FnLock',
+	'SymbolLock'
+]);
 const NO_KEY: ReadonlySet<string> = new Set(['Process', 'Dead', 'Unidentified', '']);
 
 /** Reserved with or without Alt (shortcuts.json `reserved.names`). */
@@ -88,7 +104,14 @@ const RESERVED_NAMES: ReadonlySet<string> = new Set([
 	'F12'
 ]);
 /** Reserved as written (shortcuts.json `reserved.keys`). */
-const RESERVED_KEYS: ReadonlySet<string> = new Set(['Alt+ArrowLeft', 'Alt+ArrowRight', 'Alt+Space', 'Alt+D', 'Alt+E', 'Alt+F']);
+const RESERVED_KEYS: ReadonlySet<string> = new Set([
+	'Alt+ArrowLeft',
+	'Alt+ArrowRight',
+	'Alt+Space',
+	'Alt+D',
+	'Alt+E',
+	'Alt+F'
+]);
 
 /** What a press with Ctrl or Meta becomes: it can't be written and is reserved. */
 export const RESERVED_PRESS = 'reserved';

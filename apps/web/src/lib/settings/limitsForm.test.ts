@@ -10,13 +10,15 @@ describe('deck fields', () => {
 	});
 
 	it('writes only what differs from the workspace: an unlimited reviews field and no new field', () => {
-		expect(
-			deckRowFrom({ mode: 'workspace', value: '' }, { mode: 'unlimited', value: '' })
-		).toEqual({ row: { reviews: null } });
+		expect(deckRowFrom({ mode: 'workspace', value: '' }, { mode: 'unlimited', value: '' })).toEqual({
+			row: { reviews: null }
+		});
 	});
 
 	it('writes own values, zero included', () => {
-		expect(deckRowFrom({ mode: 'value', value: '0' }, { mode: 'value', value: '15' })).toEqual({ row: { new: 0, reviews: 15 } });
+		expect(deckRowFrom({ mode: 'value', value: '0' }, { mode: 'value', value: '15' })).toEqual({
+			row: { new: 0, reviews: 15 }
+		});
 	});
 
 	it('an all-workspace row is empty (the row is removed)', () => {
@@ -39,7 +41,9 @@ describe('workspace fields', () => {
 		expect(workspaceFieldFrom({ new: null }, 'new')).toEqual({ mode: 'unlimited', value: '' });
 	});
 	it('writes both fields', () => {
-		expect(workspaceRowFrom({ mode: 'value', value: '10' }, { mode: 'unlimited', value: '' })).toEqual({ row: { new: 10, reviews: null } });
+		expect(workspaceRowFrom({ mode: 'value', value: '10' }, { mode: 'unlimited', value: '' })).toEqual({
+			row: { new: 10, reviews: null }
+		});
 	});
 });
 

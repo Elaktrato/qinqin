@@ -33,11 +33,7 @@ export interface GoalStreak {
 }
 
 /** The raw amount of a metric and whether it is measured in seconds; null when unavailable. */
-function measure(
-	metric: GoalMetric,
-	amounts: DayAmounts,
-	unitOf: UnitOf
-): { raw: number; seconds: boolean } | null {
+function measure(metric: GoalMetric, amounts: DayAmounts, unitOf: UnitOf): { raw: number; seconds: boolean } | null {
 	if (metric === 'flashcards:new') return { raw: amounts.newCards, seconds: false };
 	if (metric === 'flashcards:studyTime') return { raw: amounts.studySeconds, seconds: true };
 	const type = activityType(metric)!;

@@ -38,10 +38,15 @@ describe('dtw', () => {
 		const n = 400;
 		const a = Array.from({ length: n }, (_, i) => Math.sin(i / 20));
 		let calls = 0;
-		const r = dtw(n, n, (i, j) => {
-			calls++;
-			return Math.abs(a[i] - a[j]);
-		}, 0.1);
+		const r = dtw(
+			n,
+			n,
+			(i, j) => {
+				calls++;
+				return Math.abs(a[i] - a[j]);
+			},
+			0.1
+		);
 		expect(calls).toBeLessThan(n * n * 0.3);
 		for (const [i, j] of r.path) expect(Math.abs(i - j)).toBeLessThanOrEqual(Math.ceil(n * 0.1) + 1);
 	});

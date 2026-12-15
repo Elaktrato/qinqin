@@ -37,8 +37,21 @@
 		onback: () => void;
 	}
 
-	let { cards, reviews, practice, weights, ctx, scope, kinds, characters, initial, ready, practiceReady, onstart, onback }: Props =
-		$props();
+	let {
+		cards,
+		reviews,
+		practice,
+		weights,
+		ctx,
+		scope,
+		kinds,
+		characters,
+		initial,
+		ready,
+		practiceReady,
+		onstart,
+		onback
+	}: Props = $props();
 
 	// svelte-ignore state_referenced_locally
 	let chosen = $state<string>(initial === 'weak' && !characters ? 'leeches' : initial);
@@ -57,7 +70,18 @@
 	<RadioList label={t('study.custom.way')} bind:value={chosen} {options} />
 	{#if way === 'ahead' || way === 'cram'}
 		{#key way}
-			<PracticeView {cards} {reviews} {practice} {weights} {ctx} {scope} {kinds} type={way} ready={practiceReady} {onstart} />
+			<PracticeView
+				{cards}
+				{reviews}
+				{practice}
+				{weights}
+				{ctx}
+				{scope}
+				{kinds}
+				type={way}
+				ready={practiceReady}
+				{onstart}
+			/>
 		{/key}
 	{:else}
 		{#key way}

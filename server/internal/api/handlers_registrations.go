@@ -60,7 +60,7 @@ func (s *server) queueRegistration(w http.ResponseWriter, r *http.Request, req c
 	case errors.Is(err, auth.ErrQueueFull):
 		writeError(w, http.StatusServiceUnavailable, "queue_full", queueFullMessage)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		s.notifyRegistrationWaiting(r)
 		pending()
@@ -92,7 +92,7 @@ func (s *server) notifyRegistrationWaiting(r *http.Request) {
 func (s *adminAPI) handleListRegistrations(w http.ResponseWriter, r *http.Request) {
 	list, err := auth.ListRegistrations(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"requests": list, "max": auth.MaxWaitingRegistrations})
@@ -166,7 +166,7 @@ func (s *adminAPI) handleApproveRegistration(w http.ResponseWriter, r *http.Requ
 	case errors.Is(err, auth.ErrUsernameTaken):
 		writeError(w, http.StatusConflict, "username_taken", "That username is taken.")
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		s.sendDecision(mail.KindRegistrationApproved, u.ID, dec, msg)
 		writeJSON(w, http.StatusCreated, map[string]any{"user": u, "notified": dec.Notified})
@@ -196,7 +196,7 @@ func (s *adminAPI) handleDenyRegistration(w http.ResponseWriter, r *http.Request
 	case errors.Is(err, auth.ErrRequestNotFound):
 		writeNoRegistration(w)
 	case err != nil:
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 	default:
 		s.sendDecision(mail.KindRegistrationDenied, 0, dec, msg)
 		writeJSON(w, http.StatusOK, map[string]any{"notified": dec.Notified})

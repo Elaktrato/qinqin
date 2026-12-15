@@ -36,7 +36,9 @@ describe('InboxPage', () => {
 		expect(cheer.getAttribute('href')).toBe('/people/7');
 		expect(screen.getAllByRole('img', { name: 'Unread' })).toHaveLength(4);
 		expect(ctx.session.inbox.unread).toBe(4);
-		expect(screen.getByRole('link', { name: "Choose what you're told about" }).getAttribute('href')).toBe('/settings?tab=notifications');
+		expect(screen.getByRole('link', { name: "Choose what you're told about" }).getAttribute('href')).toBe(
+			'/settings?tab=notifications'
+		);
 	});
 
 	it('opening an item marks it read', async () => {

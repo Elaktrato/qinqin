@@ -18,9 +18,13 @@ describe('first-run screen theme', () => {
 
 	it('every token it uses is generated', () => {
 		const defined = new Set([...tokensCss().matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
-		const used = [...new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter((name) => name !== '--i');
+		const used = [...new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter(
+			(name) => name !== '--i'
+		);
 		expect(used.filter((name) => !defined.has(name))).toEqual([]);
-		expect(used).toEqual(expect.arrayContaining(['--panel', '--text', '--accent', '--on-accent', '--line', '--hair']));
+		expect(used).toEqual(
+			expect.arrayContaining(['--panel', '--text', '--accent', '--on-accent', '--line', '--hair'])
+		);
 	});
 
 	it('the page loads the generated tokens before its own styles', () => {

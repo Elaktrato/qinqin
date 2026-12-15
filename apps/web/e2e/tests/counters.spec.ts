@@ -15,7 +15,9 @@ import { addCards } from '../support/study';
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `counters-w${workerInfo.workerIndex}`, { seed: fixtureCounters });
+			const server = await startServer(workerInfo.project.outputDir, `counters-w${workerInfo.workerIndex}`, {
+				seed: fixtureCounters
+			});
 			await use(server);
 			await server.stop();
 		},
@@ -28,12 +30,17 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 async function imeEnter(page: Page, label: string): Promise<void> {
 	await page.getByRole('textbox', { name: label }).evaluate((el) => {
 		el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
-		el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true }));
+		el.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true })
+		);
 		el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
 	});
 }
 
-test('a measure-word round: typed through the IME, then chosen, the answers on the server', async ({ page, learner }) => {
+test('a measure-word round: typed through the IME, then chosen, the answers on the server', async ({
+	page,
+	learner
+}) => {
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await addCards(learner, 'zh', [
@@ -118,9 +125,7 @@ test('Japanese: a counter typed in kana, and a counter reading through the IME',
 	// The verdict shows as the answer is counted; its write-ahead to the outbox lands a moment later. The full page
 	// load below would cut that write short under load, so wait until the answer reached the server (the app's own
 	// navigation keeps the page alive and the write completes).
-	await expect
-		.poll(async () => (await learner.api.events(ws)).some((e) => e.type === 'drill.counters'))
-		.toBe(true);
+	await expect.poll(async () => (await learner.api.events(ws)).some((e) => e.type === 'drill.counters')).toBe(true);
 
 	await page.goto('/practice/counter-readings');
 	const reading = page.getByRole('textbox', { name: 'Reading' });

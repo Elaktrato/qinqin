@@ -59,10 +59,17 @@
 	{:else}
 		<div class="bar">
 			{#if back}
-				<IconButton icon="back" label={back.label ?? t('common.action.back')} href={back.href} onclick={back.onclick} tooltip={false} />
+				<IconButton
+					icon="back"
+					label={back.label ?? t('common.action.back')}
+					href={back.href}
+					onclick={back.onclick}
+					tooltip={false}
+				/>
 			{/if}
 			{#if kicker}<span class="kicker">{kicker}</span>{/if}
-			{#if bar}<div class="bar-middle">{@render bar()}</div><span class="bar-end" aria-hidden="true"></span>{/if}
+			{#if bar}<div class="bar-middle">{@render bar()}</div>
+				<span class="bar-end" aria-hidden="true"></span>{/if}
 		</div>
 		<h1 class="big" tabindex="-1" bind:this={heading}>{title}</h1>
 		{#if sub}<p class="sub">{sub}</p>{/if}

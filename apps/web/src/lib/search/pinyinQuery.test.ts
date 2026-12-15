@@ -6,7 +6,8 @@ import { isSyllable, readingSyllables, readPinyinQuery, SYLLABLE_COUNT, SYLLABLE
 
 describe('isSyllable', () => {
 	it('knows the toneless Mandarin syllables', () => {
-		for (const s of ['gu', 'xiang', 'zhuang', 'lü', 'nüe', 'er', 'a', 'ou', 'shei', 'yo']) expect(isSyllable(s), s).toBe(true);
+		for (const s of ['gu', 'xiang', 'zhuang', 'lü', 'nüe', 'er', 'a', 'ou', 'shei', 'yo'])
+			expect(isSyllable(s), s).toBe(true);
 		for (const s of ['gx', 'guxiang', 'xyz', 'hello', 'bv', '']) expect(isSyllable(s), s).toBe(false);
 	});
 });
@@ -51,7 +52,8 @@ describe('readPinyinQuery', () => {
 	});
 
 	it('is null for what is not pinyin: English, characters, digits in the wrong place', () => {
-		for (const q of ['hometown', '故乡', '3gu', 'gu33', 'g', '', '  ', 'gu-xiang', 'zhx']) expect(readPinyinQuery(q), q).toBeNull();
+		for (const q of ['hometown', '故乡', '3gu', 'gu33', 'g', '', '  ', 'gu-xiang', 'zhx'])
+			expect(readPinyinQuery(q), q).toBeNull();
 	});
 });
 
@@ -76,7 +78,9 @@ describe('readingSyllables', () => {
 describe('the syllable set against the bundled CC-CEDICT readings', () => {
 	// plugins/data/cedict: every toneless syllable of its readings (u: is ü), with how often it occurs.
 	const seen = new Map<string, number>();
-	const text = gunzipSync(readFileSync(join(__dirname, '..', '..', '..', '..', '..', 'plugins', 'data', 'cedict', 'dictionary.txt.gz'))).toString('utf8');
+	const text = gunzipSync(
+		readFileSync(join(__dirname, '..', '..', '..', '..', '..', 'plugins', 'data', 'cedict', 'dictionary.txt.gz'))
+	).toString('utf8');
 	for (const m of text.matchAll(/\[([^\]]+)\]/g)) {
 		for (const s of m[1].toLowerCase().split(/\s+/)) {
 			const plain = s.replace(/[1-5]$/, '').replace('u:', 'ü');

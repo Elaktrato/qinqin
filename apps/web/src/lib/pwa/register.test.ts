@@ -19,7 +19,10 @@ class FakeContainer extends EventTarget {
 	register = vi.fn(async (_url: string, _options?: unknown) => this.registration);
 }
 
-function env(container: FakeContainer | undefined, secure = true): RegistrationEnv & { reload: ReturnType<typeof vi.fn> } {
+function env(
+	container: FakeContainer | undefined,
+	secure = true
+): RegistrationEnv & { reload: ReturnType<typeof vi.fn> } {
 	const reload = vi.fn();
 	return {
 		isSecureContext: secure,

@@ -32,7 +32,7 @@ func (s *dictAPI) handleMyDictionaries(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := dict.ListScoped(r.Context(), s.db, pack.PurgeUser, u.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"dictionaries": list})
@@ -56,7 +56,7 @@ func (s *dictAPI) handleGroupDictionaries(w http.ResponseWriter, r *http.Request
 	gid := groupOf(r)
 	list, err := dict.ListScoped(r.Context(), s.db, pack.PurgeGroup, gid)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"dictionaries": list})
@@ -102,13 +102,13 @@ func (u *scopedUpload) counted() int64 { return max(u.size, int64(u.unpacked)) }
 func (s *server) receiveScoped(w http.ResponseWriter, r *http.Request) (*scopedUpload, bool) {
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil, false
 	}
 	s.sweepStages(packsDir)
 	stage, err := os.MkdirTemp(packsDir, ".stage-")
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return nil, false
 	}
 	zipPath := stage + ".zip"
@@ -190,7 +190,7 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 				map[string]any{"category": over.Category, "usedBytes": over.Used, "limitBytes": over.Limit})
 			return
 		}
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	pk := u.pack
@@ -206,7 +206,7 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 	}
 	d, err := dict.ScopedByPack(ctx, s.db, pk.Manifest.ID)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.offlineScopedChanged(ctx, d.ID) // a re-import of a kept dictionary: its offline file again (#455)
@@ -261,7 +261,7 @@ func (s *server) checkScoped(w http.ResponseWriter, r *http.Request, installer i
 	if err := storage.CheckQuota(r.Context(), s.db, s.dataDir, installer, storage.QuotaTotal, max(u.counted(), 1), false); err != nil {
 		var over *storage.QuotaExceeded
 		if !errors.As(err, &over) {
-			writeInternal(w, r)
+			writeInternal(w, r, err)
 			return
 		}
 		fits = false
@@ -299,7 +299,7 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 	}
 	if err != nil {
 		log.Printf("dictionary %d: purge: %v", id, err)
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	s.offlineSweep() // its offline files leave the disk (#455)
@@ -310,7 +310,7 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 func (s *dictAPI) handleAdminScopedDictionaries(w http.ResponseWriter, r *http.Request) {
 	out, err := dict.ListAdminScoped(r.Context(), s.db)
 	if err != nil {
-		writeInternal(w, r)
+		writeInternal(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"dictionaries": out})

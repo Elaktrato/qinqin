@@ -46,7 +46,17 @@ const staged: StagedPack = {
 vi.mock('#lib/api/packs.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/packs.ts')>()),
 	listPacks: vi.fn(async () => [
-		{ type: 'theme', packId: 'old-themes', name: 'Old themes', version: '1', language: '', license: 'MIT', attribution: 'x', notice: '', updatedAt: '' }
+		{
+			type: 'theme',
+			packId: 'old-themes',
+			name: 'Old themes',
+			version: '1',
+			language: '',
+			license: 'MIT',
+			attribution: 'x',
+			notice: '',
+			updatedAt: ''
+		}
 	]),
 	stagePack: vi.fn(async () => staged),
 	discardStaged: vi.fn(async () => {})
@@ -54,7 +64,9 @@ vi.mock('#lib/api/packs.ts', async (importOriginal) => ({
 
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 vi.mock('#lib/api/oidc.ts', () => ({
-	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	listLinkedAccounts: vi
+		.fn()
+		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
 import PackManager from './PackManager.svelte';
@@ -62,14 +74,23 @@ import PackManager from './PackManager.svelte';
 let ctx = testContext();
 function show(): ReturnType<typeof render> {
 	ctx = testContext();
-	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	ctx.app.auth.set({
+		token: 't',
+		user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never)
+	});
 	return render(PackManager, { context: ctx.context });
 }
 
 beforeEach(() => {
 	vi.stubGlobal(
 		'fetch',
-		vi.fn(async () => new Response('{"format":1,"packages":[],"languages":[],"building":false}', { status: 200, headers: { 'content-type': 'application/json' } }))
+		vi.fn(
+			async () =>
+				new Response('{"format":1,"packages":[],"languages":[],"building":false}', {
+					status: 200,
+					headers: { 'content-type': 'application/json' }
+				})
+		)
 	);
 });
 afterEach(() => {
@@ -111,7 +132,7 @@ describe('Settings > Data: a staged theme pack', () => {
 		expect(screen.getByText('Old themes', { selector: '.label' })).toBeTruthy();
 	});
 
-	it('the review\'s one primary is Install, in a raised Panel, with a .ui-table per theme (#106)', async () => {
+	it("the review's one primary is Install, in a raised Panel, with a .ui-table per theme (#106)", async () => {
 		const { container } = show();
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Upload']);
 		const input = container.querySelector('input[type="file"]') as HTMLInputElement;
@@ -123,6 +144,7 @@ describe('Settings > Data: a staged theme pack', () => {
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Install']);
 		// the licence under review reads as one object to copy from
 		expect(review.querySelector('.panel.raised')?.textContent).toContain('MIT');
-		for (const table of within(review).getAllByRole('table')) expect(table.classList.contains('ui-table')).toBe(true);
+		for (const table of within(review).getAllByRole('table'))
+			expect(table.classList.contains('ui-table')).toBe(true);
 	});
 });

@@ -23,7 +23,13 @@ describe('pushChunks', () => {
 		vi.stubGlobal('localStorage', { getItem: () => 'tok' });
 		vi.stubGlobal(
 			'fetch',
-			vi.fn(async () => new Response(JSON.stringify(answers.shift() ?? { dataAccepted: 1, dataSkipped: 0, dataRefused: 0 }), { status: 200 }))
+			vi.fn(
+				async () =>
+					new Response(
+						JSON.stringify(answers.shift() ?? { dataAccepted: 1, dataSkipped: 0, dataRefused: 0 }),
+						{ status: 200 }
+					)
+			)
 		);
 	});
 	afterEach(() => vi.unstubAllGlobals());
@@ -35,7 +41,10 @@ describe('pushChunks', () => {
 			bodies.push([from, to]);
 			return { rows: [] };
 		});
-		expect(bodies).toEqual([[0, 2], [2, 3]]);
+		expect(bodies).toEqual([
+			[0, 2],
+			[2, 3]
+		]);
 		expect(progress).toEqual([1, 2]);
 		expect(vi.mocked(fetch).mock.calls.map(([url, init]) => `${init?.method} ${String(url)}`)).toEqual([
 			'POST /api/sync/push',
@@ -44,7 +53,10 @@ describe('pushChunks', () => {
 	});
 
 	it('a skipped or refused row stops the push: PartialPushError with what was done', async () => {
-		answers.push({ dataAccepted: 2, dataSkipped: 0, dataRefused: 0 }, { dataAccepted: 0, dataSkipped: 1, dataRefused: 1 });
+		answers.push(
+			{ dataAccepted: 2, dataSkipped: 0, dataRefused: 0 },
+			{ dataAccepted: 0, dataSkipped: 1, dataRefused: 1 }
+		);
 		const err = await pushChunks(4, { chunk: 2, now: () => 0 }, () => ({})).catch((e: unknown) => e);
 		expect(err).toBeInstanceOf(PartialPushError);
 		expect(err).toMatchObject({ done: 2, skipped: 2 });
@@ -53,7 +65,11 @@ describe('pushChunks', () => {
 	it('a failed request is a PartialPushError too, and `after` still runs for every chunk sent', async () => {
 		vi.mocked(fetch).mockRejectedValueOnce(new TypeError('offline'));
 		const after: number[] = [];
-		const err = await pushChunks(2, { chunk: 1, now: () => 0, after: (from) => after.push(from) }, () => ({})).catch((e: unknown) => e);
+		const err = await pushChunks(
+			2,
+			{ chunk: 1, now: () => 0, after: (from) => after.push(from) },
+			() => ({})
+		).catch((e: unknown) => e);
 		expect(err).toBeInstanceOf(PartialPushError);
 		expect(err).toMatchObject({ done: 0, skipped: 0 });
 		expect(after).toEqual([0]);
@@ -62,7 +78,9 @@ describe('pushChunks', () => {
 
 describe('docs/contracts/sync/push-result.json: skipped (#455)', () => {
 	it('every 200 answer lists the skipped rows as the type declares them', () => {
-		const ok = (pushResult.cases as { expect: { status: number; json?: Record<string, unknown> } }[]).filter((c) => c.expect.status === 200);
+		const ok = (pushResult.cases as { expect: { status: number; json?: Record<string, unknown> } }[]).filter(
+			(c) => c.expect.status === 200
+		);
 		expect(ok.length).toBeGreaterThan(0);
 		expect(pushResult.keys).toContain('skipped');
 		let seen = 0;

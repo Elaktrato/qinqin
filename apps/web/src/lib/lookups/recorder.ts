@@ -51,7 +51,8 @@ export class LookupRecorder {
 	note(ws: number, hit: Omit<LookupHit, 'at'>): void {
 		if (!this.recording) return;
 		this.#buffer.push({ ws, hit: { ...hit, at: new Date().toISOString() } });
-		if (this.#buffer.length > RECORDER_BUFFER_MAX) this.#buffer.splice(0, this.#buffer.length - RECORDER_BUFFER_MAX);
+		if (this.#buffer.length > RECORDER_BUFFER_MAX)
+			this.#buffer.splice(0, this.#buffer.length - RECORDER_BUFFER_MAX);
 		this.#schedule(FLUSH_IDLE_MS);
 	}
 
@@ -116,7 +117,8 @@ export class LookupRecorder {
 					this.#copies.set(ws, merged);
 				} catch (err) {
 					// 413: the row with these lookups is over the value cap; retrying would fail forever.
-					if ((err as { status?: unknown } | null)?.status !== 413) failed.push(...hits.map((hit) => ({ ws, hit })));
+					if ((err as { status?: unknown } | null)?.status !== 413)
+						failed.push(...hits.map((hit) => ({ ws, hit })));
 				}
 			}
 		} catch {

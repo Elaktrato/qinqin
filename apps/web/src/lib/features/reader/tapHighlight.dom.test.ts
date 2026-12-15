@@ -22,9 +22,30 @@ vi.mock('#lib/api/lookup.ts', async (orig) => ({
 		text.startsWith('水')
 			? [
 					{
-						entryId: 7, kind: 'word', term: '水', reading: 'みず', forms: [], readings: [], matched: '水', start: 0, end: 1,
-						reasons: [], tags: [], frequencies: [], levels: [], pri: 0,
-						senses: [{ dictionaryId: 1, dictionaryName: 'Test', pos: [], tags: [], glosses: ['water'], xrefs: [] }]
+						entryId: 7,
+						kind: 'word',
+						term: '水',
+						reading: 'みず',
+						forms: [],
+						readings: [],
+						matched: '水',
+						start: 0,
+						end: 1,
+						reasons: [],
+						tags: [],
+						frequencies: [],
+						levels: [],
+						pri: 0,
+						senses: [
+							{
+								dictionaryId: 1,
+								dictionaryName: 'Test',
+								pos: [],
+								tags: [],
+								glosses: ['water'],
+								xrefs: []
+							}
+						]
 					} as unknown as LookupResult
 				]
 			: []
@@ -42,8 +63,26 @@ import { highlightMark, type HighlightActions } from './highlightUi';
 import { LookupController } from './useLookup.svelte';
 
 const TEXT = '私は水を飲みます。';
-const mark: Highlight = { id: 4, chapter: 0, paragraph: 0, start: 2, end: 3, text: '水', note: '', color: 'yellow' } as unknown as Highlight;
-const stop: Highlight = { id: 5, chapter: 0, paragraph: 0, start: 8, end: 9, text: '。', note: '', color: 'pink' } as unknown as Highlight;
+const mark: Highlight = {
+	id: 4,
+	chapter: 0,
+	paragraph: 0,
+	start: 2,
+	end: 3,
+	text: '水',
+	note: '',
+	color: 'yellow'
+} as unknown as Highlight;
+const stop: Highlight = {
+	id: 5,
+	chapter: 0,
+	paragraph: 0,
+	start: 8,
+	end: 9,
+	text: '。',
+	note: '',
+	color: 'pink'
+} as unknown as Highlight;
 const highlighter: HighlightActions = { color: 'yellow', ready: true, notice: '', pick: vi.fn(), note: vi.fn() };
 
 let ctx: TestContext;
@@ -56,8 +95,20 @@ beforeEach(() => {
 	vi.useFakeTimers();
 	ctx = testContext();
 	clock = 1000;
-	vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), media: query, addEventListener() {}, removeEventListener() {} }));
-	vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+	vi.stubGlobal('matchMedia', (query: string) => ({
+		matches: query.includes('max-width'),
+		media: query,
+		addEventListener() {},
+		removeEventListener() {}
+	}));
+	vi.stubGlobal(
+		'ResizeObserver',
+		class {
+			observe() {}
+			unobserve() {}
+			disconnect() {}
+		}
+	);
 	vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
 	let root: HTMLElement | null = null;
 	ctl = new LookupController({
@@ -75,7 +126,13 @@ beforeEach(() => {
 	detach = ctl.attach();
 	onhighlight = vi.fn<(id: number, el: HTMLElement) => void>();
 	const view = render(ChapterText, {
-		props: { paragraphs: [[{ text: TEXT }]], lang: 'ja', lookup: ctl, highlights: new Map([[0, [mark, stop]]]), onhighlight },
+		props: {
+			paragraphs: [[{ text: TEXT }]],
+			lang: 'ja',
+			lookup: ctl,
+			highlights: new Map([[0, [mark, stop]]]),
+			onhighlight
+		},
 		context: ctx.context
 	});
 	root = view.container.querySelector('.chapter-text');
@@ -118,7 +175,11 @@ describe('a highlighted word', () => {
 	});
 
 	it('a tap whose click carries pointerType touch does not edit either', async () => {
-		press(markElement(), 'touch', new PointerEvent('click', { bubbles: true, button: 0, detail: 1, pointerType: 'touch' }));
+		press(
+			markElement(),
+			'touch',
+			new PointerEvent('click', { bubbles: true, button: 0, detail: 1, pointerType: 'touch' })
+		);
 		await vi.advanceTimersByTimeAsync(100);
 		expect(onhighlight).not.toHaveBeenCalled();
 		expect(screen.getByRole('dialog', { name: 'Dictionary: 水' })).toBeTruthy();

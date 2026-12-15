@@ -37,7 +37,9 @@ function rules(text: string): { selector: string; body: string }[] {
 /** A rule that pins its element to the bottom of the window: sticky or fixed, with a bottom offset. */
 function pinsToBottom(body: string): boolean {
 	if (!/position:\s*(sticky|fixed)\b/.test(body)) return false;
-	return /(^|[\s;])(bottom|inset-block-end|inset-block|inset)\s*:/.test(body) && !/(^|[\s;])inset\s*:\s*0\s*;/.test(body);
+	return (
+		/(^|[\s;])(bottom|inset-block-end|inset-block|inset)\s*:/.test(body) && !/(^|[\s;])inset\s*:\s*0\s*;/.test(body)
+	);
 }
 
 /**
@@ -68,7 +70,9 @@ describe('the safe-area tokens (app.css)', () => {
 	});
 
 	it('no component reads env(safe-area-inset-*) itself: the tokens are the one place', () => {
-		const hits = sources.filter((f) => f.path !== 'app.css' && /env\(\s*safe-area-inset/.test(f.whole)).map((f) => f.path);
+		const hits = sources
+			.filter((f) => f.path !== 'app.css' && /env\(\s*safe-area-inset/.test(f.whole))
+			.map((f) => f.path);
 		expect(hits).toEqual([]);
 	});
 });
@@ -110,7 +114,11 @@ describe('every bar pinned to the bottom keeps clear of the navigation bar', () 
 	it('a sticky dock stays above the phone bottom bar when it shows, and pads by --bottom-safe-pad', () => {
 		const docks = pinned.filter((p) => /position:\s*sticky/.test(p.body) && !PADDED_INSIDE[p.path]);
 		const wrong = docks
-			.filter((p) => !/(bottom|inset-block-end):\s*var\(--bottom-bar-space, 0px\)/.test(p.body) || !/var\(--bottom-safe-pad\)/.test(p.body))
+			.filter(
+				(p) =>
+					!/(bottom|inset-block-end):\s*var\(--bottom-bar-space, 0px\)/.test(p.body) ||
+					!/var\(--bottom-safe-pad\)/.test(p.body)
+			)
 			.map((p) => `${p.path} ${p.selector}`);
 		expect(wrong).toEqual([]);
 	});
@@ -136,7 +144,11 @@ describe('nothing scrolls visibly under the status bar (#483)', () => {
 	it('every element pinned to the top keeps below the strip', () => {
 		const wrong = sources.flatMap((f) =>
 			rules(f.text)
-				.filter((r) => /position:\s*(sticky|fixed)\b/.test(r.body) && /(^|[\s;])(top|inset-block-start)\s*:\s*(?!auto)\S/.test(r.body))
+				.filter(
+					(r) =>
+						/position:\s*(sticky|fixed)\b/.test(r.body) &&
+						/(^|[\s;])(top|inset-block-start)\s*:\s*(?!auto)\S/.test(r.body)
+				)
 				.filter((r) => !(f.path === 'routes/+layout.svelte' && r.selector === '.frame::before'))
 				.filter((r) => !/var\(--safe-top\)/.test(r.body))
 				.map((r) => `${f.path} ${r.selector}`)

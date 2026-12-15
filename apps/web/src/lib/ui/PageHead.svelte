@@ -49,8 +49,17 @@
 
 <header class="page-head" class:big>
 	<div class="bar" class:with-back={back !== undefined}>
-		{#if back}<IconButton icon="back" label={backLabel ?? t('common.action.back')} href={back} tooltip={false} onclick={onback} />{/if}
-		{#if !big}<!-- svelte-ignore a11y_no_noninteractive_tabindex --><h1 class="title" {lang} tabindex={focusable ? -1 : undefined}>{title}</h1>{:else}<span class="grow kicker">{kicker ?? ''}</span>{/if}
+		{#if back}<IconButton
+				icon="back"
+				label={backLabel ?? t('common.action.back')}
+				href={back}
+				tooltip={false}
+				onclick={onback}
+			/>{/if}
+		{#if !big}<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<h1 class="title" {lang} tabindex={focusable ? -1 : undefined}>{title}</h1>{:else}<span class="grow kicker">
+				{kicker ?? ''}
+			</span>{/if}
 		{#if actions}<div class="actions">{@render actions()}</div>{/if}
 	</div>
 	{#if big}

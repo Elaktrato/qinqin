@@ -46,7 +46,9 @@ export function createSetupPlanner(session: Session, app: AppContext, opts: { ac
 	});
 
 	// Grammar review (#181): a setup choice while the grammar feature is on, with the points due now.
-	const grammarOn = $derived(session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, session.features.list));
+	const grammarOn = $derived(
+		session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, session.features.list)
+	);
 	let grammarDue = $state<number | null>(null);
 	$effect(() => {
 		const ws = session.workspaces.current;
@@ -83,7 +85,10 @@ export function createSetupPlanner(session: Session, app: AppContext, opts: { ac
 
 	// A level setup counts the level's entries.
 	$effect(() => {
-		const level = setup?.mode === 'levels' && scheme !== null && scheme.levels.some((l) => l.name === setup.levelName) ? setup.levelName : null;
+		const level =
+			setup?.mode === 'levels' && scheme !== null && scheme.levels.some((l) => l.name === setup.levelName)
+				? setup.levelName
+				: null;
 		if (level === null || scheme === null) data.clearLevel();
 		else void data.loadLevel(scheme.id, level);
 	});

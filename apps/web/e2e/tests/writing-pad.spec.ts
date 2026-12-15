@@ -17,7 +17,8 @@ import { addCards } from '../support/study';
 // page.route does not see what a service worker fetches, and the app's worker serves /hanzi/.
 test.use({ serviceWorkers: 'block' });
 
-const strokeFile = (ch: string): string => readFileSync(join(webRoot, 'node_modules', 'hanzi-writer-data', `${ch}.json`), 'utf8');
+const strokeFile = (ch: string): string =>
+	readFileSync(join(webRoot, 'node_modules', 'hanzi-writer-data', `${ch}.json`), 'utf8');
 
 /** Serves stroke data for every /hanzi/ request: the character's own where the data has it, else `fallback`'s. */
 async function serveStrokes(page: Page, fallback: string): Promise<void> {
@@ -60,7 +61,11 @@ async function startWriting(page: Page): Promise<void> {
 }
 
 /** Draws a median (unit-box points, y down) on the pad with the mouse. */
-async function draw(page: Page, box: { x: number; y: number; width: number; height: number }, points: [number, number][]): Promise<void> {
+async function draw(
+	page: Page,
+	box: { x: number; y: number; width: number; height: number },
+	points: [number, number][]
+): Promise<void> {
 	const at = ([x, y]: [number, number]) => [box.x + x * box.width, box.y + y * box.height] as const;
 	await page.mouse.move(...at(points[0]));
 	await page.mouse.down();
@@ -106,7 +111,10 @@ async function layout(page: Page) {
 test.describe('on a phone', () => {
 	test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-	test('the writing card grows as far as the height allows, stays square and accepts a stroke', async ({ page, learner }) => {
+	test('the writing card grows as far as the height allows, stays square and accepts a stroke', async ({
+		page,
+		learner
+	}) => {
 		await openWritingCard(page, learner);
 		const { box, contentWidth, feedbackBottom, dockTop } = await layout(page);
 		expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
@@ -125,7 +133,10 @@ test.describe('on a phone', () => {
 		await expect(page.getByText('Mistakes: 0')).toBeVisible();
 	});
 
-	test('three misses on a stroke trace that stroke only, again on a later stroke, each a hint (#287)', async ({ page, learner }) => {
+	test('three misses on a stroke trace that stroke only, again on a later stroke, each a hint (#287)', async ({
+		page,
+		learner
+	}) => {
 		await openWritingCard(page, learner);
 		const { box } = await layout(page);
 		const before = (await learner.api.reviews(learner.workspaces.ja)).length;
@@ -156,7 +167,10 @@ test.describe('on a phone', () => {
 		expect(review.payload.meta).toMatchObject({ mistakes: 6, hints: 3 });
 	});
 
-	test('the scripts trainer’s Write mode fills the width and keeps its buttons on screen', async ({ page, learner }) => {
+	test('the scripts trainer’s Write mode fills the width and keeps its buttons on screen', async ({
+		page,
+		learner
+	}) => {
 		await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 		await serveStrokes(page, '一');
 		await page.goto('/scripts/hiragana/practice/write');
@@ -164,7 +178,9 @@ test.describe('on a phone', () => {
 		await expect(pad).toBeVisible();
 		const wrap = page.locator('.write');
 		const wrapBox = (await wrap.boundingBox())!;
-		await expect.poll(async () => Math.round((await pad.boundingBox())!.width)).toBeGreaterThanOrEqual(Math.floor(wrapBox.width) - 1);
+		await expect
+			.poll(async () => Math.round((await pad.boundingBox())!.width))
+			.toBeGreaterThanOrEqual(Math.floor(wrapBox.width) - 1);
 		const box = (await pad.boundingBox())!;
 		expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
 		const hint = (await page.getByRole('button', { name: 'Hint' }).boundingBox())!;
@@ -178,15 +194,21 @@ test.describe('on a phone', () => {
  * the 1024 box, y up, baseline 900; the outlines are the medians as open paths (enough to draw).
  */
 async function serveKi(page: Page): Promise<number[][][]> {
-	const joins = JSON.parse(readFileSync(join(webRoot, 'src/lib/writing/fixtures/joins.json'), 'utf8')) as { scale: number; chars: Record<string, number[][]> };
+	const joins = JSON.parse(readFileSync(join(webRoot, 'src/lib/writing/fixtures/joins.json'), 'utf8')) as {
+		scale: number;
+		chars: Record<string, number[][]>;
+	};
 	const unit = joins.chars['き'].map((flatPts) => {
 		const pts: number[][] = [];
-		for (let i = 0; i + 1 < flatPts.length; i += 2) pts.push([flatPts[i] / joins.scale, flatPts[i + 1] / joins.scale]);
+		for (let i = 0; i + 1 < flatPts.length; i += 2)
+			pts.push([flatPts[i] / joins.scale, flatPts[i + 1] / joins.scale]);
 		return pts;
 	});
 	const medians = unit.map((m) => m.map(([x, y]) => [Math.round(x * 1024), Math.round(900 - y * 1024)]));
 	const strokes = medians.map((m) => `M ${m.map(([x, y]) => `${x} ${y}`).join(' L ')}`);
-	await page.route(/\/hanzi\/U[0-9A-F]+\.json/, (route) => route.fulfill({ status: 200, contentType: 'application/json', json: { strokes, medians } }));
+	await page.route(/\/hanzi\/U[0-9A-F]+\.json/, (route) =>
+		route.fulfill({ status: 200, contentType: 'application/json', json: { strokes, medians } })
+	);
 	return unit;
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { localLicensePath } from '#lib/sources/credits.ts';
+import { featureDef } from '../defs';
 import { coreFeatures } from '../index';
 import { journalDef } from './manifest';
 
@@ -13,7 +14,7 @@ describe('journalDef', () => {
 	it('is the core feature journal at /journal', () => {
 		const entry = coreFeatures.find((f) => f.id === 'journal');
 		expect(entry).toMatchObject({ slug: 'journal', href: '/journal', title: 'Journal' });
-		expect(entry?.def).toBe(journalDef);
+		expect(featureDef('journal')).toBe(journalDef);
 	});
 
 	it('credits Tesseract, Leptonica and the Anthropic SDK with licences', () => {

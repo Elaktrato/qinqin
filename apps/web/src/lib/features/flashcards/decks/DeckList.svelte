@@ -10,7 +10,19 @@
 	import { createDeck } from '../commands/decks';
 	import { summarizeDecks } from './deckSummaries';
 	import { createDecksData } from './decksData.svelte';
-	import { Button, DeckRow, Field, Icon, PageHead, Row, SearchField, SectionHeading, Sheet, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import {
+		Button,
+		DeckRow,
+		Field,
+		Icon,
+		PageHead,
+		Row,
+		SearchField,
+		SectionHeading,
+		Sheet,
+		Skeleton,
+		StateNote
+	} from '#lib/ui/index.ts';
 	import { sessionKinds } from './studyStart';
 	import { onContextStale } from '#lib/studycore/currentContext.ts';
 	import { onStudyChange, touches } from '#lib/studycore/data.ts';
@@ -69,7 +81,11 @@
 		if (event.key !== 'Enter') return;
 		event.preventDefault();
 		const q = search.trim();
-		void goto(q === '' ? flashcardsHref({ view: 'cards' }) : `${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ q })}`);
+		void goto(
+			q === ''
+				? flashcardsHref({ view: 'cards' })
+				: `${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ q })}`
+		);
 	}
 
 	// New deck (DeckNew board): a sheet with the name and Create; the deck is made in the listed workspace.
@@ -112,7 +128,9 @@
 
 <PageHead title={t('flashcards.list.title')} back="/study">
 	{#snippet actions()}
-		{#if !empty}<Button variant="plain" href={flashcardsHref({ view: 'anki' })}>{t('flashcards.list.import')}</Button>{/if}
+		{#if !empty}<Button variant="plain" href={flashcardsHref({ view: 'anki' })}>
+				{t('flashcards.list.import')}
+			</Button>{/if}
 	{/snippet}
 </PageHead>
 
@@ -121,11 +139,17 @@
 {:else if store.status === 'no-workspace'}
 	<StateNote kind="no-workspace" text={t('flashcards.deck.noWorkspace')} />
 {:else if store.status === 'error'}
-	<StateNote kind="error" text={store.error} action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }} />
+	<StateNote
+		kind="error"
+		text={store.error}
+		action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }}
+	/>
 {:else if summary !== null && empty}
 	<StateNote kind="empty" icon="copy" title={t('flashcards.list.emptyTitle')} text={t('flashcards.list.emptyText')} />
 	<div class="dock">
-		<Button variant="primary" wide href={flashcardsHref({ view: 'ready' })}>{t('flashcards.list.readyAction')}</Button>
+		<Button variant="primary" wide href={flashcardsHref({ view: 'ready' })}>
+			{t('flashcards.list.readyAction')}
+		</Button>
 		<Button wide href={flashcardsHref({ view: 'shared' })}>{t('flashcards.list.shared')}</Button>
 		<Button variant="plain" href={flashcardsHref({ view: 'anki' })}>{t('flashcards.anki.title')}</Button>
 	</div>
@@ -133,12 +157,17 @@
 	{#if store.stale}
 		<p class="not-refreshed" role="status">
 			{t('common.notRefreshed')}
-			<Button variant="plain" onclick={() => void store.load(workspaceId, true)}>{t('flashcards.deck.tryAgain')}</Button>
+			<Button variant="plain" onclick={() => void store.load(workspaceId, true)}>
+				{t('flashcards.deck.tryAgain')}
+			</Button>
 		</p>
 	{/if}
 	<SearchField
 		label={t('flashcards.list.search')}
-		placeholder={t('flashcards.list.searchAll', { count: summary.overall.cards, n: formatNumber(summary.overall.cards) })}
+		placeholder={t('flashcards.list.searchAll', {
+			count: summary.overall.cards,
+			n: formatNumber(summary.overall.cards)
+		})}
 		bind:value={search}
 		onkeydown={openSearch}
 	/>
@@ -170,9 +199,21 @@
 
 	<section class="more" aria-label={t('flashcards.list.moreCards')}>
 		<Row href="/lookups" label={t('flashcards.list.lookups')} sub={t('flashcards.list.lookupsSub')} />
-		<Row href={flashcardsHref({ view: 'ready' })} label={t('flashcards.list.ready')} sub={t('flashcards.list.readySub')} />
-		<Row href={flashcardsHref({ view: 'shared' })} label={t('flashcards.list.shared')} sub={t('flashcards.list.sharedSub')} />
-		<Row href={flashcardsHref({ view: 'anki' })} label={t('flashcards.anki.title')} sub={t('flashcards.list.ankiSub')} />
+		<Row
+			href={flashcardsHref({ view: 'ready' })}
+			label={t('flashcards.list.ready')}
+			sub={t('flashcards.list.readySub')}
+		/>
+		<Row
+			href={flashcardsHref({ view: 'shared' })}
+			label={t('flashcards.list.shared')}
+			sub={t('flashcards.list.sharedSub')}
+		/>
+		<Row
+			href={flashcardsHref({ view: 'anki' })}
+			label={t('flashcards.anki.title')}
+			sub={t('flashcards.list.ankiSub')}
+		/>
 	</section>
 {/if}
 
@@ -180,7 +221,9 @@
 	<form class="new" onsubmit={create}>
 		<Field label={t('flashcards.list.newName')} bind:value={newName} maxlength={80} autocomplete="off" />
 		{#if formError}<p class="error" role="alert">{formError}</p>{/if}
-		<Button type="submit" variant="primary" wide busy={creating} disabled={creating}>{t('flashcards.list.create')}</Button>
+		<Button type="submit" variant="primary" wide busy={creating} disabled={creating}>
+			{t('flashcards.list.create')}
+		</Button>
 	</form>
 </Sheet>
 

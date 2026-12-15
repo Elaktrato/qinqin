@@ -7,7 +7,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('./load', async (orig) => ({ ...(await orig<typeof import('./load')>()), loadReadNext: vi.fn(), addGraded: vi.fn() }));
+vi.mock('./load', async (orig) => ({
+	...(await orig<typeof import('./load')>()),
+	loadReadNext: vi.fn(),
+	addGraded: vi.fn()
+}));
 
 import type { Workspace } from '#lib/api/types.ts';
 import type { ReadNextAnswer, ReadNextCandidate } from './api';
@@ -16,7 +20,13 @@ import ReadNextSection from './ReadNextSection.svelte';
 
 let ctx: TestContext = testContext();
 
-const ws = (settings: Record<string, unknown> = {}, language = 'zh'): Workspace => ({ id: 1, language, name: '', settings, updatedAt: 't' });
+const ws = (settings: Record<string, unknown> = {}, language = 'zh'): Workspace => ({
+	id: 1,
+	language,
+	name: '',
+	settings,
+	updatedAt: 't'
+});
 
 function graded(key: string, known: number, bookId: number | null = 7): ReadNextCandidate {
 	return {
@@ -33,7 +43,11 @@ function graded(key: string, known: number, bookId: number | null = 7): ReadNext
 	};
 }
 
-const answer = (candidates: ReadNextCandidate[], pending = 0): ReadNextAnswer => ({ candidates, pending, retryAfter: pending ? 2 : 0 });
+const answer = (candidates: ReadNextCandidate[], pending = 0): ReadNextAnswer => ({
+	candidates,
+	pending,
+	retryAfter: pending ? 2 : 0
+});
 
 beforeEach(() => {
 	ctx = testContext();
@@ -45,7 +59,9 @@ afterEach(() => {
 
 describe('ReadNextSection', () => {
 	it('lists the texts at the target, nearest first, three then up to ten', async () => {
-		vi.mocked(loadReadNext).mockResolvedValue(answer(['a', 'b', 'c', 'd', 'e'].map((k, i) => graded(k, 95 + (i % 4)))));
+		vi.mocked(loadReadNext).mockResolvedValue(
+			answer(['a', 'b', 'c', 'd', 'e'].map((k, i) => graded(k, 95 + (i % 4))))
+		);
 		render(ReadNextSection, { context: ctx.context, props: { workspace: ws() } });
 		const rows = await screen.findByTestId('read-next-rows');
 		expect(rows.querySelectorAll('li')).toHaveLength(3);
@@ -68,7 +84,9 @@ describe('ReadNextSection', () => {
 
 	it('the target comes from the workspace and is saved by merge patch', async () => {
 		vi.mocked(loadReadNext).mockResolvedValue(answer([graded('a', 92)]));
-		const setSettings = vi.spyOn(ctx.session.workspaces, 'setSettings').mockResolvedValue(ws({ readNext: { target: 92 } }));
+		const setSettings = vi
+			.spyOn(ctx.session.workspaces, 'setSettings')
+			.mockResolvedValue(ws({ readNext: { target: 92 } }));
 		render(ReadNextSection, { context: ctx.context, props: { workspace: ws({ readNext: { target: 92 } }) } });
 		const select = (await screen.findByLabelText('Aim for')) as HTMLSelectElement;
 		expect(select.value).toBe('92');

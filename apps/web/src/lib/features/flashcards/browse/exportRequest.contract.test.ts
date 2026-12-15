@@ -10,7 +10,13 @@ import { APKG_KINDS, MAX_EXPORT_CARDS, csvOnlyKinds, exportBody, exportItem } fr
 type FixtureRow = (typeof fixture.request)[number]['row'];
 
 function rowOf(raw: FixtureRow, kind: StudyCard['kind'] = 'vocab') {
-	const card: StudyCard = { id: raw.id, kind, entryId: 1201, deckIds: ['general'], createdAt: '2026-11-01T10:00:00Z' };
+	const card: StudyCard = {
+		id: raw.id,
+		kind,
+		entryId: 1201,
+		deckIds: ['general'],
+		createdAt: '2026-11-01T10:00:00Z'
+	};
 	return makeRow({
 		card,
 		base: null,
@@ -36,7 +42,9 @@ describe('export request (export/cards.json)', () => {
 
 	it('the body carries the workspace, format, switch and the client’s name of the general deck', () => {
 		const rows = [rowOf(fixture.request[0].row)];
-		expect(exportBody(rows, { workspaceId: 7, format: 'apkg', scheduling: true, generalDeck: 'Allgemein' })).toEqual({
+		expect(
+			exportBody(rows, { workspaceId: 7, format: 'apkg', scheduling: true, generalDeck: 'Allgemein' })
+		).toEqual({
 			workspaceId: 7,
 			format: 'apkg',
 			scheduling: true,

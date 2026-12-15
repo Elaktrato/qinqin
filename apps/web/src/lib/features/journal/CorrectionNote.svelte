@@ -28,7 +28,11 @@
 
 	const off = $derived(notMistake && correction.kind === 'mistake');
 	const kindLabel = $derived(
-		off ? t('journal.kind.notMistake') : correction.kind === 'suggestion' ? t('journal.kind.suggestion') : t('journal.kind.mistake')
+		off
+			? t('journal.kind.notMistake')
+			: correction.kind === 'suggestion'
+				? t('journal.kind.suggestion')
+				: t('journal.kind.mistake')
 	);
 	const category = $derived(categoryLabel(correction.annotation.category));
 </script>
@@ -42,24 +46,30 @@
 	onclick={() => onopen(open ? null : correction.annotation.id)}
 >
 	<span class="visually-hidden">{kindLabel}: </span>
-	<span class="category"
-		><span class="dot" data-shape={off ? 'dashed' : correction.kind === 'suggestion' ? 'ring' : 'filled'} aria-hidden="true"
-		></span>{category}</span
-	>
+	<span class="category">
+		<span
+			class="dot"
+			data-shape={off ? 'dashed' : correction.kind === 'suggestion' ? 'ring' : 'filled'}
+			aria-hidden="true"
+		></span>{category}
+	</span>
 	{#if open}
-		<span class="fix"
-			><span class="visually-hidden">{t('journal.review.youWrote')} </span><s lang={studyLang}
-				>{correction.annotation.quote}</s
-			><span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"
-				>{t('journal.review.correction')} </span
-			><b lang={studyLang}>{correction.annotation.correction}</b></span
-		>
+		<span class="fix">
+			<span class="visually-hidden">{t('journal.review.youWrote')} </span><s lang={studyLang}>
+				{correction.annotation.quote}
+			</s><span class="arrow" aria-hidden="true">→</span><span class="visually-hidden">
+				{t('journal.review.correction')}
+			</span><b lang={studyLang}>{correction.annotation.correction}</b>
+		</span>
 		<span class="why" lang={explanationLang}>{correction.annotation.explanation}</span>
 	{:else}
-		<span class="one-line"
-			><s lang={studyLang}>{correction.annotation.quote}</s><span class="arrow" aria-hidden="true">→</span
-			><b lang={studyLang}>{correction.annotation.correction}</b></span
-		>
+		<span class="one-line">
+			<s lang={studyLang}>{correction.annotation.quote}</s><span class="arrow" aria-hidden="true">→</span><b
+				lang={studyLang}
+			>
+				{correction.annotation.correction}
+			</b>
+		</span>
 	{/if}
 </button>
 

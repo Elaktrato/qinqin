@@ -14,7 +14,8 @@ import type { JournalEntry, JournalSettings, Review, Suggestions } from './types
 const MAX_GUIDANCE = 2000;
 
 const q = (workspaceId: number) => `?workspace=${workspaceId}`;
-const entryPath = (workspaceId: number, id: string) => `/api/journal/entries/${encodeURIComponent(id)}${q(workspaceId)}`;
+const entryPath = (workspaceId: number, id: string) =>
+	`/api/journal/entries/${encodeURIComponent(id)}${q(workspaceId)}`;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -68,7 +69,13 @@ export async function saveEntry(
 	entry: JournalEntry,
 	opts: { keepalive?: boolean } = {}
 ): Promise<JournalEntry> {
-	const body = { date: entry.date, title: entry.title, text: entry.text, source: entry.source, createdAt: entry.createdAt };
+	const body = {
+		date: entry.date,
+		title: entry.title,
+		text: entry.text,
+		source: entry.source,
+		createdAt: entry.createdAt
+	};
 	const keepalive = opts.keepalive === true && new Blob([JSON.stringify(body)]).size <= KEEPALIVE_MAX_BYTES;
 	const answer = await api<unknown>(entryPath(workspaceId, entry.id), {
 		method: 'PUT',
@@ -79,11 +86,7 @@ export async function saveEntry(
 }
 
 /** newEntry starts an entry dated by the learner's day (the user's time zone). */
-export function newEntry(
-	source: 'typed' | 'photo',
-	day: StudyDay,
-	today: Date = new Date()
-): JournalEntry {
+export function newEntry(source: 'typed' | 'photo', day: StudyDay, today: Date = new Date()): JournalEntry {
 	const now = new Date().toISOString();
 	return {
 		id: newUlid(),
@@ -138,6 +141,20 @@ export async function saveJournalSettings(workspaceId: number, s: JournalSetting
 }
 
 /** Records the once-per-day `journal` study event for an entry; rejects on failure. */
-export function recordJournalEvent(events: Pick<EventLog, 'post'>, workspaceId: number, entryId: string, now: Date): Promise<void> {
-	return events.post([{ id: newUlid(now.getTime()), workspaceId, device: 'web', ts: now.toISOString(), type: 'journal', payload: journalPayload(entryId) }]);
+export function recordJournalEvent(
+	events: Pick<EventLog, 'post'>,
+	workspaceId: number,
+	entryId: string,
+	now: Date
+): Promise<void> {
+	return events.post([
+		{
+			id: newUlid(now.getTime()),
+			workspaceId,
+			device: 'web',
+			ts: now.toISOString(),
+			type: 'journal',
+			payload: journalPayload(entryId)
+		}
+	]);
 }

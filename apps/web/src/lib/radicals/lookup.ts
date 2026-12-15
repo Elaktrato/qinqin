@@ -99,7 +99,13 @@ export function lookup(index: LookupIndex, sel: Selection, opts: { cap?: number 
 	const rp = matchRadicalAndParts(index, sel);
 	const strokes = [...new Set(rp.map((i) => strokesOf(index.cells[i])).filter((s) => s > 0))].sort((a, b) => a - b);
 	if (isEmpty(sel)) {
-		return { results: [], total: 0, groups: [], availableParts: new Set(index.byPart.keys()), availableStrokes: strokes };
+		return {
+			results: [],
+			total: 0,
+			groups: [],
+			availableParts: new Set(index.byPart.keys()),
+			availableStrokes: strokes
+		};
 	}
 	const matches = (sel.s === undefined ? rp : rp.filter((i) => strokesOf(index.cells[i]) === sel.s)).map(
 		(i) => index.cells[i]

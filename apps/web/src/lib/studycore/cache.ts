@@ -132,7 +132,10 @@ export class StudyCache {
 	 * flight (it started before this call, so its window may end too early): it waits for it and reads its own (the
 	 * card flush, rowFlush.ts).
 	 */
-	async view(workspaceId: number, opts: { force?: boolean; full?: boolean; current?: boolean; newRound?: boolean } = {}): Promise<StudyView> {
+	async view(
+		workspaceId: number,
+		opts: { force?: boolean; full?: boolean; current?: boolean; newRound?: boolean } = {}
+	): Promise<StudyView> {
 		const slot = this.#slot(workspaceId);
 		const savedFirst = this.#deps.savedFirst?.() ?? true;
 		if (slot.rows === null && !slot.restoreTried && this.#deps.saved !== undefined && savedFirst) {
@@ -143,11 +146,18 @@ export class StudyCache {
 		const generation = this.#generation;
 		const fresh = now - slot.readAt < this.#freshMs;
 		// Saved rows are served only where the reader hears the refresh behind them (savedFirst).
-		const waits = slot.rows === null || opts.force === true || opts.full === true || slot.stale || (slot.restored && !savedFirst);
+		const waits =
+			slot.rows === null ||
+			opts.force === true ||
+			opts.full === true ||
+			slot.stale ||
+			(slot.restored && !savedFirst);
 		if (!waits && (fresh || opts.current !== true)) {
 			if (!fresh && slot.inFlight === null) {
 				// Stale-while-revalidate: the held rows now, the refresh behind them.
-				this.#round(workspaceId, slot, this.#kindFor(slot, now), true).catch((err: unknown) => this.#refreshFailed(workspaceId, err, generation));
+				this.#round(workspaceId, slot, this.#kindFor(slot, now), true).catch((err: unknown) =>
+					this.#refreshFailed(workspaceId, err, generation)
+				);
 			}
 			return this.#viewOf(slot);
 		}
@@ -180,12 +190,22 @@ export class StudyCache {
 	 * #restore holds the saved full round of an empty slot (#485): never fresh, so the read that waited for it
 	 * refreshes it behind with a delta from its cursor (a full round when the cursor expired), or waits when it must.
 	 */
-	async #restore(workspaceId: number, slot: Slot, saved: (workspaceId: number) => Promise<StudyRound | undefined>): Promise<void> {
+	async #restore(
+		workspaceId: number,
+		slot: Slot,
+		saved: (workspaceId: number) => Promise<StudyRound | undefined>
+	): Promise<void> {
 		const generation = this.#generation;
 		const epoch = this.#deps.epoch();
 		try {
 			const round = await saved(workspaceId);
-			if (round === undefined || slot.rows !== null || generation !== this.#generation || epoch !== this.#deps.epoch()) return;
+			if (
+				round === undefined ||
+				slot.rows !== null ||
+				generation !== this.#generation ||
+				epoch !== this.#deps.epoch()
+			)
+				return;
 			const rows = emptyRows();
 			mergeRows(rows, round.collections, workspaceId);
 			slot.rows = rows;
@@ -204,7 +224,11 @@ export class StudyCache {
 	}
 
 	#kindFor(slot: Slot, now: number): Kind {
-		return slot.rows === null || slot.cursor === null || now - slot.fullAt >= (this.#deps.fullMs ?? STUDY_FULL_ROUND_MS) ? 'full' : 'delta';
+		return slot.rows === null ||
+			slot.cursor === null ||
+			now - slot.fullAt >= (this.#deps.fullMs ?? STUDY_FULL_ROUND_MS)
+			? 'full'
+			: 'delta';
 	}
 
 	/** A refresh started before a clear (the session end) reports nothing. */
@@ -439,7 +463,12 @@ function keepLocalWrites(fresh: StudyRows, held: StudyRows, keys: ReadonlySet<st
 		if (unreadable !== undefined) {
 			const mine = typed ?? held.keyed.get(key);
 			const stamp = mine === undefined ? undefined : newestOf([mine.updatedAt, mine.deletedAt]);
-			if (unreadable.stamp === undefined || stamp === undefined || Date.parse(unreadable.stamp) >= Date.parse(stamp)) continue;
+			if (
+				unreadable.stamp === undefined ||
+				stamp === undefined ||
+				Date.parse(unreadable.stamp) >= Date.parse(stamp)
+			)
+				continue;
 		}
 		if (typed !== undefined) {
 			const theirs = fresh.typed.get(key);
@@ -472,5 +501,10 @@ function stampAfterOrSame(
 function sameRows(a: StudyRows, b: StudyRows): boolean {
 	const same = <V>(x: Map<string, V>, y: Map<string, V>): boolean =>
 		x.size === y.size && [...x].every(([key, value]) => sameContent(value, y.get(key)));
-	return same(a.typed, b.typed) && same(a.keyed, b.keyed) && same(a.unreadable, b.unreadable) && same(a.anonymous, b.anonymous);
+	return (
+		same(a.typed, b.typed) &&
+		same(a.keyed, b.keyed) &&
+		same(a.unreadable, b.unreadable) &&
+		same(a.anonymous, b.anonymous)
+	);
 }

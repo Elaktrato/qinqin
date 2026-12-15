@@ -1,4 +1,4 @@
-// Pure helpers for the Settings → Home layout editor. They edit the
+// Pure helpers for Home's layout editor (its edit mode, #493). They edit the
 // stored layout, not only what is listed: ids of widgets that are
 // unavailable right now (a switched-off feature, a widget this build no
 // longer has) keep their place, so switching the feature on restores them.
@@ -60,6 +60,24 @@ export function moveWidget(
 	return moveWidgetTo(stored, id, to, isListed);
 }
 
+/**
+ * addWidgetAt puts a widget on the home page at `target` (0-based) among the `listed` ids, or at the end when
+ * `target` is left out or past the end (#493: dropped into the grid at a place, or Add). A widget already on the
+ * page moves there.
+ */
+export function addWidgetAt(
+	stored: readonly string[] | null,
+	id: string,
+	target: number | undefined,
+	listed: Iterable<string>
+): string[] {
+	const isListed = new Set(listed);
+	isListed.add(id);
+	const layout = toggleWidget(stored, id, true);
+	if (target === undefined) return layout;
+	return moveWidgetTo(layout, id, target, isListed);
+}
+
 /** resetLayout is the default layout, as a list to store. */
 export function resetLayout(): string[] {
 	return [...DEFAULT_LAYOUT];
@@ -95,8 +113,7 @@ export function displayItems(
 		.filter((widget): widget is WidgetDef => widget !== undefined);
 	const onIds = new Set(onWidgets.map((widget) => widget.id));
 	const offWidgets = homeCapable.filter((widget) => !onIds.has(widget.id));
-	const applies = (widget: WidgetDef) =>
-		language === null || !widget.appliesTo || widget.appliesTo(language);
+	const applies = (widget: WidgetDef) => language === null || !widget.appliesTo || widget.appliesTo(language);
 	return [
 		...onWidgets.map((widget, index) => ({
 			widget,

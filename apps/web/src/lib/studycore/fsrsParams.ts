@@ -17,7 +17,6 @@ function migrate(w: number[]): number[] {
 	return migrateFSRS6Parameters(clipFSRS6Parameters(w));
 }
 
-
 export interface ParamSet {
 	id: string;
 	w: number[];

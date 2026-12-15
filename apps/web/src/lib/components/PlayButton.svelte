@@ -13,7 +13,8 @@
 		speakText,
 		lang,
 		deviceVoice,
-		label
+		label,
+		reading
 	}: {
 		clips: AudioClip[];
 		speakText?: string;
@@ -21,6 +22,8 @@
 		deviceVoice: boolean;
 		/** What this button pronounces, for its accessible name ("行 (xíng)"). */
 		label?: string;
+		/** The pinyin the server's natural voice reads the text by (a Taiwan reading, #568); none: its own. */
+		reading?: string;
 	} = $props();
 
 	// Voices load asynchronously and only exist in the browser, so the
@@ -68,7 +71,7 @@
 		mine = true;
 		playing = true;
 		try {
-			await activate(player, { clips, speakText, deviceVoice, ai, natural }, lang);
+			await activate(player, { clips, speakText, deviceVoice, ai, natural, reading }, lang);
 		} finally {
 			playing = false;
 		}

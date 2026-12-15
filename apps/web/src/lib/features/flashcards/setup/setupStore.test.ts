@@ -28,7 +28,15 @@ function make(over: Partial<StudySetupsDeps> = {}, server = new Map<number, unkn
 	return { store: new StudySetups(deps), deps, local, server, end: () => (alive = false) };
 }
 
-const SYNCED = { version: 1, decks: ['d1'], newLimit: 7, reviewLimit: 33, typeOrder: 'grouped', cardTypes: ['vocab', 'writing'], future: { x: 1 } };
+const SYNCED = {
+	version: 1,
+	decks: ['d1'],
+	newLimit: 7,
+	reviewLimit: 33,
+	typeOrder: 'grouped',
+	cardTypes: ['vocab', 'writing'],
+	future: { x: 1 }
+};
 
 describe('StudySetups', () => {
 	it('answers the defaults at once when nothing is known, and says it knows nothing', () => {
@@ -61,7 +69,14 @@ describe('StudySetups', () => {
 		expect(store.of(4).setup.newLimit).toBe(5);
 		await saving;
 		expect(deps.save).toHaveBeenCalledTimes(1);
-		expect(server.get(4)).toMatchObject({ decks: ['d1'], reviewLimit: 33, typeOrder: 'grouped', cardTypes: ['vocab', 'writing'], future: { x: 1 }, newLimit: 5 });
+		expect(server.get(4)).toMatchObject({
+			decks: ['d1'],
+			reviewLimit: 33,
+			typeOrder: 'grouped',
+			cardTypes: ['vocab', 'writing'],
+			future: { x: 1 },
+			newLimit: 5
+		});
 		expect(store.of(4)).toMatchObject({ saveError: null, loaded: true });
 		expect(store.of(4).setup).toMatchObject({ decks: ['d1'], newLimit: 5 });
 	});
@@ -72,7 +87,13 @@ describe('StudySetups', () => {
 		const refreshing = store.refresh(4);
 		await store.update(4, { cardTypes: ['vocab', 'sentence'] });
 		await refreshing;
-		expect(server.get(4)).toMatchObject({ decks: ['d1'], newLimit: 7, reviewLimit: 33, typeOrder: 'grouped', cardTypes: ['vocab', 'sentence'] });
+		expect(server.get(4)).toMatchObject({
+			decks: ['d1'],
+			newLimit: 7,
+			reviewLimit: 33,
+			typeOrder: 'grouped',
+			cardTypes: ['vocab', 'sentence']
+		});
 		expect(store.of(4).setup).toMatchObject({ decks: ['d1'], newLimit: 7, cardTypes: ['vocab', 'sentence'] });
 	});
 
@@ -107,7 +128,9 @@ describe('StudySetups', () => {
 
 	it('writes one after another, the last change last', async () => {
 		const order: number[] = [];
-		const { store } = make({ save: vi.fn(async (_ws: number, data: unknown) => void order.push((data as { newLimit: number }).newLimit)) });
+		const { store } = make({
+			save: vi.fn(async (_ws: number, data: unknown) => void order.push((data as { newLimit: number }).newLimit))
+		});
 		await Promise.all([store.update(4, { newLimit: 6 }), store.update(4, { newLimit: 7 })]);
 		expect(order.at(-1)).toBe(7);
 		expect(store.of(4).setup.newLimit).toBe(7);
@@ -142,13 +165,27 @@ describe('StudySetups', () => {
 
 	it('a refusal of the server drops the change and says so; a busy server keeps it', async () => {
 		const server = new Map<number, unknown>([[4, { version: 1, newLimit: 30 }]]);
-		const refused = make({ save: vi.fn(async () => Promise.reject(new ApiError(413, JSON.stringify({ error: 'too_large', message: 'x' })))) }, server);
+		const refused = make(
+			{
+				save: vi.fn(async () =>
+					Promise.reject(new ApiError(413, JSON.stringify({ error: 'too_large', message: 'x' })))
+				)
+			},
+			server
+		);
 		await refused.store.update(4, { newLimit: 5 });
 		expect(refused.store.of(4).setup.newLimit).toBe(30);
 		expect(refused.store.of(4).saveError).toBeInstanceOf(ApiError);
 		expect(JSON.parse(refused.local.getItem(setupCacheKey(1, 4))!).pending).toBeNull();
 
-		const busy = make({ save: vi.fn(async () => Promise.reject(new ApiError(429, JSON.stringify({ error: 'rate_limited', message: 'x' })))) }, server);
+		const busy = make(
+			{
+				save: vi.fn(async () =>
+					Promise.reject(new ApiError(429, JSON.stringify({ error: 'rate_limited', message: 'x' })))
+				)
+			},
+			server
+		);
 		await busy.store.update(4, { newLimit: 5 });
 		expect(busy.store.of(4).setup.newLimit).toBe(5);
 		expect(JSON.parse(busy.local.getItem(setupCacheKey(1, 4))!).pending).toEqual({ newLimit: 5 });

@@ -43,7 +43,15 @@
 	homeHref={safeFrom(config.from)}
 	onhome={(e: MouseEvent) => backToStudy(e, false)}
 	onmore={() => startFollowUp(moreCardsConfig(config))}
-	onhard={summary.troubleRows.length > 0 ? () => startFollowUp(hardOnesConfig(summary.troubleRows.map((row) => row.cardId), config)) : undefined}
+	onhard={summary.troubleRows.length > 0
+		? () =>
+				startFollowUp(
+					hardOnesConfig(
+						summary.troubleRows.map((row) => row.cardId),
+						config
+					)
+				)
+		: undefined}
 	onback={ctl.steps.length > 0 ? () => void ctl.goBack() : undefined}
 >
 	{#snippet notes()}

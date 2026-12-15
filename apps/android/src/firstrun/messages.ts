@@ -16,7 +16,10 @@ export function chooseLanguage(device: readonly string[], available: readonly st
 	return 'en';
 }
 
-export function translator(messages: Messages, device: readonly string[]): { lang: string; t: (key: FirstRunKey, args?: Args) => string } {
+export function translator(
+	messages: Messages,
+	device: readonly string[]
+): { lang: string; t: (key: FirstRunKey, args?: Args) => string } {
 	const lang = chooseLanguage(device, Object.keys(messages));
 	return {
 		lang,

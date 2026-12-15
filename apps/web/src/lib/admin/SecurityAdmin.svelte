@@ -47,10 +47,16 @@
 			{#if switches.mfa.available}
 				<SwitchRow
 					label={t('admin.security.requireMfa')}
-					sub={settings.mfaEnforced && settings.mfaEnforcedEffective === false ? t('admin.security.mfaInactive') : t('admin.security.requireMfaSub')}
+					sub={settings.mfaEnforced && settings.mfaEnforcedEffective === false
+						? t('admin.security.mfaInactive')
+						: t('admin.security.requireMfaSub')}
 					checked={settings.mfaEnforced}
 					disabled={editor.busy}
-					onchange={(on) => void editor.change({ mfaEnforced: on, ...(on && signOutOthers ? { signOutOthers: true } : {}) })}
+					onchange={(on) =>
+						void editor.change({
+							mfaEnforced: on,
+							...(on && signOutOthers ? { signOutOthers: true } : {})
+						})}
 				/>
 				{#if !settings.mfaEnforced}
 					<SwitchRow label={t('admin.security.signOutOthers')} bind:checked={signOutOthers} />
@@ -62,9 +68,17 @@
 					onchange={(on) => void editor.change({ emailCodeLogin: on })}
 				/>
 			{:else}
-				<Row label={t('admin.security.requireMfa')} sub={switches.mfa.reason} href={adminSectionHref('email')} />
+				<Row
+					label={t('admin.security.requireMfa')}
+					sub={switches.mfa.reason}
+					href={adminSectionHref('email')}
+				/>
 			{/if}
-			<Row label={t('admin.section.signin')} sub={t('admin.security.providersSub')} href={adminSectionHref('signin')} />
+			<Row
+				label={t('admin.section.signin')}
+				sub={t('admin.security.providersSub')}
+				href={adminSectionHref('signin')}
+			/>
 			<InlineChoice
 				label={t('admin.security.emailAddresses')}
 				value={settings.emailPolicy}
@@ -79,7 +93,10 @@
 			<Select
 				label={t('admin.security.passwords.minLength')}
 				value={String(settings.passwordMinLength)}
-				options={minLengthChoices(settings.passwordMinLength).map((n) => ({ value: String(n), label: t('admin.security.passwords.characters', { count: n }) }))}
+				options={minLengthChoices(settings.passwordMinLength).map((n) => ({
+					value: String(n),
+					label: t('admin.security.passwords.characters', { count: n })
+				}))}
 				disabled={editor.busy}
 				onchange={(e) => void editor.change({ passwordMinLength: Number(e.currentTarget.value) })}
 			/>
@@ -88,7 +105,10 @@
 				value={String(settings.passwordMaxAgeDays)}
 				options={maxAgeChoices(settings.passwordMaxAgeDays).map((d) => ({
 					value: String(d),
-					label: d === 0 ? t('admin.security.passwords.maxAgeOff') : t('admin.security.passwords.days', { count: d })
+					label:
+						d === 0
+							? t('admin.security.passwords.maxAgeOff')
+							: t('admin.security.passwords.days', { count: d })
 				}))}
 				disabled={editor.busy}
 				onchange={(e) => void editor.change({ passwordMaxAgeDays: Number(e.currentTarget.value) })}

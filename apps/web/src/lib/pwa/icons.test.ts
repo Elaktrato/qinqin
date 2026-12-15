@@ -116,6 +116,8 @@ describe('committed icons', () => {
 	it('favicon.svg is the logo and follows the browser colour scheme', () => {
 		expect(faviconShipped).toContain(`<path d="${logoPath()}"/>`);
 		// Light mark by default is dark, and it flips to light under a dark scheme.
-		expect(faviconShipped).toMatch(/path\{fill:#111827\}@media \(prefers-color-scheme:dark\)\{path\{fill:#f9fafb\}\}/);
+		expect(faviconShipped).toMatch(
+			/path\{fill:#111827\}@media \(prefers-color-scheme:dark\)\{path\{fill:#f9fafb\}\}/
+		);
 	});
 });

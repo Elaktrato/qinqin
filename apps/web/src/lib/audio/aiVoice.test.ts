@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/audio/ai-voice.json';
-import { AI_VOICE_COOLDOWN_MS, AI_VOICE_KEY, AI_VOICE_SPEEDS, DEFAULT_AI_SPEED, aiVoicePatch, readAiVoice, voiceOrder, type OrderInput } from './aiVoice';
+import {
+	AI_VOICE_COOLDOWN_MS,
+	AI_VOICE_KEY,
+	AI_VOICE_SPEEDS,
+	DEFAULT_AI_SPEED,
+	aiVoicePatch,
+	readAiVoice,
+	voiceOrder,
+	type OrderInput
+} from './aiVoice';
 
 const f = fixture as unknown as {
 	rule: string;
@@ -38,7 +47,8 @@ describe('docs/contracts/audio/ai-voice.json', () => {
 	});
 
 	describe('settings patch', () => {
-		for (const c of f.settings.patch) it(JSON.stringify(c.change), () => expect(aiVoicePatch(c.change)).toEqual(c.expect));
+		for (const c of f.settings.patch)
+			it(JSON.stringify(c.change), () => expect(aiVoicePatch(c.change)).toEqual(c.expect));
 	});
 
 	it('reads an over-long id as none', () => {

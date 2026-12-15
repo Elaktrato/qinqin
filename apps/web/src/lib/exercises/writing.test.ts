@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	isHan,
-	maskWritten,
-	suggestWritingGrade,
-	usableChars,
-	writableChars,
-	type CharOutcome
-} from './writing';
+import { isHan, maskWritten, suggestWritingGrade, usableChars, writableChars, type CharOutcome } from './writing';
 
 const o = (mistakes: number, strokes: number, revealed = false): CharOutcome => ({
 	char: '学',

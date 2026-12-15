@@ -11,10 +11,9 @@ export async function listGrammar(language?: string): Promise<PackInfo[]> {
 /** loadLesson queries one lesson; a lesson that does not exist (any more) is null. */
 export async function loadLesson(pack: string, lesson: string): Promise<LessonView | null> {
 	try {
-		return await api<LessonView>(
-			`/api/grammar/${encodeURIComponent(pack)}/${encodeURIComponent(lesson)}`,
-			{ auth: false }
-		);
+		return await api<LessonView>(`/api/grammar/${encodeURIComponent(pack)}/${encodeURIComponent(lesson)}`, {
+			auth: false
+		});
 	} catch (err) {
 		if (err instanceof ApiError && err.status === 404) return null;
 		throw err;

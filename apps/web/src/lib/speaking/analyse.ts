@@ -25,5 +25,10 @@ export function analyse(samples: Float32Array, sampleRate: number): Analysis {
 	const kept = truncated ? samples.subarray(0, max) : samples;
 	const wave = waveform(kept, sampleRate);
 	const x = resample(kept, sampleRate, ANALYSIS_RATE);
-	return { contour: toContour(trackPitch(x, ANALYSIS_RATE)), seconds: kept.length / sampleRate, truncated, waveform: wave };
+	return {
+		contour: toContour(trackPitch(x, ANALYSIS_RATE)),
+		seconds: kept.length / sampleRate,
+		truncated,
+		waveform: wave
+	};
 }

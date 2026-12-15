@@ -27,7 +27,17 @@ const entry = {
 	badges: [],
 	variants: [],
 	sentences: [],
-	senses: [{ dictionaryId: 1, dictionaryName: 'JMdict', packId: 'j', license: 'x', attribution: 'x', gloss: 'cat', glosses: ['cat'] }],
+	senses: [
+		{
+			dictionaryId: 1,
+			dictionaryName: 'JMdict',
+			packId: 'j',
+			license: 'x',
+			attribution: 'x',
+			gloss: 'cat',
+			glosses: ['cat']
+		}
+	],
 	senseGroups: []
 } as unknown as Entry;
 const settings = { romanisation: { romaji: 'never' } };
@@ -48,7 +58,10 @@ function setup(card: typeof VocabCard | typeof ReverseCard, kind: 'vocab' | 'rev
 	const view = render(CardHarness, {
 		props: {
 			card,
-			cardProps: kind === 'vocab' ? { item, entry, revealed: done, onDone: vi.fn() } : { item, entry, done, onDone: vi.fn() },
+			cardProps:
+				kind === 'vocab'
+					? { item, entry, revealed: done, onDone: vi.fn() }
+					: { item, entry, done, onDone: vi.fn() },
 			hintPlan: plan,
 			done,
 			onhints: (hints: CardHints) => (holder.hints = hints)

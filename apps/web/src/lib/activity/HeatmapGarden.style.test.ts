@@ -7,7 +7,9 @@ import source from './HeatmapGarden.svelte?raw';
 
 describe('HeatmapGarden layout', () => {
 	it('spreads 52 weeks across the full width and keeps the cells square', () => {
-		expect(source).toMatch(/grid-template-columns:\s*repeat\(var\(--garden-weeks,\s*52\),\s*minmax\(0\.85rem,\s*1fr\)\)/);
+		expect(source).toMatch(
+			/grid-template-columns:\s*repeat\(var\(--garden-weeks,\s*52\),\s*minmax\(0\.85rem,\s*1fr\)\)/
+		);
 		expect(source).toMatch(/\.cell\s*\{[^}]*\bwidth:\s*100%/s);
 		expect(source).toMatch(/\.cell\s*\{[^}]*\baspect-ratio:\s*1/s);
 		expect(source).toMatch(/overflow-x:\s*auto/);

@@ -17,7 +17,14 @@ function card(id: string, entryId: number, kind: StudyCard['kind'] = 'vocab'): S
 const cards: StudyCard[] = [card('c-vocab-1', 1), card('c-vocab-2', 2), card('c-vocab-3', 3), card('c-vocab-4', 4)];
 
 function review(n: number, cardId: string, ts: string, grade: 1 | 3): ReviewEvent {
-	return { id: `01JREVIEW${String(n).padStart(17, '0')}`, workspaceId: 1, device: 'web', ts, type: 'review', payload: { cardId, mode: 'vocab', grade } };
+	return {
+		id: `01JREVIEW${String(n).padStart(17, '0')}`,
+		workspaceId: 1,
+		device: 'web',
+		ts,
+		type: 'review',
+		payload: { cardId, mode: 'vocab', grade }
+	};
 }
 
 const reviews: ReviewEvent[] = [

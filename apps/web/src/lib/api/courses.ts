@@ -19,19 +19,72 @@ export interface CourseInfo {
 	title: CourseTitle;
 }
 
-/** A unit's word: the dictionary entry's key (the word's id in progress events), display form, reading and entry id. */
+/**
+ * A unit's word: the dictionary entry's key (the word's id in progress events), display form, reading, its Taiwan
+ * reading where it differs ('' when none), its bopomofo (Chinese, of the Taiwan reading if any; else '') and entry id.
+ */
 export interface CourseWord {
 	key: string;
 	form: string;
 	reading: string;
+	taiwan: string;
+	bopomofo: string;
 	entryId: number;
 	/** The frequency rank; null when the language's frequency pack has none. */
 	rank: number | null;
 	topics: string[];
 }
 
+/**
+ * A note's example line in the course's language: its pinyin (or other) reading, its Taiwan reading where it differs
+ * ('' when none) and, for Chinese, its bopomofo (of the Taiwan reading if any).
+ */
+export interface CourseExample {
+	text: string;
+	reading: string;
+	taiwan: string;
+	bopomofo: string;
+	translation: CourseTitle;
+}
+
+/** A page of a note: its text (paragraphs split by a blank line), its examples; asWritten: never converted. */
+export interface CoursePage {
+	body: CourseTitle;
+	examples: CourseExample[];
+	asWritten: boolean;
+}
+
+/** A quick check of a note: a prompt (or a text to hear, `say`), the answer and the wrong answers. */
+export interface CourseCheck {
+	prompt: CourseTitle;
+	say?: string;
+	answer: CourseTitle;
+	wrong: CourseTitle[];
+}
+
+/** The set-up choices a note can end with: the script (simplified or traditional), the reading notation. */
+export type CourseChoice = 'script' | 'reading';
+
+/** A sentence to build from its tiles, given in the right order; its readings as an example's. */
+export interface CourseBuildItem {
+	tiles: string[];
+	reading: string;
+	taiwan: string;
+	bopomofo: string;
+	translation: CourseTitle;
+}
+
 export type CourseLesson =
 	| { id: string; kind: 'words'; words: string[] }
+	| {
+			id: string;
+			kind: 'note';
+			title: CourseTitle;
+			choice: CourseChoice | null;
+			pages: CoursePage[];
+			checks: CourseCheck[];
+	  }
+	| { id: string; kind: 'build'; items: CourseBuildItem[] }
 	| { id: string; kind: 'script'; characters: string[]; scripts: string[] }
 	| { id: string; kind: 'grammar'; point: string; available: boolean }
 	| { id: string; kind: 'practice' | 'listening' | 'speaking' | 'reading' };
@@ -53,6 +106,8 @@ export interface CourseUnit {
 	focus: 'listening' | 'speaking' | null;
 	/** A unit test closes the unit. */
 	test: boolean;
+	/** The reading notation the unit is for (shown only to a learner who sees it); null: every learner. */
+	for: 'pinyin' | 'bopomofo' | null;
 	words: CourseWord[];
 	lessons: CourseLesson[];
 }
@@ -85,7 +140,11 @@ export interface Course {
 	language: string;
 	title: CourseTitle;
 	source: { kind: 'levels' | 'frequency' | 'none'; pack: string | null };
-	checkpoints: { lesson: Checkpoint; unit: Checkpoint & { passPercent: number }; section: Checkpoint & { passPercent: number } };
+	checkpoints: {
+		lesson: Checkpoint;
+		unit: Checkpoint & { passPercent: number };
+		section: Checkpoint & { passPercent: number };
+	};
 	sections: CourseSection[];
 	unplaced: { key: string; form: string; reading: string; level: number; reason: string }[];
 	counts: { candidates: number; placed: number; byTopic: number; unplaced: number };
@@ -94,6 +153,8 @@ export interface Course {
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === 'string';
+// A member a server before contract 178 does not send (a word's or a line's Taiwan reading, a word's bopomofo).
+const isOptStr = (v: unknown): v is string | undefined => v === undefined || typeof v === 'string';
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 const isStrs = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 const isTitle = (v: unknown): v is CourseTitle => isObj(v) && isStr(v.en) && Object.values(v).every(isStr);
@@ -104,8 +165,27 @@ function need(ok: boolean): asserts ok {
 }
 
 function decodeWord(v: unknown): CourseWord {
-	need(isObj(v) && isStr(v.key) && isStr(v.form) && isStr(v.reading) && isInt(v.entryId) && (v.rank === null || isInt(v.rank)) && isStrs(v.topics));
-	return { key: v.key, form: v.form, reading: v.reading, entryId: v.entryId, rank: v.rank as number | null, topics: [...v.topics] };
+	need(
+		isObj(v) &&
+			isStr(v.key) &&
+			isStr(v.form) &&
+			isStr(v.reading) &&
+			isOptStr(v.taiwan) &&
+			isOptStr(v.bopomofo) &&
+			isInt(v.entryId) &&
+			(v.rank === null || isInt(v.rank)) &&
+			isStrs(v.topics)
+	);
+	return {
+		key: v.key,
+		form: v.form,
+		reading: v.reading,
+		taiwan: v.taiwan ?? '',
+		bopomofo: v.bopomofo ?? '',
+		entryId: v.entryId,
+		rank: v.rank as number | null,
+		topics: [...v.topics]
+	};
 }
 
 /** decodeLesson reads one lesson; null for a kind this client does not know (a later server's), which it skips. */
@@ -121,6 +201,23 @@ function decodeLesson(v: unknown): CourseLesson | null {
 		case 'grammar':
 			need(isStr(v.point) && typeof v.available === 'boolean');
 			return { id: v.id, kind: 'grammar', point: v.point, available: v.available };
+		case 'note': {
+			need(isTitle(v.title) && Array.isArray(v.pages) && Array.isArray(v.checks));
+			// A choice this client does not know: the note without it.
+			const choice = v.choice === 'script' || v.choice === 'reading' ? v.choice : null;
+			need(v.choice === null || isStr(v.choice));
+			return {
+				id: v.id,
+				kind: 'note',
+				title: { ...v.title },
+				choice,
+				pages: v.pages.map(decodePage),
+				checks: v.checks.map(decodeCheck)
+			};
+		}
+		case 'build':
+			need(Array.isArray(v.items));
+			return { id: v.id, kind: 'build', items: v.items.map(decodeBuild) };
 		case 'practice':
 		case 'listening':
 		case 'speaking':
@@ -128,6 +225,59 @@ function decodeLesson(v: unknown): CourseLesson | null {
 			return { id: v.id, kind: v.kind };
 	}
 	return null;
+}
+
+function decodeExample(v: unknown): CourseExample {
+	need(
+		isObj(v) &&
+			isStr(v.text) &&
+			isStr(v.reading) &&
+			isOptStr(v.taiwan) &&
+			isStr(v.bopomofo) &&
+			isTitle(v.translation)
+	);
+	return {
+		text: v.text,
+		reading: v.reading,
+		taiwan: v.taiwan ?? '',
+		bopomofo: v.bopomofo,
+		translation: { ...v.translation }
+	};
+}
+
+function decodePage(v: unknown): CoursePage {
+	need(isObj(v) && isTitle(v.body) && Array.isArray(v.examples) && typeof v.asWritten === 'boolean');
+	return { body: { ...v.body }, examples: v.examples.map(decodeExample), asWritten: v.asWritten };
+}
+
+function decodeCheck(v: unknown): CourseCheck {
+	need(isObj(v) && isTitle(v.prompt) && isTitle(v.answer) && Array.isArray(v.wrong) && v.wrong.every(isTitle));
+	need(v.say === undefined || isStr(v.say));
+	const c: CourseCheck = {
+		prompt: { ...v.prompt },
+		answer: { ...v.answer },
+		wrong: (v.wrong as CourseTitle[]).map((w) => ({ ...w }))
+	};
+	if (isStr(v.say)) c.say = v.say;
+	return c;
+}
+
+function decodeBuild(v: unknown): CourseBuildItem {
+	need(
+		isObj(v) &&
+			isStrs(v.tiles) &&
+			isStr(v.reading) &&
+			isOptStr(v.taiwan) &&
+			isStr(v.bopomofo) &&
+			isTitle(v.translation)
+	);
+	return {
+		tiles: [...v.tiles],
+		reading: v.reading,
+		taiwan: v.taiwan ?? '',
+		bopomofo: v.bopomofo,
+		translation: { ...v.translation }
+	};
 }
 
 function decodeText(v: unknown): CourseText | null {
@@ -139,8 +289,18 @@ function decodeText(v: unknown): CourseText | null {
 }
 
 function decodeUnit(v: unknown): CourseUnit {
-	need(isObj(v) && isStr(v.id) && isTitle(v.title) && isStrs(v.topics) && isStrs(v.grammar) && isStrs(v.characters) && isStrs(v.scripts));
+	need(
+		isObj(v) &&
+			isStr(v.id) &&
+			isTitle(v.title) &&
+			isStrs(v.topics) &&
+			isStrs(v.grammar) &&
+			isStrs(v.characters) &&
+			isStrs(v.scripts)
+	);
 	need(v.focus === null || v.focus === 'listening' || v.focus === 'speaking');
+	// `for` is a later member: a server before it sends none. None, or a notation this client does not know: every learner.
+	need(v.for === undefined || v.for === null || isStr(v.for));
 	need(typeof v.test === 'boolean' && Array.isArray(v.words) && Array.isArray(v.lessons));
 	const lessons: CourseLesson[] = [];
 	for (const l of v.lessons) {
@@ -157,15 +317,28 @@ function decodeUnit(v: unknown): CourseUnit {
 		text: decodeText(v.text),
 		focus: v.focus as CourseUnit['focus'],
 		test: v.test,
+		for:
+			v.for === 'pinyin' || v.for === 'bopomofo' || v.for === undefined || v.for === null
+				? (v.for ?? null)
+				: null,
 		words: v.words.map(decodeWord),
 		lessons
 	};
 }
 
 function decodeSection(v: unknown): CourseSection {
-	need(isObj(v) && isStr(v.id) && (v.level === null || isInt(v.level)) && (v.levelName === null || isStr(v.levelName)));
+	need(
+		isObj(v) && isStr(v.id) && (v.level === null || isInt(v.level)) && (v.levelName === null || isStr(v.levelName))
+	);
 	need(isTitle(v.title) && typeof v.exam === 'boolean' && Array.isArray(v.units));
-	return { id: v.id, level: v.level as number | null, levelName: v.levelName as string | null, title: { ...v.title }, exam: v.exam, units: v.units.map(decodeUnit) };
+	return {
+		id: v.id,
+		level: v.level as number | null,
+		levelName: v.levelName as string | null,
+		title: { ...v.title },
+		exam: v.exam,
+		units: v.units.map(decodeUnit)
+	};
 }
 
 function decodeCheckpoint(v: unknown, marked: boolean): Checkpoint {
@@ -178,10 +351,21 @@ export function decodeCourse(body: unknown): Course | null {
 	try {
 		const b = body;
 		need(isObj(b));
-		for (const k of ['id', 'name', 'version', 'license', 'attribution', 'notice', 'fill', 'language'] as const) need(isStr(b[k]));
-		need(isTitle(b.title) && isObj(b.source) && isObj(b.checkpoints) && isObj(b.counts) && Array.isArray(b.sections) && Array.isArray(b.unplaced));
+		for (const k of ['id', 'name', 'version', 'license', 'attribution', 'notice', 'fill', 'language'] as const)
+			need(isStr(b[k]));
+		need(
+			isTitle(b.title) &&
+				isObj(b.source) &&
+				isObj(b.checkpoints) &&
+				isObj(b.counts) &&
+				Array.isArray(b.sections) &&
+				Array.isArray(b.unplaced)
+		);
 		const src = b.source;
-		need((src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'none') && (src.pack === null || isStr(src.pack)));
+		need(
+			(src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'none') &&
+				(src.pack === null || isStr(src.pack))
+		);
 		const cp = b.checkpoints;
 		const counts = b.counts;
 		for (const k of ['candidates', 'placed', 'byTopic', 'unplaced'] as const) need(isInt(counts[k]));
@@ -207,7 +391,12 @@ export function decodeCourse(body: unknown): Course | null {
 			},
 			sections: b.sections.map(decodeSection),
 			unplaced,
-			counts: { candidates: counts.candidates as number, placed: counts.placed as number, byTopic: counts.byTopic as number, unplaced: counts.unplaced as number }
+			counts: {
+				candidates: counts.candidates as number,
+				placed: counts.placed as number,
+				byTopic: counts.byTopic as number,
+				unplaced: counts.unplaced as number
+			}
 		};
 	} catch (e) {
 		if (e instanceof Malformed) return null;

@@ -19,7 +19,15 @@
 		groupId,
 		menu = true,
 		onclap
-	}: { item: FeedItem; text: string; busy?: boolean; me?: number | null; groupId?: number; menu?: boolean; onclap: () => void } = $props();
+	}: {
+		item: FeedItem;
+		text: string;
+		busy?: boolean;
+		me?: number | null;
+		groupId?: number;
+		menu?: boolean;
+		onclap: () => void;
+	} = $props();
 	const own = $derived(item.userId === me);
 </script>
 
@@ -29,10 +37,16 @@
 		{#if own}
 			<span class="count">{t('groups.feed.clap', { count: item.reactions })}</span>
 		{:else}
-			<Button variant="plain" tone={item.reacted ? 'default' : 'muted'} aria-pressed={item.reacted} disabled={busy}
-				aria-label={t('groups.feed.clapNamed', { name: item.username, count: item.reactions })} onclick={onclap}
-				>{t('groups.feed.clap', { count: item.reactions })}</Button
+			<Button
+				variant="plain"
+				tone={item.reacted ? 'default' : 'muted'}
+				aria-pressed={item.reacted}
+				disabled={busy}
+				aria-label={t('groups.feed.clapNamed', { name: item.username, count: item.reactions })}
+				onclick={onclap}
 			>
+				{t('groups.feed.clap', { count: item.reactions })}
+			</Button>
 			{#if menu}<PersonMenu userId={item.userId} name={item.username} {groupId} />{/if}
 		{/if}
 	{/snippet}

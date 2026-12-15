@@ -22,11 +22,12 @@ caller of an administrator route). Go: `server/internal/api/contract_dictionary_
 | `pack` | `POST /api/admin/packs` | `pack` (+ `language`) | 128 MiB | zip | file | 30 min |
 | `dictionary` | `POST /api/admin/dictionaries` | `pack` | 128 MiB | zip | file | 30 min |
 | `epub` | `POST /api/library/upload` | `file` (+ `workspace`, `language`) | 20 MiB | zip | memory | 5 min |
-| `text` | `POST /api/library/import` | `file`, optional (+ `workspace`, `kind`, `url`, `title`, `preview`) | 20 MiB | text, zip | memory | 5 min |
+| `text` | `POST /api/library/import` | `file`, optional (+ `workspace`, `kind`, `url`, `title`, `preview`, `videoName`, `videoMs`, `lines`) | 20 MiB | text, zip | memory | 5 min |
 | `avatar` | `POST /api/account/avatar` | `file` | 5 MiB | JPEG, PNG, WebP | memory | 2 min |
 | `photo` | `POST /api/journal/photos` | `file` (+ `workspace`) | 10 MiB | JPEG, PNG, WebP | memory | 2 min |
 | `backup` | `POST /api/account/restore` | the body itself | 128 MiB | zip | file | 30 min |
 | `theme` | `POST /api/themes/own/import` | `file` | 256 KiB | text | memory | 2 min |
+| `recognize` | `POST /api/recognize` | `file` (+ `workspace`, `engine`, `layout`) | 10 MiB | JPEG, PNG, WebP | memory, dropped after the read (#467) | 2 min |
 
 - **The cap is enforced while reading.** The body may be at most the cap plus 1 MiB of multipart framing; the file
   part is counted as it is copied and refused at cap + 1 byte. Nothing is read to the end first.
@@ -52,7 +53,7 @@ The intake keeps each route's existing codes (clients already map them):
 
 | Refusal | Answer |
 |---|---|
-| over the cap | the rule's `tooLarge`: 413 `too_large` (packs, dictionaries, epub, text, theme), 413 `photo_too_large` (avatar, photo), 413 `backup_too_large` |
+| over the cap | the rule's `tooLarge`: 413 `too_large` (packs, dictionaries, epub, text, theme), 413 `photo_too_large` (avatar, photo, recognize), 413 `backup_too_large` |
 | wrong type | the rule's `badType`: 400 `pack_invalid` "invalid pack: the upload is not a zip file", 422 `epub_unreadable`, 415 `import_unsupported`, 415 `unsupported_image`, 422 `backup_invalid`, 400 `theme_invalid` |
 | too slow | **408 `upload_timeout`** (new): nothing was stored; try again on a faster connection |
 | malformed | 400 `bad_request`: not `multipart/form-data`, the file field missing, a second file, a field over 8 KiB, more than 16 parts, a body that stopped |
@@ -88,7 +89,7 @@ A refusal reads `archive refused (<reason>): <detail>: "<member>"` inside the ro
 
 ## What each parser guarantees
 
-Pictures (avatars, journal photos) are decoded after their dimensions are checked (at most 25 megapixels, 8192 px a
+Pictures (avatars, journal photos) are decoded after their dimensions are checked (at most 25 megapixels and 100 MiB decoded, 8192 px a
 side for avatars) and re-encoded as fresh JPEGs, which drops EXIF, GPS and every other chunk. SVG stays on the
 canonicalising gate of #216; epub chapters are reduced to text and ruby; Yomitan structured content renders through
 its whitelist (#299); theme, font and lemma packs are validated against their schemas. Every parser has a Go fuzz

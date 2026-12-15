@@ -25,7 +25,7 @@ import { apiErrorMessage } from './errors';
 import type { ParagraphSpan } from './highlightUi';
 import { HoverLookup, type HoverShown, type Span } from './hoverLookup';
 import { scrollDeltaAbove, scrollParent } from './keepAbove';
-import { hoverable } from './lookup';
+import { HOVER_DEBOUNCE_MS, hoverable } from './lookup';
 import { cachedLookup, type LookupFn } from './lookupCache';
 import { lookupOrOffline, type OfflineLookup } from '#lib/offline/fallback.ts';
 import { offsetFromRun, paragraphString, sliceCodePoints } from './paragraphText';
@@ -38,7 +38,6 @@ import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type Poin
 // The registry's `reader.close` (#306, a fixed key: Escape); a handled event is not ours.
 const isCloseKey = defaultMatcher('reader.close');
 
-const HOVER_DEBOUNCE_MS = 80;
 const SELECTION_DEBOUNCE_MS = 250;
 const HIGHLIGHT = 'reader-lookup';
 
@@ -77,6 +76,8 @@ export interface BookPlace {
 	bookId: number;
 	chapter: number;
 	paragraph: number;
+	/** A line of a video text (#470): its time on the video in milliseconds, kept with a saved sentence. */
+	time?: number;
 }
 
 export interface LookupOptions {
@@ -101,6 +102,8 @@ export interface LookupOptions {
 	onTapNoWord?: (target: Element) => void;
 	/** The book and chapter on screen (the reader); absent elsewhere: saved sentences then get no source (#280). */
 	book?: () => { bookId: number; chapter: number } | null;
+	/** The time on the video of paragraph p (#470: the video page's lines); absent elsewhere. */
+	timeOf?: (p: number) => number | undefined;
 	/**
 	 * The kept dictionaries' match (#455: the session's offlineDictionaries.lookup), asked when the server cannot be
 	 * reached; its results are marked offline and the popup says "Offline match". Absent: the server's error shows.
@@ -492,12 +495,33 @@ export class LookupController implements PopupHost {
 	 */
 	async #resolveTap(x: number, y: number, target: EventTarget | null): Promise<void> {
 		const container = this.#opts.container();
-		if (!container || !(target instanceof Element) || !container.contains(target) || target.closest(TAP_IGNORE)) return;
+		if (!container || !(target instanceof Element) || !container.contains(target) || target.closest(TAP_IGNORE))
+			return;
 		const selection = typeof window === 'undefined' ? null : window.getSelection();
 		if (selection && selection.rangeCount > 0 && !selection.isCollapsed) return;
 		const at = this.#wordAt(x, y, target, true);
 		this.close();
 		if (!at) return this.#opts.onTapNoWord?.(target);
+		await this.#openSticky(container, at);
+	}
+
+	/**
+	 * openAt opens the sticky lookup of the word at code point `offset` of paragraph `p`, as a tap on it does: for a
+	 * page that shows its words as buttons (the photo lookup, #467), on a click or a key. A paragraph or an offset
+	 * that is not there opens nothing.
+	 */
+	async openAt(p: number, offset: number): Promise<void> {
+		const container = this.#opts.container();
+		const runs = this.#opts.runsOf(p);
+		if (!container || !runs) return;
+		const text = paragraphString(runs);
+		if (!Number.isInteger(offset) || offset < 0 || offset >= Array.from(text).length) return;
+		this.close();
+		await this.#openSticky(container, { p, text, offset });
+	}
+
+	/** The sticky lookup of a tap or openAt: the word's results, highlighted and anchored at the word. */
+	async #openSticky(container: HTMLElement, at: WordPoint): Promise<void> {
 		const abort = new AbortController();
 		this.#selectionAbort = abort;
 		const seq = this.#selectionSeq;
@@ -511,7 +535,9 @@ export class LookupController implements PopupHost {
 		}
 		if (abort.signal.aborted || seq !== this.#selectionSeq) return;
 		const first = results[0];
-		const span = first ? { p: at.p, start: first.start, end: first.end } : { p: at.p, start: at.offset, end: at.offset + 1 };
+		const span = first
+			? { p: at.p, start: first.start, end: first.end }
+			: { p: at.p, start: at.offset, end: at.offset + 1 };
 		const range = this.#rangeOf(span);
 		if (!range) return;
 		this.#highlight(range);
@@ -527,7 +553,14 @@ export class LookupController implements PopupHost {
 		});
 		if (id === null) return;
 		this.tapped = true;
-		this.info = { mode: 'selection', lang, textLang: this.#opts.textLang(), note: '', paragraph: at.text, source: this.#placeOf(at.p) };
+		this.info = {
+			mode: 'selection',
+			lang,
+			textLang: this.#opts.textLang(),
+			note: '',
+			paragraph: at.text,
+			source: this.#placeOf(at.p)
+		};
 		if (first) this.#opts.onLookup?.(first.entryId, 'selection');
 	}
 
@@ -625,7 +658,14 @@ export class LookupController implements PopupHost {
 			results: null
 		});
 		if (id === null) return;
-		this.info = { mode: 'selection', lang, textLang: this.#opts.textLang(), note: '', paragraph: text, source: this.#placeOf(span.p) };
+		this.info = {
+			mode: 'selection',
+			lang,
+			textLang: this.#opts.textLang(),
+			note: '',
+			paragraph: text,
+			source: this.#placeOf(span.p)
+		};
 		try {
 			const found = await lookupSelection(lang, text, target, this.#lookup, abort.signal);
 			if (seq !== this.#selectionSeq || !this.info) return;
@@ -664,7 +704,9 @@ export class LookupController implements PopupHost {
 
 	#placeOf(p: number): BookPlace | null {
 		const book = this.#opts.book?.();
-		return book ? { ...book, paragraph: p } : null;
+		if (!book) return null;
+		const time = this.#opts.timeOf?.(p);
+		return time === undefined ? { ...book, paragraph: p } : { ...book, paragraph: p, time };
 	}
 
 	#rangeOf(span: Span): Range | null {

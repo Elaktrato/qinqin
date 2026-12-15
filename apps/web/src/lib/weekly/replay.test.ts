@@ -99,18 +99,40 @@ describe('timelinesFor', () => {
 	it('keeps the timelines for a new array with the same reviews (a reloaded history after its TTL)', () => {
 		timelinesFor(timelineMemo, reviews, DEFAULT_W, IDENTITY_CLOCK).of('a');
 		const before = replayStats.timelines;
-		timelinesFor(timelineMemo, reviews.map((r) => ({ ...r, payload: { ...r.payload } })), DEFAULT_W, IDENTITY_CLOCK).of('a');
+		timelinesFor(
+			timelineMemo,
+			reviews.map((r) => ({ ...r, payload: { ...r.payload } })),
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		).of('a');
 		expect(replayStats.timelines - before).toBe(0);
 	});
 
 	it('replays again when the reviews, the weights or the clock change', () => {
 		timelinesFor(timelineMemo, reviews, DEFAULT_W, IDENTITY_CLOCK).of('a');
 		const before = replayStats.timelines;
-		timelinesFor(timelineMemo, [...reviews, ev(4, 'a', 1, '2026-11-06T10:00:00Z')], DEFAULT_W, IDENTITY_CLOCK).of('a');
+		timelinesFor(timelineMemo, [...reviews, ev(4, 'a', 1, '2026-11-06T10:00:00Z')], DEFAULT_W, IDENTITY_CLOCK).of(
+			'a'
+		);
 		// A review moved to another card by a duplicate merge: same ids, other content.
-		timelinesFor(timelineMemo, reviews.map((r) => (r.payload.cardId === 'b' ? { ...r, payload: { ...r.payload, cardId: 'a' } } : r)), DEFAULT_W, IDENTITY_CLOCK).of('a');
-		timelinesFor(timelineMemo, reviews, DEFAULT_W.map((x, i) => (i === 0 ? x + 0.1 : x)), IDENTITY_CLOCK).of('a');
-		timelinesFor(timelineMemo, reviews, DEFAULT_W, clockFromRuns([{ a: Date.parse('2026-11-03T00:00:00Z'), n: 1 }])).of('a');
+		timelinesFor(
+			timelineMemo,
+			reviews.map((r) => (r.payload.cardId === 'b' ? { ...r, payload: { ...r.payload, cardId: 'a' } } : r)),
+			DEFAULT_W,
+			IDENTITY_CLOCK
+		).of('a');
+		timelinesFor(
+			timelineMemo,
+			reviews,
+			DEFAULT_W.map((x, i) => (i === 0 ? x + 0.1 : x)),
+			IDENTITY_CLOCK
+		).of('a');
+		timelinesFor(
+			timelineMemo,
+			reviews,
+			DEFAULT_W,
+			clockFromRuns([{ a: Date.parse('2026-11-03T00:00:00Z'), n: 1 }])
+		).of('a');
 		expect(replayStats.timelines - before).toBe(4);
 	});
 });
@@ -129,7 +151,11 @@ describe('wordsReachingMature', () => {
 
 	it('counts vocab cards only, in an existing deck', () => {
 		const decks = new Set(['general']);
-		const cards = [card('v', 'vocab', ['general']), card('r', 'reverse', ['general']), card('z', 'cloze', ['general'])];
+		const cards = [
+			card('v', 'vocab', ['general']),
+			card('r', 'reverse', ['general']),
+			card('z', 'cloze', ['general'])
+		];
 		expect(wordsReachingMature(cards, decks, t, before, after)).toBe(1);
 		expect(wordsReachingMature([card('v', 'vocab', ['gone'])], decks, t, before, after)).toBe(0);
 		expect(wordsReachingMature([], decks, t, before, after)).toBe(0);
@@ -164,16 +190,24 @@ describe('charactersLearned', () => {
 			const after = Date.parse('2026-11-16T00:00:00Z');
 			const learnedAt = (cut: number) =>
 				sectionStats(
-					cellStates(chars, masteryFromSchedules(masteryGlyphs(chars), cards, (id) => scheduleAt(t.of(id), cut)))
+					cellStates(
+						chars,
+						masteryFromSchedules(masteryGlyphs(chars), cards, (id) => scheduleAt(t.of(id), cut))
+					)
 				).learned;
 			expect(charactersLearned(chars, cards, t, before, after)).toBe(learnedAt(after) - learnedAt(before));
 		}
 	});
 
 	it('samples the given timelines', () => {
-		const tl: readonly TimelinePoint[] = givenTimelines({ a: [{ ts: '2026-11-01T00:00:00Z', state: 2, stability: 5 }] }).of('a');
+		const tl: readonly TimelinePoint[] = givenTimelines({
+			a: [{ ts: '2026-11-01T00:00:00Z', state: 2, stability: 5 }]
+		}).of('a');
 		expect(tl).toEqual([
-			{ ts: Date.parse('2026-11-01T00:00:00Z'), schedule: { due: '2026-11-01T00:00:00Z', stability: 5, difficulty: 0, state: 2 } }
+			{
+				ts: Date.parse('2026-11-01T00:00:00Z'),
+				schedule: { due: '2026-11-01T00:00:00Z', stability: 5, difficulty: 0, state: 2 }
+			}
 		]);
 	});
 });

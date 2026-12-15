@@ -33,7 +33,9 @@
 
 <header class="result-head" class:start={align === 'start'}>
 	{#if kicker}<p class="kicker">{kicker}</p>{/if}
-	<svelte:element this={level === 2 ? 'h2' : 'h1'} class="title" tabindex="-1" bind:this={heading}>{title}</svelte:element>
+	<svelte:element this={level === 2 ? 'h2' : 'h1'} class="title" tabindex="-1" bind:this={heading}>
+		{title}
+	</svelte:element>
 	{#if line}<p class="line">{line}</p>{/if}
 	{#if score}
 		<div class="score"><ProgressLine label={title} value={score.value} max={score.max} text={score.text} /></div>

@@ -59,8 +59,12 @@ describe('docs/contracts coverage', () => {
 		goPackages.set(dir, `${goPackages.get(dir) ?? ''}\n${readFileSync(p, 'utf8')}`);
 	}
 	const tests = [
-		...walk(resolve(repo, 'apps/web/src'), (n) => n.endsWith('.test.ts'), skipDeps).map((p) => readFileSync(p, 'utf8')),
-		...walk(resolve(repo, 'apps/web/tests'), (n) => n.endsWith('.test.ts'), skipDeps).map((p) => readFileSync(p, 'utf8')),
+		...walk(resolve(repo, 'apps/web/src'), (n) => n.endsWith('.test.ts'), skipDeps).map((p) =>
+			readFileSync(p, 'utf8')
+		),
+		...walk(resolve(repo, 'apps/web/tests'), (n) => n.endsWith('.test.ts'), skipDeps).map((p) =>
+			readFileSync(p, 'utf8')
+		),
 		...goPackages.values()
 	];
 	// A test names a fixture by its path under docs/contracts (`study/rows.json`), or by its bare file name
@@ -70,7 +74,9 @@ describe('docs/contracts coverage', () => {
 		const folder = rel.slice(0, slash);
 		const file = rel.slice(slash + 1);
 		return tests.some(
-			(t) => t.includes(rel) || (t.includes(`contracts/${folder}`) && (t.includes(`"${file}"`) || t.includes(`'${file}'`)))
+			(t) =>
+				t.includes(rel) ||
+				(t.includes(`contracts/${folder}`) && (t.includes(`"${file}"`) || t.includes(`'${file}'`)))
 		);
 	};
 
@@ -83,12 +89,17 @@ describe('docs/contracts coverage', () => {
 	});
 	it('the allowlisted files exist and are decoded otherwise', () => {
 		expect(existsSync(resolve(root, 'scheduler/optimizer-steps.inside.json'))).toBe(true);
-		expect(readFileSync(resolve(repo, 'scripts/contracts/gen-scheduler-fixtures.mjs'), 'utf8')).toContain('optimizer-steps.inside.json');
+		expect(readFileSync(resolve(repo, 'scripts/contracts/gen-scheduler-fixtures.mjs'), 'utf8')).toContain(
+			'optimizer-steps.inside.json'
+		);
 		expect(tests.some((t) => t.includes('backup/sample-v2'))).toBe(true);
 	});
 
 	const overview = readFileSync(resolve(root, 'overview.md'), 'utf8');
-	const readOrder = overview.slice(overview.indexOf('## Read order'), overview.indexOf('\n## ', overview.indexOf('## Read order') + 1));
+	const readOrder = overview.slice(
+		overview.indexOf('## Read order'),
+		overview.indexOf('\n## ', overview.indexOf('## Read order') + 1)
+	);
 	it.each(folders)("%s/ is in the overview's read order", (name) => {
 		expect(readOrder).toContain(`\`${name}/\``);
 	});

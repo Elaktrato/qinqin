@@ -67,3 +67,46 @@ owner reviews and corrects it later, in use, as with the grammar lessons. Licenc
 
 The full review outputs are summarised here; the builder's plan (`docs/superpowers/plans/2026-11-28-223-course-content.md`)
 records the rulings.
+
+## The start section, reworked (2026-12-14)
+
+The owner asked for a start section that begins before the characters: choose simplified or traditional, choose
+pinyin or bopomofo (with what each is and where it is used), then numbers to ten and counting, dates and time, a first
+look at measure words and simple sentences. It is ten units of explanation pages, quick checks, sentences to build and
+41 characters moved forward from ≈ HSK 1 (each character is still introduced once; the server still fills every
+≈ HSK 1 unit with 20 words, checked with the bundled data).
+
+1. **Draft 1** by the builder, reviewed by `zh-teacher-3` (a native Mandarin teacher born in Taipei who has also taught
+   in Beijing, 15+ years with adult beginners). The owner chose to apply every must and should point (19 of 22):
+   practice for the chosen notation (bopomofo symbols in the Scripts trainer, a pinyin spelling unit), tone checks to
+   hear, nǐ hǎo written as such, 一 kept yī in dates and ordinals, a fairer account of traditional characters (an
+   everyday standard, 正體字 in Taiwan; simplified 1956–64), no character used before its unit where it can be
+   avoided, 口 rather than 本 as the second measure word, numbers before the pictographs.
+2. **The section as built** reviewed by two new teachers: `zh-teacher-4` (Beijing, 12 years at a university language
+   centre) and `zh-teacher-5` (Taipei, zhuyin and traditional characters at a Mandarin Training Center). Their clear
+   errors were fixed: the half-third-tone example (很好吃 is hén hǎochī), traditional conversion to Taiwan's standard
+   forms (吃, not 喫), 雨 ㄩˇ in the bopomofo chart, aspiration (b/p, d/t …) added, 吗 a particle, two checks whose
+   wrong answer was also right, and several overstatements. Their other suggestions went to the owner, who chose
+   the content and order fixes: pinyin spelling right after the syllable page (the tones are now a unit of their
+   own), strokes before numbers again, 二 and 两 with the measure words, no 你家有… before 你 and 家 are taught,
+   你好吗 explained as a textbook greeting, natural build sentences, TOCFL, Taiwanese and Hakka, Taiwan's 几个人,
+   the neutral tone's pitch, the medial in the syllable model, the strokes of 中 and 上, capitalised pinyin sentences
+   and 二 as the ㄦ example. App work (Taiwan readings, a zh-TW voice, bopomofo tone keys, a no-voice notice) and
+   more pronunciation drills are left for later.
+
+Not done, by design: grammar lessons stay in ≈ HSK 1 (a section uses one grammar level fully); the closing dialogue is
+an explanation page (start units have no reading texts).
+
+## The start section's leftovers (2026-12-14, #567–#572)
+
+- **Taiwan readings** (#567): the lines with 星期 carry Taiwan's reading (xīngqí), and the course's `taiwan` table
+  gives Taiwan's standard reading (the Ministry of Education's) of 27 level words that the dictionary does not note
+  (星期, 假期, 危险, 研究, 信息, 质量, 叔叔, 广播, 暂时, 理发, 差不多, 一会儿 …). Bopomofo is always worked out from the Taiwan reading;
+  a learner of traditional characters sees it in pinyin too. Words whose second syllable is neutral on the mainland but
+  full in Taiwan (衣服, 休息, 认识 …) are not in the table yet.
+- **Pronunciation drills** (#571): the sounds unit gains "Hear the initials and finals" (the aspirated pairs, j q x,
+  zh ch sh, z c s, an/ang, en/eng, in/ing over four pages, eight checks to hear), the tones unit "Two syllables: tone pairs" (six
+  checks to hear) and the measure-words unit "Numbers that sound alike" (四/十, 七/吃, 两/六).
+- **Stroke order** (#572): the strokes page says that Taiwan's order differs for a few characters (必) and that the
+  app shows the mainland's. Showing Taiwan's order needs stroke data with an open licence, which the project does not
+  have.

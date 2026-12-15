@@ -103,6 +103,10 @@ rule, `senses/`: a surname, variant, "used in", abbreviation or archaic line) co
 reading tag counts for every reading, ties go to the earlier reading; else the lookup's reading. 那 is nà (nā and nuó
 are surnames, nǎ a variant), 打 dǎ (not the loanword dá), 看 kàn. Clients show `reading` as sent.
 
+Then the layers, in the entry page's order: an approved reading correction the caller sees (`corrections/`, #381) and
+the caller's own overlay each replace the reading by one of their readings: the same one when it is still listed,
+else the first of the same type (any type when none has it).
+
 Chinese examples (`zh-cases.json`, HSK on the shipped data in `real_zh_test.go`): 那是我的书 is 那｜是｜我｜的*｜书
 (greedy: 那是 nà shi); 他看着我 is 他｜看 kàn｜着* zhe｜我 (greedy: kān, zhāo); 我有时间 is 我｜有｜时间 (greedy:
 有时｜间; 间 is listed only through 时间); 我在教室 is 我｜在｜教室 (greedy: 在教｜室); 他学得很好 is 他｜学｜得*｜很｜好
@@ -131,6 +135,17 @@ of the store reads (entries by form and by reading, frequencies, retired entries
 prefix is read once. On 5,000 runes of Tatoeba sentences with the whole shipped JMdict and the Jiten frequency list,
 greedy took 3.0–3.5 s and the lattice takes 1.6–1.9 s (the #348 plan's execution record). The work budget and every
 lookup bound are unchanged.
+
+Before the first lookup, the request fills that memo for the whole text (`lookup.Service.Prefetch`): it builds the
+probes of every position in text order on a copy of the work budget, and reads their entries by form and by reading,
+which are retired, their frequencies and the dictionary names in batched statements (500 keys per IN list). The
+lookups then read the memo, and their results are unchanged (`TestPrefetchSegmentsAlike` compares both paths byte for
+byte). On 1,000 runes of Tatoeba sentences with readings, on the whole shipped dictionaries: Japanese 3,562
+statements and 0.50–0.64 s before, 52 statements and 0.32–0.42 s after; Chinese 3,024 statements and 0.24–0.27 s
+before, 32 statements and 0.07–0.08 s after (`BenchmarkSegment`). On the 5,000 runes above (`TestBenchLongChapter`,
+`TestBenchLongChapterZh`, six runs each on one machine): Japanese 1.65–1.99 s before, 0.97–1.08 s after; Chinese
+0.76–1.08 s before, 0.26–0.51 s after. A lookup takes the probes Prefetch built for its window out of the memo, so a
+long text's probes do not stay alive for the whole request.
 
 ## Android notes
 

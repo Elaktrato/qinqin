@@ -18,13 +18,18 @@ const chapterTally = (n: number, lang: string, paragraphs: string[], matches: Fi
 
 describe('coverage (reader/coverage.json)', () => {
 	it.each(fixture.cases)('$name', (c) => {
-		const chapters = 'chapters' in c ? (c.chapters as { paragraphs: string[]; matches: FixtureMatch[][] }[]) : [{ paragraphs: c.paragraphs as string[], matches: c.matches as FixtureMatch[][] }];
+		const chapters =
+			'chapters' in c
+				? (c.chapters as { paragraphs: string[]; matches: FixtureMatch[][] }[])
+				: [{ paragraphs: c.paragraphs as string[], matches: c.matches as FixtureMatch[][] }];
 		const tally = mergeTallies(chapters.map((ch, n) => chapterTally(n, c.lang, ch.paragraphs, ch.matches)));
 		const states = c.states as Record<string, Familiarity>;
 		const stateOf = (id: number): Familiarity => states[String(id)] ?? 'new';
 		const { unknown, ...figures } = c.expect;
 		expect(coverageOf(tally, stateOf)).toEqual(figures);
-		expect(unknownList(tally, stateOf).map((t) => ({ entryId: t.entryId, count: t.count, state: t.state }))).toEqual(unknown);
+		expect(
+			unknownList(tally, stateOf).map((t) => ({ entryId: t.entryId, count: t.count, state: t.state }))
+		).toEqual(unknown);
 	});
 
 	it('keeps the lemma, the first reading and the first occurrence of a type', () => {
@@ -38,7 +43,13 @@ describe('coverage (reader/coverage.json)', () => {
 			...(reading ? { reading: { type: 'kana', value: reading } } : {})
 		});
 		const tally = tallyChapter(3, 'ja', ['食べた食べた'], new Map([[0, [m(0, 3), m(3, 6, 'たべる')]]]));
-		expect(tally.types.get(5)).toEqual({ entryId: 5, count: 2, lemma: '食べる', reading: 'たべる', first: { chapter: 3, p: 0, start: 0 } });
+		expect(tally.types.get(5)).toEqual({
+			entryId: 5,
+			count: 2,
+			lemma: '食べる',
+			reading: 'たべる',
+			first: { chapter: 3, p: 0, start: 0 }
+		});
 	});
 
 	it('mergeTallies keeps the earliest first occurrence', () => {
@@ -52,7 +63,8 @@ describe('coverage (reader/coverage.json)', () => {
 	it('30 000 tokens: tally, coverage and list well inside the budget', () => {
 		const texts: string[] = [];
 		const matches = new Map<number, SegmentMatch[]>();
-		const han = '的一是不了人我在有他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可她里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市眼体别处总才场师书比住员九笑性通目华报立马命张活难神数件安表原车白应路期叫死常提感金何更反合放做系计或司利受光王果亲界及今京务制解各任至清物台象记边共风战干接它许八特觉望直服毛林题建南度统色字请交爱让认算论百吃义科怎元社术结六功指思非流每青管夫连远资队跟带花快条院变联言权往展该派够父石';
+		const han =
+			'的一是不了人我在有他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可她里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市眼体别处总才场师书比住员九笑性通目华报立马命张活难神数件安表原车白应路期叫死常提感金何更反合放做系计或司利受光王果亲界及今京务制解各任至清物台象记边共风战干接它许八特觉望直服毛林题建南度统色字请交爱让认算论百吃义科怎元社术结六功指思非流每青管夫连远资队跟带花快条院变联言权往展该派够父石';
 		const chars = Array.from(han);
 		let id = 0;
 		for (let p = 0; p < 300; p++) {
@@ -60,7 +72,14 @@ describe('coverage (reader/coverage.json)', () => {
 			let text = '';
 			for (let i = 0; i < 100; i++) {
 				const ch = chars[(p * 7 + i) % chars.length];
-				list.push({ surface: ch, start: i, end: i + 1, lemma: ch, reason: '', entries: [{ id: ((p * 7 + i) % chars.length) + 1, kind: 'word' }] });
+				list.push({
+					surface: ch,
+					start: i,
+					end: i + 1,
+					lemma: ch,
+					reason: '',
+					entries: [{ id: ((p * 7 + i) % chars.length) + 1, kind: 'word' }]
+				});
 				text += ch;
 				id++;
 			}

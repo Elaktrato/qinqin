@@ -56,7 +56,8 @@ export interface StudyDeps {
 	 * and taken by a write the server cannot reach (commands/write.ts). The card-write members are optional: a
 	 * session without them refuses offline writes as before.
 	 */
-	outbox: Pick<ReviewOutbox, 'pendingReviews' | 'ready'> & Partial<Pick<ReviewOutbox, 'queuedRows' | 'queueRows' | 'dropRows'>>;
+	outbox: Pick<ReviewOutbox, 'pendingReviews' | 'ready'> &
+		Partial<Pick<ReviewOutbox, 'queuedRows' | 'queueRows' | 'dropRows'>>;
 	/** The session's event log cache (the widgets' history reads the log through it). */
 	events: Pick<EventLog, 'load' | 'invalidate'>;
 	/** The worker's saved pull pages (#485): a workspace's first view shows its saved round and refreshes behind it. */
@@ -77,7 +78,10 @@ export class StudyState {
 	/** Failed background refreshes (#290): the pages' quiet notice. */
 	readonly refresh = new RefreshReport();
 	/** loadStudyHistory's memo, one per cache view. */
-	readonly historyMemo = new WeakMap<StudyView, { events: readonly StudyEvent[]; queued: string; value: StudyHistory }>();
+	readonly historyMemo = new WeakMap<
+		StudyView,
+		{ events: readonly StudyEvent[]; queued: string; value: StudyHistory }
+	>();
 
 	constructor(deps: StudyDeps) {
 		this.deps = deps;
@@ -85,7 +89,10 @@ export class StudyState {
 		this.cache = createStudyCache({
 			// The outbox is read before a round is stored, so its queued writes are laid over the very first view.
 			pull: async (workspaceId, since) => {
-				const [round] = await Promise.all([pullStudyRound((path) => deps.api<unknown>(path), workspaceId, since), deps.outbox.ready()]);
+				const [round] = await Promise.all([
+					pullStudyRound((path) => deps.api<unknown>(path), workspaceId, since),
+					deps.outbox.ready()
+				]);
 				return round;
 			},
 			...(saved
@@ -102,7 +109,9 @@ export class StudyState {
 			...(deps.savedFirst ? { savedFirst: deps.savedFirst } : {}),
 			queued: (workspaceId) => {
 				const user = deps.user();
-				return user === null || deps.outbox.queuedRows === undefined ? [] : deps.outbox.queuedRows(user, workspaceId).map(queuedAsRow);
+				return user === null || deps.outbox.queuedRows === undefined
+					? []
+					: deps.outbox.queuedRows(user, workspaceId).map(queuedAsRow);
 			},
 			now: deps.now,
 			epoch: () => (deps.alive() ? 0 : 1),
@@ -127,7 +136,10 @@ export class StudyState {
 }
 
 /** withStudy binds a study function to the session's study state (a dependency handed to a pure module). */
-export function withStudy<A extends unknown[], R>(study: StudyState, fn: (study: StudyState, ...args: A) => R): (...args: A) => R {
+export function withStudy<A extends unknown[], R>(
+	study: StudyState,
+	fn: (study: StudyState, ...args: A) => R
+): (...args: A) => R {
 	return (...args) => fn(study, ...args);
 }
 
@@ -196,7 +208,10 @@ function queued(study: StudyState, workspaceId: number): StudyEvent[] {
 	const user = study.deps.user();
 	if (user === null) return [];
 	const { deps } = study;
-	return [...deps.outbox.pendingReviews(user, workspaceId), ...recentSentReviews(user, workspaceId, deps.now(), deps.local())];
+	return [
+		...deps.outbox.pendingReviews(user, workspaceId),
+		...recentSentReviews(user, workspaceId, deps.now(), deps.local())
+	];
 }
 
 /**
@@ -208,7 +223,11 @@ function queued(study: StudyState, workspaceId: number): StudyEvent[] {
 export async function loadStudyData(study: StudyState, workspaceId: number): Promise<StudyHistory> {
 	requireWorkspaceArg(workspaceId, 'loadStudyData');
 	// `current`: the page schedules against these rows (and reads the log fresh anyway).
-	const [view, events] = await Promise.all([study.cache.view(workspaceId, { current: true }), fetchFullLog(workspaceId), study.deps.outbox.ready()]);
+	const [view, events] = await Promise.all([
+		study.cache.view(workspaceId, { current: true }),
+		fetchFullLog(workspaceId),
+		study.deps.outbox.ready()
+	]);
 	// A copy: pages keep it in their state.
 	return historyOf(workspaceId, copyData(view.data), mergeQueued(events, queued(study, workspaceId)));
 }
@@ -255,7 +274,11 @@ export async function loadStudyHistory(
 }
 
 /** getStudyData reads one workspace's raw rows (duplicates included), shared: do not mutate. */
-export async function getStudyData(study: StudyState, workspaceId: number, opts: { force?: boolean } = {}): Promise<StudyData> {
+export async function getStudyData(
+	study: StudyState,
+	workspaceId: number,
+	opts: { force?: boolean } = {}
+): Promise<StudyData> {
 	requireWorkspaceArg(workspaceId, 'getStudyData');
 	return (await study.cache.view(workspaceId, { force: opts.force })).data;
 }
@@ -275,7 +298,10 @@ export function hasCard(cards: readonly StudyCard[], entryId: number): boolean {
  * are what the server holds (StudySnapshot), for planning a write with
  * studyWrite. Fresh copies: the caller may keep them.
  */
-export async function loadRawStudyData(study: StudyState, workspaceId: number): Promise<{
+export async function loadRawStudyData(
+	study: StudyState,
+	workspaceId: number
+): Promise<{
 	decks: Deck[];
 	cards: StudyCard[];
 	knownAt: Map<string, string>;

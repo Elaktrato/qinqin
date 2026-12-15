@@ -45,7 +45,12 @@ describe('tones/pairs fixture', () => {
 
 	it('reads only pinyin readings', () => {
 		expect(pairKeyOf('你好', [{ type: 'bopomofo', value: 'ㄋㄧˇ ㄏㄠˇ' }])).toBeNull();
-		expect(pairKeyOf('你好', [{ type: 'bopomofo', value: 'ㄋㄧˇ ㄏㄠˇ' }, { type: 'pinyin', value: 'nǐ hǎo' }])).toBe('3-3');
+		expect(
+			pairKeyOf('你好', [
+				{ type: 'bopomofo', value: 'ㄋㄧˇ ㄏㄠˇ' },
+				{ type: 'pinyin', value: 'nǐ hǎo' }
+			])
+		).toBe('3-3');
 	});
 
 	it.each(fixture.typed)('typed: $name', (c) => {

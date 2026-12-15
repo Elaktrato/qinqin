@@ -31,7 +31,10 @@ beforeEach(() => {
 	localStorage.clear();
 	localStorage.setItem('qinqin.token', 'tok');
 	ctx.app.auth.set({ token: 'tok', user: { id: 1, username: 'u' } as never });
-	vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(() => Promise.reject(new Error('offline')))
+	);
 	vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
 afterEach(() => {
@@ -52,20 +55,38 @@ describe('sign-out with unsent reviews', () => {
 		await requestSignOut(ctx.app);
 		expect(localStorage.getItem('qinqin.token')).toBe('tok');
 		render(LogoutDialog, { context: ctx.context });
-		expect(screen.getByText('2 reviews have not been sent yet. If you sign out now they are deleted from this device.')).toBeTruthy();
+		expect(
+			screen.getByText('2 reviews have not been sent yet. If you sign out now they are deleted from this device.')
+		).toBeTruthy();
 		expect(document.activeElement?.textContent).toBe('Stay signed in');
 	});
 
 	it('names the card changes made offline beside the reviews (#455)', async () => {
 		queue(1, ['a']);
 		const items = JSON.parse(localStorage.getItem('qinqin.study.pending.v2')!);
-		const body = { id: 'c-vocab-5', kind: 'vocab', entryId: 5, deckIds: ['general'], skipKinds: [], createdAt: 't', extra: {} };
-		items.push({ userId: 1, queuedAt: new Date().toISOString(), row: { key: 'row:1:cards:c-vocab-5', workspaceId: 1, collection: 'cards', mode: 'add', body, stamp: 't' } });
+		const body = {
+			id: 'c-vocab-5',
+			kind: 'vocab',
+			entryId: 5,
+			deckIds: ['general'],
+			skipKinds: [],
+			createdAt: 't',
+			extra: {}
+		};
+		items.push({
+			userId: 1,
+			queuedAt: new Date().toISOString(),
+			row: { key: 'row:1:cards:c-vocab-5', workspaceId: 1, collection: 'cards', mode: 'add', body, stamp: 't' }
+		});
 		localStorage.setItem('qinqin.study.pending.v2', JSON.stringify(items));
 		await requestSignOut(ctx.app);
 		render(LogoutDialog, { context: ctx.context });
 		expect(screen.getByText('Sign out with unsent changes?')).toBeTruthy();
-		expect(screen.getByText('Not sent yet: 1 review and 1 new card. If you sign out now, they are deleted from this device.')).toBeTruthy();
+		expect(
+			screen.getByText(
+				'Not sent yet: 1 review and 1 new card. If you sign out now, they are deleted from this device.'
+			)
+		).toBeTruthy();
 	});
 
 	it('Stay keeps the token and the queue; Escape does the same', async () => {
@@ -94,7 +115,11 @@ describe('sign-out with unsent reviews', () => {
 		localStorage.setItem(
 			'qinqin.study.pending.v2',
 			JSON.stringify(
-				[1, 2].map((u) => ({ userId: u, queuedAt: new Date().toISOString(), event: { id: `e${u}`, workspaceId: 1, device: 'web', ts: 't', type: 'review', payload: {} } }))
+				[1, 2].map((u) => ({
+					userId: u,
+					queuedAt: new Date().toISOString(),
+					event: { id: `e${u}`, workspaceId: 1, device: 'web', ts: 't', type: 'review', payload: {} }
+				}))
 			)
 		);
 		await requestSignOut(ctx.app);

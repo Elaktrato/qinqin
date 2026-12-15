@@ -49,8 +49,7 @@ export function previewChange(o: {
 	const now = o.now.getTime();
 	const counts = { now: [0, 0], d7: [0, 0], d30: [0, 0] };
 	const intervals: [number[], number[]] = [[], []];
-	const moves: { cardId: string; written: string; before: string; after: string; gap: number }[] =
-		[];
+	const moves: { cardId: string; written: string; before: string; after: string; gap: number }[] = [];
 
 	for (const card of o.cards) {
 		const history = byCard.get(card.id);
@@ -117,9 +116,7 @@ export function canApply(o: {
 		if (worse) {
 			return {
 				ok: false,
-				reason: held.small
-					? t('study.fsrs.notClearlyBetter')
-					: t('study.fsrs.heldOutWorse')
+				reason: held.small ? t('study.fsrs.notClearlyBetter') : t('study.fsrs.heldOutWorse')
 			};
 		}
 	}

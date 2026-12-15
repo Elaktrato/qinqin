@@ -60,10 +60,19 @@ describe('Row', () => {
 
 describe('PointRow (#491)', () => {
 	it('stacks the pattern, the meaning and the note in that order, in one link', () => {
-		render(PointRow, { pattern: '〜ながら（while）', lang: 'ja', meaning: 'while doing', note: 'Same point as 〜ながら (Level N5)', href: '/grammar/p/nagara' });
+		render(PointRow, {
+			pattern: '〜ながら（while）',
+			lang: 'ja',
+			meaning: 'while doing',
+			note: 'Same point as 〜ながら (Level N5)',
+			href: '/grammar/p/nagara'
+		});
 		const link = screen.getByRole('link');
 		expect(link.getAttribute('href')).toBe('/grammar/p/nagara');
-		const lines = [...link.querySelectorAll('.text > span')].map((el) => [el.className.split(' ')[0], el.textContent]);
+		const lines = [...link.querySelectorAll('.text > span')].map((el) => [
+			el.className.split(' ')[0],
+			el.textContent
+		]);
 		expect(lines).toEqual([
 			['pattern', '〜ながら（while）'],
 			['meaning', 'while doing'],
@@ -210,7 +219,16 @@ describe('InlineChoice', () => {
 describe('Stepper', () => {
 	it('named buttons around a live number; disabled at the ends; arrows step', async () => {
 		const onchange = vi.fn();
-		render(Stepper, { label: 'New words a day', value: 10, min: 0, max: 15, step: 5, lessLabel: 'Fewer', moreLabel: 'More', onchange });
+		render(Stepper, {
+			label: 'New words a day',
+			value: 10,
+			min: 0,
+			max: 15,
+			step: 5,
+			lessLabel: 'Fewer',
+			moreLabel: 'More',
+			onchange
+		});
 		const less = screen.getByRole('button', { name: 'Fewer: New words a day' });
 		const more = screen.getByRole('button', { name: 'More: New words a day' });
 		await fireEvent.click(more);
@@ -225,7 +243,14 @@ describe('Stepper', () => {
 
 describe('SliderRow', () => {
 	it('a labelled native range with its value in words and the note as description', () => {
-		render(SliderRow, { label: 'How much to remember', value: 90, min: 80, max: 97, format: (n: number) => `${n}%`, note: 'Fewer reviews' });
+		render(SliderRow, {
+			label: 'How much to remember',
+			value: 90,
+			min: 80,
+			max: 97,
+			format: (n: number) => `${n}%`,
+			note: 'Fewer reviews'
+		});
 		const slider = screen.getByRole('slider', { name: 'How much to remember' });
 		expect(slider.getAttribute('aria-valuetext')).toBe('90%');
 		expect(document.getElementById(slider.getAttribute('aria-describedby')!)!.textContent).toBe('Fewer reviews');

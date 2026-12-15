@@ -3,7 +3,12 @@ import type { GroupView } from '#lib/api/groups.ts';
 import { installScopes, readBackRows } from './dictionaryAddView.ts';
 
 // Add a dictionary (#366 part 2, DictionaryAdd): who it can be installed for, and the file read back.
-const group = (id: number, name: string, role: GroupView['role'], status: GroupView['status'] = 'active'): GroupView => ({
+const group = (
+	id: number,
+	name: string,
+	role: GroupView['role'],
+	status: GroupView['status'] = 'active'
+): GroupView => ({
 	id,
 	name,
 	description: '',
@@ -17,7 +22,11 @@ const group = (id: number, name: string, role: GroupView['role'], status: GroupV
 
 describe('installScopes', () => {
 	it('me when allowed, then each active group the person is a group admin of', () => {
-		const scopes = installScopes(true, [group(4, 'Book club', 'groupAdmin'), group(5, 'Class', 'member'), group(6, 'New', 'groupAdmin', 'pending')]);
+		const scopes = installScopes(true, [
+			group(4, 'Book club', 'groupAdmin'),
+			group(5, 'Class', 'member'),
+			group(6, 'New', 'groupAdmin', 'pending')
+		]);
 		expect(scopes.map((s) => [s.value, s.label, s.base])).toEqual([
 			['me', 'Me', '/api/account/dictionaries'],
 			['group-4', 'Book club', '/api/groups/4/dictionaries']

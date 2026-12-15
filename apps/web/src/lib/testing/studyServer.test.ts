@@ -10,7 +10,8 @@ const meta = (at: string) => ({ workspaceId: WS, version: 1, updatedAt: at, dele
 
 function seeded(now: number, n: number, pageSize = 2): StudyServer {
 	const s = new StudyServer({ now: () => now, pageSize });
-	for (let i = 1; i <= n; i++) s.putTyped('cards', { ...cardRow(build.card({ id: `c${i}`, entryId: i })), ...meta('2026-01-01T00:00:00Z') });
+	for (let i = 1; i <= n; i++)
+		s.putTyped('cards', { ...cardRow(build.card({ id: `c${i}`, entryId: i })), ...meta('2026-01-01T00:00:00Z') });
 	return s;
 }
 
@@ -36,14 +37,23 @@ describe('the fake study server', () => {
 		const round = await pullAll(get(s), first, STUDY_PULL_COLLECTIONS);
 		expect(round.collections.cards).toEqual([]);
 		now += 1000;
-		const delta = await pullAll(get(s), firstPageUrl({ collections: STUDY_PULL_COLLECTIONS, workspace: WS, tombstones: true, since: round.cursor }), STUDY_PULL_COLLECTIONS);
+		const delta = await pullAll(
+			get(s),
+			firstPageUrl({ collections: STUDY_PULL_COLLECTIONS, workspace: WS, tombstones: true, since: round.cursor }),
+			STUDY_PULL_COLLECTIONS
+		);
 		expect(delta.collections.cards).toHaveLength(1);
 	});
 
 	it('applies a push by last write wins at second precision and counts skips', async () => {
 		const s = seeded(Date.parse('2026-02-01T10:00:00Z'), 1);
-		const item = (at: string) => ({ ...cardRow(build.card({ id: 'c1', entryId: 1, deckIds: ['x'] })), workspaceId: WS, updatedAt: at });
-		const push = async (at: string) => (await s.fetch('/api/sync/push', { method: 'POST', body: JSON.stringify({ cards: [item(at)] }) })).json();
+		const item = (at: string) => ({
+			...cardRow(build.card({ id: 'c1', entryId: 1, deckIds: ['x'] })),
+			workspaceId: WS,
+			updatedAt: at
+		});
+		const push = async (at: string) =>
+			(await s.fetch('/api/sync/push', { method: 'POST', body: JSON.stringify({ cards: [item(at)] }) })).json();
 		expect(await push('2025-12-31T23:59:59Z')).toMatchObject({ dataAccepted: 0, dataSkipped: 1 });
 		expect(await push('2026-01-01T00:00:00.500Z')).toMatchObject({ dataAccepted: 1, dataSkipped: 0 });
 		expect(s.typedRows('cards', WS)[0]).toMatchObject({ deckIds: ['x'], updatedAt: '2026-01-01T00:00:00.500Z' });

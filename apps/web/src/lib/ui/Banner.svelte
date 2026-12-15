@@ -30,8 +30,18 @@
 		queue?: { text: string; nextLabel: string; onnext: () => void } | null;
 		children?: Snippet;
 	};
-	let { tone = 'info', heading, label, dismissLabel = '', ondismiss, actionLabel, actionHref, onaction, queue = null, children }: Props =
-		$props();
+	let {
+		tone = 'info',
+		heading,
+		label,
+		dismissLabel = '',
+		ondismiss,
+		actionLabel,
+		actionHref,
+		onaction,
+		queue = null,
+		children
+	}: Props = $props();
 </script>
 
 <section class="banner" class:important={tone === 'important'} aria-label={label ?? heading}>

@@ -56,3 +56,19 @@ export interface DashboardAnswer {
 export function getDashboard(days: DashboardDays): Promise<DashboardAnswer> {
 	return api(`/api/admin/dashboard?days=${days}`);
 }
+
+/** A group's dashboard (#382, docs/contracts/dashboard/group.json): totals over its active members, for its admins. */
+export interface GroupDashboardAnswer {
+	computedAt: string;
+	days: DashboardDays;
+	members: { total: number; groupAdmins: number; pending: number; active7: number; active30: number };
+	/** `hidden`: fewer than four studied that day (or it is not kept yet): 0 and 0, drawn as "too few". */
+	usage: { day: string; activeUsers: number; reviews: number; hidden: boolean }[];
+	queues: { openReports: number; pendingCorrections: number };
+	dictionaryBytes: number;
+}
+
+/** GET /api/groups/{id}/dashboard?days=. */
+export function getGroupDashboard(groupId: number, days: DashboardDays): Promise<GroupDashboardAnswer> {
+	return api(`/api/groups/${groupId}/dashboard?days=${days}`);
+}

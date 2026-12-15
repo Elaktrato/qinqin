@@ -67,7 +67,9 @@ export interface PublishInput {
 
 export type SharedDeckSort = 'newest' | 'rating' | 'imports';
 
-export async function listSharedDecks(query: { q?: string; language?: string; sort?: SharedDeckSort } = {}): Promise<SharedDeck[]> {
+export async function listSharedDecks(
+	query: { q?: string; language?: string; sort?: SharedDeckSort } = {}
+): Promise<SharedDeck[]> {
 	const params = new URLSearchParams();
 	if (query.q) params.set('q', query.q);
 	if (query.language) params.set('language', query.language);
@@ -171,7 +173,10 @@ export async function addDeckComment(id: number, text: string, replyTo?: number)
 }
 
 export async function editDeckComment(id: number, commentId: number, text: string): Promise<DeckComment> {
-	const out = await api<{ comment: DeckComment }>(`/api/shared-decks/${id}/comments/${commentId}`, { method: 'PUT', body: { text } });
+	const out = await api<{ comment: DeckComment }>(`/api/shared-decks/${id}/comments/${commentId}`, {
+		method: 'PUT',
+		body: { text }
+	});
 	return out.comment;
 }
 

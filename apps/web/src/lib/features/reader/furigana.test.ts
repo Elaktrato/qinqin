@@ -7,7 +7,8 @@ describe('alignFurigana (contract)', () => {
 	for (const c of fixture.cases) {
 		it(c.name, () => {
 			const got = alignFurigana(c.surface, c.lemma, c.reading);
-			const want = c.expect === null ? null : c.expect.map(([text, rt]) => (rt === null ? { text } : { text, rt }));
+			const want =
+				c.expect === null ? null : c.expect.map(([text, rt]) => (rt === null ? { text } : { text, rt }));
 			expect(got).toEqual(want);
 		});
 	}

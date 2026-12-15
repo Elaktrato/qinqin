@@ -14,7 +14,10 @@ export function b64urlToBytes(s: string): Uint8Array<ArrayBuffer> {
 
 /** Bytes to base64url without padding. */
 export function bytesToB64url(input: ArrayBuffer | ArrayBufferView): string {
-	const bytes = input instanceof ArrayBuffer ? new Uint8Array(input) : new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+	const bytes =
+		input instanceof ArrayBuffer
+			? new Uint8Array(input)
+			: new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
 	let bin = '';
 	for (const b of bytes) bin += String.fromCharCode(b);
 	return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -36,7 +39,10 @@ function descriptors(v: unknown): PublicKeyCredentialDescriptor[] | undefined {
 	if (!Array.isArray(v)) return undefined;
 	return v.map((d) => {
 		const o = obj(d);
-		const out: PublicKeyCredentialDescriptor = { type: 'public-key', id: b64urlToBytes(str(o.id, 'credential id')) };
+		const out: PublicKeyCredentialDescriptor = {
+			type: 'public-key',
+			id: b64urlToBytes(str(o.id, 'credential id'))
+		};
 		if (Array.isArray(o.transports)) out.transports = o.transports as AuthenticatorTransport[];
 		return out;
 	});
@@ -49,12 +55,19 @@ export function creationOptions(json: unknown): PublicKeyCredentialCreationOptio
 	const rp = obj(o.rp);
 	const out: PublicKeyCredentialCreationOptions = {
 		rp: { name: str(rp.name, 'rp name'), ...(typeof rp.id === 'string' ? { id: rp.id } : {}) },
-		user: { id: b64urlToBytes(str(user.id, 'user id')), name: str(user.name, 'user name'), displayName: String(user.displayName ?? user.name) },
+		user: {
+			id: b64urlToBytes(str(user.id, 'user id')),
+			name: str(user.name, 'user name'),
+			displayName: String(user.displayName ?? user.name)
+		},
 		challenge: b64urlToBytes(str(o.challenge, 'challenge')),
-		pubKeyCredParams: Array.isArray(o.pubKeyCredParams) ? (o.pubKeyCredParams as PublicKeyCredentialParameters[]) : []
+		pubKeyCredParams: Array.isArray(o.pubKeyCredParams)
+			? (o.pubKeyCredParams as PublicKeyCredentialParameters[])
+			: []
 	};
 	if (typeof o.timeout === 'number') out.timeout = o.timeout;
-	if (o.authenticatorSelection) out.authenticatorSelection = o.authenticatorSelection as AuthenticatorSelectionCriteria;
+	if (o.authenticatorSelection)
+		out.authenticatorSelection = o.authenticatorSelection as AuthenticatorSelectionCriteria;
 	if (typeof o.attestation === 'string') out.attestation = o.attestation as AttestationConveyancePreference;
 	const exclude = descriptors(o.excludeCredentials);
 	if (exclude) out.excludeCredentials = exclude;
@@ -67,7 +80,8 @@ export function requestOptions(json: unknown): PublicKeyCredentialRequestOptions
 	const out: PublicKeyCredentialRequestOptions = { challenge: b64urlToBytes(str(o.challenge, 'challenge')) };
 	if (typeof o.timeout === 'number') out.timeout = o.timeout;
 	if (typeof o.rpId === 'string') out.rpId = o.rpId;
-	if (typeof o.userVerification === 'string') out.userVerification = o.userVerification as UserVerificationRequirement;
+	if (typeof o.userVerification === 'string')
+		out.userVerification = o.userVerification as UserVerificationRequirement;
 	const allow = descriptors(o.allowCredentials);
 	if (allow) out.allowCredentials = allow;
 	return out;
@@ -80,7 +94,8 @@ export function requestOptions(json: unknown): PublicKeyCredentialRequestOptions
 export function credentialJSON(cred: PublicKeyCredential): unknown {
 	const own = (cred as unknown as { toJSON?: () => unknown }).toJSON;
 	if (typeof own === 'function') return own.call(cred);
-	const r = cred.response as AuthenticatorResponse & Partial<AuthenticatorAssertionResponse & AuthenticatorAttestationResponse>;
+	const r = cred.response as AuthenticatorResponse &
+		Partial<AuthenticatorAssertionResponse & AuthenticatorAttestationResponse>;
 	const response: Json = { clientDataJSON: bytesToB64url(r.clientDataJSON) };
 	if (r.attestationObject) {
 		response.attestationObject = bytesToB64url(r.attestationObject);
@@ -113,9 +128,13 @@ export function passkeysSupported(win: Window | undefined): boolean {
 /** The browser offers passkeys in the username field's autofill (conditional UI). */
 export async function conditionalSupported(win: Window | undefined): Promise<boolean> {
 	if (!passkeysSupported(win)) return false;
-	const pkc = (win as unknown as { PublicKeyCredential: { isConditionalMediationAvailable?: () => Promise<boolean> } }).PublicKeyCredential;
+	const pkc = (
+		win as unknown as { PublicKeyCredential: { isConditionalMediationAvailable?: () => Promise<boolean> } }
+	).PublicKeyCredential;
 	try {
-		return typeof pkc.isConditionalMediationAvailable === 'function' && (await pkc.isConditionalMediationAvailable());
+		return (
+			typeof pkc.isConditionalMediationAvailable === 'function' && (await pkc.isConditionalMediationAvailable())
+		);
 	} catch {
 		return false;
 	}

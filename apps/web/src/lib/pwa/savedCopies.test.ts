@@ -24,9 +24,15 @@ describe('savedCopies (#485)', () => {
 
 	it('reads nothing signed out, without Cache Storage, or for a session the worker saved nothing for (and creates no partition)', async () => {
 		const caches = new FakeCacheStorage();
-		expect(await savedCopies({ caches, origin: ORIGIN, token: () => null, partition }).read('/api/auth/me')).toBeUndefined();
-		expect(await savedCopies({ caches: null, origin: ORIGIN, token: () => 'mine', partition }).read('/api/auth/me')).toBeUndefined();
-		expect(await savedCopies({ caches, origin: ORIGIN, token: () => 'mine', partition }).read('/api/auth/me')).toBeUndefined();
+		expect(
+			await savedCopies({ caches, origin: ORIGIN, token: () => null, partition }).read('/api/auth/me')
+		).toBeUndefined();
+		expect(
+			await savedCopies({ caches: null, origin: ORIGIN, token: () => 'mine', partition }).read('/api/auth/me')
+		).toBeUndefined();
+		expect(
+			await savedCopies({ caches, origin: ORIGIN, token: () => 'mine', partition }).read('/api/auth/me')
+		).toBeUndefined();
 		expect(await caches.keys()).toEqual([]);
 	});
 
@@ -61,6 +67,8 @@ describe('savedCopies (#485)', () => {
 	it('an unreadable copy is no copy', async () => {
 		const caches = new FakeCacheStorage();
 		await (await caches.open('qinqin-api-v1-a')).put(`${ORIGIN}/api/features`, new Response('{not json'));
-		expect(await savedCopies({ caches, origin: ORIGIN, token: () => 'a', partition }).read('/api/features')).toBeUndefined();
+		expect(
+			await savedCopies({ caches, origin: ORIGIN, token: () => 'a', partition }).read('/api/features')
+		).toBeUndefined();
 	});
 });

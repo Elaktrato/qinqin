@@ -44,7 +44,14 @@ function generated(g: Generate): unknown {
 			at = g.same.lastAt;
 			count = g.same.counts[same];
 		}
-		items.push({ entryId, count, firstAt: at, lastAt: at, sources: g.sources ?? { reader: count }, books: g.books ?? [] });
+		items.push({
+			entryId,
+			count,
+			firstAt: at,
+			lastAt: at,
+			sources: g.sources ?? { reader: count },
+			books: g.books ?? []
+		});
 	}
 	return { version: 1, clearedAt: null, items };
 }
@@ -135,12 +142,16 @@ describe('docs/contracts/lookups/lookup-prompt.json', () => {
 
 describe('serialise', () => {
 	it('round-trips through parse', () => {
-		const h = mergeLookups(parseLookups(null), [{ entryId: 3, at: '2026-11-16T09:00:00.000Z', source: 'reader', bookId: 2 }]);
+		const h = mergeLookups(parseLookups(null), [
+			{ entryId: 3, at: '2026-11-16T09:00:00.000Z', source: 'reader', bookId: 2 }
+		]);
 		expect(parseLookups(serializeLookups(h))).toEqual(h);
 	});
 
 	it('does not share arrays with its input', () => {
-		const h = mergeLookups(parseLookups(null), [{ entryId: 3, at: '2026-11-16T09:00:00.000Z', source: 'reader', bookId: 2 }]);
+		const h = mergeLookups(parseLookups(null), [
+			{ entryId: 3, at: '2026-11-16T09:00:00.000Z', source: 'reader', bookId: 2 }
+		]);
 		const again = mergeLookups(h, [{ entryId: 3, at: '2026-11-16T10:00:00.000Z', source: 'reader', bookId: 9 }]);
 		expect(h.items[0].books).toEqual([2]);
 		expect(h.items[0].count).toBe(1);

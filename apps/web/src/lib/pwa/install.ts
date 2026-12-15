@@ -88,7 +88,7 @@ export function currentIos(): boolean {
 
 export function persistOnceNow(): Promise<void> {
 	if (typeof navigator === 'undefined') return Promise.resolve();
-	let storage: Storage | null = null;
+	let storage: Storage | null;
 	try {
 		storage = localStorage;
 	} catch {

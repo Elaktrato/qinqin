@@ -61,7 +61,15 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 			newer: parsed === 'newer',
 			today: goalDay(null, today, today, NO_AMOUNTS, vacation, () => null),
 			streak: null,
-			week: goalDays(null, weekStart, today, today, () => NO_AMOUNTS, vacation, () => null),
+			week: goalDays(
+				null,
+				weekStart,
+				today,
+				today,
+				() => NO_AMOUNTS,
+				vacation,
+				() => null
+			),
 			sources: [],
 			limitsNew,
 			others: [],
@@ -73,9 +81,10 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 	// Only an activity goal needs the server; flashcards goals are counted
 	// from the local log, so they keep working offline.
 	// Other goals have no streak: only today's matter for them.
-	const needsActivity = [...metricsBetween(parsed, windowStart, today), ...goalsOn(parsed, today).map((g) => g.metric)].some(
-		(m) => activityType(m) !== null
-	);
+	const needsActivity = [
+		...metricsBetween(parsed, windowStart, today),
+		...goalsOn(parsed, today).map((g) => g.metric)
+	].some((m) => activityType(m) !== null);
 	let activity: Pick<ActivityResponse, 'sources' | 'cells'> = { sources: [], cells: [] };
 	let activityError: string | null = null;
 	if (needsActivity) {

@@ -44,7 +44,7 @@ var (
 	// subtitle or epub file; the URL kind sends no file.
 	TextImport = Rule{
 		Name: "text", Field: "file", Optional: true, MaxBytes: 20 << 20, Types: []Type{TypeText, TypeZip},
-		Fields: []string{"workspace", "kind", "url", "title", "preview"},
+		Fields: []string{"workspace", "kind", "url", "title", "preview", "videoName", "videoMs", "lines"},
 		Memory: true, Total: TotalText, Idle: IdleWindow,
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "Text too large."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "import_unsupported", "Not a text, epub, subtitle file or web page this import reads."},
@@ -84,6 +84,15 @@ var (
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "The file is larger than 128 MiB. In Anki, export it without media, or a deck at a time."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "anki_import_unsupported", "Choose an Anki package (.apkg, .colpkg) or a CSV or text export."},
 	}
+	// Recognize is POST /api/recognize (#467): a photo read for a lookup in
+	// memory and dropped with the request; nothing is stored, so no quota
+	// counts it.
+	Recognize = Rule{
+		Name: "recognize", Field: "file", MaxBytes: 10 << 20, Types: []Type{TypeJPEG, TypePNG, TypeWebP}, Fields: []string{"workspace", "engine", "layout"},
+		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That photo is larger than 10 MB."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP photo."},
+	}
 	// Backup is POST /api/account/restore: the body is the zip.
 	Backup = Rule{
 		Name: "backup", MaxBytes: 128 << 20, Types: []Type{TypeZip},
@@ -95,7 +104,7 @@ var (
 
 // Rules lists every upload rule, in the contract's order.
 func Rules() []Rule {
-	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme, Anki}
+	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme, Anki, Recognize}
 }
 
 // The archive limits by kind (docs/contracts/uploads/intake.json

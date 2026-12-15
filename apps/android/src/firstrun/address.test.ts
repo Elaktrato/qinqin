@@ -49,7 +49,10 @@ describe('normalizeAddress', () => {
 	it('strips trailing slash, path, query and fragment: the app lives at the root', () => {
 		const r = normalizeAddress('https://qinqin.example.org/study/today?x=1#top');
 		expect(r).toMatchObject({ ok: true, url: 'https://qinqin.example.org', droppedPath: true });
-		expect(normalizeAddress('https://q.example.org/')).toMatchObject({ url: 'https://q.example.org', droppedPath: false });
+		expect(normalizeAddress('https://q.example.org/')).toMatchObject({
+			url: 'https://q.example.org',
+			droppedPath: false
+		});
 	});
 
 	it('keeps a port and drops the default one', () => {
@@ -73,7 +76,11 @@ describe('normalizeAddress', () => {
 	});
 
 	it('a bare private address gets https (the person adds http on purpose)', () => {
-		expect(normalizeAddress('192.168.1.20:8085')).toMatchObject({ ok: true, url: 'https://192.168.1.20:8085', cleartext: false });
+		expect(normalizeAddress('192.168.1.20:8085')).toMatchObject({
+			ok: true,
+			url: 'https://192.168.1.20:8085',
+			cleartext: false
+		});
 	});
 
 	it('refuses http for a public address', () => {

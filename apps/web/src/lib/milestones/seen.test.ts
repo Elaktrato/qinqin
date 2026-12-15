@@ -38,7 +38,9 @@ function fakeStorage(): Storage {
 describe('milestones/seen-rows.json', () => {
 	it.each(rowsFixture.cases)('$name', (c) => {
 		const seen = parseSeenRows(c.rows as Row[]);
-		expect(Object.fromEntries([...seen].map(([id, m]) => [id, { seenAt: m.seenAt, reachedDay: m.reachedDay }]))).toEqual(c.expect.seen);
+		expect(
+			Object.fromEntries([...seen].map(([id, m]) => [id, { seenAt: m.seenAt, reachedDay: m.reachedDay }]))
+		).toEqual(c.expect.seen);
 		for (const [id, m] of seen) expect(m.id).toBe(id);
 		const listed = [...seen.keys()].filter((id) => parseMilestoneId(id) !== null).sort(compareIds);
 		expect(listed).toEqual(c.expect.listed);
@@ -67,7 +69,12 @@ describe('milestones/seen-merge.json', () => {
 
 	it.each(cases.filter((c) => c.op === 'writePlan'))('writePlan: $name', (c) => {
 		const live = parseSeenRows(c.live as Row[]);
-		const plan = seenWritePlan((c.mark as Fixture[]).map(reachedOf), live, new Date(c.now as string), tombstoneStamps(c.live as Row[]));
+		const plan = seenWritePlan(
+			(c.mark as Fixture[]).map(reachedOf),
+			live,
+			new Date(c.now as string),
+			tombstoneStamps(c.live as Row[])
+		);
 		expect(plan).toEqual(c.expect);
 		for (const row of plan) expect(row).not.toHaveProperty('deletedAt');
 	});
@@ -97,7 +104,12 @@ describe('seen rows', () => {
 
 	it('tombstoneStamps: the newest stamp of each tombstoned milestone row', () => {
 		const stamps = tombstoneStamps([
-			{ key: 'milestone:streak:3', data: {}, deletedAt: '2026-11-16T00:00:00Z', updatedAt: '2026-11-16T00:00:05Z' },
+			{
+				key: 'milestone:streak:3',
+				data: {},
+				deletedAt: '2026-11-16T00:00:00Z',
+				updatedAt: '2026-11-16T00:00:05Z'
+			},
 			{ key: 'milestone:streak:7', data: {}, deletedAt: '2026-11-16T00:00:00Z' },
 			{ key: 'milestone:reviews:100', data: {}, deletedAt: null, updatedAt: '2026-11-16T00:00:00Z' },
 			{ key: 'goals:workspace', data: {}, deletedAt: '2026-11-16T00:00:00Z' }
@@ -115,7 +127,9 @@ describe('seen rows', () => {
 			const live = parseSeenRows(liveIds.map((id) => ({ key: `milestone:${id}`, data: null, deletedAt: null })));
 			const mark = [...ids, ...ids].map((id) => ({ id, at: 1, day: '2026-11-01' }));
 			const plan = seenWritePlan(mark, live, new Date(0));
-			expect(plan.map((r) => r.key.slice('milestone:'.length)).sort()).toEqual(ids.filter((id) => !liveIds.includes(id)).sort());
+			expect(plan.map((r) => r.key.slice('milestone:'.length)).sort()).toEqual(
+				ids.filter((id) => !liveIds.includes(id)).sort()
+			);
 			for (const row of plan) expect(Object.keys(row).sort()).toEqual(['data', 'key']);
 		}
 	});

@@ -119,7 +119,10 @@ describe('followInterfaceLanguage (the account, outside a workspace): the reload
 });
 
 describe('followInterfaceLanguage in a workspace (#297)', () => {
-	const ws = (id: number, interfaceLanguage?: string) => ({ id, settings: interfaceLanguage === undefined ? {} : { interfaceLanguage } });
+	const ws = (id: number, interfaceLanguage?: string) => ({
+		id,
+		settings: interfaceLanguage === undefined ? {} : { interfaceLanguage }
+	});
 	const opts = (o: { storage: Storage; session?: Storage; running?: string; reload: () => void }) => ({
 		running: o.running ?? 'en',
 		storage: o.storage,
@@ -133,13 +136,20 @@ describe('followInterfaceLanguage in a workspace (#297)', () => {
 		const storage = memoryStorage();
 		const session = memoryStorage();
 		const reload = vi.fn();
-		expect(followInterfaceLanguage({ account: '', workspace: ws(7, 'yy') }, opts({ storage, session, reload }))).toBe(true);
+		expect(
+			followInterfaceLanguage({ account: '', workspace: ws(7, 'yy') }, opts({ storage, session, reload }))
+		).toBe(true);
 		expect(reload).toHaveBeenCalledTimes(1);
 		expect(storage.getItem(workspaceMirrorKey(7))).toBe('yy');
 		expect(storage.getItem(MIRROR_KEY)).toBe('en');
 		// The start the reload causes opens in it, and does not reload again.
 		expect(startupLanguage({ signedIn: true, storage, browser: [], workspace: 7 })).toBe('yy');
-		expect(followInterfaceLanguage({ account: '', workspace: ws(7, 'yy') }, opts({ storage, session, running: 'yy', reload }))).toBe(false);
+		expect(
+			followInterfaceLanguage(
+				{ account: '', workspace: ws(7, 'yy') },
+				opts({ storage, session, running: 'yy', reload })
+			)
+		).toBe(false);
 		expect(reload).toHaveBeenCalledTimes(1);
 	});
 
@@ -162,14 +172,18 @@ describe('followInterfaceLanguage in a workspace (#297)', () => {
 		expect(reload).toHaveBeenCalledTimes(1);
 	});
 
-	it('the start after a language reload never reloads again, even into another workspace\'s language', () => {
+	it("the start after a language reload never reloads again, even into another workspace's language", () => {
 		const storage = memoryStorage();
 		const session = memoryStorage({ [RELOAD_MARKER_KEY]: '1' });
 		const reload = vi.fn();
-		expect(followInterfaceLanguage({ account: '', workspace: ws(4, 'xx') }, opts({ storage, session, reload }))).toBe(false);
+		expect(
+			followInterfaceLanguage({ account: '', workspace: ws(4, 'xx') }, opts({ storage, session, reload }))
+		).toBe(false);
 		expect(reload).not.toHaveBeenCalled();
 		// The marker is one-shot: a later switch at this start (a person's choice) may reload.
-		expect(followInterfaceLanguage({ account: '', workspace: ws(5, 'yy') }, opts({ storage, session, reload }))).toBe(true);
+		expect(
+			followInterfaceLanguage({ account: '', workspace: ws(5, 'yy') }, opts({ storage, session, reload }))
+		).toBe(true);
 	});
 
 	it('the workspace mirror cannot be written (quota): no reload, the next start would not show it', () => {
@@ -186,13 +200,18 @@ describe('followInterfaceLanguage in a workspace (#297)', () => {
 
 	it('blocked storage: no reload in a workspace either', () => {
 		const reload = vi.fn();
-		expect(followInterfaceLanguage({ account: '', workspace: ws(9, 'xx') }, { ...opts({ storage: memoryStorage(), reload }), storage: blocked })).toBe(false);
+		expect(
+			followInterfaceLanguage(
+				{ account: '', workspace: ws(9, 'xx') },
+				{ ...opts({ storage: memoryStorage(), reload }), storage: blocked }
+			)
+		).toBe(false);
 		expect(reload).not.toHaveBeenCalled();
 	});
 });
 
 describe('startupLanguage in a workspace (#297): the first paint and an offline start', () => {
-	it('the remembered workspace\'s own language, else the account mirror', () => {
+	it("the remembered workspace's own language, else the account mirror", () => {
 		const storage = memoryStorage({ [MIRROR_KEY]: 'xx', [workspaceMirrorKey(7)]: 'yy' });
 		expect(startupLanguage({ signedIn: true, storage, browser: [], workspace: 7 })).toBe('yy');
 		expect(startupLanguage({ signedIn: true, storage, browser: [], workspace: 8 })).toBe('xx');
@@ -207,7 +226,7 @@ describe('startupLanguage in a workspace (#297): the first paint and an offline 
 });
 
 describe('mirrorWorkspaceLanguage (Settings → Workspaces save)', () => {
-	it('mirrors the workspace\'s own setting and says whether the next start shows it', () => {
+	it("mirrors the workspace's own setting and says whether the next start shows it", () => {
 		const storage = memoryStorage({ [MIRROR_KEY]: 'en' });
 		expect(mirrorWorkspaceLanguage(storage, { id: 4, settings: { interfaceLanguage: 'xx' } }, '', [])).toBe(true);
 		expect(storage.getItem(workspaceMirrorKey(4))).toBe('xx');
@@ -257,7 +276,7 @@ describe('beginStart: only a reload is the start a language reload caused (#484)
 		expect(reload).toHaveBeenCalledTimes(1);
 	});
 
-	it('a browser that cannot tell how the page loaded keeps the marker\'s guard', () => {
+	it("a browser that cannot tell how the page loaded keeps the marker's guard", () => {
 		const session = memoryStorage({ [RELOAD_MARKER_KEY]: '1' });
 		beginStart(session, null);
 		const reload = vi.fn();
@@ -266,13 +285,18 @@ describe('beginStart: only a reload is the start a language reload caused (#484)
 	});
 
 	it('pageLoadIsReload reads the navigation entry, null without one', () => {
-		const perf = (entries: unknown[]) => ({ getEntriesByType: () => entries }) as unknown as Pick<Performance, 'getEntriesByType'>;
+		const perf = (entries: unknown[]) =>
+			({ getEntriesByType: () => entries }) as unknown as Pick<Performance, 'getEntriesByType'>;
 		expect(pageLoadIsReload(perf([{ type: 'reload' }]))).toBe(true);
 		expect(pageLoadIsReload(perf([{ type: 'navigate' }]))).toBe(false);
 		expect(pageLoadIsReload(perf([{ type: 'back_forward' }]))).toBe(false);
 		expect(pageLoadIsReload(perf([]))).toBeNull();
 		expect(pageLoadIsReload(undefined)).toBeNull();
-		const throwing = { getEntriesByType: () => { throw new Error('no'); } } as unknown as Pick<Performance, 'getEntriesByType'>;
+		const throwing = {
+			getEntriesByType: () => {
+				throw new Error('no');
+			}
+		} as unknown as Pick<Performance, 'getEntriesByType'>;
 		expect(pageLoadIsReload(throwing)).toBeNull();
 	});
 });

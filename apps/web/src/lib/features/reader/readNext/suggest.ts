@@ -51,7 +51,10 @@ export function rankCandidates<C extends Scored>(candidates: readonly C[], targe
 }
 
 /** shownCandidates: the right ones (at most limit); when none is right, the nearest few, as a fallback. */
-export function shownCandidates<C extends Scored>(ranked: readonly Ranked<C>[], limit: number): { items: Ranked<C>[]; fallback: boolean } {
+export function shownCandidates<C extends Scored>(
+	ranked: readonly Ranked<C>[],
+	limit: number
+): { items: Ranked<C>[]; fallback: boolean } {
 	const right = ranked.filter((r) => r.band === 'right');
 	if (right.length > 0) return { items: right.slice(0, limit), fallback: false };
 	const items = ranked.slice(0, Math.min(FALLBACK_COUNT, limit));

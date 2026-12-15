@@ -20,14 +20,16 @@ const cases = fixture.cases as Case[];
 
 describe('milestones/catalogue.json', () => {
 	it('FAMILIES equals the catalogue (order, thresholds, flags)', () => {
-		expect(FAMILIES.map(({ family, thresholds, unit, requires, hanOnly, source }) => ({
-			family,
-			thresholds: [...thresholds],
-			unit,
-			requires,
-			hanOnly,
-			source
-		}))).toEqual(fixture.families);
+		expect(
+			FAMILIES.map(({ family, thresholds, unit, requires, hanOnly, source }) => ({
+				family,
+				thresholds: [...thresholds],
+				unit,
+				requires,
+				hanOnly,
+				source
+			}))
+		).toEqual(fixture.families);
 		expect(MILESTONE_KEY_PREFIX).toBe(fixture.idGrammar.keyPrefix);
 	});
 
@@ -71,7 +73,12 @@ describe('catalogue', () => {
 	it('every catalogue id round-trips', () => {
 		for (const f of FAMILIES) {
 			if (isCourseFamily(f.family)) {
-				for (const n of f.thresholds) expect(parseMilestoneId(courseMilestoneId(f.family, 'c', n))).toEqual({ family: f.family, course: 'c', threshold: n });
+				for (const n of f.thresholds)
+					expect(parseMilestoneId(courseMilestoneId(f.family, 'c', n))).toEqual({
+						family: f.family,
+						course: 'c',
+						threshold: n
+					});
 				continue;
 			}
 			for (const n of f.thresholds) {

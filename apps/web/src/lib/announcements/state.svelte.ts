@@ -74,7 +74,8 @@ export class Announcements {
 
 	/** dismiss hides the banner now and records it on the server; a failure brings it back. */
 	async dismiss(id: number): Promise<void> {
-		const set = (dismissed: boolean) => (this.#list = this.#list.map((a) => (a.id === id ? { ...a, dismissed } : a)));
+		const set = (dismissed: boolean) =>
+			(this.#list = this.#list.map((a) => (a.id === id ? { ...a, dismissed } : a)));
 		set(true);
 		try {
 			await this.#deps.api(`/api/announcements/${id}/dismiss`, { method: 'POST' });

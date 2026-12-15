@@ -30,7 +30,14 @@ export function dictionaryRecord(d: FixtureDictionary): DictionaryRecord {
 		license: 'CC0-1.0',
 		attribution: 'tests',
 		notice: '',
-		active: { revision: 1, contentHash: 'sha256:x', formatVersion: 1, bytes: 1, items: 1, installedAt: '2026-12-07T00:00:00Z' },
+		active: {
+			revision: 1,
+			contentHash: 'sha256:x',
+			formatVersion: 1,
+			bytes: 1,
+			items: 1,
+			installedAt: '2026-12-07T00:00:00Z'
+		},
 		installing: null,
 		updateAvailable: null,
 		error: null,
@@ -39,11 +46,19 @@ export function dictionaryRecord(d: FixtureDictionary): DictionaryRecord {
 }
 
 /** offlineDbWith: a fresh device database holding the dictionaries. */
-export async function offlineDbWith(dictionaries: readonly FixtureDictionary[], factory: IDBFactory = new IDBFactory()): Promise<OfflineDB> {
+export async function offlineDbWith(
+	dictionaries: readonly FixtureDictionary[],
+	factory: IDBFactory = new IDBFactory()
+): Promise<OfflineDB> {
 	const db = new OfflineDB(factory);
 	await db.ensureInstance('inst-fixture');
 	for (const d of dictionaries) {
-		await writeLines(await db.db(), { kind: 'dictionary', id: d.id, rev: 1 }, decodeChunk(d.lines.map((l) => `${l}\n`).join('')), 0);
+		await writeLines(
+			await db.db(),
+			{ kind: 'dictionary', id: d.id, rev: 1 },
+			decodeChunk(d.lines.map((l) => `${l}\n`).join('')),
+			0
+		);
 		await db.putDictionary(dictionaryRecord(d));
 	}
 	return db;

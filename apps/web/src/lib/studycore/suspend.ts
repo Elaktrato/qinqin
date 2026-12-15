@@ -58,8 +58,12 @@ export function withSuspension(card: StudyCard, suspension: Suspension | null): 
  * (unsuspending, or a deleted card's id added again) and one this version
  * cannot read is kept (a newer client's shape is not ours to remove).
  */
-export function suspendedExtra(extra: Record<string, unknown>, suspension: Suspension | undefined): Record<string, unknown> {
-	if (suspension !== undefined) return { ...extra, [SUSPENDED_MEMBER]: { at: suspension.at, reason: suspension.reason } };
+export function suspendedExtra(
+	extra: Record<string, unknown>,
+	suspension: Suspension | undefined
+): Record<string, unknown> {
+	if (suspension !== undefined)
+		return { ...extra, [SUSPENDED_MEMBER]: { at: suspension.at, reason: suspension.reason } };
 	if (!(SUSPENDED_MEMBER in extra) || parseSuspension(extra[SUSPENDED_MEMBER]) === null) return extra;
 	const { [SUSPENDED_MEMBER]: _gone, ...rest } = extra;
 	void _gone;

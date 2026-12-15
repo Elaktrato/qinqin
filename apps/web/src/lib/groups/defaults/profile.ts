@@ -23,10 +23,28 @@ export const SETTINGS_KEYS = [
 ] as const;
 
 /** The core features (server features.IDs). */
-export const FEATURE_IDS = ['flashcards', 'reader', 'journal', 'grammar', 'scripts', 'practice', 'courses', 'stats'] as const;
+export const FEATURE_IDS = [
+	'flashcards',
+	'reader',
+	'journal',
+	'grammar',
+	'scripts',
+	'practice',
+	'courses',
+	'stats'
+] as const;
 
 /** What an apply may write, in the contract's order. */
-export const FIELDS = ['interfaceLanguage', 'appearance', 'features', 'workspaces', 'settings', 'studySetup', 'goal', 'decks'] as const;
+export const FIELDS = [
+	'interfaceLanguage',
+	'appearance',
+	'features',
+	'workspaces',
+	'settings',
+	'studySetup',
+	'goal',
+	'decks'
+] as const;
 export type Field = (typeof FIELDS)[number];
 
 export type Deck = { type: 'starter' } | { type: 'level'; packId: string; level: string };
@@ -155,7 +173,10 @@ function parseWorkspace(raw: unknown): ProfileWorkspace {
 function parseGoal(raw: unknown): Goal {
 	if (!isRecord(raw) || Object.keys(raw).length !== 2) throw new Problem('goal');
 	const { metric, target } = raw;
-	if (typeof metric !== 'string' || !(metric === 'flashcards:new' || metric === 'flashcards:studyTime' || ACTIVITY.test(metric))) {
+	if (
+		typeof metric !== 'string' ||
+		!(metric === 'flashcards:new' || metric === 'flashcards:studyTime' || ACTIVITY.test(metric))
+	) {
 		throw new Problem('goal');
 	}
 	if (!Number.isInteger(target) || (target as number) < 1 || (target as number) > 9999) throw new Problem('goal');
@@ -209,7 +230,8 @@ export function parseProfile(raw: unknown): ParseResult {
 			if (doc === null) throw new Problem('appearance');
 			for (const slot of ['light', 'dark']) {
 				const s = doc[slot];
-				if (isRecord(s) && typeof s.theme === 'string' && OWN_THEME.test(s.theme)) throw new Problem('ownTheme');
+				if (isRecord(s) && typeof s.theme === 'string' && OWN_THEME.test(s.theme))
+					throw new Problem('ownTheme');
 			}
 			p.appearance = doc;
 		}
@@ -217,13 +239,15 @@ export function parseProfile(raw: unknown): ParseResult {
 			if (!isRecord(raw.features)) throw new Problem('features');
 			const out: Record<string, boolean> = {};
 			for (const [id, on] of Object.entries(raw.features)) {
-				if (!(FEATURE_IDS as readonly string[]).includes(id) || typeof on !== 'boolean') throw new Problem('features');
+				if (!(FEATURE_IDS as readonly string[]).includes(id) || typeof on !== 'boolean')
+					throw new Problem('features');
 				out[id] = on;
 			}
 			if (Object.keys(out).length > 0) p.features = out;
 		}
 		if ('workspaces' in raw) {
-			if (!Array.isArray(raw.workspaces) || raw.workspaces.length > MAX_WORKSPACES) throw new Problem('workspaces');
+			if (!Array.isArray(raw.workspaces) || raw.workspaces.length > MAX_WORKSPACES)
+				throw new Problem('workspaces');
 			const seen = new Set<string>();
 			const list: ProfileWorkspace[] = [];
 			for (const item of raw.workspaces) {
@@ -246,7 +270,8 @@ export function parseProfile(raw: unknown): ParseResult {
 export function mergeProfiles(profiles: readonly Profile[]): Profile {
 	const out: Profile = { version: 1 };
 	for (const p of profiles) {
-		if (out.interfaceLanguage === undefined && p.interfaceLanguage !== undefined) out.interfaceLanguage = p.interfaceLanguage;
+		if (out.interfaceLanguage === undefined && p.interfaceLanguage !== undefined)
+			out.interfaceLanguage = p.interfaceLanguage;
 		if (out.appearance === undefined && p.appearance !== undefined) out.appearance = p.appearance;
 		for (const [id, on] of Object.entries(p.features ?? {})) {
 			out.features ??= {};

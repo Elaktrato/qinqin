@@ -1,6 +1,6 @@
 // The messages of the Android shell's first-run screen (#405; apps/android/src/firstrun). That screen ships inside
 // the APK and opens before any server is known, so it cannot load this catalogue at run time: the shell's build
-// (apps/android/scripts/build-first-run.mjs) picks exactly these keys from en.json, de.json and ja.json and inlines
+// (apps/android/scripts/build-first-run.mjs) picks exactly these keys from the en, de and ja catalogues and inlines
 // them into its page. Listing them here keeps them in the web catalogue's checks (parity, arguments, review).
 export const FIRST_RUN_KEYS = [
 	'app.firstRun.title',
@@ -38,7 +38,14 @@ export const FIRST_RUN_KEYS = [
 	'app.firstRun.saved.webview',
 	'app.firstRun.compat.shellOutdated',
 	'app.firstRun.compat.serverOutdated',
-	'app.firstRun.compat.missing'
+	'app.firstRun.compat.missing',
+	'app.firstRun.localNetwork.title',
+	'app.firstRun.localNetwork.why',
+	'app.firstRun.localNetwork.maybe',
+	'app.firstRun.localNetwork.allow',
+	'app.firstRun.localNetwork.refused',
+	'app.firstRun.localNetwork.settings',
+	'app.firstRun.saved.localNetwork'
 ] as const;
 
 export type FirstRunKey = (typeof FIRST_RUN_KEYS)[number];

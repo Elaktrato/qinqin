@@ -111,6 +111,9 @@ func (s *studyAPI) routes() []route {
 		{"POST /api/journal/suggestions", s.handleJournalSuggestions, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/capabilities", s.handleJournalCapabilities, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/journal/transcribe", s.handleJournalTranscribe, accUser, nil, noTok, ownWorkspace},
+		// Reading a photo for a lookup (#467, docs/contracts/recognize/): the photo is read and dropped.
+		{"GET /api/recognize", s.handleRecognizeCapabilities, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/recognize", s.handleRecognize, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/journal/photos", s.handleUploadPhoto, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/photos/{id}", s.handleGetPhoto, accUser, nil, noTok, ownObject},
 		{"PUT /api/journal/photos/{id}/keepalive", s.handlePhotoKeepalive, accUser, nil, noTok, ownObject},
@@ -135,6 +138,10 @@ func (s *studyAPI) routes() []route {
 		{"POST /api/translation/prompts/ai", s.handleTranslationDraftsAI, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/translation/exercises", s.handleListExercises, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/translation/exercises", s.handleCreateExercise, accUser, nil, noTok, ownWorkspace},
+		// Comprehension questions with the learner's own AI key (#235,
+		// docs/contracts/comprehension/): nothing stored.
+		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},
+		{"POST /api/reader/comprehension/judge", s.handleComprehensionJudge, accUser, nil, noTok, ownSelf},
 		{"GET /api/translation/exercises/{id}", s.handleGetExercise, accUser, nil, noTok, ownObject},
 		{"DELETE /api/translation/exercises/{id}", s.handleDeleteExercise, accUser, nil, noTok, ownObject},
 		{"GET /api/translation/exercises/{id}/followups", s.handleGetFollowups, accUser, nil, noTok, ownObject},

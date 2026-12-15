@@ -20,7 +20,9 @@ function exportedComponents(): string[] {
 }
 
 function builtinTheme(pack: string, id: string): Theme {
-	const themes = JSON.parse(readFileSync(join(repo, 'server', 'internal', 'themes', 'builtin', pack, 'themes.json'), 'utf8'));
+	const themes = JSON.parse(
+		readFileSync(join(repo, 'server', 'internal', 'themes', 'builtin', pack, 'themes.json'), 'utf8')
+	);
 	return themes.find((th: Theme) => th.id === id);
 }
 
@@ -37,7 +39,9 @@ describe('component gallery', () => {
 	it('shows every exported component', () => {
 		const { container } = render(Gallery);
 		const shown = new Set(
-			[...container.querySelectorAll('[data-gallery]')].flatMap((el) => el.getAttribute('data-gallery')!.split(' '))
+			[...container.querySelectorAll('[data-gallery]')].flatMap((el) =>
+				el.getAttribute('data-gallery')!.split(' ')
+			)
 		);
 		// Tooltip and MenuItem are shown inside IconButton and Menu.
 		for (const name of exportedComponents().filter((n) => n !== 'Tooltip' && n !== 'MenuItem')) {
@@ -85,9 +89,55 @@ describe('component gallery', () => {
 	it('shows every part of design §9 that the library owns (the frame is #356)', () => {
 		const { container } = render(Gallery);
 		const shown = new Set(
-			[...container.querySelectorAll('[data-gallery]')].flatMap((el) => el.getAttribute('data-gallery')!.split(' '))
+			[...container.querySelectorAll('[data-gallery]')].flatMap((el) =>
+				el.getAttribute('data-gallery')!.split(' ')
+			)
 		);
-		const parts = ['SectionHeading', 'Row', 'SwitchRow', 'RadioList', 'CheckGrid', 'InlineChoice', 'Stepper', 'SliderRow', 'Tabs', 'Field', 'SearchField', 'Button', 'ActionPair', 'Sheet', 'ConfirmSheet', 'Tag', 'TagList', 'StageMark', 'MasteryRing', 'StageBar', 'Donut', 'GradeRow', 'Face', 'FaceStack', 'DateMark', 'IconTile', 'ChatThread', 'ProgressLine', 'StateNote', 'Skeleton', 'Notice', 'UndoStrip', 'Banner', 'RippleMark', 'LotusMark', 'KoiField', 'DoneCheck', 'ServerRings', 'CourseStream', 'LoadState', 'ProgressRow', 'StarRating', 'CommentRow'];
+		const parts = [
+			'SectionHeading',
+			'Row',
+			'SwitchRow',
+			'RadioList',
+			'CheckGrid',
+			'InlineChoice',
+			'Stepper',
+			'SliderRow',
+			'Tabs',
+			'Field',
+			'SearchField',
+			'Button',
+			'ActionPair',
+			'Sheet',
+			'ConfirmSheet',
+			'Tag',
+			'TagList',
+			'StageMark',
+			'MasteryRing',
+			'StageBar',
+			'Donut',
+			'GradeRow',
+			'Face',
+			'FaceStack',
+			'DateMark',
+			'IconTile',
+			'ChatThread',
+			'ProgressLine',
+			'StateNote',
+			'Skeleton',
+			'Notice',
+			'UndoStrip',
+			'Banner',
+			'RippleMark',
+			'LotusMark',
+			'KoiField',
+			'DoneCheck',
+			'ServerRings',
+			'CourseStream',
+			'LoadState',
+			'ProgressRow',
+			'StarRating',
+			'CommentRow'
+		];
 		expect(parts.filter((p) => !shown.has(p))).toEqual([]);
 		// The States board: every kind of state, and loading as grey lines.
 		const kinds = [...container.querySelectorAll('[data-state]')].map((el) => el.getAttribute('data-state'));
@@ -112,7 +162,9 @@ describe('component gallery', () => {
 	it.runIf(!!process.env.QINQIN_UI_GALLERY)('writes gallery.html for the screenshots', () => {
 		render(Gallery);
 		const out = process.env.QINQIN_UI_GALLERY!;
-		const font = readFileSync(join(web, 'src', 'lib', 'assets', 'fonts', 'Figtree-Variable.woff2')).toString('base64');
+		const font = readFileSync(join(web, 'src', 'lib', 'assets', 'fonts', 'Figtree-Variable.woff2')).toString(
+			'base64'
+		);
 		const appCss = readFileSync(join(web, 'src', 'app.css'), 'utf8').replace(
 			/url\('\.\/lib\/assets\/fonts\/Figtree-Variable\.woff2'\)/,
 			`url(data:font/woff2;base64,${font})`

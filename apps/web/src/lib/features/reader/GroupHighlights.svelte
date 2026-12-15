@@ -5,7 +5,12 @@
 	// allowed them, when the book is not shared, or when the session may not share texts (#319 shareTexts).
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { loadGroupHighlights, showMyHighlights, type AuthoredHighlight, type GroupHighlights } from '#lib/api/libraryShare.ts';
+	import {
+		loadGroupHighlights,
+		showMyHighlights,
+		type AuthoredHighlight,
+		type GroupHighlights
+	} from '#lib/api/libraryShare.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Face, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { chapterTitle } from './position';
@@ -58,7 +63,12 @@
 	{@const shown = view}
 	<section class="group-highlights" aria-labelledby="{uid}-title">
 		<SectionHeading id="{uid}-title" text={t('reader.groupHighlights.title')} level={3} />
-		<SwitchRow label={t('reader.groupHighlights.show')} checked={shown.show} disabled={busy} onchange={(on) => void toggle(on)} />
+		<SwitchRow
+			label={t('reader.groupHighlights.show')}
+			checked={shown.show}
+			disabled={busy}
+			onchange={(on) => void toggle(on)}
+		/>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		{#if shown.highlights.length === 0}
 			<p class="hint">{t('reader.groupHighlights.none')}</p>
@@ -68,10 +78,18 @@
 					<li>
 						<Face name={h.author.username} size="s" />
 						<span class="body">
-							<button type="button" class="text" {lang} aria-label={t('reader.groupHighlights.jump', { name: h.author.username })} onclick={() => onjump(h)}
-								>“{h.text}”</button
+							<button
+								type="button"
+								class="text"
+								{lang}
+								aria-label={t('reader.groupHighlights.jump', { name: h.author.username })}
+								onclick={() => onjump(h)}
 							>
-							<span class="where">{h.author.username} · {chapterTitle(titles[h.chapter] ?? '', h.chapter)}</span>
+								“{h.text}”
+							</button>
+							<span class="where">
+								{h.author.username} · {chapterTitle(titles[h.chapter] ?? '', h.chapter)}
+							</span>
 							{#if h.note}<span class="note">{h.note}</span>{/if}
 						</span>
 					</li>

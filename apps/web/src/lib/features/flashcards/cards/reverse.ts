@@ -35,9 +35,7 @@ export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDic
 }
 
 /** The accepted typed answers (normalised): written, forms and variants. */
-export function acceptedReverseAnswers(
-	entry: Pick<Entry, 'written' | 'forms' | 'variants'>
-): Set<string> {
+export function acceptedReverseAnswers(entry: Pick<Entry, 'written' | 'forms' | 'variants'>): Set<string> {
 	const all = [
 		entry.written,
 		...(entry.forms ?? []).map((f) => f.text),
@@ -52,10 +50,7 @@ export function acceptedReverseAnswers(
  * Nothing typed: no suggestion (self-grade). Accepted: Good. Not accepted:
  * Again. Never Easy. A hint lowers it afterwards (hints.ts `lowerForHints`).
  */
-export function suggestReverseGrade(result: {
-	typed: string;
-	accepted: ReadonlySet<string>;
-}): ReviewGrade | null {
+export function suggestReverseGrade(result: { typed: string; accepted: ReadonlySet<string> }): ReviewGrade | null {
 	const typed = normalizeAnswer(result.typed);
 	if (typed === '') return null;
 	if (!result.accepted.has(typed)) return 1;

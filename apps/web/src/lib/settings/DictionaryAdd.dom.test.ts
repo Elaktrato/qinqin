@@ -14,7 +14,17 @@ vi.mock('#lib/api/dictionaries.ts', async (importOriginal) => ({
 vi.mock('#lib/api/groups.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/groups.ts')>()),
 	myGroups: vi.fn(async () => [
-		{ id: 4, name: 'Book club', description: '', locked: false, memberCount: 3, admins: [], role: 'groupAdmin', status: 'active', joinedAt: null }
+		{
+			id: 4,
+			name: 'Book club',
+			description: '',
+			locked: false,
+			memberCount: 3,
+			admins: [],
+			role: 'groupAdmin',
+			status: 'active',
+			joinedAt: null
+		}
 	])
 }));
 vi.mock('#lib/api/languages.ts', () => ({ listLanguages: vi.fn(async () => [{ code: 'zh' }, { code: 'ja' }]) }));
@@ -76,14 +86,18 @@ describe('Add a dictionary', () => {
 
 	it('asks for the language when the file names none, and reads it again with it', async () => {
 		vi.mocked(checkScopedDictionary)
-			.mockRejectedValueOnce(new ApiError(422, JSON.stringify({ error: 'pack_language_required', message: 'No language' })))
+			.mockRejectedValueOnce(
+				new ApiError(422, JSON.stringify({ error: 'pack_language_required', message: 'No language' }))
+			)
 			.mockResolvedValueOnce({ ...back, fileLanguage: '', language: 'ja' });
 		const { container } = render(DictionaryAdd, { context: ctx.context });
 		const file = await pick(container);
 		const select = (await screen.findByLabelText('Study language')) as HTMLSelectElement;
 		await waitFor(() => expect(select.options.length).toBeGreaterThan(1));
 		await fireEvent.change(select, { target: { value: 'ja' } });
-		await waitFor(() => expect(checkScopedDictionary).toHaveBeenLastCalledWith('/api/account/dictionaries', file, 'ja'));
+		await waitFor(() =>
+			expect(checkScopedDictionary).toHaveBeenLastCalledWith('/api/account/dictionaries', file, 'ja')
+		);
 		expect(await screen.findByText(/Japanese · 4,210 entries/)).toBeTruthy();
 	});
 

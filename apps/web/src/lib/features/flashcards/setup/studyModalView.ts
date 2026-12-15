@@ -7,7 +7,14 @@ import { profileOf } from '#lib/languages/profiles.ts';
 import { CARD_TYPES, type StudySessionMode } from '../session/session';
 import { isUncheckable, setupKinds, type SetupNote, type StudySetup } from './setup';
 import type { HiddenReason, HiddenType } from './setupPlan';
-import { CARD_KINDS, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '#lib/studycore/types.ts';
+import {
+	CARD_KINDS,
+	OPT_IN_KINDS,
+	OWN_KINDS,
+	UNCHECKABLE_KINDS,
+	type OptInKind,
+	type StudyCardKind
+} from '#lib/studycore/types.ts';
 
 export interface ChipView {
 	id: StudyCardKind;
@@ -40,26 +47,25 @@ export function visibleChips(
 ): ChipView[] {
 	const offered = profileOf(language).cardKinds;
 	// An own kind (Read the sentence, #184) shows only once the plan knows the learner has such a card.
-	const shown = (kind: StudyCardKind) =>
-		available === null ? !isOwn(kind) : available.includes(kind);
+	const shown = (kind: StudyCardKind) => (available === null ? !isOwn(kind) : available.includes(kind));
 	// Opt-in and own kinds (Read the sentence, #184) are never studied in a level session.
-	const selected = setupKinds(setup, enabled, language).filter((kind) => (setup.mode === 'decks' || !isUncheckable(kind)) && shown(kind));
+	const selected = setupKinds(setup, enabled, language).filter(
+		(kind) => (setup.mode === 'decks' || !isUncheckable(kind)) && shown(kind)
+	);
 	return CARD_KINDS.filter(
 		(kind) =>
 			offered.includes(kind) &&
 			(!isUncheckable(kind) || (setup.mode === 'decks' && (!isOptIn(kind) || enabled.has(kind)))) &&
 			shown(kind)
-	).map(
-		(kind) => {
-			const checked = selected.includes(kind);
-			return {
-				id: kind,
-				label: CARD_TYPES.find((type) => type.id === kind)?.label ?? kind,
-				checked,
-				locked: checked && selected.length === 1
-			};
-		}
-	);
+	).map((kind) => {
+		const checked = selected.includes(kind);
+		return {
+			id: kind,
+			label: CARD_TYPES.find((type) => type.id === kind)?.label ?? kind,
+			checked,
+			locked: checked && selected.length === 1
+		};
+	});
 }
 
 /** toggleChip: the setup after a click on `id`; an opt-in chip changes only `unchecked`; nothing selected is refused. */
@@ -74,7 +80,10 @@ export function toggleChip(
 	if (isUncheckable(id)) {
 		next = setup.unchecked.includes(id)
 			? { ...setup, unchecked: setup.unchecked.filter((kind) => kind !== id) }
-			: { ...setup, unchecked: UNCHECKABLE_KINDS.filter((kind) => kind === id || setup.unchecked.includes(kind)) };
+			: {
+					...setup,
+					unchecked: UNCHECKABLE_KINDS.filter((kind) => kind === id || setup.unchecked.includes(kind))
+				};
 	} else {
 		next = setup.cardTypes.includes(id)
 			? { ...setup, cardTypes: setup.cardTypes.filter((kind) => kind !== id) }
@@ -97,9 +106,20 @@ export function chipPatch(
 }
 
 /** whatLine: the What row's value — "My decks · 3 of 4" (every deck: "All my decks"), or "HSK 3.0 · 3" for a level. */
-export function whatLine(input: { mode: StudySessionMode; decks: number; allDecks: number; scheme: string | null; level: string | null }): string {
-	if (input.mode === 'levels') return input.scheme === null || input.level === null ? t('study.start.whatLevelNone') : t('study.start.whatLevel', { scheme: input.scheme, level: input.level });
-	return input.decks >= input.allDecks ? t('study.start.whatAllDecks') : t('study.start.whatDecks', { count: input.decks, total: input.allDecks });
+export function whatLine(input: {
+	mode: StudySessionMode;
+	decks: number;
+	allDecks: number;
+	scheme: string | null;
+	level: string | null;
+}): string {
+	if (input.mode === 'levels')
+		return input.scheme === null || input.level === null
+			? t('study.start.whatLevelNone')
+			: t('study.start.whatLevel', { scheme: input.scheme, level: input.level });
+	return input.decks >= input.allDecks
+		? t('study.start.whatAllDecks')
+		: t('study.start.whatDecks', { count: input.decks, total: input.allDecks });
 }
 
 /** startLength: LENGTH's two choices, today's plan under the limits and all of it, each with its count. */
@@ -136,7 +156,9 @@ const HIDDEN_ORDER: readonly HiddenReason[] = ['noSentences', 'noWriting', 'noPi
  */
 export function hiddenTypesText(hidden: readonly HiddenType[], opts: { admin: boolean }): string[] {
 	return HIDDEN_ORDER.flatMap((reason) => {
-		const kinds = hidden.filter((h) => h.reason === reason).map((h) => CARD_TYPES.find((type) => type.id === h.kind)?.label ?? h.kind);
+		const kinds = hidden
+			.filter((h) => h.reason === reason)
+			.map((h) => CARD_TYPES.find((type) => type.id === h.kind)?.label ?? h.kind);
 		if (kinds.length === 0) return [];
 		const line = t(HIDDEN_KEYS[reason], { types: formatList(kinds) });
 		return [reason === 'noSentences' && opts.admin ? `${line} ${t('study.types.hidden.seed')}` : line];

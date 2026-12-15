@@ -87,7 +87,12 @@
 			return;
 		}
 		server = origin;
-		await browser.saveSettings({ server: origin, token: token.trim(), workspaceId: workspaceId === '' ? null : Number(workspaceId), trigger });
+		await browser.saveSettings({
+			server: origin,
+			token: token.trim(),
+			workspaceId: workspaceId === '' ? null : Number(workspaceId),
+			trigger
+		});
 		storedToken = token.trim();
 		saved = true;
 	}
@@ -117,7 +122,14 @@
 		<section aria-labelledby="server-heading">
 			<SectionHeading id="server-heading" text={t('reader.addon.options.server.title')} />
 			<div class="fields">
-				<Field label={t('reader.addon.options.server.label')} bind:value={server} disabled={!loaded} autocomplete="url" inputmode="url" spellcheck={false} />
+				<Field
+					label={t('reader.addon.options.server.label')}
+					bind:value={server}
+					disabled={!loaded}
+					autocomplete="url"
+					inputmode="url"
+					spellcheck={false}
+				/>
 				<Field
 					label={t('reader.addon.options.token.label')}
 					hint={t('reader.addon.options.token.hint')}
@@ -130,7 +142,9 @@
 			</div>
 			<div class="actions">
 				<Button onclick={check} busy={checking} disabled={!loaded}>{t('reader.addon.options.check')}</Button>
-				{#if token !== ''}<Button variant="plain" tone="danger" onclick={signOut}>{t('reader.addon.options.signOut')}</Button>{/if}
+				{#if token !== ''}<Button variant="plain" tone="danger" onclick={signOut}>
+						{t('reader.addon.options.signOut')}
+					</Button>{/if}
 			</div>
 			{#if problem}<p class="problem" role="alert">{t(PROBLEMS[problem])}</p>{/if}
 			{#if workspaces.length > 0}<p class="ok" role="status">{t('reader.addon.options.connected')}</p>{/if}
@@ -138,15 +152,25 @@
 		<section aria-labelledby="lookup-heading">
 			<SectionHeading id="lookup-heading" text={t('reader.addon.options.lookup.title')} />
 			{#if workspaces.length > 0}
-				<InlineChoice label={t('reader.addon.options.workspace.label')} bind:value={workspaceId} options={workspaceOptions} />
+				<InlineChoice
+					label={t('reader.addon.options.workspace.label')}
+					bind:value={workspaceId}
+					options={workspaceOptions}
+				/>
 				<p class="hint">{t('reader.addon.options.workspace.hint')}</p>
 			{:else}
 				<p class="hint">{t('reader.addon.options.workspace.none')}</p>
 			{/if}
-			<InlineChoice label={t('reader.addon.options.trigger.label')} bind:value={trigger} options={triggerOptions} />
+			<InlineChoice
+				label={t('reader.addon.options.trigger.label')}
+				bind:value={trigger}
+				options={triggerOptions}
+			/>
 			<p class="hint">{t('reader.addon.options.trigger.hint')}</p>
 		</section>
-		<Button variant="primary" wide type="submit" disabled={!loaded || workspaceId === ''}>{t('reader.addon.options.save')}</Button>
+		<Button variant="primary" wide type="submit" disabled={!loaded || workspaceId === ''}>
+			{t('reader.addon.options.save')}
+		</Button>
 		<p class="ok saved" role="status">{saved ? t('reader.addon.options.saved') : ''}</p>
 	</form>
 	{#if setup}

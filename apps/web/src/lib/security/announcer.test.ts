@@ -8,7 +8,10 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import policy from '../../../../../docs/contracts/headers/policy.json';
 
-const root = readFileSync(resolve(__dirname, '../../../node_modules/@sveltejs/kit/src/runtime/components/root.svelte'), 'utf8');
+const root = readFileSync(
+	resolve(__dirname, '../../../node_modules/@sveltejs/kit/src/runtime/components/root.svelte'),
+	'utf8'
+);
 
 describe('the route announcer’s inline style', () => {
 	it('is the one style attribute in SvelteKit’s root component, and its hash is the policy’s', () => {

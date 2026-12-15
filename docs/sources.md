@@ -44,10 +44,11 @@ seeds offline (`qinqin seed`):
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
 | **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
-| **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
+| **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,697 JLPT words (99 corrected by qinqin, #383), shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word, each credited with its Tatoeba id; furigana readings from OpenJLPT where it gives them | CC BY-SA 4.0 (OpenJLPT: the choice and the furigana); the sentences CC BY 2.0 FR (Tatoeba) | https://github.com/evanclan/OpenJLPT, https://tatoeba.org |
 | **KanjiVG components** (`kanjivg-components`), derived from KanjiVG r20260714 | The parts each kanji is drawn from (6,312 kanji), for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence | https://kanjivg.tagaini.net |
 | **UniDic accent types** (`unidic-pitch`), extracted from UniDic 2.1.2 | Japanese pitch accents (the downstep of 213,356 written forms and readings) for the entry page and cards | BSD 3-clause (© The UniDic Consortium; UniDic is offered under GPL, LGPL or BSD) | https://clrd.ninjal.ac.jp/unidic/, `scripts/fetch-unidic-pitch.sh` |
+| **Wiktionary pitch accents** (`wiktionary-pitch`), from the Wikimedia dump of 2026-12-01 | Japanese pitch accents (the Tokyo downstep of 47,515 written forms and readings) for the readings UniDic lacks; see "Pitch accent" below | CC BY-SA 4.0 (Wiktionary contributors); the derived data under the same licence | https://dumps.wikimedia.org/enwiktionary/, `scripts/fetch-wiktionary-pitch.sh` |
 
 Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
 
@@ -371,6 +372,15 @@ kept outside the repository (the clone commands are in `scripts/prepare-level-pa
 gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674, N4 630, N3 1,659, N2 1,778, N1
 3,070; `data/json/meta.json`), 7,245 of them with examples. Romaji is never read.
 
+OpenJLPT's own corrections of Waller's cards (`sources/corrections/vocab.json` at the pinned commit: 47 entries, 43 fixes of
+a reading, a headword, the meanings or the level, and 4 cards dropped) were checked against qinqin's packs on
+2026-12-14 (#374): OpenJLPT applies them in the vocabulary files qinqin reads, so all 47 already reach
+`jlpt-words`, `ja-glosses-openjlpt` and `ja-sentences-openjlpt` (the greetings at ≈ N5, 賛成 さんせい, 一筋 ひとすじ,
+the meanings of コンセント and 焦げ茶, none of the dropped cards). None is a JMdict error: JMdict has the right reading
+and meanings for every corrected word, so nothing goes to qinqin's correction layer (#333) or upstream to the EDRDG.
+The check found two words OpenJLPT lists under a second reading (汚す けがす, 未だ いまだ) filed under JMdict's first
+reading of the same entry; the short meanings now keep one line per word and reading (below, #383).
+
 - **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`, type `sentences`; bundled): 13,714 of the
   13,718 example sentences OpenJLPT gives the words (up to two each), found by OpenJLPT through Tatoeba's Japanese word index
   (the Tanaka Corpus "B lines"). **Sentences and translations: Tatoeba, CC BY 2.0 FR**, written by Tatoeba's
@@ -391,17 +401,26 @@ gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674,
   (`scripts/openjlpt-words/skip.tsv`, CC BY 4.0, ids and reasons only, `scripts/openjlpt-words/NOTICE`); no text is
   changed.
 - **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`, type `dictionary`, format
-  `glosses-json`; bundled): OpenJLPT's `meanings` of the 7,811 words — **Jonathan Waller's English glosses (CC BY,
+  `glosses-json`; bundled): OpenJLPT's `meanings` of its 7,811 words, one line per word and reading (7,697) — **Jonathan Waller's English glosses (CC BY,
   credit tanos.co.uk**, his statement is quoted under "Level lists"), most important first, which OpenJLPT cleaned up
   and in part repaired from JMdict (EDRDG, CC BY-SA 4.0) — read from OpenJLPT (CC BY-SA 4.0), so the pack is **CC BY-SA
   4.0** (`LICENSE`, OpenJLPT's legal code). Credit: "Short English meanings of JLPT words from Jonathan Waller's JLPT
   Resources (tanos.co.uk), CC BY, as read from OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors,
   CC BY-SA 4.0". Each line is filed under the JMdict word OpenJLPT means, like the sentences, and becomes one sense
-  tagged `short` on it (never a new entry; on a full seed 7,800 lines attach to 7,687 words and 11 find none); the sense display rule shows it first on cards and in the lookup popup with JMdict behind "more", and
+  tagged `short` on it (never a new entry; the 13 words JMdict lacks find none); the sense display rule shows it first on cards and in the lookup popup with JMdict behind "more", and
   the entry page keeps every dictionary in full (`docs/contracts/senses/`). Hiding the dictionary in a workspace's
   settings brings the full popup back. Seeding imports it after the other dictionaries.
 
-Not reviewed by a native speaker for qinqin; OpenJLPT's text is unchanged.
+  The short meanings are tidied for a card (#383): where two OpenJLPT words are filed under one JMdict word and
+  reading (未だ いまだ under 未だ まだ), the easier level's line is kept; Waller's notation ("(abbreviation)", the idiom
+  mark "id", "(neg)") is rewritten; a meaning given twice is kept once; at most five are kept. A review of every line
+  whose meanings share no word with JMdict's senses or whose first meaning is not in JMdict's first sense (1,147
+  lines) and of a random sample of 158 others found about 120 wrong or misleading (another word's or reading's
+  meaning, a false friend, the wrong voice, junk first); 99 carry qinqin's own meanings, following JMdict, and 2 are
+  left out (`scripts/openjlpt-words/glosses.tsv`, CC BY-SA 4.0 with the pack). In the random sample 2 of 158 were
+  weak, so the short meanings stay folded in front of JMdict on cards.
+
+Not reviewed by a native speaker for qinqin.
 
 ## Character origins (Wiktionary)
 
@@ -473,12 +492,43 @@ Only CC BY-SA 4.0 or more permissive data with clear notices is bundled.
   `"type": "pitch"`, `"format": "pitch-tsv"`, `"language": "ja"`, `"license": "CC BY-SA 4.0"` and its credit line
   as `attribution`, then run `qinqin seed`. The reader takes 124,132 rows from it: two rows are skipped (a reading
   with ・, a downstep past the last mora) and three repeated rows are merged (checked 2026-12-04).
-- **Wiktionary**, the `acc=` values of its `ja-pron` template: CC BY-SA 4.0 (site licence), but most values cite the NHK, Daijirin and Shin
-  Meikai dictionaries (`acc_ref`), and no pinned dump could be fetched here. Not bundled; a later pack from a pinned
-  dump would need that decision.
+- **Wiktionary** (`wiktionary-pitch`, #451): the Tokyo accent of the `ja-pron` template in English Wiktionary's
+  Japanese entries, read from **Wikimedia's dump** of English Wiktionary (<https://dumps.wikimedia.org/enwiktionary/>,
+  the `pages-articles` file). #182 left it out because many
+  `acc=` values cite the NHK, Daijirin and Shin Meikai dictionaries (`acc_ref`) and no pinned dump could be fetched;
+  the owner decided on 2026-12-06 to build it ("We can go and build a wiktionary pitch pack."): the pack takes only
+  the accent number, a fact Wiktionary's contributors state and publish under CC BY-SA 4.0, never a dictionary's text
+  or layout (plan `docs/superpowers/plans/2026-12-06-451-wiktionary-pitch.md`, Ruling 1). The kaikki.org Japanese
+  extract was the first source; it keeps no accent number (checked 2026-12-13), so the pack now reads the templates
+  from the dump (the plan's Amendment of 2026-12-13). **Committed**, generated by `scripts/fetch-wiktionary-pitch.sh`
+  from the Wikimedia dump of 2026-12-01, pinned in `scripts/wiktionary-pitch.pin.json` (SHA-256
+  `beceef25e518abf8f5df86368da2523cc10d060e545c7fb9efdd7878769b9921`); `scripts/check-sources.mjs` ties the pack to that pin
+  through `GENERATED_PACKS`. See the table below.
 - **Wadoku**: its licence text could not be read from here (wadoku.de not reachable). Not bundled.
 - **NHK 日本語発音アクセント新辞典**: a commercial dictionary, all rights reserved. Not usable.
 - **OJAD** (University of Tokyo): no open licence. Not usable.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Wiktionary pitch accents** (`wiktionary-pitch`) | Japanese pitch accents: the downstep of the Tokyo accent each Japanese entry's `ja-pron` line states, per written form and kana reading (`docs/contracts/pitch/`) | CC BY-SA 4.0 (Wiktionary's text, CC BY-SA 4.0 and GFDL; the derived data under the same licence) | https://dumps.wikimedia.org/enwiktionary/, `scripts/fetch-wiktionary-pitch.sh` |
+
+- **Licence and attribution.** Wiktionary's text is CC BY-SA 4.0 and GFDL
+  (<https://en.wiktionary.org/wiki/Wiktionary:Copyrights>); <https://dumps.wikimedia.org/legal.html> states the
+  dumps' terms. The owner records what both pages state in the pin before pinning (the script refuses the
+  placeholder). The pack ships the CC BY-SA 4.0 legal code as `LICENSE` (the same file as
+  `jmdict/LICENSE`), its manifest credits "Wiktionary contributors" with the dump date and URL, and the notice (shown
+  on the Sources page) links Wiktionary, the dump and the licence, says that each word's page history lists its
+  authors and that the data is shared under the same licence, and that it may contain errors. `ATTRIBUTION.md`
+  records the dump file, its SHA-1 (as Wikimedia publishes it) and SHA-256, the licence check and the changes.
+- **What is taken.** From each page's `==Japanese==` section, the `acc=` values of its `ja-pron` templates, read as
+  Wiktionary's Module:ja-pron reads them (2026-12-13): accent N belongs to reading N (or the last reading), `h` is 0,
+  `a` is 1, `o` is the last mora. Accents of other places (`acc_loc`), compound and phrase accents (`1+0`) and
+  malformed values are dropped and counted; `scripts/prepare-wiktionary-pitch.mjs` is reproducible (same dump, same
+  bytes). The dump of 2026-12-01 gives 47,515 rows from 54,280 Tokyo accents in 65,427 `ja-pron` templates on 178,702
+  Japanese pages; dropped: 723 compound or phrase accents and 132 accents of other places, nothing else.
+- **With UniDic.** Per reading the first pack by id that has it wins, whole (contract 128): `unidic-pitch` first,
+  `wiktionary-pitch` fills the readings UniDic lacks; when both have a reading and disagree, UniDic's accent is shown
+  with UniDic's credit.
 
 ## Frequency data
 
@@ -1297,6 +1347,36 @@ licence texts are committed at `apps/web/static/OPENCC-JS-LICENSE.TXT` and
 package; a web test keeps them identical) and served by the running app at
 `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`.
 
+## PDF reading (pdf.js)
+
+The Reader reads the PDFs a person adds on their device (#469) with
+[pdf.js](https://github.com/mozilla/pdf.js) (`pdfjs-dist` 6.5.438, pinned in `apps/web/package.json`). It is not in
+the app's own chunks: `apps/web/scripts/pdfjs.mjs` copies the files below from the package into one folder of the build,
+`_app/immutable/pdfjs-6-5-438/` (about 3.4 MB, left out of the service worker's precache), and the Reader loads them
+only on the PDF path. The Sources page credits it (an entry of `apps/web/src/lib/sources/coreCredits.ts`), and each
+licence text is committed in `apps/web/static/`, copied verbatim from the package (a web test keeps them identical) and
+served by the running app.
+
+| What | From the package | Licence | Licence text |
+| --- | --- | --- | --- |
+| The library and its worker | `build/pdf.min.mjs`, `build/pdf.worker.min.mjs` | Apache-2.0 (Mozilla Foundation) | `apps/web/static/PDFJS-LICENSE.TXT` |
+| The CMaps (the text of CJK PDFs that use a predefined CMap; 168 files, each fetched by name only when a PDF needs it) | `cmaps/*.bcmap` | BSD-3-Clause (Adobe Systems Incorporated) | `apps/web/static/PDFJS-CMAPS-LICENSE.TXT` |
+| The JavaScript build of the JBIG2 and CCITT decoder (scanned pages) | `wasm/jbig2_nowasm_fallback.js` | BSD-3-Clause (The PDFium Authors); pdf.js's wrapper Apache-2.0 | `apps/web/static/PDFIUM-JBIG2-LICENSE.TXT` |
+| The JavaScript build of the JPEG 2000 decoder | `wasm/openjpeg_nowasm_fallback.js` | BSD-2-Clause (OpenJPEG: UCL and others); pdf.js's wrapper BSD-2-Clause (Mozilla Foundation) | `apps/web/static/OPENJPEG-LICENSE.TXT`, `apps/web/static/PDFJS-OPENJPEG-LICENSE.TXT` |
+
+**Not shipped**, though the package has them: the WebAssembly builds (`*.wasm`: the app's content security policy
+allows no WebAssembly, so pdf.js runs with `useWasm: false` and imports the JavaScript decoders above), the standard
+fonts (`standard_fonts/`: FoxitSans and friends under Foxit's licence, Liberation under the SIL OFL; the app fetches no
+font, so glyphs come from the PDF itself), the ICC profile (`iccs/`, CC0), QuickJS (`quickjs-eval.*`, MIT: pdf.js's
+sandbox for PDF scripts, which the app never runs), the scripting sandbox and the viewer (`web/`). The optional
+`@napi-rs/canvas` the package names (MIT) is a Node.js canvas for pdf.js outside a browser; it is installed for the
+web tests only and never bundled.
+
+The e2e fixtures `apps/web/e2e/fixtures/pdf/*.pdf` are made by `render.py` beside them: the texts are the project's
+own; `zh-text.pdf` embeds a subset of Noto Sans SC and `zh-scanned.pdf` is pictures drawn with it (SIL Open Font
+License 1.1, which puts no terms on documents made with the font; the files `scripts/prepare-font-pack.mjs` pins);
+`ja-vertical.pdf` names the Adobe-Japan1 font HeiseiMin-W3 without embedding it (no font data in the file).
+
 ## Offline OCR models (journal photos)
 
 The Docker image's offline photo reading is [Tesseract](https://github.com/tesseract-ocr/tesseract) 5
@@ -1316,7 +1396,14 @@ committed or compiled into the binary; `--build-arg WITH_OCR=0` leaves all of it
 
 The Sources page credits Tesseract (with the models it ships) and Leptonica through the journal feature. The vertical
 test photo `server/internal/journal/testdata/vertical-ja.jpg` is the project's own text (CC BY 4.0) set in Noto Sans
-JP (SIL OFL 1.1, which puts no terms on documents made with the font).
+JP (SIL OFL 1.1, which puts no terms on documents made with the font). The photo lookup's sign photos (#467,
+`apps/web/e2e/fixtures/photo-lookup/`: `zh-sign.jpg`, `ja-sign.jpg`, `ja-vertical-sign.jpg`) are test fixtures made the
+same way: the project's own text (CC BY 4.0) rendered by `render.py` beside them with Noto Sans SC and Noto Sans JP, the
+font files `scripts/prepare-font-pack.mjs` pins (SIL OFL 1.1); no photograph of a real sign is used. The video page's fixtures (#470,
+`apps/web/e2e/fixtures/video/`) are the project's own too: `ep.webm` is one flat colour and a 440 Hz tone drawn by
+ffmpeg's built-in test sources (`make-video.sh` beside it; VP8 and Opus, royalty-free codecs), and the subtitle files
+`ep.zh.srt`, `ep.ja.ass` and the second subtitle `ep.en.srt` (#554) are text written for the tests (CC BY 4.0); no
+film, episode or published subtitle is used.
 
 ## Interface font
 

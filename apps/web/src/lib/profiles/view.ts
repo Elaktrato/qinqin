@@ -82,8 +82,13 @@ export interface ProfileStat {
 /** profileStats are the big numbers of a profile: the streak and the days of this week, each only when shared. */
 export function profileStats(s: Shared): ProfileStat[] {
 	const out: ProfileStat[] = [];
-	if (s.streak) out.push({ value: formatNumber(s.streak.current), label: t('profile.stat.streak', { count: s.streak.current }) });
-	if (s.week) out.push({ value: t('profile.stat.weekValue', { days: s.week.daysActive }), label: t('profile.stat.week') });
+	if (s.streak)
+		out.push({
+			value: formatNumber(s.streak.current),
+			label: t('profile.stat.streak', { count: s.streak.current })
+		});
+	if (s.week)
+		out.push({ value: t('profile.stat.weekValue', { days: s.week.daysActive }), label: t('profile.stat.week') });
 	return out;
 }
 

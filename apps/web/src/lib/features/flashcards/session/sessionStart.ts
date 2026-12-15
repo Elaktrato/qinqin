@@ -8,7 +8,16 @@ export function companionNote(): string {
 	return t('study.offline.companion');
 }
 
-export const COMPANION_KINDS: readonly StudyCardKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking'];
+export const COMPANION_KINDS: readonly StudyCardKind[] = [
+	'sentence',
+	'writing',
+	'tone',
+	'reverse',
+	'cloze',
+	'listening',
+	'dictation',
+	'speaking'
+];
 
 /**
  * plansOffline: a session started now plans offline (real cards only, no companions): the device is offline or the
@@ -21,9 +30,7 @@ export function plansOffline(offline: { online: boolean; servedFromCacheAt: stri
 /** sessionStartError: why a session did not start, in offline terms when that is the reason. */
 export function sessionStartError(opts: { offline: boolean; mode: StudySessionMode; fallback: string }): string {
 	if (!opts.offline) return opts.fallback;
-	return opts.mode === 'levels'
-		? t('study.offline.levelsNeedConnection')
-		: t('study.offline.notReady');
+	return opts.mode === 'levels' ? t('study.offline.levelsNeedConnection') : t('study.offline.notReady');
 }
 
 /** showCompanionNote: offline sessions plan no companion cards; say so when some were asked for. */

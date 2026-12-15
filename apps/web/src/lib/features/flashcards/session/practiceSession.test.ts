@@ -22,16 +22,39 @@ const base: StudySessionConfig = {
 
 describe('parsePracticeConfig', () => {
 	it('reads review ahead with its days, size and the real-reviews switch', () => {
-		expect(parsePracticeConfig({ type: 'ahead', days: 3, size: 20, real: true })).toEqual({ type: 'ahead', days: 3, size: 20, real: true });
+		expect(parsePracticeConfig({ type: 'ahead', days: 3, size: 20, real: true })).toEqual({
+			type: 'ahead',
+			days: 3,
+			size: 20,
+			real: true
+		});
 	});
 	it('real is off unless it is exactly true', () => {
-		expect(parsePracticeConfig({ type: 'ahead', days: 1, size: null, real: 'yes' })).toEqual({ type: 'ahead', days: 1, size: null, real: false });
+		expect(parsePracticeConfig({ type: 'ahead', days: 1, size: null, real: 'yes' })).toEqual({
+			type: 'ahead',
+			days: 1,
+			size: null,
+			real: false
+		});
 	});
 	it('reads cram sources; failed needs days', () => {
-		expect(parsePracticeConfig({ type: 'cram', source: 'setup', size: 50 })).toEqual({ type: 'cram', source: 'setup', size: 50 });
-		expect(parsePracticeConfig({ type: 'cram', source: 'failed', days: 7, size: null })).toEqual({ type: 'cram', source: 'failed', days: 7, size: null });
+		expect(parsePracticeConfig({ type: 'cram', source: 'setup', size: 50 })).toEqual({
+			type: 'cram',
+			source: 'setup',
+			size: 50
+		});
+		expect(parsePracticeConfig({ type: 'cram', source: 'failed', days: 7, size: null })).toEqual({
+			type: 'cram',
+			source: 'failed',
+			days: 7,
+			size: null
+		});
 		expect(parsePracticeConfig({ type: 'cram', source: 'failed', size: 10 })).toBeNull();
-		expect(parsePracticeConfig({ type: 'cram', source: 'cards', size: 10 })).toEqual({ type: 'cram', source: 'cards', size: 10 });
+		expect(parsePracticeConfig({ type: 'cram', source: 'cards', size: 10 })).toEqual({
+			type: 'cram',
+			source: 'cards',
+			size: 10
+		});
 	});
 	it('refuses what it cannot read', () => {
 		expect(parsePracticeConfig(null)).toBeNull();
@@ -67,7 +90,9 @@ describe('practiceRequestOf', () => {
 	});
 	it('a level session covers its level entries', () => {
 		const practice: PracticeConfig = { type: 'cram', source: 'failed', days: 7, size: null };
-		expect(practiceRequestOf({ ...base, mode: 'levels', schemeId: 1, levelName: 'HSK 1', practice }, levelEntries)).toEqual({
+		expect(
+			practiceRequestOf({ ...base, mode: 'levels', schemeId: 1, levelName: 'HSK 1', practice }, levelEntries)
+		).toEqual({
 			type: 'cram',
 			source: 'failed',
 			days: 7,
@@ -92,8 +117,16 @@ describe('practiceRequestOf', () => {
 
 describe('focus sessions (#76)', () => {
 	it('reads a focus session: its source and an offered size; leeches may take all', () => {
-		expect(parsePracticeConfig({ type: 'focus', source: 'weak', size: 20 })).toEqual({ type: 'focus', source: 'weak', size: 20 });
-		expect(parsePracticeConfig({ type: 'focus', source: 'leeches', size: null })).toEqual({ type: 'focus', source: 'leeches', size: null });
+		expect(parsePracticeConfig({ type: 'focus', source: 'weak', size: 20 })).toEqual({
+			type: 'focus',
+			source: 'weak',
+			size: 20
+		});
+		expect(parsePracticeConfig({ type: 'focus', source: 'leeches', size: null })).toEqual({
+			type: 'focus',
+			source: 'leeches',
+			size: null
+		});
 	});
 	it('refuses an unknown source, a size not offered and weak characters without a size', () => {
 		expect(parsePracticeConfig({ type: 'focus', source: 'slow', size: 20 })).toBeNull();

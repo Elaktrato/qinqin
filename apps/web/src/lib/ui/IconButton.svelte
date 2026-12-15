@@ -71,9 +71,9 @@
 
 {#snippet control()}
 	{#if href}
-		<a {...rest} bind:this={element} class="icon-button {tone} {className}" {href} aria-label={label} {onclick}
-			><Icon name={icon} {size} />{#if dot}<span class="dot" aria-hidden="true"></span>{/if}</a
-		>
+		<a {...rest} bind:this={element} class="icon-button {tone} {className}" {href} aria-label={label} {onclick}>
+			<Icon name={icon} {size} />{#if dot}<span class="dot" aria-hidden="true"></span>{/if}
+		</a>
 	{:else}
 		<button
 			{...rest}
@@ -83,14 +83,16 @@
 			aria-label={label}
 			aria-pressed={pressed === undefined ? rest['aria-pressed'] : pressed}
 			{disabled}
-			{onclick}><Icon name={icon} {size} />{#if dot}<span class="dot" aria-hidden="true"></span>{/if}</button
+			{onclick}
 		>
+			<Icon name={icon} {size} />{#if dot}<span class="dot" aria-hidden="true"></span>{/if}
+		</button>
 	{/if}
 {/snippet}
 
 {#if tooltip}
 	<Tooltip text={label} {placement} suppress={tooltipSuppressed}>
-		{#snippet children()}{@render control()}{/snippet}
+		{@render control()}
 	</Tooltip>
 {:else}
 	{@render control()}
@@ -170,25 +172,25 @@
 	@media (forced-colors: active) {
 		.icon-button:hover,
 		.accent {
-		color: var(--accent);
-	}
-	.filled,
-	.filled:hover {
-		background: var(--accent);
-		color: var(--on-accent);
-	}
-	.icon-button[aria-pressed='true'] {
+			color: var(--accent);
+		}
+		.filled,
+		.filled:hover {
+			background: var(--accent);
+			color: var(--on-accent);
+		}
+		.icon-button[aria-pressed='true'] {
 			border-color: ButtonText;
 		}
 		.accent {
-		color: var(--accent);
-	}
-	.filled,
-	.filled:hover {
-		background: var(--accent);
-		color: var(--on-accent);
-	}
-	.icon-button[aria-pressed='true'] {
+			color: var(--accent);
+		}
+		.filled,
+		.filled:hover {
+			background: var(--accent);
+			color: var(--on-accent);
+		}
+		.icon-button[aria-pressed='true'] {
 			outline: 2px solid Highlight;
 		}
 		.icon-button:disabled {

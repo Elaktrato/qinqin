@@ -13,7 +13,7 @@
 	import { loadRawStudyData } from '#lib/studycore/data.ts';
 	import { pushStudy } from '#lib/studycore/commands/write.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref, type FlashcardsRoute } from '../route';
 	import { addPlanRows, planAddToDeck } from './addToDeck';
 	import { createDecksData } from './decksData.svelte';
@@ -56,7 +56,8 @@
 		getSchemes()
 			.then(async (schemes) => {
 				const found =
-					levelDecks(schemes, language).find((d) => d.packId === wanted.packId && d.level === wanted.level) ?? null;
+					levelDecks(schemes, language).find((d) => d.packId === wanted.packId && d.level === wanted.level) ??
+					null;
 				deck = found;
 				if (found !== null) items = await loadLevelItems(session.caches.levelItems, found);
 			})
@@ -185,9 +186,7 @@
 				if (err.skipped > 0) {
 					skippedBefore = true;
 					retryable = !retrying;
-					error = retrying
-						? t('flashcards.system.serverNewer', { count: err.skipped })
-						: err.text;
+					error = retrying ? t('flashcards.system.serverNewer', { count: err.skipped }) : err.text;
 				} else {
 					skippedBefore = false;
 					error = t('flashcards.system.addedPartial', { count: Math.max(0, err.done - deckRows) });
@@ -202,12 +201,19 @@
 			void store.load(workspaceId, true);
 		}
 	}
-
 </script>
 
 {#snippet itemRow(item: EntryBase, value?: string)}
 	{@const reading = roman.text(readingBeside(item.written, item.readings), workspace?.language ?? '')}
-	<li><Row href={`/entry/${item.id}`} label={item.written} lang={studyLang(workspace?.language)} sub={reading || undefined} {value} /></li>
+	<li>
+		<Row
+			href={`/entry/${item.id}`}
+			label={item.written}
+			lang={studyLang(workspace?.language)}
+			sub={reading || undefined}
+			{value}
+		/>
+	</li>
 {/snippet}
 
 {#if loadError}
@@ -216,14 +222,21 @@
 	<PageHead title={t('flashcards.list.ready')} back={flashcardsHref({ view: 'ready' })} />
 	<Skeleton count={6} />
 {:else if deck === null}
-	<StateNote kind="not-found" level={1} text={t('flashcards.deck.notFound')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
+	<StateNote
+		kind="not-found"
+		level={1}
+		text={t('flashcards.deck.notFound')}
+		action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }}
+	/>
 {:else}
 	<PageHead
 		title={newName}
 		big
 		back={flashcardsHref({ view: 'ready' })}
 		backLabel={t('flashcards.list.ready')}
-		sub={items === null ? undefined : `${words(items.length)} · ${t('flashcards.system.inYourDecks', { count: ownedCount })} · ${t('flashcards.system.notYetCount', { count: items.length - ownedCount })}`}
+		sub={items === null
+			? undefined
+			: `${words(items.length)} · ${t('flashcards.system.inYourDecks', { count: ownedCount })} · ${t('flashcards.system.notYetCount', { count: items.length - ownedCount })}`}
 	/>
 	<p class="hint">
 		{deck.unit === 'character' ? t('flashcards.system.introCharacters') : t('flashcards.system.introWords')}
@@ -231,7 +244,12 @@
 	{#if items === null}
 		<Skeleton count={6} label={t('flashcards.system.loadingItems')} />
 	{:else}
-		<ProgressLine label={t('flashcards.system.inYourDecks', { count: ownedCount })} value={ownedCount} max={Math.max(1, items.length)} text={`${formatNumber(ownedCount)} / ${formatNumber(items.length)}`} />
+		<ProgressLine
+			label={t('flashcards.system.inYourDecks', { count: ownedCount })}
+			value={ownedCount}
+			max={Math.max(1, items.length)}
+			text={`${formatNumber(ownedCount)} / ${formatNumber(items.length)}`}
+		/>
 		<div class="actions">
 			<Select
 				label={t('flashcards.system.addTo')}
@@ -250,8 +268,14 @@
 				]}
 			/>
 			<!-- All of it in the decks: adding is no longer the next step (it still copies into another deck), studying is. -->
-			<Button variant={allAdded ? 'secondary' : 'primary'} wide disabled={busy} onclick={add}>{missing.length > 0 ? t('flashcards.system.addCount', { count: missing.length }) : t('flashcards.system.addToMine')}</Button>
-			<Button variant={allAdded ? 'primary' : 'secondary'} wide onclick={study}>{t('flashcards.system.studyLevel')}</Button>
+			<Button variant={allAdded ? 'secondary' : 'primary'} wide disabled={busy} onclick={add}>
+				{missing.length > 0
+					? t('flashcards.system.addCount', { count: missing.length })
+					: t('flashcards.system.addToMine')}
+			</Button>
+			<Button variant={allAdded ? 'primary' : 'secondary'} wide onclick={study}>
+				{t('flashcards.system.studyLevel')}
+			</Button>
 		</div>
 		{#if allAdded && !result}
 			<p class="done" data-testid="level-all-added">{t('flashcards.system.allAdded')}</p>
@@ -273,13 +297,17 @@
 		{#if missing.length > 0}
 			<section aria-labelledby="level-missing">
 				<SectionHeading id="level-missing" text={t('flashcards.system.notYet')} />
-				<ul class="items">{#each missing as item (item.id)}{@render itemRow(item)}{/each}</ul>
+				<ul class="items">
+					{#each missing as item (item.id)}{@render itemRow(item)}{/each}
+				</ul>
 			</section>
 		{/if}
 		{#if owned.length > 0}
 			<section aria-labelledby="level-owned">
 				<SectionHeading id="level-owned" text={t('flashcards.system.inYourDecksTitle')} />
-				<ul class="items">{#each owned as item (item.id)}{@render itemRow(item, stateLabel(item.id))}{/each}</ul>
+				<ul class="items">
+					{#each owned as item (item.id)}{@render itemRow(item, stateLabel(item.id))}{/each}
+				</ul>
 			</section>
 		{/if}
 	{/if}

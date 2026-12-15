@@ -17,7 +17,20 @@ import {
 const keys = (o: object) => Object.keys(o).sort();
 const sorted = (k: string[]) => [...k].sort();
 const VIEW: (keyof ProfileView)[] = [
-	'userId', 'username', 'name', 'about', 'languages', 'tint', 'avatarUrl', 'joined', 'relation', 'friendsSince', 'request', 'shared', 'sharedItems', 'groups'
+	'userId',
+	'username',
+	'name',
+	'about',
+	'languages',
+	'tint',
+	'avatarUrl',
+	'joined',
+	'relation',
+	'friendsSince',
+	'request',
+	'shared',
+	'sharedItems',
+	'groups'
 ];
 const PRIVACY: (keyof Privacy)[] = ['about', 'streak', 'goal', 'week', 'course', 'shared', 'groupRequests'];
 
@@ -50,14 +63,20 @@ describe('profiles api.json', () => {
 		expect(p.relation).toBe('none');
 		expect(p.languages).toEqual([]);
 		expect(p.groups).toEqual([]);
-		expect(decodeMine({ privacy: { about: 'all', streak: 'friends' } }).privacy).toEqual({ ...DEFAULT_PRIVACY, streak: 'friends' });
+		expect(decodeMine({ privacy: { about: 'all', streak: 'friends' } }).privacy).toEqual({
+			...DEFAULT_PRIVACY,
+			streak: 'friends'
+		});
 	});
 	it('the Shared part: null while hidden, broken items left out (#364 part 2)', () => {
 		expect(decodeMine(null).profile.sharedItems).toBeNull();
 		const p = decodePerson({
 			profile: {
 				sharedItems: {
-					decks: [{ id: 1, name: 'A', language: 'zh', words: 3, ratingAverage: 4, ratingCount: 1 }, { id: 'x' }],
+					decks: [
+						{ id: 1, name: 'A', language: 'zh', words: 3, ratingAverage: 4, ratingCount: 1 },
+						{ id: 'x' }
+					],
 					notes: [{ id: 2, entryId: 9, headword: '好', votes: 1 }, null],
 					noteCount: 'many'
 				}

@@ -24,7 +24,17 @@ import {
 const FORBIDDEN = /verified|approved|cleared|safe|✓|✔/i;
 
 function pack(type: PackType, packId: string, name: string): InstalledPack {
-	return { type, packId, name, version: '1', language: 'es', license: 'MIT', attribution: 'a', notice: '', updatedAt: 't' };
+	return {
+		type,
+		packId,
+		name,
+		version: '1',
+		language: 'es',
+		license: 'MIT',
+		attribution: 'a',
+		notice: '',
+		updatedAt: 't'
+	};
 }
 
 function staged(over: Partial<StagedPack> = {}): StagedPack {
@@ -64,8 +74,19 @@ describe('licenceLine', () => {
 
 describe('licenceCaution', () => {
 	it('flags licences that may restrict use', () => {
-		for (const l of ['unknown', 'Proprietary', 'CC BY-NC 4.0', 'research use only', 'All rights reserved', 'no redistribution', 'Unspecified', 'non-commercial']) {
-			expect(licenceCaution(l), l).toBe('This licence may restrict use or redistribution — check it before installing');
+		for (const l of [
+			'unknown',
+			'Proprietary',
+			'CC BY-NC 4.0',
+			'research use only',
+			'All rights reserved',
+			'no redistribution',
+			'Unspecified',
+			'non-commercial'
+		]) {
+			expect(licenceCaution(l), l).toBe(
+				'This licence may restrict use or redistribution — check it before installing'
+			);
 		}
 	});
 	it('stays quiet for common open licences, and never turns into a positive badge', () => {
@@ -108,7 +129,10 @@ describe('groupPacks', () => {
 		expect(packLanguages({ ...pack('audio', 'a', 'A'), language: '' })).toEqual([]);
 	});
 	it('lists font packs after stroke packs, with their label and uninstall warning', () => {
-		const groups = groupPacks([{ ...pack('font', 'klee-one', 'qinqin Kai JP'), language: '' }, pack('strokes', 's', 'S')]);
+		const groups = groupPacks([
+			{ ...pack('font', 'klee-one', 'qinqin Kai JP'), language: '' },
+			pack('strokes', 's', 'S')
+		]);
 		expect(groups.map((g) => [g.type, g.label])).toEqual([
 			['strokes', 'Stroke data'],
 			['font', 'Fonts']
@@ -137,9 +161,7 @@ describe('replaceLines', () => {
 		expect(replaceLines(staged())).toEqual([]);
 	});
 	it('says what changes and marks a licence change', () => {
-		const lines = replaceLines(
-			staged({ replaces: { version: '1.0', license: 'MIT', attribution: 'Qinqin' } })
-		);
+		const lines = replaceLines(staged({ replaces: { version: '1.0', license: 'MIT', attribution: 'Qinqin' } }));
 		expect(lines.map((l) => l.text)).toEqual([
 			'Replaces the installed version 1.0 with 2.0',
 			'Licence changes from MIT to CC0-1.0'
@@ -180,7 +202,8 @@ describe('uninstallWarning', () => {
 		);
 	});
 	it('has a warning for every type', () => {
-		for (const t of Object.keys(PACK_TYPE_LABELS) as PackType[]) expect(uninstallWarning(t).length).toBeGreaterThan(20);
+		for (const t of Object.keys(PACK_TYPE_LABELS) as PackType[])
+			expect(uninstallWarning(t).length).toBeGreaterThan(20);
 	});
 });
 
@@ -200,14 +223,20 @@ describe('wording', () => {
 		expect(licenceConfirmation()).toBe(
 			'I have read the licence and attribution above and this server may use the data under these terms'
 		);
-		expect(licenceCautionText()).toBe('This licence may restrict use or redistribution — check it before installing');
+		expect(licenceCautionText()).toBe(
+			'This licence may restrict use or redistribution — check it before installing'
+		);
 	});
 	it('never implies a licence is cleared', () => {
 		const out: string[] = [licenceLabel(), licenceNotRecorded(), licenceConfirmation(), licenceCautionText()];
 		for (const t of Object.keys(PACK_TYPE_LABELS) as PackType[]) out.push(uninstallWarning(t), PACK_TYPE_LABELS[t]);
 		for (const l of ['', 'MIT', 'unknown', 'CC BY-NC 4.0']) out.push(licenceLine(l).text, licenceCaution(l) ?? '');
 		out.push(progressText({ loaded: 1, total: 2 }));
-		for (const r of [null, { version: '1', license: 'MIT', attribution: 'x' }, { version: '1', license: '', attribution: '' }]) {
+		for (const r of [
+			null,
+			{ version: '1', license: 'MIT', attribution: 'x' },
+			{ version: '1', license: '', attribution: '' }
+		]) {
 			for (const l of replaceLines(staged({ replaces: r }))) out.push(l.text);
 		}
 		for (const s of out) expect(s).not.toMatch(FORBIDDEN);
@@ -230,7 +259,9 @@ function row(over: Partial<CatalogueRow> & { id: string; packId: string }): Cata
 		requires: [],
 		optional: false,
 		licenseTexts: true,
-		sources: [{ type: 'dictionary', packId, name: 'n', version: '1', license: 'MIT', attribution: 'a', notice: '' }],
+		sources: [
+			{ type: 'dictionary', packId, name: 'n', version: '1', license: 'MIT', attribution: 'a', notice: '' }
+		],
 		updatedAt: '2026-11-16T10:00:00Z',
 		deletedAt: null,
 		...rest
@@ -241,8 +272,30 @@ describe('packagesOf', () => {
 	it('finds the packages built from an installed pack by their sources, tombstones left out', () => {
 		const rows = [
 			row({ id: 'lexicon.zh', packId: 'cedict' }),
-			row({ id: 'levels.hsk', type: 'levels', packId: 'hsk', sources: [{ type: 'levels', packId: 'hsk', name: 'n', version: '1', license: 'x', attribution: 'a', notice: '' }] }),
-			row({ id: 'frequency.cedict', type: 'frequency', packId: 'cedict', state: 'deleted', deletedAt: '2026-11-16T10:00:00Z', url: null })
+			row({
+				id: 'levels.hsk',
+				type: 'levels',
+				packId: 'hsk',
+				sources: [
+					{
+						type: 'levels',
+						packId: 'hsk',
+						name: 'n',
+						version: '1',
+						license: 'x',
+						attribution: 'a',
+						notice: ''
+					}
+				]
+			}),
+			row({
+				id: 'frequency.cedict',
+				type: 'frequency',
+				packId: 'cedict',
+				state: 'deleted',
+				deletedAt: '2026-11-16T10:00:00Z',
+				url: null
+			})
 		];
 		expect(packagesOf(pack('dictionary', 'cedict', 'CC-CEDICT'), rows).map((r) => r.id)).toEqual(['lexicon.zh']);
 		expect(packagesOf(pack('dictionary', 'other', 'X'), rows)).toEqual([]);
@@ -251,12 +304,19 @@ describe('packagesOf', () => {
 
 describe('packageLine', () => {
 	it('shows revision, size in MB and state of a ready package', () => {
-		expect(packageLine(row({ id: 'lexicon.zh', packId: 'cedict' }))).toEqual({ text: 'lexicon.zh: revision 3, 23.0 MB, ready', error: null });
+		expect(packageLine(row({ id: 'lexicon.zh', packId: 'cedict' }))).toEqual({
+			text: 'lexicon.zh: revision 3, 23.0 MB, ready',
+			error: null
+		});
 	});
 	it('says a first build is pending or failed, without a size', () => {
 		const base = { revision: 0, contentHash: '', sha256: '', bytes: 0, url: null, builtAt: null } as const;
-		expect(packageLine(row({ id: 'lexicon.zh', packId: 'c', state: 'building', ...base })).text).toBe('lexicon.zh: being built');
-		expect(packageLine(row({ id: 'lexicon.zh', packId: 'c', state: 'failed', ...base })).text).toBe('lexicon.zh: build failed');
+		expect(packageLine(row({ id: 'lexicon.zh', packId: 'c', state: 'building', ...base })).text).toBe(
+			'lexicon.zh: being built'
+		);
+		expect(packageLine(row({ id: 'lexicon.zh', packId: 'c', state: 'failed', ...base })).text).toBe(
+			'lexicon.zh: build failed'
+		);
 	});
 	it('carries the administrator error text, also on a ready row of an older revision', () => {
 		expect(packageLine(row({ id: 'lexicon.zh', packId: 'c', error: 'disk full' }))).toEqual({
@@ -302,7 +362,13 @@ describe('theme packs', () => {
 		expect(view.rows).toEqual([
 			{ pair: 'Text on panel', ratio: '12.30:1', needed: '4.5:1', result: 'Passes', pass: true },
 			{ pair: 'Secondary text on frame', ratio: '4.40:1', needed: '4.5:1', result: 'Below', pass: false },
-			{ pair: 'Secondary text on raised surface', ratio: '1.94:1', needed: '4.5:1', result: 'Below', pass: false },
+			{
+				pair: 'Secondary text on raised surface',
+				ratio: '1.94:1',
+				needed: '4.5:1',
+				result: 'Below',
+				pass: false
+			},
 			{ pair: 'Error colour on panel', ratio: '4.53:1', needed: '4.5:1', result: 'Passes', pass: true },
 			{ pair: 'Grade “Again” on panel', ratio: '3.00:1', needed: '3:1', result: 'Passes', pass: true },
 			{ pair: 'Button text on Accent sky', ratio: '3.68:1', needed: '4.5:1', result: 'Below', pass: false },

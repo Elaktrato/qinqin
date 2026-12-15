@@ -38,7 +38,10 @@ beforeEach(() => {
 });
 
 function select(id: number | null): void {
-	ctx.session.workspaces.set({ list: [], current: id === null ? null : ({ id, language: 'zh', name: `w${id}` } as never) });
+	ctx.session.workspaces.set({
+		list: [],
+		current: id === null ? null : ({ id, language: 'zh', name: `w${id}` } as never)
+	});
 }
 
 /** A forecast of `n` days from 2026-11-30 with the given days filled in. */
@@ -65,7 +68,13 @@ const DATA = build.history({
 
 beforeEach(() => {
 	select(1);
-	ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }, { id: 'stats', enabled: true }], status: 'ready' });
+	ctx.session.features.set({
+		list: [
+			{ id: 'flashcards', enabled: true },
+			{ id: 'stats', enabled: true }
+		],
+		status: 'ready'
+	});
 	vi.mocked(loadStudyHistory).mockResolvedValue(DATA);
 	vi.mocked(loadStudyPlan).mockResolvedValue({ kind: 'none' });
 	vi.mocked(reviewForecast).mockImplementation((input) =>
@@ -101,7 +110,12 @@ describe('Progress → Forecast (#304, #363)', () => {
 		expect(container.querySelectorAll('.column')).toHaveLength(30);
 		expect(screen.getByRole('img', { name: /7 reviews in the next 30 days/ })).toBeTruthy();
 		const key = screen.getByRole('list', { name: 'Key' });
-		expect([...key.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Mature', 'Young', 'Learning', 'New']);
+		expect([...key.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
+			'Mature',
+			'Young',
+			'Learning',
+			'New'
+		]);
 		expect(container.querySelector('.column.vacation .off')?.textContent).toBe('off');
 		expect(vi.mocked(reviewForecast).mock.lastCall?.[0]).toMatchObject({ days: 30, deckIds: ['general', 'd1'] });
 	});
@@ -122,7 +136,9 @@ describe('Progress → Forecast (#304, #363)', () => {
 		await fireEvent.click(within(range).getByRole('radio', { name: '7 days' }));
 		await waitFor(() => expect(container.querySelectorAll('.column')).toHaveLength(7));
 		await fireEvent.change(screen.getByLabelText('Deck'), { target: { value: 'd1' } });
-		await waitFor(() => expect(vi.mocked(reviewForecast).mock.lastCall?.[0]).toMatchObject({ days: 7, deckIds: ['d1'] }));
+		await waitFor(() =>
+			expect(vi.mocked(reviewForecast).mock.lastCall?.[0]).toMatchObject({ days: 7, deckIds: ['d1'] })
+		);
 		await fireEvent.click(within(range).getByRole('radio', { name: '90 days' }));
 		await waitFor(() => expect(container.querySelectorAll('.column')).toHaveLength(90));
 	});
@@ -139,11 +155,17 @@ describe('Progress → Forecast (#304, #363)', () => {
 		const save = vi.spyOn(ctx.session.workspaces, 'setSettings');
 		await ready();
 		const choice = screen.getByRole('radiogroup', { name: 'New cards a day' });
-		expect(within(choice).getAllByRole('radio').map((r) => r.textContent)).toEqual(['5', '10', '20', '30']);
+		expect(
+			within(choice)
+				.getAllByRole('radio')
+				.map((r) => r.textContent)
+		).toEqual(['5', '10', '20', '30']);
 		expect(within(choice).getByRole('radio', { name: '20' }).getAttribute('aria-checked')).toBe('true');
 		expect(screen.getByText(/At 20 new a day, reviews settle around 100 a day\./)).toBeTruthy();
 		await fireEvent.click(within(choice).getByRole('radio', { name: '5' }));
-		await waitFor(() => expect(vi.mocked(reviewForecast).mock.lastCall?.[0].ctx.limits.workspace).toMatchObject({ new: 5 }));
+		await waitFor(() =>
+			expect(vi.mocked(reviewForecast).mock.lastCall?.[0].ctx.limits.workspace).toMatchObject({ new: 5 })
+		);
 		expect(screen.getByText(/At 5 new a day, reviews settle around 25 a day\./)).toBeTruthy();
 		expect(screen.getByText(/2 new cards are waiting\. At this pace they are all started in 1 day\./)).toBeTruthy();
 		expect(save).not.toHaveBeenCalled();
@@ -152,7 +174,11 @@ describe('Progress → Forecast (#304, #363)', () => {
 	it('the study plan’s exam is marked on its day and its row says whether the pace makes it', async () => {
 		vi.mocked(loadStudyPlan).mockResolvedValue({
 			kind: 'ready',
-			target: { row: { scheme: 'hsk-words', level: 3, date: '2026-12-10' }, scheme: {} as never, levelName: 'HSK 4' },
+			target: {
+				row: { scheme: 'hsk-words', level: 3, date: '2026-12-10' },
+				scheme: {} as never,
+				levelName: 'HSK 4'
+			},
 			pace: { daysLeft: 11, words: { left: 95, perDay: 9, perWeek: 61 } } as never,
 			progress: {} as never,
 			course: null,
@@ -168,7 +194,13 @@ describe('Progress → Forecast (#304, #363)', () => {
 	});
 
 	it('with flashcards off it says so instead of a forecast', async () => {
-		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: false }, { id: 'stats', enabled: true }], status: 'ready' });
+		ctx.session.features.set({
+			list: [
+				{ id: 'flashcards', enabled: false },
+				{ id: 'stats', enabled: true }
+			],
+			status: 'ready'
+		});
 		render(ForecastPage, { context: ctx.context });
 		expect(await screen.findByText('Flashcards are switched off')).toBeTruthy();
 		expect(loadStudyHistory).not.toHaveBeenCalled();

@@ -24,12 +24,7 @@ import * as build from '#lib/testing/study.ts';
 
 const eventId = (n: number): string => build.eventId(n);
 
-function review(
-	cardId: string,
-	grade: ReviewGrade,
-	ts: string,
-	id = eventId(1)
-): ReviewEvent {
+function review(cardId: string, grade: ReviewGrade, ts: string, id = eventId(1)): ReviewEvent {
 	return build.review({ id, cardId, grade, ts, workspaceId: 7 });
 }
 
@@ -46,7 +41,9 @@ const NOW = new Date('2026-06-01T00:00:00.000Z');
 describe('buildLevelQueue', () => {
 	it('returns an empty queue for empty inputs', () => {
 		expect(
-			buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+			buildLevelQueue({
+				ctx: UTC_CONTEXT,
+				w: DEFAULT_W,
 				entries: [],
 				cards: [],
 				reviews: [],
@@ -58,7 +55,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('reuses an existing card instead of creating a virtual item', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1)],
 			cards: [card('c1', 1)],
 			reviews: [review('c1', 3, '2026-01-01T00:00:00.000Z')],
@@ -71,7 +70,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('creates stable virtual ids in level entry order', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(7), entry(3), entry(12)],
 			cards: [],
 			reviews: [],
@@ -88,7 +89,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('puts due cards first, ordered by due, then virtual entries', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1), entry(2), entry(3), entry(4)],
 			cards: [card('c2', 2), card('c1', 1)],
 			reviews: [
@@ -105,7 +108,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('orders equal due instants by entry id', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1), entry(2)],
 			cards: [card('c2', 2), card('c1', 1)],
 			reviews: [
@@ -121,7 +126,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('leaves out cards that are reviewed but not due', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1), entry(2), entry(3)],
 			cards: [card('c1', 1), card('c2', 2)],
 			reviews: [
@@ -138,7 +145,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('includes an existing unreviewed card as new, with its real id', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1), entry(2)],
 			cards: [card('c1', 1)],
 			reviews: [],
@@ -154,7 +163,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('caps the combined new bucket, existing cards before virtual entries', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1), entry(2), entry(3), entry(4)],
 			cards: [card('c3', 3), card('c2', 2)],
 			reviews: [],
@@ -172,7 +183,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('orders the combined new bucket: existing by entry id, then virtual in level order', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(4), entry(3), entry(2), entry(1)],
 			cards: [card('c2', 2), card('c3', 3)],
 			reviews: [],
@@ -185,7 +198,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('caps due cards and virtual entries independently', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1), entry(2), entry(3), entry(4)],
 			cards: [card('c1', 1), card('c2', 2)],
 			reviews: [
@@ -204,7 +219,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('keeps virtual entries when the review cap is zero', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1), entry(2)],
 			cards: [card('c1', 1)],
 			reviews: [review('c1', 3, '2026-01-01T00:00:00.000Z')],
@@ -217,7 +234,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('skips non-word entries', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1, 'character'), entry(2, 'word'), entry(3, 'sentence')],
 			cards: [],
 			reviews: [],
@@ -230,7 +249,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('skips a non-word entry even when a card matches it', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1, 'character')],
 			cards: [card('c1', 1)],
 			reviews: [review('c1', 3, '2026-01-01T00:00:00.000Z')],
@@ -243,7 +264,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('dedupes repeated entries and keeps the first occurrence', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(5), entry(3), entry(5)],
 			cards: [],
 			reviews: [],
@@ -259,7 +282,9 @@ describe('buildLevelQueue', () => {
 	});
 
 	it('does not mark a card due from reviews of other cards', () => {
-		const queue = buildLevelQueue({ ctx: UTC_CONTEXT, w: DEFAULT_W,
+		const queue = buildLevelQueue({
+			ctx: UTC_CONTEXT,
+			w: DEFAULT_W,
 			entries: [entry(1)],
 			cards: [card('c1', 1)],
 			reviews: [review('other', 3, '2026-01-01T00:00:00.000Z')],
@@ -310,8 +335,7 @@ describe('character level queue fixtures', () => {
 				kinds: c.kinds,
 				ctx: contextFor(studyDay(c.history)),
 				entries: c.entries,
-				hasStrokes: (glyph: string) =>
-					!c.entries.some((e) => e.written === glyph && e.strokeData === false),
+				hasStrokes: (glyph: string) => !c.entries.some((e) => e.written === glyph && e.strokeData === false),
 				cards: c.cards.map((k) => ({ ...k, deckIds: ['general'] })),
 				reviews,
 				newLimit: c.newLimit,
@@ -327,7 +351,9 @@ describe('character level queue fixtures', () => {
 });
 
 describe('level card ids', () => {
-	for (const c of (idFixtures as { cases: { virtualId: string; kind: StudyCardKind; entryId: number; cardId: string }[] }).cases) {
+	for (const c of (
+		idFixtures as { cases: { virtualId: string; kind: StudyCardKind; entryId: number; cardId: string }[] }
+	).cases) {
 		it(c.virtualId, () => {
 			expect(virtualLevelId(c.kind, c.entryId)).toBe(c.virtualId);
 			expect(newCardId(c.kind, c.entryId)).toBe(c.cardId);
@@ -398,7 +424,8 @@ describe('level setup helpers', () => {
 
 describe('character level skip set', () => {
 	it('never plans a virtual item found ineligible, and refills from the rest', () => {
-		const plan = buildLevelPlan({ ctx: UTC_CONTEXT,
+		const plan = buildLevelPlan({
+			ctx: UTC_CONTEXT,
 			w: DEFAULT_W,
 			unit: 'character',
 			kinds: ['writing'],
@@ -462,7 +489,15 @@ describe('level sessions and daily limits', () => {
 		...UTC_CONTEXT,
 		limits: { workspace: rows, decks, existingDecks: null }
 	});
-	const base = { entries, cards: [] as StudyCard[], reviews: [] as ReviewEvent[], newLimit: 50, reviewLimit: 50, now: NOW2, w: DEFAULT_W };
+	const base = {
+		entries,
+		cards: [] as StudyCard[],
+		reviews: [] as ReviewEvent[],
+		newLimit: 50,
+		reviewLimit: 50,
+		now: NOW2,
+		w: DEFAULT_W
+	};
 
 	it('virtual items count against general: 4 new allowed gives 4 virtual items and a reserve', () => {
 		const plan = buildLevelPlan({ ...base, newLimit: 3, ctx: withLimits({ new: 4 }) });
@@ -518,7 +553,10 @@ describe('level queues with a new-item key (#75)', () => {
 			entries: chars,
 			// Recognition of 1 and 3 was reviewed long ago (Easy): their writing is unlocked.
 			cards: [card('r1', 1), card('r3', 3)],
-			reviews: [review('r1', 4, '2026-05-30T00:00:00.000Z', eventId(1)), review('r3', 4, '2026-05-30T00:00:00.000Z', eventId(2))],
+			reviews: [
+				review('r1', 4, '2026-05-30T00:00:00.000Z', eventId(1)),
+				review('r3', 4, '2026-05-30T00:00:00.000Z', eventId(2))
+			],
 			newLimit: 10,
 			reviewLimit: 0,
 			now: NOW,
@@ -592,7 +630,7 @@ describe('level sessions on the shared builder (#175)', () => {
 		expect(levelPlanCounts(base)).toMatchObject({ due: 0, fresh: 20 });
 	});
 
-	it("a character level plans no writing item for a character whose writing the learner removed", () => {
+	it('a character level plans no writing item for a character whose writing the learner removed', () => {
 		const glyphs = [
 			{ id: 1, kind: 'character', written: '学' },
 			{ id: 2, kind: 'character', written: '习' }

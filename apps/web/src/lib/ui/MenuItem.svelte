@@ -63,9 +63,17 @@
 {#if separator}
 	<div class="separator" role="separator"></div>
 {:else if href}
-	<a class="item {tone ?? ''}" role="menuitem" tabindex="-1" {href} aria-label={label} data-menu-focus={focus || undefined} onclick={select}
-		>{#if icon}<Icon name={icon} size="s" />{/if}<span class="text">{@render children?.()}</span></a
+	<a
+		class="item {tone ?? ''}"
+		role="menuitem"
+		tabindex="-1"
+		{href}
+		aria-label={label}
+		data-menu-focus={focus || undefined}
+		onclick={select}
 	>
+		{#if icon}<Icon name={icon} size="s" />{/if}<span class="text">{@render children?.()}</span>
+	</a>
 {:else}
 	<button
 		type="button"
@@ -76,9 +84,11 @@
 		aria-label={label}
 		data-menu-focus={focus || undefined}
 		onclick={select}
-		>{#if checked !== undefined}<span class="check" aria-hidden="true">{#if checked}<Icon name="check" size="s" />{/if}</span
-			>{/if}{#if icon}<Icon name={icon} size="s" />{/if}<span class="text">{@render children?.()}</span></button
 	>
+		{#if checked !== undefined}<span class="check" aria-hidden="true">
+				{#if checked}<Icon name="check" size="s" />{/if}
+			</span>{/if}{#if icon}<Icon name={icon} size="s" />{/if}<span class="text">{@render children?.()}</span>
+	</button>
 {/if}
 
 <style>

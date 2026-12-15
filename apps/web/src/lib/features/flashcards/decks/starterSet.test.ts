@@ -35,13 +35,22 @@ describe('the Starter set deck', () => {
 	});
 
 	it("passes the set's pinned reading on, and a new card keeps it (#346)", () => {
-		const items = starterSetItems([{ ...entry(1, '猫'), reading: 'māo' }, { ...entry(2, '鸡'), reading: '' }]);
+		const items = starterSetItems([
+			{ ...entry(1, '猫'), reading: 'māo' },
+			{ ...entry(2, '鸡'), reading: '' }
+		]);
 		expect(items).toEqual([
 			{ entryId: 1, written: '猫', reading: 'māo' },
 			{ entryId: 2, written: '鸡' }
 		]);
 		const target = starterSetTarget({ language: 'zh', name: 'Starter' });
-		const plan = planAddToDeck({ items, target, existingDeck: null, rawCards: [], now: new Date('2026-03-01T09:00:00Z') });
+		const plan = planAddToDeck({
+			items,
+			target,
+			existingDeck: null,
+			rawCards: [],
+			now: new Date('2026-03-01T09:00:00Z')
+		});
 		expect(plan.writes.map((c) => c.reading)).toEqual(['māo', undefined]);
 	});
 
@@ -49,7 +58,14 @@ describe('the Starter set deck', () => {
 		const items = starterSetItems([entry(1, '犬'), entry(2, '猫')]);
 		const target = starterSetTarget({ language: 'ja', name: 'Starter' });
 		const now = new Date('2026-03-01T09:00:00Z');
-		const first = planAddToDeck({ items, target, existingDeck: null, rawCards: [], now, settings: { newOrder: { by: 'added' }, exists: false } });
+		const first = planAddToDeck({
+			items,
+			target,
+			existingDeck: null,
+			rawCards: [],
+			now,
+			settings: { newOrder: { by: 'added' }, exists: false }
+		});
 		expect(first.created).toBe(2);
 		expect(first.deck?.id).toBe('d-starter-ja');
 		expect(first.writes.map((c) => c.entryId)).toEqual([1, 2]);
@@ -71,8 +87,20 @@ describe('the Starter set deck', () => {
 	it('a word the learner already studies joins the deck with its history', () => {
 		const items = starterSetItems([entry(1, '犬')]);
 		const target = starterSetTarget({ language: 'ja', name: 'Starter' });
-		const own = { id: 'c-vocab-1', kind: 'vocab' as const, entryId: 1, deckIds: ['general'], createdAt: '2026-01-01T00:00:00Z' };
-		const plan = planAddToDeck({ items, target, existingDeck: null, rawCards: [own], now: new Date('2026-03-01T00:00:00Z') });
+		const own = {
+			id: 'c-vocab-1',
+			kind: 'vocab' as const,
+			entryId: 1,
+			deckIds: ['general'],
+			createdAt: '2026-01-01T00:00:00Z'
+		};
+		const plan = planAddToDeck({
+			items,
+			target,
+			existingDeck: null,
+			rawCards: [own],
+			now: new Date('2026-03-01T00:00:00Z')
+		});
 		expect(plan.created).toBe(0);
 		expect(plan.joined).toBe(1);
 		expect(plan.writes[0].id).toBe('c-vocab-1');

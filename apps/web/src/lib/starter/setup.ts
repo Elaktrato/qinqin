@@ -54,7 +54,13 @@ export type SetupWrite =
 	| { kind: 'feature'; id: string; enabled: boolean };
 
 export type StepInput =
-	| { step: 1; languages: readonly string[]; existing: readonly string[]; appLanguage: string; currentAppLanguage: string }
+	| {
+			step: 1;
+			languages: readonly string[];
+			existing: readonly string[];
+			appLanguage: string;
+			currentAppLanguage: string;
+	  }
 	| { step: 2; starts: readonly { workspace: number; choice: StartChoice; upTo: number }[] }
 	| { step: 3; workspaces: readonly number[]; minutes: number; remind: boolean }
 	| { step: 4; off: readonly string[] };
@@ -78,7 +84,11 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
 		case 3: {
-			const out: SetupWrite[] = input.workspaces.map((workspace) => ({ kind: 'goal', workspace, minutes: input.minutes }));
+			const out: SetupWrite[] = input.workspaces.map((workspace) => ({
+				kind: 'goal',
+				workspace,
+				minutes: input.minutes
+			}));
 			if (input.remind) out.push({ kind: 'reminder' });
 			return out;
 		}
@@ -90,7 +100,9 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 /** endTarget: where "Start studying" leads: the placement test of the first workspace to check, else Home. */
 export function endTarget(s: SetupState): { href: string; workspace: number | null } {
 	const first = s.check[0];
-	return first === undefined ? { href: '/', workspace: null } : { href: '/settings?tab=known#known', workspace: first };
+	return first === undefined
+		? { href: '/', workspace: null }
+		: { href: '/settings?tab=known#known', workspace: first };
 }
 
 /** The features Setup offers to switch off: every core feature but Flashcards, where a chosen language takes it. */
@@ -98,5 +110,7 @@ export function featureChoices<F extends { id: string; appliesTo?: (language: st
 	features: readonly F[],
 	languages: readonly string[]
 ): F[] {
-	return features.filter((f) => f.id !== 'flashcards' && (f.appliesTo === undefined || languages.some((l) => f.appliesTo!(l))));
+	return features.filter(
+		(f) => f.id !== 'flashcards' && (f.appliesTo === undefined || languages.some((l) => f.appliesTo!(l)))
+	);
 }

@@ -1,0 +1,9 @@
+{
+	"community.lately": "Lately",
+	"community.shared.anonymous": "anonymous",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Decks",
+	"community.shared.mnemonics": "Mnemonics for your words",
+	"community.shared.noDecks": "No shared decks in this language yet.",
+	"community.shared.words": "{count, plural, one {# word} other {# words}}"
+}

@@ -56,6 +56,8 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	provider_has_links: 'apiError.providerHasLinks',
 	smtp_test_failed: 'apiError.smtpTestFailed',
 	code_invalid: 'apiError.codeInvalid',
+	code_required: 'apiError.codeRequired',
+	no_email_step: 'apiError.noEmailStep',
 	challenge_expired: 'apiError.challengeExpired',
 	nothing_to_verify: 'apiError.nothingToVerify',
 	setup_expired: 'apiError.setupExpired',
@@ -266,7 +268,8 @@ export function errorText(err: unknown, fallback: string): string {
 	// #316: a refused password that only failed the server-side common-password check says so.
 	if (code === 'weak_password') {
 		const rules = (err as ApiError).body?.rules;
-		if (Array.isArray(rules) && rules.length === 1 && rules[0] === 'notCommon') return t('apiError.weakPasswordCommon');
+		if (Array.isArray(rules) && rules.length === 1 && rules[0] === 'notCommon')
+			return t('apiError.weakPasswordCommon');
 	}
 	return code !== undefined && Object.hasOwn(API_ERROR_KEYS, code) ? t(API_ERROR_KEYS[code]) : fallback;
 }

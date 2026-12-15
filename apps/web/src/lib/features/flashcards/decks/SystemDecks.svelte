@@ -6,7 +6,7 @@
 	import { Row, SectionHeading, Skeleton } from '#lib/ui/index.ts';
 	import { formatPercent } from '#lib/i18n/format.ts';
 	import type { EntryBase } from '#lib/api/types.ts';
-		import { loadLevelItems } from './systemDeckItems';
+	import { loadLevelItems } from './systemDeckItems';
 	import { levelDecks, type LevelDeck } from './systemDecks';
 	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
@@ -64,7 +64,9 @@
 	}
 
 	function countOf(deck: LevelDeck, list: readonly EntryBase[]): string {
-		return deck.unit === 'character' ? t('flashcards.system.characters', { count: list.length }) : t('flashcards.system.words', { count: list.length });
+		return deck.unit === 'character'
+			? t('flashcards.system.characters', { count: list.length })
+			: t('flashcards.system.words', { count: list.length });
 	}
 
 	function rowOf(deck: LevelDeck): { sub: string; value?: string; tone: 'good' | 'muted' } {
@@ -89,12 +91,21 @@
 {:else}
 	{#each groups as group (group.schemeId)}
 		<section aria-labelledby="levels-{group.schemeId}">
-			<SectionHeading id="levels-{group.schemeId}" text={t('flashcards.system.levelsOf', { scheme: group.name })} />
+			<SectionHeading
+				id="levels-{group.schemeId}"
+				text={t('flashcards.system.levelsOf', { scheme: group.name })}
+			/>
 			<ul class="rows">
 				{#each group.levels as deck (deck.level)}
 					{@const row = rowOf(deck)}
 					<li>
-						<Row href={flashcardsHref({ view: 'system-level', packId: deck.packId, level: deck.level })} label={deck.level} sub={row.sub} value={row.value} tone={row.tone} />
+						<Row
+							href={flashcardsHref({ view: 'system-level', packId: deck.packId, level: deck.level })}
+							label={deck.level}
+							sub={row.sub}
+							value={row.value}
+							tone={row.tone}
+						/>
 					</li>
 				{/each}
 			</ul>

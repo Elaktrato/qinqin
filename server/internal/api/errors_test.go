@@ -1,10 +1,14 @@
 package api
 
 import (
+	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 )
@@ -139,6 +143,65 @@ func TestErrorMessagesCarryNoPackagePrefix(t *testing.T) {
 		msg, _ := body["message"].(string)
 		if body["error"] != c.code || strings.Contains(msg, "sync:") || strings.Contains(msg, "events:") {
 			t.Errorf("%s %s: %v %q", c.method, c.path, body["error"], msg)
+		}
+	}
+}
+
+// writeInternal logs the route pattern (never the path, which may carry a
+// ticket) and the cause, and answers the fixed body; a request whose client
+// is gone gets 499 and no log line.
+func TestWriteInternalLogsPatternNotPath(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+
+	r := httptest.NewRequest(http.MethodGet, "/api/download/secret-ticket", nil)
+	r.Pattern = "GET /api/download/{ticket}"
+	w := httptest.NewRecorder()
+	writeInternal(w, r, errors.New("disk read failed"))
+	if w.Code != http.StatusInternalServerError {
+		t.Fatalf("status %d, want 500", w.Code)
+	}
+	if got, want := w.Body.String(), `{"error":"internal","message":"Internal error."}`; got != want {
+		t.Errorf("body %s, want %s", got, want)
+	}
+	got := logs.String()
+	if !strings.Contains(got, `api: internal error on GET "GET /api/download/{ticket}": disk read failed`) {
+		t.Errorf("log %q, want the method, the pattern and the error", got)
+	}
+	if strings.Contains(got, "secret-ticket") {
+		t.Errorf("log %q carries the path", got)
+	}
+
+	logs.Reset()
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	w = httptest.NewRecorder()
+	writeInternal(w, r.WithContext(ctx), errors.New("disk read failed"))
+	if w.Code != 499 || w.Body.Len() != 0 || strings.Contains(logs.String(), "api: internal error") {
+		t.Errorf("client gone: status %d body %q log %q, want 499, no body, no internal error line", w.Code, w.Body.String(), logs.String())
+	}
+}
+
+// The library, AI and journal photo mappers answer an unexpected error
+// through writeInternal, so each one leaves a log line with the route.
+func TestMapperDefaultsLogTheCause(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	for name, write := range map[string]func(http.ResponseWriter, *http.Request, error){
+		"library": libraryError, "ai": writeAIError, "photo": photoNotFound,
+	} {
+		logs.Reset()
+		r := httptest.NewRequest(http.MethodPost, "/api/x/1", nil)
+		r.Pattern = "POST /api/x/{id}"
+		w := httptest.NewRecorder()
+		write(w, r, errors.New("disk full"))
+		if w.Code != http.StatusInternalServerError {
+			t.Errorf("%s: status %d, want 500", name, w.Code)
+		}
+		if !strings.Contains(logs.String(), `api: internal error on POST "POST /api/x/{id}": disk full`) {
+			t.Errorf("%s: log %q, want the route and the cause", name, logs.String())
 		}
 	}
 }

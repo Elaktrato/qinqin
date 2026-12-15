@@ -27,7 +27,15 @@ const KINDS: StudyCardKind[] = ['vocab', 'reverse'];
 const DECKS = ['general', 'd1'];
 
 const VACATION: VacationPeriod[] = [
-	{ version: 1, id: 'v1', start: '2027-04-02', end: '2027-04-04', scope: 'all', createdDay: '2027-03-01', createdAt: '2027-03-01T00:00:00Z' }
+	{
+		version: 1,
+		id: 'v1',
+		start: '2027-04-02',
+		end: '2027-04-04',
+		scope: 'all',
+		createdDay: '2027-03-01',
+		createdAt: '2027-03-01T00:00:00Z'
+	}
 ];
 const LIMITS: LimitRows = { workspace: { new: 2 }, decks: { d1: { new: 1 } }, existingDecks: new Set(DECKS) };
 const SETTINGS: Record<string, DeckSettings> = { general: { deckId: 'general', cardTypes: ['reverse'], extra: {} } };
@@ -113,7 +121,11 @@ describe('the review forecast matches what sessions plan (#304)', () => {
 	it('covers 30 learner days across the DST change, with the vacation days', () => {
 		expect(forecast.days.map((d) => d.day)[0]).toBe('2027-03-24');
 		expect(forecast.days.at(-1)?.day).toBe('2027-04-22');
-		expect(forecast.days.filter((d) => d.vacation).map((d) => d.day)).toEqual(['2027-04-02', '2027-04-03', '2027-04-04']);
+		expect(forecast.days.filter((d) => d.vacation).map((d) => d.day)).toEqual([
+			'2027-04-02',
+			'2027-04-03',
+			'2027-04-04'
+		]);
 		expect(forecast.days.reduce((n, d) => n + reviewsOf(d), 0)).toBeGreaterThan(3);
 		expect(forecast.overdue).toBeGreaterThan(0);
 	});
@@ -145,12 +157,40 @@ describe('the review forecast matches what sessions plan (#304)', () => {
 
 	it('a card buried today counts on tomorrow, as the session leaves it out today', () => {
 		const at = endOf('2027-03-24');
-		const today = dueCounts({ cards: CARDS, reviews: REVIEWS, deckIds: DECKS, kinds: KINDS, deckSettings: SETTINGS, now: new Date(at), w: DEFAULT_W, ctx: ctxAt(at) }).due;
-		const unburied = dueCounts({ cards: CARDS, reviews: REVIEWS, deckIds: DECKS, kinds: ['vocab'], deckSettings: SETTINGS, now: new Date(at), w: DEFAULT_W, ctx: ctxAt(at) }).due;
+		const today = dueCounts({
+			cards: CARDS,
+			reviews: REVIEWS,
+			deckIds: DECKS,
+			kinds: KINDS,
+			deckSettings: SETTINGS,
+			now: new Date(at),
+			w: DEFAULT_W,
+			ctx: ctxAt(at)
+		}).due;
+		const unburied = dueCounts({
+			cards: CARDS,
+			reviews: REVIEWS,
+			deckIds: DECKS,
+			kinds: ['vocab'],
+			deckSettings: SETTINGS,
+			now: new Date(at),
+			w: DEFAULT_W,
+			ctx: ctxAt(at)
+		}).due;
 		// r1 is due by today's end but buried; it is the only reverse card.
 		expect(reviewsOf(forecast.days[0])).toBe(today);
 		expect(today).toBe(unburied);
-		const vocabOnly = reviewForecast({ cards: CARDS, reviews: REVIEWS, deckIds: DECKS, kinds: ['vocab'], deckSettings: SETTINGS, now: new Date(NOW), w: DEFAULT_W, ctx, days: HORIZON });
+		const vocabOnly = reviewForecast({
+			cards: CARDS,
+			reviews: REVIEWS,
+			deckIds: DECKS,
+			kinds: ['vocab'],
+			deckSettings: SETTINGS,
+			now: new Date(NOW),
+			w: DEFAULT_W,
+			ctx,
+			days: HORIZON
+		});
 		expect(reviewsOf(forecast.days[1]) - reviewsOf(vocabOnly.days[1])).toBe(1);
 		expect(reviewsOf(forecast.days[0])).toBe(reviewsOf(vocabOnly.days[0]));
 	});

@@ -5,13 +5,14 @@
 	// lesson while that lesson is open.
 	import type { Course } from '#lib/api/courses.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { CourseState } from '#lib/studycore/courseProgress.ts';
 	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import type { WordInfo } from './flow';
 	import { titleText } from './roadmap';
+	import { taiwanFirst, wordReadings } from './taiwan';
 	import { courseHref } from './route';
 	import type { GapItem, Review } from './tests';
 	import { Row, SectionHeading } from '#lib/ui/index.ts';
@@ -21,24 +22,32 @@
 		course,
 		state,
 		info,
-		grammar
+		grammar,
+		variant
 	}: {
 		review: Review;
 		course: Course;
 		state: CourseState;
 		info: ReadonlyMap<string, WordInfo>;
 		grammar: ReadonlyMap<string, readonly GapItem[]>;
+		variant?: ScriptVariant;
 	} = $props();
 
 	const roman = useRomanisation();
-	const lang = $derived(studyLang(course.language) ?? course.language);
+	const lang = $derived(studyLang(course.language, { variant }) ?? course.language);
+	// A Taiwan learner sees each word's Taiwan reading, as on its card (#567).
+	const taiwan = $derived(taiwanFirst(course.language, variant, roman.prefs));
 	const units = $derived(
 		review.units.map((id) => {
 			const unit = course.sections.flatMap((s) => s.units).find((u) => u.id === id);
 			const us = state.sections.flatMap((s) => s.units).find((u) => u.id === id);
 			const practice = us?.lessons.find((l) => l.id === 'practice');
 			const open = practice !== undefined && practice.status !== 'locked' && us?.status !== 'locked';
-			return { id, title: unit ? titleText(unit.title, getLanguage()) : id, href: open ? courseHref({ view: 'lesson', course: course.id, unit: id, lesson: 'practice' }) : null };
+			return {
+				id,
+				title: unit ? titleText(unit.title, getLanguage()) : id,
+				href: open ? courseHref({ view: 'lesson', course: course.id, unit: id, lesson: 'practice' }) : null
+			};
 		})
 	);
 
@@ -54,15 +63,32 @@
 		<ul class="rows">
 			{#each review.words as key (key)}
 				{@const w = info.get(key)}
-				{@const reading = w ? roman.text(w.reading, course.language) : ''}
-				<li><Row label={w?.form ?? key} {lang} sub={[reading, w?.gloss ?? ''].filter(Boolean).join(' · ') || undefined} /></li>
+				{@const reading = w ? wordReadings(w, taiwan, (r) => roman.text(r, course.language)) : ''}
+				<li>
+					<Row
+						label={w?.form ?? key}
+						{lang}
+						sub={[reading, w?.gloss ?? ''].filter(Boolean).join(' · ') || undefined}
+					/>
+				</li>
 			{/each}
 			{#each review.grammar as point (point)}
 				{@const href = grammarLink(point)}
-				<li><Row label={grammar.get(point)?.[0]?.title ?? point} sub={t('grammar.title')} href={href ?? undefined} /></li>
+				<li>
+					<Row
+						label={grammar.get(point)?.[0]?.title ?? point}
+						sub={t('grammar.title')}
+						href={href ?? undefined}
+					/>
+				</li>
 			{/each}
 			{#each units as unit (unit.id)}
-				<li><Row label={unit.href ? t('courses.review.practise', { unit: unit.title }) : unit.title} href={unit.href ?? undefined} /></li>
+				<li>
+					<Row
+						label={unit.href ? t('courses.review.practise', { unit: unit.title }) : unit.title}
+						href={unit.href ?? undefined}
+					/>
+				</li>
 			{/each}
 		</ul>
 	</section>

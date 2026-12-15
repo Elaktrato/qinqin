@@ -313,6 +313,7 @@ var v1TokenRoutes = map[string]tokenRule{
 	"GET /api/lookup":                   tokReadGlobal,
 	"GET /api/entries/{id}":             tokReadGlobal,
 	"GET /api/entries/{id}/chars":       tokReadGlobal,
+	"GET /api/entries/{id}/pitch":       tokReadGlobal, // #504: the add-on's pitch lines (owner, amendment)
 	"GET /api/segment/at":               tokReadGlobal,
 	"GET /api/languages":                tokReadGlobal,
 	"GET /api/characters":               tokReadGlobal,

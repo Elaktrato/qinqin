@@ -94,7 +94,8 @@ type tokenRule struct {
 - **The v1 set** (the plan's table is binding; the builder may drop a route after reading its
   handler, never add one without a spec amendment): dictionary and content reads (`/api/search`,
   `/api/lookup`, `/api/entries/{id}`, `/api/entries/{id}/chars`, `/api/segment/at`, languages,
-  characters, components and component packs (amended at the #71 merge), dictionaries,
+  characters, components and component packs (amended at the #71 merge), an entry's pitch accent
+  (`/api/entries/{id}/pitch`, amended for #504: the owner let the browser add-on read it), dictionaries,
   frequency/sentence/audio packs, schemes, grammar) as `tokRead/wsGlobal`;
   `GET /api/workspaces`, `GET /api/sync/pull`, library books/chapters/bookmarks/highlights reads,
   audio entries and clips, `GET /api/plugins`, `GET /api/me/time-zone` as `tokRead`;

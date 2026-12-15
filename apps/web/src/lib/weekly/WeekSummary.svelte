@@ -46,7 +46,9 @@
 					<span class="value">{line.value}</span>
 					{#if line.comparison !== null}
 						<span class="cmp">
-							{#if line.trend !== null}<span class="arrow" aria-hidden="true">{ARROW[line.trend]}</span>{/if}
+							{#if line.trend !== null}<span class="arrow" aria-hidden="true">
+									{ARROW[line.trend]}
+								</span>{/if}
 							{line.comparison}
 						</span>
 					{/if}

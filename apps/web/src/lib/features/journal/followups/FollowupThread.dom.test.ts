@@ -8,7 +8,13 @@ import type { Followups } from './types';
 
 const TEXT = '我是很好。';
 
-function answeredDoc(annotationId: string, turnId: string, text = TEXT, originalOk = true, marks: string[] = []): Followups {
+function answeredDoc(
+	annotationId: string,
+	turnId: string,
+	text = TEXT,
+	originalOk = true,
+	marks: string[] = []
+): Followups {
 	return {
 		source: 'entry',
 		sourceId: 'e1',
@@ -17,8 +23,25 @@ function answeredDoc(annotationId: string, turnId: string, text = TEXT, original
 			{
 				annotationId,
 				messages: [
-					{ seq: 1, role: 'learner', text: 'Is mine fine?', textHash: textHash(text), turnId, createdAt: 'a' },
-					{ seq: 2, role: 'tutor', text: 'Yes, <b>both</b> work.', textHash: textHash(text), originalOk, model: 'm-1', provider: 'anthropic', turnId, createdAt: 'a' }
+					{
+						seq: 1,
+						role: 'learner',
+						text: 'Is mine fine?',
+						textHash: textHash(text),
+						turnId,
+						createdAt: 'a'
+					},
+					{
+						seq: 2,
+						role: 'tutor',
+						text: 'Yes, <b>both</b> work.',
+						textHash: textHash(text),
+						originalOk,
+						model: 'm-1',
+						provider: 'anthropic',
+						turnId,
+						createdAt: 'a'
+					}
 				]
 			}
 		],
@@ -47,7 +70,15 @@ function state(over: Partial<FollowupsIo> = {}): FollowupsState {
 	);
 }
 
-const props = { annotationId: 'a1', kind: 'mistake' as const, currentText: TEXT, available: true, banner: null, studyLang: 'zh-Hans', explanationLang: 'en' };
+const props = {
+	annotationId: 'a1',
+	kind: 'mistake' as const,
+	currentText: TEXT,
+	available: true,
+	banner: null,
+	studyLang: 'zh-Hans',
+	explanationLang: 'en'
+};
 
 afterEach(cleanup);
 
@@ -76,7 +107,12 @@ describe('FollowupThread (#298)', () => {
 
 	it('the field is read-only, never disabled, while the answer is on its way', async () => {
 		let finish: (d: Followups) => void = () => {};
-		const fu = state({ ask: (body) => new Promise<Followups>((resolve) => (finish = () => resolve(answeredDoc(body.annotationId, body.turnId)))) });
+		const fu = state({
+			ask: (body) =>
+				new Promise<Followups>(
+					(resolve) => (finish = () => resolve(answeredDoc(body.annotationId, body.turnId)))
+				)
+		});
 		render(FollowupThread, { ...props, state: fu });
 		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
 		const field = screen.getByRole('textbox', { name: 'Your question' }) as HTMLTextAreaElement;

@@ -2,7 +2,7 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
-import en from '#lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en/index.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('#lib/api/sharedDecks.ts', () => ({
@@ -108,7 +108,9 @@ describe('SharedDecks', () => {
 		const row = await screen.findByRole('link', { name: /4\.5 ★ \(2\)/ });
 		expect(row.textContent).toContain('Imported by 3 people');
 		await fireEvent.click(screen.getByRole('tab', { name: 'Best rated' }));
-		await waitFor(() => expect(listSharedDecks).toHaveBeenLastCalledWith({ q: '', language: 'zh', sort: 'rating' }));
+		await waitFor(() =>
+			expect(listSharedDecks).toHaveBeenLastCalledWith({ q: '', language: 'zh', sort: 'rating' })
+		);
 	});
 
 	it('formats the rating average in the format locale (#376)', async () => {
@@ -166,7 +168,10 @@ describe('SharedDecks', () => {
 
 describe('SharedDeckPreview', () => {
 	it('shows the licence, the matched count and which words are not here', () => {
-		render(SharedDeckPreview, { props: { preview: preview(), source: { kind: 'server', id: 7 } }, context: ctx.context });
+		render(SharedDeckPreview, {
+			props: { preview: preview(), source: { kind: 'server', id: 7 } },
+			context: ctx.context
+		});
 		expect(screen.getByText('Licence').closest('.row')?.textContent).toContain('CC BY 4.0');
 		expect(screen.getByText('Words on this server').closest('.row')?.textContent).toContain('1 of 2');
 		expect(screen.getByText('Not found here').closest('.row')?.textContent).toContain('1 · skipped');
@@ -175,14 +180,25 @@ describe('SharedDeckPreview', () => {
 	});
 
 	it('another language: no Import, a hint to switch', () => {
-		render(SharedDeckPreview, { props: { preview: preview({ language: 'ja' }), source: { kind: 'server', id: 7 } }, context: ctx.context });
+		render(SharedDeckPreview, {
+			props: { preview: preview({ language: 'ja' }), source: { kind: 'server', id: 7 } },
+			context: ctx.context
+		});
 		expect(screen.queryByRole('button', { name: 'Import' })).toBeNull();
 		expect(screen.getByText(/Switch to a workspace in/)).toBeTruthy();
 	});
 
 	it('Import pushes the planned writes and reports what happened', async () => {
 		const plan: ImportPlan = {
-			merge: { added: [11], already: [], keptOut: [], flagged: [], unflagged: [], skipped: [{ written: '猫咪咪', reading: '' }], shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] } } as never,
+			merge: {
+				added: [11],
+				already: [],
+				keptOut: [],
+				flagged: [],
+				unflagged: [],
+				skipped: [{ written: '猫咪咪', reading: '' }],
+				shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] }
+			} as never,
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: false,
 			fromVersion: null,
@@ -200,7 +216,15 @@ describe('SharedDeckPreview', () => {
 
 	it('an update asks first: Update or Keep my copy', async () => {
 		const plan: ImportPlan = {
-			merge: { added: [], already: [11], keptOut: [], flagged: [12], unflagged: [], skipped: [], shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] } } as never,
+			merge: {
+				added: [],
+				already: [11],
+				keptOut: [],
+				flagged: [12],
+				unflagged: [],
+				skipped: [],
+				shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] }
+			} as never,
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: true,
 			fromVersion: 1,
@@ -218,7 +242,15 @@ describe('SharedDeckPreview', () => {
 
 	it('a workspace switch while the update prompt is open closes it and writes nothing (review web-1)', async () => {
 		const plan: ImportPlan = {
-			merge: { added: [], already: [11], keptOut: [], flagged: [12], unflagged: [], skipped: [], shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] } } as never,
+			merge: {
+				added: [],
+				already: [11],
+				keptOut: [],
+				flagged: [12],
+				unflagged: [],
+				skipped: [],
+				shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] }
+			} as never,
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: true,
 			fromVersion: 1,
@@ -240,7 +272,15 @@ describe('SharedDeckPreview', () => {
 
 	it('Update plans again from the rows of the workspace it was planned for (review web-1)', async () => {
 		const plan: ImportPlan = {
-			merge: { added: [], already: [11], keptOut: [], flagged: [12], unflagged: [], skipped: [], shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] } } as never,
+			merge: {
+				added: [],
+				already: [11],
+				keptOut: [],
+				flagged: [12],
+				unflagged: [],
+				skipped: [],
+				shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] }
+			} as never,
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: true,
 			fromVersion: 1,

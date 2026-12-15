@@ -1,11 +1,25 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('./layout', async (importOriginal) => ({ ...(await importOriginal<typeof import('./layout')>()), loadLayout: vi.fn() }));
-vi.mock('./options', async (importOriginal) => ({ ...(await importOriginal<typeof import('./options')>()), loadWidgetOptions: vi.fn() }));
+vi.mock('./layout', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./layout')>()),
+	loadLayout: vi.fn()
+}));
+vi.mock('./options', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./options')>()),
+	loadWidgetOptions: vi.fn()
+}));
 
 import { loadLayout } from './layout';
 import { loadWidgetOptions, parseWidgetOptions } from './options';
-import { forgetHomeCopies, heldLayout, heldOptions, refreshLayout, refreshOptions, rememberHeatmapLayout, rememberLayout } from './homeData';
+import {
+	forgetHomeCopies,
+	heldLayout,
+	heldOptions,
+	refreshLayout,
+	refreshOptions,
+	rememberHeatmapLayout,
+	rememberLayout
+} from './homeData';
 import { memoryStorage, newSession, testContext, type TestContext } from '#lib/testing/context.ts';
 
 let ctx: TestContext;
@@ -15,7 +29,9 @@ beforeEach(() => {
 	localStorage = memoryStorage();
 	ctx = testContext({ deps: { local: () => localStorage } });
 	vi.mocked(loadLayout).mockResolvedValue(['daily-goal']);
-	vi.mocked(loadWidgetOptions).mockResolvedValue(parseWidgetOptions({ version: 1, 'activity-heatmap': { layout: 'week' } }));
+	vi.mocked(loadWidgetOptions).mockResolvedValue(
+		parseWidgetOptions({ version: 1, 'activity-heatmap': { layout: 'week' } })
+	);
 });
 afterEach(() => {
 	vi.clearAllMocks();
@@ -59,7 +75,11 @@ describe('Home setup held for the session (#290)', () => {
 		await refreshLayout(ctx.session);
 		newSession(ctx, 'signOut');
 		expect(heldLayout(ctx.session)).toBeNull();
-		expect([...Array(localStorage.length)].map((_, i) => localStorage.key(i)).filter((k) => k?.startsWith('qinqin.home.'))).toEqual([]);
+		expect(
+			[...Array(localStorage.length)]
+				.map((_, i) => localStorage.key(i))
+				.filter((k) => k?.startsWith('qinqin.home.'))
+		).toEqual([]);
 	});
 
 	it('an answer that lands after the session ended is not held', async () => {
