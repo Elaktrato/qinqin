@@ -7,8 +7,7 @@
 	"server/internal/api/oidc.go": 891,
 	"server/internal/backup/archive.go": 847,
 	"server/internal/backup/export.go": 819,
-	"server/internal/dict/lexicon_import.go": 862,
 	"server/internal/groups/groups.go": 978,
-	"server/internal/lexicon/lexicon.go": 954,
+	"server/internal/lexicon/lexicon.go": 869,
 	"server/internal/library/sources/aozora/aozora.go": 895
 }

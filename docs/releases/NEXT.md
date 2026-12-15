@@ -260,10 +260,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every call between the web app and the phone (and its answer) to the system log, which also meant copying large
   answers such as read-aloud audio and backup files once more just to log them. Before the page appears, the app's
   view now shows qinqin's Day or Night colour instead of white.
+- **Faster database reads (#585).** The server now keeps the database statements it runs most often ready on each
+  connection instead of preparing them again for every request. Small reads, which most requests are, take about a
+  quarter of the time they did.
 - **A faster friends page (#589).** The "new cards today" number a friend shares no longer reads their whole review
   history (about 160 ms at 100,000 reviews, now under 1 ms), and the friends list asks the database about a third
   less per friend. The update adds one database index, built once at the first start (it can take a few seconds on
   a large server).
+- **Faster English search in the dictionary (#588).** Searching by meaning (an English word in a Japanese or
+  Chinese dictionary) now looks the word up in a full-text index instead of reading every entry of the language: on
+  the full JMdict a search such as "water" takes about 10 ms instead of 150 ms, and one with no match under 1 ms.
+  The results and their order are the same. The update builds the index once at the first start (a second or two
+  for the full JMdict) and it takes about 13 MB of disk for it.
 - **A failing background job no longer stops the server (#596).** The janitors and the other jobs that run on a
   timer (session and photo clean-up, reminders, held pushes, announcement mails, the inactive account policy, the
   off-site backup schedule, the rule-table watch, the upload sweeper) now share one loop. If one pass of a job

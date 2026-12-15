@@ -90,7 +90,7 @@ func OpenForSeed(path string) (*sql.DB, error) {
 // way an older release left it before the next migration runs; serving code
 // always uses Open.
 func OpenThrough(path, last string) (*sql.DB, error) {
-	sqlDB, err := sql.Open("sqlite", path+"?"+Params("FULL"))
+	sqlDB, err := openCached(path + "?" + Params("FULL"))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
@@ -128,7 +128,9 @@ func OpenReadOnly(path string) (*sql.DB, error) {
 }
 
 func open(path, synchronous string) (*sql.DB, error) {
-	sqlDB, err := sql.Open("sqlite", path+"?"+Params(synchronous))
+	// Through the statement cache (#585): each connection keeps the
+	// statements it ran recently.
+	sqlDB, err := openCached(path + "?" + Params(synchronous))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
