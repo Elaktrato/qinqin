@@ -159,10 +159,16 @@ func TestOIDCSignUpWaitsAndApprovalLinks(t *testing.T) {
 	class := mkGroup(t, ps.DB, "Class")
 	claim := "groups"
 	rules := []auth.OIDCGroupRuleInput{{Value: "students", GroupID: &class}, {Value: "ops", Admin: true}}
-	if _, err := ps.Update(ctx, prov.ID, auth.OIDCProviderUpdate{GroupsClaim: &claim, GroupRules: &rules}); err != nil {
+	on := true
+	if _, err := ps.Update(ctx, prov.ID, auth.OIDCProviderUpdate{GroupsClaim: &claim, GroupRules: &rules, AllowSignup: &on}); err != nil {
 		t.Fatal(err)
 	}
 	set := auth.Settings{EmailPolicy: "optional"}
+	// A provider closed to sign-ups since the sign-in began queues nothing.
+	closed := mkProvider(t, ps, "closed")
+	if err := auth.SubmitOIDCRegistration(ctx, ps.DB, set, auth.OIDCSignUp{ProviderID: closed.ID, Subject: "x"}, ""); !errors.Is(err, auth.ErrOIDCNotLinked) {
+		t.Errorf("provider without sign-ups: %v, want ErrOIDCNotLinked", err)
+	}
 	su := auth.OIDCSignUp{ProviderID: prov.ID, Subject: "s1", Username: "Neo", Email: "neo@example.org", Groups: []string{"students", "ops"}}
 	if err := auth.SubmitOIDCRegistration(ctx, ps.DB, set, su, "de"); err != nil {
 		t.Fatal(err)
@@ -226,6 +232,9 @@ func TestOIDCSignUpWaitsAndApprovalLinks(t *testing.T) {
 		t.Fatal(err)
 	}
 	other2 := mkProvider(t, ps, "gone")
+	if _, err := ps.Update(ctx, other2.ID, auth.OIDCProviderUpdate{AllowSignup: &on}); err != nil {
+		t.Fatal(err)
+	}
 	if err := auth.SubmitOIDCRegistration(ctx, ps.DB, set, auth.OIDCSignUp{ProviderID: other2.ID, Subject: "s4"}, ""); err != nil {
 		t.Fatal(err)
 	}

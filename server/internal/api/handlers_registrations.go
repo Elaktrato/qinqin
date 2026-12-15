@@ -168,6 +168,8 @@ func (s *adminAPI) handleApproveRegistration(w http.ResponseWriter, r *http.Requ
 		writeNoGroup(w)
 	case errors.Is(err, auth.ErrUsernameTaken):
 		writeError(w, http.StatusConflict, "username_taken", "That username is taken.")
+	case errors.Is(err, auth.ErrOIDCProviderNotFound):
+		writeError(w, http.StatusNotFound, "not_found", "No such sign-in provider.")
 	case errors.Is(err, auth.ErrOIDCSubjectTaken):
 		writeError(w, http.StatusConflict, "oidc_subject_taken", "This provider account is already linked to another qinqin account.")
 	case err != nil:

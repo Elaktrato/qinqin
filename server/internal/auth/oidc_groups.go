@@ -121,9 +121,15 @@ func cleanOIDCGroupRules(ctx context.Context, q dbx.Querier, in []OIDCGroupRuleI
 }
 
 // replaceOIDCGroupRules stores rules (already clean) as the provider's.
+// The delete takes the write lock first, so the groups are checked again
+// inside the transaction: a group deleted since the first check is
+// ErrGroupNotFound, never a rule left behind.
 func replaceOIDCGroupRules(ctx context.Context, tx *sql.Tx, providerID int64, rules []OIDCGroupRuleInput) error {
 	if _, err := tx.ExecContext(ctx, `DELETE FROM oidc_group_rules WHERE provider_id = ?`, providerID); err != nil {
 		return fmt.Errorf("clear oidc group rules: %w", err)
+	}
+	if _, err := cleanOIDCGroupRules(ctx, tx, rules); err != nil {
+		return err
 	}
 	for _, r := range rules {
 		if _, err := tx.ExecContext(ctx, `INSERT INTO oidc_group_rules (provider_id, value, group_id, admin) VALUES (?, ?, ?, ?)`,

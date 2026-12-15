@@ -97,6 +97,8 @@ func writeOIDCSignUpError(w http.ResponseWriter, r *http.Request, err error) boo
 	switch {
 	case err == nil:
 		return true
+	case errors.Is(err, auth.ErrOIDCNotLinked):
+		writeError(w, http.StatusForbidden, "oidc_not_linked", "No qinqin account is linked to this provider account. Sign in another way and link it under Settings, Account.")
 	case errors.Is(err, auth.ErrOIDCEmailRequired):
 		writeError(w, http.StatusUnprocessableEntity, "email_required", "An email address is required, and the provider did not send a usable one.")
 	case errors.Is(err, auth.ErrInviteInvalid):

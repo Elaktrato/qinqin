@@ -105,6 +105,16 @@ func submitRegistration(ctx context.Context, sqlDB *sql.DB, nu NewUser, language
 			o.providerID, o.subject, at.Format(time.RFC3339)); err != nil {
 			return fmt.Errorf("drop an expired request: %w", err)
 		}
+		// Checked under the write lock: a provider deleted, disabled or
+		// closed to sign-ups since the sign-in began queues nothing.
+		var one int
+		switch err := tx.QueryRowContext(ctx, `SELECT 1 FROM oidc_providers WHERE id = ? AND enabled = 1 AND allow_signup = 1`,
+			o.providerID).Scan(&one); {
+		case errors.Is(err, sql.ErrNoRows):
+			return ErrOIDCNotLinked
+		case err != nil:
+			return fmt.Errorf("check provider: %w", err)
+		}
 		groups, err := json.Marshal(append([]int64{}, o.grant.Groups...))
 		if err != nil {
 			return err
@@ -270,7 +280,7 @@ func takeRequest(ctx context.Context, tx *sql.Tx, id int64) (waitingRequest, err
 // claim may map to is never given here. mailOK: mail is configured.
 // ErrRequestNotFound, ErrGroupNotFound, ErrUsernameTaken (an account took the
 // name meanwhile), ErrOIDCSubjectTaken (an account linked the provider
-// account meanwhile).
+// account meanwhile), ErrOIDCProviderNotFound (its provider is gone).
 func ApproveRegistration(ctx context.Context, sqlDB *sql.DB, actorID, id int64, groupIDs []int64, mailOK bool) (model.User, Decision, error) {
 	groups := slices.Clone(groupIDs)
 	slices.Sort(groups)
@@ -331,6 +341,10 @@ func ApproveRegistration(ctx context.Context, sqlDB *sql.DB, actorID, id int64, 
 // linkApprovedOIDC links the account just made from a provider sign-up to
 // its provider account (audited oidc_user_created, like a sign-up).
 func linkApprovedOIDC(ctx context.Context, tx *sql.Tx, userID int64, w waitingRequest) error {
+	slug, err := providerSlug(ctx, tx, w.oidcProvider.Int64)
+	if err != nil {
+		return err
+	}
 	var other int64
 	switch err := tx.QueryRowContext(ctx, `SELECT user_id FROM oidc_links WHERE provider_id = ? AND subject = ?`,
 		w.oidcProvider.Int64, w.oidcSubject).Scan(&other); {
@@ -340,10 +354,6 @@ func linkApprovedOIDC(ctx context.Context, tx *sql.Tx, userID int64, w waitingRe
 		return fmt.Errorf("check subject: %w", err)
 	}
 	if _, err := addOIDCLink(ctx, tx, userID, w.oidcProvider.Int64, w.oidcSubject, w.oidcEmail); err != nil {
-		return err
-	}
-	slug, err := providerSlug(ctx, tx, w.oidcProvider.Int64)
-	if err != nil {
 		return err
 	}
 	return Audit(ctx, tx, AuditEvent{Action: "oidc_user_created", ActorID: userID, TargetID: &userID, Detail: map[string]any{"provider": slug}})
