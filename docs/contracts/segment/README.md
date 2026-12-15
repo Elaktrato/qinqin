@@ -136,6 +136,14 @@ prefix is read once. On 5,000 runes of Tatoeba sentences with the whole shipped 
 greedy took 3.0–3.5 s and the lattice takes 1.6–1.9 s (the #348 plan's execution record). The work budget and every
 lookup bound are unchanged.
 
+Before the first lookup, the request fills that memo for the whole text (`lookup.Service.Prefetch`): it builds the
+probes of every position in text order on a copy of the work budget, and reads their entries by form and by reading,
+which are retired, their frequencies and the dictionary names in batched statements (500 keys per IN list). The
+lookups then read the memo, and their results are unchanged (`TestPrefetchSegmentsAlike` compares both paths byte for
+byte). On 1,000 runes of Tatoeba sentences with readings, on the whole shipped dictionaries: Japanese 3,562
+statements and 0.50–0.64 s before, 52 statements and 0.32–0.42 s after; Chinese 3,024 statements and 0.24–0.27 s
+before, 32 statements and 0.07–0.08 s after (`BenchmarkSegment`).
+
 ## Android notes
 
 Read `function` and `reading` from `/api/segment` and apply the three client rules above. A client that segments

@@ -9,7 +9,8 @@ import (
 // Cache memoises the store reads of one request that runs many lookups (a
 // segmentation looks up every position of a text, and the same kana
 // prefixes recur in every sentence): entries by written form and by
-// reading, frequencies per entry, retired entries and dictionary names.
+// reading, frequencies per entry, retired entries and dictionary names,
+// and the probes of the windows Prefetch filled it for.
 // It changes no result, only how often the database is asked. One cache
 // serves one language and one request; nil in Lang means no memo. Not safe
 // for concurrent use.
@@ -20,6 +21,29 @@ type Cache struct {
 	packsKnown      bool
 	retired         map[int64]bool
 	names           map[int64]string
+	// probes holds the probes Prefetch built, by window and effective
+	// limit; LookupIn reads them, Prefetch alone writes them.
+	probes map[probeKey]probed
+}
+
+// probeKey is a window and the limit buildProbes effectively had for it
+// (probeLimit): the probes are a function of the two, for one rule table.
+type probeKey struct {
+	window string
+	limit  int
+}
+
+// probed is a window's probes and the work building them spent.
+type probed struct {
+	probes []probe
+	work   int
+}
+
+// probeLimit is the part of limit buildProbes uses: it reads limit only
+// through min(MaxWindowWork, limit) and min(MaxCompoundWork, limit), never
+// below zero.
+func probeLimit(limit int) int {
+	return min(max(0, limit), max(MaxWindowWork, MaxCompoundWork))
 }
 
 // NewCache returns an empty request cache.
@@ -27,6 +51,7 @@ func NewCache() *Cache {
 	return &Cache{
 		forms: map[string][]lexicon.Entry{}, readings: map[string][]lexicon.Entry{},
 		freqs: map[int64][]Frequency{}, retired: map[int64]bool{}, names: map[int64]string{},
+		probes: map[probeKey]probed{},
 	}
 }
 
