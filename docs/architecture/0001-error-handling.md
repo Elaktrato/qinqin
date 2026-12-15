@@ -28,7 +28,9 @@ with `decodeBody` / `readBody` / `badBody` (413 `too_large`, 400 `bad_request`).
 return typed errors, and the handler maps each to its catalogue code and status (for the workspaces package one
 mapper, `writeWorkspaceError` in `server/internal/api/handlers_workspaces.go`). Unmatched API paths
 (`codedUnmatched`: 404 `not_found`, 405 `method_not_allowed`), `http.ServeContent` answers (`serveContent`:
-416, 412) and panics before any byte (`recoverPanics`: 500 `internal`) are coded the same way.
+416, 412) and panics before any byte (`recoverPanics`: 500 `internal`) are coded the same way. An unexpected failure answers through `writeInternal(w, r, err)` (`server/internal/api/handlers_auth.go`):
+500 `internal` with the fixed message, and one log line with the method, the route pattern (never the path) and
+`err`; a request whose client is gone gets `writeClientGone` and no line.
 
 **Web.** `ApiError` (`apps/web/src/lib/api/client.ts`) parses the body once into `code` and `body`. A screen
 shows a failure only through `errorText(err, fallback)` (`apps/web/src/lib/api/apiErrors.ts`): the catalogue
@@ -57,6 +59,8 @@ Allowed:
   `requireAdminPrincipal`, `tokenGate`) and backup (`handleExportDownload`, `handleRestoreUpload`). The pack
   error mapper (`writePackError`) writes literal codes.
 - `writeClientGone` (499 without a body) for a request whose client is gone.
+- A log line of its own before `writeInternal` only when it adds context the route and the error lack (an id, a
+  scope); `writeInternal` already logs the cause.
 - One server sentence shown in the interface: `packErrorDetail`, the pack validator's reason under the
   translated `pack_invalid` text, marked as English detail for the administrator.
 
@@ -74,7 +78,8 @@ Not allowed:
 - `TestEveryErrorAnswerIsCodedJSON` (`server/internal/api/errors_walk_test.go`): walks every route of
   `routes()` as anonymous, user and admin with empty, malformed and unknown inputs, plus unmatched paths and
   wrong methods; every answer of status 400 and above must be JSON with a catalogue code and a message.
-- `server/internal/api/errors_test.go` (the writer and decoder) and `TestAuthErrorCatalogueIsCoherent`
+- `server/internal/api/errors_test.go` (the writer, the decoder and `writeInternal`'s log line),
+  `TestInternalErrorIsLoggedWithRoute` (`server/internal/api/handlers_events_page_test.go`) and `TestAuthErrorCatalogueIsCoherent`
   (`server/internal/api/contract_auth_test.go`).
 - Web: `apps/web/src/lib/api/apiErrors.test.ts` fails on a catalogue code without an `apiError.*` key; the i18n
   lint's `errmsg` rule (`errMessageFindings` in `apps/web/src/lib/i18n/lint.ts`, run by

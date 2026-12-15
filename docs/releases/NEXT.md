@@ -199,6 +199,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
   commands to restore a server backup into the compose volume and to decrypt an off-site backup
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+- **Every "internal error" leaves a line in the server log.** Before, most of these answers logged nothing. Each
+  one now writes `api: internal error on <method> "<route>": <cause>`, with the route pattern and never the
+  address, so an administrator can find what failed
+  ([Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting)).
 
 ## Dependencies
 
