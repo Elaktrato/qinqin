@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/go-webauthn/webauthn/protocol"
+	"github.com/go-webauthn/webauthn/protocol/webauthncose"
 	"github.com/go-webauthn/webauthn/webauthn"
 
 	"qinqin/internal/auth"
@@ -56,7 +57,8 @@ func (s *authAPI) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Requ
 	creation, data, err := rp.wa.BeginRegistration(pu,
 		webauthn.WithExclusions(webauthn.Credentials(pu.creds).CredentialDescriptors()),
 		webauthn.WithResidentKeyRequirement(protocol.ResidentKeyRequirementRequired),
-		webauthn.WithConveyancePreference(protocol.PreferNoAttestation))
+		webauthn.WithConveyancePreference(protocol.PreferNoAttestation),
+		webauthn.WithCredentialParameters(passkeyCredentialParameters()))
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -126,4 +128,19 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 	}
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusCreated, body)
+}
+
+// passkeyCredentialParameters lists ML-DSA-44, -65 and -87 first, so an
+// authenticator that has one makes a post-quantum passkey, then the
+// library's default list unchanged (ES256 first), so every authenticator
+// that registered before still does (#423).
+func passkeyCredentialParameters() []protocol.CredentialParameter {
+	pq := []protocol.CredentialParameter{}
+	for _, p := range webauthn.CredentialParametersPQCRecommendedL3() {
+		switch p.Algorithm {
+		case webauthncose.AlgMLDSA44, webauthncose.AlgMLDSA65, webauthncose.AlgMLDSA87:
+			pq = append(pq, p)
+		}
+	}
+	return append(pq, webauthn.CredentialParametersDefault()...)
 }

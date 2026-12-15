@@ -3,6 +3,7 @@ package api_test
 import (
 	"crypto/ecdsa"
 	"crypto/elliptic"
+	"crypto/mldsa"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/base64"
@@ -11,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/fxamacker/cbor/v2"
+	"github.com/go-webauthn/webauthn/protocol/webauthncose"
 )
 
 // softKey is a software authenticator for the passkey tests (#156): it
@@ -19,6 +21,7 @@ import (
 // signature, counter) runs against real WebAuthn data.
 type softKey struct {
 	priv   *ecdsa.PrivateKey
+	pq     *mldsa.PrivateKey // set: an ML-DSA-44 key (COSE AKP, alg -48) instead of priv
 	credID []byte
 	handle []byte // the user handle the server gave at registration
 	rpID   string
@@ -38,6 +41,18 @@ func newSoftKey(t *testing.T, rpID, origin string) *softKey {
 	id := make([]byte, 32)
 	rand.Read(id)
 	return &softKey{priv: priv, credID: id, rpID: rpID, origin: origin, be: true, bs: true}
+}
+
+// newPostQuantumKey is a software authenticator with an ML-DSA-44 key (#423).
+func newPostQuantumKey(t *testing.T, rpID, origin string) *softKey {
+	t.Helper()
+	k := newSoftKey(t, rpID, origin)
+	pq, err := mldsa.GenerateKey(mldsa.MLDSA44())
+	if err != nil {
+		t.Fatal(err)
+	}
+	k.priv, k.pq = nil, pq
+	return k
 }
 
 var b64 = base64.RawURLEncoding
@@ -68,10 +83,15 @@ func (k *softKey) authData(rpID string, attested bool) []byte {
 		out = append(out, make([]byte, 16)...) // AAGUID: none
 		out = binary.BigEndian.AppendUint16(out, uint16(len(k.credID)))
 		out = append(out, k.credID...)
-		// The uncompressed point: 0x04, then X and Y of 32 bytes each.
-		point, _ := k.priv.PublicKey.Bytes()
-		x, y := point[1:33], point[33:65]
-		cose, _ := cbor.Marshal(map[int]any{1: 2, 3: -7, -1: 1, -2: x, -3: y})
+		var cose []byte
+		if k.pq != nil {
+			cose, _ = cbor.Marshal(map[int]any{1: int(webauthncose.AKP), 3: int(webauthncose.AlgMLDSA44), -1: k.pq.PublicKey().Bytes()})
+		} else {
+			// The uncompressed point: 0x04, then X and Y of 32 bytes each.
+			point, _ := k.priv.PublicKey.Bytes()
+			x, y := point[1:33], point[33:65]
+			cose, _ = cbor.Marshal(map[int]any{1: 2, 3: -7, -1: 1, -2: x, -3: y})
+		}
 		out = append(out, cose...)
 	}
 	return out
@@ -136,8 +156,14 @@ func (k *softKey) sign(challenge string, handle []byte) map[string]any {
 	ad := k.authData(k.rpID, false)
 	cd := clientData("webauthn.get", challenge, k.origin)
 	sum := sha256.Sum256(cd)
-	digest := sha256.Sum256(append(append([]byte{}, ad...), sum[:]...))
-	sig, _ := ecdsa.SignASN1(rand.Reader, k.priv, digest[:])
+	signed := append(append([]byte{}, ad...), sum[:]...)
+	var sig []byte
+	if k.pq != nil {
+		sig, _ = k.pq.Sign(nil, signed, nil) // ML-DSA signs the message itself, no pre-hash
+	} else {
+		digest := sha256.Sum256(signed)
+		sig, _ = ecdsa.SignASN1(rand.Reader, k.priv, digest[:])
+	}
 	id := b64.EncodeToString(k.credID)
 	return map[string]any{"id": id, "rawId": id, "type": "public-key", "clientExtensionResults": map[string]any{},
 		"response": map[string]any{"clientDataJSON": b64.EncodeToString(cd), "authenticatorData": b64.EncodeToString(ad),
