@@ -127,6 +127,7 @@ type ExhaustedError struct {
 	Used     int64     // what the scope spent this month
 	Limit    int64     // the limit it reached
 	ResetsAt time.Time // the start of the next month
+	At       time.Time // when it was checked: Retry-After counts from it
 }
 
 func (e *ExhaustedError) Error() string {
@@ -148,7 +149,7 @@ func Check(person Effective, personSpent Spent, total Effective, totalSpent Spen
 		{ScopeTotal, KeyTokens, totalSpent.Tokens(), total.Tokens},
 	} {
 		if c.limit > 0 && c.used >= c.limit {
-			return &ExhaustedError{Scope: c.scope, Key: c.key, Used: c.used, Limit: c.limit, ResetsAt: resets}
+			return &ExhaustedError{Scope: c.scope, Key: c.key, Used: c.used, Limit: c.limit, ResetsAt: resets, At: now}
 		}
 	}
 	return nil

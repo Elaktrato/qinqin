@@ -27,7 +27,8 @@ the budget check, the status) and `handlers_admin_ai_server.go` (the admin route
   a body without a key changes only the model. `DELETE` removes it (re-authenticates too). Both are audited as
   `settings_changed` with `field: "aiServerKey"`; never the key or its hint.
 - Deleting a custom endpoint removes the server's key when it is for that endpoint.
-- The administrator chooses the model; members cannot change it.
+- The administrator chooses the model; members cannot change it. An AI voice on the server's key speaks with the
+  provider's default speech model (a voice a member picks still applies).
 
 ## Whose key a request uses
 
@@ -57,7 +58,8 @@ is never counted.
   budget, only the hourly limit.
 - **Per person**, per key: the person's override if set; else the most generous value among their active groups'
   budgets that set it (`0` beats any number); else the server default; else no limit (`budget.json` `resolution`,
-  as storage quotas resolve). A group's budget is a budget for each member, not one pot for the group.
+  as storage quotas resolve). A group's budget is a budget for each member, not one pot for the group. Every active group of the person counts,
+  also one that does not itself allow `aiServerKey` (as storage quotas count every group).
 - **The server total** caps everyone's use of the key together.
 - Before a request is sent, the person's calls, then their tokens, then the total's calls and tokens are compared
   with what was spent this month (`check`): one used up refuses it with 429 `budget_exhausted` (`scope` person or

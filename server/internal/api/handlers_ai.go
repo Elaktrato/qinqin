@@ -145,7 +145,7 @@ func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 // monthly budget of the server's key, or the server's total, is used up
 // until resetsAt (Retry-After counts the seconds to it).
 func writeBudgetExhausted(w http.ResponseWriter, ex *aibudget.ExhaustedError) {
-	w.Header().Set("Retry-After", strconv.Itoa(secondsCeil(time.Until(ex.ResetsAt))))
+	w.Header().Set("Retry-After", strconv.Itoa(secondsCeil(ex.ResetsAt.Sub(ex.At))))
 	msg := "You have used your AI budget for this month. It starts again next month."
 	if ex.Scope == aibudget.ScopeTotal {
 		msg = "This server's AI budget for the month is used up. It starts again next month."

@@ -298,10 +298,19 @@ func TestServerKeySpeaks(t *testing.T) {
 	if calls, _ := e.spent(t); calls != 1 {
 		t.Errorf("spent %d calls, want 1", calls)
 	}
+	// A member cannot choose a pricier speech model on the server's key.
+	if r := doJSON(t, "POST", e.url, "/api/ai/speech", e.bob, map[string]any{"text": "早上好", "lang": "zh", "provider": "openai", "model": "tts-1-hd"}); r.StatusCode != 200 {
+		t.Fatalf("speak with a model: %d %s", r.StatusCode, readAll(t, r))
+	}
+	var model string
+	e.db.QueryRow(`SELECT model FROM ai_speech_clips WHERE user_id = ? ORDER BY rowid DESC LIMIT 1`, e.bobID).Scan(&model)
+	if model != "gpt-4o-mini-tts" {
+		t.Errorf("the server key spoke with %q, want the default gpt-4o-mini-tts", model)
+	}
 	if status, b := speak("gemini", "再见"); status != 409 || !strings.Contains(b, "no_key") {
 		t.Errorf("a voice of another provider: %d %s", status, b)
 	}
-	e.want(t, "PUT", "/api/admin/ai/budgets/server", e.token, map[string]any{"limits": map[string]any{"calls": 1}}, 200)
+	e.want(t, "PUT", "/api/admin/ai/budgets/server", e.token, map[string]any{"limits": map[string]any{"calls": 2}}, 200)
 	if status, b := speak("openai", "谢谢"); status != 429 || !strings.Contains(b, "budget_exhausted") {
 		t.Errorf("a voice over the budget: %d %s", status, b)
 	}

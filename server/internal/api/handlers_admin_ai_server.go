@@ -26,12 +26,28 @@ type serverAIView struct {
 	Key          *ai.ServerKeyInfo `json:"key"`
 	ProviderName string            `json:"providerName"`
 	// Usable: the key can be sent now. Reason when not: "no_secret",
-	// "no_key", "key_undecryptable", "unknown_provider" or
+	// "invalid_secret", "no_provider" (AI is off on the server), "no_key", "key_undecryptable", "unknown_provider" or
 	// "provider_disabled".
 	Usable bool           `json:"usable"`
 	Reason string         `json:"reason"`
 	Month  string         `json:"month"`
 	Spent  aibudget.Spent `json:"spent"`
+}
+
+// aiOffReason is why AI is off on the whole server ("no_secret",
+// "invalid_secret", "no_provider"), as aiUsable decides it; "" when it is on.
+func (s *adminAPI) aiOffReason() string {
+	switch {
+	case s.ai == nil || s.ai.ServerKey == nil || s.ai.Keys == nil:
+		return "no_secret"
+	case s.ai.Secret == ai.SecretInvalid:
+		return "invalid_secret"
+	case s.ai.Secret != ai.SecretOK:
+		return "no_secret"
+	case !s.ai.HasProviders():
+		return "no_provider"
+	}
+	return ""
 }
 
 func (s *adminAPI) serverAIView(ctx context.Context) (serverAIView, error) {
@@ -40,8 +56,8 @@ func (s *adminAPI) serverAIView(ctx context.Context) (serverAIView, error) {
 	if v.Spent, err = aibudget.SpentTotal(ctx, s.db, v.Month); err != nil {
 		return v, err
 	}
-	if s.aiUsable() != nil || s.ai.ServerKey == nil {
-		v.Reason = "no_secret"
+	if reason := s.aiOffReason(); reason != "" {
+		v.Reason = reason
 		return v, nil
 	}
 	v.Key, err = s.ai.ServerKey.Info(ctx)

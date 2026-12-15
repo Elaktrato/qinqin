@@ -22,6 +22,8 @@
 
 	const REASONS: Record<string, MessageKey> = {
 		no_secret: 'admin.aiServer.reason.noSecret',
+		invalid_secret: 'admin.aiServer.reason.invalidSecret',
+		no_provider: 'admin.aiServer.reason.noProvider',
 		key_undecryptable: 'admin.aiServer.reason.keyUndecryptable',
 		unknown_provider: 'admin.aiServer.reason.unknownProvider',
 		provider_disabled: 'admin.aiServer.reason.providerDisabled'
@@ -42,6 +44,8 @@
 	const canSave = $derived(
 		!confirm.busy && chosen !== undefined && (key.trim() !== '' || sameProvider || !chosen.keyRequired)
 	);
+	// AI is off on the whole server: nothing can be stored.
+	const off = $derived(view !== null && ['no_secret', 'invalid_secret', 'no_provider'].includes(view.reason));
 	const reason = $derived(view && Object.hasOwn(REASONS, view.reason) ? t(REASONS[view.reason]) : '');
 
 	async function load(): Promise<void> {
@@ -137,7 +141,7 @@
 			<p class="hint" data-testid="ai-server-none">{t('admin.aiServer.none')}</p>
 		{/if}
 		{#if reason}<p class="warn" role="status">{reason}</p>{/if}
-		{#if view.reason !== 'no_secret'}
+		{#if !off}
 			<form
 				class="form"
 				onsubmit={(e) => {

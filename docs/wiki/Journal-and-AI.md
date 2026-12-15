@@ -96,7 +96,7 @@ A custom endpoint shows "Added by your admin · <host>" wherever you type a key 
 
 ### AI from your server
 
-Your administrator may provide AI for your group (#342). Then Settings → AI says **"AI from your server"** with the provider and model, and you need no key: every AI button works with the server's key. Below it is your **budget for this month** (calls and tokens, if your administrator set limits) and when it starts again. Your text goes to that provider through your server's account, and the provider's terms apply.
+Your administrator may provide AI for your group (#342). Then Settings → AI says **"AI from your server"** with the provider and model, and you need no key: every AI button works with the server's key. Below it is what you used this month (calls and tokens, against the limits your administrator set) and when your budget starts again. Your text goes to that provider through your server's account, and the provider's terms apply.
 
 When your budget is used up, AI buttons say so until the first of the next month. If you are allowed your own key, you can add one at any time: your own key is used from then on and never counts toward the budget. Remove it to go back to the server's AI.
 

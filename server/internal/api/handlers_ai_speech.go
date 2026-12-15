@@ -103,6 +103,22 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 		writeAIError(w, r, err)
 		return
 	}
+	// #342: on the server's key the provider's default speech model speaks,
+	// as the administrator's model choice does for text: a member cannot
+	// pick a pricier model on the administrator's account.
+	if source == ai.SourceServer && model != spec.Speech.DefaultModel {
+		model = spec.Speech.DefaultModel
+		key = aispeech.Key(text, lang, spec.ID, model, voice, aispeech.GenerationSpeed)
+		cached, cachedType, hit, err := s.speech.Get(r.Context(), u.ID, key)
+		if err != nil {
+			writeInternal(w, r, err)
+			return
+		}
+		if hit {
+			writeSpeech(w, cachedType, cached, "hit")
+			return
+		}
+	}
 	var speaker ai.Speaker
 	var creds ai.Credentials
 	if source == ai.SourceServer {
