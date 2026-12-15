@@ -58,6 +58,13 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 // from no longer owns is taken as done and not walked. It returns how many
 // entries it changed, how many it skipped as hard links, and the first error.
 func handOver(dir string, from, uid, gid int, mounts map[string]bool) (changed, linked int, err error) {
+	changed, linked, _, err = handOverReport(dir, from, uid, gid, mounts)
+	return changed, linked, err
+}
+
+// handOverReport is handOver that also returns the mount points (or entries
+// on another device) it left although from owns them, for the log.
+func handOverReport(dir string, from, uid, gid int, mounts map[string]bool) (changed, linked int, mountsLeft []string, err error) {
 	if abs, err := filepath.Abs(dir); err == nil {
 		dir = abs
 	}
@@ -66,12 +73,12 @@ func handOver(dir string, from, uid, gid int, mounts map[string]bool) (changed, 
 	}
 	root, ok, err := openOwned(dir, from)
 	if err != nil || !ok {
-		return 0, 0, err
+		return 0, 0, nil, err
 	}
 	defer root.Close()
 	top, err := root.Lstat(".")
 	if err != nil {
-		return 0, 0, err
+		return 0, 0, nil, err
 	}
 	w := walker{from: from, uid: uid, gid: gid, mounts: mounts, dev: device(top), multi: map[uint64]*linkSet{}}
 	w.dir(root, dir, ".")
@@ -95,10 +102,10 @@ func handOver(dir string, from, uid, gid int, mounts map[string]bool) (changed, 
 		}
 	}
 	if w.err != nil {
-		return w.changed, w.linked, w.err
+		return w.changed, w.linked, w.mountsLeft, w.err
 	}
 	n, err := handOne(root, ".", from, uid, gid)
-	return w.changed + n, w.linked, err
+	return w.changed + n, w.linked, w.mountsLeft, err
 }
 
 type walker struct {
@@ -108,6 +115,7 @@ type walker struct {
 	changed, linked int
 	err             error
 	multi           map[uint64]*linkSet // by inode: root-owned files with more than one link
+	mountsLeft      []string
 }
 
 // linkSet is the names inside dir of one file with several hard links.
@@ -141,6 +149,9 @@ func (w *walker) dir(r *os.Root, p, rel string) {
 			continue
 		}
 		if w.mounts[full] || device(st) != w.dev {
+			if owner(st) == w.from {
+				w.mountsLeft = append(w.mountsLeft, full)
+			}
 			continue
 		}
 		if st.IsDir() {
@@ -299,6 +310,29 @@ func owner(st fs.FileInfo) int {
 	return -1
 }
 
+// readableBy reports whether the file at path (links followed, as the server
+// opens it) grants uid:gid read access by its mode bits; a missing file counts
+// as readable (the server reports it itself).
+func readableBy(path string, uid, gid int) bool {
+	st, err := os.Stat(path)
+	if err != nil {
+		return true
+	}
+	sys, ok := st.Sys().(*syscall.Stat_t)
+	if !ok {
+		return true
+	}
+	perm := st.Mode().Perm()
+	switch {
+	case int(sys.Uid) == uid:
+		return perm&0o400 != 0
+	case int(sys.Gid) == gid:
+		return perm&0o040 != 0
+	default:
+		return perm&0o004 != 0
+	}
+}
+
 // ownerOf is the owner of path (not following a last link); ok is false when
 // it cannot be read (it does not exist yet).
 func ownerOf(path string) (int, bool) {
@@ -397,8 +431,7 @@ func dropRoot(getenv func(string) string) error {
 	if data == "" {
 		data = "./data"
 	}
-	backupLocal, agentDir := config.HostDirs(getenv)
-	backupLocal, agentDir = strings.TrimSpace(backupLocal), strings.TrimSpace(agentDir)
+	backupLocal, agentDir := config.HostDirs(getenv, data)
 	for _, dir := range []string{data, backupLocal, agentDir} {
 		if dir == "" {
 			continue
@@ -411,7 +444,16 @@ func dropRoot(getenv func(string) string) error {
 			return nil
 		}
 	}
-	n, linked, err := handOver(data, 0, uid, gid, mountPoints())
+	for _, name := range []string{"QINQIN_COMMON_PASSWORDS_FILE", "QINQIN_METRICS_TOKEN_FILE", "QINQIN_UPDATE_PROVIDER_TOKEN_FILE", "QINQIN_UPDATE_URL_FILE"} {
+		if p := strings.TrimSpace(getenv(name)); p != "" && !readableBy(p, uid, gid) {
+			log.Printf("QINQIN_RUN_AS: %s (%s) is not readable by uid %d, so the server stays on uid 0; make it readable by that user on the host (e.g. chown %d)", name, p, uid, uid)
+			return nil
+		}
+	}
+	n, linked, mountsLeft, err := handOverReport(data, 0, uid, gid, mountPoints())
+	for _, m := range mountsLeft {
+		log.Printf("left %s to root: it is a mount point; if the server writes there, run chown -R %d:%d on its host directory", m, uid, gid)
+	}
 	if n > 0 {
 		log.Printf("gave %d entries in %s to uid %d (#574: the server no longer runs as root)", n, data, uid)
 	}
@@ -457,15 +499,6 @@ func dropRoot(getenv func(string) string) error {
 	// halfway through.
 	if getenv("HOME") == "/root" {
 		_ = os.Setenv("HOME", "/")
-	}
-	for _, name := range []string{"QINQIN_COMMON_PASSWORDS_FILE", "QINQIN_METRICS_TOKEN_FILE", "QINQIN_UPDATE_PROVIDER_TOKEN_FILE", "QINQIN_UPDATE_URL_FILE"} {
-		if p := getenv(name); p != "" {
-			if f, err := os.Open(p); err != nil {
-				log.Printf("%s: uid %d cannot read %s (%v): make it readable by that user, e.g. chown %d on the host", name, uid, p, err, uid)
-			} else {
-				f.Close()
-			}
-		}
 	}
 	return nil
 }

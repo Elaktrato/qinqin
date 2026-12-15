@@ -207,7 +207,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory only the directory itself and the `qinqin-backup-*`
   archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
   <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
-  readable by uid 10001; the log says which one is not. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
+  readable by uid 10001; while one is not, the server stays on uid 0 and the log names it. A mount point below
+  `/data` is not changed; the log names each one root owns. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
   empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them the server stays on uid 0
   and says so). A `user:` override works if the data volume belongs to that user. A data, backup or agent directory that another
   non-root user owns (a bind mount owned by your own account) is not taken over, and neither is a hand-over that

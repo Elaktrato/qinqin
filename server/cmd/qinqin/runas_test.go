@@ -268,7 +268,7 @@ func TestDropRootAsRoot(t *testing.T) {
 	must(t, os.WriteFile(filepath.Join(agent, "status.json"), nil, 0o644))
 	cmd := exec.Command(os.Args[0], "-test.run=^TestDropRootAsRoot$")
 	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=1", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data,
-		"QINQIN_BACKUP_LOCAL_DIR="+backups, "QINQIN_UPDATE_AGENT_DIR="+agent)
+		"QINQIN_BACKUP_LOCAL_DIR="+backups, "QINQIN_UPDATE_PROVIDER=agent", "QINQIN_UPDATE_AGENT_DIR="+agent)
 	out, err := cmd.Output()
 	if err != nil {
 		t.Fatalf("%v: %s", err, out)
@@ -283,5 +283,61 @@ func TestDropRootAsRoot(t *testing.T) {
 		if owner(st) != uid {
 			t.Errorf("%s belongs to %d, want %d", name, owner(st), uid)
 		}
+	}
+}
+
+func TestReadableBy(t *testing.T) {
+	dir := t.TempDir()
+	f := filepath.Join(dir, "secret")
+	must(t, os.WriteFile(f, []byte("x"), 0o600))
+	uid, gid := me()
+	if !readableBy(f, uid, gid) {
+		t.Fatal("the owner cannot read 0600")
+	}
+	if readableBy(f, uid+1, gid+1) {
+		t.Fatal("another user can read 0600")
+	}
+	must(t, os.Chmod(f, 0o640))
+	if !readableBy(f, uid+1, gid) || readableBy(f, uid+1, gid+1) {
+		t.Fatal("group bits misread")
+	}
+	must(t, os.Chmod(f, 0o644))
+	if !readableBy(f, uid+1, gid+1) {
+		t.Fatal("other bits misread")
+	}
+	if !readableBy(filepath.Join(dir, "none"), uid, gid) {
+		t.Fatal("a missing file is the server's to report")
+	}
+}
+
+// TestDropRootStaysRootForAnUnreadableSecret: a root-only secret file worked
+// before #574; the server keeps uid 0 rather than lose it.
+func TestDropRootStaysRootForAnUnreadableSecret(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "3" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	base := t.TempDir()
+	data := filepath.Join(base, "data")
+	must(t, os.MkdirAll(data, 0o700))
+	secret := filepath.Join(base, "token")
+	must(t, os.WriteFile(secret, []byte("x"), 0o400))
+	cmd := exec.Command(os.Args[0], "-test.run=^TestDropRootStaysRootForAnUnreadableSecret$")
+	cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=3", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+data, "QINQIN_METRICS_TOKEN_FILE="+secret)
+	out, err := cmd.Output()
+	if err != nil || string(out) != "uid=0" {
+		t.Fatalf("%v: %s", err, out)
+	}
+	st, err := os.Lstat(data)
+	must(t, err)
+	if owner(st) != 0 {
+		t.Fatal("the data directory was handed over although the server stays root")
 	}
 }

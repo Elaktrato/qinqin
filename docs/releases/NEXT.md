@@ -309,7 +309,8 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     **Upgrading:** nothing to do for the data volume: at the first start the container gives `/data` to that user
     (and the directories `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory, with the `qinqin-backup-*`
     archives in the first), then drops to it; the log says how many entries it changed. Files you mount for the
-    server, such as a `QINQIN_*_FILE` secret, must be readable by uid 10001 (the log names one that is not).
+    server, such as a `QINQIN_*_FILE` secret, must be readable by uid 10001 (until it is, the server stays on uid 0
+    and the log names it). A directory mounted below `/data` is not changed; the log names it with the `chown` to run.
     `docker compose exec qinqin qinqin …` commands run as that user too. A `cap_drop` must keep `CHOWN`, `SETUID`
     and `SETGID`. Under rootless Docker or Podman set `QINQIN_RUN_AS=` (empty), which keeps the old behaviour. A
     bind-mounted data, backup or agent directory that another user owns is left alone and the server stays on uid 0;
