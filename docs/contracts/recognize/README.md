@@ -30,8 +30,8 @@ the AI said there is no readable text or the text is empty; `truncated` when the
 - **The photo is not kept.** It is received in memory (`uploads/intake.json` rule `recognize`: 10 MiB, JPEG, PNG or
   WebP by content), decoded in one of the server's decode slots like a journal photo (at most 25 megapixels and 100 MiB decoded; EXIF
   rotation applied, all metadata dropped, re-encoded as a JPEG of at most 2576 px), read, and dropped with the
-  request. Nothing is written to the data directory and no journal photo row is made; the offline engine reads a
-  temporary copy in the system's temporary folder that is removed when Tesseract is done.
+  request. Nothing is written to the data directory and no journal photo row is made; the offline engine gets it on
+  standard input, in memory, and no file is written.
 - **Engines** (`options`): `offline` runs Tesseract with the workspace language's models (`chi_sim+chi_tra` for
   Chinese, simplified and traditional together; `jpn`; `eng` for the Latin-script languages; none for the others:
   409 `ocr_language_missing`); `layout: "vertical"` reads Japanese top to bottom, right to left with `jpn_vert`

@@ -338,3 +338,8 @@ no major version moved; two tests were adapted to jsdom 31.2, which now behaves 
     on the host before the first start of the new image; the log names the first one; a
     backup or agent directory another user owns is left alone and the first start stays on uid 0; the log says which
     `chown` moves it to the new user.
+  - *Text recognition as its own user:* Tesseract, which reads the photos sent for offline reading, runs as a second
+    user, `qinqin-helper` (uid 10002, `QINQIN_HELPER_AS`), with no access to the data or the server, and gets the photo
+    on standard input instead of a temporary file (#574). **Upgrading:** nothing to do with the image's own models. A
+    `QINQIN_TESSERACT` or `TESSDATA_PREFIX` of your own (models in `/data`, say) must be usable by uid 10002; until it
+    is, the log says so and Tesseract runs as the server's user as before.

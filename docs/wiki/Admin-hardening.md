@@ -207,7 +207,8 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory only the directory itself and the `qinqin-backup-*`
   archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
   <command>` drops too. Files you mount for the server (`QINQIN_*_FILE` secrets, a common-passwords list) must be
-  readable by uid 10001; the log names one that is not. A mount point below
+  readable by uid 10001; the log names one that is not. Make secrets readable by that user only (owner 10001, mode
+  0400), not by everyone: text recognition runs as another user (below), which can read what everyone can. A mount point below
   `/data` is not changed; the log names each one root owns. `QINQIN_RUN_AS` (`10001:10001` in the image) names the user;
   empty keeps root. A `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID` (without them a first start stays on uid 0
   and says so, and a start after the hand-over refuses to run). The data directory must have only root's directories
@@ -246,8 +247,19 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server
   kills every engine process when it stops. The text to speak never appears in a log, URL or error, and the clip cache
   holds no text and no account. Build with `--build-arg WITH_SPEECH=0` to leave the engine and its libraries out.
-- **Text recognition** (Tesseract) is the other native helper: a separate process under the server's user too, so the
-  same reach and the same plan (#574) apply. It reads only a JPEG the server has decoded and encoded again itself.
+- **Text recognition** (Tesseract) is the other native helper. It runs as its own user, `qinqin-helper` (uid 10002,
+  `QINQIN_HELPER_AS`): before the server drops to its user, a launcher starts as that user and runs Tesseract for it,
+  so a photo that exploits Tesseract cannot reach the data directory, the server's process or its environment. The
+  photo goes in on standard input (no temporary file) and the text comes back on standard output; the launcher runs
+  only that binary, with an empty environment but for `OMP_THREAD_LIMIT` and `TESSDATA_PREFIX`, and no descriptor but its standard input and output. The binary is unreadable to that user (mode 0711), so
+  one run cannot attach to another, and whenever no run is active the launcher kills every other process of its user,
+  so nothing an exploited run left behind outlives it. If the launcher itself ends (something of its user killed it) or
+  stops answering (stopped by a signal: 30 seconds after a cancelled read, or 5 seconds for a request it does not
+  take), the server stops, so that the restart clears that user's processes. The helpers' uid must belong to nothing else:
+  the launcher does not start while any process runs as that uid (the log says so). A `QINQIN_TESSERACT` or `TESSDATA_PREFIX` you set must be
+  usable by uid 10002 (the image's own are); otherwise the log says so and Tesseract runs as the server's user. A
+  launcher that fails to start is not used either. Without a root start, or with `QINQIN_HELPER_AS=` empty, Tesseract runs as
+  the server's user. It reads only a JPEG the server has decoded and encoded again itself.
 - **Resource caps** (`mem_limit`, `cpus` in the compose file) are commented out on purpose; set them once you know
   your instance's needs, after the first seed. The natural voice needs about 400 MB per loaded language
   ([Deploying](Admin-deploying#the-natural-voice)).

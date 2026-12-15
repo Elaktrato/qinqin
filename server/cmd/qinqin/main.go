@@ -67,6 +67,8 @@ func main() {
 	switch cmd {
 	case "serve":
 		err = serveCmd(args)
+	case helperLauncherArg:
+		err = helperLauncherCmd(args)
 	case "seed":
 		err = seedCmd(args, os.Stdout)
 	case "adduser":

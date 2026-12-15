@@ -74,15 +74,17 @@ func TestTesseractInvocation(t *testing.T) {
 	t.Setenv("SECRET_ENV_VALUE", "leak")
 	rec := filepath.Join(t.TempDir(), "rec")
 	bin := fakeTesseract(t, `if [ "$1" = "--list-langs" ]; then echo header; echo eng; exit 0; fi
-echo "$#|$2|$3|$4|$5|$6|$OMP_THREAD_LIMIT|$SECRET_ENV_VALUE" > `+rec+`
-test -s "$1" && echo "  hello world  "`)
+echo "$#|$1|$2|$3|$4|$5|$6|$OMP_THREAD_LIMIT|$SECRET_ENV_VALUE|$(cat)" > `+rec+`
+echo "  hello world  "`)
 	tess := DetectTesseract(context.Background(), bin, os.Getenv("TESSDATA_PREFIX"))
 	got, err := tess.Recognize(context.Background(), []byte("jpegbytes"), "eng")
 	if err != nil || got != "hello world" {
 		t.Fatalf("Recognize = %q, %v", got, err)
 	}
 	b, _ := os.ReadFile(rec)
-	if want := "6|stdout|-l|eng|--psm|3|1|\n"; string(b) != want {
+	// The photo comes in on stdin (a helper user could not read a file of
+	// the server's, #574) and no temp file is written.
+	if want := "6|stdin|stdout|-l|eng|--psm|3|1||jpegbytes\n"; string(b) != want {
 		t.Fatalf("invocation = %q, want %q", b, want)
 	}
 	if left, _ := os.ReadDir(tmp); len(left) != 0 {

@@ -19,8 +19,9 @@ earlier version kept there (`qinqin.token`) moves to the cookie once (`docs/cont
 optional native helpers run as child processes of the server, never inside it: Tesseract for text recognition
 (`server/internal/journal/ocr.go`) and the natural voice's speech engine (`speech-engine/`, record
 [0012](../architecture/0012-server-speech-engine.md)). PDFs and videos are opened in the browser and never uploaded; a
-photo or a scanned page sent for a lookup is kept only for the request (`server/internal/recognize`; a temporary file
-while Tesseract reads it, `server/internal/journal/ocr.go`).
+photo or a scanned page sent for a lookup is kept only for the request (`server/internal/recognize`; Tesseract reads
+it on standard input, `server/internal/journal/ocr.go`). Tesseract runs as its own user (uid 10002) through a launcher
+the root entry step starts (`server/cmd/qinqin/helper.go`, `server/internal/helperproc`).
 
 ## Assets
 
@@ -91,8 +92,9 @@ while Tesseract reads it, `server/internal/journal/ocr.go`).
 9. **Server ↔ native helpers.** Tesseract and the speech engine are native code that reads input a user chose: a photo
    the server has already decoded and re-encoded as JPEG (`server/internal/journal/image.go`), and text of at most 200
    code points. Each runs as its own process with a timeout and a concurrency limit and a minimal environment; the
-   speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Both run as the
-   server's user, with its file system and network.
+   speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Tesseract runs as its
+   own user (uid 10002) through a launcher, with no access to `/data` or the server's process; the speech engine runs
+   as the server's user, with its file system and network. Both share the container's network.
 10. **Server ↔ AI providers as content.** A provider's answer is untrusted data, and the text that goes into a prompt
    (the learner's own writing, a fetched page, a book) can steer it (prompt injection). The model has no tools and no
    actions: every text answer is decoded into a fixed shape (the provider's structured output, or the strict decoder
@@ -219,7 +221,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| E | A crafted image or text exploits Tesseract or the speech engine | Separate processes; Tesseract only sees a JPEG the server encoded itself; the speech engine gets input from at most 200 code points of normalised text and only the ONNX Runtime library path in its environment | The helpers share the server's user, file system and network inside the container (accepted, #574) |
+| E | A crafted image or text exploits Tesseract or the speech engine | Separate processes; Tesseract runs as uid 10002 (unreadable binary, launcher kills its user's other processes between runs; the server stops if the launcher ends) and only sees a JPEG the server encoded itself; the speech engine gets input from at most 200 code points of normalised text and only the ONNX Runtime library path in its environment | The speech engine shares the server's user, file system and network inside the container; Tesseract shares the network, files everyone may read (a secret mounted world-readable) and, while runs overlap, the other run (accepted, #574) |
 | D | A helper hangs or eats memory | Timeouts, concurrency limits, the speech queue, idle unload | none |
 
 ### 10. AI providers as content
@@ -280,11 +282,12 @@ Decisions the project made on purpose. A change to one of them is a change to th
 - **Taken usernames are visible at registration.** Usernames must be unique, so registration says when one is taken;
   email addresses are never revealed.
 - **Offline data on a signed-in device.** The service worker cache stays until sign-out.
-- **Native helpers run as the server's user.** Tesseract and the speech engine share the server's user, files and
-  network, so code execution in a helper reaches what the server holds (its memory too where the host allows same-user
-  `ptrace`), the database and `QINQIN_SECRET` in its environment included. Their input is narrowed instead (a
-  re-encoded JPEG, short normalised text). The server and its helpers no longer run as root (#574); a separate user for
-  the helpers is the remaining part of #574.
+- **The speech engine runs as the server's user.** It shares the server's user, files and network, so code execution
+  in it reaches what the server holds (its memory too where the host allows same-user `ptrace`), the database and
+  `QINQIN_SECRET` in its environment included. Its input is narrowed instead (short normalised text). Tesseract runs as
+  its own user (uid 10002, `QINQIN_HELPER_AS`) with no access to `/data` or the server's process, but shares the
+  container's network; the speech engine's move to that user is the remaining part of #574 (it loads pack files from
+  `/data`).
 - **Private reach is the admin's choice.** `QINQIN_*_ALLOW_PRIVATE` lets one feature's outbound requests reach the LAN.
 - **An identity provider the admin trusts for the second step.** When the admin trusts a service's own second step,
   that service's sign-in is enough.

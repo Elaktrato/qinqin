@@ -18,7 +18,7 @@ func TestRunAs(t *testing.T) {
 	if !ok || err != nil || uid != 10001 || gid != 10002 {
 		t.Fatalf("got %d:%d ok=%v err=%v", uid, gid, ok, err)
 	}
-	for _, bad := range []string{"10001", "qinqin:qinqin", "0:0", "10001:0", "-1:5", "1:2:3"} {
+	for _, bad := range []string{"10001", "qinqin:qinqin", "0:0", "10001:0", "-1:5", "1:2:3", "4294967296:1", "2147483648:1"} {
 		if _, _, ok, err := runAs(bad); ok || err == nil {
 			t.Errorf("%q: ok=%v err=%v, want a refusal", bad, ok, err)
 		}

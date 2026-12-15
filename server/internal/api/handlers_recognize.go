@@ -73,8 +73,7 @@ func (s *studyAPI) handleRecognizeCapabilities(w http.ResponseWriter, r *http.Re
 // docs/contracts/recognize/): the text of one photo, read by the server's
 // Tesseract (engine "offline") or the caller's AI provider ("ai"). The photo
 // is read in memory and dropped with the request: it is never written to
-// the data directory (Tesseract reads a temporary copy that is removed when
-// it is done). An offline read counts toward the same hourly limit as the
+// the data directory (Tesseract reads it on standard input). An offline read counts toward the same hourly limit as the
 // journal's; an AI read toward the AI calls. There is no fallback from one
 // engine to the other.
 func (s *studyAPI) handleRecognize(w http.ResponseWriter, r *http.Request) {

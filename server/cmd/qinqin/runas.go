@@ -36,12 +36,13 @@ func runAs(v string) (uid, gid int, ok bool, err error) {
 	if !found {
 		return 0, 0, false, fmt.Errorf("QINQIN_RUN_AS must be uid:gid, got %q", v)
 	}
-	uid, err1 := strconv.Atoi(u)
-	gid, err2 := strconv.Atoi(g)
-	if err1 != nil || err2 != nil || uid <= 0 || gid <= 0 {
+	// Linux ids are 32 bits (and below 2^31 here, so they fit an int too).
+	u64, err1 := strconv.ParseUint(u, 10, 31)
+	g64, err2 := strconv.ParseUint(g, 10, 31)
+	if err1 != nil || err2 != nil || u64 == 0 || g64 == 0 {
 		return 0, 0, false, fmt.Errorf("QINQIN_RUN_AS must be two numbers above 0 (uid:gid), got %q", v)
 	}
-	return uid, gid, true, nil
+	return int(u64), int(g64), true, nil
 }
 
 // dropRoot is the first step of every command: see the top of this file.
@@ -59,8 +60,13 @@ func dropRoot(getenv func(string) string) error {
 		return nil
 	}
 	uid, gid, ok, err := runAs(getenv("QINQIN_RUN_AS"))
-	if err != nil || !ok {
+	if err != nil {
 		return err
+	}
+	if !ok {
+		// Root on purpose (rootless Docker): the helpers still need not be.
+		helpersApartFromRoot(getenv)
+		return nil
 	}
 	data := getenv("QINQIN_DATA")
 	if data == "" {
@@ -122,6 +128,7 @@ func dropRoot(getenv func(string) string) error {
 		case err != nil:
 			log.Printf("QINQIN_RUN_AS: cannot lock %s (%v), so the server stays on uid 0", data, err)
 			holdShared(data)
+			helpersApartFromRoot(getenv)
 			return nil
 		case owned:
 			f.Close()
@@ -129,12 +136,14 @@ func dropRoot(getenv func(string) string) error {
 		case busy:
 			log.Printf("QINQIN_RUN_AS: another process uses %s as root, so this one stays on uid 0 too; restart the container to hand it over", data)
 			stayRoot(f)
+			helpersApartFromRoot(getenv)
 			return nil
 		default:
 			why := handOverAll(getenv, data, uid, gid)
 			if why != "" {
 				log.Printf("QINQIN_RUN_AS: %s, so the server stays on uid 0", why)
 				stayRoot(f)
+				helpersApartFromRoot(getenv)
 				return nil
 			}
 			if f != nil {
@@ -152,8 +161,19 @@ func dropRoot(getenv func(string) string) error {
 	return switchTo(getenv, uid, gid)
 }
 
-// switchTo drops the process to uid:gid for good.
+// helpersApartFromRoot starts the helper launcher for a process that stays
+// on uid 0 while it still could switch: Tesseract then runs as the helpers'
+// user rather than as root.
+func helpersApartFromRoot(getenv func(string) string) {
+	if hasDropCaps() {
+		startHelperLauncher(getenv, 0)
+	}
+}
+
+// switchTo drops the process to uid:gid for good, after starting the helper
+// launcher (helper.go).
 func switchTo(getenv func(string) string, uid, gid int) error {
+	startHelperLauncher(getenv, uid)
 	if err := syscall.Setgroups([]int{}); err != nil {
 		return fmt.Errorf("drop supplementary groups: %w", err)
 	}
