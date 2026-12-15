@@ -92,10 +92,6 @@ func (s *server) cors(mux *http.ServeMux, rules map[string]tokenRule, next http.
 		rule, ok := rules[pattern]
 		return pattern, ok && rule.scope != tokNone
 	}
-	tokenRoute := func(r *http.Request) bool {
-		_, ok := tokenPattern(r)
-		return ok
-	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
 		if origin == "" || !allowed[origin] {
@@ -122,7 +118,7 @@ func (s *server) cors(mux *http.ServeMux, rules map[string]tokenRule, next http.
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
-		if tokenRoute(r) {
+		if _, ok := tokenPattern(r); ok {
 			h.Set("Access-Control-Allow-Origin", origin)
 			h.Set("Access-Control-Expose-Headers", corsExposeHeaders)
 		}

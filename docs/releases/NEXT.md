@@ -201,7 +201,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
 - **Metrics label browser requests by their route.** Requests from the web app (signed in with the session cookie)
   were all counted under `route="/api/"` in `qinqin_http_requests_total` and the other HTTP metrics (and under
-  `/hanzi/`, `/fonts/` or `/healthz` for those paths); they now carry their route pattern (`/api/workspaces/{id}`),
+  `/hanzi/` or `/fonts/` for those paths); they now carry their route pattern (`/api/workspaces/{id}`),
   like requests with an access token, and those that match no route (404 and 405 answers) count under
   `route="unmatched"`. The browser add-on's preflight requests (`OPTIONS`) count under the route they ask about
   instead of `/api/`. Dashboards that grouped by `route` see the browser traffic spread over the API's routes from

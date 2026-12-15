@@ -2,6 +2,7 @@ package api
 
 import (
 	"bytes"
+	"errors"
 	"log"
 	"net/http"
 	"net/http/httptest"
@@ -148,7 +149,37 @@ func TestTrackWriterFlushReachesTheConnection(t *testing.T) {
 	if !rec.Flushed {
 		t.Error("the flush did not reach the connection")
 	}
+	if !tw.wrote {
+		t.Error("a flush must count as having written")
+	}
 }
+
+// A flush that fails may have sent the headers already: the wrappers count
+// it as written. Only a writer that cannot flush leaves them unwritten.
+func TestFlushMarksTheAnswerStarted(t *testing.T) {
+	failing := &failingFlush{httptest.NewRecorder()}
+	noFlush := struct{ http.ResponseWriter }{httptest.NewRecorder()}
+
+	tw := &trackWriter{ResponseWriter: failing}
+	tw.Flush()
+	rw := &recorded{ResponseWriter: failing}
+	rw.Flush()
+	if !tw.wrote || !rw.wrote {
+		t.Errorf("failed flush: trackWriter wrote %v, recorded wrote %v; want both true", tw.wrote, rw.wrote)
+	}
+
+	tw = &trackWriter{ResponseWriter: noFlush}
+	tw.Flush()
+	rw = &recorded{ResponseWriter: noFlush}
+	rw.Flush()
+	if tw.wrote || rw.wrote {
+		t.Errorf("unsupported flush: trackWriter wrote %v, recorded wrote %v; want both false", tw.wrote, rw.wrote)
+	}
+}
+
+type failingFlush struct{ http.ResponseWriter }
+
+func (f *failingFlush) FlushError() error { return errors.New("connection gone") }
 
 type unwrapOnly struct{ http.ResponseWriter }
 

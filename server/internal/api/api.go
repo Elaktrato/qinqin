@@ -355,8 +355,7 @@ func (s *server) handler() http.Handler {
 
 // withRevokeHook lets every credential revocation a request causes also drop
 // the user's passkey ceremonies and confirmations held in memory (#156). It
-// wraps each route's handler (inside the mux, so the request the mux matched
-// keeps its pattern for the metrics).
+// wraps each route's handler.
 func (s *server) withRevokeHook(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		next(w, r.WithContext(auth.WithRevokeHook(r.Context(), s.dropInMemoryProofs)))

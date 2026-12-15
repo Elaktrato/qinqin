@@ -226,9 +226,11 @@ func (r *recorded) ReadFrom(src io.Reader) (int64, error) {
 	return io.Copy(struct{ io.Writer }{r.ResponseWriter}, src)
 }
 
-// Flush sends the headers and what is buffered: the answer has started.
+// Flush sends the headers and what is buffered: the answer has started,
+// also when the flush fails (the headers may be out already); only a writer
+// that cannot flush has sent nothing.
 func (r *recorded) Flush() {
-	if http.NewResponseController(r.ResponseWriter).Flush() == nil {
+	if err := http.NewResponseController(r.ResponseWriter).Flush(); !errors.Is(err, http.ErrNotSupported) {
 		r.wrote = true
 	}
 }
