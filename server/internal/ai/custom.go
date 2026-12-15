@@ -263,13 +263,15 @@ func b2i(b bool) int {
 }
 
 // Update changes the mutable fields of an endpoint for adminID. A patch
-// that names a member is audited ai_endpoint_changed in the same
-// transaction (#583), with the id and the members it names in "field".
+// that changes a member is audited ai_endpoint_changed in the same
+// transaction (#583), with the id and the members it changed in "field";
+// one that changes nothing is not.
 func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in CustomPatch) (ProviderSpec, error) {
 	cur, err := c.Get(ctx, id)
 	if err != nil {
 		return ProviderSpec{}, err
 	}
+	was := cur
 	if in.DefaultModel != nil {
 		if !ValidModelID(*in.DefaultModel) {
 			return ProviderSpec{}, invalid("default model is not a valid model id")
@@ -311,7 +313,7 @@ func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in C
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ProviderSpec{}, ErrUnknownProvider // removed since it was read: nothing changed, nothing recorded
 	}
-	if fields := in.members(); fields != "" {
+	if fields := changedMembers(was, cur); fields != "" {
 		if err := auth.Audit(ctx, tx, auth.AuditEvent{Action: "ai_endpoint_changed", ActorID: adminID,
 			Detail: map[string]any{"provider": id, "field": fields}}); err != nil {
 			return ProviderSpec{}, err
@@ -323,20 +325,20 @@ func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in C
 	return c.Get(ctx, id)
 }
 
-// members names the members a patch sets, sorted and comma-separated ("":
-// none).
-func (in CustomPatch) members() string {
+// changedMembers names the members that differ between was and now,
+// sorted and comma-separated ("": none).
+func changedMembers(was, now ProviderSpec) string {
 	var m []string
-	if in.DefaultModel != nil {
+	if was.DefaultModel != now.DefaultModel {
 		m = append(m, "defaultModel")
 	}
-	if in.MaxOutputTokens != nil || in.ClearMaxOutputTokens {
+	if was.MaxOutputTokens != now.MaxOutputTokens {
 		m = append(m, "maxOutputTokens")
 	}
-	if in.Structured != nil {
+	if was.Structured != now.Structured {
 		m = append(m, "structured")
 	}
-	if in.Vision != nil {
+	if was.Vision != now.Vision {
 		m = append(m, "vision")
 	}
 	return strings.Join(m, ",")

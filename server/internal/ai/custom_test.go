@@ -175,6 +175,24 @@ func TestCustomUpdateCannotChangeURL(t *testing.T) {
 	if got.BaseURL != sp.BaseURL || got.Name != sp.Name || got.DefaultModel != "new-model" {
 		t.Errorf("stored = %+v", got)
 	}
+	// Audited with what changed; a patch that sends the same values again records nothing (#583).
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{DefaultModel: &m, Vision: &v}); err != nil {
+		t.Fatal(err)
+	}
+	var details []string
+	rows, err := cs.DB.Query(`SELECT detail FROM auth_audit WHERE action = 'ai_endpoint_changed' ORDER BY id`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for rows.Next() {
+		var d string
+		rows.Scan(&d)
+		details = append(details, d)
+	}
+	rows.Close()
+	if want := `{"field":"defaultModel,maxOutputTokens,structured,vision","provider":"` + sp.ID + `"}`; len(details) != 1 || details[0] != want {
+		t.Errorf("ai_endpoint_changed = %v, want only %s", details, want)
+	}
 	// An empty patch changes nothing; bad values and unknown ids are refused.
 	if same, err := cs.Update(ctx, 1, sp.ID, CustomPatch{}); err != nil || same.DefaultModel != "new-model" {
 		t.Errorf("empty patch = %+v, %v", same, err)
