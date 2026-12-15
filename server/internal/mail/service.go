@@ -13,6 +13,7 @@ import (
 	"qinqin/internal/i18n"
 	"qinqin/internal/metrics"
 	"qinqin/internal/netguard"
+	"qinqin/internal/periodic"
 	"qinqin/internal/secretbox"
 )
 
@@ -221,7 +222,11 @@ func (s *Service) Run(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case j := <-q.ch:
-			s.deliver(ctx, j)
+			// A mail whose build or send panics is logged and dropped;
+			// the worker goes on with the next one (#596).
+			if !periodic.Recover("mail: deliver kind="+string(j.Kind), s.logf, func() { s.deliver(ctx, j) }) {
+				metrics.MailDelivered("failed")
+			}
 		}
 	}
 }

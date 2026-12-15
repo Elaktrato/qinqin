@@ -190,6 +190,11 @@ func (j *Job) Backup(ctx context.Context) (err error) {
 	var object string
 	var size int64
 	defer func() {
+		if p := recover(); p != nil {
+			// Recorded as a failure, then passed on to the caller's recovery (#596).
+			j.finish(fail(CodeBackup, fmt.Errorf("panic: %v", p)), object, size)
+			panic(p)
+		}
 		if err != nil && ctx.Err() != nil {
 			err = fail(CodeInterrupted, err)
 		}
@@ -281,6 +286,11 @@ func (j *Job) RestoreTest(ctx context.Context, passphrase string) (err error) {
 	var object string
 	var downloaded int64
 	defer func() {
+		if p := recover(); p != nil {
+			// Recorded as a failure, then passed on to the caller's recovery (#596).
+			j.finish(fail(CodeBackup, fmt.Errorf("panic: %v", p)), object, downloaded)
+			panic(p)
+		}
 		if err != nil && ctx.Err() != nil {
 			err = fail(CodeInterrupted, err)
 		}

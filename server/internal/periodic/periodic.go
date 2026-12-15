@@ -70,16 +70,20 @@ func (j Job) Once(ctx context.Context) (ok bool) {
 	return true
 }
 
-// Recover runs fn and recovers a panic in it, logging it under name: for
-// the one-off background goroutines that are not periodic.
-func Recover(name string, logf func(string, ...any), fn func()) {
+// Recover runs fn and recovers a panic in it, logging it under name, and
+// reports whether fn returned normally: for the one-off background
+// goroutines that are not periodic, and for each item a worker loop takes
+// (one bad item must not stop the worker for good).
+func Recover(name string, logf func(string, ...any), fn func()) (ok bool) {
 	defer func() {
 		if r := recover(); r != nil {
 			if logf == nil {
 				logf = log.Printf
 			}
 			logf("%s: panicked: %v\n%s", name, r, debug.Stack())
+			ok = false
 		}
 	}()
 	fn()
+	return true
 }

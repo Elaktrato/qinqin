@@ -4,6 +4,8 @@ import (
 	"context"
 	"sync"
 	"time"
+
+	"qinqin/internal/periodic"
 )
 
 // Builder owns the one goroutine that builds packages. Kicks queue package
@@ -198,20 +200,27 @@ func (b *Builder) Run(ctx context.Context) {
 		}
 		b.mu.Unlock()
 
+		// A reconcile or build that panics is logged and the builder goes on
+		// with its queue; the next start's reconcile repairs what it left
+		// (#596).
 		switch {
 		case reconcile:
-			if err := b.reg.Reconcile(ctx); err != nil {
-				b.logf("packages: reconcile: %v", err)
-			}
-			if extra := b.extraOf(); extra != nil && ctx.Err() == nil {
-				if err := extra.Reconcile(ctx); err != nil {
-					b.logf("offline: reconcile: %v", err)
+			periodic.Recover("packages: reconcile", b.logf, func() {
+				if err := b.reg.Reconcile(ctx); err != nil {
+					b.logf("packages: reconcile: %v", err)
 				}
-			}
+				if extra := b.extraOf(); extra != nil && ctx.Err() == nil {
+					if err := extra.Reconcile(ctx); err != nil {
+						b.logf("offline: reconcile: %v", err)
+					}
+				}
+			})
 		case id != "":
-			if err := b.build(ctx, id); err != nil {
-				b.logf("packages: %v", err)
-			}
+			periodic.Recover("packages: build "+id, b.logf, func() {
+				if err := b.build(ctx, id); err != nil {
+					b.logf("packages: %v", err)
+				}
+			})
 		default:
 			select {
 			case <-ctx.Done():
