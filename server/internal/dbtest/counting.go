@@ -39,7 +39,7 @@ func Counting(t testing.TB, path string) (*sql.DB, *Counter) {
 	if err := sqlDB.Ping(); err != nil {
 		t.Fatalf("dbtest: open %s: %v", path, err)
 	}
-	sqlDB.SetMaxIdleConns(db.IdleConns())
+	db.ConfigurePool(sqlDB)
 	t.Cleanup(func() { sqlDB.Close() })
 	return sqlDB, c
 }

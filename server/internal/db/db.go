@@ -55,6 +55,18 @@ func IdleConns() int {
 	return max(8, 2*runtime.GOMAXPROCS(0))
 }
 
+// ConnIdleTime is how long a pooled connection may stay idle before the pool
+// closes it, so the connections of a past burst do not stay open while the
+// server is quiet.
+const ConnIdleTime = 5 * time.Minute
+
+// ConfigurePool sets the idle limits of a read-write handle: IdleConns idle
+// connections, each closed after ConnIdleTime unused.
+func ConfigurePool(sqlDB *sql.DB) {
+	sqlDB.SetMaxIdleConns(IdleConns())
+	sqlDB.SetConnMaxIdleTime(ConnIdleTime)
+}
+
 // Open opens the SQLite database at path with synchronous=FULL, the
 // durable default for serving: committed transactions survive an OS or
 // power failure.
@@ -84,7 +96,7 @@ func OpenThrough(path, last string) (*sql.DB, error) {
 		sqlDB.Close()
 		return nil, err
 	}
-	sqlDB.SetMaxIdleConns(IdleConns())
+	ConfigurePool(sqlDB)
 	return sqlDB, nil
 }
 
@@ -124,7 +136,7 @@ func open(path, synchronous string) (*sql.DB, error) {
 	}
 	// After migrating: holding the pool to one connection there also
 	// lowered its idle limit to one.
-	sqlDB.SetMaxIdleConns(IdleConns())
+	ConfigurePool(sqlDB)
 	return sqlDB, nil
 }
 

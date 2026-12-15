@@ -41,9 +41,8 @@ type Tx struct {
 // BEGIN IMMEDIATE (db.Params), so a plain BeginTx(ctx, nil) on it holds the
 // lock from the start as well. BeginWrite adds two things: the lock on any
 // handle, whatever its DSN, and a connection that is closed instead of
-// reused when Commit or Rollback fails (Tx). Write transactions that may run
-// on another handle, such as the pack imports (docs/architecture/0008),
-// begin here.
+// reused when Commit or Rollback fails (Tx). Pack imports
+// (docs/architecture/0008) and other write paths begin here.
 func BeginWrite(ctx context.Context, db *sql.DB) (*Tx, error) {
 	conn, err := db.Conn(ctx)
 	if err != nil {

@@ -96,8 +96,8 @@ func TestPoolKeepsIdleConnections(t *testing.T) {
 	opened := sqlDB.Stats().OpenConnections
 	burst()
 	st := sqlDB.Stats()
-	if st.MaxIdleClosed != 0 {
-		t.Errorf("MaxIdleClosed = %d, want 0", st.MaxIdleClosed)
+	if st.MaxIdleClosed != 0 || st.MaxIdleTimeClosed != 0 {
+		t.Errorf("MaxIdleClosed = %d, MaxIdleTimeClosed = %d, want 0", st.MaxIdleClosed, st.MaxIdleTimeClosed)
 	}
 	if st.Idle != n || st.OpenConnections != opened {
 		t.Errorf("idle %d, open %d after the second burst; want %d idle, still %d open", st.Idle, st.OpenConnections, n, opened)
