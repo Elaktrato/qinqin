@@ -3,6 +3,7 @@ package sync_test
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -15,6 +16,7 @@ import (
 
 	"qinqin/internal/api"
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	chinsync "qinqin/internal/sync"
 )
@@ -276,5 +278,64 @@ func TestPushStoresEveryCardKind(t *testing.T) {
 	d, err := pullDelta(ctx, sqlDB, alice, false, map[string]bool{"cards": true})
 	if err != nil || len(d.Cards) != len(kinds) {
 		t.Fatalf("pull = %d cards, %v", len(d.Cards), err)
+	}
+}
+
+// A push that fails while applying, after its events and keyed rows went
+// in, applies nothing: the push is one transaction (#587).
+func TestPushFailingWhileApplyingAppliesNothing(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	alice := newUser(t, sqlDB, "alice")
+	ws := newWorkspace(t, sqlDB, alice)
+	now := time.Now().UTC()
+	if _, err := sqlDB.Exec(`CREATE TRIGGER boom BEFORE INSERT ON study_decks WHEN NEW.id = 'boom'
+		BEGIN SELECT RAISE(ABORT, 'boom'); END`); err != nil {
+		t.Fatal(err)
+	}
+	body := typedBody("decks", typedItem("decks", ws, "ok", now), typedItem("decks", ws, "boom", now))
+	body.Events = []model.StudyEvent{eventItem("01J00000000000000000000001", ws)}
+	body.Rows = []model.KeyedRow{{Key: "home-layout", Data: json.RawMessage(`{"a":1}`), UpdatedAt: now}}
+	if _, err := chinsync.Push(ctx, sqlDB, alice, body); err == nil || !strings.Contains(err.Error(), "boom") {
+		t.Fatalf("push err = %v, want the trigger's", err)
+	}
+	var n int
+	if err := sqlDB.QueryRow(`SELECT (SELECT COUNT(*) FROM study_events) + (SELECT COUNT(*) FROM keyed_rows) + (SELECT COUNT(*) FROM study_decks)`).Scan(&n); err != nil {
+		t.Fatal(err)
+	}
+	if n != 0 {
+		t.Errorf("%d rows stored by a failed push, want none", n)
+	}
+	// Without the failing item the same push applies whole.
+	body.Decks = body.Decks[:1]
+	res, err := chinsync.Push(ctx, sqlDB, alice, body)
+	if err != nil || res.EventsAccepted != 1 || res.DataAccepted != 2 {
+		t.Fatalf("push = %+v, %v", res, err)
+	}
+}
+
+// A push with nothing to write answers without a transaction: only its
+// refused keyed rows are counted.
+func TestPushWithNothingToWrite(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	alice := newUser(t, sqlDB, "alice")
+	ws := newWorkspace(t, sqlDB, alice)
+	begins := 0
+	restore := dbx.SetAfterBeginForTests(func(*sql.Tx) { begins++ })
+	defer restore()
+	res, err := chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{})
+	if err != nil || res.DataRefused != 0 || res.Skipped == nil {
+		t.Fatalf("empty push = %+v, %v", res, err)
+	}
+	res, err = chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{Rows: []model.KeyedRow{{Key: "card:x", Data: json.RawMessage(`{}`), UpdatedAt: time.Now()}}})
+	if err != nil || res.DataRefused != 1 || res.DataAccepted != 0 || res.Skipped == nil {
+		t.Fatalf("refused-only push = %+v, %v", res, err)
+	}
+	if begins != 0 {
+		t.Errorf("%d write transactions for pushes with nothing to write", begins)
+	}
+	if _, err := chinsync.Push(ctx, sqlDB, alice, chinsync.PushBody{Events: []model.StudyEvent{eventItem("01J00000000000000000000001", ws)}}); err != nil || begins != 1 {
+		t.Errorf("a push that writes: %v, %d write transactions, want 1", err, begins)
 	}
 }

@@ -11,6 +11,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"qinqin/internal/model"
 )
 
 // A stored typed row the server cannot read back (a deck source type or a
@@ -108,12 +110,26 @@ func TestPushToAnUnreadableStoredRowIsRefusedWhole(t *testing.T) {
 	item := func(id string) json.RawMessage {
 		return json.RawMessage(`{"workspaceId":` + strconv.FormatInt(ws, 10) + `,"id":"` + id + `","name":"renamed","createdAt":"t","source":null,"extra":{},"updatedAt":"` + at.Format(time.RFC3339) + `"}`)
 	}
-	_, err := Push(context.Background(), w.db, uid, PushBody{Decks: []json.RawMessage{item("d1"), item("d2")}})
+	// The events and keyed rows of the push apply before its typed rows: the
+	// push is one transaction, so they are rolled back with it (#587).
+	_, err := Push(context.Background(), w.db, uid, PushBody{
+		Events: []model.StudyEvent{{ID: "01J00000000000000000000587", WorkspaceID: ws, Device: "d", TS: at, Type: "review", Payload: json.RawMessage(`{}`)}},
+		Rows:   []model.KeyedRow{{Key: "home-layout", Data: json.RawMessage(`{"a":1}`), UpdatedAt: at}},
+		Decks:  []json.RawMessage{item("d1"), item("d2")}})
 	if !errors.Is(err, ErrStoredUnreadable) {
 		t.Fatalf("push err = %v, want ErrStoredUnreadable", err)
 	}
+	var stored int
+	if err := w.db.QueryRow(`SELECT (SELECT COUNT(*) FROM study_events WHERE user_id = ?1) + (SELECT COUNT(*) FROM keyed_rows WHERE user_id = ?1)`, uid).Scan(&stored); err != nil {
+		t.Fatal(err)
+	}
+	if stored != 0 {
+		t.Errorf("%d events or keyed rows stored: nothing in a refused push may apply", stored)
+	}
 	var name string
-	w.db.QueryRow(`SELECT name FROM study_decks WHERE id = 'd1'`).Scan(&name)
+	if err := w.db.QueryRow(`SELECT name FROM study_decks WHERE id = 'd1'`).Scan(&name); err != nil {
+		t.Fatal(err)
+	}
 	if name != "d1" {
 		t.Errorf("d1 renamed to %q: nothing in a refused push may apply", name)
 	}

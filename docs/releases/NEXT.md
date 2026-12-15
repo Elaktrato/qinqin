@@ -12,6 +12,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
+  part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
+  device simply sends it again. Large syncs are also faster.
 - **A restored server no longer takes over the old server's off-site backups (#579).** A server backup now turns
   scheduled off-site backups off in its copy of the database, so a restore on a second machine does not write to the
   same storage and delete the old server's backups. Server admin → Backups says so; turn the schedule on again there
