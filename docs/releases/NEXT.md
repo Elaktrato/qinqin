@@ -199,6 +199,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   passkey error in browsers that offer passkey autofill without an authenticator, and the wiki gives the exact Docker
   commands to restore a server backup into the compose volume and to decrypt an off-site backup
   ([Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery)).
+- **Metrics label browser requests by their route.** Requests from the web app (signed in with the session cookie)
+  were all counted under `route="/api/"` in `qinqin_http_requests_total` and the other HTTP metrics; they now carry
+  their route pattern (`/api/workspaces/{id}`), like requests with an access token. Dashboards that grouped by
+  `route` see the browser traffic spread over the API's routes from this release
+  ([Metrics](https://github.com/Elaktrato/qinqin/wiki/Admin-metrics)).
 
 ## Dependencies
 

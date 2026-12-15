@@ -106,7 +106,8 @@ target `127.0.0.1:9090`, no token needed. To check by hand: `curl -s 127.0.0.1:9
 | `qinqin_build_info` | `version`, `commit`, `goversion` | Always 1 |
 | `go_*`, `process_*` | | The Go runtime (goroutines, heap, GC) and the process (CPU, memory, open files) |
 
-`route` is the route **pattern** (`/api/workspaces/{id}`), `/` for the web app, `unmatched` when no route matched.
+`route` is the route **pattern** (`/api/workspaces/{id}`), whether the request came with the session cookie or an
+access token; `/` for the web app, `unmatched` when no route matched.
 `method` is a standard method or `other`; `code` is the status class (`2xx` … `5xx`). Counters start at zero when the
 server starts.
 

@@ -13,10 +13,11 @@ import (
 // Instrument counts and times every request next serves, by route pattern,
 // method and status class, and tracks the requests in flight. It reads
 // nothing of the request but its method and the pattern the ServeMux matched
-// (r.Pattern, written on the same request by the innermost mux), never the
+// (the one a nested router noted with NoteRoute, else r.Pattern), never the
 // path, the query, a header or the body.
 func (r *Registry) Instrument(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		req = WithRouteSlot(req)
 		r.inFlight.Inc()
 		start := time.Now()
 		sw := &statusWriter{ResponseWriter: w}
@@ -30,7 +31,7 @@ func (r *Registry) Instrument(next http.Handler) http.Handler {
 			case status == 0:
 				status = http.StatusOK
 			}
-			c := r.children.get(r, labels{route: routeLabel(req.Pattern), method: methodLabel(req.Method), code: codeLabel(status)})
+			c := r.children.get(r, labels{route: routeLabel(RoutePattern(req)), method: methodLabel(req.Method), code: codeLabel(status)})
 			c.requests.Inc()
 			c.duration.Observe(time.Since(start).Seconds())
 			if sw.bytes > 0 {

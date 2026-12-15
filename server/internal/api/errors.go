@@ -10,6 +10,8 @@ import (
 	"runtime/debug"
 	"strings"
 	"time"
+
+	"qinqin/internal/metrics"
 )
 
 // writeError is the one way the API answers an error (docs/contracts/auth/
@@ -185,7 +187,11 @@ func serveContent(w http.ResponseWriter, r *http.Request, modtime time.Time, con
 // 405 method_not_allowed as JSON; matched requests go straight to the mux.
 func codedUnmatched(mux *http.ServeMux) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if _, pattern := mux.Handler(r); pattern != "" {
+		_, pattern := mux.Handler(r)
+		// The mux writes pattern on r, which may be a copy (cookieGate):
+		// the metrics and the panic log read it from the route slot.
+		metrics.NoteRoute(r.Context(), pattern)
+		if pattern != "" {
 			mux.ServeHTTP(w, r)
 			return
 		}
@@ -224,9 +230,11 @@ func (r *recorded) Unwrap() http.ResponseWriter { return r.ResponseWriter }
 // recoverPanics turns a handler panic into a coded 500 internal when
 // nothing was written yet (afterwards the answer is cut, as net/http
 // would). http.ErrAbortHandler keeps its meaning. The log names the route
-// pattern and the stack, never the path (download tickets live in it).
+// pattern (metrics.RoutePattern: the one the API mux matched) and the stack,
+// never the path (download tickets live in it).
 func recoverPanics(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		r = metrics.WithRouteSlot(r)
 		rw := &recorded{ResponseWriter: w}
 		defer func() {
 			p := recover()
@@ -236,7 +244,7 @@ func recoverPanics(next http.Handler) http.Handler {
 			if p == http.ErrAbortHandler {
 				panic(p)
 			}
-			log.Printf("api: panic in %q: %v\n%s", r.Pattern, p, debug.Stack())
+			log.Printf("api: panic in %q: %v\n%s", metrics.RoutePattern(r), p, debug.Stack())
 			if !rw.wrote {
 				writeError(w, http.StatusInternalServerError, "internal", "Internal server error.")
 			}

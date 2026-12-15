@@ -161,9 +161,9 @@ func (c *cookieWriter) decide(status int) {
 // Flush passes a flush on (streamed answers); the headers go out with it.
 func (c *cookieWriter) Flush() {
 	c.decide(http.StatusOK)
-	if f, ok := c.ResponseWriter.(http.Flusher); ok {
-		f.Flush()
-	}
+	// Through the controller: the writer below is a wrapper (recorded) that
+	// reaches the connection's Flush only by Unwrap.
+	_ = http.NewResponseController(c.ResponseWriter).Flush()
 }
 
 func (c *cookieWriter) WriteHeader(status int) {
