@@ -1,7 +1,7 @@
 // What the first page loads: the root layout's static import graph is
 // in every first load, so it must not reach a core feature's page, the drills, the feature widgets or a Settings
 // screen. Those load with their own route (a feature page, Home, Stats, Sources) or on demand (`import()`: a Settings
-// screen through Lazy). The walk follows static imports only; a dynamic `import()` starts a chunk of its own. With a
+// screen in the Settings route's load). The walk follows static imports only; a dynamic `import()` starts a chunk of its own. With a
 // build, the first load (what index.html preloads) also stays under a budget.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -78,7 +78,7 @@ describe('the first load', () => {
 	});
 
 	it('Settings loads each screen on demand: the page reaches no screen of its list, the admin console included', () => {
-		const reached = staticReach(tree, ['routes/settings/+page.svelte']);
+		const reached = staticReach(tree, ['routes/settings/+page.svelte', 'routes/settings/+page.ts']);
 		const screens = [...reached].filter(
 			(p) =>
 				/^lib\/(settings|account|admin|placement|safety|starter)\/[A-Z]\w*\.svelte$/.test(p) &&
@@ -117,17 +117,25 @@ describe('the first load', () => {
 // preloads or imports, uncompressed. 1,660 KB after the feature pages, drills, widgets and Settings screens left the
 // first load (2,826 KB before); the budget leaves room for ordinary growth, not for a feature page coming back.
 const FIRST_LOAD_BUDGET_KB = 1900;
+// The files it fetches: 193 (most of them small shared chunks, fetched in parallel). Grouping the small ones with the
+// bundler's code splitting moved code of other screens into the first load (+26 KB at 179 files), so they stay; the
+// cap catches a split that multiplies them.
+const FIRST_LOAD_MAX_FILES = 230;
 const build = join(web, 'build');
 
 describe('the first load of the build', () => {
-	it.skipIf(!existsSync(join(build, 'index.html')))(`stays under ${FIRST_LOAD_BUDGET_KB} KB`, () => {
-		const html = readFileSync(join(build, 'index.html'), 'utf8');
-		const urls = new Set([
-			...[...html.matchAll(/href="\/([^"]+\.(?:js|css))"/g)].map((m) => m[1]),
-			...[...html.matchAll(/import\("\/([^"]+)"\)/g)].map((m) => m[1])
-		]);
-		expect(urls.size).toBeGreaterThan(0);
-		const bytes = [...urls].reduce((n, url) => n + statSync(join(build, url)).size, 0);
-		expect(bytes / 1024).toBeLessThan(FIRST_LOAD_BUDGET_KB);
-	});
+	it.skipIf(!existsSync(join(build, 'index.html')))(
+		`stays under ${FIRST_LOAD_BUDGET_KB} KB in at most ${FIRST_LOAD_MAX_FILES} files`,
+		() => {
+			const html = readFileSync(join(build, 'index.html'), 'utf8');
+			const urls = new Set([
+				...[...html.matchAll(/href="\/([^"]+\.(?:js|css))"/g)].map((m) => m[1]),
+				...[...html.matchAll(/import\("\/([^"]+)"\)/g)].map((m) => m[1])
+			]);
+			expect(urls.size).toBeGreaterThan(0);
+			expect(urls.size).toBeLessThanOrEqual(FIRST_LOAD_MAX_FILES);
+			const bytes = [...urls].reduce((n, url) => n + statSync(join(build, url)).size, 0);
+			expect(bytes / 1024).toBeLessThan(FIRST_LOAD_BUDGET_KB);
+		}
+	);
 });
