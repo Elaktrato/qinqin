@@ -14,7 +14,15 @@ const nonce = '0123456789abcdef0123456789abcdef';
 
 const digest = 'sha256:' + 'ab'.repeat(32);
 const repo = 'ghcr.io/elaktrato/qinqin';
-const signed = (...ds) => JSON.stringify(ds.map((d) => ({ critical: { identity: { 'docker-reference': repo }, image: { 'docker-manifest-digest': d }, type: 'cosign container image signature' }, optional: null })));
+// cosign prints compact JSON; optional carries annotations, which the agent
+// must not read a digest from.
+const signed = (...ds) =>
+	JSON.stringify(
+		ds.map((d) => ({
+			critical: { identity: { 'docker-reference': repo }, image: { 'docker-manifest-digest': d }, type: 'cosign container image signature' },
+			optional: { note: { 'docker-manifest-digest': 'sha256:' + 'ff'.repeat(32) } }
+		}))
+	) + '\n';
 
 // A fake docker that logs its calls and fails the ones that contain
 // dockerFails. A fake cosign logs its verify calls, prints verifyOut and
@@ -44,6 +52,7 @@ function setup({ dockerFails = '', cosign = 'absent', cosignExit = 0, cosignVers
 			`#!/bin/sh
 if [ "$1" = version ]; then printf 'GitVersion:    %s\\n' "${cosignVersion}"; exit 0; fi
 echo "$*" >> "${cosignLog}"
+echo 'Verification for ${repo}@sha256:${'ee'.repeat(32)} --' >&2
 printf '%s' "$HOME" > "${homeLog}"
 cat "${join(dir, 'verify.out')}"
 exit ${cosignExit}
@@ -58,7 +67,7 @@ exit ${cosignExit}
 			(verify ? `VERIFY_SIGNATURE=${verify}\n` : '')
 	);
 	const request = (body) => writeFileSync(join(updates, 'request.json'), JSON.stringify(body) + '\n');
-	const run = () => spawnSync('sh', [script], { env: { PATH: process.env.PATH, QINQIN_AGENT_CONF: conf }, encoding: 'utf8' });
+	const run = (extra = {}) => spawnSync('sh', [script], { env: { PATH: process.env.PATH, QINQIN_AGENT_CONF: conf, ...extra }, encoding: 'utf8' });
 	const status = () => JSON.parse(readFileSync(join(updates, 'status.json'), 'utf8'));
 	const calls = () => (existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : []);
 	const cosignCalls = () => (existsSync(cosignLog) ? readFileSync(cosignLog, 'utf8').trim().split('\n') : []);
@@ -223,7 +232,7 @@ test('with cosign installed, the tag is verified against the release workflow of
 	assert.deepEqual(a.cosignCalls(), [
 		`verify ${repo}:v0.10.0 --certificate-identity https://github.com/Elaktrato/qinqin/.github/workflows/build.yml@refs/tags/v0.10.0 --certificate-oidc-issuer https://token.actions.githubusercontent.com`
 	]);
-	assert.deepEqual(a.calls(), [`pull ${repo}@${digest}`, `tag ${repo}@${digest} ${repo}:v0.10.0`, 'compose up -d qinqin']);
+	assert.deepEqual(a.calls(), [`pull ${repo}@${digest}`, `tag ${repo}@${digest} ${repo}:v0.10.0`, 'compose up -d --pull never qinqin']);
 	assert.equal(a.status().state, 'done');
 	assert.match(a.status().message, /signature verified \(sha256:ab/);
 	assert.match(a.env(), /^QINQIN_IMAGE=ghcr\.io\/elaktrato\/qinqin:v0\.10\.0$/m);
@@ -234,6 +243,10 @@ test('cosign gets a HOME under systemd, which sets none', () => {
 	a.request(good);
 	assert.equal(a.run().status, 0);
 	assert.equal(a.cosignHome(), a.state);
+	const b = setup({ cosign: 'present' });
+	b.request(good);
+	assert.equal(b.run({ HOME: '/root' }).status, 0);
+	assert.equal(b.cosignHome(), '/root', 'a HOME that is set is kept');
 });
 
 test('latest must be signed by a run on main', () => {
@@ -282,7 +295,7 @@ test('a failing pull or tag of the verified digest leaves the compose file alone
 		a.request(good);
 		assert.notEqual(a.run().status, 0, dockerFails);
 		assert.equal(a.status().state, 'failed', dockerFails);
-		assert.ok(!a.calls().includes('compose up -d qinqin'), dockerFails);
+		assert.ok(!a.calls().some((c) => c.startsWith('compose up')), dockerFails);
 		assert.match(a.env(), fixedOld, dockerFails);
 	}
 });

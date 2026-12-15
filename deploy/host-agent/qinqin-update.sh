@@ -125,8 +125,8 @@ fi
 
 note=""
 if [ "$verify" = yes ]; then
-	# cosign 2 cannot read the signatures cosign 3 makes; say so instead of
-	# reporting every release as unverifiable.
+	# cosign 2 looks only for legacy signatures by default and finds none on
+	# these releases; say so instead of reporting every release as unverifiable.
 	if "$COSIGN" version 2>&1 | grep -Eq 'GitVersion:[[:space:]]*v?[0-2]\.'; then
 		status failed "cosign 3 or newer is needed to verify the image"
 		exit 1
@@ -141,7 +141,7 @@ if [ "$verify" = yes ]; then
 		status failed "the signature of $image could not be verified (see journalctl -u qinqin-update); nothing was changed"
 		exit 1
 	fi
-	digests=$(printf '%s' "$out" | grep -o '"docker-manifest-digest"[[:space:]]*:[[:space:]]*"sha256:[0-9a-f]\{64\}"' |
+	digests=$(printf '%s' "$out" | grep -o '"image":{"docker-manifest-digest":"sha256:[0-9a-f]\{64\}"}' |
 		grep -o 'sha256:[0-9a-f]*' | sort -u)
 	if [ -z "$digests" ] || [ "$(printf '%s\n' "$digests" | wc -l)" -ne 1 ]; then
 		status failed "cosign named no single verified digest for $image; nothing was changed"
@@ -153,9 +153,9 @@ if [ "$verify" = yes ]; then
 		status failed "docker pull failed"
 		exit 1
 	fi
-	# The tag on this host now names the verified image; compose starts it
-	# (it does not pull an image it has, and the compose file sets no
-	# pull_policy). A later manual pull of the tag is not checked.
+	# The tag on this host now names the verified image, and compose starts
+	# it without pulling (--pull never, whatever pull_policy says). A later
+	# manual pull of the tag is not checked.
 	if ! "$DOCKER" tag "$pinned" "$image"; then
 		status failed "docker tag failed"
 		exit 1
@@ -186,7 +186,12 @@ else
 fi
 
 cd "$COMPOSE_DIR"
-if ! "$DOCKER" compose up -d "$SERVICE"; then
+if [ "$verify" = yes ]; then
+	set -- --pull never "$SERVICE"
+else
+	set -- "$SERVICE"
+fi
+if ! "$DOCKER" compose up -d "$@"; then
 	status failed "docker compose up failed"
 	exit 1
 fi

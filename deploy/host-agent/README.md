@@ -36,5 +36,6 @@ shared directory.
 
 Install [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (version 3 or newer) on the host and the
 agent checks the signature of the requested image in the registry before it changes anything, then pulls and starts
-the digest it checked; set `VERIFY_SIGNATURE=require` in the configuration to refuse updates on a host without cosign. Details:
+the digest it checked; set `VERIFY_SIGNATURE=require` in the configuration to refuse updates on a host without cosign. Install it on the
+system path (`/usr/local/bin`), or set `COSIGN=` to its full path: the service does not see a cosign in a home directory. Details:
 [The signature check](../../docs/wiki/Admin-updates.md#the-host-agent).
