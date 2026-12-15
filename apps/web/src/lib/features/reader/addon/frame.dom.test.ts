@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AddonBrowser } from './browserApi';
-import { acceptPort, frameKey, popupRects, startFrame } from './frame';
+import { acceptPort, frameKey, popupRects, startFrame, watchConnection } from './frame';
+import { readSettings } from './settings';
 
 // The add-on frame's side of the connection (#58): it takes one MessagePort, only from its parent and only with the
 // key in its own URL (a page cannot read a cross-origin frame's URL, so it cannot forge the key).
@@ -121,5 +122,76 @@ describe('startFrame', () => {
 		await vi.waitFor(() => expect(answers).toEqual([{ qinqin: 1, type: 'ready' }]));
 		await started.catch(() => undefined);
 		c.port1.close();
+	});
+});
+
+describe('watchConnection', () => {
+	// Any write of the stored settings used to reload every tab's frame (and its session) at once; only a change of
+	// what the session was built from does now.
+	const booted = {
+		server: 'https://qinqin.example',
+		token: 'qq_fake_token_for_tests',
+		workspaceId: 3,
+		trigger: 'shift'
+	};
+
+	function fakeStore(initial: unknown) {
+		let stored: unknown = initial;
+		let listener: (() => void) | null = null;
+		const browser = {
+			loadSettings: vi.fn(async () => {
+				if (stored instanceof Error) throw stored;
+				return stored;
+			}),
+			onSettingsChange: (fn: () => void) => {
+				listener = fn;
+				return () => (listener = null);
+			}
+		};
+		return {
+			browser,
+			write(next: unknown) {
+				stored = next;
+				listener?.();
+			}
+		};
+	}
+
+	async function reloadsAfter(next: unknown): Promise<boolean> {
+		const store = fakeStore(booted);
+		const reload = vi.fn();
+		watchConnection(store.browser, readSettings(booted), reload);
+		store.write(next);
+		await vi.waitFor(() => expect(store.browser.loadSettings).toHaveBeenCalled());
+		await new Promise((r) => setTimeout(r, 0));
+		return reload.mock.calls.length > 0;
+	}
+
+	it('keeps the frame on a trigger-key change or a write of the same values', async () => {
+		expect(await reloadsAfter({ ...booted, trigger: 'alt' })).toBe(false);
+		expect(await reloadsAfter({ ...booted, trigger: 'none' })).toBe(false);
+		expect(await reloadsAfter({ ...booted })).toBe(false);
+		// The same server written another way reads the same.
+		expect(await reloadsAfter({ ...booted, server: 'https://qinqin.example/' })).toBe(false);
+	});
+
+	it('reloads when the server, the token or the workspace changes, or the settings cannot be read', async () => {
+		expect(await reloadsAfter({ ...booted, server: 'https://other.example' })).toBe(true);
+		expect(await reloadsAfter({ ...booted, token: 'qq_another_fake_token' })).toBe(true);
+		expect(await reloadsAfter({ ...booted, workspaceId: 4 })).toBe(true);
+		expect(await reloadsAfter({ ...booted, workspaceId: null })).toBe(true);
+		expect(await reloadsAfter(undefined)).toBe(true);
+		expect(await reloadsAfter(new Error('storage gone'))).toBe(true);
+	});
+
+	it('stops watching when removed', async () => {
+		const store = fakeStore(booted);
+		const reload = vi.fn();
+		const stop = watchConnection(store.browser, readSettings(booted), reload);
+		stop();
+		store.write({ ...booted, token: 'qq_another_fake_token' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(store.browser.loadSettings).not.toHaveBeenCalled();
+		expect(reload).not.toHaveBeenCalled();
 	});
 });

@@ -19,7 +19,7 @@ import type { AddonBrowser } from './browserApi';
 import { FrameHost } from './frameHost.svelte';
 import { useBrowserLanguage } from './language';
 import { CONNECT, pageMessage, parseFrameMessage, type FrameMessage, type PageMessage, type Rect } from './protocol';
-import { readSettings } from './settings';
+import { readSettings, sameConnection, type AddonSettings } from './settings';
 import { addonFetch } from './transport';
 
 /** frameKey: the key of the frame's URL (`frame.html#<key>`). */
@@ -50,6 +50,27 @@ export function popupRects(root: ParentNode): Rect[] {
 	});
 }
 
+/**
+ * watchConnection calls `reload` when the stored settings change to another server, token or workspace than
+ * `booted` (or cannot be read); a change of the trigger key alone, which only the content script uses, keeps the
+ * frame and its session. Returns the remover.
+ */
+export function watchConnection(
+	browser: Pick<AddonBrowser, 'loadSettings' | 'onSettingsChange'>,
+	booted: AddonSettings,
+	reload: () => void
+): () => void {
+	return browser.onSettingsChange(() => {
+		void browser
+			.loadSettings()
+			.then((raw) => sameConnection(booted, readSettings(raw)))
+			.catch(() => false)
+			.then((same) => {
+				if (!same) reload();
+			});
+	});
+}
+
 /** startFrame boots the frame page into `target`. */
 export async function startFrame(browser: AddonBrowser, target: HTMLElement, win: Window): Promise<void> {
 	applyStartupTheme(null);
@@ -74,7 +95,7 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 
 	await language;
 	const settings = readSettings(await browser.loadSettings());
-	browser.onSettingsChange(() => win.location.reload());
+	watchConnection(browser, settings, () => win.location.reload());
 	if (settings.server === '' || settings.token === '') return;
 	const credentials = { server: settings.server, token: settings.token };
 	win.fetch = addonFetch(win.fetch.bind(win), () => credentials);
