@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { DRILL_IDS, validDrillId } from '#lib/studycore/drills.ts';
 import { memoryStorage } from '#lib/testing/context.ts';
-import { DRILL_LANGUAGES, availableDrillIds } from './applies';
-import { DEV_DRILLS_KEY, DRILLS, availableDrills, devDrills } from './drills';
+import { DEV_DRILLS_KEY, DRILL_LANGUAGES, availableDrillIds } from './applies';
+import { DRILLS, availableDrills, devDrills } from './drills';
 import { sampleDrill } from './sample/sampleDrill';
 
 describe('the drill registry', () => {

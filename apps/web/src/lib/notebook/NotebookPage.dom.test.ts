@@ -17,7 +17,7 @@ vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
 import { goto } from '$app/navigation';
 import type { StudyEventBody } from '#lib/api/types.ts';
 import type { StudyEvent } from '#lib/events/index.ts';
-import { DEV_DRILLS_KEY } from '#lib/features/practice/drills.ts';
+import { DEV_DRILLS_KEY } from '#lib/features/practice/applies.ts';
 import { SESSION_CONFIG_KEY } from '#lib/features/flashcards/session/session.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { historyOf } from '#lib/studycore/readModel.ts';

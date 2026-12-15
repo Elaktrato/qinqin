@@ -5,15 +5,13 @@
 // registered), and it shows the whole path in a real browser before the first drill exists.
 
 import type { DrillDef } from './types';
-import { DEV_DRILLS_KEY, devDrillIds, deviceStorage } from './applies';
+import { devDrillIds } from './applies';
 import { conjugationDrill } from './conjugation/conjugationDrill';
 import { counterReadingsDrill, countersDrill, measureWordsDrill } from './counters/counterDrills';
 import { lookAlikeDrill } from './lookAlikes/lookAlikeDrill';
 import { sampleDrill } from './sample/sampleDrill';
 import { tonePairDrill } from './tonePairs/tonePairDrill';
 import { translationDrill } from './translation/translationDrill';
-
-export { DEV_DRILLS_KEY, deviceStorage };
 
 /** The registered drills, in the order the list shows them. */
 export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([

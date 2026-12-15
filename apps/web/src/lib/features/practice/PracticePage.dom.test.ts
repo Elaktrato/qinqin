@@ -14,7 +14,7 @@ import type { StudyEventBody } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { drillAnswersOf } from '#lib/studycore/drills.ts';
 import type { StudyEvent } from '#lib/events/index.ts';
-import { DEV_DRILLS_KEY } from './drills';
+import { DEV_DRILLS_KEY } from './applies';
 import PracticePage from './PracticePage.svelte';
 
 // A fixed clock: the answers are dated before it, the picks run at it.

@@ -44,7 +44,7 @@ export function devDrillIds(storage: Pick<Storage, 'getItem'> | null): string[] 
 	}
 }
 
-/** availableDrillIds: the ids of the drills that apply to a language (the registered ones, then the flagged harness). */
+/** availableDrillIds: the ids of the drills that apply to a language (registered ones, then the flagged harness). */
 export function availableDrillIds(language: string, storage: Pick<Storage, 'getItem'> | null): string[] {
 	return [...DRILL_IDS, ...devDrillIds(storage)].filter((id) => drillAppliesTo(id)(language));
 }
