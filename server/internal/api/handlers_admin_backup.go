@@ -122,6 +122,10 @@ func (s *adminAPI) handleAdminBackupDownload(w http.ResponseWriter, r *http.Requ
 	metrics.BackupFinished("server", err == nil, time.Since(started))
 	if err != nil {
 		if !tw.wrote {
+			if ctxErr := r.Context().Err(); ctxErr != nil && !errors.Is(err, ctxErr) {
+				// writeInternal logs nothing for a client that is gone.
+				log.Printf("backup: server backup failed: %v", err)
+			}
 			w.Header().Del("Content-Disposition")
 			writeInternal(w, r, err)
 			return

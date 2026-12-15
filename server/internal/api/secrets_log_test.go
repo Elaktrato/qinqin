@@ -67,11 +67,12 @@ func TestLogsNeverHoldSecrets(t *testing.T) {
 	keep(linkSecret(t, r.Body)...)
 
 	// A sign-in that fails inside the server: the typed login name (which
-	// may be a mistyped password) stays out of the logged cause.
+	// may be a mistyped password) and the password stay out of the logged
+	// cause.
 	if err := e.db.Close(); err != nil {
 		t.Fatal(err)
 	}
-	keep("canary-login-name-31")
+	keep("canary-login-name-31", "wrong-canary-password-77")
 	if r := doJSON(t, "POST", e.ts.URL, "/api/auth/login", "", map[string]any{"username": "canary-login-name-31",
 		"password": "wrong-canary-password-77"}); r.StatusCode != 500 {
 		t.Fatalf("login on a closed database: status %d, want 500", r.StatusCode)
