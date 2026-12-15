@@ -1,16 +1,12 @@
 <script lang="ts">
-	import { errorText } from '#lib/api/apiErrors.ts';
-	import { onDestroy, onMount, untrack } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { APP_NAME } from '#lib/frame/app.ts';
 	import { isShell, startIncoming, startNative, type IncomingHandle } from '#lib/native/index.ts';
 	import { setDevicePort } from '#lib/reminders/device/port.ts';
 	import { shellPort } from '#lib/reminders/device/shellPort.ts';
-	import { catalogueLanguage, getLanguage, t } from '#lib/i18n/index.ts';
-	import { browserLanguages, followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
-	import { reloadPage } from '#lib/i18n/reloadPage.ts';
-	import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import FirstWorkspace from '#lib/starter/FirstWorkspace.svelte';
 	import AccountMenu from '#lib/frame/AccountMenu.svelte';
 	import { currentSection, frameSections, homeSection } from '#lib/frame/sections.ts';
@@ -29,11 +25,7 @@
 	import NoticeBanners from '#lib/banners/NoticeBanners.svelte';
 	import OfflineNote from '#lib/frame/OfflineNote.svelte';
 	import { persistOnceNow } from '#lib/pwa/install.ts';
-	import { prepareActiveWorkspace } from '#lib/pwa/prepareRuntime.ts';
 	import { markAppStarted } from '#lib/pwa/bootRetry.ts';
-	import { startReminders } from '#lib/reminders/runtime.ts';
-	import { startPhoneWidget, type PhoneWidgetHandle } from '#lib/home/phoneWidget.ts';
-	import { flushPending } from '#lib/features/scripts/pending.ts';
 	import BrandLink from '#lib/frame/BrandLink.svelte';
 	import LogoutDialog from '#lib/account/LogoutDialog.svelte';
 	import StudyModal from '#lib/features/flashcards/setup/StudyModal.svelte';
@@ -45,6 +37,8 @@
 	import { existingApp, provideApp } from '#lib/context/context.ts';
 	import { createAppContext } from '#lib/context/app.svelte.ts';
 	import { browserDeps } from '#lib/context/deps.ts';
+	import { useShellServices } from '#lib/context/shellEffects.svelte.ts';
+	import { loadShellWorkspaces } from '#lib/context/shellServices.ts';
 
 	// The tab's app context (record 0009): a test may provide one; otherwise
 	// the root layout creates it and disposes it when it unmounts.
@@ -80,9 +74,6 @@
 	let booted = $state(false);
 	// The session (record 0009): the per-user state the shell shows.
 	const session = $derived(app.session);
-	// The session whose app is loaded; guards the effect below against
-	// loading again on unrelated re-runs.
-	let loadedSession: object | null = null;
 	const workspaceError = $derived(session?.workspaces.loadError ?? '');
 
 	const path = $derived(normalizePath(page.url.pathname));
@@ -143,21 +134,27 @@
 	beforeNavigate(({ type }) => {
 		if (type !== 'leave') app.navigated = true;
 	});
-	// The announcements (#320): a full session loads them once and again when the tab comes back into view.
-	$effect(() => {
-		const s = signedIn && !restricted ? session : null;
-		if (s !== null) untrack(() => s.announcements.start());
-	});
-	// The bell (#365): a full session loads the unread count once, when the tab comes back and after each navigation.
-	$effect(() => {
-		const s = signedIn && !restricted ? session : null;
-		if (s !== null) untrack(() => s.inbox.start());
-	});
+	// The bell (#365) loads the unread count again after each navigation.
 	afterNavigate(() => void app.session?.inbox.refresh());
-	// A moderator's warnings (#329): a full session loads them once.
-	$effect(() => {
-		const s = signedIn && !restricted ? session : null;
-		if (s !== null) untrack(() => s.warnings.start());
+	// The services of the app context and its session (lib/context/shellServices.ts): the announcements, the bell,
+	// the warnings, the app's load once per session, the interface language, the offline preparation, the waiting
+	// script answers, reminders, the phone widget, the account's appearance, the time zone and the session event.
+	useShellServices(app, () => booted);
+
+	onMount(async () => {
+		// Installable app: a no-op outside secure contexts (see lib/pwa/register.ts).
+		void persistOnceNow();
+		// The theme list and the device's light/dark switch, signed in or out.
+		void app.theme.start();
+		// The saved `me` of this session first (#485): the app shows at once and `me` refreshes it behind.
+		if (await app.auth.restore().catch(() => false)) booted = true;
+		// Rehydrate the session (qinqin.sessionKey; a legacy qinqin.token moves to the cookie) before guarding.
+		try {
+			await app.auth.loadMe();
+		} catch {
+			// api() has already cleared the token and redirected on 401.
+		}
+		booted = true;
 	});
 
 	// A guard redirect replaces the history entry it leaves: Back from
@@ -180,188 +177,6 @@
 		target.focus();
 	}
 
-	// Loads the workspace list; a failure shows a message with "Try again"
-	// (the session's token stays, so a transient error is recoverable).
-	async function loadShellWorkspaces(): Promise<void> {
-		const workspaces = app.session?.workspaces;
-		if (workspaces === undefined) return;
-		workspaces.loadError = '';
-		try {
-			await workspaces.load();
-		} catch (err) {
-			workspaces.loadError = errorText(err, t('app.workspaces.loadFailed'));
-		}
-	}
-
-	onMount(async () => {
-		// Installable app: a no-op outside secure contexts (see lib/pwa/register.ts).
-		void persistOnceNow();
-		// The theme list and the device's light/dark switch, signed in or out.
-		void app.theme.start();
-		// The saved `me` of this session first (#485): the app shows at once and `me` refreshes it behind.
-		if (await app.auth.restore().catch(() => false)) booted = true;
-		// Rehydrate the session (qinqin.sessionKey; a legacy qinqin.token moves to the cookie) before guarding.
-		try {
-			await app.auth.loadMe();
-		} catch {
-			// api() has already cleared the token and redirected on 401.
-		}
-		booted = true;
-	});
-
-	// Load the app once per session: the workspaces, the feature switches, and
-	// the review outbox (reviews queued while offline drain on whichever route
-	// the user opens). A new session is a new set of objects (record 0009), so
-	// nothing of the previous user is left to drop here.
-	$effect(() => {
-		if (!booted) return;
-		const current = session;
-		if (current === null) {
-			loadedSession = null;
-			return;
-		}
-		// Nothing of the app loads for a restricted session; the effect runs
-		// again when the restriction clears.
-		if (app.auth.restriction !== null) return;
-		if (current === loadedSession) return;
-		loadedSession = current;
-		current.outbox.start();
-		void current.features.load();
-		void current.permissions.load();
-		// Then the decks a default gave this user (#314), into the workspaces just loaded.
-		void loadShellWorkspaces().then(() => {
-			if (!current.alive || !current.workspaces.loaded) return;
-			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
-			void import('#lib/groups/defaults/sessionDecks.ts')
-				.then((m) => m.copyDefaultDecks(current))
-				.catch(() => undefined);
-		});
-	});
-
-	// The interface language of this page load (#297, lib/i18n/interfaceLanguage.ts): once `me` and the workspace
-	// list are in, and whenever the current workspace, its setting or the account setting changes, the current
-	// workspace's language (else the account's) is mirrored and, when its catalogue is not the running one, the page
-	// reloads once under the guard. Until the list loads (offline, a failing list) the start's language stays. A
-	// restricted session loads no workspaces: it follows the account unless a remembered workspace decides the start.
-	$effect(() => {
-		const user = app.auth.user;
-		if (!booted || user === null) return;
-		const restrictedNow = app.auth.restriction !== null;
-		const workspaces = session?.workspaces;
-		if (!restrictedNow && (workspaces === undefined || !workspaces.loaded || workspaces.loadError !== '')) return;
-		const current = restrictedNow ? null : (workspaces?.current ?? null);
-		const storage = app.deps.local();
-		untrack(() =>
-			followInterfaceLanguage(
-				{
-					account: user.interfaceLanguage,
-					workspace: current === null ? null : { id: current.id, settings: current.settings }
-				},
-				{
-					running: getLanguage(),
-					storage,
-					session: app.deps.session(),
-					browser: browserLanguages(),
-					catalogue: catalogueLanguage,
-					reload: reloadPage,
-					remembered: current === null ? rememberedWorkspace(storage) : null
-				}
-			)
-		);
-	});
-
-	// Keep today's study queue available offline: a few seconds after the
-	// active workspace is up, and again whenever the app comes back to the
-	// front (throttled inside; a no-op without a controlling worker).
-	$effect(() => {
-		const id =
-			session?.workspaces.loaded && app.auth.restriction === null
-				? (session.workspaces.current?.id ?? null)
-				: null;
-		if (id === null) return;
-		const run = () => void prepareActiveWorkspace(app);
-		const timer = setTimeout(run, 4000);
-		const onVisible = () => {
-			if (document.visibilityState === 'visible') run();
-		};
-		document.addEventListener('visibilitychange', onVisible);
-		return () => {
-			clearTimeout(timer);
-			document.removeEventListener('visibilitychange', onVisible);
-		};
-	});
-
-	// Offline script answers (#204) wait in the browser; send them when the app starts, when the browser
-	// comes back online and when the app returns to the front, not only when /scripts opens.
-	$effect(() => {
-		const current = session;
-		const id =
-			current?.workspaces.loaded && app.auth.restriction === null
-				? (current.workspaces.current?.id ?? null)
-				: null;
-		if (current === null || id === null) return;
-		const run = () => void flushPending(localStorageOrNull(), id, (events) => current.events.post(events));
-		run();
-		const onVisible = () => {
-			if (document.visibilityState === 'visible') run();
-		};
-		window.addEventListener('online', run);
-		document.addEventListener('visibilitychange', onVisible);
-		return () => {
-			window.removeEventListener('online', run);
-			document.removeEventListener('visibilitychange', onVisible);
-		};
-	});
-
-	function localStorageOrNull(): Storage | null {
-		try {
-			return typeof localStorage === 'undefined' ? null : localStorage;
-		} catch {
-			return null;
-		}
-	}
-
-	// Reminders (#137): facts for the server and local notifications for the Android shell, only for
-	// accounts that turned them on (lib/reminders/runtime.ts reads the row); stops with the session.
-	$effect(() => {
-		const current = session;
-		if (current === null || !current.workspaces.loaded || app.auth.restriction !== null) return;
-		return untrack(() => startReminders(current));
-	});
-
-	// The Android home-screen widget (#468): the current workspace's counts handed to the shell (lib/home/phoneWidget),
-	// sent again when the workspace changes; the session's end (signing out) clears the widget.
-	let phoneWidget: PhoneWidgetHandle | null = null;
-	$effect(() => {
-		const current = session;
-		if (current === null || !current.workspaces.loaded || app.auth.restriction !== null) return;
-		const handle = untrack(() => startPhoneWidget(current, app.offline));
-		phoneWidget = handle;
-		return () => {
-			handle.stop();
-			if (phoneWidget === handle) phoneWidget = null;
-		};
-	});
-	$effect(() => {
-		void session?.workspaces.current?.id;
-		untrack(() => phoneWidget?.request());
-	});
-
-	// The person's appearance row: loaded once per signed-in user (not for a
-	// restricted session); signing out forgets it and keeps what is painted.
-	let themeUser: number | null | undefined = undefined;
-	$effect(() => {
-		const id = booted && signedIn && app.auth.restriction === null ? (app.auth.user?.id ?? null) : null;
-		if (id === themeUser) return;
-		themeUser = id;
-		void app.theme.setUser(id);
-		void app.navLayout.setUser(id);
-		void app.shortcuts.setUser(id);
-		// The installed font pack faces (#97): the list needs a session.
-		if (id === null) app.fonts.clear();
-		else void app.fonts.load();
-	});
-
 	// The `?` overlay (#306): `?` outside a text field opens it (and closes it again); not over another
 	// open dialog. Every key press tells the store a hardware keyboard is likely (the account menu item).
 	function onShortcutKey(e: KeyboardEvent): void {
@@ -371,18 +186,6 @@
 		e.preventDefault();
 		app.shortcuts.overlayOpen = !app.shortcuts.overlayOpen;
 	}
-
-	// Back to the front: another device may have changed the phone navigation or the workspace order.
-	$effect(() => {
-		const onVisible = () => {
-			if (document.visibilityState !== 'visible') return;
-			void app.navLayout.resume();
-			// …and the workspace order (#398).
-			if (app.auth.restriction === null) void app.session?.workspaces.reloadOrder();
-		};
-		document.addEventListener('visibilitychange', onVisible);
-		return () => document.removeEventListener('visibilitychange', onVisible);
-	});
 
 	// The app-wide hanzi font (#97): the saved choice (or the Appearance
 	// preview) sets one stack per script on :root, an installed pack face
@@ -404,24 +207,6 @@
 		const vars = readingVars(preview ?? app.theme.appearance, app.fonts.installed);
 		applyReading(vars, document.documentElement);
 		if (preview === null) saveLastReading(vars);
-	});
-
-	// The learner's time zone history (and, once per account, the browser
-	// zone as its default) loads right after sign-in; every "day" follows it.
-	// Signing out forgets it, so signing in again (same user, no reload)
-	// loads it again instead of falling back to the browser zone.
-	// Not for a restricted session: the zone call would 403 and loop.
-	$effect(() => {
-		void session?.zone.follow(app.auth.restriction === null ? (app.auth.user?.id ?? null) : null);
-	});
-
-	// One session event per workspace per learner day, recorded for whichever
-	// workspace is active once the list is in: the first one at load and any
-	// the user switches to or creates later (receipts keep it once a day).
-	$effect(() => {
-		const id = session?.workspaces.loaded ? (session.workspaces.current?.id ?? null) : null;
-		// The receipt is keyed by the learner day, so wait for the zone to settle.
-		if (id !== null) void session?.events.recordSessionWhenSettled(id);
 	});
 
 	// Re-evaluate on every client-side navigation and auth change, so
@@ -493,7 +278,7 @@
 				{#if workspaceError && signedIn && !restricted}
 					<p class="workspace-error" role="alert">
 						{workspaceError}
-						<button type="button" class="retry" onclick={() => void loadShellWorkspaces()}>
+						<button type="button" class="retry" onclick={() => void loadShellWorkspaces(app.session)}>
 							{t('app.workspaces.retry')}
 						</button>
 					</p>
