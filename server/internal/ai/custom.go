@@ -267,7 +267,18 @@ func b2i(b bool) int {
 // transaction (#583), with the id and the members it changed in "field";
 // one that changes nothing is not.
 func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in CustomPatch) (ProviderSpec, error) {
-	cur, err := c.Get(ctx, id)
+	// Read and write in one transaction (they are immediate): two patches
+	// at once apply one after the other, each against what the other left,
+	// and each row names what it really changed.
+	tx, err := c.DB.BeginTx(ctx, nil)
+	if err != nil {
+		return ProviderSpec{}, err
+	}
+	defer tx.Rollback()
+	cur, err := scanCustom(tx.QueryRowContext(ctx, `SELECT `+customColumns+` FROM ai_custom_providers WHERE id = ?`, id))
+	if errors.Is(err, sql.ErrNoRows) {
+		return ProviderSpec{}, ErrUnknownProvider
+	}
 	if err != nil {
 		return ProviderSpec{}, err
 	}
@@ -300,11 +311,6 @@ func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in C
 	if cur.MaxOutputTokens > 0 {
 		max = cur.MaxOutputTokens
 	}
-	tx, err := c.DB.BeginTx(ctx, nil)
-	if err != nil {
-		return ProviderSpec{}, err
-	}
-	defer tx.Rollback()
 	res, err := tx.ExecContext(ctx, `UPDATE ai_custom_providers SET default_model = ?, vision = ?, structured = ?, max_output_tokens = ? WHERE id = ?`,
 		cur.DefaultModel, b2i(cur.Vision), string(cur.Structured), max, id)
 	if err != nil {

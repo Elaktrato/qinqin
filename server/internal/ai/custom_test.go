@@ -351,3 +351,29 @@ func TestCustomUpdateOfARemovedEndpointIsNotAudited(t *testing.T) {
 		t.Errorf("ai_endpoint_changed rows = %d %v, want 0", n, err)
 	}
 }
+
+// When the audit row cannot be written, nothing is created or changed (#583).
+func TestCustomChangesNeedTheirAuditRow(t *testing.T) {
+	cs, sqlDB := newCustom(t)
+	ctx := context.Background()
+	sp, err := cs.Create(ctx, 1, validInput())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sqlDB.Exec(`CREATE TRIGGER refuse_audit BEFORE INSERT ON auth_audit BEGIN SELECT RAISE(ABORT, 'audit refused'); END`); err != nil {
+		t.Fatal(err)
+	}
+	other := validInput()
+	other.Name = "Other gateway"
+	if _, err := cs.Create(ctx, 1, other); err == nil {
+		t.Error("create without its audit row succeeded")
+	}
+	v := false
+	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{Vision: &v}); err == nil {
+		t.Error("update without its audit row succeeded")
+	}
+	list, err := cs.List(ctx)
+	if err != nil || len(list) != 1 || !list[0].Vision {
+		t.Errorf("endpoints = %+v %v, want the first one unchanged", list, err)
+	}
+}

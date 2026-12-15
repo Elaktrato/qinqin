@@ -49,3 +49,18 @@ func TestEnabledSwitch(t *testing.T) {
 		t.Errorf("audit = %v, want %v", details, want)
 	}
 }
+
+// When the audit row cannot be written, the switch stays as it was (#583).
+func TestSwitchNeedsItsAuditRow(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	if _, err := sqlDB.Exec(`CREATE TRIGGER refuse_audit BEFORE INSERT ON auth_audit BEGIN SELECT RAISE(ABORT, 'audit refused'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := SetEnabled(ctx, sqlDB, false, 0); err == nil {
+		t.Error("switching off without its audit row succeeded")
+	}
+	if on, err := Enabled(ctx, sqlDB); err != nil || !on {
+		t.Errorf("switch = %v %v, want still on", on, err)
+	}
+}

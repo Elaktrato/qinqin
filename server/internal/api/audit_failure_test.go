@@ -53,3 +53,24 @@ func TestDictionaryUploadIs500WhenTheAuditRowFails(t *testing.T) {
 		t.Errorf("dictionaries = %+v, want the uploaded one", list)
 	}
 }
+
+// A group dictionary whose audit row fails answers 500 with the change
+// made (#583): the import stays, and so does a removal.
+func TestGroupDictionaryIs500WhenTheAuditRowFails(t *testing.T) {
+	e := newScopeEnv(t)
+	g := "/api/groups/" + e.group + "/dictionaries"
+	if _, err := e.db.Exec(`CREATE TRIGGER refuse_audit BEFORE INSERT ON auth_audit WHEN NEW.action LIKE 'group_dictionary_%'
+		BEGIN SELECT RAISE(ABORT, 'audit refused'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if code, b := e.upload(t, g, e.ann); code != http.StatusInternalServerError {
+		t.Fatalf("import = %d %s, want 500", code, b)
+	}
+	packID := "~g" + e.group + ".yomitan-qinqin-fixture-yomitan-dictionary"
+	_, dictID := e.headword(t, packID) // installed although the answer was 500
+	e.want(t, "DELETE", g+"/"+itoa(dictID), e.ann, nil, 500)
+	var n int
+	if err := e.db.QueryRow(`SELECT COUNT(*) FROM dictionaries WHERE pack_id = ?`, packID).Scan(&n); err != nil || n != 0 {
+		t.Errorf("the dictionary is still installed after the removal (%d rows)", n)
+	}
+}

@@ -300,3 +300,18 @@ func TestTheAccessRuleUsesTheSafetyHiddenMark(t *testing.T) {
 		t.Errorf("SharedWithSQL does not hold safety.NotHiddenSQL(book)")
 	}
 }
+
+// When the audit row cannot be written, the book stays shared with the group (#583).
+func TestGroupRemovalNeedsItsAuditRow(t *testing.T) {
+	w := newWorld(t)
+	w.shareWith(t, libraryshare.Choice{ID: w.club})
+	if _, err := w.db.Exec(`CREATE TRIGGER refuse_audit BEFORE INSERT ON auth_audit BEGIN SELECT RAISE(ABORT, 'audit refused'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.s.RemoveFromGroup(ctx, w.ann, w.club, w.book.ID); err == nil {
+		t.Error("removal without its audit row succeeded")
+	}
+	if l, _ := w.s.SharedWith(ctx, w.cat); len(l) != 1 {
+		t.Errorf("cat sees %v after the refused removal, want the book", titles(l))
+	}
+}
