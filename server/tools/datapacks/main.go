@@ -145,6 +145,7 @@ func packCmd(lock, packs, outDir, releaseURL string, ids []string, out io.Writer
 	for i, e := range entries {
 		byID[e.ID] = i
 	}
+	var pinned []entry
 	for _, id := range ids {
 		if !idRe.MatchString(id) {
 			return fmt.Errorf("pack: %q is not a pack id", id)
@@ -169,14 +170,23 @@ func packCmd(lock, packs, outDir, releaseURL string, ids []string, out io.Writer
 			byID[id] = len(entries)
 			entries = append(entries, e)
 		}
-		// The directory is what the pin now names: a later fetch keeps it.
-		if err := writeState(packs, id, sum); err != nil {
-			return err
-		}
+		pinned = append(pinned, e)
 		fmt.Fprintf(out, "%-22s %s, %s -> %s\n", id, m.Version, sizeText(size), zipFile)
 	}
 	if err := os.WriteFile(lock, formatLock(entries), 0o644); err != nil {
 		return err
+	}
+	// Only now that the list names them: each directory is a local build the
+	// list pins, which fetch keeps while the pin stands and never replaces
+	// without --force once it does not.
+	for _, e := range pinned {
+		digest, err := contentDigest(filepath.Join(packs, e.ID))
+		if err != nil {
+			return err
+		}
+		if err := writeState(packs, e.ID, state{Origin: originPacked, Archive: e.SHA256, Digest: digest}); err != nil {
+			return err
+		}
 	}
 	fmt.Fprintf(out, "pinned in %s. Upload the zips to the release (see docs/wiki/Data-and-licences.md), then commit the list.\n", lock)
 	return nil

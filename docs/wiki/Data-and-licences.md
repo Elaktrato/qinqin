@@ -93,8 +93,9 @@ any zip that does not match its pin. A pack folder that already matches its pin 
    uploads every zip that is not published yet whose pack folder is in that commit; run by hand, `source_ref` names a
    branch whose `plugins/data/<id>` holds the pack instead.
 
-`make data` never replaces a pack folder it did not write, or one changed since it wrote it (a local rebuild not
-pinned yet); `--force` does.
+`make data` replaces only a pack folder it unpacked itself and nobody changed since. A folder it did not unpack, a
+local build pinned with `pack`, or a fetched pack changed afterwards is kept or refused with a message; `--force`
+replaces it.
 
 ## The HSK lists
 

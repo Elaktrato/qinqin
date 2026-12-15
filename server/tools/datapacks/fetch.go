@@ -42,20 +42,63 @@ type fetcher struct {
 	Pause time.Duration
 }
 
-func readState(packs, id string) string {
-	raw, err := os.ReadFile(filepath.Join(packs, stateDir, id))
-	if err != nil {
-		return ""
-	}
-	return strings.TrimSpace(string(raw))
+// state records what the tool last wrote into a pack directory: Origin
+// "fetched" (unpacked from the pinned zip Archive) or "packed" (a local build
+// pinned with pack), and Digest, the digest of the directory's files then.
+type state struct {
+	Origin  string
+	Archive string
+	Digest  string
 }
 
-func writeState(packs, id, sum string) error {
+const (
+	originFetched = "fetched"
+	originPacked  = "packed"
+)
+
+func readState(packs, id string) state {
+	raw, err := os.ReadFile(filepath.Join(packs, stateDir, id))
+	if err != nil {
+		return state{}
+	}
+	f := strings.Split(strings.TrimSpace(string(raw)), "\t")
+	if len(f) != 3 {
+		return state{}
+	}
+	return state{Origin: f[0], Archive: f[1], Digest: f[2]}
+}
+
+func writeState(packs, id string, st state) error {
 	dir := filepath.Join(packs, stateDir)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(dir, id), []byte(sum+"\n"), 0o644)
+	return os.WriteFile(filepath.Join(dir, id), []byte(st.Origin+"\t"+st.Archive+"\t"+st.Digest+"\n"), 0o644)
+}
+
+// contentDigest is the SHA-256 of the sorted list of a pack directory's files
+// with each file's SHA-256: it changes when any file does, and unlike the zip
+// it does not depend on the Go that compresses.
+func contentDigest(dir string) (string, error) {
+	files, err := packFiles(dir)
+	if err != nil {
+		return "", err
+	}
+	h := sha256.New()
+	for _, rel := range files {
+		f, err := os.Open(filepath.Join(dir, filepath.FromSlash(rel)))
+		if err != nil {
+			return "", err
+		}
+		fh := sha256.New()
+		_, err = io.Copy(fh, f)
+		f.Close()
+		if err != nil {
+			return "", err
+		}
+		fmt.Fprintf(h, "%s\x00%x\n", rel, fh.Sum(nil))
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
 func isDir(p string) bool {
@@ -66,8 +109,9 @@ func isDir(p string) bool {
 // fetchAll makes every entry's pack directory under packs match its pin:
 // a current pack is left alone, any other is downloaded (or taken from the
 // folder from, where <id>.zip waits), checked by size and SHA-256, unpacked
-// and put in place of the old one. A directory the tool did not write (no
-// state) is refused unless force: it may be a local build.
+// and put in place of the old one. Only a directory the tool unpacked and
+// nobody changed since is replaced; any other is kept or refused unless
+// force (it may be a local build).
 func (f *fetcher) fetchAll(ctx context.Context, packs, from string, entries []entry, force bool) error {
 	if err := os.MkdirAll(packs, 0o755); err != nil {
 		return err
@@ -82,9 +126,16 @@ func (f *fetcher) fetchAll(ctx context.Context, packs, from string, entries []en
 
 func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, force bool) error {
 	dir := filepath.Join(packs, e.ID)
-	state := readState(packs, e.ID)
-	if state == e.SHA256 && isDir(dir) {
-		if _, err := os.Stat(filepath.Join(dir, "manifest.json")); err == nil {
+	st := readState(packs, e.ID)
+	exists := false
+	if _, err := os.Lstat(dir); err == nil {
+		exists = true
+	}
+	var digest string
+	var derr error
+	if exists {
+		digest, derr = contentDigest(dir)
+		if derr == nil && digest == st.Digest && st.Archive == e.SHA256 {
 			fmt.Fprintf(f.Log, "%-22s up to date (%s)\n", e.ID, e.Version)
 			return nil
 		}
@@ -99,24 +150,28 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 		return err
 	}
 	defer os.RemoveAll(work)
-	if _, err := os.Lstat(dir); err == nil {
+	if exists {
 		// A directory that already is the pinned pack (a checkout from before
-		// #421, or a pack built here) is kept and recorded.
-		_, sum, zerr := buildZip(dir, e.ID, filepath.Join(work, "current.zip"))
-		if zerr == nil && sum == e.SHA256 {
+		// #421, or a pack built here and pinned) is kept and recorded.
+		if _, sum, zerr := buildZip(dir, e.ID, filepath.Join(work, "current.zip")); zerr == nil && sum == e.SHA256 && derr == nil {
 			fmt.Fprintf(f.Log, "%-22s up to date (%s)\n", e.ID, e.Version)
-			return writeState(packs, e.ID, e.SHA256)
+			return writeState(packs, e.ID, state{Origin: originFetched, Archive: e.SHA256, Digest: digest})
 		}
-		// Only what this tool wrote, unchanged, is replaced: anything else may
-		// be a local build. A folder without a manifest holds no pack
-		// (leftovers of a pack git no longer tracks) and is replaced.
-		if _, merr := os.Stat(filepath.Join(dir, "manifest.json")); merr == nil && !force {
+		// Only a pack this tool unpacked, unchanged since, is replaced:
+		// anything else (a local build, a rebuild, other files) is someone's
+		// work.
+		if !force {
 			switch {
-			case zerr != nil:
-				return fmt.Errorf("%s cannot be compared with its pin (%v): fix it, move it away, or pass --force to replace it", dir, zerr)
-			case state == "":
+			case derr != nil:
+				return fmt.Errorf("%s cannot be checked (%v): fix it, move it away, or pass --force to replace it", dir, derr)
+			case st.Origin == originFetched && st.Archive == e.SHA256:
+				fmt.Fprintf(f.Log, "%-22s changed locally since it was fetched, kept (--force replaces it)\n", e.ID)
+				return nil
+			case st.Origin == "":
 				return fmt.Errorf("%s exists but was not fetched by this tool (a local build?): move it away, or pass --force to replace it", dir)
-			case sum != state:
+			case st.Origin == originPacked:
+				return fmt.Errorf("%s is a local build pinned with pack that the list no longer names: move it away, or pass --force to replace it", dir)
+			case digest != st.Digest:
 				return fmt.Errorf("%s changed since it was fetched (a local rebuild?): pin it with `go run ./tools/datapacks pack`, move it away, or pass --force to replace it", dir)
 			}
 		}
@@ -150,7 +205,11 @@ func (f *fetcher) fetchOne(ctx context.Context, packs, from string, e entry, for
 	if err := os.Rename(stage, dir); err != nil {
 		return err
 	}
-	if err := writeState(packs, e.ID, e.SHA256); err != nil {
+	digest, err = contentDigest(dir)
+	if err != nil {
+		return err
+	}
+	if err := writeState(packs, e.ID, state{Origin: originFetched, Archive: e.SHA256, Digest: digest}); err != nil {
 		return err
 	}
 	fmt.Fprintf(f.Log, "%-22s %s, %s\n", e.ID, e.Version, sizeText(e.Bytes))

@@ -247,7 +247,7 @@ func TestFetchDownloadsChecksAndKeepsCurrentPacks(t *testing.T) {
 	if b, err := os.ReadFile(filepath.Join(packs, "demo", "data.json")); err != nil || string(b) != "[1,2,3]" {
 		t.Fatalf("data.json = %q, %v", b, err)
 	}
-	if readState(packs, "demo") != e.SHA256 {
+	if readState(packs, "demo").Archive != e.SHA256 {
 		t.Error("no state written")
 	}
 	n := rel.requests.Load()
@@ -321,7 +321,7 @@ func TestFetchAdoptsADirectoryThatIsThePinnedPack(t *testing.T) {
 	if rel.requests.Load() != 0 {
 		t.Error("downloaded a pack that was already in place")
 	}
-	if readState(packs, "demo") != e.SHA256 {
+	if readState(packs, "demo").Archive != e.SHA256 {
 		t.Error("the pack was not recorded")
 	}
 }
@@ -363,7 +363,7 @@ func TestPackPinsAndCheckVerifies(t *testing.T) {
 	if want := defaultBaseURL + "/data-2026-12-15/demo.zip"; entries[0].URL != want {
 		t.Errorf("url = %s, want %s", entries[0].URL, want)
 	}
-	if readState(packs, "demo") != entries[0].SHA256 {
+	if st := readState(packs, "demo"); st.Archive != entries[0].SHA256 || st.Origin != originPacked {
 		t.Error("pack did not record the directory as current")
 	}
 	if err := run(context.Background(), []string{"check", "--root", root}, &out); err != nil {
@@ -406,17 +406,20 @@ func TestCommittedListMatchesThePacks(t *testing.T) {
 	}
 }
 
-func TestFetchReplacesAFolderWithoutAPack(t *testing.T) {
+func TestFetchKeepsAFolderItDidNotWrite(t *testing.T) {
 	_, srv, e := published(t, "demo", "1")
 	packs := t.TempDir()
 	os.MkdirAll(filepath.Join(packs, "demo"), 0o755)
-	os.WriteFile(filepath.Join(packs, "demo", "leftover.txt"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(packs, "demo", "notes.txt"), []byte("x"), 0o644)
 	f := &fetcher{Client: srv.Client(), Log: io.Discard}
-	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err != nil {
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err == nil {
+		t.Fatal("a folder the tool did not write was replaced without --force")
+	}
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, true); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Stat(filepath.Join(packs, "demo", "leftover.txt")); err == nil {
-		t.Error("the leftover folder was not replaced")
+	if _, err := os.Stat(filepath.Join(packs, "demo", "notes.txt")); err == nil {
+		t.Error("--force did not replace the folder")
 	}
 }
 
@@ -437,5 +440,60 @@ func TestFetchKeepsALocalRebuild(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(filepath.Join(packs, "demo", "data.json")); string(b) != "[4]" {
 		t.Error("the rebuild was replaced")
+	}
+}
+
+func TestFetchKeepsALocalChangeUnderTheSamePin(t *testing.T) {
+	rel, srv, e := published(t, "demo", "1")
+	packs := filepath.Join(t.TempDir(), "data")
+	var log bytes.Buffer
+	f := &fetcher{Client: srv.Client(), Log: &log}
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err != nil {
+		t.Fatal(err)
+	}
+	n := rel.requests.Load()
+	os.WriteFile(filepath.Join(packs, "demo", "data.json"), []byte("[9]"), 0o644)
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(log.String(), "changed locally") || rel.requests.Load() != n {
+		t.Errorf("log = %q, requests %d -> %d", log.String(), n, rel.requests.Load())
+	}
+}
+
+func TestFetchNeverReplacesAPackedBuildWhoseListWasReverted(t *testing.T) {
+	_, srv, e := published(t, "demo", "1")
+	root := t.TempDir()
+	packs := filepath.Join(root, "plugins", "data")
+	lock := filepath.Join(packs, lockName)
+	f := &fetcher{Client: srv.Client(), Log: io.Discard}
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(lock, formatLock([]entry{e}), 0o644)
+	os.WriteFile(filepath.Join(packs, "demo", "data.json"), []byte("[5]"), 0o644)
+	if err := run(context.Background(), []string{"pack", "--root", root, "--release", "data-2026-12-16", "demo"}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	// git checkout of the list: the old pin again.
+	if err := f.fetchAll(context.Background(), packs, "", []entry{e}, false); err == nil {
+		t.Fatal("a packed local build was replaced")
+	}
+	if b, _ := os.ReadFile(filepath.Join(packs, "demo", "data.json")); string(b) != "[5]" {
+		t.Error("the local build is gone")
+	}
+}
+
+func TestPackWritesNoStateWhenAPackFails(t *testing.T) {
+	root := t.TempDir()
+	packs := filepath.Join(root, "plugins", "data")
+	writePack(t, packs, "aa", "1", nil)
+	bb := writePack(t, packs, "bb", "1", nil)
+	os.Remove(filepath.Join(bb, "LICENSE"))
+	if err := run(context.Background(), []string{"pack", "--root", root, "--release", "data-2026-12-16", "aa", "bb"}, io.Discard); err == nil {
+		t.Fatal("pack passed a pack without LICENSE")
+	}
+	if st := readState(packs, "aa"); st.Origin != "" {
+		t.Errorf("state written for aa: %+v", st)
 	}
 }
