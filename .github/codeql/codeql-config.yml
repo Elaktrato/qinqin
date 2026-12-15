@@ -1,0 +1,13 @@
+# CodeQL configuration for .github/workflows/codeql.yml. paths-ignore applies to the languages extracted without a
+# build (javascript-typescript, java-kotlin with build-mode none); Go is extracted from `go build` in server/.
+name: qinqin CodeQL
+
+paths-ignore:
+  # Plans and handoffs of past work (docs/superpowers/README.md), and the data packs.
+  - docs/superpowers
+  - plugins
+  # Dependencies and build output, should they exist in the checkout.
+  - "**/node_modules"
+  - "**/.svelte-kit"
+  - "**/build"
+  - "**/dist"
