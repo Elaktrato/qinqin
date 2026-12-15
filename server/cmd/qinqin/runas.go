@@ -298,6 +298,9 @@ func handOverHostDirsOnly(getenv func(string) string, data string, uid, gid int)
 			log.Printf("QINQIN_RUN_AS: %s is not handed over (%v); run chown %d:%d on it on the host", dir, err, uid, gid)
 			continue
 		}
+		if n := rootArchives(dir); n > 0 {
+			log.Printf("QINQIN_RUN_AS: %d qinqin-backup-* entries in %s still belong to root (only the directory changes hands after the first start); run chown %d:%d on them on the host to restore from them", n, dir, uid, gid)
+		}
 		if _, err := handOverDirOnly(dir, 0, uid, gid); err != nil {
 			log.Printf("QINQIN_RUN_AS: could not give %s to uid %d (%v); run chown %d:%d on it on the host", dir, uid, err, uid, gid)
 		} else {
@@ -351,6 +354,8 @@ func handOverAll(getenv func(string) string, data string, uid, gid int) string {
 				// either, reached through a path root does not control.
 				if dir == backupLocal {
 					backupLocal = ""
+				} else {
+					agentDir = ""
 				}
 				continue
 			}

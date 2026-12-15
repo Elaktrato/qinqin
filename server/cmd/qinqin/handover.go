@@ -312,6 +312,24 @@ func handArchive(root *os.Root, name string, from, uid, gid int) (changed, linke
 	return 1, 0, nil
 }
 
+// rootArchives counts the qinqin-backup-* entries in dir that root owns
+// (read only, nothing changed).
+func rootArchives(dir string) int {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return 0
+	}
+	n := 0
+	for _, e := range entries {
+		if strings.HasPrefix(e.Name(), "qinqin-backup-") {
+			if o, ok := ownerOf(filepath.Join(dir, e.Name())); ok && o == 0 {
+				n++
+			}
+		}
+	}
+	return n
+}
+
 // handOverDirOnly gives dir itself, not what is in it, to uid:gid when from
 // owns it: the host agent's shared directory, whose entries the agent treats
 // as the container's anyway (deploy/host-agent/README.md).
