@@ -263,3 +263,27 @@ func TestAddressWinsOverTheStoredPublicURL(t *testing.T) {
 		t.Errorf("without mail settings: %q, want Address", got)
 	}
 }
+
+// A mail whose build panics is logged and dropped; the worker keeps sending
+// the mails after it (#596).
+func TestQueueSurvivesAPanickingBuild(t *testing.T) {
+	fake, _ := mailtest.New(mailtest.Options{})
+	defer fake.Close()
+	sink := &logSink{}
+	s := svcFor(t, fake, sink)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go s.Run(ctx)
+	bad := Job{Kind: KindLoginCode, UserID: 1, To: "bob@example.com",
+		Build: func(context.Context, Config) (TemplateData, bool) { panic("build exploded") }}
+	if !s.Enqueue(bad) {
+		t.Fatal("enqueue refused")
+	}
+	if !s.Enqueue(Job{Kind: KindLoginCode, UserID: 2, To: "bob@example.com", Data: TemplateData{Code: "654321"}}) {
+		t.Fatal("enqueue refused")
+	}
+	wait(t, func() bool { return len(fake.Messages()) == 1 })
+	if !strings.Contains(sink.all(), "mail: deliver kind=login_code: panicked: build exploded") {
+		t.Errorf("no panic line in the log: %s", sink.all())
+	}
+}

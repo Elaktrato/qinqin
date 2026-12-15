@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"time"
 
+	"qinqin/internal/periodic"
 	"qinqin/internal/reminders"
 	"qinqin/internal/studyday"
 )
@@ -101,14 +102,7 @@ func (p *Pusher) Run(ctx context.Context) {
 	if every <= 0 {
 		every = reminders.DefaultEvery
 	}
-	for {
-		p.Tick(ctx)
-		select {
-		case <-ctx.Done():
-			return
-		case <-time.After(every):
-		}
-	}
+	periodic.Job{Name: "notify: held pushes", Every: every, Logf: p.logf, Pass: p.Tick}.Run(ctx)
 }
 
 // Tick tells about new challenge phases (challengePass), then sends each

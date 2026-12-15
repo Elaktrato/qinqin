@@ -11,6 +11,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
 	"qinqin/internal/offsite"
+	"qinqin/internal/periodic"
 	"qinqin/internal/randx"
 	"qinqin/internal/update"
 )
@@ -445,7 +446,9 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 		defer release()
 		ctx, cancel := context.WithTimeout(parent, update.TriggerLimit)
 		defer cancel()
-		err := s.apply.provider.Trigger(ctx, treq)
+		// A panicking provider is a refused trigger, so the attempt is not
+		// recorded as sent (#596).
+		err := periodic.Call("update: trigger", log.Printf, func() error { return s.apply.provider.Trigger(ctx, treq) })
 		defer func() { done <- err }() // after the record, so the answer and the log agree
 		if parent.Err() != nil {
 			return // shutting down: most likely the update itself
@@ -606,7 +609,11 @@ func (s *adminAPI) handleRunSeed(w http.ResponseWriter, r *http.Request) {
 	}
 	actor := admin.ID
 	s.goBackground(func() {
-		n, err := s.apply.reseeder.Run(parent)
+		var n int
+		err := periodic.Call("update: seed", log.Printf, func() (err error) {
+			n, err = s.apply.reseeder.Run(parent)
+			return err
+		})
 		if err != nil {
 			log.Printf("update: seed after the update: %v", err)
 		}

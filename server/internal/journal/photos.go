@@ -14,6 +14,7 @@ import (
 	"github.com/oklog/ulid/v2"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/periodic"
 )
 
 // MaxPendingPhotos is the number of open photo drafts a user may have.
@@ -305,15 +306,5 @@ func RunJanitor(ctx context.Context, p Photos, l *ai.Limiter, every time.Duratio
 			}
 		}
 	}
-	sweep()
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-			sweep()
-		}
-	}
+	periodic.Job{Name: "journal janitor", Every: every, Logf: logf, Pass: func(context.Context) { sweep() }}.Run(ctx)
 }

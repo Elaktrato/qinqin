@@ -105,6 +105,17 @@ func (r *Runner) Begin(ctx context.Context, kind, trigger string, by int64) (*Jo
 		r.running = false
 		r.mu.Unlock()
 	}
+	// A panic before the job is handed out frees the runner again (and the
+	// server backup slot, once taken), then goes on to the caller's
+	// recovery (#596).
+	release := func() {}
+	defer func() {
+		if p := recover(); p != nil {
+			release()
+			unlock()
+			panic(p)
+		}
+	}()
 	ready, err := r.Store.Prepare(ctx, r.Net)
 	if err != nil {
 		unlock()
@@ -123,7 +134,6 @@ func (r *Runner) Begin(ctx context.Context, kind, trigger string, by int64) (*Jo
 		}
 		return nil, err
 	}
-	release := func() {}
 	if kind == KindBackup && r.Exclusive != nil {
 		rel, ok := r.Exclusive()
 		if !ok {
@@ -190,6 +200,11 @@ func (j *Job) Backup(ctx context.Context) (err error) {
 	var object string
 	var size int64
 	defer func() {
+		if p := recover(); p != nil {
+			// Recorded as a failure, then passed on to the caller's recovery (#596).
+			j.finish(fail(CodeBackup, fmt.Errorf("panic: %v", p)), object, size)
+			panic(p)
+		}
 		if err != nil && ctx.Err() != nil {
 			err = fail(CodeInterrupted, err)
 		}
@@ -291,6 +306,11 @@ func (j *Job) RestoreTest(ctx context.Context, passphrase string) (err error) {
 	var object string
 	var downloaded int64
 	defer func() {
+		if p := recover(); p != nil {
+			// Recorded as a failure, then passed on to the caller's recovery (#596).
+			j.finish(fail(CodeBackup, fmt.Errorf("panic: %v", p)), object, downloaded)
+			panic(p)
+		}
 		if err != nil && ctx.Err() != nil {
 			err = fail(CodeInterrupted, err)
 		}

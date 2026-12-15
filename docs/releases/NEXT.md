@@ -260,6 +260,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every call between the web app and the phone (and its answer) to the system log, which also meant copying large
   answers such as read-aloud audio and backup files once more just to log them. Before the page appears, the app's
   view now shows qinqin's Day or Night colour instead of white.
+- **A failing background job no longer stops the server (#596).** The janitors and the other jobs that run on a
+  timer (session and photo clean-up, reminders, held pushes, announcement mails, the inactive account policy, the
+  off-site backup schedule, the rule-table watch, the upload sweeper) now share one loop. If one pass of a job
+  crashes, the server logs it with the details and the job runs again at its next interval, instead of the whole
+  server exiting.
 
 ## Dependencies
 

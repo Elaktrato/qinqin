@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"qinqin/internal/mail"
+	"qinqin/internal/periodic"
 )
 
 // Sender sends one announcement mail; *mail.Service is one.
@@ -60,18 +61,11 @@ func (m *Mailer) Run(ctx context.Context) {
 	if every <= 0 {
 		every = DefaultMailEvery
 	}
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
+	periodic.Job{Name: "announcements: mail run", Every: every, Logf: m.logf, Pass: func(ctx context.Context) {
 		if err := m.Tick(ctx); err != nil && ctx.Err() == nil {
 			m.logf("announcements: mail run: %v", err)
 		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-		}
-	}
+	}}.Run(ctx)
 }
 
 type pending struct {

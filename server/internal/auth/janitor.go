@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"fmt"
 	"time"
+
+	"qinqin/internal/periodic"
 )
 
 // AuditRetention is how long auth_audit rows are kept.
@@ -66,15 +68,5 @@ func RunJanitor(ctx context.Context, sqlDB *sql.DB, every time.Duration, logf fu
 			logf("auth janitor: removed %d idle sessions, %d old audit rows", s, a)
 		}
 	}
-	sweep()
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-			sweep()
-		}
-	}
+	periodic.Job{Name: "auth janitor", Every: every, Logf: logf, Pass: func(context.Context) { sweep() }}.Run(ctx)
 }
