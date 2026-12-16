@@ -20,7 +20,8 @@ export type PackType =
 	| 'course'
 	| 'origins'
 	| 'pitch'
-	| 'speech';
+	| 'speech'
+	| 'glyph-forms';
 
 /** One theme of a staged theme pack with its measured contrast (docs/contracts/themes/README.md, Contrast). */
 export interface StagedTheme {

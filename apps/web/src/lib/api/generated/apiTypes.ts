@@ -825,6 +825,7 @@ export interface ApiAnswers {
 	'POST /api/entries/{id}/examples': GenerationResult;
 	'DELETE /api/entries/{id}/examples/{draftId}': void;
 	'POST /api/entries/{id}/examples/{draftId}/keep': Sentence;
+	'GET /api/entries/{id}/glyph-forms': GlyphFormsAnswer;
 	'GET /api/entries/{id}/homophones': {
 		homophones: CompoundWord[];
 	};
@@ -886,6 +887,7 @@ export interface ApiAnswers {
 	'PUT /api/friends/{userId}/goal': void;
 	'PUT /api/friends/{userId}/mute': void;
 	'POST /api/friends/{userId}/nudges': void;
+	'GET /api/glyph-form-packs': GlyphFormPackBody[];
 	'GET /api/grammar': PackInfo[];
 	'GET /api/grammar/{pack}/{lesson}': LessonView;
 	'GET /api/groups': {
@@ -3674,6 +3676,31 @@ export interface Gloss {
 	word: string;
 	reading: string;
 	meaning: string;
+}
+
+export interface GlyphFormBody {
+	script: string;
+	of: string;
+	svg: string;
+	author: string;
+	license: string;
+	page: string;
+	packId: string;
+}
+
+export interface GlyphFormPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	forms: number;
+	characters: number;
+}
+
+export interface GlyphFormsAnswer {
+	forms: GlyphFormBody[];
 }
 
 export interface Goal {

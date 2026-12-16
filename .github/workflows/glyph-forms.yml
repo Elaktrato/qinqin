@@ -1,0 +1,74 @@
+name: glyph-forms
+
+# Builds the glyph-forms pack (#312) from Wikimedia Commons' Ancient Chinese characters project with
+# `go run ./tools/glyphforms` (every file's licence read from its own Commons page) and uploads the pack folder as a
+# workflow artifact, with its REPORT.md (coverage) in the job summary. Nothing is published or committed: a
+# maintainer downloads the artifact, reads its ATTRIBUTION.md and REPORT.md, and ships it as a remote pack
+# (`go run ./tools/datapacks pack`, docs/wiki/Data-and-licences.md). A pull request that changes the tool runs it when
+# labelled `glyph-forms`, so the snapshot it would take is visible before the merge.
+on:
+  # A crawl takes over an hour, and a pull_request path filter matches the whole pull request, not the push: so a
+  # pull request runs it only when it gets the label `glyph-forms` (add it again for a new snapshot).
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'glyph-forms'
+    # One crawl of Commons at a time per branch: labelling glyph-forms again replaces a running pull-request build.
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a crawl.
+    concurrency:
+      group: glyph-forms-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # Only Unihan (for the variants): the other remote packs are not needed, and glyph-forms itself may be pinned
+      # before its zip is published.
+      - name: Download and check Unihan
+        working-directory: server
+        run: go run ./tools/datapacks fetch unihan
+      - name: Build the pack from Commons
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/glyphforms --out "$RUNNER_TEMP/packs/glyph-forms"
+          cat "$RUNNER_TEMP/packs/glyph-forms/REPORT.md" "$RUNNER_TEMP/packs/glyph-forms/ATTRIBUTION.md" >> "$GITHUB_STEP_SUMMARY"
+      # The zip a data release serves and the line that pins it in plugins/data/remote-packs.tsv: the pack is built
+      # from Commons as it is today, so only this run's zip matches this run's pin line.
+      - name: Build the release zip and its pin
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          # This snapshot replaces the pinned one (which may not be published yet, as on the PR that pins it).
+          sed -i '/^glyph-forms\t/d' ../plugins/data/remote-packs.tsv
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" glyph-forms
+          pin="$(grep -P '^glyph-forms\t' ../plugins/data/remote-packs.tsv)"
+          printf 'pin: %s\n' "$pin"
+          printf '\n## Pin\n\nUpload `glyph-forms.zip` from the `glyph-forms-release` artifact to the pre-release `%s`, and pin it with this line in plugins/data/remote-packs.tsv:\n\n```\n%s\n```\n' "$release" "$pin" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the pack
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: glyph-forms
+          path: ${{ runner.temp }}/packs/glyph-forms
+          retention-days: 30
+      - name: Upload the release zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: glyph-forms-release
+          path: ${{ runner.temp }}/release/glyph-forms.zip
+          retention-days: 30
