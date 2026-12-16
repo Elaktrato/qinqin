@@ -14,7 +14,7 @@ import type { Course, CourseInfo } from '../api/courses';
 import type { ComponentIndex } from '../api/components';
 import type { StrokeShapes } from '../api/strokeShapes';
 import type { StarterEntry } from '../api/frequency';
-import type { EntryBase, EntryBaseRow } from '../api/types';
+import type { EntryBase, EntryBaseRow, Scheme } from '../api/types';
 import type { Slot } from '../audio/source';
 import type { JournalEntries } from '../features/journal/journalEntries.svelte';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
@@ -98,8 +98,14 @@ export class EntryBasesCache {
 	}
 }
 
-/** SchemeCache: a per-session cache (record 0009). */
+/** SchemeCache: each scheme's level characters by scheme id (api/schemes.ts fetchSchemeCharacters), per session (record 0009). */
 export class SchemeCache extends Loader<number, SchemeLevelMembers[]> {}
+
+/**
+ * SchemeListCache: the installed level schemes (api/schemes.ts getSchemes), per session (record 0009); one key,
+ * since the list is workspace-independent. Installing or removing a pack forgets it (api/schemes.ts forgetSchemes).
+ */
+export class SchemeListCache extends Loader<'all', Scheme[]> {}
 
 /** ClipCache: the session's fetched clips (record 0009); its end revokes their object URLs. */
 export class ClipCache {
@@ -133,17 +139,12 @@ export class StarterCache {
 	}
 }
 
-/** LevelItemsCache: the session's loaded levels and its request slots (record 0009). */
-export class LevelItemsCache {
-	readonly loaded = new Map<string, EntryBase[]>();
-	readonly inflight = new Map<string, Promise<EntryBase[]>>();
+/** LevelItemsCache: the session's loaded levels by deck key and its request slots (record 0009). */
+export class LevelItemsCache extends Loader<string, EntryBase[]> {
+	/** The loads waiting for a request slot (features/flashcards/decks/systemDeckItems.ts). */
 	readonly waiting: (() => void)[] = [];
+	/** The requests under way; a clear leaves the slots alone, so a request still running releases its own. */
 	running = 0;
-
-	clear(): void {
-		this.loaded.clear();
-		this.inflight.clear();
-	}
 }
 
 /** JournalEntriesCache: the session's column stores, one per workspace (record 0009). */
@@ -257,6 +258,8 @@ export class SessionCaches {
 	readonly strokeShapes = new StrokeShapesCache();
 	readonly entryBases = new EntryBasesCache();
 	readonly schemes = new SchemeCache();
+	/** The installed level schemes (api/schemes.ts getSchemes). */
+	readonly schemeList = new SchemeListCache();
 	readonly clips = new ClipCache();
 	/** Profile pictures (api/avatar.ts avatarObjectUrl). */
 	readonly avatars = new AvatarCache();
@@ -294,6 +297,7 @@ export class SessionCaches {
 			this.strokeShapes,
 			this.entryBases,
 			this.schemes,
+			this.schemeList,
 			this.clips,
 			this.avatars,
 			this.starters,

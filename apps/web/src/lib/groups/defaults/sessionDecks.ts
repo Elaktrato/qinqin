@@ -17,7 +17,7 @@ export function copyDefaultDecks(session: Session): Promise<number> {
 		workspaces: () => session.workspaces.list,
 		alive: () => session.alive,
 		async addLevel(workspaceId, language, wanted) {
-			const deck = levelDecks(await getSchemes(), language).find(
+			const deck = levelDecks(await getSchemes(session.caches.schemeList), language).find(
 				(d) => d.packId === wanted.packId && d.level === wanted.level
 			);
 			if (deck === undefined) throw new DeckUnavailable();
