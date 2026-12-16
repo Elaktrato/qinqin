@@ -15,7 +15,7 @@ const comprehensionPassage = "他昨天去了北京。他很高兴。"
 // before they reach the learner, and a short answer judged.
 func TestComprehensionQuestionsAndJudge(t *testing.T) {
 	e := newJournalEnv(t, ai.Fake{}, true)
-	ask := map[string]any{"language": "zh", "level": "beginner", "text": comprehensionPassage}
+	ask := map[string]any{"language": "zh", "level": "beginner", "text": comprehensionPassage, "explanationLanguage": "de"}
 	var got struct {
 		Provider, Model string
 		Questions       []comprehension.Question
@@ -50,8 +50,9 @@ func TestComprehensionQuestionsAndJudge(t *testing.T) {
 		t.Errorf("empty answer = %d", st)
 	}
 	for name, body := range map[string]map[string]any{
-		"unknown level": {"language": "zh", "level": "expert", "text": comprehensionPassage},
-		"no language":   {"language": "", "level": "beginner", "text": comprehensionPassage},
+		"unknown level":                 {"language": "zh", "level": "expert", "text": comprehensionPassage},
+		"no language":                   {"language": "", "level": "beginner", "text": comprehensionPassage},
+		"unlisted explanation language": {"language": "zh", "level": "beginner", "text": comprehensionPassage, "explanationLanguage": "zh"},
 	} {
 		if r := doJSON(t, http.MethodPost, e.url, "/api/reader/comprehension", e.token, body); r.StatusCode != 400 {
 			t.Errorf("%s = %d", name, r.StatusCode)

@@ -118,7 +118,7 @@
 	"journal.margin.label": "Rand",
 	"journal.margin.listOnly": "Nicht im Text verortet",
 	"journal.margin.mistakes": "{count, plural, one {# Fehler} other {# Fehler}}",
-	"journal.margin.notMistakes": "{count, plural, one {# kein Fehler} other {# keine Fehler}}",
+	"journal.margin.notMistakes": "{count, plural, one {# als kein Fehler markiert} other {# als kein Fehler markiert}}",
 	"journal.margin.suggestions": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
 	"journal.modelOn": "{model} · {provider}",
 	"journal.openAiSettings": "Einstellungen → KI öffnen",

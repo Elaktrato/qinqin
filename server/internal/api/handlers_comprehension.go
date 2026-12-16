@@ -3,17 +3,20 @@ package api
 import (
 	"context"
 	"net/http"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
 	"qinqin/internal/comprehension"
+	"qinqin/internal/journal"
 )
 
 // Comprehension questions for a chapter or text (#235,
 // docs/contracts/comprehension/): the learner's own AI provider and key
 // write questions about the passage the client sends, and judge a short
-// answer. Only the passage is sent, with the learner's level; nothing is
+// answer. Only the passage is sent, with the learner's level and explanation
+// language; nothing is
 // stored but the AI call's usage row.
 
 // maxComprehensionBody bounds a body: a passage of at most
@@ -31,6 +34,18 @@ type comprehensionAnswer struct {
 	Provider  string                   `json:"provider"`
 	Model     string                   `json:"model"`
 	Questions []comprehension.Question `json:"questions"`
+}
+
+// explanationLanguageOK checks a request's optional explanationLanguage (the
+// journal's explanation language, so the translations and the verdict read in
+// the language the learner chose there; "" is English): 400 for one that is
+// not listed.
+func explanationLanguageOK(w http.ResponseWriter, lang string) bool {
+	if lang == "" || slices.Contains(journal.ExplanationLanguages, lang) {
+		return true
+	}
+	writeError(w, http.StatusBadRequest, "bad_request", "explanationLanguage must be one of "+strings.Join(journal.ExplanationLanguages, ", ")+".")
+	return false
 }
 
 // passageOf checks a request's language and passage (trimmed): 400 for a
@@ -58,11 +73,12 @@ func passageOf(w http.ResponseWriter, r *http.Request, language, text string) (s
 func (s *studyAPI) handleComprehension(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var in struct {
-		Language string `json:"language"`
-		Level    string `json:"level"`
-		Text     string `json:"text"`
+		Language            string `json:"language"`
+		Level               string `json:"level"`
+		Text                string `json:"text"`
+		ExplanationLanguage string `json:"explanationLanguage,omitempty"`
 	}
-	if !decodeBody(w, r, &in, maxComprehensionBody, true) {
+	if !decodeBody(w, r, &in, maxComprehensionBody, true) || !explanationLanguageOK(w, in.ExplanationLanguage) {
 		return
 	}
 	if !ai.ValidLevel(in.Level) {
@@ -76,7 +92,8 @@ func (s *studyAPI) handleComprehension(w http.ResponseWriter, r *http.Request) {
 	var out comprehensionAnswer
 	var bad error
 	run, err := s.runAI(r, u.ID, "comprehension", func(ctx context.Context, p ai.Provider, spec ai.ProviderSpec, cr ai.Credentials) (ai.CallResult, error) {
-		reply, err := p.Comprehension(ctx, cr, ai.ComprehensionRequest{Language: in.Language, Level: in.Level, Text: text})
+		reply, err := p.Comprehension(ctx, cr, ai.ComprehensionRequest{Language: in.Language, Level: in.Level, Text: text,
+			ExplanationLanguage: in.ExplanationLanguage})
 		call := ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}
 		if err != nil {
 			return call, err
@@ -112,8 +129,10 @@ func (s *studyAPI) handleComprehensionJudge(w http.ResponseWriter, r *http.Reque
 		Expected string `json:"expected"`
 		Quote    string `json:"quote"`
 		Answer   string `json:"answer"`
+
+		ExplanationLanguage string `json:"explanationLanguage,omitempty"`
 	}
-	if !decodeBody(w, r, &in, maxComprehensionBody, true) {
+	if !decodeBody(w, r, &in, maxComprehensionBody, true) || !explanationLanguageOK(w, in.ExplanationLanguage) {
 		return
 	}
 	text, ok := passageOf(w, r, in.Language, in.Text)
@@ -140,7 +159,7 @@ func (s *studyAPI) handleComprehensionJudge(w http.ResponseWriter, r *http.Reque
 	var bad error
 	_, err := s.runAI(r, u.ID, "comprehension-judge", func(ctx context.Context, p ai.Provider, spec ai.ProviderSpec, cr ai.Credentials) (ai.CallResult, error) {
 		reply, err := p.JudgeAnswer(ctx, cr, ai.JudgeRequest{Language: in.Language, Text: text, Question: in.Question, Expected: in.Expected,
-			Quote: in.Quote, Answer: in.Answer})
+			Quote: in.Quote, Answer: in.Answer, ExplanationLanguage: in.ExplanationLanguage})
 		call := ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}
 		if err != nil {
 			return call, err

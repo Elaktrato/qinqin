@@ -3,7 +3,7 @@
 The forms a Han character had before the modern script: oracle bone (甲骨文), bronze (金文), small seal (小篆) and
 clerical (隸書) script, as drawings (#312). The bundled pack is a snapshot of the
 [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project) on
-Wikimedia Commons, built by `server/tools/glyphforms`. Contract 186.
+Wikimedia Commons, built by `server/tools/glyphforms`. Contract 187.
 
 | Fixture | Rule | Go | Web |
 |---|---|---|---|

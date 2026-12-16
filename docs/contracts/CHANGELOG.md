@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #312 — historical character forms (contract 186)
+## #312 — historical character forms (contract 187)
 
 - **New folder `glyph-forms/`** (`README.md`, `forms.json`, `answer.json`): the pack type `glyph-forms` (format
   `glyph-forms-svg`, registry `glyph_form_packs`, no language, uploadable, no data package;
@@ -14,6 +14,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New routes:** `GET /api/entries/{id}/glyph-forms` (signed in, no tokens): `{"forms": [...]}`, oldest script
   first, `[]` when there are none; `GET /api/glyph-form-packs` (public): the installed packs' credits. A client shows
   each drawing's author, licence and file page with it.
+
+## Comprehension in the explanation language (contract 186)
+
+- **`POST /api/reader/comprehension`** and **`/judge`** (`comprehension/`): an optional `explanationLanguage` (one of
+  the journal's `explanationLanguages`, `journal/entries.json`; missing or `""` is `en`, an unlisted one 400) names the
+  language of the questions' `translation` and of the verdict's `explanation`. The web sends the workspace's journal
+  explanation language, so a German or Japanese learner who chose it there no longer reads English. A server before
+  186 rejects the unknown member (400 `bad_request`), so the web leaves it out for English.
 
 ## #456 — the Android app's bundled web app (contract 185)
 
