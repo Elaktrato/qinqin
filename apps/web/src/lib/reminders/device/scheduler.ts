@@ -108,7 +108,7 @@ export function createDeviceScheduler(deps: DeviceSchedulerDeps): DeviceSchedule
 					route: ROUTE
 				};
 			});
-		// One call: only what changed is cancelled or scheduled, and notifications already shown stay (#594).
+		// One call: only what changed is cancelled or scheduled; a shown one goes only when it is no longer planned (#594).
 		await deps.port.replaceAll(items);
 		if (!factsFailed) stale = false;
 	}

@@ -11,7 +11,7 @@ import org.junit.Test;
 /** The device voice's answer per language (#594): the engine is asked once per language until the cache is cleared. */
 public class VoiceCacheTest {
     /** An engine with the given voices that records every tag it is asked about. */
-    private static final class Engine implements VoiceCache.Probe {
+    private static class Engine implements VoiceCache.Probe {
         final Set<String> voices;
         final List<String> asked = new ArrayList<>();
 
@@ -75,6 +75,25 @@ public class VoiceCacheTest {
         assertEquals(0, c.size());
         assertEquals("ja-JP", c.pick("ja", e));
         assertEquals(List.of("ja-JP"), e.asked);
+    }
+
+    @Test
+    public void aClearDuringAProbeDropsTheStaleAnswer() {
+        VoiceCache c = new VoiceCache();
+        // The learner comes back from the voice settings (clear) while the engine is still being asked.
+        Engine before = new Engine(Set.of()) {
+            @Override
+            public boolean available(String tag) {
+                if (asked.isEmpty()) c.clear();
+                return super.available(tag);
+            }
+        };
+        assertNull(c.pick("ja", before));
+        assertEquals(0, c.size());
+        Engine after = new Engine(Set.of("ja-JP"));
+        assertEquals("ja-JP", c.pick("ja", after));
+        assertEquals(List.of("ja-JP"), after.asked);
+        assertEquals(1, c.size());
     }
 
     @Test

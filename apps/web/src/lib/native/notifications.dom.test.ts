@@ -42,7 +42,12 @@ describe('notifications in the shell', () => {
 			cancel: vi.fn(async () => undefined),
 			cancelAll: vi.fn(async () => undefined),
 			pending: vi.fn(async () => ({ ids: [3, 4] })),
-			replaceAll: vi.fn(async (_options: { items: unknown[] }) => ({ armed: 0, removed: 0, kept: 0 }))
+			replaceAll: vi.fn(async (_options: { items: unknown[] }) => ({
+				armed: 0,
+				removed: 0,
+				kept: 0,
+				dismissed: 0
+			}))
 		};
 		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinNotifications: q } };
 		return q;

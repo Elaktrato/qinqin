@@ -20,7 +20,7 @@ export interface DevicePort {
 	schedule(items: DeviceNotification[]): Promise<void>;
 	/**
 	 * Makes `items` the whole planned set (#594): what is no longer planned goes, new and changed ones are scheduled,
-	 * unchanged ones and notifications already shown stay.
+	 * unchanged ones stay. A notification already shown goes when `items` no longer has it or has other text for it.
 	 */
 	replaceAll(items: DeviceNotification[]): Promise<void>;
 	/** Cancels every planned notification and clears the ones shown (reminders off, sign-out). */

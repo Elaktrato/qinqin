@@ -21,17 +21,27 @@ final class VoiceCache {
     private static final String NONE = "";
 
     private final Map<String, String> known = new HashMap<>();
+    /** Bumped by every clear: a probe that started before it does not store its (possibly stale) answer. */
+    private long generation;
 
     /** The key of a language: what SpeechLangs.candidates reads from it, case and '_' aside. */
     static String key(String lang) {
         return lang == null ? "" : lang.trim().replace('_', '-').toLowerCase(Locale.ROOT);
     }
 
-    /** The first candidate tag the engine can speak for `lang`, or null; the engine is asked once per language. */
-    synchronized String pick(String lang, Probe probe) {
+    /**
+     * The first candidate tag the engine can speak for `lang`, or null; the engine is asked once per language. The
+     * engine is asked without holding the lock (its calls are binder calls), so a clear() on the main thread never
+     * waits for a probe; an answer probed across a clear() is returned but not remembered.
+     */
+    String pick(String lang, Probe probe) {
         String k = key(lang);
-        String have = known.get(k);
-        if (have != null) return have.equals(NONE) ? null : have;
+        long started;
+        synchronized (this) {
+            String have = known.get(k);
+            if (have != null) return have.equals(NONE) ? null : have;
+            started = generation;
+        }
         String found = null;
         for (String tag : SpeechLangs.candidates(lang)) {
             if (probe.available(tag)) {
@@ -39,12 +49,15 @@ final class VoiceCache {
                 break;
             }
         }
-        known.put(k, found == null ? NONE : found);
+        synchronized (this) {
+            if (generation == started) known.put(k, found == null ? NONE : found);
+        }
         return found;
     }
 
-    /** Forgets every answer: the next pick asks the engine again. */
+    /** Forgets every answer, also one being probed right now: the next pick asks the engine again. */
     synchronized void clear() {
+        generation++;
         known.clear();
     }
 

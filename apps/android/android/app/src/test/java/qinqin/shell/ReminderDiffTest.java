@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.Test;
 
 /** One replan against the stored reminders (#594): only what changed is cancelled or armed. */
@@ -28,6 +29,7 @@ public class ReminderDiffTest {
         assertEquals(List.of(), d.armed);
         assertEquals(List.of(1, 2), ids(d.kept));
         assertFalse(d.changesStore());
+        assertEquals(List.of(), d.dismissed);
     }
 
     @Test
@@ -79,5 +81,51 @@ public class ReminderDiffTest {
         assertEquals(5000L, d.next.get(1).at);
         assertEquals(List.of(2, 1), ids(d.armed));
         assertEquals(List.of(), d.kept);
+    }
+
+    private static String shown(String body) {
+        return ReminderDiff.text("Time to study", body);
+    }
+
+    @Test
+    public void aShownNotificationNoLongerPlannedIsDismissed() {
+        // 9 fired this morning and shows "3 due"; the plan has only the later ones now.
+        ReminderDiff d = ReminderDiff.of(
+            List.of(spec(2, 2000L, "5 due")), List.of(spec(2, 2000L, "5 due")), Map.of(9, shown("3 due")));
+        assertEquals(List.of(9), d.dismissed);
+        assertEquals(List.of(2), ids(d.kept));
+        assertFalse(d.changesStore());
+    }
+
+    @Test
+    public void aShownNotificationWhoseTextChangedIsDismissed() {
+        ReminderDiff d = ReminderDiff.of(
+            List.of(),
+            List.of(
+                spec(1, 1000L, "2 due"),
+                spec(2, 2000L, "5 due"),
+                ReminderSpec.of(3, "Keep it up", "x", 3000L, "reminders", "n", null)),
+            Map.of(1, shown("3 due"), 2, shown("5 due"), 3, shown("x")));
+        assertEquals(List.of(1, 3), d.dismissed);
+    }
+
+    @Test
+    public void anUnchangedShownNotificationStays() {
+        ReminderDiff d = ReminderDiff.of(
+            List.of(spec(1, 1000L, "3 due")), List.of(spec(1, 5000L, "3 due")), Map.of(1, shown("3 due")));
+        assertEquals(List.of(), d.dismissed);
+        assertEquals(List.of(1), ids(d.armed));
+    }
+
+    @Test
+    public void anEmptyPlanDismissesEverythingShown() {
+        ReminderDiff d = ReminderDiff.of(List.of(), List.of(), Map.of(7, shown("a"), 4, shown("b")));
+        assertEquals(List.of(4, 7), d.dismissed);
+    }
+
+    @Test
+    public void theComparedTextTreatsNullAsEmpty() {
+        assertEquals(ReminderDiff.text("t", ""), ReminderDiff.text("t", null));
+        assertFalse(ReminderDiff.text("a", "bc").equals(ReminderDiff.text("ab", "c")));
     }
 }

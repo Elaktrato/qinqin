@@ -20,10 +20,13 @@ export interface NotificationsPlugin {
 	requestPermission(): Promise<{ state: string }>;
 	schedule(options: NativeNotification): Promise<void>;
 	/**
-	 * The whole planned set (#594): only the alarms that changed are cancelled or armed, notifications already shown
-	 * stay. Missing in an app from before it (Capacitor answers UNIMPLEMENTED).
+	 * The whole planned set (#594): only the alarms that changed are cancelled or armed; a notification already shown
+	 * is dismissed when `items` no longer has it or has other text for it, and stays when unchanged. Missing in an app
+	 * from before it (Capacitor answers UNIMPLEMENTED).
 	 */
-	replaceAll(options: { items: NativeNotification[] }): Promise<{ armed: number; removed: number; kept: number }>;
+	replaceAll(options: {
+		items: NativeNotification[];
+	}): Promise<{ armed: number; removed: number; kept: number; dismissed: number }>;
 	cancel(options: { id: number }): Promise<void>;
 	cancelAll(): Promise<void>;
 	pending(): Promise<{ ids: number[] }>;
@@ -123,7 +126,8 @@ function unimplemented(err: unknown): boolean {
 
 /**
  * replaceAllNotifications makes `list` the whole set of scheduled notifications in one call (#594): the shell
- * cancels and arms only what changed and leaves notifications already shown alone. Invalid and past entries are
+ * cancels and arms only what changed, and dismisses a shown notification only when `list` no longer has it or has
+ * other text for it (record 0011: nothing rather than old counts). Invalid and past entries are
  * left out, as scheduleNotification refuses them. 'unsupported' outside the shell and in an app from before the
  * call (the caller cancels and schedules one by one instead); 'failed' when the shell refused it.
  */

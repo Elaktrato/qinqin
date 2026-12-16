@@ -68,7 +68,7 @@ describe('replan', () => {
 		const { port, fetchPlan, scheduler } = setup();
 		await scheduler.replan();
 		expect(fetchPlan).toHaveBeenCalledWith(7);
-		// No cancelAll: it would also clear the notifications already shown (#594).
+		// No cancelAll: it would also clear the shown notifications whose text is still the planned one (#594).
 		expect(port.calls).toEqual(['permissionStatus', 'replaceAll:2']);
 		expect(port.scheduled).toEqual([
 			{

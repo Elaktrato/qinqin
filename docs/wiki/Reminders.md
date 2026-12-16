@@ -65,9 +65,11 @@ Every device that did so is listed there and can be removed. Limits:
 
 The Android app schedules the reminders **on the phone** from the server's plan: no Google service and no push server
 is involved, so it also works from F-Droid. It re-plans when you open the app, after syncing and once a day, and
-cancels everything when you sign out, change the server or turn the switch off. A re-plan changes only the
-notifications whose time or text changed: a reminder already showing stays until you open or dismiss it. See
-[The Android app](Android).
+cancels everything when you sign out, change the server or turn the switch off. A re-plan reschedules only the
+notifications whose time or text changed. A reminder already showing is removed when the new plan no longer has it
+or has other numbers for it, so the shade never keeps an old count; one the plan still has unchanged stays. This needs
+the app version that has it; an older app clears every scheduled and shown reminder on each re-plan and schedules
+them all again. See [The Android app](Android).
 
 Limits of device notifications:
 
