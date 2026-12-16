@@ -17,7 +17,8 @@
 // pack` ships it) with REPORT.md, the coverage of HSK 1-4 and JLPT N5-N3.
 //
 // Commons is not reachable from every sandbox; the glyph-forms workflow runs
-// this tool by hand and uploads the pack as a workflow artifact.
+// this tool (by hand, or on a pull request labelled glyph-forms) and uploads
+// the pack and its release zip as workflow artifacts.
 package main
 
 import (

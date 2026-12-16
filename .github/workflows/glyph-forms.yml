@@ -16,14 +16,14 @@ on:
 permissions:
   contents: read
 
-# One crawl of Commons at a time per branch: a newer labelling replaces a running pull-request build.
-concurrency:
-  group: glyph-forms-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'glyph-forms'
+    # One crawl of Commons at a time per branch: labelling glyph-forms again replaces a running pull-request build.
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a crawl.
+    concurrency:
+      group: glyph-forms-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
