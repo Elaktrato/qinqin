@@ -13,10 +13,10 @@ import ProgressLine from './ProgressLine.svelte';
 import Face from './Face.svelte';
 
 const grades = [
-	{ id: 1, tone: 'again' as const, label: 'Again', detail: '<1m', name: 'Again, next review in 1 minute' },
-	{ id: 2, tone: 'hard' as const, label: 'Hard', detail: '6m', name: 'Hard, next review in 6 minutes' },
-	{ id: 3, tone: 'good' as const, label: 'Good', detail: '3d', name: 'Good (suggested), next review in 3 days' },
-	{ id: 4, tone: 'easy' as const, label: 'Easy', detail: '8d', name: 'Easy, next review in 8 days' }
+	{ id: 1, tone: 'again' as const, label: 'Again', detail: '<1m', description: 'next review in 1 minute' },
+	{ id: 2, tone: 'hard' as const, label: 'Hard', detail: '6m', description: 'next review in 6 minutes' },
+	{ id: 3, tone: 'good' as const, label: 'Good', detail: '3d', description: 'suggested, next review in 3 days' },
+	{ id: 4, tone: 'easy' as const, label: 'Easy', detail: '8d', description: 'next review in 8 days' }
 ];
 
 describe('GradeRow', () => {
@@ -24,7 +24,11 @@ describe('GradeRow', () => {
 		render(GradeRow, { label: 'Grade this card', items: grades, suggested: 3, onpick: vi.fn() });
 		expect(screen.getByRole('group', { name: 'Grade this card' })).toBeTruthy();
 		const buttons = screen.getAllByRole('button');
-		expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(grades.map((g) => g.name));
+		// Named by the visible text (WCAG 2.5.3), the long form as the description.
+		expect(buttons.every((b) => !b.hasAttribute('aria-label'))).toBe(true);
+		expect(screen.getByRole('button', { name: 'Good 3d', description: 'suggested, next review in 3 days' })).toBe(
+			buttons[2]
+		);
 		expect(buttons.map((b) => b.querySelector('.name')!.textContent)).toEqual(['Again', 'Hard', 'Good', 'Easy']);
 		expect(buttons.map((b) => b.querySelector('.detail')!.textContent)).toEqual(['<1m', '6m', '3d', '8d']);
 		expect(buttons[2].className).toContain('sugg');

@@ -100,8 +100,8 @@
 		</p>
 	</form>
 
-	<section class="ideas" aria-labelledby="talk-ideas">
-		<h2 id="talk-ideas" class="visually-hidden">{t('journal.talk.ideasHeading')}</h2>
+	<!-- The ideas panel is its own section, named by its own heading. -->
+	<div class="ideas">
 		<IdeasPanel
 			{workspaceId}
 			{gate}
@@ -110,7 +110,7 @@
 			{studyLang}
 			{explanationLang}
 		/>
-	</section>
+	</div>
 
 	<section aria-labelledby="talk-open">
 		<SectionHeading id="talk-open" text={t('journal.talk.openHeading')} />

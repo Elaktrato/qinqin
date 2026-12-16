@@ -327,7 +327,7 @@
 		<p class="hint">{t('settings.reminders.enabled.hint')}</p>
 	</Section>
 
-	<Section title={t('settings.reminders.kinds.legend')} level={3}>
+	<Section title={t('settings.reminders.kinds.legend')}>
 		{#each REMINDER_KINDS as kind (kind)}
 			<SwitchRow
 				label={t(KIND_LABELS[kind])}
@@ -338,7 +338,7 @@
 		{/each}
 	</Section>
 
-	<Section title={t('settings.reminders.people.legend')} level={3}>
+	<Section title={t('settings.reminders.people.legend')}>
 		{#each PEOPLE_SWITCHES as p (p)}
 			{@const labels = PEOPLE_LABELS[p]}
 			<SwitchRow
@@ -352,7 +352,7 @@
 		<p class="hint">{t('settings.reminders.people.hint')}</p>
 	</Section>
 
-	<Section title={t('settings.reminders.times.legend')} level={3}>
+	<Section title={t('settings.reminders.times.legend')}>
 		<p class="hint">{t('settings.reminders.times.hint')}</p>
 		<ul class="times">
 			{#each timeDrafts as _, index (index)}
@@ -377,7 +377,7 @@
 		{/if}
 	</Section>
 
-	<Section title={t('settings.reminders.quiet.legend')} level={3}>
+	<Section title={t('settings.reminders.quiet.legend')}>
 		<SwitchRow
 			label={t('settings.reminders.quiet.use')}
 			checked={settings.quiet !== null}
@@ -405,7 +405,7 @@
 		{/if}
 	</Section>
 
-	<Section title={t('settings.reminders.channels.legend')} level={3}>
+	<Section title={t('settings.reminders.channels.legend')}>
 		<div class="channel">
 			<SwitchRow
 				label={t('settings.reminders.channels.email.label')}
@@ -468,7 +468,7 @@
 				<p id="{uid}-push-test" class:error={tests.push.failed} role="status">{tests.push.text}</p>
 
 				{#if support.ok}
-					<h4 class="devices-title" id="{uid}-devices">{t('settings.reminders.push.devices')}</h4>
+					<h3 class="devices-title" id="{uid}-devices">{t('settings.reminders.push.devices')}</h3>
 					{#if devices.length === 0}
 						<p class="hint">{t('settings.reminders.push.noDevices')}</p>
 					{:else}

@@ -2,9 +2,9 @@
 	// The grade bar (#101; v0.11.0 design §9): the session's grades drawn by the
 	// library's GradeRow (a dot in the grade colour, the name, the next interval
 	// the same scheduler would give, `nextIntervals`; the suggested one
-	// underlined). This file owns the session meaning: the names with the next
-	// review and the learner's key (#306), practice for a re-show (intervals
-	// null).
+	// underlined). This file owns the session meaning: each button's description
+	// (the next review in words and the learner's key, #306; read after the
+	// visible text, which is the name), practice for a re-show (intervals null).
 	//
 	// Back (#131): `chosen` is the grade the card got; the buttons become
 	// toggles (aria-pressed) and the chosen one says "your grade".
@@ -49,28 +49,28 @@
 		return keys.length > 0 ? keyLabel(keys[0]).spoken : null;
 	}
 
-	function nameOf(grade: ReviewGrade, label: string): string {
+	function descriptionOf(grade: ReviewGrade): string {
 		const isSuggested = suggested === grade;
 		const key = keyOf(grade);
 		if (intervals === null) {
 			if (key === null) {
 				return isSuggested
-					? t('study.session.gradePracticeSuggestedNoKey', { grade: label })
-					: t('study.session.gradePracticeNoKey', { grade: label });
+					? t('study.session.gradePracticeSuggestedNoKey')
+					: t('study.session.gradePracticeNoKey');
 			}
 			return isSuggested
-				? t('study.session.gradePracticeSuggested', { grade: label, key })
-				: t('study.session.gradePractice', { grade: label, key });
+				? t('study.session.gradePracticeSuggested', { key })
+				: t('study.session.gradePractice', { key });
 		}
 		const when = longInterval(intervals[grade]);
 		if (key === null) {
 			return isSuggested
-				? t('study.session.gradeNextSuggestedNoKey', { grade: label, when })
-				: t('study.session.gradeNextNoKey', { grade: label, when });
+				? t('study.session.gradeNextSuggestedNoKey', { when })
+				: t('study.session.gradeNextNoKey', { when });
 		}
 		return isSuggested
-			? t('study.session.gradeNextSuggested', { grade: label, when, key })
-			: t('study.session.gradeNext', { grade: label, when, key });
+			? t('study.session.gradeNextSuggested', { when, key })
+			: t('study.session.gradeNext', { when, key });
 	}
 
 	const items = $derived(
@@ -79,7 +79,7 @@
 			tone: option.key as 'again' | 'hard' | 'good' | 'easy',
 			label: option.label,
 			detail: intervals === null ? t('study.session.practice') : shortInterval(intervals[option.grade]),
-			name: nameOf(option.grade, option.label),
+			description: descriptionOf(option.grade),
 			note: t('study.session.regrade.yourGrade')
 		}))
 	);

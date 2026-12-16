@@ -1,0 +1,165 @@
+// axe checks on the states a page load never shows (#369 follow-up): axe.spec.ts audits every route as it loads, so
+// a card's answer side, the study window, Word Salad and writing cards, the reader's lookup popup and phone sheet,
+// the account menu and the shortcuts overlay are audited here, each once it is on screen. The same rules and the same
+// bar as axe.spec.ts (support/axe.ts): any violation fails.
+
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Locator, Page } from '@playwright/test';
+import { axeFindings, type AxeFinding } from '../support/axe';
+import { webRoot } from '../support/build';
+import { expect, test } from '../support/fixtures';
+import { PHONE } from '../support/layout';
+import { pointAt } from '../support/pointer';
+import { addBook, addCards } from '../support/study';
+
+// The app's service worker serves /hanzi/, which page.route does not see (the writing card's stroke files).
+test.use({ reducedMotion: 'reduce', serviceWorkers: 'block' });
+
+/** The study session's card on screen and its grade buttons (the answer side). */
+const card = (page: Page): Locator => page.getByRole('article').first();
+const grades = (page: Page): Locator => page.getByRole('group', { name: 'Grade this card' });
+
+/** Shows the answer of the card on screen with its `reveal` button and audits both sides. */
+async function auditBothSides(page: Page, name: string, found: AxeFinding[], reveal = 'Show answer'): Promise<void> {
+	await expect(card(page)).toBeVisible();
+	found.push(...(await axeFindings(page, `${name} (front)`)));
+	await page.getByRole('button', { name: reveal }).click();
+	await expect(grades(page)).toBeVisible();
+	found.push(...(await axeFindings(page, `${name} (answer)`)));
+}
+
+test.describe('desktop', () => {
+	test('the study window, a mixed session (both sides of each card) and the done screen', async ({
+		page,
+		learner
+	}) => {
+		await addCards(
+			learner,
+			'ja',
+			[
+				{ kind: 'vocab', written: '学校' },
+				{ kind: 'reverse', written: '水' },
+				{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 }
+			],
+			['reverse']
+		);
+		const found: AxeFinding[] = [];
+		await page.goto('/study');
+		const modal = page.getByRole('dialog', { name: 'Study' });
+		const start = modal.getByRole('button', { name: /^Start · / });
+		await expect(start).toBeEnabled();
+		found.push(...(await axeFindings(page, 'study window')));
+		await start.click();
+		await expect(page).toHaveURL(/\/study\/session$/);
+		for (const n of [1, 2]) {
+			await expect(page.getByText(new RegExp(`^${n} / 2$`))).toBeVisible();
+			await auditBothSides(page, `session card ${n}`, found);
+			await grades(page)
+				.getByRole('button', { name: /^Good\b/ })
+				.click();
+		}
+		await expect(page.getByText('Done for now')).toBeVisible();
+		found.push(...(await axeFindings(page, 'done screen')));
+		expect(found, 'axe violations').toEqual([]);
+	});
+
+	test('the lookup popup, the account menu and the shortcuts overlay', async ({ page, learner }) => {
+		const bookId = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。']);
+		const found: AxeFinding[] = [];
+		await page.goto(`/reader/book/${bookId}/0`);
+		const paragraph = page.getByText('私は学校に行きます。');
+		await expect(paragraph).toBeVisible();
+		await pointAt(page, paragraph, '学');
+		const popup = page.getByRole('dialog', { name: /学校/ });
+		await expect(popup).toContainText('school');
+		found.push(...(await axeFindings(page, 'reader lookup popup')));
+		await page.keyboard.press('Escape');
+		await expect(popup).toBeHidden();
+
+		await page.goto('/');
+		await page.getByRole('button', { name: 'Account menu' }).click();
+		await expect(page.getByRole('menu')).toBeVisible();
+		found.push(...(await axeFindings(page, 'account menu')));
+		await page.keyboard.press('Escape');
+		await expect(page.getByRole('menu')).toBeHidden();
+
+		await page.keyboard.press('?');
+		await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
+		found.push(...(await axeFindings(page, 'shortcuts overlay')));
+		expect(found, 'axe violations').toEqual([]);
+	});
+
+	test('a writing card, both sides', async ({ page, learner }) => {
+		// The e2e server has no strokes pack: the stroke files come from the Hanzi Writer data, and the eligibility
+		// answer adds the writing card (as writing-pad.spec.ts does).
+		await page.route(/\/hanzi\/U[0-9A-F]+\.json/, async (route) => {
+			const hex = /U([0-9A-F]+)\.json/.exec(route.request().url())![1];
+			const ch = String.fromCodePoint(parseInt(hex, 16));
+			const file = join(webRoot, 'node_modules', 'hanzi-writer-data', `${ch}.json`);
+			await route.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(file, 'utf8') });
+		});
+		await page.route(/\/api\/study\/eligibility$/, async (route) => {
+			const response = await route.fetch();
+			const body = (await response.json()) as { entries: Record<string, string[]> };
+			for (const kinds of Object.values(body.entries)) if (!kinds.includes('writing')) kinds.push('writing');
+			await route.fulfill({ response, json: body });
+		});
+		await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
+		await page.goto('/study');
+		const modal = page.getByRole('dialog', { name: 'Study' });
+		await expect(modal).toBeVisible();
+		await modal.getByRole('switch', { name: /^Writing/ }).click();
+		await modal.getByRole('switch', { name: /^Vocab/ }).click();
+		await expect(modal).toContainText('Start · 1');
+		await modal.getByRole('button', { name: /^Start · / }).click();
+		await expect(page.getByRole('article', { name: /^Write card$/ })).toBeVisible();
+		const found: AxeFinding[] = [];
+		await auditBothSides(page, 'writing card', found, 'Show strokes');
+		expect(found, 'axe violations').toEqual([]);
+	});
+});
+
+test.describe('phone', () => {
+	test.use({ viewport: PHONE, isMobile: true, hasTouch: true });
+
+	test('a Word Salad card, both sides', async ({ page, learner }) => {
+		await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 }]);
+		const id = await learner.entryId('ja', '学校');
+		await learner.api.post(`/api/entries/${id}/sentences`, { hanzi: '学校に行く。' });
+		await page.goto('/study');
+		const sheet = page.getByRole('dialog', { name: 'Study' });
+		await sheet.getByRole('switch', { name: /^Word Salad/ }).click();
+		await sheet.getByRole('button', { name: /^Start · / }).click();
+		await expect(page.getByRole('list', { name: 'Word tiles' })).toBeVisible();
+		const found: AxeFinding[] = [];
+		found.push(...(await axeFindings(page, 'word salad (front)')));
+		await page.getByRole('list', { name: 'Word tiles' }).getByRole('button').first().click();
+		await expect(page.getByRole('list', { name: 'Your sentence' }).getByRole('button')).toHaveCount(1);
+		found.push(...(await axeFindings(page, 'word salad (a tile placed)')));
+		expect(found, 'axe violations').toEqual([]);
+	});
+
+	test('the lookup sheet', async ({ page, learner }) => {
+		const bookId = await addBook(learner, 'ja', '水の本', ['私は水を飲みます。']);
+		await page.goto(`/reader/book/${bookId}/0`);
+		const paragraph = page.getByText('私は水を飲みます。');
+		await expect(paragraph).toBeVisible();
+		await page.getByText('私は水を飲みます。').evaluate((el) => {
+			const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+				const at = (node as Text).data.indexOf('水');
+				if (at < 0) continue;
+				const range = document.createRange();
+				range.setStart(node, at);
+				range.setEnd(node, at + 1);
+				window.getSelection()!.removeAllRanges();
+				window.getSelection()!.addRange(range);
+				return;
+			}
+		});
+		const sheet = page.getByRole('dialog', { name: /水/ });
+		await expect(sheet).toContainText('みず');
+		expect(await axeFindings(page, 'reader lookup sheet'), 'axe violations').toEqual([]);
+	});
+});

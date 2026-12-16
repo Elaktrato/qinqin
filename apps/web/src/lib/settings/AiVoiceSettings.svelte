@@ -151,7 +151,7 @@
 	}
 </script>
 
-<Section title={t('settings.audio.ai.title')} level={4}>
+<Section title={t('settings.audio.ai.title')}>
 	<div class="ai-voice" aria-busy={saving || busy}>
 		<p class="hint">{t(onServer ? 'settings.audio.ai.ledeServer' : 'settings.audio.ai.lede')}</p>
 		{#if loaded && denied}

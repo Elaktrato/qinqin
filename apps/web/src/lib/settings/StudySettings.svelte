@@ -231,7 +231,7 @@
 			void create();
 		}}
 	>
-		<Section title={t('settings.vacation.dates')} level={3}>
+		<Section title={t('settings.vacation.dates')}>
 			<InlineChoice
 				label={t('settings.vacation.start')}
 				value={startMode}

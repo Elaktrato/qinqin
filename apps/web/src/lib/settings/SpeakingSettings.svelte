@@ -98,7 +98,7 @@
 </script>
 
 <section class="speaking" aria-labelledby="settings-speaking-h" data-testid="speaking-settings">
-	<SectionHeading id="settings-speaking-h" text={t('settings.speaking.title')} level={4} />
+	<SectionHeading id="settings-speaking-h" text={t('settings.speaking.title')} level={2} />
 	<Row
 		label={t('settings.speaking.microphone')}
 		sub={t('settings.speaking.onDevice')}
