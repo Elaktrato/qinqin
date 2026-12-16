@@ -91,7 +91,7 @@ Groups bring people on one server together: a family, a class, a book club, a te
 
 ## Announcements (Admin → Announcements)
 
-A message to everyone or to groups (#320): planned maintenance, a new course, a class note. It shows as a banner at the top of the app until each person dismisses it or it ends; the account menu's **Announcements** lists the current and past ones.
+A message to everyone or to groups (#320): planned maintenance, a new course, a class note. It shows as a banner at the top of the app until each person dismisses it or it ends; the bell (Notifications, `/announcements`) and **Announcements** under Community → Activity list the current and past ones.
 
 - **Write**: a title, a text (plain text; web addresses such as `https://…` become links, nothing else is formatted), the text's language, **Info** or **Important**, a start (empty: now) and an optional end. **Who sees it**: everyone, or chosen groups. The audience is worked out each time someone opens the app: a person who joins a group later sees its announcements, one who leaves no longer does; a person only asked to join sees none.
 - **Translations**: optionally the same title and text in other languages; everyone sees the one for their interface language, else the main text.

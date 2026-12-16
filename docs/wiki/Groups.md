@@ -14,14 +14,16 @@ It lists:
 
 - **Invitations**: groups that asked you to join ("You’re invited"), with their group admins and how many members
   they have. **Accept** or **No thanks**.
-- **Your groups**: each with its number of members, your role and whether leaving is locked. A row opens the group's
+- **Your groups**: each with its number of members, whether you are a group admin there and whether leaving is
+  locked. A row opens the group's
   page (`/groups/<id>`).
 - **Join a group**: paste an invite link or type its code (**Invite link or code**), then **Continue**. qinqin shows
   the group's name and description and what its group admins will see of you, and **Join <group>** joins it.
 - **Start a group** (server administrators only): only a server administrator creates groups and chooses their group
   admins (Server admin → Groups).
 
-Nobody can browse a list of all the groups on a server: you see a group only once you are invited or in it.
+Apart from server administrators, nobody can browse a list of all the groups on a server: you see a group only once
+you are invited or in it.
 
 ## Getting in
 
@@ -31,7 +33,7 @@ There are two ways in, both from a group admin or a server administrator:
   **Invitations** (and on the group's page) until you accept or decline it. Until you accept, you are not a member:
   the group's permissions, announcements and shared things do not apply to you yet.
 - **An invite link.** Opening a link of the form `/groups#join=…` opens the join sheet with the code filled in. A
-  group admin's link always expires (after 1 to 90 days) and can be limited to a number of uses. Where the server
+  group admin's link always expires (after 1 to 90 days) and works for 1 to 100 uses. Where the server
   allows it for the group, a second link (**Link for new accounts**) also creates an account for someone who has
   none yet; otherwise "This link works only for people who already have an account here."
 
@@ -57,7 +59,7 @@ A group has **members** and one or more **group admins**. A server administrator
 
 ## The group's page
 
-The head shows the group's name, description, how many members it has, your role and its group admins' faces. Below
+The head shows the group's name, description, how many members it has, whether you are a group admin and its group admins' faces. Below
 it are three tabs:
 
 - **Now**: the group's running [challenge](Group-challenges) (and **Make a challenge** where you may), what is
@@ -69,7 +71,7 @@ it are three tabs:
 
 Other things a group brings do not live on its page: books shared with it are in the Reader's library under **Shared
 with you** ([Shared library](Shared-library)), its dictionaries in your dictionary list (Settings → Dictionaries and
-packs), its announcements as a banner and under **Announcements** in the account menu, and its mnemonics on the entry
+packs), its announcements as a banner and behind the bell ([Notifications](Notifications)), and its mnemonics on the entry
 pages ([Shared mnemonics](Shared-mnemonics)).
 
 ## What a group changes for you
