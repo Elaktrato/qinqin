@@ -40,7 +40,8 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	course: 'packs.type.course',
 	origins: 'packs.type.origins',
 	pitch: 'packs.type.pitch',
-	speech: 'packs.type.speech'
+	speech: 'packs.type.speech',
+	'glyph-forms': 'packs.type.glyphForms'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
@@ -60,7 +61,8 @@ const TYPE_ORDER: PackType[] = [
 	'course',
 	'origins',
 	'pitch',
-	'speech'
+	'speech',
+	'glyph-forms'
 ];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
@@ -174,7 +176,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	course: 'packs.uninstall.course',
 	origins: 'packs.uninstall.origins',
 	pitch: 'packs.uninstall.pitch',
-	speech: 'packs.uninstall.speech'
+	speech: 'packs.uninstall.speech',
+	'glyph-forms': 'packs.uninstall.glyphForms'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

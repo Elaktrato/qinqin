@@ -33,6 +33,12 @@ const (
 	// character, how its shape came about (docs/contracts/origins/). It
 	// builds no data package: the server serves an entry's origin.
 	TypeOrigins = "origins"
+	// TypeGlyphForms is a historical character forms pack (#312): drawings
+	// of Han characters in oracle bone, bronze, seal and clerical script,
+	// each with its own credit and licence (docs/contracts/glyph-forms/).
+	// It states no language and builds no data package: the server serves
+	// an entry's forms.
+	TypeGlyphForms = "glyph-forms"
 	// TypePitch is a pitch-accent pack (#182): accents per term and
 	// reading (docs/contracts/pitch/). Its data package is pitch.<packId>.
 	TypePitch = "pitch"
@@ -132,6 +138,7 @@ var All = []Descriptor{
 	{Type: TypeOrigins, Registry: "origin_packs", Languages: One, Uploadable: true, Format: FormatOriginsJSONL},
 	{Type: TypePitch, Registry: "pitch_packs", Languages: One, Uploadable: true, Package: "pitch", Format: FormatPitchTSV},
 	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX},
+	{Type: TypeGlyphForms, Registry: "glyph_form_packs", Languages: None, Uploadable: true, Format: FormatGlyphFormsSVG},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

@@ -5,7 +5,7 @@
 import type { SentencePack } from '#lib/api/packs.ts';
 import type { ThemePack } from '#lib/api/themes.ts';
 import type { ComponentPack, LemmaPack, StrokePack } from '#lib/api/types.ts';
-import type { OriginPack } from '#lib/api/origins.ts';
+import type { GlyphFormPack, OriginPack } from '#lib/api/origins.ts';
 import type { PitchPack } from '#lib/api/pitch.ts';
 import type { FontList } from '#lib/api/fonts.ts';
 import type { SpeechStatus } from '#lib/api/speech.ts';
@@ -111,6 +111,25 @@ export function originsSection(list: OriginPack[], error: string): { show: boole
 			id: i,
 			name: p.name,
 			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * glyphFormsSection is the Sources page's "Historical character forms" block (#312): the table of GET
+ * /api/glyph-form-packs with each pack's notice. It shows only while a pack is installed, or on a load error.
+ */
+export function glyphFormsSection(list: GlyphFormPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'glyph-forms',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
 			version: p.version,
 			license: p.license,
 			attribution: p.attribution,

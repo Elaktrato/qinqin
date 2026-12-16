@@ -114,6 +114,7 @@ names stay as they are.
 | conjugation | 活用 | Japanese verb forms use the Chinese textbook names: 辞书形、て形、ます形、使役形、被动形、可能形、意志形、ば形、たら形 |
 | look-alike characters | 形近字 | |
 | character origin | 字源 | 六书: 象形 / 指事 / 会意 / 形声 / 假借 / 转注; component roles 形旁 / 声旁 / 部件 |
+| historical forms (oracle bone, bronze, seal, clerical script; #312) | 历代字形: 甲骨文 / 金文 / 小篆 / 隶书 | not 古文字字形: 古文字 stops before 隶书; Wikimedia Commons stays in Latin |
 | simplified / traditional (script switch) | 简体 / 繁体 | script = 字体 (switch label 简繁) |
 | romanisation / hide romanisation | 拼音或罗马字 / 隐藏拼音或罗马字 | bopomofo = 注音符号; pinyin = 拼音; romaji = 罗马字 |
 | furigana / ruby | 假名注音 / 注音 | |

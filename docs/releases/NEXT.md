@@ -31,6 +31,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   it in Settings → Account (Interface language) or per workspace, where the languages are now listed with a capital
   (Español). Translated and reviewed by AI agents acting as native teachers; no person has reviewed it yet
   (`docs/i18n/es/`).
+- **Ancient script forms of characters (#312).** A character's page (and its card in a course lesson) shows, under
+  its origin, how it was written in oracle bone, bronze, seal and clerical script, as far as Wikimedia Commons' Ancient
+  Chinese characters project has drawn it, each with its period, author and licence. The drawings take the theme's
+  text colour. They come as the new data pack `glyph-forms`, downloaded like the other large packs (`make data`, the
+  image's data stage); Sources lists the credits.
 - **The interface in Simplified Chinese (#146).** qinqin now speaks 简体中文: the web app, the server's mails, the
   Android widget and shortcuts, and the Android first-run screen. A browser or phone set to mainland Chinese gets it
   by default; anyone can choose it in Settings → Account (Interface language) or per workspace. Translated and
@@ -152,6 +157,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87
   signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every
   other device makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
+
+- **Third review of the whole app** ([`docs/security/review-v0.14.md`](../security/review-v0.14.md)): no high
+  findings, 2 medium and 3 low, all fixed. Yomitan dictionaries with a row over 2 MiB are refused (no real dictionary
+  comes close), and a row keeps its first 256 glosses. The host update agent now refuses a shared directory that is a
+  link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
+  (`/srv/qinqin/updates`).
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

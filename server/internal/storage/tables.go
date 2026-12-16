@@ -49,6 +49,8 @@ var packTables = []packTable{
 	{pack.TypeComponents, "component_parts", `SELECT pack_id, COUNT(*) FROM component_parts GROUP BY 1`, false},
 	{pack.TypeStrokes, "strokes", `SELECT pack_id, COUNT(*) FROM strokes GROUP BY 1`, false},
 	{pack.TypeOrigins, "origins", `SELECT pack_id, COUNT(*) FROM origins GROUP BY 1`, false},
+	{pack.TypeGlyphForms, "glyph_forms", `SELECT pack_id, COUNT(*) FROM glyph_forms GROUP BY 1`, false},
+	{pack.TypeGlyphForms, "glyph_form_svgs", `SELECT pack_id, COUNT(*) FROM glyph_form_svgs GROUP BY 1`, false},
 	{pack.TypePitch, "pitch_accents", `SELECT pack_id, COUNT(*) FROM pitch_accents GROUP BY 1`, false},
 	{pack.TypeImages, "image_map", `SELECT pack_id, COUNT(*) FROM image_map GROUP BY 1`, false},
 	{pack.TypeImages, "image_pictures", `SELECT pack_id, COUNT(*) FROM image_pictures GROUP BY 1`, false},

@@ -1021,6 +1021,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/glyph-forms",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/homophones",
 			"access": "user",
 			"token": null,
@@ -1112,6 +1118,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/glyph-form-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/grammar",

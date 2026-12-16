@@ -16,6 +16,7 @@ plugins/data-speech
 plugins/data/.fetched
 # The remote packs (#421): the image downloads and checks them in its own stage, never from the build context.
 plugins/data/cedict
+plugins/data/glyph-forms
 plugins/data/ja-glosses-openjlpt
 plugins/data/ja-sentences-openjlpt
 plugins/data/ja-sentences-tatoeba

@@ -225,9 +225,15 @@ export function sessionHeaders(path: string, auth = true): Record<string, string
 
 // The bearer token goes only to this app's own API: a same-origin absolute
 // path. An absolute URL or a protocol-relative `//host/...` would send the
-// token to another origin.
+// token to another origin. The URL parser drops tabs and newlines, so
+// `/<tab>/host/...` is protocol-relative too: no control character passes.
 export function isOwnApiPath(path: string): boolean {
-	return path.startsWith('/') && !path.startsWith('//') && !path.includes('\\');
+	if (!path.startsWith('/') || path.startsWith('//') || path.includes('\\')) return false;
+	for (let i = 0; i < path.length; i++) {
+		const c = path.charCodeAt(i);
+		if (c < 0x20 || c === 0x7f) return false;
+	}
+	return true;
 }
 
 /**
