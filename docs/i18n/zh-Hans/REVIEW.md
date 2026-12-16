@@ -44,3 +44,7 @@ knowing that nobody who reads Chinese is available to review it; a native reader
   the admin user page as in Settings.
 - **PR review round 6.** The free libraries are 书库 / 免费书库 everywhere (资料库 is the learner's own library);
   `weekly.term.mature` 新达到熟练的词语.
+- **PR review round 7.** Four speaking privacy lines whose English changed on develop (#430) while the catalogue was
+  drafted now say the recording leaves the device when you check whether it was understood; the dictation's free
+  replays are 不计提示的重听 (免费 read as "free of charge"). A sweep of every English value changed since the draft's
+  base found no other.

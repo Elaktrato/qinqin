@@ -273,7 +273,7 @@
 	"flashcards.delete.staysIn": "{count, plural, other {# 张留在“{deck}”中}}",
 	"flashcards.dictation.answer": "正确写法",
 	"flashcards.dictation.field": "输入你听到的内容",
-	"flashcards.dictation.freeLeft": "{count, plural, other {还可免费重听 # 次}}",
+	"flashcards.dictation.freeLeft": "{count, plural, other {还可重听 # 次（不计提示）}}",
 	"flashcards.dictation.front": "要写出的词",
 	"flashcards.dictation.marks": "{total, plural, other {# 个字中对了 {right} 个}}",
 	"flashcards.dictation.normalSpeed": "正常速度",
