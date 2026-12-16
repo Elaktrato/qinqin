@@ -129,7 +129,17 @@ export function cancelEmailChange(): Promise<void> {
 
 /** The old address's link: agree to the change (once) or cancel it. No session needed. */
 export function answerEmailChangeLink(action: 'confirm' | 'cancel', token: string): Promise<EmailChangeLinkResult> {
-	return api(`/api/auth/email-change/${action}`, { method: 'POST', body: { token }, auth: false });
+	return action === 'confirm'
+		? api<EmailChangeLinkResult, 'POST /api/auth/email-change/confirm'>('/api/auth/email-change/confirm', {
+				method: 'POST',
+				body: { token },
+				auth: false
+			})
+		: api<EmailChangeLinkResult, 'POST /api/auth/email-change/cancel'>('/api/auth/email-change/cancel', {
+				method: 'POST',
+				body: { token },
+				auth: false
+			});
 }
 
 /** An enrolment session sends no password (the server skips it there). */

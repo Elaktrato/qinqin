@@ -35,7 +35,7 @@
 
 	async function load(): Promise<void> {
 		try {
-			list = await listScopedDictionaries(base);
+			list = await listScopedDictionaries(groupId);
 		} catch (err) {
 			error = errorText(err, t('packs.scoped.loadError'));
 		}
@@ -72,7 +72,7 @@
 		busy = true;
 		removeError = '';
 		try {
-			await removeScopedDictionary(base, id);
+			await removeScopedDictionary(groupId, id);
 			session.caches.courses.forgetGlosses();
 			confirming = null;
 			await load();

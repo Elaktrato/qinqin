@@ -86,10 +86,13 @@ export function seeWarning(id: number): Promise<void> {
 /** Whose queue: the server administrator's, or one group's (its group admins). */
 export type ReportScope = { kind: 'server' } | { kind: 'group'; groupId: number };
 
-const queue = (s: ReportScope) => (s.kind === 'server' ? '/api/admin/reports' : `/api/groups/${s.groupId}/reports`);
-
 export async function listReports(scope: ReportScope, status: 'open' | 'closed'): Promise<Report[]> {
-	const out = await api<{ reports: Report[] }>(`${queue(scope)}?status=${status}`);
+	const out =
+		scope.kind === 'server'
+			? await api<{ reports: Report[] }, 'GET /api/admin/reports'>(`/api/admin/reports?status=${status}`)
+			: await api<{ reports: Report[] }, 'GET /api/groups/{id}/reports'>(
+					`/api/groups/${scope.groupId}/reports?status=${status}`
+				);
 	return Array.isArray(out?.reports) ? out.reports : [];
 }
 
@@ -101,7 +104,18 @@ export async function actOnReport(
 	message = '',
 	reauth?: Reauth
 ): Promise<Report> {
-	const body = reauth && scope.kind === 'server' ? { action, message, ...reauth } : { action, message };
-	const out = await api<{ report: Report }>(`${queue(scope)}/${id}/actions`, { method: 'POST', body });
+	const out =
+		scope.kind === 'server'
+			? await api<{ report: Report }, 'POST /api/admin/reports/{id}/actions'>(
+					`/api/admin/reports/${id}/actions`,
+					{
+						method: 'POST',
+						body: reauth ? { action, message, ...reauth } : { action, message }
+					}
+				)
+			: await api<{ report: Report }, 'POST /api/groups/{id}/reports/{reportId}/actions'>(
+					`/api/groups/${scope.groupId}/reports/${id}/actions`,
+					{ method: 'POST', body: { action, message } }
+				);
 	return out.report;
 }

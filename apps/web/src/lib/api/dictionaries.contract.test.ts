@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/yomitan/scopes-api.json';
 import { answerWith, keys, members, requestOf, type Wire } from '#lib/testing/contract.ts';
 import {
-	dictionariesBase,
 	listAdminScopedDictionaries,
 	listScopedDictionaries,
 	type AdminScopedDictionary,
@@ -33,8 +32,8 @@ describe('yomitan scopes-api.json', () => {
 		const group: Wire<{ dictionaries: ScopedDictionary[] }> = fx.group.answer;
 		const admin: Wire<{ dictionaries: AdminScopedDictionary[] }> = fx.admin.answer;
 		const fetchMock = answerWith(mine, group, admin);
-		expect(await listScopedDictionaries(dictionariesBase())).toEqual(mine.dictionaries);
-		expect(await listScopedDictionaries(dictionariesBase(1))).toEqual(group.dictionaries);
+		expect(await listScopedDictionaries()).toEqual(mine.dictionaries);
+		expect(await listScopedDictionaries(1)).toEqual(group.dictionaries);
 		expect(await listAdminScopedDictionaries()).toEqual(admin.dictionaries);
 		expect([0, 1, 2].map((n) => requestOf(fetchMock, n).url.pathname)).toEqual([
 			'/api/account/dictionaries',

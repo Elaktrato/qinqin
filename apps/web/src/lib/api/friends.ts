@@ -125,9 +125,8 @@ export async function saveSharing(s: Sharing): Promise<Sharing> {
 }
 
 export async function loadCandidates(): Promise<Candidate[]> {
-	return arr<Candidate>(
-		(await api<{ candidates: unknown }, 'GET /api/friends/candidates'>('/api/friends/candidates'))?.candidates
-	);
+	const out = await api<{ candidates: Candidate[] }, 'GET /api/friends/candidates'>('/api/friends/candidates');
+	return arr<Candidate>(out?.candidates);
 }
 
 /** askFriend answers alike whether or not anyone was reached: the server never says whether an account exists. */
@@ -162,7 +161,8 @@ export function nudgeFriend(userId: number, kind: NudgeKind): Promise<void> {
 }
 
 export async function myNudges(): Promise<Nudge[]> {
-	return arr<Nudge>((await api<{ nudges: unknown }, 'GET /api/friends/nudges'>('/api/friends/nudges'))?.nudges);
+	const out = await api<{ nudges: Nudge[] }, 'GET /api/friends/nudges'>('/api/friends/nudges');
+	return arr<Nudge>(out?.nudges);
 }
 
 export function seeNudge(id: number): Promise<void> {
