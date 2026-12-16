@@ -196,7 +196,7 @@
 	"entry.senses.mark.derog": "despectivo",
 	"entry.senses.mark.sl": "argot",
 	"entry.senses.mark.vulg": "vulgar",
-	"entry.senses.showHidden": "Mostrar diccionarios ocultos ({count})",
+	"entry.senses.showHidden": "Mostrar acepciones de diccionarios ocultos ({count})",
 	"entry.senses.title": "Acepciones",
 	"entry.sentences.cardsLeft": "Oración quitada, pero su tarjeta no se pudo quitar en todas partes. Esa tarjeta muestra ahora otra oración.",
 	"entry.sentences.clipKept": "Guardado solo en este dispositivo",

@@ -238,7 +238,7 @@
 	"groups.members.you": "{name} (tú)",
 	"groups.mine.none": "Aún no estás en ningún grupo.",
 	"groups.mine.title": "Tus grupos",
-	"groups.new.next": "Después elige quién lo administra y sus miembros: «Admin → Grupos».",
+	"groups.new.next": "Después elige quién lo administra y sus miembros: «Ajustes → Admin del servidor → Grupos».",
 	"groups.new.placeholder": "Por ejemplo: club de lectura de los jueves",
 	"groups.new.submit": "Crear grupo",
 	"groups.noAdmins": "Sin admin de grupo",
