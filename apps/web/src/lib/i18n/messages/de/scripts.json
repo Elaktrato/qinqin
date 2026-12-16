@@ -29,7 +29,7 @@
 	"scripts.group.tense": "Gespannte Konsonanten",
 	"scripts.group.tone": "Töne",
 	"scripts.group.vowel": "Vokale",
-	"scripts.keyboard.bopomofo": "Die Tasten sind die der Standard-Bopomofo-Tastatur (Dai-Chien) auf einem US-Layout. Nach einer Silbe tippen 6, 3, 4 und 7 den 2., 3., 4. und neutralen Ton; die Leertaste tippt den 1. Ton, der kein Zeichen hat.",
+	"scripts.keyboard.bopomofo": "Die Tasten sind die der Standard-Bopomofo-Tastatur (Dai-Chien) auf einem US-Layout. Nach einer Silbe tippen 6, 3, 4 und 7 den 2., 3., 4. und neutralen Ton; die Leertaste tippt den 1. Ton, der kein Tonzeichen hat.",
 	"scripts.keyboard.cyrillic": "Stell deine Tastatur auf Russisch (ЙЦУКЕН) um und tippe den Buchstaben.",
 	"scripts.keyboard.hangul": "Stell deine Tastatur auf Koreanisch (2-Set) um und tippe das Zeichen.",
 	"scripts.keyboard.hiragana": "Nutze eine japanische Eingabemethode und tippe den Laut in Romaji; er wird zu Hiragana.",

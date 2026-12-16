@@ -453,7 +453,14 @@ npm run check            # tsc
 npm run assemble         # builds the first-run screen, cap sync, ./gradlew assembleDebug
 # the APK: android/app/build/outputs/apk/debug/app-debug.apk
 cd android && ./gradlew --no-daemon testDebugUnitTest   # JVM tests
+./gradlew --no-daemon assembleMinified                  # (in android/) R8 shrinking as in the release, debuggable
 ```
+
+The release build is shrunk by R8 (code and unused resources). Capacitor's consumer rules keep its plugins, and
+`android/app/proguard-rules.pro` keeps the shell's own package. The emulator job installs the `minified` build type
+(the release's shrinking and renaming in a debuggable build signed with the debug key), so a keep rule that is missing
+fails there before a release. Being debuggable, it skips R8's optimizations; those run only in the release build.
+Not shrunk: the debug build. A class found only by reflection needs a keep rule in `proguard-rules.pro`.
 
 The emulator job's driver (`apps/android/e2e/drive.mjs`, run by `android-emulator.yml`) attaches to the WebView
 over DevTools. The emulator image sometimes relaunches the activity on its own; the driver counts the relaunches
@@ -462,4 +469,4 @@ or runs a step whose page died once more (`e2e/recover.mjs`). When a step waits 
 error and `numbers.pageState` in `e2e-out/summary.json` hold the page's path, text, worker state, a timed probe
 through the service worker and around it, the DevTools targets and a one-line reading (`e2e/diagnose.mjs`).
 
-Android Studio opens `apps/android/android`. The package id and the launcher name are in `apps/android/identity.json` (a placeholder until the owner confirms them); a local build's version is `apps/android/package.json`'s with versionCode 1; a release build takes both from the tag. Signing keys are never in the repository or in GitHub: the owner signs on their own machine with `apps/android/scripts/release-local.sh vX.Y.Z` (needs `JAVA_HOME`, `ANDROID_HOME`, a local keystore given by `QINQIN_KEYSTORE_FILE` and `QINQIN_KEY_ALIAS`; it asks for the passwords; the script's header explains everything), which writes `dist/qinqin-<version>.apk` and its `.sha256` ([Android](Android#install)).
+Android Studio opens `apps/android/android`. The package id and the launcher name are in `apps/android/identity.json` (a placeholder until the owner confirms them); a local build's version is `apps/android/package.json`'s with versionCode 1; a release build takes both from the tag. Signing keys are never in the repository or in GitHub: the owner signs on their own machine with `apps/android/scripts/release-local.sh vX.Y.Z` (needs `JAVA_HOME`, `ANDROID_HOME`, a local keystore given by `QINQIN_KEYSTORE_FILE` and `QINQIN_KEY_ALIAS`; it asks for the passwords; the script's header explains everything), which writes `dist/qinqin-<version>.apk`, its `.sha256` and the R8 mapping `qinqin-<version>-mapping.txt` (kept, not uploaded) ([Android](Android#install)).

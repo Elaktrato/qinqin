@@ -114,9 +114,10 @@ jobs:
       - name: Build server
         run: apps/android/e2e/build-server.sh "$RUNNER_TEMP/qinqin"
 
-      # The app: the first-run screen, cap sync, the debug APK. Maven Central answers 429 to shared runner addresses
-      # now and then: the dependencies are cached, and a build that failed on the network is tried again (twice);
-      # any other failure (a compile error, a unit test) stops at once.
+      # The app: the first-run screen, cap sync, the `minified` APK (R8 shrinking and renaming as in the release, in a
+      # debuggable build signed with the debug key, app/build.gradle), so a missing keep rule fails here. Maven Central
+      # answers 429 to shared runner addresses now and then: the dependencies are cached, and a build that failed on
+      # the network is tried again (twice); any other failure (a compile error, a unit test) stops at once.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -124,7 +125,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('apps/android/android/**/*.gradle', 'apps/android/android/gradle/wrapper/gradle-wrapper.properties', 'apps/android/package-lock.json') }}
           restore-keys: gradle-${{ runner.os }}-
-      - name: Build debug APK
+      - name: Build the minified APK
         id: apk
         working-directory: apps/android
         run: |
@@ -133,14 +134,17 @@ jobs:
           npm run sync
           cd android
           for attempt in 1 2 3; do
-            if ./gradlew --no-daemon testDebugUnitTest assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then exit 0; fi
+            if ./gradlew --no-daemon testDebugUnitTest assembleMinified 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then exit 0; fi
             grep -qE 'Could not (GET|HEAD|resolve)|status code (429|5[0-9][0-9])|Read timed out|Connection (reset|refused)|Premature end of Content-Length' "$RUNNER_TEMP/gradle.log" || exit 1
             echo "::warning::Gradle failed on the network (attempt $attempt of 3)"
             sleep $((attempt * 60))
           done
           exit 1
       - name: Locate the APK
-        run: echo "APK=$(realpath apps/android/android/app/build/outputs/apk/debug/app-debug.apk)" >> "$GITHUB_ENV"
+        run: |
+          apk=$(realpath apps/android/android/app/build/outputs/apk/minified/app-minified.apk)
+          echo "APK=$apk" >> "$GITHUB_ENV"
+          echo "APK size: $(stat -c %s "$apk") bytes (minified)" >> "$GITHUB_STEP_SUMMARY"
 
       # KVM for the emulator on the Linux runner.
       - name: Enable KVM

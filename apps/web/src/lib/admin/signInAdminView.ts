@@ -2,10 +2,19 @@
 // component renders it. The re-authentication rule mirrors the server's
 // (docs/contracts/auth/admin-reauth.json, "oidcProvider").
 
-import type { AdminProvider, AdminProviders, OidcGroupRule, OidcGroupRuleInput, ProviderInput } from '#lib/api/oidc.ts';
+import type {
+	AdminProvider,
+	AdminProviders,
+	OidcGroupRule,
+	OidcGroupRuleInput,
+	ProviderInput,
+	ProviderKind
+} from '#lib/api/oidc.ts';
 import type { MessageKey } from '#lib/i18n/index.ts';
 
 export interface ProviderDraft {
+	/** #343: OpenID Connect or a built-in adapter; chosen when adding only. */
+	kind: ProviderKind;
 	slug: string;
 	name: string;
 	issuer: string;
@@ -67,8 +76,46 @@ export function grantsAdmin(rules: readonly RuleDraft[]): boolean {
 	return rules.some((r) => r.target === ADMIN_TARGET && r.value.trim() !== '');
 }
 
+/** The kinds in the form's order, with the button name and short name a new one starts with. */
+export const PROVIDER_KINDS: readonly { kind: ProviderKind; label: MessageKey; name: string }[] = [
+	{ kind: 'oidc', label: 'admin.signin.kind.oidc', name: '' },
+	{ kind: 'github', label: 'admin.signin.kind.github', name: 'GitHub' },
+	{ kind: 'discord', label: 'admin.signin.kind.discord', name: 'Discord' },
+	{ kind: 'x', label: 'admin.signin.kind.x', name: 'X' }
+];
+
+/** The scopes the server always asks of an adapter (auth.OAuthKinds); null for OpenID Connect. */
+export function adapterScopes(kind: ProviderKind): string | null {
+	switch (kind) {
+		case 'github':
+			return 'user:email';
+		case 'discord':
+			return 'identify email';
+		case 'x':
+			return 'users.read tweet.read';
+	}
+	return null;
+}
+
+/**
+ * The draft after picking `kind` on a new provider: an adapter fills the button name and the short name while they
+ * are empty or still another kind's defaults.
+ */
+export function withKind(d: ProviderDraft, kind: ProviderKind): ProviderDraft {
+	const was = PROVIDER_KINDS.find((k) => k.kind === d.kind);
+	const next = PROVIDER_KINDS.find((k) => k.kind === kind);
+	const untouched = (v: string, def: string) => v.trim() === '' || v.trim() === def;
+	return {
+		...d,
+		kind,
+		name: next && untouched(d.name, was?.name ?? '') ? next.name : d.name,
+		slug: next && untouched(d.slug, was?.name.toLowerCase() ?? '') ? next.name.toLowerCase() : d.slug
+	};
+}
+
 export function blankDraft(): ProviderDraft {
 	return {
+		kind: 'oidc',
 		slug: '',
 		name: '',
 		issuer: '',
@@ -86,6 +133,7 @@ export function blankDraft(): ProviderDraft {
 
 export function draftOf(p: AdminProvider): ProviderDraft {
 	return {
+		kind: p.kind,
 		slug: p.slug,
 		name: p.name,
 		issuer: p.issuer,
@@ -101,19 +149,21 @@ export function draftOf(p: AdminProvider): ProviderDraft {
 	};
 }
 
+/** The POST body. An adapter sends no issuer (the server knows it) and no group rules (it has no groups claim). */
 export function providerCreate(d: ProviderDraft): ProviderInput {
+	const oidc = d.kind === 'oidc';
 	return {
 		slug: d.slug.trim(),
+		kind: d.kind,
 		name: d.name.trim(),
-		issuer: d.issuer.trim(),
+		...(oidc ? { issuer: d.issuer.trim() } : {}),
 		clientId: d.clientId.trim(),
 		...(d.clientSecret ? { clientSecret: d.clientSecret } : {}),
 		scopes: d.scopes.trim(),
 		enabled: d.enabled,
 		allowSignup: d.allowSignup,
 		trustMfa: d.trustMfa,
-		groupsClaim: d.groupsClaim.trim(),
-		groupRules: rulesInput(d.rules)
+		...(oidc ? { groupsClaim: d.groupsClaim.trim(), groupRules: rulesInput(d.rules) } : {})
 	};
 }
 
@@ -128,6 +178,7 @@ export function providerUpdate(cur: AdminProvider, d: ProviderDraft): ProviderIn
 	if (d.trustMfa !== cur.trustMfa) out.trustMfa = d.trustMfa;
 	if (d.clientSecret) out.clientSecret = d.clientSecret;
 	else if (d.removeSecret) out.clientSecret = '';
+	if (cur.kind !== 'oidc') return out;
 	if (d.groupsClaim.trim() !== (cur.groupsClaim ?? '')) out.groupsClaim = d.groupsClaim.trim();
 	const rules = rulesInput(d.rules);
 	if (!sameRules(cur.groupRules ?? [], rules)) out.groupRules = rules;

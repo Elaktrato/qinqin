@@ -134,7 +134,7 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 // first, so an authenticator that has one makes a post-quantum passkey, then
 // the library's default list unchanged (ES256 first), so every authenticator
 // that registered before still does (#423). An ML-DSA-87 COSE key is 2,602
-// bytes; the passkeys table holds keys up to 4,096 (migration 133).
+// bytes; the passkeys table holds keys up to 4,096 (migration 134).
 func passkeyCredentialParameters() []protocol.CredentialParameter {
 	pq := []protocol.CredentialParameter{}
 	for _, p := range webauthn.CredentialParametersPQCRecommendedL3() {

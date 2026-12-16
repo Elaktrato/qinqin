@@ -1,7 +1,7 @@
 {
 	"safety.action.dismiss": "Moderation action (#329): close a report without doing anything.",
 	"safety.action.hide": "Moderation action (#329): hide reported content from everyone but its owner; it stays for review.",
-	"safety.action.suspend": "Moderation action (#329), server administrators only: disable the account (as Admin → Users → Disable).",
+	"safety.action.suspend": "Moderation action (#329), server administrators only: disable the account (as Server admin → Accounts → Disable).",
 	"safety.action.unhide": "Moderation action (#329): lift a hide.",
 	"safety.action.warn": "Moderation action (#329): send the reported person a warning.",
 	"safety.block.confirm": "Block dialog confirm button (#329).",

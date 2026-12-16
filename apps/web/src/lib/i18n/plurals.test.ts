@@ -259,8 +259,8 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	[
 		'admin.email.dependents',
 		{},
-		'1 person has email codes as their only second step and cannot sign in while email does not work. Fix the setup below, or reset their two-factor under Users.',
-		'2 people have email codes as their only second step and cannot sign in while email does not work. Fix the setup below, or reset their two-factor under Users.'
+		'1 person has email codes as their only second step and cannot sign in while email does not work. Fix the setup below, or reset their two-factor under Accounts.',
+		'2 people have email codes as their only second step and cannot sign in while email does not work. Fix the setup below, or reset their two-factor under Accounts.'
 	],
 	[
 		'admin.users.notice.signedOut',

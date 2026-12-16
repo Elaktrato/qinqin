@@ -75,8 +75,10 @@ func OIDCClientSecretAAD(providerID int64) string {
 // OIDCProvider is a provider as the administrator sees it (never the
 // secret itself).
 type OIDCProvider struct {
-	ID          int64       `json:"id"`
-	Slug        string      `json:"slug"`
+	ID   int64  `json:"id"`
+	Slug string `json:"slug"`
+	// Kind is "oidc" or a built-in adapter (#343): "github", "discord", "x".
+	Kind        string      `json:"kind"`
 	Name        string      `json:"name"`
 	Issuer      string      `json:"issuer"`
 	ClientID    string      `json:"clientId"`
@@ -102,6 +104,7 @@ type OIDCProvider struct {
 // client (PKCE only).
 type OIDCProviderInput struct {
 	Slug, Name, Issuer, ClientID string
+	Kind                         string // "" is "oidc"
 	ClientSecret                 *string
 	Scopes                       string
 	Enabled, AllowSignup         bool
@@ -195,30 +198,7 @@ func cleanOIDCClientID(id string) (string, error) {
 	return id, nil
 }
 
-// cleanOIDCScopes keeps the extra scopes: space-separated tokens of
-// printable ASCII without quotes or backslashes (RFC 6749 3.3), without the
-// three that are always asked for.
-func cleanOIDCScopes(scopes string) (string, error) {
-	if len(scopes) > maxOIDCScopes {
-		return "", ErrOIDCScopes
-	}
-	var out []string
-	seen := map[string]bool{"openid": true, "email": true, "profile": true}
-	for _, tok := range strings.Fields(scopes) {
-		for _, r := range tok {
-			if r < 0x21 || r > 0x7e || r == '"' || r == '\\' {
-				return "", ErrOIDCScopes
-			}
-		}
-		if !seen[tok] {
-			seen[tok] = true
-			out = append(out, tok)
-		}
-	}
-	return strings.Join(out, " "), nil
-}
-
-const oidcProviderCols = `p.id, p.slug, p.name, p.issuer, p.client_id, p.secret_ct, p.secret_nonce, p.secret_fp, p.scopes,
+const oidcProviderCols = `p.id, p.slug, p.kind, p.name, p.issuer, p.client_id, p.secret_ct, p.secret_nonce, p.secret_fp, p.scopes,
 	p.enabled, p.allow_signup, p.trust_mfa, p.groups_claim, p.created_at, p.updated_at,
 	(SELECT COUNT(*) FROM oidc_links l WHERE l.provider_id = p.id),
 	(SELECT COUNT(*) FROM oidc_links l JOIN users u ON u.id = l.user_id
@@ -235,7 +215,7 @@ type oidcRow struct {
 func (s *OIDCProviders) scan(sc interface{ Scan(...any) error }) (oidcRow, error) {
 	var r oidcRow
 	var fp sql.NullString
-	err := sc.Scan(&r.p.ID, &r.p.Slug, &r.p.Name, &r.p.Issuer, &r.p.ClientID, &r.ct, &r.nonce, &fp, &r.p.Scopes,
+	err := sc.Scan(&r.p.ID, &r.p.Slug, &r.p.Kind, &r.p.Name, &r.p.Issuer, &r.p.ClientID, &r.ct, &r.nonce, &fp, &r.p.Scopes,
 		&r.p.Enabled, &r.p.AllowSignup, &r.p.TrustMFA, &r.p.GroupsClaim, &r.p.CreatedAt, &r.p.UpdatedAt, &r.p.Links, &r.p.OnlyMethod)
 	if err != nil {
 		return r, err
@@ -373,14 +353,22 @@ func (s *OIDCProviders) Create(ctx context.Context, in OIDCProviderInput) (OIDCP
 	if err != nil {
 		return OIDCProvider{}, err
 	}
-	if err := CheckIssuerURL(in.Issuer); err != nil {
+	kind, err := cleanOIDCKind(in.Kind)
+	if err != nil {
+		return OIDCProvider{}, err
+	}
+	issuer, err := kindIssuer(kind, in.Issuer)
+	if err != nil {
+		return OIDCProvider{}, err
+	}
+	if err := checkKindGroups(kind, in.GroupsClaim, len(in.GroupRules)); err != nil {
 		return OIDCProvider{}, err
 	}
 	clientID, err := cleanOIDCClientID(in.ClientID)
 	if err != nil {
 		return OIDCProvider{}, err
 	}
-	scopes, err := cleanOIDCScopes(in.Scopes)
+	scopes, err := cleanOIDCScopes(kind, in.Scopes)
 	if err != nil {
 		return OIDCProvider{}, err
 	}
@@ -392,6 +380,9 @@ func (s *OIDCProviders) Create(ctx context.Context, in OIDCProviderInput) (OIDCP
 	if err != nil {
 		return OIDCProvider{}, err
 	}
+	if err := checkKindSecret(kind, in.ClientSecret == nil || *in.ClientSecret == ""); err != nil {
+		return OIDCProvider{}, err
+	}
 	if in.ClientSecret != nil && *in.ClientSecret != "" && s.Current == nil {
 		return OIDCProvider{}, ErrNoSealer
 	}
@@ -401,8 +392,8 @@ func (s *OIDCProviders) Create(ctx context.Context, in OIDCProviderInput) (OIDCP
 	}
 	defer tx.Rollback()
 	at := now()
-	res, err := tx.ExecContext(ctx, `INSERT INTO oidc_providers (slug, name, issuer, client_id, scopes, enabled, allow_signup, trust_mfa, groups_claim, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, slug, name, in.Issuer, clientID, scopes, in.Enabled, in.AllowSignup, in.TrustMFA, claim, at, at)
+	res, err := tx.ExecContext(ctx, `INSERT INTO oidc_providers (slug, kind, name, issuer, client_id, scopes, enabled, allow_signup, trust_mfa, groups_claim, created_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, slug, kind, name, issuer, clientID, scopes, in.Enabled, in.AllowSignup, in.TrustMFA, claim, at, at)
 	if isUniqueViolation(err) {
 		return OIDCProvider{}, ErrOIDCSlugTaken
 	}
@@ -441,7 +432,7 @@ func (s *OIDCProviders) Update(ctx context.Context, id int64, up OIDCProviderUpd
 		}
 	}
 	if up.Scopes != nil {
-		if cur.Scopes, err = cleanOIDCScopes(*up.Scopes); err != nil {
+		if cur.Scopes, err = cleanOIDCScopes(cur.Kind, *up.Scopes); err != nil {
 			return OIDCProvider{}, err
 		}
 	}
@@ -458,12 +449,21 @@ func (s *OIDCProviders) Update(ctx context.Context, id int64, up OIDCProviderUpd
 		if cur.GroupsClaim, err = cleanOIDCGroupsClaim(*up.GroupsClaim); err != nil {
 			return OIDCProvider{}, err
 		}
+		if err := checkKindGroups(cur.Kind, cur.GroupsClaim, 0); err != nil {
+			return OIDCProvider{}, err
+		}
 	}
 	var rules []OIDCGroupRuleInput
 	if up.GroupRules != nil {
+		if err := checkKindGroups(cur.Kind, cur.GroupsClaim, len(*up.GroupRules)); err != nil {
+			return OIDCProvider{}, err
+		}
 		if rules, err = cleanOIDCGroupRules(ctx, s.DB, *up.GroupRules); err != nil {
 			return OIDCProvider{}, err
 		}
+	}
+	if up.ClientSecret != nil && *up.ClientSecret == "" && checkKindSecret(cur.Kind, true) != nil {
+		return OIDCProvider{}, ErrOIDCSecretRequired
 	}
 	if up.ClientSecret != nil && *up.ClientSecret != "" && s.Current == nil {
 		return OIDCProvider{}, ErrNoSealer
