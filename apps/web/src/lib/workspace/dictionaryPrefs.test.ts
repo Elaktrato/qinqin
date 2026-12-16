@@ -9,12 +9,15 @@ import {
 	MAX_DICTIONARY_NAME,
 	dictionaryLabel,
 	dictionaryNamePatch,
+	defaultDictionaryOrder,
 	dictionaryPrefs,
 	entrySenses,
+	glossLanguageOf,
 	lookupSenses,
 	moveDictionaryTo,
 	orderByDictionary,
-	rankDictionaries
+	rankDictionaries,
+	sameLanguage
 } from './dictionaryPrefs';
 
 // docs/contracts/settings/dictionary-prefs.json (#397): the person's names, order and lookup switch, per workspace.
@@ -101,5 +104,59 @@ describe('orderByDictionary', () => {
 	});
 	it('without a setting the server order stays', () => {
 		expect(orderByDictionary(groups, [])).toEqual(groups);
+	});
+});
+
+describe('the default order: dictionaries in the interface language first', () => {
+	// 1 JMdict (English, no glossLanguage), 2 JMdict Spanish, 3 a German one, 4 another Spanish one.
+	const dicts = [
+		{ id: 1 },
+		{ id: 2, glossLanguage: 'es' },
+		{ id: 3, glossLanguage: 'de' },
+		{ id: 4, glossLanguage: 'es' }
+	];
+	const senses = [1, 2, 3, 4].map((id) => ({ dictionaryId: id, dictionaryName: `d${id}`, gloss: `g${id}` }));
+
+	it('puts the dictionaries glossed in the interface language first, the rest in server order', () => {
+		expect(defaultDictionaryOrder(dicts, 'es')).toEqual([2, 4, 1, 3]);
+		expect(defaultDictionaryOrder(dicts, 'es-MX')).toEqual([2, 4, 1, 3]);
+		expect(defaultDictionaryOrder(dicts, 'en')).toEqual([1, 2, 3, 4]);
+		expect(defaultDictionaryOrder(dicts, 'ja')).toEqual([1, 2, 3, 4]);
+	});
+
+	it('a dictionary that states no gloss language is English', () => {
+		expect(glossLanguageOf({ id: 1 })).toBe('en');
+		expect(glossLanguageOf({ id: 1, glossLanguage: '' })).toBe('en');
+		expect(sameLanguage('de', 'de-AT')).toBe(true);
+		expect(sameLanguage('de', 'en')).toBe(false);
+	});
+
+	it('dictionaryPrefs uses it when the workspace has no stored order', () => {
+		const prefs = dictionaryPrefs(ws({}), { dictionaries: dicts, language: 'de' });
+		expect(prefs.order).toEqual([3, 1, 2, 4]);
+		expect(prefs.glossLanguages.get(1)).toBe('en');
+		expect(prefs.glossLanguages.get(2)).toBe('es');
+		expect(entrySenses(senses, prefs).map((s) => s.dictionaryId)).toEqual([3, 1, 2, 4]);
+		expect(orderByDictionary(senses, prefs.order).map((s) => s.dictionaryId)).toEqual([3, 1, 2, 4]);
+	});
+
+	it('a stored order still wins', () => {
+		const prefs = dictionaryPrefs(ws({ [DICTIONARY_ORDER_KEY]: [4, 1] }), { dictionaries: dicts, language: 'de' });
+		expect(prefs.order).toEqual([4, 1]);
+		expect(orderByDictionary(senses, prefs.order).map((s) => s.dictionaryId)).toEqual([4, 1, 2, 3]);
+	});
+
+	it('rankDictionaries and moveDictionaryTo follow it with the interface language', () => {
+		expect(rankDictionaries(dicts, [], 'es').map((d) => d.id)).toEqual([2, 4, 1, 3]);
+		expect(rankDictionaries(dicts, []).map((d) => d.id)).toEqual([1, 2, 3, 4]);
+		expect(rankDictionaries(dicts, [3], 'es').map((d) => d.id)).toEqual([3, 1, 2, 4]);
+		// Moving the English one below the Spanish ones starts from the order shown.
+		expect(moveDictionaryTo(dicts, [], 1, 3, 'es')).toEqual([2, 4, 3, 1]);
+	});
+
+	it('without the installed dictionaries nothing changes', () => {
+		const prefs = dictionaryPrefs(ws({}));
+		expect(prefs.order).toEqual([]);
+		expect(prefs.glossLanguages.size).toBe(0);
 	});
 });

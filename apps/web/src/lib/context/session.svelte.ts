@@ -44,6 +44,7 @@ import { forgetLineClips } from '#lib/features/reader/video/lineClips.ts';
 import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
+import { InstalledDictionaries } from '#lib/workspace/installedDictionaries.svelte.ts';
 import { createPlayer, type Player } from '../audio/player';
 import { AiVoice } from '../audio/aiVoice.svelte';
 import { NaturalVoice } from '../audio/naturalVoice.svelte';
@@ -117,6 +118,8 @@ export class Session {
 	readonly speakingStrictness: SpeakingStrictness;
 	/** The offline dictionaries of this device (#455): what is kept, the catalogue, the downloads. */
 	readonly offlineDictionaries: OfflineDictionaries;
+	/** The installed dictionaries and their meaning languages: the default dictionary order and a gloss's `lang`. */
+	readonly dictionaries: InstalledDictionaries;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
@@ -142,6 +145,7 @@ export class Session {
 		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
+		this.dictionaries = new InstalledDictionaries({ api, alive: () => this.alive });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());
 		this.events = new EventLog({

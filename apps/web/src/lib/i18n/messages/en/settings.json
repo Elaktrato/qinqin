@@ -354,6 +354,8 @@
 	"settings.dictionary.licence": "Licence",
 	"settings.dictionary.lookup": "In the reader and hover lookup",
 	"settings.dictionary.lookupSub": "Off: only on the full entry page",
+	"settings.dictionary.meaningsIn": "Meanings in",
+	"settings.dictionary.meaningsInLanguage": "Meanings in {language}",
 	"settings.dictionary.name": "Name",
 	"settings.dictionary.packName": "Its own name: {name}. Only you see the new name.",
 	"settings.dictionary.position": "Position in lookups",

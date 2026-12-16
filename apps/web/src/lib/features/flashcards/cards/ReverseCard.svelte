@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { onMount } from 'svelte';
@@ -46,7 +46,12 @@
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
 	const prefs = $derived(
-		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+		cardDictionaries(
+			cardSession?.workspaces.list ?? [],
+			workspaceId,
+			cardSession?.workspaces.current ?? null,
+			cardSession?.dictionaries.view
+		)
 	);
 	const front = $derived(buildReverseFront(entry, item.card?.reading, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
@@ -99,7 +104,7 @@
 		{#if front.glosses.length > 0}
 			<ol class="glosses fp-meaning">
 				{#each front.glosses as gloss, i (i)}
-					<li>{gloss}</li>
+					<li lang={glossLang(front.lang)}>{gloss}</li>
 				{/each}
 			</ol>
 		{:else}

@@ -13,7 +13,7 @@
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { isImeKey } from '#lib/ui/ime.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Entry } from '#lib/api/types.ts';
@@ -95,7 +95,12 @@
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
 	const prefs = $derived(
-		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+		cardDictionaries(
+			cardSession?.workspaces.list ?? [],
+			workspaceId,
+			cardSession?.workspaces.current ?? null,
+			cardSession?.dictionaries.view
+		)
 	);
 	const front = $derived(buildReverseFront(entry, pinned, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
@@ -255,7 +260,7 @@
 		{#if front.glosses.length > 0}
 			<ol class="glosses fp-sub" aria-label={t('flashcards.card.meaning')}>
 				{#each front.glosses as gloss, i (i)}
-					<li>{gloss}</li>
+					<li lang={glossLang(front.lang)}>{gloss}</li>
 				{/each}
 			</ol>
 		{/if}

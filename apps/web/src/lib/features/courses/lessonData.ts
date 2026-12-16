@@ -72,7 +72,8 @@ export async function loadWordInfo(
 	words: readonly CourseWord[],
 	fetchEntry: (id: number) => Promise<Entry> = getEntry,
 	report?: LoadReport,
-	held?: Map<number, string | null>
+	held?: Map<number, string | null>,
+	order: readonly number[] = []
 ): Promise<Map<string, WordInfo>> {
 	const unique = [...new Map(words.map((w) => [w.key, w])).values()];
 	const glosses = new Map<number, string | null>();
@@ -83,7 +84,7 @@ export async function loadWordInfo(
 	}
 	await each(missing, async (id) => {
 		try {
-			const gloss = shortGloss((await fetchEntry(id)).senses ?? []);
+			const gloss = shortGloss((await fetchEntry(id)).senses ?? [], order);
 			glosses.set(id, gloss);
 			held?.set(id, gloss);
 		} catch (err) {
@@ -112,7 +113,8 @@ export async function loadWordInfo(
 export async function loadCharacterInfo(
 	language: string,
 	chars: readonly string[],
-	searchFn: (lang: string, q: string, opts: { kind: string }) => Promise<SearchHit[]> = search
+	searchFn: (lang: string, q: string, opts: { kind: string }) => Promise<SearchHit[]> = search,
+	order: readonly number[] = []
 ): Promise<Map<string, WordInfo>> {
 	const out = new Map<string, WordInfo>();
 	await each(chars, async (char) => {
@@ -126,7 +128,7 @@ export async function loadCharacterInfo(
 				form: char,
 				reading: hit.readings[0]?.value ?? '',
 				entryId: hit.id,
-				gloss: shortGloss(hit.glosses ?? [])
+				gloss: shortGloss(hit.glosses ?? [], order)
 			});
 		} catch {
 			// Offline or not found: the character is shown without help.

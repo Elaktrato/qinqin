@@ -7,7 +7,7 @@
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Tag } from '#lib/ui/index.ts';
-	import { dictionaryPrefs, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
+	import { entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
@@ -38,8 +38,9 @@
 	// slang, vulgar and derogatory ones last in their dictionary and marked. Dictionaries the current workspace
 	// hides collapse behind a button.
 	// The person's names and order of the dictionaries (#397, per workspace): their names on the groups, their
-	// dictionaries first, the rest after.
-	const prefs = $derived(dictionaryPrefs(session.workspaces.current));
+	// dictionaries first, the rest after; without an order of their own, the dictionaries in the interface language
+	// first. Each gloss carries its dictionary's meaning language as its `lang`.
+	const prefs = $derived(session.dictionaries.prefs(session.workspaces.current));
 	const page = $derived(
 		pageGroups(
 			entrySenses({ senses: ownView(senses, prefs), senseGroups: ownView(senseGroups, prefs) }),
@@ -81,7 +82,7 @@
 						{@const extra = parseSenseRich(unit.of.rich)}
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
-							<li lang={glossLang(undefined)}>
+							<li lang={glossLang(prefs.glossLanguages.get(group.dictionaryId))}>
 								{#if unit.mark}<span class="mark">
 										<Tag>{markLabel(unit.mark)}</Tag>
 									</span>{/if}{#if unit.of.corrected && unit.firstOfSense && index === 0}<span

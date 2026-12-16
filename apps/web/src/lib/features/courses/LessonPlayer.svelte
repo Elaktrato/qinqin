@@ -64,6 +64,7 @@
 	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' }> } = $props();
 
 	const session = useSession();
+	const order = () => session.dictionaries.prefs(session.workspaces.current).order; // the meanings' dictionaries
 	const workspace = session.workspaces.current;
 	// The page is keyed on its route (CoursesPage).
 	// svelte-ignore state_referenced_locally
@@ -176,7 +177,8 @@
 					wordsToLoad(course, unit ? { unit: unit.id } : { section: section!.id }, index, testSeed),
 					undefined,
 					report,
-					glosses
+					glosses,
+					order()
 				),
 				loadGrammarItems(points, undefined, report)
 			]);
@@ -229,8 +231,10 @@
 					? lesson.words.map((k) => all.find((w) => w.key === k)).filter((w) => w !== undefined)
 					: [];
 			[info, characters] = await Promise.all([
-				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses),
-				lesson.kind === 'script' ? loadCharacterInfo(course.language, lesson.characters) : characters
+				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses, order()),
+				lesson.kind === 'script'
+					? loadCharacterInfo(course.language, lesson.characters, undefined, order())
+					: characters
 			]);
 			stored = info;
 			info = convertInfo(info, convert);

@@ -269,6 +269,10 @@ export class StudySessionController {
 
 	readonly audioSettings = $derived.by(() => readAudioSettings(this.#session.workspaces.current?.settings));
 	readonly dictationSettings = $derived.by(() => readDictationSettings(this.#session.workspaces.current?.settings));
+	/** The person's dictionary order (dictionaryPrefs: their own, else the interface language's first). */
+	readonly dictionaryOrder = $derived.by(
+		() => this.#session.dictionaries.prefs(this.#session.workspaces.current).order
+	);
 	readonly currentAudio = $derived.by(() => sessionResolve.currentAudioOf(this, this.#deps));
 	#listenedFor: string | null = null;
 	#autoplayedFor: string | null = null;

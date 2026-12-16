@@ -354,6 +354,8 @@
 	"settings.dictionary.licence": "许可协议",
 	"settings.dictionary.lookup": "在阅读器和悬停查词中显示",
 	"settings.dictionary.lookupSub": "关闭后只在完整词条页面显示",
+	"settings.dictionary.meaningsIn": "释义语言",
+	"settings.dictionary.meaningsInLanguage": "释义：{language}",
 	"settings.dictionary.name": "名称",
 	"settings.dictionary.packName": "原名：{name}。新名称只有你能看到。",
 	"settings.dictionary.position": "查词顺序",

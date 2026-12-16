@@ -354,6 +354,8 @@
 	"settings.dictionary.licence": "ライセンス",
 	"settings.dictionary.lookup": "辞書引きのポップアップに表示",
 	"settings.dictionary.lookupSub": "オフ：項目ページにだけ表示",
+	"settings.dictionary.meaningsIn": "意味の言語",
+	"settings.dictionary.meaningsInLanguage": "意味：{language}",
 	"settings.dictionary.name": "名前",
 	"settings.dictionary.packName": "元の名前：{name}。変更後の名前は自分にだけ表示されます。",
 	"settings.dictionary.position": "辞書引きでの表示順",

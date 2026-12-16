@@ -121,7 +121,8 @@
 			units.slice(at, at + 2).flatMap((u) => u.words),
 			undefined,
 			undefined,
-			glosses
+			glosses,
+			session.dictionaries.prefs(session.workspaces.current).order
 		);
 	});
 

@@ -274,6 +274,8 @@ export interface Dictionary {
 	packId: string;
 	/** The language the dictionary covers ('' for rows from before pack management). */
 	language: string;
+	/** The language its meanings are written in (the pack's glossLanguage); absent reads as English. */
+	glossLanguage?: string;
 	/** The server's own copy of a user's Yomitan file (#299): credited, never shared. */
 	local?: boolean;
 	/** Who it is installed for (#318): everyone, a group (groupId, groupName) or the caller alone. */

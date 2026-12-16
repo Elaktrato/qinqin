@@ -7,7 +7,7 @@ import { newMarks, nonEmptyLevels, rangeEntries, scopeLabel } from '#lib/placeme
 import { declarableSchemes, loadSchemeLevels, type SchemeLevels } from '#lib/placement/levels.ts';
 import { DEFAULT_TIME } from '#lib/reminders/settings.ts';
 import type { KnownBatch } from '#lib/studycore/knownMarks.ts';
-import type { SetupWrite } from './setup';
+import type { SetupDictionary, SetupWrite } from './setup';
 
 export interface SetupDeps {
 	createWorkspace(language: string): Promise<Workspace>;
@@ -23,6 +23,10 @@ export interface SetupDeps {
 	saveFeature(id: string, enabled: boolean): Promise<void>;
 	today(): string;
 	languageOf(workspace: number): string | null;
+	/** Writes a workspace's dictionary order (the meaning language Setup asked for, dictionaryPrefs.ts). */
+	setDictionaryOrder(workspace: number, order: readonly number[]): Promise<void>;
+	/** The installed dictionaries (GET /api/dictionaries): what the meaning choice offers. */
+	listDictionaries(): Promise<SetupDictionary[]>;
 }
 
 /** goalRow: a new workspace's goal row with the "study time" goal of `minutes`, from `today`. */
@@ -79,6 +83,9 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 				break;
 			case 'feature':
 				await deps.saveFeature(w.id, w.enabled);
+				break;
+			case 'dictionaryOrder':
+				await deps.setDictionaryOrder(w.workspace, w.order);
 				break;
 		}
 	}

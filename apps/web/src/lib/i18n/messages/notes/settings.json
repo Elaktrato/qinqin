@@ -110,6 +110,8 @@
 	"settings.dictionary.licence": "Row label on a dictionary's page (#397); the value is the licence, e.g. CC BY-SA 4.0.",
 	"settings.dictionary.lookup": "Switch on a dictionary's page (#397): whether its meanings appear in the reader's word popup and the hover lookup.",
 	"settings.dictionary.lookupSub": "Sub line of the switch 'In the reader and hover lookup' (#397).",
+	"settings.dictionary.meaningsIn": "Row label on a dictionary's page: the language its meanings (glosses) are written in; the value is a language name such as Spanish.",
+	"settings.dictionary.meaningsInLanguage": "Second line of a dictionary row in Settings → Dictionaries, after who has it: the language its meanings are written in. {language} is a language name such as Spanish.",
 	"settings.dictionary.name": "Field label on a dictionary's page in Settings (#397): a name for yourself; empty uses the dictionary's own name.",
 	"settings.dictionary.packName": "Hint under the name field on a dictionary's page (#397). {name} is the dictionary's name as installed.",
 	"settings.dictionary.position": "Stepper on a dictionary's page (#397): its place in your order of dictionaries.",

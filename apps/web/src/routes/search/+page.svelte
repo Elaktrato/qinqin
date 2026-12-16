@@ -35,7 +35,7 @@
 	import { builtWithStages, type BuiltWithView } from '#lib/search/builtWithStages.ts';
 	import { resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
 	import { dictionaryView, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
-	import { firstGloss } from '#lib/search/rowText.ts';
+	import { rowGloss } from '#lib/search/rowText.ts';
 	import { photoLookupLanguage } from '#lib/search/photo/photoLookup.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
@@ -425,6 +425,7 @@
 
 {#snippet row(hit: SearchHit)}
 	{@const reading = readingOf(hit)}
+	{@const gloss = rowGloss(hit, hidden, session.workspaces.current, session.dictionaries)}
 	<li>
 		<WordRow
 			word={hit.written}
@@ -432,7 +433,8 @@
 			href={searchHref(activeQuery, filters, hit.id, urlTone)}
 			reading={reading?.value}
 			readingLang={reading?.lang}
-			gloss={firstGloss(hit, hidden)}
+			gloss={gloss.text}
+			glossLang={gloss.lang}
 			tags={tagsOf(hit)}
 			ring={ringOf(hit)}
 			selected={selected === hit.id}

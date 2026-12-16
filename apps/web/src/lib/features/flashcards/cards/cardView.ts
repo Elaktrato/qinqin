@@ -11,7 +11,12 @@ import { shownWritten } from '#lib/entry/displayForm.ts';
 import { entrySenses, unitsOf, type EntrySense } from '#lib/entry/entrySenses.ts';
 import { richGlossesFor, type RichNode } from '#lib/entry/richGloss.ts';
 import type { SenseMark } from '#lib/entry/senseDisplay.ts';
-import { dictionaryPrefs, entrySenses as personsSenses, type DictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
+import {
+	dictionaryPrefs,
+	entrySenses as personsSenses,
+	type DictionaryPrefs,
+	type GlossView
+} from '#lib/workspace/dictionaryPrefs.ts';
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 
 /**
@@ -25,16 +30,18 @@ export interface CardDictionaries extends DictionaryPrefs {
 
 /**
  * cardDictionaries reads the dictionary settings of the card's own workspace (the session's, `workspaceId`), falling
- * back to the current workspace when that is not in the list.
+ * back to the current workspace when that is not in the list. `view` (the session's installed dictionaries and the
+ * interface language) gives the default order and each dictionary's meaning language.
  */
 export function cardDictionaries(
 	list: readonly Workspace[],
 	workspaceId: number | null | undefined,
-	current: Workspace | null
+	current: Workspace | null,
+	view?: GlossView
 ): CardDictionaries {
 	const own = workspaceId === null || workspaceId === undefined ? undefined : list.find((w) => w.id === workspaceId);
 	const ws = own ?? current;
-	return { ...dictionaryPrefs(ws), hidden: hiddenDictionaries(ws) };
+	return { ...dictionaryPrefs(ws, view), hidden: hiddenDictionaries(ws) };
 }
 
 /**
@@ -85,6 +92,8 @@ export interface VocabGloss {
 /** One dictionary's glosses for the word, in display order. */
 export interface VocabGlossGroup {
 	dictionaryName: string;
+	/** The language of the dictionary's meanings (the glosses' `lang`); absent when unknown (English). */
+	lang?: string;
 	glosses: VocabGloss[];
 }
 
@@ -144,7 +153,11 @@ function groupGlosses(
 		const key = `${unit.folded ? 1 : 0}\u0000${name}`;
 		let group = byName.get(key);
 		if (group === undefined) {
-			group = { dictionaryName: name, glosses: [] };
+			const lang = dicts?.glossLanguages.get(unit.of.dictionaryId);
+			group =
+				lang === undefined
+					? { dictionaryName: name, glosses: [] }
+					: { dictionaryName: name, lang, glosses: [] };
 			byName.set(key, group);
 			(unit.folded ? folded : shown).push(group);
 		}

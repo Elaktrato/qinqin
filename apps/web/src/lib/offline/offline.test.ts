@@ -32,6 +32,7 @@ function row(
 			name: 'CC-CEDICT',
 			version: '1',
 			language: 'zh',
+			glossLanguage: 'en',
 			scope: 'server',
 			state: 'ready',
 			formatVersion: 1,

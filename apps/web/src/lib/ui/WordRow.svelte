@@ -5,8 +5,9 @@
 	// shows, the word first, then the reading, meaning, tags and ring (#369: the visible text is the name, WCAG 2.5.3, so
 	// a voice user can say the meaning too).
 	//
-	// API: <WordRow word href? onclick? reading? readingLang? gloss? tags? ring? lang? selected? id? tabindex? onkeydown? />
+	// API: <WordRow word href? onclick? reading? readingLang? gloss? glossLang? tags? ring? lang? selected? id? tabindex? onkeydown? />
 	//   word         the written form; lang its language (zh-Hans, ja, …)
+	//   glossLang    the language of the meaning (its dictionary's gloss language); absent: the page's
 	//   reading      the reading as shown (hidden romanisation is the caller's: pass nothing to hide it)
 	//   ring         { value, stage } from lib/entry/entryMastery (stage module); absent: no ring
 	//   selected     the row whose entry is open beside the list (aria-current)
@@ -23,6 +24,7 @@
 		reading,
 		readingLang,
 		gloss,
+		glossLang,
 		tags = [],
 		ring,
 		lang,
@@ -38,6 +40,7 @@
 		reading?: string;
 		readingLang?: string;
 		gloss?: string;
+		glossLang?: string;
 		tags?: TagItem[];
 		ring?: { value: number; stage: Stage };
 		lang?: string;
@@ -55,7 +58,7 @@
 	<span class="word" {lang}>{word}</span>
 	<span class="body">
 		{#if reading}<span class="reading" id="{uid}-r" lang={readingLang}>{reading}</span>{/if}
-		{#if gloss}<span class="gloss" id="{uid}-g">{gloss}</span>{/if}
+		{#if gloss}<span class="gloss" id="{uid}-g" lang={glossLang}>{gloss}</span>{/if}
 		{#if tags.length > 0}<span class="tags" id="{uid}-t"><TagList {tags} /></span>{/if}
 	</span>
 	{#if ring}<span class="ring" id="{uid}-m"><MasteryRing value={ring.value} stage={ring.stage} size="s" /></span>{/if}

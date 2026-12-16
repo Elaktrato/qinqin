@@ -57,6 +57,7 @@
 			await addScopedDictionary(base, file, language);
 			// A dictionary added or removed changes entries' senses: course lessons read their glosses again.
 			session.caches.courses.forgetGlosses();
+			void session.dictionaries.load();
 			file = null;
 			if (fileInput) fileInput.value = '';
 			await load();
@@ -74,6 +75,7 @@
 		try {
 			await removeScopedDictionary(groupId, id);
 			session.caches.courses.forgetGlosses();
+			void session.dictionaries.load();
 			confirming = null;
 			await load();
 		} catch (err) {

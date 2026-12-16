@@ -13,6 +13,8 @@ export interface ReverseFront {
 	pos: string[];
 	/** Up to three glosses. */
 	glosses: string[];
+	/** The language of their dictionary's meanings (their `lang`); absent when unknown (English). */
+	lang?: string;
 }
 
 const MAX_GLOSSES = 3;
@@ -26,12 +28,14 @@ const MAX_GLOSSES = 3;
  */
 export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDictionaries): ReverseFront {
 	const units = unitsOf(cardSenses(entry, dicts), pinned);
-	if (entry.senseGroups === undefined || entry.senseGroups.length === 0) {
-		return { pos: [], glosses: shownGlosses(units, MAX_GLOSSES) };
-	}
 	const first = units[0];
+	const lang = first === undefined ? undefined : dicts?.glossLanguages.get(first.of.dictionaryId);
+	const withLang = (front: ReverseFront): ReverseFront => (lang === undefined ? front : { ...front, lang });
+	if (entry.senseGroups === undefined || entry.senseGroups.length === 0) {
+		return withLang({ pos: [], glosses: shownGlosses(units, MAX_GLOSSES) });
+	}
 	if (first === undefined) return { pos: [], glosses: [] };
-	return { pos: [...first.of.pos], glosses: first.glosses.slice(0, MAX_GLOSSES) };
+	return withLang({ pos: [...first.of.pos], glosses: first.glosses.slice(0, MAX_GLOSSES) });
 }
 
 /** The accepted typed answers (normalised): written, forms and variants. */

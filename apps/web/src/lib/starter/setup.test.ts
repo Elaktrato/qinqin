@@ -3,7 +3,18 @@
 // known (Settings → Study → What you already know), the daily goal (Settings → Study → Daily goal), the reminder
 // (Settings → Notifications) and the feature switches (Settings → Features).
 import { describe, expect, it } from 'vitest';
-import { PACES, endTarget, featureChoices, parseSetupUrl, setupHref, stepWrites, type SetupState } from './setup';
+import {
+	PACES,
+	defaultGlossChoice,
+	endTarget,
+	featureChoices,
+	glossChoices,
+	meaningOrder,
+	parseSetupUrl,
+	setupHref,
+	stepWrites,
+	type SetupState
+} from './setup';
 
 const base: SetupState = { step: 1, workspaces: [], check: [] };
 
@@ -112,5 +123,47 @@ describe('the end and the features offered', () => {
 		];
 		expect(featureChoices(features, ['zh']).map((f) => f.id)).toEqual(['reader', 'stats']);
 		expect(featureChoices(features, ['zh', 'ja']).map((f) => f.id)).toEqual(['reader', 'scripts', 'stats']);
+	});
+});
+
+describe('the meaning language (step 2)', () => {
+	// JMdict (English, no glossLanguage), JMdict Spanish, JMdict German, CC-CEDICT and HanDeDict.
+	const dicts = [
+		{ id: 1, language: 'ja' },
+		{ id: 2, language: 'ja', glossLanguage: 'es' },
+		{ id: 3, language: 'ja', glossLanguage: 'de' },
+		{ id: 4, language: 'zh', glossLanguage: 'en' },
+		{ id: 5, language: 'zh', glossLanguage: 'de' },
+		{ id: 6, language: 'ko', glossLanguage: 'en' }
+	];
+
+	it("offers the gloss languages of the study language's dictionaries; one alone asks nothing", () => {
+		expect(glossChoices(dicts, 'ja')).toEqual(['en', 'es', 'de']);
+		expect(glossChoices(dicts, 'zh')).toEqual(['en', 'de']);
+		expect(glossChoices(dicts, 'ko')).toEqual(['en']);
+		expect(glossChoices(dicts, 'fr')).toEqual([]);
+	});
+
+	it('defaults to the interface language when offered, else English', () => {
+		expect(defaultGlossChoice(['en', 'es', 'de'], 'es')).toBe('es');
+		expect(defaultGlossChoice(['en', 'es', 'de'], 'de-AT')).toBe('de');
+		expect(defaultGlossChoice(['en', 'de'], 'ja')).toBe('en');
+		expect(defaultGlossChoice(['de', 'es'], 'ja')).toBe('de');
+	});
+
+	it('writes the dictionaries of the chosen language first, the others after them', () => {
+		expect(meaningOrder(dicts, 'ja', 'de')).toEqual([3, 1, 2]);
+		expect(meaningOrder(dicts, 'ja', 'en')).toEqual([1, 2, 3]);
+		expect(meaningOrder(dicts, 'zh', 'de')).toEqual([5, 4]);
+		expect(
+			stepWrites({
+				step: 2,
+				starts: [{ workspace: 12, choice: 'new', upTo: 0 }],
+				meanings: [
+					{ workspace: 12, order: [3, 1, 2] },
+					{ workspace: 13, order: [] }
+				]
+			})
+		).toEqual([{ kind: 'dictionaryOrder', workspace: 12, order: [3, 1, 2] }]);
 	});
 });

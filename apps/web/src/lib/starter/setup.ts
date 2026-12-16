@@ -2,6 +2,12 @@
 // language, where you start, a daily goal and a reminder, the features — writing what the starter flow writes, one
 // step at a time. Pure: the address (the step and the workspaces Setup made survive the reload an app language
 // needs), what a step writes and where the end leads. The writes themselves are setupRun.ts.
+//
+// Step 2 also asks, per language, which language the meanings should be in when that language's dictionaries offer
+// more than one (`glossChoices`, a Japanese–Spanish dictionary beside JMdict): the choice is written as the
+// workspace's dictionary order, the dictionaries in that language first and the others after them as a fallback.
+
+import { glossLanguageOf, sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
 
 export type StartChoice = 'new' | 'some' | 'check';
 
@@ -51,7 +57,8 @@ export type SetupWrite =
 	| { kind: 'known'; workspace: number; upTo: number }
 	| { kind: 'goal'; workspace: number; minutes: number }
 	| { kind: 'reminder' }
-	| { kind: 'feature'; id: string; enabled: boolean };
+	| { kind: 'feature'; id: string; enabled: boolean }
+	| { kind: 'dictionaryOrder'; workspace: number; order: number[] };
 
 export type StepInput =
 	| {
@@ -61,7 +68,12 @@ export type StepInput =
 			appLanguage: string;
 			currentAppLanguage: string;
 	  }
-	| { step: 2; starts: readonly { workspace: number; choice: StartChoice; upTo: number }[] }
+	| {
+			step: 2;
+			starts: readonly { workspace: number; choice: StartChoice; upTo: number }[];
+			/** The dictionary order of each workspace whose meaning language was asked (`meaningOrder`). */
+			meanings?: readonly { workspace: number; order: number[] }[];
+	  }
 	| { step: 3; workspaces: readonly number[]; minutes: number; remind: boolean }
 	| { step: 4; off: readonly string[] };
 
@@ -79,10 +91,15 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			}
 			return out;
 		}
-		case 2:
-			return input.starts
+		case 2: {
+			const out: SetupWrite[] = input.starts
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
+			for (const m of input.meanings ?? [])
+				if (m.order.length > 0)
+					out.push({ kind: 'dictionaryOrder', workspace: m.workspace, order: [...m.order] });
+			return out;
+		}
 		case 3: {
 			const out: SetupWrite[] = input.workspaces.map((workspace) => ({
 				kind: 'goal',
@@ -113,4 +130,43 @@ export function featureChoices<F extends { id: string; appliesTo?: (language: st
 	return features.filter(
 		(f) => f.id !== 'flashcards' && (f.appliesTo === undefined || languages.some((l) => f.appliesTo!(l)))
 	);
+}
+
+/** A dictionary as the meaning choice reads it: its id, the language it covers and the language of its meanings. */
+export interface SetupDictionary {
+	id: number;
+	language: string;
+	glossLanguage?: string;
+}
+
+function ofLanguage<D extends SetupDictionary>(dictionaries: readonly D[], language: string): D[] {
+	return dictionaries.filter((d) => d.language.toLowerCase() === language.toLowerCase());
+}
+
+/**
+ * glossChoices: the languages the meanings of a study language's dictionaries are written in, in the server's order
+ * of their first dictionary. Fewer than two: nothing to ask.
+ */
+export function glossChoices(dictionaries: readonly SetupDictionary[], language: string): string[] {
+	return [...new Set(ofLanguage(dictionaries, language).map(glossLanguageOf))];
+}
+
+/** defaultGlossChoice: the interface language when it is offered, else English, else the first offered. */
+export function defaultGlossChoice(choices: readonly string[], interfaceLanguage: string): string {
+	return (
+		choices.find((c) => sameLanguage(c, interfaceLanguage)) ??
+		choices.find((c) => sameLanguage(c, 'en')) ??
+		choices[0] ??
+		''
+	);
+}
+
+/**
+ * meaningOrder: the dictionary order a meaning choice writes: the study language's dictionaries glossed in `gloss`
+ * first, then its other dictionaries (still shown, after them), each part in the server's order.
+ */
+export function meaningOrder(dictionaries: readonly SetupDictionary[], language: string, gloss: string): number[] {
+	const mine = ofLanguage(dictionaries, language);
+	const first = mine.filter((d) => sameLanguage(glossLanguageOf(d), gloss));
+	return [...first, ...mine.filter((d) => !first.includes(d))].map((d) => d.id);
 }

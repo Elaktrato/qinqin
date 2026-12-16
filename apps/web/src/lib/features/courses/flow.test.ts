@@ -196,5 +196,13 @@ describe('lesson flows (#222)', () => {
 		expect(shortGloss([{ gloss: 'hello; hi' }, { gloss: 'x' }])).toBe('hello');
 		expect(shortGloss([{ gloss: '  ' }])).toBeNull();
 		expect(shortGloss([])).toBeNull();
+		// The person's dictionary order picks the dictionary: the Spanish one first, then the English one.
+		const senses = [
+			{ dictionaryId: 1, gloss: 'school; academy' },
+			{ dictionaryId: 2, gloss: 'escuela; colegio' }
+		];
+		expect(shortGloss(senses, [2, 1])).toBe('escuela');
+		expect(shortGloss(senses, [3])).toBe('school');
+		expect(shortGloss(senses)).toBe('school');
 	});
 });
