@@ -54,33 +54,53 @@ export function startProviderSignIn(
 	slug: string,
 	opts: { invite?: string; return?: 'web' | 'app' } = {}
 ): Promise<OidcStart> {
-	return api(`/api/auth/oidc/${encodeURIComponent(slug)}/start`, { method: 'POST', body: opts, auth: false });
+	return api<OidcStart, 'POST /api/auth/oidc/{slug}/start'>(`/api/auth/oidc/${encodeURIComponent(slug)}/start`, {
+		method: 'POST',
+		body: opts,
+		auth: false
+	});
 }
 
 /** Completes a flow; the bearer is sent when signed in (a link or confirmation needs the session that began it). */
 export function completeProvider(handoff: string, binding: string, signedIn: boolean): Promise<OidcComplete> {
-	return api('/api/auth/oidc/complete', { method: 'POST', body: { handoff, binding }, auth: signedIn });
+	return api<OidcComplete, 'POST /api/auth/oidc/complete'>('/api/auth/oidc/complete', {
+		method: 'POST',
+		body: { handoff, binding },
+		auth: signedIn
+	});
 }
 
 export function listLinkedAccounts(): Promise<LinkedAccounts> {
-	return api('/api/account/oidc');
+	return api<LinkedAccounts, 'GET /api/account/oidc'>('/api/account/oidc');
 }
 
 export function startLink(slug: string, proof: ProviderProof): Promise<OidcStart> {
-	return api(`/api/account/oidc/${encodeURIComponent(slug)}/link`, { method: 'POST', body: proof });
+	return api<OidcStart, 'POST /api/account/oidc/{slug}/link'>(`/api/account/oidc/${encodeURIComponent(slug)}/link`, {
+		method: 'POST',
+		body: proof
+	});
 }
 
 export function startProviderConfirm(slug: string): Promise<OidcStart> {
-	return api(`/api/account/oidc/${encodeURIComponent(slug)}/confirm`, { method: 'POST', body: {} });
+	return api<OidcStart, 'POST /api/account/oidc/{slug}/confirm'>(
+		`/api/account/oidc/${encodeURIComponent(slug)}/confirm`,
+		{ method: 'POST', body: {} }
+	);
 }
 
 export function unlinkAccount(id: number, proof: ProviderProof): Promise<void> {
-	return api(`/api/account/oidc/links/${id}`, { method: 'DELETE', body: proof });
+	return api<void, 'DELETE /api/account/oidc/links/{id}'>(`/api/account/oidc/links/${id}`, {
+		method: 'DELETE',
+		body: proof
+	});
 }
 
 /** The first password of an account made through a provider, confirmed with the provider or a passkey (+ code). */
 export function setFirstPassword(newPassword: string, proof: ProviderProof): Promise<{ status: 'ok' }> {
-	return api('/api/account/password', { method: 'POST', body: { newPassword, signOutOthers: false, ...proof } });
+	return api<{ status: 'ok' }, 'POST /api/account/password'>('/api/account/password', {
+		method: 'POST',
+		body: { newPassword, signOutOthers: false, ...proof }
+	});
 }
 
 // ── Admin ───────────────────────────────────────────────────────────────
@@ -147,17 +167,26 @@ export interface ProviderInput {
 }
 
 export function adminListProviders(): Promise<AdminProviders> {
-	return api('/api/admin/oidc/providers');
+	return api<AdminProviders, 'GET /api/admin/oidc/providers'>('/api/admin/oidc/providers');
 }
 
 export function adminCreateProvider(input: ProviderInput): Promise<AdminProviders> {
-	return api('/api/admin/oidc/providers', { method: 'POST', body: input });
+	return api<AdminProviders, 'POST /api/admin/oidc/providers'>('/api/admin/oidc/providers', {
+		method: 'POST',
+		body: input
+	});
 }
 
 export function adminUpdateProvider(id: number, input: ProviderInput): Promise<AdminProviders> {
-	return api(`/api/admin/oidc/providers/${id}`, { method: 'PUT', body: input });
+	return api<AdminProviders, 'PUT /api/admin/oidc/providers/{id}'>(`/api/admin/oidc/providers/${id}`, {
+		method: 'PUT',
+		body: input
+	});
 }
 
 export function adminDeleteProvider(id: number, reauth: Reauth): Promise<void> {
-	return api(`/api/admin/oidc/providers/${id}`, { method: 'DELETE', body: reauth });
+	return api<void, 'DELETE /api/admin/oidc/providers/{id}'>(`/api/admin/oidc/providers/${id}`, {
+		method: 'DELETE',
+		body: reauth
+	});
 }

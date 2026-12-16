@@ -74,38 +74,58 @@ export function isLinkedCopy(book: Pick<Book, 'source'>): boolean {
 }
 
 export async function getBookShare(bookId: number): Promise<BookShare | null> {
-	return (await api<{ share: BookShare | null }>(`/api/library/books/${bookId}/share`)).share;
+	return (
+		await api<{ share: BookShare | null }, 'GET /api/library/books/{id}/share'>(
+			`/api/library/books/${bookId}/share`
+		)
+	).share;
 }
 
 /** putBookShare shares the book with exactly these groups; an empty list stops sharing (null). */
 export async function putBookShare(bookId: number, groups: ShareChoice[]): Promise<BookShare | null> {
 	const body = { groups: groups.map(({ id, highlights }) => ({ id, highlights })) };
-	return (await api<{ share: BookShare | null }>(`/api/library/books/${bookId}/share`, { method: 'PUT', body }))
-		.share;
+	return (
+		await api<{ share: BookShare | null }, 'PUT /api/library/books/{id}/share'>(
+			`/api/library/books/${bookId}/share`,
+			{ method: 'PUT', body }
+		)
+	).share;
 }
 
 export function stopSharingBook(bookId: number): Promise<void> {
-	return api<void>(`/api/library/books/${bookId}/share`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/library/books/{id}/share'>(`/api/library/books/${bookId}/share`, {
+		method: 'DELETE'
+	});
 }
 
 export async function loadSharedBooks(): Promise<SharedBooks> {
-	const out = await api<Partial<SharedBooks>>('/api/library/shared');
+	const out = await api<Partial<SharedBooks>, 'GET /api/library/shared'>('/api/library/shared');
 	return { withMe: out.withMe ?? [], mine: out.mine ?? [] };
 }
 
 /** openSharedBook answers the caller's linked copy in the workspace (made once). */
 export function openSharedBook(bookId: number, workspace: number): Promise<Book> {
-	return api<Book>(`/api/library/shared/${bookId}/open`, { method: 'POST', body: { workspace } });
+	return api<Book, 'POST /api/library/shared/{id}/open'>(`/api/library/shared/${bookId}/open`, {
+		method: 'POST',
+		body: { workspace }
+	});
 }
 
 export function loadGroupHighlights(bookId: number): Promise<GroupHighlights> {
-	return api<GroupHighlights>(`/api/library/books/${bookId}/shared-highlights`);
+	return api<GroupHighlights, 'GET /api/library/books/{id}/shared-highlights'>(
+		`/api/library/books/${bookId}/shared-highlights`
+	);
 }
 
 export function showMyHighlights(bookId: number, show: boolean): Promise<GroupHighlights> {
-	return api<GroupHighlights>(`/api/library/books/${bookId}/shared-highlights`, { method: 'PUT', body: { show } });
+	return api<GroupHighlights, 'PUT /api/library/books/{id}/shared-highlights'>(
+		`/api/library/books/${bookId}/shared-highlights`,
+		{ method: 'PUT', body: { show } }
+	);
 }
 
 export function removeGroupBook(groupId: number, bookId: number): Promise<void> {
-	return api<void>(`/api/groups/${groupId}/shared-books/${bookId}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/groups/{id}/shared-books/{bookId}'>(`/api/groups/${groupId}/shared-books/${bookId}`, {
+		method: 'DELETE'
+	});
 }

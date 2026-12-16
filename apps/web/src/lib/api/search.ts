@@ -20,5 +20,5 @@ export async function search(lang: string, q: string, opts: SearchOptions = {}):
 	if (opts.scheme) params.set('scheme', opts.scheme);
 	if (opts.level) params.set('level', opts.level);
 
-	return api<SearchHit[]>(`/api/search?${params.toString()}`, { auth: false });
+	return api<SearchHit[], 'GET /api/search'>(`/api/search?${params.toString()}`, { auth: false });
 }

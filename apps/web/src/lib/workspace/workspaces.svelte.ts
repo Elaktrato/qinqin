@@ -129,7 +129,7 @@ export class Workspaces {
 		if (!this.#loaded) void this.#restore(seq);
 		let list: Workspace[];
 		try {
-			list = await this.#deps.api<Workspace[]>('/api/workspaces');
+			list = await this.#deps.api<Workspace[], 'GET /api/workspaces'>('/api/workspaces');
 		} finally {
 			if (seq === this.#loadSeq) this.#loading = false;
 		}
@@ -157,7 +157,7 @@ export class Workspaces {
 	 */
 	async create(language: string, name?: string): Promise<Workspace> {
 		const trimmed = name?.trim() ?? '';
-		const created = await this.#deps.api<Workspace>('/api/workspaces', {
+		const created = await this.#deps.api<Workspace, 'POST /api/workspaces'>('/api/workspaces', {
 			method: 'POST',
 			body: trimmed ? { language, name: trimmed } : { language }
 		});
@@ -169,14 +169,20 @@ export class Workspaces {
 	/** rename sets a workspace's display name ('' clears it) and holds the server's copy. */
 	async rename(id: number, name: string): Promise<Workspace> {
 		return this.#replace(
-			await this.#deps.api<Workspace>(`/api/workspaces/${id}`, { method: 'PUT', body: { name: name.trim() } })
+			await this.#deps.api<Workspace, 'PUT /api/workspaces/{id}'>(`/api/workspaces/${id}`, {
+				method: 'PUT',
+				body: { name: name.trim() }
+			})
 		);
 	}
 
 	/** setSettings merges a settings patch into a workspace (PUT merges server-side) and holds the server's copy. */
 	async setSettings(id: number, patch: Record<string, unknown>): Promise<Workspace> {
 		return this.#replace(
-			await this.#deps.api<Workspace>(`/api/workspaces/${id}`, { method: 'PUT', body: { settings: patch } })
+			await this.#deps.api<Workspace, 'PUT /api/workspaces/{id}'>(`/api/workspaces/${id}`, {
+				method: 'PUT',
+				body: { settings: patch }
+			})
 		);
 	}
 
@@ -268,7 +274,7 @@ export class Workspaces {
 	async delete(id: number): Promise<void> {
 		let gone = false;
 		try {
-			await this.#deps.api<void>(`/api/workspaces/${id}`, { method: 'DELETE' });
+			await this.#deps.api<void, 'DELETE /api/workspaces/{id}'>(`/api/workspaces/${id}`, { method: 'DELETE' });
 		} catch (err) {
 			if (!(err instanceof ApiError && err.status === 404)) throw err;
 			gone = true;

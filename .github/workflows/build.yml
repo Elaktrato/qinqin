@@ -149,6 +149,10 @@ jobs:
       - name: Schema page
         working-directory: server
         run: go run ./tools/schemadoc --check
+      # The TypeScript API types generated from the route table (#458).
+      - name: API types
+        working-directory: server
+        run: go run ./tools/apitypes --check
 
   # Browser end-to-end tests (#157, apps/web/e2e): the real binary with the
   # built SPA embedded, one throw-away data directory and port per worker,

@@ -61,16 +61,22 @@ export interface GroupInviteCreated {
 const g = (id: number) => `/api/groups/${id}`;
 
 export async function myGroups(): Promise<GroupView[]> {
-	const out = await api<{ groups: GroupView[] }>('/api/groups');
+	const out = await api<{ groups: GroupView[] }, 'GET /api/groups'>('/api/groups');
 	return Array.isArray(out?.groups) ? out.groups : [];
 }
 
 export function checkJoin(invite: string): Promise<{ group: { id: number; name: string; description: string } }> {
-	return api('/api/groups/join/check', { method: 'POST', body: { invite } });
+	return api<{ group: { id: number; name: string; description: string } }, 'POST /api/groups/join/check'>(
+		'/api/groups/join/check',
+		{ method: 'POST', body: { invite } }
+	);
 }
 
 export function joinGroup(invite: string): Promise<{ group: GroupView; joined: boolean }> {
-	return api('/api/groups/join', { method: 'POST', body: { invite } });
+	return api<{ group: GroupView; joined: boolean }, 'POST /api/groups/join'>('/api/groups/join', {
+		method: 'POST',
+		body: { invite }
+	});
 }
 
 export function getGroup(id: number): Promise<{ group: GroupView }> {
@@ -126,12 +132,15 @@ export function revokeGroupInvite(id: number, inviteId: number): Promise<void> {
 const a = (id: number) => `/api/admin/groups/${id}`;
 
 export async function adminGroups(): Promise<AdminGroup[]> {
-	const out = await api<{ groups: AdminGroup[] }>('/api/admin/groups');
+	const out = await api<{ groups: AdminGroup[] }, 'GET /api/admin/groups'>('/api/admin/groups');
 	return Array.isArray(out?.groups) ? out.groups : [];
 }
 
 export function adminCreateGroup(name: string, description: string): Promise<{ group: AdminGroup }> {
-	return api('/api/admin/groups', { method: 'POST', body: { name, description } });
+	return api<{ group: AdminGroup }, 'POST /api/admin/groups'>('/api/admin/groups', {
+		method: 'POST',
+		body: { name, description }
+	});
 }
 
 export function adminGetGroup(id: number): Promise<{ group: AdminGroup; members: GroupMember[] }> {
@@ -168,6 +177,8 @@ export function adminRemoveMember(id: number, userId: number, reauth: Reauth): P
 }
 
 export async function adminUserGroups(userId: number): Promise<UserGroup[]> {
-	const out = await api<{ groups: UserGroup[] }>(`/api/admin/users/${userId}/groups`);
+	const out = await api<{ groups: UserGroup[] }, 'GET /api/admin/users/{id}/groups'>(
+		`/api/admin/users/${userId}/groups`
+	);
 	return Array.isArray(out?.groups) ? out.groups : [];
 }

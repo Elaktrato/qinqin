@@ -22,7 +22,7 @@ export function getEntry(id: number): Promise<Entry> {
  * shared value is omitted, which the API reads as "no overlay here".
  */
 export function getSharedEntry(id: number): Promise<EntryDetail> {
-	return api<EntryDetail>(`/api/entries/${id}`, { auth: false });
+	return api<EntryDetail, 'GET /api/entries/{id}'>(`/api/entries/${id}`, { auth: false });
 }
 
 /**
@@ -31,7 +31,7 @@ export function getSharedEntry(id: number): Promise<EntryDetail> {
  * written form. A non-radical entry answers an empty list.
  */
 export function getCharsUnderRadical(id: number): Promise<EntryBase[]> {
-	return api<EntryBase[]>(`/api/entries/${id}/chars`, { auth: false });
+	return api<EntryBase[], 'GET /api/entries/{id}/chars'>(`/api/entries/${id}/chars`, { auth: false });
 }
 
 /**
@@ -41,7 +41,7 @@ export function getCharsUnderRadical(id: number): Promise<EntryBase[]> {
  * response is the stored sentence (an existing one with the same text: 200).
  */
 export function addSentence(entryId: number, hanzi: string, source?: SentenceSourceRequest): Promise<Sentence> {
-	return api<Sentence>(`/api/entries/${entryId}/sentences`, {
+	return api<Sentence, 'POST /api/entries/{id}/sentences'>(`/api/entries/${entryId}/sentences`, {
 		method: 'POST',
 		body: source ? { hanzi, source } : { hanzi }
 	});
@@ -53,7 +53,10 @@ export function addSentence(entryId: number, hanzi: string, source?: SentenceSou
  * sentence or a kept AI example. Pack sentences are 404.
  */
 export async function removeSentence(entryId: number, sentenceId: number): Promise<void> {
-	await api<void>(`/api/entries/${entryId}/sentences/${sentenceId}`, { method: 'DELETE' });
+	await api<void, 'DELETE /api/entries/{id}/sentences/{sentenceId}'>(
+		`/api/entries/${entryId}/sentences/${sentenceId}`,
+		{ method: 'DELETE' }
+	);
 }
 
 /**
@@ -62,10 +65,13 @@ export async function removeSentence(entryId: number, sentenceId: number): Promi
  * the server cleans it, "" clears it, and an AI mark goes. Answers the sentence.
  */
 export function putSentenceTranslation(entryId: number, sentenceId: number, translation: string): Promise<Sentence> {
-	return api<Sentence>(`/api/entries/${entryId}/sentences/${sentenceId}/translation`, {
-		method: 'PUT',
-		body: { translation }
-	});
+	return api<Sentence, 'PUT /api/entries/{id}/sentences/{sentenceId}/translation'>(
+		`/api/entries/${entryId}/sentences/${sentenceId}/translation`,
+		{
+			method: 'PUT',
+			body: { translation }
+		}
+	);
 }
 
 /**
@@ -74,5 +80,8 @@ export function putSentenceTranslation(entryId: number, sentenceId: number, tran
  * marked as AI-written and the sentence answered. The AI errors are the journal's.
  */
 export function translateSentenceWithAI(entryId: number, sentenceId: number): Promise<Sentence> {
-	return api<Sentence>(`/api/entries/${entryId}/sentences/${sentenceId}/translation/ai`, { method: 'POST' });
+	return api<Sentence, 'POST /api/entries/{id}/sentences/{sentenceId}/translation/ai'>(
+		`/api/entries/${entryId}/sentences/${sentenceId}/translation/ai`,
+		{ method: 'POST' }
+	);
 }

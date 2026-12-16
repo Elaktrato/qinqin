@@ -31,7 +31,9 @@ export class Warnings {
 
 	async load(): Promise<void> {
 		try {
-			const out = await this.#deps.api<{ warnings: Warning[] }>('/api/safety/warnings');
+			const out = await this.#deps.api<{ warnings: Warning[] }, 'GET /api/safety/warnings'>(
+				'/api/safety/warnings'
+			);
 			if (!this.#deps.alive()) return;
 			this.#list = Array.isArray(out?.warnings) ? out.warnings : [];
 		} catch {
@@ -44,7 +46,9 @@ export class Warnings {
 		const before = this.#list;
 		this.#list = this.#list.filter((w) => w.id !== id);
 		try {
-			await this.#deps.api(`/api/safety/warnings/${id}/seen`, { method: 'POST' });
+			await this.#deps.api<void, 'POST /api/safety/warnings/{id}/seen'>(`/api/safety/warnings/${id}/seen`, {
+				method: 'POST'
+			});
 		} catch (err) {
 			if (this.#deps.alive()) this.#list = before;
 			throw err;

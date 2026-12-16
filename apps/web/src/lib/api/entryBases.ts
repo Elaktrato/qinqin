@@ -75,7 +75,7 @@ export async function loadEntryBases(
 				continue;
 			}
 			try {
-				const rows = await api<EntryBaseRow[]>('/api/entries/bases', {
+				const rows = await api<EntryBaseRow[], 'POST /api/entries/bases'>('/api/entries/bases', {
 					method: 'POST',
 					body: { ids: job.ids, with: BASE_EXTRAS }
 				});

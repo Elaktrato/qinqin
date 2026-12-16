@@ -21,5 +21,5 @@ export interface PitchPack {
 
 /** getPitchPacks lists the installed pitch-accent packs (public). */
 export function getPitchPacks(): Promise<PitchPack[]> {
-	return api<PitchPack[]>('/api/pitch-packs', { auth: false });
+	return api<PitchPack[], 'GET /api/pitch-packs'>('/api/pitch-packs', { auth: false });
 }

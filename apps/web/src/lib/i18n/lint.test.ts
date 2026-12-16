@@ -85,6 +85,11 @@ if (error === 'some lower words') x(); error = 'invalid_language';`;
 		]);
 	});
 
+	it('ignores route patterns', () => {
+		const src = `api<A, 'GET /api/entries/{id}'>(x); api<B, 'PUT /api/rows/{key}'>(y); const s = 'Real sentence here';`;
+		expect(texts(tsFindings(src, false))).toEqual(['Real sentence here']);
+	});
+
 	it('ignores SVG path data', () => {
 		const src = `const C = { 1: 'M12 22 L88 22', 3: 'M12 42 Q42 98 88 26', z: 'M0 0 H10 V10 Z' }; const s = 'Real sentence here';`;
 		expect(texts(tsFindings(src, false))).toEqual(['Real sentence here']);
