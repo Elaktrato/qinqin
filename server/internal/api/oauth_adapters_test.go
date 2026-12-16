@@ -121,7 +121,7 @@ func newFakeOAuth(t *testing.T) *fakeOAuth {
 	for _, kind := range []string{auth.KindDiscord, auth.KindX} {
 		mux.HandleFunc("POST /"+kind+"/revoke", func(w http.ResponseWriter, r *http.Request) {
 			r.ParseForm()
-			if !f.clientOK(r) {
+			if !f.clientOK(r, kind) {
 				w.WriteHeader(401)
 				return
 			}
@@ -142,19 +142,25 @@ func (f *fakeOAuth) endpoints() map[string]api.OAuthEndpoints {
 	return m
 }
 
-func (f *fakeOAuth) clientOK(r *http.Request) bool {
-	user, pass, ok := r.BasicAuth()
-	if ok {
-		user, _ = url.QueryUnescape(user)
-		pass, _ = url.QueryUnescape(pass)
-		return user == f.clientID && pass == f.secret
+// clientOK checks the client the way each provider takes it: GitHub in the
+// body, Discord and X by Basic auth; a public client (f.secret "") by
+// client_id in the body and no Authorization header.
+func (f *fakeOAuth) clientOK(r *http.Request, kind string) bool {
+	user, pass, basic := r.BasicAuth()
+	switch {
+	case f.secret == "":
+		return !basic && r.Header.Get("Authorization") == "" && r.PostForm.Get("client_id") == f.clientID && !r.PostForm.Has("client_secret")
+	case kind == auth.KindGitHub:
+		return !basic && r.PostForm.Get("client_id") == f.clientID && r.PostForm.Get("client_secret") == f.secret
 	}
-	return r.PostForm.Get("client_id") == f.clientID && r.PostForm.Get("client_secret") == f.secret
+	user, _ = url.QueryUnescape(user)
+	pass, _ = url.QueryUnescape(pass)
+	return basic && user == f.clientID && pass == f.secret && !r.PostForm.Has("client_secret")
 }
 
 func (f *fakeOAuth) token(w http.ResponseWriter, r *http.Request, kind string) {
 	r.ParseForm()
-	if !f.clientOK(r) {
+	if !f.clientOK(r, kind) {
 		w.WriteHeader(401)
 		json.NewEncoder(w).Encode(map[string]any{"error": "invalid_client"})
 		return
@@ -245,8 +251,16 @@ type oauthEnv struct {
 func newOAuthEnv(t *testing.T, kind string, extra map[string]any) *oauthEnv {
 	t.Helper()
 	fake := newFakeOAuth(t)
+	if _, ok := extra["clientSecret"]; ok {
+		fake.secret = "" // a public client: the case sends no secret
+		delete(extra, "clientSecret")
+	}
 	e := &oauthEnv{oidcEnv: newOIDCEnv(t, api.WithOAuthEndpoints(fake.endpoints())), fake: fake, kind: kind}
-	body := map[string]any{"slug": kind + "-in", "name": kind, "kind": kind, "issuer": "", "clientId": fake.clientID, "clientSecret": fake.secret}
+	body := map[string]any{"slug": kind + "-in", "name": kind, "kind": kind, "issuer": "", "clientId": fake.clientID}
+	body["clientSecret"] = nil // a public client (addProvider's default is the OIDC fake's)
+	if fake.secret != "" {
+		body["clientSecret"] = fake.secret
+	}
 	for k, v := range extra {
 		body[k] = v
 	}
@@ -462,6 +476,22 @@ func TestOAuthAdapterConfirmationAsksTheProviderAgain(t *testing.T) {
 			_, _, frag = e.run(t, s, other)
 			if r, out := e.complete(t, alice, frag.Get("oidc"), s.Binding); r.StatusCode != 403 || out["error"] != "oidc_wrong_account" {
 				t.Fatalf("confirm with another account = %d %v", r.StatusCode, out)
+			}
+		})
+	}
+}
+
+func TestOAuthAdapterPublicClients(t *testing.T) {
+	for _, kind := range []string{auth.KindDiscord, auth.KindX} {
+		t.Run(kind, func(t *testing.T) {
+			e := newOAuthEnv(t, kind, map[string]any{"clientSecret": nil})
+			alice := registerUser(t, e.url, "alice", e.owner)
+			e.link(t, alice, "alice", fakeAccount{id: "5", username: "pub"})
+			if r, out := e.signIn(t, fakeAccount{id: "5", username: "pub"}); r.StatusCode != 200 || out["status"] != "ok" {
+				t.Fatalf("public client sign-in = %d %v", r.StatusCode, out)
+			}
+			if n := e.fake.liveTokens(); n != 0 || len(e.fake.revoked) != 2 {
+				t.Fatalf("live tokens %d, revoked %d", n, len(e.fake.revoked))
 			}
 		})
 	}

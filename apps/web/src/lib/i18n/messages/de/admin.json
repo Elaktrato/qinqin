@@ -994,6 +994,7 @@
 	"admin.signin.field.scopesHint": "Durch Leerzeichen getrennt. openid, email und profile werden immer angefordert.",
 	"admin.signin.field.scopesHintOAuth": "Durch Leerzeichen getrennt. {scopes} werden immer angefordert.",
 	"admin.signin.field.secretHint": "Für einen öffentlichen Client leer lassen. Es wird verschlüsselt gespeichert und nie wieder angezeigt.",
+	"admin.signin.field.secretHintGitHub": "Erforderlich: GitHub kennt keine öffentlichen Clients. Es wird verschlüsselt gespeichert und nie wieder angezeigt.",
 	"admin.signin.field.secretKeep": "Leer lassen, um das gespeicherte Secret zu behalten.",
 	"admin.signin.field.slug": "Kurzname",
 	"admin.signin.field.slugHint": "Kleinbuchstaben, Ziffern und Bindestriche, etwa „keycloak“. Er lässt sich später nicht ändern.",

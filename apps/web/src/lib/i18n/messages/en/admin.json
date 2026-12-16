@@ -994,6 +994,7 @@
 	"admin.signin.field.scopesHint": "Separated by spaces. openid, email and profile are always asked for.",
 	"admin.signin.field.scopesHintOAuth": "Separated by spaces. {scopes} are always asked for.",
 	"admin.signin.field.secretHint": "Leave empty for a public client. It is stored encrypted and never shown again.",
+	"admin.signin.field.secretHintGitHub": "Required: GitHub has no public clients. It is stored encrypted and never shown again.",
 	"admin.signin.field.secretKeep": "Leave empty to keep the stored secret.",
 	"admin.signin.field.slug": "Short name",
 	"admin.signin.field.slugHint": "Lower-case letters, digits and hyphens, such as “keycloak”. It cannot change later.",

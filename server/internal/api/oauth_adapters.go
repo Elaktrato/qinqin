@@ -39,8 +39,9 @@ type OAuthEndpoints struct {
 var builtinOAuthEndpoints = map[string]OAuthEndpoints{
 	auth.KindGitHub: {Auth: "https://github.com/login/oauth/authorize", Token: "https://github.com/login/oauth/access_token",
 		API: "https://api.github.com"},
-	auth.KindDiscord: {Auth: "https://discord.com/oauth2/authorize", Token: "https://discord.com/api/oauth2/token",
-		API: "https://discord.com/api", Revoke: "https://discord.com/api/oauth2/token/revoke"},
+	// Discord's API version is pinned: an unversioned /api is the deprecated v6.
+	auth.KindDiscord: {Auth: "https://discord.com/oauth2/authorize", Token: "https://discord.com/api/v10/oauth2/token",
+		API: "https://discord.com/api/v10", Revoke: "https://discord.com/api/v10/oauth2/token/revoke"},
 	auth.KindX: {Auth: "https://x.com/i/oauth2/authorize", Token: "https://api.x.com/2/oauth2/token",
 		API: "https://api.x.com", Revoke: "https://api.x.com/2/oauth2/revoke"},
 }

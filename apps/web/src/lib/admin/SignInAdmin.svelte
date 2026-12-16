@@ -254,12 +254,15 @@
 					label={t('admin.signin.field.clientSecret')}
 					hint={editing && editing.secret !== 'none'
 						? t('admin.signin.field.secretKeep')
-						: t('admin.signin.field.secretHint')}
+						: draft.kind === 'github'
+							? t('admin.signin.field.secretHintGitHub')
+							: t('admin.signin.field.secretHint')}
 					type="password"
 					autocomplete="off"
+					required={draft.kind === 'github' && (!editing || editing.secret === 'none')}
 					bind:value={draft.clientSecret}
 				/>
-				{#if editing && editing.secret !== 'none'}
+				{#if editing && editing.secret !== 'none' && draft.kind !== 'github'}
 					<SwitchRow label={t('admin.signin.field.removeSecret')} bind:checked={draft.removeSecret} />
 				{/if}
 				<Field

@@ -80,6 +80,8 @@ describe('SignInAdmin', () => {
 		expect(screen.queryByLabelText('Groups claim')).toBeNull();
 		expect((screen.getByLabelText('Button name') as HTMLInputElement).value).toBe('GitHub');
 		expect(screen.getByText(/read:user user:email are always asked for/)).toBeTruthy();
+		expect(screen.getByText(/GitHub has no public clients/)).toBeTruthy();
+		expect((screen.getByLabelText('Client secret') as HTMLInputElement).required).toBe(true);
 		await fireEvent.input(screen.getByLabelText('Client ID'), { target: { value: 'Ov23liExampleClient' } });
 		await fireEvent.input(screen.getByLabelText('Client secret'), { target: { value: 'example-secret' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -97,5 +99,13 @@ describe('SignInAdmin', () => {
 		const sent = vi.mocked(adminCreateProvider).mock.calls[0][0];
 		expect(sent).not.toHaveProperty('issuer');
 		expect(sent).not.toHaveProperty('groupRules');
+	});
+
+	it('offers no way to remove the secret of a GitHub provider (#343)', async () => {
+		vi.mocked(adminListProviders).mockResolvedValue(oidc.admin_create_github.body as never);
+		show();
+		await fireEvent.click(await screen.findByRole('button', { name: /^GitHub/ }));
+		expect(screen.queryByRole('switch', { name: 'Remove the stored secret' })).toBeNull();
+		expect((screen.getByLabelText('Client secret') as HTMLInputElement).required).toBe(false);
 	});
 });
