@@ -164,6 +164,50 @@ describe('BulkRun.follow', () => {
 	});
 });
 
+describe('errors and the workspace shown', () => {
+	it('a failure that ends after a workspace switch shows no error in the new one', async () => {
+		let shown: number | null = 7;
+		const { bulk } = setup({
+			current: () => shown,
+			bulk: vi.fn<BulkRunDeps['bulk']>(async () => {
+				shown = 8;
+				throw new Error('boom');
+			}),
+			restore: vi.fn<BulkRunDeps['restore']>(async () => {
+				shown = 8;
+				throw new Error('boom');
+			})
+		});
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		expect(bulk.error).toBe('');
+	});
+
+	it('an undo that fails after a workspace switch shows no error in the new one', async () => {
+		let shown: number | null = 7;
+		const { bulk } = setup({
+			current: () => shown,
+			restore: vi.fn<BulkRunDeps['restore']>(async () => {
+				shown = 8;
+				throw new Error('boom');
+			})
+		});
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		await bulk.undoLast();
+		expect(bulk.error).toBe('');
+	});
+
+	it("follow clears the error of the workspace left, and keeps the shown one's", async () => {
+		const { bulk } = setup({ bulk: vi.fn<BulkRunDeps['bulk']>(async () => Promise.reject(new Error('boom'))) });
+		bulk.follow(7);
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		expect(bulk.error).not.toBe('');
+		bulk.follow(7);
+		expect(bulk.error).not.toBe('');
+		bulk.follow(8);
+		expect(bulk.error).toBe('');
+	});
+});
+
 describe('the undo toast', () => {
 	it('goes after UNDO_MS', async () => {
 		const { timers, bulk } = setup();

@@ -38,6 +38,8 @@ export class BulkRun {
 	busy = $state(false);
 	progress = $state<{ done: number; total: number } | null>(null);
 	error = $state('');
+	/** The workspace `follow` last saw (undefined before the first call). */
+	#shown: number | null | undefined = undefined;
 	undo = $state<UndoSlot | null>(null);
 	#deps: BulkRunDeps;
 	#timer: unknown = undefined;
@@ -94,7 +96,8 @@ export class BulkRun {
 			}
 			if (change.type === 'delete') this.#deps.onDeleted(asked);
 		} catch (err) {
-			this.error = errorText(err, t('flashcards.browse.failed'));
+			// An error of a workspace no longer shown is not shown under another one.
+			if (ws === this.#deps.current()) this.error = errorText(err, t('flashcards.browse.failed'));
 			if (err instanceof PartialCardsError && err.rows.length > 0) {
 				this.#offer({
 					ws,
@@ -119,7 +122,7 @@ export class BulkRun {
 		try {
 			await this.#deps.restore(slot.ws, slot.rows, { revive: slot.revive, onProgress: this.#onProgress });
 		} catch (err) {
-			this.error = errorText(err, t('study.store.undoFailed'));
+			if (slot.ws === this.#deps.current()) this.error = errorText(err, t('study.store.undoFailed'));
 		} finally {
 			this.busy = false;
 			this.progress = null;
@@ -139,9 +142,11 @@ export class BulkRun {
 		this.#arm();
 	}
 
-	/** The page now shows workspace `ws`: the undo of another workspace's change goes. */
+	/** The page now shows workspace `ws`: the undo of another workspace's change goes, and so does an error. */
 	follow(ws: number | null): void {
 		if (this.undo !== null && this.undo.ws !== ws) this.#dropToast();
+		if (this.#shown !== undefined && this.#shown !== ws) this.error = '';
+		this.#shown = ws;
 	}
 
 	dispose(): void {
