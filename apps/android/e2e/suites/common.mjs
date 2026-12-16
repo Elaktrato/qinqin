@@ -4,8 +4,10 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { randomBytes } from 'node:crypto';
 import { epub } from '../../../web/e2e/support/epub.ts';
-import { sleep, waitFor } from '../lib.mjs';
-import { find } from '../page.mjs';
+import { waitFor } from '../lib.mjs';
+import { pulled } from '../server.mjs';
+import { find } from '../finders.mjs';
+import { MARK_DOCUMENT } from '../waits.mjs';
 
 /**
  * The packs the touch suite needs: a strokes pack of two characters with two straight strokes each (hanzi-writer format: 1024 box, y up, baseline
@@ -182,14 +184,13 @@ export async function addCards(user, language, specs, cardTypes = null) {
 			]
 		: [];
 	await user.api('/api/sync/push', { cards: rows, deckSettings, events });
-	const until = Date.now() + 8000;
-	for (;;) {
-		const page = await user.api(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`);
-		const shipped = new Set(page.collections.cards.map((c) => c.id));
-		if (rows.every((r) => shipped.has(r.id))) return rows.map((r) => r.id);
-		if (Date.now() > until) throw new Error('pushed cards never appeared in a pull round');
-		await sleep(150);
-	}
+	await pulled(
+		user.api,
+		ws,
+		rows.map((r) => r.id),
+		{ timeout: 8000 }
+	);
+	return rows.map((r) => r.id);
 }
 
 /** The review events of a workspace (all pages). */
@@ -275,18 +276,19 @@ export async function resilient(ctx, label, fn, { attempts = 2 } = {}) {
 export async function useLearner(ctx, user) {
 	if (!user.token) await apiLogin(ctx, user);
 	if (ctx.signedAs === user.username) return user;
+	// The wait below reads only the new document (the old one may still show Home for a moment).
+	await ctx.cdp.eval(MARK_DOCUMENT);
 	await ctx.cdp.eval(`(async () => {
 		localStorage.clear();
 		for (const d of (await indexedDB.databases?.()) || []) indexedDB.deleteDatabase(d.name);
 		localStorage.setItem('qinqin.token', ${JSON.stringify(await appSessionToken(ctx.HOST, user.username, user.password))});
 		location.assign('/');
 	})()`);
-	await sleep(1500);
 	await waitFor(
 		'Home after the switch',
 		async () =>
 			await ctx.cdp.eval(
-				`[...document.querySelectorAll('nav[aria-label=Main], header')].some((n) => n.getClientRects().length > 0) && location.pathname === '/'`
+				`!window.__e2eOldDocument && [...document.querySelectorAll('nav[aria-label=Main], header')].some((n) => n.getClientRects().length > 0) && location.pathname === '/'`
 			),
 		{ timeout: 40_000, interval: 500 }
 	);

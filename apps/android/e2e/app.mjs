@@ -1,0 +1,203 @@
+// The app on the emulator (#35, #594): start, stop and cold-start it, attach to its page again after an unplanned
+// relaunch, airplane mode, the title-bar check, and the waits that stand where fixed pauses used to.
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { OUT, PKG, adb, appPid, connectPage, gmsPid } from './lib.mjs';
+import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
+import { WHERE, errorPage } from './diagnose.mjs';
+import { MARK_DOCUMENT, NEW_DOCUMENT, OUTBOX_COUNT, phases, steady, waitFor } from './waits.mjs';
+
+/** The shell's first-run screen (its own origin inside the APK). */
+export const FIRST_RUN = 'https://localhost/';
+
+export const bodyText = (cdp) => cdp.eval('document.body ? document.body.innerText : ""');
+
+/** launch: `am start -W` (returns once the activity is drawn); the start's own timings. */
+export function launch() {
+	const t0 = Date.now();
+	const out = adb(['shell', 'am', 'start', '-W', '-n', `${PKG}/qinqin.shell.MainActivity`]);
+	const m = (k) => Number((out.match(new RegExp(`${k}: (\\d+)`)) || [])[1] ?? NaN);
+	return { t0, totalTimeMs: m('TotalTime'), waitTimeMs: m('WaitTime') };
+}
+
+export const forceStop = () => adb(['shell', 'am', 'force-stop', PKG]);
+
+/** stopped: force-stops the app and waits until its process is gone (was a fixed 1.5 to 5 s pause). */
+export async function stopped() {
+	forceStop();
+	await waitFor('the app process to end', () => !appPid(), { timeout: 15_000, interval: 200 });
+}
+
+export function airplane(on) {
+	let out = adb(['shell', 'cmd', 'connectivity', 'airplane-mode', on ? 'enable' : 'disable'], { soft: true });
+	if (out.startsWith('ERROR')) {
+		adb(['shell', 'settings', 'put', 'global', 'airplane_mode_on', on ? '1' : '0'], { soft: true });
+		out +=
+			' | ' +
+			adb(
+				[
+					'shell',
+					'am',
+					'broadcast',
+					'-a',
+					'android.intent.action.AIRPLANE_MODE',
+					'--ez',
+					'state',
+					on ? 'true' : 'false'
+				],
+				{ soft: true }
+			);
+	}
+	return out;
+}
+
+/** radiosOn: airplane mode off and the radios that the fallback of the offline step may have turned off back on. */
+export function radiosOn() {
+	airplane(false);
+	adb(['shell', 'svc', 'wifi', 'enable'], { soft: true });
+	adb(['shell', 'svc', 'data', 'enable'], { soft: true });
+}
+
+/**
+ * airplaneOn: turns airplane mode on and answers { command, rideOut }. On the google_apis image Google Play services
+ * restarts after the toggle, and the system kills every process bound to its fonts provider, the app too, about 20 s
+ * later (the run of 2026-11-25). rideOut() waits for that restart (45 s at most: none may come) and then for the
+ * app's process to end (40 s at most), where a fixed 45 s pause used to be; it compares with the pids from before
+ * the toggle, so what happened before it is called counts. Call it once the checks that need the page are done.
+ */
+export function airplaneOn() {
+	const gmsBefore = gmsPid();
+	const appBefore = appPid();
+	const command = airplane(true);
+	const rideOut = () =>
+		phases([
+			['Google Play services to restart', () => gmsPid() !== gmsBefore, { timeout: 45_000, interval: 1000 }],
+			['the app to be killed', () => appPid() !== appBefore, { timeout: 40_000, interval: 1000 }]
+		]);
+	return { command, rideOut };
+}
+
+/**
+ * rendered: waits until the attached page has text, then fails at once if that page is Chromium's error page
+ * (chrome-error://, diagnose.mjs errorPage): its "Webpage not available" text is not the app, and a load the worker
+ * did not answer is one clear failure here instead of confusing failures in the steps after it.
+ */
+export async function rendered(cdp, what, minText, timeout) {
+	await waitFor(what, async () => (await bodyText(cdp)).trim().length > minText, { timeout });
+	const error = errorPage(await cdp.eval(WHERE));
+	if (error) throw new Error(error);
+}
+
+/**
+ * newDocument: runs `action` (a reload, a location.assign) and waits until another document replaced the one shown
+ * before it. A check right after a navigation must not read the old page.
+ */
+export async function newDocument(cdp, action, what = 'the new page', { timeout = 30_000 } = {}) {
+	await cdp.eval(MARK_DOCUMENT);
+	await action();
+	await waitFor(what, () => cdp.eval(NEW_DOCUMENT), { timeout, interval: 200 });
+}
+
+/** The review outbox's records on the device (-1: no outbox database yet). */
+export const outboxCount = (cdp) => cdp.eval(OUTBOX_COUNT);
+
+/** Relaunches the app (cold) and returns { cdp, totalTimeMs, renderMs }: renderMs = until the server's page has text. */
+export async function coldStart(ctx, label) {
+	await stopped();
+	const l = launch();
+	const cdp = await connectPage(ctx.ORIGIN + '/', { timeout: 90_000 });
+	await rendered(cdp, 'the app to render', 40, 60_000);
+	const renderMs = Date.now() - l.t0;
+	ctx.num[`coldStart_${label}`] = {
+		amStartTotalMs: l.totalTimeMs,
+		amStartWaitMs: l.waitTimeMs,
+		toRenderedPageMs: renderMs
+	};
+	return { cdp, ...l, renderMs };
+}
+
+/** After an unplanned relaunch of the shell's activity: attach to the page that is on screen now (recover.mjs). */
+export async function reattach(ctx) {
+	const was = ctx.cdp?.prefix || ctx.ORIGIN + '/';
+	ctx.cdp?.close();
+	// Let the relaunch finish before deciding: the app's process (or its absence) holds for three readings in a row.
+	const pid = await steady('the app process to settle', () => appPid() ?? 'none', {
+		times: 3,
+		interval: 500,
+		timeout: 15_000
+	}).catch(() => appPid() ?? 'none');
+	// A Google Play services restart can kill the app outright instead of relaunching its activity (logcat of the
+	// failed run at f7cb99b1: "Killing <pid>:io.github.elaktrato.qinqin: depends on provider ...FontsProvider in dying
+	// proc", then "app died, no saved state"): no page ever comes back by itself, so the driver starts the app again.
+	if (pid === 'none') {
+		console.log('the app is not running (killed, not relaunched); starting it again');
+		ctx.num.appStartsAfterKill = (ctx.num.appStartsAfterKill || 0) + 1;
+		launch();
+	}
+	// The relaunch may have changed the page (the first-run screen instead of the server, or the other way round):
+	// whichever of the two appears first is attached, the page in use preferred.
+	ctx.cdp = await connectPage([was, ...[ctx.ORIGIN + '/', FIRST_RUN].filter((p) => p !== was)], { timeout: 60_000 });
+	await rendered(ctx.cdp, 'the page to render', 20, 45_000);
+	ctx.num.recoveries = (ctx.num.recoveries || 0) + 1;
+}
+
+/**
+ * noTitleBar: the window's view hierarchy (uiautomator) has no title or action bar, and the WebView starts at or
+ * above the status bar's bottom (`dumpsys window`): at 0 edge to edge, right under the bar when Capacitor pads for
+ * an older WebView (chrome.mjs). The WebView version goes into the result, for the record. Only a dump that shows
+ * the app counts: when the app died meanwhile (the emulator's Google Play services restart kills it), `relaunch`
+ * brings its screen back and the dump is taken again.
+ */
+export async function noTitleBar(ctx, where, relaunch) {
+	let relaunched = 0;
+	// A busy emulator answers "could not get idle state" now and then: try the dump again.
+	const xml = await waitFor(
+		'a uiautomator dump that shows the app',
+		async () => {
+			if (!appPid()) {
+				if (relaunched >= 2)
+					throw new Error(`the app died ${relaunched + 1} times during the title bar check (${where})`);
+				relaunched++;
+				console.log(`the app died before the title bar check (${where}); relaunching it`);
+				await relaunch();
+				return false;
+			}
+			const out = adb(['shell', 'uiautomator', 'dump', '/sdcard/chrome.xml'], { soft: true, timeout: 60_000 });
+			if (!/dumped to/i.test(out)) return false;
+			const x = adb(['shell', 'cat', '/sdcard/chrome.xml'], { soft: true });
+			return x.includes('<hierarchy') && showsApp(x, PKG) ? x : false;
+		},
+		{ timeout: 240_000, interval: 3000 }
+	);
+	if (relaunched) ctx.num[`titleBarRelaunches_${where}`] = relaunched;
+	writeFileSync(join(OUT, `chrome-${where}.xml`), xml);
+	const windows = adb(['shell', 'dumpsys', 'window'], { soft: true, timeout: 60_000 });
+	writeFileSync(join(OUT, `chrome-${where}-dumpsys-window.txt`), windows);
+	const webview =
+		/Current WebView package \(name, version\): \(([^)]*)\)/.exec(
+			adb(['shell', 'dumpsys', 'webviewupdate'], { soft: true })
+		)?.[1] ?? 'unknown';
+	const r = { ...windowChrome(xml, PKG, statusBarBottom(windows, xml)), webview };
+	if (!r.ok) throw new Error(`title bar check (${where}): ${JSON.stringify(r)}`);
+	return r;
+}
+
+/** E2E_DIAG=1: logs every change of the device configuration (`am get-config`) with the time: which bit relaunches the activity. */
+export function startConfigWatch() {
+	const lines = [];
+	let last = '';
+	const t0 = Date.now();
+	const timer = setInterval(() => {
+		const now =
+			adb(['shell', 'am', 'get-config'], { soft: true, timeout: 10_000 })
+				.split('\n')
+				.find((l) => /^config:/.test(l)) || '';
+		if (now && now !== last) {
+			lines.push(`${((Date.now() - t0) / 1000).toFixed(1)}s ${now}`);
+			if (last) console.log(`device configuration changed: ${last} -> ${now}`);
+			last = now;
+			writeFileSync(join(OUT, 'config-watch.log'), lines.join('\n') + '\n');
+		}
+	}, 1000);
+	return () => clearInterval(timer);
+}

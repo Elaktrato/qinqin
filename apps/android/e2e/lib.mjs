@@ -5,13 +5,14 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { RelaunchCounter, SHELL_RETRY, pickTarget, withRecovery } from './recover.mjs';
 import { PAGE_STATE, diagnose } from './diagnose.mjs';
+import { sleep, waitFor } from './waits.mjs';
 
 export const PKG = process.env.E2E_PACKAGE || 'io.github.elaktrato.qinqin';
 export const OUT = process.env.E2E_OUT || join(process.cwd(), 'e2e-out');
 mkdirSync(OUT, { recursive: true });
 const ADB = process.env.ADB || 'adb';
 
-export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export { sleep, waitFor };
 
 /** adb: runs `adb <args>`; returns trimmed stdout. A failing command throws unless `soft`. */
 export function adb(args, { soft = false, timeout = 120_000 } = {}) {
@@ -27,23 +28,6 @@ export function adb(args, { soft = false, timeout = 120_000 } = {}) {
 		throw new Error(`adb ${args.join(' ')}: ${(err.stderr || err.message || '').toString().trim()}`, {
 			cause: err
 		});
-	}
-}
-
-export async function waitFor(what, fn, { timeout = 30_000, interval = 500 } = {}) {
-	const until = Date.now() + timeout;
-	let last;
-	for (;;) {
-		try {
-			const v = await fn();
-			if (v) return v;
-			last = undefined;
-		} catch (err) {
-			last = err;
-		}
-		if (Date.now() > until)
-			throw new Error(`timeout (${timeout} ms) waiting for ${what}${last ? `: ${last.message}` : ''}`);
-		await sleep(interval);
 	}
 }
 
@@ -87,13 +71,17 @@ export function screenshot(name) {
 	}
 }
 
+/** The pid of Google Play services' persistent process ("" or an adb error when it is not running). */
+export const gmsPid = () =>
+	adb(['shell', 'pidof', 'com.google.android.gms.persistent'], { soft: true }).split(/\s+/)[0];
+
 /**
  * gmsSettled: waits until Google Play services (the google_apis image) stopped restarting: its persistent process
  * keeps one pid for `quietMs`. A restart of it kills apps bound to its fonts provider, ours included, so the driver
  * starts only after it has settled (or after `max` ms, whichever comes first).
  */
 export async function gmsSettled({ quietMs = 20_000, max = 120_000 } = {}) {
-	const pidOf = () => adb(['shell', 'pidof', 'com.google.android.gms.persistent'], { soft: true }).split(/\s+/)[0];
+	const pidOf = gmsPid;
 	const t0 = Date.now();
 	let pid = pidOf();
 	let since = Date.now();

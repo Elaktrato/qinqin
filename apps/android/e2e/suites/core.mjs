@@ -34,6 +34,8 @@ import {
 import { addBook, addCards, apiLogin, resilient, reviewsOf, setBar } from './common.mjs';
 import { navigationBarTop, statusBarBottom, underNavigationBar } from '../chrome.mjs';
 import { actionsOpenScreens, placeWidget, shellRule, widgetWhen } from './widget.mjs';
+import { newDocument, outboxCount, radiosOn } from '../app.mjs';
+import { steady } from '../waits.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む'];
 
@@ -68,8 +70,8 @@ export async function run(ctx) {
 
 	await rec.step('sign in: a wrong password is refused with a sentence, the right one lands on Home', async () => {
 		await resilient(ctx, 'sign-out', async () => {
-			ctx.cdp.eval("location.assign('/')").catch(() => {});
-			await sleep(1500);
+			// Not awaited: the answer of an evaluate that navigates may never come. newDocument waits for Home's document.
+			await newDocument(ctx.cdp, async () => void ctx.cdp.eval("location.assign('/')").catch(() => {}), 'Home');
 			await clickNamed(ctx.cdp, 'Account menu');
 			await click(ctx.cdp, find.named('Sign out'));
 		});
@@ -259,7 +261,6 @@ export async function run(ctx) {
 	await rec.step('reader: a real tap on a word opens the sheet with its dictionary entry', async () => {
 		await ctx.cdp.eval(`location.assign('/reader/book/${B.bookId}/0')`);
 		await waitText(ctx.cdp, /私は学校に行きます/, { timeout: 40_000 });
-		await sleep(800);
 		const cal = await calibrate(ctx.cdp);
 		num.touchCalibration = cal;
 		const wordPoint = (ch) =>
@@ -272,9 +273,8 @@ export async function run(ctx) {
 			const b = r.getBoundingClientRect();
 			return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
 		})()`);
-		await wordPoint('学');
-		await sleep(500); // the scroll settles
-		const at2 = await wordPoint('学');
+		// The word is scrolled to the middle; tap once its place holds still.
+		const at2 = await steady('the word to hold still', () => wordPoint('学'));
 		tap(cal, at2);
 		const sheet = await waitFor(
 			'the lookup sheet',
@@ -308,7 +308,6 @@ export async function run(ctx) {
 			if (navTop === null) return { skipped: 'dumpsys window names no navigation bar at the bottom' };
 			await ctx.cdp.eval("location.assign('/')");
 			await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
-			await sleep(800);
 			const cal = await calibrate(ctx.cdp);
 			const barBoxes = await ctx.cdp.eval(
 				`[...(${NAV}).querySelectorAll('a, button')].map((a) => { const r = a.getBoundingClientRect(); return { name: 'bar ' + a.textContent.trim(), y: r.top, h: r.height }; })`
@@ -408,6 +407,8 @@ export async function run(ctx) {
 			// press once more when the overlay is still there after a few seconds (a second press never closes anything twice:
 			// the check happens before it).
 			const closeByBack = async (finder) => {
+				// Inherent pause: the page wires its Back handler (Capacitor's backButton listener) in its own time and the
+				// driver sees no signal for it; a BACK before that is lost. The repeat below covers a slower page.
 				await sleep(1500);
 				back();
 				const closed = await waitFor(
@@ -476,8 +477,16 @@ export async function run(ctx) {
 			trail.push(['history-2', (await where(ctx.cdp)).path]);
 			// BACK until the history is used up: the app must leave to the background (alive, not crashed).
 			for (let i = 0; i < 25 && resumedActivity().includes(ctx.PKG); i++) {
+				const before = await where(ctx.cdp).catch(() => null);
 				back();
-				await sleep(1000);
+				// One BACK is handled once the page moved on in its history or the app left the front.
+				await waitFor(
+					'BACK to be handled',
+					async () =>
+						!resumedActivity().includes(ctx.PKG) ||
+						(await where(ctx.cdp).catch(() => null))?.href !== before?.href,
+					{ timeout: 5000, interval: 250 }
+				).catch(() => null);
 			}
 			const top = resumedActivity();
 			const alive = appPid();
@@ -582,9 +591,7 @@ async function offlineDictionary(ctx, B) {
 			const b = r.getBoundingClientRect();
 			return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
 		})()`);
-			await point();
-			await sleep(500); // the scroll settles
-			tap(cal, await point());
+			tap(cal, await steady('the word to hold still', point));
 			const sheet = await waitFor(
 				'the offline sheet',
 				() => ctx.cdp.eval(`(() => { const d = ${find.dialog('食べる')}; return d ? d.innerText : ''; })()`),
@@ -610,9 +617,10 @@ async function offlineDictionary(ctx, B) {
 	await rec.step(
 		'offline dictionaries: airplane mode on, the app opens from its cache with the card waiting',
 		async () => {
-			const a = ctx.airplane(true);
-			// The radios' restart kills the app about 20 s later: wait it out, then start the app cold.
-			await sleep(45_000);
+			const off = ctx.airplaneOn();
+			const a = off.command;
+			// The radios' restart kills the app about 20 s later: wait it out (app.mjs airplaneOn), then start the app cold.
+			num.offlineDictGmsRestart = await off.rideOut();
 			ctx.cdp.close();
 			ctx.cdp = (await ctx.coldStart('offline_dict')).cdp;
 			await ctx.cdp.eval("location.assign('/study')");
@@ -675,9 +683,7 @@ async function offlineDictionary(ctx, B) {
 	await rec.step(
 		'offline dictionaries: back online, the server holds the card once and its review once',
 		async () => {
-			ctx.airplane(false);
-			adb(['shell', 'svc', 'wifi', 'enable'], { soft: true });
-			adb(['shell', 'svc', 'data', 'enable'], { soft: true });
+			radiosOn();
 			await ctx.startServer();
 			await waitFor(
 				'"Everything saved offline is sent."',
@@ -701,7 +707,11 @@ async function offlineDictionary(ctx, B) {
 			// A restart sends nothing twice.
 			ctx.cdp.close();
 			ctx.cdp = (await ctx.coldStart('online_dict_restart')).cdp;
-			await sleep(10_000); // the outbox flushes on open
+			// The outbox flushes on open: wait until it is empty (sent, or nothing to send) instead of a fixed 10 s.
+			await waitFor('an empty outbox', async () => (await outboxCount(ctx.cdp)) <= 0, {
+				timeout: 30_000,
+				interval: 500
+			});
 			const again = await serverHolds(B, B.eatId);
 			if (again.cards !== 1 || again.reviews !== 1)
 				throw new Error(`after a restart the server holds ${JSON.stringify(again)}`);

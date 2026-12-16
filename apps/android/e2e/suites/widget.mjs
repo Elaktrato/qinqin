@@ -92,14 +92,19 @@ export async function placeWidget(ctx) {
 		return r;
 	}
 	adb(['shell', 'input', 'keyevent', 'KEYCODE_HOME']);
-	await sleep(3000);
-	const panel = nodeOf(dump(), /cards? due|open to update/i);
+	// The launcher shows the widget once a view dump finds its panel (10 s at most: placing it is best-effort).
+	const panel = await waitFor('the widget on the launcher', () => nodeOf(dump(), /cards? due|open to update/i), {
+		timeout: 10_000,
+		interval: 1000
+	}).catch(() => null);
 	r.description = panel?.desc ?? null;
 	screenshot('widget-home-day');
 	adb(['shell', 'cmd', 'uimode', 'night', 'yes'], { soft: true });
+	// Screenshot pacing: the launcher redraws in the night theme in its own time, with nothing to observe from here.
 	await sleep(4000);
 	screenshot('widget-home-night');
 	adb(['shell', 'cmd', 'uimode', 'night', 'no'], { soft: true });
+	// The day theme is back before the next step (same as above: nothing to observe).
 	await sleep(2000);
 	return r;
 }

@@ -215,8 +215,14 @@ Not allowed:
 - **The emulator job is the only place the shell runs** (it needs KVM; there is no Playwright for the shell). The driver
   (`apps/android/e2e/`) uses adb and the WebView's DevTools socket and is split into suites: `shell` (offline and native
   features), `core` (sign in, study with Back, reader lookup, bottom bar, back button), `pages` (every route in Day
-  and Night with layout invariants), IME, touch and performance suites. The workflow runs them as two matrix jobs, `core` and
-  `extended`, and by hand with a `suites` list.
+  and Night with layout invariants), IME, touch and performance suites, one module each under `e2e/suites/`
+  (`drive.mjs` only wires them). The workflow runs them as two matrix jobs, `core` and `extended`, and by hand with a
+  `suites` list.
+- **Waits, not pauses (#594, as record 0007 for the browser suite):** a step waits for a condition with a deadline
+  (`e2e/waits.mjs`): an element, a new document, a DevTools answer, an adb state (a process gone, Google Play
+  services restarted), the outbox's IndexedDB records. A pause stays only where nothing can be observed (a negative
+  check's observation window, BACK before the page has wired its handler, a composition held open on purpose), with a
+  comment that says why.
 - **Real input, not synthetic events, where the shell matters:** clicks and keys go through the DevTools `Input`
   domain (trusted events); the system back button is `adb shell input keyevent KEYCODE_BACK`; strokes and taps on the
   pads and the reader are `adb shell input swipe/tap/motionevent`, mapped from CSS pixels to screen pixels by a
@@ -227,9 +233,7 @@ Not allowed:
   from desktop browsers. A new Enter handler uses it; the jsdom tests of each handler simulate a composition.
 - **Performance numbers** are a regression baseline of a software-rendered x86 emulator, not phone numbers; they are
   recorded in `perf.json` of the job summary and in the design doc, and never gate a run.
-- **Known gaps, plainly:** the typing-card IME check does not run on the emulator (the seeded card is served in the
-  Recognise mode, so no typing field appears; the step records that and passes); its Enter guard is covered by the
-  jsdom tests and the manual checklist. The page crawl's "bottom bar covers the end of the page" and "header text
+- **Known gaps, plainly:** the page crawl's "bottom bar covers the end of the page" and "header text
   clipped" heuristics are listed in the summary, not failing. Real keyboards (Gboard Pinyin, Japanese, handwriting)
   and a physical phone stay manual.
 - The emulator can lose the app when Google Play services restart on the Google APIs image: the driver waits for it
@@ -237,8 +241,6 @@ Not allowed:
 
 ## Open questions
 
-- Unsent reviews are in localStorage, which Chromium commits a few seconds late: a process kill right after a grade
-  loses it (measured, #35). Moving the outbox to IndexedDB belongs to the study data layer.
 - Whether plain http for 100.64.0.0/10 (Tailscale and carrier-grade NAT) should count as private. It does not
   today (the secure default); the owner decides.
 - Which Android package id the app ships under (`identity.json` is a placeholder) and the app name; the owner also creates the release keystore (kept locally) before the first release (see the plan of #148).

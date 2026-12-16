@@ -5,7 +5,7 @@
 // pointercancel, the page did not scroll, no text selection and no context menu appeared, and the stroke was
 // judged (the outline of the stroke turns filled; the tone pad's label names the tone). Finally an informational
 // probe of the screen edge (the back gesture zone) is recorded.
-import { adb, screenshot, sleep, waitFor } from '../lib.mjs';
+import { adb, screenshot, waitFor } from '../lib.mjs';
 import { addCards, useLearner } from './common.mjs';
 import { BOX, INSTRUMENT, READ, padProblems, sameBox } from '../touchcheck.mjs';
 import {
@@ -64,7 +64,6 @@ export async function run(ctx) {
 			await useLearner(ctx, C);
 			await addCards(C, 'ja', [{ kind: 'vocab', written: '十' }]);
 			await addCards(C, 'zh', [{ kind: 'vocab', written: '学习' }]);
-			await sleep(800);
 			cal = await calibrate(ctx.cdp);
 			num.touchCalibration = cal;
 			return cal;
@@ -249,7 +248,16 @@ export async function run(ctx) {
 				await install().catch(() => {});
 				const y = Math.round(cal.size.sh ? cal.size.sh * cal.dpr * 0.5 : 1200);
 				adb(['shell', 'input', 'swipe', String(x1), String(y), String(x2), String(y), '300'], { soft: true });
-				await sleep(1200);
+				// The stroke ended where the probe saw its up or cancel, or where the page went away (a back gesture that
+				// navigated or reloaded) or the app left the front; 5 s caps it (was a fixed 1.2 s).
+				await waitFor(
+					'the edge stroke to end',
+					async () => {
+						const e = await ctx.cdp.eval('window.__edge || null').catch(() => null);
+						return (e && e.up + e.cancel > 0) || !e || !resumedActivity().includes(ctx.PKG);
+					},
+					{ timeout: 5000, interval: 250 }
+				).catch(() => null);
 				const front = resumedActivity().includes(ctx.PKG);
 				const c = await ctx.cdp.eval('window.__edge').catch(() => null);
 				if (!front) ctx.launch();
