@@ -114,6 +114,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   re-plans the study reminders; this used to cancel every reminder and schedule them all again. Now only the
   reminders whose time or text changed are rescheduled, in one step. Re-planning still removes the reminders already
   showing, so no old count stays in the shade. With an older app version the reminders are re-planned as before.
+- **A smaller Android app.** The release APK is now shrunk (R8 removes the unused library code and resources). The
+  emulator check in CI runs a build shrunk the same way, so a part the app needs that the shrinking removed fails there.
+  The release script also keeps the shrinking's mapping file (`dist/qinqin-<version>-mapping.txt`), which turns a crash
+  report from that APK back into readable names; keep it, it is not uploaded.
+- **Less offline storage for the interface languages (#592).** The app used to save the texts of every interface
+  language for offline use (about 0.6 MB each). It now saves only the languages this device used in the last 30 days;
+  another language downloads the first time you switch to it online and then works offline too.
 
 ## Security
 

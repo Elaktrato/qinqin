@@ -4,6 +4,7 @@ import { defineConfig, searchForWorkspaceRoot } from 'vite';
 import { buildId } from './build-id.js';
 import { cataloguePlugin } from './scripts/catalogue.mjs';
 import { PDFJS_DIR, pdfjsPlugin } from './scripts/pdfjs.mjs';
+import { swCataloguesPlugin } from './scripts/sw-catalogues.mjs';
 
 export default defineConfig({
 	plugins: [
@@ -11,6 +12,8 @@ export default defineConfig({
 		cataloguePlugin(),
 		// #469: pdf.js for the Reader's PDF import, copied into one folder of the build (scripts/pdfjs.mjs).
 		pdfjsPlugin(),
+		// The service worker learns which chunk holds which language's catalogue (scripts/sw-catalogues.mjs).
+		swCataloguesPlugin(),
 		// SvelteKit 3 takes its options here (svelte.config.js is gone).
 		sveltekit({
 			// SPA: one index.html plus hashed assets. The Go binary serves the

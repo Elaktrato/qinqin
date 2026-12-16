@@ -54,6 +54,44 @@ export async function onInstall(
 	}
 }
 
+/** The Reload that activates a version waits for the top-up: a stalled network may hold it this long at most. */
+const TOP_UP_TIMEOUT_MS = 3000;
+
+/**
+ * topUpShell: before this version takes over, adds to its shell cache the files of `urls` it lacks (interface
+ * catalogues of a language the page recorded after the install, shellLanguages.ts): a copy an older shell holds, else
+ * the network. Best effort: a file that cannot be had now is fetched on demand later; never rejects.
+ */
+export async function topUpShell(
+	d: { caches: CacheStorageLike; fetch: (request: Request) => Promise<Response>; origin: string },
+	version: string,
+	urls: readonly string[]
+): Promise<void> {
+	try {
+		const name = shellCacheName(version);
+		// keys() first: open() would create an empty shell cache.
+		if (urls.length === 0 || !(await d.caches.keys()).includes(name)) return;
+		const cache = await d.caches.open(name);
+		const previous = await previousShells(d.caches, name);
+		await Promise.all(
+			urls
+				.map(async (path) => {
+					const url = new URL(path, d.origin).href;
+					if (await cache.match(url)) return;
+					const res =
+						(await firstMatch(previous, url)) ??
+						(await d.fetch(
+							new Request(url, { cache: 'reload', signal: AbortSignal.timeout(TOP_UP_TIMEOUT_MS) })
+						));
+					if (res.ok && immutableResponse(res)) await cache.put(url, res);
+				})
+				.map((p) => p.catch(() => undefined))
+		);
+	} catch {
+		// Fetched on demand later.
+	}
+}
+
 /**
  * The other shell caches, newest first (CacheStorage keys keep creation order). A cache removed between keys() and
  * open() comes back empty, so every lookup in it misses; onActivate removes it with the other old shells.
@@ -75,7 +113,7 @@ async function firstMatch(previous: readonly CacheLike[], url: string): Promise<
 	return undefined;
 }
 
-function immutableResponse(res: Response): boolean {
+export function immutableResponse(res: Response): boolean {
 	return /(^|,)\s*immutable\s*(,|$)/i.test(res.headers.get('Cache-Control') ?? '');
 }
 
