@@ -140,7 +140,11 @@ jobs:
         if: github.event_name == 'pull_request'
         with:
           persist-credentials: false
+          # The diff below needs the history to find the merge base, but only commits and trees: a blobless fetch
+          # leaves out every old version of the files, the bundled data packs included (#421). `--no-renames` keeps
+          # it on trees (rename detection would fetch blobs) and lists both paths of a moved file.
           fetch-depth: 0
+          filter: blob:none
       - id: diff
         env:
           EVENT: ${{ github.event_name }}
@@ -148,7 +152,7 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ "$EVENT" != pull_request ]; then echo "image=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          files=$(git diff --name-only "$BASE...$HEAD")
+          files=$(git diff --no-renames --name-only "$BASE...$HEAD")
           echo "$files"
           image='^(Dockerfile|\.dockerignore|server/go\.(mod|sum)|speech-engine/'
           image+='|\.github/vulnerability-exceptions\.json|scripts/vuln-gate\.mjs|\.github/workflows/security\.yml)'

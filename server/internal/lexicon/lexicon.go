@@ -94,7 +94,7 @@ type Store struct {
 func (s Store) Put(ctx context.Context, e *Entry, dictionaryID int64) (int64, error) {
 	tx, err := s.DB.BeginTx(ctx, nil)
 	if err != nil {
-		return 0, fmt.Errorf("put entry %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
+		return 0, fmt.Errorf("put entry %s/%s (key of %d bytes): %w", e.Language, e.Kind, len(e.Key), err)
 	}
 	defer tx.Rollback()
 	id, err := s.PutTx(ctx, tx, e, dictionaryID)
@@ -105,7 +105,7 @@ func (s Store) Put(ctx context.Context, e *Entry, dictionaryID int64) (int64, er
 		return 0, err
 	}
 	if err := tx.Commit(); err != nil {
-		return 0, fmt.Errorf("put entry %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
+		return 0, fmt.Errorf("put entry %s/%s (key of %d bytes): %w", e.Language, e.Kind, len(e.Key), err)
 	}
 	return id, nil
 }
@@ -116,7 +116,7 @@ func (s Store) Put(ctx context.Context, e *Entry, dictionaryID int64) (int64, er
 func (s Store) PutTx(ctx context.Context, tx *sql.Tx, e *Entry, dictionaryID int64) (int64, error) {
 	id, err := s.put(ctx, tx, e, dictionaryID)
 	if err != nil {
-		return 0, fmt.Errorf("put entry %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
+		return 0, fmt.Errorf("put entry %s/%s (key of %d bytes): %w", e.Language, e.Kind, len(e.Key), err)
 	}
 	e.ID = id
 	return id, nil
@@ -832,7 +832,7 @@ func encodeList(l []string) (string, error) {
 // decodeList parses JSON text into a non-nil string slice.
 func decodeList(raw string, dst *[]string) error {
 	if err := json.Unmarshal([]byte(raw), dst); err != nil {
-		return fmt.Errorf("decode %q: %w", raw, err)
+		return fmt.Errorf("decode a %d-byte list: %w", len(raw), err)
 	}
 	if *dst == nil {
 		*dst = []string{}

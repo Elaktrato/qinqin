@@ -25,6 +25,8 @@ const ALLOWED: Record<string, string> = {
 	'lib/i18n/index.ts:language':
 		'the interface language of the page: installed before mount, a change reloads the page',
 	'lib/i18n/index.ts:messages': 'the interface catalogue of that language, the same way',
+	'lib/i18n/index.ts:english':
+		'the English catalogue, the per-key fallback: loaded with the first catalogue that needs it (#592), no user data',
 	'lib/i18n/index.ts:fmtLocale': 'the formatting locale of that language, the same way',
 	'lib/i18n/interfaceLanguage.ts:startedByReload':
 		"whether this page load is the start a language reload caused: set by the root layout's load, used up by its first language check (#484), no user data",

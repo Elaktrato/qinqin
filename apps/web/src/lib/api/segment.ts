@@ -30,7 +30,7 @@ export async function segmentAt(
 	const window = windowAt(text, offset);
 	if (window === null) return null;
 	const query = new URLSearchParams({ lang, text: window, offset: '0' });
-	const { match } = await api<{ match: SegmentMatch | null }>(`/api/segment/at?${query}`, {
+	const { match } = await api<{ match: SegmentMatch | null }, 'GET /api/segment/at'>(`/api/segment/at?${query}`, {
 		signal
 	});
 	if (!match) return null;
@@ -42,7 +42,7 @@ export async function segmentAt(
  * runes with 413; callers keep their text within that cap (no chunking here).
  */
 export async function segmentBatch(lang: string, text: string, signal?: AbortSignal): Promise<SegmentMatch[]> {
-	const { matches } = await api<{ matches: SegmentMatch[] }>('/api/segment', {
+	const { matches } = await api<{ matches: SegmentMatch[] }, 'POST /api/segment'>('/api/segment', {
 		method: 'POST',
 		body: { lang, text },
 		signal
@@ -55,7 +55,7 @@ export async function segmentBatch(lang: string, text: string, signal?: AbortSig
  * carries the best candidate's reading, the caller's overlay applied.
  */
 export async function segmentWithReadings(lang: string, text: string, signal?: AbortSignal): Promise<SegmentMatch[]> {
-	const { matches } = await api<{ matches: SegmentMatch[] }>('/api/segment', {
+	const { matches } = await api<{ matches: SegmentMatch[] }, 'POST /api/segment'>('/api/segment', {
 		method: 'POST',
 		body: { lang, text, readings: true },
 		signal

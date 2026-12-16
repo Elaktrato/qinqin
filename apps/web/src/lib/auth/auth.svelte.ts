@@ -196,7 +196,7 @@ export class Auth {
 		// another user (record 0009).
 		if (known === undefined && this.#state.user === null) this.set({ token: stored, user: null });
 
-		const me = await this.#deps.api<User>('/api/auth/me');
+		const me = await this.#deps.api<User, 'GET /api/auth/me'>('/api/auth/me');
 		this.set({ token: stored, user: me });
 		this.#followAccountLanguage(me);
 		// Offline copies of any other credential (another user on this device, an
@@ -218,7 +218,10 @@ export class Auth {
 	 */
 	async signIn(username: string, password: string): Promise<SignInResult> {
 		return this.#settle(
-			await this.#deps.api<LoginBody>('/api/auth/login', { method: 'POST', body: { username, password } })
+			await this.#deps.api<LoginBody, 'POST /api/auth/login'>('/api/auth/login', {
+				method: 'POST',
+				body: { username, password }
+			})
 		);
 	}
 
@@ -283,10 +286,13 @@ export class Auth {
 		if (extra.website) body.website = extra.website;
 		// The version of the terms of use accepted on the form (#339).
 		if (extra.acceptTerms) body.acceptTerms = extra.acceptTerms;
-		const created = await this.#deps.api<User | { status?: unknown }>('/api/auth/register', {
-			method: 'POST',
-			body
-		});
+		const created = await this.#deps.api<User | { status?: unknown }, 'POST /api/auth/register'>(
+			'/api/auth/register',
+			{
+				method: 'POST',
+				body
+			}
+		);
 		if (created && (created as { status?: unknown }).status === 'pending') return { kind: 'pending' };
 		await this.login(username, password);
 		return { kind: 'created', user: created as User };
@@ -305,7 +311,9 @@ export class Auth {
 		// Best effort, and sent before the token is cleared (the request carries it).
 		const token = getToken();
 		if (token !== null) {
-			this.#deps.api('/api/auth/logout', { method: 'POST', body: {} }).catch(() => undefined);
+			this.#deps
+				.api<void, 'POST /api/auth/logout'>('/api/auth/logout', { method: 'POST', body: {} })
+				.catch(() => undefined);
 		}
 		// Named before the token is cleared: the partition is marked as signed out (#424).
 		const partition = token === null ? null : ownPartition(token).catch(() => '');
@@ -336,10 +344,13 @@ export class Auth {
 		const move = async () => {
 			if (getLegacyToken() === null) return;
 			try {
-				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', {
-					method: 'POST',
-					body: {}
-				});
+				const out = await this.#deps.api<{ session?: unknown }, 'POST /api/auth/session/cookie'>(
+					'/api/auth/session/cookie',
+					{
+						method: 'POST',
+						body: {}
+					}
+				);
 				if (typeof out?.session === 'string' && out.session !== '') setSessionKey(out.session);
 			} catch (err) {
 				if (!(err instanceof ApiError) || err.status !== 401)

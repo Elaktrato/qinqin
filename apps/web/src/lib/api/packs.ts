@@ -94,7 +94,7 @@ export interface SentencePack {
 
 /** listPacks queries GET /api/admin/packs: every installed pack (admin only). */
 export function listPacks(): Promise<InstalledPack[]> {
-	return api<InstalledPack[]>('/api/admin/packs');
+	return api<InstalledPack[], 'GET /api/admin/packs'>('/api/admin/packs');
 }
 
 /** stagePack uploads a pack zip; the server validates it and answers with the manifest it parsed. */
@@ -119,11 +119,17 @@ export function stagePack(
 
 /** installStaged starts the background import; it resolves when the server accepts (202). */
 export async function installStaged(token: string, license: string): Promise<void> {
-	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'POST', body: { license } });
+	await api<void, 'POST /api/admin/packs/staged/{token}'>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, {
+		method: 'POST',
+		body: { license }
+	});
 }
 
 export function stagedStatus(token: string, signal?: AbortSignal): Promise<StagedStatus> {
-	return api<StagedStatus>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { signal });
+	return api<StagedStatus, 'GET /api/admin/packs/staged/{token}'>(
+		`/api/admin/packs/staged/${encodeURIComponent(token)}`,
+		{ signal }
+	);
 }
 
 function abortError(): DOMException {
@@ -153,18 +159,23 @@ export async function waitForImport(
 }
 
 export async function discardStaged(token: string): Promise<void> {
-	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'DELETE' });
+	await api<void, 'DELETE /api/admin/packs/staged/{token}'>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, {
+		method: 'DELETE'
+	});
 }
 
 /** uninstallPack removes an installed pack; the administrator re-authenticates (#367, admin-reauth.json). */
 export async function uninstallPack(type: PackType, packId: string, reauth: Reauth): Promise<void> {
-	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, {
-		method: 'DELETE',
-		body: { ...reauth }
-	});
+	await api<void, 'DELETE /api/admin/packs/{type}/{packId}'>(
+		`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`,
+		{
+			method: 'DELETE',
+			body: { ...reauth }
+		}
+	);
 }
 
 /** listSentencePacks queries the public GET /api/sentence-packs for the Sources page. */
 export function listSentencePacks(): Promise<SentencePack[]> {
-	return api<SentencePack[]>('/api/sentence-packs', { auth: false });
+	return api<SentencePack[], 'GET /api/sentence-packs'>('/api/sentence-packs', { auth: false });
 }

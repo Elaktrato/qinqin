@@ -26,8 +26,8 @@ export function catalogueLanguages(files: readonly string[]): string[] {
  * `messages/de/` makes German negotiable, and selectable in Settings, with no other change.
  */
 export const SUPPORTED_LANGUAGES: readonly string[] = catalogueLanguages(
-	// The same pattern as index.ts's lazy loaders (en is in the main bundle; notes/ is for translators and has no
-	// index.ts), so the build makes no extra chunk.
+	// The same pattern as index.ts's lazy loaders (en is left out only because it is the default; notes/ is for
+	// translators and has no index.ts), so the build makes no extra chunk.
 	Object.keys(import.meta.glob(['./messages/*/index.ts', '!./messages/en/index.ts']))
 );
 

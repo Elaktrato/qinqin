@@ -40,19 +40,26 @@ type Speech struct {
 	Warnings []string
 }
 
+// SpeechEnginePath is the speech sidecar: QINQIN_SPEECH_ENGINE, or
+// DefaultSpeechEngine. cmd/qinqin also reads it at a root start, for the
+// helper launcher (#622).
+func SpeechEnginePath(getenv func(string) string) string {
+	if p := strings.TrimSpace(getenv("QINQIN_SPEECH_ENGINE")); p != "" {
+		return p
+	}
+	return DefaultSpeechEngine
+}
+
 // loadSpeech reads the speech variables. A value out of range is ignored
 // with a warning (the default applies); nothing here stops a start.
 func loadSpeech(getenv func(string) string) Speech {
 	s := Speech{
-		Engine:    strings.TrimSpace(getenv("QINQIN_SPEECH_ENGINE")),
+		Engine:    SpeechEnginePath(getenv),
 		ORTDylib:  strings.TrimSpace(getenv("ORT_DYLIB_PATH")),
 		Threads:   DefaultSpeechThreads,
 		Idle:      DefaultSpeechIdle,
 		CacheMB:   DefaultSpeechCacheMB,
 		PackFetch: !autoSeedOff(getenv("QINQIN_PACK_FETCH")),
-	}
-	if s.Engine == "" {
-		s.Engine = DefaultSpeechEngine
 	}
 	// logf keeps a log line for the wiring step that logs it (named so the
 	// log-secret check of internal/atrest reads its arguments).

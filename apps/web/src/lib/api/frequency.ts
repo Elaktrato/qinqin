@@ -35,12 +35,12 @@ export interface StarterBody {
 
 /** getFrequencyPacks lists the installed frequency packs in priority order (public). */
 export function getFrequencyPacks(): Promise<FrequencyPack[]> {
-	return api<FrequencyPack[]>('/api/frequency-packs', { auth: false });
+	return api<FrequencyPack[], 'GET /api/frequency-packs'>('/api/frequency-packs', { auth: false });
 }
 
 /** getEntryRanks asks for 1..500 entries' ranks in the language's ranking pack. */
 export function getEntryRanks(language: string, ids: readonly number[]): Promise<EntryRanksBody> {
-	return api<EntryRanksBody>('/api/entries/frequency-ranks', {
+	return api<EntryRanksBody, 'POST /api/entries/frequency-ranks'>('/api/entries/frequency-ranks', {
 		method: 'POST',
 		body: { language, ids: [...ids] }
 	});
@@ -48,5 +48,5 @@ export function getEntryRanks(language: string, ids: readonly number[]): Promise
 
 /** getStarterEntries loads a starter deck (Top 500/1000/2000) of a pack by its numeric id. */
 export function getStarterEntries(packNumId: number, size: number): Promise<StarterBody> {
-	return api<StarterBody>(`/api/frequency-packs/${packNumId}/top?size=${size}`);
+	return api<StarterBody, 'GET /api/frequency-packs/{id}/top'>(`/api/frequency-packs/${packNumId}/top?size=${size}`);
 }

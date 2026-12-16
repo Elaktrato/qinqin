@@ -66,11 +66,11 @@ export interface BrandingPatch {
 }
 
 export function getBranding(): Promise<Branding> {
-	return api<Branding>('/api/branding');
+	return api<Branding, 'GET /api/branding'>('/api/branding');
 }
 
 export function getLegalPage(kind: LegalKind, lang: string): Promise<LegalPage> {
-	return api<LegalPage>(`/api/legal/${kind}?lang=${encodeURIComponent(lang)}`);
+	return api<LegalPage, 'GET /api/legal/{kind}'>(`/api/legal/${kind}?lang=${encodeURIComponent(lang)}`);
 }
 
 /** The logo's picture; the caller makes the object URL. */
@@ -79,29 +79,32 @@ export function getLogo(path: string): Promise<Blob> {
 }
 
 export function acceptTerms(version: number): Promise<void> {
-	return api<void>('/api/account/terms', { method: 'POST', body: { version } });
+	return api<void, 'POST /api/account/terms'>('/api/account/terms', { method: 'POST', body: { version } });
 }
 
 export function getAdminBranding(): Promise<AdminBranding> {
-	return api<AdminBranding>('/api/admin/branding');
+	return api<AdminBranding, 'GET /api/admin/branding'>('/api/admin/branding');
 }
 
 export function patchAdminBranding(patch: BrandingPatch): Promise<AdminBranding> {
-	return api<AdminBranding>('/api/admin/branding', { method: 'PATCH', body: patch });
+	return api<AdminBranding, 'PATCH /api/admin/branding'>('/api/admin/branding', { method: 'PATCH', body: patch });
 }
 
 export function uploadLogo(picture: Blob): Promise<AdminBranding> {
 	const form = new FormData();
 	form.set('file', picture, 'logo');
-	return api<AdminBranding>('/api/admin/branding/logo', { method: 'POST', body: form });
+	return api<AdminBranding, 'POST /api/admin/branding/logo'>('/api/admin/branding/logo', {
+		method: 'POST',
+		body: form
+	});
 }
 
 export function removeLogo(): Promise<AdminBranding> {
-	return api<AdminBranding>('/api/admin/branding/logo', { method: 'DELETE' });
+	return api<AdminBranding, 'DELETE /api/admin/branding/logo'>('/api/admin/branding/logo', { method: 'DELETE' });
 }
 
 export function putLegalPage(kind: LegalKind, translations: LegalText[], newVersion = false): Promise<AdminBranding> {
-	return api<AdminBranding>(`/api/admin/legal/${kind}`, {
+	return api<AdminBranding, 'PUT /api/admin/legal/{kind}'>(`/api/admin/legal/${kind}`, {
 		method: 'PUT',
 		body: { translations, ...(newVersion ? { newVersion: true } : {}) }
 	});

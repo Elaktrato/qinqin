@@ -9,7 +9,7 @@ export interface TimeZoneResponse {
 }
 
 export function getTimeZone(): Promise<TimeZoneResponse> {
-	return api<TimeZoneResponse>('/api/me/time-zone');
+	return api<TimeZoneResponse, 'GET /api/me/time-zone'>('/api/me/time-zone');
 }
 
 /**
@@ -17,7 +17,7 @@ export function getTimeZone(): Promise<TimeZoneResponse> {
  * first-run default only: a user who already has a history is not changed.
  */
 export function putTimeZone(zone: string, ifUnset = false): Promise<TimeZoneResponse> {
-	return api<TimeZoneResponse>('/api/me/time-zone', {
+	return api<TimeZoneResponse, 'PUT /api/me/time-zone'>('/api/me/time-zone', {
 		method: 'PUT',
 		body: ifUnset ? { zone, ifUnset: true } : { zone }
 	});

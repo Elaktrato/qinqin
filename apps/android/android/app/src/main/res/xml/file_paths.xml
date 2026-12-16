@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The FileProvider shares only what Capacitor's camera capture writes: BridgeWebChromeClient.createImageFile puts the
+     photo in getExternalFilesDir(Pictures). Nothing else in the shell shares a file by URI, so the template's wider
+     paths (the whole shared storage root and the cache) are left out. -->
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <external-path name="my_images" path="." />
-    <cache-path name="my_cache_images" path="." />
+    <external-files-path name="pictures" path="Pictures/" />
 </paths>

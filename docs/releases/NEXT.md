@@ -17,6 +17,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   policy and imprint, in each interface language. They are linked from the sign-in screens and the account menu. An
   administrator can require acceptance of the terms: new users accept them when they sign up, and everyone else,
   including people already signed in, before they can go on using the app, again with each new version of the terms.
+- **A German or Japanese interface starts with less to download (#592).** The app no longer waits for the English
+  texts (about 140 KB compressed) before it starts, except as a fallback for a language that is missing some texts.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.
@@ -82,3 +84,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
     on standard input instead of a temporary file (#574). **Upgrading:** nothing to do with the image's own models. A
     `QINQIN_TESSERACT` or `TESSDATA_PREFIX` of your own (models in `/data`, say) must be usable by uid 10002; until it
     is, the log says so and Tesseract runs as the server's user as before.
+  - *The natural voice as its own user:* the speech engine runs as that same user too (#622). The server opens the
+    speech pack's files and hands them to it, so it needs no access to the data. **Upgrading:** nothing to do with the
+    image's own engine. A `QINQIN_SPEECH_ENGINE` or `ORT_DYLIB_PATH` of your own must be usable by uid 10002; until it
+    is, the log says so and the engine runs as the server's user as before.

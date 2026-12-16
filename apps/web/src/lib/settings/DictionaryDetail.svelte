@@ -44,7 +44,7 @@
 
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
-	const installed = resource(() => api<Dictionary[]>('/api/dictionaries'), {
+	const installed = resource(() => api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries'), {
 		key: () => id,
 		notFound: () => false
 	});

@@ -54,7 +54,10 @@ export default defineConfig({
 			// bypassCSP: the capture stylesheet and the stopped animations are inline styles Playwright adds, which the
 			// app's policy refuses; the policy itself is checked by the other projects (csp.spec.ts and every spec's fixture).
 			use: { reducedMotion: 'reduce', serviceWorkers: 'block', bypassCSP: true },
+			// A project's expect replaces the suite's whole expect block: the 10 s timeout is restated, or the shots'
+			// steps (a scanned PDF read by the server, say) fall back to Playwright's 5 s.
 			expect: {
+				timeout: 10_000,
 				toHaveScreenshot: {
 					animations: 'disabled',
 					caret: 'hide',

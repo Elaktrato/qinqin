@@ -28,7 +28,7 @@ export class BrandingState implements Branding {
 	/** load reads the branding; a failure keeps what is shown. */
 	async load(): Promise<void> {
 		try {
-			this.adopt(await this.#deps.api<Branding>('/api/branding'));
+			this.adopt(await this.#deps.api<Branding, 'GET /api/branding'>('/api/branding'));
 		} catch {
 			// Offline or an older server: qinqin's own look stays.
 		}

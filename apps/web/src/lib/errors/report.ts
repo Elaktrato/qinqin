@@ -125,7 +125,12 @@ export function appReporter(
 ): (error: unknown, routeId: string | null | undefined) => boolean {
 	return createReporter({
 		signedIn: () => getToken() !== null,
-		send: (report) => api('/api/client-errors', { method: 'POST', body: report, keepalive: true }),
+		send: (report) =>
+			api<void, 'POST /api/client-errors'>('/api/client-errors', {
+				method: 'POST',
+				body: report,
+				keepalive: true
+			}),
 		version,
 		client
 	});

@@ -119,9 +119,12 @@ export async function clearHistory(
 	);
 	let deleted: number;
 	try {
-		const res = await api<{ deleted?: unknown } | undefined>(`/api/events/lookups?workspace=${ws}`, {
-			method: 'DELETE'
-		});
+		const res = await api<{ deleted?: unknown } | undefined, 'DELETE /api/events/lookups'>(
+			`/api/events/lookups?workspace=${ws}`,
+			{
+				method: 'DELETE'
+			}
+		);
 		deleted = typeof res?.deleted === 'number' ? res.deleted : 0;
 	} catch {
 		throw new LookupEventsNotDeletedError();

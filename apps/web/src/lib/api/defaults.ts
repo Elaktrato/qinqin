@@ -45,10 +45,13 @@ export function applyDefaults(scope: DefaultsScope, fields: readonly Field[], pr
 }
 
 export async function pendingDefaultDecks(): Promise<PendingDeck[]> {
-	const out = await api<{ decks?: unknown }>('/api/account/default-decks');
+	const out = await api<{ decks?: unknown }, 'GET /api/account/default-decks'>('/api/account/default-decks');
 	return Array.isArray(out?.decks) ? (out.decks as PendingDeck[]) : [];
 }
 
 export async function defaultDeckDone(workspaceId: number, key: string): Promise<void> {
-	await api('/api/account/default-decks/done', { method: 'POST', body: { workspaceId, key } });
+	await api<void, 'POST /api/account/default-decks/done'>('/api/account/default-decks/done', {
+		method: 'POST',
+		body: { workspaceId, key }
+	});
 }
