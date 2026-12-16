@@ -12,7 +12,7 @@ export function entryPath(id: number): string {
  * callers see the shared entry.
  */
 export function getEntry(id: number): Promise<Entry> {
-	return api<Entry>(entryPath(id));
+	return api<Entry, 'GET /api/entries/{id}'>(`/api/entries/${id}`);
 }
 
 /**
