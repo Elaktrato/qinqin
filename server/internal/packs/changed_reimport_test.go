@@ -185,6 +185,12 @@ var typeChanges = map[string][]change{
 		{"a record", replaceIn("origins.jsonl", "– the sun.", "of the sun."),
 			`SELECT group_concat(record, '|') FROM origins WHERE pack_id = ?`, "of the sun.", true},
 	},
+	pack.TypeGlyphForms: {
+		{"an author", replaceIn("forms.tsv", "\tEx\t", "\tEy\t"),
+			`SELECT group_concat(author, '|') FROM glyph_forms WHERE pack_id = ?`, "Ey", true},
+		{"a drawing", replaceIn("forms/99ac-seal.svg", "M0 0L5 5", "M0 0L6 6"),
+			`SELECT group_concat(svg, '|') FROM glyph_form_svgs WHERE pack_id = ?`, "L6 6", true},
+	},
 	pack.TypeTheme: {
 		{"a colour", replaceIn("themes.json", `"panel":"#1e1e2e"`, `"panel":"#1f1f2f"`),
 			`SELECT group_concat(data, '|') FROM themes WHERE pack_id = ?`, "#1f1f2f", true},

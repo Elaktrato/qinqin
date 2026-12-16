@@ -41,6 +41,8 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
 		// The character origin (#230): signed in, like the word map's compounds; no tokens.
 		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok, ownServer},
+		// The character's historical forms (#312): signed in, like the origin; no tokens.
+		{"GET /api/entries/{id}/glyph-forms", s.handleEntryGlyphForms, accUser, nil, noTok, ownServer},
 		// The pitch accent of an entry's readings (#182): signed in, like the origin. A read token
 		// too (#504), so the browser add-on's lookup popup draws the pitch-accent lines; dictionary
 		// data like the entry itself, the same for every user.
@@ -85,6 +87,7 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/glyph-form-packs", s.handleListGlyphFormPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},

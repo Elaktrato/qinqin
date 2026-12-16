@@ -460,10 +460,43 @@ Chinese extract is unpinned, present at the extract date once it is pinned.
   kaikki.org and wiktextract.
 - **Changes.** Only the paragraph holding the glyph origin is kept (wiktextract merges the word's etymology into the
   same text), cut after its last full sentence within 1,000 bytes; kind and components are read from the templates and
-  the text by a program. No ancient-script images (they are per-file Commons licences, #312).
+  the text by a program. The ancient-script drawings are a pack of their own (next section, #312).
 - **Other languages.** The same tool converts any kaikki.org extract into a dictionary pack (format `json`) under the
   git-ignored `plugins/upstream/wiktionary/packs/`, for local use; v0.10.0 bundles none (full dictionaries for new
   languages are #201, which decides caps per language).
+
+## Historical character forms (Wikimedia Commons, #312)
+
+The oracle bone, bronze, seal and clerical script drawings shown under a character's origin come from the
+**Ancient Chinese characters project** on Wikimedia Commons
+(<https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project>), files named
+`<character>-oracle.svg`, `-bronze.svg`, `-seal.svg` and `-clerical.svg`. The project traced them from printed
+collections: oracle bone forms from 續甲骨文編 (Jin Xiangheng), bronze forms from 金文編 (Rong Geng), small seal forms
+from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han manuscripts.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Historical character forms** (`glyph-forms`, remote pack) | For the characters of the HSK, JLPT and Jōyō lists (and, where Commons draws them under another form, their traditional, old Japanese or Z variant): up to one drawing per script, with its author, licence, Commons file page and revision time (`docs/contracts/glyph-forms/`) | Per file: public domain, CC0, CC BY or CC BY-SA 2.0-4.0 | https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project |
+
+- **Licence, checked per file.** The licence of a Commons file is its own: `server/tools/glyphforms` reads every
+  file's `LicenseShortName` from its own Commons page (the API's extmetadata) when the snapshot is taken and keeps a
+  file only under public domain, CC0, CC BY 2.0-4.0 or CC BY-SA 2.0-4.0 (national ports of 2.0-3.0 included); NC, ND, GFDL-only
+  and anything unrecognised is left out and counted in the pack's `ATTRIBUTION.md`. The project's own template
+  ({{ACClicense}}) releases its drawings into the public domain ("Attribution is not required but appreciated"); the
+  check does not rely on it. A CC BY-SA drawing stays under its own licence, with its own notice, and is never
+  relicensed.
+- **Attribution.** Each drawing is shown with its author (the attribution the file page asks for, its `Attribution`
+  field, as CC BY asks for credit in the manner the licensor specifies; else its Artist field; for a public-domain file
+  without either, "Ancient Chinese characters project contributors"), its licence (linked to the licence text, except public
+  domain) and a link to its
+  Commons file page, whose history lists everyone who edited it. A CC BY or CC BY-SA file without an author is left
+  out. The Sources page shows the pack's notice; `forms.tsv` records the credit of every drawing.
+- **Changes.** Editor metadata (Inkscape, Sodipodi, RDF), comments and text are removed, a fixed width and height give
+  way to the viewBox, and a drawing in black alone is recoloured to `currentColor` so it takes the theme's text colour.
+  Every drawing passes the picture gate of the images packs (no script, no external reference).
+- **Snapshot.** A remote pack (#421), versioned by its snapshot date: `go run ./tools/glyphforms` (or the `glyph-forms`
+  workflow, which uploads the pack as an artifact) takes a new one; [Data and licences](wiki/Data-and-licences.md)
+  says how to ship it.
 
 ## Pitch accent (#182)
 

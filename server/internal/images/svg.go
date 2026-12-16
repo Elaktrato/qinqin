@@ -381,3 +381,15 @@ func writeNode(w *bytes.Buffer, n *svgNode, root bool) {
 	}
 	w.WriteString("</" + n.name + ">")
 }
+
+// AllowedElement, AllowedAttr and StyleProp report whether the gate keeps an
+// SVG element, a plain attribute or a style declaration of that name: a
+// maintainer tool that cleans upstream drawings before the gate
+// (tools/glyphforms) drops everything else.
+func AllowedElement(name string) bool { return allowedElements[name] }
+
+// AllowedAttr: see AllowedElement.
+func AllowedAttr(name string) bool { return allowedAttrs[name] }
+
+// StyleProp: see AllowedElement.
+func StyleProp(name string) bool { return styleProps[name] }

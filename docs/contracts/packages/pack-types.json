@@ -146,6 +146,15 @@
    "package": null,
    "requiresLexicon": false,
    "optionalPackage": false
+  },
+  {
+   "type": "glyph-forms",
+   "registry": "glyph_form_packs",
+   "languages": "none",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
   }
  ]
 }
