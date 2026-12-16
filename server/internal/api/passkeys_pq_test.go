@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"crypto/mldsa"
+	"crypto/rand"
 	"encoding/json"
 	"testing"
 
@@ -50,12 +51,26 @@ func TestPasskeyOffersAndAcceptsMLDSA(t *testing.T) {
 		{"carol", "ML-DSA-87", mldsa.MLDSA87(), webauthncose.AlgMLDSA87},
 	} {
 		k := newPostQuantumKey(t, pkRPID, pkOrigin, set.params, set.alg)
+		if set.alg == webauthncose.AlgMLDSA87 {
+			// The largest registration a browser sends: the longest
+			// credential id qinqin stores, packed self-attestation and
+			// toJSON()'s extra fields. It is over 16 KiB.
+			k.browser = true
+			k.credID = make([]byte, 1023)
+			rand.Read(k.credID)
+		}
 		token := alice
 		if i > 0 { // one passkey per account: a second would need the first as its second step
 			token = registerUser(t, url, set.user, owner)
 			b = begin(t, url, "/api/account/passkeys/register/begin", token, map[string]any{"name": set.name, "password": "Secret-pass-1-" + set.user})
 		}
-		r := doJSON(t, "POST", url, "/api/account/passkeys/register/finish", token, map[string]any{"ceremony": b.Ceremony, "credential": k.create(t, b.PublicKey)})
+		cred := k.create(t, b.PublicKey)
+		if k.browser {
+			if raw, _ := json.Marshal(cred); len(raw) <= 16<<10 {
+				t.Fatalf("%s browser-shaped registration is %d bytes, want over 16 KiB", set.name, len(raw))
+			}
+		}
+		r := doJSON(t, "POST", url, "/api/account/passkeys/register/finish", token, map[string]any{"ceremony": b.Ceremony, "credential": cred})
 		if r.StatusCode != 201 {
 			t.Fatalf("%s registration = %d %s", set.name, r.StatusCode, readBody(t, r.Body))
 		}

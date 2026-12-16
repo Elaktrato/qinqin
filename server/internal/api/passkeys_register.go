@@ -80,7 +80,7 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 		Ceremony   string          `json:"ceremony"`
 		Credential json.RawMessage `json:"credential"`
 	}
-	if !decodeBody(w, r, &req, maxPasskeyBody, true) {
+	if !decodeBody(w, r, &req, maxPasskeyRegisterBody, true) {
 		return
 	}
 	pc, ok := s.ceremonies.take(s.now(), req.Ceremony, ceremonyRegister)
