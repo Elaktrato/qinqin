@@ -109,17 +109,19 @@ public class ShellPlugin extends Plugin {
     }
 
     /**
-     * `{count}`: how many items wait in the outbox of the running web app (lib/native/handover.ts). The shell moves a
-     * server between its own web app and the bundled one only once the one in use has nothing waiting (BundleMode).
+     * `{count?, files?}`: how many items wait in the outbox of the running web app, and how many files it keeps only on
+     * the phone (lib/native/handover.ts). The shell moves a server between its own web app and the bundled one only
+     * once the one in use has neither (BundleMode). A missing part keeps its last value.
      */
     @PluginMethod
     public void reportOutbox(PluginCall call) {
         Integer count = call.getInt("count");
-        if (count == null || count < 0) {
-            call.reject("count must be 0 or more");
+        Integer files = call.getInt("files");
+        if ((count == null && files == null) || (count != null && count < 0) || (files != null && files < 0)) {
+            call.reject("count and files must be 0 or more");
             return;
         }
-        if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).reportOutbox(count);
+        if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).reportOutbox(count, files);
         call.resolve();
     }
 

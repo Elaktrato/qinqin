@@ -36,7 +36,7 @@ public class ServerStoreModeTest {
     public void savingTheSameOrAnotherServerKeepsEachServersState() {
         ServerStore.set(c, A);
         ServerStore.ranIn(c, A, BundleMode.Mode.SERVER);
-        ServerStore.reportOutbox(c, A, BundleMode.Mode.SERVER, 3);
+        ServerStore.reportOutbox(c, A, BundleMode.Mode.SERVER, 3, 0);
         ServerStore.checked(c, A, BundleMode.Compat.TOO_OLD, 180);
 
         ServerStore.clear(c);
@@ -58,7 +58,7 @@ public class ServerStoreModeTest {
     public void aChangeOfModeWaitsForTheNewModesOwnReport() {
         ServerStore.set(c, A);
         ServerStore.ranIn(c, A, BundleMode.Mode.SERVER);
-        ServerStore.reportOutbox(c, A, BundleMode.Mode.BUNDLED, 0);
+        ServerStore.reportOutbox(c, A, BundleMode.Mode.BUNDLED, 0, 0);
         ServerStore.ranIn(c, A, BundleMode.Mode.BUNDLED);
         assertNull(ServerStore.outbox(c, A, BundleMode.Mode.BUNDLED));
     }
@@ -82,5 +82,18 @@ public class ServerStoreModeTest {
         ServerStore.checked(c, A, BundleMode.Compat.TOO_OLD, null);
         assertNull(ServerStore.contract(c, A));
         assertEquals(BundleMode.Compat.TOO_OLD, ServerStore.compat(c, A, 185));
+    }
+
+    @Test
+    public void filesKeptOnlyOnThePhoneHoldTheModeLikeTheOutbox() {
+        prefs.values.put("server_url", A);
+        ServerStore.ranIn(c, A, BundleMode.Mode.SERVER);
+        assertNull(ServerStore.outbox(c, A, BundleMode.Mode.SERVER));
+        ServerStore.reportOutbox(c, A, BundleMode.Mode.SERVER, 0, null);
+        assertNull("files not reported yet", ServerStore.outbox(c, A, BundleMode.Mode.SERVER));
+        ServerStore.reportOutbox(c, A, BundleMode.Mode.SERVER, null, 2);
+        assertEquals(Integer.valueOf(2), ServerStore.outbox(c, A, BundleMode.Mode.SERVER));
+        ServerStore.reportOutbox(c, A, BundleMode.Mode.SERVER, null, 0);
+        assertEquals(Integer.valueOf(0), ServerStore.outbox(c, A, BundleMode.Mode.SERVER));
     }
 }

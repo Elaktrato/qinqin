@@ -285,6 +285,15 @@ describe('the device outbox size for the Android shell (#456)', () => {
 		expect(await deviceOutboxSize({ indexedDB: null, local: () => local })).toBe(1);
 	});
 
+	it('rejects when the database cannot be read: an unknown count is not 0', async () => {
+		const broken = {
+			open: () => {
+				throw new Error('blocked');
+			}
+		} as unknown as IDBFactory;
+		await expect(deviceOutboxSize({ indexedDB: broken, local: () => null })).rejects.toThrow('blocked');
+	});
+
 	it('reportingStore tells the count after every change, at once on a put', async () => {
 		const counts: number[] = [];
 		const store = reportingStore(

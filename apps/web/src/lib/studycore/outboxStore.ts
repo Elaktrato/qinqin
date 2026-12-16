@@ -379,15 +379,12 @@ export function pendingElsewhere(local: Storage | null): number {
 export async function deviceOutboxSize(deps: OutboxStoreDeps): Promise<number> {
 	const local = new LocalStore(deps.local).items().length + pendingElsewhere(storageOf(deps.local));
 	if (deps.indexedDB === null) return local;
+	// A database that cannot be read rejects: an unknown count must not pass for 0 (the caller keeps the last one).
+	const db = await open(deps.indexedDB);
 	try {
-		const db = await open(deps.indexedDB);
-		try {
-			return local + (await request(db.transaction(OUTBOX_STORE).objectStore(OUTBOX_STORE).count()));
-		} finally {
-			db.close();
-		}
-	} catch {
-		return local;
+		return local + (await request(db.transaction(OUTBOX_STORE).objectStore(OUTBOX_STORE).count()));
+	} finally {
+		db.close();
 	}
 }
 
@@ -401,7 +398,12 @@ export function reportingStore(
 	local: () => Storage | null,
 	report: (count: number) => void
 ): OutboxStore {
-	const tell = () => report(store.items().length + pendingElsewhere(storageOf(local)));
+	// A store that wanted IndexedDB but fell back to localStorage cannot see what an earlier session left in the
+	// database: it tells nothing, and the shell keeps its last count.
+	const wanted = store.kind;
+	const tell = () => {
+		if (store.kind === wanted) report(store.items().length + pendingElsewhere(storageOf(local)));
+	};
 	return {
 		get kind() {
 			return store.kind;

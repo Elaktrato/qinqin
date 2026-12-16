@@ -60,6 +60,16 @@ export function writePending(store: Store | null, workspaceId: number, list: rea
 	}
 }
 
+/** forgetPending: a deleted workspace's waiting answers and drop counter go (workspace/workspaceDelete.ts). */
+export function forgetPending(store: Store | null, workspaceId: number): void {
+	try {
+		store?.removeItem(key(workspaceId));
+		store?.removeItem(droppedKey(workspaceId));
+	} catch {
+		// Blocked storage: nothing to forget.
+	}
+}
+
 /** readDropped: how many waiting answers were discarded for lack of room and not yet acknowledged. */
 export function readDropped(store: Store | null, workspaceId: number): number {
 	if (store === null) return 0;

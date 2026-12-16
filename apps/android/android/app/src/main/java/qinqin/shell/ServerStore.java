@@ -60,6 +60,10 @@ final class ServerStore {
         return key(origin, mode == BundleMode.Mode.BUNDLED ? "outbox_bundled" : "outbox_server");
     }
 
+    private static String filesKey(String origin, BundleMode.Mode mode) {
+        return key(origin, mode == BundleMode.Mode.BUNDLED ? "files_bundled" : "files_server");
+    }
+
     /** The mode `origin` last ran in: null when nothing has run for it yet, SERVER for a server saved before #456. */
     static BundleMode.Mode lastMode(Context c, String origin) {
         return modeOf(prefs(c).getString(key(origin, "mode"), null));
@@ -80,20 +84,28 @@ final class ServerStore {
         String stored = p.getString(key(origin, "mode"), null);
         if (stored != null && modeOf(stored) == mode) return;
         SharedPreferences.Editor e = p.edit().putString(key(origin, "mode"), mode == BundleMode.Mode.BUNDLED ? "bundled" : "server");
-        if ("new".equals(stored)) e.putInt(outboxKey(origin, mode), 0);
-        else e.remove(outboxKey(origin, mode));
+        if ("new".equals(stored)) e.putInt(outboxKey(origin, mode), 0).putInt(filesKey(origin, mode), 0);
+        else e.remove(outboxKey(origin, mode)).remove(filesKey(origin, mode));
         e.apply();
     }
 
-    /** What the web app of `mode` last reported waiting in its outbox for `origin`, or null. */
+    /**
+     * What holds `origin` in `mode`: what its web app last reported waiting in its outbox plus the files it keeps only
+     * on the phone; null until it reported both.
+     */
     static Integer outbox(Context c, String origin, BundleMode.Mode mode) {
         SharedPreferences p = prefs(c);
         String k = outboxKey(origin, mode);
-        return p.contains(k) ? p.getInt(k, -1) : null;
+        String f = filesKey(origin, mode);
+        return p.contains(k) && p.contains(f) ? p.getInt(k, -1) + p.getInt(f, -1) : null;
     }
 
-    static void reportOutbox(Context c, String origin, BundleMode.Mode mode, int count) {
-        prefs(c).edit().putInt(outboxKey(origin, mode), count).apply();
+    /** Keeps what the web app of `mode` reported; a null part keeps its last value. */
+    static void reportOutbox(Context c, String origin, BundleMode.Mode mode, Integer count, Integer files) {
+        SharedPreferences.Editor e = prefs(c).edit();
+        if (count != null) e.putInt(outboxKey(origin, mode), count);
+        if (files != null) e.putInt(filesKey(origin, mode), files);
+        e.apply();
     }
 
     /** The last check's verdict for `origin` as stored (against the bundle of the app that ran it). */

@@ -188,10 +188,10 @@ public class MainActivity extends BridgeActivity {
      * The web app of the running mode says how many items wait in its outbox (lib/native/handover.ts): the mode may
      * change only once it is 0 (BundleMode).
      */
-    void reportOutbox(int count) {
+    void reportOutbox(Integer count, Integer files) {
         String origin = bundledServer != null ? bundledServer : server;
         if (origin == null || !origin.equals(ServerStore.get(this))) return;
-        ServerStore.reportOutbox(this, origin, bundledServer != null ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER, count);
+        ServerStore.reportOutbox(this, origin, bundledServer != null ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER, count, files);
         if (BundleInfo.contract(this) != null) switchIfDue(origin, bundledServer != null);
     }
 

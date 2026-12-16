@@ -101,7 +101,9 @@ test('the bundled web app signs in cross-origin, studies offline and sends each 
 	}
 	await expect(page.getByText('2 reviews are saved on this device')).toBeVisible();
 	expect(await learner.api.reviews(ws)).toHaveLength(0);
-	// The shell hears the outbox size, which keeps it from switching web apps while reviews wait.
+	// The shell hears how many files only this phone keeps (none here) and the outbox size, which keeps it from
+	// switching web apps while reviews wait.
+	await expect.poll(() => page.evaluate(() => (window as unknown as { qinqinFiles?: number }).qinqinFiles)).toBe(0);
 	await expect.poll(() => page.evaluate(() => (window as unknown as { qinqinOutbox?: number }).qinqinOutbox)).toBe(2);
 
 	// Back online: the reviews leave once.

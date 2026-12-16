@@ -2,6 +2,8 @@
 // (bookPhotos.ts) and the PDF a book was read from (pdf/bookPdfs.ts). They are never uploaded, synced or backed up;
 // one goes with its book from this device's library, and every file of a person goes when they sign out here.
 
+import { reportDeviceFiles } from '#lib/native/index.ts';
+
 /** Which files: the database and store they live in, how many a person keeps, the type of a file without one. */
 export interface DeviceFileKind {
 	dbName: string;
@@ -118,6 +120,8 @@ export function deviceFileStore(
 				tx.objectStore(kind.store).put(row);
 				for (const p of drop) tx.objectStore(kind.store).delete(p.id);
 				await done(tx);
+				// A file only this phone has holds the Android app on this web app's origin (#456).
+				void reportDeviceFiles();
 			} catch {
 				// A full or blocked storage keeps no file; the book's text is on the server either way.
 			}
@@ -128,6 +132,7 @@ export function deviceFileStore(
 				const tx = (await open()).transaction(kind.store, 'readwrite');
 				tx.objectStore(kind.store).delete(key(deps.user, bookId));
 				await done(tx);
+				void reportDeviceFiles();
 			} catch {
 				// Nothing to delete where nothing could be kept.
 			}

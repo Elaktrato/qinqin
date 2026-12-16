@@ -65,7 +65,7 @@ export async function serveBundle(): Promise<BundledApp> {
 /**
  * fakeShell puts a Capacitor global in every page of the context: the native platform, and plugins whose every
  * method answers nothing, except QinqinShell.bundledServer, which names `server` (only on the bundled page, as the
- * shell does), and QinqinShell.reportOutbox, which keeps the last count in `window.qinqinOutbox`.
+ * shell does), and QinqinShell.reportOutbox, which keeps the last counts in `window.qinqinOutbox` and `window.qinqinFiles`.
  */
 export async function fakeShell(context: BrowserContext, server: string): Promise<void> {
 	await context.addInitScript((serverOrigin) => {
@@ -83,8 +83,10 @@ export async function fakeShell(context: BrowserContext, server: string): Promis
 								server: location.hostname.endsWith('.localhost') ? serverOrigin : null
 							});
 						if (name === 'QinqinShell' && method === 'reportOutbox')
-							return async ({ count }: { count: number }) => {
-								(window as unknown as { qinqinOutbox?: number }).qinqinOutbox = count;
+							return async ({ count, files }: { count?: number; files?: number }) => {
+								const w = window as unknown as { qinqinOutbox?: number; qinqinFiles?: number };
+								if (count !== undefined) w.qinqinOutbox = count;
+								if (files !== undefined) w.qinqinFiles = files;
 								return {};
 							};
 						return nothing;

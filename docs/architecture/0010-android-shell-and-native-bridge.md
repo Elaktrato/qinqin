@@ -59,7 +59,8 @@ UI in native code.
   server's web app. The native `/api/version` re-check sends that bundled origin as `Origin` and stores whether the
   server allows it and its contract (`ServerCheck.java`, `ServerStore.checked`); a server that refuses the origin
   or is older than the bundle's contract gets its own web app again. The two web apps keep their data in different
-  origins, so the mode changes only once the web app of the current mode reported an empty outbox
+  origins, so the mode changes only once the web app of the current mode reported an empty outbox and no file kept only
+  on the phone (Reader photos and PDFs, second subtitles, kept recordings: never uploaded)
   (`QinqinShell.reportOutbox`, `lib/native/handover.ts`) after a check said OK, or on a server's very first start
   (`BundleMode.decide`); into the bundled web app on the activity's next start (never under a page in use), out of
   it (the server refuses the origin or is too old) at once, since that page cannot send its outbox anyway. That state is kept per server (`ServerStore.java`, its keys under `bundle|<origin>|`),
