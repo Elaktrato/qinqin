@@ -22,6 +22,7 @@ const (
 	TypeJPEG   Type = "jpeg"
 	TypeGIF    Type = "gif"
 	TypeWebP   Type = "webp"
+	TypeWAV    Type = "wav"
 	TypeText   Type = "text"
 	TypeBinary Type = "binary"
 )
@@ -78,8 +79,10 @@ func Sniff(head []byte) Type {
 		return TypeGIF
 	case len(head) >= 12 && bytes.HasPrefix(head, []byte("RIFF")) && string(head[8:12]) == "WEBP":
 		return TypeWebP
+	case len(head) >= 12 && bytes.HasPrefix(head, []byte("RIFF")) && string(head[8:12]) == "WAVE":
+		return TypeWAV
 	case bytes.HasPrefix(head, []byte("RIFF")):
-		return TypeBinary // WAV, AVI
+		return TypeBinary // AVI
 	case len(head) >= 12 && string(head[4:8]) == "ftyp":
 		return TypeBinary // MP4, MOV, HEIC, AVIF
 	}

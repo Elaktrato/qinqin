@@ -101,6 +101,16 @@ var (
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That photo is larger than 10 MB."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP photo."},
 	}
+	// Hearing is POST /api/hearing (#430): a recording of the learner,
+	// transcribed in memory and dropped with the request; nothing is
+	// stored, so no quota counts it. The WAV's format and length are
+	// hearing.CheckWAV's (16 kHz mono 16-bit PCM, at most 15 s).
+	Hearing = Rule{
+		Name: "hearing", Field: "file", MaxBytes: 481024, Types: []Type{TypeWAV}, Fields: []string{"workspace", "text", "reading"},
+		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "recording_too_long", "That recording is longer than 15 seconds."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_audio", "Send the recording as a 16 kHz mono WAV."},
+	}
 	// Backup is POST /api/account/restore: the body is the zip.
 	Backup = Rule{
 		Name: "backup", MaxBytes: 128 << 20, Types: []Type{TypeZip},
@@ -112,7 +122,7 @@ var (
 
 // Rules lists every upload rule, in the contract's order.
 func Rules() []Rule {
-	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Logo, Photo, Backup, Theme, Anki, Recognize}
+	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Logo, Photo, Backup, Theme, Anki, Recognize, Hearing}
 }
 
 // The archive limits by kind (docs/contracts/uploads/intake.json

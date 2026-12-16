@@ -93,6 +93,7 @@ func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Req
 		BaseURL         string        `json:"baseUrl"`
 		DefaultModel    string        `json:"defaultModel"`
 		Vision          bool          `json:"vision"`
+		HearingModel    string        `json:"hearingModel"`
 		KeyRequired     bool          `json:"keyRequired"`
 		Structured      ai.Structured `json:"structured"`
 		MaxOutputTokens *int          `json:"maxOutputTokens"`
@@ -101,7 +102,7 @@ func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Req
 		return
 	}
 	sp, err := s.ai.Registry.Custom.Create(context.WithoutCancel(r.Context()), u.ID, ai.CustomInput{
-		Name: req.Name, BaseURL: req.BaseURL, DefaultModel: req.DefaultModel, Vision: req.Vision,
+		Name: req.Name, BaseURL: req.BaseURL, DefaultModel: req.DefaultModel, Vision: req.Vision, HearingModel: req.HearingModel,
 		KeyRequired: req.KeyRequired, Structured: req.Structured, MaxOutputTokens: req.MaxOutputTokens})
 	if err != nil {
 		if errors.Is(err, ai.ErrEndpointBlocked) {
@@ -117,7 +118,8 @@ func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Req
 }
 
 // handlePatchCustomProvider serves PATCH /api/ai/custom-providers/{id}: the
-// default model, vision flag, structured mode and token cap only.
+// default model, vision flag, transcription model, structured mode and
+// token cap only.
 func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Request) {
 	if !s.customEndpointsOn(w, r) {
 		return
@@ -131,27 +133,28 @@ func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Requ
 	}
 	for f := range fields {
 		switch f {
-		case "defaultModel", "vision", "structured", "maxOutputTokens":
+		case "defaultModel", "vision", "hearingModel", "structured", "maxOutputTokens":
 		default:
-			writeAIError(w, r, errInvalidEndpoint("Only the default model, photo reading, structured mode and token limit can be changed. Delete and re-add the endpoint to change anything else."))
+			writeAIError(w, r, errInvalidEndpoint("Only the default model, photo reading, transcription model, structured mode and token limit can be changed. Delete and re-add the endpoint to change anything else."))
 			return
 		}
 	}
 	var req struct {
 		DefaultModel    *string        `json:"defaultModel"`
 		Vision          *bool          `json:"vision"`
+		HearingModel    *string        `json:"hearingModel"`
 		Structured      *ai.Structured `json:"structured"`
 		MaxOutputTokens *int           `json:"maxOutputTokens"`
 	}
-	known, _ := json.Marshal(fields) // only the four members above are left
+	known, _ := json.Marshal(fields) // only the five members above are left
 	if err := json.Unmarshal(known, &req); err != nil {
 		writeMalformed(w)
 		return
 	}
 	clear := string(bytes.TrimSpace(fields["maxOutputTokens"])) == "null" // a JSON null removes the cap
 	sp, err := s.ai.Registry.Custom.Update(context.WithoutCancel(r.Context()), userOf(r).ID, r.PathValue("id"), ai.CustomPatch{
-		DefaultModel: req.DefaultModel, Vision: req.Vision, Structured: req.Structured, MaxOutputTokens: req.MaxOutputTokens,
-		ClearMaxOutputTokens: clear})
+		DefaultModel: req.DefaultModel, Vision: req.Vision, HearingModel: req.HearingModel, Structured: req.Structured,
+		MaxOutputTokens: req.MaxOutputTokens, ClearMaxOutputTokens: clear})
 	if err != nil {
 		writeCustomError(w, r, err)
 		return

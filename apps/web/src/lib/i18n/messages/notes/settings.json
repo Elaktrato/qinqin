@@ -263,7 +263,7 @@
 	"settings.speaking.mic.prompt": "Microphone state: not decided yet (or not known); the browser asks when Record is first pressed on a speaking card.",
 	"settings.speaking.mic.unsupported": "Microphone state: no capture or recorder.",
 	"settings.speaking.microphone": "Info row label; its value is the microphone's permission state.",
-	"settings.speaking.onDevice": "Sub line of the Microphone row: nothing is uploaded.",
+	"settings.speaking.onDevice": "Sub line of the Microphone row: nothing is uploaded unless the learner presses Check if it was understood (#430).",
 	"settings.speaking.strict.easy": "How strict: only clear mistakes are named. One short word; three options must fit one row on a phone.",
 	"settings.speaking.strict.label": "Label of a one-of choice (Easy · Normal · Strict) in Settings → Sound and speaking → Speaking (SettingsSound board): how clear a pronunciation mistake must be before the on-device feedback names it.",
 	"settings.speaking.strict.normal": "How strict: the default.",

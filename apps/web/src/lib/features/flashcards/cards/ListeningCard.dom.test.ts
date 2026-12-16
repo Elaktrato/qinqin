@@ -143,7 +143,9 @@ describe('ListeningCard play controls (#134, CardListening)', () => {
 		expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
 		// Shadowing keeps nothing.
 		expect(
-			screen.getByText('Your recording stays on this device and is gone when you leave the card.')
+			screen.getByText(
+				'Your recording stays on this device unless you check whether it was understood, and is gone when you leave the card.'
+			)
 		).toBeTruthy();
 	});
 

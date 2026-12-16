@@ -30,6 +30,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Android widget and shortcuts, and the Android first-run screen. A browser or phone set to mainland Chinese gets it
   by default; anyone can choose it in Settings → Account (Interface language) or per workspace. Translated and
   reviewed by AI agents acting as native teachers; no person has reviewed it yet (`docs/i18n/zh-Hans/`).
+- **Was it understood? (#430).** After a speaking take, **Check if it was understood** sends the take to a speech
+  recogniser and shows what it heard, unit by unit, with the sound that differed where it can tell (pinyin initial,
+  final and tone; Japanese long vowels, っ, ん and voicing) and a short tip. It uses OpenAI or Google Gemini with your
+  key, the server's AI key, or a Whisper server your administrator adds as a custom endpoint with the new
+  **Transcription model** field. The provider is named before anything is sent; qinqin keeps nothing of the take
+  (the provider's own data policy applies) and the text you meant is not sent. Transcriptions have their own limit (120 an hour). Research notes for real sound-level
+  scoring: [Pronunciation scoring research](https://github.com/Elaktrato/qinqin/wiki/Pronunciation-scoring-research).
 - **Sign in with GitHub, Discord or X (#343).** Server admin → Sign-in has a **Service** choice when adding one:
   OpenID Connect as before, or GitHub, Discord or X, which need only the client ID and secret of an app registered at
   the service. They follow the same rules as the other sign-in services (linking only while signed in, new accounts

@@ -1234,6 +1234,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "GET /api/hearing",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/image-packs",
 			"access": "public",
 			"token": null,
@@ -2709,6 +2715,12 @@
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/hearing",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/images/reports",
