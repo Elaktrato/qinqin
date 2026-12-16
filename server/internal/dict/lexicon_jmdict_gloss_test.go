@@ -1,0 +1,260 @@
+package dict_test
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+
+	"qinqin/internal/dbtest"
+	"qinqin/internal/dict"
+	"qinqin/internal/lexicon"
+	"qinqin/internal/pack"
+)
+
+// jmdictMultilang is a JMdict with English, German and Spanish glosses.
+const jmdictMultilang = "testdata/jmdict-multilang.xml"
+
+// glossPack writes a jmdict pack of the multilang fixture with the given
+// id and gloss language ("" = none stated) and loads it.
+func glossPack(t *testing.T, id, glossLanguage string) *pack.Pack {
+	t.Helper()
+	xml, err := os.ReadFile(jmdictMultilang)
+	if err != nil {
+		t.Fatalf("read %s: %v", jmdictMultilang, err)
+	}
+	return glossPackOf(t, id, glossLanguage, string(xml))
+}
+
+// glossPackOf is glossPack of the JMdict document xml.
+func glossPackOf(t *testing.T, id, glossLanguage, xml string) *pack.Pack {
+	t.Helper()
+	m := jmdictManifest
+	m.ID, m.Name, m.GlossLanguage = id, "JMdict "+id, glossLanguage
+	raw, err := json.Marshal(m)
+	if err != nil {
+		t.Fatalf("marshal manifest: %v", err)
+	}
+	dir := t.TempDir()
+	mustWriteFile(t, filepath.Join(dir, "manifest.json"), string(raw))
+	mustWriteFile(t, filepath.Join(dir, "jmdict.xml"), xml)
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatalf("LoadPack: %v", err)
+	}
+	return &pk
+}
+
+func importGloss(t *testing.T, sqlDB *sql.DB, id, glossLanguage string) dict.Result {
+	t.Helper()
+	res, err := dict.ImportLexicon(context.Background(), sqlDB, glossPack(t, id, glossLanguage))
+	if err != nil {
+		t.Fatalf("import %s: %v", id, err)
+	}
+	return res
+}
+
+// entryShape is what one word entry holds apart from its senses: the
+// attributes the English JMdict pack owns.
+type entryShape struct {
+	Forms    []lexicon.Form
+	Readings []lexicon.Reading
+	Pri      int
+	UK       bool
+	Attrs    map[string]string
+}
+
+// glossState is every entry of the fixture: its shape, and its glosses
+// by dictionary pack id (one string per sense, glosses joined by "; ").
+type glossState struct {
+	Shapes map[string]entryShape
+	Senses map[string]map[string][]string
+}
+
+func readGlossState(t *testing.T, sqlDB *sql.DB) glossState {
+	t.Helper()
+	packs := map[int64]string{}
+	rows, err := sqlDB.Query(`SELECT id, pack_id FROM dictionaries`)
+	if err != nil {
+		t.Fatalf("dictionaries: %v", err)
+	}
+	for rows.Next() {
+		var (
+			id   int64
+			name string
+		)
+		if err := rows.Scan(&id, &name); err != nil {
+			t.Fatalf("scan: %v", err)
+		}
+		packs[id] = name
+	}
+	rows.Close()
+	st := glossState{Shapes: map[string]entryShape{}, Senses: map[string]map[string][]string{}}
+	for _, seq := range []string{"1412300", "1577980", "1528300"} {
+		e := lexiconEntry(t, sqlDB, seq)
+		st.Shapes[seq] = entryShape{Forms: e.Forms, Readings: e.Readings, Pri: e.Pri, UK: e.UK, Attrs: e.Attrs}
+		by := map[string][]string{}
+		for _, s := range e.Senses {
+			by[packs[s.DictionaryID]] = append(by[packs[s.DictionaryID]], strings.Join(s.Glosses, "; "))
+		}
+		st.Senses[seq] = by
+	}
+	return st
+}
+
+func TestJMdictGlossLanguageKeepsItsGlosses(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	res := importGloss(t, sqlDB, "jmdict-es", "es")
+	// これ has no Spanish gloss: skipped and counted, not an error.
+	if res.Entries != 2 || res.Senses != 2 || res.Skipped != 1 {
+		t.Errorf("result = %+v, want 2 entries, 2 senses, 1 skipped", res)
+	}
+	var gloss string
+	if err := sqlDB.QueryRow(`SELECT gloss_language FROM dictionaries WHERE pack_id = 'jmdict-es'`).Scan(&gloss); err != nil || gloss != "es" {
+		t.Errorf("gloss_language = %q (err %v), want es", gloss, err)
+	}
+	iru := lexiconEntry(t, sqlDB, "1577980")
+	// Only the second sense has a Spanish gloss; it keeps its own
+	// structure (stagr as a reading tag, misc, xref).
+	if len(iru.Senses) != 1 {
+		t.Fatalf("いる senses = %+v, want 1", iru.Senses)
+	}
+	s := iru.Senses[0]
+	if !reflect.DeepEqual(s.Glosses, []string{"quedarse"}) || !reflect.DeepEqual(s.Xrefs, []string{"ある・1"}) ||
+		!reflect.DeepEqual(s.Tags, []string{"uk", lexicon.TagReading + "いる"}) {
+		t.Errorf("いる sense = %+v", s)
+	}
+	// The entry's uk comes from every sense, whatever the gloss language.
+	if !iru.UK {
+		t.Error("いる is not uk")
+	}
+	gakkou := lexiconEntry(t, sqlDB, "1412300")
+	if got := gakkou.Senses[0].Glosses; !reflect.DeepEqual(got, []string{"escuela", "colegio"}) {
+		t.Errorf("学校 glosses = %v", got)
+	}
+}
+
+func TestJMdictUnsupportedGlossLanguage(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	_, err := dict.ImportLexicon(context.Background(), sqlDB, glossPack(t, "jmdict-zh", "zh"))
+	if err == nil || !strings.Contains(err.Error(), "glossLanguage") {
+		t.Errorf("import of a jmdict pack glossed in zh = %v, want a glossLanguage error", err)
+	}
+}
+
+// TestJMdictGlossPacksCoexist installs the English and Spanish packs in
+// both orders: the entries are the English pack's alone, and each
+// dictionary keeps its own senses; uninstalling one leaves the other's.
+func TestJMdictGlossPacksCoexist(t *testing.T) {
+	alone := dbtest.Open(t)
+	importGloss(t, alone, "jmdict", "")
+	enAlone := readGlossState(t, alone)
+
+	orders := map[string][][2]string{
+		"en then es": {{"jmdict", ""}, {"jmdict-es", "es"}},
+		"es then en": {{"jmdict-es", "es"}, {"jmdict", ""}},
+	}
+	var states []glossState
+	for name, order := range orders {
+		sqlDB := dbtest.Open(t)
+		for _, p := range order {
+			importGloss(t, sqlDB, p[0], p[1])
+		}
+		st := readGlossState(t, sqlDB)
+		if !reflect.DeepEqual(st.Shapes, enAlone.Shapes) {
+			t.Errorf("%s: entries = %+v, want the English pack's alone %+v", name, st.Shapes, enAlone.Shapes)
+		}
+		states = append(states, st)
+
+		// Uninstalling the Spanish pack leaves the English senses, and
+		// the other way round.
+		for _, gone := range []string{"jmdict-es", "jmdict"} {
+			db := dbtest.Open(t)
+			for _, p := range order {
+				importGloss(t, db, p[0], p[1])
+			}
+			if err := dict.Uninstall(context.Background(), db, dictionaryID(t, db, gone)); err != nil {
+				t.Fatalf("uninstall %s: %v", gone, err)
+			}
+			after := readGlossState(t, db)
+			for seq, by := range st.Senses {
+				for packID, senses := range by {
+					got := after.Senses[seq][packID]
+					want := senses
+					if packID == gone {
+						want = nil
+					}
+					if !reflect.DeepEqual(got, want) {
+						t.Errorf("%s, %s uninstalled: senses of %s in %s = %v, want %v", name, gone, seq, packID, got, want)
+					}
+				}
+			}
+		}
+	}
+	if !reflect.DeepEqual(states[0].Senses, states[1].Senses) {
+		t.Errorf("senses differ by install order:\n%v\n%v", states[0].Senses, states[1].Senses)
+	}
+	want := map[string][]string{"jmdict": {"school"}, "jmdict-es": {"escuela; colegio"}}
+	if got := states[0].Senses["1412300"]; !reflect.DeepEqual(got, want) {
+		t.Errorf("学校 senses = %v, want %v", got, want)
+	}
+}
+
+// TestJMdictGlossPackKeepsEnglishAttrs installs a Spanish pack built from
+// another JMdict release (学校 lost its priority tags and gained a form)
+// over the English pack: the entry keeps the English pack's priority and
+// forms, and only gains the missing form after them.
+func TestJMdictGlossPackKeepsEnglishAttrs(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importGloss(t, sqlDB, "jmdict", "")
+	before := lexiconEntry(t, sqlDB, "1412300")
+	raw, err := os.ReadFile(jmdictMultilang)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other := strings.NewReplacer("<ke_pri>news1</ke_pri>", "", "<re_pri>news1</re_pri><re_pri>nf02</re_pri>", "",
+		"<k_ele><keb>學校</keb>", "<k_ele><keb>学挍</keb></k_ele><k_ele><keb>學校</keb>").Replace(string(raw))
+	if _, err := dict.ImportLexicon(context.Background(), sqlDB, glossPackOf(t, "jmdict-es", "es", other)); err != nil {
+		t.Fatalf("import jmdict-es: %v", err)
+	}
+	after := lexiconEntry(t, sqlDB, "1412300")
+	if after.Pri != before.Pri || after.UK != before.UK {
+		t.Errorf("pri/uk %d/%v -> %d/%v, want the English pack's", before.Pri, before.UK, after.Pri, after.UK)
+	}
+	var forms []string
+	for _, f := range after.Forms {
+		forms = append(forms, f.Text)
+	}
+	if want := []string{"学校", "學校", "学挍"}; !reflect.DeepEqual(forms, want) {
+		t.Errorf("forms = %v, want %v", forms, want)
+	}
+}
+
+func TestCedictGlossLanguageGerman(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	dir := t.TempDir()
+	m := pack.Manifest{ID: "handedict-sample", Name: "HanDeDict sample", Version: "1", Type: "dictionary",
+		Language: "zh", GlossLanguage: "de", License: "CC BY-SA 2.0 DE", Attribution: "HanDeDict", Format: "cedict"}
+	raw, err := json.Marshal(m)
+	if err != nil {
+		t.Fatalf("marshal manifest: %v", err)
+	}
+	mustWriteFile(t, filepath.Join(dir, "manifest.json"), string(raw))
+	mustWriteFile(t, filepath.Join(dir, "dictionary.txt"), "學校 学校 [xue2 xiao4] /Schule/\n")
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatalf("LoadPack: %v", err)
+	}
+	res, err := dict.ImportLexicon(context.Background(), sqlDB, &pk)
+	if err != nil || res.Entries != 1 {
+		t.Fatalf("import = %+v, %v; want one entry", res, err)
+	}
+	var gloss string
+	if err := sqlDB.QueryRow(`SELECT gloss_language FROM dictionaries WHERE pack_id = 'handedict-sample'`).Scan(&gloss); err != nil || gloss != "de" {
+		t.Errorf("gloss_language = %q (err %v), want de", gloss, err)
+	}
+}

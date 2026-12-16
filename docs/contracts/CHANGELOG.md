@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Dictionaries in the learner's own language (contract 191)
+
+- **New manifest field `glossLanguage`** (dictionary packs only, optional, a language code like `language`; `en`
+  when absent): the language a dictionary's meanings are written in. A `jmdict` pack keeps the glosses of that
+  language (`de`, `en`, `es`, `fr`, `hu`, `nl`, `ru`, `sl`, `sv`; another is refused) and skips the entries without
+  one; it adds its senses to the entries the English JMdict makes and leaves their forms, readings and ranking alone.
+- **Changed: `GET /api/dictionaries`** and the install answer carry `glossLanguage` on every dictionary.
+- **Changed: `offline/catalogue.json`.** Every dictionary row carries `glossLanguage` (in `dictionaryKeys`).
+- **Changed: `packages/schemas.json`.** The lexicon package's `dictionaries` table has a `gloss_language` column.
+- A client shows the dictionaries whose gloss language is the interface language first when the person has not
+  ordered them, and names each dictionary's meaning language.
+
 ## #312 — historical character forms (contract 190)
 
 - **New folder `glyph-forms/`** (`README.md`, `forms.json`, `answer.json`): the pack type `glyph-forms` (format

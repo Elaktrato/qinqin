@@ -63,6 +63,7 @@ answers 400 `bad_request` for a missing or malformed `language`.
 {"format": 1, "instanceId": "<ULID>",
  "dictionaries": [ /* by language, then id */ {
    "id": 3, "packId": "cedict", "name": "CC-CEDICT", "version": "2026-11-11", "language": "zh",
+   "glossLanguage": "en",                   // the language of its meanings (manifest glossLanguage, default en)
    "scope": "server",                       // server | group | personal
    // "groupId": 7, "groupName": "Class 2b"  only on a group dictionary
    "state": "ready", "formatVersion": 1, "revision": 2, "contentHash": "sha256:<64 hex>",

@@ -18,20 +18,44 @@ import (
 )
 
 // importJMdictLexicon streams the pack's jmdict.xml into the lexicon: one
-// entry per ent_seq (see jmdictLexiconEntry).
+// entry per ent_seq (see jmdictLexiconEntry), keeping the glosses in the
+// manifest's gloss language.
+//
+// The English pack owns the entry: its forms, readings, priority and uk
+// replace the stored ones. A pack in another language (the same JMdict
+// file, its German or Spanish glosses) adds its senses to the same
+// entries (keyed by ent_seq) and merges into what is there (putMerged), so
+// installing it beside the English pack, in either order, leaves the
+// entries as the English pack alone makes them. An entry with no gloss in
+// a non-English language is skipped and counted (Result.Skipped).
 func importJMdictLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64, m pack.Manifest, dir string) (Result, error) {
+	code, err := jmdictGlossCode(m.Gloss())
+	if err != nil {
+		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
+	}
 	f, err := openMaybeGz(filepath.Join(dir, jmdictFile))
 	if err != nil {
 		return Result{}, fmt.Errorf("%w: read %s of %s: %v", pack.ErrInvalidPack, jmdictFile, dir, err)
 	}
 	defer f.Close()
+	english := code == "eng"
 	var result Result
 	err = streamJMdict(f, func(x jmdictEntry) error {
-		e, err := jmdictLexiconEntry(x, m.Language)
+		e, err := jmdictLexiconEntry(x, m.Language, code)
+		if errors.Is(err, errNoGlosses) && !english {
+			result.Skipped++
+			return nil
+		}
 		if err != nil {
 			return err
 		}
-		if _, err := store.PutTx(ctx, tx, e, dictID); err != nil {
+		put := store.PutTx
+		if !english {
+			put = func(ctx context.Context, tx *sql.Tx, e *lexicon.Entry, dictID int64) (int64, error) {
+				return putMerged(ctx, tx, store, e, dictID, nil)
+			}
+		}
+		if _, err := put(ctx, tx, e, dictID); err != nil {
 			return err
 		}
 		result.Entries++
@@ -40,6 +64,9 @@ func importJMdictLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, d
 	})
 	return result, err
 }
+
+// errNoGlosses reports a JMdict entry with no gloss in the language kept.
+var errNoGlosses = errors.New("no glosses in the gloss language")
 
 // streamJMdict decodes the JMdict document in r one <entry> at a time
 // and calls fn for each, so the 200k-entry file never sits in memory.
@@ -72,10 +99,15 @@ func streamJMdict(r io.Reader, fn func(jmdictEntry) error) error {
 // jmdictLexiconEntry builds the lexicon entry of one JMdict <entry>: key
 // "j:<ent_seq>", kind word, every keb a form and every reb a kana
 // reading (with the language pack's derived romaji after them), one
-// sense per <sense> with English glosses, its misc tags and its <stagr>
-// readings as reading tags. Blank forms and readings are
-// dropped; an entry with no reading, or no English gloss, is an error
-// naming its sequence number.
+// sense per <sense> with glosses in the JMdict language code glossCode
+// ("eng", "spa", ...), its misc tags and its <stagr> readings as reading
+// tags; a sense with no gloss in that language is left out. Blank forms
+// and readings are dropped; an entry with no reading, or no gloss in that
+// language (errNoGlosses), is an error naming its sequence number.
+//
+// Everything but the senses (forms, readings, priority, uk) is read from
+// the whole entry, whatever the gloss language, so every language's pack
+// builds the same entry.
 //
 // A word with no kanji form has an empty Forms list: consumers fall back
 // to the first reading as the headword.
@@ -85,7 +117,7 @@ func streamJMdict(r io.Reader, fn func(jmdictEntry) error) error {
 // senses unless there is a new part-of-speech indicated"). Pri is the
 // best score among forms and readings; a uk word's kanji forms follow
 // the rK-exempt rule of ParseJMdict (see kanjiFormScore).
-func jmdictLexiconEntry(x jmdictEntry, language string) (*lexicon.Entry, error) {
+func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Entry, error) {
 	pk := lang.For(language)
 	e := &lexicon.Entry{
 		Language: language,
@@ -102,8 +134,8 @@ func jmdictLexiconEntry(x jmdictEntry, language string) (*lexicon.Entry, error) 
 		}
 		var glosses []string
 		for _, g := range s.Glosses {
-			if text := strings.TrimSpace(g.Text); (g.Lang == "" || g.Lang == "eng") && text != "" {
-				glosses = append(glosses, text)
+			if g.glossIn(glossCode) {
+				glosses = append(glosses, strings.TrimSpace(g.Text))
 			}
 		}
 		// Misc tags, then the sense's reading restrictions (<stagr>) as
@@ -130,7 +162,7 @@ func jmdictLexiconEntry(x jmdictEntry, language string) (*lexicon.Entry, error) 
 		})
 	}
 	if len(e.Senses) == 0 {
-		return nil, fmt.Errorf("jmdict: entry %d carries no English glosses", x.EntSeq)
+		return nil, fmt.Errorf("jmdict: entry %d carries no %s glosses: %w", x.EntSeq, glossCode, errNoGlosses)
 	}
 	e.UK = senseUK
 

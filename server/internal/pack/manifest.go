@@ -72,21 +72,28 @@ func ownFormat(format string) (Descriptor, bool) {
 // text, paragraphs separated by a blank line, links written
 // [text](https://...) and no other markup; see ValidateNotice.
 //
+// GlossLanguage is optional and for dictionary packs only: the language
+// the dictionary's meanings are written in, a code like Language and
+// normalised the same way. Absent means English (see Gloss); another type
+// may not state it.
+//
 // Files lists every file of a speech pack with its role, size and hash
 // (docs/contracts/speech/manifest.json, validateSpeech); no other type may
 // state files.
 type Manifest struct {
-	ID          string   `json:"id"`
-	Name        string   `json:"name"`
-	Version     string   `json:"version"`
-	Type        string   `json:"type"`
-	Language    string   `json:"language"`
-	Languages   []string `json:"languages,omitempty"`
-	License     string   `json:"license"`
-	Attribution string   `json:"attribution"`
-	Notice      string   `json:"notice"`
-	Format      string   `json:"format"`
-	Files       []File   `json:"files,omitempty"`
+	ID        string   `json:"id"`
+	Name      string   `json:"name"`
+	Version   string   `json:"version"`
+	Type      string   `json:"type"`
+	Language  string   `json:"language"`
+	Languages []string `json:"languages,omitempty"`
+	// GlossLanguage is the language of a dictionary's meanings ("" = en).
+	GlossLanguage string `json:"glossLanguage,omitempty"`
+	License       string `json:"license"`
+	Attribution   string `json:"attribution"`
+	Notice        string `json:"notice"`
+	Format        string `json:"format"`
+	Files         []File `json:"files,omitempty"`
 }
 
 // Validate reports whether m is a complete manifest: the identity,
@@ -118,6 +125,9 @@ func (m Manifest) Validate() error {
 		return ownFormatError(d, m)
 	}
 	if err := m.validateLanguages(); err != nil {
+		return err
+	}
+	if err := m.validateGlossLanguage(); err != nil {
 		return err
 	}
 	if m.Type == TypeSpeech {
@@ -175,6 +185,34 @@ func (m Manifest) validateLanguages() error {
 	return nil
 }
 
+// DefaultGlossLanguage is the gloss language of a dictionary whose
+// manifest states none.
+const DefaultGlossLanguage = "en"
+
+// Gloss returns the language of the pack's meanings: GlossLanguage, or
+// DefaultGlossLanguage when the manifest states none.
+func (m Manifest) Gloss() string {
+	if g := strings.ToLower(strings.TrimSpace(m.GlossLanguage)); g != "" {
+		return g
+	}
+	return DefaultGlossLanguage
+}
+
+// validateGlossLanguage checks the optional glossLanguage: dictionary packs
+// only, and a valid language code.
+func (m Manifest) validateGlossLanguage() error {
+	if strings.TrimSpace(m.GlossLanguage) == "" {
+		return nil
+	}
+	if m.Type != TypeDictionary {
+		return fmt.Errorf("manifest: glossLanguage is for %s packs only; a %s pack states none", TypeDictionary, m.Type)
+	}
+	if !validLanguage(m.GlossLanguage) {
+		return fmt.Errorf("manifest: glossLanguage %q must be a code like es or pt-br", m.GlossLanguage)
+	}
+	return nil
+}
+
 // validLanguage reports whether code is already in the normalized
 // language code form (lowercase, "-" separators, e.g. es or pt-br).
 func validLanguage(code string) bool {
@@ -198,6 +236,7 @@ func (m *Manifest) Normalize() {
 		}
 		m.Languages = langs
 	}
+	m.GlossLanguage = strings.ToLower(strings.TrimSpace(m.GlossLanguage))
 	m.License = strings.TrimSpace(m.License)
 	m.Attribution = strings.TrimSpace(m.Attribution)
 	m.Notice = strings.TrimSpace(m.Notice)

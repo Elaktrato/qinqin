@@ -3240,6 +3240,7 @@ export interface DictionaryBody {
 	notice: string;
 	packId: string;
 	language: string;
+	glossLanguage: string;
 	local: boolean;
 	scope: string;
 	groupId?: number;
@@ -3266,6 +3267,7 @@ export interface DictionaryRow {
 	name: string;
 	version: string;
 	language: string;
+	glossLanguage: string;
 	scope: string;
 	groupId?: number;
 	groupName?: string;

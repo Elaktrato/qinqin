@@ -108,7 +108,7 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 	defer tx.Rollback()
 	dictID, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "dictionaries", PackID: m.ID, Stamp: pack.Now(),
 		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language},
-			pack.Column{Name: "local", Value: 1}, pack.Column{Name: "content_hash", Value: hash})})
+			pack.Column{Name: "gloss_language", Value: m.Gloss()}, pack.Column{Name: "local", Value: 1}, pack.Column{Name: "content_hash", Value: hash})})
 	if err != nil {
 		return Result{}, fmt.Errorf("register dictionary %s: %w", m.ID, err)
 	}
