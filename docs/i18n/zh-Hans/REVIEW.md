@@ -48,3 +48,7 @@ knowing that nobody who reads Chinese is available to review it; a native reader
   drafted now say the recording leaves the device when you check whether it was understood; the dictation's free
   replays are 不计提示的重听 (免费 read as "free of charge"). A sweep of every English value changed since the draft's
   base found no other.
+- **PR review round 8.** The offline cache's device-language pick reads a Chinese phone by script (`deviceLanguage`
+  in `lib/pwa/sw/shellLanguages.ts`, as the page's negotiation), so a zh-CN device keeps zh-Hans offline. Wording: 能否被听懂
+  (the take is understood, not the learner understanding); the MFA reset line is a future 将关闭; "mark a level as
+  known" marks the level's words; group admins see activity 只能以数字形式; a dictionary correction's status is 已批准.

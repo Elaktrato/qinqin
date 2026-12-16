@@ -51,7 +51,7 @@
 	"entry.corrections.report": "举报",
 	"entry.corrections.reportName": "此纠错",
 	"entry.corrections.server": "本服务器已纠错",
-	"entry.corrections.status.approved": "已通过",
+	"entry.corrections.status.approved": "已批准",
 	"entry.corrections.status.pending": "等待审核",
 	"entry.corrections.status.rejected": "已拒绝",
 	"entry.corrections.status.reverted": "已撤销",

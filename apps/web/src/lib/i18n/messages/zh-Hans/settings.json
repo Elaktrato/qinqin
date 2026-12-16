@@ -503,7 +503,7 @@
 	"settings.known.loadingLevels": "正在加载级别",
 	"settings.known.loadingMarks": "正在加载你已标记的内容",
 	"settings.known.mark": "标记为熟词",
-	"settings.known.markTitle": "将某一级别标记为熟词",
+	"settings.known.markTitle": "将某个级别的词语标记为熟词",
 	"settings.known.marksFailed": "无法加载你已标记的内容，因此暂时无法标记。现在提交的标记可能会覆盖你自己的标记。",
 	"settings.known.noEntries": "此分级词表尚未安装任何词条，因此没有可标记的内容，也没有可做的测试。",
 	"settings.known.noSchemes": "此语言尚未安装分级词表，暂时没有可选内容。",

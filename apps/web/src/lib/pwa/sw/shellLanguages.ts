@@ -79,10 +79,17 @@ export async function readShellLanguages(caches: CacheStorageLike, now: number):
 	}
 }
 
+/** The catalogue key of a zh tag (lib/i18n/negotiate.ts): its script, else zh-Hant for TW, HK and MO, else zh-Hans. */
+function zhScript(parts: readonly string[]): string {
+	if (parts.includes('hant')) return 'zh-Hant';
+	if (parts.includes('hans')) return 'zh-Hans';
+	return parts.some((p) => p === 'tw' || p === 'hk' || p === 'mo') ? 'zh-Hant' : 'zh-Hans';
+}
+
 /**
  * deviceLanguage: the catalogue language a signed-out start on this device would pick from its languages (the
- * page's negotiate in lib/i18n, reduced to the primary subtag), or null. The install keeps it too, so a language the
- * new build adds is there offline for a device set to it.
+ * page's negotiate in lib/i18n, reduced to the primary subtag, and for Chinese to the script), or null. The install
+ * keeps it too, so a language the new build adds is there offline for a device set to it.
  */
 export function deviceLanguage(
 	languages: readonly string[],
@@ -90,8 +97,9 @@ export function deviceLanguage(
 ): string | null {
 	for (const tag of languages) {
 		if (typeof tag !== 'string') continue;
-		const primary = tag.split('-')[0].toLowerCase();
-		if (primary in catalogues) return primary;
+		const parts = tag.toLowerCase().split(/[-_]/);
+		const candidate = parts[0] === 'zh' ? zhScript(parts) : parts[0];
+		if (candidate in catalogues) return candidate;
 	}
 	return null;
 }
