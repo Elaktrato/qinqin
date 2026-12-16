@@ -68,6 +68,8 @@
 	});
 
 	function pick(id: string): void {
+		// A key typed for one provider is never sent to another.
+		if (id !== provider) key = '';
 		provider = id;
 		const p = providers.find((x) => x.id === id);
 		model = stored?.provider === id ? stored.model : (p?.defaultModel ?? '');

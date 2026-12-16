@@ -180,4 +180,18 @@ describe('Server admin → AI for everyone', () => {
 		expect(screen.queryByTestId('ai-budget-form-add')).toBeNull();
 		expect((screen.getByLabelText('Which') as HTMLSelectElement).value).toBe('');
 	});
+
+	it('switching the provider clears a typed key', async () => {
+		m.getAiProviders.mockResolvedValue({
+			providers: [ANTHROPIC, { ...ANTHROPIC, id: 'openai', name: 'OpenAI', defaultModel: 'gpt-x' }],
+			canManageCustom: true,
+			privateAllowed: false
+		});
+		show();
+		await fireEvent.change(await screen.findByLabelText('Provider'), { target: { value: 'anthropic' } });
+		await fireEvent.input(screen.getByLabelText('API key'), { target: { value: 'sk-ant-0123456789abcdefghij' } });
+		await fireEvent.change(screen.getByLabelText('Provider'), { target: { value: 'openai' } });
+		expect((screen.getByLabelText('API key') as HTMLInputElement).value).toBe('');
+		expect((screen.getByLabelText('Model') as HTMLInputElement).value).toBe('gpt-x');
+	});
 });
