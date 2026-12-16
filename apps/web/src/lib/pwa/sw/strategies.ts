@@ -188,11 +188,26 @@ async function navigateRequest(req: Request, d: Deps): Promise<Response> {
 	return networkFirst(req, d, d.timeouts.navigate, shell, async () => undefined);
 }
 
+/**
+ * A shell file from this version's shell cache, else from the network. A content-hashed file the install left out (an
+ * interface catalogue of a language this device did not use, shellLanguages.ts) is kept once fetched, so it works
+ * offline from then on.
+ */
 async function shellRequest(req: Request, d: Deps): Promise<Response> {
 	const cache = await d.caches.open(d.shellCache);
-	const hit = await cache.match(new URL(new URL(req.url).pathname, d.origin).href);
-	return hit ?? d.fetch(req);
+	const pathname = new URL(req.url).pathname;
+	const key = new URL(pathname, d.origin).href;
+	const hit = await cache.match(key);
+	if (hit) return hit;
+	const res = await d.fetch(req);
+	if (res.status === 200 && IMMUTABLE_FILE.test(pathname)) {
+		await cache.put(key, res.clone()).catch(() => undefined);
+	}
+	return res;
 }
+
+/** SvelteKit's content-hashed build output: the same URL always holds the same bytes. */
+const IMMUTABLE_FILE = /^\/_app\/immutable\//;
 
 /** cacheFirst: a public, immutable file kept on demand in a shared cache of at most `cap` entries, oldest out first. */
 async function cacheFirst(req: Request, d: Deps, name: string, cap: number, keepLang = false): Promise<Response> {

@@ -3,6 +3,8 @@
 // user's say-so. The worker never takes over by itself (see sw/lifecycle.ts).
 
 import { apiOrigin } from '#lib/api/origin.ts';
+import { loadedCatalogueLanguages } from '#lib/i18n/index.ts';
+import { recordShellLanguages } from './sw/shellLanguages';
 
 interface WorkerLike extends EventTarget {
 	state: string;
@@ -23,6 +25,11 @@ export interface RegistrationEnv {
 	serviceWorker: ContainerLike | undefined;
 	reload(): void;
 	setInterval(handler: () => void, ms: number): number;
+	/**
+	 * Notes this page's catalogue languages for the worker's next install (sw/shellLanguages.ts), before it registers.
+	 * Never rejects.
+	 */
+	recordLanguages?(): Promise<void>;
 }
 
 const HOUR_MS = 3_600_000;
@@ -61,6 +68,8 @@ export function createWorkerRegistration(env: RegistrationEnv): WorkerRegistrati
 			// update. Without a controller it is the first install (nothing to offer).
 			const hadController = container.controller !== null;
 			wasControlled = hadController;
+			// Before registering: a first install reads it too.
+			await env.recordLanguages?.();
 			registration = await container.register(workerScript(apiOrigin()), { scope: '/', updateViaCache: 'none' });
 			const reg = registration;
 			if (hadController && reg.waiting) available = true;
@@ -123,6 +132,10 @@ export function browserRegistrationEnv(): RegistrationEnv {
 				: undefined;
 		},
 		reload: () => location.reload(),
-		setInterval: (handler, ms) => window.setInterval(handler, ms)
+		setInterval: (handler, ms) => window.setInterval(handler, ms),
+		recordLanguages: () =>
+			typeof caches === 'undefined'
+				? Promise.resolve()
+				: recordShellLanguages(caches, loadedCatalogueLanguages(), Date.now())
 	};
 }

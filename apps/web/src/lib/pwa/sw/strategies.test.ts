@@ -17,7 +17,7 @@ import pullPageFixture from '../../../../../../docs/contracts/sync/pull-page.jso
 
 const ORIGIN = 'https://qinqin.example';
 const SHELL = 'qinqin-shell-v1';
-const shellUrls = new Set(['/_app/immutable/a.js']);
+const shellUrls = new Set(['/_app/immutable/a.js', '/_app/immutable/chunks/ja.js', '/_app/immutable/chunks/old.js']);
 
 function request(path: string, init: { auth?: string; mode?: string } = {}): Request {
 	const headers: Record<string, string> = {};
@@ -363,9 +363,17 @@ describe('shell', () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
-	it('goes to the network on a miss', async () => {
+	it('goes to the network on a miss, and keeps only a content-hashed file', async () => {
 		fetchMock.mockResolvedValue(new Response('net'));
 		expect(await (await run(request('/icons/icon-192.png'))).text()).toBe('net');
+		expect((await caches.open(SHELL)).entries.size).toBe(0);
+		fetchMock.mockResolvedValue(new Response('catalogue'));
+		expect(await (await run(request('/_app/immutable/chunks/ja.js'))).text()).toBe('catalogue');
+		expect(await (await run(request('/_app/immutable/chunks/ja.js'))).text()).toBe('catalogue');
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		fetchMock.mockResolvedValue(new Response('gone', { status: 404 }));
+		await run(request('/_app/immutable/chunks/old.js'));
+		expect([...(await caches.open(SHELL)).entries.keys()]).toEqual([ORIGIN + '/_app/immutable/chunks/ja.js']);
 	});
 });
 

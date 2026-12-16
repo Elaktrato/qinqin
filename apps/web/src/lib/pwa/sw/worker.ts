@@ -8,6 +8,7 @@ import { onActivate, onInstall, onMessage, shellCacheName } from './lifecycle';
 import { partitionName } from './partition';
 import { onNotificationClick, onPush, type ClickEv, type ClientLike, type PushEv } from './push';
 import { readPushTexts } from './pushTexts';
+import { precacheList, readShellLanguages } from './shellLanguages';
 import { handleFetch, type CacheStorageLike, type Deps } from './strategies';
 
 export interface SwEv {
@@ -51,6 +52,11 @@ export interface WorkerConfig {
 	build: readonly string[];
 	/** Static files, already filtered (no hanzi/, no licence texts; see shellLists). */
 	files: readonly string[];
+	/**
+	 * The catalogue chunk of each interface language (scripts/sw-catalogues.mjs), all of them in `build`: the install
+	 * fetches only those of the languages this device used (shellLanguages.ts). Empty: every one.
+	 */
+	catalogues?: Readonly<Record<string, string>>;
 }
 
 /** One `$app/manifest` entry: a path below the app's root. */
@@ -113,7 +119,13 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 
 	scope.addEventListener('install', (event) => {
 		event.waitUntil(
-			onInstall({ caches: scope.caches, fetch: (r) => scope.fetch(r), origin }, config.version, shellUrls)
+			readShellLanguages(scope.caches, Date.now()).then((used) =>
+				onInstall(
+					{ caches: scope.caches, fetch: (r) => scope.fetch(r), origin },
+					config.version,
+					precacheList(shellUrls, config.catalogues ?? {}, used)
+				)
+			)
 		);
 	});
 	scope.addEventListener('activate', (event) => {

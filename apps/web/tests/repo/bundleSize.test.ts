@@ -1,5 +1,6 @@
 // Stroke-order data is a package served by the server (/hanzi/...), not part of
 // the web bundle (v0.4.0 prep, item 5). These checks keep it out.
+import { catalogueFiles } from '../../scripts/sw-catalogues.mjs';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -95,6 +96,26 @@ describe('interface languages', () => {
 		for (const f of scripts(join(build, '_app', 'immutable'))) {
 			const text = readFileSync(f, 'utf8');
 			expect(count(text, name), f).toBe(count(text, `import(\`./${name}\`)`));
+		}
+	});
+});
+
+describe('the service worker knows each catalogue chunk', () => {
+	// The worker precaches only the catalogues of the languages a device uses (lib/pwa/sw/shellLanguages.ts), so its
+	// build carries the chunk of each language (scripts/sw-catalogues.mjs); an empty map would precache them all.
+	const build = join(web, 'build');
+	it.skipIf(!existsSync(build))('names the chunk of every language', () => {
+		const worker = readFileSync(join(build, 'service-worker.js'), 'utf8');
+		const manifest = JSON.parse(
+			readFileSync(join(web, '.svelte-kit', 'output', 'client', '.vite', 'manifest.json'), 'utf8')
+		) as Record<string, { file?: string }>;
+		const files = catalogueFiles(manifest);
+		const langs = readdirSync(join(web, 'src', 'lib', 'i18n', 'messages')).filter((d) => d !== 'notes');
+		expect(Object.keys(files).sort()).toEqual(langs.sort());
+		for (const [lang, file] of Object.entries(files)) {
+			expect(existsSync(join(build, file)), lang).toBe(true);
+			// The map entry itself (`de:"/_app/…"`), not only the path, which the precache list names anyway.
+			expect(worker.includes(`${lang}:\`${file}\``) || worker.includes(`${lang}:"${file}"`), lang).toBe(true);
 		}
 	});
 });

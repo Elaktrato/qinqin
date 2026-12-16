@@ -55,6 +55,18 @@ describe('registration', () => {
 		expect(c.register).toHaveBeenCalledWith('/service-worker.js', { scope: '/', updateViaCache: 'none' });
 	});
 
+	it('records the catalogue languages before it registers, so a first install reads them', async () => {
+		const c = new FakeContainer();
+		const order: string[] = [];
+		c.register.mockImplementation(async () => {
+			order.push('register');
+			return c.registration;
+		});
+		const recordLanguages = vi.fn(async () => void order.push('record'));
+		await createWorkerRegistration({ ...env(c), recordLanguages }).register();
+		expect(order).toEqual(['record', 'register']);
+	});
+
 	it('a first install (no controller) shows no banner', async () => {
 		const c = new FakeContainer();
 		const r = createWorkerRegistration(env(c));

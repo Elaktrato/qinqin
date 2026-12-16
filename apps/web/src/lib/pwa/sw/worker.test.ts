@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { FakeCacheStorage } from '../../testing/fakeCaches';
 import { writePushTexts } from './pushTexts';
+import { recordShellLanguages } from './shellLanguages';
 import { apiOriginOf, shellLists, startWorker, type FetchEv, type SwEv, type SwScope } from './worker';
 
 const ORIGIN = 'https://qinqin.example';
@@ -53,6 +54,39 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 		await Promise.all(waited);
 		expect((await caches.open('qinqin-shell-v9')).entries.size).toBe(4);
 		expect(scope.skipWaiting).not.toHaveBeenCalled();
+	});
+
+	it('install fetches only the catalogues of the languages this device used', async () => {
+		const fetched: string[] = [];
+		const { scope, caches, emit } = fakeScope(async (req) => {
+			fetched.push(new URL(req.url).pathname);
+			return new Response(new URL(req.url).pathname);
+		});
+		await recordShellLanguages(caches, ['de'], Date.now());
+		const de = '/_app/immutable/chunks/de.js';
+		const ja = '/_app/immutable/chunks/ja.js';
+		startWorker(scope, { ...config, build: [...config.build, de, ja], catalogues: { de, ja } });
+		const { waited, ev } = waitable();
+		emit('install', ev);
+		await Promise.all(waited);
+		expect(fetched).toContain(de);
+		expect(fetched).not.toContain(ja);
+		// The left-out catalogue is still a shell file: fetched once on demand, then kept.
+		const shell = await caches.open('qinqin-shell-v9');
+		const { ev: fev, responded } = fetchEvent(new Request(`${ORIGIN}${ja}`));
+		emit('fetch', fev);
+		expect(await (await responded())!.text()).toBe(ja);
+		expect(shell.entries.has(`${ORIGIN}${ja}`)).toBe(true);
+	});
+
+	it('install precaches every catalogue when no language is recorded', async () => {
+		const { scope, caches, emit } = fakeScope(async (req) => new Response(new URL(req.url).pathname));
+		const de = '/_app/immutable/chunks/de.js';
+		startWorker(scope, { ...config, build: [...config.build, de], catalogues: { de } });
+		const { waited, ev } = waitable();
+		emit('install', ev);
+		await Promise.all(waited);
+		expect((await caches.open('qinqin-shell-v9')).entries.has(`${ORIGIN}${de}`)).toBe(true);
 	});
 
 	it('activate removes old shells and claims', async () => {

@@ -1,0 +1,93 @@
+// Which interface catalogues the worker precaches (v0.14, #592). Each language's catalogue is a chunk of about 0.6 MB,
+// and a device uses one or two of them, so the worker's install fetches only the catalogues of the languages this
+// device used lately. The page records them (`recordShellLanguages`, at each start before it registers the worker:
+// the catalogue it loaded, plus English when it loaded English as the fallback) in the Cache API under one fixed key,
+// as pushTexts.ts does; the worker reads them at install. With no record (a cleared cache, an older page) it
+// precaches every catalogue, as before. A catalogue it left out is still a shell file: fetched on demand and kept in
+// the shell cache (strategies.ts `shellRequest`), so a switch to another language works offline after one online start.
+//
+// The entry holds language codes only, no user data.
+
+import type { CacheStorageLike } from './strategies';
+
+export const SHELL_LANGUAGES_CACHE = 'qinqin-shell-languages-v1';
+/** An unused address: the entry is never fetched, only matched. */
+export const SHELL_LANGUAGES_URL = 'https://shell-languages.invalid/v1';
+
+/** A language not used for this long is no longer precached by the next version. */
+export const SHELL_LANGUAGE_TTL_MS = 30 * 24 * 3_600_000;
+
+/** Language code → when a page last started in it (ms). */
+type Seen = Record<string, number>;
+
+const LANG = /^[a-z]{2,3}(-[A-Za-z0-9]+)?$/;
+
+async function readSeen(caches: CacheStorageLike): Promise<Seen> {
+	const hit = await (await caches.open(SHELL_LANGUAGES_CACHE)).match(SHELL_LANGUAGES_URL);
+	if (hit === undefined) return {};
+	const raw = (await hit.json()) as unknown;
+	const out: Seen = {};
+	if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return out;
+	for (const [lang, at] of Object.entries(raw)) {
+		if (LANG.test(lang) && typeof at === 'number' && Number.isFinite(at)) out[lang] = at;
+	}
+	return out;
+}
+
+/**
+ * recordShellLanguages: the page notes the catalogue languages it loaded, at `now`. Languages not seen within the TTL
+ * are dropped. Never throws (the worker then precaches every catalogue).
+ */
+export async function recordShellLanguages(
+	caches: CacheStorageLike,
+	languages: readonly string[],
+	now: number
+): Promise<void> {
+	try {
+		const seen = await readSeen(caches).catch((): Seen => ({}));
+		for (const lang of languages) if (LANG.test(lang)) seen[lang] = now;
+		const kept: Seen = {};
+		for (const [lang, at] of Object.entries(seen)) if (now - at <= SHELL_LANGUAGE_TTL_MS) kept[lang] = at;
+		const cache = await caches.open(SHELL_LANGUAGES_CACHE);
+		await cache.put(
+			SHELL_LANGUAGES_URL,
+			new Response(JSON.stringify(kept), { headers: { 'content-type': 'application/json' } })
+		);
+	} catch {
+		// Not recorded: the next worker precaches every catalogue.
+	}
+}
+
+/**
+ * readShellLanguages: the languages a page started in within the TTL, or null when there is no usable record (none,
+ * unreadable, or all expired). Never throws.
+ */
+export async function readShellLanguages(caches: CacheStorageLike, now: number): Promise<ReadonlySet<string> | null> {
+	try {
+		const seen = await readSeen(caches);
+		const used = Object.entries(seen)
+			.filter(([, at]) => now - at <= SHELL_LANGUAGE_TTL_MS)
+			.map(([lang]) => lang);
+		return used.length === 0 ? null : new Set(used);
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * precacheList: the shell URLs to fetch at install. The catalogue chunks (`catalogues`, language → URL) of languages
+ * not in `used` are left out; `used` null keeps every one.
+ */
+export function precacheList(
+	shellUrls: readonly string[],
+	catalogues: Readonly<Record<string, string>>,
+	used: ReadonlySet<string> | null
+): string[] {
+	if (used === null) return [...shellUrls];
+	const skip = new Set(
+		Object.entries(catalogues)
+			.filter(([lang]) => !used.has(lang))
+			.map(([, url]) => url)
+	);
+	return shellUrls.filter((url) => !skip.has(url));
+}

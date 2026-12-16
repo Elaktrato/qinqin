@@ -1,7 +1,7 @@
 // The emulator job's driver (#35): runs against a booted emulator with the debug APK built, drives the real app
 // through adb and the WebView's DevTools socket, and prints a JSON summary (also e2e-out/summary.json).
 //
-//   E2E_BIN=<qinqin binary> E2E_APK=<app-debug.apk> node apps/android/e2e/drive.mjs
+//   E2E_BIN=<qinqin binary> E2E_APK=<app-minified.apk or app-debug.apk> node apps/android/e2e/drive.mjs
 //
 // It starts its own server on 127.0.0.1:E2E_PORT (default 8085, reached by the emulator through `adb reverse`, so
 // the app's address is http://localhost:8085: a private http address, and a secure context for the service worker),
