@@ -1,5 +1,4 @@
 {
-	"apps/web/src/lib/features/flashcards/browse/CardBrowser.svelte": 851,
 	"server/internal/announcements/announcements.go": 838,
 	"server/internal/backup/archive.go": 847,
 	"server/internal/backup/export.go": 819,
