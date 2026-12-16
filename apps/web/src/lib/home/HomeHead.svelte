@@ -409,6 +409,9 @@
 		grid-template-columns: repeat(7, minmax(0, 1fr));
 		gap: var(--space-2);
 		justify-items: center;
+		/* The full row up to 26rem, centred. Without the width the auto margins size the grid to its content, and the
+		   days' min(…, 100 %) widths give it none in some engines: the strip shrank to a column of dots. */
+		width: 100%;
 		max-width: 26rem;
 		margin: 0 auto;
 	}

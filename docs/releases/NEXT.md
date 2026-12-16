@@ -137,6 +137,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   language for offline use (about 0.6 MB each). It now saves only the languages this device used in the last 30 days;
   another language downloads the first time you switch to it online and then works offline too.
 
+- **Home's streak strip is full width again.** The 28 days under the streak had shrunk to a narrow column of dots
+  with a squashed lotus in some browsers; they spread over the row again.
+- **The Study all switches no longer flicker in a level session.** Each switch read the level again, and while it
+  loaded every card type showed for a moment; the level is now read only when it changes.
+
 ## Security
 
 - **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87
