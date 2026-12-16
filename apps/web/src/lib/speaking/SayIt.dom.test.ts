@@ -55,7 +55,11 @@ describe('SayIt (#136 part 2)', () => {
 			expect.objectContaining({ clips: [clip], speakText: '故乡' }),
 			'zh'
 		);
-		expect(screen.getByText('Your recording stays on this device and is gone when you close this.')).not.toBeNull();
+		expect(
+			screen.getByText(
+				'Your recording stays on this device unless you check whether it was understood, and is gone when you close this.'
+			)
+		).not.toBeNull();
 	});
 
 	it('a sentence never asks for a clip or accents: the voice is the model', async () => {

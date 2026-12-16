@@ -776,6 +776,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "GET /api/hearing",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/image-packs",
 		"access": "public"
 	},
@@ -1670,6 +1674,10 @@
 	{
 		"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
 		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/hearing",
+		"access": "user"
 	},
 	{
 		"pattern": "POST /api/images/reports",

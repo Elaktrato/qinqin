@@ -99,7 +99,9 @@ test('a speaking card plays the model, records, plays back and records a speakin
 	expect(await page.evaluate(() => (window as unknown as { __micAsked: string[] }).__micAsked)).toEqual([]);
 	expect(await page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken)).toEqual([]);
 	await expect(
-		card.getByText('Your recording stays on this device and is gone when you leave the card.')
+		card.getByText(
+			'Your recording stays on this device unless you check whether it was understood, and is gone when you leave the card.'
+		)
 	).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the speaking card, before a take');
 
@@ -194,7 +196,9 @@ test('with Keep my recordings on, the graded take is kept in this browser and of
 
 	const card = page.getByRole('article', { name: /^Say it card/ });
 	await expect(
-		card.getByText('Your recordings are kept on this device only. Delete them in Settings.')
+		card.getByText(
+			'Your recordings are kept on this device only, unless you check whether one was understood. Delete them in Settings.'
+		)
 	).toBeVisible();
 	await card.getByRole('button', { name: 'Record', exact: true }).click();
 	await speakAWhile(page);
@@ -283,7 +287,11 @@ test('Say it on the entry page and on a vocab answer: practice that keeps nothin
 	const head = page.locator('header.head');
 	await head.getByRole('button', { name: 'Say it', exact: true }).click();
 	const panel = head.getByRole('group', { name: 'Say it and compare' });
-	await expect(panel.getByText('Your recording stays on this device and is gone when you close this.')).toBeVisible();
+	await expect(
+		panel.getByText(
+			'Your recording stays on this device unless you check whether it was understood, and is gone when you close this.'
+		)
+	).toBeVisible();
 	expect(await micAsked(page)).toEqual([]);
 	await panel.getByRole('button', { name: 'Play the model' }).click();
 	await expect.poll(() => spokenTexts(page)).toEqual(['みず']);

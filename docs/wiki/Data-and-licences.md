@@ -171,10 +171,10 @@ The oracle bone, bronze, seal and clerical script drawings under a character's o
 **Taking a new snapshot** (maintainers): run the `glyph-forms` workflow by hand (Actions → glyph-forms → Run workflow), or locally from `server/` with the remote packs fetched (`make data`, for Unihan's variants) and Commons reachable:
 
 ```sh
-go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 20 minutes, at most one request per 0.2 s; four downloads wait for answers at once)
+go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 75 minutes: at most one request per 0.2 s, and Commons answers about one drawing a second)
 ```
 
-The workflow uploads the pack folder as the artifact `glyph-forms` and shows `REPORT.md` and `ATTRIBUTION.md` in its summary. Read both, look at a sample of drawings, put the folder at `plugins/data/glyph-forms`, and publish it as in [Refreshing a remote pack](#refreshing-a-remote-pack).
+The workflow uploads the pack folder as the artifact `glyph-forms` and its release zip as `glyph-forms-release`, and shows `REPORT.md`, `ATTRIBUTION.md` and the `remote-packs.tsv` line that pins the zip (to a `data-<run date>` release) in its summary. Read both, look at a sample of drawings, replace the `glyph-forms` line of `plugins/data/remote-packs.tsv` with the new one, and upload that run's `glyph-forms.zip` to the release, as in [Refreshing a remote pack](#refreshing-a-remote-pack). Commons changes, so only the zip of the same run matches its pin.
 
 ## Pitch accents from Wiktionary
 

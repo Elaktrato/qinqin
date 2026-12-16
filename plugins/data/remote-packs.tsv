@@ -3,6 +3,7 @@
 # Download and check them with `make data` (or `go run ./tools/datapacks fetch`); docs/wiki/Data-and-licences.md.
 # id	version	bytes	sha256	url
 cedict	2026-11-11	3991846	d966dd56e159365476b3ce14d55c5dc8b3edf50e9d9e7eb6d99040e24872c8a2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/cedict.zip
+glyph-forms	2026-12-16	7286213	39d092a06c3a73b10b93915f7304f9aee2d0d5c1c2bdfc4bb8f246f2538c043c	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-16/glyph-forms.zip
 ja-glosses-openjlpt	openjlpt@0d1d341+fixes@7e43b6c	179247	69ce3007584a32e1d766e36d9a9f4082195525aced6c7460e6cc05f8ec73d7d5	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/ja-glosses-openjlpt.zip
 ja-sentences-openjlpt	openjlpt@0d1d341	896532	76fa10fcb21025925549282a9cc7e417d042ee281b6757d6ddd7414e9e9090f6	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/ja-sentences-openjlpt.zip
 ja-sentences-tatoeba	2026-11-21	5822824	0f5151f6b6364067aba6f845b032f996423915acbadbbd858c8efd17e922ebf5	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/ja-sentences-tatoeba.zip

@@ -28,10 +28,11 @@ caller of an administrator route). Go: `server/internal/api/contract_dictionary_
 | `backup` | `POST /api/account/restore` | the body itself | 128 MiB | zip | file | 30 min |
 | `theme` | `POST /api/themes/own/import` | `file` | 256 KiB | text | memory | 2 min |
 | `recognize` | `POST /api/recognize` | `file` (+ `workspace`, `engine`, `layout`) | 10 MiB | JPEG, PNG, WebP | memory, dropped after the read (#467) | 2 min |
+| `hearing` | `POST /api/hearing` | `file` (+ `workspace`, `text`, `reading`) | 481,024 bytes (15 s) | WAV | memory, dropped after the transcription (#430) | 2 min |
 
 - **The cap is enforced while reading.** The body may be at most the cap plus 1 MiB of multipart framing; the file
   part is counted as it is copied and refused at cap + 1 byte. Nothing is read to the end first.
-- **The type is the content's.** The first 512 bytes decide (`sniff`): zip, gzip, PNG, JPEG, GIF, WebP, a list of
+- **The type is the content's.** The first 512 bytes decide (`sniff`): zip, gzip, PNG, JPEG, GIF, WebP, WAV (#430), a list of
   other binary signatures (PDF, executables, other archives, audio, video, databases, fonts), **text** for anything
   else without a NUL byte (a UTF-16 byte order mark allows NULs). A type the rule does not accept is refused before
   more of the body is read. The file name and the client's `Content-Type` never decide; the text import uses the

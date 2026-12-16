@@ -36,6 +36,7 @@
 	let baseUrl = $state('');
 	let defaultModel = $state('');
 	let vision = $state(false);
+	let hearingModel = $state('');
 	let keyRequired = $state(true);
 	let structured = $state<Structured>('json_object');
 	let busy = $state(false);
@@ -46,6 +47,7 @@
 	let editing = $state<string | null>(null);
 	let editModel = $state('');
 	let editVision = $state(false);
+	let editHearing = $state('');
 	let editStructured = $state<Structured>('json_object');
 
 	const canAdd = $derived(!busy && name.trim() !== '' && baseUrl.trim() !== '' && defaultModel.trim() !== '');
@@ -74,10 +76,11 @@
 				baseUrl: baseUrl.trim(),
 				defaultModel: defaultModel.trim(),
 				vision,
+				...(hearingModel.trim() !== '' ? { hearingModel: hearingModel.trim() } : {}),
 				keyRequired,
 				structured
 			});
-			name = baseUrl = defaultModel = '';
+			name = baseUrl = defaultModel = hearingModel = '';
 			vision = false;
 			keyRequired = true;
 			message = t('settings.ai.custom.added');
@@ -109,6 +112,7 @@
 		editing = p.id;
 		editModel = p.defaultModel;
 		editVision = p.vision;
+		editHearing = p.hearing?.defaultModel ?? '';
 		editStructured = p.structured;
 	}
 
@@ -121,6 +125,7 @@
 			await updateCustomProvider(editing, {
 				defaultModel: editModel.trim(),
 				vision: editVision,
+				hearingModel: editHearing.trim(),
 				structured: editStructured
 			});
 			editing = null;
@@ -199,6 +204,13 @@
 									spellcheck="false"
 								/>
 								<SwitchRow label={t('settings.ai.readsPhotos')} bind:checked={editVision} />
+								<Field
+									label={t('settings.ai.custom.hearingModelFor', { name: p.name })}
+									hint={t('settings.ai.custom.hearingModelHint')}
+									bind:value={editHearing}
+									autocomplete="off"
+									spellcheck="false"
+								/>
 								<Select
 									label={t('settings.ai.custom.structuredFor', { name: p.name })}
 									bind:value={editStructured}
@@ -249,6 +261,13 @@
 				spellcheck="false"
 			/>
 			<SwitchRow label={t('settings.ai.readsPhotos')} bind:checked={vision} />
+			<Field
+				label={t('settings.ai.custom.hearingModel')}
+				hint={t('settings.ai.custom.hearingModelHint')}
+				bind:value={hearingModel}
+				autocomplete="off"
+				spellcheck="false"
+			/>
 			<SwitchRow label={t('settings.ai.custom.needsKey')} bind:checked={keyRequired} />
 			<Select
 				label={t('settings.ai.custom.structured')}

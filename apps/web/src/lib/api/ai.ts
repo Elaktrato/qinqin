@@ -40,6 +40,8 @@ export interface ProviderInfo {
 	baseUrl?: string;
 	/** The provider can speak (#301): its speech models and voices. */
 	speech?: SpeechInfo;
+	/** The provider can transcribe a recording (#430): its transcription models. */
+	hearing?: { defaultModel: string; models: { id: string; label: string }[] };
 }
 
 /** A provider's AI voices (docs/contracts/audio/README.md). */
@@ -152,6 +154,8 @@ export interface CustomInput {
 	baseUrl: string;
 	defaultModel: string;
 	vision: boolean;
+	/** The transcription model (#430; "" none): an OpenAI-compatible /audio/transcriptions such as Whisper. */
+	hearingModel?: string;
 	keyRequired: boolean;
 	structured: Structured;
 	maxOutputTokens?: number;
@@ -160,6 +164,8 @@ export interface CustomInput {
 export interface CustomPatch {
 	defaultModel?: string;
 	vision?: boolean;
+	/** "" removes it. */
+	hearingModel?: string;
 	structured?: Structured;
 	maxOutputTokens?: number;
 }

@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #312 — historical character forms (contract 189)
+## #312 — historical character forms (contract 190)
 
 - **New folder `glyph-forms/`** (`README.md`, `forms.json`, `answer.json`): the pack type `glyph-forms` (format
   `glyph-forms-svg`, registry `glyph_form_packs`, no language, uploadable, no data package;
@@ -14,6 +14,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New routes:** `GET /api/entries/{id}/glyph-forms` (signed in, no tokens): `{"forms": [...]}`, oldest script
   first, `[]` when there are none; `GET /api/glyph-form-packs` (public): the installed packs' credits. A client shows
   each drawing's author, licence and file page with it.
+
+## #430 — was a recording understood (contract 189)
+
+- **New folder `hearing/`** (`README.md`, `hearing.json`): `GET`/`POST /api/hearing`, the provider that transcribes a
+  take, the 16 kHz WAV it takes and its limits, the hearing lane (120 an hour, kind `hear`) and the comparison with
+  the target, unit by unit, with sound-level hints. The target's reading may be up to 800 code points and is used only
+  when it fits the text.
+- **Changed: `uploads/intake.json`.** A new rule `hearing` (WAV only); WAV is now a sniffed type of its own (`wav`,
+  was `binary`).
+- **Changed: AI providers.** A provider spec may carry `hearing` (its transcription models); a custom endpoint takes
+  `hearingModel` on create and PATCH. New error codes `no_hearing`, `no_hearing_server`, `recording_too_long`, `recording_too_short`,
+  `unsupported_audio`. The journal's hourly count leaves out `hear` calls as it leaves out `speak` calls.
 
 ## The journal explains in the interface language by default (contract 188)
 

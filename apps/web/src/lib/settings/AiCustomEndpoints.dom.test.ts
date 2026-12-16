@@ -100,6 +100,21 @@ describe('Server admin → AI', () => {
 		await waitFor(() => expect(m.getAiProviders).toHaveBeenCalledTimes(2));
 	});
 
+	it('a transcription model is sent when one is given (#430)', async () => {
+		show();
+		await fillNew();
+		await fireEvent.input(screen.getByLabelText('Transcription model (optional)'), {
+			target: { value: ' Systran/faster-whisper-small ' }
+		});
+		m.createCustomProvider.mockResolvedValue(CUSTOM);
+		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
+		await waitFor(() =>
+			expect(m.createCustomProvider).toHaveBeenCalledWith(
+				expect.objectContaining({ hearingModel: 'Systran/faster-whisper-small' })
+			)
+		);
+	});
+
 	it('a failed reload after a successful creation is not reported as a failure', async () => {
 		show();
 		await fillNew();

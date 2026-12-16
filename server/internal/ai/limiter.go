@@ -23,6 +23,12 @@ const SpeechHourlyLimit = 200
 // KindSpeak is the ai_calls kind of a speech call.
 const KindSpeak = "speak"
 
+// HearingHourlyLimit is the number of transcriptions of a recording
+// (#430, kind "hear") a user may make per rolling hour
+// (docs/contracts/hearing/hearing.json limits.hearPerHour): practice says
+// a word again and again, so hearing has its own lane.
+const HearingHourlyLimit = 120
+
 // RateLimitedError is returned when the user used up the hourly calls of a
 // lane; Limit is that lane's hourly number (0 reads as HourlyLimit).
 type RateLimitedError struct {
@@ -51,6 +57,7 @@ type lane int
 const (
 	laneText lane = iota
 	laneSpeech
+	laneHearing
 )
 
 type laneKey struct {
@@ -61,7 +68,8 @@ type laneKey struct {
 // Limiter allows PerHour calls per user in a rolling hour (counted from the
 // ai_calls table, so the count survives restarts) and one call in flight;
 // speech calls (kind "speak") are counted apart, SpeechPerHour of them
-// (0: SpeechHourlyLimit), with their own call in flight.
+// (0: SpeechHourlyLimit), with their own call in flight, and so are
+// transcriptions (kind "hear", HearingHourlyLimit).
 type Limiter struct {
 	DB            *sql.DB
 	PerHour       int
@@ -93,6 +101,12 @@ func (l *Limiter) AcquireSpeech(ctx context.Context, userID int64) (release func
 	return l.acquire(ctx, userID, laneSpeech)
 }
 
+// AcquireHearing is Acquire for a transcription (#430): the hearing
+// lane's hourly count and its own slot.
+func (l *Limiter) AcquireHearing(ctx context.Context, userID int64) (release func(), err error) {
+	return l.acquire(ctx, userID, laneHearing)
+}
+
 func (l *Limiter) acquire(ctx context.Context, userID int64, ln lane) (release func(), err error) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -100,12 +114,15 @@ func (l *Limiter) acquire(ctx context.Context, userID int64, ln lane) (release f
 	if l.inflight[key] {
 		return nil, ErrInFlight
 	}
-	limit, filter := l.PerHour, `kind <> 'speak'`
-	if ln == laneSpeech {
+	limit, filter := l.PerHour, `kind NOT IN ('speak', 'hear')`
+	switch ln {
+	case laneSpeech:
 		limit, filter = l.SpeechPerHour, `kind = 'speak'`
 		if limit <= 0 {
 			limit = SpeechHourlyLimit
 		}
+	case laneHearing:
+		limit, filter = HearingHourlyLimit, `kind = 'hear'`
 	}
 	now := l.now()
 	cutoff := stamp(now.Add(-time.Hour))
@@ -156,7 +173,7 @@ func (l *Limiter) CallsLastHour(ctx context.Context, userID int64) (int, Usage, 
 	var n int
 	var u Usage
 	err := l.DB.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(input_tokens), 0), COALESCE(SUM(output_tokens), 0)
-		FROM ai_calls WHERE user_id = ? AND at > ? AND kind <> 'speak'`, userID, stamp(l.now().Add(-time.Hour))).Scan(&n, &u.InputTokens, &u.OutputTokens)
+		FROM ai_calls WHERE user_id = ? AND at > ? AND kind NOT IN ('speak', 'hear')`, userID, stamp(l.now().Add(-time.Hour))).Scan(&n, &u.InputTokens, &u.OutputTokens)
 	return n, u, err
 }
 
