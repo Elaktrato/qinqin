@@ -151,7 +151,7 @@ export async function saveConversation(
 /** Discards the conversation; one that is already gone counts as done. */
 export async function discardConversation(workspaceId: number, id: string): Promise<void> {
 	try {
-		await api(path(workspaceId, id), { method: 'DELETE' });
+		await api<unknown>(path(workspaceId, id), { method: 'DELETE' });
 	} catch (err) {
 		if (notFound(err)) return;
 		throw err;

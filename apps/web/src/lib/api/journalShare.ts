@@ -137,11 +137,11 @@ export function decodeSharedEntry(raw: unknown): SharedEntry {
 	};
 }
 
-const share = (ws: number, entryId: string) =>
-	`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`;
-
 export async function getEntryShare(ws: number, entryId: string): Promise<EntryShare | null> {
-	return (await api<{ share: EntryShare | null }>(share(ws, entryId)))?.share ?? null;
+	const out = await api<{ share: EntryShare | null }, 'GET /api/journal/entries/{id}/share'>(
+		`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`
+	);
+	return out?.share ?? null;
 }
 
 export async function putEntryShare(
@@ -150,18 +150,24 @@ export async function putEntryShare(
 	people: number[],
 	groups: number[]
 ): Promise<EntryShare | null> {
-	return (
-		(await api<{ share: EntryShare | null }>(share(ws, entryId), { method: 'PUT', body: { people, groups } }))
-			?.share ?? null
+	const out = await api<{ share: EntryShare | null }, 'PUT /api/journal/entries/{id}/share'>(
+		`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`,
+		{ method: 'PUT', body: { people, groups } }
 	);
+	return out?.share ?? null;
 }
 
 export function stopSharing(ws: number, entryId: string): Promise<void> {
-	return api(share(ws, entryId), { method: 'DELETE' });
+	return api<void, 'DELETE /api/journal/entries/{id}/share'>(
+		`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`,
+		{ method: 'DELETE' }
+	);
 }
 
 export async function sharedJournal(): Promise<{ withMe: ListedShare[]; mine: ListedShare[] }> {
-	const out = await api<{ withMe?: unknown; mine?: unknown }, 'GET /api/journal/shared'>('/api/journal/shared');
+	const out = await api<{ withMe: ListedShare[]; mine: ListedShare[] }, 'GET /api/journal/shared'>(
+		'/api/journal/shared'
+	);
 	return { withMe: arr<ListedShare>(out?.withMe), mine: arr<ListedShare>(out?.mine) };
 }
 
@@ -198,9 +204,8 @@ export function deleteComment(id: number, commentId: number): Promise<void> {
 }
 
 export async function shareNotices(): Promise<ShareNotice[]> {
-	return arr<ShareNotice>(
-		(await api<{ notices: unknown }, 'GET /api/journal/shared/notices'>('/api/journal/shared/notices'))?.notices
-	);
+	const out = await api<{ notices: ShareNotice[] }, 'GET /api/journal/shared/notices'>('/api/journal/shared/notices');
+	return arr<ShareNotice>(out?.notices);
 }
 
 export function seeShareNotices(ids?: number[]): Promise<void> {

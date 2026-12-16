@@ -130,8 +130,7 @@ export function parseGenerated(v: unknown): Generated {
 }
 
 const base = (entryId: number) => `/api/entries/${entryId}`;
-const withReason = (path: string, reason?: ReportReason) =>
-	reason ? `${path}?reason=${encodeURIComponent(reason)}` : path;
+const reasonQuery = (reason?: ReportReason) => (reason ? `?reason=${encodeURIComponent(reason)}` : '');
 
 /** getExamples queries GET /api/entries/{id}/examples: the drafts and the default level. */
 export async function getExamples(entryId: number): Promise<ExamplesView> {
@@ -145,15 +144,24 @@ export async function generateExamples(entryId: number, lvl: ExampleLevel, reque
 
 /** keepExample makes a draft an own sentence of the entry, marked as AI-written. */
 export function keepExample(entryId: number, draftId: number): Promise<Sentence> {
-	return api<Sentence>(`${base(entryId)}/examples/${draftId}/keep`, { method: 'POST' });
+	return api<Sentence, 'POST /api/entries/{id}/examples/{draftId}/keep'>(
+		`/api/entries/${entryId}/examples/${draftId}/keep`,
+		{ method: 'POST' }
+	);
 }
 
 /** discardExample deletes a draft; with a reason it is also reported. */
 export async function discardExample(entryId: number, draftId: number, reason?: ReportReason): Promise<void> {
-	await api<void>(withReason(`${base(entryId)}/examples/${draftId}`, reason), { method: 'DELETE' });
+	await api<void, 'DELETE /api/entries/{id}/examples/{draftId}'>(
+		`/api/entries/${entryId}/examples/${draftId}${reasonQuery(reason)}`,
+		{ method: 'DELETE' }
+	);
 }
 
 /** deleteAiSentence deletes a kept AI example; with a reason it is also reported. */
 export async function deleteAiSentence(entryId: number, sentenceId: number, reason?: ReportReason): Promise<void> {
-	await api<void>(withReason(`${base(entryId)}/sentences/${sentenceId}`, reason), { method: 'DELETE' });
+	await api<void, 'DELETE /api/entries/{id}/sentences/{sentenceId}'>(
+		`/api/entries/${entryId}/sentences/${sentenceId}${reasonQuery(reason)}`,
+		{ method: 'DELETE' }
+	);
 }

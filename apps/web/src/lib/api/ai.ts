@@ -170,8 +170,6 @@ export interface CustomPatch {
 	maxOutputTokens?: number;
 }
 
-const keyPath = (provider: string): string => `/api/ai/keys/${encodeURIComponent(provider)}`;
-
 export function getAiProviders(): Promise<ProvidersResponse> {
 	return api<ProvidersResponse, 'GET /api/ai/providers'>('/api/ai/providers');
 }
@@ -184,23 +182,33 @@ export function getAiStatus(): Promise<AiStatus> {
 export async function saveAiKey(provider: string, key: string, model: string): Promise<AiStatus> {
 	const body: Record<string, string> = { model };
 	if (key !== '') body.key = key;
-	await api(keyPath(provider), { method: 'PUT', body });
+	await api<AiStatus, 'PUT /api/ai/keys/{provider}'>(`/api/ai/keys/${encodeURIComponent(provider)}`, {
+		method: 'PUT',
+		body
+	});
 	return getAiStatus();
 }
 
 /** Changes only the model of a stored key. */
 export async function setAiModel(provider: string, model: string): Promise<AiStatus> {
-	await api(keyPath(provider), { method: 'PUT', body: { model } });
+	await api<AiStatus, 'PUT /api/ai/keys/{provider}'>(`/api/ai/keys/${encodeURIComponent(provider)}`, {
+		method: 'PUT',
+		body: { model }
+	});
 	return getAiStatus();
 }
 
 /** Re-validates the stored key (one counted AI call). */
 export function testAiKey(provider: string): Promise<AiStatus> {
-	return api<AiStatus>(`${keyPath(provider)}/test`, { method: 'POST' });
+	return api<AiStatus, 'POST /api/ai/keys/{provider}/test'>(`/api/ai/keys/${encodeURIComponent(provider)}/test`, {
+		method: 'POST'
+	});
 }
 
 export async function deleteAiKey(provider: string): Promise<void> {
-	await api(keyPath(provider), { method: 'DELETE' });
+	await api<void, 'DELETE /api/ai/keys/{provider}'>(`/api/ai/keys/${encodeURIComponent(provider)}`, {
+		method: 'DELETE'
+	});
 }
 
 export function setActiveProvider(provider: string): Promise<AiStatus> {

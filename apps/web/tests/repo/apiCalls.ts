@@ -161,6 +161,8 @@ export function apiCalls(file: string, text: string): ApiCall[] {
 		const close = closing(src, open);
 		if (close < 0) continue;
 		const args = topLevel(src.slice(open + 1, close));
+		// api() always takes a path: a call without arguments is another function (a getter #api(), a callback call()).
+		if (args.length === 0) continue;
 		const route = types[1] ? (/^'([^']+)'$/.exec(types[1])?.[1] ?? types[1]) : null;
 		out.push({
 			file,
@@ -181,6 +183,13 @@ export function answerRoutes(generated: string): string[] {
 	const start = generated.indexOf('export interface ApiAnswers {');
 	const end = generated.indexOf('\n}\n', start);
 	return [...generated.slice(start, end).matchAll(/^\t'([A-Z]+ [^']+)':/gm)].map((m) => m[1]);
+}
+
+/** The routes whose answer is not JSON the walk can type, read from the generated file's ApiOtherRoutes. */
+export function otherRoutes(generated: string): string[] {
+	const start = generated.indexOf('export type ApiOtherRoutes =');
+	const end = generated.indexOf(';\n', start);
+	return [...generated.slice(start, end).matchAll(/^\t\| '([A-Z]+ [^']+)'$/gm)].map((m) => m[1]);
 }
 
 /** A route pattern with each {name} as {}. */

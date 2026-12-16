@@ -31,6 +31,11 @@ type softKey struct {
 	// noUV leaves the user-verification flag off; be/bs are the backup flags.
 	noUV   bool
 	be, bs bool
+	// browser makes create answer as a browser's toJSON() does at its
+	// largest: packed self-attestation (an ML-DSA key signs it) and the
+	// authenticatorData, publicKey and publicKeyAlgorithm fields beside the
+	// attestation object.
+	browser bool
 }
 
 func newSoftKey(t *testing.T, rpID, origin string) *softKey {
@@ -136,11 +141,28 @@ func (k *softKey) create(t *testing.T, raw json.RawMessage) map[string]any {
 		t.Fatalf("user id: %v", err)
 	}
 	k.handle = h
-	att, _ := cbor.Marshal(map[string]any{"fmt": "none", "attStmt": map[string]any{}, "authData": k.authData(k.rpID, true)})
+	ad := k.authData(k.rpID, true)
+	cd := clientData("webauthn.create", o.Challenge, k.origin)
+	att, _ := cbor.Marshal(map[string]any{"fmt": "none", "attStmt": map[string]any{}, "authData": ad})
 	id := b64.EncodeToString(k.credID)
-	return map[string]any{"id": id, "rawId": id, "type": "public-key", "clientExtensionResults": map[string]any{},
-		"response": map[string]any{"clientDataJSON": b64.EncodeToString(clientData("webauthn.create", o.Challenge, k.origin)),
-			"attestationObject": b64.EncodeToString(att), "transports": []string{"internal", "hybrid"}}}
+	resp := map[string]any{"clientDataJSON": b64.EncodeToString(cd), "attestationObject": b64.EncodeToString(att),
+		"transports": []string{"internal", "hybrid"}}
+	if k.browser && k.pq != nil {
+		sum := sha256.Sum256(cd)
+		sig, err := k.pq.Sign(nil, append(append([]byte{}, ad...), sum[:]...), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		att, _ = cbor.Marshal(map[string]any{"fmt": "packed", "attStmt": map[string]any{"alg": int64(k.pqAlg), "sig": sig}, "authData": ad})
+		// The SPKI is the raw key plus a 22-byte header; its exact bytes do
+		// not matter here, only that a browser sends one.
+		spki := append(make([]byte, 22), k.pq.PublicKey().Bytes()...)
+		resp["attestationObject"] = b64.EncodeToString(att)
+		resp["authenticatorData"] = b64.EncodeToString(ad)
+		resp["publicKey"] = b64.EncodeToString(spki)
+		resp["publicKeyAlgorithm"] = int64(k.pqAlg)
+	}
+	return map[string]any{"id": id, "rawId": id, "type": "public-key", "clientExtensionResults": map[string]any{}, "response": resp}
 }
 
 // get answers navigator.credentials.get; handle overrides the user handle.
