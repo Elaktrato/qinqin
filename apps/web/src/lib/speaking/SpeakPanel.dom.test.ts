@@ -251,7 +251,7 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		);
 		expect(
 			screen.getByText(
-				'Your recordings are kept on this device only; a check whether it was understood sends one take and keeps nothing. Delete them in Settings.'
+				'Your recordings are kept on this device only, unless you check whether one was understood. Delete them in Settings.'
 			)
 		).not.toBeNull();
 		const earlier = screen.getByTestId('speak-earlier');

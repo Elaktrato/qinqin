@@ -597,7 +597,7 @@
 	"study.speaking.panel": "Aussprechen und vergleichen",
 	"study.speaking.playModel": "Vorlage abspielen",
 	"study.speaking.playYours": "Deine Aufnahme abspielen",
-	"study.speaking.privacy.kept": "Deine Aufnahmen werden nur auf diesem Gerät aufbewahrt; die Prüfung, ob es verstanden wurde, schickt eine Aufnahme und speichert nichts. Du kannst sie in den Einstellungen löschen.",
+	"study.speaking.privacy.kept": "Deine Aufnahmen werden nur auf diesem Gerät aufbewahrt, außer du prüfst, ob eine verstanden wird. Du kannst sie in den Einstellungen löschen.",
 	"study.speaking.privacy.memory": "Deine Aufnahme bleibt auf diesem Gerät, außer du prüfst, ob sie verstanden wurde, und ist weg, sobald du die Karte verlässt.",
 	"study.speaking.privacy.natural": "Die natürliche Stimme der Vorlage erzeugt dein eigener Server aus dem Text, nie aus deiner Aufnahme.",
 	"study.speaking.privacy.practice": "Deine Aufnahme bleibt auf diesem Gerät, außer du prüfst, ob sie verstanden wurde, und wird beim Schließen gelöscht.",

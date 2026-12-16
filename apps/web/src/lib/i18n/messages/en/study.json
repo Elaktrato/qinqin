@@ -597,7 +597,7 @@
 	"study.speaking.panel": "Say it and compare",
 	"study.speaking.playModel": "Play the model",
 	"study.speaking.playYours": "Play your recording",
-	"study.speaking.privacy.kept": "Your recordings are kept on this device only; a check whether it was understood sends one take and keeps nothing. Delete them in Settings.",
+	"study.speaking.privacy.kept": "Your recordings are kept on this device only, unless you check whether one was understood. Delete them in Settings.",
 	"study.speaking.privacy.memory": "Your recording stays on this device unless you check whether it was understood, and is gone when you leave the card.",
 	"study.speaking.privacy.natural": "The model’s natural voice is made on your own server from the text, never from your recording.",
 	"study.speaking.privacy.practice": "Your recording stays on this device unless you check whether it was understood, and is gone when you close this.",

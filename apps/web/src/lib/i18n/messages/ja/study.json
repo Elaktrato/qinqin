@@ -597,7 +597,7 @@
 	"study.speaking.panel": "発音して聞き比べ",
 	"study.speaking.playModel": "お手本を再生",
 	"study.speaking.playYours": "自分の録音を再生",
-	"study.speaking.privacy.kept": "録音はこの端末にだけ保存されます。伝わったかの確認では録音を一つ送りますが、何も保存されません。設定で削除できます。",
+	"study.speaking.privacy.kept": "録音はこの端末にだけ保存されます（伝わるか確かめるときを除く）。設定で削除できます。",
 	"study.speaking.privacy.memory": "伝わったかを確かめない限り、録音はこの端末の外に送られず、カードを離れると消えます。",
 	"study.speaking.privacy.natural": "お手本の自然な音声は、録音ではなくテキストから、お使いのサーバーで作られます。",
 	"study.speaking.privacy.practice": "伝わったかを確かめない限り、録音はこの端末の外に送られず、閉じると消えます。",
