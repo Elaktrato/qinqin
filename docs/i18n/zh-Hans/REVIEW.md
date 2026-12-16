@@ -34,3 +34,6 @@ knowing that nobody who reads Chinese is available to review it; a native reader
   `admin.signups.providerAdmin`), so they read apart from qinqin's own 小组 on the same screen.
 - **PR review round 2.** Level sessions are 级别学习 (`courses.graduation.levels.title`); the packs screen is quoted as
   “词典与数据包” (`study.order.noPack`, `scripts.mode.writeMissing`).
+- **PR review round 3.** The app's top bar is 顶栏 in every "choose a workspace in the header" line (was 页眉, 页头 or
+  顶部); the Flashcards area in the stats is 记忆卡片; credits on the Sources page are 署名 throughout; a mnemonic is 助记
+  (`community.shared.mnemonics`).

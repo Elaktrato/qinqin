@@ -3,7 +3,7 @@
 	"community.shared.anonymous": "匿名",
 	"community.shared.byVotes": "{name} · ▲ {votes}",
 	"community.shared.decks": "牌组",
-	"community.shared.mnemonics": "你的词语的记忆法",
+	"community.shared.mnemonics": "你的词语的助记",
 	"community.shared.noDecks": "此语言还没有共享的牌组。",
 	"community.shared.words": "{count, plural, other {# 个词}}"
 }

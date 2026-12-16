@@ -230,7 +230,7 @@
 	"flashcards.deck.moveTo": "移到",
 	"flashcards.deck.moveWords": "{count, plural, other {移动 # 个词}}",
 	"flashcards.deck.noMatch": "没有匹配的词。",
-	"flashcards.deck.noWorkspace": "请在顶部选择工作区以查看你的牌组。",
+	"flashcards.deck.noWorkspace": "请在顶栏选择工作区以查看你的牌组。",
 	"flashcards.deck.notFound": "未找到牌组。",
 	"flashcards.deck.numbersLabel": "“{name}”的数据",
 	"flashcards.deck.optInHint": "在牌组设置中开启反向、填空、听力、听写或口语卡片后，即可在这里管理。",

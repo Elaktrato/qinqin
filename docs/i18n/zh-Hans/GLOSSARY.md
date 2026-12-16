@@ -126,7 +126,9 @@ names stay as they are.
 | widget | 小组件 | |
 | data pack / pack | 数据包 | |
 | dictionary / frequency list | 词典 / 词频表 | |
-| sources / credits / attribution | 来源 / 致谢 / 署名 | |
+| sources / credits / attribution | 来源 / 署名 / 署名 | the Sources page's credits column and every credits line say 署名 |
+| the header (the app's top bar, where the workspace is chosen) | 顶栏 | never 页眉 (a document's page header) or 页头; 顶部 only for "at the top" |
+| Flashcards (the feature / area) | 记忆卡片 | 卡片 is a single card |
 | card browser / tag / filter | 卡片浏览器 / 标签 / 筛选 | saved filter = 已保存的筛选 |
 | interval / stability / difficulty / recall | 间隔 / 稳定性 / 难度 / 记忆保持率 | |
 | optimise (FSRS) / parameters | 优化 / 参数 | |

@@ -44,7 +44,7 @@
 	"weekly.page.loadFailed": "无法加载本周数据。",
 	"weekly.page.loading": "正在加载本周数据…",
 	"weekly.page.next": "下一周",
-	"weekly.page.noWorkspace": "请在页眉中选择一个工作区来查看它的一周。",
+	"weekly.page.noWorkspace": "请在顶栏中选择一个工作区来查看它的一周。",
 	"weekly.page.previous": "上一周",
 	"weekly.page.reached": "本周达成",
 	"weekly.page.reachedPast": "{range}达成",

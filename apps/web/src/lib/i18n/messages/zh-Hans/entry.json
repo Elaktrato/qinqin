@@ -245,7 +245,7 @@
 	"entry.study.deck": "牌组",
 	"entry.study.general": "通用",
 	"entry.study.inDeck": "已在学习牌组中",
-	"entry.study.noWorkspace": "请先在顶部选择工作区，再添加这个词。",
+	"entry.study.noWorkspace": "请先在顶栏选择工作区，再添加这个词。",
 	"entry.study.suspend": "暂停",
 	"entry.study.suspendFailed": "无法更改这个词的暂停状态。",
 	"entry.study.suspendLabel": "暂停这个词：在你取消暂停之前，它的卡片不会出现在复习中",
