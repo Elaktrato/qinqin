@@ -156,12 +156,18 @@ apk_name=qinqin-$version_name.apk
 mkdir -p "$dist"
 cp "$built" "$dist/$apk_name"
 (cd "$dist" && sha256sum "$apk_name" > "$apk_name.sha256" && sha256sum --check "$apk_name.sha256")
+# R8 renames the library classes of the release build: keep its mapping to read a stack trace from this APK later
+# (not uploaded; it only names classes and methods).
+mapping=$android_dir/android/app/build/outputs/mapping/release/mapping.txt
+[ -f "$mapping" ] || die "Gradle did not write the R8 mapping $mapping"
+cp "$mapping" "$dist/qinqin-$version_name-mapping.txt"
 
 echo
 echo "== $badging_out"
 echo "== signing certificate SHA-256: $fingerprint"
 echo "== $dist/$apk_name"
 echo "== $dist/$apk_name.sha256"
+echo "== $dist/qinqin-$version_name-mapping.txt (keep it, do not upload)"
 echo
 echo "Smoke-test the APK on a phone, then upload it to the (draft) release and publish it:"
 echo

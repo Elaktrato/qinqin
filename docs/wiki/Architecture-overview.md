@@ -90,7 +90,7 @@ The server is the source of truth; clients keep a copy and send their work back:
 
 - **Pull:** `GET /api/sync/pull?v=2` pages every row changed since a cursor, tombstones included (`server/internal/sync`, `src/lib/sync/pager.ts`). A row a client cannot read is skipped and reported, never the page (record 0002).
 - **Push:** study events go to `POST /api/events/batch`, idempotent by their ULID; typed study rows and keyed rows go to `POST /api/sync/push`, last write wins on the edit time (`src/lib/sync/push.ts`).
-- **Offline:** the service worker (`src/service-worker/index.ts`, all logic in `src/lib/pwa/sw/`) caches the shell and the routes `classify.ts` allows, in a partition per credential, so another session finds an empty one; `src/lib/pwa/prepareOffline.ts` fetches what today's session needs; reviews made offline wait in the review outbox (IndexedDB) until they can be sent.
+- **Offline:** the service worker (`src/service-worker/index.ts`, all logic in `src/lib/pwa/sw/`) caches the shell (of the interface catalogues only those of the languages the device used, `shellLanguages.ts`) and the routes `classify.ts` allows, in a partition per credential, so another session finds an empty one; `src/lib/pwa/prepareOffline.ts` fetches what today's session needs; reviews made offline wait in the review outbox (IndexedDB) until they can be sent.
 
 The rules are in the contracts `sync/`, `events/`, `study/`, `keyed/` and `pwa/`, summed up in [the contracts overview](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/overview.md#sync-model). For users: [Install and offline](Install-and-offline).
 
