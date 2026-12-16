@@ -62,6 +62,22 @@ func TestMigration133PasskeysLargerKeys(t *testing.T) {
 		VALUES (1, ?, x'01', 'Dup', 'c')`, cred); err == nil {
 		t.Error("a duplicate credential id was stored after 133")
 	}
+	// Every other CHECK of 073 still holds after the rebuild.
+	for _, bad := range []struct{ what, sql string }{
+		{"a 15-byte credential id", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (1, zeroblob(15), x'01', 'n', 'c')`},
+		{"a 1,024-byte credential id", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (1, zeroblob(1024), x'01', 'n', 'c')`},
+		{"an empty key", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (1, zeroblob(17), x'', 'n', 'c')`},
+		{"a negative counter", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at, sign_count) VALUES (1, zeroblob(18), x'01', 'n', 'c', -1)`},
+		{"backup_eligible 2", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at, backup_eligible) VALUES (1, zeroblob(19), x'01', 'n', 'c', 2)`},
+		{"backup_state 2", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at, backup_state) VALUES (1, zeroblob(20), x'01', 'n', 'c', 2)`},
+		{"an empty name", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (1, zeroblob(21), x'01', '', 'c')`},
+		{"a 65-character name", `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (1, zeroblob(22), x'01', printf('%065d', 0), 'c')`},
+		{"no created_at", `INSERT INTO passkeys (user_id, credential_id, public_key, name) VALUES (1, zeroblob(23), x'01', 'n')`},
+	} {
+		if _, err := sqlDB.Exec(bad.sql); err == nil {
+			t.Errorf("%s was stored after 133", bad.what)
+		}
+	}
 	var idx int
 	if err := sqlDB.QueryRow(`SELECT count(*) FROM sqlite_master WHERE type = 'index' AND name = 'passkeys_user'`).Scan(&idx); err != nil || idx != 1 {
 		t.Errorf("index passkeys_user after 133: %d %v", idx, err)
