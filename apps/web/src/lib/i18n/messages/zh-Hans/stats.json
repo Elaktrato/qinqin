@@ -168,7 +168,7 @@
 	"stats.reviewsPerDay.day": "{count, plural, other {{day}：# 次复习}}",
 	"stats.reviewsPerDay.dayToday": "{count, plural, other {{day}（今天）：# 次复习}}",
 	"stats.reviewsPerDay.summary": "{total, plural, other {过去 30 天共 # 次复习，今天 {today} 次}}",
-	"stats.summary.noFlashcards": "在“设置 → 功能”中开启卡片功能后即可查看这些数据。",
+	"stats.summary.noFlashcards": "在“设置 → 功能”中开启“牌组”后即可查看这些数据。",
 	"stats.summary.recall": "记忆保持率（过去 30 天）",
 	"stats.summary.recallLater": "{count, plural, other {重复复习 # 次后显示}}",
 	"stats.summary.streak": "连续天数",

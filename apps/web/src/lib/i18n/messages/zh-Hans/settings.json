@@ -205,7 +205,7 @@
 	"settings.aids.pictures": "图片",
 	"settings.aids.picturesNote": "在词语页面和卡片答案上显示该词的图片（需已安装的图片数据包中有这张图）。“提示”按钮也可以提供图片（见上方“提示”）。",
 	"settings.aids.pitchAccent": "音高重音线",
-	"settings.aids.pitchAccentNote": "日语单词假名上方的一条线：在高音拍上方延伸，在音调下降处向下折。显示在词语页面、卡片答案和阅读器弹窗中（需音高数据包收录该词）。",
+	"settings.aids.pitchAccentNote": "日语词语假名上方的一条线：在高音拍上方延伸，在音调下降处向下折。显示在词语页面、卡片答案和阅读器弹窗中（需音高数据包收录该词）。",
 	"settings.aids.preview": "预览",
 	"settings.aids.title": "视觉辅助",
 	"settings.aids.toneColors": "声调颜色",

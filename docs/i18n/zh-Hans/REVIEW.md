@@ -39,3 +39,6 @@ knowing that nobody who reads Chinese is available to review it; a native reader
   (`community.shared.mnemonics`).
 - **PR review round 4.** Settings paths in hints name the screens as they are (服务器管理, 词典与数据包, 隐私与屏蔽,
   外观与布局) and all use →; the sample drill's wrong answer is 还不对。
+- **PR review round 5.** "Words" is 词语 everywhere (the flashcards area had 单词); the server AI permission is quoted
+  as its label “使用服务器的 AI”; credits are 署名 in the packs list too; Sign out everywhere is 在所有设备上退出登录 in
+  the admin user page as in Settings.

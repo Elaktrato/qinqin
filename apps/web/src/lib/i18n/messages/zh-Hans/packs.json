@@ -71,7 +71,7 @@
 	"packs.list.none": "未安装任何数据包。请在上方上传数据包 zip，或运行 <code>qinqin seed</code>。",
 	"packs.list.package": "下载包",
 	"packs.list.retry": "重试",
-	"packs.list.sources": "在“来源”页面查看全部致谢",
+	"packs.list.sources": "在“来源”页面查看全部署名",
 	"packs.list.uninstall": "卸载",
 	"packs.package.building": "{id}：构建中",
 	"packs.package.failed": "{id}：构建失败",
