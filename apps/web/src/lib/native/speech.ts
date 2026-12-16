@@ -1,5 +1,6 @@
 // The device voice in the shell: Android's own text-to-speech through the QinqinSpeech plugin. In a browser the
 // speech synthesis of the page is used instead (lib/audio/player.ts) and nothing here does anything.
+import type { VisibilitySource } from '#lib/context/deps.ts';
 import { plugin } from './shell';
 
 export interface SpeechPlugin {
@@ -116,11 +117,35 @@ export async function synthesizeToAudio(text: string, lang: string): Promise<Blo
 	}
 }
 
-/** openVoiceSettings opens Android's text-to-speech settings, where voice packs are installed. */
-export async function openVoiceSettings(): Promise<void> {
+export interface VoiceSettingsReturn {
+	/** Where the return is seen (the page visible again); default the page's document. */
+	document?: VisibilitySource | null;
+	/** Runs once the learner is back, after the cache was reset (a screen asks for the voices again). */
+	onReturn?: () => void;
+}
+
+/**
+ * openVoiceSettings opens Android's text-to-speech settings, where voice packs are installed. When the learner comes
+ * back (the page is visible again) what was learned about the voices is forgotten (resetSpeechCache), so a voice
+ * installed meanwhile shows without a reload; the shell forgets its own answers on the same return (#594). Then
+ * `onReturn` runs. Nothing happens outside the shell or when no settings screen opened.
+ */
+export async function openVoiceSettings(options: VoiceSettingsReturn = {}): Promise<void> {
+	const s = speech();
+	if (s === null) return;
+	const doc = options.document !== undefined ? options.document : typeof document === 'undefined' ? null : document;
+	const back = (): void => {
+		if (doc?.visibilityState !== 'visible') return;
+		doc.removeEventListener('visibilitychange', back);
+		resetSpeechCache();
+		options.onReturn?.();
+	};
+	// Listening before the screen opens: the page may be hidden before the call answers.
+	doc?.addEventListener('visibilitychange', back);
 	try {
-		await speech()?.openVoiceSettings();
+		await s.openVoiceSettings();
 	} catch {
 		// no settings screen: the hint text still names where to look
+		doc?.removeEventListener('visibilitychange', back);
 	}
 }

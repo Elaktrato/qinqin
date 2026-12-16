@@ -10,6 +10,7 @@ import {
 	synthesizeToAudio,
 	voiceState
 } from './speech';
+import { fakeDocument } from '#lib/testing/context.ts';
 
 const win = window as unknown as { Capacitor?: unknown };
 
@@ -89,6 +90,54 @@ describe('device voice in the shell', () => {
 		await openVoiceSettings();
 		expect(stop).toHaveBeenCalled();
 		expect(open).toHaveBeenCalled();
+	});
+
+	describe('back from the voice settings (#594)', () => {
+		const hide = (doc: ReturnType<typeof fakeDocument>, state: string) => {
+			doc.visibilityState = state;
+			doc.dispatch(new Event('visibilitychange'));
+		};
+
+		it('forgets the voices when the learner comes back, so a voice installed there shows', async () => {
+			let installed = false;
+			const isAvailable = vi.fn(async () => ({ available: installed, engine: true }));
+			shell({ isAvailable, openVoiceSettings: vi.fn(async () => undefined) });
+			expect(await probeVoice('ja')).toBe('missing');
+			const doc = fakeDocument();
+			const onReturn = vi.fn();
+			await openVoiceSettings({ document: doc, onReturn });
+			hide(doc, 'hidden');
+			installed = true;
+			// Still in the settings: nothing is forgotten yet.
+			expect(voiceState('ja')).toBe('missing');
+			expect(onReturn).not.toHaveBeenCalled();
+			hide(doc, 'visible');
+			expect(voiceState('ja')).toBe('unknown');
+			expect(onReturn).toHaveBeenCalledTimes(1);
+			expect(await probeVoice('ja')).toBe('ok');
+			// Once: a later return to the app is not a return from the settings.
+			hide(doc, 'hidden');
+			hide(doc, 'visible');
+			expect(voiceState('ja')).toBe('ok');
+			expect(onReturn).toHaveBeenCalledTimes(1);
+		});
+
+		it('waits for no return when no settings screen opened, or outside the shell', async () => {
+			const isAvailable = vi.fn(async () => ({ available: false, engine: true }));
+			shell({ isAvailable, openVoiceSettings: vi.fn().mockRejectedValue(new Error('no settings screen')) });
+			expect(await probeVoice('zh')).toBe('missing');
+			const doc = fakeDocument();
+			const onReturn = vi.fn();
+			await openVoiceSettings({ document: doc, onReturn });
+			hide(doc, 'hidden');
+			hide(doc, 'visible');
+			expect(voiceState('zh')).toBe('missing');
+			delete win.Capacitor;
+			await openVoiceSettings({ document: doc, onReturn });
+			hide(doc, 'hidden');
+			hide(doc, 'visible');
+			expect(onReturn).not.toHaveBeenCalled();
+		});
 	});
 
 	describe('speech as audio (#519, the model’s wave in Say it)', () => {

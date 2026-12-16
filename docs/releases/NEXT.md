@@ -68,6 +68,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   bulk change no longer shows the old workspace's cards or its undo, and a saved filter you pick right after typing
   in the search field is no longer replaced by what you typed. A saved filter stored while you switch workspace stays
   with its own workspace.
+- **Android app: a voice you install shows at once (#594).** After Settings, Audio, Open voice settings, coming back
+  to the app asks the phone again: a Chinese or Japanese voice installed there is used without reloading the app.
+  Checking which voice the phone has also no longer runs on the screen's thread.
 
 ## Security
 

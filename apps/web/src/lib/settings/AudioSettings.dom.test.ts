@@ -4,6 +4,7 @@ import { ApiError } from '#lib/api/client.ts';
 import { NaturalVoice } from '#lib/audio/naturalVoice.svelte.ts';
 import { ClipCache } from '#lib/context/caches.ts';
 import type { Api } from '#lib/context/deps.ts';
+import { resetSpeechCache } from '#lib/native/speech.ts';
 import AudioSettings from './AudioSettings.svelte';
 
 // Settings → Workspaces → Audio → Natural voice (from the server) (docs/contracts/speech/, plan task D2): shown only
@@ -161,5 +162,29 @@ describe('AudioSettings: the natural voice', () => {
 		expect(await screen.findByText("You're offline, so your device's voice speaks for now.")).toBeTruthy();
 		expect((screen.getByRole('button', { name: 'Play a sample' }) as HTMLButtonElement).disabled).toBe(true);
 		expect(api).not.toHaveBeenCalled();
+	});
+});
+
+describe('AudioSettings: the device voice in the Android app (#594)', () => {
+	const win = window as unknown as { Capacitor?: unknown };
+	afterEach(() => {
+		delete win.Capacitor;
+		resetSpeechCache();
+	});
+
+	it('asks for the voices again when the learner comes back from the voice settings', async () => {
+		let installed = false;
+		const isAvailable = vi.fn(async ({ lang }: { lang: string }) => ({ available: lang === 'zh' || installed }));
+		const openVoiceSettings = vi.fn(async () => undefined);
+		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinSpeech: { isAvailable, openVoiceSettings } } };
+		setup();
+		expect(await screen.findByText(/No Japanese voice is installed/)).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Open voice settings' }));
+		expect(openVoiceSettings).toHaveBeenCalledTimes(1);
+		installed = true;
+		// The page is visible again: back from the settings.
+		document.dispatchEvent(new Event('visibilitychange'));
+		await waitFor(() => expect(screen.queryByText(/No Japanese voice is installed/)).toBeNull());
+		expect(isAvailable).toHaveBeenCalledTimes(4);
 	});
 });
