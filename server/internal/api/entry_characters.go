@@ -50,7 +50,7 @@ type entryCharacter struct {
 // after that. A fixed number of queries serves any word length: ByForm,
 // Radicals, one GetMany for the radicals and one levels query. Characters
 // without an entry are left out.
-func entryCharacters(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry) ([]entryCharacter, error) {
+func entryCharacters(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, glossLanguage string) ([]entryCharacter, error) {
 	out := []entryCharacter{}
 	if e.Kind != "word" || lang.ProfileOf(e.Language).Script != lang.ScriptHan {
 		return out, nil
@@ -126,7 +126,7 @@ func entryCharacters(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry) ([]en
 		item := entryCharacter{
 			ID:      c.ID,
 			Written: resolved[i].written,
-			Gloss:   firstEntryGloss(c),
+			Gloss:   firstEntryGloss(c, glossLanguage),
 			Strokes: strokesOf(c),
 			Levels:  levelViews(lv[c.ID]),
 		}
@@ -144,8 +144,8 @@ func entryCharacters(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry) ([]en
 }
 
 // firstEntryGloss is the one gloss of a character (see firstGloss).
-func firstEntryGloss(e lexicon.Entry) string {
-	return lexicon.DisplayGloss(e.Senses, "")
+func firstEntryGloss(e lexicon.Entry, glossLanguage string) string {
+	return firstGloss(e, glossLanguage)
 }
 
 func strokesOf(e lexicon.Entry) int {

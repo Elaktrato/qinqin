@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
-	import { cardDictionaries, cardSenses } from './cardView';
-	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import { cardDictionaries, cardSenses, shownGlossesLang } from './cardView';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { untrack } from 'svelte';
 	import type { Entry } from '#lib/api/types.ts';
@@ -85,8 +85,8 @@
 	);
 	const units = $derived(unitsOf(cardSenses(entry, dicts), item.card?.reading));
 	const glosses = $derived(shownGlosses(units, 3));
-	// Their `lang`: the meaning language of the first shown dictionary.
-	const glossesLang = $derived(glossLang(units[0] && dicts.glossLanguages.get(units[0].of.dictionaryId)));
+	// Their `lang`: the meaning language their dictionaries share; none when they mix languages or one is unknown.
+	const glossesLang = $derived(shownGlossesLang(units, 3, dicts));
 
 	async function loadChar(index: number): Promise<void> {
 		busy = true;

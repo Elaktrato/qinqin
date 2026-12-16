@@ -15,8 +15,8 @@
 <ent_seq>1577980</ent_seq>
 <k_ele><keb>居る</keb><ke_inf>&rK;</ke_inf></k_ele>
 <r_ele><reb>いる</reb><re_pri>ichi1</re_pri></r_ele>
-<sense><pos>&v1;</pos><misc>&uk;</misc><gloss>to be</gloss><gloss xml:lang="ger">sein</gloss></sense>
-<sense><stagr>いる</stagr><misc>&uk;</misc><xref>ある・1</xref><gloss>to stay</gloss><gloss xml:lang="spa">quedarse</gloss></sense>
+<sense><pos>&v1;</pos><misc>&uk;</misc><gloss xml:lang="ger">sein</gloss></sense>
+<sense><stagr>いる</stagr><xref>ある・1</xref><gloss>to stay</gloss><gloss xml:lang="spa">quedarse</gloss></sense>
 </entry>
 <entry>
 <ent_seq>1528300</ent_seq>

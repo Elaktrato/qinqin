@@ -61,8 +61,10 @@ func chinese(language string) bool { return language == "zh" || strings.HasPrefi
 // Words are the drilled nouns among the entries ids for userID: Chinese
 // word and character entries with a CL note (measures.json) and Japanese
 // word entries of the counters table. Unknown and other-language entries,
-// Japanese kanji entries and nouns without data are absent.
-func Words(ctx context.Context, db *sql.DB, userID int64, ids []int64) (WordsAnswer, error) {
+// Japanese kanji entries and nouns without data are absent. A noun's gloss
+// prefers the dictionaries glossed in glossLanguage, then English
+// (lexicon.PreferGlossLanguage).
+func Words(ctx context.Context, db *sql.DB, userID int64, ids []int64, glossLanguage string) (WordsAnswer, error) {
 	out := WordsAnswer{Words: []DrillNoun{}, Pools: map[string][]Measure{}}
 	entries, err := lexicon.Store{DB: db}.GetMany(ctx, ids)
 	if err != nil {
@@ -75,6 +77,7 @@ func Words(ctx context.Context, db *sql.DB, userID int64, ids []int64) (WordsAns
 			continue
 		}
 		seen[e.ID] = true
+		e.Senses = lexicon.PreferGlossLanguage(e.Senses, glossLanguage)
 		var noun DrillNoun
 		var ok bool
 		switch {

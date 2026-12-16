@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { glossLang } from '#lib/i18n/lang.ts';
 	import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
+	import { glossLang } from '#lib/i18n/lang.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -41,6 +41,11 @@
 	// dictionaries first, the rest after; without an order of their own, the dictionaries in the interface language
 	// first. Each gloss carries its dictionary's meaning language as its `lang`.
 	const prefs = $derived(session.dictionaries.prefs(session.workspaces.current));
+	// A gloss's `lang`: its dictionary's meaning language; none while that is not known (not loaded, offline).
+	const glossLangOf = (dictionaryId: number): string | undefined => {
+		const language = prefs.glossLanguages.get(dictionaryId);
+		return language === undefined ? undefined : glossLang(language);
+	};
 	const page = $derived(
 		pageGroups(
 			entrySenses({ senses: ownView(senses, prefs), senseGroups: ownView(senseGroups, prefs) }),
@@ -82,7 +87,7 @@
 						{@const extra = parseSenseRich(unit.of.rich)}
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
-							<li lang={glossLang(prefs.glossLanguages.get(group.dictionaryId))}>
+							<li lang={glossLangOf(group.dictionaryId)}>
 								{#if unit.mark}<span class="mark">
 										<Tag>{markLabel(unit.mark)}</Tag>
 									</span>{/if}{#if unit.of.corrected && unit.firstOfSense && index === 0}<span

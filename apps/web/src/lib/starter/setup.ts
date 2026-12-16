@@ -4,10 +4,12 @@
 // needs), what a step writes and where the end leads. The writes themselves are setupRun.ts.
 //
 // Step 2 also asks, per language, which language the meanings should be in when that language's dictionaries offer
-// more than one (`glossChoices`, a Japanese–Spanish dictionary beside JMdict): the choice is written as the
-// workspace's dictionary order, the dictionaries in that language first and the others after them as a fallback.
+// more than one (`glossChoices`, a Japanese–Spanish dictionary beside JMdict) and the workspace has no dictionary
+// order of its own yet (`asksMeaning`): a choice other than the default order is written as the workspace's dictionary
+// order (`meaningWrite`), the dictionaries in that language first and the others after them as a fallback, merged
+// into what is stored.
 
-import { glossLanguageOf, sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
+import { defaultDictionaryOrder, glossLanguageOf, sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
 
 export type StartChoice = 'new' | 'some' | 'check';
 
@@ -169,4 +171,39 @@ export function meaningOrder(dictionaries: readonly SetupDictionary[], language:
 	const mine = ofLanguage(dictionaries, language);
 	const first = mine.filter((d) => sameLanguage(glossLanguageOf(d), gloss));
 	return [...first, ...mine.filter((d) => !first.includes(d))].map((d) => d.id);
+}
+
+/** A workspace as the meaning choice reads it: its language and its stored dictionary order (ids, may be empty). */
+export interface MeaningWorkspace {
+	language: string;
+	storedOrder: readonly number[];
+}
+
+/**
+ * asksMeaning: whether step 2 asks a workspace's meaning language: its dictionaries offer more than one and it has no
+ * dictionary order of its own (one set in Settings, or by an earlier Setup, is never overwritten).
+ */
+export function asksMeaning(dictionaries: readonly SetupDictionary[], ws: MeaningWorkspace): boolean {
+	return ws.storedOrder.length === 0 && glossChoices(dictionaries, ws.language).length > 1;
+}
+
+/**
+ * meaningWrite: the dictionary order to store for a meaning choice, or null when there is nothing to write: the
+ * choice gives the order the workspace shows anyway (`defaultDictionaryOrder` of its dictionaries for the interface
+ * language), so keeping the default leaves the order following the interface language. Otherwise the chosen order
+ * (meaningOrder), then the stored ids it does not name (another language's, an uninstalled one) after it; null too
+ * when that is the stored order already.
+ */
+export function meaningWrite(
+	dictionaries: readonly SetupDictionary[],
+	ws: MeaningWorkspace,
+	gloss: string,
+	interfaceLanguage: string
+): number[] | null {
+	const chosen = meaningOrder(dictionaries, ws.language, gloss);
+	const shown = defaultDictionaryOrder(ofLanguage(dictionaries, ws.language), interfaceLanguage);
+	if (chosen.length === 0) return null;
+	if (ws.storedOrder.length === 0) return chosen.join() === shown.join() ? null : chosen;
+	const merged = [...chosen, ...ws.storedOrder.filter((id) => !chosen.includes(id))];
+	return merged.join() === ws.storedOrder.join() ? null : merged;
 }

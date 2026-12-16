@@ -13,7 +13,7 @@
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { isImeKey } from '#lib/ui/ime.ts';
-	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Entry } from '#lib/api/types.ts';
@@ -260,7 +260,7 @@
 		{#if front.glosses.length > 0}
 			<ol class="glosses fp-sub" aria-label={t('flashcards.card.meaning')}>
 				{#each front.glosses as gloss, i (i)}
-					<li lang={glossLang(front.lang)}>{gloss}</li>
+					<li lang={front.lang}>{gloss}</li>
 				{/each}
 			</ol>
 		{/if}

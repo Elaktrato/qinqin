@@ -141,7 +141,7 @@ func entryBases(ctx context.Context, store lexicon.Store, es []lexicon.Entry) ([
 // lines), variants, badges and the sentences viewerID may see (pack
 // sentences plus the viewer's own; 0 for an anonymous caller). A user's
 // overlay is applied by the caller on the returned EntryBase.
-func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, viewerID int64) (*entryResponse, error) {
+func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, viewerID int64, glossLanguage string) (*entryResponse, error) {
 	store := lexicon.Store{DB: sqlDB}
 	bases, err := entryBases(ctx, store, []lexicon.Entry{*e})
 	if err != nil {
@@ -193,7 +193,7 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 	if resp.Sentences, err = sentences.ForEntry(ctx, sqlDB, e.ID, viewerID); err != nil {
 		return nil, err
 	}
-	if resp.Characters, err = entryCharacters(ctx, sqlDB, e); err != nil {
+	if resp.Characters, err = entryCharacters(ctx, sqlDB, e, glossLanguage); err != nil {
 		return nil, err
 	}
 	return resp, nil

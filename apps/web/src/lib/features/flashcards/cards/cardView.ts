@@ -8,7 +8,7 @@
 
 import type { Entry, Sentence, Workspace } from '#lib/api/types.ts';
 import { shownWritten } from '#lib/entry/displayForm.ts';
-import { entrySenses, unitsOf, type EntrySense } from '#lib/entry/entrySenses.ts';
+import { entrySenses, unitsOf, type EntrySense, type UnitOf } from '#lib/entry/entrySenses.ts';
 import { richGlossesFor, type RichNode } from '#lib/entry/richGloss.ts';
 import type { SenseMark } from '#lib/entry/senseDisplay.ts';
 import {
@@ -42,6 +42,28 @@ export function cardDictionaries(
 	const own = workspaceId === null || workspaceId === undefined ? undefined : list.find((w) => w.id === workspaceId);
 	const ws = own ?? current;
 	return { ...dictionaryPrefs(ws, view), hidden: hiddenDictionaries(ws) };
+}
+
+/**
+ * shownGlossesLang: the `lang` of the glosses `shownGlosses(units, max)` shows: the meaning language of their
+ * dictionaries when they all share one known language; undefined when they mix languages or one is unknown (the
+ * glosses then carry no `lang` of their own).
+ */
+export function shownGlossesLang(
+	units: readonly UnitOf<Pick<EntrySense, 'dictionaryId'>>[],
+	max: number,
+	dicts?: Pick<DictionaryPrefs, 'glossLanguages'>
+): string | undefined {
+	const langs = new Set<string | undefined>();
+	let count = 0;
+	for (const unit of units) {
+		if (count >= max) break;
+		if (unit.folded || unit.glosses.length === 0) continue;
+		langs.add(dicts?.glossLanguages.get(unit.of.dictionaryId));
+		count += unit.glosses.length;
+	}
+	const [only] = langs;
+	return langs.size === 1 ? only : undefined;
 }
 
 /**

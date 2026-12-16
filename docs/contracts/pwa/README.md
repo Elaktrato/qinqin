@@ -107,7 +107,8 @@ the server held for the row when the first queued write was planned.
 
 The service worker answers from its saved copy only for these `GET`s, and only
 when the request carries an `Authorization` header: `/api/auth/me`,
-`/api/workspaces`, `/api/features`, `/api/languages`, `/api/me/time-zone`,
+`/api/workspaces`, `/api/features`, `/api/languages`, `/api/dictionaries` (the installed dictionaries' meaning
+languages: the default dictionary order and a gloss's `lang` offline), `/api/me/time-zone`,
 `/api/sync/pull` in two forms. Paged (`v=2`, `docs/contracts/sync/`): a round's first
 page with `workspace=<id>` and `collections` a non-empty subset of
 `rows,cards,decks,deckSettings,limits,fsrsSets,fsrsActive`

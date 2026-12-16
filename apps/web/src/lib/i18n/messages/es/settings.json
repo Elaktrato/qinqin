@@ -354,6 +354,8 @@
 	"settings.dictionary.licence": "Licencia",
 	"settings.dictionary.lookup": "En el Lector y la consulta al pasar el ratón",
 	"settings.dictionary.lookupSub": "Desactivado: solo en la página completa de la entrada",
+	"settings.dictionary.meaningsIn": "Significados en",
+	"settings.dictionary.meaningsInLanguage": "Significados en {language}",
 	"settings.dictionary.name": "Nombre",
 	"settings.dictionary.packName": "Su nombre original: {name}. Solo tú ves el nuevo nombre.",
 	"settings.dictionary.position": "Posición en las consultas",

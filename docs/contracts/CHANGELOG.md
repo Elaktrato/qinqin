@@ -10,12 +10,20 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New manifest field `glossLanguage`** (dictionary packs only, optional, a language code like `language`; `en`
   when absent): the language a dictionary's meanings are written in. A `jmdict` pack keeps the glosses of that
   language (`de`, `en`, `es`, `fr`, `hu`, `nl`, `ru`, `sl`, `sv`; another is refused) and skips the entries without
-  one; it adds its senses to the entries the English JMdict makes and leaves their forms, readings and ranking alone.
+  one; it adds its senses to the entries the English JMdict makes and leaves their forms, readings and ranking alone
+  (alone, without another dictionary's senses on an entry, it owns the entry like the English pack).
 - **Changed: `GET /api/dictionaries`** and the install answer carry `glossLanguage` on every dictionary.
 - **Changed: `offline/catalogue.json`.** Every dictionary row carries `glossLanguage` (in `dictionaryKeys`).
 - **Changed: `packages/schemas.json`.** The lexicon package's `dictionaries` table has a `gloss_language` column.
 - A client shows the dictionaries whose gloss language is the interface language first when the person has not
   ordered them, and names each dictionary's meaning language.
+- **Changed: the one gloss a server answer picks** (the `gloss` of `GET /api/frequency-packs/{id}/top`,
+  `GET /api/starter-sets/{id}` and the measure-word drill's nouns, a character's `gloss` on `GET /api/entries/{id}`,
+  a character's `m` on `GET /api/characters`) comes from the dictionaries glossed in the caller's interface language
+  first (the account's setting, else `Accept-Language`, negotiated as a mail's language), then English, then the
+  rest; before, from the lowest dictionary id. `GET /api/characters`' ETag names that language.
+- **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
+  that order, no longer at most three.
 
 ## #312 — historical character forms (contract 190)
 

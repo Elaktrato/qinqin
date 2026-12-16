@@ -54,6 +54,9 @@ const API_PATTERNS: RegExp[] = [
 	/^\/api\/workspaces$/,
 	/^\/api\/features$/,
 	/^\/api\/languages$/,
+	// The installed dictionaries and their meaning languages: offline, glosses keep their `lang` and the default
+	// dictionary order (the interface language's first) holds.
+	/^\/api\/dictionaries$/,
 	/^\/api\/me\/time-zone$/,
 	/^\/api\/rows$/,
 	new RegExp(`^/api/rows/${SEGMENT}$`),

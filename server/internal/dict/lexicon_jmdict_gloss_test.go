@@ -125,10 +125,12 @@ func TestJMdictGlossLanguageKeepsItsGlosses(t *testing.T) {
 	}
 	s := iru.Senses[0]
 	if !reflect.DeepEqual(s.Glosses, []string{"quedarse"}) || !reflect.DeepEqual(s.Xrefs, []string{"ある・1"}) ||
-		!reflect.DeepEqual(s.Tags, []string{"uk", lexicon.TagReading + "いる"}) {
+		!reflect.DeepEqual(s.Tags, []string{lexicon.TagReading + "いる"}) {
 		t.Errorf("いる sense = %+v", s)
 	}
-	// The entry's uk comes from every sense, whatever the gloss language.
+	// The entry's uk comes from every sense, whatever the gloss language:
+	// here from the German-only first sense, which the Spanish pack leaves
+	// out.
 	if !iru.UK {
 		t.Error("いる is not uk")
 	}
@@ -231,6 +233,77 @@ func TestJMdictGlossPackKeepsEnglishAttrs(t *testing.T) {
 	}
 	if want := []string{"学校", "學校", "学挍"}; !reflect.DeepEqual(forms, want) {
 		t.Errorf("forms = %v, want %v", forms, want)
+	}
+}
+
+// TestJMdictGlossPackAloneOwnsItsEntries re-imports a Spanish pack
+// installed without the English one from a newer release (学校 lost its
+// priority tags and its form 學校): the entry follows the new release, as
+// the English pack's re-import would, instead of keeping the stale
+// priority and form.
+func TestJMdictGlossPackAloneOwnsItsEntries(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importGloss(t, sqlDB, "jmdict-es", "es")
+	before := lexiconEntry(t, sqlDB, "1412300")
+	if len(before.Forms) != 2 || before.Pri == 0 {
+		t.Fatalf("学校 before = %+v, want two forms and a priority", before)
+	}
+	raw, err := os.ReadFile(jmdictMultilang)
+	if err != nil {
+		t.Fatal(err)
+	}
+	newer := strings.NewReplacer("<ke_pri>news1</ke_pri>", "", "<re_pri>news1</re_pri><re_pri>nf02</re_pri>", "",
+		"<k_ele><keb>學校</keb><ke_inf>&oK;</ke_inf></k_ele>", "").Replace(string(raw))
+	if _, err := dict.ImportLexicon(context.Background(), sqlDB, glossPackOf(t, "jmdict-es", "es", newer)); err != nil {
+		t.Fatalf("re-import jmdict-es: %v", err)
+	}
+	after := lexiconEntry(t, sqlDB, "1412300")
+	if after.Pri != 0 {
+		t.Errorf("pri = %d, want 0 (the newer release has no priority tags)", after.Pri)
+	}
+	var forms []string
+	for _, f := range after.Forms {
+		forms = append(forms, f.Text)
+	}
+	if want := []string{"学校"}; !reflect.DeepEqual(forms, want) {
+		t.Errorf("forms = %v, want %v (學校 dropped)", forms, want)
+	}
+}
+
+// TestJMdictGlossPackReimportWritesNothing re-imports an identical Spanish
+// pack, alone and beside the English one: no entry, form, reading or sense
+// row is written again (restamped), none is added.
+func TestJMdictGlossPackReimportWritesNothing(t *testing.T) {
+	for name, packs := range map[string][][2]string{
+		"alone":          {{"jmdict-es", "es"}},
+		"beside English": {{"jmdict", ""}, {"jmdict-es", "es"}},
+		"before English": {{"jmdict-es", "es"}, {"jmdict", ""}},
+	} {
+		sqlDB := dbtest.Open(t)
+		for _, p := range packs {
+			importGloss(t, sqlDB, p[0], p[1])
+		}
+		tables := []string{"entries", "forms", "readings", "senses"}
+		before := map[string]int{}
+		for _, table := range tables {
+			if _, err := sqlDB.Exec(`UPDATE ` + table + ` SET updated_at = '2020-01-01T00:00:00Z'`); err != nil {
+				t.Fatalf("backdate %s: %v", table, err)
+			}
+			before[table] = totalRows(t, sqlDB, table)
+		}
+		importGloss(t, sqlDB, "jmdict-es", "es")
+		for _, table := range tables {
+			var n int
+			if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM ` + table + ` WHERE updated_at > '2021-01-01T00:00:00Z'`).Scan(&n); err != nil {
+				t.Fatalf("count %s: %v", table, err)
+			}
+			if n != 0 {
+				t.Errorf("%s: %s: %d rows restamped by an identical re-import", name, table, n)
+			}
+			if got := totalRows(t, sqlDB, table); got != before[table] {
+				t.Errorf("%s: %s rows %d -> %d", name, table, before[table], got)
+			}
+		}
 	}
 }
 

@@ -24,9 +24,10 @@ import (
 // The English pack owns the entry: its forms, readings, priority and uk
 // replace the stored ones. A pack in another language (the same JMdict
 // file, its German or Spanish glosses) adds its senses to the same
-// entries (keyed by ent_seq) and merges into what is there (putMerged), so
-// installing it beside the English pack, in either order, leaves the
-// entries as the English pack alone makes them. An entry with no gloss in
+// entries (keyed by ent_seq); where another dictionary has senses on an
+// entry it merges into what is there (putBesideOthers), so installing it
+// beside the English pack, in either order, leaves the entries as the
+// English pack alone makes them, and alone it owns the entry. An entry with no gloss in
 // a non-English language is skipped and counted (Result.Skipped).
 func importJMdictLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64, m pack.Manifest, dir string) (Result, error) {
 	code, err := jmdictGlossCode(m.Gloss())
@@ -52,7 +53,7 @@ func importJMdictLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, d
 		put := store.PutTx
 		if !english {
 			put = func(ctx context.Context, tx *sql.Tx, e *lexicon.Entry, dictID int64) (int64, error) {
-				return putMerged(ctx, tx, store, e, dictID, nil)
+				return putBesideOthers(ctx, tx, store, e, dictID)
 			}
 		}
 		if _, err := put(ctx, tx, e, dictID); err != nil {
@@ -63,6 +64,38 @@ func importJMdictLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, d
 		return nil
 	})
 	return result, err
+}
+
+// putBesideOthers writes the entry of a non-English JMdict pack: merged
+// into the stored entry (putMerged) when another live dictionary — the
+// English JMdict — has senses on it, so that dictionary's forms, readings,
+// priority and uk stay; otherwise as the entry's owner (PutTx), so a
+// re-import from a newer release replaces stale priority and uk and drops
+// the forms and readings the release removed.
+func putBesideOthers(ctx context.Context, tx *sql.Tx, store lexicon.Store, e *lexicon.Entry, dictID int64) (int64, error) {
+	shared, err := otherDictionarySenses(ctx, tx, e.Language, e.Kind, e.Key, dictID)
+	if err != nil {
+		return 0, fmt.Errorf("senses of %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
+	}
+	if shared {
+		return putMerged(ctx, tx, store, e, dictID, nil)
+	}
+	return store.PutTx(ctx, tx, e, dictID)
+}
+
+// otherDictionarySenses reports whether a live dictionary other than
+// dictID has a live sense on the live entry language/kind/key.
+func otherDictionarySenses(ctx context.Context, tx *sql.Tx, language, kind, key string, dictID int64) (bool, error) {
+	var found bool
+	err := tx.QueryRowContext(ctx, `
+		SELECT EXISTS (
+			SELECT 1 FROM entries e
+			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
+			WHERE e.language = ? AND e.kind = ? AND e.ext_key = ? AND e.deleted_at IS NULL
+			  AND s.dictionary_id <> ?)`,
+		language, kind, key, dictID).Scan(&found)
+	return found, err
 }
 
 // errNoGlosses reports a JMdict entry with no gloss in the language kept.

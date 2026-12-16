@@ -48,7 +48,7 @@ import { InstalledDictionaries } from '#lib/workspace/installedDictionaries.svel
 import { createPlayer, type Player } from '../audio/player';
 import { AiVoice } from '../audio/aiVoice.svelte';
 import { NaturalVoice } from '../audio/naturalVoice.svelte';
-import { t } from '../i18n';
+import { getLanguage, t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
 import { OfflineDictionaries, browserOfflineDeps } from '#lib/offline/offline.svelte.ts';
@@ -145,7 +145,8 @@ export class Session {
 		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
-		this.dictionaries = new InstalledDictionaries({ api, alive: () => this.alive });
+		// The interface language is the page catalogue's (a change of language reloads the page, record 0009).
+		this.dictionaries = new InstalledDictionaries({ api, alive: () => this.alive, language: getLanguage });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());
 		this.events = new EventLog({

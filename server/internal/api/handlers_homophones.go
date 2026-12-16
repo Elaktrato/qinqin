@@ -55,9 +55,10 @@ func (s *dictAPI) handleEntryHomophones(w http.ResponseWriter, r *http.Request) 
 		writeInternal(w, r, err)
 		return
 	}
+	gloss := s.glossPreferenceOf(r, userOf(r).ID)
 	byID := map[int64]compoundWord{}
 	for i, le := range loaded {
-		byID[le.ID] = compoundWord{EntryBase: bases[i], Glosses: firstGlosses(le)}
+		byID[le.ID] = compoundWord{EntryBase: bases[i], Glosses: firstGlosses(le, gloss)}
 	}
 	out := make([]compoundWord, 0, len(picked))
 	for _, c := range picked {

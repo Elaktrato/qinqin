@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SearchHit } from '#lib/api/types.ts';
-import { firstGloss, firstGlossOf } from './rowText';
+import { firstGloss, firstGlossOf, rowGloss } from './rowText';
 
 function hit(over: Partial<SearchHit> = {}): SearchHit {
 	return {
@@ -42,5 +42,28 @@ describe('rowText: the dictionary order', () => {
 		expect(firstGloss(h, new Set([2]), [2, 1])).toBe('school');
 		expect(firstGlossOf(h, new Set(), [2])?.dictionaryId).toBe(2);
 		expect(firstGloss(h, new Set())).toBe('school');
+	});
+});
+
+describe('rowText: rowGloss', () => {
+	const h = hit({
+		glosses: [
+			{ dictionaryId: 1, gloss: 'school' },
+			{ dictionaryId: 2, gloss: 'escuela' }
+		]
+	});
+	const langs: Record<number, string> = { 1: 'en', 2: 'es' };
+	const dictionaries = { glossLanguage: (id: number) => langs[id] };
+
+	it("takes the order given and names its dictionary's meaning language", () => {
+		expect(rowGloss(h, new Set(), [2, 1], dictionaries)).toEqual({ text: 'escuela', lang: 'es' });
+		expect(rowGloss(h, new Set([2]), [2, 1], dictionaries)).toEqual({ text: 'school', lang: 'en' });
+	});
+
+	it('leaves lang out for a dictionary whose language is not known (offline, not loaded yet)', () => {
+		expect(rowGloss(h, new Set(), [], { glossLanguage: () => undefined })).toEqual({
+			text: 'school',
+			lang: undefined
+		});
 	});
 });

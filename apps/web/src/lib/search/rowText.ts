@@ -1,8 +1,7 @@
 // The search result row's text (#104): the first gloss the workspace does not hide, from the first dictionary of the
 // person's order (dictionaryPrefs: their own, else the dictionaries in the interface language first).
 
-import type { SearchGloss, SearchHit, Workspace } from '#lib/api/types.ts';
-import { glossLang } from '#lib/i18n/lang.ts';
+import type { SearchGloss, SearchHit } from '#lib/api/types.ts';
 import { orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 import type { InstalledDictionaries } from '#lib/workspace/installedDictionaries.svelte.ts';
 
@@ -20,22 +19,23 @@ export function firstGloss(hit: SearchHit, hidden: ReadonlySet<number>, order: r
 	return firstGlossOf(hit, hidden, order)?.gloss ?? '';
 }
 
-/** The meaning a row shows and its `lang` (its dictionary's meaning language, English when unknown). */
+/** The meaning a row shows and its `lang` (its dictionary's meaning language; absent when unknown). */
 export interface RowGloss {
 	text: string;
-	lang: string;
+	lang?: string;
 }
 
 /**
- * rowGloss: the row's meaning from the first visible dictionary of the person's order (`dictionaries.prefs`: their
- * own order, else the dictionaries in the interface language first), with its dictionary's language.
+ * rowGloss: the row's meaning from the first visible dictionary of `order` (the person's order,
+ * `dictionaries.prefs(ws).order`: their own, else the dictionaries in the interface language first; a list derives
+ * it once for all its rows), with its dictionary's language.
  */
 export function rowGloss(
 	hit: SearchHit,
 	hidden: ReadonlySet<number>,
-	ws: Workspace | null | undefined,
-	dictionaries: Pick<InstalledDictionaries, 'prefs' | 'glossLanguage'>
+	order: readonly number[],
+	dictionaries: Pick<InstalledDictionaries, 'glossLanguage'>
 ): RowGloss {
-	const first = firstGlossOf(hit, hidden, dictionaries.prefs(ws).order);
-	return { text: first?.gloss ?? '', lang: glossLang(first && dictionaries.glossLanguage(first.dictionaryId)) };
+	const first = firstGlossOf(hit, hidden, order);
+	return { text: first?.gloss ?? '', lang: first && dictionaries.glossLanguage(first.dictionaryId) };
 }

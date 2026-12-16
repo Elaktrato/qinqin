@@ -27,6 +27,9 @@
 	} = $props();
 	const session = useSession();
 	const roman = useRomanisation();
+	// The rows' meanings: the workspace's hidden dictionaries left out, the person's order derived once for all rows.
+	const hidden = $derived(hiddenDictionaries(session.workspaces.current));
+	const glossOrder = $derived(session.dictionaries.prefs(session.workspaces.current).order);
 </script>
 
 {#if kind === 'character' && tree.length > 0}
@@ -46,12 +49,7 @@
 		<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: written })}>
 			{#each words as hit (hit.id)}
 				{@const reading = roman.shown(hit.readings)[0]}
-				{@const gloss = rowGloss(
-					hit,
-					hiddenDictionaries(session.workspaces.current),
-					session.workspaces.current,
-					session.dictionaries
-				)}
+				{@const gloss = rowGloss(hit, hidden, glossOrder, session.dictionaries)}
 				<li>
 					<WordRow
 						word={hit.written}

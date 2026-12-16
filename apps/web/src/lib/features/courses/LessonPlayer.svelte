@@ -64,7 +64,6 @@
 	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' }> } = $props();
 
 	const session = useSession();
-	const order = () => session.dictionaries.prefs(session.workspaces.current).order; // the meanings' dictionaries
 	const workspace = session.workspaces.current;
 	// The page is keyed on its route (CoursesPage).
 	// svelte-ignore state_referenced_locally
@@ -138,11 +137,11 @@
 			return;
 		}
 		const units = course.sections.flatMap((s) => s.units);
-		// This workspace's glosses, under its dictionary settings as they are now.
-		const glosses = courseGlosses(
-			session.caches.courses,
-			session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId }
-		);
+		// This workspace's glosses, in its effective dictionary order once the installed dictionaries are known.
+		await session.dictionaries.ready();
+		const glossWorkspace = session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : null;
+		const order = session.dictionaries.prefs(glossWorkspace).order;
+		const glosses = courseGlosses(session.caches.courses, glossWorkspace ?? { id: view.workspaceId }, order);
 		const met = new Set(state.met);
 		const seed = `${route.course}:${Date.now()}`;
 		// The voice the course view found (AI voice or device voice, shown.ts).
@@ -178,7 +177,7 @@
 					undefined,
 					report,
 					glosses,
-					order()
+					order
 				),
 				loadGrammarItems(points, undefined, report)
 			]);
@@ -231,9 +230,9 @@
 					? lesson.words.map((k) => all.find((w) => w.key === k)).filter((w) => w !== undefined)
 					: [];
 			[info, characters] = await Promise.all([
-				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses, order()),
+				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses, order),
 				lesson.kind === 'script'
-					? loadCharacterInfo(course.language, lesson.characters, undefined, order())
+					? loadCharacterInfo(course.language, lesson.characters, undefined, order)
 					: characters
 			]);
 			stored = info;

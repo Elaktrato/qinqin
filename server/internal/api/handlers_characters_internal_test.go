@@ -24,7 +24,7 @@ func TestCharactersCacheLocksPerLanguage(t *testing.T) {
 	zh.mu.Lock()
 	done := make(chan error, 1)
 	go func() {
-		_, err := c.get(context.Background(), st, "ja")
+		_, err := c.get(context.Background(), st, "ja", "en")
 		done <- err
 	}()
 	select {
@@ -47,7 +47,7 @@ func TestCharactersCacheLocksPerLanguage(t *testing.T) {
 func TestCharactersETagOutlivesOldFormat(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	var c charactersCache
-	p, err := c.get(context.Background(), lexicon.Store{DB: sqlDB}, "ja")
+	p, err := c.get(context.Background(), lexicon.Store{DB: sqlDB}, "ja", "en")
 	if err != nil {
 		t.Fatal(err)
 	}

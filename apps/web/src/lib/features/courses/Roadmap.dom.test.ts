@@ -111,7 +111,7 @@ describe('the course roadmap (#222)', () => {
 		await screen.findByRole('heading', { level: 1, name: 'Test course' });
 		await waitFor(() => expect(vi.mocked(loadWordInfo)).toHaveBeenCalled());
 		const held = vi.mocked(loadWordInfo).mock.calls.at(-1)?.[3];
-		expect(held).toBe(courseGlosses(ctx.session.caches.courses, ws));
+		expect(held).toBe(courseGlosses(ctx.session.caches.courses, ws, ctx.session.dictionaries.prefs(ws).order));
 	});
 
 	it('after the last section, a short guide to free study (#225)', async () => {

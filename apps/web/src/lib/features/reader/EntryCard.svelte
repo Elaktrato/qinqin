@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
-	import { glossLang } from '#lib/i18n/lang.ts';
 	import { tick } from 'svelte';
 	import type { LookupResult } from '#lib/api/types.ts';
 	import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
@@ -91,7 +90,7 @@
 		};
 	});
 	// A plain gloss's `lang`: its dictionary's meaning language (English when unknown).
-	const glossLangOf = (dictionaryId: number): string => glossLang(session?.dictionaries.glossLanguage(dictionaryId));
+	const glossLangOf = (dictionaryId: number): string | undefined => session?.dictionaries.glossLanguage(dictionaryId);
 	const sources = $derived(dictionaryNames(own));
 	let known = $state<PopupStudy>({ mastery: null, decks: 0 });
 	$effect(() => {

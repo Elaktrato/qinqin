@@ -35,7 +35,7 @@ func (s *dictAPI) handleMeasureWordsWords(w http.ResponseWriter, r *http.Request
 			return
 		}
 	}
-	answer, err := counters.Words(r.Context(), s.db, u.ID, req.IDs)
+	answer, err := counters.Words(r.Context(), s.db, u.ID, req.IDs, s.glossPreferenceOf(r, u.ID))
 	if err != nil {
 		writeInternal(w, r, err)
 		return

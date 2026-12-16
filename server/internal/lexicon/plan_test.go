@@ -228,7 +228,7 @@ func TestCharacterQueriesUseIndexes(t *testing.T) {
 				if !ok {
 					t.Fatalf("no characters query for %s", language)
 				}
-				got := plan(t, sqlDB, list, language)
+				got := plan(t, sqlDB, list, "en", language)
 				for _, want := range []string{
 					"SEARCH e USING INDEX sqlite_autoindex_entries_1 (language=? AND kind=?)",
 					"SEARCH f USING INDEX idx_forms_entry (entry_id=?)",

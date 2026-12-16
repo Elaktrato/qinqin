@@ -24,6 +24,32 @@ function entry(extra: Partial<Entry> = {}): Entry {
 }
 
 describe('buildReverseFront', () => {
+	it("carries the glosses' lang only when their dictionaries share one meaning language ", () => {
+		const of = (dictionaryId: number, gloss: string) => ({ ...sense(gloss), dictionaryId });
+		const dicts = (langs: [number, string][]) => ({
+			...dictionaryPrefs(null),
+			hidden: new Set<number>(),
+			glossLanguages: new Map(langs)
+		});
+		const mixed = entry({ senses: [of(2, 'escuela'), of(1, 'school')] });
+		// One Spanish gloss and an English one: no lang of their own.
+		expect(
+			buildReverseFront(
+				mixed,
+				undefined,
+				dicts([
+					[1, 'en'],
+					[2, 'es']
+				])
+			).lang
+		).toBeUndefined();
+		// Both Spanish: es.
+		const spanish = entry({ senses: [of(2, 'escuela'), of(2, 'colegio')] });
+		expect(buildReverseFront(spanish, undefined, dicts([[2, 'es']])).lang).toBe('es');
+		// A dictionary whose language is not known: none.
+		expect(buildReverseFront(spanish, undefined, dicts([])).lang).toBeUndefined();
+	});
+
 	it('uses the first sense group: its pos and at most three glosses', () => {
 		const front = buildReverseFront(
 			entry({

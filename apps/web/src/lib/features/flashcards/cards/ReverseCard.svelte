@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
-	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { onMount } from 'svelte';
@@ -104,7 +104,7 @@
 		{#if front.glosses.length > 0}
 			<ol class="glosses fp-meaning">
 				{#each front.glosses as gloss, i (i)}
-					<li lang={glossLang(front.lang)}>{gloss}</li>
+					<li lang={front.lang}>{gloss}</li>
 				{/each}
 			</ol>
 		{:else}

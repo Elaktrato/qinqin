@@ -6,7 +6,6 @@
 	// Uses FaceAnswer's .fa-glosses and .fa-source.
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { glossLang } from '#lib/i18n/lang.ts';
 	import { Tag } from '#lib/ui/index.ts';
 	import { markLabel } from '#lib/entry/entrySenses.ts';
 	import RichGloss from '#lib/entry/RichGloss.svelte';
@@ -33,7 +32,7 @@
 		<article class="dictionary">
 			<ol class="fa-glosses" tabindex="-1" data-folded-start={start ? '' : undefined}>
 				{#each group.glosses as gloss, glossIndex (glossIndex)}
-					<li lang={glossLang(group.lang)}>
+					<li lang={group.lang}>
 						{#if gloss.mark}<span class="mark">
 								<Tag>{markLabel(gloss.mark)}</Tag>
 							</span>{/if}{#if gloss.rich}<span class="rich">

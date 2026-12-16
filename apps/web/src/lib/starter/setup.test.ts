@@ -9,6 +9,8 @@ import {
 	endTarget,
 	featureChoices,
 	glossChoices,
+	asksMeaning,
+	meaningWrite,
 	meaningOrder,
 	parseSetupUrl,
 	setupHref,
@@ -165,5 +167,27 @@ describe('the meaning language (step 2)', () => {
 				]
 			})
 		).toEqual([{ kind: 'dictionaryOrder', workspace: 12, order: [3, 1, 2] }]);
+	});
+
+	it('asks only a workspace without a dictionary order of its own, whose dictionaries offer more than one language', () => {
+		expect(asksMeaning(dicts, { language: 'ja', storedOrder: [] })).toBe(true);
+		expect(asksMeaning(dicts, { language: 'ja', storedOrder: [2, 1] })).toBe(false);
+		expect(asksMeaning(dicts, { language: 'ko', storedOrder: [] })).toBe(false);
+	});
+
+	it('default kept: no write, the order keeps following the interface language', () => {
+		const ja = { language: 'ja', storedOrder: [] };
+		// A Spanish interface offers Spanish first: keeping it writes nothing.
+		expect(meaningWrite(dicts, ja, defaultGlossChoice(glossChoices(dicts, 'ja'), 'es'), 'es')).toBeNull();
+		// A Japanese interface defaults to English, the order shown anyway: nothing either.
+		expect(meaningWrite(dicts, ja, defaultGlossChoice(glossChoices(dicts, 'ja'), 'ja'), 'ja')).toBeNull();
+		// A changed choice is written.
+		expect(meaningWrite(dicts, ja, 'de', 'es')).toEqual([3, 1, 2]);
+		expect(meaningWrite(dicts, ja, 'en', 'es')).toEqual([1, 2, 3]);
+	});
+
+	it('merges into a stored order: the ids of other dictionaries stay after the chosen ones', () => {
+		expect(meaningWrite(dicts, { language: 'ja', storedOrder: [9, 2] }, 'de', 'es')).toEqual([3, 1, 2, 9]);
+		expect(meaningWrite(dicts, { language: 'ja', storedOrder: [3, 1, 2, 9] }, 'de', 'es')).toBeNull();
 	});
 });

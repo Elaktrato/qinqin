@@ -1,6 +1,7 @@
 package lexicon
 
 import (
+	"cmp"
 	"regexp"
 	"slices"
 	"strings"
@@ -278,6 +279,41 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 		}
 	}
 	return append(out, sensitive...)
+}
+
+// PreferGlossLanguage returns senses with the senses of dictionaries glossed
+// in preferred first, then those glossed in English, then the rest (a
+// sense's GlossLanguage, "" read as en; primary subtags compared, so
+// "zh-Hans" matches "zh"), each part in its given order. A server list that
+// shows one gloss (DisplayGloss) or one per dictionary reads its senses so:
+// a list has no person's dictionary order, and the lowest dictionary id
+// would give an English reader the Spanish JMdict installed first. The
+// slice given is not changed.
+func PreferGlossLanguage(senses []Sense, preferred string) []Sense {
+	want := primaryLanguage(preferred)
+	rank := func(s Sense) int {
+		l := cmp.Or(primaryLanguage(s.GlossLanguage), "en")
+		switch {
+		case l == want:
+			return 0
+		case l == "en":
+			return 1
+		}
+		return 2
+	}
+	out := slices.Clone(senses)
+	slices.SortStableFunc(out, func(a, b Sense) int { return rank(a) - rank(b) })
+	return out
+}
+
+// primaryLanguage is the primary subtag of a language code, lower case
+// ("zh-Hans" -> "zh").
+func primaryLanguage(code string) string {
+	code = strings.ToLower(strings.TrimSpace(code))
+	if i := strings.IndexAny(code, "-_"); i >= 0 {
+		code = code[:i]
+	}
+	return code
 }
 
 // DisplayGloss is the one gloss a list shows for senses (pinned as in

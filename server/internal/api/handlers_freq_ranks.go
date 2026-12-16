@@ -109,10 +109,11 @@ type starterEntryBody struct {
 }
 
 // firstGloss is the one gloss a list shows for e (the sense display rule,
-// docs/contracts/senses: never a folded slang or vulgar line), "" without
-// one.
-func firstGloss(e lexicon.Entry) string {
-	return lexicon.DisplayGloss(e.Senses, "")
+// docs/contracts/senses: never a folded slang or vulgar line), from the
+// dictionaries glossed in glossLanguage first, then English
+// (lexicon.PreferGlossLanguage); "" without one.
+func firstGloss(e lexicon.Entry, glossLanguage string) string {
+	return lexicon.DisplayGloss(lexicon.PreferGlossLanguage(e.Senses, glossLanguage), "")
 }
 
 // handleFrequencyTop serves GET /api/frequency-packs/{id}/top?size=: the
@@ -157,7 +158,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
-	key := starterBodyKey{pack.ID, pack.ContentHash, version, size}
+	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, s.glossPreferenceOf(r, userOf(r).ID)}
 	if body, ok := s.freqTopBodies.get(key); ok {
 		writeRawJSON(w, body)
 		return
@@ -189,7 +190,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 			// The deck shows, and a copy snapshots, the row's kana when it
 			// is a reading of the entry (freq.Written).
 			b.Written = freq.Written(es[i], byID[b.ID])
-			entries = append(entries, starterEntryBody{EntryBase: b, Rank: byID[b.ID].Rank, Gloss: firstGloss(es[i])})
+			entries = append(entries, starterEntryBody{EntryBase: b, Rank: byID[b.ID].Rank, Gloss: firstGloss(es[i], key.gloss)})
 		}
 	}
 	body, err := json.Marshal(struct {
@@ -213,20 +214,31 @@ func writeRawJSON(w http.ResponseWriter, body []byte) {
 }
 
 // starterBodyKey identifies one answer of GET /api/frequency-packs/{id}/top:
-// the pack's content, the lexicon version and the size.
+// the pack's content, the lexicon version, the size and the gloss language
+// its glosses prefer (glossPreference).
 type starterBodyKey struct {
 	pack    int64
 	hash    string
 	lexicon string
 	size    int
+	gloss   string
 }
 
-// starterBodies keeps the latest answer per (pack, size) — the shared
-// response has no per-user data — so a cached deck is not rebuilt from
-// 2000 entry loads per request. An answer under an older key is replaced.
+// starterSlot is where starterBodies keeps an answer: per pack, size and
+// gloss language.
+type starterSlot struct {
+	pack  int64
+	size  int
+	gloss string
+}
+
+// starterBodies keeps the latest answer per (pack, size, gloss language) —
+// the shared response has no per-user data — so a cached deck is not
+// rebuilt from 2000 entry loads per request. An answer under an older key
+// is replaced.
 type starterBodies struct {
 	mu     sync.Mutex
-	bodies map[[2]int64]starterBody
+	bodies map[starterSlot]starterBody
 }
 
 type starterBody struct {
@@ -237,7 +249,7 @@ type starterBody struct {
 func (c *starterBodies) get(key starterBodyKey) ([]byte, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	b, ok := c.bodies[[2]int64{key.pack, int64(key.size)}]
+	b, ok := c.bodies[starterSlot{key.pack, key.size, key.gloss}]
 	if !ok || b.key != key {
 		return nil, false
 	}
@@ -248,7 +260,7 @@ func (c *starterBodies) put(key starterBodyKey, body []byte) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.bodies == nil {
-		c.bodies = map[[2]int64]starterBody{}
+		c.bodies = map[starterSlot]starterBody{}
 	}
-	c.bodies[[2]int64{key.pack, int64(key.size)}] = starterBody{key, body}
+	c.bodies[starterSlot{key.pack, key.size, key.gloss}] = starterBody{key, body}
 }

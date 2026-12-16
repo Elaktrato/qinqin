@@ -6,14 +6,14 @@ import type { Entry } from '#lib/api/types.ts';
 import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
 import { normalizeAnswer } from '#lib/exercises/cloze.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
-import { cardSenses, type CardDictionaries } from './cardView';
+import { cardSenses, shownGlossesLang, type CardDictionaries } from './cardView';
 
 export interface ReverseFront {
 	/** Parts of speech of the first sense group. */
 	pos: string[];
 	/** Up to three glosses. */
 	glosses: string[];
-	/** The language of their dictionary's meanings (their `lang`); absent when unknown (English). */
+	/** The language of their dictionaries' meanings (their `lang`); absent when unknown or mixed. */
 	lang?: string;
 }
 
@@ -28,14 +28,19 @@ const MAX_GLOSSES = 3;
  */
 export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDictionaries): ReverseFront {
 	const units = unitsOf(cardSenses(entry, dicts), pinned);
-	const first = units[0];
-	const lang = first === undefined ? undefined : dicts?.glossLanguages.get(first.of.dictionaryId);
-	const withLang = (front: ReverseFront): ReverseFront => (lang === undefined ? front : { ...front, lang });
+	// The glosses' `lang` only when every dictionary they come from shares one meaning language.
+	const withLang = (front: ReverseFront, shown: typeof units): ReverseFront => {
+		const lang = shownGlossesLang(shown, MAX_GLOSSES, dicts);
+		return lang === undefined ? front : { ...front, lang };
+	};
 	if (entry.senseGroups === undefined || entry.senseGroups.length === 0) {
-		return withLang({ pos: [], glosses: shownGlosses(units, MAX_GLOSSES) });
+		return withLang({ pos: [], glosses: shownGlosses(units, MAX_GLOSSES) }, units);
 	}
+	const first = units[0];
 	if (first === undefined) return { pos: [], glosses: [] };
-	return withLang({ pos: [...first.of.pos], glosses: first.glosses.slice(0, MAX_GLOSSES) });
+	return withLang({ pos: [...first.of.pos], glosses: first.glosses.slice(0, MAX_GLOSSES) }, [
+		{ ...first, folded: false }
+	]);
 }
 
 /** The accepted typed answers (normalised): written, forms and variants. */
