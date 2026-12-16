@@ -162,4 +162,20 @@ describe('CharacterOrigin (#230)', () => {
 			expect(d.querySelector('path')?.getAttribute('clip-path')).toBe(`url(#${ids[i]})`);
 		}
 	});
+
+	it('scopes references to ids the drawing does not define, in any case and quoting', async () => {
+		getEntryOrigin.mockResolvedValue(null);
+		getEntryGlyphForms.mockResolvedValue([
+			{
+				...horseForms[0],
+				svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L5 5" fill="URL(' #elsewhere')"/><use href="#other"/></svg>`
+			}
+		]);
+		const view = open({ written: '馬' });
+		const drawing = await view.findByRole('img', { name: 'Oracle bone script form of 馬' });
+		const fill = drawing.querySelector('path')?.getAttribute('fill') ?? '';
+		const href = drawing.querySelector('use')?.getAttribute('href') ?? '';
+		expect(fill).toMatch(/#.+-oracle-elsewhere/);
+		expect(href).toMatch(/^#.+-oracle-other$/);
+	});
 });
