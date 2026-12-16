@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Simplified Chinese (#146). app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">更换服务器</string>
+    <string name="lookup_in_qinqin">在 qinqin 中查词</string>
+    <!-- The home-screen widget and the app shortcuts (#468). -->
+    <string name="shortcut_study">学习</string>
+    <string name="shortcut_look_up">查词</string>
+    <string name="shortcut_add_word">添加单词</string>
+    <string name="widget_label">今日学习</string>
+    <string name="widget_description">显示现在待复习的卡片、今天剩余的新卡片和连续学习天数，并附有“查词”和“添加单词”按钮。</string>
+    <string name="widget_due">待复习</string>
+    <string name="widget_new">新卡片</string>
+    <string name="widget_streak_preview">天连续学习</string>
+    <string name="widget_open_to_update">打开以更新</string>
+    <string name="widget_updated">%1$s 更新</string>
+    <string name="widget_look_up">查词</string>
+    <string name="widget_add_word">添加单词</string>
+    <string name="widget_a11y_counts">%1$s：%2$s，%3$s，%4$s。%5$s。打开学习。</string>
+    <string name="widget_a11y_stale">%1$s：打开以更新。打开学习。</string>
+    <plurals name="widget_streak">
+        <item quantity="other">天连续学习</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="other">%d 张卡片待复习</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="other">今天还剩 %d 张新卡片</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="other">连续学习 %d 天</item>
+    </plurals>
+</resources>

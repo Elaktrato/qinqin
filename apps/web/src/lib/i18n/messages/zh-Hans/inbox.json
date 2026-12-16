@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "好友请求、加油、回复和小组消息会显示在这里。",
+	"inbox.empty.title": "没有新消息",
+	"inbox.group.earlier": "更早",
+	"inbox.group.today": "今天",
+	"inbox.group.week": "本周",
+	"inbox.item.announcement": "公告：{title}",
+	"inbox.item.challengeHalfway": "{group}：“{challenge}”已进行到一半",
+	"inbox.item.challengeLastDay": "{group}：“{challenge}”的最后一天",
+	"inbox.item.challengeStart": "{group}：“{challenge}”今天开始",
+	"inbox.item.cheer": "{name}为你加油",
+	"inbox.item.correctionAccepted": "你对“{word}”的纠错已被采纳",
+	"inbox.item.deckComment": "{count, plural, other {“{deck}”有 # 条新评论，最新来自{name}}}",
+	"inbox.item.deckReply": "{name}回复了你在“{deck}”下的评论",
+	"inbox.item.friendRequest": "{name}想加你为好友",
+	"inbox.item.journalComment": "{count, plural, other {你分享的日记有 # 条新评论，最新来自{name}}}",
+	"inbox.item.journalCorrection": "{count, plural, other {{name}对你的日记提出了 # 条修改建议}}",
+	"inbox.item.studyTogether": "{name}邀请你一起学习",
+	"inbox.item.upvote": "{count, plural, other {# 人为你对“{word}”的助记点赞}}",
+	"inbox.markAll": "全部标为已读",
+	"inbox.settings": "选择要接收的通知",
+	"inbox.unread": "未读"
+}

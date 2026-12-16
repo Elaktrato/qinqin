@@ -1,0 +1,31 @@
+# Review record: Simplified Chinese interface catalogue (zh-Hans, #146)
+
+## First catalogue (2026-12-16, v0.14)
+
+**Agent translation and agent reviews only; no person has reviewed these strings.** The owner asked for the language
+knowing that nobody who reads Chinese is available to review it; a native reader's pass is still wanted (#146).
+
+- **Draft.** The 8,451 web strings were drafted in 15 chunks of about 560 keys by translator agents
+  (`general-purpose` subagents, no person), each with the English, the translator notes, the glossary
+  ([GLOSSARY.md](GLOSSARY.md)) and the app's source for context. Each chunk passed the catalogue's parity check
+  (arguments, tags, Chinese's single plural category `other`) and a scan for Traditional characters and half-width
+  punctuation after Chinese before it was accepted.
+- **Terms settled across chunks.** The drafts disagreed on a few recurring terms; the decisions are the glossary's
+  section "Settled after the first draft" (纠错 for dictionary corrections, 密码短语, 督促 for friends' nudges,
+  管理员 for moderators, 音高重音, 许可协议, 服务器密钥 / 机密 / API 密钥, 闲置账户).
+- **First review.** Every chunk was read again by a second agent acting as a native mainland teacher of Chinese and
+  Japanese who localises software, at the bar of a first review (meaning, natural Chinese, glossary, Traditional or
+  Japanese-only forms, labels quoted in hints matching the real control). 341 strings changed, applied by script only
+  where the reviewed text was still current. Recurring fixes: the settled terms above, 许可证 → 许可协议,
+  到期 → 待复习 / 下次复习, 排程 (Taiwan usage) → 复习计划, quoted settings paths named as on screen, 已不再安装 →
+  已被卸载, two report reasons that had been swapped (`safety.reason.other`, `safety.reason.personalInfo`).
+- **Coordinator decisions after the review.** `admin.section.inactivity` 闲置账户 (as the page); the OIDC field stays
+  “Issuer URL” in `apiError.providerDiscoveryFailed`; `widgets.summary.description` says 熟词 (as the stats);
+  `admin.aiServer.budget.field` “{what}（每月）” (reads with “token 数”); the card state In review is 复习 (Anki
+  zh-CN), not 复习中 (being reviewed now).
+- **Kept on purpose.** `courses.choose.script.traditional` and `settings.script.traditional` show 繁體字 in Traditional
+  characters (study text naming the script). The default deck “General” is 通用.
+- **Mails and Android.** `server/internal/mail/messages/zh-Hans.json` and
+  `apps/android/android/app/src/main/res/values-b+zh+Hans/strings.xml` were written with the web catalogue's terms
+  (登录验证码, 两步验证码, 通行密钥, 访问令牌, 异地备份, “设置”>“服务器管理”, 待复习, 连续学习); the Android first-run screen
+  takes its strings from the web catalogue.

@@ -1,6 +1,6 @@
 # Translating qinqin
 
-qinqin's interface is English today, but every string the web app shows comes from one message catalogue, so adding a language is a new catalogue folder and a human translation — no code changes. Each person chooses their language in Settings → Account (Language, Interface language; "Browser default" follows the browser), and each workspace may choose its own in Settings → Workspaces (Interface language; "Use my account setting" is the default); the server's mails follow the same settings. The exact rules are `docs/contracts/i18n/README.md`; this page is the translator's summary.
+qinqin's interface speaks English, German, Japanese and Simplified Chinese (`zh-Hans`). Every string the web app shows comes from one message catalogue, so adding a language is a new catalogue folder and a human translation — no code changes. Each person chooses their language in Settings → Account (Language, Interface language; "Browser default" follows the browser), and each workspace may choose its own in Settings → Workspaces (Interface language; "Use my account setting" is the default); the server's mails follow the same settings. The exact rules are `docs/contracts/i18n/README.md`; this page is the translator's summary.
 
 ## Adding a language
 
@@ -8,7 +8,9 @@ qinqin's interface is English today, but every string the web app shows comes fr
 2. Nothing to register in code: the folder is the registration. The list of interface languages is the catalogue folders with an `index.ts` (`catalogueLanguages` in `apps/web/src/lib/i18n/negotiate.ts`), so the new language is negotiable and appears in both language settings (Account and Workspaces) once the folder is there.
 3. Run the catalogue test (`npx vitest run src/lib/i18n` in `apps/web`): it checks that every key exists in English with the same arguments and tags, that every plural has exactly your language's CLDR categories, and that no retired key is used. The pseudo-locale test shows any text that is still hard-coded English.
 4. Mails: copy `server/internal/mail/messages/en.json` to `<lang>.json` in the same folder and translate the subjects and bodies (reset link, sign-in code, second-step code, address confirmation, test mail, address changed); `go test ./internal/mail` checks them. A subject never contains the code or the link.
-5. Android: generate `values-<lang>/strings.xml` with the reference converter (from `apps/web`): `node scripts/i18n-android.mjs src/lib/i18n/messages/<lang> src/lib/i18n/messages/en src/lib/i18n/messages/notes > values-<lang>/strings.xml`.
+5. Android: generate `values-<lang>/strings.xml` with the reference converter (from `apps/web`): `node scripts/i18n-android.mjs src/lib/i18n/messages/<lang> src/lib/i18n/messages/en src/lib/i18n/messages/notes > values-<lang>/strings.xml`. A tag with a script gets Android's `b+` folder name: `zh-Hans` is `values-b+zh+Hans`.
+
+Each translated language keeps a glossary and a review record in `docs/i18n/<lang>/` (`GLOSSARY.md`, `REVIEW.md`).
 
 No machine bulk translation is ever committed: a translation is reviewed by someone who reads the language. Product names, dictionary and pack names, licences, attributions and book data are never translated.
 

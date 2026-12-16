@@ -271,7 +271,8 @@ describe('Settings → Account: interface language', () => {
 			'Browser default (English)',
 			'English',
 			'Deutsch',
-			'日本語'
+			'日本語',
+			'简体中文'
 		]);
 		expect(select.value).toBe('');
 	});

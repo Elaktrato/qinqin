@@ -26,6 +26,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The interface in Simplified Chinese (#146).** qinqin now speaks 简体中文: the web app, the server's mails, the
+  Android widget and shortcuts, and the Android first-run screen. A browser or phone set to mainland Chinese gets it
+  by default; anyone can choose it in Settings → Account (Interface language) or per workspace. Translated and
+  reviewed by AI agents acting as native teachers; no person has reviewed it yet (`docs/i18n/zh-Hans/`).
 - **Sign in with GitHub, Discord or X (#343).** Server admin → Sign-in has a **Service** choice when adding one:
   OpenID Connect as before, or GitHub, Discord or X, which need only the client ID and secret of an app registered at
   the service. They follow the same rules as the other sign-in services (linking only while signed in, new accounts
