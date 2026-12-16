@@ -57,6 +57,8 @@ export interface WorkerConfig {
 	 * fetches only those of the languages this device used (shellLanguages.ts). Empty: every one.
 	 */
 	catalogues?: Readonly<Record<string, string>>;
+	/** The languages whose catalogue lacks keys in this build, so the page loads English with it. */
+	incompleteCatalogues?: readonly string[];
 }
 
 /** One `$app/manifest` entry: a path below the app's root. */
@@ -123,7 +125,7 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 				onInstall(
 					{ caches: scope.caches, fetch: (r) => scope.fetch(r), origin },
 					config.version,
-					precacheList(shellUrls, config.catalogues ?? {}, used)
+					precacheList(shellUrls, config.catalogues ?? {}, used, config.incompleteCatalogues)
 				)
 			)
 		);

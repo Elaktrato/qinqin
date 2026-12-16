@@ -75,7 +75,7 @@ async function firstMatch(previous: readonly CacheLike[], url: string): Promise<
 	return undefined;
 }
 
-function immutableResponse(res: Response): boolean {
+export function immutableResponse(res: Response): boolean {
 	return /(^|,)\s*immutable\s*(,|$)/i.test(res.headers.get('Cache-Control') ?? '');
 }
 

@@ -2,4 +2,6 @@
 declare module 'virtual:qinqin-catalogue-files' {
 	const files: Readonly<Record<string, string>>;
 	export default files;
+	/** The languages whose catalogue lacks keys of the English one (the page loads English as their fallback). */
+	export const incomplete: readonly string[];
 }

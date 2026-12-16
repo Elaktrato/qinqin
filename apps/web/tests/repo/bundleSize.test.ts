@@ -1,7 +1,8 @@
 // Stroke-order data is a package served by the server (/hanzi/...), not part of
 // the web bundle (v0.4.0 prep, item 5). These checks keep it out.
-import { catalogueFiles } from '../../scripts/sw-catalogues.mjs';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { catalogueFiles, incompleteLanguages } from '../../scripts/sw-catalogues.mjs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -117,5 +118,16 @@ describe('the service worker knows each catalogue chunk', () => {
 			// The map entry itself (`de:"/_app/…"`), not only the path, which the precache list names anyway.
 			expect(worker.includes(`${lang}:\`${file}\``) || worker.includes(`${lang}:"${file}"`), lang).toBe(true);
 		}
+	});
+});
+
+describe('incompleteLanguages', () => {
+	it('names the languages whose catalogue lacks English keys', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'catalogues-'));
+		for (const [lang, keys] of Object.entries({ en: ['a', 'b'], de: ['a', 'b'], ja: ['a'] })) {
+			mkdirSync(join(dir, lang));
+			writeFileSync(join(dir, lang, 'x.json'), JSON.stringify(Object.fromEntries(keys.map((k) => [k, k]))));
+		}
+		expect(incompleteLanguages(['en', 'de', 'ja'], dir)).toEqual(['ja']);
 	});
 });

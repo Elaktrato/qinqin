@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { FakeCacheStorage } from '../../testing/fakeCaches';
 import { writePushTexts } from './pushTexts';
-import { recordShellLanguages } from './shellLanguages';
+import { readShellLanguages, recordShellLanguages } from './shellLanguages';
 import { apiOriginOf, shellLists, startWorker, type FetchEv, type SwEv, type SwScope } from './worker';
 
 const ORIGIN = 'https://qinqin.example';
@@ -60,7 +60,9 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 		const fetched: string[] = [];
 		const { scope, caches, emit } = fakeScope(async (req) => {
 			fetched.push(new URL(req.url).pathname);
-			return new Response(new URL(req.url).pathname);
+			return new Response(new URL(req.url).pathname, {
+				headers: { 'Cache-Control': 'max-age=31536000, immutable' }
+			});
 		});
 		await recordShellLanguages(caches, ['de'], Date.now());
 		const de = '/_app/immutable/chunks/de.js';
@@ -77,6 +79,41 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 		emit('fetch', fev);
 		expect(await (await responded())!.text()).toBe(ja);
 		expect(shell.entries.has(`${ORIGIN}${ja}`)).toBe(true);
+	});
+
+	it('the record of languages survives an update: install and activate leave it', async () => {
+		const { scope, caches, emit } = fakeScope(async (req) => new Response(new URL(req.url).pathname));
+		await recordShellLanguages(caches, ['ja'], Date.now());
+		await caches.open('qinqin-shell-old');
+		startWorker(scope, config);
+		for (const type of ['install', 'activate']) {
+			const { waited, ev } = waitable();
+			emit(type, ev);
+			await Promise.all(waited);
+		}
+		expect(await readShellLanguages(caches, Date.now())).toEqual(new Set(['ja']));
+		expect(await caches.keys()).not.toContain('qinqin-shell-old');
+	});
+
+	it('install keeps English when a used language lacks keys in the new build', async () => {
+		const fetched: string[] = [];
+		const { scope, caches, emit } = fakeScope(async (req) => {
+			fetched.push(new URL(req.url).pathname);
+			return new Response('x');
+		});
+		await recordShellLanguages(caches, ['de'], Date.now());
+		const de = '/_app/immutable/chunks/de.js';
+		const en = '/_app/immutable/chunks/en.js';
+		startWorker(scope, {
+			...config,
+			build: [...config.build, de, en],
+			catalogues: { de, en },
+			incompleteCatalogues: ['de']
+		});
+		const { waited, ev } = waitable();
+		emit('install', ev);
+		await Promise.all(waited);
+		expect(fetched).toEqual(expect.arrayContaining([de, en]));
 	});
 
 	it('install precaches every catalogue when no language is recorded', async () => {

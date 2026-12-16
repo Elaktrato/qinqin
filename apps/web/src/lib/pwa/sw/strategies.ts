@@ -4,6 +4,7 @@
 
 import { normalizeUrl, type Kind } from './classify';
 import { scrubForCache } from './scrub';
+import { immutableResponse } from './lifecycle';
 import { REVOKED_CACHE, requestCredential, revokedKey } from './partition';
 
 export const HANZI_CACHE = 'qinqin-hanzi-v1';
@@ -200,7 +201,9 @@ async function shellRequest(req: Request, d: Deps): Promise<Response> {
 	const hit = await cache.match(key);
 	if (hit) return hit;
 	const res = await d.fetch(req);
-	if (res.status === 200 && IMMUTABLE_FILE.test(pathname)) {
+	// Only a copy the server marked immutable: a server newer than this worker answers an unknown path with the SPA
+	// entry, also a 200.
+	if (res.status === 200 && IMMUTABLE_FILE.test(pathname) && immutableResponse(res)) {
 		await cache.put(key, res.clone()).catch(() => undefined);
 	}
 	return res;

@@ -63,6 +63,15 @@ describe('precacheList', () => {
 		]);
 	});
 
+	it('keeps English when a used language lacks keys in this build', () => {
+		expect(precacheList(shell, catalogues, new Set(['de']), ['de'])).toEqual([
+			'/_app/immutable/a.js',
+			'/_app/immutable/de.js',
+			'/_app/immutable/en.js'
+		]);
+		expect(precacheList(shell, catalogues, new Set(['de']), ['ja'])).not.toContain('/_app/immutable/en.js');
+	});
+
 	it('keeps every file without a record or without the catalogue list', () => {
 		expect(precacheList(shell, catalogues, null)).toEqual(shell);
 		expect(precacheList(shell, {}, new Set(['de']))).toEqual(shell);

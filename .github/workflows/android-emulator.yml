@@ -114,9 +114,9 @@ jobs:
       - name: Build server
         run: apps/android/e2e/build-server.sh "$RUNNER_TEMP/qinqin"
 
-      # The app: the first-run screen, cap sync, the `minified` APK (the release's R8 shrinking in a debuggable build
-      # signed with the debug key, app/build.gradle), so the run proves the keep rules of what ships. Maven Central answers 429 to shared runner addresses
-      # now and then: the dependencies are cached, and a build that failed on the network is tried again (twice);
+      # The app: the first-run screen, cap sync, the `minified` APK (R8 shrinking and renaming as in the release, in a
+      # debuggable build signed with the debug key, app/build.gradle), so a missing keep rule fails here. Maven Central
+      # answers 429 to shared runner addresses now and then: the dependencies are cached, and a build that failed on the network is tried again (twice);
       # any other failure (a compile error, a unit test) stops at once.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

@@ -1,4 +1,4 @@
-// The emulator job's driver (#35): runs against a booted emulator with the debug APK built, drives the real app
+// The emulator job's driver (#35): runs against a booted emulator with the app's APK built (CI: the `minified` one), drives the real app
 // through adb and the WebView's DevTools socket, and prints a JSON summary (also e2e-out/summary.json).
 //
 //   E2E_BIN=<qinqin binary> E2E_APK=<app-minified.apk or app-debug.apk> node apps/android/e2e/drive.mjs

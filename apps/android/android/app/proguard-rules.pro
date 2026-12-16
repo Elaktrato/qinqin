@@ -9,4 +9,3 @@
 
 # Readable stack traces: file names and line numbers stay; mapping.txt maps the renamed library classes back.
 -keepattributes SourceFile,LineNumberTable
--renamesourcefileattribute SourceFile

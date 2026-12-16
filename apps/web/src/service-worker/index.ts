@@ -2,7 +2,12 @@
 // in the tested modules under src/lib/pwa/sw/ (see worker.ts).
 import { version } from '$app/env';
 import { assets, immutable } from '$app/manifest';
-import catalogues from 'virtual:qinqin-catalogue-files';
+import catalogues, { incomplete } from 'virtual:qinqin-catalogue-files';
 import { shellLists, startWorker, type SwScope } from '#lib/pwa/sw/worker.ts';
 
-startWorker(self as unknown as SwScope, { version, catalogues, ...shellLists(immutable, assets) });
+startWorker(self as unknown as SwScope, {
+	version,
+	catalogues,
+	incompleteCatalogues: incomplete,
+	...shellLists(immutable, assets)
+});

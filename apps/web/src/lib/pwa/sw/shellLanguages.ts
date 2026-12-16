@@ -10,7 +10,8 @@
 
 import type { CacheStorageLike } from './strategies';
 
-export const SHELL_LANGUAGES_CACHE = 'qinqin-shell-languages-v1';
+/** Not under `qinqin-shell-` (lifecycle.ts SHELL_PREFIX): an activate deletes every other cache of that name. */
+export const SHELL_LANGUAGES_CACHE = 'qinqin-languages-v1';
 /** An unused address: the entry is never fetched, only matched. */
 export const SHELL_LANGUAGES_URL = 'https://shell-languages.invalid/v1';
 
@@ -19,6 +20,8 @@ export const SHELL_LANGUAGE_TTL_MS = 30 * 24 * 3_600_000;
 
 /** Language code → when a page last started in it (ms). */
 type Seen = Record<string, number>;
+
+const ENGLISH = 'en';
 
 const LANG = /^[a-z]{2,3}(-[A-Za-z0-9]+)?$/;
 
@@ -76,17 +79,21 @@ export async function readShellLanguages(caches: CacheStorageLike, now: number):
 
 /**
  * precacheList: the shell URLs to fetch at install. The catalogue chunks (`catalogues`, language → URL) of languages
- * not in `used` are left out; `used` null keeps every one.
+ * not in `used` are left out; `used` null keeps every one. English stays when a used language is `incomplete` in this
+ * build (it lacks keys, so the page loads English as its fallback): the record describes the older build.
  */
 export function precacheList(
 	shellUrls: readonly string[],
 	catalogues: Readonly<Record<string, string>>,
-	used: ReadonlySet<string> | null
+	used: ReadonlySet<string> | null,
+	incomplete: readonly string[] = []
 ): string[] {
 	if (used === null) return [...shellUrls];
+	const keep = new Set(used);
+	if (incomplete.some((lang) => used.has(lang))) keep.add(ENGLISH);
 	const skip = new Set(
 		Object.entries(catalogues)
-			.filter(([lang]) => !used.has(lang))
+			.filter(([lang]) => !keep.has(lang))
 			.map(([, url]) => url)
 	);
 	return shellUrls.filter((url) => !skip.has(url));

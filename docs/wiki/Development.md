@@ -453,13 +453,13 @@ npm run check            # tsc
 npm run assemble         # builds the first-run screen, cap sync, ./gradlew assembleDebug
 # the APK: android/app/build/outputs/apk/debug/app-debug.apk
 cd android && ./gradlew --no-daemon testDebugUnitTest   # JVM tests
-./gradlew --no-daemon assembleMinified                  # (in android/) the release's R8 shrinking, debuggable, debug key
+./gradlew --no-daemon assembleMinified                  # (in android/) R8 shrinking as in the release, debuggable
 ```
 
 The release build is shrunk by R8 (code and unused resources). Capacitor's consumer rules keep its plugins, and
 `android/app/proguard-rules.pro` keeps the shell's own package. The emulator job installs the `minified` build type
-(the same shrinking in a debuggable build signed with the debug key), so a keep rule that is missing fails there
-before a release. Not shrunk: the debug build. A class found only by reflection needs a keep rule in
+(the release's shrinking and renaming in a debuggable build signed with the debug key), so a keep rule that is missing
+fails there before a release. Being debuggable, it skips R8's optimizations; those run only in the release build. Not shrunk: the debug build. A class found only by reflection needs a keep rule in
 `proguard-rules.pro`.
 
 The emulator job's driver (`apps/android/e2e/drive.mjs`, run by `android-emulator.yml`) attaches to the WebView

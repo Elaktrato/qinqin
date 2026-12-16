@@ -5,6 +5,7 @@
 // client's output folder, so the client's Vite manifest is there to read.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { MESSAGES_DIR, readCatalogue } from './catalogue.mjs';
 
 export const CATALOGUE_FILES_ID = 'virtual:qinqin-catalogue-files';
 const RESOLVED = `\0${CATALOGUE_FILES_ID}`;
@@ -23,7 +24,22 @@ export function catalogueFiles(manifest) {
 	return out;
 }
 
-/** `import catalogues from 'virtual:qinqin-catalogue-files'` in the service worker's build. */
+/**
+ * The languages of `langs` whose catalogue in `dir` lacks keys of the English one: the page loads English along with
+ * them (src/lib/i18n/index.ts needsEnglish), so the worker must keep English too.
+ */
+export function incompleteLanguages(langs, dir = MESSAGES_DIR) {
+	const english = Object.keys(readCatalogue(join(dir, 'en')));
+	return langs.filter((lang) => {
+		const own = readCatalogue(join(dir, lang));
+		return lang !== 'en' && english.some((k) => !(k in own));
+	});
+}
+
+/**
+ * `import catalogues, { incomplete } from 'virtual:qinqin-catalogue-files'` in the service worker's build: the chunk of
+ * each language, and the languages that need English as their fallback.
+ */
 export function swCataloguesPlugin() {
 	return {
 		name: 'qinqin-sw-catalogues',
@@ -36,11 +52,12 @@ export function swCataloguesPlugin() {
 			const path = join(outDir, '.vite', 'manifest.json');
 			if (this.environment?.name !== 'serviceWorker' || !existsSync(path)) {
 				// The dev server and any other build: no client manifest to read.
-				return 'export default {};\n';
+				return 'export default {};\nexport const incomplete = [];\n';
 			}
 			const files = catalogueFiles(JSON.parse(readFileSync(path, 'utf8')));
 			if (Object.keys(files).length === 0) throw new Error(`sw-catalogues: no catalogue chunks in ${path}`);
-			return `export default ${JSON.stringify(files)};\n`;
+			const incomplete = incompleteLanguages(Object.keys(files));
+			return `export default ${JSON.stringify(files)};\nexport const incomplete = ${JSON.stringify(incomplete)};\n`;
 		}
 	};
 }
