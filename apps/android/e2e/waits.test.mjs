@@ -1,7 +1,9 @@
 // The driver's waits (#594): conditions with deadlines instead of fixed pauses.
 import { describe, expect, it } from 'vitest';
 import {
+	STORAGE_COMMIT_MS,
 	baseline,
+	commitWindowLeft,
 	ended,
 	gone,
 	parsePidof,
@@ -191,5 +193,19 @@ describe('baseline, rideOutPhases', () => {
 			{ probeGms: reader([hiccup]), probeApp: reader([hiccup]), gmsWait: quick, appWait: quick }
 		);
 		await expect(phases(list)).resolves.toMatchObject({ reached: [], missed: 'Google Play services to restart' });
+	});
+});
+
+describe('commitWindowLeft', () => {
+	it('is the rest of the window after a write, and nothing once it passed or with no write', () => {
+		expect(commitWindowLeft(1_000, 2_000)).toBe(STORAGE_COMMIT_MS - 1_000);
+		expect(commitWindowLeft(1_000, 1_000 + STORAGE_COMMIT_MS)).toBe(0);
+		expect(commitWindowLeft(1_000, 99_000)).toBe(0);
+		expect(commitWindowLeft(undefined, 5)).toBe(0);
+		expect(commitWindowLeft(0, 100, 500)).toBe(400);
+	});
+
+	it('outlasts Chromium’s 5 s localStorage commit delay', () => {
+		expect(STORAGE_COMMIT_MS).toBeGreaterThan(5_000);
 	});
 });

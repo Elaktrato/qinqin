@@ -35,7 +35,7 @@ import {
 import { addBook, addCards, apiLogin, resilient, reviewsOf, setBar } from './common.mjs';
 import { navigationBarTop, statusBarBottom, underNavigationBar } from '../chrome.mjs';
 import { actionsOpenScreens, placeWidget, shellRule, widgetWhen } from './widget.mjs';
-import { newDocument, radiosOn, resendWindow } from '../app.mjs';
+import { newDocument, radiosOn, resendWindow, wroteLocalStorage } from '../app.mjs';
 import { steady } from '../waits.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む'];
@@ -550,6 +550,7 @@ async function offlineDictionary(ctx, B) {
 		await ctx.cdp.eval(
 			`localStorage.setItem('qinqin.workspace', ${jsLiteral(String(B.ws.ja))}); location.assign('/settings?tab=data')`
 		);
+		wroteLocalStorage(ctx);
 		const keep = find.named('Japanese mini dictionary (sample)', '[role=switch]');
 		await waitFor('the keep switch', () => ctx.cdp.eval(`!!(${keep})`), { timeout: 40_000, interval: 500 });
 		await click(ctx.cdp, keep);

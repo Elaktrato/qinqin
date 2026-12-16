@@ -14,6 +14,7 @@ import {
 	phases,
 	rideOutPhases,
 	sleep,
+	commitWindowLeft,
 	steady,
 	waitFor
 } from './waits.mjs';
@@ -137,8 +138,21 @@ export async function resendWindow(cdp) {
 	await waitFor('an empty outbox', async () => (await outboxCount(cdp)) <= 0, { timeout: 30_000, interval: 500 });
 }
 
+/** Call right after the driver wrote localStorage in the page (a token, a workspace): see waits.mjs commitWindowLeft. */
+export function wroteLocalStorage(ctx) {
+	ctx.localStorageWrittenAt = Date.now();
+}
+
+/** Before a planned force-stop: the rest of the commit window of the last localStorage write, if any is left. */
+export async function storageCommitted(ctx) {
+	const left = commitWindowLeft(ctx.localStorageWrittenAt, Date.now());
+	if (left > 0) await sleep(left); // commit window: Chromium gives the page no signal when it has written to disk
+	return left;
+}
+
 /** Relaunches the app (cold) and returns { cdp, totalTimeMs, renderMs }: renderMs = until the server's page has text. */
 export async function coldStart(ctx, label) {
+	await storageCommitted(ctx);
 	await stopped();
 	const l = launch();
 	const cdp = await connectPage(ctx.ORIGIN + '/', { timeout: 90_000 });

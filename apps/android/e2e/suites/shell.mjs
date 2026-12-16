@@ -5,7 +5,17 @@
 // the suites after it, whatever step this one ended on.
 import { jsLiteral } from '../jsLiteral.mjs';
 import { PKG, adb, appPid, connectPage, screenshot, waitFor } from '../lib.mjs';
-import { airplaneOn, bodyText, launch, outboxCount, radiosOn, rendered, resendWindow, stopped } from '../app.mjs';
+import {
+	airplaneOn,
+	bodyText,
+	launch,
+	outboxCount,
+	radiosOn,
+	rendered,
+	resendWindow,
+	stopped,
+	storageCommitted
+} from '../app.mjs';
 import { SW_STATE } from '../diagnose.mjs';
 import { reviewEvents } from '../server.mjs';
 import { FRAMES, steady } from '../waits.mjs';
@@ -348,6 +358,7 @@ export async function run(ctx) {
 			before = (await ctx.cdp.eval(MEASURE)).caches;
 		}
 		ctx.cdp.close();
+		await storageCommitted(ctx);
 		await stopped();
 		const trim = adb(['shell', 'pm', 'trim-caches', '9999999999999'], { soft: true });
 		const c = await ctx.coldStart('online');

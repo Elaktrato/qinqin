@@ -185,3 +185,15 @@ export const OUTBOX_COUNT = `(async () => {
 		};
 	});
 })()`;
+
+/**
+ * STORAGE_COMMIT_MS: how long Chromium may hold a localStorage write in memory before it commits it to disk (its
+ * commit delay is 5 s, rate-limited). A force-stop inside that window loses the write: the extended run on 372ee654
+ * cold-started three times within about a second of the perf learner's sign-in and came back signed out. The page
+ * gets no signal for the commit, so a planned stop waits out the window instead of waiting for an event.
+ */
+export const STORAGE_COMMIT_MS = 6_000;
+
+/** commitWindowLeft: the ms left of the commit window of a localStorage write at `writtenAt` (none: 0). */
+export const commitWindowLeft = (writtenAt, now, windowMs = STORAGE_COMMIT_MS) =>
+	writtenAt == null ? 0 : Math.max(0, writtenAt + windowMs - now);

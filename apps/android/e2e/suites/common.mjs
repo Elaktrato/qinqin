@@ -9,6 +9,7 @@ import { waitFor } from '../lib.mjs';
 import { pulled } from '../server.mjs';
 import { find } from '../finders.mjs';
 import { MARK_DOCUMENT } from '../waits.mjs';
+import { wroteLocalStorage } from '../app.mjs';
 
 /**
  * The packs the touch suite needs: a strokes pack of two characters with two straight strokes each (hanzi-writer format: 1024 box, y up, baseline
@@ -285,6 +286,7 @@ export async function useLearner(ctx, user) {
 		localStorage.setItem('qinqin.token', ${jsLiteral(await appSessionToken(ctx.HOST, user.username, user.password))});
 		location.assign('/');
 	})()`);
+	wroteLocalStorage(ctx);
 	await waitFor(
 		'Home after the switch',
 		async () =>
