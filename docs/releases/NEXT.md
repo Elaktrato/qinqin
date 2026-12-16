@@ -33,7 +33,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your own network, the app now runs the web app built into it, which Android lets keep its files and your cards
   offline: it starts, studies and looks words up without the server, as on an https server. It signs in with a
   session token instead of the cookie and follows the app's version, so update the app with the server. An https
-  server is unchanged. Servers allow the app with the new `QINQIN_APP_ORIGINS` (on by default; `none` turns it off).
+  server is unchanged. An app that already used such a server moves over once nothing waits to be sent, the next time it
+  goes to the background; you then sign in once more. Servers allow the app with the new `QINQIN_APP_ORIGINS` (on by default; `none` turns it off).
 - **A German or Japanese interface starts with less to download (#592).** The app no longer waits for the English
   texts (about 140 KB compressed) before it starts, except as a fallback for a language that is missing some texts.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,

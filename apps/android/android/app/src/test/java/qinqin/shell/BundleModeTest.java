@@ -43,15 +43,23 @@ public class BundleModeTest {
     }
 
     @Test
-    public void theModeChangesOnlyOnceTheOutboxIsEmpty() {
+    public void intoTheBundleOnlyOnceTheServerSaidYesAndTheOutboxIsEmpty() {
         BundleMode.Mode server = BundleMode.Mode.SERVER;
-        BundleMode.Mode bundled = BundleMode.Mode.BUNDLED;
+        assertEquals(BundleMode.Mode.BUNDLED, BundleMode.decide(LAN, BundleMode.Compat.OK, server, 0));
         assertEquals(server, BundleMode.decide(LAN, BundleMode.Compat.OK, server, null));
         assertEquals(server, BundleMode.decide(LAN, BundleMode.Compat.OK, server, 3));
-        assertEquals(bundled, BundleMode.decide(LAN, BundleMode.Compat.OK, server, 0));
-        assertEquals(bundled, BundleMode.decide(LAN, BundleMode.Compat.TOO_OLD, bundled, 2));
-        assertEquals(server, BundleMode.decide(LAN, BundleMode.Compat.TOO_OLD, bundled, 0));
+        // Not checked yet (an upgrade from before #456): stay until a check says OK.
+        assertEquals(server, BundleMode.decide(LAN, BundleMode.Compat.UNKNOWN, server, 0));
+    }
+
+    @Test
+    public void outOfTheBundleAtOnceWhenTheServerRefusesIt() {
+        BundleMode.Mode bundled = BundleMode.Mode.BUNDLED;
+        // The bundled page cannot reach such a server, so its outbox could never drain.
+        assertEquals(BundleMode.Mode.SERVER, BundleMode.decide(LAN, BundleMode.Compat.TOO_OLD, bundled, 2));
+        assertEquals(BundleMode.Mode.SERVER, BundleMode.decide(LAN, BundleMode.Compat.NO_CORS, bundled, null));
         assertEquals(bundled, BundleMode.decide(LAN, BundleMode.Compat.OK, bundled, 5));
+        assertEquals(bundled, BundleMode.decide(LAN, BundleMode.Compat.UNKNOWN, bundled, null));
     }
 
     @Test

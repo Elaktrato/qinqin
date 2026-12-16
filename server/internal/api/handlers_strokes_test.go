@@ -83,6 +83,11 @@ func TestStrokeFiles(t *testing.T) {
 			hd.Get("X-Content-Type-Options") != "nosniff" {
 			t.Errorf("%s headers %v", who, hd)
 		}
+		// Fetched without Origin by the server's page and with it by the Android app's bundled one (#456): a
+		// cached copy must not answer the other.
+		if v := hd.Values("Vary"); len(v) != 1 || v[0] != "Origin" {
+			t.Errorf("%s Vary %v", who, v)
+		}
 	}
 	etag := serveGet(h, "GET", "/hanzi/U597D.json", "", nil).Header().Get("ETag")
 	if rec := serveGet(h, "GET", "/hanzi/U4E00.json", "", nil); rec.Code != 200 || rec.Body.String() != `{"strokes":["M 3 4"]}` || rec.Header().Get("ETag") == etag {

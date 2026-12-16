@@ -145,13 +145,29 @@ func appPattern(mux *http.ServeMux, r *http.Request) string {
 	return ""
 }
 
+// varyOrigin adds Origin to Vary once. Every answer to an app origin varies on
+// it, and so does a public, cacheable file the bundled web app also fetches
+// (fonts, stroke data, the logo): the server's own page fetches the same URL
+// without Origin, and a cached copy without Access-Control-Allow-Origin must
+// not be reused for the app's CORS request after the Android app switches.
+func varyOrigin(h http.Header) {
+	for _, v := range h.Values("Vary") {
+		for _, part := range strings.Split(v, ",") {
+			if strings.EqualFold(strings.TrimSpace(part), "Origin") {
+				return
+			}
+		}
+	}
+	h.Add("Vary", "Origin")
+}
+
 // appCORS answers a request from an allowed app origin: a preflight for one of
 // its routes is 204 with the requested method; a real request to one carries
 // Allow-Origin and the exposed headers, whatever its status. Anything else gets
 // no Access-Control-* header (the browser refuses it).
 func (s *server) appCORS(mux *http.ServeMux, origin string, w http.ResponseWriter, r *http.Request, next http.Handler) {
 	h := w.Header()
-	h.Add("Vary", "Origin")
+	varyOrigin(h)
 	if method := r.Header.Get("Access-Control-Request-Method"); r.Method == http.MethodOptions && method != "" {
 		probe := r.Clone(r.Context())
 		probe.Method = method

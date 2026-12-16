@@ -93,11 +93,11 @@ func TestAppCORSContract(t *testing.T) {
 			if hd.Get("Access-Control-Allow-Credentials") != "" {
 				t.Error("Access-Control-Allow-Credentials is never sent")
 			}
-			allowed := false
+			origins := map[string]bool{}
 			for _, o := range fx.Origins {
-				allowed = allowed || o == c.Origin
+				origins[o] = true
 			}
-			if allowed && !strings.Contains(strings.Join(hd.Values("Vary"), ","), "Origin") {
+			if appOriginAllowed(origins, c.Origin) && !strings.Contains(strings.Join(hd.Values("Vary"), ","), "Origin") {
 				t.Error("an answer to an allowed origin varies on Origin")
 			}
 			if c.AllowOrigin == nil {

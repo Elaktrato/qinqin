@@ -220,7 +220,7 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 func servePayload(w http.ResponseWriter, r *http.Request, p *charactersPayload) {
 	h := w.Header()
 	h.Set("Cache-Control", "private, max-age=0, must-revalidate")
-	h.Set("Vary", "Accept-Encoding")
+	h.Add("Vary", "Accept-Encoding") // Add: keeps the Origin of a CORS answer (appcors.go)
 	h.Set("ETag", p.etag)
 	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), p.etag) {
 		w.WriteHeader(http.StatusNotModified)

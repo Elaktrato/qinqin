@@ -21,4 +21,6 @@ bundled web app's own storage on the phone.
 `QINQIN_APP_ORIGINS` lists the origins of the bundled web app (default `http://*.localhost`: any one name under `localhost`; `none` turns it off). An
 allowed origin gets CORS answers on every route under `/api/`, `/fonts/` and `/hanzi/` (session-only and admin routes
 included: it is the whole web app), never on the web app's pages or `/healthz`, and never with credentials. The
-browser add-on's CORS rule (`addon/`) is separate and unchanged.
+browser add-on's CORS rule (`addon/`) is separate and unchanged. Font files, stroke files and the logo, which are public and cached, answer `Vary: Origin` to
+every caller: the server's own page fetches them without `Origin`, and a cached copy without
+`Access-Control-Allow-Origin` must not serve the app's request after the phone switches to the built-in web app.

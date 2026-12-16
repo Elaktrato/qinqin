@@ -37,6 +37,10 @@ public class MainActivity extends BridgeActivity {
     private boolean failing;
     /** Set once this start has asked to start again in the other mode (switchIfDue). */
     private boolean switching;
+    /** Into the bundled web app: start again once the app goes to the background (main thread only). */
+    private boolean switchOnStop;
+    /** Between onStop and onStart (main thread only). */
+    private boolean stopped;
 
     /** True while the bundled first-run screen is the page: no server is open (set in load()). */
     boolean isFirstRunScreen() {
@@ -161,7 +165,9 @@ public class MainActivity extends BridgeActivity {
 
     /**
      * Starts again in the other mode when BundleMode says so now: after a check changed the verdict, or once the
-     * running web app reported an empty outbox. Any thread; at most once per start.
+     * running web app reported an empty outbox. Any thread; at most once per start. Out of the bundled web app at
+     * once (it cannot reach the server any more); into it only once the app is in the background (onStop), so a page
+     * in use is never torn down under the person, who signs in again there.
      */
     private void switchIfDue(String origin, boolean bundled) {
         BundleMode.Mode now = bundled ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
@@ -171,7 +177,26 @@ public class MainActivity extends BridgeActivity {
             if (switching) return;
             switching = true;
         }
-        runOnUiThread(this::recreate);
+        runOnUiThread(() -> {
+            if (bundled || stopped) recreate();
+            else switchOnStop = true;
+        });
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        stopped = false;
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        stopped = true;
+        if (switchOnStop) {
+            switchOnStop = false;
+            recreate();
+        }
     }
 
     /**

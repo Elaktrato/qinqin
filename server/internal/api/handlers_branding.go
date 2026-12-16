@@ -95,6 +95,7 @@ func (s *adminAPI) handleGetBrandingLogo(w http.ResponseWriter, r *http.Request)
 	setFileHeaders(h, "image/png")
 	if r.URL.Query().Get("v") == hash {
 		h.Set("Cache-Control", "public, max-age=31536000, immutable")
+		varyOrigin(h)
 	} else {
 		h.Set("Cache-Control", "no-cache")
 	}

@@ -16,9 +16,14 @@ import java.util.Locale;
  * - Compatible: the server's last answer to the shell's check (ServerCheck) said it allows the app origin (CORS) and
  *   its contract is at least the one the bundled web app was built against. Unknown (never checked) counts as
  *   compatible; a check that says otherwise switches to SERVER (with the outbox rule below).
- * - The outbox rule: the two web apps keep their data in different origins, so the mode changes only when the web app
- *   of the mode in use reported an empty outbox (reportOutbox), or nothing has run yet in this mode for this server
- *   (a fresh save). A server saved before #456 ran in SERVER mode.
+ * - Into BUNDLED: the two web apps keep their data in different origins, so a server running its own web app moves to
+ *   the bundled one only once a check said OK (not merely UNKNOWN) and that web app reported an empty outbox
+ *   (reportOutbox). The person signs in again there (the session was the server's cookie). A server saved before #456
+ *   ran in SERVER mode.
+ * - Out of BUNDLED: at once when the server refuses the app origin or is too old for it, whatever waits in the
+ *   outbox: the bundled page cannot reach the server then, so it could never send it. What waits stays in that
+ *   page's own origin and goes once the server takes the app again.
+ * - A server's very first start (a fresh save) takes the mode it wants.
  */
 final class BundleMode {
     enum Mode { SERVER, BUNDLED }
@@ -84,7 +89,8 @@ final class BundleMode {
     static Mode decide(String origin, Compat compat, Mode last, Integer outbox) {
         Mode want = wanted(origin, compat);
         if (last == null || last == want) return want;
-        return outbox != null && outbox == 0 ? want : last;
+        if (want == Mode.SERVER) return Mode.SERVER;
+        return compat == Compat.OK && outbox != null && outbox == 0 ? Mode.BUNDLED : Mode.SERVER;
     }
 
     /**
