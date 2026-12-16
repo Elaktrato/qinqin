@@ -417,27 +417,47 @@ func TestOAuthAdaptersSignUpWithMissingOrUnverifiedEmail(t *testing.T) {
 }
 
 func TestOAuthAdapterVerifiedEmailOfAnAccountIsNeverMerged(t *testing.T) {
-	e := newOAuthEnv(t, auth.KindDiscord, map[string]any{"allowSignup": true})
-	e.registration(t, "open")
-	registerUser(t, e.url, "alice", e.owner)
-	if _, err := e.db.Exec(`UPDATE users SET email = 'alice@example.org', email_norm = 'alice@example.org', email_verified_at = '2026-01-01T00:00:00Z' WHERE username = 'alice'`); err != nil {
-		t.Fatal(err)
-	}
-	r, out := e.signIn(t, fakeAccount{id: "9", username: "mallory", email: "alice@example.org", verified: true})
-	if r.StatusCode != 409 || out["error"] != "provider_account_exists" {
-		t.Fatalf("sign-up with a taken verified address = %d %v", r.StatusCode, out)
-	}
-	if n := e.count(t, `SELECT COUNT(*) FROM oidc_links`); n != 0 {
-		t.Fatalf("links = %d", n)
-	}
-	// The same address unverified at Discord says nothing about alice: a
-	// new account, never a link to hers.
-	r, out = e.signIn(t, fakeAccount{id: "10", username: "mallory", email: "alice@example.org"})
-	if r.StatusCode != 200 || out["status"] != "ok" {
-		t.Fatalf("sign-up with an unverified address = %d %v", r.StatusCode, out)
-	}
-	if n := e.count(t, `SELECT COUNT(*) FROM oidc_links l JOIN users u ON u.id = l.user_id WHERE u.username = 'alice'`); n != 0 {
-		t.Fatal("an unverified address linked an existing account")
+	for _, c := range []struct {
+		kind       string
+		ids        [2]any
+		extra      map[string]any
+		unverified bool // the provider can send the address unverified (X sends only confirmed ones)
+	}{
+		{auth.KindGitHub, [2]any{9, 10}, nil, true},
+		{auth.KindDiscord, [2]any{"9", "10"}, nil, true},
+		{auth.KindX, [2]any{"9", "10"}, map[string]any{"scopes": "users.email"}, false},
+	} {
+		t.Run(c.kind, func(t *testing.T) {
+			extra := map[string]any{"allowSignup": true}
+			for k, v := range c.extra {
+				extra[k] = v
+			}
+			e := newOAuthEnv(t, c.kind, extra)
+			e.registration(t, "open")
+			registerUser(t, e.url, "alice", e.owner)
+			if _, err := e.db.Exec(`UPDATE users SET email = 'alice@example.org', email_norm = 'alice@example.org', email_verified_at = '2026-01-01T00:00:00Z' WHERE username = 'alice'`); err != nil {
+				t.Fatal(err)
+			}
+			r, out := e.signIn(t, fakeAccount{id: c.ids[0], username: "mallory", email: "alice@example.org", verified: true})
+			if r.StatusCode != 409 || out["error"] != "provider_account_exists" {
+				t.Fatalf("sign-up with a taken verified address = %d %v", r.StatusCode, out)
+			}
+			if n := e.count(t, `SELECT COUNT(*) FROM oidc_links`); n != 0 {
+				t.Fatalf("links = %d", n)
+			}
+			if !c.unverified {
+				return
+			}
+			// The same address unverified at the provider says nothing about
+			// alice: a new account, never a link to hers.
+			r, out = e.signIn(t, fakeAccount{id: c.ids[1], username: "mallory", email: "alice@example.org"})
+			if r.StatusCode != 200 || out["status"] != "ok" {
+				t.Fatalf("sign-up with an unverified address = %d %v", r.StatusCode, out)
+			}
+			if n := e.count(t, `SELECT COUNT(*) FROM oidc_links l JOIN users u ON u.id = l.user_id WHERE u.username = 'alice'`); n != 0 {
+				t.Fatal("an unverified address linked an existing account")
+			}
+		})
 	}
 }
 
