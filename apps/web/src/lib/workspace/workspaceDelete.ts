@@ -7,7 +7,9 @@ import type { Workspace } from '#lib/api/types.ts';
 import { workspaceDisplay } from '#lib/languages/index.ts';
 import { setupCacheWorkspace } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 import { PENDING_REVIEWS_KEY } from '#lib/studycore/events.ts';
+import { forgetPending } from '#lib/features/scripts/pending.ts';
 import { forgetWorkspaceMirror } from '#lib/i18n/interfaceLanguage.ts';
+import { reportDeviceOutbox } from '#lib/native/index.ts';
 
 /**
  * confirmLabel is what the user types to confirm deleting `ws`: the name
@@ -64,7 +66,7 @@ function dropPending(storage: Storage, id: number): void {
 /**
  * forgetWorkspace removes what this browser keeps for a deleted
  * workspace: its daily session receipts, its cached study setups (every
- * user's: a workspace id is global), queued reviews and its interface-language
+ * user's: a workspace id is global), queued reviews and script answers, and its interface-language
  * mirror (localStorage). Other workspaces' entries and global preferences
  * stay. The selection key is the store's business.
  */
@@ -81,5 +83,10 @@ export function forgetWorkspace(id: number, local: Storage | null): void {
 			for (const key of doomed) local.removeItem(key);
 		});
 		dropPending(local, id);
+		// Offline script answers of a workspace that is gone can never be sent (and would hold the Android app's
+		// switch to its built-in web app, #456).
+		forgetPending(local, id);
+		// What went may have been all that held the switch: tell the shell the new count.
+		void reportDeviceOutbox();
 	}
 }

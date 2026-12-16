@@ -3,6 +3,7 @@
 	"settings.about.data": "辞書データの出典",
 	"settings.about.source": "ソースコード",
 	"settings.about.sourceSub": "オープンソース",
+	"settings.about.updateApp": "このサーバーはアプリより新しいバージョンです。最新の機能を使うにはアプリを更新してください。",
 	"settings.account.avatar.camera": "写真を撮る",
 	"settings.account.avatar.choose": "画像を選ぶ",
 	"settings.account.avatar.cropArea": "画像を切り抜く",

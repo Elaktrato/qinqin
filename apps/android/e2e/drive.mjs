@@ -64,8 +64,8 @@ const BIN = resolve(process.env.E2E_BIN || '');
 const APK = resolve(process.env.E2E_APK || '');
 const PORT = Number(process.env.E2E_PORT || 8085);
 const ORIGIN = `http://localhost:${PORT}`;
-/** The shell's first-run screen (its own origin inside the APK). */
-const FIRST_RUN = 'https://localhost/';
+/** The shell's first-run screen (served from the APK at http://localhost; a bundled web app gets a name of its own). */
+const FIRST_RUN = 'http://localhost/first-run/index.html';
 const HOST = `http://127.0.0.1:${PORT}`;
 const REPO = resolve(new URL('../../..', import.meta.url).pathname);
 const PACKS = join(REPO, 'apps/web/e2e/fixtures/packs');
@@ -445,7 +445,7 @@ async function main() {
 				adb(['shell', 'pm', 'clear', PKG], { soft: true });
 				const l = launch();
 				num.coldStart_firstRun = { amStartTotalMs: l.totalTimeMs, amStartWaitMs: l.waitTimeMs, attempt };
-				cdp = await connectPage('https://localhost/', { timeout: 90_000 });
+				cdp = await connectPage(FIRST_RUN, { timeout: 90_000 });
 				await waitFor(
 					'the first-run form',
 					() =>
@@ -478,7 +478,7 @@ async function main() {
 				cdp?.close();
 				adb(['shell', 'pm', 'clear', PKG], { soft: true });
 				launch();
-				cdp = await connectPage('https://localhost/', { timeout: 90_000 });
+				cdp = await connectPage(FIRST_RUN, { timeout: 90_000 });
 				await waitFor('the first-run form', () => cdp.eval('!!document.getElementById("address")'), {
 					timeout: 45_000
 				});
@@ -517,7 +517,7 @@ async function main() {
 				adb(['shell', 'pm', 'clear', PKG], { soft: true });
 				await sleep(3000);
 				launch();
-				cdp = await connectPage('https://localhost/', { timeout: 90_000 });
+				cdp = await connectPage(FIRST_RUN, { timeout: 90_000 });
 				await waitFor('the first-run form', () => cdp.eval('!!document.getElementById("address")'), {
 					timeout: 45_000
 				});

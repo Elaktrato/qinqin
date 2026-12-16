@@ -3,6 +3,7 @@
 	"settings.about.data": "Herkunft der Wörterbuchdaten",
 	"settings.about.source": "Quellcode",
 	"settings.about.sourceSub": "Open Source",
+	"settings.about.updateApp": "Dieser Server ist neuer als die App. Aktualisiere die App, um die neuesten Funktionen zu bekommen.",
 	"settings.account.avatar.camera": "Foto aufnehmen",
 	"settings.account.avatar.choose": "Bild wählen",
 	"settings.account.avatar.cropArea": "Bild zuschneiden",

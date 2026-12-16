@@ -1,4 +1,5 @@
 import { t } from '../i18n';
+import { apiUrl } from './origin';
 import { ApiError, getToken, notifyErrorAnswer, sessionHeaders } from './client';
 
 export interface UploadProgress {
@@ -47,7 +48,7 @@ export function uploadWithProgress<T>(path: string, form: FormData | Blob, opts:
 		};
 		signal?.addEventListener('abort', onAbort);
 
-		xhr.open('POST', path);
+		xhr.open('POST', apiUrl(path));
 		xhr.setRequestHeader('accept', 'application/json');
 		if (opts.contentType) xhr.setRequestHeader('content-type', opts.contentType);
 		const sentAs = getToken();

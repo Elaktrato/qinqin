@@ -19,8 +19,10 @@ import {
 	clearToken,
 	getLegacyToken,
 	getToken,
-	setSessionKey
+	setSessionKey,
+	setToken
 } from '#lib/api/client.ts';
+import { isBundled } from '#lib/api/origin.ts';
 import type { AppDeps } from '#lib/context/deps.ts';
 import type { SessionEndReason } from '#lib/context/session.svelte.ts';
 
@@ -162,7 +164,8 @@ export class Auth {
 	 */
 	async restore(): Promise<boolean> {
 		const saved = this.#deps.saved;
-		if (saved == null || getLegacyToken() !== null) return false;
+		// A legacy token is about to move to the cookie; the bundled web app's bearer (#456) is its session.
+		if (saved == null || (getLegacyToken() !== null && !isBundled())) return false;
 		const stored = getToken();
 		if (!stored || this.#state.user !== null) return false;
 		const me = await saved.read<User>('/api/auth/me');
@@ -178,7 +181,8 @@ export class Auth {
 	 */
 	async loadMe(known?: string): Promise<User | null> {
 		// A bearer token of an earlier version moves to the cookie first (#377).
-		if (known === undefined && getLegacyToken() !== null) await this.#moveToCookie();
+		// The bundled web app (#456) keeps its bearer: no cookie reaches its server cross-origin.
+		if (known === undefined && getLegacyToken() !== null && !isBundled()) await this.#moveToCookie();
 		// A session the caller just received wins over storage, which may be blocked.
 		const stored = known ?? getToken();
 		if (!stored) {
@@ -252,11 +256,12 @@ export class Auth {
 
 	/**
 	 * #signInWithKey stores the session the server just issued (a cookie sign-in: the cookie is set, the page keeps
-	 * the session key, #377) and loads its user. A session without a user is no session: when `me` fails it is
+	 * the session key, #377; `bearer`: the bundled web app's token, #456) and loads its user. A session without a user is no session: when `me` fails it is
 	 * forgotten (a 401 already did) so the page can show the error.
 	 */
-	async #signInWithKey(token: string): Promise<User> {
-		setSessionKey(token);
+	async #signInWithKey(token: string, bearer = false): Promise<User> {
+		if (bearer) setToken(token);
+		else setSessionKey(token);
 		try {
 			const me = await this.loadMe(token);
 			if (!me) throw new Error('login did not return a user');
@@ -329,6 +334,12 @@ export class Auth {
 		// A status this client does not know must not store a session.
 		if (step.kind === 'mfa') return { kind: 'mfa', mfa: step.mfa };
 		if (!hasSession(step)) throw new UserError('auth.error.stepUnsupported');
+		// The bundled web app (#456) signs in with a bearer token: its requests are cross-site and carry no session
+		// key, so the server answers the token (docs/contracts/app-origin/).
+		if (isBundled()) {
+			if (!response.token) throw new UserError('auth.error.stepUnsupported');
+			return { kind: 'session', user: await this.#signInWithKey(response.token, true), step };
+		}
 		// The web app signs in in cookie mode only (#377): it never stores a bearer token a sign-in answers.
 		if (!response.session) throw new UserError('auth.error.stepUnsupported');
 		return { kind: 'session', user: await this.#signInWithKey(response.session), step };

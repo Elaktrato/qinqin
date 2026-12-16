@@ -4,7 +4,7 @@ qinqin is an installable web app (PWA). The Android app is this same web app in 
 
 ## Requirements
 
-HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing, offline study or offline dictionaries, and Settings → About and licences says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here." and "Offline use needs https: over plain http the app works only while it reaches the server."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)).
+HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing, offline study or offline dictionaries, and Settings → About and licences says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here." and "Offline use needs https: over plain http the app works only while it reaches the server."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)). The Android app is the exception: on a plain-http server on your own network it runs its built-in web app, which works offline ([The Android app](Android#plain-http-servers-the-built-in-web-app)).
 
 ## Installing
 

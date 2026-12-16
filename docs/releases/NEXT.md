@@ -43,6 +43,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
   group or the server administrator role when the account is made. Only the listed values do anything, and an approval
   never makes an administrator.
+- **The Android app works offline on a plain-http server (#456).** On a server reached over plain `http://` on
+  your own network, the app now runs the web app built into it, which Android lets keep its files and your cards
+  offline: it starts, studies and looks words up without the server, as on an https server. It signs in with a
+  session token instead of the cookie and follows the app's version, so update the app with the server. An https
+  server is unchanged. An app that already used such a server (or was installed before this version) moves over once nothing waits to be sent and it keeps no file only on the phone (Reader photos
+  or PDFs, second subtitles, video line clips, kept recordings), the next time it
+  starts; you then sign in once more. Servers allow the app with the new `QINQIN_APP_ORIGINS` (on by default; `none` turns it off).
 - **A German or Japanese interface starts with less to download (#592).** The app no longer waits for the English
   texts (about 140 KB compressed) before it starts, except as a fallback for a language that is missing some texts.
 - **The browser add-on downloads less in every tab (#595).** Each open page used to download your whole study

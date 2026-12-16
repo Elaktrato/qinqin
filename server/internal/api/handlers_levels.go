@@ -132,7 +132,7 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 	etag := fmt.Sprintf(`W/"schemechars%d-%d-%s"`, schemeCharsFormat, id, hex.EncodeToString(sum[:8]))
 	h := w.Header()
 	h.Set("Cache-Control", "private, max-age=0, must-revalidate")
-	h.Set("Vary", "Accept-Encoding")
+	h.Add("Vary", "Accept-Encoding") // Add: keeps the Origin of a CORS answer (appcors.go)
 	h.Set("ETag", etag)
 	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)

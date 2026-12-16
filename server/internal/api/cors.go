@@ -92,8 +92,19 @@ func (s *server) cors(mux *http.ServeMux, rules map[string]tokenRule, next http.
 		rule, ok := rules[pattern]
 		return pattern, ok && rule.scope != tokNone
 	}
+	apps := s.appOrigins
+	if apps == nil {
+		apps = map[string]bool{}
+		for _, o := range DefaultAppOrigins {
+			apps[o] = true
+		}
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
+		if appOriginAllowed(apps, origin) {
+			s.appCORS(mux, origin, w, r, next)
+			return
+		}
 		if origin == "" || !allowed[origin] {
 			next.ServeHTTP(w, r)
 			return
