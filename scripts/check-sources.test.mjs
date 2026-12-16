@@ -85,7 +85,7 @@ test('a doc id that matches no pack is reported unless allow-listed', () => {
 });
 
 test('generated sentence packs may be named while absent, and are checked once present', () => {
-	assert.deepEqual([...GENERATED_PACKS].sort(), ['han-origins-wiktionary', 'ja-sentences-tatoeba', 'wiktionary-pitch', 'zh-sentences-tatoeba']);
+	assert.deepEqual([...GENERATED_PACKS].sort(), ['han-origins-wiktionary', 'handedict', 'ja-sentences-tatoeba', 'jmdict-de', 'jmdict-es', 'wiktionary-pitch', 'zh-sentences-tatoeba']);
 	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
 	// Before server/tools/tatoeba ran: the docs describe them, nothing is wrong.
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);

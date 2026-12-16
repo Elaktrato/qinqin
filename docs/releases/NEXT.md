@@ -33,6 +33,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   characters and search hits follows your interface language too); Setup asks which language the meanings should be in
   when a language's dictionaries offer more than one, and Settings → Dictionaries names each one's meaning language.
   The packs themselves come later (contract 191, migration 137).
+- **German and Spanish dictionaries, built.** A new `gloss-packs` workflow builds JMdict with its Spanish or German
+  meanings (`jmdict-es`, `jmdict-de`) and HanDeDict (`handedict`, Chinese–German) as data packs, each with its licence
+  and credits; they ship once their zips are published.
 - **The interface in Spanish.** qinqin now speaks español: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Spanish gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace, where the languages are now listed with a capital

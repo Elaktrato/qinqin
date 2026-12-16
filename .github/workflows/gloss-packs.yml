@@ -1,0 +1,126 @@
+name: gloss-packs
+
+# Builds the dictionary packs whose meanings are not in English with `go run ./tools/glosspacks`: jmdict-es and
+# jmdict-de from the EDRDG's multilingual JMdict.gz (only the Spanish or German glosses kept), and handedict from
+# HanDeDict (Chinese–German, CC-CEDICT format; its licence is read from the file's header and must be CC BY-SA).
+# It uploads the pack folders and their release zips as workflow artifacts, with each pack's REPORT.md and
+# ATTRIBUTION.md and the lines that pin the zips in the job summary. Nothing is published or committed: a maintainer
+# reads the summary, uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md).
+# A pull request that changes the tool runs it when labelled `gloss-packs`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'gloss-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
+    concurrency:
+      group: gloss-packs-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Download JMdict
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/upstream"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/upstream/JMdict.gz" http://ftp.edrdg.org/pub/Nihongo/JMdict.gz
+          ls -l "$RUNNER_TEMP/upstream/JMdict.gz"
+      - name: Build jmdict-es and jmdict-de
+        working-directory: server
+        run: |
+          set -euo pipefail
+          for lang in es de; do
+            go run ./tools/glosspacks jmdict --src "$RUNNER_TEMP/upstream/JMdict.gz" --lang "$lang" --out "$RUNNER_TEMP/packs/jmdict-$lang"
+            cat "$RUNNER_TEMP/packs/jmdict-$lang/REPORT.md" "$RUNNER_TEMP/packs/jmdict-$lang/ATTRIBUTION.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+      # HanDeDict may fail (its download page changed, or its file header names no CC BY-SA licence): the JMdict packs
+      # are built and zipped all the same, and the summary says why HanDeDict is missing.
+      - name: Download HanDeDict and build its pack
+        id: handedict
+        continue-on-error: true
+        working-directory: server
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/handedict"
+          mkdir -p "$work"
+          base=https://handedict.zydeo.net
+          for page in en de; do
+            curl -fsSL --retry 3 -o "$work/download-$page.html" "$base/$page/download"
+            # The page text (its licence statement) for the reviewer, tags removed.
+            sed -e 's/<[^>]*>/ /g' "$work/download-$page.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' > "$work/download-$page.txt"
+            printf '## HanDeDict download page (%s/%s/download)\n\n```\n' "$base" "$page" >> "$GITHUB_STEP_SUMMARY"
+            head -c 20000 "$work/download-$page.txt" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n\n' >> "$GITHUB_STEP_SUMMARY"
+          done
+          grep -oiE 'href="[^"]*"' "$work/download-en.html" | sed -E 's/^href="//I; s/"$//; s/&amp;/\&/g' > "$work/links.txt" || true
+          link="$(grep -iE '\.(zip|u8|txt|gz)([?#].*)?$' "$work/links.txt" | grep -i handedict | head -n 1 || true)"
+          if [ -z "$link" ]; then
+            printf '**HanDeDict:** no download link of the dictionary file on %s/en/download; its links:\n\n```\n' "$base" >> "$GITHUB_STEP_SUMMARY"
+            cat "$work/links.txt" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          case "$link" in
+            http://* | https://*) ;;
+            /*) link="$base$link" ;;
+            *) link="$base/en/$link" ;;
+          esac
+          printf 'HanDeDict file: %s\n' "$link"
+          printf '**HanDeDict file:** %s\n\n' "$link" >> "$GITHUB_STEP_SUMMARY"
+          curl -fsSL --retry 3 -o "$work/handedict.download" "$link"
+          go run ./tools/glosspacks handedict --src "$work/handedict.download" --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs/handedict"
+          cat "$RUNNER_TEMP/packs/handedict/REPORT.md" "$RUNNER_TEMP/packs/handedict/ATTRIBUTION.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Say that HanDeDict was not built
+        if: steps.handedict.outcome == 'failure'
+        run: |
+          printf '## HanDeDict was not built\n\nThe HanDeDict step failed (see its log: the download, the link on the download page or the licence check of the file header); only jmdict-es and jmdict-de were built and zipped.\n\n' >> "$GITHUB_STEP_SUMMARY"
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        env:
+          HANDEDICT: ${{ steps.handedict.outcome }}
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids="jmdict-es jmdict-de"
+          if [ "$HANDEDICT" = success ]; then ids="$ids handedict"; fi
+          for id in $ids; do
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `gloss-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gloss-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gloss-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30

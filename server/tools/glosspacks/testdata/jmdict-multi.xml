@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMdict [
+<!ELEMENT JMdict (entry*)>
+<!ENTITY n "noun (common) (futsuumeishi)">
+<!ENTITY v1 "Ichidan verb">
+<!ENTITY vi "intransitive verb">
+<!ENTITY uk "word usually written using kana alone">
+<!ENTITY pn "pronoun">
+<!ENTITY rK "rarely used kanji form">
+<!ENTITY oK "word containing out-dated kanji or kanji usage">
+<!-- JMdict created: 2026-12-14 -->
+]>
+<JMdict>
+<entry>
+<ent_seq>1412300</ent_seq>
+<k_ele>
+<keb>学校</keb>
+<ke_pri>news1</ke_pri>
+</k_ele>
+<k_ele>
+<keb>學校</keb>
+<ke_inf>&oK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>がっこう</reb>
+<re_pri>news1</re_pri>
+<re_pri>nf02</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>school</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Schule</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">escuela</gloss>
+<gloss xml:lang="spa">colegio</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1577980</ent_seq>
+<k_ele>
+<keb>居る</keb>
+<ke_inf>&rK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>いる</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&v1;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to be (of animate objects)</gloss>
+<gloss>to exist</gloss>
+</sense>
+<sense>
+<stagr>いる</stagr>
+<xref>ある・1</xref>
+<gloss>to stay</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">sein</gloss>
+<gloss xml:lang="ger">existieren</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">estar &amp; quedarse</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1528300</ent_seq>
+<r_ele>
+<reb>これ</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&pn;</pos>
+<gloss>this</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">dies</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1000000</ent_seq>
+<r_ele>
+<reb>ゝ</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>repetition mark</gloss>
+<gloss xml:lang="dut">herhalingsteken</gloss>
+</sense>
+</entry>
+</JMdict>
