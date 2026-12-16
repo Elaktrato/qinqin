@@ -13,6 +13,7 @@ import {
 	gone,
 	parsePidof,
 	phases,
+	resumedPackage,
 	pidofCommand,
 	restarted,
 	rideOutPhases,
@@ -234,5 +235,18 @@ describe('the localStorage commit probe', () => {
 		expect(committed(`${LOCAL_STORAGE_DIR}/000003.log`)).toBe(true);
 		expect(committed('')).toBe(false);
 		expect(committed('ERROR: run-as: package not debuggable')).toBe(false);
+	});
+});
+
+describe('resumedPackage', () => {
+	it('reads the resumed activity of dumpsys activity, in both spellings', () => {
+		const top =
+			'  topResumedActivity=ActivityRecord{35966c9 u0 io.github.elaktrato.qinqin/qinqin.shell.MainActivity t9}';
+		expect(resumedPackage(top)).toBe('io.github.elaktrato.qinqin');
+		const old =
+			'    mResumedActivity: ActivityRecord{24a06cd u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t1}';
+		expect(resumedPackage(old)).toBe('com.google.android.apps.nexuslauncher');
+		expect(resumedPackage('ERROR: device offline')).toBeNull();
+		expect(resumedPackage('  topResumedActivity=null')).toBeNull();
 	});
 });

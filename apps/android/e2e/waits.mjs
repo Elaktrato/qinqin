@@ -189,10 +189,10 @@ export const OUTBOX_COUNT = `(async () => {
 /**
  * STORAGE_COMMIT_MS: how long Chromium holds a localStorage write in memory at least before it commits it to disk (its
  * commit delay is 5 s, and a rate limit of about one commit a minute per origin stretches it in a process that has
- * written a lot, as the pages crawl does). A force-stop before the commit loses the write: the extended runs on
- * 372ee654 and a18c5544 cold-started soon after the perf learner's sign-in and came back signed out. A write the
- * driver makes is waited for on disk (LOCAL_STORAGE_DIR, commitProbe); the window is the fallback when the probe sees
- * nothing in two minutes.
+ * written a lot, as the pages crawl does). A force-stop before the commit loses the write. A write the driver makes is
+ * waited for on disk (LOCAL_STORAGE_DIR, commitProbe); the window is the fallback when the probe sees nothing in two
+ * minutes. The session itself is a cookie too (lib/api/client.ts moves a token to it), which only onPause writes to
+ * disk: see resumedPackage.
  */
 export const STORAGE_COMMIT_MS = 6_000;
 
@@ -227,3 +227,15 @@ export const commitProbe = (pkg, needle) =>
 
 /** committed: whether an answer of commitProbe names a file (an adb error or no match is not a commit). */
 export const committed = (out) => !String(out).startsWith('ERROR') && String(out).includes('leveldb');
+
+/**
+ * resumedPackage: the package of the resumed activity in `dumpsys activity activities`, or null. A force-stop of the
+ * app in front loses what only its onPause writes: the session cookie (MainActivity.onPause flushes the WebView's
+ * cookies). The app moves a token the driver wrote to that cookie at once (lib/api/client.ts, Auth.loadMe), so the
+ * extended runs that cold-started within seconds of the perf learner's sign-in came back signed out. Before a
+ * deliberate force-stop the driver sends the app home and waits until another package is resumed: the system resumes
+ * the next activity only after the app reported its pause.
+ */
+export const resumedPackage = (dumpsys) =>
+	String(dumpsys).match(/(?:topResumedActivity|mResumedActivity)[=:]\s*ActivityRecord\{\S+ \S+ ([^/\s}]+)\//)?.[1] ??
+	null;

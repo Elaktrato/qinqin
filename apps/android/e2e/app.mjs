@@ -15,6 +15,7 @@ import {
 	rideOutPhases,
 	COMMIT_MARK,
 	LOCAL_STORAGE_DIR,
+	resumedPackage,
 	sleep,
 	commitNeedle,
 	commitProbe,
@@ -193,9 +194,26 @@ export async function storageCommitted(ctx) {
 	return { waitedMs: Date.now() - started };
 }
 
+/**
+ * leftFront: sends the app home and waits until another package is resumed, so that its onPause has written the
+ * session cookie to disk (waits.mjs resumedPackage). An app not in front (or not running) needs nothing.
+ */
+export async function leftFront() {
+	const resumed = () =>
+		resumedPackage(adb(['shell', 'dumpsys', 'activity', 'activities'], { soft: true, timeout: 30_000 }));
+	if (resumed() !== PKG) return false;
+	adb(['shell', 'input', 'keyevent', 'KEYCODE_HOME'], { soft: true });
+	await waitFor('the app to leave the front (its onPause)', () => resumed() !== PKG, {
+		timeout: 20_000,
+		interval: 300
+	});
+	return true;
+}
+
 /** Relaunches the app (cold) and returns { cdp, totalTimeMs, renderMs }: renderMs = until the server's page has text. */
 export async function coldStart(ctx, label) {
 	await storageCommitted(ctx);
+	await leftFront();
 	await stopped();
 	const l = launch();
 	const cdp = await connectPage(ctx.ORIGIN + '/', { timeout: 90_000 });

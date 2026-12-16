@@ -9,6 +9,7 @@ import {
 	airplaneOn,
 	bodyText,
 	launch,
+	leftFront,
 	outboxCount,
 	radiosOn,
 	rendered,
@@ -359,6 +360,7 @@ export async function run(ctx) {
 		}
 		ctx.cdp.close();
 		await storageCommitted(ctx);
+		await leftFront();
 		await stopped();
 		const trim = adb(['shell', 'pm', 'trim-caches', '9999999999999'], { soft: true });
 		const c = await ctx.coldStart('online');

@@ -247,7 +247,9 @@ Not allowed:
   services restarted), the outbox's IndexedDB records. A pause stays only where nothing can be observed (a negative
   check's observation window, BACK before the page has wired its handler, a composition held open on purpose, Chromium's localStorage commit
   window before a deliberate force-stop, for a write the driver cannot find on disk; a token it wrote is waited for
-  in the WebView's LevelDB files instead), with a comment that says why.
+  in the WebView's LevelDB files instead), with a comment that says why. Before a deliberate force-stop the driver also
+  sends the app home and waits for another activity to resume, so that `MainActivity.onPause` has written the session
+  cookie.
 - **Real input, not synthetic events, where the shell matters:** clicks and keys go through the DevTools `Input`
   domain (trusted events); the system back button is `adb shell input keyevent KEYCODE_BACK`; strokes and taps on the
   pads and the reader are `adb shell input swipe/tap/motionevent`, mapped from CSS pixels to screen pixels by a
