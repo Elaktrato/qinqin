@@ -9,7 +9,7 @@ import { waitFor } from '../lib.mjs';
 import { pulled } from '../server.mjs';
 import { find } from '../finders.mjs';
 import { MARK_DOCUMENT } from '../waits.mjs';
-import { wroteLocalStorage } from '../app.mjs';
+import { writeLocalStorage } from '../app.mjs';
 
 /**
  * The packs the touch suite needs: a strokes pack of two characters with two straight strokes each (hanzi-writer format: 1024 box, y up, baseline
@@ -281,13 +281,17 @@ export async function useLearner(ctx, user) {
 	const token = await appSessionToken(ctx.HOST, user.username, user.password);
 	// The wait below reads only the new document (the old one may still show Home for a moment).
 	await ctx.cdp.eval(MARK_DOCUMENT);
-	await ctx.cdp.eval(`(async () => {
+	await writeLocalStorage(
+		ctx,
+		() =>
+			ctx.cdp.eval(`(async () => {
 		localStorage.clear();
 		for (const d of (await indexedDB.databases?.()) || []) indexedDB.deleteDatabase(d.name);
 		localStorage.setItem('qinqin.token', ${jsLiteral(token)});
 		location.assign('/');
-	})()`);
-	wroteLocalStorage(ctx, token);
+	})()`),
+		token
+	);
 	await waitFor(
 		'Home after the switch',
 		async () =>

@@ -13,6 +13,7 @@ import {
 	baseline,
 	phases,
 	rideOutPhases,
+	COMMIT_MARK,
 	LOCAL_STORAGE_DIR,
 	sleep,
 	commitNeedle,
@@ -143,26 +144,30 @@ export async function resendWindow(cdp) {
 }
 
 /**
- * wroteLocalStorage: call right after the driver wrote localStorage in the page. `value` is what was written when the
- * disk probe can find it (a token: waits.mjs commitNeedle); without one the commit window is waited out instead.
+ * writeLocalStorage: runs `write` (an eval that sets localStorage in the page) and records it for storageCommitted:
+ * it touches COMMIT_MARK first, so that a LevelDB log newer than the mark shows a commit after the write. `value` is
+ * what was written when the probe can also look for it (a token: waits.mjs commitNeedle).
  */
-export function wroteLocalStorage(ctx, value) {
+export async function writeLocalStorage(ctx, write, value) {
+	adb(['shell', `run-as ${PKG} touch ${COMMIT_MARK}`], { soft: true });
+	const out = await write();
 	// A write without a needle keeps the needle of an earlier one: the token may not be on disk yet either.
 	ctx.localStorageWrite = { at: Date.now(), needle: commitNeedle(value) ?? ctx.localStorageWrite?.needle ?? null };
+	return out;
 }
 
 /**
  * storageCommitted: before a planned force-stop, waits until the last localStorage write of the driver is on disk
- * (waits.mjs STORAGE_COMMIT_MS says why). A write whose value the probe cannot find, or a probe that finds nothing in
- * two minutes (the file layout of another WebView), falls back to the window and is recorded under
- * numbers.localStorageCommit, so a cold start never fails here.
+ * (waits.mjs STORAGE_COMMIT_MS says why). A probe that finds nothing in two minutes (the file layout of another
+ * WebView) falls back to the window; every wait is recorded under numbers.localStorageCommit, and a cold start never
+ * fails here.
  */
 export async function storageCommitted(ctx) {
 	const w = ctx.localStorageWrite;
 	if (!w) return null;
 	ctx.localStorageWrite = null;
 	const started = Date.now();
-	if (w.needle) {
+	{
 		try {
 			await waitFor(
 				'the localStorage write on disk',
@@ -182,7 +187,7 @@ export async function storageCommitted(ctx) {
 			(ctx.num.localStorageCommit ||= []).push({ onDisk: false, error: err.message, dir: dir.slice(0, 2000) });
 		}
 	}
-	// A later write without a needle, or a probe that found nothing: the rest of that write's window.
+	// A probe that found nothing (another WebView's layout): the rest of the write's window.
 	const left = commitWindowLeft(w.at, Date.now());
 	if (left > 0) await sleep(left); // commit window: Chromium gives the page no signal when it has written to disk
 	return { waitedMs: Date.now() - started };

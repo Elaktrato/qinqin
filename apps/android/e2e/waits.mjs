@@ -191,7 +191,8 @@ export const OUTBOX_COUNT = `(async () => {
  * commit delay is 5 s, and a rate limit of about one commit a minute per origin stretches it in a process that has
  * written a lot, as the pages crawl does). A force-stop before the commit loses the write: the extended runs on
  * 372ee654 and a18c5544 cold-started soon after the perf learner's sign-in and came back signed out. A write the
- * driver can name (a token) is waited for on disk (LOCAL_STORAGE_DIR, commitProbe); any other waits out this window.
+ * driver makes is waited for on disk (LOCAL_STORAGE_DIR, commitProbe); the window is the fallback when the probe sees
+ * nothing in two minutes.
  */
 export const STORAGE_COMMIT_MS = 6_000;
 
@@ -212,8 +213,17 @@ export const commitNeedle = (value) => {
 	return /^[A-Za-z0-9_.-]{16,}$/.test(v) ? v.slice(-24) : null;
 };
 
-/** commitProbe: the `adb shell` command that lists the LevelDB files holding `needle` (debug build: run-as). */
-export const commitProbe = (pkg, needle) => `run-as ${pkg} grep -rlF ${needle} '${LOCAL_STORAGE_DIR}'`;
+/** COMMIT_MARK: a file in the app's cache directory, touched just before the driver writes localStorage. */
+export const COMMIT_MARK = 'cache/e2e-localstorage-mark';
+
+/**
+ * commitProbe: the `adb shell` command (debug build: run-as) that lists the LevelDB files holding `needle`, and the
+ * LevelDB logs written after COMMIT_MARK. Chromium commits every pending change at once, so a log newer than the
+ * mark means the write is on disk whatever its value; the needle also finds it once a compaction moved it out of the
+ * log (the first extended run with the probe found the token once and missed it after a compaction).
+ */
+export const commitProbe = (pkg, needle) =>
+	`run-as ${pkg} sh -c "${needle ? `grep -rlF ${needle} '${LOCAL_STORAGE_DIR}'; ` : ''}find '${LOCAL_STORAGE_DIR}' -name '*.log' -newer ${COMMIT_MARK}"`;
 
 /** committed: whether an answer of commitProbe names a file (an adb error or no match is not a commit). */
 export const committed = (out) => !String(out).startsWith('ERROR') && String(out).includes('leveldb');

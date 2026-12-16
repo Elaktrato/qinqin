@@ -6,7 +6,7 @@ import { jsLiteral } from '../jsLiteral.mjs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { PKG, adb, connectPage, gmsSettled, screenshot, waitFor } from '../lib.mjs';
-import { FIRST_RUN, launch, newDocument, noTitleBar, rendered, stopped, wroteLocalStorage } from '../app.mjs';
+import { FIRST_RUN, launch, newDocument, noTitleBar, rendered, stopped, writeLocalStorage } from '../app.mjs';
 import { SW_STATE } from '../diagnose.mjs';
 import { apiClient, login, pulled } from '../server.mjs';
 import { appSessionToken, strokesPack } from './common.mjs';
@@ -207,10 +207,13 @@ export async function run(ctx) {
 		const appToken = await appSessionToken(ctx.HOST, learnerA.username, learnerA.password);
 		await newDocument(
 			ctx.cdp,
-			async () => {
-				await ctx.cdp.eval(`localStorage.setItem('qinqin.token', ${jsLiteral(appToken)}); location.reload()`);
-				wroteLocalStorage(ctx, appToken);
-			},
+			() =>
+				writeLocalStorage(
+					ctx,
+					() =>
+						ctx.cdp.eval(`localStorage.setItem('qinqin.token', ${jsLiteral(appToken)}); location.reload()`),
+					appToken
+				),
 			'the signed-in page',
 			{ timeout: 60_000 }
 		);

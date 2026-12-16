@@ -1,6 +1,7 @@
 // The driver's waits (#594): conditions with deadlines instead of fixed pauses.
 import { describe, expect, it } from 'vitest';
 import {
+	COMMIT_MARK,
 	LOCAL_STORAGE_DIR,
 	STORAGE_COMMIT_MS,
 	baseline,
@@ -223,8 +224,13 @@ describe('the localStorage commit probe', () => {
 		expect(commitNeedle(undefined)).toBeNull();
 	});
 
-	it('runs grep as the app over its LevelDB, and counts only a named file as a commit', () => {
-		expect(commitProbe('a.b', 'tok')).toBe(`run-as a.b grep -rlF tok '${LOCAL_STORAGE_DIR}'`);
+	it('runs grep and find as the app over its LevelDB, and counts only a named file as a commit', () => {
+		expect(commitProbe('a.b', 'tok')).toBe(
+			`run-as a.b sh -c "grep -rlF tok '${LOCAL_STORAGE_DIR}'; find '${LOCAL_STORAGE_DIR}' -name '*.log' -newer ${COMMIT_MARK}"`
+		);
+		expect(commitProbe('a.b', null)).toBe(
+			`run-as a.b sh -c "find '${LOCAL_STORAGE_DIR}' -name '*.log' -newer ${COMMIT_MARK}"`
+		);
 		expect(committed(`${LOCAL_STORAGE_DIR}/000003.log`)).toBe(true);
 		expect(committed('')).toBe(false);
 		expect(committed('ERROR: run-as: package not debuggable')).toBe(false);
