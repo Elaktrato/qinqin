@@ -42,3 +42,5 @@ knowing that nobody who reads Chinese is available to review it; a native reader
 - **PR review round 5.** "Words" is 词语 everywhere (the flashcards area had 单词); the server AI permission is quoted
   as its label “使用服务器的 AI”; credits are 署名 in the packs list too; Sign out everywhere is 在所有设备上退出登录 in
   the admin user page as in Settings.
+- **PR review round 6.** The free libraries are 书库 / 免费书库 everywhere (资料库 is the learner's own library);
+  `weekly.term.mature` 新达到熟练的词语.

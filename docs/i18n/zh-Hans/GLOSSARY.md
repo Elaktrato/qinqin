@@ -169,7 +169,7 @@ names stay as they are.
 | user | 用户 | |
 | reminders / quiet hours / web push | 提醒 / 免打扰时段 / 网页推送 | |
 | home page | 主页 | |
-| library | 资料库 | |
+| library (the learner's own texts) / the free libraries (Gutenberg, Aozora…) | 资料库 / 书库 (免费书库) | |
 | study event / study history | 学习记录 / 学习历史 | |
 
 Rows added while translating go into the sections above or a new section, with the decision in the Note.
