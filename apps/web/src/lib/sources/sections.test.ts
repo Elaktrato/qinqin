@@ -40,6 +40,7 @@ import {
 	fontsSection,
 	lemmaSection,
 	originsSection,
+	glyphFormsSection,
 	pitchSection,
 	packTable,
 	featureCredits,
@@ -595,6 +596,31 @@ describe('originsSection', () => {
 		]);
 		expect(s.table.notes).toHaveLength(1);
 		expect(s.table.notes[0].id).toBe('note-origins-0');
+	});
+});
+
+describe('glyphFormsSection (#312)', () => {
+	const pack = {
+		packId: 'glyph-forms',
+		name: 'Historical character forms',
+		version: '2026-12-16',
+		license: 'Per file: public domain, CC0, CC BY or CC BY-SA',
+		attribution: 'Ancient Chinese characters project, Wikimedia Commons',
+		notice: 'Drawings from [Wikimedia Commons](https://commons.wikimedia.org).',
+		forms: 3,
+		characters: 2
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(glyphFormsSection([], '').show).toBe(false);
+		expect(glyphFormsSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice, without a language", () => {
+		const s = glyphFormsSection([pack], '');
+		expect(s.show).toBe(true);
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license])).toEqual([
+			['Historical character forms', '', '2026-12-16', pack.license]
+		]);
+		expect(s.table.notes[0].id).toBe('note-glyph-forms-0');
 	});
 });
 

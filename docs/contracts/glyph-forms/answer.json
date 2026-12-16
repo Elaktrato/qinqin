@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "glyph-forms/answer",
- "doc": "GET /api/entries/{id}/glyph-forms (#312): the historical forms of an entry whose headword is one Han character, oldest script first, each with the character its drawing is of, the drawing in canonical form (the picture gate of images/svg.json) and its credit; {\"forms\": []} when there are none. A client decodes leniently: unknown keys are ignored, a form that breaks a rule below is dropped, the others are kept in their order. Go: server/internal/api/handlers_glyphforms_test.go; web: apps/web/src/lib/glyphForms/answer.test.ts.",
+ "doc": "GET /api/entries/{id}/glyph-forms (#312): the historical forms of an entry whose headword is one Han character, oldest script first, each with the character its drawing is of, the drawing in canonical form (the picture gate of images/svg.json) and its credit; {\"forms\": []} when there are none. A client decodes leniently: unknown keys are ignored, a form that breaks a rule below is dropped, the others are kept in their order. Go: server/internal/api/handlers_glyphforms_test.go; web: apps/web/src/lib/origins/glyphForms.test.ts.",
  "cases": [
   {
    "name": "two forms",

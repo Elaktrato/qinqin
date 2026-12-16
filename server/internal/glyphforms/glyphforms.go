@@ -64,10 +64,11 @@ const maxAuthorBytes = 300
 const CommonsFilePage = "https://commons.wikimedia.org/wiki/File:"
 
 // licencePattern is the licences a bundled drawing may carry: public
-// domain, CC0 and CC BY or CC BY-SA 2.0 to 4.0 (a national port included),
+// domain, CC0 and CC BY or CC BY-SA 2.0 to 4.0 (a national port of 2.0 to
+// 3.0 included; 4.0 has none),
 // as Commons names them in LicenseShortName. NC and ND licences are not
 // among them.
-var licencePattern = regexp.MustCompile(`^(?i:public domain|cc0( 1\.0)?|cc by(-sa)? (2\.0|2\.5|3\.0|4\.0)( [a-z]{2,3})?)$`)
+var licencePattern = regexp.MustCompile(`^(?i:public domain|cc0( 1\.0)?|cc by(-sa)? (2\.0|2\.5|3\.0)( [a-z]{2,3})?|cc by(-sa)? 4\.0)$`)
 
 // AllowedLicence reports whether a drawing with Commons licence name
 // may be bundled.

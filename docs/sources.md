@@ -480,7 +480,7 @@ from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han m
 
 - **Licence, checked per file.** The licence of a Commons file is its own: `server/tools/glyphforms` reads every
   file's `LicenseShortName` from its own Commons page (the API's extmetadata) when the snapshot is taken and keeps a
-  file only under public domain, CC0, CC BY 2.0-4.0 or CC BY-SA 2.0-4.0 (national ports included); NC, ND, GFDL-only
+  file only under public domain, CC0, CC BY 2.0-4.0 or CC BY-SA 2.0-4.0 (national ports of 2.0-3.0 included); NC, ND, GFDL-only
   and anything unrecognised is left out and counted in the pack's `ATTRIBUTION.md`. The project's own template
   ({{ACClicense}}) releases its drawings into the public domain ("Attribution is not required but appreciated"); the
   check does not rely on it. A CC BY-SA drawing stays under its own licence, with its own notice, and is never

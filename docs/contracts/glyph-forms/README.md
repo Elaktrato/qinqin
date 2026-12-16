@@ -29,7 +29,7 @@ most 60,000 rows and 16 MiB.
 | `of` | The character the drawing is of: `char` itself, or a variant Commons draws it under (马 is shown the drawing of 馬, 気 that of 氣). One Han character. |
 | `file` | `forms/<hex code point of of>-<script>.svg`, lower-case hex (`forms/99ac-oracle.svg`); nothing else, so it can never name another path. Several rows may name one file. |
 | `author` | The credit: 1-300 bytes, trimmed, no control or bidi formatting characters. |
-| `license` | The Commons licence name of the file: `Public domain`, `CC0` (`CC0 1.0`), `CC BY 2.0`-`4.0` or `CC BY-SA 2.0`-`4.0`, a national port included (`CC BY-SA 3.0 de`); case-insensitive. Nothing else, NC and ND licences above all. |
+| `license` | The Commons licence name of the file: `Public domain`, `CC0` (`CC0 1.0`), `CC BY 2.0`-`4.0` or `CC BY-SA 2.0`-`4.0`, a national port of 2.0-3.0 included (`CC BY-SA 3.0 de`; 4.0 has no ports); case-insensitive. Nothing else, NC and ND licences above all. |
 | `page` | The file's Commons page, `https://commons.wikimedia.org/wiki/File:` + the percent-encoded `<of>-<script>.svg` (Go `url.PathEscape`). |
 | `revised` | The time of the file revision taken, UTC RFC 3339 (`2024-05-01T12:00:00Z`). |
 

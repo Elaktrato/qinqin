@@ -19,7 +19,7 @@ const packID = "glyph-forms"
 // (Commons:Ancient Chinese characters project), for ATTRIBUTION.md.
 var scriptSources = []struct{ Script, Name, Source string }{
 	{"oracle", "Oracle bone script (甲骨文), Shang, c. 1300-1046 BCE", "續甲骨文編 (Jin Xiangheng)"},
-	{"bronze", "Bronze script (金文), Western Zhou, 1046-771 BCE", "金文編 (Rong Geng)"},
+	{"bronze", "Bronze script (金文), Shang and Zhou, c. 1200-221 BCE", "金文編 (Rong Geng)"},
 	{"seal", "Small seal script (小篆), Qin and Han", "說文解字 (Xu Shen; the Xu Xuan edition)"},
 	{"clerical", "Clerical script (隸書), Qin and early Han", "隸辨 and Han manuscripts"},
 }
@@ -100,7 +100,7 @@ const licenceText = `Each drawing in this pack carries its own licence, recorded
 - "Public domain": no rights reserved (the Ancient Chinese characters project
   releases its drawings into the public domain; attribution appreciated).
 - "CC0 1.0": https://creativecommons.org/publicdomain/zero/1.0/
-- "CC BY x.y" and "CC BY-SA x.y" (2.0 to 4.0, national ports included):
+- "CC BY x.y" and "CC BY-SA x.y" (2.0 to 4.0; national ports of 2.0 to 3.0 included):
   https://creativecommons.org/licenses/by/x.y/ and
   https://creativecommons.org/licenses/by-sa/x.y/ (the port's own page for a
   port), with the author in the author column.

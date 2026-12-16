@@ -87,7 +87,7 @@
 		display: grid;
 		justify-items: center;
 		align-content: start;
-		gap: 2px;
+		gap: var(--space-1);
 		inline-size: 7.5rem;
 		min-width: 0;
 		text-align: center;

@@ -130,15 +130,6 @@
    "optionalPackage": false
   },
   {
-   "type": "glyph-forms",
-   "registry": "glyph_form_packs",
-   "languages": "none",
-   "uploadable": true,
-   "package": null,
-   "requiresLexicon": false,
-   "optionalPackage": false
-  },
-  {
    "type": "pitch",
    "registry": "pitch_packs",
    "languages": "one",
@@ -152,6 +143,15 @@
    "registry": "speech_packs",
    "languages": "one",
    "uploadable": false,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "glyph-forms",
+   "registry": "glyph_form_packs",
+   "languages": "none",
+   "uploadable": true,
    "package": null,
    "requiresLexicon": false,
    "optionalPackage": false

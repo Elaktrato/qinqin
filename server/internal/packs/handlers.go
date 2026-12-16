@@ -291,19 +291,6 @@ var handlers = []handler{
 		},
 	},
 	{
-		typ: pack.TypeGlyphForms,
-		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
-			r, err := glyphforms.Import(ctx, sqlDB, pk)
-			if err != nil {
-				return "", err
-			}
-			return fmt.Sprintf("%d historical forms, %d drawings", r.Forms, r.Drawings), nil
-		},
-		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
-			return glyphforms.Uninstall(ctx, sqlDB, packID)
-		},
-	},
-	{
 		typ: pack.TypePitch,
 		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
 			r, err := pitch.Import(ctx, sqlDB, pk)
@@ -336,6 +323,19 @@ var handlers = []handler{
 				return errNoSpeechStore
 			}
 			return speechpack.Uninstall(ctx, sqlDB, packID, o.speechStore)
+		},
+	},
+	{
+		typ: pack.TypeGlyphForms,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := glyphforms.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d historical forms, %d drawings", r.Forms, r.Drawings), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return glyphforms.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

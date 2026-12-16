@@ -39,7 +39,7 @@
 	"sources.error.dictionaries": "辞書のクレジットを読み込めませんでした。",
 	"sources.error.fonts": "フォントのクレジットを読み込めませんでした。",
 	"sources.error.frequency": "頻度リストのクレジットを読み込めませんでした。",
-	"sources.error.glyphForms": "古い字形の出典を読み込めませんでした。",
+	"sources.error.glyphForms": "古い字形のクレジットを読み込めませんでした。",
 	"sources.error.grammar": "文法レッスンのクレジットを読み込めませんでした。",
 	"sources.error.images": "絵のクレジットを読み込めませんでした。",
 	"sources.error.lemma": "原形化ルールのクレジットを読み込めませんでした。",
