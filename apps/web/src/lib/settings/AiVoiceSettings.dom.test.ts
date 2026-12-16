@@ -174,6 +174,8 @@ describe('AiVoiceSettings', () => {
 		expect(await screen.findByText(/default voice model/)).toBeTruthy();
 		expect(screen.queryByRole('combobox', { name: 'Model' })).toBeNull();
 		expect(screen.getByRole('combobox', { name: 'Voice' })).toBeTruthy();
+		expect(screen.getByText(/with your administrator's key/)).toBeTruthy();
+		expect(screen.getByText(/counts toward your monthly AI budget/)).toBeTruthy();
 	});
 
 	it('clears the AI audio and says so', async () => {

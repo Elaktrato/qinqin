@@ -153,7 +153,7 @@
 
 <Section title={t('settings.audio.ai.title')} level={4}>
 	<div class="ai-voice" aria-busy={saving || busy}>
-		<p class="hint">{t('settings.audio.ai.lede')}</p>
+		<p class="hint">{t(onServer ? 'settings.audio.ai.ledeServer' : 'settings.audio.ai.lede')}</p>
 		{#if loaded && denied}
 			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
 		{:else if loaded && providers.length === 0}
@@ -212,7 +212,11 @@
 						<Button onclick={() => void listen()} disabled={busy}>{t('settings.audio.ai.listen')}</Button>
 					</p>
 				{/if}
-				<p class="note">{t('settings.audio.ai.privacy', { provider: provider?.name ?? '' })}</p>
+				<p class="note">
+					{t(onServer ? 'settings.audio.ai.privacyServer' : 'settings.audio.ai.privacy', {
+						provider: provider?.name ?? ''
+					})}
+				</p>
 			{/if}
 		{/if}
 		<p class="note">{t('settings.audio.ai.madeByAi')}</p>
