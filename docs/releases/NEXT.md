@@ -18,6 +18,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and for the whole server, and the page shows this month's spending. Learners see in Settings → AI that their
   AI comes from the server, their budget, and that their text goes to the provider through the server's account. A
   learner's own key still comes first and never counts toward a budget.
+- **Your server's own name, logo and legal pages (#339).** Server admin → Branding sets a name, a logo and an accent
+  colour for the sign-in screens, the browser tab (next to qinqin) and the mails, and holds the terms of use, privacy
+  policy and imprint, in each interface language. They are linked from the sign-in screens and the account menu. An
+  administrator can require acceptance of the terms: new users accept them when they sign up, and everyone else,
+  including people already signed in, before they can go on using the app, again with each new version of the terms.
 - **Sign-ups through a sign-in provider wait for approval, and provider groups can map to qinqin groups (#379).** With
   registration set to “With approval”, signing up through a provider that allows sign-ups now puts the person in the
   sign-up queue like a password sign-up, instead of refusing them; approving links the new account to the provider.

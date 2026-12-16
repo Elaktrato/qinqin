@@ -107,7 +107,7 @@ export function levelWords(session: Session, language: string): Promise<PairWord
 	const hit = cache.get(language);
 	if (hit !== undefined) return hit;
 	const loading = (async () => {
-		const scheme = wordScheme(await getSchemes(), language);
+		const scheme = wordScheme(await getSchemes(session.caches.schemeList), language);
 		const words: PairWords = new Map();
 		if (scheme === null) return words;
 		const levels = [...scheme.levels].sort((a, b) => a.ord - b.ord || a.id - b.id).slice(0, MAX_LEVELS);

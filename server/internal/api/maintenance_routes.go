@@ -27,11 +27,21 @@ const (
 
 // maintenanceClasses is the class of every route pattern.
 var maintenanceClasses = map[string]maintClass{
-	"GET /healthz":                               mRead,
-	"GET /api/version":                           mRead,
-	"GET /api/maintenance":                       mRead,
-	"GET /api/admin/maintenance":                 mRead,
-	"PUT /api/admin/maintenance":                 mAllow, // ends (or changes) maintenance
+	"GET /healthz":               mRead,
+	"GET /api/version":           mRead,
+	"GET /api/maintenance":       mRead,
+	"GET /api/admin/maintenance": mRead,
+	"PUT /api/admin/maintenance": mAllow, // ends (or changes) maintenance
+	// Branding and legal pages (#339): the public reads, the settings.
+	"GET /api/branding":                          mRead,
+	"GET /api/branding/logo":                     mRead,
+	"GET /api/legal/{kind}":                      mRead,
+	"GET /api/admin/branding":                    mRead,
+	"PATCH /api/admin/branding":                  mWrite,
+	"POST /api/admin/branding/logo":              mWrite,
+	"DELETE /api/admin/branding/logo":            mWrite,
+	"PUT /api/admin/legal/{kind}":                mWrite,
+	"POST /api/account/terms":                    mWrite,
 	"GET /api/admin/update":                      mRead,
 	"PATCH /api/admin/update/settings":           mWrite,
 	"POST /api/admin/update/check":               mAllow, // updates are maintenance work (#153)

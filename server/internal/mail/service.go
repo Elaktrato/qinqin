@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"qinqin/internal/branding"
 	"qinqin/internal/i18n"
 	"qinqin/internal/metrics"
 	"qinqin/internal/netguard"
@@ -38,6 +39,21 @@ type Service struct {
 	RootCAs  *x509.CertPool
 	Resolver *net.Resolver
 	Timeout  time.Duration
+}
+
+// site is how the mails name the server: the name an administrator gave it
+// (#339, internal/branding), else the host of its public URL. A name that
+// cannot be read is logged and the host stands in.
+func (s *Service) site(ctx context.Context, cfg *Config) string {
+	if s.Store != nil && s.Store.DB != nil {
+		name, err := branding.Name(ctx, s.Store.DB)
+		if err != nil {
+			log.Printf("mail: the server's name: %v", err)
+		} else if name != "" {
+			return name
+		}
+	}
+	return cfg.Site()
 }
 
 // withAddress is cfg with Address as its public URL when Address is set
@@ -266,7 +282,7 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 			return
 		}
 	}
-	data.Site = cfg.Site()
+	data.Site = s.site(ctx, cfg)
 	if data.Minutes == 0 {
 		data.Minutes = 10
 	}

@@ -204,6 +204,11 @@ var userTables = []UserTable{
 	// restore keeps them.
 	{Name: "announcement_dismissals", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM announcement_dismissals WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "display state of this server's announcements", Restore: RestoreKeep},
+	// Terms acceptances (#339, migration 131): which version of this
+	// server's terms the person accepted, and when. Theirs to take along;
+	// a restore never changes what this server recorded.
+	{Name: "terms_acceptances", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM terms_acceptances WHERE user_id = ?1`},
+		Export: ExportRows, Restore: RestoreKeep},
 	// Safety (#329, migration 089). Blocks: the blocker's list, removed with
 	// either account; exported (the user's own choice), kept on restore (the
 	// ids are this server's). Warnings: addressed to the warned person,
@@ -354,7 +359,7 @@ var userTables = []UserTable{
 	// account, not the user's data.
 	{Name: "user_storage_quotas", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_storage_quotas WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "an administrator's storage limit for the account", Restore: RestoreKeep},
-	// Admin-provided AI (#342, migration 131): an administrator's budget for
+	// Admin-provided AI (#342, migration 132): an administrator's budget for
 	// the account and what the account spent of the server's key.
 	{Name: "user_ai_budgets", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_ai_budgets WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "an administrator's AI budget for the account", Restore: RestoreKeep},

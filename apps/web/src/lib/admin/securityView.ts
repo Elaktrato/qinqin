@@ -102,6 +102,8 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	maintenance_started: 'admin.audit.action.maintenanceStarted',
 	maintenance_updated: 'admin.audit.action.maintenanceUpdated',
 	maintenance_ended: 'admin.audit.action.maintenanceEnded',
+	branding_changed: 'admin.audit.action.brandingChanged',
+	legal_page_changed: 'admin.audit.action.legalPageChanged',
 	pack_installed: 'admin.audit.action.packInstalled',
 	pack_uninstalled: 'admin.audit.action.packUninstalled',
 	language_added: 'admin.audit.action.languageAdded',

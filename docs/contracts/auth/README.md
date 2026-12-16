@@ -275,7 +275,7 @@ alone. Exactly these actions need it:
 | `DELETE /api/admin/shared-decks/{id}` | always (#367); logged `shared_deck_removed`, also for one's own deck |
 | `POST /api/admin/reports/{id}/actions` | `action: "suspend"` (#367), the proof beside `action` |
 | `DELETE /api/ai/custom-providers/{id}` | always (#367); logged `ai_endpoint_removed` (`provider`: the endpoint's id) |
-| `PUT /api/admin/ai/server`, `DELETE /api/admin/ai/server` | always (#342, contract 183); the proof beside `provider`, `key` and `model`; logged `settings_changed` (`field: "aiServerKey"`, `to`, `provider`) |
+| `PUT /api/admin/ai/server`, `DELETE /api/admin/ai/server` | always (#342, contract 184); the proof beside `provider`, `key` and `model`; logged `settings_changed` (`field: "aiServerKey"`, `to`, `provider`) |
 
 Changes that need no proof are audited too (#583): installing a pack (`pack_installed`, `kind` and `packId`, from an
 upload, a staged upload or a fetched catalogue pack, for the administrator who confirmed it), a new data-only language

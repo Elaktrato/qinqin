@@ -37,7 +37,11 @@
 		if (ws === undefined || ws === null) return;
 		// The old per-workspace "Not now" of this device becomes the synced snooze of the language.
 		if (takeLegacyLevelCheckDismissal(storage(), ws.id)) snooze(ws.language);
-		Promise.all([getStudyData(session.study, ws.id), getSchemes(), loadHomePrompts(session)]).then(
+		Promise.all([
+			getStudyData(session.study, ws.id),
+			getSchemes(session.caches.schemeList),
+			loadHomePrompts(session)
+		]).then(
 			([data, schemes, prompts]) => {
 				if (mine !== seq) return;
 				show = shouldOfferLevelCheck({

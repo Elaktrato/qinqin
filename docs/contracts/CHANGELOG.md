@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #342 — admin-provided AI with monthly budgets (contract 183)
+## #342 — admin-provided AI with monthly budgets (contract 184)
 
 - **New folder `ai-server/`** (`README.md`, `budget.json`, `api.json`): the server's own AI key, whose key a request
   uses, and monthly budgets per person (server default, groups, an override) and for the server in total.
@@ -17,7 +17,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/ai/status`** (and the journal and photo-reading capabilities) gain `source` (`own`, `server` or `""`),
   and, whenever the person may use the server's key and it can be used (also beside `source: "own"`, for AI
   voices), `server` and `budget`; while the source is the server `active` describes the server's provider and model,
-  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 183).
+  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 184).
 - **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key` and `resetsAt`, plus `used` and
   `limit` for scope `person` (scope `total` leaves out the administrator's numbers).
 - **New routes** `GET|PUT|DELETE /api/admin/ai/server` (PUT and DELETE re-authenticate: `auth/admin-reauth.json`),
@@ -25,6 +25,24 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Activity log:** `settings_changed` with `field: "aiServerKey"` (`to` saved or removed, `provider`) and the new
   action `ai_budget_changed` (`scope`, `groupId` or the target, `calls`, `tokens`); the detail vocabulary gains
   `calls`.
+
+## #339 — branding and legal pages (contract 183)
+
+- **New folder `branding/`** (`branding.json`): `GET /api/branding`, `GET /api/branding/logo`,
+  `GET /api/legal/{kind}` (public); `GET/PATCH /api/admin/branding`, `POST/DELETE /api/admin/branding/logo`,
+  `PUT /api/admin/legal/{kind}` (admin); `POST /api/account/terms`. Clients draw a legal page with the Markdown subset
+  of `branding.json` "markdown", never as HTML.
+- **New restriction `terms_acceptance`** (403 `terms_acceptance_required`, home `/account/terms`), after
+  `password_change` and `mfa_enrollment`; the session may only sign out, read `/api/auth/me`, move to the cookie
+  (`POST /api/auth/session/cookie`), accept the terms, export its data
+  (`POST /api/account/export`) and delete the account (`GET /api/account/deletion-preview`, `DELETE /api/account`,
+  `POST /api/account/passkeys/confirm/{begin,finish}`, `POST /api/account/confirm/code`).
+- **`POST /api/auth/register`** takes `acceptTerms` (the current terms version); 422 `terms_not_accepted` when the
+  server requires its terms and it is missing or old. New error codes `invalid_branding`, `terms_missing`,
+  `terms_changed`, `terms_not_required`.
+- **Activity log:** `branding_changed` (`field`, `enabled`) and `legal_page_changed` (`kind`, `count`,
+  `termsVersion`); the detail vocabulary gains `termsVersion`.
+- **Backup:** `account.json` gains `termsAccepted` (`[{version, acceptedAt}]`, left out when empty).
 
 ## #379 — provider sign-ups in the approval queue, group claims (contract 182)
 

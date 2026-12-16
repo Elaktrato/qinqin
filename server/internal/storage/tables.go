@@ -82,7 +82,8 @@ var serverTables = []string{
 	"reports", "hidden_content", // #329: moderation records; blocks and warnings are user data
 	"storage_quotas",                                       // #317: the server default and the group quotas; a user's override is user data
 	"ai_server_key", "ai_budgets", "ai_server_usage_total", // #342: the server's AI key, the default, total and group budgets and the monthly total; overrides and per-person spending are user data
-	"maintenance_state",                                // #340: the maintenance switch, its message and expected end
+	"maintenance_state",       // #340: the maintenance switch, its message and expected end
+	"branding", "legal_pages", // #339: the server's name, accent colour and logo, and its legal pages; acceptances are user data
 	"registration_requests",                            // #321: waiting sign-ups, nobody's account until approved
 	"server_default_profile", "group_default_profiles", // #314: the default profiles; no user column
 	"challenge_group_settings", // #334: a group's switch for member-made challenges; no user column

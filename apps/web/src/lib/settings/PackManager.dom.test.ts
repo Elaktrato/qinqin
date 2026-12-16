@@ -11,6 +11,7 @@ vi.mock('#lib/api/oidc.ts', () => ({
 	startProviderConfirm: vi.fn()
 }));
 import PackManager from './PackManager.svelte';
+import { getSchemes } from '#lib/api/schemes.ts';
 
 let ctx = testContext();
 function show(): ReturnType<typeof render> {
@@ -218,6 +219,24 @@ describe('Settings > Data in the lighter look (#106)', () => {
 			expect(call).toBeDefined();
 			expect(JSON.parse(String(call?.[1]?.body))).toEqual({ currentPassword: 'own-pw' });
 		});
+	});
+
+	it('an uninstall makes the session read the scheme list again (#593)', async () => {
+		show();
+		const schemeReads = () =>
+			vi
+				.mocked(fetch)
+				.mock.calls.filter(([u]) => new URL(String(u), 'http://localhost').pathname === '/api/schemes').length;
+		await getSchemes(ctx.session.caches.schemeList);
+		await getSchemes(ctx.session.caches.schemeList);
+		expect(schemeReads()).toBe(1);
+
+		await fireEvent.click(await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ }));
+		await confirmWithPassword('Uninstall CC-CEDICT?', 'Uninstall');
+		await screen.findByText('Uninstalled CC-CEDICT.');
+
+		await getSchemes(ctx.session.caches.schemeList);
+		expect(schemeReads()).toBe(2);
 	});
 });
 

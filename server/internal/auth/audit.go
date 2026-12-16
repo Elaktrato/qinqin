@@ -74,6 +74,9 @@ var auditKeys = map[string]bool{
 	// is its token limit; a key left out is not set). The server's key
 	// uses "field" and "to", and "provider" (a provider id).
 	"calls": true,
+	// Branding and legal pages (#339): the published version of the terms
+	// (a legal page's kind goes in "kind", its language count in "count").
+	"termsVersion": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

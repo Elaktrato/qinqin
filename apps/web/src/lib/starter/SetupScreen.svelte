@@ -50,6 +50,7 @@
 		type StartChoice
 	} from './setup';
 	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
+	import { getSchemes } from '#lib/api/schemes.ts';
 
 	const session = useSession();
 	let { deps: given }: { deps?: Partial<SetupDeps> } = $props();
@@ -75,7 +76,11 @@
 			});
 		},
 		levelsOf: (language) =>
-			firstSchemeLevels(language, (scheme) => loadSchemeLevels(session.caches.levelItems, scheme)),
+			firstSchemeLevels(
+				language,
+				(scheme) => loadSchemeLevels(session.caches.levelItems, scheme),
+				() => getSchemes(session.caches.schemeList)
+			),
 		knownIds: async (ws) => new Set((await getStudyData(session.study, ws, { force: true })).known ?? []),
 		setKnown: (ws, ids, batch) => setKnownMarks(session.study, ws, ids, true, { batch }),
 		saveGoal: (ws, row) => saveGoals(session.study, ws, row),

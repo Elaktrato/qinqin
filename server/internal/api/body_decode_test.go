@@ -47,6 +47,7 @@ const (
 var bodyCases = []bodyCase{
 	// Account (bob's own objects).
 	{pattern: "DELETE /api/account", body: `{"password":"wrong-password-1","confirm":"bob","code":"000000"}`},
+	{pattern: "POST /api/account/terms", body: `{"version":1}`},
 	{pattern: "DELETE /api/account/mfa/totp", body: `{"password":"wrong-password-1","code":"000000"}`},
 	{pattern: "DELETE /api/account/oidc/links/{id}", path: "/api/account/oidc/links/{link}", body: `{"password":"wrong-password-1"}`},
 	{pattern: "DELETE /api/account/passkeys/{id}", path: "/api/account/passkeys/{pk}", body: `{"password":"wrong-password-1"}`},
@@ -140,6 +141,8 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/admin/groups/{id}/permissions", path: "/api/admin/groups/{grpA}/permissions", as: "admin", body: `{"values":{}}`},
 	{pattern: "PUT /api/admin/inactivity", as: "admin", body: `{"enabled":false,"warnMonths":12,"disableMonths":13,"deleteMonths":24,` + reauthBody + `}`},
 	{pattern: "PUT /api/admin/maintenance", as: "admin", body: `{"active":false}`},
+	{pattern: "PATCH /api/admin/branding", as: "admin", body: `{"name":"x"}`},
+	{pattern: "PUT /api/admin/legal/{kind}", path: "/api/admin/legal/imprint", as: "admin", body: `{"translations":[]}`, big: 4<<20 + 1},
 	{pattern: "PUT /api/admin/offsite-backup", as: "admin", body: `{"enabled":false,` + reauthBody + `}`},
 	{pattern: "PUT /api/admin/oidc/providers/{id}", path: "/api/admin/oidc/providers/1", as: "admin", body: `{"name":"x",` + reauthBody + `}`},
 	{pattern: "PUT /api/admin/permissions", as: "admin", body: `{"defaults":{}}`},

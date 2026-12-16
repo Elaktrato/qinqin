@@ -38,7 +38,7 @@
 		const wanted = language;
 		decks = null;
 		loadError = '';
-		getSchemes().then(
+		getSchemes(session.caches.schemeList).then(
 			(schemes) => {
 				if (wanted !== language) return;
 				decks = levelDecks(schemes, wanted);

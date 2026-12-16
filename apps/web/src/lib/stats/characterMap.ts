@@ -100,7 +100,7 @@ export async function loadMapSet(
 ): Promise<MapSetData> {
 	const [base, schemes] = await Promise.all([
 		loadCharacterMapData(session, workspaceId, language, opts),
-		getSchemes().catch((): Scheme[] => [])
+		getSchemes(session.caches.schemeList).catch((): Scheme[] => [])
 	]);
 	let set = mapSet({ language, chars: base.list.chars, schemes, settings, members: null });
 	if (set.scheme !== null) {

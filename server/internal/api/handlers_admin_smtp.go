@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/branding"
 	"qinqin/internal/mail"
 )
 
@@ -248,6 +249,9 @@ func (s *adminAPI) handleTestSMTP(w http.ResponseWriter, r *http.Request) {
 	site := p.Site()
 	if s.mail != nil && s.mail.Address != "" { // QINQIN_PUBLIC_URL names the site of every mail (#578)
 		site = mail.Config{PublicURL: s.mail.Address}.Site()
+	}
+	if name, err := branding.Name(r.Context(), s.db); err == nil && name != "" { // the server's own name wins (#339)
+		site = name
 	}
 	msg, err := mail.Render(mail.KindTest, mail.Language(setting, r.Header.Get("Accept-Language")), mail.TemplateData{Site: site})
 	if err != nil {

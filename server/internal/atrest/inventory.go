@@ -135,6 +135,7 @@ var Inventory = []Entry{
 	{"translation_exercises", "prompt_key", NotSecret, "id of a prompt"},
 	{"update_attempts", "nonce", NotSecret, "correlation id between the server and the update agent"},
 	{"user_avatars", "hash", NotSecret, "digest of a profile picture, for caching"},
+	{"branding", "logo_hash", NotSecret, "digest of the server's public logo, for caching"},
 	{"users", "must_change_password", NotSecret, "a flag"},
 	{"users", "password_changed_at", NotSecret, "a date"},
 	{"users", "username_key", NotSecret, "folded user name for uniqueness"},

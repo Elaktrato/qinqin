@@ -12,6 +12,7 @@
 	import AdminUserNew from '#lib/admin/AdminUserNew.svelte';
 	import AdminUsers from '#lib/admin/AdminUsers.svelte';
 	import AnnouncementsAdmin from '#lib/admin/AnnouncementsAdmin.svelte';
+	import BrandingAdmin from '#lib/admin/BrandingAdmin.svelte';
 	import DashboardAdmin from '#lib/admin/DashboardAdmin.svelte';
 	import EmailAdmin from '#lib/admin/EmailAdmin.svelte';
 	import GroupAdminDetail from '#lib/admin/GroupAdminDetail.svelte';
@@ -90,6 +91,8 @@
 			<MaintenanceAdmin />
 		{:else if section === 'inactivity'}
 			<InactivityAdmin />
+		{:else if section === 'branding'}
+			<BrandingAdmin />
 		{:else if section === 'packs'}
 			<PackManager />
 		{:else if section === 'languages'}
