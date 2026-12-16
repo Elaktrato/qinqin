@@ -2,7 +2,7 @@
 
 The **Journal** (`/journal`, the journal icon in the top bar or the phone menu) is a core feature where you write dated entries per workspace, in the language you are learning. It is on until you switch it off in [Settings → Features](Settings-tour#features).
 
-The AI features (a review with corrections in the margin, topic ideas, a [conversation partner](#conversation-partner), turning a photo of a page into an entry, [AI example sentences](Searching-and-entries#ai-examples) on a dictionary entry, and the translation of a sentence you saved, **Translate with AI**, #184) are optional. They use **your own API key** for a provider you choose; qinqin ships no key and sends nothing to any provider on its own. Reading a photo **offline** needs no AI at all.
+The AI features (a review with corrections in the margin, topic ideas, a [conversation partner](#conversation-partner), turning a photo of a page into an entry, [AI example sentences](Searching-and-entries#ai-examples) on a dictionary entry, and the translation of a sentence you saved, **Translate with AI**, #184) are optional. They use **your own API key** for a provider you choose, or the key your administrator provides ([AI from your server](#ai-from-your-server)); qinqin ships no key and sends nothing to any provider on its own. Reading a photo **offline** needs no AI at all.
 
 > **Status.** The AI provider integrations are covered by tests against fake providers. They have **not yet been tested with real keys** by the project owner. Some provider details are marked unverified in the code (see "Provider notes" below). Expect rough edges until a real key has been tried.
 
@@ -31,7 +31,7 @@ The review is stored with the entry. Editing the text afterwards marks it as **W
 
 Every correction can be asked about (#298): open it in the margin (or the phone's bottom sheet) and press **Ask**. Type your question in any language ("Why not 了 here?", "Is my version also possible?", "Give me another example") and press **Ask** again (Ctrl+Enter or ⌘+Enter on a keyboard); the answer comes in the explanation language of the Journal settings, may quote the language you study, and names the provider and model that wrote it ("Answered by …"). Under the overall review, **Questions about the review** is the same for the whole review ("What should I practise?"). The corrections of a [conversation](#conversation-partner) can be asked about the same way.
 
-- What is sent: the entry text (or your message in the conversation), the correction (or, for the review, every correction and the summary), the questions and answers so far and your correction guidance, on your own key, nothing else. When you hide a romanisation (Settings → Appearance and layout), the AI is asked to write none.
+- What is sent: the entry text (or your message in the conversation), the correction (or, for the review, every correction and the summary), the questions and answers so far and your correction guidance, on your own key (or your server's), nothing else. When you hide a romanisation (Settings → Appearance and layout), the AI is asked to write none.
 - **Not a mistake:** once a mistake has an answer, you can mark it **Not a mistake** (the answer says so when the AI thinks what you wrote was fine). It then no longer counts as a mistake: the margin counts it as "not a mistake" and its dot is a dashed ring. **Count it as a mistake again** undoes it.
 - A thread holds up to 5 questions, an entry or a conversation up to 30, a question up to 500 characters (answers are cut at 1,500). As with the partner, a lost answer is picked up when it arrives, and asking the same question again never asks the AI twice.
 - The questions are stored with the review: they sync, are part of [your data](Your-data) and backups, and go with the entry, a new review, or the conversation (discarding or saving it). After you edit the entry, a question about the earlier text is marked **About an earlier version of the entry**.
@@ -53,7 +53,7 @@ time, so it goes with the entry, a new review or the mark, and nobody else ever 
 
 ## Conversation partner
 
-**Talk with the AI** (in the entries column, `/journal/talk`) is a chat in the workspace's language with the AI at your level, on your own key like the rest of the journal.
+**Talk with the AI** (in the entries column, `/journal/talk`) is a chat in the workspace's language with the AI at your level, on your own key (or your server's) like the rest of the journal.
 
 - **Start a conversation** with an optional **Topic** (type one, or take one of the **Topic ideas**; empty lets the partner pick an everyday topic) and **Your level**: Beginner, Elementary, Intermediate or Advanced. A new conversation starts at the level of your latest one. **Let the partner begin**, then write your answers under **Your message** and **Send** (Ctrl+Enter or ⌘+Enter on a keyboard).
 - Your messages get the journal's corrections: mistakes and suggestions are underlined in your message and listed in the margin, or on a phone behind **Show corrections** in the same bottom sheet as a review. The explanations use the explanation language of the Journal settings, and the correction guidance applies.
@@ -67,7 +67,7 @@ The partner always answers in the workspace's language and script; a reply mostl
 
 Choose a photo of a handwritten or printed page (JPEG, PNG or WebP, up to 10 MiB and 25 megapixels). On the server it is stripped of metadata including GPS, rotated upright and shrunk, and kept only while the draft is open. Then:
 
-- **Read with AI** sends it to your provider ("Sends this photo to your AI provider with your own key"). A model that cannot read photos makes this unavailable ("<model> can't read photos") and the page offers **Read offline instead**.
+- **Read with AI** sends it to your provider ("Sends this photo to your AI provider with your own key"; with [AI from your server](#ai-from-your-server), to your server's provider with its key). A model that cannot read photos makes this unavailable ("<model> can't read photos") and the page offers **Read offline instead**.
 - **Read offline** runs Tesseract on the server and sends the photo nowhere else ("Runs on the server; the photo goes nowhere else"). It reads Chinese (simplified and traditional), Japanese and Latin-script languages. For a Japanese page written top to bottom, tick **Vertical Japanese** first ("For reading offline a page written top to bottom, right to left"): the server then reads it with its vertical model, one line per column from right to left. The direction is never guessed; Read with AI handles both directions without the box. A server without the vertical model shows the box unavailable ("This server has no model for vertical Japanese. Read it with AI, or type the entry yourself."). Other languages have no offline model, and a server without Tesseract shows it as "not installed on this server".
 
 There is no automatic fallback between the two. The transcription is a draft: check it against the photo (**Show photo**), edit it and **Save as entry**, or **Discard**. The photo is deleted when you save or discard the draft; a draft forgotten for about an hour expires (your text is kept and can still be saved).
@@ -94,6 +94,12 @@ Settings → AI shows, where you type a key, "Your journal text, conversation me
 
 A custom endpoint shows "Added by your admin · <host>" wherever you type a key for it, and may not need a key at all. Proton's Lumo has no public API today, so it is not built in; an administrator can add it as a custom endpoint if Proton ships an OpenAI-compatible API.
 
+### AI from your server
+
+Your administrator may provide AI for your group (#342). Then Settings → AI says **"AI from your server"** with the provider and model, and you need no key: every AI button works with the server's key. Below it is what you used this month (calls and tokens, against the limits your administrator set) and when your budget starts again. Your text goes to that provider through your server's account, and the provider's terms apply.
+
+When your budget is used up, AI buttons say so until the first of the next month. If you are allowed your own key, you can add one at any time: your own key is used from then on and never counts toward the budget. Remove it to go back to the server's AI.
+
 ## What is sent, and when
 
 Only when you press an AI button, and only to the active provider: the entry text (up to 5,000 characters) with your guidance for a review; recently studied words and the openings of your last entries for topic ideas; for each conversation turn your new message, the last 12 messages, the topic, your level, your guidance and up to 40 of your most recently studied words (never your whole deck); one re-encoded photo for a transcription; for a [translation exercise](Practice-and-drills#translation-chinese-and-japanese), the sentence, its original (Tatoeba or course) and your answer, or for new AI sentences the level and up to 40 recently studied words; for [comprehension questions](Reader#check-my-understanding), the chapter's text (up to 6,000 characters) and your level, and to judge a short answer the same text, the question, its model answer and your answer; or, for [AI examples](Searching-and-entries#ai-examples), the word, its first reading, up to five of its meanings, up to ten of its existing examples (your own saved sentences among them) and your level. Nothing is sent when you open the page or pick a photo. If a reply is not valid in the expected shape, the server asks once more (a second counted call), and otherwise reports a bad reply; nothing from a malformed reply reaches the page.
@@ -104,7 +110,7 @@ Only when you press an AI button, and only to the active provider: the entry tex
 
 ## AI voices
 
-An optional voice for words and sentences that have no recording, made by your own provider with your own key (**off
+An optional voice for words and sentences that have no recording, made by your own provider with your own key, or with your server's key ([AI from your server](#ai-from-your-server)) (**off
 by default**). Switch it on per workspace in Settings → Sound and speaking → **AI voice**, choose the provider (OpenAI
 or Google Gemini, when you hold a working key for one; the active provider of the journal can be another), the voice,
 the model and the speed, and **Listen** to a sample. It then speaks every play button without a recording, listening
@@ -134,7 +140,7 @@ What the server owner decides (the secret, allowed providers, custom endpoints, 
 
 ### Custom AI endpoints
 
-An administrator registers an OpenAI-compatible endpoint (Ollama, LM Studio, vLLM, Together, a company gateway, Azure-style gateways, Cohere's compatibility API) in **Settings → AI → Custom endpoints**: name, base URL, default model, whether it **Needs an API key**, and the **Structured mode** (JSON schema if the endpoint supports it, JSON mode, which works almost everywhere and is the default, or prompt only). Everyone on the server can then store their own key for it. Removing an endpoint removes everyone's keys for it.
+An administrator registers an OpenAI-compatible endpoint (Ollama, LM Studio, vLLM, Together, a company gateway, Azure-style gateways, Cohere's compatibility API) in **Settings → AI → Custom endpoints**: name, base URL, default model, whether it **Needs an API key**, and the **Structured mode** (JSON schema if the endpoint supports it, JSON mode, which works almost everywhere and is the default, or prompt only). Everyone on the server can then store their own key for it. Removing an endpoint removes everyone's keys for it, and the server's own AI key when it is for this endpoint.
 
 Because any user can trigger calls to it, the server treats the address as untrusted:
 

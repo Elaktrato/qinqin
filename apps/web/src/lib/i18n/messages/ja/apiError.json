@@ -24,6 +24,7 @@
 	"apiError.badRequest": "リクエストを処理できませんでした。ページを再読み込みして、もう一度お試しください。",
 	"apiError.bookExists": "この本はすでにライブラリにあります。",
 	"apiError.bookmarkLimit": "この本のしおりは上限に達しています。",
+	"apiError.budgetExhausted": "今月の AI 予算を使い切りました。来月にリセットされます。",
 	"apiError.busy": "サーバーが混み合っています。少し待ってからもう一度お試しください。",
 	"apiError.challengeExpired": "このコードは期限切れか、試行回数が多すぎます。新しいコードをリクエストしてください。",
 	"apiError.challengeLimit": "このグループには終了していないチャレンジがすでに20件あります。先にどれかを削除してください。",

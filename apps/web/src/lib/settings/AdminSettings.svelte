@@ -32,6 +32,7 @@
 	import UserOverview from '#lib/admin/UserOverview.svelte';
 	import { ADMIN_SECTION_LABELS, adminHomeHref, parseAdminSection } from '#lib/admin/sections.ts';
 	import AiCustomEndpoints from '#lib/settings/AiCustomEndpoints.svelte';
+	import AiServerAdmin from '#lib/admin/AiServerAdmin.svelte';
 	import LanguageManager from '#lib/settings/LanguageManager.svelte';
 	import PackManager from '#lib/settings/PackManager.svelte';
 	import SpeechAdmin from '#lib/admin/SpeechAdmin.svelte';
@@ -97,6 +98,7 @@
 		{:else if section === 'languages'}
 			<LanguageManager />
 		{:else if section === 'ai'}
+			<AiServerAdmin />
 			<AiCustomEndpoints />
 		{:else if section === 'speech'}
 			<SpeechAdmin />

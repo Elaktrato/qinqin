@@ -106,6 +106,15 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Admin-provided AI with monthly budgets (#342, docs/contracts/ai-server/).
+		{"GET /api/admin/ai/server", s.handleGetServerAI, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/server", s.handlePutServerAI, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/ai/server", s.handleDeleteServerAI, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"GET /api/admin/ai/budgets", s.handleAdminAIBudgets, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/server", s.handleAdminPutAIBudget("server"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/total", s.handleAdminPutAIBudget("total"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/groups/{id}", s.handleAdminPutAIBudget("group"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/users/{id}", s.handleAdminPutAIBudget("user"), accAdminSignedIn, nil, noTok, ownAdmin},
 		// Storage quotas, the file browser and orphaned files (#317, docs/contracts/storage/quotas.json).
 		{"GET /api/admin/storage/quotas", s.handleAdminStorageQuotas, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"PUT /api/admin/storage/quotas/server", s.handleAdminPutStorageQuota("server"), accAdminSignedIn, nil, noTok, ownAdmin},

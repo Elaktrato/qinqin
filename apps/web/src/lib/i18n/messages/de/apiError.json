@@ -24,6 +24,7 @@
 	"apiError.badRequest": "Die Anfrage wurde nicht verstanden. Lade die Seite neu und versuch es noch einmal.",
 	"apiError.bookExists": "Dieses Buch ist schon in deiner Bibliothek.",
 	"apiError.bookmarkLimit": "Dieses Buch hat bereits die Höchstzahl an Lesezeichen.",
+	"apiError.budgetExhausted": "Das KI-Budget für diesen Monat ist aufgebraucht. Es beginnt nächsten Monat neu.",
 	"apiError.busy": "Der Server ist ausgelastet. Versuch es gleich noch einmal.",
 	"apiError.challengeExpired": "Dieser Code ist abgelaufen oder wurde zu oft versucht. Fordere einen neuen an.",
 	"apiError.challengeLimit": "Diese Gruppe hat schon 20 Challenges, die noch nicht zu Ende sind. Lösche zuerst eine.",

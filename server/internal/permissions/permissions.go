@@ -19,8 +19,12 @@ type Key string
 
 // The keys shipped, in display order (keys.json).
 const (
-	UploadTexts    Key = "uploadTexts"
-	AIOwnKey       Key = "aiOwnKey"
+	UploadTexts Key = "uploadTexts"
+	AIOwnKey    Key = "aiOwnKey"
+	// AIServerKey lets a person without a key of their own send AI requests
+	// with the key the administrator stored for the server, within their
+	// monthly budget (#342). Off by default: the administrator pays.
+	AIServerKey    Key = "aiServerKey"
 	ChangeLanguage Key = "changeLanguage"
 	ChangeTheme    Key = "changeTheme"
 	// ImportDictionaries gates importing personal dictionaries (#318).
@@ -48,7 +52,7 @@ const (
 	ShareActivity Key = "shareActivity"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes, PublishDecks, ShareActivity}
+var keys = []Key{UploadTexts, AIOwnKey, AIServerKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes, PublishDecks, ShareActivity}
 
 // reserved names belong to features still to come; they are refused until
 // their issue adds them. None is reserved since #142 shipped publishDecks.
@@ -64,8 +68,10 @@ func Known(name string) bool { return slices.Contains(keys, Key(name)) }
 func Reserved(name string) bool { return slices.Contains(reserved, Key(name)) }
 
 // BuiltinDefault is a key's server default until an administrator changes
-// it: every key is allowed, as before permissions existed.
-func BuiltinDefault(Key) bool { return true }
+// it: every key is allowed, as before permissions existed, except
+// aiServerKey (#342), which spends the administrator's account and is
+// given per group.
+func BuiltinDefault(k Key) bool { return k != AIServerKey }
 
 // The server admin's value of a key in a group.
 const (

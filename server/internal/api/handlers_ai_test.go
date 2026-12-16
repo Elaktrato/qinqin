@@ -52,7 +52,9 @@ func testAIService(sqlDB *sql.DB, p ai.Provider, secret ai.SecretState, seed byt
 		Limiter: &ai.Limiter{DB: sqlDB, PerHour: 30},
 	}
 	if seed != 0 {
-		svc.Keys = &ai.KeyStore{DB: sqlDB, Current: ai.NewSealer(bytes.Repeat([]byte{seed}, 32)), AADFor: reg.AADFor}
+		sealer := ai.NewSealer(bytes.Repeat([]byte{seed}, 32))
+		svc.Keys = &ai.KeyStore{DB: sqlDB, Current: sealer, AADFor: reg.AADFor}
+		svc.ServerKey = &ai.ServerKeyStore{DB: sqlDB, Current: sealer, AADFor: reg.ServerAADFor}
 	}
 	return svc
 }

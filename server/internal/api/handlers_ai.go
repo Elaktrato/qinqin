@@ -14,7 +14,7 @@ import (
 	"unicode"
 
 	"qinqin/internal/ai"
-	"qinqin/internal/permissions"
+	"qinqin/internal/aibudget"
 )
 
 const maxAIKeyBody = 4 << 10
@@ -82,11 +82,17 @@ func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	var rl *ai.RateLimitedError
 	var busy *ai.BusyError
 	var pd *errPermissionDenied
+	var ex *aibudget.ExhaustedError
 	code, msg := "", ""
 	switch {
 	case errors.As(err, &pd):
 		writePermissionDenied(w, pd.key) // #319
 		return
+	case errors.As(err, &ex):
+		writeBudgetExhausted(w, ex) // #342
+		return
+	case errors.Is(err, ai.ErrNoServerKey):
+		code = "no_key" // the server's key went away between the status and the call
 	case errors.As(err, &ae):
 		code, msg = ae.code, ae.msg
 	case errors.Is(err, ai.ErrNoKey):
@@ -135,6 +141,24 @@ func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	writeError(w, status, code, msg)
 }
 
+// writeBudgetExhausted answers 429 budget_exhausted (#342): the person's
+// monthly budget of the server's key, or the server's total, is used up
+// until resetsAt (Retry-After counts the seconds to it).
+func writeBudgetExhausted(w http.ResponseWriter, ex *aibudget.ExhaustedError) {
+	w.Header().Set("Retry-After", strconv.Itoa(secondsCeil(ex.ResetsAt.Sub(ex.At))))
+	msg := "You have used your AI budget for this month. It starts again next month."
+	if ex.Scope == aibudget.ScopeTotal {
+		msg = "This server's AI budget for the month is used up. It starts again next month."
+	}
+	extra := map[string]any{"scope": ex.Scope, "key": ex.Key, "resetsAt": ex.ResetsAt.UTC().Format(time.RFC3339)}
+	// The total's numbers are the administrator's: a person learns only
+	// that it is used up.
+	if ex.Scope != aibudget.ScopeTotal {
+		extra["used"], extra["limit"] = ex.Used, ex.Limit
+	}
+	writeError(w, http.StatusTooManyRequests, "budget_exhausted", msg, extra)
+}
+
 func secondsCeil(d time.Duration) int { return max(1, int(math.Ceil(d.Seconds()))) }
 
 // aiUsable reports why the AI cannot store or use keys, as an error, or nil.
@@ -162,24 +186,6 @@ func (s *studyAPI) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, st)
-}
-
-// aiStatus is the caller's AI status. #319: without aiOwnKey nothing AI is
-// available, whatever is stored (reason permission_denied), so every page
-// that reads the status hides its AI controls.
-func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) {
-	st, err := s.ai.Status(ctx, userID)
-	if err != nil {
-		return st, err
-	}
-	d, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIOwnKey)
-	if err != nil {
-		return st, err
-	}
-	if !d.Allowed {
-		st.Available, st.Reason = false, "permission_denied"
-	}
-	return st, nil
 }
 
 // providerOut is a provider as the API lists it. Built-in base URLs are never

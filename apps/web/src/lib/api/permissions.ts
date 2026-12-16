@@ -7,6 +7,7 @@ import { api } from './client';
 export type PermissionKey =
 	| 'uploadTexts'
 	| 'aiOwnKey'
+	| 'aiServerKey'
 	| 'changeLanguage'
 	| 'changeTheme'
 	| 'importDictionaries'

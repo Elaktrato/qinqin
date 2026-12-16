@@ -10,6 +10,7 @@ import { api } from './client';
 import { removeLanguage } from './adminLanguages';
 import { clearUserAIAudio, pruneSafetyExports, removeOrphans } from './adminStorage';
 import { deleteCustomProvider } from './ai';
+import { deleteServerAI, putServerAI } from './aiServer';
 import { uninstallPack } from './packs';
 import { actOnReport } from './safety';
 import { takeDownSharedDeck } from './sharedDecks';
@@ -41,6 +42,8 @@ describe('re-authenticated admin calls (admin-reauth.json routes)', () => {
 		['remove orphaned files', () => removeOrphans(proof)],
 		['take a shared deck down', () => takeDownSharedDeck(3, proof)],
 		['remove a shared AI endpoint', () => deleteCustomProvider('custom-abc', proof)],
+		['store the server AI key', () => putServerAI({ provider: 'anthropic', key: 'k', model: 'm' }, proof)],
+		['remove the server AI key', () => deleteServerAI(proof)],
 		['suspend from a report', () => actOnReport({ kind: 'server' }, 5, 'suspend', '', proof)]
 	])('%s sends the proof to a listed route', async (_, call) => {
 		await call();
