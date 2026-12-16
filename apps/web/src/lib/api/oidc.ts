@@ -111,7 +111,7 @@ export type ProviderKind = 'oidc' | 'github' | 'discord' | 'x';
 export interface AdminProvider {
 	id: number;
 	slug: string;
-	/** Missing before contract 186: oidc. */
+	/** Missing before contract 187: oidc. */
 	kind?: ProviderKind;
 	name: string;
 	issuer: string;

@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #343 — sign in with GitHub, Discord and X (contract 186)
+## #343 — sign in with GitHub, Discord and X (contract 187)
 
 - **`auth/oidc.json`: providers have a `kind`.** `oidc` (OpenID Connect, as before) or a built-in OAuth 2.0 adapter:
   `github`, `discord` or `x`. The admin routes answer `kind` on every provider; `POST /api/admin/oidc/providers` takes
@@ -13,6 +13,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   discovery and has no groups claim or group rules (422 `invalid_provider`, field `kind`). New case
   `admin_create_github`. The sign-in flow and its answers are unchanged: a client needs no change to sign in with an
   adapter.
+
+## Comprehension in the explanation language (contract 186)
+
+- **`POST /api/reader/comprehension`** and **`/judge`** (`comprehension/`): an optional `explanationLanguage` (one of
+  the journal's `explanationLanguages`, `journal/entries.json`; missing or `""` is `en`, an unlisted one 400) names the
+  language of the questions' `translation` and of the verdict's `explanation`. The web sends the workspace's journal
+  explanation language, so a German or Japanese learner who chose it there no longer reads English. A server before
+  186 rejects the unknown member (400 `bad_request`), so the web leaves it out for English.
 
 ## #456 — the Android app's bundled web app (contract 185)
 

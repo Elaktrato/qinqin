@@ -31,6 +31,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the service. They follow the same rules as the other sign-in services (linking only while signed in, new accounts
   only where allowed, qinqin's own second step unless trusted); their tokens are revoked right after reading the
   account.
+- **German and Japanese read more consistently.** Every string of both interfaces was checked again: 95 German and
+  122 Japanese texts now use the same terms as the rest of the app (two-factor sign-in, sign-in services, „Deck“,
+  ログイン, インポート and others), and a few that were wrong or clumsy were fixed, among them the PDF and photo
+  lookup texts, the natural voice and the e-mail that confirms an account change. **Check my understanding** in the
+  Reader now shows its translations and explanations in the journal's explanation language (the Journal page's
+  settings) instead of always in English.
 - **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
   Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
   default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per

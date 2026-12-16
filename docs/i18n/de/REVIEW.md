@@ -1,5 +1,55 @@
 # Review record: German interface catalogue (de, #144)
 
+## Sweep of the whole catalogue (2026-12-15, v0.14)
+Every German string was read again by native-German teacher agents (`general-purpose` subagents, no person): the 362
+strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and Say
+it drafts of 2026-12-09/10, and every key added since 2026-12-13) at the bar of a first review, the server's mail
+catalogue and the Android strings with them, and the other ~7,900 strings in seven parts at a light bar (only what a
+careful reviewer would change: English left, wrong, clumsy, against the glossary). **Agent reviews only; no person has
+reviewed these strings.** The sections above marked "not reviewed yet" are covered by this run. No English was left.
+Applied (84): `admin.backup.error.insufficientStorage`, `admin.backup.restore.empty`, `admin.backup.securityNote`,
+`admin.health.f.packs.manifest.invalid`, `admin.health.f.settings.postQuantum.noPublicUrl`,
+`admin.health.f.settings.postQuantum.plainHttp`, `admin.inactivity.step.notifyNow`, `admin.section.storage`,
+`admin.signin.addTitle`, `admin.signin.new`, `admin.signin.providers`, `admin.speech.engineFailed`,
+`admin.speech.intro`, `admin.update.apply.seed.failed`, `admin.update.checkedAt`, `admin.user.resetMfa`,
+`admin.user.resetMfa.title`, `admin.user.since`, `admin.user.storage.sub`, `admin.user.twoStep`,
+`admin.users.filter.noTwoStep`, `admin.users.flag.noTwoStep`, `admin.users.status.disabled`,
+`apiError.accountDisabled`, `apiError.fetchBusy`, `apiError.importEmpty`, `apiError.insufficientStorage`,
+`apiError.notFound`, `apiError.speechBusy`, `apiError.speechNoReading`, `app.maintenance.updating`,
+`courses.build.empty`, `courses.build.tiles`, `courses.choose.romaji.showNote`, `flashcards.anki.importing`,
+`flashcards.anki.reading`, `flashcards.deck.moveNote`, `flashcards.shared.admin.waiting`,
+`flashcards.shared.comments.failed`, `flashcards.shared.waitingShort`, `flashcards.widget.wordsDescription`,
+`groups.admin.defaults`, `groups.class.page.assignNew`, `groups.dashboard.closedDays`,
+`groups.defaults.theme.noneOfMine`, `journal.margin.notMistakes`, `lookups.eventsNotDeleted`,
+`mail:mail.confirmChange.body`, `mail:mail.emailChanged.body`, `mail:mail.test.body`, `packs.contrast.allPass`,
+`packs.contrast.color.accent`, `packs.contrast.color.panel`, `packs.contrast.color.raised`, `pwa.app.nothingWaiting`,
+`pwa.app.waiting`, `pwa.offline.waiting`, `reader.comprehension.failed`, `reader.contents.currentSuffix`,
+`reader.pdf.drawing`, `reader.pdf.offlineNote`, `reader.pdf.pageFailed`, `reader.pdf.problem.timeout`,
+`reader.pdf.problem.tooLarge`, `reader.pdf.problem.tooManyPages`, `reader.pdf.readByAi`, `scripts.keyboard.bopomofo`,
+`search.photo.privacy`, `search.photo.sendNote`, `search.photo.unsupported`, `settings.ai.add.byAdmin`,
+`settings.ai.adminLine`, `settings.audio.voiceMissing`, `settings.dictionaryAdd.reading`,
+`settings.features.scopeAccountSub`, `settings.levelCheck.exact`, `settings.navLayout.onPhone`,
+`settings.screens.tokens`, `settings.screens.twostep`, `settings.tokens.yours`, `study.menu.suspendSub`,
+`study.speaking.problem.denied`, `study.speaking.problem.failed`, `study.speaking.problem.insecure`.
+Main lines: „Zwei-Faktor-Anmeldung“ everywhere (no „zweistufige Anmeldung“, „Anmeldung in zwei Schritten“);
+„Anmeldedienst“ for sign-in providers; „gesperrt/entsperren“ for disabled accounts; „Deck“ (not „Stapel“); „Kacheln“
+for the course's word tiles; „Versuch es noch einmal“ and „fehlgeschlagen“; „HTTPS“; „Datenträger des
+Datenverzeichnisses“ (not „Datenvolume“); „die Administration“ (not „dein Admin“); no space before a trailing „…“; the
+theme colours of the contrast check as in the theme editor; the mail's „Zugriffstoken“ (a „Zugangsschlüssel“ is a
+passkey). `reader.comprehension.showEnglish`/`hideEnglish` were retired for `showTranslation` „Übersetzung zeigen“ and
+`hideTranslation` „Übersetzung ausblenden“: the translations follow the journal's explanation language now.
+After the first PR review: the account state „gesperrt“ also in `admin.dashboard.disabled`,
+`admin.audit.action.userDisabled`, `.userEnabled`, `safety.action.suspend`, `safety.queue.suspendTitle`,
+`.suspendWhat`, `safety.resolution.suspend`; „Dienste“ in `admin.security.providersSub`;
+`apiError.insufficientStorage` as `admin.backup.error.insufficientStorage`. The inactivity steps keep „deaktiviert“ (a
+decision for that whole feature).
+After the second PR review: „Konten“ (the section's name) in `admin.overview.detail.manage`, `admin.email.dependents`
+and the path of `safety.queue.suspendWhat`; the English source says Accounts there too. „HTTPS“ in `settings.speaking.mic.insecure`.
+After merging develop (2026-12-16): „Versuch es“ in the new `auth.terms.failed`.
+Not taken: `stats.overview.donutLabel`, `stats.map.sheet.label` („Zeichenübersicht“ was chosen on purpose, see below);
+„API-Schlüssel“ → „KI-Schlüssel“ in `settings.audio.ai.lede`, `.noKey` (the AI settings' field says „API-Schlüssel“;
+the glossary and the catalogue disagree here, a decision for the whole catalogue).
+
 ## Links zum Video (2026-12-13, #554)
 1 new key (`reader.video.chooseAgainAt`, the choose-again step of the video page opened from a sentence's source link:
 `chooseAgain` plus where the video opens), read by two native-German teacher agents (R1, R2, `claude -p --effort

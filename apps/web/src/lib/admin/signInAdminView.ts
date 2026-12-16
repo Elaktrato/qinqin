@@ -97,7 +97,7 @@ export function adapterScopes(kind: ProviderKind): string | null {
 	return null;
 }
 
-/** The kind of a stored provider (a server before contract 186 sends none: OpenID Connect). */
+/** The kind of a stored provider (a server before contract 187 sends none: OpenID Connect). */
 export function kindOf(p: Pick<AdminProvider, 'kind'>): ProviderKind {
 	return p.kind ?? 'oidc';
 }
