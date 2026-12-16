@@ -46,8 +46,10 @@ type fakeOAuth struct {
 	codes    map[string]oauthCode
 	tokens   map[string]oauthCode
 	revoked  []string
-	// emailsFail makes GitHub's /user/emails answer 404 (no user:email).
-	emailsFail bool
+	// emailsStatus makes GitHub's /user/emails answer it (404: no user:email).
+	emailsStatus int
+	// noXEmail leaves confirmed_email out (no confirmed address at X).
+	noXEmail bool
 	// lastXFields is the user.fields X was asked for.
 	lastXFields string
 }
@@ -69,8 +71,12 @@ func newFakeOAuth(t *testing.T) *fakeOAuth {
 	})
 	mux.HandleFunc("GET /github/api/user/emails", func(w http.ResponseWriter, r *http.Request) {
 		c, ok := f.bearer(r, auth.KindGitHub)
-		if !ok || f.emailsFail {
-			w.WriteHeader(404)
+		if !ok || r.URL.Query().Get("per_page") != "100" {
+			w.WriteHeader(401)
+			return
+		}
+		if f.emailsStatus != 0 {
+			w.WriteHeader(f.emailsStatus)
 			return
 		}
 		list := []map[string]any{{"email": "old@other.example", "primary": false, "verified": true}}
@@ -114,7 +120,7 @@ func newFakeOAuth(t *testing.T) *fakeOAuth {
 		f.lastXFields = r.URL.Query().Get("user.fields")
 		f.mu.Unlock()
 		data := map[string]any{"id": c.acct.id, "username": c.acct.username, "name": "Display"}
-		if c.acct.email != "" && strings.Contains(r.URL.Query().Get("user.fields"), "confirmed_email") {
+		if c.acct.email != "" && !f.noXEmail && strings.Contains(r.URL.Query().Get("user.fields"), "confirmed_email") {
 			data["confirmed_email"] = c.acct.email
 		}
 		json.NewEncoder(w).Encode(map[string]any{"data": data})
@@ -360,20 +366,29 @@ func TestOAuthAdaptersLinkAndSignIn(t *testing.T) {
 
 func TestOAuthAdaptersSignUpWithMissingOrUnverifiedEmail(t *testing.T) {
 	cases := []struct {
-		name, kind string
-		acct       fakeAccount
-		emailsFail bool
+		name, kind   string
+		acct         fakeAccount
+		emailsStatus int
+		extra        map[string]any
+		noXEmail     bool
 	}{
-		{"github without user:email", auth.KindGitHub, fakeAccount{id: 1, username: "nomail", email: "hidden@example.org", verified: true}, true},
-		{"github unverified", auth.KindGitHub, fakeAccount{id: 2, username: "unver", email: "u@example.org"}, false},
-		{"discord unverified", auth.KindDiscord, fakeAccount{id: "3", username: "dis", email: "d@example.org"}, false},
-		{"discord without email", auth.KindDiscord, fakeAccount{id: "4", username: "dis2"}, false},
-		{"x without users.email", auth.KindX, fakeAccount{id: "5", username: "xx", email: "x@example.org", verified: true}, false},
+		{"github without user:email", auth.KindGitHub, fakeAccount{id: 1, username: "nomail", email: "hidden@example.org", verified: true}, 404, nil, false},
+		{"github unverified", auth.KindGitHub, fakeAccount{id: 2, username: "unver", email: "u@example.org"}, 0, nil, false},
+		{"discord unverified", auth.KindDiscord, fakeAccount{id: "3", username: "dis", email: "d@example.org"}, 0, nil, false},
+		{"discord without email", auth.KindDiscord, fakeAccount{id: "4", username: "dis2"}, 0, nil, false},
+		{"x without users.email", auth.KindX, fakeAccount{id: "5", username: "xx", email: "x@example.org", verified: true}, 0, nil, false},
+		{"x without a confirmed address", auth.KindX, fakeAccount{id: "6", username: "xy", email: "x@example.org", verified: true}, 0,
+			map[string]any{"scopes": "users.email"}, true},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			e := newOAuthEnv(t, c.kind, map[string]any{"allowSignup": true})
-			e.fake.emailsFail = c.emailsFail
+			extra := map[string]any{"allowSignup": true}
+			for k, v := range c.extra {
+				extra[k] = v
+			}
+			e := newOAuthEnv(t, c.kind, extra)
+			e.fake.emailsStatus = c.emailsStatus
+			e.fake.noXEmail = c.noXEmail
 			e.registration(t, "open")
 			r, out := e.signIn(t, c.acct)
 			if r.StatusCode != 200 || out["status"] != "ok" {
@@ -387,7 +402,14 @@ func TestOAuthAdaptersSignUpWithMissingOrUnverifiedEmail(t *testing.T) {
 			if verified != 0 {
 				t.Fatalf("a provider sign-up proved the address %q", email)
 			}
-			if c.kind == auth.KindX && e.fake.lastXFields != "" {
+			var linkEmail string
+			e.db.QueryRow(`SELECT COALESCE(email, '') FROM oidc_links`).Scan(&linkEmail)
+			if c.emailsStatus != 0 || c.noXEmail || c.kind == auth.KindX {
+				if linkEmail != "" {
+					t.Fatalf("the provider sent no address, yet the link shows %q", linkEmail)
+				}
+			}
+			if c.kind == auth.KindX && c.extra == nil && e.fake.lastXFields != "" {
 				t.Fatalf("X was asked for user.fields=%q without users.email", e.fake.lastXFields)
 			}
 		})
@@ -440,6 +462,14 @@ func TestOAuthAdapterRefusals(t *testing.T) {
 	if e.fake.liveTokens() != 0 {
 		t.Fatal("the token of a refused sign-in was not revoked")
 	}
+
+	// A failing /user/emails (not a missing scope) fails the sign-in instead of dropping the address.
+	e.fake.emailsStatus = 500
+	s = e.start(t, "/api/auth/oidc/"+e.slug()+"/start", "", nil)
+	if _, _, frag := e.run(t, s, fakeAccount{id: 8, username: "x", email: "x@example.org", verified: true}); frag.Get("oidc-error") != "token_invalid" {
+		t.Fatalf("an emails outage = %v", frag)
+	}
+	e.fake.emailsStatus = 0
 
 	// The provider's refusal is reported as cancelled.
 	s = e.start(t, "/api/auth/oidc/"+e.slug()+"/start", "", nil)

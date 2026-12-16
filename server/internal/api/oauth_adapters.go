@@ -110,6 +110,21 @@ type oauthIdentity struct {
 // errIdentity: the user API answered nothing usable.
 var errIdentity = errors.New("provider identity unusable")
 
+// apiStatusError is a user API answer other than 200.
+type apiStatusError struct{ status int }
+
+func (e apiStatusError) Error() string {
+	return fmt.Sprintf("provider identity unusable: status %d", e.status)
+}
+func (e apiStatusError) Is(target error) bool { return target == errIdentity }
+
+// notGranted: the user API refused the request for lack of a scope (403,
+// 404), as GitHub's /user/emails does without user:email.
+func notGranted(err error) bool {
+	var se apiStatusError
+	return errors.As(err, &se) && (se.status == http.StatusForbidden || se.status == http.StatusNotFound)
+}
+
 // finishAdapter exchanges the code (with the PKCE verifier), reads the
 // identity and revokes the token. It returns the handoff, or a failure kind
 // for the log (never a token or a provider's text).
@@ -166,7 +181,7 @@ func (s *authAPI) apiGet(ctx context.Context, kind, path, token string, v any) e
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
 		_, _ = io.Copy(io.Discard, resp.Body)
-		return fmt.Errorf("%w: status %d", errIdentity, resp.StatusCode)
+		return apiStatusError{resp.StatusCode}
 	}
 	dec := json.NewDecoder(resp.Body)
 	dec.UseNumber()
@@ -207,13 +222,17 @@ func (s *authAPI) readIdentity(ctx context.Context, prov auth.OIDCProvider, toke
 			Primary  bool   `json:"primary"`
 			Verified bool   `json:"verified"`
 		}
-		// Without user:email (or with no address) the account has none
-		// here: an e-mail is optional.
-		if err := s.apiGet(ctx, prov.Kind, "/user/emails", token, &emails); err == nil {
-			for _, e := range emails {
-				if e.Primary {
-					id.email, id.verified = e.Email, e.Verified
-				}
+		// Without user:email the account has no address here (an e-mail is
+		// optional); any other failure fails the sign-in rather than drop
+		// the address. One page of 100 holds any real account's addresses.
+		switch err := s.apiGet(ctx, prov.Kind, "/user/emails?per_page=100", token, &emails); {
+		case notGranted(err):
+		case err != nil:
+			return oauthIdentity{}, err
+		}
+		for _, e := range emails {
+			if e.Primary {
+				id.email, id.verified = e.Email, e.Verified
 			}
 		}
 		return id, nil
