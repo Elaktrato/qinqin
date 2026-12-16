@@ -61,8 +61,8 @@ UI in native code.
   or is older than the bundle's contract gets its own web app again. The two web apps keep their data in different
   origins, so the mode changes only once the web app of the current mode reported an empty outbox
   (`QinqinShell.reportOutbox`, `lib/native/handover.ts`) after a check said OK, or on a server's very first start
-  (`BundleMode.decide`); into the bundled web app the activity starts again once it is in the background, out of it
-  (the server refuses the origin or is too old) at once, since that page cannot send its outbox anyway. That state is kept per server (`ServerStore.java`, its keys under `bundle|<origin>|`),
+  (`BundleMode.decide`); into the bundled web app on the activity's next start (never under a page in use), out of
+  it (the server refuses the origin or is too old) at once, since that page cannot send its outbox anyway. That state is kept per server (`ServerStore.java`, its keys under `bundle|<origin>|`),
   so saving another server and coming back finds it again. The bundled
   page is not the first-run screen: it cannot call setServer or retry.
 - **`apps/web/src/lib/native` is the web app's only door to the shell.** Every function does nothing in a
