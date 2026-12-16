@@ -71,6 +71,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Android app: a voice you install shows at once (#594).** After Settings, Audio, Open voice settings, coming back
   to the app asks the phone again: a Chinese or Japanese voice installed there is used without reloading the app.
   Checking which voice the phone has also no longer runs on the screen's thread.
+- **Android app: reminders already shown stay when you open the app (#594).** Opening the app, or coming back to it,
+  re-plans the study reminders; this used to clear every reminder in the notification shade and schedule them all
+  again. Now only the reminders whose time or text changed are rescheduled, in one step, and those already showing
+  stay. With an older app version the reminders are re-planned as before.
 
 ## Security
 

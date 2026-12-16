@@ -72,6 +72,31 @@ final class Reminders {
         save(c, new ArrayList<>());
     }
 
+    /**
+     * Replaces the stored reminders by `wanted` (one replan of the web app, #594) and touches only what changed:
+     * removed ones lose their alarm, new and changed ones are armed, unchanged ones keep theirs and a notification they
+     * already showed stays. An unchanged one whose alarm is gone (the app was force-stopped) is armed again. The stored
+     * set is written only when it changes. Notifications already shown are never cancelled here.
+     */
+    static synchronized ReminderDiff replaceAll(Context c, List<ReminderSpec> wanted) {
+        ReminderDiff d = ReminderDiff.of(all(c), wanted);
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        for (int id : d.removed) am.cancel(alarmIntent(c, id));
+        for (ReminderSpec s : d.armed) {
+            ensureChannel(c, s.channelId, s.channelName);
+            arm(c, s);
+        }
+        for (ReminderSpec s : d.kept) if (!isArmed(c, s.id)) arm(c, s);
+        if (d.changesStore()) save(c, d.next);
+        return d;
+    }
+
+    /** Whether the alarm of a reminder still exists (a force stop removes the app's alarms and their intents). */
+    private static boolean isArmed(Context c, int id) {
+        Intent i = new Intent(c, ReminderReceiver.class).putExtra(EXTRA_ID, id);
+        return PendingIntent.getBroadcast(c, id, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_NO_CREATE) != null;
+    }
+
     /** Every scheduled reminder and every notification already shown (the server changed: they belong to the old account). */
     static synchronized void clearEverything(Context c) {
         removeAll(c);

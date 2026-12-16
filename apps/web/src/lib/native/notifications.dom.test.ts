@@ -5,6 +5,7 @@ import {
 	notificationPermission,
 	notificationsAvailable,
 	pendingNotifications,
+	replaceAllNotifications,
 	requestNotificationPermission,
 	scheduleNotification
 } from './notifications';
@@ -26,6 +27,9 @@ describe('notifications in a normal browser', () => {
 		await expect(cancelNotification(1)).resolves.toBeUndefined();
 		await expect(cancelAllNotifications()).resolves.toBeUndefined();
 		expect(await pendingNotifications()).toEqual([]);
+		expect(await replaceAllNotifications([{ id: 1, title: 't', at: Date.now() + 60_000, channel }])).toBe(
+			'unsupported'
+		);
 	});
 });
 
@@ -37,7 +41,8 @@ describe('notifications in the shell', () => {
 			schedule: vi.fn(async () => undefined),
 			cancel: vi.fn(async () => undefined),
 			cancelAll: vi.fn(async () => undefined),
-			pending: vi.fn(async () => ({ ids: [3, 4] }))
+			pending: vi.fn(async () => ({ ids: [3, 4] })),
+			replaceAll: vi.fn(async (_options: { items: unknown[] }) => ({ armed: 0, removed: 0, kept: 0 }))
 		};
 		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinNotifications: q } };
 		return q;
@@ -86,6 +91,50 @@ describe('notifications in the shell', () => {
 		const q = fake();
 		q.schedule.mockRejectedValue(new Error('not a valid notification'));
 		expect(await scheduleNotification({ id: 1, title: 't', at: Date.now() + 60_000, channel })).toBe(false);
+	});
+
+	describe('replacing the whole set (#594)', () => {
+		it('sends the valid future ones in one call, as schedule would send them', async () => {
+			const q = fake();
+			const at = new Date(Date.now() + 3600_000);
+			const result = await replaceAllNotifications([
+				{ id: 7, title: 'Study', body: '12 due', at, channel, route: '/study' },
+				{ id: 8, title: ' ', at, channel },
+				{ id: 9, title: 'Past', at: Date.now() - 1000, channel },
+				{ id: 10, title: 'Goal', at: at.getTime(), channel }
+			]);
+			expect(result).toBe('replaced');
+			expect(q.replaceAll).toHaveBeenCalledTimes(1);
+			expect(q.replaceAll).toHaveBeenCalledWith({
+				items: [
+					{ id: 7, title: 'Study', body: '12 due', at: at.getTime(), channel, route: '/study' },
+					{ id: 10, title: 'Goal', at: at.getTime(), channel }
+				]
+			});
+			expect(q.schedule).not.toHaveBeenCalled();
+			expect(q.cancelAll).not.toHaveBeenCalled();
+		});
+
+		it('an empty list is sent too: it removes every planned one', async () => {
+			const q = fake();
+			expect(await replaceAllNotifications([])).toBe('replaced');
+			expect(q.replaceAll).toHaveBeenCalledWith({ items: [] });
+		});
+
+		it('is unsupported in an app from before the call, and failed when the shell refuses', async () => {
+			const q = fake();
+			const unimplemented = Object.assign(
+				new Error('"QinqinNotifications.replaceAll()" is not implemented on android'),
+				{ code: 'UNIMPLEMENTED' }
+			);
+			q.replaceAll.mockRejectedValueOnce(unimplemented);
+			expect(await replaceAllNotifications([])).toBe('unsupported');
+			q.replaceAll.mockRejectedValueOnce(new Error('not a list'));
+			expect(await replaceAllNotifications([])).toBe('failed');
+			const { replaceAll: _gone, ...older } = q;
+			win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinNotifications: older } };
+			expect(await replaceAllNotifications([])).toBe('unsupported');
+		});
 	});
 
 	it('cancels one or all and lists the pending ids', async () => {

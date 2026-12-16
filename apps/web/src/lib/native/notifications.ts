@@ -5,17 +5,25 @@
 import { routeHref } from './incoming';
 import { plugin } from './shell';
 
+/** One notification as the plugin takes it. */
+interface NativeNotification {
+	id: number;
+	title: string;
+	body?: string;
+	at: number;
+	channel: { id: string; name: string };
+	route?: string;
+}
+
 export interface NotificationsPlugin {
 	permission(): Promise<{ state: string }>;
 	requestPermission(): Promise<{ state: string }>;
-	schedule(options: {
-		id: number;
-		title: string;
-		body?: string;
-		at: number;
-		channel: { id: string; name: string };
-		route?: string;
-	}): Promise<void>;
+	schedule(options: NativeNotification): Promise<void>;
+	/**
+	 * The whole planned set (#594): only the alarms that changed are cancelled or armed, notifications already shown
+	 * stay. Missing in an app from before it (Capacitor answers UNIMPLEMENTED).
+	 */
+	replaceAll(options: { items: NativeNotification[] }): Promise<{ armed: number; removed: number; kept: number }>;
 	cancel(options: { id: number }): Promise<void>;
 	cancelAll(): Promise<void>;
 	pending(): Promise<{ ids: number[] }>;
@@ -68,10 +76,8 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
 	}
 }
 
-/** scheduleNotification schedules one; false when it was refused (invalid, in the past, no shell). */
-export async function scheduleNotification(n: LocalNotification): Promise<boolean> {
-	const s = shell();
-	if (s === null) return false;
+/** The plugin's form of a notification; null when it would be refused (invalid, in the past). */
+function nativeOf(n: LocalNotification, now: number): NativeNotification | null {
 	const at = n.at instanceof Date ? n.at.getTime() : n.at;
 	const route = n.route === undefined ? undefined : routeHref(n.route);
 	if (
@@ -80,24 +86,59 @@ export async function scheduleNotification(n: LocalNotification): Promise<boolea
 		n.id > 2147483647 ||
 		n.title.trim() === '' ||
 		!Number.isFinite(at) ||
-		at <= Date.now() ||
+		at <= now ||
 		!/^[A-Za-z0-9_.-]{1,40}$/.test(n.channel.id) ||
 		route === null
 	) {
-		return false;
+		return null;
 	}
+	return {
+		id: n.id,
+		title: n.title,
+		...(n.body ? { body: n.body } : {}),
+		at,
+		channel: n.channel,
+		...(route ? { route } : {})
+	};
+}
+
+/** scheduleNotification schedules one; false when it was refused (invalid, in the past, no shell). */
+export async function scheduleNotification(n: LocalNotification): Promise<boolean> {
+	const s = shell();
+	if (s === null) return false;
+	const native = nativeOf(n, Date.now());
+	if (native === null) return false;
 	try {
-		await s.schedule({
-			id: n.id,
-			title: n.title,
-			...(n.body ? { body: n.body } : {}),
-			at,
-			channel: n.channel,
-			...(route ? { route } : {})
-		});
+		await s.schedule(native);
 		return true;
 	} catch {
 		return false;
+	}
+}
+
+/** The answer of a call an older app does not have: Capacitor rejects it with the code UNIMPLEMENTED. */
+function unimplemented(err: unknown): boolean {
+	return (err as { code?: unknown } | null)?.code === 'UNIMPLEMENTED';
+}
+
+/**
+ * replaceAllNotifications makes `list` the whole set of scheduled notifications in one call (#594): the shell
+ * cancels and arms only what changed and leaves notifications already shown alone. Invalid and past entries are
+ * left out, as scheduleNotification refuses them. 'unsupported' outside the shell and in an app from before the
+ * call (the caller cancels and schedules one by one instead); 'failed' when the shell refused it.
+ */
+export async function replaceAllNotifications(
+	list: LocalNotification[]
+): Promise<'replaced' | 'unsupported' | 'failed'> {
+	const s = shell();
+	if (s === null || typeof s.replaceAll !== 'function') return 'unsupported';
+	const now = Date.now();
+	const items = list.map((n) => nativeOf(n, now)).filter((n): n is NativeNotification => n !== null);
+	try {
+		await s.replaceAll({ items });
+		return 'replaced';
+	} catch (err) {
+		return unimplemented(err) ? 'unsupported' : 'failed';
 	}
 }
 

@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #36, #37, #137, #138, #139. A merge from one of these issues that changes what this record names updates
+Touched by: #36, #37, #137, #138, #139, #594. A merge from one of these issues that changes what this record names updates
 the record.
 
 ## Context
@@ -46,6 +46,9 @@ and streaks are computed by the clients (`docs/contracts/scheduler/`, `goals/`).
   Android may delay a local alarm in Doze. An exact, always-on push needs UnifiedPush or the Play flavour.
   The web app replans on every start, every return to the foreground, every return of the network and once a day
   while it runs; nothing replans while it is closed. A periodic native background replan (WorkManager) is a follow-up.
+  A replan is one `replaceAll` call (#594): the shell diffs it against the stored set, cancels the alarms no longer
+  planned, arms new and changed ones and leaves unchanged ones, and the notifications already shown, alone. An app
+  from before it gets the older cancel-all-then-schedule, which also clears the shown ones.
 - The text of a local notification (its counts) is fixed when it is scheduled. Study done **on this phone** is
   accounted for: if its facts or the new plan cannot be fetched (offline), the remaining device notifications are
   cancelled instead of showing old counts, and come back at the next replan. Study done on **another device** cannot

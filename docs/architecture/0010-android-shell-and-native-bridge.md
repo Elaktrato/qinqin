@@ -106,8 +106,8 @@ UI in native code.
   wave in Say it, #519; `speech.ts`),
   `QinqinFiles` (Storage Access Framework save, chunked: `files.ts`), `QinqinShare` (share sheet, and the queue of
   what arrives from outside: shared text, "Look up in qinqin" from the text selection menu through an activity alias,
-  a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinNotifications` (permission, schedule and cancel
-  with AlarmManager inexact alarms and NotificationCompat, a boot receiver that arms stored ones again:
+  a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinNotifications` (permission, schedule, replace the
+  whole planned set touching only what changed (#594), and cancel with AlarmManager inexact alarms and NotificationCompat, a boot receiver that arms stored ones again:
   `notifications.ts`), and `QinqinShell.keepAwake` and `.vibrate` (`awake.ts`, `haptics.ts`). The camera and the
   photo picker need no plugin: Capacitor's WebView file chooser serves `input[type=file]`, and the manifest does
   **not** declare the camera permission, so the system camera app takes the picture. Things that come in from outside are

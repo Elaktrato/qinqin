@@ -64,11 +64,12 @@ function setup(
 }
 
 describe('replan', () => {
-	it('cancels, then schedules every future slot with catalogue text and the study route', async () => {
+	it('replaces the planned set with every future slot, catalogue text and the study route, in one call', async () => {
 		const { port, fetchPlan, scheduler } = setup();
 		await scheduler.replan();
 		expect(fetchPlan).toHaveBeenCalledWith(7);
-		expect(port.calls).toEqual(['permissionStatus', 'cancelAll', 'schedule:2']);
+		// No cancelAll: it would also clear the notifications already shown (#594).
+		expect(port.calls).toEqual(['permissionStatus', 'replaceAll:2']);
 		expect(port.scheduled).toEqual([
 			{
 				id: 1,
@@ -122,11 +123,12 @@ describe('replan', () => {
 		fetchPlan.mockRejectedValueOnce(new Error('offline'));
 		await expect(scheduler.replan()).resolves.toBeUndefined();
 		expect(port.calls).not.toContain('cancelAll');
+		expect(port.calls.some((c) => c.startsWith('replaceAll'))).toBe(false);
 	});
-	it('only cancels when the plan has no future slot', async () => {
+	it('replaces the planned set with nothing when the plan has no future slot', async () => {
 		const { port, scheduler } = setup({ slots: [slot(3, 'streak', '2026-11-25T08:00:00Z', 4)] });
 		await scheduler.replan();
-		expect(port.calls).toEqual(['permissionStatus', 'cancelAll']);
+		expect(port.calls).toEqual(['permissionStatus', 'replaceAll:0']);
 	});
 	it('runs one replan at a time and runs again once when asked meanwhile', async () => {
 		const { fetchPlan, scheduler } = setup();
@@ -184,7 +186,7 @@ describe('cancel', () => {
 		await Promise.all([running, cancelled]);
 		expect(port.scheduled).toEqual([]);
 		expect(port.calls[port.calls.length - 1]).toBe('cancelAll');
-		expect(port.calls).not.toContain('schedule:1');
+		expect(port.calls).not.toContain('replaceAll:1');
 	});
 	it('stops a queued second pass and any later replan', async () => {
 		const { port, fetchPlan, scheduler } = setup();
