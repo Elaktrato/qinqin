@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #456 — the Android app's bundled web app (contract 182)
+
+- **New: `app-origin/`.** On a plain-http server the Android app runs the web app built into the APK at
+  `http://localhost` and calls the server cross-origin. `QINQIN_APP_ORIGINS` (default `http://localhost`, `none`
+  turns it off) gets CORS answers on every `/api/`, `/fonts/` and `/hanzi/` route, without credentials
+  (`origins.json`, `cors.json`). Such a client signs in with a bearer session token (it sends no `X-Qinqin-Csrf`, so
+  the sign-in answers `token`, `auth/session-cookie.json`) and never moves it to the cookie. A browser and the
+  server's own web app are unchanged.
+
 ## #583 — audit gaps (contract 181)
 
 - **Activity log:** new actions `pack_installed` (`kind`, `packId`: an uploaded, staged or fetched pack, for the
