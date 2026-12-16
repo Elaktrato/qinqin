@@ -1,0 +1,20 @@
+{
+	"features.courses.switchedOff": "课程已关闭",
+	"features.courses.title": "课程",
+	"features.flashcards.switchedOff": "记忆卡片已关闭",
+	"features.flashcards.title": "牌组",
+	"features.grammar.switchedOff": "语法已关闭",
+	"features.grammar.title": "语法",
+	"features.journal.switchedOff": "日记已关闭",
+	"features.journal.title": "日记",
+	"features.practice.switchedOff": "练习已关闭",
+	"features.practice.title": "练习",
+	"features.reader.switchedOff": "阅读器已关闭",
+	"features.reader.title": "阅读器",
+	"features.scripts.switchedOff": "文字练习已关闭",
+	"features.scripts.title": "文字",
+	"features.stats.switchedOff": "统计已关闭",
+	"features.stats.title": "统计",
+	"features.switchedOff.loadFailed": "无法加载你的设置。请刷新页面重试。",
+	"features.switchedOff.text": "这是你自己关闭的。可以在“<link>设置 → 功能</link>”中重新开启。"
+}

@@ -31,6 +31,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Chinese characters project has drawn it, each with its period, author and licence. The drawings take the theme's
   text colour. They come as the new data pack `glyph-forms`, downloaded like the other large packs (`make data`, the
   image's data stage); Sources lists the credits.
+- **The interface in Simplified Chinese (#146).** qinqin now speaks 简体中文: the web app, the server's mails, the
+  Android widget and shortcuts, and the Android first-run screen. A browser or phone set to mainland Chinese gets it
+  by default; anyone can choose it in Settings → Account (Interface language) or per workspace. Translated and
+  reviewed by AI agents acting as native teachers; no person has reviewed it yet (`docs/i18n/zh-Hans/`).
 - **Was it understood? (#430).** After a speaking take, **Check if it was understood** sends the take to a speech
   recogniser and shows what it heard, unit by unit, with the sound that differed where it can tell (pinyin initial,
   final and tone; Japanese long vowels, っ, ん and voicing) and a short tip. It uses OpenAI or Google Gemini with your
@@ -51,7 +55,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   settings) instead of always in English.
 - **AI explanations start in your interface language.** Until you choose an explanation language in the journal's
   settings, the journal, translation practice and **Check my understanding** explain in your interface language
-  (German or Japanese when the interface is German or Japanese) instead of English. A language you chose stays.
+  (German, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
 - **German: one word for each thing.** The German interface now always says „API-Schlüssel“ (no more
   „KI-Schlüssel“), and an account that was turned off, by an administrator or for being unused, is always „gesperrt“
   (the inactivity steps, their log lines and the e-mails used to say „deaktiviert“).

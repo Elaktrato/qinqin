@@ -305,7 +305,7 @@ imports flashcards (`studyCoreImportFindings`); a new feature such as a drill re
 
 Interface text comes from the catalogue (`apps/web/src/lib/i18n/messages/`, [Translating qinqin](Translating-qinqin)),
 stored as one file per key area and language (#477): a new key `<area>.part.name` goes into `en/<area>.json`,
-`de/<area>.json` and `ja/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
+`de/<area>.json`, `ja/<area>.json` and `zh-Hans/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
 `notes/<area>.json`. A new key area is also added to the closed list in `docs/contracts/i18n/README.md` and
 `lib/i18n/keys.ts`, and its English file imported in `messages/en/index.ts`. `npx vitest run src/lib/i18n` checks the
 rest (the area of every key, parity with English, no retired key, every key used). Node tools read a whole language
