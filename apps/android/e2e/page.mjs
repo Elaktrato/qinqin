@@ -45,6 +45,19 @@ export const find = {
 	/** An input/textarea by its accessible name (label text or aria-label), prefix match. */
 	field: (label) =>
 		`[...document.querySelectorAll('input, textarea')].find((x) => x.getClientRects().length > 0 && ((x.getAttribute('aria-label') || [...(x.labels || [])].map((l) => l.textContent).join(' ') || x.placeholder || '').trim().startsWith(${J(label)})))`,
+	/**
+	 * The option `option` of a radio group named `group` (the library's InlineChoice: `button[role=radio]` in a
+	 * `role=radiogroup` named by aria-labelledby or aria-label). Exact names: "Light" is not "Light (default)".
+	 */
+	radio: (group, option) =>
+		`(() => { const g = [...document.querySelectorAll('[role=radiogroup]')].find((x) => x.getClientRects().length > 0 && ((x.getAttribute('aria-labelledby') || '').split(/\\s+/).map((id) => document.getElementById(id)?.textContent || '').join(' ') || x.getAttribute('aria-label') || '').trim() === ${J(group)}); return g ? [...g.querySelectorAll('[role=radio]')].find((r) => r.textContent.trim() === ${J(option)}) || null : null; })()`,
+	/**
+	 * A switch (the library's SwitchRow: `button[role=switch]`, its name the `.label` span, a count beside it) by
+	 * exact name, in `scope`. Disabled ones count too: a switch is disabled while its setting loads, and the last
+	 * chosen card kind of the study sheet stays disabled (locked) on purpose; aria-checked says its state.
+	 */
+	switch: (label, scope = '[role=switch]') =>
+		`[...document.querySelectorAll(${J(scope)})].find((x) => x.getClientRects().length > 0 && ((x.querySelector('.label') || x).textContent || '').trim() === ${J(label)})`,
 	/** An element carrying a dialog role whose name or text starts with `label`. */
 	dialog: (label) =>
 		`[...document.querySelectorAll('[role=dialog], dialog[open]')].find((x) => x.getClientRects().length > 0 && ((x.getAttribute('aria-label') || '') + ' ' + x.textContent).includes(${J(label)}))`

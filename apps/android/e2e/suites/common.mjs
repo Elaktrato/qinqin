@@ -5,6 +5,7 @@ import { gzipSync } from 'node:zlib';
 import { randomBytes } from 'node:crypto';
 import { epub } from '../../../web/e2e/support/epub.ts';
 import { sleep, waitFor } from '../lib.mjs';
+import { find } from '../page.mjs';
 
 /**
  * The packs the touch suite needs: a strokes pack of two characters with two straight strokes each (hanzi-writer format: 1024 box, y up, baseline
@@ -293,15 +294,23 @@ export async function useLearner(ctx, user) {
 	return user;
 }
 
-/** The mode radio of Settings, Appearance: the real theme switch. mode: 'light' | 'dark'. */
+/**
+ * The Mode choice of Settings, Appearance: the real theme switch. mode: 'light' | 'dark'. Since #366 the choice is
+ * the library's InlineChoice (a radiogroup named Mode of `button[role=radio]` Light, Dark, System), no longer
+ * `input[name=appearance-mode]` radios.
+ */
 export async function setMode(ctx, mode, click) {
+	const option = find.radio('Mode', mode === 'dark' ? 'Dark' : 'Light');
 	await ctx.cdp.eval("location.assign('/settings?tab=appearance')");
-	await waitFor(
-		'the appearance tab',
-		() => ctx.cdp.eval(`!!document.querySelector('input[name=appearance-mode][value=${mode}]')`),
-		{ timeout: 30_000 }
-	);
-	await click(ctx.cdp, `document.querySelector('input[name=appearance-mode][value=${mode}]').closest('label')`);
+	await waitFor('the appearance tab', () => ctx.cdp.eval(`!!(${option})`), { timeout: 30_000 });
+	if ((await ctx.cdp.eval(`(${option}).getAttribute('aria-checked')`)) !== 'true') {
+		await click(ctx.cdp, option);
+		await waitFor(
+			`the ${mode} mode chosen`,
+			async () => (await ctx.cdp.eval(`(${option}).getAttribute('aria-checked')`)) === 'true',
+			{ timeout: 10_000, interval: 200 }
+		);
+	}
 	await waitFor(
 		`the ${mode} scheme`,
 		() =>

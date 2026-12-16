@@ -100,17 +100,24 @@ export async function run(ctx) {
 	await rec.step('ime: typing card - Enter during composition does not check; commit then Enter checks', async () => {
 		await ctx.cdp.eval("location.assign('/study')");
 		await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 40_000 });
-		// The deck switches Reverse on, and an opt-in chip starts CHECKED (setupKinds): clicking it would uncheck it and
-		// the session would serve the Recognise card. Put each chip in the wanted state instead of toggling blindly:
-		// Reverse on, Vocab off.
-		const chipScope = 'label.chip';
+		// The deck switches Reverse on, and an opt-in kind starts CHECKED (setupKinds): clicking it would uncheck it and
+		// the session would serve the Recognise card. Put each kind in the wanted state instead of toggling blindly:
+		// Reverse on, Vocab off. Since #358 the kinds are switch rows (`button[role=switch]`, aria-checked) under "Mix
+		// in", no longer `label.chip` checkboxes. They are disabled until the saved setup is known; the last checked
+		// kind stays disabled (locked), so a switch already in the wanted state is never clicked.
+		const scope = '[role=dialog] [role=switch], dialog[open] [role=switch]';
+		await waitFor(
+			'the study setup (a card-kind switch enabled)',
+			() => ctx.cdp.eval(`[...document.querySelectorAll(${JSON.stringify(scope)})].some((x) => !x.disabled)`),
+			{ timeout: 40_000, interval: 300 }
+		);
 		for (const [name, want] of [
 			['Reverse', true],
 			['Vocab', false]
 		]) {
-			const chip = find.named(name, chipScope);
-			await waitFor(`the ${name} chip`, () => ctx.cdp.eval(`!!(${chip})`), { timeout: 40_000 });
-			const checked = () => ctx.cdp.eval(`!!(${chip}).querySelector('input').checked`);
+			const chip = find.switch(name, scope);
+			await waitFor(`the ${name} switch`, () => ctx.cdp.eval(`!!(${chip})`), { timeout: 40_000 });
+			const checked = async () => (await ctx.cdp.eval(`(${chip}).getAttribute('aria-checked')`)) === 'true';
 			if ((await checked()) !== want) {
 				await click(ctx.cdp, chip);
 				await waitFor(
