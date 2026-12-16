@@ -168,7 +168,7 @@ Read the report (records by kind, entries without a recognised glyph origin and 
 
 The oracle bone, bronze, seal and clerical script drawings under a character's origin (#312) come from Wikimedia Commons' [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project). The licence of each Commons file is its own, so it is read from the file's own page when a snapshot is taken: only public domain, CC0, CC BY and CC BY-SA 2.0-4.0 files are kept, each with its author, licence and file page in `forms.tsv`, and the app shows that credit with the drawing. The pack `glyph-forms` is a remote pack, versioned by the snapshot date; its `ATTRIBUTION.md` counts the drawings by licence and lists what was left out and why, and `REPORT.md` gives the coverage of HSK 1-4 and JLPT N5-N3. Format and route: `docs/contracts/glyph-forms/`. Details: `docs/sources.md`, "Historical character forms".
 
-**Taking a new snapshot** (maintainers): run the `glyph-forms` workflow by hand (Actions → glyph-forms → Run workflow), or locally from `server/` with the remote packs fetched (`make data`, for Unihan's variants) and Commons reachable:
+**Taking a new snapshot** (maintainers): run the `glyph-forms` workflow by hand (Actions → glyph-forms → Run workflow) or label a pull request `glyph-forms`, or locally from `server/` with the remote packs fetched (`make data`, for Unihan's variants) and Commons reachable:
 
 ```sh
 go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 75 minutes: at most one request per 0.2 s, and Commons answers about one drawing a second)

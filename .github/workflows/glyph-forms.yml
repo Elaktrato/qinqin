@@ -4,26 +4,26 @@ name: glyph-forms
 # `go run ./tools/glyphforms` (every file's licence read from its own Commons page) and uploads the pack folder as a
 # workflow artifact, with its REPORT.md (coverage) in the job summary. Nothing is published or committed: a
 # maintainer downloads the artifact, reads its ATTRIBUTION.md and REPORT.md, and ships it as a remote pack
-# (`go run ./tools/datapacks pack`, docs/wiki/Data-and-licences.md). A pull request that changes the tool runs it too,
-# so the snapshot it would take is visible before the merge.
+# (`go run ./tools/datapacks pack`, docs/wiki/Data-and-licences.md). A pull request that changes the tool runs it when
+# labelled `glyph-forms`, so the snapshot it would take is visible before the merge.
 on:
+  # A crawl takes over an hour, and a pull_request path filter matches the whole pull request, not the push: so a
+  # pull request runs it only when it gets the label `glyph-forms` (add it again for a new snapshot).
   pull_request:
-    paths:
-      - server/tools/glyphforms/**
-      - server/internal/glyphforms/**
-      - .github/workflows/glyph-forms.yml
+    types: [labeled]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# One crawl of Commons at a time per branch: a newer push replaces a running pull-request build.
+# One crawl of Commons at a time per branch: a newer labelling replaces a running pull-request build.
 concurrency:
   group: glyph-forms-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'glyph-forms'
     runs-on: ubuntu-latest
     permissions:
       contents: read
