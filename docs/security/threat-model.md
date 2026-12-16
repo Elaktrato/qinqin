@@ -20,7 +20,8 @@ optional native helpers run as child processes of the server, never inside it: T
 (`server/internal/journal/ocr.go`) and the natural voice's speech engine (`speech-engine/`, record
 [0012](../architecture/0012-server-speech-engine.md)). PDFs and videos are opened in the browser and never uploaded; a
 photo or a scanned page sent for a lookup is kept only for the request (`server/internal/recognize`; Tesseract reads
-it on standard input, `server/internal/journal/ocr.go`). Both run as their own user (uid 10002) through a launcher
+it on standard input, `server/internal/journal/ocr.go`), and so is a speaking take sent to be transcribed (#430,
+`server/internal/hearing`: a WAV checked by its header and passed to the chosen AI provider, never parsed further). Both run as their own user (uid 10002) through a launcher
 the root entry step starts (`server/cmd/qinqin/helper.go`, `server/internal/helperproc`); the speech engine gets its
 pack's files as descriptors the server opened (`server/internal/speech/engine/packfiles.go`).
 
@@ -189,6 +190,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9, accepted) |
 | E | A crafted PDF, epub or subtitle file runs script on the app's origin (in the browser, where the session key and the Android bridge are) | pdf.js without system fonts, font faces or XFA and with page and image caps (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`); the CSP with no eval; Trusted Types; no HTML sink for file content | Focus area 4 |
 | D | Zip bombs, decompression and pixel bombs | Caps while reading, decoded-byte caps for images (`server/internal/imaging`), deadlines | none |
+| D | A recording sent to be transcribed (#430) is huge or not what it claims | The intake's `hearing` rule (481,024 bytes, WAV by content) and `hearing.CheckWAV` (PCM, mono, 16 kHz, 0.3 to 15 s, every chunk inside the body) before any provider call; the samples are never decoded on the server | none |
 | E | An admin's legal page (#339) runs script for every visitor, signed in or not | The Markdown is parsed into a tree and drawn as text, never as HTML (`apps/web/src/lib/branding/markdown.ts`); a link keeps only an `http:`, `https:`, `mailto:` or same-site address; the logo is redrawn as a PNG (`server/internal/branding/logo.go`) and served with `nosniff` | none |
 | I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | Focus area 2 |
 
@@ -237,7 +239,9 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 |---|---|---|---|
 | T | Prompt injection in a fetched page or a book steers the model's answer | No tools or actions; strict JSON decoding into fixed shapes; answers shown as text, never as HTML | A misleading explanation or correction for the learner who sent the text (accepted) |
 | I | A learner's key leaks or is used by another user | Keys sealed and bound to user, provider and endpoint; never in answers or logs; AI routes refuse access tokens | none |
-| D | Running up the key owner's bill | Per-user AI limits (`server/internal/ai/limiter.go`) | none |
+| D | Running up the key owner's bill | Per-user AI limits (`server/internal/ai/limiter.go`; transcriptions of a take, #430, on their own lane of 120 an hour) | none |
+| I | A learner's voice reaches a third party | A take is sent only when the learner presses **Check if it was understood**, after the page named the provider and model; only the recording and the language go out (never the target text), to the person's own provider or the server's; nothing is stored or logged (`server/internal/api/handlers_hearing.go`) | The provider's own retention of the recording (the learner's choice of provider, accepted) |
+| T | A transcription steers the page | The answer is cleaned (`hearing.Clean`) and shown as text; it only feeds a comparison, never a prompt or an action | none |
 
 ### 11. Build and release
 
