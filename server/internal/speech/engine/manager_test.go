@@ -213,7 +213,7 @@ func writeFile(t *testing.T, name, content string) string {
 }
 
 // The sidecar starts on the first request, with ORT_DYLIB_PATH as its whole
-// environment and the pack's absolute paths in load.
+// environment and the pack's files as descriptors.
 func TestLazyStartWithAnEmptyEnvironment(t *testing.T) {
 	logPath := filepath.Join(t.TempDir(), "fake.log")
 	m, _ := newTestManager(t, fake(t, "--log", logPath), Options{Threads: 3})
@@ -245,14 +245,17 @@ func TestLazyStartWithAnEmptyEnvironment(t *testing.T) {
 	if got := strings.Join(requestTypes(reqs), ","); got != "load,synth" {
 		t.Errorf("requests %s", got)
 	}
+	// The pack's files come as descriptors (fd 3 on), named by the sidecar's
+	// own /proc/self/fd paths (#622).
 	load := reqs[0]["load"].(map[string]any)
-	if load["model"] != pk.Dir+"/model.onnx" || load["threads"] != 3.0 || load["dict"] != nil {
+	if load["model"] != "/proc/self/fd/3" || load["threads"] != 3.0 || load["dict"] != nil {
 		t.Errorf("load %v", load)
 	}
 	voices := load["voices"].(map[string]any)
-	if voices["female"] != pk.Dir+"/f.bin" || voices["male"] != pk.Dir+"/m.bin" {
+	if voices["female"] != "/proc/self/fd/4" || voices["male"] != "/proc/self/fd/5" {
 		t.Errorf("voices %v", voices)
 	}
+	wantTargets(t, load, map[string]string{"/proc/self/fd/3": pk.Dir + "/model.onnx", "/proc/self/fd/4": pk.Dir + "/f.bin", "/proc/self/fd/5": pk.Dir + "/m.bin"})
 
 	// The operator's ORT_DYLIB_PATH is passed instead of the default.
 	logPath2 := filepath.Join(t.TempDir(), "fake.log")
@@ -333,10 +336,10 @@ func TestIdleUnloadEndsTheProcess(t *testing.T) {
 	if p == nil {
 		t.Fatal("no sidecar")
 	}
-	pid := p.cmd.Process.Pid
+	pid := p.hp.Pid()
 	eventually(t, "the idle stop", 5*time.Second, func() bool { return !m.Running("ja") })
-	if p.cmd.ProcessState == nil || !p.cmd.ProcessState.Exited() || p.cmd.ProcessState.ExitCode() != 0 {
-		t.Errorf("the sidecar did not exit by itself: %v", p.cmd.ProcessState)
+	if p.exitCode() != 0 || p.killed.Load() {
+		t.Errorf("the sidecar did not exit by itself: exit status %d", p.exitCode())
 	}
 	if !gone(pid) {
 		t.Error("the sidecar's process is still there (a zombie?)")
@@ -370,8 +373,8 @@ func TestIdleKillsASidecarThatStays(t *testing.T) {
 	if took := time.Since(start); took < waitDelay {
 		t.Errorf("killed after %s, before the 2 s wait", took)
 	}
-	if p.cmd.ProcessState == nil || p.cmd.ProcessState.Exited() || !gone(p.cmd.Process.Pid) {
-		t.Errorf("not killed and reaped: %v", p.cmd.ProcessState)
+	if !p.exited() || p.exitCode() != -1 || !gone(p.hp.Pid()) {
+		t.Errorf("not killed and reaped: exit status %d", p.exitCode())
 	}
 }
 
@@ -488,7 +491,7 @@ func TestShutdownKills(t *testing.T) {
 	if err := <-res; !errors.Is(err, ErrFailed) {
 		t.Errorf("the request in flight: %v", err)
 	}
-	if !p.exited() || !gone(p.cmd.Process.Pid) {
+	if !p.exited() || !gone(p.hp.Pid()) {
 		t.Error("the sidecar was not killed and reaped")
 	}
 	if _, err := m.Synth(context.Background(), "zh", pk, "female", ids, 1); !errors.Is(err, ErrClosed) {
@@ -505,7 +508,26 @@ func TestShutdownKills(t *testing.T) {
 // An error frame is an *EngineError with the code only; a refused load
 // stops the sidecar.
 func TestErrorFrames(t *testing.T) {
-	m, _ := newTestManager(t, fake(t), Options{})
+	m, _ := newTestManager(t, fake(t, "--load-fails"), Options{})
+	pk := testPack(t, false)
+	_, err := m.Synth(context.Background(), "zh", pk, "male", ids, 1)
+	var ee *EngineError
+	if !errors.As(err, &ee) || ee.Code != "load_failed" || !errors.Is(err, ErrFailed) {
+		t.Fatalf("a load of a missing voice: %v", err)
+	}
+	if strings.Contains(err.Error(), "cannot be loaded") {
+		t.Error("the sidecar's message reached the error")
+	}
+	if m.Running("zh") {
+		t.Error("a sidecar whose load failed still runs")
+	}
+}
+
+// A pack file the server cannot open fails as a refused load would, and
+// starts nothing.
+func TestAMissingPackFileStartsNothing(t *testing.T) {
+	logPath := filepath.Join(t.TempDir(), "fake.log")
+	m, logs := newTestManager(t, fake(t, "--log", logPath), Options{})
 	pk := testPack(t, false)
 	if err := os.Remove(filepath.Join(pk.Dir, "m.bin")); err != nil {
 		t.Fatal(err)
@@ -513,13 +535,16 @@ func TestErrorFrames(t *testing.T) {
 	_, err := m.Synth(context.Background(), "zh", pk, "male", ids, 1)
 	var ee *EngineError
 	if !errors.As(err, &ee) || ee.Code != "load_failed" || !errors.Is(err, ErrFailed) {
-		t.Fatalf("a load of a missing voice: %v", err)
-	}
-	if strings.Contains(err.Error(), "cannot be read") {
-		t.Error("the sidecar's message reached the error")
+		t.Fatalf("a missing voice: %v", err)
 	}
 	if m.Running("zh") {
-		t.Error("a sidecar whose load failed still runs")
+		t.Error("a sidecar runs")
+	}
+	if _, err := os.Stat(logPath); !os.IsNotExist(err) {
+		t.Error("the sidecar started")
+	}
+	if !strings.Contains(logs.String(), "zh engine not started: its pack files cannot be opened") {
+		t.Errorf("log:\n%s", logs)
 	}
 }
 
@@ -577,9 +602,10 @@ func TestNJDLoadsTheDictionaryAlone(t *testing.T) {
 		t.Fatalf("requests %s", got)
 	}
 	load := reqs[0]["load"].(map[string]any)
-	if load["dict"] != pk.Dir+"/naist-jdic" || load["model"] != nil || load["voices"] != nil || load["threads"] != nil {
+	if load["dict"] != "/proc/self/fd/6" || load["model"] != nil || load["voices"] != nil || load["threads"] != nil {
 		t.Errorf("the njd's load %v", load)
 	}
+	wantTargets(t, load, map[string]string{"/proc/self/fd/6": pk.Dir + "/naist-jdic"})
 	if !strings.Contains(logs.String(), "ja engine loaded its dictionary alone") {
 		t.Errorf("log:\n%s", logs)
 	}
@@ -597,7 +623,7 @@ func TestNJDLoadsTheDictionaryAlone(t *testing.T) {
 		t.Fatalf("%d starts, requests %s", len(starts), got)
 	}
 	full := reqs[3]["load"].(map[string]any)
-	if full["model"] != pk.Dir+"/model.onnx" || full["dict"] != pk.Dir+"/naist-jdic" {
+	if full["model"] != "/proc/self/fd/3" || full["dict"] != "/proc/self/fd/6" {
 		t.Errorf("the synthesis's load %v", full)
 	}
 
@@ -615,10 +641,11 @@ func TestNJDLoadsTheDictionaryAlone(t *testing.T) {
 	}
 }
 
-// A changed pack is loaded into the running sidecar (a load replaces).
+// A changed pack is loaded into a new sidecar, which gets its files: the
+// one that holds the old pack's is stopped.
 func TestAChangedPackIsLoadedAgain(t *testing.T) {
 	logPath := filepath.Join(t.TempDir(), "fake.log")
-	m, _ := newTestManager(t, fake(t, "--log", logPath), Options{})
+	m, logs := newTestManager(t, fake(t, "--log", logPath), Options{})
 	a, b := testPack(t, false), testPack(t, false)
 	for _, pk := range []Pack{a, a, b} {
 		if _, err := m.Synth(context.Background(), "zh", pk, "female", ids, 1); err != nil {
@@ -626,8 +653,23 @@ func TestAChangedPackIsLoadedAgain(t *testing.T) {
 		}
 	}
 	starts, reqs := fakeLog(t, logPath)
-	if len(starts) != 1 || strings.Join(requestTypes(reqs), ",") != "load,synth,synth,load,synth" {
+	if len(starts) != 2 || strings.Join(requestTypes(reqs), ",") != "load,synth,synth,unload,load,synth" {
 		t.Errorf("%d starts, requests %v", len(starts), requestTypes(reqs))
+	}
+	wantTargets(t, reqs[4]["load"].(map[string]any), map[string]string{"/proc/self/fd/3": b.Dir + "/model.onnx"})
+	if !strings.Contains(logs.String(), "zh engine stopped (reload, exit status 0") {
+		t.Errorf("log:\n%s", logs)
+	}
+}
+
+// wantTargets checks that a load's paths lead to the pack's files.
+func wantTargets(t *testing.T, load map[string]any, want map[string]string) {
+	t.Helper()
+	targets, _ := load["targets"].(map[string]any)
+	for fd, file := range want {
+		if targets[fd] != file {
+			t.Errorf("%s leads to %v, want %s", fd, targets[fd], file)
+		}
 	}
 }
 

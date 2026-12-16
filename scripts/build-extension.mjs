@@ -14,11 +14,23 @@
 // `version` (browsers take numbers only) and the whole in `version_name` and the zip names.
 
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+	cpSync,
+	existsSync,
+	lstatSync,
+	mkdirSync,
+	readFileSync,
+	readdirSync,
+	rmSync,
+	statSync,
+	symlinkSync,
+	writeFileSync
+} from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { constants, crc32, deflateRawSync } from 'node:zlib';
+import { cataloguePlugin } from '../apps/web/scripts/catalogue.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repoRoot = resolve(here, '..');
@@ -175,7 +187,8 @@ function common(svelte) {
 				'$app/state': join(extRoot, 'src', 'kit', 'state.ts')
 			}
 		},
-		plugins: [svelte({ configFile: false })],
+		// The catalogues as one object each, with the count of English keys they lack (#592), as in the web build.
+		plugins: [cataloguePlugin(), svelte({ configFile: false })],
 		server: { fs: { allow: [repoRoot] } }
 	};
 }
@@ -186,7 +199,10 @@ function common(svelte) {
  * bundles the popup's components).
  */
 export const ADDON_ENTRY = join(webRoot, 'src', 'lib', 'features', 'reader', 'addon', 'index.ts');
-const treeshake = { moduleSideEffects: (id) => resolve(id) !== ADDON_ENTRY };
+// The catalogues are plain data (one object literal each, cataloguePlugin), so they are free of side effects too: the
+// eager English import of lib/i18n/index.ts, unused in a build, is dropped and English stays a lazy chunk (#592).
+const MESSAGES = join(webRoot, 'src', 'lib', 'i18n', 'messages') + sep;
+const treeshake = { moduleSideEffects: (id) => resolve(id) !== ADDON_ENTRY && !resolve(id).startsWith(MESSAGES) };
 
 /** The names a build writes under its output directory (and nothing else is removed there). */
 const OUTPUTS = /^(chromium|firefox|\.stage|SHA256SUMS|qinqin-addon-(chromium|firefox)-.+\.zip)$/;
@@ -198,7 +214,8 @@ const OUTPUTS = /^(chromium|firefox|\.stage|SHA256SUMS|qinqin-addon-(chromium|fi
 export function clearOutputs(out) {
 	const dir = resolve(out);
 	const rel = relative(dir, repoRoot);
-	if (rel === '' || !rel.startsWith('..')) throw new Error(`refusing --out ${dir}: it is the repository or a folder above it`);
+	if (rel === '' || !rel.startsWith('..'))
+		throw new Error(`refusing --out ${dir}: it is the repository or a folder above it`);
 	if (!existsSync(dir)) return;
 	for (const name of readdirSync(dir)) {
 		if (OUTPUTS.test(name)) rmSync(join(dir, name), { recursive: true, force: true });
@@ -222,9 +239,17 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 			target: 'es2022',
 			modulePreload: false,
 			rolldownOptions: {
-				input: { frame: join(extRoot, 'frame.html'), options: join(extRoot, 'options.html'), popup: join(extRoot, 'popup.html') },
+				input: {
+					frame: join(extRoot, 'frame.html'),
+					options: join(extRoot, 'options.html'),
+					popup: join(extRoot, 'popup.html')
+				},
 				treeshake,
-				output: { assetFileNames: 'assets/[hash][extname]', chunkFileNames: 'assets/[hash].js', entryFileNames: 'assets/[name]-[hash].js' }
+				output: {
+					assetFileNames: 'assets/[hash][extname]',
+					chunkFileNames: 'assets/[hash].js',
+					entryFileNames: 'assets/[name]-[hash].js'
+				}
 			}
 		}
 	});
@@ -238,7 +263,12 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 				emptyOutDir: false,
 				target: 'es2022',
 				cssCodeSplit: false,
-				lib: { entry: join(extRoot, 'src', `${name}.ts`), formats: ['iife'], name: 'qinqinAddon', fileName: () => `${name}.js` },
+				lib: {
+					entry: join(extRoot, 'src', `${name}.ts`),
+					formats: ['iife'],
+					name: 'qinqinAddon',
+					fileName: () => `${name}.js`
+				},
 				// An IIFE library build is one chunk (Vite 8 sets rolldown's codeSplitting: false for it).
 				rolldownOptions: { treeshake }
 			}
@@ -248,7 +278,9 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 	cpSync(join(webRoot, 'static', 'QINQIN-LICENSE.TXT'), join(stage, 'LICENSE.txt'));
 	// The notices the web app ships (its font, icons and libraries; the bundle carries some of them): all of them.
 	mkdirSync(join(stage, 'licenses'));
-	for (const name of readdirSync(join(webRoot, 'static')).filter((n) => n.endsWith('.TXT')).sort()) {
+	for (const name of readdirSync(join(webRoot, 'static'))
+		.filter((n) => n.endsWith('.TXT'))
+		.sort()) {
 		cpSync(join(webRoot, 'static', name), join(stage, 'licenses', name));
 	}
 	const sums = [];
