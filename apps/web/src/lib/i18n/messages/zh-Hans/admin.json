@@ -191,7 +191,7 @@
 	"admin.branding.logoRemoved": "标志已移除。",
 	"admin.branding.logoReplace": "更换标志",
 	"admin.branding.logoSaved": "标志已保存。",
-	"admin.branding.lookIntro": "为本服务器设置专属的名称和外观。登录页面、邮件和浏览器标签页会在 qinqin 旁边显示它们；qinqin 自身的名称和许可协议仍保留在“关于”和“来源”页面上。",
+	"admin.branding.lookIntro": "为本服务器设置专属的名称和外观。登录页面、邮件和浏览器标签页会在 qinqin 旁边显示它们；qinqin 自身的名称和许可协议仍保留在“关于与许可”和“来源”页面上。",
 	"admin.branding.lookTitle": "名称、颜色和标志",
 	"admin.branding.name": "服务器名称",
 	"admin.branding.nameControl": "名称不能包含换行符或控制字符。",

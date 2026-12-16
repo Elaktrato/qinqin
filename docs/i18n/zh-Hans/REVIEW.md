@@ -52,3 +52,5 @@ knowing that nobody who reads Chinese is available to review it; a native reader
   in `lib/pwa/sw/shellLanguages.ts`, as the page's negotiation), so a zh-CN device keeps zh-Hans offline. Wording: 能否被听懂
   (the take is understood, not the learner understanding); the MFA reset line is a future 将关闭; "mark a level as
   known" marks the level's words; group admins see activity 只能以数字形式; a dictionary correction's status is 已批准.
+- **PR review round 9.** No code findings. The last settings paths written with > use → (the add-on token hint and
+  two mails); the About screen is quoted as “关于与许可”.

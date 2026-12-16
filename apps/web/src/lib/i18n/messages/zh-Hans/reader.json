@@ -20,7 +20,7 @@
 	"reader.addon.options.setup.title": "连接到你的服务器",
 	"reader.addon.options.signOut": "清除令牌",
 	"reader.addon.options.title": "查词扩展",
-	"reader.addon.options.token.hint": "在你的服务器上新建一个具有读写权限、不限工作区的访问令牌（“设置”中的“账户” > “访问令牌”）。你可以随时在那里撤销它。切勿在此输入你的密码。",
+	"reader.addon.options.token.hint": "在你的服务器上新建一个具有读写权限、不限工作区的访问令牌（“设置 → 账户 → 访问令牌”）。你可以随时在那里撤销它。切勿在此输入你的密码。",
 	"reader.addon.options.token.label": "访问令牌",
 	"reader.addon.options.trigger.alt": "Alt（Option）",
 	"reader.addon.options.trigger.ctrl": "Ctrl",
