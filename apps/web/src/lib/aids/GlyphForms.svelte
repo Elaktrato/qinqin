@@ -2,7 +2,9 @@
 	// A character's historical forms (#312): oracle bone, bronze, seal and clerical script drawings in a row, oldest
 	// first, each labelled with its script and period and credited with its author, licence and Wikimedia Commons
 	// file page. A drawing is built from DOM nodes by svgElement (the picture gate again, never markup); one the gate
-	// refuses is left out. Black-only drawings are stored in currentColor, so they take the text colour.
+	// refuses is left out. Black is drawn in currentColor (themeSvg, as for the pictures, and a drawing without its own
+	// fill), so a drawing takes the theme's text colour also in an uploaded pack.
+	import { themeSvg } from '#lib/api/images.ts';
 	import { svgElement } from '#lib/api/svg.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -23,7 +25,7 @@
 
 	const shown = $derived(
 		forms.flatMap((f) => {
-			const el = svgElement(f.svg);
+			const el = svgElement(themeSvg(f.svg));
 			return el ? [{ form: f, el, licence: licenseUrl(f.license) }] : [];
 		})
 	);
@@ -103,6 +105,10 @@
 	.drawing :global(svg) {
 		inline-size: 100%;
 		block-size: 100%;
+	}
+
+	.drawing :global(svg:not([fill])) {
+		fill: currentColor;
 	}
 
 	.script {

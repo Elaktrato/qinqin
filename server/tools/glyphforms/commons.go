@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"net/http"
 	"net/url"
@@ -15,6 +16,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"qinqin/internal/glyphforms"
@@ -54,6 +56,8 @@ type build struct {
 	dropped map[string]int // reason -> files
 	recolor int
 	logMu   sync.Mutex
+	paceMu  sync.Mutex
+	last    time.Time // when the latest request was let through (pace)
 }
 
 func newBuild(c config, log io.Writer) *build {
@@ -377,18 +381,17 @@ func author(artist, licence string) string {
 }
 
 var (
-	tagRe    = regexp.MustCompile(`<[^>]*>`)
-	spaceRe  = regexp.MustCompile(`\s+`)
-	entities = strings.NewReplacer("&amp;", "&", "&lt;", "<", "&gt;", ">", "&quot;", `"`, "&#39;", "'", "&nbsp;", " ")
+	tagRe   = regexp.MustCompile(`<[^>]*>`)
+	spaceRe = regexp.MustCompile(`\s+`)
 )
 
 // metaText turns an extmetadata value (HTML) into one line of plain text
 // without control characters.
 func metaText(v any) string {
 	s, _ := v.(string)
-	s = entities.Replace(tagRe.ReplaceAllString(s, " "))
+	s = html.UnescapeString(tagRe.ReplaceAllString(s, " "))
 	s = strings.Map(func(r rune) rune {
-		if r < 0x20 || r == 0x7f || (r >= 0x80 && r < 0xa0) || (r >= 0x202a && r <= 0x202e) || (r >= 0x2066 && r <= 0x2069) {
+		if unicode.IsSpace(r) || r < 0x20 || r == 0x7f || (r >= 0x80 && r < 0xa0) || (r >= 0x202a && r <= 0x202e) || (r >= 0x2066 && r <= 0x2069) {
 			return ' '
 		}
 		return r
@@ -396,12 +399,15 @@ func metaText(v any) string {
 	return strings.TrimSpace(spaceRe.ReplaceAllString(s, " "))
 }
 
-// get fetches u with the tool's User-Agent, waiting the configured delay
-// first and retrying a 429 or 5xx answer with backoff.
+// get fetches u with the tool's User-Agent, at the shared pace, retrying a
+// 429 or 5xx answer with backoff.
 func (b *build) get(ctx context.Context, u string, limit int64) ([]byte, error) {
-	wait := b.cfg.delay
+	var wait time.Duration
 	for attempt := 0; ; attempt++ {
 		if err := sleep(ctx, wait); err != nil {
+			return nil, err
+		}
+		if err := b.pace(ctx); err != nil {
 			return nil, err
 		}
 		req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
@@ -435,6 +441,21 @@ func (b *build) get(ctx context.Context, u string, limit int64) ([]byte, error) 
 		}
 		return body, nil
 	}
+}
+
+// pace waits until the configured delay has passed since the previous
+// request of any worker, so the workers together keep the rate of one
+// request per delay; they overlap only in waiting for answers.
+func (b *build) pace(ctx context.Context) error {
+	b.paceMu.Lock()
+	next := b.last.Add(b.cfg.delay)
+	now := time.Now()
+	if next.Before(now) {
+		next = now
+	}
+	b.last = next
+	b.paceMu.Unlock()
+	return sleep(ctx, time.Until(next))
 }
 
 func sleep(ctx context.Context, d time.Duration) error {

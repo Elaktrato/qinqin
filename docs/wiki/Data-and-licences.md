@@ -171,7 +171,7 @@ The oracle bone, bronze, seal and clerical script drawings under a character's o
 **Taking a new snapshot** (maintainers): run the `glyph-forms` workflow by hand (Actions → glyph-forms → Run workflow), or locally from `server/` with the remote packs fetched (`make data`, for Unihan's variants) and Commons reachable:
 
 ```sh
-go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 20 minutes, one request per 0.2 s)
+go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 20 minutes, at most one request per 0.2 s; four downloads wait for answers at once)
 ```
 
 The workflow uploads the pack folder as the artifact `glyph-forms` and shows `REPORT.md` and `ATTRIBUTION.md` in its summary. Read both, look at a sample of drawings, put the folder at `plugins/data/glyph-forms`, and publish it as in [Refreshing a remote pack](#refreshing-a-remote-pack).

@@ -68,7 +68,7 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 	fs.StringVar(&c.agent, "user-agent", userAgent, "the User-Agent of every request")
 	fs.StringVar(&c.date, "date", time.Now().UTC().Format(time.DateOnly), "the snapshot date (the pack version)")
 	fs.IntVar(&c.limit, "limit", 0, "only the first N characters (a trial run)")
-	fs.DurationVar(&c.delay, "delay", 200*time.Millisecond, "the pause between two requests")
+	fs.DurationVar(&c.delay, "delay", 200*time.Millisecond, "the least time between two requests, across all download workers")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}

@@ -335,6 +335,77 @@
    ]
   },
   {
+   "name": "a form whose of is not a Han character is dropped",
+   "answer": {
+    "forms": [
+     {
+      "script": "oracle",
+      "of": "馬",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" fill=\"currentColor\"><path d=\"M0 0L5 5\"/></svg>",
+      "author": "Ancient Chinese characters project contributors",
+      "license": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg",
+      "packId": "glyph-forms"
+     },
+     {
+      "script": "seal",
+      "of": "a",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" fill=\"currentColor\"><path d=\"M0 0L5 5\"/></svg>",
+      "author": "Ex",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-seal.svg",
+      "packId": "glyph-forms"
+     }
+    ]
+   },
+   "forms": [
+    {
+     "script": "oracle",
+     "of": "馬",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" fill=\"currentColor\"><path d=\"M0 0L5 5\"/></svg>",
+     "author": "Ancient Chinese characters project contributors",
+     "license": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg",
+     "packId": "glyph-forms"
+    }
+   ]
+  },
+  {
+   "name": "a form without a packId is dropped",
+   "answer": {
+    "forms": [
+     {
+      "script": "oracle",
+      "of": "馬",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" fill=\"currentColor\"><path d=\"M0 0L5 5\"/></svg>",
+      "author": "Ancient Chinese characters project contributors",
+      "license": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg",
+      "packId": "glyph-forms"
+     },
+     {
+      "script": "seal",
+      "of": "馬",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" fill=\"currentColor\"><path d=\"M0 0L5 5\"/></svg>",
+      "author": "Ex",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-seal.svg"
+     }
+    ]
+   },
+   "forms": [
+    {
+     "script": "oracle",
+     "of": "馬",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" fill=\"currentColor\"><path d=\"M0 0L5 5\"/></svg>",
+     "author": "Ancient Chinese characters project contributors",
+     "license": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg",
+     "packId": "glyph-forms"
+    }
+   ]
+  },
+  {
    "name": "a second form of one script is dropped",
    "answer": {
     "forms": [

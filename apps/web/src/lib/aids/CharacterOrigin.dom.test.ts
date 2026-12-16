@@ -130,4 +130,17 @@ describe('CharacterOrigin (#230)', () => {
 		await waitFor(() => expect(getEntryGlyphForms).toHaveBeenCalledTimes(1));
 		expect(view.queryByTestId('origin')).toBeNull();
 	});
+
+	it('draws a black drawing of an uploaded pack in the text colour', async () => {
+		getEntryOrigin.mockResolvedValue(null);
+		getEntryGlyphForms.mockResolvedValue([
+			{
+				...horseForms[0],
+				svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L5 5" fill="#000000"/></svg>'
+			}
+		]);
+		const view = open({ written: '馬' });
+		const drawing = await view.findByRole('img', { name: 'Oracle bone script form of 馬' });
+		expect(drawing.querySelector('path')?.getAttribute('fill')).toBe('currentColor');
+	});
 });

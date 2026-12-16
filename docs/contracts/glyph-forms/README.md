@@ -49,7 +49,7 @@ Signed-in users only (401 otherwise), no access tokens; the same answer for ever
 - Each form: `script`, `of`, `svg` (canonical), `author`, `license`, `page`, `packId`.
 
 A client decodes the answer leniently (`answer.json`): unknown keys are ignored; a form with an unknown script, a
-second form of a script, `of` that is not one character, an empty `svg`, `author` or `license`, or a `page` that is
+second form of a script, `of` that is not one Han character, an empty `svg`, `author`, `license` or `packId`, or a `page` that is
 not an `https://commons.wikimedia.org/wiki/File:` link is dropped. It draws `svg` through the client's picture gate
 (DOM nodes, never markup), labels each form with its script and period, and shows with each its author, its licence
 and a link to `page`. Drawings in `currentColor` take the text colour.
