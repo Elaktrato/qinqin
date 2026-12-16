@@ -61,9 +61,8 @@ export function routeFindings(calls: ApiCall[], routes: string[], others: string
 			continue;
 		}
 		if (m.length === 0 && matchingRoutes(others, c.method, c.path).length > 0) continue;
-		out.push(
-			`${at}: reads ${c.answer || 'an inferred type'} from ${c.method} ${c.path}, which names no route of the table`
-		);
+		const which = m.length > 1 ? `more than one route (${m.join(', ')})` : 'no route of the table';
+		out.push(`${at}: reads ${c.answer || 'an inferred type'} from ${c.method} ${c.path}, which matches ${which}`);
 	}
 	return out;
 }
@@ -121,8 +120,8 @@ describe('api() route names', () => {
 		expect(routeFindings(apiCalls('f.ts', src), routesHere, others)).toEqual([
 			'f.ts:1: reads A unchecked; send a literal path and method and name the route, or read unknown and decode it',
 			'f.ts:2: reads an inferred type unchecked; send a literal path and method and name the route, or read unknown and decode it',
-			'f.ts:5: reads A from GET /api/nowhere, which names no route of the table',
-			'f.ts:6: reads void from DELETE /api/x/{}, which names no route of the table'
+			'f.ts:5: reads A from GET /api/nowhere, which matches no route of the table',
+			'f.ts:6: reads void from DELETE /api/x/{}, which matches no route of the table'
 		]);
 	});
 
