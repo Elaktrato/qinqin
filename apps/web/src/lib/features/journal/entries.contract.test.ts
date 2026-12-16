@@ -34,7 +34,9 @@ describe('docs/contracts/journal/entries.json', () => {
 	});
 
 	it('names the interface languages the server negotiates the default explanation language against', () => {
-		expect(fixture.settings.interfaceLanguages).toEqual([DEFAULT_LANGUAGE, ...SUPPORTED_LANGUAGES].sort());
+		expect(fixture.settings.interfaceLanguages).toEqual(
+			[...new Set([DEFAULT_LANGUAGE, ...SUPPORTED_LANGUAGES])].sort()
+		);
 	});
 
 	it('has the documented defaults', () => {
