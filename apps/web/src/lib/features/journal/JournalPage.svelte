@@ -137,6 +137,7 @@
 				workspaceId={workspace.id}
 				gate={ideasGate}
 				studyLang={studyLang(workspace.language) ?? workspace.language}
+				{explanationLang}
 			/>
 		{/key}
 	{:else if route.view === 'conversation'}

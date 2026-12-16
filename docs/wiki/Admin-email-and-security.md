@@ -72,7 +72,7 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
 - **New accounts** through a service need both the registration mode (open, invite only with an invite link, or with
   approval) and the service's **Allow new accounts** switch (off by default). Such accounts have no password until
   the person sets one, and their email address is stored unverified. With approval (#379), the sign-up waits in
-  **Sign-ups** like a password one ([Admin users and registration](Admin-users-and-registration#sign-ups-admin--sign-ups));
+  **Sign-ups** like a password one ([Accounts and registration](Admin-users-and-registration#sign-ups-admin--sign-up));
   each later sign-in with the service says it still waits, and approving links the new account to the service.
 - **Groups from the service** (#379): name the service's **Groups claim** (the claim of its ID token that lists the
   person's groups, often `groups`; Keycloak needs a group mapper that adds it, Authentik and Authelia send it with the
