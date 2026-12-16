@@ -148,6 +148,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every
   other device makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
 
+- **Third review of the whole app** ([`docs/security/review-v0.14.md`](../security/review-v0.14.md)): no high
+  findings, 2 medium and 3 low, all fixed. Yomitan dictionaries with a row over 2 MiB are refused (no real dictionary
+  comes close), and a row keeps its first 256 glosses. The host update agent now refuses a shared directory that is a
+  link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
+  (`/srv/qinqin/updates`).
+
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session
     included (#581). From Android 12, turning off backups no longer covered device-to-device transfer. Sign in again
