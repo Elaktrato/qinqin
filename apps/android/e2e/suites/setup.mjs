@@ -209,7 +209,7 @@ export async function run(ctx) {
 			ctx.cdp,
 			async () => {
 				await ctx.cdp.eval(`localStorage.setItem('qinqin.token', ${jsLiteral(appToken)}); location.reload()`);
-				wroteLocalStorage(ctx);
+				wroteLocalStorage(ctx, appToken);
 			},
 			'the signed-in page',
 			{ timeout: 60_000 }

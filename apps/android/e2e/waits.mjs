@@ -187,13 +187,33 @@ export const OUTBOX_COUNT = `(async () => {
 })()`;
 
 /**
- * STORAGE_COMMIT_MS: how long Chromium may hold a localStorage write in memory before it commits it to disk (its
- * commit delay is 5 s, rate-limited). A force-stop inside that window loses the write: the extended run on 372ee654
- * cold-started three times within about a second of the perf learner's sign-in and came back signed out. The page
- * gets no signal for the commit, so a planned stop waits out the window instead of waiting for an event.
+ * STORAGE_COMMIT_MS: how long Chromium holds a localStorage write in memory at least before it commits it to disk (its
+ * commit delay is 5 s, and a rate limit of about one commit a minute per origin stretches it in a process that has
+ * written a lot, as the pages crawl does). A force-stop before the commit loses the write: the extended runs on
+ * 372ee654 and a18c5544 cold-started soon after the perf learner's sign-in and came back signed out. A write the
+ * driver can name (a token) is waited for on disk (LOCAL_STORAGE_DIR, commitProbe); any other waits out this window.
  */
 export const STORAGE_COMMIT_MS = 6_000;
 
 /** commitWindowLeft: the ms left of the commit window of a localStorage write at `writtenAt` (none: 0). */
 export const commitWindowLeft = (writtenAt, now, windowMs = STORAGE_COMMIT_MS) =>
 	writtenAt == null ? 0 : Math.max(0, writtenAt + windowMs - now);
+
+/** The WebView's localStorage (LevelDB) in the app's data directory, where `run-as` starts. */
+export const LOCAL_STORAGE_DIR = 'app_webview/Default/Local Storage/leveldb';
+
+/**
+ * commitNeedle: the part of a written value that the disk probe looks for, or null when the value cannot be one
+ * (too short, or characters a shell or Chromium's Latin-1 storage format would change). Chromium stores a value of
+ * Latin-1 characters as its bytes, so an ASCII token appears verbatim in the LevelDB log once committed.
+ */
+export const commitNeedle = (value) => {
+	const v = String(value ?? '');
+	return /^[A-Za-z0-9_.-]{16,}$/.test(v) ? v.slice(-24) : null;
+};
+
+/** commitProbe: the `adb shell` command that lists the LevelDB files holding `needle` (debug build: run-as). */
+export const commitProbe = (pkg, needle) => `run-as ${pkg} grep -rlF ${needle} '${LOCAL_STORAGE_DIR}'`;
+
+/** committed: whether an answer of commitProbe names a file (an adb error or no match is not a commit). */
+export const committed = (out) => !String(out).startsWith('ERROR') && String(out).includes('leveldb');

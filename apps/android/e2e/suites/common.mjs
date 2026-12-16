@@ -278,15 +278,16 @@ export async function resilient(ctx, label, fn, { attempts = 2 } = {}) {
 export async function useLearner(ctx, user) {
 	if (!user.token) await apiLogin(ctx, user);
 	if (ctx.signedAs === user.username) return user;
+	const token = await appSessionToken(ctx.HOST, user.username, user.password);
 	// The wait below reads only the new document (the old one may still show Home for a moment).
 	await ctx.cdp.eval(MARK_DOCUMENT);
 	await ctx.cdp.eval(`(async () => {
 		localStorage.clear();
 		for (const d of (await indexedDB.databases?.()) || []) indexedDB.deleteDatabase(d.name);
-		localStorage.setItem('qinqin.token', ${jsLiteral(await appSessionToken(ctx.HOST, user.username, user.password))});
+		localStorage.setItem('qinqin.token', ${jsLiteral(token)});
 		location.assign('/');
 	})()`);
-	wroteLocalStorage(ctx);
+	wroteLocalStorage(ctx, token);
 	await waitFor(
 		'Home after the switch',
 		async () =>

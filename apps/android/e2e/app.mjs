@@ -13,8 +13,12 @@ import {
 	baseline,
 	phases,
 	rideOutPhases,
+	LOCAL_STORAGE_DIR,
 	sleep,
+	commitNeedle,
+	commitProbe,
 	commitWindowLeft,
+	committed,
 	steady,
 	waitFor
 } from './waits.mjs';
@@ -138,16 +142,50 @@ export async function resendWindow(cdp) {
 	await waitFor('an empty outbox', async () => (await outboxCount(cdp)) <= 0, { timeout: 30_000, interval: 500 });
 }
 
-/** Call right after the driver wrote localStorage in the page (a token, a workspace): see waits.mjs commitWindowLeft. */
-export function wroteLocalStorage(ctx) {
-	ctx.localStorageWrittenAt = Date.now();
+/**
+ * wroteLocalStorage: call right after the driver wrote localStorage in the page. `value` is what was written when the
+ * disk probe can find it (a token: waits.mjs commitNeedle); without one the commit window is waited out instead.
+ */
+export function wroteLocalStorage(ctx, value) {
+	// A write without a needle keeps the needle of an earlier one: the token may not be on disk yet either.
+	ctx.localStorageWrite = { at: Date.now(), needle: commitNeedle(value) ?? ctx.localStorageWrite?.needle ?? null };
 }
 
-/** Before a planned force-stop: the rest of the commit window of the last localStorage write, if any is left. */
+/**
+ * storageCommitted: before a planned force-stop, waits until the last localStorage write of the driver is on disk
+ * (waits.mjs STORAGE_COMMIT_MS says why). A write whose value the probe cannot find, or a probe that finds nothing in
+ * two minutes (the file layout of another WebView), falls back to the window and is recorded under
+ * numbers.localStorageCommit, so a cold start never fails here.
+ */
 export async function storageCommitted(ctx) {
-	const left = commitWindowLeft(ctx.localStorageWrittenAt, Date.now());
+	const w = ctx.localStorageWrite;
+	if (!w) return null;
+	ctx.localStorageWrite = null;
+	const started = Date.now();
+	if (w.needle) {
+		try {
+			await waitFor(
+				'the localStorage write on disk',
+				() => committed(adb(['shell', commitProbe(PKG, w.needle)], { soft: true })),
+				{
+					timeout: 120_000,
+					interval: 1_000
+				}
+			);
+			(ctx.num.localStorageCommit ||= []).push({
+				onDisk: true,
+				waitedMs: Date.now() - started,
+				sinceWriteMs: Date.now() - w.at
+			});
+		} catch (err) {
+			const dir = adb(['shell', `run-as ${PKG} ls -la '${LOCAL_STORAGE_DIR}'`], { soft: true });
+			(ctx.num.localStorageCommit ||= []).push({ onDisk: false, error: err.message, dir: dir.slice(0, 2000) });
+		}
+	}
+	// A later write without a needle, or a probe that found nothing: the rest of that write's window.
+	const left = commitWindowLeft(w.at, Date.now());
 	if (left > 0) await sleep(left); // commit window: Chromium gives the page no signal when it has written to disk
-	return left;
+	return { waitedMs: Date.now() - started };
 }
 
 /** Relaunches the app (cold) and returns { cdp, totalTimeMs, renderMs }: renderMs = until the server's page has text. */

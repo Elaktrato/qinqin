@@ -1,9 +1,13 @@
 // The driver's waits (#594): conditions with deadlines instead of fixed pauses.
 import { describe, expect, it } from 'vitest';
 import {
+	LOCAL_STORAGE_DIR,
 	STORAGE_COMMIT_MS,
 	baseline,
+	commitNeedle,
+	commitProbe,
 	commitWindowLeft,
+	committed,
 	ended,
 	gone,
 	parsePidof,
@@ -207,5 +211,22 @@ describe('commitWindowLeft', () => {
 
 	it('outlasts Chromium’s 5 s localStorage commit delay', () => {
 		expect(STORAGE_COMMIT_MS).toBeGreaterThan(5_000);
+	});
+});
+
+describe('the localStorage commit probe', () => {
+	it('looks for the tail of a token, and for nothing a shell or Latin-1 storage would change', () => {
+		expect(commitNeedle('abcdefghijklmnopqrstuvwxyz0123456789')).toBe('mnopqrstuvwxyz0123456789');
+		expect(commitNeedle('short')).toBeNull();
+		expect(commitNeedle("abcdefghijklmnop'; rm -rf /")).toBeNull();
+		expect(commitNeedle('abcdefghijklmnopé')).toBeNull();
+		expect(commitNeedle(undefined)).toBeNull();
+	});
+
+	it('runs grep as the app over its LevelDB, and counts only a named file as a commit', () => {
+		expect(commitProbe('a.b', 'tok')).toBe(`run-as a.b grep -rlF tok '${LOCAL_STORAGE_DIR}'`);
+		expect(committed(`${LOCAL_STORAGE_DIR}/000003.log`)).toBe(true);
+		expect(committed('')).toBe(false);
+		expect(committed('ERROR: run-as: package not debuggable')).toBe(false);
 	});
 });
