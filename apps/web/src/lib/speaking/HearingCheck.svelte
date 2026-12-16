@@ -40,6 +40,8 @@
 	}: Props = $props();
 
 	const uid = $props.id();
+	// Only Chinese and Japanese are compared by sound; elsewhere "compared as written" would point at nothing missing.
+	const soundsCompared = $derived(/^(zh|ja)\b/i.test(language));
 	let caps = $state<HearingCapabilities | null>(null);
 	let answer = $state.raw<HearingAnswer | null>(null);
 	let checking = $state(false);
@@ -235,7 +237,7 @@
 			{/each}
 			<p class="note" data-testid="speak-hearing-caveat">
 				{t('study.speaking.hearing.caveat', { provider: answer.providerName, model: answer.model })}
-				{#if !answer.byReading && answer.understood !== 'all' && answer.understood !== 'nothing_heard'}
+				{#if soundsCompared && !answer.byReading && answer.understood !== 'all' && answer.understood !== 'nothing_heard'}
 					{' '}{t('study.speaking.hearing.asWritten')}
 				{/if}
 			</p>

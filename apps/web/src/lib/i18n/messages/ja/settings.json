@@ -779,7 +779,7 @@
 	"settings.speaking.mic.prompt": "初めて録音するときに確認されます",
 	"settings.speaking.mic.unsupported": "このブラウザでは使えません",
 	"settings.speaking.microphone": "マイク",
-	"settings.speaking.onDevice": "録音は端末の外に送信されません",
+	"settings.speaking.onDevice": "録音は、伝わるか確かめるとき以外は端末の外に送信されません",
 	"settings.speaking.strict.easy": "甘め",
 	"settings.speaking.strict.label": "指摘の厳しさ",
 	"settings.speaking.strict.normal": "標準",

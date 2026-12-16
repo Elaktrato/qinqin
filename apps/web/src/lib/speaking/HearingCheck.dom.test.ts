@@ -39,12 +39,13 @@ interface Over {
 	capabilities?: () => Promise<HearingCapabilities>;
 	check?: ReturnType<typeof vi.fn>;
 	disabled?: boolean;
+	language?: string;
 }
 
 function props(over: Over, check: ReturnType<typeof vi.fn>, theTake = take) {
 	return {
 		workspaceId: 7,
-		language: 'zh',
+		language: over.language ?? 'zh',
 		take: theTake,
 		target: { text: '是', reading: 'shì' },
 		disabled: over.disabled ?? false,
@@ -100,6 +101,20 @@ describe('HearingCheck', () => {
 		expect((await screen.findByTestId('speak-hearing-issues')).textContent).toContain(
 			'Tone 3 instead of the neutral tone.'
 		);
+	});
+
+	it('says a comparison was as written only where sounds can be compared', async () => {
+		const written: HearingAnswer = { ...answer, understood: 'partly', byReading: false };
+		for (const [language, shown] of [
+			['zh-TW', true],
+			['en', false]
+		] as const) {
+			const check = setup({ language, check: vi.fn(async () => written) });
+			await fireEvent.click(await screen.findByRole('button', { name: 'Check if it was understood' }));
+			const caveat = (await screen.findByTestId('speak-hearing-caveat')).textContent ?? '';
+			expect(caveat.includes('Compared as written')).toBe(shown);
+			check.view.unmount();
+		}
 	});
 
 	it('points to the administrator when the person may not add a key', async () => {

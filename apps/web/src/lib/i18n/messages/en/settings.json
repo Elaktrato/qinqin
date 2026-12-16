@@ -779,7 +779,7 @@
 	"settings.speaking.mic.prompt": "Asked the first time you record",
 	"settings.speaking.mic.unsupported": "Not available in this browser",
 	"settings.speaking.microphone": "Microphone",
-	"settings.speaking.onDevice": "Recordings stay on this device",
+	"settings.speaking.onDevice": "Recordings stay on this device unless you check whether one was understood",
 	"settings.speaking.strict.easy": "Easy",
 	"settings.speaking.strict.label": "How strict",
 	"settings.speaking.strict.normal": "Normal",

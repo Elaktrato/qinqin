@@ -779,7 +779,7 @@
 	"settings.speaking.mic.prompt": "Wird bei der ersten Aufnahme abgefragt",
 	"settings.speaking.mic.unsupported": "In diesem Browser nicht verfügbar",
 	"settings.speaking.microphone": "Mikrofon",
-	"settings.speaking.onDevice": "Aufnahmen bleiben auf diesem Gerät",
+	"settings.speaking.onDevice": "Aufnahmen bleiben auf diesem Gerät, außer du prüfst, ob eine verstanden wird",
 	"settings.speaking.strict.easy": "Locker",
 	"settings.speaking.strict.label": "Wie streng",
 	"settings.speaking.strict.normal": "Normal",
