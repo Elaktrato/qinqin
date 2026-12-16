@@ -50,6 +50,7 @@ function isKept(v: unknown): v is KeptPackage {
 	);
 }
 
+/** The installed packages in Cache Storage, one checked zip per package (#274). */
 export class PackageStore {
 	readonly #caches: PackageCaches;
 	readonly #origin: string;

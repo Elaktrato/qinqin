@@ -70,6 +70,7 @@ type Error struct {
 	Err error
 }
 
+// Error names the refusal code, and the cause when there is one.
 func (e *Error) Error() string {
 	if e.Err != nil {
 		return fmt.Sprintf("upload refused: %s: %v", e.Code, e.Err)
@@ -77,6 +78,7 @@ func (e *Error) Error() string {
 	return "upload refused: " + e.Code
 }
 
+// Unwrap returns the cause, if any.
 func (e *Error) Unwrap() error { return e.Err }
 
 // ErrClientGone reports a client that closed the request mid-upload.

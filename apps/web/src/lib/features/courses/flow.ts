@@ -105,6 +105,7 @@ export function shortGloss(senses: readonly { gloss: string }[]): string | null 
 	return first === '' ? null : first;
 }
 
+/** The unit with the id and its section; null when the course has none. */
 export function findUnit(course: Course, id: string): { unit: CourseUnit; section: Course['sections'][number] } | null {
 	for (const section of course.sections)
 		for (const unit of section.units) if (unit.id === id) return { unit, section };

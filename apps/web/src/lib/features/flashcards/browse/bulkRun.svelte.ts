@@ -34,6 +34,7 @@ export interface BulkRunDeps {
 	onDeleted(ids: ReadonlySet<string>): void;
 }
 
+/** Runs the card browser's bulk changes one at a time with progress, and keeps the undo for a while (#305). */
 export class BulkRun {
 	busy = $state(false);
 	progress = $state<{ done: number; total: number } | null>(null);

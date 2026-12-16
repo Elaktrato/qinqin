@@ -22,6 +22,8 @@ type Measure struct {
 // Kind is how a rule scores its events.
 type Kind string
 
+// A count rule scores each event, a distinct rule each distinct value per
+// day, a measure rule a payload amount in seconds (see Rule.Kind).
 const (
 	KindCount    Kind = "count"
 	KindDistinct Kind = "distinct"

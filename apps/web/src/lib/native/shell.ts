@@ -69,5 +69,7 @@ export interface AppPlugin {
 	exitApp(): Promise<void>;
 }
 
+/** The shell's own plugin; null in a browser. */
 export const shellPlugin = (): ShellPlugin | null => plugin<ShellPlugin>('QinqinShell');
+/** Capacitor's App plugin; null in a browser. */
 export const appPlugin = (): AppPlugin | null => plugin<AppPlugin>('App');

@@ -152,6 +152,9 @@ func CannedText(system, user string) string {
 	return `{"text":"fake transcription","unreadable":false}`
 }
 
+// ServeHTTP records the request and answers like an OpenAI-compatible API:
+// GET /models and POST /chat/completions, with canned failures for a "bad"
+// key and the [[fake:...]] markers.
 func (f *OpenAI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	raw, _ := io.ReadAll(io.LimitReader(r.Body, 16<<20))
 	rec := f.record(r, raw)

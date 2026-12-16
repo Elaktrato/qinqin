@@ -58,6 +58,10 @@ function labelOfBrowser(): string {
 	return label.slice(0, 80);
 }
 
+/**
+ * What web push depends on in this browser: the Android shell, a secure context, worker and push support, iOS,
+ * installed or not.
+ */
 export function browserPushEnv(): PushEnv {
 	const nav = typeof navigator === 'undefined' ? null : navigator;
 	const ua = nav?.userAgent ?? '';

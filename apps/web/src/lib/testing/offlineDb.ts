@@ -15,6 +15,7 @@ export interface FixtureDictionary {
 	userId?: number | null;
 }
 
+/** The device database record of a fixture dictionary, active at revision 1. */
 export function dictionaryRecord(d: FixtureDictionary): DictionaryRecord {
 	const scope = d.scope ?? 'server';
 	return {

@@ -20,6 +20,7 @@ export function sourceTabHref(id: string): string {
 /** The video page (#470): a new video with its subtitles; with an id, the video text to watch again. */
 export const VIDEO_HREF = '/reader/video';
 
+/** The URL of a video in the reader. */
 export function videoHref(id: number): string {
 	return `${VIDEO_HREF}/${id}`;
 }
@@ -29,6 +30,7 @@ export function videoLineHref(id: number, chapter: number, paragraph: number): s
 	return `${videoHref(id)}?at=${chapter}:${paragraph}`;
 }
 
+/** The URL of a book's chapter in the reader (chapter 0 by default). */
 export function bookHref(id: number, chapter = 0): string {
 	return `${LIBRARY_HREF}/book/${id}/${chapter}`;
 }

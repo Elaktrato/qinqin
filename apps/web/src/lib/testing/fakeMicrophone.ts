@@ -5,6 +5,9 @@ import type { Microphone, MicrophoneProblem, MicrophoneState, Take } from '#lib/
 
 export type FakeTake = { samples: Float32Array; sampleRate: number } | { problem: MicrophoneProblem };
 
+/**
+ * A microphone test double that plays a prepared take (or stands for a problem) through the real interface's states.
+ */
 export function fakeMicrophone(take: FakeTake, onState?: (s: MicrophoneState) => void): Microphone {
 	let state: MicrophoneState = { kind: 'idle' };
 	const set = (s: MicrophoneState) => {

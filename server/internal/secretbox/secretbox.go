@@ -20,6 +20,7 @@ import (
 // SecretState tells whether QINQIN_SECRET is usable.
 type SecretState string
 
+// QINQIN_SECRET is usable, unset, or set but not 32 bytes of base64.
 const (
 	SecretOK      SecretState = "ok"
 	SecretMissing SecretState = "missing"

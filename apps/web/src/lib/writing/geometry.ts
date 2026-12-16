@@ -1,15 +1,18 @@
 import type { Pt } from './strokes';
 
+/** The distance between two points. */
 export function dist(a: Pt, b: Pt): number {
 	return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
+/** The length of a polyline. */
 export function pathLength(points: readonly Pt[]): number {
 	let sum = 0;
 	for (let i = 1; i < points.length; i++) sum += dist(points[i - 1], points[i]);
 	return sum;
 }
 
+/** `n` points evenly spaced along a polyline. */
 export function resample(points: readonly Pt[], n: number): Pt[] {
 	if (points.length === 0 || n <= 0) return [];
 	const total = pathLength(points);
@@ -36,6 +39,7 @@ export function resample(points: readonly Pt[], n: number): Pt[] {
 	return out;
 }
 
+/** The mean of the points; the origin for none. */
 export function centroid(points: readonly Pt[]): Pt {
 	if (points.length === 0) return { x: 0, y: 0 };
 	let x = 0;
@@ -47,6 +51,7 @@ export function centroid(points: readonly Pt[]): Pt {
 	return { x: x / points.length, y: y / points.length };
 }
 
+/** The root-mean-square distance of the points from a centre (their centroid by default). */
 export function rmsRadius(points: readonly Pt[], c: Pt = centroid(points)): number {
 	if (points.length === 0) return 0;
 	let s = 0;

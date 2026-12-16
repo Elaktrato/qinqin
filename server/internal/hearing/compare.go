@@ -52,6 +52,7 @@ type Unit struct {
 // same_sound), some of them, none, or nothing heard at all.
 type Understood string
 
+// The summaries; see Understood.
 const (
 	UnderstoodAll     Understood = "all"
 	UnderstoodPartly  Understood = "partly"

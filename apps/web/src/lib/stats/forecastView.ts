@@ -28,6 +28,10 @@ export interface ForecastNumbers {
 	busiest: { count: number; day: string } | null;
 }
 
+/**
+ * The numbers over the forecast bars: today's count, the daily average and the busiest day, leaving out vacation
+ * days.
+ */
 export function forecastNumbers(days: readonly ForecastDay[]): ForecastNumbers {
 	const today = days.find((d) => d.today);
 	const open = days.filter((d) => !d.vacation);

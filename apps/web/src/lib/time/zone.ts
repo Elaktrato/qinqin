@@ -48,6 +48,7 @@ export function readZoneCache(storage: Storage | null, id: number): ZoneChange[]
 	}
 }
 
+/** Keeps the user's zone history on the device for offline starts; a storage failure is ignored. */
 export function writeZoneCache(storage: Storage | null, id: number, value: ZoneChange[]): void {
 	try {
 		storage?.setItem(CACHE_PREFIX + id, JSON.stringify(value));
@@ -56,6 +57,7 @@ export function writeZoneCache(storage: Storage | null, id: number, value: ZoneC
 	}
 }
 
+/** Removes the user's kept zone history. */
 export function forgetZoneCache(storage: Storage | null, id: number): void {
 	try {
 		storage?.removeItem(CACHE_PREFIX + id);

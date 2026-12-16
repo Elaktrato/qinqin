@@ -36,6 +36,10 @@ function sameSpot(a: ScanRequest, b: ScanRequest): boolean {
 	return a.parentId === b.parentId && a.text === b.text && a.offset === b.offset;
 }
 
+/**
+ * The DOM-free popup-on-a-popup lookup while Shift is held: debounces, looks up, and opens the result as a child
+ * popup.
+ */
 export class NestedScan {
 	#deps: NestedScanDeps;
 	#timer: ReturnType<typeof setTimeout> | undefined;

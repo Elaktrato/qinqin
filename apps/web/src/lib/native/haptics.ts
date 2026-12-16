@@ -5,6 +5,7 @@ import { shellPlugin } from './shell';
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). On unless stored as false. */
 export const GRADE_HAPTICS_KEY = 'gradeHaptics';
 
+/** Whether grading buzzes, from the workspace settings (on unless switched off). */
 export function readGradeHaptics(settings: Record<string, unknown> | null | undefined): boolean {
 	const v = settings?.[GRADE_HAPTICS_KEY];
 	return typeof v === 'boolean' ? v : true;

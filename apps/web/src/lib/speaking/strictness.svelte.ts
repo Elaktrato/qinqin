@@ -9,6 +9,7 @@ export interface SpeakingStrictnessDeps {
 	user: () => number | null;
 }
 
+/** The person's speaking strictness on this device, shared by every recorder on the page (#136). */
 export class SpeakingStrictness {
 	#deps: SpeakingStrictnessDeps;
 	/** Bumped on every change, so readers of `level` follow a change made elsewhere in the page. */

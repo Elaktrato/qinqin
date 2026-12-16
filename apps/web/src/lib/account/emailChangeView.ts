@@ -11,6 +11,7 @@ export interface EmailChangeSteps {
 	needsCode: boolean;
 }
 
+/** What the account screen says while an address change waits: its title and the steps done. */
 export function emailChangeSteps(change: EmailChange, current: string): EmailChangeSteps {
 	return {
 		title:
@@ -27,6 +28,7 @@ export function emailChangeSteps(change: EmailChange, current: string): EmailCha
 	};
 }
 
+/** What the old address's link page says after the link was used. */
 export function linkOutcomeText(status: EmailChangeLinkResult['status']): string {
 	switch (status) {
 		case 'confirmed':

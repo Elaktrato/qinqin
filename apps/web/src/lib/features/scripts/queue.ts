@@ -138,6 +138,7 @@ export function itemQuestion(system: ScriptSystem, mode: Exclude<Mode, 'read'>, 
 	};
 }
 
+/** The progress id of a practice word: `<system>:word:<text>`. */
 export function wordId(system: ScriptSystem, word: ScriptWord): string {
 	return `${system.id}:word:${word.text}`;
 }

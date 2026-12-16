@@ -113,11 +113,13 @@ function lastRequest(v: unknown): LastRequest | null {
 	return { requestId: str(v.requestId), dropped: count(v.dropped), provider: str(v.provider), model: str(v.model) };
 }
 
+/** Reads the example-sentence view from an answer; missing or malformed fields read as empty. */
 export function parseExamples(v: unknown): ExamplesView {
 	const r = isRecord(v) ? v : {};
 	return { drafts: drafts(r.drafts), defaultLevel: level(r.defaultLevel), lastRequest: lastRequest(r.lastRequest) };
 }
 
+/** Reads a generation answer (drafts, dropped count, provider and model); missing fields read as empty. */
 export function parseGenerated(v: unknown): Generated {
 	const r = isRecord(v) ? v : {};
 	return {

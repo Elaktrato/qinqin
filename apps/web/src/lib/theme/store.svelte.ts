@@ -103,6 +103,10 @@ const COMPILED_IN: ListedTheme[] = FALLBACK_THEMES.map((t) => ({
 	builtin: true
 }));
 
+/**
+ * The theme store: installed themes, the appearance row, the device's light or dark preference and a live preview;
+ * paints once themes and row are both known.
+ */
 export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 	const deps: ThemeStoreDeps = { ...defaultDeps, ...overrides };
 

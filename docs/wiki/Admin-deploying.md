@@ -34,7 +34,7 @@ While the instance has no users, each start creates an administrator before it o
 
 ### The auto-seed on the first start
 
-The first start of a fresh instance installs the bundled packs by itself before the server listens: the upstream dictionaries, the Jiten frequency list, the HSK 3.0 character, HSK 3.0 word and JLPT kanji level lists, the stroke data and the Kanji alive audio when present. It takes about 2.5 minutes (152 s measured on a busy machine with the v0.8.0 packs; the first start only), and the compose health check allows 600 s.
+The first start of a fresh instance installs the bundled packs by itself before the server listens: every pack under the image's pack roots (the dictionaries, the frequency list, the level lists, the sentences, the grammar lessons and courses, the pitch accents, the historical character forms, the reading fonts, the pictures, the stroke data and the Kanji alive audio when present; [Data packs on the server](Admin-data-packs#bundled-built-into-the-image-and-local-only)) except the demo. It takes about 2.5 minutes (152 s measured on a busy machine with the v0.8.0 packs; the first start only), and the compose health check allows 600 s.
 
 - It runs once per database and only on a fresh instance, that is while no pack of any type is installed. An upgraded or curated instance is never touched, and packs an administrator uninstalled stay uninstalled (a marker in the database records that it ran).
 - It leaves out the demo pack `es-demo`.
@@ -45,15 +45,17 @@ The first start of a fresh instance installs the bundled packs by itself before 
 
 ### What `qinqin seed` does
 
-It installs the bundled packs from the image (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten frequency list, the HSK 3.0 character and word lists, the jōyō grades, the 通用规范汉字表, the approximate JLPT kanji levels, the KanjiVG components, a small Spanish demo dictionary and a Chinese grammar demo, the Kanji alive audio when the image has it, and the stroke-order data), then builds their data packages before it returns. The whole bundle takes under a minute (about 45 s measured). It is idempotent: running it again replaces each pack's own rows and touches nothing else (an unchanged dictionary writes no rows; frequency rows are replaced).
+It installs every pack under the pack roots (by default the image's: the bundled packs listed in [Data packs on the server](Admin-data-packs#bundled-built-into-the-image-and-local-only), the small Spanish demo dictionary `es-demo` included, the Kanji alive audio when the image has it, the pictures and the stroke-order data), then builds their data packages before it returns. The whole bundle takes under a minute (about 45 s measured). It is idempotent: running it again replaces each pack's own rows and touches nothing else (an unchanged dictionary writes no rows; frequency rows are replaced).
 
 Run it while the server is idle: each pack is one write transaction, JMdict holds the database write lock for about 20 s, and the server waits at most 5 s (`busy_timeout`) before a write, or any transaction not begun read-only, fails. Packages it builds and those the running server builds take turns through a lock file, so a seed next to a running server is safe; the second one waits.
 
-Options: `--data <dir>` (default `$QINQIN_DATA`, else `./data`) and `--packs <dir>[,<dir>...]` (pack roots, comma-separated or repeated; default `$QINQIN_PACKS`, which the image sets to its own packs). Under Docker the command sees only the image's packs, not a host folder such as `plugins/data-local`: mount it (for example `./plugins/data-local:/opt/qinqin/local:ro`) and run `qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/local`. More on packs: [Data packs on the server](Admin-data-packs).
+Options: `--data <dir>` (default `$QINQIN_DATA`, else `./data`) and `--packs <dir>[,<dir>...]` (pack roots, comma-separated or repeated; default `$QINQIN_PACKS`, which the image sets to its own packs). Under Docker the command sees only the image's packs, not a host folder such as `plugins/data-local`: mount it (for example `./plugins/data-local:/opt/qinqin/local:ro`) and run `qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/images,/opt/qinqin/kanjivg,/opt/qinqin/local`. More on packs: [Data packs on the server](Admin-data-packs).
 
 ### Stopping and restarting
 
 `docker stop` (and `docker compose down`, a Portainer stop or redeploy) sends `SIGTERM`, and the server shuts down in order: it stops accepting connections, gives requests in flight 10 s to finish (a longer download is cut; the app resumes it), then stops the mail queue, any package build and other background jobs (up to 10 s more), closes the database and logs `shutdown complete`. The compose file allows 30 s (`stop_grace_period`) before Docker kills the container; keep at least that if you write your own. A second signal (Ctrl-C twice when running the binary by hand) exits at once.
+
+The background jobs that repeat on a timer (the session, photo and upload janitors, reminders and held pushes, announcement mails, the inactive account policy, the off-site backup schedule, the rule-table watch) share one loop (#596). If one pass of a job crashes, the log names the job with the details and it runs again at its next interval; the server keeps running.
 
 What is cut short is safe: a package build in progress is started again on the next start, a pack upload still being imported, or a personal-backup restore still running, is cancelled and rolled back (one transaction; nothing of the pack is installed, so upload it again), and mails still queued are not sent (the log says how many; a reset or verification mail can be requested again). An AI review running after its browser left is lost and can be repeated.
 
@@ -111,7 +113,7 @@ Portainer needs no special file: `docker-compose.yml` is plain compose. It uses 
 1. **Generate the secret** (optional; without it AI, authenticator apps and a stored mail password are unavailable) and keep it in a password manager: `head -c 32 /dev/urandom | base64`. Back it up **separately** from the data volume; it is never written to `/data`.
 2. **Add the stack.** Portainer: Stacks, Add stack. Either *Web editor* and paste `docker-compose.yml`, or *Repository* with the URL `https://github.com/Elaktrato/qinqin`, reference `refs/heads/main` (or a tag) and compose path `docker-compose.yml`.
 3. **Environment variables** (stack form): `QINQIN_SECRET`, `QINQIN_IMAGE` (for example `ghcr.io/elaktrato/qinqin:v0.6.0`), `QINQIN_PORT` (host port, default 8080). Optional: `QINQIN_DATA_VOLUME` as an absolute host path such as `/srv/qinqin/data` (the directory must exist; the container gives it to its user, uid 10001, at the first start), `QINQIN_TRUSTED_PROXIES` (**`private` or the proxy's address behind a reverse proxy**; the compose default is `none`), `QINQIN_AI_PROVIDERS`, `QINQIN_AI_ALLOW_PRIVATE`, `QINQIN_SMTP_ALLOW_PRIVATE`, `QINQIN_BOOTSTRAP_ADMIN` and `QINQIN_BOOTSTRAP_PASSWORD` ([the bootstrap administrator](#the-bootstrap-administrator)), and `QINQIN_SECRET_PREVIOUS` only while rotating the secret. The full list: [Environment variables](Admin-environment-variables). Deploy the stack.
-4. **First sign-in.** Containers, `qinqin`, Logs: the line `bootstrap: initial password (shown once, never again): ...` holds the password of the administrator `admin` (or of `QINQIN_BOOTSTRAP_ADMIN`; with `QINQIN_BOOTSTRAP_PASSWORD` set, that password, which is not logged). Sign in and choose a new password. The first start has already installed the bundled packs before it opened the port ([the auto-seed](#the-auto-seed-on-the-first-start)); the demo packs are not installed, `qinqin seed` adds them and local packs.
+4. **First sign-in.** Containers, `qinqin`, Logs: the line `bootstrap: initial password (shown once, never again): ...` holds the password of the administrator `admin` (or of `QINQIN_BOOTSTRAP_ADMIN`; with `QINQIN_BOOTSTRAP_PASSWORD` set, that password, which is not logged). Sign in and choose a new password. The first start has already installed the bundled packs before it opened the port ([the auto-seed](#the-auto-seed-on-the-first-start)); the demo pack `es-demo` is not installed, `qinqin seed` adds it and local packs.
 
    **Or create the admin yourself.** Set `QINQIN_BOOTSTRAP_ADMIN=off` before the first start, then Containers, `qinqin`, Console, command `/bin/sh`, Connect, and run `qinqin adduser --username <name> --admin` (with `--admin`, or the account is an ordinary user). `adduser` asks for the password and needs a terminal; Portainer's console provides one (the typed password is echoed). Until then registration stays closed.
 5. Put a reverse proxy with HTTPS in front ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)), then run the checklist below. Before opening the server to the internet, go through [Hardening a server](Admin-hardening).
@@ -124,16 +126,20 @@ Everything lives in `/data` (the volume):
 |---|---|
 | `qinqin.db` (with `-wal` and `-shm`) | The SQLite database: users, entries, dictionaries, flashcards, journal, study events (reviews, grammar lesson runs, …), settings rows |
 | `packs/` | Packs an administrator installed through the web app (`packs/<type>/<id>/<version>/`); staged uploads wait in `packs/.stage-<token>/` |
+| `packs/speech/` | The natural voice's speech packs, fetched by the server; not backed up |
 | `audio/` | Audio clips imported by `seed` or audio packs |
 | `fonts/` | The WOFF2 slices of installed font packs |
 | `packages/` | Data packages clients download (`<id>/r<revision>.qqpkg`), built by the server; not backed up, rebuilt at start when missing |
 | `books/<user id>/` | Uploaded and imported library books |
+| `avatars/` | Profile pictures; in server backups with the database |
+| `ai-speech/`, `speech-cache/` | Clips made by an AI voice and by the natural voice; caches made again on demand, not backed up |
+| `updates/` | The host update agent's shared directory, with `QINQIN_UPDATE_PROVIDER=agent` and the default `QINQIN_UPDATE_AGENT_DIR` ([Updates](Admin-updates#the-host-agent)) |
 | `journal/<user id>/` | Photos of open journal drafts, deleted when the draft ends |
 | `backups/` | Safety exports taken before a personal restore (`backups/pre-restore/<user id>/`) and, if you choose, CLI backups |
 | `tmp/` | Staged restore uploads and database snapshots; emptied at start |
 | `cache/sources/` | Cache of the Aozora Bunko and Gutenberg imports; safe to delete |
 
-The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqin/audio`, `/opt/qinqin/strokes`, `/opt/qinqin/kanjivg`). At start the server also removes the book and photo folders of users that no longer exist.
+The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqin/audio`, `/opt/qinqin/strokes`, `/opt/qinqin/images`, `/opt/qinqin/kanjivg`). At start the server also removes the book and photo folders of users that no longer exist.
 
 `packages/` grows with the installed packs: one file per package, roughly the size of the pack's data compressed (CC-CEDICT's `lexicon.zh` is about 15 MB, the stroke data about 13 MB, an audio pack its clips), and a replaced revision is kept 7 days so clients can finish a download. See [Data packs on the server](Admin-data-packs).
 

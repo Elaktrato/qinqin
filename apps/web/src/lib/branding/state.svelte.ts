@@ -10,6 +10,7 @@ export interface BrandingDeps {
 	api: Api;
 }
 
+/** The server's branding as the tab knows it (#339); a failed read keeps qinqin's own look. */
 export class BrandingState implements Branding {
 	readonly #deps: BrandingDeps;
 	name = $state('');

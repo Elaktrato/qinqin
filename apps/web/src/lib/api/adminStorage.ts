@@ -101,16 +101,19 @@ export interface StorageUsersPage {
 	users: StorageUser[];
 }
 
+/** GET /api/admin/storage: the last storage scan and disk figures. */
 export function getStorage(): Promise<StorageAnswer> {
 	return api<StorageAnswer, 'GET /api/admin/storage'>('/api/admin/storage');
 }
 
+/** POST /api/admin/storage/refresh: starts a new storage scan. */
 export function refreshStorage(): Promise<{ scan: StorageScan }> {
 	return api<{ scan: StorageScan }, 'POST /api/admin/storage/refresh'>('/api/admin/storage/refresh', {
 		method: 'POST'
 	});
 }
 
+/** GET /api/admin/storage/users: a page of per-account storage use. */
 export function getStorageUsers(offset: number, limit: number): Promise<StorageUsersPage> {
 	return api<StorageUsersPage, 'GET /api/admin/storage/users'>(
 		`/api/admin/storage/users?offset=${offset}&limit=${limit}`
@@ -197,6 +200,7 @@ export interface OrphansAnswer {
 	bytes: number;
 }
 
+/** GET /api/admin/storage/quotas: the storage quotas. */
 export function getQuotas(): Promise<QuotasAnswer> {
 	return api<QuotasAnswer, 'GET /api/admin/storage/quotas'>('/api/admin/storage/quotas');
 }
@@ -223,6 +227,7 @@ export function putQuota(scope: QuotaScope, id: number, limits: QuotaLimits): Pr
 	}
 }
 
+/** GET /api/admin/storage/files: a page of stored files, filtered by category and account. */
 export function getStorageFiles(q: StorageFilesQuery): Promise<StorageFilesPage> {
 	const p = new URLSearchParams({ offset: String(q.offset), limit: String(q.limit) });
 	if (q.category) p.set('category', q.category);
@@ -231,6 +236,7 @@ export function getStorageFiles(q: StorageFilesQuery): Promise<StorageFilesPage>
 	return api<StorageFilesPage, 'GET /api/admin/storage/files'>(`/api/admin/storage/files?${p}`);
 }
 
+/** GET /api/admin/storage/orphans: stored files no row refers to any more. */
 export function getOrphans(): Promise<OrphansAnswer> {
 	return api<OrphansAnswer, 'GET /api/admin/storage/orphans'>('/api/admin/storage/orphans');
 }
@@ -259,6 +265,7 @@ export interface MyStorage {
 	full: { key: QuotaKey; usedBytes: number; limitBytes: number }[];
 }
 
+/** GET /api/account/storage: the signed-in person's own storage use. */
 export function getMyStorage(): Promise<MyStorage> {
 	return api<MyStorage, 'GET /api/account/storage'>('/api/account/storage');
 }

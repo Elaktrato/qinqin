@@ -102,6 +102,7 @@ export function parseNoteCfg(data: unknown): NoteCfg {
 	return { onAnswer: obj.onAnswer !== false, extra: extraOf(obj, OWN_CFG) };
 }
 
+/** The `notecfg` row to write, keeping the members this version does not know. */
 export function serializeNoteCfg(
 	onAnswer: boolean,
 	previous?: { extra: Record<string, unknown> }

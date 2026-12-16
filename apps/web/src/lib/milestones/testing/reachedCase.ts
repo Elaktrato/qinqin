@@ -45,6 +45,7 @@ export interface DecodedCase {
 	levels: LevelInput[];
 }
 
+/** Decodes a reached.json case into the inputs of reachedFromLog and reachedFromReplay (tests only). */
 export function decodeCase(c: ReachedCase): DecodedCase {
 	const families = enabledFamilies({ ...c.enabled, han: usesHan(c.language) });
 	return {

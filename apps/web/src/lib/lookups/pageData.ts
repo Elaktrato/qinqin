@@ -39,6 +39,7 @@ async function loadStates(session: Session, ws: number): Promise<{ decks: Deck[]
 	return { decks: data.decks, index: knownIndex(data.cards, (id) => schedules.get(id) ?? null, data.known) };
 }
 
+/** Loads everything the lookup history page shows; a failed book list reads as none. */
 export async function loadPage(session: Session, ws: number): Promise<PageData> {
 	const [history, cfg, books, states] = await Promise.all([
 		loadHistory(ws),

@@ -48,6 +48,7 @@ const (
 // Format is what the input was read as.
 type Format string
 
+// The formats, by the reader that took the input.
 const (
 	FormatText Format = "text"
 	FormatEpub Format = "epub"

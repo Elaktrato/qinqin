@@ -27,6 +27,7 @@ export function parseScriptsRoute(rest: string, available: readonly string[]): S
 	return { view: 'overview', system };
 }
 
+/** The URL of a scripts trainer view. */
 export function scriptsHref(route: ScriptsRoute | { view: 'home' }): string {
 	if (route.view === 'home') return '/scripts';
 	if (route.view === 'practice') return `/scripts/${route.system}/practice/${route.mode}`;

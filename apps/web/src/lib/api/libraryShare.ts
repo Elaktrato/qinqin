@@ -73,6 +73,7 @@ export function isLinkedCopy(book: Pick<Book, 'source'>): boolean {
 	return book.source === LINKED_SOURCE;
 }
 
+/** GET /api/library/books/{id}/share: who a book is shared with; null when it is not shared. */
 export async function getBookShare(bookId: number): Promise<BookShare | null> {
 	return (
 		await api<{ share: BookShare | null }, 'GET /api/library/books/{id}/share'>(
@@ -92,12 +93,14 @@ export async function putBookShare(bookId: number, groups: ShareChoice[]): Promi
 	).share;
 }
 
+/** DELETE /api/library/books/{id}/share: stops sharing a book. */
 export function stopSharingBook(bookId: number): Promise<void> {
 	return api<void, 'DELETE /api/library/books/{id}/share'>(`/api/library/books/${bookId}/share`, {
 		method: 'DELETE'
 	});
 }
 
+/** GET /api/library/shared: the books shared with the person and the ones they share. */
 export async function loadSharedBooks(): Promise<SharedBooks> {
 	const out = await api<Partial<SharedBooks>, 'GET /api/library/shared'>('/api/library/shared');
 	return { withMe: out.withMe ?? [], mine: out.mine ?? [] };
@@ -111,12 +114,14 @@ export function openSharedBook(bookId: number, workspace: number): Promise<Book>
 	});
 }
 
+/** GET /api/library/books/{id}/shared-highlights: the highlights others share on a book. */
 export function loadGroupHighlights(bookId: number): Promise<GroupHighlights> {
 	return api<GroupHighlights, 'GET /api/library/books/{id}/shared-highlights'>(
 		`/api/library/books/${bookId}/shared-highlights`
 	);
 }
 
+/** PUT /api/library/books/{id}/shared-highlights: shows or hides the person's own highlights to the others. */
 export function showMyHighlights(bookId: number, show: boolean): Promise<GroupHighlights> {
 	return api<GroupHighlights, 'PUT /api/library/books/{id}/shared-highlights'>(
 		`/api/library/books/${bookId}/shared-highlights`,
@@ -124,6 +129,7 @@ export function showMyHighlights(bookId: number, show: boolean): Promise<GroupHi
 	);
 }
 
+/** DELETE /api/groups/{id}/shared-books/{bookId}: a group admin removes a book shared with a group. */
 export function removeGroupBook(groupId: number, bookId: number): Promise<void> {
 	return api<void, 'DELETE /api/groups/{id}/shared-books/{bookId}'>(`/api/groups/${groupId}/shared-books/${bookId}`, {
 		method: 'DELETE'

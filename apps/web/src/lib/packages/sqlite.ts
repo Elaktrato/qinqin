@@ -4,6 +4,7 @@
 // index. UTF-8 databases only (what the server writes). Anything else it does not expect is refused with SqliteError;
 // the caller then has no offline data, never wrong data.
 
+/** A package database uses something the reader does not support, or is malformed. */
 export class SqliteError extends Error {}
 
 export type SqlValue = null | number | string | Uint8Array;
@@ -54,6 +55,7 @@ function columnsOf(sql: string): { columns: string[]; rowidColumn: number } {
 	return { columns, rowidColumn };
 }
 
+/** A read-only reader of a package's SQLite file: scans tables (no index lookups); UTF-8 databases only. */
 export class SqliteDb {
 	readonly #bytes: Uint8Array;
 	readonly #view: DataView;

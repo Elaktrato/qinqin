@@ -22,6 +22,8 @@ type OCR interface {
 	Recognize(ctx context.Context, jpeg []byte, langs string) (string, error)
 }
 
+// Offline OCR errors: no Tesseract binary, no model for the language, or
+// no free recognition slot within the wait.
 var (
 	ErrOCRUnavailable     = errors.New("journal: offline OCR is not available")
 	ErrOCRLanguageMissing = errors.New("journal: offline OCR has no model for that language")
@@ -137,8 +139,11 @@ func (t *Tesseract) Languages() []string {
 	return l
 }
 
+// Available reports whether a Tesseract binary was found; a nil t has none.
 func (t *Tesseract) Available() bool { return t != nil && t.path != "" }
 
+// HasLanguages reports whether every "+"-separated model in langs is
+// installed; false when OCR is unavailable or langs is empty.
 func (t *Tesseract) HasLanguages(langs string) bool {
 	if !t.Available() || langs == "" {
 		return false

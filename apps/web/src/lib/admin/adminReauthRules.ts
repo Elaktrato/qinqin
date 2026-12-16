@@ -14,6 +14,10 @@ export interface UserPatchChange {
 	mustChangePassword?: boolean;
 }
 
+/**
+ * Whether an account change needs the acting administrator's re-authentication (mirrors the server,
+ * admin-reauth.json).
+ */
 export function userPatchNeedsReauth(targetAdmin: boolean, self: boolean, p: UserPatchChange): boolean {
 	if (p.admin === true) return true;
 	if ('email' in p) return true;
@@ -39,6 +43,7 @@ function moved(rank: Record<string, number>, from: string, to: string | undefine
 	return rank[to] - rank[from];
 }
 
+/** Whether a sign-in settings change needs re-authentication: one that lowers a protection or signs people out. */
 export function settingsPatchNeedsReauth(
 	cur: Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin'> &
 		Partial<Pick<AuthSettings, 'passwordMinLength' | 'passwordMaxAgeDays'>>,

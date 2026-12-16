@@ -21,10 +21,14 @@ export async function downloadMyData(
 	await assign(t.url);
 }
 
+/**
+ * POST /api/account/restore: uploads a backup zip to stage a restore, reporting progress; returns the staging token.
+ */
 export function uploadRestore(file: Blob, onProgress?: (p: UploadProgress) => void): Promise<{ token: string }> {
 	return uploadWithProgress('/api/account/restore', file, { contentType: 'application/zip', onProgress });
 }
 
+/** GET /api/account/restore/{token}: what a staged restore holds and how far it got. */
 export function restoreStatus(token: string): Promise<StageView> {
 	return api<StageView, 'GET /api/account/restore/{token}'>(`/api/account/restore/${encodeURIComponent(token)}`);
 }
@@ -38,6 +42,7 @@ export interface ApplyBody {
 	unresolved?: 'drop';
 }
 
+/** POST /api/account/restore/{token}: applies a staged restore (confirmed and re-authenticated). */
 export function applyRestore(token: string, body: ApplyBody): Promise<{ status: string }> {
 	return api<{ status: string }, 'POST /api/account/restore/{token}'>(
 		`/api/account/restore/${encodeURIComponent(token)}`,
@@ -45,12 +50,14 @@ export function applyRestore(token: string, body: ApplyBody): Promise<{ status: 
 	);
 }
 
+/** DELETE /api/account/restore/{token}: throws a staged restore away. */
 export function discardRestore(token: string): Promise<void> {
 	return api<void, 'DELETE /api/account/restore/{token}'>(`/api/account/restore/${encodeURIComponent(token)}`, {
 		method: 'DELETE'
 	});
 }
 
+/** POST /api/account/restore/safety-export: a download ticket for an export of the current data before a restore. */
 export function safetyExportTicket(): Promise<TicketReply> {
 	return api<TicketReply, 'POST /api/account/restore/safety-export'>('/api/account/restore/safety-export', {
 		method: 'POST'
@@ -66,6 +73,7 @@ export interface ServerBackupBody {
 	include: string[];
 }
 
+/** POST /api/admin/backup: a download ticket for a server backup of the chosen parts; re-authenticated. */
 export function createServerBackup(body: ServerBackupBody): Promise<TicketReply & { include: string[] }> {
 	return api<TicketReply & { include: string[] }, 'POST /api/admin/backup'>('/api/admin/backup', {
 		method: 'POST',

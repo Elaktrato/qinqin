@@ -45,6 +45,7 @@ export function starterDecks(packs: readonly FrequencyPack[], language: string):
 		);
 }
 
+/** A starter deck's title with its size. */
 export function starterTitle(deck: StarterDeck): string {
 	return t('flashcards.starter.top', { size: deck.size });
 }

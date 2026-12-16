@@ -92,6 +92,7 @@ export function startFetch(id: string, license: string): Promise<FetchProgress> 
 	);
 }
 
+/** GET /api/admin/packs/available/{id}: the progress of one pack fetch. */
 export function fetchProgress(id: string, signal?: AbortSignal): Promise<FetchProgress> {
 	return api<FetchProgress, 'GET /api/admin/packs/available/{id}'>(
 		`/api/admin/packs/available/${encodeURIComponent(id)}`,
@@ -132,6 +133,7 @@ export async function waitForFetch(
 	}
 }
 
+/** GET /api/admin/speech: the server's speech settings and installed voices. */
 export function getSpeechAdmin(): Promise<SpeechAdmin> {
 	return api<SpeechAdmin, 'GET /api/admin/speech'>('/api/admin/speech');
 }

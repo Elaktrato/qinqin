@@ -33,6 +33,7 @@ export interface SharedNoteInput {
 	anonymous: boolean;
 }
 
+/** GET /api/entries/{id}/shared-notes: the notes people shared on a dictionary entry. */
 export async function loadSharedNotes(entryId: number): Promise<SharedNote[]> {
 	return (
 		(
@@ -43,6 +44,7 @@ export async function loadSharedNotes(entryId: number): Promise<SharedNote[]> {
 	);
 }
 
+/** POST /api/entries/{id}/shared-notes: shares a note on an entry. */
 export function publishSharedNote(entryId: number, input: SharedNoteInput): Promise<SharedNote> {
 	return api<SharedNote, 'POST /api/entries/{id}/shared-notes'>(`/api/entries/${entryId}/shared-notes`, {
 		method: 'POST',
@@ -50,14 +52,17 @@ export function publishSharedNote(entryId: number, input: SharedNoteInput): Prom
 	});
 }
 
+/** PUT /api/shared-notes/{id}: edits the person's shared note. */
 export function editSharedNote(id: number, input: SharedNoteInput): Promise<SharedNote> {
 	return api<SharedNote, 'PUT /api/shared-notes/{id}'>(`/api/shared-notes/${id}`, { method: 'PUT', body: input });
 }
 
+/** DELETE /api/shared-notes/{id}: withdraws the person's shared note. */
 export function withdrawSharedNote(id: number): Promise<void> {
 	return api<void, 'DELETE /api/shared-notes/{id}'>(`/api/shared-notes/${id}`, { method: 'DELETE' });
 }
 
+/** PUT /api/shared-notes/{id}/vote: votes for a shared note or takes the vote back; returns the new count. */
 export function voteSharedNote(id: number, voted: boolean): Promise<{ votes: number; voted: boolean }> {
 	return api<{ votes: number; voted: boolean }, 'PUT /api/shared-notes/{id}/vote'>(`/api/shared-notes/${id}/vote`, {
 		method: 'PUT',

@@ -26,6 +26,7 @@ export function deckEntryIds(cards: readonly StudyCard[], deckId: string): numbe
 	return [...ids].sort((a, b) => a - b);
 }
 
+/** The deck detail's tabs with their labels. */
 export function deckTabs(): { id: DeckTab; label: string }[] {
 	return [
 		{ id: 'all', label: t('flashcards.deck.tab.all') },
@@ -47,6 +48,7 @@ export function tabQuery(text: string, tab: DeckTab, kind: StudyCardKind | 'all'
 	};
 }
 
+/** When a deck row is due, as the row shows it (a relative time when it is later). */
 export function dueText(row: DeckRow, now: Date): string {
 	const due = rowDue(row, now);
 	if (due.kind === 'suspended') return t('flashcards.deck.due.suspended');

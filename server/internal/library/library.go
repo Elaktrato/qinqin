@@ -44,6 +44,7 @@ type LanguageMismatchError struct {
 	Workspace, Book string
 }
 
+// Error names both languages, for the user.
 func (e *LanguageMismatchError) Error() string {
 	return "workspace language is " + e.Workspace + ", book is " + e.Book
 }

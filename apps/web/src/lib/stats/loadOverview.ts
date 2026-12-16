@@ -48,6 +48,7 @@ export interface OverviewView {
 	activityFailed: boolean;
 }
 
+/** Everything Progress, Overview shows for a workspace (#363); `force` reads fresh. */
 export async function loadOverview(
 	session: Session,
 	workspace: { id: number; language: string; settings?: Record<string, unknown> | null },

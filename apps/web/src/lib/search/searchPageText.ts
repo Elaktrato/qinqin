@@ -11,6 +11,7 @@ const TAB_LABEL: Record<DictionaryTab, MessageKey> = {
 	notes: 'search.tabs.notes'
 };
 
+/** The label of a Dictionary page tab. */
 export function tabLabel(tab: DictionaryTab): string {
 	return t(TAB_LABEL[tab]);
 }

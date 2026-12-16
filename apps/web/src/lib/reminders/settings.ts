@@ -50,8 +50,10 @@ function validVersion(value: unknown): value is number {
 	return typeof value === 'number' && Number.isInteger(value) && value >= 1;
 }
 
+/** Whether a value is a time of day as HH:MM. */
 export const isTime = (value: unknown): value is string => typeof value === 'string' && TIME.test(value);
 
+/** The reminder settings of an account that never set them: off. */
 export function defaultReminderSettings(): ReminderSettings {
 	return {
 		enabled: false,

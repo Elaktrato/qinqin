@@ -73,6 +73,7 @@ export interface BrowseQuery {
 export const DEFAULT_SORT: SortKey = 'added';
 export const DEFAULT_DIR: SortDir = 'desc';
 
+/** The card browser's query with no filter, in the default order. */
 export function emptyQuery(): BrowseQuery {
 	return {
 		q: '',

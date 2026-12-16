@@ -93,6 +93,7 @@ function clock(iso: string): string {
 	return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
 }
 
+/** What Settings, Account, App shows for the browser's state; only an HTTPS note on an insecure page. */
 export function appSectionView(i: AppViewInput): AppView {
 	if (!i.secure) {
 		return {

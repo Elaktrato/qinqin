@@ -28,6 +28,7 @@ export function dialogAction(kind: DialogKind, fields: { moveTarget: string; tag
 	}
 }
 
+/** The fields of the card browser's bulk dialogs and which one is open (#305). */
 export class BulkDialogState {
 	kind = $state<DialogKind | null>(null);
 	open = $state(false);

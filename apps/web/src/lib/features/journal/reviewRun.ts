@@ -37,6 +37,10 @@ export function notSentView(): AiErrorView {
 	return { text: t('journal.editor.notSent'), settingsLink: false, offlineInstead: false, poll: false };
 }
 
+/**
+ * Runs one Review press: saves, asks for the review, and polls for it when a proxy cut the answer; reports only
+ * through the deps.
+ */
 export async function runEntryReview(d: ReviewRunDeps): Promise<void> {
 	d.failure(null);
 	d.status('');

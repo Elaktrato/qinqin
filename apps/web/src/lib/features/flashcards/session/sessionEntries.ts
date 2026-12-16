@@ -12,6 +12,10 @@ import type { StudySessionController } from './sessionController.svelte.ts';
 import type { SessionDeps } from './sessionDeps.ts';
 import { hasWordAudio, type Resolved } from './sessionResolve.ts';
 
+/**
+ * Loads an entry for the session once (the kept offline copy when the server is out of reach); an answer for an
+ * older load is dropped.
+ */
 export async function loadEntry(c: StudySessionController, d: SessionDeps, entryId: number): Promise<void> {
 	if (c.entries[entryId] !== undefined || d.book.pendingEntryId === entryId) return;
 

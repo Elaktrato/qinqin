@@ -23,6 +23,10 @@ export const BAND_WIDTH = 3;
 /** How many a list shows when nothing is right. */
 export const FALLBACK_COUNT = 3;
 
+/**
+ * Whether a text is hard (below the target), right (up to BAND_WIDTH above it with a new word) or easy for the
+ * learner.
+ */
 export function bandOf(c: Scored, target: number): Band {
 	if (c.percent < target) return 'hard';
 	if (c.percent <= Math.min(target + BAND_WIDTH, 100) && c.newWords >= 1) return 'right';

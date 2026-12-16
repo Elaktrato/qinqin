@@ -42,6 +42,7 @@ func Suggested() Policy {
 // warn_range, disable_range, delete_range, no_action, order, groups).
 type ValidationError struct{ Code string }
 
+// Error names the broken rule's code.
 func (e *ValidationError) Error() string { return "inactivity policy: " + e.Code }
 
 // Validate checks a draft's months and groups (not whether the groups
@@ -112,7 +113,7 @@ const (
 type Step string
 
 const (
-	StepNone    Step = "none"
+	StepNone    Step = "none"    // nothing to do
 	StepWarn    Step = "warn"    // the warning mail, naming the dates
 	StepNotify  Step = "notify"  // a disabled account is told its deletion date
 	StepDisable Step = "disable" // disabled (sessions and tokens end)

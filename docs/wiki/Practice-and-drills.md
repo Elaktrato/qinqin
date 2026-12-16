@@ -2,7 +2,7 @@
 
 **Practice** (`/practice`) is the home of the drills: short exercises that train one thing at a time, apart from your
 flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and adjectives, below), measure words
-and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
+and counters, tone pairs (Mandarin) and look-alike characters. Practice is a tile of the Study place once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, measure words and look-alike characters, and Japanese,
 with conjugation, counters, counter readings and look-alike characters); until then `/practice` says "No drills for this language yet".
 
@@ -11,11 +11,11 @@ with conjugation, counters, counter readings and look-alike characters); until t
 - Every drill item (a word and a verb form, a noun, a tone pair, a set of look-alike characters) has its **own
   schedule**, worked out with FSRS from your answers, like a flashcard's, but never in the flashcard queue. Drills use
   the default FSRS parameters, not the ones you optimised for flashcards. Vacation days count for drills as for cards.
-- The Practice page lists each drill with how many of its items are due, new and practised, and a **Practise** button.
-  A drill's round has up to 20 questions: the due items first, then up to 10 new ones, then the items that are not due
+- The Practice page lists each drill under **Drills** as a row with its description and how many of its items are due
+  (or new); the row starts a round. A drill's round has up to 20 questions: the due items first, then up to 10 new ones, then the items that are not due
   yet, weakest first. A wrong answer comes back in the next round.
-- **Practise weakest** picks the 20 items you are most likely to get wrong right now, from every drill (FSRS's
-  "retrievability"). It shows up once you have answered something.
+- **Practise my weakest · N**, at the top, picks the 20 items you are most likely to get wrong right now, from every
+  drill (FSRS's "retrievability"). Until you have answered something, a line says so in its place.
 - At the end of a round you see how many you got right and the items to practise again. The browser's (or the
   Android app's) back button leaves a round; your answers are already saved.
 - Items you answered wrong are also in the [mistake notebook](Mistake-notebook), until you answer them right three
@@ -38,8 +38,8 @@ two characters and its dictionary readings agree on one pattern, so words with t
   after the citation tone (`nǐ → ní`). A word is always practised under its dictionary pattern: 你好 is the pair 3-3.
 - **With pinyin hidden** (Settings → Reading aids, romanisation) nothing changes in the exercise: you see the characters,
   and the answer shows tone numbers and tone contours instead of pinyin.
-- **The grid** on the Practice page shows each pair's share of right answers over its last 10 answers, marked weak
-  (below 60 %), fair or strong; pairs without any word are dimmed. **Practise my weakest pairs** starts a round of
+- **Your tone pairs**, a grid on the Practice page, shows each pair's share of right answers over its last 10 answers, marked weak
+  (below 60 %), fair or strong (from 85 %); pairs without any word are dimmed. **Practise my weakest pairs** starts a round of
   your weakest pairs (`/practice/tone-pairs/weakest`).
 
 ## The conjugation drill
@@ -118,21 +118,22 @@ Japanese teachers, not yet by a person.
 ## Translation (Chinese and Japanese)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
-(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). **Translate a sentence**
-under the drill opens the exercise page:
+(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). The **Translation** row on the Practice page opens
+the exercise page, **Translate a sentence**:
 
-- **Choose a sentence** from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
+- Under **Sentences from**, choose a sentence from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
   sentences filed under the words in your cards, credited "Tatoeba · owner" with a link, or "Tatoeba #id" when
   the pack names no owner, CC BY 2.0 FR), **Course
   texts** (the English lines of the reading texts of the course units you have started), or **AI sentences**: choose a
   level and **Write new sentences** asks your AI for five sentences in your explanation language, using some of the
   words you study recently; they are marked as written by AI.
-- **Type your translation** (one line, at most 500 characters, through your keyboard's input; Enter while converting
+- Type it under **Your translation** (one line, at most 500 characters, through your keyboard's input; Enter while converting
   does not send) and **Check my translation**: one AI call returns the mistakes and suggestions of your answer (as in a
   journal review), a short summary and one to three model translations. A Tatoeba or course sentence also shows the
   original. You can ask **follow-up questions** about each correction and about the whole check, and mark a mistake as
   not a mistake, as in the journal.
-- **Your exercises** lists them, newest first; an exercise can be deleted.
+- **Your exercises** lists them, newest first, each with its date and how many mistakes it had; an exercise can be
+  deleted (**Delete this exercise**). **Sentences to try again**, above the list, starts the Translation drill.
 
 Each exercise is a drill answer: **Again** with a mistake (it goes into the [mistake notebook](Mistake-notebook)),
 **Good** without. The **Translation** drill then brings back the sentences you got wrong, on their own schedule: it

@@ -26,6 +26,8 @@ const (
 	rowGrace    = time.Minute    // a row younger than this may still be waiting for its file
 )
 
+// Temporary photo errors: no such photo of the user, or too many waiting to
+// be used.
 var (
 	ErrPhotoNotFound = errors.New("journal: photo not found")
 	ErrTooManyPhotos = errors.New("journal: too many pending photos")

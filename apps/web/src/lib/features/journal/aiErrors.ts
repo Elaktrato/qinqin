@@ -53,6 +53,10 @@ function codeText(code: string, retry: number | undefined): string | null {
 	return Object.hasOwn(API_ERROR_KEYS, code) ? t(API_ERROR_KEYS[code]) : null;
 }
 
+/**
+ * What the page shows for an AI or journal error: catalogue text, a settings link, the offline engine as a way out,
+ * a retry time, or a poll for an answer a proxy cut off (never while transcribing).
+ */
 export function aiErrorView(err: unknown, context: 'review' | 'ideas' | 'transcribe'): AiErrorView {
 	const pollable = context !== 'transcribe';
 	const base = { settingsLink: false, offlineInstead: false, poll: false };

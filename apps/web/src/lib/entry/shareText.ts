@@ -3,6 +3,7 @@
 // its own text with the label of where it comes from (a Tatoeba sentence: its owner and page).
 import type { Entry, Sentence, SentenceCredit } from '#lib/api/types.ts';
 
+/** What sharing an entry sends: the headword and its first reading, no dictionary text. */
 export function entryShareText(entry: Pick<Entry, 'written' | 'readings'>): string {
 	const reading = [...entry.readings].sort((a, b) => a.ord - b.ord)[0]?.value.trim();
 	return reading ? `${entry.written} (${reading})` : entry.written;
@@ -26,6 +27,7 @@ export function creditText(credit: SentenceCredit): string {
 	return text;
 }
 
+/** What sharing a sentence sends: its text, reading and translation, and where it comes from. */
 export function sentenceShareText(
 	sentence: Pick<Sentence, 'hanzi' | 'pinyin' | 'translation'>,
 	origin: string

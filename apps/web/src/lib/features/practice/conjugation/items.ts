@@ -20,10 +20,12 @@ export interface ConjugationItemData {
 	mode: ConjugationMode;
 }
 
+/** A conjugation drill's item key: `<entryId>:<family>`. */
 export function itemKey(entryId: number, family: ConjugationFamily): string {
 	return `${entryId}:${family}`;
 }
 
+/** Reads a conjugation item key; null when it is malformed or names an unknown family. */
 export function parseItemKey(key: string): { entryId: number; family: ConjugationFamily } | null {
 	const m = /^([1-9][0-9]*):(.+)$/.exec(key);
 	if (m === null || !isConjugationFamily(m[2])) return null;

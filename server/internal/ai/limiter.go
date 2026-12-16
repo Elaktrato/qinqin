@@ -36,6 +36,7 @@ type RateLimitedError struct {
 	Limit      int
 }
 
+// Error says the hourly limit was reached; RetryAfter says how long to wait.
 func (e *RateLimitedError) Error() string { return "ai: hourly call limit reached" }
 
 // ErrInFlight means the user already has a provider call running.

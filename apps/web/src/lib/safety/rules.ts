@@ -25,6 +25,7 @@ export const CONTENT_ONLY_ACTIONS: readonly Action[] = ['hide', 'unhide'];
 export const NOTE_MAX = 1000;
 export const MESSAGE_MAX = 500;
 
+/** The label of a report reason. */
 export function reasonLabel(reason: string): string {
 	switch (reason) {
 		case 'spam':
@@ -48,6 +49,7 @@ export function reasonLabel(reason: string): string {
 	}
 }
 
+/** The label of a moderation action. */
 export function actionLabel(action: Action): string {
 	switch (action) {
 		case 'dismiss':

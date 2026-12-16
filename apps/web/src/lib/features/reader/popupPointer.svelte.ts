@@ -26,6 +26,7 @@ const POPUP = '[data-lookup-popup]';
  * element itself: a tap there is outside.
  */
 
+/** Whether an event target is inside a lookup popup, or inside a sheet that holds one. */
 export function inPopup(target: EventTarget | null): boolean {
 	if (!(target instanceof Element)) return false;
 	if (target.closest(POPUP) !== null) return true;
@@ -59,6 +60,7 @@ export interface PopupPointerDeps {
 	left: () => void;
 }
 
+/** The pointer inside the lookup popups: keeps the hover grace and, with Shift held, feeds nested scans. */
 export class PopupPointer {
 	/** Shift is held (window key events): a UI hint only, never the gate. */
 	shiftHeld = $state(false);

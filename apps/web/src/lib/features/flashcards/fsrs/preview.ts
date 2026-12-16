@@ -31,6 +31,10 @@ function median(values: number[]): number {
 	return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
+/**
+ * What changing the weights from `from` to `to` would do to the schedule at `now`, and whether the change may be
+ * applied.
+ */
 export function previewChange(o: {
 	cards: readonly StudyCard[];
 	reviews: readonly ReviewEvent[];

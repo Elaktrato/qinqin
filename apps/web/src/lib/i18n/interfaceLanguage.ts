@@ -51,6 +51,7 @@ export function readMirror(storage: Storage | null): string | null {
 	}
 }
 
+/** Keeps the interface language on the device; false when it could not be stored. */
 export function writeMirror(storage: Storage | null, language: string): boolean {
 	if (storage === null) return false;
 	try {

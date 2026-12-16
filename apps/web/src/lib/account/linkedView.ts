@@ -16,6 +16,7 @@ export interface LinkedRow {
 	canLink: boolean;
 }
 
+/** The linked-accounts rows: one per configured provider, then links to providers no longer configured. */
 export function linkedRows(data: LinkedAccounts, now: Date, tz?: string): LinkedRow[] {
 	const bySlug = new Map(data.links.map((l) => [l.slug, l]));
 	const rows: LinkedRow[] = data.providers.map((p) => row(p.slug, p.name, bySlug.get(p.slug) ?? null, true, now, tz));

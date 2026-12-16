@@ -93,6 +93,7 @@ export function lessonLabel(lesson: Pick<CourseLesson, 'id' | 'kind'> | CourseLe
 	return t(KIND_LABEL[lesson.kind]);
 }
 
+/** The roadmap's rows for a course and its path state: sections, units, lessons with links, actions and milestones. */
 export function roadmap(course: Course, state: CourseState, language = 'en'): Roadmap {
 	const href = (unit: string, lesson: string) => courseHref({ view: 'lesson', course: course.id, unit, lesson });
 	const reachedWords = new Set(state.met);

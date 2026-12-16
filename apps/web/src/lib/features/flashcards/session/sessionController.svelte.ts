@@ -87,6 +87,7 @@ export interface StudySessionOptions {
 
 type StudyDayRule = ReturnType<Session['zone']['day']>;
 
+/** The study session's state (#101); one per session page, built during its init so its effects run in order. */
 export class StudySessionController {
 	readonly #session: Session;
 	readonly #shortcuts: ShortcutStore;

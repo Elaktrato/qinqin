@@ -11,6 +11,7 @@ export interface EmailSection {
 	banner: boolean;
 }
 
+/** The banner asking the person to add an email address. */
 export function emailBannerText(): string {
 	return t('account.email.bannerText');
 }

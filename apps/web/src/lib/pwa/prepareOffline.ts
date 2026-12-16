@@ -76,6 +76,7 @@ export function planOffline(
 	return { entryIds, chars: [...chars] };
 }
 
+/** The localStorage key of a workspace's offline preparation receipt. */
 export function receiptKey(userId: number, workspaceId: number): string {
 	return `qinqin.pwa.prepared.${userId}.${workspaceId}`;
 }
@@ -192,6 +193,10 @@ async function pool<T>(items: readonly T[], task: (item: T) => Promise<unknown>)
 	if (failure !== null) throw failure;
 }
 
+/**
+ * Fetches what a session started today needs offline, through the pages' own helpers; skipped when it cannot run
+ * now.
+ */
 export async function prepareOffline(
 	workspaceId: number,
 	d: PrepareDeps

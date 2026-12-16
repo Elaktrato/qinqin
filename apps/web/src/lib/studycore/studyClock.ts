@@ -21,6 +21,7 @@ export interface StudyClock {
 	inverse(ms: number): number;
 }
 
+/** A study clock that leaves out the vacation runs (start instant and length in days). */
 export function clockFromRuns(runs: readonly ClockRun[]): StudyClock {
 	const sorted = [...runs].sort((x, y) => x.a - y.a);
 	if (sorted.length === 0) return IDENTITY_CLOCK;
@@ -45,6 +46,7 @@ export const IDENTITY_CLOCK: StudyClock = {
 	inverse: (t) => t
 };
 
+/** The study clock for the vacation runs, with day boundaries from the learner's study day. */
 export function studyClock(runs: readonly Run[], day: StudyDay): StudyClock {
 	return clockFromRuns(runs.map((r) => ({ a: day.dayStart(r.start), n: daysBetweenDates(r.start, r.end) + 1 })));
 }

@@ -68,6 +68,7 @@ export interface ManualTimers extends Timers {
 	pending(): number;
 }
 
+/** Fake timers the test advances by hand; nothing runs until it does. */
 export function manualTimers(): ManualTimers {
 	let now = 0;
 	let seq = 0;
@@ -196,6 +197,7 @@ export function updateWorkspaces(workspaces: Workspaces, fn: (state: WorkspacesS
 	workspaces.set(fn(workspacesState(workspaces)));
 }
 
+/** A signed-in test user (ada, not an admin), with the given fields replaced. */
 export function testUser(over: Partial<User> = {}): User {
 	return {
 		id: 1,

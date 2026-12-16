@@ -130,6 +130,7 @@ type ExhaustedError struct {
 	At       time.Time // when it was checked: Retry-After counts from it
 }
 
+// Error names the scope and key used up, never the amounts.
 func (e *ExhaustedError) Error() string {
 	return "aibudget: " + e.Scope + " " + e.Key + " budget used up"
 }

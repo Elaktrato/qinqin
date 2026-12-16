@@ -65,6 +65,7 @@ export function workspaceRowFrom(
 	return build({ new: newState, reviews: reviewsState });
 }
 
+/** The deck limit choice that uses the workspace's limit, with its value (or unlimited). */
 export function workspaceChoiceLabel(value: number | null): string {
 	return t('settings.limits.useWorkspace', { value: value === null ? t('settings.limits.unlimited') : value });
 }

@@ -47,6 +47,7 @@ const RULE_TEXT: Record<PolicyRule, MessageKey> = {
 	groups: 'admin.inactivity.rule.groups'
 };
 
+/** The sentence of a policy rule; the general ordering rule for an unknown one. */
 export function ruleText(rule: string | undefined | null): string {
 	return rule && Object.hasOwn(RULE_TEXT, rule) ? t(RULE_TEXT[rule as PolicyRule]) : t('admin.inactivity.rule.order');
 }
@@ -63,6 +64,7 @@ export interface InactivityForm {
 	exemptGroups: number[];
 }
 
+/** The policy form for a stored policy; a step that is off gets a suggested value for when it is turned on. */
 export function formOf(p: InactivityPolicy, suggested: InactivityPolicy): InactivityForm {
 	return {
 		enabled: p.enabled,
@@ -80,6 +82,7 @@ export function formOf(p: InactivityPolicy, suggested: InactivityPolicy): Inacti
 
 const months = (s: string) => (/^\d{1,3}$/.test(s.trim()) ? Number(s.trim()) : NaN);
 
+/** The policy draft the form describes; a step that is off is 0. */
 export function draftOf(f: InactivityForm): InactivityDraft {
 	return {
 		enabled: f.enabled,
@@ -140,6 +143,7 @@ const REASON_TEXT: Record<string, MessageKey> = {
 	disabledByAdmin: 'admin.inactivity.reason.disabledByAdmin'
 };
 
+/** The sentence of a dry-run reason; '' for an unknown one. */
 export function reasonText(reason: string | undefined): string {
 	return reason && Object.hasOwn(REASON_TEXT, reason) ? t(REASON_TEXT[reason]) : '';
 }

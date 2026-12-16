@@ -37,6 +37,7 @@ export function withWorkspace(p: Profile, language: string, rawName: string): Pr
 	return tidy({ ...p, workspaces: [...(p.workspaces ?? []), { language, name }] });
 }
 
+/** The default profile without its workspace at `index`. */
 export function withoutWorkspace(p: Profile, index: number): Profile {
 	return tidy({ ...p, workspaces: (p.workspaces ?? []).filter((_, i) => i !== index) });
 }

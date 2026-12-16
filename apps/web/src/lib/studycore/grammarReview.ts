@@ -86,6 +86,7 @@ export function grammarPointStates(runs: readonly GrammarRun[], clock: StudyCloc
 	return out;
 }
 
+/** Whether a grammar point is due for review at `now` (epoch milliseconds). */
 export function isPointDue(state: Pick<GrammarPointState, 'due'>, now: number): boolean {
 	return Date.parse(state.due) <= now;
 }

@@ -70,7 +70,7 @@ The speed, pause after each line and Always show it are remembered on this devic
 
 ### Keyboard
 
-On a computer the video page has its own keys (they can be changed in **Settings → Keyboard**, and `?` lists them):
+On a computer the video page has its own keys (they can be changed in **Settings → Keyboard and lookup**, and `?` lists them):
 
 | Key | |
 | --- | --- |

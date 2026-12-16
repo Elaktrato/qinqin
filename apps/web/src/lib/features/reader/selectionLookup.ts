@@ -7,6 +7,7 @@ import { selectionTarget, type LookupKind } from './lookup';
 import type { LookupFn } from './lookupCache';
 import { sliceCodePoints } from './paragraphText';
 
+/** The note shown when a selection's results are the matches at its start. */
 export function startNote(): string {
 	return t('reader.lookup.startNote');
 }

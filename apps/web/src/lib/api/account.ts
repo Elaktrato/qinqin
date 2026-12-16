@@ -8,19 +8,23 @@ export interface ChangePasswordBody {
 	signOutOthers: boolean;
 }
 
+/** POST /api/account/password: changes the signed-in person's password. */
 export function changePassword(body: ChangePasswordBody): Promise<{ status: 'ok' }> {
 	return api<{ status: 'ok' }, 'POST /api/account/password'>('/api/account/password', { method: 'POST', body });
 }
 
+/** GET /api/account/sessions: the signed-in person's sessions; an answer without a list reads as none. */
 export async function listSessions(): Promise<SessionDto[]> {
 	const out = await api<{ sessions: SessionDto[] }, 'GET /api/account/sessions'>('/api/account/sessions');
 	return Array.isArray(out?.sessions) ? out.sessions : [];
 }
 
+/** DELETE /api/account/sessions/{id}: signs one session out. */
 export function revokeSession(id: number): Promise<void> {
 	return api<void, 'DELETE /api/account/sessions/{id}'>(`/api/account/sessions/${id}`, { method: 'DELETE' });
 }
 
+/** POST /api/account/sessions/revoke: signs out every other session, or all of them; returns how many ended. */
 export function revokeSessions(scope: 'others' | 'all'): Promise<{ revoked: number }> {
 	return api<{ revoked: number }, 'POST /api/account/sessions/revoke'>('/api/account/sessions/revoke', {
 		method: 'POST',
@@ -64,6 +68,10 @@ export function getAuthOptions(): Promise<AuthOptions> {
 	return api<AuthOptions, 'GET /api/auth/options'>('/api/auth/options', { auth: false });
 }
 
+/**
+ * POST /api/auth/invite/check (no auth): whether an invite is still valid, its expiry and the email policy for
+ * sign-up.
+ */
 export function checkInvite(
 	invite: string
 ): Promise<{ expiresAt: string | null; emailPolicy: AuthOptions['emailPolicy'] }> {
@@ -73,6 +81,10 @@ export function checkInvite(
 	);
 }
 
+/**
+ * POST /api/auth/reset/check (no auth): the account and expiry a password-reset token belongs to; throws when it is
+ * invalid.
+ */
 export function checkReset(token: string): Promise<{ username: string; expiresAt: string }> {
 	return api<{ username: string; expiresAt: string }, 'POST /api/auth/reset/check'>('/api/auth/reset/check', {
 		method: 'POST',
@@ -81,6 +93,7 @@ export function checkReset(token: string): Promise<{ username: string; expiresAt
 	});
 }
 
+/** POST /api/auth/reset (no auth): sets a new password with a reset token and signs in, returning the login answer. */
 export function useReset(token: string, password: string): Promise<LoginBody> {
 	return api<LoginBody, 'POST /api/auth/reset'>('/api/auth/reset', {
 		method: 'POST',
@@ -118,6 +131,7 @@ export interface EmailChangeLinkResult {
 	status: 'confirmed' | 'changed' | 'cancelled';
 }
 
+/** GET /api/account/email/change: the pending email change, if any. */
 export function getEmailChange(): Promise<EmailChangeState> {
 	return api<EmailChangeState, 'GET /api/account/email/change'>('/api/account/email/change');
 }
@@ -209,10 +223,15 @@ export interface SelfDeletionPreview {
 	corrections?: number;
 }
 
+/** GET /api/account/deletion-preview: what deleting the signed-in account would remove. */
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {
 	return api<SelfDeletionPreview, 'GET /api/account/deletion-preview'>('/api/account/deletion-preview');
 }
 
+/**
+ * DELETE /api/account: deletes the signed-in account; re-authenticated by a passkey confirmation when given, else by
+ * password (and code).
+ */
 export function deleteAccount(
 	password: string,
 	confirm: string,

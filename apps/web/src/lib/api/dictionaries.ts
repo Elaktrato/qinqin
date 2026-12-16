@@ -100,6 +100,7 @@ export async function removeScopedDictionary(groupId: number | undefined, id: nu
 		});
 }
 
+/** GET /api/admin/dictionaries/scoped: the dictionaries limited to some groups or people. */
 export async function listAdminScopedDictionaries(): Promise<AdminScopedDictionary[]> {
 	const r = await api<{ dictionaries: AdminScopedDictionary[] }, 'GET /api/admin/dictionaries/scoped'>(
 		'/api/admin/dictionaries/scoped'

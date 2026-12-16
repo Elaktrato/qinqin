@@ -46,6 +46,7 @@ export interface CompanionItem {
 	virtual: true;
 }
 
+/** Whether a queue item id is a planned (not yet stored) companion card. */
 export function isCompanionId(id: string): boolean {
 	return id.startsWith(COMPANION_PREFIX);
 }

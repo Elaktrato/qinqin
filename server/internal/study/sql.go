@@ -230,10 +230,12 @@ type UnreadableStoredError struct {
 	Identity    string
 }
 
+// Error names the family, the identity and the workspace, never the data.
 func (e *UnreadableStoredError) Error() string {
 	return fmt.Sprintf("study: stored %s row %q of workspace %d is unreadable", e.Family, e.Identity, e.WorkspaceID)
 }
 
+// Is makes errors.Is(err, ErrUnreadableStored) hold.
 func (e *UnreadableStoredError) Is(target error) bool { return target == ErrUnreadableStored }
 
 // LogUnreadable logs a skipped unreadable stored row (family, workspace,

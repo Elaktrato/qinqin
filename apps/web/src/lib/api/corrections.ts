@@ -77,6 +77,7 @@ function base(scope: CorrectionScope): string {
 	return scope.kind === 'server' ? '/api/admin/corrections' : `/api/groups/${scope.groupId}/corrections`;
 }
 
+/** POST /api/entries/{id}/corrections: suggests a correction to a dictionary entry. */
 export function suggestCorrection(entryId: number, input: CorrectionInput): Promise<Correction> {
 	return api<Correction, 'POST /api/entries/{id}/corrections'>(`/api/entries/${entryId}/corrections`, {
 		method: 'POST',
@@ -84,6 +85,7 @@ export function suggestCorrection(entryId: number, input: CorrectionInput): Prom
 	});
 }
 
+/** GET /api/corrections/mine: the corrections the person suggested. */
 export async function myCorrections(): Promise<Correction[]> {
 	return (
 		(await api<{ corrections?: Correction[] }, 'GET /api/corrections/mine'>('/api/corrections/mine')).corrections ??
@@ -91,10 +93,12 @@ export async function myCorrections(): Promise<Correction[]> {
 	);
 }
 
+/** DELETE /api/corrections/{id}: withdraws the person's own suggestion. */
 export function withdrawCorrection(id: number): Promise<void> {
 	return api<void, 'DELETE /api/corrections/{id}'>(`/api/corrections/${id}`, { method: 'DELETE' });
 }
 
+/** The corrections to review with the given status: server-wide (admin) or in a group. */
 export async function correctionQueue(scope: CorrectionScope, status: QueueStatus): Promise<Correction[]> {
 	type Out = { corrections?: Correction[] };
 	const out =
@@ -106,6 +110,7 @@ export async function correctionQueue(scope: CorrectionScope, status: QueueStatu
 	return out.corrections ?? [];
 }
 
+/** POST a decision on a correction on the admin or group route, by scope; returns it as decided. */
 export function decideCorrection(
 	scope: CorrectionScope,
 	id: number,

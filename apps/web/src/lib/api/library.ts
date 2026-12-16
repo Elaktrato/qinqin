@@ -22,14 +22,17 @@ export function listBooks(workspaceId: number): Promise<Book[]> {
 	return api<Book[], 'GET /api/library/books'>(`/api/library/books?${query}`);
 }
 
+/** GET /api/library/books/{id}: a library book. */
 export function getBook(id: number): Promise<Book> {
 	return api<Book, 'GET /api/library/books/{id}'>(`/api/library/books/${id}`);
 }
 
+/** GET /api/library/books/{id}/chapters/{n}: one chapter's text. */
 export function getChapter(id: number, n: number): Promise<Chapter> {
 	return api<Chapter, 'GET /api/library/books/{id}/chapters/{n}'>(`/api/library/books/${id}/chapters/${n}`);
 }
 
+/** PUT /api/library/books/{id}/position: stores the reading position in a book. */
 export function setPosition(id: number, position: string): Promise<void> {
 	return api<void, 'PUT /api/library/books/{id}/position'>(`/api/library/books/${id}/position`, {
 		method: 'PUT',
@@ -37,10 +40,12 @@ export function setPosition(id: number, position: string): Promise<void> {
 	});
 }
 
+/** DELETE /api/library/books/{id}: deletes a book from the library. */
 export function deleteBook(id: number): Promise<void> {
 	return api<void, 'DELETE /api/library/books/{id}'>(`/api/library/books/${id}`, { method: 'DELETE' });
 }
 
+/** GET /api/library/books/{id}/bookmarks: a book's bookmarks. */
 export function listBookmarks(bookId: number): Promise<Bookmark[]> {
 	return api<Bookmark[], 'GET /api/library/books/{id}/bookmarks'>(`/api/library/books/${bookId}/bookmarks`);
 }
@@ -68,12 +73,14 @@ export function renameBookmark(bookId: number, id: number, label: string): Promi
 	);
 }
 
+/** DELETE /api/library/books/{id}/bookmarks/{bid}: deletes a bookmark. */
 export function deleteBookmark(bookId: number, id: number): Promise<void> {
 	return api<void, 'DELETE /api/library/books/{id}/bookmarks/{bid}'>(`/api/library/books/${bookId}/bookmarks/${id}`, {
 		method: 'DELETE'
 	});
 }
 
+/** GET /api/library/books/{id}/highlights: a book's highlights. */
 export function listHighlights(bookId: number): Promise<Highlight[]> {
 	return api<Highlight[], 'GET /api/library/books/{id}/highlights'>(`/api/library/books/${bookId}/highlights`);
 }
@@ -151,6 +158,7 @@ export function updateHighlight(
 	);
 }
 
+/** DELETE /api/library/books/{id}/highlights/{hid}: deletes a highlight. */
 export function deleteHighlight(bookId: number, id: number): Promise<void> {
 	return api<void, 'DELETE /api/library/books/{id}/highlights/{hid}'>(
 		`/api/library/books/${bookId}/highlights/${id}`,
@@ -265,6 +273,7 @@ export function importText(input: ImportInput): Promise<Book> {
 	});
 }
 
+/** GET /api/library/sources: the online book sources the server can search. */
 export function listSources(): Promise<SourceInfo[]> {
 	return api<SourceInfo[], 'GET /api/library/sources'>('/api/library/sources');
 }
@@ -272,6 +281,7 @@ export function listSources(): Promise<SourceInfo[]> {
 /** SOURCE_SEARCH_LIMIT is the most results a source search returns (the server max). */
 export const SOURCE_SEARCH_LIMIT = 100;
 
+/** GET /api/library/sources/{source}/search: searches one book source (at most SOURCE_SEARCH_LIMIT results). */
 export function searchSource(source: string, q: string): Promise<SourceResult[]> {
 	const query = new URLSearchParams({ q, limit: String(SOURCE_SEARCH_LIMIT) });
 	return api<SourceResult[], 'GET /api/library/sources/{source}/search'>(

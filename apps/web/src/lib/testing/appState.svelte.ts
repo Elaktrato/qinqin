@@ -4,6 +4,7 @@
 
 export const page = $state({ url: new URL('http://localhost/') });
 
+/** Moves the test `page` to a URL (relative ones resolve against http://localhost). */
 export function setUrl(href: string): void {
 	page.url = new URL(href, 'http://localhost');
 }

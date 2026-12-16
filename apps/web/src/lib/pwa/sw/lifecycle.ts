@@ -8,6 +8,7 @@ import type { CacheLike, CacheStorageLike } from './strategies';
 
 export const SHELL_PREFIX = 'qinqin-shell-';
 
+/** The name of a build's shell cache. */
 export function shellCacheName(version: string): string {
 	return `${SHELL_PREFIX}${version}`;
 }
@@ -113,6 +114,7 @@ async function firstMatch(previous: readonly CacheLike[], url: string): Promise<
 	return undefined;
 }
 
+/** Whether the response's Cache-Control says immutable. */
 export function immutableResponse(res: Response): boolean {
 	return /(^|,)\s*immutable\s*(,|$)/i.test(res.headers.get('Cache-Control') ?? '');
 }
