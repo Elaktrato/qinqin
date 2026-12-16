@@ -34,7 +34,7 @@ tags, ASS override blocks and ASS drawings are dropped). A subtitle file sent fr
 network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows
 them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)). Uploading your
 own books and texts needs the group permission **Upload books and texts**; the built-in sources stay available
-without it ([Users and registration](Admin-users-and-registration)).
+without it ([Accounts and registration](Admin-users-and-registration)).
 
 ## Dictionaries
 

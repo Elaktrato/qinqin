@@ -34,7 +34,7 @@ see it. You can share up to 5 mnemonics per entry and 10 a day.
   about an anonymous or server-wide mnemonic reach the server administrators only, so a group admin never learns who
   wrote an anonymous one. A hidden mnemonic is seen only by its author, marked as hidden.
 - The **Shared mnemonics** permission (`shareNotes`) switches the feature off per group or by default
-  ([Users, registration and invites](Admin-users-and-registration#permissions-per-group)). A person whose permission is
+  ([Accounts, registration and invites](Admin-users-and-registration#permissions-per-group)). A person whose permission is
   off sees no shared mnemonics, cannot share, and their mnemonics are hidden from others.
 - Deleting an account removes its shared mnemonics and votes; deleting a group removes the mnemonics shared with it.
   Shared mnemonics are not part of the personal backup (your own note, also a copied one, is).

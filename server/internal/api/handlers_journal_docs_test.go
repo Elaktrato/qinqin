@@ -3,10 +3,13 @@ package api_test
 import (
 	"encoding/json"
 	"net/http"
+	"os"
+	"slices"
 	"strconv"
 	"testing"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/mail"
 )
 
 // The journal's document routes (#199): every one needs a user, is scoped to
@@ -123,5 +126,46 @@ func TestJournalDocumentRoutes(t *testing.T) {
 	}
 	if r := doJSON(t, http.MethodGet, e.url, "/api/journal/entries/e1"+q(bobWS), bob, nil); r.StatusCode != 200 {
 		t.Errorf("alice's delete reached bob: %d", r.StatusCode)
+	}
+}
+
+// With nothing stored, the journal explains in the interface language: the
+// account's setting here (docs/contracts/journal/entries.json
+// defaultLanguages); the fixture's interface languages are the server's.
+func TestJournalSettingsDefaultToTheInterfaceLanguage(t *testing.T) {
+	raw, err := os.ReadFile("../../../docs/contracts/journal/entries.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fx struct {
+		Settings struct {
+			InterfaceLanguages []string `json:"interfaceLanguages"`
+		} `json:"settings"`
+	}
+	if err := json.Unmarshal(raw, &fx); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(fx.Settings.InterfaceLanguages, mail.Languages()) {
+		t.Errorf("fixture interface languages %v, server %v", fx.Settings.InterfaceLanguages, mail.Languages())
+	}
+	e := newJournalEnv(t, ai.Fake{}, false)
+	path := "/api/journal/settings?workspace=" + strconv.FormatInt(e.ws, 10)
+	if r := doJSON(t, http.MethodPut, e.url, "/api/me/interface-language", e.token, map[string]any{"language": "ja"}); r.StatusCode != 200 {
+		t.Fatalf("interface language: %d", r.StatusCode)
+	}
+	var st map[string]any
+	r := doJSON(t, http.MethodGet, e.url, path, e.token, nil)
+	decodeJSON(t, r, &st)
+	if r.StatusCode != 200 || st["explanationLanguage"] != "ja" {
+		t.Errorf("default settings for a ja account: %d %v", r.StatusCode, st)
+	}
+	// Stored settings stay as stored.
+	if r := doJSON(t, http.MethodPut, e.url, path, e.token, map[string]any{"guidance": "", "explanationLanguage": "en"}); r.StatusCode != 200 {
+		t.Fatalf("put: %d", r.StatusCode)
+	}
+	r = doJSON(t, http.MethodGet, e.url, path, e.token, nil)
+	decodeJSON(t, r, &st)
+	if st["explanationLanguage"] != "en" {
+		t.Errorf("stored en reads as %v", st["explanationLanguage"])
 	}
 }

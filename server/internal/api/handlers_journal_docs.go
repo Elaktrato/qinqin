@@ -8,6 +8,7 @@ import (
 
 	"qinqin/internal/journal"
 	"qinqin/internal/journalshare"
+	"qinqin/internal/mail"
 	"qinqin/internal/workspaces"
 )
 
@@ -164,7 +165,7 @@ func (s *studyAPI) handleGetJournalSettings(w http.ResponseWriter, r *http.Reque
 	if !ok {
 		return
 	}
-	st, err := journal.GetSettings(r.Context(), s.db, userID, ws)
+	st, err := journal.GetSettingsFor(r.Context(), s.db, userID, ws, r.Header.Get("Accept-Language"), mail.Languages())
 	if err != nil {
 		writeInternal(w, r, err)
 		return

@@ -375,7 +375,7 @@
 	"reader.pdf.problem.tooLarge": "Dieses PDF ist größer als 20 MB. Teile es in kleinere Dateien auf und füge sie einzeln hinzu.",
 	"reader.pdf.problem.tooManyPages": "Dieses PDF hat mehr als 2.000 Seiten. Teile es auf und füge die Teile einzeln hinzu.",
 	"reader.pdf.problem.unreadable": "Diese Datei konnte nicht als PDF gelesen werden.",
-	"reader.pdf.readByAi": "Von {model} mit deinem KI-Schlüssel gelesen. Die KI kann sich verlesen: Prüfe jede Seite an ihrem Bild.",
+	"reader.pdf.readByAi": "Von {model} mit deinem API-Schlüssel gelesen. Die KI kann sich verlesen: Prüfe jede Seite an ihrem Bild.",
 	"reader.pdf.readByServer": "Von der Texterkennung dieses Servers gelesen. Sie kann sich verlesen: Prüfe jede Seite an ihrem Bild.",
 	"reader.pdf.readPages": "{count, plural, one {# Seite lesen} other {# Seiten lesen}}",
 	"reader.pdf.reading": "PDF wird gelesen",

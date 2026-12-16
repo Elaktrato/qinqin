@@ -15,6 +15,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/dbx"
+	"qinqin/internal/i18n"
 )
 
 // The journal's typed storage (migration 044, docs/contracts/journal/): one
@@ -293,22 +294,68 @@ func PutSuggestions(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID i
 }
 
 // GetSettings returns the workspace's journal settings, read leniently: none
-// stored gives the defaults, an unknown language reads as "en".
+// stored gives the defaults (explanations in English), an unknown language
+// reads as "en". GetSettingsFor gives the defaults in the learner's interface
+// language.
 func GetSettings(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64) (Settings, error) {
+	s, _, err := getSettings(ctx, sqlDB, userID, workspaceID)
+	return s, err
+}
+
+// GetSettingsFor is GetSettings whose defaults explain in the workspace's
+// interface language (#622 follow-up, docs/contracts/journal/README.md): the
+// workspace's own interface-language setting, else the account's, else the
+// request's Accept-Language, negotiated against interfaceLanguages (the
+// languages the interface has), when it is an explanation language; else en.
+func GetSettingsFor(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, acceptLanguage string, interfaceLanguages []string) (Settings, error) {
+	s, stored, err := getSettings(ctx, sqlDB, userID, workspaceID)
+	if err != nil || stored {
+		return s, err
+	}
+	var settings, account sql.NullString
+	err = sqlDB.QueryRowContext(ctx, `SELECT w.settings, u.interface_language FROM workspaces w JOIN users u ON u.id = w.user_id
+		WHERE w.id = ? AND w.user_id = ?`, workspaceID, userID).Scan(&settings, &account)
+	if errors.Is(err, sql.ErrNoRows) {
+		return s, nil
+	}
+	if err != nil {
+		return Settings{}, fmt.Errorf("journal: interface language: %w", err)
+	}
+	s.ExplanationLanguage = DefaultExplanationLanguage(
+		i18n.ApplyingSetting(i18n.WorkspaceSetting(json.RawMessage(settings.String)), account.String),
+		acceptLanguage, interfaceLanguages)
+	return s, nil
+}
+
+// DefaultExplanationLanguage is the explanation language of settings never
+// stored: the interface language (the applying setting, else Accept-Language,
+// negotiated against interfaceLanguages) when ExplanationLanguages lists it,
+// else en.
+func DefaultExplanationLanguage(setting, acceptLanguage string, interfaceLanguages []string) string {
+	lang := i18n.Pick(setting, acceptLanguage, interfaceLanguages)
+	if slices.Contains(ExplanationLanguages, lang) {
+		return lang
+	}
+	return "en"
+}
+
+// getSettings reads the stored settings leniently; stored is false (and the
+// settings the English defaults) when there are none.
+func getSettings(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64) (Settings, bool, error) {
 	var s Settings
 	err := sqlDB.QueryRowContext(ctx, `SELECT guidance, explanation_language FROM journal_settings
 		WHERE user_id = ? AND workspace_id = ?`, userID, workspaceID).Scan(&s.Guidance, &s.ExplanationLanguage)
 	if errors.Is(err, sql.ErrNoRows) {
-		return Settings{ExplanationLanguage: "en"}, nil
+		return Settings{ExplanationLanguage: "en"}, false, nil
 	}
 	if err != nil {
-		return Settings{}, fmt.Errorf("journal: get settings: %w", err)
+		return Settings{}, false, fmt.Errorf("journal: get settings: %w", err)
 	}
 	if !slices.Contains(ExplanationLanguages, s.ExplanationLanguage) {
 		s.ExplanationLanguage = "en"
 	}
 	s.Guidance = cutRunes(s.Guidance, MaxGuidanceRunes)
-	return s, nil
+	return s, true, nil
 }
 
 // PutSettings validates and stores the workspace's journal settings.

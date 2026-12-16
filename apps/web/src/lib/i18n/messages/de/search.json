@@ -119,7 +119,7 @@
 	"search.photo.privacy": "Dein Server liest das Foto und löscht es sofort wieder; es bleibt nur erhalten, wenn du es an den Reader schickst. Jedes Lesen wird auf dein stündliches Limit angerechnet.",
 	"search.photo.read": "Text lesen",
 	"search.photo.readAnother": "Anderes Foto lesen",
-	"search.photo.readByAi": "Von {model} mit deinem KI-Schlüssel gelesen. Die KI kann sich verlesen: Vergleiche die Wörter mit dem Foto.",
+	"search.photo.readByAi": "Von {model} mit deinem API-Schlüssel gelesen. Die KI kann sich verlesen: Vergleiche die Wörter mit dem Foto.",
 	"search.photo.readByServer": "Von der Texterkennung dieses Servers gelesen. Sie kann sich verlesen: Vergleiche die Wörter mit dem Foto.",
 	"search.photo.readWith": "Lesen mit",
 	"search.photo.reading": "Foto wird gelesen…",

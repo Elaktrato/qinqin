@@ -32,7 +32,7 @@ A change that lowers a protection (turning the requirement off, allowing sign-in
 
 A password reset or reset link never removes two-step sign-in, and a reset link or emailed code is never accepted as a second step after itself. People whose only second step is an emailed code are protected by their mailbox alone, by construction: while email does not work they cannot sign in (503), and Admin → Email says how many people that is. Their sensitive changes (an access token, a passkey or authenticator, linking an account, the email address, restoring a backup, deleting the account, turning emailed codes off) ask for a code mailed for the change too. While email does not work, those changes are refused like their sign-in (they wait for mail, or for you to reset their two-step sign-in). Give them an authenticator app. Changing one's email address asks for the authenticator code too. A confirmed address only changes after the old address agrees through a link mailed to it and the new one is confirmed with a code (a password alone is not enough to move someone's recovery address); when it changes or is removed, open reset links are cancelled and the old address is told. A removal waits for the old address to agree; if you set the email policy to "required" before it does, the removal is cancelled instead (the link page says so), so no account loses its address under that policy. People who lost their old mailbox ask you: set the address under Server admin → Accounts (that cancels their pending change). Each step is in the audit log (`email_change_requested`, `email_change_old_confirmed`, `email_change_new_confirmed`, `email_changed`, `email_change_cancelled`, `email_change_expired`).
 
-Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Server admin → Accounts; see [Users, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
+Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Server admin → Accounts; see [Accounts, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
 
 ## Passkeys
 
@@ -73,7 +73,7 @@ see [GitHub, Discord and X](#github-discord-and-x) below).
 - **New accounts** through a service need both the registration mode (open, invite only with an invite link, or with
   approval) and the service's **Allow new accounts** switch (off by default). Such accounts have no password until
   the person sets one, and their email address is stored unverified. With approval (#379), the sign-up waits in
-  **Sign-ups** like a password one ([Admin users and registration](Admin-users-and-registration#sign-ups-admin--sign-ups));
+  **Sign-ups** like a password one ([Accounts and registration](Admin-users-and-registration#sign-ups-admin--sign-up));
   each later sign-in with the service says it still waits, and approving links the new account to the service.
 - **Groups from the service** (#379): name the service's **Groups claim** (the claim of its ID token that lists the
   person's groups, often `groups`; Keycloak needs a group mapper that adds it, Authentik and Authelia send it with the
@@ -82,7 +82,7 @@ see [GitHub, Discord and X](#github-discord-and-x) below).
   service group called `admin` gives nothing without an administrator rule. The rules apply when an account is made
   through the service (the person joins the groups, and becomes an administrator with such a rule), not at later
   sign-ins. With approval, the mapped groups are pre-selected when you approve, and an administrator rule is only
-  shown: approving never makes an administrator, so promote the account under **Users** if that is meant. Changing
+  shown: approving never makes an administrator, so promote the account under **Accounts** if that is meant. Changing
   the claim or the rules asks for your own password (and code). Deleting a group deletes its rules.
 - **Two-step sign-in:** after a service, qinqin asks for its own second step (authenticator, passkey, recovery code;
   never an emailed code). **Trust this service's two-step sign-in** (off by default) skips it: turn it on only if

@@ -123,6 +123,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 |---|---|---|
 | administrator (in running text, "ask an administrator") | die Administration / ein Admin | gender-neutral and short; labels/roles keep „Administrator“ |
 | user (admin role/list) | der Benutzer | |
+| disable / disabled / enable (an account: by an admin or by the inactivity rule) | sperren / gesperrt / entsperren | never „deaktivieren“ (2026-12-16: the user list, its filter and the sign-in error say „Gesperrt“, so the inactivity steps, their audit lines and mails do too) |
 | invite / invite link | die Einladung / der Einladungslink | |
 | reset link | der Link zum Zurücksetzen | |
 | recovery code | der Wiederherstellungscode | |
@@ -132,7 +133,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | server backup | die Serversicherung | |
 | offline reading (OCR of journal photos) | die Offline-Texterkennung | |
 | highlight / bookmark (books) | die Markierung / das Lesezeichen | |
-| AI / AI key / provider | KI / KI-Schlüssel / der Anbieter | |
+| AI / AI key / provider | KI / API-Schlüssel / der Anbieter | owner's decision 2026-12-16: „API-Schlüssel“, never „KI-Schlüssel“ (the field the key goes into says so too) |
 | study history | der Lernverlauf | |
 | Starter mode / Starter words | Starter-Modus / Starter-Wörter | feature name kept |
 | level session | die Stufen-Lernsitzung | |
@@ -333,7 +334,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Storage (admin page and section) / disk / free on the disk | der Speicherplatz / der Datenträger / frei auf dem Datenträger | Einstellungen → Admin → Speicherplatz |
 | measure / measurement / Measure again | messen / die Messung / Neu messen | status line „Wird gemessen…“ |
 | backups made before a restore / the copy | die Sicherungen vor einer Wiederherstellung / die Kopie | with a verb, use a relative clause („…, die vor einer Wiederherstellung angelegt wurden“) so „vor“ does not attach to the verb |
-| AI audio (AI voice clips kept on the server) / clear | das KI-Audio / löschen | the learner's own key is the „KI-Schlüssel“, never „API-Schlüssel“ |
+| AI audio (AI voice clips kept on the server) / clear | das KI-Audio / löschen | the learner's own key is the „API-Schlüssel“ (see AI key above) |
 | person / people (accounts in admin headings and prose) | die Person / Personen | „Nach Person“, „Alle {count} Personen anzeigen“; role and list labels stay „Benutzer“; „Benutzerdaten“ |
 | largest items | Größte Einzelposten | not „Einträge“ (dictionary, journal) and not „Elemente“ |
 | table / row (database) / write-ahead log | die Tabelle / die Zeile / das Write-Ahead-Log | |
