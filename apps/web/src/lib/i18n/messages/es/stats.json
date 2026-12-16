@@ -181,10 +181,10 @@
 	"stats.tabs.overview": "Resumen",
 	"stats.tabsLabel": "Vistas de progreso",
 	"stats.week.title": "Tu semana",
-	"stats.wordStateSummary.learning": "{count} en aprendizaje",
-	"stats.wordStateSummary.mastered": "{count} dominadas",
-	"stats.wordStateSummary.mature": "{count} maduras",
-	"stats.wordStateSummary.new": "{count} nuevas",
-	"stats.wordStateSummary.text": "{count, plural, one {# palabra: {parts}} many {# de palabras: {parts}} other {# palabras: {parts}}}",
-	"stats.wordStateSummary.young": "{count} jóvenes"
+	"stats.wordStateSummary.learning": "en aprendizaje: {count}",
+	"stats.wordStateSummary.mastered": "dominadas: {count}",
+	"stats.wordStateSummary.mature": "maduras: {count}",
+	"stats.wordStateSummary.new": "nuevas: {count}",
+	"stats.wordStateSummary.text": "{count, plural, one {# palabra ({parts})} many {# de palabras ({parts})} other {# palabras ({parts})}}",
+	"stats.wordStateSummary.young": "jóvenes: {count}"
 }

@@ -5,7 +5,7 @@
 	"search.builtWithAll": "Los {count} en la búsqueda por componentes",
 	"search.byDrawing": "Dibujar un carácter",
 	"search.byParts": "Por componentes",
-	"search.byPhoto": "Buscar con una foto",
+	"search.byPhoto": "Consultar desde una foto",
 	"search.capped": "Se muestran los primeros {count} resultados. Escribe más de la palabra o usa un filtro para acotarlos.",
 	"search.coverage.noDictionary": "No hay ningún diccionario instalado para {language}. Pide a la administración de este servidor que instale uno.",
 	"search.coverage.noDictionaryAdmin": "No hay ningún diccionario instalado para {language}. Instala uno en «Ajustes → Diccionarios y paquetes».",

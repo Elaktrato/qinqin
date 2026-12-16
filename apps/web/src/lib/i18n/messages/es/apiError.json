@@ -143,7 +143,7 @@
 	"apiError.oidcUnavailable": "Los servicios de inicio de sesión no están disponibles en este servidor.",
 	"apiError.oidcWrongAccount": "Esa era otra cuenta. Confirma con la cuenta vinculada a qinqin.",
 	"apiError.packFetchDisabled": "Este servidor no descarga paquetes (QINQIN_PACK_FETCH está desactivado).",
-	"apiError.packFetchFailed": "No se pudo descargar el paquete o no coincidía con su suma de comprobación. No se instaló nada.",
+	"apiError.packFetchFailed": "No se pudo descargar el paquete o no coincidía con su suma de verificación. No se instaló nada.",
 	"apiError.packImportRunning": "Ya se está importando un paquete. Inténtalo de nuevo cuando termine.",
 	"apiError.packInvalid": "No es un paquete válido.",
 	"apiError.packLanguageRequired": "Este diccionario Yomitan no indica para qué idioma es. Elige el idioma de estudio y vuelve a subirlo.",
