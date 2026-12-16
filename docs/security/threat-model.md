@@ -184,6 +184,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9, accepted) |
 | E | A crafted PDF, epub or subtitle file runs script on the app's origin (in the browser, where the session key and the Android bridge are) | pdf.js without system fonts, font faces or XFA and with page and image caps (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`); the CSP with no eval; Trusted Types; no HTML sink for file content | Focus area 4 |
 | D | Zip bombs, decompression and pixel bombs | Caps while reading, decoded-byte caps for images (`server/internal/imaging`), deadlines | none |
+| E | An admin's legal page (#339) runs script for every visitor, signed in or not | The Markdown is parsed into a tree and drawn as text, never as HTML (`apps/web/src/lib/branding/markdown.ts`); a link keeps only an `http:`, `https:`, `mailto:` or same-site address; the logo is redrawn as a PNG (`server/internal/branding/logo.go`) and served with `nosniff` | none |
 | I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | Focus area 2 |
 
 ### 5. Admin-only surfaces
@@ -393,7 +394,7 @@ Can a file make the server crash, hang, write outside its directory, or serve sc
 - Packs and dictionaries: `server/internal/pack`, `packs`, `dict`, `yomitan`, `lemmapack`, `datapkg`, `fonts`;
   `handlers_packs.go`, `handlers_packs_install.go`.
 - Pictures: `server/internal/images/svg.go` and `apps/web/src/lib/api/svg.ts` (the v0.8.0 stored XSS came from an
-  images pack), `server/internal/imaging`, `server/internal/avatar`.
+  images pack), `server/internal/imaging`, `server/internal/avatar`, the server logo (`server/internal/branding/logo.go`).
 - Reader input: `server/internal/library/epub`, `server/internal/library/textimport` (`html.go`, `subtitles.go`,
   `decode.go`, `fetch.go`), `server/internal/library/sources`.
 - Personal restore (`server/internal/backup/restore.go`, `handlers_backup_restore.go`): a personal archive is
@@ -426,7 +427,8 @@ Can content reach script, or a token leave the browser?
 - The CSP and Trusted Types: `server/internal/secheaders/secheaders.go`, `report.go`,
   `apps/web/src/lib/security/trustedTypes.ts`, `apps/web/src/hooks.client.ts`, `docs/contracts/headers/policy.json`.
 - Rendering of shared and pack content: shared journal entries and comments, shared notes, corrections, books in the
-  reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes.
+  reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes, the server's legal
+  pages (`apps/web/src/lib/branding/markdown.ts`, `Markdown.svelte`).
 - Files parsed in the browser: PDFs (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`), videos and subtitles
   (`apps/web/src/lib/features/reader/video/video.ts`), text imports (`apps/web/src/lib/features/reader/textImport.ts`).
 - The service worker: `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/` (`partition.ts`, `scrub.ts`,

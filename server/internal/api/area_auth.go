@@ -47,8 +47,8 @@ func (s *authAPI) routes() []route {
 		{"POST /api/account/passkeys/register/finish", s.handlePasskeyRegisterFinish, accUser, nil, noTok, ownSelf},
 		{"PATCH /api/account/passkeys/{id}", s.handleRenamePasskey, accUser, nil, noTok, ownObject},
 		{"DELETE /api/account/passkeys/{id}", s.handleRemovePasskey, accUser, nil, noTok, ownObject},
-		{"POST /api/account/passkeys/confirm/begin", s.handlePasskeyConfirmBegin, accUser, nil, noTok, ownSelf},
-		{"POST /api/account/passkeys/confirm/finish", s.handlePasskeyConfirmFinish, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/passkeys/confirm/begin", s.handlePasskeyConfirmBegin, accSession, []string{restrictionTerms}, noTok, ownSelf},
+		{"POST /api/account/passkeys/confirm/finish", s.handlePasskeyConfirmFinish, accSession, []string{restrictionTerms}, noTok, ownSelf},
 		// Sign-in providers (#337, docs/contracts/auth/oidc.json): the flow,
 		// the caller's linked accounts (another user's link answers 404) and
 		// the administrator's provider settings.
@@ -65,7 +65,7 @@ func (s *authAPI) routes() []route {
 		{"DELETE /api/admin/oidc/providers/{id}", s.handleAdminDeleteOIDC, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/auth/email-login/start", s.handleEmailLoginStart, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/email-login/verify", s.handleEmailLoginVerify, accPublic, nil, noTok, ownServer},
-		{"POST /api/auth/logout", s.handleLogout, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/auth/logout", s.handleLogout, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment, restrictionTerms}, noTok, ownSelf},
 		{"POST /api/account/password", s.handleChangePassword, accSession, []string{restrictionPasswordChange}, noTok, ownSelf},
 		{"GET /api/account/sessions", s.handleListSessions, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account/sessions/{id}", s.handleRevokeSession, accUser, nil, noTok, ownObject},
@@ -89,15 +89,18 @@ func (s *authAPI) routes() []route {
 		{"DELETE /api/account/email/change", s.handleDeleteEmailChange, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/auth/email-change/confirm", s.handleEmailChangeConfirm, accPublic, nil, noTok, ownTicket},
 		{"POST /api/auth/email-change/cancel", s.handleEmailChangeCancel, accPublic, nil, noTok, ownTicket},
-		{"GET /api/account/deletion-preview", s.handleAccountDeletionPreview, accUser, nil, noTok, ownSelf},
-		{"DELETE /api/account", s.handleDeleteAccount, accUser, nil, noTok, ownSelf},
+		{"GET /api/account/deletion-preview", s.handleAccountDeletionPreview, accSession, []string{restrictionTerms}, noTok, ownSelf},
+		{"DELETE /api/account", s.handleDeleteAccount, accSession, []string{restrictionTerms}, noTok, ownSelf},
 		{"POST /api/account/mfa/totp/setup", s.handleTOTPSetup, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/mfa/totp/confirm", s.handleTOTPConfirm, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"DELETE /api/account/mfa/totp", s.handleTOTPDisable, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/mfa/recovery-codes", s.handleRecoveryCodes, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/mfa/email", s.handleMFAEmail, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/mfa/email/confirm", s.handleMFAEmailConfirm, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
-		{"POST /api/account/confirm/code", s.handleConfirmCode, accUser, nil, noTok, ownSelf},
-		{"GET /api/auth/me", s.handleMe, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/account/confirm/code", s.handleConfirmCode, accSession, []string{restrictionTerms}, noTok, ownSelf},
+		{"GET /api/auth/me", s.handleMe, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment, restrictionTerms}, noTok, ownSelf},
+		// The terms of use (#339): the account accepts the current version; a
+		// session the terms restrict may, and is freed by it.
+		{"POST /api/account/terms", s.handleAcceptTerms, accSession, []string{restrictionTerms}, noTok, ownSelf},
 	}
 }

@@ -20,9 +20,10 @@ import (
 // let through and refuses a token itself, whatever the row's token rule
 // says (the token gate refuses one first on these noTok rows); the public
 // provider completion calls it for its link and confirm steps, where it
-// also answers 401 or the restriction's 403.
-func (s *authAPI) requireTokenManager(w http.ResponseWriter, r *http.Request) *auth.Principal {
-	p := s.requirePrincipal(w, r)
+// also answers 401 or the restriction's 403. allow names the restrictions the
+// route lets through, as its row does.
+func (s *authAPI) requireTokenManager(w http.ResponseWriter, r *http.Request, allow ...string) *auth.Principal {
+	p := s.requirePrincipal(w, r, allow...)
 	if p != nil && p.ViaToken() {
 		writeError(w, http.StatusForbidden, "token_not_allowed", "Access tokens cannot be used on this route.")
 		return nil

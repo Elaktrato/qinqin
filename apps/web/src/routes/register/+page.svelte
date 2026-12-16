@@ -9,7 +9,8 @@
 	import { readFragment } from '#lib/account/fragment.ts';
 	import { DEFAULT_POLICY, type PasswordPolicy } from '#lib/account/passwordRules.ts';
 	import PasswordRules from '#lib/account/PasswordRules.svelte';
-	import { Button, Field, PasswordField } from '#lib/ui/index.ts';
+	import { Button, CheckRow, Field, PasswordField } from '#lib/ui/index.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
 	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import { markSetupNext, tabStorage } from '#lib/starter/setupNext.ts';
 	import { useApp } from '#lib/context/context.ts';
@@ -30,6 +31,9 @@
 	// The approval mode answered: the sign-up waits for an administrator.
 	let pending = $state(false);
 	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
+	// The terms of use (#339): while the server requires them, the form asks for their acceptance.
+	let acceptTerms = $state(false);
+	const termsRequired = $derived(app.branding.termsRequired && app.branding.termsVersion > 0);
 
 	onMount(async () => {
 		// The invite token lives in the fragment: read it once, then take it out
@@ -71,11 +75,20 @@
 		if (busy) return;
 
 		error = '';
+		if (termsRequired && !acceptTerms) {
+			error = t('auth.terms.acceptFirst');
+			return;
+		}
 		busy = true;
 		// A created account goes on to Setup (Home takes the mark once it is signed in).
 		markSetupNext(tabStorage(), true);
 		try {
-			const result = await app.auth.register(username.trim(), password, { email: email.trim(), invite, website });
+			const result = await app.auth.register(username.trim(), password, {
+				email: email.trim(),
+				invite,
+				website,
+				...(termsRequired ? { acceptTerms: app.branding.termsVersion } : {})
+			});
 			// A created account is signed in and the layout guard moves it off this
 			// page; a sign-up in the approval mode waits, with nothing signed in.
 			if (result.kind === 'pending') {
@@ -86,6 +99,11 @@
 		} catch (err) {
 			markSetupNext(tabStorage(), false);
 			error = authErrorMessage(err, t('auth.register.failed'), 'register');
+			if (apiErrorBody(err)?.error === 'terms_not_accepted') {
+				// The terms changed since the page loaded: read them again before accepting.
+				acceptTerms = false;
+				void app.branding.load();
+			}
 		} finally {
 			busy = false;
 		}
@@ -170,6 +188,14 @@
 					/>
 					<PasswordRules id="register-password-rules" {password} {username} {policy} />
 				</div>
+
+				{#if termsRequired}
+					<CheckRow label={t('auth.terms.acceptLabel')} bind:checked={acceptTerms}>
+						{#snippet trail()}
+							<a href="/legal/terms" target="_blank" rel="noopener">{t('auth.terms.read')}</a>
+						{/snippet}
+					</CheckRow>
+				{/if}
 
 				{#if error}
 					<p class="error" role="alert">{error}</p>

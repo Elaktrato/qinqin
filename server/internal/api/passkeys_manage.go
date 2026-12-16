@@ -137,7 +137,7 @@ func (s *authAPI) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
 // handlePasskeyConfirmBegin serves POST /api/account/passkeys/confirm/begin
 // {}: the options of a confirmation with one of the caller's passkeys.
 func (s *authAPI) handlePasskeyConfirmBegin(w http.ResponseWriter, r *http.Request) {
-	p := s.requireTokenManager(w, r)
+	p := s.requireTokenManager(w, r, restrictionTerms) // a person held at the terms may still delete the account
 	if p == nil {
 		return
 	}
@@ -168,7 +168,7 @@ func (s *authAPI) handlePasskeyConfirmBegin(w http.ResponseWriter, r *http.Reque
 // takes as passkeyConfirmation in place of the password and code. Wrong
 // assertions spend the re-authentication budget.
 func (s *authAPI) handlePasskeyConfirmFinish(w http.ResponseWriter, r *http.Request) {
-	p := s.requireTokenManager(w, r)
+	p := s.requireTokenManager(w, r, restrictionTerms) // a person held at the terms may still delete the account
 	if p == nil {
 		return
 	}

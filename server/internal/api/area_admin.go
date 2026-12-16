@@ -29,6 +29,17 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/maintenance", s.handleGetMaintenance, accPublic, nil, noTok, ownServer},
 		{"GET /api/admin/maintenance", s.handleGetAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/maintenance", s.handlePutAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
+		// Branding and legal pages (#339, docs/contracts/branding/): what
+		// the sign-in page and every client read before anyone signs in, and
+		// the administrator's settings.
+		{"GET /api/branding", s.handleGetBranding, accPublic, nil, noTok, ownServer},
+		{"GET /api/branding/logo", s.handleGetBrandingLogo, accPublic, nil, noTok, ownServer},
+		{"GET /api/legal/{kind}", s.handleGetLegalPage, accPublic, nil, noTok, ownServer},
+		{"GET /api/admin/branding", s.handleGetAdminBranding, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/branding", s.handlePatchAdminBranding, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/branding/logo", s.handleUploadBrandingLogo, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/branding/logo", s.handleRemoveBrandingLogo, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/legal/{kind}", s.handlePutLegalPage, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},
@@ -119,7 +130,7 @@ func (s *adminAPI) routes() []route {
 		// The ticket routes are unauthenticated by design: the single-use
 		// ticket in the path is the credential, and anything but a live
 		// ticket is a 404 (a browser navigation cannot send a bearer token).
-		{"POST /api/account/export", s.handleExportStart, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/export", s.handleExportStart, accSession, []string{restrictionTerms}, noTok, ownSelf},
 		{"GET /api/account/export/{ticket}", s.handleExportDownload, accPublic, nil, noTok, ownTicket},
 		{"POST /api/account/restore", s.handleRestoreUpload, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/restore/safety-export", s.handleSafetyExportTicket, accUser, nil, noTok, ownSelf},

@@ -5,7 +5,6 @@
 	"apps/web/src/lib/widgets/edit/HomeWidgets.svelte": 1191,
 	"server/internal/announcements/announcements.go": 838,
 	"server/internal/backup/archive.go": 847,
-	"server/internal/backup/export.go": 819,
 	"server/internal/groups/groups.go": 824,
 	"server/internal/lexicon/lexicon.go": 869,
 	"server/internal/library/sources/aozora/aozora.go": 895

@@ -6,6 +6,8 @@
 	//          SignInCode, ResetPassword, ForcedPassword, TwoStepSetup, RecoveryCodes, LevelCheck).
 	// The content follows; `footer` sits at the bottom of the screen on a phone ("New here? Create an account").
 	// The title is the page's h1; focusTitle() moves focus to it after a view change, so a screen reader starts there.
+	// A server with its own branding (#339) shows its logo instead of qinqin's and its name over the title, with a band
+	// in its accent colour; the logo screens end with the links to its legal pages.
 	//
 	// API: <AuthScreen title sub? logo? back? kicker? bar? under? footer?>content</AuthScreen>
 	//   back    { href } or { onclick } (a view of the same page), with an optional label (default "Back")
@@ -16,6 +18,12 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Logo from '#lib/frame/Logo.svelte';
 	import { IconButton } from '#lib/ui/index.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import BrandLogo from '#lib/branding/BrandLogo.svelte';
+	import LegalLinks from '#lib/branding/LegalLinks.svelte';
+
+	// Tests may render a screen without the app; it then shows qinqin's own look.
+	const brand = existingApp()?.branding ?? null;
 
 	let {
 		title,
@@ -51,7 +59,14 @@
 <div class="auth auth-screen" class:with-logo={logo}>
 	{#if logo}
 		<div class="logo-head">
-			<span class="logo"><Logo size={64} /></span>
+			{#if brand?.accentColor}<span class="band" style:background={brand.accentColor} aria-hidden="true"
+				></span>{/if}
+			{#if brand?.logoUrl}
+				<span class="logo"><BrandLogo path={brand.logoUrl} alt={brand.name || t('app.name')} /></span>
+			{:else}
+				<span class="logo"><Logo size={64} /></span>
+			{/if}
+			{#if brand?.name}<p class="brand-name">{brand.name}</p>{/if}
 			<h1 tabindex="-1" bind:this={heading}>{title}</h1>
 			{#if under}{@render under()}{/if}
 			{#if sub}<p class="sub">{sub}</p>{/if}
@@ -77,7 +92,12 @@
 	<div class="body">
 		{@render children?.()}
 	</div>
-	{#if footer}<div class="footer">{@render footer()}</div>{/if}
+	{#if footer || logo}
+		<div class="footer">
+			{@render footer?.()}
+			{#if logo}<LegalLinks />{/if}
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -106,6 +126,20 @@
 		display: flex;
 		margin-bottom: var(--space-2);
 		color: var(--accent);
+	}
+	/* The server's accent colour, as a band only: no text sits on it, so any colour reads. */
+	.band {
+		width: 3rem;
+		height: 0.25rem;
+		margin-bottom: var(--space-3);
+		border-radius: var(--radius);
+	}
+	.brand-name {
+		margin: 0;
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-heavy);
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 	h1 {
 		margin: 0;
@@ -155,6 +189,8 @@
 		margin-top: var(--space-5);
 	}
 	.footer {
+		display: grid;
+		gap: var(--space-3);
 		margin-top: auto;
 		padding-top: var(--space-5);
 		text-align: center;
