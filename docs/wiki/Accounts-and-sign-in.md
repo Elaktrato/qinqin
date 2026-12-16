@@ -77,7 +77,7 @@ computer, in a password manager that syncs it, or on a security key. Only a publ
 
 ### Locked out
 
-Use a recovery code at the second step (with a lost passkey, too). If you have none, ask an administrator to reset your two-step sign-in (Admin, Users), or the server owner can run `qinqin recover --username NAME --reset-mfa` ([Backup, recovery and the command line](Admin-backup-and-recovery)). If your only second step is an emailed code and the server's email is down, you cannot sign in until mail works.
+Use a recovery code at the second step (with a lost passkey, too). If you have none, ask an administrator to reset your two-step sign-in (Server admin → Accounts), or the server owner can run `qinqin recover --username NAME --reset-mfa` ([Backup, recovery and the command line](Admin-backup-and-recovery)). If your only second step is an emailed code and the server's email is down, you cannot sign in until mail works.
 
 ## Changing your password
 

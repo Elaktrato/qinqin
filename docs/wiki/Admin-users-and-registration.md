@@ -12,7 +12,7 @@ Who may create an account:
 
 - `closed` (the default): nobody registers; administrators create accounts.
 - `invite`: only people holding an invite link.
-- `approval` (**With approval**): anyone may ask for an account, but it exists only once an administrator approves it in **Sign-ups** (below). An administrator's invite link skips the approval.
+- `approval` (**With approval**): anyone may ask for an account, but it exists only once an administrator approves it in **Sign-up** (below). An administrator's invite link skips the approval.
 - `open`: anyone who reaches the server.
 
 The **email policy** decides whether addresses are collected: `off` (the default: nothing personal is asked or shown), `optional`, or `required` (new accounts need one; existing accounts are only asked, never locked out).
@@ -84,7 +84,7 @@ Groups bring people on one server together: a family, a class, a book club, a te
 - **Create** a group with a name (unique, up to 80 characters) and a description. **Manage** opens it: rename it, change the description, **lock leaving** (members cannot leave on their own, for example a class), and allow its group admins' invite links to **create new accounts** (off by default; registration must not be closed). The list flags a group that has **no group admin**.
 - **Members**: add any account at once and choose its role, **Member** or **Group admin**; change a role or remove anyone. A group can have several group admins. **Accounts → (an account) → Groups** shows one person's groups and adds or removes them there too.
 - **Group admins** (a role below the server administrators) manage their own group on its page (`/groups/<id>`): they invite an existing account by its exact username (the person accepts or declines), remove plain members, lock or unlock leaving, edit the description and make invite links. They cannot rename or delete the group, make other group admins, reach another group, or touch anyone's account, password, two-step sign-in or deletion, and they never see anyone's decks, journal or study history; they see their members' activity as numbers ([below](#who-needs-help-admin--who-needs-help)).
-- **Invite links** of a group add their user to it. A group admin's link always expires (1 to 90 days) and works only while they are still a group admin; it creates accounts only when the group allows new accounts. An administrator's link (Admin → Invites with a group) may create accounts in any case. Members join with the link at `/groups#join=...`.
+- **Invite links** of a group add their user to it. A group admin's link always expires (1 to 90 days) and works only while they are still a group admin; it creates accounts only when the group allows new accounts. An administrator's link (Admin → Sign-up, an invite with a group) may create accounts in any case. Members join with the link at `/groups#join=...`.
 - **Leaving**: members leave a group on its page unless leaving is locked. The last group admin cannot leave; name another one first. **Deleting** a group (typed name and your password) removes its memberships and invite links, never an account or study data. A deleted account's memberships go with it; a group whose last group admin was deleted stays, without one.
 - Group admins can also write **announcements** to their group (below).
 - Making someone a group admin, allowing new accounts and deleting a group ask for your password again (below). Every change is in the audit log with who made it.
