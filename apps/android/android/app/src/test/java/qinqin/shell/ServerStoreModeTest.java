@@ -74,4 +74,13 @@ public class ServerStoreModeTest {
         ServerStore.checked(c, A, BundleMode.Compat.NO_CORS, 190);
         assertEquals(BundleMode.Compat.NO_CORS, ServerStore.compat(c, A, 100));
     }
+
+    @Test
+    public void anAnswerWithoutAContractForgetsTheOldOne() {
+        ServerStore.set(c, A);
+        ServerStore.checked(c, A, BundleMode.Compat.OK, 185);
+        ServerStore.checked(c, A, BundleMode.Compat.TOO_OLD, null);
+        assertNull(ServerStore.contract(c, A));
+        assertEquals(BundleMode.Compat.TOO_OLD, ServerStore.compat(c, A, 185));
+    }
 }

@@ -186,6 +186,7 @@ export class Session {
 			// The Android shell hears the device's outbox size after every change (#456, lib/native/handover.ts).
 			store: reportingStore(
 				createOutboxStore({ indexedDB: deps.indexedDB ?? null, local }),
+				local,
 				(n) => void reportOutbox(n)
 			),
 			now,

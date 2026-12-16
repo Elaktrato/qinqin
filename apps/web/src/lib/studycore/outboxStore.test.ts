@@ -3,7 +3,16 @@ import fixture from '../../../../../docs/contracts/pwa/outbox-v3.json';
 import { describe, expect, it } from 'vitest';
 import { isRowItem, itemKey, type EventItem, type OutboxItem, type RowItem } from './outbox';
 import fixtureV4 from '../../../../../docs/contracts/pwa/outbox-v4.json';
-import { OUTBOX_DB, OUTBOX_KEY_V2, createOutboxStore, deviceOutboxSize, reportingStore } from './outboxStore';
+import { writePending } from '#lib/features/scripts/pending.ts';
+import { setupCacheKey } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
+import {
+	OUTBOX_DB,
+	OUTBOX_KEY_V2,
+	createOutboxStore,
+	deviceOutboxSize,
+	pendingElsewhere,
+	reportingStore
+} from './outboxStore';
 
 function item(id: string, userId: number | null = 1, queuedAt = '2026-11-25T08:00:00.000Z'): EventItem {
 	return {
@@ -278,8 +287,10 @@ describe('the device outbox size for the Android shell (#456)', () => {
 
 	it('reportingStore tells the count after every change, at once on a put', async () => {
 		const counts: number[] = [];
-		const store = reportingStore(createOutboxStore({ indexedDB: new IDBFactory(), local: () => null }), (n) =>
-			counts.push(n)
+		const store = reportingStore(
+			createOutboxStore({ indexedDB: new IDBFactory(), local: () => null }),
+			() => null,
+			(n) => counts.push(n)
 		);
 		await store.load();
 		const pending = store.put(item('A'));
@@ -288,5 +299,21 @@ describe('the device outbox size for the Android shell (#456)', () => {
 		await store.remove(['A']);
 		expect(counts).toEqual([0, 1, 1, 0]);
 		expect(store.kind).toBe('indexedDB');
+	});
+});
+
+describe('what else waits to be sent (#456)', () => {
+	it('counts offline script answers and an unsaved study setup, written by their own modules', () => {
+		const local = memoryStorage();
+		const event = item('S').event;
+		writePending(local, 7, [
+			{ ...event, type: 'script' },
+			{ ...event, id: 'T', type: 'script' }
+		]);
+		local.setItem(setupCacheKey(1, 7), JSON.stringify({ raw: {}, pending: { newPerDay: 5 } }));
+		local.setItem(setupCacheKey(1, 8), JSON.stringify({ raw: {}, pending: null }));
+		local.setItem('qinqin.other', '[1,2,3]');
+		expect(pendingElsewhere(local)).toBe(3);
+		expect(pendingElsewhere(null)).toBe(0);
 	});
 });

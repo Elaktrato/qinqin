@@ -127,7 +127,9 @@ final class ServerStore {
     /** Keeps the last check's verdict (and the contract, when the answer had one) for `origin`. */
     static void checked(Context c, String origin, BundleMode.Compat compat, Integer contract) {
         SharedPreferences.Editor e = prefs(c).edit().putString(key(origin, "compat"), compat.name());
+        // An answer without a contract (a server older than contracts, or downgraded) drops the one kept before.
         if (contract != null) e.putInt(key(origin, "contract"), contract);
+        else e.remove(key(origin, "contract"));
         e.apply();
     }
 
