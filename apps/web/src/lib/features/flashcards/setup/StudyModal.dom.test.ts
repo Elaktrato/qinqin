@@ -13,7 +13,7 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 const { loadReview } = vi.hoisted(() => ({ loadReview: vi.fn() }));
 vi.mock('#lib/features/grammar/review/review.ts', () => ({ loadReview }));
 
-import { getSchemes } from '#lib/api/schemes.ts';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { Scheme } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { SESSION_CONFIG_KEY } from '../session/session';
@@ -322,6 +322,22 @@ describe('the study modal', () => {
 		saved = { ...defaultSetup(), mode: 'levels', schemeId: 3, levelName: 'N5' };
 		const dialog = await open();
 		await waitFor(() => expect(dialog.textContent).toContain('JLPT · N5'));
+	});
+
+	it('a switch in a level setup does not read the level again, so the card types do not flicker', async () => {
+		vi.mocked(getSchemes).mockResolvedValue([
+			{ id: 3, name: 'JLPT', unit: 'word', language: 'ja', levels: [{ id: 1, ord: 1, name: 'N5' }] } as Scheme
+		]);
+		saved = { ...defaultSetup(), mode: 'levels', schemeId: 3, levelName: 'N5' };
+		const dialog = await open();
+		await waitFor(() => expect(dialog.textContent).toContain('JLPT · N5'));
+		await waitFor(() => expect(getSchemeEntries).toHaveBeenCalledTimes(1));
+		const chip = (await within(dialog).findByRole('switch', { name: /^Writing/ })) as HTMLButtonElement;
+		await waitFor(() => expect(chip.disabled).toBe(false));
+		await fireEvent.click(chip);
+		await waitFor(() => expect(saved.cardTypes).toContain('writing'));
+		await tick();
+		expect(getSchemeEntries).toHaveBeenCalledTimes(1);
 	});
 
 	it('a failed scheme read keeps a level setup a level setup (review)', async () => {
