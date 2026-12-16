@@ -1,0 +1,46 @@
+name: glyph-forms
+
+# Builds the glyph-forms pack (#312) from Wikimedia Commons' Ancient Chinese characters project with
+# `go run ./tools/glyphforms` (every file's licence read from its own Commons page) and uploads the pack folder as a
+# workflow artifact, with its REPORT.md (coverage) in the job summary. Nothing is published or committed: a
+# maintainer downloads the artifact, reads its ATTRIBUTION.md and REPORT.md, and ships it as a remote pack
+# (`go run ./tools/datapacks pack`, docs/wiki/Data-and-licences.md). A pull request that changes the tool runs it too,
+# so the snapshot it would take is visible before the merge.
+on:
+  pull_request:
+    paths:
+      - server/tools/glyphforms/**
+      - server/internal/glyphforms/**
+      - .github/workflows/glyph-forms.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - uses: ./.github/actions/data-packs
+      - name: Build the pack from Commons
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/glyphforms --out "$RUNNER_TEMP/glyph-forms"
+          cat "$RUNNER_TEMP/glyph-forms/REPORT.md" "$RUNNER_TEMP/glyph-forms/ATTRIBUTION.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the pack
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: glyph-forms
+          path: ${{ runner.temp }}/glyph-forms
+          retention-days: 30

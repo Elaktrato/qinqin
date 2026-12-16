@@ -12,6 +12,7 @@ import (
 	"qinqin/internal/dict"
 	"qinqin/internal/fonts"
 	"qinqin/internal/freq"
+	"qinqin/internal/glyphforms"
 	"qinqin/internal/grammar"
 	"qinqin/internal/images"
 	"qinqin/internal/lemmapack"
@@ -287,6 +288,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return origins.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeGlyphForms,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := glyphforms.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d historical forms, %d drawings", r.Forms, r.Drawings), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return glyphforms.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 	{
