@@ -30,8 +30,8 @@ final class IncomingText {
 
     /**
      * An in-app path ("/study", "/search?q=%E4%BD%A0"): one leading slash (not "//"), printable ASCII, no backslash
-     * (also not as %5c), no dot segment ("..", "%2e": "/x/../api" must not walk out of its prefix). The same rule
-     * as routeHref in src/lib/native/incoming.ts.
+     * (also not as %5c), no dot segment ("..", "%2e": "/x/../api" must not walk out of its prefix), not the server's
+     * API ("/api", "/api/...", with or without a query or fragment). The same rule as routeHref in src/lib/native/incoming.ts.
      */
     static String route(String raw) {
         if (raw == null || raw.length() > MAX_ROUTE) return null;
@@ -40,6 +40,7 @@ final class IncomingText {
         if (raw.contains("..") || lower.contains("%2e") || lower.contains("%5c")) return null;
         String path = raw.split("[?#]", 2)[0];
         for (String segment : path.split("/", -1)) if (segment.equals(".")) return null;
+        if (path.equals("/api") || path.startsWith("/api/")) return null;
         return raw;
     }
 }

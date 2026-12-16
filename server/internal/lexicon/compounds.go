@@ -134,7 +134,7 @@ func (s Store) CompoundCandidates(ctx context.Context, language, char, exclude s
 		language, "%"+likeEscape(char)+"%", exclude, excludeID, minCompoundLength, maxCompoundLength, exclude,
 		compoundCandidates*2)
 	if err != nil {
-		return nil, fmt.Errorf("compounds of %q: %w", char, err)
+		return nil, fmt.Errorf("compounds of a %d-byte character: %w", len(char), err)
 	}
 	out := []CompoundCandidate{}
 	seen := map[int64]bool{}
@@ -151,7 +151,7 @@ func (s Store) CompoundCandidates(ctx context.Context, language, char, exclude s
 		return nil
 	})
 	if err != nil {
-		return nil, fmt.Errorf("compounds of %q: %w", char, err)
+		return nil, fmt.Errorf("compounds of a %d-byte character: %w", len(char), err)
 	}
 	return out, nil
 }
