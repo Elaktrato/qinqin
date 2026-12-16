@@ -54,6 +54,8 @@ const ALLOWED: Record<string, string> = {
 		"ts-fsrs instances by weight values (at most 16): a pure function's memo, no rows",
 	'lib/milestones/reached.ts:nextIdentity': 'a counter that tells objects apart, no data',
 	'lib/milestones/replayReached.ts:nextIdentity': 'a counter that tells objects apart, no data',
+	'lib/api/origin.ts:origin':
+		'the server origin of the web app bundled in the Android app (#456): set once before the app starts, a device setting, nothing of a user',
 	'lib/api/client.ts:observer':
 		'the one observer slot of the API client: the app context installs it at start and removes it at dispose',
 	'lib/weekly/replay.ts:replayStats': 'an operation counter the performance tests read, no user data',

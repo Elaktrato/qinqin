@@ -7,7 +7,7 @@
 // the reference test compares.
 //
 // Load fails only where a start fails today: a malformed
-// QINQIN_TRUSTED_PROXIES, QINQIN_EXTENSION_ORIGINS, QINQIN_PUBLIC_URL,
+// QINQIN_TRUSTED_PROXIES, QINQIN_EXTENSION_ORIGINS, QINQIN_APP_ORIGINS, QINQIN_PUBLIC_URL,
 // QINQIN_MAINTENANCE or its message, metrics settings, or an unreadable
 // QINQIN_COMMON_PASSWORDS_FILE. Every other wrong value is ignored with a log
 // line, as before: the section keeps the line in Warnings and the wiring step
@@ -40,6 +40,9 @@ type Config struct {
 	// ExtensionOrigins is QINQIN_EXTENSION_ORIGINS (the browser add-on's
 	// origins, #58) as api.ParseExtensionOrigins read it.
 	ExtensionOrigins []string
+	// AppOrigins is QINQIN_APP_ORIGINS (the Android app's bundled web app,
+	// #456) as api.ParseAppOrigins read it.
+	AppOrigins []string
 	// CommonPasswords is the list QINQIN_COMMON_PASSWORDS_FILE names; nil
 	// when it is unset.
 	CommonPasswords *auth.CommonPasswords
@@ -101,6 +104,9 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	}
 	if c.ExtensionOrigins, err = api.ParseExtensionOrigins(getenv("QINQIN_EXTENSION_ORIGINS")); err != nil {
 		return Config{}, fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
+	}
+	if c.AppOrigins, err = api.ParseAppOrigins(getenv("QINQIN_APP_ORIGINS")); err != nil {
+		return Config{}, fmt.Errorf("QINQIN_APP_ORIGINS: %w", err)
 	}
 	if c.CommonPasswords, err = CommonPasswords(getenv); err != nil {
 		return Config{}, err

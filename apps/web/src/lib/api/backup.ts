@@ -1,6 +1,7 @@
 import { api } from './client';
 import { uploadWithProgress, type UploadProgress } from './upload';
 import type { StageView } from '#lib/account/backupView.ts';
+import { apiUrl } from './origin';
 
 export interface TicketReply {
 	url: string;
@@ -14,7 +15,7 @@ export function requestExport(): Promise<TicketReply> {
 
 /** Starts the download: the ticket URL needs no bearer token. */
 export async function downloadMyData(
-	assign: (url: string) => void | Promise<void> = (u) => location.assign(u)
+	assign: (url: string) => void | Promise<void> = (u) => location.assign(apiUrl(u))
 ): Promise<void> {
 	const t = await requestExport();
 	await assign(t.url);

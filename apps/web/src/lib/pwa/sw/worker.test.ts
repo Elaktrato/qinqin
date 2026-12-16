@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { FakeCacheStorage } from '../../testing/fakeCaches';
 import { writePushTexts } from './pushTexts';
-import { shellLists, startWorker, type FetchEv, type SwEv, type SwScope } from './worker';
+import { apiOriginOf, shellLists, startWorker, type FetchEv, type SwEv, type SwScope } from './worker';
 
 const ORIGIN = 'https://qinqin.example';
 
@@ -200,5 +200,26 @@ describe('shellLists from $app/manifest', () => {
 			build: ['/_app/immutable/a.js'],
 			files: ['/favicon.png']
 		});
+	});
+});
+
+describe('apiOriginOf: the server a bundled web app names in the script URL (#456)', () => {
+	it('takes an exact http(s) origin other than the own', () => {
+		expect(apiOriginOf('?api=http%3A%2F%2F192.168.1.20%3A8080', 'http://localhost')).toBe(
+			'http://192.168.1.20:8080'
+		);
+	});
+
+	it('is null without one, for a bad value, or for the own origin', () => {
+		for (const search of [
+			'',
+			'?x=1',
+			'?api=',
+			'?api=http%3A%2F%2Fhost%2Fpath',
+			'?api=javascript%3Ax',
+			'?api=http%3A%2F%2Flocalhost'
+		]) {
+			expect(apiOriginOf(search, 'http://localhost')).toBeNull();
+		}
 	});
 });

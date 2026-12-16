@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { serverOrigin } from '#lib/api/origin.ts';
 	import { tick } from 'svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Dialog from '#lib/ui/Dialog.svelte';
@@ -155,7 +156,7 @@
 			</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<p>{t('settings.tokens.created.tryIt')}</p>
-			<pre class="mono">{exampleCommand(location.origin, token)}</pre>
+			<pre class="mono">{exampleCommand(serverOrigin(), token)}</pre>
 		</div>
 	{:else}
 		<form id="{uid}-form" onsubmit={submit} class="stack">

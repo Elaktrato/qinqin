@@ -1,0 +1,88 @@
+// The web app bundled in the Android app (#456) in the browser suite: the build served by a static server of its own
+// at http://localhost:<port> (the bundled page's origin, with a port), a qinqin server at http://127.0.0.1:<port> that
+// allows that origin (QINQIN_APP_ORIGINS), and a fake shell in the page whose QinqinShell.bundledServer names the
+// server, as the Android shell does on a plain-http server. Everything else of the shell answers nothing.
+
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import { extname, join, normalize } from 'node:path';
+import type { BrowserContext } from '@playwright/test';
+import { webRoot } from './build';
+
+const TYPES: Record<string, string> = {
+	'.html': 'text/html; charset=utf-8',
+	'.js': 'text/javascript; charset=utf-8',
+	'.mjs': 'text/javascript; charset=utf-8',
+	'.css': 'text/css; charset=utf-8',
+	'.json': 'application/json',
+	'.webmanifest': 'application/manifest+json',
+	'.svg': 'image/svg+xml',
+	'.png': 'image/png',
+	'.woff2': 'font/woff2',
+	'.wasm': 'application/wasm',
+	'.txt': 'text/plain; charset=utf-8'
+};
+
+export interface BundledApp {
+	/** The bundled page's origin, http://localhost:<port>. */
+	origin: string;
+	stop: () => Promise<void>;
+}
+
+/**
+ * serveBundle serves apps/web/build as Capacitor's local server does: a file by its path, any other path the app's
+ * index.html (its fallback).
+ */
+export async function serveBundle(): Promise<BundledApp> {
+	const root = join(webRoot, 'build');
+	const server: Server = createServer((req, res) => {
+		const path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+		const file = normalize(join(root, path));
+		const inside = file.startsWith(root + '/') && existsSync(file) && statSync(file).isFile();
+		const served = inside ? file : join(root, 'index.html');
+		res.writeHead(200, {
+			'content-type': TYPES[extname(served)] ?? 'application/octet-stream',
+			'cache-control': 'no-cache'
+		});
+		createReadStream(served).pipe(res);
+	});
+	await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+	const address = server.address();
+	const port = typeof address === 'object' && address !== null ? address.port : 0;
+	return {
+		origin: `http://localhost:${port}`,
+		stop: () => new Promise((resolve) => server.close(() => resolve()))
+	};
+}
+
+/**
+ * fakeShell puts a Capacitor global in every page of the context: the native platform, and plugins whose every
+ * method answers nothing, except QinqinShell.bundledServer, which names `server` (only on the bundled page, as the
+ * shell does).
+ */
+export async function fakeShell(context: BrowserContext, server: string): Promise<void> {
+	await context.addInitScript((serverOrigin) => {
+		const nothing = async () => ({});
+		const listener = async () => ({ remove: async () => undefined });
+		const plugin = (name: string) =>
+			new Proxy(
+				{},
+				{
+					get: (_target, method) => {
+						if (method === 'then') return undefined;
+						if (method === 'addListener') return listener;
+						if (name === 'QinqinShell' && method === 'bundledServer')
+							return async () => ({ server: location.hostname === 'localhost' ? serverOrigin : null });
+						return nothing;
+					}
+				}
+			);
+		const plugins: Record<string, unknown> = {};
+		(window as unknown as { Capacitor: unknown }).Capacitor = {
+			isNativePlatform: () => true,
+			getPlatform: () => 'android',
+			Plugins: new Proxy(plugins, { get: (all, name: string) => (all[name] ??= plugin(name)) }),
+			registerPlugin: (name: string) => plugin(name)
+		};
+	}, server);
+}

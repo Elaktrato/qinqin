@@ -4,6 +4,11 @@
 // sends it as X-Qinqin-Csrf on every request to its own API; while signed out it sends "-", which asks a sign-in for
 // the cookie. TOKEN_KEY is where earlier versions kept the bearer token: a token found there is used as a bearer
 // until it moves to the cookie (POST /api/auth/session/cookie, Auth.loadMe).
+//
+// The web app bundled in the Android app (#456, lib/api/origin.ts) is the exception: it reaches its plain-http server
+// cross-origin, where no cookie can carry the session, so it signs in with a bearer token kept under TOKEN_KEY, sends
+// it as Authorization and never sends X-Qinqin-Csrf (CORS does not allow it; docs/contracts/app-origin/).
+import { apiUrl, isBundled } from './origin';
 import type { ApiAnswers } from './generated/apiTypes';
 import type { AnswerFits, AnswerFitsOne, Differences } from './generated/shape';
 
@@ -161,7 +166,10 @@ export function setSessionKey(key: string): void {
 	}
 }
 
-/** setToken stores a legacy bearer token: what an earlier version kept (tests set one up); the app never writes one (#377). */
+/**
+ * setToken stores a bearer token: the session of the web app bundled in the Android app (#456), or what an earlier
+ * version kept (tests set one up). A browser never writes one (#377).
+ */
 export function setToken(token: string): void {
 	memoryKey = null;
 	remove(SESSION_KEY);
@@ -195,6 +203,10 @@ export function partitionCredential(token: string): string {
 /** The session headers of a request to the app's own API (`auth` false: as signed out). */
 export function sessionHeaders(path: string, auth = true): Record<string, string> {
 	if (!isOwnApiPath(path)) return {};
+	if (isBundled()) {
+		const token = auth ? getLegacyToken() : null;
+		return token !== null ? { authorization: `Bearer ${token}` } : {};
+	}
 	if (!auth) return { [CSRF_HEADER]: NO_SESSION };
 	const key = getSessionKey();
 	if (key !== null) return { [CSRF_HEADER]: key };
@@ -248,7 +260,7 @@ async function request(path: string, options: ApiOptions): Promise<Response> {
 
 	let response: Response;
 	try {
-		response = await fetch(path, {
+		response = await fetch(apiUrl(path), {
 			method: options.method ?? (hasBody ? 'POST' : 'GET'),
 			headers,
 			body: hasBody ? (isForm ? (options.body as FormData) : JSON.stringify(options.body)) : undefined,

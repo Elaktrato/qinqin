@@ -105,6 +105,9 @@
 #                    browsers. "none" = no add-on. Or a comma list of exact
 #                    chrome-extension://<id> and moz-extension://<uuid>
 #                    addresses (Firefox: each installation has its own).
+#   QINQIN_APP_ORIGINS  which addresses the Android app's built-in web app may
+#                    call the API from (CORS; used on plain-http servers).
+#                    Empty = http://localhost (the Android app). "none" = off.
 #   QINQIN_AUTO_SEED  0, false or off stops the first start from installing the
 #                    bundled packs (default on; the demo packs are never
 #                    installed this way). See the wiki page Admin-deploying,
@@ -173,6 +176,7 @@ services:
       QINQIN_AI_PROVIDER: ${QINQIN_AI_PROVIDER:-}
       QINQIN_TRUSTED_PROXIES: ${QINQIN_TRUSTED_PROXIES:-none}
       QINQIN_EXTENSION_ORIGINS: ${QINQIN_EXTENSION_ORIGINS:-}
+      QINQIN_APP_ORIGINS: ${QINQIN_APP_ORIGINS:-}
       QINQIN_UPDATE_TOKEN: ${QINQIN_UPDATE_TOKEN:-}
       # The image this container runs, so Settings, Admin, Updates knows its tag.
       QINQIN_IMAGE: ${QINQIN_IMAGE:-ghcr.io/elaktrato/qinqin:latest}
