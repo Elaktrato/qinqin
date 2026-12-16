@@ -107,8 +107,10 @@ echo "== JDK $java_major ($JAVA_HOME), SDK $sdk, build-tools $bt_version"
 # --- install, test, sync (no secrets in this environment) -----------------------------------------------------
 # apps/web first: the Android tests and build:web import its sources, and its tsconfig.json extends $app/tsconfig,
 # which only `svelte-kit sync` writes (into apps/web/.svelte-kit). A fresh checkout of the tag has neither that nor
-# apps/web/node_modules (CI sets apps/web up in its own jobs). Both are gitignored, so the tree stays clean.
-(cd "$repo/apps/web" && npm ci && npx --no-install svelte-kit sync)
+# apps/web/node_modules (CI sets apps/web up in its own jobs). The APK also carries the built web app (#456:
+# plain-http servers run it from http://localhost), which `npm run sync` copies from apps/web/build. All of these
+# are gitignored, so the tree stays clean.
+(cd "$repo/apps/web" && npm ci && npx --no-install svelte-kit sync && npm run build)
 cd "$android_dir"
 npm ci
 npm test

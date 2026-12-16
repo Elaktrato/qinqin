@@ -14,7 +14,7 @@ Fixtures:
 Public, `Cache-Control: no-store`. `{app, version, contract, bridge}`: `app` is always `"qinqin"` (the "this is
 qinqin" signal for a shell's first-run screen), `version` the release without its `v` or `dev`, `contract` and
 `bridge` below. A full session adds `commit` and `buildDate` (the commit's date, RFC 3339 UTC; both may be empty).
-No CORS: a native shell calls it with its HTTP plugin, not from the WebView origin.
+CORS only for the Android app origin (`QINQIN_APP_ORIGINS`, contract 182, `docs/contracts/app-origin/`): the shell checks it natively with `Origin: http://localhost` and reads `Access-Control-Allow-Origin` to decide whether a plain-http server can serve the bundled web app; no other origin gets CORS.
 
 ## Contract version
 

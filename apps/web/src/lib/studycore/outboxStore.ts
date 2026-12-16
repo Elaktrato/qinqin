@@ -326,3 +326,14 @@ class IdbStore implements OutboxStore {
 export function createOutboxStore(deps: OutboxStoreDeps): OutboxStore {
 	return deps.indexedDB === null ? new LocalStore(deps.local) : new IdbStore(deps.indexedDB, deps.local);
 }
+
+/**
+ * deviceOutboxSize: how many items wait in this origin's outbox, for every user (not only the signed-in one). The
+ * Android app moves a plain-http server between its own web app and the one built into the APK, whose data live in
+ * different origins, only while this is 0 (#456, lib/native/handover.ts).
+ */
+export async function deviceOutboxSize(deps: OutboxStoreDeps): Promise<number> {
+	const store = createOutboxStore(deps);
+	await store.load();
+	return store.items().length;
+}

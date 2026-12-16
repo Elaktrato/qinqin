@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #35, #36, #37, #148, #283, #459, #468. A merge from one of these issues that changes what this record names updates the record.
+Touched by: #35, #36, #37, #148, #283, #456, #459, #468. A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 
@@ -17,15 +17,16 @@ UI in native code.
 ## Decision
 
 - **The shell is a Capacitor project, `apps/android`.** It bundles one small page, the first-run "Server
-  address" screen (`apps/android/src/firstrun/`), and loads **the web app from the user's own server**, never a
-  copy in the APK. The server's API is reached with relative paths from its own origin: no CORS, and the web
-  app's version is always the server's. Native code is added only where a WebView falls short, through
-  Capacitor plugins.
+  address" screen (`apps/android/src/firstrun/`), and loads **the web app from the user's own server**: the
+  server's API is reached with relative paths from its own origin, no CORS, and the web app's version is the
+  server's. The one exception is a plain-http server on the local network, which gets the copy of the web app
+  built into the APK (#456, below). Native code is added only where a WebView falls short, through Capacitor
+  plugins.
 - **Loading from a runtime address.** Capacitor's `server.url` is a build-time value, so MainActivity
   (`apps/android/android/app/src/main/java/qinqin/shell/MainActivity.java`) builds Capacitor's configuration on every start:
   with a saved server, the server URL is that origin; without one (first run, after Change server, or when the
-  saved server failed to load) it is the bundled screen at `https://localhost`, which gets the failure kind in
-  its query. The address is kept in private SharedPreferences (`ServerStore.java`) and changed only through
+  saved server failed to load) it is the bundled screen at `http://localhost/first-run/index.html` (Capacitor's
+  local server, scheme http, `ShellConfig.java`), which gets the failure kind in its query. The address is kept in private SharedPreferences (`ServerStore.java`) and changed only through
   the shell's own plugin `QinqinShell` (`ShellPlugin.java`), which restarts the activity.
 - **The bridge is for one origin.** Capacitor injects its bridge with a document-start script and a message
   listener limited to the allowed origin rules, which here are the server's origin and the bundled screen's;
@@ -45,6 +46,20 @@ UI in native code.
   (an HTTP error for the first page, or on an online start a native `GET /api/version` re-check, `ServerCheck.java`,
   that is not `"app": "qinqin"`) gets the same screen (`error=notQinqin`); a failure to reach it at all never does.
   A launcher shortcut "Change server" (long-press the icon) forgets the address from outside the web app.
+- **Plain-http servers get the web app from the APK (#456, `docs/contracts/app-origin/`).** A plain-http origin is
+  no secure context, so the server's own web app there gets no service worker and no offline start. For a saved
+  server that is http on a private, non-loopback host (`BundleMode.eligible`), the shell runs the web app built
+  into the APK (`apps/android/scripts/build-first-run.mjs` copies `apps/web/build` into `www/` with a meta CSP from
+  `apps/web/scripts/android-bundle.mjs`, and writes `www/bundle.json` with the contract it was built against) at
+  `http://localhost`, a secure context. That page reaches the server cross-origin (`lib/api/origin.ts`, told the
+  server by `QinqinShell.bundledServer`) with a bearer session token and no cookie; the server allows the app
+  origin by CORS (`QINQIN_APP_ORIGINS`, default `http://localhost`). https servers and loopback servers keep the
+  server's web app. The native `/api/version` re-check sends `Origin: http://localhost` and stores whether the
+  server allows it and its contract (`ServerCheck.java`, `ServerStore.checked`); a server that refuses the origin
+  or is older than the bundle's contract gets its own web app again. The two web apps keep their data in different
+  origins, so the mode changes only once the web app of the current mode reported an empty outbox
+  (`QinqinShell.reportOutbox`, `lib/native/handover.ts`), or on a fresh save (`BundleMode.decide`). The bundled
+  page is not the first-run screen: it cannot call setServer or retry.
 - **`apps/web/src/lib/native` is the web app's only door to the shell.** Every function does nothing in a
   normal browser (it checks `window.Capacitor.isNativePlatform()`), and nothing else in the web app mentions
   the shell or the global. It imports **no `@capacitor/*` package**: the same build runs in browsers, and the
@@ -80,7 +95,8 @@ UI in native code.
   never refuses a shell, and the shell never refuses a server. The web app raises the level when it starts to
   rely on a shell behaviour an older shell lacks.
 - **Offline and storage stay in the WebView (#35, measured in an emulator, `docs/superpowers/specs/2026-11-23-android-shell-design.md`).**
-  The service worker registers over `http://localhost` or https and the app starts offline from its cache; the
+  The service worker registers over `http://localhost` or https (and, for a plain-http server, in the bundled web app
+  at `http://localhost`, its script URL naming the API origin) and the app starts offline from its cache; the
   quota is about 60 % of the disk and the web app stores 5 to 20 MB, so there is no native file storage. The session
   token stays in `localStorage` (no Keystore plugin). The manifest declares the network-state permission so the page's
   online and offline events fire. The emulator job (`.github/workflows/android-emulator.yml`) is the only place
@@ -168,8 +184,9 @@ UI in native code.
 
 - A web app release reaches every phone with no app release; an old shell with a new server is told so.
 - A native piece is a new plugin plus one function in `lib/native`; the rest of the web app stays unaware.
-- The service worker (offline) needs a secure context, so a server on plain http gets no offline start in the app
-  either.
+- The service worker (offline) needs a secure context, so a plain-http server gets the bundled web app, whose
+  version is the APK's: an app update is needed for its web changes, and a server older than the bundle's contract
+  falls back to its own web app (no offline start).
 - The package id is a placeholder (`apps/android/identity.json`) the owner must confirm before the first release.
 - The server needs no change; a Content-Security-Policy added later does not block the bridge (it is injected by
   the WebView, not by the page) but must allow what the web app itself needs.
@@ -190,7 +207,7 @@ Not allowed:
 
 - Importing `@capacitor/*` anywhere in `apps/web`, or reading `window.Capacitor` outside `lib/native`.
 - A screen in native code other than the first-run screen.
-- Serving the web app from the APK, or giving the bridge to another origin (Capacitor's allowNavigation setting, extra allowed origin rules).
+- Serving the web app from the APK to an https or loopback server, or giving the bridge to another origin (Capacitor's allowNavigation setting, extra allowed origin rules).
 - Behaviour that changes in a browser because of the shell code.
 
 ## Enforcement
@@ -204,7 +221,8 @@ Not allowed:
   `docs/contracts/version/bridge-compat.json`), `main.dom.test.ts` and `style.test.ts` (the house-theme colours
   against `apps/web/src/lib/theme/fallback.ts`) cover the first-run screen;
   `apps/android/android/app/src/test/java/qinqin/shell/ServerStoreTest.java` covers the address guard and the cleartext
-  rule, `ServerCheckTest.java` the not-qinqin classification, `LoadFailureTest.java` the retry-or-error rule for a
+  rule, `ServerCheckTest.java` the not-qinqin classification, `BundleModeTest.java` the bundled-mode rule and its outbox
+  handover, `apps/android/src/bundle.test.ts` the bundled index.html and its CSP, `LoadFailureTest.java` the retry-or-error rule for a
   failed load. The build workflow runs the first-run screen's tests; the
   emulator job runs the Java tests.
 - Review: that no allowNavigation or a second server URL is added in MainActivity, and that a new overlay is

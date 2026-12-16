@@ -14,6 +14,7 @@ import java.util.Locale;
  *   console messages it forwards to logcat (intended); the shell's own android.util.Log calls are not affected.
  * - WebView remote debugging: the Builder's own default (debuggable builds), stated here.
  * - No mixed content.
+ * - The bundled pages are served at http://localhost (#456, BundleMode).
  * - The WebView's background is qinqin's Day / Night chrome (R.color.qq_chrome, the colour of the window behind it),
  *   so the frames before the page paints match the splash screen and the window instead of being white.
  */
@@ -26,6 +27,9 @@ final class ShellConfig {
             .setLoggingEnabled(debuggable)
             .setWebContentsDebuggingEnabled(debuggable)
             .setAllowMixedContent(false)
+            // The bundled pages (the first-run screen and, on a plain-http server, the web app, #456) at http://localhost:
+            // a secure context for the service worker, from which a request to an http server is not mixed content.
+            .setAndroidScheme("http")
             .setBackgroundColor(webColor(chromeColor));
     }
 

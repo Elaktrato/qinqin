@@ -3,6 +3,7 @@
 	"settings.about.data": "Dictionary data comes from",
 	"settings.about.source": "Source code",
 	"settings.about.sourceSub": "Open source",
+	"settings.about.updateApp": "This server is newer than the app. Update the app to get its latest features.",
 	"settings.account.avatar.camera": "Take a photo",
 	"settings.account.avatar.choose": "Choose a picture",
 	"settings.account.avatar.cropArea": "Crop your picture",

@@ -28,7 +28,8 @@ import com.getcapacitor.annotation.PermissionCallback;
 /**
  * qinqin's own tiny Capacitor plugin ("QinqinShell"): the saved server address, "Change server", Android 17's local
  * network permission for a server on the home network (#459, LocalNetwork), the colour behind the system bars, the
- * home-screen widget's counts (#468, StudyWidget) and the keyboard for a focused field, plus keep-awake and vibration. The other pieces of the shell are their own plugins
+ * home-screen widget's counts (#468, StudyWidget) and the keyboard for a focused field, plus keep-awake and vibration,
+ * and the bundled web app's server and outbox reports (#456, BundleMode). The other pieces of the shell are their own plugins
  * (SpeechPlugin, FilesPlugin, SharePlugin, NotificationsPlugin), registered in MainActivity; the rest is stock
  * Capacitor (App, ...).
  */
@@ -84,6 +85,42 @@ public class ShellPlugin extends Plugin {
         }
         call.resolve();
         reload();
+    }
+
+    /**
+     * `{server, newerServer}` for the web app bundled in the APK (#456): the saved server it reaches, and whether the
+     * server's contract (at the last check) is newer than the one the bundled web app was built against, so a newer app
+     * may exist. `{server: null}` on any other page: the first-run screen and a server's own page have none.
+     */
+    @PluginMethod
+    public void bundledServer(PluginCall call) {
+        JSObject r = new JSObject();
+        String server = getActivity() instanceof MainActivity ? ((MainActivity) getActivity()).bundledServer() : null;
+        if (server == null) {
+            r.put("server", org.json.JSONObject.NULL);
+            call.resolve(r);
+            return;
+        }
+        Integer bundled = BundleInfo.contract(getContext());
+        Integer serverContract = ServerStore.contract(getContext());
+        r.put("server", server);
+        r.put("newerServer", bundled != null && serverContract != null && serverContract > bundled);
+        call.resolve(r);
+    }
+
+    /**
+     * `{count}`: how many items wait in the outbox of the running web app (lib/native/handover.ts). The shell moves a
+     * server between its own web app and the bundled one only once the one in use has nothing waiting (BundleMode).
+     */
+    @PluginMethod
+    public void reportOutbox(PluginCall call) {
+        Integer count = call.getInt("count");
+        if (count == null || count < 0) {
+            call.reject("count must be 0 or more");
+            return;
+        }
+        if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).reportOutbox(count);
+        call.resolve();
     }
 
     /** `{state}`: "granted" (always, below Android 17), "prompt" or "denied" (LocalNetwork.state). */

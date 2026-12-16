@@ -80,7 +80,7 @@ A browser allows offline use only over https (or on the same computer), so the s
 
 What differs from an https server:
 
-- **The version.** The built-in web app is the app's version, not the server's: new features arrive with an app update. When the server is too old for it, the app uses the server's own web app (online only, as before) and says so; when the server is newer, the built-in one keeps working and Settings, About and licences suggests updating the app.
+- **The version.** The built-in web app is the app's version, not the server's: new features arrive with an app update. When the server is too old for it (or refuses the app, see `QINQIN_APP_ORIGINS`), the app uses the server's own web app (online only, as before); when the server is newer, the built-in one keeps working and Settings, About and licences suggests updating the app.
 - **The session.** It signs in with a session token kept in the app's private storage instead of the cookie (the cookie cannot reach a server at another address). It is the same session as anywhere else: signing out, ending it in Settings, sessions, or an administrator ends it.
 - **The server** must allow the app's address, which it does unless its administrator turned it off ([`QINQIN_APP_ORIGINS`](Admin-environment-variables)).
 - Passkeys and sign-in providers are not offered in the app in either case.

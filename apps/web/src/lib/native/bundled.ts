@@ -35,3 +35,20 @@ export async function bundledServer(
 		return null;
 	}
 }
+
+/**
+ * appOutdated: the bundled web app runs against a server whose contract is newer than the one it was built against
+ * (the shell compares them after its /api/version check). It keeps working; Settings → About suggests an app update.
+ */
+export async function appOutdated(
+	here: string = typeof location === 'undefined' ? '' : location.origin
+): Promise<boolean> {
+	if (!isBundledPage(here)) return false;
+	const shell = shellPlugin();
+	if (shell === null) return false;
+	try {
+		return (await shell.bundledServer())?.newerServer === true;
+	} catch {
+		return false;
+	}
+}

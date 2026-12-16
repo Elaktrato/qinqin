@@ -4,7 +4,8 @@
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { APP_NAME } from '#lib/frame/app.ts';
-	import { isShell, startIncoming, startNative, type IncomingHandle } from '#lib/native/index.ts';
+	import { isShell, reportOutbox, startIncoming, startNative, type IncomingHandle } from '#lib/native/index.ts';
+	import { deviceOutboxSize } from '#lib/studycore/outboxStore.ts';
 	import { setDevicePort } from '#lib/reminders/device/port.ts';
 	import { shellPort } from '#lib/reminders/device/shellPort.ts';
 	import { catalogueLanguage, getLanguage, t } from '#lib/i18n/index.ts';
@@ -44,7 +45,7 @@
 	import '#lib/fonts/hanzi.css';
 	import { existingApp, provideApp } from '#lib/context/context.ts';
 	import { createAppContext } from '#lib/context/app.svelte.ts';
-	import { browserDeps } from '#lib/context/deps.ts';
+	import { browserDeps, webIndexedDB, webStorage } from '#lib/context/deps.ts';
 
 	// The tab's app context (record 0009): a test may provide one; otherwise
 	// the root layout creates it and disposes it when it unmounts.
@@ -327,6 +328,19 @@
 		const current = session;
 		if (current === null || !current.workspaces.loaded || app.auth.restriction !== null) return;
 		return untrack(() => startReminders(current));
+	});
+
+	// The Android app changes a plain-http server between its own web app and the one in the APK only while nothing
+	// waits in the outbox here (#456, lib/native/handover.ts): told at start and whenever the waiting count changes.
+	$effect(() => {
+		void app.offline.queued;
+		if (!isShell()) return;
+		untrack(
+			() =>
+				void deviceOutboxSize({ indexedDB: webIndexedDB(), local: () => webStorage('localStorage') })
+					.then(reportOutbox)
+					.catch(() => undefined)
+		);
 	});
 
 	// The Android home-screen widget (#468): the current workspace's counts handed to the shell (lib/home/phoneWidget),

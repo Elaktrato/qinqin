@@ -12,6 +12,14 @@ final class ServerStore {
     private static final String FILE = "qinqin_shell";
     private static final String KEY_SERVER = "server_url";
     private static final String KEY_LAST = "last_url";
+    // The bundled web app's mode for the saved server (#456, BundleMode): the mode it last ran in ("new" after a save,
+    // nothing for a server saved before #456: SERVER), what each mode's web app last reported waiting in its outbox,
+    // and the verdict and contract of the last check. All of it belongs to the saved server: a save or a clear drops it.
+    private static final String KEY_MODE = "bundle_mode";
+    private static final String KEY_OUTBOX_SERVER = "outbox_server";
+    private static final String KEY_OUTBOX_BUNDLED = "outbox_bundled";
+    private static final String KEY_COMPAT = "bundle_compat";
+    private static final String KEY_CONTRACT = "server_contract";
 
     /** Set when the saved server could not be reached: the next load shows the first-run screen with this kind. */
     private static volatile String pendingError = null;
@@ -34,13 +42,68 @@ final class ServerStore {
     }
 
     static void set(Context c, String url) {
-        prefs(c).edit().putString(KEY_SERVER, url).putString(KEY_LAST, url).apply();
+        dropMode(prefs(c).edit()).putString(KEY_SERVER, url).putString(KEY_LAST, url).putString(KEY_MODE, "new").apply();
         pendingError = null;
     }
 
     static void clear(Context c) {
-        prefs(c).edit().remove(KEY_SERVER).apply();
+        dropMode(prefs(c).edit()).remove(KEY_SERVER).apply();
         pendingError = null;
+    }
+
+    private static SharedPreferences.Editor dropMode(SharedPreferences.Editor e) {
+        return e.remove(KEY_MODE).remove(KEY_OUTBOX_SERVER).remove(KEY_OUTBOX_BUNDLED).remove(KEY_COMPAT).remove(KEY_CONTRACT);
+    }
+
+    /** The mode the saved server last ran in: null after a fresh save, SERVER for a server saved before #456. */
+    static BundleMode.Mode lastMode(Context c) {
+        return modeOf(prefs(c).getString(KEY_MODE, null));
+    }
+
+    static BundleMode.Mode modeOf(String stored) {
+        if ("new".equals(stored)) return null;
+        return "bundled".equals(stored) ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
+    }
+
+    /** Records the mode this start runs in; an outbox report of the other mode no longer applies to it. */
+    static void ranIn(Context c, BundleMode.Mode mode) {
+        SharedPreferences p = prefs(c);
+        if (modeOf(p.getString(KEY_MODE, null)) == mode && p.contains(KEY_MODE)) return;
+        p.edit().putString(KEY_MODE, mode == BundleMode.Mode.BUNDLED ? "bundled" : "server")
+            .remove(mode == BundleMode.Mode.BUNDLED ? KEY_OUTBOX_BUNDLED : KEY_OUTBOX_SERVER)
+            .apply();
+    }
+
+    /** What the web app of `mode` last reported waiting in its outbox, or null. */
+    static Integer outbox(Context c, BundleMode.Mode mode) {
+        String key = mode == BundleMode.Mode.BUNDLED ? KEY_OUTBOX_BUNDLED : KEY_OUTBOX_SERVER;
+        SharedPreferences p = prefs(c);
+        return p.contains(key) ? p.getInt(key, -1) : null;
+    }
+
+    static void reportOutbox(Context c, BundleMode.Mode mode, int count) {
+        prefs(c).edit().putInt(mode == BundleMode.Mode.BUNDLED ? KEY_OUTBOX_BUNDLED : KEY_OUTBOX_SERVER, count).apply();
+    }
+
+    static BundleMode.Compat compat(Context c) {
+        try {
+            return BundleMode.Compat.valueOf(prefs(c).getString(KEY_COMPAT, "UNKNOWN"));
+        } catch (IllegalArgumentException e) {
+            return BundleMode.Compat.UNKNOWN;
+        }
+    }
+
+    /** The server's contract at the last check, or null. */
+    static Integer contract(Context c) {
+        SharedPreferences p = prefs(c);
+        return p.contains(KEY_CONTRACT) ? p.getInt(KEY_CONTRACT, 0) : null;
+    }
+
+    /** Keeps the last check's verdict (and the contract, when the answer had one) for the saved server. */
+    static void checked(Context c, BundleMode.Compat compat, Integer contract) {
+        SharedPreferences.Editor e = prefs(c).edit().putString(KEY_COMPAT, compat.name());
+        if (contract != null) e.putInt(KEY_CONTRACT, contract);
+        e.apply();
     }
 
     /**

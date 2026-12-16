@@ -3,10 +3,11 @@
 // allows that origin (QINQIN_APP_ORIGINS), and a fake shell in the page whose QinqinShell.bundledServer names the
 // server, as the Android shell does on a plain-http server. Everything else of the shell answers nothing.
 
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import type { BrowserContext } from '@playwright/test';
+import { bundledIndexHtml } from '../../scripts/android-bundle.mjs';
 import { webRoot } from './build';
 
 const TYPES: Record<string, string> = {
@@ -31,20 +32,24 @@ export interface BundledApp {
 
 /**
  * serveBundle serves apps/web/build as Capacitor's local server does: a file by its path, any other path the app's
- * index.html (its fallback).
+ * index.html (its fallback). index.html is the APK's copy, with the meta CSP the Android build writes into it
+ * (scripts/android-bundle.mjs), so the suite runs under the bundled page's policy.
  */
 export async function serveBundle(): Promise<BundledApp> {
 	const root = join(webRoot, 'build');
+	const index = join(root, 'index.html');
+	const page = bundledIndexHtml(readFileSync(index, 'utf8'));
 	const server: Server = createServer((req, res) => {
 		const path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
 		const file = normalize(join(root, path));
 		const inside = file.startsWith(root + '/') && existsSync(file) && statSync(file).isFile();
-		const served = inside ? file : join(root, 'index.html');
+		const served = inside ? file : index;
 		res.writeHead(200, {
 			'content-type': TYPES[extname(served)] ?? 'application/octet-stream',
 			'cache-control': 'no-cache'
 		});
-		createReadStream(served).pipe(res);
+		if (served === index) res.end(page);
+		else createReadStream(served).pipe(res);
 	});
 	await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
 	const address = server.address();
@@ -58,7 +63,7 @@ export async function serveBundle(): Promise<BundledApp> {
 /**
  * fakeShell puts a Capacitor global in every page of the context: the native platform, and plugins whose every
  * method answers nothing, except QinqinShell.bundledServer, which names `server` (only on the bundled page, as the
- * shell does).
+ * shell does), and QinqinShell.reportOutbox, which keeps the last count in `window.qinqinOutbox`.
  */
 export async function fakeShell(context: BrowserContext, server: string): Promise<void> {
 	await context.addInitScript((serverOrigin) => {
@@ -73,6 +78,11 @@ export async function fakeShell(context: BrowserContext, server: string): Promis
 						if (method === 'addListener') return listener;
 						if (name === 'QinqinShell' && method === 'bundledServer')
 							return async () => ({ server: location.hostname === 'localhost' ? serverOrigin : null });
+						if (name === 'QinqinShell' && method === 'reportOutbox')
+							return async ({ count }: { count: number }) => {
+								(window as unknown as { qinqinOutbox?: number }).qinqinOutbox = count;
+								return {};
+							};
 						return nothing;
 					}
 				}

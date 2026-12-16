@@ -26,6 +26,8 @@ export async function changeServer(): Promise<void> {
 
 // The rest of the door, one module per piece of the phone (plan 2026-11-25-native-features).
 export { keepAwake } from './awake';
+export { appOutdated } from './bundled';
+export { reportOutbox } from './handover';
 export { downloadUrl, saveFile, type SaveResult } from './files';
 export { buzzOnGrade, GRADE_HAPTICS_KEY, hapticsAvailable, readGradeHaptics } from './haptics';
 export { lookupHref, routeHref, startIncoming, type IncomingHandle } from './incoming';

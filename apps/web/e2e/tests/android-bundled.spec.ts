@@ -56,6 +56,11 @@ test('the bundled web app signs in cross-origin, studies offline and sends each 
 		const cookie = r.headers()['cookie'];
 		if (cookie) cookies.push(`${r.method()} ${r.url()}`);
 	});
+	// The page runs under the bundled index.html's meta CSP: nothing it does may be refused by it.
+	const refused: string[] = [];
+	page.on('console', (m) => {
+		if (/Content Security Policy/i.test(m.text())) refused.push(m.text());
+	});
 
 	await page.goto(`${bundle.origin}/login`);
 	await page.getByLabel('Username').fill(learner.username);
@@ -96,12 +101,16 @@ test('the bundled web app signs in cross-origin, studies offline and sends each 
 	}
 	await expect(page.getByText('2 reviews are saved on this device')).toBeVisible();
 	expect(await learner.api.reviews(ws)).toHaveLength(0);
+	// The shell hears the outbox size, which keeps it from switching web apps while reviews wait.
+	await expect.poll(() => page.evaluate(() => (window as unknown as { qinqinOutbox?: number }).qinqinOutbox)).toBe(2);
 
 	// Back online: the reviews leave once.
 	await context.setOffline(false);
 	await expect(page.getByText('Everything saved offline is sent.')).toBeVisible();
 	await expect.poll(async () => (await learner.api.reviews(ws)).length).toBe(2);
+	await expect.poll(() => page.evaluate(() => (window as unknown as { qinqinOutbox?: number }).qinqinOutbox)).toBe(0);
 	await page.reload();
 	await expect.poll(async () => (await learner.api.reviews(ws)).length).toBe(2);
 	expect(cookies, 'requests that carried a cookie').toEqual([]);
+	expect(refused, 'requests the bundled CSP refused').toEqual([]);
 });
