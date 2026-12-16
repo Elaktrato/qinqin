@@ -17,6 +17,10 @@ Manifest fields:
 | `attribution` | yes | who made it, with a link where there is one |
 | `notice` | no | longer caveats shown on the Sources page, for dictionary, frequency, levels and sentences packs: plain text, paragraphs separated by a blank line, links only as `[text](https://…)` (https only), no bidi embedding, override or isolate characters, at most 4,000 bytes. The server rejects a pack whose notice breaks these rules, and `node scripts/check-sources.mjs` checks the committed manifests. A sentences pack's notice is validated the same way, stored with the pack's registry row (migration 027) and shown in the Sources page's Sentences section |
 
+The large packs built from upstream data are also published as zips on `data-*` releases and pinned in
+`remote-packs.tsv` (#421): `make data` downloads and checks them (`server/tools/datapacks`;
+[Data and licences](../../docs/wiki/Data-and-licences.md#remote-packs-release-assets)).
+
 `license` and `attribution` are checked for every pack here and in
 `plugins/samples/`, and every pack in this directory must be named in
 `docs/sources.md` (`node scripts/check-sources.mjs`, run in CI). Changing a

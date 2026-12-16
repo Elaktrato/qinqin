@@ -2,6 +2,7 @@
 // down and Add are real buttons; focus stays sensible and every change is announced; every change saves at once (the
 // same `home-layout` row); a wide screen has a side panel (hidden widgets, the bottom bar), a phone a sheet and a
 // Bottom bar section; a pointer drag reorders and drops a hidden widget at a place.
+import { browserTimers } from '#lib/context/deps.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
@@ -57,6 +58,12 @@ beforeEach(() => {
 	save = vi.fn(async () => {});
 	phoneScreen(false);
 });
+/** The long press runs on the session's timers: here the environment's, which vi's fake timers drive. */
+function fakeTimersContext(): void {
+	ctx = testContext({ deps: { timers: browserTimers } });
+	ctx.session.features.set({ list: [], status: 'ready' });
+}
+
 afterEach(() => {
 	cleanup();
 	vi.unstubAllGlobals();
@@ -535,6 +542,7 @@ describe('Edit mode: the pointer drag', () => {
 
 	it('on a touch screen a finger on a hidden widget scrolls; holding it (or taking its handle) drags', async () => {
 		vi.useFakeTimers();
+		fakeTimersContext();
 		try {
 			mount();
 			await edit();
@@ -631,6 +639,7 @@ describe('Edit mode (phone)', () => {
 
 	it('a long press on a card starts the drag; moving first is a scroll', async () => {
 		vi.useFakeTimers();
+		fakeTimersContext();
 		try {
 			mount();
 			await edit();

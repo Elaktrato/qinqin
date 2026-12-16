@@ -40,6 +40,13 @@ export function previewWidgets(onHome: WidgetDef[], drag: Drag | null): WidgetDe
 	return onHome;
 }
 
+/** A stored widget kept away by a switched-off feature, with that feature's name. */
+export interface ParkedWidget {
+	id: string;
+	title: string;
+	feature: string;
+}
+
 function ownerLabel(owner: string): string {
 	if (owner === 'core') return t('settings.home.core');
 	return coreFeatures.find((f) => f.id === owner)?.title ?? owner;
@@ -49,10 +56,7 @@ function ownerLabel(owner: string): string {
  * Stored ids of widgets this build knows whose feature is switched off: they stay in the layout and come back with it
  * (a quiet note in the list of hidden widgets), with the feature that keeps each away.
  */
-export function parkedWidgets(
-	states: readonly FeatureSwitch[],
-	stored: readonly string[] | null
-): { id: string; title: string; feature: string }[] {
+export function parkedWidgets(states: readonly FeatureSwitch[], stored: readonly string[] | null): ParkedWidget[] {
 	const shown = new Set(
 		allWidgets(states, null)
 			.filter((w) => w.surfaces.includes('home'))

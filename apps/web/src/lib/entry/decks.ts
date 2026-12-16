@@ -10,3 +10,11 @@ export function decksContaining(study: Pick<StudyData, 'cards'>, entryId: number
 	}
 	return decks.size;
 }
+
+/** What the entry page reads of the study data: the decks holding the entry and the person's known mark of it. */
+export function entryDeckState(
+	study: Pick<StudyData, 'cards' | 'known'>,
+	entryId: number
+): { inDecks: number; known: boolean } {
+	return { inDecks: decksContaining(study, entryId), known: (study.known ?? []).some((k) => k === entryId) };
+}

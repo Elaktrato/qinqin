@@ -28,6 +28,8 @@ const sameRects = (a: readonly Rect[], b: readonly Rect[]): boolean =>
 export class FrameHost implements PopupHost {
 	readonly stack = new PopupStack();
 	info = $state<StackInfo | null>(null);
+	/** The page pointed at text at least once (#595): the frame then starts reading what its popups need. */
+	pointed = $state(false);
 	readonly popups: PopupPointer;
 
 	#deps: FrameHostDeps;
@@ -61,6 +63,7 @@ export class FrameHost implements PopupHost {
 	receive(message: FrameMessage): void {
 		switch (message.type) {
 			case 'point':
+				this.pointed = true;
 				if (message.sentence !== this.#sentence) {
 					this.#sentence = message.sentence;
 					this.#p++;

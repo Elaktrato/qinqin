@@ -445,9 +445,10 @@ const codePoint = (c) => `U+${c.toString(16).toUpperCase().padStart(4, '0')}`;
 /** packDirs lists the subdirectories of dir (none when dir is missing). */
 function packDirs(dir) {
 	if (!existsSync(dir)) return [];
+	// A dot-folder is a tool's state, not a pack (plugins/data/.fetched, server/tools/datapacks, #421).
 	return readdirSync(dir)
 		.sort()
-		.filter((n) => statSync(join(dir, n)).isDirectory());
+		.filter((n) => !n.startsWith('.') && statSync(join(dir, n)).isDirectory());
 }
 
 /**

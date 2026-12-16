@@ -16,9 +16,10 @@ const SRC = fileURLToPath(new URL('../..', import.meta.url));
 const RENDERERS: readonly string[] = [
 	'lib/aids/WordMap.svelte',
 	'lib/components/ReadingText.svelte',
-	'lib/entry/EntryView.svelte',
+	'lib/entry/CharacterParts.svelte',
 	'lib/entry/Readings.svelte',
 	'lib/entry/Sentences.svelte',
+	'lib/entry/WordCharacters.svelte',
 	'lib/entry/examples/AiExamples.svelte',
 	'lib/features/flashcards/browse/BrowseList.svelte',
 	'lib/features/flashcards/cards/ClozeCard.svelte',

@@ -1,0 +1,62 @@
+<script lang="ts">
+	// A character's board sections (#361): its parts tree (two levels) and the words that start with it.
+	import type { SearchHit } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { firstGloss } from '#lib/search/rowText.ts';
+	import PartsTree from '#lib/ui/PartsTree.svelte';
+	import type { TreePart } from '#lib/ui/partsTree.ts';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import WordRow from '#lib/ui/WordRow.svelte';
+	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+
+	let {
+		written,
+		kind,
+		language,
+		tree,
+		words
+	}: {
+		written: string;
+		kind: string;
+		language: string;
+		tree: TreePart[];
+		words: SearchHit[];
+	} = $props();
+	const session = useSession();
+	const roman = useRomanisation();
+</script>
+
+{#if kind === 'character' && tree.length > 0}
+	<section class="section" aria-labelledby="parts-heading">
+		<SectionHeading id="parts-heading" text={t('entry.parts.title')} />
+		<PartsTree
+			root={written}
+			label={t('entry.parts.label', { char: written })}
+			parts={tree}
+			lang={studyLang(language)}
+		/>
+	</section>
+{/if}
+{#if words.length > 0}
+	<section class="section" aria-labelledby="words-with-heading">
+		<SectionHeading id="words-with-heading" text={t('entry.wordsWith.title')} />
+		<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: written })}>
+			{#each words as hit (hit.id)}
+				{@const reading = roman.shown(hit.readings)[0]}
+				<li>
+					<WordRow
+						word={hit.written}
+						lang={studyLang(hit.language)}
+						href={`/entry/${hit.id}`}
+						reading={reading?.value}
+						readingLang={reading ? readingLang(reading.type, hit.language) : undefined}
+						gloss={firstGloss(hit, hiddenDictionaries(session.workspaces.current))}
+					/>
+				</li>
+			{/each}
+		</ul>
+	</section>
+{/if}

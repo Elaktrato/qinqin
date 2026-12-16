@@ -39,6 +39,7 @@ import EntryEditor from './EntryEditor.svelte';
 import { getEntry, getReview, saveEntry, deleteEntry } from './store';
 import { requestReview } from './api';
 import { goto } from '$app/navigation';
+import { journalHref } from './route';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 beforeEach(() => {
@@ -131,6 +132,20 @@ describe('EntryEditor in three columns (#103)', () => {
 		await fireEvent.blur(area);
 		await waitFor(() => expect(saveEntry).toHaveBeenCalled());
 		expect(document.querySelector('[aria-live="polite"]')).toBeTruthy();
+	});
+
+	it('the first save of a new entry moves the address to the entry, replacing the new-entry address', async () => {
+		await renderEditor({ entryId: null });
+		const area = screen.getByLabelText('Entry') as HTMLTextAreaElement;
+		await fireEvent.input(area, { target: { value: '我今天很好。' } });
+		await fireEvent.blur(area);
+		await waitFor(() =>
+			expect(goto).toHaveBeenCalledWith(journalHref({ view: 'entry', id: 'new1' }), {
+				replace: true,
+				reset: false
+			})
+		);
+		expect(vi.mocked(saveEntry).mock.calls.at(-1)?.[1].id).toBe('new1');
 	});
 
 	it('a pasted vertical tab or form feed is never sent: the server refuses control characters (#199)', async () => {
