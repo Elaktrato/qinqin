@@ -117,7 +117,7 @@ export async function run(ctx) {
 				if (attempt >= 3) throw err;
 				console.log(`first launch failed (${err.message}); retrying once`);
 				ctx.cdp?.close();
-				await stopped();
+				await stopped().catch(() => {}); // a process slow to end must not end the retries
 			}
 		}
 		screenshot('01-first-run');
@@ -167,7 +167,7 @@ export async function run(ctx) {
 				if (attempt >= 3 || !/socket closed|No page|not found/i.test(err.message)) throw err;
 				console.log(`first-run screen failed (${err.message}); starting it again`);
 				ctx.cdp?.close();
-				await stopped();
+				await stopped().catch(() => {}); // a process slow to end must not end the retries
 				adb(['shell', 'pm', 'clear', PKG], { soft: true });
 				launch();
 				ctx.cdp = await connectPage(FIRST_RUN, { timeout: 90_000 });

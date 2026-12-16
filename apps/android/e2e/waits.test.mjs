@@ -1,6 +1,6 @@
 // The driver's waits (#594): conditions with deadlines instead of fixed pauses.
 import { describe, expect, it } from 'vitest';
-import { phases, steady, waitFor, withDeadline } from './waits.mjs';
+import { ended, parsePidof, phases, pidofCommand, restarted, steady, waitFor, withDeadline } from './waits.mjs';
 
 const fast = { timeout: 500, interval: 1 };
 
@@ -74,5 +74,33 @@ describe('phases', () => {
 			['b', () => 1, fast]
 		]);
 		expect(r).toMatchObject({ reached: ['a', 'b'], missed: null });
+	});
+});
+
+describe('parsePidof, restarted, ended', () => {
+	const ran = (pid) => ({ ran: true, pid });
+	const hiccup = { ran: false, pid: null };
+	it('reads a pid, no process, and an adb error apart', () => {
+		expect(pidofCommand('qinqin.shell')).toBe('pidof qinqin.shell; echo pidof-rc=$?');
+		expect(parsePidof('4242\npidof-rc=0')).toEqual(ran('4242'));
+		expect(parsePidof('4242 4343\npidof-rc=0')).toEqual(ran('4242'));
+		expect(parsePidof('pidof-rc=1')).toEqual(ran(null));
+		expect(parsePidof('ERROR: adb: device offline')).toEqual(hiccup);
+		expect(parsePidof('')).toEqual(hiccup);
+		expect(parsePidof('pidof-rc=0')).toEqual(hiccup);
+		expect(parsePidof('ERROR: x\npidof-rc=1')).toEqual(hiccup);
+		expect(parsePidof('pidof: not found\npidof-rc=127')).toEqual(hiccup);
+	});
+	it('restarted: only a new numeric pid', () => {
+		expect(restarted(ran('200'), '100')).toBe(true);
+		expect(restarted(ran('100'), '100')).toBe(false);
+		expect(restarted(ran(null), '100')).toBe(false);
+		expect(restarted(hiccup, '100')).toBe(false);
+	});
+	it('ended: no process or a new numeric pid, and only when pidof ran', () => {
+		expect(ended(ran(null), '100')).toBe(true);
+		expect(ended(ran('200'), '100')).toBe(true);
+		expect(ended(ran('100'), '100')).toBe(false);
+		expect(ended(hiccup, '100')).toBe(false);
 	});
 });

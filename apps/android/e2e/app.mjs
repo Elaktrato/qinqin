@@ -2,10 +2,20 @@
 // relaunch, airplane mode, the title-bar check, and the waits that stand where fixed pauses used to.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { OUT, PKG, adb, appPid, connectPage, gmsPid } from './lib.mjs';
+import { OUT, PKG, adb, appPid, connectPage, pidofProbe } from './lib.mjs';
 import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 import { WHERE, errorPage } from './diagnose.mjs';
-import { MARK_DOCUMENT, NEW_DOCUMENT, OUTBOX_COUNT, phases, steady, waitFor } from './waits.mjs';
+import {
+	MARK_DOCUMENT,
+	NEW_DOCUMENT,
+	OUTBOX_COUNT,
+	ended,
+	phases,
+	restarted,
+	sleep,
+	steady,
+	waitFor
+} from './waits.mjs';
 
 /** The shell's first-run screen (its own origin inside the APK). */
 export const FIRST_RUN = 'https://localhost/';
@@ -66,13 +76,19 @@ export function radiosOn() {
  * the toggle, so what happened before it is called counts. Call it once the checks that need the page are done.
  */
 export function airplaneOn() {
-	const gmsBefore = gmsPid();
-	const appBefore = appPid();
+	const GMS = 'com.google.android.gms.persistent';
+	const gmsBefore = pidofProbe(GMS).pid;
+	const appBefore = pidofProbe(PKG).pid;
 	const command = airplane(true);
+	// Only an answer of pidof counts (waits.mjs restarted, ended): an adb hiccup is neither a restart nor a death.
 	const rideOut = () =>
 		phases([
-			['Google Play services to restart', () => gmsPid() !== gmsBefore, { timeout: 45_000, interval: 1000 }],
-			['the app to be killed', () => appPid() !== appBefore, { timeout: 40_000, interval: 1000 }]
+			[
+				'Google Play services to restart',
+				() => restarted(pidofProbe(GMS), gmsBefore),
+				{ timeout: 45_000, interval: 1000 }
+			],
+			['the app to be killed', () => ended(pidofProbe(PKG), appBefore), { timeout: 40_000, interval: 1000 }]
 		]);
 	return { command, rideOut };
 }
@@ -98,8 +114,26 @@ export async function newDocument(cdp, action, what = 'the new page', { timeout 
 	await waitFor(what, () => cdp.eval(NEW_DOCUMENT), { timeout, interval: 200 });
 }
 
-/** The review outbox's records on the device (-1: no outbox database yet). */
+/** The reviews in the outbox on the device (-1: no outbox database yet). */
 export const outboxCount = (cdp) => cdp.eval(OUTBOX_COUNT);
+
+/**
+ * RESEND_WINDOW_MS: how long after a cold start the driver watches for a review sent a second time. The app flushes
+ * its outbox on open, but when the outbox is already empty that flush sends nothing and leaves no trace the driver
+ * can wait for (the server keeps no request log or counter it could read), and a resend would come from a record
+ * that reappeared on open (the v2 localStorage migration, a store that kept a sent record). A negative has no end
+ * signal: this is its observation window (the old fixed 10 s pause), like the IME windows of suites/ime.mjs.
+ */
+export const RESEND_WINDOW_MS = 10_000;
+
+/**
+ * resendWindow: after a cold start, the observation window for a second send, then waits until the outbox is empty
+ * (sent, or nothing to send), so that any review the open-time flush sent is on the server when the caller counts.
+ */
+export async function resendWindow(cdp) {
+	await sleep(RESEND_WINDOW_MS); // observation window: a second send that must not come
+	await waitFor('an empty outbox', async () => (await outboxCount(cdp)) <= 0, { timeout: 30_000, interval: 500 });
+}
 
 /** Relaunches the app (cold) and returns { cdp, totalTimeMs, renderMs }: renderMs = until the server's page has text. */
 export async function coldStart(ctx, label) {

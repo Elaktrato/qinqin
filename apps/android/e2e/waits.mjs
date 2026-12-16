@@ -82,6 +82,29 @@ export async function phases(list, { now = Date.now } = {}) {
 	return { reached, missed: null, ms: now() - t0 };
 }
 
+/** The command that `parsePidof` reads: pidof, then its exit status, so "no such process" is told from an adb error. */
+export const pidofCommand = (name) => `pidof ${name}; echo pidof-rc=$?`;
+
+/**
+ * parsePidof: the output of `pidofCommand` (or an `adb(..., { soft: true })` error) as `{ ran, pid }`. `ran` is true
+ * only when pidof itself ran and answered (exit 0 with a pid, or exit 1: no such process); `pid` is the first
+ * numeric pid, or null. An adb hiccup ("ERROR: ...", no exit status, anything else) is `{ ran: false, pid: null }`.
+ */
+export function parsePidof(out) {
+	const rc = /(?:^|\n)pidof-rc=(\d+)\s*$/.exec(String(out ?? ''));
+	if (!rc) return { ran: false, pid: null };
+	const pid = /^(\d+)(?:\s|$)/.exec(String(out).trim())?.[1] ?? null;
+	if (rc[1] === '0' && pid) return { ran: true, pid };
+	if (rc[1] === '1' && String(out).trim() === rc[0].trim()) return { ran: true, pid: null };
+	return { ran: false, pid: null };
+}
+
+/** restarted: a process answered with a numeric pid that is not `before` (a hiccup or no process is not a restart). */
+export const restarted = (probe, before) => probe.ran && probe.pid !== null && probe.pid !== before;
+
+/** ended: pidof really ran, and the process is gone or has a new numeric pid (a hiccup is neither). */
+export const ended = (probe, before) => probe.ran && (probe.pid === null || probe.pid !== before);
+
 // ---- page expressions (evaluated through DevTools) ---------------------------------------------------------------
 
 /** Two animation frames: what the page changed before this is laid out and painted. */
@@ -92,8 +115,10 @@ export const MARK_DOCUMENT = '(window.__e2eOldDocument = true)';
 export const NEW_DOCUMENT = "!window.__e2eOldDocument && document.readyState !== 'loading'";
 
 /**
- * The review outbox's records (lib/studycore/outboxStore.ts: IndexedDB `qinqin-outbox`, store `items`, committed with
- * strict durability when `put` resolves), or -1 when the database does not exist. Never creates it.
+ * The reviews in the outbox (lib/studycore/outboxStore.ts: IndexedDB `qinqin-outbox`, store `items`, committed with
+ * strict durability when `put` resolves), or -1 when the database does not exist. Never creates it. Only the records
+ * with an `event` field count (the v3 event items, here the reviews): the store also queues card writes (v4 `row`
+ * items), which a review count must not include.
  */
 export const OUTBOX_COUNT = `(async () => {
 	const dbs = (await indexedDB.databases?.()) || [];
@@ -104,9 +129,12 @@ export const OUTBOX_COUNT = `(async () => {
 		req.onsuccess = () => {
 			const db = req.result;
 			if (!db.objectStoreNames.contains('items')) { db.close(); resolve(-1); return; }
-			const c = db.transaction('items', 'readonly').objectStore('items').count();
-			c.onsuccess = () => { db.close(); resolve(c.result); };
-			c.onerror = () => { db.close(); reject(c.error); };
+			const all = db.transaction('items', 'readonly').objectStore('items').getAll();
+			all.onsuccess = () => {
+				db.close();
+				resolve(all.result.filter((v) => v !== null && typeof v === 'object' && 'event' in v).length);
+			};
+			all.onerror = () => { db.close(); reject(all.error); };
 		};
 	});
 })()`;

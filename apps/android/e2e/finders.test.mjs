@@ -2,7 +2,7 @@
 // SwitchRow as they render since #366 and #358, the controls the extended suites' theme and study steps use.
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { find } from './finders.mjs';
+import { find, workspaceRow } from './finders.mjs';
 
 const ev = (expr) => window.eval(expr);
 
@@ -52,6 +52,31 @@ describe('find.switch', () => {
 		expect(ev(find.switch('Rev', scope))).toBeUndefined();
 		document.querySelector('[role=dialog]').remove();
 		expect(ev(find.switch('Vocab', scope))).toBeUndefined();
+	});
+});
+
+describe('a <dialog open> scope', () => {
+	const scope = '[role=dialog] [role=switch], dialog[open] [role=switch]';
+	beforeEach(() => {
+		// The library's Dialog and Drawer are native <dialog> elements, open with the attribute and no role.
+		document.body.innerHTML = `
+			<dialog open aria-label="Study settings">
+				<button type="button" class="switch-row" role="switch" aria-checked="false">
+					<span class="text"><span class="label">Listening</span></span></button>
+				<button type="button">Chinese</button>
+			</dialog>
+			<dialog aria-label="Closed sheet">
+				<button type="button" class="switch-row" role="switch"><span class="label">Hidden</span></button>
+			</dialog>`;
+	});
+	it('finds a switch, a sheet row and the dialog itself in an open <dialog>', () => {
+		expect(ev(find.switch('Listening', scope))?.getAttribute('aria-checked')).toBe('false');
+		expect(ev(workspaceRow('Chinese'))?.textContent).toBe('Chinese');
+		expect(ev(find.dialog('Study settings'))?.tagName).toBe('DIALOG');
+	});
+	it('finds nothing in a closed <dialog>', () => {
+		expect(ev(find.switch('Hidden', scope))).toBeUndefined();
+		expect(ev(find.dialog('Closed sheet'))).toBeUndefined();
 	});
 });
 

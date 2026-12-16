@@ -4,10 +4,10 @@
 // exactly-once check on the server (also after two more restarts). recoverOnline() puts the device back online for
 // the suites after it, whatever step this one ended on.
 import { PKG, adb, appPid, connectPage, screenshot, waitFor } from '../lib.mjs';
-import { airplaneOn, bodyText, launch, outboxCount, radiosOn, rendered, stopped } from '../app.mjs';
+import { airplaneOn, bodyText, launch, outboxCount, radiosOn, rendered, resendWindow, stopped } from '../app.mjs';
 import { SW_STATE } from '../diagnose.mjs';
 import { reviewEvents } from '../server.mjs';
-import { FRAMES } from '../waits.mjs';
+import { FRAMES, steady } from '../waits.mjs';
 import { WORDS } from './setup.mjs';
 
 const GRADES = [
@@ -208,10 +208,11 @@ export async function run(ctx) {
 			if (!shown) throw new Error(`timeout waiting for the notification (${attempts.join('; ')})`);
 			// Another app can send any extra to the exported MainActivity: a forged route must go nowhere.
 			const before = await ctx.cdp.eval('location.pathname');
-			// `-W`: am returns once the activity has the intent, so onNewIntent has queued whatever the shell took from it
-			// (IncomingStore.take). Read that queue through the bridge: a forged route would be in it, unless the page took
-			// it first, and then it opens /stats. A negative has no end signal: 2 s is the observation window for that
-			// navigation (was a fixed 4 s pause, with no look at the queue).
+			// `-W` does not wait for onNewIntent: MainActivity is singleTask and already on top, so am returns once the
+			// intent is delivered, and onNewIntent runs later on the main thread. So no single read of the shell's queue
+			// (IncomingStore.take, through the bridge) can prove the extra was dropped. A negative has no end signal: 4 s
+			// is the observation window (the old fixed pause), and within it the queue is polled and must never hold a
+			// route item, and the page must never open /stats (the page may take a queued route before the poll does).
 			adb([
 				'shell',
 				'am',
@@ -223,43 +224,56 @@ export async function run(ctx) {
 				'qinqin.shell.ROUTE',
 				'/stats'
 			]);
-			const queued = await ctx.cdp.eval('window.Capacitor.Plugins.QinqinShare.takeIncoming()');
-			if ((queued?.items || []).some((i) => i.kind === 'route'))
-				throw new Error(`a route extra sent to MainActivity was queued: ${JSON.stringify(queued)}`);
 			const forged = await waitFor(
-				'a forged route to open',
-				async () => (await ctx.cdp.eval('location.pathname')) === '/stats',
-				{ timeout: 2000, interval: 200 }
-			).catch(() => false);
-			if (forged && before !== '/stats') throw new Error('a route extra sent to MainActivity was honoured');
-			// The real tap: open the shade and tap the notification (its PendingIntent starts the non-exported trampoline).
-			// The shade is open once a view dump shows the notification; expanding again is harmless while it opens.
-			const m = await waitFor(
-				'the notification in the shade',
-				() => {
-					adb(['shell', 'cmd', 'statusbar', 'expand-notifications'], { soft: true });
-					adb(['shell', 'uiautomator', 'dump', '/sdcard/shade.xml'], { soft: true, timeout: 30_000 });
-					const xml = adb(['shell', 'cat', '/sdcard/shade.xml'], { soft: true });
-					return /text="qinqin e2e reminder"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(xml);
+				'a forged route to be queued or opened',
+				async () => {
+					const queued = await ctx.cdp.eval('window.Capacitor.Plugins.QinqinShare.takeIncoming()');
+					if ((queued?.items || []).some((i) => i.kind === 'route'))
+						return `queued: ${JSON.stringify(queued)}`;
+					return before !== '/stats' && (await ctx.cdp.eval('location.pathname')) === '/stats'
+						? 'opened'
+						: false;
 				},
-				{ timeout: 30_000, interval: 1000 }
-			).catch(() => {
-				throw new Error('the notification was not found in the shade');
-			});
-			adb([
-				'shell',
-				'input',
-				'tap',
-				String(Math.round((+m[1] + +m[3]) / 2)),
-				String(Math.round((+m[2] + +m[4]) / 2))
-			]);
-			const at = await ctx.waitOnPage(
-				'notificationRoute',
-				'the route',
-				async () => ((await ctx.cdp.eval('location.pathname')) === '/stats' ? true : false),
-				{ timeout: 30_000 }
-			);
-			return { shown, stillPending: left.ids, routed: at, forgedIgnored: true, attempts };
+				{ timeout: 4000, interval: 200 }
+			).catch(() => false);
+			if (forged) throw new Error(`a route extra sent to MainActivity was honoured (${forged})`);
+			// The real tap: open the shade and tap the notification (its PendingIntent starts the non-exported trampoline).
+			// The shade animates open, so the notification's bounds are taken from two equal view dumps in a row (a dump
+			// in mid-animation has it elsewhere); expanding again is harmless while it opens. A tap that did not open
+			// /stats (the shade moved, or the tap landed before it settled) is tried again, three times at most.
+			const shadeBounds = () => {
+				adb(['shell', 'cmd', 'statusbar', 'expand-notifications'], { soft: true });
+				adb(['shell', 'uiautomator', 'dump', '/sdcard/shade.xml'], { soft: true, timeout: 30_000 });
+				const xml = adb(['shell', 'cat', '/sdcard/shade.xml'], { soft: true });
+				const m = /text="qinqin e2e reminder"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(xml);
+				return m ? m.slice(1, 5).map(Number) : null;
+			};
+			const onStats = async () => ((await ctx.cdp.eval('location.pathname')) === '/stats' ? true : false);
+			let at = null;
+			const taps = [];
+			for (let tap = 1; !at; tap++) {
+				const bounds = await steady('the notification in the shade', shadeBounds, {
+					timeout: 30_000,
+					interval: 1000
+				}).catch(() => null);
+				if (!bounds) {
+					if (taps.length === 0) throw new Error('the notification was not found in the shade');
+					// The last tap took the notification away after all (a slow route): /stats must still open.
+					at = await ctx.waitOnPage('notificationRoute', 'the route', onStats, { timeout: 30_000 });
+					break;
+				}
+				const [x1, y1, x2, y2] = bounds;
+				const x = Math.round((x1 + x2) / 2);
+				const y = Math.round((y1 + y2) / 2);
+				taps.push(`${x},${y}`);
+				adb(['shell', 'input', 'tap', String(x), String(y)]);
+				// The last tap's timeout keeps the page state for the summary; an earlier one only leads to the next tap.
+				at =
+					tap >= 3
+						? await ctx.waitOnPage('notificationRoute', 'the route', onStats, { timeout: 30_000 })
+						: await waitFor('the route', onStats, { timeout: 10_000, interval: 500 }).catch(() => null);
+			}
+			return { shown, stillPending: left.ids, routed: at, taps, forgedIgnored: true, attempts };
 		}
 	);
 
@@ -459,10 +473,14 @@ export async function run(ctx) {
 	await rec.step('restart offline with unsent reviews: the outbox survives', async () => {
 		// The outbox is IndexedDB with strict durability (lib/studycore/outboxStore.ts): a record is on disk once it is
 		// in the store. Until it moved off localStorage, Chromium's late commit lost 2 of 4 reviews to an immediate
-		// force-stop and the driver paused 8 s here; now it waits for the four records, then kills the app for real.
+		// force-stop and the driver paused 8 s here; now it waits for the four reviews (outboxCount counts only the
+		// event records, not queued card writes), then kills the app for real. `held` is that count.
 		const held = await waitFor(
 			'the four reviews in the outbox',
-			async () => (await outboxCount(ctx.cdp)) >= WORDS.length,
+			async () => {
+				const n = await outboxCount(ctx.cdp);
+				return n >= WORDS.length ? n : null;
+			},
 			{
 				timeout: 15_000,
 				interval: 300
@@ -527,12 +545,9 @@ export async function run(ctx) {
 			ctx.cdp.close();
 			const c = await ctx.coldStart(`online_restart${n}`);
 			ctx.cdp = c.cdp;
-			// The app flushes its outbox on open: wait until the outbox is empty (sent, or nothing to send) and the page
-			// has painted (was a fixed 10 s pause). A review sent twice would then be on the server.
-			await waitFor('an empty outbox', async () => (await outboxCount(ctx.cdp)) <= 0, {
-				timeout: 30_000,
-				interval: 500
-			});
+			// The outbox was empty before the restart, so its flush on open has nothing to wait for: watch for a second
+			// send for RESEND_WINDOW_MS (app.mjs), then count. A review sent twice would then be on the server.
+			await resendWindow(ctx.cdp);
 			await ctx.cdp.eval(FRAMES);
 			const text = await bodyText(ctx.cdp);
 			if (/reviews? (?:are|is) saved on this device/.test(text))

@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { RelaunchCounter, SHELL_RETRY, pickTarget, withRecovery } from './recover.mjs';
 import { PAGE_STATE, diagnose } from './diagnose.mjs';
-import { sleep, waitFor } from './waits.mjs';
+import { parsePidof, pidofCommand, sleep, waitFor } from './waits.mjs';
 
 export const PKG = process.env.E2E_PACKAGE || 'io.github.elaktrato.qinqin';
 export const OUT = process.env.E2E_OUT || join(process.cwd(), 'e2e-out');
@@ -97,6 +97,9 @@ export async function gmsSettled({ quietMs = 20_000, max = 120_000 } = {}) {
 	}
 	return { settled: Date.now() - since >= quietMs, waitedMs: Date.now() - t0, restarts, pid };
 }
+
+/** pidofProbe: `{ ran, pid }` of a process on the device (waits.mjs parsePidof): tells "no process" from an adb error. */
+export const pidofProbe = (name) => parsePidof(adb(['shell', pidofCommand(name)], { soft: true }));
 
 export function appPid() {
 	const out = adb(['shell', 'pidof', PKG], { soft: true });

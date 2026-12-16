@@ -34,7 +34,7 @@ import {
 import { addBook, addCards, apiLogin, resilient, reviewsOf, setBar } from './common.mjs';
 import { navigationBarTop, statusBarBottom, underNavigationBar } from '../chrome.mjs';
 import { actionsOpenScreens, placeWidget, shellRule, widgetWhen } from './widget.mjs';
-import { newDocument, outboxCount, radiosOn } from '../app.mjs';
+import { newDocument, radiosOn, resendWindow } from '../app.mjs';
 import { steady } from '../waits.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む'];
@@ -707,11 +707,9 @@ async function offlineDictionary(ctx, B) {
 			// A restart sends nothing twice.
 			ctx.cdp.close();
 			ctx.cdp = (await ctx.coldStart('online_dict_restart')).cdp;
-			// The outbox flushes on open: wait until it is empty (sent, or nothing to send) instead of a fixed 10 s.
-			await waitFor('an empty outbox', async () => (await outboxCount(ctx.cdp)) <= 0, {
-				timeout: 30_000,
-				interval: 500
-			});
+			// The server already held the card and its review, so the open-time flush may have nothing to send and no
+			// end to wait for: watch for a second send for RESEND_WINDOW_MS (app.mjs), then count.
+			await resendWindow(ctx.cdp);
 			const again = await serverHolds(B, B.eatId);
 			if (again.cards !== 1 || again.reviews !== 1)
 				throw new Error(`after a restart the server holds ${JSON.stringify(again)}`);

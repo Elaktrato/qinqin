@@ -66,10 +66,10 @@ describe('sameBox', () => {
 
 describe('INSTRUMENT in a page', () => {
 	let pad;
-	const pointer = (type, pointerId = 1) => {
+	const pointer = (type, pointerId = 1, target = pad) => {
 		const e = new Event(type, { bubbles: true });
 		Object.assign(e, { pointerId, pointerType: 'touch' });
-		pad.dispatchEvent(e);
+		target.dispatchEvent(e);
 	};
 	const scroll = () => document.dispatchEvent(new Event('scroll'));
 
@@ -101,6 +101,52 @@ describe('INSTRUMENT in a page', () => {
 		top = 260; // the page moved under the finger; its scroll event comes a frame late
 		pointer('pointerup');
 		expect(window.eval(READ).movedDuringStroke).toBe(1);
+	});
+
+	it("ends a stroke on pointercancel: a scroll after it is not the stroke's, a move during it is", () => {
+		window.eval(INSTRUMENT('canvas.ink'));
+		let top = 300;
+		pad.getBoundingClientRect = () => ({ top, left: 0, width: 100, height: 100 });
+		pointer('pointerdown');
+		top = 250; // the browser took the gesture over and panned
+		pointer('pointercancel');
+		scroll();
+		const t = window.eval(READ);
+		expect(t).toMatchObject({ down: 1, up: 0, cancel: 1, scrollsDuringStroke: 0, movedDuringStroke: 1 });
+		expect(padProblems(ok, t, 1)).toEqual(
+			expect.arrayContaining(['pointercancel fired 1 times', expect.stringMatching(/1 strokes moved the page/)])
+		);
+	});
+
+	it('counts strokes on every pad (the writing card has two), each against its own pad', () => {
+		document.body.innerHTML =
+			'<canvas class="ink" id="a"></canvas><canvas class="ink" id="b"></canvas><div class="other"></div>';
+		const [a, b] = document.querySelectorAll('canvas.ink');
+		const before = window.eval(INSTRUMENT('canvas.ink'));
+		expect(before.pads).toBe(2);
+		pointer('pointerdown', 1, a);
+		pointer('pointerup', 1, a);
+		scroll(); // between the strokes
+		pointer('pointerdown', 2, b);
+		scroll(); // while a finger is on the second pad
+		pointer('pointerup', 2, b);
+		pointer('pointerdown', 3, document.querySelector('.other')); // not a pad: not counted
+		const t = window.eval(READ);
+		expect(t).toMatchObject({ down: 2, up: 2, scrolls: 2, scrollsDuringStroke: 1 });
+		expect(t.scrolled.map((s) => s.during)).toEqual([false, true]);
+	});
+
+	it("catches a scroll of an inner element (scroll events do not bubble) in the window's capture listener", () => {
+		document.body.innerHTML = '<div id="sheet" class="body scroll"><canvas class="ink"></canvas></div>';
+		pad = document.querySelector('canvas.ink');
+		window.eval(INSTRUMENT('canvas.ink'));
+		pointer('pointerdown');
+		document.getElementById('sheet').dispatchEvent(new Event('scroll', { bubbles: false }));
+		pointer('pointerup');
+		const t = window.eval(READ);
+		expect(t).toMatchObject({ scrolls: 1, scrollsDuringStroke: 1 });
+		expect(t.scrolled[0]).toMatchObject({ target: 'div#sheet.body.scroll', during: true });
+		expect(padProblems(ok, t, 1)[0]).toMatch(/div#sheet\.body\.scroll/);
 	});
 
 	it('BOX answers null for a missing element and a box for one', () => {
